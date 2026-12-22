@@ -14,7 +14,7 @@ import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://senatomatoma-glitch.github.io/oshiste/"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
-                "oshi-board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
+                "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -146,12 +146,13 @@ class FooterLinkTests(unittest.TestCase):
         self.assertIn('data-ko="이용약관" data-ja="利用規約"', planner)
         # 8개 공개 페이지 + idol-stay 템플릿 모두 플래너로 가는 링크가 있다.
         for name in ("config/idol_stay_template.html", "idol-stay.html", "venues.html", "top.html", "board.html",
-                     "oshi-board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+                     "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html"):
             self.assertIn('href="planner.html"', read(name), name)
 
     def test_every_public_page_links_to_venues_and_top10(self):
         for name in ("config/idol_stay_template.html", "idol-stay.html", "planner.html", "venues.html", "top.html",
-                     "board.html", "oshi-board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+                     "board.html", "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html",
+                     "ads.html", "legal.html"):
             html = read(name)
             if name != "venues.html":
                 self.assertIn('href="venues.html', html, name)

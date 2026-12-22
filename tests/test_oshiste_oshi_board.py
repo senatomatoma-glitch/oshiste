@@ -388,14 +388,15 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
     def test_footer_links_and_cross_navigation(self):
         html = self.read("oshi-board.html")
         for name in ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
-                     "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+                     "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html"):
             self.assertIn('href="%s"' % name, html, name)
         for anchor in ("terms", "privacy", "tokushoho"):
             self.assertIn('href="legal.html#%s"' % anchor, html)
 
     def test_every_public_page_links_to_oshi_board(self):
         for name in ("idol-stay.html", "config/idol_stay_template.html", "planner.html", "venues.html",
-                     "top.html", "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+                     "top.html", "board.html", "shop.html", "groupbuy.html", "anniversary.html",
+                     "ads.html", "legal.html"):
             self.assertIn('href="oshi-board.html"', self.read(name), name)
         board = self.read("board.html")
         self.assertIn('data-i18n="navOshiBoard"', board)

@@ -166,7 +166,7 @@ class VenuePageTests(unittest.TestCase):
             self.assertIn(needle, self.html, needle)
         for href in ('href="idol-stay.html"', 'href="planner.html"', 'href="top.html"',
                      'href="board.html"', 'href="shop.html"', 'href="groupbuy.html"',
-                     'href="ads.html"', 'href="legal.html"'):
+                     'href="anniversary.html"', 'href="ads.html"', 'href="legal.html"'):
             self.assertIn(href, self.html, href)
 
     def test_js_reads_data_and_builds_maps_links_without_leaking(self):
@@ -431,7 +431,7 @@ class TopPageTests(unittest.TestCase):
         self.assertIn("가짜", self.html)
         for href in ('href="idol-stay.html"', 'href="venues.html"', 'href="planner.html"',
                      'href="board.html"', 'href="shop.html"', 'href="groupbuy.html"',
-                     'href="ads.html"', 'href="legal.html"'):
+                     'href="anniversary.html"', 'href="ads.html"', 'href="legal.html"'):
             self.assertIn(href, self.html, href)
 
     def test_js_cheer_button_is_localstorage_only(self):

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2789B">
+  <title>오시스테 · 오시 기념일 캘린더</title>
+  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <meta property="og:title" content="오시스테 · 오시 기념일 캘린더">
+  <meta property="og:description" content="데뷔·결성 기념일과 내 오시 기념일(생일·입덕일)을 D-DAY와 월간 캘린더로 한 화면에서 확인하는 오시스테 기념일 판.">
+  <meta property="og:image" content="https://senatomatoma-glitch.github.io/oshiste/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE">
+  <meta name="description" content="공식 확인된 아이돌 팀의 데뷔·결성 기념일과 내 오시 기념일(생일·입덕일)을 D-DAY와 월간 캘린더로 한 화면에서 확인하는 오시스테 기념일 판.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://senatomatoma-glitch.github.io/oshiste/anniversary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senatomatoma-glitch.github.io/oshiste/anniversary.html">
+  <meta property="og:site_name" content="오시스테 (推しステ)">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://senatomatoma-glitch.github.io/oshiste/assets/og-image.png">
+  <meta name="twitter:image:alt" content="오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE">
+  <link rel="stylesheet" href="assets/anniversary.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="Oshiste" data-ko-alt="오시스테" data-ja-alt="推しステ">
+          <h1 data-ko="오시 기념일 캘린더" data-ja="推し記念日カレンダー">오시 기념일 캘린더</h1>
+        </div>
+        <div class="hero-right">
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
+        </div>
+      </div>
+      <p class="hero-sub" data-ko="데뷔·결성 기념일과 내 오시 기념일(생일·입덕일)을 한 화면에 모아 D-DAY와 월간 캘린더로 보여줘요. 공식 확인된 기념일만 담았어요." data-ja="デビュー・結成記念日と、自分の推し記念日（誕生日・ファンになった日）を1画面にまとめてD-DAYと月間カレンダーで表示。公式に確認できた記念日だけを載せています。">데뷔·결성 기념일과 내 오시 기념일(생일·입덕일)을 한 화면에 모아 D-DAY와 월간 캘린더로 보여줘요. 공식 확인된 기념일만 담았어요.</p>
+      <div class="hero-meta">
+        <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a>
+        <a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+        <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+      </div>
+    </header>
+
+    <div id="loading" class="loading" data-ko="기념일 데이터를 불러오는 중…" data-ja="記念日データを読み込み中…">기념일 데이터를 불러오는 중…</div>
+
+    <div id="load-error" class="load-error" hidden>
+      <p data-ko="기념일 데이터를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 줘." data-ja="記念日データを読み込めませんでした。通信状況を確認して、もう一度試してね。">기념일 데이터를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 줘.</p>
+      <button id="retry-btn" class="retry-btn" type="button" data-ko="다시 시도" data-ja="もう一度試す">다시 시도</button>
+    </div>
+
+    <section class="section" id="sec-upcoming" aria-labelledby="h-upcoming">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-upcoming" data-ko="🎉 다가오는 기념일 TOP 10" data-ja="🎉 もうすぐの記念日 TOP 10">🎉 다가오는 기념일 TOP 10</h2>
+        <span id="today-label" class="today-chip"></span>
+      </div>
+      <p class="sec-sub" data-ko="오늘(JST) 기준으로 가장 가까운 기념일부터 순서대로 보여줘요. 당일은 D-DAY로 표시돼요." data-ja="今日（JST）基準でいちばん近い記念日から順に表示します。当日はD-DAYと表示されます。">오늘(JST) 기준으로 가장 가까운 기념일부터 순서대로 보여줘요. 당일은 D-DAY로 표시돼요.</p>
+      <ol id="upcoming-list" class="upcoming-list" aria-live="polite"></ol>
+      <div id="upcoming-empty" class="empty" hidden data-ko="표시할 기념일이 없어요." data-ja="表示できる記念日がありません。">표시할 기념일이 없어요.</div>
+    </section>
+
+    <section class="section" id="sec-month" aria-labelledby="h-month">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-month" data-ko="📅 월간 기념일 캘린더" data-ja="📅 月間記念日カレンダー">📅 월간 기념일 캘린더</h2>
+      </div>
+      <p class="sec-sub" data-ko="월을 눌러 그 달의 기념일을 달력과 목록으로 확인해 보세요." data-ja="月を押して、その月の記念日をカレンダーとリストで確認できます。">월을 눌러 그 달의 기념일을 달력과 목록으로 확인해 보세요.</p>
+      <div id="month-tabs" class="month-tabs" role="tablist" aria-label="월 선택"></div>
+      <div class="cal-card">
+        <div id="month-calendar" class="cal-grid" role="grid"></div>
+      </div>
+      <h3 id="month-list-title" class="sec-sub" style="margin-top:12px"></h3>
+      <ul id="month-list" class="month-list" aria-live="polite"></ul>
+      <div id="month-empty" class="empty" hidden data-ko="이 달에는 등록된 기념일이 없어요. 내 오시 기념일을 추가해 보세요." data-ja="この月に登録されている記念日はありません。推し記念日を追加してみてね。">이 달에는 등록된 기념일이 없어요. 내 오시 기념일을 추가해 보세요.</div>
+    </section>
+
+    <section class="section" id="sec-mine" aria-labelledby="h-mine">
+      <div class="sec-head">
+        <h2 class="sec-title" id="h-mine" data-ko="➕ 내 오시 기념일" data-ja="➕ 自分の推し記念日">➕ 내 오시 기념일</h2>
+      </div>
+      <p class="sec-sub" data-ko="팀·이름, 종류(생일·결성일·입덕일·기타), 날짜, 메모를 적으면 다가오는 TOP과 월간 캘린더에 바로 반영돼요." data-ja="チーム・名前、種類（誕生日・結成日・ファンになった日・その他）、日付、メモを入れると、TOPと月間カレンダーにすぐ反映されます。">팀·이름, 종류(생일·결성일·입덕일·기타), 날짜, 메모를 적으면 다가오는 TOP과 월간 캘린더에 바로 반영돼요.</p>
+      <div class="mine-card">
+        <div class="mine-top">
+          <button id="add-toggle" class="btn-add" type="button" aria-expanded="false" aria-controls="anniv-form" data-ko="➕ 내 오시 기념일 추가" data-ja="➕ 推し記念日を追加">➕ 내 오시 기념일 추가</button>
+          <a class="btn-gb" href="groupbuy.html" data-ko="🎁 생탄제 공동구매" data-ja="🎁 生誕祭 共同購入">🎁 생탄제 공동구매</a>
+        </div>
+
+        <form id="anniv-form" class="anniv-form" hidden novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label" data-ko="팀/이름" data-ja="チーム・名前">팀/이름</span>
+              <input id="f-team" name="team" type="text" maxlength="40" autocomplete="off" required data-ko-placeholder="예: 내 오시, 팀 이름" data-ja-placeholder="例：推しの名前、チーム名">
+            </label>
+            <label class="field">
+              <span class="field-label" data-ko="종류" data-ja="種類">종류</span>
+              <select id="f-kind" name="kind"></select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <span class="field-label" data-ko="날짜 (월/일)" data-ja="日付（月/日）">날짜 (월/일)</span>
+              <div class="field-date">
+                <select id="f-month" name="month" data-aria-ko="월" data-aria-ja="月"></select>
+                <select id="f-day" name="day" data-aria-ko="일" data-aria-ja="日"></select>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field-label" data-ko="메모 (선택)" data-ja="メモ（任意）">메모 (선택)</span>
+              <input id="f-memo" name="memo" type="text" maxlength="60" autocomplete="off" data-ko-placeholder="예: 생탄제 카페 이벤트" data-ja-placeholder="例：生誕祭カフェ">
+            </label>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button id="f-submit" class="btn-submit" type="submit" data-ko="저장" data-ja="保存">저장</button>
+            <button id="f-cancel" class="btn-cancel" type="button" data-ko="취소" data-ja="キャンセル">취소</button>
+          </div>
+        </form>
+
+        <ul id="mine-list" class="mine-list" aria-live="polite"></ul>
+        <div id="mine-empty" class="empty" hidden data-ko="아직 추가한 기념일이 없어요. 위의 ➕ 버튼으로 첫 기념일을 추가해 보세요." data-ja="まだ追加した記念日はありません。上の➕ボタンから最初の記念日を追加してみてね。">아직 추가한 기념일이 없어요. 위의 ➕ 버튼으로 첫 기념일을 추가해 보세요.</div>
+        <p class="mine-note" data-ko="내 기념일은 이 기기·브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아요." data-ja="自分の記念日はこの端末・ブラウザ（localStorage）にだけ保存されます。サーバーには送りません。">내 기념일은 이 기기·브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아요.</p>
+      </div>
+    </section>
+
+    <section class="footer-card">
+      <div class="footer-links">
+        <a class="btn-prompt secondary" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
+        <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
+        <a class="btn-prompt secondary" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="btn-prompt secondary" href="top.html" data-ko="🔥 주목 공연 TOP 10" data-ja="🔥 注目公演TOP10">🔥 주목 공연 TOP 10</a>
+        <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="btn-prompt secondary" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+        <a class="btn-prompt secondary" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
+        <a class="btn-prompt secondary" href="legal.html" data-ko="📄 이용약관·개인정보" data-ja="📄 利用規約・プライバシー">📄 이용약관·개인정보</a>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
+        <span> · </span>
+        <a href="legal.html#privacy" data-ko="개인정보" data-ja="プライバシー">개인정보</a>
+        <span> · </span>
+        <a href="legal.html#tokushoho" data-ko="특상법" data-ja="特商法">특상법</a>
+      </div>
+    </section>
+
+    <p class="note" data-ko="출처: 팀 공식 사이트·공식 링크(lit.link·비트팬)·IDOL Watch 그룹 페이지·일본어 위키백과에서 날짜를 직접 확인한 기념일만 담았어요. 내가 추가한 기념일은 이 기기에만 저장돼요." data-ja="出典：チーム公式サイト・公式リンク（lit.link・ビットファン）・IDOL Watchグループページ・日本語版Wikipediaで日付を確認できた記念日のみ掲載。自分で追加した記念日はこの端末にのみ保存されます。">출처: 팀 공식 사이트·공식 링크(lit.link·비트팬)·IDOL Watch 그룹 페이지·일본어 위키백과에서 날짜를 직접 확인한 기념일만 담았어요. 내가 추가한 기념일은 이 기기에만 저장돼요.</p>
+  </div>
+
+  <script src="assets/anniversary.js?v=20261222a" defer></script>
+</body>
+</html>
