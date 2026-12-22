@@ -61,7 +61,7 @@
     .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
-    .hero-logo { height: 36px; width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); }
+    .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 {
       margin: 0; font-family: var(--font-display); font-size: clamp(24px, 5.6vw, 34px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800;
       background: linear-gradient(100deg, #4A3F44 20%, var(--accent-strong) 72%, var(--mint-strong) 100%);
@@ -197,7 +197,7 @@
     <div id="orders-empty" class="empty" hidden data-ko="아직 접수된 주문이 없어요." data-ja="まだ注文はありません。">아직 접수된 주문이 없어요.</div>
 
     <footer class="foot">
-      <div data-ko="오시스테는 팬과 팀 사이의 주문 접수·전달 창구입니다. 결제·환불·배송 등 거래의 당사자는 팬과 팀이며, 오시스테는 결제를 대행하지 않습니다." data-ja="オシステはファンとチームの注文受付・共有の窓口です。お支払い・返金・発送などの取引当事者はファンとチームで、オシステは決済を代行しません。">오시스테는 팬과 팀 사이의 주문 접수·전달 창구입니다. 결제·환불·배송 등 거래의 당사자는 팬과 팀이며, 오시스테는 결제를 대행하지 않습니다.</div>
+      <div data-ko="오시스테는 팬과 팀 사이의 주문 접수·전달 창구입니다. 결제·환불·배송 등 거래의 당사자는 팬과 팀이며, 오시스테는 결제를 대행하지 않습니다." data-ja="推しステはファンとチームの注文受付・共有の窓口です。お支払い・返金・発送などの取引当事者はファンとチームで、推しステは決済を代行しません。">오시스테는 팬과 팀 사이의 주문 접수·전달 창구입니다. 결제·환불·배송 등 거래의 당사자는 팬과 팀이며, 오시스테는 결제를 대행하지 않습니다.</div>
       <div style="margin-top:6px">
         <a href="groupbuy.html" data-ko="🎂 생일·기념일 공동구매 보기" data-ja="🎂 生誕祭・記念日 共同購入を見る">🎂 생일·기념일 공동구매 보기</a>
         <span> · </span>
@@ -208,6 +208,10 @@
         <a href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
         <span> · </span>
         <a href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+        <span> · </span>
+        <a href="board.html" data-ko="🎟️ 게시판 보기" data-ja="🎟️ 掲示板を見る">🎟️ 게시판 보기</a>
+        <span> · </span>
+        <a href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
       </div>
       <div style="margin-top:6px">
         <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
@@ -262,6 +266,7 @@
           if (href) el.setAttribute("href", href);
         });
         document.getElementById("lang-toggle").textContent = lang === "ko" ? "JA" : "KO";
+        document.title = lang === "ja" ? "推しステ · グッズ・チェキ注文（事前注文・通販）" : "오시스테 · 굿즈·체키 주문 (사전주문·통판)";
         render();
       }
 

@@ -50,7 +50,7 @@
     .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
-    .hero-logo { height: 36px; width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); }
+    .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 {
       margin: 0; font-family: var(--font-display); font-size: clamp(22px, 5.2vw, 32px); letter-spacing: -0.02em; line-height: 1.2; font-weight: 800;
       background: linear-gradient(100deg, #4A3F44 20%, var(--accent-strong) 72%, var(--mint-strong) 100%);

@@ -73,7 +73,7 @@
     .hero { padding: 4px 2px 12px; display: flex; flex-direction: column; gap: 6px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
-    .hero-logo { height: 36px; width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); }
+    .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 { margin: 0; font-size: clamp(21px, 5.2vw, 30px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; }
     .hero h1 .sub { color: var(--accent-strong); }
     .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -125,7 +125,8 @@
     .stat-num { font-size: clamp(20px, 5vw, 26px); font-weight: 800; color: var(--ink); line-height: 1.15; }
     .stat-num.accent { color: var(--accent-strong); }
     .stat-num.mint { color: var(--mint-strong); }
-    .stat-lbl { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-lbl { font-size: 12px; color: var(--muted); white-space: normal; overflow: visible; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+    html[data-lang="ja"] .stat-lbl { word-break: normal; }
 
     /* tabs */
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 0 8px; scrollbar-width: thin; }
@@ -289,7 +290,7 @@
     <section class="stats" aria-label="요약">
       <div class="stat"><div class="stat-num accent" id="stat-active">–</div><div class="stat-lbl" data-i18n="statActive">모집 중인 글</div></div>
       <div class="stat"><div class="stat-num mint" id="stat-badges">–</div><div class="stat-lbl" data-i18n="statBadges">인증 계정</div></div>
-      <div class="stat"><div class="stat-num" id="stat-parties">–</div><div class="stat-lbl" data-i18n="statParties">팀·공연 (팬 제보)</div></div>
+      <div class="stat"><div class="stat-num" id="stat-parties">–</div><div class="stat-lbl" data-i18n="statParties">팀·공연 (팬 제보)</div></div>
     </section>
 
     <div class="tabs" role="tablist" aria-label="게시판 섹션">
@@ -370,6 +371,9 @@
         <a class="link-chip site" href="planner.html" data-i18n="navPlanner">내 원정 →</a>
         <a class="link-chip site" href="venues.html" data-i18n="navVenues">🏟️ 회장 가이드 →</a>
         <a class="link-chip site" href="top.html" data-i18n="navTop10">🔥 주목 TOP 10 →</a>
+        <a class="link-chip site" href="shop.html" data-i18n="navShop">🛍 굿즈·체키 주문 →</a>
+        <a class="link-chip site" href="groupbuy.html" data-i18n="navGroupbuy">🎂 공동구매 →</a>
+        <a class="link-chip site" href="ads.html" data-i18n="navAds">📣 광고·홍보·배너</a>
         <a class="link-chip" href="data/board.json" data-i18n="jsonLink">게시판 데이터 JSON</a>
         <a class="link-chip" href="https://docs.google.com/forms/d/e/1FAIpQLSdoeDLOKrVHHdVbO74CBY2ThHVzALsPbDwlnYn0kLiVnkt8wg/viewform" id="footer-report" target="_blank" rel="noopener" data-i18n="footerReport">신고 · 거래 완료</a>
         <a class="link-chip" href="legal.html#terms" data-i18n="legalTerms">이용약관</a>
@@ -426,6 +430,8 @@
         navPlanner: "🗓️ 내 원정 플래너 →",
         navVenues: "🏟️ 회장 가이드 →",
         navTop10: "🔥 주목 공연 TOP 10 →",
+        navShop: "🛍 굿즈·체키 주문 →",
+        navGroupbuy: "🎂 공동구매 →",
         navAds: "📣 광고·홍보·배너",
         heroSub: "팬끼리 표를 정가로 양도·교환하고 같이 갈 사람을 구하는 게시판 + 팬 제보 팀·공연 정보",
         rulesTitle: "정가양도 · 안전 거래 규칙",
@@ -433,7 +439,7 @@
         rule2: "연락은 <strong>공개 SNS 핸들(X · Instagram)</strong>만. 전화번호·주소·본명·메일주소, 티켓에 찍힌 이름·QR은 절대 올리지 마세요.",
         rule3: "<span class=\"warn\">거래는 당사자 책임이에요.</span> 조금이라도 불안하면 거래하지 말고 <strong>신고</strong> 버튼으로 알려 주세요. 노쇼·사기는 신고해 주세요.",
         ctaPost: "🎟️ 게시글 등록", ctaSubmit: "💡 팀·공연 제보", ctaVerify: "✅ 인증 신청",
-        statActive: "모집 중인 글", statBadges: "인증 계정", statParties: "팀·공연 (팬 제보)",
+        statActive: "모집 중인 글", statBadges: "인증 계정", statParties: "팀·공연 (팬 제보)",
         tabPosts: "🎟️ 티켓 게시판", tabTeams: "💡 팀·공연 제보", tabVerify: "✅ 공식·본인 인증",
         searchPh: "공연명 · 회장 · 핸들 검색 (예: 오사카, 신사이바시)",
         fKind: "종류", fRegion: "지역",
@@ -492,6 +498,8 @@
         navPlanner: "🗓️ 参戦予定プランナー →",
         navVenues: "🏟️ 会場ガイド →",
         navTop10: "🔥 注目公演 TOP 10 →",
+        navShop: "🛍 グッズ・チェキ注文 →",
+        navGroupbuy: "🎂 共同購入 →",
         navAds: "📣 広告・PR・バナー",
         heroSub: "ファン同士でチケットを定価で譲渡・交換、一緒に行く人を募集。ファン情報のチーム・公演も。",
         rulesTitle: "定価譲渡・安全取引ルール",

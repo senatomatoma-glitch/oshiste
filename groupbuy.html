@@ -50,7 +50,7 @@
     .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
-    .hero-logo { height: 36px; width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); }
+    .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 {
       margin: 0; font-family: var(--font-display); font-size: clamp(24px, 5.6vw, 34px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800;
       background: linear-gradient(100deg, #4A3F44 20%, var(--accent-strong) 72%, var(--mint-strong) 100%);
@@ -129,7 +129,7 @@
       <h2 data-ko="🔒 안전 규칙" data-ja="🔒 安全ルール">🔒 안전 규칙</h2>
       <ul>
         <li data-ko="팀 공식 계정 인증(공식)이 확인된 모금만 게시합니다. 인증 없는 모금에는 절대 송금하지 마세요." data-ja="チームの公式アカウント認証（公式）が確認された募金のみ掲載します。認証のない募金には絶対に送金しないでください。">팀 공식 계정 인증(공식)이 확인된 모금만 게시합니다. 인증 없는 모금에는 절대 송금하지 마세요.</li>
-        <li data-ko="오시스테는 돈을 받지 않습니다. 송금은 팀이 지정한 계정으로 팬이 직접 합니다." data-ja="オシステはお金を受け取りません。送金はチーム指定の口座へファンが直接行います。">오시스테는 돈을 받지 않습니다. 송금은 팀이 지정한 계정으로 팬이 직접 합니다.</li>
+        <li data-ko="오시스테는 돈을 받지 않습니다. 송금은 팀이 지정한 계정으로 팬이 직접 합니다." data-ja="推しステはお金を受け取りません。送金はチーム指定の口座へファンが直接行います。">오시스테는 돈을 받지 않습니다. 송금은 팀이 지정한 계정으로 팬이 직접 합니다.</li>
         <li data-ko="모인 금액은 운영자가 확인해 갱신하며, 마감 뒤 정산 내역은 팀 계정으로 공지됩니다." data-ja="集まった金額は運営者が確認して更新し、締切後の精算内容はチームのアカウントで発表されます。">모인 금액은 운영자가 확인해 갱신하며, 마감 뒤 정산 내역은 팀 계정으로 공지됩니다.</li>
         <li data-ko="모금·송금의 당사자는 팬과 팀입니다. 개인 간 송금이니 상대 계정을 꼭 확인해 주세요." data-ja="募金・送金の当事者はファンとチームです。個人間送金ですので、相手のアカウントを必ず確認してください。">모금·송금의 당사자는 팬과 팀입니다. 개인 간 송금이니 상대 계정을 꼭 확인해 주세요.</li>
       </ul>
@@ -152,7 +152,7 @@
     </section>
 
     <footer class="foot">
-      <div data-ko="오시스테는 공동구매의 진행률·마감·정산 내역을 보여주는 판만 제공합니다. 송금·환불 등 거래는 팬과 팀 사이에 직접 이루어집니다." data-ja="オシステは共同購入の進捗・締切・精算履歴を表示するボードのみ提供します。送金・返金などの取引はファンとチームの間で直接行われます。">오시스테는 공동구매의 진행률·마감·정산 내역을 보여주는 판만 제공합니다. 송금·환불 등 거래는 팬과 팀 사이에 직접 이루어집니다.</div>
+      <div data-ko="오시스테는 공동구매의 진행률·마감·정산 내역을 보여주는 판만 제공합니다. 송금·환불 등 거래는 팬과 팀 사이에 직접 이루어집니다." data-ja="推しステは共同購入の進捗・締切・精算履歴を表示するボードのみ提供します。送金・返金などの取引はファンとチームの間で直接行われます。">오시스테는 공동구매의 진행률·마감·정산 내역을 보여주는 판만 제공합니다. 송금·환불 등 거래는 팬과 팀 사이에 직접 이루어집니다.</div>
       <div style="margin-top:6px">
         <a href="shop.html" data-ko="🛍 굿즈·체키 주문 보기" data-ja="🛍 グッズ・チェキ注文を見る">🛍 굿즈·체키 주문 보기</a>
         <span> · </span>
@@ -163,6 +163,10 @@
         <a href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
         <span> · </span>
         <a href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+        <span> · </span>
+        <a href="board.html" data-ko="🎟️ 게시판 보기" data-ja="🎟️ 掲示板を見る">🎟️ 게시판 보기</a>
+        <span> · </span>
+        <a href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
       </div>
       <div style="margin-top:6px">
         <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
@@ -184,7 +188,7 @@
 
       var T = {
         ko: { raised: "모인 금액", goal: "목표", deadline: "마감", dday: "D-", ddayToday: "D-DAY", ended: "마감됨", payLabel: "💸 입금 안내 (팀 지정 계정으로 직접 송금)", directNote: "※ 오시스테는 금액을 받지 않습니다. 송금은 팀이 지정한 계정으로 직접 해 주세요.", officialTitle: "공식 계정 인증됨", verifiedOn: "확인일", updated: "갱신", settledAt: "완료", target: "목표", result: "모인 금액", badge: "공식" },
-        ja: { raised: "集まった金額", goal: "目標", deadline: "締切", dday: "D-", ddayToday: "D-DAY", ended: "締切済み", payLabel: "💸 入金案内（チーム指定口座へ直接送金）", directNote: "※ オシステはお金を受け取りません。送金はチーム指定の口座へ直接お願いします。", officialTitle: "公式アカウント認証済み", verifiedOn: "確認日", updated: "更新", settledAt: "完了", target: "目標", result: "集まった金額", badge: "公式" }
+        ja: { raised: "集まった金額", goal: "目標", deadline: "締切", dday: "D-", ddayToday: "D-DAY", ended: "締切済み", payLabel: "💸 入金案内（チーム指定口座へ直接送金）", directNote: "※ 推しステはお金を受け取りません。送金はチーム指定の口座へ直接お願いします。", officialTitle: "公式アカウント認証済み", verifiedOn: "確認日", updated: "更新", settledAt: "完了", target: "目標", result: "集まった金額", badge: "公式" }
       };
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -203,6 +207,7 @@
           if (href) el.setAttribute("href", href);
         });
         document.getElementById("lang-toggle").textContent = lang === "ko" ? "JA" : "KO";
+        document.title = lang === "ja" ? "推しステ · 生誕祭・記念日 共同購入（募金状況）" : "오시스테 · 생일·기념일 공동구매 (모금 현황)";
         render();
       }
 
