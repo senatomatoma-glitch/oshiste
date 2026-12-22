@@ -39,6 +39,8 @@
       close: "닫기",
       base: "활동 거점",
       members: "멤버",
+      memberSection: "👥 멤버",
+      memberX: "X 프로필",
       count: function (n) { return n + "명"; },
       cta: "이 팀의 다른 공연 보기",
       xSearch: "X에서 검색",
@@ -72,6 +74,8 @@
       close: "閉じる",
       base: "活動拠点",
       members: "メンバー",
+      memberSection: "👥 メンバー",
+      memberX: "X プロフィール",
       count: function (n) { return n + "人"; },
       cta: "このチームの他の公演を見る",
       xSearch: "Xで検索",
@@ -642,6 +646,72 @@
     return null;
   }
 
+  /* memberProfiles: 멤버 사진·이름·개인 X 링크. 안전한 값만 통과시킨다. */
+  function memberProfilesView(team) {
+    var list = (team && Array.isArray(team.memberProfiles)) ? team.memberProfiles : [];
+    var out = [];
+    list.forEach(function (m) {
+      if (!m || typeof m !== "object") return;
+      var name = String(m.name || "").trim();
+      var nameKo = String(m.nameKo || "").trim();
+      if (!name && !nameKo) return;
+      var x = String(m.xUrl || "").trim();
+      out.push({
+        name: name,
+        nameKo: nameKo,
+        photo: safeUrl(m.photo),
+        xUrl: /^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : ""
+      });
+    });
+    return out;
+  }
+
+  function renderMemberProfiles(team, lang) {
+    var list = memberProfilesView(team);
+    if (!list.length) return null;
+    var tr = I18N[lang] || I18N.ko;
+    var box = el("section", "tc-member-profiles");
+    box.setAttribute("aria-label", tr.memberSection);
+    var head = el("div", "tc-mp-head");
+    head.appendChild(el("h3", "tc-mp-title", tr.memberSection));
+    head.appendChild(el("span", "tc-mp-count", tr.count(list.length)));
+    box.appendChild(head);
+    var grid = el("div", "tc-mp-grid");
+    list.forEach(function (m) {
+      var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
+      var item = el("div", "tc-mp-item");
+      var ava = el("div", "tc-mp-ava");
+      var img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (m.photo) {
+        if (/^https?:\/\//i.test(m.photo)) img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", function () { ava.classList.add("tc-mp-fallback"); });
+        img.src = m.photo;
+      } else {
+        ava.classList.add("tc-mp-fallback");
+      }
+      ava.appendChild(img);
+      ava.appendChild(el("span", "tc-mp-initials", initialsOf(display)));
+      item.appendChild(ava);
+      item.appendChild(el("div", "tc-mp-name", display));
+      if (m.xUrl) {
+        var a = document.createElement("a");
+        a.className = "tc-mp-x";
+        a.href = m.xUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label", display + " " + tr.memberX);
+        a.appendChild(el("span", null, "𝕏"));
+        item.appendChild(a);
+      }
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+    return box;
+  }
+
   function renderModal() {
     if (!content || !current) return;
     var tr = t();
@@ -695,7 +765,8 @@
     var base = lang === "ja" ? (team.base || team.baseKo) : (team.baseKo || team.base);
     var memberList = (lang === "ko" && Array.isArray(team.membersKo)) ? team.membersKo : team.members;
     var members = membersView(memberList, lang);
-    if (base || members) {
+    var memberProfiles = renderMemberProfiles(team, lang);
+    if (base || (members && !memberProfiles)) {
       var meta = el("dl", "tc-meta");
       if (base) {
         var row = el("div", "tc-meta-row");
@@ -703,7 +774,7 @@
         row.appendChild(el("dd", "tc-meta-val", base));
         meta.appendChild(row);
       }
-      if (members) {
+      if (members && !memberProfiles) {
         var mrow = el("div", "tc-meta-row");
         mrow.appendChild(el("dt", "tc-meta-key", tr.members));
         var mval = el("dd", "tc-meta-val");
@@ -719,6 +790,8 @@
       body.appendChild(meta);
     }
 
+    if (memberProfiles) body.appendChild(memberProfiles);
+
     var linkCount = renderLinks(body, team);
 
     var videoSection = renderVideoSection(video, displayName);
@@ -727,7 +800,7 @@
     body.appendChild(makeCta(name));
     appendAux(body, name);
 
-    if (!bio && !base && !members && !linkCount && !videoSection && !safeUrl(team.photo)) {
+    if (!bio && !base && !members && !linkCount && !videoSection && !memberProfiles && !safeUrl(team.photo)) {
       body.appendChild(el("p", "tc-note", tr.missing));
     } else {
       body.appendChild(el("p", "tc-note", tr.note));

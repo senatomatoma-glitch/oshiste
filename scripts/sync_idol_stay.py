@@ -2781,11 +2781,41 @@ GENDER_NAME_RULES = (
     (re.compile(r"ボーイズ|(?<![a-z])boys?(?![a-z])|boyz|男子|少年", re.I), "male"),
 )
 TARGET_TYPES = ("idol", "artist", "character", "celebrity")
-TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links")
+TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles")
 
 
 def _team_clean(name: str) -> str:
     return re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+
+
+def _clean_member_profiles(items) -> list:
+    """memberProfiles 정제: 이름만 필수, 사진은 assets/·https만, SNS는 https만 남긴다."""
+    out = []
+    if not isinstance(items, list):
+        return out
+    for m in items:
+        if not isinstance(m, dict):
+            continue
+        name = str(m.get("name") or "").strip()
+        name_ko = str(m.get("nameKo") or "").strip()
+        if not name and not name_ko:
+            continue
+        item = {"name": name}
+        if name_ko:
+            item["nameKo"] = name_ko
+        photo = str(m.get("photo") or "").strip()
+        if photo.startswith(("assets/", "https://")):
+            item["photo"] = photo
+        for field in ("xUrl", "tiktokUrl", "instagramUrl"):
+            url = str(m.get(field) or "").strip()
+            if url.startswith("https://"):
+                item[field] = url
+        for field in ("role", "color"):
+            val = m.get(field)
+            if isinstance(val, str) and val.strip():
+                item[field] = val.strip()
+        out.append(item)
+    return out
 
 
 def load_team_profiles() -> dict:
@@ -2894,14 +2924,21 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
                 val = val.strip()
                 if not val.startswith(("assets/", "https://", "http://")):
                     val = ""
+            if opt == "memberProfiles":
+                val = _clean_member_profiles(val)
             if val not in (None, "", [], {}):
                 row[opt] = val
         # KO 표시용 이름 음역(원본 name·members 는 일본어 그대로 두고 표시 레이어만 추가)
         if has_ja(name):
             row["nameKo"] = ja_to_ko(name)
         mem = row.get("members")
-        if isinstance(mem, list) and any(has_ja(str(m)) for m in mem):
-            row["membersKo"] = [ja_to_ko(str(m)) for m in mem]
+        if isinstance(mem, list):
+            given_ko = prof.get("membersKo")
+            if (isinstance(given_ko, list) and given_ko
+                    and all(isinstance(x, str) and x.strip() and not has_ja(x) for x in given_ko)):
+                row["membersKo"] = [x.strip() for x in given_ko]
+            elif any(has_ja(str(m)) for m in mem):
+                row["membersKo"] = [ja_to_ko(str(m)) for m in mem]
         teams.append(row)
         index[key] = row
     teams.sort(key=lambda r: (-r["eventCount"], r["name"]))

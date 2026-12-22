@@ -1,0 +1,1206 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""오시스테(o-shiste) 팀 프로필 자동 수집·동기화 — 증분 배치 스크립트.
+
+목적
+----
+- `data/idol_teams.json`(1,220팀)의 빈 팀(프로필 미확보)을
+  `data/idol_team_contacts.csv`(6,344행)와 정규화 팀명(_norm_name)으로
+  **정확 매칭**해 공식 X · 공식 사이트 · YouTube · Instagram · TikTok 링크를 채운다.
+  (추측·부분일치·모호 매칭 금지. 링크가 서로 다른 중복 행이 있으면 보류.)
+- 공개 프로필 페이지(`idolwatch.jp` 그룹 페이지)와 공식 사이트(og:image / og:description)
+  에서 그룹 사진 · 소개 · 멤버 목록/멤버 사진을 **확인된 경우에만** 추출해
+  로컬 `.webp`로 저장한다(핫링크 금지).
+- 깨진 이미지 / 1×1 트래커 / SVG 아이콘 / 너무 작은 이미지는 버린다.
+- `--limit N` 으로 1회 실행에 N팀씩만 처리(증분). 처리한 팀은
+  `sync_state.json`에 `lastProfileAttemptAt`을 기록해 다음 실행에서 건너뛴다.
+  → GitHub Actions에서 하루/매주 실행해 수 일 내에 1,220팀 전수 완료.
+
+예의 / 규칙
+-----------
+- `robots.txt`를 호스트별로 확인한다(RFC 9309). Disallow면 그 요청은 건너뛴다.
+- 호스트별 요청 간격 `--delay`(기본 1.0초) + robots Crawl-delay(더 길면 그 값).
+- 타임아웃·예외는 그 팀만 실패로 기록하고 계속 진행.
+- `data/team_profiles_state/`(수집 상태 폴더)에만 쓰고, 라이브 `data/idol_teams.json`·`assets/`는 직접 수정하지 않는다.
+  산출물은 전부 `--out-dir`(기본 `data/team_profiles_state/`) 안에만 쓴다.
+
+의존성
+------
+- Python 3.10+ / `requests` / `Pillow` (GitHub Actions: `pip install requests pillow`)
+- 선택: `oshiste/scripts/idol_ja_ko.py`(있으면 멤버 이름 한국어 표기에 사용)
+
+사용 예
+-------
+  python3 scripts/sync_team_profiles.py --only "NO♡AF" --force
+  python3 scripts/sync_team_profiles.py --limit 30            # 우선순위 상위 30팀
+  python3 scripts/sync_team_profiles.py --limit 40 --retry-days 7
+  python3 scripts/sync_team_profiles.py --links-only          # 링크 매칭만(네트워크 X)
+  python3 scripts/sync_team_profiles.py --status
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.robotparser
+from collections import defaultdict
+from html import unescape
+
+import requests
+from PIL import Image
+
+try:  # 한국어 표시 음역(선택). 없으면 멤버 한국어 이름 생략.
+    _HERE0 = os.path.dirname(os.path.abspath(__file__))
+    for _p in (_HERE0,
+               os.path.join(_HERE0, "..", "..", "oshiste", "scripts"),
+               os.path.join(_HERE0, "..", "oshiste", "scripts"),
+               os.path.join(_HERE0, "..", "scripts")):
+        _p = os.path.abspath(_p)
+        if os.path.exists(os.path.join(_p, "idol_ja_ko.py")) and _p not in sys.path:
+            sys.path.insert(0, _p)
+            break
+    import idol_ja_ko as ja_ko  # type: ignore
+except Exception:  # noqa: BLE001
+    ja_ko = None
+
+JST = dt.timezone(dt.timedelta(hours=9))
+UA = "oshiste-profile-sync/1.0 (+https://senatomatoma-glitch.github.io/oshiste/)"
+PINNED_TEAMS = ["NO♡AF"]          # 최우선 처리
+RETRY_DAYS_DEFAULT = 7
+
+# --------------------------------------------------------------------------- 공통 유틸
+
+_JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\u3005]")
+_KO_RE = re.compile(r"[\uac00-\ud7a3\u3130-\u318f]")
+
+
+def has_ja(text) -> bool:
+    return bool(_JA_RE.search(str(text or "")))
+
+
+def has_ko(text) -> bool:
+    return bool(_KO_RE.search(str(text or "")))
+
+
+def norm_name(text: str) -> str:
+    """앱(sync_idol_stay._norm_name)과 동일한 규칙: NFKC 소문자 + 문자·숫자만."""
+    s = unicodedata.normalize("NFKC", text or "").lower()
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "", s)
+
+
+def to_ko(text: str):
+    if ja_ko is None:
+        return None
+    try:
+        out = ja_ko.ja_to_ko(str(text or ""))
+        return out if out and not has_ja(out) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def now_iso() -> str:
+    return dt.datetime.now(JST).replace(microsecond=0).isoformat()
+
+
+def slugify(name: str) -> str:
+    """ASCII 소문자·숫자만 남긴 슬러그. 비ASCII뿐이면 해시."""
+    key = norm_name(name)
+    ascii_part = re.sub(r"[^0-9a-z]+", "", key)
+    if len(ascii_part) >= 3:
+        return ascii_part[:48]
+    return "t" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]
+
+
+def read_json(path, default=None):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    os.replace(tmp, path)
+
+
+def clean_text(text: str, limit: int = 220) -> str:
+    t = unescape(re.sub(r"<[^>]+>", " ", str(text or "")))
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:limit].strip()
+
+
+# --------------------------------------------------------------------------- 예의 있는 HTTP
+
+class PoliteFetcher:
+    """robots.txt 준수 + 호스트별 간격을 지키는 GET/HEAD 도우미."""
+
+    def __init__(self, delay: float = 1.0, timeout: float = 20.0,
+                 max_html_bytes: int = 450_000, max_img_bytes: int = 6_000_000):
+        self.delay = max(0.0, float(delay))
+        self.timeout = float(timeout)
+        self.max_html = int(max_html_bytes)
+        self.max_img = int(max_img_bytes)
+        self.session = requests.Session()
+        self.session.headers.update({"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
+        self._last: dict[str, float] = {}
+        self._robots: dict[str, tuple[urllib.robotparser.RobotFileParser | None, float]] = {}
+        self.stats = {"requests": 0, "robots_blocked": 0, "errors": 0, "cached": 0}
+
+    # -- robots ---------------------------------------------------------
+    def _robots_for(self, host: str):
+        if host in self._robots:
+            return self._robots[host]
+        rp = None
+        crawl = 0.0
+        try:
+            self._sleep_for(host)
+            r = self.session.get(f"https://{host}/robots.txt", timeout=self.timeout)
+            self._last[host] = time.monotonic()
+            self.stats["requests"] += 1
+            if r.status_code == 200 and r.text:
+                rp = urllib.robotparser.RobotFileParser()
+                rp.parse(r.text.splitlines())
+                try:
+                    cd = rp.crawl_delay(UA.split("/")[0]) or rp.crawl_delay("*")
+                    crawl = float(cd or 0)
+                except Exception:  # noqa: BLE001
+                    crawl = 0.0
+        except Exception:  # noqa: BLE001
+            rp = None
+        self._robots[host] = (rp, crawl)
+        return self._robots[host]
+
+    def allowed(self, url: str) -> bool:
+        try:
+            u = urllib.parse.urlsplit(url)
+        except Exception:  # noqa: BLE001
+            return False
+        if not u.scheme.startswith("http") or not u.netloc:
+            return False
+        rp, _ = self._robots_for(u.netloc)
+        if rp is None:
+            return True  # robots를 못 읽으면 허용으로 본다(일반 관행)
+        try:
+            return rp.can_fetch(UA, url)
+        except Exception:  # noqa: BLE001
+            return True
+
+    def _sleep_for(self, host: str):
+        cd = self._robots.get(host, (None, 0.0))[1]
+        gap = max(self.delay, cd)
+        last = self._last.get(host)
+        if last is not None:
+            wait = gap - (time.monotonic() - last)
+            if wait > 0:
+                time.sleep(min(wait, 30.0))
+
+    # -- fetch ----------------------------------------------------------
+    def get(self, url: str, *, want: str = "html", referer: str | None = None):
+        """{'ok':True,'url':..,'status':..,'content':bytes|str,'ctype':..} 또는 {'ok':False,'error':..}"""
+        try:
+            u = urllib.parse.urlsplit(url)
+        except Exception:  # noqa: BLE001
+            return {"ok": False, "error": "bad_url"}
+        host = u.netloc
+        if not self.allowed(url):
+            self.stats["robots_blocked"] += 1
+            return {"ok": False, "error": "robots_disallowed"}
+        self._sleep_for(host)
+        limit = self.max_img if want == "image" else self.max_html
+        headers = {}
+        if referer:
+            headers["Referer"] = referer
+        try:
+            r = self.session.get(url, timeout=self.timeout, stream=True, headers=headers)
+            self._last[host] = time.monotonic()
+            self.stats["requests"] += 1
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            buf = bytearray()
+            for chunk in r.iter_content(65536):
+                if not chunk:
+                    continue
+                buf.extend(chunk)
+                if len(buf) > limit:
+                    buf = buf[:limit]
+                    break
+            final = r.url or url
+            status = r.status_code
+            r.close()
+            if status >= 400:
+                return {"ok": False, "error": f"http_{status}", "status": status, "url": final, "ctype": ctype}
+            content = bytes(buf)
+            if want != "image":
+                content = content.decode(r.encoding or "utf-8", errors="replace") if False else content.decode("utf-8", errors="ignore")
+            return {"ok": True, "status": status, "url": final, "ctype": ctype, "content": content,
+                    "truncated": len(buf) >= limit}
+        except Exception as exc:  # noqa: BLE001
+            self.stats["errors"] += 1
+            self._last[host] = time.monotonic()
+            return {"ok": False, "error": type(exc).__name__, "msg": str(exc)[:160]}
+
+    def link_check(self, url: str):
+        """링크 생존 확인. 200~399 = ok(인스타는 로그인 302). 4xx/5xx=실패.
+        robots가 막으면 robots_blocked로 기록(링크 자체는 유지하되 '미검증' 표시)."""
+        url = (url or "").strip()
+        if not url.startswith(("http://", "https://")):
+            return {"url": url, "ok": False, "error": "not_http"}
+        host = urllib.parse.urlsplit(url).netloc
+        robots_ok = self.allowed(url)
+        if not robots_ok:
+            # 콘텐츠 크롤링은 하지 않는다. 링크 생존 확인(단발, 본문 미사용)만 수행.
+            self.stats["linkcheck_no_robots"] = self.stats.get("linkcheck_no_robots", 0) + 1
+        self._sleep_for(host)
+        try:
+            r = self.session.get(url, timeout=self.timeout, stream=True, allow_redirects=False,
+                                 headers={"Range": "bytes=0-1024"})
+            self._last[host] = time.monotonic()
+            self.stats["requests"] += 1
+            status = r.status_code
+            loc = r.headers.get("Location") or ""
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            try:
+                r.close()
+            except Exception:  # noqa: BLE001
+                pass
+            ok = 200 <= status < 400
+            res = {"url": url, "ok": ok, "status": status}
+            if loc:
+                res["location"] = loc[:200]
+            if not robots_ok:
+                res["robots"] = "disallowed"
+            if host.endswith("instagram.com") and status in (301, 302, 303, 307) and "login" in loc:
+                res["note"] = "instagram_login_wall"
+            elif ok and ctype:
+                res["ctype"] = ctype.split(";")[0]
+            return res
+        except Exception as exc:  # noqa: BLE001
+            self._last[host] = time.monotonic()
+            self.stats["errors"] += 1
+            return {"url": url, "ok": False, "error": type(exc).__name__}
+
+
+# --------------------------------------------------------------------------- 파싱
+
+def _meta(html: str, key: str) -> str:
+    """<meta property=key|name=key content=...> 반환."""
+    pats = [
+        rf'<meta[^>]+(?:property|name)=["\']{re.escape(key)}["\'][^>]*>',
+        rf'<meta[^>]+content=["\'][^"\']*["\'][^>]*(?:property|name)=["\']{re.escape(key)}["\'][^>]*>',
+    ]
+    for pat in pats:
+        m = re.search(pat, html, re.I)
+        if m:
+            cm = re.search(r'content=["\']([^"\']*)["\']', m.group(0), re.I)
+            if cm:
+                return unescape(cm.group(1)).strip()
+    return ""
+
+
+def parse_idolwatch_group(html: str):
+    """idolwatch.jp/group/<id> 페이지에서 그룹 정보를 파싱한다."""
+    out = {"ogImage": _meta(html, "og:image"), "ogTitle": _meta(html, "og:title"),
+           "ogDescription": _meta(html, "og:description"), "description": "", "fields": {},
+           "links": {}, "members": [], "memberCount": None, "read": ""}
+    # 프로필 섹션
+    m = re.search(r'<p[^>]*class="[^"]*iw-g-desc[^"]*"[^>]*>(.*?)</p>', html, re.S)
+    if m:
+        out["description"] = clean_text(m.group(1), 400)
+    for dm in re.finditer(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", html, re.S):
+        k = clean_text(dm.group(1), 40)
+        v = clean_text(dm.group(2), 120)
+        if k:
+            out["fields"][k] = v
+    out["read"] = out["fields"].get("読み", "")
+    # 공식 링크 섹션
+    lm = re.search(r'<div class="iw-g-links">(.*?)</div>', html, re.S)
+    if lm:
+        for am in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', lm.group(1), re.S):
+            href = unescape(am.group(1)).strip()
+            label = clean_text(re.sub(r"<small>.*?</small>", " ", am.group(2)), 60)
+            kind = _link_kind(href, label)
+            if href.startswith("http") and kind:
+                out["links"].setdefault(kind, href)
+    # 멤버 섹션
+    mm = re.search(r'<section[^>]*id="members".*?</section>', html, re.S)
+    if mm:
+        sec = mm.group(0)
+        cm = re.search(r"のメンバー\s*(\d+)\s*人", sec)
+        if cm:
+            out["memberCount"] = int(cm.group(1))
+        for blk in re.finditer(r'<div class="iw-g-member">(.*?)(?=<div class="iw-g-member">|$)', sec, re.S):
+            b = blk.group(1)
+            nm = re.search(r'class="iw-g-member__name"[^>]*>(.*?)</span>', b, re.S)
+            if not nm:
+                continue
+            name = clean_text(nm.group(1), 60)
+            im = re.search(r'class="iw-g-member__icon"[^>]*>\s*<img[^>]+src="([^"]+)"', b)
+            photo = unescape(im.group(1)).strip() if im else ""
+            page = ""
+            pm = re.search(r'class="iw-g-member__link"[^>]*href="([^"]+)"', b) or \
+                re.search(r'href="([^"]+)"[^>]*class="iw-g-member__link"', b)
+            if pm:
+                page = unescape(pm.group(1)).strip()
+            sns = {}
+            for sm in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>', b):
+                href = unescape(sm.group(1)).strip()
+                k = _link_kind(href, "")
+                if k in ("x", "instagram", "tiktok", "youtube"):
+                    sns.setdefault(k, href)
+            out["members"].append({"name": name, "photoUrl": photo, "memberPage": page,
+                                   "xUrl": sns.get("x", ""), "instagramUrl": sns.get("instagram", ""),
+                                   "tiktokUrl": sns.get("tiktok", ""), "youtubeUrl": sns.get("youtube", "")})
+    return out
+
+
+LINK_HUB_HOSTS = ("lit.link", "linktr.ee", "lnk.to", "linktr.ee", "beacons.ai", "potofu.me",
+                  "t.co", "linkmix.co", "openlink.jp", "profilelinks.jp")
+NON_OFFICIAL_HOSTS = ("mora.jp", "music.apple.com", "open.spotify.com", "www.amazon.co.jp",
+                      "amazon.co.jp", "shop.sanrio.co.jp", "tower.jp", "recochoku.jp")
+
+
+def _host(url: str) -> str:
+    try:
+        return (urllib.parse.urlsplit(url).netloc or "").lower().removeprefix("www.")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _link_kind(href: str, label: str = "") -> str:
+    """URL/라벨로 링크 종류 판별: x|youtube|instagram|tiktok|official|link."""
+    h = _host(href)
+    lb = (label or "").lower()
+    if h in ("x.com", "twitter.com", "mobile.twitter.com"):
+        return "x"
+    if h.endswith("youtube.com") or h == "youtu.be":
+        return "youtube"
+    if h.endswith("instagram.com"):
+        return "instagram"
+    if h.endswith("tiktok.com"):
+        return "tiktok"
+    if any(h == x or h.endswith("." + x) for x in LINK_HUB_HOSTS):
+        return "link"
+    if "公式サイト" in label or "official" in lb or "site" in lb:
+        return "official"
+    return "official" if href.startswith("http") else ""
+
+
+_SOCIAL_BAD = ("intent", "share", "home", "search", "hashtag", "explore", "login", "signup",
+               "privacy", "terms", "help", "settings", "account")
+
+
+def discover_social_links(html: str):
+    """공식 사이트 HTML에서 SNS 링크를 찾는다(공유·로그인 링크 제외)."""
+    found = {}
+    pats = {
+        "x": r"https?://(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]{2,20})(?:[/?#\"']|$)",
+        "instagram": r"https?://(?:www\.)?instagram\.com/([A-Za-z0-9_.]{2,40})/?(?:[?#\"']|$)",
+        "tiktok": r"https?://(?:www\.)?tiktok\.com/@([A-Za-z0-9_.]{2,40})(?:[/?#\"']|$)",
+        "youtube": r"https?://(?:www\.)?youtube\.com/(@[A-Za-z0-9_.\-]{2,40}|channel/UC[A-Za-z0-9_\-]{10,})",
+    }
+    for kind, pat in pats.items():
+        for m in re.finditer(pat, html):
+            handle = m.group(1)
+            if any(b in handle.lower() for b in _SOCIAL_BAD):
+                continue
+            found.setdefault(kind, handle)
+    return found
+
+
+def parse_official_site(html: str, url: str):
+    """공식 사이트/링크허브에서 og:image·설명만 뽑는다(멤버 구조는 사이트마다 달라 무리하지 않음)."""
+    out = {"ogImage": _meta(html, "og:image"), "ogTitle": _meta(html, "og:title") or "",
+           "description": _meta(html, "og:description") or _meta(html, "description") or "",
+           "siteName": _meta(html, "og:site_name") or ""}
+    tm = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+    if tm and not out["ogTitle"]:
+        out["ogTitle"] = clean_text(tm.group(1), 120)
+    out["ogImage"] = unescape(out["ogImage"]).strip()
+    desc = clean_text(out["description"], 300)
+    desc = re.sub(r"[、,，\s]*(?:SNS、画像、音楽、動画、個性とスタイルを１?1?リンクに|One link to tell your story\.?)", "", desc)
+    desc = re.sub(r"[、,，\s]+$", "", desc).strip()
+    out["description"] = desc
+    return out
+
+
+# --------------------------------------------------------------------------- 이미지
+
+def _looks_like_html(b: bytes) -> bool:
+    head = b[:200].lstrip().lower()
+    return head.startswith(b"<!doctype") or head.startswith(b"<html") or head.startswith(b"<?xml") or b"<svg" in head
+
+
+def process_image(raw: bytes, *, target: int = 400, crop_square: bool = True,
+                  min_side: int = 80, max_bytes: int = 6_000_000):
+    """이미지 검증 후 webp 바이트 반환. 부적합하면 (None, reason)."""
+    if not raw:
+        return None, "empty"
+    if len(raw) > max_bytes:
+        return None, "too_large"
+    if len(raw) < 1200:
+        return None, "too_small_bytes"
+    if _looks_like_html(raw):
+        return None, "html_or_svg"
+    try:
+        im = Image.open(io.BytesIO(raw))
+        im.load()
+    except Exception as exc:  # noqa: BLE001
+        return None, f"decode_error:{type(exc).__name__}"
+    fmt = (im.format or "").upper()
+    if fmt in ("SVG", "ICO"):
+        return None, f"unsupported_format:{fmt}"
+    w, h = im.size
+    if w < min_side or h < min_side:
+        return None, f"too_small_dims:{w}x{h}"
+    if w * h < 6400:
+        return None, "tiny_pixels"
+    # 트래커/1x1/가로 배너 제외
+    ratio = max(w, h) / max(1, min(w, h))
+    if ratio > 4.0:
+        return None, f"bad_ratio:{w}x{h}"
+    # 첫 프레임(애니메이션 대비) + RGB 변환(투명은 흰 배경)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    if crop_square:
+        side = min(w, h)
+        left = (w - side) // 2
+        top = (h - side) // 2
+        im = im.crop((left, top, left + side, top + side))
+        im = im.resize((target, target), Image.LANCZOS)
+    else:
+        if w > target:
+            im = im.resize((target, int(h * target / w)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="WEBP", quality=82, method=5)
+    return buf.getvalue(), None
+
+
+# --------------------------------------------------------------------------- 메인 로직
+
+class Sync:
+    def __init__(self, args):
+        self.args = args
+        self.out_dir = os.path.abspath(args.out_dir)
+        self.img_dir = os.path.join(self.out_dir, "images")
+        os.makedirs(self.img_dir, exist_ok=True)
+        self.teams_path = os.path.abspath(args.teams)
+        self.contacts_path = os.path.abspath(args.contacts)
+        self.state_path = os.path.join(self.out_dir, "sync_state.json")
+        self.profiles_path = os.path.join(self.out_dir, "enriched_profiles.json")
+        self.links_path = os.path.join(self.out_dir, "enriched_links.json")
+        self.translations_path = os.path.join(self.out_dir, "translations.json")
+        self.report_path = os.path.join(self.out_dir, "REPORT.md")
+
+        self.fetcher = PoliteFetcher(delay=args.delay, timeout=args.timeout)
+
+        self.teams_doc = read_json(self.teams_path, {})
+        self.teams = self.teams_doc.get("teams") or []
+        self.contacts = self._load_contacts()
+        self.cidx = defaultdict(list)
+        for r in self.contacts:
+            self.cidx[norm_name(r.get("팀명", ""))].append(r)
+
+        self.state = read_json(self.state_path, {"version": 1, "teams": {}}) or {"version": 1, "teams": {}}
+        self.state.setdefault("teams", {})
+        self.profiles_doc = read_json(self.profiles_path, {"schema": 1, "teams": {}}) or {"schema": 1, "teams": {}}
+        if isinstance(self.profiles_doc.get("teams"), list):  # 리스트 저장본도 허용
+            self.profiles_doc["teams"] = {norm_name(t.get("name", "")): t for t in self.profiles_doc["teams"]}
+        self.profiles_doc.setdefault("teams", {})
+        self.translations = read_json(self.translations_path, {}) or {}
+        self.manual_sources_path = os.path.join(self.out_dir, "manual_sources.json")
+        self.manual_sources = read_json(self.manual_sources_path, {}) or {}
+        self._apply_translations()
+
+    def _apply_translations(self):
+        """translations.json(bioKo 검수 번역)을 이미 수집된 프로필에도 반영(재수집 불필요)."""
+        for key, rec in (self.profiles_doc.get("teams") or {}).items():
+            tr = self.translations.get(key) or {}
+            if tr.get("bioKo") and not has_ja(tr["bioKo"]):
+                rec["bio"] = tr["bioKo"]
+                rec["bioKoSource"] = "translations.json (사람 검수)"
+                rec.pop("bioKoPending", None)
+            if rec.get("members") and "memberNames" not in rec:
+                rec["memberNames"] = [m.get("name", "") for m in rec["members"]]
+
+    # -- 데이터 ---------------------------------------------------------
+    def _load_contacts(self):
+        with open(self.contacts_path, encoding="utf-8-sig", newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    def contact_links(self, name: str):
+        """정확 정규화 매칭 결과. {'status': 'matched'|'none'|'ambiguous', ...}"""
+        rows = self.cidx.get(norm_name(name), [])
+        if not rows:
+            return {"status": "none", "rows": []}
+        sets = []
+        for r in rows:
+            tup = tuple((r.get(k) or "").strip() for k in ("공식X", "공식사이트", "YouTube", "Instagram", "TikTok"))
+            if any(tup):
+                sets.append(tup)
+        if not sets:
+            return {"status": "name_only", "rows": rows}
+        if len(set(sets)) > 1:
+            return {"status": "ambiguous", "rows": rows, "variants": sorted(set(sets))}
+        x, site, yt, ig, tt = sets[0]
+        links = {}
+        if x:
+            links["x"] = x
+        if site:
+            links["link" if _link_kind(site) == "link" else "official"] = site
+        if yt:
+            links["youtube"] = yt
+        if ig:
+            links["instagram"] = ig
+        if tt:
+            links["tiktok"] = tt
+        group_url = ""
+        for r in rows:
+            u = (r.get("근거URL") or "").strip()
+            m = re.match(r"https?://idolwatch\.jp/group/(\d+)", u)
+            if m:
+                group_url = f"https://idolwatch.jp/group/{m.group(1)}"
+                break
+        return {"status": "matched", "rows": rows, "links": links, "groupUrl": group_url}
+
+    # -- 링크 일괄 매칭 --------------------------------------------------
+    def run_links(self):
+        blank = [t for t in self.teams if not (t.get("links") or {})]
+        matched, ambiguous, name_only = [], [], []
+        filled_teams = 0
+        for t in blank:
+            name = t.get("name", "")
+            res = self.contact_links(name)
+            if res["status"] == "matched" and res.get("links"):
+                rows = res["rows"]
+                rec = {
+                    "name": name,
+                    "teamKey": norm_name(name),
+                    "eventCount": t.get("eventCount", 0),
+                    "links": res["links"],
+                    "contactName": rows[0].get("팀명", ""),
+                    "contactRows": len(rows),
+                    "regions": sorted({r.get("지역", "") for r in rows if r.get("지역")}),
+                    "lastLive": max((r.get("최근공연일") or "" for r in rows), default=""),
+                    "events6m": max((int(r.get("6개월공연수") or 0) for r in rows), default=0),
+                    "events3m": max((int(r.get("3개월공연수") or 0) for r in rows), default=0),
+                    "evidenceUrl": res.get("groupUrl") or "https://idolwatch.jp/",
+                    "evidence": f"contacts.csv 정확 매칭(팀명 '{rows[0].get('팀명','')}' → _norm_name '{norm_name(name)}')",
+                }
+                matched.append(rec)
+                filled_teams += 1
+            elif res["status"] == "ambiguous":
+                ambiguous.append({"name": name, "teamKey": norm_name(name),
+                                  "variants": [list(v) for v in res.get("variants", [])],
+                                  "reason": "동일 정규화 팀명의 contacts 행들이 서로 다른 링크를 가짐 → 자동 채움 보류"})
+            elif res["status"] == "name_only":
+                name_only.append(name)
+        doc = {
+            "schema": 1,
+            "generatedAt": now_iso(),
+            "source": {"teams": os.path.relpath(self.teams_path, self.out_dir),
+                       "contacts": os.path.relpath(self.contacts_path, self.out_dir)},
+            "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
+            "counts": {
+                "teamsTotal": len(self.teams),
+                "alreadyProfiled": len(self.teams) - len(blank),
+                "blank": len(blank),
+                "matchedExact": len(matched),
+                "ambiguous": len(ambiguous),
+                "nameOnlyNoLinks": len(name_only),
+                "noMatch": len(blank) - len(matched) - len(ambiguous) - len(name_only),
+            },
+            "matches": matched,
+            "ambiguous": ambiguous,
+            "nameOnly": name_only,
+        }
+        write_json(self.links_path, doc)
+        print(f"[links] blank={len(blank)} matched={len(matched)} ambiguous={len(ambiguous)} name_only={len(name_only)}")
+        return doc
+
+    # -- 프로필 후보 ------------------------------------------------------
+    def _needs_profile(self, team) -> bool:
+        if team.get("photo") or team.get("bio") or team.get("members"):
+            return False  # 이미 라이브 데이터에 프로필이 있음
+        if team.get("links") and False:
+            return False
+        return True
+
+    def _recently_attempted(self, key: str) -> bool:
+        rec = self.state["teams"].get(key) or {}
+        ts = rec.get("lastProfileAttemptAt")
+        if not ts:
+            return False
+        try:
+            t = dt.datetime.fromisoformat(ts)
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=JST)
+            return (dt.datetime.now(JST) - t).total_seconds() < self.args.retry_days * 86400
+        except Exception:  # noqa: BLE001
+            return False
+
+    def select(self, limit=None, only=None):
+        by_key = {}
+        for _t in self.teams:
+            _n = _t.get("name", "")
+            if _n:
+                by_key[norm_name(_n)] = _t
+                by_key[_n] = _t
+        if only:
+            sel = []
+            for nm in only:
+                k = norm_name(nm)
+                t = by_key.get(k)
+                if t is None:
+                    # 이름 그대로(정규화 무시) 매칭 시도
+                    t = next((x for x in self.teams if x.get("name") == nm), None)
+                if t is None:
+                    print(f"[skip] 팀 없음: {nm}")
+                    continue
+                sel.append(t)
+            return sel
+        cands = [t for t in self.teams if self._needs_profile(t)]
+        pinned = [t for t in cands if t.get("name") in PINNED_TEAMS]
+        rest = [t for t in cands if t.get("name") not in PINNED_TEAMS]
+        rest.sort(key=lambda x: (-int(x.get("eventCount") or 0), str(x.get("name", ""))))
+        ordered = pinned + rest
+        fresh = [t for t in ordered if self.args.force or not self._recently_attempted(norm_name(t.get("name", "")))]
+        if limit:
+            fresh = fresh[:limit]
+        return fresh
+
+    # -- 한 팀 프로필 -----------------------------------------------------
+    def profile_team(self, team: dict):
+        name = team.get("name", "")
+        key = norm_name(name)
+        slug = slugify(name)
+        attempt_at = now_iso()
+        conn = self.contact_links(name)
+        evidence, sources = [], []
+        result = {
+            "name": name, "teamKey": key, "slug": slug,
+            "gender": team.get("gender"), "category": team.get("category"),
+            "genres": team.get("genres") or [], "target_type": team.get("target_type"),
+            "eventCount": team.get("eventCount", 0),
+            "lastProfileAttemptAt": attempt_at,
+        }
+        status = {"status": "no_source", "errors": []}
+
+        # 1) contacts.csv 링크
+        links = {}
+        if conn["status"] == "matched":
+            links.update(conn.get("links") or {})
+            sources.append("contacts.csv")
+            if conn.get("groupUrl"):
+                result["_groupUrl"] = conn["groupUrl"]
+        group_url = conn.get("groupUrl") or ""
+
+        # 1.5) manual_sources.json (사람이 공식 사이트에서 직접 확인해 넣은 보충 소스)
+        ms = self.manual_sources.get(name) or self.manual_sources.get(key) or {}
+        for _k, _u in (ms.get("links") or {}).items():
+            if _u and _k not in links:
+                links[_k] = _u
+        if ms.get("links"):
+            sources.append("manual_sources.json")
+            evidence.append(f"manual_sources: {ms.get('evidence') or ''}".strip())
+
+        # 2) idolwatch 그룹 페이지
+        iw = None
+        if group_url:
+            r = self.fetcher.get(group_url, want="html")
+            if r.get("ok"):
+                iw = parse_idolwatch_group(r["content"])
+                sources.append("idolwatch.jp")
+                evidence.append(f"idolwatch 프로필 {group_url}")
+            else:
+                status["errors"].append(f"idolwatch:{r.get('error')}")
+        if conn["status"] == "none" and conn.get("rows"):
+            # contacts에 없어도 근거URL의 그룹 페이지가 있을 수 있음
+            pass
+
+        if iw:
+            # 공식 링크 보강(idolwatch LINKS 섹션)
+            for k, v in (iw.get("links") or {}).items():
+                links.setdefault(k, v)
+            # 프로필 텍스트
+            desc = iw.get("description") or ""
+            if desc and not has_ko(desc):
+                result["bioJa"] = desc
+                result["bioJaSource"] = group_url
+            base_raw = (iw.get("fields") or {}).get("活動拠点", "")
+            base_raw = re.sub(r"（.*?）|\(.*?\)", "", base_raw).strip()
+            base = re.sub(r"(都|府|県)$", "", base_raw).strip() or base_raw
+            if base and not has_ko(base):
+                result["base"] = base
+                result["baseKo"] = PREF_KO.get(base_raw) or PREF_KO.get(base)
+            # 그룹 사진
+            if iw.get("ogImage"):
+                result["_photoCandidates"] = [("idolwatch_og", iw["ogImage"], group_url)]
+            # 멤버
+            mem = iw.get("members") or []
+            if mem:
+                result["_members"] = mem
+                result["memberCount"] = iw.get("memberCount") or len(mem)
+
+        # 3) 공식 사이트/링크허브
+        site_url = links.get("official") or links.get("link")
+        if site_url and _link_kind(site_url) != "x":
+            r = self.fetcher.get(site_url, want="html")
+            if r.get("ok"):
+                info = parse_official_site(r["content"], r["url"])
+                sources.append("official_site")
+                evidence.append(f"공식 사이트 {site_url}")
+                _ttl = (info.get("ogTitle") or "") + " " + (info.get("siteName") or "")
+                if re.search(r"(TVアニメ|アニメ|劇場版|ゲーム|映画)", _ttl) and "アイドル" not in _ttl:
+                    status["errors"].append(f"site_suspicious_title:{clean_text(_ttl, 60)}")
+                    for _k in ("official", "link"):
+                        if links.get(_k) == site_url:
+                            links.pop(_k, None)
+                elif _link_kind(site_url) not in ("link",):
+                    # 공식 사이트(자체 도메인)면 SNS 링크도 보강.
+                    # 안전 규칙: 발견한 핸들이 팀 공식 X 핸들과 일치/부분일치할 때만 채택(멤버·자매팀 계정 혼입 방지).
+                    _xh = ""
+                    _xm = re.search(r"(?:x|twitter)\.com/([A-Za-z0-9_]+)", links.get("x", ""))
+                    if _xm:
+                        _xh = re.sub(r"[^0-9a-z]", "", _xm.group(1).lower())
+                    for _kind, _h in discover_social_links(r["content"]).items():
+                        _hh = re.sub(r"[^0-9a-z]", "", _h.lstrip("@").lower())
+                        if _kind != "x" and not (_xh and len(_hh) >= 5 and (_hh == _xh or _hh in _xh or _xh in _hh)):
+                            continue
+                        if _kind not in links:
+                            if _kind == "x":
+                                links[_kind] = f"https://x.com/{_h}"
+                            elif _kind == "instagram":
+                                links[_kind] = f"https://www.instagram.com/{_h}/"
+                            elif _kind == "tiktok":
+                                links[_kind] = f"https://www.tiktok.com/@{_h}"
+                            elif _kind == "youtube":
+                                links[_kind] = (f"https://www.youtube.com/{_h}" if _h.startswith("@")
+                                                else f"https://www.youtube.com/{_h}")
+                cand = result.setdefault("_photoCandidates", [])
+                if info.get("ogImage") and _link_kind(site_url) != "link":
+                    # 링크허브(lit.link 등)의 og:image는 허브 템플릿 이미지가 많아 그룹 사진 후보로 쓰지 않는다.
+                    cand.append(("official_site_og", info["ogImage"], site_url))
+                if info.get("description") and not has_ko(info["description"]):
+                    # 공식 사이트 설명은 팀 이름이 들어간 경우에만 소개로 채택(사이트 공통 캐치프레이즈 걸러냄)
+                    _n = norm_name(name)
+                    if not result.get("bioJa") and _n and _n in norm_name(info["description"]):
+                        result["bioJa"] = info["description"]
+                        result["bioJaSource"] = site_url
+                # 공식 사이트에서 SNS 링크 보강
+                for k in ("x", "youtube", "instagram", "tiktok"):
+                    if k not in links:
+                        pass
+            else:
+                status["errors"].append(f"site:{r.get('error')}")
+
+        # 4) 링크 HTTP 확인
+        link_checks = {}
+        good_links = {}
+        for k, u in list(links.items()):
+            if not u:
+                continue
+            chk = self.fetcher.link_check(u)
+            if chk.get("ok"):
+                good_links[k] = u
+                chk["verified"] = True
+            else:
+                chk["verified"] = False
+            link_checks[k] = chk
+        if good_links:
+            result["links"] = good_links
+        if link_checks:
+            result["linkChecks"] = link_checks
+
+        # 4.5) 해시 슬러그면 사진 원본 파일명(profile_xxx.webp)에서 읽기 좋은 슬러그를 얻는다
+        if re.match(r"^t[0-9a-f]{8}$", slug):
+            for _kind, _url, _ref in (result.get("_photoCandidates") or []):
+                mfn = re.search(r"/profile_([A-Za-z0-9_\-]+)\.(?:webp|jpg|jpeg|png)", _url or "", re.I)
+                if mfn:
+                    cand_slug = re.sub(r"[^0-9a-z]+", "", mfn.group(1).lower())
+                    if len(cand_slug) >= 3:
+                        slug = cand_slug[:48]
+                        result["slug"] = slug
+                    break
+
+        # 5) 그룹 사진 다운로드
+        photo_saved = False
+        for kind, url, ref in result.get("_photoCandidates", []):
+            if photo_saved:
+                break
+            img = self.fetcher.get(url, want="image", referer=ref)
+            if not img.get("ok"):
+                status["errors"].append(f"photo:{kind}:{img.get('error')}")
+                continue
+            if not (img.get("ctype", "").startswith("image/") or True):
+                pass
+            webp, why = process_image(img["content"], target=self.args.image_size, crop_square=True)
+            if webp is None:
+                status["errors"].append(f"photo:{kind}:{why}")
+                continue
+            fn = f"{slug}.webp"
+            with open(os.path.join(self.img_dir, fn), "wb") as fh:
+                fh.write(webp)
+            result["photo"] = f"images/{fn}"
+            result["photoSourceUrl"] = url
+            result["photoSource"] = kind
+            photo_saved = True
+
+        # 6) 멤버 사진
+        members_out = []
+        for i, m in enumerate(result.pop("_members", []) or []):
+            mo = {"name": m["name"], "role": None, "color": None,
+                  "xUrl": m.get("xUrl") or None, "tiktokUrl": m.get("tiktokUrl") or None,
+                  "instagramUrl": m.get("instagramUrl") or None,
+                  "sourceUrl": m.get("memberPage") or None}
+            url = m.get("photoUrl") or ""
+            if url:
+                img = self.fetcher.get(url, want="image", referer=group_url or "")
+                if img.get("ok"):
+                    webp, why = process_image(img["content"], target=self.args.member_image_size, crop_square=True)
+                    if webp is not None:
+                        fn = f"{slug}-m{i+1}.webp"
+                        with open(os.path.join(self.img_dir, fn), "wb") as fh:
+                            fh.write(webp)
+                        mo["photo"] = f"images/{fn}"
+                        mo["photoSourceUrl"] = url
+                    else:
+                        status["errors"].append(f"member{i+1}:{why}")
+                else:
+                    status["errors"].append(f"member{i+1}:{img.get('error')}")
+            # 멤버 X 링크 생존 확인(가능하면)
+            if mo.get("xUrl"):
+                chk = self.fetcher.link_check(mo["xUrl"])
+                if not chk.get("ok") and chk.get("error") not in ("robots_disallowed",):
+                    mo["xUrlCheck"] = chk.get("status") or chk.get("error")
+            ko = to_ko(mo["name"])
+            if ko:
+                mo["nameKo"] = ko
+            members_out.append(mo)
+        if members_out:
+            result["members"] = members_out
+            result["memberNames"] = [m["name"] for m in members_out]   # 기존 앱 members(문자열 배열) 호환
+            result["membersKo"] = [m.get("nameKo") or m["name"] for m in members_out]
+
+        # 7) bioKo(사람이 검수한 번역만) — translations.json
+        tr = self.translations.get(key) or {}
+        if tr.get("bioKo") and not has_ja(tr["bioKo"]):
+            result["bio"] = tr["bioKo"]
+            result["bioKoSource"] = "translations.json (사람 검수)"
+        elif result.get("bioJa"):
+            result["bioKoPending"] = True
+
+        # 8) evidence / sources
+        result["sources"] = sources
+        result["evidence"] = " · ".join([e for e in evidence if e])
+        # 정리
+        result.pop("_photoCandidates", None)
+        result.pop("_groupUrl", None)
+
+        # 상태 판정
+        got = [bool(result.get("photo")), bool(result.get("bioJa")), bool(result.get("members")), bool(result.get("links"))]
+        score = sum(got)
+        if score == 0:
+            st = "no_source" if not status["errors"] else "failed"
+        elif score >= 2 and (result.get("photo") or result.get("members")):
+            st = "ok"
+        else:
+            st = "partial"
+        result["status"] = st
+        return result, st, status["errors"]
+
+    # -- 실행 -------------------------------------------------------------
+    def run_profiles(self, limit=None, only=None):
+        targets = self.select(limit=limit, only=only)
+        print(f"[profiles] 이번 실행 대상 {len(targets)}팀")
+        done, failed = [], []
+        for idx, t in enumerate(targets, 1):
+            name = t.get("name", "")
+            key = norm_name(name)
+            try:
+                prof, st, errs = self.profile_team(t)
+            except Exception as exc:  # noqa: BLE001
+                prof = {"name": name, "teamKey": key, "status": "failed", "lastProfileAttemptAt": now_iso()}
+                st, errs = "failed", [f"exception:{type(exc).__name__}:{exc}"]
+            prof["status"] = st
+            if st in ("ok", "partial"):
+                self.profiles_doc["teams"][key] = prof
+                done.append((name, st, prof))
+            self.state["teams"][key] = {
+                "name": name,
+                "lastProfileAttemptAt": prof.get("lastProfileAttemptAt"),
+                "lastProfileStatus": st,
+                "lastProfileSuccessAt": now_iso() if st in ("ok", "partial") else
+                    (self.state["teams"].get(key) or {}).get("lastProfileSuccessAt"),
+                "attempts": ((self.state["teams"].get(key) or {}).get("attempts") or 0) + 1,
+                "lastErrors": errs[:10],
+            }
+            print(f"  [{idx}/{len(targets)}] {name} → {st} | photo={'Y' if prof.get('photo') else '-'} "
+                  f"bio={'Y' if prof.get('bioJa') else '-'} members={len(prof.get('members') or [])} "
+                  f"links={len(prof.get('links') or {})} {('; '.join(errs[:2])) if errs else ''}", flush=True)
+            if st not in ("ok", "partial"):
+                failed.append(name)
+            # 매 팀마다 저장(긴 실행이 중단돼도 진행분 보존)
+            self._save()
+
+        self._save()
+        return targets, done, failed
+
+    def _save(self):
+        doc = {
+            "schema": 1,
+            "generatedAt": now_iso(),
+            "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
+            "sources": ["contacts.csv (data/idol_team_contacts.csv)", "idolwatch.jp group pages", "official site og:meta"],
+            "teams": self.profiles_doc["teams"],
+        }
+        write_json(self.profiles_path, doc)
+        self.state["updatedAt"] = now_iso()
+        write_json(self.state_path, self.state)
+
+    # -- 리포트 -----------------------------------------------------------
+    def write_report(self, links_doc, targets=None, done=None, failed=None):
+        prof_teams = self.profiles_doc.get("teams") or {}
+        rows = list(prof_teams.values())
+        rows.sort(key=lambda r: (-int(r.get("eventCount") or 0), r.get("name", "")))
+
+        def cnt(pred):
+            return sum(1 for r in rows if pred(r))
+
+        total_members = sum(len(r.get("members") or []) for r in rows)
+        members_with_photo = sum(1 for r in rows for m in (r.get("members") or []) if m.get("photo"))
+        with_all_member_photos = sum(1 for r in rows if r.get("members") and all(m.get("photo") for m in r["members"]))
+        lc = links_doc["counts"]
+
+        L = []
+        L.append("# 오시스테 팀 프로필 배치 — 스테이징 결과 리포트")
+        L.append("")
+        L.append(f"- 생성 시각: {now_iso()}")
+        L.append(f"- 산출물 폴더: `{self.out_dir}` (라이브 data/assets 무수정)")
+        L.append(f"- 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)")
+        L.append("")
+        L.append("## 1. contacts.csv 정확 매칭 → 공식 링크 일괄 보강 (`enriched_links.json`)")
+        L.append("")
+        L.append("| 항목 | 수 |")
+        L.append("|---|---:|")
+        L.append(f"| idol_teams.json 전체 팀 | {lc['teamsTotal']:,} |")
+        L.append(f"| 이미 프로필 있음(기존 63) | {lc['alreadyProfiled']:,} |")
+        L.append(f"| 빈 팀(링크 없음) | {lc['blank']:,} |")
+        L.append(f"| **정확 매칭으로 링크 새로 채움** | **{lc['matchedExact']:,}** |")
+        L.append(f"| 모호(중복 행 링크 충돌) 보류 | {lc['ambiguous']:,} |")
+        L.append(f"| 이름만 확인(링크 없음) | {lc['nameOnlyNoLinks']:,} |")
+        L.append(f"| contacts에 없음(매칭 불가) | {lc['noMatch']:,} |")
+        L.append("")
+        L.append("규칙: `_norm_name`(NFKC 소문자, 문자·숫자만) 완전 일치만. 부분일치·추측·퍼지 매칭 없음.")
+        if links_doc.get("ambiguous"):
+            L.append("")
+            L.append("### 보류(ambiguous)")
+            for a in links_doc["ambiguous"]:
+                L.append(f"- {a['name']} — {a['reason']} variants={a['variants']}")
+        L.append("")
+        L.append("## 2. 프로필 자동 수집 결과 (`enriched_profiles.json`, `images/*.webp`)")
+        L.append("")
+        L.append("| 항목 | 팀 수 |")
+        L.append("|---|---:|")
+        L.append(f"| 수집된 프로필(상태 ok/partial) | {len(rows):,} |")
+        L.append(f"| 그룹 사진 확보 (`images/*.webp`) | {cnt(lambda r: bool(r.get('photo'))):,} |")
+        L.append(f"| 소개(bioJa) 확보 | {cnt(lambda r: bool(r.get('bioJa'))):,} |")
+        L.append(f"| 소개(bioKo, 사람 검수) 확보 | {cnt(lambda r: bool(r.get('bio'))):,} |")
+        L.append(f"| 멤버 목록 확보 | {cnt(lambda r: bool(r.get('members'))):,} |")
+        L.append(f"| 멤버 사진 확보 팀(전원 사진) | {with_all_member_photos:,} |")
+        L.append(f"| 멤버 총원 / 사진 있는 멤버 | {total_members:,} / {members_with_photo:,} |")
+        L.append(f"| 공식 링크 1개 이상(확인분) | {cnt(lambda r: bool(r.get('links'))):,} |")
+        L.append("")
+        L.append("### 상태 분포")
+        st = defaultdict(int)
+        for r in rows:
+            st[r.get("status")] += 1
+        L.append(", ".join(f"{k}={v}" for k, v in sorted(st.items())) or "-")
+        L.append("")
+        if targets is not None:
+            L.append("### 이번 실행")
+            L.append(f"- 대상 {len(targets)}팀 · 성공(ok/partial) {len(done or [])}팀 · 실패/소스없음 {len(failed or [])}팀")
+            L.append("")
+
+        L.append("## 3. NO♡AF 결과 (최우선)")
+        noaf = prof_teams.get(norm_name("NO♡AF"))
+        if noaf:
+            L.append("```json")
+            L.append(json.dumps(noaf, ensure_ascii=False, indent=1))
+            L.append("```")
+        else:
+            L.append("- 아직 수집 안 됨 (다음 실행에서 최우선 처리)")
+        L.append("")
+
+        L.append("## 4. 수집된 팀 목록 (eventCount 순)")
+        L.append("")
+        L.append("| # | 팀 | eventCount | 상태 | 사진 | 소개JA | 소개KO | 멤버(사진/전체) | 링크 |")
+        L.append("|---:|---|---:|---|---|---|---|---|---|")
+        for i, r in enumerate(rows[:60], 1):
+            mem = r.get("members") or []
+            mp = sum(1 for m in mem if m.get("photo"))
+            L.append(f"| {i} | {r.get('name','')} | {r.get('eventCount',0)} | {r.get('status','')} | "
+                     f"{'✅' if r.get('photo') else '—'} | {'✅' if r.get('bioJa') else '—'} | "
+                     f"{'✅' if r.get('bio') else '—'} | {mp}/{len(mem)} | {len(r.get('links') or {})} |")
+        L.append("")
+        L.append("## 5. 사용법 / GitHub Actions 운영")
+        L.append("")
+        L.append("```bash")
+        L.append("pip install requests pillow")
+        L.append("python3 scripts/sync_team_profiles.py --limit 40          # 1회 40팀 증분(우선순위 순)")
+        L.append("python3 scripts/sync_team_profiles.py --only \"NO♡AF\" --force")
+        L.append("python3 scripts/sync_team_profiles.py --links-only       # 네트워크 없이 링크 매칭만")
+        L.append("python3 scripts/sync_team_profiles.py --status")
+        L.append("```")
+        L.append("")
+        L.append("- `sync_state.json`에 팀별 `lastProfileAttemptAt`을 기록, 기본 7일(`--retry-days`) 안에는 다시 시도하지 않음.")
+        L.append("- GitHub Actions: 하루 1~2회 `--limit 40` → 약 30회 실행이면 1,157팀 전수. 새 팀이 `idol_teams.json`에 추가되면 자동으로 후보에 들어감.")
+        L.append("- 호스트별 요청 간격 ≥1초(`--delay`), robots.txt 준수, 실패는 그 팀만 건너뛰고 계속.")
+        L.append("")
+        L.append("### 상태 분류 메모")
+        L.append("- `ok`: 사진/멤버/링크/소개 중 2개 이상 + (사진 또는 멤버)")
+        L.append("- `partial`: 1개만 확보")
+        L.append("- `no_source`: contacts·idolwatch·공식 사이트 어디에도 확인 가능한 소스가 없음(이름만 확인된 팀)")
+        L.append("- `failed`: 요청은 했으나 모두 실패(타임아웃 등)")
+        L.append("")
+        L.append("### 확인·검증 메모")
+        L.append("- 이미지: ≤6MB, 80px 이상, 1×1/트래커/가로·세로 배너(비율 4배 초과)/SVG/HTML 응답 제외 → PIL로 400×400(멤버 300×300) center-crop 후 WebP(품질 82) 저장. 핫링크 없음(로컬 파일). lit.link 등 링크허브의 og:image(허브 템플릿)는 그룹 사진 후보에서 제외.")
+        L.append("- 링크: GET 단발 요청으로 상태 확인(리다이렉트 미추적). 200~399 = ok만 `links`에 반영, 실패(404 등)는 `linkChecks`에만 기록. Instagram은 비로그인 시 로그인 벽(302 → `instagram_login_wall`)이라 이 경우만 302를 생존으로 인정.")
+        L.append("- robots.txt: 콘텐츠 크롤링(idolwatch 그룹 페이지·공식 사이트 HTML)은 `robots.txt` Disallow면 건너뛴다. X(x.com)처럼 `User-agent: * Disallow: /`인 호스트는 콘텐츠를 읽지 않고 링크 생존 확인용 단발 GET만 수행(`linkChecks.*.robots = disallowed` 표시).")
+        L.append("- 공식 사이트의 og:description은 팀 이름이 들어간 경우에만 소개로 채택(사이트 공통 캐치프레이즈 제외). 공식 사이트 안의 SNS 링크는 팀 공식 X 핸들과 일치/부분일치할 때만 채택(멤버·자매팀 계정 혼입 방지).")
+        L.append("- 공식 사이트 페이지 제목이 애니메이션/게임/영화 등으로 확인되면(예: Charlotte → TVアニメ 공식 사이트) 해당 링크를 링크에서 제외하고 `site_suspicious_title`로 기록.")
+        L.append("- KO 필드에는 일본어 없음(`has_ja` 검증), JA 필드에는 한글 없음(`has_ko` 검증). bioKo는 사람 검수 번역(`translations.json`)만 채움 — 없는 팀은 `bioKoPending: true`.")
+        L.append("- 멤버 `role`/`color`는 공식 확인분이 없으면 null(지어내지 않음). 멤버 사진·X는 idolwatch 멤버 페이지가 공식 프로필에서 수집한 값.")
+        L.append("")
+        L.append("## 6. 병합(배포) 안내 — 이 폴더의 수집 결과는 자동 병합되지 않음")
+        L.append("")
+        L.append("1. `images/*.webp` → `oshiste/assets/teams/`로 복사(팀 사진 `slug.webp`, 멤버 사진 `slug-mN.webp`).")
+        L.append("2. `enriched_profiles.json`의 각 팀을 `data/idol_team_profiles.json`·`data/idol_teams.json`에 병합:")
+        L.append("   - `photo` 경로는 `assets/teams/…`로 치환.")
+        L.append("   - 앱(team-card.js)은 `members`를 문자열 배열로 렌더하므로, 병합 시 `memberNames`(원문 이름)와 `membersKo`를 각각 `members`/`membersKo`로 넣고, 멤버 오브젝트(사진·X)는 별도 필드(`memberProfiles`)나 앱 개편 후 사용.")
+        L.append("3. `enriched_links.json`의 `matches[]` → 팀별 `links`에 병합(키: x/official/link/youtube/instagram/tiktok).")
+        L.append("4. `sync_state.json`은 다음 증분 실행의 `lastProfileAttemptAt` 기준이므로 스테이징 폴더째 보존(또는 저장소 추적 경로로 이동).")
+        L.append("5. GitHub Actions 샘플: `github-actions-sync-team-profiles.yml` (cron 6시간마다 `--limit 40` 증분 + 수동 실행 inputs).")
+        L.append("")
+        L.append("## 7. 한계 / 다음에 사람이 볼 것")
+        L.append("")
+        L.append("- contacts.csv에 링크가 없는 158팀(이름만 확인)과 contacts에 없는 586팀(주로 K-pop·대형 아티스트)은 자동 소스가 없다. 상위 30 중 `ちょこみんと`, `Dusk`, `MYUZAI` 외 일부는 `no_source` — 공식 사이트/공식 X를 사람이 확인해 `manual_sources.json`에 시드로 넣으면 다음 실행부터 자동 수집된다.")
+        L.append("- `manual_sources.json` 시드는 공식 사이트/공식 링크허브 HTML에서 직접 확인한 링크만 넣는다(검색결과·추정 금지).")
+        L.append("- Instagram은 비로그인 302 로그인 벽이라 HTTP 200 확인이 불가하며, 302를 생존으로 기록한다. X는 robots 상 Disallow라 단발 생존 확인만 한다.")
+        L.append("- bioKo는 자동 번역이 아니다(사람 검수 `translations.json`). 새 팀이 수집되면 `bioKoPending: true`로 남고, 검수 번역을 넣어 `--links-only`로 반영하면 된다.")
+        L.append("")
+        write_text(self.report_path, "\n".join(L) + "\n")
+
+
+def write_text(path, text):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+PREF_KO = {
+    "北海道": "홋카이도", "青森県": "아오모리", "岩手県": "이와테", "宮城県": "미야기", "秋田県": "아키타",
+    "山形県": "야마가타", "福島県": "후쿠시마", "茨城県": "이바라키", "栃木県": "도치기", "群馬県": "군마",
+    "埼玉県": "사이타마", "千葉県": "지바", "東京都": "도쿄", "神奈川県": "가나가와", "新潟県": "니가타",
+    "富山県": "도야마", "石川県": "이시카와", "福井県": "후쿠이", "山梨県": "야마나시", "長野県": "나가노",
+    "岐阜県": "기후", "静岡県": "시즈오카", "愛知県": "아이치", "三重県": "미에", "滋賀県": "시가",
+    "京都府": "교토", "大阪府": "오사카", "兵庫県": "효고", "奈良県": "나라", "和歌山県": "와카야마",
+    "鳥取県": "돗토리", "島根県": "시마네", "岡山県": "오카야마", "広島県": "히로시마", "山口県": "야마구치",
+    "徳島県": "도쿠시마", "香川県": "가가와", "愛媛県": "에히메", "高知県": "고치", "福岡県": "후쿠오카",
+    "佐賀県": "사가", "長崎県": "나가사키", "熊本県": "구마모토", "大分県": "오이타", "宮崎県": "미야자키",
+    "鹿児島県": "가고시마", "沖縄県": "오키나와",
+}
+
+
+def main(argv=None):
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    def _default(*cands):
+        for c in cands:
+            if os.path.exists(c):
+                return os.path.abspath(c)
+        return os.path.abspath(cands[0])
+
+    ap = argparse.ArgumentParser(description="오시스테 팀 프로필 자동 수집·동기화(증분 배치)")
+    ap.add_argument("--teams", default=_default(
+        os.path.join(here, "..", "data", "idol_teams.json"),
+        os.path.join(here, "..", "..", "oshiste", "data", "idol_teams.json")))
+    ap.add_argument("--contacts", default=_default(
+        os.path.join(here, "..", "data", "idol_team_contacts.csv"),
+        os.path.join(here, "..", "..", "active-idol-teams", "contacts.csv")))
+    ap.add_argument("--out-dir", default=_default(
+        os.path.join(here, "..", "data", "team_profiles_state"),
+        here))
+    ap.add_argument("--limit", type=int, default=None, help="이번 실행에서 처리할 최대 팀 수(증분)")
+    ap.add_argument("--only", default="", help="쉼표로 구분한 팀명만 처리(쿨다운 무시)")
+    ap.add_argument("--delay", type=float, default=1.0, help="호스트별 최소 요청 간격(초)")
+    ap.add_argument("--timeout", type=float, default=20.0)
+    ap.add_argument("--retry-days", type=float, default=RETRY_DAYS_DEFAULT)
+    ap.add_argument("--force", action="store_true", help="쿨다운 무시하고 다시 시도")
+    ap.add_argument("--links-only", action="store_true")
+    ap.add_argument("--profiles-only", action="store_true")
+    ap.add_argument("--status", action="store_true", help="진행 현황만 출력")
+    ap.add_argument("--image-size", type=int, default=400)
+    ap.add_argument("--member-image-size", type=int, default=300)
+    args = ap.parse_args(argv)
+
+    if not os.path.exists(args.teams):
+        ap.error(f"teams 파일 없음: {args.teams}")
+    if not os.path.exists(args.contacts):
+        ap.error(f"contacts 파일 없음: {args.contacts}")
+
+    s = Sync(args)
+
+    if args.status:
+        rows = list(s.profiles_doc.get("teams", {}).values())
+        st = defaultdict(int)
+        for r in rows:
+            st[r.get("status")] += 1
+        done_keys = set(s.profiles_doc.get("teams", {}).keys())
+        blank = [t for t in s.teams if s._needs_profile(t)]
+        attempted = s.state.get("teams", {})
+        print(json.dumps({
+            "teamsTotal": len(s.teams), "alreadyProfiledInTeams": len(s.teams) - len(blank), "blank": len(blank),
+            "profilesCollected": len(rows), "status": dict(st),
+            "attemptedKeys": len(attempted),
+            "attemptedNotCollected": len(set(attempted) - done_keys),
+            "remainingFreshCandidates": len([t for t in blank if not s._recently_attempted(norm_name(t.get("name", "")))]),
+            "updatedAt": s.state.get("updatedAt"),
+        }, ensure_ascii=False, indent=1))
+        return 0
+
+    links_doc = None
+    if not args.profiles_only or args.status:
+        links_doc = s.run_links()
+    else:
+        links_doc = read_json(s.links_path) or {"counts": {"teamsTotal": len(s.teams), "alreadyProfiled": 0,
+                                                          "blank": 0, "matchedExact": 0, "ambiguous": 0,
+                                                          "nameOnlyNoLinks": 0, "noMatch": 0}, "matches": [], "ambiguous": []}
+    targets = done = failed = None
+    if not args.links_only:
+        only = [x.strip() for x in args.only.split(",") if x.strip()] or None
+        targets, done, failed = s.run_profiles(limit=args.limit, only=only)
+    s._save()
+    s.write_report(links_doc, targets=targets, done=done, failed=failed)
+    print(f"[done] profiles={len(s.profiles_doc.get('teams', {}))} · fetch stats={s.fetcher.stats}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

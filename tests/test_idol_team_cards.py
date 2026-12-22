@@ -1,6 +1,8 @@
 """Offline checks for Oshiste lineup team profile cards (data + chips + modal assets)."""
+import csv
 import datetime
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -143,6 +145,202 @@ class TeamCardRenderTests(unittest.TestCase):
             self.assertTrue((ROOT / row["photo"]).is_file(), row["photo"])
         profiled = [t for t in doc["teams"] if t.get("photo") and t.get("links")]
         self.assertGreaterEqual(len(profiled), 20)
+
+
+class TeamProfileMergeTests(unittest.TestCase):
+    """2026-12-22 팀 프로필 자동수집 배치(NO♡AF 등 31팀 · 멤버 106명 · 링크 413매칭) 병합 검증."""
+
+    def setUp(self):
+        self.profiles = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        self.teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        self.p_by = {idol._norm_name(r["name"]): r for r in self.profiles["teams"]}
+        self.t_by = {idol._norm_name(t["name"]): t for t in self.teams_doc["teams"]}
+
+    def test_noaf_has_group_photo_bio_links_and_five_member_profiles(self):
+        key = idol._norm_name("NO♡AF")
+        team = self.t_by[key]
+        self.assertEqual(team["photo"], "assets/teams/noaf.webp")
+        self.assertTrue((ROOT / team["photo"]).is_file())
+        self.assertTrue(team["bio"])
+        self.assertTrue(team["bioJa"])
+        self.assertEqual(team["links"]["x"], "https://x.com/SKA_noaf")
+        self.assertTrue(team["links"]["youtube"].startswith("https://www.youtube.com/@"))
+        members = team["memberProfiles"]
+        self.assertEqual(len(members), 5)
+        self.assertEqual(len(team["members"]), 5)
+        self.assertEqual(len(team["membersKo"]), 5)
+        self.assertEqual(members[0]["photo"], "assets/teams/noaf-m1.webp")
+        self.assertEqual(members[0]["xUrl"], "https://x.com/miyuu_noaf")
+        for m in members:
+            self.assertTrue((ROOT / m["photo"]).is_file(), m)
+            self.assertTrue(m.get("xUrl", "").startswith("https://x.com/"), m)
+            self.assertTrue(m.get("nameKo"), m)
+        # 프로필 원본 문서에도 동일하게 들어간다
+        row = self.p_by[key]
+        self.assertEqual(len(row["memberProfiles"]), 5)
+        self.assertEqual(row["photo"], "assets/teams/noaf.webp")
+
+    def test_member_profiles_total_and_local_assets(self):
+        total = 0
+        teams = 0
+        for team in self.teams_doc["teams"]:
+            mp = team.get("memberProfiles")
+            if not mp:
+                continue
+            teams += 1
+            self.assertIsInstance(team.get("members"), list, team["name"])
+            self.assertEqual(len(team.get("membersKo") or []), len(mp), team["name"])
+            for m in mp:
+                total += 1
+                self.assertFalse(idol.has_ja(m.get("nameKo", "")), (team["name"], m))
+                self.assertFalse(idol.has_ko(m.get("name", "")), (team["name"], m))
+                self.assertTrue(m["photo"].startswith("assets/teams/"), m)
+                self.assertTrue((ROOT / m["photo"]).is_file(), m)
+                for k in ("xUrl", "tiktokUrl", "instagramUrl"):
+                    if m.get(k):
+                        self.assertTrue(m[k].startswith("https://"), (team["name"], k, m[k]))
+        self.assertGreaterEqual(teams, 26)
+        self.assertGreaterEqual(total, 106)
+
+    def test_profile_rows_are_pure_language(self):
+        for row in self.profiles["teams"]:
+            name = row["name"]
+            self.assertFalse(idol.has_ja(row.get("bio", "")), (name, "bio"))
+            self.assertFalse(idol.has_ko(row.get("bioJa", "")), (name, "bioJa"))
+            self.assertFalse(idol.has_ko(row.get("base", "")), (name, "base"))
+            self.assertFalse(idol.has_ja(row.get("baseKo", "")), (name, "baseKo"))
+            for x in (row.get("membersKo") or []):
+                self.assertFalse(idol.has_ja(x), (name, "membersKo", x))
+            for x in (row.get("members") if isinstance(row.get("members"), list) else []):
+                self.assertFalse(idol.has_ko(x), (name, "members", x))
+            for m in (row.get("memberProfiles") or []):
+                self.assertFalse(idol.has_ja(m.get("nameKo", "")), (name, "memberProfiles", m))
+                self.assertFalse(idol.has_ko(m.get("name", "")), (name, "memberProfiles", m))
+
+    def test_contact_links_merged_and_bad_links_excluded(self):
+        with_links = [t for t in self.teams_doc["teams"] if t.get("links")]
+        self.assertGreaterEqual(len(with_links), 479)
+        for t in with_links:
+            for k, u in t["links"].items():
+                self.assertTrue(u.startswith("https://"), (t["name"], k, u))
+        # http-only 공식 사이트는 https 생존 확인 후 승격
+        ws = self.t_by[idol._norm_name("WONDER SNAKE")]
+        self.assertEqual(ws["links"].get("official"), "https://wondersnake.com")
+        self.assertTrue(ws["links"].get("x"))
+        # 404 링크(mora)와 애니메이션 공식 사이트(Charlotte)는 프로필 링크에서 제외 유지
+        nova = self.t_by[idol._norm_name("超★NOVA24’")]
+        self.assertNotIn("official", nova["links"])
+        self.assertEqual(nova["links"].get("x"), "https://x.com/supernova24sr")
+        charlotte = self.t_by[idol._norm_name("Charlotte")]
+        self.assertFalse(charlotte.get("links"))
+        self.assertTrue(charlotte.get("photo"))
+
+    def test_photo_profile_count_and_public_safety(self):
+        photo = [t for t in self.teams_doc["teams"] if t.get("photo") and t.get("bio")]
+        self.assertGreaterEqual(len(photo), 91)
+        for t in photo:
+            self.assertTrue((ROOT / t["photo"]).is_file(), t["photo"])
+        self.assertEqual(self.teams_doc["counts"]["teams"], len(self.teams_doc["teams"]))
+        self.assertEqual(idol.public_safety_violations((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8")), [])
+        self.assertEqual(idol.public_safety_violations((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")), [])
+
+    def test_build_teams_doc_keeps_member_profiles_and_prefers_members_ko(self):
+        profiles = idol.load_team_profiles()
+        ev = dict(EV)
+        ev["lineup"] = ["NO♡AF"]
+        ev["artist"] = "NO♡AF"
+        now = datetime.datetime(2026, 12, 22, 13, 0, tzinfo=idol.JST)
+        doc, _ = idol.build_teams_doc([ev], profiles, now)
+        row = next(t for t in doc["teams"] if t["name"] == "NO♡AF")
+        self.assertEqual(row["photo"], "assets/teams/noaf.webp")
+        self.assertEqual(len(row["memberProfiles"]), 5)
+        self.assertEqual(row["membersKo"][0], "시즈쿠히메미유우")
+        self.assertEqual(row["links"]["x"], "https://x.com/SKA_noaf")
+
+    def test_build_teams_doc_sanitizes_member_profile_urls(self):
+        now = datetime.datetime(2026, 12, 22, 13, 0, tzinfo=idol.JST)
+        profiles = {
+            idol._norm_name("Lumi Prima"): {
+                "name": "Lumi Prima", "gender": "female", "category": "underground", "genres": [],
+                "memberProfiles": [
+                    {"name": "멤버A", "nameKo": "멤버에이", "photo": "javascript:alert(1)",
+                     "xUrl": "javascript:alert(1)", "tiktokUrl": "https://www.tiktok.com/@ok"},
+                    {"name": "", "nameKo": ""},
+                ],
+            }
+        }
+        doc, _ = idol.build_teams_doc([EV], profiles, now)
+        row = next(t for t in doc["teams"] if t["name"] == "Lumi Prima")
+        self.assertEqual(len(row["memberProfiles"]), 1)
+        m = row["memberProfiles"][0]
+        self.assertNotIn("photo", m)
+        self.assertNotIn("xUrl", m)
+        self.assertEqual(m["tiktokUrl"], "https://www.tiktok.com/@ok")
+
+    def test_team_card_js_and_css_render_member_profile_grid(self):
+        js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets" / "team-card.css").read_text(encoding="utf-8")
+        for needle in ("memberProfiles", "tc-member-profiles", "tc-mp-grid", "tc-mp-ava",
+                       "tc-mp-name", "tc-mp-x", "memberSection", "👥 멤버", "👥 メンバー"):
+            self.assertIn(needle, js + css, needle)
+        self.assertIn(".tc-mp-grid", css)
+        self.assertIn("border-radius: 50%", css)
+
+
+class AdsStatsTests(unittest.TestCase):
+    def test_ads_stats_match_public_json(self):
+        html = (ROOT / "ads.html").read_text(encoding="utf-8")
+        self.assertIn('>605<span data-ko="건" data-ja="件">건</span>', html)
+        self.assertIn('>1,220<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        self.assertIn('>91<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        for old in ('>370<', '>536<', '>43<'):
+            self.assertNotIn(old, html)
+        events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        self.assertEqual(events["summary"]["events"], 605)
+        self.assertEqual(teams["counts"]["teams"], 1220)
+        photo_bio = sum(1 for t in teams["teams"] if t.get("photo") and t.get("bio"))
+        self.assertEqual(photo_bio, 91)
+
+
+class TeamProfileAutomationInstallTests(unittest.TestCase):
+    LINK_COLS = ("공식X", "공식사이트", "Instagram", "YouTube", "TikTok", "근거URL")
+
+    def test_team_contacts_csv_is_public_links_only(self):
+        path = ROOT / "data" / "idol_team_contacts.csv"
+        self.assertTrue(path.is_file())
+        text = path.read_text(encoding="utf-8-sig")
+        header = next(csv.reader([text.splitlines()[0]]))
+        for private in ("공개메일", "문의폼", "소속사무소", "사무소문의처"):
+            self.assertNotIn(private, header)
+        self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", text))
+        self.assertIsNone(re.search(r"0\d{1,4}[-‐ー]\d{1,4}[-‐ー]\d{3,4}", text))
+        rows = list(csv.DictReader(text.splitlines()))
+        self.assertGreaterEqual(len(rows), 6000)
+        for row in rows:
+            for col in self.LINK_COLS:
+                val = (row.get(col) or "").strip()
+                if val:
+                    self.assertTrue(val.startswith("https://"), (row.get("팀명"), col, val))
+
+    def test_state_files_and_workflow_installed(self):
+        state = ROOT / "data" / "team_profiles_state"
+        for name in ("sync_state.json", "translations.json", "manual_sources.json"):
+            p = state / name
+            self.assertTrue(p.is_file(), name)
+            json.loads(p.read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "scripts" / "sync_team_profiles.py").is_file())
+        # 6시간 증분 워크플로: GitHub App workflows 권한이 없으면 저장소에 넣지 못하고
+        # 워크플로 정의는 별도 산출물로 넘긴다. 저장소에 설치된 경우에는 내용을 검증한다.
+        wf_path = ROOT / ".github" / "workflows" / "sync-team-profiles.yml"
+        if wf_path.is_file():
+            wf = wf_path.read_text(encoding="utf-8")
+            self.assertIn('cron: "23 3,9,15,21 * * *"', wf)
+            self.assertIn('--limit "$LIMIT"', wf)
+            self.assertIn("scripts/sync_team_profiles.py", wf)
+            self.assertIn("data/team_profiles_state", wf)
+            self.assertIn("data/idol_team_contacts.csv", wf)
+            self.assertIn("default: \"40\"", wf)
 
 
 if __name__ == "__main__":
