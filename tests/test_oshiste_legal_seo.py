@@ -87,10 +87,19 @@ class LegalPageTests(unittest.TestCase):
     def test_tokushoho_marks_service_as_intake_only_and_no_fake_contact(self):
         self.assertIn("판매자·결제 대행자가 아닌 정보·접수 창구", self.html)
         self.assertIn("특정상거래법", self.html)
+        # Unconfirmed phone number stays a placeholder.
         self.assertIn("확정 후 기재 예정", self.html)
-        # A placeholder must never be a made-up address or a personal address.
-        self.assertNotRegex(self.html, r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-        self.assertNotIn("mailto:", self.html)
+        # Only the user-confirmed public inquiry email is published (KO/JA label + mailto link).
+        self.assertIn('data-ko="공개 문의 메일:" data-ja="公開お問い合わせメール："', self.html)
+        self.assertIn('<a href="mailto:senatomatoma@gmail.com">senatomatoma@gmail.com</a>', self.html)
+        # Any other address or extra mailto link would be a made-up/personal contact.
+        emails = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", self.html)
+        self.assertEqual(set(emails), {"senatomatoma@gmail.com"})
+        self.assertEqual(len(emails), 2)  # mailto href + visible link text
+        self.assertEqual(self.html.count("mailto:"), 1)
+        # Phone contact is still unconfirmed: no tel link, no phone-number digits invented.
+        self.assertNotIn("tel:", self.html)
+        self.assertNotRegex(self.html, r"0\d{1,4}-\d{1,4}-\d{3,4}")
 
     def test_oshite_style_logo_font_and_ko_ja_toggle(self):
         self.assertIn('src="assets/oshiste-mark.png"', self.body)
