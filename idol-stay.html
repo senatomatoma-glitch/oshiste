@@ -556,11 +556,20 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
       margin-top: 2px;
       padding-top: 10px;
       border-top: 1.5px dashed var(--stub-line);
+    }
+
+    /* 날짜·장소 2열은 카드가 넉넉히 넓을 때만(600~759px 단일 컬럼 · 1040px~ 와이드 2컬럼).
+       좁은 카드에서 nowrap 날짜 범위가 오른쪽 회장 칼럼을 침범해 글자가 겹치던 문제를 막는다. */
+    @media (min-width: 600px) and (max-width: 759.98px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    }
+    @media (min-width: 1040px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     }
 
     .meta-item { min-width: 0; }
@@ -578,12 +587,19 @@
       color: var(--stub-ink);
       margin-top: 1px;
       overflow-wrap: anywhere;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .meta-val.mono { font-family: var(--font-mono); font-size: 12.5px; }
 
     /* 날짜 범위 스팬: 토막 안에서는 줄바꿈을 막는다 (예: '(금)'만 다음 줄로 떨어짐 방지) */
     .nw { white-space: nowrap; }
+    /* 어떤 길이의 날짜도 카드 칼럼을 넘기지 않게: 스팬이 칼럼보다 길면 그 안에서도 줄바꿈 허용 */
+    .meta-val .nw { max-width: 100%; }
+    @media (max-width: 599.98px) {
+      .meta-val .nw { white-space: normal; overflow-wrap: anywhere; }
+    }
 
     .ticket-stub {
       position: relative;
@@ -1220,6 +1236,27 @@
     .btn-ics:active { transform: scale(0.96); }
     .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
+    /* 🇰🇷 서울·부산 K-POP 카드 CTA — 난바 숙소 버튼 대신 공식 티켓으로 보낸다 */
+    .btn-ticket {
+      flex: 1 1 120px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--accent-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-ticket:active { transform: scale(0.98); opacity: 0.92; }
+    .btn-ticket:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang="ja"] .btn-ticket { font-family: var(--font-display); font-weight: 700; }
     /* 캘린더 버튼이 한 줄을 차지해도 숙소 버튼 글자가 어중간하게 줄바꿈되지 않게 통째로 다음 줄로 내린다 */
     .stub-actions .btn-airbnb { white-space: nowrap; }
     /* /OSHISTE_QUICK_ICS */
@@ -1251,7 +1288,7 @@
 
     <section class="stats" aria-label="요약">
       <div class="stat">
-        <div class="stat-num" id="stat-total">436</div>
+        <div class="stat-num" id="stat-total">456</div>
         <div class="stat-lbl">전체</div>
       </div>
       <div class="stat">
@@ -1289,6 +1326,7 @@
         <button class="chip sub" type="button" data-region="kobe">고베</button>
         <button class="chip sub" type="button" data-region="tokyo">도쿄·요코하마</button>
         <button class="chip sub" type="button" data-region="other">나고야·후쿠오카</button>
+        <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
       </div>
       <!-- OSHISTE_FILTERS_HTML -->
       <div class="filter-strip" id="gender-filters" role="group" aria-label="성별 필터">
@@ -4286,6 +4324,86 @@
             <button class="btn-detail" type="button" data-toggle="oshi-jojo-20261224">상세 · 팁</button>
             <span class="btn-airbnb full-badge">추천 숙소 마감</span>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Shinsaibashi%20Parco%20Osaka%20Japan/homes?checkin=2026-12-24&amp;checkout=2026-12-25&amp;adults=2">에어비앤비 (1박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-jypark-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="j.y. park jypark 박진영 wet 콘서트 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop j.y. park jypark 박진영 wet 콘서트 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-24" data-end="2026-12-26" data-ics-start="20261224T110000Z" data-ics-end="20261226T100000Z" data-ics-allday="0" data-ics-title-ko="J.Y. Park (박진영) — 콘서트 〈WET〉" data-ics-title-ja="J.Y. Park — コンサート〈WET〉" data-ics-loc-ko="올림픽공원 올림픽홀" data-ics-loc-ja="オリンピック公園 オリンピックホール" data-ics-desc-ko="🎤 공연: J.Y. Park (박진영) — 콘서트 〈WET〉&#10;📍 회장: 올림픽공원 올림픽홀&#10;👥 출연: J.Y. Park (박진영)&#10;🕒 시간: 12/24 20:00 · 12/25 17:00 · 12/26 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" data-ics-desc-ja="🎤 公演: J.Y. Park — コンサート〈WET〉&#10;📍 会場: オリンピック公園 オリンピックホール&#10;👥 出演: J.Y. Park&#10;🕒 時間: 12/24 20:00 · 12/25 17:00 · 12/26 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80">
+        <div class="ticket-main" data-toggle="kr-jypark-20261224">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-2</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jypark-20261224" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="J.Y. Park (박진영)" data-ja-html="J.Y. Park">J.Y. Park (박진영)</h2>
+          <p class="tour" data-ko="콘서트 〈WET〉" data-ja="コンサート〈WET〉">콘서트 〈WET〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.24(목)</span><span class="nw">–12.26(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="J.Y. Park (박진영)" aria-haspopup="dialog" title="J.Y. Park (박진영)" data-ko="J.Y. Park (박진영)" data-ja="J.Y. Park">J.Y. Park (박진영)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/24 20:00 · 12/25 17:00 · 12/26 17:00" data-ja="12/24 20:00 · 12/25 17:00 · 12/26 17:00">12/24 20:00 · 12/25 17:00 · 12/26 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="SR 165,000원 · R 143,000원 · S 121,000원" data-ja="SR 165,000ウォン・R 143,000ウォン・S 121,000ウォン">SR 165,000원 · R 143,000원 · S 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://tickets.interpark.com/goods/26014222" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL(인터파크) 예매 · SR·R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL（Interpark）販売・SR・R・S 指定席">
+              <strong>시간:</strong> 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · <strong>메모:</strong> NOL(인터파크) 예매 · SR·R·S 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-jypark-20261224" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-jypark-20261224">상세 · 팁</button>
+            <a class="btn-ticket" href="https://tickets.interpark.com/goods/26014222" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-theboyz-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="더보이즈 the boyz zeneration Ⅲ zeneration 3 서울 seoul ソウル 올림픽공원 kspo dome 2026-12-24 k-pop 더보이즈 the boyz zeneration ⅲ zeneration 3 서울 seoul 소루 올림픽공원 kspo dome 2026-12-24 k-pop" data-gender="male" data-category="major" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-24" data-end="2026-12-27" data-ics-start="20261224T103000Z" data-ics-end="20261227T090000Z" data-ics-allday="0" data-ics-title-ko="더보이즈 (THE BOYZ) — 콘서트 〈ZENERATION Ⅲ〉" data-ics-title-ja="THE BOYZ — コンサート〈ZENERATION Ⅲ〉" data-ics-loc-ko="올림픽공원 KSPO DOME" data-ics-loc-ja="KSPOドーム（オリンピック体操競技場）" data-ics-desc-ko="🎤 공연: 더보이즈 (THE BOYZ) — 콘서트 〈ZENERATION Ⅲ〉&#10;📍 회장: 올림픽공원 KSPO DOME&#10;👥 출연: 더보이즈 (THE BOYZ)&#10;🕒 시간: 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" data-ics-desc-ja="🎤 公演: THE BOYZ — コンサート〈ZENERATION Ⅲ〉&#10;📍 会場: KSPOドーム（オリンピック体操競技場）&#10;👥 出演: THE BOYZ&#10;🕒 時間: 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME">
+        <div class="ticket-main" data-toggle="kr-theboyz-20261224">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-2</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-theboyz-20261224" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="더보이즈 (THE BOYZ)" data-ja-html="THE BOYZ">더보이즈 (THE BOYZ)</h2>
+          <p class="tour" data-ko="콘서트 〈ZENERATION Ⅲ〉" data-ja="コンサート〈ZENERATION Ⅲ〉">콘서트 〈ZENERATION Ⅲ〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.24(목)</span><span class="nw">–12.27(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="더보이즈 (THE BOYZ)" aria-haspopup="dialog" title="더보이즈 (THE BOYZ)" data-ko="더보이즈 (THE BOYZ)" data-ja="THE BOYZ">더보이즈 (THE BOYZ)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="남성" data-ja="男性">남성</span><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00" data-ja="12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00">12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 198,000원" data-ja="全席 198,000ウォン">전석 198,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214321" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://x.com/officl_theboyz/status/2121166568910692475" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · 전석 198,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・全席 198,000ウォン">
+              <strong>시간:</strong> 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · 전석 198,000원
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-theboyz-20261224" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-theboyz-20261224">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214321" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -13485,6 +13603,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-jeongeunji-20261230" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul ソウル kbs arena 2026-12-30 k-pop 정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul 소루 kbs arena 2026-12-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-30" data-end="2026-12-31" data-ics-start="20261230T110000Z" data-ics-end="20261231T130000Z" data-ics-allday="0" data-ics-title-ko="정은지 (에이핑크) — 앙코르 콘서트 〈SUMMER, I : 다시, 여름〉" data-ics-title-ja="チョン・ウンジ（Apink） — アンコールコンサート〈SUMMER, I：再び、夏〉" data-ics-loc-ko="KBS ARENA" data-ics-loc-ja="KBSアリーナ" data-ics-desc-ko="🎤 공연: 정은지 (에이핑크) — 앙코르 콘서트 〈SUMMER, I : 다시, 여름〉&#10;📍 회장: KBS ARENA&#10;👥 출연: 정은지 (에이핑크)&#10;🕒 시간: 12/30 20:00 · 12/31 20:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20376%20KBS%20ARENA" data-ics-desc-ja="🎤 公演: チョン・ウンジ（Apink） — アンコールコンサート〈SUMMER, I：再び、夏〉&#10;📍 会場: KBSアリーナ&#10;👥 出演: チョン・ウンジ（Apink）&#10;🕒 時間: 12/30 20:00 · 12/31 20:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20376%20KBS%20ARENA">
+        <div class="ticket-main" data-toggle="kr-jeongeunji-20261230">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-8</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jeongeunji-20261230" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="정은지 (에이핑크)" data-ja-html="チョン・ウンジ（Apink）">정은지 (에이핑크)</h2>
+          <p class="tour" data-ko="앙코르 콘서트 〈SUMMER, I : 다시, 여름〉" data-ja="アンコールコンサート〈SUMMER, I：再び、夏〉">앙코르 콘서트 〈SUMMER, I : 다시, 여름〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.30(수)</span><span class="nw">–12.31(목)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="KBS ARENA" data-ja="KBSアリーナ">KBS ARENA</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20376%20KBS%20ARENA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="정은지 (에이핑크)" aria-haspopup="dialog" title="정은지 (에이핑크)" data-ko="정은지 (에이핑크)" data-ja="チョン・ウンジ（Apink）">정은지 (에이핑크)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/30 20:00 · 12/31 20:00" data-ja="12/30 20:00 · 12/31 20:00">12/30 20:00 · 12/31 20:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 154,000원" data-ja="全席 154,000ウォン">전석 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="KBS ARENA" data-ja="KBSアリーナ">KBS ARENA</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%20376%20KBS%20ARENA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 강서구 공항대로 376" data-ja="ソウル特別市 江西区 空港大路 376">서울특별시 강서구 공항대로 376</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.ticketlink.co.kr/product/67273" target="_blank" rel="noopener" data-ko="티켓링크 ↗" data-ja="Ticketlink ↗">티켓링크 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/30 20:00 · 12/31 20:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · 전석 154,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/30 20:00 · 12/31 20:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・全席 154,000ウォン">
+              <strong>시간:</strong> 12/30 20:00 · 12/31 20:00 · <strong>메모:</strong> Ticketlink 예매 · 전석 154,000원
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-jeongeunji-20261230" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-jeongeunji-20261230">상세 · 팁</button>
+            <a class="btn-ticket" href="https://www.ticketlink.co.kr/product/67273" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-beyond-50052" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="〈15周年〉音楽忘年会ome 아메리카무라 beyond 아메무라 osaka 2026-12-30 지하아이돌 자동수집 [stage] spot light+ ??? aym limited omendy doshilowt 焼酎芋ロックスjr. ☆比花ギャルズ☆ the disco and cabaret&#x27;s [floor] chouharata tsuwa amogen alm janken battle a-beck おけた omendy boogie dance イブニング息子。 〈15주년〉온가쿠망년회ome 아메리카무라 beyond 아메무라 osaka 2026-12-30 지하아이돌 자동수집 [stage] spot light+ ??? aym limited omendy doshilowt 쇼추우이모록쿠스jr. ☆히하나갸루즈☆ the disco and cabaret&#x27;s [floor] chouharata tsuwa amogen alm janken battle a-beck 오케타 omendy boogie dance 이부닌구무스코. " data-gender="" data-category="underground" data-genres="ダンス" data-target="idol" data-month="2026-12" data-start="2026-12-30" data-end="2026-12-30" data-ics-start="20261230T035000Z" data-ics-end="20261230T055000Z" data-ics-allday="0" data-ics-title-ko="〈15주년〉온가쿠망년회OME — 아메리카무라 BEYOND 공식 스케줄 자동 수집" data-ics-title-ja="〈15周年〉音楽忘年会OME — アメリカ村 BEYOND 公式スケジュール自動収集" data-ics-loc-ko="아메리카무라 BEYOND" data-ics-loc-ja="アメリカ村 BEYOND" data-ics-desc-ko="🎤 공연: 〈15주년〉온가쿠망년회OME — 아메리카무라 BEYOND 공식 스케줄 자동 수집&#10;📍 회장: 아메리카무라 BEYOND&#10;👥 출연: [STAGE] Spot LIGHT+, ???, AYM, LIMITED, OMENDY, DOSHILOWT, 쇼추우이모록쿠스Jr., ☆히하나갸루즈☆, THE DISCO AND CABARET&#x27;S [FLOOR] Chouharata tsuwa, AMOGEN, ALM, JANKEN BATTLE, A-beck, 오케타, OMENDY, BOOGIE DANCE, 이부닌구무스코. &#10;🕒 시간: OPEN 12:20 / START 12:50&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND" data-ics-desc-ja="🎤 公演: 〈15周年〉音楽忘年会OME — アメリカ村 BEYOND 公式スケジュール自動収集&#10;📍 会場: アメリカ村 BEYOND&#10;👥 出演: [STAGE] Spot LIGHT+, ???, AYM, LIMITED, OMENDY, DOSHILOWT, 焼酎芋ロックスJr., ☆比花ギャルズ☆, THE DISCO AND CABARET&#x27;S [FLOOR] Chouharata tsuwa, AMOGEN, ALM, JANKEN BATTLE, A-beck, おけた, OMENDY, BOOGIE DANCE, イブニング息子。&#10;🕒 時間: OPEN 12:20 / START 12:50&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND">
         <div class="ticket-main" data-toggle="auto-beyond-50052">
           <div class="ticket-row-top">
@@ -16677,6 +16835,86 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-jx-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan プサン 벡스코 bexco 2027-01-01 k-pop jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan 푸산 벡스코 bexco 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-01" data-end="2027-01-03" data-ics-start="20270101T090000Z" data-ics-end="20270103T100000Z" data-ics-allday="0" data-ics-title-ko="JX (김재중·김준수) — 2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN" data-ics-title-ja="JX（キム・ジェジュン・キム・ジュンス） — 2027 ツアーアンコールコンサート〈CORE〉in BUSAN" data-ics-loc-ko="벡스코 제1전시장 1·2홀" data-ics-loc-ja="BEXCO 第1展示場 1・2ホール" data-ics-desc-ko="🎤 공연: JX (김재중·김준수) — 2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN&#10;📍 회장: 벡스코 제1전시장 1·2홀&#10;👥 출연: JX (김재중·김준수)&#10;🕒 시간: 1/1 18:00 · 1/2 17:00 · 1/3 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" data-ics-desc-ja="🎤 公演: JX（キム・ジェジュン・キム・ジュンス） — 2027 ツアーアンコールコンサート〈CORE〉in BUSAN&#10;📍 会場: BEXCO 第1展示場 1・2ホール&#10;👥 出演: JX（キム・ジェジュン・キム・ジュンス）&#10;🕒 時間: 1/1 18:00 · 1/2 17:00 · 1/3 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94">
+        <div class="ticket-main" data-toggle="kr-jx-20270101">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-10</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jx-20270101" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="JX (김재중·김준수)" data-ja-html="JX（キム・ジェジュン・キム・ジュンス）">JX (김재중·김준수)</h2>
+          <p class="tour" data-ko="2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN" data-ja="2027 ツアーアンコールコンサート〈CORE〉in BUSAN">2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.1(금)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코 제1전시장 1·2홀" data-ja="BEXCO 第1展示場 1・2ホール">벡스코 제1전시장 1·2홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="JX (김재중·김준수)" aria-haspopup="dialog" title="JX (김재중·김준수)" data-ko="JX (김재중·김준수)" data-ja="JX（キム・ジェジュン・キム・ジュンス）">JX (김재중·김준수)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/1 18:00 · 1/2 17:00 · 1/3 17:00" data-ja="1/1 18:00 · 1/2 17:00 · 1/3 17:00">1/1 18:00 · 1/2 17:00 · 1/3 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · R 165,000원" data-ja="VIP 198,000ウォン・R 165,000ウォン">VIP 198,000원 · R 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코 제1전시장 1·2홀" data-ja="BEXCO 第1展示場 1・2ホール">벡스코 제1전시장 1·2홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26016892" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/kimjaejoong/notice/41193?hl=ko" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·R 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・R 指定席">
+              <strong>시간:</strong> 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · <strong>메모:</strong> NOL 예매 · VIP·R 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-jx-20270101" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-jx-20270101">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26016892" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-straykids-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="stray kids 스트레이 키즈 run it seoul special 서울 seoul ソウル 고척스카이돔 gocheok sky dome 高尺 2027-01-01 k-pop stray kids 스트레이 키즈 run it seoul special 서울 seoul 소루 고척스카이돔 gocheok sky dome 타카샤쿠 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-01" data-end="2027-01-02" data-ics-start="20270101T090000Z" data-ics-end="20270102T100000Z" data-ics-allday="0" data-ics-title-ko="스트레이 키즈 — 월드 투어 〈RUN IT SEOUL SPECIAL〉" data-ics-title-ja="Stray Kids — ワールドツアー〈RUN IT SEOUL SPECIAL〉" data-ics-loc-ko="고척스카이돔" data-ics-loc-ja="高尺スカイドーム" data-ics-desc-ko="🎤 공연: 스트레이 키즈 — 월드 투어 〈RUN IT SEOUL SPECIAL〉&#10;📍 회장: 고척스카이돔&#10;👥 출연: 스트레이 키즈&#10;🕒 시간: 1/1 18:00 · 1/2 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" data-ics-desc-ja="🎤 公演: Stray Kids — ワールドツアー〈RUN IT SEOUL SPECIAL〉&#10;📍 会場: 高尺スカイドーム&#10;👥 出演: Stray Kids&#10;🕒 時間: 1/1 18:00 · 1/2 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94">
+        <div class="ticket-main" data-toggle="kr-straykids-20270101">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-10</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-straykids-20270101" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="스트레이 키즈" data-ja-html="Stray Kids">스트레이 키즈</h2>
+          <p class="tour" data-ko="월드 투어 〈RUN IT SEOUL SPECIAL〉" data-ja="ワールドツアー〈RUN IT SEOUL SPECIAL〉">월드 투어 〈RUN IT SEOUL SPECIAL〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.1(금)</span><span class="nw">–1.2(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="스트레이 키즈" aria-haspopup="dialog" title="스트레이 키즈" data-ko="스트레이 키즈" data-ja="Stray Kids">스트레이 키즈</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/1 18:00 · 1/2 17:00" data-ja="1/1 18:00 · 1/2 17:00">1/1 18:00 · 1/2 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="SR 165,000원 · R 143,000원 · S 132,000원" data-ja="SR 165,000ウォン・R 143,000ウォン・S 132,000ウォン">SR 165,000원 · R 143,000원 · S 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26016788" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · SR·R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・SR・R・S 指定席">
+              <strong>시간:</strong> 1/1 18:00 · 1/2 17:00 · <strong>메모:</strong> NOL 예매 · SR·R·S 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-straykids-20270101" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-straykids-20270101">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26016788" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="portal-idol-597b372c6f" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="luvhz新年会 live house kurage luvhz luvhz신년회 live house kurage luvhz" data-gender="female" data-category="underground" data-genres="かわいい系|王道系" data-target="idol" data-month="2027-01" data-start="2027-01-01" data-end="2027-01-01" data-ics-start="20270101" data-ics-end="20270102" data-ics-allday="1" data-ics-title-ko="LuvHz신년회 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)" data-ics-title-ja="LuvHz新年会 — 全国アイドル日程ポータル自動収集（アイドル現場）" data-ics-loc-ko="LIVE HOUSE KuRaGe" data-ics-loc-ja="LIVE HOUSE KuRaGe" data-ics-desc-ko="🎤 공연: LuvHz신년회 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)&#10;📍 회장: LIVE HOUSE KuRaGe&#10;👥 출연: LuvHz&#10;🕒 시간: 공식 스케줄 확인&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=LIVE%20HOUSE%20KuRaGe%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: LuvHz新年会 — 全国アイドル日程ポータル自動収集（アイドル現場）&#10;📍 会場: LIVE HOUSE KuRaGe&#10;👥 出演: LuvHz&#10;🕒 時間: 公式スケジュール確認&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=LIVE%20HOUSE%20KuRaGe%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-597b372c6f">
           <div class="ticket-row-top">
@@ -16723,6 +16961,87 @@
             <button class="btn-detail" type="button" data-toggle="portal-idol-597b372c6f">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-01&amp;check_out=2027-01-02&amp;adults=2">★ 추천 숙소 (1실 가능)</a>
             <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Namba%20Osaka%20Japan/homes?checkin=2027-01-01&amp;checkout=2027-01-02&amp;adults=2">주변 검색</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-mamamoo-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="mamamoo 마마무 4ward finale seoul 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-02 k-pop mamamoo 마마무 4ward finale seoul 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-02" data-end="2027-01-03" data-ics-start="20270102T080000Z" data-ics-end="20270103T090000Z" data-ics-allday="0" data-ics-title-ko="마마무 — 월드 투어 [4WARD] FINALE in SEOUL" data-ics-title-ja="MAMAMOO — ワールドツアー [4WARD] FINALE in SEOUL" data-ics-loc-ko="올림픽공원 티켓링크 라이브 아레나" data-ics-loc-ja="チケットリンク・ライブアリーナ（オリンピック公園）" data-ics-desc-ko="🎤 공연: 마마무 — 월드 투어 [4WARD] FINALE in SEOUL&#10;📍 회장: 올림픽공원 티켓링크 라이브 아레나&#10;👥 출연: 마마무&#10;🕒 시간: 1/2 17:00 · 1/3 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" data-ics-desc-ja="🎤 公演: MAMAMOO — ワールドツアー [4WARD] FINALE in SEOUL&#10;📍 会場: チケットリンク・ライブアリーナ（オリンピック公園）&#10;👥 出演: MAMAMOO&#10;🕒 時間: 1/2 17:00 · 1/3 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98">
+        <div class="ticket-main" data-toggle="kr-mamamoo-20270102">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-11</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-mamamoo-20270102" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="마마무" data-ja-html="MAMAMOO">마마무</h2>
+          <p class="tour" data-ko="월드 투어 [4WARD] FINALE in SEOUL" data-ja="ワールドツアー [4WARD] FINALE in SEOUL">월드 투어 [4WARD] FINALE in SEOUL</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.2(토)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="마마무" aria-haspopup="dialog" title="마마무" data-ko="마마무" data-ja="MAMAMOO">마마무</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/2 17:00 · 1/3 16:00" data-ja="1/2 17:00 · 1/3 16:00">1/2 17:00 · 1/3 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="사운드체크석 198,000원 · 스탠딩·지정석 176,000원" data-ja="サウンドチェック席 198,000ウォン・スタンディング・指定席 176,000ウォン">사운드체크석 198,000원 · 스탠딩·지정석 176,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.ticketlink.co.kr/product/67399" target="_blank" rel="noopener" data-ko="티켓링크 ↗" data-ja="Ticketlink ↗">티켓링크 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/2 17:00 · 1/3 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · 사운드체크석·스탠딩·지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/2 17:00 · 1/3 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・サウンドチェック席・スタンディング・指定席">
+              <strong>시간:</strong> 1/2 17:00 · 1/3 16:00 · <strong>메모:</strong> Ticketlink 예매 · 사운드체크석·스탠딩·지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-mamamoo-20270102" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-mamamoo-20270102">상세 · 팁</button>
+            <a class="btn-ticket" href="https://www.ticketlink.co.kr/product/67399" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-seoeunkwang-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="서은광 seo eunkwang btob 비투비 lights on 서울 seoul ソウル 올림픽공원 올림픽홀 2027-01-02 k-pop 서은광 seo eunkwang btob 비투비 lights on 서울 seoul 소루 올림픽공원 올림픽홀 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-02" data-end="2027-01-03" data-ics-start="20270102T090000Z" data-ics-end="20270103T100000Z" data-ics-allday="0" data-ics-title-ko="서은광 (비투비) — 단독 콘서트 〈LIGHTS ON〉" data-ics-title-ja="ソ・ウングァン（BTOB） — 単独コンサート〈LIGHTS ON〉" data-ics-loc-ko="올림픽공원 올림픽홀" data-ics-loc-ja="オリンピック公園 オリンピックホール" data-ics-desc-ko="🎤 공연: 서은광 (비투비) — 단독 콘서트 〈LIGHTS ON〉&#10;📍 회장: 올림픽공원 올림픽홀&#10;👥 출연: 서은광 (비투비)&#10;🕒 시간: 1/2 18:00 · 1/3 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" data-ics-desc-ja="🎤 公演: ソ・ウングァン（BTOB） — 単独コンサート〈LIGHTS ON〉&#10;📍 会場: オリンピック公園 オリンピックホール&#10;👥 出演: ソ・ウングァン（BTOB）&#10;🕒 時間: 1/2 18:00 · 1/3 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80">
+        <div class="ticket-main" data-toggle="kr-seoeunkwang-20270102">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-11</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-seoeunkwang-20270102" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="서은광 (비투비)" data-ja-html="ソ・ウングァン（BTOB）">서은광 (비투비)</h2>
+          <p class="tour" data-ko="단독 콘서트 〈LIGHTS ON〉" data-ja="単独コンサート〈LIGHTS ON〉">단독 콘서트 〈LIGHTS ON〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.2(토)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="서은광 (비투비)" aria-haspopup="dialog" title="서은광 (비투비)" data-ko="서은광 (비투비)" data-ja="ソ・ウングァン（BTOB）">서은광 (비투비)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/2 18:00 · 1/3 17:00" data-ja="1/2 18:00 · 1/3 17:00">1/2 18:00 · 1/3 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 187,000원 · 일반 154,000원" data-ja="VIP 187,000ウォン・一般 154,000ウォン">VIP 187,000원 · 일반 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://tickets.interpark.com/goods/26017443" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/2 18:00 · 1/3 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL(인터파크) 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/2 18:00 · 1/3 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL（Interpark）販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/2 18:00 · 1/3 17:00 · <strong>메모:</strong> NOL(인터파크) 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-seoeunkwang-20270102" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-seoeunkwang-20270102">상세 · 팁</button>
+            <a class="btn-ticket" href="https://tickets.interpark.com/goods/26017443" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -18415,6 +18734,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-exokase-20270108" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul ソウル 고려대 화정체육관 hwajung 2027-01-08 k-pop exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul 소루 고려대 화정체육관 hwajung 2027-01-08 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-08" data-end="2027-01-10" data-ics-start="20270108T100000Z" data-ics-end="20270110T100000Z" data-ics-allday="0" data-ics-title-ko="EXO-KASE (카이·세훈) — 팬콘서트 투어 〈SILENT CITY〉" data-ics-title-ja="EXO-KASE（カイ・セフン） — ファンコンサートツアー〈SILENT CITY〉" data-ics-loc-ko="고려대학교 화정체육관" data-ics-loc-ja="高麗大学校 華正体育館（ファジョン・タイガードーム）" data-ics-desc-ko="🎤 공연: EXO-KASE (카이·세훈) — 팬콘서트 투어 〈SILENT CITY〉&#10;📍 회장: 고려대학교 화정체육관&#10;👥 출연: EXO-KASE (카이·세훈)&#10;🕒 시간: 1/8 19:00 · 1/9 18:00 · 1/10 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%88%EC%95%94%EB%A1%9C%20145%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%ED%99%94%EC%A0%95%EC%B2%B4%EC%9C%A1%EA%B4%80" data-ics-desc-ja="🎤 公演: EXO-KASE（カイ・セフン） — ファンコンサートツアー〈SILENT CITY〉&#10;📍 会場: 高麗大学校 華正体育館（ファジョン・タイガードーム）&#10;👥 出演: EXO-KASE（カイ・セフン）&#10;🕒 時間: 1/8 19:00 · 1/9 18:00 · 1/10 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%88%EC%95%94%EB%A1%9C%20145%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%ED%99%94%EC%A0%95%EC%B2%B4%EC%9C%A1%EA%B4%80">
+        <div class="ticket-main" data-toggle="kr-exokase-20270108">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-17</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-exokase-20270108" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="EXO-KASE (카이·세훈)" data-ja-html="EXO-KASE（カイ・セフン）">EXO-KASE (카이·세훈)</h2>
+          <p class="tour" data-ko="팬콘서트 투어 〈SILENT CITY〉" data-ja="ファンコンサートツアー〈SILENT CITY〉">팬콘서트 투어 〈SILENT CITY〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.8(금)</span><span class="nw">–1.10(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고려대학교 화정체육관" data-ja="高麗大学校 華正体育館（ファジョン・タイガードーム）">고려대학교 화정체육관</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%88%EC%95%94%EB%A1%9C%20145%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%ED%99%94%EC%A0%95%EC%B2%B4%EC%9C%A1%EA%B4%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="EXO-KASE (카이·세훈)" aria-haspopup="dialog" title="EXO-KASE (카이·세훈)" data-ko="EXO-KASE (카이·세훈)" data-ja="EXO-KASE（カイ・セフン）">EXO-KASE (카이·세훈)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/8 19:00 · 1/9 18:00 · 1/10 17:00" data-ja="1/8 19:00 · 1/9 18:00 · 1/10 17:00">1/8 19:00 · 1/9 18:00 · 1/10 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 165,000원 · 일반 143,000원" data-ja="VIP 165,000ウォン・一般 143,000ウォン">VIP 165,000원 · 일반 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고려대학교 화정체육관" data-ja="高麗大学校 華正体育館（ファジョン・タイガードーム）">고려대학교 화정체육관</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%95%88%EC%95%94%EB%A1%9C%20145%20%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%ED%99%94%EC%A0%95%EC%B2%B4%EC%9C%A1%EA%B4%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 성북구 안암로 145" data-ja="ソウル特別市 城北区 安岩路 145">서울특별시 성북구 안암로 145</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214310" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/exo/notice/40966" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · <strong>메모:</strong> Melon Ticket 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-exokase-20270108" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-exokase-20270108">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214310" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-clubdrop-57049" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="az-on新衣装お披露目単独公演「unknown hardware」 아메리카무라 drop 아메무라 osaka 2027-01-08 지하아이돌 자동수집 az-on az-on신이소공개탄도쿠공연「unknown hardware」 아메리카무라 drop 아메무라 osaka 2027-01-08 지하아이돌 자동수집 az-on" data-gender="" data-category="underground" data-genres="ロック|アイドルロック" data-target="idol" data-month="2027-01" data-start="2027-01-08" data-end="2027-01-08" data-ics-start="20270108T100000Z" data-ics-end="20270108T120000Z" data-ics-allday="0" data-ics-title-ko="AZ-ON신이소공개탄도쿠공연「UNKNOWN HARDWARE」 — 아메리카무라 DROP 공식 스케줄 자동 수집" data-ics-title-ja="AZ-ON新衣装お披露目単独公演「UNKNOWN HARDWARE」 — アメリカ村 DROP 公式スケジュール自動収集" data-ics-loc-ko="아메리카무라 DROP" data-ics-loc-ja="アメリカ村 DROP" data-ics-desc-ko="🎤 공연: AZ-ON신이소공개탄도쿠공연「UNKNOWN HARDWARE」 — 아메리카무라 DROP 공식 스케줄 자동 수집&#10;📍 회장: 아메리카무라 DROP&#10;👥 출연: AZ-ON&#10;🕒 시간: OPEN 18:30 / START 19:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP" data-ics-desc-ja="🎤 公演: AZ-ON新衣装お披露目単独公演「UNKNOWN HARDWARE」 — アメリカ村 DROP 公式スケジュール自動収集&#10;📍 会場: アメリカ村 DROP&#10;👥 出演: AZ-ON&#10;🕒 時間: OPEN 18:30 / START 19:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP">
         <div class="ticket-main" data-toggle="auto-clubdrop-57049">
           <div class="ticket-row-top">
@@ -18561,6 +18920,46 @@
             <button class="btn-detail" type="button" data-toggle="chika-minitif-20270109">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">★ 추천 숙소 (2실 가능)</a>
             <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Shinsaibashi%20Osaka%20Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2">주변 검색</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-ikon-20270109" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="ikon 아이콘 fourever homecoming fancon 서울 seoul ソウル 세종대 대양홀 daeyang hall 2027-01-09 k-pop ikon 아이콘 fourever homecoming fancon 서울 seoul 소루 세종대 대양홀 daeyang hall 2027-01-09 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-09" data-end="2027-01-10" data-ics-start="20270109T080000Z" data-ics-end="20270110T090000Z" data-ics-allday="0" data-ics-title-ko="iKON — 팬콘서트 〈FOUREVER HOMECOMING〉" data-ics-title-ja="iKON — ファンコンサート〈FOUREVER HOMECOMING〉" data-ics-loc-ko="세종대학교 대양홀" data-ics-loc-ja="世宗大学校 大陽ホール" data-ics-desc-ko="🎤 공연: iKON — 팬콘서트 〈FOUREVER HOMECOMING〉&#10;📍 회장: 세종대학교 대양홀&#10;👥 출연: iKON&#10;🕒 시간: 1/9 17:00 · 1/10 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209%20%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8C%80%EC%96%91%ED%99%80" data-ics-desc-ja="🎤 公演: iKON — ファンコンサート〈FOUREVER HOMECOMING〉&#10;📍 会場: 世宗大学校 大陽ホール&#10;👥 出演: iKON&#10;🕒 時間: 1/9 17:00 · 1/10 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209%20%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8C%80%EC%96%91%ED%99%80">
+        <div class="ticket-main" data-toggle="kr-ikon-20270109">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-18</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-ikon-20270109" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="iKON" data-ja-html="iKON">iKON</h2>
+          <p class="tour" data-ko="팬콘서트 〈FOUREVER HOMECOMING〉" data-ja="ファンコンサート〈FOUREVER HOMECOMING〉">팬콘서트 〈FOUREVER HOMECOMING〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.9(토)</span><span class="nw">–1.10(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="세종대학교 대양홀" data-ja="世宗大学校 大陽ホール">세종대학교 대양홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209%20%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8C%80%EC%96%91%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="iKON" aria-haspopup="dialog" title="iKON" data-ko="iKON" data-ja="iKON">iKON</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/9 17:00 · 1/10 16:00" data-ja="1/9 17:00 · 1/10 16:00">1/9 17:00 · 1/10 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 165,000원 · R 132,000원" data-ja="VIP 165,000ウォン・R 132,000ウォン">VIP 165,000원 · R 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="세종대학교 대양홀" data-ja="世宗大学校 大陽ホール">세종대학교 대양홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EB%8A%A5%EB%8F%99%EB%A1%9C%20209%20%EC%84%B8%EC%A2%85%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8C%80%EC%96%91%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 광진구 능동로 209" data-ja="ソウル特別市 広津区 陵洞路 209">서울특별시 광진구 능동로 209</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26017099" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/9 17:00 · 1/10 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·R 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/9 17:00 · 1/10 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・R 指定席">
+              <strong>시간:</strong> 1/9 17:00 · 1/10 16:00 · <strong>메모:</strong> NOL 예매 · VIP·R 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-ikon-20270109" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-ikon-20270109">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26017099" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -19100,6 +19499,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-nctwish-20270114" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="nct wish nctwish into the wish face our wish 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-14 k-pop nct wish nctwish into the wish face our wish 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-14 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01" data-start="2027-01-14" data-end="2027-01-16" data-ics-start="20270114T100000Z" data-ics-end="20270116T100000Z" data-ics-allday="0" data-ics-title-ko="NCT WISH — 2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉" data-ics-title-ja="NCT WISH — 2ndコンサートツアー〈INTO THE WISH：Face Our WISH〉" data-ics-loc-ko="고척스카이돔" data-ics-loc-ja="高尺スカイドーム" data-ics-desc-ko="🎤 공연: NCT WISH — 2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉&#10;📍 회장: 고척스카이돔&#10;👥 출연: NCT WISH&#10;🕒 시간: 1/14 19:00 · 1/15 18:00 · 1/16 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" data-ics-desc-ja="🎤 公演: NCT WISH — 2ndコンサートツアー〈INTO THE WISH：Face Our WISH〉&#10;📍 会場: 高尺スカイドーム&#10;👥 出演: NCT WISH&#10;🕒 時間: 1/14 19:00 · 1/15 18:00 · 1/16 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94">
+        <div class="ticket-main" data-toggle="kr-nctwish-20270114">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-23</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-nctwish-20270114" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="NCT WISH" data-ja-html="NCT WISH">NCT WISH</h2>
+          <p class="tour" data-ko="2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉" data-ja="2ndコンサートツアー〈INTO THE WISH：Face Our WISH〉">2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.14(목)</span><span class="nw">–1.16(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="NCT WISH" aria-haspopup="dialog" title="NCT WISH" data-ko="NCT WISH" data-ja="NCT WISH">NCT WISH</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="남성" data-ja="男性">남성</span><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span><span class="act-chip genre-chip" data-ko="댄스" data-ja="ダンス">댄스</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/14 19:00 · 1/15 18:00 · 1/16 17:00" data-ja="1/14 19:00 · 1/15 18:00 · 1/16 17:00">1/14 19:00 · 1/15 18:00 · 1/16 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 220,000원 · 일반 165,000원" data-ja="VIP 220,000ウォン・一般 165,000ウォン">VIP 220,000원 · 일반 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214071" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/nctwish/notice/40039" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · <strong>메모:</strong> Melon Ticket 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-nctwish-20270114" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-nctwish-20270114">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214071" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-beyond-58210" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="noreverhero vol.1 아메리카무라 beyond 아메무라 osaka 2027-01-14 지하아이돌 자동수집 phantom style rena 令和黎明期 ender:tic ベアディーコリー noreverhero vol.1 아메리카무라 beyond 아메무라 osaka 2027-01-14 지하아이돌 자동수집 phantom style rena 레이와레이메이키 ender:tic 베아디코리" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-14" data-end="2027-01-14" data-ics-start="20270114T090000Z" data-ics-end="20270114T110000Z" data-ics-allday="0" data-ics-title-ko="NorEverHero vol.1 — 아메리카무라 BEYOND 공식 스케줄 자동 수집" data-ics-title-ja="NorEverHero vol.1 — アメリカ村 BEYOND 公式スケジュール自動収集" data-ics-loc-ko="아메리카무라 BEYOND" data-ics-loc-ja="アメリカ村 BEYOND" data-ics-desc-ko="🎤 공연: NorEverHero vol.1 — 아메리카무라 BEYOND 공식 스케줄 자동 수집&#10;📍 회장: 아메리카무라 BEYOND&#10;👥 출연: Phantom Style, ReNa, 레이와레이메이키, ender:tic, 베아디코리&#10;🕒 시간: OPEN 17:30 / START 18:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND" data-ics-desc-ja="🎤 公演: NorEverHero vol.1 — アメリカ村 BEYOND 公式スケジュール自動収集&#10;📍 会場: アメリカ村 BEYOND&#10;👥 出演: Phantom Style, ReNa, 令和黎明期, ender:tic, ベアディーコリー&#10;🕒 時間: OPEN 17:30 / START 18:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND">
         <div class="ticket-main" data-toggle="auto-beyond-58210">
           <div class="ticket-row-top">
@@ -19145,6 +19584,86 @@
             <button class="btn-detail" type="button" data-toggle="auto-beyond-58210">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-14&amp;check_out=2027-01-15&amp;adults=2">★ 추천 숙소 (2실 가능)</a>
             <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Amerikamura%20Shinsaibashi%20Osaka%20Japan/homes?checkin=2027-01-14&amp;checkout=2027-01-15&amp;adults=2">주변 검색</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-leejunho-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="이준호 lee junho 2pm twilight 팬콘서트 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-15 k-pop 이준호 lee junho 2pm twilight 팬콘서트 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-15" data-end="2027-01-17" data-ics-start="20270115T103000Z" data-ics-end="20270117T090000Z" data-ics-allday="0" data-ics-title-ko="이준호 (2PM) — 팬 콘서트 〈Twilight〉" data-ics-title-ja="イ・ジュノ（2PM） — ファンコンサート〈Twilight〉" data-ics-loc-ko="올림픽공원 티켓링크 라이브 아레나" data-ics-loc-ja="チケットリンク・ライブアリーナ（オリンピック公園）" data-ics-desc-ko="🎤 공연: 이준호 (2PM) — 팬 콘서트 〈Twilight〉&#10;📍 회장: 올림픽공원 티켓링크 라이브 아레나&#10;👥 출연: 이준호 (2PM)&#10;🕒 시간: 1/15 19:30 · 1/16 18:00 · 1/17 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" data-ics-desc-ja="🎤 公演: イ・ジュノ（2PM） — ファンコンサート〈Twilight〉&#10;📍 会場: チケットリンク・ライブアリーナ（オリンピック公園）&#10;👥 出演: イ・ジュノ（2PM）&#10;🕒 時間: 1/15 19:30 · 1/16 18:00 · 1/17 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98">
+        <div class="ticket-main" data-toggle="kr-leejunho-20270115">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-24</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-leejunho-20270115" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="이준호 (2PM)" data-ja-html="イ・ジュノ（2PM）">이준호 (2PM)</h2>
+          <p class="tour" data-ko="팬 콘서트 〈Twilight〉" data-ja="ファンコンサート〈Twilight〉">팬 콘서트 〈Twilight〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.15(금)</span><span class="nw">–1.17(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="이준호 (2PM)" aria-haspopup="dialog" title="이준호 (2PM)" data-ko="이준호 (2PM)" data-ja="イ・ジュノ（2PM）">이준호 (2PM)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/15 19:30 · 1/16 18:00 · 1/17 16:00" data-ja="1/15 19:30 · 1/16 18:00 · 1/17 16:00">1/15 19:30 · 1/16 18:00 · 1/17 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="R 165,000원 · S 143,000원 · A 121,000원" data-ja="R 165,000ウォン・S 143,000ウォン・A 121,000ウォン">R 165,000원 · S 143,000원 · A 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.ticketlink.co.kr/product/67259" target="_blank" rel="noopener" data-ko="티켓링크 ↗" data-ja="Ticketlink ↗">티켓링크 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · R·S·A 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・R・S・A 指定席">
+              <strong>시간:</strong> 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · <strong>메모:</strong> Ticketlink 예매 · R·S·A 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-leejunho-20270115" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-leejunho-20270115">상세 · 팁</button>
+            <a class="btn-ticket" href="https://www.ticketlink.co.kr/product/67259" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-taeyeon-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-15 k-pop taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul 소루 올림픽공원 kspo dome 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-15" data-end="2027-01-17" data-ics-start="20270115T100000Z" data-ics-end="20270117T100000Z" data-ics-allday="0" data-ics-title-ko="태연 (소녀시대) — 콘서트 〈F.L.Y. in Seoul〉" data-ics-title-ja="テヨン（少女時代） — コンサート〈F.L.Y. in Seoul〉" data-ics-loc-ko="올림픽공원 KSPO DOME" data-ics-loc-ja="KSPOドーム（オリンピック体操競技場）" data-ics-desc-ko="🎤 공연: 태연 (소녀시대) — 콘서트 〈F.L.Y. in Seoul〉&#10;📍 회장: 올림픽공원 KSPO DOME&#10;👥 출연: 태연 (소녀시대)&#10;🕒 시간: 1/15 19:00 · 1/16 17:00 · 1/17 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" data-ics-desc-ja="🎤 公演: テヨン（少女時代） — コンサート〈F.L.Y. in Seoul〉&#10;📍 会場: KSPOドーム（オリンピック体操競技場）&#10;👥 出演: テヨン（少女時代）&#10;🕒 時間: 1/15 19:00 · 1/16 17:00 · 1/17 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME">
+        <div class="ticket-main" data-toggle="kr-taeyeon-20270115">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-24</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-taeyeon-20270115" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="태연 (소녀시대)" data-ja-html="テヨン（少女時代）">태연 (소녀시대)</h2>
+          <p class="tour" data-ko="콘서트 〈F.L.Y. in Seoul〉" data-ja="コンサート〈F.L.Y. in Seoul〉">콘서트 〈F.L.Y. in Seoul〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.15(금)</span><span class="nw">–1.17(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="태연 (소녀시대)" aria-haspopup="dialog" title="태연 (소녀시대)" data-ko="태연 (소녀시대)" data-ja="テヨン（少女時代）">태연 (소녀시대)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/15 19:00 · 1/16 17:00 · 1/17 17:00" data-ja="1/15 19:00 · 1/16 17:00 · 1/17 17:00">1/15 19:00 · 1/16 17:00 · 1/17 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 165,000원" data-ja="全席 165,000ウォン">전석 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214353" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/taeyeon/notice/41091" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · 전석 165,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・全席 165,000ウォン">
+              <strong>시간:</strong> 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · 전석 165,000원
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-taeyeon-20270115" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-taeyeon-20270115">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214353" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -19441,6 +19960,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-lucy-nflying-20270116" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="lucy 엔플라잉 n.flying nflying first track busan 부산 プサン 벡스코 bexco 2027-01-16 k-pop lucy 엔플라잉 n.flying nflying first track busan 부산 푸산 벡스코 bexco 2027-01-16 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-16" data-end="2027-01-16" data-ics-start="20270116T093000Z" data-ics-end="20270116T113000Z" data-ics-allday="0" data-ics-title-ko="LUCY × 엔플라잉 — First Track #1 LUCY &amp; N.Flying [Busan]" data-ics-title-ja="LUCY × N.Flying — First Track #1 LUCY &amp; N.Flying [Busan]" data-ics-loc-ko="벡스코" data-ics-loc-ja="BEXCO（ベクスコ）" data-ics-desc-ko="🎤 공연: LUCY × 엔플라잉 — First Track #1 LUCY &amp; N.Flying [Busan]&#10;📍 회장: 벡스코&#10;👥 출연: LUCY × 엔플라잉&#10;🕒 시간: 1/16 18:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" data-ics-desc-ja="🎤 公演: LUCY × N.Flying — First Track #1 LUCY &amp; N.Flying [Busan]&#10;📍 会場: BEXCO（ベクスコ）&#10;👥 出演: LUCY × N.Flying&#10;🕒 時間: 1/16 18:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94">
+        <div class="ticket-main" data-toggle="kr-lucy-nflying-20270116">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-25</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-lucy-nflying-20270116" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="LUCY × 엔플라잉" data-ja-html="LUCY × N.Flying">LUCY × 엔플라잉</h2>
+          <p class="tour" data-ko="First Track #1 LUCY &amp; N.Flying [Busan]" data-ja="First Track #1 LUCY &amp; N.Flying [Busan]">First Track #1 LUCY &amp; N.Flying [Busan]</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.16(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코" data-ja="BEXCO（ベクスコ）">벡스코</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="LUCY × 엔플라잉" aria-haspopup="dialog" title="LUCY × 엔플라잉" data-ko="LUCY × 엔플라잉" data-ja="LUCY × N.Flying">LUCY × 엔플라잉</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/16 18:30" data-ja="1/16 18:30">1/16 18:30</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="R 132,000원 · S 121,000원" data-ja="R 132,000ウォン・S 121,000ウォン">R 132,000원 · S 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코" data-ja="BEXCO（ベクスコ）">벡스코</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.ticketlink.co.kr/product/67625" target="_blank" rel="noopener" data-ko="티켓링크 ↗" data-ja="Ticketlink ↗">티켓링크 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/16 18:30 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/16 18:30 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・R・S 指定席">
+              <strong>시간:</strong> 1/16 18:30 · <strong>메모:</strong> Ticketlink 예매 · R·S 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-lucy-nflying-20270116" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-lucy-nflying-20270116">상세 · 팁</button>
+            <a class="btn-ticket" href="https://www.ticketlink.co.kr/product/67625" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket" data-id="andteam-osaka-20270119" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan tour 그랜드 큐브 오사카 오사카 osaka 2027-01-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-01" data-start="2027-01-19" data-end="2027-01-20" data-ics-start="20270119" data-ics-end="20270121" data-ics-allday="1" data-ics-title-ko="&amp;TEAM — JAPAN TOUR" data-ics-title-ja="&amp;TEAM — JAPAN TOUR" data-ics-loc-ko="그랜드 큐브 오사카" data-ics-loc-ja="グランキューブ大阪（大阪国際会議場）" data-ics-desc-ko="🎤 공연: &amp;TEAM — JAPAN TOUR&#10;📍 회장: 그랜드 큐브 오사카&#10;🕒 시간: 공식 안내 확인&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E4%B8%AD%E4%B9%8B%E5%B3%B65-3-51%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%96%E5%A4%A7%E9%98%AA%EF%BC%88%E5%A4%A7%E9%98%AA%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0%E5%A0%B4%EF%BC%89" data-ics-desc-ja="🎤 公演: &amp;TEAM — JAPAN TOUR&#10;📍 会場: グランキューブ大阪（大阪国際会議場）&#10;🕒 時間: 公式案内を確認&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E4%B8%AD%E4%B9%8B%E5%B3%B65-3-51%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%96%E5%A4%A7%E9%98%AA%EF%BC%88%E5%A4%A7%E9%98%AA%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0%E5%A0%B4%EF%BC%89">
         <div class="ticket-main" data-toggle="andteam-osaka-20270119">
           <div class="ticket-row-top">
@@ -19638,6 +20197,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-plave-20270122" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="plave 플레이브 keep it manic encore 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-22 k-pop plave 플레이브 keep it manic encore 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-22 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-22" data-end="2027-01-24" data-ics-start="20270122T100000Z" data-ics-end="20270124T100000Z" data-ics-allday="0" data-ics-title-ko="PLAVE — 월드 투어 [KEEP IT MANIC] 앙코르" data-ics-title-ja="PLAVE — ワールドツアー [KEEP IT MANIC] アンコール" data-ics-loc-ko="고척스카이돔" data-ics-loc-ja="高尺スカイドーム" data-ics-desc-ko="🎤 공연: PLAVE — 월드 투어 [KEEP IT MANIC] 앙코르&#10;📍 회장: 고척스카이돔&#10;👥 출연: PLAVE&#10;🕒 시간: 1/22 19:00 · 1/23 18:00 · 1/24 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" data-ics-desc-ja="🎤 公演: PLAVE — ワールドツアー [KEEP IT MANIC] アンコール&#10;📍 会場: 高尺スカイドーム&#10;👥 出演: PLAVE&#10;🕒 時間: 1/22 19:00 · 1/23 18:00 · 1/24 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94">
+        <div class="ticket-main" data-toggle="kr-plave-20270122">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-31</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-plave-20270122" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="PLAVE" data-ja-html="PLAVE">PLAVE</h2>
+          <p class="tour" data-ko="월드 투어 [KEEP IT MANIC] 앙코르" data-ja="ワールドツアー [KEEP IT MANIC] アンコール">월드 투어 [KEEP IT MANIC] 앙코르</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.22(금)</span><span class="nw">–1.24(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="PLAVE" aria-haspopup="dialog" title="PLAVE" data-ko="PLAVE" data-ja="PLAVE">PLAVE</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/22 19:00 · 1/23 18:00 · 1/24 17:00" data-ja="1/22 19:00 · 1/23 18:00 · 1/24 17:00">1/22 19:00 · 1/23 18:00 · 1/24 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · 일반 154,000원" data-ja="VIP 198,000ウォン・一般 154,000ウォン">VIP 198,000원 · 일반 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B2%BD%EC%9D%B8%EB%A1%9C%20430%20%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26016784" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/plave/notice/41168" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · <strong>메모:</strong> NOL 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-plave-20270122" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-plave-20270122">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26016784" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-beyond-54826" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="超生誕祭 -taichi birthday live- 아메리카무라 beyond 아메무라 osaka 2027-01-22 지하아이돌 자동수집 velle.j 초우생탄제 -taichi birthday live- 아메리카무라 beyond 아메무라 osaka 2027-01-22 지하아이돌 자동수집 velle.j" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-22" data-end="2027-01-22" data-ics-start="20270122T093000Z" data-ics-end="20270122T113000Z" data-ics-allday="0" data-ics-title-ko="초우생탄제 -TAICHI BIRTHDAY LIVE- — 아메리카무라 BEYOND 공식 스케줄 자동 수집" data-ics-title-ja="超生誕祭 -TAICHI BIRTHDAY LIVE- — アメリカ村 BEYOND 公式スケジュール自動収集" data-ics-loc-ko="아메리카무라 BEYOND" data-ics-loc-ja="アメリカ村 BEYOND" data-ics-desc-ko="🎤 공연: 초우생탄제 -TAICHI BIRTHDAY LIVE- — 아메리카무라 BEYOND 공식 스케줄 자동 수집&#10;📍 회장: 아메리카무라 BEYOND&#10;👥 출연: VELLE.J&#10;🕒 시간: OPEN 18:00 / START 18:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND" data-ics-desc-ja="🎤 公演: 超生誕祭 -TAICHI BIRTHDAY LIVE- — アメリカ村 BEYOND 公式スケジュール自動収集&#10;📍 会場: アメリカ村 BEYOND&#10;👥 出演: VELLE.J&#10;🕒 時間: OPEN 18:00 / START 18:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND">
         <div class="ticket-main" data-toggle="auto-beyond-54826">
           <div class="ticket-row-top">
@@ -19782,6 +20381,46 @@
             <button class="btn-detail" type="button" data-toggle="auto-zeela-54421">상세 · 팁</button>
             <span class="btn-airbnb full-badge">추천 숙소 마감</span>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Umeda%20Osaka%20Japan/homes?checkin=2027-01-22&amp;checkout=2027-01-23&amp;adults=2">에어비앤비 (1박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-superjunior83z-20270123" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 プサン kbs 부산홀 2027-01-23 k-pop super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 푸산 kbs 부산홀 2027-01-23 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-23" data-end="2027-01-24" data-ics-start="20270123T100000Z" data-ics-end="20270124T090000Z" data-ics-allday="0" data-ics-title-ko="슈퍼주니어-83z (이특·희철) — 팬콘서트 투어 [1983] in BUSAN" data-ics-title-ja="SUPER JUNIOR-83z（イトゥク・ヒチョル） — ファンコンサートツアー [1983] in BUSAN" data-ics-loc-ko="KBS 부산홀" data-ics-loc-ja="KBS釜山ホール" data-ics-desc-ko="🎤 공연: 슈퍼주니어-83z (이특·희철) — 팬콘서트 투어 [1983] in BUSAN&#10;📍 회장: KBS 부산홀&#10;👥 출연: 슈퍼주니어-83z (이특·희철)&#10;🕒 시간: 1/23 19:00 · 1/24 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%A1%9C%20429%20KBS%20%EB%B6%80%EC%82%B0%ED%99%80" data-ics-desc-ja="🎤 公演: SUPER JUNIOR-83z（イトゥク・ヒチョル） — ファンコンサートツアー [1983] in BUSAN&#10;📍 会場: KBS釜山ホール&#10;👥 出演: SUPER JUNIOR-83z（イトゥク・ヒチョル）&#10;🕒 時間: 1/23 19:00 · 1/24 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%A1%9C%20429%20KBS%20%EB%B6%80%EC%82%B0%ED%99%80">
+        <div class="ticket-main" data-toggle="kr-superjunior83z-20270123">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-32</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-superjunior83z-20270123" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="슈퍼주니어-83z (이특·희철)" data-ja-html="SUPER JUNIOR-83z（イトゥク・ヒチョル）">슈퍼주니어-83z (이특·희철)</h2>
+          <p class="tour" data-ko="팬콘서트 투어 [1983] in BUSAN" data-ja="ファンコンサートツアー [1983] in BUSAN">팬콘서트 투어 [1983] in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.23(토)</span><span class="nw">–1.24(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="KBS 부산홀" data-ja="KBS釜山ホール">KBS 부산홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%A1%9C%20429%20KBS%20%EB%B6%80%EC%82%B0%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="슈퍼주니어-83z (이특·희철)" aria-haspopup="dialog" title="슈퍼주니어-83z (이특·희철)" data-ko="슈퍼주니어-83z (이특·희철)" data-ja="SUPER JUNIOR-83z（イトゥク・ヒチョル）">슈퍼주니어-83z (이특·희철)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/23 19:00 · 1/24 16:00" data-ja="1/23 19:00 · 1/24 16:00">1/23 19:00 · 1/24 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="1983석 154,000원 · 일반석 132,000원" data-ja="1983席 154,000ウォン・一般席 132,000ウォン">1983석 154,000원 · 일반석 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="KBS 부산홀" data-ja="KBS釜山ホール">KBS 부산홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%88%98%EC%98%81%EB%A1%9C%20429%20KBS%20%EB%B6%80%EC%82%B0%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="부산광역시 수영구 수영로 429" data-ja="釜山広域市 水営区 水営路 429">부산광역시 수영구 수영로 429</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214290" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://weverse.io/superjunior/notice/40886" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/23 19:00 · 1/24 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · 1983석·일반석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/23 19:00 · 1/24 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・1983席・一般席">
+              <strong>시간:</strong> 1/23 19:00 · 1/24 16:00 · <strong>메모:</strong> Melon Ticket 예매 · 1983석·일반석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-superjunior83z-20270123" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-superjunior83z-20270123">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214290" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -20074,6 +20713,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-ive-20270129" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="ive 아이브 show what i am encore 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-29 k-pop ive 아이브 show what i am encore 서울 seoul 소루 올림픽공원 kspo dome 2027-01-29 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-29" data-end="2027-01-31" data-ics-start="20270129T103000Z" data-ics-end="20270131T090000Z" data-ics-allday="0" data-ics-title-ko="아이브 — 월드 투어 〈SHOW WHAT I AM〉 앙코르" data-ics-title-ja="IVE — ワールドツアー〈SHOW WHAT I AM〉アンコール" data-ics-loc-ko="올림픽공원 KSPO DOME" data-ics-loc-ja="KSPOドーム（オリンピック体操競技場）" data-ics-desc-ko="🎤 공연: 아이브 — 월드 투어 〈SHOW WHAT I AM〉 앙코르&#10;📍 회장: 올림픽공원 KSPO DOME&#10;👥 출연: 아이브&#10;🕒 시간: 1/29 19:30 · 1/30 18:00 · 1/31 16:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" data-ics-desc-ja="🎤 公演: IVE — ワールドツアー〈SHOW WHAT I AM〉アンコール&#10;📍 会場: KSPOドーム（オリンピック体操競技場）&#10;👥 出演: IVE&#10;🕒 時間: 1/29 19:30 · 1/30 18:00 · 1/31 16:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME">
+        <div class="ticket-main" data-toggle="kr-ive-20270129">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-38</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-ive-20270129" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="아이브" data-ja-html="IVE">아이브</h2>
+          <p class="tour" data-ko="월드 투어 〈SHOW WHAT I AM〉 앙코르" data-ja="ワールドツアー〈SHOW WHAT I AM〉アンコール">월드 투어 〈SHOW WHAT I AM〉 앙코르</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.29(금)</span><span class="nw">–1.31(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="아이브" aria-haspopup="dialog" title="아이브" data-ko="아이브" data-ja="IVE">아이브</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/29 19:30 · 1/30 18:00 · 1/31 16:00" data-ja="1/29 19:30 · 1/30 18:00 · 1/31 16:00">1/29 19:30 · 1/30 18:00 · 1/31 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · 일반 154,000원 · 시야제한석 154,000원" data-ja="VIP 198,000ウォン・一般 154,000ウォン・視野制限席 154,000ウォン">VIP 198,000원 · 일반 154,000원 · 시야제한석 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticket.melon.com/performance/index.htm?prodId=214368" target="_blank" rel="noopener" data-ko="멜론 티켓 ↗" data-ja="Melon Ticket ↗">멜론 티켓 ↗</a><a class="info-chip ticket-chip" href="https://berriz.in/ko/IVE/notice/2962/" target="_blank" rel="noopener" data-ko="공식 공지 ↗" data-ja="公式お知らせ ↗">공식 공지 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · VIP·일반·시야제한석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・VIP・一般・視野制限席">
+              <strong>시간:</strong> 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · VIP·일반·시야제한석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-ive-20270129" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-ive-20270129">상세 · 팁</button>
+            <a class="btn-ticket" href="https://ticket.melon.com/performance/index.htm?prodId=214368" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-clubdrop-55439" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="ziyola再始動主催 「e.d.e.n」 아메리카무라 drop 아메무라 osaka 2027-01-29 지하아이돌 자동수집 ziyola last scream dayz subliminals 羅刹 ziyola사이시도주최 「e.d.e.n」 아메리카무라 drop 아메무라 osaka 2027-01-29 지하아이돌 자동수집 ziyola last scream dayz subliminals 라세츠" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-29" data-end="2027-01-29" data-ics-start="20270129T093000Z" data-ics-end="20270129T113000Z" data-ics-allday="0" data-ics-title-ko="ZIYOLA사이시도주최 「E.D.E.N」 — 아메리카무라 DROP 공식 스케줄 자동 수집" data-ics-title-ja="ZIYOLA再始動主催 「E.D.E.N」 — アメリカ村 DROP 公式スケジュール自動収集" data-ics-loc-ko="아메리카무라 DROP" data-ics-loc-ja="アメリカ村 DROP" data-ics-desc-ko="🎤 공연: ZIYOLA사이시도주최 「E.D.E.N」 — 아메리카무라 DROP 공식 스케줄 자동 수집&#10;📍 회장: 아메리카무라 DROP&#10;👥 출연: ZIYOLA, LAST SCREAM DAYZ, SUBLIMINALS, 라세츠&#10;🕒 시간: OPEN 18:00 / START 18:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP" data-ics-desc-ja="🎤 公演: ZIYOLA再始動主催 「E.D.E.N」 — アメリカ村 DROP 公式スケジュール自動収集&#10;📍 会場: アメリカ村 DROP&#10;👥 出演: ZIYOLA, LAST SCREAM DAYZ, SUBLIMINALS, 羅刹&#10;🕒 時間: OPEN 18:00 / START 18:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP">
         <div class="ticket-main" data-toggle="auto-clubdrop-55439">
           <div class="ticket-row-top">
@@ -20270,6 +20949,46 @@
             <button class="btn-ics" type="button" data-ics-save="jyp-tokyo-20270130" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="jyp-tokyo-20270130">상세 · 팁</button>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Suidobashi%20Tokyo%20Japan/homes?checkin=2027-01-30&amp;checkout=2027-02-01&amp;adults=2">에어비앤비 (2박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-jeonghanjoshua-20270130" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 プサン 벡스코 bexco 2027-01-30 k-pop jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 푸산 벡스코 bexco 2027-01-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01" data-start="2027-01-30" data-end="2027-01-31" data-ics-start="20270130T090000Z" data-ics-end="20270131T100000Z" data-ics-allday="0" data-ics-title-ko="정한 × 조슈아 (SEVENTEEN) — JOURNEY INTO [DREAMING] in BUSAN" data-ics-title-ja="JEONGHAN × JOSHUA（SEVENTEEN） — JOURNEY INTO [DREAMING] in BUSAN" data-ics-loc-ko="벡스코 제1전시장 1홀" data-ics-loc-ja="BEXCO 第1展示場 1ホール" data-ics-desc-ko="🎤 공연: 정한 × 조슈아 (SEVENTEEN) — JOURNEY INTO [DREAMING] in BUSAN&#10;📍 회장: 벡스코 제1전시장 1홀&#10;👥 출연: 정한 × 조슈아 (SEVENTEEN)&#10;🕒 시간: 1/30 18:00 · 1/31 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" data-ics-desc-ja="🎤 公演: JEONGHAN × JOSHUA（SEVENTEEN） — JOURNEY INTO [DREAMING] in BUSAN&#10;📍 会場: BEXCO 第1展示場 1ホール&#10;👥 出演: JEONGHAN × JOSHUA（SEVENTEEN）&#10;🕒 時間: 1/30 18:00 · 1/31 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94">
+        <div class="ticket-main" data-toggle="kr-jeonghanjoshua-20270130">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-39</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jeonghanjoshua-20270130" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="정한 × 조슈아 (SEVENTEEN)" data-ja-html="JEONGHAN × JOSHUA（SEVENTEEN）">정한 × 조슈아 (SEVENTEEN)</h2>
+          <p class="tour" data-ko="JOURNEY INTO [DREAMING] in BUSAN" data-ja="JOURNEY INTO [DREAMING] in BUSAN">JOURNEY INTO [DREAMING] in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.30(토)</span><span class="nw">–1.31(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코 제1전시장 1홀" data-ja="BEXCO 第1展示場 1ホール">벡스코 제1전시장 1홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="정한 × 조슈아 (SEVENTEEN)" aria-haspopup="dialog" title="정한 × 조슈아 (SEVENTEEN)" data-ko="정한 × 조슈아 (SEVENTEEN)" data-ja="JEONGHAN × JOSHUA（SEVENTEEN）">정한 × 조슈아 (SEVENTEEN)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/30 18:00 · 1/31 17:00" data-ja="1/30 18:00 · 1/31 17:00">1/30 18:00 · 1/31 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 143,000원" data-ja="全席 143,000ウォン">전석 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코 제1전시장 1홀" data-ja="BEXCO 第1展示場 1ホール">벡스코 제1전시장 1홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20APEC%EB%A1%9C%2055%20%EB%B2%A1%EC%8A%A4%EC%BD%94" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26017337" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/30 18:00 · 1/31 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · 전석 143,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/30 18:00 · 1/31 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・全席 143,000ウォン">
+              <strong>시간:</strong> 1/30 18:00 · 1/31 17:00 · <strong>메모:</strong> NOL 예매 · 전석 143,000원
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-jeonghanjoshua-20270130" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-jeonghanjoshua-20270130">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26017337" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -20610,6 +21329,46 @@
             <button class="btn-ics" type="button" data-ics-save="andteam-kobe-20270203" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="andteam-kobe-20270203">상세 · 팁</button>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Sannomiya%20Kobe%20Japan/homes?checkin=2027-02-03&amp;checkout=2027-02-05&amp;adults=2">에어비앤비 (2박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-katseye-20270204" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="katseye the wildworld tour 서울 seoul ソウル 올림픽공원 kspo dome 2027-02-04 k-pop katseye the wildworld tour 서울 seoul 소루 올림픽공원 kspo dome 2027-02-04 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02" data-start="2027-02-04" data-end="2027-02-04" data-ics-start="20270204" data-ics-end="20270205" data-ics-allday="1" data-ics-title-ko="KATSEYE — 투어 〈THE WILDWORLD TOUR〉" data-ics-title-ja="KATSEYE — ツアー〈THE WILDWORLD TOUR〉" data-ics-loc-ko="올림픽공원 KSPO DOME" data-ics-loc-ja="KSPOドーム（オリンピック体操競技場）" data-ics-desc-ko="🎤 공연: KATSEYE — 투어 〈THE WILDWORLD TOUR〉&#10;📍 회장: 올림픽공원 KSPO DOME&#10;👥 출연: KATSEYE&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" data-ics-desc-ja="🎤 公演: KATSEYE — ツアー〈THE WILDWORLD TOUR〉&#10;📍 会場: KSPOドーム（オリンピック体操競技場）&#10;👥 出演: KATSEYE&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME">
+        <div class="ticket-main" data-toggle="kr-katseye-20270204">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-44</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-katseye-20270204" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="KATSEYE" data-ja-html="KATSEYE">KATSEYE</h2>
+          <p class="tour" data-ko="투어 〈THE WILDWORLD TOUR〉" data-ja="ツアー〈THE WILDWORLD TOUR〉">투어 〈THE WILDWORLD TOUR〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.4(목)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="KATSEYE" aria-haspopup="dialog" title="KATSEYE" data-ko="KATSEYE" data-ja="KATSEYE">KATSEYE</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="165,000원" data-ja="165,000ウォン">165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20KSPO%20DOME" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26015604" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · 165,000원 · 시작 시간은 공식 페이지에서 확인" data-ja-html="&lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・165,000ウォン・開始時間は公式ページで確認">
+              <strong>메모:</strong> NOL 예매 · 165,000원 · 시작 시간은 공식 페이지에서 확인
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-katseye-20270204" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-katseye-20270204">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26015604" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -21243,6 +22002,46 @@
           </div>
         </div>
       </article>
+      <article class="ticket" data-id="kr-rescene-20270219" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="rescene 리센느 notes blooming 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop rescene 리센느 notes blooming 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02" data-start="2027-02-19" data-end="2027-02-21" data-ics-start="20270219T110000Z" data-ics-end="20270221T100000Z" data-ics-allday="0" data-ics-title-ko="RESCENE — 콘서트 〈NOTES : BLOOMING〉" data-ics-title-ja="RESCENE — コンサート〈NOTES：BLOOMING〉" data-ics-loc-ko="올림픽공원 올림픽홀" data-ics-loc-ja="オリンピック公園 オリンピックホール" data-ics-desc-ko="🎤 공연: RESCENE — 콘서트 〈NOTES : BLOOMING〉&#10;📍 회장: 올림픽공원 올림픽홀&#10;👥 출연: RESCENE&#10;🕒 시간: 2/19 20:00 · 2/20 18:00 · 2/21 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" data-ics-desc-ja="🎤 公演: RESCENE — コンサート〈NOTES：BLOOMING〉&#10;📍 会場: オリンピック公園 オリンピックホール&#10;👥 出演: RESCENE&#10;🕒 時間: 2/19 20:00 · 2/20 18:00 · 2/21 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80">
+        <div class="ticket-main" data-toggle="kr-rescene-20270219">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-59</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-rescene-20270219" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="RESCENE" data-ja-html="RESCENE">RESCENE</h2>
+          <p class="tour" data-ko="콘서트 〈NOTES : BLOOMING〉" data-ja="コンサート〈NOTES：BLOOMING〉">콘서트 〈NOTES : BLOOMING〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.19(금)</span><span class="nw">–2.21(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="RESCENE" aria-haspopup="dialog" title="RESCENE" data-ko="RESCENE" data-ja="RESCENE">RESCENE</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="2/19 20:00 · 2/20 18:00 · 2/21 17:00" data-ja="2/19 20:00 · 2/20 18:00 · 2/21 17:00">2/19 20:00 · 2/20 18:00 · 2/21 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 187,000원 · 일반 143,000원" data-ja="VIP 187,000ウォン・一般 143,000ウォン">VIP 187,000원 · 일반 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%EC%98%AC%EB%A6%BC%ED%94%BD%EA%B3%B5%EC%9B%90%20%EC%98%AC%EB%A6%BC%ED%94%BD%ED%99%80" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://world.nol.com/en/ticket/products/26016795" target="_blank" rel="noopener" data-ko="NOL 티켓 ↗" data-ja="NOL Ticket ↗">NOL 티켓 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・一般指定席">
+              <strong>시간:</strong> 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · <strong>메모:</strong> NOL 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-rescene-20270219" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-rescene-20270219">상세 · 팁</button>
+            <a class="btn-ticket" href="https://world.nol.com/en/ticket/products/26016795" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="auto-bangboo-55614" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="colorin&#x27;c 1st anniversary oneman live in osaka 「私たちだけのキャンバス」 우메다 bangboo 우메다 osaka 2027-02-19 지하아이돌 자동수집 colorin&#x27;c colorin&#x27;c 1st anniversary oneman live in osaka 「와타시타치다케노캼바스」 우메다 bangboo 우메다 osaka 2027-02-19 지하아이돌 자동수집 colorin&#x27;c" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-02" data-start="2027-02-19" data-end="2027-02-19" data-ics-start="20270219T100000Z" data-ics-end="20270219T120000Z" data-ics-allday="0" data-ics-title-ko="colorin&#x27;c 1st Anniversary ONEMAN LIVE in OSAKA 「와타시타치다케노캼바스」 — 우메다BANGBOO 공식 스케줄 자동 수집" data-ics-title-ja="colorin&#x27;c 1st Anniversary ONEMAN LIVE in OSAKA 「私たちだけのキャンバス」 — 梅田BANGBOO 公式スケジュール自動収集" data-ics-loc-ko="우메다 BANGBOO" data-ics-loc-ja="梅田 BANGBOO" data-ics-desc-ko="🎤 공연: colorin&#x27;c 1st Anniversary ONEMAN LIVE in OSAKA 「와타시타치다케노캼바스」 — 우메다BANGBOO 공식 스케줄 자동 수집&#10;📍 회장: 우메다 BANGBOO&#10;👥 출연: colorin&#x27;c&#10;🕒 시간: OPEN 18:30 / START 19:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A0%82%E5%B1%B1%E7%94%BA6-5%20%E3%83%9A%E3%83%B3%E3%82%AE%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E3%83%93%E3%83%AB%20B1%C2%B7B2F%20%E6%A2%85%E7%94%B0%20BANGBOO" data-ics-desc-ja="🎤 公演: colorin&#x27;c 1st Anniversary ONEMAN LIVE in OSAKA 「私たちだけのキャンバス」 — 梅田BANGBOO 公式スケジュール自動収集&#10;📍 会場: 梅田 BANGBOO&#10;👥 出演: colorin&#x27;c&#10;🕒 時間: OPEN 18:30 / START 19:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A0%82%E5%B1%B1%E7%94%BA6-5%20%E3%83%9A%E3%83%B3%E3%82%AE%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E3%83%93%E3%83%AB%20B1%C2%B7B2F%20%E6%A2%85%E7%94%B0%20BANGBOO">
         <div class="ticket-main" data-toggle="auto-bangboo-55614">
           <div class="ticket-row-top">
@@ -21385,6 +22184,46 @@
             <button class="btn-ics" type="button" data-ics-save="txt-nagoya-20270220" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="txt-nagoya-20270220">상세 · 팁</button>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Nagoya%20Dome%20Aichi%20Japan/homes?checkin=2027-02-20&amp;checkout=2027-02-22&amp;adults=2">에어비앤비 (2박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-taeyong-20270220" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-search="taeyong 태용 nct ty track ii pa:jang 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-02-20 k-pop taeyong 태용 nct ty track ii pa:jang 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-02-20 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02" data-start="2027-02-20" data-end="2027-02-21" data-ics-start="20270220T090000Z" data-ics-end="20270221T100000Z" data-ics-allday="0" data-ics-title-ko="태용 (NCT) — 콘서트 〈TY TRACK II – PA:JANG〉" data-ics-title-ja="テヨン（NCT） — コンサート〈TY TRACK II – PA:JANG〉" data-ics-loc-ko="올림픽공원 티켓링크 라이브 아레나" data-ics-loc-ja="チケットリンク・ライブアリーナ（オリンピック公園）" data-ics-desc-ko="🎤 공연: 태용 (NCT) — 콘서트 〈TY TRACK II – PA:JANG〉&#10;📍 회장: 올림픽공원 티켓링크 라이브 아레나&#10;👥 출연: 태용 (NCT)&#10;🕒 시간: 2/20 18:00 · 2/21 17:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" data-ics-desc-ja="🎤 公演: テヨン（NCT） — コンサート〈TY TRACK II – PA:JANG〉&#10;📍 会場: チケットリンク・ライブアリーナ（オリンピック公園）&#10;👥 出演: テヨン（NCT）&#10;🕒 時間: 2/20 18:00 · 2/21 17:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98">
+        <div class="ticket-main" data-toggle="kr-taeyong-20270220">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-60</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-taeyong-20270220" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="태용 (NCT)" data-ja-html="テヨン（NCT）">태용 (NCT)</h2>
+          <p class="tour" data-ko="콘서트 〈TY TRACK II – PA:JANG〉" data-ja="コンサート〈TY TRACK II – PA:JANG〉">콘서트 〈TY TRACK II – PA:JANG〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.20(토)</span><span class="nw">–2.21(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="태용 (NCT)" aria-haspopup="dialog" title="태용 (NCT)" data-ko="태용 (NCT)" data-ja="テヨン（NCT）">태용 (NCT)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="메이저" data-ja="メジャー">메이저</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="2/20 18:00 · 2/21 17:00" data-ja="2/20 18:00 · 2/21 17:00">2/20 18:00 · 2/21 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 220,000원 · 일반 165,000원" data-ja="VIP 220,000ウォン・一般 165,000ウォン">VIP 220,000원 · 일반 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20424%20%ED%8B%B0%EC%BC%93%EB%A7%81%ED%81%AC%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%95%84%EB%A0%88%EB%82%98" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.ticketlink.co.kr/product/67639" target="_blank" rel="noopener" data-ko="티켓링크 ↗" data-ja="Ticketlink ↗">티켓링크 ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・VIP・一般指定席">
+              <strong>시간:</strong> 2/20 18:00 · 2/21 17:00 · <strong>메모:</strong> Ticketlink 예매 · VIP·일반 지정석
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="kr-taeyong-20270220" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="kr-taeyong-20270220">상세 · 팁</button>
+            <a class="btn-ticket" href="https://www.ticketlink.co.kr/product/67639" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -22531,7 +23370,7 @@
       </div>
     </section>
 
-    <p class="note">기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계</p>
+    <p class="note">기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록</p>
   </div>
 
   <script>
@@ -23015,7 +23854,7 @@
           statChika: "지하·오시카츠",
           statFav: "관심 찜",
           cats: { all: "전체", kpop: "K-POP", jidol: "일본 아이돌", chika: "지하아이돌", oshi: "오시카츠", fav: "★ 관심 찜" },
-          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카" },
+          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카", korea: "🇰🇷 서울·부산" },
           affs: {
             ohotel: "Klook 오사카 호텔",
             thotel: "Klook 도쿄 호텔",
@@ -23028,7 +23867,7 @@
           detailOpen: "상세 · 팁",
           detailClose: "접기",
           btnToggle: "JA",
-          note: "기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계"
+          note: "기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록"
         },
         ja: {
           title: "推しステ",
@@ -23039,7 +23878,7 @@
           statChika: "地下・推し活",
           statFav: "お気に入り",
           cats: { all: "すべて", kpop: "K-POP", jidol: "日本アイドル", chika: "地下アイドル", oshi: "推し活", fav: "★ お気に入り" },
-          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡" },
+          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡", korea: "🇰🇷 ソウル・釜山" },
           affs: {
             ohotel: "Klook 大阪ホテル",
             thotel: "Klook 東京ホテル",
@@ -23052,7 +23891,7 @@
           detailOpen: "詳細・ヒント",
           detailClose: "閉じる",
           btnToggle: "KO",
-          note: "基準日: 2026-12-22 · 難波おすすめ宿 空室連携"
+          note: "基準日: 2026-12-22 · 難波おすすめ宿 空室連携 · 🇰🇷 ソウル・釜山 K-POP パイロット掲載"
         }
       };
 
@@ -23191,6 +24030,10 @@
           "난바 연계": "難波連携",
           "오사카": "大阪",
           "고베": "神戸",
+          "도쿄·요코하마": "東京・横浜",
+          "전국": "全国",
+          "서울": "ソウル",
+          "부산": "釜山",
           "우메다": "梅田",
           "아메무라": "アメ村",
           "기타호리에": "北堀江",
@@ -23234,6 +24077,10 @@
           "難波連携": "난바 연계",
           "大阪": "오사카",
           "神戸": "고베",
+          "東京・横浜": "도쿄·요코하마",
+          "全国": "전국",
+          "ソウル": "서울",
+          "釜山": "부산",
           "梅田": "우메다",
           "アメ村": "아메무라",
           "北堀江": "기타호리에",

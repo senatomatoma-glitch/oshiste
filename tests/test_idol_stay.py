@@ -1,5 +1,6 @@
 """Offline checks for idol-stay availability sync; no real Sheets or iCal."""
 import datetime
+import json
 import re
 import sys
 import unittest
@@ -684,6 +685,116 @@ class QuickFilterCalendarTests(unittest.TestCase):
         self.assertIn('id="quick-filters"', page)
         self.assertIn('data-quick="weekend"', page)
         self.assertEqual(idol.public_safety_violations(page), [])
+
+
+class KoreaPilotTests(unittest.TestCase):
+    """🇰🇷 서울·부산 K-POP 시범 탭 — 데이터 계약·필터 칩·na 처리·언어 분리·모바일 겹침 가드."""
+
+    def setUp(self):
+        import json
+        self.doc = json.loads((ROOT / "data" / "idol_korea_events.json").read_text(encoding="utf-8"))
+        self.events = self.doc["events"]
+        self.template = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+
+    def _page(self, events):
+        av = [{"id": ev["id"], "status": "na",
+               "stay": {"checkin": ev["stay"]["checkin"], "checkout": ev["stay"]["checkout"],
+                        "nights": ev["stay"]["nights"]},
+               "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"} for ev in events]
+        return idol.render_page(self.template, events, av, TODAY, "2026-12-22 10:00 JST")
+
+    def test_korea_events_data_contract(self):
+        self.assertGreaterEqual(len(self.events), 12)
+        self.assertLessEqual(len(self.events), 20)
+        ids = [e["id"] for e in self.events]
+        self.assertEqual(len(ids), len(set(ids)))
+        for ev in self.events:
+            for key in ("id", "cat", "region", "regionLabel", "artist", "venue", "start", "end",
+                        "dateLabel", "ticketLinks", "stay", "searchQuery", "search"):
+                self.assertIn(key, ev, ev.get("id"))
+            self.assertEqual(ev["region"], "korea")
+            self.assertEqual(ev["cat"], "kpop")
+            self.assertFalse(ev["nook"])
+            self.assertIn(ev["regionLabel"], ("서울", "부산"))
+            self.assertGreaterEqual(ev["start"], "2026-12-22")
+            self.assertLessEqual(ev["end"], "2027-03-31")
+            self.assertLessEqual(ev["start"], ev["end"])
+            links = ev["ticketLinks"]
+            self.assertTrue(links, ev["id"])
+            self.assertTrue(str(links[0].get("url") or "").startswith("https://"), ev["id"])
+            ci, co, nights, _ = idol.resolve_stay(ev, TODAY)
+            self.assertEqual((co - ci).days, nights)
+        self.assertEqual(idol.public_safety_violations(json.dumps(self.doc, ensure_ascii=False)), [])
+
+    def test_region_filter_has_korea_chip_and_labels(self):
+        self.assertIn('data-region="korea"', self.template)
+        self.assertIn('data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山"', self.template)
+        self.assertIn('korea: "🇰🇷 서울·부산"', self.template)
+        self.assertIn('korea: "🇰🇷 ソウル・釜山"', self.template)
+        # JA 표시에서 지역 필(region-pill)이 한글로 남지 않게 서울·부산도 번역표에 있다
+        self.assertIn('"서울": "ソウル"', self.template)
+        self.assertIn('"부산": "釜山"', self.template)
+
+    def test_availability_is_na_and_no_namba_buttons(self):
+        ev = self.events[0]
+        rooms = [{"slug": "balcony", "label": "x", "short": "x", "url": "https://www.airbnb.co.kr/rooms/1",
+                  "calendar": "c1", "extras": []}]
+        av = idol.build_availability([ev], rooms, "ics", {"blocked": {}}, TODAY)
+        self.assertEqual(av[0]["status"], "na")
+        page = self._page([ev])
+        card = re.search(r'<article[^>]*data-id="%s".*?</article>' % re.escape(ev["id"]), page, re.S).group(0)
+        self.assertIn('data-region="korea"', card)
+        self.assertIn('data-nook="0"', card)
+        self.assertNotIn("btn-airbnb", card)
+        self.assertNotIn("nook-status", card)
+        self.assertNotIn("연동 숙박", card)
+        self.assertNotIn("첫날 1박", card)
+        self.assertIn('class="btn-ticket"', card)
+        self.assertIn(ev["ticketLinks"][0]["url"], card)
+        self.assertIn('class="btn-ics"', card)
+        self.assertIn('class="venue-map-link meta-map"', card)
+        self.assertIn("google.com/maps/search/?api=1", card)
+        self.assertIn('data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約"', card)
+
+    def test_korea_cards_are_language_pure(self):
+        for ev in self.events:
+            tx = idol._ics_localized(ev)
+            self.assertFalse(idol.has_ja(tx["title_ko"]), ev["id"])
+            self.assertFalse(idol.has_ja(tx["loc_ko"]), ev["id"])
+            self.assertFalse(idol.has_ja(tx["desc_ko"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["title_ja"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["loc_ja"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["desc_ja"]), ev["id"])
+            for field in ("artist", "tour", "ticketNote"):
+                ko, ja = idol._pair(ev.get(field) or "", field)
+                self.assertFalse(idol.has_ja(ko), (ev["id"], field, ko))
+                self.assertFalse(idol.has_ko(ja), (ev["id"], field, ja))
+            url = idol.venue_map_url(ev["venue"], ev["region"])
+            self.assertTrue(url.startswith("https://www.google.com/maps/search/?api=1"), ev["id"])
+            self.assertIn(url, tx["desc_ko"])
+            self.assertIn(url, tx["desc_ja"])
+
+    def test_korea_events_merge_keeps_existing_events(self):
+        base = [dict(EV)]
+        korea = idol.load_korea_events(TODAY)
+        self.assertEqual(len(korea), len(self.events))
+        merged, rep = idol.merge_korea_events(base, korea)
+        self.assertEqual(rep["korea_kept"], len(korea))
+        self.assertIn("ev-1", [e["id"] for e in merged])
+        self.assertEqual(sum(1 for e in merged if idol._is_korea_event(e)), len(korea))
+
+    def test_public_safety_ignores_json_count_numbers(self):
+        # 집계값(예: 성별 미분류 팀 수 805)은 호실 번호가 아니다
+        self.assertEqual(idol.public_safety_violations('{\n "counts": {\n  "null": 805\n },\n "teams": []\n}'), [])
+        # 값 안에 호실 번호가 있으면 그대로 잡는다
+        self.assertIn("room-number", idol.public_safety_violations('{"label": "누쿠하우스 ' + _ROOM_SAMPLE + '"}'))
+
+    def test_mobile_meta_grid_single_column_guard(self):
+        # 좁은 화면에서 날짜·장소는 1열로 쌓여 긴 날짜가 회장 칼럼과 겹치지 않는다
+        self.assertIn("@media (max-width: 599.98px)", self.template)
+        self.assertIn("grid-template-columns: minmax(0, 1fr);", self.template)
+        self.assertIn(".meta-val .nw { white-space: normal; overflow-wrap: anywhere; }", self.template)
+        self.assertIn("@media (min-width: 1040px)", self.template)
 
 
 if __name__ == "__main__":

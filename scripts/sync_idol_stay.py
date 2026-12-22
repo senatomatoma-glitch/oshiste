@@ -36,6 +36,8 @@
   IDOL_PORTAL_REGIONS 기본 osaka,kobe  IDOL_PORTAL_<NAME>=0 소스별 끄기  IDOL_PORTAL_FORCE=1 캐시 무시
   IDOL_GATE_MINUTES  같은 실행을 건너뛸 최소 간격(분, 기본 25 · 0=게이트 없음)
   IDOL_FORCE=1    게이트 무시
+  IDOL_USE_SNAPSHOT=1 네트워크 수집 없이 저장된 자동 수집 스냅샷(idol_events_auto.json)만으로 재생성
+  IDOL_KOREA_EVENTS=0 🇰🇷 서울·부산 K-POP 시범 일정(data/idol_korea_events.json) 빼기
   GOOGLE_SA_JSON  서비스 계정 키 JSON (Secret) — ics 모드에 필요
   DRY_RUN=1       파일을 쓰지 않고 결과만 출력
 
@@ -73,6 +75,8 @@ OUT_HTML = os.path.join(BASE, "idol-stay.html")
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 # 팬 제보(운영 확인 反映済) 공연 — scripts/apply_submissions.py 가 쓴다.
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
+# 🇰🇷 서울·부산 K-POP 공연 시범 일정 (손 큐레이션 · nook=false · region=korea → availability na)
+KOREA_EVENTS_PATH = os.path.join(BASE, "data", "idol_korea_events.json")
 
 CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
@@ -549,17 +553,115 @@ VENUE_MASTER = {
     },
 }
 
+# 🇰🇷 서울·부산 K-POP 공연장 마스터 — 주소는 도로명 주소, name_ja/address_ja 는 JA 표시용.
+# map_name 은 Google Maps 검색 질의에 쓰는 공식 명칭(한국어).
+KOREA_VENUE_MASTER = {
+    "올림픽공원 KSPO DOME": {
+        "name_ja": "KSPOドーム（オリンピック体操競技場）",
+        "map_name": "KSPO DOME",
+        "address": "서울특별시 송파구 올림픽로 424",
+        "address_ja": "ソウル特別市 松坡区 オリンピック路 424",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.olympicpark.or.kr/",
+    },
+    "올림픽공원 티켓링크 라이브 아레나": {
+        "name_ja": "チケットリンク・ライブアリーナ（オリンピック公園）",
+        "map_name": "티켓링크 라이브 아레나",
+        "address": "서울특별시 송파구 올림픽로 424",
+        "address_ja": "ソウル特別市 松坡区 オリンピック路 424",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.olympicpark.or.kr/",
+    },
+    "올림픽공원 올림픽홀": {
+        "name_ja": "オリンピック公園 オリンピックホール",
+        "map_name": "올림픽공원 올림픽홀",
+        "address": "서울특별시 송파구 올림픽로 424",
+        "address_ja": "ソウル特別市 松坡区 オリンピック路 424",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.olympicpark.or.kr/",
+    },
+    "고척스카이돔": {
+        "name_ja": "高尺スカイドーム",
+        "map_name": "고척스카이돔",
+        "address": "서울특별시 구로구 경인로 430",
+        "address_ja": "ソウル特別市 九老区 京仁路 430",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.heroesbaseball.co.kr/heroes/stadium/location.do",
+    },
+    "고려대학교 화정체육관": {
+        "name_ja": "高麗大学校 華正体育館（ファジョン・タイガードーム）",
+        "map_name": "고려대학교 화정체육관",
+        "address": "서울특별시 성북구 안암로 145",
+        "address_ja": "ソウル特別市 城北区 安岩路 145",
+        "note_ko": "", "note_ja": "",
+        "url": "",
+    },
+    "세종대학교 대양홀": {
+        "name_ja": "世宗大学校 大陽ホール",
+        "map_name": "세종대학교 대양홀",
+        "address": "서울특별시 광진구 능동로 209",
+        "address_ja": "ソウル特別市 広津区 陵洞路 209",
+        "note_ko": "", "note_ja": "",
+        "url": "",
+    },
+    "KBS ARENA": {
+        "name_ja": "KBSアリーナ",
+        "map_name": "KBS ARENA",
+        "address": "서울특별시 강서구 공항대로 376",
+        "address_ja": "ソウル特別市 江西区 空港大路 376",
+        "note_ko": "", "note_ja": "",
+        "url": "",
+    },
+    "KBS 부산홀": {
+        "name_ja": "KBS釜山ホール",
+        "map_name": "KBS 부산홀",
+        "address": "부산광역시 수영구 수영로 429",
+        "address_ja": "釜山広域市 水営区 水営路 429",
+        "note_ko": "", "note_ja": "",
+        "url": "",
+    },
+    "벡스코 제1전시장 1·2홀": {
+        "name_ja": "BEXCO 第1展示場 1・2ホール",
+        "map_name": "벡스코",
+        "address": "부산광역시 해운대구 APEC로 55",
+        "address_ja": "釜山広域市 海雲台区 APEC路 55",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.bexco.co.kr/",
+    },
+    "벡스코 제1전시장 1홀": {
+        "name_ja": "BEXCO 第1展示場 1ホール",
+        "map_name": "벡스코",
+        "address": "부산광역시 해운대구 APEC로 55",
+        "address_ja": "釜山広域市 海雲台区 APEC路 55",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.bexco.co.kr/",
+    },
+    "벡스코": {
+        "name_ja": "BEXCO（ベクスコ）",
+        "map_name": "벡스코",
+        "address": "부산광역시 해운대구 APEC로 55",
+        "address_ja": "釜山広域市 海雲台区 APEC路 55",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.bexco.co.kr/",
+    },
+}
+_VENUE_MASTERS = (VENUE_MASTER, KOREA_VENUE_MASTER)
+_VENUE_MASTER_KEYS = sorted(list(VENUE_MASTER) + list(KOREA_VENUE_MASTER), key=len, reverse=True)
+
 
 def venue_info(venue: str):
-    """회장 이름 → VENUE_MASTER 항목(없으면 None)."""
+    """회장 이름 → VENUE_MASTER(일본) 또는 KOREA_VENUE_MASTER(한국) 항목(없으면 None)."""
     if not venue:
         return None
     v = str(venue).strip()
-    if v in VENUE_MASTER:
-        return VENUE_MASTER[v]
-    for key in sorted(VENUE_MASTER, key=len, reverse=True):
+    for master in _VENUE_MASTERS:
+        if v in master:
+            return master[v]
+    for key in _VENUE_MASTER_KEYS:
         if v.startswith(key) or key in v:
-            return VENUE_MASTER[key]
+            for master in _VENUE_MASTERS:
+                if key in master:
+                    return master[key]
     return None
 
 
@@ -570,7 +672,8 @@ def venue_info(venue: str):
 _VENUE_MAP_SKIP = re.compile(
     r"(미확인|미정|추후|발표|온라인|オンライン|配信|某所|付近|참가자|参加者|会場詳細|비공개|非公開"
     r"|ほか| 등 |복수|여러\s*곳| · |\s외$|\s外$)")
-_REGION_MAP_HINT = {"osaka": "大阪", "kobe": "兵庫", "tokyo": "東京"}
+_REGION_MAP_HINT = {"osaka": "大阪", "kobe": "兵庫", "tokyo": "東京",
+                    "korea": "대한민국", "seoul": "서울", "busan": "부산"}
 _VENUE_ADDRESS_LIKE = re.compile(r"(都|道|府|県).*(市|区|町|村)")
 # 회장 이름에 이미 지역 단서가 있으면 이벤트 분류(region)보다 그것을 우선한다.
 _AREA_HINTS = (
@@ -602,7 +705,7 @@ def venue_map_query(venue: str, region: str = "") -> str:
         address = (vinfo.get("address") or "").strip()
         if not address:
             return ""  # 마스터에 있지만 주소 미확인(복수 지점 등) → 생략
-        name = (vinfo.get("name_ja") or v).strip()
+        name = (vinfo.get("map_name") or vinfo.get("name_ja") or v).strip()
         return ("%s %s" % (address, name)).strip()
     if _VENUE_ADDRESS_LIKE.search(v):
         return v  # 회장 문자열 자체가 주소
@@ -2177,6 +2280,59 @@ def merge_user_events(events: list, user_events: list):
     return out, {"user_kept": kept, "user_dropped": dropped}
 
 
+# --------------------------------------------------------------------------- 🇰🇷 서울·부산 K-POP 시범 일정
+
+def _is_korea_event(ev: dict) -> bool:
+    """서울·부산 K-POP 시범 카드 여부(region == 'korea'). 난바 숙소 빈방 연계 대상이 아니다."""
+    return str(ev.get("region") or "").strip().lower() == "korea"
+
+
+def korea_ticket_url(ev: dict) -> str:
+    """한국 공연 카드 CTA에 쓰는 공식 티켓 URL(첫 ticketLinks, 없으면 빈 문자열)."""
+    for link in (ev.get("ticketLinks") or []):
+        if isinstance(link, dict) and str(link.get("url") or "").startswith("http"):
+            return str(link["url"]).strip()
+    return ""
+
+
+def load_korea_events(today: datetime.date) -> list:
+    """data/idol_korea_events.json → 카드용 이벤트 목록. 끝난 일정(end < today)은 뺌다."""
+    try:
+        doc = load_json(KOREA_EVENTS_PATH)
+    except Exception:  # noqa: BLE001 - 파일이 없으면 시범 탭 없이 계속
+        return []
+    out = []
+    for e in (doc.get("events") or []):
+        if not isinstance(e, dict):
+            continue
+        if str(e.get("end") or "") < today.isoformat():
+            continue
+        if not (e.get("id") and e.get("start") and e.get("end")):
+            continue
+        out.append(e)
+    out.sort(key=lambda x: (x["start"], x.get("id") or ""))
+    return out
+
+
+def merge_korea_events(events: list, korea_events: list):
+    """기존 일정 + 서울·부산 K-POP을 (날짜+회장+공연명) 중복 제거로 합친다."""
+    seen = set()
+    for e in events:
+        seen.add((e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or "")))
+    out = list(events)
+    kept = dropped = 0
+    for e in korea_events:
+        key = (e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+        if key in seen:
+            dropped += 1
+            continue
+        seen.add(key)
+        out.append(e)
+        kept += 1
+    out.sort(key=lambda x: (x["start"], 1 if x.get("auto") else 0))
+    return out, {"korea_kept": kept, "korea_dropped": dropped}
+
+
 # --------------------------------------------------------------------------- teams (성별·구분·장르·target_type)
 
 TEAMS_PATH = os.path.join(BASE, "data", "idol_teams.json")
@@ -2497,7 +2653,7 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
     if lineup or artist_chips:
         bits = []
         for a in lineup:
-            nm_ko, nm_ja = _pair(a)
+            nm_ko, nm_ja = _pair(a, "artist")
             if mini:
                 bits.append('<span class="act-chip" %s>%s</span>'
                             % (_pair_attrs(esc(nm_ko), esc(nm_ja)), esc(nm_ko)))
@@ -2537,7 +2693,8 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
         venue_bits += venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini)
         if v.get("address"):
             addr_ko = ja_to_ko(v["address"])
-            venue_bits += '<span class="ei-sub" %s>%s</span>' % (_pair_attrs(esc(addr_ko), esc(v["address"])), esc(addr_ko))
+            addr_ja = v.get("address_ja") or v["address"]
+            venue_bits += '<span class="ei-sub" %s>%s</span>' % (_pair_attrs(esc(addr_ko), esc(addr_ja)), esc(addr_ko))
         note = v.get("note_ko") or v.get("note_ja") or ""
         if note:
             note_ko, note_ja = _pair(note, ja=v.get("note_ja") or note)
@@ -2680,6 +2837,15 @@ def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False)
     nights = av["stay"]["nights"]
     nearby = esc(av["nearbySearchUrl"])
     detail = '<button class="btn-detail" type="button" data-toggle="%s">상세 · 팁</button>' % eid
+    if _is_korea_event(ev):
+        # 🇰🇷 서울·부산 K-POP 은 난바 숙소 빈방 연계 대상(na)이 아니므로 Airbnb 버튼을 그리지 않고
+        # 공식 티켓 버튼만 둔다. 지도·리스트·캘린더(.ics)는 카드 공통 봴리로 그대로 쓴다.
+        ticket_url = korea_ticket_url(ev)
+        if not ticket_url:
+            return detail
+        return (detail + "\n"
+                '            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer" '
+                'data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>' % esc(ticket_url))
     status = av["status"]
     if status == "open":
         if mini:
@@ -2839,7 +3005,7 @@ def _ics_localized(ev: dict) -> dict:
         s = str(a).strip()
         if not s:
             continue
-        k, j = _pair(s)
+        k, j = _pair(s, "artist")
         if k:
             l_ko.append(k)
         if j:
@@ -2972,14 +3138,27 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
 
     time_ko, time_ja = _pair(ev.get("time") or "", "time")
     note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote")
-    box_ko = ('<strong>시간:</strong> %s · <strong>메모:</strong> %s<br>\n'
-              '              <strong>연동 숙박:</strong> %s' % (esc(time_ko), esc(note_ko), esc(stay_ko)))
-    box_ja = ('<strong>時間：</strong> %s · <strong>メモ：</strong> %s<br>\n'
-              '              <strong>連携宿泊：</strong> %s' % (esc(time_ja), esc(note_ja), esc(stay_ja)))
+    is_korea = _is_korea_event(ev)
+    if is_korea:
+        # 🇰🇷 서울·부산 K-POP — 숙박 연계가 없으므로 '연동 숙박' 줄을 빼고 확인된 시간·메모만 보여 준다.
+        bits_ko, bits_ja = [], []
+        if time_ko or time_ja:
+            bits_ko.append('<strong>시간:</strong> %s' % esc(time_ko))
+            bits_ja.append('<strong>時間：</strong> %s' % esc(time_ja))
+        if note_ko or note_ja:
+            bits_ko.append('<strong>메모:</strong> %s' % esc(note_ko))
+            bits_ja.append('<strong>メモ：</strong> %s' % esc(note_ja))
+        box_ko = ' · '.join(bits_ko)
+        box_ja = ' · '.join(bits_ja)
+    else:
+        box_ko = ('<strong>시간:</strong> %s · <strong>메모:</strong> %s<br>\n'
+                  '              <strong>연동 숙박:</strong> %s' % (esc(time_ko), esc(note_ko), esc(stay_ko)))
+        box_ja = ('<strong>時間：</strong> %s · <strong>メモ：</strong> %s<br>\n'
+                  '              <strong>連携宿泊：</strong> %s' % (esc(time_ja), esc(note_ja), esc(stay_ja)))
     detail_box_attrs = _html_attrs(box_ko, box_ja)
 
     alt_btn = ""
-    if nights > 1 and not mini:
+    if nights > 1 and not mini and not is_korea:
         alt_url = search_url(ev.get("searchQuery") or ev["venue"], ci, ci + datetime.timedelta(days=1), 2)
         alt_btn = ('<a class="btn-airbnb alt" href="%s">첫날 1박 (%s)</a>\n            '
                    % (esc(alt_url), md(ci)))
@@ -3145,9 +3324,28 @@ def render_page(template: str, events: list, availability: list, today: datetime
     return out
 
 
+def _public_scan_text(text: str) -> str:
+    """공개 안전 가드 검사용 문자열. JSON 문서의 집계 블록(counts·summary)은 빼고 본다.
+
+    집계값(예: 성별 미분류 팀 수 'null': 805)이 호실 번호 패턴 702·705·802·803·805 와
+    우연히 같아도 방 번호 누설이 아니므로 오탐하지 않는다.
+    """
+    head = text.lstrip()
+    if not head.startswith("{"):
+        return text
+    try:
+        doc = json.loads(text)
+    except Exception:  # noqa: BLE001 - JSON 이 아니면 원문 그대로 검사
+        return text
+    if not isinstance(doc, dict) or not any(k in doc for k in ("counts", "summary")):
+        return text
+    doc = {k: v for k, v in doc.items() if k not in ("counts", "summary")}
+    return json.dumps(doc, ensure_ascii=False, indent=1)
+
+
 def public_safety_violations(text: str) -> list:
     hits = []
-    for m in _ROOM_NO.finditer(text):
+    for m in _ROOM_NO.finditer(_public_scan_text(text)):
         hits.append("room-number")
         break
     if _ICS_TRACE.search(text):
@@ -3199,7 +3397,7 @@ def inputs_hash() -> str:
     우연히 겹치면 출력이 가드에 막히므로, 겹치지 않을 때까지 소금을 더해 다시 해시한다.
     """
     digest = hashlib.sha256()
-    for path in (EVENTS_PATH, TEMPLATE_PATH, CONFIG_PATH, USER_EVENTS_PATH):
+    for path in (EVENTS_PATH, TEMPLATE_PATH, CONFIG_PATH, USER_EVENTS_PATH, KOREA_EVENTS_PATH):
         try:
             with open(path, "rb") as handle:
                 digest.update(handle.read())
@@ -3252,7 +3450,12 @@ def main(argv=None) -> int:
         # 라이브하우스 공식 스케줄 자동 수집(기본 켜짐). 실패해도 수동 일정으로 계속 간다.
         auto_events = []
         auto_report = {"status": "off"}
-        if os.environ.get("IDOL_LIVEHOUSE", "1").strip() != "0":
+        if os.environ.get("IDOL_USE_SNAPSHOT", "").strip() == "1":
+            # 오프라인 재생성: 네트워크 수집 없이 저장된 자동 수집 스냅샷(data/idol_events_auto.json)을 그대로 쓴다.
+            auto_events = load_auto_events()
+            auto_report = {"status": "snapshot", "entries": len(auto_events)}
+            print("IDOL_LIVEHOUSE status=snapshot entries=%d" % len(auto_events))
+        elif os.environ.get("IDOL_LIVEHOUSE", "1").strip() != "0":
             prev_auto = load_auto_events()
             auto_events, auto_report = collect_livehouse_auto(curated, today, now, prev_events=prev_auto)
             print("IDOL_LIVEHOUSE status=%s pages_ok=%d pages_failed=%d entries=%d kept=%d dropped_past=%d dropped_curated=%d dropped_same=%d" % (
@@ -3299,6 +3502,18 @@ def main(argv=None) -> int:
                 print("IDOL_USER error %s" % type(exc).__name__)
         print("IDOL_USER kept=%d dropped=%d total=%d" % (
             user_report["user_kept"], user_report["user_dropped"], len(events)))
+        # 🇰🇷 서울·부산 K-POP 시범 일정 — data/idol_korea_events.json. nook=false·region=korea → availability na.
+        korea_report = {"korea_kept": 0, "korea_dropped": 0}
+        if os.environ.get("IDOL_KOREA_EVENTS", "1").strip() != "0":
+            try:
+                korea_events = load_korea_events(today)
+                if korea_events:
+                    events, korea_report = merge_korea_events(events, korea_events)
+            except Exception as exc:  # noqa: BLE001 - 시범 목록 문제로 페이지 전체가 멈추지 않게
+                print("IDOL_KOREA error %s" % type(exc).__name__)
+        print("IDOL_KOREA kept=%d dropped=%d total=%d" % (
+            korea_report["korea_kept"], korea_report["korea_dropped"],
+            sum(1 for e in events if _is_korea_event(e))))
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)
@@ -3344,6 +3559,7 @@ def main(argv=None) -> int:
         summary["auto"] = sum(1 for e in events if e.get("auto"))
         summary["portal"] = len(portal_events)
         summary["user"] = sum(1 for e in events if e.get("user"))
+        summary["korea"] = sum(1 for e in events if _is_korea_event(e))
         doc = {
             "schema": 1,
             "generatedAt": now.isoformat(timespec="seconds"),
@@ -3388,9 +3604,9 @@ def main(argv=None) -> int:
             if bad:
                 raise SourceError("public safety guard tripped in %s: %s" % (name, ",".join(bad)))
 
-        print("IDOL_STAY source=%s window=%s~%s events=%d(auto %d) open=%d full=%d unknown=%d ended=%d na=%d" % (
+        print("IDOL_STAY source=%s window=%s~%s events=%d(auto %d) open=%d full=%d unknown=%d ended=%d na=%d korea=%d" % (
             source, window.get("from"), window.get("to"), summary["events"], summary["auto"], summary["open"],
-            summary["full"], summary["unknown"], summary["ended"], summary["na"]))
+            summary["full"], summary["unknown"], summary["ended"], summary["na"], summary.get("korea", 0)))
         for a in availability:
             if a["status"] == "open":
                 print("  OPEN %s %s~%s %d실 %s" % (

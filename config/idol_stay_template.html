@@ -556,11 +556,20 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
       margin-top: 2px;
       padding-top: 10px;
       border-top: 1.5px dashed var(--stub-line);
+    }
+
+    /* 날짜·장소 2열은 카드가 넉넉히 넓을 때만(600~759px 단일 컬럼 · 1040px~ 와이드 2컬럼).
+       좁은 카드에서 nowrap 날짜 범위가 오른쪽 회장 칼럼을 침범해 글자가 겹치던 문제를 막는다. */
+    @media (min-width: 600px) and (max-width: 759.98px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    }
+    @media (min-width: 1040px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     }
 
     .meta-item { min-width: 0; }
@@ -578,12 +587,19 @@
       color: var(--stub-ink);
       margin-top: 1px;
       overflow-wrap: anywhere;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .meta-val.mono { font-family: var(--font-mono); font-size: 12.5px; }
 
     /* 날짜 범위 스팬: 토막 안에서는 줄바꿈을 막는다 (예: '(금)'만 다음 줄로 떨어짐 방지) */
     .nw { white-space: nowrap; }
+    /* 어떤 길이의 날짜도 카드 칼럼을 넘기지 않게: 스팬이 칼럼보다 길면 그 안에서도 줄바꿈 허용 */
+    .meta-val .nw { max-width: 100%; }
+    @media (max-width: 599.98px) {
+      .meta-val .nw { white-space: normal; overflow-wrap: anywhere; }
+    }
 
     .ticket-stub {
       position: relative;
@@ -1220,6 +1236,27 @@
     .btn-ics:active { transform: scale(0.96); }
     .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
+    /* 🇰🇷 서울·부산 K-POP 카드 CTA — 난바 숙소 버튼 대신 공식 티켓으로 보낸다 */
+    .btn-ticket {
+      flex: 1 1 120px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--accent-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-ticket:active { transform: scale(0.98); opacity: 0.92; }
+    .btn-ticket:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang="ja"] .btn-ticket { font-family: var(--font-display); font-weight: 700; }
     /* 캘린더 버튼이 한 줄을 차지해도 숙소 버튼 글자가 어중간하게 줄바꿈되지 않게 통째로 다음 줄로 내린다 */
     .stub-actions .btn-airbnb { white-space: nowrap; }
     /* /OSHISTE_QUICK_ICS */
@@ -1289,6 +1326,7 @@
         <button class="chip sub" type="button" data-region="kobe">고베</button>
         <button class="chip sub" type="button" data-region="tokyo">도쿄·요코하마</button>
         <button class="chip sub" type="button" data-region="other">나고야·후쿠오카</button>
+        <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
       </div>
       <!-- OSHISTE_FILTERS_HTML -->
       <div class="filter-strip" id="gender-filters" role="group" aria-label="성별 필터">
@@ -1337,7 +1375,7 @@
       </div>
     </section>
 
-    <p class="note">기준일: __IDOL_DATE__ · 난바 추천 숙소 빈방 연계</p>
+    <p class="note">기준일: __IDOL_DATE__ · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록</p>
   </div>
 
   <script>
@@ -1821,7 +1859,7 @@
           statChika: "지하·오시카츠",
           statFav: "관심 찜",
           cats: { all: "전체", kpop: "K-POP", jidol: "일본 아이돌", chika: "지하아이돌", oshi: "오시카츠", fav: "★ 관심 찜" },
-          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카" },
+          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카", korea: "🇰🇷 서울·부산" },
           affs: {
             ohotel: "Klook 오사카 호텔",
             thotel: "Klook 도쿄 호텔",
@@ -1834,7 +1872,7 @@
           detailOpen: "상세 · 팁",
           detailClose: "접기",
           btnToggle: "JA",
-          note: "기준일: __IDOL_DATE__ · 난바 추천 숙소 빈방 연계"
+          note: "기준일: __IDOL_DATE__ · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록"
         },
         ja: {
           title: "推しステ",
@@ -1845,7 +1883,7 @@
           statChika: "地下・推し活",
           statFav: "お気に入り",
           cats: { all: "すべて", kpop: "K-POP", jidol: "日本アイドル", chika: "地下アイドル", oshi: "推し活", fav: "★ お気に入り" },
-          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡" },
+          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡", korea: "🇰🇷 ソウル・釜山" },
           affs: {
             ohotel: "Klook 大阪ホテル",
             thotel: "Klook 東京ホテル",
@@ -1858,7 +1896,7 @@
           detailOpen: "詳細・ヒント",
           detailClose: "閉じる",
           btnToggle: "KO",
-          note: "基準日: __IDOL_DATE__ · 難波おすすめ宿 空室連携"
+          note: "基準日: __IDOL_DATE__ · 難波おすすめ宿 空室連携 · 🇰🇷 ソウル・釜山 K-POP パイロット掲載"
         }
       };
 
@@ -1997,6 +2035,10 @@
           "난바 연계": "難波連携",
           "오사카": "大阪",
           "고베": "神戸",
+          "도쿄·요코하마": "東京・横浜",
+          "전국": "全国",
+          "서울": "ソウル",
+          "부산": "釜山",
           "우메다": "梅田",
           "아메무라": "アメ村",
           "기타호리에": "北堀江",
@@ -2040,6 +2082,10 @@
           "難波連携": "난바 연계",
           "大阪": "오사카",
           "神戸": "고베",
+          "東京・横浜": "도쿄·요코하마",
+          "全国": "전국",
+          "ソウル": "서울",
+          "釜山": "부산",
           "梅田": "우메다",
           "アメ村": "아메무라",
           "北堀江": "기타호리에",

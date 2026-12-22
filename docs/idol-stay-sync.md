@@ -95,6 +95,9 @@
   (끝 시각이 없으면 기본 2시간, `25:45`·`26:30` 같은 자정 넘김 표기는 다음 날로 계산), 날짜만 있는 공연은
   `VALUE=DATE` 종일 이벤트(종료일 다음 날 = DTEND)로 만든다. `SUMMARY`·`LOCATION`·`DESCRIPTION`(공연·회장·출연진·시간·
   Google Maps 링크)은 카드의 `data-ics-*` 속성에서 KO/JA 표시를 골라 읽는다.
+- 날짜·장소 2열(`.meta-grid`)은 카드가 넉넉히 넓을 때만 유지한다(600~759px 단일 컬럼 · 1040px~ 와이드 2컬럼).
+  좁은 모바일(≤599px)에서는 날짜·장소가 세로 1열로 쌓이고 `.nw` 날짜 스팬도 필요하면 줄바꿈해
+  긴 날짜 범위(예: `PINGU™ × PEZ` 팝업)가 회장 칼럼과 겹치지 않는다.
 
 ## 로컬 실행
 
@@ -124,3 +127,18 @@ python3 -m unittest tests.test_idol_stay -v
 
 저장해 main에 올리면 다음 `oshiste-sync.yml` 실행(정기 크론 또는 수동)에서 `inputHash`가 달라져
 게이트를 건너뛰고 바로 다시 계산된다.
+
+## 🇰🇷 서울·부산 K-POP 시범 탭 (`data/idol_korea_events.json`)
+
+서울·부산 K-POP 콘서트·팬미팅을 손으로 큐레이션한 시범 목록은 `data/idol_events.json`(미니앱이 덮어씀)과
+**분리된 파일** `data/idol_korea_events.json`에 둔다(2026-12-22~2027-03-31 범위 · 확인된 공식 티켓/안내 URL만).
+
+- `region: "korea"`, `regionLabel: "서울" | "부산"`, `nook: false` → `build_availability` 가 자동으로 `status: "na"` 로 둔다.
+  난바 숙소 빈방·만실 블록(`nook-status`)과 에어비앤비 버튼(`btn-airbnb`)을 그리지 않고,
+  대신 공식 티켓 버튼(`btn-ticket` · 첫 `ticketLinks`)과 지도 칩·`.ics` 만 보여 준다. `연동 숙박` 줄과 `첫날 1박` 버튼도 없다.
+- 지역 필터에 **`🇰🇷 서울·부산`**(JA: `🇰🇷 ソウル・釜山`) 칩(`data-region="korea"`). 월별 탭 건수·검색·다른 필터와 AND로 결합.
+- 공연장은 `KOREA_VENUE_MASTER`(주소·`address_ja`·`name_ja`·`map_name`)에 등록해 Google Maps 검색어를 주소+회장명으로 만든다.
+  JA 표시는 번역표 `data/idol_events_i18n.json`(artist·tour·ticketNote·ticketLabel)에서 온다.
+- `IDOL_KOREA_EVENTS=0` 이면 시범 목록을 빼고 생성. `IDOL_USE_SNAPSHOT=1` 은 네트워크 수집 없이 저장된 자동 수집 스냅샷만으로 재생성한다.
+- 공개 안전 가드(`public_safety_violations`)는 JSON 의 집계 블록(`counts`·`summary`)을 빼고 호실 번호 패턴을 검사한다
+  (예: 성별 미분류 팀 수 `805` 같은 집계값을 호실 번호로 오인하지 않게).
