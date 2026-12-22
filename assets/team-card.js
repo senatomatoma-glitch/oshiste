@@ -29,6 +29,8 @@
     "ボーカル": "보컬"
   };
   var LINK_ORDER = ["x", "official", "link", "youtube", "instagram", "tiktok", "shop"];
+  // 💗 오시(최애 팀) 등록 — idol-stay.html 의 내 오시 바와 같은 localStorage 키를 쓴다.
+  var OSHI_KEY = "oshi:v1";
 
   var I18N = {
     ko: {
@@ -41,6 +43,9 @@
       cta: "이 팀의 다른 공연 보기",
       xSearch: "X에서 검색",
       report: "팀 정보 제보하기",
+      oshiAdd: "💗 오시 등록",
+      oshiOn: "💗 오시 중",
+      oshiToggleAria: function (name, on) { return on ? name + " 오시 해제" : name + " 오시 등록"; },
       note: "공개 공식 정보 기준 · 최신 정보는 공식 링크에서 확인해 주세요.",
       missing: "아직 등록된 공식 프로필 정보가 없어요. 제보해 주시면 반영할게요!",
       error: "팀 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
@@ -71,6 +76,9 @@
       cta: "このチームの他の公演を見る",
       xSearch: "Xで検索",
       report: "チーム情報を提供",
+      oshiAdd: "💗 推し登録",
+      oshiOn: "💗 推し中",
+      oshiToggleAria: function (name, on) { return on ? name + "の推しを解除" : name + "を推し登録"; },
       note: "公開公式情報をもとに掲載・最新情報は公式リンクで確認してください。",
       missing: "公式プロフィール情報はまだ登録されていません。情報提供お待ちしています！",
       error: "チーム情報を読み込めませんでした。時間をおいて再度お試しください。",
@@ -216,6 +224,66 @@
         });
     }
     return videosPromise;
+  }
+
+  function readOshiList() {
+    try {
+      var raw = localStorage.getItem(OSHI_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      arr.forEach(function (v) {
+        var k = String(v == null ? "" : v).trim();
+        if (k && out.indexOf(k) < 0) out.push(k);
+      });
+      return out;
+    } catch (err) { return []; }
+  }
+
+  function writeOshiList(list) {
+    try { localStorage.setItem(OSHI_KEY, JSON.stringify(list || [])); } catch (err) {}
+    try {
+      if (document.dispatchEvent && typeof CustomEvent !== "undefined") {
+        document.dispatchEvent(new CustomEvent("oshiste:oshi-change", { detail: { oshi: (list || []).slice() } }));
+      }
+    } catch (err) {}
+  }
+
+  function oshiKeyOf(name, team) {
+    return normName((team && team.name) || name || "");
+  }
+
+  function isOshiKey(key) {
+    return !!key && readOshiList().indexOf(key) >= 0;
+  }
+
+  function toggleOshiKey(key) {
+    if (!key) return false;
+    var list = readOshiList();
+    var i = list.indexOf(key);
+    if (i >= 0) list.splice(i, 1);
+    else list.push(key);
+    writeOshiList(list);
+    return list.indexOf(key) >= 0;
+  }
+
+  function makeOshiToggle(team, name) {
+    var tr = t();
+    var lang = getLang();
+    var key = oshiKeyOf(name, team);
+    var on = isOshiKey(key);
+    var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : ((team && team.name) || name);
+    var btn = el("button", "tc-oshi-btn" + (on ? " on" : ""), on ? tr.oshiOn : tr.oshiAdd);
+    btn.type = "button";
+    btn.setAttribute("data-oshi-team", key);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", tr.oshiToggleAria(displayName, on));
+    btn.addEventListener("click", function () {
+      if (!key) return;
+      toggleOshiKey(key);
+      renderModal();
+    });
+    return btn;
   }
 
   function ensureModal() {
@@ -598,6 +666,7 @@
     if (current.error) {
       var errBox = el("p", "tc-missing", tr.error);
       body.appendChild(errBox);
+      body.appendChild(makeOshiToggle(team, name));
       appendAux(body, name);
       var ctaErr = makeCta(name);
       body.appendChild(ctaErr);
@@ -606,6 +675,9 @@
 
     var video = current.video || (videoMap ? videoMap.get(normName(name)) : null);
     var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : name;
+
+    // 💗 오시 등록 토글 — 팀 프로필 카드 안에서 바로 내 오시로 등록/해제
+    body.appendChild(makeOshiToggle(team, name));
 
     if (!current.team) {
       body.appendChild(el("p", "tc-missing", tr.missing));
@@ -788,6 +860,10 @@
     open: openTeamCard,
     close: closeTeamCard,
     _norm: normName,
-    _initials: initialsOf
+    _initials: initialsOf,
+    oshiKeyOf: oshiKeyOf,
+    readOshi: readOshiList,
+    toggleOshi: toggleOshiKey,
+    OSHI_KEY: OSHI_KEY
   };
 })();

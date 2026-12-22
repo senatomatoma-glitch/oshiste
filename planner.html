@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="오시스테 (推しステ)">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/planner.css?v=20261222">
+  <link rel="stylesheet" href="assets/planner.css?v=20261222b">
 </head>
 <body>
   <div class="wrap">
@@ -35,6 +35,10 @@
       <div class="hero-meta">
         <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 둘러보기" data-ja="🎤 公演を見る">🎤 공연 둘러보기</a>
         <span class="hero-badge" id="fav-count">★ 찜 0</span>
+      </div>
+      <div class="share-bar" id="share-bar">
+        <button id="share-copy" class="share-btn primary" type="button" data-ko="🔗 내 원정 링크 복사" data-ja="🔗 参戦予定をシェア">🔗 내 원정 링크 복사</button>
+        <a id="share-x" class="share-btn x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" data-ko="𝕏 공유" data-ja="𝕏 シェア">𝕏 공유</a>
       </div>
     </header>
 
@@ -71,6 +75,13 @@
         <div class="sample-row" data-ko="📍 지도 · 📅 캘린더 · ✅ 체크리스트" data-ja="📍 地図 · 📅 カレンダー · ✅ チェックリスト">📍 지도 · 📅 캘린더 · ✅ 체크리스트</div>
       </div>
       <a class="sample-cta" href="idol-stay.html" data-ko="🎤 공연 둘러보기" data-ja="🎤 公演を見る">🎤 공연 둘러보기</a>
+    </section>
+
+    <section id="share-banner" class="share-banner" hidden aria-live="polite">
+      <h2 class="share-banner-title" data-ko="공유받은 원정 일정" data-ja="共有された参戦予定">공유받은 원정 일정</h2>
+      <p class="share-banner-sub" data-ko="링크로 공유된 찜 목록만 보여주는 미리보기야. 작성자 정보는 담기지 않아." data-ja="リンクで共有されたお気に入りだけを表示するプレビューだよ。作成者の情報は含まれないよ。">링크로 공유된 찜 목록만 보여주는 미리보기야. 작성자 정보는 담기지 않아.</p>
+      <p class="share-banner-meta" id="share-banner-meta"></p>
+      <button id="share-add-btn" class="share-add-btn" type="button" data-ko="내 플래너에 추가하기" data-ja="マイプランナーに追加する">내 플래너에 추가하기</button>
     </section>
 
     <main id="planner-app" hidden>
@@ -136,6 +147,8 @@
     <p class="note" data-ko="찜·체크리스트는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요." data-ja="お気に入り・チェックリストはこのブラウザ（localStorage）にだけ保存され、サーバーには送信されません。">찜·체크리스트는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요.</p>
   </div>
 
-  <script src="assets/planner.js?v=20261222" defer></script>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/planner.js?v=20261222b" defer></script>
 </body>
 </html>

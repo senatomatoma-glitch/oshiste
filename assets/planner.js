@@ -14,6 +14,7 @@
   var JST_OFFSET_MS = 9 * 60 * 60 * 1000;
   var DAY_MS = 24 * 60 * 60 * 1000;
   var STORAGE_CHECKS = "planner:checks:v1";
+  var SHARE_MAX = 30;
   var LANG_PREF = "pref:lang";
   var LANG_ALT = "oshiste_lang";
   var CAL_START = "2026-12";
@@ -62,7 +63,20 @@
       chkAddBtn: "추가",
       chkDelAria: "항목 삭제",
       exportBtn: "📅 찜한 공연 전부 캘린더 저장",
-      exportFile: "oshiste-planner"
+      exportFile: "oshiste-planner",
+      shareCopy: "🔗 내 원정 링크 복사",
+      shareX: "𝕏 공유",
+      shareCopied: "복사 완료!",
+      shareFailed: "링크를 복사하지 못했어.",
+      shareEmpty: "찜한 공연이 없어 공유할 링크가 없어.",
+      shareTweet: function (n) { return "오시스테에서 내 원정 일정을 공유했어! 🎤 " + n + "건"; },
+      shareBadge: "공유 ",
+      shareMeta: function (n) { return "공유된 일정 " + n + "건"; },
+      shareBannerTitle: "공유받은 원정 일정",
+      shareBannerSub: "링크로 공유된 찜 목록만 보여주는 미리보기야. 작성자 정보는 담기지 않아.",
+      shareAddBtn: "내 플래너에 추가하기",
+      shareAdded: function (n) { return "내 플래너에 " + n + "건 추가했어!"; },
+      shareAddedNone: "추가할 공연이 없어."
     },
     ja: {
       docTitle: "推しステ · 参戦予定プランナー",
@@ -100,7 +114,20 @@
       chkAddBtn: "追加",
       chkDelAria: "項目を削除",
       exportBtn: "📅 お気に入り公演をまとめてカレンダー保存",
-      exportFile: "oshiste-planner"
+      exportFile: "oshiste-planner",
+      shareCopy: "🔗 参戦予定をシェア",
+      shareX: "𝕏 シェア",
+      shareCopied: "コピーしました！",
+      shareFailed: "リンクをコピーできなかったよ。",
+      shareEmpty: "お気に入りの公演がなくてシェアするリンクがないよ。",
+      shareTweet: function (n) { return "推しステで参戦予定をシェア！🎤 " + n + "件"; },
+      shareBadge: "共有 ",
+      shareMeta: function (n) { return "共有された日程 " + n + "件"; },
+      shareBannerTitle: "共有された参戦予定",
+      shareBannerSub: "リンクで共有されたお気に入りだけを表示するプレビューだよ。作成者の情報は含まれないよ。",
+      shareAddBtn: "マイプランナーに追加する",
+      shareAdded: function (n) { return "マイプランナーに " + n + "件追加したよ！"; },
+      shareAddedNone: "追加できる公演がないよ。"
     }
   };
 
@@ -256,6 +283,54 @@
     return Object.keys(out);
   }
 
+  /* ------------------------------------------------------------------ 공유 링크 (서버 저장 0 · #share=id1,id2,...) */
+  function sanitizeShareIds(list) {
+    var out = [], seen = {};
+    (list || []).forEach(function (id) {
+      var s = String(id == null ? "" : id).trim();
+      if (!s || !/^[A-Za-z0-9._-]{1,64}$/.test(s)) return;
+      if (seen[s]) return;
+      seen[s] = true;
+      if (out.length < SHARE_MAX) out.push(s);
+    });
+    return out;
+  }
+  function parseShareHash(hash) {
+    var h = String(hash || "");
+    var i = h.indexOf("#");
+    if (i >= 0) h = h.slice(i + 1);
+    if (!h) return [];
+    var parts = h.split("&");
+    var raw = "";
+    for (var j = 0; j < parts.length; j++) {
+      if (parts[j].indexOf("share=") === 0) { raw = parts[j].slice(6); break; }
+    }
+    if (!raw) return [];
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    return sanitizeShareIds(raw.split(","));
+  }
+  function buildShareHash(ids) {
+    var clean = sanitizeShareIds(ids);
+    if (!clean.length) return "";
+    return "#share=" + clean.map(function (id) { return encodeURIComponent(id); }).join(",");
+  }
+  function buildShareUrl(base, ids) {
+    var b = String(base || "").split("#")[0];
+    var hash = buildShareHash(ids);
+    return hash ? b + hash : b;
+  }
+  function buildTweetIntent(text, url) {
+    return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(String(text || "")) +
+      "&url=" + encodeURIComponent(String(url || ""));
+  }
+  function shareIdsToAdd(existing, shared) {
+    var have = {};
+    (existing || []).forEach(function (id) { have[String(id)] = true; });
+    var add = [];
+    sanitizeShareIds(shared).forEach(function (id) { if (!have[id]) add.push(id); });
+    return add;
+  }
+
   /* ------------------------------------------------------------------ 체크리스트 (순수 + 저장) */
   function defaultChecklist(lang) {
     var t = STR[lang === "ja" ? "ja" : "ko"];
@@ -388,7 +463,8 @@
   var state = {
     lang: "ko", loaded: false,
     events: [], byId: {}, favEvents: [], plan: null, months: [],
-    calMonth: CAL_START, selectedDate: "", checks: {}, today: ""
+    calMonth: CAL_START, selectedDate: "", checks: {}, today: "",
+    shared: false, shareIds: []
   };
 
   function readLang() {
@@ -453,7 +529,12 @@
   }
 
   function refresh(resetSelection) {
-    var favIds = readFavIds();
+    // #share= 링크가 있으면 보기 전용 「공유받은 원정 일정」 미리보기로 전환한다.
+    var hashIds = [];
+    try { hashIds = parseShareHash(typeof location !== "undefined" ? location.hash : ""); } catch (e) { hashIds = []; }
+    state.shareIds = hashIds;
+    state.shared = hashIds.length > 0;
+    var favIds = state.shared ? hashIds : readFavIds();
     var seen = {};
     state.favEvents = [];
     favIds.forEach(function (id) {
@@ -482,7 +563,20 @@
     if (!state.loaded) return;
     var t = cur();
     var favCountEl = document.getElementById("fav-count");
-    if (favCountEl) favCountEl.textContent = t.favBadge + state.favEvents.length;
+    if (favCountEl) favCountEl.textContent = state.shared ? (t.shareBadge + state.favEvents.length) : (t.favBadge + state.favEvents.length);
+
+    // 공유받은 원정 일정 배너 / 보기 전용 전환
+    var banner = document.getElementById("share-banner");
+    if (banner) banner.hidden = !state.shared;
+    if (state.shared) {
+      var meta = document.getElementById("share-banner-meta");
+      if (meta) meta.textContent = t.shareMeta(state.favEvents.length);
+    }
+    var chkCard = document.getElementById("checklist-card");
+    if (chkCard) chkCard.hidden = state.shared;
+    var expCard = document.querySelector(".export-card");
+    if (expCard) expCard.hidden = state.shared;
+    document.documentElement.classList.toggle("share-view", state.shared);
 
     var cellDates = Object.keys(state.plan.byDate || {});
     var warnDates = cellDates.filter(function (d) { return state.plan.byDate[d].pairs.length > 0; });
@@ -492,6 +586,7 @@
     if (sf) sf.textContent = String(state.favEvents.length);
     if (sd) sd.textContent = String(cellDates.length);
     if (sw) sw.textContent = String(warnDates.length);
+    renderShareBar();
 
     var app = document.getElementById("planner-app");
     var empty = document.getElementById("empty-state");
@@ -507,6 +602,79 @@
     renderDay();
     renderChecklist();
     renderExport();
+  }
+
+  function renderShareBar() {
+    var t = cur();
+    var copyBtn = document.getElementById("share-copy");
+    var xLink = document.getElementById("share-x");
+    var has = state.favEvents.length > 0;
+    if (copyBtn) copyBtn.disabled = !has;
+    if (xLink) {
+      if (has) {
+        var ids = state.favEvents.map(function (ev) { return ev.id; });
+        var base = (typeof location !== "undefined") ? (location.origin + location.pathname) : "";
+        xLink.href = buildTweetIntent(t.shareTweet(state.favEvents.length), buildShareUrl(base, ids));
+        xLink.removeAttribute("aria-disabled");
+        xLink.removeAttribute("tabindex");
+      } else {
+        xLink.href = "https://twitter.com/intent/tweet";
+        xLink.setAttribute("aria-disabled", "true");
+        xLink.setAttribute("tabindex", "-1");
+      }
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(message) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = String(message || "");
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; toastTimer = null; }, 2200);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyTextToClipboard(text) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function copyShareLink() {
+    if (!state.favEvents.length) { showToast(cur().shareEmpty); return; }
+    var base = (typeof location !== "undefined") ? (location.origin + location.pathname) : "";
+    var url = buildShareUrl(base, state.favEvents.map(function (ev) { return ev.id; }));
+    copyTextToClipboard(url).then(function (ok) {
+      showToast(ok ? cur().shareCopied : cur().shareFailed);
+    });
+  }
+  function addSharedToPlanner() {
+    var valid = (state.shareIds || []).filter(function (id) { return !!state.byId[id]; });
+    if (!valid.length) { showToast(cur().shareAddedNone); return; }
+    var toAdd = shareIdsToAdd(readFavIds(), valid);
+    toAdd.forEach(function (id) { try { localStorage.setItem("fav:" + id, "1"); } catch (e) {} });
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+    state.shared = false;
+    state.shareIds = [];
+    refresh(true);
+    showToast(cur().shareAdded(valid.length));
   }
 
   function renderOverlapBanner() {
@@ -663,7 +831,7 @@
     if (ev.map) html += '<a class="btn-mini map" href="' + esc(ev.map) + '" target="_blank" rel="noopener noreferrer">' + esc(t.mapLabel) + '</a>';
     html += '<button class="btn-mini ics" type="button" data-ics="' + esc(ev.id) + '">' + esc(t.icsLabel) + '</button>';
     html += '<a class="btn-mini check" href="#chk-' + esc(ev.id) + '">' + esc(t.checkJump) + '</a>';
-    html += '<button class="btn-mini unfav" type="button" data-unfav="' + esc(ev.id) + '">' + esc(t.unfavBtn) + '</button>';
+    if (!state.shared) html += '<button class="btn-mini unfav" type="button" data-unfav="' + esc(ev.id) + '">' + esc(t.unfavBtn) + '</button>';
     html += '</div></article>';
     return html;
   }
@@ -838,6 +1006,14 @@
       downloadText(cur().exportFile + ICS_EXT, buildVCalendar(state.favEvents, state.lang, Date.now()), ICS_MIME);
     });
 
+    var shareCopy = document.getElementById("share-copy");
+    if (shareCopy) shareCopy.addEventListener("click", function () { copyShareLink(); });
+    var shareAdd = document.getElementById("share-add-btn");
+    if (shareAdd) shareAdd.addEventListener("click", function () { addSharedToPlanner(); });
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("hashchange", function () { if (state.loaded) refresh(true); });
+    }
+
     var chkList = document.getElementById("checklist-list");
     if (chkList) {
       chkList.addEventListener("change", function (e) {
@@ -940,7 +1116,10 @@
       buildPlannerState: buildPlannerState, reasonsForEventOnDate: reasonsForEventOnDate,
       defaultChecklist: defaultChecklist, checksFor: checksFor, checklistCounts: checklistCounts,
       icsEscape: icsEscape, icsFold: icsFold, icsUtcStamp: icsUtcStamp, joinSummary: joinSummary,
-      icsLocalized: icsLocalized, buildVCalendar: buildVCalendar
+      icsLocalized: icsLocalized, buildVCalendar: buildVCalendar,
+      SHARE_MAX: SHARE_MAX, sanitizeShareIds: sanitizeShareIds, parseShareHash: parseShareHash,
+      buildShareHash: buildShareHash, buildShareUrl: buildShareUrl, buildTweetIntent: buildTweetIntent,
+      shareIdsToAdd: shareIdsToAdd
     };
   }
 

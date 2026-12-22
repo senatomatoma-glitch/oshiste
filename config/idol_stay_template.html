@@ -1292,9 +1292,30 @@
     html[data-lang="ja"] .btn-ticket { font-family: var(--font-display); font-weight: 700; }
     /* 캘린더 버튼이 한 줄을 차지해도 숙소 버튼 글자가 어중간하게 줄바꿈되지 않게 통째로 다음 줄로 내린다 */
     .stub-actions .btn-airbnb { white-space: nowrap; }
+
+    /* OSHISTE_OSHI_BAR — 💗 내 오시(최애 팀) 바 */
+    .oshi-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid var(--pink); background: linear-gradient(180deg, #FFF7FA, #FFFFFF); box-shadow: 0 4px 12px rgba(242, 120, 155, 0.12); min-width: 0; }
+    .oshi-bar[hidden] { display: none !important; }
+    .oshi-bar-head { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 0; }
+    .oshi-bar-title { font-size: 13px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+    .oshi-add-btn { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1.5px dashed var(--pink); background: #FFFFFF; color: var(--accent-strong); font-family: var(--font-body); font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .oshi-add-btn:active { transform: scale(0.96); }
+    .oshi-add-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .oshi-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+    .oshi-chip-wrap { display: inline-flex; align-items: stretch; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--pink); background: #FFFFFF; overflow: hidden; max-width: 100%; }
+    .oshi-chip-wrap.active { background: var(--accent-strong); border-color: var(--accent-strong); }
+    .oshi-chip { border: 0; background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 800; padding: 0 8px 0 12px; min-height: 36px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; max-width: 230px; min-width: 0; overflow: hidden; }
+    .oshi-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .oshi-dday { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-strong); flex: 0 0 auto; }
+    .oshi-chip-wrap.active .oshi-chip, .oshi-chip-wrap.active .oshi-chip .oshi-dday { color: #FFFFFF; }
+    .oshi-chip-x { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; width: 30px; min-height: 36px; cursor: pointer; padding: 0; flex: 0 0 auto; }
+    .oshi-chip-wrap.active .oshi-chip-x { color: #FFFFFF; border-left-color: rgba(255, 255, 255, 0.45); }
+    .oshi-chip-x:active { background: var(--pink-soft); }
+    html[data-lang="ja"] .oshi-chip, html[data-lang="ja"] .oshi-add-btn, html[data-lang="ja"] .oshi-bar-title { font-family: var(--font-display); font-weight: 700; }
+    /* /OSHISTE_OSHI_BAR */
     /* /OSHISTE_QUICK_ICS */
   </style>
-  <link rel="stylesheet" href="assets/team-card.css?v=20261222">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261222b">
 </head>
 <body>
   <div class="wrap">
@@ -1339,6 +1360,14 @@
         <div class="stat-num accent" id="stat-fav">0</div>
         <div class="stat-lbl">관심 찜</div>
       </div>
+    </section>
+
+    <section class="oshi-bar" id="oshi-bar" aria-label="내 오시" hidden>
+      <div class="oshi-bar-head">
+        <span class="oshi-bar-title" data-ko="💗 내 오시" data-ja="💗 推し">💗 내 오시</span>
+        <button class="oshi-add-btn" id="oshi-add-btn" type="button" data-ko="+ 오시 추가" data-ja="+ 推し追加">+ 오시 추가</button>
+      </div>
+      <div class="oshi-chips" id="oshi-chips" role="group"></div>
     </section>
 
     <section class="controls" aria-label="검색과 필터">
@@ -1421,6 +1450,151 @@
     const userToggle = document.getElementById("user-toggle");
     let activeCat = "all";
     const favToggleEl = document.getElementById("fav-toggle");
+
+    // OSHISTE_OSHI_BAR — 내 오시(최애 팀) 바: oshi:v1(정규화된 teamKey 배열)만 localStorage에 저장
+    const OSHI_KEY = "oshi:v1";
+    let activeOshi = "";
+    function normTeam(text) {
+      try {
+        return String(text || "").normalize("NFKC").toLowerCase()
+          .replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, "");
+      } catch (err) {
+        return String(text || "").toLowerCase().replace(/\s+/g, "");
+      }
+    }
+    function readOshiList() {
+      try {
+        const raw = localStorage.getItem(OSHI_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return [];
+        const out = [];
+        arr.forEach(v => {
+          const k = String(v == null ? "" : v).trim();
+          if (k && out.indexOf(k) < 0) out.push(k);
+        });
+        return out;
+      } catch (err) { return []; }
+    }
+    function writeOshiList(list) {
+      try { localStorage.setItem(OSHI_KEY, JSON.stringify(list || [])); } catch (err) {}
+    }
+    function daysBetweenYmd(fromStr, toStr) {
+      const a = Date.parse(String(fromStr || "") + "T00:00:00Z");
+      const b = Date.parse(String(toStr || "") + "T00:00:00Z");
+      if (isNaN(a) || isNaN(b)) return null;
+      return Math.round((b - a) / DAY_MS);
+    }
+    // 가장 가까운 다음 공연 D-Day 라벨 (진행 중·오늘·예정 없음 포함)
+    function oshiNextLabelFrom(events, todayStr, ja) {
+      let best = null;
+      (events || []).forEach(ev => {
+        const s = String((ev && ev.start) || "");
+        const e = String((ev && (ev.end || ev.start)) || s);
+        if (!s || e < todayStr) return;
+        const d = daysBetweenYmd(todayStr, s);
+        if (d === null) return;
+        const score = d < 0 ? 0 : d;
+        const ongoing = d < 0;
+        if (!best || score < best.score) best = { score: score, ongoing: ongoing, d: d };
+      });
+      if (!best) return ja ? "予定なし" : "예정 없음";
+      if (best.ongoing) return ja ? "開催中" : "진행 중";
+      if (best.d === 0) return "D-DAY";
+      return "D-" + best.d;
+    }
+    const OSHI_NAMES = {};
+    const CARD_TEAM_KEYS = new Map();
+    document.querySelectorAll(".act-chip.team-link[data-team]").forEach(chip => {
+      const key = normTeam(chip.dataset.team || "");
+      if (!key) return;
+      if (!OSHI_NAMES[key]) {
+        OSHI_NAMES[key] = {
+          ko: chip.dataset.ko || chip.dataset.team || key,
+          ja: chip.dataset.ja || chip.dataset.team || key
+        };
+      }
+    });
+    cards.forEach(card => {
+      const keys = new Set();
+      card.querySelectorAll(".act-chip.team-link[data-team]").forEach(chip => {
+        const k = normTeam(chip.dataset.team || "");
+        if (k) keys.add(k);
+      });
+      CARD_TEAM_KEYS.set(card, keys);
+    });
+    function oshiTeamName(key) {
+      const info = OSHI_NAMES[key];
+      if (!info) return key;
+      return currentLang() === "ja" ? (info.ja || info.ko || key) : (info.ko || info.ja || key);
+    }
+    function oshiNextLabel(key, todayStr, ja) {
+      const list = [];
+      cards.forEach(card => {
+        const keys = CARD_TEAM_KEYS.get(card);
+        if (keys && keys.has(key)) list.push({ start: card.dataset.start || "", end: card.dataset.end || card.dataset.start || "" });
+      });
+      return oshiNextLabelFrom(list, todayStr, ja);
+    }
+    function clearFiltersForOshi() {
+      activeCat = "all";
+      activeRegion = "all";
+      searchTerm = "";
+      activeQuick = "";
+      activeFormats.clear();
+      activeMonth = "";
+      const s = document.getElementById("search");
+      if (s) s.value = "";
+      const clr = document.getElementById("clear-search");
+      if (clr) clr.classList.remove("show");
+      document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "all"));
+      document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#quick-filters [data-quick]").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll("#format-filters .chip").forEach(c => c.classList.remove("active"));
+    }
+    function renderOshiBar() {
+      const bar = document.getElementById("oshi-bar");
+      const box = document.getElementById("oshi-chips");
+      if (!bar || !box) return;
+      const list = readOshiList();
+      const ja = currentLang() === "ja";
+      bar.setAttribute("aria-label", ja ? "推し" : "내 오시");
+      bar.hidden = list.length === 0;
+      if (!list.length) {
+        activeOshi = "";
+        box.innerHTML = "";
+        return;
+      }
+      if (activeOshi && list.indexOf(activeOshi) < 0) activeOshi = "";
+      const todayStr = jstToday(Date.now());
+      box.innerHTML = "";
+      list.forEach(key => {
+        const wrap = document.createElement("span");
+        wrap.className = "oshi-chip-wrap" + (activeOshi === key ? " active" : "");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "oshi-chip";
+        btn.dataset.oshiTeam = key;
+        btn.setAttribute("aria-pressed", activeOshi === key ? "true" : "false");
+        btn.title = ja ? "この推しの公演だけ表示" : "이 오시 공연만 보기";
+        const nm = document.createElement("span");
+        nm.className = "oshi-name";
+        nm.textContent = oshiTeamName(key);
+        const dd = document.createElement("span");
+        dd.className = "oshi-dday";
+        dd.textContent = "· " + oshiNextLabel(key, todayStr, ja);
+        btn.appendChild(nm);
+        btn.appendChild(dd);
+        const x = document.createElement("button");
+        x.type = "button";
+        x.className = "oshi-chip-x";
+        x.dataset.oshiRemove = key;
+        x.setAttribute("aria-label", ja ? oshiTeamName(key) + "の推しを解除" : oshiTeamName(key) + " 오시 해제");
+        x.textContent = "×";
+        wrap.appendChild(btn);
+        wrap.appendChild(x);
+        box.appendChild(wrap);
+      });
+    }
 
     // OSHISTE_QUICK_ICS — 오늘/이번 주말 빠른 필터(JST) + 카드별 캘린더 파일 저장
     // 공개 안전 가드가 iCal 헤더·확장자 문자열을 페이지에서 찾으므로 아래 값은 런타임에 이어 붙여 만든다.
@@ -1629,6 +1803,7 @@
       } else if (!catMatches(card, activeCat)) {
         return false;
       }
+      if (activeOshi && !(CARD_TEAM_KEYS.get(card) && CARD_TEAM_KEYS.get(card).has(activeOshi))) return false;
       if (activeRegion !== "all" && card.dataset.region !== activeRegion) return false;
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
@@ -1706,6 +1881,7 @@
       } else if (kind !== "cat" && !catMatches(card, activeCat)) {
         return false;
       }
+      if (activeOshi && !(CARD_TEAM_KEYS.get(card) && CARD_TEAM_KEYS.get(card).has(activeOshi))) return false;
       if (kind !== "region" && activeRegion !== "all" && card.dataset.region !== activeRegion) return false;
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
@@ -1811,6 +1987,55 @@
 
     function isFav(id) {
       return localStorage.getItem("fav:" + id) === "1";
+    }
+
+
+    {
+      const oshiBar = document.getElementById("oshi-bar");
+      if (oshiBar) {
+        oshiBar.addEventListener("click", (e) => {
+          const rm = e.target.closest("[data-oshi-remove]");
+          if (rm) {
+            const key = rm.dataset.oshiRemove;
+            writeOshiList(readOshiList().filter(k => k !== key));
+            if (activeOshi === key) activeOshi = "";
+            renderOshiBar();
+            syncFavsAndFilter();
+            return;
+          }
+          const add = e.target.closest("#oshi-add-btn");
+          if (add) {
+            const srch = document.getElementById("search");
+            if (srch) {
+              if (srch.scrollIntoView) srch.scrollIntoView({ block: "center", behavior: "smooth" });
+              if (srch.focus) srch.focus({ preventScroll: true });
+            }
+            return;
+          }
+          const chip = e.target.closest(".oshi-chip[data-oshi-team]");
+          if (!chip) return;
+          const key = chip.dataset.oshiTeam;
+          activeOshi = activeOshi === key ? "" : key;
+          clearFiltersForOshi();
+          renderMonthTabs();
+          renderOshiBar();
+          syncFavsAndFilter();
+        });
+      }
+      if (document.addEventListener) {
+        document.addEventListener("oshiste:oshi-change", () => {
+          renderOshiBar();
+          syncFavsAndFilter();
+        });
+      }
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("storage", (e) => {
+          if (!e || e.key === null || e.key === OSHI_KEY) {
+            renderOshiBar();
+            syncFavsAndFilter();
+          }
+        });
+      }
     }
 
     function currentLang() {
@@ -1994,6 +2219,7 @@
 
     updateStats();
     renderMonthTabs();
+    renderOshiBar();
     ensureChipCounts();
     syncFavsAndFilter();
   </script>
@@ -2095,6 +2321,7 @@
         if (typeof syncFavToggle === "function" && typeof isFav === "function") {
           syncFavToggle(cards.filter(c => isFav(c.dataset.id)).length);
         }
+        if (typeof renderOshiBar === "function") renderOshiBar();
 
         // 3. Translate ticket card body text (venues, access tips, transit tips, date weekdays)
         const bodyPairs = [
@@ -2347,6 +2574,6 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20261222b" defer></script>
+  <script src="assets/team-card.js?v=20261222c" defer></script>
 </body>
 </html>

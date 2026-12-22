@@ -337,6 +337,39 @@ html[data-lang="ja"] .cheer-btn, html[data-lang="ja"] .retry-btn {
 }
 .top-link.map { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
 .top-link.guide { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
+
+/* ---------- OSHISTE_TOP_FAV — ★ 찜 토글(idol-stay·planner 와 fav:<id> 공유) ---------- */
+.cheer-btn { flex: 1 1 auto; }
+.fav-btn {
+  flex: 0 1 auto;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--mint);
+  border-radius: 13px;
+  background: var(--mint-soft);
+  color: var(--mint-strong);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.fav-btn:active { transform: scale(0.98); }
+.fav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fav-btn[aria-pressed="true"] {
+  background: var(--mint-strong);
+  border-color: var(--mint-strong);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(46, 125, 100, 0.24);
+}
+.top-card.faved { box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.5), var(--shadow-sm); }
+.hero-board.planner { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-strong); }
+html[data-lang="ja"] .fav-btn { font-family: var(--font-display); font-weight: 700; }
 .top-note { margin: 0; font-size: 10.5px; font-weight: 600; color: #9A8B90; line-height: 1.5; }
 
 /* ---------- 푸터 ---------- */

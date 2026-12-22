@@ -601,6 +601,39 @@ html[data-lang="ja"] .tc-video-title { font-family: "Hiragino Maru Gothic ProN",
   overflow-wrap: anywhere;
 }
 
+/* ── 💗 오시 등록 토글 (oshi:v1 공유) ── */
+.tc-oshi-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #F2789B;
+  border-radius: 13px;
+  background: #FFF4F8;
+  color: #C43D68;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.tc-oshi-btn:hover,
+.tc-oshi-btn:focus-visible { background: #FFE6EE; outline: none; }
+.tc-oshi-btn:active { transform: scale(0.98); }
+.tc-oshi-btn.on {
+  background: linear-gradient(135deg, #F2789B 0%, #D94F7C 55%, #C43D68 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(196, 61, 104, 0.22);
+}
+html[data-lang="ja"] .tc-oshi-btn {
+  font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", sans-serif;
+  letter-spacing: 0.02em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .act-chip.team-link,
   .tc-overlay,
@@ -609,6 +642,7 @@ html[data-lang="ja"] .tc-video-title { font-family: "Hiragino Maru Gothic ProN",
   .tc-link,
   .tc-cta,
   .tc-aux-btn,
+  .tc-oshi-btn,
   .tc-video-play,
   .tc-video-open {
     transition: none !important;

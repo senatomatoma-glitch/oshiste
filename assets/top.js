@@ -8,6 +8,8 @@
 
   var DATA_URL = "data/oshiste_top10.json";
   var CHEER_KEY = "top:cheer:v1";
+  // ★ 찜 — idol-stay.html · planner.html 과 같은 fav:<id> 키를 공유한다.
+  var FAV_PREFIX = "fav:";
   var LANG_PREF = "pref:lang";
   var LANG_ALT = "oshiste_lang";
   var JST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -36,6 +38,14 @@
       cheer: "🤍 응원하기",
       cheered: "❤️ 응원했어요",
       cheerAria: function (name) { return name + " 응원하기"; },
+      fav: "☆ 찜",
+      faved: "★ 찜",
+      favMulti: function (n) { return "☆ 찜 " + n + "일정"; },
+      favedMulti: function (n) { return "★ 찜 " + n + "일정"; },
+      favAria: function (name) { return name + " 찜하기"; },
+      favAriaOn: function (name) { return name + " 찜 해제"; },
+      favAriaMulti: function (name, n) { return name + " 일정 " + n + "개 모두 찜하기"; },
+      favAriaMultiOn: function (name, n) { return name + " 일정 " + n + "개 모두 찜 해제"; },
       schedules: "🎤 공연 일정에서 보기",
       guide: "🏟️ 회장 가이드",
       map: "📍 지도",
@@ -65,6 +75,14 @@
       cheer: "🤍 応援する",
       cheered: "❤️ 応援した",
       cheerAria: function (name) { return name + "を応援する"; },
+      fav: "☆ 保存",
+      faved: "★ 保存",
+      favMulti: function (n) { return "☆ 保存 " + n + "日程"; },
+      favedMulti: function (n) { return "★ 保存 " + n + "日程"; },
+      favAria: function (name) { return name + "を保存する"; },
+      favAriaOn: function (name) { return name + "の保存を解除"; },
+      favAriaMulti: function (name, n) { return name + " 日程" + n + "件をすべて保存する"; },
+      favAriaMultiOn: function (name, n) { return name + " 日程" + n + "件をすべて保存解除"; },
       schedules: "🎤 公演日程で見る",
       guide: "🏟️ 会場ガイド",
       map: "📍 地図",
@@ -165,6 +183,45 @@
     try { localStorage.setItem(CHEER_KEY, JSON.stringify(state.cheers)); } catch (e) {}
   }
 
+  /* ★ 찜 — fav:<id> (localStorage 값 "1") 공유 헬퍼 */
+  function favKey(id) { return FAV_PREFIX + String(id || ""); }
+  function favIdsForEvent(ev) {
+    var out = [], seen = {};
+    function push(x) {
+      var s = String(x == null ? "" : x).trim();
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      out.push(s);
+    }
+    if (ev && Array.isArray(ev.dates) && ev.dates.length) {
+      ev.dates.forEach(function (d) { if (d && d.eventId) push(d.eventId); });
+    }
+    if (ev && ev.eventId) push(ev.eventId);
+    return out;
+  }
+  function readFavId(id) {
+    try { return localStorage.getItem(favKey(id)) === "1"; } catch (e) { return false; }
+  }
+  function writeFavId(id, on) {
+    try {
+      if (on) localStorage.setItem(favKey(id), "1");
+      else localStorage.removeItem(favKey(id));
+    } catch (e) {}
+  }
+  function favStateForIds(ids) {
+    var list = ids || [], on = 0;
+    list.forEach(function (id) { if (readFavId(id)) on += 1; });
+    return { total: list.length, count: on, on: list.length > 0 && on === list.length, some: on > 0 };
+  }
+  function favLabelFor(tr, n, on) {
+    if (n > 1) return on ? tr.favedMulti(n) : tr.favMulti(n);
+    return on ? tr.faved : tr.fav;
+  }
+  function favAriaFor(tr, name, n, on) {
+    if (n > 1) return on ? tr.favAriaMultiOn(name, n) : tr.favAriaMulti(name, n);
+    return on ? tr.favAriaOn(name) : tr.favAria(name);
+  }
+
   function applyLang() {
     var lang = state.lang;
     var tr = cur();
@@ -223,6 +280,11 @@
     var reasons = (lang === "ja" ? ev.reasonsJa : ev.reasonsKo) || [];
     var cheerId = ev.eventId || "";
     var on = !!state.cheers[cheerId];
+    var favIds = favIdsForEvent(ev);
+    var favState = favStateForIds(favIds);
+    var favOn = favState.on;
+    var favLabel = favLabelFor(tr, favIds.length, favOn);
+    var favAria = favAriaFor(tr, name, favIds.length, favOn);
     var dd = ddayInfo(ev.start, ev.end, state.today, tr);
     var dCls = dd === tr.ended ? "" : " pill-dday";
 
@@ -239,6 +301,7 @@
     var actions = [
       '<button type="button" class="cheer-btn" data-cheer="' + esc(cheerId) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(tr.cheerAria(name)) + '">' +
         (on ? esc(tr.cheered) : esc(tr.cheer)) + "</button>",
+      '<button type="button" class="fav-btn' + (favOn ? " on" : "") + '" data-fav-toggle="' + esc(cheerId) + '" aria-pressed="' + (favOn ? "true" : "false") + '" aria-label="' + esc(favAria) + '" title="' + esc(favAria) + '">' + esc(favLabel) + "</button>",
       '<a class="top-link" href="idol-stay.html">' + esc(tr.schedules) + "</a>"
     ];
     if (ev.guideSlug) actions.push('<a class="top-link guide" href="venues.html#' + esc(ev.guideSlug) + '">' + esc(tr.guide) + "</a>");
@@ -247,7 +310,7 @@
 
     var parts = scoreParts(ev).join(" + ");
 
-    return '<article class="top-card' + (on ? " cheered" : "") + '" data-event="' + esc(cheerId) + '">' +
+    return '<article class="top-card' + (on ? " cheered" : "") + (favOn ? " faved" : "") + '" data-event="' + esc(cheerId) + '">' +
       '<div class="top-head">' +
         '<div class="rank-badge"><small>' + esc(tr.rank) + "</small>" + esc(ev.rank) + "</div>" +
         '<div class="top-headmain">' +
@@ -292,6 +355,43 @@
     });
   }
 
+  function updateFavUi() {
+    var tr = cur();
+    var lang = state.lang;
+    state.events.forEach(function (ev) {
+      var id = ev.eventId || "";
+      var card = document.querySelector('.top-card[data-event="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      if (!card) return;
+      var ids = favIdsForEvent(ev);
+      var st = favStateForIds(ids);
+      var name = lang === "ja" ? (ev.artistJa || ev.artistKo) : (ev.artistKo || ev.artistJa);
+      var btn = card.querySelector(".fav-btn");
+      if (!btn) return;
+      var label = favLabelFor(tr, ids.length, st.on);
+      var aria = favAriaFor(tr, name, ids.length, st.on);
+      btn.textContent = label;
+      btn.setAttribute("aria-pressed", st.on ? "true" : "false");
+      btn.setAttribute("aria-label", aria);
+      btn.setAttribute("title", aria);
+      btn.classList.toggle("on", st.on);
+      card.classList.toggle("faved", st.on);
+    });
+  }
+
+  function toggleFavByEventId(eid) {
+    var ev = null;
+    for (var i = 0; i < state.events.length; i++) {
+      if ((state.events[i].eventId || "") === eid) { ev = state.events[i]; break; }
+    }
+    if (!ev) return;
+    var ids = favIdsForEvent(ev);
+    if (!ids.length) return;
+    var st = favStateForIds(ids);
+    var next = !st.on;
+    ids.forEach(function (id) { writeFavId(id, next); });
+    updateFavUi();
+  }
+
   function renderAll() {
     var box = document.getElementById("top-list");
     if (!box) return;
@@ -301,6 +401,7 @@
     }
     box.innerHTML = state.events.map(renderCard).join("");
     updateCheerUi();
+    updateFavUi();
     renderCriteria();
   }
 
@@ -350,6 +451,11 @@
     var list = document.getElementById("top-list");
     if (list) {
       list.addEventListener("click", function (e) {
+        var favBtn = e.target && e.target.closest ? e.target.closest("[data-fav-toggle]") : null;
+        if (favBtn) {
+          toggleFavByEventId(favBtn.getAttribute("data-fav-toggle"));
+          return;
+        }
         var btn = e.target && e.target.closest ? e.target.closest("[data-cheer]") : null;
         if (!btn) return;
         toggleCheer(btn.getAttribute("data-cheer"));
@@ -361,6 +467,9 @@
       if (!e || e.key === null || e.key === CHEER_KEY) {
         state.cheers = readCheers();
         updateCheerUi();
+      }
+      if (!e || e.key === null || String(e.key).indexOf(FAV_PREFIX) === 0) {
+        updateFavUi();
       }
     });
   }
@@ -378,7 +487,9 @@
     window.TopCore = {
       STR: STR, esc: esc, pad2: pad2, parseYmd: parseYmd, jstTodayStr: jstTodayStr,
       daysBetween: daysBetween, formatDate: formatDate, formatRange: formatRange,
-      ddayInfo: ddayInfo, scoreParts: scoreParts, WDAYS: WDAYS
+      ddayInfo: ddayInfo, scoreParts: scoreParts, WDAYS: WDAYS,
+      FAV_PREFIX: FAV_PREFIX, favKey: favKey, favIdsForEvent: favIdsForEvent,
+      favStateForIds: favStateForIds
     };
   }
   if (typeof document === "undefined" || !document.getElementById) return;
