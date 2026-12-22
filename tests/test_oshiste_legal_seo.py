@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://senatomatoma-glitch.github.io/oshiste/"
-PUBLIC_PAGES = ("idol-stay.html", "board.html", "shop.html", "groupbuy.html", "legal.html")
+PUBLIC_PAGES = ("idol-stay.html", "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -224,10 +224,11 @@ class RobotsSitemapTests(unittest.TestCase):
                       "/oshiste/docs/", "/oshiste/miniapp/", "/oshiste/.github/"):
             self.assertIn(named, joined)
 
-    def test_sitemap_lists_five_public_pages_with_today_lastmod(self):
+    def test_sitemap_lists_six_public_pages_with_today_lastmod(self):
         root = ET.fromstring(read("sitemap.xml"))
         urls = root.findall("sm:url", NS)
         locs = [u.findtext("sm:loc", namespaces=NS) for u in urls]
+        self.assertEqual(len(locs), 6)
         self.assertEqual(locs, [BASE + page for page in PUBLIC_PAGES])
         for url in urls:
             self.assertEqual(url.findtext("sm:lastmod", namespaces=NS), "2026-12-22")

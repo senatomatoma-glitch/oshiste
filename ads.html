@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFDFB">
+  <title>오시스테 · 광고·홍보·배너 모집</title>
+  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
+  <meta property="og:title" content="오시스테 · 광고·홍보·배너 모집">
+  <meta property="og:description" content="오시스테의 상단 띠배너·공연 목록 인라인 배너·이벤트 PR 스폰서 카드 구좌를 안내합니다. 아이돌 팬과 공연 관객에게 바로 닿는 자리, 단가는 문의 후 안내해 드립니다.">
+  <meta property="og:image" content="https://senatomatoma-glitch.github.io/oshiste/assets/oshiste-wordmark.png">
+  <meta name="description" content="오시스테의 상단 띠배너·공연 목록 인라인 배너·이벤트 PR 스폰서 카드 구좌를 안내합니다. 아이돌 팬과 공연 관객에게 바로 닿는 광고·홍보 자리, 단가는 문의 후 안내해 드립니다.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://senatomatoma-glitch.github.io/oshiste/ads.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senatomatoma-glitch.github.io/oshiste/ads.html">
+  <meta property="og:site_name" content="오시스테">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* 오시스테(推しステ) 팔레트 — 파스텔 핑크 #FFB8CE · 진한 핑크 #F2789B · 민트 #A8E6CF · 크림 #FFFDFB · 본문 #4A3F44 */
+    :root {
+      --bg: #FFFDFB;
+      --bg-elev: #FFFFFF;
+      --bg-soft: #FFF4F8;
+      --line: #F3E4E9;
+      --ink: #4A3F44;
+      --muted: #7A6B70;
+      --pink: #FFB8CE;
+      --pink-soft: #FFE6EE;
+      --accent: #F2789B;
+      --accent-strong: #C43D68;
+      --mint: #A8E6CF;
+      --mint-soft: #EAF9F3;
+      --mint-strong: #2E7D64;
+      --shadow: 0 12px 26px rgba(242, 120, 155, 0.16);
+      --shadow-sm: 0 4px 12px rgba(242, 120, 155, 0.12);
+      --radius: 20px;
+      --font-body: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "M PLUS Rounded 1c", "Malgun Gothic", sans-serif;
+      --font-display: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Pretendard", "M PLUS Rounded 1c", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.55; overflow-x: hidden; }
+    body {
+      min-height: 100svh;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(640px 300px at 100% -60px, rgba(255, 184, 206, 0.50), transparent 70%),
+        radial-gradient(520px 280px at -10% 120px, rgba(168, 230, 207, 0.45), transparent 72%);
+      background-repeat: no-repeat;
+    }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 20px clamp(14px, 4vw, 22px) 0; }
+    .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
+    .hero-logo { height: 36px; width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); }
+    .hero h1 {
+      margin: 0; font-family: var(--font-display); font-size: clamp(23px, 5.4vw, 34px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800;
+      background: linear-gradient(100deg, #4A3F44 20%, var(--accent-strong) 72%, var(--mint-strong) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    html[data-lang="ja"] .hero h1 { font-size: clamp(21px, 5.0vw, 32px); word-break: keep-all; }
+    .lang-btn { border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; box-shadow: var(--shadow-sm); flex: 0 0 auto; }
+    .lang-btn:active { transform: scale(0.97); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .nav-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; box-shadow: var(--shadow-sm); }
+    .nav-btn.active { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+    .nav-btn.mint.active { background: var(--mint-strong); border-color: var(--mint-strong); }
+    .notice { margin-top: 14px; border: 1px solid var(--pink); background: var(--pink-soft); border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; line-height: 1.65; }
+    .notice strong { color: var(--accent-strong); }
+    .sec-title { margin: 26px 2px 4px; font-size: 19px; font-family: var(--font-display); display: flex; align-items: center; gap: 8px; }
+    .sec-sub { margin: 0 2px 12px; color: var(--muted); font-size: 12.5px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
+    .stat-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 11px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .stat-k { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); }
+    .stat-v { font-family: var(--font-display); font-size: clamp(22px, 5.4vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+    .stat-v span { font-size: 12px; font-weight: 800; color: var(--muted); margin-left: 2px; }
+    .stat-n { font-size: 10.8px; color: var(--muted); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+    html[data-lang="ja"] .stat-n { word-break: normal; }
+    .slot-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .slot-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+    .slot-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--pink-soft); color: var(--accent-strong); border: 1px solid var(--pink); }
+    .price-pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--mint-soft); color: var(--mint-strong); border: 1px solid var(--mint); }
+    .slot-card h3 { margin: 0; font-size: 17px; font-family: var(--font-display); }
+    .slot-card p { margin: 0; color: var(--muted); font-size: 12.8px; }
+    .slot-meta { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+    .slot-meta li { position: relative; padding-left: 14px; font-size: 12px; color: var(--muted); }
+    .slot-meta li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); }
+    .mock { border: 1px dashed var(--pink); background: linear-gradient(180deg, #FFFFFF, var(--bg-soft)); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .pr-pill { display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: var(--ink); border-radius: 4px; padding: 1px 5px; flex: 0 0 auto; }
+    .mock-strip { display: flex; align-items: center; gap: 8px; background: linear-gradient(100deg, var(--pink-soft), var(--mint-soft)); border: 1px solid var(--pink); border-radius: 10px; padding: 8px 10px; }
+    .mock-bar-line { flex: 1; height: 10px; border-radius: 999px; background: rgba(242, 120, 155, 0.25); min-width: 12px; }
+    .mock-strip-text { font-size: 11px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+    .mock-cta { font-size: 10px; font-weight: 800; color: #fff; background: var(--accent-strong); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+    .mock-rows { display: grid; gap: 5px; }
+    .mock-rows span { display: block; height: 8px; border-radius: 999px; background: var(--line); }
+    .mock-rows span:nth-child(2) { width: 78%; }
+    .mock-rows span:nth-child(3) { width: 62%; }
+    .mock-row { display: flex; align-items: center; gap: 8px; }
+    .mock-dot { width: 34px; height: 10px; border-radius: 4px; background: var(--line); flex: 0 0 auto; }
+    .mock-inline-banner { display: flex; align-items: center; gap: 8px; background: var(--mint-soft); border: 1px solid var(--mint); border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 800; color: var(--mint-strong); }
+    .mock-sponsor { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; box-shadow: var(--shadow-sm); }
+    .mock-sp-top { display: flex; align-items: center; gap: 6px; }
+    .mock-tag { font-size: 10px; font-weight: 800; color: var(--accent-strong); background: var(--pink-soft); border: 1px solid var(--pink); border-radius: 999px; padding: 1px 8px; }
+    .mock-line { width: 100%; height: 9px; border-radius: 999px; background: var(--line); }
+    .mock-line.w80 { width: 80%; }
+    .mock-line.w55 { width: 55%; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-weight: 800; border-radius: 14px; padding: 12px 16px; font-size: 14px; margin-top: 6px; border: 1px solid transparent; }
+    .btn.primary { background: var(--accent-strong); color: #fff; box-shadow: 0 8px 18px rgba(196, 61, 104, 0.25); }
+    .btn:active { transform: scale(0.98); }
+    .btn.big { padding: 14px 22px; font-size: 15px; width: 100%; max-width: 420px; }
+    .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .aud-grid { grid-template-columns: 1fr; } }
+    .aud-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; }
+    .aud-ico { font-size: 20px; line-height: 1; }
+    .aud-card h3 { margin: 2px 0 0; font-size: 14.5px; }
+    .aud-card p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+    .step { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+    .step .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-strong); color: #fff; font-weight: 800; font-size: 12px; margin-bottom: 6px; }
+    .step h3 { margin: 0 0 4px; font-size: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .legal-box { margin-top: 16px; background: var(--mint-soft); border: 1px solid var(--mint); border-radius: var(--radius); padding: 16px 16px 14px; }
+    .legal-box h2 { margin: 0 0 8px; font-size: 16px; font-family: var(--font-display); color: var(--mint-strong); }
+    .legal-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    .legal-box li { position: relative; padding-left: 16px; font-size: 12.8px; line-height: 1.6; }
+    .legal-box li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--mint-strong); font-weight: 800; }
+    .cta-box { margin-top: 16px; background: var(--bg-elev); border: 1px solid var(--pink); border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .cta-box h2 { margin: 0; font-size: 18px; font-family: var(--font-display); }
+    .cta-box p { margin: 0; color: var(--muted); font-size: 12.8px; }
+    .foot { margin-top: 28px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .foot a { color: var(--accent-strong); font-weight: 700; text-decoration: none; }
+    .updated { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: right; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
+          <h1 data-ko="광고·홍보·배너 모집" data-ja="広告・PR・バナー募集">광고·홍보·배너 모집</h1>
+        </div>
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
+      </div>
+      <p class="hero-sub" data-ko="오시스테에서 배너 광고·홍보(PR)·공식 제휴를 모집합니다. 아이돌 팬과 공연 관객에게 바로 닿는 자리입니다." data-ja="推しステでバナー広告・PR・公式提携を募集しています。アイドルファンと公演の観客に直接届く枠です。">오시스테에서 배너 광고·홍보(PR)·공식 제휴를 모집합니다. 아이돌 팬과 공연 관객에게 바로 닿는 자리입니다.</p>
+      <nav class="nav" aria-label="오시스테 메뉴">
+        <a class="nav-btn" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="nav-btn" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="nav-btn mint" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="nav-btn" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
+        <a class="nav-btn active" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+      </nav>
+    </header>
+
+    <div class="notice">
+      <strong data-ko="게재 요금은 문의 후 안내합니다." data-ja="掲載料金はお問い合わせ後にご案内します。">게재 요금은 문의 후 안내합니다.</strong>
+      <span data-ko=" 구좌와 기간에 맞춘 견적을 회신해 드립니다. 유료 광고·제휴 게재에는 'PR' 표기가 붙습니다." data-ja=" 枠と期間に合わせたお見積りをご返信します。有料の広告・提携掲載には「PR」の表記が付きます。"> 구좌와 기간에 맞춘 견적을 회신해 드립니다. 유료 광고·제휴 게재에는 'PR' 표기가 붙습니다.</span>
+    </div>
+
+    <h2 class="sec-title" data-ko="📊 지금 오시스테의 규모" data-ja="📊 推しステの現在の規模">📊 지금 오시스테의 규모</h2>
+    <p class="sec-sub" data-ko="2026년 12월 22일 기준 공개 데이터입니다." data-ja="2026年12月22日時点の公開データです。">2026년 12월 22일 기준 공개 데이터입니다.</p>
+    <section class="stats" aria-label="서비스 현황">
+      <div class="stat-card">
+        <div class="stat-k" data-ko="등록 공연 일정" data-ja="登録公演スケジュール">등록 공연 일정</div>
+        <div class="stat-v"><span data-ko="약 " data-ja="約">약 </span>370<span data-ko="건" data-ja="件">건</span></div>
+        <div class="stat-n" data-ko="오사카를 중심으로 한 전국 공연 목록" data-ja="大阪を中心とした全国の公演リスト">오사카를 중심으로 한 전국 공연 목록</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k" data-ko="출연 팀 DB" data-ja="出演チームDB">출연 팀 DB</div>
+        <div class="stat-v">536<span data-ko="팀" data-ja="チーム">팀</span></div>
+        <div class="stat-n" data-ko="아이돌·지하아이돌 팀 목록" data-ja="アイドル・地下アイドルのチームリスト">아이돌·지하아이돌 팀 목록</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k" data-ko="상세 프로필" data-ja="詳細プロフィール">상세 프로필</div>
+        <div class="stat-v">43<span data-ko="팀" data-ja="チーム">팀</span></div>
+        <div class="stat-n" data-ko="사진·소개가 등록된 팀" data-ja="写真・紹介が登録されたチーム">사진·소개가 등록된 팀</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k" data-ko="활동 지역" data-ja="活動エリア">활동 지역</div>
+        <div class="stat-v">6<span data-ko="개 지역" data-ja="エリア">개 지역</span></div>
+        <div class="stat-n" data-ko="오사카·도쿄·나고야·후쿠오카·고베·요코하마" data-ja="大阪・東京・名古屋・福岡・神戸・横浜">오사카·도쿄·나고야·후쿠오카·고베·요코하마</div>
+      </div>
+    </section>
+
+    <h2 class="sec-title" data-ko="📣 모집 중인 광고·배너 구좌" data-ja="📣 募集中の広告・バナー枠">📣 모집 중인 광고·배너 구좌</h2>
+    <p class="sec-sub" data-ko="세 가지 구좌를 모집하고 있습니다. 단가는 모든 구좌 문의 후 안내해 드립니다." data-ja="3つの枠を募集中です。料金はすべてお問い合わせ後にご案内します。">세 가지 구좌를 모집하고 있습니다. 단가는 모든 구좌 문의 후 안내해 드립니다.</p>
+    <section class="slot-grid" aria-label="광고 구좌">
+      <article class="slot-card">
+        <div class="slot-head">
+          <span class="pill" data-ko="대표 구좌" data-ja="メイン枠">대표 구좌</span>
+          <span class="price-pill" data-ko="단가 · 문의 후 안내" data-ja="料金・お問い合わせ後ご案内">단가 · 문의 후 안내</span>
+        </div>
+        <h3 data-ko="① 상단 메인 띠배너" data-ja="① ヘッダー帯バナー">① 상단 메인 띠배너</h3>
+        <div class="mock mock-top" aria-hidden="true">
+          <div class="mock-strip">
+            <span class="pr-pill">PR</span>
+            <span class="mock-bar-line"></span>
+            <span class="mock-strip-text" data-ko="배너 광고 자리" data-ja="バナー広告枠">배너 광고 자리</span>
+            <span class="mock-cta" data-ko="자세히 보기" data-ja="詳しく見る">자세히 보기</span>
+          </div>
+          <div class="mock-rows"><span></span><span></span><span></span></div>
+        </div>
+        <p data-ko="사이트 상단에 가로로 길게 노출되는 대표 배너 구좌입니다. 가장 먼저 눈에 들어와 신곡·공연·이벤트 소식을 알리기 좋습니다." data-ja="サイト上部に横長で表示されるメインのバナー枠です。最初に目に入るので、新曲・公演・イベントの告知に向いています。">사이트 상단에 가로로 길게 노출되는 대표 배너 구좌입니다. 가장 먼저 눈에 들어와 신곡·공연·이벤트 소식을 알리기 좋습니다.</p>
+        <ul class="slot-meta">
+          <li data-ko="배치: 사이트 상단의 메인 띠 자리" data-ja="配置: サイト上部のメイン帯枠">배치: 사이트 상단의 메인 띠 자리</li>
+          <li data-ko="어울리는 광고: 신곡·단독 공연·이벤트·브랜드 소식" data-ja="相性の良い広告: 新曲・ワンマン公演・イベント・ブランドの告知">어울리는 광고: 신곡·단독 공연·이벤트·브랜드 소식</li>
+        </ul>
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ko-href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ja-href="https://docs.google.com/forms/d/e/1FAIpQLScQg6CZzr4uX1-O8iRJSnPmXW6f1Q9UXRPV3ykwgPyiqbmo9g/viewform" target="_blank" rel="noopener" data-ko="이 구좌 문의 폼 열기 ↗" data-ja="この枠の問い合わせフォームを開く ↗">이 구좌 문의 폼 열기 ↗</a>
+      </article>
+
+      <article class="slot-card">
+        <div class="slot-head">
+          <span class="pill" data-ko="공연 목록 안" data-ja="公演一覧内">공연 목록 안</span>
+          <span class="price-pill" data-ko="단가 · 문의 후 안내" data-ja="料金・お問い合わせ後ご案内">단가 · 문의 후 안내</span>
+        </div>
+        <h3 data-ko="② 공연 목록 인라인 배너" data-ja="② 公演一覧インラインバナー">② 공연 목록 인라인 배너</h3>
+        <div class="mock mock-inline" aria-hidden="true">
+          <div class="mock-row"><span class="mock-dot"></span><span class="mock-bar-line"></span></div>
+          <div class="mock-row"><span class="mock-dot"></span><span class="mock-bar-line"></span></div>
+          <div class="mock-inline-banner"><span class="pr-pill">PR</span><span data-ko="인라인 배너 자리" data-ja="インラインバナー枠">인라인 배너 자리</span></div>
+          <div class="mock-row"><span class="mock-dot"></span><span class="mock-bar-line"></span></div>
+        </div>
+        <p data-ko="공연 일정 목록 사이에 자연스럽게 끼워 넣는 배너입니다. 특정 공연·지역·굿즈·티켓 안내와 잘 어울립니다." data-ja="公演スケジュール一覧の間に自然に差し込むバナーです。特定の公演・エリア・グッズ・チケットの案内と相性の良い枠です。">공연 일정 목록 사이에 자연스럽게 끼워 넣는 배너입니다. 특정 공연·지역·굿즈·티켓 안내와 잘 어울립니다.</p>
+        <ul class="slot-meta">
+          <li data-ko="배치: 공연 일정 목록 사이의 인라인 자리" data-ja="配置: 公演スケジュール一覧の間のインライン枠">배치: 공연 일정 목록 사이의 인라인 자리</li>
+          <li data-ko="어울리는 광고: 공연·회장·지역 굿즈·티켓 판매 안내" data-ja="相性の良い広告: 公演・会場・エリアのグッズ・チケット販売案内">어울리는 광고: 공연·회장·지역 굿즈·티켓 판매 안내</li>
+        </ul>
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ko-href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ja-href="https://docs.google.com/forms/d/e/1FAIpQLScQg6CZzr4uX1-O8iRJSnPmXW6f1Q9UXRPV3ykwgPyiqbmo9g/viewform" target="_blank" rel="noopener" data-ko="이 구좌 문의 폼 열기 ↗" data-ja="この枠の問い合わせフォームを開く ↗">이 구좌 문의 폼 열기 ↗</a>
+      </article>
+
+      <article class="slot-card">
+        <div class="slot-head">
+          <span class="pill" data-ko="스폰서 카드" data-ja="スポンサーカード">스폰서 카드</span>
+          <span class="price-pill" data-ko="단가 · 문의 후 안내" data-ja="料金・お問い合わせ後ご案内">단가 · 문의 후 안내</span>
+        </div>
+        <h3 data-ko="③ 이벤트·신곡·팀 PR 스폰서 카드" data-ja="③ イベント・新曲・チームPRスポンサーカード">③ 이벤트·신곡·팀 PR 스폰서 카드</h3>
+        <div class="mock mock-card" aria-hidden="true">
+          <div class="mock-sponsor">
+            <div class="mock-sp-top">
+              <span class="pr-pill">PR</span>
+              <span class="mock-tag" data-ko="신곡" data-ja="新曲">신곡</span>
+            </div>
+            <span class="mock-line w80"></span>
+            <span class="mock-line w55"></span>
+            <span class="mock-cta" data-ko="자세히 보기" data-ja="詳しく見る">자세히 보기</span>
+          </div>
+        </div>
+        <p data-ko="이벤트·신곡 발매·팀 소식을 카드 형태로 전하는 스폰서 구좌입니다. 사진과 두세 줄 문구로 내용을 한눈에 보여 줍니다." data-ja="イベント・新曲リリース・チームの話題をカード形式で伝えるスポンサー枠です。写真と2〜3行の文章で内容をひと目で伝えます。">이벤트·신곡 발매·팀 소식을 카드 형태로 전하는 스폰서 구좌입니다. 사진과 두세 줄 문구로 내용을 한눈에 보여 줍니다.</p>
+        <ul class="slot-meta">
+          <li data-ko="배치: 공연 목록 안의 스폰서 카드 자리" data-ja="配置: 公演一覧内のスポンサーカード枠">배치: 공연 목록 안의 스폰서 카드 자리</li>
+          <li data-ko="어울리는 광고: 이벤트·신곡 발매·팀 프로모션·공식 제휴" data-ja="相性の良い広告: イベント・新曲リリース・チームのプロモーション・公式提携">어울리는 광고: 이벤트·신곡 발매·팀 프로모션·공식 제휴</li>
+        </ul>
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ko-href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ja-href="https://docs.google.com/forms/d/e/1FAIpQLScQg6CZzr4uX1-O8iRJSnPmXW6f1Q9UXRPV3ykwgPyiqbmo9g/viewform" target="_blank" rel="noopener" data-ko="이 구좌 문의 폼 열기 ↗" data-ja="この枠の問い合わせフォームを開く ↗">이 구좌 문의 폼 열기 ↗</a>
+      </article>
+    </section>
+
+    <h2 class="sec-title" data-ko="🎯 이런 광고주를 기다리고 있어요" data-ja="🎯 こんな広告主をお待ちしています">🎯 이런 광고주를 기다리고 있어요</h2>
+    <p class="sec-sub" data-ko="아이돌·공연·팬 소비와 이어지는 분이라면 누구나 환영합니다." data-ja="アイドル・公演・ファンの消費とつながる方なら、どなたでも歓迎します。">아이돌·공연·팬 소비와 이어지는 분이라면 누구나 환영합니다.</p>
+    <section class="aud-grid" aria-label="대상 광고주">
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">🎤</span>
+        <h3 data-ko="아이돌 운영·소속사" data-ja="アイドル運営・事務所">아이돌 운영·소속사</h3>
+        <p data-ko="신곡 발매, 단독 공연, 생일 이벤트, 멤버 모집 소식을 알리고 싶은 팀·사무소." data-ja="新曲リリース、ワンマン公演、生誕イベント、メンバー募集の告知をしたいチーム・事務所。">신곡 발매, 단독 공연, 생일 이벤트, 멤버 모집 소식을 알리고 싶은 팀·사무소.</p>
+      </div>
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">🎪</span>
+        <h3 data-ko="라이브하우스·이벤트 주최" data-ja="ライブハウス・イベント主催">라이브하우스·이벤트 주최</h3>
+        <p data-ko="대바코, 페스, 원정 이벤트, 회장 대관 공연을 알리고 싶은 곳." data-ja="対バン、フェス、遠征イベント、会場貸切公演を告知したい方。">대바코, 페스, 원정 이벤트, 회장 대관 공연을 알리고 싶은 곳.</p>
+      </div>
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">🛍</span>
+        <h3 data-ko="굿즈·티켓·사진집" data-ja="グッズ・チケット・写真集">굿즈·티켓·사진집</h3>
+        <p data-ko="굿즈 통판, 사전주문, 체키, 티켓 판매를 알리고 싶은 팀·숍." data-ja="グッズ通販、事前注文、チェキ、チケット販売を告知したいチーム・ショップ。">굿즈 통판, 사전주문, 체키, 티켓 판매를 알리고 싶은 팀·숍.</p>
+      </div>
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">🏨</span>
+        <h3 data-ko="원정 숙소·교통·여행" data-ja="遠征の宿泊・交通・旅行">원정 숙소·교통·여행</h3>
+        <p data-ko="오사카·도쿄 등 원정 팬에게 숙소, 교통, 여행 정보를 알리고 싶은 곳." data-ja="大阪・東京などへ遠征するファンに宿泊・交通・旅行情報を届けたい方。">오사카·도쿄 등 원정 팬에게 숙소, 교통, 여행 정보를 알리고 싶은 곳.</p>
+      </div>
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">💄</span>
+        <h3 data-ko="뷰티·코스메·식음료" data-ja="ビューティー・コスメ・飲食">뷰티·코스메·식음료</h3>
+        <p data-ko="공연·라이브 관람 전후의 소비와 잘 맞는 브랜드." data-ja="公演・ライブの前後の消費と相性の良いブランド。">공연·라이브 관람 전후의 소비와 잘 맞는 브랜드.</p>
+      </div>
+      <div class="aud-card">
+        <span class="aud-ico" aria-hidden="true">🤝</span>
+        <h3 data-ko="공식 제휴·공동구매" data-ja="公式提携・共同購入">공식 제휴·공동구매</h3>
+        <p data-ko="오시스테와 공식 제휴, 공동구매, 이벤트 협업을 제안하고 싶은 곳." data-ja="推しステとの公式提携、共同購入、イベントコラボをご提案いただける方。">오시스테와 공식 제휴, 공동구매, 이벤트 협업을 제안하고 싶은 곳.</p>
+      </div>
+    </section>
+
+    <h2 class="sec-title" data-ko="🧭 진행 절차" data-ja="🧭 ご案内の流れ">🧭 진행 절차</h2>
+    <p class="sec-sub" data-ko="문의부터 게재까지 세 단계로 진행합니다." data-ja="お問い合わせから掲載まで3ステップで進みます。">문의부터 게재까지 세 단계로 진행합니다.</p>
+    <section class="steps" aria-label="진행 절차">
+      <div class="step">
+        <span class="num">1</span>
+        <h3 data-ko="문의" data-ja="お問い合わせ">문의</h3>
+        <p data-ko="문의 폼으로 게재 구좌·희망 기간·홍보 내용을 보내 주세요." data-ja="お問い合わせフォームから掲載枠・希望期間・宣伝内容をお送りください。">문의 폼으로 게재 구좌·희망 기간·홍보 내용을 보내 주세요.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3 data-ko="내용·일정 협의 및 'PR' 표기 확인" data-ja="内容・日程の相談と「PR」表記の確認">내용·일정 협의 및 'PR' 표기 확인</h3>
+        <p data-ko="담당자가 회신해 내용·일정·단가를 협의하고, 유료 게재에 붙는 'PR' 표기를 확인합니다." data-ja="担当者が返信し、内容・日程・料金を相談のうえ、有料掲載に付く「PR」表記を確認します。">담당자가 회신해 내용·일정·단가를 협의하고, 유료 게재에 붙는 'PR' 표기를 확인합니다.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3 data-ko="게재 시작" data-ja="掲載開始">게재 시작</h3>
+        <p data-ko="확정된 일정에 맞춰 게재를 시작합니다." data-ja="確定した日程に合わせて掲載を開始します。">확정된 일정에 맞춰 게재를 시작합니다.</p>
+      </div>
+    </section>
+
+    <section class="legal-box" aria-label="광고 표기와 신뢰 안내">
+      <h2 data-ko="⚖️ 광고 표기와 신뢰 안내" data-ja="⚖️ 広告表記と信頼について">⚖️ 광고 표기와 신뢰 안내</h2>
+      <ul>
+        <li data-ko="일본 경품표시법(스텔스 마케팅 규제)을 준수합니다. 유료 게재·협찬 배너에는 반드시 'PR' 또는 '광고' 표기를 붙입니다." data-ja="日本の景品表示法（ステルスマーケティング規制）を遵守します。有料の掲載・タイアップバナーには必ず「PR」または「広告」の表記を付けます。">일본 경품표시법(스텔스 마케팅 규제)을 준수합니다. 유료 게재·협찬 배너에는 반드시 'PR' 또는 '광고' 표기를 붙입니다.</li>
+        <li data-ko="광고 지면과 일반 정보 지면은 'PR' 표기로 구분하며, 광고임을 숨기지 않습니다." data-ja="広告枠と通常の情報枠は「PR」表記で区別し、広告であることを隠しません。">광고 지면과 일반 정보 지면은 'PR' 표기로 구분하며, 광고임을 숨기지 않습니다.</li>
+        <li data-ko="광고주와 게재 내용을 확인한 뒤 게재하며, 과장·허위나 법령 위반 소지가 있는 내용은 게재하지 않습니다." data-ja="広告主と掲載内容を確認したうえで掲載し、誇大・虚偽や法令違反のおそれがある内容は掲載しません。">광고주와 게재 내용을 확인한 뒤 게재하며, 과장·허위나 법령 위반 소지가 있는 내용은 게재하지 않습니다.</li>
+        <li data-ko="팬과 팀의 신뢰를 해치는 게재나 오시스테의 방침에 맞지 않는 게재는 거절할 수 있습니다." data-ja="ファンやチームの信頼を損なう掲載や、推しステの方針に合わない掲載はお断りする場合があります。">팬과 팀의 신뢰를 해치는 게재나 오시스테의 방침에 맞지 않는 게재는 거절할 수 있습니다.</li>
+        <li data-ko="문의로 받은 정보는 회신 목적으로만 사용하며, 사이트에 공개하지 않습니다." data-ja="お問い合わせでいただいた情報は返信目的にのみ使用し、サイトには公開しません。">문의로 받은 정보는 회신 목적으로만 사용하며, 사이트에 공개하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section class="cta-box" aria-label="광고·홍보 문의">
+      <h2 data-ko="📣 광고·홍보 문의하기" data-ja="📣 広告・PRのお問い合わせ">📣 광고·홍보 문의하기</h2>
+      <p data-ko="버튼을 누르면 새 창에서 문의 폼이 열립니다. 담당자가 회신용 이메일로 답변드립니다." data-ja="ボタンを押すと新しいタブでお問い合わせフォームが開きます。担当者より返信用メールアドレスへご連絡します。">버튼을 누르면 새 창에서 문의 폼이 열립니다. 담당자가 회신용 이메일로 답변드립니다.</p>
+      <a class="btn primary big" id="ads-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ko-href="https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform" data-ja-href="https://docs.google.com/forms/d/e/1FAIpQLScQg6CZzr4uX1-O8iRJSnPmXW6f1Q9UXRPV3ykwgPyiqbmo9g/viewform" target="_blank" rel="noopener" data-ko="광고·홍보 문의 폼 열기 ↗" data-ja="お問い合わせフォームを開く ↗">광고·홍보 문의 폼 열기 ↗</a>
+      <p data-ko="게재 여부와 일정은 협의 후 확정됩니다." data-ja="掲載の可否と日程はご相談のうえ確定します。">게재 여부와 일정은 협의 후 확정됩니다.</p>
+    </section>
+
+    <footer class="foot">
+      <div data-ko="오시스테는 아이돌 공연 정보와 팬·팀의 접수 창구입니다. 광고·홍보 게재 문의는 담당자 회신으로 안내하며, 게재 여부와 일정은 협의 후 확정됩니다." data-ja="推しステはアイドル公演情報とファン・チームの受付窓口です。広告・PR掲載のお問い合わせは担当者の返信でご案内し、掲載の可否と日程はご相談のうえ確定します。">오시스테는 아이돌 공연 정보와 팬·팀의 접수 창구입니다. 광고·홍보 게재 문의는 담당자 회신으로 안내하며, 게재 여부와 일정은 협의 후 확정됩니다.</div>
+      <div style="margin-top:6px">
+        <a href="board.html" data-ko="🎟️ 게시판 보기" data-ja="🎟️ 掲示板を見る">🎟️ 게시판 보기</a>
+        <span> · </span>
+        <a href="shop.html" data-ko="🛍 굿즈·체키 주문 보기" data-ja="🛍 グッズ・チェキ注文を見る">🛍 굿즈·체키 주문 보기</a>
+        <span> · </span>
+        <a href="groupbuy.html" data-ko="🎂 공동구매 보기" data-ja="🎂 共同購入を見る">🎂 공동구매 보기</a>
+        <span> · </span>
+        <a href="idol-stay.html" data-ko="🎤 공연 일정·숙소 보기" data-ja="🎤 公演日程・宿泊を見る">🎤 공연 일정·숙소 보기</a>
+      </div>
+      <div style="margin-top:6px">
+        <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
+        <span> · </span>
+        <a href="legal.html#privacy" data-ko="개인정보" data-ja="プライバシー">개인정보</a>
+        <span> · </span>
+        <a href="legal.html#tokushoho" data-ko="특상법" data-ja="特商法">특상법</a>
+      </div>
+      <div class="updated" id="updated" data-ko="기준일: 2026-12-22" data-ja="基準日: 2026-12-22">기준일: 2026-12-22</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var LANG_KEY = "oshiste_lang";
+      var PREF_KEY = "pref:lang";
+      var TITLES = {
+        ko: "오시스테 · 광고·홍보·배너 모집",
+        ja: "推しステ · 広告・PR・バナー募集"
+      };
+      var lang = "ko";
+      try { lang = localStorage.getItem(LANG_KEY) || localStorage.getItem(PREF_KEY) || "ko"; } catch (e) {}
+      if (lang !== "ja") lang = "ko";
+
+      function applyLang() {
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = TITLES[lang];
+        document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
+          el.textContent = el.getAttribute(lang === "ko" ? "data-ko" : "data-ja");
+          var href = el.getAttribute(lang === "ko" ? "data-ko-href" : "data-ja-href");
+          if (href) el.setAttribute("href", href);
+        });
+        document.getElementById("lang-toggle").textContent = lang === "ko" ? "JA" : "KO";
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        lang = lang === "ko" ? "ja" : "ko";
+        try {
+          localStorage.setItem(LANG_KEY, lang);
+          localStorage.setItem(PREF_KEY, lang);
+        } catch (e) {}
+        applyLang();
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
