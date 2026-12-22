@@ -373,14 +373,18 @@ class Batch2ProfileMergeTests(unittest.TestCase):
         self.assertNotIn("charlotte-anime.jp", json.dumps(charlotte.get("links") or {}))
         self.assertNotIn("official", charlotte.get("links") or {})
 
-    def test_sync_state_updated_to_156_teams(self):
+    def test_sync_state_updated_to_184_teams(self):
         state = json.loads((ROOT / "data" / "team_profiles_state" / "sync_state.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(state["teams"]), 156)
+        self.assertEqual(len(state["teams"]), 184)
         envy = state["teams"]["envyparanoid"]
         self.assertEqual(envy["lastProfileAttemptAt"], "2026-12-22T23:12:08+09:00")
         self.assertEqual(envy["lastProfileStatus"], "ok")
         miradoll = state["teams"]["miradoll"]
         self.assertEqual(miradoll["lastProfileStatus"], "ok")
+        # 12월 단독 103건 배치(2026-12-23 00:02)로 추가된 팀
+        for key in ("imoon", "greennote", "shibu3project", "サクヤコノハナ"):
+            self.assertEqual(state["teams"][key]["lastProfileStatus"], "ok", key)
+            self.assertTrue(state["teams"][key].get("lastProfileSuccessAt"), key)
 
     def test_unresolved_member_readings_fall_back_to_original_names_safely(self):
         # 天ヶ瀬りあ(いつかの夜に僕たちが、), 瑚々(Qu♡Aly) — 독음 미확정 → nameKo 없음 + membersKo 원문 폴백
