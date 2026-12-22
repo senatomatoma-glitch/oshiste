@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#FFFDFB">
+  <title>오시스테 · 주요 회장 원정 가이드 12곳</title>
+  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
+  <meta property="og:title" content="오시스테 · 주요 회장 원정 가이드 12곳">
+  <meta property="og:image" content="https://senatomatoma-glitch.github.io/oshiste/assets/oshiste-wordmark.png">
+  <meta name="description" content="교세라돔 오사카·도쿄돔·K아레나 요코하마 등 주요 12개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://senatomatoma-glitch.github.io/oshiste/venues.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senatomatoma-glitch.github.io/oshiste/venues.html">
+  <meta property="og:site_name" content="오시스테 (推しステ)">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/venues.css?v=20261222">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
+          <h1 data-ko="회장 원정 가이드" data-ja="会場遠征ガイド">회장 원정 가이드</h1>
+        </div>
+        <div class="hero-right">
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
+        </div>
+      </div>
+      <p class="hero-sub" data-ko="🏟️ 오사카·간사이 8곳 + 도쿄·요코하마 4곳. 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 각 회장 공식 안내에서 확인한 것만 담았어요." data-ja="🏟️ 大阪・関西8会場＋東京・横浜4会場。最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを各会場の公式案内で確認できたものだけにしました。">🏟️ 오사카·간사이 8곳 + 도쿄·요코하마 4곳. 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 각 회장 공식 안내에서 확인한 것만 담았어요.</p>
+      <div class="hero-meta">
+        <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a>
+        <a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="지역 필터">
+      <div class="filter-strip" id="region-filter" role="group" aria-label="지역 선택">
+        <button class="chip active" type="button" data-region-filter="all" aria-pressed="true" data-ko="전체 12곳" data-ja="すべて12会場">전체 12곳</button>
+        <button class="chip" type="button" data-region-filter="osaka" aria-pressed="false" data-ko="오사카·간사이 8곳" data-ja="大阪・関西8会場">오사카·간사이 8곳</button>
+        <button class="chip" type="button" data-region-filter="tokyo" aria-pressed="false" data-ko="도쿄·요코하마 4곳" data-ja="東京・横浜4会場">도쿄·요코하마 4곳</button>
+      </div>
+    </section>
+
+    <div id="loading" class="loading" data-ko="가이드를 불러오는 중…" data-ja="ガイドを読み込み中…">가이드를 불러오는 중…</div>
+
+    <div id="load-error" class="load-error" hidden>
+      <p data-ko="회장 가이드를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘." data-ja="会場ガイドを読み込めなかったよ。通信状況を確認して、もう一度試してね。">회장 가이드를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.</p>
+      <button id="retry-btn" type="button" data-ko="다시 시도" data-ja="もう一度試す">다시 시도</button>
+    </div>
+
+    <p id="official-note" class="official-note" data-ko="ℹ️ 공식 사이트에 없는 값(일부 역의 출구·도보 시간 등)은 비워 두었어요. 시설·운영 안내는 바뀔 수 있으니 방문 전에 각 회장 공식 페이지에서 꼭 확인해 주세요." data-ja="ℹ️ 公式サイトに記載のない値（一部駅の出口・徒歩時間など）は空欄にしています。施設・運営案内は変わる場合があるので、訪問前に各会場の公式ページで必ず確認してください。">ℹ️ 공식 사이트에 없는 값(일부 역의 출구·도보 시간 등)은 비워 두었어요. 시설·운영 안내는 바뀔 수 있으니 방문 전에 각 회장 공식 페이지에서 꼭 확인해 주세요.</p>
+
+    <main id="venue-list" class="venue-list" aria-live="polite"></main>
+
+    <section class="footer-card">
+      <div class="footer-links">
+        <a class="btn-prompt secondary" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
+        <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
+        <a class="btn-prompt secondary" href="top.html" data-ko="🔥 주목 공연 TOP 10" data-ja="🔥 注目公演TOP10">🔥 주목 공연 TOP 10</a>
+        <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="btn-prompt secondary" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+        <a class="btn-prompt secondary" href="legal.html" data-ko="📄 이용약관·개인정보" data-ja="📄 利用規約・プライバシー">📄 이용약관·개인정보</a>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
+        <span> · </span>
+        <a href="legal.html#privacy" data-ko="개인정보" data-ja="プライバシー">개인정보</a>
+        <span> · </span>
+        <a href="legal.html#tokushoho" data-ko="특상법" data-ja="特商法">특상법</a>
+      </div>
+    </section>
+
+    <p class="note" data-ko="출처: 각 회장 공식 사이트(액세스·FAQ·플로어가이드·주의사항). 확인일은 카드 하단에 표시돼요." data-ja="出典：各会場の公式サイト（アクセス・FAQ・フロアガイド・注意事項）。確認日はカード下部に表示しています。">출처: 각 회장 공식 사이트(액세스·FAQ·플로어가이드·주의사항). 확인일은 카드 하단에 표시돼요.</p>
+  </div>
+
+  <script src="assets/venues.js?v=20261222" defer></script>
+</body>
+</html>

@@ -77,6 +77,8 @@ OUT_HTML = os.path.join(BASE, "idol-stay.html")
 # 내 원정 플래너(planner.html)가 localStorage 찜(fav:<id>)을 달력·겹침 경고·체크리스트로
 # 보여 줄 때 쓰는 경량 공개 색인. 무거운 idol-stay.html(5MB+)을 다시 받지 않게 한다.
 OUT_PLANNER_JSON = os.path.join(BASE, "data", "idol_planner_events.json")
+# 🔥 주목 공연 TOP 10(top.html) — data/idol_planner_events.json 에서 공개 규칙으로 자동 선정.
+OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 # 팬 제보(운영 확인 反映済) 공연 — scripts/apply_submissions.py 가 쓴다.
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
@@ -3601,6 +3603,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
                               city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
     venue_map = ('\n              ' + map_chip) if map_chip else ""
+    # 🏟️ 회장 가이드 칩 — 주요 12개 회장과 정확히 일치하는 카드에만 venues.html#<slug> 로 연결.
+    guide_slug = "" if mini else venue_guide_slug(ev.get("venue"), _ev_ja(ev, "venueJa"), ev.get("venueJa"))
+    if guide_slug:
+        venue_map += ('\n              <a class="venue-guide-link meta-map" href="venues.html#%s" '
+                      'data-ko="🏟️ 가이드" data-ja="🏟️ ガイド">🏟️ 가이드</a>' % esc(guide_slug))
     ta = ev.get("teamAttrs") or {}
     ta_gender = esc("|".join(ta.get("genders") or []))
     ta_category = esc("|".join(ta.get("categories") or []))
@@ -3861,6 +3868,223 @@ def build_planner_doc(events: list, now: datetime.datetime) -> dict:
         out.append(rec)
     return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
             "count": len(out), "events": out}
+
+
+# --------------------------------------------------------------------------- 회장 가이드 칩 · 주목 공연 TOP 10
+# 2번: 주요 회장 원정 가이드 12곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
+#       공연 카드 회장 이름이 이 목록과 '정확히' 같을 때만 🏟️ 가이드 칩을 붙인다(복수 회장 표기는 제외).
+GUIDE_SLUG_VENUES = {
+    "kyocera-dome-osaka": ("교세라돔 오사카", "교세라돔 오사카(오사카돔)", "京セラドーム大阪", "京セラドーム大阪(大阪ドーム)"),
+    "osaka-jo-hall": ("오사카조 홀", "오사카조홀", "大阪城ホール"),
+    "zepp-namba": ("Zepp 난바 (OSAKA)", "Zepp Namba (OSAKA)"),
+    "americamura-drop": ("아메리카무라 DROP", "アメリカ村 DROP"),
+    "americamura-beyond": ("아메리카무라 BEYOND", "アメリカ村 BEYOND"),
+    "fanj-twice": ("아메리카무라 FANJ twice", "アメリカ村 FANJ twice", "americamura FANJ twice"),
+    "osaka-muse": ("OSAKA MUSE",),
+    "kobe-world-memorial-hall": ("고베 월드기념홀", "神戸ワールド記念ホール"),
+    "tokyo-dome": ("도쿄돔", "도쿄돔 (Tokyo Dome)", "東京ドーム"),
+    "k-arena-yokohama": ("K아레나 요코하마", "Kアリーナ横浜"),
+    "yokohama-arena": ("요코하마 아레나", "横浜アリーナ"),
+    "ariake-arena": ("아리아케 아레나", "有明アリーナ"),
+}
+
+
+def _guide_venue_key(text) -> str:
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "",
+                  unicodedata.normalize("NFKC", str(text or "")).lower())
+
+
+_GUIDE_BY_VENUE_KEY = {_guide_venue_key(n): slug for slug, names in GUIDE_SLUG_VENUES.items() for n in names}
+
+
+def venue_guide_slug(*names) -> str:
+    """회장 이름(후보 여러 개) → venues.html#<slug> (정확 일치만, 없으면 "")."""
+    for name in names:
+        slug = _GUIDE_BY_VENUE_KEY.get(_guide_venue_key(name))
+        if slug:
+            return slug
+    return ""
+
+
+# 4번: 🔥 주목 공연 TOP 10 — 가짜 조회수·판매량 없이 '공개된 사실'만으로 점수를 매긴다.
+#   · 회장 유형(스타디움 > 돔 > 아레나·대형전시장 > 대형 홀 > 라이브하우스)
+#   · 공식 페스티벌 확정 목록(data/idol_festivals.json) 가점
+#   · 오늘 기준 임박도 가점(14일 이내 +25 · 30일 +20 · 60일 +12 · 90일 +6)
+#   · 같은 아티스트의 여러 날짜·회장은 한 카드로 묶는다(가장 빠른 날짜가 대표 날짜).
+_TOP10_TIER_SCORE = {5: 120, 4: 95, 3: 70, 2: 55, 1: 30}
+_TOP10_TIER_LABEL = {
+    5: ("스타디움", "スタジアム"),
+    4: ("돔", "ドーム"),
+    3: ("아레나·대형전시장", "アリーナ・大型展示場"),
+    2: ("대형 홀", "大ホール"),
+    1: ("라이브하우스", "ライブハウス"),
+}
+_TOP10_STADIUM = ("MUFGスタジアム", "国立競技場", "日産スタジアム", "ZOZOマリンスタジアム",
+                  "ヤンマースタジアム", "味の素スタジアム", "エコパスタジアム", "埼玉スタジアム",
+                  "豊田スタジアム", "札幌ドーム", "大和ハウス プレミストドーム", "ノエビアスタジアム")
+_TOP10_DOME = ("東京ドーム", "京セラドーム", "バンテリンドーム", "みずほPayPayドーム",
+               "ベルーナドーム", "ナゴヤドーム", "メットライフドーム")
+_TOP10_ARENA = ("さいたまスーパーアリーナ", "GMOアリーナ", "Kアリーナ横浜", "横浜アリーナ",
+                "有明アリーナ", "大阪城ホール", "神戸ワールド記念ホール", "国立代々木競技場",
+                "GLION ARENA", "IGアリーナ", "マリンメッセ", "ぴあアリーナ", "ららアリーナ",
+                "京王アリーナ", "クロコくんホール", "日本ガイシホール", "幕張メッセ",
+                "インテックス大阪", "KBSアリーナ")
+_TOP10_HALL = ("パシフィコ横浜", "グランキューブ大阪", "フェスティバルホール", "神戸国際会館",
+               "ロームシアター京都", "サンケイホール", "福岡市民ホール", "福岡トヨタホール",
+               "スカラエスパシオ", "Aichi Sky Expo", "愛知県国際展示場", "神戸メリケンパーク",
+               "蘇我スポーツ公園", "ホール")
+_PORTAL_TOUR_NOTE = ("전국 아이돌 일정 포털 자동 수집", "아이돌라이브포타루",
+                     "全国アイドル日程ポータル自動収集", "アイドルライブポータル")
+_DAY_SUFFIX_KO = re.compile(r"\s+(?:오사카|도쿄|나고야|후쿠오카|삿포로|요코하마|고베|사이타마|치바|교토|오키나와)\s*\d+\s*(?:일차|일|부|니치메)?\s*$")
+_DAY_SUFFIX_JA = re.compile(r"\s+(?:大阪|東京|名古屋|福岡|札幌|横浜|神戸|さいたま|千葉|京都|沖縄)\s*\d+\s*(?:日目|日|部)?\s*$")
+TOP10_CRITERIA_KO = (
+    "일본 국내 회장에서 열리는 공연 중 오늘 이후 일정만 대상으로 해요(서울·부산 K-POP 일정 제외).",
+    "회장 규모로 기본 점수를 매겨요: 스타디움 120 · 돔 95 · 아레나·대형전시장 70 · 대형 홀 55 · 라이브하우스 30.",
+    "공식 페스티벌 확정 목록(data/idol_festivals.json)에 있으면 +25.",
+    "오늘 기준 임박도 가점: 14일 이내 +25 · 30일 이내 +20 · 60일 이내 +12 · 90일 이내 +6.",
+    "같은 아티스트의 여러 날짜·회장은 한 카드로 묶고, 가장 빠른 날짜를 대표 날짜로 써요.",
+    "조회수·판매량 같은 수치는 일절 쓰지 않아요. 점수는 위 공개 규칙으로만 계산해요.",
+)
+TOP10_CRITERIA_JA = (
+    "日本国内の会場で開かれる公演のうち、本日以降の日程だけが対象です（ソウル・釜山のK-POP日程は除く）。",
+    "会場規模で基本点を付けます：スタジアム 120・ドーム 95・アリーナ・大型展示場 70・大ホール 55・ライブハウス 30。",
+    "公式フェスティバル確定リスト（data/idol_festivals.json）に掲載なら +25。",
+    "本日からの直近度ボーナス：14日以内 +25・30日以内 +20・60日以内 +12・90日以内 +6。",
+    "同じアーティストの複数日程・会場は1枚にまとめ、最も早い日を代表日として表示します。",
+    "再生数・販売数などの数字は一切使いません。点数は上記の公開ルールだけで計算します。",
+)
+
+
+def top10_venue_tier(venue: str):
+    """회장 이름 → (tier 1~5, key). 공식 회장 이름에 보이는 유형 키워드만 본다."""
+    v = unicodedata.normalize("NFKC", str(venue or ""))
+    if any(k in v for k in _TOP10_STADIUM):
+        return 5, "stadium"
+    if "東京ドームシティ" not in v and any(k in v for k in _TOP10_DOME):
+        return 4, "dome"
+    if any(k in v for k in _TOP10_ARENA):
+        return 3, "arena"
+    if any(k in v for k in _TOP10_HALL):
+        return 2, "hall"
+    return 1, "live"
+
+
+def top10_group_key(artist: str, fallback: str = "") -> str:
+    """같은 아티스트의 날짜·회차 표기를 지운 묶음 키(예: 大阪 1日目 / 2日目 → 같은 키)."""
+    key = _norm_name(artist or "")
+    key = re.sub(r"(?:\d+日目|第\d+日|\d+部|day\d+)", "", key)
+    key = re.sub(r"\d+", "", key)
+    return key or str(fallback)
+
+
+def load_festival_ids() -> set:
+    try:
+        doc = load_json(FESTIVALS_PATH)
+        return {str(e.get("id")) for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")}
+    except Exception:  # noqa: BLE001 - 페스티벌 목록이 없어도 TOP 10 은 계산한다
+        return set()
+
+
+def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
+                    limit: int = 10, now: datetime.datetime = None) -> dict:
+    """🔥 주목 공연 TOP 10 — planner 레코드(KO/JA 분리된 공개 정보)에서 공개 규칙으로 자동 선정."""
+    if festival_ids is None:
+        festival_ids = load_festival_ids()
+    today_s = today.isoformat()
+    groups = {}
+    for ev in events or []:
+        if not isinstance(ev, dict) or ev.get("region") == "korea":
+            continue
+        start = str(ev.get("start") or "")
+        end = str(ev.get("end") or start)
+        if not start or end < today_s:
+            continue
+        gk = top10_group_key(ev.get("artistJa") or ev.get("artistKo") or "", ev.get("id") or "")
+        groups.setdefault(gk, []).append(ev)
+    ranked = []
+    for gk, items in groups.items():
+        items = sorted(items, key=lambda e: (str(e.get("start") or ""), str(e.get("id") or "")))
+        primary = items[0]
+        tier, tier_key, tier_ev = 0, "live", primary
+        for e in items:
+            t, k = top10_venue_tier(e.get("venueJa") or e.get("venueKo") or "")
+            if t > tier:
+                tier, tier_key, tier_ev = t, k, e
+        try:
+            days = (datetime.date.fromisoformat(primary["start"]) - today).days
+        except ValueError:
+            continue
+        is_fest = any(str(e.get("id") or "") in festival_ids for e in items)
+        score = _TOP10_TIER_SCORE.get(tier, 30)
+        t_ko, t_ja = _TOP10_TIER_LABEL.get(tier, _TOP10_TIER_LABEL[1])
+        reasons_ko = [("%s 회장 · %s" % (t_ko, tier_ev.get("venueKo") or "")) if tier >= 2 else ("%s 회장" % t_ko)]
+        reasons_ja = [("%s会場・%s" % (t_ja, tier_ev.get("venueJa") or "")) if tier >= 2 else ("%s会場" % t_ja)]
+        if is_fest:
+            score += 25
+            reasons_ko.append("공식 페스티벌 확정 일정")
+            reasons_ja.append("公式フェスティバル確定日程")
+        if days <= 14:
+            score += 25; reasons_ko.append("14일 이내 임박"); reasons_ja.append("14日以内・直前")
+        elif days <= 30:
+            score += 20; reasons_ko.append("30일 이내"); reasons_ja.append("30日以内")
+        elif days <= 60:
+            score += 12; reasons_ko.append("60일 이내"); reasons_ja.append("60日以内")
+        elif days <= 90:
+            score += 6; reasons_ko.append("90일 이내"); reasons_ja.append("90日以内")
+        artist_ko = primary.get("artistKo") or ""
+        artist_ja = primary.get("artistJa") or ""
+        tour_ko = primary.get("tourKo") or ""
+        tour_ja = primary.get("tourJa") or ""
+        if any(n in tour_ko or n in tour_ja for n in _PORTAL_TOUR_NOTE):
+            # 포털 자동 수집 카드는 artist 칸에 공연명이 통째로 들어 있다 → 끝의 지역·회차 표기만 덜어낸다.
+            artist_ko = _DAY_SUFFIX_KO.sub("", artist_ko).strip() or artist_ko
+            artist_ja = _DAY_SUFFIX_JA.sub("", artist_ja).strip() or artist_ja
+            tour_ko, tour_ja = "", ""
+        dates = [{
+            "eventId": e.get("id") or "",
+            "start": e.get("start") or "",
+            "end": e.get("end") or e.get("start") or "",
+            "venueKo": e.get("venueKo") or "",
+            "venueJa": e.get("venueJa") or "",
+            "guideSlug": venue_guide_slug(e.get("venueKo"), e.get("venueJa")),
+        } for e in items]
+        ranked.append({
+            "groupKey": gk,
+            "eventId": primary.get("id") or "",
+            "artistKo": artist_ko, "artistJa": artist_ja,
+            "tourKo": tour_ko, "tourJa": tour_ja,
+            "start": primary.get("start") or "",
+            "end": primary.get("end") or primary.get("start") or "",
+            "venueKo": primary.get("venueKo") or "", "venueJa": primary.get("venueJa") or "",
+            "regionKo": primary.get("regionKo") or "", "regionJa": primary.get("regionJa") or "",
+            "t0": primary.get("t0") or "", "t1": primary.get("t1") or "",
+            "detailUrl": primary.get("detailUrl") or "",
+            "map": primary.get("map") or "",
+            "guideSlug": venue_guide_slug(primary.get("venueKo"), primary.get("venueJa"))
+                         or venue_guide_slug(tier_ev.get("venueKo"), tier_ev.get("venueJa")),
+            "tier": tier, "tierKey": tier_key, "tierKo": t_ko, "tierJa": t_ja,
+            "festival": is_fest,
+            "daysUntil": days,
+            "score": score,
+            "reasonsKo": reasons_ko, "reasonsJa": reasons_ja,
+            "dates": dates,
+        })
+    ranked.sort(key=lambda r: (-r["score"], r["start"], r["groupKey"]))
+    top = []
+    for i, row in enumerate(ranked[:limit], 1):
+        rec = {"rank": i}
+        rec.update(row)
+        top.append(rec)
+    return {
+        "schema": 1,
+        "generatedAt": (now or datetime.datetime.now(JST)).isoformat(timespec="seconds"),
+        "today": today_s,
+        "count": len(top),
+        "candidates": len(ranked),
+        "criteriaKo": list(TOP10_CRITERIA_KO),
+        "criteriaJa": list(TOP10_CRITERIA_JA),
+        "events": top,
+    }
 
 
 def _public_scan_text(text: str) -> str:
@@ -4134,8 +4358,11 @@ def main(argv=None) -> int:
         }
         json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
         html_text = render_page(template, events, availability, today, updated)
-        planner_text = json.dumps(build_planner_doc(events, now), ensure_ascii=False,
+        planner_doc = build_planner_doc(events, now)
+        planner_text = json.dumps(planner_doc, ensure_ascii=False,
                                   separators=(",", ":")) + "\n"
+        top_text = json.dumps(build_top10_doc(planner_doc["events"], today, now=now),
+                              ensure_ascii=False, separators=(",", ":")) + "\n"
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":
@@ -4157,7 +4384,8 @@ def main(argv=None) -> int:
             auto_doc_text = json.dumps(auto_doc, ensure_ascii=False, indent=1) + "\n"
 
         checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text),
-                  ("data/idol_planner_events.json", planner_text)]
+                  ("data/idol_planner_events.json", planner_text),
+                  ("data/oshiste_top10.json", top_text)]
         if auto_doc_text is not None:
             checks.append(("data/idol_events_auto.json", auto_doc_text))
         if portal_text is not None:
@@ -4192,11 +4420,14 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
+            wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
             wrote.append(write_if_changed(OUT_HTML, html_text))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
-        print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(("auto", "portal", "teams", "json", "planner", "html")[-len(wrote):], wrote)))
+        labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
+            + ["teams", "json", "planner", "top", "html"]
+        print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:
         print("FAIL " + scrub(exc))

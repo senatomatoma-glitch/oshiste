@@ -1084,6 +1084,25 @@
     }
     .venue-map-link:active { transform: scale(0.97); }
     .venue-map-link.meta-map { margin-top: 5px; }
+    /* 🏟️ 회장 가이드(venues.html) 칩 — 회장 Google Maps 칩 옆에 붙는다(핑크 톤). */
+    .venue-guide-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--pink);
+      background: var(--pink-soft);
+      color: var(--accent-strong);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .venue-guide-link:active { transform: scale(0.97); }
+    .venue-guide-link.meta-map { margin-top: 5px; margin-left: 5px; }
     /* /IDOL_EVENT_INFO */
     /* 요금·설명의 긴 문장·URL 이 카드 밖으로 넘치지 않게: flex 자식을 줄이고 아무 곳이나 줄바꿈 허용 */
     .ei-val > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -1293,6 +1312,8 @@
       <div class="hero-meta">
         <span class="hero-badge">__IDOL_SPAN__</span>
         <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
         <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
         <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
@@ -1373,6 +1394,8 @@
     <section class="footer-card">
       <div class="footer-links">
         <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
+        <a class="btn-prompt secondary" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="btn-prompt secondary" href="top.html" data-ko="🔥 주목 공연 TOP 10" data-ja="🔥 注目公演TOP10">🔥 주목 공연 TOP 10</a>
         <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 정가양도·동행 게시판" data-ja="🎟️ 定価譲渡・同行 掲示板">🎟️ 정가양도·동행 게시판</a>
         <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 생일·기념일 공동구매" data-ja="🎂 生誕祭・記念日 共同購入">🎂 생일·기념일 공동구매</a>

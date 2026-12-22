@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#FFFDFB">
+  <title>오시스테 · 🔥 주목 공연 TOP 10</title>
+  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
+  <meta property="og:title" content="오시스테 · 🔥 주목 공연 TOP 10">
+  <meta property="og:image" content="https://senatomatoma-glitch.github.io/oshiste/assets/oshiste-wordmark.png">
+  <meta name="description" content="오시스테 에디터 픽 · 다가오는 대형 공연 TOP 10. 회장 규모·공식 페스티벌·임박도만으로 공개 규칙 점수를 매겨 선정하고, ❤️ 응원 버튼으로 내 원정 목록에 남겨요.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://senatomatoma-glitch.github.io/oshiste/top.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senatomatoma-glitch.github.io/oshiste/top.html">
+  <meta property="og:site_name" content="오시스테 (推しステ)">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/top.css?v=20261222">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
+          <h1 data-ko="주목 공연 TOP 10" data-ja="注目公演 TOP 10">주목 공연 TOP 10</h1>
+        </div>
+        <div class="hero-right">
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
+        </div>
+      </div>
+      <p class="hero-sub" data-ko="🔥 오시스테 에디터 픽 · 다가오는 대형 공연 10선. 조회수 같은 가짜 숫자 없이, 회장 규모·공식 페스티벌·임박도만으로 공개 규칙 점수를 매겼어요." data-ja="🔥 推しステ編集部ピック・これからの大型公演10選。再生数のような架空の数字は使わず、会場規模・公式フェスティバル・直近度だけで公開ルールの点数を付けています。">🔥 오시스테 에디터 픽 · 다가오는 대형 공연 10선. 조회수 같은 가짜 숫자 없이, 회장 규모·공식 페스티벌·임박도만으로 공개 규칙 점수를 매겼어요.</p>
+      <div class="hero-meta">
+        <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a>
+        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="요약">
+      <div class="stat">
+        <div class="stat-num accent" id="stat-cheer">0</div>
+        <div class="stat-lbl" data-ko="내 ❤️ 응원" data-ja="自分の❤️応援">내 ❤️ 응원</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mint" id="stat-count">10</div>
+        <div class="stat-lbl" data-ko="TOP 10 공연" data-ja="TOP 10公演">TOP 10 공연</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num amber" id="stat-base">—</div>
+        <div class="stat-lbl" data-ko="기준일" data-ja="基準日">기준일</div>
+      </div>
+    </section>
+
+    <details class="criteria" id="criteria">
+      <summary data-ko="📐 선정 기준 보기 — 가짜 조회수 없음" data-ja="📐 選定基準を見る — 架空の再生数なし">📐 선정 기준 보기 — 가짜 조회수 없음</summary>
+      <div id="criteria-body" class="criteria-body"></div>
+    </details>
+
+    <div id="loading" class="loading" data-ko="주목 공연을 불러오는 중…" data-ja="注目公演を読み込み中…">주목 공연을 불러오는 중…</div>
+
+    <div id="load-error" class="load-error" hidden>
+      <p data-ko="주목 공연 정보를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘." data-ja="注目公演の情報を読み込めなかったよ。通信状況を確認して、もう一度試してね。">주목 공연 정보를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.</p>
+      <button id="retry-btn" type="button" data-ko="다시 시도" data-ja="もう一度試す">다시 시도</button>
+    </div>
+
+    <main id="top-list" class="top-list" aria-live="polite"></main>
+
+    <section class="footer-card">
+      <div class="footer-links">
+        <a class="btn-prompt secondary" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
+        <a class="btn-prompt secondary" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
+        <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="btn-prompt secondary" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·バナー</a>
+        <a class="btn-prompt secondary" href="legal.html" data-ko="📄 이용약관·개인정보" data-ja="📄 利用規約・プライバシー">📄 이용약관·개인정보</a>
+      </div>
+      <div class="footer-legal">
+        <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
+        <span> · </span>
+        <a href="legal.html#privacy" data-ko="개인정보" data-ja="プライバシー">개인정보</a>
+        <span> · </span>
+        <a href="legal.html#tokushoho" data-ko="특상법" data-ja="特商法">특상법</a>
+      </div>
+    </section>
+
+    <p class="note" data-ko="❤️ 응원 상태는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 점수는 공개된 회장·일정 정보로만 계산해요." data-ja="❤️ 応援状態はこのブラウザ（localStorage）にだけ保存され、サーバーには送信されません。点数は公開された会場・日程情報だけで計算しています。">❤️ 응원 상태는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. 점수는 공개된 회장·일정 정보로만 계산해요.</p>
+  </div>
+
+  <script src="assets/top.js?v=20261222" defer></script>
+</body>
+</html>

@@ -458,6 +458,149 @@ html[data-lang="ja"] .tc-aux-btn {
 }
 html[data-lang="ja"] .tc-name { line-height: 1.28; }
 
+/* ── 🎬 대표곡 미리보기 (공식 MV/라이브 영상) ── */
+.tc-video {
+  border: 1px solid #F6E4EA;
+  border-radius: 14px;
+  background: #FFF9FB;
+  padding: 10px 10px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.tc-video-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tc-video-title {
+  margin: 0;
+  font-family: var(--font-display, "Do Hyeon", "Pretendard", sans-serif);
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #3F3238;
+}
+html[data-lang="ja"] .tc-video-title { font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", sans-serif; letter-spacing: 0.02em; }
+.tc-video-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pink, #FFB8CE);
+  background: var(--pink-soft, #FFE6EE);
+  color: var(--accent-strong, #C43D68);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.tc-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 11px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3A2A31 0%, #5B3A48 55%, #2E4A40 100%);
+  box-shadow: 0 4px 12px rgba(120, 50, 78, 0.16);
+}
+.tc-video-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+.tc-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.94;
+}
+.tc-video-thumb.tc-video-fallback img { display: none; }
+.tc-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #C43D68;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  box-shadow: 0 6px 18px rgba(80, 20, 42, 0.3);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.tc-video-thumb:hover .tc-video-play,
+.tc-video-thumb:focus-visible .tc-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #FFFFFF;
+}
+.tc-video-thumb:focus-visible { outline: 2px solid var(--accent, #F2789B); outline-offset: -3px; }
+.tc-video-thumb:active .tc-video-play { transform: translate(-50%, -50%) scale(0.95); }
+.tc-video-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.tc-video-caption {
+  margin: 0;
+  color: #4A3F44;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.tc-video-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid #EADCE2;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--accent-strong, #C43D68);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(120, 50, 78, 0.06);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.tc-video-open:hover,
+.tc-video-open:focus-visible {
+  transform: translateY(-1px);
+  border-color: #F2789B;
+  background: #FFF4F8;
+  outline: none;
+}
+.tc-video-open:active { transform: scale(0.97); }
+.tc-video-note {
+  margin: 0;
+  color: #9A8B90;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .act-chip.team-link,
   .tc-overlay,
@@ -465,7 +608,9 @@ html[data-lang="ja"] .tc-name { line-height: 1.28; }
   .tc-close,
   .tc-link,
   .tc-cta,
-  .tc-aux-btn {
+  .tc-aux-btn,
+  .tc-video-play,
+  .tc-video-open {
     transition: none !important;
   }
   .tc-spinner { animation-duration: 1.8s; }

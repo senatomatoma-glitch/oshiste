@@ -13,7 +13,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://senatomatoma-glitch.github.io/oshiste/"
-PUBLIC_PAGES = ("idol-stay.html", "planner.html", "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
+PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
+                "shop.html", "groupbuy.html", "ads.html", "legal.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -143,10 +144,19 @@ class FooterLinkTests(unittest.TestCase):
         planner = read("planner.html")
         self._assert_legal_links(planner)
         self.assertIn('data-ko="이용약관" data-ja="利用規約"', planner)
-        # 6개 공개 페이지 + idol-stay 템플릿 모두 플래너로 가는 링크가 있다.
-        for name in ("config/idol_stay_template.html", "idol-stay.html", "board.html",
+        # 8개 공개 페이지 + idol-stay 템플릿 모두 플래너로 가는 링크가 있다.
+        for name in ("config/idol_stay_template.html", "idol-stay.html", "venues.html", "top.html", "board.html",
                      "shop.html", "groupbuy.html", "ads.html", "legal.html"):
             self.assertIn('href="planner.html"', read(name), name)
+
+    def test_every_public_page_links_to_venues_and_top10(self):
+        for name in ("config/idol_stay_template.html", "idol-stay.html", "planner.html", "venues.html", "top.html",
+                     "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+            html = read(name)
+            if name != "venues.html":
+                self.assertIn('href="venues.html', html, name)
+            if name != "top.html":
+                self.assertIn('href="top.html"', html, name)
 
 
 class HeadMetaTests(unittest.TestCase):
@@ -185,6 +195,29 @@ class HeadMetaTests(unittest.TestCase):
         self.assertGreater(ko, 15)
         self.assertEqual(idol.public_safety_violations(html), [])
         self.assertEqual(idol.public_safety_violations(read("assets/planner.js")), [])
+
+    def test_venues_and_top_meta_and_tokens(self):
+        for page, css in (("venues.html", "assets/venues.css"), ("top.html", "assets/top.css")):
+            self._check_page(page)
+            html = read(page)
+            css_text = read(css)
+            self.assertIn("Hiragino Maru Gothic ProN", css_text)
+            self.assertIn("ヒラギノ丸ゴ ProN", css_text)  # JA 폰트
+            self.assertIn("#FFFDFB", css_text)
+            self.assertIn("#F2789B", css_text)
+            self.assertIn("#A8E6CF", css_text)
+            self.assertIn('src="assets/oshiste-mark.png"', html)
+            self.assertIn('id="lang-toggle"', html)
+            self.assertIn("assets/%s.js" % page.split(".")[0], html)
+            self.assertIn(css, html)
+            ko = len(re.findall(r'data-ko="[^"]+"', html))
+            ja = len(re.findall(r'data-ja="[^"]+"', html))
+            self.assertEqual(ko, ja)
+            self.assertGreater(ko, 10)
+            self.assertEqual(idol.public_safety_violations(html), [])
+            self.assertEqual(idol.public_safety_violations(read("assets/%s.js" % page.split(".")[0])), [])
+            for anchor in ("terms", "privacy", "tokushoho"):
+                self.assertIn('href="legal.html#%s"' % anchor, html)
 
     def test_idol_stay_template_head_meta_and_render_keeps_them(self):
         tpl = read("config/idol_stay_template.html")

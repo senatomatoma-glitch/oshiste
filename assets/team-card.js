@@ -7,6 +7,9 @@
   "use strict";
 
   var DATA_URL = "data/idol_teams.json";
+  // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
+  var VIDEOS_URL = "data/team_videos.json";
+  var YT_EMBED = "https://www.youtube-nocookie.com/embed/";
   // 팀·공연 정보 제공(제보) 폼 — JA·KO 분리.
   var SUBMIT_FORM_URLS = {
     ja: "https://docs.google.com/forms/d/e/1FAIpQLSfGY_mfImCZCNV07A-0_dr1XdZcYJvfKLwjx_r_TARjZhWDHw/viewform",
@@ -41,6 +44,15 @@
       note: "공개 공식 정보 기준 · 최신 정보는 공식 링크에서 확인해 주세요.",
       missing: "아직 등록된 공식 프로필 정보가 없어요. 제보해 주시면 반영할게요!",
       error: "팀 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
+      videoTitle: "🎬 대표곡 미리보기",
+      videoPlay: "여기서 재생",
+      videoOpen: "▶ YouTube에서 열기",
+      videoNote: "클릭하면 이 자리에서 바로 재생돼요. 영상은 YouTube에서 불러와요.",
+      videoKinds: {
+        official_mv: "공식 MV", official_live: "공식 라이브 영상", official_live_mv: "공식 라이브·MV",
+        official_lyric_video: "공식 가사 영상", official_image_movie: "공식 이미지 무비",
+        official_song_video: "공식 영상"
+      },
       links: {
         x: "X", official: "공식 사이트", link: "공식 링크", youtube: "YouTube",
         instagram: "Instagram", tiktok: "TikTok", shop: "공식 숍", other: "링크"
@@ -62,6 +74,15 @@
       note: "公開公式情報をもとに掲載・最新情報は公式リンクで確認してください。",
       missing: "公式プロフィール情報はまだ登録されていません。情報提供お待ちしています！",
       error: "チーム情報を読み込めませんでした。時間をおいて再度お試しください。",
+      videoTitle: "🎬 代表曲MV",
+      videoPlay: "ここで再生",
+      videoOpen: "▶ YouTubeで開く",
+      videoNote: "クリックするとこの場所で再生されます。動画はYouTubeから読み込みます。",
+      videoKinds: {
+        official_mv: "公式MV", official_live: "公式ライブ映像", official_live_mv: "公式ライブ・MV",
+        official_lyric_video: "公式リリックビデオ", official_image_movie: "公式イメージムービー",
+        official_song_video: "公式動画"
+      },
       links: {
         x: "X", official: "公式サイト", link: "公式リンク", youtube: "YouTube",
         instagram: "Instagram", tiktok: "TikTok", shop: "公式ショップ", other: "リンク"
@@ -81,6 +102,8 @@
   var lastTrigger = null;
   var teamMap = null;
   var teamsPromise = null;
+  var videoMap = null;
+  var videosPromise = null;
   var langObserver = null;
 
   function getLang() {
@@ -164,6 +187,35 @@
         });
     }
     return teamsPromise;
+  }
+
+  /* 대표곡 영상은 모달을 처음 열 때 1회만 받아 둔다. 실패해도 프로필 카드는 그대로 보인다. */
+  function loadVideos() {
+    if (videoMap) return Promise.resolve(videoMap);
+    if (!videosPromise) {
+      videosPromise = fetch(VIDEOS_URL, { cache: "force-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          var map = new Map();
+          var teams = (doc && doc.teams) || [];
+          for (var i = 0; i < teams.length; i++) {
+            var v = teams[i];
+            if (!v || !v.videoId) continue;
+            if (v.teamKey) map.set(String(v.teamKey), v);
+            if (v.name) map.set(normName(v.name), v);
+          }
+          videoMap = map;
+          return map;
+        })
+        .catch(function (err) {
+          videosPromise = null;
+          throw err;
+        });
+    }
+    return videosPromise;
   }
 
   function ensureModal() {
@@ -256,7 +308,9 @@
       team: null,
       fallback: fallback || {},
       loading: true,
-      error: false
+      error: false,
+      video: null,
+      videoOpen: false
     };
     closeBtn.setAttribute("aria-label", t().close);
     overlay.hidden = false;
@@ -285,6 +339,12 @@
       current.error = true;
       renderModal();
     });
+    // 대표곡 MV/라이브 영상: 모달을 열 때만 1회 lazy fetch. 없거나 실패해도 모달은 그대로.
+    loadVideos().then(function (vmap) {
+      if (!current || current.name !== requestedName) return;
+      current.video = vmap.get(normName(requestedName)) || null;
+      if (current.video) renderModal();
+    }).catch(function () { /* 영상 데이터 없이도 프로필 카드는 동작 */ });
   }
 
   function closeTeamCard() {
@@ -424,6 +484,80 @@
     return count;
   }
 
+  function safeVideoId(v) { var s = String(v || ""); return /^[A-Za-z0-9_-]{6,20}$/.test(s) ? s : ""; }
+  function safeYoutubeUrl(u) {
+    var s = String(u || "");
+    return /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]+$/.test(s) ? s : "";
+  }
+
+  /* 🎬 대표곡 미리보기 — 처음엔 가벼운 썸네일 버튼만, 클릭했을 때만 youtube-nocookie iframe 을 붙인다. */
+  function renderVideoSection(video, displayName) {
+    var tr = t();
+    var lang = getLang();
+    var vid = safeVideoId(video && video.videoId);
+    if (!vid) return null;
+    var box = el("section", "tc-video");
+    box.setAttribute("aria-label", tr.videoTitle);
+    var kind = (tr.videoKinds && video.videoKind && tr.videoKinds[video.videoKind]) || "";
+
+    var head = el("div", "tc-video-head");
+    head.appendChild(el("h3", "tc-video-title", tr.videoTitle));
+    if (kind) head.appendChild(el("span", "tc-video-kind", kind));
+    box.appendChild(head);
+
+    var stage = el("div", "tc-video-stage");
+    if (current && current.videoOpen) {
+      var frame = document.createElement("iframe");
+      frame.className = "tc-video-frame";
+      frame.src = YT_EMBED + vid + "?rel=0";
+      frame.title = (lang === "ja" ? (video.title || displayName) : displayName) + " — " + tr.videoTitle;
+      frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("loading", "lazy");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      stage.appendChild(frame);
+    } else {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tc-video-thumb";
+      btn.setAttribute("data-video-id", vid);
+      btn.setAttribute("aria-label", tr.videoPlay + " — " + displayName);
+      var img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.src = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg";
+      img.addEventListener("error", function () { btn.classList.add("tc-video-fallback"); });
+      btn.appendChild(img);
+      btn.appendChild(el("span", "tc-video-play", "▶"));
+      btn.addEventListener("click", function () {
+        if (!current) return;
+        current.videoOpen = true;
+        renderModal();
+      });
+      stage.appendChild(btn);
+    }
+    box.appendChild(stage);
+
+    // JA: 공식 영상 제목 그대로 · KO: 제목에 일본어가 섞이므로 팀 표시명과 영상 종류만 보여 준다.
+    var caption = lang === "ja" ? String(video.title || "") : (displayName + (kind ? " · " + kind : ""));
+    if (caption) box.appendChild(el("p", "tc-video-caption", caption));
+
+    var link = safeYoutubeUrl(video.url);
+    if (link) {
+      var a = document.createElement("a");
+      a.className = "tc-video-open";
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = tr.videoOpen;
+      box.appendChild(a);
+    }
+    box.appendChild(el("p", "tc-video-note", tr.videoNote));
+    return box;
+  }
+
   function membersView(members, lang) {
     var countLabel = function (n) { return lang === "ja" ? n + "人" : n + "명"; };
     if (Array.isArray(members)) {
@@ -470,8 +604,13 @@
       return;
     }
 
+    var video = current.video || (videoMap ? videoMap.get(normName(name)) : null);
+    var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : name;
+
     if (!current.team) {
       body.appendChild(el("p", "tc-missing", tr.missing));
+      var missVideo = renderVideoSection(video, displayName);
+      if (missVideo) body.appendChild(missVideo);
       appendAux(body, name);
       body.appendChild(makeCta(name));
       body.appendChild(el("p", "tc-note", tr.note));
@@ -510,10 +649,13 @@
 
     var linkCount = renderLinks(body, team);
 
+    var videoSection = renderVideoSection(video, displayName);
+    if (videoSection) body.appendChild(videoSection);
+
     body.appendChild(makeCta(name));
     appendAux(body, name);
 
-    if (!bio && !base && !members && !linkCount && !safeUrl(team.photo)) {
+    if (!bio && !base && !members && !linkCount && !videoSection && !safeUrl(team.photo)) {
       body.appendChild(el("p", "tc-note", tr.missing));
     } else {
       body.appendChild(el("p", "tc-note", tr.note));
