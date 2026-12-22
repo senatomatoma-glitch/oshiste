@@ -3436,6 +3436,9 @@ def _ics_localized(ev: dict) -> dict:
     """
     a_ko, a_ja = _pair(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
     t_ko, t_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
+    if ev.get("auto"):
+        # 자동 수집 카드의 내부 출처 문구(포털·라이브하우스 자동 수집)는 캘린더 제목·설명에도 넣지 않는다.
+        t_ko, t_ja = "", ""
     venue_raw = ev.get("venue") or ""
     vinfo = venue_info(venue_raw)
     v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
@@ -3628,6 +3631,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
 
     tour_ko, tour_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
     tour_attrs = _pair_attrs(esc(tour_ko), esc(tour_ja))
+    # 자동 수집 카드의 부제목(.tour)은 내부 수집 출처 문구라 사용자 화면에 싣지 않는다.
+    tour_line = "" if is_auto else ('\n          <p class="tour" %s>%s</p>' % (tour_attrs, esc(tour_ko)))
 
     vinfo = venue_info(ev.get("venue"))
     venue_ko, venue_ja = _pair(ev.get("venue") or "", "venue",
@@ -3649,8 +3654,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
             </div>
             <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기">☆</button>
           </div>
-          <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>
-          <p class="tour" %(tour_attrs)s>%(tour)s</p>
+          <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>%(tour_line)s
           <div class="meta-grid">
             <div class="meta-item">
               <div class="meta-lbl">날짜 · 기간</div>
@@ -3719,6 +3723,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "artist_html": artist_ko_html,
         "tour_attrs": tour_attrs,
         "tour": esc(tour_ko),
+        "tour_line": tour_line,
         "date_label": date_label_html(ev.get("dateLabel") or ev["start"]),
         "venue_attrs": venue_attrs,
         "venue": esc(venue_ko),

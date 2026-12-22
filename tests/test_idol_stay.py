@@ -169,6 +169,29 @@ class RenderTests(unittest.TestCase):
         self.assertIn("누쿠하우스 1 · 노을 지는 발코니", page)
         self.assertEqual(idol.public_safety_violations(page), [])
 
+    def test_auto_collected_cards_drop_internal_source_subtitle(self):
+        # 자동 수집(포털·라이브하우스) 카드에는 내부 수집 출처 부제목(.tour)을 싣지 않고,
+        # 캘린더 제목·설명에도 출처 문구를 넣지 않는다. 손 큐레이션 일정의 투어 부제목은 유지.
+        for flags in ({"auto": True}, {"auto": True, "portal": True}):
+            ev = dict(EV, id="auto-src", artist="VIVID SOUND CIRCUIT",
+                      tour="전국 아이돌 일정 포털 자동 수집 (아이돌현장)", **flags)
+            av = {"id": ev["id"], "status": "na", "stay": ev["stay"],
+                  "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"}
+            html = idol.render_card(ev, av, TODAY)
+            self.assertNotIn('class="tour"', html)
+            self.assertNotIn("전국 아이돌 일정 포털", html)
+            tx = idol._ics_localized(ev)
+            self.assertEqual(tx["title_ko"], "VIVID SOUND CIRCUIT")
+            self.assertEqual(tx["title_ja"], "VIVID SOUND CIRCUIT")
+            for k in ("title_ko", "title_ja", "desc_ko", "desc_ja"):
+                self.assertNotIn("일정 포털", tx[k])
+                self.assertNotIn("日程ポータル", tx[k])
+        manual = dict(EV, tour="TOUR")
+        av_m = {"id": manual["id"], "status": "na", "stay": manual["stay"],
+                "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"}
+        self.assertIn('class="tour"', idol.render_card(manual, av_m, TODAY))
+        self.assertEqual(idol._ics_localized(manual)["title_ko"], "ARTIST — TOUR")
+
     def test_public_safety_guard_flags_room_numbers_and_ical(self):
         self.assertEqual(idol.public_safety_violations("누쿠하우스 1 · 노을 지는 발코니"), [])
         self.assertIn("room-number", idol.public_safety_violations("호실 " + _ROOM_SAMPLE))
