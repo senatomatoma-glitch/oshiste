@@ -196,10 +196,12 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   // CSS
   assert.ok(TPL.includes('.chip .chip-cnt { margin-left:4px;'));
   assert.ok(TPL.includes('.chip.active .chip-cnt { color:inherit; opacity:.85; }'));
-  // 칩 축: 카테고리·지역 + 오늘/주말 + 형식(단독/합동/페스티벌) + 대상(활성 칩)
+  // 칩 축: 카테고리·지역 + 오늘/주말 + 형식(단독/합동/페스티벌). 대상 행은 카테고리로 통일해 없앴다
   assert.ok(TPL.includes('#quick-filters [data-quick]'));
   assert.ok(TPL.includes('#format-filters [data-format]'));
-  assert.ok(TPL.includes('#target-filters [data-target]:not([disabled])'));
+  assert.ok(TPL.includes('#cat-filters [data-cat]'));
+  assert.ok(!TPL.includes('target-filters'), '대상 필터 행은 제거됐다');
+  assert.ok(!TPL.includes('activeTargets'));
   assert.ok(!TPL.includes('gender-filters'), '성별 필터 행은 제거됐다');
   assert.ok(!TPL.includes('activeGenders'));
   assert.ok(TPL.includes('activeFormats'));
@@ -207,8 +209,15 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   assert.ok(TPL.includes('data-format="solo" data-ko="단독" data-ja="単独"'));
   assert.ok(TPL.includes('data-format="multi" data-ko="합동" data-ja="対バン"'));
   assert.ok(TPL.includes('data-format="fes" data-ko="페스티벌" data-ja="フェス"'));
-  assert.ok(TPL.includes('data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト"'));
-  assert.ok(TPL.includes('data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ"'));
+  for (const chip of [
+    'data-cat="all" data-ko="전체" data-ja="すべて"',
+    'data-cat="kpop" data-ko="K-POP" data-ja="K-POP"',
+    'data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル"',
+    'data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル"',
+    'data-cat="artist" data-ko="아티스트" data-ja="アーティスト"',
+    'data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"',
+    'data-cat="oshi" data-ko="오시카츠" data-ja="推し活"',
+  ]) assert.ok(TPL.includes(chip), chip);
   assert.ok(!TPL.includes('준비 중'));
   // 미니앱도 같은 형식 필터 · 성별 행 없음
   const MINI = read('miniapp/idol-stay/index.html');
@@ -237,6 +246,55 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   // 생성 페이지 카드에는 형식(data-format)이 붙는다
   const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(pcards.length && pcards.every((t) => t.includes('data-format="')));
+});
+
+test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 탭 · 중복 집계 없음', () => {
+  // 카테고리 매칭: artist/character 는 data-target, oshi 는 artist·character 를 뺸 기존 오시카츠만
+  const card = (o) => ({ dataset: Object.assign({ target: 'idol' }, o) });
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'artist' }), 'artist'), true);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'artist' }), 'oshi'), false);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'character' }), 'character'), true);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'character' }), 'oshi'), false);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'idol' }), 'oshi'), true);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'idol' }), 'artist'), false);
+  assert.equal(rt.catMatches(card({ cat: 'oshi', target: 'idol' }), 'character'), false);
+  assert.equal(rt.catMatches(card({ cat: 'chika', target: 'idol' }), 'chika'), true);
+  assert.equal(rt.catMatches(card({ cat: 'kpop', target: 'idol' }), 'kpop'), true);
+  assert.equal(rt.catMatches(card({ cat: 'jidol', target: 'idol' }), 'jidol'), true);
+  assert.equal(rt.catMatches(card({ cat: 'chika', target: 'idol' }), 'all'), true);
+  assert.equal(rt.catMatches(card({ cat: 'chika', target: 'idol' }), ''), true);
+  // 전체(全期間) 탭은 맨 앞에 데이터월 "" 로 만들고, 기본 월 탭은 기존대로 유지
+  assert.ok(TPL.includes('function allMonthsLabel()'));
+  assert.ok(TPL.includes('? "全期間" : "전체"'));
+  assert.ok(TPL.includes('allBtn.dataset.month = ""'));
+  assert.ok(TPL.includes('allBtn.innerHTML = allMonthsLabel()'));
+  assert.ok(TPL.includes('if (activeMonth && months.length && months.indexOf(activeMonth) < 0) activeMonth = months[0];'));
+  // 0건인 카테고리 칩을 현재 월에서 누르면 전체(全期間) 탭으로 자동 전환
+  assert.ok(TPL.includes('!cards.some(card => cardMatchesFilters(card, false))'));
+  assert.ok(TPL.includes('cards.some(card => cardMatchesFilters(card, true))'));
+  // 생성 페이지에도 대상 행이 없고 전체 탭 로직이 들어간다
+  assert.ok(!PAGE.includes('target-filters'));
+  assert.ok(!PAGE.includes('activeTargets'));
+  assert.ok(PAGE.includes('function allMonthsLabel()'));
+  assert.ok(PAGE.includes('function catMatches(card, value)'));
+  // 실제 605장 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다
+  const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  assert.equal(pcards.length, 605);
+  const attr = (tag, name) => (tag.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
+  const dc = (tag, v) => rt.catMatches({ dataset: { cat: attr(tag, 'data-cat'), target: attr(tag, 'data-target') || 'idol' } }, v);
+  const count = (v) => pcards.filter((t) => dc(t, v)).length;
+  assert.equal(count('all'), 605);
+  assert.equal(count('artist'), 87);
+  assert.equal(count('character'), 11);
+  assert.equal(count('oshi'), 10);
+  // 기존 오시카츠 105장(artist 84 · character 11 · idol 10)은 세 칩 중 꼭 하나에만 들어간다 — 중복·누락 0
+  const oshiCat = pcards.filter((t) => attr(t, 'data-cat') === 'oshi');
+  assert.equal(oshiCat.length, 105);
+  for (const t of oshiCat) {
+    const hits = ['oshi', 'artist', 'character'].filter((v) => dc(t, v)).length;
+    assert.equal(hits, 1, `oshi 카드가 여러 칩에 집계됨: ${attr(t, 'data-id')}`);
+  }
+  assert.equal(oshiCat.filter((t) => dc(t, 'artist')).length, 84);
 });
 
 test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {

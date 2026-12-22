@@ -921,8 +921,29 @@ class H1EventsTests(unittest.TestCase):
         self.assertIn('data-format="fes" data-ko="페스티벌" data-ja="フェス"', tpl)
         self.assertIn("#format-filters [data-format]", tpl)
         self.assertIn("activeFormats", tpl)
-        self.assertIn('data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト"', tpl)
-        self.assertIn('data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ"', tpl)
+        # 대상(#target-filters) 행은 사라지고 카테고리(#cat-filters) 7칩 단일 체계로 통일
+        self.assertNotIn('id="target-filters"', tpl)
+        self.assertNotIn("target-filters", tpl)
+        self.assertNotIn("activeTargets", tpl)
+        for chip in (
+            'data-cat="all" data-ko="전체" data-ja="すべて"',
+            'data-cat="kpop" data-ko="K-POP" data-ja="K-POP"',
+            'data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル"',
+            'data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル"',
+            'data-cat="artist" data-ko="아티스트" data-ja="アーティスト"',
+            'data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"',
+            'data-cat="oshi" data-ko="오시카츠" data-ja="推し活"',
+        ):
+            self.assertIn(chip, tpl)
+        # 카테고리 매칭: artist/character 는 카드의 data-target, oshi 는 artist·character 를 뺸 기존 오시카츠
+        self.assertIn('if (value === "artist") return target === "artist";', tpl)
+        self.assertIn('if (value === "character") return target === "character";', tpl)
+        self.assertIn('return card.dataset.cat === "oshi" && target !== "artist" && target !== "character";', tpl)
+        # 월별 탭 맨 앞에 전체(全期間) 탭
+        self.assertIn('function allMonthsLabel()', tpl)
+        self.assertIn('? "全期間" : "전체"', tpl)
+        self.assertIn('allBtn.dataset.month = ""', tpl)
+        self.assertIn('allBtn.innerHTML = allMonthsLabel()', tpl)
         # 미니앱도 성별 행 없이 같은 형식 필터
         mini = (ROOT / "miniapp" / "idol-stay" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="gender-filters"', mini)
@@ -943,6 +964,13 @@ class H1EventsTests(unittest.TestCase):
         self.assertTrue(all('data-format="' in c for c in cards))
         self.assertNotIn('id="gender-filters"', page)
         self.assertIn('id="format-filters"', page)
+        # 대상 행 제거·카테고리 7칩 통일·전체(全期間) 월 탭
+        self.assertNotIn('id="target-filters"', page)
+        self.assertNotIn("activeTargets", page)
+        self.assertIn('data-cat="artist" data-ko="아티스트" data-ja="アーティスト"', page)
+        self.assertIn('data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"', page)
+        self.assertIn('function catMatches(card, value)', page)
+        self.assertIn('function allMonthsLabel()', page)
 
 
 
