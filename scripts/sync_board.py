@@ -59,6 +59,7 @@ def board_sheet_id() -> str:
             "(Settings → Secrets and variables → Actions).")
     return sheet_id
 BOARD_JSON = os.path.join(BASE, "data", "board.json")
+OSHI_BOARDS_JSON = os.path.join(BASE, "data", "oshi_boards.json")
 USER_EVENTS_JSON = os.path.join(BASE, "data", "idol_events_user.json")
 TEAMS_JSON = os.path.join(BASE, "data", "teams_user.json")
 BOARD_HTML = os.path.join(BASE, "board.html")
@@ -246,6 +247,11 @@ def detect_tables(workbook: dict) -> dict:
     out["ko_submissions"] = pick("ko_submissions", ("출처 URL", "팀명(일본어"))
     out["ko_verifications"] = pick("ko_verifications", ("인증하려는 팀명", "신청 핸들"))
     out["ko_reports"] = pick("ko_reports", ("대상 게시글 ID", "사유"))
+    # 아티스트별 오시 게시판 — 게시판장 신청(apps) + 글(posts), JA/KO 분리
+    out["oshi_board_apps"] = pick("oshi_board_apps", ("希望チーム名", "申請者ニックネーム"))
+    out["ko_oshi_board_apps"] = pick("ko_oshi_board_apps", ("희망 팀명", "신청자 닉네임"))
+    out["oshi_board_posts"] = pick("oshi_board_posts", ("投稿者ニックネーム", "投稿の種類"))
+    out["ko_oshi_board_posts"] = pick("ko_oshi_board_posts", ("작성자 닉네임", "글 종류"))
     return out
 
 
@@ -299,7 +305,8 @@ def parse_datetime_value(raw, sheet_tz: str = "Asia/Tokyo"):
             return d.replace(tzinfo=JST)
         except (ValueError, OverflowError):
             return None
-    m = re.match(r"^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*\s*(.*)$", s)
+    # 날짜 뒤의 구분자·요일·오전/오후를 rest 로 넘긴다(\D* 가 '오후 '를 먹어버리지 않게).
+    m = re.match(r"^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\s*(.*)$", s)
     if not m:
         return None
     try:
@@ -517,8 +524,77 @@ VERIFY_COLS = {
 # 예: admin 'url' 열이 없을 때 폼 질문 '公式サイト / 公式XのURL' 에 잘못 붙지 않게 한다.
 ADMIN_EXACT_KEYS = frozenset({
     "status", "admin_note", "team_key", "code", "requested_at", "verified_at",
-    "method", "url", "reviewed_at",
+    "method", "url", "reviewed_at", "approved_at", "notice_ko", "notice_ja", "is_pinned",
 })
+
+# ------------------------------------------------------------ oshi boards (아티스트별 오시 게시판)
+# JA 폼 `【推しステ】推し掲示板・管理人申請` · KO 폼 `【오시스테】오시 게시판·게시판장 신청`
+OSHI_BOARD_APP_COLS = {
+    "timestamp": ("타임스탬프", "timestamp"),
+    "team": ("希望チーム名",),
+    "nickname": ("申請者ニックネーム",),
+    "handle": ("連絡用 X / SNS ハンドル", "連絡用"),
+    "intro": ("掲示板のひとこと紹介・運営計画", "ひとこと紹介"),
+    "message": ("代表の応援メッセージ", "応援メッセージ"),
+    "agree": ("公開・運営ルールへの同意", "同意"),
+    "status": ("status",),
+    "team_key": ("team_key",),
+    "approved_at": ("approved_at",),
+    "notice_ko": ("notice_ko",),
+    "notice_ja": ("notice_ja",),
+}
+OSHI_BOARD_APP_COLS_KO = {
+    "timestamp": ("타임스탬프", "timestamp"),
+    "team": ("희망 팀명",),
+    "nickname": ("신청자 닉네임",),
+    "handle": ("연락용 X/SNS 핸들", "연락용"),
+    "intro": ("게시판 한 줄 소개·운영 계획", "한 줄 소개"),
+    "message": ("대표 응원 메시지",),
+    "agree": ("공개·운영 규칙 동의", "동의"),
+    "status": ("status",),
+    "team_key": ("team_key",),
+    "approved_at": ("approved_at",),
+    "notice_ko": ("notice_ko",),
+    "notice_ja": ("notice_ja",),
+}
+# JA 폼 `【推しステ】推し掲示板 投稿` · KO 폼 `【오시스테】오시 게시판 글쓰기`
+OSHI_BOARD_POST_COLS = {
+    "timestamp": ("타임스탬프", "timestamp"),
+    "team": ("チーム名",),
+    "author": ("投稿者ニックネーム",),
+    "title": ("タイトル",),
+    "body": ("本文",),
+    "kind": ("投稿の種類",),
+    "ref_url": ("参考URL",),
+    "agree": ("投稿ルールへの同意", "同意"),
+    "status": ("status",),
+    "team_key": ("team_key",),
+    "is_pinned": ("is_pinned",),
+}
+OSHI_BOARD_POST_COLS_KO = {
+    "timestamp": ("타임스탬프", "timestamp"),
+    "team": ("팀명",),
+    "author": ("작성자 닉네임",),
+    "title": ("제목",),
+    "body": ("본문",),
+    "kind": ("글 종류",),
+    "ref_url": ("참고 URL",),
+    "agree": ("게시 규칙 동의", "동의"),
+    "status": ("status",),
+    "team_key": ("team_key",),
+    "is_pinned": ("is_pinned",),
+}
+# 관리 열 status 정확 일치 허용값.
+OSHI_BOARD_APPROVED_EXACT = frozenset({"승인"})
+OSHI_BOARD_POST_STATUS = frozenset({"공개", "고정"})
+OSHI_BOARD_PIN_TRUTHY = frozenset({"1", "true", "yes", "y", "o", "ok", "예", "네", "고정", "固定", "✓", "○"})
+OSHI_POST_KINDS = (
+    ("cheer", "응원", "応援", ("応援", "응원")),
+    ("report", "후기", "レポ", ("レポ", "후기", "리포트", "レポート")),
+    ("info", "정보", "情報", ("情報", "정보")),
+    ("question", "질문", "質問", ("質問", "질문")),
+)
+OSHI_POST_KIND_OTHER = ("other", "기타", "その他")
 
 # 한국어 폼 응답 탭(ko_*)의 헤더. JA 탭과 같은 field 키로 매핑해 같은 검증 로직을 쓴다.
 POST_COLS_KO = {
@@ -1155,6 +1231,272 @@ def build_user_documents(sub_tab, *, today, badges_by_handle, badges_by_teamkey,
     return events_doc, teams_doc, stats
 
 
+# ------------------------------------------------------------ oshi boards (build)
+
+def board_team_key(name: str) -> str:
+    """오시 게시판 teamKey — 사이트 팀 프로필(norm_name)·team-card.js normName 과 같은 규칙."""
+    s = unicodedata.normalize("NFKC", str(name or "")).lower()
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "", s)
+
+
+def _safe_board_team_key(raw: str) -> str:
+    """관리열 team_key 값 — URL 쿼리로 안전한 문자만 허용."""
+    s = unicodedata.normalize("NFKC", _clean(raw)).lower().lstrip("#/")
+    s = re.sub(r"\s+", "-", s)
+    if not re.fullmatch(r"[0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3_-]{1,48}", s):
+        return ""
+    return s
+
+
+def parse_oshi_post_kind(raw) -> dict:
+    s = _clean(raw)
+    for code, ko, ja, needles in OSHI_POST_KINDS:
+        for needle in needles:
+            if needle in s:
+                return {"code": code, "ko": ko, "ja": ja}
+    return {"code": OSHI_POST_KIND_OTHER[0], "ko": OSHI_POST_KIND_OTHER[1], "ja": OSHI_POST_KIND_OTHER[2]}
+
+
+def _load_oshi_team_enrichment() -> dict:
+    """data/idol_teams.json 에서 팀 키별 한국어 팀명·사진·거점을 읽는다(없으면 빈 dict)."""
+    out = {}
+    try:
+        with open(os.path.join(BASE, "data", "idol_teams.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except Exception:
+        return out
+    for t in doc.get("teams") or []:
+        key = board_team_key(t.get("name") or "")
+        if not key or key in out:
+            continue
+        photo = _clean(t.get("photo"))
+        if not re.fullmatch(r"assets/teams/[A-Za-z0-9._\-]+", photo):
+            photo = ""
+        out[key] = {
+            "nameKo": _clean(t.get("nameKo"))[:60],
+            "photo": photo,
+            "baseKo": _clean(t.get("baseKo"))[:30],
+            "baseJa": _clean(t.get("base"))[:30],
+        }
+    return out
+
+
+def build_oshi_boards(apps_tab, posts_tab, *, cfg, today, sheet_tz="Asia/Tokyo",
+                      apps_ko_tab=None, posts_ko_tab=None) -> tuple[dict, dict]:
+    """oshi_board_apps(+ko) · oshi_board_posts(+ko) → (oshi_boards_doc, stats).
+
+    - 신청: status == `승인` 만 공개. 공개 동의(agree)·SNS 핸들·PII(NFKC 전화/메일/URL) 가드를 통과한 행만.
+    - 글: status `공개`/`고정` 만. status 가 `고정` 이거나 is_pinned 가 참이면 상단 핀 정렬.
+    - 승인된 게시판이 있는 팀의 글만 공개한다(미개설 팀 글은 버림).
+    - 연락 핸들은 공개 SNS 핸들·X/Instagram URL 만. 닉네임·본문 등에 전화·메일이 있으면 그 행을 버린다.
+    """
+    stats = {
+        "app_rows": 0, "boards": 0, "app_pending": 0, "app_rejected": 0, "app_reasons": {},
+        "post_rows": 0, "posts": 0, "posts_pinned": 0, "post_hidden": 0, "post_rejected": 0,
+        "post_reasons": {},
+    }
+
+    def _reject(bucket: str, reason: str, label: str):
+        stats[bucket] += 1
+        key = "app_reasons" if bucket == "app_rejected" else "post_reasons"
+        stats[key][reason] = stats[key].get(reason, 0) + 1
+        print("OSHI_BOARD_REJECTED %s:%s" % (label, reason))
+
+    boards: dict[str, dict] = {}
+    enrich = _load_oshi_team_enrichment()
+
+    # ---- apps (게시판장 신청)
+    for cur_tab, spec, lang, label in ((apps_tab, OSHI_BOARD_APP_COLS, "ja", "apps"),
+                                       (apps_ko_tab, OSHI_BOARD_APP_COLS_KO, "ko", "ko_apps")):
+        if not cur_tab or not cur_tab.get("values"):
+            continue
+        cols = find_columns(cur_tab["values"][0], spec)
+        required = ("team", "nickname", "handle", "agree")
+        missing = [k for k in required if k not in cols]
+        if missing:
+            raise BoardError("%s 헤더에서 열을 찾지 못했습니다: %s" % (label, ",".join(missing)))
+        if "status" not in cols:
+            print("OSHI_BOARD_APPS status column missing; no board can be approved")
+        for row in cur_tab["values"][1:]:
+            if not any(_clean(c) for c in row):
+                continue
+            stats["app_rows"] += 1
+            status = _cell(row, cols, "status")
+            if status not in OSHI_BOARD_APPROVED_EXACT:
+                stats["app_pending"] += 1
+                continue
+            if not _cell(row, cols, "agree"):
+                _reject("app_rejected", "no_agree", label)
+                continue
+            team = _cell(row, cols, "team")[:60]
+            nickname = _cell(row, cols, "nickname")[:30]
+            raw_handle = _cell(row, cols, "handle")
+            intro = _cell(row, cols, "intro")[:300]
+            message = _cell(row, cols, "message")[:160]
+            notice_ko = _cell(row, cols, "notice_ko")[:300]
+            notice_ja = _cell(row, cols, "notice_ja")[:300]
+            if not team or not nickname:
+                _reject("app_rejected", "missing_fields", label)
+                continue
+            parsed = normalize_handle(raw_handle)
+            if not parsed or contact_violation("handle", raw_handle):
+                _reject("app_rejected", "handle", label)
+                continue
+            bad = None
+            for field, value in (("team", team), ("nickname", nickname), ("intro", intro),
+                                 ("message", message), ("notice_ko", notice_ko), ("notice_ja", notice_ja)):
+                bad = pii_violation(field, value)
+                if bad:
+                    break
+            if bad:
+                _reject("app_rejected", bad, label)
+                continue
+            team_key = _safe_board_team_key(_cell(row, cols, "team_key")) or board_team_key(team)
+            if not team_key:
+                _reject("app_rejected", "team_key", label)
+                continue
+            if team_key in boards:
+                _reject("app_rejected", "duplicate_team", label)
+                continue
+            ts = _cell(row, cols, "timestamp")
+            approved_at = _cell(row, cols, "approved_at")[:32]
+            if not approved_at:
+                dt = parse_datetime_value(ts, sheet_tz)
+                approved_at = dt.strftime("%Y-%m-%d") if dt else today.isoformat()
+            handle_lower, platform = parsed
+            info = enrich.get(team_key) or {}
+            boards[team_key] = {
+                "teamKey": team_key,
+                "team": team,
+                "teamKo": info.get("nameKo", ""),
+                "photo": info.get("photo", ""),
+                "baseKo": info.get("baseKo", ""),
+                "baseJa": info.get("baseJa", ""),
+                "manager": {
+                    "nickname": nickname,
+                    "handle": "@" + handle_lower,
+                    "platform": platform or "x",
+                    "links": handle_links(handle_lower),
+                },
+                "intro": intro,
+                "message": message,
+                "noticeKo": notice_ko,
+                "noticeJa": notice_ja,
+                "approvedAt": approved_at,
+                "lang": lang,
+                "postCount": 0,
+                "pinnedCount": 0,
+            }
+            stats["boards"] += 1
+
+    # ---- posts (게시판 글)
+    posts: list[dict] = []
+    for cur_tab, spec, lang, label in ((posts_tab, OSHI_BOARD_POST_COLS, "ja", "posts"),
+                                       (posts_ko_tab, OSHI_BOARD_POST_COLS_KO, "ko", "ko_posts")):
+        if not cur_tab or not cur_tab.get("values"):
+            continue
+        cols = find_columns(cur_tab["values"][0], spec)
+        required = ("team", "author", "title", "body", "kind", "agree")
+        missing = [k for k in required if k not in cols]
+        if missing:
+            raise BoardError("%s 헤더에서 열을 찾지 못했습니다: %s" % (label, ",".join(missing)))
+        if "status" not in cols:
+            print("OSHI_BOARD_POSTS status column missing; no post can be published")
+        for row in cur_tab["values"][1:]:
+            if not any(_clean(c) for c in row):
+                continue
+            stats["post_rows"] += 1
+            status = _cell(row, cols, "status")
+            if status not in OSHI_BOARD_POST_STATUS:
+                stats["post_hidden"] += 1
+                continue
+            if not _cell(row, cols, "agree"):
+                _reject("post_rejected", "no_agree", label)
+                continue
+            team = _cell(row, cols, "team")[:60]
+            author = _cell(row, cols, "author")[:30]
+            title = _cell(row, cols, "title")[:120]
+            body = _cell(row, cols, "body")[:2000]
+            if not team or not author or not title or not body:
+                _reject("post_rejected", "missing_fields", label)
+                continue
+            team_key = _safe_board_team_key(_cell(row, cols, "team_key")) or board_team_key(team)
+            if team_key not in boards:
+                _reject("post_rejected", "unopened_team", label)
+                continue
+            bad = None
+            for field, value in (("team", team), ("author", author), ("title", title), ("body", body)):
+                bad = pii_violation(field, value)
+                if bad:
+                    break
+            if bad:
+                _reject("post_rejected", bad, label)
+                continue
+            url = ""
+            raw_url = _cell(row, cols, "ref_url")
+            if raw_url and _is_http_url(raw_url) and not contact_violation("url", raw_url):
+                url = raw_url[:500]
+            kind = parse_oshi_post_kind(_cell(row, cols, "kind"))
+            ts = _cell(row, cols, "timestamp")
+            created_dt = parse_datetime_value(ts, sheet_tz)
+            created_at = created_dt.strftime("%Y-%m-%d %H:%M") if created_dt else ""
+            pinned = status == "고정" or _cell(row, cols, "is_pinned").lower() in OSHI_BOARD_PIN_TRUTHY
+            pid = "opost-" + hashlib.sha1(
+                ("%s|%s|%s|%s" % (ts, team_key, author, title)).encode("utf-8")).hexdigest()[:10]
+            posts.append({
+                "id": pid,
+                "teamKey": team_key,
+                "team": team,
+                "author": author,
+                "title": title,
+                "body": body,
+                "kind": kind["code"],
+                "kindKo": kind["ko"],
+                "kindJa": kind["ja"],
+                "url": url,
+                "createdAt": created_at,
+                "pinned": pinned,
+                "lang": lang,
+            })
+            stats["posts"] += 1
+            if pinned:
+                stats["posts_pinned"] += 1
+
+    # 정렬: 고정 핀 상단 → 최신순(안정 정렬 2패스).
+    posts.sort(key=lambda p: p["id"])
+    posts.sort(key=lambda p: p.get("createdAt") or "", reverse=True)
+    posts.sort(key=lambda p: 0 if p.get("pinned") else 1)
+    for p in posts:
+        board = boards.get(p["teamKey"])
+        if not board:
+            continue
+        board["postCount"] += 1
+        if p.get("pinned"):
+            board["pinnedCount"] += 1
+
+    board_list = sorted(boards.values(), key=lambda b: (-b["postCount"], b["teamKey"]))
+    now = datetime.now(JST)
+    doc = {
+        "schema": 1,
+        "generatedAt": now.isoformat(timespec="seconds"),
+        "today": today.isoformat(),
+        "source": "oshi board manager applications (status=승인 only) + posts (status=공개/고정 only)",
+        "meta": {
+            "counts": {"boards": len(board_list), "posts": len(posts)},
+            "forms": {
+                "apps": cfg.get("oshi_board_app_form_url", ""),
+                "appsKo": cfg.get("oshi_board_app_form_url_ko", ""),
+                "post": cfg.get("oshi_board_post_form_url", ""),
+                "postKo": cfg.get("oshi_board_post_form_url_ko", ""),
+            },
+            "stats": {k: v for k, v in stats.items() if not k.endswith("reasons")},
+        },
+        "boards": board_list,
+        "posts": posts,
+    }
+    return doc, stats
+
+
 # ------------------------------------------------------------------ board.json
 
 def build_board_document(*, posts, stats, teams_doc, events_doc, pending_verifications, verified_rows,
@@ -1231,12 +1573,19 @@ def build_all(workbook: dict, *, today: date) -> dict:
     board_doc["postStats"] = dict(stats)
     board_doc["submissionStats"] = sub_stats
     board_doc["meta"]["postStats"] = {k: v for k, v in stats.items() if k != "reasons"}
+    oshi_doc, oshi_stats = build_oshi_boards(
+        tables.get("oshi_board_apps"), tables.get("oshi_board_posts"),
+        cfg=cfg, today=today, sheet_tz=sheet_tz,
+        apps_ko_tab=tables.get("ko_oshi_board_apps"),
+        posts_ko_tab=tables.get("ko_oshi_board_posts"))
     return {
         "board_doc": board_doc,
         "events_doc": events_doc,
         "teams_doc": teams_doc,
+        "oshi_boards_doc": oshi_doc,
         "stats": stats,
         "submission_stats": sub_stats,
+        "oshi_board_stats": oshi_stats,
         "tables_present": {k: bool(v) for k, v in tables.items()},
     }
 
@@ -1320,7 +1669,8 @@ def main(argv=None) -> int:
         except Exception:
             pass
         for doc, path in ((board_doc, BOARD_JSON), (out["events_doc"], USER_EVENTS_JSON),
-                          (out["teams_doc"], TEAMS_JSON)):
+                          (out["teams_doc"], TEAMS_JSON),
+                          (out["oshi_boards_doc"], OSHI_BOARDS_JSON)):
             body = json.loads(json.dumps(doc, ensure_ascii=False))
             body.pop("generatedAt", None)
             prev = None
@@ -1339,22 +1689,26 @@ def main(argv=None) -> int:
             BOARD_JSON: json.dumps(board_doc, ensure_ascii=False, indent=1) + "\n",
             USER_EVENTS_JSON: json.dumps(out["events_doc"], ensure_ascii=False, indent=1) + "\n",
             TEAMS_JSON: json.dumps(out["teams_doc"], ensure_ascii=False, indent=1) + "\n",
+            OSHI_BOARDS_JSON: json.dumps(out["oshi_boards_doc"], ensure_ascii=False, indent=1) + "\n",
         }
         stats = out["stats"]
         sub_stats = out["submission_stats"]
+        oshi_stats = out["oshi_board_stats"]
         counts = board_doc["meta"]["counts"]
         print("BOARD tabs=%s posts=%d active=%d closed=%d rejected=%d hidden=%d teams=%d events=%d "
-              "badges=%d pending_verify=%d submissions(applied=%d pending=%d skipped=%d merged=%d)" % (
+              "badges=%d pending_verify=%d submissions(applied=%d pending=%d skipped=%d merged=%d) "
+              "oshi_boards=%d oshi_posts=%d" % (
                   ",".join("%s:%s" % (k, "1" if v else "0") for k, v in out["tables_present"].items()),
                   stats["rows"], counts["active"], counts["closed"], stats["rejected"], stats["hidden"],
                   counts["teams"], counts["events"], counts["verified"],
                   counts["pendingVerifications"], sub_stats["applied"], sub_stats["pending"],
-                  sub_stats["skipped"], sub_stats["merged_events"]))
+                  sub_stats["skipped"], sub_stats["merged_events"],
+                  oshi_stats["boards"], oshi_stats["posts"]))
         if dry:
             print("DRY_RUN: files not written")
             return 0
         wrote = [write_if_changed(path, text) for path, text in texts.items()]
-        print("BOARD_FILES board=%s events=%s teams=%s" % tuple("changed" if w else "same" for w in wrote))
+        print("BOARD_FILES board=%s events=%s teams=%s oshi_boards=%s" % tuple("changed" if w else "same" for w in wrote))
         return 0
     except BoardError as exc:
         print("FAIL " + str(exc)[:300])

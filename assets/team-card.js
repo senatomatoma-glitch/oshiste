@@ -18,6 +18,9 @@
   function submitFormUrl() {
     return SUBMIT_FORM_URLS[getLang()] || SUBMIT_FORM_URLS.ja;
   }
+  // 아티스트별 오시 게시판 — 승인된 팀이면 게시판으로, 미개설 팀이면 게시판장 신청 안내로 연결.
+  var BOARDS_URL = "data/oshi_boards.json";
+  var BOARD_PAGE = "oshi-board.html";
   var GENRE_KO = {
     "ロック": "록",
     "ガールズロック": "걸즈록",
@@ -48,6 +51,8 @@
       oshiAdd: "💗 오시 등록",
       oshiOn: "💗 오시 중",
       oshiToggleAria: function (name, on) { return on ? name + " 오시 해제" : name + " 오시 등록"; },
+      boardOpen: "💬 오시 게시판",
+      boardApply: "👑 게시판장 신청",
       note: "공개 공식 정보 기준 · 최신 정보는 공식 링크에서 확인해 주세요.",
       missing: "아직 등록된 공식 프로필 정보가 없어요. 제보해 주시면 반영할게요!",
       error: "팀 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
@@ -83,6 +88,8 @@
       oshiAdd: "💗 推し登録",
       oshiOn: "💗 推し中",
       oshiToggleAria: function (name, on) { return on ? name + "の推しを解除" : name + "を推し登録"; },
+      boardOpen: "💬 推し掲示板",
+      boardApply: "👑 管理人に申請",
       note: "公開公式情報をもとに掲載・最新情報は公式リンクで確認してください。",
       missing: "公式プロフィール情報はまだ登録されていません。情報提供お待ちしています！",
       error: "チーム情報を読み込めませんでした。時間をおいて再度お試しください。",
@@ -116,6 +123,8 @@
   var teamsPromise = null;
   var videoMap = null;
   var videosPromise = null;
+  var boardMap = null;
+  var boardsPromise = null;
   var langObserver = null;
 
   function getLang() {
@@ -228,6 +237,56 @@
         });
     }
     return videosPromise;
+  }
+
+  /* 오시 게시판 목록(승인된 팀) — 모달을 열 때 1회만 lazy fetch. 실패해도 모달은 그대로. */
+  function loadBoards() {
+    if (boardMap) return Promise.resolve(boardMap);
+    if (!boardsPromise) {
+      boardsPromise = fetch(BOARDS_URL, { cache: "no-store" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          var map = new Map();
+          var boards = (doc && doc.boards) || [];
+          for (var i = 0; i < boards.length; i++) {
+            var b = boards[i];
+            if (b && b.teamKey) map.set(String(b.teamKey), b);
+          }
+          boardMap = map;
+          return map;
+        })
+        .catch(function (err) {
+          boardsPromise = null;
+          throw err;
+        });
+    }
+    return boardsPromise;
+  }
+
+  function findBoard(name) {
+    if (!boardMap) return null;
+    var key = normName(name);
+    if (!key) return null;
+    if (boardMap.has(key)) return boardMap.get(key);
+    var keys = Array.from(boardMap.keys());
+    for (var i = 0; i < keys.length; i++) {
+      if (normName(keys[i]) === key) return boardMap.get(keys[i]);
+    }
+    return null;
+  }
+
+  function makeBoardCta(name) {
+    var tr = t();
+    var board = findBoard(name);
+    var key = (board && board.teamKey) ? String(board.teamKey) : normName(name);
+    var a = el("a", "tc-board-btn" + (board ? " is-open" : ""));
+    a.href = BOARD_PAGE + "?team=" + encodeURIComponent(key || name);
+    a.textContent = board ? tr.boardOpen : tr.boardApply;
+    a.setAttribute("data-board-state", board ? "open" : "unopened");
+    return a;
   }
 
   function readOshiList() {
@@ -417,6 +476,11 @@
       current.video = vmap.get(normName(requestedName)) || null;
       if (current.video) renderModal();
     }).catch(function () { /* 영상 데이터 없이도 프로필 카드는 동작 */ });
+    // 오시 게시판(승인된 팀) 상태: 로드되면 버튼 라벨을 💬 오시 게시판 / 👑 게시판장 신청 으로 갱신.
+    loadBoards().then(function () {
+      if (!current || current.name !== requestedName) return;
+      if (overlay && !overlay.hidden) renderModal();
+    }).catch(function () { /* 게시판 목록 없이도 모달은 동작 */ });
   }
 
   function closeTeamCard() {
@@ -737,6 +801,7 @@
       var errBox = el("p", "tc-missing", tr.error);
       body.appendChild(errBox);
       body.appendChild(makeOshiToggle(team, name));
+      body.appendChild(makeBoardCta(name));
       appendAux(body, name);
       var ctaErr = makeCta(name);
       body.appendChild(ctaErr);
@@ -748,6 +813,8 @@
 
     // 💗 오시 등록 토글 — 팀 프로필 카드 안에서 바로 내 오시로 등록/해제
     body.appendChild(makeOshiToggle(team, name));
+    // 👑 오시 게시판 — 승인된 팀은 게시판으로, 아직이면 게시판장 신청 안내로 연결
+    body.appendChild(makeBoardCta(name));
 
     if (!current.team) {
       body.appendChild(el("p", "tc-missing", tr.missing));

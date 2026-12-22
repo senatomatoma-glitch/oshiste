@@ -522,6 +522,42 @@ html[data-lang="ja"] .tc-mp-title {
   outline: none;
 }
 
+/* 👑 오시 게시판 (승인된 팀은 💬 오시 게시판 · 미개설 팀은 👑 게시판장 신청) */
+.tc-board-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1.5px solid #F3D5E0;
+  background: #FFF8FB;
+  color: #C43D68;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tc-board-btn.is-open {
+  border-color: #F2789B;
+  background: #FFE6EE;
+}
+.tc-board-btn:hover,
+.tc-board-btn:focus-visible {
+  border-color: #C43D68;
+  background: #FFD9E6;
+  outline: none;
+}
+.tc-board-btn:active { transform: scale(0.985); }
+html[data-lang="ja"] .tc-board-btn {
+  font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", sans-serif;
+  letter-spacing: 0.02em;
+}
+
 .tc-missing {
   margin: 0;
   padding: 10px 12px;

@@ -19,7 +19,7 @@ import sync_idol_stay as idol  # noqa: E402
 BASE = "https://senatomatoma-glitch.github.io/oshiste/"
 OG_URL = BASE + "assets/og-image.png"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
-                "shop.html", "groupbuy.html", "ads.html", "legal.html")
+                "oshi-board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
 TEMPLATE = "config/idol_stay_template.html"
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
