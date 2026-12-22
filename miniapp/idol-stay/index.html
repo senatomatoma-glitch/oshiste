@@ -121,9 +121,13 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      /* 좁은 화면에서는 2×2 — “오사카 (고베 7)” 같은 긴 라벨이 한 줄에 다 들어간다 */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin: 4px 0 14px;
+    }
+    @media (min-width: 480px) {
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .stat {
@@ -151,9 +155,10 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      /* 좁은 화면·큰 글씨에서 “오사카 (고베 7)” 처럼 긴 라벨이 잘리거나 옆 칸을 침범하지 않게 줄바꿈을 허용한다 */
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .controls {
@@ -240,6 +245,18 @@
       border-color: var(--mint);
       color: #0b2c20;
     }
+
+    /* 필터 칩 실시간 건수 — 월별 탭처럼 다른 활성 필터를 반영한다 */
+    .chip .chip-cnt {
+      margin-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      opacity: 0.8;
+      letter-spacing: 0;
+    }
+    .chip.active .chip-cnt { color: inherit; opacity: 0.85; }
 
     .list {
       display: grid;
@@ -370,11 +387,20 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
       margin-top: 2px;
       padding-top: 9px;
       border-top: 1.5px dashed var(--stub-line);
+    }
+
+    /* 날짜·장소 2열은 카드가 넉넉히 넓을 때만(600~719px 단일 컬럼 · 1040px~ 와이드 2컬럼).
+       좁은 카드에서 nowrap 날짜 범위가 오른쪽 회장 칼럼을 침범해 글자가 겹치던 문제를 막는다. */
+    @media (min-width: 600px) and (max-width: 719.98px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    }
+    @media (min-width: 1040px) {
+      .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     }
 
     .meta-item { min-width: 0; }
@@ -390,12 +416,20 @@
       font-weight: 700;
       color: var(--stub-ink);
       margin-top: 1px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .meta-val.mono { font-family: var(--font-mono); font-size: 12.5px; }
 
     /* 날짜 범위 스팬: 토막 안에서는 줄바꿈을 막는다 (예: '(금)'만 다음 줄로 떨어짐 방지) */
     .nw { white-space: nowrap; }
+    /* 어떤 길이의 날짜도 카드 칼럼을 넘기지 않게: 스팬이 칼럼보다 길면 그 안에서도 줄바꿈 허용 */
+    .meta-val .nw { max-width: 100%; }
+    @media (max-width: 599.98px) {
+      .meta-val .nw { white-space: normal; overflow-wrap: anywhere; }
+    }
 
     .ticket-stub {
       background: #f8f5fc;
@@ -482,6 +516,28 @@
     }
 
     .btn-detail:active { transform: scale(0.96); }
+
+    /* 🇰🇷 서울·부산 K-POP 카드 CTA — 난바 숙소 버튼 대신 공식 티켓 안내(최신판)로 보낸다 */
+    .btn-ticket {
+      flex: 1 1 120px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--accent-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-ticket:active { transform: scale(0.98); opacity: 0.92; }
+    .btn-ticket:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang="ja"] .btn-ticket { font-family: var(--font-display); font-weight: 700; }
 
     .empty {
       text-align: center;
@@ -757,9 +813,11 @@
     .top-req-btn:active { transform: scale(0.96); opacity: 0.85; }
     .top-req-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 6px;
-      flex-shrink: 0;
+      min-width: 0;
     }
     .top-req-btn.board-btn {
       background: var(--pink-soft);
@@ -771,12 +829,14 @@
 
 
     .aff-inline {
+      grid-column: 1 / -1;
       background: var(--bg-elev);
       border: 1px dashed rgba(74, 63, 68, 0.16);
       border-radius: var(--radius);
       padding: 12px 14px;
       margin: 2px 0;
     }
+    .aff-inline[hidden] { display: none !important; }
     .aff-inline-head {
       display: flex;
       align-items: center;
@@ -1083,7 +1143,7 @@
 
     <section class="stats" aria-label="요약">
       <div class="stat">
-        <div class="stat-num" id="stat-total">52</div>
+        <div class="stat-num" id="stat-total">72</div>
         <div class="stat-lbl">전체</div>
       </div>
       <div class="stat">
@@ -1117,6 +1177,7 @@
         <button class="chip sub" type="button" data-region="kobe">고베</button>
         <button class="chip sub" type="button" data-region="tokyo">도쿄·요코하마</button>
         <button class="chip sub" type="button" data-region="other">나고야·후쿠오카</button>
+        <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
       </div>
       <!-- OSHISTE_FILTERS_HTML -->
       <div class="filter-strip" id="gender-filters" role="group" aria-label="성별 필터">
@@ -1135,11 +1196,12 @@
     </section>
 
     <div class="top-req-bar">
-      <span class="top-req-meta" id="top-req-meta">기준일: 2026-12-22 · 총 52건</span>
+      <span class="top-req-meta" id="top-req-meta">기준일: 2026-12-22 · 총 72건</span>
       <span class="top-req-actions">
         <a class="top-req-btn board-btn" id="top-board-btn" href="https://senatomatoma-glitch.github.io/oshiste/board.html" rel="noopener" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
         <a class="top-req-btn" id="top-shop-btn" href="https://senatomatoma-glitch.github.io/oshiste/shop.html" rel="noopener" data-ko="🛍 굿즈·체키" data-ja="🛍 グッズ・チェキ">🛍 굿즈·체키</a>
         <a class="top-req-btn" id="top-gb-btn" href="https://senatomatoma-glitch.github.io/oshiste/groupbuy.html" rel="noopener" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="top-req-btn" id="top-ads-btn" href="https://senatomatoma-glitch.github.io/oshiste/ads.html" rel="noopener" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
         <a class="top-req-btn" id="top-req-btn" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" rel="noopener">🌐 최신판 보기</a>
       </span>
     </div>
@@ -1147,7 +1209,7 @@
     <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="2026-12"></div>
 
     <main class="list" id="list">
-      <article class="ticket" data-id="chika-dennou-20261223" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="電脳ヒメカ beyond 아메무라 지하아이돌 2026-12-23 덴노히메카 beyond 아메무라 지하아이돌 2026-12-23" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-dennou-20261223" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="電脳ヒメカ beyond 아메무라 지하아이돌 2026-12-23 덴노히메카 beyond 아메무라 지하아이돌 2026-12-23" data-gender="" data-category="underground" data-genres="ロック" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-dennou-20261223">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1196,7 +1258,83 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-azon-20261225" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="AZ-ON drop 아메무라 크리스마스 지하아이돌 2026-12-25" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="kr-jypark-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="j.y. park jypark 박진영 wet 콘서트 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop j.y. park jypark 박진영 wet 콘서트 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+        <div class="ticket-main" data-toggle="kr-jypark-20261224">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-2</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jypark-20261224" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="J.Y. Park (박진영)" data-ja-html="J.Y. Park">J.Y. Park (박진영)</h2>
+          <p class="tour" data-ko="콘서트 〈WET〉" data-ja="コンサート〈WET〉">콘서트 〈WET〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.24(목)</span><span class="nw">–12.26(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="J.Y. Park (박진영)" data-ja="J.Y. Park">J.Y. Park (박진영)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/24 20:00 · 12/25 17:00 · 12/26 17:00" data-ja="12/24 20:00 · 12/25 17:00 · 12/26 17:00">12/24 20:00 · 12/25 17:00 · 12/26 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="SR 165,000원 · R 143,000원 · S 121,000원" data-ja="SR 165,000ウォン・R 143,000ウォン・S 121,000ウォン">SR 165,000원 · R 143,000원 · S 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL(인터파크) 예매 · SR·R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL（Interpark）販売・SR・R・S 指定席">
+              <strong>시간:</strong> 12/24 20:00 · 12/25 17:00 · 12/26 17:00 · <strong>메모:</strong> NOL(인터파크) 예매 · SR·R·S 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-jypark-20261224">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-theboyz-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="더보이즈 the boyz zeneration Ⅲ zeneration 3 서울 seoul ソウル 올림픽공원 kspo dome 2026-12-24 k-pop 더보이즈 the boyz zeneration ⅲ zeneration 3 서울 seoul 소루 올림픽공원 kspo dome 2026-12-24 k-pop" data-gender="male" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+        <div class="ticket-main" data-toggle="kr-theboyz-20261224">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-2</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-theboyz-20261224" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="더보이즈 (THE BOYZ)" data-ja-html="THE BOYZ">더보이즈 (THE BOYZ)</h2>
+          <p class="tour" data-ko="콘서트 〈ZENERATION Ⅲ〉" data-ja="コンサート〈ZENERATION Ⅲ〉">콘서트 〈ZENERATION Ⅲ〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.24(목)</span><span class="nw">–12.27(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="더보이즈 (THE BOYZ)" data-ja="THE BOYZ">더보이즈 (THE BOYZ)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00" data-ja="12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00">12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 198,000원" data-ja="全席 198,000ウォン">전석 198,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · 전석 198,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・全席 198,000ウォン">
+              <strong>시간:</strong> 12/24 19:30 · 12/25 18:00 · 12/26 17:00 · 12/27 16:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · 전석 198,000원
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-theboyz-20261224">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="chika-azon-20261225" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="AZ-ON drop 아메무라 크리스마스 지하아이돌 2026-12-25" data-gender="" data-category="underground" data-genres="ロック|アイドルロック" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-azon-20261225">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1245,7 +1383,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-kanori-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="叶望立夏 크리스마스 drop 아메무라 지하아이돌 2026-12-26 카노보릭카 크리스마스 drop 아메무라 지하아이돌 2026-12-26" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-kanori-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="叶望立夏 크리스마스 drop 아메무라 지하아이돌 2026-12-26 카노보릭카 크리스마스 drop 아메무라 지하아이돌 2026-12-26" data-gender="female" data-category="underground" data-genres="ロック|ボーカル" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-kanori-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1305,7 +1443,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="chika-kickass-20261227" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="Kick ass GIG AIMIA KAMuRO drop 아메무라 2026-12-27" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-kickass-20261227" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="Kick ass GIG AIMIA KAMuRO drop 아메무라 2026-12-27" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-kickass-20261227">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1398,7 +1536,7 @@
           <div class="stub-actions">
             <button class="btn-detail" type="button" data-toggle="oshi-momorei-20261202">상세 · 팁</button>
             <span class="btn-airbnb full-badge">추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Umeda--Osaka--Japan/homes?checkin=2026-12-22&amp;checkout=2026-12-23&amp;adults=2">에어비앤비 (1박)</a>
+            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Umeda%20Osaka%20Japan/homes?checkin=2026-12-22&amp;checkout=2026-12-23&amp;adults=2">에어비앤비 (1박)</a>
           </div>
         </div>
       </article>
@@ -1446,7 +1584,7 @@
           <div class="stub-actions">
             <button class="btn-detail" type="button" data-toggle="oshi-pingupez-20261226">상세 · 팁</button>
             <span class="btn-airbnb full-badge">추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Namba--Osaka--Japan/homes?checkin=2026-12-26&amp;checkout=2026-12-27&amp;adults=2">에어비앤비 (1박)</a>
+            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Namba%20Osaka%20Japan/homes?checkin=2026-12-26&amp;checkout=2026-12-27&amp;adults=2">에어비앤비 (1박)</a>
           </div>
         </div>
       </article>
@@ -1546,7 +1684,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-beyond-20261222" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="alice in, xmas wonderland 크리스마스 대밴 (8조+) 아메리카무라 beyond 아메무라 osaka 2026-12-22 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-beyond-20261222" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="alice in, xmas wonderland 크리스마스 대밴 (8조+) 아메리카무라 beyond 아메무라 osaka 2026-12-22 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-beyond-20261222">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1608,7 +1746,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="sj-83z-osaka-20261222" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="super junior (83z) osaka 추가공연 zepp namba (osaka) 오사카 osaka 2026-12-22 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="sj-83z-osaka-20261222" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="super junior (83z) osaka 추가공연 zepp namba (osaka) 오사카 osaka 2026-12-22 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="sj-83z-osaka-20261222">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1707,7 +1845,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-fanj-20261224" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="merry pop (grinoah · lumi prima 외) 이브 특전회 (종연 후 20:45~23:00) 아메리카무라 fanj twice 아메무라 osaka 2026-12-24 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-fanj-20261224" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="merry pop (grinoah · lumi prima 외) 이브 특전회 (종연 후 20:45~23:00) 아메리카무라 fanj twice 아메무라 osaka 2026-12-24 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-fanj-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1852,7 +1990,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="evnne-osaka-20261226" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="evnne japan live zepp namba (osaka) 오사카 osaka 2026-12-26 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="evnne-osaka-20261226" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="evnne japan live zepp namba (osaka) 오사카 osaka 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="evnne-osaka-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1903,7 +2041,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-fanj-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 年末sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌 초! lovely 연말sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-fanj-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 年末sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌 초! lovely 연말sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌" data-gender="female" data-category="underground" data-genres="かわいい系|王道系" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-fanj-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1966,7 +2104,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="enhypen-nagoya-20261226" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 반테린 돔 나고야 나고야 nagoya 2026-12-26 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="enhypen-nagoya-20261226" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 반테린 돔 나고야 나고야 nagoya 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="enhypen-nagoya-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2058,7 +2196,45 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-cd-20261231" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="countdown＋alpha 2026→2027 심야 카운트다운 라이브 아메리카무라 beyond 외 아메무라 osaka 2026-12-31 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="kr-jeongeunji-20261230" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul ソウル kbs arena 2026-12-30 k-pop 정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul 소루 kbs arena 2026-12-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+        <div class="ticket-main" data-toggle="kr-jeongeunji-20261230">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-8</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jeongeunji-20261230" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="정은지 (에이핑크)" data-ja-html="チョン・ウンジ（Apink）">정은지 (에이핑크)</h2>
+          <p class="tour" data-ko="앙코르 콘서트 〈SUMMER, I : 다시, 여름〉" data-ja="アンコールコンサート〈SUMMER, I：再び、夏〉">앙코르 콘서트 〈SUMMER, I : 다시, 여름〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.30(수)</span><span class="nw">–12.31(목)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="KBS ARENA" data-ja="KBSアリーナ">KBS ARENA</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="정은지 (에이핑크)" data-ja="チョン・ウンジ（Apink）">정은지 (에이핑크)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="12/30 20:00 · 12/31 20:00" data-ja="12/30 20:00 · 12/31 20:00">12/30 20:00 · 12/31 20:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 154,000원" data-ja="全席 154,000ウォン">전석 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="KBS ARENA" data-ja="KBSアリーナ">KBS ARENA</span><span class="ei-sub" data-ko="서울특별시 강서구 공항대로 376" data-ja="ソウル特別市 江西区 空港大路 376">서울특별시 강서구 공항대로 376</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 12/30 20:00 · 12/31 20:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · 전석 154,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 12/30 20:00 · 12/31 20:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・全席 154,000ウォン">
+              <strong>시간:</strong> 12/30 20:00 · 12/31 20:00 · <strong>메모:</strong> Ticketlink 예매 · 전석 154,000원
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-jeongeunji-20261230">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="chika-cd-20261231" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="countdown＋alpha 2026→2027 심야 카운트다운 라이브 아메리카무라 beyond 외 아메무라 osaka 2026-12-31 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-cd-20261231">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2108,7 +2284,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="naniwa-osaka-20261231" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="나니와단시 (なにわ男子) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌 나니와단시 (나니와단시) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="naniwa-osaka-20261231" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="나니와단시 (なにわ男子) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌 나니와단시 (나니와단시) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌" data-gender="male" data-category="major" data-genres="王道系" data-target="idol" data-month="2026-12">
         <div class="ticket-main" data-toggle="naniwa-osaka-20261231">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2159,7 +2335,159 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-circuit-20270103" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 新春 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌 초! lovely 신춘 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-jx-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan プサン 벡스코 bexco 2027-01-01 k-pop jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan 푸산 벡스코 bexco 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-jx-20270101">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-10</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="부산" data-ja="釜山">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jx-20270101" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="JX (김재중·김준수)" data-ja-html="JX（キム・ジェジュン・キム・ジュンス）">JX (김재중·김준수)</h2>
+          <p class="tour" data-ko="2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN" data-ja="2027 ツアーアンコールコンサート〈CORE〉in BUSAN">2027 투어 앙코르 콘서트 〈CORE〉 in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.1(금)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코 제1전시장 1·2홀" data-ja="BEXCO 第1展示場 1・2ホール">벡스코 제1전시장 1·2홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="JX (김재중·김준수)" data-ja="JX（キム・ジェジュン・キム・ジュンス）">JX (김재중·김준수)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/1 18:00 · 1/2 17:00 · 1/3 17:00" data-ja="1/1 18:00 · 1/2 17:00 · 1/3 17:00">1/1 18:00 · 1/2 17:00 · 1/3 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · R 165,000원" data-ja="VIP 198,000ウォン・R 165,000ウォン">VIP 198,000원 · R 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코 제1전시장 1·2홀" data-ja="BEXCO 第1展示場 1・2ホール">벡스코 제1전시장 1·2홀</span><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·R 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・R 指定席">
+              <strong>시간:</strong> 1/1 18:00 · 1/2 17:00 · 1/3 17:00 · <strong>메모:</strong> NOL 예매 · VIP·R 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-jx-20270101">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-straykids-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="stray kids 스트레이 키즈 run it seoul special 서울 seoul ソウル 고척스카이돔 gocheok sky dome 高尺 2027-01-01 k-pop stray kids 스트레이 키즈 run it seoul special 서울 seoul 소루 고척스카이돔 gocheok sky dome 타카샤쿠 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-straykids-20270101">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-10</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-straykids-20270101" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="스트레이 키즈" data-ja-html="Stray Kids">스트레이 키즈</h2>
+          <p class="tour" data-ko="월드 투어 〈RUN IT SEOUL SPECIAL〉" data-ja="ワールドツアー〈RUN IT SEOUL SPECIAL〉">월드 투어 〈RUN IT SEOUL SPECIAL〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.1(금)</span><span class="nw">–1.2(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="스트레이 키즈" data-ja="Stray Kids">스트레이 키즈</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/1 18:00 · 1/2 17:00" data-ja="1/1 18:00 · 1/2 17:00">1/1 18:00 · 1/2 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="SR 165,000원 · R 143,000원 · S 132,000원" data-ja="SR 165,000ウォン・R 143,000ウォン・S 132,000ウォン">SR 165,000원 · R 143,000원 · S 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · SR·R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/1 18:00 · 1/2 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・SR・R・S 指定席">
+              <strong>시간:</strong> 1/1 18:00 · 1/2 17:00 · <strong>메모:</strong> NOL 예매 · SR·R·S 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-straykids-20270101">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-mamamoo-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="mamamoo 마마무 4ward finale seoul 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-02 k-pop mamamoo 마마무 4ward finale seoul 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-mamamoo-20270102">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-11</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-mamamoo-20270102" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="마마무" data-ja-html="MAMAMOO">마마무</h2>
+          <p class="tour" data-ko="월드 투어 [4WARD] FINALE in SEOUL" data-ja="ワールドツアー [4WARD] FINALE in SEOUL">월드 투어 [4WARD] FINALE in SEOUL</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.2(토)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="마마무" data-ja="MAMAMOO">마마무</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/2 17:00 · 1/3 16:00" data-ja="1/2 17:00 · 1/3 16:00">1/2 17:00 · 1/3 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="사운드체크석 198,000원 · 스탠딩·지정석 176,000원" data-ja="サウンドチェック席 198,000ウォン・スタンディング・指定席 176,000ウォン">사운드체크석 198,000원 · 스탠딩·지정석 176,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/2 17:00 · 1/3 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · 사운드체크석·스탠딩·지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/2 17:00 · 1/3 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・サウンドチェック席・スタンディング・指定席">
+              <strong>시간:</strong> 1/2 17:00 · 1/3 16:00 · <strong>메모:</strong> Ticketlink 예매 · 사운드체크석·스탠딩·지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-mamamoo-20270102">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-seoeunkwang-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="서은광 seo eunkwang btob 비투비 lights on 서울 seoul ソウル 올림픽공원 올림픽홀 2027-01-02 k-pop 서은광 seo eunkwang btob 비투비 lights on 서울 seoul 소루 올림픽공원 올림픽홀 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-seoeunkwang-20270102">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday soon">D-11</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-seoeunkwang-20270102" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="서은광 (비투비)" data-ja-html="ソ・ウングァン（BTOB）">서은광 (비투비)</h2>
+          <p class="tour" data-ko="단독 콘서트 〈LIGHTS ON〉" data-ja="単独コンサート〈LIGHTS ON〉">단독 콘서트 〈LIGHTS ON〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.2(토)</span><span class="nw">–1.3(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="서은광 (비투비)" data-ja="ソ・ウングァン（BTOB）">서은광 (비투비)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/2 18:00 · 1/3 17:00" data-ja="1/2 18:00 · 1/3 17:00">1/2 18:00 · 1/3 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 187,000원 · 일반 154,000원" data-ja="VIP 187,000ウォン・一般 154,000ウォン">VIP 187,000원 · 일반 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/2 18:00 · 1/3 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL(인터파크) 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/2 18:00 · 1/3 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL（Interpark）販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/2 18:00 · 1/3 17:00 · <strong>메모:</strong> NOL(인터파크) 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-seoeunkwang-20270102">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="chika-circuit-20270103" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 新春 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌 초! lovely 신춘 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-circuit-20270103">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2206,7 +2534,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-tokyo-20270107" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-01-07 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="txt-tokyo-20270107" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-01-07 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="txt-tokyo-20270107">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2297,7 +2625,83 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-minitif-20270109" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.17 간사이 인기 아이돌 대밴 osaka muse 신사이바시 osaka 2027-01-09 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-exokase-20270108" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul ソウル 고려대 화정체육관 hwajung 2027-01-08 k-pop exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul 소루 고려대 화정체육관 hwajung 2027-01-08 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-exokase-20270108">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-17</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-exokase-20270108" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="EXO-KASE (카이·세훈)" data-ja-html="EXO-KASE（カイ・セフン）">EXO-KASE (카이·세훈)</h2>
+          <p class="tour" data-ko="팬콘서트 투어 〈SILENT CITY〉" data-ja="ファンコンサートツアー〈SILENT CITY〉">팬콘서트 투어 〈SILENT CITY〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.8(금)</span><span class="nw">–1.10(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고려대학교 화정체육관" data-ja="高麗大学校 華正体育館（ファジョン・タイガードーム）">고려대학교 화정체육관</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="EXO-KASE (카이·세훈)" data-ja="EXO-KASE（カイ・セフン）">EXO-KASE (카이·세훈)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/8 19:00 · 1/9 18:00 · 1/10 17:00" data-ja="1/8 19:00 · 1/9 18:00 · 1/10 17:00">1/8 19:00 · 1/9 18:00 · 1/10 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 165,000원 · 일반 143,000원" data-ja="VIP 165,000ウォン・一般 143,000ウォン">VIP 165,000원 · 일반 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고려대학교 화정체육관" data-ja="高麗大学校 華正体育館（ファジョン・タイガードーム）">고려대학교 화정체육관</span><span class="ei-sub" data-ko="서울특별시 성북구 안암로 145" data-ja="ソウル特別市 城北区 安岩路 145">서울특별시 성북구 안암로 145</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/8 19:00 · 1/9 18:00 · 1/10 17:00 · <strong>메모:</strong> Melon Ticket 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-exokase-20270108">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-ikon-20270109" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ikon 아이콘 fourever homecoming fancon 서울 seoul ソウル 세종대 대양홀 daeyang hall 2027-01-09 k-pop ikon 아이콘 fourever homecoming fancon 서울 seoul 소루 세종대 대양홀 daeyang hall 2027-01-09 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-ikon-20270109">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-18</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-ikon-20270109" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="iKON" data-ja-html="iKON">iKON</h2>
+          <p class="tour" data-ko="팬콘서트 〈FOUREVER HOMECOMING〉" data-ja="ファンコンサート〈FOUREVER HOMECOMING〉">팬콘서트 〈FOUREVER HOMECOMING〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.9(토)</span><span class="nw">–1.10(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="세종대학교 대양홀" data-ja="世宗大学校 大陽ホール">세종대학교 대양홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="iKON" data-ja="iKON">iKON</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/9 17:00 · 1/10 16:00" data-ja="1/9 17:00 · 1/10 16:00">1/9 17:00 · 1/10 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 165,000원 · R 132,000원" data-ja="VIP 165,000ウォン・R 132,000ウォン">VIP 165,000원 · R 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="세종대학교 대양홀" data-ja="世宗大学校 大陽ホール">세종대학교 대양홀</span><span class="ei-sub" data-ko="서울특별시 광진구 능동로 209" data-ja="ソウル特別市 広津区 陵洞路 209">서울특별시 광진구 능동로 209</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/9 17:00 · 1/10 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·R 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/9 17:00 · 1/10 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・R 指定席">
+              <strong>시간:</strong> 1/9 17:00 · 1/10 16:00 · <strong>메모:</strong> NOL 예매 · VIP·R 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-ikon-20270109">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="chika-minitif-20270109" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.17 간사이 인기 아이돌 대밴 osaka muse 신사이바시 osaka 2027-01-09 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-minitif-20270109">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2344,7 +2748,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-bigcat-20270111" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sugarland (aiwo · axelight · az-on 외) 신춘 대형 대밴 신사이바시 bigcat 신사이바시 osaka 2027-01-11 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-bigcat-20270111" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sugarland (aiwo · axelight · az-on 외) 신춘 대형 대밴 신사이바시 bigcat 신사이바시 osaka 2027-01-11 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-bigcat-20270111">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2391,7 +2795,159 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nogi-ariake-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 乃木坂スター誕生！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌 노기자카46 (노기자카46) 노기자카스타탄조！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-nctwish-20270114" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="nct wish nctwish into the wish face our wish 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-14 k-pop nct wish nctwish into the wish face our wish 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-14 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-nctwish-20270114">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-23</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-nctwish-20270114" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="NCT WISH" data-ja-html="NCT WISH">NCT WISH</h2>
+          <p class="tour" data-ko="2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉" data-ja="2ndコンサートツアー〈INTO THE WISH：Face Our WISH〉">2nd 콘서트 투어 〈INTO THE WISH : Face Our WISH〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.14(목)</span><span class="nw">–1.16(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="NCT WISH" data-ja="NCT WISH">NCT WISH</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/14 19:00 · 1/15 18:00 · 1/16 17:00" data-ja="1/14 19:00 · 1/15 18:00 · 1/16 17:00">1/14 19:00 · 1/15 18:00 · 1/16 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 220,000원 · 일반 165,000원" data-ja="VIP 220,000ウォン・一般 165,000ウォン">VIP 220,000원 · 일반 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/14 19:00 · 1/15 18:00 · 1/16 17:00 · <strong>메모:</strong> Melon Ticket 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-nctwish-20270114">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-leejunho-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="이준호 lee junho 2pm twilight 팬콘서트 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-15 k-pop 이준호 lee junho 2pm twilight 팬콘서트 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-leejunho-20270115">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-24</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-leejunho-20270115" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="이준호 (2PM)" data-ja-html="イ・ジュノ（2PM）">이준호 (2PM)</h2>
+          <p class="tour" data-ko="팬 콘서트 〈Twilight〉" data-ja="ファンコンサート〈Twilight〉">팬 콘서트 〈Twilight〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.15(금)</span><span class="nw">–1.17(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="이준호 (2PM)" data-ja="イ・ジュノ（2PM）">이준호 (2PM)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/15 19:30 · 1/16 18:00 · 1/17 16:00" data-ja="1/15 19:30 · 1/16 18:00 · 1/17 16:00">1/15 19:30 · 1/16 18:00 · 1/17 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="R 165,000원 · S 143,000원 · A 121,000원" data-ja="R 165,000ウォン・S 143,000ウォン・A 121,000ウォン">R 165,000원 · S 143,000원 · A 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · R·S·A 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・R・S・A 指定席">
+              <strong>시간:</strong> 1/15 19:30 · 1/16 18:00 · 1/17 16:00 · <strong>메모:</strong> Ticketlink 예매 · R·S·A 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-leejunho-20270115">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-taeyeon-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-15 k-pop taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul 소루 올림픽공원 kspo dome 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-taeyeon-20270115">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-24</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-taeyeon-20270115" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="태연 (소녀시대)" data-ja-html="テヨン（少女時代）">태연 (소녀시대)</h2>
+          <p class="tour" data-ko="콘서트 〈F.L.Y. in Seoul〉" data-ja="コンサート〈F.L.Y. in Seoul〉">콘서트 〈F.L.Y. in Seoul〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.15(금)</span><span class="nw">–1.17(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="태연 (소녀시대)" data-ja="テヨン（少女時代）">태연 (소녀시대)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/15 19:00 · 1/16 17:00 · 1/17 17:00" data-ja="1/15 19:00 · 1/16 17:00 · 1/17 17:00">1/15 19:00 · 1/16 17:00 · 1/17 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 165,000원" data-ja="全席 165,000ウォン">전석 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · 전석 165,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・全席 165,000ウォン">
+              <strong>시간:</strong> 1/15 19:00 · 1/16 17:00 · 1/17 17:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · 전석 165,000원
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-taeyeon-20270115">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-lucy-nflying-20270116" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="lucy 엔플라잉 n.flying nflying first track busan 부산 プサン 벡스코 bexco 2027-01-16 k-pop lucy 엔플라잉 n.flying nflying first track busan 부산 푸산 벡스코 bexco 2027-01-16 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-lucy-nflying-20270116">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-25</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="부산" data-ja="釜山">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-lucy-nflying-20270116" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="LUCY × 엔플라잉" data-ja-html="LUCY × N.Flying">LUCY × 엔플라잉</h2>
+          <p class="tour" data-ko="First Track #1 LUCY &amp; N.Flying [Busan]" data-ja="First Track #1 LUCY &amp; N.Flying [Busan]">First Track #1 LUCY &amp; N.Flying [Busan]</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.16(토)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코" data-ja="BEXCO（ベクスコ）">벡스코</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="LUCY × 엔플라잉" data-ja="LUCY × N.Flying">LUCY × 엔플라잉</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/16 18:30" data-ja="1/16 18:30">1/16 18:30</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="R 132,000원 · S 121,000원" data-ja="R 132,000ウォン・S 121,000ウォン">R 132,000원 · S 121,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코" data-ja="BEXCO（ベクスコ）">벡스코</span><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/16 18:30 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · R·S 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/16 18:30 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・R・S 指定席">
+              <strong>시간:</strong> 1/16 18:30 · <strong>메모:</strong> Ticketlink 예매 · R·S 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-lucy-nflying-20270116">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="nogi-ariake-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 乃木坂スター誕生！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌 노기자카46 (노기자카46) 노기자카스타탄조！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="nogi-ariake-20270116">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2437,7 +2993,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="hinata-budokan-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) おひさま感謝祭 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌 히나타자카46 (휴우가사카46) 오히사마감사제 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="hinata-budokan-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) おひさま感謝祭 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌 히나타자카46 (휴우가사카46) 오히사마감사제 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="hinata-budokan-20270116">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2483,7 +3039,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="andteam-osaka-20270119" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan tour 그랜드 큐브 오사카 오사카 osaka 2027-01-19 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="andteam-osaka-20270119" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan tour 그랜드 큐브 오사카 오사카 osaka 2027-01-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="andteam-osaka-20270119">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2531,7 +3087,83 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sakura-yoyogi-20270128" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) 田村保乃 卒業コンサート 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌 사쿠라자카46 (사쿠라사카46) 타무라호노 졸업콘서트 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-plave-20270122" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="plave 플레이브 keep it manic encore 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-22 k-pop plave 플레이브 keep it manic encore 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-22 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-plave-20270122">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-31</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-plave-20270122" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="PLAVE" data-ja-html="PLAVE">PLAVE</h2>
+          <p class="tour" data-ko="월드 투어 [KEEP IT MANIC] 앙코르" data-ja="ワールドツアー [KEEP IT MANIC] アンコール">월드 투어 [KEEP IT MANIC] 앙코르</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.22(금)</span><span class="nw">–1.24(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="PLAVE" data-ja="PLAVE">PLAVE</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/22 19:00 · 1/23 18:00 · 1/24 17:00" data-ja="1/22 19:00 · 1/23 18:00 · 1/24 17:00">1/22 19:00 · 1/23 18:00 · 1/24 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · 일반 154,000원" data-ja="VIP 198,000ウォン・一般 154,000ウォン">VIP 198,000원 · 일반 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="고척스카이돔" data-ja="高尺スカイドーム">고척스카이돔</span><span class="ei-sub" data-ko="서울특별시 구로구 경인로 430" data-ja="ソウル特別市 九老区 京仁路 430">서울특별시 구로구 경인로 430</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・一般指定席">
+              <strong>시간:</strong> 1/22 19:00 · 1/23 18:00 · 1/24 17:00 · <strong>메모:</strong> NOL 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-plave-20270122">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-superjunior83z-20270123" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 プサン kbs 부산홀 2027-01-23 k-pop super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 푸산 kbs 부산홀 2027-01-23 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-superjunior83z-20270123">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-32</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="부산" data-ja="釜山">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-superjunior83z-20270123" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="슈퍼주니어-83z (이특·희철)" data-ja-html="SUPER JUNIOR-83z（イトゥク・ヒチョル）">슈퍼주니어-83z (이특·희철)</h2>
+          <p class="tour" data-ko="팬콘서트 투어 [1983] in BUSAN" data-ja="ファンコンサートツアー [1983] in BUSAN">팬콘서트 투어 [1983] in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.23(토)</span><span class="nw">–1.24(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="KBS 부산홀" data-ja="KBS釜山ホール">KBS 부산홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="슈퍼주니어-83z (이특·희철)" data-ja="SUPER JUNIOR-83z（イトゥク・ヒチョル）">슈퍼주니어-83z (이특·희철)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/23 19:00 · 1/24 16:00" data-ja="1/23 19:00 · 1/24 16:00">1/23 19:00 · 1/24 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="1983석 154,000원 · 일반석 132,000원" data-ja="1983席 154,000ウォン・一般席 132,000ウォン">1983석 154,000원 · 일반석 132,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="KBS 부산홀" data-ja="KBS釜山ホール">KBS 부산홀</span><span class="ei-sub" data-ko="부산광역시 수영구 수영로 429" data-ja="釜山広域市 水営区 水営路 429">부산광역시 수영구 수영로 429</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/23 19:00 · 1/24 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 예매 · 1983석·일반석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/23 19:00 · 1/24 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 販売・1983席・一般席">
+              <strong>시간:</strong> 1/23 19:00 · 1/24 16:00 · <strong>메모:</strong> Melon Ticket 예매 · 1983석·일반석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-superjunior83z-20270123">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="sakura-yoyogi-20270128" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) 田村保乃 卒業コンサート 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌 사쿠라자카46 (사쿠라사카46) 타무라호노 졸업콘서트 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="sakura-yoyogi-20270128">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2575,7 +3207,83 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-osaka-20270130" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt steal the wind 교세라돔 오사카 오사카 osaka 2027-01-30 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-ive-20270129" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ive 아이브 show what i am encore 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-29 k-pop ive 아이브 show what i am encore 서울 seoul 소루 올림픽공원 kspo dome 2027-01-29 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-ive-20270129">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-38</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-ive-20270129" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="아이브" data-ja-html="IVE">아이브</h2>
+          <p class="tour" data-ko="월드 투어 〈SHOW WHAT I AM〉 앙코르" data-ja="ワールドツアー〈SHOW WHAT I AM〉アンコール">월드 투어 〈SHOW WHAT I AM〉 앙코르</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.29(금)</span><span class="nw">–1.31(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="아이브" data-ja="IVE">아이브</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/29 19:30 · 1/30 18:00 · 1/31 16:00" data-ja="1/29 19:30 · 1/30 18:00 · 1/31 16:00">1/29 19:30 · 1/30 18:00 · 1/31 16:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 198,000원 · 일반 154,000원 · 시야제한석 154,000원" data-ja="VIP 198,000ウォン・一般 154,000ウォン・視野制限席 154,000ウォン">VIP 198,000원 · 일반 154,000원 · 시야제한석 154,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · &lt;strong&gt;메모:&lt;/strong&gt; Melon Ticket 단독 판매 · VIP·일반·시야제한석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Melon Ticket 独占販売・VIP・一般・視野制限席">
+              <strong>시간:</strong> 1/29 19:30 · 1/30 18:00 · 1/31 16:00 · <strong>메모:</strong> Melon Ticket 단독 판매 · VIP·일반·시야제한석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-ive-20270129">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-jeonghanjoshua-20270130" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 プサン 벡스코 bexco 2027-01-30 k-pop jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 푸산 벡스코 bexco 2027-01-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+        <div class="ticket-main" data-toggle="kr-jeonghanjoshua-20270130">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-39</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="부산" data-ja="釜山">부산</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-jeonghanjoshua-20270130" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="정한 × 조슈아 (SEVENTEEN)" data-ja-html="JEONGHAN × JOSHUA（SEVENTEEN）">정한 × 조슈아 (SEVENTEEN)</h2>
+          <p class="tour" data-ko="JOURNEY INTO [DREAMING] in BUSAN" data-ja="JOURNEY INTO [DREAMING] in BUSAN">JOURNEY INTO [DREAMING] in BUSAN</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.1.30(토)</span><span class="nw">–1.31(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="벡스코 제1전시장 1홀" data-ja="BEXCO 第1展示場 1ホール">벡스코 제1전시장 1홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="정한 × 조슈아 (SEVENTEEN)" data-ja="JEONGHAN × JOSHUA（SEVENTEEN）">정한 × 조슈아 (SEVENTEEN)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="1/30 18:00 · 1/31 17:00" data-ja="1/30 18:00 · 1/31 17:00">1/30 18:00 · 1/31 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="전석 143,000원" data-ja="全席 143,000ウォン">전석 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="벡스코 제1전시장 1홀" data-ja="BEXCO 第1展示場 1ホール">벡스코 제1전시장 1홀</span><span class="ei-sub" data-ko="부산광역시 해운대구 APEC로 55" data-ja="釜山広域市 海雲台区 APEC路 55">부산광역시 해운대구 APEC로 55</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 1/30 18:00 · 1/31 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · 전석 143,000원" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 1/30 18:00 · 1/31 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・全席 143,000ウォン">
+              <strong>시간:</strong> 1/30 18:00 · 1/31 17:00 · <strong>메모:</strong> NOL 예매 · 전석 143,000원
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-jeonghanjoshua-20270130">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="txt-osaka-20270130" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt steal the wind 교세라돔 오사카 오사카 osaka 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="txt-osaka-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2626,7 +3334,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="wayv-yokohama-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="wayv japan arena 요코하마 아레나 요코하마 yokohama 2027-01-30 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="wayv-yokohama-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="wayv japan arena 요코하마 아레나 요코하마 yokohama 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="wayv-yokohama-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2672,7 +3380,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="jyp-tokyo-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="j.y. park tokyo concert 카나데비아 홀 도쿄 tokyo 2027-01-30 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="jyp-tokyo-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="j.y. park tokyo concert 카나데비아 홀 도쿄 tokyo 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="jyp-tokyo-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2718,7 +3426,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-astrofes-20270131" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="astrofes 2027 -osaka- 신사이바시 4개장 55조+ 대형 페스 janus · muse · soma · clapper 신사이바시 osaka 2027-01-31 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-astrofes-20270131" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="astrofes 2027 -osaka- 신사이바시 4개장 55조+ 대형 페스 janus · muse · soma · clapper 신사이바시 osaka 2027-01-31 지하아이돌" data-gender="" data-category="underground" data-genres="ロック|王道系" data-target="idol" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-astrofes-20270131">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2767,7 +3475,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="ateez-tokyo-20270202" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all 요요기 국립경기장 도쿄 tokyo 2027-02-02 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="ateez-tokyo-20270202" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all 요요기 국립경기장 도쿄 tokyo 2027-02-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="ateez-tokyo-20270202">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2811,7 +3519,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="andteam-kobe-20270203" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan arena glion arena kobe 고베 kobe 2027-02-03 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="andteam-kobe-20270203" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan arena glion arena kobe 고베 kobe 2027-02-03 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="andteam-kobe-20270203">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2854,6 +3562,44 @@
           <div class="stub-actions">
             <button class="btn-detail" type="button" data-toggle="andteam-kobe-20270203">상세 · 팁</button>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Sannomiya%20Kobe%20Japan/homes?checkin=2027-02-03&amp;checkout=2027-02-05&amp;adults=2">에어비앤비 (2박)</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="kr-katseye-20270204" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="katseye the wildworld tour 서울 seoul ソウル 올림픽공원 kspo dome 2027-02-04 k-pop katseye the wildworld tour 서울 seoul 소루 올림픽공원 kspo dome 2027-02-04 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+        <div class="ticket-main" data-toggle="kr-katseye-20270204">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-44</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-katseye-20270204" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="KATSEYE" data-ja-html="KATSEYE">KATSEYE</h2>
+          <p class="tour" data-ko="투어 〈THE WILDWORLD TOUR〉" data-ja="ツアー〈THE WILDWORLD TOUR〉">투어 〈THE WILDWORLD TOUR〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.4(목)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="KATSEYE" data-ja="KATSEYE">KATSEYE</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="165,000원" data-ja="165,000ウォン">165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 KSPO DOME" data-ja="KSPOドーム（オリンピック体操競技場）">올림픽공원 KSPO DOME</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · 165,000원 · 시작 시간은 공식 페이지에서 확인" data-ja-html="&lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・165,000ウォン・開始時間は公式ページで確認">
+              <strong>메모:</strong> NOL 예매 · 165,000원 · 시작 시간은 공식 페이지에서 확인
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-katseye-20270204">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
           </div>
         </div>
       </article>
@@ -2904,7 +3650,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="enhypen-fukuoka-20270206" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 미즈호 paypay 돔 후쿠오카 후쿠오카 fukuoka 2027-02-06 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="enhypen-fukuoka-20270206" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 미즈호 paypay 돔 후쿠오카 후쿠오카 fukuoka 2027-02-06 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="enhypen-fukuoka-20270206">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2948,7 +3694,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="xg-tokyo-20270210" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-02-10 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="xg-tokyo-20270210" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-02-10 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="xg-tokyo-20270210">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2992,7 +3738,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-minitif-20270211" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.18 건국기념일 대밴 (axelight · hibana · krd8 외) osaka muse 신사이바시 osaka 2027-02-11 지하아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="chika-minitif-20270211" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.18 건국기념일 대밴 (axelight · hibana · krd8 외) osaka muse 신사이바시 osaka 2027-02-11 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="chika-minitif-20270211">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3039,7 +3785,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="ateez-kobe-20270213" data-cat="kpop" data-region="kobe" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all (고베) 고베 (세부 공연장 추후 발표) 고베 kobe 2027-02-13 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="ateez-kobe-20270213" data-cat="kpop" data-region="kobe" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all (고베) 고베 (세부 공연장 추후 발표) 고베 kobe 2027-02-13 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="ateez-kobe-20270213">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3083,7 +3829,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="hinata-makuhari-20270215" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) 19th single ひなた坂46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌 히나타자카46 (휴우가사카46) 19th single 히나타사카46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="hinata-makuhari-20270215" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) 19th single ひなた坂46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌 히나타자카46 (휴우가사카46) 19th single 히나타사카46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="hinata-makuhari-20270215">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3127,7 +3873,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nogi-15th-20270217" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌 노기자카46 (노기자카46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="nogi-15th-20270217" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌 노기자카46 (노기자카46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="nogi-15th-20270217">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3171,7 +3917,45 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="enhypen-osaka-20270219" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="enhypen blood saga tour 교세라돔 오사카 오사카 osaka 2027-02-19 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="kr-rescene-20270219" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="rescene 리센느 notes blooming 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop rescene 리센느 notes blooming 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+        <div class="ticket-main" data-toggle="kr-rescene-20270219">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-59</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-rescene-20270219" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="RESCENE" data-ja-html="RESCENE">RESCENE</h2>
+          <p class="tour" data-ko="콘서트 〈NOTES : BLOOMING〉" data-ja="コンサート〈NOTES：BLOOMING〉">콘서트 〈NOTES : BLOOMING〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.19(금)</span><span class="nw">–2.21(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="RESCENE" data-ja="RESCENE">RESCENE</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="2/19 20:00 · 2/20 18:00 · 2/21 17:00" data-ja="2/19 20:00 · 2/20 18:00 · 2/21 17:00">2/19 20:00 · 2/20 18:00 · 2/21 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 187,000원 · 일반 143,000원" data-ja="VIP 187,000ウォン・一般 143,000ウォン">VIP 187,000원 · 일반 143,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 올림픽홀" data-ja="オリンピック公園 オリンピックホール">올림픽공원 올림픽홀</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; NOL 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; NOL 販売・VIP・一般指定席">
+              <strong>시간:</strong> 2/19 20:00 · 2/20 18:00 · 2/21 17:00 · <strong>메모:</strong> NOL 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-rescene-20270219">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="enhypen-osaka-20270219" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="enhypen blood saga tour 교세라돔 오사카 오사카 osaka 2027-02-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="enhypen-osaka-20270219">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3219,7 +4003,45 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-nagoya-20270220" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 반테린 돔 나고야 나고야 nagoya 2027-02-20 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="kr-taeyong-20270220" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyong 태용 nct ty track ii pa:jang 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-02-20 k-pop taeyong 태용 nct ty track ii pa:jang 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-02-20 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+        <div class="ticket-main" data-toggle="kr-taeyong-20270220">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday ">D-60</span>
+              <span class="cat-pill kpop">K-POP</span>
+              <span class="region-pill" data-ko="서울" data-ja="ソウル">서울</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="kr-taeyong-20270220" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="태용 (NCT)" data-ja-html="テヨン（NCT）">태용 (NCT)</h2>
+          <p class="tour" data-ko="콘서트 〈TY TRACK II – PA:JANG〉" data-ja="コンサート〈TY TRACK II – PA:JANG〉">콘서트 〈TY TRACK II – PA:JANG〉</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2027.2.20(토)</span><span class="nw">–2.21(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</div>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><span class="act-chip" data-ko="태용 (NCT)" data-ja="テヨン（NCT）">태용 (NCT)</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="2/20 18:00 · 2/21 17:00" data-ja="2/20 18:00 · 2/21 17:00">2/20 18:00 · 2/21 17:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="VIP 220,000원 · 일반 165,000원" data-ja="VIP 220,000ウォン・一般 165,000ウォン">VIP 220,000원 · 일반 165,000원</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="올림픽공원 티켓링크 라이브 아레나" data-ja="チケットリンク・ライブアリーナ（オリンピック公園）">올림픽공원 티켓링크 라이브 아레나</span><span class="ei-sub" data-ko="서울특별시 송파구 올림픽로 424" data-ja="ソウル特別市 松坡区 オリンピック路 424">서울특별시 송파구 올림픽로 424</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 공식 티켓·지도 (최신판) ↗" data-ja="🎫 公式チケット・地図（最新版）↗">🎫 공식 티켓·지도 (최신판) ↗</a></div></div></div>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;메모:&lt;/strong&gt; Ticketlink 예매 · VIP·일반 지정석" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 2/20 18:00 · 2/21 17:00 · &lt;strong&gt;メモ：&lt;/strong&gt; Ticketlink 販売・VIP・一般指定席">
+              <strong>시간:</strong> 2/20 18:00 · 2/21 17:00 · <strong>메모:</strong> Ticketlink 예매 · VIP·일반 지정석
+            </div>
+            <div class="access-box" data-ko="🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해." data-ja="🎫 チケットボタン・地図は公式チケットリンクのある最新版ページに移動します。">🎫 티켓 버튼·지도는 공식 티켓 링크가 있는 최신판 페이지로 이동해.</div>
+          </div>
+          <div class="stub-actions">
+            <button class="btn-detail" type="button" data-toggle="kr-taeyong-20270220">상세 · 팁</button>
+            <a class="btn-ticket" href="https://senatomatoma-glitch.github.io/oshiste/idol-stay.html" target="_blank" rel="noopener" data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>
+          </div>
+        </div>
+      </article>
+      <article class="ticket" data-id="txt-nagoya-20270220" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 반테린 돔 나고야 나고야 nagoya 2027-02-20 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="txt-nagoya-20270220">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3263,7 +4085,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nctwish-tokyo-20270226" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="nct wish japan arena 요요기 제1체육관 도쿄 tokyo 2027-02-26 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="nctwish-tokyo-20270226" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="nct wish japan arena 요요기 제1체육관 도쿄 tokyo 2027-02-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="nctwish-tokyo-20270226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3307,7 +4129,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="xg-osaka-20270227" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 교세라돔 오사카 오사카 osaka 2027-02-27 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="xg-osaka-20270227" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 교세라돔 오사카 오사카 osaka 2027-02-27 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
         <div class="ticket-main" data-toggle="xg-osaka-20270227">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3355,7 +4177,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sf9-osaka-20270302" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sf9 osaka live zepp namba (osaka) 오사카 osaka 2027-03-02 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="sf9-osaka-20270302" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sf9 osaka live zepp namba (osaka) 오사카 osaka 2027-03-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
         <div class="ticket-main" data-toggle="sf9-osaka-20270302">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3403,7 +4225,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nctwish-kobe-20270305" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="nct wish japan arena (고베) glion arena kobe 고베 kobe 2027-03-05 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="nctwish-kobe-20270305" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="nct wish japan arena (고베) glion arena kobe 고베 kobe 2027-03-05 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
         <div class="ticket-main" data-toggle="nctwish-kobe-20270305">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3449,7 +4271,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="aespa-tokyo-20270306" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-03-06 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="aespa-tokyo-20270306" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-03-06 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
         <div class="ticket-main" data-toggle="aespa-tokyo-20270306">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3493,7 +4315,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sakura-osaka-20270320" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) アリーナツアー2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌 사쿠라자카46 (사쿠라사카46) 아레나 투어2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="sakura-osaka-20270320" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) アリーナツアー2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌 사쿠라자카46 (사쿠라사카46) 아레나 투어2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-month="2027-03">
         <div class="ticket-main" data-toggle="sakura-osaka-20270320">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3541,7 +4363,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="izna-osaka-20270328" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="izna who dat girl? in japan zepp namba (osaka) 오사카 osaka 2027-03-28 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="izna-osaka-20270328" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="izna who dat girl? in japan zepp namba (osaka) 오사카 osaka 2027-03-28 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
         <div class="ticket-main" data-toggle="izna-osaka-20270328">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3589,7 +4411,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="aespa-osaka-20270403" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 교세라돔 오사카 오사카 osaka 2027-04-03 k-pop" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-04">
+      <article class="ticket" data-id="aespa-osaka-20270403" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 교세라돔 오사카 오사카 osaka 2027-04-03 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-04">
         <div class="ticket-main" data-toggle="aespa-osaka-20270403">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3640,7 +4462,7 @@
     </main>
     <div class="empty" id="empty" hidden data-ko-html="조건에 맞는 일정이 없어.&lt;br&gt;카테고리나 지역 필터를 바꿔 볼래?" data-ja-html="条件に合うイベントがないよ。&lt;br&gt;カテゴリや地域フィルターを変えてみてね">조건에 맞는 일정이 없어.<br>카테고리나 지역 필터를 바꿔 볼래?</div>
 
-    <p class="note">기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계</p>
+    <p class="note">기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록</p>
   </div>
 
   <script>
@@ -3795,8 +4617,81 @@
     }
 
 
+    // 인라인 제휴 스트립은 '보이는 카드' 기준 동적 배치 — 이 카드들 뒤(1부터 셈).
+    const strips = Array.from(document.querySelectorAll("#list .aff-inline"));
+    const STRIP_AFTER_POSITIONS = [4, 10, 18];
+
+    function layoutAffiliateStrips() {
+      // 월별 탭·필터로 보이는 카드가 바뀔 때마다 제휴 스트립을 다시 배치한다.
+      // (HTML 고정 배치면 월별 탭에서 보이지 않는 카드 뒤에 스트립이 뭉친다.)
+      const list = document.getElementById("list");
+      if (!list) return;
+      strips.forEach(s => { s.hidden = true; });
+      // 숨긴 스트립이 첫 카드 앞에 남지 않도록 전부 목록 끝으로 치운다.
+      strips.forEach(s => list.appendChild(s));
+      // 🇰🇷 서울·부산 필터에선 일본 전용 제휴 스트립을 전부 숨김.
+      if (activeRegion === "korea") return;
+      const visible = cards.filter(c => !c.hidden);
+      strips.forEach((strip, i) => {
+        const pos = STRIP_AFTER_POSITIONS[i];
+        if (!pos || visible.length < pos) return;
+        visible[pos - 1].insertAdjacentElement("afterend", strip);
+        strip.hidden = false;
+      });
+    }
+
     function isFav(id) {
       return localStorage.getItem("fav:" + id) === "1";
+    }
+
+    // 필터 칩 실시간 건수 — 월별 탭처럼 '다른 활성 필터'를 반영한다.
+    //  카테고리·지역 칩은 그 축(axis)만 빼고 나머지 필터 + 해당 값으로,
+    //  성별(다중 선택) 칩은 성별 축을 빼고 나머지 필터 + 그 성별 값을 가진 카드로 셍다.
+    function cardMatchesChipCount(card, kind, value) {
+      const fav = isFav(card.dataset.id);
+      if (activeCat === "fav") {
+        if (!fav) return false;
+      } else if (kind !== "cat" && activeCat !== "all" && card.dataset.cat !== activeCat) {
+        return false;
+      }
+      if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
+      if (kind !== "region" && activeRegion !== "all" && activeRegion !== "nook" && card.dataset.region !== activeRegion) return false;
+      if (kind !== "gender" && !matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
+      if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
+      if (kind === "cat") {
+        if (value !== "all" && card.dataset.cat !== value) return false;
+      } else if (kind === "region") {
+        if (card.dataset.region !== value) return false;
+      } else if (kind === "gender") {
+        if (!matchFilterSet(card.dataset.gender, new Set([value]))) return false;
+      }
+      return true;
+    }
+
+    function ensureChipCounts() {
+      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender]").forEach(chip => {
+        if (chip.querySelector(".chip-cnt")) return;
+        const lbl = document.createElement("span");
+        lbl.className = "chip-lbl";
+        while (chip.firstChild) lbl.appendChild(chip.firstChild);
+        const cnt = document.createElement("span");
+        cnt.className = "chip-cnt";
+        chip.appendChild(lbl);
+        chip.appendChild(cnt);
+      });
+    }
+
+    function updateChipCounts() {
+      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender]").forEach(chip => {
+        const cnt = chip.querySelector(".chip-cnt");
+        if (!cnt) return;
+        let kind, value;
+        if (chip.dataset.cat !== undefined) { kind = "cat"; value = chip.dataset.cat; }
+        else if (chip.dataset.region !== undefined) { kind = "region"; value = chip.dataset.region; }
+        else { kind = "gender"; value = chip.dataset.gender; }
+        cnt.textContent = String(cards.filter(c => cardMatchesChipCount(c, kind, value)).length);
+      });
     }
 
     function syncFavsAndFilter() {
@@ -3819,9 +4714,13 @@
         if (ok) shown += 1;
       });
 
+      // 제휴 스트립: 보이는 카드 기준 4·10·18번째 뒤에 재배치(부족하면 숨김, 서울·부산은 전부 숨김)
+      layoutAffiliateStrips();
+
       statFavEl.textContent = String(favCount);
       emptyEl.hidden = shown > 0;
       updateMonthCounts();
+      updateChipCounts();
       syncFavToggle(favCount);
     }
 
@@ -3895,6 +4794,7 @@
 
     updateStats();
     renderMonthTabs();
+    ensureChipCounts();
     syncFavsAndFilter();
   </script>
   <script>
@@ -3911,7 +4811,7 @@
           statChika: "지하·오시카츠",
           statFav: "관심 찜",
           cats: { all: "전체", kpop: "K-POP", jidol: "일본 아이돌", chika: "지하아이돌", oshi: "오시카츠", fav: "★ 관심 찜" },
-          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카" },
+          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카", korea: "🇰🇷 서울·부산" },
           affTitle: "✈️ 원정 필수템 · 호텔·공항철도·eSIM",
           affBadge: "제휴 링크",
           affNote: "제휴 링크를 통해 예약·구매 시 소정의 수수료를 제공받습니다.",
@@ -3927,7 +4827,7 @@
           detailOpen: "상세 · 팁",
           detailClose: "접기",
           btnToggle: "JA",
-          note: "기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계"
+          note: "기준일: 2026-12-22 · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록"
         },
         ja: {
           title: "推しステ",
@@ -3938,7 +4838,7 @@
           statChika: "地下・推し活",
           statFav: "お気に入り",
           cats: { all: "すべて", kpop: "K-POP", jidol: "日本アイドル", chika: "地下アイドル", oshi: "推し活", fav: "★ お気に入り" },
-          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡" },
+          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡", korea: "🇰🇷 ソウル・釜山" },
           affTitle: "✈️ 遠征必須アイテム・ホテル・空港特急・eSIM",
           affBadge: "PR / アフィリエイト",
           affNote: "提携リンク経由のご予約・ご購入で一部報酬を受け取る場合があります（リンク先は韓国語/多言語ページ）。",
@@ -3954,7 +4854,7 @@
           detailOpen: "詳細・ヒント",
           detailClose: "閉じる",
           btnToggle: "KO",
-          note: "基準日: 2026-12-22 · 難波おすすめ宿 空室連携"
+          note: "基準日: 2026-12-22 · 難波おすすめ宿 空室連携 · 🇰🇷 ソウル・釜山 K-POP パイロット掲載"
         }
       };
 
@@ -3996,11 +4896,13 @@
         }
         document.querySelectorAll("#cat-filters [data-cat]").forEach(el => {
           const k = el.dataset.cat;
-          if (t.cats[k]) el.textContent = t.cats[k];
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.cats[k]) { if (lbl) lbl.textContent = t.cats[k]; else el.textContent = t.cats[k]; }
         });
         document.querySelectorAll("#region-filters [data-region]").forEach(el => {
           const k = el.dataset.region;
-          if (t.regs[k]) el.textContent = t.regs[k];
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.regs[k]) { if (lbl) lbl.textContent = t.regs[k]; else el.textContent = t.regs[k]; }
         });
         document.querySelectorAll(".btn-detail").forEach(el => {
           const open = el.closest(".ticket")?.classList.contains("open");
@@ -4093,7 +4995,9 @@
         });
 
         document.querySelectorAll("[data-ko][data-ja]").forEach(el => {
-          el.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+          const lbl = el.querySelector(".chip-lbl");
+          if (lbl) lbl.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+          else el.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
         });
         // data-ko-html / data-ja-html: <mark> 등 중첩 태그가 있는 블록 텍스트(공연명·팁·접근 안내)
         document.querySelectorAll("[data-ko-html]").forEach(el => {
@@ -4113,6 +5017,8 @@
           "난바 연계": "難波連携",
           "오사카": "大阪",
           "고베": "神戸",
+          "서울": "ソウル",
+          "부산": "釜山",
           "우메다": "梅田",
           "아메무라": "アメ村",
           "기타호리에": "北堀江",
@@ -4155,6 +5061,8 @@
           "難波連携": "난바 연계",
           "大阪": "오사카",
           "神戸": "고베",
+          "ソウル": "서울",
+          "釜山": "부산",
           "梅田": "우메다",
           "アメ村": "아메무라",
           "北堀江": "기타호리에",
