@@ -39,6 +39,7 @@
   IDOL_USE_SNAPSHOT=1 네트워크 수집 없이 저장된 자동 수집 스냅샷(idol_events_auto.json)만으로 재생성
   IDOL_KOREA_EVENTS=0 🇰🇷 서울·부산 K-POP 시범 일정(data/idol_korea_events.json) 빼기
   IDOL_H1_EVENTS=0 2027년 2~6월 확정 대형 공연(data/idol_2027_h1_events.json) 빼기
+  IDOL_FESTIVALS_EVENTS=0 2026년 12월~2027년 6월 확정 페스티벌(data/idol_festivals.json) 빼기
   GOOGLE_SA_JSON  서비스 계정 키 JSON (Secret) — ics 모드에 필요
   DRY_RUN=1       파일을 쓰지 않고 결과만 출력
 
@@ -80,6 +81,8 @@ USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
 KOREA_EVENTS_PATH = os.path.join(BASE, "data", "idol_korea_events.json")
 # 2027년 2~6월 확정 대형 공연 110건 (원본 스키마: artistKo/artistJa/titleKo/titleJa/venueKo/venueJa/targetType)
 H1_EVENTS_PATH = os.path.join(BASE, "data", "idol_2027_h1_events.json")
+# 2026년 12월~2027년 6월 확정 페스티벌 39건 (format: "fes" 명시 · 원본 스키마는 h1과 호환)
+FESTIVALS_PATH = os.path.join(BASE, "data", "idol_festivals.json")
 
 CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
@@ -117,7 +120,8 @@ LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 �
 
 # 공개 출력에 들어가면 안 되는 내부 식별자(호실 번호)와 iCal 흔적.
 # 날짜(20270202 등) 안의 숫자열은 잡지 않도록 앞뒤 숫자를 배제한다.
-_ROOM_NO = re.compile(r"(?<![0-9])(?:70[25]|80[235])(?![0-9])")
+# 앞뒤가 로마자·숫자인 경우는 제외한다(라디오 방송국 이름 'FM802' 같은 정상 표기 오탐 방지).
+_ROOM_NO = re.compile(r"(?<![0-9A-Za-z])(?:70[25]|80[235])(?![0-9A-Za-z])")
 _ICS_TRACE = re.compile(r"BEGIN:VCALENDAR|\.ics(?![a-z0-9])|/ical/|calendar/ical", re.I)
 
 
@@ -677,6 +681,13 @@ _VENUE_MAP_SKIP = re.compile(
     r"|ほか| 등 |복수|여러\s*곳| · |\s외$|\s外$)")
 _REGION_MAP_HINT = {"osaka": "大阪", "kobe": "兵庫", "tokyo": "東京",
                     "korea": "대한민국", "seoul": "서울", "busan": "부산"}
+# 이벤트 city 슬러그 → Google Maps 지역 힌트. region 5분류보다 세밀한 도시를 살린다.
+CITY_MAP_HINT = {
+    "tokyo": "東京", "chiba": "千葉", "saitama": "埼玉", "yokohama": "横浜", "kawasaki": "川崎",
+    "osaka": "大阪", "kobe": "兵庫", "fukuoka": "福岡", "nagoya": "名古屋", "aichi": "愛知",
+    "sapporo": "札幌", "sendai": "仙台", "shizuoka": "静岡", "takamatsu": "香川",
+    "okinawa": "沖縄", "oita": "大分", "miyagi": "宮城", "kanazawa": "石川",
+}
 _VENUE_ADDRESS_LIKE = re.compile(r"(都|道|府|県).*(市|区|町|村)")
 # 회장 이름에 이미 지역 단서가 있으면 이벤트 분류(region)보다 그것을 우선한다.
 _AREA_HINTS = (
@@ -689,20 +700,30 @@ _AREA_HINTS = (
 MAP_SEARCH_ENDPOINT = "https://www.google.com/maps/search/?api=1&query="
 
 
-def _venue_area_hint(venue: str, region: str = "") -> str:
-    """회장 이름에 보이는 지역명 → 없으면 이벤트 region 기준 지역명."""
+def _venue_area_hint(venue: str, region: str = "", city: str = "") -> str:
+    """회장 이름에 보이는 지역명 → 없으면 이벤트 city → 없으면 region 기준 지역명."""
     for rx, hint in _AREA_HINTS:
         if rx.search(venue):
             return hint
+    ct = str(city or "").strip().lower()
+    if ct in CITY_MAP_HINT:
+        return CITY_MAP_HINT[ct]
     reg = str(region or "").strip().lower()
     return _REGION_MAP_HINT.get(reg, "日本")
 
 
-def venue_map_query(venue: str, region: str = "") -> str:
-    """회장 문자열 → Google Maps 검색 질의. 지도로 열 수 없으면 빈 문자열."""
+def venue_map_query(venue: str, region: str = "", city: str = "", venue_query: str = "") -> str:
+    """회장 문자열 → Google Maps 검색 질의. 지도로 열 수 없으면 빈 문자열.
+
+    venue_query(데이터의 영어 회장 질의, 예: 'Makuhari Messe Chiba Japan')가 있으면
+    그것을 우선한다 — 한국어 회장명만으로는 지방 도시 회장을 찾기 어렵기 때문.
+    """
     v = str(venue or "").strip()
     if not v or _VENUE_MAP_SKIP.search(v):
         return ""
+    q = str(venue_query or "").strip()
+    if q:
+        return q
     vinfo = venue_info(v)
     if vinfo:
         address = (vinfo.get("address") or "").strip()
@@ -712,13 +733,13 @@ def venue_map_query(venue: str, region: str = "") -> str:
         return ("%s %s" % (address, name)).strip()
     if _VENUE_ADDRESS_LIKE.search(v):
         return v  # 회장 문자열 자체가 주소
-    hint = _venue_area_hint(v, region)
+    hint = _venue_area_hint(v, region, city)
     if hint in v:
         return v
     return ("%s %s" % (v, hint)).strip()
 
 
-def venue_map_url(venue: str, region: str = "") -> str:
+def venue_map_url(venue: str, region: str = "", city: str = "", venue_query: str = "") -> str:
     """회장 → Google Maps 검색 URL(공식 map_url 이 있으면 그것). 없으면 빈 문자열."""
     v = str(venue or "").strip()
     if not v or _VENUE_MAP_SKIP.search(v):
@@ -726,7 +747,7 @@ def venue_map_url(venue: str, region: str = "") -> str:
     vinfo = venue_info(v)
     if vinfo and str(vinfo.get("map_url") or "").startswith("https://"):
         return vinfo["map_url"]
-    q = venue_map_query(v, region)
+    q = venue_map_query(v, region, city, venue_query)
     if not q:
         return ""
     return MAP_SEARCH_ENDPOINT + quote(q, safe="")
@@ -755,11 +776,12 @@ def _mini_map_allowed(venue) -> bool:
     return False
 
 
-def venue_map_chip(venue: str, region: str = "", cls: str = "", mini: bool = False) -> str:
+def venue_map_chip(venue: str, region: str = "", cls: str = "", mini: bool = False,
+                   city: str = "", venue_query: str = "") -> str:
     """Google Maps 로 열기 미니 칩. 지도로 열 수 없는 회장이면 빈 문자열."""
     if mini and not _mini_map_allowed(venue):
         return ""
-    url = venue_map_url(venue, region)
+    url = venue_map_url(venue, region, city, venue_query)
     if not url:
         return ""
     return ('<a class="venue-map-link%s" href="%s" target="_blank" rel="noopener noreferrer">'
@@ -803,6 +825,8 @@ GEN_JA = {
     "난바": "難波", "오사카": "大阪", "고베": "神戸", "도쿄": "東京", "도쿄권": "東京圏",
     "요코하마": "横浜", "나고야": "名古屋", "후쿠오카": "福岡", "오사카·도쿄": "大阪・東京",
     "우메다·신주쿠": "梅田・新宿", "교토": "京都", "사이타마": "埼玉", "지바": "千葉",
+    "삿포로": "札幌", "가와사키": "川崎", "아이치": "愛知", "센다이": "仙台", "시즈오카": "静岡",
+    "다카마쓰": "高松", "오키나와": "沖縄", "오이타": "大分", "미야기": "宮城", "가나자와": "金沢",
     "회장 미확인": "会場未確認", "공식 페이지": "公式ページ", "티켓": "チケット",
     "공식 일정 확인": "公式スケジュール確認", "시간 미확인": "時間未確認", "팀 정보": "チーム情報",
     "지하": "地下", "메이저": "メジャー", "남성": "男性", "여성": "女性", "혼성": "混成",
@@ -2456,6 +2480,9 @@ def load_h1_events(today: datetime.date) -> list:
             ev["openTime"] = open_t
         if start_t:
             ev["startTime"] = start_t
+        fmt = str(e.get("format") or "").strip().lower()
+        if fmt in FORMAT_TYPES:
+            ev["format"] = fmt
         price_ko = str(e.get("priceKo") or "").strip()
         if price_ko:
             ev["price"] = price_ko
@@ -2488,6 +2515,190 @@ def merge_h1_events(events: list, h1_events: list):
         kept += 1
     out.sort(key=lambda x: (x["start"], 1 if x.get("auto") else 0))
     return out, {"h1_kept": kept, "h1_dropped": dropped}
+
+
+
+# --------------------------------------------------------------------------- 2026.12~2027.06 확정 페스티벌 39건
+
+# noteKo(한국어 메모)의 일본어 표시 — 39건 전부 사람이 옮긴 자연 일본어.
+_FESTIVAL_NOTE_JA = {
+    "cdj2627-chiba-20261226": "5日間開催（12/26・27・29・30・31、12/28は休演）。全日程SOLD OUT・公式リセール終了。26〜30日はOPEN 9:30／START 12:00、31日はOPEN 12:30／START 15:40。",
+    "radiocrazy-osaka-20261226": "12/26〜28の3日間開催。OPEN 10:00／START 11:00（変更の可能性あり）。17周年。",
+    "hatsuyume-tokyo-20270102": "1/2〜3の2日間、お台場サーキットフェス。45組以上出演。両日OPEN 11:00／START 11:45。",
+    "roppongi-idolfes-tokyo-20270109": "1/9限定の番外編。OPEN 11:00／START 11:45（終演21:30予定）。23組以上のオープニングアクト。",
+    "asiapopgirl-chiba-20270122": "1/22（金）・23（土）の2日間。1/22 OPEN 17:00／START 18:00、1/23 OPEN 15:00／START 16:00。出演 HANA・4EVE・BINI。",
+    "herogate-tokyo-20270122": "1/22〜24の3日間。2ステージ制・無料観覧席あり（約7万人規模見込み）。公式タイムテーブル・時刻は後日発表。",
+    "sidem-fbfes-chiba-20270123": "1/23・24の両日、昼夜2回公演ずつ（昼 OPEN 10:30／START 11:30、夜 OPEN 16:00／START 17:00）。8ユニット出演。",
+    "hbc-idolfes-sapporo-20270211": "2/11（木・祝）札幌 Zepp Sapporo。OPEN 16:15／START 17:00。札幌・全国のアイドルが集結。",
+    "lisani-tokyo-20270220": "2/20・21の2日間。両日OPEN 15:00／START 16:00（終演20:30予定）。17回目、全曲生バンド演奏。",
+    "guitarjam-tokyo-20270306": "3/6・7 両国国技館。両日OPEN 12:30／START 14:00。全18組によるギター弾き語りフェス。",
+    "mihoudai-tokyo-20270306": "3/6 新宿12会場サーキット。OPEN 11:30／START 12:00。第5弾出演者まで発表済み。",
+    "anisama-fukuoka-20270313": "3/13・14 みずほPayPayドーム福岡。アニサマ初の九州開催。OPEN 13:30／START 15:00（終演20:00予定）。全27組。",
+    "idorise-tokyo-20270313": "3/13・14 渋谷10会場アイドルサーキット。OPEN 9:00／START 10:00。",
+    "rumblejag-aichi-20270313": "3/13・14 愛知スカイエキスポ。OPEN 10:00／START 11:00。パンク・ラウドフェス。",
+    "tenjin-ontaq-fukuoka-20270313": "3/13・14 福岡天神8会場サーキット（14日は7会場）。OPEN 11:30／START 12:30。",
+    "skyfes-okinawa-20270319": "3/19前夜祭・3/20〜21本祭。前夜祭OPEN 16:00／START 18:00、本祭両日OPEN 10:00／START 12:00（終演20:00予定）。",
+    "megavegas-kobe-20270320": "3/20・21 神戸ワールド記念ホール。OPEN 10:30／START 12:00。Fear, and Loathing in Las Vegas主催。",
+    "sanuki-kagawa-20270320": "3/20・21 高松市内7会場（有料6・無料1）サーキット。OPEN 11:00／START 11:30（パス交換10:30）。",
+    "nigfes-tokyo-20270325": "3/25・26 かなでびあホール（東京都文京区）。2027年最初の3DAYS（3/24はNIG2027決勝）。出演者・時刻・チケットは後日発表（公式サイトは2026年の情報のみ掲載）。",
+    "tohoku-idol-sendai-20270327": "3/27・28 仙台開催予定。公式サイトでは日付のみ公開（2027年の会場・時刻・チケット詳細は未公開）。",
+    "central-yokohama-20270403": "4/3・4 横浜みなとみらい5会場を巡るフェス。リストバンド交換開場11:00／開演12:30。第1弾23組。",
+    "gmosonic-saitama-20270403": "4/3・4 GMOアリーナさいたま。開催決定・会場のみ発表（出演者・時刻・料金は後日発表）。",
+    "gooutjamboree-shizuoka-20270409": "4/9〜11 静岡・ふもとっぱらキャンプフェス。チケットは2泊3日・1泊2日・当日など各種（公式チケットページ参照）。",
+    "deadpop-kawasaki-20270410": "4/10・11 川崎・東扇島東公園特設会場。OPEN 9:00／START 11:30。第1弾11組以上。",
+    "synchronicity-tokyo-20270410": "4/10・11 渋谷の複数会場サーキット。OPEN／START 13:00（予定）。第3弾56組発表。",
+    "jigorock-oita-20270417": "4/17 大分スポーツ公園で1日開催。OPEN 10:00／START 11:30。",
+    "musicstadium-tokyo-20270417": "4/17・18 国立競技場。B'zが両日ヘッドライナー。OPEN 15:30／START 17:30。",
+    "piafes-okinawa-20270417": "4/17・18 沖縄・宜野湾。Day1「琉球海遊祭」・Day2「琉球海音祭」。両日OPEN 13:00／START 14:00。",
+    "arabaki-miyagi-20270424": "4/24・25 宮城・エコキャンプみちのく。OPEN 9:30／START 10:30。第1弾36組発表。",
+    "triangle-fukuoka-20270424": "4/24・25 福岡シーサイドももち。OPEN 9:30／START 10:45。",
+    "japanjam-chiba-20270501": "5/1〜4 千葉市蘇我スポーツ公園。OPEN 9:00／START 11:30（終演20:35予定）。第1弾26組発表。",
+    "vivalarock-saitama-20270502": "5/2〜5 GMOアリーナさいたま4日間。OPEN 8:30／START 10:00（予定）。第1弾22組発表。",
+    "kmc-kobe-20270504": "5/4・5 神戸 GLIONアリーナ神戸・TOTTEIパーク。OPEN 11:00／START 12:00。出演者は後日発表。",
+    "kconjapan-chiba-20270507": "5/7〜9 幕張メッセ。KCON JAPAN公式X 2026-09-03発表基準。出演者・時刻・チケットは後日発表（公式サイトは2026年の情報のみ掲載）。",
+    "comingkobe-kobe-20270509": "5/9 神戸メリケンパークのチャリティーイベント。入場無料（登録必要・会場募金）。開場・終演時刻は公式サイト未掲載（報道では10:00開場予定・18:30終演予定）。",
+    "greenroom-yokohama-20270522": "5/22・23 横浜赤レンガ倉庫。第1弾12組発表（Blood Orangeの10年ぶり来日など）。時刻・チケットは後日発表。",
+    "greenroom-kobe-20270529": "5/29・30 神戸メリケンパーク（初開催）。第1弾発表。時刻・チケットは後日発表。",
+    "millionrock-kanazawa-20270605": "6/5・6 石川県産業展示館。OPEN 10:00／START 10:15（予定）。出演者は後日発表。",
+    "sakaespring-nagoya-20270605": "6/5・6 名古屋・栄一帯の約18会場サーキット。約300組出演予定。時刻・チケットは後日発表。",
+}
+
+
+def load_festivals_events(today: datetime.date) -> list:
+    """data/idol_festivals.json(2026.12~2027.06 확정 페스티벌 39건) → 카드용 이벤트 목록.
+
+    원본 스키마는 idol_2027_h1_events.json 과 호환되며, 모든 엔트리에 format: "fes" 가
+    명시돼 있다. city 슬러그(지역 필터·지도 질의·언어 표시용)와 venueQuery(영어 회장
+    검색어)를 보존한다. end < today 인 일정·잘못된 날짜·중복 id 는 뺀다.
+    """
+    try:
+        doc = load_json(FESTIVALS_PATH)
+    except Exception:  # noqa: BLE001 - 파일이 없으면 이 묶음 없이 계속
+        return []
+    out, seen = [], set()
+    for e in (doc.get("events") or []):
+        if not isinstance(e, dict):
+            continue
+        eid = str(e.get("id") or "").strip()
+        start = str(e.get("start") or "").strip()
+        end = str(e.get("end") or start).strip()
+        if not eid or not start or eid in seen or start > end:
+            continue
+        if end < today.isoformat():
+            continue
+        try:
+            day = datetime.date.fromisoformat(start)
+            last = datetime.date.fromisoformat(end)
+        except ValueError:
+            continue
+        seen.add(eid)
+        artist_ko = str(e.get("artistKo") or e.get("artist") or "").strip()
+        artist_ja = str(e.get("artistJa") or e.get("artist") or artist_ko).strip()
+        tour_ko = str(e.get("titleKo") or artist_ko).strip()
+        tour_ja = str(e.get("titleJa") or e.get("titleKo") or tour_ko).strip()
+        venue_ko = str(e.get("venueKo") or "").strip()
+        venue_ja = str(e.get("venueJa") or venue_ko).strip()
+        open_t = str(e.get("openTime") or "").strip()
+        start_t = str(e.get("startTime") or "").strip()
+        if open_t and start_t:
+            time_val = "OPEN %s / START %s" % (open_t, start_t)
+        elif start_t:
+            time_val = "START %s" % start_t
+        elif open_t:
+            time_val = "OPEN %s" % open_t
+        else:
+            time_val = "공식 안내 확인"
+        note_ko = str(e.get("noteKo") or "").strip()
+        note_ja = _FESTIVAL_NOTE_JA.get(eid) or ""
+        if note_ko and not note_ja:
+            note_ja = _gen_ja(note_ko) if has_ko(note_ko) else note_ko
+        if not note_ko:
+            note_ko = _H1_DEFAULT_NOTE_KO
+            note_ja = note_ja or _H1_DEFAULT_NOTE_JA
+        target = str(e.get("targetType") or "idol").strip().lower()
+        if target not in TARGET_TYPES:
+            target = "idol"
+        cat = str(e.get("cat") or "oshi").strip()
+        region = str(e.get("region") or "other").strip()
+        city = str(e.get("city") or "").strip().lower()
+        venue_query = str(e.get("venueQuery") or e.get("searchQuery") or "").strip()
+        lineup = [str(x).strip() for x in (e.get("lineup") or []) if str(x).strip()]
+        ev = {
+            "id": eid,
+            "cat": cat,
+            "catLabel": str(e.get("catLabel") or CAT_LABEL.get(cat, cat)),
+            "region": region,
+            "regionLabel": str(e.get("regionLabel") or REGION_LABEL.get(region, "전국")),
+            "city": city,
+            "nook": bool(e.get("nook")),
+            "artist": artist_ko,
+            "artistJa": artist_ja,
+            "tour": tour_ko,
+            "tourJa": tour_ja,
+            "venue": venue_ko,
+            "venueJa": venue_ja,
+            "venueQuery": venue_query,
+            "start": start,
+            "end": end,
+            "dateLabel": str(e.get("dateLabel") or "%d.%d.%d" % (day.year, day.month, day.day)),
+            "time": time_val,
+            "ticketNote": note_ko,
+            "ticketNoteJa": note_ja,
+            "overlapNote": None,
+            "stay": {"mode": "fixed", "checkin": start,
+                     "checkout": (last + datetime.timedelta(days=1)).isoformat(),
+                     "nights": (last - day).days + 1, "adults": 2},
+            "searchQuery": str(e.get("searchQuery") or venue_query or venue_ko or "Japan").strip(),
+            "search": " ".join(x for x in (artist_ko, artist_ja, tour_ko, tour_ja, venue_ko, venue_ja,
+                                           str(e.get("regionLabel") or ""), city, start,
+                                           str(e.get("catLabel") or ""), " ".join(lineup)) if x).lower(),
+            "lineup": lineup,
+            "targetType": target,
+        }
+        fmt = str(e.get("format") or "").strip().lower()
+        if fmt in FORMAT_TYPES:
+            ev["format"] = fmt
+        if open_t:
+            ev["openTime"] = open_t
+        if start_t:
+            ev["startTime"] = start_t
+        price_ko = str(e.get("priceKo") or "").strip()
+        if price_ko:
+            ev["price"] = price_ko
+            ev["price_ja"] = str(e.get("priceJa") or "").strip()
+        turl = str(e.get("ticketUrl") or "").strip()
+        if turl.startswith(("http://", "https://")):
+            ev["ticketLinks"] = [{"label": "티켓", "url": turl}]
+        src = str(e.get("sourceUrl") or "").strip()
+        if src.startswith(("http://", "https://")):
+            ev["detailUrl"] = src
+        out.append(ev)
+    out.sort(key=lambda x: (x["start"], x["id"]))
+    return out
+
+
+def merge_festivals_events(events: list, festival_events: list):
+    """기존 일정 + 확정 페스티벌을 (날짜+회장+공연명) 중복 제거로 합친다.
+
+    기존 이벤트 id 와 겹치는 것도 버린다(같은 카드가 두 번 나오지 않게).
+    """
+    seen = set()
+    for e in events:
+        seen.add((e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or "")))
+    ids = {e.get("id") for e in events}
+    out = list(events)
+    kept = dropped = 0
+    for e in festival_events:
+        key = (e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+        if key in seen or e.get("id") in ids:
+            dropped += 1
+            continue
+        seen.add(key)
+        ids.add(e.get("id"))
+        out.append(e)
+        kept += 1
+    out.sort(key=lambda x: (x["start"], 1 if x.get("auto") else 0))
+    return out, {"festivals_kept": kept, "festivals_dropped": dropped}
 
 
 # --------------------------------------------------------------------------- 공연 형식 (단독 · 합동 · 페스티벌)
@@ -2523,6 +2734,9 @@ def event_format(ev: dict) -> str:
     3) 단독(solo): 복수 팀 신호가 없고 lineup 이 정확히 1팀이거나 ワンマン·単独·SOLO·TOUR·CONCERT·팬미팅·ENCORE 등.
     4) 애매한 건은 빈 값("") — 억지로 분류하지 않는다.
     """
+    explicit = str(ev.get("format") or "").strip().lower()
+    if explicit in FORMAT_TYPES:
+        return explicit  # 데이터에 명시된 형식이 최우선(예: 페스티벌 39건 format="fes")
     text = " ".join(str(x or "") for x in (ev.get("artist"), ev.get("tour"), ev.get("ticketNote"), ev.get("catLabel")))
     if _FES_RE.search(text):
         return "fes"
@@ -2905,7 +3119,8 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
         venue_raw = ev.get("venue") or ""
         venue_ko, venue_ja = _pair(venue_raw, "venue", ja=v.get("name_ja") or _ev_ja(ev, "venueJa") or venue_raw)
         venue_bits = '<span %s>%s</span>' % (_pair_attrs(esc(venue_ko), esc(venue_ja)), esc(venue_ko))
-        venue_bits += venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini)
+        venue_bits += venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini,
+                                     city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
         if v.get("address"):
             addr_ko = ja_to_ko(v["address"])
             addr_ja = v.get("address_ja") or v["address"]
@@ -2917,7 +3132,8 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
         rows.append(_ei_row("회장", "会場", venue_bits))
     elif ev.get("venue"):
         # 마스터에 없는 회장도 Google Maps 검색 링크가 있으면 회장 줄을 보여 준다.
-        map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini)
+        map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini,
+                                  city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
         if map_chip:
             v_ko, v_ja = _pair(ev.get("venue"), "venue", ja=_ev_ja(ev, "venueJa"))
             rows.append(_ei_row("회장", "会場",
@@ -3214,7 +3430,8 @@ def _ics_localized(ev: dict) -> dict:
     vinfo = venue_info(venue_raw)
     v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
     tm_ko, tm_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
-    map_url = venue_map_url(venue_raw, ev.get("region")) or ""
+    map_url = venue_map_url(venue_raw, ev.get("region"), ev.get("city") or "",
+                            ev.get("venueQuery") or "") or ""
     l_ko, l_ja = [], []
     for i, a in enumerate(ev.get("lineup") or []):
         s = str(a).strip()
@@ -3378,7 +3595,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         alt_btn = ('<a class="btn-airbnb alt" href="%s">첫날 1박 (%s)</a>\n            '
                    % (esc(alt_url), md(ci)))
 
-    map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini)
+    map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
+                              city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
     venue_map = ('\n              ' + map_chip) if map_chip else ""
     ta = ev.get("teamAttrs") or {}
     ta_gender = esc("|".join(ta.get("genders") or []))
@@ -3406,7 +3624,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
                'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
 
-    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
+    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3455,6 +3673,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "event_info": event_info,
         "official_link": official_link,
         "region": esc(ev["region"]),
+        "city": esc(ev.get("city") or ""),
         "nook_flag": "1" if ev.get("nook") else "0",
         "search": esc(_search_text(ev)),
         "ta_gender": ta_gender,
@@ -3742,6 +3961,17 @@ def main(argv=None) -> int:
                 print("IDOL_H1 error %s" % type(exc).__name__)
         print("IDOL_H1 kept=%d dropped=%d total=%d" % (
             h1_report["h1_kept"], h1_report["h1_dropped"], len(events)))
+        # 2026년 12월~2027년 6월 확정 페스티벌 39건 — data/idol_festivals.json (format="fes" 명시).
+        festivals_report = {"festivals_kept": 0, "festivals_dropped": 0}
+        if os.environ.get("IDOL_FESTIVALS_EVENTS", "1").strip() != "0":
+            try:
+                festival_events = load_festivals_events(today)
+                if festival_events:
+                    events, festivals_report = merge_festivals_events(events, festival_events)
+            except Exception as exc:  # noqa: BLE001 - 묶음 문제로 페이지 전체가 멈추지 않게
+                print("IDOL_FESTIVALS error %s" % type(exc).__name__)
+        print("IDOL_FESTIVALS kept=%d dropped=%d total=%d" % (
+            festivals_report["festivals_kept"], festivals_report["festivals_dropped"], len(events)))
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)
