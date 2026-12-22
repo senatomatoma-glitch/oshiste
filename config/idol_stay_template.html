@@ -166,9 +166,13 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      /* 좁은 화면에서는 2×2 — “오사카 (고베 7)” 같은 긴 라벨이 한 줄에 다 들어간다 */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin: 2px 0 14px;
+    }
+    @media (min-width: 480px) {
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .stat {
@@ -196,9 +200,10 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      /* 좁은 화면·큰 글씨에서 “오사카 (고베 7)” 처럼 긴 라벨이 잘리거나 옆 칸을 침범하지 않게 줄바꿈을 허용한다 */
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .controls {
@@ -1080,6 +1085,9 @@
     .venue-map-link:active { transform: scale(0.97); }
     .venue-map-link.meta-map { margin-top: 5px; }
     /* /IDOL_EVENT_INFO */
+    /* 요금·설명의 긴 문장·URL 이 카드 밖으로 넘치지 않게: flex 자식을 줄이고 아무 곳이나 줄바꿈 허용 */
+    .ei-val > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .ei-val .ei-sub { width: 100%; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1723,6 +1731,28 @@
       userToggle.setAttribute("aria-pressed", includeUser ? "true" : "false");
     }
 
+    // 인라인 제휴 스트립은 '보이는 카드' 기준 동적 배치 — 이 카드들 뒤(1부터 셈).
+    const STRIP_AFTER_POSITIONS = [4, 10, 18];
+
+    function layoutAffiliateStrips() {
+      // 월별 탭·필터로 보이는 카드가 바뀔 때마다 제휴 스트립을 다시 배치한다.
+      // (HTML 고정 배치면 1월·2월 탭에서 12월 카드가 숨으면서 스트립이 맨 위에 뭉친다.)
+      const list = document.getElementById("list");
+      if (!list) return;
+      strips.forEach(s => { s.hidden = true; });
+      // 숨긴 스트립이 첫 카드 앞에 남지 않도록 전부 목록 끝으로 치운다.
+      strips.forEach(s => list.appendChild(s));
+      // 🇰🇷 서울·부산 필터에선 일본 전용 제휴 스트립을 전부 숨김.
+      if (activeRegion === "korea") return;
+      const visible = cards.filter(c => !c.hidden);
+      strips.forEach((strip, i) => {
+        const pos = STRIP_AFTER_POSITIONS[i];
+        if (!pos || visible.length < pos) return;
+        visible[pos - 1].insertAdjacentElement("afterend", strip);
+        strip.hidden = false;
+      });
+    }
+
     function syncFavsAndFilter() {
       let favCount = 0;
       let shown = 0;
@@ -1743,9 +1773,8 @@
         if (ok) shown += 1;
       });
 
-      // 필터·검색 중에는 인라인 제휴 스트립을 숨겨 카드 흐름을 깔끔하게 유지한다.
-      const filtering = activeCat !== "all" || activeRegion !== "all" || !!searchTerm || activeGenders.size > 0 || activeTargets.size > 0 || !includeUser || !!activeQuick;
-      strips.forEach(strip => { strip.hidden = filtering; });
+      // 제휴 스트립: 보이는 카드 기준 4·10·18번째 뒤에 재배치(부족하면 숨김, 서울·부산은 전부 숨김)
+      layoutAffiliateStrips();
 
       statFavEl.textContent = String(favCount);
       emptyEl.hidden = shown > 0;

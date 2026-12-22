@@ -166,9 +166,13 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      /* 좁은 화면에서는 2×2 — “오사카 (고베 7)” 같은 긴 라벨이 한 줄에 다 들어간다 */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin: 2px 0 14px;
+    }
+    @media (min-width: 480px) {
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .stat {
@@ -196,9 +200,10 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      /* 좁은 화면·큰 글씨에서 “오사카 (고베 7)” 처럼 긴 라벨이 잘리거나 옆 칸을 침범하지 않게 줄바꿈을 허용한다 */
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .controls {
@@ -1080,6 +1085,9 @@
     .venue-map-link:active { transform: scale(0.97); }
     .venue-map-link.meta-map { margin-top: 5px; }
     /* /IDOL_EVENT_INFO */
+    /* 요금·설명의 긴 문장·URL 이 카드 밖으로 넘치지 않게: flex 자식을 줄이고 아무 곳이나 줄바꿈 허용 */
+    .ei-val > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .ei-val .ei-sub { width: 100%; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1509,17 +1517,6 @@
           </div>
         </div>
       </article>
-      <aside class="aff-inline" data-aff-strip="train" aria-label="🚄 간사이공항 → 시내 특급열차">
-        <div class="aff-inline-head">
-          <p class="aff-inline-title" data-ko="🚄 간사이공항 → 시내 특급열차" data-ja="🚄 関空 → 市内 空港特急">🚄 간사이공항 → 시내 특급열차</p>
-          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
-        </div>
-        <div class="aff-grid">
-          <a class="aff-btn" data-aff="rapit" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F" rel="sponsored nofollow noopener">Klook 라피트 (공항→난바)</a>
-          <a class="aff-btn" data-aff="haruka" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F" rel="sponsored nofollow noopener">Klook 하루카 (공항→오사카)</a>
-        </div>
-        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
-      </aside>
       <article class="ticket" data-id="chika-beyond-20261222" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="alice in, xmas wonderland 크리스마스 대밴 (8조+) 아메리카무라 beyond 아메무라 osaka 2026-12-22 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-22" data-ics-start="20261222T083000Z" data-ics-end="20261222T103000Z" data-ics-allday="0" data-ics-title-ko="Alice in, Xmas Wonderland — 크리스마스 대밴 (8조+)" data-ics-title-ja="Alice in, Xmas Wonderland — クリスマス対バン（8組+）" data-ics-loc-ko="아메리카무라 BEYOND" data-ics-loc-ja="アメリカ村 BEYOND" data-ics-desc-ko="🎤 공연: Alice in, Xmas Wonderland — 크리스마스 대밴 (8조+)&#10;📍 회장: 아메리카무라 BEYOND&#10;👥 출연: 시로쿠로아리스, DIAVEL, 카미사마파레도, MIRA DOLL, 코코로신도로무, 데스캰디, 모소에덴, 키라퓨압푸&#10;🕒 시간: OPEN 17:00 / START 17:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND" data-ics-desc-ja="🎤 公演: Alice in, Xmas Wonderland — クリスマス対バン（8組+）&#10;📍 会場: アメリカ村 BEYOND&#10;👥 出演: 白黒アリス, DIAVEL, カミサマパレード, MIRA DOLL, ココロシンドローム, デスキャンディ, 妄想エデン, キラピュアップ&#10;🕒 時間: OPEN 17:00 / START 17:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B2F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20BEYOND">
         <div class="ticket-main" data-toggle="chika-beyond-20261222">
           <div class="ticket-row-top">
@@ -1573,6 +1570,17 @@
           </div>
         </div>
       </article>
+      <aside class="aff-inline" data-aff-strip="train" aria-label="🚄 간사이공항 → 시내 특급열차">
+        <div class="aff-inline-head">
+          <p class="aff-inline-title" data-ko="🚄 간사이공항 → 시내 특급열차" data-ja="🚄 関空 → 市内 空港特急">🚄 간사이공항 → 시내 특급열차</p>
+          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
+        </div>
+        <div class="aff-grid">
+          <a class="aff-btn" data-aff="rapit" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F" rel="sponsored nofollow noopener">Klook 라피트 (공항→난바)</a>
+          <a class="aff-btn" data-aff="haruka" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F" rel="sponsored nofollow noopener">Klook 하루카 (공항→오사카)</a>
+        </div>
+        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
+      </aside>
       <article class="ticket" data-id="sj-83z-osaka-20261222" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="super junior (83z) osaka 추가공연 zepp namba (osaka) 오사카 osaka 2026-12-22 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-23" data-ics-start="20261222" data-ics-end="20261224" data-ics-allday="1" data-ics-title-ko="SUPER JUNIOR (83z) — OSAKA 추가공연" data-ics-title-ja="SUPER JUNIOR (83z) — OSAKA 追加公演" data-ics-loc-ko="Zepp Namba (OSAKA)" data-ics-loc-ja="Zepp Namba (OSAKA)" data-ics-desc-ko="🎤 공연: SUPER JUNIOR (83z) — OSAKA 추가공연&#10;📍 회장: Zepp Namba (OSAKA)&#10;🕒 시간: 공식 안내 확인&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B12-1-39%20Zepp%20Namba%20%28OSAKA%29" data-ics-desc-ja="🎤 公演: SUPER JUNIOR (83z) — OSAKA 追加公演&#10;📍 会場: Zepp Namba (OSAKA)&#10;🕒 時間: 公式案内を確認&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B12-1-39%20Zepp%20Namba%20%28OSAKA%29">
         <div class="ticket-main" data-toggle="sj-83z-osaka-20261222">
           <div class="ticket-row-top">
@@ -1816,17 +1824,6 @@
           </div>
         </div>
       </article>
-      <aside class="aff-inline" data-aff-strip="esim" aria-label="📶 공연장 데이터 걱정 끝 · 일본 eSIM">
-        <div class="aff-inline-head">
-          <p class="aff-inline-title" data-ko="📶 공연장 데이터 걱정 끝 · 일본 eSIM" data-ja="📶 会場でも快適 · 日本eSIM">📶 공연장 데이터 걱정 끝 · 일본 eSIM</p>
-          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
-        </div>
-        <div class="aff-grid">
-          <a class="aff-btn esim" data-aff="airalo" href="https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim" rel="sponsored nofollow noopener">Airalo 일본 eSIM</a>
-          <a class="aff-btn yesim" data-aff="yesim" href="https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F" rel="sponsored nofollow noopener">Yesim 일본 eSIM</a>
-        </div>
-        <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
-      </aside>
       <article class="ticket auto" data-id="portal-idol-37516e7ec4" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="「スワンスワンズリクエストアワー2026」 loft plusone west(ロフトプラスワンウエスト) スワンスワンズ lily&amp;yu(前田侑里) 藤井美音 「스완스완즈리퀘스트아와2026」 loft plusone west(로프트푸라스완우에스토) 스완스완즈 lily&amp;yu(마에다유우리) 후지이비온" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-22" data-ics-start="20261222T093000Z" data-ics-end="20261222T113000Z" data-ics-allday="0" data-ics-title-ko="「스완스완즈리퀘스트아와2026」 — 전국 아이돌 일정 포털 자동 수집 (아이돌라이브포타루)" data-ics-title-ja="「スワンスワンズリクエストアワー2026」 — 全国アイドル日程ポータル自動収集（アイドルライブポータル）" data-ics-loc-ko="Loft PlusOne West(로프트푸라스완우에스토)" data-ics-loc-ja="Loft PlusOne West(ロフトプラスワンウエスト)" data-ics-desc-ko="🎤 공연: 「스완스완즈리퀘스트아와2026」 — 전국 아이돌 일정 포털 자동 수집 (아이돌라이브포타루)&#10;📍 회장: Loft PlusOne West(로프트푸라스완우에스토)&#10;👥 출연: 스완스완즈, LILY&amp;YU(마에다유우리), 후지이비온&#10;🕒 시간: START 18:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Loft%20PlusOne%20West%28%E3%83%AD%E3%83%95%E3%83%88%E3%83%97%E3%83%A9%E3%82%B9%E3%83%AF%E3%83%B3%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%29%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: 「スワンスワンズリクエストアワー2026」 — 全国アイドル日程ポータル自動収集（アイドルライブポータル）&#10;📍 会場: Loft PlusOne West(ロフトプラスワンウエスト)&#10;👥 出演: スワンスワンズ, LILY&amp;YU(前田侑里), 藤井美音&#10;🕒 時間: START 18:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Loft%20PlusOne%20West%28%E3%83%AD%E3%83%95%E3%83%88%E3%83%97%E3%83%A9%E3%82%B9%E3%83%AF%E3%83%B3%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%29%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-37516e7ec4">
           <div class="ticket-row-top">
@@ -1876,6 +1873,17 @@
           </div>
         </div>
       </article>
+      <aside class="aff-inline" data-aff-strip="esim" aria-label="📶 공연장 데이터 걱정 끝 · 일본 eSIM">
+        <div class="aff-inline-head">
+          <p class="aff-inline-title" data-ko="📶 공연장 데이터 걱정 끝 · 일본 eSIM" data-ja="📶 会場でも快適 · 日本eSIM">📶 공연장 데이터 걱정 끝 · 일본 eSIM</p>
+          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
+        </div>
+        <div class="aff-grid">
+          <a class="aff-btn esim" data-aff="airalo" href="https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim" rel="sponsored nofollow noopener">Airalo 일본 eSIM</a>
+          <a class="aff-btn yesim" data-aff="yesim" href="https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F" rel="sponsored nofollow noopener">Yesim 일본 eSIM</a>
+        </div>
+        <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
+      </aside>
       <article class="ticket auto" data-id="portal-idol-42df429516" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="おちゃめなクリスマスパーティーナイトⅱ 梅田bananahall 오차메나크리스마스파티나이토ⅱ 우메다bananahall" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-22" data-ics-start="20261222T061000Z" data-ics-end="20261222T081000Z" data-ics-allday="0" data-ics-title-ko="오차메나크리스마스파티나이토Ⅱ — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)" data-ics-title-ja="おちゃめなクリスマスパーティーナイトⅡ — 全国アイドル日程ポータル自動収集（アイドル現場）" data-ics-loc-ko="우메다BananaHall" data-ics-loc-ja="梅田BananaHall" data-ics-desc-ko="🎤 공연: 오차메나크리스마스파티나이토Ⅱ — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)&#10;📍 회장: 우메다BananaHall&#10;🕒 시간: OPEN 14:50 / START 15:10&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0BananaHall%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: おちゃめなクリスマスパーティーナイトⅡ — 全国アイドル日程ポータル自動収集（アイドル現場）&#10;📍 会場: 梅田BananaHall&#10;🕒 時間: OPEN 14:50 / START 15:10&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0BananaHall%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-42df429516">
           <div class="ticket-row-top">
@@ -2164,18 +2172,6 @@
           </div>
         </div>
       </article>
-      <aside class="aff-inline" data-aff-strip="hotel" aria-label="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스">
-        <div class="aff-inline-head">
-          <p class="aff-inline-title" data-ko="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스" data-ja="🏨 満室時の予備プラン · ホテル＆パス">🏨 숙소 마감됐을 때 · 호텔 &amp; 패스</p>
-          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
-        </div>
-        <div class="aff-grid">
-          <a class="aff-btn" data-aff="ohotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F" rel="sponsored nofollow noopener">Klook 오사카 호텔</a>
-          <a class="aff-btn" data-aff="thotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F" rel="sponsored nofollow noopener">Klook 도쿄 호텔</a>
-          <a class="aff-btn" data-aff="otrans" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F" rel="sponsored nofollow noopener">Klook 오사카 교통·패스</a>
-        </div>
-        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
-      </aside>
       <article class="ticket auto" data-id="portal-idol-a152519d2f" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="アイドル好きで何がわるい アメリカ村 fanj twice lumi prima ネテルダイヤ 9uasar ple-a-story アブソプ 永遠のセツナ ハピネスクラッカー！ めろでぃらびっと sanuglow アクアリウム。 아이돌스키데나니가와루이 아메리카무라 fanj twice lumi prima 네테루다이야 9uasar ple-a-story 아부소푸 에이엔노세츠나 하피네스쿠락카！ 메로디라빋토 sanuglow 아쿠아리우무. " data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-22" data-ics-start="20261222T085500Z" data-ics-end="20261222T105500Z" data-ics-allday="0" data-ics-title-ko="아이돌스키데나니가와루이 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)" data-ics-title-ja="アイドル好きで何がわるい — 全国アイドル日程ポータル自動収集（アイドル現場）" data-ics-loc-ko="아메리카무라 FANJ twice" data-ics-loc-ja="アメリカ村 FANJ twice" data-ics-desc-ko="🎤 공연: 아이돌스키데나니가와루이 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)&#10;📍 회장: 아메리카무라 FANJ twice&#10;👥 출연: Lumi Prima, 네테루다이야, 9uasar, ple-a-story, 아부소푸, 에이엔노세츠나, 하피네스쿠락카！, 메로디라빋토, SANUGLOW, 아쿠아리우무. &#10;🕒 시간: OPEN 17:40 / START 17:55&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20FANJ%20twice%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: アイドル好きで何がわるい — 全国アイドル日程ポータル自動収集（アイドル現場）&#10;📍 会場: アメリカ村 FANJ twice&#10;👥 出演: Lumi Prima, ネテルダイヤ, 9uasar, ple-a-story, アブソプ, 永遠のセツナ, ハピネスクラッカー！, めろでぃらびっと, SANUGLOW, アクアリウム。&#10;🕒 時間: OPEN 17:40 / START 17:55&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20FANJ%20twice%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-a152519d2f">
           <div class="ticket-row-top">
@@ -2274,6 +2270,18 @@
           </div>
         </div>
       </article>
+      <aside class="aff-inline" data-aff-strip="hotel" aria-label="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스">
+        <div class="aff-inline-head">
+          <p class="aff-inline-title" data-ko="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스" data-ja="🏨 満室時の予備プラン · ホテル＆パス">🏨 숙소 마감됐을 때 · 호텔 &amp; 패스</p>
+          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
+        </div>
+        <div class="aff-grid">
+          <a class="aff-btn" data-aff="ohotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F" rel="sponsored nofollow noopener">Klook 오사카 호텔</a>
+          <a class="aff-btn" data-aff="thotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F" rel="sponsored nofollow noopener">Klook 도쿄 호텔</a>
+          <a class="aff-btn" data-aff="otrans" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F" rel="sponsored nofollow noopener">Klook 오사카 교통·패스</a>
+        </div>
+        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
+      </aside>
       <article class="ticket auto" data-id="portal-idol-b4b8375be4" data-cat="chika" data-region="osaka" data-nook="1" data-auto="1" data-user="0" data-search="おちゃメンタル☆パーティー ＼新曲お披露目！／ クリスマス単独公演 梅田bananahall おちゃメンタル☆パーティー 오차멘타루☆파티 ＼신곡공개！／ 크리스마스탄도쿠공연 우메다bananahall 오차멘타루☆파티" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12" data-start="2026-12-22" data-end="2026-12-22" data-ics-start="20261222T023000Z" data-ics-end="20261222T043000Z" data-ics-allday="0" data-ics-title-ko="오차멘타루☆파티 ＼신곡공개！／ 크리스마스탄도쿠공연 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)" data-ics-title-ja="おちゃメンタル☆パーティー ＼新曲お披露目！／ クリスマス単独公演 — 全国アイドル日程ポータル自動収集（アイドル現場）" data-ics-loc-ko="우메다BananaHall" data-ics-loc-ja="梅田BananaHall" data-ics-desc-ko="🎤 공연: 오차멘타루☆파티 ＼신곡공개！／ 크리스마스탄도쿠공연 — 전국 아이돌 일정 포털 자동 수집 (아이돌현장)&#10;📍 회장: 우메다BananaHall&#10;👥 출연: 오차멘타루☆파티&#10;🕒 시간: OPEN 11:10 / START 11:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0BananaHall%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: おちゃメンタル☆パーティー ＼新曲お披露目！／ クリスマス単独公演 — 全国アイドル日程ポータル自動収集（アイドル現場）&#10;📍 会場: 梅田BananaHall&#10;👥 出演: おちゃメンタル☆パーティー&#10;🕒 時間: OPEN 11:10 / START 11:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0BananaHall%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-b4b8375be4">
           <div class="ticket-row-top">
@@ -23718,6 +23726,28 @@
       userToggle.setAttribute("aria-pressed", includeUser ? "true" : "false");
     }
 
+    // 인라인 제휴 스트립은 '보이는 카드' 기준 동적 배치 — 이 카드들 뒤(1부터 셈).
+    const STRIP_AFTER_POSITIONS = [4, 10, 18];
+
+    function layoutAffiliateStrips() {
+      // 월별 탭·필터로 보이는 카드가 바뀔 때마다 제휴 스트립을 다시 배치한다.
+      // (HTML 고정 배치면 1월·2월 탭에서 12월 카드가 숨으면서 스트립이 맨 위에 뭉친다.)
+      const list = document.getElementById("list");
+      if (!list) return;
+      strips.forEach(s => { s.hidden = true; });
+      // 숨긴 스트립이 첫 카드 앞에 남지 않도록 전부 목록 끝으로 치운다.
+      strips.forEach(s => list.appendChild(s));
+      // 🇰🇷 서울·부산 필터에선 일본 전용 제휴 스트립을 전부 숨김.
+      if (activeRegion === "korea") return;
+      const visible = cards.filter(c => !c.hidden);
+      strips.forEach((strip, i) => {
+        const pos = STRIP_AFTER_POSITIONS[i];
+        if (!pos || visible.length < pos) return;
+        visible[pos - 1].insertAdjacentElement("afterend", strip);
+        strip.hidden = false;
+      });
+    }
+
     function syncFavsAndFilter() {
       let favCount = 0;
       let shown = 0;
@@ -23738,9 +23768,8 @@
         if (ok) shown += 1;
       });
 
-      // 필터·검색 중에는 인라인 제휴 스트립을 숨겨 카드 흐름을 깔끔하게 유지한다.
-      const filtering = activeCat !== "all" || activeRegion !== "all" || !!searchTerm || activeGenders.size > 0 || activeTargets.size > 0 || !includeUser || !!activeQuick;
-      strips.forEach(strip => { strip.hidden = filtering; });
+      // 제휴 스트립: 보이는 카드 기준 4·10·18번째 뒤에 재배치(부족하면 숨김, 서울·부산은 전부 숨김)
+      layoutAffiliateStrips();
 
       statFavEl.textContent = String(favCount);
       emptyEl.hidden = shown > 0;

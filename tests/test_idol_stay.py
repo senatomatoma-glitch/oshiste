@@ -200,7 +200,7 @@ class PageExtrasTests(unittest.TestCase):
                "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"} for ev in events]
         return idol.render_page(template, events, av, TODAY, "2026-12-22 10:00 JST")
 
-    def test_inline_affiliate_strips_follow_3rd_9th_16th_cards(self):
+    def test_inline_affiliate_strips_follow_4th_10th_18th_cards(self):
         events = [dict(EV, id="ev-%02d" % i, artist="ARTIST %02d" % i,
                        start="2027-01-%02d" % (i % 28 + 1), end="2027-01-%02d" % (i % 28 + 1),
                        stay={"mode": "fixed", "checkin": "2027-01-03", "checkout": "2027-01-04",
@@ -212,7 +212,13 @@ class PageExtrasTests(unittest.TestCase):
         strip_at = [i for i, (kind, _) in enumerate(seq) if kind == "strip"]
         self.assertEqual([seq[i][1] for i in strip_at], ["train", "esim", "hotel"])
         cards_before = [sum(1 for k, _ in seq[:i] if k == "card") for i in strip_at]
-        self.assertEqual(cards_before, [3, 9, 16])
+        self.assertEqual(cards_before, [4, 10, 18])
+        # JS 가 월별 탭·필터마다 보이는 카드 기준으로 재배치하고, 서울·부산 필터에선 전부 숨긴다
+        self.assertIn("const STRIP_AFTER_POSITIONS = [4, 10, 18];", page)
+        self.assertIn("function layoutAffiliateStrips()", page)
+        self.assertIn('if (activeRegion === "korea") return;', page)
+        self.assertIn("layoutAffiliateStrips();", page)
+        self.assertNotIn("strips.forEach(strip => { strip.hidden = filtering; });", page)
         # 미니앱에서 검증한 Travelpayouts 링크 7종 그대로 (Klook 5 + eSIM 2)
         self.assertEqual(page.count('rel="sponsored nofollow noopener"'), 7)
         self.assertEqual(page.count("marker=810526"), 5)
@@ -566,7 +572,7 @@ class QuickFilterCalendarTests(unittest.TestCase):
         # 다른 필터와 AND 결합, 재클릭 해제
         self.assertIn("quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())", tpl)
         self.assertIn('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;', tpl)
-        self.assertIn("|| !!activeQuick", tpl)
+        self.assertIn("if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;", tpl)
         # 공개 안전 가드(iCal 흔적)는 그대로 — iCal 헤더 문자열이 템플릿에 그대로 박히면 안 된다.
         self.assertEqual(idol.public_safety_violations(tpl), [])
         self.assertNotIn("BEGIN:VCALENDAR", tpl)

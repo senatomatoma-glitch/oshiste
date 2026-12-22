@@ -181,7 +181,10 @@ test('템플릿: 오늘/이번 주말 원탭 필터와 캘린더 저장 배선',
   assert.ok(TPL.includes('data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末"'));
   assert.match(TPL, /quickMatches\(card\.dataset\.start, card\.dataset\.end, activeQuick, Date\.now\(\)\)/);
   assert.ok(TPL.includes('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;'));
-  assert.ok(TPL.includes('|| !!activeQuick'));
+  assert.ok(TPL.includes('if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;'));
+  // 제휴 스트립은 보이는 카드 기준 동적 재배치(서울·부산 필터에서 전부 숨김)
+  assert.ok(TPL.includes('function layoutAffiliateStrips()'));
+  assert.ok(TPL.includes('const STRIP_AFTER_POSITIONS = [4, 10, 18];'));
   assert.ok(TPL.includes('.replace(/\\\\/g, "\\\\\\\\")'));
   assert.ok(TPL.includes('data-ics-save'));
   // 공개 안전 가드가 찾는 iCal 흔적 문자열이 템플릿에 그대로 박혀 있지 않다

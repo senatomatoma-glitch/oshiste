@@ -2737,7 +2737,7 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
 # Travelpayouts 링크 7종을 그대로 쓴다(marker=810526 · sub_id=idol-stay).
 AFF_STRIPS = {
     "train": {
-        "after": 3,
+        "after": 4,
         "title_ko": "🚄 간사이공항 → 시내 특급열차",
         "title_ja": "🚄 関空 → 市内 空港特急",
         "note_ko": "제휴 링크 예약 시 일정 수수료를 제공받습니다.",
@@ -2750,7 +2750,7 @@ AFF_STRIPS = {
         ),
     },
     "esim": {
-        "after": 9,
+        "after": 10,
         "title_ko": "📶 공연장 데이터 걱정 끝 · 일본 eSIM",
         "title_ja": "📶 会場でも快適 · 日本eSIM",
         "note_ko": "제휴 링크 구매 시 일정 수수료를 제공받습니다.",
@@ -2763,7 +2763,7 @@ AFF_STRIPS = {
         ),
     },
     "hotel": {
-        "after": 16,
+        "after": 18,
         "title_ko": "🏨 숙소 마감됐을 때 · 호텔 & 패스",
         "title_ja": "🏨 満室時の予備プラン · ホテル＆パス",
         "note_ko": "제휴 링크 예약 시 일정 수수료를 제공받습니다.",
