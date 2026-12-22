@@ -1,0 +1,62 @@
+name: sync-team-profiles
+
+on:
+  schedule:
+    - cron: "23 3,9,15,21 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "이번 실행 최대 팀 수"
+        default: "40"
+      only:
+        description: "쉼표로 구분한 팀명만(선택)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-team-profiles
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests pillow
+
+      - name: Incremental profile sync
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '40' }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          ARGS=(--teams data/idol_teams.json --contacts data/idol_team_contacts.csv
+                --out-dir data/team_profiles_state --delay 1.0 --limit "$LIMIT")
+          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY" --force); fi
+          python3 scripts/sync_team_profiles.py "${ARGS[@]}"
+
+      - name: Commit state updates
+        run: |
+          git config user.name "oshiste-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/team_profiles_state
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore(team-profiles): incremental sync $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push failed after retries"; exit 1
