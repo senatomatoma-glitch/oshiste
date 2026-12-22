@@ -205,12 +205,19 @@
   }
 
   /* ---------------- render: directory ---------------- */
+  function updateStats() {
+    var boards = (state.data && state.data.boards) || [];
+    var posts = (state.data && state.data.posts) || [];
+    var b = document.getElementById("stat-boards");
+    var p = document.getElementById("stat-posts");
+    if (b) b.textContent = String(boards.length);
+    if (p) p.textContent = String(posts.length);
+  }
+
   function renderDirectory() {
     var tr = T();
     var boards = (state.data && state.data.boards) || [];
-    var posts = (state.data && state.data.posts) || [];
-    document.getElementById("stat-boards").textContent = String(boards.length);
-    document.getElementById("stat-posts").textContent = String(posts.length);
+    updateStats();
     var list = document.getElementById("board-list");
     var empty = document.getElementById("directory-empty");
     list.innerHTML = "";
@@ -494,6 +501,7 @@
 
   function render() {
     var tr = T();
+    if (state.data) updateStats();
     if (state.teamParam) {
       document.getElementById("directory-view").hidden = true;
       document.getElementById("team-view").hidden = false;
