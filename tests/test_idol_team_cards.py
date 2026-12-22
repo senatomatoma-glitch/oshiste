@@ -203,11 +203,12 @@ class TeamProfileMergeTests(unittest.TestCase):
                         self.assertTrue(m[k].startswith("https://"), (team["name"], k, m[k]))
         self.assertGreaterEqual(teams, 26)
         self.assertGreaterEqual(total, 106)
-        # 배치2 병합 후: 멤버 프로필 82팀 · 357명(사진 356명 — おちゃメンタル☆パーティー おちゃめぼしくん 1명 사진 없음)
-        self.assertEqual(teams, 82)
-        self.assertEqual(total, 357)
+        # 2026-12-23 최종 프로필 팩(12월 단독 13팀 + K-POP 40팀) 병합 후: 멤버 프로필 95팀 · 427명
+        # (사진 424명 — おちゃメンタル☆パーティー おちゃめぼしくん 1명 · Dolly Kiss 2명 사진 없음)
+        self.assertEqual(teams, 95)
+        self.assertEqual(total, 427)
         photos = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("photo"))
-        self.assertEqual(photos, 356)
+        self.assertEqual(photos, 424)
 
     def test_profile_rows_are_pure_language(self):
         # 독음 미확정(天ヶ瀬りあ, 瑚々)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용
@@ -228,7 +229,7 @@ class TeamProfileMergeTests(unittest.TestCase):
             for m in (row.get("memberProfiles") or []):
                 self.assertFalse(idol.has_ja(m.get("nameKo", "")), (name, "memberProfiles", m))
                 self.assertFalse(idol.has_ko(m.get("name", "")), (name, "memberProfiles", m))
-        self.assertEqual(fallback_ok, 2)
+        self.assertEqual(fallback_ok, 3)
 
     def test_contact_links_merged_and_bad_links_excluded(self):
         with_links = [t for t in self.teams_doc["teams"] if t.get("links")]
@@ -331,11 +332,11 @@ class Batch2ProfileMergeTests(unittest.TestCase):
 
     def test_batch2_totals_match_ads_stats(self):
         teams = self.teams_doc["teams"]
-        self.assertEqual(sum(1 for t in teams if t.get("photo")), 146)
-        self.assertEqual(sum(1 for t in teams if t.get("photo") or t.get("bio") or t.get("bioJa")), 148)
-        self.assertEqual(sum(1 for t in teams if t.get("memberProfiles")), 82)
-        self.assertEqual(sum(len(t.get("memberProfiles") or []) for t in teams), 357)
-        self.assertEqual(sum(1 for t in teams for m in (t.get("memberProfiles") or []) if m.get("photo")), 356)
+        self.assertEqual(sum(1 for t in teams if t.get("photo")), 198)
+        self.assertEqual(sum(1 for t in teams if t.get("photo") or t.get("bio") or t.get("bioJa")), 201)
+        self.assertEqual(sum(1 for t in teams if t.get("memberProfiles")), 95)
+        self.assertEqual(sum(len(t.get("memberProfiles") or []) for t in teams), 427)
+        self.assertEqual(sum(1 for t in teams for m in (t.get("memberProfiles") or []) if m.get("photo")), 424)
 
     def test_ivill_group_photo_missing_but_members_and_links_ok(self):
         key = idol._norm_name("I.VILL")
@@ -399,20 +400,146 @@ class Batch2ProfileMergeTests(unittest.TestCase):
                     self.assertEqual(m, team["members"][i])
 
 
+class FinalProfilePackMergeTests(unittest.TestCase):
+    """2026-12-23 최종 프로필 팩 — 12월 단독 13팀(サクヤコノハナ 포함) + K-POP 40팀 병합 검증."""
+
+    DEC_SOLO_NEW = ("i Moon", "Dolly Kiss", "GreenNote", "LunouirTiara", "NANIMONO", "SUGAR SPARK",
+                    "Shibu3 project", "ももにゃん", "イロハサクラ", "サルヴァドールの悪魔", "彩月莉愛", "文坂なの",
+                    "サクヤコノハナ")
+    KPOP_TEAMS = ("&TEAM", "AKMU (악뮤)", "ATEEZ", "ENHYPEN", "EVNNE", "EXO-KASE (카이·세훈)", "J.Y. Park",
+                  "JX (김재중·김준수)", "KATSEYE", "KISS OF LIFE", "LUCY × 엔플라잉", "NCT WISH", "PLAVE",
+                  "RESCENE", "SF9", "SUPER JUNIOR (83z)", "TXT", "WayV", "XG", "aespa", "iKON", "izna",
+                  "더보이즈 (THE BOYZ)", "마마무", "방탄소년단", "베이비몬스터", "보이넥스트도어", "서은광 (비투비)",
+                  "슈퍼주니어-D&E", "스트레이 키즈", "씨엔블루", "아이브", "아이유", "이준호 (2PM)",
+                  "정은지 (에이핑크)", "정한 × 조슈아 (SEVENTEEN)", "제로베이스원", "창민 (동방신기)",
+                  "태연 (소녀시대)", "태용 (NCT)")
+
+    def setUp(self):
+        self.profiles_doc = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        self.teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        self.p_by = {idol._norm_name(r["name"]): r for r in self.profiles_doc["teams"]}
+        self.t_by = {idol._norm_name(t["name"]): t for t in self.teams_doc["teams"]}
+        self.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+
+    def test_dec_solo_13_teams_have_photo_bio_members(self):
+        for name in self.DEC_SOLO_NEW:
+            key = idol._norm_name(name)
+            team = self.t_by[key]
+            row = self.p_by[key]
+            self.assertTrue(team.get("photo"), name)
+            self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
+            self.assertTrue(team.get("bioJa"), name)
+            self.assertEqual(team.get("bioJa"), row.get("bioJa"), name)
+            self.assertEqual(len(team.get("members") or []), len(team.get("memberProfiles") or []), name)
+            self.assertEqual(len(team.get("membersKo") or []), len(team.get("memberProfiles") or []), name)
+            for m in team["memberProfiles"]:
+                if "photo" in m:
+                    self.assertTrue(m["photo"].startswith("assets/teams/"), (name, m))
+                    self.assertTrue((ROOT / m["photo"]).is_file(), (name, m))
+                for k in ("xUrl", "tiktokUrl", "instagramUrl"):
+                    if m.get(k):
+                        self.assertTrue(m[k].startswith("https://"), (name, m))
+
+    def test_new_team_sakuya_konohana_added_to_db(self):
+        self.assertIn("サクヤコノハナ", [r["name"] for r in self.teams_doc["teams"]])
+        self.assertIn("サクヤコノハナ", [r["name"] for r in self.profiles_doc["teams"]])
+        team = self.t_by[idol._norm_name("サクヤコノハナ")]
+        self.assertEqual(team["eventCount"], 2)
+        self.assertEqual(len(team["members"]), 8)
+        self.assertEqual(team["photo"], "assets/teams/skkhofficial.webp")
+        self.assertEqual(self.html.count('data-team="サクヤコノハナ"'), 2)
+
+    def test_greennote_henna_link_removed_everywhere(self):
+        for fname in ("data/idol_team_profiles.json", "data/idol_teams.json"):
+            text = (ROOT / fname).read_text(encoding="utf-8")
+            self.assertNotIn("henna.co.jp", text, fname)
+        gn = self.t_by[idol._norm_name("GreenNote")]
+        self.assertNotIn("official", gn.get("links") or {})
+        self.assertEqual(gn["links"]["x"], "https://x.com/GN_idol2025")
+        self.assertTrue(gn.get("photo"))
+        self.assertTrue(gn.get("bioJa"))
+
+    def test_kpop_39_teams_have_photo_and_40_have_bio(self):
+        self.assertEqual(len(self.KPOP_TEAMS), 40)
+        with_photo = 0
+        for name in self.KPOP_TEAMS:
+            key = idol._norm_name(name)
+            team = self.t_by[key]
+            row = self.p_by[key]
+            self.assertTrue(team.get("bio"), name)
+            self.assertTrue(team.get("bioJa"), name)
+            self.assertEqual(team.get("bio"), row.get("bio"), name)
+            self.assertFalse(idol.has_ja(team["bio"]), (name, "bio ja"))
+            self.assertFalse(idol.has_ko(team["bioJa"]), (name, "bioJa ko"))
+            if team.get("photo"):
+                with_photo += 1
+                self.assertEqual(team["photo"], row.get("photo"), name)
+                self.assertTrue(team["photo"].startswith("assets/teams/"), team["photo"])
+                self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
+            if team.get("links"):
+                self.assertEqual(team["links"], row.get("links"), name)
+                for k, u in team["links"].items():
+                    self.assertTrue(u.startswith("https://"), (name, k, u))
+        # 사진 확보 39팀 — 미확보 1팀은 LUCY × 엔플라잉(공동 공연 라벨)
+        self.assertEqual(with_photo, 39)
+        combo = self.t_by[idol._norm_name("LUCY × 엔플라잉")]
+        self.assertIsNone(combo.get("photo"))
+        self.assertFalse(combo.get("links"))
+
+    def test_kpop_extra_profiles_are_aux_only(self):
+        names = [r["name"] for r in self.teams_doc["teams"]]
+        pnames = [r["name"] for r in self.profiles_doc["teams"]]
+        for extra in ("LUCY (밴드)", "N.Flying"):
+            self.assertNotIn(extra, names)
+            self.assertNotIn(extra, pnames)
+        combo_row = self.p_by[idol._norm_name("LUCY × 엔플라잉")]
+        combo_profiles = combo_row.get("comboProfiles") or []
+        self.assertEqual([c["name"] for c in combo_profiles], ["LUCY (밴드)", "N.Flying"])
+        for c in combo_profiles:
+            self.assertTrue(c["photo"].startswith("assets/teams/"), c)
+            self.assertTrue((ROOT / c["photo"]).is_file(), c)
+            self.assertTrue(c.get("bio"))
+            self.assertTrue(c.get("links"))
+
+    def test_kpop_aliases_map_to_same_record(self):
+        jyp = self.t_by[idol._norm_name("J.Y. Park")]
+        self.assertEqual(jyp.get("aliases"), ["J.Y. Park (박진영)"])
+        self.assertEqual(self.p_by[idol._norm_name("J.Y. Park")].get("aliases"), ["J.Y. Park (박진영)"])
+        alias_row = self.t_by[idol._norm_name("J.Y. Park (박진영)")]
+        self.assertEqual(alias_row.get("aliasOf"), "J.Y. Park")
+        self.assertNotIn("photo", alias_row)  # 상세 프로필 중복 집계 방지
+        sj = self.t_by[idol._norm_name("SUPER JUNIOR (83z)")]
+        self.assertEqual(sj.get("aliases"), ["슈퍼주니어-83z (이특·희철)"])
+        self.assertEqual(self.t_by[idol._norm_name("슈퍼주니어-83z (이특·희철)")].get("aliasOf"), "SUPER JUNIOR (83z)")
+        js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
+        self.assertIn("canon.aliases", js)
+        # build_teams_doc: 별칭 라벨 이벤트는 정본 속성만 빌리고 프로필 사본은 만들지 않는다
+        profiles = idol.load_team_profiles()
+        ev = dict(EV)
+        ev["artist"] = "J.Y. Park (박진영)"
+        ev["lineup"] = ["J.Y. Park (박진영)"]
+        now = datetime.datetime(2026, 12, 23, 0, 0, tzinfo=idol.JST)
+        doc, _ = idol.build_teams_doc([ev], profiles, now)
+        row = next(t for t in doc["teams"] if t["name"] == "J.Y. Park (박진영)")
+        self.assertEqual(row.get("aliasOf"), "J.Y. Park")
+        self.assertNotIn("photo", row)
+        self.assertEqual(row.get("gender"), "male")
+
+
 class AdsStatsTests(unittest.TestCase):
     def test_ads_stats_match_public_json(self):
         html = (ROOT / "ads.html").read_text(encoding="utf-8")
         self.assertIn('>586<span data-ko="건" data-ja="件">건</span>', html)
-        self.assertIn('>1,206<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        self.assertIn('>148<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        for old in ('>370<', '>536<', '>43<', '>91<'):
+        self.assertIn('>1,207<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        self.assertIn('>201<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        for old in ('>370<', '>536<', '>43<', '>91<', '>148<', '>1,206<'):
             self.assertNotIn(old, html)
         events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
         self.assertEqual(events["summary"]["events"], 586)
-        self.assertEqual(teams["counts"]["teams"], 1206)
+        self.assertEqual(teams["counts"]["teams"], 1207)
         detail = sum(1 for t in teams["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa"))
-        self.assertEqual(detail, 148)
+        self.assertEqual(detail, 201)
 
 
 class TeamProfileAutomationInstallTests(unittest.TestCase):

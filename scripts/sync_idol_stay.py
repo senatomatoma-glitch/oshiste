@@ -2992,7 +2992,7 @@ GENDER_NAME_RULES = (
     (re.compile(r"ボーイズ|(?<![a-z])boys?(?![a-z])|boyz|男子|少年", re.I), "male"),
 )
 TARGET_TYPES = ("idol", "artist", "character", "celebrity")
-TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles")
+TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
 
 def _team_clean(name: str) -> str:
@@ -3091,9 +3091,24 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
 
     teams = []
     index = {}
+    # 별칭(aliases) → 정본 프로필 키. 예: 'J.Y. Park (박진영)' 카드 라벨도 'J.Y. Park' 레코드로 매칭.
+    alias_map = {}
+    for pkey, prow in (profiles or {}).items():
+        if not isinstance(prow, dict):
+            continue
+        for alias in (prow.get("aliases") or []):
+            akey = _norm_name(str(alias))
+            if akey and akey != pkey:
+                alias_map.setdefault(akey, pkey)
     for key, cur in info.items():
         name = cur["name"]
         prof = profiles.get(key) or {}
+        alias_of = None
+        if not prof and key in alias_map:
+            canon = profiles.get(alias_map[key]) or {}
+            if canon:
+                prof = canon
+                alias_of = canon.get("name") or None
         if "category" in prof:
             category = prof.get("category")
         elif cur["curated_cats"] & {"kpop", "jidol"}:
@@ -3125,6 +3140,16 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             "eventCount": cur["events"],
             "evidence": prof.get("evidence", ""),
         }
+        # 별칭 전용 행은 속성(성별·구분·장르)만 정본에서 빌리고 프로필 사본(사진·소개·링크)은
+        # 두지 않는다 — 상세 프로필 집계가 같은 레코드를 두 번 세지 않게 한다. 카드 모달은
+        # team-card.js 가 aliases 로 정본 레코드를 찾는다.
+        if alias_of:
+            row["aliasOf"] = alias_of
+            if has_ja(name):
+                row["nameKo"] = ja_to_ko(name)
+            teams.append(row)
+            index[key] = row
+            continue
         # 프로필 카드용 선택 필드 — 수동 확인 프로필에 있는 값만 그대로 옮긴다.
         for opt in TEAM_OPTIONAL_FIELDS:
             val = prof.get(opt)

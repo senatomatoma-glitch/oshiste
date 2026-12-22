@@ -199,6 +199,16 @@
             if (!team || !team.name) continue;
             map.set(normName(team.name), team);
           }
+          // 별칭(aliases)은 정본 레코드로 매칭한다 — 예: 'J.Y. Park (박진영)' 카드 → 'J.Y. Park' 프로필.
+          // 카드 라벨과 같은 이름의 자리표시 행이 있어도 별칭이 이기도록 두 번째 패스에서 덮어쓴다.
+          for (var j = 0; j < teams.length; j++) {
+            var canon = teams[j];
+            if (!canon || !Array.isArray(canon.aliases)) continue;
+            for (var k = 0; k < canon.aliases.length; k++) {
+              var akey = normName(canon.aliases[k]);
+              if (akey) map.set(akey, canon);
+            }
+          }
           teamMap = map;
           return map;
         })
