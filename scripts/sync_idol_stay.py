@@ -79,6 +79,11 @@ OUT_HTML = os.path.join(BASE, "idol-stay.html")
 OUT_PLANNER_JSON = os.path.join(BASE, "data", "idol_planner_events.json")
 # 🔥 주목 공연 TOP 10(top.html) — data/idol_planner_events.json 에서 공개 규칙으로 자동 선정.
 OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
+# 정적 공개 페이지(회장 가이드·주목 TOP 10)와 공개 JSON 구조화 데이터
+OUT_TOP_HTML = os.path.join(BASE, "top.html")
+OUT_VENUES_HTML = os.path.join(BASE, "venues.html")
+VENUE_GUIDES_PATH = os.path.join(BASE, "data", "venue_guides.json")
+SITE_BASE_URL = "https://senatomatoma-glitch.github.io/oshiste/"
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 # 팬 제보(운영 확인 反映済) 공연 — scripts/apply_submissions.py 가 쓴다.
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
@@ -3728,7 +3733,175 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     }
 
 
-def render_page(template: str, events: list, availability: list, today: datetime.date, updated: str) -> str:
+def _jsonld_script(doc) -> str:
+    """JSON 문서를 <script type="application/ld+json"> 한 줄로 직렬화한다.
+
+    </script> 조기 종료·HTML 엔티티 오해를 막기 위해 < > & 를 유니코드 이스케이프한다.
+    """
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    return '<script type="application/ld+json">' + text + "</script>"
+
+
+def _jsonld_clock(day: str, clock: str = "") -> str:
+    """YYYY-MM-DD + HH:MM → JST(+09:00) ISO 8601. 시각이 없으면 날짜만."""
+    day = str(day or "").strip()
+    if not day:
+        return ""
+    m = re.match(r"^(\d{1,2}):(\d{2})$", str(clock or "").strip())
+    if m and int(m.group(1)) <= 23 and int(m.group(2)) <= 59:
+        return "%sT%02d:%02d:00+09:00" % (day, int(m.group(1)), int(m.group(2)))
+    return day
+
+
+def _jsonld_event_name(ev: dict) -> str:
+    artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
+    tour = str(ev.get("tourKo") or ev.get("tour") or "").strip()
+    if not artist:
+        return tour
+    if tour and tour != artist and tour not in artist and artist not in tour:
+        return artist + " — " + tour
+    return artist
+
+
+def build_music_event(ev: dict) -> dict:
+    """플래너/원장 이벤트 1건 → schema.org MusicEvent. 실제 데이터만 옮긴다(가상 필드 없음)."""
+    start = str(ev.get("start") or "").strip()
+    end = str(ev.get("end") or start).strip() or start
+    node = {
+        "@type": "MusicEvent",
+        "name": _jsonld_event_name(ev),
+        "startDate": _jsonld_clock(start, ev.get("t0") or ""),
+        "endDate": _jsonld_clock(end, ev.get("t1") or ""),
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    }
+    venue = str(ev.get("venueKo") or ev.get("venue") or "").strip()
+    if venue:
+        loc = {"@type": "MusicVenue", "name": venue}
+        map_url = str(ev.get("map") or "").strip()
+        if map_url.startswith("https://"):
+            loc["url"] = map_url
+        node["location"] = loc
+    artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
+    if artist:
+        node["performer"] = {"@type": "MusicGroup", "name": artist}
+    detail = str(ev.get("detailUrl") or "").strip()
+    if detail.startswith(("https://", "http://")):
+        node["url"] = detail
+    return node
+
+
+def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
+    """idol-stay.html: WebSite + 대표 대형 공연 MusicEvent(최대 10건) ItemList."""
+    items = [ev for ev in (events or []) if isinstance(ev, dict) and ev.get("start")][:limit]
+    graph = [{
+        "@type": "WebSite",
+        "@id": SITE_BASE_URL + "idol-stay.html#website",
+        "name": "오시스테 (Oshiste)",
+        "alternateName": ["오시스테", "推しステ", "Oshiste"],
+        "url": SITE_BASE_URL + "idol-stay.html",
+        "inLanguage": ["ko", "ja"],
+        "description": "오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 난바 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드",
+    }]
+    if items:
+        elements = []
+        for i, ev in enumerate(items, 1):
+            node = build_music_event(ev)
+            node["@id"] = SITE_BASE_URL + "idol-stay.html#event-" + str(ev.get("eventId") or ev.get("id") or i)
+            elements.append({"@type": "ListItem", "position": i, "item": node})
+        graph.append({
+            "@type": "ItemList",
+            "@id": SITE_BASE_URL + "idol-stay.html#events",
+            "name": "오시스테 대표 대형 공연",
+            "numberOfItems": len(items),
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": elements,
+        })
+    return _jsonld_script({"@context": "https://schema.org", "@graph": graph})
+
+
+def build_venues_jsonld(doc: dict) -> str:
+    """venues.html: 회장 20곳 ItemList of EventVenue (공개 가이드 JSON 의 실제 이름·주소)."""
+    venues = [v for v in (doc or {}).get("venues") or [] if isinstance(v, dict)]
+    items = []
+    for i, v in enumerate(venues, 1):
+        node = {"@type": "EventVenue", "name": str(v.get("nameKo") or "").strip()}
+        if v.get("nameJa"):
+            node["alternateName"] = str(v["nameJa"]).strip()
+        addr = str(v.get("addressKo") or "").strip()
+        if addr:
+            postal, street = "", addr
+            m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", addr)
+            if m:
+                postal, street = m.group(1), m.group(2)
+            pa = {"@type": "PostalAddress", "addressCountry": "JP", "streetAddress": street}
+            if postal:
+                pa["postalCode"] = postal
+            node["address"] = pa
+        if v.get("officialUrl"):
+            node["url"] = str(v["officialUrl"]).strip()
+        items.append({"@type": "ListItem", "position": i, "item": node})
+    return _jsonld_script({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "오시스테 주요 회장 원정 가이드 20곳",
+        "numberOfItems": len(items),
+        "itemListElement": items,
+    })
+
+
+def build_top_jsonld(top_doc: dict) -> str:
+    """top.html: 주목 공연 10건 ItemList of MusicEvent (실제 날짜·회장)."""
+    events = [e for e in (top_doc or {}).get("events") or [] if isinstance(e, dict)]
+    items = []
+    for i, ev in enumerate(events, 1):
+        node = build_music_event(ev)
+        node["@id"] = SITE_BASE_URL + "top.html#event-" + str(ev.get("eventId") or i)
+        items.append({"@type": "ListItem", "position": i, "item": node})
+    return _jsonld_script({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "오시스테 주목 공연 TOP 10",
+        "numberOfItems": len(items),
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "itemListElement": items,
+    })
+
+
+def _replace_jsonld_block(html_text: str, key: str, script_html: str) -> str:
+    start = "  <!-- OSHISTE_JSONLD_START:%s -->" % key
+    end = "  <!-- OSHISTE_JSONLD_END:%s -->" % key
+    i = html_text.find(start)
+    j = html_text.find(end)
+    if i < 0 or j < 0 or j < i:
+        raise SourceError("jsonld block markers missing: %s" % key)
+    return html_text[:i] + start + "\n  " + script_html + "\n" + end + html_text[j + len(end):]
+
+
+def update_static_jsonld(top_doc: dict, venue_doc: dict = None) -> list:
+    """top.html·venues.html 의 JSON-LD 블록을 최신 공개 데이터로 다시 채운다.
+
+    바뀐 [(path, text)] 만 돌려준다 — 변경이 없으면 빈 목록.
+    """
+    updates = []
+    if top_doc and os.path.exists(OUT_TOP_HTML):
+        with open(OUT_TOP_HTML, encoding="utf-8") as handle:
+            text = handle.read()
+        new_text = _replace_jsonld_block(text, "top", build_top_jsonld(top_doc))
+        if new_text != text:
+            updates.append((OUT_TOP_HTML, new_text))
+    if venue_doc and os.path.exists(OUT_VENUES_HTML):
+        with open(OUT_VENUES_HTML, encoding="utf-8") as handle:
+            text = handle.read()
+        new_text = _replace_jsonld_block(text, "venues", build_venues_jsonld(venue_doc))
+        if new_text != text:
+            updates.append((OUT_VENUES_HTML, new_text))
+    return updates
+
+
+def render_page(template: str, events: list, availability: list, today: datetime.date, updated: str,
+                jsonld_events: list = None) -> str:
     av_by_id = {a["id"]: a for a in availability}
     chunks = []
     for idx, ev in enumerate(events, 1):
@@ -3759,6 +3932,8 @@ def render_page(template: str, events: list, availability: list, today: datetime
         "__IDOL_CHIKA__": str(chika),
         "__IDOL_DATE__": today.isoformat(),
         "__IDOL_MONTH__": today.strftime("%Y-%m"),
+        "<!--IDOL_JSONLD-->": build_idol_stay_jsonld(
+            jsonld_events if jsonld_events is not None else events, limit=10),
     }
     out = template
     for token, value in tokens.items():
@@ -4376,12 +4551,19 @@ def main(argv=None) -> int:
             "events": availability,
         }
         json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
-        html_text = render_page(template, events, availability, today, updated)
         planner_doc = build_planner_doc(events, now)
         planner_text = json.dumps(planner_doc, ensure_ascii=False,
                                   separators=(",", ":")) + "\n"
-        top_text = json.dumps(build_top10_doc(planner_doc["events"], today, now=now),
-                              ensure_ascii=False, separators=(",", ":")) + "\n"
+        top_doc = build_top10_doc(planner_doc["events"], today, now=now)
+        top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+        # JSON-LD 구조화 데이터: idol-stay 대표 대형 공연은 top10(실제 데이터)에서 가져온다.
+        html_text = render_page(template, events, availability, today, updated,
+                                jsonld_events=top_doc.get("events") or events)
+        try:
+            venue_guides_doc = load_json(VENUE_GUIDES_PATH)
+        except Exception:  # noqa: BLE001 - 가이드 JSON 이 없어도 페이지 생성은 계속
+            venue_guides_doc = None
+        static_updates = update_static_jsonld(top_doc, venue_guides_doc)
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":
@@ -4410,6 +4592,8 @@ def main(argv=None) -> int:
         if portal_text is not None:
             checks.append(("data/idol_portal_events.json", portal_text))
         checks.append(("data/idol_teams.json", teams_text))
+        for path, text in static_updates:
+            checks.append((os.path.basename(path), text))
         for name, text in checks:
             bad = public_safety_violations(text)
             if bad:
@@ -4441,11 +4625,14 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
             wrote.append(write_if_changed(OUT_HTML, html_text))
+            for path, text in static_updates:
+                wrote.append(write_if_changed(path, text))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
-            + ["teams", "json", "planner", "top", "html"]
+            + ["teams", "json", "planner", "top", "html"] \
+            + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates]
         print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:

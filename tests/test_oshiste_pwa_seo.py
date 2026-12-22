@@ -1,0 +1,512 @@
+"""오시스테 완성도 마감 1·2번 검증 — PWA(매니페스트·아이콘·head 연결) · 초기 표시 최적화 ·
+전용 공유 썸네일(og-image) · JSON-LD 구조화 데이터(WebSite·ItemList·MusicEvent·EventVenue).
+
+표준 라이브러리만 쓴다(CI 는 cryptography 만 설치한다). PNG 는 헤더+IDAT 를 직접 풀어 검사한다.
+"""
+import datetime
+import json
+import re
+import struct
+import sys
+import unittest
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_idol_stay as idol  # noqa: E402
+
+BASE = "https://senatomatoma-glitch.github.io/oshiste/"
+OG_URL = BASE + "assets/og-image.png"
+PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
+                "shop.html", "groupbuy.html", "ads.html", "legal.html")
+TEMPLATE = "config/idol_stay_template.html"
+HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>')
+MARK_START = "<!-- OSHISTE_JSONLD_START:%s -->"
+MARK_END = "<!-- OSHISTE_JSONLD_END:%s -->"
+
+
+def read(name: str) -> str:
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def head_of(text: str) -> str:
+    return text.split("</head>", 1)[0]
+
+
+def load_json(name: str):
+    return json.loads(read(name))
+
+
+def walk_strings(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk_strings(v, path + "/" + str(k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk_strings(v, path + "[%d]" % i)
+    elif isinstance(obj, str):
+        yield path, obj
+
+
+def png_chunks(path: Path):
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise AssertionError("not a PNG: %s" % path)
+    pos = 8
+    ihdr = None
+    idat = b""
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        ctype = data[pos + 4:pos + 8]
+        chunk = data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if ctype == b"IHDR":
+            ihdr = struct.unpack(">IIBBBBB", chunk)
+        elif ctype == b"IDAT":
+            idat += chunk
+        elif ctype == b"IEND":
+            break
+    return ihdr, idat
+
+
+def png_info(path: Path):
+    ihdr, _ = png_chunks(path)
+    w, h, depth, color, _comp, _filt, _interlace = ihdr
+    return {"width": w, "height": h, "depth": depth, "color": color}
+
+
+def decode_png_rgb(path: Path):
+    """8-bit RGB 비인터레이스 PNG → (w, h, rows[bytearray]). 검사 전용 최소 디코더."""
+    ihdr, idat = png_chunks(path)
+    w, h, depth, color, _comp, _filt, interlace = ihdr
+    if (depth, color, interlace) != (8, 2, 0):
+        return None
+    data = zlib.decompress(idat)
+    bpp = 3
+    stride = w * bpp
+    rows = []
+    prev = bytearray(stride)
+    p = 0
+    for _y in range(h):
+        ft = data[p]
+        p += 1
+        line = bytearray(data[p:p + stride])
+        p += stride
+        if ft == 1:
+            for i in range(bpp, stride):
+                line[i] = (line[i] + line[i - bpp]) & 255
+        elif ft == 2:
+            for i in range(stride):
+                line[i] = (line[i] + prev[i]) & 255
+        elif ft == 3:
+            for i in range(stride):
+                a = line[i - bpp] if i >= bpp else 0
+                line[i] = (line[i] + ((a + prev[i]) >> 1)) & 255
+        elif ft == 4:
+            for i in range(stride):
+                a = line[i - bpp] if i >= bpp else 0
+                b = prev[i]
+                c = prev[i - bpp] if i >= bpp else 0
+                pa = abs(b - c)
+                pb = abs(a - c)
+                pc = abs(a + b - 2 * c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                line[i] = (line[i] + pr) & 255
+        rows.append(line)
+        prev = line
+    return w, h, rows
+
+
+def pixel_at(rows, x, y):
+    return tuple(rows[y][x * 3:x * 3 + 3])
+
+
+class ManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = load_json("manifest.webmanifest")
+
+    def test_manifest_core_fields(self):
+        m = self.manifest
+        self.assertEqual(m["name"], "오시스테 (Oshiste)")
+        self.assertEqual(m["short_name"], "오시스테")
+        self.assertEqual(m["start_url"], "./idol-stay.html")
+        self.assertEqual(m["display"], "standalone")
+        self.assertEqual(m["background_color"], "#FFFDFB")
+        self.assertEqual(m["theme_color"], "#F2789B")
+        self.assertEqual(m.get("scope"), "./")
+        self.assertEqual(m.get("lang"), "ko")
+
+    def test_manifest_icons_exist_with_exact_sizes_and_no_transparency(self):
+        icons = {i["sizes"]: i for i in self.manifest["icons"] if i.get("purpose") == "any"}
+        self.assertIn("192x192", icons)
+        self.assertIn("512x512", icons)
+        self.assertEqual(icons["192x192"]["src"], "assets/icons/icon-192.png")
+        self.assertEqual(icons["512x512"]["src"], "assets/icons/icon-512.png")
+        self.assertTrue(any(i.get("purpose") == "maskable" and i["sizes"] == "512x512"
+                            for i in self.manifest["icons"]))
+        for src, size in (("assets/icons/icon-192.png", 192),
+                          ("assets/icons/icon-512.png", 512),
+                          ("assets/icons/apple-touch-icon.png", 180)):
+            path = ROOT / src
+            self.assertTrue(path.exists(), src)
+            info = png_info(path)
+            self.assertEqual((info["width"], info["height"]), (size, size), src)
+            # color type 2 = RGB(알파 없음) → 투명 여백 0
+            self.assertEqual(info["color"], 2, src)
+            self.assertEqual(info["depth"], 8, src)
+
+    def test_icons_are_opaque_brand_background_with_centered_character(self):
+        bg = (255, 253, 251)  # #FFFDFB
+        for src, size in (("assets/icons/icon-192.png", 192),
+                          ("assets/icons/icon-512.png", 512),
+                          ("assets/icons/apple-touch-icon.png", 180)):
+            decoded = decode_png_rgb(ROOT / src)
+            self.assertIsNotNone(decoded, src)
+            w, h, rows = decoded
+            self.assertEqual((w, h), (size, size), src)
+            # 네 모서리는 정확히 #FFFDFB (투명 여백·다른 배경 없음)
+            for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+                self.assertEqual(pixel_at(rows, x, y), bg, (src, x, y))
+            # 중앙에는 캐릭터가 있다 — 한가운데 픽셀이 배경색과 다르다
+            mid = pixel_at(rows, w // 2, h // 2)
+            self.assertNotEqual(mid, bg, src)
+            # 캐릭터(배경·핑크 받침·프레임보다 어두운 픽셀)의 경계 상자가 이미지 중앙
+            # 정렬돼 있고 아이콘 크기의 절반 이상을 채운다.
+            xs, ys = [], []
+            for y in range(h):
+                row = rows[y]
+                for x in range(w):
+                    r, g, b = row[x * 3], row[x * 3 + 1], row[x * 3 + 2]
+                    if min(r, g, b) < 205:
+                        xs.append(x)
+                        ys.append(y)
+            self.assertTrue(xs, "%s: 캐릭터가 보이지 않는다" % src)
+            cx = (min(xs) + max(xs)) / 2
+            cy = (min(ys) + max(ys)) / 2
+            self.assertLess(abs(cx - w / 2), w * 0.05, (src, cx))
+            self.assertLess(abs(cy - h / 2), h * 0.05, (src, cy))
+            self.assertGreaterEqual(max(xs) - min(xs), w * 0.5, src)
+            self.assertGreaterEqual(max(ys) - min(ys), h * 0.5, src)
+            self.assertLessEqual(max(xs) - min(xs), w * 0.9, src)
+
+    def test_no_service_worker_cache_trap(self):
+        # GitHub Pages 수시 갱신 사이트 — 잘못된 SW 캐시를 남기지 않도록 이번 배포는 SW 를 넣지 않는다.
+        for name in PUBLIC_PAGES + (TEMPLATE,):
+            text = read(name)
+            self.assertNotIn("serviceWorker.register", text, name)
+            self.assertNotIn("navigator.serviceWorker", text, name)
+
+
+class OgImageTests(unittest.TestCase):
+    def test_og_image_dimensions_and_format(self):
+        path = ROOT / "assets/og-image.png"
+        self.assertTrue(path.exists())
+        info = png_info(path)
+        self.assertEqual((info["width"], info["height"]), (1200, 630))
+        self.assertEqual(info["color"], 2)  # RGB(알파 없음)
+        self.assertGreater(path.stat().st_size, 20000)
+
+    def test_og_and_icon_urls_are_served_by_robots(self):
+        rules = {"allow": [], "disallow": []}
+        for raw in read("robots.txt").splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if ":" not in line:
+                continue
+            key, val = [p.strip() for p in line.split(":", 1)]
+            if key.lower() in rules:
+                rules[key.lower()].append(val)
+
+        def allowed(path):
+            best, ok = -1, True
+            for rule in rules["allow"]:
+                if path.startswith(rule) and len(rule) >= best:
+                    best, ok = len(rule), True
+            for rule in rules["disallow"]:
+                if path.startswith(rule) and len(rule) > best:
+                    best, ok = len(rule), False
+            return ok
+
+        for path in ("/oshiste/manifest.webmanifest", "/oshiste/assets/og-image.png",
+                     "/oshiste/assets/icons/icon-192.png", "/oshiste/assets/icons/icon-512.png",
+                     "/oshiste/assets/icons/apple-touch-icon.png"):
+            self.assertTrue(allowed(path), path)
+
+
+class HeadConnectionTests(unittest.TestCase):
+    def _check_head(self, head: str, name: str):
+        self.assertIn('<link rel="manifest" href="manifest.webmanifest">', head, name)
+        self.assertIn('<link rel="apple-touch-icon" sizes="180x180" '
+                      'href="assets/icons/apple-touch-icon.png">', head, name)
+        self.assertIn('<meta name="theme-color" content="#F2789B">', head, name)
+        self.assertIn('<meta property="og:image" content="%s">' % OG_URL, head, name)
+        self.assertIn('<meta name="twitter:image" content="%s">' % OG_URL, head, name)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', head, name)
+        self.assertEqual(head.count('rel="manifest"'), 1, name)
+        self.assertEqual(head.count('name="theme-color"'), 1, name)
+
+    def test_all_public_pages_have_manifest_icon_theme_and_og_image(self):
+        for name in PUBLIC_PAGES:
+            self._check_head(head_of(read(name)), name)
+
+    def test_template_head_has_pwa_and_og_meta(self):
+        head = head_of(read(TEMPLATE))
+        self._check_head(head, TEMPLATE)
+        self.assertIn("<!--IDOL_JSONLD-->", head)
+
+    def test_index_redirect_also_has_pwa_meta(self):
+        head = head_of(read("index.html"))
+        self._check_head(head, "index.html")
+
+    def test_no_page_still_points_og_image_at_old_wordmark(self):
+        for name in PUBLIC_PAGES + ("index.html", TEMPLATE):
+            self.assertNotIn("assets/oshiste-wordmark.png", read(name), name)
+
+
+class InitialRenderOptimizationTests(unittest.TestCase):
+    def setUp(self):
+        self.tpl = read(TEMPLATE)
+        self.page = read("idol-stay.html")
+
+    def test_content_visibility_css_and_pager_markup_in_template_and_page(self):
+        for name, text in ((TEMPLATE, self.tpl), ("idol-stay.html", self.page)):
+            self.assertRegex(text, r"\.ticket:not\(\[hidden\]\)\s*\{\s*content-visibility:\s*auto;",
+                             name)
+            self.assertIn("contain-intrinsic-size: auto 300px;", text, name)
+            self.assertIn('id="pager"', text, name)
+            self.assertIn('id="load-more"', text, name)
+            self.assertIn('data-ko="더 보기" data-ja="もっと見る"', text, name)
+            self.assertIn("const PAGE_SIZE = 40;", text, name)
+            self.assertIn("pageLimit += PAGE_SIZE;", text, name)
+            self.assertIn("function refreshPager()", text, name)
+            self.assertIn("function currentFilterKey()", text, name)
+            self.assertIn("lastFilterKey", text, name)
+
+    def test_pager_labels_ko_ja_are_language_pure(self):
+        for ko, ja in (("더 보기", "もっと見る"),
+                       ("더 보기 (", "もっと見る (残り"),):
+            self.assertIn(ko, self.tpl)
+            self.assertIn(ja, self.tpl)
+        self.assertIn('"더 보기 (" + remaining + "건 남음)"', self.tpl)
+        self.assertIn('"もっと見る (残り" + remaining + "件)"', self.tpl)
+        self.assertIsNone(JA.search("더 보기 (12건 남음)"))
+        self.assertIsNone(HANGUL.search("もっと見る (残り12件)"))
+
+    def test_generated_page_keeps_all_605_cards_in_dom(self):
+        cards = re.findall(r'<article class="ticket[^"]*"', self.page)
+        self.assertEqual(len(cards), 605)
+        # pager 마크업은 카드 목록 밖(#list 바깥) — 카드 DOM 을 건드리지 않는다
+        self.assertLess(self.page.index('id="list"'), self.page.index('id="pager"'))
+        self.assertLess(self.page.index('id="pager"'), self.page.index('</body>'))
+
+    def test_pager_fires_on_filter_change_and_follows_language_toggle(self):
+        # 필터 상태가 바뀌면 40장으로 되돌리고, 언어 전환 때도 버튼 문구를 다시 쓴다.
+        self.assertIn("if (filterKey !== lastFilterKey) {\n        lastFilterKey = filterKey;\n        pageLimit = PAGE_SIZE;\n      }", self.tpl)
+        self.assertIn('if (typeof refreshPager === "function") refreshPager();', self.tpl)
+        # 기존 동작(제휴 스트립 동적 배치·월별 건수·찜 카운트)은 그대로 남아 있다
+        for needle in ("function layoutAffiliateStrips()", "const STRIP_AFTER_POSITIONS = [4, 10, 18];",
+                       "updateMonthCounts();\n      updateChipCounts();",
+                       "ensureChipCounts();\n    syncFavsAndFilter();",
+                       "statFavEl.textContent = String(favCount);",
+                       "emptyEl.hidden = matched > 0;"):
+            self.assertIn(needle, self.tpl, needle)
+
+
+class JsonLdParseTests(unittest.TestCase):
+    def _blocks(self, name):
+        return LD_RE.findall(read(name))
+
+    def test_each_page_has_parseable_json_ld(self):
+        for name in ("idol-stay.html", "venues.html", "top.html"):
+            blocks = self._blocks(name)
+            self.assertEqual(len(blocks), 1, name)
+            doc = json.loads(blocks[0])
+            self.assertEqual(doc.get("@context"), "https://schema.org", name)
+        # 템플릿은 자리표시자로 두고 render_page 가 실제 스크립트를 만든다
+        self.assertNotIn("application/ld+json", read(TEMPLATE))
+        self.assertIn("<!--IDOL_JSONLD-->", read(TEMPLATE))
+
+    def test_idol_stay_jsonld_website_and_top10_real_music_events(self):
+        doc = json.loads(self._blocks("idol-stay.html")[0])
+        graph = doc.get("@graph") or []
+        types = [node.get("@type") for node in graph]
+        self.assertIn("WebSite", types)
+        self.assertIn("ItemList", types)
+        site = next(n for n in graph if n.get("@type") == "WebSite")
+        self.assertEqual(site["url"], BASE + "idol-stay.html")
+        self.assertEqual(site["name"], "오시스테 (Oshiste)")
+        self.assertIn("推しステ", site["alternateName"])
+        self.assertEqual(site["inLanguage"], ["ko", "ja"])
+
+        lst = next(n for n in graph if n.get("@type") == "ItemList")
+        self.assertLessEqual(lst["numberOfItems"], 10)
+        self.assertEqual(lst["numberOfItems"], len(lst["itemListElement"]))
+        self.assertEqual([e["position"] for e in lst["itemListElement"]],
+                         list(range(1, lst["numberOfItems"] + 1)))
+
+        planner = {e["id"]: e for e in load_json("data/idol_planner_events.json")["events"]}
+        top_doc = load_json("data/oshiste_top10.json")
+        top_by_id = {e["eventId"]: e for e in top_doc["events"]}
+        top_ids = list(top_by_id)
+        seen = set()
+        for entry in lst["itemListElement"]:
+            ev = entry["item"]
+            self.assertEqual(ev["@type"], "MusicEvent")
+            self.assertTrue(ev["@id"].startswith(BASE + "idol-stay.html#event-"))
+            eid = ev["@id"].rsplit("#event-", 1)[1]
+            self.assertIn(eid, planner, eid)  # 실제 idol_planner_events.json 기반
+            self.assertIn(eid, top_ids, eid)
+            self.assertNotIn(eid, seen)
+            seen.add(eid)
+            real = top_by_id[eid]
+            self.assertEqual(ev["name"], idol._jsonld_event_name(real), eid)
+            self.assertTrue(ev["startDate"].startswith(real["start"]), eid)
+            self.assertTrue(ev["endDate"].startswith(real["end"]), eid)
+            self.assertEqual(ev["location"]["@type"], "MusicVenue")
+            self.assertEqual(ev["location"]["name"], real["venueKo"], eid)
+            self.assertEqual(ev["performer"]["name"], real["artistKo"], eid)
+            self.assertEqual(ev["eventAttendanceMode"],
+                             "https://schema.org/OfflineEventAttendanceMode")
+            self.assertEqual(ev["eventStatus"], "https://schema.org/EventScheduled")
+            self.assertEqual(planner[eid]["start"], real["start"], eid)
+        self.assertEqual(len(seen), 10)
+
+    def test_venues_jsonld_lists_20_real_event_venues_with_addresses(self):
+        doc = json.loads(self._blocks("venues.html")[0])
+        self.assertEqual(doc["@type"], "ItemList")
+        venues = load_json("data/venue_guides.json")["venues"]
+        self.assertEqual(doc["numberOfItems"], 20)
+        self.assertEqual(len(doc["itemListElement"]), 20)
+        self.assertEqual([e["position"] for e in doc["itemListElement"]], list(range(1, 21)))
+        self.assertEqual([e["item"]["name"] for e in doc["itemListElement"]],
+                         [v["nameKo"] for v in venues])
+        for entry, real in zip(doc["itemListElement"], venues):
+            ev = entry["item"]
+            self.assertEqual(ev["@type"], "EventVenue")
+            self.assertEqual(ev["url"], real["officialUrl"])
+            self.assertEqual(ev["alternateName"], real["nameJa"])
+            addr = ev["address"]
+            self.assertEqual(addr["@type"], "PostalAddress")
+            self.assertEqual(addr["addressCountry"], "JP")
+            m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", real["addressKo"])
+            if m:
+                self.assertEqual(addr["postalCode"], m.group(1))
+                self.assertEqual(addr["streetAddress"], m.group(2))
+            else:
+                self.assertEqual(addr["streetAddress"], real["addressKo"])
+                self.assertNotIn("postalCode", addr)
+            # 회장 이름·주소는 실제 값 그대로 (가짜 데이터 없음)
+            self.assertTrue(ev["name"] and addr["streetAddress"])
+        self.assertEqual(len({e["item"]["name"] for e in doc["itemListElement"]}), 20)
+
+    def test_top_jsonld_lists_10_real_music_events_with_dates_and_venues(self):
+        doc = json.loads(self._blocks("top.html")[0])
+        self.assertEqual(doc["@type"], "ItemList")
+        top_events = load_json("data/oshiste_top10.json")["events"]
+        self.assertEqual(doc["numberOfItems"], 10)
+        self.assertEqual(len(doc["itemListElement"]), 10)
+        self.assertEqual([e["position"] for e in doc["itemListElement"]], list(range(1, 11)))
+        for entry, real in zip(doc["itemListElement"], top_events):
+            ev = entry["item"]
+            self.assertEqual(ev["@type"], "MusicEvent")
+            self.assertEqual(ev["@id"], BASE + "top.html#event-" + real["eventId"])
+            self.assertEqual(ev["name"], idol._jsonld_event_name(real))
+            self.assertTrue(ev["startDate"].startswith(real["start"]), real["eventId"])
+            self.assertTrue(ev["endDate"].startswith(real["end"]), real["eventId"])
+            self.assertEqual(ev["location"]["name"], real["venueKo"])
+            self.assertEqual(ev["performer"]["name"], real["artistKo"])
+            self.assertRegex(ev["startDate"], r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:00\+09:00)?$")
+            if real.get("detailUrl"):
+                self.assertEqual(ev["url"], real["detailUrl"])
+            else:
+                self.assertNotIn("url", ev)
+
+    def test_json_ld_ko_strings_have_no_japanese_characters(self):
+        # 한국어 페이지의 구조화 데이터 값에 일본어가 섞이지 않는다(브랜드 alternateName 은 예외).
+        for name in ("idol-stay.html", "top.html"):
+            doc = json.loads(self._blocks(name)[0])
+            for path, s in walk_strings(doc):
+                if "alternateName" in path:
+                    continue
+                self.assertIsNone(JA.search(s), (name, path, s))
+        doc = json.loads(self._blocks("venues.html")[0])
+        for path, s in walk_strings(doc):
+            if "alternateName" in path:
+                continue
+            self.assertIsNone(JA.search(s), ("venues", path, s))
+
+    def test_public_safety_guard_clean_for_new_pages(self):
+        for name in ("idol-stay.html", "venues.html", "top.html", TEMPLATE):
+            self.assertEqual(idol.public_safety_violations(read(name)), [], name)
+
+
+class JsonLdRegenerationTests(unittest.TestCase):
+    def test_static_pages_match_generators_and_sync_marks(self):
+        top_doc = load_json("data/oshiste_top10.json")
+        venue_doc = load_json("data/venue_guides.json")
+        top_html = read("top.html")
+        venues_html = read("venues.html")
+        # 마커 블록 안이 생성기 출력과 정확히 일치 → 재생성해도 그대로 유지된다
+        self.assertIn(MARK_START % "top", top_html)
+        self.assertIn(MARK_END % "top", top_html)
+        self.assertIn(idol.build_top_jsonld(top_doc), top_html)
+        self.assertIn(MARK_START % "venues", venues_html)
+        self.assertIn(MARK_END % "venues", venues_html)
+        self.assertIn(idol.build_venues_jsonld(venue_doc), venues_html)
+        # 이미 최신이면 update_static_jsonld 는 아무것도 바꾸지 않는다
+        self.assertEqual(idol.update_static_jsonld(top_doc, venue_doc), [])
+
+    def test_update_static_jsonld_rewrites_stale_block(self):
+        top_doc = load_json("data/oshiste_top10.json")
+        changed = dict(top_doc)
+        changed["events"] = top_doc["events"][:3]
+        html = ("<head>\n  " + MARK_START % "top" + "\n  <script type=\"application/ld+json\">"
+                "{}</script>\n  " + MARK_END % "top" + "\n</head>")
+        new_html = idol._replace_jsonld_block(html, "top", idol.build_top_jsonld(changed))
+        self.assertIn(idol.build_top_jsonld(changed), new_html)
+        self.assertNotIn("{}</script>", new_html)
+        doc = json.loads(LD_RE.search(new_html).group(1))
+        self.assertEqual(doc["numberOfItems"], 3)
+
+    def test_render_page_injects_json_ld_from_jsonld_events(self):
+        template = read(TEMPLATE)
+        events = [{
+            "id": "ev-1", "cat": "kpop", "catLabel": "K-POP", "region": "osaka", "regionLabel": "난바",
+            "nook": True, "artist": "ARTIST", "tour": "TOUR", "venue": "VENUE",
+            "start": "2027-01-03", "end": "2027-01-03", "dateLabel": "2027.1.3(일)",
+            "time": "18:00", "ticketNote": "note", "tipTitle": "tip", "tip": "tip",
+            "transit": "transit", "overlapNote": None,
+            "stay": {"mode": "fixed", "checkin": "2027-01-03", "checkout": "2027-01-04",
+                     "nights": 1, "adults": 2},
+            "searchQuery": "Namba Osaka Japan", "search": "artist tour venue",
+        }]
+        av = [{"id": "ev-1", "status": "na", "stay": events[0]["stay"],
+               "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"}]
+        page = idol.render_page(template, events, av, datetime.date(2026, 12, 22),
+                                "2026-12-22 10:00 JST")
+        self.assertNotIn("<!--IDOL_JSONLD-->", page)
+        blocks = LD_RE.findall(page)
+        self.assertEqual(len(blocks), 1)
+        doc = json.loads(blocks[0])
+        graph = doc["@graph"]
+        self.assertEqual([n["@type"] for n in graph], ["WebSite", "ItemList"])
+        item = graph[1]["itemListElement"][0]["item"]
+        self.assertEqual(item["@type"], "MusicEvent")
+        self.assertEqual(item["name"], "ARTIST — TOUR")
+        self.assertEqual(item["location"]["name"], "VENUE")
+        self.assertEqual(item["startDate"], "2027-01-03")
+        self.assertEqual(idol.public_safety_violations(page), [])
+
+    def test_jsonld_script_escapes_html_breakers(self):
+        script = idol._jsonld_script({"name": "</script><b>&x", "n": 1})
+        self.assertEqual(script.count("</script>"), 1)
+        body = script[len('<script type="application/ld+json">'):-len("</script>")]
+        self.assertNotIn("<", body)
+        self.assertEqual(json.loads(body)["name"], "</script><b>&x")
+
+
+if __name__ == "__main__":
+    unittest.main()

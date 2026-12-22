@@ -37,7 +37,9 @@ git add miniapp data/idol_events.json data/idol_events_i18n.json data/idol_korea
         idol-stay.html config/idol_stay_template.html scripts/sync_idol_stay.py scripts/idol_from_miniapp.py \
         data/idol_planner_events.json planner.html assets/planner.js assets/planner.css \
         scripts/publish_idol.sh tests/test_miniapp_sync.py tests/test_idol_stay.py \
-        assets/oshiste-mark.png assets/oshiste-wordmark.png assets/team-card.js \
+        assets/oshiste-mark.png assets/oshiste-wordmark.png assets/team-card.js assets/og-image.png assets/icons \
+        scripts/build_oshiste_assets.py manifest.webmanifest \
+        planner.html venues.html top.html index.html \
         board.html shop.html groupbuy.html legal.html ads.html robots.txt sitemap.xml
 git commit -m "$MSG" || echo "publish_idol: no web changes to commit"
 git pull --rebase --autostash origin main

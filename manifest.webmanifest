@@ -1,0 +1,33 @@
+{
+  "name": "오시스테 (Oshiste)",
+  "short_name": "오시스테",
+  "description": "아이돌 공연 일정과 난바 추천 숙소 빈방을 한 화면에서 대조하는 공연·숙소 가이드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./idol-stay.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDFB",
+  "theme_color": "#F2789B",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

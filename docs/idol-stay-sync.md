@@ -103,6 +103,17 @@
 - 날짜·장소 2열(`.meta-grid`)은 카드가 넉넉히 넓을 때만 유지한다(600~759px 단일 컬럼 · 1040px~ 와이드 2컬럼).
   좁은 모바일(≤599px)에서는 날짜·장소가 세로 1열로 쌓이고 `.nw` 날짜 스팬도 필요하면 줄바꿈해
   긴 날짜 범위(예: `PINGU™ × PEZ` 팝업)가 회장 칼럼과 겹치지 않는다.
+- **초기 표시 최적화**: 605장 카드는 DOM에 그대로 두고, 필터 결과 상위 40장만 먼저 보여준다(`#pager` ·
+  `더 보기 (N건 남음)` / `もっと見る (残りN件)` 버튼이 40장씩 펼침). 검색·월별 탭·카테고리·지역·형식·오시·찜·
+  자동 수집/팬 제보 필터가 바뀌면 첫 40장으로 되돌아가고, 제휴 스트립은 보이는 카드 기준 4·10·18번째 뒤에 그대로 배치된다.
+  화면 밖 카드는 CSS `content-visibility: auto` + `contain-intrinsic-size: auto 300px`로 레이아웃·페인트를 건너뛴다.
+- **PWA**: 루트 `manifest.webmanifest`(standalone · `#FFFDFB` · `#F2789B`)와 `assets/icons/` 의 192·512·apple-touch(180)
+  아이콘을 모든 공개 페이지 `<head>`에 연결한다(`rel="manifest"` · `rel="apple-touch-icon"` · `theme-color`).
+  GitHub Pages 수시 갱신 사이트라 서비스 워커는 넣지 않는다. 아이콘·공유 썸네일은 `python3 scripts/build_oshiste_assets.py`로 다시 만든다.
+- **공유 썸네일 · JSON-LD**: 모든 공개 페이지의 `og:image`/`twitter:image`는 `assets/og-image.png`(1200×630) 하나로 통일한다.
+  `idol-stay.html` 은 `WebSite` + 대표 대형 공연 `MusicEvent` 최대 10건, `top.html` 은 `MusicEvent` 10건 `ItemList` 를
+  `render_page`·`update_static_jsonld` 가 실제 데이터로 생성한다. `venues.html` 은 회장 20곳 `EventVenue` `ItemList`
+  (마커 `<!-- OSHISTE_JSONLD_START:venues -->` 안을 `sync_idol_stay.py` 가 최신 `data/venue_guides.json` 으로 갱신).
 
 ## 로컬 실행
 
