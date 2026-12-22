@@ -1249,9 +1249,158 @@ def room_booking_url(base_url: str, ci, co, adults: int) -> str:
     return "%s?check_in=%s&check_out=%s&adults=%d" % (base_url, ci.isoformat(), co.isoformat(), adults)
 
 
-def search_url(query: str, ci, co, adults: int) -> str:
-    return "https://www.airbnb.co.kr/s/%s/homes?checkin=%s&checkout=%s&adults=%d" % (
-        quote(query), ci.isoformat(), co.isoformat(), adults)
+# Airbnb 숙소 검색 — 오사카 난바 연계(nook)만 난바를 유지하고, 그 외 원정지는
+# 그 공연 도시·회장 권역으로 정확히 검색한다. 'Japan'(일본 전역)·오사카 폴백 금지.
+AIRBNB_HOSTS = {"ko": "www.airbnb.co.kr", "ja": "www.airbnb.jp"}
+AIRBNB_CITY_QUERIES = {
+    "tokyo": "Tokyo--Japan",
+    "yokohama": "Yokohama--Kanagawa--Japan",
+    "kawasaki": "Kawasaki--Kanagawa--Japan",
+    "saitama": "Saitama--Japan",
+    "chiba": "Chiba--Japan",
+    "kobe": "Kobe--Hyogo--Japan",
+    "nagoya": "Nagoya--Aichi--Japan",
+    "aichi": "Nagoya--Aichi--Japan",
+    "fukuoka": "Fukuoka--Japan",
+    "sapporo": "Sapporo--Hokkaido--Japan",
+    "kyoto": "Kyoto--Japan",
+    "okinawa": "Okinawa--Japan",
+    "sendai": "Sendai--Miyagi--Japan",
+    "miyagi": "Sendai--Miyagi--Japan",
+    "takamatsu": "Takamatsu--Kagawa--Japan",
+    "shizuoka": "Shizuoka--Japan",
+    "oita": "Oita--Japan",
+    "kanazawa": "Kanazawa--Ishikawa--Japan",
+    "seoul": "Seoul--South-Korea",
+    "busan": "Busan--South-Korea",
+}
+# 회장 이름에서 도시가 드러나는 경우(지역 필드가 넓게 잡힌 포털·기타 일정 보정)
+AIRBNB_AREA_RULES = (
+    (re.compile(r"横浜|yokohama|みなとみらい", re.I), "Yokohama--Kanagawa--Japan"),
+    (re.compile(r"川崎|kawasaki", re.I), "Kawasaki--Kanagawa--Japan"),
+    (re.compile(r"幕張|makuhari|海浜幕張|ららアリーナ|船橋|funabashi", re.I), "Chiba--Japan"),
+    (re.compile(r"千葉|chiba", re.I), "Chiba--Japan"),
+    (re.compile(r"さいたま|saitama|大宮", re.I), "Saitama--Japan"),
+    (re.compile(r"札幌|sapporo", re.I), "Sapporo--Hokkaido--Japan"),
+    (re.compile(r"名古屋|nagoya|金山|kanayama|アスナル|バンテリン|矢場町|新栄|今池", re.I), "Nagoya--Aichi--Japan"),
+    (re.compile(r"sound space deep|theater\s*zone|シアター\s*zone|fj\s*theatre|reny\s*limited|jammin", re.I), "Nagoya--Aichi--Japan"),
+    (re.compile(r"福岡|fukuoka|博多|hakata|天神|tenjin|paypay|スカラエスパシオ|masurao|みずほ", re.I), "Fukuoka--Japan"),
+    (re.compile(r"神戸|kobe|三宮|sannomiya|ハーバー|harbor|メリケン|meriken|glion|tottei|world memorial", re.I), "Kobe--Hyogo--Japan"),
+    (re.compile(r"尼崎|amagasaki", re.I), "Amagasaki--Hyogo--Japan"),
+    (re.compile(r"京都|kyoto", re.I), "Kyoto--Japan"),
+    (re.compile(r"沖縄|okinawa", re.I), "Okinawa--Japan"),
+    (re.compile(r"仙台|sendai|宮城|miyagi", re.I), "Sendai--Miyagi--Japan"),
+    (re.compile(r"高松|takamatsu|香川", re.I), "Takamatsu--Kagawa--Japan"),
+    (re.compile(r"静岡|shizuoka", re.I), "Shizuoka--Japan"),
+    (re.compile(r"大分|oita", re.I), "Oita--Japan"),
+    (re.compile(r"金沢|kanazawa", re.I), "Kanazawa--Ishikawa--Japan"),
+)
+# 도쿄 23구 권역 — 회장 이름에서 동네를 확인할 수 있을 때만 (아니면 Tokyo--Japan)
+AIRBNB_TOKYO_AREAS = (
+    (re.compile(r"渋谷|shibuya|道玄坂|deseo", re.I), "Shibuya--Tokyo--Japan"),
+    (re.compile(r"新宿|shinjuku", re.I), "Shinjuku--Tokyo--Japan"),
+    (re.compile(r"秋葉原|akihabara|神田和泉町|aoharium", re.I), "Akihabara--Tokyo--Japan"),
+    (re.compile(r"池袋|ikebukuro", re.I), "Ikebukuro--Tokyo--Japan"),
+    (re.compile(r"吉祥寺|kichijoji", re.I), "Kichijoji--Tokyo--Japan"),
+    (re.compile(r"下北沢|shimokitazawa", re.I), "Shimokitazawa--Tokyo--Japan"),
+    (re.compile(r"大塚|otsuka", re.I), "Otsuka--Tokyo--Japan"),
+    (re.compile(r"高田馬場|takadanobaba", re.I), "Takadanobaba--Tokyo--Japan"),
+    (re.compile(r"初台|hatsudai", re.I), "Hatsudai--Tokyo--Japan"),
+    (re.compile(r"代官山|daikanyama", re.I), "Daikanyama--Tokyo--Japan"),
+    (re.compile(r"恵比寿|ebisu", re.I), "Ebisu--Tokyo--Japan"),
+    (re.compile(r"浅草|asakusa", re.I), "Asakusa--Tokyo--Japan"),
+    (re.compile(r"六本木|roppongi", re.I), "Roppongi--Tokyo--Japan"),
+    (re.compile(r"表参道|omotesando", re.I), "Omotesando--Tokyo--Japan"),
+    (re.compile(r"有明|ariake", re.I), "Ariake--Tokyo--Japan"),
+    (re.compile(r"東京ドーム|tokyo\s*dome|水道橋", re.I), "Suidobashi--Tokyo--Japan"),
+)
+AIRBNB_REGION_FALLBACKS = {
+    "tokyo": "Tokyo--Japan",
+    "kobe": "Kobe--Hyogo--Japan",
+}
+_AIRBNB_KOREA_BY_CITY = {"서울": "Seoul--South-Korea", "ソウル": "Seoul--South-Korea",
+                         "seoul": "Seoul--South-Korea", "부산": "Busan--South-Korea",
+                         "釜山": "Busan--South-Korea", "プサン": "Busan--South-Korea",
+                         "busan": "Busan--South-Korea"}
+_AIRBNB_OSAKA_RE = re.compile(r"osaka|namba|shinsaibashi|umeda|amerikamura|kyocera", re.I)
+_AIRBNB_GENERIC = {"", "japan", "日本", "jp", "jpn"}
+
+
+def _airbnb_event_text(ev: dict) -> str:
+    # region 필드는 넣지 않는다 — 지역이 'kobe'/'tokyo'처럼 넓을 때 회장 동네(尼崎·横浜 등)를 가리지 않게.
+    bits = []
+    for k in ("venue", "venueJa", "venueKo", "venueQuery", "city", "regionLabel"):
+        v = ev.get(k)
+        if v:
+            bits.append(str(v))
+    return " ".join(bits)
+
+
+def airbnb_search_query(ev: dict) -> str:
+    """공연 지역에 맞는 Airbnb 검색 지역 문자열.
+
+    - 오사카 난바 연계(nook=True · region=osaka) 공연은 기존 오사카 검색어를 그대로 유지.
+    - 서울·부산 K-POP 은 각 도시 권역(Seoul--South-Korea / Busan--South-Korea).
+    - 그 외 오사카 밖 원정은 이미 회장·도시가 들어간 정확한 검색어면 그대로 두고,
+      'Japan'(일본 전역)처럼 부정확하면 공연 도시·회장 권역으로 다시 만든다.
+      오사카/난바나 일본 전역으로의 폴백은 절대 쓰지 않는다.
+    """
+    region = str(ev.get("region") or "").strip().lower()
+    nook = bool(ev.get("nook"))
+    q = str(ev.get("searchQuery") or "").strip()
+    if region == "osaka" and nook:
+        return q or "Namba Osaka Japan"
+    city = str(ev.get("city") or "").strip().lower()
+    if region == "korea" or city in ("seoul", "busan"):
+        if city in ("seoul", "busan"):
+            return AIRBNB_CITY_QUERIES[city]
+        for lbl in ("regionLabel", "regionKo", "regionJa"):
+            val = str(ev.get(lbl) or "").strip()
+            if val in _AIRBNB_KOREA_BY_CITY:
+                return _AIRBNB_KOREA_BY_CITY[val]
+            if val.lower() in _AIRBNB_KOREA_BY_CITY:
+                return _AIRBNB_KOREA_BY_CITY[val.lower()]
+        text = _airbnb_event_text(ev)
+        if re.search(r"busan|부산|釜山|プサン", text, re.I):
+            return "Busan--South-Korea"
+        return "Seoul--South-Korea"
+    # 이미 회장·도시가 들어간 정확한 검색어(큐레이션·대형 공연·페스티벌)는 유지
+    if q and q.lower() not in _AIRBNB_GENERIC and not _AIRBNB_OSAKA_RE.search(q):
+        return q
+    text = _airbnb_event_text(ev)
+    if city and city in AIRBNB_CITY_QUERIES:
+        return AIRBNB_CITY_QUERIES[city]
+    for rx, query in AIRBNB_AREA_RULES:
+        if rx.search(text):
+            return query
+    if region == "tokyo":
+        for rx, query in AIRBNB_TOKYO_AREAS:
+            if rx.search(text):
+                return query
+    if region in AIRBNB_REGION_FALLBACKS:
+        return AIRBNB_REGION_FALLBACKS[region]
+    lbl = str(ev.get("regionLabel") or "").strip()
+    if lbl in _AIRBNB_KOREA_BY_CITY:
+        return _AIRBNB_KOREA_BY_CITY[lbl]
+    # 마지막 수단: 회장 이름 자체(일본어 원문) — 일본 전역 검색으로는 떨어지지 않는다.
+    venue = str(ev.get("venueJa") or ev.get("venue") or "").strip()
+    if venue and not has_ko(venue):
+        return venue
+    return AIRBNB_REGION_FALLBACKS.get(region, "Tokyo--Japan")
+
+
+def search_url(query: str, ci, co, adults: int, lang: str = "ko") -> str:
+    host = AIRBNB_HOSTS.get(lang, AIRBNB_HOSTS["ko"])
+    return "https://%s/s/%s/homes?checkin=%s&checkout=%s&adults=%d" % (
+        host, quote(query), ci.isoformat(), co.isoformat(), adults)
+
+
+def airbnb_ja_url(url: str) -> str:
+    """KO(airbnb.co.kr) 검색 URL → JA 모드(airbnb.jp) URL."""
+    s = str(url or "")
+    if s.startswith("https://www.airbnb.co.kr/"):
+        return "https://www.airbnb.jp/" + s[len("https://www.airbnb.co.kr/"):]
+    return s
 
 
 def _free_entry(room: dict, base_url: str, ci, co, adults: int) -> dict:
@@ -1292,7 +1441,7 @@ def build_availability(events: list, rooms: list, source: str, avail, today: dat
                 rec["freeCount"] = len(free)
                 rec["freeRooms"] = free
                 rec["bookingUrl"] = free[0]["bookingUrl"] if free else None
-        rec["nearbySearchUrl"] = search_url(ev.get("searchQuery") or ev["venue"], ci, co, adults)
+        rec["nearbySearchUrl"] = search_url(airbnb_search_query(ev), ci, co, adults)
         out.append(rec)
     return out
 
@@ -1328,7 +1477,7 @@ def build_availability_preserved(events: list, rooms: list, today: datetime.date
                 rec["status"] = "ended"
             else:
                 rec["status"] = "unknown"
-        rec["nearbySearchUrl"] = search_url(ev.get("searchQuery") or ev["venue"], ci, co, adults)
+        rec["nearbySearchUrl"] = search_url(airbnb_search_query(ev), ci, co, adults)
         out.append(rec)
     return out
 
@@ -2129,9 +2278,11 @@ def _portal_to_event(rec: dict) -> dict:
         "overlapNote": None,
         "stay": {"mode": "fixed", "checkin": rec["date"],
                  "checkout": (day + datetime.timedelta(days=1)).isoformat(), "nights": 1, "adults": 2},
-        "searchQuery": "Namba Osaka Japan" if region == "osaka" else "Japan",
+        "searchQuery": "",
         "search": " ".join([title, venue] + lineup).lower(),
     }
+    # 오사카 밖 포털 공연: 회장·지역에서 도시 권역을 정확히 잡는다('Japan' 전역 폴백 금지)
+    ev["searchQuery"] = airbnb_search_query(ev)
     if rec.get("ticketLinks"):
         ev["ticketLinks"] = rec["ticketLinks"]
     if rec.get("drink"):
@@ -2304,9 +2455,10 @@ def load_user_events(today: datetime.date) -> list:
             "stay": {"mode": "fixed", "checkin": d,
                      "checkout": (day + datetime.timedelta(days=1)).isoformat(),
                      "nights": 1, "adults": 2},
-            "searchQuery": "Namba Osaka Japan" if region == "osaka" else "Japan",
+            "searchQuery": "",
             "search": " ".join([artist, title, venue, "팬제보"]).lower(),
         }
+        ev["searchQuery"] = airbnb_search_query(ev)
         if ticket_links:
             ev["ticketLinks"] = ticket_links
         out.append(ev)
@@ -2934,8 +3086,13 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
         mem = row.get("members")
         if isinstance(mem, list):
             given_ko = prof.get("membersKo")
-            if (isinstance(given_ko, list) and given_ko
-                    and all(isinstance(x, str) and x.strip() and not has_ja(x) for x in given_ko)):
+            # 독음이 확정되지 않아 원문 이름을 그대로 폴백하는 멤버(예: 天ヶ瀬りあ, 瑚々)는
+            # 같은 자리의 원문 이름과 정확히 같을 때만 허용한다. 추측 음역으로 덮지 않는다.
+            ko_ok = (isinstance(given_ko, list) and len(given_ko) == len(mem)
+                     and all(isinstance(x, str) and x.strip() for x in given_ko)
+                     and all((not has_ja(x)) or x.strip() == str(m).strip()
+                             for x, m in zip(given_ko, mem)))
+            if ko_ok:
                 row["membersKo"] = [x.strip() for x in given_ko]
             elif any(has_ja(str(m)) for m in mem):
                 row["membersKo"] = [ja_to_ko(str(m)) for m in mem]
@@ -3310,20 +3467,29 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
             '옆 버튼으로 주변 숙소를 볼 수 있어.</div>' % esc(span))
 
 
+def _airbnb_href_attrs(url: str) -> str:
+    """Airbnb 검색 앵커 href — KO(airbnb.co.kr) 기본 + JA 모드용 data-ja-href(airbnb.jp)."""
+    ko = esc(url)
+    ja = esc(airbnb_ja_url(url))
+    return 'href="%s" data-ko-href="%s" data-ja-href="%s"' % (ko, ko, ja)
+
+
 def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
     eid = esc(ev["id"])
     nights = av["stay"]["nights"]
-    nearby = esc(av["nearbySearchUrl"])
+    nearby_raw = av["nearbySearchUrl"]
+    nearby_attrs = _airbnb_href_attrs(nearby_raw)
     detail = '<button class="btn-detail" type="button" data-toggle="%s">상세 · 팁</button>' % eid
     if _is_korea_event(ev):
-        # 🇰🇷 서울·부산 K-POP 은 난바 숙소 빈방 연계 대상(na)이 아니므로 Airbnb 버튼을 그리지 않고
-        # 공식 티켓 버튼만 둔다. 지도·리스트·캘린더(.ics)는 카드 공통 봴리로 그대로 쓴다.
+        # 🇰🇷 서울·부산 K-POP 은 난바 숙소 빈방 연계 대상(na)이 아니다 —
+        # 누쿠하우스 빈방 블록 대신 공식 티켓 버튼과 그 도시(서울/부산) Airbnb 검색 버튼만 둔다.
+        parts = [detail]
         ticket_url = korea_ticket_url(ev)
-        if not ticket_url:
-            return detail
-        return (detail + "\n"
-                '            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer" '
-                'data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>' % esc(ticket_url))
+        if ticket_url:
+            parts.append('            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer" '
+                         'data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>' % esc(ticket_url))
+        parts.append('            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
+        return "\n".join(parts)
     status = av["status"]
     if status == "open":
         if mini:
@@ -3333,14 +3499,14 @@ def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False)
                     % (esc(av["bookingUrl"]), av["freeCount"]))
         return (detail + "\n"
                 '            <a class="btn-airbnb nook-direct" href="%s">★ 추천 숙소 (%d실 가능)</a>\n'
-                '            <a class="btn-airbnb sub-search" href="%s">주변 검색</a>'
-                % (esc(av["bookingUrl"]), av["freeCount"], nearby))
+                '            <a class="btn-airbnb sub-search" %s>주변 검색</a>'
+                % (esc(av["bookingUrl"]), av["freeCount"], nearby_attrs))
     if status == "full":
         return (detail + "\n"
                 '            <span class="btn-airbnb full-badge">추천 숙소 마감</span>\n'
-                '            <a class="btn-airbnb" href="%s">에어비앤비 (%d박)</a>' % (nearby, nights))
+                '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
     return (detail + "\n"
-            '            <a class="btn-airbnb" href="%s">에어비앤비 (%d박)</a>' % (nearby, nights))
+            '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
 
 
 def date_label_html(label: str) -> str:
@@ -3641,9 +3807,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
 
     alt_btn = ""
     if nights > 1 and not mini and not is_korea:
-        alt_url = search_url(ev.get("searchQuery") or ev["venue"], ci, ci + datetime.timedelta(days=1), 2)
-        alt_btn = ('<a class="btn-airbnb alt" href="%s">첫날 1박 (%s)</a>\n            '
-                   % (esc(alt_url), md(ci)))
+        alt_url = search_url(airbnb_search_query(ev), ci, ci + datetime.timedelta(days=1), 2)
+        alt_btn = ('<a class="btn-airbnb alt" href="%s" data-ko-href="%s" data-ja-href="%s">첫날 1박 (%s)</a>\n            '
+                   % (esc(alt_url), esc(alt_url), esc(airbnb_ja_url(alt_url)), md(ci)))
 
     map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
                               city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
@@ -4535,6 +4701,10 @@ def main(argv=None) -> int:
                 print("IDOL_FESTIVALS error %s" % type(exc).__name__)
         print("IDOL_FESTIVALS kept=%d dropped=%d total=%d" % (
             festivals_report["festivals_kept"], festivals_report["festivals_dropped"], len(events)))
+
+        # Airbnb 숙소 검색어 정규화 — 오사카 난바 연계는 그대로, 오사카 밖 원정은 그 공연 도시·회장 권역으로.
+        for ev in events:
+            ev["searchQuery"] = airbnb_search_query(ev)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

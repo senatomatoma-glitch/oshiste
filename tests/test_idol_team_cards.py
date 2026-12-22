@@ -194,28 +194,41 @@ class TeamProfileMergeTests(unittest.TestCase):
                 total += 1
                 self.assertFalse(idol.has_ja(m.get("nameKo", "")), (team["name"], m))
                 self.assertFalse(idol.has_ko(m.get("name", "")), (team["name"], m))
-                self.assertTrue(m["photo"].startswith("assets/teams/"), m)
-                self.assertTrue((ROOT / m["photo"]).is_file(), m)
+                # 사진이 확인된 멤버만 photo 를 갖는다(미확인 멤버는 아바타 폴백 — 추측 사진 금지).
+                if "photo" in m:
+                    self.assertTrue(m["photo"].startswith("assets/teams/"), m)
+                    self.assertTrue((ROOT / m["photo"]).is_file(), m)
                 for k in ("xUrl", "tiktokUrl", "instagramUrl"):
                     if m.get(k):
                         self.assertTrue(m[k].startswith("https://"), (team["name"], k, m[k]))
         self.assertGreaterEqual(teams, 26)
         self.assertGreaterEqual(total, 106)
+        # 배치2 병합 후: 멤버 프로필 82팀 · 357명(사진 356명 — おちゃメンタル☆パーティー おちゃめぼしくん 1명 사진 없음)
+        self.assertEqual(teams, 82)
+        self.assertEqual(total, 357)
+        photos = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("photo"))
+        self.assertEqual(photos, 356)
 
     def test_profile_rows_are_pure_language(self):
+        # 독음 미확정(天ヶ瀬りあ, 瑚々)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용
+        fallback_ok = 0
         for row in self.profiles["teams"]:
             name = row["name"]
             self.assertFalse(idol.has_ja(row.get("bio", "")), (name, "bio"))
             self.assertFalse(idol.has_ko(row.get("bioJa", "")), (name, "bioJa"))
             self.assertFalse(idol.has_ko(row.get("base", "")), (name, "base"))
             self.assertFalse(idol.has_ja(row.get("baseKo", "")), (name, "baseKo"))
-            for x in (row.get("membersKo") or []):
-                self.assertFalse(idol.has_ja(x), (name, "membersKo", x))
-            for x in (row.get("members") if isinstance(row.get("members"), list) else []):
+            mem = row.get("members") if isinstance(row.get("members"), list) else []
+            for i, x in enumerate(row.get("membersKo") or []):
+                if idol.has_ja(x):
+                    self.assertTrue(i < len(mem) and x.strip() == str(mem[i]).strip(), (name, "membersKo", x))
+                    fallback_ok += 1
+            for x in mem:
                 self.assertFalse(idol.has_ko(x), (name, "members", x))
             for m in (row.get("memberProfiles") or []):
                 self.assertFalse(idol.has_ja(m.get("nameKo", "")), (name, "memberProfiles", m))
                 self.assertFalse(idol.has_ko(m.get("name", "")), (name, "memberProfiles", m))
+        self.assertEqual(fallback_ok, 2)
 
     def test_contact_links_merged_and_bad_links_excluded(self):
         with_links = [t for t in self.teams_doc["teams"] if t.get("links")]
@@ -287,20 +300,119 @@ class TeamProfileMergeTests(unittest.TestCase):
         self.assertIn("border-radius: 50%", css)
 
 
+class Batch2ProfileMergeTests(unittest.TestCase):
+    """2026-12-22 배치2 병합 검증(ENVY PARANOID + 신규 56팀 · 그룹사진 55 · 멤버사진 250)."""
+
+    def setUp(self):
+        self.profiles_doc = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        self.teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        self.p_by = {idol._norm_name(r["name"]): r for r in self.profiles_doc["teams"]}
+        self.t_by = {idol._norm_name(t["name"]): t for t in self.teams_doc["teams"]}
+
+    def test_batch2_new_teams_have_group_photo_bio_members(self):
+        for name in ("MIRA DOLL", "Sweet Alley", "More Sisters", "YUGUREMI", "Qu♡Aly",
+                     "おちゃメンタル☆パーティー", "いつかの夜に僕たちが、", "アクアリウム。",
+                     "てんぽぷりも♪", "ふぇありーているず！"):
+            key = idol._norm_name(name)
+            team = self.t_by[key]
+            self.assertTrue(team.get("photo"), name)
+            self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
+            self.assertTrue(team.get("bioJa"), name)
+            self.assertTrue(team.get("memberProfiles"), name)
+            self.assertEqual(len(team.get("members") or []), len(team["memberProfiles"]), name)
+            self.assertEqual(len(team.get("membersKo") or []), len(team["memberProfiles"]), name)
+            row = self.p_by[key]
+            self.assertEqual(row.get("photo"), team["photo"], name)
+            self.assertEqual(row.get("bioJa"), team["bioJa"], name)
+            for m in team["memberProfiles"]:
+                if "photo" in m:
+                    self.assertTrue(m["photo"].startswith("assets/teams/"), (name, m))
+                    self.assertTrue((ROOT / m["photo"]).is_file(), (name, m))
+
+    def test_batch2_totals_match_ads_stats(self):
+        teams = self.teams_doc["teams"]
+        self.assertEqual(sum(1 for t in teams if t.get("photo")), 146)
+        self.assertEqual(sum(1 for t in teams if t.get("photo") or t.get("bio") or t.get("bioJa")), 148)
+        self.assertEqual(sum(1 for t in teams if t.get("memberProfiles")), 82)
+        self.assertEqual(sum(len(t.get("memberProfiles") or []) for t in teams), 357)
+        self.assertEqual(sum(1 for t in teams for m in (t.get("memberProfiles") or []) if m.get("photo")), 356)
+
+    def test_ivill_group_photo_missing_but_members_and_links_ok(self):
+        key = idol._norm_name("I.VILL")
+        team = self.t_by[key]
+        self.assertFalse(team.get("photo"))
+        self.assertTrue(team.get("bioJa"))
+        self.assertEqual(len(team.get("memberProfiles") or []), 4)
+        self.assertTrue(all(m.get("photo") for m in team["memberProfiles"]))
+        self.assertEqual(len(team.get("links") or {}), 2)
+
+    def test_ochame_member_without_photo_is_omitted_photo_only(self):
+        team = self.t_by[idol._norm_name("おちゃメンタル☆パーティー")]
+        mp = team["memberProfiles"]
+        self.assertEqual(len(mp), 7)
+        no_photo = [m for m in mp if not m.get("photo")]
+        self.assertEqual([m["name"] for m in no_photo], ["おちゃめぼしくん"])
+        self.assertEqual(no_photo[0].get("nameKo"), "오차메보시쿤")
+        self.assertEqual(sum(1 for m in mp if m.get("photo")), 6)
+
+    def test_envy_paranoid_preserved_with_ko_bio(self):
+        team = self.t_by["envyparanoid"]
+        self.assertEqual(team["photo"], "assets/teams/envyparanoid.webp")
+        self.assertTrue(team.get("bio"))
+        self.assertFalse(idol.has_ja(team["bio"]))
+        self.assertTrue(team.get("bioJa"))
+        self.assertEqual(len(team.get("memberProfiles") or []), 3)
+        self.assertEqual(team["links"]["x"], "https://x.com/ENVY_PARANOID")
+
+    def test_charlotte_anime_link_never_merged(self):
+        # Charlotte(doNotApply) 의 TV애니 공식 사이트는 links 에 절대 병합되지 않는다.
+        charlotte_p = self.p_by[idol._norm_name("Charlotte")]
+        self.assertNotIn("charlotte-anime.jp", json.dumps(charlotte_p.get("links") or {}))
+        charlotte = self.t_by[idol._norm_name("Charlotte")]
+        self.assertNotIn("charlotte-anime.jp", json.dumps(charlotte.get("links") or {}))
+        self.assertNotIn("official", charlotte.get("links") or {})
+
+    def test_sync_state_updated_to_156_teams(self):
+        state = json.loads((ROOT / "data" / "team_profiles_state" / "sync_state.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(state["teams"]), 156)
+        envy = state["teams"]["envyparanoid"]
+        self.assertEqual(envy["lastProfileAttemptAt"], "2026-12-22T23:12:08+09:00")
+        self.assertEqual(envy["lastProfileStatus"], "ok")
+        miradoll = state["teams"]["miradoll"]
+        self.assertEqual(miradoll["lastProfileStatus"], "ok")
+
+    def test_unresolved_member_readings_fall_back_to_original_names_safely(self):
+        # 天ヶ瀬りあ(いつかの夜に僕たちが、), 瑚々(Qu♡Aly) — 독음 미확정 → nameKo 없음 + membersKo 원문 폴백
+        js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
+        self.assertIn("m.nameKo || m.name", js)
+        for team_name, member_name in (("いつかの夜に僕たちが、", "天ヶ瀬りあ"), ("Qu♡Aly", "瑚々")):
+            key = idol._norm_name(team_name)
+            row = self.p_by[key]
+            idx = row["members"].index(member_name)
+            self.assertEqual(row["membersKo"][idx], member_name)
+            self.assertNotIn("nameKo", row["memberProfiles"][idx])
+            team = self.t_by[key]
+            self.assertEqual(team["membersKo"][idx], member_name)
+            # KO 모드 멤버 그리드는 nameKo 가 없으면 원문 이름을 그대로 보여 준다(추측 음역 금지)
+            for i, m in enumerate(team["membersKo"]):
+                if idol.has_ja(m):
+                    self.assertEqual(m, team["members"][i])
+
+
 class AdsStatsTests(unittest.TestCase):
     def test_ads_stats_match_public_json(self):
         html = (ROOT / "ads.html").read_text(encoding="utf-8")
         self.assertIn('>605<span data-ko="건" data-ja="件">건</span>', html)
         self.assertIn('>1,220<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        self.assertIn('>91<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        for old in ('>370<', '>536<', '>43<'):
+        self.assertIn('>148<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        for old in ('>370<', '>536<', '>43<', '>91<'):
             self.assertNotIn(old, html)
         events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
         self.assertEqual(events["summary"]["events"], 605)
         self.assertEqual(teams["counts"]["teams"], 1220)
-        photo_bio = sum(1 for t in teams["teams"] if t.get("photo") and t.get("bio"))
-        self.assertEqual(photo_bio, 91)
+        detail = sum(1 for t in teams["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa"))
+        self.assertEqual(detail, 148)
 
 
 class TeamProfileAutomationInstallTests(unittest.TestCase):

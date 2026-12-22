@@ -2372,6 +2372,11 @@
         document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.setAttribute("lang", lang);
         document.title = lang === "ja" ? "推しステ · アイドル公演 × 宿" : "오시스테 · 아이돌 공연 × 숙소";
+        // 언어별 링크 — Airbnb 검색은 KO=airbnb.co.kr / JA=airbnb.jp (누쿠하우스 객실 직링크는 그대로)
+        document.querySelectorAll("[data-ko-href][data-ja-href]").forEach(el => {
+          const href = el.getAttribute(lang === "ja" ? "data-ja-href" : "data-ko-href");
+          if (href) el.setAttribute("href", href);
+        });
         const h1 = document.querySelector(".hero h1");
         const sub = document.querySelector(".hero-sub");
         const srch = document.getElementById("search");

@@ -770,11 +770,16 @@ class KoreaPilotTests(unittest.TestCase):
                   "calendar": "c1", "extras": []}]
         av = idol.build_availability([ev], rooms, "ics", {"blocked": {}}, TODAY)
         self.assertEqual(av[0]["status"], "na")
-        page = self._page([ev])
+        # 서울(ev[0]) 카드는 난바가 아니라 서울 도시 Airbnb 검색으로 연결한다
+        self.assertIn("/s/Seoul--South-Korea/homes", av[0]["nearbySearchUrl"])
+        self.assertNotIn("Namba", av[0]["nearbySearchUrl"])
+        self.assertNotIn("Osaka", av[0]["nearbySearchUrl"])
+        page = idol.render_page(self.template, [ev], av, TODAY, "2026-12-22 10:00 JST")
         card = re.search(r'<article[^>]*data-id="%s".*?</article>' % re.escape(ev["id"]), page, re.S).group(0)
         self.assertIn('data-region="korea"', card)
         self.assertIn('data-nook="0"', card)
-        self.assertNotIn("btn-airbnb", card)
+        # 난바 추천 숙소(누쿠하우스) 직링크·빈방 블록은 없다
+        self.assertNotIn("nook-direct", card)
         self.assertNotIn("nook-status", card)
         self.assertNotIn("연동 숙박", card)
         self.assertNotIn("첫날 1박", card)
@@ -784,6 +789,12 @@ class KoreaPilotTests(unittest.TestCase):
         self.assertIn('class="venue-map-link meta-map"', card)
         self.assertIn("google.com/maps/search/?api=1", card)
         self.assertIn('data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約"', card)
+        # 그 도시(서울) Airbnb 검색 버튼은 둔다 — 난바·누쿠하우스 혼입 0
+        m = re.search(r'<a class="btn-airbnb" href="([^"]+)"[^>]*>', card)
+        self.assertTrue(m)
+        self.assertIn("Seoul--South-Korea", m.group(1))
+        self.assertNotIn("Namba", m.group(1))
+        self.assertNotIn("Osaka", m.group(1))
 
     def test_korea_cards_are_language_pure(self):
         for ev in self.events:
@@ -1178,6 +1189,179 @@ class FestivalsTests(unittest.TestCase):
         # 기존 이벤트의 빈방 상태는 그대로 보존(open 77 · full 271)
         self.assertEqual(doc["summary"]["open"], 77)
         self.assertEqual(doc["summary"]["full"], 271)
+
+
+class AirbnbRegionLinkTests(unittest.TestCase):
+    """Airbnb (1박/1泊) 버튼이 그 공연 도시·회장 권역의 숙소 검색으로 연결되는지 검증.
+
+    - 오사카(nook)는 기존 난바/누쿠하우스 링크 유지
+    - 오사카 밖 원정은 그 도시(시부야·신주쿠·요코하마·나고야·후쿠오카·고베·서울·부산)
+      검색으로 연결하고 오사카/난바/일본 전역(/s/Japan/) 혼입은 0건
+    - KO 기본 href=airbnb.co.kr · JA 모드 data-ja-href=airbnb.jp
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import html as html_mod
+        cls.html_mod = html_mod
+        cls.page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cls.av = {e["id"]: e for e in json.loads(
+            (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))["events"]}
+        cls.planner = {e["id"]: e for e in json.loads(
+            (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))["events"]}
+
+    def _card(self, eid):
+        m = re.search(r'<article[^>]*data-id="%s".*?</article>' % re.escape(eid), self.page, re.S)
+        self.assertTrue(m, eid)
+        return m.group(0)
+
+    def _airbnb_hrefs(self, card):
+        out = []
+        for m in re.finditer(r'<a[^>]*class="btn-airbnb(?! nook-direct)[^"]*"[^>]*>', card):
+            h = re.search(r'href="([^"]+)"', m.group(0))
+            if h:
+                out.append(self.html_mod.unescape(h.group(1)))
+        return out
+
+    def test_shibuya_ring_card_links_shibuya_tokyo(self):
+        card = self._card("portal-idol-ff5e755b22")   # SHIBUYA RING 2026-12-25
+        self.assertIn("SHIBUYA RING", card)
+        hrefs = self._airbnb_hrefs(card)
+        self.assertTrue(hrefs)
+        for url in hrefs:
+            self.assertIn("Shibuya--Tokyo--Japan", url)
+            self.assertIn("checkin=2026-12-25", url)
+            self.assertIn("checkout=2026-12-26", url)
+            self.assertIn("https://www.airbnb.co.kr/", url)
+            for bad in ("Osaka", "Namba", "Nuku", "/s/Japan/"):
+                self.assertNotIn(bad, url)
+        # JA 모드 버튼은 airbnb.jp 로 같은 권역(체크인/체크아웃 유지)
+        self.assertIn('data-ja-href="https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes'
+                      '?checkin=2026-12-25&amp;checkout=2026-12-26&amp;adults=2"', card)
+
+    def test_representative_cards_by_region(self):
+        cases = [
+            ("portal-idol-ff5e755b22", "Shibuya--Tokyo--Japan"),      # SHIBUYA RING (도쿄 시부야)
+            ("portal-idol-4ab6803cd1", "Yokohama--Kanagawa--Japan"),  # YOKOHAMA COAST garage+
+            ("portal-idol-9f59409156", "Nagoya--Aichi--Japan"),       # NAGOYA ReNY limited
+            ("portal-idol-4dd3bc772e", "Fukuoka--Japan"),             # masurao fukuoka
+            ("portal-idol-0748eca409", "Kobe--Hyogo--Japan"),         # 神戸Harbor Studio
+            ("kr-jypark-20261224", "Seoul--South-Korea"),             # 서울
+            ("kr-jx-20270101", "Busan--South-Korea"),                 # 부산
+        ]
+        for eid, region_q in cases:
+            card = self._card(eid)
+            hrefs = self._airbnb_hrefs(card)
+            self.assertTrue(hrefs, eid)
+            for url in hrefs:
+                self.assertIn(region_q, url, (eid, url))
+                for bad in ("/s/Japan/", "Namba", "Osaka", "airbnb.jp"):
+                    self.assertNotIn(bad, url, (eid, url))
+                self.assertIn("checkin=", url)
+                self.assertIn("checkout=", url)
+
+    def test_no_japan_wide_or_osaka_leak_for_non_osaka_events(self):
+        non_nook_ids = [eid for eid, ev in self.planner.items() if not ev.get("nook")]
+        self.assertGreater(len(non_nook_ids), 100)
+        for eid in non_nook_ids:
+            url = self.av[eid]["nearbySearchUrl"]
+            self.assertIn("https://www.airbnb.co.kr/s/", url, eid)
+            for bad in ("/s/Japan/", "Osaka", "Namba", "Shinsaibashi"):
+                self.assertNotIn(bad, url, (eid, url))
+        # 페이지 전체에도 일본 전역 검색(/s/Japan/homes)이나 난바로 향하는 오사카 밖 카드가 없다
+        self.assertNotIn("/s/Japan/homes", self.page)
+        self.assertEqual(self.av["portal-idol-ff5e755b22"]["nearbySearchUrl"].split("/s/")[1].split("/homes")[0], "Shibuya--Tokyo--Japan")
+
+    def test_osaka_nook_cards_keep_namba_and_nook_room_links(self):
+        osaka = [eid for eid, ev in self.planner.items() if ev.get("nook") and ev.get("region") == "osaka"]
+        self.assertGreater(len(osaka), 300)
+        open_cards = 0
+        for eid in osaka:
+            rec = self.av[eid]
+            url = rec["nearbySearchUrl"]
+            self.assertTrue(any(tok in url for tok in ("Osaka", "Namba", "Shinsaibashi", "Amerikamura", "Umeda")),
+                            (eid, url))
+            if rec.get("status") == "open":
+                open_cards += 1
+        self.assertGreater(open_cards, 0)
+        # nook-direct(누쿠하우스 객실 직링크)는 기존 airbnb.co.kr 그대로 — JA 전환 속성 없음
+        m = re.search(r'<a class="btn-airbnb nook-direct" [^>]*>', self.page)
+        self.assertTrue(m)
+        self.assertIn("https://www.airbnb.co.kr/rooms/", m.group(0))
+        self.assertNotIn("data-ja-href", m.group(0))
+
+    def test_korea_cards_have_airbnb_search_buttons_but_no_nook_blocks(self):
+        korea = [eid for eid, ev in self.planner.items() if ev.get("region") == "korea"]
+        self.assertGreaterEqual(len(korea), 20)
+        for eid in korea:
+            card = self._card(eid)
+            hrefs = self._airbnb_hrefs(card)
+            self.assertTrue(hrefs, eid)
+            for url in hrefs:
+                self.assertTrue("Seoul--South-Korea" in url or "Busan--South-Korea" in url, (eid, url))
+                self.assertNotIn("Osaka", url)
+                self.assertNotIn("Namba", url)
+            self.assertNotIn("nook-direct", card)
+            self.assertNotIn("nook-status", card)
+
+    def test_ja_links_use_airbnb_jp_and_template_switches_href(self):
+        m = re.search(r'<a class="btn-airbnb" href="(https://www\.airbnb\.co\.kr/[^"]+)" '
+                      r'data-ko-href="[^"]+" data-ja-href="([^"]+)"', self.page)
+        self.assertTrue(m)
+        self.assertTrue(self.html_mod.unescape(m.group(2)).startswith("https://www.airbnb.jp/"))
+        # 모든 Airbnb 검색 링크가 KO/JA 쌍을 갖는다
+        anchors = re.findall(r'<a class="btn-airbnb(?! nook-direct)[^"]*"[^>]*>', self.page)
+        self.assertGreater(len(anchors), 300)
+        for tag in anchors:
+            self.assertIn("data-ko-href=", tag)
+            self.assertIn("data-ja-href=\"https://www.airbnb.jp/", tag)
+        tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+        self.assertIn("[data-ko-href][data-ja-href]", tpl)
+        self.assertIn('lang === "ja" ? "data-ja-href" : "data-ko-href"', tpl)
+        self.assertIn("airbnb.jp", tpl)
+
+    def test_airbnb_search_query_helper_derives_city_for_non_osaka(self):
+        cases = [
+            ({"region": "tokyo", "nook": False, "venue": "SHIBUYA RING", "searchQuery": "Japan"}, "Shibuya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "新宿WALLY", "searchQuery": "Japan"}, "Shinjuku--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "秋葉原TwinBox GARAGE", "searchQuery": "Japan"}, "Akihabara--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "池袋Re:Voice", "searchQuery": "Japan"}, "Ikebukuro--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "AOHARIUM TOKYO", "searchQuery": "Japan"}, "Akihabara--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "DESEO mini with VILLAGE VANGUARD", "searchQuery": "Japan"}, "Shibuya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "YOKOHAMA COAST garage+", "searchQuery": "Japan"}, "Yokohama--Kanagawa--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "幕張メッセ イベントホール", "searchQuery": "Japan"}, "Chiba--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "さいたまスーパーアリーナ", "searchQuery": "Japan"}, "Saitama--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "XYZ HALL", "searchQuery": "Japan"}, "Tokyo--Japan"),
+            ({"region": "kobe", "nook": False, "venue": "神戸Harbor Studio", "searchQuery": "Japan"}, "Kobe--Hyogo--Japan"),
+            ({"region": "kobe", "nook": False, "venue": "尼崎Scope", "searchQuery": "Japan"}, "Amagasaki--Hyogo--Japan"),
+            ({"region": "other", "nook": False, "venue": "NAGOYA ReNY limited", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
+            ({"region": "other", "nook": False, "venue": "SOUND SPACE DEEP", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
+            ({"region": "other", "nook": False, "venue": "シアターZONE", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
+            ({"region": "other", "nook": False, "venue": "masurao fukuoka", "searchQuery": "Japan"}, "Fukuoka--Japan"),
+            ({"region": "other", "nook": False, "venue": "福岡トヨタホール スカラエスパシオ", "searchQuery": "Japan"}, "Fukuoka--Japan"),
+            ({"region": "other", "nook": False, "venue": "Zepp Sapporo", "searchQuery": "Japan"}, "Sapporo--Hokkaido--Japan"),
+            ({"region": "korea", "nook": False, "regionLabel": "서울", "venue": "올림픽공원", "searchQuery": "Seoul"}, "Seoul--South-Korea"),
+            ({"region": "korea", "nook": False, "regionLabel": "부산", "venue": "벡스코", "searchQuery": "Busan"}, "Busan--South-Korea"),
+            # 오사카 난바(nook)는 기존 검색 그대로 유지
+            ({"region": "osaka", "nook": True, "venue": "아메리카무라 BEYOND", "searchQuery": "Amerikamura Shinsaibashi Osaka Japan"},
+             "Amerikamura Shinsaibashi Osaka Japan"),
+            ({"region": "osaka", "nook": True, "venue": "V", "searchQuery": ""}, "Namba Osaka Japan"),
+        ]
+        for ev, expected in cases:
+            self.assertEqual(idol.airbnb_search_query(ev), expected, ev)
+        # 도쿄 이벤트에 오사카 검색어가 잘못 물려 있어도 다시 도쿄 권역으로 고친다
+        self.assertEqual(idol.airbnb_search_query(
+            {"region": "tokyo", "nook": False, "venue": "SHIBUYA RING", "searchQuery": "Namba Osaka Japan"}),
+            "Shibuya--Tokyo--Japan")
+        # build_availability 도 같은 규칙으로 nearbySearchUrl 을 만든다
+        ev = dict(EV, id="x", region="tokyo", nook=False, venue="SHIBUYA RING", searchQuery="Japan")
+        av = idol.build_availability([ev], ROOMS, "ics", {"blocked": {}}, TODAY)
+        self.assertEqual(av[0]["nearbySearchUrl"],
+                         "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2")
+        # JA 도메인은 airbnb.jp
+        self.assertEqual(idol.search_url("Shibuya--Tokyo--Japan", datetime.date(2027, 1, 3),
+                                         datetime.date(2027, 1, 4), 2, lang="ja"),
+                         "https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2")
 
 
 if __name__ == "__main__":
