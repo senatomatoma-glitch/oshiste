@@ -1182,6 +1182,9 @@
     .chip.multi.active { background: var(--pink); border-color: var(--accent); color: #4A3F44; box-shadow: 0 4px 10px rgba(242, 120, 155, 0.22); }
     .chip.soon { border-style: dashed; color: var(--muted); }
     .chip.soon.active { background: var(--pink-soft); border-color: var(--accent); color: var(--accent-strong); }
+    /* 필터 칩 실시간 건수 — 월별 탭처럼 다른 활성 필터를 반영한다 */
+    .chip .chip-cnt { margin-left:4px; font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--muted); opacity:.8; letter-spacing:0; }
+    .chip.active .chip-cnt { color:inherit; opacity:.85; }
     .month-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 10px; margin: 0 -8px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-left: 8px; min-width: 0; }
     .month-tabs::-webkit-scrollbar { display: none; }
     .month-tab { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-display); font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -23637,6 +23640,67 @@
       });
     }
 
+    // 필터 칩 실시간 건수 — 월별 탭처럼 '다른 활성 필터'를 반영한다.
+    //  카테고리·지역·빠른 날짜(오늘/주말)·대상 칩은 그 축(axis)만 빼고 나머지 필터 + 해당 값으로,
+    //  성별(다중 선택) 칩은 성별 축을 빼고 나머지 필터 + 그 성별 값을 가진 카드로 센다.
+    const CHIP_COUNT_SELECTOR = "#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender], #quick-filters [data-quick], #target-filters [data-target]:not([disabled])";
+
+    function cardMatchesChipCount(card, kind, value) {
+      const fav = isFav(card.dataset.id);
+      if (activeCat === "fav") {
+        if (!fav) return false;
+      } else if (kind !== "cat" && activeCat !== "all" && card.dataset.cat !== activeCat) {
+        return false;
+      }
+      if (kind !== "region" && activeRegion !== "all" && card.dataset.region !== activeRegion) return false;
+      if (!includeAuto && card.dataset.auto === "1") return false;
+      if (!includeUser && card.dataset.user === "1") return false;
+      if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
+      if (kind !== "gender" && !matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (kind !== "target" && !matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
+      if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
+      if (kind !== "quick" && !quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
+      if (kind === "cat") {
+        if (value !== "all" && card.dataset.cat !== value) return false;
+      } else if (kind === "region") {
+        if (card.dataset.region !== value) return false;
+      } else if (kind === "gender") {
+        if (!matchFilterSet(card.dataset.gender, new Set([value]))) return false;
+      } else if (kind === "target") {
+        if (!matchFilterSet(card.dataset.target || "idol", new Set([value]))) return false;
+      } else if (kind === "quick") {
+        if (!quickMatches(card.dataset.start, card.dataset.end, value, Date.now())) return false;
+      }
+      return true;
+    }
+
+    function ensureChipCounts() {
+      document.querySelectorAll(CHIP_COUNT_SELECTOR).forEach(chip => {
+        if (chip.querySelector(".chip-cnt")) return;
+        const lbl = document.createElement("span");
+        lbl.className = "chip-lbl";
+        while (chip.firstChild) lbl.appendChild(chip.firstChild);
+        const cnt = document.createElement("span");
+        cnt.className = "chip-cnt";
+        chip.appendChild(lbl);
+        chip.appendChild(cnt);
+      });
+    }
+
+    function updateChipCounts() {
+      document.querySelectorAll(CHIP_COUNT_SELECTOR).forEach(chip => {
+        const cnt = chip.querySelector(".chip-cnt");
+        if (!cnt) return;
+        let kind, value;
+        if (chip.dataset.cat !== undefined) { kind = "cat"; value = chip.dataset.cat; }
+        else if (chip.dataset.region !== undefined) { kind = "region"; value = chip.dataset.region; }
+        else if (chip.dataset.gender !== undefined) { kind = "gender"; value = chip.dataset.gender; }
+        else if (chip.dataset.quick !== undefined) { kind = "quick"; value = chip.dataset.quick; }
+        else { kind = "target"; value = chip.dataset.target; }
+        cnt.textContent = String(cards.filter(c => cardMatchesChipCount(c, kind, value)).length);
+      });
+    }
+
     function matchFilterSet(str, set) {
       if (!set.size) return true;
       const parts = String(str || "").split("|");
@@ -23774,6 +23838,7 @@
       statFavEl.textContent = String(favCount);
       emptyEl.hidden = shown > 0;
       updateMonthCounts();
+      updateChipCounts();
       refreshAutoToggleLabel();
       refreshUserToggleLabel();
       syncFavToggle(favCount);
@@ -23867,6 +23932,7 @@
 
     updateStats();
     renderMonthTabs();
+    ensureChipCounts();
     syncFavsAndFilter();
   </script>
   <script>
@@ -23953,11 +24019,13 @@
         }
         document.querySelectorAll("#cat-filters [data-cat]").forEach(el => {
           const k = el.dataset.cat;
-          if (t.cats[k]) el.textContent = t.cats[k];
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.cats[k]) { if (lbl) lbl.textContent = t.cats[k]; else el.textContent = t.cats[k]; }
         });
         document.querySelectorAll("#region-filters [data-region]").forEach(el => {
           const k = el.dataset.region;
-          if (t.regs[k]) el.textContent = t.regs[k];
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.regs[k]) { if (lbl) lbl.textContent = t.regs[k]; else el.textContent = t.regs[k]; }
         });
         btn.textContent = t.btnToggle;
         if (typeof renderMonthTabs === "function") renderMonthTabs();
@@ -24171,7 +24239,9 @@
 
         // data-ko / data-ja 가 함께 있는 요소(인라인 제휴 스트립 제목·PR·고지, 배지, 안내문)
         document.querySelectorAll("[data-ko][data-ja]").forEach(el => {
-          el.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+          const lbl = el.querySelector(".chip-lbl");
+          if (lbl) lbl.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+          else el.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
         });
         // data-ko-html / data-ja-html: <mark> 등 중첩 태그가 있는 블록 텍스트(공연명·팁·접근 안내)
         document.querySelectorAll("[data-ko-html]").forEach(el => {

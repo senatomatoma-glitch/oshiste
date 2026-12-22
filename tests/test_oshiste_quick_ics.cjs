@@ -192,6 +192,30 @@ test('템플릿: 오늘/이번 주말 원탭 필터와 캘린더 저장 배선',
   assert.ok(!/\.ics(?![a-z0-9])/i.test(TPL));
 });
 
+test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·KO/JA 전환 유지', () => {
+  // CSS
+  assert.ok(TPL.includes('.chip .chip-cnt { margin-left:4px;'));
+  assert.ok(TPL.includes('.chip.active .chip-cnt { color:inherit; opacity:.85; }'));
+  // 대상 칩: 카테고리·지역·성별 + 오늘/주말 + 대상(활성 칩)
+  assert.ok(TPL.includes('#quick-filters [data-quick]'));
+  assert.ok(TPL.includes('#target-filters [data-target]:not([disabled])'));
+  // 칩 래핑(1회) + 월별 건수 직후 실시간 갱신
+  assert.ok(TPL.includes('function ensureChipCounts()'));
+  assert.ok(TPL.includes('function updateChipCounts()'));
+  assert.ok(TPL.includes('updateMonthCounts();\n      updateChipCounts();'));
+  assert.ok(TPL.includes('ensureChipCounts();\n    syncFavsAndFilter();'));
+  // KO/JA 전환은 .chip-lbl만 교체해 숫자 배지를 유지한다
+  const lblSwaps = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(lbl\) lbl\.textContent = lang === "ja" \? el\.dataset\.ja : el\.dataset\.ko;/g) || [];
+  assert.ok(lblSwaps.length >= 1, 'data-ko/data-ja chip label swap keeps .chip-cnt');
+  const catLbl = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(t\.cats\[k\]\)/g) || [];
+  const regLbl = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(t\.regs\[k\]\)/g) || [];
+  assert.equal(catLbl.length, 1);
+  assert.equal(regLbl.length, 1);
+  // 생성 페이지에도 반영
+  assert.ok(PAGE.includes('function updateChipCounts()'));
+  assert.ok(PAGE.includes('.chip .chip-cnt {'));
+});
+
 test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {
   const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(cards.length > 100, `cards=${cards.length}`);
