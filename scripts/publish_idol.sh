@@ -31,7 +31,7 @@ else
   IDOL_FORCE=1 IDOL_PRESERVE_AVAILABILITY=1 python3 scripts/sync_idol_stay.py | grep -E "IDOL_STAY |IDOL_AVAIL |IDOL_TEAMS |IDOL_PORTAL |FAIL" || true
 fi
 
-git add miniapp data/idol_events.json data/idol_availability.json data/idol_events_auto.json \
+git add miniapp data/idol_events.json data/idol_events_i18n.json data/idol_korea_events.json data/idol_availability.json data/idol_events_auto.json \
         data/idol_portal_events.json data/idol_teams.json data/idol_team_profiles.json \
         data/idol_events_i18n.json scripts/idol_ja_ko.py scripts/idol_ja_ko_dict.gz \
         idol-stay.html config/idol_stay_template.html scripts/sync_idol_stay.py scripts/idol_from_miniapp.py \
