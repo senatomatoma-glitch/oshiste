@@ -1685,6 +1685,65 @@
       return true;
     }
 
+    // OSHISTE_LIVE_DDAY — HTML을 정적으로 만들 때 박은 D-DAY/D-N 배지를 접속 시점의
+    // JST '오늘' 기준으로 다시 계산한다. 자정이 넘어도 어제 공연은 '종료'/'終了'로 바뀐다.
+    // 단발 공연은 data-end-date 가 없으면 data-date(또는 data-start)만으로 계산한다.
+    function cardDateRange(card) {
+      const ds = (card && card.dataset) || {};
+      const start = ds.date || ds.start || "";
+      const end = ds.endDate || ds.end || start;
+      return [start, end || start];
+    }
+    function liveDdayLabel(startStr, endStr, todayStr, ja) {
+      if (!startStr) return null;
+      const end = endStr || startStr;
+      const ds = daysBetweenYmd(todayStr, startStr);
+      const de = daysBetweenYmd(todayStr, end);
+      if (ds === null || de === null) return null;
+      if (de < 0) return { text: ja ? "終了" : "종료", cls: "past" };
+      if (ds <= 0 && de >= 0) {
+        if (startStr === end) return { text: ja ? "今日開催" : "D-DAY", cls: "live" };
+        return { text: ja ? "開催中" : "진행 중", cls: "live" };
+      }
+      return { text: "D-" + ds, cls: ds <= 14 ? "soon" : "" };
+    }
+    function refreshDday(nowMs) {
+      const todayStr = jstToday(nowMs == null ? Date.now() : nowMs);
+      const ja = document.documentElement.getAttribute("data-lang") === "ja";
+      cards.forEach(card => {
+        const badge = card.querySelector ? card.querySelector(".dday") : null;
+        if (!badge) return;
+        const r = cardDateRange(card);
+        const info = liveDdayLabel(r[0], r[1], todayStr, ja);
+        if (!info) return;
+        badge.textContent = info.text;
+        if (badge.classList) {
+          badge.classList.remove("soon");
+          badge.classList.remove("live");
+          badge.classList.remove("past");
+          if (info.cls) badge.classList.add(info.cls);
+        }
+      });
+    }
+    function scheduleDdayMidnight() {
+      if (typeof setTimeout !== "function") return;
+      const now = Date.now();
+      const jst = new Date(now + JST_OFFSET_MS);
+      const nextMidnight = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate() + 1) - JST_OFFSET_MS;
+      const wait = Math.max(1000, Math.min(nextMidnight - now + 1000, 6 * 60 * 60 * 1000));
+      setTimeout(() => { refreshDday(); scheduleDdayMidnight(); }, wait);
+    }
+    refreshDday();
+    scheduleDdayMidnight();
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshDday();
+      });
+    }
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("focus", () => refreshDday());
+    }
+
     function icsEscape(text) {
       return String(text == null ? "" : text)
         .replace(/\\/g, "\\\\")
@@ -2660,6 +2719,8 @@
         });
         if (typeof refreshAutoToggleLabel === "function") refreshAutoToggleLabel();
         if (typeof refreshUserToggleLabel === "function") refreshUserToggleLabel();
+        // D-DAY 배지도 지금 언어(KO: 종료/D-DAY/D-N · JA: 終了/今日開催/D-N)로 다시 칠한다
+        if (typeof refreshDday === "function") refreshDday();
       }
 
       const saved = localStorage.getItem("pref:lang") || "ko";

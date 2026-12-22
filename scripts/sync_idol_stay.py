@@ -1249,8 +1249,12 @@ def room_booking_url(base_url: str, ci, co, adults: int) -> str:
     return "%s?check_in=%s&check_out=%s&adults=%d" % (base_url, ci.isoformat(), co.isoformat(), adults)
 
 
-# Airbnb 숙소 검색 — 오사카 난바 연계(nook)만 난바를 유지하고, 그 외 원정지는
-# 그 공연 도시·회장 권역으로 정확히 검색한다. 'Japan'(일본 전역)·오사카 폴백 금지.
+# Airbnb 숙소 검색 — 에어비앤비는 "이 지역에는 숙소가 없습니다"(0건)를 내는 좁은 검색어가 있다.
+# 'Amerikamura Shinsaibashi Osaka Japan' 같은 동네·회장 조합이나 'Hatsudai--Tokyo--Japan' 같은
+# 동네 이름 대신, 동네 → 구(Ward/City) → 도시 순으로 넓힌 지역만 쓴다.
+# · 오사카: 아메무라·신사이바시·난바 → 중앙구(Chuo-Ward), 우메다 → 기타구(Kita-Ward), 그 밖 → 오사카시 전체
+# · 도쿄·수도권: 시부야·신주쿠·도시마·다이토 등 구 단위, 요코하마·사이타마·치바 등 도시 단위
+# · 원정지: 도시 단위(서울·부산 K-POP 포함). 'Japan'(일본 전역) 폴백 금지.
 AIRBNB_HOSTS = {"ko": "www.airbnb.co.kr", "ja": "www.airbnb.jp"}
 AIRBNB_CITY_QUERIES = {
     "tokyo": "Tokyo--Japan",
@@ -1274,82 +1278,136 @@ AIRBNB_CITY_QUERIES = {
     "seoul": "Seoul--South-Korea",
     "busan": "Busan--South-Korea",
 }
-# 회장 이름에서 도시가 드러나는 경우(지역 필드가 넓게 잡힌 포털·기타 일정 보정)
-AIRBNB_AREA_RULES = (
-    (re.compile(r"横浜|yokohama|みなとみらい", re.I), "Yokohama--Kanagawa--Japan"),
-    (re.compile(r"川崎|kawasaki", re.I), "Kawasaki--Kanagawa--Japan"),
-    (re.compile(r"幕張|makuhari|海浜幕張|ららアリーナ|船橋|funabashi", re.I), "Chiba--Japan"),
-    (re.compile(r"千葉|chiba", re.I), "Chiba--Japan"),
-    (re.compile(r"さいたま|saitama|大宮", re.I), "Saitama--Japan"),
-    (re.compile(r"札幌|sapporo", re.I), "Sapporo--Hokkaido--Japan"),
-    (re.compile(r"名古屋|nagoya|金山|kanayama|アスナル|バンテリン|矢場町|新栄|今池", re.I), "Nagoya--Aichi--Japan"),
-    (re.compile(r"sound space deep|theater\s*zone|シアター\s*zone|fj\s*theatre|reny\s*limited|jammin", re.I), "Nagoya--Aichi--Japan"),
-    (re.compile(r"福岡|fukuoka|博多|hakata|天神|tenjin|paypay|スカラエスパシオ|masurao|みずほ", re.I), "Fukuoka--Japan"),
-    (re.compile(r"神戸|kobe|三宮|sannomiya|ハーバー|harbor|メリケン|meriken|glion|tottei|world memorial", re.I), "Kobe--Hyogo--Japan"),
-    (re.compile(r"尼崎|amagasaki", re.I), "Amagasaki--Hyogo--Japan"),
-    (re.compile(r"京都|kyoto", re.I), "Kyoto--Japan"),
-    (re.compile(r"沖縄|okinawa", re.I), "Okinawa--Japan"),
-    (re.compile(r"仙台|sendai|宮城|miyagi", re.I), "Sendai--Miyagi--Japan"),
-    (re.compile(r"高松|takamatsu|香川", re.I), "Takamatsu--Kagawa--Japan"),
-    (re.compile(r"静岡|shizuoka", re.I), "Shizuoka--Japan"),
-    (re.compile(r"大分|oita", re.I), "Oita--Japan"),
-    (re.compile(r"金沢|kanazawa", re.I), "Kanazawa--Ishikawa--Japan"),
+AIRBNB_OSAKA_CITY = "Osaka--Japan"
+AIRBNB_TOKYO_CITY = "Tokyo--Japan"
+# 오사카 — 동네·회장 키워드 → 구(Ward). 어디에도 안 맞으면 오사카시 전체(Osaka--Japan).
+AIRBNB_OSAKA_WARD_RULES = (
+    # 기타구: 우메다·중津·茶屋町·스카이빌딩·HEP FIVE·그랜드큐브/국제회의장·페스티벌홀(中之島)
+    (re.compile(r"梅田|우메다|umeda|中津|なかつ|茶屋町|ちゃやまち|スカイビル|sky\s*building|hep\s*five|"
+                r"グランフロント|grand\s*front|グランキューブ|大阪国際会議場|フェスティバルホール|"
+                r"festival\s*hall|中之島|nakanoshima|北区|kita[\s-]*ward", re.I), "Kita-Ward--Osaka--Japan"),
+    # 중앙구: 아메무라·신사이바시·난바·오사카성
+    (re.compile(r"アメ村|アメリカ村|amerikamura|あめむら|心斎橋|신사이바시|shinsaibashi|難波|なんば|난바|"
+                r"namba|中央区|chuo(?:\s*ward)?|大阪城|osaka[\s-]*jo|오사카성|오사카조", re.I),
+     "Chuo-Ward--Osaka--Japan"),
+    # 니시구: 기타호리에·홀리에·교세라돔
+    (re.compile(r"北堀江|기타호리에|kitahorie|堀江|호리에|horie|京セラドーム|kyocera\s*dome|西区|nishi(?:\s*ward)?",
+                re.I), "Nishi-Ward--Osaka--Japan"),
 )
-# 도쿄 23구 권역 — 회장 이름에서 동네를 확인할 수 있을 때만 (아니면 Tokyo--Japan)
-AIRBNB_TOKYO_AREAS = (
-    (re.compile(r"渋谷|shibuya|道玄坂|deseo", re.I), "Shibuya--Tokyo--Japan"),
-    (re.compile(r"新宿|shinjuku", re.I), "Shinjuku--Tokyo--Japan"),
-    (re.compile(r"秋葉原|akihabara|神田和泉町|aoharium", re.I), "Akihabara--Tokyo--Japan"),
-    (re.compile(r"池袋|ikebukuro", re.I), "Ikebukuro--Tokyo--Japan"),
-    (re.compile(r"吉祥寺|kichijoji", re.I), "Kichijoji--Tokyo--Japan"),
-    (re.compile(r"下北沢|shimokitazawa", re.I), "Shimokitazawa--Tokyo--Japan"),
-    (re.compile(r"大塚|otsuka", re.I), "Otsuka--Tokyo--Japan"),
-    (re.compile(r"高田馬場|takadanobaba", re.I), "Takadanobaba--Tokyo--Japan"),
-    (re.compile(r"初台|hatsudai", re.I), "Hatsudai--Tokyo--Japan"),
-    (re.compile(r"代官山|daikanyama", re.I), "Daikanyama--Tokyo--Japan"),
-    (re.compile(r"恵比寿|ebisu", re.I), "Ebisu--Tokyo--Japan"),
-    (re.compile(r"浅草|asakusa", re.I), "Asakusa--Tokyo--Japan"),
-    (re.compile(r"六本木|roppongi", re.I), "Roppongi--Tokyo--Japan"),
-    (re.compile(r"表参道|omotesando", re.I), "Omotesando--Tokyo--Japan"),
-    (re.compile(r"有明|ariake", re.I), "Ariake--Tokyo--Japan"),
-    (re.compile(r"東京ドーム|tokyo\s*dome|水道橋", re.I), "Suidobashi--Tokyo--Japan"),
+# 수도권(tokyo region — 도쿄 23구·요코하마·가와사키·사이타마·치바) — 구/도시 단위.
+AIRBNB_KANTO_RULES = (
+    (re.compile(r"横浜|요코하마|yokohama|みなとみらい|minato\s*mirai|ぴあアリーナ|kアリーナ|kt\s*zepp|"
+                r"パシフィコ|赤レンガ|日産スタジアム|nissan\s*stadium|新横浜|shin[\s-]*yokohama", re.I),
+     "Yokohama--Kanagawa--Japan"),
+    (re.compile(r"川崎|가와사키|kawasaki|東扇島|higashi[\s-]*ogishima", re.I), "Kawasaki--Kanagawa--Japan"),
+    (re.compile(r"所沢|tokorozawa|ベルーナドーム|belluna", re.I), "Tokorozawa--Saitama--Japan"),
+    (re.compile(r"さいたま|사이타마|saitama|大宮|gmoアリーナ|gmo\s*arena", re.I), "Saitama--Japan"),
+    (re.compile(r"船橋|funabashi|ららアリーナ|la\s*la\s*arena", re.I), "Funabashi--Chiba--Japan"),
+    (re.compile(r"幕張|마쿠하리|makuhari|千葉|치바|chiba|zozo|蘇我|soga", re.I), "Chiba--Japan"),
+    # 분쿄구(도쿄돔시티) — '東京ドームシティ'가 고토구 규칙에 먹히지 않게 고토구보다 먼저
+    (re.compile(r"東京ドーム|도쿄돔|tokyo\s*dome|後楽園|고라쿠엔|korakuen|水道橋|스이도바시|suidobashi|"
+                r"文京|분쿄|bunkyo", re.I), "Bunkyo--Tokyo--Japan"),
+    # 시부야구: 시부야·하라주쿠·요요기·에비스·다이칸야마·하쓰다이·오모테산도
+    (re.compile(r"渋谷|시부야|shibuya|原宿|하라주쿠|harajuku|代々木|요요기|yoyogi|恵比寿|에비스|ebisu|"
+                r"代官山|다이칸야마|daikanyama|初台|하쓰다이|hatsudai|表参道|오모테산도|omotesando|"
+                r"道玄坂|dogenzaka|deseo|o-east|o-west|spotify", re.I), "Shibuya--Tokyo--Japan"),
+    # 신주쿠구: 신주쿠·다카다노바바·오쿠보·국립경기장(가스미가오카)
+    (re.compile(r"新宿|신주쿠|shinjuku|高田馬場|타카다노바바|takadanobaba|大久保|오쿠보|okubo|"
+                r"新大久保|歌舞伎町|kabukicho|国立競技場|국립경기장|mufgスタジアム|mufg\s*stadium|"
+                r"japan\s*national\s*stadium|national\s*stadium", re.I), "Shinjuku--Tokyo--Japan"),
+    # 도시마구(풀 시티 이름): 이케부쿠로·오츠카
+    (re.compile(r"池袋|이케부쿠로|ikebukuro|大塚|오쓰카|오츠카|otsuka|巣鴨|스가모|sugamo|目白|메지로|"
+                r"도시마|toshima", re.I), "Toshima-City--Tokyo--Japan"),
+    # 다이토구: 아키하바라·아사쿠사·우에노
+    (re.compile(r"秋葉原|아키하바라|akihabara|神田和泉町|aoharium|浅草|아사쿠사|asakusa|上野|우에노|ueno|"
+                r"御徒町|오카치마치|타이토|taito", re.I), "Taito--Tokyo--Japan"),
+    # 미나토구: 롯폰기·아카사카·신바시
+    (re.compile(r"六本木|롯폰기|roppongi|exシアター|ex\s*theater|赤坂|아카사카|akasaka|新橋|신바시|shinbashi|"
+                r"浜松町|하마마쓰초|hamamatsucho|미나토|minato", re.I), "Minato--Tokyo--Japan"),
+    # 고토구: 아리아케·도요스·오다이바·다이버시티
+    (re.compile(r"有明|아리아케|ariake|豊洲|도요스|toyosu|ダイバーシティ|divercity|お台場|오다이바|odaiba|"
+                r"toyota\s*arena|도요타\s*아레나|고토|koto", re.I), "Koto--Tokyo--Japan"),
+    # 지요다구: 일본무도관·구단시타
+    (re.compile(r"日本武道館|일본\s*무도관|武道館|budokan|九段下|구단시타|kudanshita|千代田|지요다|chiyoda", re.I),
+     "Chiyoda--Tokyo--Japan"),
+    # 스미다구: 료고쿠 국기관
+    (re.compile(r"両国|료고쿠|ryogoku|国技館|국기관|kokugikan|墨田|스미다|sumida", re.I), "Sumida--Tokyo--Japan"),
+    # 세타가야구: 시모키타자와
+    (re.compile(r"下北沢|시모키타자와|shimokitazawa|三軒茶屋|世田谷|세타가야|setagaya", re.I), "Setagaya--Tokyo--Japan"),
+    # 메구로구
+    (re.compile(r"目黒|메구로|meguro", re.I), "Meguro--Tokyo--Japan"),
+    # 무사시노시: 기치조지
+    (re.compile(r"吉祥寺|키치조지|kichijoji|무사시노시|武蔵野市", re.I), "Musashino--Tokyo--Japan"),
+    # 조후시: 게이오 아레나(구 '무사시노의 숲' 스포츠 플라자)
+    (re.compile(r"京王アリーナ|게이오\s*아레나|keio\s*arena|武蔵野の森|무사시노노모리|musashino\s*forest|"
+                r"調布|조후|chofu", re.I), "Chofu--Tokyo--Japan"),
+)
+# 그 밖의 원정지(나고야·후쿠오카·삿포로·센다이·오키나와·교토·가나자와 등) — 도시 단위.
+AIRBNB_OTHER_CITY_RULES = (
+    (re.compile(r"名古屋|나고야|nagoya|金山|kanayama|アスナル|バンテリン|矢場町|新栄|今池|栄エリア|사카에|"
+                r"sound space deep|theater\s*zone|シアター\s*zone|fj\s*theatre|reny\s*limited|jammin|"
+                r"japmin|クロコ|日本ガイシ|igアリーナ|ig\s*arena|aichi|아이치|愛知", re.I),
+     "Nagoya--Aichi--Japan"),
+    (re.compile(r"福岡|후쿠오카|fukuoka|博多|hakata|天神|tenjin|paypay|スカラエスパシオ|masurao|みずほ|"
+                r"マリンメッセ|marine\s*messe|ももち|모모치", re.I), "Fukuoka--Japan"),
+    (re.compile(r"札幌|삿포로|sapporo|プレミストドーム", re.I), "Sapporo--Hokkaido--Japan"),
+    (re.compile(r"仙台|센다이|sendai|宮城|미야기|miyagi|みちのく|미치노쿠", re.I), "Sendai--Miyagi--Japan"),
+    (re.compile(r"沖縄|오키나와|okinawa|宜野湾|기노완|ginowan", re.I), "Okinawa--Japan"),
+    (re.compile(r"京都|교토|kyoto|ロームシアター|롬\s*시어터", re.I), "Kyoto--Japan"),
+    (re.compile(r"高松|다카마쓰|takamatsu|香川", re.I), "Takamatsu--Kagawa--Japan"),
+    (re.compile(r"静岡|시즈오카|shizuoka|ふもとっぱら|후모토파라", re.I), "Shizuoka--Japan"),
+    (re.compile(r"大分|오이타|oita", re.I), "Oita--Japan"),
+    (re.compile(r"金沢|가나자와|kanazawa|石川|이시카와|ishikawa", re.I), "Kanazawa--Ishikawa--Japan"),
 )
 AIRBNB_REGION_FALLBACKS = {
-    "tokyo": "Tokyo--Japan",
+    "tokyo": AIRBNB_TOKYO_CITY,
     "kobe": "Kobe--Hyogo--Japan",
+    "osaka": AIRBNB_OSAKA_CITY,
 }
 _AIRBNB_KOREA_BY_CITY = {"서울": "Seoul--South-Korea", "ソウル": "Seoul--South-Korea",
                          "seoul": "Seoul--South-Korea", "부산": "Busan--South-Korea",
                          "釜山": "Busan--South-Korea", "プサン": "Busan--South-Korea",
                          "busan": "Busan--South-Korea"}
 _AIRBNB_OSAKA_RE = re.compile(r"osaka|namba|shinsaibashi|umeda|amerikamura|kyocera", re.I)
-_AIRBNB_GENERIC = {"", "japan", "日本", "jp", "jpn"}
+# 넓은 지역 필터 라벨 — 동네 힌트로 쓰지 않는다('도쿄·요코하마'가 요코하마로 오인되지 않게).
+_AIRBNB_COARSE_LABELS = {"도쿄·요코하마", "오사카·도쿄", "우메다·신주쿠", "도쿄권", "전국", "오사카"}
+# 오사카 난바 연계 포털 자동 수집이 예전에 붙이던 기본값 — 진짜 위치 힌트가 아니므로 빼고 본다.
+_AIRBNB_LEGACY_DEFAULT = "Namba Osaka Japan"
 
 
 def _airbnb_event_text(ev: dict) -> str:
     # region 필드는 넣지 않는다 — 지역이 'kobe'/'tokyo'처럼 넓을 때 회장 동네(尼崎·横浜 등)를 가리지 않게.
     bits = []
-    for k in ("venue", "venueJa", "venueKo", "venueQuery", "city", "regionLabel"):
+    for k in ("venue", "venueJa", "venueKo", "venueQuery", "city"):
         v = ev.get(k)
         if v:
             bits.append(str(v))
+    lbl = str(ev.get("regionLabel") or "").strip()
+    if lbl and lbl not in _AIRBNB_COARSE_LABELS:
+        bits.append(lbl)
+    # 기존 검색어도 힌트로 쓴다. 단, 오사카 밖 공연에 묻은 오사카 검색어와
+    # 예전 기본값('Namba Osaka Japan')은 위치 힌트가 아니므로 뺀다.
+    q = str(ev.get("searchQuery") or "").strip()
+    region = str(ev.get("region") or "").strip().lower()
+    if q and q != _AIRBNB_LEGACY_DEFAULT and (region == "osaka" or not _AIRBNB_OSAKA_RE.search(q)):
+        bits.append(q)
     return " ".join(bits)
 
 
 def airbnb_search_query(ev: dict) -> str:
-    """공연 지역에 맞는 Airbnb 검색 지역 문자열.
+    """공연 지역에 맞는 Airbnb 검색 지역 문자열(넓은 구·도시 단위).
 
-    - 오사카 난바 연계(nook=True · region=osaka) 공연은 기존 오사카 검색어를 그대로 유지.
+    에어비앤비는 'Amerikamura Shinsaibashi Osaka Japan'·'Hatsudai--Tokyo--Japan'처럼
+    동네·회장을 촘촘히 붙인 검색어에 "이 지역에는 숙소가 없습니다"(0건)를 내므로
+    동네 → 구(Ward/City) → 도시 순으로 가장 가까운 넓은 지역을 고른다.
+
+    - 오사카(nook 포함): 아메무라·신사이바시·난바 → Chuo-Ward, 우메다 → Kita-Ward,
+      기타호리에·교세라돔 → Nishi-Ward, 그 밖 → Osaka--Japan.
+    - 도쿄·수도권: 시부야·신주쿠·도시마(City)·다이토 등 구 단위, 요코하마 등 도시 단위.
     - 서울·부산 K-POP 은 각 도시 권역(Seoul--South-Korea / Busan--South-Korea).
-    - 그 외 오사카 밖 원정은 이미 회장·도시가 들어간 정확한 검색어면 그대로 두고,
-      'Japan'(일본 전역)처럼 부정확하면 공연 도시·회장 권역으로 다시 만든다.
-      오사카/난바나 일본 전역으로의 폴백은 절대 쓰지 않는다.
+    - 'Japan'(일본 전역)이나 오사카 밖 공연의 오사카 폴백은 쓰지 않는다.
     """
     region = str(ev.get("region") or "").strip().lower()
-    nook = bool(ev.get("nook"))
-    q = str(ev.get("searchQuery") or "").strip()
-    if region == "osaka" and nook:
-        return q or "Namba Osaka Japan"
     city = str(ev.get("city") or "").strip().lower()
     if region == "korea" or city in ("seoul", "busan"):
         if city in ("seoul", "busan"):
@@ -1364,29 +1422,30 @@ def airbnb_search_query(ev: dict) -> str:
         if re.search(r"busan|부산|釜山|プサン", text, re.I):
             return "Busan--South-Korea"
         return "Seoul--South-Korea"
-    # 이미 회장·도시가 들어간 정확한 검색어(큐레이션·대형 공연·페스티벌)는 유지
-    if q and q.lower() not in _AIRBNB_GENERIC and not _AIRBNB_OSAKA_RE.search(q):
-        return q
     text = _airbnb_event_text(ev)
-    if city and city in AIRBNB_CITY_QUERIES:
-        return AIRBNB_CITY_QUERIES[city]
-    for rx, query in AIRBNB_AREA_RULES:
-        if rx.search(text):
-            return query
-    if region == "tokyo":
-        for rx, query in AIRBNB_TOKYO_AREAS:
+    if region == "osaka":
+        for rx, query in AIRBNB_OSAKA_WARD_RULES:
             if rx.search(text):
                 return query
-    if region in AIRBNB_REGION_FALLBACKS:
-        return AIRBNB_REGION_FALLBACKS[region]
+        return AIRBNB_OSAKA_CITY
+    if region == "tokyo":
+        for rx, query in AIRBNB_KANTO_RULES:
+            if rx.search(text):
+                return query
+        return AIRBNB_TOKYO_CITY
+    if region == "kobe":
+        if re.search(r"尼崎|아마가사키|amagasaki", text, re.I):
+            return "Amagasaki--Hyogo--Japan"
+        return "Kobe--Hyogo--Japan"
+    if city and city in AIRBNB_CITY_QUERIES:
+        return AIRBNB_CITY_QUERIES[city]
+    for rx, query in AIRBNB_OTHER_CITY_RULES:
+        if rx.search(text):
+            return query
     lbl = str(ev.get("regionLabel") or "").strip()
     if lbl in _AIRBNB_KOREA_BY_CITY:
         return _AIRBNB_KOREA_BY_CITY[lbl]
-    # 마지막 수단: 회장 이름 자체(일본어 원문) — 일본 전역 검색으로는 떨어지지 않는다.
-    venue = str(ev.get("venueJa") or ev.get("venue") or "").strip()
-    if venue and not has_ko(venue):
-        return venue
-    return AIRBNB_REGION_FALLBACKS.get(region, "Tokyo--Japan")
+    return AIRBNB_REGION_FALLBACKS.get(region, AIRBNB_TOKYO_CITY)
 
 
 def search_url(query: str, ci, co, adults: int, lang: str = "ko") -> str:

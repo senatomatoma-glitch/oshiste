@@ -277,13 +277,13 @@ test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 �
   assert.ok(!PAGE.includes('activeTargets'));
   assert.ok(PAGE.includes('function allMonthsLabel()'));
   assert.ok(PAGE.includes('function catMatches(card, value)'));
-  // 실제 605장 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다
+  // 실제 586장 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다
   const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
-  assert.equal(pcards.length, 605);
+  assert.equal(pcards.length, 586);
   const attr = (tag, name) => (tag.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
   const dc = (tag, v) => rt.catMatches({ dataset: { cat: attr(tag, 'data-cat'), target: attr(tag, 'data-target') || 'idol' } }, v);
   const count = (v) => pcards.filter((t) => dc(t, v)).length;
-  assert.equal(count('all'), 605);
+  assert.equal(count('all'), 586);
   assert.equal(count('artist'), 87);
   assert.equal(count('character'), 11);
   assert.equal(count('oshi'), 10);

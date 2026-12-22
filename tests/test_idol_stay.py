@@ -995,7 +995,7 @@ class H1EventsTests(unittest.TestCase):
     def test_built_page_has_new_months_and_targets(self):
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
-        self.assertGreaterEqual(len(cards), 605)
+        self.assertGreaterEqual(len(cards), 586)
         for month in ("2027-05", "2027-06"):
             self.assertTrue(any('data-month="%s"' % month in c for c in cards), month)
         # 110건(artist 58·character 8) + 페스티벌 39건(artist 27·character 3) + 혼합 4건
@@ -1136,7 +1136,7 @@ class FestivalsTests(unittest.TestCase):
         from collections import Counter
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
-        self.assertEqual(len(cards), 605)
+        self.assertEqual(len(cards), 586)
         fes = [c for c in cards if 'data-format="fes"' in c]
         self.assertEqual(len(fes), 59)
         self.assertEqual(Counter(re.search(r'data-month="([^"]*)"', c).group(1) for c in fes),
@@ -1180,15 +1180,17 @@ class FestivalsTests(unittest.TestCase):
 
     def test_availability_preserved_for_new_festivals(self):
         doc = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(doc["events"]), 605)
-        self.assertEqual(doc["summary"]["events"], 605)
+        # 2026-12-23 재생성: 12-22에 끝난 포털 자동 수집 19건이 빠져 586건
+        self.assertEqual(len(doc["events"]), 586)
+        self.assertEqual(doc["summary"]["events"], 586)
         by_id = {e["id"]: e for e in doc["events"]}
         # 신규 오사카 nook(라디오 크레이지)은 빈방 재계산 없이 unknown, 고베 nook 은 na
         self.assertEqual(by_id["radiocrazy-osaka-20261226"]["status"], "unknown")
         self.assertEqual(by_id["megavegas-kobe-20270320"]["status"], "na")
-        # 기존 이벤트의 빈방 상태는 그대로 보존(open 77 · full 271)
+        # 기존 이벤트의 빈방 상태는 그대로 보존(open 77 · full 252 · unknown 39)
         self.assertEqual(doc["summary"]["open"], 77)
-        self.assertEqual(doc["summary"]["full"], 271)
+        self.assertEqual(doc["summary"]["full"], 252)
+        self.assertEqual(doc["summary"]["unknown"], 39)
 
 
 class AirbnbRegionLinkTests(unittest.TestCase):
@@ -1243,9 +1245,9 @@ class AirbnbRegionLinkTests(unittest.TestCase):
         cases = [
             ("portal-idol-ff5e755b22", "Shibuya--Tokyo--Japan"),      # SHIBUYA RING (도쿄 시부야)
             ("portal-idol-4ab6803cd1", "Yokohama--Kanagawa--Japan"),  # YOKOHAMA COAST garage+
-            ("portal-idol-9f59409156", "Nagoya--Aichi--Japan"),       # NAGOYA ReNY limited
+            ("portal-idol-47ff661d20", "Nagoya--Aichi--Japan"),       # シアターZONE (나고야)
             ("portal-idol-4dd3bc772e", "Fukuoka--Japan"),             # masurao fukuoka
-            ("portal-idol-0748eca409", "Kobe--Hyogo--Japan"),         # 神戸Harbor Studio
+            ("portal-idol-ec6bfbb339", "Kobe--Hyogo--Japan"),         # 神戸Harbor Studio
             ("kr-jypark-20261224", "Seoul--South-Korea"),             # 서울
             ("kr-jx-20270101", "Busan--South-Korea"),                 # 부산
         ]
@@ -1322,30 +1324,76 @@ class AirbnbRegionLinkTests(unittest.TestCase):
 
     def test_airbnb_search_query_helper_derives_city_for_non_osaka(self):
         cases = [
+            # 도쿄는 동네가 아니라 구(Ward/City) 단위로 넓힌다
             ({"region": "tokyo", "nook": False, "venue": "SHIBUYA RING", "searchQuery": "Japan"}, "Shibuya--Tokyo--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "新宿WALLY", "searchQuery": "Japan"}, "Shinjuku--Tokyo--Japan"),
-            ({"region": "tokyo", "nook": False, "venue": "秋葉原TwinBox GARAGE", "searchQuery": "Japan"}, "Akihabara--Tokyo--Japan"),
-            ({"region": "tokyo", "nook": False, "venue": "池袋Re:Voice", "searchQuery": "Japan"}, "Ikebukuro--Tokyo--Japan"),
-            ({"region": "tokyo", "nook": False, "venue": "AOHARIUM TOKYO", "searchQuery": "Japan"}, "Akihabara--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "秋葉原TwinBox GARAGE", "searchQuery": "Japan"}, "Taito--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "池袋Re:Voice", "searchQuery": "Japan"}, "Toshima-City--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "AOHARIUM TOKYO", "searchQuery": "Japan"}, "Taito--Tokyo--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "DESEO mini with VILLAGE VANGUARD", "searchQuery": "Japan"}, "Shibuya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "初台DOORS", "searchQuery": "Hatsudai--Tokyo--Japan"}, "Shibuya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "代官山SPACE ODD", "searchQuery": "Daikanyama--Tokyo--Japan"}, "Shibuya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "大塚 Live House Hearts+", "searchQuery": "Otsuka--Tokyo--Japan"}, "Toshima-City--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "高田馬場BSホール", "searchQuery": "Japan"}, "Shinjuku--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "浅草VAMPKIN", "searchQuery": "Japan"}, "Taito--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "EXシアター六本木", "searchQuery": "Japan"}, "Minato--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "有明アリーナ", "searchQuery": "Ariake Arena Tokyo"}, "Koto--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "東京ドーム", "searchQuery": "Tokyo Dome Bunkyo Japan"}, "Bunkyo--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "日本武道館", "searchQuery": "Japan"}, "Chiyoda--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "両国国技館", "searchQuery": "Japan"}, "Sumida--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "下北沢シャングリラ", "searchQuery": "Japan"}, "Setagaya--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "吉祥寺CLUB SEATA", "searchQuery": "Kichijoji--Tokyo--Japan"}, "Musashino--Tokyo--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "京王アリーナTOKYO", "searchQuery": "Musashino Forest Sport Plaza Tokyo"}, "Chofu--Tokyo--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "YOKOHAMA COAST garage+", "searchQuery": "Japan"}, "Yokohama--Kanagawa--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "Kアリーナ横浜", "searchQuery": "K-Arena Yokohama Japan"}, "Yokohama--Kanagawa--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "幕張メッセ イベントホール", "searchQuery": "Japan"}, "Chiba--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "ZOZOマリンスタジアム", "searchQuery": "ZOZO Marine Stadium Chiba Japan"}, "Chiba--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "ららアリーナ 東京ベイ", "searchQuery": "LaLa arena TOKYO-BAY Funabashi Chiba Japan"}, "Funabashi--Chiba--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "さいたまスーパーアリーナ", "searchQuery": "Japan"}, "Saitama--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "ベルーナドーム", "searchQuery": "Japan"}, "Tokorozawa--Saitama--Japan"),
+            ({"region": "tokyo", "nook": False, "venue": "東扇島東公園特設会場（神奈川県川崎市）", "searchQuery": "Japan"}, "Kawasaki--Kanagawa--Japan"),
             ({"region": "tokyo", "nook": False, "venue": "XYZ HALL", "searchQuery": "Japan"}, "Tokyo--Japan"),
             ({"region": "kobe", "nook": False, "venue": "神戸Harbor Studio", "searchQuery": "Japan"}, "Kobe--Hyogo--Japan"),
+            ({"region": "kobe", "nook": False, "venue": "GLION ARENA KOBE", "searchQuery": "GLION Arena Kobe Japan"}, "Kobe--Hyogo--Japan"),
             ({"region": "kobe", "nook": False, "venue": "尼崎Scope", "searchQuery": "Japan"}, "Amagasaki--Hyogo--Japan"),
             ({"region": "other", "nook": False, "venue": "NAGOYA ReNY limited", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
             ({"region": "other", "nook": False, "venue": "SOUND SPACE DEEP", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
             ({"region": "other", "nook": False, "venue": "シアターZONE", "searchQuery": "Japan"}, "Nagoya--Aichi--Japan"),
+            ({"region": "other", "nook": False, "venue": "반테린 돔 나고야", "searchQuery": "Vantelin Dome Nagoya Japan"}, "Nagoya--Aichi--Japan"),
             ({"region": "other", "nook": False, "venue": "masurao fukuoka", "searchQuery": "Japan"}, "Fukuoka--Japan"),
             ({"region": "other", "nook": False, "venue": "福岡トヨタホール スカラエスパシオ", "searchQuery": "Japan"}, "Fukuoka--Japan"),
+            ({"region": "other", "nook": False, "venue": "미즈호 PayPay 돔 후쿠오카", "searchQuery": "Mizuho PayPay Dome Fukuoka Japan"}, "Fukuoka--Japan"),
             ({"region": "other", "nook": False, "venue": "Zepp Sapporo", "searchQuery": "Japan"}, "Sapporo--Hokkaido--Japan"),
+            ({"region": "other", "nook": False, "venue": "Aichi Sky Expo（愛知県国際展示場）展示ホールA", "searchQuery": "Aichi Sky Expo Tokoname Japan"}, "Nagoya--Aichi--Japan"),
+            ({"region": "other", "nook": False, "venue": "石川県産業展示館", "searchQuery": "Ishikawa Industrial Exhibition Hall Kanazawa Japan"}, "Kanazawa--Ishikawa--Japan"),
             ({"region": "korea", "nook": False, "regionLabel": "서울", "venue": "올림픽공원", "searchQuery": "Seoul"}, "Seoul--South-Korea"),
             ({"region": "korea", "nook": False, "regionLabel": "부산", "venue": "벡스코", "searchQuery": "Busan"}, "Busan--South-Korea"),
-            # 오사카 난바(nook)는 기존 검색 그대로 유지
+            # 오사카: 아메무라·신사이바시·난바 → 중앙구(Chuo-Ward), 우메다 → 기타구(Kita-Ward)
             ({"region": "osaka", "nook": True, "venue": "아메리카무라 BEYOND", "searchQuery": "Amerikamura Shinsaibashi Osaka Japan"},
-             "Amerikamura Shinsaibashi Osaka Japan"),
-            ({"region": "osaka", "nook": True, "venue": "V", "searchQuery": ""}, "Namba Osaka Japan"),
+             "Chuo-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "신사이바시 VARON", "searchQuery": "Shinsaibashi Osaka Japan"},
+             "Chuo-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "난바 마루이 1F", "searchQuery": "Namba Marui Osaka Japan"},
+             "Chuo-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "大阪城ホール", "searchQuery": "Osaka-jo Hall Osaka Japan"},
+             "Chuo-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "우메다 Zeela", "searchQuery": "Umeda Osaka Japan"},
+             "Kita-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "우메다 스카이빌딩 공중정원 전망대", "searchQuery": "Umeda Osaka Japan"},
+             "Kita-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "グランキューブ大阪（大阪国際会議場）", "searchQuery": "Grand Cube Osaka Japan"},
+             "Kita-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "フェスティバルホール", "searchQuery": "Festival Hall Osaka Japan"},
+             "Kita-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "기타호리에 club vijon", "searchQuery": "Kitahorie Osaka Japan"},
+             "Nishi-Ward--Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "교세라돔 오사카", "searchQuery": "Kyocera Dome Osaka Japan"},
+             "Nishi-Ward--Osaka--Japan"),
+            # 동네를 알 수 없는 오사카 공연은 오사카시 전체(Osaka--Japan)로 넓힌다
+            ({"region": "osaka", "nook": True, "venue": "V", "searchQuery": ""}, "Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "GORILLA HALL OSAKA", "searchQuery": "Namba Osaka Japan"},
+             "Osaka--Japan"),
+            ({"region": "osaka", "nook": True, "venue": "インテックス大阪", "searchQuery": "Intex Osaka Japan"}, "Osaka--Japan"),
         ]
         for ev, expected in cases:
             self.assertEqual(idol.airbnb_search_query(ev), expected, ev)
@@ -1362,6 +1410,95 @@ class AirbnbRegionLinkTests(unittest.TestCase):
         self.assertEqual(idol.search_url("Shibuya--Tokyo--Japan", datetime.date(2027, 1, 3),
                                          datetime.date(2027, 1, 4), 2, lang="ja"),
                          "https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2")
+
+
+class AirbnbWideAreaRegressionTests(unittest.TestCase):
+    """2026-12-23 제보 회귀: 'Amerikamura Shinsaibashi Osaka Japan'·'Hatsudai--Tokyo--Japan' 처럼
+    좁은 동네·회장 검색어가 Airbnb '이 지역에는 숙소가 없습니다'(0건)로 이어지지 않도록
+    산출물(idol_availability.json · idol-stay.html)이 구(Ward/City)·도시 단위 넓은 검색만
+    쓰는지 검증한다."""
+
+    WIDE_OSAKA = {"Chuo-Ward--Osaka--Japan", "Kita-Ward--Osaka--Japan",
+                  "Nishi-Ward--Osaka--Japan", "Osaka--Japan"}
+    WIDE_ALL = WIDE_OSAKA | {
+        "Yokohama--Kanagawa--Japan", "Kawasaki--Kanagawa--Japan", "Tokorozawa--Saitama--Japan",
+        "Saitama--Japan", "Funabashi--Chiba--Japan", "Chiba--Japan", "Bunkyo--Tokyo--Japan",
+        "Shibuya--Tokyo--Japan", "Shinjuku--Tokyo--Japan", "Toshima-City--Tokyo--Japan",
+        "Taito--Tokyo--Japan", "Minato--Tokyo--Japan", "Koto--Tokyo--Japan", "Chiyoda--Tokyo--Japan",
+        "Sumida--Tokyo--Japan", "Setagaya--Tokyo--Japan", "Meguro--Tokyo--Japan",
+        "Musashino--Tokyo--Japan", "Chofu--Tokyo--Japan", "Tokyo--Japan",
+        "Nagoya--Aichi--Japan", "Fukuoka--Japan", "Sapporo--Hokkaido--Japan", "Sendai--Miyagi--Japan",
+        "Okinawa--Japan", "Kyoto--Japan", "Takamatsu--Kagawa--Japan", "Shizuoka--Japan", "Oita--Japan",
+        "Kanazawa--Ishikawa--Japan", "Kobe--Hyogo--Japan", "Amagasaki--Hyogo--Japan",
+        "Seoul--South-Korea", "Busan--South-Korea",
+    }
+    NARROW = ("Amerikamura", "Shinsaibashi", "Namba", "Umeda", "Kitahorie", "Hatsudai", "Daikanyama",
+              "Otsuka--Tokyo", "Akihabara--Tokyo", "Ikebukuro--Tokyo", "Kichijoji--Tokyo",
+              "Shimokitazawa--Tokyo", "Takadanobaba--Tokyo", "Ebisu--Tokyo", "Omotesando--Tokyo",
+              "Asakusa--Tokyo", "Suidobashi", "Roppongi--Tokyo", "Ariake--Tokyo--Japan")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cls.doc = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        cls.tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+
+    def _query(self, url):
+        from urllib.parse import unquote
+        return unquote(url.split("/s/")[1].split("/homes")[0])
+
+    def test_every_airbnb_search_is_wide_ward_or_city(self):
+        self.assertGreater(len(self.doc["events"]), 500)
+        for rec in self.doc["events"]:
+            q = self._query(rec["nearbySearchUrl"])
+            self.assertIn(q, self.WIDE_ALL, (rec["id"], q))
+            for bad in ("Amerikamura", "Shinsaibashi", "Namba", "Umeda", "Kitahorie"):
+                self.assertNotIn(bad, q, (rec["id"], q))
+            self.assertNotEqual(q.strip().lower(), "japan", rec["id"])
+
+    def test_page_has_zero_narrow_search_urls(self):
+        # 제보에 나온 'Amerikamura+Shinsaibashi' / 'Amerikamura Shinsaibashi' URL 0건
+        for bad in ("Amerikamura+Shinsaibashi", "Amerikamura%20Shinsaibashi", "Shinsaibashi%20Osaka",
+                    "Namba%20Osaka", "Umeda%20Osaka", "Kitahorie%20Osaka"):
+            self.assertNotIn(bad, self.html, bad)
+        for bad in self.NARROW:
+            self.assertNotIn("/s/" + bad, self.html, bad)
+            self.assertNotIn(bad + "/homes", self.html, bad)
+
+    def test_osaka_events_use_ward_then_osaka_city(self):
+        av = {e["id"]: e for e in self.doc["events"]}
+        # 아메리카무라 BEYOND → 중앙구 / 우메다 → 기타구 / 기타호리에 → 니시구 / 그 밖 → 오사카시
+        self.assertEqual(self._query(av["chika-beyond-20261222"]["nearbySearchUrl"]), "Chuo-Ward--Osaka--Japan")
+        self.assertEqual(self._query(av["oshi-andteam-20261201"]["nearbySearchUrl"]), "Kita-Ward--Osaka--Japan")
+        self.assertEqual(self._query(av["auto-vijon-54805"]["nearbySearchUrl"]), "Nishi-Ward--Osaka--Japan")
+        self.assertEqual(self._query(av["portal-idol-1aabfbfed0"]["nearbySearchUrl"]), "Osaka--Japan")
+        for rec in self.doc["events"]:
+            self.assertNotIn("Amerikamura", rec["nearbySearchUrl"])
+            self.assertNotIn("Shinsaibashi", rec["nearbySearchUrl"])
+
+    def test_alice_xmas_wonderland_card_links_chuo_ward(self):
+        m = re.search(r'<article[^>]*data-id="chika-beyond-20261222".*?</article>', self.html, re.S)
+        self.assertTrue(m)
+        card = m.group(0)
+        self.assertIn("Alice in, Xmas Wonderland", card)
+        # 2026.12.22 카드는 지금(12-23 JST) '종료'로 찍혀 있다 — 자정 넘김은 클라이언트 JS가 마저 갱신
+        self.assertIn('<span class="dday past">종료</span>', card)
+        hrefs = re.findall(r'<a[^>]*class="btn-airbnb[^"]*"[^>]*>', card)
+        self.assertTrue(hrefs)
+        joined = " ".join(hrefs)
+        self.assertIn("/s/Chuo-Ward--Osaka--Japan/homes", joined)
+        self.assertIn("checkin=2026-12-22&amp;checkout=2026-12-23", joined)
+        self.assertIn("data-ja-href=\"https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes", joined)
+
+    def test_template_has_live_dday_refresh_js(self):
+        for needle in ("OSHISTE_LIVE_DDAY", "function refreshDday", "function liveDdayLabel",
+                       "function cardDateRange", "ds.date || ds.start", "ds.endDate || ds.end || start",
+                       "jstToday(nowMs == null ? Date.now() : nowMs)", "visibilitychange",
+                       "終了", "今日開催", "D-DAY", "D-\" + ds"):
+            self.assertIn(needle, self.tpl, needle)
+        # 생성 페이지에도 같은 스크립트가 실렸는지
+        self.assertIn("function refreshDday", self.html)
+        self.assertIn("if (typeof refreshDday === \"function\") refreshDday();", self.tpl)
 
 
 if __name__ == "__main__":

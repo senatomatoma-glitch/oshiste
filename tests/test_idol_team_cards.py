@@ -232,7 +232,7 @@ class TeamProfileMergeTests(unittest.TestCase):
 
     def test_contact_links_merged_and_bad_links_excluded(self):
         with_links = [t for t in self.teams_doc["teams"] if t.get("links")]
-        self.assertGreaterEqual(len(with_links), 479)
+        self.assertGreaterEqual(len(with_links), 471)
         for t in with_links:
             for k, u in t["links"].items():
                 self.assertTrue(u.startswith("https://"), (t["name"], k, u))
@@ -402,15 +402,15 @@ class Batch2ProfileMergeTests(unittest.TestCase):
 class AdsStatsTests(unittest.TestCase):
     def test_ads_stats_match_public_json(self):
         html = (ROOT / "ads.html").read_text(encoding="utf-8")
-        self.assertIn('>605<span data-ko="건" data-ja="件">건</span>', html)
-        self.assertIn('>1,220<span data-ko="팀" data-ja="チーム">팀</span>', html)
+        self.assertIn('>586<span data-ko="건" data-ja="件">건</span>', html)
+        self.assertIn('>1,206<span data-ko="팀" data-ja="チーム">팀</span>', html)
         self.assertIn('>148<span data-ko="팀" data-ja="チーム">팀</span>', html)
         for old in ('>370<', '>536<', '>43<', '>91<'):
             self.assertNotIn(old, html)
         events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
-        self.assertEqual(events["summary"]["events"], 605)
-        self.assertEqual(teams["counts"]["teams"], 1220)
+        self.assertEqual(events["summary"]["events"], 586)
+        self.assertEqual(teams["counts"]["teams"], 1206)
         detail = sum(1 for t in teams["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa"))
         self.assertEqual(detail, 148)
 

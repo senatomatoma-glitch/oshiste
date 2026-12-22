@@ -158,9 +158,9 @@ test('pager: 언어 라벨 KO/JA + 언어 전환 시 버튼 문구 갱신', () =
   assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
 });
 
-test('생성 페이지: pager·content-visibility·605장 카드 유지', () => {
+test('생성 페이지: pager·content-visibility·586장 카드 유지', () => {
   const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
-  assert.equal(cards.length, 605);
+  assert.equal(cards.length, 586);
   assert.ok(PAGE.includes('id="pager"'));
   assert.ok(PAGE.includes('id="load-more"'));
   assert.ok(PAGE.includes('data-ko="더 보기" data-ja="もっと見る"'));

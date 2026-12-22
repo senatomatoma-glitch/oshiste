@@ -110,6 +110,17 @@
 - **PWA**: 루트 `manifest.webmanifest`(standalone · `#FFFDFB` · `#F2789B`)와 `assets/icons/` 의 192·512·apple-touch(180)
   아이콘을 모든 공개 페이지 `<head>`에 연결한다(`rel="manifest"` · `rel="apple-touch-icon"` · `theme-color`).
   GitHub Pages 수시 갱신 사이트라 서비스 워커는 넣지 않는다. 아이콘·공유 썸네일은 `python3 scripts/build_oshiste_assets.py`로 다시 만든다.
+- **Airbnb 검색어는 넓은 구(Ward/City)·도시 단위**: 에어비앤비는 `Amerikamura Shinsaibashi Osaka Japan`
+  같은 동네·회장 조합이나 `Hatsudai--Tokyo--Japan` 같은 좁은 동네명에 "이 지역에는 숙소가 없습니다"(0건)를 낸다.
+  `airbnb_search_query()` 가 동네 → 구 → 도시 순으로 넓힌다 — 오사카 아메무라·신사이바시·난바는 `Chuo-Ward--Osaka--Japan`,
+  우메다는 `Kita-Ward--Osaka--Japan`, 기타호리에·교세라돔은 `Nishi-Ward--Osaka--Japan`, 그 밖의 오사카는 `Osaka--Japan`.
+  도쿄는 시부야·신주쿠·도시마(`Toshima-City`)·다이토·분쿄·고토 등 구 단위(요코하마·사이타마·치바 등은 도시 단위),
+  아직 모르는 오사카 난바 연계 포털 기본값(`Namba Osaka Japan`)은 위치 힌트로 쓰지 않는다.
+- **실시간 D-Day 갱신(클라이언트, JST)**: 정적 생성 때 박은 `D-DAY`/`D-N` 배지를 접속 시점의 JST 오늘로
+  다시 계산한다(`refreshDday` · `liveDdayLabel` · `cardDateRange`). 지난 단발 공연은 `종료`/`終了`(`.past`),
+  오늘은 `D-DAY`(KO)/`今日開催`(JA), 다일 공연은 `진행 중`/`開催中`, 앞으로는 `D-N`(14일 이내 `.soon`)으로
+  바뀌고 자정(JST)·탭 복귀·포커스 때 다시 칠한다. `data-end-date` 가 없는 단발 공연은 `data-date`(없으면 `data-start`)로 계산한다.
+  언어 전환(`applyLang`) 끝에서도 `refreshDday()` 를 다시 부른다.
 - **공유 썸네일 · JSON-LD**: 모든 공개 페이지의 `og:image`/`twitter:image`는 `assets/og-image.png`(1200×630) 하나로 통일한다.
   `idol-stay.html` 은 `WebSite` + 대표 대형 공연 `MusicEvent` 최대 10건, `top.html` 은 `MusicEvent` 10건 `ItemList` 를
   `render_page`·`update_static_jsonld` 가 실제 데이터로 생성한다. `venues.html` 은 회장 20곳 `EventVenue` `ItemList`

@@ -297,7 +297,7 @@ class InitialRenderOptimizationTests(unittest.TestCase):
 
     def test_generated_page_keeps_all_605_cards_in_dom(self):
         cards = re.findall(r'<article class="ticket[^"]*"', self.page)
-        self.assertEqual(len(cards), 605)
+        self.assertEqual(len(cards), 586)
         # pager 마크업은 카드 목록 밖(#list 바깥) — 카드 DOM 을 건드리지 않는다
         self.assertLess(self.page.index('id="list"'), self.page.index('id="pager"'))
         self.assertLess(self.page.index('id="pager"'), self.page.index('</body>'))
