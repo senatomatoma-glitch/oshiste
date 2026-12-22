@@ -192,6 +192,18 @@ class HeadMetaTests(unittest.TestCase):
 
 
 class RobotsSitemapTests(unittest.TestCase):
+    def test_root_index_redirects_to_idol_stay(self):
+        html = read("index.html")
+        head = head_of(html)
+        self.assertIn('<meta http-equiv="refresh" content="0; url=idol-stay.html">', head)
+        self.assertIn('<link rel="canonical" href="%sidol-stay.html">' % BASE, head)
+        self.assertIn('<meta name="robots" content="index,follow">', head)
+        self.assertIn('href="idol-stay.html" lang="ko"', html)
+        self.assertIn('href="idol-stay.html" lang="ja"', html)
+        # 루트/index.html이 robots.txt의 Disallow에 막히지 않아야 한다.
+        rules = parse_robots()
+        self.assertTrue(robots_allows(rules, "/oshiste/index.html"))
+
     def test_robots_allows_only_public_oshite_and_blocks_internal(self):
         rules = parse_robots()
         self.assertIn("*", rules["agents"])

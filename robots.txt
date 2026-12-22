@@ -9,6 +9,9 @@
 
 User-agent: *
 # 오시스테 공개 페이지만 허용
+# 루트(/oshiste/)는 idol-stay.html로 즉시 이동하는 index.html만 공개
+Allow: /oshiste/$
+Allow: /oshiste/index.html
 Allow: /oshiste/idol-stay.html
 Allow: /oshiste/board.html
 Allow: /oshiste/shop.html

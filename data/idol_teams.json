@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-22T15:48:04+09:00",
+ "generatedAt": "2026-12-22T16:27:31+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 536,
@@ -16,21 +16,21 @@
    "null": 1
   },
   "genres": {
-   "ロック": 6,
+   "ロック": 7,
    "ガールズロック": 0,
    "アイドルロック": 1,
    "かわいい系": 4,
-   "王道系": 12,
+   "王道系": 16,
    "エモ": 0,
    "ダンス": 15,
-   "ボーカル": 5
+   "ボーカル": 6
   },
   "target_type": {
    "idol": 536,
    "character": 0,
    "celebrity": 0
   },
-  "with_genres": 32
+  "with_genres": 38
  },
  "teams": [
   {
@@ -327,8 +327,34 @@
     "portal"
    ],
    "eventCount": 9,
-   "evidence": "",
-   "nameKo": "키라퓨압푸"
+   "evidence": "공식 X 바이오(『君とレベルアップする魔法戦士』)·IDOL Watch 그룹 페이지(7인)",
+   "photo": "assets/teams/kirapyu-up.webp",
+   "bio": "‘너와 레벨업하는 마법전사’를 내건 오사카 7인조 아이돌",
+   "bioJa": "『君とレベルアップする魔法戦士』を掲げる大阪の7人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "紬樹しおり",
+    "日向ゆい",
+    "兎幸みみぃ",
+    "廻廻アメメ",
+    "羽泡めい",
+    "甘苺ゆずな",
+    "噛月カレン"
+   ],
+   "links": {
+    "x": "https://x.com/KiraPure_up"
+   },
+   "nameKo": "키라퓨압푸",
+   "membersKo": [
+    "츠무기키시오리",
+    "휴우가유이",
+    "우사기사치미미이",
+    "카이카이아메메",
+    "하네아와메이",
+    "칸이치고유즈나",
+    "고가츠카렌"
+   ]
   },
   {
    "name": "ネテルダイヤ",
@@ -386,14 +412,30 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "공식 사이트 GAME×ROCK×IDOL · 地下アイドル戦線: ゲームロックアイドル (성별 명시 없음→비움)",
+   "evidence": "공식 사이트 AZ-ON 公式サイト(5人組ゲームロックアイドル GAME×ROCK×IDOL)·IDOL Watch 그룹 페이지(5인·ひとことで言うと ロックゲームサブカル)",
+   "photo": "assets/teams/azon.webp",
    "bio": "GAME×ROCK×IDOL을 내건 오사카 게임 록 아이돌",
    "bioJa": "GAME×ROCK×IDOLのゲームロックアイドル",
    "base": "大阪",
    "baseKo": "오사카",
+   "members": [
+    "愛月星乱",
+    "狐宵メリィ",
+    "天使羽",
+    "キサラギ・キサラ",
+    "上野のの"
+   ],
    "links": {
-    "x": "https://x.com/AZON_osaka"
-   }
+    "x": "https://x.com/AZON_osaka",
+    "official": "https://azon.panipaworks.com/"
+   },
+   "membersKo": [
+    "아이츠키보시란",
+    "키츠네쇼메리이",
+    "텐시하네",
+    "키사라기·키사라",
+    "우에노노노"
+   ]
   },
   {
    "name": "CRYZ",
@@ -405,7 +447,28 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": ""
+   "evidence": "공식 X 바이오(2025.09.14 心斎橋VARON Debut)·IDOL Watch 그룹 페이지(4인·ひとことで言うと 非現実楽曲派)",
+   "photo": "assets/teams/cryz.webp",
+   "bio": "2025년 9월 데뷔, ‘비현실 악곡파’의 오사카 4인조 아이돌",
+   "bioJa": "2025年9月14日デビュー、「非現実楽曲派」の大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "兎角おかゆ",
+    "恋瀬ねね",
+    "千石るん",
+    "環うる"
+   ],
+   "links": {
+    "x": "https://x.com/CRYZ_info",
+    "tiktok": "https://www.tiktok.com/@CRYZ_info"
+   },
+   "membersKo": [
+    "토카쿠오카유",
+    "코이세네네",
+    "센이시룬",
+    "칸우루"
+   ]
   },
   {
    "name": "Fille mimi",
@@ -560,14 +623,37 @@
    "name": "matatabi",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "ロック"
+   ],
    "target_type": "idol",
    "sources": [
     "curated",
     "portal"
    ],
    "eventCount": 8,
-   "evidence": ""
+   "evidence": "공식 X 바이오(matatabi（またたび）ロック×アイドル·2026.6.19デビュー)·IDOL Watch 그룹 페이지(4인)",
+   "photo": "assets/teams/matatabi.webp",
+   "bio": "록×아이돌을 내건 2026년 6월 데뷔 오사카 4인조 아이돌",
+   "bioJa": "ロック×アイドルを掲げる2026年6月デビューの大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "甘沼こやぎ",
+    "奥野真琴",
+    "夜那ゆり",
+    "詩亜美茄"
+   ],
+   "links": {
+    "x": "https://x.com/matatabi_info_",
+    "link": "https://lit.link/matatabiinfo"
+   },
+   "membersKo": [
+    "칸누마코야기",
+    "오쿠노마코토",
+    "밤나유리",
+    "시아비카"
+   ]
   },
   {
    "name": "tune time capsule",
@@ -580,7 +666,36 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": ""
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인)",
+   "photo": "assets/teams/tune-time-capsule.webp",
+   "bio": "‘이 순간을 미래에 남긴다’를 내건 오사카 7인조 아이돌",
+   "bioJa": "『この一瞬を、未来に残す。』を掲げる大阪の7人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "佐野まい",
+    "日富ひよ",
+    "一ノ瀬てあ",
+    "佐倉萌乃",
+    "西谷にいな",
+    "朝日奈ちゅな",
+    "白石ふたば"
+   ],
+   "links": {
+    "x": "https://x.com/tunetimecapsule",
+    "official": "https://tunetimecapsule.ntrecords.com",
+    "youtube": "https://www.youtube.com/@tunetimecapsule",
+    "instagram": "https://www.instagram.com/_tunetimecapsule"
+   },
+   "membersKo": [
+    "사노마이",
+    "니치토미히요",
+    "이치노세테아",
+    "사쿠라모에노",
+    "니시타니니이나",
+    "아사히나추나",
+    "시로이시후타바"
+   ]
   },
   {
    "name": "あおぞらをキミに",
@@ -624,7 +739,9 @@
    "name": "うぃるめり！",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "curated",
@@ -632,8 +749,27 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "",
-   "nameKo": "위루메리！"
+   "evidence": "IDOL Watch 그룹 페이지(3인·ひとことで言うと フレッシュ王道系)·ゲンバイキタイ(2024.09.13 心斎橋VARONデビュー·「私たちと楽しい未来を一緒に」)·공식 lit.link",
+   "photo": "assets/teams/willmerry.webp",
+   "bio": "‘즐거운 미래를 함께!’를 내건 2024년 9월 데뷔 오사카 3인조 아이돌",
+   "bioJa": "「たのしい未来を一緒に！」を掲げる2024年9月デビューの大阪3人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "恋川りあ",
+    "星宮きらり",
+    "愛推まい"
+   ],
+   "links": {
+    "x": "https://x.com/willmerry_idol",
+    "link": "https://lit.link/willmerry_idol"
+   },
+   "nameKo": "위루메리！",
+   "membersKo": [
+    "코이카와리아",
+    "호시미야키라리",
+    "아이스이마이"
+   ]
   },
   {
    "name": "にゃんらゔ♡",
@@ -646,8 +782,28 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "",
-   "nameKo": "냔라부♡"
+   "evidence": "공식 X 바이오(はる·るか·れあち 3인)·IDOL Watch 그룹 페이지(3인)",
+   "photo": "assets/teams/nyanlove.webp",
+   "bio": "오사카에서 활동하는 3인조 아이돌",
+   "bioJa": "大阪を拠点に活動する3人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "はる",
+    "るか",
+    "れあち"
+   ],
+   "links": {
+    "x": "https://x.com/nyanlove_idol",
+    "youtube": "https://www.youtube.com/channel/UCORhp_TycEGGw-PEo6igDMg",
+    "tiktok": "https://www.tiktok.com/@nyanlove_idol0404"
+   },
+   "nameKo": "냔라부♡",
+   "membersKo": [
+    "하루",
+    "루카",
+    "레아치"
+   ]
   },
   {
    "name": "キューハチパーセント！",
@@ -660,21 +816,70 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "",
-   "nameKo": "큐하치파센토！"
+   "evidence": "공식 X 바이오(残り2%はあなたと作る！·2026年4月18日デビュー·5인)·IDOL Watch 그룹 페이지(5인)",
+   "photo": "assets/teams/98percent.webp",
+   "bio": "‘나머지 2%는 너와 만든다!’를 내건 2026년 4월 데뷔 오사카 5인조 아이돌",
+   "bioJa": "「残り2%はあなたと作る！」を掲げる2026年4月デビューの大阪5人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "ゆら",
+    "きょう",
+    "にな",
+    "あんり",
+    "れみ"
+   ],
+   "links": {
+    "x": "https://x.com/98per_official"
+   },
+   "nameKo": "큐하치파센토！",
+   "membersKo": [
+    "유라",
+    "쿄",
+    "니나",
+    "안리",
+    "레미"
+   ]
   },
   {
    "name": "ボクセカ",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "ボーカル"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "",
-   "nameKo": "보쿠세카"
+   "evidence": "공식 X 바이오(楽曲最強！！「僕らの世界」·2022年11月13日デビュー)·IDOL Watch 그룹 페이지(6인·ひとことで言うと 楽曲派ボーカル)",
+   "photo": "assets/teams/bokuseka.webp",
+   "bio": "2022년 11월 데뷔, ‘악곡파 보컬’의 오사카 6인조 아이돌",
+   "bioJa": "2022年11月13日デビュー、「楽曲派ボーカル」の大阪6人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "苺羅りい",
+    "碧衣ゆる",
+    "叶瀬ぽむ",
+    "小兎姫みみ",
+    "夢魅みるの",
+    "美波あめ"
+   ],
+   "links": {
+    "x": "https://x.com/bksk_official",
+    "tiktok": "https://www.tiktok.com/@bksk_official"
+   },
+   "nameKo": "보쿠세카",
+   "membersKo": [
+    "이치고라리이",
+    "헤키코로모유루",
+    "카노세포무",
+    "쇼사기히메미미",
+    "유메미미루노",
+    "미나미아메"
+   ]
   },
   {
    "name": "+Alpha",
@@ -687,7 +892,31 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 사이트 aidol-plus-alpha.com·공식 X 바이오·IDOL Watch 그룹 페이지(4인·2025年5月13日結成·ひとことで言うと 清純派清楚系)",
+   "photo": "assets/teams/plus-alpha.webp",
+   "bio": "‘청순파 청초계’를 내건 2025년 5월 결성 오사카 4인조 아이돌",
+   "bioJa": "「清純派清楚系」を掲げる2025年5月結成の大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "花咲舞果",
+    "双葉ねね",
+    "朝井りおん",
+    "白川りこ"
+   ],
+   "links": {
+    "x": "https://x.com/_plusalpha_",
+    "official": "https://aidol-plus-alpha.com/",
+    "youtube": "https://www.youtube.com/@p_lus_alpha",
+    "instagram": "https://www.instagram.com/plus_alpha.official/",
+    "tiktok": "https://www.tiktok.com/@plus_alpha_official0513"
+   },
+   "membersKo": [
+    "하나사키마이카",
+    "소하네네",
+    "아사이리온",
+    "시라카와리코"
+   ]
   },
   {
    "name": "Axelight",
@@ -701,7 +930,32 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 사이트 axelight-official.com·IDOL Watch 그룹 페이지(5인·ひとことで言うと かっこいい勇気応援)",
+   "photo": "assets/teams/axelight.webp",
+   "bio": "‘멋진 용기를 응원’을 내건 오사카 5인조 아이돌",
+   "bioJa": "「かっこいい勇気応援」を掲げる大阪の5人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "蓮音りん",
+    "望月るな",
+    "久遠じゅりあ",
+    "堂福みこと",
+    "ひなの"
+   ],
+   "links": {
+    "x": "https://x.com/axlt_official",
+    "official": "https://axelight-official.com",
+    "instagram": "https://www.instagram.com/axelight_official/",
+    "youtube": "https://www.youtube.com/@axelightofficial3417"
+   },
+   "membersKo": [
+    "하스오토린",
+    "모치즈키루나",
+    "쿠도주리아",
+    "도후쿠미코토",
+    "히나노"
+   ]
   },
   {
    "name": "Lumi Prima",
@@ -750,20 +1004,72 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 X 바이오(2025.6.21 Debut·「#メリーでメローなユーフォリア」)·IDOL Watch 그룹 페이지(6인)",
+   "photo": "assets/teams/merry-mellow.webp",
+   "bio": "‘메리하고 멜로한 유포리아’를 내건 2025년 6월 데뷔 오사카 6인조 아이돌",
+   "bioJa": "「メリーでメローなユーフォリア」を掲げる2025年6月デビューの大阪6人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "涼歌みお",
+    "日向にこ",
+    "美園萌萌奈",
+    "桜井美琴",
+    "月乃るうあ",
+    "青葉小梅"
+   ],
+   "links": {
+    "x": "https://x.com/MerryMellow_O",
+    "link": "https://lit.link/merrymellow",
+    "instagram": "https://www.instagram.com/MerryMellow_O/",
+    "youtube": "https://www.youtube.com/@merrymellow_o",
+    "tiktok": "https://www.tiktok.com/@merrymellow_o"
+   },
+   "membersKo": [
+    "료타미오",
+    "휴우가니코",
+    "미소노호호나",
+    "사쿠라이미코토",
+    "가츠노루우아",
+    "아오바코메"
+   ]
   },
   {
    "name": "ParaMilia",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "curated",
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 X 바이오(楽園へようこそ)·IDOL Watch 그룹 페이지(4인·ひとことで言うと 清純派王道系)",
+   "photo": "assets/teams/paramilia.webp",
+   "bio": "‘청순파 왕도계’의 오사카 4인조 아이돌",
+   "bioJa": "「清純派王道系」の大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "蒼城ちなつ",
+    "緋月るあ",
+    "百瀬はな",
+    "摘木にあ"
+   ],
+   "links": {
+    "x": "https://x.com/paramilia",
+    "youtube": "https://www.youtube.com/channel/UCsNQzJKtK1FookJ9ffBCnMw",
+    "tiktok": "https://www.tiktok.com/@paramili_"
+   },
+   "membersKo": [
+    "아오시로치나츠",
+    "히가츠루아",
+    "모모세하나",
+    "테키키니아"
+   ]
   },
   {
    "name": "SANUGLOW",
@@ -813,7 +1119,28 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 X 바이오(社会不適合者アイドル·思想は音楽に、生き様はステージに)·IDOL Watch 그룹 페이지(3인)",
+   "photo": "assets/teams/social-match.webp",
+   "bio": "‘사회부적응자 아이돌’ · ‘사상은 음악으로, 삶은 무대 위에’ 오사카 3인조",
+   "bioJa": "「社会不適合者アイドル」『思想は音楽に、生き様はステージに』の大阪3人組",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "ヒナギレオ",
+    "リズライト",
+    "九蓮亂亂"
+   ],
+   "links": {
+    "x": "https://x.com/SocialMissMatch",
+    "link": "https://lit.link/socialmatch",
+    "youtube": "https://www.youtube.com/@SOCIALMATCH-gk9yd",
+    "tiktok": "https://www.tiktok.com/@social_x_match"
+   },
+   "membersKo": [
+    "히나기레오",
+    "리즈라이토",
+    "큐하스란란"
+   ]
   },
   {
    "name": "SPRISE",
@@ -865,7 +1192,31 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": ""
+   "evidence": "공식 X 바이오(関西拠点の正統派アイドルユニット·メンバー5인)·IDOL Watch 그룹 페이지(5인)",
+   "photo": "assets/teams/squall-line.webp",
+   "bio": "‘반짝이는 빗방울은 곧 마음을 울리는 스콜로’ 관서 거점 정통파 아이돌 유닛",
+   "bioJa": "「きらめく雨粒は、やがて心を打つスコールへ。」関西拠点の正統派アイドルユニット",
+   "base": "関西",
+   "baseKo": "간사이",
+   "members": [
+    "柴山ゆち",
+    "東雲きゃん",
+    "神楽まつり",
+    "兎咲とうか",
+    "月守ゆら"
+   ],
+   "links": {
+    "x": "https://x.com/SquallLine_OA",
+    "link": "https://lit.link/squallline_oa",
+    "instagram": "https://www.instagram.com/squallline_oa"
+   },
+   "membersKo": [
+    "시바야마유치",
+    "시노노메캰",
+    "카구라마츠리",
+    "우사기사키토카",
+    "가츠슈유라"
+   ]
   },
   {
    "name": "ちょこみんと",
@@ -890,8 +1241,25 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": "",
-   "nameKo": "판타스！"
+   "evidence": "공식 X 바이오(おもろいことはなんでもするアイドル！·公式숍 plusent.base.shop)·IDOL Watch 그룹 페이지(1인 日向さや)",
+   "photo": "assets/teams/fantas.webp",
+   "bio": "‘재미있는 건 뭐든지 한다’를 내건 오사카 아이돌",
+   "bioJa": "「おもろいことはなんでもする」を掲げる大阪のアイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "日向さや"
+   ],
+   "links": {
+    "x": "https://x.com/fantas_idol",
+    "instagram": "https://www.instagram.com/fantas_idol/",
+    "youtube": "https://www.youtube.com/@fantas_idol",
+    "shop": "https://plusent.base.shop"
+   },
+   "nameKo": "판타스！",
+   "membersKo": [
+    "휴우가사야"
+   ]
   },
   {
    "name": "まいどあり！",
@@ -903,8 +1271,36 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": "",
-   "nameKo": "마이도아리！"
+   "evidence": "공식 X 바이오(大阪発！アイドルグループ『まいどあり！』·2027年五大都市ツアー開催決定)·IDOL Watch 그룹 페이지(7인)",
+   "photo": "assets/teams/mydoari.webp",
+   "bio": "오사카발 7인조 아이돌 그룹 · 2027년 5대 도시 투어 개최 결정",
+   "bioJa": "大阪発の7人組アイドルグループ · 2027年五大都市ツアー開催決定",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "夏井ちひろ",
+    "桜井来海",
+    "一ノ瀬ひかり",
+    "桧山こさ",
+    "新庄ここな",
+    "蒼羽まりん",
+    "紫咲凪"
+   ],
+   "links": {
+    "x": "https://x.com/mydoari_staff",
+    "link": "https://lit.link/mydoari",
+    "tiktok": "https://www.tiktok.com/@mydoari_official"
+   },
+   "nameKo": "마이도아리！",
+   "membersKo": [
+    "나츠이치히로",
+    "사쿠라이라이우미",
+    "이치노세히카리",
+    "히노키야마코사",
+    "신쇼코코나",
+    "아오하네마린",
+    "무라사키사키나기"
+   ]
   },
   {
    "name": "アブソプ",
@@ -988,20 +1384,64 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "공식 사이트 clancrown.jp·공식 X 바이오(2025.6.10 debut)·IDOL Watch 그룹 페이지(3인·ひとことで言うと プリンセス)",
+   "photo": "assets/teams/clancrown.webp",
+   "bio": "‘프린세스’를 내건 2025년 6월 데뷔 오사카 3인조 아이돌",
+   "bioJa": "「プリンセス」を掲げる2025年6月デビューの大阪3人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "山本愛梨",
+    "堀江洸",
+    "中井梅花"
+   ],
+   "links": {
+    "x": "https://x.com/clancrown_",
+    "official": "https://clancrown.jp/",
+    "shop": "https://upperfrog.official.ec"
+   },
+   "membersKo": [
+    "야마모토아이나시",
+    "호리에코",
+    "나카이바이카"
+   ]
   },
   {
    "name": "MeluCharm",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "curated",
     "portal"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "공식 X 바이오(あなたの日常に輝きを·大阪を拠点に活動する真っ直ぐキラキラ王道系アイドルグループ·2026.1.31 debut)·IDOL Watch 그룹 페이지(5인)",
+   "photo": "assets/teams/melucharm.webp",
+   "bio": "‘당신의 일상에 빛을’을 내건 2026년 1월 데뷔 오사카 5인조 왕도계 아이돌",
+   "bioJa": "『あなたの日常に輝きを』を掲げる2026年1月デビューの大阪5人組王道系アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "生駒しずく",
+    "あまみみる",
+    "川澄いちほ",
+    "音瀬りのん",
+    "栫はるか"
+   ],
+   "links": {
+    "x": "https://x.com/MeluCharm_staff"
+   },
+   "membersKo": [
+    "나마코마시즈쿠",
+    "아마미미루",
+    "카와스미이치호",
+    "오토세리논",
+    "센하루카"
+   ]
   },
   {
    "name": "PeterBack",
@@ -1046,7 +1486,9 @@
    "name": "caprice",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "curated",
@@ -1054,7 +1496,28 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "공식 X 바이오(2021.8 大阪デビュー キラキラ王道アイドル)·IDOL Watch 그룹 페이지(3인·ひとことで言うと 王道系)",
+   "photo": "assets/teams/caprice.webp",
+   "bio": "‘변덕스러운 여자아이들에게 휘둘려 보지 않을래?’ 2021년 8월 오사카 데뷔 왕도 아이돌",
+   "bioJa": "『気まぐれな女の子たちに振り回されてみませんか？』2021年8月大阪デビューの王道アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "西宮りあら",
+    "東雲こあ",
+    "湊瀬もも"
+   ],
+   "links": {
+    "x": "https://x.com/caprice08_29",
+    "link": "https://lit.link/caprice829",
+    "instagram": "https://www.instagram.com/caprice08_29/",
+    "youtube": "https://www.youtube.com/@caprice4808"
+   },
+   "membersKo": [
+    "니시노미야리아라",
+    "시노노메코아",
+    "미나토세모모"
+   ]
   },
   {
    "name": "sync sens",
@@ -1082,8 +1545,32 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": "",
-   "nameKo": "니이욘！"
+   "evidence": "공식 X 바이오(大阪を舞台に冒険するアイドルRPG「にぃよん！」)·IDOL Watch 그룹 페이지(6인)",
+   "photo": "assets/teams/niyon.webp",
+   "bio": "오사카를 무대로 모험하는 아이돌 RPG · 오사카 6인조",
+   "bioJa": "大阪を舞台に冒険するアイドルRPG「にぃよん！」大阪6人組",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "港ほのか",
+    "平野ぴなな",
+    "北ななか",
+    "此花ななこ",
+    "福島れいな",
+    "西きさき"
+   ],
+   "links": {
+    "x": "https://x.com/NIYON_OGP"
+   },
+   "nameKo": "니이욘！",
+   "membersKo": [
+    "미나토호노카",
+    "헤이야피나나",
+    "키타나나카",
+    "코노하나나나코",
+    "후쿠시마레이나",
+    "니시키사키"
+   ]
   },
   {
    "name": "スワンスワンズ",
