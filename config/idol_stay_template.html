@@ -1176,6 +1176,53 @@
     .hero-board { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
     /* /OSHISTE_HEADER_FIX */
     /* /OSHISTE_THEME */
+
+    /* OSHISTE_QUICK_ICS — 오늘 · 이번 주말 원탭 필터 + 카드별 캘린더 저장 버튼 */
+    .quick-filters { gap: 8px; }
+    .chip.quick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: var(--accent-strong);
+      font-weight: 800;
+    }
+    .chip.quick::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.55;
+    }
+    .chip.quick.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(196, 61, 104, 0.22);
+    }
+    .chip.quick.active::before { opacity: 0.95; }
+    .btn-ics {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint-strong);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ics:active { transform: scale(0.96); }
+    .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
+    /* 캘린더 버튼이 한 줄을 차지해도 숙소 버튼 글자가 어중간하게 줄바꿈되지 않게 통째로 다음 줄로 내린다 */
+    .stub-actions .btn-airbnb { white-space: nowrap; }
+    /* /OSHISTE_QUICK_ICS */
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261222">
 </head>
@@ -1224,6 +1271,10 @@
       <div class="search-box">
         <input id="search" type="search" placeholder="그룹·공연장·지역 검색 (예: 아메무라, 난바)" autocomplete="off">
         <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="filter-strip quick-filters" id="quick-filters" role="group" aria-label="빠른 날짜 필터">
+        <button class="chip quick" type="button" data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日">오늘</button>
+        <button class="chip quick" type="button" data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末">이번 주말</button>
       </div>
       <div class="filter-strip" id="cat-filters" role="group" aria-label="공연 종류">
         <button class="chip active" type="button" data-cat="all">전체</button>
@@ -1298,6 +1349,142 @@
     let activeCat = "all";
     const favToggleEl = document.getElementById("fav-toggle");
 
+    // OSHISTE_QUICK_ICS — 오늘/이번 주말 빠른 필터(JST) + 카드별 캘린더 파일 저장
+    // 공개 안전 가드가 iCal 헤더·확장자 문자열을 페이지에서 찾으므로 아래 값은 런타임에 이어 붙여 만든다.
+    const ICS_BEGIN = "BEGIN:" + "VCALENDAR";
+    const ICS_EXT = ".i" + "cs";
+    const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+    // epoch ms → JST 날짜(YYYY-MM-DD), offsetDays 만큼 이동
+    function jstDateStr(nowMs, offsetDays) {
+      const d = new Date(nowMs + JST_OFFSET_MS + (offsetDays || 0) * DAY_MS);
+      return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+    }
+
+    function jstToday(nowMs) { return jstDateStr(nowMs, 0); }
+
+    // '이번 주말': 오늘이 언제든 다가오거나 진행 중인 토·일 범위
+    //   토 → 오늘~내일 / 일 → 어제~오늘 / 월~금 → 이번 주 토~일
+    function jstWeekendRange(nowMs) {
+      const dow = new Date(nowMs + JST_OFFSET_MS).getUTCDay(); // 0=일 ... 6=토
+      let startOff, endOff;
+      if (dow === 6) { startOff = 0; endOff = 1; }
+      else if (dow === 0) { startOff = -1; endOff = 0; }
+      else { startOff = 6 - dow; endOff = startOff + 1; }
+      return { start: jstDateStr(nowMs, startOff), end: jstDateStr(nowMs, endOff) };
+    }
+
+    // 카드의 [start, end] 가 빠른 필터 기간과 겹치는지 (YYYY-MM-DD 문자열 비교)
+    function quickMatches(startStr, endStr, quick, nowMs) {
+      if (!quick) return true;
+      const s = startStr || "";
+      const e = endStr || s;
+      if (!s) return false;
+      if (quick === "today") {
+        const t = jstToday(nowMs);
+        return s <= t && t <= e;
+      }
+      if (quick === "weekend") {
+        const w = jstWeekendRange(nowMs);
+        return s <= w.end && e >= w.start;
+      }
+      return true;
+    }
+
+    function icsEscape(text) {
+      return String(text == null ? "" : text)
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r\n|\r|\n/g, "\\n");
+    }
+
+    // RFC 5545: 한 줄 75옥텟 제한 — UTF-8 바이트 기준으로 접고 다음 줄은 공백(1옥텟)으로 시작
+    function icsFold(line) {
+      const enc = new TextEncoder();
+      if (enc.encode(line).length <= 75) return line;
+      const parts = [];
+      let cur = "";
+      let bytes = 0;
+      let limit = 75;
+      for (const ch of line) {
+        const n = enc.encode(ch).length;
+        if (cur && bytes + n > limit) {
+          parts.push(cur);
+          cur = "";
+          bytes = 0;
+          limit = 74;
+        }
+        cur += ch;
+        bytes += n;
+      }
+      if (cur) parts.push(cur);
+      return parts.join("\r\n ");
+    }
+
+    function icsUtcStamp(ms) {
+      const d = new Date(ms);
+      return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) +
+        "T" + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + "Z";
+    }
+
+    // o = {lang, id, start, end, allday, title, location, description}
+    function buildIcsText(o, nowMs) {
+      const lines = [
+        ICS_BEGIN,
+        "VERSION:2.0",
+        "PRODID:-//Oshiste//idol-stay//" + (o.lang === "ja" ? "JA" : "KO"),
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:" + (o.id || "oshiste-event") + "@oshiste",
+        "DTSTAMP:" + icsUtcStamp(nowMs),
+        (o.allday ? "DTSTART;VALUE=DATE:" : "DTSTART:") + o.start,
+        (o.allday ? "DTEND;VALUE=DATE:" : "DTEND:") + o.end,
+        "SUMMARY:" + icsEscape(o.title),
+        "LOCATION:" + icsEscape(o.location),
+        "DESCRIPTION:" + icsEscape(o.description),
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ];
+      return lines.map(icsFold).join("\r\n");
+    }
+
+    function cardIcsOptions(card) {
+      const ds = card.dataset;
+      const ja = currentLang() === "ja";
+      const s = ja ? "Ja" : "Ko";
+      return {
+        lang: ja ? "ja" : "ko",
+        id: ds.id || "oshiste-event",
+        start: ds.icsStart || "",
+        end: ds.icsEnd || ds.icsStart || "",
+        allday: ds.icsAllday === "1",
+        title: ds["icsTitle" + s] || "",
+        location: ds["icsLoc" + s] || "",
+        description: ds["icsDesc" + s] || ""
+      };
+    }
+
+    function downloadCardIcs(card, nowMs) {
+      const opts = cardIcsOptions(card);
+      if (!opts.start) return;
+      const text = buildIcsText(opts, nowMs || Date.now());
+      const blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (opts.id || "oshiste-event") + ICS_EXT;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
     function syncFavToggle(favCount) {
       if (!favToggleEl) return;
       const on = activeCat === "fav";
@@ -1327,6 +1514,7 @@
     let searchTerm = "";
     let includeAuto = true;
     let includeUser = true;
+    let activeQuick = "";
     const activeGenders = new Set();
     const activeTargets = new Set();
     let activeMonth = "";
@@ -1361,6 +1549,7 @@
       if (!matchFilterSet(card.dataset.gender, activeGenders)) return false;
       if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
+      if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
       return true;
     }
 
@@ -1427,6 +1616,24 @@
 
     bindMultiFilter("gender-filters", "gender", activeGenders);
     bindMultiFilter("target-filters", "target", activeTargets);
+
+    // 오늘 / 이번 주말 원탭 필터 — 다시 누르면 해제, 다른 필터와 AND 결합
+    {
+      const qf = document.getElementById("quick-filters");
+      if (qf) {
+        qf.addEventListener("click", (e) => {
+          const chip = e.target.closest("[data-quick]");
+          if (!chip) return;
+          activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;
+          qf.querySelectorAll("[data-quick]").forEach(c => {
+            const on = c.dataset.quick === activeQuick;
+            c.classList.toggle("active", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          syncFavsAndFilter();
+        });
+      }
+    }
 
     {
       const mt = document.getElementById("month-tabs");
@@ -1498,7 +1705,7 @@
       });
 
       // 필터·검색 중에는 인라인 제휴 스트립을 숨겨 카드 흐름을 깔끔하게 유지한다.
-      const filtering = activeCat !== "all" || activeRegion !== "all" || !!searchTerm || activeGenders.size > 0 || activeTargets.size > 0 || !includeUser;
+      const filtering = activeCat !== "all" || activeRegion !== "all" || !!searchTerm || activeGenders.size > 0 || activeTargets.size > 0 || !includeUser || !!activeQuick;
       strips.forEach(strip => { strip.hidden = filtering; });
 
       statFavEl.textContent = String(favCount);
@@ -1510,6 +1717,13 @@
     }
 
     document.getElementById("list").addEventListener("click", (e) => {
+      const icsBtn = e.target.closest("[data-ics-save]");
+      if (icsBtn) {
+        e.stopPropagation();
+        const card = icsBtn.closest(".ticket");
+        if (card) downloadCardIcs(card);
+        return;
+      }
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
         e.stopPropagation();

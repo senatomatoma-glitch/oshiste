@@ -546,5 +546,145 @@ class PreservedAvailabilityTests(unittest.TestCase):
         self.assertNotIn("freeCount", avail[0])
 
 
+class QuickFilterCalendarTests(unittest.TestCase):
+    """오늘/이번 주말 빠른 필터(data-start·data-end) + 카드별 캘린더 저장 데이터."""
+
+    def _page(self, events):
+        template = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+        av = [{"id": ev["id"], "status": "na",
+               "stay": {"checkin": ev["stay"]["checkin"], "checkout": ev["stay"]["checkout"],
+                        "nights": ev["stay"]["nights"]},
+               "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"} for ev in events]
+        return idol.render_page(template, events, av, TODAY, "2026-12-22 10:00 JST")
+
+    def test_template_has_today_and_weekend_quick_filters(self):
+        tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+        self.assertIn('id="quick-filters"', tpl)
+        self.assertIn('data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日"', tpl)
+        self.assertIn('data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末"', tpl)
+        # 다른 필터와 AND 결합, 재클릭 해제
+        self.assertIn("quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())", tpl)
+        self.assertIn('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;', tpl)
+        self.assertIn("|| !!activeQuick", tpl)
+        # 공개 안전 가드(iCal 흔적)는 그대로 — iCal 헤더 문자열이 템플릿에 그대로 박히면 안 된다.
+        self.assertEqual(idol.public_safety_violations(tpl), [])
+        self.assertNotIn("BEGIN:VCALENDAR", tpl)
+
+    def test_template_has_calendar_export_button(self):
+        tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+        self.assertIn(".btn-ics {", tpl)
+        self.assertIn("function buildIcsText", tpl)
+        self.assertIn('"BEGIN:" + "VCALENDAR"', tpl)
+        self.assertIn('".i" + "cs"', tpl)
+        self.assertIn("[data-ics-save]", tpl)
+        self.assertIn("text/calendar", tpl)
+        self.assertIn("VALUE=DATE:", tpl)
+
+    def test_ics_timed_single_day_is_utc(self):
+        s = idol.ics_schedule(dict(EV))  # 2027-01-03 18:00 JST
+        self.assertEqual(s, {"allday": False, "dtstart": "20270103T090000Z", "dtend": "20270103T110000Z"})
+
+    def test_ics_prefers_start_time_over_open_time(self):
+        ev = dict(EV, start="2026-12-23", end="2026-12-23", time="OPEN 17:00 / START 17:30",
+                  openTime="17:00", startTime="17:30")
+        s = idol.ics_schedule(ev)
+        self.assertEqual((s["dtstart"], s["dtend"], s["allday"]),
+                         ("20261223T083000Z", "20261223T103000Z", False))
+
+    def test_ics_past_midnight_start_time_spills_to_next_day(self):
+        ev = dict(EV, start="2026-12-31", end="2026-12-31", time="OPEN 26:20 / START 26:30",
+                  openTime="26:20", startTime="26:30")
+        s = idol.ics_schedule(ev)
+        self.assertEqual((s["dtstart"], s["dtend"]), ("20261231T173000Z", "20261231T193000Z"))
+
+    def test_ics_date_only_event_is_all_day_with_exclusive_end(self):
+        ev = dict(EV, start="2026-12-01", end="2026-12-25", time="운영시간 내 상시",
+                  openTime=None, startTime=None, timeText=None)
+        self.assertEqual(idol.ics_schedule(ev),
+                         {"allday": True, "dtstart": "20261201", "dtend": "20261226"})
+        single = dict(ev, start="2027-01-03", end="2027-01-03", time="공식 안내 확인")
+        self.assertEqual(idol.ics_schedule(single),
+                         {"allday": True, "dtstart": "20270103", "dtend": "20270104"})
+
+    def test_ics_multiday_times_span_to_last_day(self):
+        ev = dict(EV, start="2027-01-30", end="2027-01-31", time="토 17:00 / 일 16:00",
+                  openTime=None, startTime=None, timeText=None)
+        s = idol.ics_schedule(ev)
+        # 토 17:00 JST = 08:00Z 시작 / 일 16:00 + 기본 2시간 = 18:00 JST = 09:00Z 종료
+        self.assertEqual((s["dtstart"], s["dtend"], s["allday"]),
+                         ("20270130T080000Z", "20270131T090000Z", False))
+
+    def test_ics_opening_hours_range_and_two_part_day(self):
+        ev = dict(EV, start="2026-12-02", end="2026-12-25", time="11:00–21:00",
+                  openTime=None, startTime=None, timeText=None)
+        self.assertEqual(idol.ics_schedule(ev),
+                         {"allday": False, "dtstart": "20261202T020000Z", "dtend": "20261225T120000Z"})
+        two = dict(EV, start="2027-01-09", end="2027-01-09",
+                   time="1部 OPEN 12:00 / START 12:30 · 2部 OPEN 17:30 / START 18:00",
+                   timeText="1部 OPEN 12:00 / START 12:30 · 2部 OPEN 17:30 / START 18:00",
+                   openTime=None, startTime=None)
+        s2 = idol.ics_schedule(two)
+        self.assertEqual((s2["dtstart"], s2["dtend"], s2["allday"]),
+                         ("20270109T033000Z", "20270109T110000Z", False))
+
+    def test_render_card_exposes_filter_dates_and_calendar_data(self):
+        ev = dict(EV, start="2027-01-03", end="2027-01-03", venue="교세라돔 오사카", region="osaka")
+        page = self._page([ev])
+        self.assertIn('data-start="2027-01-03" data-end="2027-01-03"', page)
+        self.assertIn('data-ics-start="20270103T090000Z"', page)
+        self.assertIn('data-ics-end="20270103T110000Z"', page)
+        self.assertIn('data-ics-allday="0"', page)
+        self.assertIn('data-ics-title-ko="ARTIST — TOUR"', page)
+        self.assertIn('data-ics-loc-ko="교세라돔 오사카"', page)
+        self.assertIn('class="btn-ics"', page)
+        self.assertIn('data-ics-save="ev-1"', page)
+        self.assertIn('data-ko="📅 캘린더" data-ja="📅 カレンダー"', page)
+        self.assertIn("🔗 지도", page)
+        self.assertIn("google.com/maps", page)
+        self.assertEqual(idol.public_safety_violations(page), [])
+
+    def test_calendar_texts_are_language_pure_and_complete(self):
+        import json
+        events = []
+        for path in (idol.EVENTS_PATH, idol.AUTO_EVENTS_PATH, idol.PORTAL_PATH):
+            events.extend(json.loads(Path(path).read_text(encoding="utf-8")).get("events") or [])
+        self.assertGreater(len(events), 100)
+        for ev in events:
+            tx = idol._ics_localized(ev)
+            self.assertFalse(idol.has_ja(tx["title_ko"]), ev["id"])
+            self.assertFalse(idol.has_ja(tx["loc_ko"]), ev["id"])
+            self.assertFalse(idol.has_ja(tx["desc_ko"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["title_ja"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["loc_ja"]), ev["id"])
+            self.assertFalse(idol.has_ko(tx["desc_ja"]), ev["id"])
+            if tx["title_ko"]:
+                self.assertIn(tx["title_ko"], tx["desc_ko"])
+            if tx["loc_ko"]:
+                self.assertIn(tx["loc_ko"], tx["desc_ko"])
+            if [a for a in (ev.get("lineup") or []) if str(a).strip()]:
+                self.assertIn("출연", tx["desc_ko"])
+                self.assertIn("出演", tx["desc_ja"])
+            url = idol.venue_map_url(ev.get("venue") or "", ev.get("region"))
+            if url:
+                self.assertIn(url, tx["desc_ko"])
+                self.assertIn(url, tx["desc_ja"])
+
+    def test_built_page_has_calendar_data_on_every_card(self):
+        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
+        self.assertGreater(len(cards), 0)
+        self.assertEqual(page.count('data-ics-save="'), len(cards))
+        self.assertEqual(page.count('class="btn-ics"'), len(cards))
+        for tag in cards:
+            for attr in ('data-start="', 'data-end="', 'data-ics-start="', 'data-ics-end="',
+                         'data-ics-allday="', 'data-ics-title-ko="', 'data-ics-title-ja="',
+                         'data-ics-loc-ko="', 'data-ics-loc-ja="', 'data-ics-desc-ko="',
+                         'data-ics-desc-ja="'):
+                self.assertIn(attr, tag)
+        self.assertIn('id="quick-filters"', page)
+        self.assertIn('data-quick="weekend"', page)
+        self.assertEqual(idol.public_safety_violations(page), [])
+
+
 if __name__ == "__main__":
     unittest.main()

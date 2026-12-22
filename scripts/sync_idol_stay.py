@@ -2713,6 +2713,186 @@ def date_label_html(label: str) -> str:
     return '<span class="nw">%s</span>' % esc(s)
 
 
+# --------------------------------------------------------------------------- 캘린더 저장 (카드별 .ics 데이터)
+
+_ICS_DEFAULT_MINUTES = 120
+_ICS_HHMM_EXACT = re.compile(r"^(\d{1,2}):(\d{2})$")
+_ICS_HHMM_FIND = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
+_ICS_START_MARK = re.compile(r"(?:START|開演(?:時間)?)\s*[:：]?\s*(\d{1,2}):(\d{2})", re.I)
+_ICS_RANGE_SRC = re.compile(r"^\s*(\d{1,2}):(\d{2})\s*[–—〜~-]\s*(\d{1,2}):(\d{2})\s*$")
+
+
+def _ics_clock(h, m):
+    # 라이브하우스 표기처럼 자정을 넘기는 시각(25:45·26:30 = 다음 날 01:45·02:30)도 허용한다.
+    h, m = int(h), int(m)
+    if h > 47 or m > 59:
+        return None
+    return "%02d:%02d" % (h, m)
+
+
+def _ics_minutes(clock: str) -> int:
+    h, m = [int(x) for x in clock.split(":")]
+    return h * 60 + m
+
+
+def _ics_add_clock(clock: str, minutes: int) -> str:
+    total = _ics_minutes(clock) + minutes
+    return "%02d:%02d" % (total // 60, total % 60)
+
+
+def ics_clock_range(ev: dict):
+    """공연 이벤트 → (시작 'HH:MM', 끝 'HH:MM' 또는 None, 종일 여부).
+
+    시작은 startTime → openTime → time/timeText 순으로 찾는다. 시간 단서가 없으면
+    (날짜만 있는 전시·'공식 안내 확인' 등) 종일로 처리한다. 끝 시각이 없으면 기본 2시간.
+    """
+    for key in ("startTime", "openTime"):
+        m = _ICS_HHMM_EXACT.match(str(ev.get(key) or "").strip())
+        if m:
+            start = _ics_clock(m.group(1), m.group(2))
+            if start:
+                src = " ".join(x for x in (str(ev.get("timeText") or "").strip(),
+                                            str(ev.get("time") or "").strip()) if x)
+                starts = [c for c in (_ics_clock(mm.group(1), mm.group(2))
+                                      for mm in _ICS_START_MARK.finditer(src)) if c]
+                end = _ics_add_clock(starts[-1], _ICS_DEFAULT_MINUTES) if len(starts) >= 2 else None
+                return start, end, False
+    src = str(ev.get("timeText") or "").strip() or str(ev.get("time") or "").strip()
+    if not src:
+        return None, None, True
+    starts = [c for c in (_ics_clock(mm.group(1), mm.group(2))
+                          for mm in _ICS_START_MARK.finditer(src)) if c]
+    if starts:
+        end = _ics_add_clock(starts[-1], _ICS_DEFAULT_MINUTES) if len(starts) >= 2 else None
+        return starts[0], end, False
+    times = [c for c in (_ics_clock(mm.group(1), mm.group(2))
+                         for mm in _ICS_HHMM_FIND.finditer(src)) if c]
+    if not times:
+        return None, None, True
+    rng = _ICS_RANGE_SRC.match(src)
+    if rng:
+        a = _ics_clock(rng.group(1), rng.group(2))
+        b = _ics_clock(rng.group(3), rng.group(4))
+        if a and b and _ics_minutes(b) > _ics_minutes(a):
+            return a, b, False
+    if len(times) >= 2:
+        return times[0], _ics_add_clock(times[-1], _ICS_DEFAULT_MINUTES), False
+    return times[0], None, False
+
+
+def ics_schedule(ev: dict) -> dict:
+    """이벤트 날짜·시간 → RFC 5545 DTSTART/DTEND 값.
+
+    - 시각 정보가 있으면 Asia/Tokyo 시각을 UTC(…Z)로 적는다. 끝 시각은 기본 2시간 뒤.
+    - 날짜만 있는 공연은 VALUE=DATE 종일 이벤트(DTEND = 마지막 날 다음 날 — RFC 5545 종일 규약).
+    """
+    try:
+        start = datetime.date.fromisoformat(str(ev.get("start") or ""))
+        end = datetime.date.fromisoformat(str(ev.get("end") or ev.get("start") or ""))
+    except ValueError:
+        return {"allday": True, "dtstart": "", "dtend": ""}
+    if end < start:
+        end = start
+    st, en, allday = ics_clock_range(ev)
+    if allday or not st:
+        return {"allday": True,
+                "dtstart": start.strftime("%Y%m%d"),
+                "dtend": (end + datetime.timedelta(days=1)).strftime("%Y%m%d")}
+
+    def to_utc(day, clock):
+        h, mi = [int(x) for x in clock.split(":")]
+        base = datetime.datetime(day.year, day.month, day.day, tzinfo=JST)
+        return (base + datetime.timedelta(hours=h, minutes=mi)).astimezone(datetime.timezone.utc)
+
+    ds = to_utc(start, st)
+    de = to_utc(end, en) if en else (to_utc(end, st) + datetime.timedelta(minutes=_ICS_DEFAULT_MINUTES))
+    if de <= ds:
+        de = ds + datetime.timedelta(minutes=_ICS_DEFAULT_MINUTES)
+    return {"allday": False,
+            "dtstart": ds.strftime("%Y%m%dT%H%M%SZ"),
+            "dtend": de.strftime("%Y%m%dT%H%M%SZ")}
+
+
+def _ics_join_summary(artist: str, tour: str) -> str:
+    a = (artist or "").strip()
+    t = (tour or "").strip()
+    if a and t and t not in a:
+        return "%s — %s" % (a, t)
+    return a or t
+
+
+def _ics_localized(ev: dict) -> dict:
+    """캘린더 SUMMARY·LOCATION·DESCRIPTION 용 KO/JA 문자열 쌍.
+
+    KO 는 한국어 표기만, JA 는 일본어 표기만 담는다(_pair 표시 레이어 경유).
+    DESCRIPTION 에는 공연·회장·출연진·시간·Google Maps 링크를 넣는다.
+    """
+    a_ko, a_ja = _pair(ev.get("artist") or "", "artist")
+    t_ko, t_ja = _pair(ev.get("tour") or "", "tour")
+    venue_raw = ev.get("venue") or ""
+    vinfo = venue_info(venue_raw)
+    v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or None)
+    tm_ko, tm_ja = _pair(ev.get("time") or "", "time")
+    map_url = venue_map_url(venue_raw, ev.get("region")) or ""
+    l_ko, l_ja = [], []
+    for a in ev.get("lineup") or []:
+        s = str(a).strip()
+        if not s:
+            continue
+        k, j = _pair(s)
+        if k:
+            l_ko.append(k)
+        if j:
+            l_ja.append(j)
+    title_ko = _ics_join_summary(a_ko, t_ko)
+    title_ja = _ics_join_summary(a_ja, t_ja)
+
+    def desc(labels, summary, venue, members, time_txt):
+        lines = []
+        if summary:
+            lines.append("%s: %s" % (labels["show"], summary))
+        if venue:
+            lines.append("%s: %s" % (labels["venue"], venue))
+        if members:
+            lines.append("%s: %s" % (labels["acts"], ", ".join(members)))
+        if time_txt:
+            lines.append("%s: %s" % (labels["time"], time_txt))
+        if map_url:
+            lines.append("%s: %s" % (labels["map"], map_url))
+        return "\n".join(lines)
+
+    ko_labels = {"show": "🎤 공연", "venue": "📍 회장", "acts": "👥 출연", "time": "🕒 시간", "map": "🔗 지도"}
+    ja_labels = {"show": "🎤 公演", "venue": "📍 会場", "acts": "👥 出演", "time": "🕒 時間", "map": "🔗 地図"}
+    return {
+        "title_ko": title_ko, "title_ja": title_ja,
+        "loc_ko": v_ko, "loc_ja": v_ja,
+        "desc_ko": desc(ko_labels, title_ko, v_ko, l_ko, tm_ko),
+        "desc_ja": desc(ja_labels, title_ja, v_ja, l_ja, tm_ja),
+    }
+
+
+def _ics_attr(value) -> str:
+    """data-* 속성용 이스케이프 — 줄바꿈은 &#10; 로 (HTML 속성 안에서도 줄바꿈 보존)."""
+    return esc(value).replace("\r\n", "\n").replace("\r", "\n").replace("\n", "&#10;")
+
+
+def ics_card_attrs(ev: dict) -> dict:
+    """카드 article 에 붙일 캘린더 저장용 data-* 값."""
+    sched = ics_schedule(ev)
+    tx = _ics_localized(ev)
+    return {
+        "ics_start": sched["dtstart"],
+        "ics_end": sched["dtend"],
+        "ics_allday": "1" if sched["allday"] else "0",
+        "ics_title_ko": _ics_attr(tx["title_ko"]),
+        "ics_title_ja": _ics_attr(tx["title_ja"]),
+        "ics_loc_ko": _ics_attr(tx["loc_ko"]),
+        "ics_loc_ja": _ics_attr(tx["loc_ja"]),
+        "ics_desc_ko": _ics_attr(tx["desc_ko"]),
+        "ics_desc_ja": _ics_attr(tx["desc_ja"]),
+    }
+
+
 def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
     eid = esc(ev["id"])
     cat = esc(ev["cat"])
@@ -2826,7 +3006,12 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
                                ja=(vinfo.get("name_ja") if vinfo else None) or None)
     venue_attrs = _pair_attrs(esc(venue_ko), esc(venue_ja))
 
-    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-month="%(month)s">
+    ics_values = ics_card_attrs(ev)
+    ics_btn = ('<button class="btn-ics" type="button" data-ics-save="%s" '
+               'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
+               % eid)
+
+    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2857,7 +3042,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
             %(alt_btn)s
           </div>
           <div class="stub-actions">
-            %(actions)s
+            %(ics_btn)s%(actions)s
           </div>
         </div>
       </article>""" % {
@@ -2882,6 +3067,18 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "ta_genres": ta_genres,
         "ta_target": ta_target,
         "month": esc(str(ev.get("start") or "")[:7]),
+        "start": esc(ev.get("start") or ""),
+        "end": esc(ev.get("end") or ev.get("start") or ""),
+        "ics_start": ics_values["ics_start"],
+        "ics_end": ics_values["ics_end"],
+        "ics_allday": ics_values["ics_allday"],
+        "ics_title_ko": ics_values["ics_title_ko"],
+        "ics_title_ja": ics_values["ics_title_ja"],
+        "ics_loc_ko": ics_values["ics_loc_ko"],
+        "ics_loc_ja": ics_values["ics_loc_ja"],
+        "ics_desc_ko": ics_values["ics_desc_ko"],
+        "ics_desc_ja": ics_values["ics_desc_ja"],
+        "ics_btn": ics_btn,
         "dd_class": dd_class,
         "dd_label": esc(dd_label),
         "cat_label": cat_label,

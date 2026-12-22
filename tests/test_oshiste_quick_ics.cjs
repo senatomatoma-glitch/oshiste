@@ -1,0 +1,213 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const TPL = read('config/idol_stay_template.html');
+const PAGE = read('idol-stay.html');
+
+function fakeEl() {
+  const cls = new Set();
+  return {
+    hidden: false, dataset: {}, style: {}, innerHTML: '', textContent: '', value: '',
+    classList: {
+      toggle(c, on) {
+        const want = on === undefined ? !cls.has(c) : !!on;
+        if (want) cls.add(c); else cls.delete(c);
+        return want;
+      },
+      add(c) { cls.add(c); },
+      remove(c) { cls.delete(c); },
+      contains(c) { return cls.has(c); },
+    },
+    setAttribute() {}, getAttribute() { return null; }, addEventListener() {},
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    appendChild() {}, remove() {}, click() {}, closest() { return null; },
+  };
+}
+
+/** 템플릿의 필터 스크립트를 최소 DOM 스텁 위에서 실행해 순수 함수들에 접근한다. */
+function loadTemplateRuntime() {
+  const m = TPL.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(m, 'template filter script');
+  const ctx = {
+    document: {
+      querySelectorAll() { return []; },
+      getElementById() { return fakeEl(); },
+      querySelector() { return null; },
+      createElement() { return fakeEl(); },
+      documentElement: { getAttribute() { return 'ko'; }, setAttribute() {} },
+      body: fakeEl(),
+    },
+    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    TextEncoder, Date, Math, JSON, String, Number, Array, Object, Set, Map, console,
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(m[1], ctx);
+  return ctx;
+}
+
+const rt = loadTemplateRuntime();
+const UTC = (s) => Date.parse(s);
+
+function unfold(raw) {
+  const out = [];
+  for (const line of raw.split('\r\n')) {
+    if (line.startsWith(' ') && out.length) out[out.length - 1] += line.slice(1);
+    else out.push(line);
+  }
+  return out;
+}
+
+test('JST 오늘 날짜: 브라우저 타임존과 무관하게 Asia/Tokyo 기준', () => {
+  assert.equal(rt.jstToday(UTC('2026-12-22T07:53:00Z')), '2026-12-22'); // 12-22 16:53 JST
+  assert.equal(rt.jstToday(UTC('2026-12-22T14:59:59Z')), '2026-12-22'); // 12-22 23:59:59 JST
+  assert.equal(rt.jstToday(UTC('2026-12-22T15:00:00Z')), '2026-12-23'); // 12-23 00:00 JST
+  assert.equal(rt.jstToday(UTC('2026-12-22T23:30:00Z')), '2026-12-23'); // 12-23 08:30 JST
+});
+
+test('이번 주말 범위: 월~일 어느 요일이든 다가오거나 진행 중인 토·일', () => {
+  const span = (iso) => {
+    const w = rt.jstWeekendRange(UTC(iso));
+    return [w.start, w.end];
+  };
+  // 2026-12-22 화 16:53 JST → 12/26(토)~12/27(일)
+  assert.deepEqual(span('2026-12-22T07:53:00Z'), ['2026-12-26', '2026-12-27']);
+  // 금 12/25 정오 → 내일 토~일
+  assert.deepEqual(span('2026-12-25T03:00:00Z'), ['2026-12-26', '2026-12-27']);
+  // 토 12/26 00:30 JST (UTC로는 12/25 15:30) → 오늘 토~내일 일
+  assert.deepEqual(span('2026-12-25T15:30:00Z'), ['2026-12-26', '2026-12-27']);
+  // 일 12/27 23:30 JST → 진행 중인 주말(어제 토~오늘 일)
+  assert.deepEqual(span('2026-12-27T14:30:00Z'), ['2026-12-26', '2026-12-27']);
+  // 월 12/28 00:05 JST → 다음 주 토·일 (연도 경계 포함)
+  assert.deepEqual(span('2026-12-27T15:05:00Z'), ['2027-01-02', '2027-01-03']);
+  // 목 12/31 23:59 JST → 1/2~1/3
+  assert.deepEqual(span('2026-12-31T14:59:00Z'), ['2027-01-02', '2027-01-03']);
+});
+
+test('quickMatches: 오늘은 진행 중인 기간 공연 포함, 주말은 토·일과 겹치면 매칭', () => {
+  const tue = UTC('2026-12-22T07:53:00Z');
+  // 오늘
+  assert.equal(rt.quickMatches('2026-12-22', '2026-12-22', 'today', tue), true);
+  assert.equal(rt.quickMatches('2026-12-01', '2026-12-25', 'today', tue), true);  // 진행 중 기간
+  assert.equal(rt.quickMatches('2026-12-21', '2026-12-21', 'today', tue), false);
+  assert.equal(rt.quickMatches('2026-12-26', '2026-12-26', 'today', tue), false);
+  // 이번 주말(12/26~12/27)
+  assert.equal(rt.quickMatches('2026-12-26', '2026-12-26', 'weekend', tue), true);
+  assert.equal(rt.quickMatches('2026-12-27', '2026-12-27', 'weekend', tue), true);
+  assert.equal(rt.quickMatches('2026-12-26', '2026-12-27', 'weekend', tue), true);
+  assert.equal(rt.quickMatches('2026-12-22', '2027-01-03', 'weekend', tue), true);  // 주말 걸치는 장기 공연
+  assert.equal(rt.quickMatches('2026-12-20', '2026-12-25', 'weekend', tue), false); // 금요일 마감
+  assert.equal(rt.quickMatches('2026-12-28', '2026-12-28', 'weekend', tue), false); // 월요일
+  assert.equal(rt.quickMatches('', '', 'weekend', tue), false);
+  // 해제(빈 값)면 항상 통과
+  assert.equal(rt.quickMatches('', '', '', tue), true);
+  // 일요일에는 어제(토) 공연도 이번 주말로 포함
+  const sun = UTC('2026-12-27T14:30:00Z');
+  assert.equal(rt.quickMatches('2026-12-26', '2026-12-26', 'weekend', sun), true);
+  assert.equal(rt.quickMatches('2026-12-28', '2026-12-28', 'weekend', sun), false);
+});
+
+test('buildIcsText: 시간 있는 공연 — UTC DTSTART/DTEND + SUMMARY·LOCATION·DESCRIPTION', () => {
+  const text = rt.buildIcsText({
+    lang: 'ko', id: 'ev-1', start: '20270103T090000Z', end: '20270103T110000Z', allday: false,
+    title: 'ARTIST — TOUR', location: '교세라돔 오사카',
+    description: '🎤 공연: ARTIST — TOUR\n📍 회장: 교세라돔 오사카\n🔗 지도: https://maps.example/x?a=1&b=2',
+  }, UTC('2026-12-22T10:00:00Z'));
+  assert.ok(text.startsWith('BEGIN:VCALENDAR\r\n'));
+  assert.ok(text.endsWith('END:VCALENDAR\r\n'));
+  assert.equal(text.replace(/\r\n/g, '').includes('\n'), false, 'CRLF only');
+  const lines = unfold(text);
+  for (const want of [
+    'VERSION:2.0', 'PRODID:-//Oshiste//idol-stay//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', 'UID:ev-1@oshiste', 'DTSTAMP:20261222T100000Z',
+    'DTSTART:20270103T090000Z', 'DTEND:20270103T110000Z',
+    'SUMMARY:ARTIST — TOUR', 'LOCATION:교세라돔 오사카',
+    'DESCRIPTION:🎤 공연: ARTIST — TOUR\\n📍 회장: 교세라돔 오사카\\n🔗 지도: https://maps.example/x?a=1&b=2',
+    'END:VEVENT', 'END:VCALENDAR',
+  ]) assert.ok(lines.includes(want), want);
+  assert.equal(lines.filter((l) => l === 'BEGIN:VEVENT').length, 1);
+});
+
+test('buildIcsText: 날짜만 있는 공연 — VALUE=DATE 종일 이벤트', () => {
+  const text = rt.buildIcsText({
+    lang: 'ja', id: 'ev-2', start: '20261201', end: '20261226', allday: true,
+    title: '&TEAM — 「on your mark event」', location: '梅田スカイビル 空中庭園展望台',
+    description: '🎤 公演: &TEAM\n📍 会場: 梅田スカイビル 空中庭園展望台',
+  }, UTC('2026-12-22T10:00:00Z'));
+  const lines = unfold(text);
+  assert.ok(lines.includes('DTSTART;VALUE=DATE:20261201'));
+  assert.ok(lines.includes('DTEND;VALUE=DATE:20261226'));
+  assert.ok(lines.includes('PRODID:-//Oshiste//idol-stay//JA'));
+  assert.ok(!lines.some((l) => l.startsWith('DTSTART:')));
+});
+
+test('icsEscape: RFC 5545 이스케이프(역슬래시·세미콜론·쉼표·줄바꿈)', () => {
+  assert.equal(rt.icsEscape('A, B; C\nD\\E'), 'A\\, B\\; C\\nD\\\\E');
+  assert.equal(rt.icsEscape(null), '');
+});
+
+test('icsFold: UTF-8 75옥텟 이하로 접고(다음 줄 공백) 펼치면 원문 그대로', () => {
+  const desc = '👥 出演: ' + Array.from({ length: 24 }, (_, i) => `アイドル${i + 1}号`).join(', ');
+  assert.ok(Buffer.byteLength(desc, 'utf8') > 300);
+  const text = rt.buildIcsText({
+    lang: 'ja', id: 'ev-3', start: '20270103T090000Z', end: '20270103T110000Z', allday: false,
+    title: '長いタイトルの公演 — テスト', location: '梅田スカイビル 空中庭園展望台', description: desc,
+  }, UTC('2026-12-22T10:00:00Z'));
+  const rawLines = text.split('\r\n');
+  assert.ok(rawLines.length > 8, 'description folded into several lines');
+  for (const l of rawLines) assert.ok(Buffer.byteLength(l, 'utf8') <= 75, `line too long: ${Buffer.byteLength(l, 'utf8')}`);
+  // 첫 줄 이후 접힌 줄은 공백으로 시작한다
+  let cont = 0;
+  for (let i = 1; i < rawLines.length; i++) {
+    if (!rawLines[i]) break;
+    if (rawLines[i].startsWith(' ')) cont += 1;
+  }
+  assert.ok(cont > 2, `continuation lines=${cont}`);
+  // 접힌 줄이 이어붙어 원래 DESCRIPTION 이 된다
+  const unfolded = unfold(text).find((l) => l.startsWith('DESCRIPTION:'));
+  assert.equal(unfolded, 'DESCRIPTION:' + rt.icsEscape(desc));
+  // 어떤 물리 줄도 깨진 UTF-8 없이 디코드된다
+  for (const l of rawLines) assert.ok(!Buffer.from(l, 'utf8').toString('utf8').includes('\uFFFD'), l);
+});
+
+test('템플릿: 오늘/이번 주말 원탭 필터와 캘린더 저장 배선', () => {
+  assert.match(TPL, /id="quick-filters"/);
+  assert.ok(TPL.includes('data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日"'));
+  assert.ok(TPL.includes('data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末"'));
+  assert.match(TPL, /quickMatches\(card\.dataset\.start, card\.dataset\.end, activeQuick, Date\.now\(\)\)/);
+  assert.ok(TPL.includes('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;'));
+  assert.ok(TPL.includes('|| !!activeQuick'));
+  assert.ok(TPL.includes('.replace(/\\\\/g, "\\\\\\\\")'));
+  assert.ok(TPL.includes('data-ics-save'));
+  // 공개 안전 가드가 찾는 iCal 흔적 문자열이 템플릿에 그대로 박혀 있지 않다
+  assert.ok(!/BEGIN:VCALENDAR/i.test(TPL));
+  assert.ok(!/\.ics(?![a-z0-9])/i.test(TPL));
+});
+
+test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {
+  const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  assert.ok(cards.length > 100, `cards=${cards.length}`);
+  assert.equal((PAGE.match(/data-ics-save="/g) || []).length, cards.length);
+  assert.equal((PAGE.match(/class="btn-ics"/g) || []).length, cards.length);
+  for (const tag of cards) {
+    for (const attr of ['data-start="', 'data-end="', 'data-ics-start="', 'data-ics-end="',
+      'data-ics-allday="', 'data-ics-title-ko="', 'data-ics-title-ja="', 'data-ics-loc-ko="',
+      'data-ics-loc-ja="', 'data-ics-desc-ko="', 'data-ics-desc-ja="']) {
+      assert.ok(tag.includes(attr), `${attr} missing in card`);
+    }
+    const m = tag.match(/data-ics-allday="(0|1)" data-ics-start="([^"]+)"/) || tag.match(/data-ics-start="([^"]+)"/);
+    assert.ok(m, 'ics start present');
+  }
+  const timed = cards.find((t) => t.includes('data-ics-allday="0"'));
+  const allday = cards.find((t) => t.includes('data-ics-allday="1"'));
+  assert.ok(timed && /data-ics-start="\d{8}T\d{6}Z" data-ics-end="\d{8}T\d{6}Z"/.test(timed));
+  assert.ok(allday && /data-ics-start="\d{8}" data-ics-end="\d{8}"/.test(allday));
+  assert.ok(PAGE.includes('data-ko="📅 캘린더" data-ja="📅 カレンダー"'));
+  assert.ok(!/BEGIN:VCALENDAR/i.test(PAGE));
+  assert.ok(!/\.ics(?![a-z0-9])/i.test(PAGE));
+});
