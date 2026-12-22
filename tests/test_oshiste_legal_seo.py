@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://senatomatoma-glitch.github.io/oshiste/"
-PUBLIC_PAGES = ("idol-stay.html", "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
+PUBLIC_PAGES = ("idol-stay.html", "planner.html", "board.html", "shop.html", "groupbuy.html", "ads.html", "legal.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -139,6 +139,15 @@ class FooterLinkTests(unittest.TestCase):
         self._assert_legal_links(tpl)
         self.assertIn('data-ko="이용약관" data-ja="利用規約"', tpl)
 
+    def test_planner_footer_links_and_public_pages_link_to_planner(self):
+        planner = read("planner.html")
+        self._assert_legal_links(planner)
+        self.assertIn('data-ko="이용약관" data-ja="利用規約"', planner)
+        # 6개 공개 페이지 + idol-stay 템플릿 모두 플래너로 가는 링크가 있다.
+        for name in ("config/idol_stay_template.html", "idol-stay.html", "board.html",
+                     "shop.html", "groupbuy.html", "ads.html", "legal.html"):
+            self.assertIn('href="planner.html"', read(name), name)
+
 
 class HeadMetaTests(unittest.TestCase):
     def _check_page(self, name: str, page: str = None):
@@ -157,6 +166,25 @@ class HeadMetaTests(unittest.TestCase):
     def test_board_shop_groupbuy_meta(self):
         for name in ("board.html", "shop.html", "groupbuy.html"):
             self._check_page(name)
+
+    def test_planner_meta_and_tokens(self):
+        self._check_page("planner.html")
+        html = read("planner.html")
+        head = head_of(html)
+        self.assertIn("Hiragino Maru Gothic ProN", read("assets/planner.css"))  # JA 폰트
+        self.assertIn("#FFFDFB", read("assets/planner.css"))
+        self.assertIn("#F2789B", read("assets/planner.css"))
+        self.assertIn("#A8E6CF", read("assets/planner.css"))
+        self.assertIn('src="assets/oshiste-mark.png"', html)
+        self.assertIn('id="lang-toggle"', html)
+        self.assertIn('assets/planner.js', html)
+        self.assertIn('assets/planner.css', html)
+        ko = len(re.findall(r'data-ko="[^"]+"', html))
+        ja = len(re.findall(r'data-ja="[^"]+"', html))
+        self.assertEqual(ko, ja)
+        self.assertGreater(ko, 15)
+        self.assertEqual(idol.public_safety_violations(html), [])
+        self.assertEqual(idol.public_safety_violations(read("assets/planner.js")), [])
 
     def test_idol_stay_template_head_meta_and_render_keeps_them(self):
         tpl = read("config/idol_stay_template.html")
@@ -224,11 +252,11 @@ class RobotsSitemapTests(unittest.TestCase):
                       "/oshiste/docs/", "/oshiste/miniapp/", "/oshiste/.github/"):
             self.assertIn(named, joined)
 
-    def test_sitemap_lists_six_public_pages_with_today_lastmod(self):
+    def test_sitemap_lists_public_pages_with_today_lastmod(self):
         root = ET.fromstring(read("sitemap.xml"))
         urls = root.findall("sm:url", NS)
         locs = [u.findtext("sm:loc", namespaces=NS) for u in urls]
-        self.assertEqual(len(locs), 6)
+        self.assertEqual(len(locs), len(PUBLIC_PAGES))
         self.assertEqual(locs, [BASE + page for page in PUBLIC_PAGES])
         for url in urls:
             self.assertEqual(url.findtext("sm:lastmod", namespaces=NS), "2026-12-22")

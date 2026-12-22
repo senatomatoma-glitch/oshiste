@@ -1,0 +1,159 @@
+"""Offline checks for planner.html · data/idol_planner_events.json (내 원정 플래너)."""
+import datetime
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_idol_stay as idol  # noqa: E402
+
+HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+NOW = datetime.datetime(2026, 12, 22, 20, 15, tzinfo=idol.JST)
+
+
+class PlannerDocTests(unittest.TestCase):
+    def test_build_planner_doc_fields_and_time_range(self):
+        ev = {
+            "id": "auto-sample-1", "cat": "chika", "catLabel": "지하아이돌",
+            "region": "osaka", "regionLabel": "아메무라", "nook": True,
+            "artist": "電脳ヒメカ", "tour": "東名阪ONEMAN TOUR", "venue": "아메리카무라 BEYOND",
+            "venueJa": "アメリカ村 BEYOND", "start": "2026-12-23", "end": "2026-12-23",
+            "time": "OPEN 17:00 / START 17:30", "openTime": "17:00", "startTime": "17:30",
+            "searchQuery": "Shinsaibashi--Osaka--Japan", "detailUrl": "https://example.test/e/1",
+            "teamAttrs": {"targets": ["idol"]},
+        }
+        doc = idol.build_planner_doc([ev], NOW)
+        self.assertEqual(doc["schema"], 1)
+        self.assertEqual(doc["count"], 1)
+        self.assertEqual(doc["generatedAt"], "2026-12-22T20:15:00+09:00")
+        rec = doc["events"][0]
+        self.assertEqual(rec["id"], "auto-sample-1")
+        self.assertEqual(rec["catKo"], "지하아이돌")
+        self.assertEqual(rec["catJa"], "地下アイドル")
+        self.assertEqual(rec["regionKo"], "아메무라")
+        self.assertEqual(rec["regionJa"], "アメ村")
+        self.assertEqual(rec["t0"], "17:30")
+        self.assertEqual(rec["t1"], "19:30")
+        self.assertFalse(rec["allday"])
+        self.assertTrue(rec["nook"])
+        self.assertEqual(rec["cal"]["allday"], False)
+        self.assertEqual(rec["cal"]["start"], "20261223T083000Z")
+        self.assertEqual(rec["cal"]["end"], "20261223T103000Z")
+        self.assertTrue(rec["map"].startswith("https://www.google.com/maps/search/"))
+        self.assertEqual(rec["detailUrl"], "https://example.test/e/1")
+        # KO 칸에 일본어 0건 · JA 칸에 한글 0건
+        for key in ("catKo", "regionKo", "artistKo", "tourKo", "venueKo", "timeKo"):
+            self.assertFalse(JA.search(rec[key] or ""), (key, rec[key]))
+        for key in ("catJa", "regionJa", "artistJa", "tourJa", "venueJa", "timeJa"):
+            self.assertFalse(HANGUL.search(rec[key] or ""), (key, rec[key]))
+        self.assertEqual(idol.public_safety_violations(json.dumps(doc, ensure_ascii=False)), [])
+
+    def test_allday_event_has_no_time_range(self):
+        ev = {
+            "id": "oshi-onstage", "cat": "oshi", "region": "osaka", "regionLabel": "우메다",
+            "nook": True, "artist": "&TEAM", "tour": "「on your mark event」",
+            "venue": "우메다 스카이빌딩 공중정원 전망대", "venueJa": "梅田スカイビル 空中庭園展望台",
+            "start": "2026-12-01", "end": "2026-12-25", "time": "운영시간 내 상시",
+            "teamAttrs": {"targets": ["idol"]},
+        }
+        rec = idol.build_planner_doc([ev], NOW)["events"][0]
+        self.assertTrue(rec["allday"])
+        self.assertEqual(rec["t0"], "")
+        self.assertEqual(rec["t1"], "")
+        self.assertEqual(rec["cal"]["allday"], True)
+        self.assertEqual(rec["cal"]["start"], "20261201")
+        self.assertEqual(rec["cal"]["end"], "20261226")
+        self.assertEqual(rec["timeJa"], "営業時間内随時")
+
+    def test_artist_and_character_target_labels(self):
+        base = {"id": "x", "cat": "oshi", "region": "tokyo", "regionLabel": "도쿄", "nook": False,
+                "artist": "A", "tour": "T", "venue": "도쿄돔", "start": "2027-02-02",
+                "end": "2027-02-02", "time": "START 19:00", "startTime": "19:00"}
+        artist = idol.build_planner_doc([dict(base, teamAttrs={"targets": ["artist"]})], NOW)["events"][0]
+        self.assertEqual((artist["catKo"], artist["catJa"]), ("아티스트", "アーティスト"))
+        char = idol.build_planner_doc([dict(base, teamAttrs={"targets": ["character"]})], NOW)["events"][0]
+        self.assertEqual((char["catKo"], char["catJa"]), ("애니·2.5D", "アニメ・2.5D"))
+
+
+class PlannerDataFileTests(unittest.TestCase):
+    def setUp(self):
+        path = ROOT / "data" / "idol_planner_events.json"
+        self.assertTrue(path.exists(), "data/idol_planner_events.json missing — run sync_idol_stay.py")
+        self.doc = json.loads(path.read_text(encoding="utf-8"))
+        self.events = self.doc["events"]
+
+    def test_schema_count_and_alignment_with_availability(self):
+        self.assertEqual(self.doc["schema"], 1)
+        self.assertEqual(self.doc["count"], len(self.events))
+        self.assertGreater(len(self.events), 100)
+        ids = [e["id"] for e in self.events]
+        self.assertEqual(len(ids), len(set(ids)))
+        av = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(ids), {e["id"] for e in av["events"]})
+
+    def test_every_event_is_language_clean_and_has_ics_slot(self):
+        for e in self.events:
+            for key in ("catKo", "regionKo", "artistKo", "tourKo", "venueKo", "timeKo"):
+                self.assertFalse(JA.search(e.get(key) or ""), (e["id"], key, e.get(key)))
+            for key in ("catJa", "regionJa", "artistJa", "tourJa", "venueJa", "timeJa"):
+                self.assertFalse(HANGUL.search(e.get(key) or ""), (e["id"], key, e.get(key)))
+            self.assertRegex(e["start"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertGreaterEqual(e["end"], e["start"])
+            self.assertTrue(e["cal"]["start"], e["id"])
+            if not e["allday"]:
+                self.assertRegex(e["t0"], r"^\d{2}:\d{2}$", e["id"])
+                self.assertRegex(e["t1"], r"^\d{2}:\d{2}$", e["id"])
+
+    def test_public_safety_guard_passes(self):
+        raw = (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8")
+        self.assertEqual(idol.public_safety_violations(raw), [])
+
+
+class PlannerPageTests(unittest.TestCase):
+    def setUp(self):
+        self.html = (ROOT / "planner.html").read_text(encoding="utf-8")
+        self.js = (ROOT / "assets" / "planner.js").read_text(encoding="utf-8")
+        self.css = (ROOT / "assets" / "planner.css").read_text(encoding="utf-8")
+
+    def test_static_ko_ja_pairs_are_clean(self):
+        ko_vals = re.findall(r'data-ko="([^"]+)"', self.html)
+        ja_vals = re.findall(r'data-ja="([^"]+)"', self.html)
+        self.assertEqual(len(ko_vals), len(ja_vals))
+        for v in ko_vals:
+            self.assertFalse(JA.search(v), v)
+        for v in ja_vals:
+            self.assertFalse(HANGUL.search(v), v)
+
+    def test_local_storage_only_no_server_and_no_miniapp(self):
+        self.assertIn('data/idol_planner_events.json', self.js)
+        self.assertIn('localStorage', self.js)
+        self.assertNotIn('miniapp/', self.html + self.js)
+        self.assertNotIn('sena-office', self.html + self.js)
+        # 찜 키는 idol-stay 와 같은 fav:<id> 를 읽는다
+        self.assertIn('indexOf("fav:") === 0', self.js)
+        self.assertIn('STORAGE_CHECKS = "planner:checks:v1"', self.js)
+
+    def test_ics_literals_are_assembled_at_runtime(self):
+        self.assertEqual(idol.public_safety_violations(self.js), [])
+        self.assertEqual(idol.public_safety_violations(self.html), [])
+        self.assertNotRegex(self.js, r"(?i)BEGIN:VCALENDAR")
+        self.assertNotRegex(self.js, r"(?i)\.ics(?![a-z0-9])")
+
+    def test_planner_has_all_required_ui_regions(self):
+        for needle in ('id="planner-app"', 'id="empty-state"', 'id="overlap-banner"',
+                       'id="cal-grid"', 'id="day-list"', 'id="checklist-list"',
+                       'id="export-all"', 'id="lang-toggle"', 'id="stat-fav"'):
+            self.assertIn(needle, self.html, needle)
+        # 빈 상태 CTA → idol-stay.html
+        self.assertIn('href="idol-stay.html"', self.html)
+        # 체크리스트 기본 6종
+        for key in ("chkTicket", "chkTransit", "chkStay", "chkGear", "chkId", "chkLocker"):
+            self.assertIn(key + ":", self.js)
+
+
+if __name__ == "__main__":
+    unittest.main()

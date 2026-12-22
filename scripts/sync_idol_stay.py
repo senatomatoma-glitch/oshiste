@@ -74,6 +74,9 @@ CONFIG_PATH = os.path.join(BASE, "config", "nook_listings.json")
 TEMPLATE_PATH = os.path.join(BASE, "config", "idol_stay_template.html")
 OUT_JSON = os.path.join(BASE, "data", "idol_availability.json")
 OUT_HTML = os.path.join(BASE, "idol-stay.html")
+# 내 원정 플래너(planner.html)가 localStorage 찜(fav:<id>)을 달력·겹침 경고·체크리스트로
+# 보여 줄 때 쓰는 경량 공개 색인. 무거운 idol-stay.html(5MB+)을 다시 받지 않게 한다.
+OUT_PLANNER_JSON = os.path.join(BASE, "data", "idol_planner_events.json")
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 # 팬 제보(운영 확인 反映済) 공연 — scripts/apply_submissions.py 가 쓴다.
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
@@ -3760,6 +3763,106 @@ def render_page(template: str, events: list, availability: list, today: datetime
     return out
 
 
+# --------------------------------------------------------------------------- 내 원정 플래너 색인
+
+_PLANNER_CAT_KO = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
+_PLANNER_CAT_JA = {"kpop": "K-POP", "jidol": "日本アイドル", "chika": "地下アイドル", "oshi": "推し活"}
+# 지역 라벨(한국어) → 일본어 표시. idol-stay 언어 전환표와 같은 값이며, 새 라벨이 생겨도
+# 일본어 칸에는 한글이 절대 남지 않도록 아래 fallback 에서 걸러 낸다.
+_PLANNER_REGION_JA = {
+    "오사카": "大阪", "고베": "神戸", "도쿄·요코하마": "東京・横浜", "전국": "全国",
+    "서울": "ソウル", "부산": "釜山", "우메다": "梅田", "아메무라": "アメ村",
+    "기타호리에": "北堀江", "신사이바시": "心斎橋", "난바": "難波", "도쿄": "東京",
+    "요코하마": "横浜", "나고야": "名古屋", "후쿠오카": "福岡", "도쿄권": "東京圏",
+    "오사카·도쿄": "大阪・東京", "우메다·신주쿠": "梅田・新宿", "교토": "京都",
+    "사이타마": "埼玉", "치바": "千葉", "삿포로": "札幌", "가와사키": "川崎",
+    "아이치": "愛知", "센다이": "仙台", "시즈오카": "静岡", "다카마쓰": "高松",
+    "오키나와": "沖縄", "오이타": "大分", "미야기": "宮城", "가나자와": "金沢",
+    "효고": "兵庫", "나라": "奈良", "시가": "滋賀", "오카야마": "岡山", "히로시마": "広島",
+    "홋카이도": "北海道", "구마모토": "熊本", "가고시마": "鹿児島", "니가타": "新潟",
+    "도치기": "栃木", "군마": "群馬", "이바라키": "茨城", "야마나시": "山梨",
+    "나가노": "長野", "기후": "岐阜", "미에": "三重", "시마네": "島根", "도쿠시마": "徳島",
+    "고치": "高知", "사가": "佐賀", "나가사키": "長崎", "미야자키": "宮崎",
+    "이시카와": "石川", "도야마": "富山", "후쿠이": "福井", "야마구치": "山口",
+    "돗토리": "鳥取", "와카야마": "和歌山", "에히메": "愛媛", "가가와": "香川",
+    "서울·부산": "ソウル・釜山", "한국": "韓国",
+}
+_PLANNER_REGION_HINT_JA = {"osaka": "大阪", "kobe": "神戸", "tokyo": "東京",
+                           "other": "日本", "korea": "韓国", "seoul": "ソウル", "busan": "釜山"}
+
+
+def planner_cat_pair(ev: dict):
+    """플래너 카테고리 배지 (KO, JA). 아티스트·애니/2.5D 는 target 으로 구분한다."""
+    ta = ev.get("teamAttrs") or {}
+    targets = set(ta.get("targets") or [])
+    tt = str(ev.get("targetType") or "").strip().lower()
+    if tt and not targets:
+        targets.add(tt)
+    if "artist" in targets:
+        return "아티스트", "アーティスト"
+    if "character" in targets:
+        return "애니·2.5D", "アニメ・2.5D"
+    cat = str(ev.get("cat") or "oshi")
+    return _PLANNER_CAT_KO.get(cat, "오시카츠"), _PLANNER_CAT_JA.get(cat, "推し活")
+
+
+def planner_region_pair(ev: dict):
+    """지역 배지 (KO, JA). JA 쪽에 한글이 남지 않게 항상 일본어로 떨어뜨린다."""
+    ko = str(ev.get("regionLabel") or "").strip() or str(ev.get("region") or "")
+    ja = _PLANNER_REGION_JA.get(ko, "")
+    if not ja:
+        cand = _gen_ja(ko)
+        ja = cand if cand and not has_ko(cand) and has_ja(cand) else _PLANNER_REGION_HINT_JA.get(str(ev.get("region") or ""), "日本")
+    return ko, ja
+
+
+def build_planner_doc(events: list, now: datetime.datetime) -> dict:
+    """planner.html 용 경량 이벤트 색인(공개 정보만).
+
+    찜 목록은 브라우저 localStorage(fav:<id>)에만 있고 서버에는 없다. 플래너는 이 색인에서
+    찜한 id 의 표시 정보·시간·캘린더 저장 값을 찾는다. KO/JA 문자열은 모두 _pair 레이어를
+    거쳐 각 언어에 다른 언어 문자가 섞이지 않는다.
+    """
+    out = []
+    for ev in events:
+        vinfo = venue_info(ev.get("venue"))
+        artist = _pair(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
+        tour = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
+        venue = _pair(ev.get("venue") or "", "venue",
+                      ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
+        time_pair = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+        cat_ko, cat_ja = planner_cat_pair(ev)
+        region_ko, region_ja = planner_region_pair(ev)
+        st, _en, allday = ics_clock_range(ev)
+        timed = bool(st) and not allday
+        sched = ics_schedule(ev)
+        rec = {
+            "id": str(ev.get("id") or ""),
+            "cat": str(ev.get("cat") or ""),
+            "catKo": cat_ko, "catJa": cat_ja,
+            "region": str(ev.get("region") or ""),
+            "regionKo": region_ko, "regionJa": region_ja,
+            "start": str(ev.get("start") or ""),
+            "end": str(ev.get("end") or ev.get("start") or ""),
+            "artistKo": artist[0], "artistJa": artist[1],
+            "tourKo": tour[0], "tourJa": tour[1],
+            "venueKo": venue[0], "venueJa": venue[1],
+            "timeKo": time_pair[0], "timeJa": time_pair[1],
+            "t0": st if timed else "",
+            "t1": _ics_add_clock(st, _ICS_DEFAULT_MINUTES) if timed else "",
+            "allday": not timed,
+            "nook": bool(ev.get("nook")),
+            "map": venue_map_url(ev.get("venue") or "", ev.get("region") or "",
+                                 ev.get("city") or "", ev.get("venueQuery") or ""),
+            "cal": {"allday": bool(sched["allday"]), "start": sched["dtstart"], "end": sched["dtend"]},
+        }
+        if ev.get("detailUrl"):
+            rec["detailUrl"] = str(ev["detailUrl"])
+        out.append(rec)
+    return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
+            "count": len(out), "events": out}
+
+
 def _public_scan_text(text: str) -> str:
     """공개 안전 가드 검사용 문자열. JSON 문서의 집계 블록(counts·summary)은 빼고 본다.
 
@@ -4031,6 +4134,8 @@ def main(argv=None) -> int:
         }
         json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
         html_text = render_page(template, events, availability, today, updated)
+        planner_text = json.dumps(build_planner_doc(events, now), ensure_ascii=False,
+                                  separators=(",", ":")) + "\n"
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":
@@ -4051,7 +4156,8 @@ def main(argv=None) -> int:
             }
             auto_doc_text = json.dumps(auto_doc, ensure_ascii=False, indent=1) + "\n"
 
-        checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text)]
+        checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text),
+                  ("data/idol_planner_events.json", planner_text)]
         if auto_doc_text is not None:
             checks.append(("data/idol_events_auto.json", auto_doc_text))
         if portal_text is not None:
@@ -4085,11 +4191,12 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(PORTAL_PATH, portal_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
+            wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_HTML, html_text))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
-        print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(("auto", "portal", "teams", "json", "html")[-len(wrote):], wrote)))
+        print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(("auto", "portal", "teams", "json", "planner", "html")[-len(wrote):], wrote)))
         return 0
     except SourceError as exc:
         print("FAIL " + scrub(exc))

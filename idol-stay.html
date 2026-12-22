@@ -1201,6 +1201,9 @@
     .fav-toggle.active { background: var(--pink); border-color: var(--accent); color: #4A3F44; box-shadow: 0 4px 10px rgba(242, 120, 155, 0.22); }
     .fav-toggle:active { transform: scale(0.95); }
     .hero-board { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
+    /* 🗓️ 내 원정 플래너 진입 — ★ 찜과 같은 localStorage 찜 목록을 공유한다 */
+    .hero-board.planner-entry { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-strong); }
+    .hero-board.planner-entry:active { transform: scale(0.96); }
     /* /OSHISTE_HEADER_FIX */
     /* /OSHISTE_THEME */
 
@@ -1289,6 +1292,7 @@
       </div>
       <div class="hero-meta">
         <span class="hero-badge">2026.12–2027.06</span>
+        <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
         <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
         <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
@@ -30121,6 +30125,7 @@
 
     <section class="footer-card">
       <div class="footer-links">
+        <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
         <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 정가양도·동행 게시판" data-ja="🎟️ 定価譲渡・同行 掲示板">🎟️ 정가양도·동행 게시판</a>
         <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 생일·기념일 공동구매" data-ja="🎂 生誕祭・記念日 共同購入">🎂 생일·기념일 공동구매</a>
