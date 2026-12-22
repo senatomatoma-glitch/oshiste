@@ -1114,6 +1114,9 @@
     .chip.multi.active { background: var(--pink); border-color: var(--accent); color: #4A3F44; box-shadow: 0 4px 10px rgba(242, 120, 155, 0.22); }
     .chip.soon { border-style: dashed; color: var(--muted); }
     .chip.soon.active { background: var(--pink-soft); border-color: var(--accent); color: var(--accent-strong); }
+    /* 필터 칩 실시간 건수 — 월별 탭처럼 다른 활성 필터를 반영한다 */
+    .chip .chip-cnt { margin-left:4px; font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--muted); opacity:.8; letter-spacing:0; }
+    .chip.active .chip-cnt { color:inherit; opacity:.85; }
     .month-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 10px; margin: 0 -8px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-left: 8px; min-width: 0; }
     .month-tabs::-webkit-scrollbar { display: none; }
     .month-tab { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-display); font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -1180,17 +1183,17 @@
         <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
       </div>
       <!-- OSHISTE_FILTERS_HTML -->
-      <div class="filter-strip" id="gender-filters" role="group" aria-label="성별 필터">
-        <span class="filter-lbl" data-ko="성별" data-ja="性別">성별</span>
-        <button class="chip multi" type="button" data-gender="female" data-ko="여성" data-ja="女性">여성</button>
-        <button class="chip multi" type="button" data-gender="male" data-ko="남성" data-ja="男性">남성</button>
-        <button class="chip multi" type="button" data-gender="mixed" data-ko="혼성" data-ja="混成">혼성</button>
+      <div class="filter-strip" id="format-filters" role="group" aria-label="형식 필터">
+        <span class="filter-lbl" data-ko="형식" data-ja="形式">형식</span>
+        <button class="chip multi" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
+        <button class="chip multi" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
+        <button class="chip multi" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
       </div>
       <div class="filter-strip" id="target-filters" role="group" aria-label="대상 구분 필터">
         <span class="filter-lbl" data-ko="대상" data-ja="対象">대상</span>
         <button class="chip multi" type="button" data-target="idol" data-ko="실재 아이돌" data-ja="実在アイドル">실재 아이돌</button>
-        <button class="chip multi soon" type="button" data-target="character" data-empty="1" data-ko="2.5차원·애니 (준비 중)" data-ja="2.5次元・アニメ（準備中）">2.5차원·애니 (준비 중)</button>
-        <button class="chip multi soon" type="button" data-target="celebrity" data-empty="1" data-ko="배우·셀럽 (준비 중)" data-ja="俳優・芸能人（準備中）">배우·셀럽 (준비 중)</button>
+        <button class="chip multi" type="button" data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト">가수·아티스트</button>
+        <button class="chip multi" type="button" data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ">2.5D·애니</button>
       </div>
       <!-- /OSHISTE_FILTERS_HTML -->
     </section>
@@ -1209,7 +1212,7 @@
     <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="2026-12"></div>
 
     <main class="list" id="list">
-      <article class="ticket" data-id="chika-dennou-20261223" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="電脳ヒメカ beyond 아메무라 지하아이돌 2026-12-23 덴노히메카 beyond 아메무라 지하아이돌 2026-12-23" data-gender="" data-category="underground" data-genres="ロック" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-dennou-20261223" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="電脳ヒメカ beyond 아메무라 지하아이돌 2026-12-23 덴노히메카 beyond 아메무라 지하아이돌 2026-12-23" data-gender="" data-category="underground" data-genres="ロック" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-dennou-20261223">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1258,7 +1261,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-jypark-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="j.y. park jypark 박진영 wet 콘서트 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop j.y. park jypark 박진영 wet 콘서트 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="kr-jypark-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="j.y. park jypark 박진영 wet 콘서트 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop j.y. park jypark 박진영 wet 콘서트 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2026-12-24 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="kr-jypark-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1296,7 +1299,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-theboyz-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="더보이즈 the boyz zeneration Ⅲ zeneration 3 서울 seoul ソウル 올림픽공원 kspo dome 2026-12-24 k-pop 더보이즈 the boyz zeneration ⅲ zeneration 3 서울 seoul 소루 올림픽공원 kspo dome 2026-12-24 k-pop" data-gender="male" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="kr-theboyz-20261224" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="더보이즈 the boyz zeneration Ⅲ zeneration 3 서울 seoul ソウル 올림픽공원 kspo dome 2026-12-24 k-pop 더보이즈 the boyz zeneration ⅲ zeneration 3 서울 seoul 소루 올림픽공원 kspo dome 2026-12-24 k-pop" data-gender="male" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="kr-theboyz-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1334,7 +1337,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-azon-20261225" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="AZ-ON drop 아메무라 크리스마스 지하아이돌 2026-12-25" data-gender="" data-category="underground" data-genres="ロック|アイドルロック" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-azon-20261225" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="AZ-ON drop 아메무라 크리스마스 지하아이돌 2026-12-25" data-gender="" data-category="underground" data-genres="ロック|アイドルロック" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-azon-20261225">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1383,7 +1386,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-kanori-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="叶望立夏 크리스마스 drop 아메무라 지하아이돌 2026-12-26 카노보릭카 크리스마스 drop 아메무라 지하아이돌 2026-12-26" data-gender="female" data-category="underground" data-genres="ロック|ボーカル" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-kanori-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="叶望立夏 크리스마스 drop 아메무라 지하아이돌 2026-12-26 카노보릭카 크리스마스 drop 아메무라 지하아이돌 2026-12-26" data-gender="female" data-category="underground" data-genres="ロック|ボーカル" data-target="idol" data-format="multi" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-kanori-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1443,7 +1446,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="chika-kickass-20261227" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="Kick ass GIG AIMIA KAMuRO drop 아메무라 2026-12-27" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-kickass-20261227" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="Kick ass GIG AIMIA KAMuRO drop 아메무라 2026-12-27" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-format="multi" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-kickass-20261227">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1492,7 +1495,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-momorei-20261202" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="MOMOREI HEP FIVE 우메다 오시카츠 팝업 2026-12-25" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-momorei-20261202" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="MOMOREI HEP FIVE 우메다 오시카츠 팝업 2026-12-25" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-momorei-20261202">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1540,7 +1543,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-pingupez-20261226" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="PINGU PEZ 난바CITY 오시카츠 팝업 2026-12-26" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-pingupez-20261226" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="PINGU PEZ 난바CITY 오시카츠 팝업 2026-12-26" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-pingupez-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1588,7 +1591,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-andteam-20261201" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team 「on your mark event」 우메다 스카이빌딩 공중정원 전망대 우메다 osaka 2026-12-01 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-andteam-20261201" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team 「on your mark event」 우메다 스카이빌딩 공중정원 전망대 우메다 osaka 2026-12-01 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-andteam-20261201">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1636,7 +1639,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-txt-cookie-20261210" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt (ppulbatu) 「cookie haus」 pop-up store 시로구치 빌딩 1–2f (오사카 키타구) 우메다 osaka 2026-12-10 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-txt-cookie-20261210" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt (ppulbatu) 「cookie haus」 pop-up store 시로구치 빌딩 1–2f (오사카 키타구) 우메다 osaka 2026-12-10 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-txt-cookie-20261210">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1684,7 +1687,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-beyond-20261222" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="alice in, xmas wonderland 크리스마스 대밴 (8조+) 아메리카무라 beyond 아메무라 osaka 2026-12-22 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-beyond-20261222" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="alice in, xmas wonderland 크리스마스 대밴 (8조+) 아메리카무라 beyond 아메무라 osaka 2026-12-22 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-beyond-20261222">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1746,7 +1749,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="sj-83z-osaka-20261222" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="super junior (83z) osaka 추가공연 zepp namba (osaka) 오사카 osaka 2026-12-22 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="sj-83z-osaka-20261222" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="super junior (83z) osaka 추가공연 zepp namba (osaka) 오사카 osaka 2026-12-22 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="sj-83z-osaka-20261222">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1797,7 +1800,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-yumeiro-20261222" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="꿈빛 파티시엘 pop up store (오사카) 난바 로프트 5f (난바 파크스) 난바 osaka 2026-12-22 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-yumeiro-20261222" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="꿈빛 파티시엘 pop up store (오사카) 난바 로프트 5f (난바 파크스) 난바 osaka 2026-12-22 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-yumeiro-20261222">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1845,7 +1848,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-fanj-20261224" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="merry pop (grinoah · lumi prima 외) 이브 특전회 (종연 후 20:45~23:00) 아메리카무라 fanj twice 아메무라 osaka 2026-12-24 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-fanj-20261224" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="merry pop (grinoah · lumi prima 외) 이브 특전회 (종연 후 20:45~23:00) 아메리카무라 fanj twice 아메무라 osaka 2026-12-24 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-format="multi" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-fanj-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1894,7 +1897,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-nijisanji-tr-20261224" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="니지산지 (にじさんじ) tower records cafe 콜라보 타워레코드 카페 (오사카/이케부쿠로) 오사카·도쿄 osaka 2026-12-24 오시카츠 니지산지 (니지산지) tower records cafe 콜라보 타워레코드 카페 (오사카/이케부쿠로) 오사카·도쿄 osaka 2026-12-24 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-nijisanji-tr-20261224" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="니지산지 (にじさんじ) tower records cafe 콜라보 타워레코드 카페 (오사카/이케부쿠로) 오사카·도쿄 osaka 2026-12-24 오시카츠 니지산지 (니지산지) tower records cafe 콜라보 타워레코드 카페 (오사카/이케부쿠로) 오사카·도쿄 osaka 2026-12-24 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-nijisanji-tr-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1942,7 +1945,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-jojo-20261224" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="죠죠의 기묘한 모험 cafe by parco vol.1 (신사이바시) 신사이바시 parco 6f 신사이바시 osaka 2026-12-24 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-jojo-20261224" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="죠죠의 기묘한 모험 cafe by parco vol.1 (신사이바시) 신사이바시 parco 6f 신사이바시 osaka 2026-12-24 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-jojo-20261224">
           <div class="ticket-row-top">
             <div class="tags">
@@ -1990,7 +1993,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="evnne-osaka-20261226" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="evnne japan live zepp namba (osaka) 오사카 osaka 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="evnne-osaka-20261226" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="evnne japan live zepp namba (osaka) 오사카 osaka 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="evnne-osaka-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2041,7 +2044,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-fanj-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 年末sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌 초! lovely 연말sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌" data-gender="female" data-category="underground" data-genres="かわいい系|王道系" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-fanj-20261226" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 年末sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌 초! lovely 연말sp 연말 대밴 (20조+ 출연) 아메리카무라 fanj twice 아메무라 osaka 2026-12-26 지하아이돌" data-gender="female" data-category="underground" data-genres="かわいい系|王道系" data-target="idol" data-format="multi" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-fanj-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2104,7 +2107,7 @@
         </div>
         <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
       </aside>
-      <article class="ticket" data-id="enhypen-nagoya-20261226" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 반테린 돔 나고야 나고야 nagoya 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="enhypen-nagoya-20261226" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 반테린 돔 나고야 나고야 nagoya 2026-12-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="enhypen-nagoya-20261226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2148,7 +2151,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-nijisanji-sw-20261229" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="니지산지 (にじさんじ) 스위츠 파라다이스 콜라보 제17탄 스위파라 우메다점 등 전국 10점 우메다·신주쿠 osaka 2026-12-29 오시카츠 니지산지 (니지산지) 스위츠 파라다이스 콜라보 제17탄 스위파라 우메다점 등 전국 10점 우메다·신주쿠 osaka 2026-12-29 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="oshi-nijisanji-sw-20261229" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="니지산지 (にじさんじ) 스위츠 파라다이스 콜라보 제17탄 스위파라 우메다점 등 전국 10점 우메다·신주쿠 osaka 2026-12-29 오시카츠 니지산지 (니지산지) 스위츠 파라다이스 콜라보 제17탄 스위파라 우메다점 등 전국 10점 우메다·신주쿠 osaka 2026-12-29 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="oshi-nijisanji-sw-20261229">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2196,7 +2199,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-jeongeunji-20261230" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul ソウル kbs arena 2026-12-30 k-pop 정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul 소루 kbs arena 2026-12-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="kr-jeongeunji-20261230" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul ソウル kbs arena 2026-12-30 k-pop 정은지 jeong eunji apink 에이핑크 summer i 다시 여름 서울 seoul 소루 kbs arena 2026-12-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="kr-jeongeunji-20261230">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2234,7 +2237,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-cd-20261231" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="countdown＋alpha 2026→2027 심야 카운트다운 라이브 아메리카무라 beyond 외 아메무라 osaka 2026-12-31 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="chika-cd-20261231" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="countdown＋alpha 2026→2027 심야 카운트다운 라이브 아메리카무라 beyond 외 아메무라 osaka 2026-12-31 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="solo" data-month="2026-12">
         <div class="ticket-main" data-toggle="chika-cd-20261231">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2284,7 +2287,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="naniwa-osaka-20261231" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="나니와단시 (なにわ男子) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌 나니와단시 (나니와단시) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌" data-gender="male" data-category="major" data-genres="王道系" data-target="idol" data-month="2026-12">
+      <article class="ticket" data-id="naniwa-osaka-20261231" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="나니와단시 (なにわ男子) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌 나니와단시 (나니와단시) dome live 2026-2027 「nd⁵⁺」 교세라돔 오사카 오사카 osaka 2026-12-31 일본 아이돌" data-gender="male" data-category="major" data-genres="王道系" data-target="idol" data-format="" data-month="2026-12">
         <div class="ticket-main" data-toggle="naniwa-osaka-20261231">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2335,7 +2338,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-jx-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan プサン 벡스코 bexco 2027-01-01 k-pop jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan 푸산 벡스코 bexco 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-jx-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan プサン 벡스코 bexco 2027-01-01 k-pop jx 김재중 김준수 kim jaejoong kim junsu core 부산 busan 푸산 벡스코 bexco 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-jx-20270101">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2373,7 +2376,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-straykids-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="stray kids 스트레이 키즈 run it seoul special 서울 seoul ソウル 고척스카이돔 gocheok sky dome 高尺 2027-01-01 k-pop stray kids 스트레이 키즈 run it seoul special 서울 seoul 소루 고척스카이돔 gocheok sky dome 타카샤쿠 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-straykids-20270101" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="stray kids 스트레이 키즈 run it seoul special 서울 seoul ソウル 고척스카이돔 gocheok sky dome 高尺 2027-01-01 k-pop stray kids 스트레이 키즈 run it seoul special 서울 seoul 소루 고척스카이돔 gocheok sky dome 타카샤쿠 2027-01-01 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-straykids-20270101">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2411,7 +2414,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-mamamoo-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="mamamoo 마마무 4ward finale seoul 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-02 k-pop mamamoo 마마무 4ward finale seoul 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-mamamoo-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="mamamoo 마마무 4ward finale seoul 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-02 k-pop mamamoo 마마무 4ward finale seoul 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-mamamoo-20270102">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2449,7 +2452,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-seoeunkwang-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="서은광 seo eunkwang btob 비투비 lights on 서울 seoul ソウル 올림픽공원 올림픽홀 2027-01-02 k-pop 서은광 seo eunkwang btob 비투비 lights on 서울 seoul 소루 올림픽공원 올림픽홀 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-seoeunkwang-20270102" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="서은광 seo eunkwang btob 비투비 lights on 서울 seoul ソウル 올림픽공원 올림픽홀 2027-01-02 k-pop 서은광 seo eunkwang btob 비투비 lights on 서울 seoul 소루 올림픽공원 올림픽홀 2027-01-02 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-seoeunkwang-20270102">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2487,7 +2490,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-circuit-20270103" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 新春 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌 초! lovely 신춘 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-circuit-20270103" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="超！lovely 新春 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌 초! lovely 신춘 circuit sp 신춘 3개장 서킷 페스 (35조+) drop · fanj twice · beyond 아메무라 osaka 2027-01-03 지하아이돌" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-format="fes" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-circuit-20270103">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2534,7 +2537,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-tokyo-20270107" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-01-07 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="txt-tokyo-20270107" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-01-07 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="txt-tokyo-20270107">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2578,7 +2581,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-milky-20270107" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="은하특급 밀키☆서브웨이 chugai grace cafe (테이크아웃) 난바 마루이 1f 난바 osaka 2027-01-07 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="oshi-milky-20270107" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="은하특급 밀키☆서브웨이 chugai grace cafe (테이크아웃) 난바 마루이 1f 난바 osaka 2027-01-07 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="oshi-milky-20270107">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2625,7 +2628,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-exokase-20270108" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul ソウル 고려대 화정체육관 hwajung 2027-01-08 k-pop exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul 소루 고려대 화정체육관 hwajung 2027-01-08 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-exokase-20270108" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul ソウル 고려대 화정체육관 hwajung 2027-01-08 k-pop exo-kase exo kai sehun 카이 세훈 silent city fancon 서울 seoul 소루 고려대 화정체육관 hwajung 2027-01-08 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-exokase-20270108">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2663,7 +2666,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-ikon-20270109" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ikon 아이콘 fourever homecoming fancon 서울 seoul ソウル 세종대 대양홀 daeyang hall 2027-01-09 k-pop ikon 아이콘 fourever homecoming fancon 서울 seoul 소루 세종대 대양홀 daeyang hall 2027-01-09 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-ikon-20270109" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ikon 아이콘 fourever homecoming fancon 서울 seoul ソウル 세종대 대양홀 daeyang hall 2027-01-09 k-pop ikon 아이콘 fourever homecoming fancon 서울 seoul 소루 세종대 대양홀 daeyang hall 2027-01-09 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-ikon-20270109">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2701,7 +2704,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-minitif-20270109" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.17 간사이 인기 아이돌 대밴 osaka muse 신사이바시 osaka 2027-01-09 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-minitif-20270109" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.17 간사이 인기 아이돌 대밴 osaka muse 신사이바시 osaka 2027-01-09 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-format="fes" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-minitif-20270109">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2748,7 +2751,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-bigcat-20270111" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sugarland (aiwo · axelight · az-on 외) 신춘 대형 대밴 신사이바시 bigcat 신사이바시 osaka 2027-01-11 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-bigcat-20270111" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sugarland (aiwo · axelight · az-on 외) 신춘 대형 대밴 신사이바시 bigcat 신사이바시 osaka 2027-01-11 지하아이돌" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-bigcat-20270111">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2795,7 +2798,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-nctwish-20270114" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="nct wish nctwish into the wish face our wish 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-14 k-pop nct wish nctwish into the wish face our wish 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-14 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-nctwish-20270114" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="nct wish nctwish into the wish face our wish 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-14 k-pop nct wish nctwish into the wish face our wish 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-14 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-nctwish-20270114">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2833,7 +2836,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-leejunho-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="이준호 lee junho 2pm twilight 팬콘서트 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-15 k-pop 이준호 lee junho 2pm twilight 팬콘서트 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-leejunho-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="이준호 lee junho 2pm twilight 팬콘서트 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-01-15 k-pop 이준호 lee junho 2pm twilight 팬콘서트 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-leejunho-20270115">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2871,7 +2874,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-taeyeon-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-15 k-pop taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul 소루 올림픽공원 kspo dome 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-taeyeon-20270115" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-15 k-pop taeyeon 태연 소녀시대 f.l.y. fly in seoul 서울 seoul 소루 올림픽공원 kspo dome 2027-01-15 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-taeyeon-20270115">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2909,7 +2912,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-lucy-nflying-20270116" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="lucy 엔플라잉 n.flying nflying first track busan 부산 プサン 벡스코 bexco 2027-01-16 k-pop lucy 엔플라잉 n.flying nflying first track busan 부산 푸산 벡스코 bexco 2027-01-16 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-lucy-nflying-20270116" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="lucy 엔플라잉 n.flying nflying first track busan 부산 プサン 벡스코 bexco 2027-01-16 k-pop lucy 엔플라잉 n.flying nflying first track busan 부산 푸산 벡스코 bexco 2027-01-16 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-lucy-nflying-20270116">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2947,7 +2950,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nogi-ariake-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 乃木坂スター誕生！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌 노기자카46 (노기자카46) 노기자카스타탄조！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="nogi-ariake-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 乃木坂スター誕生！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌 노기자카46 (노기자카46) 노기자카스타탄조！six live 아리아케 아레나 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="nogi-ariake-20270116">
           <div class="ticket-row-top">
             <div class="tags">
@@ -2993,7 +2996,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="hinata-budokan-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) おひさま感謝祭 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌 히나타자카46 (휴우가사카46) 오히사마감사제 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="hinata-budokan-20270116" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) おひさま感謝祭 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌 히나타자카46 (휴우가사카46) 오히사마감사제 2027 일본 무도관 도쿄 tokyo 2027-01-16 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="hinata-budokan-20270116">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3039,7 +3042,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="andteam-osaka-20270119" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan tour 그랜드 큐브 오사카 오사카 osaka 2027-01-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="andteam-osaka-20270119" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan tour 그랜드 큐브 오사카 오사카 osaka 2027-01-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="andteam-osaka-20270119">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3087,7 +3090,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-plave-20270122" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="plave 플레이브 keep it manic encore 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-22 k-pop plave 플레이브 keep it manic encore 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-22 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-plave-20270122" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="plave 플레이브 keep it manic encore 서울 seoul ソウル 고척스카이돔 gocheok sky dome 2027-01-22 k-pop plave 플레이브 keep it manic encore 서울 seoul 소루 고척스카이돔 gocheok sky dome 2027-01-22 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-plave-20270122">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3125,7 +3128,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-superjunior83z-20270123" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 プサン kbs 부산홀 2027-01-23 k-pop super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 푸산 kbs 부산홀 2027-01-23 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-superjunior83z-20270123" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 プサン kbs 부산홀 2027-01-23 k-pop super junior 83z 슈퍼주니어 이특 희철 leeteuk heechul 1983 fancon busan 부산 푸산 kbs 부산홀 2027-01-23 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-superjunior83z-20270123">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3163,7 +3166,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sakura-yoyogi-20270128" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) 田村保乃 卒業コンサート 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌 사쿠라자카46 (사쿠라사카46) 타무라호노 졸업콘서트 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="sakura-yoyogi-20270128" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) 田村保乃 卒業コンサート 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌 사쿠라자카46 (사쿠라사카46) 타무라호노 졸업콘서트 요요기 국립경기장 제1체육관 도쿄 tokyo 2027-01-28 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="sakura-yoyogi-20270128">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3207,7 +3210,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-ive-20270129" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ive 아이브 show what i am encore 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-29 k-pop ive 아이브 show what i am encore 서울 seoul 소루 올림픽공원 kspo dome 2027-01-29 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-ive-20270129" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="ive 아이브 show what i am encore 서울 seoul ソウル 올림픽공원 kspo dome 2027-01-29 k-pop ive 아이브 show what i am encore 서울 seoul 소루 올림픽공원 kspo dome 2027-01-29 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-ive-20270129">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3245,7 +3248,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-jeonghanjoshua-20270130" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 プサン 벡스코 bexco 2027-01-30 k-pop jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 푸산 벡스코 bexco 2027-01-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="kr-jeonghanjoshua-20270130" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 プサン 벡스코 bexco 2027-01-30 k-pop jeonghan joshua 정한 조슈아 seventeen 세븐틴 journey into dreaming busan 부산 푸산 벡스코 bexco 2027-01-30 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="kr-jeonghanjoshua-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3283,7 +3286,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-osaka-20270130" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt steal the wind 교세라돔 오사카 오사카 osaka 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="txt-osaka-20270130" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="txt steal the wind 교세라돔 오사카 오사카 osaka 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="txt-osaka-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3334,7 +3337,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="wayv-yokohama-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="wayv japan arena 요코하마 아레나 요코하마 yokohama 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="wayv-yokohama-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="wayv japan arena 요코하마 아레나 요코하마 yokohama 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-01">
         <div class="ticket-main" data-toggle="wayv-yokohama-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3380,7 +3383,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="jyp-tokyo-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="j.y. park tokyo concert 카나데비아 홀 도쿄 tokyo 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="jyp-tokyo-20270130" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="j.y. park tokyo concert 카나데비아 홀 도쿄 tokyo 2027-01-30 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-format="solo" data-month="2027-01">
         <div class="ticket-main" data-toggle="jyp-tokyo-20270130">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3426,7 +3429,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-astrofes-20270131" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="astrofes 2027 -osaka- 신사이바시 4개장 55조+ 대형 페스 janus · muse · soma · clapper 신사이바시 osaka 2027-01-31 지하아이돌" data-gender="" data-category="underground" data-genres="ロック|王道系" data-target="idol" data-month="2027-01">
+      <article class="ticket" data-id="chika-astrofes-20270131" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="astrofes 2027 -osaka- 신사이바시 4개장 55조+ 대형 페스 janus · muse · soma · clapper 신사이바시 osaka 2027-01-31 지하아이돌" data-gender="" data-category="underground" data-genres="ロック|王道系" data-target="idol" data-format="fes" data-month="2027-01">
         <div class="ticket-main" data-toggle="chika-astrofes-20270131">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3475,7 +3478,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="ateez-tokyo-20270202" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all 요요기 국립경기장 도쿄 tokyo 2027-02-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="ateez-tokyo-20270202" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all 요요기 국립경기장 도쿄 tokyo 2027-02-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="ateez-tokyo-20270202">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3519,7 +3522,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="andteam-kobe-20270203" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan arena glion arena kobe 고베 kobe 2027-02-03 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="andteam-kobe-20270203" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="&amp;team japan arena glion arena kobe 고베 kobe 2027-02-03 k-pop" data-gender="male" data-category="major" data-genres="ダンス|ボーカル" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="andteam-kobe-20270203">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3565,7 +3568,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-katseye-20270204" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="katseye the wildworld tour 서울 seoul ソウル 올림픽공원 kspo dome 2027-02-04 k-pop katseye the wildworld tour 서울 seoul 소루 올림픽공원 kspo dome 2027-02-04 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="kr-katseye-20270204" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="katseye the wildworld tour 서울 seoul ソウル 올림픽공원 kspo dome 2027-02-04 k-pop katseye the wildworld tour 서울 seoul 소루 올림픽공원 kspo dome 2027-02-04 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-02">
         <div class="ticket-main" data-toggle="kr-katseye-20270204">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3603,7 +3606,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="oshi-bn-20270205" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="back number pop-up 「grateful yesterdays」 lucua south 11f suki place 우메다 osaka 2027-02-05 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="oshi-bn-20270205" data-cat="oshi" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="back number pop-up 「grateful yesterdays」 lucua south 11f suki place 우메다 osaka 2027-02-05 오시카츠" data-gender="" data-category="" data-genres="" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="oshi-bn-20270205">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3650,7 +3653,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="enhypen-fukuoka-20270206" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 미즈호 paypay 돔 후쿠오카 후쿠오카 fukuoka 2027-02-06 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="enhypen-fukuoka-20270206" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="enhypen blood saga tour 미즈호 paypay 돔 후쿠오카 후쿠오카 fukuoka 2027-02-06 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="solo" data-month="2027-02">
         <div class="ticket-main" data-toggle="enhypen-fukuoka-20270206">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3694,7 +3697,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="xg-tokyo-20270210" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-02-10 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="xg-tokyo-20270210" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-02-10 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="xg-tokyo-20270210">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3738,7 +3741,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="chika-minitif-20270211" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.18 건국기념일 대밴 (axelight · hibana · krd8 외) osaka muse 신사이바시 osaka 2027-02-11 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="chika-minitif-20270211" data-cat="chika" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="mini tif in osaka vol.18 건국기념일 대밴 (axelight · hibana · krd8 외) osaka muse 신사이바시 osaka 2027-02-11 지하아이돌" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-format="fes" data-month="2027-02">
         <div class="ticket-main" data-toggle="chika-minitif-20270211">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3785,7 +3788,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="ateez-kobe-20270213" data-cat="kpop" data-region="kobe" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all (고베) 고베 (세부 공연장 추후 발표) 고베 kobe 2027-02-13 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="ateez-kobe-20270213" data-cat="kpop" data-region="kobe" data-nook="0" data-auto="0" data-user="0" data-search="ateez zero to all (고베) 고베 (세부 공연장 추후 발표) 고베 kobe 2027-02-13 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="ateez-kobe-20270213">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3829,7 +3832,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="hinata-makuhari-20270215" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) 19th single ひなた坂46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌 히나타자카46 (휴우가사카46) 19th single 히나타사카46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="hinata-makuhari-20270215" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="히나타자카46 (日向坂46) 19th single ひなた坂46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌 히나타자카46 (휴우가사카46) 19th single 히나타사카46 live 마쿠하리 이벤트홀 도쿄권 chiba 2027-02-15 일본 아이돌" data-gender="female" data-category="major" data-genres="かわいい系|王道系" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="hinata-makuhari-20270215">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3873,7 +3876,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nogi-15th-20270217" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌 노기자카46 (노기자카46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="nogi-15th-20270217" data-cat="jidol" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="노기자카46 (乃木坂46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌 노기자카46 (노기자카46) 15th year birthday live (team smile/effort) 아리아케 아레나 도쿄 tokyo 2027-02-17 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="nogi-15th-20270217">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3917,7 +3920,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-rescene-20270219" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="rescene 리센느 notes blooming 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop rescene 리센느 notes blooming 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="kr-rescene-20270219" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="rescene 리센느 notes blooming 서울 seoul ソウル 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop rescene 리센느 notes blooming 서울 seoul 소루 올림픽공원 올림픽홀 olympic hall 2027-02-19 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-02">
         <div class="ticket-main" data-toggle="kr-rescene-20270219">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3955,7 +3958,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="enhypen-osaka-20270219" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="enhypen blood saga tour 교세라돔 오사카 오사카 osaka 2027-02-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="enhypen-osaka-20270219" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="enhypen blood saga tour 교세라돔 오사카 오사카 osaka 2027-02-19 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="solo" data-month="2027-02">
         <div class="ticket-main" data-toggle="enhypen-osaka-20270219">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4003,7 +4006,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="kr-taeyong-20270220" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyong 태용 nct ty track ii pa:jang 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-02-20 k-pop taeyong 태용 nct ty track ii pa:jang 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-02-20 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="kr-taeyong-20270220" data-cat="kpop" data-region="korea" data-nook="0" data-auto="0" data-user="0" data-availability="na" data-search="taeyong 태용 nct ty track ii pa:jang 서울 seoul ソウル 올림픽공원 ticketlink live arena 2027-02-20 k-pop taeyong 태용 nct ty track ii pa:jang 서울 seoul 소루 올림픽공원 ticketlink live arena 2027-02-20 k-pop" data-gender="" data-category="major" data-genres="" data-target="idol" data-format="solo" data-month="2027-02">
         <div class="ticket-main" data-toggle="kr-taeyong-20270220">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4041,7 +4044,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="txt-nagoya-20270220" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 반테린 돔 나고야 나고야 nagoya 2027-02-20 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="txt-nagoya-20270220" data-cat="kpop" data-region="other" data-nook="0" data-auto="0" data-user="0" data-search="txt steal the wind 반테린 돔 나고야 나고야 nagoya 2027-02-20 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="txt-nagoya-20270220">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4085,7 +4088,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nctwish-tokyo-20270226" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="nct wish japan arena 요요기 제1체육관 도쿄 tokyo 2027-02-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="nctwish-tokyo-20270226" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="nct wish japan arena 요요기 제1체육관 도쿄 tokyo 2027-02-26 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="nctwish-tokyo-20270226">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4129,7 +4132,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="xg-osaka-20270227" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 교세라돔 오사카 오사카 osaka 2027-02-27 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-02">
+      <article class="ticket" data-id="xg-osaka-20270227" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="xg the core final “1” / “7” 교세라돔 오사카 오사카 osaka 2027-02-27 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-02">
         <div class="ticket-main" data-toggle="xg-osaka-20270227">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4177,7 +4180,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sf9-osaka-20270302" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sf9 osaka live zepp namba (osaka) 오사카 osaka 2027-03-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="sf9-osaka-20270302" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="sf9 osaka live zepp namba (osaka) 오사카 osaka 2027-03-02 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-03">
         <div class="ticket-main" data-toggle="sf9-osaka-20270302">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4225,7 +4228,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="nctwish-kobe-20270305" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="nct wish japan arena (고베) glion arena kobe 고베 kobe 2027-03-05 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="nctwish-kobe-20270305" data-cat="kpop" data-region="kobe" data-nook="1" data-auto="0" data-user="0" data-search="nct wish japan arena (고베) glion arena kobe 고베 kobe 2027-03-05 k-pop" data-gender="male" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-03">
         <div class="ticket-main" data-toggle="nctwish-kobe-20270305">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4271,7 +4274,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="aespa-tokyo-20270306" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-03-06 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="aespa-tokyo-20270306" data-cat="kpop" data-region="tokyo" data-nook="0" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 도쿄돔 (tokyo dome) 도쿄 tokyo 2027-03-06 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-03">
         <div class="ticket-main" data-toggle="aespa-tokyo-20270306">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4315,7 +4318,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="sakura-osaka-20270320" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) アリーナツアー2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌 사쿠라자카46 (사쿠라사카46) 아레나 투어2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="sakura-osaka-20270320" data-cat="jidol" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="사쿠라자카46 (櫻坂46) アリーナツアー2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌 사쿠라자카46 (사쿠라사카46) 아레나 투어2027 (오사카) 오사카조 홀 오사카 osaka 2027-03-20 일본 아이돌" data-gender="female" data-category="major" data-genres="王道系|ダンス" data-target="idol" data-format="" data-month="2027-03">
         <div class="ticket-main" data-toggle="sakura-osaka-20270320">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4363,7 +4366,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="izna-osaka-20270328" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="izna who dat girl? in japan zepp namba (osaka) 오사카 osaka 2027-03-28 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-03">
+      <article class="ticket" data-id="izna-osaka-20270328" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="izna who dat girl? in japan zepp namba (osaka) 오사카 osaka 2027-03-28 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-03">
         <div class="ticket-main" data-toggle="izna-osaka-20270328">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4411,7 +4414,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket" data-id="aespa-osaka-20270403" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 교세라돔 오사카 오사카 osaka 2027-04-03 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-month="2027-04">
+      <article class="ticket" data-id="aespa-osaka-20270403" data-cat="kpop" data-region="osaka" data-nook="1" data-auto="0" data-user="0" data-search="aespa synk : complaexity in japan 교세라돔 오사카 오사카 osaka 2027-04-03 k-pop" data-gender="female" data-category="major" data-genres="ダンス" data-target="idol" data-format="" data-month="2027-04">
         <div class="ticket-main" data-toggle="aespa-osaka-20270403">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4499,7 +4502,7 @@
 
     let activeRegion = "all";
     let searchTerm = "";
-    const activeGenders = new Set();
+    const activeFormats = new Set();
     const activeTargets = new Set();
     let activeMonth = "";
     {
@@ -4529,7 +4532,7 @@
       if (activeRegion === "nook" && card.dataset.nook !== "1") return false;
       if (activeRegion !== "all" && activeRegion !== "nook" && card.dataset.region !== activeRegion) return false;
       if (!ignoreMonth && activeMonth && (card.dataset.month || "") !== activeMonth) return false;
-      if (!matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (!matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       return true;
@@ -4596,7 +4599,7 @@
       });
     }
 
-    bindMultiFilter("gender-filters", "gender", activeGenders);
+    bindMultiFilter("format-filters", "format", activeFormats);
     bindMultiFilter("target-filters", "target", activeTargets);
 
     {
@@ -4646,7 +4649,7 @@
 
     // 필터 칩 실시간 건수 — 월별 탭처럼 '다른 활성 필터'를 반영한다.
     //  카테고리·지역 칩은 그 축(axis)만 빼고 나머지 필터 + 해당 값으로,
-    //  성별(다중 선택) 칩은 성별 축을 빼고 나머지 필터 + 그 성별 값을 가진 카드로 셍다.
+    //  형식(단독/합동/페스티벌, 다중 선택) 칩은 형식 축을 빼고 나머지 필터 + 그 형식 값을 가진 카드로 센다.
     function cardMatchesChipCount(card, kind, value) {
       const fav = isFav(card.dataset.id);
       if (activeCat === "fav") {
@@ -4656,21 +4659,21 @@
       }
       if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
       if (kind !== "region" && activeRegion !== "all" && activeRegion !== "nook" && card.dataset.region !== activeRegion) return false;
-      if (kind !== "gender" && !matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (kind !== "format" && !matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       if (kind === "cat") {
         if (value !== "all" && card.dataset.cat !== value) return false;
       } else if (kind === "region") {
         if (card.dataset.region !== value) return false;
-      } else if (kind === "gender") {
-        if (!matchFilterSet(card.dataset.gender, new Set([value]))) return false;
+      } else if (kind === "format") {
+        if (!matchFilterSet(card.dataset.format, new Set([value]))) return false;
       }
       return true;
     }
 
     function ensureChipCounts() {
-      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender]").forEach(chip => {
+      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #format-filters [data-format]").forEach(chip => {
         if (chip.querySelector(".chip-cnt")) return;
         const lbl = document.createElement("span");
         lbl.className = "chip-lbl";
@@ -4683,13 +4686,13 @@
     }
 
     function updateChipCounts() {
-      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender]").forEach(chip => {
+      document.querySelectorAll("#cat-filters [data-cat], #region-filters [data-region], #format-filters [data-format]").forEach(chip => {
         const cnt = chip.querySelector(".chip-cnt");
         if (!cnt) return;
         let kind, value;
         if (chip.dataset.cat !== undefined) { kind = "cat"; value = chip.dataset.cat; }
         else if (chip.dataset.region !== undefined) { kind = "region"; value = chip.dataset.region; }
-        else { kind = "gender"; value = chip.dataset.gender; }
+        else { kind = "format"; value = chip.dataset.format; }
         cnt.textContent = String(cards.filter(c => cardMatchesChipCount(c, kind, value)).length);
       });
     }

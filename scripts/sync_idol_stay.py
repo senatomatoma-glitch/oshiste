@@ -38,6 +38,7 @@
   IDOL_FORCE=1    게이트 무시
   IDOL_USE_SNAPSHOT=1 네트워크 수집 없이 저장된 자동 수집 스냅샷(idol_events_auto.json)만으로 재생성
   IDOL_KOREA_EVENTS=0 🇰🇷 서울·부산 K-POP 시범 일정(data/idol_korea_events.json) 빼기
+  IDOL_H1_EVENTS=0 2027년 2~6월 확정 대형 공연(data/idol_2027_h1_events.json) 빼기
   GOOGLE_SA_JSON  서비스 계정 키 JSON (Secret) — ics 모드에 필요
   DRY_RUN=1       파일을 쓰지 않고 결과만 출력
 
@@ -77,6 +78,8 @@ AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
 # 🇰🇷 서울·부산 K-POP 공연 시범 일정 (손 큐레이션 · nook=false · region=korea → availability na)
 KOREA_EVENTS_PATH = os.path.join(BASE, "data", "idol_korea_events.json")
+# 2027년 2~6월 확정 대형 공연 110건 (원본 스키마: artistKo/artistJa/titleKo/titleJa/venueKo/venueJa/targetType)
+H1_EVENTS_PATH = os.path.join(BASE, "data", "idol_2027_h1_events.json")
 
 CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
@@ -944,6 +947,22 @@ def _pair(value, field=None, ja=None):
         j = hangul_to_kana(j)
     ko = ja_to_ko(v)
     return ko, j
+
+
+def _ev_ja(ev: dict, key: str):
+    """이벤트에 직접 담긴 JA 표시 필드(artistJa·tourJa·venueJa·ticketNoteJa …) — 없으면 None."""
+    v = ev.get(key)
+    if v is None:
+        return None
+    v = str(v).strip()
+    return v or None
+
+
+def _lineup_pair(ev: dict, i: int, name: str):
+    """출연진 i번째 이름의 (KO, JA). lineupJa 가 있으면 그 값을 쓴다."""
+    jas = ev.get("lineupJa") or []
+    ja = str(jas[i]).strip() if i < len(jas) and str(jas[i]).strip() else None
+    return _pair(name, "artist", ja=ja)
 
 
 def _search_text(ev: dict) -> str:
@@ -2333,6 +2352,188 @@ def merge_korea_events(events: list, korea_events: list):
     return out, {"korea_kept": kept, "korea_dropped": dropped}
 
 
+# --------------------------------------------------------------------------- 2027년 상반기 대형 공연 (110건)
+
+# 데이터의 noteKo(한국어 메모)에 대한 일본어 표시 — 확인된 5건만.
+_H1_NOTE_JA = {
+    "maroon5-tokyo-20270202": "東京ドーム3DAYS（1/30・31、2/2）の最終日。1/30・31は別公演。",
+    "sixtones-nagoya-20270327": "ナゴヤドーム公式スケジュールでは公演名「1'MM AHEAD」と表記。公式リンクはSTARTOの公演ページ。",
+    "bts-tokyo-20270408": "国立競技場7公演のうち4/8・10・11（3公演）。4/9は公演なし。",
+    "bts-tokyo-20270424": "国立競技場7公演のうち4/24・25・27・28（4公演）。4/28は13:00開場・16:00開演。",
+    "babymonster-seoul-20270507": "各公演の開始時刻・料金は2026-12-22時点で未発表。",
+}
+_H1_DEFAULT_NOTE_KO = "공식 페이지에서 확인"
+_H1_DEFAULT_NOTE_JA = "公式ページで確認"
+
+
+def load_h1_events(today: datetime.date) -> list:
+    """data/idol_2027_h1_events.json(2027년 2~6월 확정 대형 공연 110건) → 카드용 이벤트 목록.
+
+    원본 스키마(artistKo/artistJa/titleKo/titleJa/venueKo/venueJa/targetType …)를 기존 카드
+    스키마로 옮긴다. end < today 인 일정·잘못된 날짜·중복 id 는 뺀다.
+    한국 일반 가수 제외본(events_2027_h1_korea_excluded.json)은 포함하지 않는다.
+    """
+    try:
+        doc = load_json(H1_EVENTS_PATH)
+    except Exception:  # noqa: BLE001 - 파일이 없으면 이 묶음 없이 계속
+        return []
+    out, seen = [], set()
+    for e in (doc.get("events") or []):
+        if not isinstance(e, dict):
+            continue
+        eid = str(e.get("id") or "").strip()
+        start = str(e.get("start") or "").strip()
+        end = str(e.get("end") or start).strip()
+        if not eid or not start or eid in seen or start > end:
+            continue
+        if end < today.isoformat():
+            continue
+        try:
+            day = datetime.date.fromisoformat(start)
+            last = datetime.date.fromisoformat(end)
+        except ValueError:
+            continue
+        seen.add(eid)
+        artist_ko = str(e.get("artistKo") or e.get("artist") or "").strip()
+        artist_ja = str(e.get("artistJa") or e.get("artist") or artist_ko).strip()
+        tour_ko = str(e.get("titleKo") or artist_ko).strip()
+        tour_ja = str(e.get("titleJa") or e.get("titleKo") or tour_ko).strip()
+        venue_ko = str(e.get("venueKo") or "").strip()
+        venue_ja = str(e.get("venueJa") or venue_ko).strip()
+        open_t = str(e.get("openTime") or "").strip()
+        start_t = str(e.get("startTime") or "").strip()
+        if open_t and start_t:
+            time_val = "OPEN %s / START %s" % (open_t, start_t)
+        elif start_t:
+            time_val = "START %s" % start_t
+        elif open_t:
+            time_val = "OPEN %s" % open_t
+        else:
+            time_val = "공식 안내 확인"
+        note_ko = str(e.get("noteKo") or "").strip()
+        note_ja = _H1_NOTE_JA.get(eid) or ""
+        if note_ko and not note_ja:
+            note_ja = _gen_ja(note_ko) if has_ko(note_ko) else note_ko
+        if not note_ko:
+            note_ko = _H1_DEFAULT_NOTE_KO
+            note_ja = note_ja or _H1_DEFAULT_NOTE_JA
+        target = str(e.get("targetType") or "idol").strip().lower()
+        if target not in TARGET_TYPES:
+            target = "idol"
+        cat = str(e.get("cat") or "oshi").strip()
+        region = str(e.get("region") or "other").strip()
+        ev = {
+            "id": eid,
+            "cat": cat,
+            "catLabel": str(e.get("catLabel") or CAT_LABEL.get(cat, cat)),
+            "region": region,
+            "regionLabel": str(e.get("regionLabel") or REGION_LABEL.get(region, "전국")),
+            "nook": bool(e.get("nook")),
+            "artist": artist_ko,
+            "artistJa": artist_ja,
+            "tour": tour_ko,
+            "tourJa": tour_ja,
+            "venue": venue_ko,
+            "venueJa": venue_ja,
+            "start": start,
+            "end": end,
+            "dateLabel": str(e.get("dateLabel") or "%d.%d.%d" % (day.year, day.month, day.day)),
+            "time": time_val,
+            "ticketNote": note_ko,
+            "ticketNoteJa": note_ja,
+            "overlapNote": None,
+            "stay": {"mode": "fixed", "checkin": start,
+                     "checkout": (last + datetime.timedelta(days=1)).isoformat(),
+                     "nights": (last - day).days + 1, "adults": 2},
+            "searchQuery": str(e.get("searchQuery") or e.get("venueQuery") or venue_ko or "Japan").strip(),
+            "search": " ".join(x for x in (artist_ko, artist_ja, tour_ko, tour_ja, venue_ko, venue_ja,
+                                           str(e.get("regionLabel") or ""), start, str(e.get("catLabel") or "")) if x).lower(),
+            "lineup": [artist_ko] if artist_ko else [],
+            "lineupJa": [artist_ja] if artist_ja else [],
+            "targetType": target,
+        }
+        if open_t:
+            ev["openTime"] = open_t
+        if start_t:
+            ev["startTime"] = start_t
+        price_ko = str(e.get("priceKo") or "").strip()
+        if price_ko:
+            ev["price"] = price_ko
+            ev["price_ja"] = str(e.get("priceJa") or "").strip()
+        turl = str(e.get("ticketUrl") or "").strip()
+        if turl.startswith(("http://", "https://")):
+            ev["ticketLinks"] = [{"label": "티켓", "url": turl}]
+        src = str(e.get("sourceUrl") or "").strip()
+        if src.startswith(("http://", "https://")):
+            ev["detailUrl"] = src
+        out.append(ev)
+    out.sort(key=lambda x: (x["start"], x["id"]))
+    return out
+
+
+def merge_h1_events(events: list, h1_events: list):
+    """기존 일정 + 2027 상반기 대형 공연을 (날짜+회장+공연명) 중복 제거로 합친다."""
+    seen = set()
+    for e in events:
+        seen.add((e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or "")))
+    out = list(events)
+    kept = dropped = 0
+    for e in h1_events:
+        key = (e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+        if key in seen:
+            dropped += 1
+            continue
+        seen.add(key)
+        out.append(e)
+        kept += 1
+    out.sort(key=lambda x: (x["start"], 1 if x.get("auto") else 0))
+    return out, {"h1_kept": kept, "h1_dropped": dropped}
+
+
+# --------------------------------------------------------------------------- 공연 형식 (단독 · 합동 · 페스티벌)
+
+FORMAT_TYPES = ("solo", "multi", "fes")
+_FES_RE = re.compile(
+    r"(?<![A-Za-z])(?:FES|FESTIVAL|ROCK|JAM|SONIC|CDJ|TIF)(?![A-Za-z])"
+    r"|フェス|フェスティバル|ペス|페스|페스티벌", re.I)
+_MULTI_RE = re.compile(
+    r"対バン|대밴|合同|합동|サーキット|서킷|SHOW!\s*음악중심|CEREMONY|LAPOSTA|SideM\s*[×x]", re.I)
+_SOLO_RE = re.compile(
+    r"ワンマン|원맨|単独|단독|(?<![A-Za-z])SOLO(?![A-Za-z])|(?<![A-Za-z])TOUR(?![A-Za-z])|투어"
+    r"|(?<![A-Za-z])CONCERT(?![A-Za-z])|콘서트|FAN\s*MEETING|FANMEETING|팬미팅|ENCORE|앙코르", re.I)
+
+
+def _format_lineup(ev: dict) -> list:
+    """형식 판정용 출연팀 목록. 라이브하우스 [ACT] 가 괄호 안 '/' 로 쪼개진 경우
+    (첫 항목에 안 닫힌 '(' , 마지막 항목에 짝이 되는 ')')는 한 팀으로 되돌린다."""
+    lu = [str(x).strip() for x in (ev.get("lineup") or []) if str(x).strip()]
+    if len(lu) > 1:
+        first_open = lu[0].count("(") + lu[0].count("（") > lu[0].count(")") + lu[0].count("）")
+        last_close = lu[-1].count(")") + lu[-1].count("）") > lu[-1].count("(") + lu[-1].count("（")
+        if first_open and last_close:
+            return [" ".join(lu)]
+    return lu
+
+
+def event_format(ev: dict) -> str:
+    """공연 형식 분류 — fes | multi | solo | ""(근거 부족).
+
+    1) 페스티벌(fes): 제목·카테고리·메모에 FES/FESTIVAL/フェス/페스/ROCK/JAM/SONIC/CDJ/TIF 등.
+    2) 합동(multi): 페스티벌이 아니면서 lineup 2팀 이상 또는 対バン·合同·サーキット·SHOW! 음악중심·CEREMONY·LAPOSTA 등.
+    3) 단독(solo): 복수 팀 신호가 없고 lineup 이 정확히 1팀이거나 ワンマン·単独·SOLO·TOUR·CONCERT·팬미팅·ENCORE 등.
+    4) 애매한 건은 빈 값("") — 억지로 분류하지 않는다.
+    """
+    text = " ".join(str(x or "") for x in (ev.get("artist"), ev.get("tour"), ev.get("ticketNote"), ev.get("catLabel")))
+    if _FES_RE.search(text):
+        return "fes"
+    lu = _format_lineup(ev)
+    if _MULTI_RE.search(text) or len(lu) >= 2:
+        return "multi"
+    if _SOLO_RE.search(text) or len(lu) == 1:
+        return "solo"
+    return ""
+
+
 # --------------------------------------------------------------------------- teams (성별·구분·장르·target_type)
 
 TEAMS_PATH = os.path.join(BASE, "data", "idol_teams.json")
@@ -2355,7 +2556,7 @@ GENDER_NAME_RULES = (
     (re.compile(r"ガールズ|ガール(?![ー])|(?<![a-z])girls?(?![a-z])|少女|女子|女の子", re.I), "female"),
     (re.compile(r"ボーイズ|(?<![a-z])boys?(?![a-z])|boyz|男子|少年", re.I), "male"),
 )
-TARGET_TYPES = ("idol", "character", "celebrity")
+TARGET_TYPES = ("idol", "artist", "character", "celebrity")
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links")
 
 
@@ -2397,9 +2598,13 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     info = {}
     for ev in events:
         cat = ev.get("cat")
-        if cat == "oshi":          # 팝업·오시카츠 카드는 팀 이벤트가 아니다
+        # 팝업·오시카츠 카드는 팀 이벤트가 아니다. 다만 targetType 이 명시된 대형 공연(가수·2.5D)은 담는다.
+        if cat == "oshi" and not ev.get("targetType"):
             continue
         src = "portal" if ev.get("portal") else ("livehouse" if ev.get("auto") else "curated")
+        ev_target = str(ev.get("targetType") or "idol").strip().lower()
+        if ev_target not in TARGET_TYPES:
+            ev_target = "idol"
         names = []
         if src == "curated" and ev.get("artist"):
             names.append(_team_clean(ev["artist"]))
@@ -2411,8 +2616,10 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             key = _norm_name(nm)
             if not key:
                 continue
-            cur = info.setdefault(key, {"name": nm, "sources": set(), "curated_cats": set(), "events": 0})
+            cur = info.setdefault(key, {"name": nm, "sources": set(), "curated_cats": set(), "events": 0,
+                                       "target_types": set()})
             cur["sources"].add(src)
+            cur["target_types"].add(ev_target)
             if src == "curated":
                 cur["curated_cats"].add(cat)
             cur["events"] += 1
@@ -2441,12 +2648,14 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             genres += [g for g in (prof.get("genres") or []) if g not in genres]
         else:
             genres = _auto_genres(name)
+        non_idol = sorted((cur.get("target_types") or set()) - {"idol"})
+        default_target = non_idol[0] if non_idol else "idol"
         row = {
             "name": name,
             "gender": gender,
             "category": category,
             "genres": genres,
-            "target_type": prof.get("target_type") or "idol",
+            "target_type": prof.get("target_type") or default_target,
             "sources": sorted(cur["sources"]),
             "eventCount": cur["events"],
             "evidence": prof.get("evidence", ""),
@@ -2489,8 +2698,10 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
 
 
 def event_team_attrs(ev: dict, index: dict) -> dict:
+    explicit = str(ev.get("targetType") or "").strip().lower()
+    targets = [explicit] if explicit in TARGET_TYPES else []
     if ev.get("cat") == "oshi":
-        return {"genders": [], "categories": [], "genres": [], "targets": ["idol"]}
+        return {"genders": [], "categories": [], "genres": [], "targets": targets or ["idol"]}
     names = []
     if ev.get("artist") and not ev.get("auto"):
         names.append(_team_clean(ev["artist"]))
@@ -2508,8 +2719,12 @@ def event_team_attrs(ev: dict, index: dict) -> dict:
         for x in (t.get("genres") or []):
             if x not in gn:
                 gn.append(x)
+        tt = str(t.get("target_type") or "").strip().lower()
+        if tt in TARGET_TYPES and tt not in targets:
+            targets.append(tt)
     gn.sort(key=lambda x: GENRE_TAGS.index(x) if x in GENRE_TAGS else 99)
-    targets = ["idol"]
+    if not targets:
+        targets = ["idol"]
     return {"genders": g, "categories": c, "genres": gn, "targets": targets}
 
 
@@ -2652,8 +2867,8 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
     artist_chips = _artist_link_chips(ev.get("artistLinks"), mini=mini)
     if lineup or artist_chips:
         bits = []
-        for a in lineup:
-            nm_ko, nm_ja = _pair(a, "artist")
+        for i, a in enumerate(lineup):
+            nm_ko, nm_ja = _lineup_pair(ev, i, a)
             if mini:
                 bits.append('<span class="act-chip" %s>%s</span>'
                             % (_pair_attrs(esc(nm_ko), esc(nm_ja)), esc(nm_ko)))
@@ -2671,7 +2886,7 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
 
     time_val, time_ok = _time_display(ev)
     if time_ok:
-        tv_ko, tv_ja = _pair(time_val, "time")
+        tv_ko, tv_ja = _pair(time_val, "time", ja=_ev_ja(ev, "timeJa"))
         rows.append(_ei_row("OPEN/START", "OPEN/START",
                             '<span %s>%s</span>' % (_pair_attrs(esc(tv_ko), esc(tv_ja)), esc(tv_ko)), "mono"))
     elif ev.get("auto"):
@@ -2688,7 +2903,7 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
     v = venue_info(ev.get("venue"))
     if v:
         venue_raw = ev.get("venue") or ""
-        venue_ko, venue_ja = _pair(venue_raw, "venue", ja=v.get("name_ja") or venue_raw)
+        venue_ko, venue_ja = _pair(venue_raw, "venue", ja=v.get("name_ja") or _ev_ja(ev, "venueJa") or venue_raw)
         venue_bits = '<span %s>%s</span>' % (_pair_attrs(esc(venue_ko), esc(venue_ja)), esc(venue_ko))
         venue_bits += venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini)
         if v.get("address"):
@@ -2704,7 +2919,7 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
         # 마스터에 없는 회장도 Google Maps 검색 링크가 있으면 회장 줄을 보여 준다.
         map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini)
         if map_chip:
-            v_ko, v_ja = _pair(ev.get("venue"), "venue")
+            v_ko, v_ja = _pair(ev.get("venue"), "venue", ja=_ev_ja(ev, "venueJa"))
             rows.append(_ei_row("회장", "会場",
                                 '<span %s>%s</span>%s' % (_pair_attrs(esc(v_ko), esc(v_ja)), esc(v_ko), map_chip)))
 
@@ -2993,19 +3208,19 @@ def _ics_localized(ev: dict) -> dict:
     KO 는 한국어 표기만, JA 는 일본어 표기만 담는다(_pair 표시 레이어 경유).
     DESCRIPTION 에는 공연·회장·출연진·시간·Google Maps 링크를 넣는다.
     """
-    a_ko, a_ja = _pair(ev.get("artist") or "", "artist")
-    t_ko, t_ja = _pair(ev.get("tour") or "", "tour")
+    a_ko, a_ja = _pair(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
+    t_ko, t_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
     venue_raw = ev.get("venue") or ""
     vinfo = venue_info(venue_raw)
-    v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or None)
-    tm_ko, tm_ja = _pair(ev.get("time") or "", "time")
+    v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
+    tm_ko, tm_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
     map_url = venue_map_url(venue_raw, ev.get("region")) or ""
     l_ko, l_ja = [], []
-    for a in ev.get("lineup") or []:
+    for i, a in enumerate(ev.get("lineup") or []):
         s = str(a).strip()
         if not s:
             continue
-        k, j = _pair(s, "artist")
+        k, j = _lineup_pair(ev, i, s)
         if k:
             l_ko.append(k)
         if j:
@@ -3136,8 +3351,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     stay_ko = "%s → %s (%d박, 성인 2명 기본)" % (ci.isoformat(), co.isoformat(), nights)
     stay_ja = "%s → %s（%d泊・大人2名基本）" % (ci.isoformat(), co.isoformat(), nights)
 
-    time_ko, time_ja = _pair(ev.get("time") or "", "time")
-    note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote")
+    time_ko, time_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+    note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote", ja=_ev_ja(ev, "ticketNoteJa"))
     is_korea = _is_korea_event(ev)
     if is_korea:
         # 🇰🇷 서울·부산 K-POP — 숙박 연계가 없으므로 '연동 숙박' 줄을 빼고 확인된 시간·메모만 보여 준다.
@@ -3170,19 +3385,20 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     ta_category = esc("|".join(ta.get("categories") or []))
     ta_genres = esc("|".join(ta.get("genres") or []))
     ta_target = esc("|".join(ta.get("targets") or ["idol"]))
+    ta_format = esc(event_format(ev))
 
     # --- 표시 텍스트 KO/JA 쌍 ---
-    artist_ko, artist_ja = _pair(ev["artist"], "artist")
+    artist_ko, artist_ja = _pair(ev["artist"], "artist", ja=_ev_ja(ev, "artistJa"))
     artist_ko_html = esc(artist_ko)
     artist_ja_html = highlight_idol_keyword(artist_ja) if kw_kw else esc(artist_ja)
     artist_attrs = _html_attrs(artist_ko_html, artist_ja_html)
 
-    tour_ko, tour_ja = _pair(ev.get("tour") or "", "tour")
+    tour_ko, tour_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
     tour_attrs = _pair_attrs(esc(tour_ko), esc(tour_ja))
 
     vinfo = venue_info(ev.get("venue"))
     venue_ko, venue_ja = _pair(ev.get("venue") or "", "venue",
-                               ja=(vinfo.get("name_ja") if vinfo else None) or None)
+                               ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa") or None)
     venue_attrs = _pair_attrs(esc(venue_ko), esc(venue_ja))
 
     ics_values = ics_card_attrs(ev)
@@ -3190,7 +3406,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
                'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
 
-    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
+    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
           <div class="ticket-row-top">
             <div class="tags">
@@ -3245,6 +3461,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "ta_category": ta_category,
         "ta_genres": ta_genres,
         "ta_target": ta_target,
+        "ta_format": ta_format,
         "month": esc(str(ev.get("start") or "")[:7]),
         "start": esc(ev.get("start") or ""),
         "end": esc(ev.get("end") or ev.get("start") or ""),
@@ -3397,7 +3614,7 @@ def inputs_hash() -> str:
     우연히 겹치면 출력이 가드에 막히므로, 겹치지 않을 때까지 소금을 더해 다시 해시한다.
     """
     digest = hashlib.sha256()
-    for path in (EVENTS_PATH, TEMPLATE_PATH, CONFIG_PATH, USER_EVENTS_PATH, KOREA_EVENTS_PATH):
+    for path in (EVENTS_PATH, TEMPLATE_PATH, CONFIG_PATH, USER_EVENTS_PATH, KOREA_EVENTS_PATH, H1_EVENTS_PATH):
         try:
             with open(path, "rb") as handle:
                 digest.update(handle.read())
@@ -3514,6 +3731,17 @@ def main(argv=None) -> int:
         print("IDOL_KOREA kept=%d dropped=%d total=%d" % (
             korea_report["korea_kept"], korea_report["korea_dropped"],
             sum(1 for e in events if _is_korea_event(e))))
+        # 2027년 2~6월 확정 대형 공연 110건 — data/idol_2027_h1_events.json.
+        h1_report = {"h1_kept": 0, "h1_dropped": 0}
+        if os.environ.get("IDOL_H1_EVENTS", "1").strip() != "0":
+            try:
+                h1_events = load_h1_events(today)
+                if h1_events:
+                    events, h1_report = merge_h1_events(events, h1_events)
+            except Exception as exc:  # noqa: BLE001 - 묶음 문제로 페이지 전체가 멈추지 않게
+                print("IDOL_H1 error %s" % type(exc).__name__)
+        print("IDOL_H1 kept=%d dropped=%d total=%d" % (
+            h1_report["h1_kept"], h1_report["h1_dropped"], len(events)))
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

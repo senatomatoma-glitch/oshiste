@@ -803,5 +803,146 @@ class KoreaPilotTests(unittest.TestCase):
         self.assertIn("@media (min-width: 1040px)", self.template)
 
 
+class H1EventsTests(unittest.TestCase):
+    """2027년 2~6월 확정 대형 공연 110건 — 데이터 계약·병합·대상·형식·월 탭 계약."""
+
+    def setUp(self):
+        self.doc = json.loads((ROOT / "data" / "idol_2027_h1_events.json").read_text(encoding="utf-8"))
+        self.raw = self.doc["events"]
+        self.events = idol.load_h1_events(TODAY)
+        self.template = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+
+    def test_dataset_contract_110_events(self):
+        from collections import Counter
+        from idol_ja_ko import has_ja, has_ko
+        self.assertEqual(len(self.raw), 110)
+        months = Counter(e["start"][:7] for e in self.raw)
+        self.assertEqual(months, {"2027-02": 21, "2027-03": 26, "2027-04": 25, "2027-05": 21, "2027-06": 17})
+        self.assertEqual(Counter(e["targetType"] for e in self.raw),
+                         {"idol": 44, "artist": 58, "character": 8})
+        self.assertEqual(sum(1 for e in self.raw if e.get("nook")), 38)
+        korea = [e for e in self.raw if e["region"] == "korea"]
+        self.assertEqual(len(korea), 2)
+        self.assertTrue(all(e["cat"] == "kpop" and not e.get("nook") for e in korea))
+        ids = [e["id"] for e in self.raw]
+        self.assertEqual(len(ids), len(set(ids)))
+        for ev in self.raw:
+            for key in ("id", "region", "regionLabel", "start", "end", "dateLabel", "artistJa", "artistKo",
+                        "titleKo", "titleJa", "venueKo", "venueJa", "cat", "catLabel", "targetType",
+                        "nook", "lineup", "searchQuery", "sourceUrl"):
+                self.assertIn(key, ev, ev.get("id"))
+            self.assertLessEqual(ev["start"], ev["end"])
+            for f in ("artistKo", "titleKo", "venueKo", "priceKo", "noteKo"):
+                self.assertFalse(has_ja(ev.get(f) or ""), (ev["id"], f))
+            for f in ("artistJa", "titleJa", "venueJa", "priceJa"):
+                self.assertFalse(has_ko(ev.get(f) or ""), (ev["id"], f))
+        self.assertEqual(idol.public_safety_violations(json.dumps(self.doc, ensure_ascii=False)), [])
+
+    def test_no_overlap_with_curated_or_korea_lists(self):
+        ids = {e["id"] for e in self.raw}
+        for name in ("idol_events.json", "idol_korea_events.json"):
+            other = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))["events"]
+            self.assertEqual(ids & {e["id"] for e in other}, set(), name)
+
+    def test_loader_produces_card_fields_and_pure_language(self):
+        from collections import Counter
+        self.assertEqual(len(self.events), 110)
+        self.assertEqual(Counter(e["targetType"] for e in self.events),
+                         {"idol": 44, "artist": 58, "character": 8})
+        self.assertEqual(Counter(idol.event_format(e) for e in self.events),
+                         {"solo": 105, "multi": 4, "fes": 1})
+        for ev in self.events:
+            ci, co, nights, ended = idol.resolve_stay(ev, TODAY)
+            self.assertFalse(ended)
+            self.assertEqual((co - ci).days, nights)
+            self.assertEqual(ev["lineup"], [ev["artist"]])
+            self.assertTrue(ev["searchQuery"])
+            self.assertTrue(ev["detailUrl"].startswith("https://"))
+            self.assertTrue(idol.venue_map_url(ev["venue"], ev["region"]).startswith("https://www.google.com/maps/"))
+            tx = idol._ics_localized(ev)
+            for k in ("title_ko", "loc_ko", "desc_ko"):
+                self.assertFalse(idol.has_ja(tx[k]), (ev["id"], k, tx[k]))
+            for k in ("title_ja", "loc_ja", "desc_ja"):
+                self.assertFalse(idol.has_ko(tx[k]), (ev["id"], k, tx[k]))
+
+    def test_format_classifier_rules(self):
+        f = idol.event_format
+        self.assertEqual(f({"artist": "초! Lovely", "tour": "초! Lovely 신춘 CIRCUIT SP", "lineup": ["A", "B"]}), "multi")
+        self.assertEqual(f({"artist": "A", "tour": "すこフェス 2026", "lineup": ["A", "B"]}), "fes")
+        self.assertEqual(f({"artist": "A", "tour": "mini TIF in Osaka Vol.17", "lineup": ["A"]}), "fes")
+        self.assertEqual(f({"artist": "A", "tour": "合同ライブ", "lineup": ["A"]}), "multi")
+        self.assertEqual(f({"artist": "HANA", "tour": "HANA LIVE TOUR 2027", "lineup": ["HANA"]}), "solo")
+        self.assertEqual(f({"artist": "A", "tour": "LIVE", "lineup": []}), "")
+        # 라이브하우스 [ACT] 가 괄호 안 '/' 로 쪼개진 경우는 한 팀으로 본다
+        self.assertEqual(f({"artist": "X", "tour": "〜あなたに贈る、少し早いクリスマス〜",
+                           "lineup": ["イロハサクラ(菅原にこ", "芹沢愛桜", "白羽兎早)"]}), "solo")
+
+    def test_merge_keeps_existing_and_targets_are_typed(self):
+        merged, rep = idol.merge_h1_events([dict(EV)], self.events)
+        self.assertEqual(rep["h1_kept"], 110)
+        self.assertIn("ev-1", [e["id"] for e in merged])
+        teams_doc, index = idol.build_teams_doc(self.events, idol.load_team_profiles(),
+                                               datetime.datetime(2026, 12, 22, 20, 0, tzinfo=idol.JST))
+        self.assertGreater(teams_doc["counts"]["target_type"]["artist"], 0)
+        self.assertGreater(teams_doc["counts"]["target_type"]["character"], 0)
+        for eid, want in (("maroon5-tokyo-20270202", "artist"), ("lovelive-tokyo-20270213", "character"),
+                          ("laposta-osaka-20270206", "idol")):
+            ev = next(e for e in self.events if e["id"] == eid)
+            self.assertEqual(idol.event_team_attrs(ev, index)["targets"], [want])
+
+    def test_new_card_renders_target_format_map_and_ics(self):
+        ev = next(e for e in self.events if e["id"] == "maroon5-tokyo-20270202")
+        ev["teamAttrs"] = {"genders": [], "categories": [], "genres": [], "targets": ["artist"]}
+        av = {"id": ev["id"], "status": "na",
+              "stay": {"checkin": ev["stay"]["checkin"], "checkout": ev["stay"]["checkout"],
+                       "nights": ev["stay"]["nights"]},
+              "nearbySearchUrl": "https://www.airbnb.co.kr/s/x/homes"}
+        card = idol.render_card(ev, av, TODAY)
+        self.assertIn('data-target="artist"', card)
+        self.assertIn('data-format="solo"', card)
+        self.assertIn('data-month="2027-02"', card)
+        self.assertIn('data-ics-save="maroon5-tokyo-20270202"', card)
+        self.assertIn('class="venue-map-link meta-map"', card)
+        self.assertIn('data-ko-html="마룬 5" data-ja-html="マルーン5"', card)
+        self.assertIn('data-ko="Maroon 5 아시아 투어 2027" data-ja="Maroon 5 Asia 2027"', card)
+        self.assertIn('data-ko="도쿄돔" data-ja="東京ドーム"', card)
+        self.assertIn('class="official-link"', card)
+        self.assertEqual(idol.public_safety_violations(card), [])
+
+    def test_template_has_format_and_target_filters_without_gender(self):
+        tpl = self.template
+        self.assertNotIn('id="gender-filters"', tpl)
+        self.assertNotIn("activeGenders", tpl)
+        self.assertNotIn("#gender-filters", tpl)
+        self.assertNotIn("준비 중", tpl)
+        self.assertIn('id="format-filters"', tpl)
+        self.assertIn('data-format="solo" data-ko="단독" data-ja="単独"', tpl)
+        self.assertIn('data-format="multi" data-ko="합동" data-ja="対バン"', tpl)
+        self.assertIn('data-format="fes" data-ko="페스티벌" data-ja="フェス"', tpl)
+        self.assertIn("#format-filters [data-format]", tpl)
+        self.assertIn("activeFormats", tpl)
+        self.assertIn('data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト"', tpl)
+        self.assertIn('data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ"', tpl)
+        # 미니앱도 성별 행 없이 같은 형식 필터
+        mini = (ROOT / "miniapp" / "idol-stay" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('id="gender-filters"', mini)
+        self.assertIn('id="format-filters"', mini)
+        self.assertIn('data-format="fes"', mini)
+        self.assertIn("activeFormats", mini)
+        self.assertNotIn("activeGenders", mini)
+
+    def test_built_page_has_new_months_and_targets(self):
+        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
+        self.assertGreaterEqual(len(cards), 566)
+        for month in ("2027-05", "2027-06"):
+            self.assertTrue(any('data-month="%s"' % month in c for c in cards), month)
+        self.assertEqual(sum(1 for c in cards if 'data-target="artist"' in c), 58)
+        self.assertEqual(sum(1 for c in cards if 'data-target="character"' in c), 8)
+        self.assertTrue(all('data-format="' in c for c in cards))
+        self.assertNotIn('id="gender-filters"', page)
+        self.assertIn('id="format-filters"', page)
+
+
 if __name__ == "__main__":
     unittest.main()

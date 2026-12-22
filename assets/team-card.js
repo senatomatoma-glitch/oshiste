@@ -47,7 +47,7 @@
       },
       genders: { male: "남성", female: "여성", mixed: "혼성" },
       categories: { underground: "지하", major: "메이저" },
-      types: { character: "캐릭터", celebrity: "셀럽" }
+      types: { artist: "아티스트", character: "캐릭터", celebrity: "셀럽" }
     },
     ja: {
       kicker: "推しステ・出演チーム",
@@ -68,7 +68,7 @@
       },
       genders: { male: "男性", female: "女性", mixed: "混成" },
       categories: { underground: "地下", major: "メジャー" },
-      types: { character: "キャラクター", celebrity: "セレブ" }
+      types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" }
     }
   };
 
@@ -541,6 +541,7 @@
       if (typeof activeCat !== "undefined") activeCat = "all";
       if (typeof activeRegion !== "undefined") activeRegion = "all";
       if (typeof activeGenders !== "undefined" && activeGenders.clear) activeGenders.clear();
+      if (typeof activeFormats !== "undefined" && activeFormats.clear) activeFormats.clear();
       if (typeof activeCategories !== "undefined" && activeCategories.clear) activeCategories.clear();
       if (typeof activeGenres !== "undefined" && activeGenres.clear) activeGenres.clear();
       if (typeof activeTargets !== "undefined" && activeTargets.clear) activeTargets.clear();
@@ -555,7 +556,7 @@
     document.querySelectorAll("#region-filters .chip").forEach(function (c) {
       c.classList.remove("active");
     });
-    ["gender-filters", "category-filters", "genre-filters", "target-filters"].forEach(function (id) {
+    ["gender-filters", "format-filters", "category-filters", "genre-filters", "target-filters"].forEach(function (id) {
       var root = document.getElementById(id);
       if (root) root.querySelectorAll(".chip.active").forEach(function (c) { c.classList.remove("active"); });
     });

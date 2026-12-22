@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-22T19:26:05+09:00",
+ "generatedAt": "2026-12-22T19:38:49+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 851,
+  "teams": 920,
   "gender": {
    "male": 15,
    "female": 31,
    "mixed": 0,
-   "null": 805
+   "null": 874
   },
   "category": {
    "underground": 814,
-   "major": 36,
-   "null": 1
+   "major": 60,
+   "null": 46
   },
   "genres": {
    "ロック": 9,
@@ -26,8 +26,9 @@
    "ボーカル": 9
   },
   "target_type": {
-   "idol": 851,
-   "character": 0,
+   "idol": 874,
+   "artist": 38,
+   "character": 8,
    "celebrity": 0
   },
   "with_genres": 44
@@ -660,6 +661,18 @@
    ]
   },
   {
+   "name": "Mrs. GREEN APPLE",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 8,
+   "evidence": ""
+  },
+  {
    "name": "POLARiS",
    "gender": null,
    "category": "underground",
@@ -917,6 +930,18 @@
     "유메미미루노",
     "미나미아메"
    ]
+  },
+  {
+   "name": "아이묭",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 8,
+   "evidence": ""
   },
   {
    "name": "+Alpha",
@@ -1534,6 +1559,18 @@
    ]
   },
   {
+   "name": "ASKA",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
+  },
+  {
    "name": "CLANCROWN",
    "gender": null,
    "category": "underground",
@@ -1565,6 +1602,18 @@
     "호리에코",
     "나카이바이카"
    ]
+  },
+  {
+   "name": "KISS OF LIFE",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
   },
   {
    "name": "Lって何のLですか？",
@@ -1607,6 +1656,18 @@
    ]
   },
   {
+   "name": "MISIA",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
+  },
+  {
    "name": "MeluCharm",
    "gender": null,
    "category": "underground",
@@ -1642,6 +1703,18 @@
     "오토세리논",
     "센하루카"
    ]
+  },
+  {
+   "name": "Mr.Children",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
   },
   {
    "name": "PeterBack",
@@ -1681,6 +1754,18 @@
     "아모노아",
     "소쿠무라카루타"
    ]
+  },
+  {
+   "name": "SixTONES",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
   },
   {
    "name": "caprice",
@@ -1925,6 +2010,54 @@
    "eventCount": 6,
    "evidence": "",
    "nameKo": "세이슌에탄세루"
+  },
+  {
+   "name": "방탄소년단",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
+  },
+  {
+   "name": "스트레이 키즈",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
+  },
+  {
+   "name": "스피츠",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
+  },
+  {
+   "name": "창민 (동방신기)",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 6,
+   "evidence": ""
   },
   {
    "name": "AIMIA",
@@ -2368,6 +2501,21 @@
    "nameKo": "초★NOVA24’"
   },
   {
+   "name": "&TEAM",
+   "gender": "male",
+   "category": "major",
+   "genres": [
+    "ダンス",
+    "ボーカル"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": "HYBE LABELS JAPAN 보이그룹"
+  },
+  {
    "name": "8bit零",
    "gender": null,
    "category": "underground",
@@ -2395,6 +2543,18 @@
    "nameKo": "8°세카이가카와레바, "
   },
   {
+   "name": "ACEes",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
    "name": "AI♡RARA",
    "gender": null,
    "category": "underground",
@@ -2407,6 +2567,18 @@
    "evidence": ""
   },
   {
+   "name": "AKMU (악뮤)",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
    "name": "ArmaElla",
    "gender": null,
    "category": "underground",
@@ -2414,6 +2586,18 @@
    "target_type": "idol",
    "sources": [
     "portal"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "BE:FIRST",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
    ],
    "eventCount": 4,
    "evidence": ""
@@ -2441,6 +2625,18 @@
    "sources": [
     "curated",
     "portal"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "Da-iCE",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 4,
    "evidence": ""
@@ -2483,6 +2679,18 @@
    "evidence": ""
   },
   {
+   "name": "HANA",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
    "name": "I.VILL",
    "gender": null,
    "category": "underground",
@@ -2491,6 +2699,30 @@
    "sources": [
     "livehouse",
     "portal"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "King & Prince",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "King Gnu",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 4,
    "evidence": ""
@@ -2949,6 +3181,90 @@
    "eventCount": 4,
    "evidence": "",
    "nameKo": "아오바란제"
+  },
+  {
+   "name": "베이비몬스터",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "본 조비",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "사카낙션",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "세카이노 오와리",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "타마키 코지",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "태연 (소녀시대)",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
+  },
+  {
+   "name": "태용 (NCT)",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 4,
+   "evidence": ""
   },
   {
    "name": ".LiNIXLiNE.",
@@ -4025,19 +4341,16 @@
    "nameKo": "#후라사빅쿠루"
   },
   {
-   "name": "&TEAM",
-   "gender": "male",
+   "name": "2027 SHOW! 음악중심 in JAPAN",
+   "gender": null,
    "category": "major",
-   "genres": [
-    "ダンス",
-    "ボーカル"
-   ],
+   "genres": [],
    "target_type": "idol",
    "sources": [
     "curated"
    ],
    "eventCount": 2,
-   "evidence": "HYBE LABELS JAPAN 보이그룹"
+   "evidence": ""
   },
   {
    "name": "4Ø4.",
@@ -4052,6 +4365,18 @@
    "evidence": ""
   },
   {
+   "name": "765 MILLIONSTARS",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "9DayzGlitchClubTokyo",
    "gender": null,
    "category": "underground",
@@ -4060,6 +4385,18 @@
    "sources": [
     "livehouse",
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "=LOVE",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4103,6 +4440,18 @@
    "evidence": "KQ 엔터테인먼트 보이그룹"
   },
   {
+   "name": "AiNA THE END",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "Alice umbra",
    "gender": null,
    "category": "underground",
@@ -4139,6 +4488,18 @@
    "evidence": ""
   },
   {
+   "name": "Ave Mujica",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "BUGTTE！",
    "gender": null,
    "category": "underground",
@@ -4146,6 +4507,18 @@
    "target_type": "idol",
    "sources": [
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "BUMP OF CHICKEN",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4170,6 +4543,18 @@
    "target_type": "idol",
    "sources": [
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "CANDY TUNE",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4236,6 +4621,30 @@
    "evidence": ""
   },
   {
+   "name": "EPO·오자키 아미 외",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "EXILE",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "EXO-KASE (카이·세훈)",
    "gender": null,
    "category": "major",
@@ -4256,6 +4665,18 @@
    "sources": [
     "livehouse",
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "GLAY",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4335,6 +4756,18 @@
   },
   {
    "name": "KATSEYE",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "Kis-My-Ft2",
    "gender": null,
    "category": "major",
    "genres": [],
@@ -4517,6 +4950,18 @@
    "evidence": ""
   },
   {
+   "name": "MyGO!!!!!",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "NETH PRIERE CAIN",
    "gender": null,
    "category": "underground",
@@ -4548,6 +4993,18 @@
    "target_type": "idol",
    "sources": [
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "Novelbright",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4651,6 +5108,30 @@
    "evidence": ""
   },
   {
+   "name": "SING LIKE TALKING",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "STARGLOW",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "SUGAR SPARK",
    "gender": null,
    "category": "underground",
@@ -4695,6 +5176,18 @@
    "target_type": "idol",
    "sources": [
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "Suchmos",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4771,6 +5264,18 @@
    "evidence": ""
   },
   {
+   "name": "Travis Japan",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "Tri-Sphere",
    "gender": null,
    "category": "underground",
@@ -4791,6 +5296,18 @@
    "sources": [
     "curated",
     "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "VOW WOW",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -4969,6 +5486,18 @@
    "evidence": ""
   },
   {
+   "name": "jo0ji",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "mahoroba",
    "gender": null,
    "category": "underground",
@@ -5017,6 +5546,18 @@
    "evidence": ""
   },
   {
+   "name": "sumika",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "the blah blahs",
    "gender": null,
    "category": "underground",
@@ -5024,6 +5565,18 @@
    "target_type": "idol",
    "sources": [
     "livehouse"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "w-inds.",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
    ],
    "eventCount": 2,
    "evidence": ""
@@ -5879,6 +6432,18 @@
    "nameKo": "아사히나사야"
   },
   {
+   "name": "구도 시즈카",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "노기자카46 (乃木坂46)",
    "gender": "female",
    "category": "major",
@@ -5894,6 +6459,42 @@
    "nameKo": "노기자카46 (노기자카46)"
   },
   {
+   "name": "니시키도 료",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "니지가사키 학원 스쿨아이돌 동호회",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "더 크로마뇽즈",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "더보이즈 (THE BOYZ)",
    "gender": "male",
    "category": "major",
@@ -5906,7 +6507,79 @@
    "evidence": ""
   },
   {
+   "name": "러브라이브! 시리즈",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "레이디오헤드",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "마룬 5",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "마마무",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "모모이로 클로버 Z",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "보이넥스트도어",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "사쿠라자카46",
    "gender": null,
    "category": "major",
    "genres": [],
@@ -5958,11 +6631,35 @@
    "evidence": ""
   },
   {
-   "name": "스트레이 키즈",
+   "name": "슈퍼주니어-D&E",
    "gender": null,
    "category": "major",
    "genres": [],
    "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "씨엔블루",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "아이돌마스터 SideM × SHINY COLORS",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
    "sources": [
     "curated"
    ],
@@ -5982,11 +6679,59 @@
    "evidence": ""
   },
   {
+   "name": "아이유",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "야노 아키코",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "야자와 에이키치",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "이준호 (2PM)",
    "gender": null,
    "category": "major",
    "genres": [],
    "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "이츠키 히로시·유키 사오리",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
    "sources": [
     "curated"
    ],
@@ -6018,7 +6763,7 @@
    "evidence": ""
   },
   {
-   "name": "태연 (소녀시대)",
+   "name": "제로베이스원",
    "gender": null,
    "category": "major",
    "genres": [],
@@ -6030,11 +6775,95 @@
    "evidence": ""
   },
   {
-   "name": "태용 (NCT)",
+   "name": "젤다의 전설",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "찰리 퓨",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "초토키메키♡센덴부",
    "gender": null,
    "category": "major",
    "genres": [],
    "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "토게나시 토게아리",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "character",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "하야시 카즈키",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "험버트 험버트",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "후나키 가즈오",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
+   "name": "후세 아키라",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
    "sources": [
     "curated"
    ],

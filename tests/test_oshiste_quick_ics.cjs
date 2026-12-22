@@ -196,9 +196,27 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   // CSS
   assert.ok(TPL.includes('.chip .chip-cnt { margin-left:4px;'));
   assert.ok(TPL.includes('.chip.active .chip-cnt { color:inherit; opacity:.85; }'));
-  // 대상 칩: 카테고리·지역·성별 + 오늘/주말 + 대상(활성 칩)
+  // 칩 축: 카테고리·지역 + 오늘/주말 + 형식(단독/합동/페스티벌) + 대상(활성 칩)
   assert.ok(TPL.includes('#quick-filters [data-quick]'));
+  assert.ok(TPL.includes('#format-filters [data-format]'));
   assert.ok(TPL.includes('#target-filters [data-target]:not([disabled])'));
+  assert.ok(!TPL.includes('gender-filters'), '성별 필터 행은 제거됐다');
+  assert.ok(!TPL.includes('activeGenders'));
+  assert.ok(TPL.includes('activeFormats'));
+  for (const f of ['solo', 'multi', 'fes']) assert.ok(TPL.includes(`data-format="${f}"`));
+  assert.ok(TPL.includes('data-format="solo" data-ko="단독" data-ja="単独"'));
+  assert.ok(TPL.includes('data-format="multi" data-ko="합동" data-ja="対バン"'));
+  assert.ok(TPL.includes('data-format="fes" data-ko="페스티벌" data-ja="フェス"'));
+  assert.ok(TPL.includes('data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト"'));
+  assert.ok(TPL.includes('data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ"'));
+  assert.ok(!TPL.includes('준비 중'));
+  // 미니앱도 같은 형식 필터 · 성별 행 없음
+  const MINI = read('miniapp/idol-stay/index.html');
+  assert.ok(!MINI.includes('id="gender-filters"'));
+  assert.ok(MINI.includes('id="format-filters"'));
+  assert.ok(!MINI.includes('activeGenders'));
+  assert.ok(MINI.includes('activeFormats'));
+  assert.ok(MINI.includes('#format-filters [data-format]'));
   // 칩 래핑(1회) + 월별 건수 직후 실시간 갱신
   assert.ok(TPL.includes('function ensureChipCounts()'));
   assert.ok(TPL.includes('function updateChipCounts()'));
@@ -214,6 +232,11 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   // 생성 페이지에도 반영
   assert.ok(PAGE.includes('function updateChipCounts()'));
   assert.ok(PAGE.includes('.chip .chip-cnt {'));
+  assert.ok(PAGE.includes('id="format-filters"'));
+  assert.ok(!PAGE.includes('id="gender-filters"'));
+  // 생성 페이지 카드에는 형식(data-format)이 붙는다
+  const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  assert.ok(pcards.length && pcards.every((t) => t.includes('data-format="')));
 });
 
 test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {

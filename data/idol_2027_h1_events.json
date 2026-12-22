@@ -1,0 +1,4848 @@
+{
+  "schema": 1,
+  "name": "🎫 오시스테 2027년 상반기(1~6월) 확정 대형 공연 스테이징",
+  "generatedAt": "2026-12-22",
+  "source": "공식 발표·공식 티켓·공연장 공식 일정 교차 검증 (scheduledb.jp = 공연 메타데이터 탐색용)",
+  "scope": "2027-01-01 ~ 2027-06-30 확정 대형 공연 중 기존 idol_events.json / idol_korea_events.json 미등재분",
+  "count": 110,
+  "fieldNotes": {
+    "region": "tokyo/osaka/kobe/other/korea — 기존 oshiste 데이터와 호환. 도시 세부는 city·regionLabel 참조",
+    "city": "tokyo/yokohama/saitama/chiba/osaka/nagoya/fukuoka/kobe/sapporo/kyoto/seoul",
+    "targetType": "idol | character | artist — 일반 가수(솔로·밴드·J-POP·록 등)는 artist(일본 공연만 수록), 한국은 아이돌/K-POP(서울)만 유지(#95753)",
+    "nook": "true = 난바 숙소 연계 대상(오사카·고베) / false = 타 지역",
+    "schedule": "회차별 [{date, open, start}]. 확인되지 않은 값은 빈 문자열",
+    "priceKo/priceJa": "공식 발표에서 확인된 경우만 기재, 미확인은 빈 문자열"
+  },
+  "events": [
+    {
+      "id": "maroon5-tokyo-20270202",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-02",
+      "end": "2027-02-02",
+      "dateLabel": "2027.2.2(화)",
+      "artist": "Maroon 5",
+      "artistKo": "마룬 5",
+      "artistJa": "マルーン5",
+      "titleKo": "Maroon 5 아시아 투어 2027",
+      "titleJa": "Maroon 5 Asia 2027",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "17:00",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-02-02",
+          "open": "17:00",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.universal-music.co.jp/maroon5/news/2026-08-20/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "noteKo": "도쿄돔 3DAYS(1/30·31, 2/2) 중 마지막 날. 1/30·31은 별도 회차.",
+      "lineup": [
+        "Maroon 5"
+      ]
+    },
+    {
+      "id": "daice-tokyo-20270204",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-04",
+      "end": "2027-02-04",
+      "dateLabel": "2027.2.4(목)",
+      "artist": "Da-iCE",
+      "artistKo": "Da-iCE",
+      "artistJa": "Da-iCE",
+      "titleKo": "Da-iCE DAY DOME PHASE 2027",
+      "titleJa": "Da-iCE DAY DOME PHASE 2027",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "16:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-04",
+          "open": "16:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "일반 지정석 ¥15,000 / U-18 지정석 ¥13,000 / 착석 지정석 ¥17,000 / 시야제한부 지정석 ¥15,000",
+      "priceJa": "一般指定席 ￥15,000 / U-18指定席 ￥13,000 / 着席指定席 ￥17,000 / 注釈付き指定席 ￥15,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://da-ice.jp/news/detail.php?id=1133028",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Da-iCE"
+      ]
+    },
+    {
+      "id": "bump-tokyo-20270206",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-06",
+      "end": "2027-02-07",
+      "dateLabel": "2027.2.6(토)–2.7(일)",
+      "artist": "BUMP OF CHICKEN",
+      "artistKo": "BUMP OF CHICKEN",
+      "artistJa": "BUMP OF CHICKEN",
+      "titleKo": "BUMP OF CHICKEN 투어 2026-2027 Ratio Clavis",
+      "titleJa": "BUMP OF CHICKEN TOUR 2026-2027 Ratio Clavis",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "16:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-06",
+          "open": "16:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-07",
+          "open": "16:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.bumpofchicken.com/news/news/3043",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "BUMP OF CHICKEN"
+      ]
+    },
+    {
+      "id": "laposta-osaka-20270206",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-02",
+      "start": "2027-02-06",
+      "end": "2027-02-07",
+      "dateLabel": "2027.2.6(토)–2.7(일)",
+      "artist": "LAPOSTA 2027",
+      "artistKo": "LAPOSTA 2027 (JO1·INI·DXTEEN·ME:I·IS:SUE 등)",
+      "artistJa": "LAPOSTA 2027（JO1・INI・DXTEEN・ME:I・IS:SUE ほか）",
+      "titleKo": "LAPOSTA 2027",
+      "titleJa": "LAPOSTA 2027",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-06",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-07",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://cf.lapone.jp/feature/laposta2027",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "LAPOSTA 2027"
+      ]
+    },
+    {
+      "id": "misia-yokohama-20270206",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-06",
+      "end": "2027-02-07",
+      "dateLabel": "2027.2.6(토)–2.7(일)",
+      "artist": "MISIA",
+      "artistKo": "MISIA",
+      "artistJa": "MISIA",
+      "titleKo": "MISIA 빅밴드 오케스트라 2027 BEYOND FREEDOM",
+      "titleJa": "STARTS presents MISIA BIG BAND ORCHESTRA 2027 BEYOND FREEDOM",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-06",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-07",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://misiasp.com/beyondfreedom2027/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "MISIA"
+      ]
+    },
+    {
+      "id": "befirst-fukuoka-20270213",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-02",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "dateLabel": "2027.2.13(토)–2.14(일)",
+      "artist": "BE:FIRST",
+      "artistKo": "BE:FIRST",
+      "artistJa": "BE:FIRST",
+      "titleKo": "BE:FIRST 5주년 돔 투어 2027",
+      "titleJa": "BE:FIRST 5th Anniversary DOME TOUR 2027",
+      "venueKo": "미즈호 PayPay 돔 후쿠오카",
+      "venueJa": "みずほPayPayドーム福岡",
+      "venueQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "searchQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-13",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-14",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://avexnet.jp/news/1037763",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "BE:FIRST"
+      ]
+    },
+    {
+      "id": "daice-osaka-20270213",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-02",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "dateLabel": "2027.2.13(토)–2.14(일)",
+      "artist": "Da-iCE",
+      "artistKo": "Da-iCE",
+      "artistJa": "Da-iCE",
+      "titleKo": "Da-iCE DAY DOME PHASE 2027",
+      "titleJa": "Da-iCE DAY DOME PHASE 2027",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-13",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-14",
+          "open": "13:00",
+          "start": "15:00"
+        }
+      ],
+      "priceKo": "일반 지정석 ¥15,000 / U-18 지정석 ¥13,000 / 착석 지정석 ¥17,000 / 시야제한부 지정석 ¥15,000",
+      "priceJa": "一般指定席 ￥15,000 / U-18指定席 ￥13,000 / 着席指定席 ￥17,000 / 注釈付き指定席 ￥15,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://da-ice.jp/news/detail.php?id=1133028",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Da-iCE"
+      ]
+    },
+    {
+      "id": "kawailab-karena-20270213",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "dateLabel": "2027.2.13(토)–2.14(일)",
+      "artist": "KAWAII LAB.",
+      "artistKo": "KAWAII LAB. (FRUITS ZIPPER·CANDY TUNE·SWEET STEADY·CUTIE STREET·MORE STAR)",
+      "artistJa": "KAWAII LAB.（FRUITS ZIPPER・CANDY TUNE・SWEET STEADY・CUTIE STREET・MORE STAR）",
+      "titleKo": "KAWAII LAB. 5주년 기념 투어",
+      "titleJa": "KAWAII LAB. 5th ANNIVERSARY TOUR",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-13",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-14",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270213-1/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "KAWAII LAB."
+      ]
+    },
+    {
+      "id": "lovelive-tokyo-20270213",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "dateLabel": "2027.2.13(토)–2.14(일)",
+      "artist": "LoveLive! Series",
+      "artistKo": "러브라이브! 시리즈",
+      "artistJa": "ラブライブ！シリーズ",
+      "titleKo": "러브라이브! 시리즈 15주년 페스 Encore in TOKYO DOME",
+      "titleJa": "LoveLive! Series 15th Anniversary ラブライブ！フェス Encore in TOKYO DOME",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-13",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-14",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥15,000 / U-20 할인 ¥7,500",
+      "priceJa": "全席指定 ￥15,000 / U-20割引 ￥7,500",
+      "ticketUrl": "https://eplus.jp/ll15th/",
+      "sourceUrl": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "LoveLive! Series"
+      ]
+    },
+    {
+      "id": "momoclo-yokohama-20270213",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-13",
+      "end": "2027-02-14",
+      "dateLabel": "2027.2.13(토)–2.14(일)",
+      "artist": "Momoiro Clover Z",
+      "artistKo": "모모이로 클로버 Z",
+      "artistJa": "ももいろクローバーZ",
+      "titleKo": "모모이로 클로버 Z 발렌타인 이벤트 2027 「우라」「오모테」",
+      "titleJa": "ニッポン放送 ももいろクローバーZ ももクロくらぶxoxo ～バレンタイン DE NIGHT だぁ～Z！2027「裏」「表」",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "",
+      "startTime": "16:00",
+      "schedule": [
+        {
+          "date": "2027-02-13",
+          "open": "",
+          "start": "16:00"
+        },
+        {
+          "date": "2027-02-14",
+          "open": "",
+          "start": "15:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://event.1242.com/events/momoclo_valentine/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "Momoiro Clover Z"
+      ]
+    },
+    {
+      "id": "kinggnu-tokyo-20270217",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-17",
+      "end": "2027-02-18",
+      "dateLabel": "2027.2.17(수)–2.18(목)",
+      "artist": "King Gnu",
+      "artistKo": "King Gnu",
+      "artistJa": "King Gnu",
+      "titleKo": "King Gnu 10주년 Opening Live “KICKOFF”",
+      "titleJa": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "16:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-02-17",
+          "open": "16:30",
+          "start": "18:30"
+        },
+        {
+          "date": "2027-02-18",
+          "open": "16:30",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "SS 지정석 ¥16,000",
+      "priceJa": "SS指定席 ￥16,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.sonymusic.co.jp/artist/kinggnu/info/587088",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "King Gnu"
+      ]
+    },
+    {
+      "id": "cnblue-seoul-20270220",
+      "region": "korea",
+      "regionLabel": "서울",
+      "city": "seoul",
+      "month": "2027-02",
+      "start": "2027-02-20",
+      "end": "2027-02-21",
+      "dateLabel": "2027.2.20(토)–2.21(일)",
+      "artist": "CNBLUE",
+      "artistKo": "씨엔블루",
+      "artistJa": "CNBLUE",
+      "titleKo": "2027 CNBLUE 라이브 '에바뛰콘(EBDD) - KEEP DREAMIN’, KEEP RUNNIN’'",
+      "titleJa": "2027 CNBLUE LIVE 'EBDD - KEEP DREAMIN’, KEEP RUNNIN’'",
+      "venueKo": "올림픽공원 KSPO DOME",
+      "venueJa": "KSPO DOME（オリンピック体操競技場）",
+      "venueQuery": "KSPO Dome Seoul",
+      "searchQuery": "KSPO Dome Seoul",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-20",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-21",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "R석 165,000원 / S석 143,000원 / A석 121,000원",
+      "priceJa": "R席 165,000ウォン / S席 143,000ウォン / A席 121,000ウォン",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.ticketlink.co.kr/help/notice/66365",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "CNBLUE"
+      ]
+    },
+    {
+      "id": "glay-yokohama-20270220",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-20",
+      "end": "2027-02-21",
+      "dateLabel": "2027.2.20(토)–2.21(일)",
+      "artist": "GLAY",
+      "artistKo": "GLAY",
+      "artistJa": "GLAY",
+      "titleKo": "GLAY 아레나 투어 2026-2027 “EXOFIRE”",
+      "titleJa": "GLAY ARENA TOUR 2026-2027 “EXOFIRE”",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-20",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-21",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.glay.co.jp/feature/arenatour2026_27",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "GLAY"
+      ]
+    },
+    {
+      "id": "mga-karena-20270220",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-20",
+      "end": "2027-02-21",
+      "dateLabel": "2027.2.20(토)–2.21(일)",
+      "artist": "Mrs. GREEN APPLE",
+      "artistKo": "Mrs. GREEN APPLE",
+      "artistJa": "Mrs. GREEN APPLE",
+      "titleKo": "Mrs. GREEN APPLE on “Harmony2”",
+      "titleJa": "Mrs. GREEN APPLE on “Harmony2”",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-20",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-21",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270220-1/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mrs. GREEN APPLE"
+      ]
+    },
+    {
+      "id": "sixtones-fukuoka-20270220",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-02",
+      "start": "2027-02-20",
+      "end": "2027-02-21",
+      "dateLabel": "2027.2.20(토)–2.21(일)",
+      "artist": "SixTONES",
+      "artistKo": "SixTONES",
+      "artistJa": "SixTONES",
+      "titleKo": "SixTONES 1'MM AHEAD",
+      "titleJa": "SixTONES 1'MM AHEAD",
+      "venueKo": "미즈호 PayPay 돔 후쿠오카",
+      "venueJa": "みずほPayPayドーム福岡",
+      "venueQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "searchQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-20",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-21",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.softbankhawks.co.jp/stadium/event_schedule/2027/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "SixTONES"
+      ]
+    },
+    {
+      "id": "kismy-tokyo-20270221",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-21",
+      "end": "2027-02-23",
+      "dateLabel": "2027.2.21(일)–2.23(화)",
+      "artist": "Kis-My-Ft2",
+      "artistKo": "Kis-My-Ft2",
+      "artistJa": "Kis-My-Ft2",
+      "titleKo": "Kis-My-Ft2 돔 투어 2026-2027 fan IS……",
+      "titleJa": "Kis-My-Ft2 DOME TOUR 2026-2027 fan IS……",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-21",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-02-22",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-23",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://mentrecording.jp/kismyft2/live/tour.php?id=1003070",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "Kis-My-Ft2"
+      ]
+    },
+    {
+      "id": "changmin-yokohama-20270222",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-02",
+      "start": "2027-02-22",
+      "end": "2027-02-23",
+      "dateLabel": "2027.2.22(월)–2.23(화)",
+      "artist": "CHANGMIN (TVXQ)",
+      "artistKo": "창민 (동방신기)",
+      "artistJa": "CHANGMIN from 東方神起",
+      "titleKo": "동방신기 창민 콘서트 투어 ～The Second Dining～",
+      "titleJa": "CHANGMIN from 東方神起 CONCERT TOUR ～The Second Dining～",
+      "venueKo": "퍼시피코 요코하마 국립대홀",
+      "venueJa": "パシフィコ横浜 国立大ホール",
+      "venueQuery": "Pacifico Yokohama National Convention Hall",
+      "searchQuery": "Pacifico Yokohama National Convention Hall",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-22",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-23",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥14,800",
+      "priceJa": "全席指定 ￥14,800",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.toho-jp.net/en/schedule/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "CHANGMIN (TVXQ)"
+      ]
+    },
+    {
+      "id": "equallove-nagoya-20270224",
+      "region": "other",
+      "regionLabel": "나고야",
+      "city": "nagoya",
+      "month": "2027-02",
+      "start": "2027-02-24",
+      "end": "2027-02-25",
+      "dateLabel": "2027.2.24(수)–2.25(목)",
+      "artist": "=LOVE",
+      "artistKo": "=LOVE",
+      "artistJa": "=LOVE",
+      "titleKo": "=LOVE 돔 라이브 in NAGOYA 「모든 것은 =LOVE」",
+      "titleJa": "＝LOVE DOME LIVE in NAGOYA「全ては＝LOVE」",
+      "venueKo": "반테린 돔 나고야",
+      "venueJa": "バンテリンドーム ナゴヤ",
+      "venueQuery": "Vantelin Dome Nagoya Japan",
+      "searchQuery": "Vantelin Dome Nagoya Japan",
+      "openTime": "16:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-02-24",
+          "open": "16:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-02-25",
+          "open": "16:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://equal-love.jp/news/detail/12275",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "=LOVE"
+      ]
+    },
+    {
+      "id": "bonjovi-tokyo-20270225",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-25",
+      "end": "2027-02-25",
+      "dateLabel": "2027.2.25(목)",
+      "artist": "BON JOVI",
+      "artistKo": "본 조비",
+      "artistJa": "ボン・ジョヴィ",
+      "titleKo": "본 조비 FOREVER TOUR",
+      "titleJa": "BON JOVI FOREVER TOUR",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "17:30",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-02-25",
+          "open": "17:30",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.universal-music.co.jp/bon-jovi/news/2026-10-30/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "BON JOVI"
+      ]
+    },
+    {
+      "id": "bonjovi-tokyo-20270227",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-02",
+      "start": "2027-02-27",
+      "end": "2027-02-27",
+      "dateLabel": "2027.2.27(토)",
+      "artist": "BON JOVI",
+      "artistKo": "본 조비",
+      "artistJa": "ボン・ジョヴィ",
+      "titleKo": "본 조비 FOREVER TOUR",
+      "titleJa": "BON JOVI FOREVER TOUR",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "15:30",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-02-27",
+          "open": "15:30",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.universal-music.co.jp/bon-jovi/news/2026-10-30/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "BON JOVI"
+      ]
+    },
+    {
+      "id": "changmin-fukuoka-20270227",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-02",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "dateLabel": "2027.2.27(토)–2.28(일)",
+      "artist": "CHANGMIN (TVXQ)",
+      "artistKo": "창민 (동방신기)",
+      "artistJa": "CHANGMIN from 東方神起",
+      "titleKo": "동방신기 창민 콘서트 투어 ～The Second Dining～",
+      "titleJa": "CHANGMIN from 東方神起 CONCERT TOUR ～The Second Dining～",
+      "venueKo": "후쿠오카 시민회관 대홀",
+      "venueJa": "福岡市民ホール 大ホール",
+      "venueQuery": "Fukuoka Civic Hall",
+      "searchQuery": "Fukuoka Civic Hall",
+      "openTime": "",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-02-27",
+          "open": "",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-02-28",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥14,800",
+      "priceJa": "全席指定 ￥14,800",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.toho-jp.net/en/schedule/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "CHANGMIN (TVXQ)"
+      ]
+    },
+    {
+      "id": "kol-osaka-20270304",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-04",
+      "end": "2027-03-04",
+      "dateLabel": "2027.3.4(목)",
+      "artist": "KISS OF LIFE",
+      "artistKo": "KISS OF LIFE",
+      "artistJa": "KISS OF LIFE",
+      "titleKo": "KISS OF LIFE 2027 팬콘 투어 “WHAT!” IN JAPAN",
+      "titleJa": "KISS OF LIFE 2027 FANCON TOUR “WHAT!” IN JAPAN",
+      "venueKo": "Zepp 난바 (OSAKA)",
+      "venueJa": "Zepp Namba (OSAKA)",
+      "venueQuery": "Zepp Namba Osaka Japan",
+      "searchQuery": "Zepp Namba Osaka Japan",
+      "openTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-03-04",
+          "open": "17:30",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://kissoflife.town/post/3724",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "KISS OF LIFE"
+      ]
+    },
+    {
+      "id": "akmu-osaka-20270305",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-05",
+      "end": "2027-03-05",
+      "dateLabel": "2027.3.5(금)",
+      "artist": "AKMU",
+      "artistKo": "AKMU (악뮤)",
+      "artistJa": "AKMU",
+      "titleKo": "AKMU 아시아 투어 2027 [AKDONGDEUL] in JAPAN",
+      "titleJa": "AKMU ASIA TOUR 2027 [AKDONGDEUL] in JAPAN",
+      "venueKo": "고릴라 홀 오사카",
+      "venueJa": "GORILLA HALL OSAKA",
+      "venueQuery": "Gorilla Hall Osaka Japan",
+      "searchQuery": "Gorilla Hall Osaka Japan",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-03-05",
+          "open": "18:00",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "VIP 스탠딩 ¥17,500 / 일반 스탠딩 ¥12,500 (음료 1잔 별도)",
+      "priceJa": "VIPスタンディング ￥17,500 / 一般スタンディング ￥12,500（1ドリンク別）",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.creativeman.co.jp/event/akmu_2027/",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "AKMU"
+      ]
+    },
+    {
+      "id": "citypop-studio-grandcube-20270305",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-05",
+      "end": "2027-03-05",
+      "dateLabel": "2027.3.5(금)",
+      "artist": "EPO & Friends",
+      "artistKo": "EPO·오자키 아미 외",
+      "artistJa": "EPO / 尾崎亜美 / 小原礼 / 香坂みゆき ほか",
+      "titleKo": "시티팝 스튜디오 LIVE vol.4",
+      "titleJa": "シティポップ・スタジオ LIVE Vol.4",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-03-05",
+          "open": "",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202703",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "EPO & Friends"
+      ]
+    },
+    {
+      "id": "kol-fukuoka-20270306",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-03",
+      "start": "2027-03-06",
+      "end": "2027-03-06",
+      "dateLabel": "2027.3.6(토)",
+      "artist": "KISS OF LIFE",
+      "artistKo": "KISS OF LIFE",
+      "artistJa": "KISS OF LIFE",
+      "titleKo": "KISS OF LIFE 2027 팬콘 투어 “WHAT!” IN JAPAN",
+      "titleJa": "KISS OF LIFE 2027 FANCON TOUR “WHAT!” IN JAPAN",
+      "venueKo": "Zepp 후쿠오카",
+      "venueJa": "Zepp Fukuoka",
+      "venueQuery": "Zepp Fukuoka Japan",
+      "searchQuery": "Zepp Fukuoka Japan",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-06",
+          "open": "16:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://kissoflife.town/post/3724",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "KISS OF LIFE"
+      ]
+    },
+    {
+      "id": "mga-karena-20270306",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-06",
+      "end": "2027-03-07",
+      "dateLabel": "2027.3.6(토)–3.7(일)",
+      "artist": "Mrs. GREEN APPLE",
+      "artistKo": "Mrs. GREEN APPLE",
+      "artistJa": "Mrs. GREEN APPLE",
+      "titleKo": "Mrs. GREEN APPLE on “Harmony2”",
+      "titleJa": "Mrs. GREEN APPLE on “Harmony2”",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-06",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-03-07",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270306-1/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mrs. GREEN APPLE"
+      ]
+    },
+    {
+      "id": "spitz-yokohama-20270306",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-06",
+      "end": "2027-03-07",
+      "dateLabel": "2027.3.6(토)–3.7(일)",
+      "artist": "SPITZ",
+      "artistKo": "스피츠",
+      "artistJa": "スピッツ",
+      "titleKo": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "titleJa": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-06",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-03-07",
+          "open": "17:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "3/6 지정·입석 ¥13,500 / 3/7 지정·입석 ¥12,000",
+      "priceJa": "3/6 指定・立見 ￥13,500 / 3/7 指定・立見 ￥12,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://spitz-web.com/news/8117/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SPITZ"
+      ]
+    },
+    {
+      "id": "akmu-tokyo-20270307",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-03",
+      "start": "2027-03-07",
+      "end": "2027-03-07",
+      "dateLabel": "2027.3.7(일)",
+      "artist": "AKMU",
+      "artistKo": "AKMU (악뮤)",
+      "artistJa": "AKMU",
+      "titleKo": "AKMU 아시아 투어 2027 [AKDONGDEUL] in JAPAN",
+      "titleJa": "AKMU ASIA TOUR 2027 [AKDONGDEUL] in JAPAN",
+      "venueKo": "도요스 PIT",
+      "venueJa": "豊洲PIT",
+      "venueQuery": "Toyosu PIT Tokyo Japan",
+      "searchQuery": "Toyosu PIT Tokyo Japan",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-07",
+          "open": "17:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "VIP 스탠딩 ¥17,500 / 일반 스탠딩 ¥12,500 (음료 1잔 별도)",
+      "priceJa": "VIPスタンディング ￥17,500 / 一般スタンディング ￥12,500（1ドリンク別）",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.creativeman.co.jp/event/akmu_2027/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "AKMU"
+      ]
+    },
+    {
+      "id": "yano-akiko-grandcube-20270308",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-08",
+      "end": "2027-03-08",
+      "dateLabel": "2027.3.8(월)",
+      "artist": "Akiko Yano",
+      "artistKo": "야노 아키코",
+      "artistJa": "矢野顕子",
+      "titleKo": "야노 아키코 50주년 기념 라이브 2027 (with 카도노 하야토·팻 메시니)",
+      "titleJa": "矢野顕子 50th Anniversary Live〜ピアノ弾き語り 2027〜with 角野隼斗／パット・メセニー",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-03-08",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202703",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Akiko Yano"
+      ]
+    },
+    {
+      "id": "zerobaseone-tokyo-20270312",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-03",
+      "start": "2027-03-12",
+      "end": "2027-03-14",
+      "dateLabel": "2027.3.12(금)–3.14(일)",
+      "artist": "ZEROBASEONE",
+      "artistKo": "제로베이스원",
+      "artistJa": "ZEROBASEONE",
+      "titleKo": "2027 ZEROBASEONE 월드 투어 [INTO THE V] IN TOKYO",
+      "titleJa": "2027 ZEROBASEONE WORLD TOUR [INTO THE V] IN TOKYO",
+      "venueKo": "아리아케 아레나",
+      "venueJa": "有明アリーナ",
+      "venueQuery": "Ariake Arena Tokyo",
+      "searchQuery": "Ariake Arena Tokyo",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-03-12",
+          "open": "18:00",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-03-13",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-03-14",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://zerobaseone.jp/news/detail/1331",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "ZEROBASEONE"
+      ]
+    },
+    {
+      "id": "kinggnu-osaka-20270313",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "dateLabel": "2027.3.13(토)–3.14(일)",
+      "artist": "King Gnu",
+      "artistKo": "King Gnu",
+      "artistJa": "King Gnu",
+      "titleKo": "King Gnu 10주년 Opening Live “KICKOFF”",
+      "titleJa": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-13",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-03-14",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "SS 지정석 ¥16,000",
+      "priceJa": "SS指定席 ￥16,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.sonymusic.co.jp/artist/kinggnu/info/587088",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "King Gnu"
+      ]
+    },
+    {
+      "id": "misia-osaka-20270313",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "dateLabel": "2027.3.13(토)–3.14(일)",
+      "artist": "MISIA",
+      "artistKo": "MISIA",
+      "artistJa": "MISIA",
+      "titleKo": "MISIA 빅밴드 오케스트라 2027 BEYOND FREEDOM",
+      "titleJa": "STARTS presents MISIA BIG BAND ORCHESTRA 2027 BEYOND FREEDOM",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-13",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-03-14",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.misia.jp/tour",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "MISIA"
+      ]
+    },
+    {
+      "id": "show-musiccore-20270313",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-03",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "dateLabel": "2027.3.13(토)–3.14(일)",
+      "artist": "2027 SHOW! Music Core in JAPAN",
+      "artistKo": "2027 SHOW! 음악중심 in JAPAN",
+      "artistJa": "2027 SHOW! 音楽中心 in JAPAN",
+      "titleKo": "2027 SHOW! 음악중심 in JAPAN",
+      "titleJa": "2027 SHOW! 音楽中心 in JAPAN",
+      "venueKo": "베루나 돔",
+      "venueJa": "ベルーナドーム",
+      "venueQuery": "Belluna Dome Tokorozawa Japan",
+      "searchQuery": "Belluna Dome Tokorozawa Japan",
+      "openTime": "15:30",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-03-13",
+          "open": "15:30",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-03-14",
+          "open": "15:30",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "1일권 ¥22,000 / 2일권 ¥42,000",
+      "priceJa": "1DAY ￥22,000 / 2DAYS ￥42,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://show-musiccore-jp.com/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "2027 SHOW! Music Core in JAPAN"
+      ]
+    },
+    {
+      "id": "sjde-kobe-20270313",
+      "region": "kobe",
+      "regionLabel": "고베",
+      "city": "kobe",
+      "month": "2027-03",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "dateLabel": "2027.3.13(토)–3.14(일)",
+      "artist": "SUPER JUNIOR-D&E",
+      "artistKo": "슈퍼주니어-D&E",
+      "artistJa": "SUPER JUNIOR-D&E",
+      "titleKo": "2027 SUPER JUNIOR-D&E 라이브 투어 D&ESTIVAL: THE 15/15 IN JAPAN",
+      "titleJa": "2027 SUPER JUNIOR-D&E LIVE TOUR D&ESTIVAL: THE 15/15 IN JAPAN",
+      "venueKo": "고베 월드기념홀",
+      "venueJa": "神戸ワールド記念ホール",
+      "venueQuery": "Kobe World Memorial Hall",
+      "searchQuery": "Kobe World Memorial Hall",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-13",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-03-14",
+          "open": "14:00",
+          "start": "15:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://superjunior-dne.jp/contents/1132593",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "SUPER JUNIOR-D&E"
+      ]
+    },
+    {
+      "id": "kol-yokohama-20270318",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-18",
+      "end": "2027-03-18",
+      "dateLabel": "2027.3.18(목)",
+      "artist": "KISS OF LIFE",
+      "artistKo": "KISS OF LIFE",
+      "artistJa": "KISS OF LIFE",
+      "titleKo": "KISS OF LIFE 2027 팬콘 투어 “WHAT!” IN JAPAN",
+      "titleJa": "KISS OF LIFE 2027 FANCON TOUR “WHAT!” IN JAPAN",
+      "venueKo": "KT Zepp 요코하마",
+      "venueJa": "KT Zepp Yokohama",
+      "venueQuery": "KT Zepp Yokohama Japan",
+      "searchQuery": "KT Zepp Yokohama Japan",
+      "openTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-03-18",
+          "open": "17:30",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://kissoflife.town/post/3724",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "KISS OF LIFE"
+      ]
+    },
+    {
+      "id": "togenashi-karena-20270320",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-20",
+      "end": "2027-03-20",
+      "dateLabel": "2027.3.20(토)",
+      "artist": "Togenashi Togeari",
+      "artistKo": "토게나시 토게아리",
+      "artistJa": "トゲナシトゲアリ",
+      "titleKo": "토게나시 토게아리 ONE-MAN LIVE “린온의 빛”",
+      "titleJa": "トゲナシトゲアリ ONE-MAN LIVE “凛音の耀”",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-03-20",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270320-1/",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Togenashi Togeari"
+      ]
+    },
+    {
+      "id": "hana-yokohama-20270320",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "dateLabel": "2027.3.20(토)–3.21(일)",
+      "artist": "HANA",
+      "artistKo": "HANA",
+      "artistJa": "HANA",
+      "titleKo": "HANA 라이브 투어 2027 “Born to Bloom Ⅱ”",
+      "titleJa": "HANA LIVE TOUR 2027 “Born to Bloom Ⅱ”",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-20",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-03-21",
+          "open": "16:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://hana.b-rave.tokyo/tour/borntobloom2/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "HANA"
+      ]
+    },
+    {
+      "id": "andteam-fukuoka-20270320",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-03",
+      "start": "2027-03-20",
+      "end": "2027-03-22",
+      "dateLabel": "2027.3.20(토)–3.22(월)",
+      "artist": "&TEAM",
+      "artistKo": "&TEAM",
+      "artistJa": "&TEAM",
+      "titleKo": "2026-2027 &TEAM 콘서트 투어 'Mark on You'",
+      "titleJa": "2026-2027 &TEAM CONCERT TOUR 'Mark on You'",
+      "venueKo": "마린멧세 후쿠오카 B관",
+      "venueJa": "マリンメッセ福岡 B館",
+      "venueQuery": "Marine Messe Fukuoka",
+      "searchQuery": "Marine Messe Fukuoka",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-20",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-03-21",
+          "open": "15:00",
+          "start": "16:00"
+        },
+        {
+          "date": "2027-03-22",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "지정석 ¥16,500 / 입석 ¥14,500 / 프리미엄 시트 ¥27,500",
+      "priceJa": "指定席 ￥16,500 / 立見 ￥14,500 / プレミアムシート ￥27,500",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.hybejapan-concert.com/statics/andteam_mark_on_you",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "&TEAM"
+      ]
+    },
+    {
+      "id": "tokimeki-grandcube-20270321",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-21",
+      "end": "2027-03-22",
+      "dateLabel": "2027.3.21(일)–3.22(월)",
+      "artist": "Cho Tokimeki Sendenbu",
+      "artistKo": "초토키메키♡센덴부",
+      "artistJa": "超ときめき♡宣伝部",
+      "titleKo": "초토키메키♡센덴부 투어 2027",
+      "titleJa": "超ときめき♡宣伝部のときめけみらいへTOUR 2027",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-03-21",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-03-22",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202703",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "Cho Tokimeki Sendenbu"
+      ]
+    },
+    {
+      "id": "funaki-kazuo-festivalhall-20270323",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-23",
+      "end": "2027-03-23",
+      "dateLabel": "2027.3.23(화)",
+      "artist": "Kazuo Funaki",
+      "artistKo": "후나키 가즈오",
+      "artistJa": "舟木一夫",
+      "titleKo": "후나키 가즈오 콘서트 2027",
+      "titleJa": "舟木一夫 コンサート2027",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "14:00",
+      "schedule": [
+        {
+          "date": "2027-03-23",
+          "open": "",
+          "start": "14:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/03/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Kazuo Funaki"
+      ]
+    },
+    {
+      "id": "acees-yokohama-20270325",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-03",
+      "start": "2027-03-25",
+      "end": "2027-03-28",
+      "dateLabel": "2027.3.25(목)–3.28(일)",
+      "artist": "ACEes",
+      "artistKo": "ACEes",
+      "artistJa": "ACEes",
+      "titleKo": "ACEes 아레나 투어 2027 “Ⅰ”",
+      "titleJa": "ACEes Arena Tour 2027 “Ⅰ”",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "",
+      "startTime": "12:30",
+      "schedule": [
+        {
+          "date": "2027-03-25",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-03-25",
+          "open": "",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-03-26",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-03-26",
+          "open": "",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-03-27",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-03-27",
+          "open": "",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-03-28",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-03-28",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://jr-official.starto.jp/s/jr/live/10195",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "ACEes"
+      ]
+    },
+    {
+      "id": "winds-grandcube-20270326",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "dateLabel": "2027.3.26(금)",
+      "artist": "w-inds.",
+      "artistKo": "w-inds.",
+      "artistJa": "w-inds.",
+      "titleKo": "w-inds. 라이브 투어 2027 “Re:1st message”",
+      "titleJa": "w-inds. LIVE TOUR 2027 “Re:1st message”",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-03-26",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202703",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "w-inds."
+      ]
+    },
+    {
+      "id": "vowwow-festivalhall-20270327",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-27",
+      "end": "2027-03-27",
+      "dateLabel": "2027.3.27(토)",
+      "artist": "VOW WOW",
+      "artistKo": "VOW WOW",
+      "artistJa": "VOW WOW",
+      "titleKo": "VOW WOW “THE 40 YEARS OF V CELEBRATION”",
+      "titleJa": "VOW WOW 「THE 40 YEARS OF V CELEBRATION」",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-27",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/03/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "VOW WOW"
+      ]
+    },
+    {
+      "id": "bts-sapporo-20270327",
+      "region": "other",
+      "regionLabel": "삿포로",
+      "city": "sapporo",
+      "month": "2027-03",
+      "start": "2027-03-27",
+      "end": "2027-03-28",
+      "dateLabel": "2027.3.27(토)–3.28(일)",
+      "artist": "BTS",
+      "artistKo": "방탄소년단",
+      "artistJa": "BTS",
+      "titleKo": "BTS 월드 투어 '아리랑' IN JAPAN",
+      "titleJa": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+      "venueKo": "다이와하우스 프리미스트 돔 (삿포로돔)",
+      "venueJa": "大和ハウス プレミストドーム (札幌ドーム)",
+      "venueQuery": "Sapporo Dome Japan",
+      "searchQuery": "Sapporo Dome Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-03-27",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-03-28",
+          "open": "14:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.hybejapan-concert.com/statics/bts_arirang_in_japan",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "BTS"
+      ]
+    },
+    {
+      "id": "sixtones-nagoya-20270327",
+      "region": "other",
+      "regionLabel": "나고야",
+      "city": "nagoya",
+      "month": "2027-03",
+      "start": "2027-03-27",
+      "end": "2027-03-28",
+      "dateLabel": "2027.3.27(토)–3.28(일)",
+      "artist": "SixTONES",
+      "artistKo": "SixTONES",
+      "artistJa": "SixTONES",
+      "titleKo": "SixTONES 1'MM AHEAD",
+      "titleJa": "SixTONES 1'MM AHEAD",
+      "venueKo": "반테린 돔 나고야",
+      "venueJa": "バンテリンドーム ナゴヤ",
+      "venueQuery": "Vantelin Dome Nagoya Japan",
+      "searchQuery": "Vantelin Dome Nagoya Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-27",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-03-28",
+          "open": "",
+          "start": "15:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://starto.jp/s/p/live/10632",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "noteKo": "나고야돔 공식 일정표에는 공연명 「1'MM AHEAD」로 표기. 공식 링크는 STARTO 공연 페이지.",
+      "lineup": [
+        "SixTONES"
+      ]
+    },
+    {
+      "id": "itsuki-saori-festivalhall-20270330",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-30",
+      "end": "2027-03-30",
+      "dateLabel": "2027.3.30(화)",
+      "artist": "Hiroshi Itsuki & Saori Yuki",
+      "artistKo": "이츠키 히로시·유키 사오리",
+      "artistJa": "五木ひろし・由紀さおり",
+      "titleKo": "이츠키 히로시·유키 사오리 레전드 콘서트",
+      "titleJa": "五木ひろし・由紀さおりレジェンドコンサート",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "15:00",
+      "schedule": [
+        {
+          "date": "2027-03-30",
+          "open": "",
+          "start": "15:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/03/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Hiroshi Itsuki & Saori Yuki"
+      ]
+    },
+    {
+      "id": "fuse-akira-festivalhall-20270331",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-03",
+      "start": "2027-03-31",
+      "end": "2027-03-31",
+      "dateLabel": "2027.3.31(수)",
+      "artist": "Akira Fuse",
+      "artistKo": "후세 아키라",
+      "artistJa": "布施明",
+      "titleKo": "후세 아키라 라이브 투어 2026-2027 「우타카타리 오모이노미치」",
+      "titleJa": "布施明 LIVE TOUR 2026-2027 うた語り思(おもい)の道",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-03-31",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/03/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Akira Fuse"
+      ]
+    },
+    {
+      "id": "befirst-nagoya-20270403",
+      "region": "other",
+      "regionLabel": "나고야",
+      "city": "nagoya",
+      "month": "2027-04",
+      "start": "2027-04-03",
+      "end": "2027-04-04",
+      "dateLabel": "2027.4.3(토)–4.4(일)",
+      "artist": "BE:FIRST",
+      "artistKo": "BE:FIRST",
+      "artistJa": "BE:FIRST",
+      "titleKo": "BE:FIRST 5주년 돔 투어 2027",
+      "titleJa": "BE:FIRST 5th Anniversary DOME TOUR 2027",
+      "venueKo": "반테린 돔 나고야",
+      "venueJa": "バンテリンドーム ナゴヤ",
+      "venueQuery": "Vantelin Dome Nagoya Japan",
+      "searchQuery": "Vantelin Dome Nagoya Japan",
+      "openTime": "16:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-03",
+          "open": "16:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-04",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://befirst.tokyo/tour/dometour2027/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "BE:FIRST"
+      ]
+    },
+    {
+      "id": "misia-ariake-20270403",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-03",
+      "end": "2027-04-04",
+      "dateLabel": "2027.4.3(토)–4.4(일)",
+      "artist": "MISIA",
+      "artistKo": "MISIA",
+      "artistJa": "MISIA",
+      "titleKo": "MISIA 빅밴드 오케스트라 2027 BEYOND FREEDOM",
+      "titleJa": "STARTS presents MISIA BIG BAND ORCHESTRA 2027 BEYOND FREEDOM",
+      "venueKo": "아리아케 아레나",
+      "venueJa": "有明アリーナ",
+      "venueQuery": "Ariake Arena Tokyo",
+      "searchQuery": "Ariake Arena Tokyo",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-04-03",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-04-04",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://misiasp.com/beyondfreedom2027/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "MISIA"
+      ]
+    },
+    {
+      "id": "aina-the-end-festivalhall-20270404",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-04",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "dateLabel": "2027.4.4(일)",
+      "artist": "AiNA THE END",
+      "artistKo": "AiNA THE END",
+      "artistJa": "AiNA THE END",
+      "titleKo": "AiNA THE END 라이브 투어 2027",
+      "titleJa": "AiNA THE END LIVE TOUR 2027",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-04-04",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/04/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "AiNA THE END"
+      ]
+    },
+    {
+      "id": "hayashi-kazuki-grandcube-20270404",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-04",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "dateLabel": "2027.4.4(일)",
+      "artist": "Kazuki Hayashi",
+      "artistKo": "하야시 카즈키",
+      "artistJa": "林 和希",
+      "titleKo": "하야시 카즈키 라이브 투어 2027 “TAKE THE CROWN”",
+      "titleJa": "林 和希 LIVE TOUR 2027 “TAKE THE CROWN”",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-04-04",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202704",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Kazuki Hayashi"
+      ]
+    },
+    {
+      "id": "iu-tokyo-20270407",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-07",
+      "end": "2027-04-08",
+      "dateLabel": "2027.4.7(수)–4.8(목)",
+      "artist": "IU",
+      "artistKo": "아이유",
+      "artistJa": "IU",
+      "titleKo": "2027 IU 월드 투어 콘서트",
+      "titleJa": "2027 IU WORLD TOUR CONCERT",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-04-07",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-04-08",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.tokyo-dome.co.jp/dome/event/9310",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "IU"
+      ]
+    },
+    {
+      "id": "bts-tokyo-20270408",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-08",
+      "end": "2027-04-11",
+      "dateLabel": "2027.4.8(목)–4.11(일)",
+      "artist": "BTS",
+      "artistKo": "방탄소년단",
+      "artistJa": "BTS",
+      "titleKo": "BTS 월드 투어 '아리랑' IN JAPAN",
+      "titleJa": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+      "venueKo": "MUFG 스타디움 (국립경기장)",
+      "venueJa": "MUFGスタジアム（国立競技場）",
+      "venueQuery": "Japan National Stadium Tokyo",
+      "searchQuery": "Japan National Stadium Tokyo",
+      "openTime": "15:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-08",
+          "open": "15:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-10",
+          "open": "15:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-11",
+          "open": "15:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.hybejapan-concert.com/statics/bts_arirang_in_japan",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "noteKo": "국립경기장 7회 중 4/8·10·11(3회차). 4/9는 공연 없음.",
+      "lineup": [
+        "BTS"
+      ]
+    },
+    {
+      "id": "starglow-ariake-20270410",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "dateLabel": "2027.4.10(토)–4.11(일)",
+      "artist": "STARGLOW",
+      "artistKo": "STARGLOW",
+      "artistJa": "STARGLOW",
+      "titleKo": "STARGLOW 1st 아레나 투어 2027 Aurora - The Dawn -",
+      "titleJa": "STARGLOW 1st Arena Tour 2027 Aurora - The Dawn -",
+      "venueKo": "아리아케 아레나",
+      "venueJa": "有明アリーナ",
+      "venueQuery": "Ariake Arena Tokyo",
+      "searchQuery": "Ariake Arena Tokyo",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-04-10",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-04-11",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "SS 지정석 ¥18,000 / 일반 지정석 ¥13,000 / 착석 지정석 ¥13,000",
+      "priceJa": "SS指定席 ￥18,000 / 一般指定席 ￥13,000 / 着席指定席 ￥13,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://ariake-arena.tokyo/event/last/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "STARGLOW"
+      ]
+    },
+    {
+      "id": "chromanyons-festivalhall-20270415",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-04",
+      "start": "2027-04-15",
+      "end": "2027-04-15",
+      "dateLabel": "2027.4.15(목)",
+      "artist": "The Cro-Magnons",
+      "artistKo": "더 크로마뇽즈",
+      "artistJa": "ザ・クロマニヨンズ",
+      "titleKo": "더 크로마뇽즈 투어 Hola! Leopardo 2027",
+      "titleJa": "ザ・クロマニヨンズ ツアー Hola! Leopardo 2027",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-04-15",
+          "open": "",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/04/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "The Cro-Magnons"
+      ]
+    },
+    {
+      "id": "charlieputh-saitama-20270417",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-04",
+      "start": "2027-04-17",
+      "end": "2027-04-17",
+      "dateLabel": "2027.4.17(토)",
+      "artist": "Charlie Puth",
+      "artistKo": "찰리 퓨",
+      "artistJa": "チャーリー・プース",
+      "titleKo": "찰리 퓨 Whatever's Clever! 월드 투어",
+      "titleJa": "Charlie Puth Whatever's Clever! World Tour",
+      "venueKo": "사이타마 슈퍼 아레나",
+      "venueJa": "さいたまスーパーアリーナ",
+      "venueQuery": "Saitama Super Arena Japan",
+      "searchQuery": "Saitama Super Arena Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-04-17",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.saitama-arena.co.jp/schedule/2027/04/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Charlie Puth"
+      ]
+    },
+    {
+      "id": "boynextdoor-chiba-20270417",
+      "region": "tokyo",
+      "regionLabel": "치바",
+      "city": "chiba",
+      "month": "2027-04",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "dateLabel": "2027.4.17(토)–4.18(일)",
+      "artist": "BOYNEXTDOOR",
+      "artistKo": "보이넥스트도어",
+      "artistJa": "BOYNEXTDOOR",
+      "titleKo": "BOYNEXTDOOR 투어 'KNOCK ON Vol.2' ENCORE IN JAPAN",
+      "titleJa": "BOYNEXTDOOR TOUR 'KNOCK ON Vol.2' ENCORE IN JAPAN",
+      "venueKo": "ZOZO 마린 스타디움",
+      "venueJa": "ZOZOマリンスタジアム",
+      "venueQuery": "ZOZO Marine Stadium Chiba Japan",
+      "searchQuery": "ZOZO Marine Stadium Chiba Japan",
+      "openTime": "14:30",
+      "startTime": "16:30",
+      "schedule": [
+        {
+          "date": "2027-04-17",
+          "open": "14:30",
+          "start": "16:30"
+        },
+        {
+          "date": "2027-04-18",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "아레나 지정석 ¥18,000 / 스탠드 지정석 ¥17,000 / 스테이지 체감석 ¥16,000 / 웰컴 시트 ¥12,000 / VIP석 ¥28,000",
+      "priceJa": "アリーナ指定席 ￥18,000 / スタンド指定席 ￥17,000 / ステージ体感席 ￥16,000 / Welcomeシート ￥12,000 / VIP席 ￥28,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.hybejapan-concert.com/statics/bnd_knock_on_vol2_encore_in_japan",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "BOYNEXTDOOR"
+      ]
+    },
+    {
+      "id": "novelbright-karena-20270417",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "dateLabel": "2027.4.17(토)–4.18(일)",
+      "artist": "Novelbright",
+      "artistKo": "Novelbright",
+      "artistJa": "Novelbright",
+      "titleKo": "Novelbright 아레나 투어 2027",
+      "titleJa": "Novelbright ARENA TOUR 2027",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-04-17",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-04-18",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://novelbright.jp/news/detail/2501",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Novelbright"
+      ]
+    },
+    {
+      "id": "sumika-ariake-20270417",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "dateLabel": "2027.4.17(토)–4.18(일)",
+      "artist": "sumika",
+      "artistKo": "sumika",
+      "artistJa": "sumika",
+      "titleKo": "sumika 라이브 투어 2027 「Laurens Library」",
+      "titleJa": "sumika Live Tour 2027 『Laurens Library』",
+      "venueKo": "아리아케 아레나",
+      "venueJa": "有明アリーナ",
+      "venueQuery": "Ariake Arena Tokyo",
+      "searchQuery": "Ariake Arena Tokyo",
+      "openTime": "15:30",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-04-17",
+          "open": "15:30",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-04-18",
+          "open": "14:30",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥9,300",
+      "priceJa": "全席指定 ￥9,300",
+      "ticketUrl": "",
+      "sourceUrl": "https://ariake-arena.tokyo/event/last/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "sumika"
+      ]
+    },
+    {
+      "id": "taeyeon-tokyo-20270417",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "dateLabel": "2027.4.17(토)–4.18(일)",
+      "artist": "TAEYEON",
+      "artistKo": "태연 (소녀시대)",
+      "artistJa": "TAEYEON（少女時代）",
+      "titleKo": "TAEYEON 콘서트 - F.L.Y. in Tokyo",
+      "titleJa": "TAEYEON CONCERT - F.L.Y. in Tokyo",
+      "venueKo": "게이오 아레나 TOKYO",
+      "venueJa": "京王アリーナTOKYO",
+      "venueQuery": "Musashino Forest Sport Plaza Tokyo",
+      "searchQuery": "Musashino Forest Sport Plaza Tokyo",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-17",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-18",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥15,800",
+      "priceJa": "全席指定 ￥15,800",
+      "ticketUrl": "",
+      "sourceUrl": "https://smej.co.jp/topics/?p=1529",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "TAEYEON"
+      ]
+    },
+    {
+      "id": "kingandprince-fukuoka-20270420",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-04",
+      "start": "2027-04-20",
+      "end": "2027-04-21",
+      "dateLabel": "2027.4.20(화)–4.21(수)",
+      "artist": "King & Prince",
+      "artistKo": "King & Prince",
+      "artistJa": "King & Prince",
+      "titleKo": "King & Prince 라이브 투어 2027 “FUSION”",
+      "titleJa": "King & Prince LIVE TOUR 2027「FUSION」",
+      "venueKo": "마린멧세 후쿠오카 A관",
+      "venueJa": "マリンメッセ福岡 A館",
+      "venueQuery": "Marine Messe Fukuoka Japan",
+      "searchQuery": "Marine Messe Fukuoka Japan",
+      "openTime": "",
+      "startTime": "13:00",
+      "schedule": [
+        {
+          "date": "2027-04-20",
+          "open": "",
+          "start": "13:00"
+        },
+        {
+          "date": "2027-04-20",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-21",
+          "open": "",
+          "start": "15:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://starto.jp/s/p/live/10625",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "King & Prince"
+      ]
+    },
+    {
+      "id": "sakurazaka46-saitama-20270421",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-04",
+      "start": "2027-04-21",
+      "end": "2027-04-22",
+      "dateLabel": "2027.4.21(수)–4.22(목)",
+      "artist": "Sakurazaka46",
+      "artistKo": "사쿠라자카46",
+      "artistJa": "櫻坂46",
+      "titleKo": "사쿠라자카46 아레나 투어 2027",
+      "titleJa": "櫻坂46アリーナツアー2027",
+      "venueKo": "사이타마 슈퍼 아레나",
+      "venueJa": "さいたまスーパーアリーナ",
+      "venueQuery": "Saitama Super Arena Japan",
+      "searchQuery": "Saitama Super Arena Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-04-21",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-04-22",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.saitama-arena.co.jp/schedule/2027/04/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "Sakurazaka46"
+      ]
+    },
+    {
+      "id": "tamaki-festivalhall-20270421",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-04",
+      "start": "2027-04-21",
+      "end": "2027-04-22",
+      "dateLabel": "2027.4.21(수)–4.22(목)",
+      "artist": "Koji Tamaki",
+      "artistKo": "타마키 코지",
+      "artistJa": "玉置浩二",
+      "titleKo": "빌보드 클래식스 타마키 코지 레전더리 심포닉 콘서트 2027 “운명”",
+      "titleJa": "billboard classics 玉置浩二 LEGENDARY SYMPHONIC CONCERT 2027 “運命”",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-21",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-22",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/04/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Koji Tamaki"
+      ]
+    },
+    {
+      "id": "taeyong-yokohama-20270423",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-23",
+      "end": "2027-04-24",
+      "dateLabel": "2027.4.23(금)–4.24(토)",
+      "artist": "TAEYONG (NCT)",
+      "artistKo": "태용 (NCT)",
+      "artistJa": "TAEYONG（NCT）",
+      "titleKo": "2027 TAEYONG 콘서트 <TY TRACK Ⅱ - PA:JANG> in YOKOHAMA",
+      "titleJa": "2027 TAEYONG CONCERT ＜TY TRACK Ⅱ - PA:JANG＞ in YOKOHAMA",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-04-23",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-04-24",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.yokohama-arena.co.jp/event/202704?_format=json",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "TAEYONG (NCT)"
+      ]
+    },
+    {
+      "id": "babymonster-saitama-20270424",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-04",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "dateLabel": "2027.4.24(토)–4.25(일)",
+      "artist": "BABYMONSTER",
+      "artistKo": "베이비몬스터",
+      "artistJa": "BABYMONSTER",
+      "titleKo": "2026-27 BABYMONSTER 월드 투어 [춤 (CHOOM)] 앙코르 in JAPAN",
+      "titleJa": "2026-27 BABYMONSTER WORLD TOUR [CHOOM] ENCORE IN JAPAN",
+      "venueKo": "사이타마 슈퍼 아레나",
+      "venueJa": "さいたまスーパーアリーナ",
+      "venueQuery": "Saitama Super Arena Japan",
+      "searchQuery": "Saitama Super Arena Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-24",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-25",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.saitama-arena.co.jp/schedule/2027/04/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "BABYMONSTER"
+      ]
+    },
+    {
+      "id": "mrchildren-fukuoka-20270424",
+      "region": "other",
+      "regionLabel": "후쿠오카",
+      "city": "fukuoka",
+      "month": "2027-04",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "dateLabel": "2027.4.24(토)–4.25(일)",
+      "artist": "Mr.Children",
+      "artistKo": "Mr.Children",
+      "artistJa": "Mr.Children",
+      "titleKo": "Mr.Children 돔 & 스타디움 투어 2027",
+      "titleJa": "Mr.Children Dome & Stadium Tour 2027",
+      "venueKo": "미즈호 PayPay 돔 후쿠오카",
+      "venueJa": "みずほPayPayドーム福岡",
+      "venueQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "searchQuery": "Mizuho PayPay Dome Fukuoka Japan",
+      "openTime": "14:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-04-24",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-04-25",
+          "open": "14:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.softbankhawks.co.jp/stadium/event_schedule/2027/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mr.Children"
+      ]
+    },
+    {
+      "id": "straykids-yokohama-20270424",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "dateLabel": "2027.4.24(토)–4.25(일)",
+      "artist": "Stray Kids",
+      "artistKo": "스트레이 키즈",
+      "artistJa": "Stray Kids",
+      "titleKo": "Stray Kids 월드 투어 <RUN IT JAPAN>",
+      "titleJa": "Stray Kids World Tour ＜RUN IT JAPAN＞",
+      "venueKo": "닛산 스타디움 (요코하마 국제종합경기장)",
+      "venueJa": "日産スタジアム",
+      "venueQuery": "Nissan Stadium Yokohama Japan",
+      "searchQuery": "Nissan Stadium Yokohama Japan",
+      "openTime": "15:30",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-04-24",
+          "open": "15:30",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-04-25",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥15,500",
+      "priceJa": "全席指定 ￥15,500",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.straykidsjapan.com/runitjapan/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "Stray Kids"
+      ]
+    },
+    {
+      "id": "suchmos-karena-20270424",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "dateLabel": "2027.4.24(토)–4.25(일)",
+      "artist": "Suchmos",
+      "artistKo": "Suchmos",
+      "artistJa": "Suchmos",
+      "titleKo": "Suchmos BAY SIDE TOUR 2027",
+      "titleJa": "Suchmos BAY SIDE TOUR 2027",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-04-24",
+          "open": "",
+          "start": "18:30"
+        },
+        {
+          "date": "2027-04-25",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270424-1/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Suchmos"
+      ]
+    },
+    {
+      "id": "bts-tokyo-20270424",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-04",
+      "start": "2027-04-24",
+      "end": "2027-04-28",
+      "dateLabel": "2027.4.24(토)–4.28(수)",
+      "artist": "BTS",
+      "artistKo": "방탄소년단",
+      "artistJa": "BTS",
+      "titleKo": "BTS 월드 투어 '아리랑' IN JAPAN",
+      "titleJa": "BTS WORLD TOUR 'ARIRANG' IN JAPAN",
+      "venueKo": "MUFG 스타디움 (국립경기장)",
+      "venueJa": "MUFGスタジアム（国立競技場）",
+      "venueQuery": "Japan National Stadium Tokyo",
+      "searchQuery": "Japan National Stadium Tokyo",
+      "openTime": "15:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-24",
+          "open": "15:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-25",
+          "open": "15:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-27",
+          "open": "15:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-28",
+          "open": "13:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.hybejapan-concert.com/statics/bts_arirang_in_japan",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "noteKo": "국립경기장 7회 중 4/24·25·27·28(4회차). 4/28은 13:00 개장·16:00 개연.",
+      "lineup": [
+        "BTS"
+      ]
+    },
+    {
+      "id": "zelda-karena-20270427",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-27",
+      "end": "2027-04-27",
+      "dateLabel": "2027.4.27(화)",
+      "artist": "The Legend of Zelda",
+      "artistKo": "젤다의 전설",
+      "artistJa": "ゼルダの伝説",
+      "titleKo": "젤다의 전설 40주년 콘서트",
+      "titleJa": "ゼルダの伝説40周年コンサート",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-04-27",
+          "open": "",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.promax.co.jp/zelda40thconcert/",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "The Legend of Zelda"
+      ]
+    },
+    {
+      "id": "kingandprince-yokohama-20270428",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-28",
+      "end": "2027-04-30",
+      "dateLabel": "2027.4.28(수)–4.30(금)",
+      "artist": "King & Prince",
+      "artistKo": "King & Prince",
+      "artistJa": "King & Prince",
+      "titleKo": "King & Prince 라이브 투어 2027",
+      "titleJa": "King & Prince LIVE TOUR 2027",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-28",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-29",
+          "open": "",
+          "start": "13:00"
+        },
+        {
+          "date": "2027-04-29",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-30",
+          "open": "",
+          "start": "13:00"
+        },
+        {
+          "date": "2027-04-30",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://starto.jp/s/p/live/10625",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "King & Prince"
+      ]
+    },
+    {
+      "id": "mygo-karena-20270429",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-04",
+      "start": "2027-04-29",
+      "end": "2027-04-30",
+      "dateLabel": "2027.4.29(목)–4.30(금)",
+      "artist": "MyGO!!!!!",
+      "artistKo": "MyGO!!!!!",
+      "artistJa": "MyGO!!!!!",
+      "titleKo": "MyGO!!!!! 10th LIVE 「우리들의 지금을 넘어서」",
+      "titleJa": "MyGO!!!!! 10th LIVE 「僕たちのいまを越えて」",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-04-29",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-04-30",
+          "open": "",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270429-1/",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "MyGO!!!!!"
+      ]
+    },
+    {
+      "id": "travisjapan-osaka-20270501",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-01",
+      "end": "2027-05-02",
+      "dateLabel": "2027.5.1(토)–5.2(일)",
+      "artist": "Travis Japan",
+      "artistKo": "Travis Japan",
+      "artistJa": "Travis Japan",
+      "titleKo": "Travis Japan 콘서트 투어 2027 Jewelry Basket",
+      "titleJa": "Travis Japan Concert Tour 2027 Jewelry Basket",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-01",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-02",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-05-02",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.osaka-johall.com/event?ym=202705#search",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "Travis Japan"
+      ]
+    },
+    {
+      "id": "aimyon-karena-20270502",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-05",
+      "start": "2027-05-02",
+      "end": "2027-05-03",
+      "dateLabel": "2027.5.2(일)–5.3(월)",
+      "artist": "Aimyon",
+      "artistKo": "아이묭",
+      "artistJa": "あいみょん",
+      "titleKo": "아이묭 투어 2027 – cosmic % –",
+      "titleJa": "AIMYON TOUR 2027 – cosmic % –",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "16:30",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-02",
+          "open": "16:30",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-03",
+          "open": "15:30",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "지정석 ¥10,000",
+      "priceJa": "指定席 ￥10,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.aimyong.net/feature/cosmic_percent",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Aimyon"
+      ]
+    },
+    {
+      "id": "acees-osaka-20270504",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-04",
+      "end": "2027-05-05",
+      "dateLabel": "2027.5.4(화)–5.5(수)",
+      "artist": "ACEes",
+      "artistKo": "ACEes",
+      "artistJa": "ACEes",
+      "titleKo": "ACEes 아레나 투어 2027 “Ⅰ”",
+      "titleJa": "ACEes Arena Tour 2027 “Ⅰ”",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-04",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-05",
+          "open": "",
+          "start": "12:30"
+        },
+        {
+          "date": "2027-05-05",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.osaka-johall.com/event?ym=202705#search",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "ACEes"
+      ]
+    },
+    {
+      "id": "straykids-osaka-20270504",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-04",
+      "end": "2027-05-05",
+      "dateLabel": "2027.5.4(화)–5.5(수)",
+      "artist": "Stray Kids",
+      "artistKo": "스트레이 키즈",
+      "artistJa": "Stray Kids",
+      "titleKo": "Stray Kids 월드 투어 <RUN IT JAPAN>",
+      "titleJa": "Stray Kids World Tour ＜RUN IT JAPAN＞",
+      "venueKo": "얀마 스타디움 나가이",
+      "venueJa": "ヤンマースタジアム長居",
+      "venueQuery": "Yanmar Stadium Nagai Osaka Japan",
+      "searchQuery": "Yanmar Stadium Nagai Osaka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-05-04",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-05-05",
+          "open": "14:30",
+          "start": "16:30"
+        }
+      ],
+      "priceKo": "전석 지정 ¥15,500",
+      "priceJa": "全席指定 ￥15,500",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.straykidsjapan.com/runitjapan/",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "Stray Kids"
+      ]
+    },
+    {
+      "id": "babymonster-seoul-20270507",
+      "region": "korea",
+      "regionLabel": "서울",
+      "city": "seoul",
+      "month": "2027-05",
+      "start": "2027-05-07",
+      "end": "2027-05-09",
+      "dateLabel": "2027.5.7(금)–5.9(일)",
+      "artist": "BABYMONSTER",
+      "artistKo": "베이비몬스터",
+      "artistJa": "BABYMONSTER",
+      "titleKo": "2026-27 BABYMONSTER 월드 투어 [춤 (CHOOM)] 앙코르 in SEOUL",
+      "titleJa": "2026-27 BABYMONSTER WORLD TOUR [CHOOM] ENCORE IN SEOUL",
+      "venueKo": "올림픽공원 KSPO DOME",
+      "venueJa": "KSPO DOME（オリンピック体操競技場）",
+      "venueQuery": "KSPO Dome Seoul",
+      "searchQuery": "KSPO Dome Seoul",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-05-07",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-05-08",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-05-09",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://yg-babymonster.com/concert/worldtourchoom/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "noteKo": "회차별 시작 시각·요금은 2026-12-22 기준 미발표.",
+      "lineup": [
+        "BABYMONSTER"
+      ]
+    },
+    {
+      "id": "changmin-kyoto-20270508",
+      "region": "other",
+      "regionLabel": "교토",
+      "city": "kyoto",
+      "month": "2027-05",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "dateLabel": "2027.5.8(토)–5.9(일)",
+      "artist": "CHANGMIN (TVXQ)",
+      "artistKo": "창민 (동방신기)",
+      "artistJa": "CHANGMIN from 東方神起",
+      "titleKo": "동방신기 창민 콘서트 투어 ～The Second Dining～",
+      "titleJa": "CHANGMIN from 東方神起 CONCERT TOUR ～The Second Dining～",
+      "venueKo": "롬 시어터 교토 메인홀",
+      "venueJa": "ロームシアター京都 メインホール",
+      "venueQuery": "ROHM Theatre Kyoto",
+      "searchQuery": "ROHM Theatre Kyoto",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-08",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-09",
+          "open": "",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "전석 지정 ¥14,800",
+      "priceJa": "全席指定 ￥14,800",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.toho-jp.net/en/schedule/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "kpop",
+      "catLabel": "K-POP",
+      "lineup": [
+        "CHANGMIN (TVXQ)"
+      ]
+    },
+    {
+      "id": "mga-karena-20270508",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-05",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "dateLabel": "2027.5.8(토)–5.9(일)",
+      "artist": "Mrs. GREEN APPLE",
+      "artistKo": "Mrs. GREEN APPLE",
+      "artistJa": "Mrs. GREEN APPLE",
+      "titleKo": "Mrs. GREEN APPLE on “Harmony2”",
+      "titleJa": "Mrs. GREEN APPLE on “Harmony2”",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-08",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-09",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270508-1/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mrs. GREEN APPLE"
+      ]
+    },
+    {
+      "id": "mrchildren-tokyo-20270508",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-05",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "dateLabel": "2027.5.8(토)–5.9(일)",
+      "artist": "Mr.Children",
+      "artistKo": "Mr.Children",
+      "artistJa": "Mr.Children",
+      "titleKo": "Mr.Children 돔 & 스타디움 투어 2027",
+      "titleJa": "Mr.Children Dome & Stadium Tour 2027",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-05-08",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-05-09",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.mrchildren.jp/sp/live/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mr.Children"
+      ]
+    },
+    {
+      "id": "kudo-shizuka-festivalhall-20270509",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-09",
+      "end": "2027-05-09",
+      "dateLabel": "2027.5.9(일)",
+      "artist": "Shizuka Kudo",
+      "artistKo": "구도 시즈카",
+      "artistJa": "工藤静香",
+      "titleKo": "구도 시즈카 40주년 PREMIUM SYMPHONIC CONCERT 2027",
+      "titleJa": "40th Anniversary 工藤静香 PREMIUM SYMPHONIC CONCERT 2027",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "15:30",
+      "schedule": [
+        {
+          "date": "2027-05-09",
+          "open": "",
+          "start": "15:30"
+        }
+      ],
+      "priceKo": "전석 지정 ¥11,000",
+      "priceJa": "全席指定 ￥11,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/05/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Shizuka Kudo"
+      ]
+    },
+    {
+      "id": "aimyon-osaka-20270512",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-12",
+      "end": "2027-05-13",
+      "dateLabel": "2027.5.12(수)–5.13(목)",
+      "artist": "Aimyon",
+      "artistKo": "아이묭",
+      "artistJa": "あいみょん",
+      "titleKo": "아이묭 투어 2027 – cosmic % –",
+      "titleJa": "AIMYON TOUR 2027 – cosmic % –",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-05-12",
+          "open": "17:30",
+          "start": "18:30"
+        },
+        {
+          "date": "2027-05-13",
+          "open": "17:30",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "지정석 ¥10,000",
+      "priceJa": "指定席 ￥10,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.aimyong.net/feature/cosmic_percent",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Aimyon"
+      ]
+    },
+    {
+      "id": "sixtones-osaka-20270514",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-14",
+      "end": "2027-05-16",
+      "dateLabel": "2027.5.14(금)–5.16(일)",
+      "artist": "SixTONES",
+      "artistKo": "SixTONES",
+      "artistJa": "SixTONES",
+      "titleKo": "SixTONES 1'MM AHEAD",
+      "titleJa": "SixTONES 1'MM AHEAD",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-14",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-15",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-16",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "¥11,000",
+      "priceJa": "￥11,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.kyoceradome-osaka.jp/schedule/?cat=concert&monthId=5&yearId=2027",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "SixTONES"
+      ]
+    },
+    {
+      "id": "exile-grandcube-20270515",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-15",
+      "end": "2027-05-16",
+      "dateLabel": "2027.5.15(토)–5.16(일)",
+      "artist": "EXILE",
+      "artistKo": "EXILE",
+      "artistJa": "EXILE",
+      "titleKo": "EXILE PREMIUM HALL TOUR 2027 “E·M·O·I”",
+      "titleJa": "EXILE PREMIUM HALL TOUR 2027 “E・M・O・I”",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-05-15",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-05-16",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202705",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "EXILE"
+      ]
+    },
+    {
+      "id": "yazawa-karena-20270515",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-05",
+      "start": "2027-05-15",
+      "end": "2027-05-16",
+      "dateLabel": "2027.5.15(토)–5.16(일)",
+      "artist": "Eikichi Yazawa",
+      "artistKo": "야자와 에이키치",
+      "artistJa": "矢沢永吉",
+      "titleKo": "야자와 에이키치 콘서트 투어 GOLD RUSH 2027",
+      "titleJa": "EIKICHI YAZAWA CONCERT TOUR「GOLD RUSH 2027」",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-05-15",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-05-16",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270515-1/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Eikichi Yazawa"
+      ]
+    },
+    {
+      "id": "jo0ji-festivalhall-20270516",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-16",
+      "end": "2027-05-16",
+      "dateLabel": "2027.5.16(일)",
+      "artist": "jo0ji",
+      "artistKo": "jo0ji",
+      "artistJa": "jo0ji",
+      "titleKo": "jo0ji 라이브 투어 2027 “≒” nearly equal",
+      "titleJa": "jo0ji live tour 2027 ”≒” nearly equal",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-05-16",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "전석 지정 ¥8,000",
+      "priceJa": "全席指定 ￥8,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/05/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "jo0ji"
+      ]
+    },
+    {
+      "id": "hambart-hambart-festivalhall-20270521",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-21",
+      "end": "2027-05-21",
+      "dateLabel": "2027.5.21(금)",
+      "artist": "Humbert Humbert",
+      "artistKo": "험버트 험버트",
+      "artistJa": "ハンバート ハンバート",
+      "titleKo": "험버트 험버트 투어 2027 「오늘도 쾌청」",
+      "titleJa": "ハンバート ハンバート TOUR 2027「今日も快晴」",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-05-21",
+          "open": "",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "S석 ¥8,000 / A석 ¥7,300",
+      "priceJa": "S ￥8,000 / A ￥7,300",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/05/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Humbert Humbert"
+      ]
+    },
+    {
+      "id": "aska-ariake-20270522",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-05",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "dateLabel": "2027.5.22(토)–5.23(일)",
+      "artist": "ASKA",
+      "artistKo": "ASKA",
+      "artistJa": "ASKA",
+      "titleKo": "ASKA 콘서트 투어 2027 “Lock-on” PLUS in ARENA",
+      "titleJa": "ASKA CONCERT TOUR 2027 “Lock-on” PLUS in ARENA",
+      "venueKo": "아리아케 아레나",
+      "venueJa": "有明アリーナ",
+      "venueQuery": "Ariake Arena Tokyo",
+      "searchQuery": "Ariake Arena Tokyo",
+      "openTime": "16:30",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-05-22",
+          "open": "16:30",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-05-23",
+          "open": "15:30",
+          "start": "16:30"
+        }
+      ],
+      "priceKo": "아레나 SS석 ¥19,800 / S석 ¥16,500 / A석 ¥12,100",
+      "priceJa": "アリーナSS席 ￥19,800 / S席 ￥16,500 / A席 ￥12,100",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.fellows.tokyo/feature/lock_on_plus_2027",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "ASKA"
+      ]
+    },
+    {
+      "id": "mrchildren-osaka-20270522",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "dateLabel": "2027.5.22(토)–5.23(일)",
+      "artist": "Mr.Children",
+      "artistKo": "Mr.Children",
+      "artistJa": "Mr.Children",
+      "titleKo": "Mr.Children 돔 & 스타디움 투어 2027",
+      "titleJa": "Mr.Children Dome & Stadium Tour 2027",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-05-22",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-05-23",
+          "open": "14:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "¥14,300",
+      "priceJa": "￥14,300",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.kyoceradome-osaka.jp/schedule/?cat=concert&monthId=5&yearId=2027",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mr.Children"
+      ]
+    },
+    {
+      "id": "nishikido-ryo-grandcube-20270522",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "dateLabel": "2027.5.22(토)–5.23(일)",
+      "artist": "Ryo Nishikido",
+      "artistKo": "니시키도 료",
+      "artistJa": "錦戸 亮",
+      "titleKo": "니시키도 료 라이브 투어 2027",
+      "titleJa": "RYO NISHIKIDO LIVE TOUR 2027",
+      "venueKo": "그란큐브 오사카",
+      "venueJa": "グランキューブ大阪",
+      "venueQuery": "Grand Cube Osaka Japan",
+      "searchQuery": "Grand Cube Osaka Japan",
+      "openTime": "",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-05-22",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-05-23",
+          "open": "",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.gco.co.jp/event/?date=202705",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Ryo Nishikido"
+      ]
+    },
+    {
+      "id": "spitz-osaka-20270525",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-25",
+      "end": "2027-05-26",
+      "dateLabel": "2027.5.25(화)–5.26(수)",
+      "artist": "SPITZ",
+      "artistKo": "스피츠",
+      "artistJa": "スピッツ",
+      "titleKo": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "titleJa": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-05-25",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-05-26",
+          "open": "",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.osaka-johall.com/event/?ym=202705",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SPITZ"
+      ]
+    },
+    {
+      "id": "avemujica-karena-20270529",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-05",
+      "start": "2027-05-29",
+      "end": "2027-05-30",
+      "dateLabel": "2027.5.29(토)–5.30(일)",
+      "artist": "Ave Mujica",
+      "artistKo": "Ave Mujica",
+      "artistJa": "Ave Mujica",
+      "titleKo": "Ave Mujica 8th LIVE 「Discrimen Fati」",
+      "titleJa": "Ave Mujica 8th LIVE「Discrimen Fati」",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-05-29",
+          "open": "",
+          "start": "18:30"
+        },
+        {
+          "date": "2027-05-30",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://k-arena.com/schedule/20270529-1/",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Ave Mujica"
+      ]
+    },
+    {
+      "id": "sakanaction-osaka-20270529",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-05",
+      "start": "2027-05-29",
+      "end": "2027-05-30",
+      "dateLabel": "2027.5.29(토)–5.30(일)",
+      "artist": "Sakanaction",
+      "artistKo": "사카낙션",
+      "artistJa": "サカナクション",
+      "titleKo": "사카낙션 SAKANAQUARIUM “이십”",
+      "titleJa": "SAKANAQUARIUM “二十”",
+      "venueKo": "교세라돔 오사카",
+      "venueJa": "京セラドーム大阪",
+      "venueQuery": "Kyocera Dome Osaka Japan",
+      "searchQuery": "Kyocera Dome Osaka Japan",
+      "openTime": "15:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-05-29",
+          "open": "15:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-05-30",
+          "open": "15:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "20주년 스페셜 티켓 ¥20,000 / S 지정 ¥13,700 / A 지정 ¥9,900 / B 지정 ¥6,500",
+      "priceJa": "二十周年スペシャルチケット ￥20,000 / S指定 ￥13,700 / A指定 ￥9,900 / B指定 ￥6,500",
+      "ticketUrl": "",
+      "sourceUrl": "https://sakanaction.jp/feature/sakanaquarium20",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Sakanaction"
+      ]
+    },
+    {
+      "id": "sekaiowari-kobe-20270601",
+      "region": "kobe",
+      "regionLabel": "고베",
+      "city": "kobe",
+      "month": "2027-06",
+      "start": "2027-06-01",
+      "end": "2027-06-02",
+      "dateLabel": "2027.6.1(화)–6.2(수)",
+      "artist": "SEKAI NO OWARI",
+      "artistKo": "세카이노 오와리",
+      "artistJa": "SEKAI NO OWARI",
+      "titleKo": "SEKAI NO OWARI 아레나 투어 2027 “Thunder”",
+      "titleJa": "SEKAI NO OWARI ARENA TOUR 2027「Thunder」",
+      "venueKo": "GLION 아레나 고베",
+      "venueJa": "GLION ARENA KOBE",
+      "venueQuery": "GLION Arena Kobe Japan",
+      "searchQuery": "GLION Arena Kobe Japan",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-06-01",
+          "open": "18:00",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-06-02",
+          "open": "18:00",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://sekainoowari.jp/info/2026/12/11/7918/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SEKAI NO OWARI"
+      ]
+    },
+    {
+      "id": "spitz-osaka-20270601",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-06",
+      "start": "2027-06-01",
+      "end": "2027-06-02",
+      "dateLabel": "2027.6.1(화)–6.2(수)",
+      "artist": "SPITZ",
+      "artistKo": "스피츠",
+      "artistJa": "スピッツ",
+      "titleKo": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "titleJa": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-06-01",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-06-02",
+          "open": "",
+          "start": "19:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.osaka-johall.com/event/?ym=202706",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SPITZ"
+      ]
+    },
+    {
+      "id": "aimyon-nagoya-20270605",
+      "region": "other",
+      "regionLabel": "나고야",
+      "city": "nagoya",
+      "month": "2027-06",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "dateLabel": "2027.6.5(토)–6.6(일)",
+      "artist": "Aimyon",
+      "artistKo": "아이묭",
+      "artistJa": "あいみょん",
+      "titleKo": "아이묭 투어 2027 – cosmic % –",
+      "titleJa": "AIMYON TOUR 2027 – cosmic % –",
+      "venueKo": "클로코군 홀 (일본가이시홀)",
+      "venueJa": "クロコくんホール (旧日本ガイシホール)",
+      "venueQuery": "Nippon Gaishi Hall Nagoya Japan",
+      "searchQuery": "Nippon Gaishi Hall Nagoya Japan",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-06-05",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-06-06",
+          "open": "16:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "지정석 ¥10,000",
+      "priceJa": "指定席 ￥10,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.aimyong.net/feature/cosmic_percent",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Aimyon"
+      ]
+    },
+    {
+      "id": "aska-ig-arena-20270605",
+      "region": "other",
+      "regionLabel": "나고야",
+      "city": "nagoya",
+      "month": "2027-06",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "dateLabel": "2027.6.5(토)–6.6(일)",
+      "artist": "ASKA",
+      "artistKo": "ASKA",
+      "artistJa": "ASKA",
+      "titleKo": "ASKA 콘서트 투어 2027 “Lock-on” PLUS in ARENA",
+      "titleJa": "ASKA CONCERT TOUR 2027 “Lock-on” PLUS in ARENA",
+      "venueKo": "IG 아레나",
+      "venueJa": "IGアリーナ",
+      "venueQuery": "IG Arena Nagoya Japan",
+      "searchQuery": "IG Arena Nagoya Japan",
+      "openTime": "16:00",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-06-05",
+          "open": "16:00",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-06-06",
+          "open": "15:00",
+          "start": "16:30"
+        }
+      ],
+      "priceKo": "아레나 SS석 ¥19,800 / S석 ¥16,500 / A석 ¥12,100 / B석 ¥8,800",
+      "priceJa": "アリーナSS席 ￥19,800 / S席 ￥16,500 / A席 ￥12,100 / B席 ￥8,800",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.fellows.tokyo/feature/lock_on_plus_2027",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "ASKA"
+      ]
+    },
+    {
+      "id": "sidem-shiny-yokohama-20270605",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-06",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "dateLabel": "2027.6.5(토)–6.6(일)",
+      "artist": "THE IDOLM@STER SideM × SHINY COLORS",
+      "artistKo": "아이돌마스터 SideM × SHINY COLORS",
+      "artistJa": "THE IDOLM@STER SideM × SHINY COLORS",
+      "titleKo": "아이돌마스터 SideM × SHINY COLORS SPARKLE SHOWDOWN",
+      "titleJa": "THE IDOLM@STER SideM × SHINY COLORS SPARKLE SHOWDOWN",
+      "venueKo": "요코하마 아레나",
+      "venueJa": "横浜アリーナ",
+      "venueQuery": "Yokohama Arena Japan",
+      "searchQuery": "Yokohama Arena Japan",
+      "openTime": "",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-06-05",
+          "open": "",
+          "start": "17:30"
+        },
+        {
+          "date": "2027-06-06",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/information/",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "THE IDOLM@STER SideM × SHINY COLORS"
+      ]
+    },
+    {
+      "id": "tamaki-karena-20270608",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-06",
+      "start": "2027-06-08",
+      "end": "2027-06-09",
+      "dateLabel": "2027.6.8(화)–6.9(수)",
+      "artist": "Koji Tamaki",
+      "artistKo": "타마키 코지",
+      "artistJa": "玉置浩二",
+      "titleKo": "빌보드 클래식스 타마키 코지 레전더리 심포닉 콘서트 2027 “운명”",
+      "titleJa": "billboard classics 玉置浩二 LEGENDARY SYMPHONIC CONCERT 2027 “運命”",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-06-08",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-06-09",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "https://l-tike.com/tamaki2027-bbc/",
+      "sourceUrl": "https://l-tike.com/tamaki2027-bbc/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Koji Tamaki"
+      ]
+    },
+    {
+      "id": "radiohead-saitama-20270608",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-06",
+      "start": "2027-06-08",
+      "end": "2027-06-13",
+      "dateLabel": "2027.6.8(화)–6.13(일)",
+      "artist": "RADIOHEAD",
+      "artistKo": "레이디오헤드",
+      "artistJa": "RADIOHEAD",
+      "titleKo": "RADIOHEAD JAPAN 2027",
+      "titleJa": "RADIOHEAD JAPAN 2027",
+      "venueKo": "사이타마 슈퍼 아레나",
+      "venueJa": "さいたまスーパーアリーナ",
+      "venueQuery": "Saitama Super Arena Japan",
+      "searchQuery": "Saitama Super Arena Japan",
+      "openTime": "",
+      "startTime": "19:00",
+      "schedule": [
+        {
+          "date": "2027-06-08",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-06-09",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-06-11",
+          "open": "",
+          "start": "19:00"
+        },
+        {
+          "date": "2027-06-12",
+          "open": "",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-06-13",
+          "open": "",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.saitama-arena.co.jp/schedule/2027/06/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "RADIOHEAD"
+      ]
+    },
+    {
+      "id": "sakanaction-tokyo-20270612",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-06",
+      "start": "2027-06-12",
+      "end": "2027-06-13",
+      "dateLabel": "2027.6.12(토)–6.13(일)",
+      "artist": "Sakanaction",
+      "artistKo": "사카낙션",
+      "artistJa": "サカナクション",
+      "titleKo": "사카낙션 SAKANAQUARIUM “이십”",
+      "titleJa": "SAKANAQUARIUM “二十”",
+      "venueKo": "도쿄돔",
+      "venueJa": "東京ドーム",
+      "venueQuery": "Tokyo Dome Bunkyo Japan",
+      "searchQuery": "Tokyo Dome Bunkyo Japan",
+      "openTime": "16:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-06-12",
+          "open": "16:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-06-13",
+          "open": "16:00",
+          "start": "18:00"
+        }
+      ],
+      "priceKo": "20주년 스페셜 티켓 ¥20,000 / S 지정 ¥13,700 / A 지정 ¥9,900 / B 지정 ¥6,500",
+      "priceJa": "二十周年スペシャルチケット ￥20,000 / S指定 ￥13,700 / A指定 ￥9,900 / B指定 ￥6,500",
+      "ticketUrl": "",
+      "sourceUrl": "https://sakanaction.jp/feature/sakanaquarium20",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Sakanaction"
+      ]
+    },
+    {
+      "id": "sing-like-talking-festivalhall-20270615",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-06",
+      "start": "2027-06-15",
+      "end": "2027-06-15",
+      "dateLabel": "2027.6.15(화)",
+      "artist": "SING LIKE TALKING",
+      "artistKo": "SING LIKE TALKING",
+      "artistJa": "SING LIKE TALKING",
+      "titleKo": "SING LIKE TALKING “THE FINAL” Dedicated to 니시무라 도모히코",
+      "titleJa": "SING LIKE TALKING “THE FINAL” Dedicated to 西村智彦",
+      "venueKo": "페스티벌홀",
+      "venueJa": "フェスティバルホール",
+      "venueQuery": "Festival Hall Osaka Japan",
+      "searchQuery": "Festival Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:30",
+      "schedule": [
+        {
+          "date": "2027-06-15",
+          "open": "",
+          "start": "17:30"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.festivalhall.jp/events/calendar/2027/06/",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SING LIKE TALKING"
+      ]
+    },
+    {
+      "id": "mga-ceremony-karena-20270616",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-06",
+      "start": "2027-06-16",
+      "end": "2027-06-17",
+      "dateLabel": "2027.6.16(수)–6.17(목)",
+      "artist": "Mrs. GREEN APPLE",
+      "artistKo": "Mrs. GREEN APPLE",
+      "artistJa": "Mrs. GREEN APPLE",
+      "titleKo": "Mrs. GREEN APPLE presents “CEREMONY” 2027",
+      "titleJa": "Mrs. GREEN APPLE presents『CEREMONY』2027",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-06-16",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-06-17",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://mrsgreenapple.com/news/detail/22868",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Mrs. GREEN APPLE"
+      ]
+    },
+    {
+      "id": "aska-osaka-20270619",
+      "region": "osaka",
+      "regionLabel": "오사카",
+      "city": "osaka",
+      "month": "2027-06",
+      "start": "2027-06-19",
+      "end": "2027-06-20",
+      "dateLabel": "2027.6.19(토)–6.20(일)",
+      "artist": "ASKA",
+      "artistKo": "ASKA",
+      "artistJa": "ASKA",
+      "titleKo": "ASKA 콘서트",
+      "titleJa": "ASKA コンサート",
+      "venueKo": "오사카조 홀",
+      "venueJa": "大阪城ホール",
+      "venueQuery": "Osaka-jo Hall Osaka Japan",
+      "searchQuery": "Osaka-jo Hall Osaka Japan",
+      "openTime": "",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-06-19",
+          "open": "",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-06-20",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.osaka-johall.com/event/?ym=202706",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "ASKA"
+      ]
+    },
+    {
+      "id": "hana-kobe-20270619",
+      "region": "kobe",
+      "regionLabel": "고베",
+      "city": "kobe",
+      "month": "2027-06",
+      "start": "2027-06-19",
+      "end": "2027-06-20",
+      "dateLabel": "2027.6.19(토)–6.20(일)",
+      "artist": "HANA",
+      "artistKo": "HANA",
+      "artistJa": "HANA",
+      "titleKo": "HANA 라이브 투어 2027 “Born to Bloom Ⅱ”",
+      "titleJa": "HANA Arena Tour 2027 “Born to Bloom Ⅱ”",
+      "venueKo": "GLION 아레나 고베",
+      "venueJa": "GLION ARENA KOBE",
+      "venueQuery": "GLION Arena Kobe Japan",
+      "searchQuery": "GLION Arena Kobe Japan",
+      "openTime": "16:00",
+      "startTime": "17:00",
+      "schedule": [
+        {
+          "date": "2027-06-19",
+          "open": "16:00",
+          "start": "17:00"
+        },
+        {
+          "date": "2027-06-20",
+          "open": "15:00",
+          "start": "16:00"
+        }
+      ],
+      "priceKo": "SS 지정석 ¥18,000 / 일반 지정석 ¥13,000 / 착석 지정석 ¥13,000",
+      "priceJa": "SS指定席 ￥18,000 / 一般指定席 ￥13,000 / 着席指定席 ￥13,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://hana.b-rave.tokyo/tour/borntobloom2/",
+      "targetType": "idol",
+      "nook": true,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "HANA"
+      ]
+    },
+    {
+      "id": "nijigasaki-belluna-20270619",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-06",
+      "start": "2027-06-19",
+      "end": "2027-06-20",
+      "dateLabel": "2027.6.19(토)–6.20(일)",
+      "artist": "Nijigasaki School Idol Club",
+      "artistKo": "니지가사키 학원 스쿨아이돌 동호회",
+      "artistJa": "虹ヶ咲学園スクールアイドル同好会",
+      "titleKo": "러브라이브! 니지가사키 9th Live! School Idol GPX ～무지개의 약속～",
+      "titleJa": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 9th Live! School Idol GPX ～虹の約束～",
+      "venueKo": "베루나 돔",
+      "venueJa": "ベルーナドーム",
+      "venueQuery": "Belluna Dome Tokorozawa Japan",
+      "searchQuery": "Belluna Dome Tokorozawa Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-06-19",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-06-20",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Nijigasaki School Idol Club"
+      ]
+    },
+    {
+      "id": "sekaiowari-tokyo-20270619",
+      "region": "tokyo",
+      "regionLabel": "도쿄",
+      "city": "tokyo",
+      "month": "2027-06",
+      "start": "2027-06-19",
+      "end": "2027-06-20",
+      "dateLabel": "2027.6.19(토)–6.20(일)",
+      "artist": "SEKAI NO OWARI",
+      "artistKo": "세카이노 오와리",
+      "artistJa": "SEKAI NO OWARI",
+      "titleKo": "SEKAI NO OWARI 아레나 투어 2027 “Thunder”",
+      "titleJa": "SEKAI NO OWARI ARENA TOUR 2027「Thunder」",
+      "venueKo": "요요기 국립경기장 제1체육관",
+      "venueJa": "国立代々木競技場 第一体育館",
+      "venueQuery": "Yoyogi National Gymnasium Tokyo",
+      "searchQuery": "Yoyogi National Gymnasium Tokyo",
+      "openTime": "17:00",
+      "startTime": "18:00",
+      "schedule": [
+        {
+          "date": "2027-06-19",
+          "open": "17:00",
+          "start": "18:00"
+        },
+        {
+          "date": "2027-06-20",
+          "open": "16:00",
+          "start": "17:00"
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://sekainoowari.jp/info/2026/12/11/7918/",
+      "targetType": "artist",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "SEKAI NO OWARI"
+      ]
+    },
+    {
+      "id": "aimyon-kobe-20270622",
+      "region": "kobe",
+      "regionLabel": "고베",
+      "city": "kobe",
+      "month": "2027-06",
+      "start": "2027-06-22",
+      "end": "2027-06-23",
+      "dateLabel": "2027.6.22(화)–6.23(수)",
+      "artist": "Aimyon",
+      "artistKo": "아이묭",
+      "artistJa": "あいみょん",
+      "titleKo": "아이묭 투어 2027 – cosmic % –",
+      "titleJa": "AIMYON TOUR 2027 – cosmic % –",
+      "venueKo": "GLION 아레나 고베",
+      "venueJa": "GLION ARENA KOBE",
+      "venueQuery": "GLION Arena Kobe Japan",
+      "searchQuery": "GLION Arena Kobe Japan",
+      "openTime": "17:30",
+      "startTime": "18:30",
+      "schedule": [
+        {
+          "date": "2027-06-22",
+          "open": "17:30",
+          "start": "18:30"
+        },
+        {
+          "date": "2027-06-23",
+          "open": "17:30",
+          "start": "18:30"
+        }
+      ],
+      "priceKo": "지정석 ¥10,000",
+      "priceJa": "指定席 ￥10,000",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.aimyong.net/feature/cosmic_percent",
+      "targetType": "artist",
+      "nook": true,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "Aimyon"
+      ]
+    },
+    {
+      "id": "candytune-saitama-20270626",
+      "region": "tokyo",
+      "regionLabel": "사이타마",
+      "city": "saitama",
+      "month": "2027-06",
+      "start": "2027-06-26",
+      "end": "2027-06-27",
+      "dateLabel": "2027.6.26(토)–6.27(일)",
+      "artist": "CANDY TUNE",
+      "artistKo": "CANDY TUNE",
+      "artistJa": "CANDY TUNE",
+      "titleKo": "CANDY TUNE 4주년 기념 라이브 2027",
+      "titleJa": "CANDY TUNE 4th ANNIVERSARY LIVE 2027",
+      "venueKo": "사이타마 슈퍼 아레나",
+      "venueJa": "さいたまスーパーアリーナ",
+      "venueQuery": "Saitama Super Arena Japan",
+      "searchQuery": "Saitama Super Arena Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-06-26",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-06-27",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://www.saitama-arena.co.jp/schedule/2027/06/",
+      "targetType": "idol",
+      "nook": false,
+      "cat": "jidol",
+      "catLabel": "일본 아이돌",
+      "lineup": [
+        "CANDY TUNE"
+      ]
+    },
+    {
+      "id": "million-live-karena-20270626",
+      "region": "tokyo",
+      "regionLabel": "요코하마",
+      "city": "yokohama",
+      "month": "2027-06",
+      "start": "2027-06-26",
+      "end": "2027-06-27",
+      "dateLabel": "2027.6.26(토)–6.27(일)",
+      "artist": "765 MILLIONSTARS",
+      "artistKo": "765 MILLIONSTARS",
+      "artistJa": "765 MILLIONSTARS",
+      "titleKo": "아이돌마스터 밀리언 라이브! 밀리시타 10주년 기념 라이브",
+      "titleJa": "THE IDOLM@STER MILLION LIVE! ミリシタ10周年記念ライブ",
+      "venueKo": "K아레나 요코하마",
+      "venueJa": "Kアリーナ横浜",
+      "venueQuery": "K-Arena Yokohama Japan",
+      "searchQuery": "K-Arena Yokohama Japan",
+      "openTime": "",
+      "startTime": "",
+      "schedule": [
+        {
+          "date": "2027-06-26",
+          "open": "",
+          "start": ""
+        },
+        {
+          "date": "2027-06-27",
+          "open": "",
+          "start": ""
+        }
+      ],
+      "priceKo": "",
+      "priceJa": "",
+      "ticketUrl": "",
+      "sourceUrl": "https://idolmaster-official.jp/news/01_19883.html",
+      "targetType": "character",
+      "nook": false,
+      "cat": "oshi",
+      "catLabel": "오시카츠",
+      "lineup": [
+        "765 MILLIONSTARS"
+      ]
+    }
+  ]
+}

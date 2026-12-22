@@ -1340,17 +1340,17 @@
         <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
       </div>
       <!-- OSHISTE_FILTERS_HTML -->
-      <div class="filter-strip" id="gender-filters" role="group" aria-label="성별 필터">
-        <span class="filter-lbl" data-ko="성별" data-ja="性別">성별</span>
-        <button class="chip multi" type="button" data-gender="female" data-ko="여성" data-ja="女性">여성</button>
-        <button class="chip multi" type="button" data-gender="male" data-ko="남성" data-ja="男性">남성</button>
-        <button class="chip multi" type="button" data-gender="mixed" data-ko="혼성" data-ja="混成">혼성</button>
+      <div class="filter-strip" id="format-filters" role="group" aria-label="형식 필터">
+        <span class="filter-lbl" data-ko="형식" data-ja="形式">형식</span>
+        <button class="chip multi" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
+        <button class="chip multi" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
+        <button class="chip multi" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
       </div>
       <div class="filter-strip" id="target-filters" role="group" aria-label="대상 구분 필터">
         <span class="filter-lbl" data-ko="대상" data-ja="対象">대상</span>
         <button class="chip multi" type="button" data-target="idol" data-ko="실재 아이돌" data-ja="実在アイドル">실재 아이돌</button>
-        <button class="chip multi soon" type="button" data-target="character" data-empty="1" data-ko="2.5차원·애니 (준비 중)" data-ja="2.5次元・アニメ（準備中）">2.5차원·애니 (준비 중)</button>
-        <button class="chip multi soon" type="button" data-target="celebrity" data-empty="1" data-ko="배우·셀럽 (준비 중)" data-ja="俳優・芸能人（準備中）">배우·셀럽 (준비 중)</button>
+        <button class="chip multi" type="button" data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト">가수·아티스트</button>
+        <button class="chip multi" type="button" data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ">2.5D·애니</button>
       </div>
       <!-- /OSHISTE_FILTERS_HTML -->
       <div class="filter-strip" id="source-filters" role="group" aria-label="자동 수집 포함">
@@ -1565,7 +1565,7 @@
     let includeAuto = true;
     let includeUser = true;
     let activeQuick = "";
-    const activeGenders = new Set();
+    const activeFormats = new Set();
     const activeTargets = new Set();
     let activeMonth = "";
     {
@@ -1596,7 +1596,7 @@
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
       if (!ignoreMonth && activeMonth && (card.dataset.month || "") !== activeMonth) return false;
-      if (!matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (!matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
@@ -1647,8 +1647,8 @@
 
     // 필터 칩 실시간 건수 — 월별 탭처럼 '다른 활성 필터'를 반영한다.
     //  카테고리·지역·빠른 날짜(오늘/주말)·대상 칩은 그 축(axis)만 빼고 나머지 필터 + 해당 값으로,
-    //  성별(다중 선택) 칩은 성별 축을 빼고 나머지 필터 + 그 성별 값을 가진 카드로 센다.
-    const CHIP_COUNT_SELECTOR = "#cat-filters [data-cat], #region-filters [data-region], #gender-filters [data-gender], #quick-filters [data-quick], #target-filters [data-target]:not([disabled])";
+    //  형식(단독/합동/페스티벌, 다중 선택) 칩은 형식 축을 빼고 나머지 필터 + 그 형식 값을 가진 카드로 센다.
+    const CHIP_COUNT_SELECTOR = "#cat-filters [data-cat], #region-filters [data-region], #format-filters [data-format], #quick-filters [data-quick], #target-filters [data-target]:not([disabled])";
 
     function cardMatchesChipCount(card, kind, value) {
       const fav = isFav(card.dataset.id);
@@ -1661,7 +1661,7 @@
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
       if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
-      if (kind !== "gender" && !matchFilterSet(card.dataset.gender, activeGenders)) return false;
+      if (kind !== "format" && !matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (kind !== "target" && !matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       if (kind !== "quick" && !quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
@@ -1669,8 +1669,8 @@
         if (value !== "all" && card.dataset.cat !== value) return false;
       } else if (kind === "region") {
         if (card.dataset.region !== value) return false;
-      } else if (kind === "gender") {
-        if (!matchFilterSet(card.dataset.gender, new Set([value]))) return false;
+      } else if (kind === "format") {
+        if (!matchFilterSet(card.dataset.format, new Set([value]))) return false;
       } else if (kind === "target") {
         if (!matchFilterSet(card.dataset.target || "idol", new Set([value]))) return false;
       } else if (kind === "quick") {
@@ -1699,7 +1699,7 @@
         let kind, value;
         if (chip.dataset.cat !== undefined) { kind = "cat"; value = chip.dataset.cat; }
         else if (chip.dataset.region !== undefined) { kind = "region"; value = chip.dataset.region; }
-        else if (chip.dataset.gender !== undefined) { kind = "gender"; value = chip.dataset.gender; }
+        else if (chip.dataset.format !== undefined) { kind = "format"; value = chip.dataset.format; }
         else if (chip.dataset.quick !== undefined) { kind = "quick"; value = chip.dataset.quick; }
         else { kind = "target"; value = chip.dataset.target; }
         cnt.textContent = String(cards.filter(c => cardMatchesChipCount(c, kind, value)).length);
@@ -1725,7 +1725,7 @@
       });
     }
 
-    bindMultiFilter("gender-filters", "gender", activeGenders);
+    bindMultiFilter("format-filters", "format", activeFormats);
     bindMultiFilter("target-filters", "target", activeTargets);
 
     // 오늘 / 이번 주말 원탭 필터 — 다시 누르면 해제, 다른 필터와 AND 결합
@@ -2155,6 +2155,8 @@
           "교토": "京都",
           "사이타마": "埼玉",
           "지바": "千葉",
+          "치바": "千葉",
+          "삿포로": "札幌",
           "🔥 동시 개최": "🔥 同日開催",
           "날짜 · 기간": "日程・期間",
           "날짜": "日程",
@@ -2203,6 +2205,7 @@
           "京都": "교토",
           "埼玉": "사이타마",
           "千葉": "지바",
+          "札幌": "삿포로",
           "🔥 同日開催": "🔥 동시 개최",
           "日程・期間": "날짜 · 기간",
           "日程": "날짜",
