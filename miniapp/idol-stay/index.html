@@ -1189,12 +1189,6 @@
         <button class="chip multi" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
         <button class="chip multi" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
       </div>
-      <div class="filter-strip" id="target-filters" role="group" aria-label="대상 구분 필터">
-        <span class="filter-lbl" data-ko="대상" data-ja="対象">대상</span>
-        <button class="chip multi" type="button" data-target="idol" data-ko="실재 아이돌" data-ja="実在アイドル">실재 아이돌</button>
-        <button class="chip multi" type="button" data-target="artist" data-ko="가수·아티스트" data-ja="アーティスト">가수·아티스트</button>
-        <button class="chip multi" type="button" data-target="character" data-ko="2.5D·애니" data-ja="2.5次元・アニメ">2.5D·애니</button>
-      </div>
       <!-- /OSHISTE_FILTERS_HTML -->
     </section>
 
@@ -4503,7 +4497,6 @@
     let activeRegion = "all";
     let searchTerm = "";
     const activeFormats = new Set();
-    const activeTargets = new Set();
     let activeMonth = "";
     {
       const mt = document.getElementById("month-tabs");
@@ -4533,7 +4526,6 @@
       if (activeRegion !== "all" && activeRegion !== "nook" && card.dataset.region !== activeRegion) return false;
       if (!ignoreMonth && activeMonth && (card.dataset.month || "") !== activeMonth) return false;
       if (!matchFilterSet(card.dataset.format, activeFormats)) return false;
-      if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       return true;
     }
@@ -4600,7 +4592,6 @@
     }
 
     bindMultiFilter("format-filters", "format", activeFormats);
-    bindMultiFilter("target-filters", "target", activeTargets);
 
     {
       const mt = document.getElementById("month-tabs");
@@ -4660,7 +4651,6 @@
       if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
       if (kind !== "region" && activeRegion !== "all" && activeRegion !== "nook" && card.dataset.region !== activeRegion) return false;
       if (kind !== "format" && !matchFilterSet(card.dataset.format, activeFormats)) return false;
-      if (!matchFilterSet(card.dataset.target || "idol", activeTargets)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
       if (kind === "cat") {
         if (value !== "all" && card.dataset.cat !== value) return false;

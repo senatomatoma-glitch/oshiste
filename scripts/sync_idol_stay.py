@@ -3603,7 +3603,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
                               city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
     venue_map = ('\n              ' + map_chip) if map_chip else ""
-    # 🏟️ 회장 가이드 칩 — 주요 12개 회장과 정확히 일치하는 카드에만 venues.html#<slug> 로 연결.
+    # 🏟️ 회장 가이드 칩 — 주요 20개 회장과 정확히 일치하는 카드에만 venues.html#<slug> 로 연결.
     guide_slug = "" if mini else venue_guide_slug(ev.get("venue"), _ev_ja(ev, "venueJa"), ev.get("venueJa"))
     if guide_slug:
         venue_map += ('\n              <a class="venue-guide-link meta-map" href="venues.html#%s" '
@@ -3871,7 +3871,7 @@ def build_planner_doc(events: list, now: datetime.datetime) -> dict:
 
 
 # --------------------------------------------------------------------------- 회장 가이드 칩 · 주목 공연 TOP 10
-# 2번: 주요 회장 원정 가이드 12곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
+# 2번: 주요 회장 원정 가이드 20곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
 #       공연 카드 회장 이름이 이 목록과 '정확히' 같을 때만 🏟️ 가이드 칩을 붙인다(복수 회장 표기는 제외).
 GUIDE_SLUG_VENUES = {
     "kyocera-dome-osaka": ("교세라돔 오사카", "교세라돔 오사카(오사카돔)", "京セラドーム大阪", "京セラドーム大阪(大阪ドーム)"),
@@ -3886,6 +3886,25 @@ GUIDE_SLUG_VENUES = {
     "k-arena-yokohama": ("K아레나 요코하마", "Kアリーナ横浜"),
     "yokohama-arena": ("요코하마 아레나", "横浜アリーナ"),
     "ariake-arena": ("아리아케 아레나", "有明アリーナ"),
+    # ↓ 2026-12-22 추가 8곳 (venue_guides_extra.json)
+    "bigcat": ("BIGCAT (빅캣)", "BIGCAT", "빅캣", "신사이바시 BIGCAT", "心斎橋 BIGCAT", "오사카 BIGCAT"),
+    "namba-hatch": ("난바 Hatch", "난바Hatch", "난바 해치", "なんばHatch", "NAMBA Hatch"),
+    "gorilla-hall-osaka": ("고릴라 홀 오사카 (GORILLA HALL OSAKA)", "고릴라 홀 오사카", "고릴라 홀",
+                           "GORILLA HALL OSAKA", "GORILLA HALL"),
+    "nippon-budokan": ("일본 무도관 (니폰 부도칸)", "일본 무도관", "니폰 부도칸", "日本武道館", "Nippon Budokan"),
+    "gmo-arena-saitama": ("GMO 아레나 사이타마 (구 사이타마 슈퍼아레나)", "GMO 아레나 사이타마", "GMO아레나 사이타마",
+                          "GMOアリーナさいたま", "GMOアリーナさいたま（さいたまスーパーアリーナ）",
+                          "사이타마 슈퍼 아레나", "사이타마 슈퍼아레나", "さいたまスーパーアリーナ"),
+    "mizuho-paypay-dome-fukuoka": ("미즈호 PayPay 돔 후쿠오카", "미즈호 페이페이 돔 후쿠오카", "미즈호 페이페이 돔",
+                                    "후쿠오카 페이페이 돔", "みずほPayPayドーム福岡", "みずほペイペイドーム福岡",
+                                    "福岡PayPayドーム", "みずほPayPayドーム"),
+    "vantelin-dome-nagoya": ("반테린 돔 나고야", "나고야 돔", "バンテリンドーム ナゴヤ", "バンテリンドームナゴヤ",
+                              "ナゴヤドーム"),
+    "makuhari-messe": ("마쿠하리 멧세", "마쿠하리멧세", "마쿠하리 이벤트홀", "마쿠하리멧세 이벤트홀",
+                       "마쿠하리 멧세 국제전시장 1~11홀·이벤트홀", "마쿠하리 멧세 마쿠하리 이벤트홀",
+                       "幕張メッセ", "幕張イベントホール", "幕張メッセ イベントホール",
+                       "幕張メッセ 幕張イベントホール", "幕張メッセ 国際展示場1～11ホール・イベントホール",
+                       "Makuhari Messe"),
 }
 
 

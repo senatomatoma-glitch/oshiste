@@ -1,5 +1,5 @@
 /* 오시스테 — 주요 회장 원정 가이드 (venues.html)
- * data/venue_guides.json(12곳)을 읽어 지역 필터·KO/JA 전환을 처리한다.
+ * data/venue_guides.json(20곳)을 읽어 지역 필터·KO/JA 전환을 처리한다.
  * - 모든 표시 문자열은 레코드의 *Ko / *Ja 필드를 골라 쓰고, KO 칸엔 일본어, JA 칸엔 한글이
  *   섞이지 않는다.
  * - 지도 링크는 공식 주소(addressJa) + 회장명(nameJa)으로 만든 Google Maps 검색 링크.
@@ -15,11 +15,12 @@
 
   var STR = {
     ko: {
-      docTitle: "오시스테 · 주요 회장 원정 가이드 12곳",
-      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마 등 주요 12개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
+      docTitle: "오시스테 · 주요 회장 원정 가이드 20곳",
+      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마 등 주요 20개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
       ariaLang: "언어 전환",
-      regionOsaka: "오사카·간사이",
-      regionTokyo: "도쿄·요코하마",
+      regionKansai: "오사카·간사이",
+      regionShutoken: "도쿄·수도권",
+      regionOther: "나고야·후쿠오카",
       accessTitle: "🚉 최근접역·출구·도보",
       stationNone: "공식 페이지에 역·출구·도보 시간 기재가 없어요. 아래 공식 액세스 페이지에서 확인해 주세요.",
       lockerTitle: "🎒 코인락커·짐 보관",
@@ -39,11 +40,12 @@
       error: "회장 가이드를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘."
     },
     ja: {
-      docTitle: "推しステ · 主要会場遠征ガイド12会場",
-      metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜など主要12会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
+      docTitle: "推しステ · 主要会場遠征ガイド20会場",
+      metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜・日本武道館・GMOアリーナさいたまなど主要20会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
       ariaLang: "言語切替",
-      regionOsaka: "大阪・関西",
-      regionTokyo: "東京・横浜",
+      regionKansai: "大阪・関西",
+      regionShutoken: "東京・首都圏",
+      regionOther: "名古屋・福岡",
       accessTitle: "🚉 最寄駅・出口・徒歩",
       stationNone: "公式ページに駅・出口・徒歩時間の記載がありません。下の公式アクセスページでご確認ください。",
       lockerTitle: "🎒 コインロッカー・荷物預かり",
@@ -95,7 +97,10 @@
     } catch (e) {}
   }
   function bucket(group) {
-    return (group === "tokyo" || group === "yokohama") ? "tokyo" : "osaka";
+    // 오사카·간사이(오사카 10 + 고베 1) / 도쿄·수도권(도쿄·요코하마·사이타마·지바) / 나고야·후쿠오카
+    if (group === "osaka" || group === "kansai") return "kansai";
+    if (group === "tokyo" || group === "yokohama" || group === "saitama" || group === "chiba") return "shutoken";
+    return "other";
   }
   function mapUrl(v) {
     var q = ((v.addressJa || v.addressKo || "") + " " + (v.nameJa || v.nameKo || "")).trim();
@@ -143,7 +148,8 @@
     var address = pick(v, "address", lang);
     var summary = pick(v, "accessSummary", lang);
     var b = bucket(v.group);
-    var regionLbl = b === "tokyo" ? tr.regionTokyo : tr.regionOsaka;
+    var regionLbl = b === "kansai" ? tr.regionKansai : (b === "shutoken" ? tr.regionShutoken : tr.regionOther);
+    var regionCls = b === "kansai" ? "pill-osaka" : (b === "shutoken" ? "pill-tokyo" : "pill-other");
 
     var stations = Array.isArray(v.stations) ? v.stations : [];
     var stationHtml = stations.map(function (s) { return stationRow(s, lang, tr); }).join("");
@@ -201,7 +207,7 @@
       '<div class="venue-head">' +
         '<div class="venue-title-row">' +
           '<h2 class="venue-name">' + esc(name) + "</h2>" +
-          '<span class="pill ' + (b === "tokyo" ? "pill-tokyo" : "pill-osaka") + '">' + esc(regionLbl) + "</span>" +
+          '<span class="pill ' + regionCls + '">' + esc(regionLbl) + "</span>" +
         "</div>" +
         (alias ? '<p class="venue-alias">' + esc(alias) + "</p>" : "") +
         '<p class="venue-address">' + esc(address) + "</p>" +

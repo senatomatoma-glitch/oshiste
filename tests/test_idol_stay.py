@@ -951,6 +951,12 @@ class H1EventsTests(unittest.TestCase):
         self.assertIn('data-format="fes"', mini)
         self.assertIn("activeFormats", mini)
         self.assertNotIn("activeGenders", mini)
+        # 미니앱도 옛 대상(#target-filters) 행·로직 제거 — 카테고리 칩 실시간 건수는 유지
+        self.assertNotIn('id="target-filters"', mini)
+        self.assertNotIn("target-filters", mini)
+        self.assertNotIn("activeTargets", mini)
+        self.assertIn('id="cat-filters"', mini)
+        self.assertIn("updateChipCounts", mini)
 
     def test_built_page_has_new_months_and_targets(self):
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")

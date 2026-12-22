@@ -78,10 +78,14 @@ test('venues.js STR: KO 에 일본어 0건, JA 에 한글 0건', () => {
 });
 
 test('venues.js 지역 버킷·지도 링크·언어 필드 선택', () => {
-  assert.equal(venues.bucket('osaka'), 'osaka');
-  assert.equal(venues.bucket('kansai'), 'osaka');
-  assert.equal(venues.bucket('tokyo'), 'tokyo');
-  assert.equal(venues.bucket('yokohama'), 'tokyo');
+  assert.equal(venues.bucket('osaka'), 'kansai');
+  assert.equal(venues.bucket('kansai'), 'kansai');
+  assert.equal(venues.bucket('tokyo'), 'shutoken');
+  assert.equal(venues.bucket('yokohama'), 'shutoken');
+  assert.equal(venues.bucket('saitama'), 'shutoken');
+  assert.equal(venues.bucket('chiba'), 'shutoken');
+  assert.equal(venues.bucket('nagoya'), 'other');
+  assert.equal(venues.bucket('fukuoka'), 'other');
 
   const url = venues.mapUrl({ addressJa: '〒550-0023 大阪市西区千代崎3-中2-1', nameJa: '京セラドーム大阪' });
   assert.ok(url.startsWith('https://www.google.com/maps/search/?api=1&query='));
