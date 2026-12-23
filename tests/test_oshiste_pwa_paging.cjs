@@ -158,9 +158,12 @@ test('pager: 언어 라벨 KO/JA + 언어 전환 시 버튼 문구 갱신', () =
   assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
 });
 
-test('생성 페이지: pager·content-visibility·586장 카드 유지', () => {
+test('생성 페이지: pager·content-visibility·카드 DOM 유지', () => {
   const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
-  assert.equal(cards.length, 586);
+  // 카드 수 = 공개 이벤트(플래너 JSON) 수 — 매일 수집·날짜 롤오프로 변하는 수치라 고정하지 않는다
+  const planner = JSON.parse(read('data/idol_planner_events.json'));
+  assert.equal(cards.length, planner.events.length);
+  assert.ok(cards.length >= 200);
   assert.ok(PAGE.includes('id="pager"'));
   assert.ok(PAGE.includes('id="load-more"'));
   assert.ok(PAGE.includes('data-ko="더 보기" data-ja="もっと見る"'));

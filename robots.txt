@@ -1,43 +1,42 @@
 # robots.txt — https://oshiste.com/robots.txt
 #
-# 참고 1: GitHub Pages 프로젝트 사이트라서 이 파일은 호스트 루트(/robots.txt)가 아닌
-#         /oshiste/ 아래에 있다. 검색엔진은 호스트 루트의 robots.txt만 읽으므로,
-#         실제 색인 제어는 각 페이지의 <meta name="robots" content="index,follow">와
-#         Search Console sitemap 제출로 한다.
-# 참고 2: Disallow는 보안 장치가 아니다. 공개 저장소이므로 비밀 값·개인정보는
-#         파일 자체에 두지 않는다.
+# 커스텀 도메인 전환(2026-12-23)으로 사이트가 https://oshiste.com/ 루트에서 제공된다.
+# 모든 경로는 프로젝트 사이트 시절의 접두사 없이 루트 기준으로 적는다.
+#
+# 참고: Disallow는 보안 장치가 아니다. 공개 저장소이므로 비밀 값·개인정보는
+#       파일 자체에 두지 않는다.
 
 User-agent: *
 # 오시스테 공개 페이지만 허용
-# 루트(/oshiste/)는 idol-stay.html로 즉시 이동하는 index.html만 공개
-Allow: /oshiste/$
-Allow: /oshiste/index.html
-Allow: /oshiste/idol-stay.html
-Allow: /oshiste/planner.html
-Allow: /oshiste/venues.html
-Allow: /oshiste/top.html
-Allow: /oshiste/board.html
-Allow: /oshiste/oshi-board.html
-Allow: /oshiste/shop.html
-Allow: /oshiste/groupbuy.html
-Allow: /oshiste/ads.html
-Allow: /oshiste/anniversary.html
-Allow: /oshiste/legal.html
-Allow: /oshiste/sitemap.xml
-Allow: /oshiste/manifest.webmanifest
-Allow: /oshiste/assets/
+# 루트(/)는 idol-stay.html로 즉시 이동하는 index.html만 공개
+Allow: /$
+Allow: /index.html
+Allow: /idol-stay.html
+Allow: /planner.html
+Allow: /venues.html
+Allow: /top.html
+Allow: /board.html
+Allow: /oshi-board.html
+Allow: /shop.html
+Allow: /groupbuy.html
+Allow: /ads.html
+Allow: /anniversary.html
+Allow: /legal.html
+Allow: /sitemap.xml
+Allow: /manifest.webmanifest
+Allow: /assets/
 # 공개 데이터 JSON (data/ 전체가 공개용)
-Allow: /oshiste/data/
+Allow: /data/
 
 # 공개 대상 외 경로는 기본 차단 (위 Allow의 더 긴 경로가 우선)
-Disallow: /oshiste/
+Disallow: /
 
 # 공개 페이지가 아닌 경로 명시
-Disallow: /oshiste/config/
-Disallow: /oshiste/scripts/
-Disallow: /oshiste/tests/
-Disallow: /oshiste/docs/
-Disallow: /oshiste/miniapp/
-Disallow: /oshiste/.github/
+Disallow: /config/
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /docs/
+Disallow: /miniapp/
+Disallow: /.github/
 
 Sitemap: https://oshiste.com/sitemap.xml

@@ -164,6 +164,6 @@ test('기존 페이지: 오시 게시판 링크와 board.html i18n 키가 있다
                       'top.html', 'shop.html', 'groupbuy.html', 'ads.html', 'legal.html']) {
     assert.ok(read(page).includes('href="oshi-board.html"'), page);
   }
-  assert.ok(read('robots.txt').includes('Allow: /oshiste/oshi-board.html'));
+  assert.ok(read('robots.txt').includes('Allow: /oshi-board.html'));
   assert.ok(read('sitemap.xml').includes('https://oshiste.com/oshi-board.html'));
 });

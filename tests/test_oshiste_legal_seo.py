@@ -41,16 +41,23 @@ def parse_robots():
     return rules
 
 
+def _robots_match(rule: str, path: str) -> bool:
+    """robots 규칙 매칭 — 끝의 '$'는 경로 끝 고정(정확 일치)."""
+    if rule.endswith("$"):
+        return path == rule[:-1]
+    return path.startswith(rule)
+
+
 def robots_allows(rules, path: str) -> bool:
     """Longest-prefix match, Allow wins ties (RFC 9309)."""
     best_len = -1
     verdict = True
     for rule in rules["allow"]:
-        if path.startswith(rule) and len(rule) >= best_len:
+        if _robots_match(rule, path) and len(rule) >= best_len:
             best_len = len(rule)
             verdict = True
     for rule in rules["disallow"]:
-        if path.startswith(rule) and len(rule) > best_len:
+        if _robots_match(rule, path) and len(rule) > best_len:
             best_len = len(rule)
             verdict = False
     return verdict
@@ -273,26 +280,28 @@ class RobotsSitemapTests(unittest.TestCase):
         self.assertIn('href="idol-stay.html" lang="ja"', html)
         # 루트/index.html이 robots.txt의 Disallow에 막히지 않아야 한다.
         rules = parse_robots()
-        self.assertTrue(robots_allows(rules, "/oshiste/index.html"))
+        self.assertTrue(robots_allows(rules, "/"))
+        self.assertTrue(robots_allows(rules, "/index.html"))
 
     def test_robots_allows_only_public_oshite_and_blocks_internal(self):
         rules = parse_robots()
         self.assertIn("*", rules["agents"])
         self.assertIn(BASE + "sitemap.xml", rules["sitemap"])
+        # 커스텀 도메인(https://oshiste.com/) 루트 기준 경로 — 프로젝트 사이트 접두사(/oshiste/) 금지
+        self.assertNotIn("/oshiste/", read("robots.txt"))
         for page in PUBLIC_PAGES:
-            self.assertTrue(robots_allows(rules, "/oshiste/" + page), page)
+            self.assertTrue(robots_allows(rules, "/" + page), page)
         for data in ("data/board.json", "data/shop.json", "data/groupbuys.json",
                      "data/idol_availability.json", "data/idol_events.json",
                      "data/idol_events_auto.json", "data/idol_teams.json"):
-            self.assertTrue(robots_allows(rules, "/oshiste/" + data), data)
-        self.assertTrue(robots_allows(rules, "/oshiste/assets/oshiste-mark.png"))
+            self.assertTrue(robots_allows(rules, "/" + data), data)
+        self.assertTrue(robots_allows(rules, "/assets/oshiste-mark.png"))
         for private in ("config/nook_listings.json", "scripts/sync_idol_stay.py",
                         "tests/test_idol_stay.py", "docs/board-sync.md",
                         "miniapp/idol-stay/index.html", ".github/workflows/oshiste-sync.yml"):
-            self.assertFalse(robots_allows(rules, "/oshiste/" + private), private)
+            self.assertFalse(robots_allows(rules, "/" + private), private)
         joined = "\n".join(rules["disallow"])
-        for named in ("/oshiste/config/", "/oshiste/scripts/", "/oshiste/tests/",
-                      "/oshiste/docs/", "/oshiste/miniapp/", "/oshiste/.github/"):
+        for named in ("/config/", "/scripts/", "/tests/", "/docs/", "/miniapp/", "/.github/"):
             self.assertIn(named, joined)
 
     def test_sitemap_lists_public_pages_with_today_lastmod(self):

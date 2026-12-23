@@ -168,7 +168,7 @@ class AnniversaryCrossNavigationTests(unittest.TestCase):
 
     def test_robots_allows_anniversary(self):
         robots = read("robots.txt")
-        self.assertIn("Allow: /oshiste/anniversary.html", robots)
+        self.assertIn("Allow: /anniversary.html", robots)
 
 
 class AnniversaryDataTests(unittest.TestCase):

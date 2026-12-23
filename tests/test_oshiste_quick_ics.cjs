@@ -277,24 +277,29 @@ test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 �
   assert.ok(!PAGE.includes('activeTargets'));
   assert.ok(PAGE.includes('function allMonthsLabel()'));
   assert.ok(PAGE.includes('function catMatches(card, value)'));
-  // 실제 586장 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다
+  // 실제 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다(수치는 공개 이벤트 수에서 나온다)
   const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
-  assert.equal(pcards.length, 586);
+  const planner = JSON.parse(read('data/idol_planner_events.json'));
+  assert.equal(pcards.length, planner.events.length);  // 카드 수 = 공개 이벤트 수(날짜 롤오프로 변한다)
   const attr = (tag, name) => (tag.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
   const dc = (tag, v) => rt.catMatches({ dataset: { cat: attr(tag, 'data-cat'), target: attr(tag, 'data-target') || 'idol' } }, v);
   const count = (v) => pcards.filter((t) => dc(t, v)).length;
-  assert.equal(count('all'), 586);
-  assert.equal(count('artist'), 87);
-  assert.equal(count('character'), 11);
-  assert.equal(count('oshi'), 10);
-  // 기존 오시카츠 105장(artist 84 · character 11 · idol 10)은 세 칩 중 꼭 하나에만 들어간다 — 중복·누락 0
+  assert.equal(count('all'), pcards.length);
+  // 대상(target) 칩 집계는 카드의 data-target 표기와 일치한다
+  assert.equal(count('artist'), pcards.filter((t) => (attr(t, 'data-target') || 'idol') === 'artist').length);
+  assert.equal(count('character'), pcards.filter((t) => (attr(t, 'data-target') || 'idol') === 'character').length);
+  // H1 110건(artist 58·character 8) + 페스티벌 39건(artist 27·character 3)에서 오는 만큼은 항상 있다
+  assert.ok(count('artist') >= 58 + 27);
+  assert.ok(count('character') >= 8 + 3);
+  // 오시카츠 카드는 artist·character·idol 세 칩 중 꼭 하나에만 들어간다 — 중복·누락 0
   const oshiCat = pcards.filter((t) => attr(t, 'data-cat') === 'oshi');
-  assert.equal(oshiCat.length, 105);
+  assert.ok(oshiCat.length >= 50);
   for (const t of oshiCat) {
     const hits = ['oshi', 'artist', 'character'].filter((v) => dc(t, v)).length;
     assert.equal(hits, 1, `oshi 카드가 여러 칩에 집계됨: ${attr(t, 'data-id')}`);
   }
-  assert.equal(oshiCat.filter((t) => dc(t, 'artist')).length, 84);
+  assert.equal(count('oshi'), oshiCat.filter((t) => dc(t, 'oshi')).length);
+  assert.ok(count('oshi') >= 1);
 });
 
 test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {

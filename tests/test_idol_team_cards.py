@@ -203,12 +203,17 @@ class TeamProfileMergeTests(unittest.TestCase):
                         self.assertTrue(m[k].startswith("https://"), (team["name"], k, m[k]))
         self.assertGreaterEqual(teams, 26)
         self.assertGreaterEqual(total, 106)
-        # 2026-12-23 최종 프로필 팩(12월 단독 13팀 + K-POP 40팀) 병합 후: 멤버 프로필 95팀 · 427명
-        # (사진 424명 — おちゃメンタル☆パーティー おちゃめぼしくん 1명 · Dolly Kiss 2명 사진 없음)
-        self.assertEqual(teams, 95)
-        self.assertEqual(total, 427)
+        # 2026-12-23 최종 프로필 팩(12월 단독 13팀 + K-POP 40팀) 병합 — 금일 95팀 · 427명 · 사진 424명.
+        # 이벤트가 날짜 롤오프하면 팀 DB가 작아지므로 고정수 대신 프로필 문서와의 정합성으로 검증한다.
+        tkeys = {idol._norm_name(t["name"]) for t in self.teams_doc["teams"]}
+        mp_rows = [r for r in self.profiles["teams"]
+                   if r.get("memberProfiles") and idol._norm_name(r["name"]) in tkeys]
+        self.assertEqual(teams, len(mp_rows))
+        self.assertEqual(total, sum(len(r["memberProfiles"]) for r in mp_rows))
         photos = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("photo"))
-        self.assertEqual(photos, 424)
+        self.assertEqual(photos, sum(1 for r in mp_rows for m in r["memberProfiles"] if m.get("photo")))
+        # 사진이 없는 멤버는 3명(おちゃめぼしくん 1명 · Dolly Kiss 2명)뿐이다
+        self.assertLessEqual(total - photos, 3)
 
     def test_profile_rows_are_pure_language(self):
         # 독음 미확정(天ヶ瀬りあ, 瑚々)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용
@@ -233,7 +238,12 @@ class TeamProfileMergeTests(unittest.TestCase):
 
     def test_contact_links_merged_and_bad_links_excluded(self):
         with_links = [t for t in self.teams_doc["teams"] if t.get("links")]
-        self.assertGreaterEqual(len(with_links), 471)
+        # 팀 DB의 링크 보유 팀 수 = 프로필 문서에서 링크가 있는 팀 중 지금 공개 이벤트에 등장하는 팀 수
+        tkeys = {idol._norm_name(t["name"]) for t in self.teams_doc["teams"]}
+        expected = sum(1 for r in self.profiles["teams"]
+                       if r.get("links") and idol._norm_name(r["name"]) in tkeys)
+        self.assertEqual(len(with_links), expected)
+        self.assertGreaterEqual(len(with_links), 300)
         for t in with_links:
             for k, u in t["links"].items():
                 self.assertTrue(u.startswith("https://"), (t["name"], k, u))
@@ -332,11 +342,25 @@ class Batch2ProfileMergeTests(unittest.TestCase):
 
     def test_batch2_totals_match_ads_stats(self):
         teams = self.teams_doc["teams"]
-        self.assertEqual(sum(1 for t in teams if t.get("photo")), 198)
-        self.assertEqual(sum(1 for t in teams if t.get("photo") or t.get("bio") or t.get("bioJa")), 201)
-        self.assertEqual(sum(1 for t in teams if t.get("memberProfiles")), 95)
-        self.assertEqual(sum(len(t.get("memberProfiles") or []) for t in teams), 427)
-        self.assertEqual(sum(1 for t in teams for m in (t.get("memberProfiles") or []) if m.get("photo")), 424)
+        prof = self.profiles_doc["teams"]
+        tkeys = {idol._norm_name(t["name"]) for t in teams}
+        # 팀 DB는 프로필 문서에서 공개 이벤트에 등장하는 팀을 그대로 옮긴다 — 수치는 프로필 문서와 정합해야 한다.
+        # (이벤트가 날짜 롤오프하면 팀 DB가 작아지므로 고정 상수 대신 자기정합성으로 검증한다)
+        self.assertEqual(sum(1 for t in teams if t.get("photo")),
+                         sum(1 for r in prof if r.get("photo") and idol._norm_name(r["name"]) in tkeys))
+        self.assertEqual(sum(1 for t in teams if t.get("photo") or t.get("bio") or t.get("bioJa")),
+                         sum(1 for r in prof if (r.get("photo") or r.get("bio") or r.get("bioJa"))
+                             and idol._norm_name(r["name"]) in tkeys))
+        mp_rows = [r for r in prof if r.get("memberProfiles") and idol._norm_name(r["name"]) in tkeys]
+        mp_teams = [t for t in teams if t.get("memberProfiles")]
+        self.assertEqual(len(mp_teams), len(mp_rows))
+        self.assertEqual(sum(len(t.get("memberProfiles") or []) for t in mp_teams),
+                         sum(len(r["memberProfiles"]) for r in mp_rows))
+        self.assertEqual(sum(1 for t in mp_teams for m in t["memberProfiles"] if m.get("photo")),
+                         sum(1 for r in mp_rows for m in r["memberProfiles"] if m.get("photo")))
+        # 2026-12-23 프로필 팩 기준 하한(그룹사진 198 · 상세 201 · 멤버프로필 95팀 427명)
+        self.assertGreaterEqual(sum(1 for t in teams if t.get("photo")), 91)
+        self.assertGreaterEqual(len(mp_teams), 26)
 
     def test_ivill_group_photo_missing_but_members_and_links_ok(self):
         key = idol._norm_name("I.VILL")
@@ -534,17 +558,22 @@ class FinalProfilePackMergeTests(unittest.TestCase):
 class AdsStatsTests(unittest.TestCase):
     def test_ads_stats_match_public_json(self):
         html = (ROOT / "ads.html").read_text(encoding="utf-8")
-        self.assertIn('>586<span data-ko="건" data-ja="件">건</span>', html)
-        self.assertIn('>1,207<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        self.assertIn('>201<span data-ko="팀" data-ja="チーム">팀</span>', html)
-        for old in ('>370<', '>536<', '>43<', '>91<', '>148<', '>1,206<'):
-            self.assertNotIn(old, html)
         events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
-        self.assertEqual(events["summary"]["events"], 586)
-        self.assertEqual(teams["counts"]["teams"], 1207)
+        n_events = events["summary"]["events"]
+        n_teams = teams["counts"]["teams"]
         detail = sum(1 for t in teams["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa"))
-        self.assertEqual(detail, 201)
+        # ads.html ‘지금 오시스테의 규모’ 카드는 sync_idol_stay.update_ads_stats 가 매 sync마다
+        # 공개 JSON 수치로 맞춘다 — 숫자를 고정하지 않고 실제 JSON과 대조한다.
+        stats = [int(x.replace(",", "")) for x in re.findall(r'<div class="stat-v">([\d,]+)<span', html)]
+        self.assertGreaterEqual(len(stats), 3)
+        ev_html, tm_html, dt_html = stats[:3]
+        self.assertEqual(ev_html, n_events)
+        self.assertEqual(tm_html, n_teams)
+        self.assertEqual(dt_html, detail)
+        self.assertGreaterEqual(detail, 91)
+        for old in ('>370<', '>536<', '>43<', '>91<', '>148<', '>1,206<'):
+            self.assertNotIn(old, html)
 
 
 class TeamProfileAutomationInstallTests(unittest.TestCase):

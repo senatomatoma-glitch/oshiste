@@ -82,6 +82,8 @@ OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
 # 정적 공개 페이지(회장 가이드·주목 TOP 10)와 공개 JSON 구조화 데이터
 OUT_TOP_HTML = os.path.join(BASE, "top.html")
 OUT_VENUES_HTML = os.path.join(BASE, "venues.html")
+# 광고·홍보 페이지(ads.html)의 '지금 오시스테의 규모' 통계 카드 — 매 sync마다 공개 수치로 맞춘다.
+OUT_ADS_HTML = os.path.join(BASE, "ads.html")
 VENUE_GUIDES_PATH = os.path.join(BASE, "data", "venue_guides.json")
 SITE_BASE_URL = "https://oshiste.com/"
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
@@ -2366,6 +2368,99 @@ def _portal_age_hours(now: datetime.datetime):
         return None, None
 
 
+def carry_over_extra_region_events(prev_events, events, regions, today: datetime.date, horizon_days: int = 14):
+    """이번 수집 지역(regions) 밖의 직전 캐시 이벤트를 기간 안이면 이어받는다.
+
+    기본 수집은 osaka,kobe만 다시 긁는다. 수동 보강으로 캐시에 들어간 도쿄·지방(다른 지역)
+    공연을 그대로 두면 다음 수집에 통째로 사라지므로(2026-12-23 사고), 기간 안(오늘~horizon)
+    이벤트는 새 수집분에 합친다. 날짜가 지난 이벤트는 이어받지 않는다.
+    """
+    last_iso = (today + datetime.timedelta(days=horizon_days)).isoformat()
+    today_iso = today.isoformat()
+    seen_ids = {e.get("id") for e in events if isinstance(e, dict)}
+    seen_keys = {(e.get("start"), _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+                 for e in events if isinstance(e, dict)}
+    carried = []
+    for e in prev_events or []:
+        if not isinstance(e, dict) or not e.get("id"):
+            continue
+        if e.get("region") in regions:
+            continue
+        start = e.get("start") or ""
+        end = e.get("end") or start
+        if not start or end < today_iso or start > last_iso:
+            continue
+        if e["id"] in seen_ids:
+            continue
+        key = (start, _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+        if key in seen_keys:
+            continue
+        carried.append(e)
+        seen_ids.add(e["id"])
+        seen_keys.add(key)
+    if not carried:
+        return list(events), []
+    merged = sorted(list(events) + carried, key=lambda e: (e.get("start") or "", e.get("id") or ""))
+    return merged, carried
+
+
+PORTAL_MANUAL_PATH = os.path.join(BASE, "data", "idol_portal_manual.json")
+
+
+def load_portal_manual() -> dict:
+    """포털 자동 수집이 지워 버리는 수동 보강분(data/idol_portal_manual.json).
+
+    - events: 기본 수집 지역(osaka,kobe) 밖의 도쿄·지방 공연 등 손으로 넣은 이벤트
+    - patches: 자동 수집으로는 비어 버리는 필드(예: 단독 공연 라인업)의 수동 보정
+    수집이 새로 돌 때마다 build_portal_events 결과 위에 다시 덮어쓴다(2026-12-23 유실 사고 재발 방지).
+    """
+    try:
+        doc = load_json(PORTAL_MANUAL_PATH)
+    except Exception:  # noqa: BLE001 - 파일이 없으면 보강 없이 자동 수집만
+        doc = {}
+    events = [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
+    patches = {k: v for k, v in (doc.get("patches") or {}).items()
+               if isinstance(k, str) and isinstance(v, dict)}
+    return {"events": events, "patches": patches}
+
+
+def apply_portal_manual(events, manual, today: datetime.date, horizon_days: int = 14):
+    """수동 보강 이벤트(기간 안)를 합치고 patches 의 필드를 덮어쓴다. (합친 이벤트, 통계)"""
+    patches = manual.get("patches") or {}
+    out = []
+    patched = 0
+    for e in events:
+        if isinstance(e, dict) and e.get("id") in patches:
+            e = dict(e)
+            e.update(patches[e["id"]])
+            patched += 1
+        out.append(e)
+    last_iso = (today + datetime.timedelta(days=horizon_days)).isoformat()
+    today_iso = today.isoformat()
+    seen_ids = {e.get("id") for e in out if isinstance(e, dict)}
+    seen_keys = {(e.get("start"), _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+                 for e in out if isinstance(e, dict)}
+    added = []
+    for e in manual.get("events") or []:
+        if not isinstance(e, dict) or not e.get("id"):
+            continue
+        start = e.get("start") or ""
+        end = e.get("end") or start
+        if not start or end < today_iso or start > last_iso:
+            continue
+        if e["id"] in seen_ids:
+            continue
+        key = (start, _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+        if key in seen_keys:
+            continue
+        added.append(e)
+        seen_ids.add(e["id"])
+        seen_keys.add(key)
+    if added:
+        out = sorted(list(out) + added, key=lambda e: (e.get("start") or "", e.get("id") or ""))
+    return out, {"manual_added": len(added), "manual_patched": patched}
+
+
 def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool = False):
     """전국 포털 캐시(data/idol_portal_events.json)가 신선하면 재사용, 아니면 다시 수집.
     기본 12시간 주기라 25분 게이트마다 포털을 긁지 않는다."""
@@ -2378,8 +2473,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list):
         events = [e for e in doc["events"]
                   if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
+        events, mstats = apply_portal_manual(events, load_portal_manual(), today)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
+        rep.update(mstats)
         return events, rep, None
     regions_env = os.environ.get("IDOL_PORTAL_REGIONS", "osaka,kobe")
     regions = tuple(x.strip() for x in regions_env.split(",") if x.strip()) or ("osaka", "kobe")
@@ -2387,12 +2484,25 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         horizon = int(os.environ.get("IDOL_PORTAL_HORIZON_DAYS", "14") or 14)
     except ValueError:
         horizon = 14
+    prev_doc = doc if isinstance(doc, dict) else {}
     records, report = collect_portal_sources(today, now, regions)
     events, dropped = build_portal_events(records, today, horizon_days=horizon)
+    # 이번 수집 지역 밖(도쿄·지방 등) 직전 캐시 이벤트 — 수동 보강분이 다음 수집에 지워지지 않게 이어받는다.
+    events, carried = carry_over_extra_region_events(prev_doc.get("events"), events, regions, today, horizon)
+    # 수동 보강 파일(data/idol_portal_manual.json)의 이벤트·필드 패치를 덮어쓴다.
+    events, mstats = apply_portal_manual(events, load_portal_manual(), today, horizon)
     report["status"] = "collected"
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
-    doc = {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"), "regions": list(regions),
+    carried_regions = sorted({e.get("region") for e in carried if e.get("region")})
+    if carried:
+        report["carried_over"] = len(carried)
+        report["carried_regions"] = carried_regions
+    report.update(mstats)
+    extra_regions = sorted({e.get("region") for e in events
+                            if e.get("region") and e.get("region") not in regions})
+    doc_regions = list(regions) + [r for r in extra_regions if r not in regions]
+    doc = {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"), "regions": doc_regions,
            "sources": report.get("sources", {}), "report": report, "events": events}
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     return events, report, (None if dry else text)
@@ -4171,6 +4281,34 @@ def _replace_jsonld_block(html_text: str, key: str, script_html: str) -> str:
     return html_text[:i] + start + "\n  " + script_html + "\n" + end + html_text[j + len(end):]
 
 
+def update_ads_stats(events_count: int, teams_count: int, detail_count: int, today: datetime.date) -> list:
+    """ads.html '지금 오시스테의 규모' 통계 카드 숫자·기준일을 공개 데이터에 맞춘다.
+
+    바뀐 [(path, text)] 만 돌려준다 — 변경이 없으면 빈 목록.
+    """
+    if not os.path.exists(OUT_ADS_HTML):
+        return []
+    with open(OUT_ADS_HTML, encoding="utf-8") as handle:
+        text = handle.read()
+    new = text
+    for label_ko, value in (("등록 공연 일정", events_count), ("출연 팀 DB", teams_count),
+                            ("상세 프로필", detail_count)):
+        rx = re.compile(r'(<div class="stat-k" data-ko="%s"[^>]*>[^<]*</div>\s*<div class="stat-v">)([\d,]+)(<span)'
+                        % re.escape(label_ko))
+        new = rx.sub(lambda m: m.group(1) + format(value, ",") + m.group(3), new, count=1)
+    ko_date = "%d년 %d월 %d일" % (today.year, today.month, today.day)
+    ja_date = "%d年%d月%d日" % (today.year, today.month, today.day)
+    new = re.sub(r'data-ko="\d{4}년 \d{1,2}월 \d{1,2}일 기준 공개 데이터입니다\."',
+                 'data-ko="%s 기준 공개 데이터입니다."' % ko_date, new, count=1)
+    new = re.sub(r'data-ja="\d{4}年\d{1,2}月\d{1,2}日時点の公開データです。"',
+                 'data-ja="%s時点の公開データです。"' % ja_date, new, count=1)
+    new = re.sub(r'>\d{4}년 \d{1,2}월 \d{1,2}일 기준 공개 데이터입니다\.<',
+                 '>%s 기준 공개 데이터입니다.<' % ko_date, new, count=1)
+    if new == text:
+        return []
+    return [(OUT_ADS_HTML, new)]
+
+
 def update_static_jsonld(top_doc: dict, venue_doc: dict = None) -> list:
     """top.html·venues.html 의 JSON-LD 블록을 최신 공개 데이터로 다시 채운다.
 
@@ -4860,6 +4998,9 @@ def main(argv=None) -> int:
         except Exception:  # noqa: BLE001 - 가이드 JSON 이 없어도 페이지 생성은 계속
             venue_guides_doc = None
         static_updates = update_static_jsonld(top_doc, venue_guides_doc)
+        static_updates += update_ads_stats(
+            summary["events"], tc["teams"],
+            sum(1 for t in teams_doc["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa")), today)
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":

@@ -230,11 +230,12 @@ class OgImageTests(unittest.TestCase):
                     best, ok = len(rule), False
             return ok
 
-        for path in ("/oshiste/manifest.webmanifest", "/oshiste/assets/og-image.png",
-                     "/oshiste/assets/icons/icon-192.png", "/oshiste/assets/icons/icon-512.png",
-                     "/oshiste/assets/icons/apple-touch-icon.png"):
+        for path in ("/manifest.webmanifest", "/assets/og-image.png",
+                     "/assets/icons/icon-192.png", "/assets/icons/icon-512.png",
+                     "/assets/icons/apple-touch-icon.png"):
             self.assertTrue(allowed(path), path)
-
+        # 커스텀 도메인 루트 기준 — 프로젝트 사이트 시절 /oshiste/ 경로를 남기면 안 된다
+        self.assertNotIn("/oshiste/", read("robots.txt"))
 
 class HeadConnectionTests(unittest.TestCase):
     def _check_head(self, head: str, name: str):
@@ -297,7 +298,10 @@ class InitialRenderOptimizationTests(unittest.TestCase):
 
     def test_generated_page_keeps_all_605_cards_in_dom(self):
         cards = re.findall(r'<article class="ticket[^"]*"', self.page)
-        self.assertEqual(len(cards), 586)
+        # 카드 DOM 수 = 공개 이벤트(플래너 JSON) 수 — 매일 수집·날짜 롤오프로 변하는 수치라 고정하지 않는다
+        planner = load_json("data/idol_planner_events.json")
+        self.assertEqual(len(cards), len(planner["events"]))
+        self.assertGreaterEqual(len(cards), 200)
         # pager 마크업은 카드 목록 밖(#list 바깥) — 카드 DOM 을 건드리지 않는다
         self.assertLess(self.page.index('id="list"'), self.page.index('id="pager"'))
         self.assertLess(self.page.index('id="pager"'), self.page.index('</body>'))

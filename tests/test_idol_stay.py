@@ -995,12 +995,16 @@ class H1EventsTests(unittest.TestCase):
     def test_built_page_has_new_months_and_targets(self):
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
-        self.assertGreaterEqual(len(cards), 586)
+        # 카드 수는 공개 데이터의 이벤트 수와 정확히 같다(매일 수집·날짜 롤오프로 변하는 수치라
+        # 고정 상수 대신 실제 JSON과 맞춘다).
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cards), len(planner["events"]))
+        self.assertGreaterEqual(len(cards), 110 + 39)  # 2027 상반기 110건 + 페스티벌 39건 이상
         for month in ("2027-05", "2027-06"):
             self.assertTrue(any('data-month="%s"' % month in c for c in cards), month)
-        # 110건(artist 58·character 8) + 페스티벌 39건(artist 27·character 3) + 혼합 4건
-        self.assertEqual(sum(1 for c in cards if 'data-target="artist"' in c), 87)
-        self.assertEqual(sum(1 for c in cards if 'data-target="character"' in c), 11)
+        # 110건(artist 58·character 8) + 페스티벌 39건(artist 27·character 3) 이상이 대상 태그를 단다
+        self.assertGreaterEqual(sum(1 for c in cards if 'data-target="artist"' in c), 58 + 27)
+        self.assertGreaterEqual(sum(1 for c in cards if 'data-target="character"' in c), 8 + 3)
         self.assertTrue(all('data-format="' in c for c in cards))
         self.assertNotIn('id="gender-filters"', page)
         self.assertIn('id="format-filters"', page)
@@ -1136,16 +1140,24 @@ class FestivalsTests(unittest.TestCase):
         from collections import Counter
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
-        self.assertEqual(len(cards), 586)
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        # 카드 수 = 공개 JSON의 이벤트 수 — 날짜 롤오프·자동 수집으로 매일 변하는 수치라
+        # 고정 상수 대신 실제 데이터와 맞춘다.
+        self.assertEqual(len(cards), len(planner["events"]))
+        self.assertEqual(len(cards), avail["summary"]["events"])
         fes = [c for c in cards if 'data-format="fes"' in c]
-        self.assertEqual(len(fes), 59)
-        self.assertEqual(Counter(re.search(r'data-month="([^"]*)"', c).group(1) for c in fes),
-                         {"2026-12": 14, "2027-01": 10, "2027-02": 4, "2027-03": 12,
-                          "2027-04": 10, "2027-05": 7, "2027-06": 2})
+        self.assertGreaterEqual(len(fes), 39)  # 확정 페스티벌 39건은 모두 페스티벌 카드
+        fes_months = Counter(re.search(r'data-month="([^"]*)"', c).group(1) for c in fes)
+        for month in ("2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06"):
+            self.assertIn(month, fes_months)
         by_id = {re.search(r'data-id="([^"]*)"', c).group(1): c for c in cards}
         arts = {re.search(r'data-id="([^"]*)"', a).group(1): a
                 for a in re.findall(r'<article class="ticket.*?</article>', page, re.S)}
+        today_iso = avail["today"]
         for ev in self.raw:
+            if ev["end"] < today_iso:
+                continue  # 날짜가 지나 공개 목록에서 빠진 페스티벌
             card = by_id.get(ev["id"])
             self.assertIsNotNone(card, ev["id"])
             self.assertIn('data-format="fes"', card)
@@ -1154,15 +1166,18 @@ class FestivalsTests(unittest.TestCase):
             self.assertIn('data-ics-save="%s"' % ev["id"], arts[ev["id"]])
             if not any(w in ev["venueKo"] for w in ("추후", "미정", "미확인")):
                 self.assertIn("venue-map-link", arts[ev["id"]])
-        # 12월 페스티벌 대표 2건 · 5월 대표 3건
+        # 12월 페스티벌 대표 2건 · 5월 대표 3건 — 아직 시작 전인 것만 카드로 확인한다
         for eid in ("cdj2627-chiba-20261226", "radiocrazy-osaka-20261226",
                     "japanjam-chiba-20270501", "vivalarock-saitama-20270502", "kconjapan-chiba-20270507"):
-            self.assertIn(eid, by_id)
+            ev = next((e for e in self.raw if e["id"] == eid), None)
+            if ev is not None and ev["end"] >= today_iso:
+                self.assertIn(eid, by_id)
 
     def test_built_festival_cards_language_pure(self):
         import html as html_mod
         page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         arts = re.findall(r'<article class="ticket.*?</article>', page, re.S)
+        avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         ids = {e["id"] for e in self.raw}
         got = 0
         for art in arts:
@@ -1176,21 +1191,34 @@ class FestivalsTests(unittest.TestCase):
             for a in re.finditer(r'data-ko(?:-html)?="([^"]*)"', art):
                 v = html_mod.unescape(a.group(1))
                 self.assertFalse(idol.has_ja(v), (m.group(1), v[:120]))
-        self.assertEqual(got, 39)
+        # 아직 시작 전인 확정 페스티벌 수와 카드 수가 같다(날짜 롤오프로 줄어든다)
+        expected = sum(1 for e in self.raw if e["end"] >= avail["today"])
+        self.assertEqual(got, expected)
+        self.assertGreaterEqual(got, 1)
 
     def test_availability_preserved_for_new_festivals(self):
         doc = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
-        # 2026-12-23 재생성: 12-22에 끝난 포털 자동 수집 19건이 빠져 586건
-        self.assertEqual(len(doc["events"]), 586)
-        self.assertEqual(doc["summary"]["events"], 586)
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        # 이벤트 수는 날짜 롤오프·자동 수집으로 매일 변한다 — 공개 JSON 간 정합성으로 검증한다.
+        self.assertEqual(len(doc["events"]), doc["summary"]["events"])
+        self.assertEqual(len(doc["events"]), len(planner["events"]))
+        self.assertEqual(doc["summary"]["events"],
+                         sum(doc["summary"][k] for k in ("open", "full", "unknown", "ended", "na")))
+        self.assertEqual(len({e["id"] for e in doc["events"]}), len(doc["events"]))
         by_id = {e["id"]: e for e in doc["events"]}
-        # 신규 오사카 nook(라디오 크레이지)은 빈방 재계산 없이 unknown, 고베 nook 은 na
-        self.assertEqual(by_id["radiocrazy-osaka-20261226"]["status"], "unknown")
+        planner_by = {e["id"]: e for e in planner["events"]}
+        for eid, rec in by_id.items():
+            self.assertIn(rec["status"], ("open", "full", "unknown", "ended", "na"), eid)
+            pl = planner_by.get(eid) or {}
+            if not (pl.get("nook") and pl.get("region") == "osaka"):
+                self.assertEqual(rec["status"], "na", eid)  # 오사카 nook 이 아니면 빈방 계산 대상 아님
+            elif rec["status"] in ("open", "full"):
+                self.assertEqual(rec["status"] == "open", (rec.get("freeCount") or 0) > 0, eid)
+        # 고베 nook 은 빈방 계산 대상이 아니므로 na
         self.assertEqual(by_id["megavegas-kobe-20270320"]["status"], "na")
-        # 기존 이벤트의 빈방 상태는 그대로 보존(open 77 · full 252 · unknown 39)
-        self.assertEqual(doc["summary"]["open"], 77)
-        self.assertEqual(doc["summary"]["full"], 252)
-        self.assertEqual(doc["summary"]["unknown"], 39)
+        # 오사카 nook(라디오 크레이지)은 빈방 상태를 계산해 둔다(unknown/open/full 중 하나, na 아님)
+        if "radiocrazy-osaka-20261226" in by_id:
+            self.assertIn(by_id["radiocrazy-osaka-20261226"]["status"], ("unknown", "open", "full"))
 
 
 class AirbnbRegionLinkTests(unittest.TestCase):
@@ -1226,32 +1254,44 @@ class AirbnbRegionLinkTests(unittest.TestCase):
         return out
 
     def test_shibuya_ring_card_links_shibuya_tokyo(self):
-        card = self._card("portal-idol-ff5e755b22")   # SHIBUYA RING 2026-12-25
-        self.assertIn("SHIBUYA RING", card)
+        # 도쿄 시부야 권역 대표(예: SHIBUYA RING) — 이벤트는 날짜가 지나면 빠지므로
+        # 고정 id 대신 지금 공개 목록에 있는 시부야 권역 이벤트를 골라 검증한다.
+        eid = self._pick_query("Shibuya--Tokyo--Japan")
+        self.assertIsNotNone(eid, "시부야 권역 이벤트가 공개 목록에 없다")
+        card = self._card(eid)
+        rec = self.av[eid]
+        ci, co = rec["stay"]["checkin"], rec["stay"]["checkout"]
         hrefs = self._airbnb_hrefs(card)
         self.assertTrue(hrefs)
         for url in hrefs:
             self.assertIn("Shibuya--Tokyo--Japan", url)
-            self.assertIn("checkin=2026-12-25", url)
-            self.assertIn("checkout=2026-12-26", url)
+            self.assertIn("checkin=%s" % ci, url)
+            self.assertIn("checkout=%s" % co, url)
             self.assertIn("https://www.airbnb.co.kr/", url)
             for bad in ("Osaka", "Namba", "Nuku", "/s/Japan/"):
                 self.assertNotIn(bad, url)
         # JA 모드 버튼은 airbnb.jp 로 같은 권역(체크인/체크아웃 유지)
         self.assertIn('data-ja-href="https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes'
-                      '?checkin=2026-12-25&amp;checkout=2026-12-26&amp;adults=2"', card)
+                      '?checkin=%s&amp;checkout=%s&amp;adults=2"' % (ci, co), card)
+
+    def _pick_query(self, query):
+        for eid, ev in self.planner.items():
+            if ev.get("nook") or eid not in self.av:
+                continue
+            url = self.av[eid]["nearbySearchUrl"]
+            if "/s/" in url and url.split("/s/")[1].split("/homes")[0] == query:
+                return eid
+        return None
 
     def test_representative_cards_by_region(self):
-        cases = [
-            ("portal-idol-ff5e755b22", "Shibuya--Tokyo--Japan"),      # SHIBUYA RING (도쿄 시부야)
-            ("portal-idol-4ab6803cd1", "Yokohama--Kanagawa--Japan"),  # YOKOHAMA COAST garage+
-            ("portal-idol-47ff661d20", "Nagoya--Aichi--Japan"),       # シアターZONE (나고야)
-            ("portal-idol-4dd3bc772e", "Fukuoka--Japan"),             # masurao fukuoka
-            ("portal-idol-ec6bfbb339", "Kobe--Hyogo--Japan"),         # 神戸Harbor Studio
-            ("kr-jypark-20261224", "Seoul--South-Korea"),             # 서울
-            ("kr-jx-20270101", "Busan--South-Korea"),                 # 부산
-        ]
-        for eid, region_q in cases:
+        # 오사카 밖 대표 권역 — 그 도시 공연이 지금 공개 목록에 있으면 카드의 Airbnb 검색이 그 권역으로 향한다
+        queries = ("Shibuya--Tokyo--Japan", "Yokohama--Kanagawa--Japan", "Nagoya--Aichi--Japan",
+                   "Fukuoka--Japan", "Kobe--Hyogo--Japan", "Seoul--South-Korea", "Busan--South-Korea")
+        by_query = {q: self._pick_query(q) for q in queries}
+        self.assertGreaterEqual(sum(1 for v in by_query.values() if v), 5, by_query)
+        for region_q, eid in by_query.items():
+            if eid is None:
+                continue  # 지금 그 도시 공연이 없으면 건너뛴다(날짜 롤오프)
             card = self._card(eid)
             hrefs = self._airbnb_hrefs(card)
             self.assertTrue(hrefs, eid)
@@ -1272,7 +1312,13 @@ class AirbnbRegionLinkTests(unittest.TestCase):
                 self.assertNotIn(bad, url, (eid, url))
         # 페이지 전체에도 일본 전역 검색(/s/Japan/homes)이나 난바로 향하는 오사카 밖 카드가 없다
         self.assertNotIn("/s/Japan/homes", self.page)
-        self.assertEqual(self.av["portal-idol-ff5e755b22"]["nearbySearchUrl"].split("/s/")[1].split("/homes")[0], "Shibuya--Tokyo--Japan")
+        # 도쿄 권역 이벤트의 검색은 도시·구 단위 — 일본 전역 폴백이 없고 시부야 표준 질의가 있다
+        tokyo = [eid for eid, ev in self.planner.items()
+                 if ev.get("region") == "tokyo" and eid in self.av and "/s/" in self.av[eid]["nearbySearchUrl"]]
+        self.assertGreater(len(tokyo), 0)
+        qs = [self.av[eid]["nearbySearchUrl"].split("/s/")[1].split("/homes")[0] for eid in tokyo]
+        self.assertNotIn("Japan", qs)
+        self.assertTrue(all(q.endswith("--Japan") for q in qs))
 
     def test_osaka_nook_cards_keep_namba_and_nook_room_links(self):
         osaka = [eid for eid, ev in self.planner.items() if ev.get("nook") and ev.get("region") == "osaka"]

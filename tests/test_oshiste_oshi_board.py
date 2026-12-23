@@ -405,7 +405,7 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
 
     def test_robots_and_sitemap_include_oshi_board(self):
         robots = self.read("robots.txt")
-        self.assertIn("Allow: /oshiste/oshi-board.html", robots)
+        self.assertIn("Allow: /oshi-board.html", robots)
         root = ET.fromstring(self.read("sitemap.xml"))
         locs = [u.findtext("sm:loc", namespaces=NS) for u in root.findall("sm:url", NS)]
         self.assertIn(BASE + "oshi-board.html", locs)
