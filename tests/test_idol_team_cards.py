@@ -373,9 +373,10 @@ class Batch2ProfileMergeTests(unittest.TestCase):
         self.assertNotIn("charlotte-anime.jp", json.dumps(charlotte.get("links") or {}))
         self.assertNotIn("official", charlotte.get("links") or {})
 
-    def test_sync_state_updated_to_184_teams(self):
+    def test_sync_state_updated_to_at_least_184_teams(self):
         state = json.loads((ROOT / "data" / "team_profiles_state" / "sync_state.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(state["teams"]), 184)
+        # sync-team-profiles 워크플로가 6시간마다 자동으로 새 팀을 추가하므로 정확한 개수 대신 하한만 검증한다.
+        self.assertGreaterEqual(len(state["teams"]), 184)
         envy = state["teams"]["envyparanoid"]
         self.assertEqual(envy["lastProfileAttemptAt"], "2026-12-22T23:12:08+09:00")
         self.assertEqual(envy["lastProfileStatus"], "ok")
