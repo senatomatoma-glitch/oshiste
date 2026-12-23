@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T14:22:42+09:00",
+ "generatedAt": "2026-12-23T14:47:46+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 1219,
+  "teams": 1237,
   "gender": {
    "male": 18,
-   "female": 34,
+   "female": 35,
    "mixed": 0,
-   "null": 1167
+   "null": 1184
   },
   "category": {
-   "underground": 813,
+   "underground": 831,
    "major": 113,
    "null": 293
   },
@@ -26,7 +26,7 @@
    "ボーカル": 11
   },
   "target_type": {
-   "idol": 918,
+   "idol": 936,
    "artist": 255,
    "character": 46,
    "celebrity": 0
@@ -344,6 +344,44 @@
     "코이가츠나기",
     "오토세미쿠루",
     "세이운레이나"
+   ]
+  },
+  {
+   "name": "SPRISE",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "공식 사이트 sprise.jp(京都のアイドルグループ·MEMBER 5人)·공식 X 바이오(『幸福をもたらすアイドル』)",
+   "photo": "assets/teams/sprise.jpg",
+   "bio": "‘행복을 가져다주는 아이돌’ · 교토발 5인조",
+   "bioJa": "『幸福をもたらすアイドル』京都発の5人組",
+   "base": "京都",
+   "baseKo": "교토",
+   "members": [
+    "笠宮えいる",
+    "白方美羽",
+    "佐藤愛佳",
+    "伊倉すい",
+    "横澤しらせ"
+   ],
+   "links": {
+    "x": "https://x.com/SPRISE_OFFICIAL",
+    "official": "https://sprise.jp/",
+    "youtube": "https://www.youtube.com/channel/UCkxxVK6lt1tDdysepotHS6Q"
+   },
+   "membersKo": [
+    "카사미야에이루",
+    "시라카타미와",
+    "사토아이카",
+    "이쿠라스이",
+    "요코자와시라세"
    ]
   },
   {
@@ -696,44 +734,6 @@
     "히나기레오",
     "리즈라이토",
     "큐하스란란"
-   ]
-  },
-  {
-   "name": "SPRISE",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "공식 사이트 sprise.jp(京都のアイドルグループ·MEMBER 5人)·공식 X 바이오(『幸福をもたらすアイドル』)",
-   "photo": "assets/teams/sprise.jpg",
-   "bio": "‘행복을 가져다주는 아이돌’ · 교토발 5인조",
-   "bioJa": "『幸福をもたらすアイドル』京都発の5人組",
-   "base": "京都",
-   "baseKo": "교토",
-   "members": [
-    "笠宮えいる",
-    "白方美羽",
-    "佐藤愛佳",
-    "伊倉すい",
-    "横澤しらせ"
-   ],
-   "links": {
-    "x": "https://x.com/SPRISE_OFFICIAL",
-    "official": "https://sprise.jp/",
-    "youtube": "https://www.youtube.com/channel/UCkxxVK6lt1tDdysepotHS6Q"
-   },
-   "membersKo": [
-    "카사미야에이루",
-    "시라카타미와",
-    "사토아이카",
-    "이쿠라스이",
-    "요코자와시라세"
    ]
   },
   {
@@ -19087,6 +19087,18 @@
    "evidence": ""
   },
   {
+   "name": "emmo",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
    "name": "ender:tic",
    "gender": null,
    "category": "underground",
@@ -19331,6 +19343,18 @@
     "youtube": "https://www.youtube.com/@lonlium_official",
     "tiktok": "https://www.tiktok.com/@lonlium4"
    }
+  },
+  {
+   "name": "lostage",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": ""
   },
   {
    "name": "maleficium",
@@ -20064,6 +20088,19 @@
    "nameKo": "추~루추부"
   },
   {
+   "name": "てと",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "테토"
+  },
+  {
    "name": "なう♡すとれーじ",
    "gender": null,
    "category": "underground",
@@ -20343,6 +20380,19 @@
     "tiktok": "https://www.tiktok.com/@hokurikuidolclub"
    },
    "nameKo": "호쿠리쿠아이돌부"
+  },
+  {
+   "name": "まじあかん風GENERATION",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "마지아칸카제GENERATION"
   },
   {
    "name": "まねきケチャ",
@@ -21478,6 +21528,19 @@
    "nameKo": "하야시라이후"
   },
   {
+   "name": "ハルマーン【出演団体】 関西大学Persona Perdia",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "하루만【출연단카라다】 간사이다이가쿠Persona Perdia"
+  },
+  {
    "name": "ハンバート ハンバート",
    "gender": null,
    "category": null,
@@ -21783,6 +21846,45 @@
     "x": "https://x.com/meloblink_idol"
    },
    "nameKo": "메로부린쿠"
+  },
+  {
+   "name": "メンタルヘルスの健康を維持し隊",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "멘타루헤루스노켄코오이지시타이"
+  },
+  {
+   "name": "モーニングセブンス",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "모닌구세분스"
+  },
+  {
+   "name": "ヤる気まんまーん",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "야루키맘만"
   },
   {
    "name": "ヤングスキニー",
@@ -22301,6 +22403,19 @@
    "nameKo": "유메겐오뮤타이푸"
   },
   {
+   "name": "大和大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "야마토다이가쿠케이온가쿠부"
+  },
+  {
    "name": "大島はるな",
    "gender": null,
    "category": "underground",
@@ -22338,6 +22453,45 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "오사카24쿠가루즈~2027오정월특별헨세이~"
+  },
+  {
+   "name": "大阪人間科学大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "오사카닌겐카가쿠다이가쿠케이온가쿠부"
+  },
+  {
+   "name": "大阪商業大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "오사카쇼교다이가쿠케이온가쿠부"
+  },
+  {
+   "name": "大阪経済大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "오사카케이자이다이가쿠케이온가쿠부"
   },
   {
    "name": "天女神樂",
@@ -22806,6 +22960,19 @@
    "nameKo": "주야갸쿠텐"
   },
   {
+   "name": "普通車はATに限るshampoo",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "후토오리쿠루마하AT니카기루shampoo"
+  },
+  {
    "name": "有栖川雛姫",
    "gender": null,
    "category": "underground",
@@ -23248,6 +23415,19 @@
    "nameKo": "타지마타카시오토코(Original Love)"
   },
   {
+   "name": "甲南女子大学軽音楽部",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "코난조시다이가쿠케이온가쿠부"
+  },
+  {
    "name": "畑歩",
    "gender": null,
    "category": "underground",
@@ -23305,6 +23485,19 @@
    "nameKo": "시로쿠로아리스"
   },
   {
+   "name": "相愛大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "소아이다이가쿠케이온가쿠부"
+  },
+  {
    "name": "真名子新",
    "gender": null,
    "category": null,
@@ -23357,6 +23550,19 @@
    "nameKo": "카미세이카오토"
   },
   {
+   "name": "神戸親和大学軽音楽部",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "고베신와다이가쿠케이온가쿠부"
+  },
+  {
    "name": "神様の言う通り",
    "gender": null,
    "category": "underground",
@@ -23371,6 +23577,19 @@
     "x": "https://x.com/kamisama_info_"
    },
    "nameKo": "카미사마노이우토리"
+  },
+  {
+   "name": "立命館大学ロケット団",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "리츠이노치칸다이가쿠로켇토단"
   },
   {
    "name": "竹原ピストル",
@@ -23644,6 +23863,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "카이우타-카이카-"
+  },
+  {
+   "name": "関西大学いろは。",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "간사이다이가쿠이로하. "
   },
   {
    "name": "限界RABBIT",
