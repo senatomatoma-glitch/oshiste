@@ -3,10 +3,10 @@
 아이돌 공연 × 숙소 `오시스테(推しステ)`의 **팬끼리 표를 정가로 양도·교환하고 같이 갈 사람을 구하는 게시판**과
 **팀·공연 제보**, **공식·본인 계정 인증 배지**를 GitHub Actions에서 크레딧 0으로 갱신하는 파이프라인이다.
 
-- 공개 게시판: https://senatomatoma-glitch.github.io/oshiste/board.html
-- 게시판 데이터: https://senatomatoma-glitch.github.io/oshiste/data/board.json
-- 제보 공연: https://senatomatoma-glitch.github.io/oshiste/data/idol_events_user.json
-- 팀 마스터: https://senatomatoma-glitch.github.io/oshiste/data/teams_user.json
+- 공개 게시판: https://oshiste.com/board.html
+- 게시판 데이터: https://oshiste.com/data/board.json
+- 제보 공연: https://oshiste.com/data/idol_events_user.json
+- 팀 마스터: https://oshiste.com/data/teams_user.json
 
 ## 시트·폼
 

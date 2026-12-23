@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
-BASE = "https://senatomatoma-glitch.github.io/oshiste/"
+BASE = "https://oshiste.com/"
 OG_URL = BASE + "assets/og-image.png"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                 "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html")

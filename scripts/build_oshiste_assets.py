@@ -142,7 +142,7 @@ def make_og_image(out_path: str):
     title = "오시스테 · 推しステ"
     kicker = "IDOL · K-POP · LIVE GUIDE"
     sub = "아이돌 공연 일정 × 난바 추천 숙소"
-    url_text = "senatomatoma-glitch.github.io/oshiste"
+    url_text = "oshiste.com"
     _assert_glyphs(bold_path, [title, kicker])
     _assert_glyphs(reg_path, [sub, url_text])
 

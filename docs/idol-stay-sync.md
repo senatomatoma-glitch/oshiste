@@ -3,9 +3,9 @@
 `아이돌 공연 × 숙소` 미니앱의 **난바 추천 숙소(누쿠하우스 1~5) 빈방 대조**를 GitHub Actions에서
 크레딧 0으로 돌리는 파이썬 파이프라인이다. 결과물은 GitHub Pages 정적 페이지로 배포된다.
 
-- 정적 페이지: https://senatomatoma-glitch.github.io/oshiste/idol-stay.html
-- 기계용 데이터: https://senatomatoma-glitch.github.io/oshiste/data/idol_availability.json
-- 라이브하우스 자동 수집분: https://senatomatoma-glitch.github.io/oshiste/data/idol_events_auto.json
+- 정적 페이지: https://oshiste.com/idol-stay.html
+- 기계용 데이터: https://oshiste.com/data/idol_availability.json
+- 라이브하우스 자동 수집분: https://oshiste.com/data/idol_events_auto.json
 
 ## 구성
 

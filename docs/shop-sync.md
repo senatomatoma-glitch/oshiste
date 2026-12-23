@@ -3,10 +3,10 @@
 지하아이돌 팀의 **체키·굿즈 매출을 늘려주는 기능 3종**을 Google Form → Google Sheet → 정적 페이지로
 돌리는 파이프라인이다. 크레딧 0(GitHub Actions)으로 갱신된다.
 
-- 주문 페이지: https://senatomatoma-glitch.github.io/oshiste/shop.html
-- 공동구매 페이지: https://senatomatoma-glitch.github.io/oshiste/groupbuy.html
-- 기계용 데이터: https://senatomatoma-glitch.github.io/oshiste/data/shop.json ·
-  https://senatomatoma-glitch.github.io/oshiste/data/groupbuys.json
+- 주문 페이지: https://oshiste.com/shop.html
+- 공동구매 페이지: https://oshiste.com/groupbuy.html
+- 기계용 데이터: https://oshiste.com/data/shop.json ·
+  https://oshiste.com/data/groupbuys.json
 - 관리 시트(비공개): `오시스테 グッズ・チェキ 注文管理` — 시트 ID는 GitHub Actions Secret `SHOP_SHEET_ID` 로 등록한다(자동 동기화용 서비스 계정 읽기 전용).
 - 인증(公式) 원천: `오시스테 掲示板` 시트(GitHub Actions Secret `BOARD_SHEET_ID`, 또는 `SHOP_BOARD_SHEET_ID`)의 `verifications` 탭 — **읽기만** 한다
 

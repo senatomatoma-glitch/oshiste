@@ -73,7 +73,7 @@ except Exception:  # noqa: BLE001
     ja_ko = None
 
 JST = dt.timezone(dt.timedelta(hours=9))
-UA = "oshiste-profile-sync/1.0 (+https://senatomatoma-glitch.github.io/oshiste/)"
+UA = "oshiste-profile-sync/1.0 (+https://oshiste.com/)"
 PINNED_TEAMS = ["NO♡AF"]          # 최우선 처리
 RETRY_DAYS_DEFAULT = 7
 

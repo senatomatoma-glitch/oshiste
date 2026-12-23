@@ -83,7 +83,7 @@ OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
 OUT_TOP_HTML = os.path.join(BASE, "top.html")
 OUT_VENUES_HTML = os.path.join(BASE, "venues.html")
 VENUE_GUIDES_PATH = os.path.join(BASE, "data", "venue_guides.json")
-SITE_BASE_URL = "https://senatomatoma-glitch.github.io/oshiste/"
+SITE_BASE_URL = "https://oshiste.com/"
 AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 # 팬 제보(운영 확인 反映済) 공연 — scripts/apply_submissions.py 가 쓴다.
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")

@@ -16,7 +16,7 @@ import sync_board as sb  # noqa: E402
 import sync_idol_stay as idol  # noqa: E402
 
 TODAY = datetime.date(2026, 12, 22)
-BASE = "https://senatomatoma-glitch.github.io/oshiste/"
+BASE = "https://oshiste.com/"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 HANGUL = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7A3]")

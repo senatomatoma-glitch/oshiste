@@ -69,8 +69,8 @@ APPLY_PATH = os.path.join(BASE, "scripts", "apply_submissions.py")
 SA_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly"
 DEFAULT_EXPIRE_DAYS = 14
 DEFAULT_REPORT_HIDE = 3
-DEFAULT_BOARD_URL = "https://senatomatoma-glitch.github.io/oshiste/board.html"
-DEFAULT_SITE_URL = "https://senatomatoma-glitch.github.io/oshiste/idol-stay.html"
+DEFAULT_BOARD_URL = "https://oshiste.com/board.html"
+DEFAULT_SITE_URL = "https://oshiste.com/idol-stay.html"
 
 # 種類 (종류) 라디오 선택지 → (코드, 한국어 라벨, 일본어 라벨, 매칭 키워드).
 # JA 폼(`posts`)과 KO 폼(`ko_posts`)의 선택지 문구를 함께 인식한다.

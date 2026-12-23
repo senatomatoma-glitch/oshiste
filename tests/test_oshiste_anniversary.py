@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
-BASE = "https://senatomatoma-glitch.github.io/oshiste/"
+BASE = "https://oshiste.com/"
 OG_URL = BASE + "assets/og-image.png"
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
