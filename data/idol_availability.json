@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T00:30:36+09:00",
+ "generatedAt": "2026-12-23T09:25:03+09:00",
  "today": "2026-12-23",
  "inputHash": "e924e63c781951e2",
  "source": "ics",
  "sourceWindow": {
   "from": "2026-12-22",
-  "to": "2027-04-27"
+  "to": "2027-06-27"
  },
  "summary": {
-  "events": 586,
-  "open": 77,
-  "full": 252,
-  "unknown": 39,
-  "ended": 0,
-  "na": 218,
-  "auto": 365,
-  "portal": 313,
+  "events": 542,
+  "open": 121,
+  "full": 264,
+  "unknown": 0,
+  "ended": 1,
+  "na": 156,
+  "auto": 321,
+  "portal": 261,
   "user": 0,
   "korea": 22
  },
@@ -60,7 +60,10 @@
     "checkout": "2026-12-24",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
@@ -70,7 +73,10 @@
     "checkout": "2026-12-24",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
@@ -80,7 +86,10 @@
     "checkout": "2026-12-24",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
@@ -90,10 +99,7 @@
     "checkout": "2026-12-23",
     "nights": 1
    },
-   "status": "full",
-   "freeCount": 0,
-   "freeRooms": [],
-   "bookingUrl": null,
+   "status": "ended",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-22&checkout=2026-12-23&adults=2"
   },
   {
@@ -116,21 +122,11 @@
     "checkout": "2026-12-24",
     "nights": 1
    },
-   "status": "unknown",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
-  },
-  {
-   "id": "auto-clubdrop-56130",
-   "stay": {
-    "checkin": "2026-12-22",
-    "checkout": "2026-12-23",
-    "nights": 1
-   },
    "status": "full",
    "freeCount": 0,
    "freeRooms": [],
    "bookingUrl": null,
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-22&checkout=2026-12-23&adults=2"
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
    "id": "chika-dennou-20261223",
@@ -235,16 +231,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
-  },
-  {
-   "id": "portal-idol-4fdb9a1192",
-   "stay": {
-    "checkin": "2026-12-23",
-    "checkout": "2026-12-24",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Musashino--Tokyo--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
    "id": "portal-idol-5de5951f1b",
@@ -403,26 +389,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
-   "id": "portal-idol-be085ffceb",
-   "stay": {
-    "checkin": "2026-12-23",
-    "checkout": "2026-12-24",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
-  },
-  {
-   "id": "portal-idol-c2284c1ef7",
-   "stay": {
-    "checkin": "2026-12-23",
-    "checkout": "2026-12-24",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Taito--Tokyo--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
-  },
-  {
    "id": "portal-idol-c4ecbc89d4",
    "stay": {
     "checkin": "2026-12-23",
@@ -512,6 +478,19 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
+  },
+  {
+   "id": "portal-idol-f99cf705e6",
+   "stay": {
+    "checkin": "2026-12-23",
+    "checkout": "2026-12-24",
+    "nights": 1
+   },
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-23&checkout=2026-12-24&adults=2"
   },
   {
    "id": "portal-idol-fe304866fb",
@@ -638,16 +617,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
-   "id": "portal-idol-1b6d0096b9",
-   "stay": {
-    "checkin": "2026-12-24",
-    "checkout": "2026-12-25",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
-  },
-  {
    "id": "portal-idol-1ddd3a7ccc",
    "stay": {
     "checkin": "2026-12-24",
@@ -685,16 +654,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
-  },
-  {
-   "id": "portal-idol-28fd540783",
-   "stay": {
-    "checkin": "2026-12-24",
-    "checkout": "2026-12-25",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
    "id": "portal-idol-2af8a17279",
@@ -827,16 +786,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
-   "id": "portal-idol-7c78efdc21",
-   "stay": {
-    "checkin": "2026-12-24",
-    "checkout": "2026-12-25",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
-  },
-  {
    "id": "portal-idol-88ff968eaf",
    "stay": {
     "checkin": "2026-12-24",
@@ -850,7 +799,7 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
-   "id": "portal-idol-9f0072fc94",
+   "id": "portal-idol-9194741e13",
    "stay": {
     "checkin": "2026-12-24",
     "checkout": "2026-12-25",
@@ -860,17 +809,7 @@
    "freeCount": 0,
    "freeRooms": [],
    "bookingUrl": null,
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
-  },
-  {
-   "id": "portal-idol-a00f8bdf22",
-   "stay": {
-    "checkin": "2026-12-24",
-    "checkout": "2026-12-25",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
    "id": "portal-idol-a93e9d6b81",
@@ -936,16 +875,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
-  },
-  {
-   "id": "portal-idol-e56a2cf283",
-   "stay": {
-    "checkin": "2026-12-24",
-    "checkout": "2026-12-25",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2026-12-24&checkout=2026-12-25&adults=2"
   },
   {
    "id": "portal-idol-e8904d9b54",
@@ -1076,16 +1005,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
-  },
-  {
-   "id": "portal-idol-112a0ef919",
-   "stay": {
-    "checkin": "2026-12-25",
-    "checkout": "2026-12-26",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
   },
   {
    "id": "portal-idol-14bcf84e3f",
@@ -1231,16 +1150,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
   },
   {
-   "id": "portal-idol-62b9a1c225",
-   "stay": {
-    "checkin": "2026-12-25",
-    "checkout": "2026-12-26",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Taito--Tokyo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
-  },
-  {
    "id": "portal-idol-6d404c4f41",
    "stay": {
     "checkin": "2026-12-25",
@@ -1252,16 +1161,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
-  },
-  {
-   "id": "portal-idol-72b16789b4",
-   "stay": {
-    "checkin": "2026-12-25",
-    "checkout": "2026-12-26",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
   },
   {
    "id": "portal-idol-8bb3da5689",
@@ -1378,16 +1277,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kobe--Hyogo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
   },
   {
-   "id": "portal-idol-ee264614f3",
-   "stay": {
-    "checkin": "2026-12-25",
-    "checkout": "2026-12-26",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
-  },
-  {
    "id": "portal-idol-f705663049",
    "stay": {
     "checkin": "2026-12-25",
@@ -1399,16 +1288,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
-  },
-  {
-   "id": "portal-idol-ff5e755b22",
-   "stay": {
-    "checkin": "2026-12-25",
-    "checkout": "2026-12-26",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-25&checkout=2026-12-26&adults=2"
   },
   {
    "id": "chika-kanori-20261226",
@@ -1489,7 +1368,10 @@
     "checkout": "2026-12-29",
     "nights": 3
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-29&adults=2"
   },
   {
@@ -1558,16 +1440,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
-   "id": "portal-idol-00c85c5fca",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
    "id": "portal-idol-08537a9d84",
    "stay": {
     "checkin": "2026-12-26",
@@ -1592,16 +1464,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-10c9478062",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
    "id": "portal-idol-1a48442e86",
@@ -1721,36 +1583,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
-   "id": "portal-idol-47ff661d20",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-4dd3bc772e",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Fukuoka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-4fdcf71769",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
    "id": "portal-idol-5202e5b077",
    "stay": {
     "checkin": "2026-12-26",
@@ -1762,16 +1594,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-5710ad3c8d",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
    "id": "portal-idol-5a652fcba7",
@@ -1878,7 +1700,7 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
-   "id": "portal-idol-94296e29a3",
+   "id": "portal-idol-8a2cf9ef0d",
    "stay": {
     "checkin": "2026-12-26",
     "checkout": "2026-12-27",
@@ -1891,34 +1713,17 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
-   "id": "portal-idol-992b53bc65",
+   "id": "portal-idol-94296e29a3",
    "stay": {
     "checkin": "2026-12-26",
     "checkout": "2026-12-27",
     "nights": 1
    },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-9a5b6c4ff4",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
-  },
-  {
-   "id": "portal-idol-a4f41ab3ae",
-   "stay": {
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Fukuoka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2"
   },
   {
    "id": "portal-idol-a97b3c9197",
@@ -2142,26 +1947,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
-   "id": "portal-idol-16ebf91152",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Taito--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-257ea5cef3",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
    "id": "portal-idol-2e9e93015a",
    "stay": {
     "checkin": "2026-12-27",
@@ -2250,6 +2035,19 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
+   "id": "portal-idol-423d41b258",
+   "stay": {
+    "checkin": "2026-12-27",
+    "checkout": "2026-12-28",
+    "nights": 1
+   },
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
+  },
+  {
    "id": "portal-idol-537c98d45c",
    "stay": {
     "checkin": "2026-12-27",
@@ -2289,16 +2087,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
-   "id": "portal-idol-6d466330be",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
    "id": "portal-idol-6fd629e402",
    "stay": {
     "checkin": "2026-12-27",
@@ -2310,26 +2098,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-7f48f0585a",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-870b369e15",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
    "id": "portal-idol-870bd828c2",
@@ -2356,16 +2124,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-8cd8d003ac",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
    "id": "portal-idol-9b3848b904",
@@ -2407,14 +2165,30 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
-   "id": "portal-idol-b20b6d4f80",
+   "id": "portal-idol-b705a616ff",
    "stay": {
     "checkin": "2026-12-27",
     "checkout": "2026-12-28",
     "nights": 1
    },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
+  },
+  {
+   "id": "portal-idol-c19dbd3e6f",
+   "stay": {
+    "checkin": "2026-12-27",
+    "checkout": "2026-12-28",
+    "nights": 1
+   },
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
    "id": "portal-idol-cc7ca1b115",
@@ -2428,16 +2202,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-df0c1d494b",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
    "id": "portal-idol-ec9508f3ba",
@@ -2464,16 +2228,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
-  },
-  {
-   "id": "portal-idol-fe2e3e3f4b",
-   "stay": {
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2026-12-27&checkout=2026-12-28&adults=2"
   },
   {
    "id": "auto-clubdrop-45490",
@@ -2567,16 +2321,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
   },
   {
-   "id": "portal-idol-659114483f",
-   "stay": {
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
-  },
-  {
    "id": "portal-idol-6fa83486bf",
    "stay": {
     "checkin": "2026-12-28",
@@ -2642,16 +2386,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
   },
   {
-   "id": "portal-idol-b317aa9853",
-   "stay": {
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
-  },
-  {
    "id": "portal-idol-b5d66b7d03",
    "stay": {
     "checkin": "2026-12-28",
@@ -2663,36 +2397,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
-  },
-  {
-   "id": "portal-idol-b87b125353",
-   "stay": {
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Setagaya--Tokyo--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
-  },
-  {
-   "id": "portal-idol-bad18b7f85",
-   "stay": {
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
-  },
-  {
-   "id": "portal-idol-bb3effe194",
-   "stay": {
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Setagaya--Tokyo--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
   },
   {
    "id": "portal-idol-e23d9473f7",
@@ -2721,14 +2425,17 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
   },
   {
-   "id": "portal-idol-f4dffe12af",
+   "id": "portal-idol-f06cc2bf4a",
    "stay": {
     "checkin": "2026-12-28",
     "checkout": "2026-12-29",
     "nights": 1
    },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-28&checkout=2026-12-29&adults=2"
   },
   {
    "id": "oshi-nijisanji-sw-20261229",
@@ -2861,26 +2568,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-29&checkout=2026-12-30&adults=2"
   },
   {
-   "id": "portal-idol-645b87fcd1",
-   "stay": {
-    "checkin": "2026-12-29",
-    "checkout": "2026-12-30",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-29&checkout=2026-12-30&adults=2"
-  },
-  {
-   "id": "portal-idol-72e2d276f9",
-   "stay": {
-    "checkin": "2026-12-29",
-    "checkout": "2026-12-30",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-29&checkout=2026-12-30&adults=2"
-  },
-  {
    "id": "portal-idol-733b2e8e3d",
    "stay": {
     "checkin": "2026-12-29",
@@ -2905,16 +2592,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-29&checkout=2026-12-30&adults=2"
-  },
-  {
-   "id": "portal-idol-9534b495da",
-   "stay": {
-    "checkin": "2026-12-29",
-    "checkout": "2026-12-30",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-29&checkout=2026-12-30&adults=2"
   },
   {
    "id": "portal-idol-a03a73b000",
@@ -3070,26 +2747,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
-   "id": "portal-idol-275d75873c",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-27e179b20e",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
    "id": "portal-idol-2dd15ea888",
    "stay": {
     "checkin": "2026-12-30",
@@ -3101,46 +2758,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-3639397a76",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-3742e45b2f",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-3fe25fcddf",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-45a2d1b619",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
    "id": "portal-idol-51af65eeb8",
@@ -3169,16 +2786,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
-   "id": "portal-idol-5a48b92fcb",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
    "id": "portal-idol-7c76a9040b",
    "stay": {
     "checkin": "2026-12-30",
@@ -3192,16 +2799,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
-   "id": "portal-idol-867239907a",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
    "id": "portal-idol-871c51090b",
    "stay": {
     "checkin": "2026-12-30",
@@ -3213,16 +2810,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-a05c4855df",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
    "id": "portal-idol-aa0f44bf8f",
@@ -3251,16 +2838,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
-   "id": "portal-idol-b1ad7272ce",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
    "id": "portal-idol-b4f12b66b2",
    "stay": {
     "checkin": "2026-12-30",
@@ -3272,16 +2849,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-b80ecf4cb7",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
    "id": "portal-idol-bbd4c54891",
@@ -3344,16 +2911,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
-  },
-  {
-   "id": "portal-idol-ee42aec3d0",
-   "stay": {
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Musashino--Tokyo--Japan/homes?checkin=2026-12-30&checkout=2026-12-31&adults=2"
   },
   {
    "id": "portal-idol-f399ba0ac6",
@@ -3473,16 +3030,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
-   "id": "portal-idol-194a8af0c7",
-   "stay": {
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Taito--Tokyo--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
-  },
-  {
    "id": "portal-idol-1c1e398670",
    "stay": {
     "checkin": "2026-12-31",
@@ -3533,16 +3080,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
-  },
-  {
-   "id": "portal-idol-4ab6803cd1",
-   "stay": {
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Yokohama--Kanagawa--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
    "id": "portal-idol-5ee8381f7a",
@@ -3688,14 +3225,17 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
-   "id": "portal-idol-affbcc9296",
+   "id": "portal-idol-c9b1dc34cc",
    "stay": {
     "checkin": "2026-12-31",
     "checkout": "2027-01-01",
     "nights": 1
    },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
    "id": "portal-idol-ca62969f33",
@@ -3709,19 +3249,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
-  },
-  {
-   "id": "portal-idol-d1fd2edc5f",
-   "stay": {
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1
-   },
-   "status": "full",
-   "freeCount": 0,
-   "freeRooms": [],
-   "bookingUrl": null,
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
    "id": "portal-idol-dd3c3714a0",
@@ -3886,16 +3413,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-02&checkout=2027-01-03&adults=2"
   },
   {
-   "id": "portal-idol-968311d6d3",
-   "stay": {
-    "checkin": "2027-01-02",
-    "checkout": "2027-01-03",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2027-01-02&checkout=2027-01-03&adults=2"
-  },
-  {
    "id": "chika-circuit-20270103",
    "stay": {
     "checkin": "2027-01-03",
@@ -3992,6 +3509,38 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
   },
   {
+   "id": "portal-idol-30a88ae011",
+   "stay": {
+    "checkin": "2027-01-03",
+    "checkout": "2027-01-04",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-03&check_out=2027-01-04&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-01-03&check_out=2027-01-04&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-01-03&check_out=2027-01-04&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-03&check_out=2027-01-04&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
+  },
+  {
    "id": "portal-idol-38a61a00f6",
    "stay": {
     "checkin": "2027-01-03",
@@ -4024,26 +3573,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
   },
   {
-   "id": "portal-idol-451469e11b",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
-   "id": "portal-idol-58f23dfbb2",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
    "id": "portal-idol-5f4e7eae68",
    "stay": {
     "checkin": "2027-01-03",
@@ -4074,16 +3603,6 @@
    ],
    "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-03&check_out=2027-01-04&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
-   "id": "portal-idol-744ddef877",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
   },
   {
    "id": "portal-idol-74ea6b1e30",
@@ -4182,26 +3701,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
   },
   {
-   "id": "portal-idol-d68165f9b0",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
-   "id": "portal-idol-d7dfe0e74d",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nagoya--Aichi--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
    "id": "portal-idol-dd1b800c3d",
    "stay": {
     "checkin": "2027-01-03",
@@ -4266,16 +3765,6 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
   },
   {
-   "id": "portal-idol-fbc9560d7d",
-   "stay": {
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Toshima-City--Tokyo--Japan/homes?checkin=2027-01-03&checkout=2027-01-04&adults=2"
-  },
-  {
    "id": "portal-idol-1274276b0f",
    "stay": {
     "checkin": "2027-01-04",
@@ -4306,16 +3795,6 @@
    ],
    "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-04&check_out=2027-01-05&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-04&checkout=2027-01-05&adults=2"
-  },
-  {
-   "id": "portal-idol-1d4954a9f8",
-   "stay": {
-    "checkin": "2027-01-04",
-    "checkout": "2027-01-05",
-    "nights": 1
-   },
-   "status": "na",
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Shinjuku--Tokyo--Japan/homes?checkin=2027-01-04&checkout=2027-01-05&adults=2"
   },
   {
    "id": "portal-idol-5eb750ecc7",
@@ -4550,6 +4029,76 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
   },
   {
+   "id": "portal-idol-03c46cbd60",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-16573651db",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-3bd012024a",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "na",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kobe--Hyogo--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-50e2a97ed3",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
    "id": "portal-idol-6ce5c560f0",
    "stay": {
     "checkin": "2027-01-05",
@@ -4570,7 +4119,27 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
   },
   {
-   "id": "portal-idol-77d1d36eff",
+   "id": "portal-idol-763426e335",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-a72c178d45",
    "stay": {
     "checkin": "2027-01-05",
     "checkout": "2027-01-06",
@@ -4608,6 +4177,106 @@
    ],
    "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-dbe36b29f5",
+   "stay": {
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-05&check_out=2027-01-06&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-05&checkout=2027-01-06&adults=2"
+  },
+  {
+   "id": "portal-idol-098da0bf17",
+   "stay": {
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-06&checkout=2027-01-07&adults=2"
+  },
+  {
+   "id": "portal-idol-9af47a8d9e",
+   "stay": {
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-06&checkout=2027-01-07&adults=2"
+  },
+  {
+   "id": "portal-idol-b33fd7be27",
+   "stay": {
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-06&checkout=2027-01-07&adults=2"
+  },
+  {
+   "id": "portal-idol-e6c58763a9",
+   "stay": {
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-06&check_out=2027-01-07&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-01-06&checkout=2027-01-07&adults=2"
   },
   {
    "id": "txt-tokyo-20270107",
@@ -4814,6 +4483,26 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-10&checkout=2027-01-11&adults=2"
   },
   {
+   "id": "auto-beyond-52742",
+   "stay": {
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-10&check_out=2027-01-11&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-10&check_out=2027-01-11&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-10&checkout=2027-01-11&adults=2"
+  },
+  {
    "id": "auto-clubdrop-55008",
    "stay": {
     "checkin": "2027-01-10",
@@ -4835,6 +4524,26 @@
   },
   {
    "id": "chika-bigcat-20270111",
+   "stay": {
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-11&check_out=2027-01-12&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-11&check_out=2027-01-12&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-11&checkout=2027-01-12&adults=2"
+  },
+  {
+   "id": "auto-beyond-52743",
    "stay": {
     "checkin": "2027-01-11",
     "checkout": "2027-01-12",
@@ -5376,6 +5085,19 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-24&checkout=2027-01-25&adults=2"
   },
   {
+   "id": "auto-clubdrop-57037",
+   "stay": {
+    "checkin": "2027-01-27",
+    "checkout": "2027-01-28",
+    "nights": 1
+   },
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-27&checkout=2027-01-28&adults=2"
+  },
+  {
    "id": "sakura-yoyogi-20270128",
    "stay": {
     "checkin": "2027-01-28",
@@ -5436,7 +5158,7 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Seoul--South-Korea/homes?checkin=2027-01-29&checkout=2027-02-01&adults=2"
   },
   {
-   "id": "auto-clubdrop-55439",
+   "id": "auto-clubdrop-58428",
    "stay": {
     "checkin": "2027-01-29",
     "checkout": "2027-01-30",
@@ -5740,7 +5462,23 @@
     "checkout": "2027-02-08",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-02-06&check_out=2027-02-08&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-02-06&check_out=2027-02-08&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-02-06&check_out=2027-02-08&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-02-06&checkout=2027-02-08&adults=2"
   },
   {
@@ -5910,7 +5648,23 @@
     "checkout": "2027-02-15",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-02-13&check_out=2027-02-15&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-02-13&check_out=2027-02-15&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-02-13&check_out=2027-02-15&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-02-13&checkout=2027-02-15&adults=2"
   },
   {
@@ -6364,7 +6118,29 @@
     "checkout": "2027-03-05",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-04&check_out=2027-03-05&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-03-04&check_out=2027-03-05&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-04&check_out=2027-03-05&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-04&check_out=2027-03-05&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-03-04&checkout=2027-03-05&adults=2"
   },
   {
@@ -6416,7 +6192,17 @@
     "checkout": "2027-03-06",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-05&check_out=2027-03-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-05&check_out=2027-03-06&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-03-05&checkout=2027-03-06&adults=2"
   },
   {
@@ -6426,7 +6212,17 @@
     "checkout": "2027-03-06",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-05&check_out=2027-03-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-05&check_out=2027-03-06&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-05&checkout=2027-03-06&adults=2"
   },
   {
@@ -6506,7 +6302,35 @@
     "checkout": "2027-03-09",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-08&check_out=2027-03-09&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-08&check_out=2027-03-09&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1806245840550890923?check_in=2027-03-08&check_out=2027-03-09&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-08&check_out=2027-03-09&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-08&check_out=2027-03-09&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-08&checkout=2027-03-09&adults=2"
   },
   {
@@ -6539,7 +6363,17 @@
     "checkout": "2027-03-15",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-13&check_out=2027-03-15&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-13&check_out=2027-03-15&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-03-13&checkout=2027-03-15&adults=2"
   },
   {
@@ -6549,7 +6383,17 @@
     "checkout": "2027-03-15",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-13&check_out=2027-03-15&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-13&check_out=2027-03-15&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-03-13&checkout=2027-03-15&adults=2"
   },
   {
@@ -6722,7 +6566,10 @@
     "checkout": "2027-03-23",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-21&checkout=2027-03-23&adults=2"
   },
   {
@@ -6745,7 +6592,29 @@
     "checkout": "2027-03-24",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-23&check_out=2027-03-24&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-03-23&check_out=2027-03-24&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-03-23&check_out=2027-03-24&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-23&check_out=2027-03-24&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-23&checkout=2027-03-24&adults=2"
   },
   {
@@ -6807,7 +6676,23 @@
     "checkout": "2027-03-27",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-26&check_out=2027-03-27&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1806245840550890923?check_in=2027-03-26&check_out=2027-03-27&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-26&check_out=2027-03-27&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-26&checkout=2027-03-27&adults=2"
   },
   {
@@ -6837,7 +6722,10 @@
     "checkout": "2027-03-28",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-27&checkout=2027-03-28&adults=2"
   },
   {
@@ -6896,7 +6784,17 @@
     "checkout": "2027-03-31",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1806245840550890923?check_in=2027-03-30&check_out=2027-03-31&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1806245840550890923?check_in=2027-03-30&check_out=2027-03-31&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-30&checkout=2027-03-31&adults=2"
   },
   {
@@ -6926,7 +6824,23 @@
     "checkout": "2027-04-01",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-31&check_out=2027-04-01&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-03-31&check_out=2027-04-01&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-03-31&check_out=2027-04-01&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-03-31&checkout=2027-04-01&adults=2"
   },
   {
@@ -7036,7 +6950,23 @@
     "checkout": "2027-04-05",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-04-04&check_out=2027-04-05&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-04-04&check_out=2027-04-05&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-04-04&check_out=2027-04-05&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-04-04&checkout=2027-04-05&adults=2"
   },
   {
@@ -7046,7 +6976,23 @@
     "checkout": "2027-04-05",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-04-04&check_out=2027-04-05&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-04-04&check_out=2027-04-05&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-04-04&check_out=2027-04-05&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-04-04&checkout=2027-04-05&adults=2"
   },
   {
@@ -7174,7 +7120,23 @@
     "checkout": "2027-04-16",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-04-15&check_out=2027-04-16&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-04-15&check_out=2027-04-16&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-04-15&check_out=2027-04-16&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-04-15&checkout=2027-04-16&adults=2"
   },
   {
@@ -7310,7 +7272,29 @@
     "checkout": "2027-04-23",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-04-21&check_out=2027-04-23&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-04-21&check_out=2027-04-23&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-04-21&check_out=2027-04-23&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-04-21&check_out=2027-04-23&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-04-21&checkout=2027-04-23&adults=2"
   },
   {
@@ -7462,7 +7446,23 @@
     "checkout": "2027-05-03",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-01&check_out=2027-05-03&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-01&check_out=2027-05-03&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-01&check_out=2027-05-03&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-05-01&checkout=2027-05-03&adults=2"
   },
   {
@@ -7502,7 +7502,23 @@
     "checkout": "2027-05-06",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-04&check_out=2027-05-06&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-04&check_out=2027-05-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-04&check_out=2027-05-06&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-05-04&checkout=2027-05-06&adults=2"
   },
   {
@@ -7512,7 +7528,23 @@
     "checkout": "2027-05-06",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-04&check_out=2027-05-06&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-04&check_out=2027-05-06&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-04&check_out=2027-05-06&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-05-04&checkout=2027-05-06&adults=2"
   },
   {
@@ -7582,7 +7614,23 @@
     "checkout": "2027-05-10",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-09&check_out=2027-05-10&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-09&check_out=2027-05-10&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-09&check_out=2027-05-10&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-05-09&checkout=2027-05-10&adults=2"
   },
   {
@@ -7602,7 +7650,29 @@
     "checkout": "2027-05-14",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-12&check_out=2027-05-14&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-12&check_out=2027-05-14&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-12&check_out=2027-05-14&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-12&check_out=2027-05-14&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-05-12&checkout=2027-05-14&adults=2"
   },
   {
@@ -7612,7 +7682,17 @@
     "checkout": "2027-05-17",
     "nights": 3
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-14&check_out=2027-05-17&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-14&check_out=2027-05-17&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-05-14&checkout=2027-05-17&adults=2"
   },
   {
@@ -7622,7 +7702,23 @@
     "checkout": "2027-05-17",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-15&check_out=2027-05-17&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-15&check_out=2027-05-17&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-15&check_out=2027-05-17&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-05-15&checkout=2027-05-17&adults=2"
   },
   {
@@ -7642,7 +7738,29 @@
     "checkout": "2027-05-17",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 3,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-16&check_out=2027-05-17&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-16&check_out=2027-05-17&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-16&check_out=2027-05-17&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-16&check_out=2027-05-17&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-05-16&checkout=2027-05-17&adults=2"
   },
   {
@@ -7652,7 +7770,41 @@
     "checkout": "2027-05-22",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 5,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-21&check_out=2027-05-22&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-21&check_out=2027-05-22&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-05-21&check_out=2027-05-22&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-05-21&check_out=2027-05-22&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-21&check_out=2027-05-22&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-21&check_out=2027-05-22&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-05-21&checkout=2027-05-22&adults=2"
   },
   {
@@ -7672,7 +7824,35 @@
     "checkout": "2027-05-24",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-22&check_out=2027-05-24&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-05-22&checkout=2027-05-24&adults=2"
   },
   {
@@ -7682,7 +7862,35 @@
     "checkout": "2027-05-24",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-22&check_out=2027-05-24&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-22&check_out=2027-05-24&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-05-22&checkout=2027-05-24&adults=2"
   },
   {
@@ -7702,7 +7910,35 @@
     "checkout": "2027-05-27",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-25&check_out=2027-05-27&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-25&check_out=2027-05-27&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-05-25&check_out=2027-05-27&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-25&check_out=2027-05-27&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-25&check_out=2027-05-27&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-05-25&checkout=2027-05-27&adults=2"
   },
   {
@@ -7722,7 +7958,35 @@
     "checkout": "2027-05-31",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-29&check_out=2027-05-31&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-05-29&check_out=2027-05-31&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-05-29&check_out=2027-05-31&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-05-29&check_out=2027-05-31&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-05-29&check_out=2027-05-31&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2027-05-29&checkout=2027-05-31&adults=2"
   },
   {
@@ -7752,7 +8016,35 @@
     "checkout": "2027-06-03",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-01&check_out=2027-06-03&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-06-01&check_out=2027-06-03&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-06-01&check_out=2027-06-03&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-06-01&check_out=2027-06-03&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-01&check_out=2027-06-03&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-06-01&checkout=2027-06-03&adults=2"
   },
   {
@@ -7842,7 +8134,35 @@
     "checkout": "2027-06-16",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 4,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-15&check_out=2027-06-16&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-06-15&check_out=2027-06-16&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-06-15&check_out=2027-06-16&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-06-15&check_out=2027-06-16&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-15&check_out=2027-06-16&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-06-15&checkout=2027-06-16&adults=2"
   },
   {
@@ -7862,7 +8182,41 @@
     "checkout": "2027-06-21",
     "nights": 2
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 5,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-19&check_out=2027-06-21&adults=2"
+    },
+    {
+     "slug": "america",
+     "label": "누쿠하우스 2 · 아메리카무라 뷰",
+     "short": "누쿠하우스 2",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738345955780694881?check_in=2027-06-19&check_out=2027-06-21&adults=2"
+    },
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-06-19&check_out=2027-06-21&adults=2"
+    },
+    {
+     "slug": "terrace",
+     "label": "누쿠하우스 4 · 달빛 테라스",
+     "short": "누쿠하우스 4",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738348983031069227?check_in=2027-06-19&check_out=2027-06-21&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-06-19&check_out=2027-06-21&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-06-19&check_out=2027-06-21&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-06-19&checkout=2027-06-21&adults=2"
   },
   {
