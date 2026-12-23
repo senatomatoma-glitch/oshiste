@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T19:08:16+09:00",
+ "generatedAt": "2026-12-23T19:52:15+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 1237,
@@ -774,6 +774,43 @@
    ]
   },
   {
+   "name": "matatabi",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "ロック"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "공식 X 바이오(matatabi（またたび）ロック×アイドル·2026.6.19デビュー)·IDOL Watch 그룹 페이지(4인)",
+   "photo": "assets/teams/matatabi.webp",
+   "bio": "록×아이돌을 내건 2026년 6월 데뷔 오사카 4인조 아이돌",
+   "bioJa": "ロック×アイドルを掲げる2026年6月デビューの大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "甘沼こやぎ",
+    "奥野真琴",
+    "夜那ゆり",
+    "詩亜美茄"
+   ],
+   "links": {
+    "x": "https://x.com/matatabi_info_",
+    "link": "https://lit.link/matatabiinfo"
+   },
+   "membersKo": [
+    "칸누마코야기",
+    "오쿠노마코토",
+    "밤나유리",
+    "시아비카"
+   ]
+  },
+  {
    "name": "tune time capsule",
    "gender": null,
    "category": "underground",
@@ -1059,6 +1096,67 @@
    ]
   },
   {
+   "name": "COzMICぱれーど",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19652",
+   "photo": "assets/teams/cozmic.webp",
+   "bio": "오사카를 거점으로 활동하는 4인조 아이돌 그룹.",
+   "bioJa": "COzMICぱれーどは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "恋詠さや",
+    "星宙きらり",
+    "星華める",
+    "乙瀬花園"
+   ],
+   "links": {
+    "x": "https://x.com/COzMIC_parade"
+   },
+   "memberProfiles": [
+    {
+     "name": "恋詠さや",
+     "nameKo": "코이에이사야",
+     "photo": "assets/teams/cozmic-m1.webp",
+     "xUrl": "https://x.com/cozmic_venus"
+    },
+    {
+     "name": "星宙きらり",
+     "nameKo": "호시추우키라리",
+     "photo": "assets/teams/cozmic-m2.webp",
+     "xUrl": "https://x.com/cozmic_neptune"
+    },
+    {
+     "name": "星華める",
+     "nameKo": "호시하나메루",
+     "photo": "assets/teams/cozmic-m3.webp",
+     "xUrl": "https://x.com/cozmic__saturn"
+    },
+    {
+     "name": "乙瀬花園",
+     "nameKo": "오츠세하나조노",
+     "photo": "assets/teams/cozmic-m4.webp",
+     "xUrl": "https://x.com/cozmic_mars"
+    }
+   ],
+   "nameKo": "COzMIC파레도",
+   "membersKo": [
+    "코이에이사야",
+    "호시추우키라리",
+    "호시하나메루",
+    "오츠세하나조노"
+   ]
+  },
+  {
    "name": "KAMuRO",
    "gender": null,
    "category": "underground",
@@ -1321,42 +1419,6 @@
     "유아이아야",
     "시로사키소라",
     "아이자와유키노"
-   ]
-  },
-  {
-   "name": "matatabi",
-   "gender": null,
-   "category": "underground",
-   "genres": [
-    "ロック"
-   ],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 7,
-   "evidence": "공식 X 바이오(matatabi（またたび）ロック×アイドル·2026.6.19デビュー)·IDOL Watch 그룹 페이지(4인)",
-   "photo": "assets/teams/matatabi.webp",
-   "bio": "록×아이돌을 내건 2026년 6월 데뷔 오사카 4인조 아이돌",
-   "bioJa": "ロック×アイドルを掲げる2026年6月デビューの大阪4人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "甘沼こやぎ",
-    "奥野真琴",
-    "夜那ゆり",
-    "詩亜美茄"
-   ],
-   "links": {
-    "x": "https://x.com/matatabi_info_",
-    "link": "https://lit.link/matatabiinfo"
-   },
-   "membersKo": [
-    "칸누마코야기",
-    "오쿠노마코토",
-    "밤나유리",
-    "시아비카"
    ]
   },
   {
@@ -1659,66 +1721,6 @@
     "야마모토아이나시",
     "호리에코",
     "나카이바이카"
-   ]
-  },
-  {
-   "name": "COzMICぱれーど",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19652",
-   "photo": "assets/teams/cozmic.webp",
-   "bio": "오사카를 거점으로 활동하는 4인조 아이돌 그룹.",
-   "bioJa": "COzMICぱれーどは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "恋詠さや",
-    "星宙きらり",
-    "星華める",
-    "乙瀬花園"
-   ],
-   "links": {
-    "x": "https://x.com/COzMIC_parade"
-   },
-   "memberProfiles": [
-    {
-     "name": "恋詠さや",
-     "nameKo": "코이에이사야",
-     "photo": "assets/teams/cozmic-m1.webp",
-     "xUrl": "https://x.com/cozmic_venus"
-    },
-    {
-     "name": "星宙きらり",
-     "nameKo": "호시추우키라리",
-     "photo": "assets/teams/cozmic-m2.webp",
-     "xUrl": "https://x.com/cozmic_neptune"
-    },
-    {
-     "name": "星華める",
-     "nameKo": "호시하나메루",
-     "photo": "assets/teams/cozmic-m3.webp",
-     "xUrl": "https://x.com/cozmic__saturn"
-    },
-    {
-     "name": "乙瀬花園",
-     "nameKo": "오츠세하나조노",
-     "photo": "assets/teams/cozmic-m4.webp",
-     "xUrl": "https://x.com/cozmic_mars"
-    }
-   ],
-   "nameKo": "COzMIC파레도",
-   "membersKo": [
-    "코이에이사야",
-    "호시추우키라리",
-    "호시하나메루",
-    "오츠세하나조노"
    ]
   },
   {
@@ -2196,6 +2198,69 @@
     "아이나",
     "사야",
     "카논"
+   ]
+  },
+  {
+   "name": "マイフェアガ→ル",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "contacts.csv 정확 매칭(팀명 'マイフェアガ→ル' → _norm_name 'マイフェアガル') · idolwatch 프로필 https://idolwatch.jp/group/84528 · 공식 사이트 https://myfairgirl.ryzm.jp/",
+   "photo": "assets/teams/myfairgirlinfo.webp",
+   "bioJa": "マイフェアガ→ルは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "なせばなる",
+    "こいしろみゆ",
+    "つむぎせな",
+    "ことりのあ"
+   ],
+   "links": {
+    "x": "https://x.com/MYFAIRGIRL_INFO",
+    "official": "https://myfairgirl.ryzm.jp/"
+   },
+   "memberProfiles": [
+    {
+     "name": "なせばなる",
+     "nameKo": "나세바나루",
+     "photo": "assets/teams/myfairgirlinfo-m1.webp",
+     "xUrl": "https://x.com/naru_mfg"
+    },
+    {
+     "name": "こいしろみゆ",
+     "nameKo": "코이시로미유",
+     "photo": "assets/teams/myfairgirlinfo-m2.webp",
+     "xUrl": "https://x.com/miyu_mfg",
+     "tiktokUrl": "https://www.tiktok.com/@miyu_um"
+    },
+    {
+     "name": "つむぎせな",
+     "nameKo": "츠무기세나",
+     "photo": "assets/teams/myfairgirlinfo-m3.webp",
+     "xUrl": "https://x.com/sena_mfg",
+     "tiktokUrl": "https://www.tiktok.com/@tsumugisena_official"
+    },
+    {
+     "name": "ことりのあ",
+     "nameKo": "코토리노아",
+     "photo": "assets/teams/myfairgirlinfo-m4.webp",
+     "xUrl": "https://x.com/noa_mfg",
+     "tiktokUrl": "https://www.tiktok.com/@noa_mfg"
+    }
+   ],
+   "nameKo": "마이페아가→루",
+   "membersKo": [
+    "나세바나루",
+    "코이시로미유",
+    "츠무기세나",
+    "코토리노아"
    ]
   },
   {
@@ -3328,68 +3393,6 @@
    "nameKo": "젠제로란카"
   },
   {
-   "name": "マイフェアガ→ル",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "contacts.csv 정확 매칭(팀명 'マイフェアガ→ル' → _norm_name 'マイフェアガル') · idolwatch 프로필 https://idolwatch.jp/group/84528 · 공식 사이트 https://myfairgirl.ryzm.jp/",
-   "photo": "assets/teams/myfairgirlinfo.webp",
-   "bioJa": "マイフェアガ→ルは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "なせばなる",
-    "こいしろみゆ",
-    "つむぎせな",
-    "ことりのあ"
-   ],
-   "links": {
-    "x": "https://x.com/MYFAIRGIRL_INFO",
-    "official": "https://myfairgirl.ryzm.jp/"
-   },
-   "memberProfiles": [
-    {
-     "name": "なせばなる",
-     "nameKo": "나세바나루",
-     "photo": "assets/teams/myfairgirlinfo-m1.webp",
-     "xUrl": "https://x.com/naru_mfg"
-    },
-    {
-     "name": "こいしろみゆ",
-     "nameKo": "코이시로미유",
-     "photo": "assets/teams/myfairgirlinfo-m2.webp",
-     "xUrl": "https://x.com/miyu_mfg",
-     "tiktokUrl": "https://www.tiktok.com/@miyu_um"
-    },
-    {
-     "name": "つむぎせな",
-     "nameKo": "츠무기세나",
-     "photo": "assets/teams/myfairgirlinfo-m3.webp",
-     "xUrl": "https://x.com/sena_mfg",
-     "tiktokUrl": "https://www.tiktok.com/@tsumugisena_official"
-    },
-    {
-     "name": "ことりのあ",
-     "nameKo": "코토리노아",
-     "photo": "assets/teams/myfairgirlinfo-m4.webp",
-     "xUrl": "https://x.com/noa_mfg",
-     "tiktokUrl": "https://www.tiktok.com/@noa_mfg"
-    }
-   ],
-   "nameKo": "마이페아가→루",
-   "membersKo": [
-    "나세바나루",
-    "코이시로미유",
-    "츠무기세나",
-    "코토리노아"
-   ]
-  },
-  {
    "name": "ヤバイTシャツ屋さん",
    "gender": null,
    "category": null,
@@ -3942,6 +3945,61 @@
     "youtube": "https://www.youtube.com/channel/UCIcXK1CI8URMIqNO_1cehiQ",
     "instagram": "https://www.instagram.com/akmuofficial/"
    }
+  },
+  {
+   "name": "Arch Angel",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "contacts.csv 정확 매칭(팀명 'Arch Angel' → _norm_name 'archangel') · idolwatch 프로필 https://idolwatch.jp/group/19581 · 공식 사이트 https://archangel.official.ec",
+   "photo": "assets/teams/archangel.webp",
+   "bioJa": "Arch Angelは大阪府を拠点に活動するアイドルグループ。現在3人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "日乃めいな",
+    "めきききこ",
+    "猫弐恋もふり"
+   ],
+   "links": {
+    "x": "https://x.com/ArchAngel078078",
+    "official": "https://archangel.official.ec",
+    "youtube": "https://www.youtube.com/@ArchAngel078",
+    "instagram": "https://www.instagram.com/archangel_078",
+    "tiktok": "https://www.tiktok.com/@arch.angel078"
+   },
+   "memberProfiles": [
+    {
+     "name": "日乃めいな",
+     "nameKo": "니치노메이나",
+     "photo": "assets/teams/archangel-m1.webp",
+     "xUrl": "https://x.com/hinomei_na"
+    },
+    {
+     "name": "めきききこ",
+     "nameKo": "메키키키코",
+     "photo": "assets/teams/archangel-m2.webp",
+     "xUrl": "https://x.com/mekiki_kiko"
+    },
+    {
+     "name": "猫弐恋もふり",
+     "nameKo": "네코니코이모후리",
+     "photo": "assets/teams/archangel-m3.webp",
+     "xUrl": "https://x.com/neconico_mofuri"
+    }
+   ],
+   "membersKo": [
+    "니치노메이나",
+    "메키키키코",
+    "네코니코이모후리"
+   ]
   },
   {
    "name": "ArmaElla",
@@ -5665,60 +5723,6 @@
    "evidence": ""
   },
   {
-   "name": "Arch Angel",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "contacts.csv 정확 매칭(팀명 'Arch Angel' → _norm_name 'archangel') · idolwatch 프로필 https://idolwatch.jp/group/19581 · 공식 사이트 https://archangel.official.ec",
-   "photo": "assets/teams/archangel.webp",
-   "bioJa": "Arch Angelは大阪府を拠点に活動するアイドルグループ。現在3人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "日乃めいな",
-    "めきききこ",
-    "猫弐恋もふり"
-   ],
-   "links": {
-    "x": "https://x.com/ArchAngel078078",
-    "official": "https://archangel.official.ec",
-    "youtube": "https://www.youtube.com/@ArchAngel078",
-    "instagram": "https://www.instagram.com/archangel_078",
-    "tiktok": "https://www.tiktok.com/@arch.angel078"
-   },
-   "memberProfiles": [
-    {
-     "name": "日乃めいな",
-     "nameKo": "니치노메이나",
-     "photo": "assets/teams/archangel-m1.webp",
-     "xUrl": "https://x.com/hinomei_na"
-    },
-    {
-     "name": "めきききこ",
-     "nameKo": "메키키키코",
-     "photo": "assets/teams/archangel-m2.webp",
-     "xUrl": "https://x.com/mekiki_kiko"
-    },
-    {
-     "name": "猫弐恋もふり",
-     "nameKo": "네코니코이모후리",
-     "photo": "assets/teams/archangel-m3.webp",
-     "xUrl": "https://x.com/neconico_mofuri"
-    }
-   ],
-   "membersKo": [
-    "니치노메이나",
-    "메키키키코",
-    "네코니코이모후리"
-   ]
-  },
-  {
    "name": "Ave Mujica",
    "gender": null,
    "category": null,
@@ -7060,6 +7064,58 @@
    ],
    "eventCount": 3,
    "evidence": ""
+  },
+  {
+   "name": "i Moon",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "contacts.csv 정확 매칭(팀명 'i Moon' → _norm_name 'imoon') · idolwatch 프로필 https://idolwatch.jp/group/19588 · 공식 사이트 https://goods.dleague.co.jp/shops/MedicalConciergeImoon",
+   "photo": "assets/teams/imoon.webp",
+   "bioJa": "i Moonは大阪府を拠点に活動するアイドルグループ。現在3人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "羽菜",
+    "萌歌",
+    "乃乃華"
+   ],
+   "links": {
+    "x": "https://x.com/iMoon_FPE",
+    "official": "https://goods.dleague.co.jp/shops/MedicalConciergeImoon",
+    "youtube": "https://www.youtube.com/channel/UCPFRb0kX1u-dJiO7DhOB-tQ"
+   },
+   "memberProfiles": [
+    {
+     "name": "羽菜",
+     "nameKo": "하네나",
+     "photo": "assets/teams/imoon-m1.webp",
+     "xUrl": "https://x.com/hana_iMoon"
+    },
+    {
+     "name": "萌歌",
+     "nameKo": "호타",
+     "photo": "assets/teams/imoon-m2.webp",
+     "xUrl": "https://x.com/moeka_imoon"
+    },
+    {
+     "name": "乃乃華",
+     "nameKo": "노노하나",
+     "photo": "assets/teams/imoon-m3.webp",
+     "xUrl": "https://x.com/nonoka_imoon"
+    }
+   ],
+   "membersKo": [
+    "하네나",
+    "호타",
+    "노노하나"
+   ]
   },
   {
    "name": "imase",
@@ -8554,6 +8610,22 @@
     "tiktok": "https://www.tiktok.com/@flabi_fukuoka"
    },
    "nameKo": "#후라사빅쿠루"
+  },
+  {
+   "name": "&youth!",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 '&youth!' → _norm_name 'youth')",
+   "links": {
+    "x": "https://x.com/and_youth_"
+   }
   },
   {
    "name": ".LiNIXLiNE.",
@@ -11068,57 +11140,6 @@
    "evidence": ""
   },
   {
-   "name": "i Moon",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "contacts.csv 정확 매칭(팀명 'i Moon' → _norm_name 'imoon') · idolwatch 프로필 https://idolwatch.jp/group/19588 · 공식 사이트 https://goods.dleague.co.jp/shops/MedicalConciergeImoon",
-   "photo": "assets/teams/imoon.webp",
-   "bioJa": "i Moonは大阪府を拠点に活動するアイドルグループ。現在3人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "羽菜",
-    "萌歌",
-    "乃乃華"
-   ],
-   "links": {
-    "x": "https://x.com/iMoon_FPE",
-    "official": "https://goods.dleague.co.jp/shops/MedicalConciergeImoon",
-    "youtube": "https://www.youtube.com/channel/UCPFRb0kX1u-dJiO7DhOB-tQ"
-   },
-   "memberProfiles": [
-    {
-     "name": "羽菜",
-     "nameKo": "하네나",
-     "photo": "assets/teams/imoon-m1.webp",
-     "xUrl": "https://x.com/hana_iMoon"
-    },
-    {
-     "name": "萌歌",
-     "nameKo": "호타",
-     "photo": "assets/teams/imoon-m2.webp",
-     "xUrl": "https://x.com/moeka_imoon"
-    },
-    {
-     "name": "乃乃華",
-     "nameKo": "노노하나",
-     "photo": "assets/teams/imoon-m3.webp",
-     "xUrl": "https://x.com/nonoka_imoon"
-    }
-   ],
-   "membersKo": [
-    "하네나",
-    "호타",
-    "노노하나"
-   ]
-  },
-  {
    "name": "iKON",
    "gender": null,
    "category": "major",
@@ -13456,21 +13477,6 @@
     "youtube": "https://www.youtube.com/@Moooveworld",
     "instagram": "https://www.instagram.com/mooove.world/",
     "tiktok": "https://www.tiktok.com/@mooove10"
-   }
-  },
-  {
-   "name": "&youth!",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 '&youth!' → _norm_name 'youth')",
-   "links": {
-    "x": "https://x.com/and_youth_"
    }
   },
   {
