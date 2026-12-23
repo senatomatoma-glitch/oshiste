@@ -19,7 +19,10 @@ function makeEl(id, extra) {
       toggle(c, on) { const want = on === undefined ? !cls.has(c) : !!on; if (want) cls.add(c); else cls.delete(c); return want; },
       add(c) { cls.add(c); }, remove(c) { cls.delete(c); }, contains(c) { return cls.has(c); },
     },
-    setAttribute() {}, getAttribute() { return null; }, removeAttribute() {},
+    attrs: {},
+    setAttribute(k, v) { el.attrs[k] = String(v); },
+    getAttribute(k) { return Object.prototype.hasOwnProperty.call(el.attrs, k) ? el.attrs[k] : null; },
+    removeAttribute(k) { delete el.attrs[k]; },
     addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
     _listeners: listeners,
     dispatch(type, ev) { (listeners[type] || []).forEach((fn) => fn(ev || {})); },
@@ -57,6 +60,13 @@ function loadRuntime(cardSpecs) {
     'quick-zero', 'quick-zero-chips', 'month-zero', 'month-zero-chips'];
   ids.forEach((id) => { els[id] = makeEl(id); });
   els['load-more'].dataset = { ko: '더 보기', ja: 'もっと見る' };
+  // 토글 카드: data-auto-count / data-user-count + .t-sub 서브라벨 노드
+  const autoSub = makeEl('auto-toggle-sub');
+  const userSub = makeEl('user-toggle-sub');
+  els['auto-toggle'].dataset = { autoCount: '3' };
+  els['user-toggle'].dataset = { userCount: '1' };
+  els['auto-toggle'].querySelector = (sel) => (sel === '.t-sub' ? autoSub : null);
+  els['user-toggle'].querySelector = (sel) => (sel === '.t-sub' ? userSub : null);
   els['active-strip'].hidden = true;
   els['month-tabs'] = makeEl('month-tabs');
   els['month-tabs'].dataset = { default: '2026-12' };
@@ -97,8 +107,81 @@ function loadRuntime(cardSpecs) {
   const m = TPL.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(m, 'template filter script');
   vm.runInContext(m[1], ctx);
-  return { ctx, cards, els, documentElement, store };
+  return { ctx, cards, els, subs: { autoSub, userSub }, documentElement, store };
 }
+
+test('こだわり 토글: 기본 OFF(회색·왼쪽) · 라벨 엄선만/팬 제보 · 클릭 시 ON(핑크)과 결과 갱신', () => {
+  for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
+    for (const needle of [
+      'id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false"',
+      'id="user-toggle" role="switch" aria-checked="false" aria-pressed="false"',
+      'data-ko="엄선만" data-ja="厳選のみ"', 'data-ko="에디터 추천" data-ja="編集部おすすめ"',
+      'data-ko="팬 제보" data-ja="ファン情報"',
+      '.toggles .chip.toggle.on { border-color: var(--pink); background: var(--pink-soft);',
+      '.toggles .chip.toggle.on::before { background-color: var(--accent); background-position: right 3px center; }',
+    ]) assert.ok(text.includes(needle), [name, needle]);
+    // 기본 상태에서 두 스위치 모두 OFF — ON 클래스가 마크업에 박혀 있지 않다
+    assert.ok(!text.includes('chip toggle on toggle-card'), name);
+    assert.ok(!text.includes('data-on-ja="全日程'), name);
+    assert.ok(!text.includes('data-on-ko="전체 일정'), name);
+  }
+
+  // 자동 수집 5장 + 팬 제보 1장 + 엄선 14장 = 20장 (모두 2026-12)
+  const specs = [];
+  for (let i = 0; i < 20; i++) specs.push({ id: 't-' + i, dataset: i < 5 ? { auto: '1' } : (i === 5 ? { user: '1' } : {}) });
+  const { ctx, els, subs, documentElement } = loadRuntime(specs);
+
+  // 기본: 둘 다 OFF, 팬 제보 1장은 기본 숨김 → 19건 · 조건 1개(월)
+  assert.equal(els['auto-toggle'].classList.contains('on'), false);
+  assert.equal(els['user-toggle'].classList.contains('on'), false);
+  assert.equal(els['auto-toggle'].getAttribute('aria-checked'), 'false');
+  assert.equal(els['user-toggle'].getAttribute('aria-pressed'), 'false');
+  assert.equal(subs.autoSub.textContent, '에디터 추천');
+  assert.equal(subs.userSub.textContent, '지금은 꺼짐');
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>19</b>건 표시');
+  assert.equal(els['sheet-sub'].innerHTML, '1개 조건 적용 · <b>19</b>건');
+
+  // 엄선만 ON → 자동 수집 5장 숨김 → 14건, 핑크 ON 상태·aria true·활성 칩 ‘엄선만’
+  els['auto-toggle'].dispatch('click');
+  assert.equal(els['auto-toggle'].classList.contains('on'), true);
+  assert.equal(els['auto-toggle'].getAttribute('aria-checked'), 'true');
+  assert.equal(els['auto-toggle'].getAttribute('aria-pressed'), 'true');
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>14</b>건 표시');
+  assert.ok(els['active-strip'].innerHTML.includes('data-clear-kind="auto"'));
+  assert.ok(els['active-strip'].innerHTML.includes('엄선만'));
+  assert.ok(els['sheet-sub'].innerHTML.startsWith('2개 조건'));
+  // 엄선만 다시 OFF → 19건으로 복귀
+  els['auto-toggle'].dispatch('click');
+  assert.equal(els['auto-toggle'].classList.contains('on'), false);
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>19</b>건 표시');
+
+  // 팬 제보 ON → 엄선만 OFF 상태(19건)에 팬 제보 1장이 더해져 20건
+  els['user-toggle'].dispatch('click');
+  assert.equal(els['user-toggle'].classList.contains('on'), true);
+  assert.equal(els['user-toggle'].getAttribute('aria-checked'), 'true');
+  assert.equal(subs.userSub.textContent, '켬 · 1건');
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>20</b>건 표시');
+
+  // 엄선만 ON + 팬 제보 ON → 자동 5장만 숨겨 15건
+  els['auto-toggle'].dispatch('click');
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>15</b>건 표시');
+
+  // JA 전환 → 서브라벨·활성 칩 일본어, 스위치 상태 유지
+  documentElement.setAttribute('data-lang', 'ja');
+  ctx.refreshFilterUiLang();
+  assert.equal(subs.autoSub.textContent, '編集部おすすめ');
+  assert.equal(subs.userSub.textContent, 'オン・1件');
+  assert.ok(els['active-strip'].innerHTML.includes('厳選のみ'));
+
+  // KO로 되돌린 뒤 초기화 → 기본 OFF 둘 다 · 19건 · 서브라벨 지금은 꺼짐
+  documentElement.setAttribute('data-lang', 'ko');
+  ctx.refreshFilterUiLang();
+  ctx.resetAllFilters();
+  assert.equal(els['auto-toggle'].classList.contains('on'), false);
+  assert.equal(els['user-toggle'].classList.contains('on'), false);
+  assert.equal(els['summary-text'].innerHTML, '전체 <b>20</b>건 중 <b>19</b>건 표시');
+  assert.equal(subs.userSub.textContent, '지금은 꺼짐');
+});
 
 test('모바일 필터 UX 마크업·CSS: 요약 바 · 필 1행 · 활성 칩 스트립 · 바텀시트 드로어', () => {
   for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {

@@ -1183,7 +1183,7 @@
     .chip.active { background: var(--accent-strong); border-color: var(--accent-strong); color: #FFFFFF; box-shadow: 0 6px 14px rgba(196, 61, 104, 0.22); }
     .chip.sub.active { background: var(--mint); border-color: var(--mint); color: #2E4A40; box-shadow: 0 6px 14px rgba(168, 230, 207, 0.5); }
     .chip.toggle { color: var(--muted); }
-    .chip.toggle.on { border-color: var(--mint); background: rgba(168, 230, 207, 0.35); color: var(--mint-strong); }
+    .chip.toggle.on { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
     .ticket { background: var(--stub-bg); box-shadow: var(--shadow); }
     .ticket.auto { background: var(--stub-alt); }
     .ticket-main:active { background: rgba(242, 120, 155, 0.06); }
@@ -1412,17 +1412,17 @@
     body.sheet-open .sheet-scrim { opacity: 1; pointer-events: auto; }
     .filter-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-height: 82vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #FFFDFB 0%, #FFF7FA 100%); border-radius: 24px 24px 0 0; box-shadow: 0 -14px 40px rgba(74, 63, 68, 0.22); transform: translateY(105%); transition: transform 0.22s ease, visibility 0.22s ease; visibility: hidden; }
     body.sheet-open .filter-sheet { transform: translateY(0); visibility: visible; }
-    .sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: #EBDDE2; margin: 8px auto 0; flex-shrink: 0; }
-    .sheet-head { padding: 8px 16px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: #EBDDE2; margin: 7px auto 0; flex-shrink: 0; }
+    .sheet-head { padding: 7px 14px 9px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
     .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 7px; }
     .sheet-head h2 .ico { width: 22px; height: 22px; border-radius: 7px; background: var(--pink-soft); color: var(--accent-strong); display: inline-flex; align-items: center; justify-content: center; }
     .sheet-head h2 .ico svg { width: 13px; height: 13px; }
-    .sheet-sub { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .sheet-sub { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
     .sheet-sub b { font-family: var(--font-mono); color: var(--accent-strong); font-size: 12px; }
     .sheet-close { width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--muted); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
-    .sheet-body { padding: 10px 16px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sheet-body { padding: 9px 14px 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .sheet-body::-webkit-scrollbar { display: none; }
-    .fgroup-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .fgroup-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
     .fgroup-head h3 { margin: 0; font-size: 12.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
     .fgroup-head h3::before { content: ""; width: 3px; height: 12px; border-radius: 999px; background: var(--accent); }
     .fgroup-hint { font-size: 10px; font-weight: 700; color: var(--muted); }
@@ -1435,17 +1435,22 @@
     .sheet-body .chip.active .chip-cnt, .sheet-body .month-tab.active .m-count { color: inherit; opacity: 0.92; }
     .sheet-body .month-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 5px 12px rgba(242, 120, 155, 0.28); }
     .sheet-body .month-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; padding: 0; margin: 0; min-width: 0; }
-    .fg-zero { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); display: flex; align-items: flex-start; gap: 6px; }
+    #fgroup-month .fgroup-body + .fgroup-body { margin-top: 6px; }
+    .fg-zero { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); display: flex; align-items: center; gap: 6px; }
     .fg-zero[hidden] { display: none !important; }
-    .zero-lbl { flex: 0 0 auto; margin-top: 4px; padding: 2px 7px; border-radius: 999px; background: #F5EEF1; color: #A2949A; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.4; }
+    .zero-lbl { flex: 0 0 auto; margin-top: 0; padding: 2px 7px; border-radius: 999px; background: #F5EEF1; color: #A2949A; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; }
     .chips.zero .chip, .chips.zero .month-tab { height: 26px; min-height: 26px; padding: 0 9px; font-size: 10.5px; border-style: dashed; border-color: #EFE3E8; background: #FCFAFA; color: #B0A3A9; box-shadow: none; }
     .chips.zero .chip .chip-cnt, .chips.zero .month-tab .m-count { color: #C5B9BE; font-size: 10px; }
     .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .toggles .chip.toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; height: auto; padding: 9px 11px; border-radius: 13px; border: 1.5px solid var(--line); border-style: solid; background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 800; white-space: normal; text-align: left; line-height: 1.25; }
-    .toggles .chip.toggle::before { content: ""; order: 2; width: 36px; height: 22px; border-radius: 999px; background: #EBDDE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23fff'/%3E%3C/svg%3E") no-repeat 3px center; opacity: 1; flex: 0 0 auto; }
-    .toggles .chip.toggle.on { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); box-shadow: none; }
+    .toggles .chip.toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; height: auto; padding: 8px 10px 8px 11px; border-radius: 13px; border: 1.5px solid var(--line); border-style: solid; background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 800; white-space: normal; text-align: left; line-height: 1.25; }
+    .toggles .chip.toggle .t-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; order: 1; }
+    .toggles .chip.toggle .t-name { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.2; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toggles .chip.toggle .t-sub { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toggles .chip.toggle::before { content: ""; order: 2; width: 36px; height: 22px; border-radius: 999px; background: #E9DDE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23fff'/%3E%3C/svg%3E") no-repeat 3px center; opacity: 1; flex: 0 0 auto; transition: background-color 0.18s ease; }
+    .toggles .chip.toggle.on { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); box-shadow: 0 4px 10px rgba(242, 120, 155, 0.16); }
     .toggles .chip.toggle.on::before { background-color: var(--accent); background-position: right 3px center; }
-    .sheet-foot { flex-shrink: 0; display: flex; gap: 8px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 253, 251, 0.96); }
+    .toggles .chip.toggle.on .t-sub { color: var(--accent-strong); opacity: 0.82; }
+    .sheet-foot { flex-shrink: 0; display: flex; gap: 8px; padding: 8px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 253, 251, 0.96); }
     .btn-reset { height: 46px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
     .btn-reset svg { width: 13px; height: 13px; color: var(--accent-strong); }
     .btn-apply { flex: 1; height: 46px; border: 0; border-radius: 14px; color: #FFFFFF; background: linear-gradient(100deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 8px 18px rgba(242, 120, 155, 0.32); font-family: var(--font-body); font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.01em; cursor: pointer; }
@@ -1494,7 +1499,7 @@
       .controls { gap: 10px; margin-bottom: 14px; }
       .search-box input { min-height: 48px; height: 48px; font-size: 15px; }
       .pill { height: 36px; font-size: 12px; padding: 0 10px; }
-      .filter-sheet { left: 50%; right: auto; bottom: auto; top: 84px; width: min(560px, calc(100vw - 48px)); max-height: min(76vh, 720px); border-radius: 24px; transform: translate(-50%, -10px); box-shadow: 0 24px 60px rgba(74, 63, 68, 0.28); }
+      .filter-sheet { left: 50%; right: auto; bottom: auto; top: 84px; width: min(560px, calc(100vw - 48px)); max-height: min(84vh, 760px); border-radius: 24px; transform: translate(-50%, -10px); box-shadow: 0 24px 60px rgba(74, 63, 68, 0.28); }
       body.sheet-open .filter-sheet { transform: translate(-50%, 0); }
     }
     /* /OSHISTE_MOBILE_UX */
@@ -1707,13 +1712,13 @@
 
       <section class="fgroup" id="fgroup-more">
         <div class="fgroup-head"><h3 data-ko="취향" data-ja="こだわり">취향</h3><span class="fgroup-hint" data-ko="선택" data-ja="任意">선택</span></div>
-        <div class="toggles" id="source-filters" role="group" aria-label="자동 수집 포함">
-          <button class="chip toggle on toggle-card" type="button" id="auto-toggle" aria-pressed="true"
-            data-on-ko="전체 일정 (__IDOL_AUTO__)" data-on-ja="全日程 (__IDOL_AUTO__)"
-            data-off-ko="추천 일정만" data-off-ja="厳選のみ">전체 일정 (__IDOL_AUTO__)</button>
-          <button class="chip toggle on toggle-card" type="button" id="user-toggle" aria-pressed="true"
-            data-on-ko="팬 제보 (__IDOL_USER__)" data-on-ja="ファン情報 (__IDOL_USER__)"
-            data-off-ko="팬 제보 숨김" data-off-ja="ファン情報オフ">팬 제보 (__IDOL_USER__)</button>
+        <div class="toggles" id="source-filters" role="group" aria-label="취향 옵션">
+          <button class="chip toggle toggle-card" type="button" id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false" data-auto-count="__IDOL_AUTO__">
+            <span class="t-txt"><span class="t-name" data-ko="엄선만" data-ja="厳選のみ">엄선만</span><span class="t-sub" data-ko="에디터 추천" data-ja="編集部おすすめ">에디터 추천</span></span>
+          </button>
+          <button class="chip toggle toggle-card" type="button" id="user-toggle" role="switch" aria-checked="false" aria-pressed="false" data-user-count="__IDOL_USER__">
+            <span class="t-txt"><span class="t-name" data-ko="팬 제보" data-ja="ファン情報">팬 제보</span><span class="t-sub" id="user-toggle-sub" data-ko="지금은 꺼짐" data-ja="いまはオフ">지금은 꺼짐</span></span>
+          </button>
         </div>
       </section>
 
@@ -2101,8 +2106,9 @@
 
     let activeRegion = "all";
     let searchTerm = "";
+    // 스위치 OFF(기본) = 전체 표시. includeAuto=false 이면 ‘엄선만’(자동 수집 일정 숨김), includeUser=true 이면 ‘팬 제보’ 표시.
     let includeAuto = true;
-    let includeUser = true;
+    let includeUser = false;
     let activeQuick = "";
     const activeFormats = new Set();
     let activeMonth = "";
@@ -2391,8 +2397,7 @@
         favChip: ja ? "お気に入り" : "즐겨찾기",
         today: ja ? "今日" : "오늘",
         weekend: ja ? "今週末" : "이번 주말",
-        autoOff: ja ? "厳選のみ" : "추천만",
-        userOff: ja ? "ファン情報オフ" : "팬 제보 숨김",
+        curatedOnly: ja ? "厳選のみ" : "엄선만",
         search: ja ? "検索" : "검색"
       };
     }
@@ -2422,8 +2427,7 @@
       if (activeMonth) out.push({ kind: "month", value: activeMonth, label: monthLabel(activeMonth) });
       if (activeQuick) out.push({ kind: "quick", value: activeQuick, label: activeQuick === "today" ? t.today : t.weekend });
       activeFormats.forEach(f => out.push({ kind: "format", value: f, label: chipTextOf(chipElFor("format", f)) || f }));
-      if (!includeAuto) out.push({ kind: "auto", value: "off", label: t.autoOff });
-      if (!includeUser) out.push({ kind: "user", value: "off", label: t.userOff });
+      if (!includeAuto) out.push({ kind: "auto", value: "on", label: t.curatedOnly });
       if (searchTerm) out.push({ kind: "search", value: "q", label: t.search + " “" + searchTerm + "”" });
       return out;
     }
@@ -2444,7 +2448,7 @@
         if (el) el.textContent = v[3];
       });
       const moreBtn = document.getElementById("pill-more");
-      if (moreBtn && moreBtn.classList) moreBtn.classList.toggle("on", activeFormats.size > 0 || !!activeQuick || !includeAuto || !includeUser);
+      if (moreBtn && moreBtn.classList) moreBtn.classList.toggle("on", activeFormats.size > 0 || !!activeQuick || !includeAuto || includeUser);
     }
     function renderActiveStrip(shown) {
       const strip = document.getElementById("active-strip");
@@ -2584,7 +2588,7 @@
       activeFormats.clear();
       searchTerm = "";
       includeAuto = true;
-      includeUser = true;
+      includeUser = false;
       const s = document.getElementById("search");
       if (s) s.value = "";
       const clr = document.getElementById("clear-search");
@@ -2609,7 +2613,7 @@
       if (kind === "quick") { applyQuickFilter(""); return; }
       if (kind === "format") { clearFormatFilter(value); return; }
       if (kind === "auto") { includeAuto = true; syncFavsAndFilter(); return; }
-      if (kind === "user") { includeUser = true; syncFavsAndFilter(); return; }
+      if (kind === "user") { includeUser = false; syncFavsAndFilter(); return; }
       if (kind === "search") {
         const s = document.getElementById("search");
         if (s) s.value = "";
@@ -2634,22 +2638,33 @@
       return open ? "접기" : "상세 · 팁";
     }
 
+    // ‘엄선만’ 스위치: ON(핑크·오른쪽) = 자동 수집 일정 숨김(includeAuto=false), OFF(회색·왼쪽) = 전체 표시
     function refreshAutoToggleLabel() {
       if (!autoToggle) return;
-      const lang = currentLang() === "ja" ? "Ja" : "Ko";
-      const key = includeAuto ? "on" : "off";
-      autoToggle.textContent = autoToggle.dataset[key + lang] || "";
-      autoToggle.classList.toggle("on", includeAuto);
-      autoToggle.setAttribute("aria-pressed", includeAuto ? "true" : "false");
+      const ja = currentLang() === "ja";
+      const on = !includeAuto;
+      autoToggle.classList.toggle("on", on);
+      autoToggle.setAttribute("aria-pressed", on ? "true" : "false");
+      autoToggle.setAttribute("aria-checked", on ? "true" : "false");
+      const sub = autoToggle.querySelector ? autoToggle.querySelector(".t-sub") : null;
+      if (sub) sub.textContent = ja ? "編集部おすすめ" : "에디터 추천";
     }
 
+    // ‘팬 제보’ 스위치: ON(핑크·오른쪽) = 팬 제보 표시(includeUser=true), OFF(회색·왼쪽) = 숨김(기본)
     function refreshUserToggleLabel() {
       if (!userToggle) return;
-      const lang = currentLang() === "ja" ? "Ja" : "Ko";
-      const key = includeUser ? "on" : "off";
-      userToggle.textContent = userToggle.dataset[key + lang] || "";
-      userToggle.classList.toggle("on", includeUser);
-      userToggle.setAttribute("aria-pressed", includeUser ? "true" : "false");
+      const ja = currentLang() === "ja";
+      const on = includeUser;
+      userToggle.classList.toggle("on", on);
+      userToggle.setAttribute("aria-pressed", on ? "true" : "false");
+      userToggle.setAttribute("aria-checked", on ? "true" : "false");
+      const sub = userToggle.querySelector ? userToggle.querySelector(".t-sub") : null;
+      if (sub) {
+        const raw = userToggle.dataset ? userToggle.dataset.userCount : "";
+        const cnt = raw === "" || raw == null ? "" : String(raw);
+        if (on) sub.textContent = ja ? ("オン" + (cnt ? "・" + cnt + "件" : "")) : ("켬" + (cnt ? " · " + cnt + "건" : ""));
+        else sub.textContent = ja ? "いまはオフ" : "지금은 꺼짐";
+      }
     }
 
     // 인라인 제휴 스트립은 '보이는 카드' 기준 동적 배치 — 이 카드들 뒤(1부터 셈).
@@ -2834,10 +2849,23 @@
       }
     }
 
+    // 필터로 0건 칩이 늘어 시트가 길어져도 방금 누른 스위치가 푸터에 가려지지 않게 10px 여유로 보이게 맞춘다.
+    function keepToggleInSheet(el) {
+      if (!el || typeof el.getBoundingClientRect !== "function") return;
+      const body = document.getElementById("sheet-body");
+      if (!body || typeof body.getBoundingClientRect !== "function") return;
+      const br = body.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      const pad = 10;
+      if (er.bottom > br.bottom - pad) body.scrollTop += Math.ceil(er.bottom - br.bottom + pad);
+      else if (er.top < br.top + pad) body.scrollTop -= Math.ceil(br.top - er.top + pad);
+    }
+
     if (autoToggle) {
       autoToggle.addEventListener("click", () => {
         includeAuto = !includeAuto;
         syncFavsAndFilter();
+        keepToggleInSheet(autoToggle);
       });
     }
 
@@ -2845,6 +2873,7 @@
       userToggle.addEventListener("click", () => {
         includeUser = !includeUser;
         syncFavsAndFilter();
+        keepToggleInSheet(userToggle);
       });
     }
 
