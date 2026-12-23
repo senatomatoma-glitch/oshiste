@@ -1,0 +1,508 @@
+"""오시스테 SEO 키워드 랜딩 페이지 검증 — 장르(1순위) → 지역(2순위) → 회장·오늘/주말.
+
+- 페이지 존재·순서(장르가 먼저, 지역이 뒤) · 고유 title/description/canonical/OG/Twitter/GA4/GSC
+- JSON-LD(CollectionPage + BreadcrumbList + ItemList of MusicEvent)가 실제 공개 데이터(오사카)와 일치
+- KO/ JA 언어 분리: data-ko 에는 일본어 0건 · data-ja 에는 한글 0건 · 기본 표시 본문에도 일본어 0건
+- 본문 내부 링크(idol-stay · venues · 회장 가이드 앵커) · 내비 순서 · 푸터 전체 페이지 링크
+- sitemap.xml/robots.txt 반영과 장르 우선순위 · oshiste_sitemap 자동 lastmod 연계
+- thin/doorway 방지: 모든 페이지에 실제 이벤트 1건 이상 · 내부 수집 문구·호실 번호 등 금지 문구 0
+
+표준 라이브러리만 쓴다(네트워크·브라우저 없음).
+"""
+import datetime
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import oshiste_landing as landing  # noqa: E402
+import oshiste_sitemap as sitemap  # noqa: E402
+import sync_idol_stay as idol  # noqa: E402
+
+BASE = "https://oshiste.com/"
+GENRE_FILES = ("osaka-kpop.html", "osaka-jidol.html", "osaka-chika-idol.html",
+               "osaka-artist.html", "osaka-oshi.html")
+AREA_FILES = ("shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html")
+VENUE_FILES = ("amemura-beyond.html",)
+TODAY_FILES = ("osaka-today.html",)
+LANDING_FILES = GENRE_FILES + AREA_FILES + VENUE_FILES + TODAY_FILES
+CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
+              "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html")
+ALL_PUBLIC = CORE_PAGES + LANDING_FILES
+
+JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>')
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+H1_RE = re.compile(r'<h1 data-ko="([^"]*)" data-ja="([^"]*)">')
+TODAY_RE = re.compile(r'<div class="wrap" data-today="(\d{4}-\d{2}-\d{2})"')
+CARD_RE = re.compile(r'<article class="ev-card" data-event="([^"]+)"')
+MINI_RE = re.compile(r'<li class="mini-row" data-event="([^"]+)">')
+GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
+GA_ID = "G-G7CJCNWMYN"
+
+
+def read(name: str) -> str:
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def head_of(text: str) -> str:
+    return text.split("</head>", 1)[0]
+
+
+def body_of(text: str) -> str:
+    return text.split("</head>", 1)[1]
+
+
+def meta(head: str, attr: str, name: str):
+    m = re.search(r'<meta %s="%s" content="([^"]*)">' % (attr, re.escape(name)), head)
+    return m.group(1) if m else None
+
+
+def load_json(name: str):
+    return json.loads(read(name))
+
+
+def walk(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk(v, path + "/" + str(k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk(v, path + "[%d]" % i)
+    elif isinstance(obj, str):
+        yield path, obj
+
+
+def visible_body_text(text: str) -> str:
+    """태그·스크립트를 뺀 기본(KO) 표시 텍스트."""
+    body = body_of(text)
+    body = re.sub(r"<script[\s\S]*?</script>", " ", body)
+    body = re.sub(r"<style[\s\S]*?</style>", " ", body)
+    body = re.sub(r"<[^>]+>", " ", body)
+    return body
+
+
+def jsonld_of(text: str):
+    blocks = LD_RE.findall(text)
+    return blocks
+
+
+class LandingPageSetTests(unittest.TestCase):
+    def test_landing_pages_exist_in_genre_then_region_order(self):
+        self.assertEqual(tuple(landing.LANDING_FILES), LANDING_FILES)
+        for name in LANDING_FILES:
+            self.assertTrue((ROOT / name).exists(), name)
+        # 장르가 1순위, 지역이 2순위 — 정의 순서가 내비 순서와 같다
+        kinds = [landing.LANDING_PAGE_BY_FILE[f]["kind"] for f in LANDING_FILES]
+        self.assertEqual(kinds[:5], ["genre"] * 5)
+        self.assertEqual(kinds[5:8], ["area"] * 3)
+        self.assertEqual(kinds[8], "venue")
+        self.assertEqual(kinds[9], "today")
+
+    def test_each_page_has_thin_content_guards_and_real_events(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            cards = CARD_RE.findall(text)
+            mini = MINI_RE.findall(text)
+            self.assertGreaterEqual(len(cards) + len(mini), 1, name)
+            # 설명 문단 2개 이상(실제 길이 있는 문장)
+            intro = text.split('class="landing-intro"', 1)[1].split("</section>", 1)[0]
+            self.assertGreaterEqual(intro.count("<p "), 2, name)
+            # 내부 수집 문구·금지 문구·안전 가드
+            for banned in ("포털 자동 수집", "ポータル自動収集", "우리 숙소", "막차", "짐 박스",
+                           "BEGIN:VCALENDAR", "아이돌라이브포타루"):
+                self.assertNotIn(banned, text, (name, banned))
+            self.assertEqual(idol.public_safety_violations(text), [], name)
+
+
+class LandingHeadMetaTests(unittest.TestCase):
+    def test_titles_and_descriptions_are_unique_and_korean_only(self):
+        titles, descs = {}, {}
+        self.assertEqual(len(LANDING_FILES), 10)
+        for name in LANDING_FILES:
+            head = head_of(read(name))
+            title = TITLE_RE.search(head).group(1)
+            desc = meta(head, "name", "description")
+            self.assertTrue(title and title.strip(), name)
+            self.assertTrue(desc, name)
+            self.assertGreaterEqual(len(desc), 40, name)
+            self.assertLessEqual(len(desc), 160, name)
+            self.assertIsNone(JA.search(desc), (name, desc))
+            titles.setdefault(title, []).append(name)
+            descs.setdefault(desc, []).append(name)
+        self.assertTrue(all(len(v) == 1 for v in titles.values()), titles)
+        self.assertTrue(all(len(v) == 1 for v in descs.values()), descs)
+
+    def test_head_social_canonical_pwa_analytics_meta(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            head = head_of(text)
+            title = TITLE_RE.search(head).group(1)
+            desc = meta(head, "name", "description")
+            self.assertEqual(meta(head, "name", "robots"), "index,follow", name)
+            self.assertEqual(meta(head, "property", "og:type"), "website", name)
+            self.assertEqual(meta(head, "property", "og:title"), title, name)
+            self.assertEqual(meta(head, "name", "twitter:title"), title, name)
+            self.assertEqual(meta(head, "property", "og:description"), desc, name)
+            self.assertEqual(meta(head, "name", "twitter:description"), desc, name)
+            self.assertEqual(meta(head, "name", "twitter:card"), "summary_large_image", name)
+            self.assertEqual(meta(head, "property", "og:site_name"), "오시스테 (推しステ)", name)
+            self.assertEqual(meta(head, "property", "og:locale"), "ko_KR", name)
+            self.assertEqual(meta(head, "property", "og:locale:alternate"), "ja_JP", name)
+            self.assertEqual(meta(head, "name", "author"), "오시스테 (Oshiste)", name)
+            self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, name), head, name)
+            self.assertEqual(meta(head, "property", "og:url"), BASE + name, name)
+            self.assertEqual(meta(head, "property", "og:image"), BASE + "assets/og-image.png", name)
+            self.assertEqual(meta(head, "name", "twitter:image"), BASE + "assets/og-image.png", name)
+            self.assertIn('<link rel="manifest" href="manifest.webmanifest">', head, name)
+            self.assertIn('<link rel="apple-touch-icon" sizes="180x180" '
+                          'href="assets/icons/apple-touch-icon.png">', head, name)
+            self.assertEqual(meta(head, "name", "theme-color"), "#F2789B", name)
+            self.assertIn('<link rel="stylesheet" href="assets/landing.css', head, name)
+            self.assertIn('<script src="assets/landing.js', text, name)
+            # GA4 · GSC
+            self.assertEqual(text.count("googletagmanager.com/gtag/js?id=%s" % GA_ID), 1, name)
+            self.assertEqual(head.count(GA_ID), 2, name)
+            self.assertIn("gtag('config', '%s');" % GA_ID, head, name)
+            self.assertIn('<meta name="google-site-verification" content="%s" />' % GSC_TOKEN, head, name)
+            self.assertEqual(text.count("google-site-verification"), 1, name)
+            self.assertNotIn("GTM-K8HPQCZF", text, name)
+            self.assertIn('id="lang-toggle"', body_of(text), name)
+            self.assertIn('<html lang="ko" data-lang="ko">', text, name)
+
+
+class LandingJsonLdTests(unittest.TestCase):
+    def setUp(self):
+        self.planner = load_json("data/idol_planner_events.json")
+        self.by_id = {e["id"]: e for e in self.planner["events"]}
+
+    def test_jsonld_graph_matches_real_osaka_events(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            blocks = jsonld_of(text)
+            self.assertEqual(len(blocks), 1, name)
+            doc = json.loads(blocks[0])
+            self.assertEqual(doc.get("@context"), "https://schema.org", name)
+            graph = doc.get("@graph") or []
+            self.assertEqual([n.get("@type") for n in graph],
+                             ["WebSite", "CollectionPage", "BreadcrumbList", "ItemList"], name)
+            site, page, crumb, lst = graph
+            page_url = BASE + name
+            self.assertEqual(site["@id"], BASE + "idol-stay.html#website", name)
+            self.assertEqual(site["url"], BASE + "idol-stay.html", name)
+            self.assertEqual(page["@id"], page_url + "#webpage", name)
+            self.assertEqual(page["url"], page_url, name)
+            self.assertEqual(page["name"], TITLE_RE.search(head_of(text)).group(1), name)
+            self.assertEqual(page["description"], meta(head_of(text), "name", "description"), name)
+            self.assertEqual(page["inLanguage"], "ko", name)
+            self.assertEqual(page["isPartOf"], {"@id": BASE + "idol-stay.html#website"}, name)
+            self.assertEqual(page["breadcrumb"], {"@id": page_url + "#breadcrumb"}, name)
+            self.assertEqual(page["mainEntity"], {"@id": page_url + "#events"}, name)
+            self.assertEqual(crumb["@id"], page_url + "#breadcrumb", name)
+            items = crumb["itemListElement"]
+            self.assertEqual([i["position"] for i in items], [1, 2], name)
+            self.assertEqual(items[0]["item"], BASE + "idol-stay.html", name)
+            self.assertEqual(items[1]["item"], page_url, name)
+            h1_ko, h1_ja = H1_RE.search(text).groups()
+            self.assertEqual(items[1]["name"], h1_ko, name)
+            self.assertIsNone(JA.search(h1_ko), (name, h1_ko))
+            self.assertIsNone(HANGUL.search(h1_ja), (name, h1_ja))
+
+            self.assertEqual(lst["@id"], page_url + "#events", name)
+            self.assertEqual(lst["numberOfItems"], len(lst["itemListElement"]), name)
+            self.assertGreaterEqual(lst["numberOfItems"], 1, name)
+            self.assertEqual([e["position"] for e in lst["itemListElement"]],
+                             list(range(1, lst["numberOfItems"] + 1)), name)
+            for entry in lst["itemListElement"]:
+                ev = entry["item"]
+                self.assertEqual(ev["@type"], "MusicEvent", name)
+                self.assertTrue(ev["@id"].startswith(page_url + "#event-"), name)
+                eid = ev["@id"].rsplit("#event-", 1)[1]
+                self.assertIn(eid, self.by_id, (name, eid))
+                real = self.by_id[eid]
+                self.assertEqual(real["region"], "osaka", (name, eid))  # 오사카 일정만
+                self.assertTrue(real["end"] >= self.planner["generatedAt"][:10], (name, eid))
+                self.assertEqual(ev["name"], landing._event_name(real), (name, eid))
+                self.assertTrue(ev["startDate"].startswith(real["start"]), (name, eid))
+                self.assertTrue(ev["endDate"].startswith(real["end"] or real["start"]), (name, eid))
+                self.assertEqual(ev["location"]["@type"], "MusicVenue", name)
+                self.assertEqual(ev["location"]["name"], real["venueKo"].strip(), (name, eid))
+                self.assertEqual(ev["performer"]["@type"], "MusicGroup", name)
+                self.assertEqual(ev["performer"]["name"], real["artistKo"].strip(), (name, eid))
+                self.assertEqual(ev["eventAttendanceMode"],
+                                 "https://schema.org/OfflineEventAttendanceMode", name)
+                self.assertEqual(ev["eventStatus"], "https://schema.org/EventScheduled", name)
+                if real.get("detailUrl"):
+                    self.assertEqual(ev.get("url"), real["detailUrl"], (name, eid))
+                else:
+                    self.assertNotIn("url", ev, (name, eid))
+
+    def test_jsonld_ko_strings_have_no_japanese_except_alternate_name(self):
+        for name in LANDING_FILES:
+            doc = json.loads(jsonld_of(read(name))[0])
+            for path, value in walk(doc):
+                if "alternateName" in path:
+                    continue
+                self.assertIsNone(JA.search(value), (name, path, value[:80]))
+
+
+class LandingLanguageTests(unittest.TestCase):
+    def test_static_ko_ja_pairs_are_language_pure(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            body = body_of(text)
+            ko = re.findall(r'data-ko="([^"]*)"', body)
+            ja = re.findall(r'data-ja="([^"]*)"', body)
+            self.assertEqual(len(ko), len(ja), name)
+            self.assertGreater(len(ko), 60, name)
+            for value in ko:
+                self.assertIsNone(JA.search(value), (name, "data-ko", value[:80]))
+            for value in ja:
+                self.assertIsNone(HANGUL.search(value), (name, "data-ja", value[:80]))
+
+    def test_default_visible_body_has_no_japanese(self):
+        for name in LANDING_FILES:
+            text = visible_body_text(read(name))
+            self.assertIsNone(JA.search(text), (name, JA.findall(text)[:5]))
+
+    def test_body_title_ja_and_desc_ja_are_hangul_free(self):
+        for name in LANDING_FILES:
+            body_tag = re.search(r'<body [^>]*>', read(name)).group(0)
+            for attr in ("data-title-ja", "data-desc-ja"):
+                m = re.search(r'%s="([^"]*)"' % attr, body_tag)
+                self.assertIsNotNone(m, (name, attr))
+                self.assertTrue(m.group(1).strip(), (name, attr))
+                self.assertIsNone(HANGUL.search(m.group(1)), (name, attr, m.group(1)[:80]))
+            for attr in ("data-title-ko", "data-desc-ko"):
+                m = re.search(r'%s="([^"]*)"' % attr, body_tag)
+                self.assertIsNotNone(m, (name, attr))
+                self.assertIsNone(JA.search(m.group(1)), (name, attr, m.group(1)[:80]))
+
+    def test_landing_js_toggles_ko_ja_with_existing_keys(self):
+        js = read("assets/landing.js")
+        for needle in ('LANG_PREF = "pref:lang"', 'LANG_ALT = "oshiste_lang"',
+                       'document.querySelectorAll("[data-ko][data-ja]")',
+                       'document.documentElement.setAttribute("lang", lang)',
+                       'document.getElementById("lang-toggle")', 'queryParam("lang")'):
+            self.assertIn(needle, js, needle)
+        self.assertIsNone(HANGUL.search(re.sub(r"/\*[\s\S]*?\*/", "", js)))
+        self.assertEqual(idol.public_safety_violations(js), [])
+
+    def test_landing_css_keeps_site_palette_and_fonts(self):
+        css = read("assets/landing.css")
+        for needle in ("#FFFDFB", "#F2789B", "#A8E6CF", "#4E9C86" if False else "#2E7D64",
+                       "Hiragino Maru Gothic ProN", ".footer-card", ".hero-board", ".lang-btn",
+                       ".genre-strip" if False else ".landing-nav", ".ev-card"):
+            self.assertIn(needle, css, needle)
+        self.assertEqual(idol.public_safety_violations(css), [])
+
+
+class LandingDataBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.planner = load_json("data/idol_planner_events.json")
+        self.guides = load_json("data/venue_guides.json")
+        self.by_id = {e["id"]: e for e in self.planner["events"]}
+
+    def _today(self, text: str) -> datetime.date:
+        return datetime.date.fromisoformat(TODAY_RE.search(text).group(1))
+
+    def test_cards_and_jsonld_are_the_real_osaka_events_for_that_day(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            today = self._today(text)
+            page = landing.LANDING_PAGE_BY_FILE[name]
+            expected = [e["id"] for e in landing.filter_events(self.planner["events"], page, today)]
+            self.assertTrue(expected, name)
+            cards = CARD_RE.findall(text)
+            mini = MINI_RE.findall(text)
+            lst = json.loads(jsonld_of(text)[0])["@graph"][-1]
+            listed = [e["item"]["@id"].rsplit("#event-", 1)[1] for e in lst["itemListElement"]]
+            if page["kind"] == "today":
+                # 오늘은 카드, 내일·주말은 컴팩트 목록. 셋의 합집합이 listed
+                sat, sun = landing._weekend_days(today)
+                tomorrow = today + datetime.timedelta(days=1)
+                evs = landing.filter_events(self.planner["events"], page, today)
+                t_ids = {e["id"] for e in evs if landing._overlaps(e, today)}
+                tm_ids = {e["id"] for e in evs if landing._overlaps(e, tomorrow)}
+                w_ids = {e["id"] for e in evs if (landing._overlaps(e, sat) or landing._overlaps(e, sun))
+                         and not landing._overlaps(e, today)}
+                self.assertEqual(set(cards), t_ids, name)
+                self.assertTrue(tm_ids <= set(mini), name)
+                self.assertTrue((w_ids - t_ids - tm_ids) <= set(mini), name)
+                self.assertEqual(set(listed), t_ids | tm_ids | w_ids, name)
+                self.assertEqual(len(listed), len(set(listed)), name)
+            else:
+                self.assertEqual(listed, expected, name)  # JSON-LD = 그 날 기준 실제 일정
+                self.assertEqual(cards, expected, name)
+                self.assertTrue(set(mini) <= set(expected), name)
+
+    def test_genre_pages_are_osaka_only_and_keyword_targeted(self):
+        keywords = {
+            "osaka-kpop.html": ("K-POP", "大阪 K-POP ライブ"),
+            "osaka-jidol.html": ("일본 아이돌", "大阪 日本アイドル"),
+            "osaka-chika-idol.html": ("지하아이돌", "大阪 地下アイドル"),
+            "osaka-artist.html": ("아티스트", "大阪 アーティスト"),
+            "osaka-oshi.html": ("오시카츠", "大阪 推し活"),
+        }
+        for name, (ko_word, ja_keyword) in keywords.items():
+            text = read(name)
+            page = landing.LANDING_PAGE_BY_FILE[name]
+            today = self._today(text)
+            evs = landing.filter_events(self.planner["events"], page, today)
+            self.assertGreaterEqual(len(evs), 1, name)
+            self.assertTrue(all(e["region"] == "osaka" for e in evs), name)
+            self.assertTrue(all(e["catKo"] == ko_word for e in evs), name)
+            h1_ko, h1_ja = H1_RE.search(text).groups()
+            self.assertIn(ko_word, h1_ko, name)
+            self.assertIn(ja_keyword, h1_ja, name)
+
+    def test_region_pages_are_osaka_only(self):
+        for name in AREA_FILES + VENUE_FILES:
+            text = read(name)
+            page = landing.LANDING_PAGE_BY_FILE[name]
+            evs = landing.filter_events(self.planner["events"], page, self._today(text))
+            self.assertGreaterEqual(len(evs), 1, name)
+            self.assertTrue(all(e["region"] == "osaka" for e in evs), name)
+            self.assertTrue(all(e["region"] == "osaka" for e in evs), name)
+
+    def test_beyond_venue_page_carries_official_guide_info(self):
+        text = read("amemura-beyond.html")
+        guide = next(v for v in self.guides["venues"] if v["id"] == "americamura-beyond")
+        for needle in (guide["nameKo"], guide["addressKo"], guide["accessSummaryKo"],
+                       guide["stations"][0]["stationKo"], guide["lockers"]["summaryKo"],
+                       guide["tips"]["entryKo"][0], guide["officialUrl"], guide["accessUrl"],
+                       'href="venues.html#americamura-beyond"'):
+            self.assertIn(needle, text.replace("&amp;", "&"), needle[:40])
+        self.assertIn("id=\"venue-guide\"", text)
+
+    def test_venue_guide_links_use_real_slugs(self):
+        text = read("shinsaibashi-idol.html")
+        self.assertIn('href="venues.html#americamura-beyond"', text)
+        self.assertIn('href="venues.html#americamura-drop"', text)
+
+    def test_generation_is_deterministic_and_matches_checked_in_files(self):
+        today = datetime.date(2026, 12, 24)
+        docs = landing.build_all(self.planner["events"], today, None, self.guides,
+                                 guide_slug=idol.venue_guide_slug)
+        again = landing.build_all(self.planner["events"], today, None, self.guides,
+                                  guide_slug=idol.venue_guide_slug)
+        self.assertEqual(list(docs), list(LANDING_FILES))
+        self.assertEqual(docs, again)
+        # 체크인된 페이지는 같은 날 기준 재생성 결과와 정확히 같다(생성기 = 파일).
+        for name in LANDING_FILES:
+            self.assertEqual(read(name), docs[name], name)
+
+    def test_no_page_is_built_when_a_page_has_no_events(self):
+        # 오사카 일정이 하나도 없으면 빈 랜딩을 만들지 않는다
+        self.assertEqual(landing.build_all([], datetime.date(2026, 12, 24), None, self.guides,
+                                           guide_slug=idol.venue_guide_slug), {})
+
+
+class LandingNavigationTests(unittest.TestCase):
+    def test_nav_puts_genre_before_region_on_every_page(self):
+        for name in LANDING_FILES:
+            text = read(name)
+            g = text.index('id="nav-genre"')
+            a = text.index('id="nav-area"')
+            self.assertLess(g, a, name)
+            genre_block = text[g:a]
+            area_block = text[a:text.index("</nav>", a)]
+            for f in GENRE_FILES:
+                self.assertIn('href="%s"' % f, genre_block, (name, f))
+            for f in AREA_FILES + VENUE_FILES + TODAY_FILES:
+                self.assertIn('href="%s"' % f, area_block, (name, f))
+            # 애니·2.5D 는 오사카 일정이 없어 랜딩 대신 메인 필터로 연결한다
+            self.assertIn('href="idol-stay.html?cat=character"', genre_block, name)
+            # 현재 페이지는 aria-current 로 표시된다
+            self.assertIn('aria-current="page"', text, name)
+
+    def test_footer_links_every_public_page_and_legal(self):
+        for name in LANDING_FILES:
+            body = body_of(read(name))
+            footer = body.split('class="footer-card"', 1)[1]
+            for page in CORE_PAGES:
+                href = "legal.html#" if page == "legal.html" else page
+                self.assertIn('href="%s' % href, footer, (name, page))
+            for anchor in ("terms", "privacy", "tokushoho"):
+                self.assertIn('href="legal.html#%s"' % anchor, body, (name, anchor))
+            hero = body.split('class="hero-meta"', 1)[1].split("</div>", 1)[0]
+            for href in ("idol-stay.html", "venues.html", "planner.html", "top.html"):
+                self.assertIn('href="%s"' % href, hero, (name, href))
+
+    def test_related_links_point_to_genre_filter_and_other_pages(self):
+        text = read("osaka-kpop.html")
+        related = text.split('id="related"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="idol-stay.html?cat=all"', related)
+        self.assertIn('href="osaka-chika-idol.html"', related)
+        self.assertIn('href="shinsaibashi-idol.html"', related)
+        # 장르가 지역보다 먼저
+        self.assertLess(related.index("osaka-chika-idol.html"), related.index("shinsaibashi-idol.html"))
+
+    def test_existing_pages_link_to_landing_pages_genre_first(self):
+        for name in ("venues.html", "top.html", "planner.html", "config/idol_stay_template.html"):
+            text = read(name)
+            for f in LANDING_FILES:
+                self.assertIn('href="%s"' % f, text, (name, f))
+            for f in GENRE_FILES:
+                self.assertLess(text.index('href="%s"' % f),
+                                text.index('href="shinsaibashi-idol.html"'), (name, f))
+        for name in ("idol-stay.html", "venues.html", "top.html", "planner.html"):
+            self.assertIn('href="osaka-kpop.html"', read(name), name)
+
+
+class LandingRobotsSitemapTests(unittest.TestCase):
+    NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+    def test_robots_allows_every_landing_page(self):
+        robots = read("robots.txt")
+        for name in LANDING_FILES:
+            self.assertIn("Allow: /%s" % name, robots, name)
+        self.assertIn("Allow: /assets/", robots)
+
+    def test_sitemap_lists_landing_pages_after_core_pages_genre_first(self):
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(read("sitemap.xml"))
+        urls = root.findall("sm:url", self.NS)
+        locs = [u.findtext("sm:loc", namespaces=self.NS) for u in urls]
+        self.assertEqual(locs, [BASE + p for p in ALL_PUBLIC])
+        prio = {u.findtext("sm:loc", namespaces=self.NS).rsplit("/", 1)[-1]:
+                float(u.findtext("sm:priority", namespaces=self.NS)) for u in urls}
+        # 장르 페이지가 지역 페이지보다 위(같거나 높은 우선순위)
+        self.assertGreaterEqual(min(prio[f] for f in GENRE_FILES),
+                                max(prio[f] for f in AREA_FILES + VENUE_FILES + TODAY_FILES))
+        for f in GENRE_FILES:
+            self.assertGreater(prio[f], prio["legal.html"], f)
+        for u in urls:
+            lastmod = u.findtext("sm:lastmod", namespaces=self.NS)
+            self.assertRegex(lastmod, r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_sitemap_data_driven_pairs_include_landing_pages(self):
+        pairs = dict(sitemap.DATA_DRIVEN_PAGES)
+        for f in LANDING_FILES:
+            self.assertIn(f, pairs, f)
+            self.assertTrue(pairs[f].endswith("data/idol_planner_events.json"), f)
+        # planner JSON 의 generatedAt 이 새 날짜면 랜딩 lastmod 도 따라 오른다
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp) / "sitemap.xml"
+            sample = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                      '  <url>\n    <loc>https://oshiste.com/osaka-kpop.html</loc>\n'
+                      '    <lastmod>2026-12-20</lastmod>\n    <changefreq>daily</changefreq>\n'
+                      '    <priority>0.9</priority>\n  </url>\n</urlset>\n')
+            tmp_path.write_text(sample, encoding="utf-8")
+            data = Path(tmp) / "planner.json"
+            data.write_text(json.dumps({"generatedAt": "2026-12-25T00:10:00+09:00"}), encoding="utf-8")
+            self.assertTrue(sitemap.sync_sitemap(datetime.date(2026, 12, 25),
+                                                 sitemap_path=str(tmp_path),
+                                                 pairs=(("osaka-kpop.html", str(data)),)))
+            last = sitemap.page_lastmods(tmp_path.read_text(encoding="utf-8"))
+            self.assertEqual(last["osaka-kpop.html"], "2026-12-25")
+
+
+if __name__ == "__main__":
+    unittest.main()

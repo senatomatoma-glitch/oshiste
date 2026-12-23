@@ -188,11 +188,12 @@ test('모바일 필터 UX 마크업·CSS: 요약 바 · 필 1행 · 활성 칩 �
     for (const needle of [
       'id="summary-bar"', 'id="summary-text"', 'id="fav-toggle" class="fav-toggle summary-fav"',
       'class="hero-board top-board" href="board.html"', 'data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板"',
-      'id="pill-row"', 'id="pill-region"', 'id="pill-genre"', 'id="pill-month"', 'id="pill-more"',
-      'data-open-sheet="region"', 'data-open-sheet="genre"', 'data-open-sheet="month"', 'data-open-sheet="more"',
+      'id="pill-row"', 'id="pill-region"', 'id="pill-month"', 'id="pill-more"',
+      'data-open-sheet="region"', 'data-open-sheet="month"', 'data-open-sheet="more"',
+      'id="genre-strip"', 'id="cat-filters"', 'class="genre-lbl" data-ko="장르" data-ja="ジャンル"',
       'id="active-strip"', 'id="filter-sheet" role="dialog"', 'id="sheet-scrim"', 'id="sheet-close"',
       'id="sheet-reset"', 'id="sheet-apply"', 'id="sheet-apply-label"', 'id="sheet-sub"',
-      'id="fgroup-region"', 'id="fgroup-genre"', 'id="fgroup-month"', 'id="fgroup-format"', 'id="fgroup-more"',
+      'id="fgroup-region"', 'id="fgroup-month"', 'id="fgroup-format"', 'id="fgroup-more"',
       'id="region-zero"', 'id="region-zero-chips"', 'id="cat-zero"', 'id="cat-zero-chips"',
       'id="format-zero"', 'id="format-zero-chips"', 'id="quick-zero"', 'id="quick-zero-chips"',
       'id="month-zero"', 'id="month-zero-chips"', 'class="zero-lbl" data-ko="0건" data-ja="0件"',
@@ -200,6 +201,7 @@ test('모바일 필터 UX 마크업·CSS: 요약 바 · 필 1행 · 활성 칩 �
       'data-ko="지역" data-ja="地域"', 'data-ko="장르" data-ja="ジャンル"', 'data-ko="시기" data-ja="時期"',
       'data-ko="형식" data-ja="形式"', 'data-ko="취향" data-ja="こだわり"',
       'class="toggles" id="source-filters"',
+      'function queryParam(name)', 'function applyQueryFilters()',
     ]) assert.ok(text.includes(needle), [name, needle]);
 
     // CSS
@@ -207,25 +209,32 @@ test('모바일 필터 UX 마크업·CSS: 요약 바 · 필 1행 · 활성 칩 �
       '.summary-bar {', '.pill-row {', '.pill.on {', '.active-strip {', '.achip {', '.reset-chip {',
       '.filter-sheet {', 'body.sheet-open .filter-sheet { transform: translateY(0);',
       '.chips.zero .chip', '.fg-zero[hidden] { display: none !important; }',
+      '.genre-strip {', '.genre-strip .chips-main {', '.genre-strip .chip.active {',
       '@media (min-width: 900px) {', 'body.sheet-open .filter-sheet { transform: translate(-50%, 0); }',
     ]) assert.ok(text.includes(needle), [name, needle]);
 
-    // 시트 안에 필터 칩·월별 탭이 들어간다(위쪽 컨트롤에는 검색·필·활성 칩만)
+    // 장르 7칩은 시트 밖(메인 컨트롤)에 항상 펼쳐 있고, 시트에는 나머지(지역·시기·형식·취향)만 남는다.
     const sheetAt = text.indexOf('id="filter-sheet"');
+    const genreAt = text.indexOf('id="cat-filters"');
     assert.ok(sheetAt > 0, name);
-    for (const id of ['id="region-filters"', 'id="cat-filters"', 'id="quick-filters"', 'id="month-tabs"',
+    assert.ok(genreAt > 0 && genreAt < sheetAt, name);
+    assert.ok(!text.includes('id="fgroup-genre"'), name);
+    assert.ok(!text.includes('id="pill-genre"'), name);
+    for (const id of ['id="region-filters"', 'id="quick-filters"', 'id="month-tabs"',
       'id="format-filters"', 'id="source-filters"', 'id="auto-toggle"', 'id="user-toggle"']) {
       assert.ok(text.indexOf(id) > sheetAt, [name, id]);
     }
     // 티켓 게시판 링크는 필터 칩에서 헤더로 옮겼다
     assert.ok(!text.includes('class="chip board-link"'), name);
   }
-  // 상단 컨트롤(.controls)에는 검색·필 1행·활성 칩 스트립만 남는다
+  // 상단 컨트롤(.controls)에는 검색·장르 스트립·필 1행·활성 칩 스트립만 남는다(지역·시기는 접힌 시트 안)
   const controls = TPL.split('<section class="controls"')[1].split('</section>')[0];
   assert.ok(controls.includes('id="search"'));
   assert.ok(controls.includes('id="pill-row"'));
   assert.ok(controls.includes('id="active-strip"'));
-  assert.ok(!controls.includes('id="cat-filters"'));
+  assert.ok(controls.includes('id="genre-strip"'));
+  assert.ok(controls.includes('id="cat-filters"'));
+  assert.ok(controls.indexOf('id="genre-strip"') < controls.indexOf('id="pill-row"'));
   assert.ok(!controls.includes('id="region-filters"'));
   assert.ok(!controls.includes('id="month-tabs"'));
 });

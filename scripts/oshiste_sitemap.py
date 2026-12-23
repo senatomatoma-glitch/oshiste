@@ -29,6 +29,17 @@ DATA_DRIVEN_PAGES = (
     ("groupbuy.html", os.path.join(BASE_DIR, "data", "groupbuys.json")),
     ("anniversary.html", os.path.join(BASE_DIR, "data", "idol_anniversaries.json")),
     ("ads.html", os.path.join(BASE_DIR, "data", "idol_availability.json")),
+    # SEO 키워드 랜딩(장르 → 지역 → 오늘/주말): 오사카 일정 색인에서 생성된다.
+    ("osaka-kpop.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("osaka-jidol.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("osaka-chika-idol.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("osaka-artist.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("osaka-oshi.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("shinsaibashi-idol.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("umeda-idol.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("namba-idol.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("amemura-beyond.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
+    ("osaka-today.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),
 )
 
 URL_BLOCK_RE = re.compile(r"<url>[\s\S]*?</url>")

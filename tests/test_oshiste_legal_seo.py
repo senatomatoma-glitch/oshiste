@@ -15,7 +15,13 @@ import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://oshiste.com/"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
-                "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html")
+                "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html",
+                "ads.html", "legal.html",
+                # SEO 키워드 랜딩 — 장르(1순위) → 지역(2순위) → 오늘/주말 (sitemap 순서와 동일)
+                "osaka-kpop.html", "osaka-jidol.html", "osaka-chika-idol.html",
+                "osaka-artist.html", "osaka-oshi.html",
+                "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html", "amemura-beyond.html",
+                "osaka-today.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 

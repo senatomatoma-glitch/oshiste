@@ -62,6 +62,7 @@ import urllib.request
 from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
+import oshiste_landing
 import oshiste_sitemap
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -5020,6 +5021,13 @@ def main(argv=None) -> int:
         static_updates += update_ads_stats(
             summary["events"], tc["teams"],
             sum(1 for t in teams_doc["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa")), today)
+        # SEO 키워드 랜딩(장르 → 지역 → 오늘/주말) — 오사카 공개 일정으로 매 동기화마다 다시 렌더한다.
+        try:
+            landing_docs = oshiste_landing.build_all(
+                planner_doc["events"], today, now, venue_guides_doc, guide_slug=venue_guide_slug)
+        except Exception as exc:  # noqa: BLE001 - 랜딩 실패가 메인 페이지 갱신을 막지 않는다
+            print("IDOL_LANDING error %s" % type(exc).__name__)
+            landing_docs = {}
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":
@@ -5050,6 +5058,8 @@ def main(argv=None) -> int:
         checks.append(("data/idol_teams.json", teams_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
+        for name, text in landing_docs.items():
+            checks.append((name, text))
         for name, text in checks:
             bad = public_safety_violations(text)
             if bad:
@@ -5088,13 +5098,19 @@ def main(argv=None) -> int:
                 wrote.append(flag)
                 if flag:
                     changed_pages.append(os.path.basename(path))
+            for name, text in landing_docs.items():
+                flag = write_if_changed(os.path.join(BASE, name), text)
+                wrote.append(flag)
+                if flag:
+                    changed_pages.append(name)
             wrote.append(oshiste_sitemap.sync_sitemap(today, changed_pages))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
-            + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] + ["sitemap"]
+            + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
+            + [os.path.splitext(name)[0] for name in landing_docs] + ["sitemap"]
         print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:

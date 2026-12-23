@@ -1399,6 +1399,17 @@
     .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .pill.more { margin-left: auto; flex: 0 0 auto; }
 
+    /* 장르 7칩 — 시트 안이 아니라 메인 화면에 항상 펼쳐 노출(가로 스크롤 없이 줄바꿈, 겹침 없음) */
+    .genre-strip { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .genre-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; padding: 0 2px; }
+    .genre-strip .chips-main { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .genre-strip .chip { height: 34px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex: 0 0 auto; box-shadow: none; }
+    .genre-strip .chip .chip-cnt { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); opacity: 1; margin-left: 0; }
+    .genre-strip .chip.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 5px 12px rgba(242, 120, 155, 0.28); }
+    .genre-strip .chip.active .chip-cnt { color: inherit; opacity: 0.92; }
+    .genre-strip .fg-zero { margin-top: 0; }
+    html[data-lang="ja"] .genre-strip .chip { font-family: var(--font-display); font-weight: 700; }
+
     /* 4. 활성 조건 칩 스트립 — 활성 조건만 × 제거 버튼과 함께 */
     .active-strip { display: flex; align-items: center; gap: 6px; min-height: 30px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
     .active-strip::-webkit-scrollbar { display: none; }
@@ -1499,6 +1510,7 @@
       .controls { gap: 10px; margin-bottom: 14px; }
       .search-box input { min-height: 48px; height: 48px; font-size: 15px; }
       .pill { height: 36px; font-size: 12px; padding: 0 10px; }
+      .genre-strip .chip { height: 38px; min-height: 38px; font-size: 13px; padding: 0 14px; }
       .filter-sheet { left: 50%; right: auto; bottom: auto; top: 84px; width: min(560px, calc(100vw - 48px)); max-height: min(84vh, 760px); border-radius: 24px; transform: translate(-50%, -10px); box-shadow: 0 24px 60px rgba(74, 63, 68, 0.28); }
       body.sheet-open .filter-sheet { transform: translate(-50%, 0); }
     }
@@ -1584,9 +1596,26 @@
         <input id="search" type="search" placeholder="그룹·공연장·지역 검색 (예: 아메무라, 난바)" autocomplete="off">
         <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
+      <div class="genre-strip" id="genre-strip" aria-label="장르 필터">
+        <span class="genre-lbl" data-ko="장르" data-ja="ジャンル">장르</span>
+        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류">
+          <div class="chips-main">
+            <button class="chip active fchip" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
+            <button class="chip fchip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
+            <button class="chip fchip" type="button" data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル">일본아이돌</button>
+            <button class="chip fchip" type="button" data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル">지하아이돌</button>
+            <button class="chip fchip" type="button" data-cat="artist" data-ko="아티스트" data-ja="アーティスト">아티스트</button>
+            <button class="chip fchip" type="button" data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D">애니·2.5D</button>
+            <button class="chip fchip" type="button" data-cat="oshi" data-ko="오시카츠" data-ja="推し活">오시카츠</button>
+          </div>
+          <div class="fg-zero" id="cat-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="cat-zero-chips"></div>
+          </div>
+        </div>
+      </div>
       <nav class="pill-row" id="pill-row" aria-label="필터 열기">
         <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
-        <button class="pill" id="pill-genre" type="button" data-open-sheet="genre"><span class="pk" data-ko="장르" data-ja="ジャンル">장르</span><span class="pv" id="pill-genre-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
       </nav>
@@ -1603,6 +1632,16 @@
 
     <section class="footer-card">
       <div class="footer-links">
+        <a class="btn-prompt secondary" href="osaka-kpop.html" data-ko="💗 K-POP 공연" data-ja="💗 K-POP 公演">💗 K-POP 공연</a>
+        <a class="btn-prompt secondary" href="osaka-jidol.html" data-ko="💗 일본아이돌 공연" data-ja="💗 日本アイドル 公演">💗 일본아이돌 공연</a>
+        <a class="btn-prompt secondary" href="osaka-chika-idol.html" data-ko="💗 지하아이돌 공연" data-ja="💗 地下アイドル 公演">💗 지하아이돌 공연</a>
+        <a class="btn-prompt secondary" href="osaka-artist.html" data-ko="💗 아티스트 공연" data-ja="💗 アーティスト 公演">💗 아티스트 공연</a>
+        <a class="btn-prompt secondary" href="osaka-oshi.html" data-ko="💗 오시카츠 일정" data-ja="💗 推し活イベント">💗 오시카츠 일정</a>
+        <a class="btn-prompt secondary" href="shinsaibashi-idol.html" data-ko="📍 신사이바시·아메무라" data-ja="📍 心斎橋・アメ村">📍 신사이바시·아메무라</a>
+        <a class="btn-prompt secondary" href="umeda-idol.html" data-ko="📍 우메다" data-ja="📍 梅田">📍 우메다</a>
+        <a class="btn-prompt secondary" href="namba-idol.html" data-ko="📍 난바" data-ja="📍 難波">📍 난바</a>
+        <a class="btn-prompt secondary" href="amemura-beyond.html" data-ko="📍 아메리카무라 BEYOND" data-ja="📍 アメリカ村 BEYOND">📍 아메리카무라 BEYOND</a>
+        <a class="btn-prompt secondary" href="osaka-today.html" data-ko="📅 오늘·이번 주말" data-ja="📅 今日・週末">📅 오늘·이번 주말</a>
         <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
         <a class="btn-prompt secondary" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
         <a class="btn-prompt secondary" href="top.html" data-ko="🔥 주목 공연 TOP 10" data-ja="🔥 注目公演TOP10">🔥 주목 공연 TOP 10</a>
@@ -1651,25 +1690,6 @@
           <div class="fg-zero" id="region-zero" hidden>
             <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="region-zero-chips"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="fgroup" id="fgroup-genre">
-        <div class="fgroup-head"><h3 data-ko="장르" data-ja="ジャンル">장르</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
-        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류">
-          <div class="chips-main">
-            <button class="chip active fchip" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
-            <button class="chip fchip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
-            <button class="chip fchip" type="button" data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル">일본아이돌</button>
-            <button class="chip fchip" type="button" data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル">지하아이돌</button>
-            <button class="chip fchip" type="button" data-cat="artist" data-ko="아티스트" data-ja="アーティスト">아티스트</button>
-            <button class="chip fchip" type="button" data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D">애니·2.5D</button>
-            <button class="chip fchip" type="button" data-cat="oshi" data-ko="오시카츠" data-ja="推し活">오시카츠</button>
-          </div>
-          <div class="fg-zero" id="cat-zero" hidden>
-            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
-            <div class="chips zero" id="cat-zero-chips"></div>
           </div>
         </div>
       </section>
@@ -2894,6 +2914,58 @@
     updateStats();
     renderMonthTabs();
     renderOshiBar();
+
+    // OSHISTE_QUERY_FILTER — URL 쿼리(예: idol-stay.html?cat=kpop&region=osaka&quick=weekend)로 초기 필터를 연다.
+    //  쿼리가 없으면 기존 기본값 그대로(지역 전체·기본 월). 랜딩 페이지의 "공연 일정에서 보기" 링크용.
+    function queryParam(name) {
+      try {
+        if (typeof window === "undefined" || !window.location || typeof window.location.search !== "string") return "";
+        const raw = window.location.search.replace(/^\?/, "");
+        if (!raw) return "";
+        const parts = raw.split("&");
+        for (let i = 0; i < parts.length; i++) {
+          const kv = parts[i].split("=");
+          if (decodeURIComponent(kv[0] || "") === name) return decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
+        }
+      } catch (e) {}
+      return "";
+    }
+    (function applyQueryFilters() {
+      const qCat = queryParam("cat");
+      const qRegion = queryParam("region");
+      const qQuick = queryParam("quick");
+      let touched = false;
+      if (qCat && /^(all|kpop|jidol|chika|artist|character|oshi|fav)$/.test(qCat)) {
+        activeCat = qCat;
+        document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", activeCat !== "fav" && c.dataset.cat === activeCat));
+        touched = true;
+      }
+      if (qRegion && /^(all|osaka|kobe|tokyo|other|korea)$/.test(qRegion)) {
+        activeRegion = qRegion;
+        document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
+        touched = true;
+      }
+      if (qQuick === "today" || qQuick === "weekend") {
+        activeQuick = qQuick;
+        document.querySelectorAll("#quick-filters [data-quick]").forEach(c => {
+          const on = c.dataset.quick === activeQuick;
+          c.classList.toggle("active", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        touched = true;
+      }
+      if (touched && activeMonth && !cards.some(card => cardMatchesFilters(card, false))
+          && cards.some(card => cardMatchesFilters(card, true))) {
+        activeMonth = "";
+        const mt = document.getElementById("month-tabs");
+        if (mt && mt.querySelectorAll) mt.querySelectorAll(".month-tab").forEach(x => {
+          const on = (x.dataset.month || "") === "";
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+    })();
+
     ensureChipCounts();
     syncFavsAndFilter();
   </script>

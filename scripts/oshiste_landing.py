@@ -1,0 +1,1149 @@
+#!/usr/bin/env python3
+"""오시스테 SEO 키워드 랜딩 페이지 생성기 — 장르(1순위) · 지역(2순위) 오사카 공연 랜딩.
+
+- data/idol_planner_events.json 의 공개 이벤트(오사카)로 장르별·지역별·회장·오늘/주말 페이지를 렌더한다.
+- 표준 라이브러리만 쓴다(0 크레딧, CI 에 추가 설치 없음).
+- KO 기본 텍스트 + data-ko / data-ja 쌍(기존 페이지와 같은 JA/KO 토글 방식).
+  KO 칸에는 일본어 문자 0건, JA 칸에는 한글 0건.
+- 숙소·호실 번호·iCal·내부 수집 출처 문구는 넣지 않는다(sync_idol_stay.public_safety_violations 로 검사).
+- 이벤트가 하나도 없는 페이지는 만들지 않는다(thin/doorway 방지).
+"""
+from __future__ import annotations
+
+import datetime
+import html
+import json
+import os
+import re
+
+BASE_URL = "https://oshiste.com/"
+WEBSITE_ID = BASE_URL + "idol-stay.html#website"
+SITE_DESC = ("오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 난바 추천 숙소 빈방을 "
+             "한 페이지에서 대조하는 공연·숙소 가이드")
+OG_ALT = "오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE"
+OG_IMAGE = BASE_URL + "assets/og-image.png"
+GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
+GA_ID = "G-G7CJCNWMYN"
+SITE_NAME = "오시스테 (推しステ)"
+AUTHOR = "오시스테 (Oshiste)"
+
+_WDAYS_KO = ("월", "화", "수", "목", "금", "토", "일")
+_WDAYS_JA = ("月", "火", "水", "木", "金", "土", "日")
+
+JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+
+# 내부 수집 출처 문구(카드에서 뺀다)
+_COLLECTOR_TOUR_RE = re.compile(r"포털\s*자동\s*수집|ポータル自動収集|아이돌라이브포타루|アイドルライブポータル")
+
+
+def esc(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def pa(ko, ja) -> str:
+    """data-ko / data-ja 쌍 속성. 항상 두 속성을 함께 낸다."""
+    return 'data-ko="%s" data-ja="%s"' % (esc(ko), esc(ja))
+
+
+# --------------------------------------------------------------------------- 날짜 표기
+
+def _date(iso: str):
+    try:
+        return datetime.date.fromisoformat(str(iso or "")[:10])
+    except ValueError:
+        return None
+
+
+def fmt_date_ko(iso: str) -> str:
+    d = _date(iso)
+    if not d:
+        return str(iso or "")
+    return "%d.%d.%d(%s)" % (d.year, d.month, d.day, _WDAYS_KO[d.weekday()])
+
+
+def fmt_date_ja(iso: str) -> str:
+    d = _date(iso)
+    if not d:
+        return str(iso or "")
+    return "%d.%d.%d（%s）" % (d.year, d.month, d.day, _WDAYS_JA[d.weekday()])
+
+
+def short_date_ko(iso: str) -> str:
+    d = _date(iso)
+    if not d:
+        return str(iso or "")
+    return "%d.%d(%s)" % (d.month, d.day, _WDAYS_KO[d.weekday()])
+
+
+def short_date_ja(iso: str) -> str:
+    d = _date(iso)
+    if not d:
+        return str(iso or "")
+    return "%d.%d（%s）" % (d.month, d.day, _WDAYS_JA[d.weekday()])
+
+
+def range_ko(start: str, end: str) -> str:
+    s = fmt_date_ko(start)
+    e = fmt_date_ko(end or start)
+    return s if s == e else s + " – " + e
+
+
+def range_ja(start: str, end: str) -> str:
+    s = fmt_date_ja(start)
+    e = fmt_date_ja(end or start)
+    return s if s == e else s + " – " + e
+
+
+def iso_clock(day: str, clock: str = "") -> str:
+    day = str(day or "").strip()
+    if not day:
+        return ""
+    m = re.match(r"^(\d{1,2}):(\d{2})$", str(clock or "").strip())
+    if m and int(m.group(1)) <= 23 and int(m.group(2)) <= 59:
+        return "%sT%02d:%02d:00+09:00" % (day, int(m.group(1)), int(m.group(2)))
+    return day
+
+
+# --------------------------------------------------------------------------- 이벤트 선택 규칙
+
+def is_osaka(ev: dict) -> bool:
+    return str(ev.get("region") or "") == "osaka"
+
+
+def _venue_ja(ev: dict) -> str:
+    return str(ev.get("venueJa") or "")
+
+
+def _region_ja(ev: dict) -> str:
+    return str(ev.get("regionJa") or "")
+
+
+_SHINSAIBASHI_KEYS = (
+    "アメ村", "アメリカ村", "心斎橋", "西心斎橋", "BEYOND", "DROP", "FANJ", "VARON", "CLAPPER",
+    "SHOVEL", "ANIMA", "AtlantiQs", "PANHEAD", "SUNHALL", "サンホール", "KuRaGe", "JANUS",
+    "OSAKA MUSE", "CYPRESS", "PARCO",
+)
+_UMEDA_KEYS = ("梅田", "うめだ", "茶屋町", "中崎")
+_NAMBA_KEYS = ("難波", "なんば", "NAMBA", "ナンバ")
+
+
+def match_shinsaibashi(ev: dict) -> bool:
+    if not is_osaka(ev):
+        return False
+    vj = _venue_ja(ev)
+    return _region_ja(ev) in ("アメ村", "心斎橋") or any(k in vj for k in _SHINSAIBASHI_KEYS)
+
+
+def match_umeda(ev: dict) -> bool:
+    if not is_osaka(ev):
+        return False
+    vj = _venue_ja(ev)
+    return _region_ja(ev) == "梅田" or "梅田" in vj or any(k in vj for k in _UMEDA_KEYS)
+
+
+def match_namba(ev: dict) -> bool:
+    if not is_osaka(ev):
+        return False
+    vj = _venue_ja(ev)
+    return _region_ja(ev) == "難波" or any(k in vj for k in _NAMBA_KEYS)
+
+
+def match_beyond(ev: dict) -> bool:
+    return is_osaka(ev) and "BEYOND" in _venue_ja(ev).upper()
+
+
+def _cat_ko(ev: dict) -> str:
+    return str(ev.get("catKo") or "")
+
+
+# --------------------------------------------------------------------------- 페이지 정의 (장르 → 지역 순)
+
+GENRE_PAGES = (
+    {
+        "file": "osaka-kpop.html", "key": "kpop", "kind": "genre", "query": "kpop",
+        "priority": "0.9", "changefreq": "daily",
+        "label_ko": "K-POP", "label_ja": "K-POP",
+        "nav_ko": "K-POP", "nav_ja": "K-POP",
+        "h1_ko": "오사카 K-POP 공연 일정", "h1_ja": "大阪 K-POP ライブ日程",
+        "title": "오시스테 · 오사카 K-POP 공연 일정 · 라이브·콘서트",
+        "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "K-POP",
+        "para2_ko": "공연 날짜·회장·시작 시각을 한 카드에 모았고, 회장 가이드가 있는 곳은 회장 이름을 누르면 최근접역·출구·도보 시간을 볼 수 있어요. 도쿄·고베 등 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 확인하세요.",
+        "para2_ja": "公演日・会場・開演時間を1枚のカードにまとめ、会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認できます。東京・神戸など他の地域の日程は公演日程ページの地域フィルターからご覧ください。",
+    },
+    {
+        "file": "osaka-jidol.html", "key": "jidol", "kind": "genre", "query": "jidol",
+        "priority": "0.9", "changefreq": "daily",
+        "label_ko": "일본 아이돌", "label_ja": "日本アイドル",
+        "nav_ko": "일본아이돌", "nav_ja": "日本アイドル",
+        "h1_ko": "오사카 일본 아이돌 공연 일정", "h1_ja": "大阪 日本アイドル ライブ日程",
+        "title": "오시스테 · 오사카 일본 아이돌 공연 일정 · 돔·아레나",
+        "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "일본 아이돌",
+        "para2_ko": "돔·아레나·홀에서 열리는 주요 그룹 공연을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 최근접역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
+        "para2_ja": "ドーム・アリーナ・ホールで行われる主要グループの公演を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
+    },
+    {
+        "file": "osaka-chika-idol.html", "key": "chika", "kind": "genre", "query": "chika",
+        "priority": "0.9", "changefreq": "daily",
+        "label_ko": "지하아이돌", "label_ja": "地下アイドル",
+        "nav_ko": "지하아이돌", "nav_ja": "地下アイドル",
+        "h1_ko": "오사카 지하아이돌 공연 일정", "h1_ja": "大阪 地下アイドル ライブ日程",
+        "title": "오시스테 · 오사카 지하아이돌 공연 일정 · 라이브하우스",
+        "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "지하아이돌",
+        "para2_ko": "아메리카무라·신사이바시·우메다의 라이브하우스에서 열리는 대밴·단독 공연을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 최근접역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
+        "para2_ja": "アメ村・心斎橋・梅田のライブハウスで行われる対バン・単独公演を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
+    },
+    {
+        "file": "osaka-artist.html", "key": "artist", "kind": "genre", "query": "artist",
+        "priority": "0.9", "changefreq": "daily",
+        "label_ko": "아티스트", "label_ja": "アーティスト",
+        "nav_ko": "아티스트", "nav_ja": "アーティスト",
+        "h1_ko": "오사카 아티스트 공연·페스티벌 일정", "h1_ja": "大阪 アーティスト ライブ・フェス日程",
+        "title": "오시스테 · 오사카 아티스트 공연·페스티벌 일정",
+        "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "아티스트",
+        "para2_ko": "페스티벌홀·오사카조 홀·그란큐브 오사카·인텍스 오사카 같은 홀과 페스티벌 회장의 일정을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 최근접역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
+        "para2_ja": "フェスティバルホール・大阪城ホール・グランキューブ大阪・インテックス大阪などホールやフェス会場の日程を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
+    },
+    {
+        "file": "osaka-oshi.html", "key": "oshi", "kind": "genre", "query": "oshi",
+        "priority": "0.9", "changefreq": "daily",
+        "label_ko": "오시카츠", "label_ja": "推し活",
+        "nav_ko": "오시카츠", "nav_ja": "推し活",
+        "h1_ko": "오사카 오시카츠 일정 · 팝업·성지순례", "h1_ja": "大阪 推し活 イベント日程",
+        "title": "오시스테 · 오사카 오시카츠 일정 · 팝업스토어·성지순례",
+        "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "오시카츠",
+        "para2_ko": "팝업스토어·전망대 콜라보·전시처럼 오사카에서 만날 수 있는 오시카츠 일정을 날짜순으로 모았어요. 우메다·난바·신사이바시 일대의 장소를 지도 링크와 함께 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
+        "para2_ja": "ポップアップストア・展望台コラボ・展示など、大阪で会える推し活イベントの日程を日付順にまとめました。梅田・難波・心斎橋エリアの場所を地図リンクと一緒に確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
+    },
+)
+
+AREA_PAGES = (
+    {
+        "file": "shinsaibashi-idol.html", "key": "shinsaibashi", "kind": "area",
+        "priority": "0.8", "changefreq": "daily",
+        "area_ko": "신사이바시·아메무라", "area_ja": "心斎橋・アメ村",
+        "nav_ko": "신사이바시·아메무라", "nav_ja": "心斎橋・アメ村",
+        "h1_ko": "신사이바시·아메무라 아이돌 공연 일정", "h1_ja": "心斎橋・アメ村 アイドルライブ日程",
+        "title": "오시스테 · 신사이바시·아메무라 아이돌 공연 일정",
+        "match": match_shinsaibashi,
+        "para2_ko": "아메리카무라 DROP·BEYOND·FANJ twice, 신사이바시 VARON·CLAPPER·SHOVEL·OSAKA MUSE처럼 아메무라·신사이바시 라이브하우스의 공연을 날짜순으로 모았어요. 회장 이름을 누르면 최근접역·출구·도보 시간을 볼 수 있어요.",
+        "para2_ja": "アメリカ村 DROP・BEYOND・FANJ twice、心斎橋 VARON・CLAPPER・SHOVEL・OSAKA MUSE など、アメ村・心斎橋のライブハウス公演を日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
+    },
+    {
+        "file": "umeda-idol.html", "key": "umeda", "kind": "area",
+        "priority": "0.8", "changefreq": "daily",
+        "area_ko": "우메다", "area_ja": "梅田",
+        "nav_ko": "우메다", "nav_ja": "梅田",
+        "h1_ko": "우메다 아이돌 공연 일정", "h1_ja": "梅田 アイドルライブ日程",
+        "title": "오시스테 · 우메다 아이돌 공연 일정",
+        "match": match_umeda,
+        "para2_ko": "우메다 amHALL·BANGBOO·Zeela·BananaHall 등 우메다 라이브하우스의 아이돌 공연과 팝업·오시카츠 일정을 날짜순으로 모았어요. 회장 이름을 누르면 최근접역·출구·도보 시간을 볼 수 있어요.",
+        "para2_ja": "梅田 amHALL・BANGBOO・Zeela・BananaHall など、梅田のライブハウスのアイドル公演とポップアップ・推し活イベントを日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
+    },
+    {
+        "file": "namba-idol.html", "key": "namba", "kind": "area",
+        "priority": "0.8", "changefreq": "daily",
+        "area_ko": "난바", "area_ja": "難波",
+        "nav_ko": "난바", "nav_ja": "難波",
+        "h1_ko": "난바 아이돌 공연 일정", "h1_ja": "難波 アイドルライブ日程",
+        "title": "오시스테 · 난바 아이돌 공연 일정",
+        "match": match_namba,
+        "para2_ko": "난바 Hatch·난바메레(NAMBA Mele)·난바 파크스·난바CITY 등 난바 일대 회장의 아이돌 공연과 팝업·오시카츠 일정을 날짜순으로 모았어요. 회장 이름을 누르면 최근접역·출구·도보 시간을 볼 수 있어요.",
+        "para2_ja": "なんばHatch・難波メレ（NAMBA Mele）・なんばパークス・なんばCITY など、難波エリアの会場のアイドル公演とポップアップ・推し活イベントを日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
+    },
+    {
+        "file": "amemura-beyond.html", "key": "beyond", "kind": "venue",
+        "priority": "0.7", "changefreq": "daily",
+        "area_ko": "아메리카무라 BEYOND", "area_ja": "アメリカ村 BEYOND",
+        "nav_ko": "아메리카무라 BEYOND", "nav_ja": "アメリカ村 BEYOND",
+        "h1_ko": "아메리카무라 BEYOND 공연 일정 · 가는 법",
+        "h1_ja": "アメリカ村 BEYOND 公演スケジュール・アクセス",
+        "title": "오시스테 · 아메리카무라 BEYOND 공연 일정 · 가는 법",
+        "venue_id": "americamura-beyond",
+        "match": match_beyond,
+        "para2_ko": "요쓰바시역 5번 출구에서 도보 3분, 신사이바시역 7번 출구에서 도보 6분이에요. 아메리카무라 DROP의 아래층(B2F)에 있어요. 코인락커·입장 팁은 아래 회장 안내에서 확인하세요.",
+        "para2_ja": "四ツ橋駅5番出口から徒歩3分、心斎橋駅7番出口から徒歩6分。アメリカ村 DROPの下（B2F）にあります。コインロッカー・入場のヒントは下の会場案内でご確認ください。",
+    },
+)
+
+TODAY_PAGE = {
+    "file": "osaka-today.html", "key": "today", "kind": "today",
+    "priority": "0.8", "changefreq": "daily",
+    "nav_ko": "오늘·이번 주말", "nav_ja": "今日・週末",
+    "h1_ko": "오늘의 오사카 아이돌 공연", "h1_ja": "今日の大阪アイドルライブ",
+    "title": "오시스테 · 오늘의 오사카 아이돌 공연 일정",
+    "match": is_osaka,
+    "para2_ko": "지하아이돌부터 K-POP·일본아이돌·아티스트·오시카츠까지, 오늘과 이번 주말에 오사카에서 열리는 공연을 한 화면에 모았어요. 장르별로 더 보고 싶다면 위 장르 링크를 눌러 주세요.",
+    "para2_ja": "地下アイドルからK-POP・日本アイドル・アーティスト・推し活まで、今日と今週末に大阪で開催される公演を1画面にまとめました。ジャンル別に見たいときは上のジャンルリンクを押してください。",
+}
+
+# 사이트 내비 순서: 장르(1순위) → 지역(2순위)
+LANDING_PAGES = tuple(GENRE_PAGES) + tuple(AREA_PAGES) + (TODAY_PAGE,)
+LANDING_FILES = tuple(p["file"] for p in LANDING_PAGES)
+LANDING_PAGE_BY_FILE = {p["file"]: p for p in LANDING_PAGES}
+
+# 장르 7칩(사이트 필터와 같은 순서) — 페이지가 있는 장르는 랜딩으로, 나머지는 메인 필터로 연결한다.
+GENRE_NAV = (
+    {"href": "idol-stay.html?cat=all", "label_ko": "전체", "label_ja": "すべて"},
+    {"file": "osaka-kpop.html", "label_ko": "K-POP", "label_ja": "K-POP"},
+    {"file": "osaka-jidol.html", "label_ko": "일본아이돌", "label_ja": "日本アイドル"},
+    {"file": "osaka-chika-idol.html", "label_ko": "지하아이돌", "label_ja": "地下アイドル"},
+    {"file": "osaka-artist.html", "label_ko": "아티스트", "label_ja": "アーティスト"},
+    {"href": "idol-stay.html?cat=character", "label_ko": "애니·2.5D", "label_ja": "アニメ・2.5D"},
+    {"file": "osaka-oshi.html", "label_ko": "오시카츠", "label_ja": "推し活"},
+)
+AREA_NAV = (
+    {"file": "shinsaibashi-idol.html", "label_ko": "신사이바시·아메무라", "label_ja": "心斎橋・アメ村"},
+    {"file": "umeda-idol.html", "label_ko": "우메다", "label_ja": "梅田"},
+    {"file": "namba-idol.html", "label_ko": "난바", "label_ja": "難波"},
+    {"file": "amemura-beyond.html", "label_ko": "아메리카무라 BEYOND", "label_ja": "アメリカ村 BEYOND"},
+    {"file": "osaka-today.html", "label_ko": "오늘·이번 주말", "label_ja": "今日・週末"},
+)
+
+
+# --------------------------------------------------------------------------- 카드·목록 HTML
+
+def _meaningful_tour(ev: dict) -> str:
+    tour = str(ev.get("tourKo") or "").strip()
+    artist = str(ev.get("artistKo") or "").strip()
+    if not tour:
+        return ""
+    if _COLLECTOR_TOUR_RE.search(tour) or _COLLECTOR_TOUR_RE.search(str(ev.get("tourJa") or "")):
+        return ""
+    if tour == artist or tour in artist or artist in tour:
+        return ""
+    return tour
+
+
+def _tour_ja(ev: dict) -> str:
+    tour = str(ev.get("tourJa") or "").strip()
+    if not tour or _COLLECTOR_TOUR_RE.search(tour):
+        return ""
+    artist = str(ev.get("artistJa") or "").strip()
+    if tour == artist or tour in artist or artist in tour:
+        return ""
+    return tour
+
+
+def _detail_url(ev: dict) -> str:
+    url = str(ev.get("detailUrl") or "").strip()
+    return url if url.startswith(("https://", "http://")) else ""
+
+
+def _map_url(ev: dict) -> str:
+    url = str(ev.get("map") or "").strip()
+    return url if url.startswith("https://") else ""
+
+
+def _venue_slug(ev: dict, guide_slug) -> str:
+    if not guide_slug:
+        return ""
+    try:
+        return guide_slug(ev.get("venueKo") or "", ev.get("venueJa") or "") or ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def render_card(ev: dict, guide_slug) -> str:
+    eid = esc(ev.get("id"))
+    start = str(ev.get("start") or "")
+    end = str(ev.get("end") or start)
+    slug = _venue_slug(ev, guide_slug)
+    venue_ko = ev.get("venueKo") or ""
+    venue_ja = ev.get("venueJa") or ""
+    if slug:
+        venue_html = '<a class="ev-venue" href="venues.html#%s" %s>%s</a>' % (
+            esc(slug), pa(venue_ko, venue_ja), esc(venue_ko))
+    else:
+        venue_html = '<span class="ev-venue" %s>%s</span>' % (pa(venue_ko, venue_ja), esc(venue_ko))
+    tour_ko = _meaningful_tour(ev)
+    tour_ja = _tour_ja(ev)
+    tour_html = ""
+    if tour_ko and tour_ja:
+        tour_html = '<p class="ev-tour" %s>%s</p>' % (pa(tour_ko, tour_ja), esc(tour_ko))
+    links = []
+    detail = _detail_url(ev)
+    if detail:
+        links.append('<a class="ev-link" href="%s" target="_blank" rel="noopener" %s>공식 정보 ↗</a>' % (
+            esc(detail), pa("공식 정보 ↗", "公式情報 ↗")))
+    mp = _map_url(ev)
+    if mp:
+        links.append('<a class="ev-link map" href="%s" target="_blank" rel="noopener" %s>📍 지도</a>' % (
+            esc(mp), pa("📍 지도", "🗺️ Googleマップ")))
+    links_html = ('<div class="ev-links">%s</div>' % "".join(links)) if links else ""
+    return (
+        '<article class="ev-card" data-event="%s" data-date="%s">'
+        '<div class="ev-head">'
+        '<span class="ev-cat" %s>%s</span>'
+        '<span class="ev-date" %s>%s</span>'
+        '</div>'
+        '<p class="ev-artist" %s>%s</p>'
+        '%s'
+        '<div class="ev-meta">%s<span class="ev-time" %s>%s</span></div>'
+        '%s'
+        '</article>'
+    ) % (
+        eid, esc(start),
+        pa(ev.get("catKo") or "", ev.get("catJa") or ""), esc(ev.get("catKo") or ""),
+        pa(range_ko(start, end), range_ja(start, end)), esc(range_ko(start, end)),
+        pa(ev.get("artistKo") or "", ev.get("artistJa") or ""), esc(ev.get("artistKo") or ""),
+        tour_html,
+        venue_html,
+        pa(ev.get("timeKo") or "", ev.get("timeJa") or ""), esc(ev.get("timeKo") or ""),
+        links_html,
+    )
+
+
+def render_mini(ev: dict) -> str:
+    start = str(ev.get("start") or "")
+    return (
+        '<li class="mini-row" data-event="%s">'
+        '<span class="mini-date" %s>%s</span>'
+        '<strong class="mini-artist" %s>%s</strong>'
+        '<span class="mini-venue" %s>%s</span>'
+        '</li>'
+    ) % (
+        esc(ev.get("id")),
+        pa(short_date_ko(start), short_date_ja(start)), esc(short_date_ko(start)),
+        pa(ev.get("artistKo") or "", ev.get("artistJa") or ""), esc(ev.get("artistKo") or ""),
+        pa(ev.get("venueKo") or "", ev.get("venueJa") or ""), esc(ev.get("venueKo") or ""),
+    )
+
+
+# --------------------------------------------------------------------------- JSON-LD
+
+def _jsonld_script(doc) -> str:
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    return '<script type="application/ld+json">' + text + "</script>"
+
+
+def _event_name(ev: dict) -> str:
+    artist = str(ev.get("artistKo") or "").strip()
+    tour = _meaningful_tour(ev)
+    if not artist:
+        return tour
+    if tour and tour != artist and tour not in artist and artist not in tour:
+        return artist + " — " + tour
+    return artist
+
+
+def build_music_event(ev: dict) -> dict:
+    start = str(ev.get("start") or "").strip()
+    end = str(ev.get("end") or start).strip() or start
+    node = {
+        "@type": "MusicEvent",
+        "name": _event_name(ev),
+        "startDate": iso_clock(start, ev.get("t0") or ""),
+        "endDate": iso_clock(end, ev.get("t1") or ""),
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    }
+    venue = str(ev.get("venueKo") or "").strip()
+    if venue:
+        loc = {"@type": "MusicVenue", "name": venue}
+        mp = _map_url(ev)
+        if mp:
+            loc["url"] = mp
+        node["location"] = loc
+    artist = str(ev.get("artistKo") or "").strip()
+    if artist:
+        node["performer"] = {"@type": "MusicGroup", "name": artist}
+    detail = _detail_url(ev)
+    if detail:
+        node["url"] = detail
+    return node
+
+
+def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
+    page_url = BASE_URL + page["file"]
+    website = {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        "name": "오시스테 (Oshiste)",
+        "alternateName": ["오시스테", "推しステ", "Oshiste"],
+        "url": BASE_URL + "idol-stay.html",
+        "inLanguage": ["ko", "ja"],
+        "description": SITE_DESC,
+    }
+    webpage = {
+        "@type": "CollectionPage",
+        "@id": page_url + "#webpage",
+        "url": page_url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "ko",
+        "isPartOf": {"@id": WEBSITE_ID},
+        "breadcrumb": {"@id": page_url + "#breadcrumb"},
+        "mainEntity": {"@id": page_url + "#events"},
+    }
+    crumb = {
+        "@type": "BreadcrumbList",
+        "@id": page_url + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "오시스테", "item": BASE_URL + "idol-stay.html"},
+            {"@type": "ListItem", "position": 2, "name": page["h1_ko"], "item": page_url},
+        ],
+    }
+    elements = []
+    for i, ev in enumerate(listed, 1):
+        node = build_music_event(ev)
+        node["@id"] = page_url + "#event-" + str(ev.get("id") or i)
+        elements.append({"@type": "ListItem", "position": i, "item": node})
+    item_list = {
+        "@type": "ItemList",
+        "@id": page_url + "#events",
+        "name": page["h1_ko"],
+        "numberOfItems": len(elements),
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": elements,
+    }
+    return _jsonld_script({"@context": "https://schema.org", "@graph": [website, webpage, crumb, item_list]})
+
+
+# --------------------------------------------------------------------------- 공통 조각
+
+def _nav_html(current_file: str) -> str:
+    def chips(items, cls):
+        out = []
+        for it in items:
+            href = it.get("href") or it["file"]
+            active = it.get("file") == current_file
+            attrs = pa(it["label_ko"], it["label_ja"])
+            cur = ' aria-current="page"' if active else ""
+            klass = cls + (" active" if active else "")
+            out.append('<a class="%s" href="%s" %s%s>%s</a>' % (
+                klass, esc(href), attrs, cur, esc(it["label_ko"])))
+        return "".join(out)
+
+    return (
+        '<nav class="landing-nav" aria-label="장르별·지역별 공연 페이지">'
+        '<div class="nav-row" id="nav-genre">'
+        '<span class="nav-lbl" %s>장르</span>'
+        '<div class="filter-strip">%s</div>'
+        '</div>'
+        '<div class="nav-row" id="nav-area">'
+        '<span class="nav-lbl" %s>지역</span>'
+        '<div class="filter-strip">%s</div>'
+        '</div>'
+        '</nav>'
+    ) % (
+        pa("장르", "ジャンル"), chips(GENRE_NAV, "chip"),
+        pa("지역", "エリア"), chips(AREA_NAV, "chip soft"),
+    )
+
+
+FOOTER_LINKS = (
+    ("idol-stay.html", "🎤 공연 일정·숙소", "🎤 公演日程・宿泊"),
+    ("planner.html", "🗓️ 내 원정 플래너", "🗓️ 参戦予定プランナー"),
+    ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
+    ("top.html", "🔥 주목 공연 TOP 10", "🔥 注目公演TOP10"),
+    ("board.html", "🎟️ 정가양도·동행 게시판", "🎟️ 定価譲渡・同行 掲示板"),
+    ("shop.html", "🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
+    ("groupbuy.html", "🎂 생일·기념일 공동구매", "🎂 生誕祭・記念日 共同購入"),
+    ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+    ("ads.html", "📣 광고·홍보·배너", "📣 広告・PR・バナー"),
+    ("oshi-board.html", "👑 오시 게시판", "👑 推し掲示板"),
+    ("legal.html", "📄 이용약관·개인정보", "📄 利用規約・プライバシー"),
+)
+
+
+def _footer_html() -> str:
+    links = "".join(
+        '<a class="btn-prompt secondary" href="%s" %s>%s</a>' % (esc(href), pa(ko, ja), esc(ko))
+        for href, ko, ja in FOOTER_LINKS
+    )
+    return (
+        '<section class="footer-card">'
+        '<div class="footer-links">%s</div>'
+        '<div class="footer-legal">'
+        '<a href="legal.html#terms" %s>이용약관</a><span> · </span>'
+        '<a href="legal.html#privacy" %s>개인정보</a><span> · </span>'
+        '<a href="legal.html#tokushoho" %s>특상법</a>'
+        '</div>'
+        '</section>'
+    ) % (
+        links,
+        pa("이용약관", "利用規約"), pa("개인정보", "プライバシー"), pa("특상법", "特商法"),
+    )
+
+
+def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
+    page_url = BASE_URL + esc(page["file"])
+    return (
+        '<!DOCTYPE html>\n'
+        '<html lang="ko" data-lang="ko">\n'
+        '<head>\n'
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '  <meta name="theme-color" content="#F2789B">\n'
+        '  <title>%s</title>\n'
+        '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
+        '  <link rel="manifest" href="manifest.webmanifest">\n'
+        '  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">\n'
+        '  <meta property="og:title" content="%s">\n'
+        '  <meta property="og:description" content="%s">\n'
+        '  <meta property="og:image" content="%s">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        '  <meta property="og:image:alt" content="%s">\n'
+        '  <meta name="description" content="%s">\n'
+        '  <meta name="robots" content="index,follow">\n'
+        '  <link rel="canonical" href="%s">\n'
+        '  <meta property="og:type" content="website">\n'
+        '  <meta property="og:url" content="%s">\n'
+        '  <meta property="og:site_name" content="%s">\n'
+        '  <meta property="og:locale" content="ko_KR">\n'
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+        '  <meta name="twitter:image" content="%s">\n'
+        '  <meta name="twitter:image:alt" content="%s">\n'
+        '  <meta property="og:locale:alternate" content="ja_JP">\n'
+        '  <meta name="twitter:title" content="%s">\n'
+        '  <meta name="twitter:description" content="%s">\n'
+        '  <meta name="author" content="%s">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <!-- OSHISTE_LANDING_JSONLD_START:%s -->\n'
+        '  %s\n'
+        '  <!-- OSHISTE_LANDING_JSONLD_END:%s -->\n'
+        '  <meta name="google-site-verification" content="%s" />\n'
+        '  <!-- Google tag (gtag.js) -->\n'
+        '  <script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+        '  <script type="text/javascript">\n'
+        '  window.dataLayer = window.dataLayer || [];\n'
+        '  function gtag(){dataLayer.push(arguments);}\n'
+        "  gtag('js', new Date());\n"
+        "  gtag('config', '%s');\n"
+        '  </script>\n'
+        '</head>\n'
+    ) % (
+        esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, page_url,
+        SITE_NAME, OG_IMAGE, OG_ALT, esc(title), esc(desc), AUTHOR,
+        page["key"], jsonld_script, page["key"], GSC_TOKEN, GA_ID, GA_ID,
+    )
+
+
+def _venue_info_html(guide: dict) -> str:
+    """회장 가이드(venue_guides.json) 1곳 → venues.html 카드와 같은 결의 안내."""
+    if not guide:
+        return ""
+    name_ko = guide.get("nameKo") or ""
+    name_ja = guide.get("nameJa") or ""
+    head = (
+        '<div class="venue-head">'
+        '<h3 class="venue-name" %s>%s</h3>'
+        '<p class="venue-address" %s>%s</p>'
+        '</div>'
+    ) % (
+        pa(name_ko, name_ja), esc(name_ko),
+        pa(guide.get("addressKo") or "", guide.get("addressJa") or ""), esc(guide.get("addressKo") or ""),
+    )
+    body = []
+    if guide.get("accessSummaryKo"):
+        body.append(
+            '<div><p class="sec-lbl" %s>🚉 최근접역·출구·도보</p>'
+            '<p class="venue-text" %s>%s</p></div>'
+            % (pa("🚉 최근접역·출구·도보", "🚉 最寄駅・出口・徒歩"),
+               pa(guide.get("accessSummaryKo") or "", guide.get("accessSummaryJa") or ""),
+               esc(guide.get("accessSummaryKo") or "")))
+    stations = guide.get("stations") or []
+    if stations:
+        rows = []
+        for st in stations:
+            rows.append(
+                '<li class="station-row">'
+                '<span class="station-line" %s>%s</span>'
+                '<span class="station-name" %s>%s</span>'
+                '<span class="station-exit" %s>%s</span>'
+                '<span class="station-walk" %s>%s</span>'
+                '</li>'
+                % (
+                    pa(st.get("lineKo") or "", st.get("lineJa") or ""), esc(st.get("lineKo") or ""),
+                    pa(st.get("stationKo") or "", st.get("stationJa") or ""), esc(st.get("stationKo") or ""),
+                    pa(st.get("exitKo") or "", st.get("exitJa") or ""), esc(st.get("exitKo") or ""),
+                    pa(st.get("walkKo") or "", st.get("walkJa") or ""), esc(st.get("walkKo") or ""),
+                ))
+        body.append('<ul class="station-list">%s</ul>' % "".join(rows))
+    lockers = guide.get("lockers") or {}
+    if lockers.get("summaryKo"):
+        items = "".join(
+            '<li %s>%s</li>' % (pa(it.get("ko") or "", it.get("ja") or ""), esc(it.get("ko") or ""))
+            for it in (lockers.get("items") or [])
+        )
+        klass = "locker-box has-locker" if lockers.get("available") else "locker-box"
+        body.append(
+            '<div><p class="sec-lbl mint" %s>🎒 코인락커·짐 보관</p>'
+            '<div class="%s"><p class="locker-summary" %s>%s</p>'
+            '<ul class="bullet-list">%s</ul></div></div>'
+            % (pa("🎒 코인락커·짐 보관", "🎒 コインロッカー・荷物預かり"), klass,
+               pa(lockers.get("summaryKo") or "", lockers.get("summaryJa") or ""),
+               esc(lockers.get("summaryKo") or ""), items))
+    tips = guide.get("tips") or {}
+    if tips.get("entryKo") or tips.get("exitKo"):
+        boxes = []
+        for title_ko, title_ja, kk, jk in (("입장", "入場", "entryKo", "entryJa"), ("퇴장", "退場", "exitKo", "exitJa")):
+            if tips.get(kk):
+                li = "".join(
+                    '<li %s>%s</li>' % (pa(t, t2), esc(t))
+                    for t, t2 in zip(tips.get(kk) or [], tips.get(jk) or []))
+                boxes.append('<div class="tip-box"><h4 %s>%s</h4><ul class="bullet-list">%s</ul></div>'
+                             % (pa(title_ko, title_ja), esc(title_ko), li))
+        body.append('<div><p class="sec-lbl" %s>🎟️ 입장·퇴장 팁</p><div class="tips-grid">%s</div></div>'
+                    % (pa("🎟️ 입장·퇴장 팁", "🎟️ 入退場のヒント"), "".join(boxes)))
+    links = []
+    if guide.get("officialUrl"):
+        links.append('<a class="venue-link" href="%s" target="_blank" rel="noopener" %s>공식 사이트 ↗</a>'
+                     % (esc(guide["officialUrl"]), pa("공식 사이트 ↗", "公式サイト ↗")))
+    if guide.get("accessUrl"):
+        links.append('<a class="venue-link" href="%s" target="_blank" rel="noopener" %s>공식 액세스 페이지 ↗</a>'
+                     % (esc(guide["accessUrl"]), pa("공식 액세스 페이지 ↗", "公式アクセスページ ↗")))
+    links.append('<a class="venue-link" href="venues.html#%s" %s>회장 가이드에서 보기</a>'
+                 % (esc(guide.get("id") or ""), pa("회장 가이드에서 보기", "会場ガイドで見る")))
+    links.append('<a class="venue-link map" href="https://www.google.com/maps/search/?api=1&query=%s" target="_blank" rel="noopener" %s>📍 지도</a>'
+                 % (esc(guide.get("addressJa") or guide.get("nameJa") or "").replace(" ", "%20"),
+                    pa("📍 지도", "🗺️ Googleマップ")))
+    body.append('<div class="venue-links">%s</div>' % "".join(links))
+    return '<div class="venue-card">%s<div class="venue-body">%s</div></div>' % (
+        head, "".join(body))
+
+
+# --------------------------------------------------------------------------- 페이지 렌더
+
+def _weekend_days(today: datetime.date):
+    """가장 가까운 토·일 (오늘이 토·일이면 오늘부터)."""
+    offset = (5 - today.weekday()) % 7
+    sat = today + datetime.timedelta(days=offset)
+    return sat, sat + datetime.timedelta(days=1)
+
+
+def _overlaps(ev: dict, day: datetime.date) -> bool:
+    s = _date(ev.get("start"))
+    e = _date(ev.get("end") or ev.get("start"))
+    if not s or not e:
+        return False
+    return s <= day <= e
+
+
+def _sort_key(ev: dict):
+    return (str(ev.get("start") or ""), str(ev.get("t0") or "99:99"), str(ev.get("id") or ""))
+
+
+def _stats(events: list, today: datetime.date) -> dict:
+    sat, sun = _weekend_days(today)
+    today_evs = [e for e in events if _overlaps(e, today)]
+    weekend_evs = [e for e in events if _overlaps(e, sat) or _overlaps(e, sun)]
+    venues = {}
+    for e in events:
+        name = e.get("venueKo") or ""
+        venues[name] = venues.get(name, 0) + 1
+    return {
+        "total": len(events),
+        "today": len(today_evs),
+        "weekend": len(weekend_evs),
+        "venues": len(venues),
+        "top_venues": sorted(venues.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
+        "sat": sat, "sun": sun,
+    }
+
+
+def _empty_note(ko: str, ja: str) -> str:
+    return '<p class="empty-note" %s>%s</p>' % (pa(ko, ja), esc(ko))
+
+
+def _mini_section(sec_id: str, title_ko: str, title_ja: str, events: list, empty_ko: str, empty_ja: str) -> str:
+    head = (
+        '<div class="sec-head">'
+        '<h2 class="sec-title" id="h-%s" %s>%s</h2>'
+        '<span class="sec-count" %s>%s</span>'
+        '</div>'
+    ) % (
+        sec_id, pa(title_ko, title_ja), esc(title_ko),
+        pa("%d건" % len(events), "%d件" % len(events)), esc("%d건" % len(events)),
+    )
+    if events:
+        body = '<ul class="mini-list">%s</ul>' % "".join(render_mini(e) for e in events)
+    else:
+        body = _empty_note(empty_ko, empty_ja)
+    return '<section class="day-sec" id="%s" aria-labelledby="h-%s">%s%s</section>' % (sec_id, sec_id, head, body)
+
+
+def _upcoming_html(events: list, today: datetime.date, title_ko: str, title_ja: str, guide_slug) -> str:
+    today_iso = today.isoformat()
+    ongoing = [e for e in events
+               if str(e.get("start") or "") < today_iso <= str(e.get("end") or e.get("start") or "")]
+    starting = [e for e in events if str(e.get("start") or "") >= today_iso]
+    head = (
+        '<div class="sec-head">'
+        '<h2 class="sec-title" id="h-upcoming" %s>%s</h2>'
+        '<span class="sec-count" %s>%s</span>'
+        '</div>'
+        '<p class="sec-sub" %s>날짜가 가까운 공연부터 순서대로 보여줘요. 회장 이름을 누르면 회장 가이드로 이동해요.</p>'
+    ) % (
+        pa(title_ko, title_ja), esc(title_ko),
+        pa("%d건" % len(events), "%d件" % len(events)), esc("%d건" % len(events)),
+        pa("날짜가 가까운 공연부터 순서대로 보여줘요. 회장 이름을 누르면 회장 가이드로 이동해요.",
+           "日付が近い公演から順に表示します。会場名を押すと会場ガイドに移動します。"),
+    )
+    chunks = []
+    if ongoing:
+        rows = "".join(render_card(e, guide_slug) for e in sorted(ongoing, key=_sort_key))
+        chunks.append(
+            '<h3 class="day-head" %s>%s<span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
+            % (pa("진행 중 · " + short_date_ko(today_iso), "開催中・" + short_date_ja(today_iso)),
+               esc("진행 중 · " + short_date_ko(today_iso)),
+               pa("%d건" % len(ongoing), "%d件" % len(ongoing)), esc("%d건" % len(ongoing)), rows))
+    by_day = {}
+    for e in sorted(starting, key=_sort_key):
+        by_day.setdefault(str(e.get("start") or "")[:10], []).append(e)
+    for day_iso in sorted(by_day):
+        evs = by_day[day_iso]
+        rows = "".join(render_card(e, guide_slug) for e in evs)
+        chunks.append(
+            '<h3 class="day-head" %s>%s<span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
+            % (pa(short_date_ko(day_iso), short_date_ja(day_iso)), esc(short_date_ko(day_iso)),
+               pa("%d건" % len(evs), "%d件" % len(evs)), esc("%d건" % len(evs)), rows))
+    return '<section class="day-sec" id="upcoming" aria-labelledby="h-upcoming">%s%s</section>' % (head, "".join(chunks))
+
+
+def _venue_chips_html(top_venues: list, guides_by_name: dict, title_ko: str, title_ja: str) -> str:
+    items = []
+    for name, cnt in top_venues:
+        if not name:
+            continue
+        guide = guides_by_name.get(name)
+        slug = (guide or {}).get("id") or ""
+        if slug:
+            name_html = '<a href="venues.html#%s">%s</a>' % (esc(slug), esc(name))
+        else:
+            name_html = '<span>%s</span>' % esc(name)
+        items.append(
+            '<li class="venue-chip">%s<span class="venue-cnt" %s>%s</span></li>'
+            % (name_html, pa("%d건" % cnt, "%d件" % cnt), esc("%d건" % cnt))
+        )
+    return (
+        '<section class="day-sec" id="venues" aria-labelledby="h-venues">'
+        '<div class="sec-head"><h2 class="sec-title" id="h-venues" %s>%s</h2></div>'
+        '<ul class="venue-chips">%s</ul>'
+        '</section>'
+    ) % (pa(title_ko, title_ja), esc(title_ko), "".join(items))
+
+
+def _related_html(current_file: str) -> str:
+    links = []
+    for it in list(GENRE_NAV) + list(AREA_NAV):
+        href = it.get("href") or it["file"]
+        if href == current_file:
+            continue
+        links.append('<a href="%s" %s>%s</a>' % (esc(href), pa(it["label_ko"], it["label_ja"]), esc(it["label_ko"])))
+    return (
+        '<section class="day-sec" id="related" aria-labelledby="h-related">'
+        '<div class="sec-head"><h2 class="sec-title" id="h-related" %s>다른 장르·지역 공연 보기</h2></div>'
+        '<div class="related-chips">%s</div>'
+        '</section>'
+    ) % (pa("다른 장르·지역 공연 보기", "他のジャンル・エリアの公演を見る"), "".join(links))
+
+
+def _stat_row(stats: dict, total_label_ko: str, total_label_ja: str) -> str:
+    cards = (
+        (total_label_ko, total_label_ja, stats["total"]),
+        ("오늘", "今日", stats["today"]),
+        ("이번 주말", "今週末", stats["weekend"]),
+        ("회장", "会場", stats["venues"]),
+    )
+    out = []
+    for k_ko, k_ja, val in cards:
+        out.append(
+            '<div class="stat-card"><span class="stat-k" %s>%s</span>'
+            '<span class="stat-v">%d</span><span class="stat-u" %s>%s</span></div>'
+            % (pa(k_ko, k_ja), esc(k_ko), val, pa("건", "件"), esc("건")))
+    return '<section class="stat-row" aria-label="규모">%s</section>' % "".join(out)
+
+
+def _guide_by_name(venue_guides_doc) -> dict:
+    out = {}
+    for v in (venue_guides_doc or {}).get("venues") or []:
+        for key in (v.get("nameKo"), v.get("nameJa")):
+            if key:
+                out.setdefault(key, v)
+    return out
+
+
+def _venue_ja_map(events: list, guides_by_name: dict) -> dict:
+    """venueKo → venueJa. 이벤트의 venueJa 를 먼저 쓰고, 없으면 회장 가이드 이름을 쓴다(JA 칸 한글 금지)."""
+    out = {}
+    for ev in events or []:
+        ko = str(ev.get("venueKo") or "")
+        ja = str(ev.get("venueJa") or "")
+        if ko and ja and not HANGUL_RE.search(ja):
+            out.setdefault(ko, ja)
+    for ko, guide in (guides_by_name or {}).items():
+        ja = str(guide.get("nameJa") or "")
+        if ko and ja and not HANGUL_RE.search(ja):
+            out.setdefault(ko, ja)
+    return out
+
+
+def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc=None, guide_slug=None) -> str:
+    """페이지 1장 HTML. events 는 이미 오사카·미래 필터된 정렬 목록."""
+    events = sorted(events, key=_sort_key)
+    stats = _stats(events, today)
+    kind = page["kind"]
+    today_iso = today.isoformat()
+    sat_iso = stats["sat"].isoformat()
+    sun_iso = stats["sun"].isoformat()
+    today_evs = [e for e in events if _overlaps(e, today)]
+    weekend_evs = [e for e in events
+                   if (_overlaps(e, stats["sat"]) or _overlaps(e, stats["sun"])) and not _overlaps(e, today)]
+    tomorrow = today + datetime.timedelta(days=1)
+    tomorrow_evs = [e for e in events if _overlaps(e, tomorrow)]
+    guides_by_name = _guide_by_name(venue_guides_doc)
+    venue_ja_by_ko = _venue_ja_map(events, guides_by_name)
+
+    # ---------- 제목·설명 (KO 메타는 일본어 0건)
+    if kind == "genre":
+        title = page["title"]
+        desc = "오사카에서 열리는 %s 공연 %d건을 날짜순으로 모았어요. 오늘·이번 주말 공연과 회장 정보까지 한눈에 확인하세요." % (
+            page["label_ko"], stats["total"])
+        if page["key"] == "oshi":
+            desc = ("오사카에서 열리는 오시카츠 일정 %d건을 날짜순으로 모았어요. 팝업스토어·전시·성지순례 장소와 "
+                    "오늘·이번 주말 일정을 한눈에 확인하세요." % stats["total"])
+        desc_ja = "大阪で開催される%sライブ%d件を日付順にまとめました。今日・今週末の公演と会場情報まで一目で確認できます。" % (
+            page["label_ja"] if page["key"] != "oshi" else "推し活イベント", stats["total"])
+        hero_sub_ko = "오사카 %s 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
+            page["label_ko"], stats["total"], stats["today"], stats["weekend"], fmt_date_ko(today_iso))
+        hero_sub_ja = "大阪の%s公演%d件（今日%d件・今週末%d件）・%s時点" % (
+            page["label_ja"], stats["total"], stats["today"], stats["weekend"], fmt_date_ja(today_iso))
+        top_ko = ", ".join(n for n, _ in stats["top_venues"][:4] if n)
+        top_ja = ", ".join(venue_ja_by_ko.get(n, "") for n, _ in stats["top_venues"][:4] if venue_ja_by_ko.get(n))
+        para1_ko = "오사카에서 열리는 %s 공연 %d건을 날짜순으로 정리했어요. %s 등 오사카 회장에서 열리는 일정을 확인할 수 있어요." % (
+            page["label_ko"], stats["total"], top_ko or "오사카 회장")
+        para1_ja = "大阪で開催される%sの公演%d件を日付順にまとめました。%s など大阪の会場で行われる日程を確認できます。" % (
+            page["label_ja"], stats["total"], top_ja or "大阪の会場")
+        upcoming_ko = "다가오는 %s 공연 일정" % page["label_ko"]
+        upcoming_ja = "これからの%s公演日程" % page["label_ja"]
+        venue_sec_ko = "%s 공연 회장" % page["label_ko"]
+        venue_sec_ja = "%sの会場" % page["label_ja"]
+        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+    elif kind == "area":
+        title = page["title"]
+        desc = ("%s 일대 라이브하우스·회장에서 열리는 아이돌 공연 %d건을 날짜순으로 모았어요. "
+                "오늘·이번 주말 일정과 회장·가는 법을 한눈에 확인하세요." % (page["area_ko"], stats["total"]))
+        desc_ja = ("%sエリアのライブハウス・会場で行われるアイドル公演%d件を日付順にまとめました。"
+                   "今日・今週末の日程と会場・アクセスを一目で確認できます。" % (page["area_ja"], stats["total"]))
+        hero_sub_ko = "%s 아이돌 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
+            page["area_ko"], stats["total"], stats["today"], stats["weekend"], fmt_date_ko(today_iso))
+        hero_sub_ja = "%sのアイドル公演%d件（今日%d件・今週末%d件）・%s時点" % (
+            page["area_ja"], stats["total"], stats["today"], stats["weekend"], fmt_date_ja(today_iso))
+        top_ko = ", ".join(n for n, _ in stats["top_venues"][:4] if n)
+        top_ja = ", ".join(venue_ja_by_ko.get(n, "") for n, _ in stats["top_venues"][:4] if venue_ja_by_ko.get(n))
+        para1_ko = "%s 일대에서 열리는 아이돌 공연 %d건을 날짜순으로 정리했어요. %s 등 이 지역 회장의 일정을 확인할 수 있어요." % (
+            page["area_ko"], stats["total"], top_ko or "오사카 회장")
+        para1_ja = "%sエリアで開催されるアイドル公演%d件を日付順にまとめました。%s などこのエリアの会場の日程を確認できます。" % (
+            page["area_ja"], stats["total"], top_ja or "大阪の会場")
+        upcoming_ko = "다가오는 %s 공연 일정" % page["area_ko"]
+        upcoming_ja = "これからの%s公演日程" % page["area_ja"]
+        venue_sec_ko = "%s 공연 회장" % page["area_ko"]
+        venue_sec_ja = "%sの会場" % page["area_ja"]
+        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+    elif kind == "venue":
+        title = page["title"]
+        desc = ("아메리카무라 BEYOND에서 열리는 아이돌 공연 %d건을 날짜순으로 모았어요. "
+                "요쓰바시역·신사이바시역에서 가는 길, 코인락커·입장 팁까지 공식 안내로 확인하세요." % stats["total"])
+        desc_ja = ("アメリカ村 BEYONDで行われるアイドル公演%d件を日付順にまとめました。"
+                   "四ツ橋駅・心斎橋駅からのアクセス、コインロッカー・入場のヒントまで公式案内で確認できます。" % stats["total"])
+        hero_sub_ko = "아메리카무라 BEYOND 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
+            stats["total"], stats["today"], stats["weekend"], fmt_date_ko(today_iso))
+        hero_sub_ja = "アメリカ村 BEYONDの公演%d件（今日%d件・今週末%d件）・%s時点" % (
+            stats["total"], stats["today"], stats["weekend"], fmt_date_ja(today_iso))
+        para1_ko = ("아메리카무라 BEYOND에서 열리는 아이돌 공연 %d건을 날짜순으로 정리했어요. "
+                    "회장 위치와 가는 법, 코인락커·입장 팁은 아래 회장 안내에서 확인하세요." % stats["total"])
+        para1_ja = ("アメリカ村 BEYONDで開催されるアイドル公演%d件を日付順にまとめました。"
+                    "会場の場所・アクセス、コインロッカー・入場のヒントは下の会場案内で確認できます。" % stats["total"])
+        upcoming_ko = "다가오는 BEYOND 공연 일정"
+        upcoming_ja = "これからのBEYOND公演日程"
+        venue_sec_ko = ""
+        venue_sec_ja = ""
+        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+    else:  # today
+        title = page["title"]
+        desc = ("오늘(%s) 오사카에서 열리는 아이돌 공연 %d건과 이번 주말 공연을 한눈에. "
+                "지하아이돌·K-POP·일본아이돌·아티스트·오시카츠 일정을 회장·시간과 함께 확인하세요." % (
+                    short_date_ko(today_iso), stats["today"]))
+        desc_ja = ("今日（%s）大阪で開催されるアイドル公演%d件と今週末の公演を1画面に。"
+                   "地下アイドル・K-POP・日本アイドル・アーティスト・推し活の日程を会場・時間と一緒に確認できます。" % (
+                       short_date_ja(today_iso), stats["today"]))
+        hero_sub_ko = "오늘 %d건 · 내일 %d건 · 이번 주말 %d건 · %s 기준" % (
+            stats["today"], len(tomorrow_evs), stats["weekend"], fmt_date_ko(today_iso))
+        hero_sub_ja = "今日%d件・明日%d件・今週末%d件・%s時点" % (
+            stats["today"], len(tomorrow_evs), stats["weekend"], fmt_date_ja(today_iso))
+        para1_ko = ("%s 기준 오늘 오사카에서 열리는 아이돌 공연 %d건과 내일·이번 주말 일정을 모았어요. "
+                    "오늘은 %d건, 이번 주말은 %d건이 예정돼 있어요." % (
+                        fmt_date_ko(today_iso), stats["today"], stats["today"], stats["weekend"]))
+        para1_ja = ("%s時点で、今日大阪で開催されるアイドル公演%d件と明日・今週末の日程をまとめました。"
+                    "今日は%d件、今週末は%d件が予定されています。" % (
+                        fmt_date_ja(today_iso), stats["today"], stats["today"], stats["weekend"]))
+        upcoming_ko = ""
+        upcoming_ja = ""
+        venue_sec_ko = ""
+        venue_sec_ja = ""
+        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+
+    # ---------- 목록·JSON-LD
+    listed = []
+    body_parts = []
+
+    if kind == "today":
+        listed = list(today_evs) + [e for e in tomorrow_evs if e not in today_evs] + [
+            e for e in weekend_evs if e not in today_evs and e not in tomorrow_evs]
+        head = (
+            '<div class="sec-head"><h2 class="sec-title" id="h-today" %s>오늘 공연 · %s</h2>'
+            '<span class="sec-count" %s>%s</span></div>'
+        ) % (pa("오늘 공연 · " + short_date_ko(today_iso), "今日の公演・" + short_date_ja(today_iso)),
+             esc(short_date_ko(today_iso)),
+             pa("%d건" % len(today_evs), "%d件" % len(today_evs)), esc("%d건" % len(today_evs)))
+        if today_evs:
+            today_body = '<div class="ev-list">%s</div>' % "".join(render_card(e, guide_slug) for e in today_evs)
+        else:
+            today_body = _empty_note(
+                "오늘은 오사카에서 열리는 공연 일정이 없어요. 내일·이번 주말 일정과 장르별 링크를 확인해 보세요.",
+                "今日は大阪で開催される公演がありません。明日・今週末の日程やジャンル別リンクをご確認ください。")
+        body_parts.append('<section class="day-sec" id="today" aria-labelledby="h-today">%s%s</section>' % (head, today_body))
+        body_parts.append(_mini_section(
+            "tomorrow", "내일 공연 · " + short_date_ko(tomorrow.isoformat()), "明日の公演・" + short_date_ja(tomorrow.isoformat()),
+            tomorrow_evs,
+            "내일은 오사카에서 열리는 공연 일정이 없어요.", "明日は大阪で開催される公演がありません。"))
+        body_parts.append(_mini_section(
+            "weekend", "이번 주말 공연 · %s ~ %s" % (short_date_ko(sat_iso), short_date_ko(sun_iso)),
+            "今週末の公演・%s〜%s" % (short_date_ja(sat_iso), short_date_ja(sun_iso)),
+            weekend_evs,
+            "이번 주말은 오사카에서 열리는 공연 일정이 없어요.", "今週末は大阪で開催される公演がありません。"))
+    else:
+        listed = list(events)
+        body_parts.append(_mini_section(
+            "today", "오늘 공연 · " + short_date_ko(today_iso), "今日の公演・" + short_date_ja(today_iso),
+            today_evs,
+            "오늘은 오사카에서 열리는 이 일정이 없어요. 아래 다가오는 일정을 확인해 보세요.",
+            "今日は大阪で開催される予定がありません。下の今後の日程をご確認ください。"))
+        body_parts.append(_mini_section(
+            "weekend", "이번 주말 공연 · %s ~ %s" % (short_date_ko(sat_iso), short_date_ko(sun_iso)),
+            "今週末の公演・%s〜%s" % (short_date_ja(sat_iso), short_date_ja(sun_iso)),
+            weekend_evs,
+            "이번 주말에는 오사카에서 열리는 이 일정이 없어요. 아래 다가오는 일정을 확인해 보세요.",
+            "今週末には大阪で開催される予定がありません。下の今後の日程をご確認ください。"))
+        body_parts.append(_upcoming_html(events, today, upcoming_ko, upcoming_ja, guide_slug))
+        if kind == "venue":
+            guide = guides_by_name.get(page["area_ko"]) or {}
+            if guide:
+                body_parts.append(
+                    '<section class="day-sec" id="venue-guide" aria-labelledby="h-venue-guide">'
+                    '<div class="sec-head"><h2 class="sec-title" id="h-venue-guide" %s>회장 안내 · 가는 법</h2></div>'
+                    '<div class="venue-guide">%s</div></section>'
+                    % (pa("회장 안내 · 가는 법", "会場案内・アクセス"), _venue_info_html(guide)))
+        else:
+            body_parts.append(_venue_chips_html(stats["top_venues"], guides_by_name, venue_sec_ko, venue_sec_ja))
+    body_parts.append(_related_html(page["file"]))
+
+    # ---------- 조립
+    jsonld = build_jsonld(page, title, desc, listed)
+    html_parts = [
+        _head_html(page, title, desc, jsonld),
+        '<body data-title-ko="%s" data-title-ja="%s" data-desc-ko="%s" data-desc-ja="%s">' % (
+            esc(title), esc(doc_title_ja), esc(desc), esc(desc_ja)),
+        '<div class="wrap" data-today="%s" data-page="%s">' % (esc(today_iso), esc(page["file"])),
+        '  <header class="hero">',
+        '    <div class="hero-top">',
+        '      <div class="hero-brand">',
+        '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">',
+        '        <h1 %s>%s</h1>' % (pa(page["h1_ko"], page["h1_ja"]), esc(page["h1_ko"])),
+        '      </div>',
+        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button></div>',
+        '    </div>',
+        '    <p class="hero-sub" %s>%s</p>' % (pa(hero_sub_ko, hero_sub_ja), esc(hero_sub_ko)),
+        '    <div class="hero-meta">',
+        '      <a class="hero-board" href="idol-stay.html" %s>🎤 공연 일정</a>' % pa("🎤 공연 일정", "🎤 公演日程"),
+        '      <a class="hero-board" href="venues.html" %s>🏟️ 회장 가이드</a>' % pa("🏟️ 회장 가이드", "🏟️ 会場ガイド"),
+        '      <a class="hero-board" href="planner.html" %s>🗓️ 내 원정</a>' % pa("🗓️ 내 원정", "🗓️ 参戦予定"),
+        '      <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
+        '    </div>',
+        '  </header>',
+        '  ' + _nav_html(page["file"]),
+        '  <section class="landing-intro" aria-label="소개">',
+        '    <p %s>%s</p>' % (pa(para1_ko, para1_ja), esc(para1_ko)),
+        '    <p %s>%s</p>' % (pa(page["para2_ko"], page["para2_ja"]), esc(page["para2_ko"])),
+        '  </section>',
+        '  ' + _stat_row(stats, "전체 일정", "全公演"),
+        '  <main>',
+        "    " + "\n    ".join(body_parts),
+        '  </main>',
+        '  ' + _nav_html(page["file"]).replace('class="landing-nav"', 'class="landing-nav bottom"'),
+        '  ' + _footer_html(),
+        '  <p class="note" %s>기준일: %s · 공연 일정·시각은 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요.</p>' % (
+            pa("기준일: %s · 공연 일정·시각은 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요." % fmt_date_ko(today_iso),
+               "基準日: %s・公演日・時間は主催者の都合で変わる場合があるので公式ページでご確認ください。" % fmt_date_ja(today_iso)),
+            esc(fmt_date_ko(today_iso))),
+        '</div>',
+        '<script src="assets/landing.js?v=20261224" defer></script>',
+        '</body>',
+        '</html>',
+        '',
+    ]
+    return "\n".join(html_parts)
+
+
+# --------------------------------------------------------------------------- 진입점
+
+def filter_events(events: list, page: dict, today: datetime.date) -> list:
+    today_iso = today.isoformat()
+    matcher = page["match"]
+    out = []
+    for ev in events or []:
+        if not isinstance(ev, dict) or not ev.get("id"):
+            continue
+        if not matcher(ev):
+            continue
+        end = str(ev.get("end") or ev.get("start") or "")
+        if not end or end < today_iso:
+            continue
+        out.append(ev)
+    return sorted(out, key=_sort_key)
+
+
+def build_all(events: list, today: datetime.date, now=None,
+              venue_guides_doc=None, guide_slug=None) -> dict:
+    """{파일명: HTML}. 이벤트가 0건인 페이지는 만들지 않는다(빈 랜딩 금지)."""
+    docs = {}
+    for page in LANDING_PAGES:
+        evs = filter_events(events, page, today)
+        if not evs:
+            continue
+        docs[page["file"]] = render_page(page, evs, today, venue_guides_doc, guide_slug=guide_slug)
+    return docs
+
+
+def main(argv=None) -> int:
+    """수동 실행 — data/idol_planner_events.json 로 랜딩 페이지들을 다시 만든다."""
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(base, "data", "idol_planner_events.json"), encoding="utf-8") as fh:
+        planner = json.load(fh)
+    try:
+        with open(os.path.join(base, "data", "venue_guides.json"), encoding="utf-8") as fh:
+            guides = json.load(fh)
+    except (OSError, ValueError):
+        guides = None
+    today_s = str(planner.get("generatedAt") or "")[:10]
+    today = _date(today_s) or datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=9))).date()
+    docs = build_all(planner.get("events") or [], today, None, guides, guide_slug=None)
+    changed = []
+    for name, text in docs.items():
+        path = os.path.join(base, name)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+        changed.append(name)
+    print("LANDING files=%d: %s" % (len(changed), ", ".join(changed)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
