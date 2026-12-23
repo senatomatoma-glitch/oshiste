@@ -496,8 +496,12 @@ class JsonLdRegenerationTests(unittest.TestCase):
         self.assertEqual(len(blocks), 1)
         doc = json.loads(blocks[0])
         graph = doc["@graph"]
-        self.assertEqual([n["@type"] for n in graph], ["WebSite", "ItemList"])
-        item = graph[1]["itemListElement"][0]["item"]
+        self.assertEqual([n["@type"] for n in graph], ["WebSite", "WebPage", "ItemList"])
+        webpage = graph[1]
+        self.assertEqual(webpage["@id"], BASE + "idol-stay.html#webpage")
+        self.assertEqual(webpage["isPartOf"], {"@id": BASE + "idol-stay.html#website"})
+        self.assertEqual(webpage["mainEntity"], {"@id": BASE + "idol-stay.html#events"})
+        item = graph[2]["itemListElement"][0]["item"]
         self.assertEqual(item["@type"], "MusicEvent")
         self.assertEqual(item["name"], "ARTIST — TOUR")
         self.assertEqual(item["location"]["name"], "VENUE")

@@ -242,6 +242,7 @@
       img.className = "bc-thumb";
       img.alt = "";
       img.loading = "lazy";
+      img.decoding = "async";
       img.src = photo;
       img.addEventListener("error", function () {
         if (img.parentNode) img.replaceWith(el("div", "bc-thumb-fallback", "👑"));
@@ -377,6 +378,8 @@
       var img = document.createElement("img");
       img.className = "bc-thumb";
       img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
       img.src = photo;
       img.addEventListener("error", function () {
         if (img.parentNode) img.replaceWith(el("div", "bc-thumb-fallback", "👑"));

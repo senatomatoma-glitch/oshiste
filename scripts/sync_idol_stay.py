@@ -62,6 +62,7 @@ import urllib.request
 from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
+import oshiste_sitemap
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -4195,16 +4196,27 @@ def build_music_event(ev: dict) -> dict:
 
 
 def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
-    """idol-stay.html: WebSite + 대표 대형 공연 MusicEvent(최대 10건) ItemList."""
+    """idol-stay.html: WebSite + WebPage + 대표 대형 공연 MusicEvent(최대 10건) ItemList."""
     items = [ev for ev in (events or []) if isinstance(ev, dict) and ev.get("start")][:limit]
-    graph = [{
+    page_url = SITE_BASE_URL + "idol-stay.html"
+    website = {
         "@type": "WebSite",
-        "@id": SITE_BASE_URL + "idol-stay.html#website",
+        "@id": page_url + "#website",
         "name": "오시스테 (Oshiste)",
         "alternateName": ["오시스테", "推しステ", "Oshiste"],
-        "url": SITE_BASE_URL + "idol-stay.html",
+        "url": page_url,
         "inLanguage": ["ko", "ja"],
         "description": "오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 난바 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드",
+    }
+    graph = [website, {
+        "@type": "WebPage",
+        "@id": page_url + "#webpage",
+        "url": page_url,
+        "name": "오시스테 · 아이돌 공연 × 숙소",
+        "description": website["description"],
+        "inLanguage": "ko",
+        "isPartOf": {"@id": page_url + "#website"},
+        "mainEntity": {"@id": page_url + "#events"},
     }]
     if items:
         elements = []
@@ -4247,7 +4259,9 @@ def build_venues_jsonld(doc: dict) -> str:
     return _jsonld_script({
         "@context": "https://schema.org",
         "@type": "ItemList",
+        "@id": SITE_BASE_URL + "venues.html#venues",
         "name": "오시스테 주요 회장 원정 가이드 20곳",
+        "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListElement": items,
     })
@@ -4264,7 +4278,9 @@ def build_top_jsonld(top_doc: dict) -> str:
     return _jsonld_script({
         "@context": "https://schema.org",
         "@type": "ItemList",
+        "@id": SITE_BASE_URL + "top.html#events",
         "name": "오시스테 주목 공연 TOP 10",
+        "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "itemListElement": items,
@@ -4823,6 +4839,9 @@ def main(argv=None) -> int:
             if age is not None and 0 <= age < gate:
                 if _gate_input_hash() == cur_hash:
                     print("IDOL_STAY deferred gate age=%.1f min (< %d)" % (age, gate))
+                    # 페이지를 다시 만들지 않아도 데이터가 바뀐 페이지의 sitemap lastmod 는 맞춘다.
+                    if oshiste_sitemap.sync_sitemap(today):
+                        print("SITEMAP lastmod updated")
                     return 0
                 print("IDOL_STAY gate bypass: inputs changed")
 
@@ -5061,15 +5080,21 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
-            wrote.append(write_if_changed(OUT_HTML, html_text))
+            wrote_html = write_if_changed(OUT_HTML, html_text)
+            wrote.append(wrote_html)
+            changed_pages = ["idol-stay.html"] if wrote_html else []
             for path, text in static_updates:
-                wrote.append(write_if_changed(path, text))
+                flag = write_if_changed(path, text)
+                wrote.append(flag)
+                if flag:
+                    changed_pages.append(os.path.basename(path))
+            wrote.append(oshiste_sitemap.sync_sitemap(today, changed_pages))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
-            + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates]
+            + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] + ["sitemap"]
         print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:

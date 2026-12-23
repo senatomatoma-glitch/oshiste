@@ -2,6 +2,7 @@
 
 No network, no Sheets, no iCal. Only repository files.
 """
+import datetime
 import re
 import sys
 import unittest
@@ -304,14 +305,21 @@ class RobotsSitemapTests(unittest.TestCase):
         for named in ("/config/", "/scripts/", "/tests/", "/docs/", "/miniapp/", "/.github/"):
             self.assertIn(named, joined)
 
-    def test_sitemap_lists_public_pages_with_today_lastmod(self):
+    def test_sitemap_lists_public_pages_with_fresh_lastmod(self):
         root = ET.fromstring(read("sitemap.xml"))
         urls = root.findall("sm:url", NS)
         locs = [u.findtext("sm:loc", namespaces=NS) for u in urls]
         self.assertEqual(len(locs), len(PUBLIC_PAGES))
         self.assertEqual(locs, [BASE + page for page in PUBLIC_PAGES])
+        # lastmod 는 sync_idol_stay.py 가 데이터·페이지 변경에 맞춰 자동으로 올린다(고정 날짜 하드코딩 금지).
+        # 날짜 형식은 YYYY-MM-DD, 하한은 SEO 최적화 배포일, 상한은 오늘(JST).
+        today_jst = datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
         for url in urls:
-            self.assertEqual(url.findtext("sm:lastmod", namespaces=NS), "2026-12-22")
+            lastmod = url.findtext("sm:lastmod", namespaces=NS)
+            self.assertRegex(lastmod, r"^\d{4}-\d{2}-\d{2}$")
+            self.assertGreaterEqual(lastmod, "2026-12-23")
+            self.assertLessEqual(lastmod, today_jst)
         raw = read("sitemap.xml")
         for private in ("index.html", "living.html", "docs/", "config/", "scripts/", "work/"):
             self.assertNotIn(private, raw)
