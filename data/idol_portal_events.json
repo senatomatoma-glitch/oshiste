@@ -1,26 +1,26 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T09:25:03+09:00",
+ "generatedAt": "2026-12-23T21:58:39+09:00",
  "regions": [
   "osaka",
   "kobe",
-  "tokyo",
-  "other"
+  "other",
+  "tokyo"
  ],
  "sources": {
   "idolgenba": {
    "pages_ok": 14,
    "pages_failed": 0,
    "errors": [],
-   "records": 215
+   "records": 217
   },
   "idol_live": {
    "pages_ok": 1,
-   "records": 181
+   "records": 178
   },
   "idolwatch": {
    "pages_ok": 1,
-   "records": 13
+   "records": 12
   }
  },
  "report": {
@@ -33,21 +33,21 @@
     "pages_ok": 14,
     "pages_failed": 0,
     "errors": [],
-    "records": 215
+    "records": 217
    },
    "idol_live": {
     "pages_ok": 1,
-    "records": 181
+    "records": 178
    },
    "idolwatch": {
     "pages_ok": 1,
-    "records": 13
+    "records": 12
    }
   },
-  "records_total": 409,
+  "records_total": 407,
   "status": "collected",
-  "unique_events": 329,
-  "duplicates_removed": 62,
+  "unique_events": 333,
+  "duplicates_removed": 59,
   "carried_over": 68,
   "carried_regions": [
    "other",
@@ -85,6 +85,7 @@
     "卯月ひなみ",
     "兎咲とうか",
     "CHiYO",
+    "あくる",
     "勿忘うた",
     "柴山ゆち"
    ],
@@ -99,7 +100,7 @@
     "adults": 2
    },
    "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "pop♡tune vol.84 〜ぽぷちゅんクリスマスsp〜 難波メレ（namba mele） 言葉ことね 青葉蘭世 ごんぬ 卯月ひなみ 兎咲とうか chiyo 勿忘うた 柴山ゆち",
+   "search": "pop♡tune vol.84 〜ぽぷちゅんクリスマスsp〜 難波メレ（namba mele） 言葉ことね 青葉蘭世 ごんぬ 卯月ひなみ 兎咲とうか chiyo あくる 勿忘うた 柴山ゆち",
    "station": "なんば",
    "eventType": "対バン"
   },
@@ -350,7 +351,7 @@
    "time": "START 17:30",
    "openTime": "",
    "startTime": "17:30",
-   "timeText": "",
+   "timeText": "START 17:30",
    "lineup": [
     "なにわぱれっと",
     "大阪24区ガールズ",
@@ -372,7 +373,10 @@
    "searchQuery": "Chuo-Ward--Osaka--Japan",
    "search": "24区名物！タコクリパライブ 心斎橋sunhall なにわぱれっと 大阪24区ガールズ プラチナリボン chance movement リトルシェノン にぃよん！",
    "station": "四ツ橋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "idolwatch"
+   ]
   },
   {
    "id": "portal-idol-6fd6a490c3",
@@ -733,6 +737,43 @@
    "search": "羽虫の矜恃 esaka muse social×match ディノゾール ネテルダイヤ ふぇありーているず！ カリフラワー冒険記",
    "station": "江坂",
    "eventType": "対バン"
+  },
+  {
+   "id": "portal-idol-a2a60389a8",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "idolwatch",
+   "detailUrl": "https://idolwatch.jp/event/192413",
+   "artist": "宇宙∞プラネクシア定期公演 vol.16",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (IDOL Watch)",
+   "venue": "梅田amHALL",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "dateLabel": "2026.12.23(수)",
+   "time": "START 19:30",
+   "openTime": "",
+   "startTime": "19:30",
+   "timeText": "START 19:30",
+   "lineup": [
+    "宇宙∞プラネクシア"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-23",
+    "checkout": "2026-12-24",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "宇宙∞プラネクシア定期公演 vol.16 梅田amhall 宇宙∞プラネクシア"
   },
   {
    "id": "portal-idol-ad5c6e90a1",
@@ -1547,7 +1588,7 @@
    "time": "OPEN 19:30 / START 19:50",
    "openTime": "19:30",
    "startTime": "19:50",
-   "timeText": "START 19:50",
+   "timeText": "",
    "lineup": [
     "#PANnana",
     "ボクセカ"
@@ -1570,10 +1611,7 @@
      "url": "https://ticketdive.com/event/pansekaxmas26"
     }
    ],
-   "eventType": "対バン",
-   "alsoFrom": [
-    "idolwatch"
-   ]
+   "eventType": "対バン"
   },
   {
    "id": "portal-idol-22a6e987fc",
@@ -1760,8 +1798,7 @@
    ],
    "eventType": "対バン",
    "alsoFrom": [
-    "idol_live",
-    "idolwatch"
+    "idol_live"
    ]
   },
   {
@@ -1812,6 +1849,46 @@
     }
    ],
    "eventType": "対バン"
+  },
+  {
+   "id": "portal-idol-3aad954dd6",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "idolwatch",
+   "detailUrl": "https://idolwatch.jp/event/189240",
+   "artist": "IF FACTORY Presents.「X'MAS MASQUERADE」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (IDOL Watch)",
+   "venue": "心斎橋サンホール",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "dateLabel": "2026.12.24(목)",
+   "time": "START 18:00",
+   "openTime": "",
+   "startTime": "18:00",
+   "timeText": "START 18:00",
+   "lineup": [
+    "カミサマパレード",
+    "DIAVEL",
+    "MIRA DOLL",
+    "ココロシンドローム"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-24",
+    "checkout": "2026-12-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "if factory presents.「x'mas masquerade」 心斎橋サンホール カミサマパレード diavel mira doll ココロシンドローム"
   },
   {
    "id": "portal-idol-3c591c191f",
@@ -2118,6 +2195,51 @@
     }
    ],
    "station": "なんば",
+   "eventType": "対バン"
+  },
+  {
+   "id": "portal-idol-607076e271",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "idolgenba",
+   "detailUrl": "https://idolgenba.com/events/3e0d36fa-3c3e-4062-a723-08f2d1e71226",
+   "artist": "ワッツ◎さーくる 木曜定期公演〜クリスマス公演〜",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "venue": "梅田amHALL",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "dateLabel": "2026.12.24(목)",
+   "time": "공식 스케줄 확인",
+   "openTime": "",
+   "startTime": "",
+   "timeText": "",
+   "lineup": [
+    "ワッツ◎さーくる"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-24",
+    "checkout": "2026-12-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "ワッツ◎さーくる 木曜定期公演〜クリスマス公演〜 梅田amhall ワッツ◎さーくる",
+   "ticketLinks": [
+    {
+     "label": "LivePocket",
+     "url": "https://livepocket.jp/e/amhall1224"
+    }
+   ],
+   "station": "東梅田",
    "eventType": "対バン"
   },
   {
@@ -2622,10 +2744,7 @@
    },
    "searchQuery": "Chuo-Ward--Osaka--Japan",
    "search": "clancrown1.5周年ワンマンライブ「delta point」 心斎橋anima clancrown",
-   "eventType": "単独",
-   "alsoFrom": [
-    "idolwatch"
-   ]
+   "eventType": "単独"
   },
   {
    "id": "portal-idol-d0126e4415",
@@ -2673,8 +2792,7 @@
    "station": "心斎橋",
    "eventType": "対バン",
    "alsoFrom": [
-    "idol_live",
-    "idolwatch"
+    "idol_live"
    ]
   },
   {
@@ -7779,7 +7897,6 @@
     "NEO BREAK",
     "ЯiM:MiR",
     "POLARiS",
-    "Chance Movement",
     "Merry Mellow",
     "キラピュアップ",
     "ParaMilia"
@@ -7795,7 +7912,7 @@
     "adults": 2
    },
    "searchQuery": "Osaka--Japan",
-   "search": "プラ祭超年末sp!!~day2~ 阿倍野rocktown まいどあり！ shibu3 project babel neo break яim:mir polaris chance movement merry mellow キラピュアップ paramilia",
+   "search": "プラ祭超年末sp!!~day2~ 阿倍野rocktown まいどあり！ shibu3 project babel neo break яim:mir polaris merry mellow キラピュアップ paramilia",
    "ticketLinks": [
     {
      "label": "TicketDive",
@@ -8001,7 +8118,6 @@
     "#PANnana",
     "da-gashi☆",
     "ふぁんたす！",
-    "Chance Movement",
     "+Alpha",
     "キラピュアップ",
     "CLANCROWN",
@@ -8018,7 +8134,7 @@
     "adults": 2
    },
    "searchQuery": "Osaka--Japan",
-   "search": "popista osaka ruido プラチナリボン alonys #pannana da-gashi☆ ふぁんたす！ chance movement +alpha キラピュアップ clancrown naniyori",
+   "search": "popista osaka ruido プラチナリボン alonys #pannana da-gashi☆ ふぁんたす！ +alpha キラピュアップ clancrown naniyori",
    "ticketLinks": [
     {
      "label": "TicketDive",
@@ -8133,7 +8249,6 @@
     "プラチナリボン",
     "#PANnana",
     "Shibu3 project",
-    "Chance Movement",
     "9uasar",
     "ワッツ◎さーくる",
     "うぃるめり！",
@@ -8151,7 +8266,7 @@
     "adults": 2
    },
    "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "yottette（よってって） namba！ zepp namba(osaka) プラチナリボン #pannana shibu3 project chance movement 9uasar ワッツ◎さーくる うぃるめり！ caprice sprise",
+   "search": "yottette（よってって） namba！ zepp namba(osaka) プラチナリボン #pannana shibu3 project 9uasar ワッツ◎さーくる うぃるめり！ caprice sprise",
    "ticketLinks": [
     {
      "label": "TicketDive",
@@ -8614,7 +8729,6 @@
     "まいどあり！",
     "SUGAR SPARK",
     "超★NOVA24’",
-    "Chance Movement",
     "+Alpha",
     "Merry Mellow",
     "キラピュアップ"
@@ -8630,7 +8744,7 @@
     "adults": 2
    },
    "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "プラ祭超年末sp!!~最終日~ 梅田amhall なにわぱれっと あおぞらをキミに まいどあり！ sugar spark 超★nova24’ chance movement +alpha merry mellow キラピュアップ",
+   "search": "プラ祭超年末sp!!~最終日~ 梅田amhall なにわぱれっと あおぞらをキミに まいどあり！ sugar spark 超★nova24’ +alpha merry mellow キラピュアップ",
    "ticketLinks": [
     {
      "label": "TicketDive",
@@ -12269,6 +12383,50 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "わがままparty～年越しsp2026～ 堺筋本町club mercury 早乙女麗那 みるかみる ophelia 20mg sirius 心愛ここ",
+   "eventType": "対バン"
+  },
+  {
+   "id": "portal-idol-6a28d0b558",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "idolgenba",
+   "detailUrl": "https://idolgenba.com/events/8f59b62b-6e11-494c-8f4f-94a53f4bfcf2",
+   "artist": "おちゃメンタル☆パーティー 2026年ラスト！年越しライブ",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "venue": "大阪CDCBOX",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dateLabel": "2026.12.31(목)",
+   "time": "OPEN 23:10 / START 23:30",
+   "openTime": "23:10",
+   "startTime": "23:30",
+   "timeText": "",
+   "lineup": [
+    "おちゃメンタル☆パーティー"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "おちゃメンタル☆パーティー 2026年ラスト！年越しライブ 大阪cdcbox おちゃメンタル☆パーティー",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/YPsz8NLAOH98m9pBtJrC"
+    }
+   ],
    "eventType": "対バン"
   },
   {
