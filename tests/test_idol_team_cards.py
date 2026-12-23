@@ -325,16 +325,19 @@ class Batch2ProfileMergeTests(unittest.TestCase):
                      "おちゃメンタル☆パーティー", "いつかの夜に僕たちが、", "アクアリウム。",
                      "てんぽぷりも♪", "ふぇありーているず！"):
             key = idol._norm_name(name)
-            team = self.t_by[key]
+            row = self.p_by[key]
+            # 이벤트가 날짜 지나 팀 DB에서 빠질 수 있다(롤오버) — 프로필 문서 기준으로 검증하고,
+            # 팀 DB에 남아 있으면 카드용 레코드도 같은 프로필을 갖는지 함께 본다.
+            team = self.t_by.get(key) or row
+            if key in self.t_by:
+                self.assertEqual(row.get("photo"), team.get("photo"), name)
+                self.assertEqual(row.get("bioJa"), team.get("bioJa"), name)
             self.assertTrue(team.get("photo"), name)
             self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
             self.assertTrue(team.get("bioJa"), name)
             self.assertTrue(team.get("memberProfiles"), name)
             self.assertEqual(len(team.get("members") or []), len(team["memberProfiles"]), name)
             self.assertEqual(len(team.get("membersKo") or []), len(team["memberProfiles"]), name)
-            row = self.p_by[key]
-            self.assertEqual(row.get("photo"), team["photo"], name)
-            self.assertEqual(row.get("bioJa"), team["bioJa"], name)
             for m in team["memberProfiles"]:
                 if "photo" in m:
                     self.assertTrue(m["photo"].startswith("assets/teams/"), (name, m))
@@ -453,15 +456,18 @@ class FinalProfilePackMergeTests(unittest.TestCase):
     def test_dec_solo_13_teams_have_photo_bio_members(self):
         for name in self.DEC_SOLO_NEW:
             key = idol._norm_name(name)
-            team = self.t_by[key]
             row = self.p_by[key]
+            # 이벤트가 날짜 지나 팀 DB에서 빠진 팀(롤오버)은 프로필 문서 레코드로 계속 검증한다
+            team = self.t_by.get(key)
+            if team is not None:
+                self.assertEqual(team.get("bioJa"), row.get("bioJa"), name)
+                self.assertEqual(len(team.get("members") or []), len(team.get("memberProfiles") or []), name)
+                self.assertEqual(len(team.get("membersKo") or []), len(team.get("memberProfiles") or []), name)
+            team = team or row
             self.assertTrue(team.get("photo"), name)
             self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
             self.assertTrue(team.get("bioJa"), name)
-            self.assertEqual(team.get("bioJa"), row.get("bioJa"), name)
-            self.assertEqual(len(team.get("members") or []), len(team.get("memberProfiles") or []), name)
-            self.assertEqual(len(team.get("membersKo") or []), len(team.get("memberProfiles") or []), name)
-            for m in team["memberProfiles"]:
+            for m in (team.get("memberProfiles") or []):
                 if "photo" in m:
                     self.assertTrue(m["photo"].startswith("assets/teams/"), (name, m))
                     self.assertTrue((ROOT / m["photo"]).is_file(), (name, m))

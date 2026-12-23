@@ -1354,6 +1354,150 @@
     html[data-lang="ja"] .oshi-chip, html[data-lang="ja"] .oshi-add-btn, html[data-lang="ja"] .oshi-bar-title { font-family: var(--font-display); font-weight: 700; }
     /* /OSHISTE_OSHI_BAR */
     /* /OSHISTE_QUICK_ICS */
+    /* OSHISTE_MOBILE_UX — 모바일 필터 UX 재설계: 컴팩트 헤더 · 한 줄 요약 바 · 필 1행 · 활성 칩 스트립 · 바텀시트 드로어 */
+    .wrap { padding: 10px 14px 0; }
+    .hero { padding: 2px 0 6px; gap: 6px; }
+    .hero-top { gap: 8px; }
+    .hero-brand { gap: 6px; flex: 1 1 auto; }
+    .hero-logo { height: 32px; margin-right: 0; transform: none; }
+    .hero-brand-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .hero h1 { font-size: 19px; line-height: 1.08; letter-spacing: -0.03em; }
+    .hero-tagline { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.10em; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+    .hero-right { gap: 6px; }
+    .hero-meta, .hero-sub { display: none; }
+    .top-board { display: inline-flex; align-items: center; gap: 4px; height: 32px; max-width: 52vw; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--pink); background: var(--pink-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+    .hero-right .lang-btn { min-width: 38px; min-height: 32px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; line-height: 1; }
+
+    /* 2. 한 줄 요약 바 — 모바일 2×2 KPI 대체 */
+    .summary-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; padding: 0 10px; margin: 0 0 6px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(255, 230, 238, 0.72), rgba(234, 249, 243, 0.62)); font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; min-width: 0; }
+    .summary-bar .s-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .summary-bar .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.18); flex: 0 0 auto; }
+    .summary-bar b { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-strong); padding: 0 1px; }
+    .summary-bar .summary-fav { display: inline-flex; align-items: center; gap: 4px; height: 26px; min-height: 24px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap; box-shadow: none; }
+    .summary-bar .summary-fav.active { background: var(--pink-soft); color: var(--accent-strong); box-shadow: none; }
+    .stats { display: none; }
+
+    /* 3. 검색 + 필 1행 */
+    .controls { gap: 7px; margin-bottom: 6px; }
+    .search-box { position: relative; }
+    .search-box::before { content: ""; position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6B70' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
+    .search-box input { min-height: 44px; height: 44px; padding: 0 40px 0 38px; border-radius: 14px; font-size: 13.5px; }
+    .search-clear { right: 2px; width: 40px; height: 40px; }
+    .pill-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .pill-row { gap: 3px; }
+    .pill { flex: 0 1 auto; min-width: 0; height: 32px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; cursor: pointer; }
+    .pill .pk { font-size: 9px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
+    html[data-lang="ja"] .pill { font-size: 11px; padding: 0 7px; }
+    html[data-lang="ja"] .pill .pk { font-size: 9px; }
+    .pill .pv { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .pill .caret { width: 9px; height: 9px; color: var(--muted); flex: 0 0 auto; }
+    .pill .sliders { width: 12px; height: 12px; color: var(--accent-strong); flex: 0 0 auto; }
+    .pill.on { border-color: var(--pink); color: var(--accent-strong); box-shadow: 0 4px 10px rgba(242, 120, 155, 0.16); }
+    .pill.on .pk { color: rgba(196, 61, 104, 0.72); }
+    .pill.on .caret { color: var(--accent-strong); }
+    .pill:active { transform: scale(0.96); }
+    .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pill.more { margin-left: auto; flex: 0 0 auto; }
+
+    /* 4. 활성 조건 칩 스트립 — 활성 조건만 × 제거 버튼과 함께 */
+    .active-strip { display: flex; align-items: center; gap: 6px; min-height: 30px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
+    .active-strip::-webkit-scrollbar { display: none; }
+    .active-strip[hidden] { display: none !important; }
+    .achip { flex: 0 0 auto; height: 28px; padding: 0 5px 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; background: #FFFFFF; border: 1px solid var(--pink); color: var(--accent-strong); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; line-height: 1; cursor: pointer; }
+    .achip .x { width: 17px; height: 17px; border-radius: 50%; background: var(--pink-soft); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: var(--accent-strong); line-height: 1; }
+    .reset-chip { flex: 0 0 auto; margin-left: auto; height: 28px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--accent-strong); font-family: var(--font-body); font-size: 11px; font-weight: 800; cursor: pointer; }
+
+    /* 5. 바텀시트 필터 드로어 */
+    .sheet-scrim { position: fixed; inset: 0; background: rgba(58, 48, 61, 0.45); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    body.sheet-open .sheet-scrim { opacity: 1; pointer-events: auto; }
+    .filter-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-height: 82vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #FFFDFB 0%, #FFF7FA 100%); border-radius: 24px 24px 0 0; box-shadow: 0 -14px 40px rgba(74, 63, 68, 0.22); transform: translateY(105%); transition: transform 0.22s ease, visibility 0.22s ease; visibility: hidden; }
+    body.sheet-open .filter-sheet { transform: translateY(0); visibility: visible; }
+    .sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: #EBDDE2; margin: 8px auto 0; flex-shrink: 0; }
+    .sheet-head { padding: 8px 16px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .sheet-head h2 .ico { width: 22px; height: 22px; border-radius: 7px; background: var(--pink-soft); color: var(--accent-strong); display: inline-flex; align-items: center; justify-content: center; }
+    .sheet-head h2 .ico svg { width: 13px; height: 13px; }
+    .sheet-sub { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .sheet-sub b { font-family: var(--font-mono); color: var(--accent-strong); font-size: 12px; }
+    .sheet-close { width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--muted); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+    .sheet-body { padding: 10px 16px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sheet-body::-webkit-scrollbar { display: none; }
+    .fgroup-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .fgroup-head h3 { margin: 0; font-size: 12.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .fgroup-head h3::before { content: ""; width: 3px; height: 12px; border-radius: 999px; background: var(--accent); }
+    .fgroup-hint { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .fgroup-body { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+    .chips-main, .chips.zero { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .sheet-body .chip, .sheet-body .month-tab { min-height: 32px; height: 32px; padding: 0 11px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; box-shadow: none; }
+    .sheet-body .chip .chip-cnt, .sheet-body .month-tab .m-count { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); opacity: 1; margin-left: 0; }
+    .sheet-body .chip.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 5px 12px rgba(242, 120, 155, 0.28); }
+    .sheet-body .chip.sub.active { background: var(--mint); border-color: var(--mint); color: #08271c; box-shadow: 0 5px 12px rgba(168, 230, 207, 0.30); }
+    .sheet-body .chip.active .chip-cnt, .sheet-body .month-tab.active .m-count { color: inherit; opacity: 0.92; }
+    .sheet-body .month-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 5px 12px rgba(242, 120, 155, 0.28); }
+    .sheet-body .month-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; padding: 0; margin: 0; min-width: 0; }
+    .fg-zero { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); display: flex; align-items: flex-start; gap: 6px; }
+    .fg-zero[hidden] { display: none !important; }
+    .zero-lbl { flex: 0 0 auto; margin-top: 4px; padding: 2px 7px; border-radius: 999px; background: #F5EEF1; color: #A2949A; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.4; }
+    .chips.zero .chip, .chips.zero .month-tab { height: 26px; min-height: 26px; padding: 0 9px; font-size: 10.5px; border-style: dashed; border-color: #EFE3E8; background: #FCFAFA; color: #B0A3A9; box-shadow: none; }
+    .chips.zero .chip .chip-cnt, .chips.zero .month-tab .m-count { color: #C5B9BE; font-size: 10px; }
+    .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggles .chip.toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; height: auto; padding: 9px 11px; border-radius: 13px; border: 1.5px solid var(--line); border-style: solid; background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 800; white-space: normal; text-align: left; line-height: 1.25; }
+    .toggles .chip.toggle::before { content: ""; order: 2; width: 36px; height: 22px; border-radius: 999px; background: #EBDDE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23fff'/%3E%3C/svg%3E") no-repeat 3px center; opacity: 1; flex: 0 0 auto; }
+    .toggles .chip.toggle.on { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); box-shadow: none; }
+    .toggles .chip.toggle.on::before { background-color: var(--accent); background-position: right 3px center; }
+    .sheet-foot { flex-shrink: 0; display: flex; gap: 8px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 253, 251, 0.96); }
+    .btn-reset { height: 46px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
+    .btn-reset svg { width: 13px; height: 13px; color: var(--accent-strong); }
+    .btn-apply { flex: 1; height: 46px; border: 0; border-radius: 14px; color: #FFFFFF; background: linear-gradient(100deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 8px 18px rgba(242, 120, 155, 0.32); font-family: var(--font-body); font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.01em; cursor: pointer; }
+    .btn-apply b { font-family: var(--font-mono); font-size: 15px; font-weight: 700; margin-right: 1px; }
+    html[data-lang="ja"] .pill, html[data-lang="ja"] .top-board, html[data-lang="ja"] .achip, html[data-lang="ja"] .reset-chip, html[data-lang="ja"] .sheet-head h2, html[data-lang="ja"] .fgroup-head h3, html[data-lang="ja"] .btn-reset, html[data-lang="ja"] .btn-apply { font-family: var(--font-display); font-weight: 700; }
+
+    /* 모바일 카드 컴팩트 — 390×844 첫 화면에 카드 2장 이상 */
+    @media (max-width: 599.98px) {
+      .list { gap: 12px; margin-top: 0; }
+      .ticket-main { padding: 10px 13px 9px; gap: 5px; }
+      .meta-item { display: flex; flex-wrap: wrap; align-items: center; }
+      .meta-item .meta-lbl { flex: 1 0 100%; }
+      .meta-item .meta-val { flex: 1 1 auto; min-width: 0; }
+      .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { margin-top: 0; margin-left: auto; flex: 0 0 auto; min-height: 24px; padding: 2px 8px; font-size: 10px; }
+      .tags { gap: 4px; }
+      .dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .auto-pill, .fan-pill, .vbadge, .info-pill, .kw-pill { font-size: 10px; padding: 3.5px 6px; }
+      .star-btn { min-width: 34px; min-height: 34px; margin: -6px -8px -6px 0; font-size: 19px; }
+      .artist { font-size: 21px; line-height: 1.16; }
+      .ticket.auto .artist { font-size: 19px; line-height: 1.22; }
+      .tour { font-size: 11.5px; line-height: 1.35; }
+      .meta-grid { margin-top: 0; padding-top: 6px; gap: 5px; }
+      .meta-lbl { font-size: 10px; line-height: 1.2; }
+      .meta-val { font-size: 13px; margin-top: 1px; }
+      .meta-val.mono { font-size: 12px; }
+      .venue-map-link.meta-map { margin-top: 3px; min-height: 26px; padding: 2px 8px; font-size: 10.5px; }
+      .ticket-stub { padding: 9px 13px 11px; gap: 8px; }
+      .stub-actions { gap: 6px; }
+      .btn-ics, .btn-detail, .btn-airbnb, .btn-ticket { min-height: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; padding: 0 9px; }
+      .btn-detail { padding: 0 10px; }
+    }
+
+    /* 데스크톱(≥900px) — 기존 헤더·KPI 유지, 시트는 중앙 팝오버 */
+    @media (min-width: 900px) {
+      .wrap { padding: 20px clamp(14px, 4vw, 22px) 0; }
+      .hero { padding: 6px 2px 16px; gap: 8px; }
+      .hero-brand { gap: 1px; }
+      .hero-logo { height: clamp(38px, 9.6vw, 56px); margin-right: -2px; transform: translateY(-1.5px); }
+      .hero h1 { font-size: clamp(27px, 6.8vw, 42px); line-height: 1.08; letter-spacing: -0.02em; }
+      .hero-tagline { display: none; }
+      .hero-sub { display: block; }
+      .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .top-board { height: 38px; max-width: none; font-size: 12px; padding: 0 11px; }
+      .hero-right .lang-btn { min-width: 44px; min-height: 38px; height: auto; font-size: 12px; }
+      .summary-bar { margin-bottom: 10px; }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 12px; }
+      .controls { gap: 10px; margin-bottom: 14px; }
+      .search-box input { min-height: 48px; height: 48px; font-size: 15px; }
+      .pill { height: 36px; font-size: 12px; padding: 0 10px; }
+      .filter-sheet { left: 50%; right: auto; bottom: auto; top: 84px; width: min(560px, calc(100vw - 48px)); max-height: min(76vh, 720px); border-radius: 24px; transform: translate(-50%, -10px); box-shadow: 0 24px 60px rgba(74, 63, 68, 0.28); }
+      body.sheet-open .filter-sheet { transform: translate(-50%, 0); }
+    }
+    /* /OSHISTE_MOBILE_UX */
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261222d">
   <!--IDOL_JSONLD-->
@@ -1373,10 +1517,13 @@
       <div class="hero-top">
         <div class="hero-brand">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
-          <h1>오시스테</h1>
+          <div class="hero-brand-txt">
+            <h1>오시스테</h1>
+            <span class="hero-tagline" aria-hidden="true">IDOL LIVE × STAY</span>
+          </div>
         </div>
         <div class="hero-right">
-          <button id="fav-toggle" class="fav-toggle" type="button" aria-pressed="false">★ 찜</button>
+          <a class="hero-board top-board" href="board.html" data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板">🎫 티켓 양도·교환 게시판</a>
           <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
         </div>
       </div>
@@ -1394,6 +1541,11 @@
       </div>
       <p class="hero-sub">K-POP · 일본 아이돌 · 지하아이돌 · 오시카츠 일정과 에어비앤비 체크인/아웃 날짜를 한 번에!</p>
     </header>
+
+    <div class="summary-bar" id="summary-bar" role="status" aria-live="polite">
+      <span class="s-left"><span class="live-dot" aria-hidden="true"></span><span id="summary-text"></span></span>
+      <button id="fav-toggle" class="fav-toggle summary-fav" type="button" aria-pressed="false">♡ 즐겨찾기 0</button>
+    </div>
 
     <section class="stats" aria-label="요약">
       <div class="stat">
@@ -1427,45 +1579,14 @@
         <input id="search" type="search" placeholder="그룹·공연장·지역 검색 (예: 아메무라, 난바)" autocomplete="off">
         <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
-      <div class="filter-strip quick-filters" id="quick-filters" role="group" aria-label="빠른 날짜 필터">
-        <button class="chip quick" type="button" data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日">오늘</button>
-        <button class="chip quick" type="button" data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末">이번 주말</button>
-      </div>
-      <div class="filter-strip" id="cat-filters" role="group" aria-label="공연 종류">
-        <button class="chip active" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
-        <button class="chip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
-        <button class="chip" type="button" data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル">일본아이돌</button>
-        <button class="chip" type="button" data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル">지하아이돌</button>
-        <button class="chip" type="button" data-cat="artist" data-ko="아티스트" data-ja="アーティスト">아티스트</button>
-        <button class="chip" type="button" data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D">애니·2.5D</button>
-        <button class="chip" type="button" data-cat="oshi" data-ko="오시카츠" data-ja="推し活">오시카츠</button>
-      </div>
-      <div class="filter-strip" id="region-filters" role="group" aria-label="지역">
-        <button class="chip sub" type="button" data-region="osaka">오사카</button>
-        <button class="chip sub" type="button" data-region="kobe">고베</button>
-        <button class="chip sub" type="button" data-region="tokyo">도쿄·요코하마</button>
-        <button class="chip sub" type="button" data-region="other">나고야·후쿠오카</button>
-        <button class="chip sub korea" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
-      </div>
-      <!-- 웹 전용 필터: 대상 행은 카테고리(#cat-filters)로 통일해 없앴고, 미니앱 필터 HTML 동기화 대상에서도 뺀다 -->
-      <div class="filter-strip" id="format-filters" role="group" aria-label="형식 필터">
-        <span class="filter-lbl" data-ko="형식" data-ja="形式">형식</span>
-        <button class="chip multi" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
-        <button class="chip multi" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
-        <button class="chip multi" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
-      </div>
-      <div class="filter-strip" id="source-filters" role="group" aria-label="자동 수집 포함">
-        <button class="chip toggle on" type="button" id="auto-toggle" aria-pressed="true"
-          data-on-ko="전체 일정 (__IDOL_AUTO__)" data-on-ja="全日程 (__IDOL_AUTO__)"
-          data-off-ko="추천 일정만" data-off-ja="厳選のみ">전체 일정 (__IDOL_AUTO__)</button>
-        <button class="chip toggle on" type="button" id="user-toggle" aria-pressed="true"
-          data-on-ko="팬 제보 (__IDOL_USER__)" data-on-ja="ファン情報 (__IDOL_USER__)"
-          data-off-ko="팬 제보 숨김" data-off-ja="ファン情報オフ">팬 제보 (__IDOL_USER__)</button>
-        <a class="chip board-link" href="board.html" data-ko="🎟️ 티켓 양도·교환 게시판" data-ja="🎟️ チケット譲渡・交換 掲示板">🎟️ 티켓 양도·교환 게시판</a>
-      </div>
+      <nav class="pill-row" id="pill-row" aria-label="필터 열기">
+        <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill" id="pill-genre" type="button" data-open-sheet="genre"><span class="pk" data-ko="장르" data-ja="ジャンル">장르</span><span class="pv" id="pill-genre-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+      </nav>
+      <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
     </section>
-
-    <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="__IDOL_MONTH__"></div>
 
     <main class="list" id="list">
       <!--IDOL_CARDS-->
@@ -1498,6 +1619,110 @@
 
     <p class="note">기준일: __IDOL_DATE__ · 난바 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록</p>
   </div>
+
+  <!-- 필터 바텀시트(모바일) / 중앙 팝오버(데스크톱) -->
+  <div class="sheet-scrim" id="sheet-scrim" aria-hidden="true"></div>
+  <section class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span data-ko="필터" data-ja="絞り込み">필터</span></h2>
+        <p class="sheet-sub" id="sheet-sub"></p>
+      </div>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheet-body">
+
+      <section class="fgroup" id="fgroup-region">
+        <div class="fgroup-head"><h3 data-ko="지역" data-ja="地域">지역</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
+        <div class="fgroup-body" id="region-filters" role="group" aria-label="지역">
+          <div class="chips-main">
+            <button class="chip sub fchip" type="button" data-region="osaka">오사카</button>
+            <button class="chip sub fchip" type="button" data-region="kobe">고베</button>
+            <button class="chip sub fchip" type="button" data-region="tokyo">도쿄·요코하마</button>
+            <button class="chip sub fchip" type="button" data-region="other">나고야·후쿠오카</button>
+            <button class="chip sub korea fchip" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
+          </div>
+          <div class="fg-zero" id="region-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="region-zero-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fgroup" id="fgroup-genre">
+        <div class="fgroup-head"><h3 data-ko="장르" data-ja="ジャンル">장르</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
+        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류">
+          <div class="chips-main">
+            <button class="chip active fchip" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
+            <button class="chip fchip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
+            <button class="chip fchip" type="button" data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル">일본아이돌</button>
+            <button class="chip fchip" type="button" data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル">지하아이돌</button>
+            <button class="chip fchip" type="button" data-cat="artist" data-ko="아티스트" data-ja="アーティスト">아티스트</button>
+            <button class="chip fchip" type="button" data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D">애니·2.5D</button>
+            <button class="chip fchip" type="button" data-cat="oshi" data-ko="오시카츠" data-ja="推し活">오시카츠</button>
+          </div>
+          <div class="fg-zero" id="cat-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="cat-zero-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fgroup" id="fgroup-month">
+        <div class="fgroup-head"><h3 data-ko="시기" data-ja="時期">시기</h3><span class="fgroup-hint" data-ko="월 선택" data-ja="月を選択">월 선택</span></div>
+        <div class="fgroup-body" id="quick-filters" role="group" aria-label="빠른 날짜 필터">
+          <div class="chips-main">
+            <button class="chip quick fchip" type="button" data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日">오늘</button>
+            <button class="chip quick fchip" type="button" data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末">이번 주말</button>
+          </div>
+          <div class="fg-zero" id="quick-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="quick-zero-chips"></div>
+          </div>
+        </div>
+        <div class="fgroup-body" id="month-group">
+          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="__IDOL_MONTH__"></div>
+          <div class="fg-zero" id="month-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="month-zero-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fgroup" id="fgroup-format">
+        <div class="fgroup-head"><h3 data-ko="형식" data-ja="形式">형식</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
+        <div class="fgroup-body" id="format-filters" role="group" aria-label="형식 필터">
+          <div class="chips-main">
+            <button class="chip multi fchip" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
+            <button class="chip multi fchip" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
+            <button class="chip multi fchip" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
+          </div>
+          <div class="fg-zero" id="format-zero" hidden>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
+            <div class="chips zero" id="format-zero-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fgroup" id="fgroup-more">
+        <div class="fgroup-head"><h3 data-ko="취향" data-ja="こだわり">취향</h3><span class="fgroup-hint" data-ko="선택" data-ja="任意">선택</span></div>
+        <div class="toggles" id="source-filters" role="group" aria-label="자동 수집 포함">
+          <button class="chip toggle on toggle-card" type="button" id="auto-toggle" aria-pressed="true"
+            data-on-ko="전체 일정 (__IDOL_AUTO__)" data-on-ja="全日程 (__IDOL_AUTO__)"
+            data-off-ko="추천 일정만" data-off-ja="厳選のみ">전체 일정 (__IDOL_AUTO__)</button>
+          <button class="chip toggle on toggle-card" type="button" id="user-toggle" aria-pressed="true"
+            data-on-ko="팬 제보 (__IDOL_USER__)" data-on-ja="ファン情報 (__IDOL_USER__)"
+            data-off-ko="팬 제보 숨김" data-off-ja="ファン情報オフ">팬 제보 (__IDOL_USER__)</button>
+        </div>
+      </section>
+
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-reset" id="sheet-reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 5v6h6"></path><path d="M5.5 16a8 8 0 1 0 1.2-8.3L4 11"></path></svg><span data-ko="초기화" data-ja="リセット">초기화</span></button>
+      <button class="btn-apply" id="sheet-apply" type="button"><span id="sheet-apply-label"></span></button>
+    </div>
+  </section>
 
   <script>
     const cards = Array.from(document.querySelectorAll("#list .ticket"));
@@ -1855,7 +2080,7 @@
       favToggleEl.classList.toggle("active", on);
       favToggleEl.setAttribute("aria-pressed", on ? "true" : "false");
       const ja = document.documentElement.getAttribute("data-lang") === "ja";
-      favToggleEl.textContent = "★ " + (ja ? "保存" : "찜") + (favCount > 0 ? " " + favCount : "");
+      favToggleEl.textContent = (on ? "♥ " : "♡ ") + (ja ? "お気に入り" : "즐겨찾기") + " " + (favCount > 0 ? favCount : 0);
     }
 
     function updateStats() {
@@ -1952,6 +2177,8 @@
       const months = Object.keys(monthSet).sort();
       if (activeMonth && months.length && months.indexOf(activeMonth) < 0) activeMonth = months[0];
       el.innerHTML = "";
+      const mzero = document.getElementById("month-zero-chips");
+      if (mzero) mzero.innerHTML = "";
       // 맨 앞 '전체'(全期間) 탭 — data-month="" 이면 전체 카드를 보여준다.
       const allBtn = document.createElement("button");
       allBtn.type = "button";
@@ -2090,13 +2317,7 @@
         mt.addEventListener("click", (e) => {
           const tab = e.target.closest("[data-month]");
           if (!tab) return;
-          activeMonth = tab.dataset.month;
-          mt.querySelectorAll(".month-tab").forEach(x => {
-            const on = x.dataset.month === activeMonth;
-            x.classList.toggle("active", on);
-            x.setAttribute("aria-selected", on ? "true" : "false");
-          });
-          syncFavsAndFilter();
+          setActiveMonth(tab.dataset.month);
         });
       }
     }
@@ -2157,6 +2378,255 @@
 
     function currentLang() {
       return document.documentElement.getAttribute("data-lang") === "ja" ? "ja" : "ko";
+    }
+
+    // OSHISTE_MOBILE_UX — 필터 UI 재설계: 한 줄 요약 바 · 필 1행 · 활성 칩 스트립 · 바텀시트 드로어
+    let filterUiShown = 0;
+    function filterUiT() {
+      const ja = currentLang() === "ja";
+      return {
+        all: ja ? "すべて" : "전체",
+        allPeriod: ja ? "全期間" : "전체",
+        reset: ja ? "リセット" : "초기화",
+        favChip: ja ? "お気に入り" : "즐겨찾기",
+        today: ja ? "今日" : "오늘",
+        weekend: ja ? "今週末" : "이번 주말",
+        autoOff: ja ? "厳選のみ" : "추천만",
+        userOff: ja ? "ファン情報オフ" : "팬 제보 숨김",
+        search: ja ? "検索" : "검색"
+      };
+    }
+    function filterUiEsc(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function chipTextOf(el) {
+      if (!el) return "";
+      const lbl = el.querySelector ? el.querySelector(".chip-lbl") : null;
+      return String(((lbl || el).textContent) || "").trim();
+    }
+    function chipElFor(kind, value) {
+      if (typeof document.querySelector !== "function") return null;
+      const esc = String(value == null ? "" : value).replace(/"/g, "\\\"");
+      if (kind === "region") return document.querySelector('#region-filters [data-region="' + esc + '"]');
+      if (kind === "cat") return document.querySelector('#cat-filters [data-cat="' + esc + '"]');
+      if (kind === "format") return document.querySelector('#format-filters [data-format="' + esc + '"]');
+      if (kind === "quick") return document.querySelector('#quick-filters [data-quick="' + esc + '"]');
+      return null;
+    }
+    function activeFilterChips() {
+      const t = filterUiT();
+      const out = [];
+      if (activeRegion !== "all") out.push({ kind: "region", value: activeRegion, label: chipTextOf(chipElFor("region", activeRegion)) || activeRegion });
+      if (activeCat === "fav") out.push({ kind: "fav", value: "fav", label: t.favChip });
+      else if (activeCat !== "all") out.push({ kind: "cat", value: activeCat, label: chipTextOf(chipElFor("cat", activeCat)) || activeCat });
+      if (activeMonth) out.push({ kind: "month", value: activeMonth, label: monthLabel(activeMonth) });
+      if (activeQuick) out.push({ kind: "quick", value: activeQuick, label: activeQuick === "today" ? t.today : t.weekend });
+      activeFormats.forEach(f => out.push({ kind: "format", value: f, label: chipTextOf(chipElFor("format", f)) || f }));
+      if (!includeAuto) out.push({ kind: "auto", value: "off", label: t.autoOff });
+      if (!includeUser) out.push({ kind: "user", value: "off", label: t.userOff });
+      if (searchTerm) out.push({ kind: "search", value: "q", label: t.search + " “" + searchTerm + "”" });
+      return out;
+    }
+    function refreshFilterPills() {
+      const t = filterUiT();
+      const regionOn = activeRegion !== "all";
+      const genreOn = activeCat !== "all";
+      const monthOn = !!activeMonth;
+      const vals = [
+        ["pill-region", "pill-region-val", regionOn, regionOn ? (chipTextOf(chipElFor("region", activeRegion)) || activeRegion) : t.all],
+        ["pill-genre", "pill-genre-val", genreOn, genreOn ? (activeCat === "fav" ? t.favChip : (chipTextOf(chipElFor("cat", activeCat)) || activeCat)) : t.all],
+        ["pill-month", "pill-month-val", monthOn, monthOn ? monthLabel(activeMonth) : t.allPeriod]
+      ];
+      vals.forEach(v => {
+        const btn = document.getElementById(v[0]);
+        if (btn && btn.classList) btn.classList.toggle("on", !!v[2]);
+        const el = document.getElementById(v[1]);
+        if (el) el.textContent = v[3];
+      });
+      const moreBtn = document.getElementById("pill-more");
+      if (moreBtn && moreBtn.classList) moreBtn.classList.toggle("on", activeFormats.size > 0 || !!activeQuick || !includeAuto || !includeUser);
+    }
+    function renderActiveStrip(shown) {
+      const strip = document.getElementById("active-strip");
+      if (!strip) return;
+      const chips = activeFilterChips();
+      if (!chips.length) {
+        strip.hidden = true;
+        strip.innerHTML = "";
+        return;
+      }
+      strip.hidden = false;
+      let html = "";
+      chips.forEach(c => {
+        html += '<button class="achip" type="button" data-clear-kind="' + filterUiEsc(c.kind) + '" data-clear-value="' + filterUiEsc(c.value) + '"><span>' + filterUiEsc(c.label) + '</span><span class="x" aria-hidden="true">×</span></button>';
+      });
+      html += '<button class="reset-chip" type="button" data-clear-kind="reset" data-clear-value=""><span aria-hidden="true">↺</span> ' + filterUiEsc(filterUiT().reset) + "</button>";
+      strip.innerHTML = html;
+    }
+    function updateSummaryBar(shown) {
+      const el = document.getElementById("summary-text");
+      if (!el) return;
+      const total = cards.length;
+      const ja = currentLang() === "ja";
+      el.innerHTML = ja
+        ? "全<b>" + total + "</b>件中 <b>" + shown + "</b>件表示"
+        : "전체 <b>" + total + "</b>건 중 <b>" + shown + "</b>건 표시";
+    }
+    function refreshSheetCounts(shown) {
+      const n = activeFilterChips().length;
+      const ja = currentLang() === "ja";
+      const sub = document.getElementById("sheet-sub");
+      if (sub) sub.innerHTML = ja ? n + "つの条件に一致 · <b>" + shown + "</b>件" : n + "개 조건 적용 · <b>" + shown + "</b>건";
+      const apply = document.getElementById("sheet-apply-label");
+      if (apply) apply.innerHTML = ja ? "<b>" + shown + "</b>件を表示" : "<b>" + shown + "</b>건 보기";
+    }
+    function filterCountOf(el, sel) {
+      const c = el && el.querySelector ? el.querySelector(sel) : null;
+      if (!c) return NaN;
+      const digits = String(c.textContent || "").replace(/[^0-9]/g, "");
+      return digits ? parseInt(digits, 10) : NaN;
+    }
+    function updateZeroGroups() {
+      const groups = [
+        ["region-filters", "region-zero", "region-zero-chips", "[data-region]", false],
+        ["cat-filters", "cat-zero", "cat-zero-chips", "[data-cat]", false],
+        ["format-filters", "format-zero", "format-zero-chips", "[data-format]", false],
+        ["quick-filters", "quick-zero", "quick-zero-chips", "[data-quick]", false],
+        ["month-tabs", "month-zero", "month-zero-chips", ".month-tab", true]
+      ];
+      groups.forEach(g => {
+        const box = document.getElementById(g[0]);
+        const zbox = document.getElementById(g[1]);
+        const zchips = document.getElementById(g[2]);
+        if (!box || !zbox || !zchips) return;
+        const isMonth = !!g[4];
+        const main = isMonth ? box : ((box.querySelector ? box.querySelector(".chips-main") : null) || box);
+        if (!main || !main.querySelectorAll) return;
+        const all = [];
+        const seen = new Set();
+        const add = (el) => { if (el && !seen.has(el)) { seen.add(el); all.push(el); } };
+        main.querySelectorAll(g[3]).forEach(add);
+        if (zchips.querySelectorAll) zchips.querySelectorAll(g[3]).forEach(add);
+        let zero = 0;
+        all.forEach(el => {
+          const n = filterCountOf(el, isMonth ? ".m-count" : ".chip-cnt");
+          const active = !!(el.classList && el.classList.contains("active"));
+          const keepAlways = isMonth ? ((el.dataset && (el.dataset.month || "")) === "") : (!!el.dataset && el.dataset.cat === "all");
+          const isZero = !isNaN(n) && n === 0 && !active && !keepAlways;
+          if (isZero) {
+            zero += 1;
+            if (el.parentNode !== zchips) zchips.appendChild(el);
+          } else if (el.parentNode !== main) {
+            main.appendChild(el);
+          }
+        });
+        zbox.hidden = zero === 0;
+      });
+    }
+    function setSheetOpen(open) {
+      const bodyEl = document.body;
+      if (bodyEl && bodyEl.classList) bodyEl.classList.toggle("sheet-open", !!open);
+      const sheet = document.getElementById("filter-sheet");
+      if (sheet) sheet.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) {
+        updateZeroGroups();
+        refreshSheetCounts(filterUiShown);
+      }
+    }
+    function applyRegionFilter(val) {
+      activeRegion = val || "all";
+      document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
+      syncFavsAndFilter();
+    }
+    function applyCatFilter(value, fromChip) {
+      activeCat = value || "all";
+      document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", activeCat !== "fav" && c.dataset.cat === activeCat));
+      // 지금 보고 있는 월에 이 카테고리 카드가 한 장도 없으면 전체(全期間) 탭으로 자동 전환한다.
+      if (fromChip && activeMonth && activeCat !== "all" && activeCat !== "fav"
+          && !cards.some(card => cardMatchesFilters(card, false))
+          && cards.some(card => cardMatchesFilters(card, true))) {
+        setActiveMonth("", true);
+      }
+      syncFavsAndFilter();
+    }
+    function setActiveMonth(ym, silent) {
+      activeMonth = ym || "";
+      const mt = document.getElementById("month-tabs");
+      if (mt && mt.querySelectorAll) {
+        mt.querySelectorAll(".month-tab").forEach(x => {
+          const on = (x.dataset.month || "") === activeMonth;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+      if (!silent) syncFavsAndFilter();
+    }
+    function applyQuickFilter(val) {
+      activeQuick = val || "";
+      const qf = document.getElementById("quick-filters");
+      if (qf && qf.querySelectorAll) qf.querySelectorAll("[data-quick]").forEach(c => {
+        const on = c.dataset.quick === activeQuick;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      syncFavsAndFilter();
+    }
+    function clearFormatFilter(val) {
+      activeFormats.delete(val);
+      document.querySelectorAll("#format-filters .chip").forEach(c => c.classList.toggle("active", activeFormats.has(c.dataset.format)));
+      syncFavsAndFilter();
+    }
+    function resetAllFilters() {
+      activeCat = "all";
+      activeRegion = "all";
+      activeMonth = "";
+      activeQuick = "";
+      activeFormats.clear();
+      searchTerm = "";
+      includeAuto = true;
+      includeUser = true;
+      const s = document.getElementById("search");
+      if (s) s.value = "";
+      const clr = document.getElementById("clear-search");
+      if (clr) clr.classList.remove("show");
+      document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "all"));
+      document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#quick-filters [data-quick]").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll("#format-filters .chip").forEach(c => c.classList.remove("active"));
+      const mt = document.getElementById("month-tabs");
+      if (mt && mt.querySelectorAll) mt.querySelectorAll(".month-tab").forEach(x => {
+        const on = (x.dataset.month || "") === "";
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      syncFavsAndFilter();
+    }
+    function applyClearFilter(kind, value) {
+      if (kind === "reset") { resetAllFilters(); return; }
+      if (kind === "region") { applyRegionFilter("all"); return; }
+      if (kind === "cat" || kind === "fav") { applyCatFilter("all", false); return; }
+      if (kind === "month") { setActiveMonth(""); return; }
+      if (kind === "quick") { applyQuickFilter(""); return; }
+      if (kind === "format") { clearFormatFilter(value); return; }
+      if (kind === "auto") { includeAuto = true; syncFavsAndFilter(); return; }
+      if (kind === "user") { includeUser = true; syncFavsAndFilter(); return; }
+      if (kind === "search") {
+        const s = document.getElementById("search");
+        if (s) s.value = "";
+        const clr = document.getElementById("clear-search");
+        if (clr) clr.classList.remove("show");
+        searchTerm = "";
+        syncFavsAndFilter();
+      }
+    }
+    function refreshFilterUiLang() {
+      ensureChipCounts();
+      refreshFilterPills();
+      renderActiveStrip(filterUiShown);
+      updateSummaryBar(filterUiShown);
+      refreshSheetCounts(filterUiShown);
+      updateZeroGroups();
+      syncFavsAndFilter();
     }
 
     function detailLabel(open) {
@@ -2277,6 +2747,12 @@
       emptyEl.hidden = matched > 0;
       updateMonthCounts();
       updateChipCounts();
+      filterUiShown = matched;
+      updateZeroGroups();
+      refreshFilterPills();
+      renderActiveStrip(matched);
+      updateSummaryBar(matched);
+      refreshSheetCounts(matched);
       refreshAutoToggleLabel();
       refreshUserToggleLabel();
       syncFavToggle(favCount);
@@ -2313,43 +2789,49 @@
     document.getElementById("cat-filters").addEventListener("click", (e) => {
       const chip = e.target.closest("[data-cat]");
       if (!chip) return;
-      activeCat = chip.dataset.cat;
-      document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
-      // 지금 보고 있는 월에 이 카테고리 카드가 한 장도 없으면 전체(全期間) 탭으로 자동 전환한다.
-      if (activeMonth && activeCat !== "all" && activeCat !== "fav"
-          && !cards.some(card => cardMatchesFilters(card, false))
-          && cards.some(card => cardMatchesFilters(card, true))) {
-        activeMonth = "";
-        const mt = document.getElementById("month-tabs");
-        if (mt) mt.querySelectorAll(".month-tab").forEach(x => {
-          const on = (x.dataset.month || "") === "";
-          x.classList.toggle("active", on);
-          x.setAttribute("aria-selected", on ? "true" : "false");
-        });
-      }
-      syncFavsAndFilter();
+      applyCatFilter(chip.dataset.cat, true);
     });
 
     document.getElementById("region-filters").addEventListener("click", (e) => {
       const chip = e.target.closest("[data-region]");
       if (!chip) return;
       const val = chip.dataset.region;
-      if (activeRegion === val) {
-        activeRegion = "all";
-        document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.remove("active"));
-      } else {
-        activeRegion = val;
-        document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
-      }
-      syncFavsAndFilter();
+      applyRegionFilter(activeRegion === val ? "all" : val);
     });
 
     if (favToggleEl) {
       favToggleEl.addEventListener("click", () => {
-        activeCat = activeCat === "fav" ? "all" : "fav";
-        document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", activeCat === "all" && c.dataset.cat === "all"));
-        syncFavsAndFilter();
+        applyCatFilter(activeCat === "fav" ? "all" : "fav", false);
       });
+    }
+
+    // OSHISTE_MOBILE_UX — 필 1행·활성 칩 스트립·바텀시트 드로어 이벤트
+    {
+      const pillRow = document.getElementById("pill-row");
+      if (pillRow) pillRow.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest("[data-open-sheet]") : null;
+        if (!btn) return;
+        setSheetOpen(true);
+      });
+      const stripEl = document.getElementById("active-strip");
+      if (stripEl) stripEl.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest("[data-clear-kind]") : null;
+        if (!btn) return;
+        applyClearFilter(btn.dataset.clearKind, btn.dataset.clearValue);
+      });
+      const closeBtn = document.getElementById("sheet-close");
+      if (closeBtn) closeBtn.addEventListener("click", () => setSheetOpen(false));
+      const scrim = document.getElementById("sheet-scrim");
+      if (scrim) scrim.addEventListener("click", () => setSheetOpen(false));
+      const applyBtn = document.getElementById("sheet-apply");
+      if (applyBtn) applyBtn.addEventListener("click", () => setSheetOpen(false));
+      const resetBtn = document.getElementById("sheet-reset");
+      if (resetBtn) resetBtn.addEventListener("click", () => resetAllFilters());
+      if (typeof document.addEventListener === "function") {
+        document.addEventListener("keydown", (e) => {
+          if (e && e.key === "Escape") setSheetOpen(false);
+        });
+      }
     }
 
     if (autoToggle) {
@@ -2735,6 +3217,8 @@
         if (typeof refreshUserToggleLabel === "function") refreshUserToggleLabel();
         // D-DAY 배지도 지금 언어(KO: 종료/D-DAY/D-N · JA: 終了/今日開催/D-N)로 다시 칠한다
         if (typeof refreshDday === "function") refreshDday();
+        // 모바일 필터 UI(요약 바·필·활성 칩·시트)도 지금 언어로 다시 그린다
+        if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();
       }
 
       const saved = localStorage.getItem("pref:lang") || "ko";
