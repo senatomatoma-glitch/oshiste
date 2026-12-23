@@ -867,6 +867,27 @@ def _guide_by_name(venue_guides_doc) -> dict:
     return out
 
 
+def _dedupe_top_venues(top_venues: list, guide_slug) -> list:
+    """같은 회장의 다른 표기(예: Zepp Namba (OSAKA) · Zepp 난바 (OSAKA))를 회장 가이드 slug 로 묶는다."""
+    out, index = [], {}
+    for name, cnt in top_venues or []:
+        if not name:
+            continue
+        slug = ""
+        if guide_slug:
+            try:
+                slug = guide_slug(name) or ""
+            except Exception:  # noqa: BLE001
+                slug = ""
+        key = ("slug:" + slug) if slug else ("name:" + name)
+        if key in index:
+            out[index[key]][1] += cnt
+        else:
+            index[key] = len(out)
+            out.append([name, cnt])
+    return sorted([(n, c) for n, c in out], key=lambda kv: (-kv[1], kv[0]))
+
+
 def _venue_ja_map(events: list, guides_by_name: dict) -> dict:
     """venueKo → venueJa. 이벤트의 venueJa 를 먼저 쓰고, 없으면 회장 가이드 이름을 쓴다(JA 칸 한글 금지)."""
     out = {}
@@ -886,6 +907,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
     """페이지 1장 HTML. events 는 이미 오사카·미래 필터된 정렬 목록."""
     events = sorted(events, key=_sort_key)
     stats = _stats(events, today)
+    stats["top_venues"] = _dedupe_top_venues(stats["top_venues"], guide_slug)[:8]
     kind = page["kind"]
     today_iso = today.isoformat()
     sat_iso = stats["sat"].isoformat()
