@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T19:07:43+09:00",
+ "generatedAt": "2026-12-24T01:05:59+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 1237,
-  "alreadyProfiled": 512,
-  "blank": 725,
-  "matchedExact": 3,
+  "teamsTotal": 1217,
+  "alreadyProfiled": 497,
+  "blank": 720,
+  "matchedExact": 15,
   "ambiguous": 0,
-  "nameOnlyNoLinks": 153,
-  "noMatch": 569
+  "nameOnlyNoLinks": 145,
+  "noMatch": 560
  },
  "matches": [
   {
    "name": "Charlotte",
    "teamKey": "charlotte",
-   "eventCount": 4,
+   "eventCount": 5,
    "links": {
     "official": "https://charlotte-anime.jp"
    },
@@ -34,6 +34,46 @@
    "events3m": 22,
    "evidenceUrl": "https://idolwatch.jp/group/34212",
    "evidence": "contacts.csv 정확 매칭(팀명 'Charlotte' → _norm_name 'charlotte')"
+  },
+  {
+   "name": "AliceSyndrome",
+   "teamKey": "alicesyndrome",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/alicesyndrome_f"
+   },
+   "contactName": "AliceSyndrome",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "오사카",
+    "후쿠오카"
+   ],
+   "lastLive": "2026-12-21",
+   "events6m": 10,
+   "events3m": 9,
+   "evidenceUrl": "https://idolwatch.jp/group/128942",
+   "evidence": "contacts.csv 정확 매칭(팀명 'AliceSyndrome' → _norm_name 'alicesyndrome')"
+  },
+  {
+   "name": "Cosmoslay",
+   "teamKey": "cosmoslay",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/Cosmoslay1104"
+   },
+   "contactName": "Cosmoslay",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-16",
+   "events6m": 25,
+   "events3m": 14,
+   "evidenceUrl": "https://idolwatch.jp/group/1615",
+   "evidence": "contacts.csv 정확 매칭(팀명 'Cosmoslay' → _norm_name 'cosmoslay')"
   },
   {
    "name": "Cute Robin",
@@ -58,6 +98,180 @@
    "evidence": "contacts.csv 정확 매칭(팀명 'Cute Robin' → _norm_name 'cuterobin')"
   },
   {
+   "name": "GLIM of GRAND",
+   "teamKey": "glimofgrand",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/GLIMofGRAND",
+    "instagram": "https://www.instagram.com/glimofgrand_official/",
+    "tiktok": "https://www.tiktok.com/@glimofgrand"
+   },
+   "contactName": "GLIM of GRAND",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-18",
+   "events6m": 31,
+   "events3m": 11,
+   "evidenceUrl": "https://idolwatch.jp/group/1544",
+   "evidence": "contacts.csv 정확 매칭(팀명 'GLIM of GRAND' → _norm_name 'glimofgrand')"
+  },
+  {
+   "name": "LUVRiX",
+   "teamKey": "luvrix",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/LUVRiX_idol",
+    "official": "https://luvrix.jp/panipaworks/",
+    "youtube": "https://www.youtube.com/@LUVRiX_IDOL",
+    "instagram": "https://www.instagram.com/LUVRiX_idol/",
+    "tiktok": "https://www.tiktok.com/@luvrix_idol"
+   },
+   "contactName": "LUVRiX",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-21",
+   "events6m": 27,
+   "events3m": 19,
+   "evidenceUrl": "https://idolwatch.jp/group/120886",
+   "evidence": "contacts.csv 정확 매칭(팀명 'LUVRiX' → _norm_name 'luvrix')"
+  },
+  {
+   "name": "PASTEL RADIO",
+   "teamKey": "pastelradio",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/PASTELRADIOInfo",
+    "youtube": "https://www.youtube.com/@PASTELRADIOinfo",
+    "instagram": "https://www.instagram.com/pastelradio_info/",
+    "tiktok": "https://www.tiktok.com/@PASTELRADIOinfo"
+   },
+   "contactName": "PASTEL RADIO",
+   "contactRows": 3,
+   "regions": [
+    "도쿄",
+    "오사카",
+    "요코하마"
+   ],
+   "lastLive": "2026-12-19",
+   "events6m": 12,
+   "events3m": 6,
+   "evidenceUrl": "https://idolwatch.jp/group/1641",
+   "evidence": "contacts.csv 정확 매칭(팀명 'PASTEL RADIO' → _norm_name 'pastelradio')"
+  },
+  {
+   "name": "PLYDE",
+   "teamKey": "plyde",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/PLYDE_official"
+   },
+   "contactName": "PLYDE",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-18",
+   "events6m": 52,
+   "events3m": 22,
+   "evidenceUrl": "https://idolwatch.jp/group/1659",
+   "evidence": "contacts.csv 정확 매칭(팀명 'PLYDE' → _norm_name 'plyde')"
+  },
+  {
+   "name": "Y∀KIN",
+   "teamKey": "ykin",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/YAKiN_0209"
+   },
+   "contactName": "Y∀KiN",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-13",
+   "events6m": 29,
+   "events3m": 14,
+   "evidenceUrl": "https://idolwatch.jp/group/1617",
+   "evidence": "contacts.csv 정확 매칭(팀명 'Y∀KiN' → _norm_name 'ykin')"
+  },
+  {
+   "name": "アキストゼネコ",
+   "teamKey": "アキストゼネコ",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/akistozeneco",
+    "official": "https://mora.jp/package/43000033/PA00133262-0-2",
+    "youtube": "https://www.youtube.com/channel/UCwY1q2HaDnVVrZ5DydvO4IA",
+    "instagram": "https://www.instagram.com/akistozeneco/"
+   },
+   "contactName": "アキストゼネコ",
+   "contactRows": 2,
+   "regions": [
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-22",
+   "events6m": 25,
+   "events3m": 15,
+   "evidenceUrl": "https://idolwatch.jp/group/35308",
+   "evidence": "contacts.csv 정확 매칭(팀명 'アキストゼネコ' → _norm_name 'アキストゼネコ')"
+  },
+  {
+   "name": "アストレイル",
+   "teamKey": "アストレイル",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/ASTRAILL_info",
+    "youtube": "https://www.youtube.com/@astraill_info"
+   },
+   "contactName": "アストレイル",
+   "contactRows": 2,
+   "regions": [
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-22",
+   "events6m": 35,
+   "events3m": 20,
+   "evidenceUrl": "https://idolwatch.jp/group/2117",
+   "evidence": "contacts.csv 정확 매칭(팀명 'アストレイル' → _norm_name 'アストレイル')"
+  },
+  {
+   "name": "クモリノチ。",
+   "teamKey": "クモリノチ",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/kumorinochi2024",
+    "youtube": "https://www.youtube.com/channel/UCerO3k7VOaqXcINVcdzKnFQ",
+    "instagram": "https://www.instagram.com/kumorinochi_official/",
+    "tiktok": "https://www.tiktok.com/@kumorinochi_official"
+   },
+   "contactName": "クモリノチ。",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-14",
+   "events6m": 28,
+   "events3m": 10,
+   "evidenceUrl": "https://idolwatch.jp/group/706",
+   "evidence": "contacts.csv 정확 매칭(팀명 'クモリノチ。' → _norm_name 'クモリノチ')"
+  },
+  {
    "name": "異次元ポケットドール",
    "teamKey": "異次元ポケットドール",
    "eventCount": 1,
@@ -78,16 +292,57 @@
    "events3m": 5,
    "evidenceUrl": "https://idolwatch.jp/group/2048",
    "evidence": "contacts.csv 정확 매칭(팀명 '異次元ポケットドール' → _norm_name '異次元ポケットドール')"
+  },
+  {
+   "name": "美味しい曖昧",
+   "teamKey": "美味しい曖昧",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/official_aimai",
+    "youtube": "https://www.youtube.com/@oishii_aimai"
+   },
+   "contactName": "美味しい曖昧",
+   "contactRows": 2,
+   "regions": [
+    "도쿄",
+    "요코하마"
+   ],
+   "lastLive": "2026-12-10",
+   "events6m": 18,
+   "events3m": 9,
+   "evidenceUrl": "https://idolwatch.jp/group/2505",
+   "evidence": "contacts.csv 정확 매칭(팀명 '美味しい曖昧' → _norm_name '美味しい曖昧')"
+  },
+  {
+   "name": "美味しい贖罪",
+   "teamKey": "美味しい贖罪",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/ofc_shokuzai",
+    "youtube": "https://www.youtube.com/@oishii_shokuzai",
+    "tiktok": "https://www.tiktok.com/@official_shokuzaix"
+   },
+   "contactName": "美味しい贖罪",
+   "contactRows": 2,
+   "regions": [
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-14",
+   "events6m": 24,
+   "events3m": 14,
+   "evidenceUrl": "https://idolwatch.jp/group/54750",
+   "evidence": "contacts.csv 정확 매칭(팀명 '美味しい贖罪' → _norm_name '美味しい贖罪')"
   }
  ],
  "ambiguous": [],
  "nameOnly": [
   "ちょこみんと",
   "Dusk",
-  "UNOW",
   "おねがい!!フルハウス研究生",
   "ゼンゼロランカー",
   "Love U",
+  "UNOW",
   "ちくわ",
   "ワタシは雨、",
   "#PANnana",
@@ -105,7 +360,6 @@
   "レイセイ",
   "妄想エデン",
   "=LOVE",
-  "CURE RiS",
   "Candye♡Syrup",
   "Dorothy∞Drop",
   "Juice=Juice",
@@ -113,7 +367,6 @@
   "KINJI",
   "Lily wonder",
   "MAPA",
-  "Margaret",
   "MyDearDarlin'",
   "Not Secured Loose Ends",
   "Tri-Sphere",
@@ -122,22 +375,19 @@
   "mahoroba",
   "ponderosa may bloom",
   "sequel",
-  "ごんぬ",
   "じん",
   "ぜんぶ君のせいだ。",
-  "ぴゅあふるすくりーむ",
   "タイトル未定",
   "ディアブルボア",
   "ネコプラpixx.",
-  "ミヤコワスレ",
   "恋に落ちる確率は限りなく低いが0じゃない",
   "惑星通信社",
   "憑依中毒",
   "有頂天メリー！",
   "柳那瀬翠凪",
   "業-カルマ-",
+  "美味しい水玉",
   "魔訶不思議変革者 -デスデス-",
-  "4WORD",
   "@onefive",
   "@youuuuu!!!",
   "ARCANA",
@@ -149,8 +399,8 @@
   "BEYOOOOONDS",
   "BE≠CAN",
   "Buzzer01&.",
-  "CHiYO",
   "CODE:XIII",
+  "CURE RiS",
   "CUTIE STREET",
   "ConnectCall",
   "D-51",
@@ -162,12 +412,12 @@
   "KATACOTO＊BANK",
   "KATA☆CHU",
   "LAUNCHER NO.8",
-  "LUMINOUS PARADE",
   "LiVS",
   "MA7MEL",
   "MANACLE",
   "ME:I",
   "MaoMao",
+  "Margaret",
   "MyDresscode",
   "PEDIOPHOBIA",
   "PURE ME",
@@ -194,14 +444,15 @@
   "ug/y",
   "あくる",
   "がおがおfluffy",
+  "ごんぬ",
   "さよならステイチューン",
   "ぴえんBRASH",
+  "ぴゅあふるすくりーむ",
   "もしもしも",
   "もっち",
   "アイドルキャリア",
   "アイドル教室NEW",
   "アズラ＝メレク",
-  "アリス革命。",
   "イエハピバンド",
   "キュン!?恋堕ちキューピッド",
   "クマリデパート",
@@ -210,28 +461,24 @@
   "ネロ",
   "ノーミスガールズ",
   "ブルベア",
+  "ミヤコワスレ",
   "ラストレイ",
   "ルシフェルの園。",
   "世ノ果テデ人形ハ唯哂フ。",
   "乃木坂46",
   "傾奇隊",
   "僕と契約してライヴ信者になってよ。",
-  "兎咲とうか",
   "加藤いくみ",
   "叶望立夏",
   "大島はるな",
   "天女神樂",
   "御伽キノコ",
   "心愛ここ",
-  "柴山ゆち",
-  "櫻乃ゆうぎ姫",
-  "泡沫リリックス",
   "独裁人間",
   "玉響storage",
   "神井花音",
   "笑う門には福来たる",
   "終幕劇場",
-  "美味しい水玉",
   "虹色幻想曲〜プリズム・ファンタジア〜",
   "鈴川愛依",
   "青の流星群"
