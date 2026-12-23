@@ -1,6 +1,6 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-23T13:14:43+09:00
+- 생성 시각: 2026-12-23T19:10:46+09:00
 - 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
@@ -8,13 +8,13 @@
 
 | 항목 | 수 |
 |---|---:|
-| idol_teams.json 전체 팀 | 930 |
-| 이미 프로필 있음(기존 63) | 327 |
-| 빈 팀(링크 없음) | 603 |
+| idol_teams.json 전체 팀 | 1,237 |
+| 이미 프로필 있음(기존 63) | 512 |
+| 빈 팀(링크 없음) | 725 |
 | **정확 매칭으로 링크 새로 채움** | **3** |
 | 모호(중복 행 링크 충돌) 보류 | 0 |
-| 이름만 확인(링크 없음) | 66 |
-| contacts에 없음(매칭 불가) | 534 |
+| 이름만 확인(링크 없음) | 153 |
+| contacts에 없음(매칭 불가) | 569 |
 
 규칙: `_norm_name`(NFKC 소문자, 문자·숫자만) 완전 일치만. 부분일치·추측·퍼지 매칭 없음.
 
@@ -22,20 +22,20 @@
 
 | 항목 | 팀 수 |
 |---|---:|
-| 수집된 프로필(상태 ok/partial) | 38 |
-| 그룹 사진 확보 (`images/*.webp`) | 38 |
-| 소개(bioJa) 확보 | 38 |
+| 수집된 프로필(상태 ok/partial) | 57 |
+| 그룹 사진 확보 (`images/*.webp`) | 57 |
+| 소개(bioJa) 확보 | 57 |
 | 소개(bioKo, 사람 검수) 확보 | 0 |
-| 멤버 목록 확보 | 38 |
-| 멤버 사진 확보 팀(전원 사진) | 37 |
-| 멤버 총원 / 사진 있는 멤버 | 178 / 177 |
-| 공식 링크 1개 이상(확인분) | 25 |
+| 멤버 목록 확보 | 57 |
+| 멤버 사진 확보 팀(전원 사진) | 56 |
+| 멤버 총원 / 사진 있는 멤버 | 268 / 267 |
+| 공식 링크 1개 이상(확인분) | 39 |
 
 ### 상태 분포
-ok=38
+ok=57
 
 ### 이번 실행
-- 대상 40팀 · 성공(ok/partial) 16팀 · 실패/소스없음 24팀
+- 대상 40팀 · 성공(ok/partial) 19팀 · 실패/소스없음 21팀
 
 ## 3. NO♡AF 결과 (최우선)
 - 아직 수집 안 됨 (다음 실행에서 최우선 처리)
@@ -68,20 +68,39 @@ ok=38
 | 22 | Aproof | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
 | 23 | AsIs | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
 | 24 | BUGTTE！ | 2 | ok | ✅ | ✅ | — | 6/6 | 0 |
-| 25 | Break the Limit | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
-| 26 | CYCLONISTA | 2 | ok | ✅ | ✅ | — | 2/2 | 0 |
-| 27 | DIAVEL | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
-| 28 | FES☆TIVE | 2 | ok | ✅ | ✅ | — | 9/9 | 3 |
-| 29 | Fortuness | 2 | ok | ✅ | ✅ | — | 6/6 | 4 |
-| 30 | GLUES | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
-| 31 | HIGH SPIRITS | 2 | ok | ✅ | ✅ | — | 8/8 | 2 |
-| 32 | INUWASI | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
-| 33 | JINKS | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
-| 34 | JamsCollection | 2 | ok | ✅ | ✅ | — | 7/7 | 4 |
-| 35 | Little Rascal | 2 | ok | ✅ | ✅ | — | 3/3 | 0 |
-| 36 | MAGMAZ | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
-| 37 | MellBell | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
-| 38 | Morpho | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
+| 25 | BrainBeat | 2 | ok | ✅ | ✅ | — | 3/3 | 1 |
+| 26 | Break the Limit | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
+| 27 | CYCLONISTA | 2 | ok | ✅ | ✅ | — | 2/2 | 0 |
+| 28 | DIAVEL | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 29 | FES☆TIVE | 2 | ok | ✅ | ✅ | — | 9/9 | 3 |
+| 30 | Fortuness | 2 | ok | ✅ | ✅ | — | 6/6 | 4 |
+| 31 | GLUES | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
+| 32 | HIGH SPIRITS | 2 | ok | ✅ | ✅ | — | 8/8 | 2 |
+| 33 | Hellzapoppin’ | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
+| 34 | INUWASI | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
+| 35 | JINKS | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
+| 36 | JamsCollection | 2 | ok | ✅ | ✅ | — | 7/7 | 4 |
+| 37 | Little Rascal | 2 | ok | ✅ | ✅ | — | 3/3 | 0 |
+| 38 | Lollipop♡CHU | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
+| 39 | MAGMAZ | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
+| 40 | Made in Maiden | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
+| 41 | MellBell | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
+| 42 | Morpho | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
+| 43 | New Crown | 2 | ok | ✅ | ✅ | — | 5/5 | 0 |
+| 44 | Onephony | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 45 | Palette Parade | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 46 | Peel the Apple | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 47 | Poifull | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
+| 48 | Poppin’ Parade | 2 | ok | ✅ | ✅ | — | 8/8 | 2 |
+| 49 | REBEL REBEL | 2 | ok | ✅ | ✅ | — | 2/2 | 3 |
+| 50 | SUPERSTARJULIE | 2 | ok | ✅ | ✅ | — | 1/1 | 4 |
+| 51 | Serenade | 2 | ok | ✅ | ✅ | — | 4/4 | 1 |
+| 52 | SiLENT←NOiSE | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
+| 53 | THE EUPHORIA | 2 | ok | ✅ | ✅ | — | 5/5 | 0 |
+| 54 | THE ORCHESTRA TOKYO | 2 | ok | ✅ | ✅ | — | 4/4 | 2 |
+| 55 | TIGHT | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
+| 56 | TZTZ | 2 | ok | ✅ | ✅ | — | 6/6 | 0 |
+| 57 | Task have Fun | 2 | ok | ✅ | ✅ | — | 3/3 | 3 |
 
 ## 5. 사용법 / GitHub Actions 운영
 
