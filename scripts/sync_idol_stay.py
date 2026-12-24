@@ -2067,9 +2067,13 @@ def parse_idolgenba_page(text: str, date_iso: str, regions=("osaka", "kobe")) ->
             if m:
                 rec["drink"] = m.group(0).strip()
             # 출연진: 그룹 링크 앵커(data-ga-name / /groups/...)만
+            # 2026-12-24 밤부터 카드 앵커가 `<a href="/groups/…">팀명<span>10:05</span></a>` 처럼
+            # 출연 시각 span을 품어서, 앵커 안 텍스트를 `[^<]+` 로 보던 정규식이 팀을 통째로 놓쳤다.
+            # span을 걷어낸 뒤 앵커 안 텍스트를 팀명으로 쓴다(구 마크업 평문 앵커도 그대로 통과).
             lineup = []
-            for gm in re.finditer(r'href="/groups/[^"]+"[^>]*>([^<]{1,40})</a>', art):
-                name = _clean_text(gm.group(1))
+            for gm in re.finditer(r'href="/groups/[^"]+"[^>]*>(.*?)</a>', art, re.S):
+                inner = re.sub(r"<span\b[^>]*>.*?</span>", "", gm.group(1), flags=re.S)
+                name = _clean_text(re.sub(r"<[^>]+>", "", inner))
                 if name and name not in lineup:
                     lineup.append(name)
             if lineup:

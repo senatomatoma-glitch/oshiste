@@ -1560,5 +1560,31 @@ class AirbnbWideAreaRegressionTests(unittest.TestCase):
         self.assertIn("if (typeof refreshDday === \"function\") refreshDday();", self.tpl)
 
 
+class IdolgenbaParserTests(unittest.TestCase):
+    def test_card_group_anchor_with_time_span_keeps_lineup(self):
+        # 2026-12-24 밤 이후 アイドル現場 카드 앵커는 팀명 뒤에 출연 시각 <span> 을 품는다.
+        art = (
+            '<article data-imp="x">'
+            '<span class="inline-flex rounded border px-1.5 py-0.5">対バン</span>'
+            '<span>OPEN 09:35<!-- --> / <!-- -->START 09:45</span>'
+            '<h3><a href="/events/08c7b77d-9591-4b5c-8427-91e87df7cce9">アナフェス大阪mini vol.179【1部】</a></h3>'
+            '<p><a class="hover:text-ink" href="/venues/umeda-amhall">＠<!-- -->梅田amHALL</a>'
+            '<span class="ml-1 text-xs">（<!-- -->東梅田<!-- -->）</span></p>'
+            '<ul>'
+            '<li><a data-ga-group="g-1" data-ga-name="LunouirTiara" href="/groups/g-1">'
+            'LunouirTiara<span class="font-normal text-muted">10:05</span></a></li>'
+            '<li><a href="/groups/g-2">妄想ヒロイン<span class="font-normal text-muted">10:25</span></a></li>'
+            '<li><a href="/groups/g-3">旧マークアップ</a></li>'
+            '<li><a href="/events/08c7b77d-9591-4b5c-8427-91e87df7cce9">ほか3組 →</a></li>'
+            '</ul></article>'
+        )
+        recs = idol.parse_idolgenba_page(art, "2026-12-26")
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0]["title"], "アナフェス大阪mini vol.179【1部】")
+        self.assertEqual(recs[0].get("lineup"), ["LunouirTiara", "妄想ヒロイン", "旧マークアップ"])
+        self.assertEqual(recs[0].get("openTime"), "09:35")
+        self.assertEqual(recs[0].get("startTime"), "09:45")
+
+
 if __name__ == "__main__":
     unittest.main()
