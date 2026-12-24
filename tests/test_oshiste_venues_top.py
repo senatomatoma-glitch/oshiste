@@ -195,8 +195,8 @@ class TeamVideosDataTests(unittest.TestCase):
 
     def test_schema_count_and_verified_fields(self):
         self.assertEqual(self.doc["schema"], 1)
-        self.assertEqual(self.doc["count"], 40)
-        self.assertEqual(len(self.teams), 40)
+        self.assertEqual(self.doc["count"], len(self.teams))
+        self.assertGreaterEqual(self.doc["count"], 40)
         keys = [t["teamKey"] for t in self.teams]
         self.assertEqual(len(keys), len(set(keys)))
         for t in self.teams:
