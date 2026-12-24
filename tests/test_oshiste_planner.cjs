@@ -44,34 +44,33 @@ test('planner.js 공개 안전: iCal 헤더·확장자 리터럴 없음', () => 
   assert.ok(!/\.ics(?![a-z0-9])/i.test(CODE));
 });
 
-test('KO/JA 문자열 사전: KO 에 일본어 0건, JA 에 한글 0건', () => {
-  assert.deepEqual(Object.keys(core.STR.ko).sort(), Object.keys(core.STR.ja).sort());
-  for (const [k, v] of Object.entries(core.STR.ko)) {
-    if (typeof v === 'string') assert.equal(JA.test(v), false, `ko.${k}: ${v}`);
-  }
-  for (const [k, v] of Object.entries(core.STR.ja)) {
-    if (typeof v === 'string') assert.equal(HANGUL.test(v), false, `ja.${k}: ${v}`);
+test('문자열 사전: 일본어 전용 하나 (한글 0건)', () => {
+  // 2026-12-24 일본어 전용화: STR.ko/ja 쌍이 사라지고 일본어 문자열만 남는다
+  assert.equal(core.STR.ko, undefined);
+  assert.equal(core.STR.ja, undefined);
+  for (const [k, v] of Object.entries(core.STR)) {
+    if (typeof v === 'string') assert.equal(HANGUL.test(v), false, `${k}: ${v}`);
   }
 });
 
-test('기본 체크리스트: 6개 항목, 언어별로만 깨끗한 라벨', () => {
-  const ko = core.defaultChecklist('ko');
+test('기본 체크리스트: 6개 항목, 일본어 라벨만', () => {
   const ja = core.defaultChecklist('ja');
-  assert.equal(ko.length, 6);
-  assert.deepEqual(plain(ko.map((x) => x.key)), plain(core.CHECK_KEYS));
+  assert.equal(ja.length, 6);
   assert.deepEqual(plain(ja.map((x) => x.key)), plain(core.CHECK_KEYS));
-  assert.equal(ko[0].text, '티켓 발권');
   assert.equal(ja[0].text, 'チケット発券');
-  for (const x of ko) assert.equal(JA.test(x.text), false, x.text);
   for (const x of ja) assert.equal(HANGUL.test(x.text), false, x.text);
+  // 언어 인자를 줘도 일본어 전용
+  const koArg = core.defaultChecklist('ko');
+  assert.equal(koArg[0].text, 'チケット発券');
+  for (const x of koArg) assert.equal(HANGUL.test(x.text), false, x.text);
 });
 
 test('날짜 유틸: JST 오늘·날짜 포맷·월 그리드·월 범위', () => {
   assert.equal(core.jstTodayStr(Date.parse('2026-12-22T14:59:59Z')), '2026-12-22');
   assert.equal(core.jstTodayStr(Date.parse('2026-12-22T15:00:00Z')), '2026-12-23');
-  assert.equal(core.formatDate('2026-12-31', 'ko'), '2026.12.31(목)');
+  assert.equal(core.formatDate('2026-12-31'), '2026.12.31（木）');
   assert.equal(core.formatDate('2026-12-31', 'ja'), '2026.12.31（木）');
-  assert.equal(core.formatRange(ev({ start: '2026-12-26', end: '2026-12-31' }), 'ko'), '2026.12.26(토) – 2026.12.31(목)');
+  assert.equal(core.formatRange(ev({ start: '2026-12-26', end: '2026-12-31' })), '2026.12.26（土） – 2026.12.31（木）');
   assert.equal(core.formatRange(ev({ start: '2027-01-05', end: '2027-01-05' }), 'ja'), '2027.1.5（火）');
   assert.deepEqual(plain(core.monthRange('2026-12', '2027-06')), ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06']);
   const grid = core.monthGrid('2026-12');
@@ -80,7 +79,7 @@ test('날짜 유틸: JST 오늘·날짜 포맷·월 그리드·월 범위', () =
   assert.equal(grid[2], '2026-12-01');
   assert.equal(grid[32], '2026-12-31');
   assert.equal(grid.length % 7, 0);
-  assert.equal(core.monthTitle('2026-12', 'ko'), '2026년 12월');
+  assert.equal(core.monthTitle('2026-12'), '2026年12月');
   assert.equal(core.monthTitle('2027-01', 'ja'), '2027年1月');
   assert.equal(core.monthChip('2027-01', 'ja'), '1月');
 });
@@ -133,14 +132,15 @@ test('checksFor / checklistCounts: 기본·직접 항목 완료 수', () => {
   const cs = core.checksFor(store, 'ev-a');
   cs.done.ticket = true;
   cs.custom.push({ id: 'c1', text: '배터리', done: true });
-  assert.deepEqual(plain(core.checklistCounts('ko', cs)), { done: 2, total: 7 });
+  assert.deepEqual(plain(core.checklistCounts('ja', cs)), { done: 2, total: 7 });
   assert.equal(store['ev-a'].custom.length, 1);
 });
 
-test('buildVCalendar: 여러 VEVENT 묶음 .ics — CRLF·폴딩·요약·장소·설명', () => {
+test('buildVCalendar: 여러 VEVENT 묶음 .ics — CRLF·폴딩·요약·장소·설명 (일본어 전용)', () => {
   const timed = ev({
-    id: 'ev-ko', artistKo: '뉴진스', tourKo: '투어 2027', venueKo: '교세라돔 오사카',
-    timeKo: 'START 19:00', regionKo: '오사카',
+    id: 'ev-timed', artistKo: '뉴진스', tourKo: '투어 2027', venueKo: '교세라돔 오사카',
+    artistJa: 'NewJeans', tourJa: 'ツアー 2027', venueJa: '京セラドーム大阪',
+    timeKo: 'START 19:00', timeJa: 'START 19:00', regionKo: '오사카',
     cal: { allday: false, start: '20270103T100000Z', end: '20270103T120000Z' }
   });
   const allday = ev({
@@ -149,33 +149,28 @@ test('buildVCalendar: 여러 VEVENT 묶음 .ics — CRLF·폴딩·요약·장소
     timeJa: '営業時間内随時', start: '2026-12-01', end: '2026-12-25',
     cal: { allday: true, start: '20261201', end: '20261226' }
   });
-  const koText = core.buildVCalendar([timed, allday], 'ko', Date.parse('2026-12-22T10:00:00Z'));
-  assert.ok(koText.startsWith('BEGIN:VCALENDAR\r\n'));
-  assert.ok(koText.endsWith('END:VCALENDAR\r\n'));
-  assert.equal(koText.replace(/\r\n/g, '').includes('\n'), false, 'CRLF only');
-  assert.equal(unfold(koText).filter((l) => l === 'BEGIN:VEVENT').length, 2);
-  const koLines = unfold(koText);
+  const text = core.buildVCalendar([timed, allday], 'ja', Date.parse('2026-12-22T10:00:00Z'));
+  assert.ok(text.startsWith('BEGIN:VCALENDAR\r\n'));
+  assert.ok(text.endsWith('END:VCALENDAR\r\n'));
+  assert.equal(text.replace(/\r\n/g, '').includes('\n'), false, 'CRLF only');
+  assert.equal(unfold(text).filter((l) => l === 'BEGIN:VEVENT').length, 2);
+  const lines = unfold(text);
   for (const want of [
-    'VERSION:2.0', 'PRODID:-//Oshiste//planner//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'UID:ev-ko@oshiste', 'DTSTAMP:20261222T100000Z',
+    'VERSION:2.0', 'PRODID:-//Oshiste//planner//JA', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'UID:ev-timed@oshiste', 'DTSTAMP:20261222T100000Z',
     'DTSTART:20270103T100000Z', 'DTEND:20270103T120000Z',
-    'SUMMARY:뉴진스 — 투어 2027', 'LOCATION:교세라돔 오사카',
+    'SUMMARY:NewJeans — ツアー 2027', 'LOCATION:京セラドーム大阪',
     'UID:ev-ja@oshiste', 'DTSTART;VALUE=DATE:20261201', 'DTEND;VALUE=DATE:20261226',
-    'SUMMARY:&TEAM — 「on your mark event」', 'LOCATION:우메다 스카이빌딩 공중정원 전망대', 'END:VEVENT', 'END:VCALENDAR'
-  ]) assert.ok(koLines.includes(want), want);
-  const desc = koLines.find((l) => l.startsWith('DESCRIPTION:'));
-  assert.ok(desc.includes('🎤 공연: 뉴진스 — 투어 2027\\n📍 회장: 교세라돔 오사카\\n🕒 시간: START 19:00'));
-  assert.ok(desc.includes('🔗 지도: https://www.google.com/maps/search/?api=1&query=test'));
-
-  const jaText = core.buildVCalendar([timed, allday], 'ja', Date.parse('2026-12-22T10:00:00Z'));
-  assert.ok(jaText.includes('PRODID:-//Oshiste//planner//JA'));
-  const jaLines = unfold(jaText);
-  assert.ok(jaLines.includes('LOCATION:梅田スカイビル 空中庭園展望台'));
-  assert.ok(jaLines.some((l) => l.startsWith('DESCRIPTION:') && l.includes('🎤 公演: &TEAM — 「on your mark event」\\n📍 会場: 梅田スカイビル 空中庭園展望台')));
+    'SUMMARY:&TEAM — 「on your mark event」', 'LOCATION:梅田スカイビル 空中庭園展望台', 'END:VEVENT', 'END:VCALENDAR'
+  ]) assert.ok(lines.includes(want), want);
+  const desc = lines.find((l) => l.startsWith('DESCRIPTION:'));
+  assert.ok(desc.includes('🎤 公演: NewJeans — ツアー 2027\\n📍 会場: 京セラドーム大阪\\n🕒 時間: START 19:00'));
+  assert.ok(desc.includes('🔗 地図: https://www.google.com/maps/search/?api=1&query=test'));
   // 75옥텟 폴딩: 모든 물리 줄 ≤ 75 UTF-8 바이트
-  for (const line of koText.split('\r\n')) assert.ok(Buffer.byteLength(line, 'utf8') <= 75, line);
+  for (const line of text.split('\r\n')) assert.ok(Buffer.byteLength(line, 'utf8') <= 75, line);
+  assert.equal(HANGUL.test(text), false, 'ics 에 한글 없음');
   // 이벤트가 없으면 빈 VCALENDAR
-  const empty = core.buildVCalendar([], 'ko', Date.parse('2026-12-22T10:00:00Z'));
+  const empty = core.buildVCalendar([], 'ja', Date.parse('2026-12-22T10:00:00Z'));
   assert.equal(unfold(empty).filter((l) => l === 'BEGIN:VEVENT').length, 0);
 });
 

@@ -146,8 +146,11 @@ class PlannerPageTests(unittest.TestCase):
     def test_planner_has_all_required_ui_regions(self):
         for needle in ('id="planner-app"', 'id="empty-state"', 'id="overlap-banner"',
                        'id="cal-grid"', 'id="day-list"', 'id="checklist-list"',
-                       'id="export-all"', 'id="lang-toggle"', 'id="stat-fav"'):
+                       'id="export-all"', 'id="stat-fav"'):
             self.assertIn(needle, self.html, needle)
+        # 일본어 전용(2026-12-24): 언어 전환 버튼·쌍 속성 없음
+        self.assertNotIn('id="lang-toggle"', self.html)
+        self.assertNotIn("data-ko=", self.html)
         # 빈 상태 CTA → idol-stay.html
         self.assertIn('href="idol-stay.html"', self.html)
         # 체크리스트 기본 6종

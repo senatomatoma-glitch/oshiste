@@ -16,16 +16,18 @@ import json
 import os
 import re
 
+import oshiste_ja
+
 BASE_URL = "https://oshiste.com/"
 WEBSITE_ID = BASE_URL + "idol-stay.html#website"
-SITE_DESC = ("오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 난바 추천 숙소 빈방을 "
-             "한 페이지에서 대조하는 공연·숙소 가이드")
-OG_ALT = "오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE"
+SITE_DESC = ("大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を"
+             "1ページで照らし合わせる公演・宿ガイド")
+OG_ALT = "推しステ — アイドル・K-POP・地下アイドル・ライブガイド"
 OG_IMAGE = BASE_URL + "assets/og-image.png"
 GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
 GA_ID = "G-G7CJCNWMYN"
-SITE_NAME = "오시스테 (推しステ)"
-AUTHOR = "오시스테 (Oshiste)"
+SITE_NAME = "推しステ"
+AUTHOR = "推しステ (Oshiste)"
 
 _WDAYS_KO = ("월", "화", "수", "목", "금", "토", "일")
 _WDAYS_JA = ("月", "火", "水", "木", "金", "土", "日")
@@ -419,8 +421,8 @@ def _jsonld_script(doc) -> str:
 
 
 def _event_name(ev: dict) -> str:
-    artist = str(ev.get("artistKo") or "").strip()
-    tour = _meaningful_tour(ev)
+    artist = str(ev.get("artistJa") or "").strip()
+    tour = _tour_ja(ev)
     if not artist:
         return tour
     if tour and tour != artist and tour not in artist and artist not in tour:
@@ -439,14 +441,14 @@ def build_music_event(ev: dict) -> dict:
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
-    venue = str(ev.get("venueKo") or "").strip()
+    venue = str(ev.get("venueJa") or "").strip()
     if venue:
         loc = {"@type": "MusicVenue", "name": venue}
         mp = _map_url(ev)
         if mp:
             loc["url"] = mp
         node["location"] = loc
-    artist = str(ev.get("artistKo") or "").strip()
+    artist = str(ev.get("artistJa") or "").strip()
     if artist:
         node["performer"] = {"@type": "MusicGroup", "name": artist}
     detail = _detail_url(ev)
@@ -460,10 +462,10 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
     website = {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
-        "name": "오시스테 (Oshiste)",
-        "alternateName": ["오시스테", "推しステ", "Oshiste"],
+        "name": "推しステ",
+        "alternateName": ["推しステ", "Oshiste"],
         "url": BASE_URL + "idol-stay.html",
-        "inLanguage": ["ko", "ja"],
+        "inLanguage": "ja",
         "description": SITE_DESC,
     }
     webpage = {
@@ -472,7 +474,7 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
         "url": page_url,
         "name": title,
         "description": desc,
-        "inLanguage": "ko",
+        "inLanguage": "ja",
         "isPartOf": {"@id": WEBSITE_ID},
         "breadcrumb": {"@id": page_url + "#breadcrumb"},
         "mainEntity": {"@id": page_url + "#events"},
@@ -481,8 +483,8 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
         "@type": "BreadcrumbList",
         "@id": page_url + "#breadcrumb",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "오시스테", "item": BASE_URL + "idol-stay.html"},
-            {"@type": "ListItem", "position": 2, "name": page["h1_ko"], "item": page_url},
+            {"@type": "ListItem", "position": 1, "name": "推しステ", "item": BASE_URL + "idol-stay.html"},
+            {"@type": "ListItem", "position": 2, "name": page["h1_ja"], "item": page_url},
         ],
     }
     elements = []
@@ -493,7 +495,7 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
     item_list = {
         "@type": "ItemList",
         "@id": page_url + "#events",
-        "name": page["h1_ko"],
+        "name": page["h1_ja"],
         "numberOfItems": len(elements),
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": elements,
@@ -577,7 +579,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
     page_url = BASE_URL + esc(page["file"])
     return (
         '<!DOCTYPE html>\n'
-        '<html lang="ko" data-lang="ko">\n'
+        '<html lang="ja" data-lang="ja">\n'
         '<head>\n'
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -598,11 +600,10 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta property="og:type" content="website">\n'
         '  <meta property="og:url" content="%s">\n'
         '  <meta property="og:site_name" content="%s">\n'
-        '  <meta property="og:locale" content="ko_KR">\n'
+        '  <meta property="og:locale" content="ja_JP">\n'
         '  <meta name="twitter:card" content="summary_large_image">\n'
         '  <meta name="twitter:image" content="%s">\n'
         '  <meta name="twitter:image:alt" content="%s">\n'
-        '  <meta property="og:locale:alternate" content="ja_JP">\n'
         '  <meta name="twitter:title" content="%s">\n'
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
@@ -1079,10 +1080,10 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
                                                 venue_ja_by_ko=venue_ja_by_ko))
     body_parts.append(_related_html(page["file"]))
 
-    # ---------- 조립
-    jsonld = build_jsonld(page, title, desc, listed)
+    # ---------- 조립 (일본어 전용)
+    jsonld = build_jsonld(page, doc_title_ja, desc_ja, listed)
     html_parts = [
-        _head_html(page, title, desc, jsonld),
+        _head_html(page, doc_title_ja, desc_ja, jsonld),
         '<body data-title-ko="%s" data-title-ja="%s" data-desc-ko="%s" data-desc-ja="%s">' % (
             esc(title), esc(doc_title_ja), esc(desc), esc(desc_ja)),
         '<div class="wrap" data-today="%s" data-page="%s">' % (esc(today_iso), esc(page["file"])),
@@ -1117,12 +1118,14 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
                "基準日: %s・公演日・時間は主催者の都合で変わる場合があるので公式ページでご確認ください。" % fmt_date_ja(today_iso)),
             esc(fmt_date_ko(today_iso))),
         '</div>',
-        '<script src="assets/landing.js?v=20261224b" defer></script>',
+        '<script src="assets/landing.js?v=20261224c" defer></script>',
         '</body>',
         '</html>',
         '',
     ]
-    return "\n".join(html_parts)
+    out = "\n".join(html_parts)
+    # KO/JA 쌍 속성(data-ko/data-ja …)을 일본어 쪽으로 접고 언어 전환 버튼을 뺀다.
+    return oshiste_ja.to_ja(out)
 
 
 # --------------------------------------------------------------------------- 진입점

@@ -153,17 +153,15 @@ class VenuePageTests(unittest.TestCase):
             self.assertFalse(HANGUL.search(v), v)
 
     def test_required_ui_regions_and_filters(self):
-        for needle in ('id="venue-list"', 'id="region-filter"', 'id="lang-toggle"',
+        for needle in ('id="venue-list"', 'id="region-filter"',
                        'id="loading"', 'id="load-error"', 'data-region-filter="all"',
                        'data-region-filter="kansai"', 'data-region-filter="shutoken"',
                        'data-region-filter="other"'):
             self.assertIn(needle, self.html, needle)
-        for needle in ('data-ko="전체 20곳" data-ja="すべて20会場"',
-                       'data-ko="오사카·간사이 11곳" data-ja="大阪・関西11会場"',
-                       'data-ko="도쿄·수도권 7곳" data-ja="東京・首都圏7会場"',
-                       'data-ko="나고야·후쿠오카 2곳" data-ja="名古屋・福岡2会場"'):
+        self.assertNotIn('id="lang-toggle"', self.html)
+        for needle in ('すべて20会場', '大阪・関西11会場', '東京・首都圏7会場', '名古屋・福岡2会場'):
             self.assertIn(needle, self.html, needle)
-            self.assertIn(needle, self.html, needle)
+        self.assertIsNone(HANGUL.search(self.html))
         for href in ('href="idol-stay.html"', 'href="planner.html"', 'href="top.html"',
                      'href="board.html"', 'href="shop.html"', 'href="groupbuy.html"',
                      'href="anniversary.html"', 'href="ads.html"', 'href="legal.html"'):
@@ -232,22 +230,15 @@ class TeamCardVideoTests(unittest.TestCase):
         self.assertIn(r"youtube\.com\/watch\?v=", self.js)
 
     def test_video_i18n_strings_are_language_clean(self):
-        for needle in ('videoTitle: "🎬 대표곡 미리보기"', 'videoPlay: "여기서 재생"',
-                       'videoOpen: "▶ YouTube에서 열기"'):
-            self.assertIn(needle, self.js)
+        # 일본어 전용(2026-12-24): 비디오 문구는 일본어만, KO 블록·한글 없음
         for needle in ('videoTitle: "🎬 代表曲MV"', 'videoPlay: "ここで再生"',
                        'videoOpen: "▶ YouTubeで開く"'):
             self.assertIn(needle, self.js)
-        # KO·JA 각 문자열에 다른 언어 문자가 섞이지 않는다.
+        self.assertNotIn("ko: {", self.js)
+        self.assertIsNone(HANGUL.search(self.js))
         for m in re.finditer(r'video(?:Title|Play|Open|Note): "([^"]*)"', self.js):
             s = m.group(1)
-            self.assertFalse(JA.search(s) and HANGUL.search(s), s)
-        ko_block = self.js.split("ko: {", 1)[1].split("ja: {", 1)[0]
-        ja_block = self.js.split("ja: {", 1)[1]
-        for m in re.finditer(r'video(?:Title|Play|Open|Note|Kinds):?\s*"([^"]+)"', ko_block):
-            self.assertFalse(JA.search(m.group(1)), m.group(1))
-        for m in re.finditer(r'video(?:Title|Play|Open|Note|Kinds):?\s*"([^"]+)"', ja_block):
-            self.assertFalse(HANGUL.search(m.group(1)), m.group(1))
+            self.assertFalse(HANGUL.search(s), s)
 
     def test_css_has_video_styles(self):
         for cls in (".tc-video", ".tc-video-thumb", ".tc-video-frame", ".tc-video-fallback",
@@ -286,8 +277,8 @@ class IdolStayGuideChipTests(unittest.TestCase):
         tpl = read("config/idol_stay_template.html")
         self.assertIn('href="venues.html"', tpl)
         self.assertIn('href="top.html"', tpl)
-        self.assertIn('data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド"', tpl)
-        self.assertIn('data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10"', tpl)
+        self.assertIn('href="venues.html">🏟️ 会場ガイド', tpl)
+        self.assertIn('href="top.html">🔥 注目TOP10', tpl)
         html = read("idol-stay.html")
         self.assertGreater(html.count("venue-guide-link"), 100)
         self.assertIn('href="venues.html#tokyo-dome"', html)
@@ -425,10 +416,12 @@ class TopPageTests(unittest.TestCase):
 
     def test_required_ui_and_transparent_label(self):
         for needle in ('id="top-list"', 'id="stat-cheer"', 'id="criteria"', 'id="criteria-body"',
-                       'id="lang-toggle"', 'id="loading"', 'id="load-error"'):
+                       'id="loading"', 'id="load-error"'):
             self.assertIn(needle, self.html, needle)
-        self.assertIn("에디터 픽", self.html)
-        self.assertIn("가짜", self.html)
+        self.assertNotIn('id="lang-toggle"', self.html)
+        self.assertIn("編集部ピック", self.html)
+        self.assertIn("架空", self.html)
+        self.assertIsNone(HANGUL.search(self.html))
         for href in ('href="idol-stay.html"', 'href="venues.html"', 'href="planner.html"',
                      'href="board.html"', 'href="shop.html"', 'href="groupbuy.html"',
                      'href="anniversary.html"', 'href="ads.html"', 'href="legal.html"'):

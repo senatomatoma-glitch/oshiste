@@ -1,110 +1,66 @@
-/* 오시스테 — 오시 기념일 캘린더 (anniversary.html)
- * data/idol_anniversaries.json 을 읽어
- *  - 오늘(JST) 기준 다가오는 기념일 TOP 10 (D-DAY / D-N 자동 계산)
- *  - 1월~12월 월간 기념일 캘린더(달력 격자 + 그 달 목록)
- *  - 내 오시 기념일 추가/수정/삭제 (localStorage "anniv:v1" 에만 저장, 서버 전송 0)
- *  - 공동구매(groupbuy.html)로 바로 가는 🎁 생탄제 공동구매 버튼
- * 를 처리한다. 모든 표시 문자열은 STR.ko / STR.ja 로 완전히 분리한다.
+/* 推しステ — 推し記念日カレンダー (anniversary.html)
+ * data/idol_anniversaries.json を読み込んで
+ *  - 今日(JST)基準のこれからの記念日 TOP 10（D-DAY / D-N を自動計算）
+ *  - 1月〜12月の月間記念日カレンダー（カレンダー格子＋その月の一覧）
+ *  - 自分の推し記念日の追加・編集・削除（localStorage "anniv:v1" だけに保存、サーバー送信 0）
+ *  - 共同購入(groupbuy.html)へ直接移動する 🎁 生誕祭 共同購入 ボタン
+ * を処理する（日本語専用）。
  */
 (function () {
   "use strict";
 
   var DATA_URL = "data/idol_anniversaries.json";
-  var LANG_PREF = "pref:lang";
-  var LANG_ALT = "oshiste_lang";
   var STORAGE_KEY = "anniv:v1";
   var TOP_N = 10;
   var USER_KINDS = ["birthday", "formation", "oshikatsu", "other"];
 
   var STR = {
-    ko: {
-      docTitle: "오시스테 · 오시 기념일 캘린더",
-      metaDesc: "공식 확인된 아이돌 팀의 데뷔·결성 기념일과 내 오시 기념일(생일·입덕일)을 D-DAY와 월간 캘린더로 한 화면에서 확인하는 오시스테 기념일 판.",
-      ariaLang: "언어 전환",
-      todayFmt: function (y, m, d) { return "오늘 " + y + "." + pad2(m) + "." + pad2(d) + " (JST)"; },
-      dateFmt: function (m, d) { return m + "월 " + d + "일"; },
-      monthTab: function (m) { return m + "월"; },
-      monthTitle: function (m, n) { return m + "월 기념일 (" + n + "건)"; },
-      monthNoItems: "이 달에는 등록된 기념일이 없어요.",
-      monthsAria: "월 선택",
-      weekdays: ["일", "월", "화", "수", "목", "금", "토"],
-      labelTeam: "팀/이름", labelKind: "종류", labelDate: "날짜 (월/일)", labelMemo: "메모 (선택)",
-      phTeam: "예: 내 오시, 팀 이름", phMemo: "예: 생탄제 카페 이벤트",
-      monthUnit: "월", dayUnit: "일",
-      kDebut: "데뷔", kFormation: "결성", kBirthday: "생일", kOshikatsu: "입덕일", kOther: "기타",
-      kinds: { debut: "데뷔", formation: "결성", birthday: "생일", oshikatsu: "입덕일", other: "기타" },
-      userKinds: { birthday: "생일", formation: "결성일", oshikatsu: "입덕일", other: "기타" },
-      dday: "D-DAY",
-      ddayN: function (n) { return "D-" + n; },
-      annivCount: function (n) { return n + "주년"; },
-      yearFmt: function (y) { return y + "년"; },
-      mineTag: "내 기념일",
-      source: "출처 ↗",
-      sourceAria: "출처 열기",
-      addBtn: "➕ 내 오시 기념일 추가",
-      closeBtn: "✕ 닫기",
-      save: "저장",
-      editSave: "수정 저장",
-      cancel: "취소",
-      edit: "수정",
-      del: "삭제",
-      gb: "🎁 생탄제 공동구매",
-      gbAria: "생탄제 공동구매 페이지로 이동",
-      errTeam: "팀/이름을 입력해 주세요.",
-      errDate: "날짜를 확인해 주세요.",
-      confirmDelete: "이 기념일을 삭제할까요?",
-      errLoad: "기념일 데이터를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 줘.",
-      emptyUpcoming: "표시할 기념일이 없어요.",
-      emptyMine: "아직 추가한 기념일이 없어요. 위의 ➕ 버튼으로 첫 기념일을 추가해 보세요.",
-      emptyMonth: "이 달에는 등록된 기념일이 없어요. 내 오시 기념일을 추가해 보세요.",
-      more: function (n) { return "+" + n; }
-    },
-    ja: {
-      docTitle: "推しステ · 推し記念日カレンダー",
-      metaDesc: "公式に確認できたアイドルのデビュー・結成記念日と、自分の推し記念日（誕生日・ファンになった日）をD-DAYと月間カレンダーで1画面に確認できる推しステの記念日ページ。",
-      ariaLang: "言語切替",
-      todayFmt: function (y, m, d) { return "今日 " + y + "." + pad2(m) + "." + pad2(d) + "（JST）"; },
-      dateFmt: function (m, d) { return m + "月" + d + "日"; },
-      monthTab: function (m) { return m + "月"; },
-      monthTitle: function (m, n) { return m + "月の記念日（" + n + "件）"; },
-      monthNoItems: "この月に登録されている記念日はありません。",
-      monthsAria: "月を選択",
-      weekdays: ["日", "月", "火", "水", "木", "金", "土"],
-      labelTeam: "チーム・名前", labelKind: "種類", labelDate: "日付（月/日）", labelMemo: "メモ（任意）",
-      phTeam: "例：推しの名前、チーム名", phMemo: "例：生誕祭カフェ",
-      monthUnit: "月", dayUnit: "日",
-      kDebut: "デビュー", kFormation: "結成", kBirthday: "誕生日", kOshikatsu: "ファンになった日", kOther: "その他",
-      kinds: { debut: "デビュー", formation: "結成", birthday: "誕生日", oshikatsu: "ファンになった日", other: "その他" },
-      userKinds: { birthday: "誕生日", formation: "結成日", oshikatsu: "ファンになった日", other: "その他" },
-      dday: "D-DAY",
-      ddayN: function (n) { return "D-" + n; },
-      annivCount: function (n) { return n + "周年"; },
-      yearFmt: function (y) { return y + "年"; },
-      mineTag: "自分の記念日",
-      source: "出典 ↗",
-      sourceAria: "出典を開く",
-      addBtn: "➕ 推し記念日を追加",
-      closeBtn: "✕ 閉じる",
-      save: "保存",
-      editSave: "変更を保存",
-      cancel: "キャンセル",
-      edit: "編集",
-      del: "削除",
-      gb: "🎁 生誕祭 共同購入",
-      gbAria: "生誕祭 共同購入ページへ移動",
-      errTeam: "チーム・名前を入力してください。",
-      errDate: "日付を確認してください。",
-      confirmDelete: "この記念日を削除しますか？",
-      errLoad: "記念日データを読み込めませんでした。通信状況を確認して、もう一度試してね。",
-      emptyUpcoming: "表示できる記念日がありません。",
-      emptyMine: "まだ追加した記念日はありません。上の➕ボタンから最初の記念日を追加してみてね。",
-      emptyMonth: "この月に登録されている記念日はありません。推し記念日を追加してみてね。",
-      more: function (n) { return "+" + n; }
-    }
+
+    docTitle: "推しステ · 推し記念日カレンダー",
+    metaDesc: "公式に確認できたアイドルのデビュー・結成記念日と、自分の推し記念日（誕生日・ファンになった日）をD-DAYと月間カレンダーで1画面に確認できる推しステの記念日ページ。",
+    ariaLang: "言語切替",
+    todayFmt: function (y, m, d) { return "今日 " + y + "." + pad2(m) + "." + pad2(d) + "（JST）"; },
+    dateFmt: function (m, d) { return m + "月" + d + "日"; },
+    monthTab: function (m) { return m + "月"; },
+    monthTitle: function (m, n) { return m + "月の記念日（" + n + "件）"; },
+    monthNoItems: "この月に登録されている記念日はありません。",
+    monthsAria: "月を選択",
+    weekdays: ["日", "月", "火", "水", "木", "金", "土"],
+    labelTeam: "チーム・名前", labelKind: "種類", labelDate: "日付（月/日）", labelMemo: "メモ（任意）",
+    phTeam: "例：推しの名前、チーム名", phMemo: "例：生誕祭カフェ",
+    monthUnit: "月", dayUnit: "日",
+    kDebut: "デビュー", kFormation: "結成", kBirthday: "誕生日", kOshikatsu: "ファンになった日", kOther: "その他",
+    kinds: { debut: "デビュー", formation: "結成", birthday: "誕生日", oshikatsu: "ファンになった日", other: "その他" },
+    userKinds: { birthday: "誕生日", formation: "結成日", oshikatsu: "ファンになった日", other: "その他" },
+    dday: "D-DAY",
+    ddayN: function (n) { return "D-" + n; },
+    annivCount: function (n) { return n + "周年"; },
+    yearFmt: function (y) { return y + "年"; },
+    mineTag: "自分の記念日",
+    source: "出典 ↗",
+    sourceAria: "出典を開く",
+    addBtn: "➕ 推し記念日を追加",
+    closeBtn: "✕ 閉じる",
+    save: "保存",
+    editSave: "変更を保存",
+    cancel: "キャンセル",
+    edit: "編集",
+    del: "削除",
+    gb: "🎁 生誕祭 共同購入",
+    gbAria: "生誕祭 共同購入ページへ移動",
+    errTeam: "チーム・名前を入力してください。",
+    errDate: "日付を確認してください。",
+    confirmDelete: "この記念日を削除しますか？",
+    errLoad: "記念日データを読み込めませんでした。通信状況を確認して、もう一度試してね。",
+    emptyUpcoming: "表示できる記念日がありません。",
+    emptyMine: "まだ追加した記念日はありません。上の➕ボタンから最初の記念日を追加してみてね。",
+    emptyMonth: "この月に登録されている記念日はありません。推し記念日を追加してみてね。",
+    more: function (n) { return "+" + n; }
+  
   };
 
   var state = {
-    lang: "ko",
+    lang: "ja",
     data: [],
     mine: [],
     month: 1,
@@ -120,9 +76,9 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function tr() { return STR[state.lang] || STR.ko; }
+  function tr() { return STR; }
 
-  /* ---------- 날짜(JST) ---------- */
+  /* ---------- 日付(JST) ---------- */
   function jstToday() {
     try {
       var parts = new Intl.DateTimeFormat("en-US", {
@@ -143,7 +99,7 @@
     if (d > daysInMonth(y, m)) return null;
     return Date.UTC(y, m - 1, d);
   }
-  /* 오늘 이후(당일 포함) 가장 가까운 다음 기념일. 2월 29일은 윤년만 계산한다. */
+  /* 今日以降（当日含む）でいちばん近い次の記念日。2月29日は閏年のみ計算する。 */
   function nextOccurrence(m, d, today) {
     var todayUTC = Date.UTC(today.y, today.m - 1, today.d);
     for (var y = today.y; y <= today.y + 8; y++) {
@@ -154,7 +110,7 @@
     return null;
   }
 
-  /* ---------- 내 기념일 저장(localStorage 전용) ---------- */
+  /* ---------- 自分の記念日の保存（localStorage 専用） ---------- */
   function normalizeMine(raw) {
     if (!Array.isArray(raw)) return [];
     var out = [];
@@ -186,17 +142,6 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mine)); } catch (e) {}
   }
 
-  /* ---------- 언어 ---------- */
-  function readLang() {
-    try {
-      var v = localStorage.getItem(LANG_PREF) || localStorage.getItem(LANG_ALT) || "ko";
-      return v === "ja" ? "ja" : "ko";
-    } catch (e) { return "ko"; }
-  }
-  function writeLang(lang) {
-    try { localStorage.setItem(LANG_PREF, lang); localStorage.setItem(LANG_ALT, lang); } catch (e) {}
-  }
-
   function fillOptions(select, items) {
     if (!select) return;
     var prev = select.value;
@@ -223,32 +168,15 @@
   }
 
   function applyLang() {
-    var lang = state.lang;
-    var t = tr();
-    document.documentElement.setAttribute("lang", lang);
-    document.documentElement.setAttribute("data-lang", lang);
-    document.title = t.docTitle;
+    document.documentElement.setAttribute("lang", "ja");
+    document.documentElement.setAttribute("data-lang", "ja");
+    document.title = STR.docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", t.metaDesc);
-    var lt = document.getElementById("lang-toggle");
-    if (lt) {
-      lt.textContent = lang === "ja" ? "KO" : "JA";
-      lt.setAttribute("aria-label", t.ariaLang);
-    }
-    document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
-      el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
-    });
-    document.querySelectorAll("[data-ko-placeholder][data-ja-placeholder]").forEach(function (el) {
-      el.setAttribute("placeholder", el.getAttribute(lang === "ja" ? "data-ja-placeholder" : "data-ko-placeholder"));
-    });
-    document.querySelectorAll("[data-ko-alt][data-ja-alt]").forEach(function (el) {
-      el.setAttribute("alt", el.getAttribute(lang === "ja" ? "data-ja-alt" : "data-ko-alt"));
-    });
+    if (md) md.setAttribute("content", STR.metaDesc);
     var tabs = document.getElementById("month-tabs");
-    if (tabs) tabs.setAttribute("aria-label", t.monthsAria);
+    if (tabs) tabs.setAttribute("aria-label", STR.monthsAria);
     buildKindOptions();
     buildDateOptions();
-    // 텍스트가 바뀐 뒤 폼이 열려 있으면 버튼 문구도 다시 맞춘다.
     syncFormButtons();
     renderAll();
   }
@@ -260,8 +188,8 @@
     if (add) add.textContent = state.formOpen ? t.closeBtn : t.addBtn;
   }
 
-  /* ---------- 공통 행 모델 ---------- */
-  function teamLabel(item) { return state.lang === "ja" ? item.teamJa : item.teamKo; }
+  /* ---------- 共通行モデル ---------- */
+  function teamLabel(item) { return item.teamJa || ""; }
   function kindPillCls(kind) {
     if (kind === "debut") return "pill-debut";
     if (kind === "formation") return "pill-formation";
@@ -271,7 +199,7 @@
   function kindText(kind) { return tr().kinds[kind] || tr().kinds.other; }
   function titleText(item) {
     if (item.isMine) return tr().userKinds[item.kind] || tr().userKinds.other;
-    return state.lang === "ja" ? (item.titleJa || "") : (item.titleKo || "");
+    return item.titleJa || "";
   }
 
   function allItems() {
@@ -316,7 +244,7 @@
     return { text: t.ddayN(days), cls: days <= 7 ? "soon" : "" };
   }
 
-  /* ---------- 다가오는 기념일 TOP ---------- */
+  /* ---------- これからの記念日 TOP ---------- */
   function renderUpcoming() {
     var box = document.getElementById("upcoming-list");
     var empty = document.getElementById("upcoming-empty");
@@ -353,7 +281,7 @@
     }).join("");
   }
 
-  /* ---------- 월간 캘린더 ---------- */
+  /* ---------- 月間カレンダー ---------- */
   function renderMonthTabs() {
     var box = document.getElementById("month-tabs");
     if (!box) return;
@@ -494,7 +422,7 @@
     bindMineActions(box);
   }
 
-  /* ---------- 내 오시 기념일 목록 ---------- */
+  /* ---------- 自分の推し記念日一覧 ---------- */
   function renderMineList() {
     var box = document.getElementById("mine-list");
     var empty = document.getElementById("mine-empty");
@@ -533,7 +461,7 @@
     renderMineList();
   }
 
-  /* ---------- 추가/수정/삭제 ---------- */
+  /* ---------- 追加・編集・削除 ---------- */
   function showFormError(msg) {
     var box = document.getElementById("form-error");
     if (!box) return;
@@ -619,12 +547,12 @@
     saveMine();
     var editing = !!state.editingId;
     closeForm();
-    // 새로 추가한 달을 바로 보여준다(수정이면 보던 달 유지).
+    // 新しく追加した月をすぐ表示する（編集なら見ていた月を維持）。
     if (!editing) state.month = m;
     renderAll();
   }
 
-  /* ---------- 데이터 로드 ---------- */
+  /* ---------- データ読み込み ---------- */
   function load() {
     var loading = document.getElementById("loading");
     var errorBox = document.getElementById("load-error");
@@ -646,12 +574,6 @@
   }
 
   function bind() {
-    var lt = document.getElementById("lang-toggle");
-    if (lt) lt.addEventListener("click", function () {
-      state.lang = state.lang === "ja" ? "ko" : "ja";
-      writeLang(state.lang);
-      applyLang();
-    });
     var retry = document.getElementById("retry-btn");
     if (retry) retry.addEventListener("click", load);
     var add = document.getElementById("add-toggle");
@@ -666,7 +588,7 @@
 
   function init() {
     var today = jstToday();
-    state.lang = readLang();
+    state.lang = "ja";
     state.month = today.m;
     loadMine();
     bind();

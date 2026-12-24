@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,28 +7,27 @@
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <title>오시스테 — 공연 일정으로 이동</title>
+  <title>推しステ — 公演スケジュールへ移動</title>
   <meta name="robots" content="index,follow">
   <meta http-equiv="refresh" content="0; url=idol-stay.html">
   <link rel="canonical" href="https://oshiste.com/idol-stay.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oshiste.com/idol-stay.html">
-  <meta property="og:title" content="오시스테 — 공연 일정으로 이동">
+  <meta property="og:title" content="推しステ — 公演スケジュールへ移動">
   <meta property="og:image" content="https://oshiste.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE">
+  <meta property="og:image:alt" content="推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image.png">
-  <meta name="twitter:image:alt" content="오시스테 · 推しステ — IDOL · K-POP · LIVE GUIDE">
-  <meta property="og:locale:alternate" content="ja_JP">
-  <meta name="twitter:title" content="오시스테 — 공연 일정으로 이동">
-  <meta name="twitter:description" content="오시스테 — 오사카·간사이 아이돌 공연 일정과 난바 숙소를 한눈에. 공연 캘린더로 바로 이동합니다.">
-  <meta name="author" content="오시스테 (Oshiste)">
-  <meta property="og:description" content="오시스테 — 오사카·간사이 아이돌 공연 일정과 난바 숙소를 한눈에. 공연 캘린더로 바로 이동합니다.">
-  <meta property="og:site_name" content="오시스테 (推しステ)">
-  <meta property="og:locale" content="ko_KR">
-  <meta name="description" content="오시스테 — 오사카·간사이 아이돌 공연 일정과 난바 숙소를 한눈에. 공연 캘린더로 바로 이동합니다.">
+  <meta name="twitter:image:alt" content="推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
+  <meta name="twitter:title" content="推しステ — 公演スケジュールへ移動">
+  <meta name="twitter:description" content="推しステ — 大阪・関西のアイドル公演日程とライブイベント周辺のおすすめ宿をひと目で。公演カレンダーへすぐ移動します。">
+  <meta name="author" content="推しステ (Oshiste)">
+  <meta property="og:description" content="推しステ — 大阪・関西のアイドル公演日程とライブイベント周辺のおすすめ宿をひと目で。公演カレンダーへすぐ移動します。">
+  <meta property="og:site_name" content="推しステ">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="description" content="推しステ — 大阪・関西のアイドル公演日程とライブイベント周辺のおすすめ宿をひと目で。公演カレンダーへすぐ移動します。">
   <style>
     :root { --bg: #FFFDFB; --pink: #F2789B; --mint: #A8E6CF; --ink: #3A2E33; }
     * { box-sizing: border-box; }
@@ -36,7 +35,7 @@
       margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(420px 260px at 85% 0%, rgba(242,120,155,.20), transparent 70%),
                   radial-gradient(380px 240px at 0% 100%, rgba(168,230,207,.35), transparent 72%), var(--bg);
-      color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
       padding: 24px;
     }
     main { max-width: 420px; width: 100%; text-align: center; }
@@ -46,13 +45,12 @@
     .go { display: block; padding: 14px 18px; border-radius: 16px; font-weight: 700; font-size: 16px;
       text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--pink), #FF9DB8);
       box-shadow: 0 10px 22px rgba(196,61,104,.22); margin-bottom: 10px; }
-    .go.ja { color: var(--ink); background: linear-gradient(135deg, var(--mint), #D9F7EC); box-shadow: 0 8px 18px rgba(60,150,120,.16); }
     .go:focus-visible { outline: 3px solid #7FD7BE; outline-offset: 2px; }
   </style>
   <!-- OSHISTE_STATIC_JSONLD_START:index -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 난바 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/#webpage","url":"https://oshiste.com/","name":"오시스테 — 공연 일정으로 이동","description":"오시스테 — 오사카·간사이 아이돌 공연 일정과 난바 숙소를 한눈에. 공연 캘린더로 바로 이동합니다.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"推しステ","alternateName":["推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":"ja","description":"大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を1ページで照らし合わせる公演・宿ガイド"},{"@type":"WebPage","@id":"https://oshiste.com/#webpage","url":"https://oshiste.com/","name":"推しステ — 公演スケジュールへ移動","description":"推しステ — 大阪・関西のアイドル公演日程とライブイベント周辺のおすすめ宿をひと目で。公演カレンダーへすぐ移動します。","inLanguage":"ja","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"}}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:index -->
-  <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
+  <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7CJCNWMYN"></script>
   <script type="text/javascript">
@@ -64,11 +62,10 @@
 </head>
 <body>
   <main>
-    <img class="mark" src="assets/oshiste-mark.png" alt="오시스테">
-    <h1 lang="ko">오시스테</h1>
-    <p lang="ja">推しステの公演スケジュールへ移動します。</p>
-    <a class="go" href="idol-stay.html" lang="ko">오시스테 공연 일정 보러 가기 →</a>
-    <a class="go ja" href="idol-stay.html" lang="ja">推しステ 公演スケジュールを見る →</a>
+    <img class="mark" src="assets/oshiste-mark.png" alt="推しステ">
+    <h1>推しステ</h1>
+    <p>推しステの公演スケジュールへ移動します。</p>
+    <a class="go" href="idol-stay.html">推しステ 公演スケジュールを見る →</a>
   </main>
 </body>
 </html>

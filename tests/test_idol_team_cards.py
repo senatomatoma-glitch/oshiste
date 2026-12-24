@@ -417,7 +417,8 @@ class Batch2ProfileMergeTests(unittest.TestCase):
     def test_unresolved_member_readings_fall_back_to_original_names_safely(self):
         # 天ヶ瀬りあ(いつかの夜に僕たちが、), 瑚々(Qu♡Aly) — 독음 미확정 → nameKo 없음 + membersKo 원문 폴백
         js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
-        self.assertIn("m.nameKo || m.name", js)
+        # 일본어 전용(2026-12-24): 일본어 이름 우선, 없으면 원문 이름으로 폴백
+        self.assertIn("m.name || m.nameKo", js)
         for team_name, member_name in (("いつかの夜に僕たちが、", "天ヶ瀬りあ"), ("Qu♡Aly", "瑚々")):
             key = idol._norm_name(team_name)
             row = self.p_by[key]

@@ -107,23 +107,23 @@ const NOW_1223 = Date.parse('2026-12-22T15:05:00Z');
 const NOW_1222_LATE = Date.parse('2026-12-22T14:59:00Z');  // 2026-12-22 23:59 JST
 const NOW_1223_0000 = Date.parse('2026-12-22T15:00:00Z');  // 2026-12-23 00:00 JST
 
-test('live dday: 자정(JST)이 넘으면 어제 단발 공연은 D-DAY → 종료(종료 스타일)', () => {
+test('live dday: 자정(JST)이 넘으면 어제 단발 공연은 今日開催 → 終了(종료 스타일)', () => {
   const { ctx, cards } = loadTemplateRuntime([
     ['ev-1222', { start: '2026-12-22', end: '2026-12-22' }],
   ]);
   const b = badge(cards[0]);
   ctx.refreshDday(NOW_1222_LATE);
-  assert.equal(b.textContent, 'D-DAY');
+  assert.equal(b.textContent, '今日開催');
   assert.ok(b.classList.contains('live'));
   assert.ok(!b.classList.contains('past'));
   ctx.refreshDday(NOW_1223_0000);
-  assert.equal(b.textContent, '종료');
+  assert.equal(b.textContent, '終了');
   assert.ok(b.classList.contains('past'));
   assert.ok(!b.classList.contains('live'));
   assert.ok(!b.classList.contains('soon'));
 });
 
-test('live dday: JA 는 終了 / 今日開催 · KO 는 종료 / D-DAY', () => {
+test('live dday: 일본어 전용 — 終了 / 今日開催 (data-lang 과 무관)', () => {
   const { ctx, cards, documentElement } = loadTemplateRuntime([
     ['ev-1222', { start: '2026-12-22', end: '2026-12-22' }],
     ['ev-1223', { start: '2026-12-23', end: '2026-12-23' }],
@@ -133,10 +133,11 @@ test('live dday: JA 는 終了 / 今日開催 · KO 는 종료 / D-DAY', () => {
   assert.equal(badge(cards[0]).textContent, '終了');
   assert.equal(badge(cards[1]).textContent, '今日開催');
   assert.ok(badge(cards[1]).classList.contains('live'));
+  // KO 모드 전환은 없다 — 같은 값이 유지된다
   documentElement.setAttribute('data-lang', 'ko');
   ctx.refreshDday(NOW_1223);
-  assert.equal(badge(cards[0]).textContent, '종료');
-  assert.equal(badge(cards[1]).textContent, 'D-DAY');
+  assert.equal(badge(cards[0]).textContent, '終了');
+  assert.equal(badge(cards[1]).textContent, '今日開催');
 });
 
 test('live dday: 앞으로의 공연은 정확한 JST D-N (soon 은 14일 이내)', () => {
@@ -164,11 +165,11 @@ test('live dday: data-end-date 가 없는 단발 공연은 data-date(또는 data
     ['ev-span', { date: '2026-12-22', endDate: '2026-12-25' }],  // 진행 중 다일 공연
   ]);
   ctx.refreshDday(NOW_1223);
-  assert.equal(badge(cards[0]).textContent, '종료');
+  assert.equal(badge(cards[0]).textContent, '終了');
   assert.ok(badge(cards[0]).classList.contains('past'));
-  assert.equal(badge(cards[1]).textContent, 'D-DAY');
-  assert.equal(badge(cards[2]).textContent, '종료');
-  assert.equal(badge(cards[3]).textContent, '진행 중');
+  assert.equal(badge(cards[1]).textContent, '今日開催');
+  assert.equal(badge(cards[2]).textContent, '終了');
+  assert.equal(badge(cards[3]).textContent, '開催中');
   assert.ok(badge(cards[3]).classList.contains('live'));
 });
 
@@ -180,7 +181,7 @@ test('생성 페이지: 실시간 D-Day 스크립트 포함 + 2026.12.22 카드 
   assert.ok(PAGE.includes('function refreshDday'));
   const m = PAGE.match(/<article[^>]*data-id="chika-beyond-20261222".*?<\/article>/s);
   assert.ok(m, 'Alice in, Xmas Wonderland 카드');
-  assert.ok(m[0].includes('<span class="dday past">종료</span>'));
+  assert.ok(m[0].includes('<span class="dday past">終了</span>'));
   assert.ok(m[0].includes('data-start="2026-12-22"'), 'data-start 유지');
   assert.ok(m[0].includes('data-end="2026-12-22"'), '단발 공연 data-end 유지');
 });

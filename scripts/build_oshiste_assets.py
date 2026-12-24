@@ -139,9 +139,9 @@ def make_og_image(out_path: str):
     W, H = 1200, 630
     bold_path = _find_font(FONT_BOLD_CANDIDATES)
     reg_path = _find_font(FONT_REGULAR_CANDIDATES)
-    title = "오시스테 · 推しステ"
-    kicker = "IDOL · K-POP · LIVE GUIDE"
-    sub = "아이돌 공연 일정 × 난바 추천 숙소"
+    title = "推しステ"
+    kicker = "アイドル・K-POP・地下アイドル・ライブガイド"
+    sub = "アイドル公演日程 × ライブイベント周辺のおすすめ宿"
     url_text = "oshiste.com"
     _assert_glyphs(bold_path, [title, kicker])
     _assert_glyphs(reg_path, [sub, url_text])

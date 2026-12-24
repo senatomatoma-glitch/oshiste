@@ -105,7 +105,7 @@ test('pager: 초기 40장 + 더 보기 (N건 남음), 40장씩 펼침 · 제휴 
   assert.equal(cards[39].hidden, false);
   assert.equal(cards[40].hidden, true);
   assert.equal(els.pager.hidden, false);
-  assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
+  assert.equal(els['load-more'].textContent, 'もっと見る (残り60件)');
   // 제휴 스트립은 보이는 카드 기준 4·10·18번째 뒤에 그대로 배치된다
   assert.equal(strips[0].hidden, false);
   assert.equal(strips[0]._afterCard, cards[3]);
@@ -114,7 +114,7 @@ test('pager: 초기 40장 + 더 보기 (N건 남음), 40장씩 펼침 · 제휴 
   assert.equal(els['load-more']._listeners.click.length, 1);
   els['load-more'].dispatch('click');
   assert.equal(visible(), 80);
-  assert.equal(els['load-more'].textContent, '더 보기 (20건 남음)');
+  assert.equal(els['load-more'].textContent, 'もっと見る (残り20件)');
   els['load-more'].dispatch('click');
   assert.equal(visible(), 100);
   assert.equal(els.pager.hidden, true);
@@ -130,7 +130,7 @@ test('pager: 검색 필터가 바뀌면 첫 40장으로 되돌아가고 0건이�
   input.value = 'artist';
   handler();
   assert.equal(cards.filter((c) => !c.hidden).length, 40);
-  assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
+  assert.equal(els['load-more'].textContent, 'もっと見る (残り60件)');
   input.value = 'zzz-nothing';
   handler();
   assert.equal(cards.filter((c) => !c.hidden).length, 0);
@@ -141,21 +141,19 @@ test('pager: 검색 필터가 바뀌면 첫 40장으로 되돌아가고 0건이�
   handler();
   assert.equal(cards.filter((c) => !c.hidden).length, 40);
   assert.equal(els.empty.hidden, true);
-  assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
+  assert.equal(els['load-more'].textContent, 'もっと見る (残り60件)');
 });
 
-test('pager: 언어 라벨 KO/JA + 언어 전환 시 버튼 문구 갱신', () => {
+test('pager: 라벨은 일본어 하나 (일본어 전용 · 한글 0)', () => {
   const { ctx, els, documentElement } = loadTemplateRuntime(100);
-  assert.equal(ctx.pagerLabel(60), '더 보기 (60건 남음)');
-  documentElement.setAttribute('data-lang', 'ja');
   assert.equal(ctx.pagerLabel(60), 'もっと見る (残り60件)');
   ctx.refreshPager();
   assert.equal(els['load-more'].textContent, 'もっと見る (残り60件)');
-  assert.equal(JA.test('더 보기 (60건 남음)'), false);
-  assert.equal(HANGUL.test('もっと見る (残り60件)'), false);
+  assert.equal(HANGUL.test(ctx.pagerLabel(60)), false);
+  // data-lang 을 바꿔도 항상 일본어
   documentElement.setAttribute('data-lang', 'ko');
   ctx.refreshPager();
-  assert.equal(els['load-more'].textContent, '더 보기 (60건 남음)');
+  assert.equal(els['load-more'].textContent, 'もっと見る (残り60件)');
 });
 
 test('생성 페이지: pager·content-visibility·카드 DOM 유지', () => {
@@ -166,7 +164,8 @@ test('생성 페이지: pager·content-visibility·카드 DOM 유지', () => {
   assert.ok(cards.length >= 200);
   assert.ok(PAGE.includes('id="pager"'));
   assert.ok(PAGE.includes('id="load-more"'));
-  assert.ok(PAGE.includes('data-ko="더 보기" data-ja="もっと見る"'));
+  assert.ok(PAGE.includes('>もっと見る</button>'));
+  assert.ok(!PAGE.includes('data-ko='));
   assert.ok(PAGE.includes('const PAGE_SIZE = 40;'));
   assert.ok(PAGE.includes('content-visibility: auto;'));
   assert.ok(PAGE.includes('contain-intrinsic-size: auto 300px;'));

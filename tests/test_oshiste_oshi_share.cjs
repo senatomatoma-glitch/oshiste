@@ -95,17 +95,16 @@ test('team-card.js: 💗 오시 등록 토글이 oshi:v1 JSON 배열을 쓰고 �
   assert.equal(store['oshi:v1'], '[]');
 });
 
-test('team-card.js: 오시 등록/중 버튼 문구가 KO·JA 언어에 맞게 있다', () => {
-  assert.ok(TEAM_CARD.includes('oshiAdd: "💗 오시 등록"'));
-  assert.ok(TEAM_CARD.includes('oshiOn: "💗 오시 중"'));
+test('team-card.js: 오시 등록/중 버튼 문구는 일본어 하나다 (일본어 전용)', () => {
   assert.ok(TEAM_CARD.includes('oshiAdd: "💗 推し登録"'));
   assert.ok(TEAM_CARD.includes('oshiOn: "💗 推し中"'));
   assert.ok(TEAM_CARD.includes('data-oshi-team'));
   assert.ok(TEAM_CARD.includes('tc-oshi-btn'));
-  const koBlock = TEAM_CARD.split('ko: {')[1].split('ja: {')[0];
-  const jaBlock = TEAM_CARD.split('ja: {')[1];
-  for (const m of koBlock.matchAll(/oshi(?:Add|On): "([^"]+)"/g)) assert.equal(JA.test(m[1]), false, m[1]);
-  for (const m of jaBlock.matchAll(/oshi(?:Add|On): "([^"]+)"/g)) assert.equal(HANGUL.test(m[1]), false, m[1]);
+  assert.ok(!TEAM_CARD.includes('ko: {'));
+  assert.equal(HANGUL.test(TEAM_CARD), false);
+  const vals = [...TEAM_CARD.matchAll(/oshi(?:Add|On): "([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(vals.length, 2);
+  for (const v of vals) assert.equal(HANGUL.test(v), false, v);
 });
 
 /* ---------- 2) idol-stay.html 💗 내 오시 바 ---------- */
@@ -158,33 +157,33 @@ test('idol-stay 템플릿/生成页: oshi:v1 · 내 오시 바 · D-Day 라벨 �
     assert.ok(text.includes('if (activeOshi && !(CARD_TEAM_KEYS.get(card) && CARD_TEAM_KEYS.get(card).has(activeOshi))) return false;'), name);
     // 오시 0팀이면 hidden — 초기 마크업에서 숨김
     assert.ok(/<section class="oshi-bar" id="oshi-bar"[^>]*hidden/.test(text), name);
-    // 바 제목/버튼 KO·JA 쌍
-    assert.ok(text.includes('data-ko="💗 내 오시" data-ja="💗 推し"'), name);
-    assert.ok(text.includes('data-ko="+ 오시 추가" data-ja="+ 推し追加"'), name);
+    // 바 제목/버튼은 일본어 하나 (일본어 전용)
+    assert.ok(text.includes('💗 推し</span>'), name);
+    assert.ok(text.includes('>+ 推し追加</button>'), name);
+    assert.ok(!text.includes('data-ko='), name);
   }
 });
 
-test('idol-stay 템플릿 런타임: teamKey 정규화 + 다음 공연 D-Day 라벨(오늘·진행 중·예정 없음)', () => {
+test('idol-stay 템플릿 런타임: teamKey 정규화 + 다음 공연 D-Day 라벨(일본어 고정)', () => {
   assert.equal(rt.normTeam('Mrs. GREEN APPLE'), 'mrsgreenapple');
   assert.equal(rt.normTeam('宇宙∞プラネクシア'), '宇宙プラネクシア');
   assert.equal(rt.normTeam('W.ダブルヴィー'), 'wダブルヴィー');
-  assert.equal(rt.oshiNextLabelFrom([{ start: '2027-01-03', end: '2027-01-03' }], '2026-12-22', false), 'D-12');
   assert.equal(rt.oshiNextLabelFrom([{ start: '2027-01-03', end: '2027-01-03' }], '2026-12-22', true), 'D-12');
+  assert.equal(rt.oshiNextLabelFrom([{ start: '2027-01-03', end: '2027-01-03' }], '2026-12-22', false), 'D-12');
   // 가장 가까운 공연을 고른다
   assert.equal(rt.oshiNextLabelFrom([
     { start: '2027-02-10', end: '2027-02-11' }, { start: '2026-12-31', end: '2026-12-31' }
-  ], '2026-12-22', false), 'D-9');
-  assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-22', end: '2026-12-22' }], '2026-12-22', false), 'D-DAY');
-  assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-20', end: '2026-12-23' }], '2026-12-22', false), '진행 중');
+  ], '2026-12-22', true), 'D-9');
+  assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-22', end: '2026-12-22' }], '2026-12-22', true), 'D-DAY');
   assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-20', end: '2026-12-23' }], '2026-12-22', true), '開催中');
-  // 끝난 공연만 → 예정 없음 / 予定なし
-  assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-01', end: '2026-12-10' }], '2026-12-22', false), '예정 없음');
+  // 끝난 공연만 → 予定なし (일본어 전용: 인자와 무관하게 일본어)
   assert.equal(rt.oshiNextLabelFrom([{ start: '2026-12-01', end: '2026-12-10' }], '2026-12-22', true), '予定なし');
-  assert.equal(rt.oshiNextLabelFrom([], '2026-12-22', false), '예정 없음');
   assert.equal(rt.oshiNextLabelFrom([], '2026-12-22', true), '予定なし');
-  // 라벨 언어 순수성
-  assert.equal(JA.test(rt.oshiNextLabelFrom([], '2026-12-22', false)), false);
-  assert.equal(HANGUL.test(rt.oshiNextLabelFrom([], '2026-12-22', true)), false);
+  for (const out of [
+    rt.oshiNextLabelFrom([{ start: '2027-01-03', end: '2027-01-03' }], '2026-12-22', true),
+    rt.oshiNextLabelFrom([{ start: '2026-12-20', end: '2026-12-23' }], '2026-12-22', true),
+    rt.oshiNextLabelFrom([], '2026-12-22', true)
+  ]) assert.equal(HANGUL.test(out), false, out);
 });
 
 /* ---------- 3) planner.html 원정 링크 공유 ---------- */
@@ -219,34 +218,31 @@ test('planner.js: 𝕏 인텐트 URL과 내 찜 보존 병합', () => {
   assert.deepEqual(plain(planner.shareIdsToAdd(['a'], ['a'])), []);
 });
 
-test('planner: 새 공유 문구 KO·JA 언어 순수성 + KR/JA 키 일치', () => {
-  assert.deepEqual(Object.keys(planner.STR.ko).sort(), Object.keys(planner.STR.ja).sort());
+test('planner: 새 공유 문구는 일본어 전용 하나 (한글 0건)', () => {
+  assert.equal(planner.STR.ko, undefined);
+  assert.equal(planner.STR.ja, undefined);
   for (const key of ['shareCopy', 'shareX', 'shareCopied', 'shareFailed', 'shareEmpty',
     'shareTweet', 'shareBadge', 'shareMeta', 'shareBannerTitle', 'shareBannerSub',
     'shareAddBtn', 'shareAdded', 'shareAddedNone']) {
-    const ko = planner.STR.ko[key], ja = planner.STR.ja[key];
-    assert.ok(ko !== undefined && ja !== undefined, key);
-    const koOut = typeof ko === 'function' ? ko(3) : ko;
+    const ja = planner.STR[key];
+    assert.ok(ja !== undefined, key);
     const jaOut = typeof ja === 'function' ? ja(3) : ja;
-    assert.equal(JA.test(koOut), false, `ko.${key}: ${koOut}`);
-    assert.equal(HANGUL.test(jaOut), false, `ja.${key}: ${jaOut}`);
+    assert.equal(HANGUL.test(jaOut), false, `${key}: ${jaOut}`);
   }
-  assert.equal(planner.STR.ko.shareCopied, '복사 완료!');
-  assert.equal(planner.STR.ja.shareCopied, 'コピーしました！');
-  assert.equal(planner.STR.ko.shareAddBtn, '내 플래너에 추가하기');
-  assert.equal(planner.STR.ja.shareAddBtn, 'マイプランナーに追加する');
-  assert.equal(planner.STR.ko.shareBannerTitle, '공유받은 원정 일정');
-  assert.equal(planner.STR.ja.shareBannerTitle, '共有された参戦予定');
+  assert.equal(planner.STR.shareCopied, 'コピーしました！');
+  assert.equal(planner.STR.shareAddBtn, 'マイプランナーに追加する');
+  assert.equal(planner.STR.shareBannerTitle, '共有された参戦予定');
 });
 
 test('planner.html/planner.js: 공유 버튼·배너·토스트·해시 배선', () => {
   const html = read('planner.html');
   assert.ok(html.includes('id="share-copy"'));
-  assert.ok(html.includes('data-ko="🔗 내 원정 링크 복사" data-ja="🔗 参戦予定をシェア"'));
+  assert.ok(html.includes('🔗 参戦予定をシェア'));
   assert.ok(html.includes('id="share-x"'));
-  assert.ok(html.includes('data-ko="𝕏 공유" data-ja="𝕏 シェア"'));
+  assert.ok(html.includes('𝕏 シェア'));
   assert.ok(html.includes('id="share-banner"'));
-  assert.ok(html.includes('data-ko="공유받은 원정 일정" data-ja="共有された参戦予定"'));
+  assert.ok(html.includes('共有された参戦予定'));
+  assert.ok(!html.includes('data-ko='));
   assert.ok(html.includes('id="share-add-btn"'));
   assert.ok(html.includes('id="toast"'));
   for (const needle of ['function parseShareHash', 'function buildShareHash', 'function buildShareUrl',
@@ -275,18 +271,16 @@ test('top.js: favIdsForEvent — 단일/여러 날짜 카드의 eventIds 전부,
   assert.deepEqual(plain(top.favIdsForEvent({ eventId: 'a', dates: [{ eventId: 'a' }, { eventId: 'a' }] })), ['a']);
 });
 
-test('top.js: ★ 찜 문구 KO·JA 언어 순수성 (단일/여러 일정)', () => {
+test('top.js: ★ 찜 문구는 일본어 전용 하나 (한글 0건)', () => {
+  assert.equal(top.STR.ko, undefined);
+  assert.equal(top.STR.ja, undefined);
   for (const key of ['fav', 'faved', 'favMulti', 'favedMulti', 'favAria', 'favAriaOn', 'favAriaMulti', 'favAriaMultiOn']) {
-    const ko = top.STR.ko[key], ja = top.STR.ja[key];
-    const koOut = typeof ko === 'function' ? (key.endsWith('Multi') || key.endsWith('MultiOn') ? ko('팀', 3) : ko('팀')) : ko;
+    const ja = top.STR[key];
     const jaOut = typeof ja === 'function' ? (key.endsWith('Multi') || key.endsWith('MultiOn') ? ja('チーム', 3) : ja('チーム')) : ja;
-    assert.equal(JA.test(koOut), false, `ko.${key}: ${koOut}`);
-    assert.equal(HANGUL.test(jaOut), false, `ja.${key}: ${jaOut}`);
+    assert.equal(HANGUL.test(jaOut), false, `${key}: ${jaOut}`);
   }
-  assert.equal(top.STR.ko.fav, '☆ 찜');
-  assert.equal(top.STR.ja.fav, '☆ 保存');
-  assert.equal(top.STR.ko.favedMulti(3), '★ 찜 3일정');
-  assert.equal(top.STR.ja.favedMulti(3), '★ 保存 3日程');
+  assert.equal(top.STR.fav, '☆ 保存');
+  assert.equal(top.STR.favedMulti(3), '★ 保存 3日程');
 });
 
 test('top.js/top.html: ☆ 찜 버튼·aria-pressed·fav:<id>·내 원정 보기 배선', () => {
@@ -296,7 +290,8 @@ test('top.js/top.html: ☆ 찜 버튼·aria-pressed·fav:<id>·내 원정 보기
   }
   const html = read('top.html');
   assert.ok(html.includes('href="planner.html"'));
-  assert.ok(html.includes('data-ko="🗓️ 내 원정 보기" data-ja="🗓️ 参戦予定を見る"'));
+  assert.ok(html.includes('🗓️ 参戦予定を見る'));
+  assert.ok(!html.includes('data-ko='));
   assert.ok(read('assets/top.css').includes('.fav-btn'));
 });
 

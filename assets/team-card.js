@@ -1,115 +1,65 @@
-/* 오시스테(推しステ) 출연진 프로필 카드 모달
- * - 공연 카드 안의 출연 칩(.act-chip.team-link[data-team]) 클릭 시 바텀시트 모달 표시
- * - data/idol_teams.json을 클릭 시 1회 fetch 후 메모리 캐시
- * - 사진 없음/로드 실패 → 그라데이션 이니셜 아바타로 자동 폴백
+/* 推しステ 出演チームのプロフィールカードモーダル（日本語専用）
+ * - 公演カード内の出演チップ(.act-chip.team-link[data-team])をクリックするとボトムシートのモーダルを表示
+ * - data/idol_teams.json はクリック時に1回だけ fetch してメモリにキャッシュ
+ * - 写真なし／読み込み失敗 → グラデーションのイニシャルアバターへ自動フォールバック
  */
 (function () {
   "use strict";
 
   var DATA_URL = "data/idol_teams.json";
-  // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
+  // 代表曲の公式MV・公式ライブ映像(data/team_videos.json) — モーダルを開いた時だけ1回 lazy fetch。
   var VIDEOS_URL = "data/team_videos.json";
   var YT_EMBED = "https://www.youtube-nocookie.com/embed/";
-  // 팀·공연 정보 제공(제보) 폼 — JA·KO 분리.
-  var SUBMIT_FORM_URLS = {
-    ja: "https://docs.google.com/forms/d/e/1FAIpQLSfGY_mfImCZCNV07A-0_dr1XdZcYJvfKLwjx_r_TARjZhWDHw/viewform",
-    ko: "https://docs.google.com/forms/d/e/1FAIpQLSd1yY03unu7jd47t-vM6_wJbeZUxZnGIydfYOcnZ_qrkrmQfg/viewform"
-  };
+  // チーム・公演情報の提供（情報提供）フォーム（日本語）。
+  var SUBMIT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfGY_mfImCZCNV07A-0_dr1XdZcYJvfKLwjx_r_TARjZhWDHw/viewform";
   function submitFormUrl() {
-    return SUBMIT_FORM_URLS[getLang()] || SUBMIT_FORM_URLS.ja;
+    return SUBMIT_FORM_URL;
   }
-  // 아티스트별 오시 게시판 — 승인된 팀이면 게시판으로, 미개설 팀이면 게시판장 신청 안내로 연결.
+  // アーティスト別 推し掲示板 — 承認されたチームは掲示板へ、未開設のチームは管理人申請の案内へつなぐ。
   var BOARDS_URL = "data/oshi_boards.json";
   var BOARD_PAGE = "oshi-board.html";
-  var GENRE_KO = {
-    "ロック": "록",
-    "ガールズロック": "걸즈록",
-    "アイドルロック": "아이돌록",
-    "かわいい系": "귀여운 계",
-    "王道系": "왕도계",
-    "エモ": "에모",
-    "ダンス": "댄스",
-    "ボーカル": "보컬"
-  };
   var LINK_ORDER = ["x", "official", "link", "youtube", "instagram", "tiktok", "shop"];
-  // 💗 오시(최애 팀) 등록 — idol-stay.html 의 내 오시 바와 같은 localStorage 키를 쓴다.
+  // 💗 推し（推しチーム）登録 — idol-stay.html の推しバーと同じ localStorage キーを使う。
   var OSHI_KEY = "oshi:v1";
 
   var I18N = {
-    ko: {
-      kicker: "오시스테 · 출연팀 프로필",
-      loading: "팀 정보를 불러오는 중…",
-      close: "닫기",
-      base: "활동 거점",
-      members: "멤버",
-      memberSection: "👥 멤버",
-      memberX: "X 프로필",
-      count: function (n) { return n + "명"; },
-      cta: "이 팀의 다른 공연 보기",
-      xSearch: "X에서 검색",
-      report: "팀 정보 제보하기",
-      oshiAdd: "💗 오시 등록",
-      oshiOn: "💗 오시 중",
-      oshiToggleAria: function (name, on) { return on ? name + " 오시 해제" : name + " 오시 등록"; },
-      boardOpen: "💬 오시 게시판",
-      boardApply: "👑 게시판장 신청",
-      note: "공개 공식 정보 기준 · 최신 정보는 공식 링크에서 확인해 주세요.",
-      missing: "아직 등록된 공식 프로필 정보가 없어요. 제보해 주시면 반영할게요!",
-      error: "팀 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
-      videoTitle: "🎬 대표곡 미리보기",
-      videoPlay: "여기서 재생",
-      videoOpen: "▶ YouTube에서 열기",
-      videoNote: "클릭하면 이 자리에서 바로 재생돼요. 영상은 YouTube에서 불러와요.",
-      videoKinds: {
-        official_mv: "공식 MV", official_live: "공식 라이브 영상", official_live_mv: "공식 라이브·MV",
-        official_lyric_video: "공식 가사 영상", official_image_movie: "공식 이미지 무비",
-        official_song_video: "공식 영상"
-      },
-      links: {
-        x: "X", official: "공식 사이트", link: "공식 링크", youtube: "YouTube",
-        instagram: "Instagram", tiktok: "TikTok", shop: "공식 숍", other: "링크"
-      },
-      genders: { male: "남성", female: "여성", mixed: "혼성" },
-      categories: { underground: "지하", major: "메이저" },
-      types: { artist: "아티스트", character: "캐릭터", celebrity: "셀럽" }
+
+    kicker: "推しステ・出演チーム",
+    loading: "チーム情報を読み込み中…",
+    close: "閉じる",
+    base: "活動拠点",
+    members: "メンバー",
+    memberSection: "👥 メンバー",
+    memberX: "X プロフィール",
+    count: function (n) { return n + "人"; },
+    cta: "このチームの他の公演を見る",
+    xSearch: "Xで検索",
+    report: "チーム情報を提供",
+    oshiAdd: "💗 推し登録",
+    oshiOn: "💗 推し中",
+    oshiToggleAria: function (name, on) { return on ? name + "の推しを解除" : name + "を推し登録"; },
+    boardOpen: "💬 推し掲示板",
+    boardApply: "👑 管理人に申請",
+    note: "公開公式情報をもとに掲載・最新情報は公式リンクで確認してください。",
+    missing: "公式プロフィール情報はまだ登録されていません。情報提供お待ちしています！",
+    error: "チーム情報を読み込めませんでした。時間をおいて再度お試しください。",
+    videoTitle: "🎬 代表曲MV",
+    videoPlay: "ここで再生",
+    videoOpen: "▶ YouTubeで開く",
+    videoNote: "クリックするとこの場所で再生されます。動画はYouTubeから読み込みます。",
+    videoKinds: {
+      official_mv: "公式MV", official_live: "公式ライブ映像", official_live_mv: "公式ライブ・MV",
+      official_lyric_video: "公式リリックビデオ", official_image_movie: "公式イメージムービー",
+      official_song_video: "公式動画"
     },
-    ja: {
-      kicker: "推しステ・出演チーム",
-      loading: "チーム情報を読み込み中…",
-      close: "閉じる",
-      base: "活動拠点",
-      members: "メンバー",
-      memberSection: "👥 メンバー",
-      memberX: "X プロフィール",
-      count: function (n) { return n + "人"; },
-      cta: "このチームの他の公演を見る",
-      xSearch: "Xで検索",
-      report: "チーム情報を提供",
-      oshiAdd: "💗 推し登録",
-      oshiOn: "💗 推し中",
-      oshiToggleAria: function (name, on) { return on ? name + "の推しを解除" : name + "を推し登録"; },
-      boardOpen: "💬 推し掲示板",
-      boardApply: "👑 管理人に申請",
-      note: "公開公式情報をもとに掲載・最新情報は公式リンクで確認してください。",
-      missing: "公式プロフィール情報はまだ登録されていません。情報提供お待ちしています！",
-      error: "チーム情報を読み込めませんでした。時間をおいて再度お試しください。",
-      videoTitle: "🎬 代表曲MV",
-      videoPlay: "ここで再生",
-      videoOpen: "▶ YouTubeで開く",
-      videoNote: "クリックするとこの場所で再生されます。動画はYouTubeから読み込みます。",
-      videoKinds: {
-        official_mv: "公式MV", official_live: "公式ライブ映像", official_live_mv: "公式ライブ・MV",
-        official_lyric_video: "公式リリックビデオ", official_image_movie: "公式イメージムービー",
-        official_song_video: "公式動画"
-      },
-      links: {
-        x: "X", official: "公式サイト", link: "公式リンク", youtube: "YouTube",
-        instagram: "Instagram", tiktok: "TikTok", shop: "公式ショップ", other: "リンク"
-      },
-      genders: { male: "男性", female: "女性", mixed: "混成" },
-      categories: { underground: "地下", major: "メジャー" },
-      types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" }
-    }
+    links: {
+      x: "X", official: "公式サイト", link: "公式リンク", youtube: "YouTube",
+      instagram: "Instagram", tiktok: "TikTok", shop: "公式ショップ", other: "リンク"
+    },
+    genders: { male: "男性", female: "女性", mixed: "混成" },
+    categories: { underground: "地下", major: "メジャー" },
+    types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" }
+  
   };
 
   var overlay = null;
@@ -128,14 +78,14 @@
   var langObserver = null;
 
   function getLang() {
-    return document.documentElement.getAttribute("data-lang") === "ja" ? "ja" : "ko";
+    return "ja";
   }
 
   function t() {
-    return I18N[getLang()] || I18N.ko;
+    return I18N;
   }
 
-  /* Python _norm_name 과 같은 규칙: NFKC 소문자 + 문자·숫자만 남김 */
+  /* Python _norm_name と同じ規則: NFKC 小文字＋文字・数字のみ残す */
   function normName(text) {
     try {
       return String(text || "")
@@ -199,8 +149,8 @@
             if (!team || !team.name) continue;
             map.set(normName(team.name), team);
           }
-          // 별칭(aliases)은 정본 레코드로 매칭한다 — 예: 'J.Y. Park (박진영)' 카드 → 'J.Y. Park' 프로필.
-          // 카드 라벨과 같은 이름의 자리표시 행이 있어도 별칭이 이기도록 두 번째 패스에서 덮어쓴다.
+          // 別名(aliases)は正本レコードで照合する — 例: 'J.Y. Park' カード → 'J.Y. Park' プロフィール。
+          // カードラベルと同じ名前のプレースホルダ行があっても別名が優先されるよう、2回目のパスで上書きする。
           for (var j = 0; j < teams.length; j++) {
             var canon = teams[j];
             if (!canon || !Array.isArray(canon.aliases)) continue;
@@ -220,7 +170,7 @@
     return teamsPromise;
   }
 
-  /* 대표곡 영상은 모달을 처음 열 때 1회만 받아 둔다. 실패해도 프로필 카드는 그대로 보인다. */
+  /* 代表曲の映像はモーダルを初めて開いた時に1回だけ取得する。失敗してもプロフィールカードはそのまま表示される。 */
   function loadVideos() {
     if (videoMap) return Promise.resolve(videoMap);
     if (!videosPromise) {
@@ -249,7 +199,7 @@
     return videosPromise;
   }
 
-  /* 오시 게시판 목록(승인된 팀) — 모달을 열 때 1회만 lazy fetch. 실패해도 모달은 그대로. */
+  /* 推し掲示板の一覧（承認されたチーム） — モーダルを開いた時だけ1回 lazy fetch。失敗してもモーダルはそのまま。 */
   function loadBoards() {
     if (boardMap) return Promise.resolve(boardMap);
     if (!boardsPromise) {
@@ -345,7 +295,7 @@
     var lang = getLang();
     var key = oshiKeyOf(name, team);
     var on = isOshiKey(key);
-    var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : ((team && team.name) || name);
+    var displayName = (team && team.name) || name;
     var btn = el("button", "tc-oshi-btn" + (on ? " on" : ""), on ? tr.oshiOn : tr.oshiAdd);
     btn.type = "button";
     btn.setAttribute("data-oshi-team", key);
@@ -457,7 +407,7 @@
     overlay.hidden = false;
     document.documentElement.classList.add("tc-open");
     renderModal();
-    // 레이아웃을 한 번 계산한 뒤 열림 트랜지션을 건다.
+    // レイアウトを一度計算してから開くトランジションを掛ける。
     void overlay.offsetWidth;
     overlay.classList.add("tc-show");
     document.addEventListener("keydown", onKeydown);
@@ -480,17 +430,17 @@
       current.error = true;
       renderModal();
     });
-    // 대표곡 MV/라이브 영상: 모달을 열 때만 1회 lazy fetch. 없거나 실패해도 모달은 그대로.
+    // 代表曲のMV・ライブ映像: モーダルを開いた時だけ1回 lazy fetch。なくても失敗してもモーダルはそのまま。
     loadVideos().then(function (vmap) {
       if (!current || current.name !== requestedName) return;
       current.video = vmap.get(normName(requestedName)) || null;
       if (current.video) renderModal();
-    }).catch(function () { /* 영상 데이터 없이도 프로필 카드는 동작 */ });
-    // 오시 게시판(승인된 팀) 상태: 로드되면 버튼 라벨을 💬 오시 게시판 / 👑 게시판장 신청 으로 갱신.
+    }).catch(function () { /* 映像データがなくてもプロフィールカードは動作する */ });
+    // 推し掲示板（承認されたチーム）の状態: 読み込まれたらボタンラベルを 💬 推し掲示板 / 👑 管理人に申請 に更新する。
     loadBoards().then(function () {
       if (!current || current.name !== requestedName) return;
       if (overlay && !overlay.hidden) renderModal();
-    }).catch(function () { /* 게시판 목록 없이도 모달은 동작 */ });
+    }).catch(function () { /* 掲示板一覧がなくてもモーダルは動作する */ });
   }
 
   function closeTeamCard() {
@@ -518,10 +468,9 @@
 
   function renderHero(team, name, badgesBox) {
     var lang = getLang();
-    var tr = I18N[lang] || I18N.ko;
+    var tr = I18N;
     var hero = el("div", "tc-hero");
-    // KO 모드에서는 일본어 팀명을 한국어 음역(nameKo)으로 보여 준다.
-    var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : name;
+    var displayName = name;
 
     var ava = el("div", "tc-ava");
     var photo = team ? safeUrl(team.photo) : "";
@@ -565,7 +514,7 @@
         c === "underground" ? "tc-badge--under" : "tc-badge--major");
     });
     genres.forEach(function (g) {
-      var label = lang === "ja" ? g : (GENRE_KO[g] || g);
+      var label = g;
       addBadge(badges, label, "tc-badge--genre");
     });
     if (team && team.target_type && tr.types[team.target_type]) {
@@ -636,7 +585,7 @@
     return /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]+$/.test(s) ? s : "";
   }
 
-  /* 🎬 대표곡 미리보기 — 처음엔 가벼운 썸네일 버튼만, 클릭했을 때만 youtube-nocookie iframe 을 붙인다. */
+  /* 🎬 代表曲プレビュー — 最初は軽いサムネイルボタンだけで、クリックした時だけ youtube-nocookie の iframe を付ける。 */
   function renderVideoSection(video, displayName) {
     var tr = t();
     var lang = getLang();
@@ -656,7 +605,7 @@
       var frame = document.createElement("iframe");
       frame.className = "tc-video-frame";
       frame.src = YT_EMBED + vid + "?rel=0";
-      frame.title = (lang === "ja" ? (video.title || displayName) : displayName) + " — " + tr.videoTitle;
+      frame.title = (video.title || displayName) + " — " + tr.videoTitle;
       frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
       frame.setAttribute("allowfullscreen", "");
       frame.setAttribute("loading", "lazy");
@@ -686,8 +635,8 @@
     }
     box.appendChild(stage);
 
-    // JA: 공식 영상 제목 그대로 · KO: 제목에 일본어가 섞이므로 팀 표시명과 영상 종류만 보여 준다.
-    var caption = lang === "ja" ? String(video.title || "") : (displayName + (kind ? " · " + kind : ""));
+    // 公式映像のタイトルをそのまま表示する。
+    var caption = String(video.title || "");
     if (caption) box.appendChild(el("p", "tc-video-caption", caption));
 
     var link = safeYoutubeUrl(video.url);
@@ -705,7 +654,7 @@
   }
 
   function membersView(members, lang) {
-    var countLabel = function (n) { return lang === "ja" ? n + "人" : n + "명"; };
+    var countLabel = function (n) { return n + "人"; };
     if (Array.isArray(members)) {
       var names = members.map(function (x) { return String(x || "").trim(); }).filter(Boolean);
       if (!names.length) return null;
@@ -720,7 +669,7 @@
     return null;
   }
 
-  /* memberProfiles: 멤버 사진·이름·개인 X 링크. 안전한 값만 통과시킨다. */
+  /* memberProfiles: メンバーの写真・名前・個人Xリンク。安全な値だけを通す。 */
   function memberProfilesView(team) {
     var list = (team && Array.isArray(team.memberProfiles)) ? team.memberProfiles : [];
     var out = [];
@@ -743,7 +692,7 @@
   function renderMemberProfiles(team, lang) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
-    var tr = I18N[lang] || I18N.ko;
+    var tr = I18N;
     var box = el("section", "tc-member-profiles");
     box.setAttribute("aria-label", tr.memberSection);
     var head = el("div", "tc-mp-head");
@@ -752,7 +701,7 @@
     box.appendChild(head);
     var grid = el("div", "tc-mp-grid");
     list.forEach(function (m) {
-      var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
+      var display = m.name || m.nameKo;
       var item = el("div", "tc-mp-item");
       var ava = el("div", "tc-mp-ava");
       var img = document.createElement("img");
@@ -819,11 +768,11 @@
     }
 
     var video = current.video || (videoMap ? videoMap.get(normName(name)) : null);
-    var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : name;
+    var displayName = name;
 
-    // 💗 오시 등록 토글 — 팀 프로필 카드 안에서 바로 내 오시로 등록/해제
+    // 💗 推し登録トグル — チームプロフィールカードの中でそのまま推し登録・解除
     body.appendChild(makeOshiToggle(team, name));
-    // 👑 오시 게시판 — 승인된 팀은 게시판으로, 아직이면 게시판장 신청 안내로 연결
+    // 👑 推し掲示板 — 承認されたチームは掲示板へ、まだなら管理人申請の案内へつなぐ
     body.appendChild(makeBoardCta(name));
 
     if (!current.team) {
@@ -836,11 +785,11 @@
       return;
     }
 
-    var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || team.bioJa);
+    var bio = team.bioJa || team.bio;
     if (bio) body.appendChild(el("p", "tc-bio", bio));
 
-    var base = lang === "ja" ? (team.base || team.baseKo) : (team.baseKo || team.base);
-    var memberList = (lang === "ko" && Array.isArray(team.membersKo)) ? team.membersKo : team.members;
+    var base = team.base || "";
+    var memberList = team.members;
     var members = membersView(memberList, lang);
     var memberProfiles = renderMemberProfiles(team, lang);
     if (base || (members && !memberProfiles)) {
@@ -894,13 +843,13 @@
     return btn;
   }
 
-  /* 「이 팀의 다른 공연 보기」: 모달을 닫고 검색창에 팀명을 넣어 바로 필터링 */
+  /* 「このチームの他の公演を見る」: モーダルを閉じて検索欄にチーム名を入れてすぐ絞り込む */
   function viewOtherShows(name) {
     closeTeamCard();
     var input = document.getElementById("search");
     if (!input) return;
 
-    // 페이지 전역 필터 변수 초기화 (모든 예정 공연이 보이도록)
+    // ページ全体のフィルター変数を初期化する（すべての予定公演が見えるように）
     try {
       if (typeof activeCat !== "undefined") activeCat = "all";
       if (typeof activeRegion !== "undefined") activeRegion = "all";
@@ -912,7 +861,7 @@
       if (typeof includeAuto !== "undefined") includeAuto = true;
       if (typeof includeUser !== "undefined") includeUser = true;
       if (typeof activeMonth !== "undefined") activeMonth = "";
-    } catch (err) { /* 페이지 스크립트가 전역을 노출하지 않아도 검색 자체는 동작 */ }
+    } catch (err) { /* ページスクリプトがグローバルを公開しなくても検索自体は動作する */ }
 
     document.querySelectorAll("#cat-filters .chip").forEach(function (c) {
       c.classList.toggle("active", c.getAttribute("data-cat") === "all");
@@ -942,7 +891,7 @@
     }, 80);
   }
 
-  /* 출연 칩 클릭 위임 */
+  /* 出演チップのクリック委譲 */
   document.addEventListener("click", function (e) {
     var chip = e.target && e.target.closest ? e.target.closest(".act-chip.team-link") : null;
     if (!chip) return;
@@ -963,7 +912,7 @@
     openTeamCard(name, chip, fallback);
   });
 
-  /* 「다른 공연 보기」로 월 필터를 비운 뒤 검색어까지 지우면 기본 월 탭으로 복귀 */
+  /* 「他の公演を見る」で月フィルターを空にした後、検索語まで消すと既定の月タブへ戻る */
   function restoreDefaultMonth() {
     var input = document.getElementById("search");
     if (!input || input.value.trim()) return;
@@ -982,7 +931,7 @@
         }
         if (typeof syncFavsAndFilter === "function") syncFavsAndFilter();
       }
-    } catch (err) { /* 페이지 스크립트 전역에 접근할 수 없으면 기존 동작 유지 */ }
+    } catch (err) { /* ページスクリプトのグローバルにアクセスできなければ既存の動作を維持 */ }
   }
 
   function initSearchMonthRestore() {

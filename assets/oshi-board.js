@@ -1,108 +1,65 @@
-/* 오시스테(推しステ) — 아티스트별 오시 게시판 (oshi-board.html)
- * - data/oshi_boards.json: 승인된 게시판장 신청(status=승인) + 공개/고정 글만 담긴 정적 JSON.
- * - KO/JA 완전 분리: data-ko/data-ja(정적) + I18N(동적). KO에는 일본어 0, JA에는 한글 0.
- * - ?team=<teamKey> 로 팀별 게시판 뷰. 미개설 팀이면 "아직 개설 전이에요 → 첫 게시판장 신청하기".
+/* 推しステ — アーティスト別 推し掲示板 (oshi-board.html)
+ * - data/oshi_boards.json: 承認された管理人申請(status=承認)＋公開/固定の投稿だけの静的JSON。
+ * - 日本語専用（I18N は日本語のみ）。
+ * - ?team=<teamKey> でチーム別掲示板ビュー。未開設チームなら「まだ開設されていません → 最初の管理人に申請する」。
  */
 (function () {
   "use strict";
 
   var DATA_URL = "data/oshi_boards.json";
   var TEAMS_URL = "data/idol_teams.json";
-  var LANG_KEY = "oshiste_lang";
-
-  // 폼 링크 정본(대체값) — config 탭 meta.forms 가 있으면 그걸 우선한다.
+  // フォームリンク正本(代替値) — config タブ meta.forms があればそれを優先する。
   var FORM_DEFAULTS = {
-    apps: {
-      ko: "https://docs.google.com/forms/d/e/1FAIpQLScP-kFF7IjZ8KZqOU6BlRBsIFGWy_QN3296yP6UeAGN8NGpPQ/viewform",
-      ja: "https://docs.google.com/forms/d/e/1FAIpQLSebLmzG6QBgtMFdqgtYjORBGbDrnABgf-WG1--ky2aLzxs69w/viewform"
-    },
-    post: {
-      ko: "https://docs.google.com/forms/d/e/1FAIpQLSeGNmUIiOQKChtOeoCsw5mb9d-ULgb89RUV8K22sB2f9gPWUw/viewform",
-      ja: "https://docs.google.com/forms/d/e/1FAIpQLSc7YlDfICmHQ2O7qObfacAKtKFQTlyKZn2HmbyXuWQvvpLK-w/viewform"
-    }
+    apps: "https://docs.google.com/forms/d/e/1FAIpQLSebLmzG6QBgtMFdqgtYjORBGbDrnABgf-WG1--ky2aLzxs69w/viewform",
+    post: "https://docs.google.com/forms/d/e/1FAIpQLSc7YlDfICmHQ2O7qObfacAKtKFQTlyKZn2HmbyXuWQvvpLK-w/viewform"
   };
 
-  // 인기 팀 바로 신청 링크 (게시판 0건일 때). nameKo 는 data/idol_teams.json 의 nameKo 와 같은 값.
+  // 人気チームへのすぐ申請リンク（掲示板0件のとき）。
   var POPULAR = [
-    { nameJa: "ディノゾール", nameKo: "디노조루" },
-    { nameJa: "みありー", nameKo: "미아리" },
-    { nameJa: "超★NOVA24’", nameKo: "초★NOVA24’" },
-    { nameJa: "宇宙∞プラネクシア", nameKo: "우추우∞푸라네쿠시아" },
-    { nameJa: "妖狐繚乱", nameKo: "요코료란" },
-    { nameJa: "キラピュアップ", nameKo: "키라퓨압푸" }
+    { nameJa: "ディノゾール" },
+    { nameJa: "みありー" },
+    { nameJa: "超★NOVA24’" },
+    { nameJa: "宇宙∞プラネクシア" },
+    { nameJa: "妖狐繚乱" },
+    { nameJa: "キラピュアップ" }
   ];
 
   var I18N = {
-    ko: {
-      docTitle: "오시스테 · 아티스트별 오시 게시판",
-      metaDesc: "오시스테 아티스트별 오시 게시판 — 팀별 팬 게시판을 게시판장이 직접 열고 응원·후기·정보·질문을 나누는 곳. 게시판장 신청도 여기서.",
-      langBtn: "JA",
-      langAria: "언어 전환",
-      loading: "불러오는 중…",
-      crownBoard: "👑 게시판장",
-      manager: "👑 게시판장",
-      notice: "📢 공지",
-      postCount: function (n) { return "글 " + n + "건"; },
-      pinnedCount: function (n) { return "📌 고정 " + n; },
-      openBoard: "게시판 열기 →",
-      applyCta: "📋 게시판장 신청",
-      kinds: { all: "전체", cheer: "응원", report: "후기", info: "정보", question: "질문", other: "기타" },
-      pinnedBadge: "📌 고정",
-      writeBtn: "✍️ 글쓰기",
-      writeNote: "글은 운영자 확인 뒤 게시판에 표시돼요.",
-      postEmpty: "아직 글이 없어요. 첫 글을 남겨 보세요!",
-      postEmptyFilter: "이 종류의 글이 아직 없어요.",
-      linkLabel: "참고 링크 ↗",
-      unopenedTitle: "아직 개설 전이에요",
-      unopenedDesc: function (team) {
-        return team
-          ? "‘" + team + "’ 게시판은 아직 열리지 않았어요. 첫 게시판장이 되어 직접 열어 보세요!"
-          : "이 팀 게시판은 아직 열리지 않았어요. 첫 게시판장이 되어 직접 열어 보세요!";
-      },
-      unopenedHint: "게시판장이 승인되면 이 주소에서 글 목록을 볼 수 있어요.",
-      applyFirst: "👑 첫 게시판장 신청하기",
-      viewDirectory: "다른 게시판 보기",
-      loadError: "게시판 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
-      retry: "다시 시도",
-      kindLabel: "글 종류 필터"
+
+    docTitle: "推しステ · アーティスト別 推し掲示板",
+    metaDesc: "推しステのアーティスト別「推し掲示板」— チームごとのファン掲示板を管理人がひらき、応援・レポ・情報・質問を交わす場所。管理人申請もこちら。",
+    loading: "読み込み中…",
+    crownBoard: "👑 管理人",
+    manager: "👑 管理人",
+    notice: "📢 お知らせ",
+    postCount: function (n) { return "投稿 " + n + "件"; },
+    pinnedCount: function (n) { return "📌 固定 " + n; },
+    openBoard: "掲示板を開く →",
+    applyCta: "📋 管理人に申請",
+    kinds: { all: "すべて", cheer: "応援", report: "レポ", info: "情報", question: "質問", other: "その他" },
+    pinnedBadge: "📌 固定",
+    writeBtn: "✍️ 投稿する",
+    writeNote: "投稿は運営の確認後に掲示板へ表示されます。",
+    postEmpty: "まだ投稿がありません。最初のひとことを書いてみませんか？",
+    postEmptyFilter: "この種類の投稿はまだありません。",
+    linkLabel: "参考リンク ↗",
+    unopenedTitle: "まだ開設されていません",
+    unopenedDesc: function (team) {
+      return team
+        ? "「" + team + "」の掲示板はまだ開いていません。最初の管理人になって開いてみませんか？"
+        : "このチームの掲示板はまだ開いていません。最初の管理人になって開いてみませんか？";
     },
-    ja: {
-      docTitle: "推しステ · アーティスト別 推し掲示板",
-      metaDesc: "推しステのアーティスト別「推し掲示板」— チームごとのファン掲示板を管理人がひらき、応援・レポ・情報・質問を交わす場所。管理人申請もこちら。",
-      langBtn: "KO",
-      langAria: "言語切替",
-      loading: "読み込み中…",
-      crownBoard: "👑 管理人",
-      manager: "👑 管理人",
-      notice: "📢 お知らせ",
-      postCount: function (n) { return "投稿 " + n + "件"; },
-      pinnedCount: function (n) { return "📌 固定 " + n; },
-      openBoard: "掲示板を開く →",
-      applyCta: "📋 管理人に申請",
-      kinds: { all: "すべて", cheer: "応援", report: "レポ", info: "情報", question: "質問", other: "その他" },
-      pinnedBadge: "📌 固定",
-      writeBtn: "✍️ 投稿する",
-      writeNote: "投稿は運営の確認後に掲示板へ表示されます。",
-      postEmpty: "まだ投稿がありません。最初のひとことを書いてみませんか？",
-      postEmptyFilter: "この種類の投稿はまだありません。",
-      linkLabel: "参考リンク ↗",
-      unopenedTitle: "まだ開設されていません",
-      unopenedDesc: function (team) {
-        return team
-          ? "「" + team + "」の掲示板はまだ開いていません。最初の管理人になって開いてみませんか？"
-          : "このチームの掲示板はまだ開いていません。最初の管理人になって開いてみませんか？";
-      },
-      unopenedHint: "管理人が承認されると、このページで投稿の一覧が見られるようになります。",
-      applyFirst: "👑 最初の管理人に申請する",
-      viewDirectory: "他の掲示板を見る",
-      loadError: "掲示板の情報を読み込めませんでした。少し時間をおいて再度お試しください。",
-      retry: "もう一度試す",
-      kindLabel: "投稿の種類フィルター"
-    }
+    unopenedHint: "管理人が承認されると、このページで投稿の一覧が見られるようになります。",
+    applyFirst: "👑 最初の管理人に申請する",
+    viewDirectory: "他の掲示板を見る",
+    loadError: "掲示板の情報を読み込めませんでした。少し時間をおいて再度お試しください。",
+    retry: "もう一度試す",
+    kindLabel: "投稿の種類フィルター"
+  
   };
 
   var state = {
-    lang: "ko",
+    lang: "ja",
     data: null,
     forms: {},
     teams: null,
@@ -111,7 +68,7 @@
     error: false
   };
 
-  function T() { return I18N[state.lang] || I18N.ko; }
+  function T() { return I18N; }
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -120,7 +77,7 @@
     return node;
   }
 
-  /* Python board_team_key / team-card.js normName 과 같은 규칙: NFKC 소문자 + 문자·숫자만 */
+  /* Python board_team_key / team-card.js normName と同じ規則: NFKC 小文字＋文字・数字のみ */
   function normName(text) {
     try {
       return String(text || "")
@@ -160,46 +117,25 @@
 
   function formUrl(kind, lang) {
     var f = state.forms || {};
-    var key = kind === "apps" ? (lang === "ja" ? "apps" : "appsKo") : (lang === "ja" ? "post" : "postKo");
-    var v = f[key];
+    var v = f[kind];
     if (typeof v === "string" && /^https:\/\/docs\.google\.com\/forms\//.test(v)) return v;
-    return FORM_DEFAULTS[kind][lang === "ja" ? "ja" : "ko"];
+    return FORM_DEFAULTS[kind];
   }
 
   function teamDisplayName(board) {
     if (!board) return "";
-    if (state.lang === "ja") return board.team || board.teamKey;
-    var mapTeam = state.teams ? state.teams.get(normName(board.team)) : null;
-    if (board.teamKo) return board.teamKo;
-    if (mapTeam && mapTeam.nameKo) return mapTeam.nameKo;
-    if (board.team && !hasJapanese(board.team)) return board.team;
-    return board.teamKey || "팀";
+    return board.team || board.teamKey || "";
   }
 
   /* ---------------- language ---------------- */
   function applyLang() {
-    var lang = state.lang;
-    var tr = T();
-    document.documentElement.setAttribute("data-lang", lang);
-    document.documentElement.setAttribute("lang", lang);
-    document.title = tr.docTitle;
+    document.documentElement.setAttribute("data-lang", "ja");
+    document.documentElement.setAttribute("lang", "ja");
+    document.title = I18N.docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", tr.metaDesc);
-    var btn = document.getElementById("lang-toggle");
-    if (btn) {
-      btn.textContent = tr.langBtn;
-      btn.setAttribute("aria-label", tr.langAria);
-    }
-    document.querySelectorAll("[data-ko]").forEach(function (node) {
-      var v = node.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
-      if (v !== null) node.textContent = v;
-    });
-    document.querySelectorAll("[data-ko-href]").forEach(function (node) {
-      var v = node.getAttribute(lang === "ja" ? "data-ja-href" : "data-ko-href");
-      if (v) node.setAttribute("href", v);
-    });
+    if (md) md.setAttribute("content", I18N.metaDesc);
     document.querySelectorAll(".cta-apply").forEach(function (node) {
-      node.setAttribute("href", formUrl("apps", lang));
+      node.setAttribute("href", formUrl("apps", "ja"));
     });
     render();
   }
@@ -275,7 +211,7 @@
     main.appendChild(mgr);
 
     if (b.intro) main.appendChild(el("p", "bc-intro", b.intro));
-    var notice = lang === "ja" ? b.noticeJa : b.noticeKo;
+    var notice = b.noticeJa;
     if (notice) main.appendChild(el("p", "bc-notice", tr.notice + ": " + notice));
 
     var foot = el("div", "bc-foot");
@@ -298,8 +234,7 @@
     var lang = state.lang;
     POPULAR.forEach(function (item) {
       var key = normName(item.nameJa);
-      var teamObj = state.teams ? state.teams.get(key) : null;
-      var name = lang === "ja" ? item.nameJa : ((teamObj && teamObj.nameKo) || item.nameKo);
+      var name = item.nameJa;
       var row = el("div", "pop-item");
       var teamLink = el("a", "pop-team", name);
       teamLink.href = "oshi-board.html?team=" + encodeURIComponent(key);
@@ -342,12 +277,8 @@
     var teamObj = state.teams ? state.teams.get(key) : null;
     if (!teamObj) teamObj = state.teams ? state.teams.get(normName(key)) : null;
     var name = "";
-    if (teamObj) {
-      if (lang === "ja") name = teamObj.name || "";
-      else name = teamObj.nameKo || (hasJapanese(teamObj.name) ? "" : (teamObj.name || ""));
-    } else if (key && !(lang === "ko" && hasJapanese(key))) {
-      name = key;
-    }
+    if (teamObj) name = teamObj.name || "";
+    else if (key) name = key;
     var card = el("section", "empty-card");
     card.appendChild(el("div", "empty-crown", "👑"));
     card.appendChild(el("h2", "unopened-title", tr.unopenedTitle));
@@ -404,7 +335,7 @@
       badges.appendChild(mgrBadge);
     }
     if (m.nickname) badges.appendChild(el("span", "team-badge nick", m.nickname));
-    var base = lang === "ja" ? (board.baseJa || "") : (board.baseKo || "");
+    var base = board.baseJa || "";
     if (base) badges.appendChild(el("span", "team-badge base", base));
     headMain.appendChild(badges);
     head.appendChild(headMain);
@@ -412,7 +343,7 @@
 
     if (board.intro) hero.appendChild(el("p", "team-intro", board.intro));
     if (board.message) hero.appendChild(el("p", "team-message", "“" + board.message + "”"));
-    var notice = lang === "ja" ? board.noticeJa : board.noticeKo;
+    var notice = board.noticeJa;
     if (notice) hero.appendChild(el("p", "team-notice", tr.notice + ": " + notice));
 
     var actions = el("div", "team-actions");
@@ -429,7 +360,7 @@
       return p.teamKey === board.teamKey;
     });
 
-    // 카테고리 필터 칩
+    // カテゴリフィルターのチップ
     var counts = { all: allPosts.length };
     allPosts.forEach(function (p) {
       var k = p.kind || "other";
@@ -556,7 +487,7 @@
         state.teams = map;
         render();
       })
-      .catch(function () { /* 팀 목록 없이도 게시판은 동작 */ });
+      .catch(function () { /* チーム一覧がなくても掲示板は動作する */ });
   }
 
   function loadAndRender() {
@@ -576,11 +507,6 @@
   }
 
   function init() {
-    try {
-      var saved = localStorage.getItem(LANG_KEY) || localStorage.getItem("pref:lang");
-      if (saved === "ja" || saved === "ko") state.lang = saved;
-    } catch (err) { /* ignore */ }
-
     var team = "";
     try {
       var params = new URLSearchParams(window.location.search);
@@ -591,17 +517,6 @@
     }
     state.teamParam = team || null;
 
-    var toggle = document.getElementById("lang-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        state.lang = state.lang === "ko" ? "ja" : "ko";
-        try {
-          localStorage.setItem(LANG_KEY, state.lang);
-          localStorage.setItem("pref:lang", state.lang);
-        } catch (err) { /* ignore */ }
-        applyLang();
-      });
-    }
     var retry = document.getElementById("directory-retry");
     if (retry) retry.addEventListener("click", loadAndRender);
 
