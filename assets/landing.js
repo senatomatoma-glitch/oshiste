@@ -47,13 +47,29 @@
     document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
       el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
     });
+    document.querySelectorAll("[data-aria-ko][data-aria-ja]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute(lang === "ja" ? "data-aria-ja" : "data-aria-ko"));
+    });
+    document.querySelectorAll("img[data-alt-ko][data-alt-ja]").forEach(function (el) {
+      el.setAttribute("alt", el.getAttribute(lang === "ja" ? "data-alt-ja" : "data-alt-ko"));
+    });
     var body = document.body;
     if (body) {
       var title = lang === "ja" ? body.getAttribute("data-title-ja") : body.getAttribute("data-title-ko");
-      if (title) document.title = title;
       var desc = lang === "ja" ? body.getAttribute("data-desc-ja") : body.getAttribute("data-desc-ko");
-      var md = document.querySelector('meta[name="description"]');
-      if (md && desc) md.setAttribute("content", desc);
+      if (title) {
+        document.title = title;
+        document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (m) {
+          m.setAttribute("content", title);
+        });
+      }
+      if (desc) {
+        var md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute("content", desc);
+        document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(function (m) {
+          m.setAttribute("content", desc);
+        });
+      }
     }
     var lt = document.getElementById("lang-toggle");
     if (lt) lt.textContent = lang === "ja" ? "KO" : "JA";

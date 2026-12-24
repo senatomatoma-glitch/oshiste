@@ -3,6 +3,8 @@
 - 페이지 존재·순서(장르가 먼저, 지역이 뒤) · 고유 title/description/canonical/OG/Twitter/GA4/GSC
 - JSON-LD(CollectionPage + BreadcrumbList + ItemList of MusicEvent)가 실제 공개 데이터(오사카)와 일치
 - KO/ JA 언어 분리: data-ko 에는 일본어 0건 · data-ja 에는 한글 0건 · 기본 표시 본문에도 일본어 0건
+- 토글 실행 후 DOM 상당: JA 모드 표시 텍스트(회장 칩 포함)에 한글 0건 · KO 모드에 일본어 0건 · data-ko/data-ja 중첩 0건
+- 하단 관련 링크: 장르/지역 라벨 그룹 내비 하나만(평면 중복 목록 없음) · 같은 내비 링크는 상단·하단 두 곲만
 - 본문 내부 링크(idol-stay · venues · 회장 가이드 앵커) · 내비 순서 · 푸터 전체 페이지 링크
 - sitemap.xml/robots.txt 반영과 장르 우선순위 · oshiste_sitemap 자동 lastmod 연계
 - thin/doorway 방지: 모든 페이지에 실제 이벤트 1건 이상 · 내부 수집 문구·호실 번호 등 금지 문구 0
@@ -15,6 +17,7 @@ import re
 import sys
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +93,86 @@ def visible_body_text(text: str) -> str:
 def jsonld_of(text: str):
     blocks = LD_RE.findall(text)
     return blocks
+
+
+_VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+              "meta", "param", "source", "track", "wbr"}
+
+
+class _LangDom(HTMLParser):
+    """landing.js applyLang() 를 실행한 뒤의 표시 텍스트를 흥내 낸다.
+
+    - [data-ko][data-ja] 요소는 data-ja(JA) / data-ko(KO) 로 textContent 가 바뀐다.
+    - 그 요소 안쪽에 다른 요소가 들어 있으면 바깥 textContent 가 자식을 지우므로 중첩으로 기록한다.
+    - aria-label 은 data-aria-ko/ja, img alt 는 data-alt-ko/ja 쌍으로 바뀐다.
+    """
+
+    def __init__(self, lang: str):
+        super().__init__(convert_charrefs=True)
+        self.lang = lang
+        self.pair_text = []
+        self.loose_text = []
+        self.aria = []
+        self.alt = []
+        self.nested_pairs = []
+        self.stack = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag in ("script", "style"):
+            self.skip += 1
+            return
+        is_pair = "data-ko" in d and "data-ja" in d
+        if is_pair:
+            if any(p for _, p in self.stack):
+                self.nested_pairs.append((tag, d.get("data-ko", "")))
+            self.pair_text.append(d.get("data-ja" if self.lang == "ja" else "data-ko", ""))
+        if "data-aria-ko" in d and "data-aria-ja" in d:
+            self.aria.append(d["data-aria-ja" if self.lang == "ja" else "data-aria-ko"])
+        elif "aria-label" in d:
+            self.aria.append(d["aria-label"])
+        if tag == "img":
+            if "data-alt-ko" in d and "data-alt-ja" in d:
+                self.alt.append(d["data-alt-ja" if self.lang == "ja" else "data-alt-ko"])
+            elif "alt" in d:
+                self.alt.append(d["alt"])
+        if tag not in _VOID_TAGS:
+            self.stack.append((tag, is_pair))
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+            return
+        if tag in _VOID_TAGS:
+            return
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if self.skip or not data.strip():
+            return
+        if any(p for _, p in self.stack):
+            return  # data-ko/data-ja 요소의 안쪽 글자는 토글 때 덮어써진다
+        self.loose_text.append(data)
+
+    @property
+    def text(self) -> str:
+        return "\n".join(self.pair_text + self.loose_text)
+
+
+def simulate_lang(name: str, lang: str) -> _LangDom:
+    sim = _LangDom(lang)
+    sim.feed(body_of(read(name)))
+    return sim
+
+
+def body_attr(text: str, attr: str) -> str:
+    body_tag = re.search(r'<body [^>]*>', text).group(0)
+    m = re.search(r'%s="([^"]*)"' % attr, body_tag)
+    return m.group(1) if m else ""
 
 
 class LandingPageSetTests(unittest.TestCase):
@@ -293,6 +376,12 @@ class LandingLanguageTests(unittest.TestCase):
         self.assertIsNone(HANGUL.search(re.sub(r"/\*[\s\S]*?\*/", "", js)))
         self.assertEqual(idol.public_safety_violations(js), [])
 
+    def test_landing_js_swaps_aria_and_alt_pairs(self):
+        js = read("assets/landing.js")
+        for needle in ('[data-aria-ko][data-aria-ja]', '"aria-label"',
+                       'img[data-alt-ko][data-alt-ja]', '"alt"'):
+            self.assertIn(needle, js, needle)
+
     def test_landing_css_keeps_site_palette_and_fonts(self):
         css = read("assets/landing.css")
         for needle in ("#FFFDFB", "#F2789B", "#A8E6CF", "#4E9C86" if False else "#2E7D64",
@@ -300,6 +389,114 @@ class LandingLanguageTests(unittest.TestCase):
                        ".genre-strip" if False else ".landing-nav", ".ev-card"):
             self.assertIn(needle, css, needle)
         self.assertEqual(idol.public_safety_violations(css), [])
+
+
+class LandingToggleRegressionTests(unittest.TestCase):
+    """2026-12-24 회귀: JA 모드 회장 칩 한글 섞임 · 하단 관련 링크 중복."""
+
+    def test_ja_toggle_simulation_has_zero_hangul_on_all_pages(self):
+        for name in LANDING_FILES:
+            sim = simulate_lang(name, "ja")
+            self.assertEqual(sim.nested_pairs, [], name)
+            text = sim.text
+            self.assertGreater(len(text), 200, name)
+            self.assertIsNone(HANGUL.search(text), (name, HANGUL.findall(text)[:5]))
+            for value in sim.aria + sim.alt:
+                self.assertIsNone(HANGUL.search(value), (name, value))
+            text_src = read(name)
+            for attr in ("data-title-ja", "data-desc-ja"):
+                value = body_attr(text_src, attr)
+                self.assertTrue(value.strip(), (name, attr))
+                self.assertIsNone(HANGUL.search(value), (name, attr, value[:80]))
+
+    def test_ko_toggle_simulation_has_zero_japanese_on_all_pages(self):
+        for name in LANDING_FILES:
+            sim = simulate_lang(name, "ko")
+            self.assertEqual(sim.nested_pairs, [], name)
+            text = sim.text
+            self.assertIsNone(JA.search(text), (name, JA.findall(text)[:5]))
+            for value in sim.aria + sim.alt:
+                self.assertIsNone(JA.search(value), (name, value))
+            text_src = read(name)
+            for attr in ("data-title-ko", "data-desc-ko"):
+                value = body_attr(text_src, attr)
+                self.assertIsNone(JA.search(value), (name, attr, value[:80]))
+
+    def test_venue_chips_toggle_to_japanese_names(self):
+        guides = load_json("data/venue_guides.json")
+        planner = load_json("data/idol_planner_events.json")
+        known_ja = {str(e.get("venueJa") or "").strip() for e in planner["events"]}
+        known_ja |= {str(v.get("nameJa") or "").strip() for v in guides.get("venues") or []}
+        known_ja.discard("")
+        name_pair = re.compile(r'<(?:a|span) [^>]*?data-ko="([^"]*)" data-ja="([^"]*)"[^>]*>([^<]*)</(?:a|span)>')
+        seen_chips = 0
+        for name in LANDING_FILES:
+            text = read(name)
+            m = re.search(r'<ul class="venue-chips">([\s\S]*?)</ul>', text)
+            if not m:
+                # 회장 칩 섹션은 장르·지역 페이지에만 있고, 회장 가이드·오늘 페이지에는 없다
+                self.assertIn(landing.LANDING_PAGE_BY_FILE[name]["kind"], ("venue", "today"), name)
+                continue
+            chips = re.findall(r'<li class="venue-chip">([\s\S]*?)</li>', m.group(1))
+            self.assertGreaterEqual(len(chips), 1, name)
+            for chip in chips:
+                seen_chips += 1
+                pm = name_pair.match(chip)
+                self.assertIsNotNone(pm, (name, chip[:120]))
+                ko, ja, shown = pm.groups()
+                self.assertTrue(ko.strip() and ja.strip(), (name, chip[:120]))
+                self.assertEqual(shown, ko, (name, chip[:120]))
+                self.assertIsNone(JA.search(ko), (name, ko))
+                self.assertIsNone(HANGUL.search(ja), (name, ko, ja))
+                self.assertIn(ja, known_ja, (name, ko, ja))
+            self.assertEqual(m.group(1).count('class="venue-cnt" data-ko="'), len(chips), name)
+        self.assertGreater(seen_chips, 30)
+
+    def test_osaka_kpop_venue_chips_from_live_capture_are_japanese(self):
+        text = read("osaka-kpop.html")
+        for ko, ja in (("교세라돔 오사카", "京セラドーム大阪"),
+                       ("고릴라 홀 오사카", "GORILLA HALL OSAKA"),
+                       ("그랜드 큐브 오사카", "グランキューブ大阪（大阪国際会議場）"),
+                       ("얀마 스타디움 나가이", "ヤンマースタジアム長居")):
+            self.assertIn('data-ko="%s" data-ja="%s"' % (ko, ja), text, ko)
+        sim = simulate_lang("osaka-kpop.html", "ja")
+        for ja in ("京セラドーム大阪", "GORILLA HALL OSAKA", "グランキューブ大阪（大阪国際会議場）",
+                   "ヤンマースタジアム長居"):
+            self.assertIn(ja, sim.text, ja)
+            self.assertGreaterEqual(sim.text.count(ja), 2, ja)  # 회장 칩 + 카드/문단에도 보인다
+
+    def test_related_section_has_single_labeled_nav_without_duplicates(self):
+        nav_hrefs = [it.get("href") or it["file"] for it in list(landing.GENRE_NAV) + list(landing.AREA_NAV)]
+        for name in LANDING_FILES:
+            text = read(name)
+            body = body_of(text)
+            self.assertNotIn("related-chips", body, name)  # 평면 중복 칩 목록 제거
+            related = body.split('id="related"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('id="nav-genre-bottom"', related, name)
+            self.assertIn('id="nav-area-bottom"', related, name)
+            self.assertLess(related.index('id="nav-genre-bottom"'),
+                            related.index('id="nav-area-bottom"'), name)
+            hrefs = re.findall(r'<a [^>]*href="([^"]+)"', related)
+            self.assertEqual(len(hrefs), len(set(hrefs)), (name, hrefs))  # 관련 링크 중복 0
+            self.assertEqual(hrefs, nav_hrefs, name)  # 모든 장르·지역 링크가 딱 한 번씩, 장르 먼저
+            for needle in ('data-ja="すべて"', 'data-ja="アニメ・2.5D"', 'data-ja="推し活"',
+                           'data-ja="アメリカ村 BEYOND"', 'data-ja="今日・週末"'):
+                self.assertIn(needle, related, (name, needle))
+            # 같은 내비 링크는 상단 내비 + 하단 관련 링크, 두 곳에만 나온다
+            for href in nav_hrefs:
+                self.assertEqual(body.count('href="%s"' % href), 2, (name, href))
+            # 상단·하단 내비 id 가 겹치지 않게 페이지 안 id 중복 0
+            ids = re.findall(r'\sid="([^"]+)"', text)
+            dups = sorted({i for i in ids if ids.count(i) > 1})
+            self.assertEqual(dups, [], (name, dups))
+
+    def test_day_head_wraps_date_in_span_so_toggle_keeps_count(self):
+        for name in GENRE_FILES + AREA_FILES + VENUE_FILES:
+            text = read(name)
+            for m in re.finditer(r'<h3 class="day-head">([\s\S]*?)</h3>', text):
+                inner = m.group(1)
+                self.assertTrue(inner.startswith('<span data-ko='), (name, inner[:100]))
+                self.assertIn('<span class="day-cnt" data-ko=', inner, name)
 
 
 class LandingDataBindingTests(unittest.TestCase):

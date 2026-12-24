@@ -503,7 +503,8 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
 
 # --------------------------------------------------------------------------- 공통 조각
 
-def _nav_html(current_file: str) -> str:
+def _nav_html(current_file: str, suffix: str = "") -> str:
+    """장르(1순위) → 지역(2순위) 그룹 내비. suffix 로 상단/하단 id 가 겹치지 않게 한다."""
     def chips(items, cls):
         out = []
         for it in items:
@@ -516,19 +517,23 @@ def _nav_html(current_file: str) -> str:
                 klass, esc(href), attrs, cur, esc(it["label_ko"])))
         return "".join(out)
 
+    nav_cls = "landing-nav bottom" if suffix else "landing-nav"
     return (
-        '<nav class="landing-nav" aria-label="장르별·지역별 공연 페이지">'
-        '<div class="nav-row" id="nav-genre">'
+        '<nav class="%s" data-aria-ko="장르별·지역별 공연 페이지" '
+        'data-aria-ja="ジャンル別・エリア別公演ページ" aria-label="장르별·지역별 공연 페이지">'
+        '<div class="nav-row" id="nav-genre%s">'
         '<span class="nav-lbl" %s>장르</span>'
         '<div class="filter-strip">%s</div>'
         '</div>'
-        '<div class="nav-row" id="nav-area">'
+        '<div class="nav-row" id="nav-area%s">'
         '<span class="nav-lbl" %s>지역</span>'
         '<div class="filter-strip">%s</div>'
         '</div>'
         '</nav>'
     ) % (
+        nav_cls, suffix,
         pa("장르", "ジャンル"), chips(GENRE_NAV, "chip"),
+        suffix,
         pa("지역", "エリア"), chips(AREA_NAV, "chip soft"),
     )
 
@@ -787,7 +792,7 @@ def _upcoming_html(events: list, today: datetime.date, title_ko: str, title_ja: 
     if ongoing:
         rows = "".join(render_card(e, guide_slug) for e in sorted(ongoing, key=_sort_key))
         chunks.append(
-            '<h3 class="day-head" %s>%s<span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
+            '<h3 class="day-head"><span %s>%s</span><span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
             % (pa("진행 중 · " + short_date_ko(today_iso), "開催中・" + short_date_ja(today_iso)),
                esc("진행 중 · " + short_date_ko(today_iso)),
                pa("%d건" % len(ongoing), "%d件" % len(ongoing)), esc("%d건" % len(ongoing)), rows))
@@ -798,23 +803,28 @@ def _upcoming_html(events: list, today: datetime.date, title_ko: str, title_ja: 
         evs = by_day[day_iso]
         rows = "".join(render_card(e, guide_slug) for e in evs)
         chunks.append(
-            '<h3 class="day-head" %s>%s<span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
+            '<h3 class="day-head"><span %s>%s</span><span class="day-cnt" %s>%s</span></h3><div class="ev-list">%s</div>'
             % (pa(short_date_ko(day_iso), short_date_ja(day_iso)), esc(short_date_ko(day_iso)),
                pa("%d건" % len(evs), "%d件" % len(evs)), esc("%d건" % len(evs)), rows))
     return '<section class="day-sec" id="upcoming" aria-labelledby="h-upcoming">%s%s</section>' % (head, "".join(chunks))
 
 
-def _venue_chips_html(top_venues: list, guides_by_name: dict, title_ko: str, title_ja: str) -> str:
+def _venue_chips_html(top_venues: list, guides_by_name: dict, title_ko: str, title_ja: str,
+                     venue_ja_by_ko=None) -> str:
+    """회장 요약 칩. 회장 이름도 data-ko/data-ja 쌍으로 언어 전환한다(JA 칸 한글 0건)."""
+    ja_map = venue_ja_by_ko or {}
     items = []
     for name, cnt in top_venues:
         if not name:
             continue
         guide = guides_by_name.get(name)
         slug = (guide or {}).get("id") or ""
+        name_ja = str(ja_map.get(name) or "").strip() or "会場"
+        attrs = pa(name, name_ja)
         if slug:
-            name_html = '<a href="venues.html#%s">%s</a>' % (esc(slug), esc(name))
+            name_html = '<a href="venues.html#%s" %s>%s</a>' % (esc(slug), attrs, esc(name))
         else:
-            name_html = '<span>%s</span>' % esc(name)
+            name_html = '<span %s>%s</span>' % (attrs, esc(name))
         items.append(
             '<li class="venue-chip">%s<span class="venue-cnt" %s>%s</span></li>'
             % (name_html, pa("%d건" % cnt, "%d件" % cnt), esc("%d건" % cnt))
@@ -828,21 +838,24 @@ def _venue_chips_html(top_venues: list, guides_by_name: dict, title_ko: str, tit
 
 
 def _related_html(current_file: str) -> str:
-    links = []
-    for it in list(GENRE_NAV) + list(AREA_NAV):
-        href = it.get("href") or it["file"]
-        if href == current_file:
-            continue
-        links.append('<a href="%s" %s>%s</a>' % (esc(href), pa(it["label_ko"], it["label_ja"]), esc(it["label_ko"])))
+    """하단 관련 링크 — 장르/지역 라벨 그룹 내비 하나만 둔다(같은 링크를 두 번 나열하지 않는다).
+
+    예전에는 일반 칩 목록(related-chips)과 라벨 그룹 내비가 바로 이어서 중복으로 보였다.
+    라벨 그룹 내비에는 모든 장르 칩(すべて · アニメ・2.5D 포함)과 모든 지역 칩(アメリカ村 BEYOND · 今日・週末 포함)이 있다.
+    """
     return (
         '<section class="day-sec" id="related" aria-labelledby="h-related">'
         '<div class="sec-head"><h2 class="sec-title" id="h-related" %s>다른 장르·지역 공연 보기</h2></div>'
-        '<div class="related-chips">%s</div>'
+        '%s'
         '</section>'
-    ) % (pa("다른 장르·지역 공연 보기", "他のジャンル・エリアの公演を見る"), "".join(links))
+    ) % (
+        pa("다른 장르·지역 공연 보기", "他のジャンル・エリアの公演を見る"),
+        _nav_html(current_file, suffix="-bottom"),
+    )
 
 
 def _stat_row(stats: dict, total_label_ko: str, total_label_ja: str) -> str:
+    # aria-label 은 applyLang 이 data-aria-ko / data-aria-ja 로 바꾼다.
     cards = (
         (total_label_ko, total_label_ja, stats["total"]),
         ("오늘", "今日", stats["today"]),
@@ -855,7 +868,8 @@ def _stat_row(stats: dict, total_label_ko: str, total_label_ja: str) -> str:
             '<div class="stat-card"><span class="stat-k" %s>%s</span>'
             '<span class="stat-v">%d</span><span class="stat-u" %s>%s</span></div>'
             % (pa(k_ko, k_ja), esc(k_ko), val, pa("건", "件"), esc("건")))
-    return '<section class="stat-row" aria-label="규모">%s</section>' % "".join(out)
+    return ('<section class="stat-row" data-aria-ko="규모" data-aria-ja="規模" aria-label="규모">%s</section>'
+            % "".join(out))
 
 
 def _guide_by_name(venue_guides_doc) -> dict:
@@ -1061,7 +1075,8 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
                     '<div class="venue-guide">%s</div></section>'
                     % (pa("회장 안내 · 가는 법", "会場案内・アクセス"), _venue_info_html(guide)))
         else:
-            body_parts.append(_venue_chips_html(stats["top_venues"], guides_by_name, venue_sec_ko, venue_sec_ja))
+            body_parts.append(_venue_chips_html(stats["top_venues"], guides_by_name, venue_sec_ko, venue_sec_ja,
+                                                venue_ja_by_ko=venue_ja_by_ko))
     body_parts.append(_related_html(page["file"]))
 
     # ---------- 조립
@@ -1074,10 +1089,10 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '  <header class="hero">',
         '    <div class="hero-top">',
         '      <div class="hero-brand">',
-        '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">',
+        '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">',
         '        <h1 %s>%s</h1>' % (pa(page["h1_ko"], page["h1_ja"]), esc(page["h1_ko"])),
         '      </div>',
-        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button></div>',
+        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',
         '    </div>',
         '    <p class="hero-sub" %s>%s</p>' % (pa(hero_sub_ko, hero_sub_ja), esc(hero_sub_ko)),
         '    <div class="hero-meta">',
@@ -1088,7 +1103,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '    </div>',
         '  </header>',
         '  ' + _nav_html(page["file"]),
-        '  <section class="landing-intro" aria-label="소개">',
+        '  <section class="landing-intro" data-aria-ko="소개" data-aria-ja="紹介" aria-label="소개">',
         '    <p %s>%s</p>' % (pa(para1_ko, para1_ja), esc(para1_ko)),
         '    <p %s>%s</p>' % (pa(page["para2_ko"], page["para2_ja"]), esc(page["para2_ko"])),
         '  </section>',
@@ -1096,14 +1111,13 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '  <main>',
         "    " + "\n    ".join(body_parts),
         '  </main>',
-        '  ' + _nav_html(page["file"]).replace('class="landing-nav"', 'class="landing-nav bottom"'),
         '  ' + _footer_html(),
         '  <p class="note" %s>기준일: %s · 공연 일정·시각은 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요.</p>' % (
             pa("기준일: %s · 공연 일정·시각은 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요." % fmt_date_ko(today_iso),
                "基準日: %s・公演日・時間は主催者の都合で変わる場合があるので公式ページでご確認ください。" % fmt_date_ja(today_iso)),
             esc(fmt_date_ko(today_iso))),
         '</div>',
-        '<script src="assets/landing.js?v=20261224" defer></script>',
+        '<script src="assets/landing.js?v=20261224b" defer></script>',
         '</body>',
         '</html>',
         '',
