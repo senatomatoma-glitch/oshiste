@@ -85,7 +85,14 @@ class PortalManualTests(unittest.TestCase):
         self.assertTrue({"osaka", "kobe", "tokyo", "other"} <= regs, regs)
         self.assertIn("tokyo", doc.get("regions", []))
         manual = idol.load_portal_manual()
-        upcoming = {e["id"] for e in manual["events"] if e["end"] >= TODAY.isoformat()}
+        # 포털 문서는 수집일 기준 end < 오늘 이벤트를 버린다 — 기준일도 문서 생성일로 맞춰
+        # 날짜가 넘어가도 지난 이벤트 때문에 실패하지 않게 한다.
+        ref_day = TODAY
+        try:
+            ref_day = max(TODAY, datetime.date.fromisoformat(str(doc.get("generatedAt") or "")[:10]))
+        except ValueError:
+            pass
+        upcoming = {e["id"] for e in manual["events"] if e["end"] >= ref_day.isoformat()}
         ids = {e["id"] for e in doc["events"]}
         # 수동 보강 이벤트가 현재 포털 문서에 그대로 살아 있다
         self.assertEqual(len(upcoming - ids), 0)
