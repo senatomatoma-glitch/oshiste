@@ -206,8 +206,14 @@ class TeamVideosDataTests(unittest.TestCase):
             self.assertTrue(t["verified"], t["name"])
             self.assertEqual(t["oembedHttp"], 200, t["name"])
 
-    def test_every_team_key_exists_in_idol_teams(self):
+    def test_every_team_key_is_a_known_team(self):
+        # idol_teams.json 은 앞으로 예정된 공연 라인업에서 만들어지므로, 마지막 공연이 끝난 팀은
+        # 거기서 빠진다(2026-12-24 22:41 동기화에서 LunouirTiara의 12/26 공연 라인업이 비어 들어오자
+        # 누락). 동영상은 검증된 자산이라 지우지 않고, 등록 프로필(idol_team_profiles.json)에
+        # 있으면 알려진 팀으로 본다. 둘 다에 없는 키만 이름 정규화 오류로 잡는다.
         names = {idol._norm_name(t["name"]) for t in self.idol_teams["teams"]}
+        profiles = json.loads(read("data/idol_team_profiles.json")).get("teams") or []
+        names |= {idol._norm_name(t["name"]) for t in profiles}
         missing = [t["name"] for t in self.teams if t["teamKey"] not in names]
         self.assertEqual(missing, [])
         self.assertEqual(idol.public_safety_violations(read("data/team_videos.json")), [])
