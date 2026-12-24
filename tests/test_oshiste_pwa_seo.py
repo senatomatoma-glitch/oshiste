@@ -285,8 +285,7 @@ class InitialRenderOptimizationTests(unittest.TestCase):
             self.assertIn("contain-intrinsic-size: auto 300px;", text, name)
             self.assertIn('id="pager"', text, name)
             self.assertIn('id="load-more"', text, name)
-            self.assertIn('>もっと見る</button>', text, name)
-            self.assertNotIn("data-ko=", text, name)
+            self.assertIn('data-ko="더 보기" data-ja="もっと見る"', text, name)
             self.assertIn("const PAGE_SIZE = 40;", text, name)
             self.assertIn("pageLimit += PAGE_SIZE;", text, name)
             self.assertIn("function refreshPager()", text, name)
@@ -294,11 +293,13 @@ class InitialRenderOptimizationTests(unittest.TestCase):
             self.assertIn("lastFilterKey", text, name)
 
     def test_pager_labels_ko_ja_are_language_pure(self):
-        # 일본어 전용: 「もっと見る」 라벨 하나, 한글 0
-        self.assertIn("もっと見る</button>", self.tpl)
+        for ko, ja in (("더 보기", "もっと見る"),
+                       ("더 보기 (", "もっと見る (残り"),):
+            self.assertIn(ko, self.tpl)
+            self.assertIn(ja, self.tpl)
+        self.assertIn('"더 보기 (" + remaining + "건 남음)"', self.tpl)
         self.assertIn('"もっと見る (残り" + remaining + "件)"', self.tpl)
-        self.assertNotIn("더 보기", self.tpl)
-        self.assertNotIn("건 남음", self.tpl)
+        self.assertIsNone(JA.search("더 보기 (12건 남음)"))
         self.assertIsNone(HANGUL.search("もっと見る (残り12件)"))
 
     def test_generated_page_keeps_all_605_cards_in_dom(self):
@@ -312,12 +313,9 @@ class InitialRenderOptimizationTests(unittest.TestCase):
         self.assertLess(self.page.index('id="pager"'), self.page.index('</body>'))
 
     def test_pager_fires_on_filter_change_and_follows_language_toggle(self):
-        # 필터 상태가 바뀌면 40장으로 되돌리고 버튼 문구를 다시 쓴다(언어 전환 토글은 폐지).
+        # 필터 상태가 바뀌면 40장으로 되돌리고, 언어 전환 때도 버튼 문구를 다시 쓴다.
         self.assertIn("if (filterKey !== lastFilterKey) {\n        lastFilterKey = filterKey;\n        pageLimit = PAGE_SIZE;\n      }", self.tpl)
-        self.assertIn("if (filterKey !== lastFilterKey)", self.tpl)
-        self.assertIn("refreshPager();", self.tpl)
-        self.assertNotIn("lang-toggle", self.tpl)
-        self.assertNotIn("pref:lang", self.tpl)
+        self.assertIn('if (typeof refreshPager === "function") refreshPager();', self.tpl)
         # 기존 동작(제휴 스트립 동적 배치·월별 건수·찜 카운트)은 그대로 남아 있다
         for needle in ("function layoutAffiliateStrips()", "const STRIP_AFTER_POSITIONS = [4, 10, 18];",
                        "updateMonthCounts();\n      updateChipCounts();",
@@ -349,9 +347,9 @@ class JsonLdParseTests(unittest.TestCase):
         self.assertIn("ItemList", types)
         site = next(n for n in graph if n.get("@type") == "WebSite")
         self.assertEqual(site["url"], BASE + "idol-stay.html")
-        self.assertEqual(site["name"], "推しステ")
+        self.assertEqual(site["name"], "오시스테 (Oshiste)")
         self.assertIn("推しステ", site["alternateName"])
-        self.assertEqual(site["inLanguage"], "ja")
+        self.assertEqual(site["inLanguage"], ["ko", "ja"])
 
         lst = next(n for n in graph if n.get("@type") == "ItemList")
         self.assertLessEqual(lst["numberOfItems"], 10)
@@ -378,8 +376,8 @@ class JsonLdParseTests(unittest.TestCase):
             self.assertTrue(ev["startDate"].startswith(real["start"]), eid)
             self.assertTrue(ev["endDate"].startswith(real["end"]), eid)
             self.assertEqual(ev["location"]["@type"], "MusicVenue")
-            self.assertEqual(ev["location"]["name"], real["venueJa"], eid)
-            self.assertEqual(ev["performer"]["name"], real["artistJa"], eid)
+            self.assertEqual(ev["location"]["name"], real["venueKo"], eid)
+            self.assertEqual(ev["performer"]["name"], real["artistKo"], eid)
             self.assertEqual(ev["eventAttendanceMode"],
                              "https://schema.org/OfflineEventAttendanceMode")
             self.assertEqual(ev["eventStatus"], "https://schema.org/EventScheduled")
@@ -394,21 +392,21 @@ class JsonLdParseTests(unittest.TestCase):
         self.assertEqual(len(doc["itemListElement"]), 20)
         self.assertEqual([e["position"] for e in doc["itemListElement"]], list(range(1, 21)))
         self.assertEqual([e["item"]["name"] for e in doc["itemListElement"]],
-                         [v["nameJa"] for v in venues])
+                         [v["nameKo"] for v in venues])
         for entry, real in zip(doc["itemListElement"], venues):
             ev = entry["item"]
             self.assertEqual(ev["@type"], "EventVenue")
             self.assertEqual(ev["url"], real["officialUrl"])
-            self.assertNotIn("alternateName", ev)
+            self.assertEqual(ev["alternateName"], real["nameJa"])
             addr = ev["address"]
             self.assertEqual(addr["@type"], "PostalAddress")
             self.assertEqual(addr["addressCountry"], "JP")
-            m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", real["addressJa"])
+            m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", real["addressKo"])
             if m:
                 self.assertEqual(addr["postalCode"], m.group(1))
                 self.assertEqual(addr["streetAddress"], m.group(2))
             else:
-                self.assertEqual(addr["streetAddress"], real["addressJa"])
+                self.assertEqual(addr["streetAddress"], real["addressKo"])
                 self.assertNotIn("postalCode", addr)
             # 회장 이름·주소는 실제 값 그대로 (가짜 데이터 없음)
             self.assertTrue(ev["name"] and addr["streetAddress"])
@@ -428,24 +426,27 @@ class JsonLdParseTests(unittest.TestCase):
             self.assertEqual(ev["name"], idol._jsonld_event_name(real))
             self.assertTrue(ev["startDate"].startswith(real["start"]), real["eventId"])
             self.assertTrue(ev["endDate"].startswith(real["end"]), real["eventId"])
-            self.assertEqual(ev["location"]["name"], real["venueJa"])
-            self.assertEqual(ev["performer"]["name"], real["artistJa"])
+            self.assertEqual(ev["location"]["name"], real["venueKo"])
+            self.assertEqual(ev["performer"]["name"], real["artistKo"])
             self.assertRegex(ev["startDate"], r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:00\+09:00)?$")
             if real.get("detailUrl"):
                 self.assertEqual(ev["url"], real["detailUrl"])
             else:
                 self.assertNotIn("url", ev)
 
-    def test_json_ld_strings_have_no_hangul(self):
-        # 일본어 전용(2026-12-24): 구조화 데이터 문자열에 한글 0, 일본어 포함
-        for name in ("idol-stay.html", "top.html", "venues.html"):
+    def test_json_ld_ko_strings_have_no_japanese_characters(self):
+        # 한국어 페이지의 구조화 데이터 값에 일본어가 섞이지 않는다(브랜드 alternateName 은 예외).
+        for name in ("idol-stay.html", "top.html"):
             doc = json.loads(self._blocks(name)[0])
-            seen_ja = 0
             for path, s in walk_strings(doc):
-                self.assertIsNone(HANGUL.search(s), (name, path, s))
-                if JA.search(s):
-                    seen_ja += 1
-            self.assertGreater(seen_ja, 3, name)
+                if "alternateName" in path:
+                    continue
+                self.assertIsNone(JA.search(s), (name, path, s))
+        doc = json.loads(self._blocks("venues.html")[0])
+        for path, s in walk_strings(doc):
+            if "alternateName" in path:
+                continue
+            self.assertIsNone(JA.search(s), ("venues", path, s))
 
     def test_public_safety_guard_clean_for_new_pages(self):
         for name in ("idol-stay.html", "venues.html", "top.html", TEMPLATE):

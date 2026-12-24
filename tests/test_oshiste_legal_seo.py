@@ -83,30 +83,28 @@ class LegalPageTests(unittest.TestCase):
         self.assertEqual(self.body.count("<!-- =============================="), 3)
 
     def test_terms_cover_service_nature_anti_resale_and_liability(self):
-        # 일본어 전용(2026-12-24): 조항 본문은 일본어로만 있다
-        self.assertIn("決済を受け取りません", self.html)
+        self.assertIn("결제를 직접 받지 않습니다", self.html)
         self.assertIn("チケット不正転売禁止法", self.html)
-        self.assertIn("無断スクレイピング", self.html)
-        self.assertIn("偽造・虚偽情報", self.html)
-        self.assertIn("外部公演の変更・延期・中止", self.html)
-        self.assertIn("ファン同士の取引", self.html)
-        self.assertIn("第三者が開設した募金", self.html)
-        self.assertIsNone(re.search("[가-힣]", self.html))
+        self.assertIn("무단 스크래핑", self.html)
+        self.assertIn("위조·허위 정보", self.html)
+        self.assertIn("외부 공연의 변경·연기·취소", self.html)
+        self.assertIn("팬 간 거래", self.html)
+        self.assertIn("제3자가 개설한 모금", self.html)
 
     def test_privacy_covers_collection_purpose_private_json_and_affiliate(self):
-        for phrase in ("氏名、住所、郵便番号、電話番号、SNSハンドル", "利用目的",
-                       "公開JSON（data/*.json）", "一切露出しません",
-                       "該当アイドルチーム", "削除を請求することができます",
-                       "提携リンク（PR）", "クッキー", "Klook", "Airalo", "Yesim"):
+        for phrase in ("이름, 주소, 우편번호, 전화번호, SNS 핸들", "이용 목적",
+                       "공개 JSON(data/*.json)", "절대 노출하지 않습니다",
+                       "해당 아이돌 팀", "삭제를 요청할 수 있습니다",
+                       "제휴 링크(PR)", "쿠키", "Klook", "Airalo", "Yesim"):
             self.assertIn(phrase, self.html)
 
     def test_tokushoho_marks_service_as_intake_only_and_no_fake_contact(self):
-        self.assertIn("販売者・決済代行者ではなく、情報・受付の窓口", self.html)
-        self.assertIn("特定商取引法", self.html)
+        self.assertIn("판매자·결제 대행자가 아닌 정보·접수 창구", self.html)
+        self.assertIn("특정상거래법", self.html)
         # Unconfirmed phone number stays a placeholder.
-        self.assertIn("確定後に記載予定", self.html)
-        # Only the user-confirmed public inquiry email is published (JA label + mailto link).
-        self.assertIn("公開お問い合わせメール：", self.html)
+        self.assertIn("확정 후 기재 예정", self.html)
+        # Only the user-confirmed public inquiry email is published (KO/JA label + mailto link).
+        self.assertIn('data-ko="공개 문의 메일:" data-ja="公開お問い合わせメール："', self.html)
         self.assertIn('<a href="mailto:senatomatoma@gmail.com">senatomatoma@gmail.com</a>', self.html)
         # Any other address or extra mailto link would be a made-up/personal contact.
         emails = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", self.html)
@@ -123,12 +121,14 @@ class LegalPageTests(unittest.TestCase):
         self.assertIn("#FFFDFB", self.head)
         self.assertIn("#F2789B", self.head)
         self.assertIn("#A8E6CF", self.head)
-        # 일본어 전용(2026-12-24): 언어 전환 버튼·KO/JA 쌍 속성 없이 일본어만
-        self.assertNotIn('id="lang-toggle"', self.body)
-        self.assertNotIn('data-ko="', self.body)
-        self.assertNotIn('data-ja="', self.body)
-        self.assertIsNone(re.search("[가-힣]", self.html))
-        self.assertGreater(len(re.findall(r'<p[ >]', self.body)), 20)
+        self.assertIn('id="lang-toggle"', self.body)
+        self.assertIn('data-ko="', self.body)
+        self.assertIn('data-ja="', self.body)
+        # Every KO/JA pair must be complete so applyLang never blanks a label.
+        ko = len(re.findall(r'data-ko="[^"]+"', self.body))
+        ja = len(re.findall(r'data-ja="[^"]+"', self.body))
+        self.assertEqual(ko, ja)
+        self.assertGreater(ko, 50)
 
     def test_legal_head_meta(self):
         self.assertIn('<meta name="robots" content="index,follow">', self.head)
@@ -156,17 +156,17 @@ class FooterLinkTests(unittest.TestCase):
         for name in ("shop.html", "groupbuy.html"):
             html = read(name)
             self._assert_legal_links(html)
-            self.assertIn(">利用規約</a>", html)
+            self.assertIn('data-ko="이용약관" data-ja="利用規約"', html)
 
     def test_idol_stay_template_footer_links(self):
         tpl = read("config/idol_stay_template.html")
         self._assert_legal_links(tpl)
-        self.assertIn(">利用規約</a>", tpl)
+        self.assertIn('data-ko="이용약관" data-ja="利用規約"', tpl)
 
     def test_planner_footer_links_and_public_pages_link_to_planner(self):
         planner = read("planner.html")
         self._assert_legal_links(planner)
-        self.assertIn(">利用規約</a>", planner)
+        self.assertIn('data-ko="이용약관" data-ja="利用規約"', planner)
         # 8개 공개 페이지 + idol-stay 템플릿 모두 플래너로 가는 링크가 있다.
         for name in ("config/idol_stay_template.html", "idol-stay.html", "venues.html", "top.html", "board.html",
                      "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html"):
@@ -210,12 +210,13 @@ class HeadMetaTests(unittest.TestCase):
         self.assertIn("#F2789B", read("assets/planner.css"))
         self.assertIn("#A8E6CF", read("assets/planner.css"))
         self.assertIn('src="assets/oshiste-mark.png"', html)
-        self.assertNotIn('id="lang-toggle"', html)
+        self.assertIn('id="lang-toggle"', html)
         self.assertIn('assets/planner.js', html)
         self.assertIn('assets/planner.css', html)
-        self.assertNotIn('data-ko="', html)
-        self.assertIn('<html lang="ja"', html)
-        self.assertIsNone(re.search("[가-힣]", html))
+        ko = len(re.findall(r'data-ko="[^"]+"', html))
+        ja = len(re.findall(r'data-ja="[^"]+"', html))
+        self.assertEqual(ko, ja)
+        self.assertGreater(ko, 15)
         self.assertEqual(idol.public_safety_violations(html), [])
         self.assertEqual(idol.public_safety_violations(read("assets/planner.js")), [])
 
@@ -230,12 +231,13 @@ class HeadMetaTests(unittest.TestCase):
             self.assertIn("#F2789B", css_text)
             self.assertIn("#A8E6CF", css_text)
             self.assertIn('src="assets/oshiste-mark.png"', html)
-            self.assertNotIn('id="lang-toggle"', html)
+            self.assertIn('id="lang-toggle"', html)
             self.assertIn("assets/%s.js" % page.split(".")[0], html)
             self.assertIn(css, html)
-            self.assertNotIn('data-ko="', html)
-            self.assertIn('<html lang="ja"', html)
-            self.assertIsNone(re.search("[가-힣]", html))
+            ko = len(re.findall(r'data-ko="[^"]+"', html))
+            ja = len(re.findall(r'data-ja="[^"]+"', html))
+            self.assertEqual(ko, ja)
+            self.assertGreater(ko, 10)
             self.assertEqual(idol.public_safety_violations(html), [])
             self.assertEqual(idol.public_safety_violations(read("assets/%s.js" % page.split(".")[0])), [])
             for anchor in ("terms", "privacy", "tokushoho"):
@@ -281,10 +283,8 @@ class RobotsSitemapTests(unittest.TestCase):
         self.assertIn('<meta http-equiv="refresh" content="0; url=idol-stay.html">', head)
         self.assertIn('<link rel="canonical" href="%sidol-stay.html">' % BASE, head)
         self.assertIn('<meta name="robots" content="index,follow">', head)
-        # 일본어 전용(2026-12-24): 링크 하나, lang="ja"
-        self.assertIn('href="idol-stay.html"', html)
-        self.assertNotIn('lang="ko"', html)
-        self.assertIsNone(re.search("[가-힣]", html))
+        self.assertIn('href="idol-stay.html" lang="ko"', html)
+        self.assertIn('href="idol-stay.html" lang="ja"', html)
         # 루트/index.html이 robots.txt의 Disallow에 막히지 않아야 한다.
         rules = parse_robots()
         self.assertTrue(robots_allows(rules, "/"))

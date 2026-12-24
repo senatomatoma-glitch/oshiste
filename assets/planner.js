@@ -1,11 +1,11 @@
-/* 推しステ — 参戦予定プランナー (planner.html)
- * 100% ブラウザの localStorage: お気に入りは idol-stay.html と同じキー(fav:<id>)を共有し、
- * チェックリストはこのブラウザにだけ保存される。サーバーへ送る値はない（日本語専用）。
+/* 오시스테 — 내 원정 플래너 (planner.html)
+ * 100% 브라우저 localStorage: 찜은 idol-stay.html 과 같은 키(fav:<id>)를 공유하고,
+ * 체크리스트는 이 브라우저에만 저장된다. 서버로 보내는 값은 없다.
  */
 (function () {
   "use strict";
 
-  /* 公開安全ガード(scripts/sync_idol_stay.py)と同じ理由で、iCal ヘッダー・拡張子は実行時に作る。 */
+  /* 공개 안전 가드(scripts/sync_idol_stay.py)와 같은 이유로 iCal 헤더·확장자는 런타임에 만든다. */
   var ICS_BEGIN = "BEGIN:" + "VCALENDAR";
   var ICS_END = "END:" + "VCALENDAR";
   var ICS_EVENT_BEGIN = "BEGIN:" + "VEVENT";
@@ -15,69 +15,123 @@
   var DAY_MS = 24 * 60 * 60 * 1000;
   var STORAGE_CHECKS = "planner:checks:v1";
   var SHARE_MAX = 30;
+  var LANG_PREF = "pref:lang";
+  var LANG_ALT = "oshiste_lang";
   var CAL_START = "2026-12";
   var CAL_END = "2027-06";
   var CHECK_KEYS = ["ticket", "transit", "stay", "gear", "id", "locker"];
   var CHECK_STR = { ticket: "chkTicket", transit: "chkTransit", stay: "chkStay", gear: "chkGear", id: "chkId", locker: "chkLocker" };
   var WDAYS = {
+    ko: ["일", "월", "화", "수", "목", "금", "토"],
     ja: ["日", "月", "火", "水", "木", "金", "土"]
   };
 
   var STR = {
-
-    docTitle: "推しステ · 参戦予定プランナー",
-    metaDesc: "お気に入りの公演を月間カレンダー・日程重複の注意・参戦チェックリスト・カレンダー保存でまとめて管理できる、推しステの参戦予定プランナー。",
-    ariaLang: "言語切替",
-    favBadge: "★ 保存 ",
-    overlapBadge: "⚠️ 重複注意",
-    overlapTitle: "重複注意",
-    reasonTime: "時間重複",
-    reasonArea: "同時間帯・別地域",
-    reasonDate: "同日2件以上",
-    pairSep: " / ",
-    calPrevAria: "前の月",
-    calNextAria: "次の月",
-    monthUnit: "件",
-    calDayAria: "公演 ",
-    dateLabel: "日程",
-    timeLabel: "時間",
-    venueLabel: "会場",
-    mapLabel: "🗺️ Googleマップ",
-    icsLabel: "📅 カレンダー",
-    checkJump: "✅ チェックリスト",
-    unfavBtn: "★ お気に入り解除",
-    nookPill: "難波連携",
-    alldayTime: "時間未確認",
-    dayTitleSuffix: "の公演",
-    dayEmpty: "この日はお気に入りの公演がないよ。カレンダーの点がある日を押してみてね！",
-    chkTicket: "チケット発券",
-    chkTransit: "新幹線・航空券",
-    chkStay: "宿泊予約",
-    chkGear: "モバイルバッテリー・ペンライト",
-    chkId: "身分証",
-    chkLocker: "コインロッカー確認",
-    chkAddPlaceholder: "自分で項目を追加（例：ペンライトの電池）",
-    chkAddBtn: "追加",
-    chkDelAria: "項目を削除",
-    exportBtn: "📅 お気に入り公演をまとめてカレンダー保存",
-    exportFile: "oshiste-planner",
-    shareCopy: "🔗 参戦予定をシェア",
-    shareX: "𝕏 シェア",
-    shareCopied: "コピーしました！",
-    shareFailed: "リンクをコピーできなかったよ。",
-    shareEmpty: "お気に入りの公演がなくてシェアするリンクがないよ。",
-    shareTweet: function (n) { return "推しステで参戦予定をシェア！🎤 " + n + "件"; },
-    shareBadge: "共有 ",
-    shareMeta: function (n) { return "共有された日程 " + n + "件"; },
-    shareBannerTitle: "共有された参戦予定",
-    shareBannerSub: "リンクで共有されたお気に入りだけを表示するプレビューだよ。作成者の情報は含まれないよ。",
-    shareAddBtn: "マイプランナーに追加する",
-    shareAdded: function (n) { return "マイプランナーに " + n + "件追加したよ！"; },
-    shareAddedNone: "追加できる公演がないよ。"
-  
+    ko: {
+      docTitle: "오시스테 · 내 원정 플래너",
+      metaDesc: "찜한 공연을 월간 달력, 일정 겹침 경고, 원정 체크리스트, 캘린더 저장으로 한 번에 관리하는 오시스테 내 원정 플래너.",
+      ariaLang: "언어 전환",
+      favBadge: "★ 찜 ",
+      overlapBadge: "⚠️ 일정 겹침",
+      overlapTitle: "일정 겹침",
+      reasonTime: "시간 겹침",
+      reasonArea: "같은 시간대 · 다른 지역",
+      reasonDate: "같은 날 2건 이상",
+      pairSep: " / ",
+      calPrevAria: "이전 달",
+      calNextAria: "다음 달",
+      monthUnit: "건",
+      calDayAria: "공연 ",
+      dateLabel: "날짜",
+      timeLabel: "시간",
+      venueLabel: "장소",
+      mapLabel: "📍 지도",
+      icsLabel: "📅 캘린더",
+      checkJump: "✅ 체크리스트",
+      unfavBtn: "★ 찜 해제",
+      nookPill: "난바 연계",
+      alldayTime: "시간 미확인",
+      dayTitleSuffix: " 공연",
+      dayEmpty: "이 날은 찜한 공연이 없어. 달력에서 점이 있는 날짜를 눌러 봐!",
+      chkTicket: "티켓 발권",
+      chkTransit: "신칸센·항공",
+      chkStay: "숙소 예약",
+      chkGear: "보조배터리·펜라이트",
+      chkId: "신분증",
+      chkLocker: "코인락커 확인",
+      chkAddPlaceholder: "직접 항목 추가 (예: 응원봉 배터리)",
+      chkAddBtn: "추가",
+      chkDelAria: "항목 삭제",
+      exportBtn: "📅 찜한 공연 전부 캘린더 저장",
+      exportFile: "oshiste-planner",
+      shareCopy: "🔗 내 원정 링크 복사",
+      shareX: "𝕏 공유",
+      shareCopied: "복사 완료!",
+      shareFailed: "링크를 복사하지 못했어.",
+      shareEmpty: "찜한 공연이 없어 공유할 링크가 없어.",
+      shareTweet: function (n) { return "오시스테에서 내 원정 일정을 공유했어! 🎤 " + n + "건"; },
+      shareBadge: "공유 ",
+      shareMeta: function (n) { return "공유된 일정 " + n + "건"; },
+      shareBannerTitle: "공유받은 원정 일정",
+      shareBannerSub: "링크로 공유된 찜 목록만 보여주는 미리보기야. 작성자 정보는 담기지 않아.",
+      shareAddBtn: "내 플래너에 추가하기",
+      shareAdded: function (n) { return "내 플래너에 " + n + "건 추가했어!"; },
+      shareAddedNone: "추가할 공연이 없어."
+    },
+    ja: {
+      docTitle: "推しステ · 参戦予定プランナー",
+      metaDesc: "お気に入りの公演を月間カレンダー・日程重複の注意・参戦チェックリスト・カレンダー保存でまとめて管理できる、推しステの参戦予定プランナー。",
+      ariaLang: "言語切替",
+      favBadge: "★ 保存 ",
+      overlapBadge: "⚠️ 重複注意",
+      overlapTitle: "重複注意",
+      reasonTime: "時間重複",
+      reasonArea: "同時間帯・別地域",
+      reasonDate: "同日2件以上",
+      pairSep: " / ",
+      calPrevAria: "前の月",
+      calNextAria: "次の月",
+      monthUnit: "件",
+      calDayAria: "公演 ",
+      dateLabel: "日程",
+      timeLabel: "時間",
+      venueLabel: "会場",
+      mapLabel: "🗺️ Googleマップ",
+      icsLabel: "📅 カレンダー",
+      checkJump: "✅ チェックリスト",
+      unfavBtn: "★ お気に入り解除",
+      nookPill: "難波連携",
+      alldayTime: "時間未確認",
+      dayTitleSuffix: "の公演",
+      dayEmpty: "この日はお気に入りの公演がないよ。カレンダーの点がある日を押してみてね！",
+      chkTicket: "チケット発券",
+      chkTransit: "新幹線・航空券",
+      chkStay: "宿泊予約",
+      chkGear: "モバイルバッテリー・ペンライト",
+      chkId: "身分証",
+      chkLocker: "コインロッカー確認",
+      chkAddPlaceholder: "自分で項目を追加（例：ペンライトの電池）",
+      chkAddBtn: "追加",
+      chkDelAria: "項目を削除",
+      exportBtn: "📅 お気に入り公演をまとめてカレンダー保存",
+      exportFile: "oshiste-planner",
+      shareCopy: "🔗 参戦予定をシェア",
+      shareX: "𝕏 シェア",
+      shareCopied: "コピーしました！",
+      shareFailed: "リンクをコピーできなかったよ。",
+      shareEmpty: "お気に入りの公演がなくてシェアするリンクがないよ。",
+      shareTweet: function (n) { return "推しステで参戦予定をシェア！🎤 " + n + "件"; },
+      shareBadge: "共有 ",
+      shareMeta: function (n) { return "共有された日程 " + n + "件"; },
+      shareBannerTitle: "共有された参戦予定",
+      shareBannerSub: "リンクで共有されたお気に入りだけを表示するプレビューだよ。作成者の情報は含まれないよ。",
+      shareAddBtn: "マイプランナーに追加する",
+      shareAdded: function (n) { return "マイプランナーに " + n + "件追加したよ！"; },
+      shareAddedNone: "追加できる公演がないよ。"
+    }
   };
 
-  /* ------------------------------------------------------------------ 日付ユーティリティ */
+  /* ------------------------------------------------------------------ 날짜 유틸 */
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function parseYmd(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
@@ -98,8 +152,9 @@
     var p = parseYmd(iso);
     if (!p) return "";
     var dow = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
-    var w = WDAYS.ja[dow];
-    return p.y + "." + p.m + "." + p.d + "（" + w + "）";
+    var w = WDAYS[lang === "ja" ? "ja" : "ko"][dow];
+    if (lang === "ja") return p.y + "." + p.m + "." + p.d + "（" + w + "）";
+    return p.y + "." + p.m + "." + p.d + "(" + w + ")";
   }
   function formatRange(ev, lang) {
     var s = formatDate(ev && ev.start, lang);
@@ -136,14 +191,14 @@
   }
   function monthTitle(ym, lang) {
     var y = +String(ym).slice(0, 4), m = +String(ym).slice(5, 7);
-    return y + "年" + m + "月";
+    return lang === "ja" ? (y + "年" + m + "月") : (y + "년 " + m + "월");
   }
   function monthChip(ym, lang) {
     var m = +String(ym).slice(5, 7);
-    return m + "月";
+    return lang === "ja" ? (m + "月") : (m + "월");
   }
 
-  /* ------------------------------------------------------------------ 重複判定（純粋関数） */
+  /* ------------------------------------------------------------------ 겹침 판정 (순수 함수) */
   function timeToMinutes(clock) {
     var m = /^(\d{1,2}):(\d{2})$/.exec(String(clock || "").trim());
     if (!m) return null;
@@ -228,7 +283,7 @@
     return Object.keys(out);
   }
 
-  /* ------------------------------------------------------------------ 共有リンク（サーバー保存 0・#share=id1,id2,...） */
+  /* ------------------------------------------------------------------ 공유 링크 (서버 저장 0 · #share=id1,id2,...) */
   function sanitizeShareIds(list) {
     var out = [], seen = {};
     (list || []).forEach(function (id) {
@@ -276,9 +331,9 @@
     return add;
   }
 
-  /* ------------------------------------------------------------------ チェックリスト（純粋＋保存） */
+  /* ------------------------------------------------------------------ 체크리스트 (순수 + 저장) */
   function defaultChecklist(lang) {
-    var t = STR;
+    var t = STR[lang === "ja" ? "ja" : "ko"];
     return CHECK_KEYS.map(function (k) { return { key: k, text: t[CHECK_STR[k]] }; });
   }
   function checksFor(stateChecks, id) {
@@ -309,7 +364,7 @@
     return { done: done, total: total };
   }
 
-  /* ------------------------------------------------------------------ iCal 保存（純粋関数） */
+  /* ------------------------------------------------------------------ iCal 저장 (순수 함수) */
   function icsEscape(text) {
     return String(text == null ? "" : text)
       .replace(/\\/g, "\\\\")
@@ -348,10 +403,13 @@
     return a || t;
   }
   function icsLocalized(ev, lang) {
-    var title = joinSummary(ev.artistJa, ev.tourJa);
-    var loc = ev.venueJa || "";
-    var tm = ev.timeJa || "";
-    var labels = { show: "🎤 公演", venue: "📍 会場", time: "🕒 時間", map: "🔗 地図" };
+    var ja = lang === "ja";
+    var title = joinSummary(ja ? ev.artistJa : ev.artistKo, ja ? ev.tourJa : ev.tourKo);
+    var loc = (ja ? ev.venueJa : ev.venueKo) || "";
+    var tm = (ja ? ev.timeJa : ev.timeKo) || "";
+    var labels = ja
+      ? { show: "🎤 公演", venue: "📍 会場", time: "🕒 時間", map: "🔗 地図" }
+      : { show: "🎤 공연", venue: "📍 회장", time: "🕒 시간", map: "🔗 지도" };
     var lines = [];
     if (title) lines.push(labels.show + ": " + title);
     if (loc) lines.push(labels.venue + ": " + loc);
@@ -361,7 +419,7 @@
   }
   function buildVCalendar(events, lang, nowMs) {
     var lines = [ICS_BEGIN, "VERSION:2.0",
-      "PRODID:-//Oshiste//planner//JA",
+      "PRODID:-//Oshiste//planner//" + (lang === "ja" ? "JA" : "KO"),
       "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
     var stamp = icsUtcStamp(nowMs || Date.now());
     (events || []).forEach(function (ev) {
@@ -382,15 +440,15 @@
     return lines.map(icsFold).join("\r\n");
   }
 
-  /* ------------------------------------------------------------------ イベント表示ヘルパー */
-  function evArtist(ev, lang) { return (ev && ev.artistJa) || ""; }
-  function evTour(ev, lang) { return (ev && ev.tourJa) || ""; }
-  function evVenue(ev, lang) { return (ev && ev.venueJa) || ""; }
-  function evTime(ev, lang) { return (ev && ev.timeJa) || ""; }
-  function evCat(ev, lang) { return (ev && ev.catJa) || ""; }
-  function evRegion(ev, lang) { return (ev && ev.regionJa) || ""; }
+  /* ------------------------------------------------------------------ 이벤트 표시 헬퍼 */
+  function evArtist(ev, lang) { return (ev && (lang === "ja" ? ev.artistJa : ev.artistKo)) || ""; }
+  function evTour(ev, lang) { return (ev && (lang === "ja" ? ev.tourJa : ev.tourKo)) || ""; }
+  function evVenue(ev, lang) { return (ev && (lang === "ja" ? ev.venueJa : ev.venueKo)) || ""; }
+  function evTime(ev, lang) { return (ev && (lang === "ja" ? ev.timeJa : ev.timeKo)) || ""; }
+  function evCat(ev, lang) { return (ev && (lang === "ja" ? ev.catJa : ev.catKo)) || ""; }
+  function evRegion(ev, lang) { return (ev && (lang === "ja" ? ev.regionJa : ev.regionKo)) || ""; }
   function reasonLabel(key) {
-    var t = STR;
+    var t = STR[state.lang] || STR.ko;
     if (key === "time") return t.reasonTime;
     if (key === "area") return t.reasonArea;
     return t.reasonDate;
@@ -401,14 +459,26 @@
     });
   }
 
-  /* ------------------------------------------------------------------ ブラウザ状態 */
+  /* ------------------------------------------------------------------ 브라우저 상태 */
   var state = {
-    lang: "ja", loaded: false,
+    lang: "ko", loaded: false,
     events: [], byId: {}, favEvents: [], plan: null, months: [],
     calMonth: CAL_START, selectedDate: "", checks: {}, today: "",
     shared: false, shareIds: []
   };
 
+  function readLang() {
+    try {
+      var v = localStorage.getItem(LANG_PREF) || localStorage.getItem(LANG_ALT) || "ko";
+      return v === "ja" ? "ja" : "ko";
+    } catch (e) { return "ko"; }
+  }
+  function writeLang(lang) {
+    try {
+      localStorage.setItem(LANG_PREF, lang);
+      localStorage.setItem(LANG_ALT, lang);
+    } catch (e) {}
+  }
   function readFavIds() {
     var ids = [];
     try {
@@ -420,14 +490,23 @@
     return ids;
   }
 
-  function cur() { return STR; }
+  function cur() { return STR[state.lang] || STR.ko; }
 
   function applyLang() {
-    document.documentElement.setAttribute("lang", "ja");
-    document.documentElement.setAttribute("data-lang", "ja");
-    document.title = STR.docTitle;
+    var lang = state.lang;
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("data-lang", lang);
+    document.title = cur().docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", STR.metaDesc);
+    if (md) md.setAttribute("content", cur().metaDesc);
+    var lt = document.getElementById("lang-toggle");
+    if (lt) {
+      lt.textContent = lang === "ja" ? "KO" : "JA";
+      lt.setAttribute("aria-label", cur().ariaLang);
+    }
+    document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
+      el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
+    });
   }
 
   function buildMonths() {
@@ -450,7 +529,7 @@
   }
 
   function refresh(resetSelection) {
-    // #share= リンクがあれば閲覧専用の「共有された参戦予定」プレビューに切り替える。
+    // #share= 링크가 있으면 보기 전용 「공유받은 원정 일정」 미리보기로 전환한다.
     var hashIds = [];
     try { hashIds = parseShareHash(typeof location !== "undefined" ? location.hash : ""); } catch (e) { hashIds = []; }
     state.shareIds = hashIds;
@@ -486,7 +565,7 @@
     var favCountEl = document.getElementById("fav-count");
     if (favCountEl) favCountEl.textContent = state.shared ? (t.shareBadge + state.favEvents.length) : (t.favBadge + state.favEvents.length);
 
-    // 共有された参戦予定バナー／閲覧専用への切り替え
+    // 공유받은 원정 일정 배너 / 보기 전용 전환
     var banner = document.getElementById("share-banner");
     if (banner) banner.hidden = !state.shared;
     if (state.shared) {
@@ -664,7 +743,7 @@
     });
 
     wkEl.innerHTML = "";
-    WDAYS.ja.forEach(function (w, i) {
+    WDAYS[state.lang === "ja" ? "ja" : "ko"].forEach(function (w, i) {
       var s = document.createElement("span");
       s.textContent = w;
       if (i === 0) s.className = "sun";
@@ -852,6 +931,15 @@
   }
 
   function bindEvents() {
+    var langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        state.lang = state.lang === "ja" ? "ko" : "ja";
+        writeLang(state.lang);
+        applyLang();
+        renderAll();
+      });
+    }
     var retry = document.getElementById("retry-btn");
     if (retry) retry.addEventListener("click", function () { loadAndRender(); });
 
@@ -1006,7 +1094,7 @@
   }
 
   function init() {
-    state.lang = "ja";
+    state.lang = readLang();
     state.today = jstTodayStr(Date.now());
     state.checks = loadCheckState();
     applyLang();
@@ -1014,7 +1102,7 @@
     loadAndRender();
   }
 
-  /* テスト（オフライン）から純粋関数にアクセスできるよう公開 */
+  /* 테스트(오프라인)에서 순수 함수에 접근할 수 있게 노출 */
   if (typeof window !== "undefined") {
     window.PlannerCore = {
       STR: STR,

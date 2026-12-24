@@ -1,63 +1,103 @@
-/* 推しステ — 🔥 注目公演 TOP 10 (top.html)
- * data/oshiste_top10.json（公開ルールで自動選定された10件）を読み込んで描画する（日本語専用）。
- * - スコアは会場規模・公式フェスティバル・直近度だけで計算した値（再生数・販売数なし）。
- * - ❤️ 応援状態はブラウザの localStorage(top:cheer:v1) にだけ保存し、サーバーへは送らない。
+/* 오시스테 — 🔥 주목 공연 TOP 10 (top.html)
+ * data/oshiste_top10.json(공개 규칙으로 자동 선정된 10건)을 읽어 렌더한다.
+ * - 점수는 회장 규모·공식 페스티벌·임박도만으로 계산된 값이다(조회수·판매량 없음).
+ * - ❤️ 응원 상태는 브라우저 localStorage(top:cheer:v1)에만 저장하고 서버로 보내지 않는다.
  */
 (function () {
   "use strict";
 
   var DATA_URL = "data/oshiste_top10.json";
   var CHEER_KEY = "top:cheer:v1";
-  // ★ お気に入り — idol-stay.html・planner.html と同じ fav:<id> キーを共有する。
+  // ★ 찜 — idol-stay.html · planner.html 과 같은 fav:<id> 키를 공유한다.
   var FAV_PREFIX = "fav:";
+  var LANG_PREF = "pref:lang";
+  var LANG_ALT = "oshiste_lang";
   var JST_OFFSET_MS = 9 * 60 * 60 * 1000;
   var DAY_MS = 24 * 60 * 60 * 1000;
 
   var WDAYS = {
+    ko: ["일", "월", "화", "수", "목", "금", "토"],
     ja: ["日", "月", "火", "水", "木", "金", "土"]
   };
 
   var STR = {
-
-    docTitle: "推しステ · 🔥 注目公演 TOP 10",
-    metaDesc: "推しステ編集部ピック・これからの大型公演TOP 10。会場規模・公式フェスティバル・直近度だけで公開ルールの点数を付けて選び、❤️応援ボタンで自分の遠征リストに残せます。",
-    ariaLang: "言語切替",
-    criteriaTitle: "📐 選定基準を見る — 架空の再生数なし",
-    criteriaLbl: "公開ルール基準",
-    criteriaCount: function (n, total) { return "候補" + total + "件のうち上位" + n + "件"; },
-    rank: "RANK",
-    score: function (n) { return "スコア " + n; },
-    festival: "公式フェスティバル",
-    dateLbl: "日程",
-    venueLbl: "会場",
-    timeLbl: "時間",
-    allDates: "全日程",
-    cheer: "🤍 応援する",
-    cheered: "❤️ 応援した",
-    cheerAria: function (name) { return name + "を応援する"; },
-    fav: "☆ 保存",
-    faved: "★ 保存",
-    favMulti: function (n) { return "☆ 保存 " + n + "日程"; },
-    favedMulti: function (n) { return "★ 保存 " + n + "日程"; },
-    favAria: function (name) { return name + "を保存する"; },
-    favAriaOn: function (name) { return name + "の保存を解除"; },
-    favAriaMulti: function (name, n) { return name + " 日程" + n + "件をすべて保存する"; },
-    favAriaMultiOn: function (name, n) { return name + " 日程" + n + "件をすべて保存解除"; },
-    schedules: "🎤 公演日程で見る",
-    guide: "🏟️ 会場ガイド",
-    map: "📍 地図",
-    official: "🔗 公式情報 ↗",
-    note: "公開ルールの点数・再生数ではありません",
-    today: "今日",
-    ongoing: "開催中",
-    ended: "終了",
-    dday: function (n) { return "D-" + n; },
-    error: "注目公演の情報を読み込めなかったよ。通信状況を確認して、もう一度試してね。",
-    empty: "今は紹介できる注目公演がありません。"
-  
+    ko: {
+      docTitle: "오시스테 · 🔥 주목 공연 TOP 10",
+      metaDesc: "오시스테 에디터 픽 · 다가오는 대형 공연 TOP 10. 회장 규모·공식 페스티벌·임박도만으로 공개 규칙 점수를 매겨 선정하고, ❤️ 응원 버튼으로 내 원정 목록에 남겨요.",
+      ariaLang: "언어 전환",
+      criteriaTitle: "📐 선정 기준 보기 — 가짜 조회수 없음",
+      criteriaLbl: "공개 규칙 기준",
+      criteriaCount: function (n, total) { return "후보 " + total + "개 중 상위 " + n + "개"; },
+      rank: "RANK",
+      score: function (n) { return "점수 " + n; },
+      festival: "공식 페스티벌",
+      dateLbl: "날짜",
+      venueLbl: "회장",
+      timeLbl: "시간",
+      allDates: "전체 일정",
+      cheer: "🤍 응원하기",
+      cheered: "❤️ 응원했어요",
+      cheerAria: function (name) { return name + " 응원하기"; },
+      fav: "☆ 찜",
+      faved: "★ 찜",
+      favMulti: function (n) { return "☆ 찜 " + n + "일정"; },
+      favedMulti: function (n) { return "★ 찜 " + n + "일정"; },
+      favAria: function (name) { return name + " 찜하기"; },
+      favAriaOn: function (name) { return name + " 찜 해제"; },
+      favAriaMulti: function (name, n) { return name + " 일정 " + n + "개 모두 찜하기"; },
+      favAriaMultiOn: function (name, n) { return name + " 일정 " + n + "개 모두 찜 해제"; },
+      schedules: "🎤 공연 일정에서 보기",
+      guide: "🏟️ 회장 가이드",
+      map: "📍 지도",
+      official: "🔗 공식 정보 ↗",
+      note: "공개 규칙 점수 · 조회수 아님",
+      today: "오늘",
+      ongoing: "개최 중",
+      ended: "종료",
+      dday: function (n) { return "D-" + n; },
+      error: "주목 공연 정보를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      empty: "지금은 소개할 주목 공연이 없어요."
+    },
+    ja: {
+      docTitle: "推しステ · 🔥 注目公演 TOP 10",
+      metaDesc: "推しステ編集部ピック・これからの大型公演TOP 10。会場規模・公式フェスティバル・直近度だけで公開ルールの点数を付けて選び、❤️応援ボタンで自分の遠征リストに残せます。",
+      ariaLang: "言語切替",
+      criteriaTitle: "📐 選定基準を見る — 架空の再生数なし",
+      criteriaLbl: "公開ルール基準",
+      criteriaCount: function (n, total) { return "候補" + total + "件のうち上位" + n + "件"; },
+      rank: "RANK",
+      score: function (n) { return "スコア " + n; },
+      festival: "公式フェスティバル",
+      dateLbl: "日程",
+      venueLbl: "会場",
+      timeLbl: "時間",
+      allDates: "全日程",
+      cheer: "🤍 応援する",
+      cheered: "❤️ 応援した",
+      cheerAria: function (name) { return name + "を応援する"; },
+      fav: "☆ 保存",
+      faved: "★ 保存",
+      favMulti: function (n) { return "☆ 保存 " + n + "日程"; },
+      favedMulti: function (n) { return "★ 保存 " + n + "日程"; },
+      favAria: function (name) { return name + "を保存する"; },
+      favAriaOn: function (name) { return name + "の保存を解除"; },
+      favAriaMulti: function (name, n) { return name + " 日程" + n + "件をすべて保存する"; },
+      favAriaMultiOn: function (name, n) { return name + " 日程" + n + "件をすべて保存解除"; },
+      schedules: "🎤 公演日程で見る",
+      guide: "🏟️ 会場ガイド",
+      map: "📍 地図",
+      official: "🔗 公式情報 ↗",
+      note: "公開ルールの点数・再生数ではありません",
+      today: "今日",
+      ongoing: "開催中",
+      ended: "終了",
+      dday: function (n) { return "D-" + n; },
+      error: "注目公演の情報を読み込めなかったよ。通信状況を確認して、もう一度試してね。",
+      empty: "今は紹介できる注目公演がありません。"
+    }
   };
 
-  var state = { lang: "ja", doc: null, events: [], cheers: {}, today: "" };
+  var state = { lang: "ko", doc: null, events: [], cheers: {}, today: "" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -79,22 +119,31 @@
     if (!a || !b) return null;
     return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / DAY_MS);
   }
-  function formatDate(iso) {
+  function formatDate(iso, lang) {
     var p = parseYmd(iso);
     if (!p) return "";
     var dow = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
-    return p.y + "." + p.m + "." + p.d + "（" + WDAYS.ja[dow] + "）";
+    var w = WDAYS[lang === "ja" ? "ja" : "ko"][dow];
+    if (lang === "ja") return p.y + "." + p.m + "." + p.d + "（" + w + "）";
+    return p.y + "." + p.m + "." + p.d + "(" + w + ")";
   }
-  function formatRange(start, end) {
-    var s = formatDate(start);
-    var e = formatDate(end || start);
+  function formatRange(start, end, lang) {
+    var s = formatDate(start, lang);
+    var e = formatDate(end || start, lang);
     if (!s) return "";
-    if (s === e) return s;
-    // 同じ年・同じ月なら終了日を短く: 2026.12.26（土）– 27（日）
+    if (s === e) {
+      if (lang === "ja") {
+        var p = parseYmd(start);
+        return p.y + "." + p.m + "." + p.d + "（" + WDAYS.ja[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()] + "）";
+      }
+      return s;
+    }
+    // 같은 해·같은 달이면 끝 날짜를 짧게: 2026.12.26(토) – 27(일)
     var ps = parseYmd(start), pe = parseYmd(end || start);
     if (ps && pe && ps.y === pe.y && ps.m === pe.m) {
-      var wd = WDAYS.ja[new Date(Date.UTC(pe.y, pe.m - 1, pe.d)).getUTCDay()];
-      return s + " – " + pe.d + "（" + wd + "）";
+      var wd = WDAYS[lang === "ja" ? "ja" : "ko"][new Date(Date.UTC(pe.y, pe.m - 1, pe.d)).getUTCDay()];
+      if (lang === "ja") return s + " – " + pe.d + "（" + wd + "）";
+      return s + " – " + pe.d + "(" + wd + ")";
     }
     return s + " – " + e;
   }
@@ -107,7 +156,19 @@
     return tr.ended;
   }
 
-  function cur() { return STR; }
+  function cur() { return STR[state.lang] || STR.ko; }
+  function readLang() {
+    try {
+      var v = localStorage.getItem(LANG_PREF) || localStorage.getItem(LANG_ALT) || "ko";
+      return v === "ja" ? "ja" : "ko";
+    } catch (e) { return "ko"; }
+  }
+  function writeLang(lang) {
+    try {
+      localStorage.setItem(LANG_PREF, lang);
+      localStorage.setItem(LANG_ALT, lang);
+    } catch (e) {}
+  }
   function readCheers() {
     try {
       var raw = localStorage.getItem(CHEER_KEY);
@@ -122,7 +183,7 @@
     try { localStorage.setItem(CHEER_KEY, JSON.stringify(state.cheers)); } catch (e) {}
   }
 
-  /* ★ お気に入り — fav:<id>（localStorage 値 "1"）共有ヘルパー */
+  /* ★ 찜 — fav:<id> (localStorage 값 "1") 공유 헬퍼 */
   function favKey(id) { return FAV_PREFIX + String(id || ""); }
   function favIdsForEvent(ev) {
     var out = [], seen = {};
@@ -162,16 +223,26 @@
   }
 
   function applyLang() {
-    document.documentElement.setAttribute("lang", "ja");
-    document.documentElement.setAttribute("data-lang", "ja");
-    document.title = STR.docTitle;
+    var lang = state.lang;
+    var tr = cur();
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("data-lang", lang);
+    document.title = tr.docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", STR.metaDesc);
+    if (md) md.setAttribute("content", tr.metaDesc);
+    var lt = document.getElementById("lang-toggle");
+    if (lt) {
+      lt.textContent = lang === "ja" ? "KO" : "JA";
+      lt.setAttribute("aria-label", tr.ariaLang);
+    }
+    document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
+      el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
+    });
     var cs = document.querySelector("#criteria summary");
-    if (cs) cs.textContent = STR.criteriaTitle;
+    if (cs) cs.textContent = tr.criteriaTitle;
   }
 
-  /* 公開ルールのスコアが「なぜこの点数か」を一行で: 120 + 25 = 145 */
+  /* 공개 규칙 점수에서 '무엇 때문에 이 점수인지'를 한 줄로: 120 + 25 = 145 */
   function scoreParts(ev) {
     var tierBase = { 5: 120, 4: 95, 3: 70, 2: 55, 1: 30 }[ev.tier] || 30;
     var parts = [tierBase];
@@ -189,7 +260,8 @@
     if (!box) return;
     var tr = cur();
     var doc = state.doc || {};
-    var list = doc.criteriaJa || [];
+    var lang = state.lang;
+    var list = (lang === "ja" ? doc.criteriaJa : doc.criteriaKo) || [];
     var html = '<p class="criteria-lbl">' + esc(tr.criteriaLbl) +
       (doc.candidates ? " · " + esc(tr.criteriaCount(state.events.length, doc.candidates)) : "") + "</p><ol>";
     list.forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
@@ -199,12 +271,13 @@
 
   function renderCard(ev) {
     var tr = cur();
-    var name = ev.artistJa || "";
-    var tour = ev.tourJa || "";
-    var venue = ev.venueJa || "";
-    var region = ev.regionJa || "";
-    var tier = ev.tierJa || "";
-    var reasons = ev.reasonsJa || [];
+    var lang = state.lang;
+    var name = lang === "ja" ? (ev.artistJa || ev.artistKo) : (ev.artistKo || ev.artistJa);
+    var tour = lang === "ja" ? (ev.tourJa || "") : (ev.tourKo || "");
+    var venue = lang === "ja" ? (ev.venueJa || ev.venueKo) : (ev.venueKo || ev.venueJa);
+    var region = lang === "ja" ? (ev.regionJa || "") : (ev.regionKo || "");
+    var tier = lang === "ja" ? (ev.tierJa || "") : (ev.tierKo || "");
+    var reasons = (lang === "ja" ? ev.reasonsJa : ev.reasonsKo) || [];
     var cheerId = ev.eventId || "";
     var on = !!state.cheers[cheerId];
     var favIds = favIdsForEvent(ev);
@@ -215,13 +288,13 @@
     var dd = ddayInfo(ev.start, ev.end, state.today, tr);
     var dCls = dd === tr.ended ? "" : " pill-dday";
 
-    var dates = Array.isArray(ev.dates) && ev.dates.length ? ev.dates : [{ start: ev.start, end: ev.end, venueJa: ev.venueJa, guideSlug: ev.guideSlug }];
+    var dates = Array.isArray(ev.dates) && ev.dates.length ? ev.dates : [{ start: ev.start, end: ev.end, venueKo: ev.venueKo, venueJa: ev.venueJa, guideSlug: ev.guideSlug }];
     var dateListHtml = "";
     if (dates.length > 1) {
       dateListHtml = '<ul class="dates-list">' + dates.map(function (d) {
-        var vn = d.venueJa || "";
+        var vn = lang === "ja" ? (d.venueJa || d.venueKo) : (d.venueKo || d.venueJa);
         var g = d.guideSlug ? ' <a href="venues.html#' + esc(d.guideSlug) + '">' + esc(tr.guide.replace(/^🏟️\s*/, "🏟️ ")) + "</a>" : "";
-        return '<li><span class="d-date">' + esc(formatRange(d.start, d.end)) + "</span><span>" + esc(vn) + "</span>" + g + "</li>";
+        return '<li><span class="d-date">' + esc(formatRange(d.start, d.end, lang)) + "</span><span>" + esc(vn) + "</span>" + g + "</li>";
       }).join("") + "</ul>";
     }
 
@@ -253,7 +326,7 @@
       "</div>" +
       '<div class="top-body">' +
         '<div class="top-facts">' +
-          '<div class="fact"><span class="fact-key">' + esc(tr.dateLbl) + '</span><span class="fact-val mono">' + esc(formatRange(ev.start, ev.end)) + "</span>" + dateListHtml + "</div>" +
+          '<div class="fact"><span class="fact-key">' + esc(tr.dateLbl) + '</span><span class="fact-val mono">' + esc(formatRange(ev.start, ev.end, lang)) + "</span>" + dateListHtml + "</div>" +
           '<div class="fact"><span class="fact-key">' + esc(tr.venueLbl) + '</span><span class="fact-val">' + esc(venue) + (region ? " · " + esc(region) : "") + "</span></div>" +
           (ev.t0 ? '<div class="fact"><span class="fact-key">' + esc(tr.timeLbl) + '</span><span class="fact-val mono">START ' + esc(ev.t0) + "</span></div>" : "") +
         "</div>" +
@@ -284,13 +357,14 @@
 
   function updateFavUi() {
     var tr = cur();
+    var lang = state.lang;
     state.events.forEach(function (ev) {
       var id = ev.eventId || "";
       var card = document.querySelector('.top-card[data-event="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
       if (!card) return;
       var ids = favIdsForEvent(ev);
       var st = favStateForIds(ids);
-      var name = ev.artistJa || "";
+      var name = lang === "ja" ? (ev.artistJa || ev.artistKo) : (ev.artistKo || ev.artistJa);
       var btn = card.querySelector(".fav-btn");
       if (!btn) return;
       var label = favLabelFor(tr, ids.length, st.on);
@@ -364,6 +438,16 @@
   }
 
   function bind() {
+    var lt = document.getElementById("lang-toggle");
+    if (lt) {
+      lt.addEventListener("click", function () {
+        state.lang = state.lang === "ja" ? "ko" : "ja";
+        writeLang(state.lang);
+        applyLang();
+        if (state.events.length) renderAll();
+        else renderCriteria();
+      });
+    }
     var list = document.getElementById("top-list");
     if (list) {
       list.addEventListener("click", function (e) {
@@ -391,7 +475,7 @@
   }
 
   function init() {
-    state.lang = "ja";
+    state.lang = readLang();
     state.today = jstTodayStr(Date.now());
     state.cheers = readCheers();
     applyLang();

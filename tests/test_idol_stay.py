@@ -27,7 +27,7 @@ EV = {
     "id": "ev-1", "cat": "kpop", "catLabel": "K-POP", "region": "osaka", "regionLabel": "난바",
     "nook": True, "artist": "ARTIST", "tour": "TOUR", "venue": "VENUE",
     "start": "2027-01-03", "end": "2027-01-03", "dateLabel": "2027.1.3(일)",
-    "time": "18:00", "ticketNote": "note", "tipTitle": "추천 숙소 · 이동 포인트", "tip": "tip",
+    "time": "18:00", "ticketNote": "note", "tipTitle": "라이브 이벤트 주변 추천 숙소 · 이동 포인트", "tip": "tip",
     "transit": "transit", "overlapNote": None,
     "stay": {"mode": "fixed", "checkin": "2027-01-03", "checkout": "2027-01-04", "nights": 1, "adults": 2},
     "searchQuery": "Namba Osaka Japan",
@@ -144,7 +144,7 @@ class UrlAndDayTests(unittest.TestCase):
     def test_dday_labels(self):
         self.assertEqual(idol.dday_of(EV, TODAY), ("D-12", "soon"))
         self.assertEqual(idol.dday_of(EV, datetime.date(2027, 1, 3)), ("D-DAY", "live"))
-        self.assertEqual(idol.dday_of(EV, datetime.date(2027, 1, 4)), ("終了", "past"))
+        self.assertEqual(idol.dday_of(EV, datetime.date(2027, 1, 4)), ("종료", "past"))
         self.assertEqual(idol.dday_of(EV, datetime.date(2026, 12, 10)), ("D-24", ""))
 
 
@@ -165,8 +165,8 @@ class RenderTests(unittest.TestCase):
         page = idol.render_page(template, [EV], av, TODAY, "2026-12-22 10:00 JST")
         self.assertNotIn("__IDOL_", page)
         self.assertNotIn("<!--IDOL_CARDS-->", page)
-        self.assertIn("ライブイベント周辺のおすすめ宿 空き1室（1/3~1/4）：", page)
-        self.assertIn("ぬくハウス 1・夕焼けのバルコニー", page)
+        self.assertIn("라이브 이벤트 주변 추천 숙소 가능 1실 (1/3~1/4)", page)
+        self.assertIn("누쿠하우스 1 · 노을 지는 발코니", page)
         self.assertEqual(idol.public_safety_violations(page), [])
 
     def test_auto_collected_cards_drop_internal_source_subtitle(self):
@@ -255,8 +255,7 @@ class PageExtrasTests(unittest.TestCase):
         # 스트립마다 KO/JA 제목·PR·고지문
         for kind in ("train", "esim", "hotel"):
             self.assertIn('data-aff-strip="%s"' % kind, page)
-        self.assertIn("提携リンク経由のご予約で報酬を受け取る場合があります。", page)
-        self.assertIn("提携リンク経由のご購入で報酬を受け取る場合があります。", page)
+        self.assertIn('data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。"', page)
         self.assertEqual(idol.public_safety_violations(page), [])
 
     def test_auto_toggle_keyword_marks_and_auto_card_style(self):
@@ -268,19 +267,18 @@ class PageExtrasTests(unittest.TestCase):
         self.assertIn('data-auto="1"', page)
         self.assertIn('class="auto-pill"', page)
         self.assertIn('class="kw-pill"', page)
-        # 일본어 전용(2026-12-24): 표시 텍스트에 키워드 <mark> 강조가 그대로 박힌다
-        self.assertIn('天女神樂主催『鳴海旭<mark class="kw-mark">生誕</mark>祭2026』', page)
+        # JA 표시(아티스트 원문)는 data-ja-html 속성에 이스케이프되어 담긴다
+        self.assertIn('data-ja-html="天女神樂主催『鳴海旭&lt;mark class=&quot;kw-mark&quot;&gt;生誕&lt;/mark&gt;祭2026』"', page)
         self.assertIn('class="official-link"', page)
         self.assertIn('id="auto-toggle"', page)
         # 토글은 기본 OFF(thumb 왼쪽·회색) — 스위치 라벨은 켜는 필터 이름(엄선만/팬 제보)
         self.assertIn('role="switch" aria-checked="false" aria-pressed="false" data-auto-count="1"', page)
-        self.assertIn("厳選のみ", page)
-        self.assertIn("編集部おすすめ", page)
-        self.assertIn("ファン情報", page)
-        self.assertNotIn("data-ko=", page)
+        self.assertIn('data-ko="엄선만" data-ja="厳選のみ"', page)
+        self.assertIn('data-ko="에디터 추천" data-ja="編集部おすすめ"', page)
+        self.assertIn('data-ko="팬 제보" data-ja="ファン情報"', page)
         self.assertNotIn('data-on-ja="全日程', page)
         self.assertNotIn('data-on-ko="전체 일정', page)
-        # 지역 필터는 4개만(전체 지역·추천 숙소 연계 칩 없음)
+        # 지역 필터는 4개만(전체 지역·라이브 이벤트 주변 추천 숙소 연계 칩 없음)
         self.assertIn('data-region="osaka"', page)
         self.assertIn('data-region="other"', page)
         self.assertNotIn('data-region="nook"', page)
@@ -302,12 +300,12 @@ class PageExtrasTests(unittest.TestCase):
         self.assertNotIn("막차·짐", html)
         # 수동 카드의 이동 포인트 팁은 그대로 유지
         self.assertIn('class="access-box namba"', html)
-        self.assertIn("ライブイベント周辺のおすすめ宿・アクセス", html)
+        self.assertIn("라이브 이벤트 주변 추천 숙소 · 이동 포인트", html)
 
     def test_auto_and_user_cards_drop_generic_tip_box(self):
         # 자동 수집(포털·라이브하우스)·팬 제보 카드의 출처 설명·일반론 박스는 싣지 않는다
         for flags in ({"auto": True}, {"user": True}):
-            ev = dict(EV, id="ev-generic", tipTitle="추천 숙소 · 이동 포인트",
+            ev = dict(EV, id="ev-generic", tipTitle="라이브 이벤트 주변 추천 숙소 · 이동 포인트",
                       tip="전국 아이돌 일정 포털에서 자동 수집한 일정이야. 오사카 공연은 난바 숙소에서 도보·전철로!",
                       transit="🚇 막차·짐: 미도스지선", **flags)
             html = self._card(ev)
@@ -319,9 +317,9 @@ class PageExtrasTests(unittest.TestCase):
     def test_date_range_is_split_into_nowrap_parts(self):
         ev = dict(EV, id="ev-date", dateLabel="2026.12.31(목)–1.1(금)")
         html = self._card(ev)
-        self.assertIn('<span class="nw">2026.12.31（木）</span><span class="nw">–1.1（金）</span>', html)
+        self.assertIn('<span class="nw">2026.12.31(목)</span><span class="nw">–1.1(금)</span>', html)
         single = self._card(dict(EV, id="ev-date1", dateLabel="2026.12.22(화)"))
-        self.assertIn('<span class="nw">2026.12.22（火）</span>', single)
+        self.assertIn('<span class="nw">2026.12.22(화)</span>', single)
 
     def test_keyword_highlight_escapes_html(self):
         self.assertEqual(idol.highlight_idol_keyword("<b>IDOL</b> & LIVE"),
@@ -532,7 +530,7 @@ class VenueMapTests(unittest.TestCase):
         page = idol.render_page(template, [ev], av, TODAY, "2026-12-22 10:00 JST")
         self.assertIn('class="venue-map-link meta-map"', page)
         self.assertIn('target="_blank" rel="noopener noreferrer"', page)
-        self.assertIn("🗺️ Googleマップ", page)
+        self.assertIn('data-ko="📍 지도" data-ja="🗺️ Googleマップ"', page)
         self.assertIn("api=1&amp;query=", page)
         self.assertEqual(page.count('class="venue-map-link'), 2)  # 카드 장소 줄 + 상세 회장 줄
 
@@ -595,8 +593,8 @@ class QuickFilterCalendarTests(unittest.TestCase):
     def test_template_has_today_and_weekend_quick_filters(self):
         tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
         self.assertIn('id="quick-filters"', tpl)
-        self.assertIn('data-quick="today" aria-pressed="false">今日</button>', tpl)
-        self.assertIn('data-quick="weekend" aria-pressed="false">今週末</button>', tpl)
+        self.assertIn('data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日"', tpl)
+        self.assertIn('data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末"', tpl)
         # 다른 필터와 AND 결합, 재클릭 해제
         self.assertIn("quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())", tpl)
         self.assertIn('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;', tpl)
@@ -669,13 +667,12 @@ class QuickFilterCalendarTests(unittest.TestCase):
         self.assertIn('data-ics-start="20270103T090000Z"', page)
         self.assertIn('data-ics-end="20270103T110000Z"', page)
         self.assertIn('data-ics-allday="0"', page)
-        self.assertIn('data-ics-title="ARTIST — TOUR"', page)
-        self.assertIn("京セラドーム大阪", page)
-        self.assertNotIn("data-ics-title-ko", page)
+        self.assertIn('data-ics-title-ko="ARTIST — TOUR"', page)
+        self.assertIn('data-ics-loc-ko="교세라돔 오사카"', page)
         self.assertIn('class="btn-ics"', page)
         self.assertIn('data-ics-save="ev-1"', page)
-        self.assertIn("📅 カレンダー", page)
-        self.assertIn("🗺️ Googleマップ", page)
+        self.assertIn('data-ko="📅 캘린더" data-ja="📅 カレンダー"', page)
+        self.assertIn("🔗 지도", page)
         self.assertIn("google.com/maps", page)
         self.assertEqual(idol.public_safety_violations(page), [])
 
@@ -713,9 +710,10 @@ class QuickFilterCalendarTests(unittest.TestCase):
         self.assertEqual(page.count('class="btn-ics"'), len(cards))
         for tag in cards:
             for attr in ('data-start="', 'data-end="', 'data-ics-start="', 'data-ics-end="',
-                         'data-ics-allday="', 'data-ics-title="', 'data-ics-loc="', 'data-ics-desc="'):
+                         'data-ics-allday="', 'data-ics-title-ko="', 'data-ics-title-ja="',
+                         'data-ics-loc-ko="', 'data-ics-loc-ja="', 'data-ics-desc-ko="',
+                         'data-ics-desc-ja="'):
                 self.assertIn(attr, tag)
-            self.assertNotIn("data-ics-title-ko", tag)
         self.assertIn('id="quick-filters"', page)
         self.assertIn('data-quick="weekend"', page)
         self.assertEqual(idol.public_safety_violations(page), [])
@@ -762,10 +760,12 @@ class KoreaPilotTests(unittest.TestCase):
 
     def test_region_filter_has_korea_chip_and_labels(self):
         self.assertIn('data-region="korea"', self.template)
-        self.assertIn('aria-label="ソウル・釜山 K-POP">🇰🇷 ソウル・釜山</button>', self.template)
-        self.assertNotIn("data-ko=", self.template)
-        # 일본어 전용: 템플릿에 한글이 남지 않는다
-        self.assertIsNone(re.search("[가-힣]", self.template))
+        self.assertIn('data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山"', self.template)
+        self.assertIn('korea: "🇰🇷 서울·부산"', self.template)
+        self.assertIn('korea: "🇰🇷 ソウル・釜山"', self.template)
+        # JA 표시에서 지역 필(region-pill)이 한글로 남지 않게 서울·부산도 번역표에 있다
+        self.assertIn('"서울": "ソウル"', self.template)
+        self.assertIn('"부산": "釜山"', self.template)
 
     def test_availability_is_na_and_no_namba_buttons(self):
         ev = self.events[0]
@@ -781,17 +781,17 @@ class KoreaPilotTests(unittest.TestCase):
         card = re.search(r'<article[^>]*data-id="%s".*?</article>' % re.escape(ev["id"]), page, re.S).group(0)
         self.assertIn('data-region="korea"', card)
         self.assertIn('data-nook="0"', card)
-        # 난바 추천 숙소(누쿠하우스) 직링크·빈방 블록은 없다
+        # 라이브 이벤트 주변 추천 숙소(누쿠하우스) 직링크·빈방 블록은 없다
         self.assertNotIn("nook-direct", card)
         self.assertNotIn("nook-status", card)
-        self.assertNotIn("連携宿泊", card)
-        self.assertNotIn("初日1泊", card)
+        self.assertNotIn("연동 숙박", card)
+        self.assertNotIn("첫날 1박", card)
         self.assertIn('class="btn-ticket"', card)
         self.assertIn(ev["ticketLinks"][0]["url"], card)
         self.assertIn('class="btn-ics"', card)
         self.assertIn('class="venue-map-link meta-map"', card)
         self.assertIn("google.com/maps/search/?api=1", card)
-        self.assertIn("🎫 チケット予約", card)
+        self.assertIn('data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約"', card)
         # 그 도시(서울) Airbnb 검색 버튼은 둔다 — 난바·누쿠하우스 혼입 0
         m = re.search(r'<a class="btn-airbnb" href="([^"]+)"[^>]*>', card)
         self.assertTrue(m)
@@ -809,7 +809,7 @@ class KoreaPilotTests(unittest.TestCase):
             self.assertFalse(idol.has_ko(tx["loc_ja"]), ev["id"])
             self.assertFalse(idol.has_ko(tx["desc_ja"]), ev["id"])
             for field in ("artist", "tour", "ticketNote"):
-                ko, ja = idol._pair_bilingual(ev.get(field) or "", field)
+                ko, ja = idol._pair(ev.get(field) or "", field)
                 self.assertFalse(idol.has_ja(ko), (ev["id"], field, ko))
                 self.assertFalse(idol.has_ko(ja), (ev["id"], field, ja))
             url = idol.venue_map_url(ev["venue"], ev["region"])
@@ -940,9 +940,9 @@ class H1EventsTests(unittest.TestCase):
         self.assertIn('data-month="2027-02"', card)
         self.assertIn('data-ics-save="maroon5-tokyo-20270202"', card)
         self.assertIn('class="venue-map-link meta-map"', card)
-        self.assertIn("マルーン5", card)
-        self.assertIn("Maroon 5 Asia 2027", card)
-        self.assertIn("東京ドーム", card)
+        self.assertIn('data-ko-html="마룬 5" data-ja-html="マルーン5"', card)
+        self.assertIn('data-ko="Maroon 5 아시아 투어 2027" data-ja="Maroon 5 Asia 2027"', card)
+        self.assertIn('data-ko="도쿄돔" data-ja="東京ドーム"', card)
         self.assertIn('class="official-link"', card)
         self.assertEqual(idol.public_safety_violations(card), [])
 
@@ -953,12 +953,9 @@ class H1EventsTests(unittest.TestCase):
         self.assertNotIn("#gender-filters", tpl)
         self.assertNotIn("준비 중", tpl)
         self.assertIn('id="format-filters"', tpl)
-        self.assertIn('data-format="solo"', tpl)
-        self.assertIn('data-format="multi"', tpl)
-        self.assertIn('data-format="fes"', tpl)
-        self.assertIn(">単独</button>", tpl)
-        self.assertIn(">対バン</button>", tpl)
-        self.assertIn(">フェス</button>", tpl)
+        self.assertIn('data-format="solo" data-ko="단독" data-ja="単独"', tpl)
+        self.assertIn('data-format="multi" data-ko="합동" data-ja="対バン"', tpl)
+        self.assertIn('data-format="fes" data-ko="페스티벌" data-ja="フェス"', tpl)
         self.assertIn("#format-filters [data-format]", tpl)
         self.assertIn("activeFormats", tpl)
         # 대상(#target-filters) 행은 사라지고 카테고리(#cat-filters) 7칩 단일 체계로 통일
@@ -966,12 +963,13 @@ class H1EventsTests(unittest.TestCase):
         self.assertNotIn("target-filters", tpl)
         self.assertNotIn("activeTargets", tpl)
         for chip in (
-            'data-cat="all"', '>すべて<', 'data-cat="kpop"',
-            'data-cat="jidol"', '>日本アイドル<',
-            'data-cat="chika"', '>地下アイドル<',
-            'data-cat="artist"', '>アーティスト<',
-            'data-cat="character"', '>アニメ・2.5D<',
-            'data-cat="oshi"', '>推し活<',
+            'data-cat="all" data-ko="전체" data-ja="すべて"',
+            'data-cat="kpop" data-ko="K-POP" data-ja="K-POP"',
+            'data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル"',
+            'data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル"',
+            'data-cat="artist" data-ko="아티스트" data-ja="アーティスト"',
+            'data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"',
+            'data-cat="oshi" data-ko="오시카츠" data-ja="推し活"',
         ):
             self.assertIn(chip, tpl)
         # 카테고리 매칭: artist/character 는 카드의 data-target, oshi 는 artist·character 를 뺸 기존 오시카츠
@@ -980,7 +978,7 @@ class H1EventsTests(unittest.TestCase):
         self.assertIn('return card.dataset.cat === "oshi" && target !== "artist" && target !== "character";', tpl)
         # 월별 탭 맨 앞에 전체(全期間) 탭
         self.assertIn('function allMonthsLabel()', tpl)
-        self.assertIn('"全期間"', tpl)
+        self.assertIn('? "全期間" : "전체"', tpl)
         self.assertIn('allBtn.dataset.month = ""', tpl)
         self.assertIn('allBtn.innerHTML = allMonthsLabel()', tpl)
         # 미니앱도 성별 행 없이 같은 형식 필터
@@ -1016,10 +1014,8 @@ class H1EventsTests(unittest.TestCase):
         # 대상 행 제거·카테고리 7칩 통일·전체(全期間) 월 탭
         self.assertNotIn('id="target-filters"', page)
         self.assertNotIn("activeTargets", page)
-        self.assertIn('data-cat="artist"', page)
-        self.assertIn('>アーティスト<', page)
-        self.assertIn('data-cat="character"', page)
-        self.assertIn('>アニメ・2.5D<', page)
+        self.assertIn('data-cat="artist" data-ko="아티스트" data-ja="アーティスト"', page)
+        self.assertIn('data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"', page)
         self.assertIn('function catMatches(card, value)', page)
         self.assertIn('function allMonthsLabel()', page)
 
@@ -1076,7 +1072,7 @@ class FestivalsTests(unittest.TestCase):
             self.assertTrue(ev["detailUrl"].startswith(("https://", "http://")), ev["id"])
             self.assertTrue(ev["searchQuery"])
             url = idol.venue_map_url(ev["venue"], ev["region"], ev["city"], ev["venueQuery"])
-            if any(w in ev["venue"] for w in ("추후", "미정", "미확인", "後日", "未定", "未確認")):
+            if any(w in ev["venue"] for w in ("추후", "미정", "미확인")):
                 self.assertEqual(url, "", ev["id"])  # 회장 미정 카드는 지도 링크를 만들지 않는다
             else:
                 self.assertTrue(url.startswith("https://www.google.com/maps/"), ev["id"])
@@ -1091,11 +1087,11 @@ class FestivalsTests(unittest.TestCase):
         for ev in self.events:
             for field, ja_key in (("artist", "artistJa"), ("tour", "tourJa"), ("venue", "venueJa"),
                                   ("ticketNote", "ticketNoteJa")):
-                ko, ja = idol._pair_bilingual(ev.get(field) or "", field, ja=ev.get(ja_key))
+                ko, ja = idol._pair(ev.get(field) or "", field, ja=ev.get(ja_key))
                 self.assertFalse(idol.has_ja(ko), (ev["id"], field, ko))
                 self.assertFalse(idol.has_ko(ja), (ev["id"], ja_key, ja))
             for i, nm in enumerate(ev.get("lineup") or []):
-                ko, ja = idol._lineup_pair_bilingual(ev, i, nm)
+                ko, ja = idol._lineup_pair(ev, i, nm)
                 self.assertFalse(idol.has_ja(ko), (ev["id"], nm, ko))
                 self.assertFalse(idol.has_ko(ja), (ev["id"], nm, ja))
             self.assertTrue(ev.get("ticketNoteJa"), ev["id"])
@@ -1136,8 +1132,12 @@ class FestivalsTests(unittest.TestCase):
         # venueQuery(영어 회장 질의)가 있으면 그것이 최우선
         self.assertEqual(idol.venue_map_query("幕張メッセ", "tokyo", "chiba", "Makuhari Messe Chiba Japan"),
                          "Makuhari Messe Chiba Japan")
-        # 일본어 전용: 템플릿에 KO↔JA 번역표가 남지 않는다(한글 0)
-        self.assertIsNone(re.search("[가-힣]", self.template))
+        # exactMap: 신규 지역 표시 KO↔JA
+        for ko, ja in (("가와사키", "川崎"), ("아이치", "愛知"), ("센다이", "仙台"), ("시즈오카", "静岡"),
+                       ("다카마쓰", "高松"), ("오키나와", "沖縄"), ("오이타", "大分"), ("미야기", "宮城"),
+                       ("가나자와", "金沢")):
+            self.assertIn('"%s": "%s"' % (ko, ja), self.template)
+            self.assertIn('"%s": "%s"' % (ja, ko), self.template)
 
     def test_built_page_605_cards_59_festivals(self):
         from collections import Counter
@@ -1270,10 +1270,12 @@ class AirbnbRegionLinkTests(unittest.TestCase):
             self.assertIn("Shibuya--Tokyo--Japan", url)
             self.assertIn("checkin=%s" % ci, url)
             self.assertIn("checkout=%s" % co, url)
-            self.assertIn("https://www.airbnb.jp/", url)
+            self.assertIn("https://www.airbnb.co.kr/", url)
             for bad in ("Osaka", "Namba", "Nuku", "/s/Japan/"):
                 self.assertNotIn(bad, url)
-            self.assertNotIn("airbnb.co.kr", url)
+        # JA 모드 버튼은 airbnb.jp 로 같은 권역(체크인/체크아웃 유지)
+        self.assertIn('data-ja-href="https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes'
+                      '?checkin=%s&amp;checkout=%s&amp;adults=2"' % (ci, co), card)
 
     def _pick_query(self, query):
         for eid, ev in self.planner.items():
@@ -1298,9 +1300,8 @@ class AirbnbRegionLinkTests(unittest.TestCase):
             self.assertTrue(hrefs, eid)
             for url in hrefs:
                 self.assertIn(region_q, url, (eid, url))
-                for bad in ("/s/Japan/", "Namba", "Osaka", "airbnb.co.kr"):
+                for bad in ("/s/Japan/", "Namba", "Osaka", "airbnb.jp"):
                     self.assertNotIn(bad, url, (eid, url))
-                self.assertIn("airbnb.jp", url)
                 self.assertIn("checkin=", url)
                 self.assertIn("checkout=", url)
 
@@ -1355,18 +1356,20 @@ class AirbnbRegionLinkTests(unittest.TestCase):
             self.assertNotIn("nook-status", card)
 
     def test_ja_links_use_airbnb_jp_and_template_switches_href(self):
-        # 일본어 전용(2026-12-24): Airbnb 검색 링크는 airbnb.jp 하나로만 만들고 KO/JA 쌍 속성은 없다
+        m = re.search(r'<a class="btn-airbnb" href="(https://www\.airbnb\.co\.kr/[^"]+)" '
+                      r'data-ko-href="[^"]+" data-ja-href="([^"]+)"', self.page)
+        self.assertTrue(m)
+        self.assertTrue(self.html_mod.unescape(m.group(2)).startswith("https://www.airbnb.jp/"))
+        # 모든 Airbnb 검색 링크가 KO/JA 쌍을 갖는다
         anchors = re.findall(r'<a class="btn-airbnb(?! nook-direct)[^"]*"[^>]*>', self.page)
         self.assertGreater(len(anchors), 300)
         for tag in anchors:
-            self.assertIn('href="https://www.airbnb.jp/', tag)
-            self.assertNotIn("data-ko-href=", tag)
-            self.assertNotIn("data-ja-href=", tag)
-            self.assertNotIn("airbnb.co.kr", tag)
+            self.assertIn("data-ko-href=", tag)
+            self.assertIn("data-ja-href=\"https://www.airbnb.jp/", tag)
         tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
-        self.assertNotIn("data-ko-href", tpl)
-        self.assertNotIn("data-ja-href", tpl)
-        self.assertNotIn("airbnb.co.kr", tpl)
+        self.assertIn("[data-ko-href][data-ja-href]", tpl)
+        self.assertIn('lang === "ja" ? "data-ja-href" : "data-ko-href"', tpl)
+        self.assertIn("airbnb.jp", tpl)
 
     def test_airbnb_search_query_helper_derives_city_for_non_osaka(self):
         cases = [
@@ -1537,27 +1540,24 @@ class AirbnbWideAreaRegressionTests(unittest.TestCase):
         self.assertTrue(m)
         card = m.group(0)
         self.assertIn("Alice in, Xmas Wonderland", card)
-        # 2026.12.22 카드는 지금(12-23 JST) '終了'로 찍혀 있다 — 자정 넘김은 클라이언트 JS가 마저 갱신
-        self.assertIn('<span class="dday past">終了</span>', card)
+        # 2026.12.22 카드는 지금(12-23 JST) '종료'로 찍혀 있다 — 자정 넘김은 클라이언트 JS가 마저 갱신
+        self.assertIn('<span class="dday past">종료</span>', card)
         hrefs = re.findall(r'<a[^>]*class="btn-airbnb[^"]*"[^>]*>', card)
         self.assertTrue(hrefs)
         joined = " ".join(hrefs)
         self.assertIn("/s/Chuo-Ward--Osaka--Japan/homes", joined)
         self.assertIn("checkin=2026-12-22&amp;checkout=2026-12-23", joined)
-        self.assertIn('href="https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes', joined)
-        self.assertNotIn("data-ja-href", joined)
+        self.assertIn("data-ja-href=\"https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes", joined)
 
     def test_template_has_live_dday_refresh_js(self):
         for needle in ("OSHISTE_LIVE_DDAY", "function refreshDday", "function liveDdayLabel",
                        "function cardDateRange", "ds.date || ds.start", "ds.endDate || ds.end || start",
                        "jstToday(nowMs == null ? Date.now() : nowMs)", "visibilitychange",
-                       "終了", "今日開催", "D-\" + ds"):
+                       "終了", "今日開催", "D-DAY", "D-\" + ds"):
             self.assertIn(needle, self.tpl, needle)
         # 생성 페이지에도 같은 스크립트가 실렸는지
         self.assertIn("function refreshDday", self.html)
-        # 언어 전환 토글 스크립트는 제거됐다
-        self.assertNotIn("lang-toggle", self.tpl)
-        self.assertNotIn("lang-toggle", self.html)
+        self.assertIn("if (typeof refreshDday === \"function\") refreshDday();", self.tpl)
 
 
 if __name__ == "__main__":

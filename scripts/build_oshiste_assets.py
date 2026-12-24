@@ -186,7 +186,7 @@ def make_og_image(out_path: str):
         ox = x + 12 + i * 30
         draw.ellipse([ox - 10, 84 - 10, ox + 10, 84 + 10], fill=col)
 
-    # 킥커 배지: IDOL · K-POP · LIVE GUIDE
+    # 킥커 배지: アイドル・K-POP・地下アイドル・ライブガイド
     kicker_font = ImageFont.truetype(bold_path, 27)
     kw = int(kicker_font.getlength(kicker))
     pad_x, bh = 26, 58

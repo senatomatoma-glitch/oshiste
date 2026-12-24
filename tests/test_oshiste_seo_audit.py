@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import oshiste_sitemap as sitemap  # noqa: E402
 
 BASE = "https://oshiste.com/"
-SITE_NAME = "推しステ"
-AUTHOR = "推しステ (Oshiste)"
+SITE_NAME = "오시스테 (推しステ)"
+AUTHOR = "오시스테 (Oshiste)"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                 "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html",
                 "ads.html", "legal.html",
@@ -127,8 +127,7 @@ class JsonLdAuditTests(unittest.TestCase):
             self.assertEqual(doc["isPartOf"], {"@id": WEBSITE_ID}, name)
             self.assertTrue(doc["@id"].startswith(BASE), name)
 
-    def test_static_jsonld_strings_are_japanese_without_hangul(self):
-        # 일본어 전용(2026-12-24): 구조화 데이터도 일본어(한글 0)
+    def test_static_jsonld_has_no_japanese_except_alternate_name(self):
         for name in STATIC_JSONLD_PAGES + ("index.html",):
             doc = json.loads(LD_RE.findall(read(name))[0])
 
@@ -143,14 +142,16 @@ class JsonLdAuditTests(unittest.TestCase):
                     yield path, obj
 
             for path, value in walk(doc):
-                self.assertIsNone(re.search("[가-힣]", value), (name, path, value))
+                if "alternateName" in path:
+                    continue
+                self.assertIsNone(JA.search(value), (name, path, value))
 
 
 class AnalyticsAndVerificationTests(unittest.TestCase):
     """GA4 gtag.js(G-G7CJCNWMYN) · Google Search Console HTML 확인 메타가 모든 페이지에 1번씩."""
     GA_ID = "G-G7CJCNWMYN"
     GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
-    GSC_META = ('<meta name="google-site-verification" content="%s">' % GSC_TOKEN)
+    GSC_META = ('<meta name="google-site-verification" content="%s" />' % GSC_TOKEN)
 
     def test_every_page_and_template_load_ga4_once_and_have_gsc_meta(self):
         for name in PUBLIC_PAGES + ("index.html", TEMPLATE):
@@ -187,8 +188,8 @@ class MetaAuditTests(unittest.TestCase):
             self.assertTrue(desc and len(desc) >= 40, name)
             self.assertEqual(meta(head, "property", "og:site_name"), SITE_NAME, name)
             self.assertEqual(meta(head, "property", "og:description"), desc, name)
-            self.assertEqual(meta(head, "property", "og:locale"), "ja_JP", name)
-            self.assertIsNone(meta(head, "property", "og:locale:alternate"), name)
+            self.assertEqual(meta(head, "property", "og:locale"), "ko_KR", name)
+            self.assertEqual(meta(head, "property", "og:locale:alternate"), "ja_JP", name)
             self.assertEqual(meta(head, "property", "og:title"), title, name)
             self.assertEqual(meta(head, "name", "twitter:title"), title, name)
             self.assertEqual(meta(head, "name", "twitter:description"), desc, name)
@@ -196,16 +197,14 @@ class MetaAuditTests(unittest.TestCase):
             self.assertEqual(meta(head, "name", "author"), AUTHOR, name)
             self.assertEqual(meta(head, "name", "robots"), "index,follow", name)
 
-    def test_description_fields_are_japanese_only(self):
-        # 일본어 전용(2026-12-24): 설명 메타는 일본어만, 한글 0
+    def test_description_fields_are_korean_only(self):
         for name in PUBLIC_PAGES + ("index.html",):
             head = head_of(read(name))
             for value in (meta(head, "name", "description"),
                           meta(head, "property", "og:description"),
                           meta(head, "name", "twitter:description")):
                 self.assertIsNotNone(value, name)
-                self.assertIsNone(re.search("[가-힣]", value), (name, value))
-                self.assertIsNotNone(JA.search(value), (name, value))
+                self.assertIsNone(JA.search(value), (name, value))
 
     def test_saitama_venue_uses_current_official_nickname(self):
         # 2026-04-01 부터 사이타마 슈퍼아레나의 공식 애칭은 'GMO아리나 사이타마' — 오타가 아니다.
@@ -213,7 +212,7 @@ class MetaAuditTests(unittest.TestCase):
         venue = next(v for v in doc["venues"] if v["id"] == "gmo-arena-saitama")
         self.assertEqual(venue["nameJa"], "GMOアリーナさいたま")
         self.assertEqual(venue["officialUrl"], "https://www.saitama-arena.co.jp/")
-        self.assertIn("GMOアリーナさいたま", meta(head_of(read("venues.html")), "name", "description"))
+        self.assertIn("GMO 아레나 사이타마", meta(head_of(read("venues.html")), "name", "description"))
 
 
 class SitemapAutomationTests(unittest.TestCase):

@@ -123,7 +123,7 @@ test('buildIcsText: 시간 있는 공연 — UTC DTSTART/DTEND + SUMMARY·LOCATI
   assert.equal(text.replace(/\r\n/g, '').includes('\n'), false, 'CRLF only');
   const lines = unfold(text);
   for (const want of [
-    'VERSION:2.0', 'PRODID:-//Oshiste//idol-stay//JA', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'VERSION:2.0', 'PRODID:-//Oshiste//idol-stay//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', 'UID:ev-1@oshiste', 'DTSTAMP:20261222T100000Z',
     'DTSTART:20270103T090000Z', 'DTEND:20270103T110000Z',
     'SUMMARY:ARTIST — TOUR', 'LOCATION:교세라돔 오사카',
@@ -177,9 +177,8 @@ test('icsFold: UTF-8 75옥텟 이하로 접고(다음 줄 공백) 펼치면 원�
 
 test('템플릿: 오늘/이번 주말 원탭 필터와 캘린더 저장 배선', () => {
   assert.match(TPL, /id="quick-filters"/);
-  assert.ok(TPL.includes('data-quick="today" aria-pressed="false">今日</button>'));
-  assert.ok(TPL.includes('data-quick="weekend" aria-pressed="false">今週末</button>'));
-  assert.ok(!TPL.includes('data-ko='));
+  assert.ok(TPL.includes('data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日"'));
+  assert.ok(TPL.includes('data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末"'));
   assert.match(TPL, /quickMatches\(card\.dataset\.start, card\.dataset\.end, activeQuick, Date\.now\(\)\)/);
   assert.ok(TPL.includes('activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;'));
   assert.ok(TPL.includes('if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;'));
@@ -207,20 +206,19 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   assert.ok(!TPL.includes('activeGenders'));
   assert.ok(TPL.includes('activeFormats'));
   for (const f of ['solo', 'multi', 'fes']) assert.ok(TPL.includes(`data-format="${f}"`));
-  assert.ok(TPL.includes('data-format="solo">単独</button>'));
-  assert.ok(TPL.includes('data-format="multi">対バン</button>'));
-  assert.ok(TPL.includes('data-format="fes">フェス</button>'));
+  assert.ok(TPL.includes('data-format="solo" data-ko="단독" data-ja="単独"'));
+  assert.ok(TPL.includes('data-format="multi" data-ko="합동" data-ja="対バン"'));
+  assert.ok(TPL.includes('data-format="fes" data-ko="페스티벌" data-ja="フェス"'));
   for (const chip of [
-    'data-cat="all">すべて',
-    'data-cat="kpop">K-POP',
-    'data-cat="jidol">日本アイドル',
-    'data-cat="chika">地下アイドル',
-    'data-cat="artist">アーティスト',
-    'data-cat="character">アニメ・2.5D',
-    'data-cat="oshi">推し活',
+    'data-cat="all" data-ko="전체" data-ja="すべて"',
+    'data-cat="kpop" data-ko="K-POP" data-ja="K-POP"',
+    'data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル"',
+    'data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル"',
+    'data-cat="artist" data-ko="아티스트" data-ja="アーティスト"',
+    'data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D"',
+    'data-cat="oshi" data-ko="오시카츠" data-ja="推し活"',
   ]) assert.ok(TPL.includes(chip), chip);
   assert.ok(!TPL.includes('준비 중'));
-  assert.ok(!TPL.includes('data-ko='));
   // 미니앱도 같은 형식 필터 · 성별 행 없음
   const MINI = read('miniapp/idol-stay/index.html');
   assert.ok(!MINI.includes('id="gender-filters"'));
@@ -233,9 +231,13 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   assert.ok(TPL.includes('function updateChipCounts()'));
   assert.ok(TPL.includes('updateMonthCounts();\n      updateChipCounts();'));
   assert.ok(TPL.includes('ensureChipCounts();\n    syncFavsAndFilter();'));
-  // 일본어 전용: 칩 라벨 교체 스크립트(data-ko/data-ja 기반)는 없다
-  assert.ok(!TPL.includes('lang === "ja" ? el.dataset.ja : el.dataset.ko'));
-  assert.ok(!TPL.includes('el.dataset.ko'));
+  // KO/JA 전환은 .chip-lbl만 교체해 숫자 배지를 유지한다
+  const lblSwaps = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(lbl\) lbl\.textContent = lang === "ja" \? el\.dataset\.ja : el\.dataset\.ko;/g) || [];
+  assert.ok(lblSwaps.length >= 1, 'data-ko/data-ja chip label swap keeps .chip-cnt');
+  const catLbl = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(t\.cats\[k\]\)/g) || [];
+  const regLbl = TPL.match(/const lbl = el\.querySelector\("\.chip-lbl"\);\n\s+if \(t\.regs\[k\]\)/g) || [];
+  assert.equal(catLbl.length, 1);
+  assert.equal(regLbl.length, 1);
   // 생성 페이지에도 반영
   assert.ok(PAGE.includes('function updateChipCounts()'));
   assert.ok(PAGE.includes('.chip .chip-cnt {'));
@@ -263,7 +265,7 @@ test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 �
   assert.equal(rt.catMatches(card({ cat: 'chika', target: 'idol' }), ''), true);
   // 전체(全期間) 탭은 맨 앞에 데이터월 "" 로 만들고, 기본 월 탭은 기존대로 유지
   assert.ok(TPL.includes('function allMonthsLabel()'));
-  assert.ok(TPL.includes('"全期間"'));
+  assert.ok(TPL.includes('? "全期間" : "전체"'));
   assert.ok(TPL.includes('allBtn.dataset.month = ""'));
   assert.ok(TPL.includes('allBtn.innerHTML = allMonthsLabel()'));
   assert.ok(TPL.includes('if (activeMonth && months.length && months.indexOf(activeMonth) < 0) activeMonth = months[0];'));
@@ -307,10 +309,10 @@ test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 �
   assert.equal((PAGE.match(/class="btn-ics"/g) || []).length, cards.length);
   for (const tag of cards) {
     for (const attr of ['data-start="', 'data-end="', 'data-ics-start="', 'data-ics-end="',
-      'data-ics-allday="', 'data-ics-title="', 'data-ics-loc="', 'data-ics-desc="']) {
+      'data-ics-allday="', 'data-ics-title-ko="', 'data-ics-title-ja="', 'data-ics-loc-ko="',
+      'data-ics-loc-ja="', 'data-ics-desc-ko="', 'data-ics-desc-ja="']) {
       assert.ok(tag.includes(attr), `${attr} missing in card`);
     }
-    assert.ok(!tag.includes('data-ics-title-ko'), 'KO ics 속성 없음');
     const m = tag.match(/data-ics-allday="(0|1)" data-ics-start="([^"]+)"/) || tag.match(/data-ics-start="([^"]+)"/);
     assert.ok(m, 'ics start present');
   }
@@ -318,8 +320,7 @@ test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 �
   const allday = cards.find((t) => t.includes('data-ics-allday="1"'));
   assert.ok(timed && /data-ics-start="\d{8}T\d{6}Z" data-ics-end="\d{8}T\d{6}Z"/.test(timed));
   assert.ok(allday && /data-ics-start="\d{8}" data-ics-end="\d{8}"/.test(allday));
-  assert.ok(PAGE.includes('📅 カレンダー'));
-  assert.ok(!PAGE.includes('data-ko='));
+  assert.ok(PAGE.includes('data-ko="📅 캘린더" data-ja="📅 カレンダー"'));
   assert.ok(!/BEGIN:VCALENDAR/i.test(PAGE));
   assert.ok(!/\.ics(?![a-z0-9])/i.test(PAGE));
 });

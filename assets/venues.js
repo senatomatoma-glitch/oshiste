@@ -1,83 +1,137 @@
-/* 推しステ — 主要会場遠征ガイド (venues.html)
- * data/venue_guides.json(20会場)を読み、地域フィルターを処理する（日本語専用）。
- * - 表示文字列はすべてレコードの *Ja フィールドを使う。
- * - 地図リンクは公式住所(addressJa)＋会場名(nameJa)で作る Google Maps 検索リンク。
- * - サーバーへ送る値はない。
+/* 오시스테 — 주요 회장 원정 가이드 (venues.html)
+ * data/venue_guides.json(20곳)을 읽어 지역 필터·KO/JA 전환을 처리한다.
+ * - 모든 표시 문자열은 레코드의 *Ko / *Ja 필드를 골라 쓰고, KO 칸엔 일본어, JA 칸엔 한글이
+ *   섞이지 않는다.
+ * - 지도 링크는 공식 주소(addressJa) + 회장명(nameJa)으로 만든 Google Maps 검색 링크.
+ * - 서버로 보내는 값은 없다.
  */
 (function () {
   "use strict";
 
   var DATA_URL = "data/venue_guides.json";
+  var LANG_PREF = "pref:lang";
+  var LANG_ALT = "oshiste_lang";
   var MAP_SEARCH = "https://www.google.com/maps/search/?api=1&query=";
 
   var STR = {
-
-    docTitle: "推しステ · 主要会場遠征ガイド20会場",
-    metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜・日本武道館・GMOアリーナさいたまなど主要20会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
-    ariaLang: "言語切替",
-    regionKansai: "大阪・関西",
-    regionShutoken: "東京・首都圏",
-    regionOther: "名古屋・福岡",
-    accessTitle: "🚉 最寄駅・出口・徒歩",
-    stationNone: "公式ページに駅・出口・徒歩時間の記載がありません。下の公式アクセスページでご確認ください。",
-    lockerTitle: "🎒 コインロッカー・荷物預かり",
-    lockerYes: "ロッカーあり",
-    lockerNo: "ロッカーなし",
-    lockerUnknown: "公式案内なし",
-    tipsTitle: "🎟️ 入退場のヒント",
-    tipEntry: "入場",
-    tipExit: "退場",
-    stayTitle: "💤 難波・アメ村の宿泊連携",
-    linkAccess: "公式アクセスページ ↗",
-    linkOfficial: "公式サイト ↗",
-    linkMap: "📍 Googleマップ",
-    verified: "公式確認",
-    sources: function (n) { return "出典 " + n + "件"; },
-    empty: "この地域に該当する会場がありません。",
-    error: "会場ガイドを読み込めなかったよ。通信状況を確認して、もう一度試してね。"
-  
+    ko: {
+      docTitle: "오시스테 · 주요 회장 원정 가이드 20곳",
+      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마 등 주요 20개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
+      ariaLang: "언어 전환",
+      regionKansai: "오사카·간사이",
+      regionShutoken: "도쿄·수도권",
+      regionOther: "나고야·후쿠오카",
+      accessTitle: "🚉 최근접역·출구·도보",
+      stationNone: "공식 페이지에 역·출구·도보 시간 기재가 없어요. 아래 공식 액세스 페이지에서 확인해 주세요.",
+      lockerTitle: "🎒 코인락커·짐 보관",
+      lockerYes: "락커 있음",
+      lockerNo: "락커 없음",
+      lockerUnknown: "공식 안내 없음",
+      tipsTitle: "🎟️ 입장·퇴장 팁",
+      tipEntry: "입장",
+      tipExit: "퇴장",
+      stayTitle: "💤 난바·아메무라 숙소 연계",
+      linkAccess: "공식 액세스 페이지 ↗",
+      linkOfficial: "공식 사이트 ↗",
+      linkMap: "📍 구글맵",
+      verified: "공식 확인",
+      sources: function (n) { return "출처 " + n + "건"; },
+      empty: "이 지역에 해당하는 회장이 없어요.",
+      error: "회장 가이드를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘."
+    },
+    ja: {
+      docTitle: "推しステ · 主要会場遠征ガイド20会場",
+      metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜・日本武道館・GMOアリーナさいたまなど主要20会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
+      ariaLang: "言語切替",
+      regionKansai: "大阪・関西",
+      regionShutoken: "東京・首都圏",
+      regionOther: "名古屋・福岡",
+      accessTitle: "🚉 最寄駅・出口・徒歩",
+      stationNone: "公式ページに駅・出口・徒歩時間の記載がありません。下の公式アクセスページでご確認ください。",
+      lockerTitle: "🎒 コインロッカー・荷物預かり",
+      lockerYes: "ロッカーあり",
+      lockerNo: "ロッカーなし",
+      lockerUnknown: "公式案内なし",
+      tipsTitle: "🎟️ 入退場のヒント",
+      tipEntry: "入場",
+      tipExit: "退場",
+      stayTitle: "💤 難波・アメ村の宿泊連携",
+      linkAccess: "公式アクセスページ ↗",
+      linkOfficial: "公式サイト ↗",
+      linkMap: "📍 Googleマップ",
+      verified: "公式確認",
+      sources: function (n) { return "出典 " + n + "件"; },
+      empty: "この地域に該当する会場がありません。",
+      error: "会場ガイドを読み込めなかったよ。通信状況を確認して、もう一度試してね。"
+    }
   };
 
-  var state = { lang: "ja", region: "all", venues: [], loaded: false };
+  var state = { lang: "ko", region: "all", venues: [], loaded: false };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function pick(obj, base) {
+  function pick(obj, base, lang) {
     if (!obj) return "";
-    var v = obj[base + "Ja"];
-    if (v === null || v === undefined) return "";
+    var key = base + (lang === "ja" ? "Ja" : "Ko");
+    var v = obj[key];
+    if (v === null || v === undefined) {
+      // JA 필드가 비어 있으면 KO 필드가 아니라 빈 값으로 둔다(언어 섞임 방지).
+      return "";
+    }
     return String(v);
   }
-  function cur() { return STR; }
+  function cur() { return STR[state.lang] || STR.ko; }
+  function readLang() {
+    try {
+      var v = localStorage.getItem(LANG_PREF) || localStorage.getItem(LANG_ALT) || "ko";
+      return v === "ja" ? "ja" : "ko";
+    } catch (e) { return "ko"; }
+  }
+  function writeLang(lang) {
+    try {
+      localStorage.setItem(LANG_PREF, lang);
+      localStorage.setItem(LANG_ALT, lang);
+    } catch (e) {}
+  }
   function bucket(group) {
-    // 大阪・関西（大阪10＋神戸1）／東京・首都圏（東京・横浜・埼玉・千葉）／名古屋・福岡
+    // 오사카·간사이(오사카 10 + 고베 1) / 도쿄·수도권(도쿄·요코하마·사이타마·지바) / 나고야·후쿠오카
     if (group === "osaka" || group === "kansai") return "kansai";
     if (group === "tokyo" || group === "yokohama" || group === "saitama" || group === "chiba") return "shutoken";
     return "other";
   }
   function mapUrl(v) {
-    var q = ((v.addressJa || "") + " " + (v.nameJa || "")).trim();
+    var q = ((v.addressJa || v.addressKo || "") + " " + (v.nameJa || v.nameKo || "")).trim();
     if (!q) return "";
     return MAP_SEARCH + encodeURIComponent(q);
   }
 
   function applyLang() {
-    document.documentElement.setAttribute("lang", "ja");
-    document.documentElement.setAttribute("data-lang", "ja");
-    document.title = STR.docTitle;
+    var lang = state.lang;
+    var tr = cur();
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("data-lang", lang);
+    document.title = tr.docTitle;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", STR.metaDesc);
+    if (md) md.setAttribute("content", tr.metaDesc);
+    var lt = document.getElementById("lang-toggle");
+    if (lt) {
+      lt.textContent = lang === "ja" ? "KO" : "JA";
+      lt.setAttribute("aria-label", tr.ariaLang);
+    }
+    document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
+      el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
+    });
   }
 
   function stationRow(s, lang, tr) {
-    var line = pick(s, "line");
-    var station = pick(s, "station");
-    var exit = pick(s, "exit");
-    var walk = pick(s, "walk");
-    if (!walk && s.walkMinutes) walk = "徒歩約" + s.walkMinutes + "分";
+    var line = pick(s, "line", lang);
+    var station = pick(s, "station", lang);
+    var exit = pick(s, "exit", lang);
+    var walk = pick(s, "walk", lang);
+    if (!walk && s.walkMinutes) walk = (lang === "ja" ? "徒歩約" + s.walkMinutes + "分" : "도보 약 " + s.walkMinutes + "분");
     var parts = [];
     if (line) parts.push('<span class="station-line">' + esc(line) + "</span>");
     if (station) parts.push('<span class="station-name">' + esc(station) + "</span>");
@@ -88,18 +142,18 @@
   }
 
   function renderCard(v, lang, tr) {
-    var name = pick(v, "name") || v.nameJa || "";
-    var alias = pick(v, "alias");
-    var area = pick(v, "area");
-    var address = pick(v, "address");
-    var summary = pick(v, "accessSummary");
+    var name = pick(v, "name", lang) || (lang === "ja" ? v.nameJa : v.nameKo) || "";
+    var alias = pick(v, "alias", lang);
+    var area = pick(v, "area", lang);
+    var address = pick(v, "address", lang);
+    var summary = pick(v, "accessSummary", lang);
     var b = bucket(v.group);
     var regionLbl = b === "kansai" ? tr.regionKansai : (b === "shutoken" ? tr.regionShutoken : tr.regionOther);
     var regionCls = b === "kansai" ? "pill-osaka" : (b === "shutoken" ? "pill-tokyo" : "pill-other");
 
     var stations = Array.isArray(v.stations) ? v.stations : [];
     var stationHtml = stations.map(function (s) { return stationRow(s, lang, tr); }).join("");
-    var stationNote = pick(v, "stationNote");
+    var stationNote = pick(v, "stationNote", lang);
     if (!stationHtml) {
       stationHtml = '<p class="venue-text">' + esc(stationNote || tr.stationNone) + "</p>";
     } else {
@@ -111,16 +165,16 @@
     var lkCls = lk.available === true ? " has-locker" : (lk.available === false ? " no-locker" : "");
     var lkBadge = lk.available === true ? tr.lockerYes : (lk.available === false ? tr.lockerNo : tr.lockerUnknown);
     var lkItems = (Array.isArray(lk.items) ? lk.items : []).map(function (it) {
-      var txt = it.ja;
+      var txt = lang === "ja" ? it.ja : it.ko;
       return txt ? "<li>" + esc(txt) + "</li>" : "";
     }).join("");
     var lockerHtml = '<div class="locker-box' + lkCls + '">' +
-      '<p class="locker-summary"><span class="pill pill-area">' + esc(lkBadge) + "</span> " + esc(pick(lk, "summary")) + "</p>" +
+      '<p class="locker-summary"><span class="pill pill-area">' + esc(lkBadge) + "</span> " + esc(pick(lk, "summary", lang)) + "</p>" +
       (lkItems ? '<ul class="locker-items">' + lkItems + "</ul>" : "") + "</div>";
 
     var tips = v.tips || {};
-    var entry = tips.entryJa || [];
-    var exit = tips.exitJa || [];
+    var entry = (lang === "ja" ? tips.entryJa : tips.entryKo) || [];
+    var exit = (lang === "ja" ? tips.exitJa : tips.exitKo) || [];
     function tipList(arr, cls) {
       return '<ul class="bullet-list ' + cls + '">' + arr.map(function (t) {
         return "<li>" + esc(t) + "</li>";
@@ -131,7 +185,7 @@
       (exit.length ? '<div class="tip-box"><h4>' + esc(tr.tipExit) + "</h4>" + tipList(exit, "mint") + "</div>" : "") +
       "</div>";
 
-    var stay = pick(v, "stayLink");
+    var stay = pick(v, "stayLink", lang);
     var stayHtml = stay ? '<div class="stay-box"><span class="stay-lbl">' + esc(tr.stayTitle) + "</span>" + esc(stay) + "</div>" : "";
 
     var official = /^https?:\/\//i.test(v.officialUrl || "") ? v.officialUrl : "";
@@ -174,8 +228,8 @@
   function renderList() {
     var box = document.getElementById("venue-list");
     if (!box) return;
-    var lang = "ja";
-    var tr = STR;
+    var lang = state.lang;
+    var tr = cur();
     var list = state.venues.filter(function (v) {
       return state.region === "all" || bucket(v.group) === state.region;
     });
@@ -234,6 +288,15 @@
   }
 
   function bind() {
+    var lt = document.getElementById("lang-toggle");
+    if (lt) {
+      lt.addEventListener("click", function () {
+        state.lang = state.lang === "ja" ? "ko" : "ja";
+        writeLang(state.lang);
+        applyLang();
+        if (state.loaded) renderList();
+      });
+    }
     document.querySelectorAll("[data-region-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.region = btn.getAttribute("data-region-filter") || "all";
@@ -248,7 +311,7 @@
   }
 
   function init() {
-    state.lang = "ja";
+    state.lang = readLang();
     applyLang();
     bind();
     load();

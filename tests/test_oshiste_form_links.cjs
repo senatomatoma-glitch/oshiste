@@ -37,66 +37,71 @@ function anchorByAttr(html, needle) {
   return null;
 }
 
-test('shop.html: 사전주문·통판 폼 버튼은 JA viewform으로 바로 연결된다(일본어 전용)', () => {
+test('shop.html: 사전주문·통판 폼 버튼이 KO/JA 각각의 viewform으로 전환된다', () => {
   const html = read('shop.html');
-  const anchors = html.match(/<a\b[^>]*href="https:\/\/docs\.google\.com\/forms\/[^"]+"[^>]*>/g) || [];
-  assert.equal(anchors.length, 2, '폼 버튼 2개');
-  assert.ok(anchors[0].includes(URLS.ja.orders));
-  assert.ok(anchors[1].includes(URLS.ja.orders_tomohan));
-  assert.ok(!html.includes('data-ko-href'));
-  assert.ok(!html.includes('data-ja-href'));
-  assert.ok(!html.includes(URLS.ko.orders));
-  // 언어 전환 스크립트·KO 문구 없음
-  assert.ok(!html.includes('pref:lang'));
-  assert.ok(!html.includes('lang-toggle'));
-  assert.ok(!HANGUL.test(html));
+  const pickup = anchorByAttr(html, 'data-ko-href');
+  const anchors = html.match(/<a\b[^>]*data-ko-href="[^"]+"[^>]*>/g) || [];
+  assert.equal(anchors.length, 2, '폼 버튼 2개에 data-ko-href가 있어야 한다');
+  assert.ok(pickup && pickup.includes(URLS.ko.orders));
+  assert.ok(anchors[0].includes(`data-ja-href="${URLS.ja.orders}"`));
+  assert.ok(anchors[0].includes(`href="${URLS.ko.orders}"`), '기본(KO) href');
+  assert.ok(anchors[1].includes(`data-ko-href="${URLS.ko.orders_tomohan}"`));
+  assert.ok(anchors[1].includes(`data-ja-href="${URLS.ja.orders_tomohan}"`));
+  // applyLang 이 언어에 맞춰 href 를 바꾼다
+  assert.match(html, /data-ko-href/);
+  assert.match(html, /data-ja-href/);
+  assert.match(html, /el\.setAttribute\("href", href\)/);
+  assert.ok(!html.includes('data-ko-href="' + URLS.ja.orders + '"'));
 });
 
-test('groupbuy.html: 공동구매 등록 폼 버튼은 JA viewform 하나다', () => {
+test('groupbuy.html: 공동구매 등록 폼 버튼이 KO/JA 각각의 viewform으로 전환된다', () => {
   const html = read('groupbuy.html');
-  const anchors = html.match(/<a\b[^>]*href="https:\/\/docs\.google\.com\/forms\/[^"]+"[^>]*>/g) || [];
+  const anchors = html.match(/<a\b[^>]*data-ko-href="[^"]+"[^>]*>/g) || [];
   assert.equal(anchors.length, 1);
-  assert.ok(anchors[0].includes(URLS.ja.groupbuys));
-  assert.ok(!html.includes('data-ko-href'));
-  assert.ok(!html.includes(URLS.ko.groupbuys));
-  assert.ok(!HANGUL.test(html));
-  assert.ok(html.includes('badge: "公式"'));
+  assert.ok(anchors[0].includes(`data-ko-href="${URLS.ko.groupbuys}"`));
+  assert.ok(anchors[0].includes(`data-ja-href="${URLS.ja.groupbuys}"`));
+  assert.ok(anchors[0].includes(`href="${URLS.ko.groupbuys}"`));
+  assert.match(html, /el\.setAttribute\("href", href\)/);
+  // KO 모드 배지도 한국어("공식")
+  assert.ok(html.includes('badge: "공식"'));
   assert.ok(html.includes('esc(t("badge"))'));
 });
 
-test('board.html: 폼 링크 4종은 JA viewform으로 고정된다', () => {
+test('board.html: KO/JA 폼 링크 4종이 언어에 따라 바뀐다', () => {
   const html = read('board.html');
   for (const key of ['posts', 'submissions', 'verifications', 'reports']) {
     assert.ok(html.includes(URLS.ja[key]), `JA ${key}`);
-    assert.ok(!html.includes(URLS.ko[key]), `KO ${key} 없음`);
+    assert.ok(html.includes(URLS.ko[key]), `KO ${key}`);
   }
   assert.match(html, /function activeForms\(\)/);
-  assert.match(html, /JA_FORMS\.post/);
-  assert.match(html, /JA_FORMS\.submission/);
-  assert.match(html, /JA_FORMS\.verify/);
-  assert.match(html, /JA_FORMS\.report/);
+  assert.match(html, /f\.postKo \|\| KO_FORMS\.post/);
+  assert.match(html, /f\.submissionKo \|\| KO_FORMS\.submission/);
+  assert.match(html, /f\.verifyKo \|\| KO_FORMS\.verify/);
+  assert.match(html, /f\.reportKo \|\| KO_FORMS\.report/);
+  assert.match(html, /reportEntryPostIdKo/);
+  assert.ok(html.includes('reportEntryPostId: "7835dde8"'), 'KO 신고 폼 prefill entry id');
   assert.ok(html.includes('reportEntryPostId: "283328137"'), 'JA 신고 폼 prefill entry id');
-  assert.ok(!html.includes('reportEntryPostId: "7835dde8"'), 'KO 신고 폼 entry id 없음');
-  assert.ok(!html.includes('KO_FORMS'));
-  assert.ok(!HANGUL.test(html));
-  // CTA 버튼 기본 href 는 JA viewform
+  assert.match(html, /state\.lang === "ja"/);
+  // CTA 버튼 기본 href 는 KO(문서 기본 언어 lang="ko")
   for (const id of ['cta-post', 'cta-submit', 'cta-submit2', 'cta-verify', 'cta-verify2', 'footer-report']) {
     const tag = anchorByAttr(html, `id="${id}"`);
     assert.ok(tag, id);
-    assert.ok(tag.includes('href="https://docs.google.com/forms/'), `${id} href`);
+    assert.ok(tag.includes('href="https://docs.google.com/forms/'), `${id} 기본 href`);
     assert.ok(!tag.includes('href="#"'), `${id} href="#" 금지`);
   }
-  assert.ok(!html.includes('data-ko-href'));
+  // 신고 버튼도 언어별 report URL·entry id 를 쓴다
+  assert.match(html, /var rid = activeForms\(\)\.reportEntryPostId/);
+  assert.match(html, /var reportUrl = activeForms\(\)\.report/);
 });
 
-test('team-card.js: 팀 정보 제보 폼 링크가 JA 상수 하나다', () => {
+test('team-card.js: 팀 정보 제보 폼 링크가 데이터 언어(data-lang)를 따른다', () => {
   const js = read('assets/team-card.js');
   assert.ok(js.includes(URLS.ja.submissions));
-  assert.ok(!js.includes(URLS.ko.submissions));
-  assert.match(js, /var SUBMIT_FORM_URL = "/);
-  assert.ok(!/var SUBMIT_FORM_URLS = \{/.test(js));
+  assert.ok(js.includes(URLS.ko.submissions));
+  assert.match(js, /var SUBMIT_FORM_URLS = \{/);
+  assert.match(js, /return SUBMIT_FORM_URLS\[getLang\(\)\] \|\| SUBMIT_FORM_URLS\.ja;/);
   assert.match(js, /report\.href = submitFormUrl\(\);/);
-  assert.ok(!HANGUL.test(js));
+  assert.ok(!/var SUBMIT_FORM_URL =\n/.test(js), '단일 JA 상수는 제거되어야 한다');
 });
 
 test('미니앱에는 폼 URL이 직접 없다', () => {
@@ -107,6 +112,14 @@ test('미니앱에는 폼 URL이 직접 없다', () => {
 
 test('board.html JA 문구에 한글이 남아 있지 않다', () => {
   const html = read('board.html');
-  const leaks = html.split('\n').filter((line) => HANGUL.test(line));
+  const start = html.indexOf('\n      ja: {');
+  const end = html.indexOf('\n    };\n\n    function t(key)', start);
+  assert.ok(start > 0 && end > start);
+  const jaBlock = html.slice(start, end);
+  const leaks = jaBlock.split('\n').filter((line) => HANGUL.test(line));
   assert.deepEqual(leaks, []);
+  const script = html.slice(end);
+  // 화면에 찍히는 하드코딩 한국어(제보: / 확인 게시물)는 i18n 키로 분리
+  assert.ok(!script.includes('"제보: "'));
+  assert.ok(!script.includes('"확인 게시물 ↗"'));
 });

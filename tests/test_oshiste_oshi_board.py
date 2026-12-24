@@ -357,7 +357,7 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
         self.assertGreaterEqual(len(desc.group(1)), 40)
         self.assertLessEqual(len(desc.group(1)), 160)
         self.assertIn('src="assets/oshiste-mark.png"', body)
-        self.assertNotIn('id="lang-toggle"', body)
+        self.assertIn('id="lang-toggle"', body)
         self.assertIn("assets/oshi-board.css", html)
         self.assertIn("assets/oshi-board.js", html)
         css = self.read("assets/oshi-board.css")
@@ -367,17 +367,22 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
         self.assertEqual(idol.public_safety_violations(self.read("assets/oshi-board.js")), [])
 
     def test_ko_ja_attributes_are_complete_and_language_pure(self):
-        # 일본어 전용(2026-12-24): KO/JA 쌍 속성이 접혀 일본어 본문만 남는다
         html = self.read("oshi-board.html")
-        self.assertNotIn("data-ko=", html)
-        self.assertNotIn("data-ja=", html)
-        self.assertNotIn("data-ko-href", html)
-        self.assertNotIn("data-ja-href", html)
-        self.assertIsNone(HANGUL.search(html))
-        self.assertIsNone(HANGUL.search(self.read("assets/oshi-board.js")))
-        hrefs = re.findall(r'href="(https://docs\.google\.com/forms/d/e/[^"]+/viewform)"', html)
-        self.assertGreaterEqual(len(hrefs), 2)
-        for value in hrefs:
+        kos = re.findall(r'data-ko="([^"]+)"', html)
+        jas = re.findall(r'data-ja="([^"]+)"', html)
+        self.assertEqual(len(kos), len(jas))
+        self.assertGreater(len(kos), 40)
+        for value in kos:
+            self.assertIsNone(JA.search(value), value)
+        for value in jas:
+            self.assertIsNone(HANGUL.search(value), value)
+        ko_hrefs = re.findall(r'data-ko-href="([^"]+)"', html)
+        ja_hrefs = re.findall(r'data-ja-href="([^"]+)"', html)
+        self.assertEqual(len(ko_hrefs), len(ja_hrefs))
+        self.assertEqual(len(ko_hrefs), 2)
+        for value in ko_hrefs:
+            self.assertRegex(value, r"^https://docs\.google\.com/forms/d/e/[^/]+/viewform$")
+        for value in ja_hrefs:
             self.assertRegex(value, r"^https://docs\.google\.com/forms/d/e/[^/]+/viewform$")
 
     def test_footer_links_and_cross_navigation(self):
@@ -394,9 +399,9 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
                      "ads.html", "legal.html"):
             self.assertIn('href="oshi-board.html"', self.read(name), name)
         board = self.read("board.html")
-        self.assertIn('href="oshi-board.html"', board)
+        self.assertIn('data-i18n="navOshiBoard"', board)
+        self.assertIn('navOshiBoard: "👑 오시 게시판"', board)
         self.assertIn('navOshiBoard: "👑 推し掲示板"', board)
-        self.assertNotIn("👑 오시 게시판", board)
 
     def test_robots_and_sitemap_include_oshi_board(self):
         robots = self.read("robots.txt")
@@ -410,6 +415,7 @@ class OshiBoardPublicFilesTests(unittest.TestCase):
         js = self.read("assets/team-card.js")
         css = self.read("assets/team-card.css")
         for needle in ("data/oshi_boards.json", "?team=", "BOARD_PAGE", "makeBoardCta",
+                       "boardOpen: \"💬 오시 게시판\"", "boardApply: \"👑 게시판장 신청\"",
                        "boardOpen: \"💬 推し掲示板\"", "boardApply: \"👑 管理人に申請\""):
             self.assertIn(needle, js, needle)
         self.assertEqual(js.count("body.appendChild(makeBoardCta(name));"), 2)

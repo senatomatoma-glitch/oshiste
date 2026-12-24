@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="ja" data-wide data-lang="ja">
+<html lang="ko" data-wide>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#F2789B">
-  <title>推しステ · アイドル公演 × 宿</title>
+  <title>오시스테 · 아이돌 공연 × 숙소</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <meta property="og:title" content="推しステ · アイドル公演 × 宿">
+  <meta property="og:title" content="오시스테 · 아이돌 공연 × 숙소">
   <meta property="og:image" content="https://oshiste.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
-  <meta name="description" content="大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を1ページで照らし合わせる公演・宿ガイド。K-POP・日本アイドル・地下アイドル・推し活の日程に合わせて予約できる宿を確認できます。">
+  <meta property="og:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
+  <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://oshiste.com/idol-stay.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oshiste.com/idol-stay.html">
-  <meta property="og:site_name" content="推しステ">
-  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="오시스테 (推しステ)">
+  <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image.png">
-  <meta name="twitter:image:alt" content="推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
-  
-  <meta name="twitter:title" content="推しステ · アイドル公演 × 宿">
-  <meta name="twitter:description" content="大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を1ページで照らし合わせる公演・宿ガイド。K-POP・日本アイドル・地下アイドル・推し活の日程に合わせて予約できる宿を確認できます。">
-  <meta name="author" content="推しステ (Oshiste)">
-  <meta property="og:description" content="大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を1ページで照らし合わせる公演・宿ガイド。K-POP・日本アイドル・地下アイドル・推し活の日程に合わせて予約できる宿を確認できます。">
+  <meta name="twitter:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:title" content="오시스테 · 아이돌 공연 × 숙소">
+  <meta name="twitter:description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
+  <meta name="author" content="오시스테 (Oshiste)">
+  <meta property="og:description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
   <style>
     /*
       Visual direction (own-look.md):
@@ -41,7 +41,7 @@
     */
 
         :root {
-      /* 推しステ パレット — パステルピンク・ミント・クリーム */
+      /* 오시스테(推しステ) 팔레트 — 파스텔 핑크·민트·크림 */
       --bg: #FFFDFB;
       --bg-elev: #FFFFFF;
       --bg-soft: #FFF4F8;
@@ -178,7 +178,7 @@
 
     .stats {
       display: grid;
-      /* 狭い画面では 2×2 — 「大阪（神戸 7）」のような長いラベルが1行に収まる */
+      /* 좁은 화면에서는 2×2 — “오사카 (고베 7)” 같은 긴 라벨이 한 줄에 다 들어간다 */
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin: 2px 0 14px;
@@ -213,7 +213,7 @@
       color: var(--muted);
       margin-top: 3px;
       line-height: 1.3;
-      /* 狭い画面・大きな文字で「大阪（神戸 7）」のような長いラベルが切れたり隣の列に食い込まないよう改行を許す */
+      /* 좁은 화면·큰 글씨에서 “오사카 (고베 7)” 처럼 긴 라벨이 잘리거나 옆 칸을 침범하지 않게 줄바꿈을 허용한다 */
       white-space: normal;
       overflow-wrap: anywhere;
     }
@@ -358,7 +358,7 @@
     }
 
     .ticket[hidden] { display: none !important; }
-    /* 605枚カードの初期レンダ最適化 — 画面外のカードはレイアウト・描画を飛ばす */
+    /* 605장 카드 초기 렌더 최적화 — 화면 밖 카드는 레이아웃·페인트를 건너뛴다 */
     .ticket:not([hidden]) {
       content-visibility: auto;
       contain-intrinsic-size: auto 300px;
@@ -373,7 +373,7 @@
       .ticket:hover { transform: translateY(-2px); }
     }
 
-    /* 自動収集カード: 紫系の紙＋上端の点線で手動キュレーションと区別する */
+    /* 자동 수집 카드: 보라 계열 종이 + 점선 상단으로 수동 큐레이션과 구분 */
     .ticket.auto {
       --ticket-accent: #9a8fc0;
       border-top-style: dashed;
@@ -473,8 +473,8 @@
       border: 1px dashed #b6a4dc;
     }
 
-    /* ファン情報（反映済）カード・認証バッジ（公式/本人） — 推しステ掲示板(board.html)と同じ色
-       バッジパレット */
+    /* 팬 제보(반영済) 카드 · 인증 배지(公式/本人) — 오시스테 게시판(board.html)과 동일한 색
+       배지 팔레트 */
     .fan-pill {
       font-size: 11px;
       font-weight: 800;
@@ -585,8 +585,8 @@
       border-top: 1.5px dashed var(--stub-line);
     }
 
-    /* 日付・会場の2列はカードが十分に広い時だけ（600〜759px 単一列・1040px〜 ワイド2列）。
-       狭いカードで nowrap の日付範囲が右の会場列に食い込んで文字が重なる問題を防ぐ。 */
+    /* 날짜·장소 2열은 카드가 넉넉히 넓을 때만(600~759px 단일 컬럼 · 1040px~ 와이드 2컬럼).
+       좁은 카드에서 nowrap 날짜 범위가 오른쪽 회장 칼럼을 침범해 글자가 겹치던 문제를 막는다. */
     @media (min-width: 600px) and (max-width: 759.98px) {
       .meta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     }
@@ -615,9 +615,9 @@
 
     .meta-val.mono { font-family: var(--font-mono); font-size: 12.5px; }
 
-    /* 日付範囲スパン: 断片の中では改行を防ぐ（例:「（金）」だけが次の行に落ちるのを防止） */
+    /* 날짜 범위 스팬: 토막 안에서는 줄바꿈을 막는다 (예: '(금)'만 다음 줄로 떨어짐 방지) */
     .nw { white-space: nowrap; }
-    /* どんな長さの日付もカード列を超えないように: スパンが列より長い時はその中でも改行を許す */
+    /* 어떤 길이의 날짜도 카드 칼럼을 넘기지 않게: 스팬이 칼럼보다 길면 그 안에서도 줄바꿈 허용 */
     .meta-val .nw { max-width: 100%; }
     @media (max-width: 599.98px) {
       .meta-val .nw { white-space: normal; overflow-wrap: anywhere; }
@@ -633,7 +633,7 @@
       gap: 10px;
     }
 
-    /* チケットの切り取り線の両端の半円ノッチ */
+    /* 티켓 절취선 양 끝의 반원 홈 */
     .ticket-stub::before,
     .ticket-stub::after {
       content: "";
@@ -819,7 +819,7 @@
       font-weight: 700;
     }
 
-    /* 公演カードの間に挟むインライン提携ストリップ — チケットの間の引換券スリップのような見た目 */
+    /* 공연 카드 사이에 끼워 넣는 인라인 제휴 스트립 — 티켓 사이의 교환권 슬립 느낌 */
     .aff-inline {
       grid-column: 1 / -1;
       position: relative;
@@ -906,7 +906,7 @@
       color: var(--muted);
     }
 
-    /* OSHISTE_PAGER — フィルター結果の上位40枚から表示し、「もっと見る」ボタンで40枚ずつ展開 */
+    /* OSHISTE_PAGER — 필터 결과 상위 40장부터 보여주고 더 보기 버튼으로 40장씩 펼침 */
     .pager {
       margin-top: 16px;
       display: flex;
@@ -1105,7 +1105,7 @@
       border: 1px dashed #c9a8ee;
       white-space: nowrap;
     }
-    /* 会場の Google Maps ミニチップ（推しステ ミントパレット） */
+    /* 회장 Google Maps 미니 칩(오시스테 민트 팔레트) */
     .venue-map-link {
       display: inline-flex;
       align-items: center;
@@ -1124,7 +1124,7 @@
     }
     .venue-map-link:active { transform: scale(0.97); }
     .venue-map-link.meta-map { margin-top: 5px; }
-    /* 🏟️ 会場ガイド(venues.html)チップ — 会場 Google Maps チップの隣に付く（ピンク調）。 */
+    /* 🏟️ 회장 가이드(venues.html) 칩 — 회장 Google Maps 칩 옆에 붙는다(핑크 톤). */
     .venue-guide-link {
       display: inline-flex;
       align-items: center;
@@ -1144,7 +1144,7 @@
     .venue-guide-link:active { transform: scale(0.97); }
     .venue-guide-link.meta-map { margin-top: 5px; margin-left: 5px; }
     /* /IDOL_EVENT_INFO */
-    /* 料金・説明の長い文・URL がカードの外へ溢れないように: flex 子を縮め、どこでも改行を許す */
+    /* 요금·설명의 긴 문장·URL 이 카드 밖으로 넘치지 않게: flex 자식을 줄이고 아무 곳이나 줄바꿈 허용 */
     .ei-val > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     .ei-val .ei-sub { width: 100%; }
 
@@ -1155,7 +1155,7 @@
       }
     }
 
-    /* OSHISTE_THEME — 推しステ パレット上書き（ピンク #FFB8CE・#F2789B / ミント #A8E6CF・#4E9C86 / クリーム #FFFDFB） */
+    /* OSHISTE_THEME — 오시스테 팔레트 오버라이드 (핑크 #FFB8CE·#F2789B / 민트 #A8E6CF·#4E9C86 / 크림 #FFFDFB) */
     body {
       background-color: var(--bg);
       background-image:
@@ -1241,7 +1241,7 @@
     .chip.multi.active { background: var(--pink); border-color: var(--accent); color: #4A3F44; box-shadow: 0 4px 10px rgba(242, 120, 155, 0.22); }
     .chip.soon { border-style: dashed; color: var(--muted); }
     .chip.soon.active { background: var(--pink-soft); border-color: var(--accent); color: var(--accent-strong); }
-    /* フィルターチップのリアルタイム件数 — 月別タブのように他の有効フィルターを反映する */
+    /* 필터 칩 실시간 건수 — 월별 탭처럼 다른 활성 필터를 반영한다 */
     .chip .chip-cnt { margin-left:4px; font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--muted); opacity:.8; letter-spacing:0; }
     .chip.active .chip-cnt { color:inherit; opacity:.85; }
     .month-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 8px 10px; margin: 0 -8px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-left: 8px; min-width: 0; }
@@ -1260,13 +1260,13 @@
     .fav-toggle.active { background: var(--pink); border-color: var(--accent); color: #4A3F44; box-shadow: 0 4px 10px rgba(242, 120, 155, 0.22); }
     .fav-toggle:active { transform: scale(0.95); }
     .hero-board { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
-    /* 🗓️ 参戦予定プランナー入口 — ★ お気に入りと同じ localStorage のお気に入り一覧を共有する */
+    /* 🗓️ 내 원정 플래너 진입 — ★ 찜과 같은 localStorage 찜 목록을 공유한다 */
     .hero-board.planner-entry { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-strong); }
     .hero-board.planner-entry:active { transform: scale(0.96); }
     /* /OSHISTE_HEADER_FIX */
     /* /OSHISTE_THEME */
 
-    /* OSHISTE_QUICK_ICS — 今日・今週末のワンタップフィルター＋カードごとのカレンダー保存ボタン */
+    /* OSHISTE_QUICK_ICS — 오늘 · 이번 주말 원탭 필터 + 카드별 캘린더 저장 버튼 */
     .quick-filters { gap: 8px; }
     .chip.quick {
       display: inline-flex;
@@ -1309,7 +1309,7 @@
     .btn-ics:active { transform: scale(0.96); }
     .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
-    /* 🇰🇷 ソウル・釜山 K-POP カードのCTA — 難波の宿ボタンの代わりに公式チケットへ送る */
+    /* 🇰🇷 서울·부산 K-POP 카드 CTA — 난바 숙소 버튼 대신 공식 티켓으로 보낸다 */
     .btn-ticket {
       flex: 1 1 120px;
       min-height: 44px;
@@ -1330,10 +1330,10 @@
     .btn-ticket:active { transform: scale(0.98); opacity: 0.92; }
     .btn-ticket:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ticket { font-family: var(--font-display); font-weight: 700; }
-    /* カレンダーボタンが1行を占めても宿ボタンの文字が中途半端に折り返さないよう、丸ごと次の行へ下げる */
+    /* 캘린더 버튼이 한 줄을 차지해도 숙소 버튼 글자가 어중간하게 줄바꿈되지 않게 통째로 다음 줄로 내린다 */
     .stub-actions .btn-airbnb { white-space: nowrap; }
 
-    /* OSHISTE_OSHI_BAR — 💗 推し（推しチーム）バー */
+    /* OSHISTE_OSHI_BAR — 💗 내 오시(최애 팀) 바 */
     .oshi-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid var(--pink); background: linear-gradient(180deg, #FFF7FA, #FFFFFF); box-shadow: 0 4px 12px rgba(242, 120, 155, 0.12); min-width: 0; }
     .oshi-bar[hidden] { display: none !important; }
     .oshi-bar-head { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 0; }
@@ -1354,7 +1354,7 @@
     html[data-lang="ja"] .oshi-chip, html[data-lang="ja"] .oshi-add-btn, html[data-lang="ja"] .oshi-bar-title { font-family: var(--font-display); font-weight: 700; }
     /* /OSHISTE_OSHI_BAR */
     /* /OSHISTE_QUICK_ICS */
-    /* OSHISTE_MOBILE_UX — モバイルフィルターUIの再設計: コンパクトヘッダー・1行要約バー・ピル1行・有効チップストリップ・ボトムシートドロワー */
+    /* OSHISTE_MOBILE_UX — 모바일 필터 UX 재설계: 컴팩트 헤더 · 한 줄 요약 바 · 필 1행 · 활성 칩 스트립 · 바텀시트 드로어 */
     .wrap { padding: 10px 14px 0; }
     .hero { padding: 2px 0 6px; gap: 6px; }
     .hero-top { gap: 8px; }
@@ -1368,7 +1368,7 @@
     .top-board { display: inline-flex; align-items: center; gap: 4px; height: 32px; max-width: 52vw; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--pink); background: var(--pink-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
     .hero-right .lang-btn { min-width: 38px; min-height: 32px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; line-height: 1; }
 
-    /* 2. 1行要約バー — モバイルの2×2 KPIを置き換え */
+    /* 2. 한 줄 요약 바 — 모바일 2×2 KPI 대체 */
     .summary-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; padding: 0 10px; margin: 0 0 6px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(90deg, rgba(255, 230, 238, 0.72), rgba(234, 249, 243, 0.62)); font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; min-width: 0; }
     .summary-bar .s-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .summary-bar .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.18); flex: 0 0 auto; }
@@ -1377,7 +1377,7 @@
     .summary-bar .summary-fav.active { background: var(--pink-soft); color: var(--accent-strong); box-shadow: none; }
     .stats { display: none; }
 
-    /* 3. 検索＋ピル1行 */
+    /* 3. 검색 + 필 1행 */
     .controls { gap: 7px; margin-bottom: 6px; }
     .search-box { position: relative; }
     .search-box::before { content: ""; position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6B70' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
@@ -1399,7 +1399,7 @@
     .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .pill.more { margin-left: auto; flex: 0 0 auto; }
 
-    /* ジャンル7チップ — シートの中ではなくメイン画面に常に展開表示（横スクロールなし・折り返し・重なりなし） */
+    /* 장르 7칩 — 시트 안이 아니라 메인 화면에 항상 펼쳐 노출(가로 스크롤 없이 줄바꿈, 겹침 없음) */
     .genre-strip { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .genre-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; padding: 0 2px; }
     .genre-strip .chips-main { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
@@ -1410,7 +1410,7 @@
     .genre-strip .fg-zero { margin-top: 8px; padding-top: 8px; }
     html[data-lang="ja"] .genre-strip .chip { font-family: var(--font-display); font-weight: 700; }
 
-    /* 4. 有効条件チップストリップ — 有効な条件だけ×削除ボタン付きで */
+    /* 4. 활성 조건 칩 스트립 — 활성 조건만 × 제거 버튼과 함께 */
     .active-strip { display: flex; align-items: center; gap: 6px; min-height: 30px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
     .active-strip::-webkit-scrollbar { display: none; }
     .active-strip[hidden] { display: none !important; }
@@ -1418,7 +1418,7 @@
     .achip .x { width: 17px; height: 17px; border-radius: 50%; background: var(--pink-soft); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: var(--accent-strong); line-height: 1; }
     .reset-chip { flex: 0 0 auto; margin-left: auto; height: 28px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--accent-strong); font-family: var(--font-body); font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    /* 5. ボトムシートのフィルタードロワー */
+    /* 5. 바텀시트 필터 드로어 */
     .sheet-scrim { position: fixed; inset: 0; background: rgba(58, 48, 61, 0.45); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     body.sheet-open .sheet-scrim { opacity: 1; pointer-events: auto; }
     .filter-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-height: 82vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #FFFDFB 0%, #FFF7FA 100%); border-radius: 24px 24px 0 0; box-shadow: 0 -14px 40px rgba(74, 63, 68, 0.22); transform: translateY(105%); transition: transform 0.22s ease, visibility 0.22s ease; visibility: hidden; }
@@ -1468,7 +1468,7 @@
     .btn-apply b { font-family: var(--font-mono); font-size: 15px; font-weight: 700; margin-right: 1px; }
     html[data-lang="ja"] .pill, html[data-lang="ja"] .top-board, html[data-lang="ja"] .achip, html[data-lang="ja"] .reset-chip, html[data-lang="ja"] .sheet-head h2, html[data-lang="ja"] .fgroup-head h3, html[data-lang="ja"] .btn-reset, html[data-lang="ja"] .btn-apply { font-family: var(--font-display); font-weight: 700; }
 
-    /* モバイルカードをコンパクトに — 390×844 の初期画面に2枚以上 */
+    /* 모바일 카드 컴팩트 — 390×844 첫 화면에 카드 2장 이상 */
     @media (max-width: 599.98px) {
       .list { gap: 12px; margin-top: 0; }
       .ticket-main { padding: 10px 13px 9px; gap: 5px; }
@@ -1493,7 +1493,7 @@
       .btn-detail { padding: 0 10px; }
     }
 
-    /* デスクトップ（≥900px） — 既存のヘッダー・KPIを維持し、シートは中央ポップオーバー */
+    /* 데스크톱(≥900px) — 기존 헤더·KPI 유지, 시트는 중앙 팝오버 */
     @media (min-width: 900px) {
       .wrap { padding: 20px clamp(14px, 4vw, 22px) 0; }
       .hero { padding: 6px 2px 16px; gap: 8px; }
@@ -1518,7 +1518,7 @@
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261222d">
   <!--IDOL_JSONLD-->
-  <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU">
+  <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7CJCNWMYN"></script>
   <script type="text/javascript">
@@ -1533,41 +1533,41 @@
     <header class="hero">
       <div class="hero-top">
         <div class="hero-brand">
-          <img class="hero-logo" src="assets/oshiste-mark.png" alt="推しステ">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
           <div class="hero-brand-txt">
-            <h1>推しステ</h1>
+            <h1>오시스테</h1>
             <span class="hero-tagline" aria-hidden="true">IDOL LIVE × STAY</span>
           </div>
         </div>
         <div class="hero-right">
-          <a class="hero-board top-board" href="board.html">🎫 チケット譲渡・交換 掲示板</a>
-          
+          <a class="hero-board top-board" href="board.html" data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板">🎫 티켓 양도·교환 게시판</a>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
         </div>
       </div>
       <div class="hero-meta">
         <span class="hero-badge">__IDOL_SPAN__</span>
-        <a class="hero-board planner-entry" href="planner.html">🗓️ 参戦予定</a>
-        <a class="hero-board" href="venues.html">🏟️ 会場ガイド</a>
-        <a class="hero-board" href="top.html">🔥 注目TOP10</a>
-        <a class="hero-board" href="board.html">🎟️ 掲示板</a>
-        <a class="hero-board" href="shop.html">🛍 グッズ・チェキ注文</a>
-        <a class="hero-board" href="groupbuy.html">🎂 共同購入</a>
-        <a class="hero-board" href="anniversary.html">🎉 記念日</a>
-        <a class="hero-board" href="ads.html">📣 広告・PR・バナー</a>
-        <a class="hero-board" href="oshi-board.html">👑 推し掲示板</a>
+        <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+        <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
+        <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+        <a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
       </div>
-      <p class="hero-sub">K-POP・日本アイドル・地下アイドル・推し活の日程からAirbnbのチェックイン日まで一発検索！</p>
+      <p class="hero-sub">K-POP · 일본 아이돌 · 지하아이돌 · 오시카츠 일정과 에어비앤비 체크인/아웃 날짜를 한 번에!</p>
     </header>
 
     <div class="summary-bar" id="summary-bar" role="status" aria-live="polite">
       <span class="s-left"><span class="live-dot" aria-hidden="true"></span><span id="summary-text"></span></span>
-      <button id="fav-toggle" class="fav-toggle summary-fav" type="button" aria-pressed="false">♡ お気に入り 0</button>
+      <button id="fav-toggle" class="fav-toggle summary-fav" type="button" aria-pressed="false">♡ 즐겨찾기 0</button>
     </div>
 
-    <section class="stats" aria-label="概要">
+    <section class="stats" aria-label="요약">
       <div class="stat">
         <div class="stat-num" id="stat-total">__IDOL_TOTAL__</div>
-        <div class="stat-lbl">全イベント</div>
+        <div class="stat-lbl">전체</div>
       </div>
       <div class="stat">
         <div class="stat-num mint" id="stat-osaka">__IDOL_OSAKA__</div>
@@ -1575,176 +1575,176 @@
       </div>
       <div class="stat">
         <div class="stat-num amber" id="stat-chika">__IDOL_CHIKA__</div>
-        <div class="stat-lbl">地下・推し活</div>
+        <div class="stat-lbl">지하·오시카츠</div>
       </div>
       <div class="stat">
         <div class="stat-num accent" id="stat-fav">0</div>
-        <div class="stat-lbl">お気に入り</div>
+        <div class="stat-lbl">관심 찜</div>
       </div>
     </section>
 
-    <section class="oshi-bar" id="oshi-bar" aria-label="推し" hidden>
+    <section class="oshi-bar" id="oshi-bar" aria-label="내 오시" hidden>
       <div class="oshi-bar-head">
-        <span class="oshi-bar-title">💗 推し</span>
-        <button class="oshi-add-btn" id="oshi-add-btn" type="button">+ 推し追加</button>
+        <span class="oshi-bar-title" data-ko="💗 내 오시" data-ja="💗 推し">💗 내 오시</span>
+        <button class="oshi-add-btn" id="oshi-add-btn" type="button" data-ko="+ 오시 추가" data-ja="+ 推し追加">+ 오시 추가</button>
       </div>
       <div class="oshi-chips" id="oshi-chips" role="group"></div>
     </section>
 
-    <section class="controls" aria-label="検索とフィルター">
+    <section class="controls" aria-label="검색과 필터">
       <div class="search-box">
-        <input id="search" type="search" placeholder="グループ・会場・地域で検索（例：アメ村・難波）" autocomplete="off">
-        <button id="clear-search" class="search-clear" type="button" aria-label="検索語を消す">×</button>
+        <input id="search" type="search" placeholder="그룹·공연장·지역 검색 (예: 아메무라, 난바)" autocomplete="off">
+        <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
-      <div class="genre-strip" id="genre-strip" aria-label="ジャンルフィルター">
-        <span class="genre-lbl">ジャンル</span>
-        <div class="fgroup-body" id="cat-filters" role="group" aria-label="公演の種類">
+      <div class="genre-strip" id="genre-strip" aria-label="장르 필터">
+        <span class="genre-lbl" data-ko="장르" data-ja="ジャンル">장르</span>
+        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류">
           <div class="chips-main">
-            <button class="chip active fchip" type="button" data-cat="all">すべて</button>
-            <button class="chip fchip" type="button" data-cat="kpop">K-POP</button>
-            <button class="chip fchip" type="button" data-cat="jidol">日本アイドル</button>
-            <button class="chip fchip" type="button" data-cat="chika">地下アイドル</button>
-            <button class="chip fchip" type="button" data-cat="artist">アーティスト</button>
-            <button class="chip fchip" type="button" data-cat="character">アニメ・2.5D</button>
-            <button class="chip fchip" type="button" data-cat="oshi">推し活</button>
+            <button class="chip active fchip" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
+            <button class="chip fchip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
+            <button class="chip fchip" type="button" data-cat="jidol" data-ko="일본아이돌" data-ja="日本アイドル">일본아이돌</button>
+            <button class="chip fchip" type="button" data-cat="chika" data-ko="지하아이돌" data-ja="地下アイドル">지하아이돌</button>
+            <button class="chip fchip" type="button" data-cat="artist" data-ko="아티스트" data-ja="アーティスト">아티스트</button>
+            <button class="chip fchip" type="button" data-cat="character" data-ko="애니·2.5D" data-ja="アニメ・2.5D">애니·2.5D</button>
+            <button class="chip fchip" type="button" data-cat="oshi" data-ko="오시카츠" data-ja="推し活">오시카츠</button>
           </div>
           <div class="fg-zero" id="cat-zero" hidden>
-            <span class="zero-lbl">0件</span>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="cat-zero-chips"></div>
           </div>
         </div>
       </div>
-      <nav class="pill-row" id="pill-row" aria-label="フィルターを開く">
-        <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk">地域</span><span class="pv" id="pill-region-val">すべて</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"></svg></button>
-        <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk">時期</span><span class="pv" id="pill-month-val">すべて</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"></svg></button>
-        <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv">詳細</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"></svg></button>
+      <nav class="pill-row" id="pill-row" aria-label="필터 열기">
+        <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
       </nav>
-      <div class="active-strip" id="active-strip" aria-label="選択中の条件" hidden></div>
+      <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
     </section>
 
     <main class="list" id="list">
       <!--IDOL_CARDS-->
     </main>
     <div class="pager" id="pager" hidden>
-      <button class="pager-btn" id="load-more" type="button">もっと見る</button>
+      <button class="pager-btn" id="load-more" type="button" data-ko="더 보기" data-ja="もっと見る">더 보기</button>
     </div>
-    <div class="empty" id="empty" hidden>条件に合うイベントがないよ。フィルターを変えてみてね</div>
+    <div class="empty" id="empty" hidden data-ko="조건에 맞는 일정이 없어. 필터를 바꿔 볼래?" data-ja="条件に合うイベントがないよ。フィルターを変えてみてね">조건에 맞는 일정이 없어. 필터를 바꿔 볼래?</div>
 
     <section class="footer-card">
       <div class="footer-links">
-        <a class="btn-prompt secondary" href="osaka-kpop.html">💗 K-POP 公演</a>
-        <a class="btn-prompt secondary" href="osaka-jidol.html">💗 日本アイドル 公演</a>
-        <a class="btn-prompt secondary" href="osaka-chika-idol.html">💗 地下アイドル 公演</a>
-        <a class="btn-prompt secondary" href="osaka-artist.html">💗 アーティスト 公演</a>
-        <a class="btn-prompt secondary" href="osaka-oshi.html">💗 推し活イベント</a>
-        <a class="btn-prompt secondary" href="shinsaibashi-idol.html">📍 心斎橋・アメ村</a>
-        <a class="btn-prompt secondary" href="umeda-idol.html">📍 梅田</a>
-        <a class="btn-prompt secondary" href="namba-idol.html">📍 難波</a>
-        <a class="btn-prompt secondary" href="amemura-beyond.html">📍 アメリカ村 BEYOND</a>
-        <a class="btn-prompt secondary" href="osaka-today.html">📅 今日・週末</a>
-        <a class="btn-prompt secondary" href="planner.html">🗓️ 参戦予定プランナー</a>
-        <a class="btn-prompt secondary" href="venues.html">🏟️ 会場ガイド</a>
-        <a class="btn-prompt secondary" href="top.html">🔥 注目公演TOP10</a>
-        <a class="btn-prompt secondary" href="board.html">🎟️ 定価譲渡・同行 掲示板</a>
-        <a class="btn-prompt secondary" href="shop.html">🛍 グッズ・チェキ注文</a>
-        <a class="btn-prompt secondary" href="groupbuy.html">🎂 生誕祭・記念日 共同購入</a>
-        <a class="btn-prompt secondary" href="anniversary.html">🎉 記念日</a>
-        <a class="btn-prompt secondary" href="ads.html">📣 広告・PR・バナー</a>
-        <a class="btn-prompt secondary" href="oshi-board.html">👑 推し掲示板</a>
+        <a class="btn-prompt secondary" href="osaka-kpop.html" data-ko="💗 K-POP 공연" data-ja="💗 K-POP 公演">💗 K-POP 공연</a>
+        <a class="btn-prompt secondary" href="osaka-jidol.html" data-ko="💗 일본아이돌 공연" data-ja="💗 日本アイドル 公演">💗 일본아이돌 공연</a>
+        <a class="btn-prompt secondary" href="osaka-chika-idol.html" data-ko="💗 지하아이돌 공연" data-ja="💗 地下アイドル 公演">💗 지하아이돌 공연</a>
+        <a class="btn-prompt secondary" href="osaka-artist.html" data-ko="💗 아티스트 공연" data-ja="💗 アーティスト 公演">💗 아티스트 공연</a>
+        <a class="btn-prompt secondary" href="osaka-oshi.html" data-ko="💗 오시카츠 일정" data-ja="💗 推し活イベント">💗 오시카츠 일정</a>
+        <a class="btn-prompt secondary" href="shinsaibashi-idol.html" data-ko="📍 신사이바시·아메무라" data-ja="📍 心斎橋・アメ村">📍 신사이바시·아메무라</a>
+        <a class="btn-prompt secondary" href="umeda-idol.html" data-ko="📍 우메다" data-ja="📍 梅田">📍 우메다</a>
+        <a class="btn-prompt secondary" href="namba-idol.html" data-ko="📍 난바" data-ja="📍 難波">📍 난바</a>
+        <a class="btn-prompt secondary" href="amemura-beyond.html" data-ko="📍 아메리카무라 BEYOND" data-ja="📍 アメリカ村 BEYOND">📍 아메리카무라 BEYOND</a>
+        <a class="btn-prompt secondary" href="osaka-today.html" data-ko="📅 오늘·이번 주말" data-ja="📅 今日・週末">📅 오늘·이번 주말</a>
+        <a class="btn-prompt secondary" href="planner.html" data-ko="🗓️ 내 원정 플래너" data-ja="🗓️ 参戦予定プランナー">🗓️ 내 원정 플래너</a>
+        <a class="btn-prompt secondary" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="btn-prompt secondary" href="top.html" data-ko="🔥 주목 공연 TOP 10" data-ja="🔥 注目公演TOP10">🔥 주목 공연 TOP 10</a>
+        <a class="btn-prompt secondary" href="board.html" data-ko="🎟️ 정가양도·동행 게시판" data-ja="🎟️ 定価譲渡・同行 掲示板">🎟️ 정가양도·동행 게시판</a>
+        <a class="btn-prompt secondary" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="btn-prompt secondary" href="groupbuy.html" data-ko="🎂 생일·기념일 공동구매" data-ja="🎂 生誕祭・記念日 共同購入">🎂 생일·기념일 공동구매</a>
+        <a class="btn-prompt secondary" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
+        <a class="btn-prompt secondary" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+        <a class="btn-prompt secondary" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
       </div>
       <div class="footer-legal">
-        <a href="legal.html#terms">利用規約</a>
+        <a href="legal.html#terms" data-ko="이용약관" data-ja="利用規約">이용약관</a>
         <span> · </span>
-        <a href="legal.html#privacy">プライバシー</a>
+        <a href="legal.html#privacy" data-ko="개인정보" data-ja="プライバシー">개인정보</a>
         <span> · </span>
-        <a href="legal.html#tokushoho">特商法</a>
+        <a href="legal.html#tokushoho" data-ko="특상법" data-ja="特商法">특상법</a>
       </div>
     </section>
 
-    <p class="note">基準日: __IDOL_DATE__ · ライブイベント周辺のおすすめ宿 空室連携 · 🇰🇷 ソウル・釜山 K-POP パイロット掲載</p>
+    <p class="note">기준일: __IDOL_DATE__ · 라이브 이벤트 주변 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록</p>
   </div>
 
-  <!-- フィルターボトムシート（モバイル）／中央ポップオーバー（デスクトップ） -->
+  <!-- 필터 바텀시트(모바일) / 중앙 팝오버(데스크톱) -->
   <div class="sheet-scrim" id="sheet-scrim" aria-hidden="true"></div>
   <section class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">
       <div>
-        <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span>絞り込み</span></h2>
+        <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span data-ko="필터" data-ja="絞り込み">필터</span></h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
-      <button class="sheet-close" id="sheet-close" type="button" aria-label="閉じる">✕</button>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body" id="sheet-body">
 
       <section class="fgroup" id="fgroup-region">
-        <div class="fgroup-head"><h3>地域</h3><span class="fgroup-hint">1つ選択</span></div>
-        <div class="fgroup-body" id="region-filters" role="group" aria-label="地域">
+        <div class="fgroup-head"><h3 data-ko="지역" data-ja="地域">지역</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
+        <div class="fgroup-body" id="region-filters" role="group" aria-label="지역">
           <div class="chips-main">
-            <button class="chip sub fchip" type="button" data-region="osaka">大阪</button>
-            <button class="chip sub fchip" type="button" data-region="kobe">神戸</button>
-            <button class="chip sub fchip" type="button" data-region="tokyo">東京・横浜</button>
-            <button class="chip sub fchip" type="button" data-region="other">名古屋・福岡</button>
-            <button class="chip sub korea fchip" type="button" data-region="korea" aria-label="ソウル・釜山 K-POP">🇰🇷 ソウル・釜山</button>
+            <button class="chip sub fchip" type="button" data-region="osaka">오사카</button>
+            <button class="chip sub fchip" type="button" data-region="kobe">고베</button>
+            <button class="chip sub fchip" type="button" data-region="tokyo">도쿄·요코하마</button>
+            <button class="chip sub fchip" type="button" data-region="other">나고야·후쿠오카</button>
+            <button class="chip sub korea fchip" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
           </div>
           <div class="fg-zero" id="region-zero" hidden>
-            <span class="zero-lbl">0件</span>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="region-zero-chips"></div>
           </div>
         </div>
       </section>
 
       <section class="fgroup" id="fgroup-month">
-        <div class="fgroup-head"><h3>時期</h3><span class="fgroup-hint">月を選択</span></div>
-        <div class="fgroup-body" id="quick-filters" role="group" aria-label="クイック日付フィルター">
+        <div class="fgroup-head"><h3 data-ko="시기" data-ja="時期">시기</h3><span class="fgroup-hint" data-ko="월 선택" data-ja="月を選択">월 선택</span></div>
+        <div class="fgroup-body" id="quick-filters" role="group" aria-label="빠른 날짜 필터">
           <div class="chips-main">
-            <button class="chip quick fchip" type="button" data-quick="today" aria-pressed="false">今日</button>
-            <button class="chip quick fchip" type="button" data-quick="weekend" aria-pressed="false">今週末</button>
+            <button class="chip quick fchip" type="button" data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日">오늘</button>
+            <button class="chip quick fchip" type="button" data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末">이번 주말</button>
           </div>
           <div class="fg-zero" id="quick-zero" hidden>
-            <span class="zero-lbl">0件</span>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="quick-zero-chips"></div>
           </div>
         </div>
         <div class="fgroup-body" id="month-group">
-          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="月別表示" data-default="__IDOL_MONTH__"></div>
+          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="__IDOL_MONTH__"></div>
           <div class="fg-zero" id="month-zero" hidden>
-            <span class="zero-lbl">0件</span>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="month-zero-chips"></div>
           </div>
         </div>
       </section>
 
       <section class="fgroup" id="fgroup-format">
-        <div class="fgroup-head"><h3>形式</h3><span class="fgroup-hint">1つ選択</span></div>
-        <div class="fgroup-body" id="format-filters" role="group" aria-label="形式フィルター">
+        <div class="fgroup-head"><h3 data-ko="형식" data-ja="形式">형식</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
+        <div class="fgroup-body" id="format-filters" role="group" aria-label="형식 필터">
           <div class="chips-main">
-            <button class="chip multi fchip" type="button" data-format="solo">単独</button>
-            <button class="chip multi fchip" type="button" data-format="multi">対バン</button>
-            <button class="chip multi fchip" type="button" data-format="fes">フェス</button>
+            <button class="chip multi fchip" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
+            <button class="chip multi fchip" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
+            <button class="chip multi fchip" type="button" data-format="fes" data-ko="페스티벌" data-ja="フェス">페스티벌</button>
           </div>
           <div class="fg-zero" id="format-zero" hidden>
-            <span class="zero-lbl">0件</span>
+            <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="format-zero-chips"></div>
           </div>
         </div>
       </section>
 
       <section class="fgroup" id="fgroup-more">
-        <div class="fgroup-head"><h3>こだわり</h3><span class="fgroup-hint">任意</span></div>
-        <div class="toggles" id="source-filters" role="group" aria-label="こだわりオプション">
+        <div class="fgroup-head"><h3 data-ko="취향" data-ja="こだわり">취향</h3><span class="fgroup-hint" data-ko="선택" data-ja="任意">선택</span></div>
+        <div class="toggles" id="source-filters" role="group" aria-label="취향 옵션">
           <button class="chip toggle toggle-card" type="button" id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false" data-auto-count="__IDOL_AUTO__">
-            <span class="t-txt"><span class="t-name">厳選のみ</span><span class="t-sub">編集部おすすめ</span></span>
+            <span class="t-txt"><span class="t-name" data-ko="엄선만" data-ja="厳選のみ">엄선만</span><span class="t-sub" data-ko="에디터 추천" data-ja="編集部おすすめ">에디터 추천</span></span>
           </button>
           <button class="chip toggle toggle-card" type="button" id="user-toggle" role="switch" aria-checked="false" aria-pressed="false" data-user-count="__IDOL_USER__">
-            <span class="t-txt"><span class="t-name">ファン情報</span><span class="t-sub" id="user-toggle-sub">いまはオフ</span></span>
+            <span class="t-txt"><span class="t-name" data-ko="팬 제보" data-ja="ファン情報">팬 제보</span><span class="t-sub" id="user-toggle-sub" data-ko="지금은 꺼짐" data-ja="いまはオフ">지금은 꺼짐</span></span>
           </button>
         </div>
       </section>
 
     </div>
     <div class="sheet-foot">
-      <button class="btn-reset" id="sheet-reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 5v6h6"></path><path d="M5.5 16a8 8 0 1 0 1.2-8.3L4 11"></path></svg><span>リセット</span></button>
+      <button class="btn-reset" id="sheet-reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 5v6h6"></path><path d="M5.5 16a8 8 0 1 0 1.2-8.3L4 11"></path></svg><span data-ko="초기화" data-ja="リセット">초기화</span></button>
       <button class="btn-apply" id="sheet-apply" type="button"><span id="sheet-apply-label"></span></button>
     </div>
   </section>
@@ -1759,7 +1759,7 @@
     let activeCat = "all";
     const favToggleEl = document.getElementById("fav-toggle");
 
-    // OSHISTE_OSHI_BAR — 推し（推しチーム）バー: oshi:v1（正規化した teamKey 配列）だけを localStorage に保存
+    // OSHISTE_OSHI_BAR — 내 오시(최애 팀) 바: oshi:v1(정규화된 teamKey 배열)만 localStorage에 저장
     const OSHI_KEY = "oshi:v1";
     let activeOshi = "";
     function normTeam(text) {
@@ -1792,7 +1792,7 @@
       if (isNaN(a) || isNaN(b)) return null;
       return Math.round((b - a) / DAY_MS);
     }
-    // いちばん近い次の公演の D-Day ラベル（開催中・今日・予定なしを含む）
+    // 가장 가까운 다음 공연 D-Day 라벨 (진행 중·오늘·예정 없음 포함)
     function oshiNextLabelFrom(events, todayStr, ja) {
       let best = null;
       (events || []).forEach(ev => {
@@ -1805,8 +1805,8 @@
         const ongoing = d < 0;
         if (!best || score < best.score) best = { score: score, ongoing: ongoing, d: d };
       });
-      if (!best) return "予定なし";
-      if (best.ongoing) return "開催中";
+      if (!best) return ja ? "予定なし" : "예정 없음";
+      if (best.ongoing) return ja ? "開催中" : "진행 중";
       if (best.d === 0) return "D-DAY";
       return "D-" + best.d;
     }
@@ -1817,6 +1817,7 @@
       if (!key) return;
       if (!OSHI_NAMES[key]) {
         OSHI_NAMES[key] = {
+          ko: chip.dataset.ko || chip.dataset.team || key,
           ja: chip.dataset.ja || chip.dataset.team || key
         };
       }
@@ -1832,7 +1833,7 @@
     function oshiTeamName(key) {
       const info = OSHI_NAMES[key];
       if (!info) return key;
-      return info.ja || info.ko || key;
+      return currentLang() === "ja" ? (info.ja || info.ko || key) : (info.ko || info.ja || key);
     }
     function oshiNextLabel(key, todayStr, ja) {
       const list = [];
@@ -1864,7 +1865,7 @@
       if (!bar || !box) return;
       const list = readOshiList();
       const ja = currentLang() === "ja";
-      bar.setAttribute("aria-label", "推し");
+      bar.setAttribute("aria-label", ja ? "推し" : "내 오시");
       bar.hidden = list.length === 0;
       if (!list.length) {
         activeOshi = "";
@@ -1882,7 +1883,7 @@
         btn.className = "oshi-chip";
         btn.dataset.oshiTeam = key;
         btn.setAttribute("aria-pressed", activeOshi === key ? "true" : "false");
-        btn.title = "この推しの公演だけ表示";
+        btn.title = ja ? "この推しの公演だけ表示" : "이 오시 공연만 보기";
         const nm = document.createElement("span");
         nm.className = "oshi-name";
         nm.textContent = oshiTeamName(key);
@@ -1895,7 +1896,7 @@
         x.type = "button";
         x.className = "oshi-chip-x";
         x.dataset.oshiRemove = key;
-        x.setAttribute("aria-label", oshiTeamName(key) + "の推しを解除");
+        x.setAttribute("aria-label", ja ? oshiTeamName(key) + "の推しを解除" : oshiTeamName(key) + " 오시 해제");
         x.textContent = "×";
         wrap.appendChild(btn);
         wrap.appendChild(x);
@@ -1903,8 +1904,8 @@
       });
     }
 
-    // OSHISTE_QUICK_ICS — 今日／今週末のクイックフィルター(JST)＋カードごとのカレンダーファイル保存
-    // 公開安全ガードが iCal ヘッダー・拡張子の文字列をページ内で探すため、下の値は実行時に連結して作る。
+    // OSHISTE_QUICK_ICS — 오늘/이번 주말 빠른 필터(JST) + 카드별 캘린더 파일 저장
+    // 공개 안전 가드가 iCal 헤더·확장자 문자열을 페이지에서 찾으므로 아래 값은 런타임에 이어 붙여 만든다.
     const ICS_BEGIN = "BEGIN:" + "VCALENDAR";
     const ICS_EXT = ".i" + "cs";
     const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -1912,7 +1913,7 @@
 
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
-    // epoch ms → JST の日付(YYYY-MM-DD)、offsetDays だけ移動
+    // epoch ms → JST 날짜(YYYY-MM-DD), offsetDays 만큼 이동
     function jstDateStr(nowMs, offsetDays) {
       const d = new Date(nowMs + JST_OFFSET_MS + (offsetDays || 0) * DAY_MS);
       return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
@@ -1920,10 +1921,10 @@
 
     function jstToday(nowMs) { return jstDateStr(nowMs, 0); }
 
-    // 「今週末」: 今日がいつでも、これから来るか開催中の土・日の範囲
-    //   土 → 今日〜明日 / 日 → 昨日〜今日 / 月〜金 → 今週の土〜日
+    // '이번 주말': 오늘이 언제든 다가오거나 진행 중인 토·일 범위
+    //   토 → 오늘~내일 / 일 → 어제~오늘 / 월~금 → 이번 주 토~일
     function jstWeekendRange(nowMs) {
-      const dow = new Date(nowMs + JST_OFFSET_MS).getUTCDay(); // 0=日 ... 6=土
+      const dow = new Date(nowMs + JST_OFFSET_MS).getUTCDay(); // 0=일 ... 6=토
       let startOff, endOff;
       if (dow === 6) { startOff = 0; endOff = 1; }
       else if (dow === 0) { startOff = -1; endOff = 0; }
@@ -1931,7 +1932,7 @@
       return { start: jstDateStr(nowMs, startOff), end: jstDateStr(nowMs, endOff) };
     }
 
-    // カードの [start, end] がクイックフィルター期間と重なるか（YYYY-MM-DD の文字列比較）
+    // 카드의 [start, end] 가 빠른 필터 기간과 겹치는지 (YYYY-MM-DD 문자열 비교)
     function quickMatches(startStr, endStr, quick, nowMs) {
       if (!quick) return true;
       const s = startStr || "";
@@ -1948,9 +1949,9 @@
       return true;
     }
 
-    // OSHISTE_LIVE_DDAY — HTML を静的生成する時に埋めた D-DAY/D-N バッジを、接続時点の
-    // JST の「今日」基準で計算し直す。日付が変われば昨日の公演は「終了」に変わる。
-    // 単発公演は data-end-date がなければ data-date（または data-start）だけで計算する。
+    // OSHISTE_LIVE_DDAY — HTML을 정적으로 만들 때 박은 D-DAY/D-N 배지를 접속 시점의
+    // JST '오늘' 기준으로 다시 계산한다. 자정이 넘어도 어제 공연은 '종료'/'終了'로 바뀐다.
+    // 단발 공연은 data-end-date 가 없으면 data-date(또는 data-start)만으로 계산한다.
     function cardDateRange(card) {
       const ds = (card && card.dataset) || {};
       const start = ds.date || ds.start || "";
@@ -1963,10 +1964,10 @@
       const ds = daysBetweenYmd(todayStr, startStr);
       const de = daysBetweenYmd(todayStr, end);
       if (ds === null || de === null) return null;
-      if (de < 0) return { text: "終了", cls: "past" };
+      if (de < 0) return { text: ja ? "終了" : "종료", cls: "past" };
       if (ds <= 0 && de >= 0) {
-        if (startStr === end) return { text: "今日開催", cls: "live" };
-        return { text: "開催中", cls: "live" };
+        if (startStr === end) return { text: ja ? "今日開催" : "D-DAY", cls: "live" };
+        return { text: ja ? "開催中" : "진행 중", cls: "live" };
       }
       return { text: "D-" + ds, cls: ds <= 14 ? "soon" : "" };
     }
@@ -2015,7 +2016,7 @@
         .replace(/\r\n|\r|\n/g, "\\n");
     }
 
-    // RFC 5545: 1行75オクテット制限 — UTF-8 バイト基準で折り、次の行は空白(1オクテット)で始める
+    // RFC 5545: 한 줄 75옥텟 제한 — UTF-8 바이트 기준으로 접고 다음 줄은 공백(1옥텟)으로 시작
     function icsFold(line) {
       const enc = new TextEncoder();
       if (enc.encode(line).length <= 75) return line;
@@ -2049,7 +2050,7 @@
       const lines = [
         ICS_BEGIN,
         "VERSION:2.0",
-        "PRODID:-//Oshiste//idol-stay//JA",
+        "PRODID:-//Oshiste//idol-stay//" + (o.lang === "ja" ? "JA" : "KO"),
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",
@@ -2069,15 +2070,17 @@
 
     function cardIcsOptions(card) {
       const ds = card.dataset;
+      const ja = currentLang() === "ja";
+      const s = ja ? "Ja" : "Ko";
       return {
-        lang: "ja",
+        lang: ja ? "ja" : "ko",
         id: ds.id || "oshiste-event",
         start: ds.icsStart || "",
         end: ds.icsEnd || ds.icsStart || "",
         allday: ds.icsAllday === "1",
-        title: ds.icsTitle || "",
-        location: ds.icsLoc || "",
-        description: ds.icsDesc || ""
+        title: ds["icsTitle" + s] || "",
+        location: ds["icsLoc" + s] || "",
+        description: ds["icsDesc" + s] || ""
       };
     }
 
@@ -2101,7 +2104,8 @@
       const on = activeCat === "fav";
       favToggleEl.classList.toggle("active", on);
       favToggleEl.setAttribute("aria-pressed", on ? "true" : "false");
-      favToggleEl.textContent = (on ? "♥ " : "♡ ") + "お気に入り" + " " + (favCount > 0 ? favCount : 0);
+      const ja = document.documentElement.getAttribute("data-lang") === "ja";
+      favToggleEl.textContent = (on ? "♥ " : "♡ ") + (ja ? "お気に入り" : "즐겨찾기") + " " + (favCount > 0 ? favCount : 0);
     }
 
     function updateStats() {
@@ -2114,14 +2118,15 @@
       const sc = document.getElementById("stat-chika"); if (sc) sc.textContent = String(chika);
       const lbl = document.querySelectorAll(".stats .stat-lbl");
       if (lbl.length >= 2) {
-        lbl[1].textContent = "大阪（神戸 " + kobe + "）";
+        const ja = document.documentElement.getAttribute("data-lang") === "ja";
+        lbl[1].textContent = ja ? "大阪（神戸 " + kobe + "）" : "오사카 (고베 " + kobe + ")";
       }
       return { total: total, osaka: osaka, kobe: kobe, chika: chika };
     }
 
     let activeRegion = "all";
     let searchTerm = "";
-    // スイッチ OFF(既定) = 全部表示。includeAuto=false なら「厳選のみ」（自動収集の予定を隠す）、includeUser=true なら「ファン情報」を表示。
+    // 스위치 OFF(기본) = 전체 표시. includeAuto=false 이면 ‘엄선만’(자동 수집 일정 숨김), includeUser=true 이면 ‘팬 제보’ 표시.
     let includeAuto = true;
     let includeUser = false;
     let activeQuick = "";
@@ -2136,19 +2141,19 @@
       const parts = String(ym || "").split("-");
       const m = parseInt(parts[1], 10) || 0;
       const ja = document.documentElement.getAttribute("data-lang") === "ja";
-      return m + "月";
+      return m + (ja ? "月" : "월");
     }
 
     function monthUnit() {
-      return "件";
+      return document.documentElement.getAttribute("data-lang") === "ja" ? "件" : "건";
     }
 
     function allMonthsLabel() {
-      return "全期間";
+      return document.documentElement.getAttribute("data-lang") === "ja" ? "全期間" : "전체";
     }
 
-    // カテゴリの単一体系(#cat-filters 7チップ): all・kpop・jidol・chika(地下アイドル)・artist・character・oshi
-    //  artist/character はカードの data-target、oshi は artist・character を除いた既存の推し活だけに一致する（重複集計なし）。
+    // 카테고리 단일 체계(#cat-filters 7칩): all · kpop · jidol · chika(지하아이돌) · artist · character · oshi
+    //  artist/character 는 카드의 data-target, oshi 는 artist·character 를 뺀 기존 오시카츠만 매칭한다(중복 집계 없음).
     function catMatches(card, value) {
       if (!value || value === "all") return true;
       const target = card.dataset.target || "idol";
@@ -2158,7 +2163,7 @@
       return card.dataset.cat === value;
     }
 
-    // 現在のフィルター（月選択は除く）に合うカードかを判定 — 月別タブの件数リアルタイム計算とカード非表示で共用。
+    // 현재 필터(월 선택은 제외)에 맞는 카드인지 판정 — 월별 탭 건수 실시간 계산과 카드 숨김에 공용.
     function cardMatchesFilters(card, ignoreMonth) {
       const fav = isFav(card.dataset.id);
       if (activeCat === "fav") {
@@ -2200,7 +2205,7 @@
       el.innerHTML = "";
       const mzero = document.getElementById("month-zero-chips");
       if (mzero) mzero.innerHTML = "";
-      // 先頭の「全体」（全期間）タブ — data-month="" なら全カードを表示する。
+      // 맨 앞 '전체'(全期間) 탭 — data-month="" 이면 전체 카드를 보여준다.
       const allBtn = document.createElement("button");
       allBtn.type = "button";
       allBtn.className = "month-tab month-all" + (activeMonth === "" ? " active" : "");
@@ -2234,9 +2239,9 @@
       });
     }
 
-    // フィルターチップのリアルタイム件数 — 月別タブのように「他の有効フィルター」を反映する。
-    //  カテゴリ・地域・クイック日付（今日／週末）チップはその軸だけを除いた残りのフィルター＋その値で、
-    //  形式（単独／対バン／フェス、複数選択）チップは形式の軸を除いた残りのフィルター＋その形式値を持つカードで数える。
+    // 필터 칩 실시간 건수 — 월별 탭처럼 '다른 활성 필터'를 반영한다.
+    //  카테고리·지역·빠른 날짜(오늘/주말) 칩은 그 축(axis)만 빼고 나머지 필터 + 해당 값으로,
+    //  형식(단독/합동/페스티벌, 다중 선택) 칩은 형식 축을 빼고 나머지 필터 + 그 형식 값을 가진 카드로 센다.
     const CHIP_COUNT_SELECTOR = "#cat-filters [data-cat], #region-filters [data-region], #format-filters [data-format], #quick-filters [data-quick]";
 
     function cardMatchesChipCount(card, kind, value) {
@@ -2314,7 +2319,7 @@
 
     bindMultiFilter("format-filters", "format", activeFormats);
 
-    // 今日／今週末のワンタップフィルター — もう一度押すと解除、他のフィルターと AND 結合
+    // 오늘 / 이번 주말 원탭 필터 — 다시 누르면 해제, 다른 필터와 AND 결합
     {
       const qf = document.getElementById("quick-filters");
       if (qf) {
@@ -2398,22 +2403,22 @@
     }
 
     function currentLang() {
-      return "ja";
+      return document.documentElement.getAttribute("data-lang") === "ja" ? "ja" : "ko";
     }
 
-    // OSHISTE_MOBILE_UX — フィルターUIの再設計: 1行要約バー・ピル1行・有効チップストリップ・ボトムシートドロワー
+    // OSHISTE_MOBILE_UX — 필터 UI 재설계: 한 줄 요약 바 · 필 1행 · 활성 칩 스트립 · 바텀시트 드로어
     let filterUiShown = 0;
     function filterUiT() {
       const ja = currentLang() === "ja";
       return {
-        all: "すべて",
-        allPeriod: "全期間",
-        reset: "リセット",
-        favChip: "お気に入り",
-        today: "今日",
-        weekend: "今週末",
-        curatedOnly: "厳選のみ",
-        search: "検索"
+        all: ja ? "すべて" : "전체",
+        allPeriod: ja ? "全期間" : "전체",
+        reset: ja ? "リセット" : "초기화",
+        favChip: ja ? "お気に入り" : "즐겨찾기",
+        today: ja ? "今日" : "오늘",
+        weekend: ja ? "今週末" : "이번 주말",
+        curatedOnly: ja ? "厳選のみ" : "엄선만",
+        search: ja ? "検索" : "검색"
       };
     }
     function filterUiEsc(s) {
@@ -2486,14 +2491,18 @@
       const el = document.getElementById("summary-text");
       if (!el) return;
       const total = cards.length;
-      el.innerHTML = "全<b>" + total + "</b>件中 <b>" + shown + "</b>件表示";
+      const ja = currentLang() === "ja";
+      el.innerHTML = ja
+        ? "全<b>" + total + "</b>件中 <b>" + shown + "</b>件表示"
+        : "전체 <b>" + total + "</b>건 중 <b>" + shown + "</b>건 표시";
     }
     function refreshSheetCounts(shown) {
       const n = activeFilterChips().length;
+      const ja = currentLang() === "ja";
       const sub = document.getElementById("sheet-sub");
-      if (sub) sub.innerHTML = n + "つの条件に一致 · <b>" + shown + "</b>件";
+      if (sub) sub.innerHTML = ja ? n + "つの条件に一致 · <b>" + shown + "</b>件" : n + "개 조건 적용 · <b>" + shown + "</b>건";
       const apply = document.getElementById("sheet-apply-label");
-      if (apply) apply.innerHTML = "<b>" + shown + "</b>件を表示";
+      if (apply) apply.innerHTML = ja ? "<b>" + shown + "</b>件を表示" : "<b>" + shown + "</b>건 보기";
     }
     function filterCountOf(el, sel) {
       const c = el && el.querySelector ? el.querySelector(sel) : null;
@@ -2556,7 +2565,7 @@
     function applyCatFilter(value, fromChip) {
       activeCat = value || "all";
       document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", activeCat !== "fav" && c.dataset.cat === activeCat));
-      // 今見ている月にこのカテゴリのカードが1枚もなければ全体（全期間）タブへ自動で切り替える。
+      // 지금 보고 있는 월에 이 카테고리 카드가 한 장도 없으면 전체(全期間) 탭으로 자동 전환한다.
       if (fromChip && activeMonth && activeCat !== "all" && activeCat !== "fav"
           && !cards.some(card => cardMatchesFilters(card, false))
           && cards.some(card => cardMatchesFilters(card, true))) {
@@ -2645,23 +2654,26 @@
     }
 
     function detailLabel(open) {
-      return open ? "閉じる" : "詳細・ヒント";
+      if (currentLang() === "ja") return open ? "閉じる" : "詳細・ヒント";
+      return open ? "접기" : "상세 · 팁";
     }
 
-    // 「厳選のみ」スイッチ: ON（ピンク・右）= 自動収集の予定を隠す(includeAuto=false)、OFF（グレー・左）= 全部表示
+    // ‘엄선만’ 스위치: ON(핑크·오른쪽) = 자동 수집 일정 숨김(includeAuto=false), OFF(회색·왼쪽) = 전체 표시
     function refreshAutoToggleLabel() {
       if (!autoToggle) return;
+      const ja = currentLang() === "ja";
       const on = !includeAuto;
       autoToggle.classList.toggle("on", on);
       autoToggle.setAttribute("aria-pressed", on ? "true" : "false");
       autoToggle.setAttribute("aria-checked", on ? "true" : "false");
       const sub = autoToggle.querySelector ? autoToggle.querySelector(".t-sub") : null;
-      if (sub) sub.textContent = "編集部おすすめ";
+      if (sub) sub.textContent = ja ? "編集部おすすめ" : "에디터 추천";
     }
 
-    // 「ファン情報」スイッチ: ON（ピンク・右）= ファン情報を表示(includeUser=true)、OFF（グレー・左）= 隠す（既定）
+    // ‘팬 제보’ 스위치: ON(핑크·오른쪽) = 팬 제보 표시(includeUser=true), OFF(회색·왼쪽) = 숨김(기본)
     function refreshUserToggleLabel() {
       if (!userToggle) return;
+      const ja = currentLang() === "ja";
       const on = includeUser;
       userToggle.classList.toggle("on", on);
       userToggle.setAttribute("aria-pressed", on ? "true" : "false");
@@ -2670,23 +2682,23 @@
       if (sub) {
         const raw = userToggle.dataset ? userToggle.dataset.userCount : "";
         const cnt = raw === "" || raw == null ? "" : String(raw);
-        if (on) sub.textContent = "オン" + (cnt ? "・" + cnt + "件" : "");
-        else sub.textContent = "いまはオフ";
+        if (on) sub.textContent = ja ? ("オン" + (cnt ? "・" + cnt + "件" : "")) : ("켬" + (cnt ? " · " + cnt + "건" : ""));
+        else sub.textContent = ja ? "いまはオフ" : "지금은 꺼짐";
       }
     }
 
-    // インライン提携ストリップは「見えているカード」基準で動的に配置 — このカードの後ろ（1から数える）。
+    // 인라인 제휴 스트립은 '보이는 카드' 기준 동적 배치 — 이 카드들 뒤(1부터 셈).
     const STRIP_AFTER_POSITIONS = [4, 10, 18];
 
     function layoutAffiliateStrips() {
-      // 月別タブ・フィルターで見えるカードが変わるたびに提携ストリップを配置し直す。
-      // （HTML 固定配置だと1月・2月タブで12月カードが隠れてストリップが一番上に固まる。）
+      // 월별 탭·필터로 보이는 카드가 바뀔 때마다 제휴 스트립을 다시 배치한다.
+      // (HTML 고정 배치면 1월·2월 탭에서 12월 카드가 숨으면서 스트립이 맨 위에 뭉친다.)
       const list = document.getElementById("list");
       if (!list) return;
       strips.forEach(s => { s.hidden = true; });
-      // 隠したストリップが最初のカードの前に残らないよう、全部リストの末尾へ移す。
+      // 숨긴 스트립이 첫 카드 앞에 남지 않도록 전부 목록 끝으로 치운다.
       strips.forEach(s => list.appendChild(s));
-      // 🇰🇷 ソウル・釜山フィルターでは日本専用の提携ストリップをすべて隠す。
+      // 🇰🇷 서울·부산 필터에선 일본 전용 제휴 스트립을 전부 숨김.
       if (activeRegion === "korea") return;
       const visible = cards.filter(c => !c.hidden);
       strips.forEach((strip, i) => {
@@ -2697,8 +2709,8 @@
       });
     }
 
-    // OSHISTE_PAGER — 605枚のカードは DOM にそのまま残し、フィルター結果の上位40枚から表示する。
-    // 検索・月別タブ・推し・お気に入り・形式フィルターが変わると最初の40枚に戻り、「もっと見る」は40枚ずつ展開する。
+    // OSHISTE_PAGER — 605장 카드는 DOM에 그대로 두고, 필터 결과 상위 40장부터 표시한다.
+    // 검색·월별 탭·오시·찜·형식 필터가 바뀌면 첫 40장으로 되돌아가고, 더 보기는 40장씩 펼친다.
     const PAGE_SIZE = 40;
     let pageLimit = PAGE_SIZE;
     let pagerRemaining = 0;
@@ -2711,7 +2723,9 @@
     }
 
     function pagerLabel(remaining) {
-      return "もっと見る (残り" + remaining + "件)";
+      return currentLang() === "ja"
+        ? "もっと見る (残り" + remaining + "件)"
+        : "더 보기 (" + remaining + "건 남음)";
     }
 
     function refreshPager() {
@@ -2761,7 +2775,7 @@
       pagerRemaining = Math.max(0, matched - pageLimit);
       refreshPager();
 
-      // 提携ストリップ: 見えているカード基準で4・10・18枚目の後ろに再配置（足りなければ隠す、ソウル・釜山は全部隠す）
+      // 제휴 스트립: 보이는 카드 기준 4·10·18번째 뒤에 재배치(부족하면 숨김, 서울·부산은 전부 숨김)
       layoutAffiliateStrips();
 
       statFavEl.textContent = String(favCount);
@@ -2826,7 +2840,7 @@
       });
     }
 
-    // OSHISTE_MOBILE_UX — ピル1行・有効チップストリップ・ボトムシートドロワーのイベント
+    // OSHISTE_MOBILE_UX — 필 1행·활성 칩 스트립·바텀시트 드로어 이벤트
     {
       const pillRow = document.getElementById("pill-row");
       if (pillRow) pillRow.addEventListener("click", (e) => {
@@ -2855,7 +2869,7 @@
       }
     }
 
-    // フィルターで0件チップが増えてシートが長くなっても、押したばかりのスイッチがフッターに隠れないよう10pxの余裕で見えるようにする。
+    // 필터로 0건 칩이 늘어 시트가 길어져도 방금 누른 스위치가 푸터에 가려지지 않게 10px 여유로 보이게 맞춘다.
     function keepToggleInSheet(el) {
       if (!el || typeof el.getBoundingClientRect !== "function") return;
       const body = document.getElementById("sheet-body");
@@ -2901,8 +2915,8 @@
     renderMonthTabs();
     renderOshiBar();
 
-    // OSHISTE_QUERY_FILTER — URL クエリ（例: idol-stay.html?cat=kpop&region=osaka&quick=weekend）で初期フィルターを開く。
-    //  クエリがなければ既存の既定値のまま（地域全体・既定の月）。ランディングページの「公演日程で見る」リンク用。
+    // OSHISTE_QUERY_FILTER — URL 쿼리(예: idol-stay.html?cat=kpop&region=osaka&quick=weekend)로 초기 필터를 연다.
+    //  쿼리가 없으면 기존 기본값 그대로(지역 전체·기본 월). 랜딩 페이지의 "공연 일정에서 보기" 링크용.
     function queryParam(name) {
       try {
         if (typeof window === "undefined" || !window.location || typeof window.location.search !== "string") return "";
@@ -2954,6 +2968,367 @@
 
     ensureChipCounts();
     syncFavsAndFilter();
+  </script>
+  <script>
+    (function() {
+      const btn = document.getElementById("lang-toggle");
+      if (!btn) return;
+      const dict = {
+        ko: {
+          title: "오시스테",
+          sub: "K-POP · 일본 아이돌 · 지하아이돌 · 오시카츠 일정과 에어비앤비 체크인/아웃 날짜를 한 번에!",
+          search: "그룹·공연장·지역 검색 (예: 아메무라, 난바)",
+          statAll: "전체",
+          statOsaka: "__IDOL_OSAKA_LABEL__",
+          statChika: "지하·오시카츠",
+          statFav: "관심 찜",
+          cats: { all: "전체", kpop: "K-POP", jidol: "일본아이돌", chika: "지하아이돌", artist: "아티스트", character: "애니·2.5D", oshi: "오시카츠", fav: "★ 관심 찜" },
+          regs: { osaka: "오사카", kobe: "고베", tokyo: "도쿄·요코하마", other: "나고야·후쿠오카", korea: "🇰🇷 서울·부산" },
+          affs: {
+            ohotel: "Klook 오사카 호텔",
+            thotel: "Klook 도쿄 호텔",
+            otrans: "Klook 오사카 교통·패스",
+            rapit: "Klook 라피트 (공항→난바)",
+            haruka: "Klook 하루카 (공항→오사카)",
+            airalo: "Airalo 일본 eSIM",
+            yesim: "Yesim 일본 eSIM"
+          },
+          detailOpen: "상세 · 팁",
+          detailClose: "접기",
+          btnToggle: "JA",
+          note: "기준일: __IDOL_DATE__ · 라이브 이벤트 주변 추천 숙소 빈방 연계 · 🇰🇷 서울·부산 K-POP 시범 수록"
+        },
+        ja: {
+          title: "推しステ",
+          sub: "K-POP・日本アイドル・地下アイドル・推し活の日程からAirbnbのチェックイン日まで一発検索！",
+          search: "グループ・会場・地域で検索（例：アメ村・難波）",
+          statAll: "全イベント",
+          statOsaka: "__IDOL_OSAKA_LABEL_JA__",
+          statChika: "地下・推し活",
+          statFav: "お気に入り",
+          cats: { all: "すべて", kpop: "K-POP", jidol: "日本アイドル", chika: "地下アイドル", artist: "アーティスト", character: "アニメ・2.5D", oshi: "推し活", fav: "★ お気に入り" },
+          regs: { osaka: "大阪", kobe: "神戸", tokyo: "東京・横浜", other: "名古屋・福岡", korea: "🇰🇷 ソウル・釜山" },
+          affs: {
+            ohotel: "Klook 大阪ホテル",
+            thotel: "Klook 東京ホテル",
+            otrans: "Klook 大阪交通・パス",
+            rapit: "Klook ラピート (関空→難波)",
+            haruka: "Klook はるか (関空→大阪)",
+            airalo: "Airalo 日本eSIM",
+            yesim: "Yesim 日本eSIM"
+          },
+          detailOpen: "詳細・ヒント",
+          detailClose: "閉じる",
+          btnToggle: "KO",
+          note: "基準日: __IDOL_DATE__ · ライブイベント周辺のおすすめ宿 空室連携 · 🇰🇷 ソウル・釜山 K-POP パイロット掲載"
+        }
+      };
+
+      function applyLang(lang) {
+        const t = dict[lang] || dict.ko;
+        localStorage.setItem("pref:lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("lang", lang);
+        document.title = lang === "ja" ? "推しステ · アイドル公演 × 宿" : "오시스테 · 아이돌 공연 × 숙소";
+        // 언어별 링크 — Airbnb 검색은 KO=airbnb.co.kr / JA=airbnb.jp (누쿠하우스 객실 직링크는 그대로)
+        document.querySelectorAll("[data-ko-href][data-ja-href]").forEach(el => {
+          const href = el.getAttribute(lang === "ja" ? "data-ja-href" : "data-ko-href");
+          if (href) el.setAttribute("href", href);
+        });
+        const h1 = document.querySelector(".hero h1");
+        const sub = document.querySelector(".hero-sub");
+        const srch = document.getElementById("search");
+        const note = document.querySelector(".note");
+        if (h1) h1.textContent = t.title;
+        if (sub) sub.textContent = t.sub;
+        if (srch) srch.placeholder = t.search;
+        if (note) note.textContent = t.note;
+        if (t.affs) {
+          document.querySelectorAll("[data-aff]").forEach(el => {
+            const k = el.dataset.aff;
+            if (t.affs[k]) el.textContent = t.affs[k];
+          });
+        }
+        const lbls = document.querySelectorAll(".stats .stat-lbl");
+        if (lbls.length >= 4) {
+          lbls[0].textContent = t.statAll;
+          lbls[1].textContent = t.statOsaka;
+          lbls[2].textContent = t.statChika;
+          lbls[3].textContent = t.statFav;
+        }
+        document.querySelectorAll("#cat-filters [data-cat]").forEach(el => {
+          const k = el.dataset.cat;
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.cats[k]) { if (lbl) lbl.textContent = t.cats[k]; else el.textContent = t.cats[k]; }
+        });
+        document.querySelectorAll("#region-filters [data-region]").forEach(el => {
+          const k = el.dataset.region;
+          const lbl = el.querySelector(".chip-lbl");
+          if (t.regs[k]) { if (lbl) lbl.textContent = t.regs[k]; else el.textContent = t.regs[k]; }
+        });
+        btn.textContent = t.btnToggle;
+        if (typeof renderMonthTabs === "function") renderMonthTabs();
+        if (typeof updateStats === "function") updateStats();
+        if (typeof syncFavToggle === "function" && typeof isFav === "function") {
+          syncFavToggle(cards.filter(c => isFav(c.dataset.id)).length);
+        }
+        if (typeof renderOshiBar === "function") renderOshiBar();
+
+        // 3. Translate ticket card body text (venues, access tips, transit tips, date weekdays)
+        const bodyPairs = [
+          ["아메리카무라 BEYOND", "アメリカ村 BEYOND"],
+          ["아메리카무라 DROP", "アメリカ村 DROP"],
+          ["아메무라 라이브하우스 공식 스케줄 자동 수집", "アメ村ライブハウス公式スケジュール自動収集"],
+          ["자동 수집 · 최신 정보는 공식 페이지에서 확인", "自動収集・最新情報は公式ページで確認"],
+          ["누쿠하우스 1 · 노을 지는 발코니", "ぬくハウス 1・夕焼けのバルコニー"],
+          ["누쿠하우스 2 · 아메리카무라 뷰", "ぬくハウス 2・アメ村ビュー"],
+          ["누쿠하우스 3 · 종이등 아래", "ぬくハウス 3・紙灯籠の下"],
+          ["누쿠하우스 4 · 달빛 테라스", "ぬくハウス 4・月明かりのテラス"],
+          ["누쿠하우스 5 · 아침 햇살", "ぬくハウス 5・朝日のひだまり"],
+          ["우메다 스카이빌딩 공중정원 전망대", "梅田スカイビル 空中庭園展望台"],
+          ["시로구치 빌딩 1–2F (오사카 키타구)", "シログチビル 1–2F（大阪市北区）"],
+          ["시로구치 빌딩 1-2F (오사카 키타구)", "シログチビル 1–2F（大阪市北区）"],
+          ["우메다 HEP FIVE B1F FIVELAB", "梅田 HEP FIVE B1F FIVELAB"],
+          ["난바CITY 본관 B1F POP UP NEXT", "なんばCITY 本館B1F POP UP NEXT"],
+          ["난바 파크스", "なんばパークス"],
+          ["신사이바시", "心斎橋"],
+          ["아메무라", "アメ村"],
+          ["우메다", "梅田"],
+          ["교세라돔 오사카", "京セラドーム大阪"],
+          ["도쿄돔", "東京ドーム"],
+          ["지라이온 아레나 고베", "GLION ARENA KOBE"],
+          ["난바", "難波"],
+          ["크리스마스 라이브 2026 in 大阪 (9조+)", "クリスマスライブ 2026 in 大阪（9組+）"],
+          ["크리스마스 대밴 (8조+)", "クリスマス対バン（8組+）"],
+          ["DAY/NIGHT 13조+ (AIMIA·KAMuRO 외)", "DAY/NIGHT 13組+（AIMIA・KAMuRO ほか）"],
+          ["난바 숙소 → 우메다 미도스지선 약 10분! 크리스마스까지 진행되는 전망대 콜라보.", "難波宿→梅田まで御堂筋線で約10分！クリスマスまで開催中の展望台コラボ。"],
+          ["난바→우메다 미도스지선 약 10분! 크리스마스까지 진행.", "難波→梅田まで御堂筋線で約10分！クリスマスまで開催。"],
+          ["난바역 직결! 코지코지 팝업 종료 후 바로 이어지는 신상 팝업.", "なんば駅直結！コジコジ終了後に続く新着ポップアップ。"],
+          ["아메무라 숙소 도보권! 공식 LivePocket 예매 기준.", "アメ村宿から徒歩圏内！LivePocket公式販売基準。"],
+          ["크리스마스 당일 아메무라 DROP! 난바·신사이바시 도보 이동 최적.", "クリスマス当日アメ村DROP！難波・心斎橋から徒歩移動に最適。"],
+          ["주말 연말 대밴! 당일 신사이바시 숙박 시 이동 최소.", "週末年末対バン！心斎橋宿泊なら移動最小。"],
+          ["낮·밤 2부 구성 대형 아이돌 이벤트! 특전회 시간 미리 체크.", "昼夜2部構成の大型イベント！特典会時間を事前チェック。"],
+          ["영업시간 내 상시", "営業時間内常時"],
+          ["공식 일정 확인", "公式スケジュール確認"],
+          ["공식 스케줄 확인", "公式スケジュール確認"],
+          ["드레스코드 흑복·펜라이트 금지 공연", "黒服ドレスコード・ペンライト禁止公演"],
+          ["드링크 ¥700 별도 · TicketDive 예매", "1D ¥700別途・TicketDive販売"],
+          ["드링크 ¥700 별도 · TIGET 예매", "1D ¥700別途・TIGET販売"],
+          ["한국 발 캐릭터 크리스마스 팝업·포토존", "韓国発キャラのクリスマスPOP UP・フォトスポット"],
+          ["레트로 한정 아트 굿즈 · ¥3,000+ 스티커 뽑기", "レトロ限定アートグッズ・¥3,000+ステッカーガチャ"],
+          ["기간 한정 이벤트", "期間限定イベント"],
+          ["시간:", "時間："],
+          ["메모:", "メモ："],
+          ["연동 숙박:", "連携宿泊："],
+          ["(1박, 성인 2명 기본)", "（1泊・大人2名基本）"],
+          ["(월)", "（月）"], ["(화)", "（火）"], ["(수)", "（水）"], ["(목)", "（木）"], ["(금)", "（金）"], ["(토)", "（土）"], ["(일)", "（日）"],
+          ["(월)–", "（月）–"], ["(화)–", "（火）–"], ["(수)–", "（水）–"], ["(목)–", "（木）–"], ["(금)–", "（金）–"], ["(토)–", "（土）–"], ["(일)–", "（日）–"],
+          ["· 성인 2명 기본", "・大人2名基本"],
+          ["나니와단시 (なにわ男子)", "なにわ男子"],
+          ["노기자카46 (乃木坂46)", "乃木坂46"],
+          ["히나타자카46 (日向坂46)", "日向坂46"],
+          ["사쿠라자카46 (櫻坂46)", "櫻坂46"],
+          ["니지산지 (にじさんじ)", "にじさんじ"],
+          ["은하특급 밀키☆서브웨이", "銀河特急 ミルキー☆サブウェイ"],
+          ["꿈빛 파티시엘", "夢色パティシエール"],
+          ["죠죠의 기묘한 모험", "ジョジョの奇妙な冒険"],
+          ["叶望立夏 주최", "叶望立夏 主催"],
+          ["MERRY POP (GRINOAH · Lumi Prima 외)", "MERRY POP（GRINOAH・Lumi Prima ほか）"],
+          ["sugarland (AIWO · Axelight · AZ-ON 외)", "sugarland（AIWO・Axelight・AZ-ON ほか）"]
+        ];
+        document.querySelectorAll(".meta-val, .tour, .artist, .access-box, .nook-status").forEach(el => {
+          if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
+          if (lang === "ko") {
+            el.innerHTML = el.dataset.origHtml;
+          } else {
+            let h = el.dataset.origHtml;
+            h = h.replace(/라이브 이벤트 주변 추천 숙소 가능 (\d+)실 \(([^)]*)\):/g, "ライブイベント周辺のおすすめ宿 空き$1室（$2）：")
+              .replace(/라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖이야\(([^)]*)\)\. 옆 버튼으로 주변 숙소를 볼 수 있어\./g,
+                       "ライブイベント周辺のおすすめ宿の空室はまだ確認範囲外だよ（$1）。隣のボタンから周辺の宿を検索できます。")
+              .replace(/라이브 이벤트 주변 추천 숙소는 해당 날짜\(([^)]*)\)에 예약 마감됐어\. 옆 버튼으로 주변 숙소를 볼 수 있어\./g,
+                       "ライブイベント周辺のおすすめ宿は該当期間（$1）に満室です。隣のボタンから周辺の宿を検索できます。");
+            bodyPairs.forEach(([ko, ja]) => {
+              if (h.includes(ko)) h = h.split(ko).join(ja);
+            });
+            el.innerHTML = h;
+          }
+        });
+
+        // Translate every ticket card UI label/badge/button between KO and JA
+        const exactMap = lang === "ja" ? {
+          "진행 중": "開催中",
+          "예정": "予定",
+          "마감": "終了",
+          "종료": "終了",
+          "K-POP": "K-POP",
+          "일본 아이돌": "日本アイドル",
+          "지하아이돌": "地下アイドル",
+          "오시카츠": "推し活",
+          "난바 연계": "難波連携",
+          "오사카": "大阪",
+          "고베": "神戸",
+          "도쿄·요코하마": "東京・横浜",
+          "전국": "全国",
+          "서울": "ソウル",
+          "부산": "釜山",
+          "우메다": "梅田",
+          "아메무라": "アメ村",
+          "기타호리에": "北堀江",
+          "신사이바시": "心斎橋",
+          "난바": "難波",
+          "도쿄": "東京",
+          "요코하마": "横浜",
+          "나고야": "名古屋",
+          "후쿠오카": "福岡",
+          "도쿄권": "東京圏",
+          "오사카·도쿄": "大阪・東京",
+          "우메다·신주쿠": "梅田・新宿",
+          "라이브 이벤트 주변 추천 숙소 · 이동 포인트": "ライブイベント周辺のおすすめ宿・アクセス",
+          "주변 숙소 검색": "周辺宿を検索",
+          "주변 검색": "周辺を検索",
+          "일정 최신화 요청": "日程更新をリクエスト",
+          "교토": "京都",
+          "사이타마": "埼玉",
+          "지바": "千葉",
+          "치바": "千葉",
+          "삿포로": "札幌",
+          "가와사키": "川崎",
+          "아이치": "愛知",
+          "센다이": "仙台",
+          "시즈오카": "静岡",
+          "다카마쓰": "高松",
+          "오키나와": "沖縄",
+          "오이타": "大分",
+          "미야기": "宮城",
+          "가나자와": "金沢",
+          "🔥 동시 개최": "🔥 同日開催",
+          "날짜 · 기간": "日程・期間",
+          "날짜": "日程",
+          "장소": "会場",
+          "라이브 이벤트 주변 추천 숙소 마감": "満室",
+          "에어비앤비 (1박)": "Airbnb（1泊）",
+          "에어비앤비 검색": "Airbnbで検索",
+          "첫날 1박": "初日1泊",
+          "첫날 1박 검색": "初日1泊を検索",
+          "라이브 이벤트 주변 추천 숙소": "ライブイベント周辺のおすすめ宿",
+          "관심 찜": "お気に入り",
+          "전체": "すべて",
+          "상세 · 팁": "詳細・ヒント",
+          "접기": "閉じる"
+        } : {
+          "開催中": "진행 중",
+          "予定": "예정",
+          "終了": "종료",
+          "日本アイドル": "일본 아이돌",
+          "地下アイドル": "지하아이돌",
+          "推し活": "오시카츠",
+          "難波連携": "난바 연계",
+          "大阪": "오사카",
+          "神戸": "고베",
+          "東京・横浜": "도쿄·요코하마",
+          "全国": "전국",
+          "ソウル": "서울",
+          "釜山": "부산",
+          "梅田": "우메다",
+          "アメ村": "아메무라",
+          "北堀江": "기타호리에",
+          "心斎橋": "신사이바시",
+          "難波": "난바",
+          "東京": "도쿄",
+          "横浜": "요코하마",
+          "名古屋": "나고야",
+          "후쿠오카": "후쿠오카",
+          "福岡": "후쿠오카",
+          "東京圏": "도쿄권",
+          "大阪・東京": "오사카·도쿄",
+          "梅田・新宿": "우메다·신주쿠",
+          "ライブイベント周辺のおすすめ宿・アクセス": "라이브 이벤트 주변 추천 숙소 · 이동 포인트",
+          "周辺宿を検索": "주변 숙소 검색",
+          "周辺を検索": "주변 검색",
+          "日程更新をリクエスト": "일정 최신화 요청",
+          "京都": "교토",
+          "埼玉": "사이타마",
+          "千葉": "지바",
+          "札幌": "삿포로",
+          "川崎": "가와사키",
+          "愛知": "아이치",
+          "仙台": "센다이",
+          "静岡": "시즈오카",
+          "高松": "다카마쓰",
+          "沖縄": "오키나와",
+          "大分": "오이타",
+          "宮城": "미야기",
+          "金沢": "가나자와",
+          "🔥 同日開催": "🔥 동시 개최",
+          "日程・期間": "날짜 · 기간",
+          "日程": "날짜",
+          "会場": "장소",
+          "満室": "라이브 이벤트 주변 추천 숙소 마감",
+          "Airbnb（1泊）": "에어비앤비 (1박)",
+          "Airbnbで検索": "에어비앤비 검색",
+          "初日1泊": "첫날 1박",
+          "初日1泊を検索": "첫날 1박 검색",
+          "ライブイベント周辺のおすすめ宿": "라이브 이벤트 주변 추천 숙소",
+          "詳細・ヒント": "상세 · 팁",
+          "閉じる": "접기"
+        };
+
+        document.querySelectorAll(".dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .meta-lbl, .btn-airbnb, .btn-detail, .access-title, .hero-badge, .footer-title, .btn-prompt").forEach(el => {
+          const txt = (el.textContent || "").trim();
+          if (exactMap[txt]) {
+            el.textContent = exactMap[txt];
+          } else if (lang === "ja") {
+            let nt = txt
+              .replace(/^★ 라이브 이벤트 주변 추천 숙소 \((\d+)실 가능\)$/, "★ ライブイベント周辺のおすすめ宿（残り$1室）")
+              .replace(/^에어비앤비 \((\d+)박\)$/, "Airbnb（$1泊）")
+              .replace(/^에어비앤비 \((\d+)박 검색\)$/, "Airbnb（$1泊検索）")
+              .replace(/^(\d+)박 예약$/, "$1泊予約")
+              .replace(/^라이브 이벤트 주변 추천 숙소 (\d+)실 가능$/, "ライブイベント周辺のおすすめ宿（残$1室）")
+              .replace(/^첫날 1박 \((.+)\)$/, "初日1泊（$1）");
+            if (nt !== txt) el.textContent = nt;
+          } else {
+            let nt = txt
+              .replace(/^★ ライブイベント周辺のおすすめ宿（残り(\d+)室）$/, "★ 라이브 이벤트 주변 추천 숙소 ($1실 가능)")
+              .replace(/^Airbnb（(\d+)泊）$/, "에어비앤비 ($1박)")
+              .replace(/^Airbnb（(\d+)泊検索）$/, "에어비앤비 ($1박 검색)")
+              .replace(/^(\d+)泊予約$/, "$1박 예약")
+              .replace(/^ライブイベント周辺のおすすめ宿（残(\d+)室）$/, "라이브 이벤트 주변 추천 숙소 $1실 가능")
+              .replace(/^初日1泊（(.+)）$/, "첫날 1박 ($1)");
+            if (nt !== txt) el.textContent = nt;
+          }
+        });
+
+        // data-ko / data-ja 가 함께 있는 요소(인라인 제휴 스트립 제목·PR·고지, 배지, 안내문)
+        document.querySelectorAll("[data-ko][data-ja]").forEach(el => {
+          const lbl = el.querySelector(".chip-lbl");
+          if (lbl) lbl.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+          else el.textContent = lang === "ja" ? el.dataset.ja : el.dataset.ko;
+        });
+        // data-ko-html / data-ja-html: <mark> 등 중첩 태그가 있는 블록 텍스트(공연명·팁·접근 안내)
+        document.querySelectorAll("[data-ko-html]").forEach(el => {
+          const v = lang === "ja" ? el.dataset.jaHtml : el.dataset.koHtml;
+          if (v !== undefined) el.innerHTML = v;
+        });
+
+        if (typeof refreshPager === "function") refreshPager();
+        document.querySelectorAll(".btn-detail").forEach(el => {
+          el.textContent = detailLabel(!!el.closest(".ticket")?.classList.contains("open"));
+        });
+        if (typeof refreshAutoToggleLabel === "function") refreshAutoToggleLabel();
+        if (typeof refreshUserToggleLabel === "function") refreshUserToggleLabel();
+        // D-DAY 배지도 지금 언어(KO: 종료/D-DAY/D-N · JA: 終了/今日開催/D-N)로 다시 칠한다
+        if (typeof refreshDday === "function") refreshDday();
+        // 모바일 필터 UI(요약 바·필·활성 칩·시트)도 지금 언어로 다시 그린다
+        if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();
+      }
+
+      const saved = localStorage.getItem("pref:lang") || "ko";
+      if (saved === "ja") applyLang("ja");
+      btn.addEventListener("click", () => {
+        const cur = localStorage.getItem("pref:lang") || "ko";
+        applyLang(cur === "ko" ? "ja" : "ko");
+      });
+    })();
   </script>
   <script src="assets/team-card.js?v=20261223a" defer></script>
 </body>

@@ -34,9 +34,10 @@ class OshiBarTests(unittest.TestCase):
     def test_oshi_bar_markup_and_wiring_in_template_and_page(self):
         for name, text in (("template", self.tpl), ("idol-stay.html", self.page)):
             for needle in (
-                '<section class="oshi-bar" id="oshi-bar" aria-label="推し" hidden>',
+                '<section class="oshi-bar" id="oshi-bar" aria-label="내 오시" hidden>',
                 'id="oshi-chips"', 'id="oshi-add-btn"',
-                '💗 推し</span>', '>+ 推し追加</button>',
+                'data-ko="💗 내 오시" data-ja="💗 推し"',
+                'data-ko="+ 오시 추가" data-ja="+ 推し追加"',
                 'const OSHI_KEY = "oshi:v1";',
                 'function normTeam(text)', 'function readOshiList()', 'function writeOshiList(list)',
                 'function oshiNextLabelFrom(events, todayStr, ja)',
@@ -44,6 +45,7 @@ class OshiBarTests(unittest.TestCase):
                 'data-oshi-team', 'data-oshi-remove',
                 'oshiste:oshi-change',
                 'if (activeOshi && !(CARD_TEAM_KEYS.get(card) && CARD_TEAM_KEYS.get(card).has(activeOshi))) return false;',
+                'if (typeof renderOshiBar === "function") renderOshiBar();',
                 '/* OSHISTE_OSHI_BAR', '/* /OSHISTE_OSHI_BAR */',
             ):
                 self.assertIn(needle, text, (name, needle))
@@ -72,6 +74,7 @@ class OshiBarTests(unittest.TestCase):
     def test_team_card_oshi_toggle_and_language_purity(self):
         for needle in (
             'var OSHI_KEY = "oshi:v1";',
+            'oshiAdd: "💗 오시 등록"', 'oshiOn: "💗 오시 중"',
             'oshiAdd: "💗 推し登録"', 'oshiOn: "💗 推し中"',
             "function makeOshiToggle(team, name)",
             'btn.setAttribute("data-oshi-team", key);',
@@ -80,11 +83,14 @@ class OshiBarTests(unittest.TestCase):
             "toggleOshi: toggleOshiKey",
         ):
             self.assertIn(needle, self.team_js, needle)
-        # 일본어 전용: KO 문자열 블록·한글 없음
-        self.assertNotIn("ko: {", self.team_js)
-        self.assertIsNone(HANGUL.search(self.team_js))
-        ja_vals = re.findall(r'oshi(?:Add|On): "([^"]+)"', self.team_js)
+        ko_block = self.team_js.split("ko: {", 1)[1].split("ja: {", 1)[0]
+        ja_block = self.team_js.split("ja: {", 1)[1]
+        ko_vals = re.findall(r'oshi(?:Add|On): "([^"]+)"', ko_block)
+        ja_vals = re.findall(r'oshi(?:Add|On): "([^"]+)"', ja_block)
+        self.assertEqual(len(ko_vals), 2)
         self.assertEqual(len(ja_vals), 2)
+        for v in ko_vals:
+            self.assertFalse(JA.search(v), v)
         for v in ja_vals:
             self.assertFalse(HANGUL.search(v), v)
         for needle in (".tc-oshi-btn", ".tc-oshi-btn.on"):
@@ -126,10 +132,10 @@ class PlannerShareTests(unittest.TestCase):
             'id="share-copy"', 'id="share-x"', 'id="share-banner"', 'id="share-banner-meta"',
             'id="share-add-btn"', 'id="toast"',
             'class="share-bar" id="share-bar"',
-            "🔗 参戦予定をシェア",
-            "𝕏 シェア",
-            "共有された参戦予定",
-            "マイプランナーに追加する",
+            'data-ko="🔗 내 원정 링크 복사" data-ja="🔗 参戦予定をシェア"',
+            'data-ko="𝕏 공유" data-ja="𝕏 シェア"',
+            'data-ko="공유받은 원정 일정" data-ja="共有された参戦予定"',
+            'data-ko="내 플래너에 추가하기" data-ja="マイプランナーに追加する"',
         ):
             self.assertIn(needle, self.html, needle)
         # 공유 받은 배너는 초기 숨김
@@ -168,14 +174,18 @@ class PlannerShareTests(unittest.TestCase):
             self.assertIn(cls, self.css, cls)
 
     def test_share_strings_are_language_clean_in_js(self):
-        # 일본어 전용: 언어 독립 STR 하나만, 한글 0
-        self.assertNotIn("ko: {", self.js)
-        self.assertIsNone(HANGUL.search(self.js))
-        vals = re.findall(r'(share\w+): "([^"]+)"', self.js)
-        keys = {k for k, _ in vals}
-        self.assertIn("shareCopy", keys)
-        self.assertIn("shareBannerTitle", keys)
-        for _, v in vals:
+        ko_block = self.js.split("ko: {", 1)[1].split("ja: {", 1)[0]
+        ja_block = self.js.split("ja: {", 1)[1].split("  };", 1)[0]
+        ko_vals = re.findall(r'(share\w+): "([^"]+)"', ko_block)
+        ja_vals = re.findall(r'(share\w+): "([^"]+)"', ja_block)
+        ko_keys = {k for k, _ in ko_vals}
+        ja_keys = {k for k, _ in ja_vals}
+        self.assertEqual(ko_keys, ja_keys)
+        self.assertIn("shareCopy", ko_keys)
+        self.assertIn("shareBannerTitle", ko_keys)
+        for _, v in ko_vals:
+            self.assertFalse(JA.search(v), v)
+        for _, v in ja_vals:
             self.assertFalse(HANGUL.search(v), v)
 
 
@@ -187,7 +197,8 @@ class TopFavTests(unittest.TestCase):
 
     def test_top_ui_has_fav_toggle_and_planner_link(self):
         for needle in (
-            '<a class="hero-board planner" href="planner.html">🗓️ 参戦予定を見る</a>',
+            'data-ko="🗓️ 내 원정 보기" data-ja="🗓️ 参戦予定を見る"',
+            'class="hero-board planner" href="planner.html"',
         ):
             self.assertIn(needle, self.html, needle)
         for needle in (
@@ -204,13 +215,17 @@ class TopFavTests(unittest.TestCase):
         self.assertIn(".cheer-btn { flex: 1 1 auto; }", self.css)
 
     def test_top_fav_strings_are_language_clean(self):
-        # 일본어 전용: STR 하나만, 한글 0
-        self.assertNotIn("ko: {", self.js)
-        self.assertIsNone(HANGUL.search(self.js))
-        vals = re.findall(r'(fav\w*): "([^"]+)"', self.js)
-        self.assertTrue(vals)
-        for _, v in vals:
+        ko_block = self.js.split("ko: {", 1)[1].split("ja: {", 1)[0]
+        ja_block = self.js.split("ja: {", 1)[1]
+        ko_vals = re.findall(r'(fav\w*): "([^"]+)"', ko_block)
+        ja_vals = re.findall(r'(fav\w*): "([^"]+)"', ja_block)
+        self.assertTrue(ko_vals and ja_vals)
+        self.assertEqual({k for k, _ in ko_vals}, {k for k, _ in ja_vals})
+        for _, v in ko_vals:
+            self.assertFalse(JA.search(v), v)
+        for _, v in ja_vals:
             self.assertFalse(HANGUL.search(v), v)
+        self.assertIn('fav: "☆ 찜"', self.js)
         self.assertIn('fav: "☆ 保存"', self.js)
 
     def test_top10_fav_ids_exist_in_planner_and_idol_stay(self):
@@ -228,13 +243,12 @@ class TopFavTests(unittest.TestCase):
                 self.assertIn(eid, card_ids, eid)
 
     def test_new_top_strings_are_clean(self):
-        # 상단 링크 라벨은 일본어 하나
-        self.assertIn(">🗓️ 参戦予定を見る</a>", self.html)
-        self.assertNotIn("data-ko=", self.html)
-        note = re.search(r'<p class="note">([^<]+)', self.html)
+        # 상단 링크 라벨 KO/JA 쌍
+        self.assertIn('data-ko="🗓️ 내 원정 보기" data-ja="🗓️ 参戦予定を見る"', self.html)
+        note = re.search(r'<p class="note" data-ko="([^"]+)" data-ja="([^"]+)"', self.html)
         self.assertIsNotNone(note)
-        self.assertFalse(HANGUL.search(note.group(1)))
-        self.assertTrue(JA.search(note.group(1)))
+        self.assertFalse(JA.search(note.group(1)))
+        self.assertFalse(HANGUL.search(note.group(2)))
 
 
 class PublicSafetyTests(unittest.TestCase):

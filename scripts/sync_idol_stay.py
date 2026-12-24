@@ -62,7 +62,6 @@ import urllib.request
 from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
-import oshiste_ja
 import oshiste_landing
 import oshiste_sitemap
 
@@ -100,16 +99,6 @@ H1_EVENTS_PATH = os.path.join(BASE, "data", "idol_2027_h1_events.json")
 FESTIVALS_PATH = os.path.join(BASE, "data", "idol_festivals.json")
 
 CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
-CAT_LABEL_JA = {"kpop": "K-POP", "jidol": "日本アイドル", "chika": "地下アイドル", "oshi": "推し活"}
-ROOM_LABEL_JA = {
-    "누쿠하우스 1 · 노을 지는 발코니": "ぬくハウス 1・夕焼けのバルコニー",
-    "누쿠하우스 2 · 아메리카무라 뷰": "ぬくハウス 2・アメ村ビュー",
-    "누쿠하우스 3 · 종이등 아래": "ぬくハウス 3・紙灯籠の下",
-    "누쿠하우스 4 · 달빛 테라스": "ぬくハウス 4・月明かりのテラス",
-    "누쿠하우스 5 · 아침 햇살": "ぬくハウス 5・朝日のひだまり",
-}
-_JA_WDAY = {"(월)": "（月）", "(화)": "（火）", "(수)": "（水）", "(목)": "（木）", "(금)": "（金）", "(토)": "（土）", "(일)": "（日）"}
-LODGING_JA = "ライブイベント周辺のおすすめ宿"
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
 
 # 라이브하우스 공식 월별 달력 (같은 CMS 템플릿: <td data-date="YYYYMMDD"> 안에
@@ -830,17 +819,6 @@ def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
-def esc_team_attr(value) -> str:
-    """data-team 값(팀 표기 이름)의 한글을 HTML 숫자 참조로 적는다.
-
-    표시 텍스트가 아니라 프로필 모달 조회용 키라서 값은 그대로 두고 파일 안에서만
-    한글 문자를 없앤다(브라우저에서는 같은 문자열로 읽힌다).
-    """
-    text = esc(value)
-    return re.sub(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]",
-                  lambda m: "&#x%X;" % ord(m.group(0)), text)
-
-
 def load_json(path):
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
@@ -866,6 +844,8 @@ GEN_JA = {
     "회장 미확인": "会場未確認", "공식 페이지": "公式ページ", "티켓": "チケット",
     "공식 일정 확인": "公式スケジュール確認", "시간 미확인": "時間未確認", "팀 정보": "チーム情報",
     "지하": "地下", "메이저": "メジャー", "남성": "男性", "여성": "女性", "혼성": "混成",
+    "라이브 이벤트 주변 추천 숙소 · 이동 포인트": "ライブイベント周辺のおすすめ宿・アクセス",
+    # 구 표기(이전 데이터·제보)도 새 일본어 표기로 흡수한다.
     "추천 숙소 · 이동 포인트": "ライブイベント周辺のおすすめ宿・アクセス",
 }
 _GEN_JA_KEYS = sorted(GEN_JA, key=len, reverse=True)
@@ -987,7 +967,7 @@ def hangul_to_kana(text: str) -> str:
     return "".join(_hangul_syllable_to_kana(ch) if 0xAC00 <= ord(ch) <= 0xD7A3 else ch for ch in t)
 
 
-def _pair_bilingual(value, field=None, ja=None):
+def _pair(value, field=None, ja=None):
     """표시 문자열 → (KO 표시, JA 표시).
 
     - 원문이 일본어(자동 수집 데이터)면: KO는 한국어 음역, JA는 원문 그대로.
@@ -1009,12 +989,6 @@ def _pair_bilingual(value, field=None, ja=None):
     return ko, j
 
 
-def _pair(value, field=None, ja=None):
-    """표시 전용 — 일본어 전용화(2026-12-24): JA 쪽 문자열을 그대로 돌려준다."""
-    _, j = _pair_bilingual(value, field=field, ja=ja)
-    return j, j
-
-
 def _ev_ja(ev: dict, key: str):
     """이벤트에 직접 담긴 JA 표시 필드(artistJa·tourJa·venueJa·ticketNoteJa …) — 없으면 None."""
     v = ev.get(key)
@@ -1024,30 +998,20 @@ def _ev_ja(ev: dict, key: str):
     return v or None
 
 
-def _lineup_pair_bilingual(ev: dict, i: int, name: str):
+def _lineup_pair(ev: dict, i: int, name: str):
     """출연진 i번째 이름의 (KO, JA). lineupJa 가 있으면 그 값을 쓴다."""
     jas = ev.get("lineupJa") or []
     ja = str(jas[i]).strip() if i < len(jas) and str(jas[i]).strip() else None
-    return _pair_bilingual(name, "artist", ja=ja)
-
-
-def _lineup_pair(ev: dict, i: int, name: str):
-    """표시 전용(일본어 전용화) — JA 쪽만 돌려준다."""
-    _, j = _lineup_pair_bilingual(ev, i, name)
-    return j, j
+    return _pair(name, "artist", ja=ja)
 
 
 def _search_text(ev: dict) -> str:
-    """카드 data-search 값(일본어 전용): 한글이 섞인 검색어는 일본어로 옮긴다."""
+    """카드 data-search 값: 원본 검색어 + 일본어 부분의 한국어 음역(둘 다 매칭)."""
     base = str(ev.get("search") or "")
-    if not base:
+    if not base or not has_ja(base):
         return base
-    if has_ko(base):
-        s = _gen_ja(base)
-        if has_ko(s):
-            s = hangul_to_kana(s)
-        base = s
-    return base
+    extra = ja_to_ko(base)
+    return base if extra == base else "%s %s" % (base, extra.lower())
 
 
 def _pair_attrs(ko: str, ja: str) -> str:
@@ -3409,9 +3373,9 @@ def dday_of(ev: dict, today: datetime.date):
     ds = (start - today).days
     de = (end - today).days
     if de < 0:
-        return "終了", "past"
+        return "종료", "past"
     if ds <= 0 <= de:
-        return ("D-DAY" if start == end else "開催中"), "live"
+        return ("D-DAY" if start == end else "진행 중"), "live"
     return "D-%d" % ds, ("soon" if ds <= 14 else "")
 
 
@@ -3525,8 +3489,8 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
                 bits.append('<span class="act-chip" %s>%s</span>'
                             % (_pair_attrs(esc(nm_ko), esc(nm_ja)), esc(nm_ko)))
             else:
-                bits.append('<button type="button" class="act-chip team-link" data-team="%s" aria-haspopup="dialog" title="%s">%s</button>'
-                            % (esc_team_attr(_team_clean(a) or a), esc(nm_ko), esc(nm_ko)))
+                bits.append('<button type="button" class="act-chip team-link" data-team="%s" aria-haspopup="dialog" title="%s" %s>%s</button>'
+                            % (esc(_team_clean(a) or a), esc(a), _pair_attrs(esc(nm_ko), esc(nm_ja)), esc(nm_ko)))
         acts_html = "".join(bits)
         if artist_chips:
             acts_html += '<span class="artist-links">%s</span>' % artist_chips
@@ -3650,38 +3614,27 @@ AFF_STRIPS = {
 AFF_STRIP_AFTER = {spec["after"]: key for key, spec in AFF_STRIPS.items()}
 
 
-_AFF_LABEL_JA = {
-    "rapit": "Klook ラピート (関空→難波)",
-    "haruka": "Klook はるか (関空→大阪)",
-    "airalo": "Airalo 日本eSIM",
-    "yesim": "Yesim 日本eSIM",
-    "ohotel": "Klook 大阪ホテル",
-    "thotel": "Klook 東京ホテル",
-    "otrans": "Klook 大阪交通・パス",
-}
-
-
 def render_aff_strip(kind: str) -> str:
-    """공연 카드 사이에 끼우는 인라인 제휴 스트립(일본어 전용)."""
+    """공연 카드 사이에 끼우는 인라인 제휴 스트립. 제목·PR·고지·버튼 모두 KO↔JA 전환 대상."""
     spec = AFF_STRIPS[kind]
     links = "\n".join(
         '          <a class="aff-btn%s" data-aff="%s" href="%s" rel="sponsored nofollow noopener">%s</a>'
-        % ((" " + cls) if cls else "", key, href, esc(_AFF_LABEL_JA.get(key, label)))
+        % ((" " + cls) if cls else "", key, href, esc(label))
         for key, cls, label, href in spec["links"]
     )
     return (
         '      <aside class="aff-inline" data-aff-strip="%s" aria-label="%s">\n'
         '        <div class="aff-inline-head">\n'
-        '          <p class="aff-inline-title">%s</p>\n'
-        '          <span class="aff-inline-pr">PR</span>\n'
+        '          <p class="aff-inline-title" data-ko="%s" data-ja="%s">%s</p>\n'
+        '          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>\n'
         '        </div>\n'
         '        <div class="aff-grid">\n%s\n        </div>\n'
-        '        <p class="aff-inline-note">%s</p>\n'
+        '        <p class="aff-inline-note" data-ko="%s" data-ja="%s">%s</p>\n'
         '      </aside>'
-    ) % (kind, esc(spec["title_ja"]),
-         esc(spec["title_ja"]),
+    ) % (kind, esc(spec["title_ko"]),
+         esc(spec["title_ko"]), esc(spec["title_ja"]), esc(spec["title_ko"]),
          links,
-         esc(spec["note_ja"]))
+         esc(spec["note_ko"]), esc(spec["note_ja"]), esc(spec["note_ko"]))
 
 
 def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
@@ -3697,26 +3650,26 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
     span = "%s~%s" % (md(ci), md(co))
     if status == "open":
         if mini:
-            chips = " ".join('<span class="mini-room-chip">%s</span>'
-                             % esc(ROOM_LABEL_JA.get(r["label"], r["label"])) for r in av["freeRooms"])
+            chips = " ".join('<span class="mini-room-chip">%s</span>' % esc(r["label"]) for r in av["freeRooms"])
         else:
             chips = " ".join(
-                '<a class="mini-room-link" href="%s">%s</a>'
-                % (esc(r["bookingUrl"]), esc(ROOM_LABEL_JA.get(r["label"], r["label"])))
+                '<a class="mini-room-link" href="%s">%s</a>' % (esc(r["bookingUrl"]), esc(r["label"]))
                 for r in av["freeRooms"]
             )
-        return ('<div class="nook-status open-room"><strong>%s 空き%d室（%s）：</strong>'
-                '<div class="mini-room-list">%s</div></div>' % (LODGING_JA, av["freeCount"], esc(span), chips))
+        return ('<div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 %d실 (%s):</strong>'
+                '<div class="mini-room-list">%s</div></div>' % (av["freeCount"], esc(span), chips))
     if status == "full":
-        return ('<div class="nook-status full-room">%sは該当期間（%s）に満室です。'
-                '隣のボタンから周辺の宿を検索できます。</div>' % (LODGING_JA, esc(span)))
-    return ('<div class="nook-status unknown-room">%sの空室はまだ確認範囲外です（%s）。'
-            '隣のボタンから周辺の宿を検索できます。</div>' % (LODGING_JA, esc(span)))
+        return ('<div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(%s)에 예약 마감됐어. '
+                '옆 버튼으로 주변 숙소를 볼 수 있어.</div>' % esc(span))
+    return ('<div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖이야(%s). '
+            '옆 버튼으로 주변 숙소를 볼 수 있어.</div>' % esc(span))
 
 
 def _airbnb_href_attrs(url: str) -> str:
-    """Airbnb 검색 앵커 href — 일본어 전용(airbnb.jp)."""
-    return 'href="%s"' % esc(airbnb_ja_url(url))
+    """Airbnb 검색 앵커 href — KO(airbnb.co.kr) 기본 + JA 모드용 data-ja-href(airbnb.jp)."""
+    ko = esc(url)
+    ja = esc(airbnb_ja_url(url))
+    return 'href="%s" data-ko-href="%s" data-ja-href="%s"' % (ko, ko, ja)
 
 
 def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
@@ -3724,41 +3677,34 @@ def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False)
     nights = av["stay"]["nights"]
     nearby_raw = av["nearbySearchUrl"]
     nearby_attrs = _airbnb_href_attrs(nearby_raw)
-    detail = '<button class="btn-detail" type="button" data-toggle="%s">詳細・ヒント</button>' % eid
+    detail = '<button class="btn-detail" type="button" data-toggle="%s">상세 · 팁</button>' % eid
     if _is_korea_event(ev):
         # 🇰🇷 서울·부산 K-POP 은 난바 숙소 빈방 연계 대상(na)이 아니다 —
         # 누쿠하우스 빈방 블록 대신 공식 티켓 버튼과 그 도시(서울/부산) Airbnb 검색 버튼만 둔다.
         parts = [detail]
         ticket_url = korea_ticket_url(ev)
         if ticket_url:
-            parts.append('            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer">'
-                         '🎫 チケット予約</a>' % esc(ticket_url))
-        parts.append('            <a class="btn-airbnb" %s>Airbnb（%d泊）</a>' % (nearby_attrs, nights))
+            parts.append('            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer" '
+                         'data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>' % esc(ticket_url))
+        parts.append('            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
         return "\n".join(parts)
     status = av["status"]
     if status == "open":
         if mini:
             # 미니앱은 링크 100개 상한 때문에 '주변 검색' 링크를 생략한다.
             return (detail + "\n"
-                    '            <a class="btn-airbnb nook-direct" href="%s">★ %s（残り%d室）</a>'
-                    % (esc(av["bookingUrl"]), LODGING_JA, av["freeCount"]))
+                    '            <a class="btn-airbnb nook-direct" href="%s">★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>'
+                    % (esc(av["bookingUrl"]), av["freeCount"]))
         return (detail + "\n"
-                '            <a class="btn-airbnb nook-direct" href="%s">★ %s（残り%d室）</a>\n'
-                '            <a class="btn-airbnb sub-search" %s>周辺を検索</a>'
-                % (esc(av["bookingUrl"]), LODGING_JA, av["freeCount"], nearby_attrs))
+                '            <a class="btn-airbnb nook-direct" href="%s">★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>\n'
+                '            <a class="btn-airbnb sub-search" %s>주변 검색</a>'
+                % (esc(av["bookingUrl"]), av["freeCount"], nearby_attrs))
     if status == "full":
         return (detail + "\n"
-                '            <span class="btn-airbnb full-badge">満室</span>\n'
-                '            <a class="btn-airbnb" %s>Airbnb（%d泊）</a>' % (nearby_attrs, nights))
+                '            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>\n'
+                '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
     return (detail + "\n"
-            '            <a class="btn-airbnb" %s>Airbnb（%d泊）</a>' % (nearby_attrs, nights))
-
-
-def _ja_date_label(label: str) -> str:
-    s = "" if label is None else str(label)
-    for ko, ja in _JA_WDAY.items():
-        s = s.replace(ko, ja)
-    return s
+            '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
 
 
 def date_label_html(label: str) -> str:
@@ -3889,15 +3835,15 @@ def _ics_localized(ev: dict) -> dict:
     KO 는 한국어 표기만, JA 는 일본어 표기만 담는다(_pair 표시 레이어 경유).
     DESCRIPTION 에는 공연·회장·출연진·시간·Google Maps 링크를 넣는다.
     """
-    a_ko, a_ja = _pair_bilingual(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
-    t_ko, t_ja = _pair_bilingual(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
+    a_ko, a_ja = _pair(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
+    t_ko, t_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
     if ev.get("auto"):
         # 자동 수집 카드의 내부 출처 문구(포털·라이브하우스 자동 수집)는 캘린더 제목·설명에도 넣지 않는다.
         t_ko, t_ja = "", ""
     venue_raw = ev.get("venue") or ""
     vinfo = venue_info(venue_raw)
-    v_ko, v_ja = _pair_bilingual(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
-    tm_ko, tm_ja = _pair_bilingual(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+    v_ko, v_ja = _pair(venue_raw, "venue", ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
+    tm_ko, tm_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
     map_url = venue_map_url(venue_raw, ev.get("region"), ev.get("city") or "",
                             ev.get("venueQuery") or "") or ""
     l_ko, l_ja = [], []
@@ -3905,7 +3851,7 @@ def _ics_localized(ev: dict) -> dict:
         s = str(a).strip()
         if not s:
             continue
-        k, j = _lineup_pair_bilingual(ev, i, s)
+        k, j = _lineup_pair(ev, i, s)
         if k:
             l_ko.append(k)
         if j:
@@ -3962,10 +3908,10 @@ def ics_card_attrs(ev: dict) -> dict:
 def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
     eid = esc(ev["id"])
     cat = esc(ev["cat"])
-    cat_label = esc(CAT_LABEL_JA.get(ev["cat"]) or _pair(ev.get("catLabel") or "", "catLabel")[0])
+    cat_label = esc(ev.get("catLabel") or CAT_LABEL.get(ev["cat"], ev["cat"]))
     dd_label, dd_class = dday_of(ev, today)
-    nook_pill = '\n              <span class="nook-pill">難波連携</span>' if ev.get("nook") else ""
-    overlap_pill = '\n              <span class="overlap-pill">🔥 同日開催</span>' if ev.get("overlapNote") else ""
+    nook_pill = '\n              <span class="nook-pill">난바 연계</span>' if ev.get("nook") else ""
+    overlap_pill = '\n              <span class="overlap-pill">🔥 동시 개최</span>' if ev.get("overlapNote") else ""
     is_auto = bool(ev.get("auto"))
     auto_pill = ('\n              <span class="auto-pill" data-ko="자동 수집" data-ja="自動収集">자동 수집</span>'
                  if is_auto else "")
@@ -3974,7 +3920,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
                  if is_user else "")
     fan_badge = ""
     if is_user and ev.get("fanBadge"):
-        fan_badge = ('\n              <span class="vbadge %s" title="公式Xの投稿で確認済み">%s ✓</span>'
+        fan_badge = ('\n              <span class="vbadge %s" title="공식 X 게시물로 확인됨 / 公式Xの投稿で確認済み">%s ✓</span>'
                      % ("honnin" if ev["fanBadge"] == "本人" else "official", esc(str(ev["fanBadge"]))))
     kw_kw = has_idol_keyword(ev)
     kw_pill = ('\n              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>'
@@ -4001,7 +3947,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         overlap_box = ('<div class="overlap-box" %s>%s</div>\n            '
                        % (_html_attrs(ob_ko, ob_ja), ob_ko))
 
-    # 자동 수집·팬 제보 카드의 출처 설명·일반론 박스(추천 숙소·이동 포인트)는 싣지 않는다.
+    # 자동 수집·팬 제보 카드의 출처 설명·일반론 박스(라이브 이벤트 주변 추천 숙소·이동 포인트)는 싣지 않는다.
     # 손으로 고른 일정의 이동 포인트 팁만 그대로 유지한다.
     tip_title = ev.get("tipTitle")
     tip_text = ev.get("tip")
@@ -4060,8 +4006,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     alt_btn = ""
     if nights > 1 and not mini and not is_korea:
         alt_url = search_url(airbnb_search_query(ev), ci, ci + datetime.timedelta(days=1), 2)
-        alt_btn = ('<a class="btn-airbnb alt" href="%s">初日1泊（%s）</a>\n            '
-                   % (esc(airbnb_ja_url(alt_url)), md(ci)))
+        alt_btn = ('<a class="btn-airbnb alt" href="%s" data-ko-href="%s" data-ja-href="%s">첫날 1박 (%s)</a>\n            '
+                   % (esc(alt_url), esc(alt_url), esc(airbnb_ja_url(alt_url)), md(ci)))
 
     map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
                               city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
@@ -4095,7 +4041,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
     venue_attrs = _pair_attrs(esc(venue_ko), esc(venue_ja))
 
     ics_values = ics_card_attrs(ev)
-    ics_btn = ('<button class="btn-ics" type="button" data-ics-save="%s">📅 カレンダー</button>\n            '
+    ics_btn = ('<button class="btn-ics" type="button" data-ics-save="%s" '
+               'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
 
     return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
@@ -4106,16 +4053,16 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
               <span class="cat-pill %(cat)s">%(cat_label)s</span>
               <span class="region-pill">%(region_label)s</span>%(nook_pill)s%(overlap_pill)s%(auto_pill)s%(user_pill)s%(fan_badge)s%(kw_pill)s%(info_pill)s
             </div>
-            <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="お気に入りに追加">☆</button>
+            <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기">☆</button>
           </div>
           <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>%(tour_line)s
           <div class="meta-grid">
             <div class="meta-item">
-              <div class="meta-lbl">日程・期間</div>
+              <div class="meta-lbl">날짜 · 기간</div>
               <div class="meta-val mono">%(date_label)s</div>
             </div>
             <div class="meta-item">
-              <div class="meta-lbl">会場</div>
+              <div class="meta-lbl">장소</div>
               <div class="meta-val" %(venue_attrs)s>%(venue)s</div>%(venue_map)s
             </div>
           </div>
@@ -4170,7 +4117,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "dd_class": dd_class,
         "dd_label": esc(dd_label),
         "cat_label": cat_label,
-        "region_label": esc(planner_region_pair(ev)[1]),
+        "region_label": esc(ev.get("regionLabel") or ev["region"]),
         "nook_pill": nook_pill,
         "overlap_pill": overlap_pill,
         "artist_attrs": artist_attrs,
@@ -4178,7 +4125,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "tour_attrs": tour_attrs,
         "tour": esc(tour_ko),
         "tour_line": tour_line,
-        "date_label": date_label_html(_ja_date_label(ev.get("dateLabel") or ev["start"])),
+        "date_label": date_label_html(ev.get("dateLabel") or ev["start"]),
         "venue_attrs": venue_attrs,
         "venue": esc(venue_ko),
         "venue_map": venue_map,
@@ -4214,8 +4161,8 @@ def _jsonld_clock(day: str, clock: str = "") -> str:
 
 
 def _jsonld_event_name(ev: dict) -> str:
-    artist = str(ev.get("artistJa") or ev.get("artist") or "").strip()
-    tour = str(ev.get("tourJa") or ev.get("tour") or "").strip()
+    artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
+    tour = str(ev.get("tourKo") or ev.get("tour") or "").strip()
     if not artist:
         return tour
     if tour and tour != artist and tour not in artist and artist not in tour:
@@ -4235,14 +4182,14 @@ def build_music_event(ev: dict) -> dict:
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
-    venue = str(ev.get("venueJa") or ev.get("venue") or "").strip()
+    venue = str(ev.get("venueKo") or ev.get("venue") or "").strip()
     if venue:
         loc = {"@type": "MusicVenue", "name": venue}
         map_url = str(ev.get("map") or "").strip()
         if map_url.startswith("https://"):
             loc["url"] = map_url
         node["location"] = loc
-    artist = str(ev.get("artistJa") or ev.get("artist") or "").strip()
+    artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
     if artist:
         node["performer"] = {"@type": "MusicGroup", "name": artist}
     detail = str(ev.get("detailUrl") or "").strip()
@@ -4258,19 +4205,19 @@ def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
     website = {
         "@type": "WebSite",
         "@id": page_url + "#website",
-        "name": "推しステ",
-        "alternateName": ["推しステ", "Oshiste"],
+        "name": "오시스테 (Oshiste)",
+        "alternateName": ["오시스테", "推しステ", "Oshiste"],
         "url": page_url,
-        "inLanguage": "ja",
-        "description": "大阪・東京・神戸・名古屋・福岡のアイドル公演日程と、ライブイベント周辺のおすすめ宿の空室を1ページで照らし合わせる公演・宿ガイド",
+        "inLanguage": ["ko", "ja"],
+        "description": "오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드",
     }
     graph = [website, {
         "@type": "WebPage",
         "@id": page_url + "#webpage",
         "url": page_url,
-        "name": "推しステ · アイドル公演 × 宿",
+        "name": "오시스테 · 아이돌 공연 × 숙소",
         "description": website["description"],
-        "inLanguage": "ja",
+        "inLanguage": "ko",
         "isPartOf": {"@id": page_url + "#website"},
         "mainEntity": {"@id": page_url + "#events"},
     }]
@@ -4283,7 +4230,7 @@ def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
         graph.append({
             "@type": "ItemList",
             "@id": SITE_BASE_URL + "idol-stay.html#events",
-            "name": "推しステ 注目の大型公演",
+            "name": "오시스테 대표 대형 공연",
             "numberOfItems": len(items),
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": elements,
@@ -4296,8 +4243,10 @@ def build_venues_jsonld(doc: dict) -> str:
     venues = [v for v in (doc or {}).get("venues") or [] if isinstance(v, dict)]
     items = []
     for i, v in enumerate(venues, 1):
-        node = {"@type": "EventVenue", "name": str(v.get("nameJa") or "").strip()}
-        addr = str(v.get("addressJa") or "").strip()
+        node = {"@type": "EventVenue", "name": str(v.get("nameKo") or "").strip()}
+        if v.get("nameJa"):
+            node["alternateName"] = str(v["nameJa"]).strip()
+        addr = str(v.get("addressKo") or "").strip()
         if addr:
             postal, street = "", addr
             m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", addr)
@@ -4314,7 +4263,7 @@ def build_venues_jsonld(doc: dict) -> str:
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": SITE_BASE_URL + "venues.html#venues",
-        "name": "推しステ 主要会場遠征ガイド20会場",
+        "name": "오시스테 주요 회장 원정 가이드 20곳",
         "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListElement": items,
@@ -4333,7 +4282,7 @@ def build_top_jsonld(top_doc: dict) -> str:
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": SITE_BASE_URL + "top.html#events",
-        "name": "推しステ 注目公演 TOP 10",
+        "name": "오시스테 주목 공연 TOP 10",
         "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
@@ -4361,14 +4310,19 @@ def update_ads_stats(events_count: int, teams_count: int, detail_count: int, tod
     with open(OUT_ADS_HTML, encoding="utf-8") as handle:
         text = handle.read()
     new = text
-    for label_ja, value in (("登録公演スケジュール", events_count), ("出演チームDB", teams_count),
-                            ("詳細プロフィール", detail_count)):
-        rx = re.compile(r'(<div class="stat-k">%s</div>\s*<div class="stat-v">)([\d,]+)(<span)'
-                        % re.escape(label_ja))
+    for label_ko, value in (("등록 공연 일정", events_count), ("출연 팀 DB", teams_count),
+                            ("상세 프로필", detail_count)):
+        rx = re.compile(r'(<div class="stat-k" data-ko="%s"[^>]*>[^<]*</div>\s*<div class="stat-v">)([\d,]+)(<span)'
+                        % re.escape(label_ko))
         new = rx.sub(lambda m: m.group(1) + format(value, ",") + m.group(3), new, count=1)
+    ko_date = "%d년 %d월 %d일" % (today.year, today.month, today.day)
     ja_date = "%d年%d月%d日" % (today.year, today.month, today.day)
-    new = re.sub(r'<p class="sec-sub">\d{4}年\d{1,2}月\d{1,2}日時点の公開データです。</p>',
-                 '<p class="sec-sub">%s時点の公開データです。</p>' % ja_date, new, count=1)
+    new = re.sub(r'data-ko="\d{4}년 \d{1,2}월 \d{1,2}일 기준 공개 데이터입니다\."',
+                 'data-ko="%s 기준 공개 데이터입니다."' % ko_date, new, count=1)
+    new = re.sub(r'data-ja="\d{4}年\d{1,2}月\d{1,2}日時点の公開データです。"',
+                 'data-ja="%s時点の公開データです。"' % ja_date, new, count=1)
+    new = re.sub(r'>\d{4}년 \d{1,2}월 \d{1,2}일 기준 공개 데이터입니다\.<',
+                 '>%s 기준 공개 데이터입니다.<' % ko_date, new, count=1)
     if new == text:
         return []
     return [(OUT_ADS_HTML, new)]
@@ -4422,7 +4376,8 @@ def render_page(template: str, events: list, availability: list, today: datetime
         "__IDOL_AUTO__": str(auto_count),
         "__IDOL_USER__": str(user_count),
         "__IDOL_OSAKA__": str(osaka),
-        "__IDOL_OSAKA_LABEL__": "大阪（神戸 %d）" % kobe,
+        "__IDOL_OSAKA_LABEL__": "오사카 (고베 %d)" % kobe,
+        "__IDOL_OSAKA_LABEL_JA__": "大阪（神戸 %d）" % kobe,
         "__IDOL_CHIKA__": str(chika),
         "__IDOL_DATE__": today.isoformat(),
         "__IDOL_MONTH__": today.strftime("%Y-%m"),
@@ -4436,8 +4391,7 @@ def render_page(template: str, events: list, availability: list, today: datetime
         out = out.replace(token, value)
     # 푸터 자동 갱신 문구가 빠지면서 갱신 시각 토큰은 선택값이 됐다(남아 있으면 채워 준다).
     out = out.replace("__IDOL_UPDATED__", updated)
-    # 일본어 전용화: 남은 KO/JA 쌍 속성(data-ko/data-ja …)을 일본어 쪽으로 접는다.
-    return oshiste_ja.to_ja(out)
+    return out
 
 
 # --------------------------------------------------------------------------- 내 원정 플래너 색인
@@ -4503,11 +4457,11 @@ def build_planner_doc(events: list, now: datetime.datetime) -> dict:
     out = []
     for ev in events:
         vinfo = venue_info(ev.get("venue"))
-        artist = _pair_bilingual(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
-        tour = _pair_bilingual(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
-        venue = _pair_bilingual(ev.get("venue") or "", "venue",
+        artist = _pair(ev.get("artist") or "", "artist", ja=_ev_ja(ev, "artistJa"))
+        tour = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
+        venue = _pair(ev.get("venue") or "", "venue",
                       ja=(vinfo.get("name_ja") if vinfo else None) or _ev_ja(ev, "venueJa"))
-        time_pair = _pair_bilingual(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+        time_pair = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
         cat_ko, cat_ja = planner_cat_pair(ev)
         region_ko, region_ja = planner_region_pair(ev)
         st, _en, allday = ics_clock_range(ev)

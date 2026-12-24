@@ -41,7 +41,7 @@ JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>')
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
-H1_RE = re.compile(r'<h1[^>]*>([^<]*)</h1>')
+H1_RE = re.compile(r'<h1 data-ko="([^"]*)" data-ja="([^"]*)">')
 TODAY_RE = re.compile(r'<div class="wrap" data-today="(\d{4}-\d{2}-\d{2})"')
 CARD_RE = re.compile(r'<article class="ev-card" data-event="([^"]+)"')
 MINI_RE = re.compile(r'<li class="mini-row" data-event="([^"]+)">')
@@ -195,7 +195,7 @@ class LandingPageSetTests(unittest.TestCase):
             self.assertGreaterEqual(len(cards) + len(mini), 1, name)
             # 설명 문단 2개 이상(실제 길이 있는 문장)
             intro = text.split('class="landing-intro"', 1)[1].split("</section>", 1)[0]
-            self.assertGreaterEqual(intro.count("<p"), 2, name)
+            self.assertGreaterEqual(intro.count("<p "), 2, name)
             # 내부 수집 문구·금지 문구·안전 가드
             for banned in ("포털 자동 수집", "ポータル自動収集", "우리 숙소", "막차", "짐 박스",
                            "BEGIN:VCALENDAR", "아이돌라이브포타루"):
@@ -204,7 +204,7 @@ class LandingPageSetTests(unittest.TestCase):
 
 
 class LandingHeadMetaTests(unittest.TestCase):
-    def test_titles_and_descriptions_are_unique_and_japanese_only(self):
+    def test_titles_and_descriptions_are_unique_and_korean_only(self):
         titles, descs = {}, {}
         self.assertEqual(len(LANDING_FILES), 10)
         for name in LANDING_FILES:
@@ -215,10 +215,7 @@ class LandingHeadMetaTests(unittest.TestCase):
             self.assertTrue(desc, name)
             self.assertGreaterEqual(len(desc), 40, name)
             self.assertLessEqual(len(desc), 160, name)
-            # 일본어 전용(2026-12-24): 설명에 한글 0, 일본어 포함
-            self.assertIsNone(HANGUL.search(desc), (name, desc))
-            self.assertIsNotNone(JA.search(desc), (name, desc))
-            self.assertIsNone(HANGUL.search(title), (name, title))
+            self.assertIsNone(JA.search(desc), (name, desc))
             titles.setdefault(title, []).append(name)
             descs.setdefault(desc, []).append(name)
         self.assertTrue(all(len(v) == 1 for v in titles.values()), titles)
@@ -237,14 +234,10 @@ class LandingHeadMetaTests(unittest.TestCase):
             self.assertEqual(meta(head, "property", "og:description"), desc, name)
             self.assertEqual(meta(head, "name", "twitter:description"), desc, name)
             self.assertEqual(meta(head, "name", "twitter:card"), "summary_large_image", name)
-            self.assertEqual(meta(head, "property", "og:site_name"), "推しステ", name)
-            self.assertEqual(meta(head, "property", "og:locale"), "ja_JP", name)
-            self.assertIsNone(meta(head, "property", "og:locale:alternate"), name)
-            self.assertEqual(meta(head, "name", "author"), "推しステ (Oshiste)", name)
-            self.assertEqual(meta(head, "property", "og:image:alt"),
-                             "推しステ — アイドル・K-POP・地下アイドル・ライブガイド", name)
-            self.assertEqual(meta(head, "name", "twitter:image:alt"),
-                             "推しステ — アイドル・K-POP・地下アイドル・ライブガイド", name)
+            self.assertEqual(meta(head, "property", "og:site_name"), "오시스테 (推しステ)", name)
+            self.assertEqual(meta(head, "property", "og:locale"), "ko_KR", name)
+            self.assertEqual(meta(head, "property", "og:locale:alternate"), "ja_JP", name)
+            self.assertEqual(meta(head, "name", "author"), "오시스테 (Oshiste)", name)
             self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, name), head, name)
             self.assertEqual(meta(head, "property", "og:url"), BASE + name, name)
             self.assertEqual(meta(head, "property", "og:image"), BASE + "assets/og-image.png", name)
@@ -259,11 +252,11 @@ class LandingHeadMetaTests(unittest.TestCase):
             self.assertEqual(text.count("googletagmanager.com/gtag/js?id=%s" % GA_ID), 1, name)
             self.assertEqual(head.count(GA_ID), 2, name)
             self.assertIn("gtag('config', '%s');" % GA_ID, head, name)
-            self.assertIn('<meta name="google-site-verification" content="%s">' % GSC_TOKEN, head, name)
+            self.assertIn('<meta name="google-site-verification" content="%s" />' % GSC_TOKEN, head, name)
             self.assertEqual(text.count("google-site-verification"), 1, name)
             self.assertNotIn("GTM-K8HPQCZF", text, name)
-            self.assertNotIn('id="lang-toggle"', body_of(text), name)
-            self.assertIn('<html lang="ja" data-lang="ja">', text, name)
+            self.assertIn('id="lang-toggle"', body_of(text), name)
+            self.assertIn('<html lang="ko" data-lang="ko">', text, name)
 
 
 class LandingJsonLdTests(unittest.TestCase):
@@ -289,7 +282,7 @@ class LandingJsonLdTests(unittest.TestCase):
             self.assertEqual(page["url"], page_url, name)
             self.assertEqual(page["name"], TITLE_RE.search(head_of(text)).group(1), name)
             self.assertEqual(page["description"], meta(head_of(text), "name", "description"), name)
-            self.assertEqual(page["inLanguage"], "ja", name)
+            self.assertEqual(page["inLanguage"], "ko", name)
             self.assertEqual(page["isPartOf"], {"@id": BASE + "idol-stay.html#website"}, name)
             self.assertEqual(page["breadcrumb"], {"@id": page_url + "#breadcrumb"}, name)
             self.assertEqual(page["mainEntity"], {"@id": page_url + "#events"}, name)
@@ -298,10 +291,10 @@ class LandingJsonLdTests(unittest.TestCase):
             self.assertEqual([i["position"] for i in items], [1, 2], name)
             self.assertEqual(items[0]["item"], BASE + "idol-stay.html", name)
             self.assertEqual(items[1]["item"], page_url, name)
-            h1 = H1_RE.search(text).group(1)
-            self.assertEqual(items[1]["name"], h1, name)
-            self.assertIsNotNone(JA.search(h1), (name, h1))
-            self.assertIsNone(HANGUL.search(h1), (name, h1))
+            h1_ko, h1_ja = H1_RE.search(text).groups()
+            self.assertEqual(items[1]["name"], h1_ko, name)
+            self.assertIsNone(JA.search(h1_ko), (name, h1_ko))
+            self.assertIsNone(HANGUL.search(h1_ja), (name, h1_ja))
 
             self.assertEqual(lst["@id"], page_url + "#events", name)
             self.assertEqual(lst["numberOfItems"], len(lst["itemListElement"]), name)
@@ -321,9 +314,9 @@ class LandingJsonLdTests(unittest.TestCase):
                 self.assertTrue(ev["startDate"].startswith(real["start"]), (name, eid))
                 self.assertTrue(ev["endDate"].startswith(real["end"] or real["start"]), (name, eid))
                 self.assertEqual(ev["location"]["@type"], "MusicVenue", name)
-                self.assertEqual(ev["location"]["name"], real["venueJa"].strip(), (name, eid))
+                self.assertEqual(ev["location"]["name"], real["venueKo"].strip(), (name, eid))
                 self.assertEqual(ev["performer"]["@type"], "MusicGroup", name)
-                self.assertEqual(ev["performer"]["name"], real["artistJa"].strip(), (name, eid))
+                self.assertEqual(ev["performer"]["name"], real["artistKo"].strip(), (name, eid))
                 self.assertEqual(ev["eventAttendanceMode"],
                                  "https://schema.org/OfflineEventAttendanceMode", name)
                 self.assertEqual(ev["eventStatus"], "https://schema.org/EventScheduled", name)
@@ -332,65 +325,62 @@ class LandingJsonLdTests(unittest.TestCase):
                 else:
                     self.assertNotIn("url", ev, (name, eid))
 
-    def test_jsonld_strings_are_japanese_without_hangul(self):
+    def test_jsonld_ko_strings_have_no_japanese_except_alternate_name(self):
         for name in LANDING_FILES:
             doc = json.loads(jsonld_of(read(name))[0])
-            seen_ja = 0
             for path, value in walk(doc):
-                self.assertIsNone(HANGUL.search(value), (name, path, value[:80]))
-                if JA.search(value):
-                    seen_ja += 1
-            self.assertGreater(seen_ja, 5, name)
+                if "alternateName" in path:
+                    continue
+                self.assertIsNone(JA.search(value), (name, path, value[:80]))
 
 
 class LandingLanguageTests(unittest.TestCase):
     def test_static_ko_ja_pairs_are_language_pure(self):
-        # 일본어 전용(2026-12-24): KO/JA 쌍 속성이 접혀 페이지 본문에 한글·쌍 속성이 없다
         for name in LANDING_FILES:
             text = read(name)
             body = body_of(text)
-            self.assertNotIn('data-ko="', body, name)
-            self.assertNotIn('data-ja="', body, name)
-            self.assertNotIn("data-ko-html", body, name)
-            self.assertNotIn("data-ko-href", body, name)
-            self.assertNotIn("data-aria-ko", body, name)
-            self.assertNotIn("data-alt-ko", body, name)
-            self.assertIsNone(HANGUL.search(text), (name, HANGUL.findall(text)[:5]))
+            ko = re.findall(r'data-ko="([^"]*)"', body)
+            ja = re.findall(r'data-ja="([^"]*)"', body)
+            self.assertEqual(len(ko), len(ja), name)
+            self.assertGreater(len(ko), 60, name)
+            for value in ko:
+                self.assertIsNone(JA.search(value), (name, "data-ko", value[:80]))
+            for value in ja:
+                self.assertIsNone(HANGUL.search(value), (name, "data-ja", value[:80]))
 
-    def test_default_visible_body_is_japanese_without_hangul(self):
+    def test_default_visible_body_has_no_japanese(self):
         for name in LANDING_FILES:
             text = visible_body_text(read(name))
-            self.assertIsNone(HANGUL.search(text), (name, HANGUL.findall(text)[:5]))
-            self.assertIsNotNone(JA.search(text), name)
+            self.assertIsNone(JA.search(text), (name, JA.findall(text)[:5]))
 
     def test_body_title_ja_and_desc_ja_are_hangul_free(self):
-        # <title>·description 은 일본어 전용으로 박혀 있고 body 속성(data-title-*)은 제거됐다
         for name in LANDING_FILES:
-            text = read(name)
-            body_tag = re.search(r'<body[^>]*>', text).group(0)
-            for attr in ("data-title-ko", "data-title-ja", "data-desc-ko", "data-desc-ja"):
-                self.assertNotIn(attr, body_tag, (name, attr))
-            head = head_of(text)
-            title = TITLE_RE.search(head).group(1)
-            desc = meta(head, "name", "description")
-            self.assertTrue(title.strip() and desc.strip(), name)
-            self.assertIsNone(HANGUL.search(title), (name, title))
-            self.assertIsNone(HANGUL.search(desc), (name, desc))
+            body_tag = re.search(r'<body [^>]*>', read(name)).group(0)
+            for attr in ("data-title-ja", "data-desc-ja"):
+                m = re.search(r'%s="([^"]*)"' % attr, body_tag)
+                self.assertIsNotNone(m, (name, attr))
+                self.assertTrue(m.group(1).strip(), (name, attr))
+                self.assertIsNone(HANGUL.search(m.group(1)), (name, attr, m.group(1)[:80]))
+            for attr in ("data-title-ko", "data-desc-ko"):
+                m = re.search(r'%s="([^"]*)"' % attr, body_tag)
+                self.assertIsNotNone(m, (name, attr))
+                self.assertIsNone(JA.search(m.group(1)), (name, attr, m.group(1)[:80]))
 
-    def test_landing_js_is_japanese_only_noop(self):
-        # 언어 전환 토글은 폐지 — landing.js 는 아무 것도 하지 않는 일본어 주석만 남는다
+    def test_landing_js_toggles_ko_ja_with_existing_keys(self):
         js = read("assets/landing.js")
-        for banned in ('LANG_PREF', 'oshiste_lang', 'pref:lang', 'lang-toggle',
-                       'data-ko', 'data-ja', 'queryParam("lang")'):
-            self.assertNotIn(banned, js, banned)
-        self.assertIsNone(HANGUL.search(js))
+        for needle in ('LANG_PREF = "pref:lang"', 'LANG_ALT = "oshiste_lang"',
+                       'document.querySelectorAll("[data-ko][data-ja]")',
+                       'document.documentElement.setAttribute("lang", lang)',
+                       'document.getElementById("lang-toggle")', 'queryParam("lang")'):
+            self.assertIn(needle, js, needle)
+        self.assertIsNone(HANGUL.search(re.sub(r"/\*[\s\S]*?\*/", "", js)))
         self.assertEqual(idol.public_safety_violations(js), [])
 
     def test_landing_js_swaps_aria_and_alt_pairs(self):
-        # 쌍 교체 스크립트도 제거됐다(페이지가 처음부터 일본어)
         js = read("assets/landing.js")
-        for needle in ("data-aria-ko", "data-alt-ko", 'getElementById("lang-toggle")'):
-            self.assertNotIn(needle, js, needle)
+        for needle in ('[data-aria-ko][data-aria-ja]', '"aria-label"',
+                       'img[data-alt-ko][data-alt-ja]', '"alt"'):
+            self.assertIn(needle, js, needle)
 
     def test_landing_css_keeps_site_palette_and_fonts(self):
         css = read("assets/landing.css")
@@ -404,8 +394,7 @@ class LandingLanguageTests(unittest.TestCase):
 class LandingToggleRegressionTests(unittest.TestCase):
     """2026-12-24 회귀: JA 모드 회장 칩 한글 섞임 · 하단 관련 링크 중복."""
 
-    def test_visible_text_and_aria_alt_have_zero_hangul_on_all_pages(self):
-        # 일본어 전용: 쌍 속성을 접은 뒤의 표시 텍스트·aria-label·alt 에 한글이 없다
+    def test_ja_toggle_simulation_has_zero_hangul_on_all_pages(self):
         for name in LANDING_FILES:
             sim = simulate_lang(name, "ja")
             self.assertEqual(sim.nested_pairs, [], name)
@@ -414,24 +403,32 @@ class LandingToggleRegressionTests(unittest.TestCase):
             self.assertIsNone(HANGUL.search(text), (name, HANGUL.findall(text)[:5]))
             for value in sim.aria + sim.alt:
                 self.assertIsNone(HANGUL.search(value), (name, value))
-            self.assertIsNotNone(JA.search(text), name)
+            text_src = read(name)
+            for attr in ("data-title-ja", "data-desc-ja"):
+                value = body_attr(text_src, attr)
+                self.assertTrue(value.strip(), (name, attr))
+                self.assertIsNone(HANGUL.search(value), (name, attr, value[:80]))
 
-    def test_pages_are_language_toggle_free(self):
+    def test_ko_toggle_simulation_has_zero_japanese_on_all_pages(self):
         for name in LANDING_FILES:
-            text = read(name)
-            self.assertNotIn("lang-toggle", text, name)
-            self.assertNotIn("pref:lang", text, name)
-            self.assertIn('<html lang="ja" data-lang="ja">', text, name)
-            self.assertIn('<meta property="og:locale" content="ja_JP">', text, name)
+            sim = simulate_lang(name, "ko")
+            self.assertEqual(sim.nested_pairs, [], name)
+            text = sim.text
+            self.assertIsNone(JA.search(text), (name, JA.findall(text)[:5]))
+            for value in sim.aria + sim.alt:
+                self.assertIsNone(JA.search(value), (name, value))
+            text_src = read(name)
+            for attr in ("data-title-ko", "data-desc-ko"):
+                value = body_attr(text_src, attr)
+                self.assertIsNone(JA.search(value), (name, attr, value[:80]))
 
-    def test_venue_chips_are_japanese_names(self):
+    def test_venue_chips_toggle_to_japanese_names(self):
         guides = load_json("data/venue_guides.json")
         planner = load_json("data/idol_planner_events.json")
         known_ja = {str(e.get("venueJa") or "").strip() for e in planner["events"]}
         known_ja |= {str(v.get("nameJa") or "").strip() for v in guides.get("venues") or []}
         known_ja.discard("")
-        chip_re = re.compile(r'(?:<a href="[^"]*">|<span>)([^<]*)</(?:a|span)>'
-                             r'<span class="venue-cnt">(\d+)件</span>')
+        name_pair = re.compile(r'<(?:a|span) [^>]*?data-ko="([^"]*)" data-ja="([^"]*)"[^>]*>([^<]*)</(?:a|span)>')
         seen_chips = 0
         for name in LANDING_FILES:
             text = read(name)
@@ -444,24 +441,29 @@ class LandingToggleRegressionTests(unittest.TestCase):
             self.assertGreaterEqual(len(chips), 1, name)
             for chip in chips:
                 seen_chips += 1
-                pm = chip_re.fullmatch(chip)
+                pm = name_pair.match(chip)
                 self.assertIsNotNone(pm, (name, chip[:120]))
-                shown = pm.group(1).strip()
-                self.assertTrue(shown, (name, chip[:120]))
-                self.assertIsNone(HANGUL.search(shown), (name, shown))
-                self.assertIn(shown, known_ja, (name, shown))
+                ko, ja, shown = pm.groups()
+                self.assertTrue(ko.strip() and ja.strip(), (name, chip[:120]))
+                self.assertEqual(shown, ko, (name, chip[:120]))
+                self.assertIsNone(JA.search(ko), (name, ko))
+                self.assertIsNone(HANGUL.search(ja), (name, ko, ja))
+                self.assertIn(ja, known_ja, (name, ko, ja))
+            self.assertEqual(m.group(1).count('class="venue-cnt" data-ko="'), len(chips), name)
         self.assertGreater(seen_chips, 30)
 
     def test_osaka_kpop_venue_chips_from_live_capture_are_japanese(self):
         text = read("osaka-kpop.html")
+        for ko, ja in (("교세라돔 오사카", "京セラドーム大阪"),
+                       ("고릴라 홀 오사카", "GORILLA HALL OSAKA"),
+                       ("그랜드 큐브 오사카", "グランキューブ大阪（大阪国際会議場）"),
+                       ("얀마 스타디움 나가이", "ヤンマースタジアム長居")):
+            self.assertIn('data-ko="%s" data-ja="%s"' % (ko, ja), text, ko)
         sim = simulate_lang("osaka-kpop.html", "ja")
-        for ja in ("京セラドーム大阪", "GORILLA HALL OSAKA", "グラングレード大阪" if False else "グランキューブ大阪（大阪国際会議場）",
+        for ja in ("京セラドーム大阪", "GORILLA HALL OSAKA", "グランキューブ大阪（大阪国際会議場）",
                    "ヤンマースタジアム長居"):
-            self.assertIn(ja, text, ja)
             self.assertIn(ja, sim.text, ja)
             self.assertGreaterEqual(sim.text.count(ja), 2, ja)  # 회장 칩 + 카드/문단에도 보인다
-        for ko in ("교세라돔 오사카", "고릴라 홀 오사카", "그랜드 큐브 오사카"):
-            self.assertNotIn(ko, text, ko)
 
     def test_related_section_has_single_labeled_nav_without_duplicates(self):
         nav_hrefs = [it.get("href") or it["file"] for it in list(landing.GENRE_NAV) + list(landing.AREA_NAV)]
@@ -477,8 +479,8 @@ class LandingToggleRegressionTests(unittest.TestCase):
             hrefs = re.findall(r'<a [^>]*href="([^"]+)"', related)
             self.assertEqual(len(hrefs), len(set(hrefs)), (name, hrefs))  # 관련 링크 중복 0
             self.assertEqual(hrefs, nav_hrefs, name)  # 모든 장르·지역 링크가 딱 한 번씩, 장르 먼저
-            for needle in (">すべて<", ">アニメ・2.5D<", ">推し活<",
-                           ">アメリカ村 BEYOND<", ">今日・週末<"):
+            for needle in ('data-ja="すべて"', 'data-ja="アニメ・2.5D"', 'data-ja="推し活"',
+                           'data-ja="アメリカ村 BEYOND"', 'data-ja="今日・週末"'):
                 self.assertIn(needle, related, (name, needle))
             # 같은 내비 링크는 상단 내비 + 하단 관련 링크, 두 곳에만 나온다
             for href in nav_hrefs:
@@ -493,9 +495,8 @@ class LandingToggleRegressionTests(unittest.TestCase):
             text = read(name)
             for m in re.finditer(r'<h3 class="day-head">([\s\S]*?)</h3>', text):
                 inner = m.group(1)
-                self.assertTrue(inner.startswith("<span>"), (name, inner[:100]))
-                self.assertIn('<span class="day-cnt">', inner, name)
-                self.assertIn("件</span>", inner, name)
+                self.assertTrue(inner.startswith('<span data-ko='), (name, inner[:100]))
+                self.assertIn('<span class="day-cnt" data-ko=', inner, name)
 
 
 class LandingDataBindingTests(unittest.TestCase):
@@ -553,9 +554,9 @@ class LandingDataBindingTests(unittest.TestCase):
             self.assertGreaterEqual(len(evs), 1, name)
             self.assertTrue(all(e["region"] == "osaka" for e in evs), name)
             self.assertTrue(all(e["catKo"] == ko_word for e in evs), name)
-            h1 = H1_RE.search(text).group(1)
-            self.assertIn(ja_keyword, h1, name)
-            self.assertIsNone(HANGUL.search(h1), (name, h1))
+            h1_ko, h1_ja = H1_RE.search(text).groups()
+            self.assertIn(ko_word, h1_ko, name)
+            self.assertIn(ja_keyword, h1_ja, name)
 
     def test_region_pages_are_osaka_only(self):
         for name in AREA_FILES + VENUE_FILES:
@@ -567,15 +568,14 @@ class LandingDataBindingTests(unittest.TestCase):
             self.assertTrue(all(e["region"] == "osaka" for e in evs), name)
 
     def test_beyond_venue_page_carries_official_guide_info(self):
-        # 일본어 전용: 회장 가이드 정보는 일본어 필드(nameJa·addressJa …)로 실린다
         text = read("amemura-beyond.html")
         guide = next(v for v in self.guides["venues"] if v["id"] == "americamura-beyond")
-        for needle in (guide["nameJa"], guide["addressJa"], guide["accessSummaryJa"],
-                       guide["stations"][0]["stationJa"], guide["lockers"]["summaryJa"],
-                       guide["tips"]["entryJa"][0], guide["officialUrl"], guide["accessUrl"],
+        for needle in (guide["nameKo"], guide["addressKo"], guide["accessSummaryKo"],
+                       guide["stations"][0]["stationKo"], guide["lockers"]["summaryKo"],
+                       guide["tips"]["entryKo"][0], guide["officialUrl"], guide["accessUrl"],
                        'href="venues.html#americamura-beyond"'):
             self.assertIn(needle, text.replace("&amp;", "&"), needle[:40])
-        self.assertIn("id=\"venue-guide\"", text.replace("&amp;", "&"))
+        self.assertIn("id=\"venue-guide\"", text)
 
     def test_venue_guide_links_use_real_slugs(self):
         text = read("shinsaibashi-idol.html")

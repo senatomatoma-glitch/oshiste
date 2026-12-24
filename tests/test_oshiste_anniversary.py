@@ -73,7 +73,7 @@ class AnniversaryPageTests(unittest.TestCase):
 
     def test_oshite_design_tokens_and_assets(self):
         self.assertIn('src="assets/oshiste-mark.png"', self.body)
-        self.assertNotIn('id="lang-toggle"', self.body)
+        self.assertIn('id="lang-toggle"', self.body)
         self.assertIn('href="assets/anniversary.css"', self.head)
         self.assertIn('src="assets/anniversary.js', self.body)
         for color in ("#FFFDFB", "#F2789B", "#A8E6CF"):
@@ -103,21 +103,35 @@ class AnniversaryPageTests(unittest.TestCase):
         self.assertIn('ddayN: function (n) { return "D-" + n; }', self.js)
 
     def test_static_ko_ja_pairs_are_language_pure(self):
-        # 일본어 전용(2026-12-24): KO/JA 쌍 속성과 한글이 페이지에 남지 않는다
-        for attr in ("data-ko=", "data-ko-placeholder=", "data-ja-placeholder=", "data-ko-alt=",
-                     "data-aria-ko=", "data-aria-ja="):
-            self.assertIsNone(re.search(re.escape(attr), self.body), attr)
-        self.assertIsNone(HANGUL.search(self.body), "anniversary.html 본문에 한글")
-        self.assertGreaterEqual(len(re.findall(r'placeholder="[^"]+"', self.body)), 2)
-        self.assertGreaterEqual(len(re.findall(r'alt="[^"]+"', self.body)), 1)
-        self.assertGreaterEqual(len(re.findall(r'aria-label="[^"]+"', self.body)), 2)
+        def check(attr_ko, attr_ja, label):
+            ko = re.findall(attr_ko + r'="([^"]*)"', self.body)
+            ja = re.findall(attr_ja + r'="([^"]*)"', self.body)
+            self.assertEqual(len(ko), len(ja), label)
+            self.assertGreater(len(ko), 0, label)
+            for value in ko:
+                self.assertIsNone(JA.search(value), (label, value))
+            for value in ja:
+                self.assertIsNone(HANGUL.search(value), (label, value))
+            return len(ko)
+
+        self.assertGreaterEqual(check("data-ko", "data-ja", "text"), 40)
+        self.assertEqual(check("data-ko-placeholder", "data-ja-placeholder", "placeholder"), 2)
+        self.assertEqual(check("data-ko-alt", "data-ja-alt", "alt"), 1)
+        self.assertEqual(check("data-aria-ko", "data-aria-ja", "aria"), 2)
 
     def test_js_str_blocks_are_language_pure(self):
-        # 일본어 전용: STR 은 일본어 문자열만 담고, 언어 전환 키(pref:lang)는 없다
-        self.assertIn("var STR = {", self.js)
-        self.assertIsNone(HANGUL.search(self.js), "anniversary.js 에 한글")
-        self.assertNotIn('LANG_PREF = "pref:lang"', self.js)
-        self.assertNotIn("pref:lang", self.js)
+        m = re.search(r"var STR = \{\s*ko: \{(.*?)\n    \},\s*\n    ja: \{(.*?)\n    \}\s*\n  \};",
+                      self.js, re.S)
+        self.assertIsNotNone(m, "STR ko/ja blocks not found")
+        ko_block, ja_block = m.group(1), m.group(2)
+        literal = re.compile(r'"((?:[^"\\]|\\.)*)"')
+        for value in literal.findall(ko_block):
+            self.assertIsNone(JA.search(value), "JS STR.ko has JP: %r" % value)
+        for value in literal.findall(ja_block):
+            self.assertIsNone(HANGUL.search(value), "JS STR.ja has KR: %r" % value)
+        # language preference keys follow the other pages
+        self.assertIn('LANG_PREF = "pref:lang"', self.js)
+        self.assertIn('LANG_ALT = "oshiste_lang"', self.js)
 
     def test_footer_links_to_every_public_page_and_legal(self):
         footer = self.body.split('class="footer-card"', 1)[1]
@@ -139,19 +153,23 @@ class AnniversaryCrossNavigationTests(unittest.TestCase):
     def test_idol_stay_template_hero_and_footer_labels(self):
         for name in ("config/idol_stay_template.html", "idol-stay.html"):
             html = read(name)
-            self.assertIn('<a class="hero-board" href="anniversary.html">🎉 記念日</a>', html, name)
-            self.assertIn('<a class="btn-prompt secondary" href="anniversary.html">🎉 記念日</a>', html, name)
+            self.assertIn('<a class="hero-board" href="anniversary.html" '
+                          'data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>', html, name)
+            self.assertIn('<a class="btn-prompt secondary" href="anniversary.html" '
+                          'data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>', html, name)
 
     def test_groupbuy_nav_and_footer_links(self):
         html = read("groupbuy.html")
-        self.assertIn('<a class="nav-btn" href="anniversary.html">🎉 記念日</a>', html)
-        self.assertIn('<a href="anniversary.html">🎉 記念日</a>', html)
+        self.assertIn('<a class="nav-btn" href="anniversary.html" '
+                      'data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>', html)
+        self.assertIn('<a href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">'
+                      '🎉 기념일</a>', html)
 
     def test_board_i18n_key_for_anniversary(self):
         board = read("board.html")
-        self.assertIn('href="anniversary.html"', board)
+        self.assertIn('data-i18n="navAnniversary"', board)
+        self.assertIn('navAnniversary: "🎉 기념일 →"', board)
         self.assertIn('navAnniversary: "🎉 記念日 →"', board)
-        self.assertNotIn("🎉 기념일", board)
 
     def test_robots_allows_anniversary(self):
         robots = read("robots.txt")
