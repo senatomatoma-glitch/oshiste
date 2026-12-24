@@ -1,6 +1,6 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-24T06:59:49+09:00
+- 생성 시각: 2026-12-24T13:13:54+09:00
 - 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
@@ -8,13 +8,13 @@
 
 | 항목 | 수 |
 |---|---:|
-| idol_teams.json 전체 팀 | 1,217 |
+| idol_teams.json 전체 팀 | 1,238 |
 | 이미 프로필 있음(기존 63) | 497 |
-| 빈 팀(링크 없음) | 720 |
-| **정확 매칭으로 링크 새로 채움** | **15** |
+| 빈 팀(링크 없음) | 741 |
+| **정확 매칭으로 링크 새로 채움** | **24** |
 | 모호(중복 행 링크 충돌) 보류 | 0 |
-| 이름만 확인(링크 없음) | 145 |
-| contacts에 없음(매칭 불가) | 560 |
+| 이름만 확인(링크 없음) | 150 |
+| contacts에 없음(매칭 불가) | 567 |
 
 규칙: `_norm_name`(NFKC 소문자, 문자·숫자만) 완전 일치만. 부분일치·추측·퍼지 매칭 없음.
 
@@ -22,20 +22,20 @@
 
 | 항목 | 팀 수 |
 |---|---:|
-| 수집된 프로필(상태 ok/partial) | 101 |
-| 그룹 사진 확보 (`images/*.webp`) | 101 |
-| 소개(bioJa) 확보 | 101 |
+| 수집된 프로필(상태 ok/partial) | 112 |
+| 그룹 사진 확보 (`images/*.webp`) | 112 |
+| 소개(bioJa) 확보 | 112 |
 | 소개(bioKo, 사람 검수) 확보 | 0 |
-| 멤버 목록 확보 | 99 |
-| 멤버 사진 확보 팀(전원 사진) | 98 |
-| 멤버 총원 / 사진 있는 멤버 | 484 / 483 |
-| 공식 링크 1개 이상(확인분) | 76 |
+| 멤버 목록 확보 | 110 |
+| 멤버 사진 확보 팀(전원 사진) | 109 |
+| 멤버 총원 / 사진 있는 멤버 | 522 / 521 |
+| 공식 링크 1개 이상(확인분) | 83 |
 
 ### 상태 분포
-ok=101
+ok=112
 
 ### 이번 실행
-- 대상 40팀 · 성공(ok/partial) 20팀 · 실패/소스없음 20팀
+- 대상 40팀 · 성공(ok/partial) 11팀 · 실패/소스없음 29팀
 
 ## 3. NO♡AF 결과 (최우선)
 - 아직 수집 안 됨 (다음 실행에서 최우선 처리)
@@ -86,24 +86,24 @@ ok=101
 | 40 | JINKS | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
 | 41 | JamsCollection | 2 | ok | ✅ | ✅ | — | 7/7 | 4 |
 | 42 | Kolokol | 2 | ok | ✅ | ✅ | — | 4/4 | 4 |
-| 43 | Little Rascal | 2 | ok | ✅ | ✅ | — | 3/3 | 0 |
-| 44 | Lollipop♡CHU | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
-| 45 | MAGMAZ | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
-| 46 | Made in Maiden | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
-| 47 | MellBell | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
-| 48 | Morpho | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
-| 49 | New Crown | 2 | ok | ✅ | ✅ | — | 5/5 | 0 |
-| 50 | Onephony | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
-| 51 | Palette Parade | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
-| 52 | Peel the Apple | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
-| 53 | Poifull | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
-| 54 | Poppin’ Parade | 2 | ok | ✅ | ✅ | — | 8/8 | 2 |
-| 55 | REBEL REBEL | 2 | ok | ✅ | ✅ | — | 2/2 | 3 |
-| 56 | SUPERSTARJULIE | 2 | ok | ✅ | ✅ | — | 1/1 | 4 |
-| 57 | Serenade | 2 | ok | ✅ | ✅ | — | 4/4 | 1 |
-| 58 | SiLENT←NOiSE | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
-| 59 | THE EUPHORIA | 2 | ok | ✅ | ✅ | — | 5/5 | 0 |
-| 60 | THE ORCHESTRA TOKYO | 2 | ok | ✅ | ✅ | — | 4/4 | 2 |
+| 43 | LILY&YU | 2 | ok | ✅ | ✅ | — | 1/1 | 0 |
+| 44 | LUVRiX | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
+| 45 | Little Rascal | 2 | ok | ✅ | ✅ | — | 3/3 | 0 |
+| 46 | Lollipop♡CHU | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
+| 47 | MAGMAZ | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
+| 48 | Made in Maiden | 2 | ok | ✅ | ✅ | — | 5/5 | 2 |
+| 49 | MellBell | 2 | ok | ✅ | ✅ | — | 6/6 | 1 |
+| 50 | Morpho | 2 | ok | ✅ | ✅ | — | 5/5 | 3 |
+| 51 | New Crown | 2 | ok | ✅ | ✅ | — | 5/5 | 0 |
+| 52 | Onephony | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 53 | Palette Parade | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 54 | Peel the Apple | 2 | ok | ✅ | ✅ | — | 7/7 | 3 |
+| 55 | Poifull | 2 | ok | ✅ | ✅ | — | 5/5 | 1 |
+| 56 | Poppin’ Parade | 2 | ok | ✅ | ✅ | — | 8/8 | 2 |
+| 57 | REBEL REBEL | 2 | ok | ✅ | ✅ | — | 2/2 | 3 |
+| 58 | SUPERSTARJULIE | 2 | ok | ✅ | ✅ | — | 1/1 | 4 |
+| 59 | Serenade | 2 | ok | ✅ | ✅ | — | 4/4 | 1 |
+| 60 | SiLENT←NOiSE | 2 | ok | ✅ | ✅ | — | 4/4 | 0 |
 
 ## 5. 사용법 / GitHub Actions 운영
 
