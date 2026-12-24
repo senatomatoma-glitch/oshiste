@@ -428,7 +428,134 @@ def _event_name(ev: dict) -> str:
     return artist
 
 
-def build_music_event(ev: dict) -> dict:
+# 이벤트 regionKo → 도도부현(한국어). 데이터에 도도부현 칸이 없어 확인되는 사실 범위에서만 적는다.
+_JSONLD_PREF_BY_REGION_KO = {
+    "오사카": "오사카부", "아메무라": "오사카부", "우메다": "오사카부", "신사이바시": "오사카부",
+    "기타호리에": "오사카부", "난바": "오사카부",
+    "도쿄": "도쿄도", "치바": "치바현", "후쿠오카": "후쿠오카현", "삿포로": "홋카이도",
+    "나고야": "아이치현", "요코하마": "가나가와현", "고베": "효고현", "교토": "교토부",
+    "사이타마": "사이타마현",
+}
+
+
+def _postal_address_from_ko(addr_ko: str) -> dict:
+    """'542-0086 오사카부 오사카시 …' 같은 회장 가이드의 실제 주소(한국어) → PostalAddress."""
+    addr = str(addr_ko or "").strip()
+    pa = {"@type": "PostalAddress", "addressCountry": "JP"}
+    if not addr:
+        return pa
+    postal, street = "", addr
+    m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", addr)
+    if m:
+        postal, street = m.group(1), m.group(2)
+    if postal:
+        pa["postalCode"] = postal
+    region = street.split()[0] if street else ""
+    if region.endswith(("도", "부", "현")) and len(region) <= 6:
+        pa["addressRegion"] = region
+    if street:
+        pa["streetAddress"] = street
+    return pa
+
+
+def _jsonld_address_maps(venue_guides_doc):
+    """회장 가이드(실제 주소) → ({slug: guide}, {이름: guide})."""
+    by_slug, by_name = {}, {}
+    for v in (venue_guides_doc or {}).get("venues") or []:
+        if not isinstance(v, dict):
+            continue
+        if v.get("id"):
+            by_slug[str(v["id"])] = v
+        for key in (v.get("nameKo"), v.get("nameJa"), v.get("aliasKo"), v.get("aliasJa")):
+            if key:
+                by_name.setdefault(str(key), v)
+    return by_slug, by_name
+
+
+def _jsonld_location_address(ev: dict, by_slug: dict, by_name: dict, guide_slug) -> dict:
+    """이벤트 회장 → PostalAddress. 회장 가이드에 실제 주소가 있으면 그 주소를 쓰고,
+    없으면 데이터로 확인되는 도도부현·국가만 적는다(주소를 지어내지 않는다)."""
+    slug = _venue_slug(ev, guide_slug)
+    guide = by_slug.get(slug) if slug else None
+    if guide is None:
+        guide = by_name.get(str(ev.get("venueKo") or "").strip()) or by_name.get(str(ev.get("venueJa") or "").strip())
+    if guide and guide.get("addressKo"):
+        return _postal_address_from_ko(guide["addressKo"])
+    pa = {"@type": "PostalAddress", "addressCountry": "JP"}
+    pref = _JSONLD_PREF_BY_REGION_KO.get(str(ev.get("regionKo") or "").strip())
+    if pref:
+        pa["addressRegion"] = pref
+    return pa
+
+
+def _jsonld_date_ko(iso: str):
+    try:
+        return datetime.date.fromisoformat(str(iso or "")[:10])
+    except ValueError:
+        return None
+
+
+def _jsonld_date_range_ko(start: str, end: str) -> str:
+    s = _jsonld_date_ko(start)
+    e = _jsonld_date_ko(end or start)
+    if not s:
+        return ""
+    if not e or e == s:
+        return "%d년 %d월 %d일" % (s.year, s.month, s.day)
+    if s.year == e.year and s.month == e.month:
+        return "%d년 %d월 %d일~%d일" % (s.year, s.month, s.day, e.day)
+    if s.year == e.year:
+        return "%d년 %d월 %d일~%d월 %d일" % (s.year, s.month, s.day, e.month, e.day)
+    return "%d년 %d월 %d일~%d년 %d월 %d일" % (s.year, s.month, s.day, e.year, e.month, e.day)
+
+
+def _jsonld_description(ev: dict) -> str:
+    """실제 공개 데이터(공연명·날짜·회장·지역·장르)만으로 만든 짧은 한국어 설명."""
+    name = _event_name(ev)
+    venue = str(ev.get("venueKo") or "").strip()
+    dates = _jsonld_date_range_ko(ev.get("start"), ev.get("end"))
+    if name and dates and venue:
+        text = "%s 공연이 %s에 %s에서 열립니다." % (name, dates, venue)
+    elif name and dates:
+        text = "%s 공연이 %s에 열립니다." % (name, dates)
+    elif name and venue:
+        text = "%s 공연이 %s에서 열립니다." % (name, venue)
+    elif name:
+        text = "%s 공연입니다." % name
+    else:
+        text = ""
+    label = " ".join(x for x in (str(ev.get("regionKo") or "").strip(), str(ev.get("catKo") or "").strip()) if x)
+    if label:
+        text += " %s 공연 일정입니다." % label
+    return text.strip()
+
+
+def _jsonld_offers(ev: dict):
+    """실제 예매/이벤트 링크·가격 데이터가 있을 때만 Offer 를 만든다(가격을 지어내지 않는다).
+
+    우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
+    읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    """
+    ticket = str(ev.get("ticketUrl") or "").strip()
+    detail = _detail_url(ev)
+    url = ticket if ticket.startswith(("https://", "http://")) else detail
+    if not url.startswith(("https://", "http://")):
+        url = ""
+    price = ev.get("priceJpy")
+    if isinstance(price, bool) or not isinstance(price, int):
+        price = None
+    if not url and price is None:
+        return None
+    offer = {"@type": "Offer"}
+    if url:
+        offer["url"] = url
+    if price is not None:
+        offer["price"] = price
+        offer["priceCurrency"] = "JPY"
+    return offer
+
+
+def build_music_event(ev: dict, address: dict = None) -> dict:
     start = str(ev.get("start") or "").strip()
     end = str(ev.get("end") or start).strip() or start
     node = {
@@ -445,6 +572,7 @@ def build_music_event(ev: dict) -> dict:
         mp = _map_url(ev)
         if mp:
             loc["url"] = mp
+        loc["address"] = address or {"@type": "PostalAddress", "addressCountry": "JP"}
         node["location"] = loc
     artist = str(ev.get("artistKo") or "").strip()
     if artist:
@@ -452,10 +580,24 @@ def build_music_event(ev: dict) -> dict:
     detail = _detail_url(ev)
     if detail:
         node["url"] = detail
+    node["image"] = OG_IMAGE
+    desc = _jsonld_description(ev)
+    if desc:
+        node["description"] = desc
+    offers = _jsonld_offers(ev)
+    if offers:
+        node["offers"] = offers
+    if artist:
+        org = {"@type": "Organization", "name": artist}
+        org_url = str(ev.get("organizerUrl") or "").strip()
+        if org_url.startswith(("https://", "http://")):
+            org["url"] = org_url
+        node["organizer"] = org
     return node
 
 
-def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
+def build_jsonld(page: dict, title: str, desc: str, listed: list,
+                 venue_guides_doc=None, guide_slug=None) -> str:
     page_url = BASE_URL + page["file"]
     website = {
         "@type": "WebSite",
@@ -486,8 +628,10 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list) -> str:
         ],
     }
     elements = []
+    by_slug, by_name = _jsonld_address_maps(venue_guides_doc)
     for i, ev in enumerate(listed, 1):
-        node = build_music_event(ev)
+        address = _jsonld_location_address(ev, by_slug, by_name, guide_slug)
+        node = build_music_event(ev, address=address)
         node["@id"] = page_url + "#event-" + str(ev.get("id") or i)
         elements.append({"@type": "ListItem", "position": i, "item": node})
     item_list = {
@@ -1080,7 +1224,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
     body_parts.append(_related_html(page["file"]))
 
     # ---------- 조립
-    jsonld = build_jsonld(page, title, desc, listed)
+    jsonld = build_jsonld(page, title, desc, listed, venue_guides_doc, guide_slug=guide_slug)
     html_parts = [
         _head_html(page, title, desc, jsonld),
         '<body data-title-ko="%s" data-title-ja="%s" data-desc-ko="%s" data-desc-ja="%s">' % (

@@ -325,6 +325,38 @@ class LandingJsonLdTests(unittest.TestCase):
                 else:
                     self.assertNotIn("url", ev, (name, eid))
 
+    def test_event_jsonld_has_console_recommended_fields(self):
+        # Search Console 이벤트 구조화 데이터 권장 항목(2026-12-24): location.address·image·description·offers·organizer
+        for name in LANDING_FILES:
+            doc = json.loads(jsonld_of(read(name))[0])
+            lst = doc["@graph"][-1]
+            for entry in lst["itemListElement"]:
+                ev = entry["item"]
+                eid = ev["@id"].rsplit("#event-", 1)[1]
+                addr = ev["location"]["address"]
+                self.assertEqual(addr["@type"], "PostalAddress", (name, eid))
+                self.assertEqual(addr["addressCountry"], "JP", (name, eid))
+                if "streetAddress" not in addr and "addressRegion" not in addr:
+                    # 주소도 도도부현도 확인 못 하는 회장(복수 지역 표기 등)은 국가만 — 주소를 지어내지 않는다
+                    self.assertEqual(addr, {"@type": "PostalAddress", "addressCountry": "JP"}, (name, eid))
+                self.assertEqual(ev["image"], BASE + "assets/og-image.png", (name, eid))
+                self.assertTrue(ev["description"].strip(), (name, eid))
+                self.assertEqual(ev["organizer"]["@type"], "Organization", (name, eid))
+                self.assertTrue(ev["organizer"]["name"].strip(), (name, eid))
+                real = self.by_id[eid]
+                url = real.get("ticketUrl") or real.get("detailUrl") or ""
+                price = real.get("priceJpy")
+                if url or price is not None:
+                    self.assertIn("offers", ev, (name, eid))
+                    self.assertEqual(ev["offers"]["@type"], "Offer", (name, eid))
+                    if url:
+                        self.assertEqual(ev["offers"]["url"], url, (name, eid))
+                    if price is not None:
+                        self.assertEqual(ev["offers"]["price"], price, (name, eid))
+                        self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
+                else:
+                    self.assertNotIn("offers", ev, (name, eid))
+
     def test_jsonld_ko_strings_have_no_japanese_except_alternate_name(self):
         for name in LANDING_FILES:
             doc = json.loads(jsonld_of(read(name))[0])

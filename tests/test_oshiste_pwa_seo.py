@@ -434,6 +434,61 @@ class JsonLdParseTests(unittest.TestCase):
             else:
                 self.assertNotIn("url", ev)
 
+    def test_event_jsonld_has_console_recommended_fields(self):
+        # Search Console 이벤트 구조화 데이터 권장 항목(2026-12-24): location.address·image·description·offers·organizer
+        for name in ("idol-stay.html", "top.html"):
+            doc = json.loads(self._blocks(name)[0])
+            items = []
+            for node in doc.get("@graph") or [doc]:
+                if node.get("@type") == "ItemList":
+                    items += [e["item"] for e in node.get("itemListElement") or []]
+            self.assertEqual(len(items), 10, name)
+            top_doc = load_json("data/oshiste_top10.json")["events"]
+            for ev, real in zip(items, top_doc):
+                eid = real["eventId"]
+                addr = ev["location"]["address"]
+                self.assertEqual(addr["@type"], "PostalAddress", (name, eid))
+                self.assertEqual(addr["addressCountry"], "JP", (name, eid))
+                self.assertTrue(addr.get("streetAddress") or addr.get("addressRegion"), (name, eid))
+                self.assertEqual(ev["image"], BASE + "assets/og-image.png", (name, eid))
+                self.assertTrue(ev["description"].strip(), (name, eid))
+                self.assertEqual(ev["organizer"]["@type"], "Organization", (name, eid))
+                self.assertEqual(ev["organizer"]["name"], real["artistKo"], (name, eid))
+                if real.get("organizerUrl"):
+                    self.assertEqual(ev["organizer"]["url"], real["organizerUrl"], (name, eid))
+                url = real.get("ticketUrl") or real.get("detailUrl") or ""
+                price = real.get("priceJpy")
+                if url or price is not None:
+                    self.assertIn("offers", ev, (name, eid))
+                    self.assertEqual(ev["offers"]["@type"], "Offer", (name, eid))
+                    if url:
+                        self.assertEqual(ev["offers"]["url"], url, (name, eid))
+                    if price is not None:
+                        self.assertEqual(ev["offers"]["price"], price, (name, eid))
+                        self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
+                else:
+                    self.assertNotIn("offers", ev, (name, eid))
+
+    def test_event_address_uses_real_venue_guide_address_only(self):
+        guides = {v["id"]: v for v in load_json("data/venue_guides.json")["venues"]}
+        top_events = load_json("data/oshiste_top10.json")["events"]
+        doc = json.loads(self._blocks("top.html")[0])
+        for entry, real in zip(doc["itemListElement"], top_events):
+            addr = entry["item"]["location"]["address"]
+            guide = guides.get(real.get("guideSlug") or "")
+            if guide:
+                raw = guide["addressKo"]
+                m = re.match(r"^(\d{3}-\d{4})\s+(.+)$", raw)
+                street = m.group(2) if m else raw
+                self.assertEqual(addr.get("streetAddress"), street, real["eventId"])
+                self.assertEqual(addr.get("addressRegion"), street.split()[0], real["eventId"])
+                if m:
+                    self.assertEqual(addr.get("postalCode"), m.group(1), real["eventId"])
+            else:
+                # 회장 가이드에 주소가 없는 회장은 도도부현·국가만 — 주소를 지어내지 않는다
+                self.assertNotIn("streetAddress", addr, real["eventId"])
+                self.assertTrue(addr.get("addressRegion"), real["eventId"])
+
     def test_json_ld_ko_strings_have_no_japanese_characters(self):
         # 한국어 페이지의 구조화 데이터 값에 일본어가 섞이지 않는다(브랜드 alternateName 은 예외).
         for name in ("idol-stay.html", "top.html"):

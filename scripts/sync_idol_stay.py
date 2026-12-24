@@ -4170,7 +4170,136 @@ def _jsonld_event_name(ev: dict) -> str:
     return artist
 
 
-def build_music_event(ev: dict) -> dict:
+JSONLD_IMAGE_URL = SITE_BASE_URL + "assets/og-image.png"
+# 이벤트 regionKo → 도도부현(한국어). 데이터에 도도부현 칸이 없어 확인되는 사실 범위에서만 적는다.
+_JSONLD_PREF_BY_REGION_KO = {
+    "오사카": "오사카부", "아메무라": "오사카부", "우메다": "오사카부", "신사이바시": "오사카부",
+    "기타호리에": "오사카부", "난바": "오사카부",
+    "도쿄": "도쿄도", "치바": "치바현", "후쿠오카": "후쿠오카현", "삿포로": "홋카이도",
+    "나고야": "아이치현", "요코하마": "가나가와현", "고베": "효고현", "교토": "교토부",
+    "사이타마": "사이타마현",
+}
+_VENUE_GUIDES_BY_SLUG = None
+
+
+def _venue_guides_by_slug(venue_doc: dict = None) -> dict:
+    """회장 가이드(실제 주소) → {slug: guide}. venue_doc 이 없으면 공개 JSON(data/venue_guides.json)에서 읽는다."""
+    global _VENUE_GUIDES_BY_SLUG
+    if venue_doc is not None:
+        return {str(v.get("id")): v for v in (venue_doc.get("venues") or []) if isinstance(v, dict)}
+    if _VENUE_GUIDES_BY_SLUG is None:
+        try:
+            doc = load_json(VENUE_GUIDES_PATH)
+            _VENUE_GUIDES_BY_SLUG = {str(v.get("id")): v for v in (doc.get("venues") or []) if isinstance(v, dict)}
+        except Exception:  # noqa: BLE001 - 가이드 JSON 이 없어도 JSON-LD 생성은 계속
+            _VENUE_GUIDES_BY_SLUG = {}
+    return _VENUE_GUIDES_BY_SLUG
+
+
+def _postal_address_from_ko(addr_ko: str) -> dict:
+    """'550-0023 오사카부 오사카시 …' 같은 회장 가이드의 실제 주소(한국어) → PostalAddress."""
+    addr = str(addr_ko or "").strip()
+    pa = {"@type": "PostalAddress", "addressCountry": "JP"}
+    if not addr:
+        return pa
+    postal, street = "", addr
+    m = re.match(r"^〒?(\d{3}-\d{4})\s+(.+)$", addr)
+    if m:
+        postal, street = m.group(1), m.group(2)
+    if postal:
+        pa["postalCode"] = postal
+    region = street.split()[0] if street else ""
+    if region.endswith(("도", "부", "현")) and len(region) <= 6:
+        pa["addressRegion"] = region
+    if street:
+        pa["streetAddress"] = street
+    return pa
+
+
+def _jsonld_location_address(ev: dict, guides_by_slug: dict) -> dict:
+    """이벤트 회장 → PostalAddress. 회장 가이드에 실제 주소가 있으면 그 주소를 쓰고,
+    없으면 데이터로 확인되는 도도부현·국가만 적는다(주소를 지어내지 않는다)."""
+    slug = str(ev.get("guideSlug") or "").strip() or venue_guide_slug(ev.get("venueKo"), ev.get("venueJa"))
+    guide = guides_by_slug.get(slug) if slug else None
+    if guide and guide.get("addressKo"):
+        return _postal_address_from_ko(guide["addressKo"])
+    pa = {"@type": "PostalAddress", "addressCountry": "JP"}
+    pref = _JSONLD_PREF_BY_REGION_KO.get(str(ev.get("regionKo") or "").strip())
+    if pref:
+        pa["addressRegion"] = pref
+    return pa
+
+
+def _jsonld_date_ko(iso: str):
+    try:
+        return datetime.date.fromisoformat(str(iso or "")[:10])
+    except ValueError:
+        return None
+
+
+def _jsonld_date_range_ko(start: str, end: str) -> str:
+    s = _jsonld_date_ko(start)
+    e = _jsonld_date_ko(end or start)
+    if not s:
+        return ""
+    if not e or e == s:
+        return "%d년 %d월 %d일" % (s.year, s.month, s.day)
+    if s.year == e.year and s.month == e.month:
+        return "%d년 %d월 %d일~%d일" % (s.year, s.month, s.day, e.day)
+    if s.year == e.year:
+        return "%d년 %d월 %d일~%d월 %d일" % (s.year, s.month, s.day, e.month, e.day)
+    return "%d년 %d월 %d일~%d년 %d월 %d일" % (s.year, s.month, s.day, e.year, e.month, e.day)
+
+
+def _jsonld_description(ev: dict) -> str:
+    """실제 공개 데이터(공연명·날짜·회장·회장 규모·페스티벌 여부)만으로 만든 짧은 한국어 설명."""
+    name = _jsonld_event_name(ev)
+    venue = str(ev.get("venueKo") or ev.get("venue") or "").strip()
+    dates = _jsonld_date_range_ko(ev.get("start"), ev.get("end"))
+    if name and dates and venue:
+        text = "%s 공연이 %s에 %s에서 열립니다." % (name, dates, venue)
+    elif name and dates:
+        text = "%s 공연이 %s에 열립니다." % (name, dates)
+    elif name and venue:
+        text = "%s 공연이 %s에서 열립니다." % (name, venue)
+    elif name:
+        text = "%s 공연입니다." % name
+    else:
+        text = ""
+    tier = str(ev.get("tierKo") or "").strip()
+    if tier:
+        text += " 회장 규모는 %s입니다." % tier
+    if ev.get("festival"):
+        text += " 공식 페스티벌 확정 일정입니다."
+    return text.strip()
+
+
+def _jsonld_offers(ev: dict):
+    """실제 예매/이벤트 링크·가격 데이터가 있을 때만 Offer 를 만든다(가격을 지어내지 않는다).
+
+    우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
+    읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    """
+    ticket = str(ev.get("ticketUrl") or "").strip()
+    detail = str(ev.get("detailUrl") or "").strip()
+    url = ticket if ticket.startswith(("https://", "http://")) else detail
+    if not url.startswith(("https://", "http://")):
+        url = ""
+    price = ev.get("priceJpy")
+    if isinstance(price, bool) or not isinstance(price, int):
+        price = None
+    if not url and price is None:
+        return None
+    offer = {"@type": "Offer"}
+    if url:
+        offer["url"] = url
+    if price is not None:
+        offer["price"] = price
+        offer["priceCurrency"] = "JPY"
+    return offer
+
+
+def build_music_event(ev: dict, venue_guides: dict = None) -> dict:
     """플래너/원장 이벤트 1건 → schema.org MusicEvent. 실제 데이터만 옮긴다(가상 필드 없음)."""
     start = str(ev.get("start") or "").strip()
     end = str(ev.get("end") or start).strip() or start
@@ -4182,12 +4311,15 @@ def build_music_event(ev: dict) -> dict:
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
+    if venue_guides is None:
+        venue_guides = _venue_guides_by_slug()
     venue = str(ev.get("venueKo") or ev.get("venue") or "").strip()
     if venue:
         loc = {"@type": "MusicVenue", "name": venue}
         map_url = str(ev.get("map") or "").strip()
         if map_url.startswith("https://"):
             loc["url"] = map_url
+        loc["address"] = _jsonld_location_address(ev, venue_guides)
         node["location"] = loc
     artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
     if artist:
@@ -4195,10 +4327,23 @@ def build_music_event(ev: dict) -> dict:
     detail = str(ev.get("detailUrl") or "").strip()
     if detail.startswith(("https://", "http://")):
         node["url"] = detail
+    node["image"] = JSONLD_IMAGE_URL
+    desc = _jsonld_description(ev)
+    if desc:
+        node["description"] = desc
+    offers = _jsonld_offers(ev)
+    if offers:
+        node["offers"] = offers
+    if artist:
+        org = {"@type": "Organization", "name": artist}
+        org_url = str(ev.get("organizerUrl") or "").strip()
+        if org_url.startswith(("https://", "http://")):
+            org["url"] = org_url
+        node["organizer"] = org
     return node
 
 
-def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
+def build_idol_stay_jsonld(events: list, limit: int = 10, venue_doc: dict = None) -> str:
     """idol-stay.html: WebSite + WebPage + 대표 대형 공연 MusicEvent(최대 10건) ItemList."""
     items = [ev for ev in (events or []) if isinstance(ev, dict) and ev.get("start")][:limit]
     page_url = SITE_BASE_URL + "idol-stay.html"
@@ -4223,8 +4368,9 @@ def build_idol_stay_jsonld(events: list, limit: int = 10) -> str:
     }]
     if items:
         elements = []
+        guides = _venue_guides_by_slug(venue_doc) if venue_doc is not None else _venue_guides_by_slug()
         for i, ev in enumerate(items, 1):
-            node = build_music_event(ev)
+            node = build_music_event(ev, guides)
             node["@id"] = SITE_BASE_URL + "idol-stay.html#event-" + str(ev.get("eventId") or ev.get("id") or i)
             elements.append({"@type": "ListItem", "position": i, "item": node})
         graph.append({
@@ -4270,12 +4416,13 @@ def build_venues_jsonld(doc: dict) -> str:
     })
 
 
-def build_top_jsonld(top_doc: dict) -> str:
+def build_top_jsonld(top_doc: dict, venue_doc: dict = None) -> str:
     """top.html: 주목 공연 10건 ItemList of MusicEvent (실제 날짜·회장)."""
     events = [e for e in (top_doc or {}).get("events") or [] if isinstance(e, dict)]
     items = []
+    guides = _venue_guides_by_slug(venue_doc) if venue_doc is not None else _venue_guides_by_slug()
     for i, ev in enumerate(events, 1):
-        node = build_music_event(ev)
+        node = build_music_event(ev, guides)
         node["@id"] = SITE_BASE_URL + "top.html#event-" + str(ev.get("eventId") or i)
         items.append({"@type": "ListItem", "position": i, "item": node})
     return _jsonld_script({
@@ -4337,7 +4484,7 @@ def update_static_jsonld(top_doc: dict, venue_doc: dict = None) -> list:
     if top_doc and os.path.exists(OUT_TOP_HTML):
         with open(OUT_TOP_HTML, encoding="utf-8") as handle:
             text = handle.read()
-        new_text = _replace_jsonld_block(text, "top", build_top_jsonld(top_doc))
+        new_text = _replace_jsonld_block(text, "top", build_top_jsonld(top_doc, venue_doc))
         if new_text != text:
             updates.append((OUT_TOP_HTML, new_text))
     if venue_doc and os.path.exists(OUT_VENUES_HTML):
@@ -4447,6 +4594,65 @@ def planner_region_pair(ev: dict):
     return ko, ja
 
 
+def _http_url(value) -> str:
+    u = str(value or "").strip()
+    return u if u.startswith(("https://", "http://")) else ""
+
+
+def event_ticket_url(ev: dict) -> str:
+    """실제 예매 링크(ticketLinks·ticketUrl) 중 첫 HTTP(S) URL. 없으면 빈 문자열."""
+    for t in ev.get("ticketLinks") or []:
+        url = _http_url(t.get("url") if isinstance(t, dict) else t)
+        if url:
+            return url
+    return _http_url(ev.get("ticketUrl"))
+
+
+def event_organizer_url(ev: dict) -> str:
+    """확인된 공식 URL — 출연진 공식 사이트(artistLinks.site), 없으면 공식 일정 출처(sourceUrl)."""
+    for a in ev.get("artistLinks") or []:
+        if isinstance(a, dict):
+            url = _http_url(a.get("site"))
+            if url:
+                return url
+    return _http_url(ev.get("sourceUrl"))
+
+
+_PRICE_DRINK_CTX = re.compile(
+    r"(?:1D(?!AY)|1Ｄ(?!ＡＹ)|1Drink|1ドリンク|ドリンク|Drink|drink|DRINK|ﾜﾝﾄﾞﾘ|ワンドリ|D代|Ｄ代|手数料|수수료|別途|별도|配信|ツイキャス|オンライン)")
+
+
+def parse_min_jpy_price(text):
+    """가격 문구에서 실제 최저 티켓 가격(엔)을 읽는다. 드링크·수수료·할증액은 제외. 없으면 None."""
+    t = re.sub(r"https?://\S+", " ", str(text or ""))
+    cands = []
+    for m in re.finditer(r"[¥￥]\s*([\d,]+)|([\d,]+)\s*円", t):
+        num = (m.group(1) or m.group(2)).replace(",", "")
+        if not num.isdigit():
+            continue
+        before = t[max(0, m.start() - 12):m.start()]
+        if _PRICE_DRINK_CTX.search(before) or before.rstrip().endswith(("+", "＋")):
+            continue
+        cands.append(int(num))
+    if cands:
+        return min(cands)
+    if re.search(r"(無料|FREE|フリー|무료)", t, re.I):
+        return 0
+    return None
+
+
+def event_price_jpy(ev: dict):
+    """실제 가격 문구(price·priceKo·priceJa·price_ja)에서 읽은 최저 엔화 가격. 못 읽으면 None."""
+    for key in ("price", "priceKo", "priceJa", "price_ja"):
+        text = str(ev.get(key) or "").strip()
+        if not text:
+            continue
+        price = parse_min_jpy_price(text)
+        if price is not None:
+            return price
+    return None
+
+
 def build_planner_doc(events: list, now: datetime.datetime) -> dict:
     """planner.html 용 경량 이벤트 색인(공개 정보만).
 
@@ -4489,6 +4695,15 @@ def build_planner_doc(events: list, now: datetime.datetime) -> dict:
         }
         if ev.get("detailUrl"):
             rec["detailUrl"] = str(ev["detailUrl"])
+        ticket_url = event_ticket_url(ev)
+        if ticket_url:
+            rec["ticketUrl"] = ticket_url
+        price_jpy = event_price_jpy(ev)
+        if price_jpy is not None:
+            rec["priceJpy"] = price_jpy
+        organizer_url = event_organizer_url(ev)
+        if organizer_url:
+            rec["organizerUrl"] = organizer_url
         out.append(rec)
     return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
             "count": len(out), "events": out}
@@ -4691,7 +4906,7 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             "venueJa": e.get("venueJa") or "",
             "guideSlug": venue_guide_slug(e.get("venueKo"), e.get("venueJa")),
         } for e in items]
-        ranked.append({
+        row = {
             "groupKey": gk,
             "eventId": primary.get("id") or "",
             "artistKo": artist_ko, "artistJa": artist_ja,
@@ -4711,7 +4926,12 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             "score": score,
             "reasonsKo": reasons_ko, "reasonsJa": reasons_ja,
             "dates": dates,
-        })
+        }
+        # JSON-LD offers·organizer 에 쓸 실제 데이터(예매 링크·최저 가격·공식 URL)가 있으면 그대로 잇는다.
+        for key in ("ticketUrl", "priceJpy", "organizerUrl"):
+            if primary.get(key) not in (None, ""):
+                row[key] = primary[key]
+        ranked.append(row)
     ranked.sort(key=lambda r: (-r["score"], r["start"], r["groupKey"]))
     top = []
     for i, row in enumerate(ranked[:limit], 1):
