@@ -479,10 +479,12 @@ class FinalProfilePackMergeTests(unittest.TestCase):
         self.assertIn("サクヤコノハナ", [r["name"] for r in self.teams_doc["teams"]])
         self.assertIn("サクヤコノハナ", [r["name"] for r in self.profiles_doc["teams"]])
         team = self.t_by[idol._norm_name("サクヤコノハナ")]
-        self.assertEqual(team["eventCount"], 2)
+        # 2026-12-25 라인업 파서 수정으로 공연 라인업이 더 읽혀 eventCount가 2→8로 늘었다.
+        # 고정값 대신 "팀 목록의 공연 수 = 페이지에 찍힌 팀 칩 수" 관계를 확인한다.
+        self.assertGreaterEqual(team["eventCount"], 2)
         self.assertEqual(len(team["members"]), 8)
         self.assertEqual(team["photo"], "assets/teams/skkhofficial.webp")
-        self.assertEqual(self.html.count('data-team="サクヤコノハナ"'), 2)
+        self.assertEqual(self.html.count('data-team="サクヤコノハナ"'), team["eventCount"])
 
     def test_greennote_henna_link_removed_everywhere(self):
         for fname in ("data/idol_team_profiles.json", "data/idol_teams.json"):

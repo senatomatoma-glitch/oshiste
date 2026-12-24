@@ -615,7 +615,11 @@ class LandingDataBindingTests(unittest.TestCase):
         self.assertIn('href="venues.html#americamura-drop"', text)
 
     def test_generation_is_deterministic_and_matches_checked_in_files(self):
-        today = datetime.date(2026, 12, 24)
+        # 기준일은 체크인된 페이지의 data-today(= 그 페이지를 만든 날). 날짜를 상수로 박으면
+        # 자정을 넘겨 동기화가 페이지를 새 날짜로 다시 만드는 순간 테스트가 깨진다.
+        m = re.search(r'data-today="(\d{4}-\d{2}-\d{2})"', read("osaka-kpop.html"))
+        self.assertTrue(m, "data-today missing in osaka-kpop.html")
+        today = datetime.date.fromisoformat(m.group(1))
         docs = landing.build_all(self.planner["events"], today, None, self.guides,
                                  guide_slug=idol.venue_guide_slug)
         again = landing.build_all(self.planner["events"], today, None, self.guides,
