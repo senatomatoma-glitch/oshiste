@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-25T20:33:44+09:00",
+ "generatedAt": "2026-12-25T20:43:29+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 1358,
+  "teams": 1359,
   "gender": {
    "male": 18,
    "female": 36,
    "mixed": 0,
-   "null": 1304
+   "null": 1305
   },
   "category": {
-   "underground": 939,
+   "underground": 940,
    "major": 123,
    "null": 296
   },
@@ -26,7 +26,7 @@
    "ボーカル": 11
   },
   "target_type": {
-   "idol": 1057,
+   "idol": 1058,
    "artist": 255,
    "character": 46,
    "celebrity": 0
@@ -13075,6 +13075,26 @@
    "nameKo": "메리뮤즈"
   },
   {
+   "name": "ラフ×ラフ",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'ラフ×ラフ' → _norm_name 'ラフラフ')",
+   "links": {
+    "x": "https://x.com/roughlaugh_o",
+    "youtube": "https://www.youtube.com/@roughlaugh_official",
+    "instagram": "https://www.instagram.com/roughlaugh_official/",
+    "tiktok": "https://www.tiktok.com/@roughlaugh_official"
+   },
+   "nameKo": "라후×라후"
+  },
+  {
    "name": "リトルシェノン",
    "gender": null,
    "category": "underground",
@@ -14766,6 +14786,18 @@
     "instagram": "https://www.instagram.com/aoao.info/",
     "tiktok": "https://www.tiktok.com/@aoao0627"
    }
+  },
+  {
+   "name": "AOMORI KENJIN",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
   },
   {
    "name": "AQUAPLANET",
@@ -22985,25 +23017,6 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "라스트레이"
-  },
-  {
-   "name": "ラフ×ラフ",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ラフ×ラフ' → _norm_name 'ラフラフ')",
-   "links": {
-    "x": "https://x.com/roughlaugh_o",
-    "youtube": "https://www.youtube.com/@roughlaugh_official",
-    "instagram": "https://www.instagram.com/roughlaugh_official/",
-    "tiktok": "https://www.tiktok.com/@roughlaugh_official"
-   },
-   "nameKo": "라후×라후"
   },
   {
    "name": "ラブリック",

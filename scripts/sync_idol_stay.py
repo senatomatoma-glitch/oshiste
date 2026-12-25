@@ -1957,11 +1957,12 @@ PORTAL_SOURCES = {
     "namba_hatch": "なんばHatch",
     "sunhall": "心斎橋SUNHALL",
     "esaka_muse": "ESAKA MUSE",
+    "kyoto_muse": "KYOTO MUSE",
     "kobe_world": "神戸ワールド記念ホール",
 }
 # 14일(기본 포털 창)을 넘어 최대 45일까지 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼.
 PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bayside",
-                       "namba_hatch", "sunhall", "esaka_muse", "kobe_world")
+                       "namba_hatch", "sunhall", "esaka_muse", "kyoto_muse", "kobe_world")
 _PORTAL_TICKET_DOMAINS = ("livepocket.jp", "ticketdive.com", "t-dv.com", "l-tike.com",
                           "tiget.net", "eplus.jp", "lawson", "zaiko.io")
 
@@ -1988,6 +1989,7 @@ _VENUE_CORE_RULES = (
     (re.compile(r"bangboo"), "bangboo"),
     (re.compile(r"fanj\s*twice|fanjtwice"), "fanjtwice"),
     (re.compile(r"esaka\s*muse|江坂\s*muse"), "esakamuse"),
+    (re.compile(r"kyoto\s*muse"), "kyotomuse"),
     (re.compile(r"osaka\s*muse"), "osakamuse"),
     (re.compile(r"kyocera|京セラドーム|교세라돔"), "kyoceradome"),
     (re.compile(r"gorilla\s*hall"), "gorilla"),
@@ -2305,7 +2307,7 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
     """포털 레코드 → 이벤트. (날짜+회장+공연명) 기준으로 소스 간 중복을 제거하고,
     정보가 더 많은 소스(idolgenba)를 우선한다."""
     prio = {"idolgenba": 0, "gorilla": 0, "zepp": 0, "namba_hatch": 0, "sunhall": 0,
-            "esaka_muse": 0, "kobe_world": 0, "ticketdive": 1, "tiget": 2,
+            "esaka_muse": 0, "kyoto_muse": 0, "kobe_world": 0, "ticketdive": 1, "tiget": 2,
             "idol_live": 8, "idolwatch": 9}
     best = {}
     order = []

@@ -237,6 +237,7 @@ class LongHorizonAndAliasTests(unittest.TestCase):
         self.assertEqual(idol._venue_key("なんばHatch"), idol._venue_key("なんばhatch"))
         self.assertEqual(idol._venue_key("心斎橋SUNHALL"), idol._venue_key("SUNHALL"))
         self.assertEqual(idol._venue_key("ESAKA MUSE"), idol._venue_key("江坂MUSE"))
+        self.assertEqual(idol._venue_key("KYOTO MUSE"), "kyotomuse")
 
     def test_name_normalization_handles_spacing_and_symbols(self):
         n = idol._norm_name

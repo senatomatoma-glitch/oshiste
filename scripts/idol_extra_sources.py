@@ -492,10 +492,12 @@ def parse_sunhall(text: str) -> list:
     return out
 
 
-def parse_esaka_muse(text: str, y: int, m: int) -> list:
+def parse_esaka_muse(text: str, y: int, m: int, venue: str = "ESAKA MUSE",
+                     base_url: str = "https://www.muse-live.com/esaka/schedule.html",
+                     source: str = "esaka_muse", region: str = "osaka") -> list:
     out = []
-    for blk in re.split(r'(?=<div class="schedule">)', text or ""):
-        if not blk.startswith('<div class="schedule">'):
+    for blk in re.split(r'(?=<div class="schedule")', text or ""):
+        if not blk.startswith('<div class="schedule'):
             continue
         try:
             dm = re.search(r'<p class="day">\s*(\d{1,2})', blk)
@@ -517,10 +519,10 @@ def parse_esaka_muse(text: str, y: int, m: int) -> list:
                 op = _hhmm(om.group(1))
             if sm:
                 st = _hhmm(sm.group(1))
-            out.append({"source": "esaka_muse", "date": _iso(d),
-                        "detailUrl": "https://www.muse-live.com/esaka/schedule.html?year=%d&month=%02d" % (y, m),
-                        "title": title, "venue": "ESAKA MUSE", "openTime": op, "startTime": st,
-                        "lineup": lineup[:30], "region": "osaka", "long": True, "_text": title + " " + " / ".join(lineup) + " " + ptxt})
+            out.append({"source": source, "date": _iso(d),
+                        "detailUrl": "%s?year=%d&month=%02d" % (base_url, y, m),
+                        "title": title, "venue": venue, "openTime": op, "startTime": st,
+                        "lineup": lineup[:30], "region": region, "long": True, "_text": title + " " + " / ".join(lineup) + " " + ptxt})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -745,6 +747,22 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
             time.sleep(0.7)
         return got
     _run("esaka_muse", esaka, "ESAKA MUSE")
+
+    def kyoto_muse(s):
+        got = []
+        for (yy, mm) in ym:
+            try:
+                t = http_get("http://www.muse-live.com/kyoto/liveschedule.html?year=%d&month=%02d" % (yy, mm),
+                             timeout=20, encoding="shift_jis")
+                s["pages_ok"] += 1
+                got.extend(parse_esaka_muse(
+                    t, yy, mm, venue="KYOTO MUSE", source="kyoto_muse", region="other",
+                    base_url="http://www.muse-live.com/kyoto/liveschedule.html"))
+            except Exception:  # noqa: BLE001
+                s["pages_failed"] += 1
+            time.sleep(0.7)
+        return got
+    _run("kyoto_muse", kyoto_muse, "KYOTO MUSE")
 
     def kobe_world(s):
         got = []
