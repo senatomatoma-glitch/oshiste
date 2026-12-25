@@ -344,6 +344,10 @@ class LandingJsonLdTests(unittest.TestCase):
                 self.assertEqual(ev["organizer"]["@type"], "Organization", (name, eid))
                 self.assertTrue(ev["organizer"]["name"].strip(), (name, eid))
                 real = self.by_id[eid]
+                if real.get("organizerUrl"):
+                    self.assertEqual(ev["organizer"].get("url"), real["organizerUrl"], (name, eid))
+                else:
+                    self.assertNotIn("url", ev["organizer"], (name, eid))
                 url = real.get("ticketUrl") or real.get("detailUrl") or ""
                 price = real.get("priceJpy")
                 if url or price is not None:
@@ -354,6 +358,12 @@ class LandingJsonLdTests(unittest.TestCase):
                     if price is not None:
                         self.assertEqual(ev["offers"]["price"], price, (name, eid))
                         self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
+                    # 2026-12-25 Search Console 하위 4개: availability · validFrom
+                    self.assertEqual(ev["offers"]["availability"],
+                                     "https://schema.org/SoldOut" if real.get("soldOut")
+                                     else "https://schema.org/InStock", (name, eid))
+                    self.assertRegex(ev["offers"].get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", (name, eid))
+                    self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
                 else:
                     self.assertNotIn("offers", ev, (name, eid))
 

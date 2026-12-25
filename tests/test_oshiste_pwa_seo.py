@@ -466,8 +466,59 @@ class JsonLdParseTests(unittest.TestCase):
                     if price is not None:
                         self.assertEqual(ev["offers"]["price"], price, (name, eid))
                         self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
+                    # 2026-12-25 Search Console 하위 4개: availability · validFrom
+                    self.assertEqual(ev["offers"]["availability"],
+                                     "https://schema.org/SoldOut" if real.get("soldOut")
+                                     else "https://schema.org/InStock", (name, eid))
+                    self.assertRegex(ev["offers"].get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", (name, eid))
+                    self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
                 else:
                     self.assertNotIn("offers", ev, (name, eid))
+
+    def test_every_offer_has_availability_and_valid_from_from_real_data(self):
+        # 모든 MusicEvent offers 에 availability(InStock/SoldOut) 와 validFrom(ISO 날짜, start 이전)이 있다.
+        for name in ("idol-stay.html", "top.html"):
+            doc = json.loads(self._blocks(name)[0])
+            items = []
+            for node in doc.get("@graph") or [doc]:
+                if node.get("@type") == "ItemList":
+                    items += [e["item"] for e in node.get("itemListElement") or []]
+            self.assertTrue(items, name)
+            for ev in items:
+                offer = ev.get("offers")
+                if not offer:
+                    continue
+                self.assertIn(offer.get("availability"),
+                              ("https://schema.org/InStock", "https://schema.org/SoldOut"),
+                              (name, ev.get("@id")))
+                self.assertRegex(offer.get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", name)
+                self.assertLessEqual(offer["validFrom"], ev["startDate"][:10], (name, ev.get("@id")))
+        # 실제로 매진 표기가 있는 이벤트(카운트다운 재팬 등)는 SoldOut 으로 나온다.
+        top_doc = load_json("data/oshiste_top10.json")["events"]
+        sold = [e["eventId"] for e in top_doc if e.get("soldOut")]
+        if sold:
+            doc = json.loads(self._blocks("top.html")[0])
+            by_id = {e["item"]["@id"].rsplit("#event-", 1)[1]: e["item"]
+                     for e in doc["itemListElement"]}
+            for eid in sold:
+                self.assertEqual(by_id[eid]["offers"]["availability"],
+                                 "https://schema.org/SoldOut", eid)
+
+    def test_organizer_url_uses_official_or_event_page_when_present(self):
+        # organizer.url 은 데이터에 확인된 URL(팀 프로필 공식 링크·이벤트 상세)만 쓴다.
+        top_doc = load_json("data/oshiste_top10.json")["events"]
+        doc = json.loads(self._blocks("top.html")[0])
+        items = [e["item"] for e in doc["itemListElement"]]
+        with_url = 0
+        for ev, real in zip(items, top_doc):
+            org = ev["organizer"]
+            if real.get("organizerUrl"):
+                self.assertEqual(org.get("url"), real["organizerUrl"], real["eventId"])
+                self.assertTrue(org["url"].startswith(("https://", "http://")), real["eventId"])
+                with_url += 1
+            else:
+                self.assertNotIn("url", org, real["eventId"])
+        self.assertGreater(with_url, 0)
 
     def test_event_address_uses_real_venue_guide_address_only(self):
         guides = {v["id"]: v for v in load_json("data/venue_guides.json")["venues"]}
@@ -535,6 +586,34 @@ class JsonLdRegenerationTests(unittest.TestCase):
         self.assertNotIn("{}</script>", new_html)
         doc = json.loads(LD_RE.search(new_html).group(1))
         self.assertEqual(doc["numberOfItems"], 3)
+
+    def test_offer_subfield_helpers_never_invent_data(self):
+        # 매진 표기는 데이터 문구가 있을 때만 SoldOut.
+        self.assertTrue(idol.event_sold_out({"artist": "【THANK YOU!! SOLD OUT!!】ONLY HOLY NIGHT 2026"}))
+        self.assertTrue(idol.event_sold_out({"price": "1일권 ¥15,000 ※전 일정 매진"}))
+        self.assertFalse(idol.event_sold_out({"artist": "Xmas LIVE", "ticketNote": "드링크 ¥700 별도"}))
+        self.assertFalse(idol.event_sold_out({"artist": "숙소 조기 매진 주의"}))
+        # 가격은 티켓 가격 문구만 읽고 굿즈·드링크는 티켓 가격으로 쓰지 않는다.
+        self.assertEqual(idol.event_price_jpy({"ticketNote": "지정석 ¥17,000 기준"}), 17000)
+        self.assertEqual(idol.event_price_jpy({"ticketNote": "전석 지정 ¥9,800"}), 9800)
+        self.assertEqual(idol.event_price_jpy({"ticketNote": "일반 ¥1,000 / 전방 ¥4,000 (+1D)"}), 1000)
+        self.assertIsNone(idol.event_price_jpy({"ticketNote": "레트로 한정 아트 굿즈 · ¥3,000+ 스티커 뽑기"}))
+        self.assertIsNone(idol.event_price_jpy({"ticketNote": "드링크 ¥700 별도 · TicketDive 예매"}))
+        self.assertIsNone(idol.event_price_jpy({"price": "ADV/DOOR ￥--/￥--（入場時別途1Drink代金¥700-必要）"}))
+        # organizer.url: 공식 링크 → 팀 프로필 링크 → sourceUrl → detailUrl → ticketUrl → 없음
+        links = idol._team_link_lookup({"teamx": {"name": "TeamX", "links": {"x": "https://x.com/teamx"}}})
+        self.assertEqual(idol.event_organizer_url({"artist": "TeamX", "detailUrl": "https://example.test/e"}, links),
+                         "https://x.com/teamx")
+        self.assertEqual(idol.event_organizer_url({"artist": "Other", "detailUrl": "https://example.test/e"}, links),
+                         "https://example.test/e")
+        self.assertEqual(idol.event_organizer_url({"artistLinks": [{"site": "https://official.test/"}]}, links),
+                         "https://official.test/")
+        self.assertEqual(idol.event_organizer_url({"artist": "Other"}, links), "")
+        # offers: 가격이 없으면 price·priceCurrency 를 넣지 않고, validFrom·availability 는 실제 값만.
+        offer = idol._jsonld_offers({"detailUrl": "https://example.test/e", "validFrom": "2026-12-25"})
+        self.assertEqual(offer, {"@type": "Offer", "url": "https://example.test/e",
+                                 "availability": "https://schema.org/InStock", "validFrom": "2026-12-25"})
+        self.assertIsNone(idol._jsonld_offers({"artist": "no url no price", "validFrom": "2026-12-25"}))
 
     def test_render_page_injects_json_ld_from_jsonld_events(self):
         template = read(TEMPLATE)

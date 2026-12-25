@@ -535,6 +535,9 @@ def _jsonld_offers(ev: dict):
 
     우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
     읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    availability: 데이터에 매진 표기가 명시된 이벤트(soldOut)만 SoldOut, 그 밖에는 InStock.
+    validFrom: 실제 판매 개시일 데이터가 없어, 사이트 동기화 기준일(planner 의 validFrom —
+    startDate 를 넘지 않게 맞춘 날짜)을 그대로 옮긴다. 날짜가 없으면 넣지 않는다.
     """
     ticket = str(ev.get("ticketUrl") or "").strip()
     detail = _detail_url(ev)
@@ -552,6 +555,11 @@ def _jsonld_offers(ev: dict):
     if price is not None:
         offer["price"] = price
         offer["priceCurrency"] = "JPY"
+    offer["availability"] = ("https://schema.org/SoldOut" if ev.get("soldOut")
+                             else "https://schema.org/InStock")
+    valid_from = str(ev.get("validFrom") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", valid_from):
+        offer["validFrom"] = valid_from
     return offer
 
 

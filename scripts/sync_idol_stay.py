@@ -4283,6 +4283,9 @@ def _jsonld_offers(ev: dict):
 
     우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
     읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    availability: 데이터에 매진 표기가 명시된 이벤트(soldOut)만 SoldOut, 그 밖에는 InStock.
+    validFrom: 실제 판매 개시일 데이터가 없어, 사이트 동기화 기준일(planner 의 validFrom —
+    startDate 를 넘지 않게 맞춘 날짜)을 그대로 옮긴다. 날짜가 없으면 넣지 않는다.
     """
     ticket = str(ev.get("ticketUrl") or "").strip()
     detail = str(ev.get("detailUrl") or "").strip()
@@ -4300,6 +4303,11 @@ def _jsonld_offers(ev: dict):
     if price is not None:
         offer["price"] = price
         offer["priceCurrency"] = "JPY"
+    offer["availability"] = ("https://schema.org/SoldOut" if ev.get("soldOut")
+                             else "https://schema.org/InStock")
+    valid_from = str(ev.get("validFrom") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", valid_from):
+        offer["validFrom"] = valid_from
     return offer
 
 
@@ -4603,6 +4611,38 @@ def _http_url(value) -> str:
     return u if u.startswith(("https://", "http://")) else ""
 
 
+# organizer.url 로 쓸 공식 링크 우선순위: 공식 사이트 → X → 링크허브 → SNS.
+_ORGANIZER_LINK_KEYS = ("site", "official", "x", "link", "instagram", "youtube", "tiktok", "shop")
+
+
+def _official_link_url(links) -> str:
+    """공식 사이트·X·링크허브·SNS 중 우선순위가 가장 높은 HTTP(S) URL. 없으면 빈 문자열."""
+    if not isinstance(links, dict):
+        return ""
+    for key in _ORGANIZER_LINK_KEYS:
+        url = _http_url(links.get(key))
+        if url:
+            return url
+    return ""
+
+
+def _team_link_lookup(profiles: dict) -> dict:
+    """_norm_name(팀명·별칭) → 팀 공식 URL (idol_team_profiles.json links 에 있는 값만)."""
+    lookup = {}
+    for pkey, prow in (profiles or {}).items():
+        if not isinstance(prow, dict):
+            continue
+        url = _official_link_url(prow.get("links"))
+        if not url:
+            continue
+        lookup[pkey] = url
+        for alias in prow.get("aliases") or []:
+            akey = _norm_name(str(alias))
+            if akey and akey not in lookup:
+                lookup[akey] = url
+    return lookup
+
+
 def event_ticket_url(ev: dict) -> str:
     """실제 예매 링크(ticketLinks·ticketUrl) 중 첫 HTTP(S) URL. 없으면 빈 문자열."""
     for t in ev.get("ticketLinks") or []:
@@ -4612,14 +4652,48 @@ def event_ticket_url(ev: dict) -> str:
     return _http_url(ev.get("ticketUrl"))
 
 
-def event_organizer_url(ev: dict) -> str:
-    """확인된 공식 URL — 출연진 공식 사이트(artistLinks.site), 없으면 공식 일정 출처(sourceUrl)."""
+def event_organizer_url(ev: dict, team_links: dict = None) -> str:
+    """확인된 공식/이벤트 URL — 순서대로 첫 값.
+
+    1) 출연진 공식 링크(artistLinks site → x → youtube …)
+    2) 팀 프로필 공식 URL(idol_team_profiles.json links) — 공연 아티스트명이 팀과 같을 때
+    3) 공식 일정 출처(sourceUrl) → 실제 이벤트 상세(detailUrl) → 예매 링크(ticketUrl)
+    어느 것도 없으면 빈 문자열 — 사이트 자체 주소를 organizer.url 로 지어 넣지 않는다.
+    """
     for a in ev.get("artistLinks") or []:
         if isinstance(a, dict):
-            url = _http_url(a.get("site"))
+            url = _official_link_url({k: a.get(k) for k in ("site", "x", "youtube", "instagram", "tiktok")})
             if url:
                 return url
-    return _http_url(ev.get("sourceUrl"))
+    if team_links:
+        for key in ("artistKo", "artistJa", "artist"):
+            name = _team_clean(str(ev.get(key) or ""))
+            if not name:
+                continue
+            url = team_links.get(_norm_name(name))
+            if url:
+                return url
+    source = _http_url(ev.get("sourceUrl"))
+    if source:
+        return source
+    detail = _http_url(ev.get("detailUrl"))
+    if detail:
+        return detail
+    return event_ticket_url(ev)
+
+
+_SOLD_OUT_RE = re.compile(r"(매진|솔드아웃|完売|満員|売り切れ|sold\s*out)", re.I)
+
+
+def event_sold_out(ev: dict) -> bool:
+    """데이터에 매진 표기가 명시된 이벤트만 True (예: 공연명 'SOLD OUT', 안내문 '전 일정 매진').
+    '매진 주의' 같은 주의 문구는 매진 표기로 보지 않는다."""
+    for key in ("artist", "artistKo", "artistJa", "noteKo", "noteJa", "priceKo", "priceJa",
+                "price", "price_ja", "ticketNote", "ticketNoteJa"):
+        text = str(ev.get(key) or "").replace("매진 주의", "")
+        if text and _SOLD_OUT_RE.search(text):
+            return True
+    return False
 
 
 _PRICE_DRINK_CTX = re.compile(
@@ -4646,7 +4720,9 @@ def parse_min_jpy_price(text):
 
 
 def event_price_jpy(ev: dict):
-    """실제 가격 문구(price·priceKo·priceJa·price_ja)에서 읽은 최저 엔화 가격. 못 읽으면 None."""
+    """실제 가격 문구(price·priceKo·priceJa·price_ja)에서 읽은 최저 엔화 가격. 못 읽으면 None.
+    가격 칸이 비어 있을 때만 ticketNote 의 티켓 가격 문구(전석·지정석·일반 등)를 보되,
+    굿즈·드링크(별도) 문구는 티켓 가격이 아니므로 읽지 않는다."""
     for key in ("price", "priceKo", "priceJa", "price_ja"):
         text = str(ev.get(key) or "").strip()
         if not text:
@@ -4654,16 +4730,27 @@ def event_price_jpy(ev: dict):
         price = parse_min_jpy_price(text)
         if price is not None:
             return price
+    note = str(ev.get("ticketNote") or "").strip()
+    if note and _PRICE_TICKETNOTE_CTX.search(note) and not _PRICE_GOODS_CTX.search(note):
+        return parse_min_jpy_price(note)
     return None
 
 
-def build_planner_doc(events: list, now: datetime.datetime) -> dict:
+_PRICE_TICKETNOTE_CTX = re.compile(r"(전석|지정석|자유석|일반|전방|입장|티켓|前売|当日|券|ADV|DOOR)", re.I)
+_PRICE_GOODS_CTX = re.compile(r"(굿즈|グッズ|物販|스티커|뽑기|드링크|ドリンク|별도|別途)", re.I)
+
+
+def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = None) -> dict:
     """planner.html 용 경량 이벤트 색인(공개 정보만).
 
     찜 목록은 브라우저 localStorage(fav:<id>)에만 있고 서버에는 없다. 플래너는 이 색인에서
     찜한 id 의 표시 정보·시간·캘린더 저장 값을 찾는다. KO/JA 문자열은 모두 _pair 레이어를
     거쳐 각 언어에 다른 언어 문자가 섞이지 않는다.
     """
+    if profiles is None:
+        profiles = load_team_profiles()
+    team_links = _team_link_lookup(profiles)
+    sync_day = now.date().isoformat()
     out = []
     for ev in events:
         vinfo = venue_info(ev.get("venue"))
@@ -4705,9 +4792,15 @@ def build_planner_doc(events: list, now: datetime.datetime) -> dict:
         price_jpy = event_price_jpy(ev)
         if price_jpy is not None:
             rec["priceJpy"] = price_jpy
-        organizer_url = event_organizer_url(ev)
+        organizer_url = event_organizer_url(ev, team_links)
         if organizer_url:
             rec["organizerUrl"] = organizer_url
+        if event_sold_out(ev):
+            rec["soldOut"] = True
+        # Offer.validFrom: 실제 티켓 판매 개시일 데이터는 없다 → 사이트 동기화 기준일을 쓰되,
+        # 이미 시작한 이벤트는 startDate 로 맞춰 validFrom 이 startDate 를 넘지 않게 한다.
+        start_day = str(ev.get("start") or "")
+        rec["validFrom"] = start_day if (start_day and start_day < sync_day) else sync_day
         out.append(rec)
     return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
             "count": len(out), "events": out}
@@ -4932,7 +5025,7 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             "dates": dates,
         }
         # JSON-LD offers·organizer 에 쓸 실제 데이터(예매 링크·최저 가격·공식 URL)가 있으면 그대로 잇는다.
-        for key in ("ticketUrl", "priceJpy", "organizerUrl"):
+        for key in ("ticketUrl", "priceJpy", "organizerUrl", "validFrom", "soldOut"):
             if primary.get(key) not in (None, ""):
                 row[key] = primary[key]
         ranked.append(row)
