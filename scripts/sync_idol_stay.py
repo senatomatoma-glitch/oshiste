@@ -2832,9 +2832,27 @@ def load_h1_events(today: datetime.date) -> list:
         src = str(e.get("sourceUrl") or "").strip()
         if src.startswith(("http://", "https://")):
             ev["detailUrl"] = src
+        _copy_verified_offer_fields(e, ev)
         out.append(ev)
     out.sort(key=lambda x: (x["start"], x["id"]))
     return out
+
+
+def _copy_verified_offer_fields(src: dict, dest: dict):
+    """JSON-LD offers·organizer 에만 쓰는 확인된 사실 필드를 원본 이벤트에서 옮긴다.
+
+    - ticketSaleStart: 공식 판매 개시일(YYYY-MM-DD) — 있을 때만 validFrom 으로 쓴다
+    - organizerName: 공식 주최자 이름 — 없으면 기존처럼 출연진 이름을 쓴다
+    - ticketInStock: True 로 명시된 경우에만 InStock
+    """
+    sale_start = str(src.get("ticketSaleStart") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", sale_start):
+        dest["ticketSaleStart"] = sale_start[:10]
+    org_name = str(src.get("organizerName") or "").strip()
+    if org_name:
+        dest["organizerName"] = org_name
+    if src.get("ticketInStock") is True:
+        dest["ticketInStock"] = True
 
 
 def merge_h1_events(events: list, h1_events: list):
@@ -3011,16 +3029,55 @@ def load_festivals_events(today: datetime.date) -> list:
         src = str(e.get("sourceUrl") or "").strip()
         if src.startswith(("http://", "https://")):
             ev["detailUrl"] = src
+        _copy_verified_offer_fields(e, ev)
         out.append(ev)
     out.sort(key=lambda x: (x["start"], x["id"]))
     return out
+
+
+def _festival_covers_portal(ev: dict, festival_events: list) -> bool:
+    """포털 자동 수집 이벤트가 공식 페스티벌 레코드와 같은 공연이면 True.
+
+    포털은 날짜별·다른 시각(예: RADIO CRAZY 를 1일씩 START 10:00, 끝 12:00 가정)으로
+    싣기 때문에, 날짜가 겹치고·회장 키 앞 6글자가 같고·공연명이 같거나 포함 관계면
+    공식 페스티벌 레코드를 남기고 포털 쪽을 버린다.
+    """
+    if not isinstance(ev, dict) or not ev.get("portal"):
+        return False
+    start = str(ev.get("start") or "")
+    end = str(ev.get("end") or start)
+    vp = _venue_key(ev.get("venue") or "")[:6]
+    title = str(ev.get("artist") or "")
+    if not start or not vp or not title:
+        return False
+    for f in festival_events:
+        fs = str(f.get("start") or "")
+        fe = str(f.get("end") or fs)
+        if not fs or start > fe or fs > end:
+            continue
+        if vp != _venue_key(f.get("venueJa") or f.get("venue") or "")[:6]:
+            continue
+        if (_title_similar(str(f.get("artistJa") or f.get("artist") or ""), title)
+                or _title_similar(str(f.get("artist") or ""), title)):
+            return True
+    return False
 
 
 def merge_festivals_events(events: list, festival_events: list):
     """기존 일정 + 확정 페스티벌을 (날짜+회장+공연명) 중복 제거로 합친다.
 
     기존 이벤트 id 와 겹치는 것도 버린다(같은 카드가 두 번 나오지 않게).
+    공식 페스티벌 레코드와 같은 공연을 싣고 있는 포털 자동 수집 카드는 버린다.
     """
+    portal_dup = 0
+    if festival_events:
+        kept_events = []
+        for e in events:
+            if _festival_covers_portal(e, festival_events):
+                portal_dup += 1
+                continue
+            kept_events.append(e)
+        events = kept_events
     seen = set()
     for e in events:
         seen.add((e["start"], _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or "")))
@@ -3037,7 +3094,8 @@ def merge_festivals_events(events: list, festival_events: list):
         out.append(e)
         kept += 1
     out.sort(key=lambda x: (x["start"], 1 if x.get("auto") else 0))
-    return out, {"festivals_kept": kept, "festivals_dropped": dropped}
+    return out, {"festivals_kept": kept, "festivals_dropped": dropped,
+                   "portal_dup_removed": portal_dup}
 
 
 # --------------------------------------------------------------------------- 공연 형식 (단독 · 합동 · 페스티벌)
@@ -3752,6 +3810,40 @@ def _ics_add_clock(clock: str, minutes: int) -> str:
     return "%02d:%02d" % (total // 60, total % 60)
 
 
+_ICS_END_MARK = re.compile(r"(?:CLOSE|END|終演(?:予定|時刻|時間)?|終了(?:予定|時刻|時間)?)\s*[:：]?\s*(\d{1,2}):(\d{2})", re.I)
+
+
+def _explicit_end_clock(ev: dict) -> str:
+    """데이터에 종료 시각이 직접 적힌 경우에만 'HH:MM' (없으면 "").
+
+    기본 2시간 가정(_ICS_DEFAULT_MINUTES)과 달리, JSON-LD endDate 에 시각을 넣어도 되는 근거다.
+    - endTime·closeTime 필드
+    - 'CLOSE HH:MM' · '終演 HH:MM' · 'END HH:MM' 표기
+    - 'HH:MM~HH:MM' 범위 표기
+    """
+    for key in ("endTime", "closeTime"):
+        m = _ICS_HHMM_EXACT.match(str(ev.get(key) or "").strip())
+        if m:
+            clock = _ics_clock(m.group(1), m.group(2))
+            if clock:
+                return clock
+    for src in (str(ev.get("timeText") or "").strip(), str(ev.get("time") or "").strip()):
+        if not src:
+            continue
+        m = _ICS_END_MARK.search(src)
+        if m:
+            clock = _ics_clock(m.group(1), m.group(2))
+            if clock:
+                return clock
+        rng = _ICS_RANGE_SRC.match(src)
+        if rng:
+            a = _ics_clock(rng.group(1), rng.group(2))
+            b = _ics_clock(rng.group(3), rng.group(4))
+            if a and b and _ics_minutes(b) > _ics_minutes(a):
+                return b
+    return ""
+
+
 def ics_clock_range(ev: dict):
     """공연 이벤트 → (시작 'HH:MM', 끝 'HH:MM' 또는 None, 종일 여부).
 
@@ -4281,17 +4373,14 @@ def _jsonld_description(ev: dict) -> str:
 def _jsonld_offers(ev: dict):
     """실제 예매/이벤트 링크·가격 데이터가 있을 때만 Offer 를 만든다(가격을 지어내지 않는다).
 
-    우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
-    읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
-    availability: 데이터에 매진 표기가 명시된 이벤트(soldOut)만 SoldOut, 그 밖에는 InStock.
-    validFrom: 실제 판매 개시일 데이터가 없어, 사이트 동기화 기준일(planner 의 validFrom —
-    startDate 를 넘지 않게 맞춘 날짜)을 그대로 옮긴다. 날짜가 없으면 넣지 않는다.
+    url: 공식 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 제3자 집계 사이트 주소는 쓰지 않는다.
+    price: 데이터에서 읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    availability: 데이터에 매진 표기(soldOut)가 있으면 SoldOut, 입고 확인(ticketInStock)이
+    명시된 경우에만 InStock. 확인되지 않으면 넣지 않는다.
+    validFrom: 데이터에 실제 판매 개시일(validFrom — ticketSaleStart 에서 온 값)이 있을 때만 넣는다.
+    사이트 동기화 기준일을 판매 개시일로 지어 넣지 않는다.
     """
-    ticket = str(ev.get("ticketUrl") or "").strip()
-    detail = str(ev.get("detailUrl") or "").strip()
-    url = ticket if ticket.startswith(("https://", "http://")) else detail
-    if not url.startswith(("https://", "http://")):
-        url = ""
+    url = _official_url(ev.get("ticketUrl")) or _official_url(ev.get("detailUrl"))
     price = ev.get("priceJpy")
     if isinstance(price, bool) or not isinstance(price, int):
         price = None
@@ -4303,8 +4392,10 @@ def _jsonld_offers(ev: dict):
     if price is not None:
         offer["price"] = price
         offer["priceCurrency"] = "JPY"
-    offer["availability"] = ("https://schema.org/SoldOut" if ev.get("soldOut")
-                             else "https://schema.org/InStock")
+    if ev.get("soldOut"):
+        offer["availability"] = "https://schema.org/SoldOut"
+    elif ev.get("ticketInStock") is True:
+        offer["availability"] = "https://schema.org/InStock"
     valid_from = str(ev.get("validFrom") or "").strip()
     if re.match(r"^\d{4}-\d{2}-\d{2}", valid_from):
         offer["validFrom"] = valid_from
@@ -4315,11 +4406,13 @@ def build_music_event(ev: dict, venue_guides: dict = None) -> dict:
     """플래너/원장 이벤트 1건 → schema.org MusicEvent. 실제 데이터만 옮긴다(가상 필드 없음)."""
     start = str(ev.get("start") or "").strip()
     end = str(ev.get("end") or start).strip() or start
+    # 종료 시각은 데이터에 직접 적힌 경우(t1Verified)에만 시각까지. 기본 2시간 가정을 지어 넣지 않는다.
+    end_clock = str(ev.get("t1") or "") if ev.get("t1Verified") else ""
     node = {
         "@type": "MusicEvent",
         "name": _jsonld_event_name(ev),
         "startDate": _jsonld_clock(start, ev.get("t0") or ""),
-        "endDate": _jsonld_clock(end, ev.get("t1") or ""),
+        "endDate": _jsonld_clock(end, end_clock),
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
@@ -4336,8 +4429,8 @@ def build_music_event(ev: dict, venue_guides: dict = None) -> dict:
     artist = str(ev.get("artistKo") or ev.get("artist") or "").strip()
     if artist:
         node["performer"] = {"@type": "MusicGroup", "name": artist}
-    detail = str(ev.get("detailUrl") or "").strip()
-    if detail.startswith(("https://", "http://")):
+    detail = _official_url(ev.get("detailUrl"))
+    if detail:
         node["url"] = detail
     node["image"] = JSONLD_IMAGE_URL
     desc = _jsonld_description(ev)
@@ -4346,10 +4439,11 @@ def build_music_event(ev: dict, venue_guides: dict = None) -> dict:
     offers = _jsonld_offers(ev)
     if offers:
         node["offers"] = offers
-    if artist:
-        org = {"@type": "Organization", "name": artist}
-        org_url = str(ev.get("organizerUrl") or "").strip()
-        if org_url.startswith(("https://", "http://")):
+    org_name = str(ev.get("organizerName") or artist).strip()
+    if org_name:
+        org = {"@type": "Organization", "name": org_name}
+        org_url = _official_url(ev.get("organizerUrl"))
+        if org_url:
             org["url"] = org_url
         node["organizer"] = org
     return node
@@ -4611,6 +4705,26 @@ def _http_url(value) -> str:
     return u if u.startswith(("https://", "http://")) else ""
 
 
+# 제3자 일정 집계 사이트(포털) — 공식 링크가 아니므로 JSON-LD 의 url·offers.url·organizer.url 에
+# 쓰지 않는다. 공식 링크가 없으면 그 필드를 비운다(2026-12-25 ラジオクレイジー 오정보 수정).
+AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp")
+
+
+def is_aggregator_url(url) -> bool:
+    """제3자 일정 집계 사이트 주소인가."""
+    u = _http_url(url)
+    if not u:
+        return False
+    host = re.sub(r"^https?://", "", u).split("/", 1)[0].split(":", 1)[0].lower()
+    return any(host == h or host.endswith("." + h) for h in AGGREGATOR_HOSTS)
+
+
+def _official_url(value) -> str:
+    """HTTP(S) URL 중 제3자 집계 사이트가 아닌 공식 링크만. 아니면 빈 문자열."""
+    u = _http_url(value)
+    return "" if (not u or is_aggregator_url(u)) else u
+
+
 # organizer.url 로 쓸 공식 링크 우선순위: 공식 사이트 → X → 링크허브 → SNS.
 _ORGANIZER_LINK_KEYS = ("site", "official", "x", "link", "instagram", "youtube", "tiktok", "shop")
 
@@ -4620,7 +4734,7 @@ def _official_link_url(links) -> str:
     if not isinstance(links, dict):
         return ""
     for key in _ORGANIZER_LINK_KEYS:
-        url = _http_url(links.get(key))
+        url = _official_url(links.get(key))
         if url:
             return url
     return ""
@@ -4644,12 +4758,13 @@ def _team_link_lookup(profiles: dict) -> dict:
 
 
 def event_ticket_url(ev: dict) -> str:
-    """실제 예매 링크(ticketLinks·ticketUrl) 중 첫 HTTP(S) URL. 없으면 빈 문자열."""
+    """실제 예매 링크(ticketLinks·ticketUrl) 중 첫 HTTP(S) 공식 URL. 없으면 빈 문자열.
+    제3자 집계 사이트 주소는 예매 링크로 쓰지 않는다."""
     for t in ev.get("ticketLinks") or []:
-        url = _http_url(t.get("url") if isinstance(t, dict) else t)
+        url = _official_url(t.get("url") if isinstance(t, dict) else t)
         if url:
             return url
-    return _http_url(ev.get("ticketUrl"))
+    return _official_url(ev.get("ticketUrl"))
 
 
 def event_organizer_url(ev: dict, team_links: dict = None) -> str:
@@ -4658,6 +4773,7 @@ def event_organizer_url(ev: dict, team_links: dict = None) -> str:
     1) 출연진 공식 링크(artistLinks site → x → youtube …)
     2) 팀 프로필 공식 URL(idol_team_profiles.json links) — 공연 아티스트명이 팀과 같을 때
     3) 공식 일정 출처(sourceUrl) → 실제 이벤트 상세(detailUrl) → 예매 링크(ticketUrl)
+    제3자 집계 사이트(idol-live.net·idolgenba.com·idolwatch.jp)는 건너뛴다.
     어느 것도 없으면 빈 문자열 — 사이트 자체 주소를 organizer.url 로 지어 넣지 않는다.
     """
     for a in ev.get("artistLinks") or []:
@@ -4671,12 +4787,12 @@ def event_organizer_url(ev: dict, team_links: dict = None) -> str:
             if not name:
                 continue
             url = team_links.get(_norm_name(name))
-            if url:
+            if url and not is_aggregator_url(url):
                 return url
-    source = _http_url(ev.get("sourceUrl"))
+    source = _official_url(ev.get("sourceUrl"))
     if source:
         return source
-    detail = _http_url(ev.get("detailUrl"))
+    detail = _official_url(ev.get("detailUrl"))
     if detail:
         return detail
     return event_ticket_url(ev)
@@ -4750,7 +4866,6 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
     if profiles is None:
         profiles = load_team_profiles()
     team_links = _team_link_lookup(profiles)
-    sync_day = now.date().isoformat()
     out = []
     for ev in events:
         vinfo = venue_info(ev.get("venue"))
@@ -4763,6 +4878,7 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
         region_ko, region_ja = planner_region_pair(ev)
         st, _en, allday = ics_clock_range(ev)
         timed = bool(st) and not allday
+        end_clock = _explicit_end_clock(ev) if timed else ""
         sched = ics_schedule(ev)
         rec = {
             "id": str(ev.get("id") or ""),
@@ -4777,13 +4893,16 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
             "venueKo": venue[0], "venueJa": venue[1],
             "timeKo": time_pair[0], "timeJa": time_pair[1],
             "t0": st if timed else "",
-            "t1": _ics_add_clock(st, _ICS_DEFAULT_MINUTES) if timed else "",
+            "t1": (end_clock or _ics_add_clock(st, _ICS_DEFAULT_MINUTES)) if timed else "",
             "allday": not timed,
             "nook": bool(ev.get("nook")),
             "map": venue_map_url(ev.get("venue") or "", ev.get("region") or "",
                                  ev.get("city") or "", ev.get("venueQuery") or ""),
             "cal": {"allday": bool(sched["allday"]), "start": sched["dtstart"], "end": sched["dtend"]},
         }
+        if end_clock:
+            # 종료 시각이 데이터에 직접 적힌 경우만 — 기본 2시간 가정(t1)을 JSON-LD 에 쓰지 않게 한다.
+            rec["t1Verified"] = True
         if ev.get("detailUrl"):
             rec["detailUrl"] = str(ev["detailUrl"])
         ticket_url = event_ticket_url(ev)
@@ -4795,12 +4914,18 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
         organizer_url = event_organizer_url(ev, team_links)
         if organizer_url:
             rec["organizerUrl"] = organizer_url
+        org_name = str(ev.get("organizerName") or "").strip()
+        if org_name:
+            rec["organizerName"] = org_name
         if event_sold_out(ev):
             rec["soldOut"] = True
-        # Offer.validFrom: 실제 티켓 판매 개시일 데이터는 없다 → 사이트 동기화 기준일을 쓰되,
-        # 이미 시작한 이벤트는 startDate 로 맞춰 validFrom 이 startDate 를 넘지 않게 한다.
-        start_day = str(ev.get("start") or "")
-        rec["validFrom"] = start_day if (start_day and start_day < sync_day) else sync_day
+        elif ev.get("ticketInStock") is True:
+            rec["ticketInStock"] = True
+        # Offer.validFrom: 실제 티켓 판매 개시일(ticketSaleStart)이 데이터에 있을 때만.
+        # 동기화 기준일을 판매 개시일로 지어 넣지 않는다.
+        sale_start = str(ev.get("ticketSaleStart") or "").strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}", sale_start):
+            rec["validFrom"] = sale_start[:10]
         out.append(rec)
     return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
             "count": len(out), "events": out}
@@ -5025,7 +5150,8 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             "dates": dates,
         }
         # JSON-LD offers·organizer 에 쓸 실제 데이터(예매 링크·최저 가격·공식 URL)가 있으면 그대로 잇는다.
-        for key in ("ticketUrl", "priceJpy", "organizerUrl", "validFrom", "soldOut"):
+        for key in ("ticketUrl", "priceJpy", "organizerUrl", "organizerName", "validFrom", "soldOut",
+                    "ticketInStock", "t1Verified"):
             if primary.get(key) not in (None, ""):
                 row[key] = primary[key]
         ranked.append(row)

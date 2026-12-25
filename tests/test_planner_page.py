@@ -70,7 +70,7 @@ class PlannerDocTests(unittest.TestCase):
         self.assertEqual(rec["timeJa"], "営業時間内随時")
 
     def test_valid_from_sold_out_and_organizer_url_fields(self):
-        # validFrom = 동기화 기준일(NOW=12-22), 이미 시작한 이벤트는 startDate 로 맞춘다.
+        # validFrom 은 실제 판매 개시일(ticketSaleStart)이 있을 때만 — 동기화 기준일을 지어 넣지 않는다.
         future = {"id": "f1", "cat": "chika", "region": "osaka", "regionLabel": "아메무라", "nook": True,
                   "artist": "TeamX", "tour": "T", "venue": "아메리카무라 BEYOND", "start": "2027-01-05",
                   "end": "2027-01-05", "time": "OPEN 18:00 / START 18:30"}
@@ -78,17 +78,34 @@ class PlannerDocTests(unittest.TestCase):
         sold = dict(future, id="f3", artist="【THANK YOU!! SOLD OUT!!】ONLY HOLY NIGHT 2026",
                     price="ADV/DOOR ￥3,000/￥--（別途1Drink代金¥700-必要）")
         priced_note = dict(future, id="f4", artist="Big Act", ticketNote="지정석 ¥17,000 기준")
+        sale = dict(future, id="f5", artist="SaleDated", ticketSaleStart="2027-01-24")
+        portal = dict(future, id="f6", artist="PortalOnly", detailUrl="https://idol-live.net/events/1")
+        official = dict(future, id="f7", artist="OfficialEv", detailUrl="https://official.test/e",
+                        organizerName="FM802 / Kyodo Kansai")
+        ranged = dict(future, id="f8", artist="Ranged", time="11:00–21:00")
         profiles = {"teamx": {"name": "TeamX", "links": {"site": "https://teamx.test/", "x": "https://x.com/teamx"}}}
-        doc = idol.build_planner_doc([future, ongoing, sold, priced_note], NOW, profiles=profiles)
+        doc = idol.build_planner_doc([future, ongoing, sold, priced_note, sale, portal, official, ranged],
+                                     NOW, profiles=profiles)
         by_id = {e["id"]: e for e in doc["events"]}
-        self.assertEqual(by_id["f1"]["validFrom"], "2026-12-22")
-        self.assertEqual(by_id["f2"]["validFrom"], "2026-12-01")
+        for eid in ("f1", "f2", "f3", "f4"):
+            self.assertNotIn("validFrom", by_id[eid], eid)
+        self.assertEqual(by_id["f5"]["validFrom"], "2027-01-24")
         self.assertNotIn("soldOut", by_id["f1"])
         self.assertTrue(by_id["f3"].get("soldOut"))
         self.assertEqual(by_id["f4"].get("priceJpy"), 17000)
         # 팀 프로필 공식 URL 이 있으면 organizerUrl 로 넣는다(없으면 넣지 않는다 — 가짜 URL 금지).
         self.assertEqual(by_id["f1"].get("organizerUrl"), "https://teamx.test/")
         self.assertNotIn("organizerUrl", by_id["f2"])
+        # 제3자 집계 사이트(idol-live.net 등) detailUrl 은 organizerUrl 로 쓰지 않는다.
+        self.assertNotIn("organizerUrl", by_id["f6"])
+        # 공식 detailUrl·organizerName 은 그대로 옮긴다.
+        self.assertEqual(by_id["f7"].get("organizerUrl"), "https://official.test/e")
+        self.assertEqual(by_id["f7"].get("organizerName"), "FM802 / Kyodo Kansai")
+        # 종료 시각이 데이터에 직접 적힌 경우(t1Verified)에만 JSON-LD endDate 에 시각을 쓴다.
+        self.assertNotIn("t1Verified", by_id["f1"])
+        self.assertEqual(by_id["f1"]["t1"], "20:30")
+        self.assertTrue(by_id["f8"].get("t1Verified"))
+        self.assertEqual(by_id["f8"]["t1"], "21:00")
 
     def test_artist_and_character_target_labels(self):
         base = {"id": "x", "cat": "oshi", "region": "tokyo", "regionLabel": "도쿄", "nook": False,

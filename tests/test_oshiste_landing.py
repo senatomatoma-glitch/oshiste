@@ -320,10 +320,14 @@ class LandingJsonLdTests(unittest.TestCase):
                 self.assertEqual(ev["eventAttendanceMode"],
                                  "https://schema.org/OfflineEventAttendanceMode", name)
                 self.assertEqual(ev["eventStatus"], "https://schema.org/EventScheduled", name)
-                if real.get("detailUrl"):
-                    self.assertEqual(ev.get("url"), real["detailUrl"], (name, eid))
+                # url 은 공식 링크만. 제3자 집계 사이트(idol-live.net·idolgenba.com 등)는 넣지 않는다.
+                detail = real.get("detailUrl") or ""
+                if detail and not landing.is_aggregator_url(detail):
+                    self.assertEqual(ev.get("url"), detail, (name, eid))
                 else:
                     self.assertNotIn("url", ev, (name, eid))
+                self.assertNotIn("idol-live.net", json.dumps(ev), (name, eid))
+                self.assertNotIn("idolgenba.com", json.dumps(ev), (name, eid))
 
     def test_event_jsonld_has_console_recommended_fields(self):
         # Search Console 이벤트 구조화 데이터 권장 항목(2026-12-24): location.address·image·description·offers·organizer
@@ -344,26 +348,36 @@ class LandingJsonLdTests(unittest.TestCase):
                 self.assertEqual(ev["organizer"]["@type"], "Organization", (name, eid))
                 self.assertTrue(ev["organizer"]["name"].strip(), (name, eid))
                 real = self.by_id[eid]
+                self.assertEqual(ev["organizer"]["name"], real.get("organizerName") or real["artistKo"].strip(), (name, eid))
                 if real.get("organizerUrl"):
                     self.assertEqual(ev["organizer"].get("url"), real["organizerUrl"], (name, eid))
                 else:
                     self.assertNotIn("url", ev["organizer"], (name, eid))
                 url = real.get("ticketUrl") or real.get("detailUrl") or ""
+                official_url = "" if landing.is_aggregator_url(url) else url
                 price = real.get("priceJpy")
-                if url or price is not None:
+                if official_url or price is not None:
                     self.assertIn("offers", ev, (name, eid))
                     self.assertEqual(ev["offers"]["@type"], "Offer", (name, eid))
-                    if url:
-                        self.assertEqual(ev["offers"]["url"], url, (name, eid))
+                    if official_url:
+                        self.assertEqual(ev["offers"].get("url"), official_url, (name, eid))
+                    else:
+                        self.assertNotIn("url", ev["offers"], (name, eid))
                     if price is not None:
                         self.assertEqual(ev["offers"]["price"], price, (name, eid))
                         self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
-                    # 2026-12-25 Search Console 하위 4개: availability · validFrom
-                    self.assertEqual(ev["offers"]["availability"],
-                                     "https://schema.org/SoldOut" if real.get("soldOut")
-                                     else "https://schema.org/InStock", (name, eid))
-                    self.assertRegex(ev["offers"].get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", (name, eid))
-                    self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
+                    # availability: 매진 표기가 확인된 이벤트만 SoldOut, 확인 안 되면 넣지 않는다.
+                    if real.get("soldOut"):
+                        self.assertEqual(ev["offers"]["availability"],
+                                         "https://schema.org/SoldOut", (name, eid))
+                    else:
+                        self.assertNotIn("availability", ev["offers"], (name, eid))
+                    # validFrom: 실제 판매 개시일 데이터가 있을 때만(동기화 기준일을 지어 넣지 않는다).
+                    if real.get("validFrom"):
+                        self.assertEqual(ev["offers"].get("validFrom"), real["validFrom"], (name, eid))
+                        self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
+                    else:
+                        self.assertNotIn("validFrom", ev["offers"], (name, eid))
                 else:
                     self.assertNotIn("offers", ev, (name, eid))
 

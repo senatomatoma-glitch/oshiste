@@ -330,6 +330,28 @@ def _detail_url(ev: dict) -> str:
     return url if url.startswith(("https://", "http://")) else ""
 
 
+# 제3자 일정 집계 사이트(포털) — 공식 링크가 아니므로 JSON-LD 의 url·offers.url·organizer.url 에
+# 쓰지 않는다. 공식 링크가 없으면 그 필드를 비운다(2026-12-25 ラジオクレイジー 오정보 수정).
+AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp")
+
+
+def is_aggregator_url(url) -> bool:
+    """제3자 일정 집계 사이트 주소인가."""
+    u = str(url or "").strip()
+    if not u.startswith(("https://", "http://")):
+        return False
+    host = re.sub(r"^https?://", "", u).split("/", 1)[0].split(":", 1)[0].lower()
+    return any(host == h or host.endswith("." + h) for h in AGGREGATOR_HOSTS)
+
+
+def _official_url(value) -> str:
+    """HTTP(S) URL 중 제3자 집계 사이트가 아닌 공식 링크만. 아니면 빈 문자열."""
+    u = str(value or "").strip()
+    if not u.startswith(("https://", "http://")) or is_aggregator_url(u):
+        return ""
+    return u
+
+
 def _map_url(ev: dict) -> str:
     url = str(ev.get("map") or "").strip()
     return url if url.startswith("https://") else ""
@@ -533,17 +555,14 @@ def _jsonld_description(ev: dict) -> str:
 def _jsonld_offers(ev: dict):
     """실제 예매/이벤트 링크·가격 데이터가 있을 때만 Offer 를 만든다(가격을 지어내지 않는다).
 
-    우선순위: 실제 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 가격은 데이터에서
-    읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
-    availability: 데이터에 매진 표기가 명시된 이벤트(soldOut)만 SoldOut, 그 밖에는 InStock.
-    validFrom: 실제 판매 개시일 데이터가 없어, 사이트 동기화 기준일(planner 의 validFrom —
-    startDate 를 넘지 않게 맞춘 날짜)을 그대로 옮긴다. 날짜가 없으면 넣지 않는다.
+    url: 공식 예매 링크(ticketUrl) → 공식 이벤트 페이지(detailUrl). 제3자 집계 사이트 주소는 쓰지 않는다.
+    price: 데이터에서 읽어낸 최저 엔화 가격(priceJpy)이 있을 때만 넣는다.
+    availability: 데이터에 매진 표기(soldOut)가 있으면 SoldOut, 입고 확인(ticketInStock)이
+    명시된 경우에만 InStock. 확인되지 않으면 넣지 않는다.
+    validFrom: 데이터에 실제 판매 개시일(validFrom — ticketSaleStart 에서 온 값)이 있을 때만 넣는다.
+    사이트 동기화 기준일을 판매 개시일로 지어 넣지 않는다.
     """
-    ticket = str(ev.get("ticketUrl") or "").strip()
-    detail = _detail_url(ev)
-    url = ticket if ticket.startswith(("https://", "http://")) else detail
-    if not url.startswith(("https://", "http://")):
-        url = ""
+    url = _official_url(ev.get("ticketUrl")) or _official_url(_detail_url(ev))
     price = ev.get("priceJpy")
     if isinstance(price, bool) or not isinstance(price, int):
         price = None
@@ -555,8 +574,10 @@ def _jsonld_offers(ev: dict):
     if price is not None:
         offer["price"] = price
         offer["priceCurrency"] = "JPY"
-    offer["availability"] = ("https://schema.org/SoldOut" if ev.get("soldOut")
-                             else "https://schema.org/InStock")
+    if ev.get("soldOut"):
+        offer["availability"] = "https://schema.org/SoldOut"
+    elif ev.get("ticketInStock") is True:
+        offer["availability"] = "https://schema.org/InStock"
     valid_from = str(ev.get("validFrom") or "").strip()
     if re.match(r"^\d{4}-\d{2}-\d{2}", valid_from):
         offer["validFrom"] = valid_from
@@ -566,11 +587,13 @@ def _jsonld_offers(ev: dict):
 def build_music_event(ev: dict, address: dict = None) -> dict:
     start = str(ev.get("start") or "").strip()
     end = str(ev.get("end") or start).strip() or start
+    # 종료 시각은 데이터에 직접 적힌 경우(t1Verified)에만 시각까지. 기본 2시간 가정을 지어 넣지 않는다.
+    end_clock = str(ev.get("t1") or "") if ev.get("t1Verified") else ""
     node = {
         "@type": "MusicEvent",
         "name": _event_name(ev),
         "startDate": iso_clock(start, ev.get("t0") or ""),
-        "endDate": iso_clock(end, ev.get("t1") or ""),
+        "endDate": iso_clock(end, end_clock),
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     }
@@ -585,7 +608,7 @@ def build_music_event(ev: dict, address: dict = None) -> dict:
     artist = str(ev.get("artistKo") or "").strip()
     if artist:
         node["performer"] = {"@type": "MusicGroup", "name": artist}
-    detail = _detail_url(ev)
+    detail = _official_url(_detail_url(ev))
     if detail:
         node["url"] = detail
     node["image"] = OG_IMAGE
@@ -595,10 +618,11 @@ def build_music_event(ev: dict, address: dict = None) -> dict:
     offers = _jsonld_offers(ev)
     if offers:
         node["offers"] = offers
-    if artist:
-        org = {"@type": "Organization", "name": artist}
-        org_url = str(ev.get("organizerUrl") or "").strip()
-        if org_url.startswith(("https://", "http://")):
+    org_name = str(ev.get("organizerName") or artist).strip()
+    if org_name:
+        org = {"@type": "Organization", "name": org_name}
+        org_url = _official_url(ev.get("organizerUrl"))
+        if org_url:
             org["url"] = org_url
         node["organizer"] = org
     return node

@@ -429,10 +429,14 @@ class JsonLdParseTests(unittest.TestCase):
             self.assertEqual(ev["location"]["name"], real["venueKo"])
             self.assertEqual(ev["performer"]["name"], real["artistKo"])
             self.assertRegex(ev["startDate"], r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:00\+09:00)?$")
-            if real.get("detailUrl"):
-                self.assertEqual(ev["url"], real["detailUrl"])
+            # url 은 공식 링크만. 제3자 집계 사이트(idol-live.net 등)는 넣지 않는다.
+            detail = real.get("detailUrl") or ""
+            if detail and not idol.is_aggregator_url(detail):
+                self.assertEqual(ev["url"], detail)
             else:
                 self.assertNotIn("url", ev)
+            self.assertNotIn("idol-live.net", json.dumps(ev), real["eventId"])
+            self.assertNotIn("idolgenba.com", json.dumps(ev), real["eventId"])
 
     def test_event_jsonld_has_console_recommended_fields(self):
         # Search Console 이벤트 구조화 데이터 권장 항목(2026-12-24): location.address·image·description·offers·organizer
@@ -453,30 +457,43 @@ class JsonLdParseTests(unittest.TestCase):
                 self.assertEqual(ev["image"], BASE + "assets/og-image.png", (name, eid))
                 self.assertTrue(ev["description"].strip(), (name, eid))
                 self.assertEqual(ev["organizer"]["@type"], "Organization", (name, eid))
-                self.assertEqual(ev["organizer"]["name"], real["artistKo"], (name, eid))
+                self.assertEqual(ev["organizer"]["name"], real.get("organizerName") or real["artistKo"], (name, eid))
                 if real.get("organizerUrl"):
                     self.assertEqual(ev["organizer"]["url"], real["organizerUrl"], (name, eid))
+                else:
+                    self.assertNotIn("url", ev["organizer"], (name, eid))
                 url = real.get("ticketUrl") or real.get("detailUrl") or ""
+                official_url = "" if idol.is_aggregator_url(url) else url
                 price = real.get("priceJpy")
-                if url or price is not None:
+                if official_url or price is not None:
                     self.assertIn("offers", ev, (name, eid))
                     self.assertEqual(ev["offers"]["@type"], "Offer", (name, eid))
-                    if url:
-                        self.assertEqual(ev["offers"]["url"], url, (name, eid))
+                    if official_url:
+                        self.assertEqual(ev["offers"].get("url"), official_url, (name, eid))
+                    else:
+                        self.assertNotIn("url", ev["offers"], (name, eid))
                     if price is not None:
                         self.assertEqual(ev["offers"]["price"], price, (name, eid))
                         self.assertEqual(ev["offers"]["priceCurrency"], "JPY", (name, eid))
-                    # 2026-12-25 Search Console 하위 4개: availability · validFrom
-                    self.assertEqual(ev["offers"]["availability"],
-                                     "https://schema.org/SoldOut" if real.get("soldOut")
-                                     else "https://schema.org/InStock", (name, eid))
-                    self.assertRegex(ev["offers"].get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", (name, eid))
-                    self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
+                    # availability: 매진 표기가 확인된 이벤트만 SoldOut, 확인 안 되면 넣지 않는다.
+                    if real.get("soldOut"):
+                        self.assertEqual(ev["offers"]["availability"],
+                                         "https://schema.org/SoldOut", (name, eid))
+                    else:
+                        self.assertNotIn("availability", ev["offers"], (name, eid))
+                    # validFrom: 실제 판매 개시일 데이터가 있을 때만(동기화 기준일을 지어 넣지 않는다).
+                    if real.get("validFrom"):
+                        self.assertEqual(ev["offers"].get("validFrom"), real["validFrom"], (name, eid))
+                        self.assertLessEqual(ev["offers"]["validFrom"], real["start"], (name, eid))
+                    else:
+                        self.assertNotIn("validFrom", ev["offers"], (name, eid))
                 else:
                     self.assertNotIn("offers", ev, (name, eid))
 
-    def test_every_offer_has_availability_and_valid_from_from_real_data(self):
-        # 모든 MusicEvent offers 에 availability(InStock/SoldOut) 와 validFrom(ISO 날짜, start 이전)이 있다.
+    def test_offers_only_include_verified_availability_and_valid_from(self):
+        # availability: 매진 표기가 확인된 이벤트(SoldOut)만, 그 밖에는 넣지 않는다(검증 안 된 InStock 금지).
+        # validFrom: 실제 판매 개시일(ticketSaleStart)이 확인된 경우에만 — 사이트 동기화일을 지어 넣지 않는다.
+        today = load_json("data/idol_planner_events.json")["generatedAt"][:10]
         for name in ("idol-stay.html", "top.html"):
             doc = json.loads(self._blocks(name)[0])
             items = []
@@ -489,10 +506,12 @@ class JsonLdParseTests(unittest.TestCase):
                 if not offer:
                     continue
                 self.assertIn(offer.get("availability"),
-                              ("https://schema.org/InStock", "https://schema.org/SoldOut"),
+                              (None, "https://schema.org/SoldOut"),
                               (name, ev.get("@id")))
-                self.assertRegex(offer.get("validFrom", ""), r"^\d{4}-\d{2}-\d{2}$", name)
-                self.assertLessEqual(offer["validFrom"], ev["startDate"][:10], (name, ev.get("@id")))
+                self.assertNotEqual(offer.get("validFrom"), today, (name, ev.get("@id")))
+                if offer.get("validFrom"):
+                    self.assertRegex(offer["validFrom"], r"^\d{4}-\d{2}-\d{2}$", name)
+                    self.assertLessEqual(offer["validFrom"], ev["startDate"][:10], (name, ev.get("@id")))
         # 실제로 매진 표기가 있는 이벤트(카운트다운 재팬 등)는 SoldOut 으로 나온다.
         top_doc = load_json("data/oshiste_top10.json")["events"]
         sold = [e["eventId"] for e in top_doc if e.get("soldOut")]
@@ -515,6 +534,7 @@ class JsonLdParseTests(unittest.TestCase):
             if real.get("organizerUrl"):
                 self.assertEqual(org.get("url"), real["organizerUrl"], real["eventId"])
                 self.assertTrue(org["url"].startswith(("https://", "http://")), real["eventId"])
+                self.assertFalse(idol.is_aggregator_url(org["url"]), real["eventId"])
                 with_url += 1
             else:
                 self.assertNotIn("url", org, real["eventId"])
@@ -609,11 +629,27 @@ class JsonLdRegenerationTests(unittest.TestCase):
         self.assertEqual(idol.event_organizer_url({"artistLinks": [{"site": "https://official.test/"}]}, links),
                          "https://official.test/")
         self.assertEqual(idol.event_organizer_url({"artist": "Other"}, links), "")
-        # offers: 가격이 없으면 price·priceCurrency 를 넣지 않고, validFrom·availability 는 실제 값만.
-        offer = idol._jsonld_offers({"detailUrl": "https://example.test/e", "validFrom": "2026-12-25"})
-        self.assertEqual(offer, {"@type": "Offer", "url": "https://example.test/e",
-                                 "availability": "https://schema.org/InStock", "validFrom": "2026-12-25"})
-        self.assertIsNone(idol._jsonld_offers({"artist": "no url no price", "validFrom": "2026-12-25"}))
+        # 제3자 집계 사이트(idol-live.net·idolgenba.com·idolwatch.jp)는 organizer.url 로 쓰지 않는다.
+        self.assertTrue(idol.is_aggregator_url("https://idol-live.net/events/82591"))
+        self.assertTrue(idol.is_aggregator_url("https://idolgenba.com/events/x"))
+        self.assertTrue(idol.is_aggregator_url("https://idolwatch.jp/x"))
+        self.assertFalse(idol.is_aggregator_url("https://radiocrazy.fm/ticket/"))
+        self.assertEqual(idol.event_organizer_url({"artist": "Other", "detailUrl": "https://idol-live.net/events/1"}), "")
+        self.assertEqual(idol.event_organizer_url({"artist": "Other", "detailUrl": "https://idolgenba.com/events/x"}), "")
+        self.assertEqual(idol.event_organizer_url({"artist": "Other", "detailUrl": "https://idol-live.net/events/1",
+                                                   "ticketUrl": "https://ticket.test/e"}), "https://ticket.test/e")
+        # offers: 가격이 없으면 price·priceCurrency 를 넣지 않는다.
+        # availability 는 매진 표기(soldOut)만 SoldOut, 검증된 ticketInStock 만 InStock — 확인 안 되면 넣지 않는다.
+        offer = idol._jsonld_offers({"detailUrl": "https://example.test/e"})
+        self.assertEqual(offer, {"@type": "Offer", "url": "https://example.test/e"})
+        offer = idol._jsonld_offers({"detailUrl": "https://example.test/e", "validFrom": "2027-01-24"})
+        self.assertEqual(offer, {"@type": "Offer", "url": "https://example.test/e", "validFrom": "2027-01-24"})
+        offer = idol._jsonld_offers({"detailUrl": "https://idol-live.net/events/1", "priceJpy": 1000, "soldOut": True})
+        self.assertEqual(offer, {"@type": "Offer", "price": 1000, "priceCurrency": "JPY",
+                                 "availability": "https://schema.org/SoldOut"})
+        offer = idol._jsonld_offers({"detailUrl": "https://example.test/e", "ticketInStock": True})
+        self.assertEqual(offer["availability"], "https://schema.org/InStock")
+        self.assertIsNone(idol._jsonld_offers({"artist": "no url no price", "validFrom": "2027-01-24"}))
 
     def test_render_page_injects_json_ld_from_jsonld_events(self):
         template = read(TEMPLATE)
