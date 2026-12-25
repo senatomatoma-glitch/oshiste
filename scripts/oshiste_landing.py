@@ -331,8 +331,9 @@ def _detail_url(ev: dict) -> str:
 
 
 # 제3자 일정 집계 사이트(포털) — 공식 링크가 아니므로 JSON-LD 의 url·offers.url·organizer.url 에
-# 쓰지 않는다. 공식 링크가 없으면 그 필드를 비운다(2026-12-25 ラジオクレイジー 오정보 수정).
-AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp")
+# 쓰지 않는다. 공식 링크가 없으면 그 필드를 비운다(2026-12-25 ラジオクレイジー 오정보 수정·
+# Eventernote·LiveFans 추가).
+AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp", "eventernote.com", "livefans.jp")
 
 
 def is_aggregator_url(url) -> bool:

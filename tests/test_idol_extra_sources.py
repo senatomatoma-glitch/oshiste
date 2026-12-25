@@ -255,5 +255,308 @@ class LongHorizonAndAliasTests(unittest.TestCase):
         self.assertIn("major", attrs["categories"])
 
 
+LP_CARD = ('<li class="event-card-list__item">\n'
+           '  <a class="event-card event-card" data-turbo="false" href="/e/%(id)s">\n'
+           '    <div class="event-card__image-box"><span class="tag-primary event-card__tag">%(tag)s</span></div>\n'
+           '    <div class="event-card__info">\n'
+           '      <h3 class="event-card__title">%(title)s</h3>\n'
+           '      <p class="event-card__text event-card__text--date">\n'
+           '        <span class="event-card__date">日程</span>\n        %(date)s\n      </p>\n'
+           '      <p class="event-card__text"><span class="event-card__time">時間</span> %(time)s</p>\n'
+           '      <p class="event-card__text"><span class="event-card__place">会場</span> %(venue)s（%(pref)s）</p>\n'
+           '      <p class="event-card__text event-card__text--cast">\n'
+           '        <span class="event-card__cast">出演者</span> %(cast)s\n      </p>\n'
+           '    </div>\n  </a>\n</li>')
+
+
+def _lp_card(**kw):
+    d = {"id": "live01", "tag": "販売中", "title": "『GIRLS☆DELIGHT#428』",
+         "date": "2027年1月10日(日)", "time": "17:00〜", "venue": "北堀江 club vijon",
+         "pref": "大阪府", "cast": "サクヤコノハナ / W.ダブルヴィー"}
+    d.update(kw)
+    return LP_CARD % d
+
+
+class LivePocketTests(unittest.TestCase):
+    def test_search_cards_parse_fields_and_skip_related_column(self):
+        html = ('<ul class="event-card-list">' + _lp_card()
+                + _lp_card(id="past01", title="過去", date="2026年12月20日(日)")
+                + '</ul>'
+                + '<a class="event-card event-card event-card--sp-column" href="/e/rel01">'
+                  '<h3 class="event-card__title">関連</h3>'
+                  '<p class="event-card__text event-card__text--date"><span class="event-card__date">日程</span>'
+                  '2027年1月12日(火)</p></a>')
+        got = ex.parse_livepocket_search(html, TODAY, 45, "osaka")
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual(r["date"], "2027-01-10")
+        self.assertEqual(r["detailUrl"], "https://livepocket.jp/e/live01")
+        self.assertEqual(r["venue"], "北堀江 club vijon")
+        self.assertEqual(r["startTime"], "17:00")
+        self.assertEqual(r["lineup"], ["サクヤコノハナ", "W.ダブルヴィー"])
+        self.assertEqual(r["region"], "osaka")
+        self.assertTrue(r["long"])
+        n, mind = ex.livepocket_page_state(html)
+        self.assertEqual(n, 2)
+        self.assertEqual(mind, "2026-12-20")
+
+    def test_search_horizon_and_prefecture_region(self):
+        kobe = _lp_card(id="kb01", title="まねきケチャ 兵庫公演", date="2027年2月5日(金)", pref="兵庫県")
+        far = _lp_card(id="far01", title="遠いライブ", date="2027年4月3日(土)")
+        got = ex.parse_livepocket_search("<ul class=\"event-card-list\">" + kobe + far + "</ul>",
+                                         TODAY, 45, "osaka")
+        self.assertEqual([r["lpId"] for r in got], ["kb01"])
+        self.assertEqual(got[0]["region"], "kobe")
+
+    def test_noise_filter_keeps_live_and_team_match_only(self):
+        matcher = {"norm": {ex._norm("Lumi7's")}, "trusted": set(), "ja": []}
+        live = {"title": "『サクヤコノハナ 単独定期公演 Vol.325』", "lineup": ["サクヤコノハナ"]}
+        shot = {"title": "1月11日東堂とも撮影会＠大阪", "lineup": []}
+        fanmeet = {"title": "あやのん関西初ファンミ♡2027あけおめSP", "lineup": []}
+        offkai = {"title": "1/23.24根尾あかり新年オフ会in大阪", "lineup": []}
+        goods = {"title": "#PANnana東名阪ツアー2027 ロングTシャツ", "lineup": []}
+        talklive = {"title": "刊行記念トークライブ『だからきっと大丈夫』", "lineup": []}
+        team_only = {"title": "Lumi7's Valentine 2027", "lineup": ["Lumi7's"]}
+        self.assertTrue(ex.is_livepocket_idol(live, {}))
+        self.assertFalse(ex.is_livepocket_idol(shot, matcher))
+        self.assertFalse(ex.is_livepocket_idol(fanmeet, matcher))
+        self.assertFalse(ex.is_livepocket_idol(offkai, matcher))
+        self.assertFalse(ex.is_livepocket_idol(goods, matcher))
+        self.assertFalse(ex.is_livepocket_idol(talklive, matcher))
+        self.assertTrue(ex.is_livepocket_idol(team_only, matcher))
+        self.assertFalse(ex.is_livepocket_idol(team_only, {}))
+
+    def test_detail_jsonld_uses_only_verified_fields(self):
+        doc = {"@context": "http://schema.org", "@type": "Event",
+               "name": "【大阪公演】春のもちっとツアー",
+               "startDate": "2027-04-03T00:00", "endDate": "2027-04-03T00:00",
+               "location": {"@type": "Place", "name": "北堀江 club vijon"},
+               "offers": [{"@type": "Offer", "price": 13000, "priceCurrency": "JPY",
+                           "url": "https://livepocket.jp/e/wk150"},
+                          {"@type": "Offer", "price": 2000, "priceCurrency": "JPY",
+                           "url": "https://livepocket.jp/e/wk150"}],
+               "performer": {"@type": "PerformingGroup", "name": "OKINI☆PARTY’S / OMOCHI組"},
+               "organizer": {"@type": "Organization", "name": "株式会社イルカ",
+                             "url": "https://livepocket.jp/p/kgh5u"}}
+        html = ('<script type="application/ld+json">%s</script>'
+                '<dl><dt>開演時間</dt><dd>17:00</dd><dt>開場時間</dt><dd>16:20</dd></dl>'
+                % json.dumps(doc, ensure_ascii=False))
+        info = ex.parse_livepocket_detail(html)
+        self.assertEqual(info["venue"], "北堀江 club vijon")
+        self.assertEqual(info["prices"], [2000, 13000])
+        self.assertEqual(info["performer"], ["OKINI☆PARTY’S", "OMOCHI組"])
+        self.assertEqual(info["organizerName"], "株式会社イルカ")
+        self.assertEqual(info["organizerUrl"], "https://livepocket.jp/p/kgh5u")
+        self.assertEqual((info["openTime"], info["startTime"]), ("16:20", "17:00"))
+        self.assertNotIn("availability", info)
+
+    def test_detail_enrichment_sets_price_and_caches(self):
+        import tempfile
+        html = ('<script type="application/ld+json">%s</script><p>開演時間 17:00 開場時間 16:20</p>' %
+                json.dumps({"@type": "Event", "name": "X", "location": {"name": "北堀江 club vijon"},
+                            "offers": [{"@type": "Offer", "price": 2000}],
+                            "organizer": {"name": "株式会社イルカ"}},
+                           ensure_ascii=False))
+        calls = []
+        orig = ex.http_get
+        ex.http_get = lambda url, timeout=20, encoding=None: (calls.append(url), html)[1]
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = Path(td) / "lp.json"
+                recs = [{"source": "livepocket", "date": "2027-01-10",
+                         "detailUrl": "https://livepocket.jp/e/live01", "title": "T",
+                         "venue": "v", "lineup": []}]
+                now = datetime.datetime(2026, 12, 25, 12, 0, tzinfo=ex.JST)
+                st, text = ex.apply_livepocket_details(recs, str(cache), now, budget=5)
+                self.assertEqual(st["fetched"], 1)
+                self.assertEqual(recs[0]["price"], "¥2,000〜")
+                self.assertEqual(recs[0]["openTime"], "16:20")
+                self.assertEqual(recs[0]["ticketLinks"][0]["url"], "https://livepocket.jp/e/live01")
+                cache.write_text(text, encoding="utf-8")
+                recs2 = [dict(recs[0], price="")]
+                st2, _ = ex.apply_livepocket_details(recs2, str(cache), now + datetime.timedelta(hours=1), budget=5)
+                self.assertEqual(st2["cached"], 1)
+                self.assertEqual(st2["fetched"], 0)
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(recs2[0]["price"], "¥2,000〜")
+                recs3 = [dict(recs[0], price="")]
+                st3, _ = ex.apply_livepocket_details(recs3, str(cache), now + datetime.timedelta(hours=25), budget=0)
+                self.assertEqual(st3["fetched"], 0)
+                self.assertEqual(len(calls), 1)
+        finally:
+            ex.http_get = orig
+
+
+EN_BLOCK = ('<li class="clearfix ">\n'
+            '  <div class="date"><p class="day0">%(date)s (<span class="wday0">日</span>)</p></div>\n'
+            '  <div class="event">\n'
+            '    <h4><a href="/events/%(id)s">%(title)s</a></h4>\n'
+            '    <div class="place">会場: <a href="/places/821">%(venue)s</a></div>\n'
+            '    <div class="place"><span class="s">開場 %(open)s 開演 %(start)s 終演 20:30</p></div>\n'
+            '    <div class="actor"><ul><li>出演者:</li>%(actors)s</ul></div>\n'
+            '  </div>\n'
+            '  <div class="note_count"><p title="参加者数">0</p></div>\n'
+            '</li>')
+
+
+def _en_block(date, eid, title, actors, venue="梅田amHALL(アムホール)", open_t="18:30", start="19:00"):
+    links = "".join('<li><a href="/actors/x/%d">%s</a></li>' % (i, a) for i, a in enumerate(actors))
+    return EN_BLOCK % {"date": date, "id": eid, "title": title, "venue": venue,
+                       "open": open_t, "start": start, "actors": links}
+
+
+class EventernoteTests(unittest.TestCase):
+    def _html(self, *blocks):
+        return '<div class="gb_event_list clearfix"><ul>' + "".join(blocks) + '</ul></div>'
+
+    def test_list_parsing_and_date_window(self):
+        html = self._html(
+            _en_block("2027-01-20", "497151", "あおぞらをキミに定期公演（2027/1/20）",
+                      ["あおぞらをキミに", "ほのり(あおぞらをキミに)"]),
+            _en_block("2026-12-20", "490000", "過去の公演", ["あおぞらをキミに"]),
+            _en_block("2027-05-01", "498000", "遠い公演", ["あおぞらをキミに"]),
+        )
+        rows = ex._eventernote_rows(html)
+        self.assertEqual(len(rows), 3)
+        got = ex.parse_eventernote_events(html, TODAY, 45, region="osaka")
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual(r["date"], "2027-01-20")
+        self.assertEqual(r["detailUrl"], "https://www.eventernote.com/events/497151")
+        self.assertEqual(r["venue"], "梅田amHALL(アムホール)")
+        self.assertEqual((r["openTime"], r["startTime"]), ("18:30", "19:00"))
+        self.assertEqual(r["lineup"], ["あおぞらをキミに", "ほのり(あおぞらをキミに)"])
+        self.assertEqual(r["region"], "osaka")
+
+    def test_strict_idol_filter(self):
+        # trusted: 수동 큐레이션 근거가 있는 팀만. 자동 기본값(idol)만 붙은 밴드는 뺀다.
+        matcher = {"norm": {ex._norm("あおぞらをキミに"), ex._norm("EGG BRAIN")},
+                   "trusted": {ex._norm("あおぞらをキミに")}, "ja": []}
+        idol_ev = {"title": "あおぞらをキミに定期公演", "lineup": ["あおぞらをキミに"]}
+        band_ev = {"title": "DAI暴NEN会 −2026 FINAL SHOW−", "lineup": ["EGG BRAIN"]}
+        noise_ev = {"title": "年越しそばオフ会", "lineup": ["あおぞらをキミに"]}
+        rock_ev = {"title": "FM802 ROCK FESTIVAL RADIO CRAZY 2026", "lineup": ["あおぞらをキミに"]}
+        kw_ev = {"title": "大阪紅牛會ワンマンライブ DEEP RED EVOLUTION", "lineup": []}
+        self.assertTrue(ex.is_eventernote_idol(idol_ev, matcher))
+        self.assertFalse(ex.is_eventernote_idol(band_ev, matcher))
+        self.assertFalse(ex.is_eventernote_idol(noise_ev, matcher))
+        self.assertFalse(ex.is_eventernote_idol(rock_ev, matcher))
+        self.assertTrue(ex.is_eventernote_idol(kw_ev, matcher))
+        # ASCII 팀명 부분 일치 오탐 방지: 'Unity' 가 다른 배우명 안에 있어도 안 걸린다.
+        uni = {"norm": {ex._norm("Unity")}, "trusted": {ex._norm("Unity")}, "ja": []}
+        self.assertFalse(ex.is_eventernote_idol(
+            {"title": "Community Live", "lineup": ["Community Band"]}, uni))
+
+
+LF_FULL = ('<div class="whiteBack midBox tour">\n'
+           '<a href="/events/%(id)s" ><img src="x.jpg" alt="" /></a>\n'
+           '<h3 class="artistName"><a href="/events/%(id)s" >%(title)s</a></h3>\n'
+           '<p class="date">%(date)s (%(dow)s) %(time)s\n'
+           '<br><span class="address">＠%(venue)s (%(pref)s)</span>\n</p>\n'
+           '<p class="guestArtist">[出演] %(guest)s</a></p>\n'
+           '<p class="attribute">レビュー：--件\n</p>\n'
+           '%(genres)s'
+           '</div>')
+
+
+def _lf_block(eid, title, date, venue, pref, guest, genres="アイドル", time="13:00", dow="土"):
+    g = '<div class="genres" ><span>%s</span></div>' % genres if genres is not None else ""
+    return LF_FULL % {"id": eid, "title": title, "date": date, "dow": dow, "time": time,
+                      "venue": venue, "pref": pref, "guest": guest, "genres": g}
+
+
+class LiveFansTests(unittest.TestCase):
+    def test_full_format_block_parsing(self):
+        html = _lf_block("2041414", "UP-T FESTIVAL WEST Vol.3", "2027/01/30", "amHALL", "大阪府",
+                         "KRD8, カラフルスクリーム, 大阪☆春夏秋冬")
+        got = ex.parse_livefans_venue_page(html, venue="amHALL", region="osaka")
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual(r["date"], "2027-01-30")
+        self.assertEqual(r["detailUrl"], "https://www.livefans.jp/events/2041414")
+        self.assertEqual(r["title"], "UP-T FESTIVAL WEST Vol.3")
+        self.assertEqual(r["venue"], "amHALL")
+        self.assertEqual(r["startTime"], "13:00")
+        self.assertEqual(r["lineup"][:2], ["KRD8", "カラフルスクリーム"])
+        self.assertEqual(r["lfGenres"], "アイドル")
+        self.assertEqual(r["region"], "osaka")
+
+    def test_light_format_block_parsing(self):
+        html = ('<div class="midBox liveBox ">\n<a href="/events/1981890"><img alt="" /></a>\n'
+                '<p class="title"><a href="/events/1981890">STARGLOW</a></p>\n'
+                '<p class="date"><time datetime="2027-02-03T18:00">2027/02/03 (水) 18:00</time></p>\n'
+                '<address>＠GLION ARENA KOBE (兵庫県)</address>\n'
+                '<p class="artist">STARGLOW</p>\n</div>')
+        got = ex.parse_livefans_venue_page(html, venue="GLION ARENA KOBE", region="kobe")
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual(r["date"], "2027-02-03")
+        self.assertEqual(r["startTime"], "18:00")
+        self.assertEqual(r["venue"], "GLION ARENA KOBE")
+        self.assertEqual(r["region"], "kobe")
+        self.assertEqual(r["lineup"], ["STARGLOW"])
+
+    def test_livefans_strict_filter(self):
+        matcher = {"norm": {ex._norm("STARGLOW"), ex._norm("DEVILOOF")},
+                   "trusted": {ex._norm("STARGLOW")}, "ja": []}
+        idol_genre = {"title": "KAWAII LAB. 5th ANNIVERSARY TOUR", "lineup": ["FRUITS ZIPPER"],
+                      "lfGenres": "アイドル"}
+        rock_idol = {"title": "ホ。フェス 2027", "lineup": ["きのホ。"],
+                     "lfGenres": "ロック アイドル オルタナティブ/パンク"}
+        rock = {"title": "FLOW", "lineup": ["FLOW"], "lfGenres": "ロック"}
+        band_untrusted = {"title": "暗黒系ROCK BAR MiDiAN 20周年記念イベント", "lineup": ["DEVILOOF"],
+                          "lfGenres": "ハードロック/メタルヴィジュアル系"}
+        team_no_genre = {"title": "STARGLOW", "lineup": ["STARGLOW"], "lfGenres": "ポップス"}
+        self.assertTrue(ex.is_livefans_idol(idol_genre, matcher))
+        self.assertTrue(ex.is_livefans_idol(rock_idol, matcher))
+        self.assertFalse(ex.is_livefans_idol(rock, matcher))
+        self.assertFalse(ex.is_livefans_idol(band_untrusted, matcher))
+        self.assertTrue(ex.is_livefans_idol(team_no_genre, matcher))
+        self.assertFalse(ex.is_livefans_idol(team_no_genre, {"norm": set(), "trusted": set(), "ja": []}))
+
+
+class AggregatorAndHorizonTests(unittest.TestCase):
+    def test_new_aggregators_are_never_jsonld_urls(self):
+        for u in ("https://www.eventernote.com/events/497151", "https://eventernote.com/events/1",
+                  "https://www.livefans.jp/events/2041414", "https://livefans.jp/search/venue/6796"):
+            self.assertTrue(idol.is_aggregator_url(u), u)
+        self.assertFalse(idol.is_aggregator_url("https://livepocket.jp/e/wk150"))
+        self.assertEqual(idol.event_organizer_url(
+            {"artist": "X", "detailUrl": "https://www.eventernote.com/events/497151"}), "")
+        self.assertEqual(idol.event_organizer_url(
+            {"artist": "X", "detailUrl": "https://www.livefans.jp/events/2041414"}), "")
+        self.assertIsNone(idol._jsonld_offers({"detailUrl": "https://www.eventernote.com/events/1"}))
+        self.assertIsNone(idol._jsonld_offers({"detailUrl": "https://www.livefans.jp/events/2041414"}))
+        offer = idol._jsonld_offers({"detailUrl": "https://livepocket.jp/e/wk150", "priceJpy": 2000})
+        self.assertEqual(offer, {"@type": "Offer", "url": "https://livepocket.jp/e/wk150",
+                                 "price": 2000, "priceCurrency": "JPY"})
+        self.assertNotIn("availability", offer)
+        self.assertNotIn("validFrom", offer)
+        self.assertEqual(idol.event_organizer_url(
+            {"artist": "X", "organizerUrl": "https://livepocket.jp/p/kgh5u"}),
+            "https://livepocket.jp/p/kgh5u")
+        self.assertEqual(idol.event_organizer_url(
+            {"artist": "X", "organizerUrl": "https://www.eventernote.com/x"}), "")
+        import oshiste_landing as landing
+        self.assertTrue(landing.is_aggregator_url("https://www.eventernote.com/events/1"))
+        self.assertTrue(landing.is_aggregator_url("https://www.livefans.jp/events/2041414"))
+        self.assertFalse(landing.is_aggregator_url("https://livepocket.jp/e/wk150"))
+
+    def test_venue_aliases_and_portal_long_horizon(self):
+        self.assertEqual(idol._venue_key("梅田amHALL(アムホール)"), "amhall")
+        self.assertEqual(idol._venue_key("amHALL"), "amhall")
+        self.assertEqual(idol._venue_key("梅田バナナホール(BananaHall)"), "bananahall")
+        self.assertEqual(idol._venue_key("BananaHall"), "bananahall")
+        self.assertEqual(idol._venue_key("大阪城音楽堂"), "ongakudo")
+        self.assertEqual(idol._venue_key("京都KBSホール"), "kbshall")
+        self.assertEqual(idol._venue_key("GLION ARENA KOBE(ジーライオンアリーナ神戸)"), "glion")
+        self.assertEqual(idol._venue_key("阿倍野ROCKTOWN"), idol._venue_key("ROCKTOWN"))
+        self.assertEqual(idol._venue_key("梅田LIVESPACE ODYSSEY"), idol._venue_key("梅田ODYSSEY"))
+        # 이번 달 + 다음 2개월 말일까지 (최소 45일)
+        self.assertEqual(idol.portal_long_horizon_days(datetime.date(2026, 12, 25)), 65)
+        self.assertEqual(idol.portal_long_horizon_days(datetime.date(2026, 12, 31)), 59)
+        self.assertEqual(idol.portal_long_horizon_days(datetime.date(2027, 3, 1)), 91)
+
+
 if __name__ == "__main__":
     unittest.main()

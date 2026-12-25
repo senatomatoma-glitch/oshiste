@@ -490,7 +490,9 @@ class FinalProfilePackMergeTests(unittest.TestCase):
         for fname in ("data/idol_team_profiles.json", "data/idol_teams.json"):
             text = (ROOT / fname).read_text(encoding="utf-8")
             self.assertNotIn("henna.co.jp", text, fname)
-        gn = self.t_by[idol._norm_name("GreenNote")]
+        key = idol._norm_name("GreenNote")
+        # 이벤트가 날짜 지나 팀 DB에서 빠진 팀(롤오버)은 프로필 문서 레코드로 계속 검증한다
+        gn = self.t_by.get(key) or self.p_by[key]
         self.assertNotIn("official", gn.get("links") or {})
         self.assertEqual(gn["links"]["x"], "https://x.com/GN_idol2025")
         self.assertTrue(gn.get("photo"))

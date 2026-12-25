@@ -373,6 +373,7 @@ def _reading_of(text: str) -> str:
     """일본어 문자열을 가나 읽기로 바꾼다(한자 부분은 사전 최장일치)."""
     _load()
     out = []
+    last = ""
     i = 0
     n = len(text)
     while i < n:
@@ -390,6 +391,7 @@ def _reading_of(text: str) -> str:
                         r = _WORDS.get(w)
                         if r:
                             out.append(r)
+                            last = r
                             i += L
                             matched = True
                             break
@@ -398,6 +400,11 @@ def _reading_of(text: str) -> str:
             r = _SINGLE.get(ch)
             if r:
                 out.append(r)
+                last = r
+            elif ch == "々":
+                # 반복 부호: 앞 글자의 읽기를 그대로 쓴다(例: 菜々 → 나나). 읽기가 없으면 남기지 않는다.
+                if last:
+                    out.append(last)
             else:
                 out.append(ch)
             i += 1

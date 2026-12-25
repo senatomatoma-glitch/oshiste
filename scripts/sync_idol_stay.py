@@ -1959,10 +1959,14 @@ PORTAL_SOURCES = {
     "esaka_muse": "ESAKA MUSE",
     "kyoto_muse": "KYOTO MUSE",
     "kobe_world": "神戸ワールド記念ホール",
+    "livepocket": "LivePocket",
+    "eventernote": "イベンターノート",
+    "livefans": "LiveFans",
 }
-# 14일(기본 포털 창)을 넘어 최대 45일까지 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼.
+# 14일(기본 포털 창)을 넘어 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼·티켓/공연 집계.
 PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bayside",
-                       "namba_hatch", "sunhall", "esaka_muse", "kyoto_muse", "kobe_world")
+                       "namba_hatch", "sunhall", "esaka_muse", "kyoto_muse", "kobe_world",
+                       "livepocket", "eventernote", "livefans")
 _PORTAL_TICKET_DOMAINS = ("livepocket.jp", "ticketdive.com", "t-dv.com", "l-tike.com",
                           "tiget.net", "eplus.jp", "lawson", "zaiko.io")
 
@@ -1999,6 +2003,16 @@ _VENUE_CORE_RULES = (
     (re.compile(r"sunhall|サンホール"), "sunhall"),
     (re.compile(r"ワールド記念ホール|world\s*memorial\s*hall"), "worldhall"),
     (re.compile(r"テレビ大阪|tv大阪|tv\s*오사카|tv-osaka"), "tvosaka"),
+    (re.compile(r"amhall|am\s*hall|アムホール"), "amhall"),
+    (re.compile(r"バナナホール|banana\s*hall"), "bananahall"),
+    (re.compile(r"glion"), "glion"),
+    (re.compile(r"大阪城(?:野外)?音楽堂"), "ongakudo"),
+    (re.compile(r"kbs\s*ホール|kyoto\s*kbs"), "kbshall"),
+    (re.compile(r"rocktown"), "rocktown"),
+    (re.compile(r"odyssey"), "odyssey"),
+    (re.compile(r"kurage|クラゲ"), "kurage"),
+    (re.compile(r"pollux\s*theater|ポルックスシアター|ポルックス・シアター"), "polluxtheater"),
+    (re.compile(r"red\s*carpet"), "redcarpet"),
 )
 
 
@@ -2023,6 +2037,22 @@ def _venue_key(venue: str) -> str:
 
 def _portal_enabled(name: str) -> bool:
     return os.environ.get("IDOL_PORTAL_%s" % name.upper(), "1").strip() != "0"
+
+
+def portal_long_horizon_days(today: datetime.date) -> int:
+    """전국 포털 '긴 창' 일수 — 이번 달 + 다음 2개월 말일까지(최소 45일).
+
+    Eventernote 오사카 월 검색을 이번 달·다음 2개월로 읽고, LivePocket·회장 스케줄도 같은 창을 쓴다.
+    (예: 2026-12-25 → 2027-02-28, 65일)
+    """
+    y, m = today.year, today.month
+    for _ in range(2):
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+    last_day = datetime.date(ny, nm, 1) - datetime.timedelta(days=1)
+    return max(45, (last_day - today).days)
 
 
 def _http_get_text(url: str, timeout: int = 25) -> str:
@@ -2271,11 +2301,15 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     else:
         report["sources"]["idolwatch"] = {"skipped": True, "records": 0}
 
-    # 추가 소스 — TicketDive·TIGET 검색과 주요 회장 공식 스케줄(plain HTTP, 45일 창).
+    # 추가 소스 — TicketDive·TIGET 검색, 주요 회장 공식 스케줄, LivePocket·Eventernote·LiveFans.
     if _portal_enabled("extra"):
         try:
             import idol_extra_sources as _extra_src
-            extra_records, extra_report = _extra_src.collect(today, regions, long_horizon=45)
+            extra_records, extra_report = _extra_src.collect(
+                today, regions, long_horizon=portal_long_horizon_days(today), now=now)
+            cache_files = extra_report.pop("cache_files", None) or {}
+            if cache_files:
+                report["cache_files"] = cache_files
             report["sources"].update(extra_report.get("sources") or {})
             report["extra_records"] = len(extra_records)
             records.extend(extra_records)
@@ -2308,6 +2342,7 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
     정보가 더 많은 소스(idolgenba)를 우선한다."""
     prio = {"idolgenba": 0, "gorilla": 0, "zepp": 0, "namba_hatch": 0, "sunhall": 0,
             "esaka_muse": 0, "kyoto_muse": 0, "kobe_world": 0, "ticketdive": 1, "tiget": 2,
+            "livepocket": 3, "eventernote": 4, "livefans": 5,
             "idol_live": 8, "idolwatch": 9}
     best = {}
     order = []
@@ -2420,6 +2455,10 @@ def _portal_to_event(rec: dict) -> dict:
         ev["station"] = rec["station"]
     if rec.get("type"):
         ev["eventType"] = rec["type"]
+    if rec.get("organizerName"):
+        ev["organizerName"] = rec["organizerName"]
+    if rec.get("organizerUrl"):
+        ev["organizerUrl"] = rec["organizerUrl"]
     if rec.get("also_from"):
         ev["alsoFrom"] = rec["also_from"]
     return ev
@@ -2554,7 +2593,16 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         horizon = 14
     prev_doc = doc if isinstance(doc, dict) else {}
     records, report = collect_portal_sources(today, now, regions)
-    events, dropped = build_portal_events(records, today, horizon_days=horizon, long_horizon_days=45)
+    cache_files = report.pop("cache_files", None) or {}
+    events, dropped = build_portal_events(records, today, horizon_days=horizon,
+                                          long_horizon_days=portal_long_horizon_days(today))
+    # 상세/장소 캐시(LivePocket JSON-LD·LiveFans) — 계산된 텍스트를 그대로 저장한다(드라이런 제외).
+    if not dry:
+        for rel, ctext in cache_files.items():
+            try:
+                write_if_changed(os.path.join(BASE, rel), ctext)
+            except OSError:
+                pass
     # 이번 수집 지역 밖(도쿄·지방 등) 직전 캐시 이벤트 — 수동 보강분이 다음 수집에 지워지지 않게 이어받는다.
     events, carried = carry_over_extra_region_events(prev_doc.get("events"), events, regions, today, horizon)
     # 수동 보강 파일(data/idol_portal_manual.json)의 이벤트·필드 패치를 덮어쓴다.
@@ -4776,7 +4824,7 @@ def _http_url(value) -> str:
 
 # 제3자 일정 집계 사이트(포털) — 공식 링크가 아니므로 JSON-LD 의 url·offers.url·organizer.url 에
 # 쓰지 않는다. 공식 링크가 없으면 그 필드를 비운다(2026-12-25 ラジオクレイジー 오정보 수정).
-AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp")
+AGGREGATOR_HOSTS = ("idol-live.net", "idolgenba.com", "idolwatch.jp", "eventernote.com", "livefans.jp")
 
 
 def is_aggregator_url(url) -> bool:
@@ -4850,6 +4898,10 @@ def event_organizer_url(ev: dict, team_links: dict = None) -> str:
             url = _official_link_url({k: a.get(k) for k in ("site", "x", "youtube", "instagram", "tiktok")})
             if url:
                 return url
+    # 확인된 주최자 공식 URL(예: LivePocket JSON-LD organizer.url) — 집계 사이트는 거른다.
+    own = _official_url(ev.get("organizerUrl"))
+    if own:
+        return own
     if team_links:
         for key in ("artistKo", "artistJa", "artist"):
             name = _team_clean(str(ev.get(key) or ""))
@@ -4985,7 +5037,9 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
             rec["organizerUrl"] = organizer_url
         org_name = str(ev.get("organizerName") or "").strip()
         if org_name:
-            rec["organizerName"] = org_name
+            # KO 표시 레이어: 일본어 주최자명(예: LivePocket JSON-LD 의 販売원)은 한국어 발음으로.
+            # landing JSON-LD 의 KO 문자열에 일본어가 남지 않게 한다(원문 데이터는 그대로).
+            rec["organizerName"] = ja_to_ko(org_name) if has_ja(org_name) else org_name
         if event_sold_out(ev):
             rec["soldOut"] = True
         elif ev.get("ticketInStock") is True:

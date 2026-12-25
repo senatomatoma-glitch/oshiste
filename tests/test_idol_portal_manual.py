@@ -96,8 +96,14 @@ class PortalManualTests(unittest.TestCase):
         ids = {e["id"] for e in doc["events"]}
         # 수동 보강 이벤트가 현재 포털 문서에 그대로 살아 있다
         self.assertEqual(len(upcoming - ids), 0)
-        sakuya = next(e for e in doc["events"] if e["id"] == "portal-idol-6d404c4f41")
-        self.assertEqual(sakuya["lineup"], ["サクヤコノハナ"])
+        # 패치 대상 이벤트가 날짜 지나 문서에서 빠지는 롤오버가 있다(예: 12-25 공연) —
+        # 지금 문서에 살아 있는 패치 대상 이벤트는 패치 필드가 적용돼야 한다.
+        for e in [x for x in doc["events"] if x["id"] in manual["patches"]]:
+            for k, v in manual["patches"][e["id"]].items():
+                self.assertEqual(e.get(k), v, e["id"])
+        if any(e["id"] == "portal-idol-6d404c4f41" for e in doc["events"]):
+            sakuya = next(e for e in doc["events"] if e["id"] == "portal-idol-6d404c4f41")
+            self.assertEqual(sakuya["lineup"], ["サクヤコノハナ"])
         self.assertEqual(idol.public_safety_violations(
             (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8")), [])
 
