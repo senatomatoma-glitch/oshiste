@@ -129,6 +129,16 @@ LIVEHOUSES = (
      "detail_base": "https://bangboo.jp/schedule/detail/"},
 )
 LIVEHOUSE_BY_KEY = {v["key"]: v for v in LIVEHOUSES}
+
+# 팀 이름 약칭 → 정본 이름. 이름 정규화(_norm_name: NFKC·소문자·문자/숫자만)만으로는
+# 다른 약칭(カラスク·サクハナ 등)을 정본과 잇지 못해 수동 표만 둔다. 오탐 병합이 없도록
+# 널리 쓰이는 축약만 넣는다.
+TEAM_ALIASES = {
+    "カラスク": "カラフルスクリーム",
+    "からすく": "カラフルスクリーム",
+    "サクハナ": "サクヤコノハナ",
+    "さくはな": "サクヤコノハナ",
+}
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -1939,7 +1949,19 @@ PORTAL_SOURCES = {
     "idolgenba": "アイドル現場",
     "idol_live": "アイドルライブポータル",
     "idolwatch": "IDOL Watch",
+    "ticketdive": "TicketDive",
+    "tiget": "TIGET",
+    "gorilla": "GORILLA HALL OSAKA",
+    "zepp_namba": "Zepp Namba",
+    "zepp_bayside": "Zepp Osaka Bayside",
+    "namba_hatch": "なんばHatch",
+    "sunhall": "心斎橋SUNHALL",
+    "esaka_muse": "ESAKA MUSE",
+    "kobe_world": "神戸ワールド記念ホール",
 }
+# 14일(기본 포털 창)을 넘어 최대 45일까지 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼.
+PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bayside",
+                       "namba_hatch", "sunhall", "esaka_muse", "kobe_world")
 _PORTAL_TICKET_DOMAINS = ("livepocket.jp", "ticketdive.com", "t-dv.com", "l-tike.com",
                           "tiget.net", "eplus.jp", "lawson", "zaiko.io")
 
@@ -1968,6 +1990,13 @@ _VENUE_CORE_RULES = (
     (re.compile(r"esaka\s*muse|江坂\s*muse"), "esakamuse"),
     (re.compile(r"osaka\s*muse"), "osakamuse"),
     (re.compile(r"kyocera|京セラドーム|교세라돔"), "kyoceradome"),
+    (re.compile(r"gorilla\s*hall"), "gorilla"),
+    (re.compile(r"zepp\s*namba|zepp\s*なんば"), "zeppnamba"),
+    (re.compile(r"zepp\s*(?:osaka\s*)?bayside|zepp大阪ベイサイド"), "zeppbayside"),
+    (re.compile(r"なんば\s*hatch|難波\s*hatch"), "nambahatch"),
+    (re.compile(r"sunhall|サンホール"), "sunhall"),
+    (re.compile(r"ワールド記念ホール|world\s*memorial\s*hall"), "worldhall"),
+    (re.compile(r"テレビ大阪|tv大阪|tv\s*오사카|tv-osaka"), "tvosaka"),
 )
 
 
@@ -2081,6 +2110,10 @@ def parse_idolgenba_page(text: str, date_iso: str, regions=("osaka", "kobe")) ->
             links = _ticket_links_from(art)
             if links:
                 rec["ticketLinks"] = links
+            # 카드에 "ほかN組 →" 로 출연진이 잘린 경우 — 상세 페이지 JSON-LD 로 채운다.
+            more = re.search(r'href="(/events/[0-9a-f\-]{36})"[^>]*>\s*ほか\d+組', art)
+            if more:
+                rec["moreLineupUrl"] = "https://idolgenba.com" + more.group(1)
             region = classify_region(" ".join([venue, station, title]))
             if regions and region not in regions:
                 continue
@@ -2202,6 +2235,12 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
                 st["errors"].append("%s %s" % (d, type(exc).__name__))
             time.sleep(1.2)  # 사이트 부담을 줄이려 요청 사이 간격
         st["records"] = len(got)
+        if got:
+            try:
+                import idol_extra_sources as _extra_src
+                st["lineup_expanded"] = _extra_src.expand_idolgenba_lineups(got).get("expanded", 0)
+            except Exception:  # noqa: BLE001 - 상세 확장 실패는 카드 자체에 영향 없음
+                st["lineup_expanded"] = 0
         report["sources"]["idolgenba"] = st
         records.extend(got)
     else:
@@ -2230,6 +2269,19 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     else:
         report["sources"]["idolwatch"] = {"skipped": True, "records": 0}
 
+    # 추가 소스 — TicketDive·TIGET 검색과 주요 회장 공식 스케줄(plain HTTP, 45일 창).
+    if _portal_enabled("extra"):
+        try:
+            import idol_extra_sources as _extra_src
+            extra_records, extra_report = _extra_src.collect(today, regions, long_horizon=45)
+            report["sources"].update(extra_report.get("sources") or {})
+            report["extra_records"] = len(extra_records)
+            records.extend(extra_records)
+        except Exception as exc:  # noqa: BLE001 - 추가 소스 실패는 기존 포털만으로 계속
+            report["sources"]["extra"] = {"records": 0, "error": type(exc).__name__}
+    else:
+        report["sources"]["extra"] = {"skipped": True, "records": 0}
+
     report["records_total"] = len(records)
     return records, report
 
@@ -2249,10 +2301,12 @@ def _venue_prefix(v: str) -> str:
     return _venue_key(v)[:6]
 
 
-def build_portal_events(records: list, today: datetime.date, horizon_days: int = None):
+def build_portal_events(records: list, today: datetime.date, horizon_days: int = None, long_horizon_days: int = None):
     """포털 레코드 → 이벤트. (날짜+회장+공연명) 기준으로 소스 간 중복을 제거하고,
     정보가 더 많은 소스(idolgenba)를 우선한다."""
-    prio = {"idolgenba": 0, "idol_live": 1, "idolwatch": 2}
+    prio = {"idolgenba": 0, "gorilla": 0, "zepp": 0, "namba_hatch": 0, "sunhall": 0,
+            "esaka_muse": 0, "kobe_world": 0, "ticketdive": 1, "tiget": 2,
+            "idol_live": 8, "idolwatch": 9}
     best = {}
     order = []
     dropped = 0
@@ -2290,12 +2344,16 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
     last_iso = ""
     if horizon_days is not None:
         last_iso = (today + datetime.timedelta(days=horizon_days)).isoformat()
+    long_last_iso = ""
+    if long_horizon_days is not None:
+        long_last_iso = (today + datetime.timedelta(days=long_horizon_days)).isoformat()
     for k in order:
         rec = best[k]
         if rec.get("date", "") < today.isoformat():
             continue
         if last_iso and rec.get("date", "") > last_iso:
-            continue
+            if not (long_last_iso and rec.get("long") and rec.get("date", "") <= long_last_iso):
+                continue
         ev = _portal_to_event(rec)
         if ev["id"] in seen_ids or public_safety_violations(json.dumps(ev, ensure_ascii=False)):
             dropped += 1
@@ -2494,7 +2552,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         horizon = 14
     prev_doc = doc if isinstance(doc, dict) else {}
     records, report = collect_portal_sources(today, now, regions)
-    events, dropped = build_portal_events(records, today, horizon_days=horizon)
+    events, dropped = build_portal_events(records, today, horizon_days=horizon, long_horizon_days=45)
     # 이번 수집 지역 밖(도쿄·지방 등) 직전 캐시 이벤트 — 수동 보강분이 다음 수집에 지워지지 않게 이어받는다.
     events, carried = carry_over_extra_region_events(prev_doc.get("events"), events, regions, today, horizon)
     # 수동 보강 파일(data/idol_portal_manual.json)의 이벤트·필드 패치를 덮어쓴다.
@@ -3270,6 +3328,10 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     index = {}
     # 별칭(aliases) → 정본 프로필 키. 예: 'J.Y. Park (박진영)' 카드 라벨도 'J.Y. Park' 레코드로 매칭.
     alias_map = {}
+    for alias, canon in TEAM_ALIASES.items():
+        akey, ckey = _norm_name(alias), _norm_name(canon)
+        if akey and ckey:
+            alias_map.setdefault(akey, ckey)
     for pkey, prow in (profiles or {}).items():
         if not isinstance(prow, dict):
             continue
@@ -3389,6 +3451,10 @@ def event_team_attrs(ev: dict, index: dict) -> dict:
     g, c, gn = [], [], []
     for nm in names:
         t = index.get(_norm_name(nm))
+        if not t:
+            alias = TEAM_ALIASES.get(str(nm).strip())
+            if alias:
+                t = index.get(_norm_name(alias))
         if not t:
             continue
         if t.get("gender") and t["gender"] not in g:
@@ -5390,6 +5456,21 @@ def main(argv=None) -> int:
         print("IDOL_FESTIVALS kept=%d dropped=%d total=%d" % (
             festivals_report["festivals_kept"], festivals_report["festivals_dropped"], len(events)))
 
+        # TicketDive 공식 상세의 일반 선착 판매 개시일(startApply)로 ticketSaleStart(validFrom) 보강.
+        # - 추첨(lottery) 시작일은 쓰지 않는다. 캐시 24시간·1회 10건까지만 상세 요청.
+        td_cache_text = None
+        td_cache_path = os.path.join(BASE, "data", "idol_ticketdive_cache.json")
+        if os.environ.get("IDOL_TICKETDIVE_ENRICH", "1").strip() != "0":
+            try:
+                import idol_extra_sources as _extra_td
+                td_rep, td_cache_text = _extra_td.apply_ticketdive_enrichment(
+                    events, today, now, td_cache_path, budget=10)
+                print("IDOL_TD_ENRICH enriched=%d fetched=%d failed=%d" % (
+                    td_rep.get("enriched", 0), td_rep.get("fetched", 0), td_rep.get("failed", 0)))
+            except Exception as exc:  # noqa: BLE001 - 보강 실패는 기존 일정으로 계속
+                print("IDOL_TD_ENRICH error %s" % type(exc).__name__)
+                td_cache_text = None
+
         # Airbnb 숙소 검색어 정규화 — 오사카 난바 연계는 그대로, 오사카 밖 원정은 그 공연 도시·회장 권역으로.
         for ev in events:
             ev["searchQuery"] = airbnb_search_query(ev)
@@ -5501,6 +5582,8 @@ def main(argv=None) -> int:
             checks.append(("data/idol_events_auto.json", auto_doc_text))
         if portal_text is not None:
             checks.append(("data/idol_portal_events.json", portal_text))
+        if td_cache_text is not None:
+            checks.append(("data/idol_ticketdive_cache.json", td_cache_text))
         checks.append(("data/idol_teams.json", teams_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
@@ -5532,6 +5615,8 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(AUTO_EVENTS_PATH, auto_doc_text))
             if portal_text is not None:
                 wrote.append(write_if_changed(PORTAL_PATH, portal_text))
+            if td_cache_text is not None:
+                wrote.append(write_if_changed(td_cache_path, td_cache_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
@@ -5554,6 +5639,7 @@ def main(argv=None) -> int:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
+            + (["tdcache"] if td_cache_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] + ["sitemap"]
