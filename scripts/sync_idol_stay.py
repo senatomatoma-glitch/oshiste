@@ -38,6 +38,8 @@
   IDOL_FORCE=1    게이트 무시
   IDOL_USE_SNAPSHOT=1 네트워크 수집 없이 저장된 자동 수집 스냅샷(idol_events_auto.json)만으로 재생성
   IDOL_KOREA_EVENTS=0 🇰🇷 서울·부산 K-POP 시범 일정(data/idol_korea_events.json) 빼기
+  IDOL_KOREA_AUTO=0 한국 K-POP 자동 수집(Ticketlink·NOL·KSPO·INSPIRE → data/idol_korea_auto.json) 빼기
+  IDOL_KOREA_AUTO_HOURS 캐시 주기(시간, 기본 24)  IDOL_KOREA_AUTO_FORCE=1 캐시 무시하고 다시 수집
   IDOL_H1_EVENTS=0 2027년 2~6월 확정 대형 공연(data/idol_2027_h1_events.json) 빼기
   IDOL_FESTIVALS_EVENTS=0 2026년 12월~2027년 6월 확정 페스티벌(data/idol_festivals.json) 빼기
   GOOGLE_SA_JSON  서비스 계정 키 JSON (Secret) — ics 모드에 필요
@@ -93,6 +95,8 @@ AUTO_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_auto.json")
 USER_EVENTS_PATH = os.path.join(BASE, "data", "idol_events_user.json")
 # 🇰🇷 서울·부산 K-POP 공연 시범 일정 (손 큐레이션 · nook=false · region=korea → availability na)
 KOREA_EVENTS_PATH = os.path.join(BASE, "data", "idol_korea_events.json")
+# 🇰🇷 한국 K-POP 자동 수집분(Ticketlink·NOL·KSPO·INSPIRE, 24h TTL 캐시) — 손 정본과 별도 파일.
+KOREA_AUTO_PATH = os.path.join(BASE, "data", "idol_korea_auto.json")
 # 2027년 2~6월 확정 대형 공연 110건 (원본 스키마: artistKo/artistJa/titleKo/titleJa/venueKo/venueJa/targetType)
 H1_EVENTS_PATH = os.path.join(BASE, "data", "idol_2027_h1_events.json")
 # 2026년 12월~2027년 6월 확정 페스티벌 39건 (format: "fes" 명시 · 원본 스키마는 h1과 호환)
@@ -674,6 +678,83 @@ KOREA_VENUE_MASTER = {
         "address_ja": "釜山広域市 海雲台区 APEC路 55",
         "note_ko": "", "note_ja": "",
         "url": "https://www.bexco.co.kr/",
+    },
+    # ↓ 2026-12-26 한국 K-POP 자동 수집(scripts/idol_korea_sources.py)에서 새로 만난 회장 — 주소는 공식 페이지 확인.
+    "일산 킨텍스 (KINTEX)": {
+        "name_ja": "KINTEX（韓国・高陽）",
+        "map_name": "KINTEX",
+        "address": "경기도 고양시 일산서구 킨텍스로 217-60",
+        "address_ja": "京畿道 高陽市 一山西区 キンテックス路 217-60",
+        "note_ko": "제1전시장 주소 · 제2전시장은 킨텍스로 217-59.",
+        "note_ja": "第1展示場の住所・第2展示場はキンテックス路217-59。",
+        "url": "https://www.kintex.com/",
+    },
+    "인스파이어 아레나 (INSPIRE Arena)": {
+        "name_ja": "INSPIREアリーナ（仁川）",
+        "map_name": "인스파이어 아레나",
+        "address": "인천광역시 영종구 공항문화로 127",
+        "address_ja": "仁川広域市 永宗区 空港文化路 127",
+        "note_ko": "2026년 인천 중구에서 영종구로 분구(주소 표기 변경). 2026-12 공식 명칭은 '네이버 아레나 앳 인스파이어(NAVER ARENA at INSPIRE)'.",
+        "note_ja": "2026年に仁川・中区から永宗区へ分区（住所表記変更）。2026年12月の公式名称は「NAVER ARENA at INSPIRE」。",
+        "url": "https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances",
+    },
+    "연세대학교 대강당": {
+        "name_ja": "延世大学校 大講堂",
+        "map_name": "연세대학교 대강당",
+        "address": "서울특별시 서대문구 연세로 50",
+        "address_ja": "ソウル特別市 西大門区 延世路 50",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.yonsei-arts.com/",
+    },
+    "큐브컨벤션센터": {
+        "name_ja": "CUBE CONVENTION CENTER（クーブコンベンション）",
+        "map_name": "큐브컨벤션센터",
+        "address": "서울특별시 마포구 상암산로 34 디지털큐브 3F",
+        "address_ja": "ソウル特別市 麻浦区 上岩山路 34 デジタルキューブ3F",
+        "note_ko": "상암 DMC · CCC스테이지.", "note_ja": "上岩DMC・CCCステージ。",
+        "url": "https://cube-convention.com/",
+    },
+    "경희대학교 평화의전당": {
+        "name_ja": "慶熙大学校 平和の殿堂",
+        "map_name": "경희대학교 평화의전당",
+        "address": "서울특별시 동대문구 경희대로 26",
+        "address_ja": "ソウル特別市 東大門区 慶熙大路 26",
+        "note_ko": "", "note_ja": "",
+        "url": "https://khugpp.khu.ac.kr/",
+    },
+    "가빈아트홀": {
+        "name_ja": "GBカビンアートホール",
+        "map_name": "가빈아트홀",
+        "address": "서울특별시 강남구 삼성로 534 B2",
+        "address_ja": "ソウル特別市 江南区 三成路 534 B2",
+        "note_ko": "9호선 삼성중앙역 5번 출구 도보 약 5분.",
+        "note_ja": "9号線サムソン中央駅5番出口から徒歩約5分。",
+        "url": "https://gabin-arthall.com/",
+    },
+    "코엑스 아티움": {
+        "name_ja": "COEXアーティウム（コエックス）",
+        "map_name": "코엑스 아티움",
+        "address": "서울특별시 강남구 영동대로 513",
+        "address_ja": "ソウル特別市 江南区 永東大路 513",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.coexartium.co.kr/",
+    },
+    "블루스퀘어": {
+        "name_ja": "ブルースクエア",
+        "map_name": "블루스퀘어",
+        "address": "서울특별시 용산구 이태원로 294",
+        "address_ja": "ソウル特別市 龍山区 梨泰院路 294",
+        "note_ko": "6호선 한강진역 2·3번 출구 연결통로.",
+        "note_ja": "6号線ハンガンジン駅2・3番出口の連絡通路。",
+        "url": "https://www.bluesquare.kr/",
+    },
+    "명화라이브홀": {
+        "name_ja": "明華ライブホール",
+        "map_name": "명화라이브홀",
+        "address": "서울특별시 영등포구 버드나루로 30",
+        "address_ja": "ソウル特別市 永登浦区 ポドゥナル路 30",
+        "note_ko": "", "note_ja": "",
+        "url": "https://www.mhlivehall.kr/",
     },
 }
 _VENUE_MASTERS = (VENUE_MASTER, KOREA_VENUE_MASTER)
@@ -4787,6 +4868,9 @@ _PLANNER_REGION_JA = {
     "이시카와": "石川", "도야마": "富山", "후쿠이": "福井", "야마구치": "山口",
     "돗토리": "鳥取", "와카야마": "和歌山", "에히메": "愛媛", "가가와": "香川",
     "서울·부산": "ソウル・釜山", "한국": "韓国",
+    "경기": "京畿", "인천": "仁川", "대구": "大邱", "대전": "大田", "광주": "光州",
+    "울산": "蔚山", "제주": "済州", "강원": "江原", "충북": "忠清北道", "충남": "忠清南道",
+    "전북": "全羅北道", "전남": "全羅南道", "경북": "慶尚北道", "경남": "慶尚南道",
 }
 _PLANNER_REGION_HINT_JA = {"osaka": "大阪", "kobe": "神戸", "tokyo": "東京",
                            "other": "日本", "korea": "韓国", "seoul": "ソウル", "busan": "釜山"}
@@ -5489,6 +5573,29 @@ def main(argv=None) -> int:
         print("IDOL_KOREA kept=%d dropped=%d total=%d" % (
             korea_report["korea_kept"], korea_report["korea_dropped"],
             sum(1 for e in events if _is_korea_event(e))))
+        # 🇰🇷 한국 K-POP 자동 수집분 — Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena.
+        # 24시간 TTL 캐시(data/idol_korea_auto.json)가 신선하면 네트워크 없이 재사용하고,
+        # 손 큐레이션 정본(data/idol_korea_events.json)과 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다.
+        korea_auto_report = {"korea_auto_kept": 0, "korea_auto_dropped": 0}
+        korea_auto_text = None
+        if os.environ.get("IDOL_KOREA_AUTO", "1").strip() != "0":
+            try:
+                import idol_korea_sources as _kr_src
+                korea_auto_events, kr_auto_rep, korea_auto_text = _kr_src.load_korea_auto(
+                    today, now, KOREA_AUTO_PATH,
+                    force=os.environ.get("IDOL_KOREA_AUTO_FORCE", "") == "1", dry=dry)
+                if korea_auto_events:
+                    events, korea_auto_report = _kr_src.merge_korea_auto_events(
+                        events, korea_auto_events, today)
+                print("IDOL_KOREA_AUTO status=%s sources=%s kept=%d dropped=%d total=%d" % (
+                    kr_auto_rep.get("status"),
+                    ",".join("%s:%s" % (k, (v or {}).get("accepted", "?"))
+                             for k, v in (kr_auto_rep.get("sources") or {}).items()
+                             if isinstance(v, dict)),
+                    korea_auto_report["korea_auto_kept"], korea_auto_report["korea_auto_dropped"],
+                    sum(1 for e in events if _is_korea_event(e))))
+            except Exception as exc:  # noqa: BLE001 - 자동 수집 실패는 기존 일정으로 계속
+                print("IDOL_KOREA_AUTO error %s" % type(exc).__name__)
         # 2027년 2~6월 확정 대형 공연 110건 — data/idol_2027_h1_events.json.
         h1_report = {"h1_kept": 0, "h1_dropped": 0}
         if os.environ.get("IDOL_H1_EVENTS", "1").strip() != "0":
@@ -5576,6 +5683,7 @@ def main(argv=None) -> int:
         summary["portal"] = len(portal_events)
         summary["user"] = sum(1 for e in events if e.get("user"))
         summary["korea"] = sum(1 for e in events if _is_korea_event(e))
+        summary["korea_auto"] = sum(1 for e in events if e.get("koreaAuto"))
         doc = {
             "schema": 1,
             "generatedAt": now.isoformat(timespec="seconds"),
@@ -5640,6 +5748,8 @@ def main(argv=None) -> int:
             checks.append(("data/idol_portal_events.json", portal_text))
         if td_cache_text is not None:
             checks.append(("data/idol_ticketdive_cache.json", td_cache_text))
+        if korea_auto_text is not None:
+            checks.append(("data/idol_korea_auto.json", korea_auto_text))
         checks.append(("data/idol_teams.json", teams_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
@@ -5673,6 +5783,8 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(PORTAL_PATH, portal_text))
             if td_cache_text is not None:
                 wrote.append(write_if_changed(td_cache_path, td_cache_text))
+            if korea_auto_text is not None:
+                wrote.append(write_if_changed(KOREA_AUTO_PATH, korea_auto_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
@@ -5696,6 +5808,7 @@ def main(argv=None) -> int:
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + (["tdcache"] if td_cache_text is not None else []) \
+            + (["koreaauto"] if korea_auto_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] + ["sitemap"]

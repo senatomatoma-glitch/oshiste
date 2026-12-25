@@ -1,0 +1,828 @@
+{
+ "schema": 1,
+ "name": "🇰🇷 한국 K-POP 공연 자동 수집",
+ "generatedAt": "2026-12-26T01:28:34+09:00",
+ "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
+ "sources": {
+  "ticketlink": "Ticketlink",
+  "nol_kr": "NOL(인터파크)",
+  "nol_world": "NOL World",
+  "kspo": "KSPO 올림픽공원",
+  "inspire": "INSPIRE Arena"
+ },
+ "report": {
+  "sources": {
+   "ticketlink": {
+    "pages_ok": 6,
+    "pages_failed": 0,
+    "records": 144,
+    "errors": [],
+    "accepted": 17
+   },
+   "nol_kr": {
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "records": 51,
+    "errors": [],
+    "accepted": 7
+   },
+   "nol_world": {
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "records": 20,
+    "errors": [],
+    "accepted": 6
+   },
+   "kspo": {
+    "pages_ok": 3,
+    "pages_failed": 0,
+    "records": 25,
+    "errors": [],
+    "accepted": 5
+   },
+   "inspire": {
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "records": 7,
+    "errors": [],
+    "accepted": 2
+   }
+  },
+  "candidates": 247,
+  "filtered_out": 202,
+  "past": 8,
+  "duplicates": 3,
+  "duplicates_curated": 13,
+  "kept": 21,
+  "status": "collected",
+  "events_now": 21
+ },
+ "events": [
+  {
+   "id": "kr-auto-nol_kr-26015500",
+   "regionLabel": "서울",
+   "artist": "2026 FTISLAND CONCERT ‘FTSODE’",
+   "tour": "",
+   "venue": "명화라이브홀",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26015500"
+    }
+   ],
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26015500",
+   "searchQuery": "",
+   "search": "2026 ftisland concert ‘ftsode’ 명화라이브홀 명화라이브홀 서울",
+   "dateLabel": "2026.12.26(토)–12.27(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-26",
+    "checkout": "2026-12-28",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_kr"
+  },
+  {
+   "id": "kr-auto-ticketlink-67527",
+   "regionLabel": "서울",
+   "artist": "2026 IDID FAN PARTY < PUSH BACK X-MAS >",
+   "tour": "",
+   "venue": "연세대학교 대강당",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67527"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67527",
+   "searchQuery": "",
+   "search": "2026 idid fan party < push back x-mas > 연세대학교 대강당 연세대학교 대강당 서울",
+   "dateLabel": "2026.12.26(토)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-26",
+    "checkout": "2026-12-27",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-nol_world-26017641",
+   "regionLabel": "서울",
+   "artist": "2026 HA SUNG WOON FANMEETING 'See you Again'",
+   "tour": "",
+   "venue": "블루스퀘어",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26017641"
+    }
+   ],
+   "detailUrl": "https://world.nol.com/en/ticket/products/26017641",
+   "searchQuery": "",
+   "search": "2026 ha sung woon fanmeeting 'see you again' 블루스퀘어 bluesquare woori won banking hall 서울",
+   "dateLabel": "2026.12.27(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-27",
+    "checkout": "2026-12-28",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_world"
+  },
+  {
+   "id": "kr-auto-ticketlink-67092",
+   "regionLabel": "서울",
+   "artist": "2026-2027 설아 팬미팅 투어 : 설아와 현정",
+   "tour": "",
+   "venue": "큐브컨벤션센터",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67092"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67092",
+   "searchQuery": "",
+   "search": "2026-2027 설아 팬미팅 투어 : 설아와 현정 큐브컨벤션센터 큐브컨벤션센터 ccc스테이지 서울",
+   "dateLabel": "2026.12.27(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-27",
+    "checkout": "2026-12-28",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-nol_kr-26016723",
+   "regionLabel": "서울",
+   "artist": "2026 BOYFRIEND FAN-CONCERT IN SEOUL ENCORE ［Our 15th Season:Starlit Voices］",
+   "tour": "",
+   "venue": "큐브컨벤션센터",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26016723"
+    }
+   ],
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26016723",
+   "searchQuery": "",
+   "search": "2026 boyfriend fan-concert in seoul encore ［our 15th season:starlit voices］ 큐브컨벤션센터 큐브컨벤션센터 서울",
+   "dateLabel": "2026.12.31(목)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_kr"
+  },
+  {
+   "id": "kr-auto-ticketlink-67789",
+   "regionLabel": "서울",
+   "artist": "2027 Awesome Stage [ SF9 ]",
+   "tour": "",
+   "venue": "KBS ARENA",
+   "start": "2027-01-01",
+   "end": "2027-01-02",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67789"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67789",
+   "searchQuery": "",
+   "search": "2027 awesome stage [ sf9 ] kbs arena kbs아레나 서울",
+   "dateLabel": "2027.1.1(금)–1.2(토)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-03",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-nol_kr-26016656",
+   "regionLabel": "인천",
+   "artist": "2027 SUPER JUNIOR-D＆E LIVE TOUR D＆ESTIVAL: The 15/15",
+   "tour": "",
+   "venue": "인스파이어 아레나 (INSPIRE Arena)",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26016656"
+    },
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26016656"
+    }
+   ],
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26016656",
+   "searchQuery": "",
+   "search": "2027 super junior-d＆e live tour d＆estival: the 15/15 인스파이어 아레나 (inspire arena) 네이버 아레나 앳 인스파이어 인천",
+   "dateLabel": "2027.1.9(토)–1.10(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-11",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_kr",
+   "sourceUrl": "https://www.inspireresorts.com/en/entertainment/inspire-arena/2027-super-junior-de-concert"
+  },
+  {
+   "id": "kr-auto-ticketlink-67222",
+   "regionLabel": "서울",
+   "artist": "2027 CITY OF ONF : DAY and NIGHT",
+   "tour": "",
+   "venue": "KBS ARENA",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67222"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67222",
+   "searchQuery": "",
+   "search": "2027 city of onf : day and night kbs arena kbs아레나 서울",
+   "dateLabel": "2027.1.9(토)–1.10(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-11",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-nol_world-26017787",
+   "regionLabel": "서울",
+   "artist": "2027 YOUNGHOON FANMEETING〈NOT GOODBYE, GOOD NIGHT〉",
+   "tour": "",
+   "venue": "블루스퀘어",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26017787"
+    }
+   ],
+   "detailUrl": "https://world.nol.com/en/ticket/products/26017787",
+   "searchQuery": "",
+   "search": "2027 younghoon fanmeeting〈not goodbye, good night〉 블루스퀘어 bluesquare woori won banking hall 서울",
+   "dateLabel": "2027.1.16(토)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_world"
+  },
+  {
+   "id": "kr-auto-nol_world-26017699",
+   "regionLabel": "서울",
+   "artist": "ALPHA DRIVE ONE 1ST ANNIVERSARY 〈ALLYZ BASECAMP〉",
+   "tour": "",
+   "venue": "코엑스 아티움",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26017699"
+    }
+   ],
+   "detailUrl": "https://world.nol.com/en/ticket/products/26017699",
+   "searchQuery": "",
+   "search": "alpha drive one 1st anniversary 〈allyz basecamp〉 코엑스 아티움 coex artium woori bank hall 서울",
+   "dateLabel": "2027.1.17(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_world"
+  },
+  {
+   "id": "kr-auto-ticketlink-67626",
+   "regionLabel": "부산",
+   "artist": "2027 First Track #1 [ Redoor & N.Flying ]",
+   "tour": "",
+   "venue": "벡스코",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67626"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67626",
+   "searchQuery": "",
+   "search": "2027 first track #1 [ redoor & n.flying ] 벡스코 벡스코 오디토리움 부산",
+   "dateLabel": "2027.1.17(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-ticketlink-67627",
+   "regionLabel": "부산",
+   "artist": "2027 First Track #1 [ AxMxP & LUCY ]",
+   "tour": "",
+   "venue": "벡스코",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67627"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67627",
+   "searchQuery": "",
+   "search": "2027 first track #1 [ axmxp & lucy ] 벡스코 벡스코 오디토리움 부산",
+   "dateLabel": "2027.1.17(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-inspire-1912",
+   "regionLabel": "인천",
+   "artist": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN INCHEON",
+   "tour": "",
+   "venue": "인스파이어 아레나 (INSPIRE Arena)",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26015983"
+    }
+   ],
+   "detailUrl": "https://www.inspireresorts.com/en/entertainment/inspire-arena/2027-ateez-world-tour-zero-to-all-in-incheon",
+   "searchQuery": "",
+   "search": "2027 ateez world tour [zero to all] in incheon 인스파이어 아레나 (inspire arena) 인스파이어 아레나 인천",
+   "dateLabel": "2027.1.22(금)–1.24(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-22",
+    "checkout": "2027-01-25",
+    "nights": 3,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "inspire",
+   "sourceUrl": "https://www.inspireresorts.com/en/entertainment/inspire-arena/2027-ateez-world-tour-zero-to-all-in-incheon"
+  },
+  {
+   "id": "kr-auto-kspo-5176",
+   "regionLabel": "서울",
+   "artist": "2027 에픽하이 콘서트",
+   "tour": "",
+   "venue": "올림픽공원 KSPO DOME",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "time": "금 오후 8시 / 토 오후 6시 / 일 오후 4시",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "Melon Ticket",
+     "url": "https://ticket.melon.com/performance/index.htm?prodId=213943"
+    }
+   ],
+   "detailUrl": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5176",
+   "searchQuery": "",
+   "search": "2027 에픽하이 콘서트 올림픽공원 kspo dome kspo dome 서울",
+   "dateLabel": "2027.1.22(금)–1.24(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-22",
+    "checkout": "2027-01-25",
+    "nights": 3,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "kspo",
+   "price": "R석176,000원 S석165,000원 A석154,000원",
+   "sourceUrl": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5176"
+  },
+  {
+   "id": "kr-auto-ticketlink-67584",
+   "regionLabel": "서울",
+   "artist": "2027 KIM JAE JOONG J-Party Asia Tour Concert \"RE:AL\" in Seoul",
+   "tour": "",
+   "venue": "KBS ARENA",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67584"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67584",
+   "searchQuery": "",
+   "search": "2027 kim jae joong j-party asia tour concert \"re:al\" in seoul kbs arena kbs아레나 서울",
+   "dateLabel": "2027.1.23(토)–1.24(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-23",
+    "checkout": "2027-01-25",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-ticketlink-67657",
+   "regionLabel": "서울",
+   "artist": "2027 fromis_9 2nd FANMEETING [FROMIS ON AIR : 친구]",
+   "tour": "",
+   "venue": "경희대학교 평화의전당",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67657"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67657",
+   "searchQuery": "",
+   "search": "2027 fromis_9 2nd fanmeeting [fromis on air : 친구] 경희대학교 평화의전당 경희대학교 평화의전당 서울",
+   "dateLabel": "2027.1.23(토)–1.24(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-23",
+    "checkout": "2027-01-25",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-ticketlink-67620",
+   "regionLabel": "서울",
+   "artist": "KINO 1st Fanmeeting < KINOVEL >",
+   "tour": "",
+   "venue": "가빈아트홀",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67620"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67620",
+   "searchQuery": "",
+   "search": "kino 1st fanmeeting < kinovel > 가빈아트홀 가빈아트홀 서울",
+   "dateLabel": "2027.1.24(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-ticketlink-67641",
+   "regionLabel": "서울",
+   "artist": "2027 KickFlip the 1st Tour < KICK OFF THE WALL > in SEOUL",
+   "tour": "",
+   "venue": "KBS ARENA",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67641"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67641",
+   "searchQuery": "",
+   "search": "2027 kickflip the 1st tour < kick off the wall > in seoul kbs arena kbs아레나 서울",
+   "dateLabel": "2027.1.29(금)–1.31(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-29",
+    "checkout": "2027-02-01",
+    "nights": 3,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  },
+  {
+   "id": "kr-auto-nol_world-26017756",
+   "regionLabel": "서울",
+   "artist": "2027 ZEROBASEONE WORLD TOUR ［INTO THE V］ IN SEOUL",
+   "tour": "",
+   "venue": "고려대학교 화정체육관",
+   "start": "2027-02-05",
+   "end": "2027-02-07",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL World",
+     "url": "https://world.nol.com/en/ticket/products/26017756"
+    }
+   ],
+   "detailUrl": "https://world.nol.com/en/ticket/products/26017756",
+   "searchQuery": "",
+   "search": "2027 zerobaseone world tour ［into the v］ in seoul 고려대학교 화정체육관 hwajeong gymnasium 서울",
+   "dateLabel": "2027.2.5(금)–2.7(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-05",
+    "checkout": "2027-02-08",
+    "nights": 3,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_world"
+  },
+  {
+   "id": "kr-auto-ticketlink-66731",
+   "regionLabel": "서울",
+   "artist": "2027 CNBLUE LIVE '에바뛰콘 - KEEP DREAMIN', KEEP RUNNIN''",
+   "tour": "",
+   "venue": "올림픽공원 KSPO DOME",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "time": "2027년 02월 20일(토) ~ 2027년 02월 21일(일) 토 18시 / 일 17시",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/66731"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/66731",
+   "searchQuery": "",
+   "search": "2027 cnblue live '에바뛰콘 - keep dreamin', keep runnin'' 올림픽공원 kspo dome kspo dome(올림픽공원 체조경기장) 서울",
+   "dateLabel": "2027.2.20(토)–2.21(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-20",
+    "checkout": "2027-02-22",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink",
+   "price": "R석 165,000원 S석 143,000원 A석 121,000원",
+   "sourceUrl": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5187"
+  },
+  {
+   "id": "kr-auto-ticketlink-66847",
+   "regionLabel": "경기",
+   "artist": "워터밤 서울 2027",
+   "tour": "",
+   "venue": "일산 킨텍스 (KINTEX)",
+   "start": "2027-07-24",
+   "end": "2027-07-25",
+   "time": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/66847"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/66847",
+   "searchQuery": "",
+   "search": "워터밤 서울 2027 일산 킨텍스 (kintex) 킨텍스 야외 글로벌 스테이지(킨텍스 제2전시장) 경기",
+   "dateLabel": "2027.7.24(토)–7.25(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-07-24",
+    "checkout": "2027-07-26",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
+  }
+ ]
+}
