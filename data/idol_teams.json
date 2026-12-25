@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-25T19:57:05+09:00",
+ "generatedAt": "2026-12-25T20:05:19+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 1249,
+  "teams": 1254,
   "gender": {
    "male": 18,
    "female": 35,
    "mixed": 0,
-   "null": 1196
+   "null": 1201
   },
   "category": {
-   "underground": 839,
-   "major": 113,
+   "underground": 834,
+   "major": 123,
    "null": 297
   },
   "genres": {
@@ -26,7 +26,7 @@
    "ボーカル": 11
   },
   "target_type": {
-   "idol": 948,
+   "idol": 953,
    "artist": 255,
    "character": 46,
    "celebrity": 0
@@ -215,6 +215,96 @@
    ]
   },
   {
+   "name": "宇宙∞プラネクシア",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "王道系"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 12,
+   "evidence": "IDOL Watch 그룹 페이지(7인·ひとことで言うと 王道系宇宙)",
+   "photo": "assets/teams/space-planexia.webp",
+   "bio": "‘왕도계 우주’를 내건 오사카 7인조 아이돌",
+   "bioJa": "「王道系宇宙」を掲げる大阪の7人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "ありす",
+    "のぞみ",
+    "てまり",
+    "ゆうあ",
+    "あかり",
+    "あず",
+    "さあや"
+   ],
+   "links": {
+    "x": "https://x.com/space_planexia",
+    "youtube": "https://www.youtube.com/@space_planexia"
+   },
+   "nameKo": "우추우∞푸라네쿠시아",
+   "membersKo": [
+    "아리스",
+    "노조미",
+    "테마리",
+    "유우아",
+    "아카리",
+    "아즈",
+    "사아야"
+   ]
+  },
+  {
+   "name": "W.ダブルヴィー",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "王道系"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 11,
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系)",
+   "photo": "assets/teams/w-double.webp",
+   "bio": "‘왕도계’를 내건 2018년 결성 오사카 8인조 아이돌",
+   "bioJa": "「王道系」を掲げる2018年結成の大阪8人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "さほ",
+    "らん",
+    "はるか",
+    "れな",
+    "せら",
+    "みのあ",
+    "りん",
+    "ゆな"
+   ],
+   "links": {
+    "x": "https://x.com/w__official",
+    "youtube": "https://www.youtube.com/@W.OfficialChannel",
+    "instagram": "https://www.instagram.com/w.__official/"
+   },
+   "nameKo": "W.다부루비",
+   "membersKo": [
+    "사호",
+    "란",
+    "하루카",
+    "레나",
+    "세라",
+    "미노아",
+    "린",
+    "유나"
+   ]
+  },
+  {
    "name": "むげんこんぜ",
    "gender": null,
    "category": "underground",
@@ -299,55 +389,10 @@
    ]
   },
   {
-   "name": "宇宙∞プラネクシア",
+   "name": "POLARiS",
    "gender": null,
    "category": "underground",
-   "genres": [
-    "王道系"
-   ],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 11,
-   "evidence": "IDOL Watch 그룹 페이지(7인·ひとことで言うと 王道系宇宙)",
-   "photo": "assets/teams/space-planexia.webp",
-   "bio": "‘왕도계 우주’를 내건 오사카 7인조 아이돌",
-   "bioJa": "「王道系宇宙」を掲げる大阪の7人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "ありす",
-    "のぞみ",
-    "てまり",
-    "ゆうあ",
-    "あかり",
-    "あず",
-    "さあや"
-   ],
-   "links": {
-    "x": "https://x.com/space_planexia",
-    "youtube": "https://www.youtube.com/@space_planexia"
-   },
-   "nameKo": "우추우∞푸라네쿠시아",
-   "membersKo": [
-    "아리스",
-    "노조미",
-    "테마리",
-    "유우아",
-    "아카리",
-    "아즈",
-    "사아야"
-   ]
-  },
-  {
-   "name": "W.ダブルヴィー",
-   "gender": null,
-   "category": "underground",
-   "genres": [
-    "王道系"
-   ],
+   "genres": [],
    "target_type": "idol",
    "sources": [
     "curated",
@@ -355,37 +400,102 @@
     "portal"
    ],
    "eventCount": 10,
-   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系)",
-   "photo": "assets/teams/w-double.webp",
-   "bio": "‘왕도계’를 내건 2018년 결성 오사카 8인조 아이돌",
-   "bioJa": "「王道系」を掲げる2018年結成の大阪8人組アイドル",
+   "evidence": "IDOL Watch 그룹 페이지(4인·2026年3月15日結成)",
+   "photo": "assets/teams/polaris.webp",
+   "bio": "2026년 3월 결성, 오사카 4인조 아이돌",
+   "bioJa": "2026年3月結成、大阪を拠点に活動する4人組アイドル",
    "base": "大阪",
    "baseKo": "오사카",
    "members": [
-    "さほ",
-    "らん",
-    "はるか",
-    "れな",
-    "せら",
-    "みのあ",
-    "りん",
-    "ゆな"
+    "空澄しえる",
+    "天音いちか",
+    "輝夜なぎさ",
+    "輝夜める"
    ],
    "links": {
-    "x": "https://x.com/w__official",
-    "youtube": "https://www.youtube.com/@W.OfficialChannel",
-    "instagram": "https://www.instagram.com/w.__official/"
+    "x": "https://x.com/POLARiS_Off"
    },
-   "nameKo": "W.다부루비",
    "membersKo": [
-    "사호",
-    "란",
-    "하루카",
-    "레나",
-    "세라",
-    "미노아",
-    "린",
-    "유나"
+    "소라스미시에루",
+    "아마네이치카",
+    "테루밤나기사",
+    "테루밤메루"
+   ]
+  },
+  {
+   "name": "SPRISE",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 10,
+   "evidence": "공식 사이트 sprise.jp(京都のアイドルグループ·MEMBER 5人)·공식 X 바이오(『幸福をもたらすアイドル』)",
+   "photo": "assets/teams/sprise.jpg",
+   "bio": "‘행복을 가져다주는 아이돌’ · 교토발 5인조",
+   "bioJa": "『幸福をもたらすアイドル』京都発の5人組",
+   "base": "京都",
+   "baseKo": "교토",
+   "members": [
+    "笠宮えいる",
+    "白方美羽",
+    "佐藤愛佳",
+    "伊倉すい",
+    "横澤しらせ"
+   ],
+   "links": {
+    "x": "https://x.com/SPRISE_OFFICIAL",
+    "official": "https://sprise.jp/",
+    "youtube": "https://www.youtube.com/channel/UCkxxVK6lt1tDdysepotHS6Q"
+   },
+   "membersKo": [
+    "카사미야에이루",
+    "시라카타미와",
+    "사토아이카",
+    "이쿠라스이",
+    "요코자와시라세"
+   ]
+  },
+  {
+   "name": "あおぞらをキミに",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 10,
+   "evidence": "IDOL Watch 그룹 페이지(5인·2022年7月7日結成·ひとことで言うと 正統派)",
+   "photo": "assets/teams/aozorawokimini.webp",
+   "bio": "‘정통파’를 내건 2022년 결성 오사카 5인조 아이돌",
+   "bioJa": "「正統派」を掲げる2022年結成の大阪5人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "ほのり",
+    "ひな",
+    "ゆうり",
+    "るな",
+    "つきの"
+   ],
+   "links": {
+    "x": "https://x.com/aozorawokimini",
+    "youtube": "https://www.youtube.com/channel/UC-hjri9spbD52cBe3ehBcRw",
+    "instagram": "https://www.instagram.com/aozorawokimini/"
+   },
+   "nameKo": "아오조라오키미니",
+   "membersKo": [
+    "호노리",
+    "히나",
+    "유우리",
+    "루나",
+    "츠키노"
    ]
   },
   {
@@ -467,6 +577,44 @@
    ]
   },
   {
+   "name": "+Alpha",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "공식 사이트 aidol-plus-alpha.com·공식 X 바이오·IDOL Watch 그룹 페이지(4인·2025年5月13日結成·ひとことで言うと 清純派清楚系)",
+   "photo": "assets/teams/plus-alpha.webp",
+   "bio": "‘청순파 청초계’를 내건 2025년 5월 결성 오사카 4인조 아이돌",
+   "bioJa": "「清純派清楚系」を掲げる2025年5月結成の大阪4人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "花咲舞果",
+    "双葉ねね",
+    "朝井りおん",
+    "白川りこ"
+   ],
+   "links": {
+    "x": "https://x.com/_plusalpha_",
+    "official": "https://aidol-plus-alpha.com/",
+    "youtube": "https://www.youtube.com/@p_lus_alpha",
+    "instagram": "https://www.instagram.com/plus_alpha.official/",
+    "tiktok": "https://www.tiktok.com/@plus_alpha_official0513"
+   },
+   "membersKo": [
+    "하나사키마이카",
+    "소하네네",
+    "아사이리온",
+    "시라카와리코"
+   ]
+  },
+  {
    "name": "AIMIA",
    "gender": null,
    "category": "underground",
@@ -537,6 +685,46 @@
    "bioJa": "Charlotteは2016年結成、大阪府を拠点に活動するアイドルグループ。",
    "base": "大阪",
    "baseKo": "오사카"
+  },
+  {
+   "name": "Fille mimi",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "王道系"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "IDOL Watch 그룹 페이지(5인·2024年10月19日結成·ひとことで言うと 王道系)",
+   "photo": "assets/teams/fille-mimi.webp",
+   "bio": "‘왕도계’를 내건 2024년 결성 오사카 5인조 아이돌",
+   "bioJa": "「王道系」を掲げる2024年結成の大阪5人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "涼宮めい",
+    "星川ひな",
+    "佐野萌心",
+    "音芽つぐみ",
+    "百衣あこ"
+   ],
+   "links": {
+    "x": "https://x.com/fillemimi_staff",
+    "youtube": "https://www.youtube.com/@fillemimi_official",
+    "instagram": "https://www.instagram.com/fillemimi_staff"
+   },
+   "membersKo": [
+    "스즈미야메이",
+    "호시카와히나",
+    "사노호코코로",
+    "오토메츠구미",
+    "햐쿠코로모아코"
+   ]
   },
   {
    "name": "KAMuRO",
@@ -615,116 +803,6 @@
    ]
   },
   {
-   "name": "POLARiS",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "IDOL Watch 그룹 페이지(4인·2026年3月15日結成)",
-   "photo": "assets/teams/polaris.webp",
-   "bio": "2026년 3월 결성, 오사카 4인조 아이돌",
-   "bioJa": "2026年3月結成、大阪を拠点に活動する4人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "空澄しえる",
-    "天音いちか",
-    "輝夜なぎさ",
-    "輝夜める"
-   ],
-   "links": {
-    "x": "https://x.com/POLARiS_Off"
-   },
-   "membersKo": [
-    "소라스미시에루",
-    "아마네이치카",
-    "테루밤나기사",
-    "테루밤메루"
-   ]
-  },
-  {
-   "name": "SPRISE",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "공식 사이트 sprise.jp(京都のアイドルグループ·MEMBER 5人)·공식 X 바이오(『幸福をもたらすアイドル』)",
-   "photo": "assets/teams/sprise.jpg",
-   "bio": "‘행복을 가져다주는 아이돌’ · 교토발 5인조",
-   "bioJa": "『幸福をもたらすアイドル』京都発の5人組",
-   "base": "京都",
-   "baseKo": "교토",
-   "members": [
-    "笠宮えいる",
-    "白方美羽",
-    "佐藤愛佳",
-    "伊倉すい",
-    "横澤しらせ"
-   ],
-   "links": {
-    "x": "https://x.com/SPRISE_OFFICIAL",
-    "official": "https://sprise.jp/",
-    "youtube": "https://www.youtube.com/channel/UCkxxVK6lt1tDdysepotHS6Q"
-   },
-   "membersKo": [
-    "카사미야에이루",
-    "시라카타미와",
-    "사토아이카",
-    "이쿠라스이",
-    "요코자와시라세"
-   ]
-  },
-  {
-   "name": "あおぞらをキミに",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "IDOL Watch 그룹 페이지(5인·2022年7月7日結成·ひとことで言うと 正統派)",
-   "photo": "assets/teams/aozorawokimini.webp",
-   "bio": "‘정통파’를 내건 2022년 결성 오사카 5인조 아이돌",
-   "bioJa": "「正統派」を掲げる2022年結成の大阪5人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "ほのり",
-    "ひな",
-    "ゆうり",
-    "るな",
-    "つきの"
-   ],
-   "links": {
-    "x": "https://x.com/aozorawokimini",
-    "youtube": "https://www.youtube.com/channel/UC-hjri9spbD52cBe3ehBcRw",
-    "instagram": "https://www.instagram.com/aozorawokimini/"
-   },
-   "nameKo": "아오조라오키미니",
-   "membersKo": [
-    "호노리",
-    "히나",
-    "유우리",
-    "루나",
-    "츠키노"
-   ]
-  },
-  {
    "name": "にゃんらゔ♡",
    "gender": null,
    "category": "underground",
@@ -796,218 +874,6 @@
    ]
   },
   {
-   "name": "+Alpha",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "공식 사이트 aidol-plus-alpha.com·공식 X 바이오·IDOL Watch 그룹 페이지(4인·2025年5月13日結成·ひとことで言うと 清純派清楚系)",
-   "photo": "assets/teams/plus-alpha.webp",
-   "bio": "‘청순파 청초계’를 내건 2025년 5월 결성 오사카 4인조 아이돌",
-   "bioJa": "「清純派清楚系」を掲げる2025年5月結成の大阪4人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "花咲舞果",
-    "双葉ねね",
-    "朝井りおん",
-    "白川りこ"
-   ],
-   "links": {
-    "x": "https://x.com/_plusalpha_",
-    "official": "https://aidol-plus-alpha.com/",
-    "youtube": "https://www.youtube.com/@p_lus_alpha",
-    "instagram": "https://www.instagram.com/plus_alpha.official/",
-    "tiktok": "https://www.tiktok.com/@plus_alpha_official0513"
-   },
-   "membersKo": [
-    "하나사키마이카",
-    "소하네네",
-    "아사이리온",
-    "시라카와리코"
-   ]
-  },
-  {
-   "name": "AZ-ON",
-   "gender": null,
-   "category": "underground",
-   "genres": [
-    "ロック",
-    "アイドルロック"
-   ],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "공식 사이트 AZ-ON 公式サイト(5人組ゲームロックアイドル GAME×ROCK×IDOL)·IDOL Watch 그룹 페이지(5인·ひとことで言うと ロックゲームサブカル)",
-   "photo": "assets/teams/azon.webp",
-   "bio": "GAME×ROCK×IDOL을 내건 오사카 게임 록 아이돌",
-   "bioJa": "GAME×ROCK×IDOLのゲームロックアイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "愛月星乱",
-    "狐宵メリィ",
-    "天使羽",
-    "キサラギ・キサラ",
-    "上野のの"
-   ],
-   "links": {
-    "x": "https://x.com/AZON_osaka",
-    "official": "https://azon.panipaworks.com/"
-   },
-   "membersKo": [
-    "아이츠키보시란",
-    "키츠네쇼메리이",
-    "텐시하네",
-    "키사라기·키사라",
-    "우에노노노"
-   ]
-  },
-  {
-   "name": "Chance Movement",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "IDOL Watch 그룹 페이지(6인·2022年2月10日結成)",
-   "photo": "assets/teams/chance-movement.webp",
-   "bio": "2022년 결성, 오사카 6인조 아이돌",
-   "bioJa": "2022年結成、大阪を拠点に活動する6人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "二宮綾香",
-    "朝日奈心晴",
-    "今井美海",
-    "恋月なぎ",
-    "音瀬みくる",
-    "星雲麗奈"
-   ],
-   "links": {
-    "x": "https://x.com/_Chance_M_",
-    "official": "https://chancemovement.wixsite.com/my-site",
-    "youtube": "https://www.youtube.com/@chancemovement"
-   },
-   "membersKo": [
-    "니노미야아야카",
-    "아사히나코코로세이",
-    "이마이미미",
-    "코이가츠나기",
-    "오토세미쿠루",
-    "세이운레이나"
-   ]
-  },
-  {
-   "name": "Fille mimi",
-   "gender": null,
-   "category": "underground",
-   "genres": [
-    "王道系"
-   ],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "IDOL Watch 그룹 페이지(5인·2024年10月19日結成·ひとことで言うと 王道系)",
-   "photo": "assets/teams/fille-mimi.webp",
-   "bio": "‘왕도계’를 내건 2024년 결성 오사카 5인조 아이돌",
-   "bioJa": "「王道系」を掲げる2024年結成の大阪5人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "涼宮めい",
-    "星川ひな",
-    "佐野萌心",
-    "音芽つぐみ",
-    "百衣あこ"
-   ],
-   "links": {
-    "x": "https://x.com/fillemimi_staff",
-    "youtube": "https://www.youtube.com/@fillemimi_official",
-    "instagram": "https://www.instagram.com/fillemimi_staff"
-   },
-   "membersKo": [
-    "스즈미야메이",
-    "호시카와히나",
-    "사노호코코로",
-    "오토메츠구미",
-    "햐쿠코로모아코"
-   ]
-  },
-  {
-   "name": "Mrs. GREEN APPLE",
-   "gender": null,
-   "category": null,
-   "genres": [],
-   "target_type": "artist",
-   "sources": [
-    "curated"
-   ],
-   "eventCount": 8,
-   "evidence": ""
-  },
-  {
-   "name": "ちょこみんと",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "",
-   "nameKo": "초코민토"
-  },
-  {
-   "name": "ふぁんたす！",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "공식 X 바이오(おもろいことはなんでもするアイドル！·公式숍 plusent.base.shop)·IDOL Watch 그룹 페이지(1인 日向さや)",
-   "photo": "assets/teams/fantas.webp",
-   "bio": "‘재미있는 건 뭐든지 한다’를 내건 오사카 아이돌",
-   "bioJa": "「おもろいことはなんでもする」を掲げる大阪のアイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "日向さや"
-   ],
-   "links": {
-    "x": "https://x.com/fantas_idol",
-    "instagram": "https://www.instagram.com/fantas_idol/",
-    "youtube": "https://www.youtube.com/@fantas_idol",
-    "shop": "https://plusent.base.shop"
-   },
-   "nameKo": "판타스！",
-   "membersKo": [
-    "휴우가사야"
-   ]
-  },
-  {
    "name": "キューハチパーセント！",
    "gender": null,
    "category": "underground",
@@ -1017,7 +883,7 @@
     "curated",
     "portal"
    ],
-   "eventCount": 8,
+   "eventCount": 9,
    "evidence": "공식 X 바이오(残り2%はあなたと作る！·2026年4月18日デビュー·5인)·IDOL Watch 그룹 페이지(5인)",
    "photo": "assets/teams/98percent.webp",
    "bio": "‘나머지 2%는 너와 만든다!’를 내건 2026년 4월 데뷔 오사카 5인조 아이돌",
@@ -1050,9 +916,10 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
+    "curated",
     "portal"
    ],
-   "eventCount": 8,
+   "eventCount": 9,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2987",
    "photo": "assets/teams/skkhofficial.webp",
    "bioJa": "サクヤコノハナは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「可愛い」。現在8人で活動中。",
@@ -1137,6 +1004,183 @@
     "시치세비사쿠라",
     "유우키나오",
     "겍큐나코"
+   ]
+  },
+  {
+   "name": "AZ-ON",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "ロック",
+    "アイドルロック"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "공식 사이트 AZ-ON 公式サイト(5人組ゲームロックアイドル GAME×ROCK×IDOL)·IDOL Watch 그룹 페이지(5인·ひとことで言うと ロックゲームサブカル)",
+   "photo": "assets/teams/azon.webp",
+   "bio": "GAME×ROCK×IDOL을 내건 오사카 게임 록 아이돌",
+   "bioJa": "GAME×ROCK×IDOLのゲームロックアイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "愛月星乱",
+    "狐宵メリィ",
+    "天使羽",
+    "キサラギ・キサラ",
+    "上野のの"
+   ],
+   "links": {
+    "x": "https://x.com/AZON_osaka",
+    "official": "https://azon.panipaworks.com/"
+   },
+   "membersKo": [
+    "아이츠키보시란",
+    "키츠네쇼메리이",
+    "텐시하네",
+    "키사라기·키사라",
+    "우에노노노"
+   ]
+  },
+  {
+   "name": "Chance Movement",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "IDOL Watch 그룹 페이지(6인·2022年2月10日結成)",
+   "photo": "assets/teams/chance-movement.webp",
+   "bio": "2022년 결성, 오사카 6인조 아이돌",
+   "bioJa": "2022年結成、大阪を拠点に活動する6人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "二宮綾香",
+    "朝日奈心晴",
+    "今井美海",
+    "恋月なぎ",
+    "音瀬みくる",
+    "星雲麗奈"
+   ],
+   "links": {
+    "x": "https://x.com/_Chance_M_",
+    "official": "https://chancemovement.wixsite.com/my-site",
+    "youtube": "https://www.youtube.com/@chancemovement"
+   },
+   "membersKo": [
+    "니노미야아야카",
+    "아사히나코코로세이",
+    "이마이미미",
+    "코이가츠나기",
+    "오토세미쿠루",
+    "세이운레이나"
+   ]
+  },
+  {
+   "name": "Mrs. GREEN APPLE",
+   "gender": null,
+   "category": null,
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 8,
+   "evidence": ""
+  },
+  {
+   "name": "tune time capsule",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인)",
+   "photo": "assets/teams/tune-time-capsule.webp",
+   "bio": "‘이 순간을 미래에 남긴다’를 내건 오사카 7인조 아이돌",
+   "bioJa": "『この一瞬を、未来に残す。』を掲げる大阪の7人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "佐野まい",
+    "日富ひよ",
+    "一ノ瀬てあ",
+    "佐倉萌乃",
+    "西谷にいな",
+    "朝日奈ちゅな",
+    "白石ふたば"
+   ],
+   "links": {
+    "x": "https://x.com/tunetimecapsule",
+    "official": "https://tunetimecapsule.ntrecords.com",
+    "youtube": "https://www.youtube.com/@tunetimecapsule",
+    "instagram": "https://www.instagram.com/_tunetimecapsule"
+   },
+   "membersKo": [
+    "사노마이",
+    "니치토미히요",
+    "이치노세테아",
+    "사쿠라모에노",
+    "니시타니니이나",
+    "아사히나추나",
+    "시로이시후타바"
+   ]
+  },
+  {
+   "name": "ちょこみんと",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "",
+   "nameKo": "초코민토"
+  },
+  {
+   "name": "ふぁんたす！",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "공식 X 바이오(おもろいことはなんでもするアイドル！·公式숍 plusent.base.shop)·IDOL Watch 그룹 페이지(1인 日向さや)",
+   "photo": "assets/teams/fantas.webp",
+   "bio": "‘재미있는 건 뭐든지 한다’를 내건 오사카 아이돌",
+   "bioJa": "「おもろいことはなんでもする」を掲げる大阪のアイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "日向さや"
+   ],
+   "links": {
+    "x": "https://x.com/fantas_idol",
+    "instagram": "https://www.instagram.com/fantas_idol/",
+    "youtube": "https://www.youtube.com/@fantas_idol",
+    "shop": "https://plusent.base.shop"
+   },
+   "nameKo": "판타스！",
+   "membersKo": [
+    "휴우가사야"
    ]
   },
   {
@@ -1308,6 +1352,134 @@
     "루카×루카",
     "테루카제코하루",
     "코이나미미즈키"
+   ]
+  },
+  {
+   "name": "Merry Mellow",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "공식 X 바이오(2025.6.21 Debut·「#メリーでメローなユーフォリア」)·IDOL Watch 그룹 페이지(6인)",
+   "photo": "assets/teams/merry-mellow.webp",
+   "bio": "‘메리하고 멜로한 유포리아’를 내건 2025년 6월 데뷔 오사카 6인조 아이돌",
+   "bioJa": "「メリーでメローなユーフォリア」を掲げる2025年6月デビューの大阪6人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "涼歌みお",
+    "日向にこ",
+    "美園萌萌奈",
+    "桜井美琴",
+    "月乃るうあ",
+    "青葉小梅"
+   ],
+   "links": {
+    "x": "https://x.com/MerryMellow_O",
+    "link": "https://lit.link/merrymellow",
+    "instagram": "https://www.instagram.com/MerryMellow_O/",
+    "youtube": "https://www.youtube.com/@merrymellow_o",
+    "tiktok": "https://www.tiktok.com/@merrymellow_o"
+   },
+   "membersKo": [
+    "료타미오",
+    "휴우가니코",
+    "미소노호호나",
+    "사쿠라이미코토",
+    "가츠노루우아",
+    "아오바코메"
+   ]
+  },
+  {
+   "name": "NEO BREAK",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2219",
+   "photo": "assets/teams/neobreak.webp",
+   "bio": "오사카를 거점으로 활동하는 6인조 아이돌 그룹. 한마디로 '장르리스 개성파'.",
+   "bioJa": "NEO BREAKは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ジャンルレス個性派」。現在6人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "綾崎愛莉果",
+    "西叶華",
+    "佐野詩音",
+    "桜羽夢來",
+    "夏凪来未",
+    "吉田杏"
+   ],
+   "links": {
+    "x": "https://x.com/NEOBREAK_info",
+    "youtube": "https://www.youtube.com/c/NEOBREAK/",
+    "instagram": "https://instagram.com/neobreak_official",
+    "tiktok": "https://www.tiktok.com/@neobreak0408"
+   },
+   "memberProfiles": [
+    {
+     "name": "綾崎愛莉果",
+     "nameKo": "아야사키아이리카",
+     "photo": "assets/teams/neobreak-m1.webp",
+     "xUrl": "https://x.com/neobreak_erika",
+     "instagramUrl": "https://www.instagram.com/erika_u._.u/"
+    },
+    {
+     "name": "西叶華",
+     "nameKo": "니시카노하나",
+     "photo": "assets/teams/neobreak-m2.webp",
+     "xUrl": "https://x.com/neobreak_kyoka",
+     "instagramUrl": "https://www.instagram.com/kyoka._.0927/"
+    },
+    {
+     "name": "佐野詩音",
+     "nameKo": "사노시온",
+     "photo": "assets/teams/neobreak-m3.webp",
+     "xUrl": "https://x.com/neobreak_shion",
+     "instagramUrl": "https://www.instagram.com/neo__saltn"
+    },
+    {
+     "name": "桜羽夢來",
+     "nameKo": "사쿠라하네유메키",
+     "photo": "assets/teams/neobreak-m4.webp",
+     "xUrl": "https://x.com/neobreak_yura",
+     "tiktokUrl": "https://www.tiktok.com/@yurabou06",
+     "instagramUrl": "https://www.instagram.com/yurayura_0604"
+    },
+    {
+     "name": "夏凪来未",
+     "nameKo": "나츠나기쿠루미",
+     "photo": "assets/teams/neobreak-m5.webp",
+     "xUrl": "https://x.com/neobreak_kurumi",
+     "instagramUrl": "https://www.instagram.com/neo_kurumi78"
+    },
+    {
+     "name": "吉田杏",
+     "nameKo": "요시다안즈",
+     "photo": "assets/teams/neobreak-m6.webp",
+     "xUrl": "https://x.com/neobreak_ann",
+     "instagramUrl": "https://www.instagram.com/_annchaaan_"
+    }
+   ],
+   "membersKo": [
+    "아야사키아이리카",
+    "니시카노하나",
+    "사노시온",
+    "사쿠라하네유메키",
+    "나츠나기쿠루미",
+    "요시다안즈"
    ]
   },
   {
@@ -1704,49 +1876,6 @@
    ]
   },
   {
-   "name": "tune time capsule",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 7,
-   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인)",
-   "photo": "assets/teams/tune-time-capsule.webp",
-   "bio": "‘이 순간을 미래에 남긴다’를 내건 오사카 7인조 아이돌",
-   "bioJa": "『この一瞬を、未来に残す。』を掲げる大阪の7人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "佐野まい",
-    "日富ひよ",
-    "一ノ瀬てあ",
-    "佐倉萌乃",
-    "西谷にいな",
-    "朝日奈ちゅな",
-    "白石ふたば"
-   ],
-   "links": {
-    "x": "https://x.com/tunetimecapsule",
-    "official": "https://tunetimecapsule.ntrecords.com",
-    "youtube": "https://www.youtube.com/@tunetimecapsule",
-    "instagram": "https://www.instagram.com/_tunetimecapsule"
-   },
-   "membersKo": [
-    "사노마이",
-    "니치토미히요",
-    "이치노세테아",
-    "사쿠라모에노",
-    "니시타니니이나",
-    "아사히나추나",
-    "시로이시후타바"
-   ]
-  },
-  {
    "name": "お掃除ユニットCLEAR'S",
    "gender": null,
    "category": "underground",
@@ -1876,6 +2005,46 @@
    ]
   },
   {
+   "name": "脳内パステル",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "IDOL Watch 그룹 페이지(6인·2021年6月22日結成·ひとことで言うと 幸せ楽しいフレッシュ)",
+   "photo": "assets/teams/nounaipastel.webp",
+   "bio": "‘행복하고 즐거운 프레시’를 내건 2021년 결성 오사카 6인조 아이돌",
+   "bioJa": "「幸せ楽しいフレッシュ」を掲げる2021年結成の大阪6人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "あいな",
+    "りる",
+    "なの",
+    "ことこ",
+    "らら",
+    "あいり"
+   ],
+   "links": {
+    "x": "https://x.com/Nopas_Official",
+    "youtube": "https://www.youtube.com/@nounaipastel",
+    "instagram": "https://www.instagram.com/nounaipastel/"
+   },
+   "nameKo": "노나이파스테루",
+   "membersKo": [
+    "아이나",
+    "리루",
+    "나노",
+    "코토코",
+    "라라",
+    "아이리"
+   ]
+  },
+  {
    "name": "AsteRythm",
    "gender": null,
    "category": "underground",
@@ -1970,6 +2139,67 @@
     "쿠도주리아",
     "도후쿠미코토",
     "히나노"
+   ]
+  },
+  {
+   "name": "COzMICぱれーど",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19652",
+   "photo": "assets/teams/cozmic.webp",
+   "bio": "오사카를 거점으로 활동하는 4인조 아이돌 그룹.",
+   "bioJa": "COzMICぱれーどは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "恋詠さや",
+    "星宙きらり",
+    "星華める",
+    "乙瀬花園"
+   ],
+   "links": {
+    "x": "https://x.com/COzMIC_parade"
+   },
+   "memberProfiles": [
+    {
+     "name": "恋詠さや",
+     "nameKo": "코이에이사야",
+     "photo": "assets/teams/cozmic-m1.webp",
+     "xUrl": "https://x.com/cozmic_venus"
+    },
+    {
+     "name": "星宙きらり",
+     "nameKo": "호시추우키라리",
+     "photo": "assets/teams/cozmic-m2.webp",
+     "xUrl": "https://x.com/cozmic_neptune"
+    },
+    {
+     "name": "星華める",
+     "nameKo": "호시하나메루",
+     "photo": "assets/teams/cozmic-m3.webp",
+     "xUrl": "https://x.com/cozmic__saturn"
+    },
+    {
+     "name": "乙瀬花園",
+     "nameKo": "오츠세하나조노",
+     "photo": "assets/teams/cozmic-m4.webp",
+     "xUrl": "https://x.com/cozmic_mars"
+    }
+   ],
+   "nameKo": "COzMIC파레도",
+   "membersKo": [
+    "코이에이사야",
+    "호시추우키라리",
+    "호시하나메루",
+    "오츠세하나조노"
    ]
   },
   {
@@ -2091,48 +2321,6 @@
    "evidence": ""
   },
   {
-   "name": "Merry Mellow",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "공식 X 바이오(2025.6.21 Debut·「#メリーでメローなユーフォリア」)·IDOL Watch 그룹 페이지(6인)",
-   "photo": "assets/teams/merry-mellow.webp",
-   "bio": "‘메리하고 멜로한 유포리아’를 내건 2025년 6월 데뷔 오사카 6인조 아이돌",
-   "bioJa": "「メリーでメローなユーフォリア」を掲げる2025年6月デビューの大阪6人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "涼歌みお",
-    "日向にこ",
-    "美園萌萌奈",
-    "桜井美琴",
-    "月乃るうあ",
-    "青葉小梅"
-   ],
-   "links": {
-    "x": "https://x.com/MerryMellow_O",
-    "link": "https://lit.link/merrymellow",
-    "instagram": "https://www.instagram.com/MerryMellow_O/",
-    "youtube": "https://www.youtube.com/@merrymellow_o",
-    "tiktok": "https://www.tiktok.com/@merrymellow_o"
-   },
-   "membersKo": [
-    "료타미오",
-    "휴우가니코",
-    "미소노호호나",
-    "사쿠라이미코토",
-    "가츠노루우아",
-    "아오바코메"
-   ]
-  },
-  {
    "name": "Mr.Children",
    "gender": null,
    "category": null,
@@ -2143,92 +2331,6 @@
    ],
    "eventCount": 6,
    "evidence": ""
-  },
-  {
-   "name": "NEO BREAK",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2219",
-   "photo": "assets/teams/neobreak.webp",
-   "bio": "오사카를 거점으로 활동하는 6인조 아이돌 그룹. 한마디로 '장르리스 개성파'.",
-   "bioJa": "NEO BREAKは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ジャンルレス個性派」。現在6人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "綾崎愛莉果",
-    "西叶華",
-    "佐野詩音",
-    "桜羽夢來",
-    "夏凪来未",
-    "吉田杏"
-   ],
-   "links": {
-    "x": "https://x.com/NEOBREAK_info",
-    "youtube": "https://www.youtube.com/c/NEOBREAK/",
-    "instagram": "https://instagram.com/neobreak_official",
-    "tiktok": "https://www.tiktok.com/@neobreak0408"
-   },
-   "memberProfiles": [
-    {
-     "name": "綾崎愛莉果",
-     "nameKo": "아야사키아이리카",
-     "photo": "assets/teams/neobreak-m1.webp",
-     "xUrl": "https://x.com/neobreak_erika",
-     "instagramUrl": "https://www.instagram.com/erika_u._.u/"
-    },
-    {
-     "name": "西叶華",
-     "nameKo": "니시카노하나",
-     "photo": "assets/teams/neobreak-m2.webp",
-     "xUrl": "https://x.com/neobreak_kyoka",
-     "instagramUrl": "https://www.instagram.com/kyoka._.0927/"
-    },
-    {
-     "name": "佐野詩音",
-     "nameKo": "사노시온",
-     "photo": "assets/teams/neobreak-m3.webp",
-     "xUrl": "https://x.com/neobreak_shion",
-     "instagramUrl": "https://www.instagram.com/neo__saltn"
-    },
-    {
-     "name": "桜羽夢來",
-     "nameKo": "사쿠라하네유메키",
-     "photo": "assets/teams/neobreak-m4.webp",
-     "xUrl": "https://x.com/neobreak_yura",
-     "tiktokUrl": "https://www.tiktok.com/@yurabou06",
-     "instagramUrl": "https://www.instagram.com/yurayura_0604"
-    },
-    {
-     "name": "夏凪来未",
-     "nameKo": "나츠나기쿠루미",
-     "photo": "assets/teams/neobreak-m5.webp",
-     "xUrl": "https://x.com/neobreak_kurumi",
-     "instagramUrl": "https://www.instagram.com/neo_kurumi78"
-    },
-    {
-     "name": "吉田杏",
-     "nameKo": "요시다안즈",
-     "photo": "assets/teams/neobreak-m6.webp",
-     "xUrl": "https://x.com/neobreak_ann",
-     "instagramUrl": "https://www.instagram.com/_annchaaan_"
-    }
-   ],
-   "membersKo": [
-    "아야사키아이리카",
-    "니시카노하나",
-    "사노시온",
-    "사쿠라하네유메키",
-    "나츠나기쿠루미",
-    "요시다안즈"
-   ]
   },
   {
    "name": "SixTONES",
@@ -2312,6 +2414,152 @@
    ]
   },
   {
+   "name": "すーぱーぷーばぁー!!",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2641",
+   "photo": "assets/teams/superpouvoir.webp",
+   "bio": "오사카를 거점으로 활동하는 8인조 아이돌 그룹.",
+   "bioJa": "すーぱーぷーばぁー!!は大阪府を拠点に活動するアイドルグループ。現在8人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "暁月ヒナタ",
+    "星宮ゆりか",
+    "夏野乃ノ楓",
+    "恋恋乃春りお",
+    "妃奈乃愛莉",
+    "上條奈夏",
+    "藤堂未渚",
+    "天羽生茜"
+   ],
+   "links": {
+    "x": "https://x.com/_superpouvoir",
+    "instagram": "https://www.instagram.com/_superpouvoir/",
+    "tiktok": "https://www.tiktok.com/@_superpouvoir"
+   },
+   "memberProfiles": [
+    {
+     "name": "暁月ヒナタ",
+     "nameKo": "아카츠키가츠히나타",
+     "photo": "assets/teams/superpouvoir-m1.webp",
+     "xUrl": "https://x.com/hinata_spv",
+     "tiktokUrl": "https://www.tiktok.com/@hinata_spv",
+     "instagramUrl": "https://www.instagram.com/hinata_spv"
+    },
+    {
+     "name": "星宮ゆりか",
+     "nameKo": "호시미야유리카",
+     "photo": "assets/teams/superpouvoir-m2.webp",
+     "xUrl": "https://x.com/yurika_spv_",
+     "instagramUrl": "https://www.instagram.com/yurika_spv_"
+    },
+    {
+     "name": "夏野乃ノ楓",
+     "nameKo": "나츠노노노모미지",
+     "photo": "assets/teams/superpouvoir-m3.webp",
+     "xUrl": "https://x.com/nonoka_spv",
+     "instagramUrl": "https://www.instagram.com/nonoka_spv_"
+    },
+    {
+     "name": "恋恋乃春りお",
+     "nameKo": "코이코이노하루리오",
+     "photo": "assets/teams/superpouvoir-m4.webp",
+     "xUrl": "https://x.com/Rio_spv_",
+     "instagramUrl": "https://www.instagram.com/rio_spv_"
+    },
+    {
+     "name": "妃奈乃愛莉",
+     "nameKo": "히나노아이리",
+     "photo": "assets/teams/superpouvoir-m5.webp",
+     "xUrl": "https://x.com/airi_spv",
+     "tiktokUrl": "https://www.tiktok.com/@airi_spv",
+     "instagramUrl": "https://www.instagram.com/airi_spv/"
+    },
+    {
+     "name": "上條奈夏",
+     "nameKo": "우에조나나츠",
+     "photo": "assets/teams/superpouvoir-m6.webp",
+     "xUrl": "https://x.com/nana_spv",
+     "tiktokUrl": "https://www.tiktok.com/@nana_spv",
+     "instagramUrl": "https://www.instagram.com/nana_spv_/"
+    },
+    {
+     "name": "藤堂未渚",
+     "nameKo": "토도히츠지나기사",
+     "photo": "assets/teams/superpouvoir-m7.webp",
+     "xUrl": "https://x.com/mina_spv",
+     "instagramUrl": "https://www.instagram.com/mina_spv_"
+    },
+    {
+     "name": "天羽生茜",
+     "nameKo": "아모나마아카네",
+     "photo": "assets/teams/superpouvoir-m8.webp",
+     "xUrl": "https://x.com/akane_spv",
+     "tiktokUrl": "https://www.tiktok.com/@amou_akane",
+     "instagramUrl": "https://www.instagram.com/akane_spv"
+    }
+   ],
+   "nameKo": "스파푸바아!!",
+   "membersKo": [
+    "아카츠키가츠히나타",
+    "호시미야유리카",
+    "나츠노노노모미지",
+    "코이코이노하루리오",
+    "히나노아이리",
+    "우에조나나츠",
+    "토도히츠지나기사",
+    "아모나마아카네"
+   ]
+  },
+  {
+   "name": "にぃよん！",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "공식 X 바이오(大阪を舞台に冒険するアイドルRPG「にぃよん！」)·IDOL Watch 그룹 페이지(6인)",
+   "photo": "assets/teams/niyon.webp",
+   "bio": "오사카를 무대로 모험하는 아이돌 RPG · 오사카 6인조",
+   "bioJa": "大阪を舞台に冒険するアイドルRPG「にぃよん！」大阪6人組",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "港ほのか",
+    "平野ぴなな",
+    "北ななか",
+    "此花ななこ",
+    "福島れいな",
+    "西きさき"
+   ],
+   "links": {
+    "x": "https://x.com/NIYON_OGP"
+   },
+   "nameKo": "니이욘！",
+   "membersKo": [
+    "미나토호노카",
+    "헤이야피나나",
+    "키타나나카",
+    "코노하나나나코",
+    "후쿠시마레이나",
+    "니시키사키"
+   ]
+  },
+  {
    "name": "わんだふる×ぱにっく",
    "gender": null,
    "category": "underground",
@@ -2345,6 +2593,95 @@
     "instagram": "https://www.instagram.com/official_achr/"
    },
    "nameKo": "아카데믹쿠·호라"
+  },
+  {
+   "name": "グットクルー",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "contacts.csv 정확 매칭(팀명 'グットクルー' → _norm_name 'グットクルー') · idolwatch 프로필 https://idolwatch.jp/group/2595",
+   "photo": "assets/teams/gootcrew.webp",
+   "bioJa": "グットクルーは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ楽しいロック」。現在6人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "彩恋なな",
+    "橘ゆきの",
+    "星月れみな",
+    "葵まお",
+    "天羽さら",
+    "一ノ瀬りの"
+   ],
+   "links": {
+    "x": "https://x.com/gootcrew_",
+    "youtube": "https://www.youtube.com/@gootcrew",
+    "tiktok": "https://www.tiktok.com/@gootcrew"
+   },
+   "memberProfiles": [
+    {
+     "name": "彩恋なな",
+     "nameKo": "사이코이나나",
+     "photo": "assets/teams/gootcrew-m1.webp",
+     "xUrl": "https://x.com/goocre_nana",
+     "tiktokUrl": "https://www.tiktok.com/@nana_haretuki",
+     "instagramUrl": "https://www.instagram.com/minicrew_nana/"
+    },
+    {
+     "name": "橘ゆきの",
+     "nameKo": "타치바나유키노",
+     "photo": "assets/teams/gootcrew-m2.webp",
+     "xUrl": "https://x.com/goocre_yukino",
+     "instagramUrl": "https://www.instagram.com/yukino_minicrew/"
+    },
+    {
+     "name": "星月れみな",
+     "nameKo": "호시즈키레미나",
+     "photo": "assets/teams/gootcrew-m3.webp",
+     "xUrl": "https://x.com/goocre_remina",
+     "tiktokUrl": "https://www.tiktok.com/@remina_minicrew",
+     "instagramUrl": "https://www.instagram.com/remina_minicrew/"
+    },
+    {
+     "name": "葵まお",
+     "nameKo": "아오이마오",
+     "photo": "assets/teams/gootcrew-m4.webp",
+     "xUrl": "https://x.com/goocre_mao",
+     "tiktokUrl": "https://www.tiktok.com/@goocre_mao",
+     "instagramUrl": "https://www.instagram.com/goocre_mao"
+    },
+    {
+     "name": "天羽さら",
+     "nameKo": "아모사라",
+     "photo": "assets/teams/gootcrew-m5.webp",
+     "xUrl": "https://x.com/goocre_sara",
+     "tiktokUrl": "https://www.tiktok.com/@goocre_sara",
+     "instagramUrl": "https://www.instagram.com/goocre_sara"
+    },
+    {
+     "name": "一ノ瀬りの",
+     "nameKo": "이치노세리노",
+     "photo": "assets/teams/gootcrew-m6.webp",
+     "xUrl": "https://x.com/goocre_rino",
+     "tiktokUrl": "https://www.tiktok.com/@rino_gootcrew",
+     "instagramUrl": "https://www.instagram.com/goocre_rino"
+    }
+   ],
+   "nameKo": "굳토쿠루",
+   "membersKo": [
+    "사이코이나나",
+    "타치바나유키노",
+    "호시즈키레미나",
+    "아오이마오",
+    "아모사라",
+    "이치노세리노"
+   ]
   },
   {
    "name": "プラチナリボン",
@@ -2583,45 +2920,6 @@
     "instagram": "https://www.instagram.com/kyou_mei429"
    },
    "nameKo": "쿄메이-ｷｮｳﾒｲ"
-  },
-  {
-   "name": "脳内パステル",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "IDOL Watch 그룹 페이지(6인·2021年6月22日結成·ひとことで言うと 幸せ楽しいフレッシュ)",
-   "photo": "assets/teams/nounaipastel.webp",
-   "bio": "‘행복하고 즐거운 프레시’를 내건 2021년 결성 오사카 6인조 아이돌",
-   "bioJa": "「幸せ楽しいフレッシュ」を掲げる2021年結成の大阪6人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "あいな",
-    "りる",
-    "なの",
-    "ことこ",
-    "らら",
-    "あいり"
-   ],
-   "links": {
-    "x": "https://x.com/Nopas_Official",
-    "youtube": "https://www.youtube.com/@nounaipastel",
-    "instagram": "https://www.instagram.com/nounaipastel/"
-   },
-   "nameKo": "노나이파스테루",
-   "membersKo": [
-    "아이나",
-    "리루",
-    "나노",
-    "코토코",
-    "라라",
-    "아이리"
-   ]
   },
   {
    "name": "超★NOVA24’",
@@ -2904,67 +3202,6 @@
    ]
   },
   {
-   "name": "COzMICぱれーど",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19652",
-   "photo": "assets/teams/cozmic.webp",
-   "bio": "오사카를 거점으로 활동하는 4인조 아이돌 그룹.",
-   "bioJa": "COzMICぱれーどは大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "恋詠さや",
-    "星宙きらり",
-    "星華める",
-    "乙瀬花園"
-   ],
-   "links": {
-    "x": "https://x.com/COzMIC_parade"
-   },
-   "memberProfiles": [
-    {
-     "name": "恋詠さや",
-     "nameKo": "코이에이사야",
-     "photo": "assets/teams/cozmic-m1.webp",
-     "xUrl": "https://x.com/cozmic_venus"
-    },
-    {
-     "name": "星宙きらり",
-     "nameKo": "호시추우키라리",
-     "photo": "assets/teams/cozmic-m2.webp",
-     "xUrl": "https://x.com/cozmic_neptune"
-    },
-    {
-     "name": "星華める",
-     "nameKo": "호시하나메루",
-     "photo": "assets/teams/cozmic-m3.webp",
-     "xUrl": "https://x.com/cozmic__saturn"
-    },
-    {
-     "name": "乙瀬花園",
-     "nameKo": "오츠세하나조노",
-     "photo": "assets/teams/cozmic-m4.webp",
-     "xUrl": "https://x.com/cozmic_mars"
-    }
-   ],
-   "nameKo": "COzMIC파레도",
-   "membersKo": [
-    "코이에이사야",
-    "호시추우키라리",
-    "호시하나메루",
-    "오츠세하나조노"
-   ]
-  },
-  {
    "name": "CleeeaN",
    "gender": null,
    "category": "underground",
@@ -2994,6 +3231,70 @@
    ],
    "eventCount": 5,
    "evidence": ""
+  },
+  {
+   "name": "HIGH SPY DOLL",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "contacts.csv 정확 매칭(팀명 'HIGH SPY DOLL' → _norm_name 'highspydoll') · idolwatch 프로필 https://idolwatch.jp/group/2578",
+   "photo": "assets/teams/highspydoll.webp",
+   "bioJa": "HIGH SPY DOLLは2023年結成、大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "藤井夏望",
+    "麻倉れいか",
+    "夏綺りりな",
+    "萌木れな"
+   ],
+   "links": {
+    "x": "https://x.com/tenseishitaspd",
+    "youtube": "https://youtube.com/channel/UC9Mv1IJZlQFYClnE_XyPPvw",
+    "tiktok": "https://www.tiktok.com/@spadochan0613"
+   },
+   "memberProfiles": [
+    {
+     "name": "藤井夏望",
+     "nameKo": "후지이나츠보",
+     "photo": "assets/teams/highspydoll-m1.webp",
+     "xUrl": "https://x.com/hsd_natsumi",
+     "tiktokUrl": "https://www.tiktok.com/@hsd_natsumi_",
+     "instagramUrl": "https://www.instagram.com/hsd_natsumi/"
+    },
+    {
+     "name": "麻倉れいか",
+     "nameKo": "아사쿠라레이카",
+     "photo": "assets/teams/highspydoll-m2.webp",
+     "xUrl": "https://x.com/hsd_reika",
+     "tiktokUrl": "https://www.tiktok.com/@hsd_reika",
+     "instagramUrl": "https://www.instagram.com/hsd_reika/"
+    },
+    {
+     "name": "夏綺りりな",
+     "nameKo": "나츠키리리나",
+     "photo": "assets/teams/highspydoll-m3.webp",
+     "xUrl": "https://x.com/HSD_ririna"
+    },
+    {
+     "name": "萌木れな",
+     "nameKo": "호키레나",
+     "photo": "assets/teams/highspydoll-m4.webp",
+     "xUrl": "https://x.com/HSD_rena"
+    }
+   ],
+   "membersKo": [
+    "후지이나츠보",
+    "아사쿠라레이카",
+    "나츠키리리나",
+    "호키레나"
+   ]
   },
   {
    "name": "I.VILL",
@@ -3236,6 +3537,95 @@
    ],
    "eventCount": 5,
    "evidence": ""
+  },
+  {
+   "name": "WT☆Egret",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "contacts.csv 정확 매칭(팀명 'WT☆Egret' → _norm_name 'wtegret') · idolwatch 프로필 https://idolwatch.jp/group/1379",
+   "photo": "assets/teams/wtegret.webp",
+   "bioJa": "WT☆Egretは2016年結成、兵庫県を拠点に活動するアイドルグループ。ひとことで言うと「ご当地」。現在7人で活動中。",
+   "base": "兵庫",
+   "baseKo": "효고",
+   "members": [
+    "朝日のあ",
+    "宮瀬ほの",
+    "花守桃果",
+    "神崎ももな",
+    "西野まりな",
+    "皐月ゆい",
+    "古家美花"
+   ],
+   "links": {
+    "x": "https://x.com/wt_egret",
+    "youtube": "https://www.youtube.com/channel/UC8XwHDyDIujXs21Fdh7F77A",
+    "instagram": "https://www.instagram.com/wt_egret/",
+    "tiktok": "https://www.tiktok.com/@wtegret_official"
+   },
+   "memberProfiles": [
+    {
+     "name": "朝日のあ",
+     "nameKo": "아사히노아",
+     "photo": "assets/teams/wtegret-m1.webp",
+     "xUrl": "https://x.com/wte_noa",
+     "instagramUrl": "https://www.instagram.com/asahi_noa__/"
+    },
+    {
+     "name": "宮瀬ほの",
+     "nameKo": "미야세호노",
+     "photo": "assets/teams/wtegret-m2.webp",
+     "xUrl": "https://x.com/wte_hono",
+     "tiktokUrl": "https://www.tiktok.com/@wte_hono"
+    },
+    {
+     "name": "花守桃果",
+     "nameKo": "하나슈모모카",
+     "photo": "assets/teams/wtegret-m3.webp",
+     "xUrl": "https://x.com/wte_touka"
+    },
+    {
+     "name": "神崎ももな",
+     "nameKo": "칸자키모모나",
+     "photo": "assets/teams/wtegret-m4.webp",
+     "xUrl": "https://x.com/wte_kanzaki",
+     "tiktokUrl": "https://www.tiktok.com/@wte_momona",
+     "instagramUrl": "https://www.instagram.com/knzk_mmn/"
+    },
+    {
+     "name": "西野まりな",
+     "nameKo": "니시노마리나",
+     "photo": "assets/teams/wtegret-m5.webp",
+     "xUrl": "https://x.com/wte_marina"
+    },
+    {
+     "name": "皐月ゆい",
+     "nameKo": "고가츠유이",
+     "photo": "assets/teams/wtegret-m6.webp",
+     "xUrl": "https://x.com/wte_yui"
+    },
+    {
+     "name": "古家美花",
+     "nameKo": "코이에미카",
+     "photo": "assets/teams/wtegret-m7.webp",
+     "xUrl": "https://x.com/wte_mihana"
+    }
+   ],
+   "membersKo": [
+    "아사히노아",
+    "미야세호노",
+    "하나슈모모카",
+    "칸자키모모나",
+    "니시노마리나",
+    "고가츠유이",
+    "코이에미카"
+   ]
   },
   {
    "name": "sustain",
@@ -3523,112 +3913,6 @@
    ]
   },
   {
-   "name": "すーぱーぷーばぁー!!",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2641",
-   "photo": "assets/teams/superpouvoir.webp",
-   "bio": "오사카를 거점으로 활동하는 8인조 아이돌 그룹.",
-   "bioJa": "すーぱーぷーばぁー!!は大阪府を拠点に活動するアイドルグループ。現在8人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "暁月ヒナタ",
-    "星宮ゆりか",
-    "夏野乃ノ楓",
-    "恋恋乃春りお",
-    "妃奈乃愛莉",
-    "上條奈夏",
-    "藤堂未渚",
-    "天羽生茜"
-   ],
-   "links": {
-    "x": "https://x.com/_superpouvoir",
-    "instagram": "https://www.instagram.com/_superpouvoir/",
-    "tiktok": "https://www.tiktok.com/@_superpouvoir"
-   },
-   "memberProfiles": [
-    {
-     "name": "暁月ヒナタ",
-     "nameKo": "아카츠키가츠히나타",
-     "photo": "assets/teams/superpouvoir-m1.webp",
-     "xUrl": "https://x.com/hinata_spv",
-     "tiktokUrl": "https://www.tiktok.com/@hinata_spv",
-     "instagramUrl": "https://www.instagram.com/hinata_spv"
-    },
-    {
-     "name": "星宮ゆりか",
-     "nameKo": "호시미야유리카",
-     "photo": "assets/teams/superpouvoir-m2.webp",
-     "xUrl": "https://x.com/yurika_spv_",
-     "instagramUrl": "https://www.instagram.com/yurika_spv_"
-    },
-    {
-     "name": "夏野乃ノ楓",
-     "nameKo": "나츠노노노모미지",
-     "photo": "assets/teams/superpouvoir-m3.webp",
-     "xUrl": "https://x.com/nonoka_spv",
-     "instagramUrl": "https://www.instagram.com/nonoka_spv_"
-    },
-    {
-     "name": "恋恋乃春りお",
-     "nameKo": "코이코이노하루리오",
-     "photo": "assets/teams/superpouvoir-m4.webp",
-     "xUrl": "https://x.com/Rio_spv_",
-     "instagramUrl": "https://www.instagram.com/rio_spv_"
-    },
-    {
-     "name": "妃奈乃愛莉",
-     "nameKo": "히나노아이리",
-     "photo": "assets/teams/superpouvoir-m5.webp",
-     "xUrl": "https://x.com/airi_spv",
-     "tiktokUrl": "https://www.tiktok.com/@airi_spv",
-     "instagramUrl": "https://www.instagram.com/airi_spv/"
-    },
-    {
-     "name": "上條奈夏",
-     "nameKo": "우에조나나츠",
-     "photo": "assets/teams/superpouvoir-m6.webp",
-     "xUrl": "https://x.com/nana_spv",
-     "tiktokUrl": "https://www.tiktok.com/@nana_spv",
-     "instagramUrl": "https://www.instagram.com/nana_spv_/"
-    },
-    {
-     "name": "藤堂未渚",
-     "nameKo": "토도히츠지나기사",
-     "photo": "assets/teams/superpouvoir-m7.webp",
-     "xUrl": "https://x.com/mina_spv",
-     "instagramUrl": "https://www.instagram.com/mina_spv_"
-    },
-    {
-     "name": "天羽生茜",
-     "nameKo": "아모나마아카네",
-     "photo": "assets/teams/superpouvoir-m8.webp",
-     "xUrl": "https://x.com/akane_spv",
-     "tiktokUrl": "https://www.tiktok.com/@amou_akane",
-     "instagramUrl": "https://www.instagram.com/akane_spv"
-    }
-   ],
-   "nameKo": "스파푸바아!!",
-   "membersKo": [
-    "아카츠키가츠히나타",
-    "호시미야유리카",
-    "나츠노노노모미지",
-    "코이코이노하루리오",
-    "히나노아이리",
-    "우에조나나츠",
-    "토도히츠지나기사",
-    "아모나마아카네"
-   ]
-  },
-  {
    "name": "なにわぱれっと",
    "gender": null,
    "category": "underground",
@@ -3696,45 +3980,6 @@
    ]
   },
   {
-   "name": "にぃよん！",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "공식 X 바이오(大阪を舞台に冒険するアイドルRPG「にぃよん！」)·IDOL Watch 그룹 페이지(6인)",
-   "photo": "assets/teams/niyon.webp",
-   "bio": "오사카를 무대로 모험하는 아이돌 RPG · 오사카 6인조",
-   "bioJa": "大阪を舞台に冒険するアイドルRPG「にぃよん！」大阪6人組",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "港ほのか",
-    "平野ぴなな",
-    "北ななか",
-    "此花ななこ",
-    "福島れいな",
-    "西きさき"
-   ],
-   "links": {
-    "x": "https://x.com/NIYON_OGP"
-   },
-   "nameKo": "니이욘！",
-   "membersKo": [
-    "미나토호노카",
-    "헤이야피나나",
-    "키타나나카",
-    "코노하나나나코",
-    "후쿠시마레이나",
-    "니시키사키"
-   ]
-  },
-  {
    "name": "ぼや〜ぢゅ",
    "gender": null,
    "category": "underground",
@@ -3751,91 +3996,117 @@
    "nameKo": "보야〜주"
   },
   {
-   "name": "グットクルー",
+   "name": "カラフルスクリーム",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
+    "curated",
     "portal"
    ],
    "eventCount": 5,
-   "evidence": "contacts.csv 정확 매칭(팀명 'グットクルー' → _norm_name 'グットクルー') · idolwatch 프로필 https://idolwatch.jp/group/2595",
-   "photo": "assets/teams/gootcrew.webp",
-   "bioJa": "グットクルーは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ楽しいロック」。現在6人で活動中。",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3044",
+   "photo": "assets/teams/colorfulscream.webp",
+   "bio": "오사카를 거점으로 활동하는 10인조 아이돌 그룹. 한마디로 '귀엽고 즐거운 컬러풀'.",
+   "bioJa": "カラフルスクリームは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「可愛い楽しいカラフル」。現在10人で活動中。",
    "base": "大阪",
    "baseKo": "오사카",
    "members": [
-    "彩恋なな",
-    "橘ゆきの",
-    "星月れみな",
-    "葵まお",
-    "天羽さら",
-    "一ノ瀬りの"
+    "なこ",
+    "みくる",
+    "ゆうか",
+    "かれん",
+    "あみ",
+    "みゆ",
+    "りな",
+    "あいな",
+    "さや",
+    "かのん"
    ],
    "links": {
-    "x": "https://x.com/gootcrew_",
-    "youtube": "https://www.youtube.com/@gootcrew",
-    "tiktok": "https://www.tiktok.com/@gootcrew"
+    "x": "https://x.com/colorful_scream",
+    "youtube": "https://www.youtube.com/channel/UCBzZX8-psAoq1S_Xen91aLQ"
    },
    "memberProfiles": [
     {
-     "name": "彩恋なな",
-     "nameKo": "사이코이나나",
-     "photo": "assets/teams/gootcrew-m1.webp",
-     "xUrl": "https://x.com/goocre_nana",
-     "tiktokUrl": "https://www.tiktok.com/@nana_haretuki",
-     "instagramUrl": "https://www.instagram.com/minicrew_nana/"
+     "name": "なこ",
+     "nameKo": "나코",
+     "photo": "assets/teams/colorfulscream-m1.webp",
+     "xUrl": "https://x.com/nako_colorful",
+     "tiktokUrl": "https://www.tiktok.com/@nako_colorful",
+     "instagramUrl": "https://www.instagram.com/nako_colorful_2/"
     },
     {
-     "name": "橘ゆきの",
-     "nameKo": "타치바나유키노",
-     "photo": "assets/teams/gootcrew-m2.webp",
-     "xUrl": "https://x.com/goocre_yukino",
-     "instagramUrl": "https://www.instagram.com/yukino_minicrew/"
+     "name": "みくる",
+     "nameKo": "미쿠루",
+     "photo": "assets/teams/colorfulscream-m2.webp",
+     "xUrl": "https://x.com/mikuru_colorful",
+     "instagramUrl": "https://www.instagram.com/mikuru_colorful/"
     },
     {
-     "name": "星月れみな",
-     "nameKo": "호시즈키레미나",
-     "photo": "assets/teams/gootcrew-m3.webp",
-     "xUrl": "https://x.com/goocre_remina",
-     "tiktokUrl": "https://www.tiktok.com/@remina_minicrew",
-     "instagramUrl": "https://www.instagram.com/remina_minicrew/"
+     "name": "ゆうか",
+     "nameKo": "유우카",
+     "photo": "assets/teams/colorfulscream-m3.webp",
+     "xUrl": "https://x.com/Uuka_colorful",
+     "tiktokUrl": "https://www.tiktok.com/@mogumunichan",
+     "instagramUrl": "https://www.instagram.com/Uuka_colorful/"
     },
     {
-     "name": "葵まお",
-     "nameKo": "아오이마오",
-     "photo": "assets/teams/gootcrew-m4.webp",
-     "xUrl": "https://x.com/goocre_mao",
-     "tiktokUrl": "https://www.tiktok.com/@goocre_mao",
-     "instagramUrl": "https://www.instagram.com/goocre_mao"
+     "name": "かれん",
+     "nameKo": "카렌",
+     "photo": "assets/teams/colorfulscream-m4.webp",
+     "xUrl": "https://x.com/karen_colorful"
     },
     {
-     "name": "天羽さら",
-     "nameKo": "아모사라",
-     "photo": "assets/teams/gootcrew-m5.webp",
-     "xUrl": "https://x.com/goocre_sara",
-     "tiktokUrl": "https://www.tiktok.com/@goocre_sara",
-     "instagramUrl": "https://www.instagram.com/goocre_sara"
+     "name": "あみ",
+     "nameKo": "아미",
+     "photo": "assets/teams/colorfulscream-m5.webp",
+     "xUrl": "https://x.com/ami_colorful_"
     },
     {
-     "name": "一ノ瀬りの",
-     "nameKo": "이치노세리노",
-     "photo": "assets/teams/gootcrew-m6.webp",
-     "xUrl": "https://x.com/goocre_rino",
-     "tiktokUrl": "https://www.tiktok.com/@rino_gootcrew",
-     "instagramUrl": "https://www.instagram.com/goocre_rino"
+     "name": "みゆ",
+     "nameKo": "미유",
+     "photo": "assets/teams/colorfulscream-m6.webp",
+     "xUrl": "https://x.com/miyu__colorful"
+    },
+    {
+     "name": "りな",
+     "nameKo": "리나",
+     "photo": "assets/teams/colorfulscream-m7.webp",
+     "xUrl": "https://x.com/rina__colorful"
+    },
+    {
+     "name": "あいな",
+     "nameKo": "아이나",
+     "photo": "assets/teams/colorfulscream-m8.webp",
+     "xUrl": "https://x.com/aina_colorful_"
+    },
+    {
+     "name": "さや",
+     "nameKo": "사야",
+     "photo": "assets/teams/colorfulscream-m9.webp",
+     "xUrl": "https://x.com/saya_colorful"
+    },
+    {
+     "name": "かのん",
+     "nameKo": "카논",
+     "photo": "assets/teams/colorfulscream-m10.webp",
+     "xUrl": "https://x.com/kanon__colorful"
     }
    ],
-   "nameKo": "굳토쿠루",
+   "nameKo": "카라후루스쿠리무",
    "membersKo": [
-    "사이코이나나",
-    "타치바나유키노",
-    "호시즈키레미나",
-    "아오이마오",
-    "아모사라",
-    "이치노세리노"
+    "나코",
+    "미쿠루",
+    "유우카",
+    "카렌",
+    "아미",
+    "미유",
+    "리나",
+    "아이나",
+    "사야",
+    "카논"
    ]
   },
   {
@@ -3886,6 +4157,23 @@
    "eventCount": 5,
    "evidence": "",
    "nameKo": "야바이T샤츠야산"
+  },
+  {
+   "name": "ワッツ◎さーくる",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "contacts.csv 정확 매칭(팀명 'ワッツ◎さーくる' → _norm_name 'ワッツさーくる')",
+   "links": {
+    "x": "https://x.com/whatscircle"
+   },
+   "nameKo": "왇츠◎사쿠루"
   },
   {
    "name": "丑03-USHIMITSU-",
@@ -3939,6 +4227,80 @@
     "EVE",
     "난",
     "엠마"
+   ]
+  },
+  {
+   "name": "感情線は時をこえて",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1596",
+   "photo": "assets/teams/kanjoseninfo.webp",
+   "bio": "2026년 결성, 오사카를 거점으로 활동하는 5인조 아이돌 그룹.",
+   "bioJa": "感情線は時をこえては2026年結成、大阪府を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "波澄さら",
+    "間宮あめ",
+    "心琉にる",
+    "水間はのん",
+    "空羽おとは"
+   ],
+   "links": {
+    "x": "https://x.com/kanjosen_info"
+   },
+   "memberProfiles": [
+    {
+     "name": "波澄さら",
+     "nameKo": "나미스미사라",
+     "photo": "assets/teams/kanjoseninfo-m1.webp",
+     "xUrl": "https://x.com/kanjosen_sara",
+     "instagramUrl": "https://www.instagram.com/sara_hasumi_331"
+    },
+    {
+     "name": "間宮あめ",
+     "nameKo": "마미야아메",
+     "photo": "assets/teams/kanjoseninfo-m2.webp",
+     "xUrl": "https://x.com/kanjosen_ame",
+     "tiktokUrl": "https://www.tiktok.com/@kanjosen_ame"
+    },
+    {
+     "name": "心琉にる",
+     "nameKo": "코코로류우니루",
+     "photo": "assets/teams/kanjoseninfo-m3.webp",
+     "xUrl": "https://x.com/kanjosen_nill",
+     "tiktokUrl": "https://www.tiktok.com/@kanjosen_nill",
+     "instagramUrl": "https://www.instagram.com/nill_kanjosen/"
+    },
+    {
+     "name": "水間はのん",
+     "nameKo": "미즈마하논",
+     "photo": "assets/teams/kanjoseninfo-m4.webp",
+     "xUrl": "https://x.com/kanjosen_hanon",
+     "tiktokUrl": "https://www.tiktok.com/@kanjosen_hanon"
+    },
+    {
+     "name": "空羽おとは",
+     "nameKo": "소라하네오토하",
+     "photo": "assets/teams/kanjoseninfo-m5.webp",
+     "xUrl": "https://x.com/kanjosen_otoha",
+     "tiktokUrl": "https://www.tiktok.com/@kanjosen_otoha"
+    }
+   ],
+   "nameKo": "칸조선하시오코에테",
+   "membersKo": [
+    "나미스미사라",
+    "마미야아메",
+    "코코로류우니루",
+    "미즈마하논",
+    "소라하네오토하"
    ]
   },
   {
@@ -4521,69 +4883,6 @@
    "membersKo": [
     "밤나 코게츠",
     "유메와레아루"
-   ]
-  },
-  {
-   "name": "HIGH SPY DOLL",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "contacts.csv 정확 매칭(팀명 'HIGH SPY DOLL' → _norm_name 'highspydoll') · idolwatch 프로필 https://idolwatch.jp/group/2578",
-   "photo": "assets/teams/highspydoll.webp",
-   "bioJa": "HIGH SPY DOLLは2023年結成、大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "藤井夏望",
-    "麻倉れいか",
-    "夏綺りりな",
-    "萌木れな"
-   ],
-   "links": {
-    "x": "https://x.com/tenseishitaspd",
-    "youtube": "https://youtube.com/channel/UC9Mv1IJZlQFYClnE_XyPPvw",
-    "tiktok": "https://www.tiktok.com/@spadochan0613"
-   },
-   "memberProfiles": [
-    {
-     "name": "藤井夏望",
-     "nameKo": "후지이나츠보",
-     "photo": "assets/teams/highspydoll-m1.webp",
-     "xUrl": "https://x.com/hsd_natsumi",
-     "tiktokUrl": "https://www.tiktok.com/@hsd_natsumi_",
-     "instagramUrl": "https://www.instagram.com/hsd_natsumi/"
-    },
-    {
-     "name": "麻倉れいか",
-     "nameKo": "아사쿠라레이카",
-     "photo": "assets/teams/highspydoll-m2.webp",
-     "xUrl": "https://x.com/hsd_reika",
-     "tiktokUrl": "https://www.tiktok.com/@hsd_reika",
-     "instagramUrl": "https://www.instagram.com/hsd_reika/"
-    },
-    {
-     "name": "夏綺りりな",
-     "nameKo": "나츠키리리나",
-     "photo": "assets/teams/highspydoll-m3.webp",
-     "xUrl": "https://x.com/HSD_ririna"
-    },
-    {
-     "name": "萌木れな",
-     "nameKo": "호키레나",
-     "photo": "assets/teams/highspydoll-m4.webp",
-     "xUrl": "https://x.com/HSD_rena"
-    }
-   ],
-   "membersKo": [
-    "후지이나츠보",
-    "아사쿠라레이카",
-    "나츠키리리나",
-    "호키레나"
    ]
   },
   {
@@ -5252,95 +5551,6 @@
    ]
   },
   {
-   "name": "WT☆Egret",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "contacts.csv 정확 매칭(팀명 'WT☆Egret' → _norm_name 'wtegret') · idolwatch 프로필 https://idolwatch.jp/group/1379",
-   "photo": "assets/teams/wtegret.webp",
-   "bioJa": "WT☆Egretは2016年結成、兵庫県を拠点に活動するアイドルグループ。ひとことで言うと「ご当地」。現在7人で活動中。",
-   "base": "兵庫",
-   "baseKo": "효고",
-   "members": [
-    "朝日のあ",
-    "宮瀬ほの",
-    "花守桃果",
-    "神崎ももな",
-    "西野まりな",
-    "皐月ゆい",
-    "古家美花"
-   ],
-   "links": {
-    "x": "https://x.com/wt_egret",
-    "youtube": "https://www.youtube.com/channel/UC8XwHDyDIujXs21Fdh7F77A",
-    "instagram": "https://www.instagram.com/wt_egret/",
-    "tiktok": "https://www.tiktok.com/@wtegret_official"
-   },
-   "memberProfiles": [
-    {
-     "name": "朝日のあ",
-     "nameKo": "아사히노아",
-     "photo": "assets/teams/wtegret-m1.webp",
-     "xUrl": "https://x.com/wte_noa",
-     "instagramUrl": "https://www.instagram.com/asahi_noa__/"
-    },
-    {
-     "name": "宮瀬ほの",
-     "nameKo": "미야세호노",
-     "photo": "assets/teams/wtegret-m2.webp",
-     "xUrl": "https://x.com/wte_hono",
-     "tiktokUrl": "https://www.tiktok.com/@wte_hono"
-    },
-    {
-     "name": "花守桃果",
-     "nameKo": "하나슈모모카",
-     "photo": "assets/teams/wtegret-m3.webp",
-     "xUrl": "https://x.com/wte_touka"
-    },
-    {
-     "name": "神崎ももな",
-     "nameKo": "칸자키모모나",
-     "photo": "assets/teams/wtegret-m4.webp",
-     "xUrl": "https://x.com/wte_kanzaki",
-     "tiktokUrl": "https://www.tiktok.com/@wte_momona",
-     "instagramUrl": "https://www.instagram.com/knzk_mmn/"
-    },
-    {
-     "name": "西野まりな",
-     "nameKo": "니시노마리나",
-     "photo": "assets/teams/wtegret-m5.webp",
-     "xUrl": "https://x.com/wte_marina"
-    },
-    {
-     "name": "皐月ゆい",
-     "nameKo": "고가츠유이",
-     "photo": "assets/teams/wtegret-m6.webp",
-     "xUrl": "https://x.com/wte_yui"
-    },
-    {
-     "name": "古家美花",
-     "nameKo": "코이에미카",
-     "photo": "assets/teams/wtegret-m7.webp",
-     "xUrl": "https://x.com/wte_mihana"
-    }
-   ],
-   "membersKo": [
-    "아사히노아",
-    "미야세호노",
-    "하나슈모모카",
-    "칸자키모모나",
-    "니시노마리나",
-    "고가츠유이",
-    "코이에미카"
-   ]
-  },
-  {
    "name": "いつかの夜に僕たちが、",
    "gender": null,
    "category": "underground",
@@ -5874,120 +6084,6 @@
    ]
   },
   {
-   "name": "カラフルスクリーム",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3044",
-   "photo": "assets/teams/colorfulscream.webp",
-   "bio": "오사카를 거점으로 활동하는 10인조 아이돌 그룹. 한마디로 '귀엽고 즐거운 컬러풀'.",
-   "bioJa": "カラフルスクリームは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「可愛い楽しいカラフル」。現在10人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "なこ",
-    "みくる",
-    "ゆうか",
-    "かれん",
-    "あみ",
-    "みゆ",
-    "りな",
-    "あいな",
-    "さや",
-    "かのん"
-   ],
-   "links": {
-    "x": "https://x.com/colorful_scream",
-    "youtube": "https://www.youtube.com/channel/UCBzZX8-psAoq1S_Xen91aLQ"
-   },
-   "memberProfiles": [
-    {
-     "name": "なこ",
-     "nameKo": "나코",
-     "photo": "assets/teams/colorfulscream-m1.webp",
-     "xUrl": "https://x.com/nako_colorful",
-     "tiktokUrl": "https://www.tiktok.com/@nako_colorful",
-     "instagramUrl": "https://www.instagram.com/nako_colorful_2/"
-    },
-    {
-     "name": "みくる",
-     "nameKo": "미쿠루",
-     "photo": "assets/teams/colorfulscream-m2.webp",
-     "xUrl": "https://x.com/mikuru_colorful",
-     "instagramUrl": "https://www.instagram.com/mikuru_colorful/"
-    },
-    {
-     "name": "ゆうか",
-     "nameKo": "유우카",
-     "photo": "assets/teams/colorfulscream-m3.webp",
-     "xUrl": "https://x.com/Uuka_colorful",
-     "tiktokUrl": "https://www.tiktok.com/@mogumunichan",
-     "instagramUrl": "https://www.instagram.com/Uuka_colorful/"
-    },
-    {
-     "name": "かれん",
-     "nameKo": "카렌",
-     "photo": "assets/teams/colorfulscream-m4.webp",
-     "xUrl": "https://x.com/karen_colorful"
-    },
-    {
-     "name": "あみ",
-     "nameKo": "아미",
-     "photo": "assets/teams/colorfulscream-m5.webp",
-     "xUrl": "https://x.com/ami_colorful_"
-    },
-    {
-     "name": "みゆ",
-     "nameKo": "미유",
-     "photo": "assets/teams/colorfulscream-m6.webp",
-     "xUrl": "https://x.com/miyu__colorful"
-    },
-    {
-     "name": "りな",
-     "nameKo": "리나",
-     "photo": "assets/teams/colorfulscream-m7.webp",
-     "xUrl": "https://x.com/rina__colorful"
-    },
-    {
-     "name": "あいな",
-     "nameKo": "아이나",
-     "photo": "assets/teams/colorfulscream-m8.webp",
-     "xUrl": "https://x.com/aina_colorful_"
-    },
-    {
-     "name": "さや",
-     "nameKo": "사야",
-     "photo": "assets/teams/colorfulscream-m9.webp",
-     "xUrl": "https://x.com/saya_colorful"
-    },
-    {
-     "name": "かのん",
-     "nameKo": "카논",
-     "photo": "assets/teams/colorfulscream-m10.webp",
-     "xUrl": "https://x.com/kanon__colorful"
-    }
-   ],
-   "nameKo": "카라후루스쿠리무",
-   "membersKo": [
-    "나코",
-    "미쿠루",
-    "유우카",
-    "카렌",
-    "아미",
-    "미유",
-    "리나",
-    "아이나",
-    "사야",
-    "카논"
-   ]
-  },
-  {
    "name": "カリフラワー冒険記",
    "gender": null,
    "category": "underground",
@@ -6311,22 +6407,6 @@
    ]
   },
   {
-   "name": "ワッツ◎さーくる",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ワッツ◎さーくる' → _norm_name 'ワッツさーくる')",
-   "links": {
-    "x": "https://x.com/whatscircle"
-   },
-   "nameKo": "왇츠◎사쿠루"
-  },
-  {
    "name": "僕と契約して狂依存してよ…",
    "gender": null,
    "category": "underground",
@@ -6393,77 +6473,65 @@
    "nameKo": "이와모토쇼"
   },
   {
-   "name": "感情線は時をこえて",
+   "name": "新章 大阪☆春夏秋冬",
    "gender": null,
    "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "curated",
+    "livehouse",
     "portal"
    ],
    "eventCount": 4,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1596",
-   "photo": "assets/teams/kanjoseninfo.webp",
-   "bio": "2026년 결성, 오사카를 거점으로 활동하는 5인조 아이돌 그룹.",
-   "bioJa": "感情線は時をこえては2026年結成、大阪府を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news",
+   "photo": "assets/teams/syukasyun.webp",
+   "bioJa": "新章 大阪☆春夏秋冬は大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
    "base": "大阪",
    "baseKo": "오사카",
    "members": [
-    "波澄さら",
-    "間宮あめ",
-    "心琉にる",
-    "水間はのん",
-    "空羽おとは"
+    "月",
+    "笑",
+    "星",
+    "実"
    ],
    "links": {
-    "x": "https://x.com/kanjosen_info"
+    "x": "https://x.com/syukasyun",
+    "official": "https://syukasyun.com/news",
+    "instagram": "https://www.instagram.com/ssfw_syukasyun"
    },
    "memberProfiles": [
     {
-     "name": "波澄さら",
-     "nameKo": "나미스미사라",
-     "photo": "assets/teams/kanjoseninfo-m1.webp",
-     "xUrl": "https://x.com/kanjosen_sara",
-     "instagramUrl": "https://www.instagram.com/sara_hasumi_331"
+     "name": "月",
+     "nameKo": "가츠",
+     "photo": "assets/teams/syukasyun-m1.webp",
+     "xUrl": "https://x.com/ssfwtsuki"
     },
     {
-     "name": "間宮あめ",
-     "nameKo": "마미야아메",
-     "photo": "assets/teams/kanjoseninfo-m2.webp",
-     "xUrl": "https://x.com/kanjosen_ame",
-     "tiktokUrl": "https://www.tiktok.com/@kanjosen_ame"
+     "name": "笑",
+     "nameKo": "와라이",
+     "photo": "assets/teams/syukasyun-m2.webp",
+     "xUrl": "https://x.com/ssfwemi"
     },
     {
-     "name": "心琉にる",
-     "nameKo": "코코로류우니루",
-     "photo": "assets/teams/kanjoseninfo-m3.webp",
-     "xUrl": "https://x.com/kanjosen_nill",
-     "tiktokUrl": "https://www.tiktok.com/@kanjosen_nill",
-     "instagramUrl": "https://www.instagram.com/nill_kanjosen/"
+     "name": "星",
+     "nameKo": "호시",
+     "photo": "assets/teams/syukasyun-m3.webp",
+     "xUrl": "https://x.com/ssfwmona"
     },
     {
-     "name": "水間はのん",
-     "nameKo": "미즈마하논",
-     "photo": "assets/teams/kanjoseninfo-m4.webp",
-     "xUrl": "https://x.com/kanjosen_hanon",
-     "tiktokUrl": "https://www.tiktok.com/@kanjosen_hanon"
-    },
-    {
-     "name": "空羽おとは",
-     "nameKo": "소라하네오토하",
-     "photo": "assets/teams/kanjoseninfo-m5.webp",
-     "xUrl": "https://x.com/kanjosen_otoha",
-     "tiktokUrl": "https://www.tiktok.com/@kanjosen_otoha"
+     "name": "実",
+     "nameKo": "미",
+     "photo": "assets/teams/syukasyun-m4.webp",
+     "xUrl": "https://x.com/ssfwminori"
     }
    ],
-   "nameKo": "칸조선하시오코에테",
+   "nameKo": "신쇼 오사카☆슌카슈우토",
    "membersKo": [
-    "나미스미사라",
-    "마미야아메",
-    "코코로류우니루",
-    "미즈마하논",
-    "소라하네오토하"
+    "가츠",
+    "와라이",
+    "호시",
+    "미"
    ]
   },
   {
@@ -8290,6 +8358,24 @@
    ]
   },
   {
+   "name": "anemoreel",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "contacts.csv 정확 매칭(팀명 'anemoreel' → _norm_name 'anemoreel')",
+   "links": {
+    "x": "https://x.com/anemoreel",
+    "instagram": "https://www.instagram.com/anemoreel",
+    "tiktok": "https://www.tiktok.com/@anemoreel_official"
+   }
+  },
+  {
    "name": "i Moon",
    "gender": null,
    "category": "underground",
@@ -9060,6 +9146,20 @@
    "nameKo": "시호시타마"
   },
   {
+   "name": "大阪24区ガールズ",
+   "gender": "female",
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "",
+   "nameKo": "오사카24쿠가루즈"
+  },
+  {
    "name": "妄想エデン",
    "gender": null,
    "category": "underground",
@@ -9107,68 +9207,6 @@
    "nameKo": "사츠키리아",
    "membersKo": [
     "사츠키리아"
-   ]
-  },
-  {
-   "name": "新章 大阪☆春夏秋冬",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news",
-   "photo": "assets/teams/syukasyun.webp",
-   "bioJa": "新章 大阪☆春夏秋冬は大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "月",
-    "笑",
-    "星",
-    "実"
-   ],
-   "links": {
-    "x": "https://x.com/syukasyun",
-    "official": "https://syukasyun.com/news",
-    "instagram": "https://www.instagram.com/ssfw_syukasyun"
-   },
-   "memberProfiles": [
-    {
-     "name": "月",
-     "nameKo": "가츠",
-     "photo": "assets/teams/syukasyun-m1.webp",
-     "xUrl": "https://x.com/ssfwtsuki"
-    },
-    {
-     "name": "笑",
-     "nameKo": "와라이",
-     "photo": "assets/teams/syukasyun-m2.webp",
-     "xUrl": "https://x.com/ssfwemi"
-    },
-    {
-     "name": "星",
-     "nameKo": "호시",
-     "photo": "assets/teams/syukasyun-m3.webp",
-     "xUrl": "https://x.com/ssfwmona"
-    },
-    {
-     "name": "実",
-     "nameKo": "미",
-     "photo": "assets/teams/syukasyun-m4.webp",
-     "xUrl": "https://x.com/ssfwminori"
-    }
-   ],
-   "nameKo": "신쇼 오사카☆슌카슈우토",
-   "membersKo": [
-    "가츠",
-    "와라이",
-    "호시",
-    "미"
    ]
   },
   {
@@ -9999,6 +10037,23 @@
    "evidence": "contacts.csv 정확 매칭(팀명 'GLUES' → _norm_name 'glues')",
    "links": {
     "x": "https://x.com/GLUES_info"
+   }
+  },
+  {
+   "name": "GREAT MONKEYS",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'GREAT MONKEYS' → _norm_name 'greatmonkeys')",
+   "links": {
+    "x": "https://x.com/gremon_info",
+    "youtube": "https://www.youtube.com/channel/UCB32jEPVeNbE8r4LFwOwweA"
    }
   },
   {
@@ -11291,23 +11346,6 @@
    }
   },
   {
-   "name": "anemoreel",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "contacts.csv 정확 매칭(팀명 'anemoreel' → _norm_name 'anemoreel')",
-   "links": {
-    "x": "https://x.com/anemoreel",
-    "instagram": "https://www.instagram.com/anemoreel",
-    "tiktok": "https://www.tiktok.com/@anemoreel_official"
-   }
-  },
-  {
    "name": "anew",
    "gender": null,
    "category": "underground",
@@ -11704,6 +11742,99 @@
    ]
   },
   {
+   "name": "おちゃメンタル☆パーティー",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'おちゃメンタル☆パーティー' → _norm_name 'おちゃメンタルパーティー') · idolwatch 프로필 https://idolwatch.jp/group/2757",
+   "photo": "assets/teams/ochamental.webp",
+   "bioJa": "おちゃメンタル☆パーティーは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「楽しいハイテンション元気」。現在7人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "甘野もも",
+    "山川さくら",
+    "遠山澪香",
+    "日向めい",
+    "藤宮ゆな",
+    "おちゃめぼしくん",
+    "青羽こすず"
+   ],
+   "links": {
+    "x": "https://x.com/ochamental",
+    "youtube": "https://www.youtube.com/@ochamental",
+    "tiktok": "https://www.tiktok.com/@ochamental"
+   },
+   "memberProfiles": [
+    {
+     "name": "甘野もも",
+     "nameKo": "칸노모모",
+     "photo": "assets/teams/ochamental-m1.webp",
+     "xUrl": "https://x.com/ochapa_momo",
+     "tiktokUrl": "https://www.tiktok.com/@onitaiji3",
+     "instagramUrl": "https://www.instagram.com/39tto_/"
+    },
+    {
+     "name": "山川さくら",
+     "nameKo": "야마카와사쿠라",
+     "photo": "assets/teams/ochamental-m2.webp",
+     "xUrl": "https://x.com/ochapa_sakura",
+     "tiktokUrl": "https://www.tiktok.com/@ochapa_sakura",
+     "instagramUrl": "https://www.instagram.com/ochapa_sakura/"
+    },
+    {
+     "name": "遠山澪香",
+     "nameKo": "토야마미오카오리",
+     "photo": "assets/teams/ochamental-m3.webp",
+     "xUrl": "https://x.com/ochapa_mioka",
+     "tiktokUrl": "https://www.tiktok.com/@ochapa_mioka",
+     "instagramUrl": "https://www.instagram.com/ochapa_mioka/"
+    },
+    {
+     "name": "日向めい",
+     "nameKo": "휴우가메이",
+     "photo": "assets/teams/ochamental-m4.webp",
+     "xUrl": "https://x.com/ochapa_mei",
+     "tiktokUrl": "https://www.tiktok.com/@hinatachan_mei",
+     "instagramUrl": "https://www.instagram.com/hinatachan_mei/"
+    },
+    {
+     "name": "藤宮ゆな",
+     "nameKo": "후지미야유나",
+     "photo": "assets/teams/ochamental-m5.webp",
+     "xUrl": "https://x.com/ochapa_yuna2",
+     "tiktokUrl": "https://www.tiktok.com/@yuna_fujimiya",
+     "instagramUrl": "https://www.instagram.com/yuna_fujimiya/"
+    },
+    {
+     "name": "おちゃめぼしくん",
+     "nameKo": "오차메보시쿤"
+    },
+    {
+     "name": "青羽こすず",
+     "nameKo": "아오바코스즈",
+     "photo": "assets/teams/ochamental-m7.webp",
+     "xUrl": "https://x.com/ochapa_kosuzu"
+    }
+   ],
+   "nameKo": "오차멘타루☆파티",
+   "membersKo": [
+    "칸노모모",
+    "야마카와사쿠라",
+    "토야마미오카오리",
+    "휴우가메이",
+    "후지미야유나",
+    "오차메보시쿤",
+    "아오바코스즈"
+   ]
+  },
+  {
    "name": "かすみ草とステラ",
    "gender": null,
    "category": "major",
@@ -11886,6 +12017,27 @@
     "x": "https://x.com/HIROINE_UPDATE"
    },
    "nameKo": "히로인압푸데토"
+  },
+  {
+   "name": "ほくりくアイドル部",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'ほくりくアイドル部' → _norm_name 'ほくりくアイドル部')",
+   "links": {
+    "x": "https://x.com/hokuriku_idolbu",
+    "official": "https://hkrk.jp",
+    "youtube": "https://www.youtube.com/channel/UCg0jkfOf_4GxPRozUvMvg0Q",
+    "instagram": "https://www.instagram.com/hokuriku_idolbu_official",
+    "tiktok": "https://www.tiktok.com/@hokurikuidolclub"
+   },
+   "nameKo": "호쿠리쿠아이돌부"
   },
   {
    "name": "ましゅらぶ！",
@@ -12358,19 +12510,6 @@
     "tiktok": "https://www.tiktok.com/@daissuki_shinto"
    },
    "nameKo": "다이슥키♡신토！"
-  },
-  {
-   "name": "大阪24区ガールズ",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "",
-   "nameKo": "오사카24쿠가루즈"
   },
   {
    "name": "幽世脅嚇",
@@ -13485,6 +13624,19 @@
     "instagram": "https://www.instagram.com/mooove.world/",
     "tiktok": "https://www.tiktok.com/@mooove10"
    }
+  },
+  {
+   "name": "#PANnana-パンダの指は実は7本ある。-",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "#PANnana-판다노유비하지츠하7혼아루. -"
   },
   {
    "name": "-TK LEGENDARY WORKS- 小室哲哉",
@@ -15324,22 +15476,6 @@
    "evidence": ""
   },
   {
-   "name": "GREAT MONKEYS",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'GREAT MONKEYS' → _norm_name 'greatmonkeys')",
-   "links": {
-    "x": "https://x.com/gremon_info",
-    "youtube": "https://www.youtube.com/channel/UCB32jEPVeNbE8r4LFwOwweA"
-   }
-  },
-  {
    "name": "GREENROOM FESTIVAL 2027 고베",
    "gender": null,
    "category": null,
@@ -15518,6 +15654,18 @@
    "target_type": "idol",
    "sources": [
     "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
+   "name": "HKT48",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
    ],
    "eventCount": 1,
    "evidence": ""
@@ -17655,6 +17803,18 @@
    "evidence": ""
   },
   {
+   "name": "SKE48",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
    "name": "SKILL of light andmore!!",
    "gender": null,
    "category": "underground",
@@ -19629,98 +19789,6 @@
    "nameKo": "오케타"
   },
   {
-   "name": "おちゃメンタル☆パーティー",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'おちゃメンタル☆パーティー' → _norm_name 'おちゃメンタルパーティー') · idolwatch 프로필 https://idolwatch.jp/group/2757",
-   "photo": "assets/teams/ochamental.webp",
-   "bioJa": "おちゃメンタル☆パーティーは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「楽しいハイテンション元気」。現在7人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "甘野もも",
-    "山川さくら",
-    "遠山澪香",
-    "日向めい",
-    "藤宮ゆな",
-    "おちゃめぼしくん",
-    "青羽こすず"
-   ],
-   "links": {
-    "x": "https://x.com/ochamental",
-    "youtube": "https://www.youtube.com/@ochamental",
-    "tiktok": "https://www.tiktok.com/@ochamental"
-   },
-   "memberProfiles": [
-    {
-     "name": "甘野もも",
-     "nameKo": "칸노모모",
-     "photo": "assets/teams/ochamental-m1.webp",
-     "xUrl": "https://x.com/ochapa_momo",
-     "tiktokUrl": "https://www.tiktok.com/@onitaiji3",
-     "instagramUrl": "https://www.instagram.com/39tto_/"
-    },
-    {
-     "name": "山川さくら",
-     "nameKo": "야마카와사쿠라",
-     "photo": "assets/teams/ochamental-m2.webp",
-     "xUrl": "https://x.com/ochapa_sakura",
-     "tiktokUrl": "https://www.tiktok.com/@ochapa_sakura",
-     "instagramUrl": "https://www.instagram.com/ochapa_sakura/"
-    },
-    {
-     "name": "遠山澪香",
-     "nameKo": "토야마미오카오리",
-     "photo": "assets/teams/ochamental-m3.webp",
-     "xUrl": "https://x.com/ochapa_mioka",
-     "tiktokUrl": "https://www.tiktok.com/@ochapa_mioka",
-     "instagramUrl": "https://www.instagram.com/ochapa_mioka/"
-    },
-    {
-     "name": "日向めい",
-     "nameKo": "휴우가메이",
-     "photo": "assets/teams/ochamental-m4.webp",
-     "xUrl": "https://x.com/ochapa_mei",
-     "tiktokUrl": "https://www.tiktok.com/@hinatachan_mei",
-     "instagramUrl": "https://www.instagram.com/hinatachan_mei/"
-    },
-    {
-     "name": "藤宮ゆな",
-     "nameKo": "후지미야유나",
-     "photo": "assets/teams/ochamental-m5.webp",
-     "xUrl": "https://x.com/ochapa_yuna2",
-     "tiktokUrl": "https://www.tiktok.com/@yuna_fujimiya",
-     "instagramUrl": "https://www.instagram.com/yuna_fujimiya/"
-    },
-    {
-     "name": "おちゃめぼしくん",
-     "nameKo": "오차메보시쿤"
-    },
-    {
-     "name": "青羽こすず",
-     "nameKo": "아오바코스즈",
-     "photo": "assets/teams/ochamental-m7.webp",
-     "xUrl": "https://x.com/ochapa_kosuzu"
-    }
-   ],
-   "nameKo": "오차멘타루☆파티",
-   "membersKo": [
-    "칸노모모",
-    "야마카와사쿠라",
-    "토야마미오카오리",
-    "휴우가메이",
-    "후지미야유나",
-    "오차메보시쿤",
-    "아오바코스즈"
-   ]
-  },
-  {
    "name": "おとめ座のスピカ (武庫川女子大学)",
    "gender": "female",
    "category": "underground",
@@ -20197,26 +20265,6 @@
     "x": "https://x.com/verotica_info"
    },
    "nameKo": "베로티카"
-  },
-  {
-   "name": "ほくりくアイドル部",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ほくりくアイドル部' → _norm_name 'ほくりくアイドル部')",
-   "links": {
-    "x": "https://x.com/hokuriku_idolbu",
-    "official": "https://hkrk.jp",
-    "youtube": "https://www.youtube.com/channel/UCg0jkfOf_4GxPRozUvMvg0Q",
-    "instagram": "https://www.instagram.com/hokuriku_idolbu_official",
-    "tiktok": "https://www.tiktok.com/@hokurikuidolclub"
-   },
-   "nameKo": "호쿠리쿠아이돌부"
   },
   {
    "name": "まじあかん風GENERATION",
@@ -22690,6 +22738,19 @@
    "nameKo": "카이코즈"
   },
   {
+   "name": "手羽先センセーション",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "테바사키센세숀"
+  },
+  {
    "name": "打首獄門同好会",
    "gender": null,
    "category": null,
@@ -24101,6 +24162,18 @@
    "category": null,
    "genres": [],
    "target_type": "artist",
+   "sources": [
+    "curated"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
+   "name": "하바페스 컬렉션 2027 윈터",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
    "sources": [
     "curated"
    ],

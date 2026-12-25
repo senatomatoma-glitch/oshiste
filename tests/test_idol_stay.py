@@ -1002,10 +1002,10 @@ class H1EventsTests(unittest.TestCase):
         # 고정 상수 대신 실제 JSON과 맞춘다).
         planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cards), len(planner["events"]))
-        self.assertGreaterEqual(len(cards), 110 + 39)  # 2027 상반기 110건 + 페스티벌 39건 이상
+        self.assertGreaterEqual(len(cards), 110 + 40)  # 2027 상반기 110건 + 페스티벌 40건 이상
         for month in ("2027-05", "2027-06"):
             self.assertTrue(any('data-month="%s"' % month in c for c in cards), month)
-        # 110건(artist 58·character 8) + 페스티벌 39건(artist 27·character 3) 이상이 대상 태그를 단다
+        # 110건(artist 58·character 8) + 페스티벌 40건(artist 27·character 3·idol 10) 이상이 대상 태그를 단다
         self.assertGreaterEqual(sum(1 for c in cards if 'data-target="artist"' in c), 58 + 27)
         self.assertGreaterEqual(sum(1 for c in cards if 'data-target="character"' in c), 8 + 3)
         self.assertTrue(all('data-format="' in c for c in cards))
@@ -1022,7 +1022,7 @@ class H1EventsTests(unittest.TestCase):
 
 
 class FestivalsTests(unittest.TestCase):
-    """2026.12~2027.06 확정 페스티벌 39건 — 데이터 계약·병합·형식·도시·언어·빌드 페이지."""
+    """2026.12~2027.06 확정 페스티벌 40건 — 데이터 계약·병합·형식·도시·언어·빌드 페이지."""
 
     def setUp(self):
         from collections import Counter  # noqa: F401
@@ -1031,17 +1031,17 @@ class FestivalsTests(unittest.TestCase):
         self.events = idol.load_festivals_events(TODAY)
         self.template = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
 
-    def test_dataset_contract_39_festivals(self):
+    def test_dataset_contract_40_festivals(self):
         from collections import Counter
-        self.assertEqual(len(self.raw), 39)
+        self.assertEqual(len(self.raw), 40)
         self.assertEqual(self.doc.get("format"), "fes")
         self.assertTrue(all(e.get("format") == "fes" for e in self.raw))
         self.assertEqual(Counter(e["start"][:7] for e in self.raw),
-                         {"2026-12": 2, "2027-01": 5, "2027-02": 2, "2027-03": 11,
+                         {"2026-12": 2, "2027-01": 6, "2027-02": 2, "2027-03": 11,
                           "2027-04": 10, "2027-05": 7, "2027-06": 2})
         self.assertEqual(Counter(e["region"] for e in self.raw),
-                         {"tokyo": 20, "osaka": 1, "kobe": 4, "other": 14})
-        self.assertEqual(Counter(e["targetType"] for e in self.raw), {"artist": 27, "idol": 9, "character": 3})
+                         {"tokyo": 20, "osaka": 2, "kobe": 4, "other": 14})
+        self.assertEqual(Counter(e["targetType"] for e in self.raw), {"artist": 27, "idol": 10, "character": 3})
         ids = [e["id"] for e in self.raw]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(idol.public_safety_violations(json.dumps(self.doc, ensure_ascii=False)), [])
@@ -1060,8 +1060,8 @@ class FestivalsTests(unittest.TestCase):
     def test_loader_marks_all_as_fes_and_keeps_city_and_maps(self):
         from collections import Counter
         from urllib.parse import quote
-        self.assertEqual(len(self.events), 39)
-        self.assertEqual(Counter(idol.event_format(e) for e in self.events), {"fes": 39})
+        self.assertEqual(len(self.events), 40)
+        self.assertEqual(Counter(idol.event_format(e) for e in self.events), {"fes": 40})
         for ev in self.events:
             self.assertEqual(ev["format"], "fes")
             self.assertTrue(ev.get("city"), ev["id"])
@@ -1108,14 +1108,14 @@ class FestivalsTests(unittest.TestCase):
 
     def test_merge_keeps_existing_and_dedupes(self):
         merged, rep = idol.merge_festivals_events([dict(EV)], self.events)
-        self.assertEqual(rep["festivals_kept"], 39)
+        self.assertEqual(rep["festivals_kept"], 40)
         self.assertEqual(rep["festivals_dropped"], 0)
         self.assertIn("ev-1", [e["id"] for e in merged])
-        self.assertEqual(len(merged), 40)
+        self.assertEqual(len(merged), 41)
         again, rep2 = idol.merge_festivals_events(merged, self.events)
         self.assertEqual(rep2["festivals_kept"], 0)
-        self.assertEqual(rep2["festivals_dropped"], 39)
-        self.assertEqual(len(again), 40)
+        self.assertEqual(rep2["festivals_dropped"], 40)
+        self.assertEqual(len(again), 41)
 
     def test_new_city_slugs_region_filter_maps_and_language(self):
         cities = {e["city"] for e in self.raw}
@@ -1150,7 +1150,7 @@ class FestivalsTests(unittest.TestCase):
         self.assertEqual(len(cards), len(planner["events"]))
         self.assertEqual(len(cards), avail["summary"]["events"])
         fes = [c for c in cards if 'data-format="fes"' in c]
-        self.assertGreaterEqual(len(fes), 39)  # 확정 페스티벌 39건은 모두 페스티벌 카드
+        self.assertGreaterEqual(len(fes), 40)  # 확정 페스티벌 40건은 모두 페스티벌 카드
         fes_months = Counter(re.search(r'data-month="([^"]*)"', c).group(1) for c in fes)
         for month in ("2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06"):
             self.assertIn(month, fes_months)
