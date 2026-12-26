@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T02:07:12+09:00",
+ "generatedAt": "2026-12-27T02:08:28+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -49659,6 +49659,421 @@
     "official_site"
    ],
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/79732 · 공식 사이트 https://zettaisyo-jo.com/",
+   "status": "ok"
+  },
+  "虹のコンキスタドール": {
+   "name": "虹のコンキスタドール",
+   "teamKey": "虹のコンキスタドール",
+   "slug": "2zicon",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T02:07:47+09:00",
+   "bioJa": "虹のコンキスタドールは2014年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「インドア系正統派」。現在14人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/3111",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 14,
+   "links": {
+    "official": "https://2zicon.tokyo/",
+    "youtube": "https://www.youtube.com/@2zicon",
+    "instagram": "https://www.instagram.com/2zicon/",
+    "tiktok": "https://www.tiktok.com/@2zicon_official"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/2zicon",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "official": {
+     "url": "https://2zicon.tokyo/",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@2zicon",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/2zicon/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F2zicon%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@2zicon_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/2zicon.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_2zicon.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "伊藤舞依",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/ito___mai",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/ito_mai_/",
+     "sourceUrl": "https://idolwatch.jp/member/10444",
+     "photo": "images/2zicon-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/idol_3111_10444.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "이토마이"
+    },
+    {
+     "name": "八木遥叶",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/yagi_haruka",
+     "tiktokUrl": "https://www.tiktok.com/@yagi_haruka",
+     "instagramUrl": "https://www.instagram.com/yagi_haruka_/",
+     "sourceUrl": "https://idolwatch.jp/member/10445",
+     "photo": "images/2zicon-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/idol_3111_10445.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "하치키하루카카노"
+    },
+    {
+     "name": "隈本茉莉奈",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/kumamoto_marina",
+     "tiktokUrl": "https://www.tiktok.com/@kumamoto_marina",
+     "instagramUrl": "https://www.instagram.com/kumamoto_marina/",
+     "sourceUrl": "https://idolwatch.jp/member/10446",
+     "photo": "images/2zicon-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/YDV-Smvp_400x400.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "쿠마홈마츠리나"
+    },
+    {
+     "name": "青山詩",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/aoyama_uta",
+     "tiktokUrl": "https://www.tiktok.com/@uta_0221",
+     "instagramUrl": "https://www.instagram.com/uta__0221",
+     "sourceUrl": "https://idolwatch.jp/member/10447",
+     "photo": "images/2zicon-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/idol_3111_10447.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "아오야마시"
+    },
+    {
+     "name": "一宮ゆい",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/yui_ichimiya",
+     "tiktokUrl": "https://www.tiktok.com/@yuichi_0830",
+     "instagramUrl": "https://www.instagram.com/yui_ichimiya",
+     "sourceUrl": "https://idolwatch.jp/member/10448",
+     "photo": "images/2zicon-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/idol_3111_10448.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "이치노미야유이"
+    },
+    {
+     "name": "川端優",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/kawabata__yu",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/kawabata__yu",
+     "sourceUrl": "https://idolwatch.jp/member/10449",
+     "photo": "images/2zicon-m6.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/idol_3111_10449.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "카와하지유우"
+    },
+    {
+     "name": "的場華鈴",
+     "role": null,
+     "color": null,
+     "xUrl": "https://twitter.com/matoba_karin",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/matoba_karin",
+     "sourceUrl": "https://idolwatch.jp/member/10451",
+     "photo": "images/2zicon-m7.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_matoba_karin.jpg",
+     "nameKo": "마토바카린"
+    },
+    {
+     "name": "尾林結花",
+     "role": null,
+     "color": null,
+     "xUrl": "https://twitter.com/obayashi_yuika",
+     "tiktokUrl": "https://www.tiktok.com/@obayashi_yuika",
+     "instagramUrl": "https://www.instagram.com/obayashi_yuika/",
+     "sourceUrl": "https://idolwatch.jp/member/10453",
+     "photo": "images/2zicon-m8.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_obayashi_yuika.jpg",
+     "nameKo": "오하야시유카"
+    },
+    {
+     "name": "栗原舞優",
+     "role": null,
+     "color": null,
+     "xUrl": "https://twitter.com/kurihara_mayu",
+     "tiktokUrl": "https://www.tiktok.com/@kurihara_mayu",
+     "instagramUrl": "https://www.instagram.com/kurihara__mayu/",
+     "sourceUrl": "https://idolwatch.jp/member/10457",
+     "photo": "images/2zicon-m9.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_kurihara_mayu.jpg",
+     "nameKo": "쿠리하라마이유우"
+    },
+    {
+     "name": "石浜芽衣",
+     "role": null,
+     "color": null,
+     "xUrl": "https://twitter.com/ishihama_mei",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/ishihama_mei/",
+     "sourceUrl": "https://idolwatch.jp/member/10461",
+     "photo": "images/2zicon-m10.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_ishihama_mei.jpg",
+     "nameKo": "이시하마메이"
+    },
+    {
+     "name": "都月しより",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/tsuduki_shiyori",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146443",
+     "photo": "images/2zicon-m11.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_tsuduki_shiyori.webp",
+     "xUrlCheck": 403,
+     "nameKo": "토츠키시요리"
+    },
+    {
+     "name": "前嶋杏乃",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/maejima_ano",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146446",
+     "photo": "images/2zicon-m12.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_maejima_ano.webp",
+     "xUrlCheck": 403,
+     "nameKo": "마에시마안즈노"
+    },
+    {
+     "name": "石原愛梨沙",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/ishihara__arisa",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146449",
+     "photo": "images/2zicon-m13.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_ishihara__arisa.webp",
+     "xUrlCheck": 403,
+     "nameKo": "이시하라아이나시사"
+    },
+    {
+     "name": "桐乃みゆ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/miyu_kirino",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146452",
+     "photo": "images/2zicon-m14.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_miyu_kirino.webp",
+     "xUrlCheck": 403,
+     "nameKo": "키리노미유"
+    }
+   ],
+   "memberNames": [
+    "伊藤舞依",
+    "八木遥叶",
+    "隈本茉莉奈",
+    "青山詩",
+    "一宮ゆい",
+    "川端優",
+    "的場華鈴",
+    "尾林結花",
+    "栗原舞優",
+    "石浜芽衣",
+    "都月しより",
+    "前嶋杏乃",
+    "石原愛梨沙",
+    "桐乃みゆ"
+   ],
+   "membersKo": [
+    "이토마이",
+    "하치키하루카카노",
+    "쿠마홈마츠리나",
+    "아오야마시",
+    "이치노미야유이",
+    "카와하지유우",
+    "마토바카린",
+    "오하야시유카",
+    "쿠리하라마이유우",
+    "이시하마메이",
+    "토츠키시요리",
+    "마에시마안즈노",
+    "이시하라아이나시사",
+    "키리노미유"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "official_site"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3111 · 공식 사이트 https://2zicon.tokyo/",
+   "status": "ok"
+  },
+  "虹色の飛行少女": {
+   "name": "虹色の飛行少女",
+   "teamKey": "虹色の飛行少女",
+   "slug": "nijihikoushojo",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T02:08:16+09:00",
+   "bioJa": "虹色の飛行少女は東京都を拠点に活動するアイドルグループ。現在6人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/2868",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 6,
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/nijihikoushojo",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    }
+   },
+   "photo": "images/nijihikoushojo.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_nijihikoushojo.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "成瀬ももか",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/momoka_nrs",
+     "tiktokUrl": "https://www.tiktok.com/@momoka_nrs",
+     "instagramUrl": "https://www.instagram.com/momoka_nrs/",
+     "sourceUrl": "https://idolwatch.jp/member/9084",
+     "photo": "images/nijihikoushojo-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_momoka_nrs.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "나루세모모카"
+    },
+    {
+     "name": "沙良さらさ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/sa_ra_sa_chan",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/sa_ra_sa_chan",
+     "sourceUrl": "https://idolwatch.jp/member/9085",
+     "photo": "images/nijihikoushojo-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_sa_ra_sa_chan.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "사요사라사"
+    },
+    {
+     "name": "江﨑葵",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/_aoi1826_",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/aoi1826/",
+     "sourceUrl": "https://idolwatch.jp/member/9086",
+     "photo": "images/nijihikoushojo-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile__aoi1826_.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "코﨑아오이"
+    },
+    {
+     "name": "最中詩乃",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/monaka_shino",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/monaka_shino/",
+     "sourceUrl": "https://idolwatch.jp/member/9088",
+     "photo": "images/nijihikoushojo-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_monaka_shino.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "사이추우시노"
+    },
+    {
+     "name": "内藤桃子",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/popomin1216",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146011",
+     "photo": "images/nijihikoushojo-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_popomin1216.webp",
+     "xUrlCheck": 403,
+     "nameKo": "나이토모모코"
+    },
+    {
+     "name": "東莉央",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/rioazuma__",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/149751",
+     "photo": "images/nijihikoushojo-m6.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_rioazuma__.webp",
+     "xUrlCheck": 403,
+     "nameKo": "히가시리오"
+    }
+   ],
+   "memberNames": [
+    "成瀬ももか",
+    "沙良さらさ",
+    "江﨑葵",
+    "最中詩乃",
+    "内藤桃子",
+    "東莉央"
+   ],
+   "membersKo": [
+    "나루세모모카",
+    "사요사라사",
+    "코﨑아오이",
+    "사이추우시노",
+    "나이토모모코",
+    "히가시리오"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2868",
    "status": "ok"
   }
  }
