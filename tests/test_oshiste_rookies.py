@@ -225,10 +225,52 @@ class CheckedInFileTests(unittest.TestCase):
         cls.today = datetime.date.fromisoformat(m.group(1))
         cls.gen = datetime.datetime.fromisoformat(cls.doc["generatedAt"])
 
-    def test_checked_in_files_match_generator(self):
-        docs = rook.build_all(_planner_events(), self.today, self.gen, _teams(), _videos(), base_dir=str(ROOT))
-        self.assertEqual(docs["data/idol_rookies.json"], read("data/idol_rookies.json"))
-        self.assertEqual(docs["rookies.html"], read("rookies.html"))
+    def test_checked_in_data_matches_generator_without_team_profiles(self):
+        # 팀 사진·소개·대표 영상은 동시에 도는 프로필/MV 병합 작업이 rookies 보다 먼저 바꿀 수 있다.
+        # 분류·순서·기간 창·문구는 planner 만으로 결정되므로, 그 부분이 체크인된 산출물과 정확히 같은지 본다.
+        names_only = {"teams": [{"name": r["name"]} for r in _teams().get("teams") or [] if r.get("name")]}
+        docs = rook.build_all(_planner_events(), self.today, self.gen,
+                              names_only, {"teams": []}, base_dir=str(ROOT))
+        want = json.loads(docs["data/idol_rookies.json"])
+        got = json.loads(read("data/idol_rookies.json"))
+        for e in got["events"]:
+            e.pop("teamProfile", None)
+            e.pop("video", None)
+        self.assertEqual(got, want)
+
+    def test_checked_in_team_profile_and_video_are_verified_values(self):
+        teams = _teams()
+        by_key, _ = rook.team_index(teams)
+        videos = {v.get("teamKey"): v for v in (_videos().get("teams") or []) if isinstance(v, dict)}
+        for e in self.doc["events"]:
+            prof = e.get("teamProfile")
+            if prof:
+                row = by_key.get(e.get("teamKey")) or {}
+                if prof.get("photo"):
+                    self.assertEqual(prof["photo"], row.get("photo"), e["id"])
+                    if prof["photo"].startswith("assets/"):
+                        self.assertTrue((ROOT / prof["photo"]).is_file(), prof["photo"])
+                if prof.get("bioKo"):
+                    self.assertEqual(prof["bioKo"], row.get("bio"), e["id"])
+                    self.assertEqual(prof["bioJa"], row.get("bioJa"), e["id"])
+            vid = e.get("video")
+            if vid:
+                src = videos.get(e.get("teamKey"))
+                self.assertIsNotNone(src, e["id"])
+                self.assertIs(src.get("verified"), True, e["id"])
+                self.assertEqual(vid["url"], src.get("url"), e["id"])
+        # HTML 카드의 사진·MV 링크도 JSON 과 1:1
+        cards = {re.search(r'data-id="([^"]+)"', t).group(1): t
+                 for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)}
+        self.assertEqual(set(cards), {e["id"] for e in self.doc["events"]})
+        for e in self.doc["events"]:
+            block = cards[e["id"]]
+            has_photo = '<img class="rk-photo"' in block
+            self.assertEqual(has_photo, bool((e.get("teamProfile") or {}).get("photo")), e["id"])
+            has_bio = 'class="rk-bio"' in block
+            self.assertEqual(has_bio, bool((e.get("teamProfile") or {}).get("bioKo")), e["id"])
+            has_mv = 'class="rk-link mv"' in block
+            self.assertEqual(has_mv, bool(e.get("video")), e["id"])
 
     def test_counts_and_required_examples(self):
         c = self.doc["counts"]
