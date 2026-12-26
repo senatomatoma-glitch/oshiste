@@ -283,6 +283,38 @@ test('모바일 필터 UX 런타임: 요약 바·활성 칩·시트 문구·리�
   assert.ok(!/[가-힣]/.test(els['summary-text'].innerHTML + els['sheet-sub'].innerHTML + els['sheet-apply-label'].innerHTML));
 });
 
+test('形式 필: 地域·形式·時期·詳細 순서 · 形式 전용 시트 · 상세 시트에서 形式 숨김 · 필 라벨', () => {
+  for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
+    const a = text.indexOf('id="pill-region"');
+    const f = text.indexOf('id="pill-format"');
+    const m = text.indexOf('id="pill-month"');
+    const more = text.indexOf('id="pill-more"');
+    assert.ok(a > 0 && a < f && f < m && m < more, [name, 'pill order']);
+    assert.ok(text.includes('id="pill-format" type="button" data-open-sheet="format"'), name);
+    assert.ok(text.includes('data-ko="형식" data-ja="形式"'), name);
+    assert.ok(text.includes('id="pill-format-val"'), name);
+    assert.ok(text.includes('#filter-sheet[data-mode="format"] #fgroup-format { display: block; }'), name);
+    assert.ok(text.includes('#filter-sheet[data-mode="all"] #fgroup-format { display: none; }'), name);
+  }
+  const { ctx, els, documentElement } = loadRuntime([{ id: 'x' }]);
+  ctx.setSheetOpen(true, 'format');
+  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'format');
+  assert.equal(els['sheet-title-text'].textContent, '형식');
+  ctx.setSheetOpen(true, 'more');
+  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'all');
+  assert.equal(els['sheet-title-text'].textContent, '필터');
+  documentElement.setAttribute('data-lang', 'ja');
+  ctx.setSheetOpen(true, 'format');
+  assert.equal(els['sheet-title-text'].textContent, '形式');
+  vm.runInContext("activeFormats.add('solo'); activeFormats.add('fes'); refreshFilterPills();", ctx);
+  assert.equal(els['pill-format-val'].textContent, 'solo+1');
+  assert.equal(els['pill-format'].classList.contains('on'), true);
+  assert.equal(els['pill-more'].classList.contains('on'), false);
+  vm.runInContext('activeFormats.clear(); refreshFilterPills();', ctx);
+  assert.equal(els['pill-format-val'].textContent, 'すべて');
+  assert.equal(els['pill-format'].classList.contains('on'), false);
+});
+
 test('모바일 필터 UX 생성 페이지: 상단 요약 바와 시트가 실제로 실려 있다', () => {
   const cards = PAGE.match(/<article class="ticket[^\"]*"[^>]*>/g) || [];
   assert.ok(cards.length >= 200);

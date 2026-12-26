@@ -1385,7 +1385,7 @@
     .search-box input { min-height: 44px; height: 44px; padding: 0 40px 0 38px; border-radius: 14px; font-size: 13.5px; }
     .search-clear { right: 2px; width: 40px; height: 40px; }
     .pill-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
-    .pill-row { gap: 3px; }
+    .pill-row { gap: 3px; row-gap: 4px; flex-wrap: wrap; }
     .pill { flex: 0 1 auto; min-width: 0; height: 32px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; cursor: pointer; }
     .pill .pk { font-size: 9px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
     html[data-lang="ja"] .pill { font-size: 11px; padding: 0 7px; }
@@ -1399,6 +1399,12 @@
     .pill:active { transform: scale(0.96); }
     .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .pill.more { margin-left: auto; flex: 0 0 auto; }
+    /* 좁은 화면에서도 地域·形式·時期 필이 말줄임으로 잘리지 않도록 줄어들지 않고, 정말 넘칠 때만 다음 줄로 내려간다 */
+    .pill-row .pill:not(.more) { flex: 0 0 auto; }
+    /* 形式 필: 形式 전용 시트(data-mode=format)에서만 形式 그룹을 보여준다 — 상세(絞り込み) 시트에는 중복으로 두지 않는다 */
+    #filter-sheet[data-mode="format"] .fgroup { display: none; }
+    #filter-sheet[data-mode="format"] #fgroup-format { display: block; }
+    #filter-sheet[data-mode="all"] #fgroup-format { display: none; }
 
     /* 장르 7칩 — 시트 안이 아니라 메인 화면에 항상 펼쳐 노출(가로 스크롤 없이 줄바꿈, 겹침 없음) */
     .genre-strip { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -1617,6 +1623,7 @@
       </div>
       <nav class="pill-row" id="pill-row" aria-label="필터 열기">
         <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
       </nav>
@@ -36320,7 +36327,7 @@
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">
       <div>
-        <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span data-ko="필터" data-ja="絞り込み">필터</span></h2>
+        <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span id="sheet-title-text" data-ko="필터" data-ja="絞り込み">필터</span></h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
       <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
@@ -37101,13 +37108,21 @@
       if (searchTerm) out.push({ kind: "search", value: "q", label: t.search + " “" + searchTerm + "”" });
       return out;
     }
+    function formatPillLabel() {
+      const labels = [];
+      activeFormats.forEach(f => { labels.push(chipTextOf(chipElFor("format", f)) || f); });
+      if (labels.length <= 1) return labels[0] || "";
+      return labels[0] + "+" + (labels.length - 1);
+    }
     function refreshFilterPills() {
       const t = filterUiT();
       const regionOn = activeRegion !== "all";
       const genreOn = activeCat !== "all";
+      const formatOn = activeFormats.size > 0;
       const monthOn = !!activeMonth;
       const vals = [
         ["pill-region", "pill-region-val", regionOn, regionOn ? (chipTextOf(chipElFor("region", activeRegion)) || activeRegion) : t.all],
+        ["pill-format", "pill-format-val", formatOn, formatOn ? formatPillLabel() : t.all],
         ["pill-genre", "pill-genre-val", genreOn, genreOn ? (activeCat === "fav" ? t.favChip : (chipTextOf(chipElFor("cat", activeCat)) || activeCat)) : t.all],
         ["pill-month", "pill-month-val", monthOn, monthOn ? monthLabel(activeMonth) : t.allPeriod]
       ];
@@ -37118,7 +37133,7 @@
         if (el) el.textContent = v[3];
       });
       const moreBtn = document.getElementById("pill-more");
-      if (moreBtn && moreBtn.classList) moreBtn.classList.toggle("on", activeFormats.size > 0 || !!activeQuick || !includeAuto || includeUser);
+      if (moreBtn && moreBtn.classList) moreBtn.classList.toggle("on", !!activeQuick || !includeAuto || includeUser);
     }
     function renderActiveStrip(shown) {
       const strip = document.getElementById("active-strip");
@@ -37197,12 +37212,27 @@
         zbox.hidden = zero === 0;
       });
     }
-    function setSheetOpen(open) {
+    // 시트 모드: all(지역·시기·취향 = 상세/필터 시트) · format(形式 필 전용 시트, 形式 그룹만 표시)
+    function refreshSheetMode() {
+      const sheet = document.getElementById("filter-sheet");
+      const titleEl = document.getElementById("sheet-title-text");
+      if (!sheet || !titleEl) return;
+      const mode = sheet.getAttribute ? (sheet.getAttribute("data-mode") || "all") : "all";
+      const ja = currentLang() === "ja";
+      titleEl.textContent = mode === "format"
+        ? (ja ? "形式" : "형식")
+        : (ja ? "絞り込み" : "필터");
+    }
+    function setSheetOpen(open, mode) {
       const bodyEl = document.body;
       if (bodyEl && bodyEl.classList) bodyEl.classList.toggle("sheet-open", !!open);
       const sheet = document.getElementById("filter-sheet");
-      if (sheet) sheet.setAttribute("aria-hidden", open ? "false" : "true");
+      if (sheet) {
+        if (open && sheet.setAttribute) sheet.setAttribute("data-mode", mode === "format" ? "format" : "all");
+        sheet.setAttribute("aria-hidden", open ? "false" : "true");
+      }
       if (open) {
+        refreshSheetMode();
         updateZeroGroups();
         refreshSheetCounts(filterUiShown);
       }
@@ -37295,6 +37325,7 @@
     }
     function refreshFilterUiLang() {
       ensureChipCounts();
+      refreshSheetMode();
       refreshFilterPills();
       renderActiveStrip(filterUiShown);
       updateSummaryBar(filterUiShown);
@@ -37496,7 +37527,7 @@
       if (pillRow) pillRow.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("[data-open-sheet]") : null;
         if (!btn) return;
-        setSheetOpen(true);
+        setSheetOpen(true, btn.dataset.openSheet || "all");
       });
       const stripEl = document.getElementById("active-strip");
       if (stripEl) stripEl.addEventListener("click", (e) => {
