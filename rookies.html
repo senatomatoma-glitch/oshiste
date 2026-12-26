@@ -44,6 +44,30 @@
   </script>
   <style>
 /* 🌟 이달의 신인 전용 — 랜딩 공용 토큰/헤더/푸터(landing.css) 위에 카드만 얹는다 */
+    /* 공연·신인 홍보 PR 신청 배너 — idol-stay 템플릿과 같은 모양 */
+    .pr-banner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px;
+      margin: 10px 0 2px; padding: 9px 12px; border-radius: 14px;
+      border: 1.5px dashed #f2789b;
+      background: linear-gradient(120deg, #fff1f6 0%, #fffaf0 55%, #fff6e9 100%);
+      color: #4a3f44; text-decoration: none;
+      box-shadow: 0 3px 10px rgba(242, 120, 155, 0.12); line-height: 1.35;
+    }
+    .pr-badge {
+      flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em;
+      color: #fff; background: linear-gradient(135deg, #f2789b 0%, #ff9a6b 100%);
+      border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+    }
+    .pr-title {
+      flex: 1 1 200px; min-width: 0; font-size: 12.8px; font-weight: 800;
+      color: #4a3f44; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .pr-cta { flex: 0 0 auto; margin-left: auto; font-size: 12px; font-weight: 800; color: #c2185b; white-space: nowrap; }
+    @media (max-width: 599.98px) {
+      .pr-banner { padding: 8px 10px; gap: 4px 7px; border-radius: 12px; margin-top: 8px; }
+      .pr-title { flex-basis: 150px; font-size: 12px; }
+      .pr-cta { font-size: 11.5px; }
+    }
     .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
     .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -111,7 +135,7 @@
   </style>
 </head>
 <body data-title-ko="오시스테 · 🌟 이달의 신인 — 데뷔·신멤버·재시동 공연" data-title-ja="推しステ · 🌟 今月の新人 — デビュー・新メンバー・再始動公演" data-desc-ko="이번 달과 다음 달에 데뷔·신멤버 공개·재시동 무대를 갖는 아이돌 신인 그룹 공연을 공연 제목 근거로 분류해 모았어요. 회장·티켓 판매 일정·당일권 정보까지 한눈에 확인하세요." data-desc-ja="今月・来月にデビュー・新メンバー発表・再始動のステージを迎える新人アイドルグループの公演を、公演タイトルの根拠だけで分類してまとめました。会場・チケット販売日程・当日券情報まで一目で確認できます。">
-<div class="wrap" data-today="2026-12-27" data-page="rookies.html" data-generated="2026-12-27T02:02:33+09:00">
+<div class="wrap" data-today="2026-12-27" data-page="rookies.html" data-generated="2026-12-27T02:07:30+09:00">
   <header class="hero">
     <div class="hero-top">
       <div class="hero-brand">
