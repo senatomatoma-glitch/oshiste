@@ -4529,8 +4529,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     nook_pill = '\n              <span class="nook-pill">난바 연계</span>' if ev.get("nook") else ""
     overlap_pill = '\n              <span class="overlap-pill">🔥 동시 개최</span>' if ev.get("overlapNote") else ""
     is_auto = bool(ev.get("auto"))
-    auto_pill = ('\n              <span class="auto-pill" data-ko="자동 수집" data-ja="自動収集">자동 수집</span>'
-                 if is_auto else "")
+    # 2026-12-27 세나님 지시: 카드 상단 '자동 수집 / 自動収集' 배지는 화면에 싣지 않는다.
+    # data-auto 속성·auto 플래그·'엄선만' 필터·수집 메타데이터는 그대로 유지한다(배지 표시만 제거).
+    auto_pill = ""
     is_user = bool(ev.get("user"))
     user_pill = ('\n              <span class="fan-pill" data-ko="팬 제보" data-ja="ファン情報">팬 제보</span>'
                  if is_user else "")

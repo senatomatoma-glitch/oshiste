@@ -265,7 +265,9 @@ class PageExtrasTests(unittest.TestCase):
         page = self._page([ev])
         self.assertIn('class="ticket auto"', page)
         self.assertIn('data-auto="1"', page)
-        self.assertIn('class="auto-pill"', page)
+        # 2026-12-27 세나님 지시: 자동 수집 배지는 카드 화면에 싣지 않는다(아이돌 키워드 배지는 유지)
+        self.assertNotIn('class="auto-pill"', page)
+        self.assertNotIn('data-ja="自動収集"', page)
         self.assertIn('class="kw-pill"', page)
         # JA 표시(아티스트 원문)는 data-ja-html 속성에 이스케이프되어 담긴다
         self.assertIn('data-ja-html="天女神樂主催『鳴海旭&lt;mark class=&quot;kw-mark&quot;&gt;生誕&lt;/mark&gt;祭2026』"', page)
