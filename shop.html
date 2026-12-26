@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F2789B">
+  <script src="assets/lang-detect.js?v=20261226"></script>
   <title>오시스테 · 굿즈·체키 주문 (사전주문·통판)</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -248,8 +249,9 @@
   <script>
     (function () {
       var LANG_KEY = "oshiste_lang";
-      var lang = "ko";
-      try { lang = localStorage.getItem(LANG_KEY) || "ko"; } catch (e) {}
+      // 우선순위: ① ?lang= ② 저장된 선택 ③ 브라우저 언어 ④ ko — assets/lang-detect.js
+      var lang = (window.OshisteLang && window.OshisteLang.detect) ? window.OshisteLang.detect() : "ko";
+      if (lang !== "ja" && lang !== "ko") lang = "ko";
       var DATA = null;
 
       var T = {
@@ -343,7 +345,10 @@
 
       document.getElementById("lang-toggle").addEventListener("click", function () {
         lang = lang === "ko" ? "ja" : "ko";
-        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        try {
+          localStorage.setItem(LANG_KEY, lang);
+          if (window.OshisteLang && window.OshisteLang.save) window.OshisteLang.save(lang);
+        } catch (e) {}
         applyLang();
       });
 

@@ -5716,6 +5716,10 @@ def main(argv=None) -> int:
         try:
             landing_docs = oshiste_landing.build_all(
                 planner_doc["events"], today, now, venue_guides_doc, guide_slug=venue_guide_slug)
+            # 일본어 전용 진입 페이지(오늘 랜딩의 일본어 OG 카드·즉시 이동) — 오늘 페이지가 있을 때만
+            ja_entry = oshiste_landing.build_ja_entry(planner_doc["events"], today)
+            if ja_entry:
+                landing_docs[oshiste_landing.JA_ENTRY_FILE] = ja_entry
         except Exception as exc:  # noqa: BLE001 - 랜딩 실패가 메인 페이지 갱신을 막지 않는다
             print("IDOL_LANDING error %s" % type(exc).__name__)
             landing_docs = {}

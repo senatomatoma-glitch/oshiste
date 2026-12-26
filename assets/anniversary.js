@@ -188,6 +188,10 @@
 
   /* ---------- 언어 ---------- */
   function readLang() {
+    // 우선순위: ① ?lang= ② 저장된 선택 ③ 브라우저 언어 ④ ko — assets/lang-detect.js
+    if (typeof window !== "undefined" && window.OshisteLang && window.OshisteLang.detect) {
+      return window.OshisteLang.detect();
+    }
     try {
       var v = localStorage.getItem(LANG_PREF) || localStorage.getItem(LANG_ALT) || "ko";
       return v === "ja" ? "ja" : "ko";

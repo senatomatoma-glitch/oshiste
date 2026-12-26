@@ -576,10 +576,14 @@
   }
 
   function init() {
-    try {
-      var saved = localStorage.getItem(LANG_KEY) || localStorage.getItem("pref:lang");
-      if (saved === "ja" || saved === "ko") state.lang = saved;
-    } catch (err) { /* ignore */ }
+    state.lang = (typeof window !== "undefined" && window.OshisteLang && window.OshisteLang.detect)
+      ? window.OshisteLang.detect() : (function () {
+        try {
+          var saved = localStorage.getItem(LANG_KEY) || localStorage.getItem("pref:lang");
+          if (saved === "ja" || saved === "ko") return saved;
+        } catch (err) { /* ignore */ }
+        return "ko";
+      })();
 
     var team = "";
     try {
@@ -598,6 +602,7 @@
         try {
           localStorage.setItem(LANG_KEY, state.lang);
           localStorage.setItem("pref:lang", state.lang);
+          localStorage.setItem("oshiste_lang", state.lang);
         } catch (err) { /* ignore */ }
         applyLang();
       });

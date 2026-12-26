@@ -1,5 +1,6 @@
 /* 오시스테 — 장르·지역 키워드 랜딩 페이지 공용 스크립트 (KO/JA 전환)
  * - 기존 페이지와 같은 data-ko / data-ja 쌍을 골라 쓰고, KO 칸엔 일본어, JA 칸엔 한글이 섞이지 않는다.
+ * - 첫 언어는 assets/lang-detect.js 의 우선순위(?lang= → 저장된 선택 → 브라우저 언어 → ko)를 따른다.
  * - 언어 설정은 localStorage(pref:lang · oshiste_lang)에 저장한다. ?lang=ja 로 바로 일본어 모드도 가능하다.
  * - 서버로 보내는 값은 없다.
  */
@@ -25,6 +26,10 @@
   }
 
   function readLang() {
+    /* 우선순위: ① ?lang= ② 저장된 선택(localStorage) ③ 브라우저 언어 ④ ko — assets/lang-detect.js */
+    if (typeof window !== "undefined" && window.OshisteLang && window.OshisteLang.detect) {
+      return window.OshisteLang.detect();
+    }
     var q = queryParam("lang");
     if (q === "ja" || q === "ko") return q;
     try {

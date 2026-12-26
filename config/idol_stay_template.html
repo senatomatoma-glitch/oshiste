@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#F2789B">
+  <script src="assets/lang-detect.js?v=20261226"></script>
   <title>오시스테 · 아이돌 공연 × 숙소</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -3350,7 +3351,10 @@
         if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();
       }
 
-      const saved = localStorage.getItem("pref:lang") || "ko";
+      // 우선순위: ① ?lang= ② 저장된 선택 ③ 브라우저 언어 ④ ko — assets/lang-detect.js
+      const saved = (window.OshisteLang && window.OshisteLang.detect)
+        ? window.OshisteLang.detect()
+        : (localStorage.getItem("pref:lang") || "ko");
       if (saved === "ja") applyLang("ja");
       btn.addEventListener("click", () => {
         const cur = localStorage.getItem("pref:lang") || "ko";

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#F2789B">
+  <script src="assets/lang-detect.js?v=20261226"></script>
   <title>오시스테 게시판 · 정가양도 · 동행 모집 · 팬 제보</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -862,7 +863,10 @@
     // ---------------- events
     document.getElementById("lang-toggle").addEventListener("click", function () {
       state.lang = state.lang === "ko" ? "ja" : "ko";
-      try { localStorage.setItem("oshiste:board:lang", state.lang); } catch (e) {}
+      try {
+        localStorage.setItem("oshiste:board:lang", state.lang);
+        if (window.OshisteLang && window.OshisteLang.save) window.OshisteLang.save(state.lang);
+      } catch (e) {}
       applyStaticLang(); renderAll();
     });
     document.querySelectorAll(".tab-btn").forEach(function (btn) {
@@ -892,10 +896,15 @@
       renderPosts();
     });
 
-    try {
-      var saved = localStorage.getItem("oshiste:board:lang");
-      if (saved === "ja" || saved === "ko") state.lang = saved;
-    } catch (e) {}
+    // 우선순위: ① ?lang= ② 저장된 선택 ③ 브라우저 언어 ④ ko — assets/lang-detect.js
+    if (window.OshisteLang && window.OshisteLang.detect) {
+      state.lang = window.OshisteLang.detect();
+    } else {
+      try {
+        var saved = localStorage.getItem("oshiste:board:lang");
+        if (saved === "ja" || saved === "ko") state.lang = saved;
+      } catch (e) {}
+    }
     applyStaticLang();
 
     fetch("data/board.json", { cache: "no-store" })

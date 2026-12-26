@@ -22,6 +22,14 @@ SITE_DESC = ("오사카·도쿄·고베·나고야·후쿠오카 아이돌 공�
              "한 페이지에서 대조하는 공연·숙소 가이드")
 OG_ALT = "오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド"
 OG_IMAGE = BASE_URL + "assets/og-image.png"
+OG_IMAGE_JA = BASE_URL + "assets/og-image-ja.png"
+
+# 일본어 전용 진입 페이지(@oshiste_jp 등 일본어 링크용) — <head>·OG/Twitter 전부 일본어, 한글 0건
+JA_ENTRY_FILE = "osaka-today-ja.html"
+JA_ENTRY_TITLE = "推しステ · 今日の大阪アイドル公演日程"
+JA_ENTRY_DESC = "今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
+JA_ENTRY_ALT = "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿"
+JA_ENTRY_SITE_NAME = "推しステ（オシステ）"
 GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
 GA_ID = "G-G7CJCNWMYN"
 SITE_NAME = "오시스테 (推しステ)"
@@ -783,6 +791,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta name="twitter:title" content="%s">\n'
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
+        '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
         '  <!-- OSHISTE_LANDING_JSONLD_START:%s -->\n'
         '  %s\n'
@@ -1294,7 +1303,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
                "基準日: %s・公演日・時間は主催者の都合で変わる場合があるので公式ページでご確認ください。" % fmt_date_ja(today_iso)),
             esc(fmt_date_ko(today_iso))),
         '</div>',
-        '<script src="assets/landing.js?v=20261224b" defer></script>',
+        '<script src="assets/landing.js?v=20261226" defer></script>',
         '</body>',
         '</html>',
         '',
@@ -1332,6 +1341,90 @@ def build_all(events: list, today: datetime.date, now=None,
     return docs
 
 
+def build_ja_entry(events: list, today: datetime.date) -> str:
+    """일본어 전용 진입 페이지(osaka-today-ja.html) HTML. 오늘 페이지에 이벤트가 없으면 빈 문자열.
+
+    - <title>·<head> 메타·OG/Twitter 가 전부 일본어(한글 글자 0건) — X 크롤러가 일본어 카드를 읽는다.
+    - og:image 는 일본어 전용 카드 assets/og-image-ja.png.
+    - 실제 방문자는 즉시 osaka-today.html?lang=ja (일본어 모드)로 이동한다. 페이지를 여는 순간
+      표시 언어를 ja 로 저장하고, 도착 페이지의 landing.js 가 ?lang=ja 를 소비하므로
+      이후 다른 페이지에서도 일본어가 유지된다. 도착 페이지의 KO 토글은 그대로 동작한다.
+    - 색인 대상이 아닌 이동용 입구라 noindex,follow + canonical → osaka-today.html.
+    """
+    if not filter_events(events, TODAY_PAGE, today):
+        return ""
+    url = BASE_URL + JA_ENTRY_FILE
+    target = "osaka-today.html?lang=ja"
+    title = esc(JA_ENTRY_TITLE)
+    desc = esc(JA_ENTRY_DESC)
+    alt = esc(JA_ENTRY_ALT)
+    html_text = (
+        '<!DOCTYPE html>\n'
+        '<html lang="ja" data-lang="ja">\n'
+        '<head>\n'
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '  <meta name="theme-color" content="#F2789B">\n'
+        '  <title>%s</title>\n'
+        '  <meta name="description" content="%s">\n'
+        '  <meta name="robots" content="noindex,follow">\n'
+        '  <link rel="canonical" href="%s">\n'
+        '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
+        '  <link rel="manifest" href="manifest.webmanifest">\n'
+        '  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">\n'
+        '  <meta property="og:type" content="website">\n'
+        '  <meta property="og:url" content="%s">\n'
+        '  <meta property="og:title" content="%s">\n'
+        '  <meta property="og:description" content="%s">\n'
+        '  <meta property="og:image" content="%s">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        '  <meta property="og:image:alt" content="%s">\n'
+        '  <meta property="og:site_name" content="%s">\n'
+        '  <meta property="og:locale" content="ja_JP">\n'
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+        '  <meta name="twitter:title" content="%s">\n'
+        '  <meta name="twitter:description" content="%s">\n'
+        '  <meta name="twitter:image" content="%s">\n'
+        '  <meta name="twitter:image:alt" content="%s">\n'
+        '  <meta http-equiv="refresh" content="0; url=%s">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
+        '  <script>\n'
+        '    (function () {\n'
+        '      // 日本語リンクから来た人は端末の言語に関係なく日本語で開始する。\n'
+        '      try { if (window.OshisteLang && window.OshisteLang.save) window.OshisteLang.save("ja"); } catch (e) {}\n'
+        '      try {\n'
+        '        var query = (window.location.search || "").replace(/^\\?/, "").split("&");\n'
+        '        var rest = [];\n'
+        '        for (var i = 0; i < query.length; i++) {\n'
+        '          if (!query[i] || query[i] === "lang" || query[i].indexOf("lang=") === 0) continue;\n'
+        '          rest.push(query[i]);\n'
+        '        }\n'
+        '        rest.push("lang=ja");\n'
+        '        window.location.replace("osaka-today.html?" + rest.join("&"));\n'
+        '      } catch (e) {}\n'
+        '    })();\n'
+        '  </script>\n'
+        '</head>\n'
+        '<body>\n'
+        '  <main class="wrap">\n'
+        '    <section class="hero">\n'
+        '      <h1>推しステ · 今日の大阪アイドル公演日程</h1>\n'
+        '      <p>今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。</p>\n'
+        '      <p><a href="%s">今日の大阪アイドル公演日程を見る →</a></p>\n'
+        '      <p>自動で移動しない場合は上のリンクを押してください。</p>\n'
+        '    </section>\n'
+        '  </main>\n'
+        '</body>\n'
+        '</html>\n'
+    ) % (
+        title, desc, BASE_URL + TODAY_PAGE["file"], url, title, desc, OG_IMAGE_JA, alt,
+        esc(JA_ENTRY_SITE_NAME), title, desc, OG_IMAGE_JA, alt, esc(target), esc(target),
+    )
+    return html_text
+
+
 def main(argv=None) -> int:
     """수동 실행 — data/idol_planner_events.json 로 랜딩 페이지들을 다시 만든다."""
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1346,6 +1439,9 @@ def main(argv=None) -> int:
     today = _date(today_s) or datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=9))).date()
     docs = build_all(planner.get("events") or [], today, None, guides, guide_slug=None)
+    ja_entry = build_ja_entry(planner.get("events") or [], today)
+    if ja_entry:
+        docs[JA_ENTRY_FILE] = ja_entry
     changed = []
     for name, text in docs.items():
         path = os.path.join(base, name)
