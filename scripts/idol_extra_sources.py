@@ -216,8 +216,10 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
     for e in events:
         try:
             url_key = str(e.get("url") or "").strip()
-            title = _clean(str(e.get("title") or ""))
-            venue = _clean(str(e.get("venueName") or ""))
+            # 원문이 NFD 로 오는 제목이 있다('ムゲン・Q・パーク') — 한국어 음역에 결합 문자가 남아
+            # 언어 순도 검사를 깨므로 NFC 로 모은다.
+            title = _clean(unicodedata.normalize("NFC", str(e.get("title") or "")))
+            venue = _clean(unicodedata.normalize("NFC", str(e.get("venueName") or "")))
             if not url_key or not title or not venue:
                 continue
             if any(w in venue for w in ("付近", "非公開", "会場詳細", "オンライン")):
@@ -234,7 +236,8 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
                 region = "osaka"
             if regions and region not in regions:
                 continue
-            performers = [str(p.get("name") or "").strip() for p in (e.get("performers") or [])
+            performers = [unicodedata.normalize("NFC", str(p.get("name") or "")).strip()
+                          for p in (e.get("performers") or [])
                           if isinstance(p, dict) and p.get("name")]
             # startEventDate = 開場, displayStageDate = 開演 (같은 날일 때만 開演으로 인정).
             open_hm = _td_hm(dt)

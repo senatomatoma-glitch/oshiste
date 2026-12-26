@@ -126,6 +126,20 @@ class TicketDiveTests(unittest.TestCase):
         self.assertNotIn("openTime", other)
         self.assertEqual(other["startTime"], "18:00")
 
+    def test_parse_normalizes_nfd_title_to_nfc(self):
+        # 2026-12-26 TicketDive 원문 제목이 NFD('ムケ\u3099ン・Q・ハ\u309aーク')로 와 한국어 음역에
+        # 결합 문자가 남아 언어 순도 검사가 깨졌다 — NFC 로 모아서 보관한다.
+        nfd = "ムケ\u3099ン・Q・ハ\u309aーク"
+        html = self._html([{"id": "n", "url": "mugen_Q_park_0116", "title": nfd,
+                            "startEventDate": "2027-01-16T04:30:00.000Z",
+                            "displayStageDate": "2027-01-16T05:00:00.000Z",
+                            "venueName": "アメリカ村 FANJ twice",
+                            "performers": [{"name": nfd}]}])
+        got = ex.parse_ticketdive_search(html, TODAY, 45, ("osaka", "kobe"))
+        self.assertEqual(got[0]["title"], "ムゲン・Q・パーク")
+        self.assertEqual(got[0]["lineup"], ["ムゲン・Q・パーク"])
+        self.assertFalse(idol.has_ja(idol.ja_to_ko(got[0]["title"])))
+
     def test_collect_queries_area_and_venue_keywords(self):
         self.assertIn("BananaHall", ex.TD_VENUE_KEYWORDS)
         self.assertIn("神戸", ex.TD_KEYWORDS)
