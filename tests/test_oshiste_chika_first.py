@@ -1,0 +1,115 @@
+"""지하 아이돌(cat == 'chika') 목록 상단 우선 정렬 회귀 테스트 (2026-12-27 세나님 지시).
+
+- 카드 DOM 순서(idol-stay.html) · data/idol_planner_events.json · data/idol_availability.json 이
+  같은 순서여야 한다: chika 먼저 → 나머지, 각 그룹 안에서는 start 오름차순(동률 id 순).
+- 필터/건수 집계·종료 이벤트 제외 로직은 그대로 동작해야 한다.
+"""
+import datetime
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_idol_stay as idol  # noqa: E402
+
+TODAY = datetime.date(2026, 12, 27)
+
+ARTICLE_RE = re.compile(
+    r'<article class="ticket[^"]*" data-id="([^"]+)" data-cat="([^"]*)"[^>]*?data-start="([^"]*)" data-end="([^"]*)"')
+
+
+def _is_group_ordered(items):
+    """(start, id) 오름차순인지."""
+    return all((items[i - 1][0], items[i - 1][1]) <= (items[i][0], items[i][1])
+               for i in range(1, len(items)))
+
+
+class ChikaFirstSortUnitTests(unittest.TestCase):
+    def test_sort_key_puts_chika_first(self):
+        self.assertEqual(idol.event_list_sort_key({"cat": "chika", "start": "2027-01-01", "id": "x"}),
+                         (0, "2027-01-01", "x"))
+        self.assertEqual(idol.event_list_sort_key({"cat": "kpop", "start": "2026-12-27", "id": "k"}),
+                         (1, "2026-12-27", "k"))
+        self.assertEqual(idol.event_list_sort_key({}), (1, "", ""))
+
+    def test_sort_events_for_list_orders_groups_and_sorts_within(self):
+        evs = [
+            {"id": "o1", "cat": "oshi", "start": "2026-12-27"},
+            {"id": "c2", "cat": "chika", "start": "2027-01-05"},
+            {"id": "k1", "cat": "kpop", "start": "2026-12-28"},
+            {"id": "c1b", "cat": "chika", "start": "2026-12-27"},
+            {"id": "c1", "cat": "chika", "start": "2026-12-27"},
+            {"id": "j1", "cat": "jidol", "start": "2027-01-02"},
+            {"id": "a1", "cat": "chika", "start": "2026-12-27"},
+        ]
+        out = idol.sort_events_for_list(evs)
+        # chika 넷(같은 날은 id 순) → 나머지 셋(start 오름차순: 12/27 oshi → 12/28 kpop → 1/2 jidol)
+        self.assertEqual([e["id"] for e in out], ["a1", "c1", "c1b", "c2", "o1", "k1", "j1"])
+        # 원본 리스트는 건드리지 않는다
+        self.assertEqual(evs[0]["id"], "o1")
+
+    def test_drop_ended_then_sort(self):
+        ended_chika = {"id": "old", "cat": "chika", "start": "2026-12-26", "end": "2026-12-26"}
+        live_oshi = {"id": "o1", "cat": "oshi", "start": "2026-12-27", "end": "2026-12-27"}
+        live_chika = {"id": "c1", "cat": "chika", "start": "2026-12-27", "end": "2026-12-27"}
+        kept, dropped = idol.drop_ended_events([ended_chika, live_oshi, live_chika], TODAY)
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["id"] for e in kept], ["o1", "c1"])   # drop 은 순서를 바꾸지 않는다
+        self.assertEqual([e["id"] for e in idol.sort_events_for_list(kept)], ["c1", "o1"])
+
+
+class ChikaFirstDataFileTests(unittest.TestCase):
+    def setUp(self):
+        self.doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        self.events = self.doc["events"]
+        self.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        self.arts = ARTICLE_RE.findall(self.html)
+
+    def test_planner_events_chika_first_then_start_order(self):
+        ev = self.events
+        self.assertGreater(len(ev), 100)
+        cats = [e.get("cat") for e in ev]
+        n_chika = cats.count("chika")
+        self.assertGreater(n_chika, 0)
+        self.assertEqual(cats[:n_chika], ["chika"] * n_chika)
+        self.assertNotIn("chika", cats[n_chika:])
+        head = [(e["start"], e["id"]) for e in ev[:n_chika]]
+        tail = [(e["start"], e["id"]) for e in ev[n_chika:]]
+        self.assertTrue(_is_group_ordered(head))
+        self.assertTrue(_is_group_ordered(tail))
+        # 다른 카테고리(oShi·kpop·jidol)도 그 안에서는 start 오름차순
+        self.assertEqual(tail[0], min(tail))
+
+    def test_availability_json_same_order_as_planner(self):
+        av = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        self.assertEqual([e["id"] for e in av["events"]], [e["id"] for e in self.events])
+
+    def test_html_card_dom_order_matches_planner(self):
+        self.assertEqual(len(self.arts), len(self.events))
+        self.assertEqual([a[0] for a in self.arts], [e["id"] for e in self.events])
+        cats = [a[1] for a in self.arts]
+        n_chika = cats.count("chika")
+        self.assertEqual(cats[:n_chika], ["chika"] * n_chika)
+        self.assertNotIn("chika", cats[n_chika:])
+        self.assertTrue(_is_group_ordered([(a[2], a[0]) for a in self.arts[:n_chika]]))
+        self.assertTrue(_is_group_ordered([(a[2], a[0]) for a in self.arts[n_chika:]]))
+        # 최상단 카드들은 지하 아이돌
+        self.assertEqual(self.arts[0][1], "chika")
+
+    def test_ended_events_still_absent_and_filters_untouched(self):
+        today = TODAY.isoformat()
+        # 종료일(end)이 오늘보다 이전인 카드는 없다 — 오늘 진행 중인 다일 공연(start < today <= end)은 남는다.
+        self.assertEqual([a for a in self.arts if a[3] < today], [])
+        # 필터 UI·기능은 그대로 (카테고리 칩, 월 필터 스크립트, JS 카드 재정렬 없음)
+        for needle in ('id="cat-filters"', 'id="month-tabs"', 'id="region-filters"',
+                       'id="format-filters"', 'id="active-strip"'):
+            self.assertIn(needle, self.html, needle)
+        tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
+        self.assertNotIn("cards.sort(", tpl)   # 필터 JS 가 카드 순서를 다시 바꾸지 않는다
+
+
+if __name__ == "__main__":
+    unittest.main()

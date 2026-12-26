@@ -5395,6 +5395,23 @@ def _finalize_ticket_sales(sales, now):
         return [dict(s) for s in (sales or []) if isinstance(s, dict)]
 
 
+def event_list_sort_key(ev: dict):
+    """목록 카드 정렬 키 — 지하 아이돌(cat == "chika") 먼저, 그 안에서도 start 오름차순(동률 id 순)."""
+    ev = ev if isinstance(ev, dict) else {}
+    return (0 if str(ev.get("cat") or "") == "chika" else 1,
+            str(ev.get("start") or ""), str(ev.get("id") or ""))
+
+
+def sort_events_for_list(events: list) -> list:
+    """idol-stay 목록 카드·플래너 색인·빈방 JSON 공통 순서.
+
+    2026-12-27 세나님 지시 "지하, 지하 아이돌 걸 먼저 제일 위로 올리자":
+    cat == "chika" 가 상위 → 그 안에서 start 오름차순(동률 id 순), 나머지 카테고리도 같은 기준.
+    필터·건수 집계는 카드 순서와 무관하게 그대로 동작한다.
+    """
+    return sorted([e for e in (events or []) if isinstance(e, dict)], key=event_list_sort_key)
+
+
 def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = None) -> dict:
     """planner.html 용 경량 이벤트 색인(공개 정보만).
 
@@ -6067,6 +6084,8 @@ def main(argv=None) -> int:
         # 🧹 종료된 공연(end < today, JST)은 공개 산출물에서 자동 제외 — 오늘 진행 중(start <= today <= end)은 유지.
         #   원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않는다.
         events, dropped_ended = drop_ended_events(events, today)
+        # 목록 카드·플래너 색인·빈방 JSON 순서: 지하 아이돌(chika) 먼저 → 나머지, 각각 start 오름차순.
+        events = sort_events_for_list(events)
         print("IDOL_DROP_ENDED dropped_ended=%d total=%d" % (dropped_ended, len(events)))
         teams_text = json.dumps(teams_doc, ensure_ascii=False, indent=1) + "\n"
         tc = teams_doc["counts"]
