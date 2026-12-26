@@ -189,7 +189,7 @@ test('모바일 필터 UX 마크업·CSS: 요약 바 · 필 1행 · 활성 칩 �
       'id="summary-bar"', 'id="summary-text"', 'id="fav-toggle" class="fav-toggle summary-fav"',
       'class="hero-board top-board" href="board.html"', 'data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板"',
       'id="pill-row"', 'id="pill-region"', 'id="pill-month"', 'id="pill-more"',
-      'data-open-sheet="region"', 'data-open-sheet="month"', 'data-open-sheet="more"',
+      'data-open-sheet="region"', 'data-open-sheet="period"', 'data-open-sheet="more"',
       'id="genre-strip"', 'id="cat-filters"', 'class="genre-lbl" data-ko="장르" data-ja="ジャンル"',
       'id="active-strip"', 'id="filter-sheet" role="dialog"', 'id="sheet-scrim"', 'id="sheet-close"',
       'id="sheet-reset"', 'id="sheet-apply"', 'id="sheet-apply-label"', 'id="sheet-sub"',
@@ -301,8 +301,8 @@ test('形式 필: 地域·形式·時期·詳細 순서 · 形式 전용 시트 
   assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'format');
   assert.equal(els['sheet-title-text'].textContent, '형식');
   ctx.setSheetOpen(true, 'more');
-  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'all');
-  assert.equal(els['sheet-title-text'].textContent, '필터');
+  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'more');
+  assert.equal(els['sheet-title-text'].textContent, '상세');
   documentElement.setAttribute('data-lang', 'ja');
   ctx.setSheetOpen(true, 'format');
   assert.equal(els['sheet-title-text'].textContent, '形式');
@@ -313,6 +313,56 @@ test('形式 필: 地域·形式·時期·詳細 순서 · 形式 전용 시트 
   vm.runInContext('activeFormats.clear(); refreshFilterPills();', ctx);
   assert.equal(els['pill-format-val'].textContent, 'すべて');
   assert.equal(els['pill-format'].classList.contains('on'), false);
+});
+
+test('필별 전용 시트 4모드: 地域·形式·時期·詳細 각자 그룹 하나만 · 제목 · 중복 없음', () => {
+  for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
+    assert.ok(text.includes('id="pill-region" type="button" data-open-sheet="region"'), name);
+    assert.ok(text.includes('id="pill-format" type="button" data-open-sheet="format"'), name);
+    assert.ok(text.includes('id="pill-month" type="button" data-open-sheet="period"'), name);
+    assert.ok(text.includes('id="pill-more" type="button" data-open-sheet="more"'), name);
+    // 각 모드에서 .fgroup 은 전부 숨기고 해당 그룹 하나만 block 으로 되살린다
+    for (const mode of ['region', 'format', 'period', 'more']) {
+      if (mode === 'more') {
+        assert.ok(text.includes('#filter-sheet[data-mode="more"] .fgroup { display: none; }'), name);
+      } else {
+        assert.ok(text.includes('#filter-sheet[data-mode="' + mode + '"] .fgroup,'), [name, mode]);
+      }
+    }
+    assert.ok(text.includes('#filter-sheet[data-mode="region"] #fgroup-region { display: block; }'), name);
+    assert.ok(text.includes('#filter-sheet[data-mode="format"] #fgroup-format { display: block; }'), name);
+    assert.ok(text.includes('#filter-sheet[data-mode="period"] #fgroup-month { display: block; }'), name);
+    assert.ok(text.includes('#filter-sheet[data-mode="more"] #fgroup-more { display: block; }'), name);
+    // 각 그룹은 시트 안에 정확히 한 번만 존재(필 사이 중복 없음)
+    for (const g of ['fgroup-region', 'fgroup-format', 'fgroup-month', 'fgroup-more']) {
+      assert.equal(text.split('id="' + g + '"').length - 1, 1, [name, g]);
+    }
+  }
+  const { ctx, els, documentElement } = loadRuntime([{ id: 'x' }]);
+  const expectTitles = [
+    ['region', '지역', '地域'], ['format', '형식', '形式'], ['period', '시기', '時期'], ['more', '상세', '詳細']
+  ];
+  for (const [mode, ko, ja] of expectTitles) {
+    documentElement.setAttribute('data-lang', 'ko');
+    ctx.setSheetOpen(true, mode);
+    assert.equal(els['filter-sheet'].getAttribute('data-mode'), mode, mode);
+    assert.equal(els['sheet-title-text'].textContent, ko, mode + ' ko');
+    documentElement.setAttribute('data-lang', 'ja');
+    ctx.setSheetOpen(true, mode);
+    assert.equal(els['sheet-title-text'].textContent, ja, mode + ' ja');
+  }
+  // 열려 있는 시트 제목은 언어 전환(refreshFilterUiLang)을 따라간다
+  ctx.setSheetOpen(true, 'period');
+  documentElement.setAttribute('data-lang', 'ko');
+  ctx.refreshFilterUiLang();
+  assert.equal(els['sheet-title-text'].textContent, '시기');
+  // 예전 month 값도 時期 시트로 이어진다
+  ctx.setSheetOpen(true, 'month');
+  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'period');
+  // 알 수 없는 모드는 예전 통합(all) 시트로
+  ctx.setSheetOpen(true, 'zzz');
+  assert.equal(els['filter-sheet'].getAttribute('data-mode'), 'all');
+  assert.equal(els['sheet-title-text'].textContent, '필터');
 });
 
 test('모바일 필터 UX 생성 페이지: 상단 요약 바와 시트가 실제로 실려 있다', () => {

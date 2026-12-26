@@ -1401,9 +1401,15 @@
     .pill.more { margin-left: auto; flex: 0 0 auto; }
     /* 좁은 화면에서도 地域·形式·時期 필이 말줄임으로 잘리지 않도록 줄어들지 않고, 정말 넘칠 때만 다음 줄로 내려간다 */
     .pill-row .pill:not(.more) { flex: 0 0 auto; }
-    /* 形式 필: 形式 전용 시트(data-mode=format)에서만 形式 그룹을 보여준다 — 상세(絞り込み) 시트에는 중복으로 두지 않는다 */
-    #filter-sheet[data-mode="format"] .fgroup { display: none; }
+    /* 필별 전용 시트: 지역·형식·시기·상세(data-mode=region/format/period/more)는 각자 해당 그룹 하나만 보여준다 — 필 사이 중복 없음 */
+    #filter-sheet[data-mode="region"] .fgroup,
+    #filter-sheet[data-mode="format"] .fgroup,
+    #filter-sheet[data-mode="period"] .fgroup,
+    #filter-sheet[data-mode="more"] .fgroup { display: none; }
+    #filter-sheet[data-mode="region"] #fgroup-region { display: block; }
     #filter-sheet[data-mode="format"] #fgroup-format { display: block; }
+    #filter-sheet[data-mode="period"] #fgroup-month { display: block; }
+    #filter-sheet[data-mode="more"] #fgroup-more { display: block; }
     #filter-sheet[data-mode="all"] #fgroup-format { display: none; }
 
     /* 장르 7칩 — 시트 안이 아니라 메인 화면에 항상 펼쳐 노출(가로 스크롤 없이 줄바꿈, 겹침 없음) */
@@ -1624,7 +1630,7 @@
       <nav class="pill-row" id="pill-row" aria-label="필터 열기">
         <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
-        <button class="pill" id="pill-month" type="button" data-open-sheet="month"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <button class="pill" id="pill-month" type="button" data-open-sheet="period"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
       </nav>
       <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
@@ -37212,23 +37218,29 @@
         zbox.hidden = zero === 0;
       });
     }
-    // 시트 모드: all(지역·시기·취향 = 상세/필터 시트) · format(形式 필 전용 시트, 形式 그룹만 표시)
+    // 시트 모드: region(地域)·format(形式)·period(時期)·more(詳細=こだわり) — 각 필이 자기 그룹 하나만 연다. all 은 예전 통합(絞り込み) 모드
+    const SHEET_MODES = ["region", "format", "period", "more"];
+    function sheetModeOf(mode) {
+      if (mode === "month") return "period";
+      return SHEET_MODES.indexOf(mode) >= 0 ? mode : "all";
+    }
     function refreshSheetMode() {
       const sheet = document.getElementById("filter-sheet");
       const titleEl = document.getElementById("sheet-title-text");
       if (!sheet || !titleEl) return;
-      const mode = sheet.getAttribute ? (sheet.getAttribute("data-mode") || "all") : "all";
+      const mode = sheet.getAttribute ? sheet.getAttribute("data-mode") : "";
       const ja = currentLang() === "ja";
-      titleEl.textContent = mode === "format"
-        ? (ja ? "形式" : "형식")
-        : (ja ? "絞り込み" : "필터");
+      const titles = ja
+        ? { region: "地域", format: "形式", period: "時期", more: "詳細", all: "絞り込み" }
+        : { region: "지역", format: "형식", period: "시기", more: "상세", all: "필터" };
+      titleEl.textContent = titles[mode] || titles.all;
     }
     function setSheetOpen(open, mode) {
       const bodyEl = document.body;
       if (bodyEl && bodyEl.classList) bodyEl.classList.toggle("sheet-open", !!open);
       const sheet = document.getElementById("filter-sheet");
       if (sheet) {
-        if (open && sheet.setAttribute) sheet.setAttribute("data-mode", mode === "format" ? "format" : "all");
+        if (open && sheet.setAttribute) sheet.setAttribute("data-mode", sheetModeOf(mode));
         sheet.setAttribute("aria-hidden", open ? "false" : "true");
       }
       if (open) {
