@@ -913,5 +913,41 @@ class TicketDiveRefreshTests(unittest.TestCase):
         self.assertIn("デスキャンディ", merged3[0]["search"])
 
 
+class NonIdolBandRuleTests(unittest.TestCase):
+    """비아이돌 밴드 제외 규칙 (2026-12-27) — 포털 필터가 밴드를 아이돌로 받지 않고
+    'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌은 그대로 통과시키는지 확인한다."""
+
+    def test_band_record_detected_with_word_boundary(self):
+        self.assertTrue(ex.is_non_idol_band_record(
+            {"title": "「桂佑生誕ワンマン BIRTHDAY LIVE2026」", "lineup": ["DEVILOOF"]}))
+        self.assertTrue(ex.is_non_idol_band_record({"title": "EGG BRAIN 20th ANNIVERSARY", "lineup": []}))
+        self.assertFalse(ex.is_non_idol_band_record({"title": "I♡DEVIL Debut Live", "lineup": ["I♡DEVIL"]}))
+        self.assertFalse(ex.is_non_idol_band_record({"title": "Devil ANTHEM. 定期公演", "lineup": ["Devil ANTHEM."]}))
+
+    def test_portal_filters_reject_deviloof_but_keep_idol_lookalikes(self):
+        band = {"title": "DEVILOOF 生誕祭", "lineup": ["DEVILOOF"]}
+        band_fm = {"title": "DEVILOOF 生誕祭 握手会", "lineup": ["DEVILOOF"]}
+        band_rookie = {"title": "DEVILOOF デビューライブ", "lineup": ["DEVILOOF"]}
+        band_lf = dict(band, lfGenres="アイドル")
+        idol_rec = {"title": "I♡DEVIL 生誕祭", "lineup": ["I♡DEVIL"]}
+        idol_fm = {"title": "I♡DEVIL 生誕祭 握手会", "lineup": ["I♡DEVIL"]}
+        idol_rookie = {"title": "I♡DEVIL デビューライブ", "lineup": ["I♡DEVIL"]}
+        idol_lf = dict(idol_rec, lfGenres="アイドル")
+        empty = {"norm": set(), "trusted": set(), "ja": []}
+        self.assertFalse(ex.is_idol_relevant("「桂佑生誕ワンマン BIRTHDAY LIVE2026」 DEVILOOF", set()))
+        self.assertTrue(ex.is_idol_relevant("I♡DEVIL Debut Live", set()))
+        self.assertTrue(ex.is_idol_relevant("Devil ANTHEM. 定期公演", set()))
+        self.assertFalse(ex.is_livepocket_idol(band, empty))
+        self.assertTrue(ex.is_livepocket_idol(idol_rec, empty))
+        self.assertFalse(ex.is_eventernote_idol(band, empty))
+        self.assertTrue(ex.is_eventernote_idol(idol_rec, empty))
+        self.assertFalse(ex.is_livefans_idol(band_lf, empty))
+        self.assertTrue(ex.is_livefans_idol(idol_lf, empty))
+        self.assertFalse(ex.is_fanmeet_idol(band_fm))
+        self.assertTrue(ex.is_fanmeet_idol(idol_fm))
+        self.assertFalse(ex.is_rookie_idol(band_rookie, empty))
+        self.assertTrue(ex.is_rookie_idol(idol_rookie, empty))
+
+
 if __name__ == "__main__":
     unittest.main()

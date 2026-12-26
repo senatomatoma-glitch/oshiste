@@ -250,17 +250,19 @@
   ],
   "manual_added": 0,
   "manual_patched": 1,
-  "age_hours": 1.4,
-  "events_now": 510,
+  "age_hours": 1.5,
+  "events_now": 509,
   "ticketdive_refresh": {
-   "pages_ok": 71,
+   "status": "cached",
+   "pages_ok": 0,
    "pages_failed": 0,
-   "records": 364,
+   "records": 314,
    "kept": 314,
-   "status": "collected",
+   "fetchedAt": "2026-12-27T08:51:14+09:00",
    "td_added": 0,
    "td_patched": 1
-  }
+  },
+  "dropped_non_idol_band": 1
  },
  "events": [
   {
@@ -2201,44 +2203,6 @@
    "alsoFrom": [
     "zepp_namba"
    ]
-  },
-  {
-   "id": "portal-idol-c6bd3e7a92",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/49880",
-   "artist": "「桂佑生誕ワンマン BIRTHDAY LIVE2026」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "アメリカ村BEYOND",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "dateLabel": "2026.12.27(일)",
-   "time": "공식 스케줄 확인",
-   "openTime": "",
-   "startTime": "",
-   "timeText": "",
-   "lineup": [
-    "DEVILOOF"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "「桂佑生誕ワンマン birthday live2026」 アメリカ村beyond deviloof",
-   "eventType": "単独"
   },
   {
    "id": "portal-idol-cc7ca1b115",
@@ -26222,5 +26186,5 @@
    "search": "hyper luv pop 2027 心斎橋sunhall"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-27T08:51:14+09:00"
+ "ticketdiveRefreshedAt": "2026-12-27T08:56:28+09:00"
 }

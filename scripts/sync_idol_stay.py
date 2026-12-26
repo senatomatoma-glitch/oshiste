@@ -64,6 +64,7 @@ import urllib.request
 from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
+import idol_extra_sources as extra_sources
 import oshiste_landing
 import oshiste_rookies
 import oshiste_sitemap
@@ -1915,6 +1916,29 @@ def date_span(ev: dict):
         d += datetime.timedelta(days=1)
 
 
+# 비아이돌 밴드 제외 규칙 (2026-12-27) — 출연진·제목 목록과 대조 규칙은
+# idol_extra_sources.NON_IDOL_BAND_NAMES / is_non_idol_band_text 한 곳에 둔다.
+# 라이브하우스·포털 자동 수집과 빌드 어느 경로로 왔든 공연 제목·출연진에 밴드 이름이 있으면 뺀다.
+def is_non_idol_band_event(ev: dict) -> bool:
+    """공연 제목(artist)·공연명(title)·출연진(lineup)에 비아이돌 밴드 이름이 있으면 True."""
+    if not isinstance(ev, dict):
+        return False
+    parts = [ev.get("artist"), ev.get("title")]
+    parts.extend(str(x) for x in (ev.get("lineup") or []))
+    return extra_sources.is_non_idol_band_text(" ".join(str(p) for p in parts if p))
+
+
+def drop_non_idol_band_events(events: list):
+    """비아이돌 밴드 이름이 있는 이벤트를 빼고 (남긴 목록, 뺀 수)를 돌려준다."""
+    kept, dropped = [], 0
+    for ev in events or []:
+        if is_non_idol_band_event(ev):
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
 def _curated_chika_index(curated: list) -> dict:
     idx = {}
     for ev in curated:
@@ -2009,6 +2033,7 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     entries = []
     report["skipped"] = []
     report["keyword_filtered"] = 0
+    report["dropped_non_idol_band"] = 0
     for site in LIVEHOUSES:
         if os.environ.get("IDOL_SRC_%s" % site["key"].upper(), "1").strip() == "0":
             report["skipped"].append(site["key"])
@@ -2022,6 +2047,9 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
                     before = len(got)
                     got = [g for g in got if has_idol_keyword({"artist": g["title"]})]
                     report["keyword_filtered"] += before - len(got)
+                before = len(got)
+                got = [g for g in got if not extra_sources.is_non_idol_band_text(g.get("title") or "")]
+                report["dropped_non_idol_band"] += before - len(got)
                 report["pages_ok"] += 1
                 entries.extend(got)
             except Exception as exc:  # noqa: BLE001 - 사이트 구조 변경·타임아웃은 수집만 건너뛴다
@@ -2036,14 +2064,20 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     dstats = attach_livehouse_details(events, prev_events,
                                       refresh=(os.environ.get("IDOL_DETAIL_REFRESH", "") == "1"))
     report.update(dstats)
+    # 출연진(lineup)에 비아이돌 밴드 이름이 있으면 상세를 붙인 뒤 빠낸다.
+    events, dropped_band = drop_non_idol_band_events(events)
+    report["dropped_non_idol_band"] = report.get("dropped_non_idol_band", 0) + dropped_band
+    report["kept"] = len(events)
     return events, report
 
 
 def load_auto_events() -> list:
-    """직전에 저장된 자동 수집분(실패 시 대체용)."""
+    """직전에 저장된 자동 수집분(실패 시 대체용). 비아이돌 밴드 규칙에 걸리는 이벤트는 뺀다."""
     try:
         doc = load_json(AUTO_EVENTS_PATH)
-        return [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
+        events = [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
+        kept, _ = drop_non_idol_band_events(events)
+        return kept
     except Exception:
         return []
 
@@ -2464,6 +2498,9 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
         t_norm = _norm_name(rec.get("title") or "")
         if not t_norm:
             continue
+        if is_non_idol_band_event(rec):
+            dropped += 1
+            continue
         vkey = _venue_key(rec.get("venue") or "")
         k = (rec.get("date", ""), vkey, t_norm)
         if k not in best:
@@ -2767,6 +2804,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list):
         events = [e for e in doc["events"]
                   if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
+        events, dropped_band = drop_non_idol_band_events(events)
         td_stat = None
         td_text = None
         td_cache_path = None
@@ -2794,6 +2832,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
         rep.update(mstats)
+        if dropped_band:
+            rep["dropped_non_idol_band"] = dropped_band
         if td_stat is not None:
             rep["ticketdive_refresh"] = td_stat
         if td_text is not None and td_cache_path and not dry:
@@ -2802,11 +2842,13 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             except OSError:
                 pass
         text = None
-        if td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")):
+        td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
+        if dropped_band or td_changed:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
-            new_doc["ticketdiveRefreshedAt"] = now.isoformat(timespec="seconds")
+            if td_changed:
+                new_doc["ticketdiveRefreshedAt"] = now.isoformat(timespec="seconds")
             text = json.dumps(new_doc, ensure_ascii=False, indent=1) + "\n"
         return events, rep, (None if dry else text)
     prev_doc = doc if isinstance(doc, dict) else {}
@@ -2825,6 +2867,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     events, carried = carry_over_extra_region_events(prev_doc.get("events"), events, regions, today, horizon)
     # 수동 보강 파일(data/idol_portal_manual.json)의 이벤트·필드 패치를 덮어쓴다.
     events, mstats = apply_portal_manual(events, load_portal_manual(), today, horizon)
+    # 비아이돌 밴드 제외 규칙 — 수동 보강·이어받기 뒤 마지막으로 한 번 더 거른다.
+    events, dropped_band = drop_non_idol_band_events(events)
+    if dropped_band:
+        report["dropped_non_idol_band"] = dropped_band
     report["status"] = "collected"
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
@@ -6078,6 +6124,12 @@ def main(argv=None) -> int:
         for ev in events:
             ev["searchQuery"] = airbnb_search_query(ev)
 
+        # 🚫 비아이돌 밴드 제외 규칙 — 어느 소스(수동·라이브하우스·포털·제보·한국·확정 대형)에서 왔든
+        #    제목·출연진에 밴드 이름이 있으면 팀 DB·빈방·플래너 등 공개 산출물에서 뺀다.
+        events, dropped_non_idol_band = drop_non_idol_band_events(events)
+        if dropped_non_idol_band:
+            print("IDOL_NON_IDOL_BAND dropped=%d total=%d" % (dropped_non_idol_band, len(events)))
+
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)
         for ev in events:
@@ -6202,8 +6254,9 @@ def main(argv=None) -> int:
                 "window": {"from": "%04d-%02d" % mm[0], "to": "%04d-%02d" % mm[-1]},
                 "report": {k: auto_report.get(k) for k in ("months", "pages_ok", "pages_failed", "entries",
                                                            "kept", "dropped_past", "dropped_curated",
-                                                           "dropped_same", "detail_cached", "detail_fetched",
-                                                           "detail_failed", "keyword_filtered", "skipped", "errors")},
+                                                           "dropped_same", "dropped_non_idol_band", "detail_cached",
+                                                           "detail_fetched", "detail_failed", "keyword_filtered",
+                                                           "skipped", "errors")},
                 "events": auto_events,
             }
             auto_doc_text = json.dumps(auto_doc, ensure_ascii=False, indent=1) + "\n"

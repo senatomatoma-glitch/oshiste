@@ -38,6 +38,33 @@ _NOT_IDOL = re.compile(r"お笑い|演劇|ミュージカル|落語|コメディ
 _GOODS_ONLY = re.compile(r"スウェット|Tシャツ|パーカー|トートバッグ|タオル|アクスタ|アクリルスタンド|生写真|ブロマイド|"
                         r"缶バッジ|キーホルダー|予約販売|通販")
 
+# --- 비아이돌 밴드 제외 규칙 (2026-12-27) -----------------------------------------
+# 라이브하우스·포털 자동 수집은 生誕·ワンマン 같은 키워드만으로 밴드 공연을 아이돌로 오인한다.
+# 아이돌이 아닌 밴드로 확인된 이름이 제목·출연진에 있으면 아이돌 공연이 아니라고 보고 뺀다.
+# - DEVILOOF: 2015년 오사카 결성 4인조 데스코어(비주얼계 메탈) 밴드. 2023년 메이저 데뷔.
+#   2026-12-27 「桂佑生誕ワンマン BIRTHDAY LIVE2026」(보컬 桂佑 생일 공연)이 生誕 키워드로 들어왔다.
+# - EGG BRAIN: 고베·오사카에서 활동하는 멜로딕 펑크 록 밴드(2007년 결성).
+# 'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌이 부분 일치로 걸리지 않게 ASCII 단어 경계로 대조한다.
+NON_IDOL_BAND_NAMES = ("DEVILOOF", "EGG BRAIN")
+_NON_IDOL_BAND = re.compile(
+    r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])"
+    % "|".join(r"[\s　]+".join(re.escape(part) for part in name.split()) for name in NON_IDOL_BAND_NAMES),
+    re.I)
+
+
+def is_non_idol_band_text(text: str) -> bool:
+    """제목·출연진 문자열에 비아이돌 밴드 이름이 있으면 True (제외 대상)."""
+    return bool(_NON_IDOL_BAND.search(text or ""))
+
+
+def is_non_idol_band_record(rec: dict) -> bool:
+    """포털 레코드의 제목·출연진에 비아이돌 밴드 이름이 있으면 True."""
+    if not isinstance(rec, dict):
+        return False
+    parts = [rec.get("title"), rec.get("artist")]
+    parts.extend(str(x) for x in (rec.get("lineup") or []))
+    return is_non_idol_band_text(" ".join(str(p) for p in parts if p))
+
 # --- 악수회·사인회·물관회(팬 접촉형) 키워드 -----------------------------------------
 # 2026-12-26 세나님 승인: 握手会·サイン会·お渡し会·お話会·特典会·チェキ会·撮影会·物販·ミートグリート·ミニライブ도
 # Python 자동 수집에 넣는다. TicketDive·TIGET 검색(q)과 LivePocket·Eventernote 키워드 검색에 같은 목록을 쓴다.
@@ -69,6 +96,8 @@ def is_fanmeet_idol(rec: dict, matcher: dict = None, team_names: set = None) -> 
         return False
     lineup = rec.get("lineup") or []
     text = title + " " + " ".join(str(x) for x in lineup)
+    if is_non_idol_band_text(text):
+        return False
     if team_names:
         for nm in team_names:
             if _team_in_text(nm, text):
@@ -110,10 +139,11 @@ def is_rookie_idol(rec: dict, matcher: dict = None, team_names: set = None) -> b
     title = str(rec.get("title") or "")
     if not _ROOKIE_CORE.search(title):
         return False
-    if _ROOKIE_EXCLUDE.search(title) or _NOT_IDOL.search(title) or _GOODS_ONLY.search(title):
-        return False
     lineup = rec.get("lineup") or []
     text = title + " " + " ".join(str(x) for x in lineup)
+    if (_ROOKIE_EXCLUDE.search(title) or _NOT_IDOL.search(title) or _GOODS_ONLY.search(title)
+            or is_non_idol_band_text(text)):
+        return False
     if team_names:
         for nm in team_names:
             if _team_in_text(nm, text):
@@ -175,7 +205,7 @@ def is_idol_relevant(text: str, team_names: set, strict: bool = False) -> bool:
     """아이돌 관련 공연인지 판정. strict=True(회장 공식 스케줄)이면 ASCII 팀명은
     우연히 겹치기 쉬워(예: 'Unity') 쓰지 않고 일본어 팀명·강한 키워드만 쓴다."""
     t = text or ""
-    if _NOT_IDOL.search(t) or _GOODS_ONLY.search(t):
+    if _NOT_IDOL.search(t) or _GOODS_ONLY.search(t) or is_non_idol_band_text(t):
         return False
     if _IDOL_KW.search(t):
         return True
@@ -1294,14 +1324,16 @@ def is_livepocket_idol(rec: dict, matcher: dict) -> bool:
     title = str(rec.get("title") or "")
     if _LP_HARD_NOISE.search(title):
         return False
+    lineup = rec.get("lineup") or []
+    text = title + " " + " ".join(str(x) for x in lineup)
+    if is_non_idol_band_text(text):
+        return False
     if _LP_LIVE_KW.search(title):
         return True
     if _LP_SOFT_NOISE.search(title):
         return False
-    lineup = rec.get("lineup") or []
     if _team_norm_hit(lineup, matcher):
         return True
-    text = title + " " + " ".join(str(x) for x in lineup)
     for nm in (matcher or {}).get("ja") or []:
         if nm and nm in text:
             return True
@@ -1774,7 +1806,7 @@ def is_eventernote_idol(rec: dict, matcher: dict) -> bool:
     아이돌 강한 키워드가 제목에 있을 때만. 밴드/메탈/토크/撮影会 등은 먼저 뺀다.
     """
     text = str(rec.get("title") or "") + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
-    if _EN_NOISE.search(text):
+    if _EN_NOISE.search(text) or is_non_idol_band_text(text):
         return False
     if _team_norm_hit(rec.get("lineup") or [], matcher, trusted_only=True):
         return True
@@ -1788,9 +1820,11 @@ def is_eventernote_fanmeet_idol(rec: dict, matcher: dict) -> bool:
         return False
     if _FANMEET_NOISE.search(title) or _NOT_IDOL.search(title):
         return False
+    text = title + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
+    if is_non_idol_band_text(text):
+        return False
     if _team_norm_hit(rec.get("lineup") or [], matcher, trusted_only=True):
         return True
-    text = title + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
     return bool(_IDOL_STRONG_KW.search(text))
 
 
@@ -1892,7 +1926,7 @@ def is_livefans_idol(rec: dict, matcher: dict) -> bool:
     - ROCK BAR·메탈·토크 등 노이즈는 먼저 뺀다.
     """
     text = str(rec.get("title") or "") + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
-    if _EN_NOISE.search(text):
+    if _EN_NOISE.search(text) or is_non_idol_band_text(text):
         return False
     if "アイドル" in str(rec.get("lfGenres") or ""):
         return True

@@ -1651,5 +1651,77 @@ class IdolgenbaParserTests(unittest.TestCase):
         self.assertEqual(recs[0].get("startTime"), "09:45")
 
 
+class NonIdolBandExclusionTests(unittest.TestCase):
+    """비아이돌 밴드 제외 규칙 (2026-12-27) — DEVILOOF·EGG BRAIN은 빼고 I♡DEVIL·Devil ANTHEM.은 남긴다."""
+
+    def test_band_names_blocked_and_similar_idol_names_kept(self):
+        for text in ("「桂佑生誕ワンマン BIRTHDAY LIVE2026」 DEVILOOF", "deviloof",
+                     "DAI暴NEN会 −2026 FINAL SHOW− / EGG BRAIN", "egg  brain"):
+            self.assertTrue(idol.extra_sources.is_non_idol_band_text(text), text)
+        for text in ("I♡DEVIL Debut Live", "Devil ANTHEM. 定期公演", "DESCENDANT DEVIL",
+                     "EGG BRAINER", "GOLDEN DEVILS"):
+            self.assertFalse(idol.extra_sources.is_non_idol_band_text(text), text)
+
+    def test_drop_non_idol_band_events_keeps_idol_groups(self):
+        events = [
+            {"id": "auto-beyond-50701", "artist": "「桂佑生誕ワンマン BIRTHDAY LIVE2026」", "lineup": ["DEVILOOF"]},
+            {"id": "auto-vijon-56036", "artist": "I♡DEVIL Debut Live", "lineup": ["I♡DEVIL"]},
+            {"id": "cur-devil-anthem", "artist": "Devil ANTHEM.", "lineup": ["Devil ANTHEM."]},
+            {"id": "auto-x", "artist": "EGG BRAIN 20th Anniversary", "lineup": ["EGG BRAIN"]},
+        ]
+        kept, dropped = idol.drop_non_idol_band_events(events)
+        self.assertEqual(dropped, 2)
+        self.assertEqual([e["id"] for e in kept], ["auto-vijon-56036", "cur-devil-anthem"])
+
+    def test_build_portal_events_skips_non_idol_band_record(self):
+        recs = [
+            {"source": "idol_live", "date": "2026-12-27", "title": "「桂佑生誕ワンマン BIRTHDAY LIVE2026」",
+             "venue": "アメリカ村BEYOND", "lineup": ["DEVILOOF"],
+             "detailUrl": "https://idol-live.net/events/49880", "region": "osaka"},
+            {"source": "idol_live", "date": "2026-12-27", "title": "I♡DEVIL Debut Live",
+             "venue": "北堀江club vijon", "lineup": ["I♡DEVIL"],
+             "detailUrl": "https://idol-live.net/events/1", "region": "osaka"},
+        ]
+        events, dropped = idol.build_portal_events(
+            recs, datetime.date(2026, 12, 27), horizon_days=14, long_horizon_days=45)
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["artist"] for e in events], ["I♡DEVIL Debut Live"])
+
+    def test_load_auto_events_filters_saved_snapshot(self):
+        import tempfile
+        from unittest import mock
+        doc = {"events": [
+            {"id": "auto-beyond-50701", "artist": "「桂佑生誕ワンマン BIRTHDAY LIVE2026」",
+             "lineup": ["DEVILOOF"]},
+            {"id": "auto-vijon-56036", "artist": "I♡DEVIL Debut Live", "lineup": ["I♡DEVIL"]},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "auto.json"
+            path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(idol, "AUTO_EVENTS_PATH", str(path)):
+                self.assertEqual([e["id"] for e in idol.load_auto_events()], ["auto-vijon-56036"])
+
+    def test_public_artifacts_have_no_deviloof_and_keep_similar_idols(self):
+        files = {
+            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
+            "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
+            "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
+            "data/idol_teams.json": (ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"),
+        }
+        for name, text in files.items():
+            for banned in ("DEVILOOF", "auto-beyond-50701", "桂佑生誕"):
+                self.assertFalse(banned in text, "%s contains %s" % (name, banned))
+        page = files["idol-stay.html"]
+        self.assertIn("I♡DEVIL", page)
+        self.assertIn("Devil ANTHEM.", page)
+        planner = json.loads(files["data/idol_planner_events.json"])
+        self.assertTrue(any(ev["id"] == "auto-vijon-56036" for ev in planner["events"]))
+        teams = json.loads(files["data/idol_teams.json"])
+        names = {t["name"] for t in teams["teams"]}
+        self.assertIn("I♡DEVIL", names)
+        self.assertIn("Devil ANTHEM.", names)
+
+
 if __name__ == "__main__":
     unittest.main()
