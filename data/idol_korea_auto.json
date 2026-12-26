@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "🇰🇷 한국 K-POP 공연 자동 수집",
- "generatedAt": "2026-12-26T01:28:34+09:00",
+ "generatedAt": "2026-12-27T01:55:41+09:00",
  "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
  "sources": {
   "ticketlink": "Ticketlink",
@@ -13,32 +13,32 @@
  "report": {
   "sources": {
    "ticketlink": {
-    "pages_ok": 6,
+    "pages_ok": 5,
     "pages_failed": 0,
-    "records": 144,
+    "records": 133,
     "errors": [],
-    "accepted": 17
+    "accepted": 15
    },
    "nol_kr": {
     "pages_ok": 1,
     "pages_failed": 0,
-    "records": 51,
+    "records": 43,
     "errors": [],
-    "accepted": 7
+    "accepted": 6
    },
    "nol_world": {
     "pages_ok": 1,
     "pages_failed": 0,
     "records": 20,
     "errors": [],
-    "accepted": 6
+    "accepted": 5
    },
    "kspo": {
     "pages_ok": 3,
     "pages_failed": 0,
     "records": 25,
     "errors": [],
-    "accepted": 5
+    "accepted": 4
    },
    "inspire": {
     "pages_ok": 1,
@@ -48,160 +48,16 @@
     "accepted": 2
    }
   },
-  "candidates": 247,
-  "filtered_out": 202,
-  "past": 8,
+  "candidates": 228,
+  "filtered_out": 187,
+  "past": 9,
   "duplicates": 3,
-  "duplicates_curated": 13,
-  "kept": 21,
+  "duplicates_curated": 12,
+  "kept": 17,
   "status": "collected",
-  "events_now": 21
+  "events_now": 17
  },
  "events": [
-  {
-   "id": "kr-auto-nol_kr-26015500",
-   "regionLabel": "서울",
-   "artist": "2026 FTISLAND CONCERT ‘FTSODE’",
-   "tour": "",
-   "venue": "명화라이브홀",
-   "start": "2026-12-26",
-   "end": "2026-12-27",
-   "time": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "NOL 티켓",
-     "url": "https://nol.yanolja.com/ticket/products/26015500"
-    }
-   ],
-   "detailUrl": "https://nol.yanolja.com/ticket/products/26015500",
-   "searchQuery": "",
-   "search": "2026 ftisland concert ‘ftsode’ 명화라이브홀 명화라이브홀 서울",
-   "dateLabel": "2026.12.26(토)–12.27(일)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-28",
-    "nights": 2,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "nol_kr"
-  },
-  {
-   "id": "kr-auto-ticketlink-67527",
-   "regionLabel": "서울",
-   "artist": "2026 IDID FAN PARTY < PUSH BACK X-MAS >",
-   "tour": "",
-   "venue": "연세대학교 대강당",
-   "start": "2026-12-26",
-   "end": "2026-12-26",
-   "time": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "티켓링크",
-     "url": "https://www.ticketlink.co.kr/product/67527"
-    }
-   ],
-   "detailUrl": "https://www.ticketlink.co.kr/product/67527",
-   "searchQuery": "",
-   "search": "2026 idid fan party < push back x-mas > 연세대학교 대강당 연세대학교 대강당 서울",
-   "dateLabel": "2026.12.26(토)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "ticketlink"
-  },
-  {
-   "id": "kr-auto-nol_world-26017641",
-   "regionLabel": "서울",
-   "artist": "2026 HA SUNG WOON FANMEETING 'See you Again'",
-   "tour": "",
-   "venue": "블루스퀘어",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "time": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "NOL World",
-     "url": "https://world.nol.com/en/ticket/products/26017641"
-    }
-   ],
-   "detailUrl": "https://world.nol.com/en/ticket/products/26017641",
-   "searchQuery": "",
-   "search": "2026 ha sung woon fanmeeting 'see you again' 블루스퀘어 bluesquare woori won banking hall 서울",
-   "dateLabel": "2026.12.27(일)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "nol_world"
-  },
-  {
-   "id": "kr-auto-ticketlink-67092",
-   "regionLabel": "서울",
-   "artist": "2026-2027 설아 팬미팅 투어 : 설아와 현정",
-   "tour": "",
-   "venue": "큐브컨벤션센터",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "time": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "티켓링크",
-     "url": "https://www.ticketlink.co.kr/product/67092"
-    }
-   ],
-   "detailUrl": "https://www.ticketlink.co.kr/product/67092",
-   "searchQuery": "",
-   "search": "2026-2027 설아 팬미팅 투어 : 설아와 현정 큐브컨벤션센터 큐브컨벤션센터 ccc스테이지 서울",
-   "dateLabel": "2026.12.27(일)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "ticketlink"
-  },
   {
    "id": "kr-auto-nol_kr-26016723",
    "regionLabel": "서울",
