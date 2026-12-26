@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-26T18:45:02+09:00",
+ "generatedAt": "2026-12-26T19:10:53+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 1576,
+  "teams": 1572,
   "gender": {
    "male": 18,
    "female": 38,
    "mixed": 0,
-   "null": 1520
+   "null": 1516
   },
   "category": {
-   "underground": 1159,
+   "underground": 1155,
    "major": 123,
    "null": 294
   },
@@ -26,7 +26,7 @@
    "ボーカル": 11
   },
   "target_type": {
-   "idol": 1275,
+   "idol": 1271,
    "artist": 255,
    "character": 46,
    "celebrity": 0
@@ -1047,6 +1047,42 @@
    ]
   },
   {
+   "name": "Lumi Prima",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 13,
+   "evidence": "IDOL Watch 그룹 페이지(5인)·공식 X 바이오(『君の一番星になりたくて』)·ゲンバイキタイ(女性アイドルグループ, 2026-12-21)",
+   "photo": "assets/teams/lumi-prima.jpg",
+   "bio": "‘너의 첫 번째 별이 되고 싶어’를 내건 오사카 5인조 아이돌",
+   "bioJa": "『君の一番星になりたくて』を掲げる大阪の5人組アイドル",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "響音りら",
+    "桜姫にこ",
+    "るか×るか",
+    "輝風こはる",
+    "恋波みずき"
+   ],
+   "links": {
+    "x": "https://x.com/lumiprima0325"
+   },
+   "membersKo": [
+    "쿄온리라",
+    "사쿠라히메니코",
+    "루카×루카",
+    "테루카제코하루",
+    "코이나미미즈키"
+   ]
+  },
+  {
    "name": "SPRISE",
    "gender": "female",
    "category": "underground",
@@ -1279,42 +1315,6 @@
     "사노호코코로",
     "오토메츠구미",
     "햐쿠코로모아코"
-   ]
-  },
-  {
-   "name": "Lumi Prima",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 12,
-   "evidence": "IDOL Watch 그룹 페이지(5인)·공식 X 바이오(『君の一番星になりたくて』)·ゲンバイキタイ(女性アイドルグループ, 2026-12-21)",
-   "photo": "assets/teams/lumi-prima.jpg",
-   "bio": "‘너의 첫 번째 별이 되고 싶어’를 내건 오사카 5인조 아이돌",
-   "bioJa": "『君の一番星になりたくて』を掲げる大阪の5人組アイドル",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "響音りら",
-    "桜姫にこ",
-    "るか×るか",
-    "輝風こはる",
-    "恋波みずき"
-   ],
-   "links": {
-    "x": "https://x.com/lumiprima0325"
-   },
-   "membersKo": [
-    "쿄온리라",
-    "사쿠라히메니코",
-    "루카×루카",
-    "테루카제코하루",
-    "코이나미미즈키"
    ]
   },
   {
@@ -2816,95 +2816,6 @@
    ]
   },
   {
-   "name": "ココロシンドローム",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ココロシンドローム' → _norm_name 'ココロシンドローム') · idolwatch 프로필 https://idolwatch.jp/group/2221",
-   "photo": "assets/teams/cocorosyndrome.webp",
-   "bioJa": "ココロシンドロームは2024年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「癒し地雷系」。現在6人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "夢遊むび",
-    "苺乃るる",
-    "雨宮ひいと",
-    "水素すい",
-    "望月ちも",
-    "天使ぱう"
-   ],
-   "links": {
-    "x": "https://x.com/cocoro_syndrome",
-    "youtube": "https://www.youtube.com/@cocoro-syndrome",
-    "instagram": "https://www.instagram.com/cocoro_syndrome/"
-   },
-   "memberProfiles": [
-    {
-     "name": "夢遊むび",
-     "nameKo": "무유우무비",
-     "photo": "assets/teams/cocorosyndrome-m1.webp",
-     "xUrl": "https://x.com/cocosyn_mubi",
-     "tiktokUrl": "https://www.tiktok.com/@cocosyn_mubi",
-     "instagramUrl": "https://www.instagram.com/cocosyn_mubi"
-    },
-    {
-     "name": "苺乃るる",
-     "nameKo": "이치고노루루",
-     "photo": "assets/teams/cocorosyndrome-m2.webp",
-     "xUrl": "https://x.com/cocosyn_ruru",
-     "tiktokUrl": "https://www.tiktok.com/@cocosyn__ruru",
-     "instagramUrl": "https://www.instagram.com/cocosyn_ruru"
-    },
-    {
-     "name": "雨宮ひいと",
-     "nameKo": "아메미야히이토",
-     "photo": "assets/teams/cocorosyndrome-m3.webp",
-     "xUrl": "https://x.com/cocosyn_hiito",
-     "tiktokUrl": "https://www.tiktok.com/@hiito_0",
-     "instagramUrl": "https://www.instagram.com/cocosyn_hiito"
-    },
-    {
-     "name": "水素すい",
-     "nameKo": "미즈모토스이",
-     "photo": "assets/teams/cocorosyndrome-m4.webp",
-     "xUrl": "https://x.com/cocosyn_sui",
-     "tiktokUrl": "https://www.tiktok.com/@cocosyn_sui",
-     "instagramUrl": "https://www.instagram.com/cocosyn_suiso"
-    },
-    {
-     "name": "望月ちも",
-     "nameKo": "모치즈키치모",
-     "photo": "assets/teams/cocorosyndrome-m5.webp",
-     "xUrl": "https://x.com/cocosyn_chimo",
-     "tiktokUrl": "https://www.tiktok.com/@cocosyn_chimo",
-     "instagramUrl": "https://www.instagram.com/cocosyn_chimo"
-    },
-    {
-     "name": "天使ぱう",
-     "nameKo": "텐시파우",
-     "photo": "assets/teams/cocorosyndrome-m6.webp",
-     "xUrl": "https://x.com/cocosyn_pau",
-     "tiktokUrl": "https://www.tiktok.com/@cocosyn_pau",
-     "instagramUrl": "https://www.instagram.com/cocosyn_pau"
-    }
-   ],
-   "nameKo": "코코로신도로무",
-   "membersKo": [
-    "무유우무비",
-    "이치고노루루",
-    "아메미야히이토",
-    "미즈모토스이",
-    "모치즈키치모",
-    "텐시파우"
-   ]
-  },
-  {
    "name": "シンセカイヒーロー",
    "gender": null,
    "category": "underground",
@@ -3464,6 +3375,95 @@
     "쿠루스리오토",
     "스가와라니코",
     "이치노세하즈키"
+   ]
+  },
+  {
+   "name": "ココロシンドローム",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "contacts.csv 정확 매칭(팀명 'ココロシンドローム' → _norm_name 'ココロシンドローム') · idolwatch 프로필 https://idolwatch.jp/group/2221",
+   "photo": "assets/teams/cocorosyndrome.webp",
+   "bioJa": "ココロシンドロームは2024年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「癒し地雷系」。現在6人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "夢遊むび",
+    "苺乃るる",
+    "雨宮ひいと",
+    "水素すい",
+    "望月ちも",
+    "天使ぱう"
+   ],
+   "links": {
+    "x": "https://x.com/cocoro_syndrome",
+    "youtube": "https://www.youtube.com/@cocoro-syndrome",
+    "instagram": "https://www.instagram.com/cocoro_syndrome/"
+   },
+   "memberProfiles": [
+    {
+     "name": "夢遊むび",
+     "nameKo": "무유우무비",
+     "photo": "assets/teams/cocorosyndrome-m1.webp",
+     "xUrl": "https://x.com/cocosyn_mubi",
+     "tiktokUrl": "https://www.tiktok.com/@cocosyn_mubi",
+     "instagramUrl": "https://www.instagram.com/cocosyn_mubi"
+    },
+    {
+     "name": "苺乃るる",
+     "nameKo": "이치고노루루",
+     "photo": "assets/teams/cocorosyndrome-m2.webp",
+     "xUrl": "https://x.com/cocosyn_ruru",
+     "tiktokUrl": "https://www.tiktok.com/@cocosyn__ruru",
+     "instagramUrl": "https://www.instagram.com/cocosyn_ruru"
+    },
+    {
+     "name": "雨宮ひいと",
+     "nameKo": "아메미야히이토",
+     "photo": "assets/teams/cocorosyndrome-m3.webp",
+     "xUrl": "https://x.com/cocosyn_hiito",
+     "tiktokUrl": "https://www.tiktok.com/@hiito_0",
+     "instagramUrl": "https://www.instagram.com/cocosyn_hiito"
+    },
+    {
+     "name": "水素すい",
+     "nameKo": "미즈모토스이",
+     "photo": "assets/teams/cocorosyndrome-m4.webp",
+     "xUrl": "https://x.com/cocosyn_sui",
+     "tiktokUrl": "https://www.tiktok.com/@cocosyn_sui",
+     "instagramUrl": "https://www.instagram.com/cocosyn_suiso"
+    },
+    {
+     "name": "望月ちも",
+     "nameKo": "모치즈키치모",
+     "photo": "assets/teams/cocorosyndrome-m5.webp",
+     "xUrl": "https://x.com/cocosyn_chimo",
+     "tiktokUrl": "https://www.tiktok.com/@cocosyn_chimo",
+     "instagramUrl": "https://www.instagram.com/cocosyn_chimo"
+    },
+    {
+     "name": "天使ぱう",
+     "nameKo": "텐시파우",
+     "photo": "assets/teams/cocorosyndrome-m6.webp",
+     "xUrl": "https://x.com/cocosyn_pau",
+     "tiktokUrl": "https://www.tiktok.com/@cocosyn_pau",
+     "instagramUrl": "https://www.instagram.com/cocosyn_pau"
+    }
+   ],
+   "nameKo": "코코로신도로무",
+   "membersKo": [
+    "무유우무비",
+    "이치고노루루",
+    "아메미야히이토",
+    "미즈모토스이",
+    "모치즈키치모",
+    "텐시파우"
    ]
   },
   {
@@ -8831,18 +8831,6 @@
    "evidence": ""
   },
   {
-   "name": "Mirror,Mirror",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": ""
-  },
-  {
    "name": "MyGO!!!!!",
    "gender": null,
    "category": null,
@@ -12010,6 +11998,18 @@
    ]
   },
   {
+   "name": "Mirror,Mirror",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "MyDearDarlin'",
    "gender": null,
    "category": "major",
@@ -12941,6 +12941,18 @@
     "instagram": "https://www.instagram.com/_fav_me_/",
     "tiktok": "https://www.tiktok.com/@_fav_me__"
    }
+  },
+  {
+   "name": "furani",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
   },
   {
    "name": "go!go!vanillas",
@@ -14285,6 +14297,32 @@
    "nameKo": "나츠노노노모미지(스파푸바아!!)"
   },
   {
+   "name": "大野瞬",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "오노슌"
+  },
+  {
+   "name": "大野陸",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "오노리쿠"
+  },
+  {
    "name": "天羽生茜(すーぱーぷーばぁー!!)",
    "gender": null,
    "category": "underground",
@@ -14322,6 +14360,19 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "야마우치츠바사"
+  },
+  {
+   "name": "岩出なつみ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "이와데나츠미"
   },
   {
    "name": "幾田りら",
@@ -14486,19 +14537,6 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "아리이타다키템메리！"
-  },
-  {
-   "name": "朝練ガールズ",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "",
-   "nameKo": "아사렌가루즈"
   },
   {
    "name": "木下りこ",
@@ -16371,18 +16409,6 @@
    "evidence": ""
   },
   {
-   "name": "All I Clacks",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
    "name": "Altessimo",
    "gender": null,
    "category": null,
@@ -17286,18 +17312,6 @@
   },
   {
    "name": "Drug&Drop",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
-   "name": "EGG BRAIN",
    "gender": null,
    "category": "underground",
    "genres": [],
@@ -18252,18 +18266,6 @@
    "target_type": "idol",
    "sources": [
     "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
-   "name": "LAUNCHER NO.8",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
    ],
    "eventCount": 1,
    "evidence": ""
@@ -21353,18 +21355,6 @@
   },
   {
    "name": "fumiyan",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
-   "name": "furani",
    "gender": null,
    "category": "underground",
    "genres": [],
@@ -25499,32 +25489,6 @@
    "nameKo": "다이시히로시타로(BAND SET)"
   },
   {
-   "name": "大野瞬",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "오노슌"
-  },
-  {
-   "name": "大野陸",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "오노리쿠"
-  },
-  {
    "name": "大阪24区ガールズ～2027お正月特別編成～",
    "gender": "female",
    "category": "underground",
@@ -25949,19 +25913,6 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "오카노아키라히토시"
-  },
-  {
-   "name": "岩出なつみ",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "이와데나츠미"
   },
   {
    "name": "岩村 華",
@@ -26502,6 +26453,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "아사히오토바"
+  },
+  {
+   "name": "朝練ガールズ",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "아사렌가루즈"
   },
   {
    "name": "本田珠由記",
@@ -27357,19 +27321,6 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "후쿠다마코토린"
-  },
-  {
-   "name": "稲場愛香",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "이네바아이카"
   },
   {
    "name": "立命館大学ロケット団",
