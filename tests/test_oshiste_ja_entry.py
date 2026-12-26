@@ -115,9 +115,11 @@ class JaEntryHeadTests(unittest.TestCase):
         self.assertIn('id="lang-toggle"', today)
         self.assertIn('<script src="assets/lang-detect.js?v=20261226"></script>', today)
 
-    def test_entry_is_noindex_with_canonical_to_today_page(self):
-        self.assertEqual(meta(self.head, "name", "robots"), "noindex,follow")
-        self.assertIn('<link rel="canonical" href="%sosaka-today.html">' % BASE, self.head)
+    def test_entry_has_no_robots_directives_and_canonical_to_itself(self):
+        # X 카드 크롤러를 막는 단서(noindex · 다른 URL 을 가리키는 canonical)를 두지 않는다
+        self.assertIsNone(meta(self.head, "name", "robots"))
+        self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, JA_FILE), self.head)
+        self.assertNotIn("noindex", self.text)
 
     def test_manifest_and_icon_links(self):
         self.assertIn('<link rel="manifest" href="manifest.webmanifest">', self.head)

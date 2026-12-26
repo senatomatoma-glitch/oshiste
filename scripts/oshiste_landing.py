@@ -1353,7 +1353,9 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
       2026-12-26 X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지(og:url=osaka-today.html)에서
       끝나 버려 링크 미리보기 카드가 통째로 빠졌다(일본어 카드가 안 붙음). 크롤러가 이 페이지의
       일본어 og/twitter 메타를 그대로 읽어야 카드가 붙는다.
-    - 색인 대상이 아닌 이동용 입구라 noindex,follow + canonical → osaka-today.html.
+    - robots noindex / 다른 페이지를 가리키는 canonical 도 두지 않는다(2026-12-26 같은 날 제거) —
+      그 둘이 있으면 X 가 카드를 붙이지 않는 것 아니냐는 단서가 있어, 카드가 붙는 것만 확인하고
+      자기 URL 을 canonical·og:url 로 가진 일반 페이지처럼 둔다.
     """
     if not filter_events(events, TODAY_PAGE, today):
         return ""
@@ -1371,7 +1373,6 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '  <meta name="theme-color" content="#F2789B">\n'
         '  <title>%s</title>\n'
         '  <meta name="description" content="%s">\n'
-        '  <meta name="robots" content="noindex,follow">\n'
         '  <link rel="canonical" href="%s">\n'
         '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
         '  <link rel="manifest" href="manifest.webmanifest">\n'
@@ -1422,7 +1423,7 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '</body>\n'
         '</html>\n'
     ) % (
-        title, desc, BASE_URL + TODAY_PAGE["file"], url, title, desc, OG_IMAGE_JA, alt,
+        title, desc, url, url, title, desc, OG_IMAGE_JA, alt,
         esc(JA_ENTRY_SITE_NAME), title, desc, OG_IMAGE_JA, alt, esc(target),
     )
     return html_text
