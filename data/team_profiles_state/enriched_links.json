@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-26T06:53:01+09:00",
+ "generatedAt": "2026-12-26T13:04:04+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 1530,
+  "teamsTotal": 1534,
   "alreadyProfiled": 478,
-  "blank": 1052,
+  "blank": 1056,
   "matchedExact": 91,
   "ambiguous": 0,
-  "nameOnlyNoLinks": 159,
-  "noMatch": 802
+  "nameOnlyNoLinks": 162,
+  "noMatch": 803
  },
  "matches": [
   {
@@ -116,6 +116,30 @@
    "events3m": 6,
    "evidenceUrl": "https://idolwatch.jp/group/1639",
    "evidence": "contacts.csv 정확 매칭(팀명 '0番線と夜明け前' → _norm_name '0番線と夜明け前')"
+  },
+  {
+   "name": "Mirror,Mirror",
+   "teamKey": "mirrormirror",
+   "eventCount": 3,
+   "links": {
+    "x": "https://x.com/MirrorMirror_V",
+    "youtube": "https://www.youtube.com/@mirrormirrorofficialchanne4716",
+    "tiktok": "https://www.tiktok.com/@mirrormirror_official"
+   },
+   "contactName": "Mirror,Mirror",
+   "contactRows": 5,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카",
+    "요코하마",
+    "후쿠오카"
+   ],
+   "lastLive": "2026-12-20",
+   "events6m": 14,
+   "events3m": 3,
+   "evidenceUrl": "https://idolwatch.jp/group/3028",
+   "evidence": "contacts.csv 정확 매칭(팀명 'Mirror,Mirror' → _norm_name 'mirrormirror')"
   },
   {
    "name": "NANIWA NOISE",
@@ -459,30 +483,6 @@
    "events3m": 21,
    "evidenceUrl": "https://idolwatch.jp/group/19882",
    "evidence": "contacts.csv 정확 매칭(팀명 'Lonely² <3' → _norm_name 'lonely23')"
-  },
-  {
-   "name": "Mirror,Mirror",
-   "teamKey": "mirrormirror",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/MirrorMirror_V",
-    "youtube": "https://www.youtube.com/@mirrormirrorofficialchanne4716",
-    "tiktok": "https://www.tiktok.com/@mirrormirror_official"
-   },
-   "contactName": "Mirror,Mirror",
-   "contactRows": 5,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "오사카",
-    "요코하마",
-    "후쿠오카"
-   ],
-   "lastLive": "2026-12-20",
-   "events6m": 14,
-   "events3m": 3,
-   "evidenceUrl": "https://idolwatch.jp/group/3028",
-   "evidence": "contacts.csv 정확 매칭(팀명 'Mirror,Mirror' → _norm_name 'mirrormirror')"
   },
   {
    "name": "MØZU",
@@ -1955,9 +1955,9 @@
  "nameOnly": [
   "ちょこみんと",
   "PURE ME",
+  "#PANnana",
   "Dusk",
   "おねがい!!フルハウス研究生",
-  "#PANnana",
   "UNOW",
   "bae<3",
   "ちくわ",
@@ -2020,7 +2020,9 @@
   "ASH FRAST",
   "AZATOY",
   "Able-Gleam",
+  "All I Clacks",
   "Anluce♡Sugar",
+  "Asters Seed練習生",
   "BELLRING少女ハート",
   "BEYOOOOONDS",
   "Broken By The Scream",
@@ -2038,6 +2040,7 @@
   "HoLo!HaLo!",
   "KAZALIN",
   "KINJI",
+  "LAUNCHER NO.8",
   "LYL",
   "LiVS",
   "Liane・blood mare",
