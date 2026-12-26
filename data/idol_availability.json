@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-26T16:09:34+09:00",
+ "generatedAt": "2026-12-26T16:35:31+09:00",
  "today": "2026-12-26",
  "inputHash": "c0ca42c717d93f25",
  "source": "ics",
@@ -9,14 +9,14 @@
   "to": "2027-07-25"
  },
  "summary": {
-  "events": 770,
-  "open": 260,
+  "events": 771,
+  "open": 261,
   "full": 263,
   "unknown": 0,
   "ended": 7,
   "na": 240,
-  "auto": 548,
-  "portal": 513,
+  "auto": 549,
+  "portal": 514,
   "user": 0,
   "korea": 43,
   "korea_auto": 21
@@ -2764,6 +2764,19 @@
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Nishi-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-02&adults=2"
   },
   {
+   "id": "auto-clubdrop-50060",
+   "stay": {
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1
+   },
+   "status": "full",
+   "freeCount": 0,
+   "freeRooms": [],
+   "bookingUrl": null,
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
+  },
+  {
    "id": "auto-clubdrop-53347",
    "stay": {
     "checkin": "2026-12-31",
@@ -3104,19 +3117,6 @@
    "freeRooms": [],
    "bookingUrl": null,
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
-  },
-  {
-   "id": "portal-idol-f528de495b",
-   "stay": {
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1
-   },
-   "status": "full",
-   "freeCount": 0,
-   "freeRooms": [],
-   "bookingUrl": null,
-   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-31&checkout=2027-01-01&adults=2"
   },
   {
    "id": "portal-live-07638c87bd",
@@ -7544,6 +7544,26 @@
    ],
    "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-01-17&check_out=2027-01-18&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-17&checkout=2027-01-18&adults=2"
+  },
+  {
+   "id": "portal-tick-e7fc55e2f6",
+   "stay": {
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1
+   },
+   "status": "open",
+   "freeCount": 1,
+   "freeRooms": [
+    {
+     "slug": "paper",
+     "label": "누쿠하우스 3 · 종이등 아래",
+     "short": "누쿠하우스 3",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-01-17&check_out=2027-01-18&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738343738871886345?check_in=2027-01-17&check_out=2027-01-18&adults=2",
+   "nearbySearchUrl": "https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-17&checkout=2027-01-18&adults=2"
   },
   {
    "id": "portal-tige-1ddad3a6c4",
