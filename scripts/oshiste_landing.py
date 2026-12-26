@@ -1349,6 +1349,10 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
     - 실제 방문자는 즉시 osaka-today.html?lang=ja (일본어 모드)로 이동한다. 페이지를 여는 순간
       표시 언어를 ja 로 저장하고, 도착 페이지의 landing.js 가 ?lang=ja 를 소비하므로
       이후 다른 페이지에서도 일본어가 유지된다. 도착 페이지의 KO 토글은 그대로 동작한다.
+    - 이동은 JS(window.location.replace) + 본문 링크로만 한다. <meta http-equiv="refresh"> 는 쓰지 않는다 —
+      2026-12-26 X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지(og:url=osaka-today.html)에서
+      끝나 버려 링크 미리보기 카드가 통째로 빠졌다(일본어 카드가 안 붙음). 크롤러가 이 페이지의
+      일본어 og/twitter 메타를 그대로 읽어야 카드가 붙는다.
     - 색인 대상이 아닌 이동용 입구라 noindex,follow + canonical → osaka-today.html.
     """
     if not filter_events(events, TODAY_PAGE, today):
@@ -1387,7 +1391,6 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="twitter:image" content="%s">\n'
         '  <meta name="twitter:image:alt" content="%s">\n'
-        '  <meta http-equiv="refresh" content="0; url=%s">\n'
         '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <script>\n'
@@ -1420,7 +1423,7 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '</html>\n'
     ) % (
         title, desc, BASE_URL + TODAY_PAGE["file"], url, title, desc, OG_IMAGE_JA, alt,
-        esc(JA_ENTRY_SITE_NAME), title, desc, OG_IMAGE_JA, alt, esc(target), esc(target),
+        esc(JA_ENTRY_SITE_NAME), title, desc, OG_IMAGE_JA, alt, esc(target),
     )
     return html_text
 

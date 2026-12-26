@@ -2,7 +2,9 @@
 
 - @oshiste_jp 같은 일본어 링크용 진입 페이지: <head>·OG/Twitter 메타·본문 전부 일본어(한글 글자 0건).
 - og:title / og:description / og:image 는 요청한 일본어 문구·일본어 전용 카드 그대로.
-- 방문자는 즉시 osaka-today.html?lang=ja 로 이동(meta refresh + JS). KO 토글은 도착 페이지에서 그대로 동작.
+- 방문자는 즉시 osaka-today.html?lang=ja 로 이동(JS + 링크). meta refresh 는 두지 않는다 — X 카드 크롤러가
+  meta refresh 를 따라가면 한국어 도착 페이지(og:url=osaka-today.html)에서 끝나 일본어 카드가 빠진다.
+  KO 토글은 도착 페이지에서 그대로 동작.
 - 생성기(oshiste_landing.build_ja_entry)가 체크인된 파일과 정확히 같다(CI 가 덮어써도 유지).
 - robots.txt 가 이 페이지와 일본어 카드 이미지를 허용한다(X 크롤러가 카드를 읽을 수 있어야 함).
 - 공용 언어 판별 스크립트(assets/lang-detect.js)가 모든 공개 페이지에 먼저 로드된다.
@@ -102,7 +104,9 @@ class JaEntryHeadTests(unittest.TestCase):
         self.assertNotIn("assets/og-image.png", self.text)
 
     def test_page_is_a_japanese_redirect_entry_with_ko_toggle_still_available(self):
-        self.assertIn('<meta http-equiv="refresh" content="0; url=osaka-today.html?lang=ja">', self.head)
+        # X 카드가 붙으려면 크롤러가 이 페이지의 og/twitter 메타를 그대로 읽어야 한다 → meta refresh 금지
+        self.assertNotIn("http-equiv", self.head)
+        self.assertNotIn("refresh", self.text)
         self.assertIn('window.location.replace("osaka-today.html?" + rest.join("&"))', self.text)
         self.assertIn('window.OshisteLang.save("ja")', self.text)
         self.assertIn('href="osaka-today.html?lang=ja"', self.text)
