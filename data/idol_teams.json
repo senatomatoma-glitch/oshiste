@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T02:36:19+09:00",
+ "generatedAt": "2026-12-27T03:16:52+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 1506,
@@ -3877,6 +3877,71 @@
    ]
   },
   {
+   "name": "LΩPARA",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "contacts.csv 정확 매칭(팀명 'LΩPARA' → _norm_name 'lpara') · idolwatch 프로필 https://idolwatch.jp/group/1918",
+   "photo": "assets/teams/lpara.webp",
+   "bioJa": "LΩPARAは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ブラスバンド未来」。現在4人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "心來屑ナ",
+    "アゲハ・レオン",
+    "つぐみめい",
+    "キリミ"
+   ],
+   "links": {
+    "x": "https://x.com/lopara_official",
+    "youtube": "https://www.youtube.com/channel/UCyq2h0xOCcDPX4aM15nSwAg"
+   },
+   "memberProfiles": [
+    {
+     "name": "心來屑ナ",
+     "nameKo": "코코로키쿠즈나",
+     "photo": "assets/teams/lpara-m1.webp",
+     "xUrl": "https://x.com/lpr_setsuna",
+     "instagramUrl": "https://www.instagram.com/salttonguesuki"
+    },
+    {
+     "name": "アゲハ・レオン",
+     "nameKo": "아게하·레온",
+     "photo": "assets/teams/lpara-m2.webp",
+     "xUrl": "https://x.com/lpr_leon",
+     "tiktokUrl": "https://www.tiktok.com/@ageha.__.nabi",
+     "instagramUrl": "https://www.instagram.com/ageha.__.navi"
+    },
+    {
+     "name": "つぐみめい",
+     "nameKo": "츠구미메이",
+     "photo": "assets/teams/lpara-m3.webp",
+     "xUrl": "https://x.com/lpr_tsugumi",
+     "tiktokUrl": "https://www.tiktok.com/@tsugumichandesu",
+     "instagramUrl": "https://www.instagram.com/yakitoritabetenetai/"
+    },
+    {
+     "name": "キリミ",
+     "nameKo": "키리미",
+     "photo": "assets/teams/lpara-m4.webp",
+     "xUrl": "https://x.com/LPR_kirimi"
+    }
+   ],
+   "membersKo": [
+    "코코로키쿠즈나",
+    "아게하·레온",
+    "츠구미메이",
+    "키리미"
+   ]
+  },
+  {
    "name": "PURE ME",
    "gender": null,
    "category": "underground",
@@ -4866,71 +4931,6 @@
     "탐미나미시호",
     "시아마미즈요일",
     "케츠안즈사아유"
-   ]
-  },
-  {
-   "name": "LΩPARA",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "contacts.csv 정확 매칭(팀명 'LΩPARA' → _norm_name 'lpara') · idolwatch 프로필 https://idolwatch.jp/group/1918",
-   "photo": "assets/teams/lpara.webp",
-   "bioJa": "LΩPARAは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ブラスバンド未来」。現在4人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "心來屑ナ",
-    "アゲハ・レオン",
-    "つぐみめい",
-    "キリミ"
-   ],
-   "links": {
-    "x": "https://x.com/lopara_official",
-    "youtube": "https://www.youtube.com/channel/UCyq2h0xOCcDPX4aM15nSwAg"
-   },
-   "memberProfiles": [
-    {
-     "name": "心來屑ナ",
-     "nameKo": "코코로키쿠즈나",
-     "photo": "assets/teams/lpara-m1.webp",
-     "xUrl": "https://x.com/lpr_setsuna",
-     "instagramUrl": "https://www.instagram.com/salttonguesuki"
-    },
-    {
-     "name": "アゲハ・レオン",
-     "nameKo": "아게하·레온",
-     "photo": "assets/teams/lpara-m2.webp",
-     "xUrl": "https://x.com/lpr_leon",
-     "tiktokUrl": "https://www.tiktok.com/@ageha.__.nabi",
-     "instagramUrl": "https://www.instagram.com/ageha.__.navi"
-    },
-    {
-     "name": "つぐみめい",
-     "nameKo": "츠구미메이",
-     "photo": "assets/teams/lpara-m3.webp",
-     "xUrl": "https://x.com/lpr_tsugumi",
-     "tiktokUrl": "https://www.tiktok.com/@tsugumichandesu",
-     "instagramUrl": "https://www.instagram.com/yakitoritabetenetai/"
-    },
-    {
-     "name": "キリミ",
-     "nameKo": "키리미",
-     "photo": "assets/teams/lpara-m4.webp",
-     "xUrl": "https://x.com/LPR_kirimi"
-    }
-   ],
-   "membersKo": [
-    "코코로키쿠즈나",
-    "아게하·레온",
-    "츠구미메이",
-    "키리미"
    ]
   },
   {
