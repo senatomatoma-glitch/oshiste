@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T00:50:11+09:00",
+ "generatedAt": "2026-12-27T01:19:02+09:00",
  "today": "2026-12-27",
  "inputHash": "84cf6c699540cd9a",
  "source": "ics",
@@ -10,9 +10,9 @@
  },
  "summary": {
   "events": 723,
-  "open": 266,
+  "open": 267,
   "full": 223,
-  "unknown": 1,
+  "unknown": 0,
   "ended": 0,
   "na": 233,
   "auto": 512,
@@ -4555,7 +4555,23 @@
     "checkout": "2027-01-10",
     "nights": 1
    },
-   "status": "unknown",
+   "status": "open",
+   "freeCount": 2,
+   "freeRooms": [
+    {
+     "slug": "balcony",
+     "label": "누쿠하우스 1 · 노을 지는 발코니",
+     "short": "누쿠하우스 1",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&check_out=2027-01-10&adults=2"
+    },
+    {
+     "slug": "morning",
+     "label": "누쿠하우스 5 · 아침 햇살",
+     "short": "누쿠하우스 5",
+     "bookingUrl": "https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-01-09&check_out=2027-01-10&adults=2"
+    }
+   ],
+   "bookingUrl": "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&check_out=2027-01-10&adults=2",
    "nearbySearchUrl": "https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-09&checkout=2027-01-10&adults=2"
   },
   {
