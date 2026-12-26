@@ -1,0 +1,67 @@
+name: sync-team-videos
+
+on:
+  schedule:
+    # 매일 18:43 UTC = 03:43 JST (sync-team-profiles 는 23 3,9,15,21 UTC · oshiste-sync 는 5분 주기라 겹치지 않음)
+    - cron: "43 18 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "이번 실행에서 처리할 최대 신규 팀 수"
+        default: "40"
+      refresh:
+        description: "이번 실행에서 다시 확인할 기존 팀 최대 수(checkedAt 오래된 순)"
+        default: "40"
+      only:
+        description: "쉼표로 구분한 teamKey 만(선택)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-team-videos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Incremental video sync (new teams + refresh oldest)
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '40' }}
+          REFRESH: ${{ github.event.inputs.refresh || '40' }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          ARGS=(--cache /tmp/oshiste_team_videos_cache.json --state data/team_videos_state.json
+                --limit "$LIMIT" --refresh "$REFRESH" --time-budget 900 --sleep 0.35)
+          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY"); fi
+          python3 scripts/collect_team_videos.py "${ARGS[@]}"
+
+      - name: Merge verified records into data/team_videos.json
+        run: python3 scripts/collect_team_videos.py --cache /tmp/oshiste_team_videos_cache.json --merge
+
+      - name: Commit data updates
+        run: |
+          git config user.name "oshiste-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/team_videos.json data/team_videos_state.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore(team-videos): incremental sync $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push failed after retries"; exit 1
