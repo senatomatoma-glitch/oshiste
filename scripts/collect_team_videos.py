@@ -396,7 +396,17 @@ RANK = {
 }
 
 
-def title_has_team(name: str, title: str) -> bool:
+def name_variants(name: str, aliases=None) -> list:
+    """팀 이름 + 프로필 aliases(사람이 확인한 다른 표기, 예: 'Stray Kids'). 빈 값·중복 제거."""
+    out = []
+    for raw in [name] + list(aliases or []):
+        s = nfkc(str(raw or "")).strip()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def _title_has_name(name: str, title: str) -> bool:
     a = nfkc(name).lower()
     b = nfkc(title).lower()
     if a and a in b:
@@ -412,7 +422,11 @@ def title_has_team(name: str, title: str) -> bool:
     return False
 
 
-def score_candidate(name: str, c: dict):
+def title_has_team(name: str, title: str, aliases=None) -> bool:
+    return any(_title_has_name(v, title) for v in name_variants(name, aliases))
+
+
+def score_candidate(name: str, c: dict, aliases=None):
     """(rank, title_has_team, views) 낮을수록 좋음. 자격 없으면 None."""
     kind = classify(c["title"])
     if not kind:
@@ -420,17 +434,17 @@ def score_candidate(name: str, c: dict):
     dur = c.get("duration")
     if dur is not None and (dur < MIN_DURATION_SEC or dur > MAX_DURATION_SEC):
         return None
-    tht = title_has_team(name, c["title"])
+    tht = title_has_team(name, c["title"], aliases)
     # 분류 키워드 없는 일반 영상(official_song_video)은 팀 이름이 제목에 있어야만 채택
     if kind == "official_song_video" and not tht:
         return None
     return (RANK[kind], 0 if tht else 1, -c.get("views", 0))
 
 
-def pick_best(name: str, videos: list):
+def pick_best(name: str, videos: list, aliases=None):
     scored = []
     for c in videos:
-        s = score_candidate(name, c)
+        s = score_candidate(name, c, aliases)
         if s is not None:
             scored.append((s, c))
     if not scored:
@@ -459,8 +473,22 @@ def load_targets():
         if not official_name:
             skipped.append({"name": p["name"], "teamKey": key, "reason": "not_in_idol_teams", "youtube": yt})
             continue
-        targets.append({"name": official_name, "teamKey": key, "youtube": yt})
+        aliases = [str(a).strip() for a in (p.get("aliases") or []) if str(a).strip()]
+        targets.append({"name": official_name, "teamKey": key, "youtube": yt, "aliases": aliases})
     return targets, skipped
+
+
+def alias_map_by_key() -> dict:
+    """프로필 teams[].aliases → {teamKey: [aliases]} (기존 레코드 재확인에서도 별칭 매칭에 쓴다)."""
+    out = {}
+    try:
+        for p in (json.loads(PROFILES.read_text(encoding="utf-8")).get("teams") or []):
+            aliases = [str(a).strip() for a in (p.get("aliases") or []) if str(a).strip()]
+            if aliases and p.get("name"):
+                out[_norm_name(p["name"])] = aliases
+    except Exception:  # noqa: BLE001 - 별칭은 선택 정보
+        pass
+    return out
 
 
 def channel_videos_url(profile_yt: str) -> str:
@@ -507,9 +535,8 @@ def title_equal(a: str, b: str) -> bool:
 SEARCH_ROUNDS = ["MV", "ミュージックビデオ", "LIVE"]
 
 
-def looks_like_team(name: str, channel_title: str | None, handle: str | None,
-                    description: str | None = None, keywords: str | None = None) -> bool:
-    """채널 이름·핸들·소개·키워드에 팀 이름이 있으면 이 팀의 공식 채널로 본다."""
+def _looks_like_team_name(name: str, channel_title: str | None, handle: str | None,
+                          description: str | None = None, keywords: str | None = None) -> bool:
     nt = _norm_name(name)
     ct = _norm_name(channel_title or "")
     h = _norm_name(handle or "")
@@ -528,6 +555,14 @@ def looks_like_team(name: str, channel_title: str | None, handle: str | None,
         if len(tn) >= 3 and (tn in ct or tn in h or tn in cd or tn in kw):
             return True
     return False
+
+
+def looks_like_team(name: str, channel_title: str | None, handle: str | None,
+                    description: str | None = None, keywords: str | None = None,
+                    aliases=None) -> bool:
+    """채널 이름·핸들·소개·키워드에 팀 이름(또는 프로필 aliases)이 있으면 이 팀의 공식 채널로 본다."""
+    return any(_looks_like_team_name(v, channel_title, handle, description, keywords)
+               for v in name_variants(name, aliases))
 
 
 def shared_channel_ids(cache: dict) -> set:
@@ -554,6 +589,7 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
     key = t["teamKey"]
     name = t["name"]
     yt = t["youtube"]
+    aliases = t.get("aliases") or []
     entry = {
         "name": name, "teamKey": key, "profileYoutube": yt,
         "status": "error", "reason": None, "tried": [],
@@ -586,16 +622,16 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
     cache.setdefault("channelByKey", {})[key] = meta["channelId"]
     # 후보 풀 = /videos + (필요 시) 채널 내 검색
     pool = list(videos)
-    best, best_kind = pick_best(name, pool)
+    best, best_kind = pick_best(name, pool, aliases)
     team_like = looks_like_team(name, meta.get("title"), meta.get("handle"),
-                                 meta.get("description"), meta.get("keywords"))
+                                 meta.get("description"), meta.get("keywords"), aliases)
     shared_ids = shared_channel_ids(cache)
     shared = meta["channelId"] in shared_ids
 
     def acceptable(c):
         if c is None:
             return False
-        if title_has_team(name, c["title"]):
+        if title_has_team(name, c["title"], aliases):
             return True
         return team_like and not shared
 
@@ -615,7 +651,7 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
         entry["tried"].append(f"search:{q}")
         sv = parse_search_page(html2, meta["channelId"])
         pool.extend(sv)
-        best, best_kind = pick_best(name, pool)
+        best, best_kind = pick_best(name, pool, aliases)
         if best is not None and RANK.get(best_kind, 9) <= 1 and acceptable(best):
             break
         time.sleep(sleep_s)
@@ -625,7 +661,7 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
     for c in pool:
         if c["videoId"] in seen:
             continue
-        s = score_candidate(name, c)
+        s = score_candidate(name, c, aliases)
         if s is None:
             continue
         seen.add(c["videoId"])
@@ -677,7 +713,7 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
             "oembedHttp": ost,
             "titleMatch": True,
             "channelMatch": True,
-            "titleHasTeamName": title_has_team(name, otitle),
+            "titleHasTeamName": title_has_team(name, otitle, aliases),
             "officialChannelSource": "profile.links.youtube",
             "evidence": None,
         }
@@ -748,7 +784,7 @@ def order_existing_for_refresh(existing: list, state: dict, only=None) -> list:
 
 
 def refresh_candidates(name: str, cur: dict, videos: list, rss: dict | None,
-                       team_like: bool, shared: bool) -> list:
+                       team_like: bool, shared: bool, aliases=None) -> list:
     """기존 레코드 cur 를 갱신할 후보(좋은 순). 보존 원칙을 지키는 후보만 돌려준다.
 
     - 후보는 반드시 현재보다 새 게시임을 RSS 로 확인해야 한다(신작만):
@@ -764,7 +800,7 @@ def refresh_candidates(name: str, cur: dict, videos: list, rss: dict | None,
     cur_pub = rss.get(cur_id)
 
     def acceptable(c):
-        if title_has_team(name, c["title"]):
+        if title_has_team(name, c["title"], aliases):
             return True
         return team_like and not shared
 
@@ -773,7 +809,7 @@ def refresh_candidates(name: str, cur: dict, videos: list, rss: dict | None,
         if c.get("videoId") == cur_id:
             continue
         kind = classify(c["title"])
-        if not kind or score_candidate(name, c) is None:
+        if not kind or score_candidate(name, c, aliases) is None:
             continue
         if not acceptable(c):
             continue
@@ -794,10 +830,11 @@ def refresh_candidates(name: str, cur: dict, videos: list, rss: dict | None,
     return out
 
 
-def refresh_team(rec: dict, cache: dict, sleep_s: float = 0.35) -> dict:
+def refresh_team(rec: dict, cache: dict, sleep_s: float = 0.35, aliases=None) -> dict:
     """기존 팀 1개의 공식 채널을 다시 훑는다. 갱신 후보가 없으면 action=keep(레코드 보존)."""
     key = rec["teamKey"]
     name = rec["name"]
+    aliases = aliases or []
     cid = rec.get("channelId")
     entry = {
         "mode": "refresh", "name": name, "teamKey": key,
@@ -833,11 +870,11 @@ def refresh_team(rec: dict, cache: dict, sleep_s: float = 0.35) -> dict:
         return entry
     time.sleep(sleep_s)
     team_like = looks_like_team(name, meta.get("title"), meta.get("handle"),
-                                 meta.get("description"), meta.get("keywords"))
+                                 meta.get("description"), meta.get("keywords"), aliases)
     shared = meta["channelId"] in shared_channel_ids(cache)
     rss = rss_published_map(cid, cache)
     time.sleep(sleep_s)
-    cands = refresh_candidates(name, rec, videos, rss, team_like, shared)
+    cands = refresh_candidates(name, rec, videos, rss, team_like, shared, aliases)
     entry["candidates"] = [
         {"videoId": x["c"]["videoId"], "title": x["c"]["title"], "kind": x["kind"],
          "upgradeReason": x["upgradeReason"], "published": x.get("published"),
@@ -883,7 +920,7 @@ def refresh_team(rec: dict, cache: dict, sleep_s: float = 0.35) -> dict:
             "oembedHttp": ost,
             "titleMatch": True,
             "channelMatch": True,
-            "titleHasTeamName": title_has_team(name, otitle),
+            "titleHasTeamName": title_has_team(name, otitle, aliases),
             "officialChannelSource": rec.get("officialChannelSource") or "profile.links.youtube",
             "evidence": None,
         }
@@ -1052,12 +1089,13 @@ def main():
         state = load_state(args.state)
         existing = json.loads(VIDEOS.read_text(encoding="utf-8")).get("teams") or []
         queue = order_existing_for_refresh(existing, state, only=only or None)
+        aliases_by_key = alias_map_by_key()
         for rec in queue:
             if rdone >= args.refresh:
                 break
             if time.time() - started > args.time_budget:
                 break
-            entry = refresh_team(rec, cache, sleep_s=args.sleep)
+            entry = refresh_team(rec, cache, sleep_s=args.sleep, aliases=aliases_by_key.get(rec["teamKey"]))
             by_key[rec["teamKey"]] = entry
             cache["updatedAt"] = now_iso()
             cpath.parent.mkdir(parents=True, exist_ok=True)

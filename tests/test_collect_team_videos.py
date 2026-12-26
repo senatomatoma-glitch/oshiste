@@ -288,5 +288,37 @@ class RefreshTeamTests(unittest.TestCase):
         self.assertEqual(entry["reason"], "oembed_or_match_failed")
 
 
+class AliasMatchingTests(unittest.TestCase):
+    """프로필 aliases(확인된 다른 표기) — 한국어 팀명 + 영어권 채널/제목 매칭."""
+
+    NAME = "스트레이 키즈"
+    ALIASES = ["Stray Kids", "SKZ"]
+
+    def test_title_has_team_accepts_aliases_only_when_given(self):
+        title = 'Stray Kids "특(S-Class)" M/V'
+        self.assertFalse(cv.title_has_team(self.NAME, title))
+        self.assertTrue(cv.title_has_team(self.NAME, title, self.ALIASES))
+
+    def test_looks_like_team_and_pick_best_accept_aliases(self):
+        self.assertFalse(cv.looks_like_team(self.NAME, "Stray Kids", "StrayKids"))
+        self.assertTrue(cv.looks_like_team(self.NAME, "Stray Kids", "StrayKids", "", "", self.ALIASES))
+        vids = [vid('Stray Kids "특(S-Class)" M/V', video_id=NEW),
+                vid("SEUNGMIN SONG by 2 S#3 - 일종의 고백", video_id="OTHEROTHERO")]
+        c, kind = cv.pick_best(self.NAME, vids, self.ALIASES)
+        self.assertEqual((c["videoId"], kind), (NEW, "official_mv"))
+        # 별칭 없이는 제목에 팀 이름이 없는 후보로 본다(title_has_team=False → score 1)
+        self.assertEqual(cv.score_candidate(self.NAME, vids[0], self.ALIASES)[1], 0)
+        self.assertEqual(cv.score_candidate(self.NAME, vids[0])[1], 1)
+
+    def test_alias_map_by_key_reads_profile_aliases(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "profiles.json"
+            p.write_text(json.dumps({"teams": [
+                {"name": self.NAME, "aliases": self.ALIASES},
+                {"name": "별칭없음"}]}, ensure_ascii=False), encoding="utf-8")
+            with mock.patch.object(cv, "PROFILES", p):
+                self.assertEqual(cv.alias_map_by_key(), {cv._norm_name(self.NAME): self.ALIASES})
+
+
 if __name__ == "__main__":
     unittest.main()
