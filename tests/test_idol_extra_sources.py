@@ -3,6 +3,7 @@ import datetime
 import json
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,11 +161,51 @@ class TicketDiveTests(unittest.TestCase):
         finally:
             ex.http_get, ex.time.sleep = orig_get, orig_sleep
         td_urls = [u for u in calls if u.startswith("https://ticketdive.com/search?q=")]
-        self.assertEqual(len(td_urls), len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS))
+        td_total = len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS) + len(ex.FANMEET_KEYWORDS)
+        self.assertEqual(len(td_urls), td_total)
         self.assertTrue(any("q=%E6%A2%85%E7%94%B0" in u for u in td_urls))
         self.assertTrue(any("banana" in u.lower() for u in td_urls))
-        self.assertEqual(report["sources"]["ticketdive"]["pages_ok"],
-                         len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS))
+        self.assertTrue(any(u.endswith("q=" + urllib.parse.quote("握手会")) for u in td_urls))
+        self.assertEqual(report["sources"]["ticketdive"]["pages_ok"], td_total)
+        # 팬 접촉형 키워드는 LivePocket(word=)·Eventernote(keyword=)에도 레고 확인
+        self.assertTrue(any("livepocket.jp/event/search" in u and "word=" in u for u in calls))
+        self.assertTrue(any("eventernote.com/events/search?keyword=" in u for u in calls))
+        self.assertIn("特典会", ex.TIGET_KEYWORDS)
+
+    def test_fanmeet_keywords_list_and_regex(self):
+        for w in ("握手会", "サイン会", "お渡し会", "お話会", "お話し会", "特典会", "チェキ会", "撮影会", "物販",
+                  "ミートグリート", "ミニライブ"):
+            self.assertIn(w, ex.FANMEET_KEYWORDS)
+            self.assertRegex(w, ex._FANMEET_RE)
+
+    def test_fanmeet_idol_requires_team_or_strong_signal(self):
+        def rec(title, lineup=None):
+            return {"title": title, "lineup": lineup or []}
+        team_names = {"Onephony", "Charlotte"}
+        # 팀 DB 일치 · 강한 아이돌 키워드(ミニライブ) → 받는다
+        self.assertTrue(ex.is_fanmeet_idol(rec("【大阪】Onephony 4周年記念特典会"), team_names=team_names))
+        self.assertTrue(ex.is_fanmeet_idol(rec("正月ミニライブ&特典会")))
+        self.assertTrue(ex.is_fanmeet_idol(rec("12/26 (土) Charlotte <ネットチェキ> 心斎橋KuRaGe",
+                                               ["Charlotte"]), team_names=team_names))
+        # 달력·사진집·울트라맨·개인 촬영회 → 뺀다
+        self.assertFalse(ex.is_fanmeet_idol(rec("桜妃あず 2026年ラスト！チェキ会")))
+        self.assertFalse(ex.is_fanmeet_idol(rec("ウルトラアスレチック大阪 ウルトラヒーロー撮影会")))
+        self.assertFalse(ex.is_fanmeet_idol(rec("内木志カレンダー2027お渡し会")))
+        self.assertFalse(ex.is_fanmeet_idol(rec("1月11日東堂とも撮影会＠大阪")))
+        # 팬 접촉형 키워드가 제목에 없으면 이 판정 대상이 아니다
+        self.assertFalse(ex.is_fanmeet_idol(rec("【大阪】Onephony 4周年記念ライブ"), team_names=team_names))
+        # matcher(팀 이름 정확 일치·일본어 팀명 부분 일치) 경로
+        m = {"norm": {ex._norm("Charlotte")}, "trusted": set(), "ja": ["神薙-時うさぎ-"]}
+        self.assertTrue(ex.is_fanmeet_idol(rec("12/26 (土) Charlotte <ネットチェキ> 心斎橋KuRaGe", ["Charlotte"]),
+                                           matcher=m))
+        self.assertTrue(ex.is_fanmeet_idol(rec("12/26 神薙-時うさぎ- <ネットチェキ>" ), matcher=m))
+        # Eventernote 팬 접촉형 — trusted 팀 또는 강한 키워드만
+        em = {"norm": {ex._norm("Onephony")}, "trusted": {ex._norm("Onephony")}, "ja": []}
+        self.assertTrue(ex.is_eventernote_fanmeet_idol(rec("【大阪】Onephony 4周年記念特典会", ["Onephony"]), em))
+        self.assertFalse(ex.is_eventernote_fanmeet_idol(rec("【大阪】Onephony 4周年記念特典会", ["Onephony"]),
+                                                          {"norm": {ex._norm("Onephony")}, "trusted": set(), "ja": []}))
+        self.assertFalse(ex.is_eventernote_fanmeet_idol(rec("佐藤日向 カレンダー発売記念 お渡し会", []), em))
+        self.assertTrue(ex.is_eventernote_fanmeet_idol(rec("わーすた リリース記念ミニライブ&特典会", []), em))
 
     def test_enrichment_days_window_reaches_far_ticketdive_events(self):
         import tempfile

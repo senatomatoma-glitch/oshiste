@@ -35,6 +35,49 @@ _IDOL_KW = re.compile(
 # 오탐(개그·연극·세미나)을 막는 반대 신호 — 키워드가 있어도 이 단어가 제목에 있으면 뺀다.
 _NOT_IDOL = re.compile(r"お笑い|演劇|ミュージカル|落語|コメディ|芝居|セミナー|商談会|見本市|展示会|スポーツ|公式戦|プロレス|格闘技|花火大会|マラソン")
 
+# --- 악수회·사인회·물관회(팬 접촉형) 키워드 -----------------------------------------
+# 2026-12-26 세나님 승인: 握手会·サイン会·お渡し会·お話会·特典会·チェキ会·撮影会·物販·ミートグリート·ミニライブ도
+# Python 자동 수집에 넣는다. TicketDive·TIGET 검색(q)과 LivePocket·Eventernote 키워드 검색에 같은 목록을 쓴다.
+FANMEET_KEYWORDS = ("握手会", "サイン会", "お渡し会", "お話会", "お話し会", "特典会", "チェキ会", "撮影会", "物販",
+                    "ミートグリート", "ミニライブ")
+# チェキ 単独(例: ネットチェキ)도 팬 접촉형으로 본다.
+_FANMEET_RE = re.compile("|".join(re.escape(w) for w in FANMEET_KEYWORDS + ("チェキ",)))
+# 팬 접촉형은 이벤트 명칭만으로는 아이돌 근거가 약하다(달력·사진집 사인회, 히어로 촬영회 …) —
+# 팀 DB 일치나 강한 아이돌 키워드(생誕·定期公演·リリースイベント …)가 함께 있을 때만 남긴다.
+_IDOL_STRONG_KW = re.compile(
+    r"アイドル|生誕祭|生誕ライブ|生誕公演|定期公演|ワンマン|対バン|フェス|FES|卒業公演|卒業ライブ|お披露目|"
+    r"デビューライブ|デビュー公演|リリースイベント|リリース記念|ミニライブ|IDOL|Idol|TIF|BIRTHDAY|バースデー")
+# 팬 접촉형 중 아이돌이 아님을 분명하는 말(달력·사진집·서적 사인회, 울트라맨 촬영회, 온라인 …).
+_FANMEET_NOISE = re.compile(
+    r"ウルトラ|ヒーロー|カレンダー|写真集|書籍|刊行|出版|トークショー|トークライブ|トークイベント|"
+    r"サイン入り|抽選販売|オンライン|配信")
+
+
+def is_fanmeet_idol(rec: dict, matcher: dict = None, team_names: set = None) -> bool:
+    """악수회·사인회·물판회 같은 팬 접촉형 행사가 아이돌 관련인지.
+
+    제목에 팬 접촉형 키워드가 있고 잡음(달력·사진집·울트라맨 촬영회 등)이 아니면서,
+    출연진(팀 DB) 일치나 강한 아이돌 키워드(生誕·定期公演·リリースイベント …) 중 하나가 있을 때만.
+    """
+    title = str(rec.get("title") or "")
+    if not _FANMEET_RE.search(title):
+        return False
+    if _FANMEET_NOISE.search(title) or _NOT_IDOL.search(title):
+        return False
+    lineup = rec.get("lineup") or []
+    text = title + " " + " ".join(str(x) for x in lineup)
+    if team_names:
+        for nm in team_names:
+            if _team_in_text(nm, text):
+                return True
+    if matcher:
+        if _team_norm_hit(lineup, matcher):
+            return True
+        for nm in (matcher or {}).get("ja") or []:
+            if nm and nm in text:
+                return True
+    return bool(_IDOL_STRONG_KW.search(text))
+
 
 def _load_team_names() -> set:
     """data/idol_teams.json 의 아이돌 팀명(target_type=idol) 집합 — 출연진 매칭용.
@@ -686,6 +729,9 @@ def classify_region_local(text: str) -> str:
 #   섞여 있어 is_livepocket_idol 로 라이브/공연만 남긴다.
 # - 상세 JSON-LD 의 가격·판매원·회장은 24h TTL 캐시 + 회당 예산으로만 요청한다.
 LP_SEARCH_URL = ("https://livepocket.jp/event/search?l_cat=%s&pref=%s&sort=1&page=%d")
+# 팬 접촉형 키워드 검색 — word 파라미터(2026-12-26 확인: word=特典会&l_cat=ファン・アイドル&pref=大阪府 가 동작).
+# 주의: word 검색은 pref 지정이 무시돼 다른 도도시가 섎이는 경우가 있어 수집 때 venuePrefecture 를 대조한다.
+LP_WORD_SEARCH_URL = ("https://livepocket.jp/event/search?l_cat=%s&word=%s&pref=%s&sort=1&page=1")
 LP_CATEGORY = "ファン・アイドル"
 LP_PREFS = (("大阪府", "osaka"), ("兵庫県", "kobe"), ("京都府", "other"))
 LP_PAGE_SIZE = 20
@@ -978,9 +1024,11 @@ EVENTENTERNOTE_PLACES = (
     (19195, "GLION ARENA KOBE(ジーライオンアリーナ神戸)", "kobe"),
 )
 EVENTENTERNOTE_OSAKA_PREF = 27
+EVENTENTERNOTE_HYOGO_PREF = 28
 EN_PAGE_SIZE = 30
 EN_PLACE_MAX_PAGES = 4
 EN_MONTH_MAX_PAGES = 8
+EN_WORD_MAX_PAGES = 4
 
 
 def _eventernote_rows(text: str, venue_fallback: str = "") -> list:
@@ -1032,6 +1080,19 @@ def is_eventernote_idol(rec: dict, matcher: dict) -> bool:
     if _team_norm_hit(rec.get("lineup") or [], matcher, trusted_only=True):
         return True
     return bool(_EN_IDOL_KW.search(text))
+
+
+def is_eventernote_fanmeet_idol(rec: dict, matcher: dict) -> bool:
+    """Eventernote 팬 접촉형 키워드 검색 행이 아이돌 관련인지 — 팀(trusted) 일치 또는 강한 아이돌 키워드."""
+    title = str(rec.get("title") or "")
+    if not _FANMEET_RE.search(title):
+        return False
+    if _FANMEET_NOISE.search(title) or _NOT_IDOL.search(title):
+        return False
+    if _team_norm_hit(rec.get("lineup") or [], matcher, trusted_only=True):
+        return True
+    text = title + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
+    return bool(_IDOL_STRONG_KW.search(text))
 
 
 def parse_eventernote_events(text: str, today: datetime.date, horizon: int,
@@ -1206,11 +1267,11 @@ TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "�
                      "SUNHALL", "VARON", "CLAPPER", "SHOVEL", "PANHEAD", "CONPASS", "JANUS", "FANJ", "BEYOND",
                      "DROP", "MUSE", "Hatch", "ANIMA", "サウンドノート", "月世界", "2nd LINE",
                      "LIVE SQUARE", "ROCKTOWN", "GORILLA", "SOMA")
-TIGET_KEYWORDS = ("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス")
+TIGET_KEYWORDS = ("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス") + FANMEET_KEYWORDS
 
 
 def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int = 45,
-            tiget_detail_budget: int = 18, now: datetime.datetime = None) -> tuple:
+            tiget_detail_budget: int = 40, now: datetime.datetime = None) -> tuple:
     """추가 소스 전체 수집. (records, report) — 소스별 실패 격리.
 
     report["cache_files"] 에 {상대경로: 텍스트} 가 담긴다(호출 측이 저장).
@@ -1222,18 +1283,23 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     team_names = _load_team_names()
     last = today + datetime.timedelta(days=long_horizon)
 
-    # 1) TicketDive 검색(SSR JSON) — 지역 키워드 13개 + 회장명 27개, 결과 20건/키워드 상한
+    # 1) TicketDive 검색(SSR JSON) — 지역 키워드 13개 + 회장명 27개 + 팬 접촉형 11개, 결과 20건/키워드 상한
     st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
     try:
         import urllib.parse as _up
-        for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS:
+        for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS + FANMEET_KEYWORDS:
             try:
                 text = http_get("https://ticketdive.com/search?q=" + _up.quote(kw), timeout=20)
                 got = parse_ticketdive_search(text, today, long_horizon, regions)
                 st["pages_ok"] += 1
                 st["records"] += len(got)
                 for r in got:
-                    if is_idol_relevant(r["title"] + " " + " ".join(r.get("lineup") or []), team_names):
+                    text2 = r["title"] + " " + " ".join(r.get("lineup") or [])
+                    if is_idol_relevant(text2, team_names):
+                        records.append(r)
+                        st["kept"] += 1
+                    elif kw in FANMEET_KEYWORDS and is_fanmeet_idol(r, team_names=team_names):
+                        # 악수회·사인회·물관회 — 팬 접촉형 키워드만으로는 받지 않고 팀·강한 아이돌 근거가 있을 때만.
                         records.append(r)
                         st["kept"] += 1
             except Exception as exc:  # noqa: BLE001
@@ -1263,7 +1329,9 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     st.setdefault("errors", []).append("%s p%d %s" % (kw, page, type(exc).__name__))
                     break
                 for r in got:
-                    if is_idol_relevant(r["title"] + " " + " ".join(r.get("lineup") or []), team_names):
+                    text2 = r["title"] + " " + " ".join(r.get("lineup") or [])
+                    if is_idol_relevant(text2, team_names) or (kw in FANMEET_KEYWORDS
+                                                               and is_fanmeet_idol(r, team_names=team_names)):
                         cands.setdefault(r["tigetId"], r)
                 if got and max(x["date"] for x in got) > last.isoformat():
                     break
@@ -1311,7 +1379,8 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
         s = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
         for rec in fn(s):
             s["records"] += 1
-            if is_idol_relevant(rec.get("_text", "") + " " + rec.get("title", ""), team_names, strict=True):
+            if (is_idol_relevant(rec.get("_text", "") + " " + rec.get("title", ""), team_names, strict=True)
+                    or is_fanmeet_idol(rec, team_names=team_names)):
                 rec.pop("_text", None)
                 records.append(rec)
                 s["kept"] += 1
@@ -1444,6 +1513,27 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 if n_cards < LP_PAGE_SIZE or (mind and mind < today.isoformat()):
                     break
                 page += 1
+        # 악수회·사인회·물관회 등 팬 접촉형 키워드 검색 (2026-12-26 세나님 승인).
+        # word 검색 결과에는 pref 가 다른 도도시가 섎이므로 요청한 pref 와 같은 것만 받는다.
+        for kw in FANMEET_KEYWORDS:
+            for pref, pregion in LP_PREFS:
+                url = LP_WORD_SEARCH_URL % (_up.quote(LP_CATEGORY), _up.quote(kw), _up.quote(pref))
+                try:
+                    text = http_get(url, timeout=20)
+                    st["pages_ok"] += 1
+                except Exception as exc:  # noqa: BLE001
+                    st["pages_failed"] += 1
+                    st.setdefault("errors", []).append(
+                        "livepocket word %s %s %s" % (kw, pref, type(exc).__name__))
+                    continue
+                st["word_pages"] = st.get("word_pages", 0) + 1
+                for r in parse_livepocket_search(text, today, long_horizon, pregion):
+                    if (r.get("venuePrefecture") or "") != pref:
+                        continue
+                    if is_fanmeet_idol(r, matcher=matcher):
+                        lp_records.append(r)
+                        st["kept"] += 1
+                time.sleep(0.5)
         dstats, lp_cache_text = apply_livepocket_details(
             lp_records, os.path.join(BASE, LP_CACHE_REL), now, budget=LP_DETAIL_BUDGET)
         st["details_cached"] = dstats["cached"]
@@ -1506,6 +1596,35 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
                     break
                 page += 1
+        # 악수회·사인회·물관회 등 팬 접촉형 키워드 검색 (오사카·효고) — 2026-12-26 세나님 승인.
+        # Eventernote 검색은 날짜 내림차순이라 오늘보다 이른 날이 나올 때까지 페이징한다.
+        import urllib.parse as _up
+        for kw in FANMEET_KEYWORDS:
+            for pref_id, pregion in ((EVENTENTERNOTE_OSAKA_PREF, "osaka"), (EVENTENTERNOTE_HYOGO_PREF, "kobe")):
+                page = 1
+                while page <= EN_WORD_MAX_PAGES:
+                    url = ("https://www.eventernote.com/events/search?keyword=%s"
+                           "&prefecture_id=%d&limit=30&page=%d") % (_up.quote(kw), pref_id, page)
+                    try:
+                        text = http_get(url, timeout=20)
+                        st["pages_ok"] += 1
+                    except Exception as exc:  # noqa: BLE001
+                        st["pages_failed"] += 1
+                        st.setdefault("errors", []).append(
+                            "eventernote word %s %d p%d %s" % (kw, pref_id, page, type(exc).__name__))
+                        break
+                    st["word_pages"] = st.get("word_pages", 0) + 1
+                    rows = _eventernote_rows(text)
+                    st["records"] += len(rows)
+                    for r in parse_eventernote_events(text, today, long_horizon, pregion):
+                        if is_eventernote_idol(r, matcher) or is_eventernote_fanmeet_idol(r, matcher):
+                            en_records.append(r)
+                            st["kept"] += 1
+                    dates = [r["date"] for r in rows if r.get("date")]
+                    time.sleep(0.6)
+                    if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
+                        break
+                    page += 1
         # 장소 페이지와 오늘의 월 검색에 같은 event id 가 나올 수 있어 한 번만 남긴다.
         seen_en = set()
         uniq_en = []
