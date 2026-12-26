@@ -475,7 +475,7 @@ test('時期 필터: 0件 월 칩이 #month-zero-chips 로 옮겨가도 건수·
 test('時期 필터: 전체 0件(스크린샷 상황) 뒤 검색 해제 → 8개월 칩이 정상 건수로 오름차순 복귀 (7月·12月·5月… 뒤섞임 없음)', () => {
   const todayStr = jstDateStr(Date.now(), 0);
   const m0 = todayStr.slice(0, 7);
-  const months = ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07'];
+  const months = Array.from({ length: 8 }, (_, i) => monthAdd(m0, i));
   const specs = buildCards(months, todayStr);
   const { ctx, els } = loadRuntime({ months, todayStr, cardSpecs: specs });
   const monthTabs = els['month-tabs'];
@@ -501,7 +501,7 @@ test('時期 필터: 전체 0件(스크린샷 상황) 뒤 검색 해제 → 8개
   assert.deepEqual(monthOrder(monthTabs.querySelectorAll('.month-tab')), ['', ...months]);
   assert.equal(monthZeroChips.querySelectorAll('.month-tab').length, 0);
   const got = monthTabs.querySelectorAll('.month-tab').slice(1).map(countTextOf);
-  const want = months.map((ym) => (ym === '2026-12' ? 5 : 3) + '건');
+  const want = months.map((ym, i) => (i === 0 ? 5 : 3) + '건');
   assert.deepEqual(got, want);
 
   // 여러 번 오갔다 와도 순서가 절대 흐트러지지 않는다
