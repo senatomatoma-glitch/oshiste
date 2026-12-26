@@ -2240,12 +2240,22 @@
       });
     }
 
+    // 월 칩은 0件 여부에 따라 #month-tabs 와 #month-zero-chips 사이를 옮겨 다닌다.
+    // 어느 쪽에 있든 건수 갱신·활성 표시가 되도록 두 컨테이너의 칩을 모두 모아 돌려준다.
+    function monthTabEls() {
+      const out = [];
+      ["month-tabs", "month-zero-chips"].forEach(id => {
+        const box = document.getElementById(id);
+        if (box && box.querySelectorAll) box.querySelectorAll(".month-tab").forEach(x => out.push(x));
+      });
+      return out;
+    }
+
     function updateMonthCounts() {
-      const el = document.getElementById("month-tabs");
-      if (!el) return;
+      if (!document.getElementById("month-tabs")) return;
       const counts = monthCounts();
       const allCount = cards.filter(card => cardMatchesFilters(card, true)).length;
-      el.querySelectorAll(".month-tab").forEach(b => {
+      monthTabEls().forEach(b => {
         const span = b.querySelector(".m-count");
         if (!span) return;
         if (b.dataset.month === "") span.textContent = "(" + allCount + monthUnit() + ")";
@@ -2352,10 +2362,11 @@
     }
 
     {
-      const mt = document.getElementById("month-tabs");
-      if (mt) {
-        mt.addEventListener("click", (e) => {
-          const tab = e.target.closest("[data-month]");
+      // 월 칩이 #month-tabs ↔ #month-zero-chips 로 옮겨 다니므로 공통 부모(#month-group)에서 위임해 받는다.
+      const mg = document.getElementById("month-group") || document.getElementById("month-tabs");
+      if (mg) {
+        mg.addEventListener("click", (e) => {
+          const tab = e.target && e.target.closest ? e.target.closest("[data-month]") : null;
           if (!tab) return;
           setActiveMonth(tab.dataset.month);
         });
@@ -2532,6 +2543,8 @@
       const digits = String(c.textContent || "").replace(/[^0-9]/g, "");
       return digits ? parseInt(digits, 10) : NaN;
     }
+    // 0件 그룹 이동 뒤에도 원래 칩 순서를 되찾기 위한 첫 목격 순번(비월 칩용). 월 칩은 dataset.month 로 정렬한다.
+    let zeroChipOrderSeq = 0;
     function updateZeroGroups() {
       const groups = [
         ["region-filters", "region-zero", "region-zero-chips", "[data-region]", false],
@@ -2553,20 +2566,41 @@
         const add = (el) => { if (el && !seen.has(el)) { seen.add(el); all.push(el); } };
         main.querySelectorAll(g[3]).forEach(add);
         if (zchips.querySelectorAll) zchips.querySelectorAll(g[3]).forEach(add);
-        let zero = 0;
+        all.forEach(el => {
+          if (el.dataset && el.dataset.order === undefined) el.dataset.order = String(zeroChipOrderSeq++);
+        });
+        const zeroEls = [];
+        const mainEls = [];
         all.forEach(el => {
           const n = filterCountOf(el, isMonth ? ".m-count" : ".chip-cnt");
           const active = !!(el.classList && el.classList.contains("active"));
           const keepAlways = isMonth ? ((el.dataset && (el.dataset.month || "")) === "") : (!!el.dataset && el.dataset.cat === "all");
           const isZero = !isNaN(n) && n === 0 && !active && !keepAlways;
-          if (isZero) {
-            zero += 1;
-            if (el.parentNode !== zchips) zchips.appendChild(el);
-          } else if (el.parentNode !== main) {
-            main.appendChild(el);
-          }
+          if (isZero) zeroEls.push(el); else mainEls.push(el);
         });
-        zbox.hidden = zero === 0;
+        // 월 칩: ""(전체) 맨 앞 + dataset.month(연-월) 오름차순. 다른 축 칩: 처음 보인 DOM 순서 유지.
+        const byOrder = (a, b) => {
+          if (isMonth) {
+            const ka = (a.dataset && a.dataset.month) || "";
+            const kb = (b.dataset && b.dataset.month) || "";
+            if (ka === kb) return 0;
+            if (ka === "") return -1;
+            if (kb === "") return 1;
+            return ka < kb ? -1 : 1;
+          }
+          return Number(a.dataset.order) - Number(b.dataset.order);
+        };
+        mainEls.sort(byOrder);
+        zeroEls.sort(byOrder);
+        const arrange = (container, els) => {
+          if (!container || !container.appendChild) return;
+          const cur = container.children ? Array.from(container.children) : [];
+          if (cur.length === els.length && cur.every((el, i) => el === els[i])) return;
+          els.forEach(el => container.appendChild(el));
+        };
+        arrange(main, mainEls);
+        arrange(zchips, zeroEls);
+        zbox.hidden = zeroEls.length === 0;
       });
     }
     // 시트 모드: region(地域)·format(形式)·period(時期)·more(詳細=こだわり) — 각 필이 자기 그룹 하나만 연다. all 은 예전 통합(絞り込み) 모드
@@ -2618,14 +2652,11 @@
     }
     function setActiveMonth(ym, silent) {
       activeMonth = ym || "";
-      const mt = document.getElementById("month-tabs");
-      if (mt && mt.querySelectorAll) {
-        mt.querySelectorAll(".month-tab").forEach(x => {
-          const on = (x.dataset.month || "") === activeMonth;
-          x.classList.toggle("active", on);
-          x.setAttribute("aria-selected", on ? "true" : "false");
-        });
-      }
+      monthTabEls().forEach(x => {
+        const on = (x.dataset.month || "") === activeMonth;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
       if (!silent) syncFavsAndFilter();
     }
     function applyQuickFilter(val) {
@@ -2660,8 +2691,7 @@
       document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.remove("active"));
       document.querySelectorAll("#quick-filters [data-quick]").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
       document.querySelectorAll("#format-filters .chip").forEach(c => c.classList.remove("active"));
-      const mt = document.getElementById("month-tabs");
-      if (mt && mt.querySelectorAll) mt.querySelectorAll(".month-tab").forEach(x => {
+      monthTabEls().forEach(x => {
         const on = (x.dataset.month || "") === "";
         x.classList.toggle("active", on);
         x.setAttribute("aria-selected", on ? "true" : "false");
@@ -3001,8 +3031,7 @@
       if (touched && activeMonth && !cards.some(card => cardMatchesFilters(card, false))
           && cards.some(card => cardMatchesFilters(card, true))) {
         activeMonth = "";
-        const mt = document.getElementById("month-tabs");
-        if (mt && mt.querySelectorAll) mt.querySelectorAll(".month-tab").forEach(x => {
+        monthTabEls().forEach(x => {
           const on = (x.dataset.month || "") === "";
           x.classList.toggle("active", on);
           x.setAttribute("aria-selected", on ? "true" : "false");
