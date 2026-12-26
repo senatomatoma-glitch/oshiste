@@ -172,6 +172,12 @@ class TicketDiveTests(unittest.TestCase):
         self.assertTrue(any("eventernote.com/events/search?keyword=" in u for u in calls))
         self.assertIn("特典会", ex.TIGET_KEYWORDS)
 
+    def test_goods_listing_is_not_an_idol_event(self):
+        # TIGET '朝練ガールズ５周年記念スウェット予約' 처럼 굿즈 예약 페이지만 공연 이름에 섎인 것은 뺀다.
+        team_names = {"朝練ガールズ"}
+        self.assertFalse(ex.is_idol_relevant("朝練ガールズ５周年記念スウェット予約 朝練ガールズ", team_names))
+        self.assertTrue(ex.is_idol_relevant("朝練ガールズ５周年記念ワンマン！ 朝練ガールズ", team_names))
+
     def test_fanmeet_keywords_list_and_regex(self):
         for w in ("握手会", "サイン会", "お渡し会", "お話会", "お話し会", "特典会", "チェキ会", "撮影会", "物販",
                   "ミートグリート", "ミニライブ"):
