@@ -240,7 +240,7 @@
   },
   "extra_records": 581,
   "records_total": 1000,
-  "status": "collected",
+  "status": "cached",
   "unique_events": 510,
   "duplicates_removed": 444,
   "carried_over": 42,
@@ -249,7 +249,19 @@
    "tokyo"
   ],
   "manual_added": 0,
-  "manual_patched": 1
+  "manual_patched": 1,
+  "age_hours": 0.5,
+  "events_now": 510,
+  "ticketdive_refresh": {
+   "status": "cached",
+   "pages_ok": 0,
+   "pages_failed": 0,
+   "records": 314,
+   "kept": 314,
+   "fetchedAt": "2026-12-27T07:25:15+09:00",
+   "td_added": 0,
+   "td_patched": 2
+  }
  },
  "events": [
   {
@@ -357,6 +369,12 @@
    "eventType": "ライブ",
    "alsoFrom": [
     "idol_live"
+   ],
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/9h9Nq5mEieQMeCrDxSDt"
+    }
    ]
   },
   {
@@ -26204,5 +26222,6 @@
    "searchQuery": "Chuo-Ward--Osaka--Japan",
    "search": "hyper luv pop 2027 心斎橋sunhall"
   }
- ]
+ ],
+ "ticketdiveRefreshedAt": "2026-12-27T07:56:09+09:00"
 }
