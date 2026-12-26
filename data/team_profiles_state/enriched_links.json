@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T00:51:41+09:00",
+ "generatedAt": "2026-12-27T01:35:40+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 1504,
+  "teamsTotal": 1506,
   "alreadyProfiled": 448,
-  "blank": 1056,
-  "matchedExact": 101,
+  "blank": 1058,
+  "matchedExact": 102,
   "ambiguous": 0,
   "nameOnlyNoLinks": 155,
-  "noMatch": 800
+  "noMatch": 801
  },
  "matches": [
   {
@@ -2065,6 +2065,24 @@
    "events3m": 4,
    "evidenceUrl": "https://idolwatch.jp/group/1285",
    "evidence": "contacts.csv 정확 매칭(팀명 '天空音パレード' → _norm_name '天空音パレード')"
+  },
+  {
+   "name": "妄想ヒロイン",
+   "teamKey": "妄想ヒロイン",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/MSHIROINE"
+   },
+   "contactName": "妄想ヒロイン",
+   "contactRows": 1,
+   "regions": [
+    "오사카"
+   ],
+   "lastLive": "2026-11-20",
+   "events6m": 13,
+   "events3m": 8,
+   "evidenceUrl": "https://idolwatch.jp/group/111268",
+   "evidence": "contacts.csv 정확 매칭(팀명 '妄想ヒロイン' → _norm_name '妄想ヒロイン')"
   },
   {
    "name": "愛乃茉央",
