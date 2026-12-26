@@ -1191,6 +1191,37 @@ def nights_of(ci: datetime.date, co: datetime.date):
     return [ci + datetime.timedelta(days=i) for i in range((co - ci).days)]
 
 
+def is_ended_event(ev: dict, today: datetime.date) -> bool:
+    """종료된 공연인가 — 종료일(end)이 JST 오늘(today)보다 이전이면 True.
+
+    오늘 진행 중(start <= today <= end)이거나 오늘 시작하는 공연은 False.
+    resolve_stay 의 ended 를 우선 보고, stay 정보 문제로 계산이 안 되면 end < today 로 판정한다.
+    """
+    try:
+        if resolve_stay(ev, today)[3]:
+            return True
+    except (SourceError, KeyError, TypeError, ValueError):
+        pass
+    end_s = str(ev.get("end") or ev.get("start") or "")
+    return bool(end_s) and end_s < today.isoformat()
+
+
+def drop_ended_events(events: list, today: datetime.date):
+    """종료된 공연(end < today, JST)을 공개 산출물에서 일괄 제외한다 → (kept, dropped_ended).
+
+    원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않고, 공개 JSON·HTML·랜딩을
+    만들기 직전에만 뺀다. 날짜가 지나면 다음 동기화에서 자동으로 빠진다.
+    """
+    kept = []
+    dropped = 0
+    for ev in events:
+        if is_ended_event(ev, today):
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
 # --------------------------------------------------------------------------- availability: ics
 
 def _expand_spans(spans, lo: datetime.date, hi: datetime.date) -> set:
@@ -5643,6 +5674,11 @@ def main(argv=None) -> int:
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
+
+        # 🧹 종료된 공연(end < today, JST)은 공개 산출물에서 자동 제외 — 오늘 진행 중(start <= today <= end)은 유지.
+        #   원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않는다.
+        events, dropped_ended = drop_ended_events(events, today)
+        print("IDOL_DROP_ENDED dropped_ended=%d total=%d" % (dropped_ended, len(events)))
         teams_text = json.dumps(teams_doc, ensure_ascii=False, indent=1) + "\n"
         tc = teams_doc["counts"]
         print("IDOL_TEAMS teams=%d gender=%s category=%s genres=%s target=%s" % (

@@ -401,12 +401,17 @@ function loadRuntime(opts) {
 function buildCards(months, todayStr) {
   const specs = [];
   let n = 0;
+  // 첫 달의 일반 카드(오늘 날짜 2장과 따로)는 아직 끝나지 않은 날짜로 둔다 — 템플릿이 초기 렌더에서
+  // 종료된 카드(종료일 < JST 오늘)를 자동 제외하기 때문. 월말이면 어쩔 수 없이 오늘로 둔다.
+  const tomorrowStr = jstDateStr(Date.now(), 1);
+  const m0Day = tomorrowStr.slice(0, 7) === months[0] ? tomorrowStr : todayStr;
   months.forEach((ym, idx) => {
     let count = idx === 0 ? 5 : 3;
     if (idx === 0) count = 3; // +2 today cards below ⇒ 5
     for (let i = 0; i < count; i++) {
       const region = idx === 0 ? (i < 2 ? 'osaka' : 'kobe') : 'tokyo';
-      specs.push({ id: 'c' + (n++), month: ym, region, start: ym + '-15', end: ym + '-15' });
+      const day = idx === 0 ? m0Day : ym + '-15';
+      specs.push({ id: 'c' + (n++), month: ym, region, start: day, end: day });
     }
   });
   specs.push({ id: 'today-1', month: todayStr.slice(0, 7), region: 'osaka', start: todayStr, end: todayStr });
@@ -452,7 +457,8 @@ test('時期 필터: 0件 월 칩이 #month-zero-chips 로 옮겨가도 건수·
   monthZeroChips.querySelectorAll('.month-tab').forEach((chip) => {
     assert.equal(countTextOf(chip), '0건');
   });
-  assert.equal(countTextOf(monthTabs.querySelectorAll('.month-tab')[1]), '2건');
+  const todayCount = specs.filter((s) => s.month === months[0] && s.start <= todayStr && todayStr <= s.end).length;
+  assert.equal(countTextOf(monthTabs.querySelectorAll('.month-tab')[1]), todayCount + '건');
 
   // 오늘 필터 해제 → zero-chips 에 있던 월 칩 건수가 다시 계산되어 전부 #month-tabs 로 복귀 (고착 버그 재현 지점)
   ctx.applyQuickFilter('');

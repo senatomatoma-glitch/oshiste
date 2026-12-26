@@ -1765,6 +1765,7 @@
 
   <script>
     const cards = Array.from(document.querySelectorAll("#list .ticket"));
+    var uiReady = false;
     const strips = Array.from(document.querySelectorAll("#list .aff-inline"));
     const emptyEl = document.getElementById("empty");
     const statFavEl = document.getElementById("stat-fav");
@@ -1972,6 +1973,24 @@
       const end = ds.endDate || ds.end || start;
       return [start, end || start];
     }
+    // OSHISTE_DROP_ENDED — 종료일(data-end, JST 오늘)이 지난 카드는 자정 직후 다음 동기화 전에도
+    // 목록·건수·월 탭·필터 집계에서 통째로 제외한다. 서버 빌드가 먼저 빼 주고, 그 전 공백을 막는 보조 방어.
+    function dropEndedCards(todayStr) {
+      let dropped = 0;
+      for (let i = cards.length - 1; i >= 0; i--) {
+        const card = cards[i];
+        const r = cardDateRange(card);
+        if (!r[1] || r[1] >= todayStr) continue;
+        card.hidden = true;
+        if (card.parentNode && typeof card.parentNode.removeChild === "function") {
+          card.parentNode.removeChild(card);
+        }
+        cards.splice(i, 1);
+        dropped += 1;
+      }
+      return dropped;
+    }
+    dropEndedCards(jstToday(Date.now()));
     function liveDdayLabel(startStr, endStr, todayStr, ja) {
       if (!startStr) return null;
       const end = endStr || startStr;
@@ -1987,6 +2006,8 @@
     }
     function refreshDday(nowMs) {
       const todayStr = jstToday(nowMs == null ? Date.now() : nowMs);
+      // 자정(JST)을 넘겨 '종료'가 된 카드도 목록에서 바로 뺀다(스크립트 초기화 후 호출될 때만 집계 재계산).
+      const droppedNow = dropEndedCards(todayStr);
       const ja = document.documentElement.getAttribute("data-lang") === "ja";
       cards.forEach(card => {
         const badge = card.querySelector ? card.querySelector(".dday") : null;
@@ -2002,6 +2023,7 @@
           if (info.cls) badge.classList.add(info.cls);
         }
       });
+      if (droppedNow && uiReady) syncFavsAndFilter();
     }
     function scheduleDdayMidnight() {
       if (typeof setTimeout !== "function") return;
@@ -3039,6 +3061,7 @@
       }
     })();
 
+    uiReady = true;
     ensureChipCounts();
     syncFavsAndFilter();
   </script>

@@ -1535,18 +1535,22 @@ class AirbnbWideAreaRegressionTests(unittest.TestCase):
             self.assertNotIn("Amerikamura", rec["nearbySearchUrl"])
             self.assertNotIn("Shinsaibashi", rec["nearbySearchUrl"])
 
-    def test_alice_xmas_wonderland_card_links_chuo_ward(self):
-        m = re.search(r'<article[^>]*data-id="chika-beyond-20261222".*?</article>', self.html, re.S)
+    def test_ended_alice_card_dropped_and_chuo_ward_links_kept(self):
+        # 2026-12-22 에 끝난 Alice in, Xmas Wonderland 카드는 공개 목록에서 자동 제외된다
+        self.assertIsNone(re.search(r'<article[^>]*data-id="chika-beyond-20261222"', self.html))
+        # 아메무라(중앙구) 공연 카드는 지금 공개 목록에 남은 카드 중 하나로 중앙구 넓은 검색 링크 유지
+        av = {e["id"]: e for e in self.doc["events"]}
+        eid = next(eid for eid, rec in av.items()
+                   if self._query(rec["nearbySearchUrl"]) == "Chuo-Ward--Osaka--Japan")
+        m = re.search(r'<article[^>]*data-id="%s".*?</article>' % re.escape(eid), self.html, re.S)
         self.assertTrue(m)
         card = m.group(0)
-        self.assertIn("Alice in, Xmas Wonderland", card)
-        # 2026.12.22 카드는 지금(12-23 JST) '종료'로 찍혀 있다 — 자정 넘김은 클라이언트 JS가 마저 갱신
-        self.assertIn('<span class="dday past">종료</span>', card)
         hrefs = re.findall(r'<a[^>]*class="btn-airbnb[^"]*"[^>]*>', card)
         self.assertTrue(hrefs)
         joined = " ".join(hrefs)
         self.assertIn("/s/Chuo-Ward--Osaka--Japan/homes", joined)
-        self.assertIn("checkin=2026-12-22&amp;checkout=2026-12-23", joined)
+        self.assertIn("checkin=", joined)
+        self.assertIn("checkout=", joined)
         self.assertIn("data-ja-href=\"https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes", joined)
 
     def test_template_has_live_dday_refresh_js(self):
@@ -1558,6 +1562,65 @@ class AirbnbWideAreaRegressionTests(unittest.TestCase):
         # 생성 페이지에도 같은 스크립트가 실렸는지
         self.assertIn("function refreshDday", self.html)
         self.assertIn("if (typeof refreshDday === \"function\") refreshDday();", self.tpl)
+
+
+class EndedEventDropTests(unittest.TestCase):
+    """종료된 공연(end < today, JST) 자동 제외 — 빌드 헬퍼 계약 + 공개 산출물 계약."""
+
+    @staticmethod
+    def _rolling(eid, start, end):
+        return {"id": eid, "start": start, "end": end,
+                "stay": {"mode": "rolling", "checkin": start, "checkout": end,
+                         "nights": 1, "adults": 2}}
+
+    def test_drop_ended_events_drops_only_events_that_ended_before_today(self):
+        today = datetime.date(2026, 12, 26)
+        events = [
+            self._rolling("ended-1225", "2026-12-25", "2026-12-25"),
+            self._rolling("ended-range", "2026-12-01", "2026-12-25"),
+            self._rolling("end-is-today", "2026-12-26", "2026-12-26"),
+            self._rolling("ongoing", "2026-12-24", "2026-12-27"),
+            self._rolling("upcoming", "2026-12-27", "2026-12-27"),
+            # fixed stay 도 같은 규칙 (종료일 < today → 제외)
+            dict(EV, id="fixed-ended", start="2026-12-20", end="2026-12-21",
+                 stay={"mode": "fixed", "checkin": "2026-12-20", "checkout": "2026-12-22",
+                       "nights": 2, "adults": 2}),
+            dict(EV, id="fixed-today", start="2026-12-26", end="2026-12-26",
+                 stay={"mode": "fixed", "checkin": "2026-12-26", "checkout": "2026-12-27",
+                       "nights": 1, "adults": 2}),
+        ]
+        kept, dropped = idol.drop_ended_events(events, today)
+        self.assertEqual(dropped, 3)
+        self.assertEqual([e["id"] for e in kept],
+                         ["end-is-today", "ongoing", "upcoming", "fixed-today"])
+        self.assertTrue(idol.is_ended_event(events[0], today))
+        self.assertFalse(idol.is_ended_event(events[2], today))
+        self.assertFalse(idol.is_ended_event(events[3], today))
+
+    def test_built_outputs_exclude_ended_events_and_keep_today(self):
+        avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        today_iso = avail["today"]
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        self.assertEqual(planner["count"], len(planner["events"]))
+        for ev in planner["events"]:
+            self.assertGreaterEqual(ev["end"], today_iso, ev["id"])
+        # 오늘 진행 중(start <= today <= end)·오늘 끝나는(end == today) 공연은 그대로 남는다
+        self.assertTrue(any(ev["end"] == today_iso for ev in planner["events"]))
+        self.assertTrue(any(ev["start"] <= today_iso <= ev["end"] for ev in planner["events"]))
+        # availability 도 같은 목록 · 종료(ended) 0건
+        self.assertEqual(avail["summary"]["ended"], 0)
+        self.assertEqual(len(avail["events"]), len(planner["events"]))
+        self.assertEqual(avail["summary"]["events"], len(planner["events"]))
+        # HTML 카드도 전부 종료일 >= today — 종료된 카드(&TEAM on your mark·MOMOREI 등) 없음
+        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
+        self.assertEqual(len(cards), len(planner["events"]))
+        for tag in cards:
+            m = re.search(r'data-end="([^"]*)"', tag)
+            self.assertTrue(m, tag[:160])
+            self.assertGreaterEqual(m.group(1), today_iso, tag[:160])
+        for eid in ("oshi-andteam-20261201", "oshi-momorei-20261202", "chika-beyond-20261222"):
+            self.assertNotIn('data-id="%s"' % eid, page)
 
 
 class IdolgenbaParserTests(unittest.TestCase):

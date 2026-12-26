@@ -41,7 +41,7 @@ function loadRuntime(cardSpecs) {
     return {
       dataset: Object.assign({
         id: id, cat: 'kpop', target: 'idol', region: 'osaka', month: '2026-12', format: 'solo',
-        auto: '0', user: '0', search: 'artist venue osaka', start: '2026-12-01', end: '2026-12-01',
+        auto: '0', user: '0', search: 'artist venue osaka', start: '2099-12-01', end: '2099-12-01',
       }, spec.dataset || {}),
       hidden: false,
       querySelector(sel) { return sel === '[data-fav]' ? star : null; },
