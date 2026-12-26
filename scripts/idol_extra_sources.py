@@ -1269,8 +1269,84 @@ TD_KEYWORDS = ("梅田", "心斎橋", "なんば", "難波", "大阪", "堺", "�
 TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "アムホール", "Zeela", "ODYSSEY",
                      "SUNHALL", "VARON", "CLAPPER", "SHOVEL", "PANHEAD", "CONPASS", "JANUS", "FANJ", "BEYOND",
                      "DROP", "MUSE", "Hatch", "ANIMA", "サウンドノート", "月世界", "2nd LINE",
-                     "LIVE SQUARE", "ROCKTOWN", "GORILLA", "SOMA")
+                     "LIVE SQUARE", "ROCKTOWN", "GORILLA", "SOMA",
+                     # 2026-12-26: 회장명 표기가 'FANJ'·'FANJtwice'·'FANJ twice'·'心斎橋Fanj twice'·
+                     # 'アメリカ村 FANJ twice' 로 갈려 한 표기만 물으면 같은 공연이 20건 상한 밖으로 밀린다
+                     # (dcandy13 2027-01-14 · ムゲン・Q・パーク 2027-01-16 이 그 예). 표기·권역별로 따로 물어
+                     # 각자의 20건 창을 쓰게 한다. 주요 하우스도 '지역명+회장명' 표기(梅田BANGBOO 등)를 같은 이유로 더한다.
+                     "FANJ twice", "FANJtwice", "心斎橋FANJ", "アメリカ村FANJ",
+                     "梅田BANGBOO", "梅田amHALL", "梅田Zeela", "心斎橋SUNHALL", "心斎橋VARON",
+                     "LIVE SQUARE 2nd LINE", "心斎橋ROCKTOWN", "アメリカ村BEYOND", "心斎橋CONPASS", "心斎橋PANHEAD")
 TIGET_KEYWORDS = ("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス") + FANMEET_KEYWORDS
+
+# TicketDive 검색만 따로 쓰는 짧은 TTL 캐시. 포털 전체 캐시(12시간)가 신선한 동안에도
+# 판매 공개와 동시에 검색에 올라온 공연을 1시간 안에 잡는다.
+# 2026-12-26 dcandy13: TicketDive 공개(release) 22:00 JST, 직전 포털 수집 19:10 → 12시간 캐시에 막혀 누락.
+TD_SEARCH_CACHE_REL = os.path.join("data", "idol_ticketdive_search_cache.json")
+TD_SEARCH_TTL_HOURS = 1.0
+
+
+def collect_ticketdive(today: datetime.date, regions, long_horizon: int, team_names: set = None) -> tuple:
+    """TicketDive 검색(SSR JSON) — 지역 키워드 + 회장명(변형 표기 포함) + 팬 접촉형. (records, stats)."""
+    st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
+    out = []
+    if team_names is None:
+        team_names = _load_team_names()
+    import urllib.parse as _up
+    for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS + FANMEET_KEYWORDS:
+        try:
+            text = http_get("https://ticketdive.com/search?q=" + _up.quote(kw), timeout=20)
+            got = parse_ticketdive_search(text, today, long_horizon, regions)
+            st["pages_ok"] += 1
+            st["records"] += len(got)
+            for r in got:
+                text2 = r["title"] + " " + " ".join(r.get("lineup") or [])
+                if is_idol_relevant(text2, team_names):
+                    out.append(r)
+                    st["kept"] += 1
+                elif kw in FANMEET_KEYWORDS and is_fanmeet_idol(r, team_names=team_names):
+                    # 악수회·사인회·물관회 — 팬 접촉형 키워드만으로는 받지 않고 팀·강한 아이돌 근거가 있을 때만.
+                    out.append(r)
+                    st["kept"] += 1
+        except Exception as exc:  # noqa: BLE001
+            st["pages_failed"] += 1
+            st.setdefault("errors", []).append("%s %s" % (kw, type(exc).__name__))
+        time.sleep(0.7)
+    return out, st
+
+
+def load_ticketdive_search(today: datetime.date, regions, cache_path: str, now: datetime.datetime,
+                           long_horizon: int, team_names: set = None, ttl_hours: float = None,
+                           force: bool = False) -> tuple:
+    """TicketDive 검색 결과를 짧은 TTL(기본 1시간) 캐시로 읽는다. (records, stats, cache_text|None).
+
+    - 캐시가 신선하면 네트워크 없이 재사용하고 cache_text 는 None.
+    - 새로 받으면 cache_text(저장용 텍스트)를 돌려준다.
+    - 전부 실패(pages_ok=0)하면 직전 캐시 기록을 그대로 쓴다 — 빈 목록으로 덮어쓰지 않는다.
+    """
+    if ttl_hours is None:
+        ttl_hours = TD_SEARCH_TTL_HOURS
+    ent = _cache_load(cache_path).get("search")
+    last_iso = (today + datetime.timedelta(days=long_horizon)).isoformat()
+
+    def _usable(records):
+        return [r for r in (records or [])
+                if isinstance(r, dict) and today.isoformat() <= str(r.get("date") or "") <= last_iso]
+
+    if not force and _cache_fresh(ent, now, ttl_hours):
+        recs = _usable((ent or {}).get("records"))
+        st = {"status": "cached", "pages_ok": 0, "pages_failed": 0, "records": len(recs),
+              "kept": len(recs), "fetchedAt": (ent or {}).get("fetchedAt")}
+        return recs, st, None
+    recs, st = collect_ticketdive(today, regions, long_horizon, team_names)
+    st["status"] = "collected"
+    if st.get("pages_ok", 0) <= 0 and isinstance(ent, dict) and ent.get("records"):
+        prev = _usable(ent.get("records"))
+        st["status"] = "failed_keep_previous"
+        return prev, st, None
+    doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"),
+           "entries": {"search": {"fetchedAt": now.isoformat(timespec="seconds"), "records": recs}}}
+    return recs, st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
 def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int = 45,
@@ -1286,31 +1362,20 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     team_names = _load_team_names()
     last = today + datetime.timedelta(days=long_horizon)
 
-    # 1) TicketDive 검색(SSR JSON) — 지역 키워드 13개 + 회장명 27개 + 팬 접촉형 11개, 결과 20건/키워드 상한
-    st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
+    cache_files = {}
+
+    # 1) TicketDive 검색(SSR JSON) — 지역 키워드 13개 + 회장명(변형 표기 포함) + 팬 접촉형 11개, 결과 20건/키워드 상한.
+    #    결과를 짧은 TTL 캐시(data/idol_ticketdive_search_cache.json)에도 남겨, 포털 캐시가 신선한 동안
+    #    load_portal_events 가 이 소스만 1시간 주기로 새로 읽는다.
     try:
-        import urllib.parse as _up
-        for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS + FANMEET_KEYWORDS:
-            try:
-                text = http_get("https://ticketdive.com/search?q=" + _up.quote(kw), timeout=20)
-                got = parse_ticketdive_search(text, today, long_horizon, regions)
-                st["pages_ok"] += 1
-                st["records"] += len(got)
-                for r in got:
-                    text2 = r["title"] + " " + " ".join(r.get("lineup") or [])
-                    if is_idol_relevant(text2, team_names):
-                        records.append(r)
-                        st["kept"] += 1
-                    elif kw in FANMEET_KEYWORDS and is_fanmeet_idol(r, team_names=team_names):
-                        # 악수회·사인회·물관회 — 팬 접촉형 키워드만으로는 받지 않고 팀·강한 아이돌 근거가 있을 때만.
-                        records.append(r)
-                        st["kept"] += 1
-            except Exception as exc:  # noqa: BLE001
-                st["pages_failed"] += 1
-                st.setdefault("errors", []).append("%s %s" % (kw, type(exc).__name__))
-            time.sleep(0.7)
+        td_records, st, td_text = load_ticketdive_search(
+            today, regions, os.path.join(BASE, TD_SEARCH_CACHE_REL), now, long_horizon,
+            team_names=team_names, force=True)
+        records.extend(td_records)
+        if td_text is not None:
+            cache_files[TD_SEARCH_CACHE_REL] = td_text
     except Exception as exc:  # noqa: BLE001
-        st["error"] = type(exc).__name__
+        st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0, "error": type(exc).__name__}
     report["sources"]["ticketdive"] = st
 
     # 2) TIGET 검색(HTML) + 상세(회장·시간) — 키워드당 3페이지까지
@@ -1488,7 +1553,6 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
 
     # 4) LivePocket 메인 검색(SSR 카드) + 상세 JSON-LD(24h 캐시·회당 예산)
     matcher = _load_team_matcher()
-    cache_files = {}
     st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0,
           "details_cached": 0, "details_fetched": 0, "details_failed": 0}
     try:

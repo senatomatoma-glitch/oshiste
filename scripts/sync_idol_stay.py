@@ -2680,29 +2680,128 @@ def apply_portal_manual(events, manual, today: datetime.date, horizon_days: int 
     return out, {"manual_added": len(added), "manual_patched": patched}
 
 
+def merge_ticketdive_refresh(events: list, td_events: list) -> tuple:
+    """포털 캐시(신선)에 TicketDive 최신 검색분을 합친다 — (events, stats).
+
+    - 같은 공연이 이미 있으면(같은 id 또는 날짜·회장 앞 6글자·제목 포함관계) 새로 넣지 않고 빈 칸만 채운다.
+    - 없으면 뒤에 붙인다. 두 번 돌려도 중복이 생기지 않는다.
+    """
+    out = [dict(e) for e in (events or []) if isinstance(e, dict)]
+    by_id = {e.get("id"): e for e in out if e.get("id")}
+    idx = [(e.get("id"), e.get("start") or "", _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
+           for e in out]
+    fill_fields = ("venue", "time", "openTime", "startTime", "timeText", "lineup", "detailUrl", "ticketLinks")
+
+    def _missing(v):
+        return not v or v in ("회장 미확인", "공식 스케줄 확인")
+
+    def _fill(cur, te):
+        changed = False
+        for f in fill_fields:
+            if _missing(cur.get(f)) and te.get(f):
+                cur[f] = te[f]
+                changed = True
+        if changed:
+            cur["search"] = " ".join([str(cur.get("artist") or ""), str(cur.get("venue") or "")]
+                                     + [str(x) for x in (cur.get("lineup") or [])]).lower()
+        return changed
+
+    added = patched = 0
+    for te in td_events or []:
+        if not isinstance(te, dict):
+            continue
+        tid = te.get("id")
+        if tid in by_id:
+            if _fill(by_id[tid], te):
+                patched += 1
+            continue
+        d = te.get("start") or ""
+        vk = _venue_key(te.get("venue") or "")
+        tn = _norm_name(te.get("artist") or "")
+        vp = vk[:6]
+        dup = None
+        if vp:
+            for eid, es, evk, etn in idx:
+                if es != d or evk[:6] != vp:
+                    continue
+                if _title_similar(etn, tn):
+                    dup = by_id.get(eid)
+                    break
+        if dup is not None:
+            if _fill(dup, te):
+                patched += 1
+            continue
+        out.append(te)
+        by_id[tid] = te
+        idx.append((tid, d, vk, tn))
+        added += 1
+    return out, {"td_added": added, "td_patched": patched}
+
+
 def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool = False):
     """전국 포털 캐시(data/idol_portal_events.json)가 신선하면 재사용, 아니면 다시 수집.
-    기본 12시간 주기라 25분 게이트마다 포털을 긁지 않는다."""
+    기본 12시간 주기라 25분 게이트마다 포털을 긁지 않는다.
+
+    캐시를 재사용하는 동안에도 TicketDive 검색만은 짧은 TTL(기본 1시간)로 새로 읽어
+    판매 공개와 동시에 올라온 공연(2026-12-26 dcandy13)을 12시간 기다리지 않고 합친다.
+    """
     try:
         hours = float(os.environ.get("IDOL_PORTAL_HOURS", "12") or 12)
     except ValueError:
         hours = 12.0
     force = os.environ.get("IDOL_PORTAL_FORCE", "") == "1"
     age, doc = _portal_age_hours(now)
-    if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list):
-        events = [e for e in doc["events"]
-                  if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
-        events, mstats = apply_portal_manual(events, load_portal_manual(), today)
-        rep = dict(doc.get("report") or {})
-        rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
-        rep.update(mstats)
-        return events, rep, None
     regions_env = os.environ.get("IDOL_PORTAL_REGIONS", "osaka,kobe")
     regions = tuple(x.strip() for x in regions_env.split(",") if x.strip()) or ("osaka", "kobe")
     try:
         horizon = int(os.environ.get("IDOL_PORTAL_HORIZON_DAYS", "14") or 14)
     except ValueError:
         horizon = 14
+    if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list):
+        events = [e for e in doc["events"]
+                  if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
+        td_stat = None
+        td_text = None
+        td_cache_path = None
+        if os.environ.get("IDOL_TICKETDIVE_REFRESH", "1").strip() != "0":
+            try:
+                import idol_extra_sources as _extra_td
+                try:
+                    ttl = float(os.environ.get("IDOL_TICKETDIVE_TTL_HOURS", "") or _extra_td.TD_SEARCH_TTL_HOURS)
+                except ValueError:
+                    ttl = _extra_td.TD_SEARCH_TTL_HOURS
+                long_days = portal_long_horizon_days(today)
+                td_cache_path = os.path.join(BASE, _extra_td.TD_SEARCH_CACHE_REL)
+                td_records, td_stat, td_text = _extra_td.load_ticketdive_search(
+                    today, regions, td_cache_path, now, long_days, ttl_hours=ttl,
+                    force=os.environ.get("IDOL_TICKETDIVE_FORCE", "") == "1")
+                if td_records:
+                    td_events, _ = build_portal_events(td_records, today, horizon_days=horizon,
+                                                      long_horizon_days=long_days)
+                    events, mstats_td = merge_ticketdive_refresh(events, td_events)
+                    events.sort(key=lambda e: (e.get("start") or "", e.get("id") or ""))
+                    td_stat = dict(td_stat or {}, **mstats_td)
+            except Exception as exc:  # noqa: BLE001 - 갱신 실패는 캐시 그대로 계속
+                td_stat = {"status": "error", "error": type(exc).__name__}
+        events, mstats = apply_portal_manual(events, load_portal_manual(), today)
+        rep = dict(doc.get("report") or {})
+        rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
+        rep.update(mstats)
+        if td_stat is not None:
+            rep["ticketdive_refresh"] = td_stat
+        if td_text is not None and td_cache_path and not dry:
+            try:
+                write_if_changed(td_cache_path, td_text)
+            except OSError:
+                pass
+        text = None
+        if td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")):
+            new_doc = dict(doc)
+            new_doc["events"] = events
+            new_doc["report"] = rep
+            new_doc["ticketdiveRefreshedAt"] = now.isoformat(timespec="seconds")
+            text = json.dumps(new_doc, ensure_ascii=False, indent=1) + "\n"
+        return events, rep, (None if dry else text)
     prev_doc = doc if isinstance(doc, dict) else {}
     records, report = collect_portal_sources(today, now, regions)
     cache_files = report.pop("cache_files", None) or {}

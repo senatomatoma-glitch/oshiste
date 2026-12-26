@@ -1,6 +1,7 @@
 """추가 자동 수집 소스(TicketDive·TIGET·회장 공식 스케줄) 파서 오프라인 검증."""
 import datetime
 import json
+import os
 import sys
 import unittest
 import urllib.parse
@@ -721,6 +722,156 @@ class AggregatorAndHorizonTests(unittest.TestCase):
         self.assertEqual(idol.portal_long_horizon_days(datetime.date(2026, 12, 25)), 65)
         self.assertEqual(idol.portal_long_horizon_days(datetime.date(2026, 12, 31)), 59)
         self.assertEqual(idol.portal_long_horizon_days(datetime.date(2027, 3, 1)), 91)
+
+
+class TicketDiveRefreshTests(unittest.TestCase):
+    """2026-12-26 dcandy13 누락 재발 방지 — 판매 공개 시각 이후 짧은 주기 갱신 + 변형 표기 키워드."""
+
+    DCANDY13 = {"id": "AiIZqeU3oWdokKD6MIgK", "url": "dcandy13",
+                "title": "デスキャンディpresents『その飴を舐めたら死ぬ。』",
+                "startEventDate": "2027-01-14T08:40:00.000Z",
+                "displayStageDate": "2027-01-14T09:00:00.000Z",
+                "venueName": "アメリカ村 FANJ twice", "salesStatus": "applied",
+                "performers": [{"name": n} for n in (
+                    "デスキャンディ", "ココロシンドローム", "絶望キネマ", "DIAVEL",
+                    "カミサマパレード", "MIRA DOLL", "白黒アリス", "KAMuRO")]}
+
+    def _html(self, events):
+        doc = {"props": {"pageProps": {"__superjsonProps": {"json": {"eventList": events}}}}}
+        return '<script id="__NEXT_DATA__" type="application/json">%s</script>' % json.dumps(doc)
+
+    def test_dcandy13_parse_time_region_and_team_match(self):
+        got = ex.parse_ticketdive_search(self._html([self.DCANDY13]), TODAY, 45, ("osaka", "kobe"))
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual(r["detailUrl"], "https://ticketdive.com/event/dcandy13")
+        self.assertEqual(r["date"], "2027-01-14")
+        self.assertEqual(r["venue"], "アメリカ村 FANJ twice")
+        self.assertEqual(r["region"], "osaka")
+        self.assertEqual((r["openTime"], r["startTime"]), ("17:40", "18:00"))
+        self.assertEqual(r["timeText"], "OPEN 17:40 / START 18:00")
+        self.assertEqual(r["lineup"][0], "デスキャンディ")
+        # 제목에는 아이돌 키워드가 없어도 출연진 8팀이 모두 팀 DB(target_type=idol)에 있어 통과해야 한다.
+        text2 = r["title"] + " " + " ".join(r["lineup"])
+        self.assertTrue(ex.is_idol_relevant(text2, ex._load_team_names()))
+        ev, _ = idol.build_portal_events(got, TODAY, horizon_days=14, long_horizon_days=64)
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev[0]["time"], "OPEN 17:40 / START 18:00")
+        self.assertEqual(ev[0]["sourceSite"], "ticketdive")
+
+    def test_venue_spelling_variants_are_queried(self):
+        for kw in ("FANJ", "FANJ twice", "FANJtwice", "心斎橋FANJ", "アメリカ村FANJ"):
+            self.assertIn(kw, ex.TD_VENUE_KEYWORDS)
+        # 20건 상한에 밀린 회장의 먼 날짜 공연을 위해 주요 하우스의 '지역명+회장명' 표기도 묻는다.
+        self.assertIn("梅田BANGBOO", ex.TD_VENUE_KEYWORDS)
+        self.assertIn("心斎橋SUNHALL", ex.TD_VENUE_KEYWORDS)
+
+    def test_short_ttl_cache_reuses_then_refreshes_and_keeps_previous_on_failure(self):
+        import tempfile
+        now = datetime.datetime(2026, 12, 26, 22, 30, tzinfo=ex.JST)
+        html = self._html([self.DCANDY13])
+        calls = []
+        orig_get, orig_sleep = ex.http_get, ex.time.sleep
+
+        def fake_get(url, timeout=20, encoding=None):
+            calls.append(url)
+            if url.startswith("https://ticketdive.com/search?q="):
+                return html
+            raise RuntimeError("offline test")
+
+        ex.http_get, ex.time.sleep = fake_get, (lambda *_: None)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = str(Path(td) / "td_search.json")
+                recs, st, text = ex.load_ticketdive_search(TODAY, ("osaka", "kobe"), cache, now, 45)
+                self.assertEqual(st["status"], "collected")
+                self.assertIsNotNone(text)
+                self.assertTrue(any("q=" + urllib.parse.quote("FANJ twice") in u for u in calls))
+                self.assertEqual({r["detailUrl"] for r in recs}, {"https://ticketdive.com/event/dcandy13"})
+                Path(cache).write_text(text, encoding="utf-8")
+                n_calls = len(calls)
+                # 30분 뒤(1시간 TTL 안) → 네트워크 없이 캐시 재사용
+                recs2, st2, text2 = ex.load_ticketdive_search(
+                    TODAY, ("osaka", "kobe"), cache, now + datetime.timedelta(minutes=30), 45)
+                self.assertEqual(st2["status"], "cached")
+                self.assertIsNone(text2)
+                self.assertEqual(len(calls), n_calls)
+                self.assertEqual({r["detailUrl"] for r in recs2}, {"https://ticketdive.com/event/dcandy13"})
+                # 2시간 뒤 → 다시 받는다(force=False). 이번엔 전부 실패 → 직전 기록 유지
+                def failing_get(url, timeout=20, encoding=None):
+                    raise RuntimeError("down")
+                ex.http_get = failing_get
+                recs3, st3, text3 = ex.load_ticketdive_search(
+                    TODAY, ("osaka", "kobe"), cache, now + datetime.timedelta(hours=2), 45)
+                self.assertEqual(st3["status"], "failed_keep_previous")
+                self.assertIsNone(text3)
+                self.assertEqual({r["detailUrl"] for r in recs3}, {"https://ticketdive.com/event/dcandy13"})
+        finally:
+            ex.http_get, ex.time.sleep = orig_get, orig_sleep
+
+    def test_cached_portal_refreshes_ticketdive_between_full_collections(self):
+        # 2026-12-26: 포털 캐시(19:10 생성)는 신선한 채로 12시간 유지됐고, 그 사이 22:00 에 공개된
+        # dcandy13 이 빠졌다. 캐시 재사용 중에도 TicketDive 검색분은 짧은 TTL 로 새로 합쳐야 한다.
+        import tempfile
+        now = datetime.datetime(2026, 12, 26, 23, 0, tzinfo=ex.JST)
+        today = datetime.date(2026, 12, 26)
+        doc = {"schema": 1, "generatedAt": "2026-12-26T19:10:53+09:00", "regions": ["osaka"],
+               "report": {"status": "collected"}, "events": [
+                   {"id": "portal-idol-x", "start": "2026-12-27", "end": "2026-12-27", "region": "osaka",
+                    "artist": "既存公演", "venue": "心斎橋BIGCAT", "lineup": [], "time": "START 18:00",
+                    "search": "既存公演"}]}
+        got = ex.parse_ticketdive_search(self._html([self.DCANDY13]), today, 45, ("osaka", "kobe"))
+        orig = (idol.PORTAL_PATH, idol.load_portal_manual, ex.load_ticketdive_search, ex.TD_SEARCH_CACHE_REL)
+        calls = []
+
+        def fake_td(today_, regions_, cache_path_, now_, horizon_, **kw):
+            calls.append(horizon_)
+            return got, {"status": "collected"}, None
+
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "portal.json"
+                p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+                idol.PORTAL_PATH = str(p)
+                idol.load_portal_manual = lambda: {"events": [], "patches": {}}
+                ex.load_ticketdive_search = fake_td
+                ex.TD_SEARCH_CACHE_REL = os.path.join("data", "__td_refresh_test_absent__.json")
+                events, rep, text = idol.load_portal_events(today, now, dry=True)
+                self.assertEqual(rep["status"], "cached")
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(len(events), 2)
+                self.assertTrue(any(e.get("detailUrl") == "https://ticketdive.com/event/dcandy13"
+                                    for e in events))
+                self.assertEqual(rep["ticketdive_refresh"]["td_added"], 1)
+                self.assertIsNone(text)  # dry run 은 쓰지 않는다
+        finally:
+            idol.PORTAL_PATH, idol.load_portal_manual, ex.load_ticketdive_search, ex.TD_SEARCH_CACHE_REL = orig
+
+    def test_merge_ticketdive_refresh_appends_once_and_patches_duplicates(self):
+        got = ex.parse_ticketdive_search(self._html([self.DCANDY13]), TODAY, 45, ("osaka", "kobe"))
+        td_events, _ = idol.build_portal_events(got, TODAY, horizon_days=14, long_horizon_days=64)
+        cached = [{"id": "portal-idol-other", "start": "2027-01-14", "end": "2027-01-14",
+                   "artist": "別の公演", "venue": "アメリカ村 RUIDO", "lineup": ["X"], "time": "START 19:00",
+                   "search": "x"}]
+        merged, st = idol.merge_ticketdive_refresh(cached, td_events)
+        self.assertEqual(st["td_added"], 1)
+        self.assertEqual(len(merged), 2)
+        dc = next(e for e in merged if e.get("sourceSite") == "ticketdive")
+        self.assertEqual((dc["start"], dc["time"]), ("2027-01-14", "OPEN 17:40 / START 18:00"))
+        # 두 번 돌려도 중복이 생기지 않는다
+        merged2, st2 = idol.merge_ticketdive_refresh(merged, td_events)
+        self.assertEqual((st2["td_added"], st2["td_patched"]), (0, 0))
+        self.assertEqual(len(merged2), 2)
+        # 같은 공연이 다른 소스로 이미 있으면 새로 넣지 않고 빈 칸(출연진·시간)만 채운다
+        dup = [{"id": "portal-idol-dup", "start": "2027-01-14", "end": "2027-01-14",
+                "artist": "デスキャンディpresents『その飴を舐めたら死ぬ。』", "venue": "アメリカ村FANJ twice",
+                "lineup": [], "time": "공식 스케줄 확인", "search": ""}]
+        merged3, st3 = idol.merge_ticketdive_refresh(dup, td_events)
+        self.assertEqual((st3["td_added"], st3["td_patched"]), (0, 1))
+        self.assertEqual(len(merged3), 1)
+        self.assertEqual(merged3[0]["time"], "OPEN 17:40 / START 18:00")
+        self.assertIn("デスキャンディ", merged3[0]["lineup"])
+        self.assertIn("デスキャンディ", merged3[0]["search"])
 
 
 if __name__ == "__main__":
