@@ -65,6 +65,7 @@ from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
 import oshiste_landing
+import oshiste_rookies
 import oshiste_sitemap
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -6170,6 +6171,24 @@ def main(argv=None) -> int:
             print("IDOL_LANDING error %s" % type(exc).__name__)
             landing_docs = {}
 
+        # 🌟 이달의 신인(rookies.html + data/idol_rookies.json) — 이번 달·다음 달 데뷔·신멤버·재시동 공연.
+        #   제목 근거만으로 분류하고, 팀 사진·소개·대표 영상은 검증된 프로필이 있을 때만 붙인다.
+        rookies_docs = {}
+        try:
+            try:
+                videos_doc = load_json(os.path.join(BASE, "data", "team_videos.json"))
+            except Exception:  # noqa: BLE001 - 영상 JSON 이 없어도 신인 페이지는 만든다
+                videos_doc = None
+            rookies_docs = oshiste_rookies.build_all(
+                planner_doc["events"], today, now, teams_doc, videos_doc, base_dir=BASE)
+            rdoc = json.loads(rookies_docs["data/idol_rookies.json"])
+            print("IDOL_ROOKIES total=%d debut=%d member_restart=%d months=%s" % (
+                rdoc["counts"]["total"], rdoc["counts"]["debut"], rdoc["counts"]["member_restart"],
+                ",".join(rdoc["window"]["months"])))
+        except Exception as exc:  # noqa: BLE001 - 신인 페이지 실패가 메인 페이지 갱신을 막지 않는다
+            print("IDOL_ROOKIES error %s" % type(exc).__name__)
+            rookies_docs = {}
+
         auto_doc_text = None
         if auto_report.get("status") == "ok":
             last = max([datetime.date.fromisoformat(e["end"]) for e in curated] + [today])
@@ -6208,6 +6227,8 @@ def main(argv=None) -> int:
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
         for name, text in landing_docs.items():
+            checks.append((name, text))
+        for name, text in rookies_docs.items():
             checks.append((name, text))
         for name, text in checks:
             bad = public_safety_violations(text)
@@ -6260,6 +6281,11 @@ def main(argv=None) -> int:
                 wrote.append(flag)
                 if flag:
                     changed_pages.append(name)
+            for name, text in rookies_docs.items():
+                flag = write_if_changed(os.path.join(BASE, name), text)
+                wrote.append(flag)
+                if flag:
+                    changed_pages.append(name)
             wrote.append(oshiste_sitemap.sync_sitemap(today, changed_pages))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
@@ -6271,7 +6297,8 @@ def main(argv=None) -> int:
             + (["koreaauto"] if korea_auto_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
-            + [os.path.splitext(name)[0] for name in landing_docs] + ["sitemap"]
+            + [os.path.splitext(name)[0] for name in landing_docs] \
+            + [os.path.splitext(os.path.basename(name))[0] for name in rookies_docs] + ["sitemap"]
         print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:

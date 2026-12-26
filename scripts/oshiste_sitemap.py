@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sitemap.xml 자동 갱신 헬퍼 — 데이터·페이지 변경에 맞춰 <lastmod> 만 올린다.
 
-- 데이터 주도 페이지(idol-stay·top·board·oshi-board·shop·groupbuy·anniversary·ads)는
+- 데이터 주도 페이지(idol-stay·top·board·oshi-board·shop·groupbuy·anniversary·rookies·ads)는
   연결된 공개 JSON(data/*.json)의 generatedAt 날짜(JST)로 <lastmod> 를 올린다.
 - 이번 동기화에서 HTML 자체가 실제로 바뀐 페이지는 오늘 날짜(JST)로 올린다.
 - 날짜는 뒤로 가지 않는다(이미 같거나 더 새 날짜면 그대로).
@@ -28,6 +28,7 @@ DATA_DRIVEN_PAGES = (
     ("shop.html", os.path.join(BASE_DIR, "data", "shop.json")),
     ("groupbuy.html", os.path.join(BASE_DIR, "data", "groupbuys.json")),
     ("anniversary.html", os.path.join(BASE_DIR, "data", "idol_anniversaries.json")),
+    ("rookies.html", os.path.join(BASE_DIR, "data", "idol_rookies.json")),
     ("ads.html", os.path.join(BASE_DIR, "data", "idol_availability.json")),
     # SEO 키워드 랜딩(장르 → 지역 → 오늘/주말): 오사카 일정 색인에서 생성된다.
     ("osaka-kpop.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),

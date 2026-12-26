@@ -82,6 +82,62 @@ def is_fanmeet_idol(rec: dict, matcher: dict = None, team_names: set = None) -> 
     return bool(_IDOL_STRONG_KW.search(text))
 
 
+# --- 신인·데뷔 키워드 (2026-12-27) -------------------------------------------------
+# 이달의 신인(rookies.html) 분류용. TicketDive·TIGET 검색(q)과 LivePocket 키워드 검색에 같은 목록을 쓴다.
+# 키워드만으로 받지 않고 기존 아이돌 판별 필터(팀 DB 일치·강한 아이돌 키워드)와 데뷔·신인 근거를 함께 본다.
+ROOKIE_KEYWORDS = ("デビュー", "プレデビュー", "お披露目", "新グループ", "結成", "初ライブ")
+# 데뷔가 아닌 기존 팀의 기념·의상·투어 공개는 신인 검색 결과로 받지 않는다.
+_ROOKIE_EXCLUDE = re.compile(
+    r"周年|anniversary|アニバーサリー|新衣装|衣装お披露目|新曲|新アルバム|"
+    r"1st\s*(?:(?:ONE[\s\-–—]?MAN|LIVE)\s*)*TOUR|FIRST\s*TOUR|初ツアー", re.I)
+# 데뷔·신인 근거 (제목)
+_ROOKIE_CORE = re.compile(
+    r"デビュー|Debut|DEBUT|プレデビュー|お披露目|新グループ|結成|初ライブ|"
+    r"1st\s*ONE[\s\-–—]?MAN|1st\s*LIVE|新メンバー|新体制|再始動", re.I)
+# 아이돌 데뷔·신인 공연이라고 특정할 수 있는 강한 문구 (밴드·일반 1st LIVE 오탐 줄이기)
+_ROOKIE_STRONG = re.compile(
+    r"デビューライブ|デビューLIVE|デビュー公演|初ライブ|お披露目ライブ|新グループ|新メンバー|新体制|再始動|"
+    r"1st\s*ONE[\s\-–—]?MAN|1st\s*LIVE|Debut\s*LIVE|Debut\s*Live|DEBUT\s*LIVE|DEBUT\s*ONEMAN|Debut\s*ONEMAN",
+    re.I)
+
+
+def is_rookie_idol(rec: dict, matcher: dict = None, team_names: set = None) -> bool:
+    """신인·데뷔 키워드 검색 결과가 아이돌 라이브인지 — 기존 판별 필터와 데뷔·신인 근거를 함께 본다.
+
+    - 제목에 신인·데뷔 키워드가 있고, 기념(周年)·신衣装·1st TOUR·노이즈가 아니어야 한다.
+    - 출연진(팀 DB) 일치 또는 강한 아이돌/데뷔 문구가 있을 때만 받는다.
+    """
+    title = str(rec.get("title") or "")
+    if not _ROOKIE_CORE.search(title):
+        return False
+    if _ROOKIE_EXCLUDE.search(title) or _NOT_IDOL.search(title) or _GOODS_ONLY.search(title):
+        return False
+    lineup = rec.get("lineup") or []
+    text = title + " " + " ".join(str(x) for x in lineup)
+    if team_names:
+        for nm in team_names:
+            if _team_in_text(nm, text):
+                return True
+    if matcher:
+        if _team_norm_hit(lineup, matcher):
+            return True
+        for nm in (matcher or {}).get("ja") or []:
+            if nm and nm in text:
+                return True
+    return bool(_IDOL_KW.search(text) or _ROOKIE_STRONG.search(title))
+
+
+def _dedupe_keywords(*groups) -> tuple:
+    """키워드 목록을 순서 그대로 합치고 중복만 뺀다(같은 검색을 두 번 보내지 않게)."""
+    seen, out = set(), []
+    for group in groups:
+        for kw in group or ():
+            if kw and kw not in seen:
+                seen.add(kw)
+                out.append(kw)
+    return tuple(out)
+
+
 def _load_team_names() -> set:
     """data/idol_teams.json 의 아이돌 팀명(target_type=idol) 집합 — 출연진 매칭용.
     아티스트·밴드(target_type=artist) 행은 넣지 않는다(록 밴드가 아이돌 이벤트로 새지 않게).
@@ -1917,7 +1973,10 @@ TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "�
                      "FANJ twice", "FANJtwice", "心斎橋FANJ", "アメリカ村FANJ",
                      "梅田BANGBOO", "梅田amHALL", "梅田Zeela", "心斎橋SUNHALL", "心斎橋VARON",
                      "LIVE SQUARE 2nd LINE", "心斎橋ROCKTOWN", "アメリカ村BEYOND", "心斎橋CONPASS", "心斎橋PANHEAD")
-TIGET_KEYWORDS = ("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス") + FANMEET_KEYWORDS
+TIGET_KEYWORDS = (("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス")
+                  + FANMEET_KEYWORDS + ROOKIE_KEYWORDS)
+# TicketDive 검색 키워드 — 지역 + 회장명 + 팬 접촉형 + 신인·데뷔(2026-12-27). 중복 키워드는 한 번만 보낸다.
+TD_SEARCH_KEYWORDS = _dedupe_keywords(TD_KEYWORDS, TD_VENUE_KEYWORDS, FANMEET_KEYWORDS, ROOKIE_KEYWORDS)
 
 # TicketDive 검색만 따로 쓰는 짧은 TTL 캐시. 포털 전체 캐시(12시간)가 신선한 동안에도
 # 판매 공개와 동시에 검색에 올라온 공연을 1시간 안에 잡는다.
@@ -1927,13 +1986,14 @@ TD_SEARCH_TTL_HOURS = 1.0
 
 
 def collect_ticketdive(today: datetime.date, regions, long_horizon: int, team_names: set = None) -> tuple:
-    """TicketDive 검색(SSR JSON) — 지역 키워드 + 회장명(변형 표기 포함) + 팬 접촉형. (records, stats)."""
+    """TicketDive 검색(SSR JSON) — 지역 키워드 + 회장명(변형 표기 포함) + 팬 접촉형 + 신인·데뷔. (records, stats)."""
     st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
     out = []
     if team_names is None:
         team_names = _load_team_names()
+    matcher = _load_team_matcher()
     import urllib.parse as _up
-    for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS + FANMEET_KEYWORDS:
+    for kw in TD_SEARCH_KEYWORDS:
         try:
             text = http_get("https://ticketdive.com/search?q=" + _up.quote(kw), timeout=20)
             got = parse_ticketdive_search(text, today, long_horizon, regions)
@@ -1946,6 +2006,10 @@ def collect_ticketdive(today: datetime.date, regions, long_horizon: int, team_na
                     st["kept"] += 1
                 elif kw in FANMEET_KEYWORDS and is_fanmeet_idol(r, team_names=team_names):
                     # 악수회·사인회·물관회 — 팬 접촉형 키워드만으로는 받지 않고 팀·강한 아이돌 근거가 있을 때만.
+                    out.append(r)
+                    st["kept"] += 1
+                elif kw in ROOKIE_KEYWORDS and is_rookie_idol(r, matcher=matcher, team_names=team_names):
+                    # 신인·데뷔 — 기념(周年)·新衣装·1st TOUR 는 신인 공연이 아니므로 받지 않는다.
                     out.append(r)
                     st["kept"] += 1
         except Exception as exc:  # noqa: BLE001
@@ -2000,6 +2064,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     records = []
     report = {"sources": {}}
     team_names = _load_team_names()
+    matcher = _load_team_matcher()
     last = today + datetime.timedelta(days=long_horizon)
 
     cache_files = {}
@@ -2038,8 +2103,10 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     break
                 for r in got:
                     text2 = r["title"] + " " + " ".join(r.get("lineup") or [])
-                    if is_idol_relevant(text2, team_names) or (kw in FANMEET_KEYWORDS
-                                                               and is_fanmeet_idol(r, team_names=team_names)):
+                    if (is_idol_relevant(text2, team_names) or (kw in FANMEET_KEYWORDS
+                                                               and is_fanmeet_idol(r, team_names=team_names))
+                            or (kw in ROOKIE_KEYWORDS
+                                and is_rookie_idol(r, matcher=matcher, team_names=team_names))):
                         cands.setdefault(r["tigetId"], r)
                 if got and max(x["date"] for x in got) > last.isoformat():
                     break
@@ -2199,7 +2266,6 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     _run("kobe_world", kobe_world, "神戸ワールド記念ホール")
 
     # 4) LivePocket 메인 검색(SSR 카드) + 상세 JSON-LD(24h 캐시·회당 예산)
-    matcher = _load_team_matcher()
     st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0,
           "details_cached": 0, "details_fetched": 0, "details_failed": 0}
     try:
@@ -2228,8 +2294,9 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     break
                 page += 1
         # 악수회·사인회·물관회 등 팬 접촉형 키워드 검색 (2026-12-26 세나님 승인).
+        # 신인·데뷔 키워드(2026-12-27)도 같은 word 검색으로 묻는다 — 요청한 도도부현(大阪·兵庫·京都)만 받는다.
         # word 검색 결과에는 pref 가 다른 도도시가 섎이므로 요청한 pref 와 같은 것만 받는다.
-        for kw in FANMEET_KEYWORDS:
+        for kw in FANMEET_KEYWORDS + ROOKIE_KEYWORDS:
             for pref, pregion in LP_PREFS:
                 url = LP_WORD_SEARCH_URL % (_up.quote(LP_CATEGORY), _up.quote(kw), _up.quote(pref))
                 try:
@@ -2244,7 +2311,8 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 for r in parse_livepocket_search(text, today, long_horizon, pregion):
                     if (r.get("venuePrefecture") or "") != pref:
                         continue
-                    if is_fanmeet_idol(r, matcher=matcher):
+                    if is_fanmeet_idol(r, matcher=matcher) or (
+                            kw in ROOKIE_KEYWORDS and is_rookie_idol(r, matcher=matcher, team_names=team_names)):
                         lp_records.append(r)
                         st["kept"] += 1
                 time.sleep(0.5)

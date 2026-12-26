@@ -1,0 +1,1022 @@
+#!/usr/bin/env python3
+"""오시스테 🌟 이달의 신인 — 데뷔·신멤버·재시동 공연 자동 분류 → data/idol_rookies.json + rookies.html.
+
+- 입력은 data/idol_planner_events.json 의 공개 이벤트(planner 레코드) · data/idol_teams.json(검증된 팀 프로필) ·
+  data/team_videos.json(검증된 대표곡·신작 MV)뿐이다. 신규 수집·외부 요청 없음(크레딧 0).
+- 분류는 **제목 근거만** 쓴다(추정 금지):
+    ① 팀 데뷔 / 1st LIVE (`debut`)  — デビュー / Debut / プレデビュー / 初ライブ / 1st ONE-MAN / 1st LIVE /
+                                     新グループ / 結成 / (일반)お披露目
+    ② 신멤버 공개 / 재시동 (`member_restart`) — 新メンバーお披露目 / 新体制 / 再始動
+       배지: 新メンバー → `new_member`(신멤버/新メンバー), 再始動 → `restart`(재시동/再始動)
+  - 기존 팀의 기념·의상·투어 공개(周年·anniversary·新衣装·1st TOUR·新曲 등)는 뺀다.
+  - 종료된 공연(end < today JST)은 뺀다.
+  - 기간은 오늘 기준 이번 달 + 다음 달(자동 롤링). 시작 월이 그 두 달 안일 때만.
+  - 같은 날짜·같은 팀·같은 회장이 여러 포털에서 들어오면 1장으로 병합한다.
+- KO/JA 두 버전(data-ko/data-ja + assets/landing.js 토글). KO 칸에는 일본어 0건, JA 칸에는 한글 0건.
+- 팀 사진·소개는 data/idol_teams.json 에 검증된 값(profile)이 있을 때만, 대표곡·신작 MV 은 team_videos.json 에
+  있을 때만 표시한다. 없으면 깔끔히 생략.
+- 상·하단에 공연·신인 홍보 PR 신청 배너(ads.html)를 둔다.
+
+표준 라이브러리만 쓴다.
+"""
+from __future__ import annotations
+
+import calendar
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import unicodedata
+
+import oshiste_landing as landing
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JST = datetime.timezone(datetime.timedelta(hours=9))
+
+BASE_URL = "https://oshiste.com/"
+WEBSITE_ID = BASE_URL + "idol-stay.html#website"
+PAGE_FILE = "rookies.html"
+JSON_REL = os.path.join("data", "idol_rookies.json")
+JSON_PATH = os.path.join(BASE, JSON_REL)
+HTML_PATH = os.path.join(BASE, PAGE_FILE)
+PLANNER_PATH = os.path.join(BASE, "data", "idol_planner_events.json")
+TEAMS_PATH = os.path.join(BASE, "data", "idol_teams.json")
+VIDEOS_PATH = os.path.join(BASE, "data", "team_videos.json")
+
+OG_IMAGE = landing.OG_IMAGE
+OG_ALT = landing.OG_ALT
+SITE_NAME = landing.SITE_NAME
+AUTHOR = landing.AUTHOR
+GSC_TOKEN = landing.GSC_TOKEN
+GA_ID = landing.GA_ID
+SITE_DESC = landing.SITE_DESC
+
+TITLE_KO = "오시스테 · 🌟 이달의 신인 — 데뷔·신멤버·재시동 공연"
+TITLE_JA = "推しステ · 🌟 今月の新人 — デビュー・新メンバー・再始動公演"
+DESC_KO = ("이번 달과 다음 달에 데뷔·신멤버 공개·재시동 무대를 갖는 아이돌 신인 그룹 공연을 "
+           "공연 제목 근거로 분류해 모았어요. 회장·티켓 판매 일정·당일권 정보까지 한눈에 확인하세요.")
+DESC_JA = ("今月・来月にデビュー・新メンバー発表・再始動のステージを迎える新人アイドルグループの公演を、"
+           "公演タイトルの根拠だけで分類してまとめました。会場・チケット販売日程・当日券情報まで一目で確認できます。")
+H1_KO = "🌟 이달의 신인"
+H1_JA = "🌟 今月の新人"
+
+JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+
+# --- 분류 규칙 (제목 근거만) ----------------------------------------------------
+# 기존 팀의 기념·의상·투어 공개 — 신인 이벤트가 아니므로 먼저 제외한다.
+_EXCLUDE_RE = re.compile(
+    r"周年|anniversary|アニバーサリー|新衣装|衣装お披露目|新曲|新アルバム|ベストアルバム|"
+    r"1st\s*(?:(?:ONE[\s\-–—]?MAN|LIVE)\s*)*TOUR|1st\s*One[\s\-–—]?Man\s*Tour|FIRST\s*TOUR|初ツアー",
+    re.I,
+)
+# ② 신멤버 공개 / 재시동
+_RESTART_RE = re.compile(r"新メンバーお披露目|新メンバー公開|新体制|再始動")
+# ① 팀 데뷔 / 1st LIVE
+_DEBUT_RE = re.compile(
+    r"デビュー|Debut|DEBUT|プレデビュー|初ライブ|1st\s*ONE[\s\-–—]?MAN|1st\s*LIVE|新グループ|結成|お披露目",
+    re.I,
+)
+_ANY_KW_RE = re.compile("|".join(p.pattern for p in (_RESTART_RE, _DEBUT_RE)), re.I)
+
+# 구분 배지 (KO / JA)
+BADGES = {
+    "debut": ("데뷔", "デビュー"),
+    "new_member": ("신멤버", "新メンバー"),
+    "restart": ("재시동", "再始動"),
+}
+KIND_LABELS = {
+    "debut": ("데뷔", "デビュー"),
+    "member_restart": ("신멤버·재시동", "新メンバー・再始動"),
+}
+
+_SALE_KIND_LABELS = {"lottery": ("추첨", "抽選"), "first": ("선착", "先着"),
+                     "general": ("일반", "一般"), "other": ("판매", "販売")}
+_SALE_STATUS_LABELS = {"open": ("판매 중", "受付中"), "upcoming": ("예정", "開始前"),
+                       "closed": ("마감", "終了")}
+_WALKIN_LABELS = {"ok": ("당일권 가능", "当日券あり"), "ng": ("당일권 없음", "当日券なし")}
+
+_VIDEO_LIVE_KINDS = ("official_live", "official_live_mv")
+
+
+# --------------------------------------------------------------------------- 기본 유틸
+
+def esc(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def pa(ko, ja) -> str:
+    return 'data-ko="%s" data-ja="%s"' % (esc(ko), esc(ja))
+
+
+def _norm(text: str) -> str:
+    """팀·회장 비교용: NFKC 소문자, 문자·숫자(가나·한자·한글 포함)만 남긴다."""
+    s = unicodedata.normalize("NFKC", text or "").lower()
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "", s)
+
+
+def _http_url(value) -> str:
+    u = str(value or "").strip()
+    return u if u.startswith(("https://", "http://")) else ""
+
+
+# --------------------------------------------------------------------------- 기간 창
+
+def window_months(today: datetime.date):
+    """오늘 기준 이번 달·다음 달 → (["YYYY-MM", "YYYY-MM"], 시작일, 종료일)."""
+    y, m = today.year, today.month
+    first_key = "%04d-%02d" % (y, m)
+    ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+    next_key = "%04d-%02d" % (ny, nm)
+    from_date = datetime.date(y, m, 1)
+    to_date = datetime.date(ny, nm, calendar.monthrange(ny, nm)[1])
+    return [first_key, next_key], from_date, to_date
+
+
+def month_key_label(key: str):
+    """'2026-12' → ('2026.12', '2026年12月')."""
+    y, m = int(key[:4]), int(key[5:7])
+    return "%d.%d" % (y, m), "%d年%d月" % (y, m)
+
+
+# --------------------------------------------------------------------------- 분류 · 팀 · 중복
+
+def classify_title(title: str):
+    """제목 → {"kind", "badge", "keyword"} 또는 None. 기념·의상·투어 공개는 먼저 제외."""
+    t = str(title or "").strip()
+    if not t or _EXCLUDE_RE.search(t):
+        return None
+    m = _RESTART_RE.search(t)
+    if m:
+        kw = m.group(0)
+        badge = "restart" if "再始動" in kw else "new_member"
+        return {"kind": "member_restart", "badge": badge, "keyword": kw}
+    m = _DEBUT_RE.search(t)
+    if m:
+        return {"kind": "debut", "badge": "debut", "keyword": m.group(0)}
+    return None
+
+
+def team_index(teams_doc):
+    """(teams_by_key, name_pairs) — teams_by_key: 정규화 이름 → row, name_pairs: 긴 이름부터."""
+    by_key, pairs = {}, {}
+    for row in ((teams_doc or {}).get("teams") or []):
+        if not isinstance(row, dict):
+            continue
+        nm = str(row.get("name") or "").strip()
+        key = _norm(nm)
+        if not key:
+            continue
+        by_key.setdefault(key, row)
+        pairs[key] = (key, nm)
+        ko = str(row.get("nameKo") or "").strip()
+        kko = _norm(ko)
+        if kko and kko not in pairs:
+            pairs[kko] = (key, nm)
+    ordered = sorted(pairs.items(), key=lambda kv: (-len(kv[0]), kv[0]))
+    return by_key, ordered
+
+
+def extract_team(title: str, pairs):
+    """제목에서 팀을 찾는다 — 팀 DB 이름 일치 우선(긴 것부터, 먼저 나오는 것), 없으면 키워드 앞 토큰."""
+    t = str(title or "")
+    tn = _norm(t)
+    best = None
+    for norm_name, (key, nm) in pairs:
+        if len(norm_name) < 2:
+            continue
+        idx = tn.find(norm_name)
+        if idx < 0:
+            continue
+        cand = (idx, -len(norm_name), key, nm)
+        if best is None or cand < best:
+            best = cand
+    if best:
+        return best[3], best[2]
+    # 폴백: 첫 분류 키워드 앞 토큰 (예: 'G.O.A.T. 1st ONE-MAN LIVE' → G.O.A.T. · '【大阪公演】ケセラブルー …' → ケセラブルー)
+    m = _ANY_KW_RE.search(t)
+    prefix = t[:m.start()] if m else t
+    prefix = re.sub(r"^\s*【[^】]{1,24}】\s*", "", prefix)
+    prefix = re.sub(r"^\s*[『「（(\[]\s*", "", prefix).strip()
+    prefix = re.sub(r"[\s\-–—~〜・:：/]+$", "", prefix)
+    parts = prefix.split()
+    token = parts[0] if parts else prefix
+    token = token.strip("『』「」【】[]()（）<>《》")
+    return token, _norm(token)
+
+
+def _same_venue(a: str, b: str) -> bool:
+    """같은 회장으로 볼지 — 정규화 문자열이 같거나, 한쪽이 다른 쪽을 포함(4자 이상)."""
+    ka, kb = _norm(a), _norm(b)
+    if not ka or not kb:
+        return ka == kb
+    if ka == kb:
+        return True
+    short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb, ka)
+    return len(short) >= 4 and short in long_
+
+
+def _rec_score(rec: dict):
+    """병합 대표 선정 — 정보가 많은 쪽(티켓 판매 일정·티켓 링크·시간·상세·가격)."""
+    timed = bool(str(rec.get("timeKo") or "").strip()) and "확인" not in str(rec.get("timeKo") or "")
+    return (
+        1 if rec.get("ticketSales") else 0,
+        1 if rec.get("ticketUrl") else 0,
+        1 if timed else 0,
+        1 if rec.get("detailUrl") else 0,
+        1 if rec.get("priceJpy") is not None else 0,
+    )
+
+
+_FILL_FIELDS = ("ticketSales", "ticketUrl", "detailUrl", "map", "walkIn", "walkInNoteKo", "walkInNoteJa",
+                "timeKo", "timeJa", "t0", "t1", "priceJpy", "validFrom", "saleStart", "saleEnd")
+
+
+def dedupe_rookies(records: list):
+    """같은 날짜 · 같은 팀 · 같은 회장 → 1건으로 병합(정보 많은 레코드 우선, 빈 칸은 다른 포털 값으로 보충)."""
+    groups = []  # list of list[dict]
+    for rec in records:
+        placed = None
+        for g in groups:
+            head = g[0]
+            if (head.get("start") == rec.get("start") and head.get("end") == rec.get("end")
+                    and head.get("teamKey") == rec.get("teamKey")
+                    and _same_venue(head.get("venueJa") or "", rec.get("venueJa") or "")):
+                placed = g
+                break
+        if placed is None:
+            groups.append([rec])
+        else:
+            placed.append(rec)
+    merged = []
+    for g in groups:
+        order = sorted(g, key=lambda r: (tuple(-x for x in _rec_score(r)), str(r.get("id") or "")))
+        primary = dict(order[0])
+        for other in order[1:]:
+            for k in _FILL_FIELDS:
+                if primary.get(k) in (None, "", [], {}):
+                    if other.get(k) not in (None, "", [], {}):
+                        primary[k] = other[k]
+        primary["mergedIds"] = sorted(str(r.get("id") or "") for r in g)
+        merged.append(primary)
+    merged.sort(key=lambda r: (str(r.get("start") or ""), str(r.get("t0") or "99:99"),
+                               str(r.get("teamKey") or ""), str(r.get("id") or "")))
+    return merged
+
+
+def _clean_sales(sales):
+    out = []
+    for s in sales or []:
+        if not isinstance(s, dict):
+            continue
+        kind = str(s.get("kind") or "other")
+        fb_ko, fb_ja = _SALE_KIND_LABELS.get(kind, _SALE_KIND_LABELS["other"])
+        lko = str(s.get("labelKo") or "").strip()
+        lja = str(s.get("labelJa") or "").strip()
+        if not lko or not lja or JA_RE.search(lko) or HANGUL_RE.search(lja):
+            lko, lja = fb_ko, fb_ja
+        row = {"labelKo": lko, "labelJa": lja, "kind": kind,
+               "start": str(s.get("start") or ""), "end": str(s.get("end") or ""),
+               "status": str(s.get("status") or "")}
+        out.append(row)
+    return out
+
+
+def _sale_dt(value: str) -> str:
+    """'2027-01-16T15:30+09:00' → '2027/1/16 15:30' (시각 없으면 날짜만)."""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    day, _, rest = raw.partition("T")
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+        return ""
+    d = datetime.date.fromisoformat(day)
+    txt = "%d/%d/%d" % (d.year, d.month, d.day)
+    hm = re.match(r"^(\d{2}):(\d{2})", rest)
+    if hm:
+        txt += " %s:%s" % (hm.group(1), hm.group(2))
+    return txt
+
+
+def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc, base_dir: str = BASE):
+    """planner 이벤트 → (doc, events). doc 은 data/idol_rookies.json 으로 저장할 공개 문서."""
+    months, win_from, win_to = window_months(today)
+    month_set = set(months)
+    today_iso = today.isoformat()
+    from_iso, to_iso = win_from.isoformat(), win_to.isoformat()
+
+    by_key, pairs = team_index(teams_doc)
+    videos = {}
+    for v in ((videos_doc or {}).get("teams") or []):
+        if not isinstance(v, dict):
+            continue
+        key = str(v.get("teamKey") or "").strip()
+        url = _http_url(v.get("url"))
+        if not key or not url or v.get("verified") is not True or key in videos:
+            continue
+        if "youtube.com" not in url and "youtu.be" not in url:
+            continue
+        videos[key] = {"url": url, "videoKind": str(v.get("videoKind") or ""),
+                       "title": str(v.get("title") or "")}
+
+    candidates = []
+    for ev in planner_events or []:
+        if not isinstance(ev, dict):
+            continue
+        title_ja = str(ev.get("artistJa") or "").strip()
+        title_ko = str(ev.get("artistKo") or "").strip()
+        cls = classify_title(title_ja or title_ko)
+        if not cls:
+            continue
+        start = str(ev.get("start") or "")[:10]
+        end = str(ev.get("end") or start)[:10]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", start) or not re.match(r"^\d{4}-\d{2}-\d{2}$", end):
+            continue
+        if end < today_iso:                      # 끝난 공연 제외
+            continue
+        if start > to_iso or end < from_iso:     # 이번 달~다음 달 밖 제외
+            continue
+        month = start[:7]
+        if month not in month_set:
+            continue
+        team_name, team_key = extract_team(title_ja or title_ko, pairs)
+        rec = {
+            "id": str(ev.get("id") or ""),
+            "kind": cls["kind"],
+            "badge": cls["badge"],
+            "keyword": cls["keyword"],
+            "titleKo": title_ko or title_ja,
+            "titleJa": title_ja or title_ko,
+            "team": team_name,
+            "teamKey": team_key,
+            "start": start,
+            "end": end,
+            "month": month,
+            "timeKo": str(ev.get("timeKo") or ""),
+            "timeJa": str(ev.get("timeJa") or ev.get("timeKo") or ""),
+            "t0": str(ev.get("t0") or ""),
+            "venueKo": str(ev.get("venueKo") or ""),
+            "venueJa": str(ev.get("venueJa") or ev.get("venueKo") or ""),
+        }
+        mp = str(ev.get("map") or "")
+        if mp.startswith("https://"):
+            rec["map"] = mp
+        for key in ("detailUrl", "ticketUrl"):
+            u = _http_url(ev.get(key))
+            if u:
+                rec[key] = u
+        sales = _clean_sales(ev.get("ticketSales"))
+        if sales:
+            rec["ticketSales"] = sales
+        walk = str(ev.get("walkIn") or "unknown").strip().lower()
+        rec["walkIn"] = walk if walk in ("ok", "ng") else "unknown"
+        if rec["walkIn"] in ("ok", "ng"):
+            nko, nja = str(ev.get("walkInNoteKo") or "").strip(), str(ev.get("walkInNoteJa") or "").strip()
+            if nko and nja and not JA_RE.search(nko) and not HANGUL_RE.search(nja):
+                rec["walkInNoteKo"], rec["walkInNoteJa"] = nko, nja
+        if isinstance(ev.get("priceJpy"), int) and not isinstance(ev.get("priceJpy"), bool) and ev.get("priceJpy") > 0:
+            rec["priceJpy"] = ev["priceJpy"]
+        for key in ("validFrom", "saleStart", "saleEnd"):
+            if ev.get(key):
+                rec[key] = str(ev.get(key))
+        candidates.append(rec)
+
+    events = dedupe_rookies(candidates)
+
+    for rec in events:
+        row = by_key.get(rec.get("teamKey")) or {}
+        profile = {}
+        photo = str(row.get("photo") or "").strip()
+        if photo:
+            if photo.startswith(("https://", "http://")):
+                profile["photo"] = photo
+            elif photo.startswith("assets/") and os.path.isfile(os.path.join(base_dir, photo)):
+                profile["photo"] = photo
+        bio_ko = str(row.get("bio") or "").strip()
+        bio_ja = str(row.get("bioJa") or "").strip()
+        if bio_ko and bio_ja and not JA_RE.search(bio_ko) and not HANGUL_RE.search(bio_ja):
+            profile["bioKo"], profile["bioJa"] = bio_ko, bio_ja
+        if profile:
+            rec["teamProfile"] = profile
+        vid = videos.get(rec.get("teamKey"))
+        if vid:
+            rec["video"] = dict(vid)
+
+    by_month = {m: sum(1 for e in events if e["month"] == m) for m in months}
+    doc = {
+        "schema": 1,
+        "generatedAt": "",
+        "today": today_iso,
+        "note": ("이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). "
+                 "기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. "
+                 "같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합."),
+        "window": {"months": months, "from": from_iso, "to": to_iso},
+        "counts": {
+            "total": len(events),
+            "debut": sum(1 for e in events if e["kind"] == "debut"),
+            "member_restart": sum(1 for e in events if e["kind"] == "member_restart"),
+            "new_member": sum(1 for e in events if e["badge"] == "new_member"),
+            "restart": sum(1 for e in events if e["badge"] == "restart"),
+            "byMonth": by_month,
+        },
+        "events": events,
+    }
+    return doc, events
+
+
+# --------------------------------------------------------------------------- HTML
+
+_RK_STYLE = """
+    /* 🌟 이달의 신인 전용 — 랜딩 공용 토큰/헤더/푸터(landing.css) 위에 카드만 얹는다 */
+    .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
+    .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rk-tab, .rk-kind {
+      display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px;
+      border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
+      white-space: nowrap;
+    }
+    .rk-tab.on, .rk-kind.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
+    .rk-list { display: grid; gap: 12px; margin: 0 0 14px; }
+    .rk-card {
+      background: var(--bg-elev); border: 1.5px solid var(--line); border-radius: 18px;
+      padding: 12px 14px; box-shadow: var(--shadow-sm); min-width: 0;
+    }
+    .rk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .rk-badge {
+      display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px;
+      font-size: 11px; font-weight: 800; line-height: 1.2; color: #fff; white-space: nowrap;
+    }
+    .rk-badge.debut { background: linear-gradient(135deg, #f2789b 0%, #ff9a6b 100%); }
+    .rk-badge.new_member { background: linear-gradient(135deg, #4e9c86 0%, #68c3a8 100%); }
+    .rk-badge.restart { background: linear-gradient(135deg, #7a6bb5 0%, #a58bd6 100%); }
+    .rk-date { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent-strong); }
+    .rk-dday {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--mint-strong);
+      background: var(--mint-soft); border: 1px solid var(--mint); border-radius: 999px; padding: 2px 8px;
+    }
+    .rk-body { display: flex; gap: 12px; align-items: flex-start; }
+    .rk-thumb { flex: 0 0 76px; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--bg-soft); border: 1px solid var(--line); }
+    .rk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rk-main { flex: 1 1 auto; min-width: 0; }
+    .rk-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+    .rk-bio { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .rk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink); }
+    .rk-venue { font-weight: 800; }
+    .rk-time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .rk-ticket { display: grid; gap: 4px; margin: 10px 0 0; padding: 8px 10px; border-radius: 12px; background: var(--bg-soft); border: 1px dashed var(--line); }
+    .rk-sale-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11.5px; }
+    .rk-sale-label { font-weight: 800; color: var(--ink); }
+    .rk-sale-status { border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 800; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+    .rk-sale-status.open { color: var(--mint-strong); border-color: var(--mint); background: var(--mint-soft); }
+    .rk-sale-status.upcoming { color: var(--amber-strong); border-color: #FFD3A6; background: var(--amber-soft); }
+    .rk-sale-status.closed { color: var(--muted); }
+    .rk-sale-time { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .rk-walkin { justify-self: start; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+    .rk-walkin.ok { color: var(--mint-strong); background: var(--mint-soft); border: 1px solid var(--mint); }
+    .rk-walkin.ng { color: #b42318; background: #FDECEC; border: 1px solid #F5C2C0; }
+    .rk-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .rk-link {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink); font-size: 11.5px; font-weight: 800;
+      text-decoration: none; white-space: nowrap;
+    }
+    .rk-link.ticket { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
+    .rk-link.map { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
+    .rk-link.mv { border-color: #d6c8f0; background: #f5efff; color: #5b4694; }
+    .rk-empty { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); padding: 18px 0; }
+    .rk-note { margin: 4px 0 12px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+    .rk-note p { margin: 0 0 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 420px) {
+      .rk-thumb { flex-basis: 64px; width: 64px; height: 64px; }
+      .rk-title { font-size: 15px; }
+    }
+""".strip()
+
+
+def _pr_banner_html(anchor_id: str) -> str:
+    return (
+        '<a class="pr-banner" id="%s" href="ads.html" data-aria-ko="공연·신인 홍보 신청" '
+        'data-aria-ja="公演・新人PR申込" aria-label="공연·신인 홍보 신청">'
+        '<span class="pr-badge" %s>PR · 홍보</span>'
+        '<span class="pr-title" %s>신인 그룹 데뷔·공연 홍보 신청 — 이달의 신인 페이지에 실어 드립니다</span>'
+        '<span class="pr-cta" %s>신청하기 →</span>'
+        '</a>'
+    ) % (
+        esc(anchor_id),
+        pa("PR · 홍보", "PR · 広告"),
+        pa("신인 그룹 데뷔·공연 홍보 신청 — 이달의 신인 페이지에 실어 드립니다",
+           "新人グループのデビュー・公演PR受付 — 今月の新人ページに掲載します"),
+        pa("신청하기 →", "申し込む →"),
+    )
+
+
+def _hero_meta_html(current: str = PAGE_FILE) -> str:
+    links = (
+        ("idol-stay.html", "🎤 공연 일정", "🎤 公演日程"),
+        ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
+        ("planner.html", "🗓️ 내 원정", "🗓️ 参戦予定"),
+        ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
+        ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+        (PAGE_FILE, H1_KO, H1_JA),
+    )
+    out = []
+    for href, ko, ja in links:
+        cur = ' aria-current="page"' if href == current else ""
+        out.append('<a class="hero-board" href="%s"%s %s>%s</a>' % (esc(href), cur, pa(ko, ja), esc(ko)))
+    return "".join(out)
+
+
+_FOOTER_LINKS = (
+    ("idol-stay.html", "🎤 공연 일정·숙소", "🎤 公演日程・宿泊"),
+    ("planner.html", "🗓️ 내 원정 플래너", "🗓️ 参戦予定プランナー"),
+    ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
+    ("top.html", "🔥 주목 공연 TOP 10", "🔥 注目公演TOP10"),
+    ("board.html", "🎟️ 정가양도·동행 게시판", "🎟️ 定価譲渡・同行 掲示板"),
+    ("shop.html", "🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
+    ("groupbuy.html", "🎂 생일·기념일 공동구매", "🎂 生誕祭・記念日 共同購入"),
+    ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+    ("ads.html", "📣 광고·홍보·배너", "📣 広告・PR・バナー"),
+    ("oshi-board.html", "👑 오시 게시판", "👑 推し掲示板"),
+    ("legal.html", "📄 이용약관·개인정보", "📄 利用規約・プライバシー"),
+)
+
+
+def _footer_html() -> str:
+    links = "".join(
+        '<a class="btn-prompt secondary" href="%s" %s>%s</a>' % (esc(href), pa(ko, ja), esc(ko))
+        for href, ko, ja in _FOOTER_LINKS
+    )
+    return (
+        '<section class="footer-card">'
+        '<div class="footer-links">%s</div>'
+        '<div class="footer-legal">'
+        '<a href="legal.html#terms" %s>이용약관</a><span> · </span>'
+        '<a href="legal.html#privacy" %s>개인정보</a><span> · </span>'
+        '<a href="legal.html#tokushoho" %s>특상법</a>'
+        '</div>'
+        '</section>'
+    ) % (
+        links,
+        pa("이용약관", "利用規約"), pa("개인정보", "プライバシー"), pa("특상법", "特商法"),
+    )
+
+
+def _head_html(jsonld_script: str) -> str:
+    page_url = BASE_URL + PAGE_FILE
+    return (
+        '<!DOCTYPE html>\n'
+        '<html lang="ko" data-lang="ko">\n'
+        '<head>\n'
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '  <meta name="theme-color" content="#F2789B">\n'
+        '  <title>%s</title>\n'
+        '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
+        '  <link rel="manifest" href="manifest.webmanifest">\n'
+        '  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">\n'
+        '  <meta property="og:title" content="%s">\n'
+        '  <meta property="og:description" content="%s">\n'
+        '  <meta property="og:image" content="%s">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        '  <meta property="og:image:alt" content="%s">\n'
+        '  <meta name="description" content="%s">\n'
+        '  <meta name="robots" content="index,follow">\n'
+        '  <link rel="canonical" href="%s">\n'
+        '  <meta property="og:type" content="website">\n'
+        '  <meta property="og:url" content="%s">\n'
+        '  <meta property="og:site_name" content="%s">\n'
+        '  <meta property="og:locale" content="ko_KR">\n'
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+        '  <meta name="twitter:image" content="%s">\n'
+        '  <meta name="twitter:image:alt" content="%s">\n'
+        '  <meta property="og:locale:alternate" content="ja_JP">\n'
+        '  <meta name="twitter:title" content="%s">\n'
+        '  <meta name="twitter:description" content="%s">\n'
+        '  <meta name="author" content="%s">\n'
+        '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <!-- OSHISTE_ROOKIES_JSONLD_START -->\n'
+        '  %s\n'
+        '  <!-- OSHISTE_ROOKIES_JSONLD_END -->\n'
+        '  <meta name="google-site-verification" content="%s" />\n'
+        '  <!-- Google tag (gtag.js) -->\n'
+        '  <script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+        '  <script type="text/javascript">\n'
+        '  window.dataLayer = window.dataLayer || [];\n'
+        '  function gtag(){dataLayer.push(arguments);}\n'
+        "  gtag('js', new Date());\n"
+        "  gtag('config', '%s');\n"
+        '  </script>\n'
+        '  <style>\n%s\n  </style>\n'
+        '</head>\n'
+    ) % (
+        esc(TITLE_KO), esc(TITLE_KO), esc(DESC_KO), OG_IMAGE, OG_ALT, esc(DESC_KO), page_url, page_url,
+        SITE_NAME, OG_IMAGE, OG_ALT, esc(TITLE_KO), esc(DESC_KO), AUTHOR,
+        jsonld_script, GSC_TOKEN, GA_ID, GA_ID, _RK_STYLE,
+    )
+
+
+def _jsonld_script(doc) -> str:
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    return '<script type="application/ld+json">' + text + "</script>"
+
+
+def _build_jsonld(events: list) -> str:
+    page_url = BASE_URL + PAGE_FILE
+    website = {
+        "@type": "WebSite", "@id": WEBSITE_ID, "name": "오시스테 (Oshiste)",
+        "alternateName": ["오시스테", "推しステ", "Oshiste"],
+        "url": BASE_URL + "idol-stay.html", "inLanguage": ["ko", "ja"], "description": SITE_DESC,
+    }
+    webpage = {
+        "@type": "CollectionPage", "@id": page_url + "#webpage", "url": page_url,
+        "name": TITLE_KO, "description": DESC_KO, "inLanguage": "ko",
+        "isPartOf": {"@id": WEBSITE_ID}, "breadcrumb": {"@id": page_url + "#breadcrumb"},
+        "mainEntity": {"@id": page_url + "#events"},
+    }
+    crumb = {
+        "@type": "BreadcrumbList", "@id": page_url + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "오시스테", "item": BASE_URL + "idol-stay.html"},
+            {"@type": "ListItem", "position": 2, "name": H1_KO, "item": page_url},
+        ],
+    }
+    elements = []
+    for i, ev in enumerate(events, 1):
+        # 루키 레코드는 titleKo/titleJa 를 쓰므로 landing.build_music_event 가 읽는 planner 필드로 맞춰 넘긴다.
+        shim = dict(ev)
+        shim["artistKo"] = ev.get("titleKo") or ev.get("titleJa") or ""
+        shim["tourKo"] = ""
+        shim["tourJa"] = ""
+        node = landing.build_music_event(shim)
+        node["@id"] = page_url + "#event-" + str(ev.get("id") or i)
+        elements.append({"@type": "ListItem", "position": i, "item": node})
+    item_list = {
+        "@type": "ItemList", "@id": page_url + "#events", "name": H1_KO,
+        "numberOfItems": len(elements), "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": elements,
+    }
+    return _jsonld_script({"@context": "https://schema.org", "@graph": [website, webpage, crumb, item_list]})
+
+
+def _dday_label(start: str, today: datetime.date) -> str:
+    try:
+        d = datetime.date.fromisoformat(start)
+    except ValueError:
+        return ""
+    days = (d - today).days
+    if days == 0:
+        return "D-DAY"
+    return ("D-%d" % days) if days > 0 else ("D+%d" % (-days))
+
+
+def _video_label(kind: str):
+    if kind in _VIDEO_LIVE_KINDS:
+        return "🎬 공식 라이브 영상 보기 ↗", "🎬 公式ライブ映像を見る ↗"
+    return "🎬 대표곡·신작 MV 보기 ↗", "🎬 代表曲・新作MVを見る ↗"
+
+
+def render_card(ev: dict, today: datetime.date) -> str:
+    ko, ja = KIND_LABELS.get(ev.get("kind") or "", ("신인", "新人"))
+    bko, bja = BADGES.get(ev.get("badge") or "", ("신인", "新人"))
+    parts = []
+    parts.append('<article class="rk-card" data-rk-card data-id="%s" data-kind="%s" data-badge="%s" '
+                 'data-month="%s" data-date="%s" data-team="%s">' % (
+                     esc(ev.get("id")), esc(ev.get("kind")), esc(ev.get("badge")),
+                     esc(ev.get("month")), esc(ev.get("start")), esc(ev.get("teamKey"))))
+    parts.append('<div class="rk-head">')
+    parts.append('<span class="rk-badge %s" %s>%s</span>' % (
+        esc(ev.get("badge")), pa(bko, bja), esc(bko)))
+    parts.append('<span class="rk-date" %s>%s</span>' % (
+        pa(landing.fmt_date_ko(ev.get("start")), landing.fmt_date_ja(ev.get("start"))),
+        esc(landing.fmt_date_ko(ev.get("start")))))
+    dd = _dday_label(ev.get("start") or "", today)
+    if dd:
+        parts.append('<span class="rk-dday">%s</span>' % esc(dd))
+    parts.append('</div>')
+
+    profile = ev.get("teamProfile") or {}
+    photo = str(profile.get("photo") or "")
+    parts.append('<div class="rk-body">')
+    if photo:
+        parts.append('<div class="rk-thumb"><img class="rk-photo" src="%s" alt="팀 사진" '
+                     'data-alt-ko="팀 사진" data-alt-ja="グループ写真" loading="lazy"></div>' % esc(photo))
+    parts.append('<div class="rk-main">')
+    parts.append('<h3 class="rk-title" %s>%s</h3>' % (
+        pa(ev.get("titleKo") or ev.get("titleJa"), ev.get("titleJa") or ev.get("titleKo")),
+        esc(ev.get("titleKo") or ev.get("titleJa"))))
+    if profile.get("bioKo") and profile.get("bioJa"):
+        parts.append('<p class="rk-bio" %s>%s</p>' % (
+            pa(profile["bioKo"], profile["bioJa"]), esc(profile["bioKo"])))
+    parts.append('<div class="rk-meta">')
+    if ev.get("venueKo") or ev.get("venueJa"):
+        parts.append('<span class="rk-venue" %s>%s</span>' % (
+            pa(ev.get("venueKo") or ev.get("venueJa"), ev.get("venueJa") or ev.get("venueKo")),
+            esc(ev.get("venueKo") or ev.get("venueJa"))))
+    if str(ev.get("map") or "").startswith("https://"):
+        parts.append('<a class="rk-link map" href="%s" target="_blank" rel="noopener" %s>'
+                     '📍 지도</a>' % (esc(ev["map"]), pa("📍 지도", "🗺️ Googleマップ")))
+    tko = str(ev.get("timeKo") or "").strip()
+    tja = str(ev.get("timeJa") or tko).strip()
+    if tko or tja:
+        parts.append('<span class="rk-time" %s>%s</span>' % (
+            pa(tko or tja, tja or tko), esc(tko or tja)))
+    parts.append('</div>')  # rk-meta
+    parts.append('</div>')  # rk-main
+    parts.append('</div>')  # rk-body
+
+    sales = ev.get("ticketSales") or []
+    walk = str(ev.get("walkIn") or "unknown")
+    if sales or walk in ("ok", "ng"):
+        parts.append('<div class="rk-ticket">')
+        for s in sales:
+            st = str(s.get("status") or "")
+            st_ko, st_ja = _SALE_STATUS_LABELS.get(st, ("", ""))
+            s_ko, s_ja = _sale_dt(s.get("start")), _sale_dt(s.get("end"))
+            if s_ko and s_ja:
+                span = "%s ~ %s" % (s_ko, s_ja)
+            elif s_ko:
+                span = "%s ~" % s_ko
+            elif s_ja:
+                span = "~ %s" % s_ja
+            else:
+                continue
+            parts.append('<div class="rk-sale-row">'
+                         '<span class="rk-sale-label" %s>%s</span>%s'
+                         '<span class="rk-sale-time">%s</span></div>' % (
+                             pa(s.get("labelKo") or "", s.get("labelJa") or ""), esc(s.get("labelKo") or ""),
+                             ('<span class="rk-sale-status %s" %s>%s</span>' % (esc(st), pa(st_ko, st_ja), esc(st_ko))
+                              if st in _SALE_STATUS_LABELS else ""),
+                             esc(span)))
+        if walk in ("ok", "ng"):
+            wko, wja = _WALKIN_LABELS[walk]
+            nko, nja = str(ev.get("walkInNoteKo") or "").strip(), str(ev.get("walkInNoteJa") or "").strip()
+            if nko and nja:
+                wko, wja = "%s · %s" % (wko, nko), "%s・%s" % (wja, nja)
+            parts.append('<span class="rk-walkin %s" data-rk-walkin="%s" %s>%s</span>' % (
+                esc(walk), esc(walk), pa(wko, wja), esc(wko)))
+        parts.append('</div>')
+
+    links = []
+    vid = ev.get("video") or {}
+    if str(vid.get("url") or "").startswith("https://"):
+        vko, vja = _video_label(str(vid.get("videoKind") or ""))
+        links.append('<a class="rk-link mv" href="%s" target="_blank" rel="noopener" %s>%s</a>' % (
+            esc(vid["url"]), pa(vko, vja), esc(vko)))
+    turl = str(ev.get("ticketUrl") or "")
+    if turl.startswith(("https://", "http://")):
+        links.append('<a class="rk-link ticket" href="%s" target="_blank" rel="noopener" %s>'
+                     '🎫 티켓 보기 ↗</a>' % (esc(turl), pa("🎫 티켓 보기 ↗", "🎫 チケットを見る ↗")))
+    durl = str(ev.get("detailUrl") or "")
+    if durl.startswith(("https://", "http://")) and durl != turl:
+        links.append('<a class="rk-link detail" href="%s" target="_blank" rel="noopener" %s>'
+                     '상세 정보 ↗</a>' % (esc(durl), pa("상세 정보 ↗", "詳細情報 ↗")))
+    if links:
+        parts.append('<div class="rk-links">%s</div>' % "".join(links))
+
+    parts.append('</article>')
+    return "".join(parts)
+
+
+def render_html(doc: dict, today: datetime.date) -> str:
+    events = doc.get("events") or []
+    counts = doc.get("counts") or {}
+    months = (doc.get("window") or {}).get("months") or []
+    by_month = counts.get("byMonth") or {}
+    m1_ko, m1_ja = month_key_label(months[0]) if len(months) > 0 else ("", "")
+    m2_ko, m2_ja = month_key_label(months[1]) if len(months) > 1 else ("", "")
+    win_ko = "%s~%s" % (m1_ko, m2_ko) if m2_ko else m1_ko
+    win_ja = "%s〜%s" % (m1_ja, m2_ja) if m2_ja else m1_ja
+    sub_ko = "이번 달·다음 달(%s) 데뷔·신멤버·재시동 공연 %d건 · %s 기준" % (
+        win_ko, counts.get("total", 0), landing.fmt_date_ko(today.isoformat()))
+    sub_ja = "今月・来月（%s）のデビュー・新メンバー・再始動公演%d件・%s時点" % (
+        win_ja, counts.get("total", 0), landing.fmt_date_ja(today.isoformat()))
+
+    stats = (
+        ("전체", "すべて", counts.get("total", 0)),
+        ("데뷔", "デビュー", counts.get("debut", 0)),
+        ("신멤버·재시동", "新メンバー・再始動", counts.get("member_restart", 0)),
+    )
+    stat_cards = "".join(
+        '<div class="stat-card"><span class="stat-k" %s>%s</span>'
+        '<span class="stat-v">%d</span><span class="stat-u" %s>%s</span></div>'
+        % (pa(k_ko, k_ja), esc(k_ko), val, pa("건", "件"), esc("건"))
+        for k_ko, k_ja, val in stats
+    )
+    stat_row = ('<section class="stat-row rk-stats" data-aria-ko="건수" data-aria-ja="件数" '
+                'aria-label="건수">%s</section>' % stat_cards)
+
+    tabs = ['<button class="rk-tab on" type="button" role="tab" aria-selected="true" '
+            'data-rk-month-tab="all" %s>전체</button>' % pa("전체", "すべて")]
+    if len(months) > 0:
+        c = by_month.get(months[0], 0)
+        tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
+                    'data-rk-month-tab="%s" %s>%s</button>' % (
+                        esc(months[0]),
+                        pa("이번 달 · %s (%d건)" % (m1_ko, c), "今月・%s（%d件）" % (m1_ja, c)),
+                        esc("이번 달 · %s (%d건)" % (m1_ko, c))))
+    if len(months) > 1:
+        c = by_month.get(months[1], 0)
+        tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
+                    'data-rk-month-tab="%s" %s>%s</button>' % (
+                        esc(months[1]),
+                        pa("다음 달 · %s (%d건)" % (m2_ko, c), "来月・%s（%d件）" % (m2_ja, c)),
+                        esc("다음 달 · %s (%d건)" % (m2_ko, c))))
+    kinds = [
+        '<button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all" %s>전체</button>'
+        % pa("전체", "すべて"),
+        '<button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="debut" %s>데뷔</button>'
+        % pa("데뷔", "デビュー"),
+        '<button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="member_restart" %s>'
+        '신멤버·재시동</button>' % pa("신멤버·재시동", "新メンバー・再始動"),
+    ]
+    controls = (
+        '<section class="rk-controls" data-aria-ko="월·구분 필터" data-aria-ja="月・区分フィルター" '
+        'aria-label="월·구분 필터">'
+        '<div class="rk-tabs" role="tablist" data-aria-ko="월 선택" data-aria-ja="月を選択" '
+        'aria-label="월 선택">%s</div>'
+        '<div class="rk-kinds" role="group" data-aria-ko="구분" data-aria-ja="区分" aria-label="구분">%s</div>'
+        '</section>' % ("".join(tabs), "".join(kinds))
+    )
+
+    cards = "".join(render_card(ev, today) for ev in events)
+    empty_hidden = " hidden" if events else ""
+    empty = ('<p class="rk-empty" id="rk-empty"%s %s>조건에 맞는 신인 공연이 없어요.</p>'
+             % (empty_hidden, pa("조건에 맞는 신인 공연이 없어요.", "条件に合う新人公演がありません。")))
+
+    total = counts.get("total", 0)
+    sec_head = (
+        '<div class="sec-head"><h2 class="sec-title" id="h-rookies" %s>이번 달·다음 달 신인 공연</h2>'
+        '<span class="sec-count" %s>%s</span></div>'
+        '<p class="sec-sub" %s>공연 제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 날짜순으로 보여줘요. '
+        '상세·티켓은 공식 페이지에서 확인해 주세요.</p>'
+    ) % (
+        pa("이번 달·다음 달 신인 공연", "今月・来月の新人公演"),
+        pa("%d건" % total, "%d件" % total),
+        esc("%d건" % total),
+        pa("공연 제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 날짜순으로 보여줘요. 상세·티켓은 공식 페이지에서 확인해 주세요.",
+           "公演タイトルにデビュー・新メンバー・再始動のキーワードがある公演だけを日付順に表示します。詳細・チケットは公式ページでご確認ください。"),
+    )
+
+    notes = (
+        '<section class="rk-note">'
+        '<p %s>제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 담았어요. 기존 팀의 기념일·신의상·1st TOUR 공개는 뺐어요.</p>'
+        '<p %s>끝난 공연은 자동으로 빠지고, 이번 달과 다음 달 공연을 매일 새로 분류해요.</p>'
+        '<p %s>팀 사진·소개·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.</p>'
+        '</section>'
+    ) % (
+        pa("제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 담았어요. 기존 팀의 기념일·신의상·1st TOUR 공개는 뺐어요.",
+           "タイトルに「デビュー」「新メンバー」「再始動」などのキーワードがある公演だけを掲載。既存グループの周年・新衣装・1st TOUR は除外しています。"),
+        pa("끝난 공연은 자동으로 빠지고, 이번 달과 다음 달 공연을 매일 새로 분류해요.",
+           "終了した公演は自動で除外し、今月・来月の公演を毎日分類し直します。"),
+        pa("팀 사진·소개·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.",
+           "グループ写真・紹介・代表映像は、公式に確認できたプロフィールがあるグループのみ表示します。"),
+    )
+
+    inline_js = (
+        "<script>\n"
+        "(function () {\n"
+        "  \"use strict\";\n"
+        "  var state = { month: \"all\", kind: \"all\" };\n"
+        "  var tabs = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-month-tab]\"));\n"
+        "  var kinds = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-kind-chip]\"));\n"
+        "  var cards = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-card]\"));\n"
+        "  var empty = document.getElementById(\"rk-empty\");\n"
+        "  function apply() {\n"
+        "    var shown = 0;\n"
+        "    cards.forEach(function (card) {\n"
+        "      var okM = state.month === \"all\" || card.getAttribute(\"data-month\") === state.month;\n"
+        "      var okK = state.kind === \"all\" || card.getAttribute(\"data-kind\") === state.kind;\n"
+        "      var show = okM && okK;\n"
+        "      card.hidden = !show;\n"
+        "      if (show) shown += 1;\n"
+        "    });\n"
+        "    tabs.forEach(function (t) {\n"
+        "      var on = t.getAttribute(\"data-rk-month-tab\") === state.month;\n"
+        "      t.classList.toggle(\"on\", on);\n"
+        "      t.setAttribute(\"aria-selected\", on ? \"true\" : \"false\");\n"
+        "    });\n"
+        "    kinds.forEach(function (t) {\n"
+        "      var on = t.getAttribute(\"data-rk-kind-chip\") === state.kind;\n"
+        "      t.classList.toggle(\"on\", on);\n"
+        "      t.setAttribute(\"aria-pressed\", on ? \"true\" : \"false\");\n"
+        "    });\n"
+        "    if (empty) empty.hidden = shown > 0;\n"
+        "  }\n"
+        "  tabs.forEach(function (t) {\n"
+        "    t.addEventListener(\"click\", function () {\n"
+        "      state.month = t.getAttribute(\"data-rk-month-tab\") || \"all\";\n"
+        "      apply();\n"
+        "    });\n"
+        "  });\n"
+        "  kinds.forEach(function (t) {\n"
+        "    t.addEventListener(\"click\", function () {\n"
+        "      state.kind = t.getAttribute(\"data-rk-kind-chip\") || \"all\";\n"
+        "      apply();\n"
+        "    });\n"
+        "  });\n"
+        "  apply();\n"
+        "})();\n"
+        "</script>\n"
+    )
+
+    head = _head_html(_build_jsonld(events))
+    body = [
+        '<body data-title-ko="%s" data-title-ja="%s" data-desc-ko="%s" data-desc-ja="%s">' % (
+            esc(TITLE_KO), esc(TITLE_JA), esc(DESC_KO), esc(DESC_JA)),
+        '<div class="wrap" data-today="%s" data-page="%s" data-generated="%s">' % (
+            esc(today.isoformat()), esc(PAGE_FILE), esc(doc.get("generatedAt") or "")),
+        '  <header class="hero">',
+        '    <div class="hero-top">',
+        '      <div class="hero-brand">',
+        '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">',
+        '        <h1 %s>%s</h1>' % (pa(H1_KO, H1_JA), esc(H1_KO)),
+        '      </div>',
+        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" '
+        'data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',
+        '    </div>',
+        '    <p class="hero-sub" %s>%s</p>' % (pa(sub_ko, sub_ja), esc(sub_ko)),
+        '    <div class="hero-meta">%s</div>' % _hero_meta_html(),
+        '  </header>',
+        '  ' + _pr_banner_html("pr-banner-top"),
+        '  ' + stat_row,
+        '  ' + controls,
+        '  <main>',
+        '    <section class="day-sec" id="rookies" aria-labelledby="h-rookies">',
+        '      ' + sec_head,
+        '      <div class="rk-list" id="rk-list">' + cards + '</div>',
+        '      ' + empty,
+        '    </section>',
+        '    ' + notes,
+        '    ' + _pr_banner_html("pr-banner-bottom"),
+        '  </main>',
+        '  ' + _footer_html(),
+        '  <p class="note" %s>기준일: %s · 공연 일정·시각·티켓 정보는 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요.</p>' % (
+            pa("기준일: %s · 공연 일정·시각·티켓 정보는 주최자 사정으로 바뀔 수 있으니 공식 페이지에서 확인해 주세요."
+               % landing.fmt_date_ko(today.isoformat()),
+               "基準日: %s・公演日・時間・チケット情報は主催者の都合で変わる場合があるので公式ページでご確認ください。"
+               % landing.fmt_date_ja(today.isoformat())),
+            esc(landing.fmt_date_ko(today.isoformat()))),
+        '</div>',
+        '<script src="assets/landing.js?v=20261226" defer></script>',
+        inline_js.rstrip("\n"),
+        '</body>',
+        '</html>',
+        '',
+    ]
+    return head + "\n".join(body)
+
+
+def build_all(planner_events, today: datetime.date, now: datetime.datetime, teams_doc, videos_doc,
+              base_dir: str = BASE):
+    """data/idol_rookies.json + rookies.html 텍스트 두 개를 돌려준다(쓰기는 호출 측)."""
+    doc, events = collect_rookies(planner_events, today, teams_doc, videos_doc, base_dir=base_dir)
+    doc["generatedAt"] = now.isoformat(timespec="seconds")
+    json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+    html_text = render_html(doc, today)
+    return {"data/idol_rookies.json": json_text, "rookies.html": html_text}
+
+
+# --------------------------------------------------------------------------- 단독 실행 (오프라인)
+
+def _load_json(path: str):
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def main(argv=None) -> int:
+    """체크인된 planner JSON·teams·videos 로 rookies 두 파일만 다시 만든다(빈방 JSON은 건드리지 않음)."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    now = datetime.datetime.now(JST)
+    today = now.date()
+    for arg in argv:
+        if arg.startswith("--today="):
+            today = datetime.date.fromisoformat(arg.split("=", 1)[1])
+    planner = _load_json(PLANNER_PATH)
+    teams_doc = _load_json(TEAMS_PATH)
+    try:
+        videos_doc = _load_json(VIDEOS_PATH)
+    except OSError:
+        videos_doc = None
+    docs = build_all(planner.get("events") or [], today, now, teams_doc, videos_doc, base_dir=BASE)
+    for rel, text in docs.items():
+        path = os.path.join(BASE, rel)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.replace(tmp, path)
+    doc = json.loads(docs["data/idol_rookies.json"])
+    print("ROOKIES total=%d debut=%d member_restart=%d months=%s" % (
+        doc["counts"]["total"], doc["counts"]["debut"], doc["counts"]["member_restart"],
+        ",".join(doc["window"]["months"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

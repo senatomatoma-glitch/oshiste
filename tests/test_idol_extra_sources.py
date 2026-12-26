@@ -162,11 +162,18 @@ class TicketDiveTests(unittest.TestCase):
         finally:
             ex.http_get, ex.time.sleep = orig_get, orig_sleep
         td_urls = [u for u in calls if u.startswith("https://ticketdive.com/search?q=")]
-        td_total = len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS) + len(ex.FANMEET_KEYWORDS)
+        td_total = len(ex.TD_SEARCH_KEYWORDS)
         self.assertEqual(len(td_urls), td_total)
+        self.assertEqual(td_total, len(set(ex.TD_SEARCH_KEYWORDS)))  # 중복 키워드로 두 번 묻지 않는다
         self.assertTrue(any("q=%E6%A2%85%E7%94%B0" in u for u in td_urls))
         self.assertTrue(any("banana" in u.lower() for u in td_urls))
         self.assertTrue(any(u.endswith("q=" + urllib.parse.quote("握手会")) for u in td_urls))
+        # 신인·데뷔 키워드 — TicketDive(q=)·TIGET(q[words]=)·LivePocket(word=) 모두 같은 목록으로 묻는다
+        for kw in ex.ROOKIE_KEYWORDS:
+            self.assertTrue(any(u.endswith("q=" + urllib.parse.quote(kw)) for u in td_urls), kw)
+            self.assertTrue(any("tiget.net/events" in u and urllib.parse.quote(kw) in u for u in calls), kw)
+            self.assertTrue(any("livepocket.jp/event/search" in u and "word=" + urllib.parse.quote(kw) in u
+                                for u in calls), kw)
         self.assertEqual(report["sources"]["ticketdive"]["pages_ok"], td_total)
         # 팬 접촉형 키워드는 LivePocket(word=)·Eventernote(keyword=)에도 레고 확인
         self.assertTrue(any("livepocket.jp/event/search" in u and "word=" in u for u in calls))
@@ -184,6 +191,38 @@ class TicketDiveTests(unittest.TestCase):
                   "ミートグリート", "ミニライブ"):
             self.assertIn(w, ex.FANMEET_KEYWORDS)
             self.assertRegex(w, ex._FANMEET_RE)
+
+    def test_rookie_keywords_list_and_filter(self):
+        # 이달의 신인 수집 키워드 — 2026-12-27 확장
+        for w in ("デビュー", "プレデビュー", "お披露目", "新グループ", "結成", "初ライブ"):
+            self.assertIn(w, ex.ROOKIE_KEYWORDS)
+            self.assertIn(w, ex.TIGET_KEYWORDS)
+            self.assertIn(w, ex.TD_SEARCH_KEYWORDS)
+
+        def rec(title, lineup=None):
+            return {"title": title, "lineup": lineup or []}
+
+        team_names = {"SUGAR SPARK", "SNiPER"}
+        # 데뷔·신멤버·재시동 — 받는다
+        self.assertTrue(ex.is_rookie_idol(rec("SUGAR SPARK -DEBUT ONEMAN LIVE-"), team_names=team_names))
+        self.assertTrue(ex.is_rookie_idol(rec("『SNiPERデビューLIVE~狙い撃ち~』"), team_names=team_names))
+        self.assertTrue(ex.is_rookie_idol(rec("I♡DEVIL Debut Live")))
+        self.assertTrue(ex.is_rookie_idol(rec("ケセラブルー デビューライブ「夜明け前の青」")))
+        self.assertTrue(ex.is_rookie_idol(rec("G.O.A.T. 1st ONE-MAN LIVE")))
+        self.assertTrue(ex.is_rookie_idol(rec("新グループ結成ライブ")))
+        self.assertTrue(ex.is_rookie_idol(rec("LuvHz 年末緊急単独SP公演 新メンバーお披露目")))
+        self.assertTrue(ex.is_rookie_idol(rec("ZIYOLA再始動主催 「E.D.E.N」")))
+        # 기존 팀 기념·의상·투어, 노이즈, 신인 키워드 없는 일반 라이브 — 받지 않는다
+        self.assertFalse(ex.is_rookie_idol(rec("イエスハッピー！デビュー15周年記念ワンマンライブ！")))
+        self.assertFalse(ex.is_rookie_idol(rec("新衣装お披露目ライブ")))
+        self.assertFalse(ex.is_rookie_idol(rec("AZ-ON新衣装お披露目単独公演「UNKNOWN HARDWARE」")))
+        self.assertFalse(ex.is_rookie_idol(rec("Seven Deuce 1st LIVE TOUR 2027 ~Material~")))
+        self.assertFalse(ex.is_rookie_idol(rec("大阪お披露目無銭公演 -黎明-【お笑い演芸大会】")))
+        self.assertFalse(ex.is_rookie_idol(rec("新曲お披露目ライブ")))
+        self.assertFalse(ex.is_rookie_idol(rec("サクヤコノハナ 単独定期公演 Vol.325")))
+        # 팀 DB 매처 경로
+        m = {"norm": {ex._norm("SNiPER")}, "trusted": set(), "ja": []}
+        self.assertTrue(ex.is_rookie_idol(rec("SNiPERデビューLIVE", ["SNiPER"]), matcher=m))
 
     def test_fanmeet_idol_requires_team_or_strong_signal(self):
         def rec(title, lineup=None):
