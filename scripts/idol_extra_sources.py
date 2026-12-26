@@ -178,8 +178,30 @@ def ticketdive_venues() -> dict:
     return {}
 
 
+def _td_hm(dt: datetime.datetime) -> str:
+    """TicketDive 시각 → 'HH:MM' (00:00 은 시각 미정으로 보고 빈 값)."""
+    hm = dt.strftime("%H:%M")
+    return hm if hm != "00:00" else ""
+
+
+# TicketDive 회장명은 도시 표기가 빠진 채 오는 경우가 있다('BananaHall'·'ROCKTOWN'·'FANJ twice').
+# 그대로 두면 classify_region_local 이 'other' 로 떨어뜨려 오사카 공연이 걸러진다 —
+# 2026-12-26 HABATAKE! IDOL!! Vol.32 @ BananaHall 이 그 예다. 회장 이름 '전체'가 이 표와 같을 때만 osaka
+# ('ミュージアムホール' 속 'アムホール', '京都FANJ' 같은 부분 일치·다른 도시는 걸리지 않게 full match).
+TD_OSAKA_VENUE_ONLY = re.compile(
+    r"^(?:banana\s?hall|バナナホール|rocktown|fanjtwice|fanj twice.*|anima|live house anima|"
+    r"music club janus|アムホール|esaka muse|beyond|2nd\s?line|live\s?square 2nd line|"
+    r"ナンバーゲート|シアターマーキュリー|サンケイホールブリーゼ|世界館|オリックス劇場|"
+    r"soap opera classics-umeda-)$", re.I)
+
+
 def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regions=("osaka", "kobe")) -> list:
-    """ticketdive.com/search?q=… 의 __NEXT_DATA__(SSR JSON) → rec 목록."""
+    """ticketdive.com/search?q=… 의 __NEXT_DATA__(SSR JSON) → rec 목록.
+
+    검색 결과의 시각 필드는 startEventDate = 開場(openVenue), displayStageDate = 開演(startStage).
+    (2026-12-26 상세 페이지 8건 대조: DREAMIDOL 09:00/09:30, HABATAKE! IDOL!! Vol.32 16:45/17:05 등
+    모두 상세 JSON 의 openVenue/startStage 와 일치). 開演 시각이 없을 때만 startEventDate 를 단일 시각으로 쓴다.
+    """
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', text or "", re.S)
     if not m:
         return []
@@ -208,25 +230,47 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
             if d < today or d > last:
                 continue
             region = classify_region_local(venue + " " + title)
+            if region == "other" and TD_OSAKA_VENUE_ONLY.match(venue.strip()):
+                region = "osaka"
             if regions and region not in regions:
                 continue
             performers = [str(p.get("name") or "").strip() for p in (e.get("performers") or [])
                           if isinstance(p, dict) and p.get("name")]
+            # startEventDate = 開場, displayStageDate = 開演 (같은 날일 때만 開演으로 인정).
+            open_hm = _td_hm(dt)
+            start_hm = ""
+            dd = str(e.get("displayStageDate") or "")
+            if dd:
+                try:
+                    ddt = datetime.datetime.fromisoformat(dd.replace("Z", "+00:00")).astimezone(JST)
+                    if ddt.date() == d:
+                        start_hm = _td_hm(ddt)
+                except ValueError:
+                    start_hm = ""
             rec = {
                 "source": "ticketdive",
                 "date": _iso(d),
                 "detailUrl": "https://ticketdive.com/event/%s" % url_key,
                 "title": title,
                 "venue": venue,
-                "startTime": dt.strftime("%H:%M") if dt.strftime("%H:%M") != "00:00" else "",
+                "startTime": "",
                 "lineup": performers[:30],
                 "ticketLinks": [{"label": "티켓", "url": "https://ticketdive.com/event/%s" % url_key}],
                 "region": region,
                 "long": True,
                 "salesStatus": str(e.get("salesStatus") or ""),
             }
-            if rec["startTime"]:
-                rec["timeText"] = "START %s" % rec["startTime"]
+            if start_hm and open_hm and start_hm != open_hm:
+                rec["openTime"] = open_hm
+                rec["startTime"] = start_hm
+                rec["timeText"] = "OPEN %s / START %s" % (open_hm, start_hm)
+            elif start_hm:
+                rec["startTime"] = start_hm
+                rec["timeText"] = "START %s" % start_hm
+            elif open_hm:
+                # 開演(displayStageDate)이 없는 경우에만 — 기존처럼 startEventDate 를 START 로
+                rec["startTime"] = open_hm
+                rec["timeText"] = "START %s" % open_hm
             out.append(rec)
         except Exception:  # noqa: BLE001
             continue
@@ -276,12 +320,16 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
 
 
 def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetime.datetime,
-                                cache_path: str, budget: int = 10, ttl_hours: float = 24.0) -> tuple:
+                                cache_path: str, budget: int = 10, ttl_hours: float = 24.0,
+                                days: int = 30) -> tuple:
     """TicketDive 링크가 있는 이벤트에 확정된 판매 개시일(ticketSaleStart)을 보강한다.
 
     - 상세 페이지 JSON의 일반 선착 판매(receptionType=first) startApply(일본 시간 날짜)만 사용.
     - lottery(추첨) 시작일은 일반 판매 개시일이 아니므로 쓰지 않는다.
     - 결과는 cache_path 에 저장해 24시간 재사용(같은 페이지 반복 요청 금지).
+    - days: 보강 대상 창(오늘부터 며칠 뒤까지). 호출 측은 포털 수집 창(portal_long_horizon_days,
+      오늘~다음 2개월 말일)을 넘긴다 — 30일로 자르면 HABATAKE! IDOL!! Vol.32(2027-01-31,
+      36일 뒤)처럼 먼 공연의 실제 판매 개시일이 빠진다.
     """
     try:
         with open(cache_path, encoding="utf-8") as fh:
@@ -292,7 +340,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         cache = {}
     entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
     out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget}
-    last = today + datetime.timedelta(days=30)
+    last = today + datetime.timedelta(days=days)
     candidates = []
     for ev in events or []:
         if not isinstance(ev, dict):
@@ -1144,7 +1192,17 @@ def collect_livefans(today: datetime.date, horizon: int, cache_path: str,
 
 
 # --------------------------------------------------------------------------- 수집 오케스트레이션
-TD_KEYWORDS = ("梅田", "心斎橋", "なんば", "難波", "大阪", "堺", "アメリカ村", "京セラドーム", "新大阪", "江坂", "十三")
+# TicketDive 검색은 q 하나에 공연 20건(날짜순)까지만 돌려준다. 지역 키워드만 쓰면 회장에 공연이 몰린
+# 기간에는 먼 날짜 공연이 20건 밖으로 밀려 빠진다 — 2027-01-31 HABATAKE! IDOL!! Vol.32 @ BananaHall
+# (梅田 검색 20건이 2027-01-08 에서 끝났다)이 그 예. 회장명으로 따로 물으면 그 회장 공연만 돌아와
+# (대개 20건 미만) 창 끝까지 들어온다. 2026-12-26 실측으로 지역어 13개 검색 70건 →
+# 회장명 포함 136건(오사카·고베 아이돌, 창 64일).
+TD_KEYWORDS = ("梅田", "心斎橋", "なんば", "難波", "大阪", "堺", "アメリカ村", "京セラドーム", "新大阪", "江坂",
+               "十三", "神戸", "北堀江")
+TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "アムホール", "Zeela", "ODYSSEY",
+                     "SUNHALL", "VARON", "CLAPPER", "SHOVEL", "PANHEAD", "CONPASS", "JANUS", "FANJ", "BEYOND",
+                     "DROP", "MUSE", "Hatch", "ANIMA", "サウンドノート", "月世界", "2nd LINE",
+                     "LIVE SQUARE", "ROCKTOWN", "GORILLA", "SOMA")
 TIGET_KEYWORDS = ("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス")
 
 
@@ -1161,11 +1219,11 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     team_names = _load_team_names()
     last = today + datetime.timedelta(days=long_horizon)
 
-    # 1) TicketDive 검색(SSR JSON) — 11개 키워드, 결과 20건/키워드 상한
+    # 1) TicketDive 검색(SSR JSON) — 지역 키워드 13개 + 회장명 27개, 결과 20건/키워드 상한
     st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
     try:
         import urllib.parse as _up
-        for kw in TD_KEYWORDS:
+        for kw in TD_KEYWORDS + TD_VENUE_KEYWORDS:
             try:
                 text = http_get("https://ticketdive.com/search?q=" + _up.quote(kw), timeout=20)
                 got = parse_ticketdive_search(text, today, long_horizon, regions)

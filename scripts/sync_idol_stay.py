@@ -5627,7 +5627,8 @@ def main(argv=None) -> int:
             try:
                 import idol_extra_sources as _extra_td
                 td_rep, td_cache_text = _extra_td.apply_ticketdive_enrichment(
-                    events, today, now, td_cache_path, budget=10)
+                    events, today, now, td_cache_path, budget=10,
+                    days=portal_long_horizon_days(today))
                 print("IDOL_TD_ENRICH enriched=%d fetched=%d failed=%d" % (
                     td_rep.get("enriched", 0), td_rep.get("fetched", 0), td_rep.get("failed", 0)))
             except Exception as exc:  # noqa: BLE001 - 보강 실패는 기존 일정으로 계속

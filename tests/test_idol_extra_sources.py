@@ -67,6 +67,110 @@ class TicketDiveTests(unittest.TestCase):
         self.assertEqual(info["saleStart"], "2026-12-26")
         self.assertEqual(info["stages"][0]["venue"], "テレビ大阪")
 
+    def test_parse_open_and_start_from_display_stage_date(self):
+        # TicketDive 검색 JSON: startEventDate=開場, displayStageDate=開演 (상세 openVenue/startStage 와 일치).
+        html = self._html([{"id": "x", "url": "DREAMIDOL_2027_0111", "title": "DREAMIDOL in梅田BANGBOO",
+                            "startEventDate": "2027-01-11T00:00:00.000Z",
+                            "displayStageDate": "2027-01-11T00:30:00.000Z",
+                            "venueName": "梅田BANGBOO", "performers": []}])
+        got = ex.parse_ticketdive_search(html, TODAY, 45, ("osaka", "kobe"))
+        self.assertEqual(len(got), 1)
+        r = got[0]
+        self.assertEqual((r["openTime"], r["startTime"]), ("09:00", "09:30"))
+        self.assertEqual(r["timeText"], "OPEN 09:00 / START 09:30")
+        ev, _ = idol.build_portal_events(got, TODAY, horizon_days=14, long_horizon_days=64)
+        self.assertEqual(ev[0]["time"], "OPEN 09:00 / START 09:30")
+        self.assertEqual(ev[0]["startTime"], "09:30")
+
+    def test_parse_habatake_vol32_bananahall_region_and_times(self):
+        # 2026-12-26 빠졌던 HABATAKE! IDOL!! Vol.32 — 도시 표기 없는 회장명 BananaHall,
+        # 검색 20건 상한 밖 날짜(2027-01-31), OPEN 16:45 / START 17:05.
+        html = self._html([{"id": "SZtI7X0me9bsGDgcZVyQ", "url": "habatakeidol_vol32",
+                            "title": "HABATAKE! IDOL!! Vol.32",
+                            "startEventDate": "2027-01-31T07:45:00.000Z",
+                            "displayStageDate": "2027-01-31T08:05:00.000Z",
+                            "venueName": "BananaHall",
+                            "performers": [{"name": "脳内パステル"}]}])
+        got = ex.parse_ticketdive_search(html, TODAY, 64, ("osaka", "kobe"))
+        self.assertEqual([r["detailUrl"] for r in got],
+                         ["https://ticketdive.com/event/habatakeidol_vol32"])
+        r = got[0]
+        self.assertEqual(r["date"], "2027-01-31")
+        self.assertEqual(r["region"], "osaka")
+        self.assertEqual((r["openTime"], r["startTime"]), ("16:45", "17:05"))
+        self.assertEqual(r["timeText"], "OPEN 16:45 / START 17:05")
+        # 'ミュージアムホール' 안의 'アムホール', 다른 도시의 '京都FANJ' 는 오사카로 보지 않는다.
+        self.assertFalse(ex.TD_OSAKA_VENUE_ONLY.match("ミュージアムホール"))
+        self.assertFalse(ex.TD_OSAKA_VENUE_ONLY.match("京都FANJ"))
+        self.assertTrue(ex.TD_OSAKA_VENUE_ONLY.match("アムホール"))
+        self.assertTrue(ex.TD_OSAKA_VENUE_ONLY.match("FANJ twice"))
+
+    def test_parse_single_time_when_open_equals_start_or_no_display_stage(self):
+        html = self._html([
+            {"id": "s", "url": "same-time", "title": "アイドル同刻",
+             "startEventDate": "2027-01-03T09:00:00.000Z",
+             "displayStageDate": "2027-01-03T09:00:00.000Z",
+             "venueName": "梅田amHALL", "performers": []},
+            {"id": "d", "url": "other-day", "title": "アイドル別日",
+             "startEventDate": "2027-01-04T09:00:00.000Z",
+             "displayStageDate": "2027-01-05T09:00:00.000Z",
+             "venueName": "梅田amHALL", "performers": []},
+        ])
+        got = ex.parse_ticketdive_search(html, TODAY, 45, ("osaka", "kobe"))
+        by = {r["detailUrl"]: r for r in got}
+        same = by["https://ticketdive.com/event/same-time"]
+        self.assertNotIn("openTime", same)
+        self.assertEqual((same["startTime"], same["timeText"]), ("18:00", "START 18:00"))
+        other = by["https://ticketdive.com/event/other-day"]
+        self.assertEqual(other["date"], "2027-01-04")
+        self.assertNotIn("openTime", other)
+        self.assertEqual(other["startTime"], "18:00")
+
+    def test_collect_queries_area_and_venue_keywords(self):
+        self.assertIn("BananaHall", ex.TD_VENUE_KEYWORDS)
+        self.assertIn("神戸", ex.TD_KEYWORDS)
+        html = self._html([])
+        calls = []
+
+        def fake_get(url, timeout=20, encoding=None):
+            calls.append(url)
+            if url.startswith("https://ticketdive.com/search?q="):
+                return html
+            raise RuntimeError("offline test")
+
+        orig_get, orig_sleep = ex.http_get, ex.time.sleep
+        ex.http_get, ex.time.sleep = fake_get, (lambda *_: None)
+        try:
+            recs, report = ex.collect(TODAY, ("osaka", "kobe"), long_horizon=45,
+                                      now=datetime.datetime(2026, 12, 25, 12, 0, tzinfo=ex.JST))
+        finally:
+            ex.http_get, ex.time.sleep = orig_get, orig_sleep
+        td_urls = [u for u in calls if u.startswith("https://ticketdive.com/search?q=")]
+        self.assertEqual(len(td_urls), len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS))
+        self.assertTrue(any("q=%E6%A2%85%E7%94%B0" in u for u in td_urls))
+        self.assertTrue(any("banana" in u.lower() for u in td_urls))
+        self.assertEqual(report["sources"]["ticketdive"]["pages_ok"],
+                         len(ex.TD_KEYWORDS) + len(ex.TD_VENUE_KEYWORDS))
+
+    def test_enrichment_days_window_reaches_far_ticketdive_events(self):
+        import tempfile
+        ev = {"start": "2027-01-31", "detailUrl": "https://ticketdive.com/event/habatakeidol_vol32",
+              "ticketLinks": [{"label": "티켓", "url": "https://ticketdive.com/event/habatakeidol_vol32"}]}
+        now = datetime.datetime(2026, 12, 25, 12, 0, tzinfo=ex.JST)
+        orig_fetch, orig_sleep = ex.fetch_ticketdive_detail, ex.time.sleep
+        ex.fetch_ticketdive_detail = lambda url, timeout=20: {"saleStart": "2026-12-26"}
+        ex.time.sleep = lambda *_: None
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = str(Path(td) / "td.json")
+                st30, _ = ex.apply_ticketdive_enrichment([dict(ev)], TODAY, now, cache, budget=10, days=30)
+                self.assertEqual((st30["fetched"], st30["enriched"]), (0, 0))
+                self.assertNotIn("ticketSaleStart", ev)
+                st65, _ = ex.apply_ticketdive_enrichment([dict(ev)], TODAY, now, cache, budget=10, days=65)
+                self.assertEqual((st65["fetched"], st65["enriched"]), (1, 1))
+        finally:
+            ex.fetch_ticketdive_detail, ex.time.sleep = orig_fetch, orig_sleep
+
 
 class TigetTests(unittest.TestCase):
     CARD = ('<a class="c-event-card c-event-card--panel pg-events-index__card" href="/events/545145">'
