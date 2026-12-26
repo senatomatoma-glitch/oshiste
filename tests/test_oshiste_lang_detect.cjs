@@ -105,7 +105,8 @@ test('osaka-today-ja.html: 모든 방문자를 ja 로 저장하고 ?lang=ja 로 
   assert.match(html, /OshisteLang\.save\("ja"\)/);
   assert.match(html, /window\.location\.replace\("osaka-today\.html\?" \+ rest\.join\("&"\)\)/);
   assert.match(html, /rest\.push\("lang=ja"\)/);
-  assert.match(html, /<meta http-equiv="refresh" content="0; url=osaka-today\.html\?lang=ja">/);
+  // X 카드 크롤러가 따라가 미리보기 카드를 잃던 meta refresh 는 두지 않는다(2026-12-26 제거).
+  assert.ok(!/http-equiv=["']refresh["']/i.test(html));
 });
 
 test('landing.js / 공용 JS: 첫 언어 판별을 OshisteLang.detect 로 위임한다', () => {
