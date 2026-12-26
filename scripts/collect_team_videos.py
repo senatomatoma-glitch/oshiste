@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
-"""오시스테 `data/team_videos.json` 대표곡 MV 수집기 (재실행 가능).
+"""오시스테 `data/team_videos.json` 대표곡 MV 수집기 (재실행 가능·증분).
 
-`data/idol_team_profiles.json` 중 `links.youtube`(공식 채널)가 있는데 아직
-`data/team_videos.json`에 없는 팀을 대상으로, 그 공식 채널의 영상 탭을 읽어
-대표곡 영상 후보를 고르고 YouTube oEmbed(HTTP 200)로 title/author 를 검증한 뒤
-캐시에 쌓는다. `--merge` 로 캐시 결과를 `data/team_videos.json` 에 병합한다.
+매 실행 두 가지를 한다.
+1) 신규(미수집) 팀: `data/idol_team_profiles.json` 중 `links.youtube`(공식 채널)가 있는데
+   아직 `data/team_videos.json`에 없는 팀을 대상으로, 그 공식 채널의 영상 탭을 읽어
+   대표곡 영상 후보를 고르고 YouTube oEmbed(HTTP 200)로 title/author 를 검증한 뒤
+   캐시에 쌓는다.
+2) 기존 팀 재확인(`--refresh N`): `data/team_videos_state.json` 의 checkedAt 이 오래된 순으로
+   N팀만 다시 훑어, 신작 MV(같은 종류·더 새 게시)나 더 나은 종류의 영상(승격)이 oEmbed 검증을
+   통과하면 그 팀 레코드만 교체한다. 없으면 그대로 보존한다.
+`--merge` 로 캐시 결과를 `data/team_videos.json` 에 병합한다(추가·갱신이 있을 때만 기록).
 
 원칙
-- 기존 `team_videos.json` 항목은 절대 덮어쓰지 않는다.
+- 기존 `team_videos.json` 항목은 절대 덮어쓰지 않는다(신규는 추가만; 기존 팀은 --refresh 검증된
+  업그레이드만 같은 teamKey 로 교체하고, 다운그레이드·삭제는 하지 않는다).
 - teamKey = sync_idol_stay.py 의 `_norm_name`, name = idol_teams.json 의 name.
 - 후보는 프로필 links.youtube 의 공식 채널(채널ID·핸들 일치)에서만.
 - MV > LIVE > Lyric > Image Movie > 공식 곡 영상 순, Shorts·토크·티저·예고 제외.
 - oEmbed 200 + 채널 일치 + 제목 일치만 채택.
 - YouTube 요청은 순차 + 짧은 딜레이, 429/5xx 는 백오프 후 재시도.
+- 신작 판정: 후보가 채널 RSS(최신 15개, 정확한 게시 시각)에 있고 현재 영상보다 늦게 게시됐을 때만.
+  현재 영상이 RSS 에 없으면(최근 15개보다 오래됨) RSS 에 있는 후보는 모두 더 새 영상이다.
+  더 나은 종류의 후보(승격)도 신작 확인을 통과해야 한다.
 
 사용
   python3 scripts/collect_team_videos.py --cache /path/cache.json --time-budget 240
+  python3 scripts/collect_team_videos.py --cache /path/cache.json --limit 40 --refresh 40
   python3 scripts/collect_team_videos.py --cache /path/cache.json --merge
 """
 from __future__ import annotations
@@ -40,6 +50,12 @@ DATA = ROOT / "data"
 PROFILES = DATA / "idol_team_profiles.json"
 TEAMS = DATA / "idol_teams.json"
 VIDEOS = DATA / "team_videos.json"
+STATE = DATA / "team_videos_state.json"
+RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
+REFRESHABLE_KINDS = {"official_mv", "official_live_mv"}  # 신작 MV 로 갱신을 허용하는 종류(같은 종류일 때)
+STATE_NOTE = ("오시스테 대표곡 MV(data/team_videos.json) 기존 팀 재확인 시각. "
+              "sync-team-videos.yml 이 checkedAt 이 오래된 순으로 하루 소량만 다시 확인해 신작 MV 가 나오면 갱신한다. "
+              "checkedAt 이 없는 팀은 레코드의 verifiedAt 으로 정렬한다.")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
@@ -279,6 +295,26 @@ def parse_search_page(html: str, channel_id: str | None):
     return out
 
 
+def parse_rss_feed(xml_text: str) -> dict:
+    """YouTube 채널 RSS(최신 15개) → {videoId: published ISO}."""
+    out = {}
+    for m in re.finditer(r"<entry\b[^>]*>(.*?)</entry>", xml_text or "", re.S):
+        body = m.group(1)
+        vid = re.search(r"<yt:videoId>\s*([^<\s]+)\s*</yt:videoId>", body)
+        pub = re.search(r"<published>\s*([^<\s]+)\s*</published>", body)
+        if vid and pub:
+            out[vid.group(1)] = pub.group(1)
+    return out
+
+
+def _iso_ts(value) -> float:
+    """ISO 시각 문자열 → epoch 초. 해석 불가면 0."""
+    try:
+        return dt.datetime.fromisoformat(str(value)).timestamp()
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 # --------------------------------------------------------------------------- classify
 EXCLUDE_PATTERNS = [
     r"(?<![a-z])shorts?(?![a-z])", r"ショート動画", r"ショート", r"ティザー", r"teaser", r"trailer", r"トレーラー",
@@ -294,6 +330,7 @@ EXCLUDE_PATTERNS = [
     r"舞台裏", r"楽屋", r"打ち上げ", r"反省会", r"座談会", r"読み合わせ", r"台本",
     # reaction / behind / vlog / practice / episode / CF 등 곡 영상이 아닌 것
     r"reaction", r"リアクション", r"리액션", r"behind", r"ビハインド", r"비하인드",
+    r"(?<![a-z])asmr(?![a-z])",  # ASMR·수면용 영상 (곡 영상 아님)
     r"self[\s-]?filmed", r"セルフ(?:撮影|フィルム)", r"self[\s-]?(?:cam|camera)",
     r"dance\s*practice", r"ダンスプラクティス", r"안무\s*연습", r"춤\s*연습", r"choreography", r"振付", r"안무",
     r"브이로그", r"에피소드", r"episode", r"(?<![a-z])log(?![a-z])",
@@ -653,11 +690,234 @@ def process_team(t: dict, cache: dict, sleep_s: float = 0.35) -> dict:
     return entry
 
 
+# --------------------------------------------------------------------------- refresh (기존 팀 신작 MV 재확인)
+def rss_published_map(channel_id: str, cache: dict | None = None) -> dict:
+    """채널 RSS 최신 15개 영상의 게시 시각(정확한 ISO). 실패 시 빈 dict."""
+    if cache is not None:
+        m = cache.setdefault("rssByChannel", {})
+        if channel_id in m:
+            return m[channel_id] or {}
+    out = {}
+    try:
+        st, xml = http_get(RSS_URL.format(channel_id), timeout=25, retries=2)
+        if st == 200:
+            out = parse_rss_feed(xml)
+    except FetchError:
+        out = {}
+    if cache is not None:
+        cache.setdefault("rssByChannel", {})[channel_id] = out
+    return out
+
+
+def load_state(path) -> dict:
+    p = Path(path)
+    if p.exists():
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(doc, dict):
+                doc.setdefault("checkedAt", {})
+                return doc
+        except Exception:  # noqa: BLE001
+            pass
+    return {"schema": 1, "note": STATE_NOTE, "updatedAt": None, "checkedAt": {}}
+
+
+def save_state(path, state: dict):
+    p = Path(path)
+    state.setdefault("schema", 1)
+    state.setdefault("note", STATE_NOTE)
+    state["updatedAt"] = now_iso()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def order_existing_for_refresh(existing: list, state: dict, only=None) -> list:
+    """기존 레코드를 checkedAt 오래된 순으로. checkedAt 이 없으면 verifiedAt 으로 정렬한다."""
+    checked = (state or {}).get("checkedAt") or {}
+    rows = []
+    for rec in existing:
+        key = rec.get("teamKey")
+        if not key:
+            continue
+        if only and key not in only:
+            continue
+        ts = checked.get(key) or rec.get("verifiedAt") or ""
+        rows.append((_iso_ts(ts), key, rec))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    return [r[2] for r in rows]
+
+
+def refresh_candidates(name: str, cur: dict, videos: list, rss: dict | None,
+                       team_like: bool, shared: bool) -> list:
+    """기존 레코드 cur 를 갱신할 후보(좋은 순). 보존 원칙을 지키는 후보만 돌려준다.
+
+    - 후보는 반드시 현재보다 새 게시임을 RSS 로 확인해야 한다(신작만):
+      RSS 에 없거나, 현재 영상도 RSS 에 있고 후보가 그 이하 게시면 제외.
+    - RANK 가 현재보다 좋으면 승격(better_kind), 같은 RANK 이면 official_mv 계열
+      (REFRESHABLE_KINDS)만 newer_mv 로 허용.
+    - RANK 가 더 나쁜 후보는 넣지 않는다(다운그레이드 금지).
+    """
+    cur_kind = cur.get("videoKind") or classify(cur.get("title") or "") or "official_mv"
+    cur_rank = RANK.get(cur_kind, 9)
+    cur_id = cur.get("videoId")
+    rss = rss or {}
+    cur_pub = rss.get(cur_id)
+
+    def acceptable(c):
+        if title_has_team(name, c["title"]):
+            return True
+        return team_like and not shared
+
+    out = []
+    for c in videos:
+        if c.get("videoId") == cur_id:
+            continue
+        kind = classify(c["title"])
+        if not kind or score_candidate(name, c) is None:
+            continue
+        if not acceptable(c):
+            continue
+        rank = RANK[kind]
+        if rank > cur_rank:
+            continue  # 다운그레이드 금지
+        if rank == cur_rank and kind not in REFRESHABLE_KINDS:
+            continue  # 같은 종류는 official_mv 계열만 신작 갱신 대상
+        pub = rss.get(c["videoId"])
+        if not pub:
+            continue  # 새 게시임을 확인 못 하면 보존
+        if cur_pub and _iso_ts(pub) <= _iso_ts(cur_pub):
+            continue  # 현재 영상보다 새것이 아님 → 보존
+        out.append({"c": c, "kind": kind,
+                    "upgradeReason": "newer_mv" if rank == cur_rank else "better_kind",
+                    "published": pub})
+    out.sort(key=lambda x: (RANK[x["kind"]], -_iso_ts(x["published"]), -x["c"].get("views", 0)))
+    return out
+
+
+def refresh_team(rec: dict, cache: dict, sleep_s: float = 0.35) -> dict:
+    """기존 팀 1개의 공식 채널을 다시 훑는다. 갱신 후보가 없으면 action=keep(레코드 보존)."""
+    key = rec["teamKey"]
+    name = rec["name"]
+    cid = rec.get("channelId")
+    entry = {
+        "mode": "refresh", "name": name, "teamKey": key,
+        "previousVideoId": rec.get("videoId"),
+        "previousTitle": rec.get("title"), "previousKind": rec.get("videoKind"),
+        "status": "error", "action": "keep", "reason": None, "tried": [],
+        "channelId": cid, "record": None, "upgradeReason": None, "published": None,
+        "candidates": [], "at": now_iso(), "checkedAt": None,
+    }
+    if not cid:
+        entry["status"] = "no_candidate"
+        entry["reason"] = "no_channel_id"
+        entry["checkedAt"] = now_iso()
+        return entry
+    url = f"https://www.youtube.com/channel/{cid}/videos"
+    try:
+        st, html = http_get(url)
+    except FetchError as e:
+        entry["reason"] = f"channel_page_{e}"
+        return entry
+    entry["tried"].append("videos")
+    meta, videos = parse_channel_page(html)
+    if not meta.get("channelId") or not videos:
+        entry["status"] = "no_candidate"
+        entry["reason"] = "no_videos_on_channel" if meta.get("channelId") else "channel_page_parse_failed"
+        if meta.get("channelId"):
+            entry["checkedAt"] = now_iso()
+        return entry
+    if meta["channelId"] != cid:
+        # 다른 채널 페이지가 왔다(리다이렉트·채널 변경 등) — 남의 영상으로 덮어쓰지 않는다.
+        entry["status"] = "no_candidate"
+        entry["reason"] = "channel_id_mismatch"
+        return entry
+    time.sleep(sleep_s)
+    team_like = looks_like_team(name, meta.get("title"), meta.get("handle"),
+                                 meta.get("description"), meta.get("keywords"))
+    shared = meta["channelId"] in shared_channel_ids(cache)
+    rss = rss_published_map(cid, cache)
+    time.sleep(sleep_s)
+    cands = refresh_candidates(name, rec, videos, rss, team_like, shared)
+    entry["candidates"] = [
+        {"videoId": x["c"]["videoId"], "title": x["c"]["title"], "kind": x["kind"],
+         "upgradeReason": x["upgradeReason"], "published": x.get("published"),
+         "duration": x["c"].get("duration"), "views": x["c"].get("views")}
+        for x in cands[:5]
+    ]
+    entry["checkedAt"] = now_iso()
+    entry["status"] = "no_candidate"
+    if not cands:
+        entry["reason"] = "no_newer_or_better_candidate"
+        return entry
+    for x in cands[:5]:
+        c = x["c"]
+        vid = c["videoId"]
+        ost, o = oembed(vid)
+        time.sleep(sleep_s)
+        if ost != 200 or not isinstance(o, dict) or "title" not in o:
+            entry["tried"].append(f"oembed_fail:{vid}:{ost}")
+            continue
+        otitle = o.get("title") or ""
+        oauthor = o.get("author_name") or ""
+        aurl = o.get("author_url") or ""
+        if not title_equal(otitle, c["title"]):
+            entry["tried"].append(f"title_mismatch:{vid}")
+            continue
+        if not oembed_channel_match(o, meta["channelId"], meta.get("handle")):
+            entry["tried"].append(f"channel_mismatch:{vid}:{aurl}")
+            continue
+        kind = x["kind"]
+        new_rec = {
+            "teamKey": key,
+            "name": name,
+            "videoId": vid,
+            "url": "https://www.youtube.com/watch?v=" + vid,
+            "embedUrl": "https://www.youtube.com/embed/" + vid,
+            "title": otitle,
+            "author": oauthor,
+            "verified": True,
+            "verifiedAt": now_iso(),
+            "videoKind": kind,
+            "authorUrl": aurl,
+            "channelId": meta["channelId"],
+            "oembedHttp": ost,
+            "titleMatch": True,
+            "channelMatch": True,
+            "titleHasTeamName": title_has_team(name, otitle),
+            "officialChannelSource": rec.get("officialChannelSource") or "profile.links.youtube",
+            "evidence": None,
+        }
+        entry["record"] = new_rec
+        entry["status"] = "ok"
+        entry["action"] = "upgrade"
+        entry["reason"] = None
+        entry["upgradeReason"] = x["upgradeReason"]
+        entry["published"] = x.get("published")
+        return entry
+    entry["reason"] = "oembed_or_match_failed"
+    return entry
+
+
 # --------------------------------------------------------------------------- merge
+def _valid_record(rec) -> bool:
+    """team_videos.json 레코드로 저장해도 되는 최소 조건(oEmbed 200 검증 완료)."""
+    return (isinstance(rec, dict) and rec.get("verified") is True and rec.get("oembedHttp") == 200
+            and rec.get("videoKind") in RANK and bool(rec.get("teamKey")) and bool(rec.get("name"))
+            and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", str(rec.get("videoId") or "")) is not None)
+
+
 def merge(cache: dict, dry: bool = False):
+    """캐시 결과를 data/team_videos.json 에 병합.
+
+    - 신규 팀: 아직 없는 teamKey 만 추가한다(기존 항목은 건드리지 않는다).
+    - 기존 팀 갱신: mode=refresh·action=upgrade 항목만 교체한다. 같은 종류는 newer_mv 확인분만,
+      RANK 가 나빠지는 교체는 하지 않는다(다운그레이드 금지).
+    - 추가·갱신이 있을 때만 파일을 다시 쓴다(변경 없으면 generatedAt 도 그대로).
+    """
     doc = json.loads(VIDEOS.read_text(encoding="utf-8"))
-    existing = doc.get("teams") or []
-    have = {v["teamKey"] for v in existing}
+    existing = list(doc.get("teams") or [])
+    new_teams = list(existing)
+    index = {v["teamKey"]: i for i, v in enumerate(new_teams)}
     targets, skipped = load_targets()
     by_key = cache.get("byKey") or {}
     added = []
@@ -666,17 +926,38 @@ def merge(cache: dict, dry: bool = False):
         if not e or e.get("status") != "ok" or not e.get("record"):
             continue
         rec = e["record"]
-        if rec["teamKey"] in have:
+        if rec.get("teamKey") in index or rec.get("teamKey") != t["teamKey"]:
             continue
-        have.add(rec["teamKey"])
+        if not _valid_record(rec):
+            continue
+        index[rec["teamKey"]] = len(new_teams)
+        new_teams.append(rec)
         added.append(rec)
-    if not dry:
-        new_teams = existing + added
+    updated = []
+    for key, e in by_key.items():
+        if not isinstance(e, dict) or e.get("mode") != "refresh" or e.get("action") != "upgrade":
+            continue
+        rec = e.get("record")
+        i = index.get(key)
+        if i is None or not _valid_record(rec) or rec.get("teamKey") != key:
+            continue
+        cur = new_teams[i]
+        if rec["videoId"] == cur.get("videoId"):
+            continue
+        if RANK.get(rec["videoKind"], 9) > RANK.get(cur.get("videoKind"), 9):
+            continue  # 다운그레이드 금지
+        if rec["videoKind"] == cur.get("videoKind") and e.get("upgradeReason") != "newer_mv":
+            continue  # 같은 종류는 신작(newer_mv) 확인분만 교체
+        updated.append({"teamKey": key, "name": rec.get("name"), "videoId": rec["videoId"],
+                        "videoKind": rec["videoKind"], "upgradeReason": e.get("upgradeReason"),
+                        "previousVideoId": cur.get("videoId"), "previousKind": cur.get("videoKind")})
+        new_teams[i] = rec
+    if not dry and (added or updated):
         doc["teams"] = new_teams
         doc["count"] = len(new_teams)
         doc["generatedAt"] = now_iso()
         VIDEOS.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return existing, added, skipped, targets, by_key
+    return existing, added, updated, skipped, targets, by_key
 
 
 def summarize(cache: dict):
@@ -710,6 +991,9 @@ def main():
     ap.add_argument("--retry-errors", action="store_true", help="error 상태 팀도 재시도")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--only", default="", help="쉼표로 구분한 teamKey 만 처리")
+    ap.add_argument("--refresh", type=int, default=0,
+                    help="기존 팀 레코드를 다시 확인할 최대 팀 수(checkedAt 오래된 순, 신작 MV·승격만 갱신)")
+    ap.add_argument("--state", default=str(STATE), help="기존 팀 재확인 시각 상태 파일")
     args = ap.parse_args()
 
     cpath = Path(args.cache)
@@ -720,10 +1004,13 @@ def main():
     by_key = cache.setdefault("byKey", {})
 
     if args.merge or args.dry_merge:
-        existing, added, skipped, targets, by_key = merge(cache, dry=args.dry_merge)
-        print(json.dumps({"existing": len(existing), "added": len(added),
+        existing, added, updated, skipped, targets, by_key = merge(cache, dry=args.dry_merge)
+        print(json.dumps({"existing": len(existing), "added": len(added), "updated": len(updated),
                           "total": len(existing) + len(added),
-                          "added_sample": [a["name"] for a in added[:10]]}, ensure_ascii=False))
+                          "added_sample": [a["name"] for a in added[:10]],
+                          "updated_sample": [f"{u['name']}: {u['previousVideoId']} -> {u['videoId']} "
+                                             f"({u['upgradeReason']})" for u in updated[:10]]},
+                         ensure_ascii=False))
         print(json.dumps(summarize(cache), ensure_ascii=False))
         return
 
@@ -732,8 +1019,8 @@ def main():
         return
 
     targets, skipped = load_targets()
-    if args.only:
-        only = {x.strip() for x in args.only.split(",") if x.strip()}
+    only = {x.strip() for x in args.only.split(",") if x.strip()}
+    if only:
         targets = [t for t in targets if t["teamKey"] in only]
     done = 0
     started = time.time()
@@ -757,7 +1044,39 @@ def main():
         print(f"[{done}] {t['name']} -> {entry['status']} {entry.get('reason') or ''} "
               f"{(r or {}).get('videoKind','')} {(r or {}).get('title','')[:60]}", flush=True)
         time.sleep(args.sleep)
-    print("processed", done, json.dumps(summarize(cache), ensure_ascii=False))
+    print("processed", done, json.dumps(summarize(cache), ensure_ascii=False), flush=True)
+
+    # 기존 팀 신작 MV 재확인: checkedAt 이 오래된 순으로 --refresh 팀만
+    rdone = 0
+    if args.refresh and args.refresh > 0:
+        state = load_state(args.state)
+        existing = json.loads(VIDEOS.read_text(encoding="utf-8")).get("teams") or []
+        queue = order_existing_for_refresh(existing, state, only=only or None)
+        for rec in queue:
+            if rdone >= args.refresh:
+                break
+            if time.time() - started > args.time_budget:
+                break
+            entry = refresh_team(rec, cache, sleep_s=args.sleep)
+            by_key[rec["teamKey"]] = entry
+            cache["updatedAt"] = now_iso()
+            cpath.parent.mkdir(parents=True, exist_ok=True)
+            cpath.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            if entry.get("checkedAt") and entry.get("status") in ("ok", "no_candidate"):
+                state.setdefault("checkedAt", {})[rec["teamKey"]] = entry["checkedAt"]
+                save_state(args.state, state)
+            rdone += 1
+            r = entry.get("record")
+            if r:
+                detail = (f"{entry.get('upgradeReason')} {r.get('videoKind')} {r.get('videoId')} "
+                          f"{(r.get('title') or '')[:50]}")
+            else:
+                detail = entry.get("reason") or ""
+            print(f"[refresh {rdone}] {rec['name']} -> {entry['status']} {entry['action']} {detail} "
+                  f"(was {rec.get('videoKind','')} {rec.get('videoId','')})", flush=True)
+            time.sleep(args.sleep)
+        print("refreshed", rdone, json.dumps({"checkedAt_total": len(state.get("checkedAt") or {})},
+                                               ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
