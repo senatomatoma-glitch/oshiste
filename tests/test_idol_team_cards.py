@@ -541,15 +541,20 @@ class FinalProfilePackMergeTests(unittest.TestCase):
             self.assertTrue(c.get("links"))
 
     def test_kpop_aliases_map_to_same_record(self):
-        jyp = self.t_by[idol._norm_name("J.Y. Park")]
+        jyp = self.t_by.get(idol._norm_name("J.Y. Park")) or self.p_by[idol._norm_name("J.Y. Park")]
         self.assertEqual(jyp.get("aliases"), ["J.Y. Park (박진영)"])
         self.assertEqual(self.p_by[idol._norm_name("J.Y. Park")].get("aliases"), ["J.Y. Park (박진영)"])
-        alias_row = self.t_by[idol._norm_name("J.Y. Park (박진영)")]
-        self.assertEqual(alias_row.get("aliasOf"), "J.Y. Park")
-        self.assertNotIn("photo", alias_row)  # 상세 프로필 중복 집계 방지
-        sj = self.t_by[idol._norm_name("SUPER JUNIOR (83z)")]
+        # 이벤트가 날짜 지나 팀 DB에서 빠진 팀(롤오버)은 별칭 행도 문서에서 빠진다 —
+        # 문서에 살아 있을 때만 검증하고, build_teams_doc 의 별칭 행 동작은 아래 합성 이벤트로 따로 확인한다.
+        alias_row = self.t_by.get(idol._norm_name("J.Y. Park (박진영)"))
+        if alias_row is not None:
+            self.assertEqual(alias_row.get("aliasOf"), "J.Y. Park")
+            self.assertNotIn("photo", alias_row)  # 상세 프로필 중복 집계 방지
+        sj = self.t_by.get(idol._norm_name("SUPER JUNIOR (83z)")) or self.p_by[idol._norm_name("SUPER JUNIOR (83z)")]
         self.assertEqual(sj.get("aliases"), ["슈퍼주니어-83z (이특·희철)"])
-        self.assertEqual(self.t_by[idol._norm_name("슈퍼주니어-83z (이특·희철)")].get("aliasOf"), "SUPER JUNIOR (83z)")
+        sj_alias = self.t_by.get(idol._norm_name("슈퍼주니어-83z (이특·희철)"))
+        if sj_alias is not None:
+            self.assertEqual(sj_alias.get("aliasOf"), "SUPER JUNIOR (83z)")
         js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
         self.assertIn("canon.aliases", js)
         # build_teams_doc: 별칭 라벨 이벤트는 정본 속성만 빌리고 프로필 사본은 만들지 않는다

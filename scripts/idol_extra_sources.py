@@ -218,6 +218,242 @@ def _iso(d: datetime.date) -> str:
     return d.isoformat()
 
 
+# --------------------------------------------------------------------------- 티켓 판매 일정 · 당일권(워크인)
+# 카드 1줄 요약·상세 팝업에 쓰는 판매 회차(선행/일반/추첨/선착)와 당일권(워크인) 가능 여부.
+# 정직 원칙: 공식 페이지·티켓 정보에 실제로 적힌 값만. 언급이 없으면 당일권은 반드시 unknown.
+_TICKET_KIND_LABELS_KO = {"lottery": "추첨", "first": "선착 판매", "general": "일반 판매", "other": "티켓 판매"}
+_TICKET_LABEL_WORDS = (
+    ("オフィシャル", "공식"), ("チケット", "티켓"), ("先行", "선행"), ("抽選", "추첨"),
+    ("先着", "선착"), ("一般", "일반"), ("前売", "사전"), ("販売", "판매"), ("受付", "접수"),
+    ("当日券", "당일권"), ("当日", "당일"), ("女性", "여성"), ("学生", "학생"), ("学割", "학생 할인"),
+    ("会員", "회원"), ("先行抽選", "선행 추첨"), ("限定", "한정"), ("追加", "추가"), ("再販", "재판매"),
+)
+_JP_CHAR_RE = re.compile(r"[ぁ-ゖァ-ヺヽヾー一-龯]")
+_HANGUL_CHAR_RE = re.compile(r"[가-힣ㄱ-ㅎㅏ-ㅣ]")
+
+
+def ticket_sale_kind(label_ja: str, reception_type: str = "") -> str:
+    """TicketDive receptionType·표기 라벨 → lottery | first | general | other."""
+    s = unicodedata.normalize("NFKC", str(label_ja or ""))
+    rt = str(reception_type or "").strip().lower()
+    if rt == "lottery" or "抽選" in s:
+        return "lottery"
+    if rt == "first" or "先着" in s:
+        return "first"
+    if rt == "general" or "一般" in s or "先行" in s or "前売" in s:
+        return "general"
+    return "other"
+
+
+def ticket_sales_label_ko(label_ja: str, kind: str = "") -> str:
+    """일본어 판매 회차 이름(예: 先行抽選·一般販売) → 한국어 표시 라벨."""
+    s = unicodedata.normalize("NFKC", str(label_ja or "")).strip()
+    s = re.sub(r"^(?:修正\s*)?[（(][^）)]{1,12}[）)]\s*", "", s)
+    out = s
+    for ja, ko in _TICKET_LABEL_WORDS:
+        out = out.replace(ja, ko + " ")
+    out = re.sub(r"\s+", " ", out).strip(" ・-_/")
+    if not out or _JP_CHAR_RE.search(out) or not _HANGUL_CHAR_RE.search(out):
+        return _TICKET_KIND_LABELS_KO.get(str(kind or ""), "티켓 판매")
+    return out
+
+
+def jst_iso(value) -> str:
+    """'2026-12-26T13:00:00.000Z' 등 → JST ISO '2026-12-26T22:00+09:00' (날짜만이면 그대로)."""
+    if value is None:
+        return ""
+    s = str(value).strip()
+    if not s:
+        return ""
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+        return s
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})", s)
+        if not m:
+            return ""
+        return "%sT%02d:%s+09:00" % (m.group(1), int(m.group(2)), m.group(3))
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(JST)
+    return dt.strftime("%Y-%m-%dT%H:%M+09:00")
+
+
+def _sale_dt(value, end: bool = False):
+    s = str(value or "").strip()
+    if not s:
+        return None
+    try:
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+            dt = datetime.datetime.fromisoformat(s + ("T23:59" if end else "T00:00"))
+        else:
+            dt = datetime.datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=JST)
+    return dt.astimezone(JST)
+
+
+def ticket_sale_status(start, end, now: datetime.datetime) -> str:
+    """판매 회차 상태 — 지금 시각(JST) 기준. open | upcoming | closed | ''."""
+    s = _sale_dt(start, False)
+    e = _sale_dt(end, True)
+    if s is None and e is None:
+        return ""
+    if s is not None and now < s:
+        return "upcoming"
+    if e is not None and now > e:
+        return "closed"
+    return "open"
+
+
+def finalize_ticket_sales(sales, now: datetime.datetime) -> list:
+    """ticketSales 목록에 지금 시각 기준 status 를 채워 돌려준다(원본은 건드리지 않는다)."""
+    out = []
+    for s in sales or []:
+        if not isinstance(s, dict):
+            continue
+        row = dict(s)
+        row["status"] = ticket_sale_status(row.get("start"), row.get("end"), now)
+        out.append(row)
+    out.sort(key=lambda r: (str(r.get("start") or "9999"), str(r.get("end") or "")))
+    return out
+
+
+# 당일권(워크인) — 공식 설명·티켓 정보에 적힌 '명확한 문구'가 있을 때만 ok/ng.
+# 언급이 없거나 애매하면 언제나 unknown (추정 금지).
+# 1) 강한 NG(당일권 없음 단정) → 2) 명확한 OK 근거 → 3) 약한 NG(전매만·사전예약제) → 4) 매진 표기.
+# "前売券が完売した場合、当日券の販売はございません" 같은 조건부 문구는 NG 로 보지 않는다.
+_WALKIN_HARD_NG = (
+    (re.compile(r"当日券[^\n。]{0,16}?(?:販売|発売|取扱|取り扱い|予定)[^\n。]{0,6}?(?:なし|無し|無|ありません|ございません|未定|中止|行いません|いたしません)"),
+     "当日券なし", "당일권 없음"),
+    (re.compile(r"当日券\s*(?:は|も|が)?\s*(?:なし|無し|無|ありません|ございません|未定|中止|不可)"),
+     "当日券なし", "당일권 없음"),
+    (re.compile(r"当日券\s*[:：]\s*(?:なし|無し|無)"), "当日券なし", "당일권 없음"),
+    (re.compile(r"当日(?:の)?(?:チケット|券)?\s*(?:の)?\s*(?:販売|発売)\s*(?:は|も)?\s*(?:なし|無し|ありません|ございません|行いません|いたしません)"),
+     "当日券なし", "당일권 없음"),
+)
+_WALKIN_WEAK_NG = (
+    (re.compile(r"(?:前売|前売り|前売券)[^\n。]{0,4}?(?:のみ|だけ)"), "前売のみ", "사전 판매만", None),
+    (re.compile(r"事前予約\s*(?:のみ|制|必須)"), "事前予約のみ", "사전 예약만", re.compile(r"(公演|ライブ|イベント|入場|チケット|全席|席|ステージ)")),
+    (re.compile(r"完全\s*(?:事前)?予約\s*制"), "完全予約制", "완전 예약제", re.compile(r"(公演|ライブ|イベント|入場|チケット|全席|席|ステージ)")),
+    (re.compile(r"全席\s*予約\s*制"), "全席予約制", "전석 예약제", None),
+)
+_WALKIN_COND_RE = re.compile(r"(場合|とき|時は|際は|次第)")
+_WALKIN_OPT = r"(?:\s*[（(【\[][^）)】\]]{1,10}[）)】\]])?"
+_DAY_LABEL = r"(?:[【\[（(]\s*)?当日(?:券|チケット)?(?:\s*[】\]）)])?"
+_WALKIN_OK_PLUS_RE = re.compile(
+    _DAY_LABEL + _WALKIN_OPT + r"\s*(?:あり|有り)?\s*(?:各種|各|一般|優先|前方|エリア)?\s*(?:[+＋]|プラス)\s*[¥￥]?\s*([\d,]+)\s*円?"
+    r"(?!\s*(?:[DＤ]|ドリンク|drink|ドリンク代|[名枚回杯]))")
+_WALKIN_OK_YEN_RE = re.compile(
+    _DAY_LABEL + _WALKIN_OPT +
+    r"\s*(?:あり|有り)?\s*(?:各種|各|一般|優先|前方)?\s*[:：]?\s*(?:[¥￥]\s*([\d,]+)|([\d,]+)\s*円)")
+_WALKIN_OK_SLASH_RE = re.compile(r"当日\s*[:：/]\s*[¥￥]?\s*(\d[\d,]{1,6})(?![\d:時])")
+_WALKIN_OK_ORDER_RE = re.compile(r"前売[^\n。]{0,6}?(?:→|⇒|>|＞)[^\n。]{0,4}?当日")
+_WALKIN_OK_ADVDOOR_RE = re.compile(r"ADV\s*/\s*DOOR", re.I)
+_WALKIN_OK_DAYPRICE_RE = re.compile(r"当日料金")
+_WALKIN_OK_DAYSALE_RE = re.compile(r"当日のみ販売")
+_SOLD_OUT_TEXT_RE = re.compile(r"sold\s*out|完売(?!間近|予定|前)|売り切れ|売切(?!間近|目前)", re.I)
+# 무료 설명문의 매진 표기는 이런 조건부·바람·상품 문구를 빼고만 근거로 인정한다.
+_SOLD_OUT_SKIP_RE = re.compile(r"(場合|目指|目標|可能性|予定|商品|物販|グッズ|恐れ|おそれ|かも)")
+_WALKIN_WEAK_SKIP_RE = re.compile(r"(パック|お弁当|お渡し|物販|グッズ|商品|フード|ドリンク|チェキ|特典)")
+
+
+def _walkin_sentence(t: str, start: int, end: int) -> str:
+    s = max(t.rfind("。", 0, start), t.rfind("\n", 0, start)) + 1
+    ends = [x for x in (t.find("。", end), t.find("\n", end)) if x >= 0]
+    e = min(ends) if ends else len(t)
+    return t[s:e]
+
+
+def _walkin_unconditional_hit(t: str, rx) -> bool:
+    """NG 문구가 조건문("〜した場合、当日券はありません") 안에 있으면 NG 로 보지 않는다."""
+    for m in rx.finditer(t):
+        if _WALKIN_COND_RE.search(_walkin_sentence(t, m.start(), m.end())):
+            continue
+        return True
+    return False
+
+
+def _walkin_weak_ng(t: str):
+    for rx, nja, nko, ctx in _WALKIN_WEAK_NG:
+        for m in rx.finditer(t):
+            sent = _walkin_sentence(t, m.start(), m.end())
+            if _WALKIN_COND_RE.search(sent):
+                continue
+            # 物販・フード・特典の予約 문구는 공연 당일권과 무관하다.
+            if _WALKIN_WEAK_SKIP_RE.search(sent):
+                continue
+            if ctx is not None and not ctx.search(sent):
+                continue
+            return nja, nko
+    return None
+
+
+def _walkin_plain_mention(t: str) -> bool:
+    """'当日券' 라는 말이 있다는 것만으로 OK 를 주지 않는다 — 조건부 부재 문장("完売した場合、当日券はありません")은 빼고 본다."""
+    for m in re.finditer(r"当日券", t):
+        sent = _walkin_sentence(t, m.start(), m.end())
+        if any(rx.search(sent) for rx, _, _ in _WALKIN_HARD_NG):
+            continue
+        if _WALKIN_COND_RE.search(sent) and re.search(r"(ございません|ありません|なし|無し|無)", sent):
+            continue
+        return True
+    return False
+
+
+def _walkin_sold_out(t: str):
+    for m in _SOLD_OUT_TEXT_RE.finditer(t):
+        if _SOLD_OUT_SKIP_RE.search(_walkin_sentence(t, m.start(), m.end())):
+            continue
+        word = m.group(0)
+        return ("SOLD OUT", "매진") if word.lower().startswith("sold") else (word, "매진")
+    return None
+
+
+def walkin_from_text(*texts) -> tuple:
+    """공식 설명·티켓 정보 문자열 → (status, note_ja, note_ko).
+
+    status: "ok" | "ng" | "unknown". 명확한 근거 문구가 없으면 반드시 unknown.
+    """
+    raw = "\n".join(str(t) for t in texts if t)
+    if not raw.strip():
+        return "unknown", "", ""
+    t = unicodedata.normalize("NFKC", raw).replace("\r", "\n")
+    for rx, nja, nko in _WALKIN_HARD_NG:
+        if _walkin_unconditional_hit(t, rx):
+            return "ng", nja, nko
+    m = _WALKIN_OK_PLUS_RE.search(t)
+    if m:
+        n = m.group(1).strip(",")
+        return "ok", "当日券 +¥%s" % n, "당일권 +¥%s" % n
+    m = _WALKIN_OK_YEN_RE.search(t)
+    if m:
+        n = (m.group(1) or m.group(2) or "").strip(",")
+        if n:
+            return "ok", "当日券 ¥%s" % n, "당일권 ¥%s" % n
+    m = _WALKIN_OK_SLASH_RE.search(t)
+    if m:
+        n = m.group(1).strip(",")
+        return "ok", "当日券 ¥%s" % n, "당일권 ¥%s" % n
+    if _WALKIN_OK_ORDER_RE.search(t):
+        return "ok", "前売→当日", "당일권 있음"
+    if _WALKIN_OK_ADVDOOR_RE.search(t):
+        return "ok", "ADV/DOOR", "당일권 있음"
+    if _WALKIN_OK_DAYPRICE_RE.search(t):
+        return "ok", "当日料金", "당일권 있음"
+    if _WALKIN_OK_DAYSALE_RE.search(t) or _walkin_plain_mention(t):
+        return "ok", "当日券あり", "당일권 있음"
+    weak = _walkin_weak_ng(t)
+    if weak:
+        return "ng", weak[0], weak[1]
+    sold = _walkin_sold_out(t)
+    if sold:
+        return "ng", sold[0], sold[1]
+    return "unknown", "", ""
+
+
 # --------------------------------------------------------------------------- TicketDive
 def ticketdive_venues() -> dict:
     """TicketDive 상세 페이지(공식 티켓 페이지) 표시용 — 이벤트 URL → 확정 필드."""
@@ -326,8 +562,33 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
     return out
 
 
+def _td_sales_from_infos(infos) -> list:
+    """TicketDive ticketInfoList → ticketSales(회차마다 라벨·종류·시작~마감 JST)."""
+    out = []
+    seen = set()
+    for ti in infos or []:
+        if not isinstance(ti, dict):
+            continue
+        name = _clean(str(ti.get("name") or ""))
+        rt = str(ti.get("receptionType") or "")
+        start = jst_iso(ti.get("startApply") or "")
+        end = jst_iso(ti.get("endApply") or "")
+        if not start and not end:
+            continue
+        kind = ticket_sale_kind(name, rt)
+        label_ja = name or {"lottery": "抽選", "first": "先着販売", "general": "一般販売"}.get(kind, "販売")
+        key = (label_ja, start, end)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"labelJa": label_ja, "labelKo": ticket_sales_label_ko(label_ja, kind),
+                    "kind": kind, "start": start, "end": end, "status": ""})
+    out.sort(key=lambda s: (s.get("start") or "9999", s.get("end") or ""))
+    return out
+
+
 def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
-    """TicketDive 이벤트 상세(__NEXT_DATA__) → 확정된 판매 개시일 등."""
+    """TicketDive 이벤트 상세(__NEXT_DATA__) → 판매 회차(ticketSales)·판매 개시일·당일권 근거."""
     text = http_get(url, timeout=timeout)
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', text, re.S)
     if not m:
@@ -339,9 +600,16 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
         return {}
     infos = ed.get("ticketInfoList") or []
     first_starts = []
+    walk_texts = [str((ed.get("event") or {}).get("detail") or "")]
     for ti in infos:
         if not isinstance(ti, dict):
             continue
+        walk_texts.append(str(ti.get("name") or ""))
+        walk_texts.append(str(ti.get("detail") or ""))
+        for tt in (ti.get("ticketTypes") or []):
+            if isinstance(tt, dict):
+                walk_texts.append(str(tt.get("name") or ""))
+                walk_texts.append(str(tt.get("detail") or ""))
         if str(ti.get("receptionType") or "") != "first":
             continue
         sa = str(ti.get("startApply") or "")
@@ -351,6 +619,9 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
                 first_starts.append(dt.date().isoformat())
             except Exception:  # noqa: BLE001
                 pass
+    sales = _td_sales_from_infos(infos)
+    ends = [s["end"] for s in sales if s.get("end")]
+    walk_status, walk_ja, walk_ko = walkin_from_text(*walk_texts)
     stages = []
     for st in (ed.get("stages") or []):
         if not isinstance(st, dict):
@@ -362,19 +633,39 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
             "venue": _clean(str((st.get("venue") or {}).get("name") or "")),
         })
     return {
+        # saleStart 는 기존 의미 그대로 '일반 선착 판매(receptionType=first) 시작일' — validFrom(Offer.validFrom)용.
         "saleStart": min(first_starts) if first_starts else "",
+        "saleStartEarliest": sales[0]["start"] if sales else "",
+        "saleEnd": max(ends) if ends else "",
+        "ticketSales": sales,
+        "walkIn": walk_status,
+        "walkInNoteJa": walk_ja,
+        "walkInNoteKo": walk_ko,
         "stages": stages,
         "name": _clean(str((ed.get("event") or {}).get("name") or "")),
     }
 
 
+def _cache_entry_fresh(ent, now: datetime.datetime, ttl_hours: float) -> bool:
+    if not isinstance(ent, dict) or not ent.get("fetchedAt"):
+        return False
+    try:
+        at = datetime.datetime.fromisoformat(str(ent["fetchedAt"]))
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=JST)
+        return (now - at).total_seconds() < ttl_hours * 3600
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetime.datetime,
                                 cache_path: str, budget: int = 10, ttl_hours: float = 24.0,
                                 days: int = 30) -> tuple:
-    """TicketDive 링크가 있는 이벤트에 확정된 판매 개시일(ticketSaleStart)을 보강한다.
+    """TicketDive 링크가 있는 이벤트에 판매 일정(ticketSales)·당일권 근거·판매 개시일을 보강한다.
 
-    - 상세 페이지 JSON의 일반 선착 판매(receptionType=first) startApply(일본 시간 날짜)만 사용.
-    - lottery(추첨) 시작일은 일반 판매 개시일이 아니므로 쓰지 않는다.
+    - ticketSales: 상세 JSON ticketInfoList 의 모든 회차(先行抽選·一般販売 등) — 시작/마감을 JST 로.
+    - ticketSaleStart: 기존과 같이 일반 선착 판매(receptionType=first) 시작일만(추첨 시작일은 쓰지 않는다).
+    - walkIn: 공식 설명·티켓 정보의 명확한 문구가 있을 때만 ok/ng, 없으면 unknown.
     - 결과는 cache_path 에 저장해 24시간 재사용(같은 페이지 반복 요청 금지).
     - days: 보강 대상 창(오늘부터 며칠 뒤까지). 호출 측은 포털 수집 창(portal_long_horizon_days,
       오늘~다음 2개월 말일)을 넘긴다 — 30일로 자르면 HABATAKE! IDOL!! Vol.32(2027-01-31,
@@ -388,7 +679,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
     except Exception:  # noqa: BLE001
         cache = {}
     entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
-    out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget}
+    out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget,
+           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0}
     last = today + datetime.timedelta(days=days)
     candidates = []
     for ev in events or []:
@@ -397,44 +689,80 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         start = str(ev.get("start") or "")
         if not start or start < today.isoformat() or start > last.isoformat():
             continue
-        if ev.get("ticketSaleStart"):
-            continue
         url = _ticketdive_url(ev)
         if not url:
             continue
         candidates.append((ev, url))
     for ev, url in candidates:
         ent = entries.get(url)
-        fresh = False
-        if isinstance(ent, dict) and ent.get("fetchedAt"):
-            try:
-                at = datetime.datetime.fromisoformat(ent["fetchedAt"])
-                if at.tzinfo is None:
-                    at = at.replace(tzinfo=JST)
-                fresh = (now - at).total_seconds() < ttl_hours * 3600
-            except Exception:  # noqa: BLE001
-                fresh = False
+        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
                 info = fetch_ticketdive_detail(url, timeout=15)
                 ent = {"fetchedAt": now.isoformat(timespec="seconds"),
-                       "saleStart": info.get("saleStart") or ""}
+                       "saleStart": info.get("saleStart") or "",
+                       "saleStartEarliest": info.get("saleStartEarliest") or "",
+                       "saleEnd": info.get("saleEnd") or "",
+                       "ticketSales": info.get("ticketSales") or [],
+                       "walkIn": info.get("walkIn") or "unknown",
+                       "walkInNoteJa": info.get("walkInNoteJa") or "",
+                       "walkInNoteKo": info.get("walkInNoteKo") or ""}
                 entries[url] = ent
                 time.sleep(0.6)
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
                 out["failed"] += 1
+                # 404·이상 URL 을 매 실행마다 다시 부르지 않도록 실패 기록을 24시간 보관한다.
+                entries[url] = {"fetchedAt": now.isoformat(timespec="seconds"), "saleStart": "",
+                                "saleStartEarliest": "", "saleEnd": "", "ticketSales": [],
+                                "walkIn": "unknown", "walkInNoteJa": "", "walkInNoteKo": "",
+                                "error": type(exc).__name__}
                 continue
-        if isinstance(ent, dict) and ent.get("saleStart") and re.match(r"^\d{4}-\d{2}-\d{2}", ent["saleStart"]):
-            ev["ticketSaleStart"] = ent["saleStart"][:10]
+        elif fresh:
+            out["cached"] += 1
+        if not isinstance(ent, dict):
+            continue
+        applied = False
+        if ent.get("saleStart") and re.match(r"^\d{4}-\d{2}-\d{2}", str(ent["saleStart"])):
+            ev["ticketSaleStart"] = str(ent["saleStart"])[:10]
+            applied = True
+        sales = ent.get("ticketSales")
+        if isinstance(sales, list) and sales:
+            ev["ticketSales"] = [dict(s) for s in sales if isinstance(s, dict)]
+            applied = True
+        if ent.get("saleEnd"):
+            ev["saleEnd"] = ent["saleEnd"]
+        elif isinstance(sales, list) and sales:
+            ends = [s.get("end") for s in sales if isinstance(s, dict) and s.get("end")]
+            if ends:
+                ev["saleEnd"] = max(ends)
+        if ent.get("walkIn"):
+            ev["walkIn"] = str(ent["walkIn"])
+            if ent.get("walkInNoteJa"):
+                ev["walkInNoteJa"] = ent["walkInNoteJa"]
+            if ent.get("walkInNoteKo"):
+                ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        if applied:
             out["enriched"] += 1
-            out["cached" if fresh else "fetched"] += 0
+    out["budget_left"] = max(0, budget - out["fetched"])
+    for ev, _ in candidates:
+        if ev.get("ticketSales"):
+            out["sales"] += 1
+        w = str(ev.get("walkIn") or "unknown")
+        if w == "ok":
+            out["walkin_ok"] += 1
+        elif w == "ng":
+            out["walkin_ng"] += 1
+        else:
+            out["walkin_unknown"] += 1
     doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"), "entries": entries}
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     return out, text
 
 
 def _ticketdive_url(ev: dict) -> str:
+    """이벤트의 TicketDive 상세 URL — 깨진·잘린 URL(…, 공백, 빈 id)은 쓰지 않는다."""
     urls = []
     for l in (ev.get("ticketLinks") or []):
         if isinstance(l, dict) and l.get("url"):
@@ -442,11 +770,18 @@ def _ticketdive_url(ev: dict) -> str:
     for k in ("ticketUrl", "ticketURL"):
         if ev.get(k):
             urls.append(str(ev[k]))
-    for u in urls:
+    for raw in urls:
+        u = raw.strip().split("#")[0].split("?")[0]
+        if not u or "…" in u or "..." in u or re.search(r"\s", u):
+            continue
         if "ticketdive.com/event/" in u:
-            return u.split("#")[0].split("?")[0]
+            tail = u.split("ticketdive.com/event/", 1)[1].strip("/")
+            if tail and re.match(r"^[A-Za-z0-9_\-]+$", tail):
+                return u
         if "t-dv.com/" in u:
-            return u
+            tail = u.split("t-dv.com/", 1)[1].strip("/")
+            if tail and re.match(r"^[A-Za-z0-9_\-]+$", tail):
+                return u
     return ""
 
 
@@ -495,8 +830,15 @@ def parse_tiget_list(text: str, today: datetime.date, horizon: int, regions=("os
 
 
 def parse_tiget_detail(text: str) -> dict:
-    """TIGET 이벤트 상세: JSON-LD Event(회장·시작시각) + 'HH:MM開場 / HH:MM開演'."""
+    """TIGET 이벤트 상세: JSON-LD Event(회장·시작시각·설명·판매 offer) + 'HH:MM開場 / HH:MM開演'.
+
+    - ticketSales: JSON-LD offers.validFrom(판매 개시)을 한 회차로. 마감 시각은 페이지에 구조화 값이 없다.
+    - walkIn: 공식 이벤트 설명(JSON-LD description)의 명례한 문구만. 없으면 unknown.
+      (페이지 전체 텍스트는 다른 이벤트 사이드바가 섞이므로 설명만 본다.)
+    """
     out = {}
+    ld_desc = ""
+    offers = []
     for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text or "", re.S):
         try:
             doc = json.loads(m.group(1), strict=False)
@@ -507,6 +849,9 @@ def parse_tiget_detail(text: str) -> dict:
             out["title"] = _clean(str(doc.get("name") or ""))
             out["venue"] = _clean(str(loc.get("name") or "")) if isinstance(loc, dict) else ""
             out["startDate"] = str(doc.get("startDate") or "")
+            ld_desc = html.unescape(str(doc.get("description") or ""))
+            off = doc.get("offers")
+            offers = off if isinstance(off, list) else ([off] if isinstance(off, dict) else [])
             break
     t = _clean(text)
     om = re.search(r"(\d{1,2}):(\d{2})\s*開場\s*/?\s*(\d{1,2}):(\d{2})\s*開演", t)
@@ -517,7 +862,130 @@ def parse_tiget_detail(text: str) -> dict:
         om2 = re.search(r"(\d{1,2}):(\d{2})\s*開演", t)
         if om2:
             out["startTime"] = "%02d:%s" % (int(om2.group(1)), om2.group(2))
+    starts = []
+    sold_n = 0
+    for o in offers:
+        if not isinstance(o, dict):
+            continue
+        vf = jst_iso(o.get("validFrom") or "")
+        if vf:
+            starts.append(vf)
+        if "soldout" in str(o.get("availability") or "").lower().replace("http://schema.org/", ""):
+            sold_n += 1
+    sales = []
+    if starts:
+        start = min(starts)
+        sales.append({"labelJa": "チケット販売", "labelKo": "티켓 판매", "kind": "general",
+                      "start": start, "end": "", "status": ""})
+        out["ticketSaleStart"] = start[:10]
+    out["ticketSales"] = sales
+    walk = walkin_from_text(ld_desc)
+    if walk[0] == "unknown" and offers and sold_n and sold_n == sum(1 for o in offers if isinstance(o, dict)):
+        walk = ("ng", "完売", "매진")
+    out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
     return out
+
+
+def _tiget_url(ev: dict) -> str:
+    urls = []
+    for l in (ev.get("ticketLinks") or []):
+        if isinstance(l, dict) and l.get("url"):
+            urls.append(str(l["url"]))
+    for k in ("ticketUrl", "ticketURL", "detailUrl"):
+        if ev.get(k):
+            urls.append(str(ev[k]))
+    for u in urls:
+        m = re.search(r"https?://tiget\.net/events/(\d+)", u)
+        if m:
+            return "https://tiget.net/events/%s" % m.group(1)
+    return ""
+
+
+def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.datetime,
+                           cache_path: str, budget: int = 12, ttl_hours: float = 24.0,
+                           days: int = 120) -> tuple:
+    """TIGET 링크가 있는 이벤트에 판매 일정(ticketSales)·당일권 근거·판매 개시일을 보강한다.
+
+    - TIGET 상세 JSON-LD offers.validFrom(판매 개시)·Event.description(당일권 문구)만 사용.
+    - 24시간 TTL 캐시(cache_path)로 재사용, 회당 budget 건까지만 새로 요청.
+    """
+    try:
+        with open(cache_path, encoding="utf-8") as fh:
+            cache = json.load(fh)
+        if not isinstance(cache, dict):
+            cache = {}
+    except Exception:  # noqa: BLE001
+        cache = {}
+    entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
+    out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget,
+           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0}
+    last = today + datetime.timedelta(days=days)
+    candidates = []
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        start = str(ev.get("start") or "")
+        if not start or start < today.isoformat() or start > last.isoformat():
+            continue
+        url = _tiget_url(ev)
+        if not url:
+            continue
+        candidates.append((ev, url))
+    for ev, url in candidates:
+        ent = entries.get(url)
+        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
+        if not fresh and out["fetched"] < budget:
+            out["fetched"] += 1
+            try:
+                info = parse_tiget_detail(http_get(url, timeout=20))
+                ent = {"fetchedAt": now.isoformat(timespec="seconds"),
+                       "ticketSales": info.get("ticketSales") or [],
+                       "ticketSaleStart": info.get("ticketSaleStart") or "",
+                       "walkIn": info.get("walkIn") or "unknown",
+                       "walkInNoteJa": info.get("walkInNoteJa") or "",
+                       "walkInNoteKo": info.get("walkInNoteKo") or ""}
+                entries[url] = ent
+                time.sleep(0.6)
+            except Exception:  # noqa: BLE001
+                out["failed"] += 1
+                continue
+        elif fresh:
+            out["cached"] += 1
+        if not isinstance(ent, dict):
+            continue
+        applied = False
+        sales = ent.get("ticketSales")
+        if isinstance(sales, list) and sales:
+            ev["ticketSales"] = [dict(s) for s in sales if isinstance(s, dict)]
+            ends = [s.get("end") for s in ev["ticketSales"] if s.get("end")]
+            if ends:
+                ev["saleEnd"] = max(ends)
+            applied = True
+        if ent.get("ticketSaleStart") and re.match(r"^\d{4}-\d{2}-\d{2}", str(ent["ticketSaleStart"])):
+            ev["ticketSaleStart"] = str(ent["ticketSaleStart"])[:10]
+            applied = True
+        if ent.get("walkIn"):
+            ev["walkIn"] = str(ent["walkIn"])
+            if ent.get("walkInNoteJa"):
+                ev["walkInNoteJa"] = ent["walkInNoteJa"]
+            if ent.get("walkInNoteKo"):
+                ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        if applied:
+            out["enriched"] += 1
+    out["budget_left"] = max(0, budget - out["fetched"])
+    for ev, _ in candidates:
+        if ev.get("ticketSales"):
+            out["sales"] += 1
+        w = str(ev.get("walkIn") or "unknown")
+        if w == "ok":
+            out["walkin_ok"] += 1
+        elif w == "ng":
+            out["walkin_ng"] += 1
+        else:
+            out["walkin_unknown"] += 1
+    doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"), "entries": entries}
+    return out, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
 # --------------------------------------------------------------------------- 회장 공식 스케줄
@@ -924,6 +1392,79 @@ def parse_livepocket_detail(text: str) -> dict:
     om = re.search(r"開場時間\s*(\d{1,2}[:：]\d{2})", t)
     if om:
         out["openTime"] = _hhmm(om.group(1))
+    sales = _lp_ticket_sales(text)
+    if sales:
+        out["ticketSales"] = sales
+    walk_texts = []
+    for sec_name in ("詳細情報", "受付・チケット情報"):
+        sec = _lp_marked_section(text, sec_name)
+        if sec:
+            walk_texts.append(_clean(sec))
+    walk = walkin_from_text(*walk_texts)
+    out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
+    return out
+
+
+def _lp_marked_section(text: str, name: str) -> str:
+    m = re.search(r"<!-- ### %s start ### -->(.*?)<!-- ### %s end ### -->"
+                  % (re.escape(name), re.escape(name)), text or "", re.S)
+    return m.group(1) if m else ""
+
+
+_LP_DT_RE = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日[^0-9]{0,14}?(\d{1,2})[:：](\d{2})")
+
+
+def _lp_iso(groups) -> str:
+    return "%04d-%02d-%02dT%02d:%s+09:00" % (int(groups[0]), int(groups[1]), int(groups[2]),
+                                              int(groups[3]), groups[4])
+
+
+def _lp_ticket_sales(text: str) -> list:
+    """LivePocket 「受付・チケット情報」 블록 → ticketSales.
+
+    각 li.event-detail-ticket__item 안의 회차 이름·ラベル(先着/抽選)·販売受付期間을 읽는다.
+    """
+    sec = _lp_marked_section(text, "受付・チケット情報")
+    if not sec:
+        return []
+    out = []
+    seen = set()
+    for blk in re.split(r'<li class="event-detail-ticket__item', sec)[1:]:
+        tm = re.search(r'<h3 class="event-detail-ticket-head__title">(.*?)</h3>', blk, re.S)
+        title_html = tm.group(1) if tm else ""
+        lo_m = re.search(r'<span class="label-order">(.*?)</span>', title_html, re.S)
+        lo = _clean(lo_m.group(1)) if lo_m else ""
+        title = _clean(re.sub(r'<span class="label-order">.*?</span>', '', title_html, flags=re.S)) if tm else ""
+        if title and (not lo or lo in title):
+            label_ja = title
+        else:
+            label_ja = (lo + " " + title).strip()
+        if not label_ja:
+            continue
+        pm = re.search(r'販売受付期間</dt>\s*<dd[^>]*>(.*?)</dd>', blk, re.S)
+        per = _clean(pm.group(1)) if pm else ""
+        matches = list(_LP_DT_RE.finditer(per))
+        start = end = ""
+        if len(matches) >= 2:
+            start = _lp_iso(matches[0].groups())
+            end = _lp_iso(matches[1].groups())
+        elif len(matches) == 1:
+            mm = matches[0]
+            wave = per.find("〜")
+            if wave >= 0 and wave < mm.start():
+                end = _lp_iso(mm.groups())
+            else:
+                start = _lp_iso(mm.groups())
+        if not start and not end:
+            continue
+        kind = ticket_sale_kind(label_ja + " " + lo)
+        key = (label_ja, start, end)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"labelJa": label_ja, "labelKo": ticket_sales_label_ko(label_ja, kind),
+                    "kind": kind, "start": start, "end": end, "status": ""})
+    out.sort(key=lambda s: (s.get("start") or "9999", s.get("end") or ""))
     return out
 
 
@@ -969,6 +1510,17 @@ def _apply_livepocket_entry(rec: dict, ent: dict) -> None:
         rec["organizerName"] = ent["organizerName"]
     if ent.get("organizerUrl"):
         rec["organizerUrl"] = ent["organizerUrl"]
+    if isinstance(ent.get("ticketSales"), list) and ent["ticketSales"]:
+        rec["ticketSales"] = [dict(s) for s in ent["ticketSales"] if isinstance(s, dict)]
+        ends = [s.get("end") for s in rec["ticketSales"] if s.get("end")]
+        if ends:
+            rec["saleEnd"] = max(ends)
+    if ent.get("walkIn"):
+        rec["walkIn"] = str(ent["walkIn"])
+        if ent.get("walkInNoteJa"):
+            rec["walkInNoteJa"] = ent["walkInNoteJa"]
+        if ent.get("walkInNoteKo"):
+            rec["walkInNoteKo"] = ent["walkInNoteKo"]
 
 
 def apply_livepocket_details(records: list, cache_path: str, now: datetime.datetime,
@@ -1007,6 +1559,94 @@ def apply_livepocket_details(records: list, cache_path: str, now: datetime.datet
     st["budget_left"] = max(0, budget - st["fetched"])
     doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"), "entries": entries}
     return st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+
+
+def _livepocket_url(ev: dict) -> str:
+    urls = []
+    for l in (ev.get("ticketLinks") or []):
+        if isinstance(l, dict) and l.get("url"):
+            urls.append(str(l["url"]))
+    for k in ("ticketUrl", "ticketURL", "detailUrl"):
+        if ev.get(k):
+            urls.append(str(ev[k]))
+    for u in urls:
+        m = re.search(r"https?://livepocket\.jp/e/[A-Za-z0-9_\-]+", u)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def apply_livepocket_enrichment(events: list, today: datetime.date, now: datetime.datetime,
+                                cache_path: str, budget: int = 20, ttl_hours: float = 24.0,
+                                days: int = 120) -> tuple:
+    """LivePocket 링크가 있는 이벤트에 판매 일정(ticketSales)·당일권 근거를 보강한다.
+
+    - 포털 수집 때 쓰는 것과 같은 캐시(data/idol_livepocket_cache.json)를 공유한다.
+    - 상세를 새로 읽은 경우에만 ticketSales·walkIn 을 캐시에 채운다(24시간 TTL·회당 budget).
+    - ticketSales 키가 없는 옛 캐시 항목은 신선해도 한 번 보강한다.
+    """
+    entries = _cache_load(cache_path)
+    out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget,
+           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0}
+    last = today + datetime.timedelta(days=days)
+    candidates = []
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        start = str(ev.get("start") or "")
+        if not start or start < today.isoformat() or start > last.isoformat():
+            continue
+        url = _livepocket_url(ev)
+        if not url:
+            continue
+        candidates.append((ev, url))
+    for ev, url in candidates:
+        ent = entries.get(url)
+        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
+        if not fresh and out["fetched"] < budget:
+            out["fetched"] += 1
+            try:
+                txt = http_get(url, timeout=20)
+                ent = parse_livepocket_detail(txt)
+                ent["fetchedAt"] = now.isoformat(timespec="seconds")
+                entries[url] = ent
+                time.sleep(0.5)
+            except Exception:  # noqa: BLE001
+                out["failed"] += 1
+                continue
+        elif fresh:
+            out["cached"] += 1
+        if not isinstance(ent, dict):
+            continue
+        applied = False
+        if isinstance(ent.get("ticketSales"), list) and ent["ticketSales"]:
+            ev["ticketSales"] = [dict(s) for s in ent["ticketSales"] if isinstance(s, dict)]
+            ends = [s.get("end") for s in ev["ticketSales"] if s.get("end")]
+            if ends:
+                ev["saleEnd"] = max(ends)
+            applied = True
+        if ent.get("walkIn"):
+            ev["walkIn"] = str(ent["walkIn"])
+            if ent.get("walkInNoteJa"):
+                ev["walkInNoteJa"] = ent["walkInNoteJa"]
+            if ent.get("walkInNoteKo"):
+                ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        if applied:
+            out["enriched"] += 1
+    out["budget_left"] = max(0, budget - out["fetched"])
+    for ev, _ in candidates:
+        if ev.get("ticketSales"):
+            out["sales"] += 1
+        w = str(ev.get("walkIn") or "unknown")
+        if w == "ok":
+            out["walkin_ok"] += 1
+        elif w == "ng":
+            out["walkin_ng"] += 1
+        else:
+            out["walkin_unknown"] += 1
+    doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"), "entries": entries}
+    return out, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
 # --------------------------------------------------------------------------- Eventernote (eventernote.com)
@@ -1423,6 +2063,13 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
             if info.get("startTime"):
                 r["startTime"] = info["startTime"]
                 r["timeText"] = "START %s" % info["startTime"]
+            if info.get("ticketSales"):
+                r["ticketSales"] = info["ticketSales"]
+            if info.get("ticketSaleStart"):
+                r["ticketSaleStart"] = info["ticketSaleStart"]
+            for k in ("walkIn", "walkInNoteJa", "walkInNoteKo"):
+                if info.get(k):
+                    r[k] = info[k]
             if not r.get("venue"):
                 continue
             if _NOT_IDOL.search(r["venue"]):

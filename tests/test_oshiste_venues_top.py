@@ -380,7 +380,8 @@ class Top10DataFileTests(unittest.TestCase):
         base = {5: 120, 4: 95, 3: 70, 2: 55, 1: 30}
         today = datetime.date.fromisoformat(self.doc["today"])
         for e in self.events:
-            self.assertGreaterEqual(e["start"], self.doc["today"], e["eventId"])
+            # 진행 중인 다일 공연(start <= today <= end)도 대상이다 — 종료일이 오늘 이상이면 된다.
+            self.assertGreaterEqual(e["end"], self.doc["today"], e["eventId"])
             self.assertGreaterEqual(e["end"], e["start"])
             self.assertLessEqual(len(e["dates"]), 3 + 10)
             self.assertGreaterEqual(len(e["dates"]), 1)

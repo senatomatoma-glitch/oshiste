@@ -2477,7 +2477,8 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
         if k in best:
             cur = best[k]
             for f in ("venue", "station", "openTime", "startTime", "timeText", "drink",
-                      "detailUrl", "lineup", "ticketLinks", "type"):
+                      "detailUrl", "lineup", "ticketLinks", "type",
+                      "ticketSales", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart", "saleEnd"):
                 if not cur.get(f) and rec.get(f):
                     cur[f] = rec[f]
             cur.setdefault("also_from", [])
@@ -2571,6 +2572,10 @@ def _portal_to_event(rec: dict) -> dict:
         ev["organizerName"] = rec["organizerName"]
     if rec.get("organizerUrl"):
         ev["organizerUrl"] = rec["organizerUrl"]
+    # 티켓 판매 일정·당일권(워크인) 근거 — 소스(수집 시점)에서 확인된 값만 옮긴다. 추정값은 없다.
+    for f in ("ticketSales", "saleEnd", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart"):
+        if rec.get(f):
+            ev[f] = rec[f]
     if rec.get("also_from"):
         ev["alsoFrom"] = rec["also_from"]
     return ev
@@ -2690,7 +2695,8 @@ def merge_ticketdive_refresh(events: list, td_events: list) -> tuple:
     by_id = {e.get("id"): e for e in out if e.get("id")}
     idx = [(e.get("id"), e.get("start") or "", _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
            for e in out]
-    fill_fields = ("venue", "time", "openTime", "startTime", "timeText", "lineup", "detailUrl", "ticketLinks")
+    fill_fields = ("venue", "time", "openTime", "startTime", "timeText", "lineup", "detailUrl", "ticketLinks",
+                   "ticketSales", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart", "saleEnd")
 
     def _missing(v):
         return not v or v in ("회장 미확인", "공식 스케줄 확인")
@@ -3862,6 +3868,190 @@ def _ei_row(key_ko, key_ja, val_html, cls=""):
             % (esc(key_ko), esc(key_ja), esc(key_ko), (" " + cls) if cls else "", val_html))
 
 
+def _sale_parts(value):
+    """'2026-12-26T22:00+09:00' / '2026-12-26' → ('YYYY-MM-DD', 'HH:MM' 또는 '')."""
+    s = str(value or "").strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?", s)
+    if not m:
+        return "", ""
+    date = "%s-%s-%s" % (m.group(1), m.group(2), m.group(3))
+    hm = "%02d:%s" % (int(m.group(4)), m.group(5)) if m.group(4) else ""
+    return date, hm
+
+
+def _sale_md(value):
+    date, _ = _sale_parts(value)
+    if not date:
+        return ""
+    return "%d/%d" % (int(date[5:7]), int(date[8:10]))
+
+
+def _sale_detail_dt(value):
+    date, hm = _sale_parts(value)
+    if not date:
+        return ""
+    d = "%d/%d/%d" % (int(date[0:4]), int(date[5:7]), int(date[8:10]))
+    return ("%s %s" % (d, hm)) if hm else d
+
+
+_SALE_STATUS_LABEL = {"open": ("판매 중", "受付中"), "upcoming": ("예정", "開始前"), "closed": ("마감", "終了")}
+_WALKIN_LABEL = {"ok": ("당일권 가능", "当日券あり"), "ng": ("당일권 없음", "当日券なし"),
+                 "unknown": ("당일권 확인 필요", "当日券要確認")}
+_WALKIN_DETAIL_LABEL = {"ok": ("가능", "あり"), "ng": ("불가", "なし"),
+                       "unknown": ("공식 확인 필요", "公式確認要")}
+
+
+def _sale_short_label(sale):
+    """1줄 요약용 짧은 회차 이름 (KO, JA)."""
+    ja_l = str(sale.get("labelJa") or "")
+    ko_l = str(sale.get("labelKo") or "")
+    kind = str(sale.get("kind") or "")
+    if "先行" in ja_l:
+        return "선행", "先行"
+    if kind == "lottery" or "抽選" in ja_l:
+        return "추첨", "抽選"
+    if "一般" in ja_l:
+        return "일반", "一般"
+    if kind == "first" or "先着" in ja_l:
+        return "선착", "先着"
+    if "当日" in ja_l:
+        return "당일", "当日"
+    if "前売" in ja_l:
+        return "사전", "前売"
+    if ko_l and ja_l and not has_ja(ko_l) and not has_ko(ja_l):
+        return ko_l, ja_l
+    if kind == "lottery":
+        return "추첨", "抽選"
+    if kind == "first":
+        return "선착", "先着"
+    return "판매", "販売"
+
+
+def _sale_span_text(sale):
+    s_md = _sale_md(sale.get("start"))
+    e_md = _sale_md(sale.get("end"))
+    if s_md and e_md:
+        return "%s~%s" % (s_md, e_md)
+    if s_md:
+        return "%s~" % s_md
+    if e_md:
+        return "~%s" % e_md
+    return ""
+
+
+def ticket_sale_summary(ev: dict, now: datetime.datetime = None) -> dict:
+    """카드 1줄 요약 문구 — {"ko", "ja", "source"}. 판매 일정이 없으면 공식 페이지 확인 안내."""
+    if now is None:
+        now = datetime.datetime.now(JST)
+    sales = _finalize_ticket_sales(ev.get("ticketSales"), now)
+    sales = [s for s in sales if _sale_span_text(s)]
+    ko_parts, ja_parts = [], []
+    for s in sales[:2]:
+        lko, lja = _sale_short_label(s)
+        span = _sale_span_text(s)
+        ko_parts.append(("%s %s" % (lko, span)).strip())
+        ja_parts.append(("%s %s" % (lja, span)).strip())
+    if ko_parts:
+        ko = " · ".join(ko_parts)
+        ja = "・".join(ja_parts)
+        if len(sales) > 2:
+            ko += " · 외 %d" % (len(sales) - 2)
+            ja += "・他%d" % (len(sales) - 2)
+        return {"ko": "🎫 " + ko, "ja": "🎫 " + ja, "source": "sales"}
+    # 판매 회차는 없지만 판매 개시일(validFrom/saleStart)만 아는 경우
+    start = str(ev.get("ticketSaleStart") or "")[:10] or _sale_parts(ev.get("saleStart"))[0]
+    if start:
+        end_md = _sale_md(ev.get("saleEnd"))
+        span = ("%s~%s" % (_sale_md(start), end_md)) if end_md else ("%s~" % _sale_md(start))
+        return {"ko": "🎫 판매 " + span, "ja": "🎫 販売 " + span, "source": "start"}
+    return {"ko": "🎫 공식 페이지 확인", "ja": "🎫 公式ページで確認", "source": "none"}
+
+
+def ticket_sale_line_html(ev: dict, now: datetime.datetime = None) -> str:
+    """카드 본문 1줄 요약 바 — 판매 일정 + 당일권(워크인) 칩(+ 매진 표기)."""
+    if now is None:
+        now = datetime.datetime.now(JST)
+    summ = ticket_sale_summary(ev, now)
+    walk = str(ev.get("walkIn") or "unknown").strip().lower()
+    if walk not in ("ok", "ng"):
+        walk = "unknown"
+    w_ko, w_ja = _WALKIN_LABEL[walk]
+    sold_chip = ('<span class="sale-soldout" data-ko="매진" data-ja="完売">매진</span>'
+                 if event_sold_out(ev) else "")
+    return ('<div class="sale-line" data-walkin="%s">'
+            '<span class="sale-sched" data-ko="%s" data-ja="%s">%s</span>'
+            '<span class="sale-walkin %s" data-ko="%s" data-ja="%s">%s</span>%s'
+            '</div>') % (walk, esc(summ["ko"]), esc(summ["ja"]), esc(summ["ko"]),
+                          walk, esc(w_ko), esc(w_ja), esc(w_ko), sold_chip)
+
+
+def render_ticket_sale_box(ev: dict, now: datetime.datetime = None) -> str:
+    """「상세 · 팁」 팝업의 티켓 판매 일정·당일권(워크인) 블록. 확인된 값만 싣는다."""
+    if now is None:
+        now = datetime.datetime.now(JST)
+    sales = _finalize_ticket_sales(ev.get("ticketSales"), now)
+    walk = str(ev.get("walkIn") or "unknown").strip().lower()
+    if walk not in ("ok", "ng"):
+        walk = "unknown"
+    rows = []
+    for s in sales:
+        lko = str(s.get("labelKo") or "")
+        lja = str(s.get("labelJa") or "")
+        if not lko or has_ja(lko) or not has_ko(lko):
+            lko = _sale_short_label(s)[0]
+        if not lja or has_ko(lja) or not has_ja(lja):
+            lja = _sale_short_label(s)[1]
+        st = str(s.get("status") or "")
+        st_html = ""
+        if st in _SALE_STATUS_LABEL:
+            sko, sja = _SALE_STATUS_LABEL[st]
+            st_html = ('<span class="sale-badge %s" data-ko="%s" data-ja="%s">%s</span>'
+                       % (st, esc(sko), esc(sja), esc(sko)))
+        start_t = _sale_detail_dt(s.get("start"))
+        end_t = _sale_detail_dt(s.get("end"))
+        if start_t and end_t:
+            time_txt = "%s ~ %s" % (start_t, end_t)
+        elif start_t:
+            time_txt = "%s ~" % start_t
+        elif end_t:
+            time_txt = "~ %s" % end_t
+        else:
+            continue
+        rows.append('<div class="sale-row"><span class="sale-row-label" data-ko="%s" data-ja="%s">%s</span>'
+                    '%s<span class="sale-row-time">%s</span></div>'
+                    % (esc(lko), esc(lja), esc(lko), st_html, esc(time_txt)))
+    wd_ko, wd_ja = _WALKIN_DETAIL_LABEL[walk]
+    note_ko = str(ev.get("walkInNoteKo") or "").strip()
+    note_ja = str(ev.get("walkInNoteJa") or "").strip()
+    note_html = ""
+    if walk in ("ok", "ng") and (note_ko or note_ja):
+        if not note_ko or has_ja(note_ko):
+            note_ko = note_ja if not has_ja(note_ja) else ""
+        if not note_ja or has_ko(note_ja):
+            note_ja = note_ko if not has_ko(note_ko) else ""
+        if note_ko and note_ja:
+            note_html = ('<span class="sale-walkin-note" data-ko="근거: %s" data-ja="根拠: %s">근거: %s</span>'
+                         % (esc(note_ko), esc(note_ja), esc(note_ko)))
+    walkin_row = ('<div class="sale-walkin-row"><span class="sale-row-label" '
+                  'data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span>'
+                  '<span class="sale-walkin-val %s" data-ko="%s" data-ja="%s">%s</span>%s</div>'
+                  % (walk, esc(wd_ko), esc(wd_ja), esc(wd_ko), note_html))
+    notes = []
+    if not rows:
+        notes.append('<p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." '
+                     'data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p>')
+    if walk == "unknown":
+        notes.append('<p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." '
+                     'data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p>')
+    if event_sold_out(ev):
+        notes.append('<p class="sale-box-note warn" data-ko="⚠️ 매진 표기가 있는 공연이에요. 당일권은 공식 페이지에서 확인해 주세요." '
+                     'data-ja="⚠️ 完売の表記がある公演です。当日券は公式ページでご確認ください。">⚠️ 매진 표기가 있는 공연이에요. 당일권은 공식 페이지에서 확인해 주세요.</p>')
+    title = '<div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div>'
+    rows_html = ('<div class="sale-rows">%s</div>' % "".join(rows)) if rows else ""
+    return '<div class="sale-box" data-walkin="%s">%s%s%s%s</div>\n            ' % (
+        walk, title, rows_html, walkin_row, "".join(notes))
+
+
 def render_event_info(ev: dict, mini: bool = False) -> str:
     """티켓 상세 안 「공연 정보」 블록. 값이 없는 줄은 아예 넣지 않는다.
 
@@ -4329,7 +4519,9 @@ def ics_card_attrs(ev: dict) -> dict:
     }
 
 
-def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
+def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
+                now: datetime.datetime = None) -> str:
+    sale_now = now or datetime.datetime.now(JST)
     eid = esc(ev["id"])
     cat = esc(ev["cat"])
     cat_label = esc(ev.get("catLabel") or CAT_LABEL.get(ev["cat"], ev["cat"]))
@@ -4490,10 +4682,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
               <div class="meta-val" %(venue_attrs)s>%(venue)s</div>%(venue_map)s
             </div>
           </div>
+          %(sale_line)s
         </div>
         <div class="ticket-stub">
           <div class="ticket-detail">
-            %(event_info)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s<div class="access-box" %(detail_box_attrs)s>
+            %(event_info)s%(sale_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s<div class="access-box" %(detail_box_attrs)s>
               %(detail_box_ko)s
             </div>
             %(alt_btn)s
@@ -4555,6 +4748,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False) ->
         "venue_map": venue_map,
         "overlap_box": overlap_box,
         "tip_box": tip_box,
+        "sale_line": ticket_sale_line_html(ev, sale_now),
+        "sale_box": render_ticket_sale_box(ev, sale_now),
         "nook_status": nook_status,
         "detail_box_attrs": detail_box_attrs,
         "detail_box_ko": box_ko,
@@ -4931,11 +5126,11 @@ def update_static_jsonld(top_doc: dict, venue_doc: dict = None) -> list:
 
 
 def render_page(template: str, events: list, availability: list, today: datetime.date, updated: str,
-                jsonld_events: list = None) -> str:
+                jsonld_events: list = None, now: datetime.datetime = None) -> str:
     av_by_id = {a["id"]: a for a in availability}
     chunks = []
     for idx, ev in enumerate(events, 1):
-        chunks.append(render_card(ev, av_by_id[ev["id"]], today))
+        chunks.append(render_card(ev, av_by_id[ev["id"]], today, now=now))
         strip_kind = AFF_STRIP_AFTER.get(idx)
         if strip_kind and idx < len(events):
             chunks.append(render_aff_strip(strip_kind))
@@ -5191,6 +5386,15 @@ _PRICE_TICKETNOTE_CTX = re.compile(r"(전석|지정석|자유석|일반|전방|�
 _PRICE_GOODS_CTX = re.compile(r"(굿즈|グッズ|物販|스티커|뽑기|드링크|ドリンク|별도|別途)", re.I)
 
 
+def _finalize_ticket_sales(sales, now):
+    """ticketSales 에 지금 시각(JST) 기준 status(open/upcoming/closed)를 채운다."""
+    try:
+        import idol_extra_sources as _extra
+        return _extra.finalize_ticket_sales(sales, now)
+    except Exception:  # noqa: BLE001
+        return [dict(s) for s in (sales or []) if isinstance(s, dict)]
+
+
 def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = None) -> dict:
     """planner.html 용 경량 이벤트 색인(공개 정보만).
 
@@ -5263,6 +5467,29 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
         sale_start = str(ev.get("ticketSaleStart") or "").strip()
         if re.match(r"^\d{4}-\d{2}-\d{2}", sale_start):
             rec["validFrom"] = sale_start[:10]
+        # 🎫 티켓 판매 일정(회차별)과 당일권(워크인) 가능 여부 — 공식 페이지에서 확인된 값만.
+        # 없으면 walkIn="unknown" (가능/불가 단정 금지).
+        sales = _finalize_ticket_sales(ev.get("ticketSales"), now)
+        if sales:
+            rec["ticketSales"] = sales
+            sale_starts = [s["start"] for s in sales if s.get("start")]
+            sale_ends = [s["end"] for s in sales if s.get("end")]
+            if sale_starts:
+                rec["saleStart"] = min(sale_starts)
+            if sale_ends:
+                rec["saleEnd"] = max(sale_ends)
+        if not rec.get("saleStart") and rec.get("validFrom"):
+            rec["saleStart"] = rec["validFrom"]
+        if not rec.get("saleEnd"):
+            ev_end = str(ev.get("saleEnd") or "").strip()
+            if ev_end:
+                rec["saleEnd"] = ev_end
+        walk_in = str(ev.get("walkIn") or "unknown").strip().lower()
+        rec["walkIn"] = walk_in if walk_in in ("ok", "ng") else "unknown"
+        if ev.get("walkInNoteJa"):
+            rec["walkInNoteJa"] = str(ev["walkInNoteJa"])
+        if ev.get("walkInNoteKo"):
+            rec["walkInNoteKo"] = str(ev["walkInNoteKo"])
         out.append(rec)
     return {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
             "count": len(out), "events": out}
@@ -5749,21 +5976,84 @@ def main(argv=None) -> int:
         print("IDOL_FESTIVALS kept=%d dropped=%d total=%d" % (
             festivals_report["festivals_kept"], festivals_report["festivals_dropped"], len(events)))
 
-        # TicketDive 공식 상세의 일반 선착 판매 개시일(startApply)로 ticketSaleStart(validFrom) 보강.
-        # - 추첨(lottery) 시작일은 쓰지 않는다. 캐시 24시간·1회 10건까지만 상세 요청.
+        # TicketDive 공식 상세의 일반 선착 판매 개시일(startApply)로 ticketSaleStart(validFrom) 보강 +
+        # 판매 회차(ticketSales)·당일권(워크인) 근거 보강.
+        # - ticketSaleStart 는 추첨(lottery) 시작일은 쓰지 않는다. 캐시 24시간·회당 예산까지만 상세 요청.
         td_cache_text = None
+        tiget_cache_text = None
+        lp_enrich_text = None
         td_cache_path = os.path.join(BASE, "data", "idol_ticketdive_cache.json")
+        tiget_cache_path = os.path.join(BASE, "data", "idol_tiget_cache.json")
+        lp_cache_path = os.path.join(BASE, "data", "idol_livepocket_cache.json")
         if os.environ.get("IDOL_TICKETDIVE_ENRICH", "1").strip() != "0":
             try:
                 import idol_extra_sources as _extra_td
+                try:
+                    td_budget = int(os.environ.get("IDOL_TD_ENRICH_BUDGET", "20") or 20)
+                except ValueError:
+                    td_budget = 20
                 td_rep, td_cache_text = _extra_td.apply_ticketdive_enrichment(
-                    events, today, now, td_cache_path, budget=10,
+                    events, today, now, td_cache_path, budget=td_budget,
                     days=portal_long_horizon_days(today))
-                print("IDOL_TD_ENRICH enriched=%d fetched=%d failed=%d" % (
-                    td_rep.get("enriched", 0), td_rep.get("fetched", 0), td_rep.get("failed", 0)))
+                print("IDOL_TD_ENRICH enriched=%d fetched=%d failed=%d sales=%d walkin=%d/%d/%d" % (
+                    td_rep.get("enriched", 0), td_rep.get("fetched", 0), td_rep.get("failed", 0),
+                    td_rep.get("sales", 0), td_rep.get("walkin_ok", 0), td_rep.get("walkin_ng", 0),
+                    td_rep.get("walkin_unknown", 0)))
             except Exception as exc:  # noqa: BLE001 - 보강 실패는 기존 일정으로 계속
                 print("IDOL_TD_ENRICH error %s" % type(exc).__name__)
                 td_cache_text = None
+        # TIGET 상세 JSON-LD (offers.validFrom·Event.description) — 판매 일정·당일권 근거 보강.
+        if os.environ.get("IDOL_TIGET_ENRICH", "1").strip() != "0":
+            try:
+                import idol_extra_sources as _extra_tg
+                try:
+                    tg_budget = int(os.environ.get("IDOL_TIGET_ENRICH_BUDGET", "15") or 15)
+                except ValueError:
+                    tg_budget = 15
+                tg_rep, tiget_cache_text = _extra_tg.apply_tiget_enrichment(
+                    events, today, now, tiget_cache_path, budget=tg_budget,
+                    days=portal_long_horizon_days(today))
+                print("IDOL_TG_ENRICH enriched=%d fetched=%d failed=%d sales=%d walkin=%d/%d/%d" % (
+                    tg_rep.get("enriched", 0), tg_rep.get("fetched", 0), tg_rep.get("failed", 0),
+                    tg_rep.get("sales", 0), tg_rep.get("walkin_ok", 0), tg_rep.get("walkin_ng", 0),
+                    tg_rep.get("walkin_unknown", 0)))
+            except Exception as exc:  # noqa: BLE001 - 보강 실패는 기존 일정으로 계속
+                print("IDOL_TG_ENRICH error %s" % type(exc).__name__)
+                tiget_cache_text = None
+        # LivePocket 상세 「受付・チケット情報」 — 판매 일정·당일권 근거 보강.
+        if os.environ.get("IDOL_LIVEPOCKET_ENRICH", "1").strip() != "0":
+            try:
+                import idol_extra_sources as _extra_lp
+                try:
+                    lp_budget = int(os.environ.get("IDOL_LP_ENRICH_BUDGET", "20") or 20)
+                except ValueError:
+                    lp_budget = 20
+                lp_rep, lp_enrich_text = _extra_lp.apply_livepocket_enrichment(
+                    events, today, now, lp_cache_path, budget=lp_budget,
+                    days=portal_long_horizon_days(today))
+                print("IDOL_LP_ENRICH enriched=%d fetched=%d failed=%d sales=%d walkin=%d/%d/%d" % (
+                    lp_rep.get("enriched", 0), lp_rep.get("fetched", 0), lp_rep.get("failed", 0),
+                    lp_rep.get("sales", 0), lp_rep.get("walkin_ok", 0), lp_rep.get("walkin_ng", 0),
+                    lp_rep.get("walkin_unknown", 0)))
+            except Exception as exc:  # noqa: BLE001 - 보강 실패는 기존 일정으로 계속
+                print("IDOL_LP_ENRICH error %s" % type(exc).__name__)
+                lp_enrich_text = None
+        # 공연 가격·메모(공식 스케줄에서 옮긴 값)의 명확한 당일권 문구 — 소스별 보강에서 아직 모르는 경우만.
+        # 근거가 없으면 아무것도 넣지 않는다(기본값 unknown).
+        if os.environ.get("IDOL_WALKIN_PRICE_FALLBACK", "1").strip() != "0":
+            try:
+                import idol_extra_sources as _extra_walk
+                filled = 0
+                for ev in events:
+                    if isinstance(ev, dict) and str(ev.get("walkIn") or "unknown") == "unknown":
+                        wst, wja, wko = _extra_walk.walkin_from_text(
+                            ev.get("price"), ev.get("price_ja"), ev.get("ticketNote"), ev.get("ticketNoteJa"))
+                        if wst != "unknown":
+                            ev["walkIn"], ev["walkInNoteJa"], ev["walkInNoteKo"] = wst, wja, wko
+                            filled += 1
+                print("IDOL_WALKIN price_notes=%d" % filled)
+            except Exception as exc:  # noqa: BLE001
+                print("IDOL_WALKIN error %s" % type(exc).__name__)
 
         # Airbnb 숙소 검색어 정규화 — 오사카 난바 연계는 그대로, 오사카 밖 원정은 그 공연 도시·회장 권역으로.
         for ev in events:
@@ -5839,7 +6129,7 @@ def main(argv=None) -> int:
         top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
         # JSON-LD 구조화 데이터: idol-stay 대표 대형 공연은 top10(실제 데이터)에서 가져온다.
         html_text = render_page(template, events, availability, today, updated,
-                                jsonld_events=top_doc.get("events") or events)
+                                jsonld_events=top_doc.get("events") or events, now=now)
         try:
             venue_guides_doc = load_json(VENUE_GUIDES_PATH)
         except Exception:  # noqa: BLE001 - 가이드 JSON 이 없어도 페이지 생성은 계속
@@ -5888,6 +6178,10 @@ def main(argv=None) -> int:
             checks.append(("data/idol_portal_events.json", portal_text))
         if td_cache_text is not None:
             checks.append(("data/idol_ticketdive_cache.json", td_cache_text))
+        if tiget_cache_text is not None:
+            checks.append(("data/idol_tiget_cache.json", tiget_cache_text))
+        if lp_enrich_text is not None:
+            checks.append(("data/idol_livepocket_cache.json", lp_enrich_text))
         if korea_auto_text is not None:
             checks.append(("data/idol_korea_auto.json", korea_auto_text))
         checks.append(("data/idol_teams.json", teams_text))
@@ -5923,6 +6217,10 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(PORTAL_PATH, portal_text))
             if td_cache_text is not None:
                 wrote.append(write_if_changed(td_cache_path, td_cache_text))
+            if tiget_cache_text is not None:
+                wrote.append(write_if_changed(tiget_cache_path, tiget_cache_text))
+            if lp_enrich_text is not None:
+                wrote.append(write_if_changed(lp_cache_path, lp_enrich_text))
             if korea_auto_text is not None:
                 wrote.append(write_if_changed(KOREA_AUTO_PATH, korea_auto_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
@@ -5948,6 +6246,8 @@ def main(argv=None) -> int:
             return 3
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + (["tdcache"] if td_cache_text is not None else []) \
+            + (["tigetcache"] if tiget_cache_text is not None else []) \
+            + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
             + ["teams", "json", "planner", "top", "html"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
