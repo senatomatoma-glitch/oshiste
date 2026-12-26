@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-26T00:24:25+09:00",
+ "generatedAt": "2026-12-26T16:09:34+09:00",
  "regions": [
   "osaka",
   "kobe",
@@ -12,7 +12,7 @@
    "pages_ok": 14,
    "pages_failed": 0,
    "errors": [],
-   "records": 188,
+   "records": 189,
    "lineup_expanded": 23
   },
   "idol_live": {
@@ -24,10 +24,10 @@
    "records": 19
   },
   "ticketdive": {
-   "pages_ok": 11,
+   "pages_ok": 40,
    "pages_failed": 0,
-   "records": 87,
-   "kept": 69
+   "records": 257,
+   "kept": 212
   },
   "tiget": {
    "pages_ok": 18,
@@ -75,7 +75,7 @@
   "esaka_muse": {
    "pages_ok": 3,
    "pages_failed": 0,
-   "records": 51,
+   "records": 52,
    "kept": 17,
    "venue": "ESAKA MUSE"
   },
@@ -127,7 +127,7 @@
     "pages_ok": 14,
     "pages_failed": 0,
     "errors": [],
-    "records": 188,
+    "records": 189,
     "lineup_expanded": 23
    },
    "idol_live": {
@@ -139,10 +139,10 @@
     "records": 19
    },
    "ticketdive": {
-    "pages_ok": 11,
+    "pages_ok": 40,
     "pages_failed": 0,
-    "records": 87,
-    "kept": 69
+    "records": 257,
+    "kept": 212
    },
    "tiget": {
     "pages_ok": 18,
@@ -190,7 +190,7 @@
    "esaka_muse": {
     "pages_ok": 3,
     "pages_failed": 0,
-    "records": 51,
+    "records": 52,
     "kept": 17,
     "venue": "ESAKA MUSE"
    },
@@ -232,11 +232,11 @@
     "fetched_venues": 0
    }
   },
-  "extra_records": 309,
-  "records_total": 747,
+  "extra_records": 452,
+  "records_total": 891,
   "status": "collected",
-  "unique_events": 474,
-  "duplicates_removed": 239,
+  "unique_events": 513,
+  "duplicates_removed": 355,
   "carried_over": 55,
   "carried_regions": [
    "other",
@@ -448,7 +448,7 @@
    "time": "OPEN 18:35 / START 18:55",
    "openTime": "18:35",
    "startTime": "18:55",
-   "timeText": "START 18:35",
+   "timeText": "OPEN 18:35 / START 18:55",
    "lineup": [
     "めろでぃらびっと",
     "アクアリウム。"
@@ -547,10 +547,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "공식 스케줄 확인",
-   "openTime": "",
-   "startTime": "",
-   "timeText": "",
+   "time": "OPEN 10:00 / START 10:30",
+   "openTime": "10:00",
+   "startTime": "10:30",
+   "timeText": "OPEN 10:00 / START 10:30",
    "lineup": [
     "More Sisters"
    ],
@@ -573,7 +573,10 @@
     }
    ],
    "station": "西大橋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-08537a9d84",
@@ -632,10 +635,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "공식 스케줄 확인",
-   "openTime": "",
-   "startTime": "",
-   "timeText": "",
+   "time": "OPEN 18:40 / START 19:10",
+   "openTime": "18:40",
+   "startTime": "19:10",
+   "timeText": "OPEN 18:40 / START 19:10",
    "lineup": [
     "AIMIA"
    ],
@@ -651,8 +654,17 @@
    },
    "searchQuery": "Chuo-Ward--Osaka--Japan",
    "search": "おのせりちゃん。卒業公演 アメリカ村 fanj twice aimia",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/1226onoserichang"
+    }
+   ],
    "station": "四ツ橋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-10c9478062",
@@ -727,7 +739,7 @@
    "time": "OPEN 10:50 / START 12:10",
    "openTime": "10:50",
    "startTime": "12:10",
-   "timeText": "START 11:50",
+   "timeText": "OPEN 11:50 / START 12:10",
    "lineup": [
     "Fille mimi",
     "caprice",
@@ -873,47 +885,6 @@
    "eventType": "対バン"
   },
   {
-   "id": "portal-idol-294813712e",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/87181",
-   "artist": "Shibu3 project TOUR LIVE 2026 『東名阪ばったんきゅプロジェクト〜大阪〜』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "ESAKA MUSE",
-   "start": "2026-12-26",
-   "end": "2026-12-26",
-   "dateLabel": "2026.12.26(토)",
-   "time": "START 12:30",
-   "openTime": "",
-   "startTime": "12:30",
-   "timeText": "START 12:30",
-   "lineup": [
-    "Shibu3 project"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-26",
-    "checkout": "2026-12-27",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "shibu3 project tour live 2026 『東名阪ばったんきゅプロジェクト〜大阪〜』 esaka muse shibu3 project",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idolwatch"
-   ]
-  },
-  {
    "id": "portal-idol-30ace694e3",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -977,10 +948,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "START 10:20",
-   "openTime": "",
-   "startTime": "10:20",
-   "timeText": "START 10:20",
+   "time": "OPEN 10:20 / START 10:40",
+   "openTime": "10:20",
+   "startTime": "10:40",
+   "timeText": "OPEN 10:20 / START 10:40",
    "lineup": [
     "CRYZ"
    ],
@@ -1030,7 +1001,7 @@
    "time": "OPEN 19:10 / START 19:25",
    "openTime": "19:10",
    "startTime": "19:25",
-   "timeText": "START 19:10",
+   "timeText": "OPEN 19:10 / START 19:25",
    "lineup": [
     "ple-a-story",
     "無花果とマシンガン",
@@ -1080,10 +1051,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "OPEN 10:30 / START 10:30",
+   "time": "OPEN 10:30 / START 11:00",
    "openTime": "10:30",
-   "startTime": "10:30",
-   "timeText": "START 10:30",
+   "startTime": "11:00",
+   "timeText": "OPEN 10:30 / START 11:00",
    "lineup": [
     "ENDER YEAHHHz",
     "AQ",
@@ -1196,7 +1167,7 @@
    "time": "OPEN 09:15 / START 09:30",
    "openTime": "09:15",
    "startTime": "09:30",
-   "timeText": "START 09:15",
+   "timeText": "OPEN 09:15 / START 09:30",
    "lineup": [
     "青春シロップ",
     "Lumi Prima",
@@ -1355,7 +1326,7 @@
    "time": "OPEN 09:40 / START 10:10",
    "openTime": "09:40",
    "startTime": "10:10",
-   "timeText": "START 09:40",
+   "timeText": "OPEN 09:40 / START 10:10",
    "lineup": [
     "神井花音",
     "tetote",
@@ -1425,10 +1396,7 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "12月もありがとね 日本橋ポルックスシアター にぃよん！ なにわぱれっと リトルシェノン",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idolwatch"
-   ]
+   "eventType": "ライブ"
   },
   {
    "id": "portal-idol-5710ad3c8d",
@@ -1718,7 +1686,7 @@
    "time": "OPEN 12:20 / START 12:40",
    "openTime": "12:20",
    "startTime": "12:40",
-   "timeText": "START 12:20",
+   "timeText": "OPEN 12:20 / START 12:40",
    "lineup": [
     "ボクセカ"
    ],
@@ -2084,7 +2052,7 @@
    "time": "OPEN 15:15 / START 15:30",
    "openTime": "15:15",
    "startTime": "15:30",
-   "timeText": "START 15:15",
+   "timeText": "OPEN 15:15 / START 15:30",
    "lineup": [
     "Le Siana",
     "うぃるめり！",
@@ -2471,7 +2439,7 @@
    "time": "OPEN 09:40 / START 10:00",
    "openTime": "09:40",
    "startTime": "10:00",
-   "timeText": "",
+   "timeText": "OPEN 09:40 / START 10:00",
    "lineup": [
     "Unity",
     "LuvHz",
@@ -2513,7 +2481,10 @@
     }
    ],
    "station": "四ツ橋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-baa9e0987e",
@@ -2535,7 +2506,7 @@
    "time": "OPEN 17:15 / START 17:45",
    "openTime": "17:15",
    "startTime": "17:45",
-   "timeText": "START 17:15",
+   "timeText": "OPEN 17:15 / START 17:45",
    "lineup": [
     "W.ダブルヴィー",
     "NEO BREAK",
@@ -3082,7 +3053,7 @@
    "time": "OPEN 09:35 / START 09:45",
    "openTime": "09:35",
    "startTime": "09:45",
-   "timeText": "",
+   "timeText": "START 16:05",
    "lineup": [
     "キューハチパーセント！",
     "LunouirTiara",
@@ -3117,7 +3088,10 @@
     }
    ],
    "station": "東梅田",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "idolwatch"
+   ]
   },
   {
    "id": "portal-live-1e04a30eee",
@@ -3264,6 +3238,54 @@
    "organizerUrl": "https://livepocket.jp/p/y0o9s"
   },
   {
+   "id": "portal-tick-4f7d906259",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/battankyu_osaka",
+   "artist": "Shibu3 project TOUR LIVE 2026 『東名阪ばったんきゅプロジェクト〜大阪〜』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ESAKA MUSE",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "dateLabel": "2026.12.26(토)",
+   "time": "OPEN 11:45 / START 12:30",
+   "openTime": "11:45",
+   "startTime": "12:30",
+   "timeText": "OPEN 11:45 / START 12:30",
+   "lineup": [
+    "Shibu3 project"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-26",
+    "checkout": "2026-12-27",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "shibu3 project tour live 2026 『東名阪ばったんきゅプロジェクト〜大阪〜』 esaka muse shibu3 project",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/battankyu_osaka"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live",
+    "idolwatch"
+   ]
+  },
+  {
    "id": "portal-tick-625c1e8538",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -3280,10 +3302,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "START 13:15",
-   "openTime": "",
-   "startTime": "13:15",
-   "timeText": "START 13:15",
+   "time": "OPEN 13:15 / START 13:30",
+   "openTime": "13:15",
+   "startTime": "13:30",
+   "timeText": "OPEN 13:15 / START 13:30",
    "lineup": [
     "アクアリウム。"
    ],
@@ -3306,6 +3328,7 @@
     }
    ],
    "alsoFrom": [
+    "ticketdive",
     "idolwatch"
    ]
   },
@@ -3326,10 +3349,10 @@
    "start": "2026-12-26",
    "end": "2026-12-26",
    "dateLabel": "2026.12.26(토)",
-   "time": "START 16:00",
-   "openTime": "",
-   "startTime": "16:00",
-   "timeText": "START 16:00",
+   "time": "OPEN 16:00 / START 16:15",
+   "openTime": "16:00",
+   "startTime": "16:15",
+   "timeText": "OPEN 16:00 / START 16:15",
    "lineup": [
     "めろでぃらびっと"
    ],
@@ -3352,6 +3375,7 @@
     }
    ],
    "alsoFrom": [
+    "ticketdive",
     "idolwatch"
    ]
   },
@@ -3820,7 +3844,7 @@
    "time": "OPEN 11:30 / START 11:55",
    "openTime": "11:30",
    "startTime": "11:55",
-   "timeText": "START 11:30",
+   "timeText": "OPEN 11:30 / START 11:55",
    "lineup": [
     "AIMIA",
     "ELEVYZ",
@@ -4052,7 +4076,7 @@
    "time": "OPEN 18:50 / START 19:20",
    "openTime": "18:50",
    "startTime": "19:20",
-   "timeText": "",
+   "timeText": "OPEN 18:50 / START 19:20",
    "lineup": [
     "ボクセカ"
    ],
@@ -4075,7 +4099,10 @@
     }
    ],
    "station": "大阪阿部野橋",
-   "eventType": "生誕祭"
+   "eventType": "生誕祭",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-34b255d466",
@@ -4217,7 +4244,7 @@
    "time": "OPEN 12:00 / START 12:30",
    "openTime": "12:00",
    "startTime": "12:30",
-   "timeText": "START 12:00",
+   "timeText": "OPEN 12:00 / START 12:30",
    "lineup": [
     "あおぞらをキミに",
     "ちょこみんと",
@@ -4508,10 +4535,10 @@
    "start": "2026-12-27",
    "end": "2026-12-27",
    "dateLabel": "2026.12.27(일)",
-   "time": "공식 스케줄 확인",
-   "openTime": "",
-   "startTime": "",
-   "timeText": "",
+   "time": "OPEN 18:15 / START 18:45",
+   "openTime": "18:15",
+   "startTime": "18:45",
+   "timeText": "OPEN 18:15 / START 18:45",
    "lineup": [
     "SPRISE"
    ],
@@ -4534,7 +4561,64 @@
     }
    ],
    "station": "梅田",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-idol-720282b24d",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "idolgenba",
+   "detailUrl": "https://idolgenba.com/events/24908686-bc8e-477e-adf7-41a308839658",
+   "artist": "GRINOAH presents.『SALVATION』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "venue": "梅田 BANGBOO",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "dateLabel": "2026.12.27(일)",
+   "time": "OPEN 10:20 / START 10:40",
+   "openTime": "10:20",
+   "startTime": "10:40",
+   "timeText": "OPEN 10:20 / START 10:40",
+   "lineup": [
+    "#PANnana",
+    "Lumi Prima",
+    "GRINOAH",
+    "caprice",
+    "SANUGLOW",
+    "PeterBack",
+    "無花果とマシンガン"
+   ],
+   "price": "D代700円",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-27",
+    "checkout": "2026-12-28",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "grinoah presents.『salvation』 梅田 bangboo #pannana lumi prima grinoah caprice sanuglow peterback 無花果とマシンガン",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/zZiQ3YGAVXcCED"
+    }
+   ],
+   "station": "梅田",
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-7f48f0585a",
@@ -4669,7 +4753,7 @@
    "time": "OPEN 10:40 / START 11:00",
    "openTime": "10:40",
    "startTime": "11:00",
-   "timeText": "START 11:00",
+   "timeText": "OPEN 11:00 / START 11:20",
    "lineup": [
     "NEO BREAK",
     "キラピュアップ",
@@ -4708,6 +4792,7 @@
    "station": "大阪阿部野橋",
    "eventType": "対バン",
    "alsoFrom": [
+    "ticketdive",
     "eventernote",
     "idol_live"
    ]
@@ -5549,55 +5634,6 @@
    ]
   },
   {
-   "id": "portal-tick-6689cdf7fc",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "ticketdive",
-   "detailUrl": "https://ticketdive.com/event/zZiQ3YGAVXcCED",
-   "artist": "GRINOAH presents.『SALVATION』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
-   "venue": "梅田 BANGBOO",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "dateLabel": "2026.12.27(일)",
-   "time": "START 10:20",
-   "openTime": "",
-   "startTime": "10:20",
-   "timeText": "START 10:20",
-   "lineup": [
-    "SANUGLOW",
-    "Lumi Prima",
-    "GRINOAH",
-    "PeterBack",
-    "caprice",
-    "無花果とマシンガン",
-    "#PANnana"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-27",
-    "checkout": "2026-12-28",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "grinoah presents.『salvation』 梅田 bangboo sanuglow lumi prima grinoah peterback caprice 無花果とマシンガン #pannana",
-   "ticketLinks": [
-    {
-     "label": "티켓",
-     "url": "https://ticketdive.com/event/zZiQ3YGAVXcCED"
-    }
-   ]
-  },
-  {
    "id": "portal-tick-66b6f54995",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -5614,10 +5650,10 @@
    "start": "2026-12-27",
    "end": "2026-12-27",
    "dateLabel": "2026.12.27(일)",
-   "time": "START 18:00",
-   "openTime": "",
-   "startTime": "18:00",
-   "timeText": "START 18:00",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
    "lineup": [
     "DIAVEL"
    ],
@@ -5641,6 +5677,7 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -5661,10 +5698,10 @@
    "start": "2026-12-27",
    "end": "2026-12-27",
    "dateLabel": "2026.12.27(일)",
-   "time": "START 12:00",
-   "openTime": "",
-   "startTime": "12:00",
-   "timeText": "START 12:00",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
    "lineup": [
     "AQ",
     "カイジューバイミー",
@@ -5695,6 +5732,9 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/kc20261227"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -5714,10 +5754,10 @@
    "start": "2026-12-27",
    "end": "2026-12-27",
    "dateLabel": "2026.12.27(일)",
-   "time": "START 14:20",
-   "openTime": "",
-   "startTime": "14:20",
-   "timeText": "START 14:20",
+   "time": "OPEN 14:20 / START 14:35",
+   "openTime": "14:20",
+   "startTime": "14:35",
+   "timeText": "OPEN 14:20 / START 14:35",
    "lineup": [
     "SANUGLOW",
     "Lumi Prima",
@@ -5741,6 +5781,9 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/scramble261227"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -6065,7 +6108,7 @@
    "time": "OPEN 09:00 / START 09:20",
    "openTime": "09:00",
    "startTime": "09:20",
-   "timeText": "START 09:00",
+   "timeText": "OPEN 09:00 / START 09:20",
    "lineup": [
     "Chance Movement",
     "なにわぱれっと",
@@ -6411,7 +6454,7 @@
    "time": "OPEN 18:00 / START 18:45",
    "openTime": "18:00",
    "startTime": "18:45",
-   "timeText": "",
+   "timeText": "OPEN 18:00 / START 18:45",
    "lineup": [
     "アブソプ"
    ],
@@ -6434,7 +6477,10 @@
     }
    ],
    "station": "中崎町",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-b317aa9853",
@@ -6724,7 +6770,7 @@
    "time": "OPEN 19:45 / START 20:15",
    "openTime": "19:45",
    "startTime": "20:15",
-   "timeText": "START 19:45",
+   "timeText": "OPEN 19:45 / START 20:15",
    "lineup": [
     "まいどあり！"
    ],
@@ -7027,6 +7073,49 @@
    "organizerUrl": "https://livepocket.jp/p/bzoqr"
   },
   {
+   "id": "portal-tick-3c098e5c8c",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Choco1",
+   "artist": "ちょこみんと初単独公演",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "SHINSAIBASHI SHOVEL",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "dateLabel": "2026.12.28(월)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "ちょこみんと"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-28",
+    "checkout": "2026-12-29",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ちょこみんと初単独公演 shinsaibashi shovel ちょこみんと",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Choco1"
+    }
+   ]
+  },
+  {
    "id": "portal-tige-d2e4048b61",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -7123,7 +7212,7 @@
    "time": "OPEN 18:30 / START 19:00",
    "openTime": "18:30",
    "startTime": "19:00",
-   "timeText": "START 18:30",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "i Moon"
    ],
@@ -7721,7 +7810,7 @@
    "time": "OPEN 19:00 / START 19:30",
    "openTime": "19:00",
    "startTime": "19:30",
-   "timeText": "START 19:00",
+   "timeText": "OPEN 19:00 / START 19:30",
    "lineup": [
     "SANUGLOW"
    ],
@@ -7858,7 +7947,7 @@
    "time": "OPEN 11:00 / START 11:20",
    "openTime": "11:00",
    "startTime": "11:20",
-   "timeText": "START 11:00",
+   "timeText": "OPEN 11:00 / START 11:20",
    "lineup": [
     "Arch Angel",
     "matatabi",
@@ -8184,10 +8273,10 @@
    "start": "2026-12-29",
    "end": "2026-12-29",
    "dateLabel": "2026.12.29(화)",
-   "time": "START 11:30",
-   "openTime": "",
-   "startTime": "11:30",
-   "timeText": "START 11:30",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
    "lineup": [
     "Merry Mellow"
    ],
@@ -8208,6 +8297,9 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/popover_2026thankyou"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -8283,7 +8375,7 @@
    "time": "OPEN 17:30 / START 18:00",
    "openTime": "17:30",
    "startTime": "18:00",
-   "timeText": "START 17:30",
+   "timeText": "OPEN 17:30 / START 18:00",
    "lineup": [
     "Buzzer01&.",
     "ディノゾール",
@@ -8378,7 +8470,7 @@
    "time": "OPEN 18:00 / START 18:30",
    "openTime": "18:00",
    "startTime": "18:30",
-   "timeText": "START 18:00",
+   "timeText": "OPEN 18:00 / START 18:30",
    "lineup": [
     "MIRA DOLL",
     "DIAVEL",
@@ -9110,7 +9202,7 @@
    "time": "OPEN 11:30 / START 14:30",
    "openTime": "11:30",
    "startTime": "14:30",
-   "timeText": "START 11:30",
+   "timeText": "OPEN 11:30 / START 12:00",
    "lineup": [
     "マイフェアガ→ル",
     "ネテルダイヤ",
@@ -9160,7 +9252,7 @@
    "time": "OPEN 18:10 / START 18:30",
    "openTime": "18:10",
    "startTime": "18:30",
-   "timeText": "START 18:10",
+   "timeText": "OPEN 18:10 / START 18:30",
    "lineup": [
     "CRYZ"
    ],
@@ -9262,7 +9354,7 @@
    "time": "OPEN 20:10 / START 20:30",
    "openTime": "20:10",
    "startTime": "20:30",
-   "timeText": "START 20:10",
+   "timeText": "OPEN 20:10 / START 20:30",
    "lineup": [
     "ボクセカ"
    ],
@@ -9707,7 +9799,7 @@
    "time": "OPEN 11:45 / START 12:45",
    "openTime": "11:45",
    "startTime": "12:45",
-   "timeText": "START 11:45",
+   "timeText": "OPEN 11:45 / START 12:45",
    "lineup": [
     "あおぞらをキミに",
     "ちょこみんと",
@@ -10228,7 +10320,7 @@
    "time": "OPEN 10:20 / START 10:45",
    "openTime": "10:20",
    "startTime": "10:45",
-   "timeText": "",
+   "timeText": "OPEN 10:20 / START 10:45",
    "lineup": [
     "Lumi Prima",
     "GRINOAH",
@@ -10256,7 +10348,10 @@
     }
    ],
    "station": "四ツ橋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-2a772f7ae6",
@@ -10767,7 +10862,7 @@
    "time": "OPEN 17:00 / START 17:20",
    "openTime": "17:00",
    "startTime": "17:20",
-   "timeText": "START 17:00",
+   "timeText": "OPEN 17:00 / START 17:20",
    "lineup": [
     "RINARIA",
     "うぃるめり！",
@@ -10858,7 +10953,7 @@
    "time": "OPEN 22:00 / START 23:30",
    "openTime": "22:00",
    "startTime": "23:30",
-   "timeText": "START 22:00",
+   "timeText": "OPEN 22:00 / START 23:30",
    "lineup": [
     "むげんこんぜ"
    ],
@@ -11042,7 +11137,7 @@
    "time": "OPEN 12:30 / START 12:50",
    "openTime": "12:30",
    "startTime": "12:50",
-   "timeText": "START 12:30",
+   "timeText": "OPEN 12:30 / START 12:50",
    "lineup": [
     "なにわぱれっと",
     "異次元ポケットドール",
@@ -11154,10 +11249,10 @@
    "start": "2026-12-31",
    "end": "2026-12-31",
    "dateLabel": "2026.12.31(목)",
-   "time": "START 22:00",
-   "openTime": "",
-   "startTime": "22:00",
-   "timeText": "START 22:00",
+   "time": "OPEN 22:00 / START 22:20",
+   "openTime": "22:00",
+   "startTime": "22:20",
+   "timeText": "OPEN 22:00 / START 22:20",
    "lineup": [
     "+Alpha"
    ],
@@ -11346,7 +11441,7 @@
    "time": "OPEN 13:30 / START 14:00",
    "openTime": "13:30",
    "startTime": "14:00",
-   "timeText": "START 13:30",
+   "timeText": "OPEN 13:30 / START 14:00",
    "lineup": [
     "AZ-ON",
     "MAGMAZ",
@@ -11574,10 +11669,10 @@
    "start": "2026-12-31",
    "end": "2026-12-31",
    "dateLabel": "2026.12.31(목)",
-   "time": "START 23:00",
-   "openTime": "",
-   "startTime": "23:00",
-   "timeText": "START 23:00",
+   "time": "OPEN 23:00 / START 23:15",
+   "openTime": "23:00",
+   "startTime": "23:15",
+   "timeText": "OPEN 23:00 / START 23:15",
    "lineup": [
     "ボクセカ",
     "CRYZ"
@@ -11602,6 +11697,7 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -11777,10 +11873,10 @@
    "start": "2027-01-01",
    "end": "2027-01-01",
    "dateLabel": "2027.1.1(금)",
-   "time": "START 01:45",
-   "openTime": "",
-   "startTime": "01:45",
-   "timeText": "START 01:45",
+   "time": "OPEN 01:45 / START 02:00",
+   "openTime": "01:45",
+   "startTime": "02:00",
+   "timeText": "OPEN 01:45 / START 02:00",
    "lineup": [
     "ボクセカ",
     "CRYZ"
@@ -11805,6 +11901,7 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -11825,10 +11922,10 @@
    "start": "2027-01-02",
    "end": "2027-01-02",
    "dateLabel": "2027.1.2(토)",
-   "time": "START 12:15",
-   "openTime": "",
-   "startTime": "12:15",
-   "timeText": "START 12:15",
+   "time": "OPEN 12:15 / START 12:45",
+   "openTime": "12:15",
+   "startTime": "12:45",
+   "timeText": "OPEN 12:15 / START 12:45",
    "lineup": [
     "セツナフロート"
    ],
@@ -12003,10 +12100,10 @@
    "start": "2027-01-03",
    "end": "2027-01-03",
    "dateLabel": "2027.1.3(일)",
-   "time": "START 18:20",
-   "openTime": "",
-   "startTime": "18:20",
-   "timeText": "START 18:20",
+   "time": "OPEN 18:20 / START 18:40",
+   "openTime": "18:20",
+   "startTime": "18:40",
+   "timeText": "OPEN 18:20 / START 18:40",
    "lineup": [
     "NO♡AF",
     "SiLENT←NOiSE",
@@ -12264,7 +12361,7 @@
    "time": "OPEN 15:30 / START 16:00",
    "openTime": "15:30",
    "startTime": "16:00",
-   "timeText": "START 15:30",
+   "timeText": "OPEN 15:30 / START 16:00",
    "lineup": [
     "Lumi Prima",
     "GRINOAH",
@@ -12410,7 +12507,7 @@
    "time": "OPEN 11:15 / START 12:00",
    "openTime": "11:15",
    "startTime": "12:00",
-   "timeText": "START 11:15",
+   "timeText": "OPEN 11:15 / START 12:00",
    "lineup": [
     "あおぞらをキミに",
     "ちょこみんと",
@@ -12446,45 +12543,6 @@
    ]
   },
   {
-   "id": "portal-idol-87eab6d7cd",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/102820",
-   "artist": "RISING 巫女公演",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "心斎橋SHOVEL",
-   "start": "2027-01-03",
-   "end": "2027-01-03",
-   "dateLabel": "2027.1.3(일)",
-   "time": "START 11:50",
-   "openTime": "",
-   "startTime": "11:50",
-   "timeText": "START 11:50",
-   "lineup": [
-    "ボクセカ",
-    "CRYZ"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-03",
-    "checkout": "2027-01-04",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "rising 巫女公演 心斎橋shovel ボクセカ cryz",
-   "eventType": "ライブ"
-  },
-  {
    "id": "portal-idol-a19a08ce28",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -12504,7 +12562,7 @@
    "time": "OPEN 10:00 / START 10:20",
    "openTime": "10:00",
    "startTime": "10:20",
-   "timeText": "START 10:00",
+   "timeText": "OPEN 10:00 / START 10:20",
    "lineup": [
     "STARRY×NIGHT↗︎",
     "ぜろから☆すた→と",
@@ -12692,7 +12750,7 @@
    "time": "OPEN 17:30 / START 18:00",
    "openTime": "17:30",
    "startTime": "18:00",
-   "timeText": "START 17:30",
+   "timeText": "OPEN 17:30 / START 18:00",
    "lineup": [
     "あおぞらをキミに",
     "ちょこみんと",
@@ -12997,6 +13055,54 @@
    "organizerUrl": "https://livepocket.jp/p/8ztwu"
   },
   {
+   "id": "portal-tick-0dc337793f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/13risingmiko",
+   "artist": "RISING 巫女公演",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋SHOVEL",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "dateLabel": "2027.1.3(일)",
+   "time": "OPEN 11:30 / START 11:50",
+   "openTime": "11:30",
+   "startTime": "11:50",
+   "timeText": "OPEN 11:30 / START 11:50",
+   "lineup": [
+    "ボクセカ",
+    "CRYZ"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-03",
+    "checkout": "2027-01-04",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "rising 巫女公演 心斎橋shovel ボクセカ cryz",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/13risingmiko"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-tick-dcab7bce60",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -13013,10 +13119,10 @@
    "start": "2027-01-03",
    "end": "2027-01-03",
    "dateLabel": "2027.1.3(일)",
-   "time": "START 14:00",
-   "openTime": "",
-   "startTime": "14:00",
-   "timeText": "START 14:00",
+   "time": "OPEN 14:00 / START 14:20",
+   "openTime": "14:00",
+   "startTime": "14:20",
+   "timeText": "OPEN 14:00 / START 14:20",
    "lineup": [
     "ぜろから☆すた→と",
     "SiLENT←NOiSE"
@@ -13041,7 +13147,83 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-eff9a04235",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/SLSP_0103",
+   "artist": "超！Lovely 新春 CIRCUIT SP",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "FANJ twice / DROP / BEYOND",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "dateLabel": "2027.1.3(일)",
+   "time": "OPEN 10:00 / START 10:30",
+   "openTime": "10:00",
+   "startTime": "10:30",
+   "timeText": "OPEN 10:00 / START 10:30",
+   "lineup": [
+    "Arch Angel",
+    "あいすくりーむぱれっと",
+    "うぃるめり！",
+    "AIMIA",
+    "EVERYTHING IS WONDER",
+    "大阪24区ガールズ～2027お正月特別編成～",
+    "がおがおfluffy",
+    "caprice",
+    "KAMuRO",
+    "キグルミ",
+    "COzMICぱれーど",
+    "サルヴァドールの悪魔",
+    "Charlotte",
+    "すいーとふりる",
+    "SKILL of light",
+    "Squall Line",
+    "にゃんらゔ♡",
+    "ネテルダイヤ",
+    "柊ゆう",
+    "fille mimi",
+    "+Alpha",
+    "ple-a-story",
+    "Poifull",
+    "POLARIS",
+    "matatabi",
+    "ミケネコガールズ",
+    "むげんこんぜ",
+    "meluQ",
+    "MeluCharm",
+    "Morpho"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-03",
+    "checkout": "2027-01-04",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "超！lovely 新春 circuit sp fanj twice / drop / beyond arch angel あいすくりーむぱれっと うぃるめり！ aimia everything is wonder 大阪24区ガールズ～2027お正月特別編成～ がおがおfluffy caprice kamuro キグルミ cozmicぱれーど サルヴァドールの悪魔 charlotte すいーとふりる skill of light squall line にゃんらゔ♡ ネテルダイヤ 柊ゆう fille mimi +alpha ple-a-story poifull polaris matatabi ミケネコガールズ むげんこんぜ meluq melucharm morpho",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/SLSP_0103"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -13152,7 +13334,7 @@
    "time": "OPEN 17:50 / START 18:10",
    "openTime": "17:50",
    "startTime": "18:10",
-   "timeText": "",
+   "timeText": "OPEN 17:50 / START 18:10",
    "lineup": [
     "ЯiM:MiR",
     "ぴゅあふるすくりーむ",
@@ -13178,7 +13360,10 @@
     }
    ],
    "station": "東梅田",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-13b138f1ac",
@@ -13608,7 +13793,7 @@
    "time": "OPEN 14:40 / START 15:00",
    "openTime": "14:40",
    "startTime": "15:00",
-   "timeText": "",
+   "timeText": "OPEN 14:40 / START 15:00",
    "lineup": [
     "tune time capsule",
     "WT☆Egret"
@@ -13632,7 +13817,10 @@
     }
    ],
    "station": "東梅田",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "alsoFrom": [
+    "ticketdive"
+   ]
   },
   {
    "id": "portal-idol-ef2e7333c3",
@@ -13738,10 +13926,10 @@
    "start": "2027-01-04",
    "end": "2027-01-04",
    "dateLabel": "2027.1.4(월)",
-   "time": "START 17:30",
-   "openTime": "",
-   "startTime": "17:30",
-   "timeText": "START 17:30",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
    "lineup": [
     "THE GAME SHOP",
     "Maxx Xero",
@@ -13774,6 +13962,7 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -13875,10 +14064,10 @@
    "start": "2027-01-05",
    "end": "2027-01-05",
    "dateLabel": "2027.1.5(화)",
-   "time": "START 18:00",
-   "openTime": "",
-   "startTime": "18:00",
-   "timeText": "START 18:00",
+   "time": "OPEN 18:00 / START 18:20",
+   "openTime": "18:00",
+   "startTime": "18:20",
+   "timeText": "OPEN 18:00 / START 18:20",
    "lineup": [
     "ディノゾール",
     "ネテルダイヤ",
@@ -14177,6 +14366,52 @@
    ]
   },
   {
+   "id": "portal-tick-e2a3f2ad4c",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "kobe",
+   "regionLabel": "고베",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/KOBEidolport0105",
+   "artist": "KOBE IDOLPORT-HAPPY NEW YEAR!!-",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "神戸HarborStudio",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "dateLabel": "2027.1.5(화)",
+   "time": "OPEN 18:45 / START 19:10",
+   "openTime": "18:45",
+   "startTime": "19:10",
+   "timeText": "OPEN 18:45 / START 19:10",
+   "lineup": [
+    "グットクルー",
+    "すーぱーぷーばぁー!!",
+    "スイモアマイモン！",
+    "POLARIS"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kobe--Hyogo--Japan",
+   "search": "kobe idolport-happy new year!!- 神戸harborstudio グットクルー すーぱーぷーばぁー!! スイモアマイモン！ polaris",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/KOBEidolport0105"
+    }
+   ]
+  },
+  {
    "id": "portal-idol-0841e0d373",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -14196,7 +14431,7 @@
    "time": "OPEN 19:00 / START 19:30",
    "openTime": "19:00",
    "startTime": "19:30",
-   "timeText": "",
+   "timeText": "OPEN 19:00 / START 19:30",
    "lineup": [
     "キューハチパーセント！"
    ],
@@ -14221,6 +14456,7 @@
    "station": "東梅田",
    "eventType": "対バン",
    "alsoFrom": [
+    "ticketdive",
     "eventernote",
     "idol_live"
    ]
@@ -14324,7 +14560,7 @@
    "time": "OPEN 18:00 / START 18:30",
    "openTime": "18:00",
    "startTime": "18:30",
-   "timeText": "START 18:00",
+   "timeText": "OPEN 18:00 / START 18:30",
    "lineup": [
     "AZ-ON",
     "cleomery",
@@ -15072,7 +15308,7 @@
    "time": "OPEN 19:00 / START 19:30",
    "openTime": "19:00",
    "startTime": "19:30",
-   "timeText": "START 19:00",
+   "timeText": "OPEN 19:00 / START 19:30",
    "lineup": [
     "すべての瞬間は君だった。"
    ],
@@ -15120,7 +15356,7 @@
    "time": "OPEN 18:00 / START 18:20",
    "openTime": "18:00",
    "startTime": "18:20",
-   "timeText": "START 18:00",
+   "timeText": "OPEN 18:00 / START 18:20",
    "lineup": [
     "MeluCharm",
     "むげんこんぜ"
@@ -15435,10 +15671,10 @@
    "start": "2027-01-08",
    "end": "2027-01-08",
    "dateLabel": "2027.1.8(금)",
-   "time": "START 18:30",
-   "openTime": "",
-   "startTime": "18:30",
-   "timeText": "START 18:30",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "AZ-ON"
    ],
@@ -15486,7 +15722,7 @@
    "time": "OPEN 18:00 / START 18:30",
    "openTime": "18:00",
    "startTime": "18:30",
-   "timeText": "START 18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
    "lineup": [
     "シンセカイヒーロー",
     "Fille mimi",
@@ -15516,6 +15752,7 @@
    "station": "心斎橋",
    "eventType": "対バン",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -15630,7 +15867,7 @@
    "time": "OPEN 18:30 / START 19:00",
    "openTime": "18:30",
    "startTime": "19:00",
-   "timeText": "START 18:30",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "cleomery"
    ],
@@ -15763,7 +16000,7 @@
    "time": "OPEN 19:00 / START 19:30",
    "openTime": "19:00",
    "startTime": "19:30",
-   "timeText": "START 19:00",
+   "timeText": "OPEN 19:00 / START 19:30",
    "lineup": [
     "アクアリウム。"
    ],
@@ -15991,92 +16228,6 @@
    ]
   },
   {
-   "id": "portal-even-59d7f0e904",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/498174",
-   "artist": "スキトオルアオ 2026-2027tour『Ivy』in OSAKA",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "阿倍野ROCKTOWN",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "OPEN 16:00 / START 16:30",
-   "openTime": "16:00",
-   "startTime": "16:30",
-   "timeText": "",
-   "lineup": [
-    "スキトオルアオ"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "スキトオルアオ 2026-2027tour『ivy』in osaka 阿倍野rocktown スキトオルアオ"
-  },
-  {
-   "id": "portal-even-9e5b744ac3",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/499930",
-   "artist": "りん生誕祭2027『キラキラメモリー』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "梅田amHALL(アムホール)",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "OPEN 18:00 / START 18:30",
-   "openTime": "18:00",
-   "startTime": "18:30",
-   "timeText": "START 18:00",
-   "lineup": [
-    "W.ダブルヴィー",
-    "はるか(W.)",
-    "れな(W.)",
-    "りん(W.)",
-    "らん(W.)",
-    "さほ(W.)",
-    "みのあ(W.)",
-    "ゆな(W.)",
-    "せら(W.)"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "りん生誕祭2027『キラキラメモリー』 梅田amhall(アムホール) w.ダブルヴィー はるか(w.) れな(w.) りん(w.) らん(w.) さほ(w.) みのあ(w.) ゆな(w.) せら(w.)",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idol_live"
-   ]
-  },
-  {
    "id": "portal-even-a5c18ca87a",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -16114,48 +16265,6 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "otona child.presents『超hakoniwa！』 zepp osaka bayside nanimono azatoy hakanai"
-  },
-  {
-   "id": "portal-even-aa14f8868b",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/503353",
-   "artist": "feelNEO私の妹を紹介します！(2027/1/9)",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "阿倍野ROCKTOWN",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "OPEN 12:00 / START 12:30",
-   "openTime": "12:00",
-   "startTime": "12:30",
-   "timeText": "START 12:00",
-   "lineup": [
-    "feelNEO",
-    "スキトオルアオ"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "feelneo私の妹を紹介します！(2027/1/9) 阿倍野rocktown feelneo スキトオルアオ",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idol_live"
-   ]
   },
   {
    "id": "portal-gori-4b84cb6d93",
@@ -16214,86 +16323,6 @@
    ]
   },
   {
-   "id": "portal-idol-12ce6df7cc",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/104482",
-   "artist": "『プラ祭Osaka〜超新春SP!!〜』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "心斎橋SUNHALL",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "START 11:20",
-   "openTime": "",
-   "startTime": "11:20",
-   "timeText": "START 11:20",
-   "lineup": [
-    "アイディライト",
-    "anemoreel",
-    "alpha⁂Lux"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "『プラ祭osaka〜超新春sp!!〜』 心斎橋sunhall アイディライト anemoreel alpha⁂lux",
-   "eventType": "ライブ"
-  },
-  {
-   "id": "portal-idol-13ebb6cd77",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/99250",
-   "artist": "IF FACTORY Presents.「神羅万象」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "心斎橋Fanj twice",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "START 12:40",
-   "openTime": "",
-   "startTime": "12:40",
-   "timeText": "START 12:40",
-   "lineup": [
-    "DIAVEL",
-    "カミサマパレード",
-    "MIRA DOLL"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "if factory presents.「神羅万象」 心斎橋fanj twice diavel カミサマパレード mira doll",
-   "eventType": "ライブ"
-  },
-  {
    "id": "portal-idol-4cfd471397",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -16329,46 +16358,6 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "mirror,mirror 5th anniversary tour~miracle memento~ 大阪公演 esaka muse(江坂muse) mirror,mirror",
-   "eventType": "ライブ"
-  },
-  {
-   "id": "portal-idol-5869a87f39",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/102934",
-   "artist": "IF FACTORY Presents.「アトリエIF～新春もこもこ迎春会～」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "心斎橋Fanj twice",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "START 18:00",
-   "openTime": "",
-   "startTime": "18:00",
-   "timeText": "START 18:00",
-   "lineup": [
-    "カミサマパレード",
-    "DIAVEL",
-    "MIRA DOLL"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "if factory presents.「アトリエif～新春もこもこ迎春会～」 心斎橋fanj twice カミサマパレード diavel mira doll",
    "eventType": "ライブ"
   },
   {
@@ -16485,46 +16474,6 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "稲場愛香バースデーイベントlv29 ～20代ラストもよろしくね～ 大阪① yes theater 稲場愛香",
-   "eventType": "ライブ"
-  },
-  {
-   "id": "portal-idol-b267b818c3",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/105760",
-   "artist": "【11/01】ビビッとLiVE in OSAKA — 大阪あけおめ公演 —",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドルライブポータル)",
-   "venue": "梅田ODYSSEY",
-   "start": "2027-01-09",
-   "end": "2027-01-09",
-   "dateLabel": "2027.1.9(토)",
-   "time": "START 10:15",
-   "openTime": "",
-   "startTime": "10:15",
-   "timeText": "START 10:15",
-   "lineup": [
-    "あたまのなかは8ビット⁉︎",
-    "SPRISE",
-    "Beloved"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-09",
-    "checkout": "2027-01-10",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "【11/01】ビビッとlive in osaka — 大阪あけおめ公演 — 梅田odyssey あたまのなかは8ビット⁉︎ sprise beloved",
    "eventType": "ライブ"
   },
   {
@@ -16655,6 +16604,100 @@
    "organizerUrl": "https://livepocket.jp/p/71uv4"
   },
   {
+   "id": "portal-tick-0b0ce48d7f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/kitto-triangle_OSA",
+   "artist": "きっと大切だった TOUR 2026→2027『Triangle』大阪公演",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田 LIVE SPACE ODYSSEY",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 19:00 / START 19:20",
+   "openTime": "19:00",
+   "startTime": "19:20",
+   "timeText": "OPEN 19:00 / START 19:20",
+   "lineup": [
+    "きっと大切だった",
+    "ALONYS",
+    "+Alpha"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "きっと大切だった tour 2026→2027『triangle』大阪公演 梅田 live space odyssey きっと大切だった alonys +alpha",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/kitto-triangle_OSA"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-0d4e289d40",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/zZCaKrlyKQRAi0uTBJdu",
+   "artist": "りん生誕祭2027『キラキラメモリー』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アムホール",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "W.ダブルヴィー"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "りん生誕祭2027『キラキラメモリー』 アムホール w.ダブルヴィー",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/zZCaKrlyKQRAi0uTBJdu"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "ticketdive",
+    "eventernote",
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-tick-1d6b53a2fd",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -16671,10 +16714,10 @@
    "start": "2027-01-09",
    "end": "2027-01-09",
    "dateLabel": "2027.1.9(토)",
-   "time": "START 15:00",
-   "openTime": "",
-   "startTime": "15:00",
-   "timeText": "START 15:00",
+   "time": "OPEN 15:00 / START 15:20",
+   "openTime": "15:00",
+   "startTime": "15:20",
+   "timeText": "OPEN 15:00 / START 15:20",
    "lineup": [
     "うぃるめり！",
     "ちっぽけほのか"
@@ -16699,6 +16742,210 @@
    ],
    "eventType": "ライブ",
    "alsoFrom": [
+    "ticketdive",
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-321549d1e7",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/MSHOkzp8fnGzEt",
+   "artist": "#キラピュランド vol.3 〜衣装シャッフルの変身魔法☆〜",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋SHOVEL",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 13:40 / START 14:00",
+   "openTime": "13:40",
+   "startTime": "14:00",
+   "timeText": "OPEN 13:40 / START 14:00",
+   "lineup": [
+    "キラピュアップ"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "#キラピュランド vol.3 〜衣装シャッフルの変身魔法☆〜 心斎橋shovel キラピュアップ",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/MSHOkzp8fnGzEt"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-62ddae124d",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/iffactory20270109b",
+   "artist": "IF FACTORY Presents.「アトリエIF～新春もこもこ迎春会～」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋Fanj twice",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "カミサマパレード",
+    "DIAVEL",
+    "MIRA DOLL"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "if factory presents.「アトリエif～新春もこもこ迎春会～」 心斎橋fanj twice カミサマパレード diavel mira doll",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/iffactory20270109b"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-6428dcb07e",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/arlequin_newdawn",
+   "artist": "アルルカン 東名阪FREE LIVE「NEW DAWN」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田 BananaHall",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 16:00 / START 17:00",
+   "openTime": "16:00",
+   "startTime": "17:00",
+   "timeText": "OPEN 16:00 / START 17:00",
+   "lineup": [
+    "アルルカン"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "アルルカン 東名阪free live「new dawn」 梅田 bananahall アルルカン",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/arlequin_newdawn"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-65942fab0b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/plasai_0109",
+   "artist": "『プラ祭Osaka〜超新春SP!!〜』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋SUNHALL",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 11:00 / START 11:20",
+   "openTime": "11:00",
+   "startTime": "11:20",
+   "timeText": "OPEN 11:00 / START 11:20",
+   "lineup": [
+    "アイディライト",
+    "anemoreel",
+    "alpha⁂Lux.",
+    "キューハチパーセント！",
+    "グットクルー",
+    "CRYZ",
+    "サクヤコノハナ",
+    "シンセカイヒーロー",
+    "スイモアマイモン！",
+    "チアフル☆メルティー",
+    "ちょこみんと",
+    "なにわぱれっと",
+    "にぃよん！",
+    "ひろいんあっぷでーと",
+    "PURE ME",
+    "+Alpha",
+    "ボクセカ",
+    "まいどあり！",
+    "Asters Seed練習生"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "『プラ祭osaka〜超新春sp!!〜』 心斎橋sunhall アイディライト anemoreel alpha⁂lux. キューハチパーセント！ グットクルー cryz サクヤコノハナ シンセカイヒーロー スイモアマイモン！ チアフル☆メルティー ちょこみんと なにわぱれっと にぃよん！ ひろいんあっぷでーと pure me +alpha ボクセカ まいどあり！ asters seed練習生",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/plasai_0109"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
     "idol_live"
    ]
   },
@@ -16719,10 +16966,10 @@
    "start": "2027-01-09",
    "end": "2027-01-09",
    "dateLabel": "2027.1.9(토)",
-   "time": "START 13:25",
-   "openTime": "",
-   "startTime": "13:25",
-   "timeText": "START 13:25",
+   "time": "OPEN 13:25 / START 13:40",
+   "openTime": "13:25",
+   "startTime": "13:40",
+   "timeText": "OPEN 13:25 / START 13:40",
    "lineup": [
     "ぼや〜ぢゅ",
     "めろでぃらびっと",
@@ -16753,6 +17000,250 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/imLUS7fESAcQIX"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-6f8db6db4f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/iffactory20270109a",
+   "artist": "IF FACTORY Presents.「神羅万象」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋Fanj twice",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 12:15 / START 12:40",
+   "openTime": "12:15",
+   "startTime": "12:40",
+   "timeText": "OPEN 12:15 / START 12:40",
+   "lineup": [
+    "DIAVEL",
+    "カミサマパレード",
+    "MIRA DOLL",
+    "白黒アリス",
+    "アブソプ",
+    "GRINOAH"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "if factory presents.「神羅万象」 心斎橋fanj twice diavel カミサマパレード mira doll 白黒アリス アブソプ grinoah",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/iffactory20270109a"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-749f34881f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/EY6fDZcAeFDk5KmjjZT7",
+   "artist": "feelNEO私の妹を紹介します！",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ROCKTOWN",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
+   "lineup": [
+    "feelNEO",
+    "スキトオルアオ"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "feelneo私の妹を紹介します！ rocktown feelneo スキトオルアオ",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/EY6fDZcAeFDk5KmjjZT7"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "eventernote",
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-e8b0de1b00",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/0109-bibitlive",
+   "artist": "【11/01】ビビッとLiVE in OSAKA — 大阪あけおめ公演 —",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田ODYSSEY",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 10:00 / START 10:15",
+   "openTime": "10:00",
+   "startTime": "10:15",
+   "timeText": "OPEN 10:00 / START 10:15",
+   "lineup": [
+    "あたまのなかは8ビット⁉︎",
+    "SPRISE",
+    "Beloved",
+    "#PANnana",
+    "アクアリウム",
+    "ハピネスクラッカー！"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "【11/01】ビビッとlive in osaka — 大阪あけおめ公演 — 梅田odyssey あたまのなかは8ビット⁉︎ sprise beloved #pannana アクアリウム ハピネスクラッカー！",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/0109-bibitlive"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-f6a5e6cb92",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/sevenloves_0109",
+   "artist": "seven♡Loves ~Beloved 四大都市tour~in大阪",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田ODYSSEY",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 14:40 / START 15:00",
+   "openTime": "14:40",
+   "startTime": "15:00",
+   "timeText": "OPEN 14:40 / START 15:00",
+   "lineup": [
+    "Beloved",
+    "きっと大切だった",
+    "ハピネスクラッカー"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "seven♡loves ~beloved 四大都市tour~in大阪 梅田odyssey beloved きっと大切だった ハピネスクラッカー",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/sevenloves_0109"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-fbe136c7af",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Ivy_inOSAKA",
+   "artist": "スキトオルアオ 2026-2027tour『Ivy』in OSAKA",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ROCKTOWN",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 16:00 / START 16:30",
+   "openTime": "16:00",
+   "startTime": "16:30",
+   "timeText": "OPEN 16:00 / START 16:30",
+   "lineup": [
+    "スキトオルアオ"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "スキトオルアオ 2026-2027tour『ivy』in osaka rocktown スキトオルアオ",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Ivy_inOSAKA"
+    }
+   ],
+   "alsoFrom": [
+    "eventernote"
    ]
   },
   {
@@ -16923,6 +17414,55 @@
    "organizerUrl": "https://livepocket.jp/p/05q-5"
   },
   {
+   "id": "portal-tick-06ad670416",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/PARTY_2027",
+   "artist": "HAPPY YUKA PARTY⭐︎🚀",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ナンバーゲート",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 17:10 / START 17:30",
+   "openTime": "17:10",
+   "startTime": "17:30",
+   "timeText": "OPEN 17:10 / START 17:30",
+   "lineup": [
+    "SPRISE",
+    "GRINOAH",
+    "カミサマパレード",
+    "MIRA DOLL",
+    "meluQ",
+    "デスキャンディ",
+    "POLARiS"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "happy yuka party⭐︎🚀 ナンバーゲート sprise grinoah カミサマパレード mira doll meluq デスキャンディ polaris",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/PARTY_2027"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-4b2cc0c373",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -16939,10 +17479,10 @@
    "start": "2027-01-10",
    "end": "2027-01-10",
    "dateLabel": "2027.1.10(일)",
-   "time": "START 17:25",
-   "openTime": "",
-   "startTime": "17:25",
-   "timeText": "START 17:25",
+   "time": "OPEN 17:25 / START 17:30",
+   "openTime": "17:25",
+   "startTime": "17:30",
+   "timeText": "OPEN 17:25 / START 17:30",
    "lineup": [
     "苺ねむ"
    ],
@@ -16963,6 +17503,58 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/20270110_ichigo"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-7614142f94",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/lc0110",
+   "artist": "『真冬の！プレゼント大作戦っ♡ -Lollipop♡CHU東名阪ツアー-』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 FANJ twice",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 10:00 / START 10:20",
+   "openTime": "10:00",
+   "startTime": "10:20",
+   "timeText": "OPEN 10:00 / START 10:20",
+   "lineup": [
+    "Lollipop♡CHU",
+    "おちゃメンタル☆パーティー",
+    "すーぱーぷーばぁー!!",
+    "Qu♡Aly",
+    "ワッツ◎さーくる",
+    "脳内パステル"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "『真冬の！プレゼント大作戦っ♡ -lollipop♡chu東名阪ツアー-』 アメリカ村 fanj twice lollipop♡chu おちゃメンタル☆パーティー すーぱーぷーばぁー!! qu♡aly ワッツ◎さーくる 脳内パステル",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/lc0110"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
    ]
   },
   {
@@ -17219,6 +17811,150 @@
    "organizerUrl": "https://livepocket.jp/p/05q-5"
   },
   {
+   "id": "portal-tick-0cb63929e7",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/cuJxg3wHMqgRltRXCEvM",
+   "artist": "感情線は時をこえて pre. 薄線",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ROCKTOWN",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dateLabel": "2027.1.11(월)",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
+   "lineup": [
+    "meluQ",
+    "さくまる。",
+    "感情線は時をこえて"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "感情線は時をこえて pre. 薄線 rocktown meluq さくまる。 感情線は時をこえて",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/cuJxg3wHMqgRltRXCEvM"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-12610c1848",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/C9rxWnnR4do2nKuD0kty",
+   "artist": "ONE MORE Time vol.1",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋CONPASS",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dateLabel": "2027.1.11(월)",
+   "time": "OPEN 14:30 / START 15:00",
+   "openTime": "14:30",
+   "startTime": "15:00",
+   "timeText": "OPEN 14:30 / START 15:00",
+   "lineup": [
+    "おやすみホログラム",
+    "i_andscape.",
+    "cleomery"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "one more time vol.1 心斎橋conpass おやすみホログラム i_andscape. cleomery",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/C9rxWnnR4do2nKuD0kty"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-212773fd7a",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Ba8QbdSg2ZVN0i",
+   "artist": "朝井りおん生誕祭2027",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋VARON",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dateLabel": "2027.1.11(월)",
+   "time": "OPEN 19:00 / START 19:20",
+   "openTime": "19:00",
+   "startTime": "19:20",
+   "timeText": "OPEN 19:00 / START 19:20",
+   "lineup": [
+    "POLARIS",
+    "+Alpha",
+    "matatabi",
+    "MeluCharm"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "朝井りおん生誕祭2027 心斎橋varon polaris +alpha matatabi melucharm",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Ba8QbdSg2ZVN0i"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-tick-4362384606",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -17235,10 +17971,10 @@
    "start": "2027-01-11",
    "end": "2027-01-11",
    "dateLabel": "2027.1.11(월)",
-   "time": "START 09:00",
-   "openTime": "",
-   "startTime": "09:00",
-   "timeText": "START 09:00",
+   "time": "OPEN 09:00 / START 09:30",
+   "openTime": "09:00",
+   "startTime": "09:30",
+   "timeText": "OPEN 09:00 / START 09:30",
    "lineup": [
     "+Alpha",
     "ChanceMovement",
@@ -17288,6 +18024,73 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/DREAMIDOL_2027_0111"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-9c85adc81f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/POPiSTA_2027_0111",
+   "artist": "POPiSTA",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋 VARON",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dateLabel": "2027.1.11(월)",
+   "time": "OPEN 08:10 / START 08:25",
+   "openTime": "08:10",
+   "startTime": "08:25",
+   "timeText": "OPEN 08:10 / START 08:25",
+   "lineup": [
+    "ぼや〜ぢゅ",
+    "プラチナリボン",
+    "リリシック学園",
+    "ふぁんたす！",
+    "ちょこみんと",
+    "宇宙∞プラネクシア",
+    "fille mimi",
+    "Cute Robin",
+    "ネテルダイヤ",
+    "わんみゅーず！",
+    "BUGTTE！",
+    "MeluCharm",
+    "ハピネスクラッカー！",
+    "キラピュアップ",
+    "超★NOVA24'",
+    "なにわぱれっと",
+    "NaNiYoRi",
+    "COzMICぱれーど",
+    "てんぽぷりも♪",
+    "da-gashi☆",
+    "マシュマロドロップ",
+    "スイモアマイモン！"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "popista 心斎橋 varon ぼや〜ぢゅ プラチナリボン リリシック学園 ふぁんたす！ ちょこみんと 宇宙∞プラネクシア fille mimi cute robin ネテルダイヤ わんみゅーず！ bugtte！ melucharm ハピネスクラッカー！ キラピュアップ 超★nova24' なにわぱれっと naniyori cozmicぱれーど てんぽぷりも♪ da-gashi☆ マシュマロドロップ スイモアマイモン！",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/POPiSTA_2027_0111"
+    }
    ]
   },
   {
@@ -17307,10 +18110,10 @@
    "start": "2027-01-11",
    "end": "2027-01-11",
    "dateLabel": "2027.1.11(월)",
-   "time": "START 11:10",
-   "openTime": "",
-   "startTime": "11:10",
-   "timeText": "START 11:10",
+   "time": "OPEN 11:10 / START 11:30",
+   "openTime": "11:10",
+   "startTime": "11:30",
+   "timeText": "OPEN 11:10 / START 11:30",
    "lineup": [
     "i_andscape."
    ],
@@ -17331,10 +18134,13 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/pop_in_at_osaka"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
-   "id": "portal-even-8d914870b6",
+   "id": "portal-tick-db28bec7b8",
    "cat": "chika",
    "catLabel": "지하아이돌",
    "region": "osaka",
@@ -17342,36 +18148,38 @@
    "nook": true,
    "auto": true,
    "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/117837",
-   "artist": "日向にこ BIRTHDAY LIVE 『にこのドキドキ！パーティー！Sweet ♡ Seventeen』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "アメリカ村BEYOND",
-   "start": "2027-01-12",
-   "end": "2027-01-12",
-   "dateLabel": "2027.1.12(화)",
-   "time": "OPEN 19:10 / START 19:40",
-   "openTime": "19:10",
-   "startTime": "19:40",
-   "timeText": "START 19:10",
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Ai4UFzP7O8mGmYdyYhdt",
+   "artist": "間宮あめ生誕祭2027『リバース』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "ROCKTOWN",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dateLabel": "2027.1.11(월)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
    "lineup": [
-    "Merry Mellow"
+    "感情線は時をこえて"
    ],
    "price": "",
    "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
-    "checkin": "2027-01-12",
-    "checkout": "2027-01-13",
+    "checkin": "2027-01-11",
+    "checkout": "2027-01-12",
     "nights": 1,
     "adults": 2
    },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "日向にこ birthday live 『にこのドキドキ！パーティー！sweet ♡ seventeen』 アメリカ村beyond merry mellow",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idol_live"
+   "searchQuery": "Osaka--Japan",
+   "search": "間宮あめ生誕祭2027『リバース』 rocktown 感情線は時をこえて",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Ai4UFzP7O8mGmYdyYhdt"
+    }
    ]
   },
   {
@@ -17559,6 +18367,101 @@
    "organizerUrl": "https://livepocket.jp/p/i39be"
   },
   {
+   "id": "portal-tick-1652324a84",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/MM_nico0112",
+   "artist": "にこのドキドキ！パーティー！Sweet ♡ Seventeen",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 BEYOND",
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "dateLabel": "2027.1.12(화)",
+   "time": "OPEN 19:10 / START 19:40",
+   "openTime": "19:10",
+   "startTime": "19:40",
+   "timeText": "OPEN 19:10 / START 19:40",
+   "lineup": [
+    "Merry Mellow"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-12",
+    "checkout": "2027-01-13",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "にこのドキドキ！パーティー！sweet ♡ seventeen アメリカ村 beyond merry mellow",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/MM_nico0112"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "eventernote",
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-9e496c9381",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/colorlinix_viii",
+   "artist": "『COLORLiNIX Ⅷ 』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "Live House ANIMA",
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "dateLabel": "2027.1.12(화)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "zanka",
+    "JINKS",
+    ".LiNIXLiNE.",
+    "クモリノチ。",
+    "PURE ME"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-12",
+    "checkout": "2027-01-13",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "『colorlinix ⅷ 』 live house anima zanka jinks .linixline. クモリノチ。 pure me",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/colorlinix_viii"
+    }
+   ]
+  },
+  {
    "id": "portal-even-8e637e1f76",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -17695,6 +18598,103 @@
    "organizerUrl": "https://livepocket.jp/p/wbrgm"
   },
   {
+   "id": "portal-tick-0a0e6ace36",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Memory-faded",
+   "artist": "Me'lock Stock pre.『Memory-faded.』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 BEYOND",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "dateLabel": "2027.1.13(수)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "Me'lock Stock",
+    "Goo Goo Goo"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-13",
+    "checkout": "2027-01-14",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "me'lock stock pre.『memory-faded.』 アメリカ村 beyond me'lock stock goo goo goo",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Memory-faded"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-65b0003383",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/qAcg09ZJm8WWCA2SMQvR",
+   "artist": "Drug&Drop presents Drop in!! vol.1",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "シアターマーキュリー",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "dateLabel": "2027.1.13(수)",
+   "time": "OPEN 16:00 / START 16:20",
+   "openTime": "16:00",
+   "startTime": "16:20",
+   "timeText": "OPEN 16:00 / START 16:20",
+   "lineup": [
+    "Drug&Drop",
+    "アイマイ！",
+    "UPローチ",
+    "EcruRare",
+    "シャルロット",
+    "SCRAMBLE SMILE",
+    "玉響storage",
+    "ツヅリカ",
+    "BLUE DAYS CLUB",
+    "My Stage",
+    "Lily wonder"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-13",
+    "checkout": "2027-01-14",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "drug&drop presents drop in!! vol.1 シアターマーキュリー drug&drop アイマイ！ upローチ ecrurare シャルロット scramble smile 玉響storage ツヅリカ blue days club my stage lily wonder",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/qAcg09ZJm8WWCA2SMQvR"
+    }
+   ]
+  },
+  {
    "id": "portal-even-00f6ef4df9",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -17736,6 +18736,57 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "綾崎愛莉果 卒業ライブ 〜 君の笑顔の理由〜 大阪ruido(osaka ruido) neo break 吉田杏(neo break) 夏凪来未(neo break) 佐野詩音(neo break) 桜羽夢來(neo break) 西叶華(neo break) 綾崎愛莉果(neo break)",
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-780b78c5a7",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/NorEverHero1",
+   "artist": "NorEverHero vol.1",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村BEYOND",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "dateLabel": "2027.1.14(목)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "Phantom Style",
+    "ReNa",
+    "令和黎明期",
+    "ender:tic",
+    "ベアディーコリー"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-14",
+    "checkout": "2027-01-15",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "noreverhero vol.1 アメリカ村beyond phantom style rena 令和黎明期 ender:tic ベアディーコリー",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/NorEverHero1"
+    }
+   ],
    "eventType": "ライブ",
    "alsoFrom": [
     "idol_live"
@@ -17879,6 +18930,103 @@
    ]
   },
   {
+   "id": "portal-tick-918d6d5c74",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/LIQUIDTIME_CRUISING",
+   "artist": "LIQUIDTIME MOVEMENT × URBAN CRUISE pre.【LIQUIDTIME CRUISING】",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 BEYOND",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "dateLabel": "2027.1.15(금)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "K-106",
+    "ajiheng",
+    "宇宙森",
+    "ホシミッツ",
+    "ハヤシライフ",
+    "Shom",
+    "Kimists(THE GAME SHOP)"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-15",
+    "checkout": "2027-01-16",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "liquidtime movement × urban cruise pre.【liquidtime cruising】 アメリカ村 beyond k-106 ajiheng 宇宙森 ホシミッツ ハヤシライフ shom kimists(the game shop)",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/LIQUIDTIME_CRUISING"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-af36079e4e",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/mikoseitan_270115",
+   "artist": "KAMuRO 雪城みこ生誕公演 #03 〜みこのプレイリスト、実体化計画。〜",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "FANJ twice",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "dateLabel": "2027.1.15(금)",
+   "time": "OPEN 18:00 / START 18:20",
+   "openTime": "18:00",
+   "startTime": "18:20",
+   "timeText": "OPEN 18:00 / START 18:20",
+   "lineup": [
+    "KAMuRO",
+    "meluQ",
+    "LΩPARA",
+    "AIWO",
+    "LØISLOID",
+    "りのん"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-15",
+    "checkout": "2027-01-16",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "kamuro 雪城みこ生誕公演 #03 〜みこのプレイリスト、実体化計画。〜 fanj twice kamuro meluq lωpara aiwo løisloid りのん",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/mikoseitan_270115"
+    }
+   ]
+  },
+  {
    "id": "portal-even-1123e70174",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -17949,56 +19097,6 @@
    ]
   },
   {
-   "id": "portal-even-a53a06591a",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/112723",
-   "artist": "ムゲン・Q・パーク",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "アメリカ村FANJ twice",
-   "start": "2027-01-16",
-   "end": "2027-01-16",
-   "dateLabel": "2027.1.16(토)",
-   "time": "OPEN 12:30 / START 13:00",
-   "openTime": "12:30",
-   "startTime": "13:00",
-   "timeText": "START 12:30",
-   "lineup": [
-    "meluQ",
-    "Hellzapoppin'",
-    "9DayzGlitchClubTokyo",
-    "AZ-ON",
-    "picco",
-    "Ray_oh",
-    "前澤(@maezawa_lab)",
-    "Eye(@_Eye_0_)",
-    "KAYLLY",
-    "R1cefarm"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-16",
-    "checkout": "2027-01-17",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "ムゲン・q・パーク アメリカ村fanj twice meluq hellzapoppin' 9dayzglitchclubtokyo az-on picco ray_oh 前澤(@maezawa_lab) eye(@_eye_0_) kaylly r1cefarm",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idol_live"
-   ]
-  },
-  {
    "id": "portal-gori-53bfbaad12",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18018,7 +19116,7 @@
    "time": "OPEN 10:30 / START 11:00",
    "openTime": "10:30",
    "startTime": "11:00",
-   "timeText": "START 10:30",
+   "timeText": "OPEN 10:30 / START 11:00",
    "lineup": [
     "STU48",
     "僕が見たかった⻘空(⻘空組)",
@@ -18057,8 +19155,15 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "myth フェス-アイドル花火- satellite vol.1 gorilla hall osaka stu48 僕が見たかった⻘空(⻘空組) ドラマチックレコード すべての瞬間は君だった。 os☆u o2 sophià la mode アイドルは下剋上 jams collection あおぞらをきみに おちゃメンタル☆パーティー サクヤコノハナ w.ダブルヴィー テンシンランマン 脳内パステル #pannana ファーストプレイリスト マジカル・パンチライン love chant 高嶺のなでしこ カラフルスクリーム ナナコロビヤオキ naniwa noise フルコース",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/my-th-fes-idol-hanabi-satellite-vol-1"
+    }
+   ],
    "eventType": "フェス",
    "alsoFrom": [
+    "ticketdive",
     "idol_live"
    ]
   },
@@ -18193,6 +19298,108 @@
    "organizerUrl": "https://livepocket.jp/p/pzwqp"
   },
   {
+   "id": "portal-tick-2d30d04ee5",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/mugen_Q_park_0116",
+   "artist": "ムゲン・Q・パーク",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 FANJ twice",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 12:30 / START 13:00",
+   "openTime": "12:30",
+   "startTime": "13:00",
+   "timeText": "OPEN 12:30 / START 13:00",
+   "lineup": [
+    "meluQ",
+    "Hellzapoppin’",
+    "9DayzGlitchClubTokyo",
+    "AZ-ON",
+    "PASTEL RADIO",
+    "picco",
+    "Ray_Oh",
+    "前澤",
+    "Eye",
+    "KAYLLY",
+    "R1cefarm"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ムゲン・q・パーク アメリカ村 fanj twice meluq hellzapoppin’ 9dayzglitchclubtokyo az-on pastel radio picco ray_oh 前澤 eye kaylly r1cefarm",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/mugen_Q_park_0116"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "eventernote",
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-5fe344281b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/SNiPER_debut0116",
+   "artist": "『SNiPERデビューLIVE~狙い撃ち~』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田amHALL",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 15:30 / START 16:00",
+   "openTime": "15:30",
+   "startTime": "16:00",
+   "timeText": "OPEN 15:30 / START 16:00",
+   "lineup": [
+    "SNiPER",
+    "まいどあり！"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "『sniperデビューlive~狙い撃ち~』 梅田amhall sniper まいどあり！",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/SNiPER_debut0116"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-8a0df3494b",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18209,10 +19416,10 @@
    "start": "2027-01-16",
    "end": "2027-01-16",
    "dateLabel": "2027.1.16(토)",
-   "time": "START 11:30",
-   "openTime": "",
-   "startTime": "11:30",
-   "timeText": "START 11:30",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
    "lineup": [
     "SKE48",
     "anemoreel",
@@ -18269,7 +19476,7 @@
    ]
   },
   {
-   "id": "portal-even-7c7de77771",
+   "id": "portal-tick-c9151431b0",
    "cat": "chika",
    "catLabel": "지하아이돌",
    "region": "osaka",
@@ -18277,44 +19484,81 @@
    "nook": true,
    "auto": true,
    "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/505864",
-   "artist": "花園ひまり -にゃんにゃん祭-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "梅田BANGBOO",
-   "start": "2027-01-17",
-   "end": "2027-01-17",
-   "dateLabel": "2027.1.17(일)",
-   "time": "OPEN 17:30 / START 18:00",
-   "openTime": "17:30",
-   "startTime": "18:00",
-   "timeText": "START 17:30",
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/lilyslash_270116",
+   "artist": "LilyS/ash 1st TOUR「Next Page」【大阪公演】",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "2ndLINE",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 17:00 / START 17:30",
+   "openTime": "17:00",
+   "startTime": "17:30",
+   "timeText": "OPEN 17:00 / START 17:30",
    "lineup": [
-    "感情線は時をこえて",
-    "tune time capsule",
-    "白石ふたば(tune time capsule)",
-    "朝日奈ちゅな(tune time capsule)",
-    "西谷にいな(tune time capsule)",
-    "佐倉萌乃(tune time capsule)",
-    "一ノ瀬てあ(tune time capsule)",
-    "日富ひよ(tune time capsule)",
-    "佐野まい(tune time capsule)"
+    "LilyS/ash"
    ],
    "price": "",
    "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
-    "checkin": "2027-01-17",
-    "checkout": "2027-01-18",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
     "nights": 1,
     "adults": 2
    },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "花園ひまり -にゃんにゃん祭- 梅田bangboo 感情線は時をこえて tune time capsule 白石ふたば(tune time capsule) 朝日奈ちゅな(tune time capsule) 西谷にいな(tune time capsule) 佐倉萌乃(tune time capsule) 一ノ瀬てあ(tune time capsule) 日富ひよ(tune time capsule) 佐野まい(tune time capsule)",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idol_live"
+   "searchQuery": "Osaka--Japan",
+   "search": "lilys/ash 1st tour「next page」【大阪公演】 2ndline lilys/ash",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/lilyslash_270116"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-e0431a09f6",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/graduation-amagaseria-20270116",
+   "artist": "天ヶ瀬りあ卒業公演『graduation -Amagase Ria-』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "BananaHall",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 18:45 / START 19:15",
+   "openTime": "18:45",
+   "startTime": "19:15",
+   "timeText": "OPEN 18:45 / START 19:15",
+   "lineup": [
+    "いつかの夜に僕たちが、"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "天ヶ瀬りあ卒業公演『graduation -amagase ria-』 bananahall いつかの夜に僕たちが、",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/graduation-amagaseria-20270116"
+    }
    ]
   },
   {
@@ -18585,6 +19829,109 @@
    "organizerUrl": "https://livepocket.jp/p/orm5n"
   },
   {
+   "id": "portal-tick-0cdacbb6e3",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/ae7QTGS9VxVyvSp2fdwN",
+   "artist": "花園ひまり -にゃんにゃん祭-",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田BANGBOO",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.17(일)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "tune time capsule",
+    "感情線は時をこえて",
+    "花園ひまり",
+    "めるきゅん",
+    "こひな",
+    "みやび"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "花園ひまり -にゃんにゃん祭- 梅田bangboo tune time capsule 感情線は時をこえて 花園ひまり めるきゅん こひな みやび",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/ae7QTGS9VxVyvSp2fdwN"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "eventernote",
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-5aa183a34b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Qp5CUZgKnV2aCEUc9GPK",
+   "artist": "すべての瞬間は君だった。pre 「瞬間diary 」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "梅田BANGBOO",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.17(일)",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
+   "lineup": [
+    "すべての瞬間は君だった。",
+    "HAPPY CREATORS",
+    "天架",
+    "LilyS/ash"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "すべての瞬間は君だった。pre 「瞬間diary 」 梅田bangboo すべての瞬間は君だった。 happy creators 天架 lilys/ash",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Qp5CUZgKnV2aCEUc9GPK"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-tick-6fb8b27a89",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18601,10 +19948,10 @@
    "start": "2027-01-17",
    "end": "2027-01-17",
    "dateLabel": "2027.1.17(일)",
-   "time": "START 19:00",
-   "openTime": "",
-   "startTime": "19:00",
-   "timeText": "START 19:00",
+   "time": "OPEN 19:00 / START 19:30",
+   "openTime": "19:00",
+   "startTime": "19:30",
+   "timeText": "OPEN 19:00 / START 19:30",
    "lineup": [
     "まいどあり！",
     "桜井来海",
@@ -18632,6 +19979,61 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/mydotour_0117osaka"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-e48e210038",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/iffactory20270117a",
+   "artist": "IF FACTORY Presents.「神羅万象」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋Fanj twice",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.17(일)",
+   "time": "OPEN 12:15 / START 12:40",
+   "openTime": "12:15",
+   "startTime": "12:40",
+   "timeText": "OPEN 12:15 / START 12:40",
+   "lineup": [
+    "MIRA DOLL",
+    "めっ！",
+    "絶望キネマ",
+    "白黒アリス",
+    "アブソプ",
+    "PeterBack"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "if factory presents.「神羅万象」 心斎橋fanj twice mira doll めっ！ 絶望キネマ 白黒アリス アブソプ peterback",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/iffactory20270117a"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
    ]
   },
   {
@@ -18851,6 +20253,59 @@
    ]
   },
   {
+   "id": "portal-tick-f269ebc868",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/kuruidaore_muryO",
+   "artist": "MAD'S iNK presents「狂い倒れ-無料版-」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋SUNHALL",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "dateLabel": "2027.1.19(화)",
+   "time": "OPEN 17:00 / START 17:30",
+   "openTime": "17:00",
+   "startTime": "17:30",
+   "timeText": "OPEN 17:00 / START 17:30",
+   "lineup": [
+    "め！",
+    "絶望キネマ",
+    "カミサマパレード",
+    "MIRA DOLL",
+    "白黒アリス",
+    "アブソプ",
+    "GRINOAH"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-19",
+    "checkout": "2027-01-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "mad's ink presents「狂い倒れ-無料版-」 心斎橋sunhall め！ 絶望キネマ カミサマパレード mira doll 白黒アリス アブソプ grinoah",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/kuruidaore_muryO"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-even-5fa0410aa0",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18954,10 +20409,10 @@
    "start": "2027-01-20",
    "end": "2027-01-20",
    "dateLabel": "2027.1.20(수)",
-   "time": "START 18:30",
-   "openTime": "",
-   "startTime": "18:30",
-   "timeText": "START 18:30",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "feelNEO"
    ],
@@ -18978,58 +20433,9 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/eS6aTNaDGXRZNGHh10Ng"
     }
-   ]
-  },
-  {
-   "id": "portal-even-9fb1b6ab3f",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/19191",
-   "artist": "#ﾆｷﾌﾟﾚ×.LiNIXLiNE. pre.『#ﾆｷXLiNE』2027.1.21",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "アメリカ村BEYOND",
-   "start": "2027-01-21",
-   "end": "2027-01-21",
-   "dateLabel": "2027.1.21(목)",
-   "time": "OPEN 18:30 / START 19:00",
-   "openTime": "18:30",
-   "startTime": "19:00",
-   "timeText": "START 18:30",
-   "lineup": [
-    ".LiNIXLiNE.",
-    "Axelight",
-    "すーぱーぷーばぁー!!",
-    "いつかの夜に僕たちが、",
-    "天羽生茜(すーぱーぷーばぁー!!)",
-    "藤堂未渚(すーぱーぷーばぁー!!)",
-    "上條奈夏(すーぱーぷーばぁー!!)",
-    "妃奈乃愛莉(すーぱーぷーばぁー!!)",
-    "恋恋乃春りお(すーぱーぷーばぁー!!)",
-    "夏野乃ノ楓(すーぱーぷーばぁー!!)",
-    "星宮ゆりか(すーぱーぷーばぁー!!)",
-    "暁月ヒナタ(すーぱーぷーばぁー!!)"
    ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-21",
-    "checkout": "2027-01-22",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "#ﾆｷﾌﾟﾚ×.linixline. pre.『#ﾆｷxline』2027.1.21 アメリカ村beyond .linixline. axelight すーぱーぷーばぁー!! いつかの夜に僕たちが、 天羽生茜(すーぱーぷーばぁー!!) 藤堂未渚(すーぱーぷーばぁー!!) 上條奈夏(すーぱーぷーばぁー!!) 妃奈乃愛莉(すーぱーぷーばぁー!!) 恋恋乃春りお(すーぱーぷーばぁー!!) 夏野乃ノ楓(すーぱーぷーばぁー!!) 星宮ゆりか(すーぱーぷーばぁー!!) 暁月ヒナタ(すーぱーぷーばぁー!!)",
-   "eventType": "ライブ",
    "alsoFrom": [
-    "idol_live"
+    "ticketdive"
    ]
   },
   {
@@ -19076,6 +20482,57 @@
    ],
    "organizerName": "株式会社DULT",
    "organizerUrl": "https://livepocket.jp/p/0anwp"
+  },
+  {
+   "id": "portal-tick-97cb91838b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/20270121_nikixline_osaka",
+   "artist": "#ﾆｷﾌﾟﾚ×.LiNIXLiNE. pre.『#ﾆｷXLiNE』2027.1.21",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 BEYOND",
+   "start": "2027-01-21",
+   "end": "2027-01-21",
+   "dateLabel": "2027.1.21(목)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    ".LiNIXLiNE.",
+    "Axelight",
+    "すーぱーぷーばぁー!!",
+    "いつかの夜に僕たちが、"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-21",
+    "checkout": "2027-01-22",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "#ﾆｷﾌﾟﾚ×.linixline. pre.『#ﾆｷxline』2027.1.21 アメリカ村 beyond .linixline. axelight すーぱーぷーばぁー!! いつかの夜に僕たちが、",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/20270121_nikixline_osaka"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "eventernote",
+    "idol_live"
+   ]
   },
   {
    "id": "portal-even-90b30251b4",
@@ -19595,6 +21052,162 @@
    "organizerUrl": "https://livepocket.jp/p/ulc8s"
   },
   {
+   "id": "portal-tick-0adbb4a262",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/CuteCollect_vol1",
+   "artist": "Cute Collect. Vol.1",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋 VARON",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 12:00 / START 12:20",
+   "openTime": "12:00",
+   "startTime": "12:20",
+   "timeText": "OPEN 12:00 / START 12:20",
+   "lineup": [
+    "Qu♡Aly",
+    "ワッツ◎さーくる",
+    "NEO BREAK",
+    "ЯiM:MiR"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "cute collect. vol.1 心斎橋 varon qu♡aly ワッツ◎さーくる neo break яim:mir",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/CuteCollect_vol1"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-bd3e5d7b82",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/CuteCollect_vol2",
+   "artist": "Cute Collect. Vol.2",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋 VARON",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 17:00 / START 17:25",
+   "openTime": "17:00",
+   "startTime": "17:25",
+   "timeText": "OPEN 17:00 / START 17:25",
+   "lineup": [
+    "Merry Mellow",
+    "グットクルー",
+    "スキトオルアオ",
+    "POLARIS",
+    "anemoreel",
+    "キューハチパーセント！",
+    "感情線は時をこえて",
+    "超★NOVA24'"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "cute collect. vol.2 心斎橋 varon merry mellow グットクルー スキトオルアオ polaris anemoreel キューハチパーセント！ 感情線は時をこえて 超★nova24'",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/CuteCollect_vol2"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-cda87a4d2b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/0124_osaka",
+   "artist": "2027年1月24日（日）いつだって青い春。東名阪ツアー『全力疾走！』 大阪 １部",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋CLAPPER",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
+   "lineup": [
+    "いつだって青い春。",
+    "大スッキ♡新党！",
+    "HyperMelty",
+    "Fancy Film*",
+    "Lumi Prima",
+    "BABEL"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "2027年1月24日（日）いつだって青い春。東名阪ツアー『全力疾走！』 大阪 １部 心斎橋clapper いつだって青い春。 大スッキ♡新党！ hypermelty fancy film* lumi prima babel",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/0124_osaka"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
+   ]
+  },
+  {
    "id": "portal-tick-e32a51221b",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -19611,10 +21224,10 @@
    "start": "2027-01-24",
    "end": "2027-01-24",
    "dateLabel": "2027.1.24(일)",
-   "time": "START 17:30",
-   "openTime": "",
-   "startTime": "17:30",
-   "timeText": "START 17:30",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
    "lineup": [
     "いつだって青い春。"
    ],
@@ -19635,6 +21248,56 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/zenryoku_osaka"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-fe25140a90",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/mydresscode_anniversary_osaka_0124",
+   "artist": "ROAD TO 3rd ANNIVERSARY- OSAKA -",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "BEYOND",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
+   "lineup": [
+    "MyDresscode"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "road to 3rd anniversary- osaka - beyond mydresscode",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/mydresscode_anniversary_osaka_0124"
+    }
+   ],
+   "eventType": "ライブ",
+   "alsoFrom": [
+    "idol_live"
    ]
   },
   {
@@ -19726,6 +21389,100 @@
    ],
    "organizerName": "OSAKA MUSE",
    "organizerUrl": "https://livepocket.jp/p/61ycx"
+  },
+  {
+   "id": "portal-tick-d1829138e3",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/magi11",
+   "artist": "「マギマギ特別感謝無料公演vol.10」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "サウンドノート大阪",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "dateLabel": "2027.1.25(월)",
+   "time": "OPEN 18:40 / START 19:00",
+   "openTime": "18:40",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:40 / START 19:00",
+   "lineup": [
+    "ココロシンドローム",
+    "デスキャンディ"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-25",
+    "checkout": "2027-01-26",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "「マギマギ特別感謝無料公演vol.10」 サウンドノート大阪 ココロシンドローム デスキャンディ",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/magi11"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-018ced23db",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/shinrabansho20270126",
+   "artist": "IF FACTORY Presents.「神羅万象」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "心斎橋Fanj twice",
+   "start": "2027-01-26",
+   "end": "2027-01-26",
+   "dateLabel": "2027.1.26(화)",
+   "time": "OPEN 17:30 / START 17:50",
+   "openTime": "17:30",
+   "startTime": "17:50",
+   "timeText": "OPEN 17:30 / START 17:50",
+   "lineup": [
+    "DIAVEL",
+    "カミサマパレード",
+    "MIRA DOLL",
+    "絶望キネマ",
+    "SANUGLOW",
+    "GRINOAH",
+    "PeterBack",
+    "白黒アリス"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-26",
+    "checkout": "2027-01-27",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "if factory presents.「神羅万象」 心斎橋fanj twice diavel カミサマパレード mira doll 絶望キネマ sanuglow grinoah peterback 白黒アリス",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/shinrabansho20270126"
+    }
+   ]
   },
   {
    "id": "portal-live-d660cf77a7",
@@ -19872,7 +21629,7 @@
    "time": "OPEN 17:00 / START 18:30",
    "openTime": "17:00",
    "startTime": "18:30",
-   "timeText": "START 17:00",
+   "timeText": "OPEN 17:00 / START 18:30",
    "lineup": [
     "脳内パステル"
    ],
@@ -19896,6 +21653,49 @@
    ],
    "alsoFrom": [
     "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-adae46fb07",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/cocosyn18",
+   "artist": "ココロシンドロームONEMAN LIVE 『夢遊むび生誕祭2027』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "アメリカ村 FANJ twice",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "dateLabel": "2027.1.29(금)",
+   "time": "OPEN 18:00 / START 18:45",
+   "openTime": "18:00",
+   "startTime": "18:45",
+   "timeText": "OPEN 18:00 / START 18:45",
+   "lineup": [
+    "ココロシンドローム"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-29",
+    "checkout": "2027-01-30",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ココロシンドロームoneman live 『夢遊むび生誕祭2027』 アメリカ村 fanj twice ココロシンドローム",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/cocosyn18"
+    }
    ]
   },
   {
@@ -19934,43 +21734,6 @@
    },
    "searchQuery": "Kita-Ward--Osaka--Japan",
    "search": "大阪紅牛會ワンマンライブ deep red evolution vii -osaka- 梅田バナナホール(bananahall) 大阪紅牛會"
-  },
-  {
-   "id": "portal-even-d64ac3202e",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/504465",
-   "artist": "りんちゃんがんばりん祭❕ﾜｯｼｮｲ!ﾜｯｼｮｲ!",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "阿倍野ROCKTOWN",
-   "start": "2027-01-30",
-   "end": "2027-01-30",
-   "dateLabel": "2027.1.30(토)",
-   "time": "OPEN 12:00 / START 12:30",
-   "openTime": "12:00",
-   "startTime": "12:30",
-   "timeText": "",
-   "lineup": [
-    "Axelight"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-30",
-    "checkout": "2027-01-31",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "りんちゃんがんばりん祭❕ﾜｯｼｮｲ!ﾜｯｼｮｲ! 阿倍野rocktown axelight"
   },
   {
    "id": "portal-live-dccf737fb0",
@@ -20128,10 +21891,10 @@
    "start": "2027-01-30",
    "end": "2027-01-30",
    "dateLabel": "2027.1.30(토)",
-   "time": "START 11:20",
-   "openTime": "",
-   "startTime": "11:20",
-   "timeText": "START 11:20",
+   "time": "OPEN 11:20 / START 11:40",
+   "openTime": "11:20",
+   "startTime": "11:40",
+   "timeText": "OPEN 11:20 / START 11:40",
    "lineup": [
     "ゆるめるモ！",
     "MAPA",
@@ -20167,6 +21930,55 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/20270130_all"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-f0da520761",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/rin_wasshoi_wasshoi",
+   "artist": "りんちゃんがんばりん祭！ﾜｯｼｮｲ!ﾜｯｼｮｲ!",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "阿倍野ROCKTOWN",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "dateLabel": "2027.1.30(토)",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
+   "lineup": [
+    "Axelight"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-30",
+    "checkout": "2027-01-31",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "りんちゃんがんばりん祭！ﾜｯｼｮｲ!ﾜｯｼｮｲ! 阿倍野rocktown axelight",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/rin_wasshoi_wasshoi"
+    }
+   ],
+   "alsoFrom": [
+    "eventernote"
    ]
   },
   {
@@ -20425,10 +22237,10 @@
    "start": "2027-01-31",
    "end": "2027-01-31",
    "dateLabel": "2027.1.31(일)",
-   "time": "START 11:30",
-   "openTime": "",
-   "startTime": "11:30",
-   "timeText": "START 11:30",
+   "time": "OPEN 11:30 / START 12:00",
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:30 / START 12:00",
    "lineup": [
     "MAPA",
     "FOKALITE",
@@ -20478,6 +22290,146 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/20270131_astrofes"
     }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-af5c103835",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/QueSera_Debut_osaka",
+   "artist": "【大阪公演】ケセラブルー デビューライブ「夜明け前の青 〜はじまりは、静かな決意から。〜」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "BananaHall",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dateLabel": "2027.1.31(일)",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
+   "lineup": [
+    "ケセラブルー"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-31",
+    "checkout": "2027-02-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "【大阪公演】ケセラブルー デビューライブ「夜明け前の青 〜はじまりは、静かな決意から。〜」 bananahall ケセラブルー",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/QueSera_Debut_osaka"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-e4ad512f81",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/habatakeidol_vol32",
+   "artist": "HABATAKE! IDOL!! Vol.32",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "BananaHall",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dateLabel": "2027.1.31(일)",
+   "time": "OPEN 16:45 / START 17:05",
+   "openTime": "16:45",
+   "startTime": "17:05",
+   "timeText": "OPEN 16:45 / START 17:05",
+   "lineup": [
+    "宇宙∞プラネクシア",
+    "グットクルー",
+    "スキトオルアオ",
+    "すーぱーぷーばぁー!!",
+    "SNiPER",
+    "脳内パステル",
+    "ぴゅあふるすくりーむ",
+    "まいどあり！",
+    "Merry Mellow"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-31",
+    "checkout": "2027-02-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "habatake! idol!! vol.32 bananahall 宇宙∞プラネクシア グットクルー スキトオルアオ すーぱーぷーばぁー!! sniper 脳内パステル ぴゅあふるすくりーむ まいどあり！ merry mellow",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/habatakeidol_vol32"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-cb5bbb7731",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/osakamuse20270202",
+   "artist": "音琴うゆ生誕祭2027",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "OSAKA MUSE",
+   "start": "2027-02-02",
+   "end": "2027-02-02",
+   "dateLabel": "2027.2.2(화)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "リボンのないぷれぜんと"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-02",
+    "checkout": "2027-02-03",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "音琴うゆ生誕祭2027 osaka muse リボンのないぷれぜんと",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/osakamuse20270202"
+    }
    ]
   },
   {
@@ -20521,43 +22473,6 @@
    },
    "searchQuery": "Osaka--Japan",
    "search": "キューハチパーセント！になお誕生日ライブ 大阪ruido(osaka ruido) キューハチパーセント！ ゆら(キューハチパーセント！) にな(キューハチパーセント！) きょう(キューハチパーセント！) あんり(キューハチパーセント！/榎宮あんり) れみ(キューハチパーセント！)"
-  },
-  {
-   "id": "portal-even-bbfe8907c6",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/500889",
-   "artist": "感情線は時をこえて1周年ワンマンライブ『ーノチハレ。』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (イベンターノート)",
-   "venue": "心斎橋Music Club JANUS",
-   "start": "2027-02-03",
-   "end": "2027-02-03",
-   "dateLabel": "2027.2.3(수)",
-   "time": "OPEN 18:30 / START 19:00",
-   "openTime": "18:30",
-   "startTime": "19:00",
-   "timeText": "",
-   "lineup": [
-    "感情線は時をこえて"
-   ],
-   "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-02-03",
-    "checkout": "2027-02-04",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "感情線は時をこえて1周年ワンマンライブ『ーノチハレ。』 心斎橋music club janus 感情線は時をこえて"
   },
   {
    "id": "portal-live-e1cf877ce0",
@@ -20640,6 +22555,52 @@
    ],
    "organizerName": "株式会社Cinderella entertainment",
    "organizerUrl": "https://livepocket.jp/p/8ztwu"
+  },
+  {
+   "id": "portal-tick-b56a3568be",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/KsmDx1eOQngNfVXkAxah",
+   "artist": "感情線は時をこえて1周年ワンマンライブ『ーノチハレ。』",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "Music Club JANUS",
+   "start": "2027-02-03",
+   "end": "2027-02-03",
+   "dateLabel": "2027.2.3(수)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "感情線は時をこえて"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-03",
+    "checkout": "2027-02-04",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "感情線は時をこえて1周年ワンマンライブ『ーノチハレ。』 music club janus 感情線は時をこえて",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/KsmDx1eOQngNfVXkAxah"
+    }
+   ],
+   "alsoFrom": [
+    "eventernote"
+   ]
   },
   {
    "id": "portal-live-fc1ed07733",
@@ -21117,10 +23078,10 @@
    "start": "2027-02-07",
    "end": "2027-02-07",
    "dateLabel": "2027.2.7(일)",
-   "time": "START 16:00",
-   "openTime": "",
-   "startTime": "16:00",
-   "timeText": "START 16:00",
+   "time": "OPEN 16:00 / START 17:00",
+   "openTime": "16:00",
+   "startTime": "17:00",
+   "timeText": "OPEN 16:00 / START 17:00",
    "lineup": [
     "WT☆Egret"
    ],
@@ -21510,10 +23471,10 @@
    "start": "2027-02-11",
    "end": "2027-02-11",
    "dateLabel": "2027.2.11(목)",
-   "time": "OPEN 11:15 / START 11:15",
+   "time": "OPEN 11:15 / START 12:00",
    "openTime": "11:15",
-   "startTime": "11:15",
-   "timeText": "START 11:15",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:15 / START 12:00",
    "lineup": [
     "ハルニシオン",
     "AsIs",
@@ -21552,6 +23513,7 @@
     }
    ],
    "alsoFrom": [
+    "ticketdive",
     "eventernote",
     "livefans"
    ]
@@ -21864,6 +23826,49 @@
    "organizerUrl": "https://livepocket.jp/p/2zyzi"
   },
   {
+   "id": "portal-tick-430fb5f320",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/clrn0219",
+   "artist": "colorin'c 1st Anniversary ONEMAN LIVE in OSAKA「私たちだけのキャンバス」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "大阪・梅田BANGBOO",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "dateLabel": "2027.2.19(금)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "colorin'c"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-19",
+    "checkout": "2027-02-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "colorin'c 1st anniversary oneman live in osaka「私たちだけのキャンバス」 大阪・梅田bangboo colorin'c",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/clrn0219"
+    }
+   ]
+  },
+  {
    "id": "portal-even-1accd8f7ba",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -22103,6 +24108,49 @@
    },
    "searchQuery": "Tokyo--Japan",
    "search": "ホ。フェス 2027 kbsホール きのホ。 アルカラ aq oledickfoggy sakanamon the neatbeats ストレイテナー セックスマシーン!! demipogune ringwanderung きのホ。 …"
+  },
+  {
+   "id": "portal-tick-cb8fb61638",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/MM_SugarRash",
+   "artist": "Palette #2「Sugar Rush!!」",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "OSAKA MUSE",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "dateLabel": "2027.2.20(토)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "Merry Mellow"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-20",
+    "checkout": "2027-02-21",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "palette #2「sugar rush!!」 osaka muse merry mellow",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/MM_SugarRash"
+    }
+   ]
   },
   {
    "id": "portal-even-7ffc0a4e0f",
@@ -22365,6 +24413,49 @@
    "organizerUrl": "https://livepocket.jp/p/8ztwu"
   },
   {
+   "id": "portal-tick-fe87f7e519",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/chuLaTOUR_OSAKA",
+   "artist": "ちゅらとトキメキ♡お届けツアー OSAKA",
+   "tour": "전국 아이돌 일정 포털 자동 수집 (TicketDive)",
+   "venue": "バナナホール",
+   "start": "2027-02-23",
+   "end": "2027-02-23",
+   "dateLabel": "2027.2.23(화)",
+   "time": "OPEN 11:45 / START 12:30",
+   "openTime": "11:45",
+   "startTime": "12:30",
+   "timeText": "OPEN 11:45 / START 12:30",
+   "lineup": [
+    "chuLa"
+   ],
+   "price": "",
+   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-23",
+    "checkout": "2027-02-24",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "ちゅらとトキメキ♡お届けツアー osaka バナナホール chula",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/chuLaTOUR_OSAKA"
+    }
+   ]
+  },
+  {
    "id": "portal-even-5748987195",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -22423,10 +24514,10 @@
    "start": "2027-02-24",
    "end": "2027-02-24",
    "dateLabel": "2027.2.24(수)",
-   "time": "OPEN 18:30 / START 18:30",
+   "time": "OPEN 18:30 / START 19:00",
    "openTime": "18:30",
-   "startTime": "18:30",
-   "timeText": "START 18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "AZ-ON",
     ".LiNIXLiNE.",
@@ -22453,6 +24544,7 @@
     }
    ],
    "alsoFrom": [
+    "ticketdive",
     "eventernote"
    ]
   },
