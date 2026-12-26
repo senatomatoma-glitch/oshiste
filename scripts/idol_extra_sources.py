@@ -216,7 +216,7 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
     for e in events:
         try:
             url_key = str(e.get("url") or "").strip()
-            # 원문이 NFD 로 오는 제목이 있다('ムゲン・Q・パーク') — 한국어 음역에 결합 문자가 남아
+            # 원문이 NFD 로 오는 제목이 있다('ムゲン・Q・パーク') — 한국어 음역에 결합 문자가 남아
             # 언어 순도 검사를 깨므로 NFC 로 모은다.
             title = _clean(unicodedata.normalize("NFC", str(e.get("title") or "")))
             venue = _clean(unicodedata.normalize("NFC", str(e.get("venueName") or "")))
