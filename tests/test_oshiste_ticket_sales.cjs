@@ -144,9 +144,10 @@ test('템플릿: 판매 일정·PR 배너 스타일 + data-ko/data-ja 언어 전
   // 새 스타일은 미니앱 동기화 블록(IDOL_EVENT_INFO) 바깥 — 덮어쓰이지 않는다
   assert.ok(TPL.indexOf('/* OSHISTE_TICKET_SALES') > TPL.indexOf('/* /IDOL_EVENT_INFO */'));
   assert.ok(TPL.indexOf('/* OSHISTE_PR_BANNER') > TPL.indexOf('/* /IDOL_EVENT_INFO */'));
-  // 모바일 폭 보정 미디어쿼리
-  assert.ok(TPL.includes('.sale-line { font-size: 11px; padding: 4px 8px;'));
+  // 모바일 폭 보정 미디어쿼리 + 한글 단어 중간 줄바꿈 방지(keep-all)
+  assert.ok(TPL.includes('.sale-line { font-size: 10.5px; padding: 4px 8px;'));
   assert.ok(TPL.includes('.pr-title { flex-basis: 150px; font-size: 12px; }'));
+  assert.ok(TPL.includes('word-break: keep-all;'));
 });
 
 test('PR 배너: 필터 바(active-strip) 아래 · 첫 카드 위 · 같은 탭 ads.html 링크', () => {
