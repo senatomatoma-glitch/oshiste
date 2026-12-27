@@ -941,6 +941,7 @@ _EVENT_I18N = None
 # sync 스크립트가 생성하는 한국어 문구의 일본어 표시(JA 모드). 자동 수집 데이터의 일본어 원문은 그대로 JA.
 GEN_JA = {
     "자동 수집 · 최신 정보는 공식 페이지에서 확인": "自動収集・最新情報は公式ページで確認",
+    "최신 정보는 공식 페이지에서 확인": "最新情報は公式ページで確認",
     "공식 스케줄 확인": "公式スケジュール確認",
     "전국 아이돌 일정 포털 자동 수집": "全国アイドル日程ポータル自動収集",
     "공식 스케줄 자동 수집": "公式スケジュール自動収集",
@@ -959,6 +960,35 @@ GEN_JA = {
     "추천 숙소 · 이동 포인트": "ライブイベント周辺のおすすめ宿・アクセス",
 }
 _GEN_JA_KEYS = sorted(GEN_JA, key=len, reverse=True)
+
+# 2026-12-27 세나님 지시: 자동 수집 카드의 '메모: 자동 수집 · …' 내부 문구는 화면에 싣지 않는다.
+# 기본 안내문('최신 정보는 공식 페이지에서 확인')은 '메모:' 라벨 없이 시간 줄 뒤에 자연스럽게 잇는다.
+AUTO_TICKET_NOTE_KO = "최신 정보는 공식 페이지에서 확인"
+AUTO_TICKET_NOTE_JA = "最新情報は公式ページで確認"
+_LEGACY_AUTO_NOTE_KO = ("자동 수집 · 최신 정보는 공식 페이지에서 확인",
+                       "자동 수집·최신 정보는 공식 페이지에서 확인")
+_LEGACY_AUTO_NOTE_JA = "自動収集・最新情報は公式ページで確認"
+
+
+def clean_ticket_note(text) -> str:
+    """카드 상세의 메모(ticketNote)에서 내부 수집 문구('자동 수집 · ')를 뺀 표시 문자열."""
+    s = "" if text is None else str(text).strip()
+    if not s:
+        return ""
+    if s in _LEGACY_AUTO_NOTE_KO:
+        return AUTO_TICKET_NOTE_KO
+    if s == _LEGACY_AUTO_NOTE_JA:
+        return AUTO_TICKET_NOTE_JA
+    s = s.replace("자동 수집 · ", "").replace("자동 수집·", "").strip()
+    if s.startswith("自動収集・"):
+        s = s[len("自動収集・"):].strip()
+    return s
+
+
+def is_generic_ticket_note(note_ko, note_ja) -> bool:
+    """'최신 정보는 공식 페이지에서 확인' 기본 안내문인지 — '메모:' 라벨 없이 잇는다."""
+    return (str(note_ko or "").strip() == AUTO_TICKET_NOTE_KO
+            or str(note_ja or "").strip() == AUTO_TICKET_NOTE_JA)
 
 
 def load_event_i18n() -> dict:
@@ -2155,7 +2185,7 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
             "end": day.isoformat(),
             "dateLabel": "%d.%d.%d(%s)" % (day.year, day.month, day.day, DOW[day.weekday()]),
             "time": "공식 스케줄 확인",
-            "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+            "ticketNote": AUTO_TICKET_NOTE_KO,
             "overlapNote": None,
             "stay": {"mode": "fixed", "checkin": day.isoformat(), "checkout": nxt.isoformat(),
                      "nights": 1, "adults": 2},
@@ -2737,7 +2767,7 @@ def _portal_to_event(rec: dict) -> dict:
         "timeText": rec.get("timeText", ""),
         "lineup": lineup,
         "price": rec.get("price", ""),
-        "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+        "ticketNote": AUTO_TICKET_NOTE_KO,
         "overlapNote": None,
         "stay": {"mode": "fixed", "checkin": rec["date"],
                  "checkout": (day + datetime.timedelta(days=1)).isoformat(), "nights": 1, "adults": 2},
@@ -4530,10 +4560,10 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
         return ('<div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 %d실 (%s):</strong>'
                 '<div class="mini-room-list">%s</div></div>' % (av["freeCount"], esc(span), chips))
     if status == "full":
-        return ('<div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(%s)에 예약 마감됐어. '
-                '옆 버튼으로 주변 숙소를 볼 수 있어.</div>' % esc(span))
-    return ('<div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖이야(%s). '
-            '옆 버튼으로 주변 숙소를 볼 수 있어.</div>' % esc(span))
+        return ('<div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(%s)에 예약이 마감되었습니다. '
+                '옆 버튼으로 주변 숙소를 확인하실 수 있습니다.</div>' % esc(span))
+    return ('<div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다(%s). '
+            '옆 버튼으로 주변 숙소를 확인하실 수 있습니다.</div>' % esc(span))
 
 
 def _airbnb_href_attrs(url: str) -> str:
@@ -4945,23 +4975,33 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     t0_clock = event_start_clock(ev)
     t1_clock = _explicit_end_clock(ev)
     note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote", ja=_ev_ja(ev, "ticketNoteJa"))
+    # '자동 수집' 내부 문구는 메모에서 빼고, 기본 안내문은 '메모:' 라벨 없이 시간 줄 뒤에 잇는다.
+    note_ko, note_ja = clean_ticket_note(note_ko), clean_ticket_note(note_ja)
+    generic_note = is_generic_ticket_note(note_ko, note_ja)
+    time_bit_ko = ('<strong>시간:</strong> %s' % esc(time_ko)) if (time_ko or time_ja) else ""
+    time_bit_ja = ('<strong>時間：</strong> %s' % esc(time_ja)) if (time_ko or time_ja) else ""
+    if note_ko:
+        note_bit_ko = esc(note_ko) if generic_note else '<strong>메모:</strong> %s' % esc(note_ko)
+    else:
+        note_bit_ko = ""
+    if note_ja:
+        note_bit_ja = esc(note_ja) if generic_note else '<strong>メモ：</strong> %s' % esc(note_ja)
+    else:
+        note_bit_ja = ""
+    head_ko = " · ".join([x for x in (time_bit_ko, note_bit_ko) if x])
+    head_ja = " · ".join([x for x in (time_bit_ja, note_bit_ja) if x])
     is_korea = _is_korea_event(ev)
     if is_korea:
         # 🇰🇷 서울·부산 K-POP — 숙박 연계가 없으므로 '연동 숙박' 줄을 빼고 확인된 시간·메모만 보여 준다.
-        bits_ko, bits_ja = [], []
-        if time_ko or time_ja:
-            bits_ko.append('<strong>시간:</strong> %s' % esc(time_ko))
-            bits_ja.append('<strong>時間：</strong> %s' % esc(time_ja))
-        if note_ko or note_ja:
-            bits_ko.append('<strong>메모:</strong> %s' % esc(note_ko))
-            bits_ja.append('<strong>メモ：</strong> %s' % esc(note_ja))
-        box_ko = ' · '.join(bits_ko)
-        box_ja = ' · '.join(bits_ja)
+        box_ko = head_ko
+        box_ja = head_ja
     else:
-        box_ko = ('<strong>시간:</strong> %s · <strong>메모:</strong> %s<br>\n'
-                  '              <strong>연동 숙박:</strong> %s' % (esc(time_ko), esc(note_ko), esc(stay_ko)))
-        box_ja = ('<strong>時間：</strong> %s · <strong>メモ：</strong> %s<br>\n'
-                  '              <strong>連携宿泊：</strong> %s' % (esc(time_ja), esc(note_ja), esc(stay_ja)))
+        if head_ko:
+            box_ko = '%s<br>\n              <strong>연동 숙박:</strong> %s' % (head_ko, esc(stay_ko))
+            box_ja = '%s<br>\n              <strong>連携宿泊：</strong> %s' % (head_ja, esc(stay_ja))
+        else:
+            box_ko = '<strong>연동 숙박:</strong> %s' % esc(stay_ko)
+            box_ja = '<strong>連携宿泊：</strong> %s' % esc(stay_ja)
     detail_box_attrs = _html_attrs(box_ko, box_ja)
 
     alt_btn = ""

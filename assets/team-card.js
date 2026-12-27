@@ -911,6 +911,159 @@
     return box;
   }
 
+  /* ── 단독 공연(출연 1팀) 카드: 출연 칩 바로 아래에 멤버 사진·이름·개인 𝕏 를 클릭 없이 노출 ──
+   *  - 출연 팀이 정확히 1팀(team-link 1개)이고 그 팀이 idol_teams.json 의 memberProfiles 를 가질 때만.
+   *  - 2팀 이상(합동·서킷·대반)이나 memberProfiles 가 없는 팀은 아무 영역도 만들지 않는다.
+   *  - 상세(상세 · 팁)를 열 때 idol_teams.json 을 1회 lazy fetch(cache: no-cache)해 붙인다. */
+  function soloChips(row) {
+    if (!row || typeof row.querySelectorAll !== "function") return [];
+    var list = row.querySelectorAll(".act-chip.team-link[data-team]");
+    return list ? Array.prototype.slice.call(list) : [];
+  }
+
+  function soloTeamName(row) {
+    var chips = soloChips(row);
+    if (chips.length !== 1) return "";
+    var chip = chips[0];
+    return String((chip && chip.getAttribute ? chip.getAttribute("data-team") : "") || "").trim();
+  }
+
+  function soloLineupRow(card) {
+    if (!card || typeof card.querySelectorAll !== "function") return null;
+    var rows = card.querySelectorAll(".event-info .ei-row");
+    for (var i = 0; i < (rows ? rows.length : 0); i++) {
+      var row = rows[i];
+      var key = row && row.querySelector ? row.querySelector(".ei-key") : null;
+      if (!key) continue;
+      var k = (key.getAttribute && (key.getAttribute("data-ko") || key.getAttribute("data-ja"))) || key.textContent || "";
+      k = String(k).trim();
+      if (k === "출연" || k === "出演") return row;
+    }
+    return null;
+  }
+
+  function buildSoloMemberBlock(team) {
+    var list = memberProfilesView(team);
+    if (!list.length) return null;
+    var lang = getLang();
+    var tr = I18N[lang] || I18N.ko;
+    var box = el("div", "solo-members");
+    box.setAttribute("role", "list");
+    box.setAttribute("aria-label", tr.memberSection);
+    var grid = el("div", "solo-members-grid");
+    list.forEach(function (m) {
+      var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
+      var item = el("div", "solo-member");
+      item.setAttribute("role", "listitem");
+      var ava = el("span", "solo-member-ava");
+      var img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (m.photo) {
+        if (/^https?:\/\//i.test(m.photo)) img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", function () { ava.classList.add("solo-fallback"); });
+        img.src = m.photo;
+      } else {
+        ava.classList.add("solo-fallback");
+      }
+      ava.appendChild(img);
+      ava.appendChild(el("span", "solo-member-initials", initialsOf(display)));
+      item.appendChild(ava);
+      var nm = el("span", "solo-member-name", display);
+      nm.setAttribute("data-ko", m.nameKo || m.name);
+      nm.setAttribute("data-ja", m.name || m.nameKo);
+      item.appendChild(nm);
+      if (m.xUrl) {
+        var a = document.createElement("a");
+        a.className = "solo-member-x";
+        a.href = m.xUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("data-x-ko", (m.nameKo || m.name) + " " + I18N.ko.memberX);
+        a.setAttribute("data-x-ja", (m.name || m.nameKo) + " " + I18N.ja.memberX);
+        a.setAttribute("aria-label", lang === "ja" ? a.getAttribute("data-x-ja") : a.getAttribute("data-x-ko"));
+        a.appendChild(el("span", null, "𝕏"));
+        item.appendChild(a);
+      }
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+    return box;
+  }
+
+  /* 출연 1팀 카드에 멤버 블록을 붙인다. 이미 처리했거나 2팀 이상·memberProfiles 없음이면 아무것도 만들지 않는다. */
+  function applySoloMemberBlock(card, lookup) {
+    var row = soloLineupRow(card);
+    if (!row) return false;
+    if (row.getAttribute && row.getAttribute("data-solo-members")) return false;
+    var name = soloTeamName(row);
+    if (!name) return false;
+    var team = null;
+    if (typeof lookup === "function") team = lookup(name);
+    else if (teamMap) team = teamMap.get(normName(name)) || null;
+    if (!team) return false;
+    row.setAttribute("data-solo-members", "1");
+    var block = buildSoloMemberBlock(team);
+    if (!block) return false;                        // 1팀이지만 memberProfiles 없음 → 그룹명 칩만 유지
+    var val = (row.querySelector && row.querySelector(".ei-val")) || row;
+    if (val && typeof val.appendChild === "function") val.appendChild(block);
+    return true;
+  }
+
+  var soloLoading = false;
+  function renderSoloForOpenCard(card) {
+    if (!card || !card.classList || !card.classList.contains("open")) return;
+    var row = soloLineupRow(card);
+    if (!row) return;
+    if (row.getAttribute && row.getAttribute("data-solo-members")) return;
+    if (!soloTeamName(row)) {                        // 2팀 이상(합동)·출연 없음 — 기존 그대로
+      if (row.setAttribute) row.setAttribute("data-solo-members", "skip");
+      return;
+    }
+    if (teamMap) { applySoloMemberBlock(card); return; }
+    if (soloLoading) return;
+    soloLoading = true;
+    loadTeams().then(function () {
+      soloLoading = false;
+      var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+      Array.prototype.forEach.call(open, function (c) { applySoloMemberBlock(c); });
+    }).catch(function () { soloLoading = false; });
+  }
+
+  /* 상세(상세 · 팁) 열림 클릭을 감지 — #list 핸들러가 .open 을 먼저 토글한 뒤 버블링으로 도착한다. */
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-toggle]") : null;
+      if (!t) return;
+      var card = t.closest(".ticket");
+      if (!card) return;
+      if (card.classList && card.classList.contains("open")) renderSoloForOpenCard(card);
+    });
+  }
+
+  /* 언어 전환(KO/JA) — 멤버 이름은 data-ko/data-ja 로 템플릿이 바꾸고, 여기서는 aria-label 만 맞춘다. */
+  function refreshSoloLabels() {
+    if (!document.querySelectorAll) return;
+    var lang = getLang();
+    Array.prototype.forEach.call(document.querySelectorAll(".solo-member-x[data-x-ko]"), function (a) {
+      var v = a.getAttribute(lang === "ja" ? "data-x-ja" : "data-x-ko");
+      if (v) a.setAttribute("aria-label", v);
+    });
+    var label = (I18N[lang] || I18N.ko).memberSection;
+    Array.prototype.forEach.call(document.querySelectorAll(".solo-members"), function (b) {
+      b.setAttribute("aria-label", label);
+    });
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    try {
+      new MutationObserver(refreshSoloLabels).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-lang"]
+      });
+    } catch (err) { /* 언어 전환 관찰에 실패해도 나머지는 그대로 동작 */ }
+  }
+
   function renderModal() {
     if (!content || !current) return;
     var tr = t();
@@ -1152,6 +1305,13 @@
     viewOtherShows: viewOtherShows,
     _norm: normName,
     _initials: initialsOf,
+    _solo: {
+      teamName: soloTeamName,
+      lineupRow: soloLineupRow,
+      build: buildSoloMemberBlock,
+      apply: applySoloMemberBlock,
+      render: renderSoloForOpenCard
+    },
     oshiKeyOf: oshiKeyOf,
     readOshi: readOshiList,
     toggleOshi: toggleOshiKey,

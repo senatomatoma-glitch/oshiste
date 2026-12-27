@@ -1803,7 +1803,7 @@
       .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
     }
   </style>
-  <link rel="stylesheet" href="assets/team-card.css?v=20261227a">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261227c">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->
@@ -2360,26 +2360,32 @@
       return Date.UTC(parseInt(dm[1], 10), parseInt(dm[2], 10) - 1, parseInt(dm[3], 10), h, mi, 0) - JST_OFFSET_MS;
     }
 
+    // 진행 중(🎵) 판정의 종료 시각(ms) — 데이터에 직접 적힌 종료 시각(t1)이 있으면 그것,
+    // 없으면 시작+2시간(당일 23:59 상한). 여러 날 공연은 마지막 날 23:59까지. 시작 시각이 없으면 null.
+    function liveEndMs(startDay, endDay, t0, t1) {
+      const clock = String(t0 || "").trim();
+      const startMs = jstClockMs(startDay, clock);
+      if (startMs == null) return null;
+      const day = String(endDay || "").trim() || startDay;
+      const verifiedEnd = t1 ? jstClockMs(startDay, t1) : null;
+      if (day > startDay) {
+        // 여러 날 공연: 마지막 날 23:59까지 진행 중
+        const last = jstClockMs(day, "23:59");
+        return last == null ? null : last + 59000;
+      }
+      if (verifiedEnd != null && verifiedEnd > startMs) return verifiedEnd;   // 데이터에 직접 적힌 종료 시각(t1)
+      // 종료 시각 미정 — 시작 후 2시간, 단 당일 23:59를 넘기지 않는다
+      const dayEnd = jstClockMs(startDay, "23:59");
+      return dayEnd == null ? startMs + 2 * CD_HOUR_MS : Math.min(startMs + 2 * CD_HOUR_MS, dayEnd + 59000);
+    }
+
     function liveCountdownLabel(startStr, endStr, t0, t1, nowMs, ja) {
       const clock = String(t0 || "").trim();
       if (!clock) return null;                       // 시작 시각이 없는 카드는 추정하지 않는다
       const startDay = String(startStr || "").trim();
       const startMs = jstClockMs(startDay, clock);
       if (startMs == null || nowMs == null || isNaN(nowMs)) return null;
-      const endDay = String(endStr || "").trim() || startDay;
-      const verifiedEnd = t1 ? jstClockMs(startDay, t1) : null;
-      let endMs;
-      if (endDay > startDay) {
-        // 여러 날 공연: 마지막 날 23:59까지 진행 중
-        const last = jstClockMs(endDay, "23:59");
-        endMs = last == null ? null : last + 59000;
-      } else if (verifiedEnd != null && verifiedEnd > startMs) {
-        endMs = verifiedEnd;                         // 데이터에 직접 적힌 종료 시각(t1)
-      } else {
-        // 종료 시각 미정 — 시작 후 2시간, 단 당일 23:59를 넘기지 않는다
-        const dayEnd = jstClockMs(startDay, "23:59");
-        endMs = dayEnd == null ? startMs + 2 * CD_HOUR_MS : Math.min(startMs + 2 * CD_HOUR_MS, dayEnd + 59000);
-      }
+      const endMs = liveEndMs(startDay, endStr, clock, t1);
       if (nowMs < startMs) {
         const diff = startMs - nowMs;
         if (diff > CD_WINDOW_MS) return null;        // 3일 넘게 남은 카드는 조용히 숨김
@@ -2405,8 +2411,40 @@
       return null;
     }
 
+    // OSHISTE_DROP_ENDED_TODAY — 오늘(JST) 단발 공연 중 시작 시각(data-t0)이 있고
+    // 종료 시각(liveEndMs: 데이터의 t1 또는 시작+2시간, 당일 23:59 상한)이 지난 카드는 목록·건수에서 뺀다.
+    //  · 🎵 진행 중(개최 중) 카드는 endMs 전이라 유지 · data-t0 없는 카드는 추정하지 않는다 · 여러 날 공연은 유지.
+    function endedTodayCardMs(card, nowMs) {
+      const ds = (card && card.dataset) || {};
+      const start = String(ds.start || ds.date || "").trim();
+      const end = String(ds.end || ds.endDate || start).trim() || start;
+      if (!start || start !== end) return null;              // 여러 날 공연은 유지
+      if (start !== jstToday(nowMs)) return null;             // 오늘 단발 공연만
+      const t0 = String(ds.t0 || "").trim();
+      if (!t0) return null;                                   // 시작 시각이 없으면 추정하지 않는다
+      return liveEndMs(start, end, t0, ds.t1 || "");
+    }
+
+    function dropEndedTodayCards(nowMs) {
+      const now = nowMs == null ? Date.now() : nowMs;
+      let dropped = 0;
+      for (let i = cards.length - 1; i >= 0; i--) {
+        const card = cards[i];
+        const endMs = endedTodayCardMs(card, now);
+        if (endMs == null || !(now > endMs)) continue;
+        card.hidden = true;
+        if (card.parentNode && typeof card.parentNode.removeChild === "function") {
+          card.parentNode.removeChild(card);
+        }
+        cards.splice(i, 1);
+        dropped += 1;
+      }
+      return dropped;
+    }
+
     function refreshCountdown(nowMs) {
       const now = nowMs == null ? Date.now() : nowMs;
+      const droppedNow = dropEndedTodayCards(now);
       const ja = document.documentElement.getAttribute("data-lang") === "ja";
       cards.forEach(card => {
         const badge = card && card.querySelector ? card.querySelector(".cd-badge") : null;
@@ -2427,6 +2465,11 @@
           if (info.cls) badge.classList.add(info.cls);
         }
       });
+      // 시간이 지나 목록에서 빠진 카드가 있으면 건수·월 탭·필터 집계도 다시 맞춘다.
+      if (droppedNow && uiReady) {
+        if (typeof updateStats === "function") updateStats();
+        syncFavsAndFilter();
+      }
     }
     refreshCountdown();
     // 60초마다 다시 그린다 — setInterval 대신 setTimeout 체인(테스트가 타이머를 기록만 해도 안전).
@@ -3816,7 +3859,7 @@
           ["아메리카무라 BEYOND", "アメリカ村 BEYOND"],
           ["아메리카무라 DROP", "アメリカ村 DROP"],
           ["아메무라 라이브하우스 공식 스케줄 자동 수집", "アメ村ライブハウス公式スケジュール自動収集"],
-          ["자동 수집 · 최신 정보는 공식 페이지에서 확인", "自動収集・最新情報は公式ページで確認"],
+          ["최신 정보는 공식 페이지에서 확인", "最新情報は公式ページで確認"],
           ["누쿠하우스 1 · 노을 지는 발코니", "ぬくハウス 1・夕焼けのバルコニー"],
           ["누쿠하우스 2 · 아메리카무라 뷰", "ぬくハウス 2・アメ村ビュー"],
           ["누쿠하우스 3 · 종이등 아래", "ぬくハウス 3・紙灯籠の下"],
@@ -3880,9 +3923,9 @@
           } else {
             let h = el.dataset.origHtml;
             h = h.replace(/라이브 이벤트 주변 추천 숙소 가능 (\d+)실 \(([^)]*)\):/g, "ライブイベント周辺のおすすめ宿 空き$1室（$2）：")
-              .replace(/라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖이야\(([^)]*)\)\. 옆 버튼으로 주변 숙소를 볼 수 있어\./g,
-                       "ライブイベント周辺のおすすめ宿の空室はまだ確認範囲外だよ（$1）。隣のボタンから周辺の宿を検索できます。")
-              .replace(/라이브 이벤트 주변 추천 숙소는 해당 날짜\(([^)]*)\)에 예약 마감됐어\. 옆 버튼으로 주변 숙소를 볼 수 있어\./g,
+              .replace(/라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다\(([^)]*)\)\. 옆 버튼으로 주변 숙소를 확인하실 수 있습니다\./g,
+                       "ライブイベント周辺のおすすめ宿の空室はまだ確認範囲外です（$1）。隣のボタンから周辺の宿を検索できます。")
+              .replace(/라이브 이벤트 주변 추천 숙소는 해당 날짜\(([^)]*)\)에 예약이 마감되었습니다\. 옆 버튼으로 주변 숙소를 확인하실 수 있습니다\./g,
                        "ライブイベント周辺のおすすめ宿は該当期間（$1）に満室です。隣のボタンから周辺の宿を検索できます。");
             bodyPairs.forEach(([ko, ja]) => {
               if (h.includes(ko)) h = h.split(ko).join(ja);
@@ -4100,6 +4143,6 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20261227b" defer></script>
+  <script src="assets/team-card.js?v=20261227c" defer></script>
 </body>
 </html>

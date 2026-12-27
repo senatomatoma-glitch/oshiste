@@ -52,7 +52,7 @@ KSPO_DETAIL_URL = ("https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoVie
 INSPIRE_URL = "https://web-api.inspireresorts.com/api/v1/entertainment/inspire-arena/performances"
 INSPIRE_DETAIL_BASE = "https://www.inspireresorts.com/en/entertainment/inspire-arena"
 
-AUTO_TICKET_NOTE = "자동 수집 · 최신 정보는 공식 페이지에서 확인"
+AUTO_TICKET_NOTE = "최신 정보는 공식 페이지에서 확인"
 SOURCE_LABELS = {
     "ticketlink": "Ticketlink",
     "nol_kr": "NOL(인터파크)",

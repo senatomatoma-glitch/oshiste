@@ -29,7 +29,7 @@
     { nameJa: "超★NOVA24’", nameKo: "초★NOVA24’" },
     { nameJa: "宇宙∞プラネクシア", nameKo: "우주∞플라넥시아" },
     { nameJa: "妖狐繚乱", nameKo: "요코료란" },
-    { nameJa: "キラピュアップ", nameKo: "키라퓨압푸" }
+    { nameJa: "キラピュアップ", nameKo: "키라퓨업" }
   ];
 
   var I18N = {

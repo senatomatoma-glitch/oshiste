@@ -933,3 +933,84 @@ html[data-lang="ja"] .tc-oshi-btn {
   }
   .tc-spinner { animation-duration: 1.8s; }
 }
+
+/* ── 👥 단독 공연(출연 1팀) — 출연 칩 바로 아래 멤버 사진·이름·개인 𝕏 바로 노출 ── */
+.solo-members {
+  flex: 1 1 100%;
+  width: 100%;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed #F3D7E1;
+}
+.solo-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 10px 6px;
+  width: 100%;
+}
+.solo-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+.solo-member-ava {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  background: linear-gradient(135deg, #FFE6EE 0%, #F7C8DA 100%);
+  box-shadow: 0 2px 6px rgba(120, 50, 78, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.solo-member-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.solo-member-ava.solo-fallback img { display: none; }
+.solo-member-initials {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #C43D68;
+  font-size: 13px;
+  font-weight: 800;
+}
+.solo-member-ava.solo-fallback .solo-member-initials { display: flex; }
+.solo-member-name {
+  max-width: 100%;
+  color: #4A3F44;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+html[data-lang="ja"] .solo-member-name { font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", sans-serif; }
+.solo-member-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid #EADCE2;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.solo-member-x:hover,
+.solo-member-x:focus-visible { border-color: #F2789B; background: #FFF4F8; outline: none; }
+.solo-member-x:active { transform: scale(0.95); }

@@ -263,3 +263,88 @@ test('생성 페이지: 모든 카드에 data-t0 · cd-badge, 템플릿에 카�
   assert.ok(withT0 > 100, 'withT0=' + withT0);
   assert.equal(PAGE.split('<span class="cd-badge" hidden></span>').length - 1, arts.length);
 });
+
+/* ── ⏳ OSHISTE_DROP_ENDED_TODAY — 오늘(JST) 단발 공연 중 종료 시각이 지난 카드는 목록·건수에서 뺀다 ── */
+const templateCardCount = (ctx) => vm.runInContext('cards.length', ctx);
+const NOW_1254 = at('2026-12-27T03:54:00Z');   // 2026-12-27 12:54 JST
+
+test('카운트다운 (f) 오늘 단발 공연이 끝난 시각(09:40→11:40)이 지나면 목록에서 빠진다 — 12:54 JST', () => {
+  const { ctx, cards } = loadTemplateRuntime([
+    ['ev-ended', { start: '2026-12-27', end: '2026-12-27', t0: '09:40' }],   // 종료 11:40(시작+2시간) → 경과
+    ['ev-live', { start: '2026-12-27', end: '2026-12-27', t0: '11:00' }],    // 종료 13:00 → 🎵 진행 중 유지
+    ['ev-soon', { start: '2026-12-27', end: '2026-12-27', t0: '13:00' }],    // 6분 후 시작 유지
+    ['ev-notime', { start: '2026-12-27', end: '2026-12-27' }],               // 시간 미기재 → 추정 금지 · 유지
+    ['ev-multi', { start: '2026-12-26', end: '2026-12-28', t0: '09:40' }],   // 다일 공연 → 유지
+  ], NOW_1254);
+  ctx.refreshCountdown(NOW_1254);
+  // 09:40 시작(종료 11:40) 카드만 숨김·제거 — 목록 카드 수 5 → 4
+  assert.equal(cards[0].hidden, true);
+  assert.equal(templateCardCount(ctx), 4);
+  // 🎵 진행 중 카드 유지 + 배지
+  assert.equal(cards[1].hidden, false);
+  assert.equal(cards[1]._cd.hidden, false);
+  assert.equal(cards[1]._cd.textContent, '🎵 진행 중');
+  assert.ok(cards[1]._cd.classList.contains('live'));
+  // ⏰ 6분 후 시작 카드 유지
+  assert.equal(cards[2].hidden, false);
+  assert.equal(cards[2]._cd.hidden, false);
+  assert.equal(cards[2]._cd.textContent, '⏰ 6분 후 시작');
+  // 시간 미기재 당일 카드 유지(추정해서 숨기지 않는다)
+  assert.equal(cards[3].hidden, false);
+  assert.equal(templateCardCount(ctx), 4);
+  // 다일 공연 유지
+  assert.equal(cards[4].hidden, false);
+  assert.equal(cards[4]._cd.hidden, false);
+  assert.equal(cards[4]._cd.textContent, '🎵 진행 중');
+});
+
+test('카운트다운 (g) 명시된 종료 시각(t1) 이 지난 카드는 빠지고, t1 전 카드는 유지', () => {
+  const { ctx, cards } = loadTemplateRuntime([
+    ['ev-t1-ended', { start: '2026-12-27', end: '2026-12-27', t0: '11:00', t1: '12:30' }],  // 12:30 종료 → 경과
+    ['ev-t1-live', { start: '2026-12-27', end: '2026-12-27', t0: '12:00', t1: '13:30' }],   // 13:30 종료 → 진행 중
+  ], NOW_1254);
+  ctx.refreshCountdown(NOW_1254);
+  assert.equal(cards[0].hidden, true);
+  assert.equal(templateCardCount(ctx), 1);
+  assert.equal(cards[1].hidden, false);
+  assert.equal(cards[1]._cd.textContent, '🎵 진행 중');
+});
+
+test('카운트다운 (h) 시간이 더 지나면 60초 갱신 주기에서 카드가 빠지고 건수도 다시 맞춘다', () => {
+  const { ctx, cards } = loadTemplateRuntime([
+    ['ev-1100', { start: '2026-12-27', end: '2026-12-27', t0: '11:00' }],          // 종료 13:00
+    ['ev-1500', { start: '2026-12-27', end: '2026-12-27', t0: '15:00' }],          // 15:00 시작
+  ], NOW_1254);
+  ctx.refreshCountdown(NOW_1254);
+  assert.equal(templateCardCount(ctx), 2);
+  assert.equal(cards[0]._cd.textContent, '🎵 진행 중');
+  assert.equal(ctx.document.getElementById('stat-total').textContent, '2');
+  // 13:05 JST — 11:00 시작(종료 13:00) 카드는 빠지고 15:00 카드만 남는다
+  const later = at('2026-12-27T04:05:00Z');
+  ctx.refreshCountdown(later);
+  assert.equal(cards[0].hidden, true);
+  assert.equal(cards[1].hidden, false);
+  assert.equal(templateCardCount(ctx), 1);
+  assert.equal(ctx.document.getElementById('stat-total').textContent, '1');
+  assert.equal(cards[1]._cd.textContent, '⏰ 1시간 55분 후 시작');
+});
+
+test('생성 페이지: OSHISTE_DROP_ENDED_TODAY 스크립트 + 오늘 지난(종료 시각 경과) 카드 0장 · 진행 중/예정 카드 유지', () => {
+  for (const needle of ['OSHISTE_DROP_ENDED_TODAY', 'function dropEndedTodayCards', 'function endedTodayCardMs',
+    'function liveEndMs']) {
+    assert.ok(TPL.includes(needle), 'template :: ' + needle);
+    if (needle !== 'OSHISTE_DROP_ENDED_TODAY') assert.ok(PAGE.includes(needle), 'page :: ' + needle);
+  }
+  // 정적 페이지에 오늘 09:40 시작 카드(종료 11:40)는 동기화 시점엔 아직 남아 있을 수 있으나,
+  // 클라이언트가 12:54 JST 기준으로 숨긴다 — 규칙(당일 + data-t0 + nowJst > 종료)을 페이지 데이터로 확인.
+  const avail = JSON.parse(read('data/idol_availability.json'));
+  const today = avail.today;
+  const arts = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  let todayWithT0 = 0;
+  for (const tag of arts) {
+    const d = {};
+    for (const m of tag.matchAll(/data-([a-z0-9-]+)="([^"]*)"/g)) d[m[1]] = m[2];
+    if (d.start === today && d.end === today && d.t0) todayWithT0 += 1;
+  }
+  assert.ok(todayWithT0 > 0, 'today cards with data-t0=' + todayWithT0);
+});
