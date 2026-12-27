@@ -61,8 +61,11 @@ DESC_KO = ("이번 달과 다음 달에 데뷔·신멤버 공개·재시동 무�
            "공연 제목 근거로 분류해 모았어요. 회장·티켓 판매 일정·당일권 정보까지 한눈에 확인하세요.")
 DESC_JA = ("今月・来月にデビュー・新メンバー発表・再始動のステージを迎える新人アイドルグループの公演を、"
            "公演タイトルの根拠だけで分類してまとめました。会場・チケット販売日程・当日券情報まで一目で確認できます。")
-H1_KO = "🌟 이달의 신인"
-H1_JA = "🌟 今月の新人"
+H1_EMOJI = "🌟"
+H1_TEXT_KO = "이달의 신인"
+H1_TEXT_JA = "今月の新人"
+H1_KO = H1_EMOJI + " " + H1_TEXT_KO
+H1_JA = H1_EMOJI + " " + H1_TEXT_JA
 
 JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
@@ -563,6 +566,14 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
 
 _RK_STYLE = """
     /* 🌟 이달의 신인 전용 — 랜딩 공용 토큰/헤더/푸터(landing.css) 위에 카드만 얹는다 */
+    /* 🌟 이모지 분리 — landing.css 의 .hero h1 그라데이션(background-clip: text · color: transparent)이
+       이모지까지 덮어 검게 뭉개지는 것을 막고 원래 컬러 별 이모지로 그린다 */
+    .hero h1 .hero-emoji {
+      display: inline-block; margin-right: 0.1em;
+      background: none; -webkit-background-clip: border-box; background-clip: border-box;
+      -webkit-text-fill-color: initial; color: initial;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    }
     /* 공연·신인 홍보 PR 신청 배너 — idol-stay 템플릿과 같은 모양 */
     .pr-banner {
       display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px;
@@ -584,9 +595,11 @@ _RK_STYLE = """
     }
     .pr-cta { flex: 0 0 auto; margin-left: auto; font-size: 12px; font-weight: 800; color: #c2185b; white-space: nowrap; }
     @media (max-width: 599.98px) {
-      .pr-banner { padding: 8px 10px; gap: 4px 7px; border-radius: 12px; margin-top: 8px; }
-      .pr-title { flex-basis: 150px; font-size: 12px; }
-      .pr-cta { font-size: 11.5px; }
+      /* 모바일: 윗줄에 PR 배지(좌) + 신청하기(우), 아랫줄에 안내 문구를 전체 폭으로 — idol-stay 템플릿과 같은 2단 배치 */
+      .pr-banner { padding: 12px 14px; gap: 8px 10px; border-radius: 14px; margin: 12px 0 14px; }
+      .pr-badge { order: 1; font-size: 11px; padding: 4px 10px; }
+      .pr-cta { order: 2; margin-left: auto; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid #f2789b; background: #fff; }
+      .pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }
     }
     .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
@@ -1102,41 +1115,52 @@ def render_html(doc: dict, today: datetime.date) -> str:
     stat_row = ('<section class="stat-row rk-stats" data-aria-ko="건수" data-aria-ja="件数" '
                 'aria-label="건수">%s</section>' % stat_cards)
 
+    def _chip(label_ko, label_ja, count, fmt="space"):
+        """필터 칩의 동적 건수 표기 — 라벨·형식을 data 속성으로 심어 JS 가 다른 필터와 교차(AND)로 숫자를 다시 계산한다."""
+        if fmt == "paren":
+            text_ko, text_ja = "%s (%d건)" % (label_ko, count), "%s（%d件）" % (label_ja, count)
+        else:
+            text_ko, text_ja = "%s %d" % (label_ko, count), "%s %d" % (label_ja, count)
+        extra = (' data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="%s"'
+                 % (esc(label_ko), esc(label_ja), esc(fmt)))
+        return text_ko, text_ja, extra
+
+    tko, tja, t_extra = _chip("전체", "すべて", total)
     tabs = ['<button class="rk-tab on" type="button" role="tab" aria-selected="true" '
-            'data-rk-month-tab="all" %s>전체</button>' % pa("전체", "すべて")]
+            'data-rk-month-tab="all" %s%s>%s</button>' % (pa(tko, tja), t_extra, esc(tko))]
     if len(months) > 0:
         c = by_month.get(months[0], 0)
+        tko, tja, t_extra = _chip("이번 달 · %s" % m1_ko, "今月・%s" % m1_ja, c, "paren")
         tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
-                    'data-rk-month-tab="%s" %s>%s</button>' % (
-                        esc(months[0]),
-                        pa("이번 달 · %s (%d건)" % (m1_ko, c), "今月・%s（%d件）" % (m1_ja, c)),
-                        esc("이번 달 · %s (%d건)" % (m1_ko, c))))
+                    'data-rk-month-tab="%s" %s%s>%s</button>' % (
+                        esc(months[0]), pa(tko, tja), t_extra, esc(tko)))
     if len(months) > 1:
         c = by_month.get(months[1], 0)
+        tko, tja, t_extra = _chip("다음 달 · %s" % m2_ko, "来月・%s" % m2_ja, c, "paren")
         tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
-                    'data-rk-month-tab="%s" %s>%s</button>' % (
-                        esc(months[1]),
-                        pa("다음 달 · %s (%d건)" % (m2_ko, c), "来月・%s（%d件）" % (m2_ja, c)),
-                        esc("다음 달 · %s (%d건)" % (m2_ko, c))))
+                    'data-rk-month-tab="%s" %s%s>%s</button>' % (
+                        esc(months[1]), pa(tko, tja), t_extra, esc(tko)))
     # 지역 탭 — 전체 · 도쿄 · 오사카 · 그 외. 0건인 지역 탭은 숨기고, 수집이 올라와 재생성하면 자동으로 나타난다.
+    rko, rja, r_extra = _chip("전체", "すべて", total)
     rtabs = ['<button class="rk-region on" type="button" role="tab" aria-selected="true" '
-             'data-rk-region-tab="all" %s>%s</button>' % (
-                 pa("전체 %d" % total, "すべて %d" % total), esc("전체 %d" % total))]
+             'data-rk-region-tab="all" %s%s>%s</button>' % (pa(rko, rja), r_extra, esc(rko))]
     for key, ko_lbl, ja_lbl in REGION_GROUPS:
         rc = region_counts.get(key, 0)
         if rc <= 0:
             continue
-        lko, lja = "%s %d" % (ko_lbl, rc), "%s %d" % (ja_lbl, rc)
+        rko, rja, r_extra = _chip(ko_lbl, ja_lbl, rc)
         rtabs.append('<button class="rk-region" type="button" role="tab" aria-selected="false" '
-                     'data-rk-region-tab="%s" %s>%s</button>' % (key, pa(lko, lja), esc(lko)))
-    kinds = [
-        '<button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all" %s>전체</button>'
-        % pa("전체", "すべて"),
-        '<button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="debut" %s>데뷔</button>'
-        % pa("데뷔", "デビュー"),
-        '<button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="member_restart" %s>'
-        '신멤버·재시동</button>' % pa("신멤버·재시동", "新メンバー・再始動"),
-    ]
+                     'data-rk-region-tab="%s" %s%s>%s</button>' % (key, pa(rko, rja), r_extra, esc(rko)))
+    kinds = []
+    for key, ko_lbl, ja_lbl, kc in (
+        ("all", "전체", "すべて", total),
+        ("debut", "데뷔", "デビュー", counts.get("debut", 0)),
+        ("member_restart", "신멤버·재시동", "新メンバー・再始動", counts.get("member_restart", 0)),
+    ):
+        kko, kja, k_extra = _chip(ko_lbl, ja_lbl, kc)
+        on = key == "all"
+        kinds.append('<button class="rk-kind%s" type="button" aria-pressed="%s" data-rk-kind-chip="%s" %s%s>%s</button>' % (
+            " on" if on else "", "true" if on else "false", key, pa(kko, kja), k_extra, esc(kko)))
     controls = (
         '<section class="rk-controls" data-aria-ko="지역·월·구분 필터" data-aria-ja="地域・月・区分フィルター" '
         'aria-label="지역·월·구분 필터">'
@@ -1159,7 +1183,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
 
     sec_head = (
         '<div class="sec-head"><h2 class="sec-title" id="h-rookies" %s>이번 달·다음 달 신인 공연</h2>'
-        '<span class="sec-count" %s>%s</span></div>'
+        '<span class="sec-count" id="rk-sec-count" %s>%s</span></div>'
         '<p class="sec-sub" %s>공연 제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 날짜순으로 보여줘요. '
         '상세·티켓은 공식 페이지에서 확인해 주세요.</p>'
     ) % (
@@ -1195,28 +1219,69 @@ def render_html(doc: dict, today: datetime.date) -> str:
   var cards = Array.prototype.slice.call(document.querySelectorAll("[data-rk-card]"));
   var empty = document.getElementById("rk-empty");
   var result = document.getElementById("rk-result");
+  var secCount = document.getElementById("rk-sec-count");
   var lastShown = cards.length;
   function currentLang() {
     var de = document.documentElement;
     var lang = (de && (de.getAttribute("data-lang") || de.getAttribute("lang"))) || "ko";
     return lang === "ja" ? "ja" : "ko";
   }
+  function setPair(el, ko, ja) {
+    if (!el) return;
+    el.setAttribute("data-ko", ko);
+    el.setAttribute("data-ja", ja);
+    el.textContent = currentLang() === "ja" ? ja : ko;
+  }
   function updateResult(shown) {
-    if (!result) return;
-    var total = cards.length;
-    var ko = "전체 " + total + "건 중 " + shown + "건 표시";
-    var ja = "全" + total + "件中 " + shown + "件表示";
-    result.setAttribute("data-ko", ko);
-    result.setAttribute("data-ja", ja);
-    result.textContent = currentLang() === "ja" ? ja : ko;
+    if (result) {
+      setPair(result, "전체 " + cards.length + "건 중 " + shown + "건 표시", "全" + cards.length + "件中 " + shown + "件表示");
+    }
+    // 섹션 제목 옆 배지도 현재 표시 건수로 실시간 갱신
+    if (secCount) setPair(secCount, shown + "건", shown + "件");
+  }
+  function cardMatches(card, skip) {
+    if (skip !== "month" && state.month !== "all" && card.getAttribute("data-month") !== state.month) return false;
+    if (skip !== "kind" && state.kind !== "all" && card.getAttribute("data-kind") !== state.kind) return false;
+    if (skip !== "region" && state.region !== "all" && card.getAttribute("data-region-group") !== state.region) return false;
+    return true;
+  }
+  function countFor(cardAttr, key, skip) {
+    var n = 0;
+    cards.forEach(function (card) {
+      if (key !== "all" && card.getAttribute(cardAttr) !== key) return;
+      if (cardMatches(card, skip)) n += 1;
+    });
+    return n;
+  }
+  // 필터 칩 건수 — 다른 두 필터와의 교차(AND) 기준으로 다시 계산한다.
+  //   월 칩 = 현재 지역+구분에 맞는 공연 수 · 지역 칩 = 현재 월+구분 · 구분 칩 = 현재 지역+월
+  function updateChips() {
+    function paint(list, btnAttr, cardAttr, skip) {
+      list.forEach(function (btn) {
+        var key = btn.getAttribute(btnAttr) || "all";
+        var lko = btn.getAttribute("data-rk-chip-label-ko");
+        var lja = btn.getAttribute("data-rk-chip-label-ja");
+        if (lko === null || lja === null) return;
+        var n = countFor(cardAttr, key, skip);
+        if ((btn.getAttribute("data-rk-chip-fmt") || "") === "paren") {
+          setPair(btn, lko + " (" + n + "건)", lja + "（" + n + "件）");
+        } else {
+          setPair(btn, lko + " " + n, lja + " " + n);
+        }
+      });
+    }
+    paint(tabs, "data-rk-month-tab", "data-month", "month");
+    paint(regions, "data-rk-region-tab", "data-region-group", "region");
+    paint(kinds, "data-rk-kind-chip", "data-kind", "kind");
+  }
+  function refreshTexts() {
+    updateResult(lastShown);
+    updateChips();
   }
   function apply() {
     var shown = 0;
     cards.forEach(function (card) {
-      var okM = state.month === "all" || card.getAttribute("data-month") === state.month;
-      var okK = state.kind === "all" || card.getAttribute("data-kind") === state.kind;
-      var okR = state.region === "all" || card.getAttribute("data-region-group") === state.region;
-      var show = okM && okK && okR;
+      var show = cardMatches(card, null);
       card.hidden = !show;
       if (show) shown += 1;
     });
@@ -1238,6 +1303,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
     if (empty) empty.hidden = shown > 0;
     lastShown = shown;
     updateResult(shown);
+    updateChips();
   }
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
@@ -1257,13 +1323,13 @@ def render_html(doc: dict, today: datetime.date) -> str:
       apply();
     });
   });
-  // 언어 전환(KO/JA) 이 applyLang 으로 탭 이름·건수 안내를 바꾼 뒤, 건수 안내를 현재 언어로 한 번 더 맞춘다.
+  // 언어 전환(KO/JA) 이 applyLang 으로 탭 이름·건수 안내를 바꾼 뒤, 건수 안내·배지·칩 숫자를 현재 언어로 한 번 더 맞춘다.
   var lt = document.getElementById("lang-toggle");
   if (lt) {
     lt.addEventListener("click", function () {
-      updateResult(lastShown);
+      refreshTexts();
       if (typeof window !== "undefined" && window.setTimeout) {
-        window.setTimeout(function () { updateResult(lastShown); }, 0);
+        window.setTimeout(refreshTexts, 0);
       }
     });
   }
@@ -1289,7 +1355,8 @@ def render_html(doc: dict, today: datetime.date) -> str:
         '    <div class="hero-top">',
         '      <div class="hero-brand">',
         '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">',
-        '        <h1 %s>%s</h1>' % (pa(H1_KO, H1_JA), esc(H1_KO)),
+        '        <h1><span class="hero-emoji">%s</span><span class="hero-title" %s>%s</span></h1>' % (
+            esc(H1_EMOJI), pa(H1_TEXT_KO, H1_TEXT_JA), esc(H1_TEXT_KO)),
         '      </div>',
         '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" '
         'data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',

@@ -614,7 +614,8 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertIsNone(JA.search(ko_sim.text), JA.findall(ko_sim.text)[:5])
         self.assertIsNone(HANGUL.search(ja_sim.text), HANGUL.findall(ja_sim.text)[:5])
         # 헤더 h1 · 랭 버튼 · JA 제목/설명
-        self.assertIn('<h1 data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">', body)
+        # 🌟 이모지는 별도 span 으로 분리(그라데이션에 덮여 까맣게 뭉개지지 않게) — 글자만 KO/JA 쌍
+        self.assertIn('<h1><span class="hero-emoji">🌟</span><span class="hero-title" data-ko="이달의 신인" data-ja="今月の新人">이달의 신인</span></h1>', body)
         self.assertIn('id="lang-toggle"', body)
         self.assertIn('data-title-ja="%s"' % rook.TITLE_JA, body)
         self.assertIsNone(HANGUL.search(rook.TITLE_JA))
@@ -629,6 +630,100 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertIn("<lastmod>%s</lastmod>" % sitemap.data_lastmod_dates()[("rookies.html")], read("sitemap.xml"))
         pairs = dict(sitemap.DATA_DRIVEN_PAGES)
         self.assertTrue(pairs["rookies.html"].endswith("data/idol_rookies.json"))
+
+
+class RookiesUiFixTests(unittest.TestCase):
+    """2026-12-27 세나님 지시 4건: 🌟 h1 이모지 색 · 모바일 PR 배너 2단 · 섹션 배지 동기화 · 필터 칩 동적 교차 건수."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = read("rookies.html")
+        cls.doc = json.loads(read("data/idol_rookies.json"))
+        cls.style = cls.html.split("<style>", 1)[1].split("</style>", 1)[0]
+
+    def test_h1_emoji_is_split_from_gradient_text(self):
+        # 🌟 만 별도 span 으로 빼 그라데이션(background-clip: text · color: transparent)에서 분리한다
+        h1 = re.search(r"<h1[^>]*>.*?</h1>", self.html).group(0)
+        self.assertEqual(h1, '<h1><span class="hero-emoji">🌟</span>'
+                             '<span class="hero-title" data-ko="이달의 신인" data-ja="今月の新人">이달의 신인</span></h1>')
+        # 이모지 span 에는 data-ko/data-ja 를 달지 않는다 — applyLang 이 textContent 를 덮어쓰면 이모지가 사라진다
+        emoji_tag = re.search(r'<span class="hero-emoji"[^>]*>', h1).group(0)
+        self.assertNotIn("data-ko", emoji_tag)
+        self.assertNotIn("data-ja", emoji_tag)
+        # 원래 색 이모지로 그리도록 그라데이션 효과를 되돌린다
+        m = re.search(r"\.hero h1 \.hero-emoji\s*\{([^}]*)\}", self.style)
+        self.assertTrue(m, ".hero h1 .hero-emoji rule missing")
+        rule = m.group(1)
+        for decl in ("background: none", "-webkit-background-clip: border-box", "background-clip: border-box",
+                     "-webkit-text-fill-color: initial", "color: initial"):
+            self.assertIn(decl, rule, decl)
+        # KO/JA 어느 쪽으로 바뀌어도 h1 은 🌟 + 언어별 제목
+        self.assertIn('data-ko="이달의 신인" data-ja="今月の新人"', h1)
+
+    def test_mobile_pr_banner_two_row_layout(self):
+        # 두 배너 모두 같은 .pr-banner 클래스 — 모바일에서 배지(좌)·CTA(우) 윗줄 + 문구 아랫줄 전체 폭
+        self.assertEqual(self.html.count('class="pr-banner"'), 2)
+        for anchor_id in ("pr-banner-top", "pr-banner-bottom"):
+            block = re.search(r'<a class="pr-banner" id="%s"[\s\S]*?</a>' % anchor_id, self.html).group(0)
+            self.assertIn('<span class="pr-badge"', block, anchor_id)
+            self.assertIn('<span class="pr-title"', block, anchor_id)
+            self.assertIn('<span class="pr-cta"', block, anchor_id)
+            self.assertLess(block.index('class="pr-badge"'), block.index('class="pr-title"'), anchor_id)
+            self.assertLess(block.index('class="pr-title"'), block.index('class="pr-cta"'), anchor_id)
+        media = re.search(r"@media \(max-width: 599\.98px\)\s*\{([\s\S]*?)\n    \}", self.style)
+        self.assertTrue(media, "mobile media query missing")
+        css = media.group(1)
+        # idol-stay 템플릿의 모바일 2단 배치와 동일한 값
+        for needle in (
+            ".pr-banner { padding: 12px 14px; gap: 8px 10px; border-radius: 14px; margin: 12px 0 14px; }",
+            ".pr-badge { order: 1; font-size: 11px; padding: 4px 10px; }",
+            ".pr-cta { order: 2; margin-left: auto; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; "
+            "border: 1.5px solid #f2789b; background: #fff; }",
+            ".pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }",
+        ):
+            self.assertIn(needle, css, needle)
+        # 예전 한 줄 압축 규칙(150px flex-basis)이 남아 있지 않다
+        self.assertNotIn("flex-basis: 150px", self.style)
+
+    def test_section_count_badge_id_and_dynamic_sync(self):
+        total = self.doc["counts"]["total"]
+        self.assertIn('<span class="sec-count" id="rk-sec-count" data-ko="%d건" data-ja="%d件">%d건</span>'
+                      % (total, total, total), self.html)
+        # JS 가 배지를 표시 건수로 실시간 갱신한다
+        script = self.html.split("<script>")[-1]
+        self.assertIn('getElementById("rk-sec-count")', script)
+        self.assertIn('setPair(secCount, shown + "건", shown + "件")', script)
+
+    def test_filter_chips_carry_dynamic_count_metadata(self):
+        c = self.doc["counts"]
+        # 월 칩 — 라벨 + 괄호 형식, 초기 숫자는 월별 건수
+        months = self.doc["window"]["months"]
+        m1 = "%d.%d" % (int(months[0][:4]), int(months[0][5:7]))
+        j1 = "%d年%d月" % (int(months[0][:4]), int(months[0][5:7]))
+        self.assertIn('data-rk-month-tab="%s" data-ko="이번 달 · %s (%d건)" data-ja="今月・%s（%d件）" '
+                      'data-rk-chip-label-ko="이번 달 · %s" data-rk-chip-label-ja="今月・%s" data-rk-chip-fmt="paren"'
+                      % (months[0], m1, c["byMonth"][months[0]], j1, c["byMonth"][months[0]], m1, j1), self.html)
+        # 지역 칩 — 라벨 + 공백 형식
+        for key, ko, ja in rook.REGION_GROUPS:
+            n = c["byRegion"][key]
+            if n <= 0:
+                continue
+            self.assertIn('data-rk-region-tab="%s" data-ko="%s %d" data-ja="%s %d" '
+                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="space"'
+                          % (key, ko, n, ja, n, ko, ja), self.html)
+        # 구분 칩 — 건수 표기도 동적으로 계산되도록 라벨을 단다
+        for key, ko, ja, n in (("all", "전체", "すべて", c["total"]), ("debut", "데뷔", "デビュー", c["debut"]),
+                               ("member_restart", "신멤버·재시동", "新メンバー・再始動", c["member_restart"])):
+            self.assertIn('data-rk-kind-chip="%s" data-ko="%s %d" data-ja="%s %d" '
+                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="space"'
+                          % (key, ko, n, ja, n, ko, ja), self.html)
+        # JS — 다른 두 필터와 교차(AND)해 세 그룹 칩 숫자를 다시 계산한다
+        script = self.html.split("<script>")[-1]
+        for needle in ('paint(tabs, "data-rk-month-tab", "data-month", "month")',
+                       'paint(regions, "data-rk-region-tab", "data-region-group", "region")',
+                       'paint(kinds, "data-rk-kind-chip", "data-kind", "kind")',
+                       'setPair(btn, lko + " (" + n + "건)", lja + "（" + n + "件）")'):
+            self.assertIn(needle, script, needle)
 
 
 class _LangDom(HTMLParser):
