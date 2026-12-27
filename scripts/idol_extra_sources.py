@@ -746,8 +746,53 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
     return out
 
 
+def _td_sale_stage_ids(ti: dict) -> list:
+    """ticketInfoList 한 행이 가리키는 stage id 목록(ticketTypes[].stageIds 합집합)."""
+    ids = []
+    for tt in ti.get("ticketTypes") or []:
+        if not isinstance(tt, dict):
+            continue
+        for sid in tt.get("stageIds") or []:
+            if sid and str(sid) not in ids:
+                ids.append(str(sid))
+    return ids
+
+
+def _td_stage_refs(ed: dict) -> list:
+    """TicketDive eventDetail.stages → [{'id','date','name','open','start','venue'}].
+
+    date 는 JST 開催日(YYYY-MM-DD) — 투어 페이지 한 장에 여러 도시 회차가 섞여 있을 때
+    이벤트 날짜로 어느 회차의 티켓인지 가려내는 열쇠다.
+    """
+    out = []
+    for st in (ed.get("stages") or []):
+        if not isinstance(st, dict):
+            continue
+        raw = str(st.get("startStage") or st.get("openVenue") or "")
+        date_iso = ""
+        if raw:
+            try:
+                dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(JST)
+                date_iso = dt.date().isoformat()
+            except Exception:  # noqa: BLE001
+                date_iso = ""
+        out.append({
+            "id": str(st.get("id") or ""),
+            "date": date_iso,
+            "name": str(st.get("stageName") or ""),
+            "open": str(st.get("openVenue") or ""),
+            "start": str(st.get("startStage") or ""),
+            "venue": _clean(str((st.get("venue") or {}).get("name") or "")),
+        })
+    return out
+
+
 def _td_sales_from_infos(infos) -> list:
-    """TicketDive ticketInfoList → ticketSales(회차마다 라벨·종류·시작~마감 JST)."""
+    """TicketDive ticketInfoList → ticketSales(회차마다 라벨·종류·시작~마감 JST).
+
+    회차(stage) 정보도 함께 남긴다 — stageIds·receptionType 은 캐시에서 회차를 고르는 데만 쓰고
+    공개 이벤트(ticketSales)에는 내보내지 않는다(_td_public_sale).
+    """
     out = []
     seen = set()
     for ti in infos or []:
@@ -761,14 +806,52 @@ def _td_sales_from_infos(infos) -> list:
             continue
         kind = ticket_sale_kind(name, rt)
         label_ja = name or {"lottery": "抽選", "first": "先着販売", "general": "一般販売"}.get(kind, "販売")
-        key = (label_ja, start, end)
+        stage_ids = _td_sale_stage_ids(ti)
+        key = (label_ja, start, end, tuple(stage_ids))
         if key in seen:
             continue
         seen.add(key)
         out.append({"labelJa": label_ja, "labelKo": ticket_sales_label_ko(label_ja, kind),
-                    "kind": kind, "start": start, "end": end, "status": ""})
+                    "kind": kind, "start": start, "end": end, "status": "",
+                    "receptionType": rt, "stageIds": stage_ids})
     out.sort(key=lambda s: (s.get("start") or "9999", s.get("end") or ""))
     return out
+
+
+_TD_PUBLIC_SALE_KEYS = ("labelJa", "labelKo", "kind", "start", "end", "status")
+
+
+def _td_public_sale(sale: dict) -> dict:
+    """캐시의 판매 회차 → 공개 ticketSales 형식(내부 stageIds·receptionType 제외)."""
+    return {k: sale.get(k, "") for k in _TD_PUBLIC_SALE_KEYS}
+
+
+def _td_sales_for_event(ent: dict, ev: dict) -> list:
+    """캐시의 판매 회차 → 이 공연(start~end)의 stage 에 해당하는 회차만.
+
+    TicketDive 투어 페이지 한 장에 여러 도시·날짜 회차가 함께 실리는 경우(예: 東名阪 3도시,
+    전국 투어 7도시)가 있어, stage.date(JST) 가 이벤트 날짜 범위와 겹치는 회차의 판매만 남긴다.
+    - stage 정보가 없는 옛 캐시, 날짜 매칭 실패, 결과가 비면 필터하지 않고 원본을 그대로 둔다.
+    """
+    sales = [s for s in (ent.get("ticketSales") or []) if isinstance(s, dict)]
+    stages = ent.get("stages") or []
+    if not sales or not stages:
+        return sales
+    start = str(ev.get("start") or "")[:10]
+    end = str(ev.get("end") or start)[:10] or start
+    if not start:
+        return sales
+    matched = {str(st.get("id") or "") for st in stages
+               if isinstance(st, dict) and st.get("id") and st.get("date")
+               and start <= str(st["date"])[:10] <= end}
+    if not matched:
+        return sales
+    picked = []
+    for s in sales:
+        ids = {str(x) for x in (s.get("stageIds") or []) if x}
+        if not ids or (ids & matched):
+            picked.append(s)
+    return picked or sales
 
 
 def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
@@ -807,16 +890,7 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
     sales = _td_sales_from_infos(infos)
     ends = [s["end"] for s in sales if s.get("end")]
     walk_status, walk_ja, walk_ko = walkin_from_text(*walk_texts)
-    stages = []
-    for st in (ed.get("stages") or []):
-        if not isinstance(st, dict):
-            continue
-        stages.append({
-            "name": str(st.get("stageName") or ""),
-            "open": str(st.get("openVenue") or ""),
-            "start": str(st.get("startStage") or ""),
-            "venue": _clean(str((st.get("venue") or {}).get("name") or "")),
-        })
+    stages = _td_stage_refs(ed)
     return {
         # saleStart 는 기존 의미 그대로 '일반 선착 판매(receptionType=first) 시작일' — validFrom(Offer.validFrom)용.
         "saleStart": min(first_starts) if first_starts else "",
@@ -883,7 +957,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
     for ev, url in candidates:
         ent = entries.get(url)
         fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
-                 and "ticketSales" in ent and "goodsPrices" in ent)
+                 and "ticketSales" in ent and "goodsPrices" in ent
+                 and ent.get("stageAware") is True)
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
@@ -893,6 +968,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                        "saleStartEarliest": info.get("saleStartEarliest") or "",
                        "saleEnd": info.get("saleEnd") or "",
                        "ticketSales": info.get("ticketSales") or [],
+                       "stages": info.get("stages") or [],
+                       "stageAware": True,
                        "walkIn": info.get("walkIn") or "unknown",
                        "walkInNoteJa": info.get("walkInNoteJa") or "",
                        "walkInNoteKo": info.get("walkInNoteKo") or "",
@@ -904,6 +981,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                 # 404·이상 URL 을 매 실행마다 다시 부르지 않도록 실패 기록을 24시간 보관한다.
                 entries[url] = {"fetchedAt": now.isoformat(timespec="seconds"), "saleStart": "",
                                 "saleStartEarliest": "", "saleEnd": "", "ticketSales": [],
+                                "stages": [], "stageAware": True,
                                 "walkIn": "unknown", "walkInNoteJa": "", "walkInNoteKo": "",
                                 "error": type(exc).__name__}
                 continue
@@ -912,19 +990,29 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         if not isinstance(ent, dict):
             continue
         applied = False
-        if ent.get("saleStart") and re.match(r"^\d{4}-\d{2}-\d{2}", str(ent["saleStart"])):
-            ev["ticketSaleStart"] = str(ent["saleStart"])[:10]
+        sales_all = ent.get("ticketSales") if isinstance(ent.get("ticketSales"), list) else []
+        # 🎭 투어 페이지에 섞인 다른 도시 회차는 뺀다 — 이 공연 날짜의 stage 판매만.
+        sales = _td_sales_for_event(ent, ev) if sales_all else []
+        sale_start = str(ent.get("saleStart") or "")
+        if sales and len(sales) != len(sales_all):
+            # 회차를 걸러냈으면 판매 개시일도 남은 회차의 선착(first) 시작일로 다시 고른다.
+            first_starts = [str(s.get("start") or "")[:10] for s in sales
+                            if (s.get("receptionType") == "first" or
+                                (not s.get("receptionType") and s.get("kind") == "first"))
+                            and s.get("start")]
+            if first_starts:
+                sale_start = min(first_starts)
+        if sale_start and re.match(r"^\d{4}-\d{2}-\d{2}", sale_start):
+            ev["ticketSaleStart"] = sale_start[:10]
             applied = True
-        sales = ent.get("ticketSales")
-        if isinstance(sales, list) and sales:
-            ev["ticketSales"] = [dict(s) for s in sales if isinstance(s, dict)]
+        if sales:
+            ev["ticketSales"] = [_td_public_sale(s) for s in sales]
             applied = True
-        if ent.get("saleEnd"):
+        ends = [s.get("end") for s in sales if s.get("end")]
+        if ends:
+            ev["saleEnd"] = max(ends)
+        elif ent.get("saleEnd"):
             ev["saleEnd"] = ent["saleEnd"]
-        elif isinstance(sales, list) and sales:
-            ends = [s.get("end") for s in sales if isinstance(s, dict) and s.get("end")]
-            if ends:
-                ev["saleEnd"] = max(ends)
         if ent.get("walkIn"):
             ev["walkIn"] = str(ent["walkIn"])
             if ent.get("walkInNoteJa"):

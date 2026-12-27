@@ -669,26 +669,50 @@ class QuickFilterCalendarTests(unittest.TestCase):
         self.assertEqual(idol.ics_schedule(single),
                          {"allday": True, "dtstart": "20270103", "dtend": "20270104"})
 
-    def test_ics_multiday_times_span_to_last_day(self):
+    def test_ics_multiday_event_is_all_day_range(self):
+        # 여러 날 공연은 시각이 있어도 첫날 시작~막날 종료를 시각 하나로 잇지 않는다 —
+        # 종일(DATE) 범위로 적고, 회차별 시간은 설명의 시간 줄을 본다.
         ev = dict(EV, start="2027-01-30", end="2027-01-31", time="토 17:00 / 일 16:00",
                   openTime=None, startTime=None, timeText=None)
         s = idol.ics_schedule(ev)
-        # 토 17:00 JST = 08:00Z 시작 / 일 16:00 + 기본 2시간 = 18:00 JST = 09:00Z 종료
-        self.assertEqual((s["dtstart"], s["dtend"], s["allday"]),
-                         ("20270130T080000Z", "20270131T090000Z", False))
-
-    def test_ics_opening_hours_range_and_two_part_day(self):
-        ev = dict(EV, start="2026-12-02", end="2026-12-25", time="11:00–21:00",
-                  openTime=None, startTime=None, timeText=None)
-        self.assertEqual(idol.ics_schedule(ev),
-                         {"allday": False, "dtstart": "20261202T020000Z", "dtend": "20261225T120000Z"})
+        self.assertEqual(s, {"allday": True, "dtstart": "20270130", "dtend": "20270201"})
+        # 같은 날 안의 두 파트(1부·2부)는 기존대로 시각 일정
         two = dict(EV, start="2027-01-09", end="2027-01-09",
-                   time="1部 OPEN 12:00 / START 12:30 · 2部 OPEN 17:30 / START 18:00",
-                   timeText="1部 OPEN 12:00 / START 12:30 · 2部 OPEN 17:30 / START 18:00",
+                   time="1부 OPEN 12:00 / START 12:30 · 2부 OPEN 17:30 / START 18:00",
+                   timeText="1부 OPEN 12:00 / START 12:30 · 2부 OPEN 17:30 / START 18:00",
                    openTime=None, startTime=None)
         s2 = idol.ics_schedule(two)
         self.assertEqual((s2["dtstart"], s2["dtend"], s2["allday"]),
                          ("20270109T033000Z", "20270109T110000Z", False))
+
+    def test_ics_opening_hours_range_is_all_day(self):
+        ev = dict(EV, start="2026-12-02", end="2026-12-25", time="11:00–21:00",
+                  openTime=None, startTime=None, timeText=None)
+        # 기간 행사(팝업·박람회)는 종일 범위로 적는다(DTEND = 마지막 날 다음 날)
+        self.assertEqual(idol.ics_schedule(ev),
+                         {"allday": True, "dtstart": "20261202", "dtend": "20261226"})
+
+    def test_ics_description_notes_for_estimated_end_and_multiday(self):
+        # 종료 시각이 데이터에 없으면 기본 2시간 추정임을 설명에 밝힌다(KO/JA 각자 자기 언어만).
+        est = dict(EV, openTime=None, startTime=None, time="OPEN 17:00 / START 17:30", timeText="")
+        tx = idol._ics_localized(est)
+        self.assertIn("종료 시각 미정(임시 2시간) — 공식 안내 확인", tx["desc_ko"])
+        self.assertIn("終了時刻未定（仮2時間）— 公式案内確認", tx["desc_ja"])
+        self.assertFalse(idol.has_ja(tx["desc_ko"]), tx["desc_ko"])
+        self.assertFalse(idol.has_ko(tx["desc_ja"]), tx["desc_ja"])
+        # 종료 시각이 데이터에 직접 있으면 그 메모를 붙이지 않는다
+        known = dict(EV, openTime=None, startTime=None, time="OPEN 17:00 / START 17:30 CLOSE 20:00", timeText="")
+        tx2 = idol._ics_localized(known)
+        self.assertNotIn("종료 시각 미정", tx2["desc_ko"])
+        # 여러 날 공연 → 종일 일정 안내
+        multi = dict(EV, start="2027-01-30", end="2027-01-31", time="토 17:00 / 일 16:00",
+                     openTime=None, startTime=None, timeText=None)
+        tx3 = idol._ics_localized(multi)
+        self.assertIn("여러 날 공연", tx3["desc_ko"])
+        self.assertIn("複数日公演", tx3["desc_ja"])
+        self.assertNotIn("종료 시각 미정", tx3["desc_ko"])
+        self.assertFalse(idol.has_ja(tx3["desc_ko"]), tx3["desc_ko"])
+        self.assertFalse(idol.has_ko(tx3["desc_ja"]), tx3["desc_ja"])
 
     def test_render_card_exposes_filter_dates_and_calendar_data(self):
         ev = dict(EV, start="2027-01-03", end="2027-01-03", venue="교세라돔 오사카", region="osaka")

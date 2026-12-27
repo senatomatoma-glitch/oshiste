@@ -4648,6 +4648,9 @@ def ics_schedule(ev: dict) -> dict:
 
     - 시각 정보가 있으면 Asia/Tokyo 시각을 UTC(…Z)로 적는다. 끝 시각은 기본 2시간 뒤.
     - 날짜만 있는 공연은 VALUE=DATE 종일 이벤트(DTEND = 마지막 날 다음 날 — RFC 5545 종일 규약).
+    - 여러 날 공연(start < end)은 시각이 있어도 종일(DATE) 범위로 적는다. 첫날 시작~막날
+      종료를 시각 하나로 이으면 중간 날짜·회차 시간이 틀린 일정이 되기 때문이다(회차별 시간은
+      설명의 시간 줄을 본다).
     """
     try:
         start = datetime.date.fromisoformat(str(ev.get("start") or ""))
@@ -4656,6 +4659,10 @@ def ics_schedule(ev: dict) -> dict:
         return {"allday": True, "dtstart": "", "dtend": ""}
     if end < start:
         end = start
+    if end > start:
+        return {"allday": True,
+                "dtstart": start.strftime("%Y%m%d"),
+                "dtend": (end + datetime.timedelta(days=1)).strftime("%Y%m%d")}
     st, en, allday = ics_clock_range(ev)
     if allday or not st:
         return {"allday": True,
@@ -4713,8 +4720,23 @@ def _ics_localized(ev: dict) -> dict:
             l_ja.append(j)
     title_ko = _ics_join_summary(a_ko, t_ko)
     title_ja = _ics_join_summary(a_ja, t_ja)
+    # ⏳ 캘린더 메모 — 추정값을 사실처럼 적지 않게 ICS 설명에 알린다.
+    #   · 여러 날 공연(start < end): 종일 일정 범위로 적는다(ics_schedule).
+    #   · 시간이 있는데 종료 시각이 데이터에 없으면 기본 2시간(+120분) 추정임을 밝힌다.
+    start_iso = str(ev.get("start") or "")[:10]
+    end_iso = str(ev.get("end") or start_iso)[:10]
+    multi_day = bool(start_iso and end_iso and end_iso != start_iso)
+    st_clk, _en_clk, clock_allday = ics_clock_range(ev)
+    timed = bool(st_clk) and not clock_allday
+    note_ko, note_ja = [], []
+    if multi_day:
+        note_ko.append("📅 여러 날 공연 — 첫날~마지막 날 종일 일정으로 표시 (회차별 시간은 공연 상세 확인)")
+        note_ja.append("📅 複数日公演 — 初日から最終日まで終日予定で表示（各回の時間は公演詳細でご確認ください）")
+    if timed and not multi_day and not _explicit_end_clock(ev):
+        note_ko.append("⏳ 종료 시각 미정(임시 2시간) — 공식 안내 확인")
+        note_ja.append("⏳ 終了時刻未定（仮2時間）— 公式案内確認")
 
-    def desc(labels, summary, venue, members, time_txt):
+    def desc(labels, summary, venue, members, time_txt, notes=()):
         lines = []
         if summary:
             lines.append("%s: %s" % (labels["show"], summary))
@@ -4726,6 +4748,7 @@ def _ics_localized(ev: dict) -> dict:
             lines.append("%s: %s" % (labels["time"], time_txt))
         if map_url:
             lines.append("%s: %s" % (labels["map"], map_url))
+        lines.extend(notes)
         return "\n".join(lines)
 
     ko_labels = {"show": "🎤 공연", "venue": "📍 회장", "acts": "👥 출연", "time": "🕒 시간", "map": "🔗 지도"}
@@ -4733,8 +4756,8 @@ def _ics_localized(ev: dict) -> dict:
     return {
         "title_ko": title_ko, "title_ja": title_ja,
         "loc_ko": v_ko, "loc_ja": v_ja,
-        "desc_ko": desc(ko_labels, title_ko, v_ko, l_ko, tm_ko),
-        "desc_ja": desc(ja_labels, title_ja, v_ja, l_ja, tm_ja),
+        "desc_ko": desc(ko_labels, title_ko, v_ko, l_ko, tm_ko, note_ko),
+        "desc_ja": desc(ja_labels, title_ja, v_ja, l_ja, tm_ja, note_ja),
     }
 
 

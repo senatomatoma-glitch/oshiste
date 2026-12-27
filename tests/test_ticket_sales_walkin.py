@@ -7,6 +7,7 @@
 """
 import datetime
 import json
+import os
 import re
 import sys
 import tempfile
@@ -215,6 +216,132 @@ class TicketDiveSalesTests(unittest.TestCase):
             self.assertEqual(ex._ticketdive_url(ev), "", bad)
         self.assertEqual(ex._ticketdive_url({"ticketUrl": "https://t-dv.com/kanonricca261226?x=1"}),
                          "https://t-dv.com/kanonricca261226")
+
+
+class TicketDiveStageFilterTests(unittest.TestCase):
+    """🎭 투어 한 장에 섞인 다른 도시 회차 티켓 — 이 공연 날짜의 stage 판매만 남긴다.
+
+    2027-01-09 アルルカン (東名阪 3도시), 2027-01-10 カイジューバイミー (전국 7도시),
+    2027-01-11 GOD PHAGE (関東名阪 6도시) 처럼 TicketDive 상세 한 장에 여러 회차가 실려
+    saleEnd 가 마지막 도시(2/4·6/12·5/26)로 튀던 문제.
+    """
+
+    STAGES = [
+        {"id": "st-osaka", "stageName": "大阪公演", "openVenue": "2027-01-09T07:00:00.000Z",
+         "startStage": "2027-01-09T08:00:00.000Z", "venue": {"name": "梅田 BananaHall"}},
+        {"id": "st-nagoya", "stageName": "名古屋公演", "openVenue": "2027-01-31T07:00:00.000Z",
+         "startStage": "2027-01-31T08:00:00.000Z", "venue": {"name": "名古屋 Electric Lady Land"}},
+        {"id": "st-tokyo", "stageName": "東京公演", "openVenue": "2027-02-05T09:00:00.000Z",
+         "startStage": "2027-02-05T10:00:00.000Z", "venue": {"name": "Spotify O-EAST"}},
+    ]
+
+    def _infos(self):
+        return [
+            {"name": "前売", "receptionType": "first", "status": "closed",
+             "startApply": "2026-11-28T01:00:00.000Z", "endApply": "2027-01-08T14:59:59.000Z",
+             "ticketTypes": [{"name": "前売", "stageIds": ["st-osaka"], "price": 0}]},
+            {"name": "前売", "receptionType": "first", "status": "closed",
+             "startApply": "2026-11-28T01:00:00.000Z", "endApply": "2027-01-30T14:59:59.000Z",
+             "ticketTypes": [{"name": "前売", "stageIds": ["st-nagoya"], "price": 0}]},
+            {"name": "前売", "receptionType": "first", "status": "applied",
+             "startApply": "2026-11-28T01:00:00.000Z", "endApply": "2027-02-04T14:59:59.000Z",
+             "ticketTypes": [{"name": "前売", "stageIds": ["st-tokyo"], "price": 0}]},
+        ]
+
+    def _html(self):
+        doc = {"props": {"pageProps": {"__superjsonProps": {"json": {"eventDetail": {
+            "event": {"name": "東名阪ツアー", "detail": ""},
+            "stages": self.STAGES, "ticketInfoList": self._infos()}}}}}}
+        return '<script id="__NEXT_DATA__">%s</script>' % json.dumps(doc)
+
+    def _fetch(self):
+        orig = ex.http_get
+        ex.http_get = lambda url, timeout=20, encoding=None: self._html()
+        try:
+            return ex.fetch_ticketdive_detail("https://ticketdive.com/event/tour")
+        finally:
+            ex.http_get = orig
+
+    def test_fetch_keeps_all_sales_with_stage_ids_and_stage_dates(self):
+        info = self._fetch()
+        self.assertEqual(len(info["ticketSales"]), 3)
+        self.assertEqual([s["stageIds"] for s in info["ticketSales"]], [["st-osaka"], ["st-nagoya"], ["st-tokyo"]])
+        self.assertEqual([st["date"] for st in info["stages"]], ["2027-01-09", "2027-01-31", "2027-02-05"])
+        self.assertEqual(info["stages"][0]["venue"], "梅田 BananaHall")
+        self.assertEqual(info["saleEnd"], "2027-02-04T23:59+09:00")
+
+    def test_apply_keeps_only_same_day_stage_sales(self):
+        info = self._fetch()
+        orig_fetch, orig_sleep = ex.fetch_ticketdive_detail, ex.time.sleep
+        ex.fetch_ticketdive_detail = lambda url, timeout=20: info
+        ex.time.sleep = lambda *_: None
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = str(Path(td) / "td.json")
+                osaka = {"id": "ev-osaka", "start": "2027-01-09", "end": "2027-01-09",
+                         "ticketUrl": "https://ticketdive.com/event/tour"}
+                tokyo = {"id": "ev-tokyo", "start": "2027-02-05", "end": "2027-02-05",
+                         "ticketUrl": "https://ticketdive.com/event/tour"}
+                st, text = ex.apply_ticketdive_enrichment([osaka, tokyo], TODAY, NOW, cache, budget=5, days=90)
+                self.assertEqual((st["fetched"], st["failed"]), (1, 0))
+                # 오사카 1/9 이벤트 — 오사카 회차 1개만(마감 1/8), saleEnd 도 오사카 기준
+                self.assertEqual(len(osaka["ticketSales"]), 1)
+                self.assertEqual(osaka["ticketSales"][0]["end"], "2027-01-08T23:59+09:00")
+                self.assertEqual(osaka["saleEnd"], "2027-01-08T23:59+09:00")
+                self.assertEqual(osaka["ticketSaleStart"], "2026-11-28")
+                # 공개 ticketSales 에 내부 키(stageIds·receptionType)가 새지 않는다
+                self.assertEqual(set(osaka["ticketSales"][0]),
+                                 {"labelJa", "labelKo", "kind", "start", "end", "status"})
+                # 같은 캐시·같은 페이지라도 도쿄 이벤트는 도쿄 회차만
+                self.assertEqual(len(tokyo["ticketSales"]), 1)
+                self.assertEqual(tokyo["ticketSales"][0]["end"], "2027-02-04T23:59+09:00")
+                self.assertEqual(tokyo["saleEnd"], "2027-02-04T23:59+09:00")
+                # 캐시에는 회차 정보가 남는다(stageAware)
+                doc = json.loads(text)
+                ent = doc["entries"]["https://ticketdive.com/event/tour"]
+                self.assertTrue(ent.get("stageAware"))
+                self.assertEqual(len(ent["stages"]), 3)
+                # 날짜가 어떤 stage 와도 안 겹치면 필터하지 않고 원본을 둔다(빈 값 방지)
+                weird = {"id": "ev-x", "start": "2027-03-01", "end": "2027-03-01",
+                         "ticketUrl": "https://ticketdive.com/event/tour"}
+                Path(cache).write_text(text, encoding="utf-8")
+                st2, _ = ex.apply_ticketdive_enrichment([weird], TODAY, NOW, cache, budget=5, days=90)
+                self.assertEqual(st2["cached"], 1)
+                self.assertEqual(len(weird["ticketSales"]), 3)
+        finally:
+            ex.fetch_ticketdive_detail, ex.time.sleep = orig_fetch, orig_sleep
+
+    def test_legacy_cache_without_stage_aware_is_refetched(self):
+        ev = {"id": "ev-legacy", "start": "2027-01-09", "end": "2027-01-09",
+              "ticketUrl": "https://ticketdive.com/event/tour"}
+        calls = []
+        fetched = self._fetch()
+        orig_fetch, orig_sleep = ex.fetch_ticketdive_detail, ex.time.sleep
+
+        def _fake(url, timeout=20):
+            calls.append(url)
+            return fetched
+
+        ex.fetch_ticketdive_detail = _fake
+        ex.time.sleep = lambda *_: None
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = str(Path(td) / "td.json")
+                legacy = {"schema": 1, "entries": {"https://ticketdive.com/event/tour": {
+                    "fetchedAt": NOW.isoformat(timespec="seconds"), "saleStart": "2026-11-28",
+                    "saleEnd": "2027-02-04T23:59+09:00",
+                    "ticketSales": [{"labelJa": "前売", "labelKo": "사전", "kind": "first",
+                                     "start": "2026-11-28T10:00+09:00", "end": "2027-02-04T23:59+09:00", "status": ""}],
+                    "walkIn": "ok", "goodsPrices": []}}}
+                Path(cache).write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+                st, _ = ex.apply_ticketdive_enrichment([ev], TODAY, NOW, cache, budget=5, days=90)
+                # 회차 정보 없는 옛 캐시는 TTL 안이어도 한 번 다시 읽는다
+                self.assertEqual(st["fetched"], 1)
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(len(ev["ticketSales"]), 1)
+                self.assertEqual(ev["saleEnd"], "2027-01-08T23:59+09:00")
+        finally:
+            ex.fetch_ticketdive_detail, ex.time.sleep = orig_fetch, orig_sleep
 
 
 class TigetLivePocketSalesTests(unittest.TestCase):

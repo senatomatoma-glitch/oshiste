@@ -179,6 +179,39 @@ test('buildVCalendar: 여러 VEVENT 묶음 .ics — CRLF·폴딩·요약·장소
   assert.equal(unfold(empty).filter((l) => l === 'BEGIN:VEVENT').length, 0);
 });
 
+test('buildVCalendar: 종료 시각 미정(t1Verified 아님)이면 ICS 설명에 임시 2시간 메모', () => {
+  const est = ev({ id: 'ev-est', start: '2027-01-09', end: '2027-01-09', t0: '17:30', t1: '19:30',
+    timeKo: 'OPEN 16:30 / START 17:30', timeJa: 'OPEN 16:30 / START 17:30' });
+  delete est.t1Verified;
+  const ko = unfold(core.buildVCalendar([est], 'ko', Date.parse('2026-12-22T10:00:00Z')));
+  assert.ok(ko.some((l) => l.startsWith('DESCRIPTION:') && l.includes('종료 시각 미정(임시 2시간) — 공식 안내 확인')), ko.join('\n'));
+  const ja = unfold(core.buildVCalendar([est], 'ja', Date.parse('2026-12-22T10:00:00Z')));
+  assert.ok(ja.some((l) => l.startsWith('DESCRIPTION:') && l.includes('終了時刻未定（仮2時間）— 公式案内確認')), ja.join('\n'));
+  // t1Verified=true(종료 시각이 데이터에 직접 있음)면 메모를 붙이지 않는다
+  const known = ev({ id: 'ev-known', t1Verified: true });
+  assert.ok(!unfold(core.buildVCalendar([known], 'ko', 0)).some((l) => l.includes('종료 시각 미정')));
+  // 날짜만 있는 종일 공연(시간 미확인)에도 붙이지 않는다
+  const onlyDay = ev({ id: 'ev-day', allday: true, t0: '', t1: '',
+    cal: { allday: true, start: '20270103', end: '20270104' } });
+  assert.ok(!unfold(core.buildVCalendar([onlyDay], 'ko', 0)).some((l) => l.includes('종료 시각 미정')));
+});
+
+test('buildVCalendar: 여러 날 공연은 종일(DATE) 범위 + 기간 안내 메모', () => {
+  const multi = ev({ id: 'ev-multi', start: '2027-02-13', end: '2027-02-14', t0: '17:30', t1: '19:30',
+    timeKo: '2/13 OPEN 16:30 / START 17:30 · 2/14 OPEN 14:30 / START 15:30',
+    timeJa: '2/13 OPEN 16:30 / START 17:30 · 2/14 OPEN 14:30 / START 15:30',
+    cal: { allday: true, start: '20270213', end: '20270215' } });
+  const ko = unfold(core.buildVCalendar([multi], 'ko', 0));
+  assert.ok(ko.includes('DTSTART;VALUE=DATE:20270213'));
+  assert.ok(ko.includes('DTEND;VALUE=DATE:20270215'));
+  assert.ok(ko.some((l) => l.startsWith('DESCRIPTION:') && l.includes('여러 날 공연')), ko.join('\n'));
+  assert.ok(!ko.some((l) => l.includes('종료 시각 미정')));
+  const ja = unfold(core.buildVCalendar([multi], 'ja', 0));
+  assert.ok(ja.some((l) => l.startsWith('DESCRIPTION:') && l.includes('複数日公演')));
+  // 공개 안전 가드: 새 문구에도 iCal 흔적 리터럴은 없다
+  assert.equal(require('node:vm').runInNewContext('/BEGIN:VCALENDAR/i.test(x)', { x: read('assets/planner.js') }), false);
+});
+
 test('icsEscape / icsFold: RFC 5545 이스케이프와 75옥텟 접기', () => {
   assert.equal(core.icsEscape('A, B; C\nD\\E'), 'A\\, B\\; C\\nD\\\\E');
   const long = '📍 회장: ' + 'ながーい会場名'.repeat(20);

@@ -402,6 +402,26 @@
     if (a && t && t.indexOf(a) < 0) return a + " — " + t;
     return a || t;
   }
+  /* ⏳ 캘린더 메모 — ICS DESCRIPTION 끝에 붙인다.
+     · 여러 날 공연(start !== end): 종일 일정 범위로 적히므로 그 뜻을 알린다.
+     · 시간은 있는데 종료 시각이 데이터에 없으면(t1Verified 아님) 기본 2시간 추정임을 밝힌다. */
+  function icsNotes(ev, lang) {
+    var ja = lang === "ja";
+    var cal = (ev && ev.cal) || {};
+    var multi = !!(ev && ev.start && ev.end && ev.start !== ev.end);
+    var notes = [];
+    if (multi) {
+      notes.push(ja
+        ? "📅 複数日公演 — 初日から最終日まで終日予定で表示（各回の時間は公演詳細でご確認ください）"
+        : "📅 여러 날 공연 — 첫날~마지막 날 종일 일정으로 표시 (회차별 시간은 공연 상세 확인)");
+    }
+    if (!cal.allday && !multi && ev.t1Verified !== true) {
+      notes.push(ja
+        ? "⏳ 終了時刻未定（仮2時間）— 公式案内確認"
+        : "⏳ 종료 시각 미정(임시 2시간) — 공식 안내 확인");
+    }
+    return notes;
+  }
   function icsLocalized(ev, lang) {
     var ja = lang === "ja";
     var title = joinSummary(ja ? ev.artistJa : ev.artistKo, ja ? ev.tourJa : ev.tourKo);
@@ -415,6 +435,7 @@
     if (loc) lines.push(labels.venue + ": " + loc);
     if (tm) lines.push(labels.time + ": " + tm);
     if (ev.map) lines.push(labels.map + ": " + ev.map);
+    icsNotes(ev, lang).forEach(function (n) { lines.push(n); });
     return { title: title, loc: loc, desc: lines.join("\n") };
   }
   function buildVCalendar(events, lang, nowMs) {
@@ -1126,7 +1147,7 @@
       defaultChecklist: defaultChecklist, checksFor: checksFor, checklistCounts: checklistCounts,
       icsEscape: icsEscape, icsFold: icsFold, icsUtcStamp: icsUtcStamp, joinSummary: joinSummary,
       evTour: evTour,
-      icsLocalized: icsLocalized, buildVCalendar: buildVCalendar,
+      icsLocalized: icsLocalized, icsNotes: icsNotes, buildVCalendar: buildVCalendar,
       SHARE_MAX: SHARE_MAX, sanitizeShareIds: sanitizeShareIds, parseShareHash: parseShareHash,
       buildShareHash: buildShareHash, buildShareUrl: buildShareUrl, buildTweetIntent: buildTweetIntent,
       shareIdsToAdd: shareIdsToAdd
