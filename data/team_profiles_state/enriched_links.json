@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T23:34:04+09:00",
+ "generatedAt": "2026-12-27T23:47:11+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 4511,
+  "teamsTotal": 4514,
   "alreadyProfiled": 1034,
-  "blank": 3477,
+  "blank": 3480,
   "matchedExact": 5,
   "ambiguous": 1,
   "nameOnlyNoLinks": 689,
-  "noMatch": 2782
+  "noMatch": 2785
  },
  "matches": [
   {
@@ -215,6 +215,7 @@
   "FRESH CHARM",
   "HYOS1N",
   "KACHIDOKI",
+  "MATE×MATE!",
   "MixVeil",
   "PEDIOPHOBIA",
   "PIAGRIM",
@@ -245,7 +246,6 @@
   "KimiTrial",
   "LiVREAL",
   "MANATY",
-  "MATE×MATE!",
   "Magi",
   "OTOMICHI",
   "SAKA-SAMA",
