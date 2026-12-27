@@ -27,6 +27,12 @@
   countedMembers < memberCount 이면 partial=true(화면에 `일부 집계` 표시)로 남긴다.
   같은 멤버가 두 팀에 등록돼 있으면 그 멤버의 팔로워는 두 팀 합계에 모두 들어간다(멤버 랭킹은 한 줄).
 - 공식 X 팔로워(officialXFollowers)는 수집 결과에 있을 때만 넣고, 없으면 null.
+- 전주 대비 등락: 실행할 때마다 data/follower_snapshots/<YYYY-MM-DD>.json 에 그 날짜의 기준 스냅샷
+  (멤버 handle→{rank, followers} · 팀 teamKey→{rank, followersSum})을 보관하고, 저장할 랭킹 문서는
+  현재 날짜보다 이전 날짜의 가장 최근 스냅샷과 비교한다. 각 멤버·팀 레코드에
+  rankDelta(양수=상승 ▲ · 음수=하락 ▼ · 0=유지 · 비교 없음/신규=null) · followersDelta(팀은 followersSum 기준) ·
+  isNew(이전 스냅샷에 없던 멤버/팀)를, 루트에 comparedTo(비교 기준일 YYYY-MM-DD, 없으면 null)를 남긴다.
+  비교할 이전 스냅샷이 없으면(null) 등락을 지어내지 않고 모두 null / isNew=false 로 둔다.
 - 실제 수집 결과가 반영되면(비샘플) ranking.html 의 robots 메타를 index,follow 로 바꾼다.
 
 표준 라이브러리만 쓴다. 네트워크 요청 없음.
@@ -49,6 +55,8 @@ PROFILES_PATH = os.path.join(BASE, "data", "idol_team_profiles.json")
 TEAM_SOCIAL_PATH = os.path.join(BASE, "data", "team_social.json")
 OUT_PATH = os.path.join(BASE, "data", "idol_member_followers.json")
 RANKING_HTML = os.path.join(BASE, "ranking.html")
+SNAPSHOTS_DIR = os.path.join(BASE, "data", "follower_snapshots")
+SNAPSHOT_DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
@@ -372,6 +380,152 @@ def is_quarantine(new_val: int, prev_val) -> bool:
     return (delta / float(prev_val)) > QUARANTINE_PCT
 
 
+# --------------------------------------------------------------------------- 전주 대비 등락 (스냅샷)
+
+def _snapshot_member_index(doc: dict) -> dict:
+    """랭킹 문서 → {handle: {rank, followers}} (스냅샷에 필요한 값만)."""
+    out = {}
+    for m in (doc or {}).get("members") or []:
+        if not isinstance(m, dict):
+            continue
+        handle = str(m.get("handle") or "").strip().lower().lstrip("@")
+        rank, total = m.get("rank"), m.get("followers")
+        if not handle or not isinstance(rank, int) or isinstance(rank, bool):
+            continue
+        if not isinstance(total, int) or isinstance(total, bool):
+            continue
+        out[handle] = {"rank": rank, "followers": total}
+    return out
+
+
+def _snapshot_team_index(doc: dict) -> dict:
+    """랭킹 문서 → {teamKey: {rank, followersSum}}."""
+    out = {}
+    for t in (doc or {}).get("teams") or []:
+        if not isinstance(t, dict):
+            continue
+        key = str(t.get("teamKey") or "").strip()
+        rank, total = t.get("rank"), t.get("followersSum")
+        if not key or not isinstance(rank, int) or isinstance(rank, bool):
+            continue
+        if not isinstance(total, int) or isinstance(total, bool):
+            continue
+        out[key] = {"rank": rank, "followersSum": total}
+    return out
+
+
+def make_snapshot(doc: dict, date: str) -> dict:
+    """현재 랭킹 문서 → 전주 대비 비교용 기준 스냅샷."""
+    return {
+        "schema": 1,
+        "date": date,
+        "checkedAt": (doc or {}).get("checkedAt"),
+        "generatedAt": (doc or {}).get("generatedAt"),
+        "members": _snapshot_member_index(doc),
+        "teams": _snapshot_team_index(doc),
+    }
+
+
+def save_snapshot(snapshots_dir: str, date: str, doc: dict) -> str:
+    """스냅샷 저장 — 같은 날짜 파일은 최신 상태로 덮어쓴다(내용이 같으면 쓰지 않는다)."""
+    os.makedirs(snapshots_dir, exist_ok=True)
+    path = os.path.join(snapshots_dir, str(date) + ".json")
+    text = json.dumps(make_snapshot(doc, date), ensure_ascii=False, separators=(",", ":")) + "\n"
+    write_if_changed(path, text)
+    return path
+
+
+def list_snapshot_dates(snapshots_dir: str) -> list:
+    try:
+        names = os.listdir(snapshots_dir)
+    except OSError:
+        return []
+    dates = []
+    for name in names:
+        m = SNAPSHOT_DATE_RE.match(name)
+        if m:
+            dates.append(m.group(1))
+    return sorted(dates)
+
+
+def find_prev_snapshot(snapshots_dir: str, before_date: str):
+    """before_date('YYYY-MM-DD') 보다 이전 날짜 중 가장 최근 스냅샷 → (date, snapshot) 또는 (None, None)."""
+    before = str(before_date or "").strip()
+    if not before:
+        return None, None
+    for d in reversed([x for x in list_snapshot_dates(snapshots_dir) if x < before]):
+        snap = load_json(os.path.join(snapshots_dir, d + ".json"))
+        if isinstance(snap, dict) and isinstance(snap.get("members"), dict) and isinstance(snap.get("teams"), dict):
+            snap = dict(snap)
+            snap["date"] = d
+            return d, snap
+    return None, None
+
+
+def archive_snapshot(snapshots_dir: str, doc) -> str:
+    """현재 데이터(비샘플)를 그 문서의 기준일(checkedAt) 스냅샷으로 보관한다. 샘플·날짜 없음은 건너뛴다."""
+    if not isinstance(doc, dict) or doc.get("isSample"):
+        return ""
+    date = str(doc.get("checkedAt") or "").strip()
+    if not SNAPSHOT_DATE_RE.match(date + ".json"):
+        return ""
+    return save_snapshot(snapshots_dir, date, doc)
+
+
+def apply_deltas(doc: dict, prev_snapshot) -> dict:
+    """doc 의 멤버·팀 레코드에 rankDelta · followersDelta · isNew, 루트에 comparedTo · prevSnapshot 을 기록한다.
+
+    - rankDelta = prevRank - currRank  (양수 = 순위 상승 ▲ · 음수 = 하락 ▼ · 0 = 유지)
+    - followersDelta = currFollowers - prevFollowers (팀은 followersSum 기준)
+    - isNew = 이전 스냅샷에 없던 멤버/팀
+    - 비교할 이전 스냅샷이 없으면(comparedTo null) 등락을 지어내지 않고 모두 null / isNew=false 로 둔다.
+    """
+    prev_date = None
+    prev_members = {}
+    prev_teams = {}
+    if isinstance(prev_snapshot, dict):
+        cand = str(prev_snapshot.get("date") or "").strip()
+        if cand:
+            prev_date = cand
+            prev_members = prev_snapshot.get("members") if isinstance(prev_snapshot.get("members"), dict) else {}
+            prev_teams = prev_snapshot.get("teams") if isinstance(prev_snapshot.get("teams"), dict) else {}
+    doc["comparedTo"] = prev_date
+    doc["prevSnapshot"] = prev_date
+    for m in doc.get("members") or []:
+        if not isinstance(m, dict):
+            continue
+        if prev_date is None:
+            m["rankDelta"], m["followersDelta"], m["isNew"] = None, None, False
+            continue
+        handle = str(m.get("handle") or "").strip().lower().lstrip("@")
+        prev = prev_members.get(handle) if handle else None
+        if (not isinstance(prev, dict)
+                or not isinstance(prev.get("rank"), int) or isinstance(prev.get("rank"), bool)
+                or not isinstance(prev.get("followers"), int) or isinstance(prev.get("followers"), bool)):
+            m["rankDelta"], m["followersDelta"], m["isNew"] = None, None, True
+            continue
+        m["rankDelta"] = prev["rank"] - int(m["rank"])
+        m["followersDelta"] = int(m["followers"]) - prev["followers"]
+        m["isNew"] = False
+    for t in doc.get("teams") or []:
+        if not isinstance(t, dict):
+            continue
+        if prev_date is None:
+            t["rankDelta"], t["followersDelta"], t["isNew"] = None, None, False
+            continue
+        key = str(t.get("teamKey") or "").strip()
+        prev = prev_teams.get(key) if key else None
+        if (not isinstance(prev, dict)
+                or not isinstance(prev.get("rank"), int) or isinstance(prev.get("rank"), bool)
+                or not isinstance(prev.get("followersSum"), int) or isinstance(prev.get("followersSum"), bool)):
+            t["rankDelta"], t["followersDelta"], t["isNew"] = None, None, True
+            continue
+        t["rankDelta"] = prev["rank"] - int(t["rank"])
+        t["followersDelta"] = int(t["followersSum"]) - prev["followersSum"]
+        t["isNew"] = False
+    return doc
+
+
 def prev_follower_map(prev_doc) -> dict:
     """직전 data/idol_member_followers.json → {handle: followers}. 샘플 스냅샷은 비교 대상에서 뺀다."""
     if not isinstance(prev_doc, dict) or prev_doc.get("isSample"):
@@ -390,7 +544,7 @@ def prev_follower_map(prev_doc) -> dict:
 def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
                    checked_at: str, now: datetime.datetime,
                    is_sample: bool = False, prev_doc=None,
-                   quarantine_enabled: bool = True) -> tuple:
+                   quarantine_enabled: bool = True, prev_snapshot=None) -> tuple:
     """(document, stats). results: [{handle, followers, name?, team?, checkedAt?, status?}, ...]
 
     - 멤버 랭킹은 사람(handle) 단위로 중복을 정리한다 — 같은 멤버가 두 팀에 등록돼 두 결과가 와도 한 줄.
@@ -555,6 +709,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         "checkedAtLatest": latest or None,
         "checkedAtLabel": checked_label,
         "isSample": bool(is_sample),
+        "comparedTo": None,
+        "prevSnapshot": None,
         "note": SAMPLE_NOTE if is_sample else REAL_NOTE,
         "coverage": {
             "collected": collected,
@@ -584,6 +740,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         "members": out_members,
         "teams": out_teams,
     }
+    apply_deltas(doc, prev_snapshot)
     return doc, stats
 
 
@@ -658,8 +815,12 @@ def main(argv=None) -> int:
     ap.add_argument("--sample", action="store_true", help="UI 목업용 샘플 데이터 생성(실제 수치 아님)")
     ap.add_argument("--no-quarantine", action="store_true",
                     help="직전 스냅샷 대비 ±30%%·±5,000명 급변 자동 보류를 끈다(명시적으로 확인한 경우만)")
+    ap.add_argument("--snapshots-dir", default=None,
+                    help="전주 대비 등락 스냅샷 폴더(기본: <out 폴더>/follower_snapshots)")
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 요약만 출력")
     args = ap.parse_args(argv)
+
+    snapshots_dir = args.snapshots_dir or os.path.join(os.path.dirname(os.path.abspath(args.out)), "follower_snapshots")
 
     now = datetime.datetime.fromisoformat(args.now) if args.now else datetime.datetime.now(JST)
     if now.tzinfo is None:
@@ -683,9 +844,15 @@ def main(argv=None) -> int:
             print("FOLLOWERS error: 결과 레코드가 0건이다 — 기존 데이터·페이지를 덮어쓰지 않는다.", file=sys.stderr)
             return 2
         prev_doc = load_json(args.out)
+        # 1) 지금까지의 라이브 문서(비샘플)를 그 기준일 스냅샷으로 보관한다.
+        if not args.dry_run:
+            archive_snapshot(snapshots_dir, prev_doc)
+        # 2) 오늘(checked_at)보다 이전 날짜의 가장 최근 스냅샷과 비교한다 — 없으면 comparedTo null.
+        _prev_snap_date, prev_snapshot = find_prev_snapshot(snapshots_dir, checked_at)
         doc, stats = build_document(profiles_doc, team_social_doc, results, checked_at, now,
                                      is_sample=False, prev_doc=prev_doc,
-                                     quarantine_enabled=not args.no_quarantine)
+                                     quarantine_enabled=not args.no_quarantine,
+                                     prev_snapshot=prev_snapshot)
         if doc["counts"]["members"] == 0:
             print("FOLLOWERS error: 매칭된 멤버가 0명이다 — 기존 데이터·페이지를 덮어쓰지 않는다.", file=sys.stderr)
             return 3
@@ -693,8 +860,15 @@ def main(argv=None) -> int:
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     changed = False
     html_changed = False
+    snapshot_changed = False
     if not args.dry_run:
         changed = write_if_changed(args.out, text)
+        if not doc.get("isSample"):
+            # 오늘 기준 스냅샷도 보관 — 다음 갱신 때 이 스냅샷과 비교한다.
+            snap_date = str(doc.get("checkedAt") or "").strip()
+            if SNAPSHOT_DATE_RE.match(snap_date + ".json"):
+                snap_path = save_snapshot(snapshots_dir, snap_date, doc)
+                snapshot_changed = bool(snap_path)
         if args.html and os.path.exists(args.html):
             try:
                 with open(args.html, encoding="utf-8") as fh:
@@ -704,9 +878,10 @@ def main(argv=None) -> int:
                     html_changed = write_if_changed(args.html, new_html)
             except OSError:
                 pass
-    print("FOLLOWERS members=%d teams=%d partial=%d full=%d checkedAt=%s sample=%s changed=%s html_changed=%s raw=%d unmatched=%d invalid=%d dup=%d quarantined=%d"
+    print("FOLLOWERS members=%d teams=%d partial=%d full=%d checkedAt=%s comparedTo=%s sample=%s changed=%s html_changed=%s raw=%d unmatched=%d invalid=%d dup=%d quarantined=%d"
           % (doc["counts"]["members"], doc["counts"]["teams"], doc["counts"]["partialTeams"],
-             doc["counts"]["fullTeams"], doc["checkedAt"], str(doc["isSample"]).lower(),
+             doc["counts"]["fullTeams"], doc["checkedAt"], doc.get("comparedTo") or "-",
+             str(doc["isSample"]).lower(),
              "yes" if changed else "no", "yes" if html_changed else "no",
              stats["raw"], stats["unmatched"], stats["invalid"], stats["duplicates"],
              stats.get("quarantined", 0)))

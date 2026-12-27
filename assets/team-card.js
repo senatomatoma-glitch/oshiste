@@ -102,7 +102,11 @@
       types: { artist: "아티스트", character: "캐릭터", celebrity: "셀럽" },
       rankPartial: "일부",
       rankTeamAria: function (name, rank) { return name + " 그룹 팔로워 랭킹 " + rank + "위 · 랭킹 페이지에서 보기"; },
-      rankMemberAria: function (name, rank, followers) { return name + " 팔로워 " + followers + "명 · 전체 " + rank + "위"; }
+      rankMemberAria: function (name, rank, followers) { return name + " 팔로워 " + followers + "명 · 전체 " + rank + "위"; },
+      rankDeltaUp: function (n) { return "전주 대비 " + n + "위 상승"; },
+      rankDeltaDown: function (n) { return "전주 대비 " + n + "위 하락"; },
+      rankDeltaSame: "전주 대비 순위 변동 없음",
+      rankDeltaNew: "전주 대비 신규 진입"
     },
     ja: {
       kicker: "推しステ・出演チーム",
@@ -147,7 +151,11 @@
       types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" },
       rankPartial: "一部",
       rankTeamAria: function (name, rank) { return name + " グループフォロワーランキング " + rank + "位・ランキングページで見る"; },
-      rankMemberAria: function (name, rank, followers) { return name + " フォロワー " + followers + "人・全体 " + rank + "位"; }
+      rankMemberAria: function (name, rank, followers) { return name + " フォロワー " + followers + "人・全体 " + rank + "位"; },
+      rankDeltaUp: function (n) { return "前週比 " + n + "位上昇"; },
+      rankDeltaDown: function (n) { return "前週比 " + n + "位下落"; },
+      rankDeltaSame: "前週比 順位変動なし",
+      rankDeltaNew: "前週比 新規ランクイン"
     }
   };
 
@@ -175,6 +183,7 @@
   var followerTeamMap = null;         // teamKey / normName(name) -> 그룹 랭킹 레코드
   var followerMemberByHandle = null;  // handle(소문자) -> 멤버 랭킹 레코드
   var followerMemberByKey = null;     // teamKey|normName(name) -> 멤버 랭킹 레코드(handle 없는 프로필용 폴백)
+  var followerComparedTo = null;      // 랭킹 문서의 comparedTo(비교 기준일) — 있을 때만 ▲/▼ 등락 표시
   var followersPromise = null;
   var langObserver = null;
 
@@ -472,6 +481,7 @@
           followerTeamMap = tmap;
           followerMemberByHandle = mmap;
           followerMemberByKey = kmap;
+          followerComparedTo = doc.comparedTo ? String(doc.comparedTo) : null;
           return tmap;
         })
         .catch(function (err) {
@@ -549,6 +559,33 @@
     return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
+  /* 📈 전주 대비 순위 등락 배지 — comparedTo(비교 기준일)가 있을 때만 ▲3 / ▼2 / — / NEW 를 붙인다. */
+  function teamRankDeltaEl(teamRank, lang) {
+    var tr = I18N[lang] || I18N.ko;
+    if (!followerComparedTo || !teamRank) return null;
+    if (teamRank.isNew === true) {
+      var nw = el("span", "tc-rank-delta new", "NEW");
+      nw.setAttribute("aria-label", tr.rankDeltaNew);
+      return nw;
+    }
+    var d = teamRank.rankDelta;
+    if (d === null || d === undefined || !isFinite(Number(d))) return null;
+    d = Math.round(Number(d));
+    if (d > 0) {
+      var up = el("span", "tc-rank-delta up", "▲" + d);
+      up.setAttribute("aria-label", tr.rankDeltaUp(d));
+      return up;
+    }
+    if (d < 0) {
+      var down = el("span", "tc-rank-delta down", "▼" + Math.abs(d));
+      down.setAttribute("aria-label", tr.rankDeltaDown(Math.abs(d)));
+      return down;
+    }
+    var same = el("span", "tc-rank-delta same", "—");
+    same.setAttribute("aria-label", tr.rankDeltaSame);
+    return same;
+  }
+
   /* 그룹 헤더의 🏆 랭킹 배지 — 탭하면 랭킹 페이지의 해당 그룹 필터로 이동(KO/JA 자동 분기). */
   function makeTeamRankBadge(teamRank, team, name, lang) {
     var tr = I18N[lang] || I18N.ko;
@@ -562,6 +599,8 @@
     a.setAttribute("aria-label", tr.rankTeamAria(display, teamRank.rank));
     a.appendChild(el("span", "tc-rank-icon", "🏆"));
     a.appendChild(el("span", "tc-rank-text", "#" + teamRank.rank + " · " + compactFollowers(teamRank.followersSum, lang)));
+    var deltaEl = teamRankDeltaEl(teamRank, lang);
+    if (deltaEl) a.appendChild(deltaEl);
     if (teamRank.partial) a.appendChild(el("span", "tc-rank-partial", tr.rankPartial));
     return a;
   }
@@ -1917,7 +1956,8 @@
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
     _followers: {
       load: loadFollowers, team: findTeamRank, member: findMemberRank,
-      compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl
+      compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl,
+      comparedTo: function () { return followerComparedTo; }, delta: teamRankDeltaEl
     },
     oshiKeyOf: oshiKeyOf,
     readOshi: readOshiList,

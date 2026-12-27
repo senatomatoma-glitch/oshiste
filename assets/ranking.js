@@ -42,6 +42,15 @@
       stale: "오래됨",
       teamLinkAria: function (team) { return team + " 공연·숙소 보기"; },
       handleAria: function (name) { return name + " X 프로필"; },
+      deltaNotePending: "📈 다음 주 갱신부터 전주 대비 등락 표시",
+      deltaNoteCompared: function (d) { return "📈 전주 대비 등락 (" + d + " 기준)"; },
+      deltaUpAria: function (n) { return "전주 대비 " + n + "위 상승"; },
+      deltaDownAria: function (n) { return "전주 대비 " + n + "위 하락"; },
+      deltaSameAria: "전주 대비 순위 변동 없음",
+      deltaNewAria: "전주 대비 신규 진입",
+      fdeltaUpAria: function (n) { return "전주 대비 팔로워 " + n + "명 증가"; },
+      fdeltaDownAria: function (n) { return "전주 대비 팔로워 " + n + "명 감소"; },
+      fdeltaSameAria: "전주 대비 팔로워 변동 없음",
       loading: "랭킹을 불러오는 중…",
       error: "랭킹 데이터를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
       sortAria: "정렬",
@@ -78,6 +87,15 @@
       stale: "更新が古い",
       teamLinkAria: function (team) { return team + " の公演・宿を見る"; },
       handleAria: function (name) { return name + " のXプロフィール"; },
+      deltaNotePending: "📈 次回更新から前週比を表示",
+      deltaNoteCompared: function (d) { return "📈 前週比の変動（" + d + " 基準）"; },
+      deltaUpAria: function (n) { return "前週比 " + n + "位上昇"; },
+      deltaDownAria: function (n) { return "前週比 " + n + "位下落"; },
+      deltaSameAria: "前週比 順位変動なし",
+      deltaNewAria: "前週比 新規ランクイン",
+      fdeltaUpAria: function (n) { return "前週比 フォロワー " + n + "人増加"; },
+      fdeltaDownAria: function (n) { return "前週比 フォロワー " + n + "人減少"; },
+      fdeltaSameAria: "前週比 フォロワー変動なし",
       loading: "ランキングを読み込み中…",
       error: "ランキングデータを読み込めなかったよ。通信状況を確認して、もう一度試してね。",
       sortAria: "並び替え",
@@ -249,6 +267,19 @@
     }
     var resT = byId("rk-team-result");
     if (resT) resT.textContent = T.resultTeams(visibleTeams().length);
+    // 📈 전주 대비 등락 안내 한 줄 — 비교 기준(comparedTo)이 아직 없으면 다음 갱신부터 표시한다고만 알린다.
+    var deltaNote = byId("rk-delta-note");
+    if (deltaNote) {
+      if (doc.isSample) {
+        deltaNote.hidden = true;
+      } else if (doc.comparedTo) {
+        deltaNote.hidden = false;
+        deltaNote.textContent = T.deltaNoteCompared(doc.comparedTo);
+      } else {
+        deltaNote.hidden = false;
+        deltaNote.textContent = T.deltaNotePending;
+      }
+    }
   }
 
   function visibleTeams() {
@@ -302,10 +333,66 @@
     return '<span class="' + cls + '" aria-hidden="true">' + esc(rank) + "</span>";
   }
 
-  function figureHtml(followers, label) {
+  function figureHtml(followers, label, item) {
+    var fdelta = followersDeltaHtml(item, comparedTo(), state.lang);
     return '<div class="rank-figure" title="' + esc(exactNumber(followers)) + '" aria-label="' + esc(label) + '">' +
       '<span class="rank-count">' + esc(compactNumber(followers, state.lang)) + "</span>" +
-      '<span class="rank-exact">' + esc(exactNumber(followers)) + "</span></div>";
+      '<span class="rank-exact">' + esc(exactNumber(followers)) + "</span>" +
+      (fdelta || "") + "</div>";
+  }
+
+  /* ---------- 📈 전주 대비 등락 (comparedTo 가 있을 때만 — 없으면 아무 화살표도 그리지 않는다) ---------- */
+  function comparedTo() {
+    return (state.data && state.data.comparedTo) ? String(state.data.comparedTo) : "";
+  }
+  function compactDelta(n, lang) {
+    var v = Math.abs(Number(n));
+    if (!isFinite(v)) return "";
+    if (v < 1000) return exactNumber(v);
+    if (v < 10000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return compactNumber(v, lang);
+  }
+  function rankDeltaBadge(item, compared, lang) {
+    var cmp = (compared === undefined) ? comparedTo() : compared;
+    if (!cmp || !item) return "";
+    var T = STR[lang] || STR.ko;
+    if (item.isNew === true) {
+      return '<span class="rank-delta new" title="' + esc(T.deltaNewAria) + '" aria-label="' + esc(T.deltaNewAria) + '">NEW</span>';
+    }
+    var d = item.rankDelta;
+    if (d === null || d === undefined || !isFinite(Number(d))) return "";
+    d = Math.round(Number(d));
+    if (d > 0) {
+      var upLabel = T.deltaUpAria(d);
+      return '<span class="rank-delta up" title="' + esc(upLabel) + '" aria-label="' + esc(upLabel) + '">' + esc("▲ " + exactNumber(d)) + "</span>";
+    }
+    if (d < 0) {
+      var downLabel = T.deltaDownAria(Math.abs(d));
+      return '<span class="rank-delta down" title="' + esc(downLabel) + '" aria-label="' + esc(downLabel) + '">' + esc("▼ " + exactNumber(Math.abs(d))) + "</span>";
+    }
+    return '<span class="rank-delta same" title="' + esc(T.deltaSameAria) + '" aria-label="' + esc(T.deltaSameAria) + '">—</span>';
+  }
+  function followersDeltaHtml(item, compared, lang) {
+    var cmp = (compared === undefined) ? comparedTo() : compared;
+    if (!cmp || !item || item.isNew === true) return "";
+    var d = item.followersDelta;
+    if (d === null || d === undefined || !isFinite(Number(d))) return "";
+    var T = STR[lang] || STR.ko;
+    d = Number(d);
+    if (d > 0) {
+      var upLabel = T.fdeltaUpAria(exactNumber(d));
+      return '<span class="rank-fdelta up" title="' + esc(upLabel) + '" aria-label="' + esc(upLabel) + '">' + esc("(+" + compactDelta(d, lang) + ")") + "</span>";
+    }
+    if (d < 0) {
+      var downLabel = T.fdeltaDownAria(exactNumber(Math.abs(d)));
+      return '<span class="rank-fdelta down" title="' + esc(downLabel) + '" aria-label="' + esc(downLabel) + '">' + esc("(-" + compactDelta(d, lang) + ")") + "</span>";
+    }
+    return '<span class="rank-fdelta same" title="' + esc(T.fdeltaSameAria) + '" aria-label="' + esc(T.fdeltaSameAria) + '">(±0)</span>';
+  }
+  function rankPosHtml(rank, item) {
+    var badge = rankDeltaBadge(item, comparedTo(), state.lang);
+    if (!badge) return rankNoHtml(rank);
+    return '<div class="rank-pos">' + rankNoHtml(rank) + badge + "</div>";
   }
 
   function memberRowHtml(m, displayRank) {
@@ -320,7 +407,7 @@
     }
     var rank = displayRank || m.rank;
     return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '" data-team-card="' + esc(m.team || "") + '">' +
-      rankNoHtml(Number(rank)) +
+      rankPosHtml(Number(rank), m) +
       avatarHtml(m.photo, name, name) +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -329,7 +416,7 @@
         "</div>" +
         '<div class="rank-meta">' + handleHtml + "</div>" +
       "</div>" +
-      figureHtml(m.followers, T.followersAria(exactNumber(m.followers))) +
+      figureHtml(m.followers, T.followersAria(exactNumber(m.followers)), m) +
       "</li>";
   }
 
@@ -353,7 +440,7 @@
     }
     var rank = displayRank || t.rank;
     return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '" data-team-card="' + esc(t.name || "") + '">' +
-      rankNoHtml(Number(rank)) +
+      rankPosHtml(Number(rank), t) +
       avatarHtml(t.photo, t.name, t.name, "team-ava") +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -365,7 +452,7 @@
           officialLink + officialFollowers +
         "</div>" +
       "</div>" +
-      figureHtml(t.followersSum, T.followersAria(exactNumber(t.followersSum))) +
+      figureHtml(t.followersSum, T.followersAria(exactNumber(t.followersSum)), t) +
       "</li>";
   }
 
@@ -720,7 +807,8 @@
       regionAllows: regionAllows,
       rankMapByDesc: rankMapByDesc,
       switchTab: switchTab,
-      resolveTeamKey: resolveTeamKey
+      resolveTeamKey: resolveTeamKey,
+      delta: { rank: rankDeltaBadge, followers: followersDeltaHtml, compact: compactDelta }
     };
   }
 })();

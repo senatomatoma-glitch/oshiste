@@ -249,6 +249,23 @@ html.tc-open body { overflow: hidden; }
   font-weight: 800;
   line-height: 1.5;
 }
+/* 📈 전주 대비 순위 등락 — comparedTo 가 있을 때만 붙는다(▲3 / ▼2 / — / NEW) */
+.tc-rank-delta {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.tc-rank-delta.up { background: #DDF5EA; color: #1E7A5F; }
+.tc-rank-delta.down { background: #FFE8E2; color: #C0392B; }
+.tc-rank-delta.same { background: #F2EEF0; color: #8A7F85; }
+.tc-rank-delta.new { background: #FFE6EE; color: #C43D68; }
 
 /* ── 본문 ── */
 .tc-body {
