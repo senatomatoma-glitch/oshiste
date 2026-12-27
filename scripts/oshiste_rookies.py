@@ -602,8 +602,16 @@ _RK_STYLE = """
       .pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }
     }
     .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
-    .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    /* 필터 3줄 — 줄마다 왼쪽에 라벨(지역/월/유형)을 둔다. 칩은 위→아래 단계별(cascade) 건수 */
+    .rk-controls { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 2px 0 10px; }
+    .rk-row { display: flex; align-items: flex-start; gap: 6px; }
+    .rk-row-label {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      min-width: 40px; height: 24px; margin-top: 10px; padding: 0 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted); font-size: 11px; font-weight: 800;
+      line-height: 1; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
     .rk-tab, .rk-kind, .rk-region {
       display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
@@ -611,6 +619,8 @@ _RK_STYLE = """
       white-space: nowrap;
     }
     .rk-tab.on, .rk-kind.on, .rk-region.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
+    /* 0건 칩은 흐리게 — pointer-events·disabled 없이 클릭(선택·해제)은 그대로 가능 */
+    .rk-tab.zero, .rk-kind.zero, .rk-region.zero { opacity: 0.45; }
     .rk-result { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
     .rk-result:empty { display: none; }
     .rk-list { display: grid; gap: 12px; margin: 0 0 14px; }
@@ -1121,42 +1131,46 @@ def render_html(doc: dict, today: datetime.date) -> str:
     stat_row = ('<section class="stat-row rk-stats" data-aria-ko="건수" data-aria-ja="件数" '
                 'aria-label="건수">%s</section>' % stat_cards)
 
-    def _chip(label_ko, label_ja, count, fmt="space"):
-        """필터 칩의 동적 건수 표기 — 라벨·형식을 data 속성으로 심어 JS 가 다른 필터와 교차(AND)로 숫자를 다시 계산한다."""
-        if fmt == "paren":
-            text_ko, text_ja = "%s (%d건)" % (label_ko, count), "%s（%d件）" % (label_ja, count)
-        else:
-            text_ko, text_ja = "%s %d" % (label_ko, count), "%s %d" % (label_ja, count)
-        extra = (' data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="%s"'
-                 % (esc(label_ko), esc(label_ja), esc(fmt)))
+    def _chip(label_ko, label_ja, count):
+        """필터 칩 문구 — 라벨 + 공백 + 숫자 + 단위(건/件) 로 전부 통일(괄호 없음).
+
+        라벨은 data 속성으로 심어 JS 가 위→아래 단계별(cascade) 기준으로 숫자를 다시 계산한다.
+        """
+        text_ko, text_ja = "%s %d건" % (label_ko, count), "%s %d件" % (label_ja, count)
+        extra = (' data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s"'
+                 % (esc(label_ko), esc(label_ja)))
         return text_ko, text_ja, extra
 
+    def _zero(count):
+        """0건 칩 — 흐리게 보이되 클릭(선택·해제)은 그대로 가능하도록 클래스만 붙인다."""
+        return " zero" if count == 0 else ""
+
     tko, tja, t_extra = _chip("전체", "すべて", total)
-    tabs = ['<button class="rk-tab on" type="button" role="tab" aria-selected="true" '
-            'data-rk-month-tab="all" %s%s>%s</button>' % (pa(tko, tja), t_extra, esc(tko))]
+    tabs = ['<button class="rk-tab on%s" type="button" role="tab" aria-selected="true" '
+            'data-rk-month-tab="all" %s%s>%s</button>' % (_zero(total), pa(tko, tja), t_extra, esc(tko))]
     if len(months) > 0:
         c = by_month.get(months[0], 0)
-        tko, tja, t_extra = _chip("이번 달 · %s" % m1_ko, "今月・%s" % m1_ja, c, "paren")
-        tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
+        tko, tja, t_extra = _chip("이번 달 · %s" % m1_ko, "今月・%s" % m1_ja, c)
+        tabs.append('<button class="rk-tab%s" type="button" role="tab" aria-selected="false" '
                     'data-rk-month-tab="%s" %s%s>%s</button>' % (
-                        esc(months[0]), pa(tko, tja), t_extra, esc(tko)))
+                        _zero(c), esc(months[0]), pa(tko, tja), t_extra, esc(tko)))
     if len(months) > 1:
         c = by_month.get(months[1], 0)
-        tko, tja, t_extra = _chip("다음 달 · %s" % m2_ko, "来月・%s" % m2_ja, c, "paren")
-        tabs.append('<button class="rk-tab" type="button" role="tab" aria-selected="false" '
+        tko, tja, t_extra = _chip("다음 달 · %s" % m2_ko, "来月・%s" % m2_ja, c)
+        tabs.append('<button class="rk-tab%s" type="button" role="tab" aria-selected="false" '
                     'data-rk-month-tab="%s" %s%s>%s</button>' % (
-                        esc(months[1]), pa(tko, tja), t_extra, esc(tko)))
+                        _zero(c), esc(months[1]), pa(tko, tja), t_extra, esc(tko)))
     # 지역 탭 — 전체 · 도쿄 · 오사카 · 그 외. 0건인 지역 탭은 숨기고, 수집이 올라와 재생성하면 자동으로 나타난다.
     rko, rja, r_extra = _chip("전체", "すべて", total)
-    rtabs = ['<button class="rk-region on" type="button" role="tab" aria-selected="true" '
-             'data-rk-region-tab="all" %s%s>%s</button>' % (pa(rko, rja), r_extra, esc(rko))]
+    rtabs = ['<button class="rk-region on%s" type="button" role="tab" aria-selected="true" '
+             'data-rk-region-tab="all" %s%s>%s</button>' % (_zero(total), pa(rko, rja), r_extra, esc(rko))]
     for key, ko_lbl, ja_lbl in REGION_GROUPS:
         rc = region_counts.get(key, 0)
         if rc <= 0:
             continue
         rko, rja, r_extra = _chip(ko_lbl, ja_lbl, rc)
-        rtabs.append('<button class="rk-region" type="button" role="tab" aria-selected="false" '
-                     'data-rk-region-tab="%s" %s%s>%s</button>' % (key, pa(rko, rja), r_extra, esc(rko)))
+        rtabs.append('<button class="rk-region%s" type="button" role="tab" aria-selected="false" '
+                     'data-rk-region-tab="%s" %s%s>%s</button>' % (_zero(rc), key, pa(rko, rja), r_extra, esc(rko)))
     kinds = []
     for key, ko_lbl, ja_lbl, kc in (
         ("all", "전체", "すべて", total),
@@ -1165,16 +1179,19 @@ def render_html(doc: dict, today: datetime.date) -> str:
     ):
         kko, kja, k_extra = _chip(ko_lbl, ja_lbl, kc)
         on = key == "all"
-        kinds.append('<button class="rk-kind%s" type="button" aria-pressed="%s" data-rk-kind-chip="%s" %s%s>%s</button>' % (
-            " on" if on else "", "true" if on else "false", key, pa(kko, kja), k_extra, esc(kko)))
+        kinds.append('<button class="rk-kind%s%s" type="button" aria-pressed="%s" data-rk-kind-chip="%s" %s%s>%s</button>' % (
+            " on" if on else "", _zero(kc), "true" if on else "false", key, pa(kko, kja), k_extra, esc(kko)))
     controls = (
-        '<section class="rk-controls" data-aria-ko="지역·월·구분 필터" data-aria-ja="地域・月・区分フィルター" '
-        'aria-label="지역·월·구분 필터">'
+        '<section class="rk-controls" data-aria-ko="지역·월·유형 필터" data-aria-ja="地域・月・タイプフィルター" '
+        'aria-label="지역·월·유형 필터">'
+        '<div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="지역" data-ja="地域">지역</span>'
         '<div class="rk-regions" role="tablist" data-aria-ko="지역 선택" data-aria-ja="地域を選択" '
-        'aria-label="지역 선택">%s</div>'
+        'aria-label="지역 선택">%s</div></div>'
+        '<div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="월" data-ja="月">월</span>'
         '<div class="rk-tabs" role="tablist" data-aria-ko="월 선택" data-aria-ja="月を選択" '
-        'aria-label="월 선택">%s</div>'
-        '<div class="rk-kinds" role="group" data-aria-ko="구분" data-aria-ja="区分" aria-label="구분">%s</div>'
+        'aria-label="월 선택">%s</div></div>'
+        '<div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="유형" data-ja="タイプ">유형</span>'
+        '<div class="rk-kinds" role="group" data-aria-ko="유형" data-aria-ja="タイプ" aria-label="유형">%s</div></div>'
         '</section>' % ("".join(rtabs), "".join(tabs), "".join(kinds))
     )
     result_ko = "전체 %d건 중 %d건 표시" % (total, total)
@@ -1251,34 +1268,41 @@ def render_html(doc: dict, today: datetime.date) -> str:
     if (skip !== "region" && state.region !== "all" && card.getAttribute("data-region-group") !== state.region) return false;
     return true;
   }
-  function countFor(cardAttr, key, skip) {
+  function countCards(cardAttr, key, scope) {
     var n = 0;
     cards.forEach(function (card) {
       if (key !== "all" && card.getAttribute(cardAttr) !== key) return;
-      if (cardMatches(card, skip)) n += 1;
+      if (scope && !scope(card)) return;
+      n += 1;
     });
     return n;
   }
-  // 필터 칩 건수 — 다른 두 필터와의 교차(AND) 기준으로 다시 계산한다.
-  //   월 칩 = 현재 지역+구분에 맞는 공연 수 · 지역 칩 = 현재 월+구분 · 구분 칩 = 현재 지역+월
+  function paintChip(btn, n) {
+    var lko = btn.getAttribute("data-rk-chip-label-ko");
+    var lja = btn.getAttribute("data-rk-chip-label-ja");
+    if (lko === null || lja === null) return;
+    setPair(btn, lko + " " + n + "건", lja + " " + n + "件");
+    // 0건 칩은 흐리게(클래스만 — 클릭으로 선택·해제하는 건 그대로 가능)
+    btn.classList.toggle("zero", n === 0);
+  }
+  // 필터 칩 건수 — 위→아래 단계별(cascade) 기준으로 다시 계산한다.
+  //   1줄 지역 = 전체 기준 · 2줄 월 = 선택한 지역 기준 · 3줄 유형 = 선택한 지역+월 기준
   function updateChips() {
-    function paint(list, btnAttr, cardAttr, skip) {
-      list.forEach(function (btn) {
-        var key = btn.getAttribute(btnAttr) || "all";
-        var lko = btn.getAttribute("data-rk-chip-label-ko");
-        var lja = btn.getAttribute("data-rk-chip-label-ja");
-        if (lko === null || lja === null) return;
-        var n = countFor(cardAttr, key, skip);
-        if ((btn.getAttribute("data-rk-chip-fmt") || "") === "paren") {
-          setPair(btn, lko + " (" + n + "건)", lja + "（" + n + "件）");
-        } else {
-          setPair(btn, lko + " " + n, lja + " " + n);
-        }
-      });
+    function inRegion(card) {
+      return state.region === "all" || card.getAttribute("data-region-group") === state.region;
     }
-    paint(tabs, "data-rk-month-tab", "data-month", "month");
-    paint(regions, "data-rk-region-tab", "data-region-group", "region");
-    paint(kinds, "data-rk-kind-chip", "data-kind", "kind");
+    function inRegionMonth(card) {
+      return inRegion(card) && (state.month === "all" || card.getAttribute("data-month") === state.month);
+    }
+    regions.forEach(function (btn) {
+      paintChip(btn, countCards("data-region-group", btn.getAttribute("data-rk-region-tab") || "all", null));
+    });
+    tabs.forEach(function (btn) {
+      paintChip(btn, countCards("data-month", btn.getAttribute("data-rk-month-tab") || "all", inRegion));
+    });
+    kinds.forEach(function (btn) {
+      paintChip(btn, countCards("data-kind", btn.getAttribute("data-rk-kind-chip") || "all", inRegionMonth));
+    });
   }
   function refreshTexts() {
     updateResult(lastShown);

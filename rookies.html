@@ -83,8 +83,16 @@
       .pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }
     }
     .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
-    .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    /* 필터 3줄 — 줄마다 왼쪽에 라벨(지역/월/유형)을 둔다. 칩은 위→아래 단계별(cascade) 건수 */
+    .rk-controls { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 2px 0 10px; }
+    .rk-row { display: flex; align-items: flex-start; gap: 6px; }
+    .rk-row-label {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      min-width: 40px; height: 24px; margin-top: 10px; padding: 0 8px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted); font-size: 11px; font-weight: 800;
+      line-height: 1; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
     .rk-tab, .rk-kind, .rk-region {
       display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
@@ -92,6 +100,8 @@
       white-space: nowrap;
     }
     .rk-tab.on, .rk-kind.on, .rk-region.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
+    /* 0건 칩은 흐리게 — pointer-events·disabled 없이 클릭(선택·해제)은 그대로 가능 */
+    .rk-tab.zero, .rk-kind.zero, .rk-region.zero { opacity: 0.45; }
     .rk-result { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
     .rk-result:empty { display: none; }
     .rk-list { display: grid; gap: 12px; margin: 0 0 14px; }
@@ -199,7 +209,7 @@
   </style>
 </head>
 <body data-title-ko="오시스테 · 🌟 이달의 신인 — 데뷔·신멤버·재시동 공연" data-title-ja="推しステ · 🌟 今月の新人 — デビュー・新メンバー・再始動公演" data-desc-ko="이번 달과 다음 달에 데뷔·신멤버 공개·재시동 무대를 갖는 아이돌 신인 그룹 공연을 공연 제목 근거로 분류해 모았어요. 회장·티켓 판매 일정·당일권 정보까지 한눈에 확인하세요." data-desc-ja="今月・来月にデビュー・新メンバー発表・再始動のステージを迎える新人アイドルグループの公演を、公演タイトルの根拠だけで分類してまとめました。会場・チケット販売日程・当日券情報まで一目で確認できます。">
-<div class="wrap" data-today="2026-12-27" data-page="rookies.html" data-generated="2026-12-27T18:28:32+09:00">
+<div class="wrap" data-today="2026-12-27" data-page="rookies.html" data-generated="2026-12-27T18:33:34+09:00">
   <header class="hero">
     <div class="hero-top">
       <div class="hero-brand">
@@ -213,7 +223,7 @@
   </header>
   <a class="pr-banner" id="pr-banner-top" href="ads.html" data-aria-ko="공연·신인 홍보 신청" data-aria-ja="公演・新人PR申込" aria-label="공연·신인 홍보 신청"><span class="pr-badge" data-ko="PR · 홍보" data-ja="PR · 広告">PR · 홍보</span><span class="pr-title" data-ko="신인 그룹 데뷔·공연 홍보 신청 — 이달의 신인 페이지에 실어 드립니다" data-ja="新人グループのデビュー・公演PR受付 — 今月の新人ページに掲載します">신인 그룹 데뷔·공연 홍보 신청 — 이달의 신인 페이지에 실어 드립니다</span><span class="pr-cta" data-ko="신청하기 →" data-ja="申し込む →">신청하기 →</span></a>
   <section class="stat-row rk-stats" data-aria-ko="건수" data-aria-ja="件数" aria-label="건수"><div class="stat-card"><span class="stat-k" data-ko="전체" data-ja="すべて">전체</span><span class="stat-v">43</span><span class="stat-u" data-ko="건" data-ja="件">건</span></div><div class="stat-card"><span class="stat-k" data-ko="데뷔" data-ja="デビュー">데뷔</span><span class="stat-v">30</span><span class="stat-u" data-ko="건" data-ja="件">건</span></div><div class="stat-card"><span class="stat-k" data-ko="신멤버·재시동" data-ja="新メンバー・再始動">신멤버·재시동</span><span class="stat-v">13</span><span class="stat-u" data-ko="건" data-ja="件">건</span></div></section>
-  <section class="rk-controls" data-aria-ko="지역·월·구분 필터" data-aria-ja="地域・月・区分フィルター" aria-label="지역·월·구분 필터"><div class="rk-regions" role="tablist" data-aria-ko="지역 선택" data-aria-ja="地域を選択" aria-label="지역 선택"><button class="rk-region on" type="button" role="tab" aria-selected="true" data-rk-region-tab="all" data-ko="전체 43" data-ja="すべて 43" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて" data-rk-chip-fmt="space">전체 43</button><button class="rk-region" type="button" role="tab" aria-selected="false" data-rk-region-tab="tokyo" data-ko="도쿄 34" data-ja="東京 34" data-rk-chip-label-ko="도쿄" data-rk-chip-label-ja="東京" data-rk-chip-fmt="space">도쿄 34</button><button class="rk-region" type="button" role="tab" aria-selected="false" data-rk-region-tab="osaka" data-ko="오사카 9" data-ja="大阪 9" data-rk-chip-label-ko="오사카" data-rk-chip-label-ja="大阪" data-rk-chip-fmt="space">오사카 9</button></div><div class="rk-tabs" role="tablist" data-aria-ko="월 선택" data-aria-ja="月を選択" aria-label="월 선택"><button class="rk-tab on" type="button" role="tab" aria-selected="true" data-rk-month-tab="all" data-ko="전체 43" data-ja="すべて 43" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて" data-rk-chip-fmt="space">전체 43</button><button class="rk-tab" type="button" role="tab" aria-selected="false" data-rk-month-tab="2026-12" data-ko="이번 달 · 2026.12 (9건)" data-ja="今月・2026年12月（9件）" data-rk-chip-label-ko="이번 달 · 2026.12" data-rk-chip-label-ja="今月・2026年12月" data-rk-chip-fmt="paren">이번 달 · 2026.12 (9건)</button><button class="rk-tab" type="button" role="tab" aria-selected="false" data-rk-month-tab="2027-01" data-ko="다음 달 · 2027.1 (34건)" data-ja="来月・2027年1月（34件）" data-rk-chip-label-ko="다음 달 · 2027.1" data-rk-chip-label-ja="来月・2027年1月" data-rk-chip-fmt="paren">다음 달 · 2027.1 (34건)</button></div><div class="rk-kinds" role="group" data-aria-ko="구분" data-aria-ja="区分" aria-label="구분"><button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all" data-ko="전체 43" data-ja="すべて 43" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて" data-rk-chip-fmt="space">전체 43</button><button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="debut" data-ko="데뷔 30" data-ja="デビュー 30" data-rk-chip-label-ko="데뷔" data-rk-chip-label-ja="デビュー" data-rk-chip-fmt="space">데뷔 30</button><button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="member_restart" data-ko="신멤버·재시동 13" data-ja="新メンバー・再始動 13" data-rk-chip-label-ko="신멤버·재시동" data-rk-chip-label-ja="新メンバー・再始動" data-rk-chip-fmt="space">신멤버·재시동 13</button></div></section>
+  <section class="rk-controls" data-aria-ko="지역·월·유형 필터" data-aria-ja="地域・月・タイプフィルター" aria-label="지역·월·유형 필터"><div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="지역" data-ja="地域">지역</span><div class="rk-regions" role="tablist" data-aria-ko="지역 선택" data-aria-ja="地域を選択" aria-label="지역 선택"><button class="rk-region on" type="button" role="tab" aria-selected="true" data-rk-region-tab="all" data-ko="전체 43건" data-ja="すべて 43件" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて">전체 43건</button><button class="rk-region" type="button" role="tab" aria-selected="false" data-rk-region-tab="tokyo" data-ko="도쿄 34건" data-ja="東京 34件" data-rk-chip-label-ko="도쿄" data-rk-chip-label-ja="東京">도쿄 34건</button><button class="rk-region" type="button" role="tab" aria-selected="false" data-rk-region-tab="osaka" data-ko="오사카 9건" data-ja="大阪 9件" data-rk-chip-label-ko="오사카" data-rk-chip-label-ja="大阪">오사카 9건</button></div></div><div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="월" data-ja="月">월</span><div class="rk-tabs" role="tablist" data-aria-ko="월 선택" data-aria-ja="月を選択" aria-label="월 선택"><button class="rk-tab on" type="button" role="tab" aria-selected="true" data-rk-month-tab="all" data-ko="전체 43건" data-ja="すべて 43件" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて">전체 43건</button><button class="rk-tab" type="button" role="tab" aria-selected="false" data-rk-month-tab="2026-12" data-ko="이번 달 · 2026.12 9건" data-ja="今月・2026年12月 9件" data-rk-chip-label-ko="이번 달 · 2026.12" data-rk-chip-label-ja="今月・2026年12月">이번 달 · 2026.12 9건</button><button class="rk-tab" type="button" role="tab" aria-selected="false" data-rk-month-tab="2027-01" data-ko="다음 달 · 2027.1 34건" data-ja="来月・2027年1月 34件" data-rk-chip-label-ko="다음 달 · 2027.1" data-rk-chip-label-ja="来月・2027年1月">다음 달 · 2027.1 34건</button></div></div><div class="rk-row"><span class="rk-row-label" aria-hidden="true" data-ko="유형" data-ja="タイプ">유형</span><div class="rk-kinds" role="group" data-aria-ko="유형" data-aria-ja="タイプ" aria-label="유형"><button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all" data-ko="전체 43건" data-ja="すべて 43件" data-rk-chip-label-ko="전체" data-rk-chip-label-ja="すべて">전체 43건</button><button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="debut" data-ko="데뷔 30건" data-ja="デビュー 30件" data-rk-chip-label-ko="데뷔" data-rk-chip-label-ja="デビュー">데뷔 30건</button><button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="member_restart" data-ko="신멤버·재시동 13건" data-ja="新メンバー・再始動 13件" data-rk-chip-label-ko="신멤버·재시동" data-rk-chip-label-ja="新メンバー・再始動">신멤버·재시동 13건</button></div></div></section>
   <p class="rk-result" id="rk-result" aria-live="polite" data-ko="전체 43건 중 43건 표시" data-ja="全43件中 43件表示">전체 43건 중 43건 표시</p>
   <main>
     <section class="day-sec" id="rookies" aria-labelledby="h-rookies">
@@ -264,34 +274,41 @@
     if (skip !== "region" && state.region !== "all" && card.getAttribute("data-region-group") !== state.region) return false;
     return true;
   }
-  function countFor(cardAttr, key, skip) {
+  function countCards(cardAttr, key, scope) {
     var n = 0;
     cards.forEach(function (card) {
       if (key !== "all" && card.getAttribute(cardAttr) !== key) return;
-      if (cardMatches(card, skip)) n += 1;
+      if (scope && !scope(card)) return;
+      n += 1;
     });
     return n;
   }
-  // 필터 칩 건수 — 다른 두 필터와의 교차(AND) 기준으로 다시 계산한다.
-  //   월 칩 = 현재 지역+구분에 맞는 공연 수 · 지역 칩 = 현재 월+구분 · 구분 칩 = 현재 지역+월
+  function paintChip(btn, n) {
+    var lko = btn.getAttribute("data-rk-chip-label-ko");
+    var lja = btn.getAttribute("data-rk-chip-label-ja");
+    if (lko === null || lja === null) return;
+    setPair(btn, lko + " " + n + "건", lja + " " + n + "件");
+    // 0건 칩은 흐리게(클래스만 — 클릭으로 선택·해제하는 건 그대로 가능)
+    btn.classList.toggle("zero", n === 0);
+  }
+  // 필터 칩 건수 — 위→아래 단계별(cascade) 기준으로 다시 계산한다.
+  //   1줄 지역 = 전체 기준 · 2줄 월 = 선택한 지역 기준 · 3줄 유형 = 선택한 지역+월 기준
   function updateChips() {
-    function paint(list, btnAttr, cardAttr, skip) {
-      list.forEach(function (btn) {
-        var key = btn.getAttribute(btnAttr) || "all";
-        var lko = btn.getAttribute("data-rk-chip-label-ko");
-        var lja = btn.getAttribute("data-rk-chip-label-ja");
-        if (lko === null || lja === null) return;
-        var n = countFor(cardAttr, key, skip);
-        if ((btn.getAttribute("data-rk-chip-fmt") || "") === "paren") {
-          setPair(btn, lko + " (" + n + "건)", lja + "（" + n + "件）");
-        } else {
-          setPair(btn, lko + " " + n, lja + " " + n);
-        }
-      });
+    function inRegion(card) {
+      return state.region === "all" || card.getAttribute("data-region-group") === state.region;
     }
-    paint(tabs, "data-rk-month-tab", "data-month", "month");
-    paint(regions, "data-rk-region-tab", "data-region-group", "region");
-    paint(kinds, "data-rk-kind-chip", "data-kind", "kind");
+    function inRegionMonth(card) {
+      return inRegion(card) && (state.month === "all" || card.getAttribute("data-month") === state.month);
+    }
+    regions.forEach(function (btn) {
+      paintChip(btn, countCards("data-region-group", btn.getAttribute("data-rk-region-tab") || "all", null));
+    });
+    tabs.forEach(function (btn) {
+      paintChip(btn, countCards("data-month", btn.getAttribute("data-rk-month-tab") || "all", inRegion));
+    });
+    kinds.forEach(function (btn) {
+      paintChip(btn, countCards("data-kind", btn.getAttribute("data-rk-kind-chip") || "all", inRegionMonth));
+    });
   }
   function refreshTexts() {
     updateResult(lastShown);

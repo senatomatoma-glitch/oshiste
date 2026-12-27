@@ -696,33 +696,40 @@ class RookiesUiFixTests(unittest.TestCase):
 
     def test_filter_chips_carry_dynamic_count_metadata(self):
         c = self.doc["counts"]
-        # 월 칩 — 라벨 + 괄호 형식, 초기 숫자는 월별 건수
+        # 칩 문구는 "라벨 N건 / ラベル N件" 으로 전부 통일 — 괄호·단위 없는 숫자 표기는 없다
         months = self.doc["window"]["months"]
         m1 = "%d.%d" % (int(months[0][:4]), int(months[0][5:7]))
         j1 = "%d年%d月" % (int(months[0][:4]), int(months[0][5:7]))
-        self.assertIn('data-rk-month-tab="%s" data-ko="이번 달 · %s (%d건)" data-ja="今月・%s（%d件）" '
-                      'data-rk-chip-label-ko="이번 달 · %s" data-rk-chip-label-ja="今月・%s" data-rk-chip-fmt="paren"'
+        # 월 칩 — 라벨 + 공백 + 숫자 + 단위, 초기 숫자는 월별 건수
+        self.assertIn('data-rk-month-tab="%s" data-ko="이번 달 · %s %d건" data-ja="今月・%s %d件" '
+                      'data-rk-chip-label-ko="이번 달 · %s" data-rk-chip-label-ja="今月・%s"'
                       % (months[0], m1, c["byMonth"][months[0]], j1, c["byMonth"][months[0]], m1, j1), self.html)
-        # 지역 칩 — 라벨 + 공백 형식
+        # 지역 칩 — 전체 기준 건수 + 단위
         for key, ko, ja in rook.REGION_GROUPS:
             n = c["byRegion"][key]
             if n <= 0:
                 continue
-            self.assertIn('data-rk-region-tab="%s" data-ko="%s %d" data-ja="%s %d" '
-                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="space"'
+            self.assertIn('data-rk-region-tab="%s" data-ko="%s %d건" data-ja="%s %d件" '
+                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s"'
                           % (key, ko, n, ja, n, ko, ja), self.html)
-        # 구분 칩 — 건수 표기도 동적으로 계산되도록 라벨을 단다
+        # 유형 칩 — 건수 표기도 동적으로 계산되도록 라벨을 단다
         for key, ko, ja, n in (("all", "전체", "すべて", c["total"]), ("debut", "데뷔", "デビュー", c["debut"]),
                                ("member_restart", "신멤버·재시동", "新メンバー・再始動", c["member_restart"])):
-            self.assertIn('data-rk-kind-chip="%s" data-ko="%s %d" data-ja="%s %d" '
-                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s" data-rk-chip-fmt="space"'
+            self.assertIn('data-rk-kind-chip="%s" data-ko="%s %d건" data-ja="%s %d件" '
+                          'data-rk-chip-label-ko="%s" data-rk-chip-label-ja="%s"'
                           % (key, ko, n, ja, n, ko, ja), self.html)
-        # JS — 다른 두 필터와 교차(AND)해 세 그룹 칩 숫자를 다시 계산한다
+        # 괄호 표기·형식(data-rk-chip-fmt) 속성은 더 이상 쓰지 않는다
+        controls = self.html.split('class="rk-controls"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("data-rk-chip-fmt", self.html)
+        self.assertNotIn("（", controls)
+        self.assertIsNone(re.search(r"\d\s*[（(]", controls), controls[:400])
+        # JS — 위→아래 단계별(cascade)로 세 줄 칩 숫자를 다시 계산한다
         script = self.html.split("<script>")[-1]
-        for needle in ('paint(tabs, "data-rk-month-tab", "data-month", "month")',
-                       'paint(regions, "data-rk-region-tab", "data-region-group", "region")',
-                       'paint(kinds, "data-rk-kind-chip", "data-kind", "kind")',
-                       'setPair(btn, lko + " (" + n + "건)", lja + "（" + n + "件）")'):
+        for needle in ('countCards("data-region-group", btn.getAttribute("data-rk-region-tab") || "all", null)',
+                       'countCards("data-month", btn.getAttribute("data-rk-month-tab") || "all", inRegion)',
+                       'countCards("data-kind", btn.getAttribute("data-rk-kind-chip") || "all", inRegionMonth)',
+                       'setPair(btn, lko + " " + n + "건", lja + " " + n + "件")',
+                       'btn.classList.toggle("zero", n === 0)'):
             self.assertIn(needle, script, needle)
 
 
@@ -880,8 +887,8 @@ class RegionFilterTests(unittest.TestCase):
         # 탭 순서: 전체 → 도쿄 → 오사카 → 그 외, 각 탭에 실제 건수
         tabs = re.findall(r'<button class="rk-region[^"]*"[^>]*data-rk-region-tab="([^"]+)"', html_text)
         self.assertEqual(tabs, ["all", "tokyo", "osaka", "other"])
-        for key, ko, ja in (("all", "전체 6", "すべて 6"), ("tokyo", "도쿄 2", "東京 2"),
-                            ("osaka", "오사카 2", "大阪 2"), ("other", "그 외 2", "その他 2")):
+        for key, ko, ja in (("all", "전체 6건", "すべて 6件"), ("tokyo", "도쿄 2건", "東京 2件"),
+                            ("osaka", "오사카 2건", "大阪 2件"), ("other", "그 외 2건", "その他 2件")):
             self.assertIn('data-rk-region-tab="%s" data-ko="%s" data-ja="%s"' % (key, ko, ja), html_text)
         # 기본은 전체 탭이 켜짐
         self.assertRegex(html_text, r'<button class="rk-region on"[^>]*aria-selected="true"[^>]*data-rk-region-tab="all"')
@@ -906,8 +913,8 @@ class RegionFilterTests(unittest.TestCase):
         doc, _ = self._collect(only_osaka)
         self.assertEqual(doc["counts"]["byRegion"], {"tokyo": 0, "osaka": 1, "other": 0})
         html_text = rook.render_html(doc, TODAY)
-        self.assertIn('data-rk-region-tab="all" data-ko="전체 1" data-ja="すべて 1"', html_text)
-        self.assertIn('data-rk-region-tab="osaka" data-ko="오사카 1" data-ja="大阪 1"', html_text)
+        self.assertIn('data-rk-region-tab="all" data-ko="전체 1건" data-ja="すべて 1件"', html_text)
+        self.assertIn('data-rk-region-tab="osaka" data-ko="오사카 1건" data-ja="大阪 1件"', html_text)
         self.assertNotIn('data-rk-region-tab="tokyo"', html_text)
         self.assertNotIn('data-rk-region-tab="other"', html_text)
         # 도쿄 공연이 들어오면 재생성만으로 도쿄 탭이 자동으로 나타난다
@@ -915,12 +922,12 @@ class RegionFilterTests(unittest.TestCase):
                                        region="tokyo", venue_ja="渋谷CYCLONE", venue_ko="시부야CYCLONE")]
         doc2, _ = self._collect(with_tokyo)
         html2 = rook.render_html(doc2, TODAY)
-        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1" data-ja="東京 1"', html2)
+        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1건" data-ja="東京 1件"', html2)
         self.assertNotIn('data-rk-region-tab="other"', html2)
         # 도쿄만 있으면 오사카 탭은 숨는다
         doc3, _ = self._collect([with_tokyo[1]])
         html3 = rook.render_html(doc3, TODAY)
-        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1" data-ja="東京 1"', html3)
+        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1건" data-ja="東京 1件"', html3)
         self.assertNotIn('data-rk-region-tab="osaka"', html3)
 
     def test_checked_in_region_data_and_tabs(self):
@@ -932,11 +939,11 @@ class RegionFilterTests(unittest.TestCase):
         self.assertEqual(sum(by_region.values()), total)
         for e in doc["events"]:
             self.assertTrue(e.get("region"), e["id"])
-        self.assertIn('data-rk-region-tab="all" data-ko="전체 %d" data-ja="すべて %d"' % (total, total), html_text)
+        self.assertIn('data-rk-region-tab="all" data-ko="전체 %d건" data-ja="すべて %d件"' % (total, total), html_text)
         for key, ko, ja in rook.REGION_GROUPS:
             c = by_region[key]
             if c > 0:
-                self.assertIn('data-rk-region-tab="%s" data-ko="%s %d" data-ja="%s %d"'
+                self.assertIn('data-rk-region-tab="%s" data-ko="%s %d건" data-ja="%s %d件"'
                               % (key, ko, c, ja, c), html_text)
             else:
                 self.assertNotIn('data-rk-region-tab="%s"' % key, html_text)
@@ -948,6 +955,85 @@ class RegionFilterTests(unittest.TestCase):
         self.assertIn('data-ko="전체 %d건 중 %d건 표시" data-ja="全%d件中 %d件表示"'
                       % (total, total, total, total), html_text)
         self.assertIn('data-aria-ko="지역 선택" data-aria-ja="地域を選択"', html_text)
+
+
+class CascadeChipLabelTests(unittest.TestCase):
+    """2026-12-27 캡처(IMG_5443): 필터 줄 라벨(지역/월/유형) + 건/件 단위 통일 + 0건 칩 흐리게."""
+
+    def _collect(self, events, today=TODAY):
+        return rook.collect_rookies(events, today, {"teams": []}, {"teams": []}, base_dir=str(ROOT))
+
+    def _controls(self, html_text):
+        return html_text.split('class="rk-controls"', 1)[1].split("</section>", 1)[0]
+
+    def test_row_labels_ko_ja_in_order(self):
+        events = [
+            _ev("2026-12-28", "☆テスト東京A デビューLIVE☆", "테스트 도쿄A 데뷔 라이브", eid="c-t1", region="tokyo",
+                venue_ja="渋谷CYCLONE", venue_ko="시부야CYCLONE"),
+            _ev("2027-01-06", "☆テスト大阪B 新メンバーお披露目☆", "테스트 오사카B 신멤버 공개", eid="c-o2", region="osaka"),
+        ]
+        doc, _ = self._collect(events)
+        controls = self._controls(rook.render_html(doc, TODAY))
+        self.assertEqual(controls.count('class="rk-row"'), 3)
+        for ko, ja in (("지역", "地域"), ("월", "月"), ("유형", "タイプ")):
+            self.assertIn('<span class="rk-row-label" aria-hidden="true" data-ko="%s" data-ja="%s">%s</span>'
+                          % (ko, ja, ko), controls)
+        # 각 줄 라벨이 그 줄 칩 묶음 바로 앞에 온다: 지역 → 월 → 유형
+        i_region = controls.index('data-ko="지역"')
+        i_regions = controls.index('class="rk-regions"')
+        i_month = controls.index('data-ko="월"')
+        i_tabs = controls.index('class="rk-tabs"')
+        i_kind = controls.index('data-ko="유형"')
+        i_kinds = controls.index('class="rk-kinds"')
+        self.assertLess(i_region, i_regions)
+        self.assertLess(i_regions, i_month)
+        self.assertLess(i_month, i_tabs)
+        self.assertLess(i_tabs, i_kind)
+        self.assertLess(i_kind, i_kinds)
+
+    def test_units_unified_and_zero_kind_chip_faded(self):
+        events = [
+            _ev("2026-12-28", "☆テスト東京A デビューLIVE☆", "테스트 도쿄A 데뷔 라이브", eid="z-t1", region="tokyo",
+                venue_ja="渋谷CYCLONE", venue_ko="시부야CYCLONE"),
+            _ev("2027-01-05", "☆テスト大阪A デビューLIVE☆", "테스트 오사카A 데뷔 라이브", eid="z-o1", region="osaka"),
+        ]
+        doc, _ = self._collect(events)
+        controls = self._controls(rook.render_html(doc, TODAY))
+        buttons = re.findall(r'<button class="(rk-(?:region|tab|kind)[^"]*)"[^>]*>([^<]*)</button>', controls)
+        self.assertEqual(len(buttons), 9)  # 지역 3(전체·도쿄·오사카, 0건 그 외는 숨김) + 월 3 + 유형 3
+        for _, text in buttons:
+            self.assertRegex(text, r"^.+ \d+건$", text)  # 전부 "라벨 N건" — 괄호 없음
+        ja_texts = re.findall(r'<button class="rk-(?:region|tab|kind)[^"]*"[^>]*data-ja="([^"]*)"', controls)
+        self.assertEqual(len(ja_texts), 9)
+        for text in ja_texts:
+            self.assertRegex(text, r"^.+ \d+件$", text)  # JA 도 전부 "ラベル N件"
+        for needle in ('data-ko="전체 2건" data-ja="すべて 2件"',
+                       'data-ko="도쿄 1건" data-ja="東京 1件"',
+                       'data-ko="오사카 1건" data-ja="大阪 1件"',
+                       'data-ko="이번 달 · 2026.12 1건" data-ja="今月・2026年12月 1件"',
+                       'data-ko="다음 달 · 2027.1 1건" data-ja="来月・2027年1月 1件"',
+                       'data-ko="데뷔 2건" data-ja="デビュー 2件"',
+                       'data-ko="신멤버·재시동 0건" data-ja="新メンバー・再始動 0件"'):
+            self.assertIn(needle, controls, needle)
+        # 0건인 유형 칩은 숨기지 않고 zero 클래스로 흐리게(클릭은 그대로 가능)
+        self.assertIn('<button class="rk-kind zero" type="button" aria-pressed="false" '
+                      'data-rk-kind-chip="member_restart"', controls)
+        self.assertIn('<button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all"', controls)
+        self.assertIn('<button class="rk-kind" type="button" aria-pressed="false" data-rk-kind-chip="debut"', controls)
+        self.assertNotIn("disabled", controls)
+
+    def test_zero_chip_css_fades_but_keeps_clickable(self):
+        style = read("rookies.html").split("<style>", 1)[1].split("</style>", 1)[0]
+        self.assertIn(".rk-tab.zero, .rk-kind.zero, .rk-region.zero { opacity: 0.45; }", style)
+        zero_rule = re.search(r"\.rk-tab\.zero[^{]*\{([^}]*)\}", style).group(1)
+        self.assertIn("opacity: 0.45", zero_rule)
+        self.assertNotIn("pointer-events", zero_rule)
+        self.assertNotIn("display: none", zero_rule)
+        self.assertIn(".rk-row-label {", style)
+        script = read("rookies.html").split("<script>")[-1]
+        self.assertIn('btn.classList.toggle("zero", n === 0)', script)
+        self.assertNotIn("disabled", script)
+        self.assertNotIn("pointerEvents", script)
 
 
 if __name__ == "__main__":

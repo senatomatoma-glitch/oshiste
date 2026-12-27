@@ -275,9 +275,9 @@ test('rookies.html: 지역 탭 — 전체·오사카에 실제 건수, 0건(도�
   const regionTabs = [...PAGE.matchAll(/<button[^>]*data-rk-region-tab="([^"]*)"[^>]*>/g)].map((m) => m[1]);
   const expected = ['all'].concat(['tokyo', 'osaka', 'other'].filter((k) => DOC.counts.byRegion[k] > 0));
   assert.deepEqual(regionTabs, expected);
-  assert.ok(PAGE.includes(`data-rk-region-tab="all" data-ko="전체 ${total}" data-ja="すべて ${total}"`));
+  assert.ok(PAGE.includes(`data-rk-region-tab="all" data-ko="전체 ${total}건" data-ja="すべて ${total}件"`));
   if (DOC.counts.byRegion.osaka > 0) {
-    assert.ok(PAGE.includes(`data-rk-region-tab="osaka" data-ko="오사카 ${DOC.counts.byRegion.osaka}" data-ja="大阪 ${DOC.counts.byRegion.osaka}"`));
+    assert.ok(PAGE.includes(`data-rk-region-tab="osaka" data-ko="오사카 ${DOC.counts.byRegion.osaka}건" data-ja="大阪 ${DOC.counts.byRegion.osaka}件"`));
   }
   // 0건인 지역 탭은 버튼 자체를 그리지 않는다 (수집이 올라와 재생성하면 자동 노출)
   for (const key of ['tokyo', 'other']) {
@@ -397,8 +397,8 @@ test('건수 안내·지역 탭 이름: JA 모드에서는 즉시 JA 문구로 �
 // ---------------------------------------------------------------------------
 
 function syntheticChips() {
-  const mk = (attr, key, ko, ja, fmt) => Object.assign({ [attr]: key }, {
-    'data-rk-chip-label-ko': ko, 'data-rk-chip-label-ja': ja, 'data-rk-chip-fmt': fmt || 'space',
+  const mk = (attr, key, ko, ja) => Object.assign({ [attr]: key }, {
+    'data-rk-chip-label-ko': ko, 'data-rk-chip-label-ja': ja,
   });
   return {
     cards: [
@@ -409,9 +409,9 @@ function syntheticChips() {
       { 'data-rk-card': '', 'data-id': 'x-jan-d', 'data-kind': 'debut', 'data-month': '2027-01', 'data-region-group': 'other' },
     ],
     tabs: [
-      mk('data-rk-month-tab', 'all', '전체', 'すべて', 'space'),
-      mk('data-rk-month-tab', '2026-12', '이번 달 · 2026.12', '今月・2026年12月', 'paren'),
-      mk('data-rk-month-tab', '2027-01', '다음 달 · 2027.1', '来月・2027年1月', 'paren'),
+      mk('data-rk-month-tab', 'all', '전체', 'すべて'),
+      mk('data-rk-month-tab', '2026-12', '이번 달 · 2026.12', '今月・2026年12月'),
+      mk('data-rk-month-tab', '2027-01', '다음 달 · 2027.1', '来月・2027年1月'),
     ],
     regions: [
       mk('data-rk-region-tab', 'all', '전체', 'すべて'),
@@ -441,25 +441,26 @@ test('rookies.html: 초기 칩 건수·섹션 배지가 데이터 counts 와 일
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
   const regBy = (k) => regions.find((t) => t.getAttribute('data-rk-region-tab') === k);
   const kindBy = (k) => kinds.find((t) => t.getAttribute('data-rk-kind-chip') === k);
-  assert.equal(tabBy('all').textContent, `전체 ${c.total}`);
-  assert.equal(tabBy(m[0]).textContent, `이번 달 · ${koLabel(m[0])} (${c.byMonth[m[0]]}건)`);
-  assert.equal(tabBy(m[1]).textContent, `다음 달 · ${koLabel(m[1])} (${c.byMonth[m[1]]}건)`);
-  assert.equal(tabBy(m[1]).getAttribute('data-ja'), `来月・${jaLabel(m[1])}（${c.byMonth[m[1]]}件）`);
-  assert.equal(regBy('all').textContent, `전체 ${c.total}`);
+  // 전부 "라벨 N건 / ラベル N件" — 괄호 없음
+  assert.equal(tabBy('all').textContent, `전체 ${c.total}건`);
+  assert.equal(tabBy(m[0]).textContent, `이번 달 · ${koLabel(m[0])} ${c.byMonth[m[0]]}건`);
+  assert.equal(tabBy(m[1]).textContent, `다음 달 · ${koLabel(m[1])} ${c.byMonth[m[1]]}건`);
+  assert.equal(tabBy(m[1]).getAttribute('data-ja'), `来月・${jaLabel(m[1])} ${c.byMonth[m[1]]}件`);
+  assert.equal(regBy('all').textContent, `전체 ${c.total}건`);
   for (const [k, ko, ja] of [['tokyo', '도쿄', '東京'], ['osaka', '오사카', '大阪'], ['other', '그 외', 'その他']]) {
     if (c.byRegion[k] > 0) {
-      assert.equal(regBy(k).textContent, `${ko} ${c.byRegion[k]}`);
-      assert.equal(regBy(k).getAttribute('data-ja'), `${ja} ${c.byRegion[k]}`);
+      assert.equal(regBy(k).textContent, `${ko} ${c.byRegion[k]}건`);
+      assert.equal(regBy(k).getAttribute('data-ja'), `${ja} ${c.byRegion[k]}件`);
     }
   }
-  assert.equal(kindBy('all').textContent, `전체 ${c.total}`);
-  assert.equal(kindBy('debut').textContent, `데뷔 ${c.debut}`);
-  assert.equal(kindBy('member_restart').textContent, `신멤버·재시동 ${c.member_restart}`);
-  assert.equal(kindBy('debut').getAttribute('data-ja'), `デビュー ${c.debut}`);
-  assert.equal(kindBy('member_restart').getAttribute('data-ja'), `新メンバー・再始動 ${c.member_restart}`);
+  assert.equal(kindBy('all').textContent, `전체 ${c.total}건`);
+  assert.equal(kindBy('debut').textContent, `데뷔 ${c.debut}건`);
+  assert.equal(kindBy('member_restart').textContent, `신멤버·재시동 ${c.member_restart}건`);
+  assert.equal(kindBy('debut').getAttribute('data-ja'), `デビュー ${c.debut}件`);
+  assert.equal(kindBy('member_restart').getAttribute('data-ja'), `新メンバー・再始動 ${c.member_restart}件`);
 });
 
-test('인라인 필터: 필터 칩 숫자가 다른 두 필터와 교차(AND)해 실시간 재계산되고 섹션 배지도 따라 바뀐다', () => {
+test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 재계산되고 섹션 배지도 따라 바뀐다', () => {
   const f = syntheticChips();
   const { cards, tabs, regions, kinds, empty, result, secCount } = loadPageControls(f);
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
@@ -467,73 +468,102 @@ test('인라인 필터: 필터 칩 숫자가 다른 두 필터와 교차(AND)해
   const kindBy = (k) => kinds.find((t) => t.getAttribute('data-rk-kind-chip') === k);
   const texts = (els, attr) => Object.fromEntries(els.map((e) => [e.getAttribute(attr), e.textContent]));
 
-  // 초기: 전역 건수
+  // 초기: 지역 = 전체 기준 · 월 = 선택 지역(전체) 기준 · 유형 = 선택 지역+월(전체) 기준 → 모두 전역 건수
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 5', '2026-12': '이번 달 · 2026.12 (2건)', '2027-01': '다음 달 · 2027.1 (3건)',
+    all: '전체 5건', '2026-12': '이번 달 · 2026.12 2건', '2027-01': '다음 달 · 2027.1 3건',
   });
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5', tokyo: '도쿄 2', osaka: '오사카 2', other: '그 외 1' });
-  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 5', debut: '데뷔 3', member_restart: '신멤버·재시동 2' });
+  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 5건', debut: '데뷔 3건', member_restart: '신멤버·재시동 2건' });
   assert.equal(secCount.textContent, '5건');
   assert.equal(result.textContent, '전체 5건 중 5건 표시');
 
-  // 지역 = 오사카 → 월 칩은 오사카 기준, 구분 칩은 오사카 기준, 지역 칩은 그대로
+  // 지역 = 오사카 → 1줄 지역 칩은 여전히 전체 기준, 2줄 월·3줄 유형 칩은 오사카 기준
   regBy('osaka').click();
   assert.equal(cards.filter((c) => !c.hidden).length, 2);
+  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 2', '2026-12': '이번 달 · 2026.12 (1건)', '2027-01': '다음 달 · 2027.1 (1건)',
+    all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
   });
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5', tokyo: '도쿄 2', osaka: '오사카 2', other: '그 외 1' });
-  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 2', debut: '데뷔 1', member_restart: '신멤버·재시동 1' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 2건', debut: '데뷔 1건', member_restart: '신멤버·재시동 1건' });
   assert.equal(secCount.textContent, '2건');
 
-  // + 이번 달(2026-12) → 지역 칩은 12월 기준, 구분 칩은 오사카×12월 기준
+  // + 이번 달(2026-12) → 지역 칩 그대로(전체 기준), 월 칩 그대로(오사카 기준), 유형 칩만 오사카×12월 기준
   tabBy('2026-12').click();
   assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['o-dec-d']);
+  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 2', '2026-12': '이번 달 · 2026.12 (1건)', '2027-01': '다음 달 · 2027.1 (1건)',
+    all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
   });
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 2', tokyo: '도쿄 1', osaka: '오사카 1', other: '그 외 0' });
-  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1', debut: '데뷔 1', member_restart: '신멤버·재시동 0' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1건', debut: '데뷔 1건', member_restart: '신멤버·재시동 0건' });
   assert.equal(secCount.textContent, '1건');
   assert.equal(secCount.getAttribute('data-ja'), '1件');
   assert.equal(result.textContent, '전체 5건 중 1건 표시');
+  // 0건 유형 칩은 zero 클래스로 흐리게 — 숨기지 않고 클릭(선택)도 그대로 된다
+  assert.equal(kindBy('member_restart').classes.zero, true);
+  assert.equal(kindBy('debut').classes.zero, false);
+  assert.equal(kindBy('all').classes.zero, false);
 
-  // + 신멤버·재시동 → 0건: 배지 0건·빈 결과 안내, 칩 숫자도 0 으로
+  // + 신멤버·재시동(0건) → 화면은 0건 안내, 유형 칩 숫자는 그대로(선택한 유형에 영향받지 않음)
   kindBy('member_restart').click();
+  assert.equal(kindBy('member_restart').getAttribute('aria-pressed'), 'true');
+  assert.equal(kindBy('member_restart').classes.on, true);
+  assert.equal(kindBy('member_restart').classes.zero, true);
   assert.equal(cards.filter((c) => !c.hidden).length, 0);
   assert.equal(empty.hidden, false);
   assert.equal(secCount.textContent, '0건');
   assert.equal(result.textContent, '전체 5건 중 0건 표시');
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 0', tokyo: '도쿄 0', osaka: '오사카 0', other: '그 외 0' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1건', debut: '데뷔 1건', member_restart: '신멤버·재시동 0건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 1', '2026-12': '이번 달 · 2026.12 (0건)', '2027-01': '다음 달 · 2027.1 (1건)',
+    all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
   });
-  assert.equal(secCount.getAttribute('data-ja'), '0件');
+  // 0건이었던 칩을 다시 눌러 선택 해제(전체로) → 결과 복귀
+  kindBy('all').click();
+  assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['o-dec-d']);
 
-  // 도쿄 + 2027-01 + 전체 구분 → 도쿄 1월만
+  // 도쿄 + 2027-01 + 전체 유형 → 도쿄 1월만. 월 칩은 도쿄 기준, 유형 칩은 도쿄×1월 기준
   regBy('tokyo').click();
   tabBy('2027-01').click();
-  kindBy('all').click();
   assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['t-jan-m']);
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 3', tokyo: '도쿄 1', osaka: '오사카 1', other: '그 외 1' });
+  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 2', '2026-12': '이번 달 · 2026.12 (1건)', '2027-01': '다음 달 · 2027.1 (1건)',
+    all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
   });
-  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1', debut: '데뷔 0', member_restart: '신멤버·재시동 1' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1건', debut: '데뷔 0건', member_restart: '신멤버·재시동 1건' });
+  assert.equal(kindBy('debut').classes.zero, true);
+  assert.equal(kindBy('member_restart').classes.zero, false);
   assert.equal(secCount.textContent, '1건');
+
+  // 지역 = 그 외(1건, 2027-01 데뷔) → 월 칩: 12월 0건(숨기지 않고 0건 + zero), 1월 1건
+  regBy('other').click();
+  assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
+    all: '전체 1건', '2026-12': '이번 달 · 2026.12 0건', '2027-01': '다음 달 · 2027.1 1건',
+  });
+  assert.equal(tabBy('2026-12').classes.zero, true);
+  assert.equal(tabBy('2027-01').classes.zero, false);
+  // 0건 월 칩도 그대로 눌러 선택할 수 있다(빈 결과 안내)
+  tabBy('2026-12').click();
+  assert.equal(tabBy('2026-12').getAttribute('aria-selected'), 'true');
+  assert.equal(tabBy('2026-12').classes.zero, true);
+  assert.equal(empty.hidden, false);
+  assert.equal(result.textContent, '전체 5건 중 0건 표시');
+  tabBy('2027-01').click();
+  assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['x-jan-d']);
 
   // 전체로 되돌리면 초기 숫자로 복귀
   regBy('all').click();
   tabBy('all').click();
   kindBy('all').click();
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
-    all: '전체 5', '2026-12': '이번 달 · 2026.12 (2건)', '2027-01': '다음 달 · 2027.1 (3건)',
+    all: '전체 5건', '2026-12': '이번 달 · 2026.12 2건', '2027-01': '다음 달 · 2027.1 3건',
   });
-  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5', tokyo: '도쿄 2', osaka: '오사카 2', other: '그 외 1' });
+  assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
+  assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 5건', debut: '데뷔 3건', member_restart: '신멤버·재시동 2건' });
+  assert.equal(kinds.filter((k) => k.classes.zero).length, 0);
+  assert.equal(tabs.filter((k) => k.classes.zero).length, 0);
   assert.equal(secCount.textContent, '5건');
 });
 
-test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 조사(건/件)가 깨지지 않는다', () => {
+test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 단위(건/件)가 깨지지 않는다', () => {
   const f = syntheticChips();
   const { tabs, regions, kinds, secCount, result, documentElement, langToggle } = loadPageControls(f);
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
@@ -543,35 +573,81 @@ test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 조사(건/件)�
   tabBy('2026-12').click();
   // KO 상태
   assert.equal(secCount.textContent, '1건');
-  assert.equal(tabBy('2026-12').textContent, '이번 달 · 2026.12 (1건)');
-  assert.equal(tabBy('all').textContent, '전체 2');
-  assert.equal(regBy('tokyo').textContent, '도쿄 1');
+  assert.equal(tabBy('2026-12').textContent, '이번 달 · 2026.12 1건');
+  assert.equal(tabBy('all').textContent, '전체 2건');
+  assert.equal(regBy('tokyo').textContent, '도쿄 2건');
   // JA 로 전환 — landing.js applyLang 이 documentElement data-lang 을 바꾼 뒤 토글 클릭
   documentElement.setAttribute('data-lang', 'ja');
   langToggle.click();
   assert.equal(secCount.textContent, '1件');
   assert.equal(secCount.getAttribute('data-ja'), '1件');
   assert.equal(result.textContent, '全5件中 1件表示');
-  assert.equal(tabBy('2026-12').textContent, '今月・2026年12月（1件）');
-  assert.equal(tabBy('2027-01').textContent, '来月・2027年1月（1件）');
-  assert.equal(tabBy('all').textContent, 'すべて 2');
-  assert.equal(regBy('tokyo').textContent, '東京 1');
-  assert.equal(regBy('osaka').textContent, '大阪 1');
-  assert.equal(regBy('other').textContent, 'その他 0');
-  assert.equal(kindBy('debut').textContent, 'デビュー 1');
-  assert.equal(kindBy('member_restart').textContent, '新メンバー・再始動 0');
-  // JA 상태에서 필터를 바꿔도 JA 문구·숫자가 유지된다
+  assert.equal(tabBy('2026-12').textContent, '今月・2026年12月 1件');
+  assert.equal(tabBy('2027-01').textContent, '来月・2027年1月 1件');
+  assert.equal(tabBy('all').textContent, 'すべて 2件');
+  assert.equal(regBy('tokyo').textContent, '東京 2件');
+  assert.equal(regBy('osaka').textContent, '大阪 2件');
+  assert.equal(regBy('other').textContent, 'その他 1件');
+  assert.equal(kindBy('debut').textContent, 'デビュー 1件');
+  assert.equal(kindBy('member_restart').textContent, '新メンバー・再始動 0件');
+  assert.equal(kindBy('member_restart').getAttribute('data-ko'), '신멤버·재시동 0건');
+  assert.equal(kindBy('member_restart').classes.zero, true);
+  // JA 상태에서 필터를 바꿔도 JA 문구·단위가 유지된다
   regBy('all').click();
-  assert.equal(tabBy('2026-12').textContent, '今月・2026年12月（2件）');
-  assert.equal(regBy('tokyo').textContent, '東京 1');
+  assert.equal(tabBy('2026-12').textContent, '今月・2026年12月 2件');
+  assert.equal(regBy('tokyo').textContent, '東京 2件');
   assert.equal(secCount.textContent, '2件');
   assert.equal(result.textContent, '全5件中 2件表示');
   // data-ko/data-ja 둘 다 최신 숫자로 갱신 (KO 로 되돌려도 맞다)
-  assert.equal(tabBy('2026-12').getAttribute('data-ko'), '이번 달 · 2026.12 (2건)');
-  assert.equal(regBy('other').getAttribute('data-ja'), 'その他 0');
+  assert.equal(tabBy('2026-12').getAttribute('data-ko'), '이번 달 · 2026.12 2건');
+  assert.equal(regBy('other').getAttribute('data-ja'), 'その他 1件');
   documentElement.setAttribute('data-lang', 'ko');
   langToggle.click();
   assert.equal(secCount.textContent, '2건');
-  assert.equal(tabBy('2026-12').textContent, '이번 달 · 2026.12 (2건)');
-  assert.equal(regBy('other').textContent, '그 외 0');
+  assert.equal(tabBy('2026-12').textContent, '이번 달 · 2026.12 2건');
+  assert.equal(regBy('other').textContent, '그 외 1건');
+});
+
+// ---------------------------------------------------------------------------
+// 2026-12-27 캡처(IMG_5443): 필터 줄 라벨 + 건/件 단위 통일 + 0건 칩 흐리게
+// ---------------------------------------------------------------------------
+
+test('rookies.html: 필터 3줄에 지역/월/유형 라벨이 KO·JA 쌍으로 붙는다', () => {
+  const controls = PAGE.split('class="rk-controls"')[1].split('</section>')[0];
+  assert.equal((controls.match(/class="rk-row"/g) || []).length, 3);
+  const labels = [['지역', '地域'], ['월', '月'], ['유형', 'タイプ']];
+  let at = 0;
+  for (const [ko, ja] of labels) {
+    const needle = `<span class="rk-row-label" aria-hidden="true" data-ko="${ko}" data-ja="${ja}">${ko}</span>`;
+    const i = controls.indexOf(needle, at);
+    assert.ok(i >= at, `row label missing or out of order: ${ko}`);
+    at = i + needle.length;
+  }
+  const order = ['data-ko="지역"', 'class="rk-regions"', 'data-ko="월"', 'class="rk-tabs"', 'data-ko="유형"', 'class="rk-kinds"']
+    .map((s) => controls.indexOf(s));
+  assert.ok(order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), JSON.stringify(order));
+});
+
+test('rookies.html: 칩 문구는 전부 "라벨 N건/N件"(괄호 없음) · 0건 칩은 opacity 0.45 로 흐리되 클릭 가능', () => {
+  const controls = PAGE.split('class="rk-controls"')[1].split('</section>')[0];
+  const buttons = [...controls.matchAll(/<button class="rk-(?:region|tab|kind)[^"]*"[^>]*>([^<]*)<\/button>/g)];
+  assert.ok(buttons.length >= 9, 'chips=' + buttons.length);
+  for (const [, text] of buttons) assert.match(text, /^.+ \d+건$/, text);
+  const jaTexts = [...controls.matchAll(/<button class="rk-(?:region|tab|kind)[^"]*"[^>]*data-ja="([^"]*)"/g)];
+  assert.equal(jaTexts.length, buttons.length);
+  for (const [, text] of jaTexts) assert.match(text, /^.+ \d+件$/, text);
+  assert.ok(!controls.includes('（'));
+  assert.ok(!PAGE.includes('data-rk-chip-fmt'));
+  // 0건 칩 CSS — opacity 0.45 만, pointer-events/display:none 없음
+  assert.ok(PAGE.includes('.rk-tab.zero, .rk-kind.zero, .rk-region.zero { opacity: 0.45; }'));
+  const zeroRule = PAGE.match(/\.rk-tab\.zero[^{]*\{([^}]*)\}/)[1];
+  assert.ok(zeroRule.includes('opacity: 0.45'));
+  assert.ok(!zeroRule.includes('pointer-events'));
+  assert.ok(!zeroRule.includes('display: none'));
+  // 인라인 스크립트는 zero 클래스만 토글하고 버튼을 비활성화하지 않는다
+  const scripts = [...PAGE.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const code = scripts.find((s) => s.includes('data-rk-month-tab') && s.includes('data-rk-card'));
+  assert.ok(code.includes('btn.classList.toggle("zero", n === 0)'));
+  assert.ok(!code.includes('disabled'));
+  assert.ok(!code.includes('pointerEvents'));
 });
