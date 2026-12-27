@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T15:27:32+09:00",
+ "generatedAt": "2026-12-27T15:33:48+09:00",
  "today": "2026-12-27",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -395,7 +395,30 @@
    "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20RING%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://idolgenba.com/events/aaf97e7a-0f97-4807-a5fc-5c6e26f1eadb",
    "ticketUrl": "https://ticketdive.com/event/PrismPrince1229",
-   "walkIn": "unknown",
+   "ticketSales": [
+    {
+     "labelKo": "S티켓 추첨",
+     "labelJa": "Sチケット抽選",
+     "kind": "lottery",
+     "start": "2026-10-18T22:00+09:00",
+     "end": "2026-10-20T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "A티켓 선착",
+     "labelJa": "Aチケット先着",
+     "kind": "first",
+     "start": "2026-10-21T22:00+09:00",
+     "end": "2026-12-29T13:00+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "validFrom": "2026-10-21",
+   "saleStart": "2026-10-18T22:00+09:00",
+   "saleEnd": "2026-12-29T13:00+09:00",
    "mergedIds": [
     "portal-idol-351fa87a75"
    ]
