@@ -20,6 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import oshiste_landing as landing  # noqa: E402
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+    from _oshiste_page import idol_stay_page as _page_only
+    from _oshiste_page import card_index as _card_index
+    from _oshiste_page import card_chunk_docs as _chunk_docs
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
+    from tests._oshiste_page import idol_stay_page as _page_only
+    from tests._oshiste_page import card_index as _card_index
+    from tests._oshiste_page import card_chunk_docs as _chunk_docs
 
 BASE = "https://oshiste.com/"
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
@@ -155,7 +165,7 @@ class SitemapRobotsHreflangTests(unittest.TestCase):
 
 class NookDirectJaLinkTests(unittest.TestCase):
     def test_every_nook_direct_link_has_ko_and_ja_href(self):
-        page = read("idol-stay.html")
+        page = _full_page()  # 인라인 40장 + 지연 로딩 청크 카드 전체
         tags = re.findall(r'<a class="btn-airbnb nook-direct" [^>]*>', page)
         self.assertGreater(len(tags), 100)
         for tag in tags:
@@ -176,7 +186,7 @@ class NookDirectJaLinkTests(unittest.TestCase):
 
 class CardXShareTests(unittest.TestCase):
     def setUp(self):
-        self.page = read("idol-stay.html")
+        self.page = _full_page()  # 인라인 40장 + 지연 로딩 청크 카드 전체
 
     def test_every_card_has_one_x_share_button(self):
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', self.page)

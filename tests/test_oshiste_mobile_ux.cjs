@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 
 function makeEl(id, extra) {
   const cls = new Set();
@@ -366,7 +367,7 @@ test('필별 전용 시트 4모드: 地域·形式·時期·詳細 각자 그룹
 });
 
 test('모바일 필터 UX 생성 페이지: 상단 요약 바와 시트가 실제로 실려 있다', () => {
-  const cards = PAGE.match(/<article class="ticket[^\"]*"[^>]*>/g) || [];
+  const cards = PAGE_ALL.match(/<article class="ticket[^\"]*"[^>]*>/g) || [];
   assert.ok(cards.length >= 200);
   // 시트는 .wrap 바깥(카드 목록·푸터 뒤)에 있고, 아이디는 한 번만 나온다
   for (const id of ['summary-bar', 'pill-row', 'active-strip', 'filter-sheet', 'month-tabs', 'cat-filters',

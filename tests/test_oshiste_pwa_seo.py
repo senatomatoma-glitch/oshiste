@@ -15,6 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 BASE = "https://oshiste.com/"
 OG_URL = BASE + "assets/og-image.png"
@@ -303,11 +307,18 @@ class InitialRenderOptimizationTests(unittest.TestCase):
         self.assertIsNone(HANGUL.search("もっと見る (残り12件)"))
 
     def test_generated_page_keeps_all_605_cards_in_dom(self):
-        cards = re.findall(r'<article class="ticket[^"]*"', self.page)
+        # ① 경량화 이후에도 '인라인 + 지연 로딩 청크' 카드 전체 수 = 공개 이벤트(플래너 JSON) 수
+        full = _full_page()
+        cards = re.findall(r'<article class="ticket[^"]*"', full)
         # 카드 DOM 수 = 공개 이벤트(플래너 JSON) 수 — 매일 수집·날짜 롤오프로 변하는 수치라 고정하지 않는다
         planner = load_json("data/idol_planner_events.json")
         self.assertEqual(len(cards), len(planner["events"]))
         self.assertGreaterEqual(len(cards), 200)
+        # 첫 화면 HTML 에 인라인으로 싣는 카드는 40장(첫 페이지)뿐 — 나머지는 청크 JSON 으로 지연 로딩
+        inline = re.findall(r'<article class="ticket[^"]*"', self.page)
+        self.assertEqual(len(inline), 40)
+        self.assertIn('id="idol-card-index"', self.page)
+        self.assertIn("function requestChunk(", self.page)
         # pager 마크업은 카드 목록 밖(#list 바깥) — 카드 DOM 을 건드리지 않는다
         self.assertLess(self.page.index('id="list"'), self.page.index('id="pager"'))
         self.assertLess(self.page.index('id="pager"'), self.page.index('</body>'))

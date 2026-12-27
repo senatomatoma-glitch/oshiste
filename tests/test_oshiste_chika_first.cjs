@@ -6,6 +6,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 const DATA = JSON.parse(read('data/idol_planner_events.json'));
 
 /*
@@ -16,7 +17,7 @@ const DATA = JSON.parse(read('data/idol_planner_events.json'));
  *  - 필터(월·카테고리 칩·검색)는 hidden 토글만 하고 순서를 바꾸지 않는다.
  */
 
-const cards = PAGE.match(/<article class="ticket[\s\S]*?<\/article>/g) || [];
+const cards = PAGE_ALL.match(/<article class="ticket[\s\S]*?<\/article>/g) || [];
 const cardMeta = cards.map((block) => {
   const id = (block.match(/data-id="([^"]+)"/) || [])[1];
   const cat = (block.match(/data-cat="([^"]*)"/) || [])[1];

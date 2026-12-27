@@ -303,7 +303,7 @@ test('top.js/top.html: ☆ 찜 버튼·aria-pressed·fav:<id>·내 원정 보기
 test('top10 모든 카드의 찜 id 가 planner 색인·idol-stay 카드에 모두 존재한다', () => {
   const topDoc = JSON.parse(read('data/oshiste_top10.json'));
   const plannerIds = new Set(JSON.parse(read('data/idol_planner_events.json')).events.map((e) => e.id));
-  const page = read('idol-stay.html');
+  const page = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
   for (const ev of topDoc.events) {
     const ids = top.favIdsForEvent(ev);
     assert.ok(ids.length >= 1, ev.eventId);

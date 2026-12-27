@@ -15,6 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
@@ -231,7 +235,7 @@ class TopFavTests(unittest.TestCase):
     def test_top10_fav_ids_exist_in_planner_and_idol_stay(self):
         top_doc = json.loads(read("data/oshiste_top10.json"))
         planner_ids = {e["id"] for e in json.loads(read("data/idol_planner_events.json"))["events"]}
-        page = read("idol-stay.html")
+        page = _full_page()  # ① 인라인 40장 + 지연 로딩 청크 카드 전체
         card_ids = set(re.findall(r'<article class="ticket[^"]*" data-id="([^"]*)"', page))
         for ev in top_doc["events"]:
             ids = [d["eventId"] for d in (ev.get("dates") or []) if d.get("eventId")]

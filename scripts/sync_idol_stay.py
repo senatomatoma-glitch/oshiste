@@ -6551,16 +6551,116 @@ def update_static_jsonld(top_doc: dict, venue_doc: dict = None) -> list:
     return updates
 
 
-def render_page(template: str, events: list, availability: list, today: datetime.date, updated: str,
-                jsonld_events: list = None, now: datetime.datetime = None) -> str:
+# --------------------------------------------------------------------------- ① 카드 지연 로딩(경량화)
+# 2026-12-27 유키 점검 ① — idol-stay.html 33MB → 첫 화면 카드만 인라인 HTML,
+# 나머지 카드는 data/idol_stay_events_chunk_XX.json 으로 나눠 화면에 보일 때만 불러온다.
+# 필터·검색·월 탭·팀 달력은 인라인 JSON 색인(rows)만으로 먼저 계산하고, 보이는 카드만 청크에서 채운다.
+INLINE_CARD_LIMIT = 40      # 첫 화면 HTML 에 인라인으로 싣는 카드 수(기본 월 상위 40장 = 첫 페이지와 같다)
+CARD_CHUNK_SIZE = 100       # 청크 JSON 1장에 담는 카드 수
+CARD_CHUNK_PREFIX = "data/idol_stay_events_chunk_"
+_NORM_TEAM_RE = re.compile(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+")
+
+
+def norm_team_key(text) -> str:
+    """템플릿 normTeam() 과 같은 규칙 — NFKC 소문자 후 한글·가나·한자·영숫자만 남긴다."""
+    s = unicodedata.normalize("NFKC", str(text or "")).lower()
+    return _NORM_TEAM_RE.sub("", s)
+
+
+def _card_lineup(ev: dict) -> list:
+    """render_event_info 가 출연 칩을 만드는 순서와 같은 목록(빈 값 제거·trim)."""
+    return [str(a).strip() for a in (ev.get("lineup") or []) if str(a).strip()]
+
+
+def event_team_keys(ev: dict) -> list:
+    """카드 출연 칩(.act-chip.team-link[data-team])의 정규화 키 목록 — 내 오시 필터용."""
+    out, seen = [], set()
+    for a in _card_lineup(ev):
+        key = norm_team_key(_team_clean(a) or a)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(key)
+    return out
+
+
+def card_team_names(events: list) -> dict:
+    """정규화 팀 키 → [KO명, JA명] (DOM 의 OSHI_NAMES 와 같은 순서, 먼저 보인 칩이 이긴다)."""
+    names = {}
+    for ev in events:
+        lineup = _card_lineup(ev)
+        for i, a in enumerate(lineup):
+            key = norm_team_key(_team_clean(a) or a)
+            if not key or key in names:
+                continue
+            nm_ko, nm_ja = _lineup_pair(ev, i, a)
+            names[key] = [nm_ko, nm_ja]
+    return names
+
+
+def card_meta_row(ev: dict) -> list:
+    """카드 1장의 필터용 메타(인라인 JSON 1행) — JS 가 DOM 없이 거르고 셀 수 있는 최소 필드.
+
+    [0]id [1]cat [2]region [3]target [4]format [5]auto [6]user [7]start [8]end
+    [9]t0 [10]t1 [11]search [12]teams(정규화 키 목록)
+    """
+    ta = ev.get("teamAttrs") or {}
+    return [
+        str(ev.get("id") or ""),
+        str(ev.get("cat") or ""),
+        str(ev.get("region") or ""),
+        "|".join(ta.get("targets") or ["idol"]),
+        event_format(ev),
+        "1" if ev.get("auto") else "0",
+        "1" if ev.get("user") else "0",
+        str(ev.get("start") or ""),
+        str(ev.get("end") or ev.get("start") or ""),
+        event_start_clock(ev),
+        _explicit_end_clock(ev),
+        _search_text(ev),
+        event_team_keys(ev),
+    ]
+
+
+def render_page_payload(template: str, events: list, availability: list, today: datetime.date,
+                        updated: str, jsonld_events: list = None, now: datetime.datetime = None):
+    """(idol-stay.html 문자열, {청크 파일명: JSON 문자열}) — 첫 INLINE_CARD_LIMIT 장만 HTML 인라인."""
     av_by_id = {a["id"]: a for a in availability}
+    card_html = [render_card(ev, av_by_id[ev["id"]], today, now=now) for ev in events]
+    inline_count = min(len(card_html), INLINE_CARD_LIMIT)
     chunks = []
-    for idx, ev in enumerate(events, 1):
-        chunks.append(render_card(ev, av_by_id[ev["id"]], today, now=now))
-        strip_kind = AFF_STRIP_AFTER.get(idx)
-        if strip_kind and idx < len(events):
+    for idx in range(inline_count):
+        chunks.append(card_html[idx])
+        strip_kind = AFF_STRIP_AFTER.get(idx + 1)
+        if strip_kind and (idx + 1) < len(events):
             chunks.append(render_aff_strip(strip_kind))
     cards = "\n".join(chunks)
+
+    # 나머지 카드 → data/idol_stay_events_chunk_XX.json (100장씩)
+    chunk_docs = {}
+    rest = card_html[inline_count:]
+    for ci in range(0, len(rest), CARD_CHUNK_SIZE):
+        part = rest[ci:ci + CARD_CHUNK_SIZE]
+        name = "%s%02d.json" % (CARD_CHUNK_PREFIX, ci // CARD_CHUNK_SIZE)
+        doc = {
+            "schema": 1,
+            "chunk": ci // CARD_CHUNK_SIZE,
+            "from": inline_count + ci,
+            "to": inline_count + ci + len(part),
+            "count": len(part),
+            "html": part,
+        }
+        chunk_docs[name] = json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+    index_doc = {
+        "inline": inline_count,
+        "chunkSize": CARD_CHUNK_SIZE,
+        "chunkPrefix": CARD_CHUNK_PREFIX,
+        "total": len(events),
+        "teams": card_team_names(events),
+        "rows": [card_meta_row(ev) for ev in events],
+    }
+    # <script type="application/json"> 안에 넣으므로 </ 가 있으면 닫힘 태그 오해를 막게 이스케이프한다.
+    index_json = json.dumps(index_doc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     starts = [datetime.date.fromisoformat(e["start"]) for e in events]
     ends = [datetime.date.fromisoformat(e["end"]) for e in events]
@@ -6573,6 +6673,7 @@ def render_page(template: str, events: list, availability: list, today: datetime
 
     tokens = {
         "<!--IDOL_CARDS-->": cards,
+        "__IDOL_INDEX_JSON__": index_json,
         "__IDOL_SPAN__": span,
         "__IDOL_TOTAL__": str(len(events)),
         "__IDOL_AUTO__": str(auto_count),
@@ -6593,7 +6694,29 @@ def render_page(template: str, events: list, availability: list, today: datetime
         out = out.replace(token, value)
     # 푸터 자동 갱신 문구가 빠지면서 갱신 시각 토큰은 선택값이 됐다(남아 있으면 채워 준다).
     out = out.replace("__IDOL_UPDATED__", updated)
-    return out
+    return out, chunk_docs
+
+
+def render_page(template: str, events: list, availability: list, today: datetime.date, updated: str,
+                jsonld_events: list = None, now: datetime.datetime = None) -> str:
+    """호환용 — HTML 만 돌려준다(청크는 render_page_payload)."""
+    return render_page_payload(template, events, availability, today, updated, jsonld_events, now)[0]
+
+
+def remove_stale_card_chunks(chunk_docs: dict) -> int:
+    """이번에 만들지 않은 청크 JSON(이벤트가 줄어 청크 수가 줄어든 경우)을 지운다."""
+    import glob
+    keep = {os.path.basename(name) for name in chunk_docs}
+    removed = 0
+    for path in glob.glob(os.path.join(BASE, CARD_CHUNK_PREFIX + "*.json")):
+        if os.path.basename(path) in keep:
+            continue
+        try:
+            os.remove(path)
+            removed += 1
+        except OSError:
+            pass
+    return removed
 
 
 # --------------------------------------------------------------------------- 내 원정 플래너 색인
@@ -7714,8 +7837,9 @@ def main(argv=None) -> int:
         top_doc = build_top10_doc(planner_doc["events"], today, now=now)
         top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
         # JSON-LD 구조화 데이터: idol-stay 대표 대형 공연은 top10(실제 데이터)에서 가져온다.
-        html_text = render_page(template, events, availability, today, updated,
-                                jsonld_events=top_doc.get("events") or events, now=now)
+        # ① 경량화 — 첫 화면 카드만 HTML 인라인, 나머지는 청크 JSON(chunk_docs)으로 나는다.
+        html_text, chunk_docs = render_page_payload(template, events, availability, today, updated,
+                                                    jsonld_events=top_doc.get("events") or events, now=now)
         try:
             venue_guides_doc = load_json(VENUE_GUIDES_PATH)
         except Exception:  # noqa: BLE001 - 가이드 JSON 이 없어도 페이지 생성은 계속
@@ -7780,6 +7904,8 @@ def main(argv=None) -> int:
         checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text),
                   ("data/idol_planner_events.json", planner_text),
                   ("data/oshiste_top10.json", top_text)]
+        for chunk_name, chunk_text in chunk_docs.items():
+            checks.append((chunk_name, chunk_text))
         if auto_doc_text is not None:
             checks.append(("data/idol_events_auto.json", auto_doc_text))
         if portal_text is not None:
@@ -7842,6 +7968,10 @@ def main(argv=None) -> int:
             wrote_html = write_if_changed(OUT_HTML, html_text)
             wrote.append(wrote_html)
             changed_pages = ["idol-stay.html"] if wrote_html else []
+            # 지연 로딩 카드 청크 — 이번에 안 쓰인 옜 청크는 지운다.
+            for chunk_name, chunk_text in chunk_docs.items():
+                wrote.append(write_if_changed(os.path.join(BASE, chunk_name), chunk_text))
+            wrote.append(remove_stale_card_chunks(chunk_docs) > 0)
             for path, text in static_updates:
                 flag = write_if_changed(path, text)
                 wrote.append(flag)
@@ -7867,6 +7997,7 @@ def main(argv=None) -> int:
             + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
             + ["goods", "teams", "json", "planner", "top", "html"] \
+            + ["chunk%d" % i for i in range(len(chunk_docs))] + ["chunkclean"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] \
             + [os.path.splitext(os.path.basename(name))[0] for name in rookies_docs] + ["sitemap"]

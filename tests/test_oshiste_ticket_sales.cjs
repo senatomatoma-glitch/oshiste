@@ -7,6 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 const DATA = JSON.parse(read('data/idol_planner_events.json'));
 
 const JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
@@ -19,7 +20,7 @@ const HANGUL = /[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]/;
  *  - PR 배너는 필터 바(active-strip) 아래 · 첫 카드 위에, 같은 탭 ads.html 링크로 놓인다.
  */
 
-const cards = () => PAGE.match(/<article class="ticket[\s\S]*?<\/article>/g) || [];
+const cards = () => PAGE_ALL.match(/<article class="ticket[\s\S]*?<\/article>/g) || [];
 function cardById(id) {
   return cards().find((b) => b.includes(`data-id="${id}"`)) || '';
 }
@@ -28,14 +29,14 @@ test('모든 카드에 판매 1줄(sale-line)이 하나씩 · walkIn 칩이 데�
   const list = cards();
   assert.equal(list.length, DATA.count);
   assert.ok(list.length > 100, 'count=' + list.length);
-  assert.equal(PAGE.split('class="sale-line"').length - 1, list.length);
+  assert.equal(PAGE_ALL.split('class="sale-line"').length - 1, list.length);
   for (const ev of DATA.events) {
     assert.ok(['ok', 'ng', 'unknown'].includes(ev.walkIn), ev.id + ' walkIn=' + ev.walkIn);
   }
   const countIn = (state) => DATA.events.filter((e) => e.walkIn === state).length;
-  assert.equal(PAGE.split('class="sale-walkin ok"').length - 1, countIn('ok'));
-  assert.equal(PAGE.split('class="sale-walkin ng"').length - 1, countIn('ng'));
-  assert.equal(PAGE.split('class="sale-walkin unknown"').length - 1, countIn('unknown'));
+  assert.equal(PAGE_ALL.split('class="sale-walkin ok"').length - 1, countIn('ok'));
+  assert.equal(PAGE_ALL.split('class="sale-walkin ng"').length - 1, countIn('ng'));
+  assert.equal(PAGE_ALL.split('class="sale-walkin unknown"').length - 1, countIn('unknown'));
   // 카드마다 sale-line 이 정확히 하나
   for (const block of list) {
     assert.equal(block.split('class="sale-line"').length - 1, 1, block.slice(0, 80));
@@ -98,7 +99,7 @@ test('정직 원칙: 미확인 카드는 단정 없음 · 확인된 카드만 �
   // 판매 일정이 전혀 없는 카드는 '공식 페이지 확인' 1줄
   const none = DATA.events.filter((e) => !e.ticketSales && !e.validFrom);
   assert.ok(none.length > 0);
-  assert.equal(PAGE.split('data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認"').length - 1, none.length);
+  assert.equal(PAGE_ALL.split('data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認"').length - 1, none.length);
   // 판매 회차가 있는 카드는 모두 회차 줄을 렌더한다
   const withSales = DATA.events.filter((e) => e.ticketSales && e.ticketSales.length);
   assert.ok(withSales.length > 100);
@@ -111,7 +112,7 @@ test('정직 원칙: 미확인 카드는 단정 없음 · 확인된 카드만 �
 
 test('KO/JA 쌍 언어 순도 — KO에 일본어 0건 · JA에 한글 0건', () => {
   let pairs = 0;
-  for (const m of PAGE.matchAll(/data-ko="([^"]*)" data-ja="([^"]*)"/g)) {
+  for (const m of PAGE_ALL.matchAll(/data-ko="([^"]*)" data-ja="([^"]*)"/g)) {
     pairs += 1;
     assert.ok(!JA.test(m[1]), 'KO has JA: ' + m[1]);
     assert.ok(!HANGUL.test(m[2]), 'JA has Hangul: ' + m[2]);
@@ -125,13 +126,13 @@ test('KO/JA 쌍 언어 순도 — KO에 일본어 0건 · JA에 한글 0건', ()
   ];
   for (const [state, ko, ja] of pairsByState) {
     if (!DATA.events.some((e) => e.walkIn === state)) continue;
-    assert.ok(PAGE.includes(`data-ko="${ko}" data-ja="${ja}"`), `${ko}/${ja}`);
+    assert.ok(PAGE_ALL.includes(`data-ko="${ko}" data-ja="${ja}"`), `${ko}/${ja}`);
   }
   if (DATA.events.some((e) => e.walkIn === 'unknown')) {
-    assert.ok(PAGE.includes('data-ko="공식 확인 필요" data-ja="公式確認要"'));
+    assert.ok(PAGE_ALL.includes('data-ko="공식 확인 필요" data-ja="公式確認要"'));
   }
   if (DATA.events.some((e) => e.walkIn === 'ok')) {
-    assert.ok(PAGE.includes('data-ko="가능" data-ja="あり"'));
+    assert.ok(PAGE_ALL.includes('data-ko="가능" data-ja="あり"'));
   }
 });
 
@@ -162,15 +163,15 @@ test('PR 배너: 필터 바(active-strip) 아래 · 첫 카드 위 · 같은 탭
   assert.ok(iFilters > 0 && iSectionEnd > iFilters && iBanner > iSectionEnd && iMain > iBanner && iCards > iMain,
     [iFilters, iSectionEnd, iBanner, iMain, iCards].join(','));
   // 페이지: 배너 1개, active-strip 뒤 · 첫 카드 앞
-  assert.equal(PAGE.split('class="pr-banner"').length - 1, 1);
-  const pBanner = PAGE.indexOf('class="pr-banner"');
-  const pStrip = PAGE.indexOf('id="active-strip"');
-  const pFirstCard = PAGE.indexOf('<article class="ticket');
+  assert.equal(PAGE_ALL.split('class="pr-banner"').length - 1, 1);
+  const pBanner = PAGE_ALL.indexOf('class="pr-banner"');
+  const pStrip = PAGE_ALL.indexOf('id="active-strip"');
+  const pFirstCard = PAGE_ALL.indexOf('<article class="ticket');
   assert.ok(pStrip > 0 && pBanner > pStrip && pFirstCard > pBanner, [pStrip, pBanner, pFirstCard].join(','));
   // 배너와 첫 카드 사이에 다른 카드가 끼지 않는다
-  assert.ok(PAGE.slice(pBanner, pFirstCard).includes('href="ads.html"'));
+  assert.ok(PAGE_ALL.slice(pBanner, pFirstCard).includes('href="ads.html"'));
   // 같은 탭 이동(새 창 아님) + 문구 KO/JA
-  const anchor = PAGE.match(/<a class="pr-banner"[\s\S]*?<\/a>/)[0];
+  const anchor = PAGE_ALL.match(/<a class="pr-banner"[\s\S]*?<\/a>/)[0];
   assert.ok(anchor.includes('href="ads.html"'));
   assert.ok(!anchor.includes('target="_blank"'));
   for (const needle of [
@@ -179,5 +180,5 @@ test('PR 배너: 필터 바(active-strip) 아래 · 첫 카드 위 · 같은 탭
     'data-ko="신청하기 →" data-ja="申し込む →"',
   ]) assert.ok(anchor.includes(needle), needle);
   // 배너는 카드 수(#list .ticket)에 끼지 않는다 — <main id="list"> 바깥
-  assert.ok(pBanner < PAGE.indexOf('<main class="list" id="list">'));
+  assert.ok(pBanner < PAGE_ALL.indexOf('<main class="list" id="list">'));
 });

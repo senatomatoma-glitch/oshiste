@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 const HANGUL = /[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]/;
 const JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
 
@@ -159,7 +160,7 @@ test('pager: 언어 라벨 KO/JA + 언어 전환 시 버튼 문구 갱신', () =
 });
 
 test('생성 페이지: pager·content-visibility·카드 DOM 유지', () => {
-  const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const cards = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   // 카드 수 = 공개 이벤트(플래너 JSON) 수 — 매일 수집·날짜 롤오프로 변하는 수치라 고정하지 않는다
   const planner = JSON.parse(read('data/idol_planner_events.json'));
   assert.equal(cards.length, planner.events.length);

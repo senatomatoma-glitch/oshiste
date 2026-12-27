@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
@@ -300,7 +304,7 @@ class IdolStayGuideChipTests(unittest.TestCase):
         self.assertIn('href="top.html"', tpl)
         self.assertIn('data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド"', tpl)
         self.assertIn('data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10"', tpl)
-        html = read("idol-stay.html")
+        html = _full_page()  # ① 인라인 40장 + 지연 로딩 청크 카드 전체
         self.assertGreater(html.count("venue-guide-link"), 100)
         self.assertIn('href="venues.html#tokyo-dome"', html)
         self.assertIn('href="top.html"', html)

@@ -10,6 +10,7 @@ const TEAM_CARD = read('assets/team-card.js');
 const CSS = read('assets/team-card.css');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 
 /*
@@ -255,7 +256,7 @@ test('정적 확인: CSS·캐시 버스터·생성 페이지 단독 공연 카�
   // 템플릿은 멤버 이름을 data-ko/data-ja 로 바꾼다(언어 전환 연동)
   assert.ok(TPL.includes('document.querySelectorAll("[data-ko][data-ja]")'));
   // 생성 페이지: 단독(출연 1팀) + memberProfiles 보유 카드가 존재
-  const arts = PAGE.match(/<article class="ticket[^"]*"[\s\S]*?<\/article>/g) || [];
+  const arts = PAGE_ALL.match(/<article class="ticket[^"]*"[\s\S]*?<\/article>/g) || [];
   let soloWithProfiles = 0;
   for (const block of arts) {
     const m = block.match(/<span class="ei-key"[^>]*>출연<\/span><div class="ei-val">([\s\S]*?)<\/div><\/div>/);

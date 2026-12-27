@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 DAY = datetime.timedelta(days=1)
 TODAY = datetime.date(2026, 12, 22)
@@ -967,7 +971,7 @@ class QuickFilterCalendarTests(unittest.TestCase):
                 self.assertIn(url, tx["desc_ja"])
 
     def test_built_page_has_calendar_data_on_every_card(self):
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
         self.assertGreater(len(cards), 0)
         self.assertEqual(page.count('data-ics-save="'), len(cards))
@@ -1260,7 +1264,7 @@ class H1EventsTests(unittest.TestCase):
         self.assertIn("updateChipCounts", mini)
 
     def test_built_page_has_new_months_and_targets(self):
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
         # 카드 수는 공개 데이터의 이벤트 수와 정확히 같다(매일 수집·날짜 롤오프로 변하는 수치라
         # 고정 상수 대신 실제 JSON과 맞춘다).
@@ -1405,7 +1409,7 @@ class FestivalsTests(unittest.TestCase):
 
     def test_built_page_605_cards_59_festivals(self):
         from collections import Counter
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
         planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
@@ -1442,7 +1446,7 @@ class FestivalsTests(unittest.TestCase):
 
     def test_built_festival_cards_language_pure(self):
         import html as html_mod
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         arts = re.findall(r'<article class="ticket.*?</article>', page, re.S)
         avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         ids = {e["id"] for e in self.raw}
@@ -1501,7 +1505,7 @@ class AirbnbRegionLinkTests(unittest.TestCase):
     def setUpClass(cls):
         import html as html_mod
         cls.html_mod = html_mod
-        cls.page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cls.page = _full_page()
         cls.av = {e["id"]: e for e in json.loads(
             (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))["events"]}
         cls.planner = {e["id"]: e for e in json.loads(
@@ -1762,7 +1766,7 @@ class AirbnbWideAreaRegressionTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cls.html = _full_page()
         cls.doc = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
         cls.tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
 
@@ -1886,7 +1890,7 @@ class EndedEventDropTests(unittest.TestCase):
         self.assertEqual(len(avail["events"]), len(planner["events"]))
         self.assertEqual(avail["summary"]["events"], len(planner["events"]))
         # HTML 카드도 전부 종료일 >= today — 종료된 카드(&TEAM on your mark·MOMOREI 등) 없음
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', page)
         self.assertEqual(len(cards), len(planner["events"]))
         for tag in cards:
@@ -1975,7 +1979,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
 
     def test_public_artifacts_have_no_deviloof_and_keep_similar_idols(self):
         files = {
-            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "idol-stay.html": _full_page(),
             "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
             "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
             "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
@@ -2041,7 +2045,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
 
     def test_public_artifacts_clear_of_second_batch_non_idol_and_placeholders(self):
         files = {
-            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "idol-stay.html": _full_page(),
             "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
             "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
             "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
@@ -2178,7 +2182,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
 
     def test_public_artifacts_clear_of_third_batch(self):
         files = {
-            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "idol-stay.html": _full_page(),
             "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
             "data/idol_availability.json": (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"),
             "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
@@ -2356,7 +2360,7 @@ class CircuitVenuePatchTests(unittest.TestCase):
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))["teams"]
         exact = {t["name"] for t in teams}
         by_norm = {idol._norm_name(t["name"]): t for t in teams}
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         start = page.find('data-id="%s"' % self.EID)
         self.assertGreater(start, 0)
         card = page[start:page.find("</article>", start)]
@@ -2442,7 +2446,7 @@ class AirFesOsakaPatchTests(unittest.TestCase):
         self.assertEqual(ev["ticketSales"][0]["end"], "2027-01-03T22:00+09:00")
 
     def test_card_reflects_new_time_price_and_walkin(self):
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         start = page.find('data-id="%s"' % self.EID)
         self.assertGreater(start, 0)
         card = page[start:page.find("</article>", start)]

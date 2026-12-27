@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 
 /*
  * ⏰ OSHISTE_LIVE_COUNTDOWN — 카드 시작 시각(data-t0, JST)까지 남은 시간 배지(클라이언트 JS, 60초 갱신).
@@ -249,7 +250,7 @@ test('생성 페이지: 모든 카드에 data-t0 · cd-badge, 템플릿에 카�
   }
   assert.ok(!TPL.includes('setInterval('), 'setInterval 대신 setTimeout 체인');
   assert.ok(TPL.includes('if (typeof refreshCountdown === "function") refreshCountdown();'));
-  const arts = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const arts = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(arts.length > 100);
   let withT0 = 0;
   for (const tag of arts) {
@@ -261,7 +262,7 @@ test('생성 페이지: 모든 카드에 data-t0 · cd-badge, 템플릿에 카�
     }
   }
   assert.ok(withT0 > 100, 'withT0=' + withT0);
-  assert.equal(PAGE.split('<span class="cd-badge" hidden></span>').length - 1, arts.length);
+  assert.equal(PAGE_ALL.split('<span class="cd-badge" hidden></span>').length - 1, arts.length);
 });
 
 /* ── ⏳ OSHISTE_DROP_ENDED_TODAY — 오늘(JST) 단발 공연 중 종료 시각이 지난 카드는 목록·건수에서 뺀다 ── */
@@ -339,7 +340,7 @@ test('생성 페이지: OSHISTE_DROP_ENDED_TODAY 스크립트 + 오늘 지난(�
   // 클라이언트가 12:54 JST 기준으로 숨긴다 — 규칙(당일 + data-t0 + nowJst > 종료)을 페이지 데이터로 확인.
   const avail = JSON.parse(read('data/idol_availability.json'));
   const today = avail.today;
-  const arts = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const arts = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   let todayWithT0 = 0;
   for (const tag of arts) {
     const d = {};

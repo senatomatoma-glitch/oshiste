@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 
 /*
  * ⚡④ 원탭 프리셋 칩 「오늘의 오사카 지하 / 今日の大阪・地下アイドル」 = cat=chika & region=osaka & quick=today
@@ -180,9 +181,10 @@ test('𝕏⑥ ?event=<id> 공유 링크: 그 공연 카드 1장만 보이고, �
 });
 
 test('𝕏⑥ 카드 공유 버튼은 모든 공연 카드에 1개씩 — KO/JA 문구·링크 쌍(data-ko-href/data-ja-href)', () => {
-  const arts = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const arts = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(arts.length > 100);
-  assert.equal((PAGE.match(/class="btn-x-share"/g) || []).length, arts.length);
+  assert.equal((PAGE_ALL.match(/class="btn-x-share"/g) || []).length, arts.length);
+  assert.equal((PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || []).length, 40, '인라인 카드 40장');
   assert.ok(TPL.includes('.btn-x-share {'));
   assert.ok(TPL.includes('[data-ko-href][data-ja-href]'));
 });

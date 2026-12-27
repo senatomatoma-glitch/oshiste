@@ -6,6 +6,31 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#F2789B">
   <script src="assets/lang-detect.js?v=20261226"></script>
+  <script type="text/javascript">
+    // OSHISTE_LANG_BOOT — ③ <head> 最上段で言語を決める(?lang=ja → 保存値 → 端末言語 → ko)。
+    //  html[lang]·html[data-lang] を本文スクリプトより先に塗って、日本語利用者が最初に韓国語の画面を
+    //  見る FOUC を防ぐ。残りの文言差し替えは本文最後の applyLang が .lang-ready を付けて行う。
+    (function () {
+      var lang = "ko";
+      try {
+        if (window.OshisteLang && typeof window.OshisteLang.detect === "function") {
+          lang = window.OshisteLang.detect() || "ko";
+        } else {
+          var raw = (window.location && window.location.search) || "";
+          if (/[?&]lang=ja(?:&|$)/.test(raw)) lang = "ja";
+        }
+      } catch (e) {}
+      if (lang !== "ja") lang = "ko";
+      window.__oshBootLang = lang;
+      try {
+        var de = document.documentElement;
+        de.setAttribute("lang", lang);
+        de.setAttribute("data-lang", lang);
+      } catch (e) {}
+      // 保険: 本文スクリプトが何かの理由で .lang-ready を付けられなくても1.5秒後には必ず見える。
+      try { setTimeout(function () { document.documentElement.classList.add("lang-ready"); }, 1500); } catch (e) {}
+    })();
+  </script>
   <title>오시스테 · 아이돌 공연 × 숙소</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -79,6 +104,10 @@
       --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
+    /* ③ <head> ブートで data-lang=ja を先に塗った後、本文スクリプトが日本語に差し替える前(.lang-ready 前)は
+       body を一瞬隠して韓国語のまばたき(FOUC)を防ぐ。 */
+    html[data-lang="ja"]:not(.lang-ready) body { visibility: hidden; }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -2097,9 +2126,50 @@
     </div>
   </section>
 
+  <script type="application/json" id="idol-card-index">__IDOL_INDEX_JSON__</script>
   <script>
     const cards = Array.from(document.querySelectorAll("#list .ticket"));
     var uiReady = false;
+    // OSHISTE_CHUNK — ① 軽量化: 最初の画面カード(インライン)の外のカードは data/idol_stay_events_chunk_XX.json から
+    //   画面に見えるときだけ取ってくる。インラインのメタ索引(#idol-card-index)だけで先に検索·月タブ·チップ件数·チームカレンダーを計算する。
+    var CARD_META = (function () {
+      try {
+        var el = document.getElementById("idol-card-index");
+        var raw = el && el.textContent ? el.textContent : "";
+        if (!raw || raw.length < 3) return null;
+        var doc = JSON.parse(raw);
+        if (!doc || !doc.rows || doc.rows.length < cards.length) return null;
+        return doc;
+      } catch (err) { return null; }
+    })();
+    if (CARD_META) {
+      (function () {
+        var listEl = document.getElementById("list");
+        var rows = CARD_META.rows;
+        for (var i = cards.length; i < rows.length; i++) {
+          var r = rows[i];
+          var el = document.createElement("article");
+          el.className = "ticket stub";
+          el.dataset.id = r[0];
+          el.dataset.cat = r[1];
+          el.dataset.region = r[2];
+          el.dataset.target = r[3];
+          el.dataset.format = r[4];
+          el.dataset.auto = r[5];
+          el.dataset.user = r[6];
+          el.dataset.start = r[7];
+          el.dataset.end = r[8];
+          el.dataset.t0 = r[9];
+          el.dataset.t1 = r[10];
+          el.dataset.month = String(r[7] || "").slice(0, 7);
+          el.dataset.search = r[11];
+          el.dataset.idx = String(i);
+          el.hidden = true;
+          cards.push(el);
+          if (listEl && listEl.appendChild) listEl.appendChild(el);
+        }
+      })();
+    }
     const strips = Array.from(document.querySelectorAll("#list .aff-inline"));
     const emptyEl = document.getElementById("empty");
     const statFavEl = document.getElementById("stat-fav");
@@ -2173,12 +2243,114 @@
     });
     cards.forEach(card => {
       const keys = new Set();
-      card.querySelectorAll(".act-chip.team-link[data-team]").forEach(chip => {
-        const k = normTeam(chip.dataset.team || "");
-        if (k) keys.add(k);
-      });
+      if (CARD_META && card.dataset && card.dataset.idx !== undefined && card.dataset.idx !== "") {
+        // 스텁 카드 — 청크에서 채워지기 전에는 색인 rows[12] 의 정규화 팀 키와 teams 이름표를 쓴다.
+        const row = CARD_META.rows[Number(card.dataset.idx)] || [];
+        (row[12] || []).forEach(k => {
+          keys.add(k);
+          if (!OSHI_NAMES[k]) {
+            const nm = (CARD_META.teams || {})[k];
+            OSHI_NAMES[k] = { ko: (nm && nm[0]) || k, ja: (nm && nm[1]) || (nm && nm[0]) || k };
+          }
+        });
+      } else {
+        card.querySelectorAll(".act-chip.team-link[data-team]").forEach(chip => {
+          const k = normTeam(chip.dataset.team || "");
+          if (k) keys.add(k);
+        });
+      }
       CARD_TEAM_KEYS.set(card, keys);
     });
+
+    // OSHISTE_CHUNK_LOADER — 보이는 카드만 청크 JSON 에서 받아 통째로 교체한다(스텁은 속성만 있고 속은 비어 있다).
+    const chunkCache = {};     // chunkIndex -> [카드 HTML, ...]
+    const chunkLoading = {};   // chunkIndex -> true (요청 중)
+    const chunkFailed = {};    // chunkIndex -> true (실패 — 다음 필터 변경 때 다시 시도)
+    function cardChunkIndex(card) {
+      if (!CARD_META || !card || !card.dataset) return -1;
+      const idx = card.dataset.idx;
+      if (idx === undefined || idx === "") return -1;
+      const n = Number(idx);
+      if (!isFinite(n) || n < CARD_META.inline) return -1;
+      return Math.floor((n - CARD_META.inline) / CARD_META.chunkSize);
+    }
+    function chunkUrl(ci) {
+      const num = (ci < 10 ? "0" : "") + ci;
+      return CARD_META.chunkPrefix + num + ".json";
+    }
+    function inflateCardNode(card, html) {
+      const holder = document.createElement("div");
+      holder.innerHTML = html;
+      const fresh = holder.firstElementChild;
+      if (!fresh) return null;
+      fresh.hidden = !!card.hidden;
+      if (card.parentNode && typeof card.parentNode.replaceChild === "function") {
+        card.parentNode.replaceChild(fresh, card);
+      }
+      const pos = cards.indexOf(card);
+      if (pos >= 0) cards[pos] = fresh;
+      const keys = CARD_TEAM_KEYS.get(card);
+      if (keys) { CARD_TEAM_KEYS.delete(card); CARD_TEAM_KEYS.set(fresh, keys); }
+      return fresh;
+    }
+    function inflateChunk(ci) {
+      const part = chunkCache[ci];
+      if (!part) return 0;
+      let n = 0;
+      for (let i = cards.length - 1; i >= 0; i--) {
+        const card = cards[i];
+        if (cardChunkIndex(card) !== ci) continue;
+        const idx = Number(card.dataset.idx);
+        const html = part[(idx - CARD_META.inline) % CARD_META.chunkSize];
+        if (html === undefined) continue;
+        if (inflateCardNode(card, html)) n += 1;
+      }
+      return n;
+    }
+    function onChunkInflated(ci) {
+      // 방금 채운 카드에도 지금 언어(JA)·D-Day·카운트다운을 입힌다.
+      if (document.documentElement.getAttribute("data-lang") === "ja"
+          && typeof window !== "undefined" && typeof window.OshisteApplyLang === "function") {
+        try { window.OshisteApplyLang("ja"); } catch (err) {}
+      }
+      if (typeof refreshDday === "function") refreshDday();
+      if (typeof refreshCountdown === "function") refreshCountdown();
+      if (pinnedEventId) scrollToPinnedEvent();
+      syncFavsAndFilter();
+    }
+    function requestChunk(ci) {
+      if (!CARD_META || ci < 0 || chunkCache[ci] || chunkLoading[ci]) return;
+      if (typeof fetch !== "function") return;
+      chunkLoading[ci] = true;
+      delete chunkFailed[ci];
+      fetch(chunkUrl(ci)).then(r => {
+        if (!r || !r.ok) throw new Error("chunk " + ci + " " + (r && r.status));
+        return r.json();
+      }).then(doc => {
+        chunkCache[ci] = (doc && doc.html) || [];
+        delete chunkLoading[ci];
+        inflateChunk(ci);
+        onChunkInflated(ci);
+      }).catch(() => {
+        delete chunkLoading[ci];
+        chunkFailed[ci] = true;
+      });
+    }
+    // syncFavsAndFilter 의 카드 순회에서 부른다 — 페이지 한도 안에 든 스텁 카드는 청크가 아직 없으면
+    // 일단 숨기고(빈 껍데기 방지) 청크 도착 후 다시 필터를 돌린다.
+    let pendingChunkQueue = [];
+    function markPendingCard(card) {
+      const ci = cardChunkIndex(card);
+      if (ci < 0) return false;
+      if (chunkCache[ci]) return false;
+      if (pendingChunkQueue.indexOf(ci) < 0) pendingChunkQueue.push(ci);
+      return true;
+    }
+    function flushPendingChunks() {
+      const q = pendingChunkQueue;
+      pendingChunkQueue = [];
+      q.forEach(ci => requestChunk(ci));
+    }
     function oshiTeamName(key) {
       const info = OSHI_NAMES[key];
       if (!info) return key;
@@ -3629,8 +3801,11 @@
         const ok = cardMatchesFilters(card, false);
         const withinPage = ok && matched < pageLimit;
         if (ok) matched += 1;
-        card.hidden = !withinPage;
+        // 청크에서 아직 안 채운 스텁 카드는 빈 껍데기를 보여 주지 않는다 — 청크가 오면 다시 필터를 돌린다.
+        const pending = withinPage && markPendingCard(card);
+        card.hidden = !withinPage || pending;
       });
+      flushPendingChunks();
 
       pagerRemaining = Math.max(0, matched - pageLimit);
       refreshPager();
@@ -4251,7 +4426,11 @@
         if (typeof refreshCountdown === "function") refreshCountdown();
         // 모바일 필터 UI(요약 바·필·활성 칩·시트)도 지금 언어로 다시 그린다
         if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();
+        // ③ <head> 부트에서 잠가 둔 화면을 연다(일본어 번역이 끝난 뒤에만 보이게)
+        try { document.documentElement.classList.add("lang-ready"); } catch (err) {}
       }
+      // 지연 로딩한 카드 청크에도 같은 언어를 입힐 수 있게 밖에 공개한다(OSHISTE_CHUNK_LOADER 의 onChunkInflated).
+      if (typeof window !== "undefined") window.OshisteApplyLang = applyLang;
 
       // 우선순위: ① ?lang= ② 저장된 선택 ③ 브라우저 언어 ④ ko — assets/lang-detect.js
       const saved = (window.OshisteLang && window.OshisteLang.detect)

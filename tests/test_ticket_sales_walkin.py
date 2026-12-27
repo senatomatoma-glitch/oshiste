@@ -18,6 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 import idol_extra_sources as ex  # noqa: E402
 
 TODAY = datetime.date(2026, 12, 26)
@@ -650,7 +654,7 @@ class TemplateTicketSalesUiTests(unittest.TestCase):
         self.assertGreater(i_sale, tpl.index("/* /IDOL_EVENT_INFO */", i_ev))
 
     def test_live_page_cards_carry_sale_line_and_pairs_are_language_clean(self):
-        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        page = _full_page()
         cards = re.findall(r'<article class="ticket.*?</article>', page, re.S)
         self.assertGreater(len(cards), 100)
         self.assertEqual(len(cards), page.count('class="sale-line"'))

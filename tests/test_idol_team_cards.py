@@ -10,6 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 TODAY = datetime.date(2026, 12, 22)
 SCREENSHOT_TEAMS = ("Lumi Prima", "GRINOAH", "アブソプ", "SPRISE", "SANUGLOW", "PeterBack")
@@ -472,7 +476,7 @@ class FinalProfilePackMergeTests(unittest.TestCase):
         self.teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
         self.p_by = {idol._norm_name(r["name"]): r for r in self.profiles_doc["teams"]}
         self.t_by = {idol._norm_name(t["name"]): t for t in self.teams_doc["teams"]}
-        self.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        self.html = _full_page()
 
     def test_dec_solo_13_teams_have_photo_bio_members(self):
         for name in self.DEC_SOLO_NEW:

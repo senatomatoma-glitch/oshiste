@@ -16,6 +16,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 TODAY = datetime.date(2026, 12, 27)
 
@@ -76,7 +80,7 @@ class ChikaFirstDataFileTests(unittest.TestCase):
     def setUp(self):
         self.doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         self.events = self.doc["events"]
-        self.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        self.html = _full_page()
         self.arts = ARTICLE_RE.findall(self.html)
 
     def test_planner_events_chika_first_then_start_order(self):

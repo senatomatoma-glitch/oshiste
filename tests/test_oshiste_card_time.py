@@ -15,6 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+try:  # ① 경량화: idol-stay.html + 지연 로딩 카드 청크를 이어 붙인 전체 카드 HTML (테스트 헬퍼)
+    from _oshiste_page import full_idol_stay_html as _full_page
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests._oshiste_page import full_idol_stay_html as _full_page
 
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
@@ -122,7 +126,7 @@ class TimeFirstSortUnitTests(unittest.TestCase):
 class CardTimeRenderedTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        cls.html = _full_page()
         cls.doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         cls.events = cls.doc["events"]
         cls.cards = re.findall(r'<article class="ticket[\s\S]*?</article>', cls.html)

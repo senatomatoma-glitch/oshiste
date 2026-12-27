@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
+const PAGE_ALL = require('./oshiste_page_helper.js').fullPageHtml();  // ① 인라인 40장 + 지연 로딩 청크 카드 전체
 
 function fakeEl() {
   const cls = new Set();
@@ -244,7 +245,7 @@ test('템플릿: 필터 칩 실시간 건수(.chip-cnt) — 칩 래핑·갱신·
   assert.ok(PAGE.includes('id="format-filters"'));
   assert.ok(!PAGE.includes('id="gender-filters"'));
   // 생성 페이지 카드에는 형식(data-format)이 붙는다
-  const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const pcards = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(pcards.length && pcards.every((t) => t.includes('data-format="')));
 });
 
@@ -278,7 +279,7 @@ test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 �
   assert.ok(PAGE.includes('function allMonthsLabel()'));
   assert.ok(PAGE.includes('function catMatches(card, value)'));
   // 실제 카드 기준: 카테고리 칩 합산이 0건 중복 없이 기대 건수와 맞는다(수치는 공개 이벤트 수에서 나온다)
-  const pcards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const pcards = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   const planner = JSON.parse(read('data/idol_planner_events.json'));
   assert.equal(pcards.length, planner.events.length);  // 카드 수 = 공개 이벤트 수(날짜 롤오프로 변한다)
   const attr = (tag, name) => (tag.match(new RegExp(name + '="([^"]*)"')) || [])[1] || '';
@@ -303,10 +304,10 @@ test('템플릿: 카테고리 단일 체계(7칩) · 전체(全期間) 월별 �
 });
 
 test('생성 페이지: 모든 공연 카드에 필터용 날짜와 캘린더 저장 버튼이 있다', () => {
-  const cards = PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
+  const cards = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(cards.length > 100, `cards=${cards.length}`);
-  assert.equal((PAGE.match(/data-ics-save="/g) || []).length, cards.length);
-  assert.equal((PAGE.match(/class="btn-ics"/g) || []).length, cards.length);
+  assert.equal((PAGE_ALL.match(/data-ics-save="/g) || []).length, cards.length);
+  assert.equal((PAGE_ALL.match(/class="btn-ics"/g) || []).length, cards.length);
   for (const tag of cards) {
     for (const attr of ['data-start="', 'data-end="', 'data-ics-start="', 'data-ics-end="',
       'data-ics-allday="', 'data-ics-title-ko="', 'data-ics-title-ja="', 'data-ics-loc-ko="',

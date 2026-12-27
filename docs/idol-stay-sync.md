@@ -125,6 +125,16 @@
   시작 시각(`t0`, 없으면 `99:99`) 오름차순 → `id` 순(`event_list_sort_key` · `sort_events_for_list`).
   `idol-stay.html` 카드 DOM · `data/idol_planner_events.json` · `data/idol_availability.json` 이 같은 순서다.
   시작 시각은 `event_start_clock()` — `startTime` → `openTime` → `time`/`timeText` 의 `START`·`開演` → 첫 `HH:MM`.
+- **카드 지연 로딩(경량화, 2026-12-27 유키 점검 ①)**: `idol-stay.html` 에는 첫 화면 카드 40장(`INLINE_CARD_LIMIT`)만 HTML 인라인으로 싣고,
+  나머지 카드는 `data/idol_stay_events_chunk_XX.json`(100장/청크, `CARD_CHUNK_SIZE`)으로 나눠 화면에 보일 때만 불러온다
+  (`requestChunk` → `inflateChunk` → `onChunkInflated`). 검색·월 탭·칩 건수·팀 달력·D-Day·찜·`?event=` 딥링크는
+  `#idol-card-index` 인라인 JSON 색인(`inline`·`chunkSize`·`chunkPrefix`·`teams`·`rows`)만으로 먼저 계산하고,
+  화면에 보이는 자리(`PAGE_SIZE` 40장 + 더 보기)의 카드만 청크 HTML 로 통째로 교체한다(교체 뒤 JA 번역·D-Day·카운트다운을 다시 입힌다).
+  이벤트가 줄어 청크 수가 줄면 `remove_stale_card_chunks` 가 옜 청크 파일을 지운다.
+  테스트는 `tests/_oshiste_page.py` · `tests/oshiste_page_helper.js` 로 인라인+청크를 이어 붙여 읽는다.
+- **언어 부트(`<head>`)**: `lang-detect.js` 바로 뒤의 `OSHISTE_LANG_BOOT` 인라인 스크립트가 `html[lang]`·`html[data-lang]`
+  을 먼저 칠하고, 일본어(`.lang-ready` 전)는 `body` 를 잠깜 숨겨 한국어 화면 깜빡임(FOUC)을 막는다.
+  본문 끝 `applyLang` 이 번역을 끝내고 `.lang-ready` 를 달며(1.5초 안전 타이머도 둠), 지연 로딩 카드는 `window.OshisteApplyLang` 로 같은 언어를 입힌다.
 - **접힌 카드 시간 칩**: 상세를 펼치지 않아도 날짜 옆에 시간 문구(`timeKo`/`timeJa`)가 `.time-chip` 으로 보인다
   (`render_time_chip_html`). 시각(`HH:MM`)이 든 문구만 — '공식 스케줄 확인' 같은 안내문·빈 값에는 칩을 띄우지 않는다.
   카드 `article` 의 `data-t0`(시작 시각) · `data-t1`(데이터에 직접 적힌 종료 시각만)은 아래 카운트다운이 읽는다.
