@@ -612,6 +612,11 @@
     ensureModal();
     if (!overlay) return;
 
+    // GA4 team_popup_open — assets/ga4-events.js 가 이 이벤트를 받아 보낸다(없으면 아무 일도 없음).
+    try {
+      document.dispatchEvent(new CustomEvent("oshiste:team-card-open", { detail: { name: name } }));
+    } catch (err) { /* CustomEvent 미지원 브라우저는 계측만 생략 */ }
+
     if (hideTimer) {
       clearTimeout(hideTimer);
       hideTimer = null;

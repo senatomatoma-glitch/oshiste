@@ -257,7 +257,10 @@ class LandingHeadMetaTests(unittest.TestCase):
             # GA4 · GSC
             self.assertEqual(text.count("googletagmanager.com/gtag/js?id=%s" % GA_ID), 1, name)
             self.assertEqual(head.count(GA_ID), 2, name)
-            self.assertIn("gtag('config', '%s');" % GA_ID, head, name)
+            # 2026-12-27 P1: config 에 site_language(ko|ja) 를 싣는다.
+            self.assertIn("gtag('config', '%s'," % GA_ID, head, name)
+            self.assertIn("site_language", head, name)
+            self.assertEqual(head.count("gtag('config',"), 1, name)
             self.assertIn('<meta name="google-site-verification" content="%s" />' % GSC_TOKEN, head, name)
             self.assertEqual(text.count("google-site-verification"), 1, name)
             self.assertNotIn("GTM-K8HPQCZF", text, name)

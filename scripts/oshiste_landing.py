@@ -816,8 +816,9 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  window.dataLayer = window.dataLayer || [];\n'
         '  function gtag(){dataLayer.push(arguments);}\n'
         "  gtag('js', new Date());\n"
-        "  gtag('config', '%s');\n"
+        "  gtag('config', '%s', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });\n"
         '  </script>\n'
+        '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
         '</head>\n'
     ) % (
         esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, hreflang, page_url,
@@ -1466,6 +1467,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '          rest.push(query[i]);\n'
         '        }\n'
         '        rest.push("lang=ja");\n'
+        '        if (window.location.hash) rest[rest.length - 1] += window.location.hash;\n'
         '        window.location.replace("%s?" + rest.join("&"));\n'
         '      } catch (e) {}\n'
         '    })();\n'

@@ -43,8 +43,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-G7CJCNWMYN');
+  gtag('config', 'G-G7CJCNWMYN', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
+  <script src="assets/ga4-events.js?v=20261227" defer></script>
   <style>
 /* 🌟 이달의 신인 전용 — 랜딩 공용 토큰/헤더/푸터(landing.css) 위에 카드만 얹는다 */
     /* 🌟 이모지 분리 — landing.css 의 .hero h1 그라데이션(background-clip: text · color: transparent)이

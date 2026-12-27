@@ -43,6 +43,7 @@
           rest.push(query[i]);
         }
         rest.push("lang=ja");
+        if (window.location.hash) rest[rest.length - 1] += window.location.hash;
         window.location.replace("osaka-today.html?" + rest.join("&"));
       } catch (e) {}
     })();
