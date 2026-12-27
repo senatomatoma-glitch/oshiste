@@ -1,0 +1,4915 @@
+{
+ "schema": 1,
+ "note": "오시스테 YouTube MV 파이프라인(sync_team_videos.py) 상태. channelIds=@handle→채널ID 캐시, byTeam=팀별 해석 결과, checkedAt=마지막 확인 시각(주 1회 재확인), pendingRecords=아직 team_videos.json 에 병합 전인 oEmbed 검증 MV 레코드.",
+ "updatedAt": "2026-12-28T07:36:44+09:00",
+ "channelIds": {
+  "youtube.com/@loisloid0316": {
+   "channelId": "UCQHmc1DhM-L8prNREp3FNHw",
+   "title": null,
+   "handle": "loisloid0316",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucyq2h0xoccdpx4am15nswag": {
+   "channelId": "UCyq2h0xOCcDPX4aM15nSwAg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@fantas_idol": {
+   "channelId": "UCRfmgjK401U1JvBt5LwAD5w",
+   "title": null,
+   "handle": "fantas_idol",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucsnqzjktk1fookj9ffbcnmw": {
+   "channelId": "UCsNQzJKtK1FookJ9ffBCnMw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@alonys_official": {
+   "channelId": "UC3w1qWrnueRUaHAa1RzekUg",
+   "title": null,
+   "handle": "ALONYS_official",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@morphoちゃんねるofficial": {
+   "channelId": "UCzjjUfwjSkUBAdTt99gK40g",
+   "title": null,
+   "handle": "MorphoちゃんねるOfficial",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucwvdp6fa5ljxtqxluav9hfq": {
+   "channelId": "UCwvdp6fA5LJxTqXlUAv9HFQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc_u7f-kt2nuwvaacvpvqfwa": {
+   "channelId": "UC_u7f-kT2NuWVAaCVpVqFwA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@anlucesugar": {
+   "channelId": "UCHQibi7cD8pTKLyagaPqjMA",
+   "title": null,
+   "handle": "AnluceSugar",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@sqrrl公式": {
+   "channelId": "UCXXXGzCndNzpHGzdKsisyyQ",
+   "title": null,
+   "handle": "SQRRL公式",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@wakuseitsushinsha": {
+   "channelId": "UCp8GurHEFYI0H6BtblCXzhw",
+   "title": null,
+   "handle": "wakuseitsushinsha",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucn5zjhqwsgrgs223uzcbgqq": {
+   "channelId": "UCn5ZJhQWsgrgS223UzcBgqQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc7kbv-huifuhcvvu-6aaxsg": {
+   "channelId": "UC7KbV-HuiFUHCvvU-6AAxSg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@gimme_gimme_official": {
+   "channelId": "UCLXjM1y3s_7I2HflUD5Wcqg",
+   "title": null,
+   "handle": "gimme_gimme_official",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@swswrecords": {
+   "channelId": "UCdJOpREwelJ8mEFShctUAwQ",
+   "title": null,
+   "handle": "swswrecords",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucmt3azm5iky__ajidu3sasg": {
+   "channelId": "UCmt3aZM5iky__aJidU3SaSg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucspigtgagxcpokge-v9okza": {
+   "channelId": "UCSpiGtGaGxcPOkgE-v9oKZA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucll27dw48giojdqyvbu3auq": {
+   "channelId": "UCLl27dW48GiojDqYVbu3auQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucqarejrpkhoexo3xocrgu2q": {
+   "channelId": "UCqaREJRpkhOEXO3xOCRGu2Q",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucmyvvqlsnun7sr_5ca_zqlq": {
+   "channelId": "UCMyvVqLsNun7sR_5Ca_ZqLQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc7ejwnyogwptbr1_4dr_fya": {
+   "channelId": "UC7ejWnyOGwPtBr1_4dR_FYA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucfcaidbbbvm4tez9tdzh1oa": {
+   "channelId": "UCfcaIDbbBvM4teZ9tdZH1oA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucpqkbgdunzrc_rg0sko-8fa": {
+   "channelId": "UCpqkBgDuNZRC_RG0sKO-8fA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uce6fp21m0xaobpl2ozua3fq": {
+   "channelId": "UCE6fp21M0XaObPL2ozUa3FQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uccy7-5ugwub8jlx4lu3shfg": {
+   "channelId": "UCCY7-5uGWUb8jlx4LU3SHfg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucbt-6g3lgipszhkod4p_j1g": {
+   "channelId": "UCBt-6g3lgiPsZhKod4p_j1g",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucnonqmct7xpyqsstnhoea3a": {
+   "channelId": "UCnonqmCT7xPYqssTNhoEa3A",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uckjknqt-17efnd7e6dbx4dq": {
+   "channelId": "UCkjKNqT-17efND7E6Dbx4DQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucdna-amj3fg1sytz4g--dxw": {
+   "channelId": "UCdNa-aMJ3Fg1syTz4G--DXw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucmcbvuvzwyzvhrga6auw-fa": {
+   "channelId": "UCMCbvuvZWYZVHrgA6auw-fA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc7wgwz6jt9ezs-woc0cbi-w": {
+   "channelId": "UC7Wgwz6jt9eZs-WOC0cbi-w",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc763dvde7kyi1lgwodhy0sw": {
+   "channelId": "UC763dVDE7kyi1lGWODHy0Sw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucv5mwgrixmwfg6j5nf27xkq": {
+   "channelId": "UCv5MWGRixmwfG6j5Nf27XkQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucy1jbobhqadgcds77490uvg": {
+   "channelId": "UCy1JbObHqadGCDs77490Uvg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uceq-mf8fpht6xvqkcseafpg": {
+   "channelId": "UCeq-mf8FPhT6XVqKCsEafPg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc0ucnwi7_ape4cw2xnewgug": {
+   "channelId": "UC0uCNWI7_APe4cW2XNEwGUg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucul9ypq7gdxtq6d43rszoxa": {
+   "channelId": "UCul9YPq7gDxtQ6d43rSzoXA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc2v3tkwqrw4-l7nsaqoetlw": {
+   "channelId": "UC2V3tKwQrw4-l7NSaQoetLw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucslu9vkeh3-bgjryhzxrx8w": {
+   "channelId": "UCSLu9VKeh3-BgJrYhZxrX8w",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uckdqnrk4wivqm7pvix3wtew": {
+   "channelId": "UCKDqNrK4wiVqm7pVIX3WTew",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucz639bbrhwcj-rconi0llfg": {
+   "channelId": "UCZ639BBrHWcj-RCoNi0LLFg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc_qmqbqvw6ues3nt780l2pg": {
+   "channelId": "UC_qmQbqvW6UES3NT780l2Pg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucbmvhfxdgcvi_b6lfeu-e1q": {
+   "channelId": "UCBmvHfXdGCvi_b6lFeU-E1Q",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc2ra1mw7jyymxb_upfqtjfg": {
+   "channelId": "UC2rA1MW7Jyymxb_uPfQtJFg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uctuotcin3sinu-zp4a0_gog": {
+   "channelId": "UCtuotCIN3SINU-ZP4a0_GOg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc-b4f3qodqrs2jws-imvgxa": {
+   "channelId": "UC-B4F3QoDQRs2JWS-ImvgxA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucnoid1-subplkqklvlieq7g": {
+   "channelId": "UCnOID1-SUBPLKQKlvlIEQ7g",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucevnjia6opreewcvuy4tbca": {
+   "channelId": "UCEvNJIA6OprEEwcvuy4TBcA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucls7qjfkmpuuqyrarmxckeg": {
+   "channelId": "UCLs7qjfkMpuuqyRArMxCKeg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uczu6kd96jws89jqluu7fhpq": {
+   "channelId": "UCZU6KD96JWS89jQLuu7FhPQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucwu43w6-1uayvrkli5cdnuq": {
+   "channelId": "UCwu43W6-1UayvrklI5CDNUQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucrgulr_lsfamxmxkjszppxg": {
+   "channelId": "UCrgUlr_lsfAmXmxkjszppXg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uczakqq3qh9ltxfswi4akqfw": {
+   "channelId": "UCZAKqq3qh9ltXFsWi4akQfw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucjjz7p2q6i9himgszdg4fpg": {
+   "channelId": "UCjJz7P2q6i9HImgSzdG4fPg",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucvwjhdfkywsahgbebud6lxq": {
+   "channelId": "UCVWJHDFkYwsAHGBebud6lxQ",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucihq6gmv1dzqm1h5xha7z3w": {
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/ucz6vgeopq7x6xpp6apodcww": {
+   "channelId": "UCZ6vgeoPq7x6xpp6ApODcww",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc2li-2tgog7o7m6_dcjzwqa": {
+   "channelId": "UC2li-2tGOG7O7M6_dcJZWqA",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/channel/uc7gtmvv22fdzx8y7btwerow": {
+   "channelId": "UC7GtMvV22fdZx8y7bTweROw",
+   "title": null,
+   "handle": null,
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00",
+   "seed": "youtube_mv_targets.csv"
+  },
+  "youtube.com/@idol_fairytales": {
+   "channelId": "UC7ynrqYpWVd6mps5jgkswFg",
+   "title": "ふぇありーているず!",
+   "handle": "idol_fairytales",
+   "resolvedAt": "2026-12-28T07:17:16+09:00"
+  },
+  "youtube.com/@hanakiminato": {
+   "channelId": "UCH7HlNWdMwl4Zd3hxJrHqAQ",
+   "title": "花木みなとちゃんねる✌",
+   "handle": "hanakiminato",
+   "resolvedAt": "2026-12-28T07:17:24+09:00"
+  },
+  "youtube.com/@greennote_jp": {
+   "channelId": "UCJb7fBIluBkTLgVwikdoemw",
+   "title": "ヘナのグリーンノート【公式】",
+   "handle": "greennote_jp",
+   "resolvedAt": "2026-12-28T07:17:32+09:00"
+  },
+  "youtube.com/@himement": {
+   "channelId": "UCRxvMPSFgroSrCnigaweKPg",
+   "title": "HiMEMENT",
+   "handle": "HiMEMENT",
+   "resolvedAt": "2026-12-28T07:17:35+09:00"
+  },
+  "youtube.com/@suzuha_maika": {
+   "channelId": "UC-P-qAjZaOWxJ08el0ClOqA",
+   "title": "Suzuha.",
+   "handle": "suzuha_maika",
+   "resolvedAt": "2026-12-28T07:17:39+09:00"
+  },
+  "youtube.com/@snowrabbit017": {
+   "channelId": "UCkBKT5kDtFsCLkqNS8kk-Zw",
+   "title": "有栖川雛姫",
+   "handle": "snowrabbit017",
+   "resolvedAt": "2026-12-28T07:17:44+09:00"
+  },
+  "youtube.com/@miomonster3030": {
+   "channelId": "UCt8nYHr0m-UOdcjMxTOLxTA",
+   "title": "澪・モンスター",
+   "handle": "Miomonster3030",
+   "resolvedAt": "2026-12-28T07:17:46+09:00"
+  },
+  "youtube.com/@oishii_shokuzai": {
+   "channelId": "UCujvRa8ktNIhVmbeJPP2X9Q",
+   "title": "美味しい贖罪【公式】",
+   "handle": "oishii_shokuzai",
+   "resolvedAt": "2026-12-28T07:17:52+09:00"
+  },
+  "youtube.com/@momentcollection-official": {
+   "channelId": "UCfUp7RgzbwYm8UG5cc6sZ2g",
+   "title": "MOMENT COLLECTION",
+   "handle": "MOMENTCOLLECTION-official",
+   "resolvedAt": "2026-12-28T07:17:54+09:00"
+  },
+  "youtube.com/@log_you_log_you": {
+   "channelId": "UCFWn8BhjMqG6yhdmUT2fN4A",
+   "title": "log you",
+   "handle": "log_you_log_you",
+   "resolvedAt": "2026-12-28T07:17:59+09:00"
+  },
+  "youtube.com/c/diannaproject": {
+   "channelId": "UCRP01_pSKH_Epo0oucirmCQ",
+   "title": "DIANNAプロジェクト",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:18:26+09:00"
+  },
+  "youtube.com/@strawberry_fs": {
+   "channelId": "UC6iAnG6VijwSB31nLN19MSw",
+   "title": "【公式】STRAWBERRY FEATHERSTAR",
+   "handle": "strawberry_fs",
+   "resolvedAt": "2026-12-28T07:18:28+09:00"
+  },
+  "youtube.com/@funny_pop_record": {
+   "channelId": "UCpoatSmcG355cVXTCRkJ1yA",
+   "title": "&chocolamie",
+   "handle": "funny_pop_record",
+   "resolvedAt": "2026-12-28T07:18:39+09:00"
+  },
+  "youtube.com/@ribbonclock.official": {
+   "channelId": "UCgY5g8C3kyhNXgmoCxreiTA",
+   "title": "リボンクロック",
+   "handle": "ribbonclock.official",
+   "resolvedAt": "2026-12-28T07:18:43+09:00"
+  },
+  "youtube.com/@blueregret_official": {
+   "channelId": "UC3oCkE4F2nfpWfEzpy6xs6g",
+   "title": "BLUE REGRET 。",
+   "handle": "BLUEREGRET_OFFICIAL",
+   "resolvedAt": "2026-12-28T07:18:45+09:00"
+  },
+  "youtube.com/@tuberose_official": {
+   "channelId": "UCo0gK3S2VnKxeTimW_jdzkQ",
+   "title": "TubeRose(チューベローズ)",
+   "handle": "tuberose_official",
+   "resolvedAt": "2026-12-28T07:18:47+09:00"
+  },
+  "youtube.com/@nanapan-channel": {
+   "channelId": "UCITPU8JWI64aKc4EF1ebwNA",
+   "title": "なないろパンダちゃん。",
+   "handle": "nanapan-channel",
+   "resolvedAt": "2026-12-28T07:18:50+09:00"
+  },
+  "youtube.com/@cun-youtube": {
+   "channelId": "UCo3WUbYvOMuMbnG7AvspcdA",
+   "title": "CuN",
+   "handle": "CuN-youtube",
+   "resolvedAt": "2026-12-28T07:19:16+09:00"
+  },
+  "youtube.com/@i_tie_to": {
+   "channelId": "UCzL32FL__emuJx3Lk71OmKQ",
+   "title": "I tie to Official Channel",
+   "handle": "i_tie_to",
+   "resolvedAt": "2026-12-28T07:19:18+09:00"
+  },
+  "youtube.com/@sepiacode_official": {
+   "channelId": "UC3Mao3iSp9vIc5h1_7IqOfQ",
+   "title": "Sepiacode",
+   "handle": "sepiacode_official",
+   "resolvedAt": "2026-12-28T07:19:22+09:00"
+  },
+  "youtube.com/@zuttomotto_": {
+   "channelId": "UC04lPO9M-rEjZzzwtt_xEkg",
+   "title": "ZUTTOMOTTO【ずっともっと】",
+   "handle": "zuttomotto_",
+   "resolvedAt": "2026-12-28T07:19:24+09:00"
+  },
+  "youtube.com/@bookmark_bk": {
+   "channelId": "UCVhM99KmKnoF4V-qontYlnA",
+   "title": "b∞km@rk【公式】",
+   "handle": "bookmark_bk",
+   "resolvedAt": "2026-12-28T07:19:30+09:00"
+  },
+  "youtube.com/@idoress513": {
+   "channelId": "UCYGCH4jidLVDSjwC4UQOg3w",
+   "title": "idoress〜女優がアイドル始めました〜",
+   "handle": "idoress513",
+   "resolvedAt": "2026-12-28T07:19:32+09:00"
+  },
+  "youtube.com/@thenulls_official": {
+   "channelId": "UCUxZxODoBGomHmm89bLmbtA",
+   "title": "the Nulls",
+   "handle": "thenulls_official",
+   "resolvedAt": "2026-12-28T07:19:34+09:00"
+  },
+  "youtube.com/@ailassic": {
+   "channelId": "UC-oIPzf4D_zIoMrbcSfCKdA",
+   "title": "あいらしっく",
+   "handle": "ailassic",
+   "resolvedAt": "2026-12-28T07:19:36+09:00"
+  },
+  "youtube.com/@atama8bit": {
+   "channelId": "UCUBVfh1XelTX4aJna4wD8gA",
+   "title": "あたまのなかは8ビット⁉︎ 公式",
+   "handle": "atama8bit",
+   "resolvedAt": "2026-12-28T07:19:39+09:00"
+  },
+  "youtube.com/@kyurushite": {
+   "channelId": "UC38ULbpGgiA7t6i-lbLu9VQ",
+   "title": "きゅるりんってしてみて",
+   "handle": "kyurushite",
+   "resolvedAt": "2026-12-28T07:19:45+09:00"
+  },
+  "youtube.com/@pachannel_pa": {
+   "channelId": "UCoMItH061rxWcipaRm4XcOA",
+   "title": "ぱちゃんねるPA ch",
+   "handle": "pachannel_pa",
+   "resolvedAt": "2026-12-28T07:19:51+09:00"
+  },
+  "youtube.com/@metasen_info": {
+   "channelId": "UCQZM90GCqvtVTFcqTysm6EA",
+   "title": "めたセン",
+   "handle": "metasen_info",
+   "resolvedAt": "2026-12-28T07:19:54+09:00"
+  },
+  "youtube.com/@anthurium0317": {
+   "channelId": "UCg7ZyYlfYQBxxvcaY4sghXA",
+   "title": "アンスリューム【公式】",
+   "handle": "anthurium0317",
+   "resolvedAt": "2026-12-28T07:19:57+09:00"
+  },
+  "youtube.com/@smart-object": {
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
+   "title": "【公式】スマートオブジェクト.",
+   "handle": "smart-object",
+   "resolvedAt": "2026-12-28T07:20:00+09:00"
+  },
+  "youtube.com/@princessstorychannel6983": {
+   "channelId": "UC9NgFmOK8FUCbk4G10syu0g",
+   "title": "プリンセス物語",
+   "handle": "princessstorychannel6983",
+   "resolvedAt": "2026-12-28T07:20:04+09:00"
+  },
+  "youtube.com/@mazari_jp": {
+   "channelId": "UCXB5Guf3EjmBiVQd9azr0FA",
+   "title": "マザリ",
+   "handle": "mazari_jp",
+   "resolvedAt": "2026-12-28T07:20:07+09:00"
+  },
+  "youtube.com/c/lunariumofficial": {
+   "channelId": "UCUNraiWfPBAo6-o1FqXS6zw",
+   "title": "LUNARIUM_official",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:20:10+09:00"
+  },
+  "youtube.com/@rosychronicle": {
+   "channelId": "UCaAqTsMF-VcHxaLpjDGOtcg",
+   "title": "ロージークロニクル",
+   "handle": "rosychronicle",
+   "resolvedAt": "2026-12-28T07:20:12+09:00"
+  },
+  "youtube.com/@coffee_deguchi": {
+   "channelId": "UCelYAXuGZaebaTshEGxCggQ",
+   "title": "コーヒーのデグチ(仮)",
+   "handle": "coffee_deguchi",
+   "resolvedAt": "2026-12-28T07:20:15+09:00"
+  },
+  "youtube.com/@tonesayana": {
+   "channelId": "UC4ygsKK2wmA7vUQsO-mjHWA",
+   "title": "利根さやなのとねちゃんねる",
+   "handle": "tonesayana",
+   "resolvedAt": "2026-12-28T07:20:18+09:00"
+  },
+  "youtube.com/@momap": {
+   "channelId": "UCwmOntJYiXMxyYPyipw202g",
+   "title": "東京妄想地図",
+   "handle": "momap",
+   "resolvedAt": "2026-12-28T07:20:22+09:00"
+  },
+  "youtube.com/@matsuyamaaoi": {
+   "channelId": "UCU1SKINOqn5EMqxF_8Z0MtQ",
+   "title": "松山あおい",
+   "handle": "matsuyamaaoi",
+   "resolvedAt": "2026-12-28T07:20:25+09:00"
+  },
+  "youtube.com/@ebichusmej": {
+   "channelId": "UCQ6Br7m6vP61FZvjv4lwR5w",
+   "title": "私立恵比寿中学",
+   "handle": "ebichuSMEJ",
+   "resolvedAt": "2026-12-28T07:20:30+09:00"
+  },
+  "youtube.com/@zepperi_official": {
+   "channelId": "UCFC45hwKLtS82ILXT5JV8Kw",
+   "title": "絶世のインペリアルドール official",
+   "handle": "zepperi_official",
+   "resolvedAt": "2026-12-28T07:20:34+09:00"
+  },
+  "youtube.com/@harukana_info": {
+   "channelId": "UCnn8PcpjrZVsLPS99N_V6cA",
+   "title": "遥か、彼方。【公式】",
+   "handle": "harukana_info",
+   "resolvedAt": "2026-12-28T07:20:37+09:00"
+  },
+  "youtube.com/@syqsyqinfo": {
+   "channelId": "UCHTC5IJjmJ9wkA4xd3VetxQ",
+   "title": "syqsyq Official",
+   "handle": "syqsyqinfo",
+   "resolvedAt": "2026-12-28T07:21:03+09:00"
+  },
+  "youtube.com/@tialabo": {
+   "channelId": "UCU3WgzTtxolJ86tGLOcuQXw",
+   "title": "株式会社ティアラボ",
+   "handle": "tialabo",
+   "resolvedAt": "2026-12-28T07:21:06+09:00"
+  },
+  "youtube.com/@shinsekaguild": {
+   "channelId": "UCatWNx1a8_fqXPpQhH3wOeg",
+   "title": "新世界ギルドール",
+   "handle": "shinsekaguild",
+   "resolvedAt": "2026-12-28T07:21:08+09:00"
+  },
+  "youtube.com/@aoshiki_info": {
+   "channelId": "UCtqwHS1oY5fAVwPb1aXiQOg",
+   "title": "碧の途中式【公式】",
+   "handle": "aoshiki_info",
+   "resolvedAt": "2026-12-28T07:21:11+09:00"
+  },
+  "youtube.com/@%e3%83%81%e3%83%ab%e3%83%9f%e3%83%81%e3%83%abstaff": {
+   "channelId": "UCMsVGu88nAZ8WSaSstyfaTQ",
+   "title": "チルミチル",
+   "handle": "チルミチルSTAFF",
+   "resolvedAt": "2026-12-28T07:27:40+09:00"
+  },
+  "youtube.com/@%e3%81%82%e3%81%be%e3%81%a7%e3%81%98": {
+   "channelId": "UCRRLibAbo10ulnJ-dZI5itg",
+   "title": "あまでじ",
+   "handle": "あまでじ",
+   "resolvedAt": "2026-12-28T07:27:43+09:00"
+  },
+  "youtube.com/@freshcharm": {
+   "channelId": "UCgxhKVNO0OkMVDEtDw84Pqg",
+   "title": "FRESH CHARM",
+   "handle": "freshcharm",
+   "resolvedAt": "2026-12-28T07:27:47+09:00"
+  },
+  "youtube.com/@kachidoki_0411": {
+   "channelId": "UCU5OzKYCKq9VpI_IQUBDbvA",
+   "title": "KACHIDOKI【official】",
+   "handle": "kachidoki_0411",
+   "resolvedAt": "2026-12-28T07:27:50+09:00"
+  },
+  "youtube.com/@pediophobia_official": {
+   "channelId": "UCXxrljypJvu2imWurn0UL1Q",
+   "title": "PEDIOPHOBIA",
+   "handle": "pediophobia_official",
+   "resolvedAt": "2026-12-28T07:27:55+09:00"
+  },
+  "youtube.com/@quon-g1q": {
+   "channelId": "UC2UYs318TY2Xp3jcM0ONebg",
+   "title": "QUON",
+   "handle": "QUON-g1q",
+   "resolvedAt": "2026-12-28T07:27:59+09:00"
+  },
+  "youtube.com/@rociena_vfmp": {
+   "channelId": "UCAQYRMhnsu-sz9C0eXiwelQ",
+   "title": "Rociena",
+   "handle": "Rociena_VFMP",
+   "resolvedAt": "2026-12-28T07:28:01+09:00"
+  },
+  "youtube.com/@idolcareer25": {
+   "channelId": "UCHN0fqquF31tAr35izWKRCA",
+   "title": "アイドルキャリア",
+   "handle": "idolcareer25",
+   "resolvedAt": "2026-12-28T07:28:05+09:00"
+  },
+  "youtube.com/@secretchatnoir": {
+   "channelId": "UCg6G0Nl1fS69eVvIMMmB8oQ",
+   "title": "シークレットシャノワール",
+   "handle": "secretchatnoir",
+   "resolvedAt": "2026-12-28T07:28:08+09:00"
+  },
+  "youtube.com/@channel-babybearpro": {
+   "channelId": "UCoVRWNsXRljW8jtu3bGyFjQ",
+   "title": "baby bear PRODUCTION Channel",
+   "handle": "channel-babybearPRO",
+   "resolvedAt": "2026-12-28T07:28:10+09:00"
+  },
+  "youtube.com/@halopallete2347": {
+   "channelId": "UCxsjm5B_s2ucGNHt-BQrX8w",
+   "title": "HALO PALLETE CHANNEL",
+   "handle": "halopallete2347",
+   "resolvedAt": "2026-12-28T07:28:18+09:00"
+  },
+  "youtube.com/@trash-uprecords8553": {
+   "channelId": "UCo09nO9FBp-cbPXeHCbhAYA",
+   "title": "TRASH-UP!! RECORDS",
+   "handle": "trash-uprecords8553",
+   "resolvedAt": "2026-12-28T07:28:24+09:00"
+  },
+  "youtube.com/@noveljunction-jp": {
+   "channelId": "UCs5PBSi_hjYEZhILQssZZnw",
+   "title": "novel junction",
+   "handle": "noveljunction-jp",
+   "resolvedAt": "2026-12-28T07:28:30+09:00"
+  },
+  "youtube.com/@bebyu_official": {
+   "channelId": "UChBMqrXOUzXx4YIjjCuJhCA",
+   "title": "ビーバイユー【公式チャンネル】",
+   "handle": "bebyu_official",
+   "resolvedAt": "2026-12-28T07:28:32+09:00"
+  },
+  "youtube.com/@babbly_bubbly": {
+   "channelId": "UCjb1TDib76SU55Z3hHpGjEA",
+   "title": "BABBLY BUBBLY【公式】",
+   "handle": "babbly_bubbly",
+   "resolvedAt": "2026-12-28T07:28:36+09:00"
+  },
+  "youtube.com/@bnsi_official": {
+   "channelId": "UCYrq4D_W9zA8HBGWgmlN2zw",
+   "title": "BNSI",
+   "handle": "BNSI_official",
+   "resolvedAt": "2026-12-28T07:28:39+09:00"
+  },
+  "youtube.com/@cotei_official": {
+   "channelId": "UC7usNpxrKpz69GBMO_K3dfg",
+   "title": "CoTei_official",
+   "handle": "CoTei_official",
+   "resolvedAt": "2026-12-28T07:28:42+09:00"
+  },
+  "youtube.com/@fruitszipper3040": {
+   "channelId": "UCQG8tNnV4hKetLhMb4MopHQ",
+   "title": "FRUITS ZIPPER",
+   "handle": "fruitszipper3040",
+   "resolvedAt": "2026-12-28T07:28:46+09:00"
+  },
+  "youtube.com/@arcjewel": {
+   "channelId": "UCF_5i7qgHQmLr4BB2JWBNfw",
+   "title": "ArcJewel Channel",
+   "handle": "arcjewel",
+   "resolvedAt": "2026-12-28T07:28:48+09:00"
+  },
+  "youtube.com/@lw___official": {
+   "channelId": "UCHhcXYeMnFMdotd7lUoRAUg",
+   "title": "Lily wonder【リリワン】オフィシャル",
+   "handle": "LW___official",
+   "resolvedAt": "2026-12-28T07:28:53+09:00"
+  },
+  "youtube.com/@_infomiis7757": {
+   "channelId": "UC6c2EnPFDKobkz5KZg3YZSg",
+   "title": "_info MiiS",
+   "handle": "_infomiis7757",
+   "resolvedAt": "2026-12-28T07:28:58+09:00"
+  },
+  "youtube.com/@wqwqch33": {
+   "channelId": "UCAicxeaj4zBxR9YeA2U9zfw",
+   "title": "wqwq*ch（わくわくちゃんねる）",
+   "handle": "wqwqch33",
+   "resolvedAt": "2026-12-28T07:29:00+09:00"
+  },
+  "youtube.com/@hinaten2026": {
+   "channelId": "UC_BE0Wt9PuvufQCDBanSnQA",
+   "title": "ひなてん!",
+   "handle": "hinaten2026",
+   "resolvedAt": "2026-12-28T07:29:03+09:00"
+  },
+  "youtube.com/@atashi_no_toriko": {
+   "channelId": "UCayDE3V-is5g9CBjjOqsUgw",
+   "title": "アタシノトリコ",
+   "handle": "atashi_no_toriko",
+   "resolvedAt": "2026-12-28T07:29:06+09:00"
+  },
+  "youtube.com/@diablevoix": {
+   "channelId": "UCtTg7uuTLOI1duWdwavsaBw",
+   "title": "ディアブルボア Official",
+   "handle": "diablevoix",
+   "resolvedAt": "2026-12-28T07:29:09+09:00"
+  },
+  "youtube.com/@tapestokinc4440": {
+   "channelId": "UCo2V-gGj1KA6YMAqFyWHwlQ",
+   "title": "TAPESTOK INC",
+   "handle": "tapestokinc4440",
+   "resolvedAt": "2026-12-28T07:29:11+09:00"
+  },
+  "youtube.com/@candy_tune": {
+   "channelId": "UCU0PgOXf0lxzVxN2TLzMJkw",
+   "title": "CANDY TUNE",
+   "handle": "candy_tune",
+   "resolvedAt": "2026-12-28T07:29:19+09:00"
+  },
+  "youtube.com/@cutiestreet": {
+   "channelId": "UChUWfEld8xHW9Z3upvB2ZDg",
+   "title": "りー🍒",
+   "handle": "cutiestreet",
+   "resolvedAt": "2026-12-28T07:29:22+09:00"
+  },
+  "youtube.com/@ship_cortile": {
+   "channelId": "UCsCyRMiZDm69iKWcc3FlZWQ",
+   "title": "Cortile(コルティーレ)【公式】",
+   "handle": "ship_Cortile",
+   "resolvedAt": "2026-12-28T07:29:24+09:00"
+  },
+  "youtube.com/@hi-figirlsproject6690": {
+   "channelId": "UC7oBRA1nd476ydOlb5JwoLw",
+   "title": "Hi-Fi GIRLs PROJECT",
+   "handle": "hi-figirlsproject6690",
+   "resolvedAt": "2026-12-28T07:29:27+09:00"
+  },
+  "youtube.com/@kitty_z_idol": {
+   "channelId": "UCmqpeM_IWzFKtZ27ZudPt3Q",
+   "title": "Kitty_z",
+   "handle": "Kitty_z_idol",
+   "resolvedAt": "2026-12-28T07:29:29+09:00"
+  },
+  "youtube.com/@lielilieoffcial": {
+   "channelId": "UCfNjrILEZC6sogkPF1r6hVw",
+   "title": "LIE LILIE",
+   "handle": "LIELILIEOFFCIAL",
+   "resolvedAt": "2026-12-28T07:29:32+09:00"
+  },
+  "youtube.com/@poup%c3%a9e2-official": {
+   "channelId": "UCVVRJBNi_BJJwWbV6jx2sbw",
+   "title": "ぷぺちゅーぶ【Poupée ²  -プペ・ドゥ-】",
+   "handle": "Poupée2-official",
+   "resolvedAt": "2026-12-28T07:29:36+09:00"
+  },
+  "youtube.com/@sweet_steady": {
+   "channelId": "UC5s_kUbxX3P1q6lmDgygD-w",
+   "title": "SWEET STEADY ",
+   "handle": "SWEET_STEADY",
+   "resolvedAt": "2026-12-28T07:29:38+09:00"
+  },
+  "youtube.com/@straight_angeli_official": {
+   "channelId": "UCcprGwaT3XcN7auA1LHFwfA",
+   "title": "Straight Angeli",
+   "handle": "straight_angeli_official",
+   "resolvedAt": "2026-12-28T07:29:41+09:00"
+  },
+  "youtube.com/@firstcrush-c3m": {
+   "channelId": "UC5kRy8yWCtJIx3_s4FFKCdw",
+   "title": "first crush 【ファーストクラッシュ】",
+   "handle": "firstcrush-c3m",
+   "resolvedAt": "2026-12-28T07:29:43+09:00"
+  },
+  "youtube.com/@fishbowlofficial": {
+   "channelId": "UCSiCuHHcs4g4Tjofd5Ha_rw",
+   "title": "fishbowl official",
+   "handle": "fishbowlofficial",
+   "resolvedAt": "2026-12-28T07:29:46+09:00"
+  },
+  "youtube.com/@gollipoprecord": {
+   "channelId": "UCEaP6AKsJNsNWl7r5N7SP3Q",
+   "title": "【GOLLIPOP RECORD】ゴリポップレコード",
+   "handle": "GOLLIPOPRECORD",
+   "resolvedAt": "2026-12-28T07:29:48+09:00"
+  },
+  "youtube.com/@wyenra": {
+   "channelId": "UCSHcJ25cz2HIhROA9DJhOqw",
+   "title": "ゑんら【公式】",
+   "handle": "wyenra",
+   "resolvedAt": "2026-12-28T07:29:52+09:00"
+  },
+  "youtube.com/@ultraman_official": {
+   "channelId": "UC5PBnSG7C0WXp5gjd4bzKtw",
+   "title": "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.",
+   "handle": "ULTRAMAN_OFFICIAL",
+   "resolvedAt": "2026-12-28T07:29:54+09:00"
+  },
+  "youtube.com/@otomercure": {
+   "channelId": "UC-Y78TdMY5bmCAQlqg_SLmw",
+   "title": "オトメルキュール【公式】",
+   "handle": "otomercure",
+   "resolvedAt": "2026-12-28T07:29:56+09:00"
+  },
+  "youtube.com/@miteititle": {
+   "channelId": "UC1fRlWOdPTEFNJdNGJMbslA",
+   "title": "タイトル未定",
+   "handle": "MiteiTitle",
+   "resolvedAt": "2026-12-28T07:29:58+09:00"
+  },
+  "youtube.com/@cheeky_chiquita": {
+   "channelId": "UCWO2yxM-K1nQXT8_KFZ76sw",
+   "title": "チキータ",
+   "handle": "cheeky_chiquita",
+   "resolvedAt": "2026-12-28T07:30:01+09:00"
+  },
+  "youtube.com/@gamegirlrin": {
+   "channelId": "UCq-StgVWdYtyzmUnHQ82ojQ",
+   "title": "一凛のゲーム女子道",
+   "handle": "gamegirlrin",
+   "resolvedAt": "2026-12-28T07:30:04+09:00"
+  },
+  "youtube.com/@zankyorefrain": {
+   "channelId": "UCIPP-Qf9pWVJkwT1U1kPEkw",
+   "title": "残響のリフレイン",
+   "handle": "zankyorefrain",
+   "resolvedAt": "2026-12-28T07:30:12+09:00"
+  },
+  "youtube.com/@kyunpani": {
+   "channelId": "UCAUBed3bJl7daOe0puYjang",
+   "title": "きゅんぱに!公式チャンネル",
+   "handle": "kyunpani",
+   "resolvedAt": "2026-12-28T07:30:14+09:00"
+  },
+  "youtube.com/@chicken_blow_the_idol": {
+   "channelId": "UCPgGpxJq_YEeCwUwgtUtnow",
+   "title": "【official】CHICKEN BLOW THE IDOL",
+   "handle": "CHICKEN_BLOW_THE_IDOL",
+   "resolvedAt": "2026-12-28T07:30:16+09:00"
+  },
+  "youtube.com/@c_on_official": {
+   "channelId": "UCsmltmzg2pMPy8hBeMlldfQ",
+   "title": "CiON official YouTube Channel",
+   "handle": "C_ON_official",
+   "resolvedAt": "2026-12-28T07:30:19+09:00"
+  },
+  "youtube.com/@missmynotes": {
+   "channelId": "UCNIDArdObjl2rmMOZpXKpqA",
+   "title": "MISS MY NOTES",
+   "handle": "MISSMYNOTES",
+   "resolvedAt": "2026-12-28T07:30:22+09:00"
+  },
+  "youtube.com/@rege__official": {
+   "channelId": "UCcaYtLUdr7cWjErjUL4Q7lQ",
+   "title": "RE-GE(リージェ)",
+   "handle": "rege__official",
+   "resolvedAt": "2026-12-28T07:30:25+09:00"
+  },
+  "youtube.com/@wondaria_info": {
+   "channelId": "UCQXx2OQeCUImD5vsFtIMH0Q",
+   "title": "WONDARIA",
+   "handle": "wondaria_info",
+   "resolvedAt": "2026-12-28T07:30:27+09:00"
+  },
+  "youtube.com/@irisofficialchannel": {
+   "channelId": "UCi6z7BymHrLuUSr9bLK3T-Q",
+   "title": "i☆Ris 公式チャンネル",
+   "handle": "irisofficialchannel",
+   "resolvedAt": "2026-12-28T07:30:31+09:00"
+  },
+  "youtube.com/@kcig_project": {
+   "channelId": "UC-M5zWc-uzXRvUbwrpuJd3w",
+   "title": "きゅんきゅん♡ぷりえーる",
+   "handle": "KCIG_Project",
+   "resolvedAt": "2026-12-28T07:30:34+09:00"
+  },
+  "youtube.com/@production_hns": {
+   "channelId": "UC64fqizdaISZFRUQvH2XXcg",
+   "title": "ハイシープロダクション",
+   "handle": "production_hns",
+   "resolvedAt": "2026-12-28T07:30:40+09:00"
+  },
+  "youtube.com/@himegotozettaichi": {
+   "channelId": "UCtUD4cjKfbWYnKasss9UaJg",
+   "title": "HIMEGOTOZETTAICHI姫事絶対値",
+   "handle": "himegotozettaichi",
+   "resolvedAt": "2026-12-28T07:30:45+09:00"
+  },
+  "youtube.com/@aisagasu_es": {
+   "channelId": "UCJOM7I8PSv3x-pxDy1hJzUg",
+   "title": "愛探眼影",
+   "handle": "aisagasu_es",
+   "resolvedAt": "2026-12-28T07:30:49+09:00"
+  },
+  "youtube.com/@eitaso": {
+   "channelId": "UCUZD1m9TozXJR0YLI3trPhw",
+   "title": "マキシマムえいたそチャンネル",
+   "handle": "eitaso",
+   "resolvedAt": "2026-12-28T07:30:51+09:00"
+  },
+  "youtube.com/c/beyooooonds": {
+   "channelId": "UCE5GP4BHm2EJx4xyxBVSLlg",
+   "title": "BEYOOOOONDS",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:31:00+09:00"
+  },
+  "youtube.com/@brokenbythescream": {
+   "channelId": "UCwlS2fIivj-8g8Tk4dg7Fgw",
+   "title": "Broken By The Scream",
+   "handle": "BrokenByTheScream",
+   "resolvedAt": "2026-12-28T07:31:03+09:00"
+  },
+  "youtube.com/@fairy_logue": {
+   "channelId": "UC-b8dTue1zHWZPQq9ZjDgdg",
+   "title": "Fairy Logue",
+   "handle": "fairy_logue",
+   "resolvedAt": "2026-12-28T07:31:05+09:00"
+  },
+  "youtube.com/@ill-chan": {
+   "channelId": "UC47B0thAPPlVO7HZ-TH722Q",
+   "title": "いるちゃんのおうち",
+   "handle": "Ill-chan",
+   "resolvedAt": "2026-12-28T07:31:07+09:00"
+  },
+  "youtube.com/user/juicejuicechannel": {
+   "channelId": "UC6FadPgGviUcq6VQ0CEJqdQ",
+   "title": "Juice=Juice",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:31:11+09:00"
+  },
+  "youtube.com/@kazalincomrized": {
+   "channelId": "UCF_r5W28Y8HSZXsNwQlFtmQ",
+   "title": "【KAZALIN】 official YouTube channel",
+   "handle": "kazalincomrized",
+   "resolvedAt": "2026-12-28T07:31:14+09:00"
+  },
+  "youtube.com/@morningbell39": {
+   "channelId": "UCZypYRdubxiXFyZZmoKpkCg",
+   "title": "モニベル チャンネル",
+   "handle": "morningbell39",
+   "resolvedAt": "2026-12-28T07:31:16+09:00"
+  },
+  "youtube.com/@lumi_cherie_group": {
+   "channelId": "UCSaC2eCcNBzcNJsd6Y9I_jw",
+   "title": "Lumi Cherie(ルミシェリー)公式チャンネル",
+   "handle": "lumi_cherie_group",
+   "resolvedAt": "2026-12-28T07:31:19+09:00"
+  },
+  "youtube.com/@ma7mel40": {
+   "channelId": "UCTmpkWkjTVpGpFFmNpYCf9A",
+   "title": "MA7 MEL",
+   "handle": "ma7mel40",
+   "resolvedAt": "2026-12-28T07:31:22+09:00"
+  },
+  "youtube.com/@sophialamode": {
+   "channelId": "UCMbF0q515rNIgc9jQsUhPLQ",
+   "title": "Sophià la Mode 公式YouTube",
+   "handle": "SophialaMode",
+   "resolvedAt": "2026-12-28T07:31:24+09:00"
+  },
+  "youtube.com/@spiralia.official": {
+   "channelId": "UCsnkWOt69VM91wsJAAQtFhw",
+   "title": "spiralia",
+   "handle": "spiralia.official",
+   "resolvedAt": "2026-12-28T07:31:29+09:00"
+  },
+  "youtube.com/@amaryllis_idol": {
+   "channelId": "UCJH7pWX2S1PO06gW2MqgFJQ",
+   "title": "あまりりすch",
+   "handle": "amaryllis_idol",
+   "resolvedAt": "2026-12-28T07:31:36+09:00"
+  },
+  "youtube.com/c/tsubakifactory": {
+   "channelId": "UCXTsCXNGHmePgo3a47hnsAA",
+   "title": "つばきファクトリー",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:31:41+09:00"
+  },
+  "youtube.com/@harenohi_xxx": {
+   "channelId": "UCG1ezSojNAIDbL7skwuv86g",
+   "title": "はれのひ公式",
+   "handle": "HARENOHI_xxx",
+   "resolvedAt": "2026-12-28T07:32:03+09:00"
+  },
+  "youtube.com/@yuisrus": {
+   "channelId": "UCKGaVGa0KA0ht_-ZXfBTqsA",
+   "title": "ゆいざらす公式",
+   "handle": "yuisrus",
+   "resolvedAt": "2026-12-28T07:32:05+09:00"
+  },
+  "youtube.com/@apselfjp": {
+   "channelId": "UCgvcOOUIHQIAVMmIhtuOWug",
+   "title": "アプセルフ【公式】",
+   "handle": "apselfjp",
+   "resolvedAt": "2026-12-28T07:32:08+09:00"
+  },
+  "youtube.com/@sppidolproject4760": {
+   "channelId": "UCKQ-kz1k0D0-8mcHrvY7QQw",
+   "title": "ニコニコアイドル",
+   "handle": "sppidolproject4760",
+   "resolvedAt": "2026-12-28T07:32:11+09:00"
+  },
+  "youtube.com/@bubroswat": {
+   "channelId": "UCJOJkodL1x-4VuD1LEM7a_A",
+   "title": "バブロス(BubRoS.W.A.T)",
+   "handle": "bubroswat",
+   "resolvedAt": "2026-12-28T07:32:14+09:00"
+  },
+  "youtube.com/@rabbitbit2022": {
+   "channelId": "UC27fxJNg02MfJnTvt3ihlhA",
+   "title": "ラビットビット",
+   "handle": "rabbitbit2022",
+   "resolvedAt": "2026-12-28T07:32:16+09:00"
+  },
+  "youtube.com/user/nogizaka46smej": {
+   "channelId": "UCUzpZpX2wRYOk3J8QTFGxDg",
+   "title": "乃木坂46 OFFICIAL YouTube CHANNEL",
+   "handle": null,
+   "resolvedAt": "2026-12-28T07:32:22+09:00"
+  },
+  "youtube.com/@ltm_official": {
+   "channelId": "UCMnTsaycnYepGSAKOgJipIg",
+   "title": "再生のルクトゥミー公式チャンネル",
+   "handle": "ltm_official",
+   "resolvedAt": "2026-12-28T07:32:25+09:00"
+  },
+  "youtube.com/@yubiningyou": {
+   "channelId": "UCGqtdN5MGTUbODO-LVELRLQ",
+   "title": "唯美人形 yubiningyou",
+   "handle": "yubiningyou",
+   "resolvedAt": "2026-12-28T07:32:27+09:00"
+  },
+  "youtube.com/@kohinatayui": {
+   "channelId": "UCuFvJl9Uej2uqbn4YMJiT1w",
+   "title": "小日向由衣公式チャンネル",
+   "handle": "kohinatayui",
+   "resolvedAt": "2026-12-28T07:32:30+09:00"
+  },
+  "youtube.com/@kimisaga_idol": {
+   "channelId": "UCyuxE7t0nYdYlbIwmIZZUqg",
+   "title": "幾星霜を彷徨った君と希望を翳して。-キミカザ-【公式】",
+   "handle": "kimisaga_idol",
+   "resolvedAt": "2026-12-28T07:32:33+09:00"
+  },
+  "youtube.com/@harumashi": {
+   "channelId": "UCbFwiudcadu-K-lOQYzm0pQ",
+   "title": "はるまし",
+   "handle": "harumashi",
+   "resolvedAt": "2026-12-28T07:32:35+09:00"
+  },
+  "youtube.com/@isekai_para": {
+   "channelId": "UC2QTvn5Y1C0o2mlTtReu2MQ",
+   "title": "異世界アイドル☆パラレルパレード",
+   "handle": "isekai_para",
+   "resolvedAt": "2026-12-28T07:32:38+09:00"
+  },
+  "youtube.com/@londonblue8435": {
+   "channelId": "UCLDNqhBFrO-PdmxTWXjQmBQ",
+   "title": "LONDON BLUE 公式チャンネル",
+   "handle": "londonblue8435",
+   "resolvedAt": "2026-12-28T07:32:40+09:00"
+  },
+  "youtube.com/@missmercyofficial": {
+   "channelId": "UCbArTAvm5ldTLlCE3qyUs3g",
+   "title": "MISS MERCY",
+   "handle": "missmercyofficial",
+   "resolvedAt": "2026-12-28T07:32:43+09:00"
+  },
+  "youtube.com/@mesia-ch": {
+   "channelId": "UC8ni22nG1_TtmH1S6RMAeNA",
+   "title": "Mesia公式チャンネル",
+   "handle": "mesia-ch",
+   "resolvedAt": "2026-12-28T07:32:46+09:00"
+  },
+  "youtube.com/@upupgirls_newage": {
+   "channelId": "UCw4cX6lDFXOSLuw7rBLn9MQ",
+   "title": "ネオアゲ",
+   "handle": "UPUPGIRLS_NEWAGE",
+   "resolvedAt": "2026-12-28T07:32:49+09:00"
+  },
+  "youtube.com/@xteenofficial": {
+   "channelId": "UC-ZVJCAKqXefBSS0PjTXEHA",
+   "title": "XTEEN OFFICIAL",
+   "handle": "XTEENOFFICIAL",
+   "resolvedAt": "2026-12-28T07:32:52+09:00"
+  },
+  "youtube.com/@embellir%e5%85%ac%e5%bc%8f%e3%82%a2%e3%82%ab%e3%82%a6%e3%83%b3%e3%83%88": {
+   "channelId": "UCXSOD7OMF9fSo13zSc0BZKQ",
+   "title": "embellir公式",
+   "handle": "embellir公式アカウント",
+   "resolvedAt": "2026-12-28T07:32:54+09:00"
+  },
+  "youtube.com/@%e3%81%82%e3%82%82%e3%82%8b%e3%81%a6%e3%81%83%e3%81%88": {
+   "channelId": "UCDmwaQ91y1W4F30nJtQnNXw",
+   "title": "あもるてぃえ",
+   "handle": "あもるてぃえ",
+   "resolvedAt": "2026-12-28T07:33:02+09:00"
+  },
+  "youtube.com/@macaronpartyoo": {
+   "channelId": "UC02Zeu7vQa_Fg63N_miFaeg",
+   "title": "まかろんぱぁてぃ公式",
+   "handle": "macaronpartyOO",
+   "resolvedAt": "2026-12-28T07:33:04+09:00"
+  },
+  "youtube.com/@bokuao_official": {
+   "channelId": "UC-_iQWdEZY66nGGaHH0Ygmg",
+   "title": "僕が見たかった青空",
+   "handle": "BOKUAO_official",
+   "resolvedAt": "2026-12-28T07:33:07+09:00"
+  },
+  "youtube.com/@kanon_zankyo": {
+   "channelId": "UCxCUP_HnpIveVMlndsKXQcA",
+   "title": "残響カノン",
+   "handle": "kanon_zankyo",
+   "resolvedAt": "2026-12-28T07:33:10+09:00"
+  },
+  "youtube.com/@tokisen": {
+   "channelId": "UCPO-HYS3fdDIKlMMgpcCzdg",
+   "title": "超ときめき♡宣伝部 OFFICIAL Channel",
+   "handle": "TOKISEN",
+   "resolvedAt": "2026-12-28T07:33:15+09:00"
+  },
+  "youtube.com/@officialyoutube5062": {
+   "channelId": "UCnFtrGUjhX28_nXFqMj6ytg",
+   "title": "門松桃永 official Youtubeチャンネル",
+   "handle": "officialyoutube5062",
+   "resolvedAt": "2026-12-28T07:33:18+09:00"
+  },
+  "youtube.com/@milinehearts": {
+   "channelId": "UCHcpZ6cByEjvdkGPk_UuKtg",
+   "title": "Mi'Line Hearts",
+   "handle": "MiLineHearts",
+   "resolvedAt": "2026-12-28T07:33:20+09:00"
+  },
+  "youtube.com/@florerisa": {
+   "channelId": "UCz3nSwCm5ucfsrF7BrEdGwg",
+   "title": "ペパーミント",
+   "handle": "florerisa",
+   "resolvedAt": "2026-12-28T07:33:23+09:00"
+  },
+  "youtube.com/@verotica_info": {
+   "channelId": "UCylV-56N0GPMFSgIiNEREhQ",
+   "title": "べロティカ オフィシャル",
+   "handle": "verotica_info",
+   "resolvedAt": "2026-12-28T07:33:30+09:00"
+  },
+  "youtube.com/@dearkiss": {
+   "channelId": "UC4_gmuEtmdgWd9Lgud7HEwg",
+   "title": "DEAR KISS",
+   "handle": "dearkiss",
+   "resolvedAt": "2026-12-28T07:33:37+09:00"
+  },
+  "youtube.com/@mozu-idol": {
+   "channelId": "UCZoeaz6c0qNlS_BNBhBD2wQ",
+   "title": "MØZU (MØZU Official YouTube)",
+   "handle": "MOZU-iDOL",
+   "resolvedAt": "2026-12-28T07:33:43+09:00"
+  },
+  "youtube.com/@nicorarayark": {
+   "channelId": "UC-5JNPGDTDH-q5NiK0mWVUg",
+   "title": "nicora ray ark",
+   "handle": "nicorarayark",
+   "resolvedAt": "2026-12-28T07:33:46+09:00"
+  },
+  "youtube.com/@anew9608": {
+   "channelId": "UC2sWu7a1GxMk_JnKmurJrNg",
+   "title": "anew",
+   "handle": "anew9608",
+   "resolvedAt": "2026-12-28T07:33:52+09:00"
+  },
+  "youtube.com/@bae3official": {
+   "channelId": "UCnl_FuPEY4FATJFhFI-Nlpg",
+   "title": "bae3 official",
+   "handle": "bae3official",
+   "resolvedAt": "2026-12-28T07:33:54+09:00"
+  },
+  "youtube.com/@shaman_holic": {
+   "channelId": "UCKC6ZPtA2bij6yzu8fi3www",
+   "title": "憑依中毒-シャーマンホリック-",
+   "handle": "shaman_holic",
+   "resolvedAt": "2026-12-28T07:33:56+09:00"
+  },
+  "youtube.com/@osahoto": {
+   "channelId": "UCK3ZyqPlhYwhRkUzgJ1-JYg",
+   "title": "推さぬなら推させてみようホトトギス",
+   "handle": "osahoto",
+   "resolvedAt": "2026-12-28T07:33:59+09:00"
+  },
+  "youtube.com/@tokusatsu_girlz_official": {
+   "channelId": "UCvRptJppXn8hiy0KUET5LAA",
+   "title": "【特撮がるず】きゃすみるアイドルプロジェクト",
+   "handle": "tokusatsu_girlz_official",
+   "resolvedAt": "2026-12-28T07:34:01+09:00"
+  },
+  "youtube.com/@mellow.ch0215": {
+   "channelId": "UC72mPTp95b8M3yMFm0hCeUA",
+   "title": "Mellow公式ちゃんねる",
+   "handle": "mellow.ch0215",
+   "resolvedAt": "2026-12-28T07:34:06+09:00"
+  },
+  "youtube.com/@renatokuhisa": {
+   "channelId": "UC4vkt3kFtcATWl4HYPZbktQ",
+   "title": "トクヒサレナ",
+   "handle": "renatokuhisa",
+   "resolvedAt": "2026-12-28T07:34:09+09:00"
+  },
+  "youtube.com/@hakushoku1": {
+   "channelId": "UCYqXs-w6S01APNicW2jtj0g",
+   "title": "白色ちゃんねる",
+   "handle": "hakushoku1",
+   "resolvedAt": "2026-12-28T07:34:12+09:00"
+  }
+ },
+ "byTeam": {
+  "paramilia": {
+   "channelId": "UCsNQzJKtK1FookJ9ffBCnMw",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCsNQzJKtK1FookJ9ffBCnMw",
+   "resolvedAt": "2026-12-28T07:17:11+09:00"
+  },
+  "ふぁんたす": {
+   "channelId": "UCRfmgjK401U1JvBt5LwAD5w",
+   "title": null,
+   "handle": "fantas_idol",
+   "url": "https://www.youtube.com/@fantas_idol",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "lpara": {
+   "channelId": "UCyq2h0xOCcDPX4aM15nSwAg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCyq2h0xOCcDPX4aM15nSwAg",
+   "resolvedAt": "2026-12-28T07:17:14+09:00"
+  },
+  "ふぇありーているず": {
+   "channelId": "UC7ynrqYpWVd6mps5jgkswFg",
+   "title": "ふぇありーているず!",
+   "handle": "idol_fairytales",
+   "url": "https://www.youtube.com/@idol_fairytales",
+   "resolvedAt": "2026-12-28T07:17:16+09:00"
+  },
+  "morpho": {
+   "channelId": "UCzjjUfwjSkUBAdTt99gK40g",
+   "title": null,
+   "handle": "MorphoちゃんねるOfficial",
+   "url": "https://www.youtube.com/@MorphoちゃんねるOfficial",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "あいすくりーむぱれっと": {
+   "channelId": "UCwvdp6fA5LJxTqXlUAv9HFQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCwvdp6fA5LJxTqXlUAv9HFQ",
+   "resolvedAt": "2026-12-28T07:17:21+09:00"
+  },
+  "花木みなと": {
+   "channelId": "UCH7HlNWdMwl4Zd3hxJrHqAQ",
+   "title": "花木みなとちゃんねる✌",
+   "handle": "hanakiminato",
+   "url": "https://www.youtube.com/@hanakiminato",
+   "resolvedAt": "2026-12-28T07:17:24+09:00"
+  },
+  "ジューロック": {
+   "channelId": "UCtykppUtDuwZsG5BOz7JcKQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCtykppUtDuwZsG5BOz7JcKQ",
+   "resolvedAt": "2026-12-28T07:17:26+09:00"
+  },
+  "alonys": {
+   "channelId": "UC3w1qWrnueRUaHAa1RzekUg",
+   "title": null,
+   "handle": "ALONYS_official",
+   "url": "https://www.youtube.com/@ALONYS_official",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "adfiction": {
+   "channelId": "UC7ejWnyOGwPtBr1_4dR_FYA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC7ejWnyOGwPtBr1_4dR_FYA",
+   "resolvedAt": "2026-12-28T07:17:30+09:00"
+  },
+  "greennote": {
+   "channelId": "UCJb7fBIluBkTLgVwikdoemw",
+   "title": "ヘナのグリーンノート【公式】",
+   "handle": "greennote_jp",
+   "url": "https://www.youtube.com/@greennote_jp",
+   "resolvedAt": "2026-12-28T07:17:32+09:00"
+  },
+  "himement": {
+   "channelId": "UCRxvMPSFgroSrCnigaweKPg",
+   "title": "HiMEMENT",
+   "handle": "HiMEMENT",
+   "url": "https://www.youtube.com/@HiMEMENT",
+   "resolvedAt": "2026-12-28T07:17:35+09:00"
+  },
+  "sqrrl": {
+   "channelId": "UCXXXGzCndNzpHGzdKsisyyQ",
+   "title": null,
+   "handle": "SQRRL公式",
+   "url": "https://www.youtube.com/@SQRRL公式",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "suzuha": {
+   "channelId": "UC-P-qAjZaOWxJ08el0ClOqA",
+   "title": "Suzuha.",
+   "handle": "suzuha_maika",
+   "url": "https://www.youtube.com/@suzuha_maika",
+   "resolvedAt": "2026-12-28T07:17:39+09:00"
+  },
+  "シャニムニパレード": {
+   "channelId": "UCyPopH_WyG6tluX4q0ErqoA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCyPopH_WyG6tluX4q0ErqoA",
+   "resolvedAt": "2026-12-28T07:17:41+09:00"
+  },
+  "有栖川雛姫": {
+   "channelId": "UCkBKT5kDtFsCLkqNS8kk-Zw",
+   "title": "有栖川雛姫",
+   "handle": "snowrabbit017",
+   "url": "https://www.youtube.com/@snowrabbit017",
+   "resolvedAt": "2026-12-28T07:17:44+09:00"
+  },
+  "澪・モンスター": {
+   "channelId": "UCt8nYHr0m-UOdcjMxTOLxTA",
+   "title": "澪・モンスター",
+   "handle": "Miomonster3030",
+   "url": "https://www.youtube.com/@Miomonster3030",
+   "resolvedAt": "2026-12-28T07:17:46+09:00"
+  },
+  "lonely23": {
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCIhq6Gmv1dZQm1h5xhA7z3w",
+   "resolvedAt": "2026-12-28T07:17:48+09:00"
+  },
+  "異次元ポケットドール": {
+   "channelId": "UC_u7f-kT2NuWVAaCVpVqFwA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC_u7f-kT2NuWVAaCVpVqFwA",
+   "resolvedAt": "2026-12-28T07:17:49+09:00"
+  },
+  "美味しい贖罪": {
+   "channelId": "UCujvRa8ktNIhVmbeJPP2X9Q",
+   "title": "美味しい贖罪【公式】",
+   "handle": "oishii_shokuzai",
+   "url": "https://www.youtube.com/@oishii_shokuzai",
+   "resolvedAt": "2026-12-28T07:17:52+09:00"
+  },
+  "momentcollection": {
+   "channelId": "UCfUp7RgzbwYm8UG5cc6sZ2g",
+   "title": "MOMENT COLLECTION",
+   "handle": "MOMENTCOLLECTION-official",
+   "url": "https://www.youtube.com/@MOMENTCOLLECTION-official",
+   "resolvedAt": "2026-12-28T07:17:54+09:00"
+  },
+  "logyou": {
+   "channelId": "UCFWn8BhjMqG6yhdmUT2fN4A",
+   "title": "log you",
+   "handle": "log_you_log_you",
+   "url": "https://www.youtube.com/@log_you_log_you",
+   "resolvedAt": "2026-12-28T07:17:59+09:00"
+  },
+  "会心ノ一撃": {
+   "channelId": "UCn5ZJhQWsgrgS223UzcBgqQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCn5ZJhQWsgrgS223UzcBgqQ",
+   "resolvedAt": "2026-12-28T07:18:22+09:00"
+  },
+  "lionnetgirl": {
+   "channelId": "UCmt3aZM5iky__aJidU3SaSg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCmt3aZM5iky__aJidU3SaSg",
+   "resolvedAt": "2026-12-28T07:18:24+09:00"
+  },
+  "pikorabbit": {
+   "channelId": "UCRP01_pSKH_Epo0oucirmCQ",
+   "title": "DIANNAプロジェクト",
+   "handle": null,
+   "url": "https://www.youtube.com/c/DIANNAPROJECT",
+   "resolvedAt": "2026-12-28T07:18:26+09:00"
+  },
+  "strawberryfeatherstar": {
+   "channelId": "UC6iAnG6VijwSB31nLN19MSw",
+   "title": "【公式】STRAWBERRY FEATHERSTAR",
+   "handle": "strawberry_fs",
+   "url": "https://www.youtube.com/@strawberry_fs",
+   "resolvedAt": "2026-12-28T07:18:28+09:00"
+  },
+  "undo": {
+   "channelId": "UCqaREJRpkhOEXO3xOCRGu2Q",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCqaREJRpkhOEXO3xOCRGu2Q",
+   "resolvedAt": "2026-12-28T07:18:30+09:00"
+  },
+  "buddhatokyo": {
+   "channelId": "UC7KbV-HuiFUHCvvU-6AAxSg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC7KbV-HuiFUHCvvU-6AAxSg",
+   "resolvedAt": "2026-12-28T07:18:33+09:00"
+  },
+  "ミライズ": {
+   "channelId": "UCCY7-5uGWUb8jlx4LU3SHfg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCCY7-5uGWUb8jlx4LU3SHfg",
+   "resolvedAt": "2026-12-28T07:18:35+09:00"
+  },
+  "youshow": {
+   "channelId": "UCpqkBgDuNZRC_RG0sKO-8fA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCpqkBgDuNZRC_RG0sKO-8fA",
+   "resolvedAt": "2026-12-28T07:18:36+09:00"
+  },
+  "chocolamie": {
+   "channelId": "UCpoatSmcG355cVXTCRkJ1yA",
+   "title": "&chocolamie",
+   "handle": "funny_pop_record",
+   "url": "https://www.youtube.com/@funny_pop_record",
+   "resolvedAt": "2026-12-28T07:18:39+09:00"
+  },
+  "フィルフェリーチェ": {
+   "channelId": "UCE6fp21M0XaObPL2ozUa3FQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCE6fp21M0XaObPL2ozUa3FQ",
+   "resolvedAt": "2026-12-28T07:18:41+09:00"
+  },
+  "リボンクロック": {
+   "channelId": "UCgY5g8C3kyhNXgmoCxreiTA",
+   "title": "リボンクロック",
+   "handle": "ribbonclock.official",
+   "url": "https://www.youtube.com/@ribbonclock.official",
+   "resolvedAt": "2026-12-28T07:18:43+09:00"
+  },
+  "blueregret": {
+   "channelId": "UC3oCkE4F2nfpWfEzpy6xs6g",
+   "title": "BLUE REGRET 。",
+   "handle": "BLUEREGRET_OFFICIAL",
+   "url": "https://www.youtube.com/@BLUEREGRET_OFFICIAL",
+   "resolvedAt": "2026-12-28T07:18:45+09:00"
+  },
+  "tuberose": {
+   "channelId": "UCo0gK3S2VnKxeTimW_jdzkQ",
+   "title": "TubeRose(チューベローズ)",
+   "handle": "tuberose_official",
+   "url": "https://www.youtube.com/@tuberose_official",
+   "resolvedAt": "2026-12-28T07:18:47+09:00"
+  },
+  "なないろパンダちゃん": {
+   "channelId": "UCITPU8JWI64aKc4EF1ebwNA",
+   "title": "なないろパンダちゃん。",
+   "handle": "nanapan-channel",
+   "url": "https://www.youtube.com/@nanapan-channel",
+   "resolvedAt": "2026-12-28T07:18:50+09:00"
+  },
+  "にちようびのきしかいせい": {
+   "channelId": "UCLs7qjfkMpuuqyRArMxCKeg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCLs7qjfkMpuuqyRArMxCKeg",
+   "resolvedAt": "2026-12-28T07:18:51+09:00"
+  },
+  "道玄坂69": {
+   "channelId": "UCeq-mf8FPhT6XVqKCsEafPg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCeq-mf8FPhT6XVqKCsEafPg",
+   "resolvedAt": "2026-12-28T07:19:14+09:00"
+  },
+  "cun": {
+   "channelId": "UCo3WUbYvOMuMbnG7AvspcdA",
+   "title": "CuN",
+   "handle": "CuN-youtube",
+   "url": "https://www.youtube.com/@CuN-youtube",
+   "resolvedAt": "2026-12-28T07:19:16+09:00"
+  },
+  "itieto": {
+   "channelId": "UCzL32FL__emuJx3Lk71OmKQ",
+   "title": "I tie to Official Channel",
+   "handle": "i_tie_to",
+   "url": "https://www.youtube.com/@i_tie_to",
+   "resolvedAt": "2026-12-28T07:19:18+09:00"
+  },
+  "summerrocket": {
+   "channelId": "UCMTC0HfYkAgcBHzCI0UdGWQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCMTC0HfYkAgcBHzCI0UdGWQ",
+   "resolvedAt": "2026-12-28T07:19:20+09:00"
+  },
+  "sepiacode": {
+   "channelId": "UC3Mao3iSp9vIc5h1_7IqOfQ",
+   "title": "Sepiacode",
+   "handle": "sepiacode_official",
+   "url": "https://www.youtube.com/@sepiacode_official",
+   "resolvedAt": "2026-12-28T07:19:22+09:00"
+  },
+  "zuttomotto": {
+   "channelId": "UC04lPO9M-rEjZzzwtt_xEkg",
+   "title": "ZUTTOMOTTO【ずっともっと】",
+   "handle": "zuttomotto_",
+   "url": "https://www.youtube.com/@zuttomotto_",
+   "resolvedAt": "2026-12-28T07:19:24+09:00"
+  },
+  "acroa": {
+   "channelId": "UCY05rbj9OapGlUK9Xoy3kgA",
+   "title": "acro-A  アクロア",
+   "handle": "acro-a2160",
+   "url": "https://www.youtube.com/channel/UCY05rbj9OapGlUK9Xoy3kgA",
+   "resolvedAt": "2026-12-28T07:35:12+09:00"
+  },
+  "bkmrk": {
+   "channelId": "UCVhM99KmKnoF4V-qontYlnA",
+   "title": "b∞km@rk【公式】",
+   "handle": "bookmark_bk",
+   "url": "https://www.youtube.com/@bookmark_bk",
+   "resolvedAt": "2026-12-28T07:19:30+09:00"
+  },
+  "idoress": {
+   "channelId": "UCYGCH4jidLVDSjwC4UQOg3w",
+   "title": "idoress〜女優がアイドル始めました〜",
+   "handle": "idoress513",
+   "url": "https://www.youtube.com/@idoress513",
+   "resolvedAt": "2026-12-28T07:19:32+09:00"
+  },
+  "thenulls": {
+   "channelId": "UCUxZxODoBGomHmm89bLmbtA",
+   "title": "the Nulls",
+   "handle": "thenulls_official",
+   "url": "https://www.youtube.com/@thenulls_official",
+   "resolvedAt": "2026-12-28T07:19:34+09:00"
+  },
+  "あいらしっく": {
+   "channelId": "UC-oIPzf4D_zIoMrbcSfCKdA",
+   "title": "あいらしっく",
+   "handle": "ailassic",
+   "url": "https://www.youtube.com/@ailassic",
+   "resolvedAt": "2026-12-28T07:19:36+09:00"
+  },
+  "あたまのなかは8ビット": {
+   "channelId": "UCUBVfh1XelTX4aJna4wD8gA",
+   "title": "あたまのなかは8ビット⁉︎ 公式",
+   "handle": "atama8bit",
+   "url": "https://www.youtube.com/@atama8bit",
+   "resolvedAt": "2026-12-28T07:19:39+09:00"
+  },
+  "いざ参らん": {
+   "channelId": "UCZ6vgeoPq7x6xpp6ApODcww",
+   "title": "いざ参らん",
+   "handle": "いざ参らん",
+   "url": "https://www.youtube.com/channel/UCZ6vgeoPq7x6xpp6ApODcww",
+   "resolvedAt": "2026-12-28T07:35:15+09:00"
+  },
+  "きゅるりんってしてみて": {
+   "channelId": "UC38ULbpGgiA7t6i-lbLu9VQ",
+   "title": "きゅるりんってしてみて",
+   "handle": "kyurushite",
+   "url": "https://www.youtube.com/@kyurushite",
+   "resolvedAt": "2026-12-28T07:19:45+09:00"
+  },
+  "ばってん少女隊": {
+   "channelId": "UC2li-2tGOG7O7M6_dcJZWqA",
+   "title": "ばってん少女隊【Official】",
+   "handle": "BATTENGIRLS",
+   "url": "https://www.youtube.com/channel/UC2li-2tGOG7O7M6_dcJZWqA",
+   "resolvedAt": "2026-12-28T07:35:17+09:00"
+  },
+  "ぱぁなしぁ": {
+   "channelId": "UCoMItH061rxWcipaRm4XcOA",
+   "title": "ぱちゃんねるPA ch",
+   "handle": "pachannel_pa",
+   "url": "https://www.youtube.com/@pachannel_pa",
+   "resolvedAt": "2026-12-28T07:19:51+09:00"
+  },
+  "めたセン": {
+   "channelId": "UCQZM90GCqvtVTFcqTysm6EA",
+   "title": "めたセン",
+   "handle": "metasen_info",
+   "url": "https://www.youtube.com/@metasen_info",
+   "resolvedAt": "2026-12-28T07:19:54+09:00"
+  },
+  "アンスリューム": {
+   "channelId": "UCg7ZyYlfYQBxxvcaY4sghXA",
+   "title": "アンスリューム【公式】",
+   "handle": "anthurium0317",
+   "url": "https://www.youtube.com/@anthurium0317",
+   "resolvedAt": "2026-12-28T07:19:57+09:00"
+  },
+  "キプリスモルホォ": {
+   "channelId": "UCtuotCIN3SINU-ZP4a0_GOg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCtuotCIN3SINU-ZP4a0_GOg",
+   "resolvedAt": "2026-12-28T07:19:58+09:00"
+  },
+  "スマートオブジェクト": {
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
+   "title": "【公式】スマートオブジェクト.",
+   "handle": "smart-object",
+   "url": "https://www.youtube.com/@smart-object",
+   "resolvedAt": "2026-12-28T07:20:00+09:00"
+  },
+  "セカイシティ": {
+   "channelId": "UC-B4F3QoDQRs2JWS-ImvgxA",
+   "title": "セカイシティ YouTube",
+   "handle": "sekaicity",
+   "url": "https://www.youtube.com/channel/UC-B4F3QoDQRs2JWS-ImvgxA",
+   "resolvedAt": "2026-12-28T07:35:19+09:00"
+  },
+  "プリンセス物語": {
+   "channelId": "UC9NgFmOK8FUCbk4G10syu0g",
+   "title": "プリンセス物語",
+   "handle": "princessstorychannel6983",
+   "url": "https://www.youtube.com/@princessstorychannel6983",
+   "resolvedAt": "2026-12-28T07:20:04+09:00"
+  },
+  "マザリ": {
+   "channelId": "UCXB5Guf3EjmBiVQd9azr0FA",
+   "title": "マザリ",
+   "handle": "mazari_jp",
+   "url": "https://www.youtube.com/@mazari_jp",
+   "resolvedAt": "2026-12-28T07:20:07+09:00"
+  },
+  "ルナリウム": {
+   "channelId": "UCUNraiWfPBAo6-o1FqXS6zw",
+   "title": "LUNARIUM_official",
+   "handle": null,
+   "url": "https://www.youtube.com/c/LUNARIUMofficial",
+   "resolvedAt": "2026-12-28T07:20:10+09:00"
+  },
+  "ロージークロニクル": {
+   "channelId": "UCaAqTsMF-VcHxaLpjDGOtcg",
+   "title": "ロージークロニクル",
+   "handle": "rosychronicle",
+   "url": "https://www.youtube.com/@rosychronicle",
+   "resolvedAt": "2026-12-28T07:20:12+09:00"
+  },
+  "出口陽": {
+   "channelId": "UCelYAXuGZaebaTshEGxCggQ",
+   "title": "コーヒーのデグチ(仮)",
+   "handle": "coffee_deguchi",
+   "url": "https://www.youtube.com/@coffee_deguchi",
+   "resolvedAt": "2026-12-28T07:20:15+09:00"
+  },
+  "利根さやな": {
+   "channelId": "UC4ygsKK2wmA7vUQsO-mjHWA",
+   "title": "利根さやなのとねちゃんねる",
+   "handle": "tonesayana",
+   "url": "https://www.youtube.com/@tonesayana",
+   "resolvedAt": "2026-12-28T07:20:18+09:00"
+  },
+  "星宮める": {
+   "channelId": "UCKDqNrK4wiVqm7pVIX3WTew",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCKDqNrK4wiVqm7pVIX3WTew",
+   "resolvedAt": "2026-12-28T07:20:20+09:00"
+  },
+  "東京妄想地図": {
+   "channelId": "UCwmOntJYiXMxyYPyipw202g",
+   "title": "東京妄想地図",
+   "handle": "momap",
+   "url": "https://www.youtube.com/@momap",
+   "resolvedAt": "2026-12-28T07:20:22+09:00"
+  },
+  "松山あおい": {
+   "channelId": "UCU1SKINOqn5EMqxF_8Z0MtQ",
+   "title": "松山あおい",
+   "handle": "matsuyamaaoi",
+   "url": "https://www.youtube.com/@matsuyamaaoi",
+   "resolvedAt": "2026-12-28T07:20:25+09:00"
+  },
+  "甘いものには毒がある": {
+   "channelId": "UC4VvCqDVUGzOHK_ea3Z0e9g",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC4VvCqDVUGzOHK_ea3Z0e9g",
+   "resolvedAt": "2026-12-28T07:20:27+09:00"
+  },
+  "私立恵比寿中学": {
+   "channelId": "UCQ6Br7m6vP61FZvjv4lwR5w",
+   "title": "私立恵比寿中学",
+   "handle": "ebichuSMEJ",
+   "url": "https://www.youtube.com/@ebichuSMEJ",
+   "resolvedAt": "2026-12-28T07:20:30+09:00"
+  },
+  "絶世のインペリアルドール": {
+   "channelId": "UCFC45hwKLtS82ILXT5JV8Kw",
+   "title": "絶世のインペリアルドール official",
+   "handle": "zepperi_official",
+   "url": "https://www.youtube.com/@zepperi_official",
+   "resolvedAt": "2026-12-28T07:20:34+09:00"
+  },
+  "遥か彼方": {
+   "channelId": "UCnn8PcpjrZVsLPS99N_V6cA",
+   "title": "遥か、彼方。【公式】",
+   "handle": "harukana_info",
+   "url": "https://www.youtube.com/@harukana_info",
+   "resolvedAt": "2026-12-28T07:20:37+09:00"
+  },
+  "anlucesugar": {
+   "channelId": "UCHQibi7cD8pTKLyagaPqjMA",
+   "title": null,
+   "handle": "AnluceSugar",
+   "url": "https://www.youtube.com/@AnluceSugar",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "syqsyq": {
+   "channelId": "UCHTC5IJjmJ9wkA4xd3VetxQ",
+   "title": "syqsyq Official",
+   "handle": "syqsyqinfo",
+   "url": "https://www.youtube.com/@syqsyqinfo",
+   "resolvedAt": "2026-12-28T07:21:03+09:00"
+  },
+  "ティアラボ": {
+   "channelId": "UCU3WgzTtxolJ86tGLOcuQXw",
+   "title": "株式会社ティアラボ",
+   "handle": "tialabo",
+   "url": "https://www.youtube.com/@tialabo",
+   "resolvedAt": "2026-12-28T07:21:06+09:00"
+  },
+  "新世界ギルドール": {
+   "channelId": "UCatWNx1a8_fqXPpQhH3wOeg",
+   "title": "新世界ギルドール",
+   "handle": "shinsekaguild",
+   "url": "https://www.youtube.com/@shinsekaguild",
+   "resolvedAt": "2026-12-28T07:21:08+09:00"
+  },
+  "碧の途中式": {
+   "channelId": "UCtqwHS1oY5fAVwPb1aXiQOg",
+   "title": "碧の途中式【公式】",
+   "handle": "aoshiki_info",
+   "url": "https://www.youtube.com/@aoshiki_info",
+   "resolvedAt": "2026-12-28T07:21:11+09:00"
+  },
+  "チルミチル": {
+   "channelId": "UCMsVGu88nAZ8WSaSstyfaTQ",
+   "title": "チルミチル",
+   "handle": "チルミチルSTAFF",
+   "url": "https://www.youtube.com/@%E3%83%81%E3%83%AB%E3%83%9F%E3%83%81%E3%83%ABSTAFF",
+   "resolvedAt": "2026-12-28T07:27:40+09:00"
+  },
+  "あまでじ": {
+   "channelId": "UCRRLibAbo10ulnJ-dZI5itg",
+   "title": "あまでじ",
+   "handle": "あまでじ",
+   "url": "https://www.youtube.com/@%E3%81%82%E3%81%BE%E3%81%A7%E3%81%98",
+   "resolvedAt": "2026-12-28T07:27:43+09:00"
+  },
+  "codexiii": {
+   "channelId": "UCMCbvuvZWYZVHrgA6auw-fA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCMCbvuvZWYZVHrgA6auw-fA",
+   "resolvedAt": "2026-12-28T07:27:45+09:00"
+  },
+  "freshcharm": {
+   "channelId": "UCgxhKVNO0OkMVDEtDw84Pqg",
+   "title": "FRESH CHARM",
+   "handle": "freshcharm",
+   "url": "https://www.youtube.com/@freshcharm",
+   "resolvedAt": "2026-12-28T07:27:47+09:00"
+  },
+  "kachidoki": {
+   "channelId": "UCU5OzKYCKq9VpI_IQUBDbvA",
+   "title": "KACHIDOKI【official】",
+   "handle": "kachidoki_0411",
+   "url": "https://www.youtube.com/@kachidoki_0411",
+   "resolvedAt": "2026-12-28T07:27:50+09:00"
+  },
+  "mixveil": {
+   "channelId": "UCLl27dW48GiojDqYVbu3auQ",
+   "title": "MixVeil / ミックスベール",
+   "handle": "MixVeil_official",
+   "url": "https://www.youtube.com/channel/UCLl27dW48GiojDqYVbu3auQ",
+   "resolvedAt": "2026-12-28T07:35:21+09:00"
+  },
+  "pediophobia": {
+   "channelId": "UCXxrljypJvu2imWurn0UL1Q",
+   "title": "PEDIOPHOBIA",
+   "handle": "pediophobia_official",
+   "url": "https://www.youtube.com/@pediophobia_official",
+   "resolvedAt": "2026-12-28T07:27:55+09:00"
+  },
+  "pixy": {
+   "channelId": "UCZU6KD96JWS89jQLuu7FhPQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCZU6KD96JWS89jQLuu7FhPQ",
+   "resolvedAt": "2026-12-28T07:27:56+09:00"
+  },
+  "quon": {
+   "channelId": "UC2UYs318TY2Xp3jcM0ONebg",
+   "title": "QUON",
+   "handle": "QUON-g1q",
+   "url": "https://www.youtube.com/@QUON-g1q",
+   "resolvedAt": "2026-12-28T07:27:59+09:00"
+  },
+  "rociena": {
+   "channelId": "UCAQYRMhnsu-sz9C0eXiwelQ",
+   "title": "Rociena",
+   "handle": "Rociena_VFMP",
+   "url": "https://www.youtube.com/@Rociena_VFMP",
+   "resolvedAt": "2026-12-28T07:28:01+09:00"
+  },
+  "sommeilsommeil": {
+   "channelId": "UCdJOpREwelJ8mEFShctUAwQ",
+   "title": null,
+   "handle": "swswrecords",
+   "url": "https://www.youtube.com/@swswrecords",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "アイドルキャリア": {
+   "channelId": "UCHN0fqquF31tAr35izWKRCA",
+   "title": "アイドルキャリア",
+   "handle": "idolcareer25",
+   "url": "https://www.youtube.com/@idolcareer25",
+   "resolvedAt": "2026-12-28T07:28:05+09:00"
+  },
+  "シークレットシャノワール": {
+   "channelId": "UCg6G0Nl1fS69eVvIMMmB8oQ",
+   "title": "シークレットシャノワール",
+   "handle": "secretchatnoir",
+   "url": "https://www.youtube.com/@secretchatnoir",
+   "resolvedAt": "2026-12-28T07:28:08+09:00"
+  },
+  "スターリットストーリー": {
+   "channelId": "UCoVRWNsXRljW8jtu3bGyFjQ",
+   "title": "baby bear PRODUCTION Channel",
+   "handle": "channel-babybearPRO",
+   "url": "https://www.youtube.com/@channel-babybearPRO",
+   "resolvedAt": "2026-12-28T07:28:10+09:00"
+  },
+  "惑星通信社": {
+   "channelId": "UCp8GurHEFYI0H6BtblCXzhw",
+   "title": null,
+   "handle": "wakuseitsushinsha",
+   "url": "https://www.youtube.com/@wakuseitsushinsha",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "美味しい水玉": {
+   "channelId": "UCBt-6g3lgiPsZhKod4p_j1g",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCBt-6g3lgiPsZhKod4p_j1g",
+   "resolvedAt": "2026-12-28T07:28:13+09:00"
+  },
+  "gimmegimme": {
+   "channelId": "UCLXjM1y3s_7I2HflUD5Wcqg",
+   "title": null,
+   "handle": "gimme_gimme_official",
+   "url": "https://www.youtube.com/@gimme_gimme_official",
+   "resolvedAt": "seed:2026-12-28T07:17:11+09:00"
+  },
+  "halopallete": {
+   "channelId": "UCxsjm5B_s2ucGNHt-BQrX8w",
+   "title": "HALO PALLETE CHANNEL",
+   "handle": "halopallete2347",
+   "url": "https://www.youtube.com/@halopallete2347",
+   "resolvedAt": "2026-12-28T07:28:18+09:00"
+  },
+  "katachu": {
+   "channelId": "UCnonqmCT7xPYqssTNhoEa3A",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCnonqmCT7xPYqssTNhoEa3A",
+   "resolvedAt": "2026-12-28T07:28:20+09:00"
+  },
+  "matemate": {
+   "channelId": "UCSpiGtGaGxcPOkgE-v9oKZA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCSpiGtGaGxcPOkgE-v9oKZA",
+   "resolvedAt": "2026-12-28T07:28:22+09:00"
+  },
+  "sakasama": {
+   "channelId": "UCo09nO9FBp-cbPXeHCbhAYA",
+   "title": "TRASH-UP!! RECORDS",
+   "handle": "trash-uprecords8553",
+   "url": "https://www.youtube.com/@trash-uprecords8553",
+   "resolvedAt": "2026-12-28T07:28:24+09:00"
+  },
+  "neoen": {
+   "channelId": "UCkjKNqT-17efND7E6Dbx4DQ",
+   "title": "neOen",
+   "handle": "neoen8519",
+   "url": "https://www.youtube.com/channel/UCkjKNqT-17efND7E6Dbx4DQ",
+   "resolvedAt": "2026-12-28T07:35:23+09:00"
+  },
+  "noveljunction": {
+   "channelId": "UCs5PBSi_hjYEZhILQssZZnw",
+   "title": "novel junction",
+   "handle": "noveljunction-jp",
+   "url": "https://www.youtube.com/@noveljunction-jp",
+   "resolvedAt": "2026-12-28T07:28:30+09:00"
+  },
+  "ビーバイユー": {
+   "channelId": "UChBMqrXOUzXx4YIjjCuJhCA",
+   "title": "ビーバイユー【公式チャンネル】",
+   "handle": "bebyu_official",
+   "url": "https://www.youtube.com/@bebyu_official",
+   "resolvedAt": "2026-12-28T07:28:32+09:00"
+  },
+  "魔訶不思議変革者デスデス": {
+   "channelId": "UCdNa-aMJ3Fg1syTz4G--DXw",
+   "title": "魔訶不思議変革者-デスデス-",
+   "handle": "makahushigihenkakusha_desdes",
+   "url": "https://www.youtube.com/channel/UCdNa-aMJ3Fg1syTz4G--DXw",
+   "resolvedAt": "2026-12-28T07:35:25+09:00"
+  },
+  "onefive": {
+   "channelId": "UCMyvVqLsNun7sR_5Ca_ZqLQ",
+   "title": "@onefive",
+   "handle": "onefive",
+   "url": "https://www.youtube.com/channel/UCMyvVqLsNun7sR_5Ca_ZqLQ",
+   "resolvedAt": "2026-12-28T07:36:38+09:00"
+  },
+  "babblybubbly": {
+   "channelId": "UCjb1TDib76SU55Z3hHpGjEA",
+   "title": "BABBLY BUBBLY【公式】",
+   "handle": "babbly_bubbly",
+   "url": "https://www.youtube.com/@babbly_bubbly",
+   "resolvedAt": "2026-12-28T07:28:36+09:00"
+  },
+  "bnsi": {
+   "channelId": "UCYrq4D_W9zA8HBGWgmlN2zw",
+   "title": "BNSI",
+   "handle": "BNSI_official",
+   "url": "https://www.youtube.com/@BNSI_official",
+   "resolvedAt": "2026-12-28T07:28:39+09:00"
+  },
+  "cotei": {
+   "channelId": "UC7usNpxrKpz69GBMO_K3dfg",
+   "title": "CoTei_official",
+   "handle": "CoTei_official",
+   "url": "https://www.youtube.com/@CoTei_official",
+   "resolvedAt": "2026-12-28T07:28:42+09:00"
+  },
+  "fruitszipper": {
+   "channelId": "UCQG8tNnV4hKetLhMb4MopHQ",
+   "title": "FRUITS ZIPPER",
+   "handle": "fruitszipper3040",
+   "url": "https://www.youtube.com/@fruitszipper3040",
+   "resolvedAt": "2026-12-28T07:28:46+09:00"
+  },
+  "jewelgardensprout": {
+   "channelId": "UCF_5i7qgHQmLr4BB2JWBNfw",
+   "title": "ArcJewel Channel",
+   "handle": "arcjewel",
+   "url": "https://www.youtube.com/@arcjewel",
+   "resolvedAt": "2026-12-28T07:28:48+09:00"
+  },
+  "level7": {
+   "channelId": "UC7Wgwz6jt9eZs-WOC0cbi-w",
+   "title": "LEVEL7",
+   "handle": "level7540",
+   "url": "https://www.youtube.com/channel/UC7Wgwz6jt9eZs-WOC0cbi-w",
+   "resolvedAt": "2026-12-28T07:35:30+09:00"
+  },
+  "lilywonder": {
+   "channelId": "UCHhcXYeMnFMdotd7lUoRAUg",
+   "title": "Lily wonder【リリワン】オフィシャル",
+   "handle": "LW___official",
+   "url": "https://www.youtube.com/@LW___official",
+   "resolvedAt": "2026-12-28T07:28:53+09:00"
+  },
+  "marionetteinthemirror": {
+   "channelId": "UC763dVDE7kyi1lGWODHy0Sw",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC763dVDE7kyi1lGWODHy0Sw",
+   "resolvedAt": "2026-12-28T07:28:56+09:00"
+  },
+  "miis": {
+   "channelId": "UC6c2EnPFDKobkz5KZg3YZSg",
+   "title": "_info MiiS",
+   "handle": "_infomiis7757",
+   "url": "https://www.youtube.com/@_infomiis7757",
+   "resolvedAt": "2026-12-28T07:28:58+09:00"
+  },
+  "wqwq": {
+   "channelId": "UCAicxeaj4zBxR9YeA2U9zfw",
+   "title": "wqwq*ch（わくわくちゃんねる）",
+   "handle": "wqwqch33",
+   "url": "https://www.youtube.com/@wqwqch33",
+   "resolvedAt": "2026-12-28T07:29:00+09:00"
+  },
+  "ひなてん": {
+   "channelId": "UC_BE0Wt9PuvufQCDBanSnQA",
+   "title": "ひなてん!",
+   "handle": "hinaten2026",
+   "url": "https://www.youtube.com/@hinaten2026",
+   "resolvedAt": "2026-12-28T07:29:03+09:00"
+  },
+  "アタシノトリコ": {
+   "channelId": "UCayDE3V-is5g9CBjjOqsUgw",
+   "title": "アタシノトリコ",
+   "handle": "atashi_no_toriko",
+   "url": "https://www.youtube.com/@atashi_no_toriko",
+   "resolvedAt": "2026-12-28T07:29:06+09:00"
+  },
+  "ディアブルボア": {
+   "channelId": "UCtTg7uuTLOI1duWdwavsaBw",
+   "title": "ディアブルボア Official",
+   "handle": "diablevoix",
+   "url": "https://www.youtube.com/@diablevoix",
+   "resolvedAt": "2026-12-28T07:29:09+09:00"
+  },
+  "校庭カメラガールフュンフ": {
+   "channelId": "UCo2V-gGj1KA6YMAqFyWHwlQ",
+   "title": "TAPESTOK INC",
+   "handle": "tapestokinc4440",
+   "url": "https://www.youtube.com/@tapestokinc4440",
+   "resolvedAt": "2026-12-28T07:29:11+09:00"
+  },
+  "aliceumbra": {
+   "channelId": "UC0uCNWI7_APe4cW2XNEwGUg",
+   "title": "Alice umbra OFFICIAL YouTube CHANNEL",
+   "handle": "Alice-umbra",
+   "url": "https://www.youtube.com/channel/UC0uCNWI7_APe4cW2XNEwGUg",
+   "resolvedAt": "2026-12-28T07:35:33+09:00"
+  },
+  "candytune": {
+   "channelId": "UCU0PgOXf0lxzVxN2TLzMJkw",
+   "title": "CANDY TUNE",
+   "handle": "candy_tune",
+   "url": "https://www.youtube.com/@candy_tune",
+   "resolvedAt": "2026-12-28T07:29:19+09:00"
+  },
+  "cutiestreet": {
+   "channelId": "UChUWfEld8xHW9Z3upvB2ZDg",
+   "title": "りー🍒",
+   "handle": "cutiestreet",
+   "url": "https://www.youtube.com/@cutiestreet",
+   "resolvedAt": "2026-12-28T07:29:22+09:00"
+  },
+  "cortile": {
+   "channelId": "UCsCyRMiZDm69iKWcc3FlZWQ",
+   "title": "Cortile(コルティーレ)【公式】",
+   "handle": "ship_Cortile",
+   "url": "https://www.youtube.com/@ship_Cortile",
+   "resolvedAt": "2026-12-28T07:29:24+09:00"
+  },
+  "fore": {
+   "channelId": "UC7oBRA1nd476ydOlb5JwoLw",
+   "title": "Hi-Fi GIRLs PROJECT",
+   "handle": "hi-figirlsproject6690",
+   "url": "https://www.youtube.com/@hi-figirlsproject6690",
+   "resolvedAt": "2026-12-28T07:29:27+09:00"
+  },
+  "kittyz": {
+   "channelId": "UCmqpeM_IWzFKtZ27ZudPt3Q",
+   "title": "Kitty_z",
+   "handle": "Kitty_z_idol",
+   "url": "https://www.youtube.com/@Kitty_z_idol",
+   "resolvedAt": "2026-12-28T07:29:29+09:00"
+  },
+  "lielilie": {
+   "channelId": "UCfNjrILEZC6sogkPF1r6hVw",
+   "title": "LIE LILIE",
+   "handle": "LIELILIEOFFCIAL",
+   "url": "https://www.youtube.com/@LIELILIEOFFCIAL",
+   "resolvedAt": "2026-12-28T07:29:32+09:00"
+  },
+  "palecrow": {
+   "channelId": "UCul9YPq7gDxtQ6d43rSzoXA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCul9YPq7gDxtQ6d43rSzoXA",
+   "resolvedAt": "2026-12-28T07:29:33+09:00"
+  },
+  "poupe2": {
+   "channelId": "UCVVRJBNi_BJJwWbV6jx2sbw",
+   "title": "ぷぺちゅーぶ【Poupée ²  -プペ・ドゥ-】",
+   "handle": "Poupée2-official",
+   "url": "https://www.youtube.com/@Poup%C3%A9e2-official",
+   "resolvedAt": "2026-12-28T07:29:36+09:00"
+  },
+  "sweetsteady": {
+   "channelId": "UC5s_kUbxX3P1q6lmDgygD-w",
+   "title": "SWEET STEADY ",
+   "handle": "SWEET_STEADY",
+   "url": "https://www.youtube.com/@SWEET_STEADY",
+   "resolvedAt": "2026-12-28T07:29:38+09:00"
+  },
+  "straightangeli": {
+   "channelId": "UCcprGwaT3XcN7auA1LHFwfA",
+   "title": "Straight Angeli",
+   "handle": "straight_angeli_official",
+   "url": "https://www.youtube.com/@straight_angeli_official",
+   "resolvedAt": "2026-12-28T07:29:41+09:00"
+  },
+  "firstcrush": {
+   "channelId": "UC5kRy8yWCtJIx3_s4FFKCdw",
+   "title": "first crush 【ファーストクラッシュ】",
+   "handle": "firstcrush-c3m",
+   "url": "https://www.youtube.com/@firstcrush-c3m",
+   "resolvedAt": "2026-12-28T07:29:43+09:00"
+  },
+  "fishbowl": {
+   "channelId": "UCSiCuHHcs4g4Tjofd5Ha_rw",
+   "title": "fishbowl official",
+   "handle": "fishbowlofficial",
+   "url": "https://www.youtube.com/@fishbowlofficial",
+   "resolvedAt": "2026-12-28T07:29:46+09:00"
+  },
+  "めろん畑agogo": {
+   "channelId": "UCEaP6AKsJNsNWl7r5N7SP3Q",
+   "title": "【GOLLIPOP RECORD】ゴリポップレコード",
+   "handle": "GOLLIPOPRECORD",
+   "url": "https://www.youtube.com/@GOLLIPOPRECORD",
+   "resolvedAt": "2026-12-28T07:29:48+09:00"
+  },
+  "ゑんら": {
+   "channelId": "UCSHcJ25cz2HIhROA9DJhOqw",
+   "title": "ゑんら【公式】",
+   "handle": "wyenra",
+   "url": "https://www.youtube.com/@wyenra",
+   "resolvedAt": "2026-12-28T07:29:52+09:00"
+  },
+  "ウルトラめっちゃ凄く良いグループ": {
+   "channelId": "UC5PBnSG7C0WXp5gjd4bzKtw",
+   "title": "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.",
+   "handle": "ULTRAMAN_OFFICIAL",
+   "url": "https://www.youtube.com/@ULTRAMAN_OFFICIAL",
+   "resolvedAt": "2026-12-28T07:29:54+09:00"
+  },
+  "オトメルキュール": {
+   "channelId": "UC-Y78TdMY5bmCAQlqg_SLmw",
+   "title": "オトメルキュール【公式】",
+   "handle": "otomercure",
+   "url": "https://www.youtube.com/@otomercure",
+   "resolvedAt": "2026-12-28T07:29:56+09:00"
+  },
+  "タイトル未定": {
+   "channelId": "UC1fRlWOdPTEFNJdNGJMbslA",
+   "title": "タイトル未定",
+   "handle": "MiteiTitle",
+   "url": "https://www.youtube.com/@MiteiTitle",
+   "resolvedAt": "2026-12-28T07:29:58+09:00"
+  },
+  "チキータ": {
+   "channelId": "UCWO2yxM-K1nQXT8_KFZ76sw",
+   "title": "チキータ",
+   "handle": "cheeky_chiquita",
+   "url": "https://www.youtube.com/@cheeky_chiquita",
+   "resolvedAt": "2026-12-28T07:30:01+09:00"
+  },
+  "一凛": {
+   "channelId": "UCq-StgVWdYtyzmUnHQ82ojQ",
+   "title": "一凛のゲーム女子道",
+   "handle": "gamegirlrin",
+   "url": "https://www.youtube.com/@gamegirlrin",
+   "resolvedAt": "2026-12-28T07:30:04+09:00"
+  },
+  "代木女子音楽院": {
+   "channelId": "UCy1JbObHqadGCDs77490Uvg",
+   "title": "代々木女子音楽院",
+   "handle": "代々木女子音楽院",
+   "url": "https://www.youtube.com/channel/UCy1JbObHqadGCDs77490Uvg",
+   "resolvedAt": "2026-12-28T07:35:35+09:00"
+  },
+  "残響のリフレイン": {
+   "channelId": "UCIPP-Qf9pWVJkwT1U1kPEkw",
+   "title": "残響のリフレイン",
+   "handle": "zankyorefrain",
+   "url": "https://www.youtube.com/@zankyorefrain",
+   "resolvedAt": "2026-12-28T07:30:12+09:00"
+  },
+  "きゅんぱに": {
+   "channelId": "UCAUBed3bJl7daOe0puYjang",
+   "title": "きゅんぱに!公式チャンネル",
+   "handle": "kyunpani",
+   "url": "https://www.youtube.com/@kyunpani",
+   "resolvedAt": "2026-12-28T07:30:14+09:00"
+  },
+  "chickenblowtheidol": {
+   "channelId": "UCPgGpxJq_YEeCwUwgtUtnow",
+   "title": "【official】CHICKEN BLOW THE IDOL",
+   "handle": "CHICKEN_BLOW_THE_IDOL",
+   "url": "https://www.youtube.com/@CHICKEN_BLOW_THE_IDOL",
+   "resolvedAt": "2026-12-28T07:30:16+09:00"
+  },
+  "cion": {
+   "channelId": "UCsmltmzg2pMPy8hBeMlldfQ",
+   "title": "CiON official YouTube Channel",
+   "handle": "C_ON_official",
+   "url": "https://www.youtube.com/@C_ON_official",
+   "resolvedAt": "2026-12-28T07:30:19+09:00"
+  },
+  "missmynotes": {
+   "channelId": "UCNIDArdObjl2rmMOZpXKpqA",
+   "title": "MISS MY NOTES",
+   "handle": "MISSMYNOTES",
+   "url": "https://www.youtube.com/@MISSMYNOTES",
+   "resolvedAt": "2026-12-28T07:30:22+09:00"
+  },
+  "rege": {
+   "channelId": "UCcaYtLUdr7cWjErjUL4Q7lQ",
+   "title": "RE-GE(リージェ)",
+   "handle": "rege__official",
+   "url": "https://www.youtube.com/@rege__official",
+   "resolvedAt": "2026-12-28T07:30:25+09:00"
+  },
+  "wondaria": {
+   "channelId": "UCQXx2OQeCUImD5vsFtIMH0Q",
+   "title": "WONDARIA",
+   "handle": "wondaria_info",
+   "url": "https://www.youtube.com/@wondaria_info",
+   "resolvedAt": "2026-12-28T07:30:27+09:00"
+  },
+  "iris": {
+   "channelId": "UCi6z7BymHrLuUSr9bLK3T-Q",
+   "title": "i☆Ris 公式チャンネル",
+   "handle": "irisofficialchannel",
+   "url": "https://www.youtube.com/@irisofficialchannel",
+   "resolvedAt": "2026-12-28T07:30:31+09:00"
+  },
+  "きゅんきゅんぷりえーる": {
+   "channelId": "UC-M5zWc-uzXRvUbwrpuJd3w",
+   "title": "きゅんきゅん♡ぷりえーる",
+   "handle": "KCIG_Project",
+   "url": "https://www.youtube.com/@KCIG_Project",
+   "resolvedAt": "2026-12-28T07:30:34+09:00"
+  },
+  "すごいバンド名にしたかった": {
+   "channelId": "UC2V3tKwQrw4-l7NSaQoetLw",
+   "title": "すごいバンド名にしたかった。",
+   "handle": "すごいバンド名にしたかった",
+   "url": "https://www.youtube.com/channel/UC2V3tKwQrw4-l7NSaQoetLw",
+   "resolvedAt": "2026-12-28T07:35:37+09:00"
+  },
+  "エレクトリックリボン": {
+   "channelId": "UCv5MWGRixmwfG6j5Nf27XkQ",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCv5MWGRixmwfG6j5Nf27XkQ",
+   "resolvedAt": "2026-12-28T07:30:37+09:00"
+  },
+  "ハイシーユース": {
+   "channelId": "UC64fqizdaISZFRUQvH2XXcg",
+   "title": "ハイシープロダクション",
+   "handle": "production_hns",
+   "url": "https://www.youtube.com/@production_hns",
+   "resolvedAt": "2026-12-28T07:30:40+09:00"
+  },
+  "ワタシは雨": {
+   "channelId": "UCnOID1-SUBPLKQKlvlIEQ7g",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCnOID1-SUBPLKQKlvlIEQ7g",
+   "resolvedAt": "2026-12-28T07:30:43+09:00"
+  },
+  "姫事絶対値": {
+   "channelId": "UCtUD4cjKfbWYnKasss9UaJg",
+   "title": "HIMEGOTOZETTAICHI姫事絶対値",
+   "handle": "himegotozettaichi",
+   "url": "https://www.youtube.com/@himegotozettaichi",
+   "resolvedAt": "2026-12-28T07:30:45+09:00"
+  },
+  "愛探眼影": {
+   "channelId": "UCJOM7I8PSv3x-pxDy1hJzUg",
+   "title": "愛探眼影",
+   "handle": "aisagasu_es",
+   "url": "https://www.youtube.com/@aisagasu_es",
+   "resolvedAt": "2026-12-28T07:30:49+09:00"
+  },
+  "成瀬瑛美": {
+   "channelId": "UCUZD1m9TozXJR0YLI3trPhw",
+   "title": "マキシマムえいたそチャンネル",
+   "handle": "eitaso",
+   "url": "https://www.youtube.com/@eitaso",
+   "resolvedAt": "2026-12-28T07:30:51+09:00"
+  },
+  "8angel": {
+   "channelId": "UCZ639BBrHWcj-RCoNi0LLFg",
+   "title": "SKYZ PROMOTION",
+   "handle": "skyzpromotion7880",
+   "url": "https://www.youtube.com/channel/UCZ639BBrHWcj-RCoNi0LLFg",
+   "resolvedAt": "2026-12-28T07:35:39+09:00"
+  },
+  "beyooooonds": {
+   "channelId": "UCE5GP4BHm2EJx4xyxBVSLlg",
+   "title": "BEYOOOOONDS",
+   "handle": null,
+   "url": "https://www.youtube.com/c/beyooooonds",
+   "resolvedAt": "2026-12-28T07:31:00+09:00"
+  },
+  "brokenbythescream": {
+   "channelId": "UCwlS2fIivj-8g8Tk4dg7Fgw",
+   "title": "Broken By The Scream",
+   "handle": "BrokenByTheScream",
+   "url": "https://www.youtube.com/@BrokenByTheScream",
+   "resolvedAt": "2026-12-28T07:31:03+09:00"
+  },
+  "fairylogue": {
+   "channelId": "UC-b8dTue1zHWZPQq9ZjDgdg",
+   "title": "Fairy Logue",
+   "handle": "fairy_logue",
+   "url": "https://www.youtube.com/@fairy_logue",
+   "resolvedAt": "2026-12-28T07:31:05+09:00"
+  },
+  "ill": {
+   "channelId": "UC47B0thAPPlVO7HZ-TH722Q",
+   "title": "いるちゃんのおうち",
+   "handle": "Ill-chan",
+   "url": "https://www.youtube.com/@Ill-chan",
+   "resolvedAt": "2026-12-28T07:31:07+09:00"
+  },
+  "juicejuice": {
+   "channelId": "UC6FadPgGviUcq6VQ0CEJqdQ",
+   "title": "Juice=Juice",
+   "handle": "juicejuice",
+   "url": "https://www.youtube.com/user/juicejuicechannel",
+   "resolvedAt": "2026-12-28T07:31:11+09:00"
+  },
+  "kazalin": {
+   "channelId": "UCF_r5W28Y8HSZXsNwQlFtmQ",
+   "title": "【KAZALIN】 official YouTube channel",
+   "handle": "kazalincomrized",
+   "url": "https://www.youtube.com/@kazalincomrized",
+   "resolvedAt": "2026-12-28T07:31:14+09:00"
+  },
+  "lexarir": {
+   "channelId": "UCZypYRdubxiXFyZZmoKpkCg",
+   "title": "モニベル チャンネル",
+   "handle": "morningbell39",
+   "url": "https://www.youtube.com/@morningbell39",
+   "resolvedAt": "2026-12-28T07:31:16+09:00"
+  },
+  "lumicherie": {
+   "channelId": "UCSaC2eCcNBzcNJsd6Y9I_jw",
+   "title": "Lumi Cherie(ルミシェリー)公式チャンネル",
+   "handle": "lumi_cherie_group",
+   "url": "https://www.youtube.com/@lumi_cherie_group",
+   "resolvedAt": "2026-12-28T07:31:19+09:00"
+  },
+  "ma7mel": {
+   "channelId": "UCTmpkWkjTVpGpFFmNpYCf9A",
+   "title": "MA7 MEL",
+   "handle": "ma7mel40",
+   "url": "https://www.youtube.com/@ma7mel40",
+   "resolvedAt": "2026-12-28T07:31:22+09:00"
+  },
+  "sophialamode": {
+   "channelId": "UCMbF0q515rNIgc9jQsUhPLQ",
+   "title": "Sophià la Mode 公式YouTube",
+   "handle": "SophialaMode",
+   "url": "https://www.youtube.com/@SophialaMode",
+   "resolvedAt": "2026-12-28T07:31:24+09:00"
+  },
+  "sophilamode": {
+   "channelId": "UCMbF0q515rNIgc9jQsUhPLQ",
+   "title": "Sophià la Mode 公式YouTube",
+   "handle": "SophialaMode",
+   "url": "https://www.youtube.com/@SophialaMode",
+   "resolvedAt": "2026-12-28T07:31:24+09:00"
+  },
+  "spiralia": {
+   "channelId": "UCsnkWOt69VM91wsJAAQtFhw",
+   "title": "spiralia",
+   "handle": "spiralia.official",
+   "url": "https://www.youtube.com/@spiralia.official",
+   "resolvedAt": "2026-12-28T07:31:29+09:00"
+  },
+  "me": {
+   "channelId": "UCBmvHfXdGCvi_b6lFeU-E1Q",
+   "title": "NOT EQUAL ME ノットイコールミー 公式チャンネル",
+   "handle": "notequalme6632",
+   "url": "https://www.youtube.com/channel/UCBmvHfXdGCvi_b6lFeU-E1Q",
+   "resolvedAt": "2026-12-28T07:35:42+09:00"
+  },
+  "あまりりす": {
+   "channelId": "UCJH7pWX2S1PO06gW2MqgFJQ",
+   "title": "あまりりすch",
+   "handle": "amaryllis_idol",
+   "url": "https://www.youtube.com/@amaryllis_idol",
+   "resolvedAt": "2026-12-28T07:31:36+09:00"
+  },
+  "さよならステイチューン": {
+   "channelId": "UC2rA1MW7Jyymxb_uPfQtJFg",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC2rA1MW7Jyymxb_uPfQtJFg",
+   "resolvedAt": "2026-12-28T07:31:38+09:00"
+  },
+  "つばきファクトリー": {
+   "channelId": "UCXTsCXNGHmePgo3a47hnsAA",
+   "title": "つばきファクトリー",
+   "handle": "tsubakifactory",
+   "url": "https://www.youtube.com/c/tsubakifactory",
+   "resolvedAt": "2026-12-28T07:31:41+09:00"
+  },
+  "はれしょんのっとひっと": {
+   "channelId": "UCG1ezSojNAIDbL7skwuv86g",
+   "title": "はれのひ公式",
+   "handle": "HARENOHI_xxx",
+   "url": "https://www.youtube.com/@HARENOHI_xxx",
+   "resolvedAt": "2026-12-28T07:32:03+09:00"
+  },
+  "ゆいざらす": {
+   "channelId": "UCKGaVGa0KA0ht_-ZXfBTqsA",
+   "title": "ゆいざらす公式",
+   "handle": "yuisrus",
+   "url": "https://www.youtube.com/@yuisrus",
+   "resolvedAt": "2026-12-28T07:32:05+09:00"
+  },
+  "アプセルフ": {
+   "channelId": "UCgvcOOUIHQIAVMmIhtuOWug",
+   "title": "アプセルフ【公式】",
+   "handle": "apselfjp",
+   "url": "https://www.youtube.com/@apselfjp",
+   "resolvedAt": "2026-12-28T07:32:08+09:00"
+  },
+  "ニコニコlovers": {
+   "channelId": "UCKQ-kz1k0D0-8mcHrvY7QQw",
+   "title": "ニコニコアイドル",
+   "handle": "sppidolproject4760",
+   "url": "https://www.youtube.com/@sppidolproject4760",
+   "resolvedAt": "2026-12-28T07:32:11+09:00"
+  },
+  "バブロス": {
+   "channelId": "UCJOJkodL1x-4VuD1LEM7a_A",
+   "title": "バブロス(BubRoS.W.A.T)",
+   "handle": "bubroswat",
+   "url": "https://www.youtube.com/@bubroswat",
+   "resolvedAt": "2026-12-28T07:32:14+09:00"
+  },
+  "ラビットビット": {
+   "channelId": "UC27fxJNg02MfJnTvt3ihlhA",
+   "title": "ラビットビット",
+   "handle": "rabbitbit2022",
+   "url": "https://www.youtube.com/@rabbitbit2022",
+   "resolvedAt": "2026-12-28T07:32:16+09:00"
+  },
+  "上月せれな": {
+   "channelId": "UCSLu9VKeh3-BgJrYhZxrX8w",
+   "title": "上月せれな（せれちゅ）",
+   "handle": "上月せれなせれちゅ",
+   "url": "https://www.youtube.com/channel/UCSLu9VKeh3-BgJrYhZxrX8w",
+   "resolvedAt": "2026-12-28T07:35:47+09:00"
+  },
+  "乃木坂46": {
+   "channelId": "UCUzpZpX2wRYOk3J8QTFGxDg",
+   "title": "乃木坂46 OFFICIAL YouTube CHANNEL",
+   "handle": "nogizaka46SMEJ",
+   "url": "https://www.youtube.com/user/nogizaka46SMEJ",
+   "resolvedAt": "2026-12-28T07:32:22+09:00"
+  },
+  "再生のルクトゥミー": {
+   "channelId": "UCMnTsaycnYepGSAKOgJipIg",
+   "title": "再生のルクトゥミー公式チャンネル",
+   "handle": "ltm_official",
+   "url": "https://www.youtube.com/@ltm_official",
+   "resolvedAt": "2026-12-28T07:32:25+09:00"
+  },
+  "唯美人形": {
+   "channelId": "UCGqtdN5MGTUbODO-LVELRLQ",
+   "title": "唯美人形 yubiningyou",
+   "handle": "yubiningyou",
+   "url": "https://www.youtube.com/@yubiningyou",
+   "resolvedAt": "2026-12-28T07:32:27+09:00"
+  },
+  "小日向由衣": {
+   "channelId": "UCuFvJl9Uej2uqbn4YMJiT1w",
+   "title": "小日向由衣公式チャンネル",
+   "handle": "kohinatayui",
+   "url": "https://www.youtube.com/@kohinatayui",
+   "resolvedAt": "2026-12-28T07:32:30+09:00"
+  },
+  "幾星霜を彷徨った君と希望を翳して": {
+   "channelId": "UCyuxE7t0nYdYlbIwmIZZUqg",
+   "title": "幾星霜を彷徨った君と希望を翳して。-キミカザ-【公式】",
+   "handle": "kimisaga_idol",
+   "url": "https://www.youtube.com/@kimisaga_idol",
+   "resolvedAt": "2026-12-28T07:32:33+09:00"
+  },
+  "水木春花": {
+   "channelId": "UCbFwiudcadu-K-lOQYzm0pQ",
+   "title": "はるまし",
+   "handle": "harumashi",
+   "url": "https://www.youtube.com/@harumashi",
+   "resolvedAt": "2026-12-28T07:32:35+09:00"
+  },
+  "異世界アイドルパラレルパレード": {
+   "channelId": "UC2QTvn5Y1C0o2mlTtReu2MQ",
+   "title": "異世界アイドル☆パラレルパレード",
+   "handle": "isekai_para",
+   "url": "https://www.youtube.com/@isekai_para",
+   "resolvedAt": "2026-12-28T07:32:38+09:00"
+  },
+  "londonblue": {
+   "channelId": "UCLDNqhBFrO-PdmxTWXjQmBQ",
+   "title": "LONDON BLUE 公式チャンネル",
+   "handle": "londonblue8435",
+   "url": "https://www.youtube.com/@londonblue8435",
+   "resolvedAt": "2026-12-28T07:32:40+09:00"
+  },
+  "missmercy": {
+   "channelId": "UCbArTAvm5ldTLlCE3qyUs3g",
+   "title": "MISS MERCY",
+   "handle": "missmercyofficial",
+   "url": "https://www.youtube.com/@missmercyofficial",
+   "resolvedAt": "2026-12-28T07:32:43+09:00"
+  },
+  "mesia": {
+   "channelId": "UC8ni22nG1_TtmH1S6RMAeNA",
+   "title": "Mesia公式チャンネル",
+   "handle": "mesia-ch",
+   "url": "https://www.youtube.com/@mesia-ch",
+   "resolvedAt": "2026-12-28T07:32:46+09:00"
+  },
+  "upupnewageネオアゲ": {
+   "channelId": "UCw4cX6lDFXOSLuw7rBLn9MQ",
+   "title": "ネオアゲ",
+   "handle": "UPUPGIRLS_NEWAGE",
+   "url": "https://www.youtube.com/@UPUPGIRLS_NEWAGE",
+   "resolvedAt": "2026-12-28T07:32:49+09:00"
+  },
+  "xteen": {
+   "channelId": "UC-ZVJCAKqXefBSS0PjTXEHA",
+   "title": "XTEEN OFFICIAL",
+   "handle": "XTEENOFFICIAL",
+   "url": "https://www.youtube.com/@XTEENOFFICIAL",
+   "resolvedAt": "2026-12-28T07:32:52+09:00"
+  },
+  "embellir": {
+   "channelId": "UCXSOD7OMF9fSo13zSc0BZKQ",
+   "title": "embellir公式",
+   "handle": "embellir公式アカウント",
+   "url": "https://www.youtube.com/@embellir%E5%85%AC%E5%BC%8F%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88",
+   "resolvedAt": "2026-12-28T07:32:54+09:00"
+  },
+  "joy": {
+   "channelId": "UC_qmQbqvW6UES3NT780l2Pg",
+   "title": "NEARLY EQUAL JOY ニアリーイコールジョイ 公式チャンネル",
+   "handle": "nearlyequaljoy5843",
+   "url": "https://www.youtube.com/channel/UC_qmQbqvW6UES3NT780l2Pg",
+   "resolvedAt": "2026-12-28T07:35:50+09:00"
+  },
+  "あもるてぃえ": {
+   "channelId": "UCDmwaQ91y1W4F30nJtQnNXw",
+   "title": "あもるてぃえ",
+   "handle": "あもるてぃえ",
+   "url": "https://www.youtube.com/@%E3%81%82%E3%82%82%E3%82%8B%E3%81%A6%E3%81%83%E3%81%88",
+   "resolvedAt": "2026-12-28T07:33:02+09:00"
+  },
+  "まかろんぱぁてぃ": {
+   "channelId": "UC02Zeu7vQa_Fg63N_miFaeg",
+   "title": "まかろんぱぁてぃ公式",
+   "handle": "macaronpartyOO",
+   "url": "https://www.youtube.com/@macaronpartyOO",
+   "resolvedAt": "2026-12-28T07:33:04+09:00"
+  },
+  "僕が見たかった青空": {
+   "channelId": "UC-_iQWdEZY66nGGaHH0Ygmg",
+   "title": "僕が見たかった青空",
+   "handle": "BOKUAO_official",
+   "url": "https://www.youtube.com/@BOKUAO_official",
+   "resolvedAt": "2026-12-28T07:33:07+09:00"
+  },
+  "残響カノン": {
+   "channelId": "UCxCUP_HnpIveVMlndsKXQcA",
+   "title": "残響カノン",
+   "handle": "kanon_zankyo",
+   "url": "https://www.youtube.com/@kanon_zankyo",
+   "resolvedAt": "2026-12-28T07:33:10+09:00"
+  },
+  "気まぐれモンスター": {
+   "channelId": "UCEvNJIA6OprEEwcvuy4TBcA",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UCEvNJIA6OprEEwcvuy4TBcA",
+   "resolvedAt": "2026-12-28T07:33:11+09:00"
+  },
+  "超ときめき宣伝部": {
+   "channelId": "UCPO-HYS3fdDIKlMMgpcCzdg",
+   "title": "超ときめき♡宣伝部 OFFICIAL Channel",
+   "handle": "TOKISEN",
+   "url": "https://www.youtube.com/@TOKISEN",
+   "resolvedAt": "2026-12-28T07:33:15+09:00"
+  },
+  "門松桃永": {
+   "channelId": "UCnFtrGUjhX28_nXFqMj6ytg",
+   "title": "門松桃永 official Youtubeチャンネル",
+   "handle": "officialyoutube5062",
+   "url": "https://www.youtube.com/@officialyoutube5062",
+   "resolvedAt": "2026-12-28T07:33:18+09:00"
+  },
+  "milinehearts": {
+   "channelId": "UCHcpZ6cByEjvdkGPk_UuKtg",
+   "title": "Mi'Line Hearts",
+   "handle": "MiLineHearts",
+   "url": "https://www.youtube.com/@MiLineHearts",
+   "resolvedAt": "2026-12-28T07:33:20+09:00"
+  },
+  "florerisa": {
+   "channelId": "UCz3nSwCm5ucfsrF7BrEdGwg",
+   "title": "ペパーミント",
+   "handle": "florerisa",
+   "url": "https://www.youtube.com/@florerisa",
+   "resolvedAt": "2026-12-28T07:33:23+09:00"
+  },
+  "thetraintrains": {
+   "channelId": "UCwu43W6-1UayvrklI5CDNUQ",
+   "title": "THE TRAINTRAINS",
+   "handle": "THETRAINTRAINS",
+   "url": "https://www.youtube.com/channel/UCwu43W6-1UayvrklI5CDNUQ",
+   "resolvedAt": "2026-12-28T07:35:54+09:00"
+  },
+  "ベロティカ": {
+   "channelId": "UCylV-56N0GPMFSgIiNEREhQ",
+   "title": "べロティカ オフィシャル",
+   "handle": "verotica_info",
+   "url": "https://www.youtube.com/@verotica_info",
+   "resolvedAt": "2026-12-28T07:33:30+09:00"
+  },
+  "rizz": {
+   "channelId": "UCrgUlr_lsfAmXmxkjszppXg",
+   "title": "RIZZ official",
+   "handle": "RIZZ_info_official",
+   "url": "https://www.youtube.com/channel/UCrgUlr_lsfAmXmxkjszppXg",
+   "resolvedAt": "2026-12-28T07:35:56+09:00"
+  },
+  "undedog": {
+   "channelId": "UCs4SxQRAV-xRNrx8sIhU_cQ",
+   "title": "UNDEЯ DOG",
+   "handle": "underdog-official",
+   "url": "https://www.youtube.com/channel/UCs4SxQRAV-xRNrx8sIhU_cQ",
+   "resolvedAt": "2026-12-28T07:35:58+09:00"
+  },
+  "dearkiss": {
+   "channelId": "UC4_gmuEtmdgWd9Lgud7HEwg",
+   "title": "DEAR KISS",
+   "handle": "dearkiss",
+   "url": "https://www.youtube.com/@dearkiss",
+   "resolvedAt": "2026-12-28T07:33:37+09:00"
+  },
+  "夢喰neon": {
+   "channelId": "UCZAKqq3qh9ltXFsWi4akQfw",
+   "title": "放課後NEON【夢喰NEON】",
+   "handle": "neonneon8747",
+   "url": "https://www.youtube.com/channel/UCZAKqq3qh9ltXFsWi4akQfw",
+   "resolvedAt": "2026-12-28T07:36:00+09:00"
+  },
+  "mozu": {
+   "channelId": "UCZoeaz6c0qNlS_BNBhBD2wQ",
+   "title": "MØZU (MØZU Official YouTube)",
+   "handle": "MØZU-iDOL",
+   "url": "https://www.youtube.com/@MOZU-iDOL",
+   "resolvedAt": "2026-12-28T07:33:43+09:00"
+  },
+  "nicorarayark": {
+   "channelId": "UC-5JNPGDTDH-q5NiK0mWVUg",
+   "title": "nicora ray ark",
+   "handle": "nicorarayark",
+   "url": "https://www.youtube.com/@nicorarayark",
+   "resolvedAt": "2026-12-28T07:33:46+09:00"
+  },
+  "firstdream": {
+   "channelId": "UCjJz7P2q6i9HImgSzdG4fPg",
+   "title": "FIRST DREAM",
+   "handle": "FIRSTDREAM2025",
+   "url": "https://www.youtube.com/channel/UCjJz7P2q6i9HImgSzdG4fPg",
+   "resolvedAt": "2026-12-28T07:36:04+09:00"
+  },
+  "anew": {
+   "channelId": "UC2sWu7a1GxMk_JnKmurJrNg",
+   "title": "anew",
+   "handle": "anew9608",
+   "url": "https://www.youtube.com/@anew9608",
+   "resolvedAt": "2026-12-28T07:33:52+09:00"
+  },
+  "bae3": {
+   "channelId": "UCnl_FuPEY4FATJFhFI-Nlpg",
+   "title": "bae3 official",
+   "handle": "bae3official",
+   "url": "https://www.youtube.com/@bae3official",
+   "resolvedAt": "2026-12-28T07:33:54+09:00"
+  },
+  "憑依中毒シャーマンホリック": {
+   "channelId": "UCKC6ZPtA2bij6yzu8fi3www",
+   "title": "憑依中毒-シャーマンホリック-",
+   "handle": "shaman_holic",
+   "url": "https://www.youtube.com/@shaman_holic",
+   "resolvedAt": "2026-12-28T07:33:56+09:00"
+  },
+  "推さめなら推させてみようホトトギス": {
+   "channelId": "UCK3ZyqPlhYwhRkUzgJ1-JYg",
+   "title": "推さぬなら推させてみようホトトギス",
+   "handle": "osahoto",
+   "url": "https://www.youtube.com/@osahoto",
+   "resolvedAt": "2026-12-28T07:33:59+09:00"
+  },
+  "特撮がるず": {
+   "channelId": "UCvRptJppXn8hiy0KUET5LAA",
+   "title": "【特撮がるず】きゃすみるアイドルプロジェクト",
+   "handle": "tokusatsu_girlz_official",
+   "url": "https://www.youtube.com/@tokusatsu_girlz_official",
+   "resolvedAt": "2026-12-28T07:34:01+09:00"
+  },
+  "bpm": {
+   "channelId": "UCVWJHDFkYwsAHGBebud6lxQ",
+   "title": "ドットビーピーエム Official Channel",
+   "handle": "dot_BPM",
+   "url": "https://www.youtube.com/channel/UCVWJHDFkYwsAHGBebud6lxQ",
+   "resolvedAt": "2026-12-28T07:36:06+09:00"
+  },
+  "mellow": {
+   "channelId": "UC72mPTp95b8M3yMFm0hCeUA",
+   "title": "Mellow公式ちゃんねる",
+   "handle": "mellow.ch0215",
+   "url": "https://www.youtube.com/@mellow.ch0215",
+   "resolvedAt": "2026-12-28T07:34:06+09:00"
+  },
+  "トクヒサレナ": {
+   "channelId": "UC4vkt3kFtcATWl4HYPZbktQ",
+   "title": "トクヒサレナ",
+   "handle": "renatokuhisa",
+   "url": "https://www.youtube.com/@renatokuhisa",
+   "resolvedAt": "2026-12-28T07:34:09+09:00"
+  },
+  "白色の1ページ": {
+   "channelId": "UCYqXs-w6S01APNicW2jtj0g",
+   "title": "白色ちゃんねる",
+   "handle": "hakushoku1",
+   "url": "https://www.youtube.com/@hakushoku1",
+   "resolvedAt": "2026-12-28T07:34:12+09:00"
+  },
+  "みみっchu": {
+   "channelId": "UC7GtMvV22fdZx8y7bTweROw",
+   "title": null,
+   "handle": null,
+   "url": "https://www.youtube.com/channel/UC7GtMvV22fdZx8y7bTweROw",
+   "resolvedAt": "2026-12-28T07:34:13+09:00"
+  }
+ },
+ "checkedAt": {
+  "paramilia": "2026-12-28T07:17:11+09:00",
+  "ふぁんたす": "2026-12-28T07:17:12+09:00",
+  "lpara": "2026-12-28T07:17:14+09:00",
+  "ふぇありーているず": "2026-12-28T07:17:15+09:00",
+  "morpho": "2026-12-28T07:17:19+09:00",
+  "あいすくりーむぱれっと": "2026-12-28T07:17:21+09:00",
+  "花木みなと": "2026-12-28T07:17:23+09:00",
+  "ジューロック": "2026-12-28T07:17:26+09:00",
+  "alonys": "2026-12-28T07:17:28+09:00",
+  "adfiction": "2026-12-28T07:17:30+09:00",
+  "greennote": "2026-12-28T07:17:32+09:00",
+  "himement": "2026-12-28T07:17:34+09:00",
+  "sqrrl": "2026-12-28T07:17:37+09:00",
+  "suzuha": "2026-12-28T07:17:38+09:00",
+  "シャニムニパレード": "2026-12-28T07:17:41+09:00",
+  "有栖川雛姫": "2026-12-28T07:17:43+09:00",
+  "澪・モンスター": "2026-12-28T07:17:46+09:00",
+  "lonely23": "2026-12-28T07:17:48+09:00",
+  "異次元ポケットドール": "2026-12-28T07:17:49+09:00",
+  "美味しい贖罪": "2026-12-28T07:17:51+09:00",
+  "momentcollection": "2026-12-28T07:17:53+09:00",
+  "logyou": "2026-12-28T07:17:55+09:00",
+  "会心ノ一撃": "2026-12-28T07:18:22+09:00",
+  "lionnetgirl": "2026-12-28T07:18:24+09:00",
+  "pikorabbit": "2026-12-28T07:18:25+09:00",
+  "strawberryfeatherstar": "2026-12-28T07:18:28+09:00",
+  "undo": "2026-12-28T07:18:30+09:00",
+  "buddhatokyo": "2026-12-28T07:18:33+09:00",
+  "ミライズ": "2026-12-28T07:18:35+09:00",
+  "youshow": "2026-12-28T07:18:36+09:00",
+  "chocolamie": "2026-12-28T07:18:39+09:00",
+  "フィルフェリーチェ": "2026-12-28T07:18:41+09:00",
+  "リボンクロック": "2026-12-28T07:18:42+09:00",
+  "blueregret": "2026-12-28T07:18:45+09:00",
+  "tuberose": "2026-12-28T07:18:47+09:00",
+  "なないろパンダちゃん": "2026-12-28T07:18:49+09:00",
+  "にちようびのきしかいせい": "2026-12-28T07:18:51+09:00",
+  "道玄坂69": "2026-12-28T07:19:14+09:00",
+  "cun": "2026-12-28T07:19:15+09:00",
+  "itieto": "2026-12-28T07:19:18+09:00",
+  "summerrocket": "2026-12-28T07:19:20+09:00",
+  "sepiacode": "2026-12-28T07:19:21+09:00",
+  "zuttomotto": "2026-12-28T07:19:23+09:00",
+  "bkmrk": "2026-12-28T07:19:29+09:00",
+  "idoress": "2026-12-28T07:19:31+09:00",
+  "thenulls": "2026-12-28T07:19:33+09:00",
+  "あいらしっく": "2026-12-28T07:19:35+09:00",
+  "あたまのなかは8ビット": "2026-12-28T07:19:38+09:00",
+  "きゅるりんってしてみて": "2026-12-28T07:19:44+09:00",
+  "ぱぁなしぁ": "2026-12-28T07:19:50+09:00",
+  "めたセン": "2026-12-28T07:19:53+09:00",
+  "アンスリューム": "2026-12-28T07:19:56+09:00",
+  "キプリスモルホォ": "2026-12-28T07:19:58+09:00",
+  "スマートオブジェクト": "2026-12-28T07:19:59+09:00",
+  "プリンセス物語": "2026-12-28T07:20:03+09:00",
+  "マザリ": "2026-12-28T07:20:06+09:00",
+  "ルナリウム": "2026-12-28T07:20:09+09:00",
+  "ロージークロニクル": "2026-12-28T07:20:11+09:00",
+  "出口陽": "2026-12-28T07:20:14+09:00",
+  "利根さやな": "2026-12-28T07:20:17+09:00",
+  "星宮める": "2026-12-28T07:20:20+09:00",
+  "東京妄想地図": "2026-12-28T07:20:22+09:00",
+  "松山あおい": "2026-12-28T07:20:24+09:00",
+  "甘いものには毒がある": "2026-12-28T07:20:27+09:00",
+  "私立恵比寿中学": "2026-12-28T07:20:29+09:00",
+  "絶世のインペリアルドール": "2026-12-28T07:20:33+09:00",
+  "遥か彼方": "2026-12-28T07:20:36+09:00",
+  "anlucesugar": "2026-12-28T07:20:39+09:00",
+  "syqsyq": "2026-12-28T07:21:02+09:00",
+  "ティアラボ": "2026-12-28T07:21:05+09:00",
+  "新世界ギルドール": "2026-12-28T07:21:07+09:00",
+  "碧の途中式": "2026-12-28T07:21:10+09:00",
+  "ソラネルカンパニー": "2026-12-28T07:27:40+09:00",
+  "チルミチル": "2026-12-28T07:27:40+09:00",
+  "可愛いって言わないと呪う": "2026-12-28T07:27:42+09:00",
+  "青山rabness": "2026-12-28T07:27:42+09:00",
+  "彩星夏海": "2026-12-28T07:27:42+09:00",
+  "youmenosay": "2026-12-28T07:27:42+09:00",
+  "文翠麗": "2026-12-28T07:27:42+09:00",
+  "あまでじ": "2026-12-28T07:27:42+09:00",
+  "codexiii": "2026-12-28T07:27:45+09:00",
+  "freshcharm": "2026-12-28T07:27:47+09:00",
+  "kachidoki": "2026-12-28T07:27:49+09:00",
+  "pediophobia": "2026-12-28T07:27:54+09:00",
+  "pixy": "2026-12-28T07:27:56+09:00",
+  "quon": "2026-12-28T07:27:58+09:00",
+  "rociena": "2026-12-28T07:28:00+09:00",
+  "sommeilsommeil": "2026-12-28T07:28:03+09:00",
+  "アイドルキャリア": "2026-12-28T07:28:05+09:00",
+  "シークレットシャノワール": "2026-12-28T07:28:07+09:00",
+  "スターリットストーリー": "2026-12-28T07:28:09+09:00",
+  "惑星通信社": "2026-12-28T07:28:11+09:00",
+  "美味しい水玉": "2026-12-28T07:28:13+09:00",
+  "gimmegimme": "2026-12-28T07:28:15+09:00",
+  "halopallete": "2026-12-28T07:28:17+09:00",
+  "katachu": "2026-12-28T07:28:20+09:00",
+  "matemate": "2026-12-28T07:28:22+09:00",
+  "sakasama": "2026-12-28T07:28:23+09:00",
+  "noveljunction": "2026-12-28T07:28:29+09:00",
+  "ビーバイユー": "2026-12-28T07:28:31+09:00",
+  "babblybubbly": "2026-12-28T07:28:35+09:00",
+  "bnsi": "2026-12-28T07:28:38+09:00",
+  "cotei": "2026-12-28T07:28:41+09:00",
+  "fruitszipper": "2026-12-28T07:28:44+09:00",
+  "jewelgardensprout": "2026-12-28T07:28:47+09:00",
+  "lilywonder": "2026-12-28T07:28:52+09:00",
+  "marionetteinthemirror": "2026-12-28T07:28:56+09:00",
+  "miis": "2026-12-28T07:28:57+09:00",
+  "wqwq": "2026-12-28T07:28:59+09:00",
+  "ひなてん": "2026-12-28T07:29:02+09:00",
+  "アタシノトリコ": "2026-12-28T07:29:05+09:00",
+  "ディアブルボア": "2026-12-28T07:29:08+09:00",
+  "校庭カメラガールフュンフ": "2026-12-28T07:29:10+09:00",
+  "candytune": "2026-12-28T07:29:15+09:00",
+  "cutiestreet": "2026-12-28T07:29:21+09:00",
+  "cortile": "2026-12-28T07:29:23+09:00",
+  "fore": "2026-12-28T07:29:26+09:00",
+  "kittyz": "2026-12-28T07:29:29+09:00",
+  "lielilie": "2026-12-28T07:29:31+09:00",
+  "palecrow": "2026-12-28T07:29:33+09:00",
+  "poupe2": "2026-12-28T07:29:35+09:00",
+  "sweetsteady": "2026-12-28T07:29:37+09:00",
+  "straightangeli": "2026-12-28T07:29:40+09:00",
+  "firstcrush": "2026-12-28T07:29:43+09:00",
+  "fishbowl": "2026-12-28T07:29:45+09:00",
+  "めろん畑agogo": "2026-12-28T07:29:48+09:00",
+  "ゑんら": "2026-12-28T07:29:51+09:00",
+  "ウルトラめっちゃ凄く良いグループ": "2026-12-28T07:29:53+09:00",
+  "オトメルキュール": "2026-12-28T07:29:55+09:00",
+  "タイトル未定": "2026-12-28T07:29:57+09:00",
+  "チキータ": "2026-12-28T07:30:01+09:00",
+  "一凛": "2026-12-28T07:30:03+09:00",
+  "残響のリフレイン": "2026-12-28T07:30:11+09:00",
+  "きゅんぱに": "2026-12-28T07:30:13+09:00",
+  "chickenblowtheidol": "2026-12-28T07:30:15+09:00",
+  "cion": "2026-12-28T07:30:18+09:00",
+  "missmynotes": "2026-12-28T07:30:21+09:00",
+  "rege": "2026-12-28T07:30:24+09:00",
+  "wondaria": "2026-12-28T07:30:27+09:00",
+  "iris": "2026-12-28T07:30:29+09:00",
+  "きゅんきゅんぷりえーる": "2026-12-28T07:30:33+09:00",
+  "エレクトリックリボン": "2026-12-28T07:30:37+09:00",
+  "ハイシーユース": "2026-12-28T07:30:39+09:00",
+  "ワタシは雨": "2026-12-28T07:30:43+09:00",
+  "姫事絶対値": "2026-12-28T07:30:44+09:00",
+  "愛探眼影": "2026-12-28T07:30:48+09:00",
+  "成瀬瑛美": "2026-12-28T07:30:50+09:00",
+  "beyooooonds": "2026-12-28T07:30:58+09:00",
+  "brokenbythescream": "2026-12-28T07:31:02+09:00",
+  "fairylogue": "2026-12-28T07:31:04+09:00",
+  "ill": "2026-12-28T07:31:06+09:00",
+  "kazalin": "2026-12-28T07:31:13+09:00",
+  "lexarir": "2026-12-28T07:31:16+09:00",
+  "lumicherie": "2026-12-28T07:31:18+09:00",
+  "ma7mel": "2026-12-28T07:31:22+09:00",
+  "sophialamode": "2026-12-28T07:31:24+09:00",
+  "sophilamode": "2026-12-28T07:31:26+09:00",
+  "spiralia": "2026-12-28T07:31:28+09:00",
+  "あまりりす": "2026-12-28T07:31:35+09:00",
+  "さよならステイチューン": "2026-12-28T07:31:38+09:00",
+  "はれしょんのっとひっと": "2026-12-28T07:32:02+09:00",
+  "ゆいざらす": "2026-12-28T07:32:04+09:00",
+  "アプセルフ": "2026-12-28T07:32:07+09:00",
+  "ニコニコlovers": "2026-12-28T07:32:10+09:00",
+  "バブロス": "2026-12-28T07:32:13+09:00",
+  "ラビットビット": "2026-12-28T07:32:15+09:00",
+  "再生のルクトゥミー": "2026-12-28T07:32:24+09:00",
+  "唯美人形": "2026-12-28T07:32:27+09:00",
+  "小日向由衣": "2026-12-28T07:32:29+09:00",
+  "幾星霜を彷徨った君と希望を翳して": "2026-12-28T07:32:32+09:00",
+  "水木春花": "2026-12-28T07:32:34+09:00",
+  "異世界アイドルパラレルパレード": "2026-12-28T07:32:37+09:00",
+  "londonblue": "2026-12-28T07:32:39+09:00",
+  "missmercy": "2026-12-28T07:32:42+09:00",
+  "mesia": "2026-12-28T07:32:46+09:00",
+  "upupnewageネオアゲ": "2026-12-28T07:32:48+09:00",
+  "xteen": "2026-12-28T07:32:51+09:00",
+  "embellir": "2026-12-28T07:32:54+09:00",
+  "あもるてぃえ": "2026-12-28T07:33:01+09:00",
+  "まかろんぱぁてぃ": "2026-12-28T07:33:03+09:00",
+  "僕が見たかった青空": "2026-12-28T07:33:06+09:00",
+  "残響カノン": "2026-12-28T07:33:09+09:00",
+  "気まぐれモンスター": "2026-12-28T07:33:11+09:00",
+  "門松桃永": "2026-12-28T07:33:17+09:00",
+  "milinehearts": "2026-12-28T07:33:20+09:00",
+  "florerisa": "2026-12-28T07:33:22+09:00",
+  "ベロティカ": "2026-12-28T07:33:29+09:00",
+  "dearkiss": "2026-12-28T07:33:36+09:00",
+  "nicorarayark": "2026-12-28T07:33:46+09:00",
+  "anew": "2026-12-28T07:33:51+09:00",
+  "bae3": "2026-12-28T07:33:53+09:00",
+  "憑依中毒シャーマンホリック": "2026-12-28T07:33:55+09:00",
+  "推さめなら推させてみようホトトギス": "2026-12-28T07:33:58+09:00",
+  "特撮がるず": "2026-12-28T07:34:00+09:00",
+  "mellow": "2026-12-28T07:34:06+09:00",
+  "トクヒサレナ": "2026-12-28T07:34:08+09:00",
+  "白色の1ページ": "2026-12-28T07:34:11+09:00",
+  "みみっchu": "2026-12-28T07:34:13+09:00",
+  "acroa": "2026-12-28T07:35:12+09:00",
+  "いざ参らん": "2026-12-28T07:35:15+09:00",
+  "ばってん少女隊": "2026-12-28T07:35:17+09:00",
+  "セカイシティ": "2026-12-28T07:35:19+09:00",
+  "mixveil": "2026-12-28T07:35:21+09:00",
+  "neoen": "2026-12-28T07:35:23+09:00",
+  "魔訶不思議変革者デスデス": "2026-12-28T07:35:25+09:00",
+  "level7": "2026-12-28T07:35:30+09:00",
+  "aliceumbra": "2026-12-28T07:35:33+09:00",
+  "代木女子音楽院": "2026-12-28T07:35:35+09:00",
+  "すごいバンド名にしたかった": "2026-12-28T07:35:37+09:00",
+  "8angel": "2026-12-28T07:35:39+09:00",
+  "juicejuice": "2026-12-28T07:35:41+09:00",
+  "me": "2026-12-28T07:35:42+09:00",
+  "つばきファクトリー": "2026-12-28T07:35:44+09:00",
+  "上月せれな": "2026-12-28T07:35:47+09:00",
+  "乃木坂46": "2026-12-28T07:35:48+09:00",
+  "joy": "2026-12-28T07:35:50+09:00",
+  "thetraintrains": "2026-12-28T07:35:54+09:00",
+  "rizz": "2026-12-28T07:35:56+09:00",
+  "undedog": "2026-12-28T07:35:58+09:00",
+  "夢喰neon": "2026-12-28T07:36:00+09:00",
+  "firstdream": "2026-12-28T07:36:04+09:00",
+  "bpm": "2026-12-28T07:36:06+09:00",
+  "onefive": "2026-12-28T07:36:38+09:00",
+  "超ときめき宣伝部": "2026-12-28T07:36:40+09:00",
+  "mozu": "2026-12-28T07:36:42+09:00"
+ },
+ "results": {
+  "paramilia": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCsNQzJKtK1FookJ9ffBCnMw"
+  },
+  "ふぁんたす": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCRfmgjK401U1JvBt5LwAD5w"
+  },
+  "lpara": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCyq2h0xOCcDPX4aM15nSwAg"
+  },
+  "ふぇありーているず": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "57Ra8SyRYZ0",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC7ynrqYpWVd6mps5jgkswFg"
+  },
+  "morpho": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCzjjUfwjSkUBAdTt99gK40g"
+  },
+  "あいすくりーむぱれっと": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCwvdp6fA5LJxTqXlUAv9HFQ"
+  },
+  "花木みなと": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCH7HlNWdMwl4Zd3hxJrHqAQ"
+  },
+  "ジューロック": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCtykppUtDuwZsG5BOz7JcKQ"
+  },
+  "alonys": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC3w1qWrnueRUaHAa1RzekUg"
+  },
+  "adfiction": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC7ejWnyOGwPtBr1_4dR_FYA"
+  },
+  "greennote": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCJb7fBIluBkTLgVwikdoemw"
+  },
+  "himement": {
+   "status": "no_candidate",
+   "reason": "excluded_live_reaction_lyric",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCRxvMPSFgroSrCnigaweKPg"
+  },
+  "sqrrl": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCXXXGzCndNzpHGzdKsisyyQ"
+  },
+  "suzuha": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC-P-qAjZaOWxJ08el0ClOqA"
+  },
+  "シャニムニパレード": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCyPopH_WyG6tluX4q0ErqoA"
+  },
+  "ソラネルカンパニー": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "有栖川雛姫": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCkBKT5kDtFsCLkqNS8kk-Zw"
+  },
+  "澪・モンスター": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCt8nYHr0m-UOdcjMxTOLxTA"
+  },
+  "lonely23": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w"
+  },
+  "異次元ポケットドール": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC_u7f-kT2NuWVAaCVpVqFwA"
+  },
+  "美味しい贖罪": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCujvRa8ktNIhVmbeJPP2X9Q"
+  },
+  "momentcollection": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCfUp7RgzbwYm8UG5cc6sZ2g"
+  },
+  "logyou": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCFWn8BhjMqG6yhdmUT2fN4A"
+  },
+  "チルミチル": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCMsVGu88nAZ8WSaSstyfaTQ"
+  },
+  "会心ノ一撃": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCn5ZJhQWsgrgS223UzcBgqQ"
+  },
+  "lionnetgirl": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCmt3aZM5iky__aJidU3SaSg"
+  },
+  "pikorabbit": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCRP01_pSKH_Epo0oucirmCQ"
+  },
+  "strawberryfeatherstar": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC6iAnG6VijwSB31nLN19MSw"
+  },
+  "undo": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCqaREJRpkhOEXO3xOCRGu2Q"
+  },
+  "buddhatokyo": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC7KbV-HuiFUHCvvU-6AAxSg"
+  },
+  "ミライズ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCCY7-5uGWUb8jlx4LU3SHfg"
+  },
+  "youshow": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCpqkBgDuNZRC_RG0sKO-8fA"
+  },
+  "可愛いって言わないと呪う": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "青山rabness": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "chocolamie": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCpoatSmcG355cVXTCRkJ1yA"
+  },
+  "フィルフェリーチェ": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCE6fp21M0XaObPL2ozUa3FQ"
+  },
+  "リボンクロック": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCgY5g8C3kyhNXgmoCxreiTA"
+  },
+  "blueregret": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC3oCkE4F2nfpWfEzpy6xs6g"
+  },
+  "tuberose": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCo0gK3S2VnKxeTimW_jdzkQ"
+  },
+  "なないろパンダちゃん": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCITPU8JWI64aKc4EF1ebwNA"
+  },
+  "彩星夏海": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "youmenosay": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "にちようびのきしかいせい": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCLs7qjfkMpuuqyRArMxCKeg"
+  },
+  "文翠麗": {
+   "status": "no_candidate",
+   "reason": "handle_http 404",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": null
+  },
+  "道玄坂69": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCeq-mf8FPhT6XVqKCsEafPg"
+  },
+  "cun": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCo3WUbYvOMuMbnG7AvspcdA"
+  },
+  "itieto": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Q9aOfg_puGQ",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCzL32FL__emuJx3Lk71OmKQ"
+  },
+  "summerrocket": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCMTC0HfYkAgcBHzCI0UdGWQ"
+  },
+  "sepiacode": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "mn47IJcBXc8",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC3Mao3iSp9vIc5h1_7IqOfQ"
+  },
+  "zuttomotto": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "azsrYwNMkE8",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC04lPO9M-rEjZzzwtt_xEkg"
+  },
+  "bkmrk": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "fzZzlUV2iv4",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCVhM99KmKnoF4V-qontYlnA"
+  },
+  "idoress": {
+   "status": "no_candidate",
+   "reason": "excluded_live_reaction_lyric",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCYGCH4jidLVDSjwC4UQOg3w"
+  },
+  "thenulls": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCUxZxODoBGomHmm89bLmbtA"
+  },
+  "あいらしっく": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "vtmQD0Khi24",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC-oIPzf4D_zIoMrbcSfCKdA"
+  },
+  "あたまのなかは8ビット": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "T0y_z1PKPc4",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCUBVfh1XelTX4aJna4wD8gA"
+  },
+  "きゅるりんってしてみて": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC38ULbpGgiA7t6i-lbLu9VQ"
+  },
+  "ぱぁなしぁ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCoMItH061rxWcipaRm4XcOA"
+  },
+  "めたセン": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "up5KACPnLoA",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCQZM90GCqvtVTFcqTysm6EA"
+  },
+  "アンスリューム": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "CqRM1gT5T94",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCg7ZyYlfYQBxxvcaY4sghXA"
+  },
+  "キプリスモルホォ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCtuotCIN3SINU-ZP4a0_GOg"
+  },
+  "スマートオブジェクト": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "pb3PiZVS5Ps",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w"
+  },
+  "プリンセス物語": {
+   "status": "no_candidate",
+   "reason": "excluded_live_reaction_lyric",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC9NgFmOK8FUCbk4G10syu0g"
+  },
+  "マザリ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCXB5Guf3EjmBiVQd9azr0FA"
+  },
+  "ルナリウム": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCUNraiWfPBAo6-o1FqXS6zw"
+  },
+  "ロージークロニクル": {
+   "status": "no_candidate",
+   "reason": "excluded_live_reaction_lyric",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCaAqTsMF-VcHxaLpjDGOtcg"
+  },
+  "出口陽": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCelYAXuGZaebaTshEGxCggQ"
+  },
+  "利根さやな": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC4ygsKK2wmA7vUQsO-mjHWA"
+  },
+  "星宮める": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCKDqNrK4wiVqm7pVIX3WTew"
+  },
+  "東京妄想地図": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "G1g-T9ExYHs",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCwmOntJYiXMxyYPyipw202g"
+  },
+  "松山あおい": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCU1SKINOqn5EMqxF_8Z0MtQ"
+  },
+  "甘いものには毒がある": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC4VvCqDVUGzOHK_ea3Z0e9g"
+  },
+  "私立恵比寿中学": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "BfYcOTsi_Os",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCQ6Br7m6vP61FZvjv4lwR5w"
+  },
+  "絶世のインペリアルドール": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "j4nyoTVPQ_8",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCFC45hwKLtS82ILXT5JV8Kw"
+  },
+  "遥か彼方": {
+   "status": "no_candidate",
+   "reason": "excluded_live_reaction_lyric",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCnn8PcpjrZVsLPS99N_V6cA"
+  },
+  "anlucesugar": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCHQibi7cD8pTKLyagaPqjMA"
+  },
+  "あまでじ": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCRRLibAbo10ulnJ-dZI5itg"
+  },
+  "syqsyq": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCHTC5IJjmJ9wkA4xd3VetxQ"
+  },
+  "ティアラボ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCU3WgzTtxolJ86tGLOcuQXw"
+  },
+  "新世界ギルドール": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "rdBi0ppATJk",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCatWNx1a8_fqXPpQhH3wOeg"
+  },
+  "碧の途中式": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "OSB9_U3gk6U",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCtqwHS1oY5fAVwPb1aXiQOg"
+  },
+  "codexiii": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCMCbvuvZWYZVHrgA6auw-fA"
+  },
+  "freshcharm": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "7GitCmKXfLw",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCgxhKVNO0OkMVDEtDw84Pqg"
+  },
+  "kachidoki": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCU5OzKYCKq9VpI_IQUBDbvA"
+  },
+  "pediophobia": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCXxrljypJvu2imWurn0UL1Q"
+  },
+  "pixy": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCZU6KD96JWS89jQLuu7FhPQ"
+  },
+  "quon": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC2UYs318TY2Xp3jcM0ONebg"
+  },
+  "rociena": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ithVGbZCwLM",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCAQYRMhnsu-sz9C0eXiwelQ"
+  },
+  "sommeilsommeil": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCdJOpREwelJ8mEFShctUAwQ"
+  },
+  "アイドルキャリア": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "tStKcWXMdBg",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCHN0fqquF31tAr35izWKRCA"
+  },
+  "シークレットシャノワール": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Dh7_b7uF4Vg",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCg6G0Nl1fS69eVvIMMmB8oQ"
+  },
+  "スターリットストーリー": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "7zwkGm4H0r0",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCoVRWNsXRljW8jtu3bGyFjQ"
+  },
+  "惑星通信社": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCp8GurHEFYI0H6BtblCXzhw"
+  },
+  "美味しい水玉": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCBt-6g3lgiPsZhKod4p_j1g"
+  },
+  "gimmegimme": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "AghqDR30F88",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCLXjM1y3s_7I2HflUD5Wcqg"
+  },
+  "halopallete": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "-dg2ycRs0zE",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCxsjm5B_s2ucGNHt-BQrX8w"
+  },
+  "katachu": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCnonqmCT7xPYqssTNhoEa3A"
+  },
+  "matemate": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCSpiGtGaGxcPOkgE-v9oKZA"
+  },
+  "sakasama": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCo09nO9FBp-cbPXeHCbhAYA"
+  },
+  "noveljunction": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "c3BH9HJhlQA",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCs5PBSi_hjYEZhILQssZZnw"
+  },
+  "ビーバイユー": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "LFM79tfjtBA",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UChBMqrXOUzXx4YIjjCuJhCA"
+  },
+  "babblybubbly": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "4ZhqfS9iMP0",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCjb1TDib76SU55Z3hHpGjEA"
+  },
+  "bnsi": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ALB7Z8-PjYY",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCYrq4D_W9zA8HBGWgmlN2zw"
+  },
+  "cotei": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ljfC3mJ5WxE",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC7usNpxrKpz69GBMO_K3dfg"
+  },
+  "fruitszipper": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCQG8tNnV4hKetLhMb4MopHQ"
+  },
+  "jewelgardensprout": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCF_5i7qgHQmLr4BB2JWBNfw"
+  },
+  "lilywonder": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ClFxBUAehpk",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCHhcXYeMnFMdotd7lUoRAUg"
+  },
+  "marionetteinthemirror": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC763dVDE7kyi1lGWODHy0Sw"
+  },
+  "miis": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "cy9uXaNiFqw",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC6c2EnPFDKobkz5KZg3YZSg"
+  },
+  "wqwq": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "PlVmYe2zL8w",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCAicxeaj4zBxR9YeA2U9zfw"
+  },
+  "ひなてん": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "xZGms1qEOgc",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC_BE0Wt9PuvufQCDBanSnQA"
+  },
+  "アタシノトリコ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCayDE3V-is5g9CBjjOqsUgw"
+  },
+  "ディアブルボア": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "V7JhEAKB5Cw",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCtTg7uuTLOI1duWdwavsaBw"
+  },
+  "校庭カメラガールフュンフ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCo2V-gGj1KA6YMAqFyWHwlQ"
+  },
+  "candytune": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "5Cdr45rRUnM",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCU0PgOXf0lxzVxN2TLzMJkw"
+  },
+  "cutiestreet": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UChUWfEld8xHW9Z3upvB2ZDg"
+  },
+  "cortile": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCsCyRMiZDm69iKWcc3FlZWQ"
+  },
+  "fore": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC7oBRA1nd476ydOlb5JwoLw"
+  },
+  "kittyz": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCmqpeM_IWzFKtZ27ZudPt3Q"
+  },
+  "lielilie": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "p1QO5xgqlr8",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCfNjrILEZC6sogkPF1r6hVw"
+  },
+  "palecrow": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCul9YPq7gDxtQ6d43rSzoXA"
+  },
+  "poupe2": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCVVRJBNi_BJJwWbV6jx2sbw"
+  },
+  "sweetsteady": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC5s_kUbxX3P1q6lmDgygD-w"
+  },
+  "straightangeli": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "TIgxLqTXUxQ",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCcprGwaT3XcN7auA1LHFwfA"
+  },
+  "firstcrush": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC5kRy8yWCtJIx3_s4FFKCdw"
+  },
+  "fishbowl": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "XEDJMmkCd2E",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCSiCuHHcs4g4Tjofd5Ha_rw"
+  },
+  "めろん畑agogo": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "5QhsCvaxEkI",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCEaP6AKsJNsNWl7r5N7SP3Q"
+  },
+  "ゑんら": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "V9JLPnAChPc",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCSHcJ25cz2HIhROA9DJhOqw"
+  },
+  "ウルトラめっちゃ凄く良いグループ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC5PBnSG7C0WXp5gjd4bzKtw"
+  },
+  "オトメルキュール": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "GgH4gPsafzg",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC-Y78TdMY5bmCAQlqg_SLmw"
+  },
+  "タイトル未定": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "xvx5qF8UZhU",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC1fRlWOdPTEFNJdNGJMbslA"
+  },
+  "チキータ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCWO2yxM-K1nQXT8_KFZ76sw"
+  },
+  "一凛": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCq-StgVWdYtyzmUnHQ82ojQ"
+  },
+  "残響のリフレイン": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "urNW7NklRac",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCIPP-Qf9pWVJkwT1U1kPEkw"
+  },
+  "きゅんぱに": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ou4unQGhaPA",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCAUBed3bJl7daOe0puYjang"
+  },
+  "chickenblowtheidol": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ajXyo8W0DP8",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCPgGpxJq_YEeCwUwgtUtnow"
+  },
+  "cion": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "1Hofwlm3l4g",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCsmltmzg2pMPy8hBeMlldfQ"
+  },
+  "missmynotes": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCNIDArdObjl2rmMOZpXKpqA"
+  },
+  "rege": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "IPVhiLgbGAc",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCcaYtLUdr7cWjErjUL4Q7lQ"
+  },
+  "wondaria": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ClmlpeN1tXU",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCQXx2OQeCUImD5vsFtIMH0Q"
+  },
+  "iris": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "a2hC6TWDRJY",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCi6z7BymHrLuUSr9bLK3T-Q"
+  },
+  "きゅんきゅんぷりえーる": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC-M5zWc-uzXRvUbwrpuJd3w"
+  },
+  "エレクトリックリボン": {
+   "status": "no_candidate",
+   "reason": "topic_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCv5MWGRixmwfG6j5Nf27XkQ"
+  },
+  "ハイシーユース": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "bZhYAA8bxwk",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC64fqizdaISZFRUQvH2XXcg"
+  },
+  "ワタシは雨": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCnOID1-SUBPLKQKlvlIEQ7g"
+  },
+  "姫事絶対値": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "k7zDp6zk3d8",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCtUD4cjKfbWYnKasss9UaJg"
+  },
+  "愛探眼影": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "L28cMmwpIMY",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCJOM7I8PSv3x-pxDy1hJzUg"
+  },
+  "成瀬瑛美": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Pu-nqy8nOFw",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCUZD1m9TozXJR0YLI3trPhw"
+  },
+  "beyooooonds": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCE5GP4BHm2EJx4xyxBVSLlg"
+  },
+  "brokenbythescream": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "5PzH-4fcYcY",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCwlS2fIivj-8g8Tk4dg7Fgw"
+  },
+  "fairylogue": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "OJ75TxqsiZQ",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC-b8dTue1zHWZPQq9ZjDgdg"
+  },
+  "ill": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC47B0thAPPlVO7HZ-TH722Q"
+  },
+  "kazalin": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCF_r5W28Y8HSZXsNwQlFtmQ"
+  },
+  "lexarir": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCZypYRdubxiXFyZZmoKpkCg"
+  },
+  "lumicherie": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "0RPW2L9-J00",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCSaC2eCcNBzcNJsd6Y9I_jw"
+  },
+  "ma7mel": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "H6ea_4GUWFA",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCTmpkWkjTVpGpFFmNpYCf9A"
+  },
+  "sophialamode": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "9tD6Tj0d9Gw",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCMbF0q515rNIgc9jQsUhPLQ"
+  },
+  "sophilamode": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "9tD6Tj0d9Gw",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCMbF0q515rNIgc9jQsUhPLQ"
+  },
+  "spiralia": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCsnkWOt69VM91wsJAAQtFhw"
+  },
+  "あまりりす": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCJH7pWX2S1PO06gW2MqgFJQ"
+  },
+  "さよならステイチューン": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC2rA1MW7Jyymxb_uPfQtJFg"
+  },
+  "はれしょんのっとひっと": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCG1ezSojNAIDbL7skwuv86g"
+  },
+  "ゆいざらす": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "bkqRvlWD39w",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCKGaVGa0KA0ht_-ZXfBTqsA"
+  },
+  "アプセルフ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCgvcOOUIHQIAVMmIhtuOWug"
+  },
+  "ニコニコlovers": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "9OVHyU7usB4",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCKQ-kz1k0D0-8mcHrvY7QQw"
+  },
+  "バブロス": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Sa7SXqay9Es",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCJOJkodL1x-4VuD1LEM7a_A"
+  },
+  "ラビットビット": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC27fxJNg02MfJnTvt3ihlhA"
+  },
+  "再生のルクトゥミー": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCMnTsaycnYepGSAKOgJipIg"
+  },
+  "唯美人形": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "kV3EjWdEflQ",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCGqtdN5MGTUbODO-LVELRLQ"
+  },
+  "小日向由衣": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCuFvJl9Uej2uqbn4YMJiT1w"
+  },
+  "幾星霜を彷徨った君と希望を翳して": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCyuxE7t0nYdYlbIwmIZZUqg"
+  },
+  "水木春花": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCbFwiudcadu-K-lOQYzm0pQ"
+  },
+  "異世界アイドルパラレルパレード": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC2QTvn5Y1C0o2mlTtReu2MQ"
+  },
+  "londonblue": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "KYPqh4SQ2ac",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCLDNqhBFrO-PdmxTWXjQmBQ"
+  },
+  "missmercy": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "4Ijazk1XAo4",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCbArTAvm5ldTLlCE3qyUs3g"
+  },
+  "mesia": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "JaoxVlMcC2c",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC8ni22nG1_TtmH1S6RMAeNA"
+  },
+  "upupnewageネオアゲ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCw4cX6lDFXOSLuw7rBLn9MQ"
+  },
+  "xteen": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "B_NPkJ88Azw",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC-ZVJCAKqXefBSS0PjTXEHA"
+  },
+  "embellir": {
+   "status": "no_candidate",
+   "reason": "rss_empty",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCXSOD7OMF9fSo13zSc0BZKQ"
+  },
+  "あもるてぃえ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCDmwaQ91y1W4F30nJtQnNXw"
+  },
+  "まかろんぱぁてぃ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC02Zeu7vQa_Fg63N_miFaeg"
+  },
+  "僕が見たかった青空": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "LQcg9lsvs1Q",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC-_iQWdEZY66nGGaHH0Ygmg"
+  },
+  "残響カノン": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCxCUP_HnpIveVMlndsKXQcA"
+  },
+  "気まぐれモンスター": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCEvNJIA6OprEEwcvuy4TBcA"
+  },
+  "門松桃永": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCnFtrGUjhX28_nXFqMj6ytg"
+  },
+  "milinehearts": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCHcpZ6cByEjvdkGPk_UuKtg"
+  },
+  "florerisa": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCz3nSwCm5ucfsrF7BrEdGwg"
+  },
+  "ベロティカ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCylV-56N0GPMFSgIiNEREhQ"
+  },
+  "dearkiss": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "W5ZbTCldUIg",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC4_gmuEtmdgWd9Lgud7HEwg"
+  },
+  "nicorarayark": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC-5JNPGDTDH-q5NiK0mWVUg"
+  },
+  "anew": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Ad7zazssGVA",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC2sWu7a1GxMk_JnKmurJrNg"
+  },
+  "bae3": {
+   "status": "no_candidate",
+   "reason": "no_videos_on_channel",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCnl_FuPEY4FATJFhFI-Nlpg"
+  },
+  "憑依中毒シャーマンホリック": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCKC6ZPtA2bij6yzu8fi3www"
+  },
+  "推さめなら推させてみようホトトギス": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCK3ZyqPlhYwhRkUzgJ1-JYg"
+  },
+  "特撮がるず": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCvRptJppXn8hiy0KUET5LAA"
+  },
+  "mellow": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC72mPTp95b8M3yMFm0hCeUA"
+  },
+  "トクヒサレナ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC4vkt3kFtcATWl4HYPZbktQ"
+  },
+  "白色の1ページ": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCYqXs-w6S01APNicW2jtj0g"
+  },
+  "みみっchu": {
+   "status": "no_candidate",
+   "reason": "no_mv_in_rss_or_videos",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UC7GtMvV22fdZx8y7bTweROw"
+  },
+  "acroa": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "rwl_hdeXO7w",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCY05rbj9OapGlUK9Xoy3kgA"
+  },
+  "いざ参らん": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "Yzv7a4pDycY",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCZ6vgeoPq7x6xpp6ApODcww"
+  },
+  "ばってん少女隊": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "833lEiazuX4",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC2li-2tGOG7O7M6_dcJZWqA"
+  },
+  "セカイシティ": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "J4rEfjvddb0",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC-B4F3QoDQRs2JWS-ImvgxA"
+  },
+  "mixveil": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "i8bxINnn6Ew",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCLl27dW48GiojDqYVbu3auQ"
+  },
+  "neoen": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "1a4P1hmcpBs",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCkjKNqT-17efND7E6Dbx4DQ"
+  },
+  "魔訶不思議変革者デスデス": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "v3Ht0KeJ5Do",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCdNa-aMJ3Fg1syTz4G--DXw"
+  },
+  "level7": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "L-nkuHyTFMk",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC7Wgwz6jt9eZs-WOC0cbi-w"
+  },
+  "aliceumbra": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "vl-lgFm6WDM",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC0uCNWI7_APe4cW2XNEwGUg"
+  },
+  "代木女子音楽院": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "ZDEmG84gE-Y",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCy1JbObHqadGCDs77490Uvg"
+  },
+  "すごいバンド名にしたかった": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "OtLzn3idElk",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UC2V3tKwQrw4-l7NSaQoetLw"
+  },
+  "8angel": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "MO6Fa1uPkts",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCZ639BBrHWcj-RCoNi0LLFg"
+  },
+  "juicejuice": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "mliE57khf_g",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC6FadPgGviUcq6VQ0CEJqdQ"
+  },
+  "me": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "oWRCXGvcU9s",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCBmvHfXdGCvi_b6lFeU-E1Q"
+  },
+  "つばきファクトリー": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "G64uobRMiH4",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCXTsCXNGHmePgo3a47hnsAA"
+  },
+  "上月せれな": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "u4OGHfglAg8",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCSLu9VKeh3-BgJrYhZxrX8w"
+  },
+  "乃木坂46": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "CVhUm-YzXV4",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCUzpZpX2wRYOk3J8QTFGxDg"
+  },
+  "joy": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "oRNQ5SLAnjA",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UC_qmQbqvW6UES3NT780l2Pg"
+  },
+  "thetraintrains": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "psZDprChYls",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCwu43W6-1UayvrklI5CDNUQ"
+  },
+  "rizz": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "CWMdBGr2F0A",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCrgUlr_lsfAmXmxkjszppXg"
+  },
+  "undedog": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "NbvNcBRR1vI",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCs4SxQRAV-xRNrx8sIhU_cQ"
+  },
+  "夢喰neon": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "wdMUy2Xn8CU",
+   "videoKind": "official_mv",
+   "foundVia": "rss",
+   "channelId": "UCZAKqq3qh9ltXFsWi4akQfw"
+  },
+  "firstdream": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "-J3yVc_Dx6k",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCjJz7P2q6i9HImgSzdG4fPg"
+  },
+  "bpm": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "kAQij4GRjlI",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCVWJHDFkYwsAHGBebud6lxQ"
+  },
+  "onefive": {
+   "status": "no_candidate",
+   "reason": "oembed_verify_failed",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCMyvVqLsNun7sR_5Ca_ZqLQ"
+  },
+  "超ときめき宣伝部": {
+   "status": "no_candidate",
+   "reason": "oembed_verify_failed",
+   "videoId": null,
+   "videoKind": null,
+   "foundVia": null,
+   "channelId": "UCPO-HYS3fdDIKlMMgpcCzdg"
+  },
+  "mozu": {
+   "status": "ok",
+   "reason": null,
+   "videoId": "9OcVHOVISWk",
+   "videoKind": "official_mv",
+   "foundVia": "videos",
+   "channelId": "UCZoeaz6c0qNlS_BNBhBD2wQ"
+  }
+ },
+ "pendingRecords": {}
+}
