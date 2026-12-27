@@ -601,8 +601,30 @@ class AdsStatsTests(unittest.TestCase):
     def test_ads_stats_match_public_json(self):
         html = (ROOT / "ads.html").read_text(encoding="utf-8")
         events = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
-        n_events = events["summary"]["events"]
+        # 2026-12-27 P0-3: ‘등록 공연 일정’ = idol-stay 목록에 지금 보이는 건수
+        # (오늘 단발·종료된 공연을 빼는 JS dropEndedTodayCards 와 같은 규칙 — sync 의 visible_event_count).
+        now = datetime.datetime.fromisoformat(events["generatedAt"])
+        today = now.date().isoformat()
+        n_events = 0
+        for e in planner["events"]:
+            drop = False
+            if (e.get("start") and e.get("start") == (e.get("end") or e.get("start")) == today
+                    and e.get("t0")):
+                st = idol._jst_clock_dt(e["start"], e["t0"])
+                if st is not None:
+                    t1 = e.get("t1") if e.get("t1Verified") else ""
+                    en = idol._jst_clock_dt(e["start"], t1) if t1 else None
+                    if en is None or en <= st:
+                        en = st + datetime.timedelta(hours=2)
+                        day_end = idol._jst_clock_dt(e["start"], "23:59")
+                        if day_end is not None:
+                            en = min(en, day_end + datetime.timedelta(seconds=59))
+                    if now > en:
+                        drop = True
+            if not drop:
+                n_events += 1
         n_teams = teams["counts"]["teams"]
         detail = sum(1 for t in teams["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa"))
         # ads.html ‘지금 오시스테의 규모’ 카드는 sync_idol_stay.update_ads_stats 가 매 sync마다
@@ -611,11 +633,15 @@ class AdsStatsTests(unittest.TestCase):
         self.assertGreaterEqual(len(stats), 3)
         ev_html, tm_html, dt_html = stats[:3]
         self.assertEqual(ev_html, n_events)
+        self.assertLessEqual(n_events, events["summary"]["events"])
         self.assertEqual(tm_html, n_teams)
         self.assertEqual(dt_html, detail)
         self.assertGreaterEqual(detail, 91)
         for old in ('>370<', '>536<', '>43<', '>91<', '>148<', '>1,206<'):
             self.assertNotIn(old, html)
+        # 푸터 기준일(#updated)도 본문 기준일과 같은 날짜여야 한다(옮은 12-22 잔존 방지).
+        iso = now.date().isoformat()
+        self.assertIn('id="updated" data-ko="기준일: %s" data-ja="基準日: %s">기준일: %s</div>' % (iso, iso, iso), html)
 
 
 class TeamProfileAutomationInstallTests(unittest.TestCase):

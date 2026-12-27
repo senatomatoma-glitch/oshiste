@@ -234,6 +234,12 @@ test('내부 수집 문구("공식 스케줄 자동 수집"·포털 자동 수�
     assert.equal(core.evTour(ev({ tourKo: t, tourJa: t }), 'ko'), '');
     assert.equal(core.evTour(ev({ tourKo: t, tourJa: t }), 'ja'), '');
   }
+  // 2026-12-27 #107877 새 출처 표기(출처: X / 出典：X · {회장} 공식 스케줄)도 카드 부제목으로 보여 주지 않는다
+  for (const [ko, ja] of [['출처: TicketDive', '出典：TicketDive'], ['출처: 아이돌 현장', '出典：アイドル現場'],
+                          ['아메리카무라 DROP 공식 스케줄', 'アメリカ村 DROP 公式スケジュール']]) {
+    assert.equal(core.evTour(ev({ tourKo: ko, tourJa: ja }), 'ko'), '');
+    assert.equal(core.evTour(ev({ tourKo: ko, tourJa: ja }), 'ja'), '');
+  }
   // 진짜 투어명은 그대로
   const real = ev({ tourKo: '전국 투어 2027', tourJa: '全国ツアー 2027' });
   assert.equal(core.evTour(real, 'ko'), '전국 투어 2027');

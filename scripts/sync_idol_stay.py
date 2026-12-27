@@ -143,31 +143,31 @@ LIVEHOUSES = (
     {"key": "zirco", "name": "新宿Zirco Tokyo", "venue": "신주쿠 Zirco Tokyo", "venue_ja": "新宿Zirco Tokyo",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "신주쿠", "search_region": "tokyo",
      "search_query": "Shinjuku Tokyo Japan", "parser": "bassontop",
-     "auto_tour": "신주쿠 Zirco Tokyo 공식 스케줄 자동 수집", "auto_tour_ja": "新宿Zirco Tokyo 公式スケジュール自動収集",
+     "auto_tour": "신주쿠 Zirco Tokyo 공식 스케줄", "auto_tour_ja": "新宿Zirco Tokyo 公式スケジュール",
      "calendar_url": "https://www.zirco-tokyo.jp/schedule/calendar/{year}/{month:02d}/",
      "detail_base": "https://www.zirco-tokyo.jp/schedule/detail/"},
     # SHIBUYA DESEO — 월 페이지 안에 출연진·시간·가격·티켓 링크까지 있어 상세 요청 없이 파싱한다.
     {"key": "deseo", "name": "SHIBUYA DESEO", "venue": "시부야 DESEO", "venue_ja": "SHIBUYA DESEO",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시부야", "search_region": "tokyo",
      "search_query": "Shibuya Tokyo Japan", "parser": "deseo", "detail_mode": "month",
-     "auto_tour": "시부야 DESEO 공식 스케줄 자동 수집", "auto_tour_ja": "SHIBUYA DESEO 公式スケジュール自動収集",
+     "auto_tour": "시부야 DESEO 공식 스케줄", "auto_tour_ja": "SHIBUYA DESEO 公式スケジュール",
      "calendar_url": "http://www.deseo.co.jp/schedule/{year}-{month:02d}"},
     # 恵比寿CreAto · 白金高輪SELENE b2 — 같은 CMS(월 캘린더 index.html?y=&m= + 상세 events/index.html?r=).
     {"key": "creato", "name": "恵比寿CreAto", "venue": "에비스 CreAto", "venue_ja": "恵比寿CreAto",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "에비스", "search_region": "tokyo",
      "search_query": "Ebisu Tokyo Japan", "parser": "creato", "base_url": "https://www.creato.bz",
-     "auto_tour": "에비스 CreAto 공식 스케줄 자동 수집", "auto_tour_ja": "恵比寿CreAto 公式スケジュール自動収集",
+     "auto_tour": "에비스 CreAto 공식 스케줄", "auto_tour_ja": "恵比寿CreAto 公式スケジュール",
      "calendar_url": "https://www.creato.bz/schedule/index.html?y={year}&m={month}"},
     {"key": "selene", "name": "白金高輪SELENE b2", "venue": "시로카네다카나와 SELENE b2", "venue_ja": "白金高輪SELENE b2",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시로카네다카나와", "search_region": "tokyo",
      "search_query": "Shirokane Takanawa Tokyo Japan", "parser": "creato", "base_url": "https://www.selene.studio",
-     "auto_tour": "시로카네다카나와 SELENE b2 공식 스케줄 자동 수집", "auto_tour_ja": "白金高輪SELENE b2 公式スケジュール自動収集",
+     "auto_tour": "시로카네다카나와 SELENE b2 공식 스케줄", "auto_tour_ja": "白金高輪SELENE b2 公式スケジュール",
      "calendar_url": "https://www.selene.studio/hall/schedule/index.html?y={year}&m={month}"},
     # 池袋リヴォイス(Re:voice) — WordPress 월별 목록 + 상세(post-NN)에 출연진·티켓 링크.
     {"key": "revoice", "name": "池袋リヴォイス", "venue": "이케부쿠로 Re:voice", "venue_ja": "池袋リヴォイス",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "이케부쿠로", "search_region": "tokyo",
      "search_query": "Ikebukuro Tokyo Japan", "parser": "revoice",
-     "auto_tour": "이케부쿠로 Re:voice 공식 스케줄 자동 수집", "auto_tour_ja": "池袋リヴォイス 公式スケジュール自動収集",
+     "auto_tour": "이케부쿠로 Re:voice 공식 스케줄", "auto_tour_ja": "池袋リヴォイス 公式スケジュール",
      "calendar_url": "https://re-voice.tokyo/schedule/month/{year}-{month:02d}/"},
     # === 도쿄 지하아이돌 A급 라이브하우스 11곳 (2026-12-27 2차 대확장) ===
     # 1) Bass On Top CMS 3곳 — 오사카 6곳·新宿Zirco 와 같은 달력/상세 파서(기본 parser=bassontop).
@@ -175,19 +175,19 @@ LIVEHOUSES = (
     {"key": "deepa", "name": "大塚Deepa", "venue": "오츠카 Deepa", "venue_ja": "大塚Deepa",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
      "search_query": "Otsuka Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
-     "auto_tour": "오츠카 Deepa 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Deepa 公式スケジュール自動収集",
+     "auto_tour": "오츠카 Deepa 공식 스케줄", "auto_tour_ja": "大塚Deepa 公式スケジュール",
      "calendar_url": "https://www.otsukadeepa.jp/schedule/calendar/{year}/{month:02d}/",
      "detail_base": "https://www.otsukadeepa.jp/schedule/detail/"},
     {"key": "seata", "name": "吉祥寺CLUB SEATA", "venue": "키치조지 CLUB SEATA", "venue_ja": "吉祥寺CLUB SEATA",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "키치조지", "search_region": "tokyo",
      "search_query": "Kichijoji Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
-     "auto_tour": "키치조지 CLUB SEATA 공식 스케줄 자동 수집", "auto_tour_ja": "吉祥寺CLUB SEATA 公式スケジュール自動収集",
+     "auto_tour": "키치조지 CLUB SEATA 공식 스케줄", "auto_tour_ja": "吉祥寺CLUB SEATA 公式スケジュール",
      "calendar_url": "https://seata.jp/schedule/calendar/{year}/{month:02d}/",
      "detail_base": "https://seata.jp/schedule/detail/"},
     {"key": "vampkin", "name": "浅草VAMPKIN", "venue": "아사쿠사 VAMPKIN", "venue_ja": "浅草VAMPKIN",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아사쿠사", "search_region": "tokyo",
      "search_query": "Asakusa Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
-     "auto_tour": "아사쿠사 VAMPKIN 공식 스케줄 자동 수집", "auto_tour_ja": "浅草VAMPKIN 公式スケジュール自動収集",
+     "auto_tour": "아사쿠사 VAMPKIN 공식 스케줄", "auto_tour_ja": "浅草VAMPKIN 公式スケジュール",
      "calendar_url": "https://vampkin.jp/schedule/calendar/{year}/{month:02d}/",
      "detail_base": "https://vampkin.jp/schedule/detail/"},
     # 2) AKIBAカルチャーズ劇場 — 공식 사이트가 map.pigoo.jp JSON API 로 일정을 그린다(1요청, 전부 아이돌).
@@ -196,48 +196,48 @@ LIVEHOUSES = (
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아키하바라", "search_region": "tokyo",
      "search_query": "Akihabara Tokyo Japan", "parser": "pigoo", "detail_mode": "month",
      "single_url": "https://map.pigoo.jp/events/get/list.json?limit=100&place_id=35",
-     "auto_tour": "AKIBAカルチャーズ劇場 공식 스케줄 자동 수집", "auto_tour_ja": "AKIBAカルチャーズ劇場 公式スケジュール自動収集",
+     "auto_tour": "AKIBAカルチャーズ劇場 공식 스케줄", "auto_tour_ja": "AKIBAカルチャーズ劇場 公式スケジュール",
      "calendar_url": "https://akibalive.jp/schedule/"},
     # 3) LD&K WordPress 2곳 — 월 페이지(/YYYY/MM/) + /page/N/ 페이지네이션(월 페이지에 10건씩).
     {"key": "shangrila", "name": "下北沢シャングリラ", "venue": "시모키타자와 샹그리라", "venue_ja": "下北沢シャングリラ",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시모키타자와", "search_region": "tokyo",
      "search_query": "Shimokitazawa Tokyo Japan", "parser": "ldk", "detail_mode": "month",
-     "auto_tour": "시모키타자와 シャングリラ 공식 스케줄 자동 수집", "auto_tour_ja": "下北沢シャングリラ 公式スケジュール自動収集",
+     "auto_tour": "시모키타자와 シャングリラ 공식 스케줄", "auto_tour_ja": "下北沢シャングリラ 公式スケジュール",
      "calendar_url": "https://www.shan-gri-la.jp/tokyo/{year}/{month:02d}/"},
     {"key": "starlounge", "name": "渋谷Star Lounge", "venue": "시부야 Star Lounge", "venue_ja": "渋谷Star Lounge",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시부야", "search_region": "tokyo",
      "search_query": "Shibuya Tokyo Japan", "parser": "ldk", "detail_mode": "month",
-     "auto_tour": "시부야 Star Lounge 공식 스케줄 자동 수집", "auto_tour_ja": "渋谷Star Lounge 公式スケジュール自動収集",
+     "auto_tour": "시부야 Star Lounge 공식 스케줄", "auto_tour_ja": "渋谷Star Lounge 公式スケジュール",
      "calendar_url": "https://starlounge.jp/{year}/{month:02d}/"},
     # 4) 大塚Hearts Next · 大塚Hearts + — 같은 WordPress 목록 테마(월 페이지 ?y=&m=, div.liveSpec).
     {"key": "heartsnext", "name": "大塚Hearts Next", "venue": "오츠카 Hearts Next", "venue_ja": "大塚Hearts Next",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
      "search_query": "Otsuka Tokyo Japan", "parser": "hearts", "detail_mode": "month",
-     "auto_tour": "오츠카 Hearts Next 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Hearts Next 公式スケジュール自動収集",
+     "auto_tour": "오츠카 Hearts Next 공식 스케줄", "auto_tour_ja": "大塚Hearts Next 公式スケジュール",
      "calendar_url": "https://hearts-web.net/next/live-schedule/?y={year}&m={month:02d}"},
     {"key": "heartsplus", "name": "大塚Hearts +", "venue": "오츠카 Hearts +", "venue_ja": "大塚Hearts +",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
      "search_query": "Otsuka Tokyo Japan", "parser": "hearts", "detail_mode": "month",
-     "auto_tour": "오츠카 Hearts + 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Hearts+ 公式スケジュール自動収集",
+     "auto_tour": "오츠카 Hearts + 공식 스케줄", "auto_tour_ja": "大塚Hearts+ 公式スケジュール",
      "calendar_url": "https://hearts-web.net/plus/live-schedule/?y={year}&m={month:02d}"},
     # 5) 新宿MARZ · GRIT at Shibuya · 秋葉原CLUB GOODMAN — 같은 omatsuri 플랫폼(events?date=YYYY/MM).
     {"key": "marz", "name": "新宿MARZ", "venue": "신주쿠 MARZ", "venue_ja": "新宿MARZ",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "신주쿠", "search_region": "tokyo",
      "search_query": "Shinjuku Tokyo Japan", "parser": "omatsuri", "base_url": "https://www.marz.jp",
      "detail_mode": "month",
-     "auto_tour": "신주쿠 MARZ 공식 스케줄 자동 수집", "auto_tour_ja": "新宿MARZ 公式スケジュール自動収集",
+     "auto_tour": "신주쿠 MARZ 공식 스케줄", "auto_tour_ja": "新宿MARZ 公式スケジュール",
      "calendar_url": "https://www.marz.jp/events?date={year}%2F{month:02d}"},
     {"key": "grit", "name": "GRIT at Shibuya", "venue": "GRIT at Shibuya", "venue_ja": "GRIT at Shibuya",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시부야", "search_region": "tokyo",
      "search_query": "Shibuya Tokyo Japan", "parser": "omatsuri", "base_url": "https://grit-live.jp",
      "detail_mode": "month", "keyword_filter": True,
-     "auto_tour": "GRIT at Shibuya 공식 스케줄 자동 수집", "auto_tour_ja": "GRIT at Shibuya 公式スケジュール自動収集",
+     "auto_tour": "GRIT at Shibuya 공식 스케줄", "auto_tour_ja": "GRIT at Shibuya 公式スケジュール",
      "calendar_url": "https://grit-live.jp/events?date={year}%2F{month:02d}"},
     {"key": "goodman", "name": "秋葉原CLUB GOODMAN", "venue": "아키하바라 CLUB GOODMAN", "venue_ja": "秋葉原CLUB GOODMAN",
      "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아키하바라", "search_region": "tokyo",
      "search_query": "Akihabara Tokyo Japan", "parser": "omatsuri", "base_url": "https://club.goodman2020.com",
      "detail_mode": "month", "keyword_filter": True,
-     "auto_tour": "아키하바라 CLUB GOODMAN 공식 스케줄 자동 수집", "auto_tour_ja": "秋葉原CLUB GOODMAN 公式スケジュール自動収集",
+     "auto_tour": "아키하바라 CLUB GOODMAN 공식 스케줄", "auto_tour_ja": "秋葉原CLUB GOODMAN 公式スケジュール",
      "calendar_url": "https://club.goodman2020.com/events?date={year}%2F{month:02d}"},
 )
 LIVEHOUSE_BY_KEY = {v["key"]: v for v in LIVEHOUSES}
@@ -1046,8 +1046,8 @@ GEN_JA = {
     "자동 수집 · 최신 정보는 공식 페이지에서 확인": "自動収集・最新情報は公式ページで確認",
     "최신 정보는 공식 페이지에서 확인": "最新情報は公式ページで確認",
     "공식 스케줄 확인": "公式スケジュール確認",
-    "전국 아이돌 일정 포털 자동 수집": "全国アイドル日程ポータル自動収集",
-    "공식 스케줄 자동 수집": "公式スケジュール自動収集",
+    # 2026-12-27 세나님 지시(#107877): "자동 수집" 문구 폐지 — 포털은 출처 표기(tourJa 를 직접 붙임), 라이브하우스는 "공식 스케줄".
+    "공식 스케줄": "公式スケジュール",
     "지하아이돌": "地下アイドル", "일본 아이돌": "日本アイドル", "오시카츠": "推し活", "K-POP": "K-POP",
     "아메무라": "アメ村", "우메다": "梅田", "기타호리에": "北堀江", "신사이바시": "신사이바시",
     "난바": "難波", "오사카": "大阪", "고베": "神戸", "도쿄": "東京", "도쿄권": "東京圏",
@@ -1092,6 +1092,60 @@ def is_generic_ticket_note(note_ko, note_ja) -> bool:
     """'최신 정보는 공식 페이지에서 확인' 기본 안내문인지 — '메모:' 라벨 없이 잇는다."""
     return (str(note_ko or "").strip() == AUTO_TICKET_NOTE_KO
             or str(note_ja or "").strip() == AUTO_TICKET_NOTE_JA)
+
+
+# 2026-12-27 세나님 지시(#107877) — “자동 수집” 문구 전면 폐지.
+# 옛 포털 tour: '전국 아이돌 일정 포털 자동 수집 (이름)' / '全国アイドル日程ポータル自動収集（名前）'
+# → '출처: 한국어 출처명' / '出典：名前'. 옛 라이브하우스 tour: '{회장} 공식 스케줄 자동 수집' → '{회장} 공식 스케줄'.
+_OLD_PORTAL_TOUR_KO_RE = re.compile(r"^전국 아이돌 일정 포털 자동 수집\s*\((.+)\)$")
+_OLD_PORTAL_TOUR_JA_RE = re.compile(r"^全国アイドル日程ポータル自動収集\s*（(.+)）$")
+_OLD_LIVEHOUSE_TOUR_KO_RE = re.compile(r"\s*공식 스케줄 자동 수집$")
+_OLD_LIVEHOUSE_TOUR_JA_RE = re.compile(r"\s*公式スケジュール自動収集$")
+_OLD_AUTO_SEARCH_TOKEN_RE = re.compile(r"\s*지하아이돌\s*자동\s*수집")
+
+
+def normalize_collector_tours(events) -> int:
+    """옛 "자동 수집" 문구(포털·라이브하우스)를 출처 표기로 바꿔 준다.
+
+    · 포털 : '전국 아이돌 일정 포털 자동 수집 (이름)' → KO '출처: 한국어 출처명' / JA '出典：名前'
+    · 회장 : '{회장} 공식 스케줄 자동 수집' → KO '{회장} 공식 스케줄' / JA '{회장} 公式スケジュール'
+    · data-search 에 붙던 '지하아이돌 자동수집' 토큰도 뺀다.
+    이미 요금·메모가 붙은 tour(EVENT_FIELD_PATCHES 결과 — AIR FES·1/7 アイドル好き·12/29 IDOORLOVES 등)는
+    옛 패턴과 맞지 않으므로 건드리지 않는다. 바뀐 이벤트 수를 돌려준다.
+    """
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        touched = False
+        tour = str(ev.get("tour") or "").strip()
+        tour_ja = str(ev.get("tourJa") or "").strip()
+        m = _OLD_PORTAL_TOUR_KO_RE.match(tour)
+        if m:
+            src_ja = m.group(1).strip()
+            ev["tour"] = "출처: %s" % (_PORTAL_KO_BY_JA.get(src_ja) or src_ja)
+            ev["tourJa"] = "出典：%s" % src_ja
+            touched = True
+        elif _OLD_PORTAL_TOUR_JA_RE.match(tour_ja):
+            src_ja = _OLD_PORTAL_TOUR_JA_RE.match(tour_ja).group(1).strip()
+            if not tour or tour == tour_ja:
+                ev["tour"] = "출처: %s" % (_PORTAL_KO_BY_JA.get(src_ja) or src_ja)
+            ev["tourJa"] = "出典：%s" % src_ja
+            touched = True
+        else:
+            if _OLD_LIVEHOUSE_TOUR_KO_RE.search(tour):
+                ev["tour"] = _OLD_LIVEHOUSE_TOUR_KO_RE.sub(" 공식 스케줄", tour)
+                touched = True
+            if _OLD_LIVEHOUSE_TOUR_JA_RE.search(tour_ja):
+                ev["tourJa"] = _OLD_LIVEHOUSE_TOUR_JA_RE.sub(" 公式スケジュール", tour_ja)
+                touched = True
+        search = ev.get("search")
+        if isinstance(search, str) and _OLD_AUTO_SEARCH_TOKEN_RE.search(search):
+            ev["search"] = _OLD_AUTO_SEARCH_TOKEN_RE.sub("", search).strip()
+            touched = True
+        if touched:
+            changed += 1
+    return changed
 
 
 def load_event_i18n() -> dict:
@@ -2842,6 +2896,10 @@ DUPLICATE_EVENT_DROP_IDS = (
     "portal-tick-0dc337793f",
     # 2026-12-27: LuvHz 年末単独公演(TIGET 549265) = VARON 자동 수집 auto-varon-58035 와 같은 공연.
     "portal-tige-73e4a355a8",
+    # 2026-12-27 T-373: 12/27 ワチャチャライブ 12月東京定期 중복 1쌍 —
+    # portal-idol-83d5cea311(idolgenba, 13:00/13:30 · 会場 'Akihabara CafeBar & EventSpace Galaxy')을 빼고
+    # portal-tick-b2c15c51be(TicketDive 공식 https://ticketdive.com/event/vLoGFrA5Czx0iXcVpQ6k, 12:15/12:45 · 秋葉原Galaxy) 유지.
+    "portal-idol-83d5cea311",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
@@ -2888,6 +2946,65 @@ EVENT_FIELD_PATCHES = {
         "walkIn": "ok",
         "walkInNoteKo": "당일권 +¥500",
         "walkInNoteJa": "当日券 +¥500",
+    },
+    # 2027-01-07 「アイドル好きで何がわるい」 — 세나님 직접 요청(2026-12-27).
+    # 공식 TicketDive https://ticketdive.com/event/u7f7dK1geSPr6c :
+    #   会場 アメリカ村 FANJ twice + ナンバーゲート / 優先 ¥2,000（+1D）· 一般 ¥0（+2D）/ OPEN 18:00 / START 18:20.
+    # 아이돌현장 포털이 회장을 'FANJ twice' 한 곳으로, 요금을 빈 값으로 넘겨서 공식 확인값으로 고정한다.
+    # (내부 자동수집 문구 '全国アイドル日程ポータル自動収集（アイドル現場）' 도 tour 빈 값으로 뺀다.)
+    "portal-idol-d9c5512c05": {
+        "venue": "アメリカ村 FANJ twice & NUMBER GATE",
+        "venueJa": "アメリカ村 FANJ twice & NUMBER GATE",
+        "price": "우선 ¥2,000 (+1D) / 일반 ¥0 (+2D)",
+        "price_ja": "優先 ¥2,000（+1D） / 一般 ¥0（+2D）",
+        "tour": "",
+        "tourJa": "",
+    },
+    # 2026-12-29(화) IDOORLOVES -2026終わらせへんでぇ祭- (心斎橋Music Club JANUS) — 세나님 추가 요청(2026-12-27).
+    # 공식 LivePocket https://livepocket.jp/e/261229id : OPEN 14:30 / START 14:50 /
+    #   一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）/ 当日券 ¥2,000.
+    # 아이돌현장 포털은 START 14:50 만 넘기고 요금이 빈 값 → 공식 확인값으로 고정. 옛 '자동수집' tour 문구도 요금 안내로 교체.
+    "portal-idol-34f213e799": {
+        "time": "OPEN 14:30 / START 14:50",
+        "timeJa": "OPEN 14:30 / START 14:50",
+        "openTime": "14:30",
+        "startTime": "14:50",
+        "timeText": "OPEN 14:30 / START 14:50",
+        "price": "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)",
+        "price_ja": "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）",
+        "tour": "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)",
+        "tourJa": "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 ¥2,000",
+        "walkInNoteJa": "当日券 ¥2,000",
+    },
+    # T-373 시간 역전/불일치 3건(2026-12-27, 공식 페이지 직접 확인) — 매 sync 재적용.
+    # · 12/30 IDOL REINE 2026 year end — TIGET https://tiget.net/events/546090 : OPEN 11:30 / START 11:50 (DB 11:50/11:30 역전)
+    "portal-even-34890f3c3b": {
+        "time": "OPEN 11:30 / START 11:50",
+        "timeJa": "OPEN 11:30 / START 11:50",
+        "openTime": "11:30",
+        "startTime": "11:50",
+        "timeText": "OPEN 11:30 / START 11:50",
+    },
+    # · 12/31 KATA☆CHU ワンマンライブ〜Cherry on top〜 — TicketDive https://ticketdive.com/event/katachuoneman_cherryontop1231 :
+    #   SHIBUYA DIVE · OPEN 10:55 / START 11:15 (DB OPEN 15:10 / START 11:15 역전)
+    "portal-idol-3b86674928": {
+        "time": "OPEN 10:55 / START 11:15",
+        "timeJa": "OPEN 10:55 / START 11:15",
+        "openTime": "10:55",
+        "startTime": "11:15",
+        "timeText": "OPEN 10:55 / START 11:15",
+    },
+    # · 12/27 ワチャチャライブ 12月東京定期 — 공식 TicketDive https://ticketdive.com/event/vLoGFrA5Czx0iXcVpQ6k :
+    #   秋葉原Galaxy · OPEN 12:15 / START 12:45. 중복인 idolgenba 쪽(portal-idol-83d5cea311, 13:00/13:30)은
+    #   DUPLICATE_EVENT_DROP_IDS 에서 빼고 TicketDive 쪽(portal-tick-b2c15c51be)을 남긴다.
+    "portal-tick-b2c15c51be": {
+        "time": "OPEN 12:15 / START 12:45",
+        "timeJa": "OPEN 12:15 / START 12:45",
+        "openTime": "12:15",
+        "startTime": "12:45",
+        "timeText": "OPEN 12:15 / START 12:45",
     },
 }
 
@@ -2976,11 +3093,11 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
         nxt = day + datetime.timedelta(days=1)
         region = site.get("region", "osaka")
         if region == "osaka":
-            search = ("%s %s %s osaka %s 지하아이돌 자동수집"
+            search = ("%s %s %s osaka %s"
                       % (ent["title"], site["venue"], site.get("area_ko", "아메무라"), day.isoformat())).lower()
         else:
             # 도쿄 등 다른 지역 라이브하우스 — 검색 문자열에 오사카가 섞이지 않게 지역 단어를 따로 적는다.
-            search = ("%s %s %s %s %s 지하아이돌 자동수집"
+            search = ("%s %s %s %s %s"
                       % (ent["title"], site["venue"], site.get("area_ko", ""),
                          site.get("search_region", region), day.isoformat())).lower()
         ev = {
@@ -2995,7 +3112,7 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
             "sourceSite": site["key"],
             "detailUrl": ent["detailUrl"],
             "artist": ent["title"],
-            "tour": site.get("auto_tour", "%s 공식 스케줄 자동 수집" % site["name"]),
+            "tour": site.get("auto_tour", "%s 공식 스케줄" % site["name"]),
             "venue": site["venue"],
             "start": day.isoformat(),
             "end": day.isoformat(),
@@ -3165,6 +3282,34 @@ PORTAL_SOURCES = {
     "qs_abeno": "あべのキューズモール",
     "qs_morinomiya": "もりのみやキューズモールBASE",
 }
+# 포털 출처 표시용 한국어 출처명 (2026-12-27 세나님 지시 #107877) — "자동 수집" 문구 폐지,
+# 기계 음차(아이돌라이브포타루·이벤타노토 등) 금지하고 사람이 읽는 이름을 쓴다.
+PORTAL_SOURCES_KO = {
+    "idolgenba": "아이돌 현장",
+    "idol_live": "아이돌 라이브 포털",
+    "idolwatch": "IDOL Watch",
+    "idol_live_tokyo": "아이돌 라이브 포털 도쿄",
+    "idolwatch_tokyo": "IDOL Watch 도쿄",
+    "ticketdive": "TicketDive",
+    "tiget": "TIGET",
+    "gorilla": "GORILLA HALL OSAKA",
+    "zepp_namba": "Zepp Namba",
+    "zepp_bayside": "Zepp Osaka Bayside",
+    "namba_hatch": "난바 Hatch",
+    "sunhall": "신사이바시 SUNHALL",
+    "esaka_muse": "ESAKA MUSE",
+    "kyoto_muse": "KYOTO MUSE",
+    "kobe_world": "고베 월드기념홀",
+    "livepocket": "LivePocket",
+    "eventernote": "이벤터노트",
+    "livefans": "LiveFans",
+    "tower_shibuya": "타워레코드 시부야점",
+    "riverplace": "미나토마치 리버플레이스",
+    "qs_abeno": "아베노 큐즈몰",
+    "qs_morinomiya": "모리노미야 큐즈몰 BASE",
+}
+# 일본어 출처명(옛 포털 투어 문자열의 괄호 안 값) → 한국어 출처명 (옛 캐시 정리용).
+_PORTAL_KO_BY_JA = {ja: PORTAL_SOURCES_KO.get(key, ja) for key, ja in PORTAL_SOURCES.items()}
 # 14일(기본 포털 창)을 넘어 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼·티켓/공연 집계.
 PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bayside",
                        "namba_hatch", "sunhall", "esaka_muse", "kyoto_muse", "kobe_world",
@@ -3726,7 +3871,7 @@ def _portal_to_event(rec: dict) -> dict:
         "sourceSite": rec.get("source", ""),
         "detailUrl": rec.get("detailUrl") or "",
         "artist": title,
-        "tour": "전국 아이돌 일정 포털 자동 수집 (%s)" % PORTAL_SOURCES.get(rec.get("source"), rec.get("source", "")),
+        "tour": "출처: %s" % (PORTAL_SOURCES_KO.get(rec.get("source")) or PORTAL_SOURCES.get(rec.get("source"), rec.get("source", ""))),
         "venue": venue,
         "start": rec["date"],
         "end": rec["date"],
@@ -3744,6 +3889,10 @@ def _portal_to_event(rec: dict) -> dict:
         "searchQuery": "",
         "search": " ".join([title, venue] + lineup).lower(),
     }
+    # JA 출처 표기 — "出典：X" (X = 소스 이름, 일본어 표기 그대로)
+    _src_ja = PORTAL_SOURCES.get(rec.get("source"), rec.get("source", ""))
+    if _src_ja:
+        ev["tourJa"] = "出典：%s" % _src_ja
     # 오사카 밖 포털 공연: 회장·지역에서 도시 권역을 정확히 잡는다('Japan' 전역 폴백 금지)
     ev["searchQuery"] = airbnb_search_query(ev)
     if rec.get("ticketLinks"):
@@ -5469,11 +5618,14 @@ AFF_STRIPS = {
         "title_ja": "🚄 関空 → 市内 空港特急",
         "note_ko": "제휴 링크 예약 시 일정 수수료를 제공받습니다.",
         "note_ja": "提携リンク経由のご予約で報酬を受け取る場合があります。",
+        # (key, cls, KO 라벨, KO URL, JA URL) — JA 모드는 같은 상품의 /ja/ 페이지로 보낸다.
         "links": (
             ("rapit", "", "Klook 라피트 (공항→난바)",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F"),
             ("haruka", "", "Klook 하루카 (공항→오사카)",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F"),
         ),
     },
     "esim": {
@@ -5484,9 +5636,11 @@ AFF_STRIPS = {
         "note_ja": "提携リンク経由のご購入で報酬を受け取る場合があります。",
         "links": (
             ("airalo", "esim", "Airalo 일본 eSIM",
-             "https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim"),
+             "https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim",
+             "https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fja%2Fjapan-esim"),
             ("yesim", "yesim", "Yesim 일본 eSIM",
-             "https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F"),
+             "https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F",
+             "https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fja%2Fcountry%2Fjapan%2F"),
         ),
     },
     "hotel": {
@@ -5497,11 +5651,14 @@ AFF_STRIPS = {
         "note_ja": "提携リンク経由のご予約で報酬を受け取る場合があります。",
         "links": (
             ("ohotel", "", "Klook 오사카 호텔",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fhotels%2Fcity%2F28-osaka%2F"),
             ("thotel", "", "Klook 도쿄 호텔",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fhotels%2Fcity%2F26-tokyo%2F"),
             ("otrans", "", "Klook 오사카 교통·패스",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F"),
         ),
     },
 }
@@ -5509,15 +5666,21 @@ AFF_STRIP_AFTER = {spec["after"]: key for key, spec in AFF_STRIPS.items()}
 
 
 def render_aff_strip(kind: str) -> str:
-    """공연 카드 사이에 끼우는 인라인 제휴 스트립. 제목·PR·고지·버튼 모두 KO↔JA 전환 대상."""
+    """공연 카드 사이에 끼우는 인라인 제휴 스트립. 제목·PR·고지·버튼 모두 KO↔JA 전환 대상.
+
+    링크는 새 창(target=_blank · rel="sponsored nofollow noopener noreferrer")으로 열고,
+    JA 모드에서는 같은 상품의 /ja/ 페이지(data-ja-href)로 보낸다(applyLang 이 href 를 바꾼다).
+    """
     spec = AFF_STRIPS[kind]
     links = "\n".join(
-        '          <a class="aff-btn%s" data-aff="%s" href="%s" rel="sponsored nofollow noopener">%s</a>'
-        % ((" " + cls) if cls else "", key, href, esc(label))
-        for key, cls, label, href in spec["links"]
+        '          <a class="aff-btn%s" data-aff="%s" href="%s" data-ko-href="%s" data-ja-href="%s" '
+        'target="_blank" rel="sponsored nofollow noopener noreferrer">%s</a>'
+        % ((" " + cls) if cls else "", key, href_ko, href_ko, href_ja, esc(label))
+        for key, cls, label, href_ko, href_ja in spec["links"]
     )
     return (
-        '      <aside class="aff-inline" data-aff-strip="%s" aria-label="%s">\n'
+        '      <aside class="aff-inline" data-aff-strip="%s" aria-label="%s" '
+        'data-aria-ko="%s" data-aria-ja="%s">\n'
         '        <div class="aff-inline-head">\n'
         '          <p class="aff-inline-title" data-ko="%s" data-ja="%s">%s</p>\n'
         '          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>\n'
@@ -5525,7 +5688,7 @@ def render_aff_strip(kind: str) -> str:
         '        <div class="aff-grid">\n%s\n        </div>\n'
         '        <p class="aff-inline-note" data-ko="%s" data-ja="%s">%s</p>\n'
         '      </aside>'
-    ) % (kind, esc(spec["title_ko"]),
+    ) % (kind, esc(spec["title_ko"]), esc(spec["title_ko"]), esc(spec["title_ja"]),
          esc(spec["title_ko"]), esc(spec["title_ja"]), esc(spec["title_ko"]),
          links,
          esc(spec["note_ko"]), esc(spec["note_ja"]), esc(spec["note_ko"]))
@@ -6135,7 +6298,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
               <span class="cat-pill %(cat)s">%(cat_label)s</span>
               <span class="region-pill">%(region_label)s</span>%(nook_pill)s%(overlap_pill)s%(auto_pill)s%(user_pill)s%(fan_badge)s%(kw_pill)s%(info_pill)s
             </div>
-            <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기">☆</button>
+            <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기" data-aria-ko="관심 일정 찜하기" data-aria-ja="お気に入りに追加">☆</button>
           </div>
           <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>%(tour_line)s
           <div class="meta-grid">
@@ -6545,9 +6708,65 @@ def _replace_jsonld_block(html_text: str, key: str, script_html: str) -> str:
     return html_text[:i] + start + "\n  " + script_html + "\n" + end + html_text[j + len(end):]
 
 
+def _jst_clock_dt(day_str: str, clock_str: str):
+    """JST 'YYYY-MM-DD' + 'HH:MM'(0~47시, 24시 이상은 다음 날) → tz-aware datetime. 실패 시 None.
+
+    idol-stay 카드 JS jstClockMs 와 같은 규칙(라이브하우스 '25:45' 표기까지).
+    """
+    dm = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", str(day_str or "").strip())
+    cm = re.match(r"^(\d{1,2}):(\d{2})$", str(clock_str or "").strip())
+    if not dm or not cm:
+        return None
+    h, mi = int(cm.group(1)), int(cm.group(2))
+    if h < 0 or h > 47 or mi > 59:
+        return None
+    try:
+        base = datetime.datetime(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)), tzinfo=JST)
+    except ValueError:
+        return None
+    return base + datetime.timedelta(hours=h, minutes=mi)
+
+
+def visible_event_count(events: list, now: datetime.datetime) -> int:
+    """idol-stay 목록에 지금 보이는 공연 수 — JS dropEndedTodayCards 와 같은 규칙.
+
+    오늘(JST) 단발 공연 중 시작 시각(t0)이 있고 종료 시각(t1 또는 시작+2시간·당일 23:59 상한)이
+    이미 지난 카드는 JS 가 목록·건수에서 뺀다. 그 카드를 뺀 나머지 건수를 돌려준다(ads.html 통계용).
+    """
+    now = now or datetime.datetime.now(JST)
+    today_iso = now.date().isoformat()
+    count = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        start = str(ev.get("start") or "").strip()
+        end = str(ev.get("end") or start).strip() or start
+        t0 = event_start_clock(ev)
+        t1 = _explicit_end_clock(ev)
+        drop = False
+        if start and start == end and start == today_iso and t0:
+            start_dt = _jst_clock_dt(start, t0)
+            if start_dt is not None:
+                verified = _jst_clock_dt(start, t1) if t1 else None
+                if verified is not None and verified > start_dt:
+                    end_dt = verified
+                else:
+                    end_dt = start_dt + datetime.timedelta(hours=2)
+                    day_end = _jst_clock_dt(start, "23:59")
+                    if day_end is not None:
+                        end_dt = min(end_dt, day_end + datetime.timedelta(seconds=59))
+                if now > end_dt:
+                    drop = True
+        if not drop:
+            count += 1
+    return count
+
+
 def update_ads_stats(events_count: int, teams_count: int, detail_count: int, today: datetime.date) -> list:
     """ads.html '지금 오시스테의 규모' 통계 카드 숫자·기준일을 공개 데이터에 맞춘다.
 
+    · 등록 공연 일정 = idol-stay 목록에 지금 보이는 건수(오늘 종료된 단발 공연 제외 — main 의 visible_event_count).
+    · 기준일 = 본문 서브문과 푸터 #updated 를 같은 날짜로 맞춘다(옛 날짜 12-22 잔존 방지).
     바뀐 [(path, text)] 만 돌려준다 — 변경이 없으면 빈 목록.
     """
     if not os.path.exists(OUT_ADS_HTML):
@@ -6568,6 +6787,12 @@ def update_ads_stats(events_count: int, teams_count: int, detail_count: int, tod
                  'data-ja="%s時点の公開データです。"' % ja_date, new, count=1)
     new = re.sub(r'>\d{4}년 \d{1,2}월 \d{1,2}일 기준 공개 데이터입니다\.<',
                  '>%s 기준 공개 데이터입니다.<' % ko_date, new, count=1)
+    # 푸터 기준일(#updated) — 본문 기준일과 같은 날짜(ISO)로 맞춘다.
+    iso_date = today.isoformat()
+    new = re.sub(
+        r'(<div class="updated" id="updated" data-ko=")기준일: [^"]*(" data-ja=")基準日: [^"]*(">)[^<]*(</div>)',
+        lambda m: (m.group(1) + "기준일: " + iso_date + m.group(2) + "基準日: " + iso_date
+                   + m.group(3) + "기준일: " + iso_date + m.group(4)), new, count=1)
     if new == text:
         return []
     return [(OUT_ADS_HTML, new)]
@@ -6698,6 +6923,8 @@ def render_page_payload(template: str, events: list, availability: list, today: 
         "inline": inline_count,
         "chunkSize": CARD_CHUNK_SIZE,
         "chunkPrefix": CARD_CHUNK_PREFIX,
+        # 카드 청크 캐시 버스터 — 재생성마다 바뀌는 버전(?v=)으로 브라우저의 옛 청크 캐시를 비운다.
+        "ver": (now.strftime("%Y%m%d%H%M") if isinstance(now, datetime.datetime) else today.strftime("%Y%m%d")),
         "total": len(events),
         "teams": card_team_names(events),
         "rows": [card_meta_row(ev) for ev in events],
@@ -7283,7 +7510,8 @@ _TOP10_HALL = ("パシフィコ横浜", "グランキューブ大阪", "フェ�
                "スカラエスパシオ", "Aichi Sky Expo", "愛知県国際展示場", "神戸メリケンパーク",
                "蘇我スポーツ公園", "ホール")
 _PORTAL_TOUR_NOTE = ("전국 아이돌 일정 포털 자동 수집", "아이돌라이브포타루",
-                     "全国アイドル日程ポータル自動収集", "アイドルライブポータル")
+                     "全国アイドル日程ポータル自動収集", "アイドルライブポータル",
+                     "출처: ", "出典：")
 _DAY_SUFFIX_KO = re.compile(r"\s+(?:오사카|도쿄|나고야|후쿠오카|삿포로|요코하마|고베|사이타마|치바|교토|오키나와)\s*\d+\s*(?:일차|일|부|니치메)?\s*$")
 _DAY_SUFFIX_JA = re.compile(r"\s+(?:大阪|東京|名古屋|福岡|札幌|横浜|神戸|さいたま|千葉|京都|沖縄)\s*\d+\s*(?:日目|日|部)?\s*$")
 TOP10_CRITERIA_KO = (
@@ -7774,6 +8002,11 @@ def main(argv=None) -> int:
         if patched_again:
             print("IDOL_EVENT_PATCH re-applied=%d" % patched_again)
 
+        # 2026-12-27 세나님 지시(#107877) — 캐시·스냅샷에 남은 옛 '자동 수집' tour 문구도 출처 표기로 바꿔 준다.
+        normalized_tours = normalize_collector_tours(events)
+        if normalized_tours:
+            print("IDOL_TOUR_NORM normalized=%d" % normalized_tours)
+
         # T-362 — 캐시의 옛 KO 라벨(좌석 등급 소실·ADV/DOOR)도 JA 원문에서 다시 만든다.
         print("IDOL_KO_REFRESH changed=%d" % refresh_event_ko_fields(events))
 
@@ -7889,7 +8122,7 @@ def main(argv=None) -> int:
             venue_guides_doc = None
         static_updates = update_static_jsonld(top_doc, venue_guides_doc)
         static_updates += update_ads_stats(
-            summary["events"], tc["teams"],
+            visible_event_count(events, now), tc["teams"],
             sum(1 for t in teams_doc["teams"] if t.get("photo") or t.get("bio") or t.get("bioJa")), today)
         # SEO 키워드 랜딩(장르 → 지역 → 오늘/주말) — 오사카 공개 일정으로 매 동기화마다 다시 렌더한다.
         try:

@@ -9,7 +9,7 @@
   var DATA_URL = "data/idol_teams.json";
   // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
   var VIDEOS_URL = "data/team_videos.json";
-  // 📸 팀별 상시 체키·특전권 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
+  // 📸 팀별 상시 체키·특전회 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
   var CHEKI_URL = "data/team_cheki_prices.json";
   // 🔗 팀 공식 SNS 통합 목록(data/team_social.json — 시트 3탭 + 프로필 + MV 병합본).
   //    X · Instagram · YouTube 공식 아이콘 버튼의 1차 출처다(로드 실패 시 기존 links 로 폴백).
@@ -76,10 +76,10 @@
       videoPlay: "여기서 재생",
       videoOpen: "▶ YouTube에서 열기",
       videoNote: "클릭하면 이 자리에서 바로 재생돼요. 영상은 YouTube에서 불러와요.",
-      chekiTitle: "📸 체키·특전권 시세",
+      chekiTitle: "📸 체키·특전회 요금",
       chekiSource: "공식 안내 ↗",
       chekiMeta: "상시 요금 기준 · 공연별 변동 가능",
-      chekiAria: function (name) { return name + " 체키·특전권 시세"; },
+      chekiAria: function (name) { return name + " 체키·특전회 요금"; },
       snsAria: function (name, label) { return name + " " + label + " 공식 계정"; },
       videoKinds: {
         official_mv: "공식 MV", official_live: "공식 라이브 영상", official_live_mv: "공식 라이브·MV",
@@ -907,7 +907,7 @@
     return box;
   }
 
-  /* 📸 체키·특전권 시세 박스 — 공식 출처에서 확인된 항목만 미니 표로 보여 준다. 없으면 null(섹션 숨김). */
+  /* 📸 체키·특전회 요금 박스 — 공식 출처에서 확인된 항목만 미니 표로 보여 준다. 없으면 null(섹션 숨김). */
   function renderCheki(cheki, displayName) {
     if (!cheki || !cheki.entry || !Array.isArray(cheki.items) || !cheki.items.length) return null;
     var tr = t();
@@ -1341,7 +1341,7 @@
 
     if (memberProfiles) body.appendChild(memberProfiles);
 
-    // 📸 체키·특전권 시세 — 공식 출처에서 확인된 팀만 표시(없는 팀은 섹션 자체를 넣지 않는다).
+    // 📸 체키·특전회 요금 — 공식 출처에서 확인된 팀만 표시(없는 팀은 섹션 자체를 넣지 않는다).
     var chekiSection = renderCheki(findCheki(team.name || name), displayName);
     if (chekiSection) body.appendChild(chekiSection);
 

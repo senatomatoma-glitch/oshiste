@@ -776,6 +776,12 @@ class CollectorTourFilterTests(unittest.TestCase):
             ev = {"tourKo": tour, "tourJa": tour, "artistKo": "LuvHz 単独公演", "artistJa": "LuvHz 単独公演"}
             self.assertEqual(landing._meaningful_tour(ev), "", tour)
             self.assertEqual(landing._tour_ja(ev), "", tour)
+        # 2026-12-27 #107877 새 출처 표기(출처: X / 出典：X · {회장} 공식 스케줄)도 카드 부제목으로 싣지 않는다
+        for ko, ja in (("출처: TicketDive", "出典：TicketDive"), ("출처: 아이돌 현장", "出典：アイドル現場"),
+                       ("아메리카무라 DROP 공식 스케줄", "アメリカ村 DROP 公式スケジュール")):
+            ev = {"tourKo": ko, "tourJa": ja, "artistKo": "LuvHz 単独公演", "artistJa": "LuvHz 単独公演"}
+            self.assertEqual(landing._meaningful_tour(ev), "", ko)
+            self.assertEqual(landing._tour_ja(ev), "", ja)
         # 진짜 투어명은 그대로 남는다
         ev = {"tourKo": "全国ツアー 2027", "tourJa": "全国ツアー 2027",
               "artistKo": "LuvHz", "artistJa": "LuvHz"}

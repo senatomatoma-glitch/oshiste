@@ -287,10 +287,16 @@ class CollectTests(unittest.TestCase):
         self.assertIn('class="rk-mem-grid"', html)
         self.assertIn('class="rk-mem-photo"', html)
         self.assertIn('href="https://x.com/sgsp_riru"', html)
-        # X 버튼에 data-ko/data-ja(텍스트 쌍)를 달면 applyLang 이 𝕏 글자를 덮어쓴다 — aria 전용만
+        # X 버튼에 data-ko/data-ja(텍스트 쌍)를 달면 applyLang 이 버튼 내용을 덮어쓴다 — aria 전용만
         x_btn = re.search(r'<a class="rk-mem-x"[^>]*>', html).group(0)
         self.assertNotIn("data-ko=", x_btn)
         self.assertIn('data-aria-ko="히메가와리루 X 프로필"', x_btn)
+        # 2026-12-27 P0-2: 𝕏(U+1D54F) 글자는 폰트에 따라 ☒ 로 깨진다 → 인라인 SVG X 글리프
+        self.assertNotIn("𝕏", html)
+        self.assertIn('class="rk-mem-x"', html)
+        self.assertIn('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" '
+                      'd="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835'
+                      'L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>', html)
 
     def test_team_extraction_matches_db_and_falls_back_to_prefix(self):
         _, pairs = rook.team_index({"teams": [{"name": "ケセラブルー"}, {"name": "SUGAR SPARK"}]})
@@ -395,9 +401,10 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertTrue(spark["bioJa"].startswith("SUGAR SPARK") and HANGUL.search(spark["bioJa"]) is None)
         self.assertEqual([m["name"] for m in spark["members"]],
                          ["姫川りる", "夢ちろる", "甘追いちご", "水瀬けい", "明音りん"])
-        # T-362: 공식 읽기가 확인된 멤버는 띄어쓴 독음, 독음 미확정(甘追いちご)은 nameKo 없음
+        # T-362: 공식 읽기가 확인된 멤버는 띄어쓴 독음.
+        # 2026-12-27 P0-2: 甘追いちご — 공식 X(@SUGAR_SPARK_) 멤버 발표 「甘追(あまおう)いちご」 → 아마오우 이치고 (KO 공란 해소)
         self.assertEqual([m.get("nameKo") for m in spark["members"]],
-                         ["히메가와 리루", "유메 치로루", None, "미나세 케이", "아카네 린"])
+                         ["히메가와 리루", "유메 치로루", "아마오우 이치고", "미나세 케이", "아카네 린"])
         self.assertEqual([m["xUrl"] for m in spark["members"]],
                          ["https://x.com/sgsp_riru", "https://x.com/sgsp_chirol", "https://x.com/sgsp_ichigo",
                           "https://x.com/sgsp_kei", "https://x.com/sgsp_rin"])
@@ -1034,6 +1041,36 @@ class CascadeChipLabelTests(unittest.TestCase):
         self.assertIn('btn.classList.toggle("zero", n === 0)', script)
         self.assertNotIn("disabled", script)
         self.assertNotIn("pointerEvents", script)
+
+
+class T373RookieExclusionTests(unittest.TestCase):
+    """T-373(2026-12-27) — 이미 데뷔·활동 중인 팀 7건을 신인 목록에서 뺐고, 조건부(Lastmira)는 남겼다."""
+
+    def test_established_events_removed_and_conditional_kept(self):
+        doc = json.loads(read("data/idol_rookies.json"))
+        ids = {e["id"] for e in doc["events"]}
+        excluded = (
+            "portal-tige-b1c846b2c0",   # モードラ — 1st LIVE DVD リリースPARTY
+            "portal-tige-1cec9d498f",   # first crush — 定期公演(生誕祭＆新春初ライブ)
+            "portal-idol-dd2cca306e",   # MELYUME — 2026-01-10 デビュー / 1st ONEMAN
+            "portal-tige-160c16b86e",   # 桜伊りい子 — ソロデビュー＆生誕祭(그룹 오추출)
+            "portal-idol-351fa87a75",   # Prism☆Prince — 既存グループ / 1st ONE MAN
+            "portal-tick-ad6860ffd7",   # Gimme!×Gimme! — 2026-04-12 プレデビュー
+            "portal-live-3f57f8a0ac",   # Dr.CUTTER — 2026-07-06 デビュー
+        )
+        for eid in excluded:
+            self.assertNotIn(eid, ids, eid)
+            self.assertIn(eid, rook._ESTABLISHED_ROOKIE_EVENT_IDS, eid)
+        # 조건부(공식 회장 미확정) Lastmira 는 제외하지 않는다
+        self.assertIn("portal-even-fef18c6327", ids)
+        self.assertNotIn("portal-even-fef18c6327", rook._ESTABLISHED_ROOKIE_EVENT_IDS)
+        html = read("rookies.html")
+        for name in ("モードラ", "Gimme!×Gimme!", "Dr.CUTTER", "Prism☆Prince"):
+            self.assertNotIn('data-team="%s"' % rook._norm(name), html, name)
+        # 체크인 산출물의 모든 멤버에 KO 독음이 채워져 있다(甘追いちごを含む)
+        for e in doc["events"]:
+            for m in (e.get("teamProfile") or {}).get("members") or []:
+                self.assertTrue(m.get("nameKo"), (e.get("id"), m.get("name")))
 
 
 if __name__ == "__main__":

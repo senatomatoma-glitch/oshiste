@@ -38,7 +38,7 @@ class OshiBarTests(unittest.TestCase):
     def test_oshi_bar_markup_and_wiring_in_template_and_page(self):
         for name, text in (("template", self.tpl), ("idol-stay.html", self.page)):
             for needle in (
-                '<section class="oshi-bar" id="oshi-bar" aria-label="내 오시" hidden>',
+                '<section class="oshi-bar" id="oshi-bar" aria-label="내 오시" data-aria-ko="내 오시" data-aria-ja="推し" hidden>',
                 'id="oshi-chips"', 'id="oshi-add-btn"',
                 'data-ko="💗 내 오시" data-ja="💗 推し"',
                 'data-ko="+ 오시 추가" data-ja="+ 推し追加"',

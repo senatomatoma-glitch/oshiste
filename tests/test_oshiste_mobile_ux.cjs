@@ -411,7 +411,7 @@ test('P0-2/P1: 지역 필터 시트 「N건 보기」는 필터를 적용하고 
   assert.equal(els['sheet-close'].getAttribute('aria-label'), '닫기');
 
   for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
-    assert.ok(text.includes('id="sheet-close" type="button" aria-label="닫기"><svg'), name + ' :: SVG X');
+    assert.ok(text.includes('id="sheet-close" type="button" aria-label="닫기" data-aria-ko="닫기" data-aria-ja="閉じる"><svg'), name + ' :: SVG X');
     assert.ok(!text.includes('aria-label="닫기">✕'), name + ' :: 깨진 ✕ 문자 제거');
     assert.ok(text.includes('function applySheetFiltersAndClose()'), name);
     assert.ok(text.includes('applyBtn.addEventListener("click", applySheetFiltersAndClose)'), name);

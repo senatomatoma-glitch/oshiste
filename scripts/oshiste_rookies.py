@@ -94,6 +94,34 @@ _ANY_KW_RE = re.compile("|".join(p.pattern for p in (_RESTART_RE, _DEBUT_RE)), r
 #   통째로 빼고 신인 목록에서도 뺀다.
 _NON_IDOL_ROOKIE_TEAM_NAMES = ("Requiem HARU.", "ZIYOLA")
 
+# 신인 아님 — 이미 데뷔·활동 중인 팀의 원맨·생일·DVD 발매·정기공연 (2026-12-27 T-373 공식 확인 제외 추천 7건).
+# 공식 근거를 직접 확인한 것만 넣는다(조건부·미확인 Lastmira portal-even-fef18c6327 는 넣지 않음).
+#  · portal-tige-b1c846b2c0 モードラ — “モードラ1st LIVE DVD リリースPARTY” (1st LIVE DVD 발매 파티)
+#    https://tiget.net/events/534612
+#  · portal-tige-1cec9d498f first crush — “定期公演” 高咲める生誕祭&新春初ライブ (활동 중 팀의 정기공연)
+#    https://tiget.net/events/545324
+#  · portal-idol-dd2cca306e MELYUME — 공식 사이트 “2026年1月10日 デビュー” (1/4 는 1st ONEMAN)
+#    https://www.melyume.jp/ · https://livepocket.jp/e/melyume_1stoneman
+#  · portal-tige-160c16b86e 桜伊りい子 — “桜伊りい子生誕祭＆ソロデビュー” (그룹 'らん' 오추출)
+#    https://tiget.net/events/547413
+#  · portal-idol-351fa87a75 Prism☆Prince — 2026-11 이전부터 활동(GIGGS 23건·11/28·12/19 등), 12/29 1st ONE MAN
+#    https://giggs.eggs.mu/artist/7314bf3238fd11f180340a · https://ticketdive.com/event/PrismPrince1229
+#  · portal-tick-ad6860ffd7 Gimme!×Gimme! — 소속사 공식 “4月12日プレデビュー” (1/13 1st ONEMAN)
+#    https://mec-ent.com/artist/
+#  · portal-live-3f57f8a0ac Dr.CUTTER — 소속사 공식 “2026年7月6日デビュー” (1/12 1st ワンマン)
+#    https://www.tearrabbits.com/ · https://livepocket.jp/e/t2fo1
+_ESTABLISHED_ROOKIE_EVENT_IDS = frozenset({
+    "portal-tige-b1c846b2c0",
+    "portal-tige-1cec9d498f",
+    "portal-idol-dd2cca306e",
+    "portal-tige-160c16b86e",
+    "portal-idol-351fa87a75",
+    "portal-tick-ad6860ffd7",
+    "portal-live-3f57f8a0ac",
+})
+# 같은 팀의 다른 공연이 다시 수집돼도 신인 목록에 안 붙게 (정확 일치 team_key만 — 2글자 'らん' 같은 부분문자열 검색은 하지 않는다).
+# _norm 이 아래에 정의되므로 값 계산은 _NON_IDOL_ROOKIE_KEYS 옆에서 한다.
+
 # 구분 배지 (KO / JA)
 BADGES = {
     "debut": ("데뷔", "デビュー"),
@@ -167,6 +195,9 @@ def _norm(text: str) -> str:
 
 
 _NON_IDOL_ROOKIE_KEYS = {_norm(n) for n in _NON_IDOL_ROOKIE_TEAM_NAMES}
+# 신인 아님 팀 키 — _norm 이 아래에 정의되므로 여기서 계산한다.
+_ESTABLISHED_ROOKIE_TEAM_KEYS = {_norm(n) for n in (
+    "モードラ", "first crush", "MELYUME", "Prism☆Prince", "Gimme!×Gimme!", "Dr.CUTTER")}
 
 
 def _http_url(value) -> str:
@@ -176,6 +207,13 @@ def _http_url(value) -> str:
 
 # 개인 X 프로필만 카드에 건다(https·x.com/twitter.com 경로만 통과).
 _X_URL_RE = re.compile(r"^https://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_.\-]+(?:[/?#]\S*)?$", re.I)
+
+# X(구 Twitter) 버튼 글리프 — U+1D54F(𝕏) 문자는 폰트에 따라 ☒로 깨져 보여서
+# team-card.js SNS_ICON_SVG.x 와 같은 인라인 SVG 경로를 쓴다.
+_X_ICON_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+               '<path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817'
+               'L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>'
+               '</svg>')
 
 
 def _asset_or_url(value, base_dir: str) -> str:
@@ -466,6 +504,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         if (team_key in _NON_IDOL_ROOKIE_KEYS or _norm(team_name) in _NON_IDOL_ROOKIE_KEYS
                 or any(k in _norm(title_ja or title_ko) for k in _NON_IDOL_ROOKIE_KEYS)):
             continue                          # 비아이돌 밴드(Requiem HARU.·ZIYOLA) — 신인 목록 제외
+        if (str(ev.get("id") or "") in _ESTABLISHED_ROOKIE_EVENT_IDS
+                or team_key in _ESTABLISHED_ROOKIE_TEAM_KEYS or _norm(team_name) in _ESTABLISHED_ROOKIE_TEAM_KEYS):
+            continue                          # 이미 데뷔·활동 중인 팀의 원맨·정기공연·DVD 발매 — 신인 목록 제외(T-373)
         rec = {
             "id": str(ev.get("id") or ""),
             "kind": cls["kind"],
@@ -678,6 +719,7 @@ _RK_STYLE = """
       border: 1px solid #EADCE2; border-radius: 999px; background: #fff; color: #111; font-size: 12px; font-weight: 800;
       line-height: 1; text-decoration: none;
     }
+    .rk-mem-x svg { width: 15px; height: 15px; display: block; }
     .rk-mem-x:hover, .rk-mem-x:focus-visible { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); outline: none; }
     .rk-mem-x:active { transform: scale(0.95); }
     .rk-mem-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
@@ -976,8 +1018,8 @@ def _members_html(members) -> str:
                 aria_ja = ("%s X プロフィール" % ja) if ja else "X プロフィール"
                 # aria 라벨은 data-aria-* 로만 — data-ko/data-ja 를 달면 applyLang 이 𝕏 글자를 덮어쓴다.
                 cell.append('<a class="rk-mem-x" href="%s" target="_blank" rel="noopener noreferrer" '
-                            'data-aria-ko="%s" data-aria-ja="%s" aria-label="%s">𝕏</a>' % (
-                                esc(x_url), esc(aria_ko), esc(aria_ja), esc(aria_ko)))
+                            'data-aria-ko="%s" data-aria-ja="%s" aria-label="%s">%s</a>' % (
+                                esc(x_url), esc(aria_ko), esc(aria_ja), esc(aria_ko), _X_ICON_SVG))
             items.append('<li class="rk-mem" data-member="%s">%s</li>' % (esc(ja or ko), "".join(cell)))
         grid = '<ul class="rk-mem-grid">%s</ul>' % "".join(items)
     else:

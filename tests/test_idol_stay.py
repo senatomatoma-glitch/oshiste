@@ -275,18 +275,34 @@ class PageExtrasTests(unittest.TestCase):
         self.assertIn("layoutAffiliateStrips();", page)
         self.assertNotIn("strips.forEach(strip => { strip.hidden = filtering; });", page)
         # 미니앱에서 검증한 Travelpayouts 링크 7종 그대로 (Klook 5 + eSIM 2)
-        self.assertEqual(page.count('rel="sponsored nofollow noopener"'), 7)
-        self.assertEqual(page.count("marker=810526"), 5)
-        self.assertEqual(page.count("sub_id=idol-stay"), 5)
-        self.assertEqual(page.count("airalo.tpx.lu"), 1)
-        self.assertEqual(page.count("yesim.tpx.lu"), 1)
+        # 2026-12-27 P0-1: 링크 7개 모두 새 창(target="_blank" rel="sponsored nofollow noopener noreferrer") + JA 는 /ja/ URL(data-ja-href)
+        self.assertEqual(page.count('rel="sponsored nofollow noopener noreferrer"'), 7)
+        self.assertEqual(page.count('<a class="aff-btn'), 7)
+        self.assertEqual(page.count('target="_blank" rel="sponsored nofollow noopener noreferrer"'), 7)
+        # href·data-ko-href·data-ja-href 가 링크마다 한 벌씩 3회씩 들어간다
+        self.assertEqual(page.count("marker=810526"), 15)
+        self.assertEqual(page.count("sub_id=idol-stay"), 15)
+        self.assertEqual(page.count("airalo.tpx.lu"), 3)
+        self.assertEqual(page.count("yesim.tpx.lu"), 3)
         self.assertEqual(len(set(re.findall(r'data-aff="([^"]+)"', page))), 7)
         for host in ("airalo.tpx.lu", "yesim.tpx.lu", "klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka",
-                     "klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo", "599-kansai-airport-namba-train-ticket-osaka"):
+                     "klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo", "599-kansai-airport-namba-train-ticket-osaka",
+                     # JA 모드용 /ja/ 링크가 data-ja-href 에 들어 있다
+                     "klook.com%2Fja%2Fhotels%2Fcity%2F28-osaka", "klook.com%2Fja%2Fhotels%2Fcity%2F26-tokyo",
+                     "klook.com%2Fja%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka",
+                     "klook.com%2Fja%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka",
+                     "klook.com%2Fja%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport",
+                     "airalo.com%2Fja%2Fjapan-esim", "yesim.tech%2Fja%2Fcountry%2Fjapan"):
             self.assertIn(host, page)
-        # 스트립마다 KO/JA 제목·PR·고지문
+        # applyLang 이 data-ko-href / data-ja-href 를 href 로 옫기므로 모든 aff-btn 에 쌍이 있어야 한다
+        self.assertEqual(page.count('data-ko-href="https://tp.media'), 5)
+        self.assertEqual(page.count('data-ja-href="https://tp.media'), 5)
+        # 스트립마다 KO/JA 제목·PR·고지문 + aria-label 쌍
         for kind in ("train", "esim", "hotel"):
             self.assertIn('data-aff-strip="%s"' % kind, page)
+        self.assertEqual(page.count('data-aria-ja="🚄 関空 → 市内 空港特急"'), 1)
+        self.assertEqual(page.count('data-aria-ja="📶 会場でも快適 · 日本eSIM"'), 1)
+        self.assertEqual(page.count('data-aria-ja="🏨 満室時の予備プラン · ホテル＆パス"'), 1)
         self.assertIn('data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。"', page)
         self.assertEqual(idol.public_safety_violations(page), [])
 

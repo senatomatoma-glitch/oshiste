@@ -214,7 +214,15 @@ class TeamNameReadingTests(unittest.TestCase):
         self.assertEqual(jk.ja_to_ko("天羽生茜(すーぱーぷーばぁー!!)"), "아모우 아카네(슈퍼푸바!!)")
 
     def test_unconfirmed_names_keep_original(self):
-        self.assertEqual(jk.ja_to_ko("甘追いちご"), "甘追いちご")
+        # 독음 미확정 이름은 기계 음독 대신 원문 그대로 — KEEP_ORIGINAL_NAMES 메커니즘은 유지된다.
+        # (2026-12-27 P0-2: 甘追いちご 는 공식 읽기 확인으로 PHRASE_KO 로 옮겨 목록이 비었다.)
+        self.assertEqual(jk.KEEP_ORIGINAL_NAMES, ())
+        orig = jk.KEEP_ORIGINAL_NAMES
+        try:
+            jk.KEEP_ORIGINAL_NAMES = ("未知花子",)
+            self.assertEqual(jk.ja_to_ko("未知花子"), "未知花子")
+        finally:
+            jk.KEEP_ORIGINAL_NAMES = orig
 
     def test_luvhz_komari_moa_and_sniper_nikaido_mugi(self):
         # 2026-12-27: 小鞠もあ — 본인 X(@LuvHz_moa) 바이오 공식 표기 「こまりもあ」
@@ -222,8 +230,10 @@ class TeamNameReadingTests(unittest.TestCase):
         self.assertEqual(jk.ja_to_ko("小鞠もあ(LuvHz)"), "코마리 모아(LuvHz)")
         # 2026-12-27: 二階堂むぎ — 二階(にかいどう)를 층(층도)으로 읽지 않는다
         self.assertEqual(jk.ja_to_ko("二階堂むぎ"), "니카이도 무기")
+        # 2026-12-27 P0-2: SUGAR SPARK 甘追いちご — 공식 X(@SUGAR_SPARK_) 멤버 발표 「甘追(あまおう)いちご」
+        self.assertEqual(jk.ja_to_ko("甘追いちご"), "아마오우 이치고")
         self.assertNotIn("小鞠もあ", jk.KEEP_ORIGINAL_NAMES)
-        self.assertIn("甘追いちご", jk.KEEP_ORIGINAL_NAMES)
+        self.assertNotIn("甘追いちご", jk.KEEP_ORIGINAL_NAMES)
 
     def test_famous_artists_73(self):
         self.assertEqual(jk.ja_to_ko("稲葉浩志"), "이나바 코시")

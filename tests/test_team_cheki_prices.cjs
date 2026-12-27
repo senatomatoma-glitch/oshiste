@@ -20,7 +20,7 @@ const JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
 /*
  * 📸 오시스테 팀별 상시 체키·특전권 요금표 (시범 10~20팀)
  *  - data/team_cheki_prices.json: 공식 1차 출처에서 확인된 금액만 · 출처 URL·checkedAt 필수 · 추정 금지.
- *  - assets/team-card.js: 팀 프로필 모달에 "📸 체키·특전권 시세 / 📸 チェキ・特典会料金" 박스를 지연 로드해 표시.
+ *  - assets/team-card.js: 팀 프로필 모달에 "📸 체키·특전회 요금 / 📸 チェキ・特典会料金" 박스를 지연 로드해 표시.
  *  - fetch 는 data/idol_teams.json·team_videos.json·team_cheki_prices.json 모두 no-cache(ETag 재검증) —
  *    한 번 방문한 브라우저가 옛 캐시(force-cache)를 계속 쓰지 않게 한다.
  */
@@ -81,7 +81,7 @@ test('team-card.js: fetch 는 모두 no-cache(force-cache 0건) · 체키 데이
   assert.ok(TEAM_CARD.includes('var CHEKI_URL = "data/team_cheki_prices.json"'));
   for (const needle of [
     'tc-cheki', 'tc-cheki-price', 'tc-cheki-src', 'chekiTitle', 'chekiSource', 'chekiMeta',
-    '📸 체키·특전권 시세', '📸 チェキ・特典会料金', '공식 안내 ↗', '公式案内 ↗',
+    '📸 체키·특전회 요금', '📸 チェキ・特典会料金', '공식 안내 ↗', '公式案内 ↗',
     '상시 요금 기준 · 공연별 변동 가능', '常時料金基準・公演により変動あり',
     'loadCheki', 'findCheki', 'renderCheki', 'noopener noreferrer'
   ]) {
@@ -243,7 +243,7 @@ test('모달: 체키 요금표가 있는 팀은 📸 박스(라벨 | ¥가격 ·
   assert.equal(boxes.length, 1, 'one cheki section');
   const box = boxes[0];
   const text = box.textContent;
-  assert.ok(text.includes('📸 체키·특전권 시세'), text.slice(0, 80));
+  assert.ok(text.includes('📸 체키·특전회 요금'), text.slice(0, 80));
   for (const needle of ['공통 특전권', '¥1,000', '사인권', '¥500', '60초 촬영권', '¥1,500', '공식 안내 ↗', '상시 요금 기준 · 공연별 변동 가능']) {
     assert.ok(text.includes(needle), 'cheki box :: ' + needle);
   }

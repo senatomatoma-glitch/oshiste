@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "포털 자동 수집(data/idol_portal_events.json)이 덮어쓰는 수동 보강분. events=기본 수집 지역(osaka,kobe) 밖 도쿄·지방 공연(2026-12-22 수동 보강 66건+retrorain 등), patches=자동 수집에서 빈 값이 되는 필드 수동 보정. sync_idol_stay.py load_portal_events 가 수집·캐시 읽기 때마다 다시 덮어쓴다.",
+ "note": "포털 수집(data/idol_portal_events.json)이 덮어쓰는 수동 보강분. events=기본 수집 지역(osaka,kobe) 밖 도쿄·지방 공연(2026-12-22 수동 보강 66건+retrorain 등), patches=포털 수집에서 빈 값이 되는 필드 수동 보정. sync_idol_stay.py load_portal_events 가 수집·캐시 읽기 때마다 다시 덮어쓴다.",
  "events": [
   {
    "id": "portal-idol-34a356aee3",
@@ -14,7 +14,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/083f5335-4e6b-4e33-b1ed-636787135940",
    "artist": "にゃんふぇすクリスマスサーキット2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿WALLY",
    "start": "2026-12-22",
    "end": "2026-12-22",
@@ -34,7 +34,7 @@
     "Varia Noise."
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -52,7 +52,8 @@
     }
    ],
    "station": "新宿三丁目",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-5e918866d2",
@@ -66,7 +67,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/152e026e-cc7b-4296-9f5d-e7b5b0398d53",
    "artist": "ゆりつん主催〜冬の大忘年会〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-22",
    "end": "2026-12-22",
@@ -82,7 +83,7 @@
     "雨音とアプローズ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -94,7 +95,8 @@
    "searchQuery": "Shibuya--Tokyo--Japan",
    "search": "ゆりつん主催〜冬の大忘年会〜 渋谷milkyway village in maier 最果てのハイライト 残響カノン 雨音とアプローズ",
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-9f59409156",
@@ -108,7 +110,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/af629769-1e5d-4b82-917f-bfe68f375743",
    "artist": "合同火曜定期公演 vol.126〜クリスマスSP!!〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "NAGOYA ReNY limited",
    "start": "2026-12-22",
    "end": "2026-12-22",
@@ -125,7 +127,7 @@
     "ちゅ～るちゅーぶ"
    ],
    "price": "D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -137,7 +139,8 @@
    "searchQuery": "Nagoya--Aichi--Japan",
    "search": "合同火曜定期公演 vol.126〜クリスマスsp!!〜 nagoya reny limited #ジューロック みありー シャニムニ=パレード amo million ちゅ～るちゅーぶ",
    "station": "矢場町",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-4fdb9a1192",
@@ -151,7 +154,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/f4533891-a777-4a96-983f-92c912f9d1e8",
    "artist": "YUGUREMI Pre. 「HELLO CHAOS #02」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "吉祥寺CLUB SEATA",
    "start": "2026-12-23",
    "end": "2026-12-23",
@@ -169,7 +172,7 @@
     "YUGUREMI"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -187,7 +190,8 @@
     }
    ],
    "station": "吉祥寺",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-be085ffceb",
@@ -201,7 +205,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/9c466189-5947-46f3-aef7-b8943ad07cdb",
    "artist": "DANCE&SING GENERATION vol.3",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷近未来会館",
    "start": "2026-12-23",
    "end": "2026-12-23",
@@ -217,7 +221,7 @@
     "Monster Cat's"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -235,7 +239,8 @@
     }
    ],
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-c2284c1ef7",
@@ -249,7 +254,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/ade2c382-599b-493f-bb55-6b47cb1e08bd",
    "artist": "BELL FES Vol. 447〜MerryChristmasSP〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "秋葉原TwinBox GARAGE",
    "start": "2026-12-23",
    "end": "2026-12-23",
@@ -271,7 +276,7 @@
     "WIL・D・CONSENSUS"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -289,7 +294,8 @@
     }
    ],
    "station": "秋葉原",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-1b6d0096b9",
@@ -303,7 +309,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolwatch.jp/event/179082",
    "artist": "EVERLAST #26 -X'mas SP-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-24",
    "end": "2026-12-24",
@@ -325,7 +331,7 @@
     "ZIGA"
    ],
    "price": "一般販売 前方Sチケット: 3,500円 / 一般販売 一般Aチケット: 2,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -343,7 +349,8 @@
     }
    ],
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-28fd540783",
@@ -357,7 +364,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/42c9ebc2-4635-4613-a1f5-fe85ed7218f2",
    "artist": "Christmas LIVE 2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿ANTIKNOCK",
    "start": "2026-12-24",
    "end": "2026-12-24",
@@ -376,7 +383,7 @@
     "丑03-USHIMITSU-"
    ],
    "price": "3,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -395,7 +402,8 @@
    ],
    "station": "新宿三丁目",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/181598"
+   "detailUrlExtra": "https://idolwatch.jp/event/181598",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-7c78efdc21",
@@ -409,7 +417,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/3a0a797f-31fd-4bff-b849-9a9bbd0e44b0",
    "artist": "【夜公演】Tribu presents Deep Eve",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "大塚 Live House Hearts+",
    "start": "2026-12-24",
    "end": "2026-12-24",
@@ -428,7 +436,7 @@
     "Altana"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -447,7 +455,8 @@
    ],
    "station": "大塚",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/177843"
+   "detailUrlExtra": "https://idolwatch.jp/event/177843",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-a00f8bdf22",
@@ -461,7 +470,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/d875ac5e-746b-47e8-91fe-f1f2ead9e747",
    "artist": "COMRIZED CHRISTMAS PARTY 2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "高田馬場BSホール",
    "start": "2026-12-24",
    "end": "2026-12-24",
@@ -477,7 +486,7 @@
     "KAZALIN"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -489,7 +498,8 @@
    "searchQuery": "Takadanobaba--Tokyo--Japan",
    "search": "comrized christmas party 2026 高田馬場bsホール aibeck leiwan empathy kazalin",
    "station": "高田馬場",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-e56a2cf283",
@@ -503,7 +513,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/1e83af07-b2cf-48bf-8cc8-eaa0ff1d586a",
    "artist": "バットエンドクリスマス",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "池袋SOUND PEACE",
    "start": "2026-12-24",
    "end": "2026-12-24",
@@ -516,7 +526,7 @@
     "闇雲"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -534,7 +544,8 @@
     }
    ],
    "station": "池袋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-112a0ef919",
@@ -548,7 +559,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/027b83c6-d197-4306-a1db-f87758090b0d",
    "artist": "COMRIZED主催",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "初台DOORS",
    "start": "2026-12-25",
    "end": "2026-12-25",
@@ -564,7 +575,7 @@
     "KAZALIN"
    ],
    "price": "0円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -583,7 +594,8 @@
    ],
    "station": "初台",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/186322"
+   "detailUrlExtra": "https://idolwatch.jp/event/186322",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-62b9a1c225",
@@ -597,7 +609,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/d7b3c0ad-8186-4dd6-8d69-9b131e7d60c9",
    "artist": "おばちフェス.LAB〜Vol.5〜 ー 🎄Christmas Party⛄️ ー",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "秋葉原COSMICLAB",
    "start": "2026-12-25",
    "end": "2026-12-25",
@@ -617,7 +629,7 @@
     "Seirius"
    ],
    "price": "一般販売 後方エリア: 1,300円 / 一般販売 前方エリア: 2,300円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -636,7 +648,8 @@
    ],
    "station": "末広町",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/187659"
+   "detailUrlExtra": "https://idolwatch.jp/event/187659",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-72b16789b4",
@@ -650,7 +663,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/9bd92ff4-3970-473d-be98-4efb91bbb392",
    "artist": "超！聖夜祭 2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "代官山SPACE ODD",
    "start": "2026-12-25",
    "end": "2026-12-25",
@@ -675,7 +688,7 @@
     "CURE RiS"
    ],
    "price": "特典付き前方優先 (前売): 6,000円 / 前方優先 (前売): 4,000円 / 通常一般 (前売): 2,000円 / 特典付き前方優先 (当日): 7,000円 / ほか2種類（販売ページでご確認ください）",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -694,7 +707,8 @@
    ],
    "station": "代官山",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/184063"
+   "detailUrlExtra": "https://idolwatch.jp/event/184063",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-ee264614f3",
@@ -708,7 +722,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/9e875199-7f68-4113-9f64-96dc48b8886f",
    "artist": "ライブジム Xmas LIVE",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "SHIBUYA VIDENT",
    "start": "2026-12-25",
    "end": "2026-12-25",
@@ -745,7 +759,7 @@
     "Amphoria"
    ],
    "price": "前売 前売前方: 3,500円 / 前売 前売通常: 700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -764,7 +778,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/183851"
+   "detailUrlExtra": "https://idolwatch.jp/event/183851",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-ff5e755b22",
@@ -778,7 +793,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/7e09ca3c-cc88-442d-8111-dec1755d31f5",
    "artist": "ぱるふぇすVol.19 クリスマスSP 🎅🏻🔔＜うぃ～うぃっしゅあめり～とぅいんくりすます♩🎄⭐️",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "SHIBUYA RING",
    "start": "2026-12-25",
    "end": "2026-12-25",
@@ -800,7 +815,7 @@
     "DaTuRa-ダチュラ-"
    ],
    "price": "一般販売 前売り(優先入場): 2,500円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -819,7 +834,8 @@
    ],
    "station": "神泉",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/183294"
+   "detailUrlExtra": "https://idolwatch.jp/event/183294",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-00c85c5fca",
@@ -833,7 +849,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/5c24b498-99aa-4871-ab67-ed5d060c246a",
    "artist": "Day-Mix",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "DESEO mini with VILLAGE VANGUARD",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -852,7 +868,7 @@
     "AVACLUB"
    ],
    "price": "通常前売券: 3,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -871,7 +887,8 @@
    ],
    "station": "神泉",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/185102"
+   "detailUrlExtra": "https://idolwatch.jp/event/185102",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-10c9478062",
@@ -885,7 +902,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/9ebb5097-55e2-4d95-bc15-4ca3a988c0bf",
    "artist": "Village in Maier pre. NO GIMMICK FEST 2026-WINTER",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿 club SCIENCE",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -906,7 +923,7 @@
     "最果てのハイライト"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -924,7 +941,8 @@
     }
    ],
    "station": "新宿",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-47ff661d20",
@@ -938,7 +956,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/4197d905-7dc7-4e9a-bc3b-2fbe9ee83423",
    "artist": "えびすまつり",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "シアターZONE",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -958,7 +976,7 @@
     "金星☆ジュリエッタ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -969,7 +987,8 @@
    },
    "searchQuery": "Nagoya--Aichi--Japan",
    "search": "えびすまつり シアターzone 刹那のセピア 燃えこれ学園 お掃除ユニットclear's レイセイ otto star☆t みありー 金星☆ジュリエッタ",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-4dd3bc772e",
@@ -983,7 +1002,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/c737f446-e011-41c2-8205-14520af23483",
    "artist": "BUZZDOL LIVE(2部)",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "masurao fukuoka",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -999,7 +1018,7 @@
     "Chit Chat"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1017,7 +1036,8 @@
     }
    ],
    "station": "中洲川端",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-4fdcf71769",
@@ -1031,7 +1051,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/bf9d3315-a816-4502-bc8a-1b1de3da014e",
    "artist": "Signalフェスタ-年忘れSP-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿DHNoA",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1051,7 +1071,7 @@
     "るるぱにっく!!"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1069,7 +1089,8 @@
     }
    ],
    "station": "新宿",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-5710ad3c8d",
@@ -1083,7 +1104,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/d1f82a09-b480-47e7-8e95-4d066a922ce3",
    "artist": "Ⱥstral単独公演『Ⱥsterisk vol.146（2部）』（Ⱥstral定期公演）",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿WALLY",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1100,7 +1121,7 @@
     "じん"
    ],
    "price": "整理番号券(12/26②): 3,500円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1119,7 +1140,8 @@
    ],
    "station": "新宿三丁目",
    "eventType": "単独公演",
-   "detailUrlExtra": "https://idolwatch.jp/event/178286"
+   "detailUrlExtra": "https://idolwatch.jp/event/178286",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-6d10cde96f",
@@ -1133,7 +1155,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/21f14088-b82e-4d90-babb-127816d590ee",
    "artist": "年末SPアイドルイベントえびすまつり in名古屋 １日目",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "名古屋FJ theatre",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1153,7 +1175,7 @@
     "金星☆ジュリエッタ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1164,7 +1186,8 @@
    },
    "searchQuery": "Nagoya--Aichi--Japan",
    "search": "年末spアイドルイベントえびすまつり in名古屋 １日目 名古屋fj theatre 刹那のセピア 燃えこれ学園 お掃除ユニットclear's レイセイ otto star☆t みありー 金星☆ジュリエッタ",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-829a57b18e",
@@ -1178,7 +1201,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/29c92c96-fb85-4734-9ad7-3d95a610858b",
    "artist": "BUZZDOL LIVE",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "masurao fukuoka",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1194,7 +1217,7 @@
     "Chit Chat"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1212,7 +1235,8 @@
     }
    ],
    "station": "中洲川端",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-992b53bc65",
@@ -1226,7 +1250,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/89a41e3d-a7c0-4232-89fc-f24a4cff9910",
    "artist": "ドグマエッジ",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷近未来会館",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1247,7 +1271,7 @@
     "魔訶不思議変革者 -デスデス-"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1265,7 +1289,8 @@
     }
    ],
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-9a5b6c4ff4",
@@ -1279,7 +1304,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/6cabd108-6e81-488f-8449-d11df93cca67",
    "artist": "すこフェス クリスマスアフターライブ！",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Star Lounge",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1295,7 +1320,7 @@
     "SUPER JYAPON"
    ],
    "price": "一般販売 前方チケット: 3,500円 / 一般販売 通常チケット: 1,500円 / D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1314,7 +1339,8 @@
    ],
    "station": "渋谷",
    "eventType": "フェス",
-   "detailUrlExtra": "https://idolwatch.jp/event/188700"
+   "detailUrlExtra": "https://idolwatch.jp/event/188700",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-a4f41ab3ae",
@@ -1328,7 +1354,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/16e7ed44-d3da-4c82-98ef-308cf8a1b8b7",
    "artist": "パピ♡ライブ vol.146 サンタコスクィーン2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "福岡トヨタホール スカラエスパシオ",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1350,7 +1376,7 @@
     "AQUAPLANET"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1362,7 +1388,8 @@
    "searchQuery": "Fukuoka--Japan",
    "search": "パピ♡ライブ vol.146 サンタコスクィーン2026 福岡トヨタホール スカラエスパシオ søid 親不孝dolls sssg 限界rabbit lit★v me to♡夢chu #フラサービックル himement qunqun aquaplanet",
    "station": "西鉄福岡（天神",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-bebc20f6b1",
@@ -1376,7 +1403,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/3142ae96-b70c-4323-8031-2be07bd4b559",
    "artist": "Ⱥstral単独公演『Ⱥsterisk vol.146（1部）』（Ⱥstral定期公演）",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿WALLY",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1393,7 +1420,7 @@
     "じん"
    ],
    "price": "整理番号券(12/26①): 3,500円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1412,7 +1439,8 @@
    ],
    "station": "新宿三丁目",
    "eventType": "単独公演",
-   "detailUrlExtra": "https://idolwatch.jp/event/178289"
+   "detailUrlExtra": "https://idolwatch.jp/event/178289",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-bf46aa2d3f",
@@ -1426,7 +1454,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/c73359fb-e6ff-4965-a083-366c46b39b9a",
    "artist": "年末SPアイドルイベントえびすまつりin名古屋",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "NAGOYA ReNY limited",
    "start": "2026-12-26",
    "end": "2026-12-26",
@@ -1446,7 +1474,7 @@
     "金星☆ジュリエッタ"
    ],
    "price": "D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1458,7 +1486,8 @@
    "searchQuery": "Nagoya--Aichi--Japan",
    "search": "年末spアイドルイベントえびすまつりin名古屋 nagoya reny limited 刹那のセピア 燃えこれ学園 お掃除ユニットclear's レイセイ otto star☆t みありー 金星☆ジュリエッタ",
    "station": "矢場町",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-16ebf91152",
@@ -1472,7 +1501,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/b65339d9-ae8a-4886-9a46-7b1f372c4b12",
    "artist": "RETRORAIN FREE LIVE 「RAIN FALL」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "AOHARIUM TOKYO",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1485,7 +1514,7 @@
     "RETRORAIN"
    ],
    "price": "予約で入場無料",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1497,7 +1526,8 @@
    "searchQuery": "Akihabara--Tokyo--Japan",
    "search": "retrorain free live 「rain fall」 aoharium tokyo retrorain",
    "station": "秋葉原",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-257ea5cef3",
@@ -1511,7 +1541,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/959eba13-694a-4501-b158-a2f2d0938fd5",
    "artist": "新星堂presents iPop fes. in Nagoya＠アスナル金山〜Vol.3〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "アスナル金山 明日なる！広場",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1532,7 +1562,7 @@
     "ルチアーズ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1543,7 +1573,8 @@
    },
    "searchQuery": "Nagoya--Aichi--Japan",
    "search": "新星堂presents ipop fes. in nagoya＠アスナル金山〜vol.3〜 アスナル金山 明日なる！広場 お掃除ユニットclear's ｏ₂ みありー おねがい!!フルハウス研究生 ラブリック ネオハレーション cleeean お願い!!フルハウス ルチアーズ",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-6d466330be",
@@ -1557,7 +1588,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/abf073d9-b061-4782-9601-0813746fc2a4",
    "artist": "EXCITING NOVA",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1577,7 +1608,7 @@
     "maleficium"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1595,7 +1626,8 @@
     }
    ],
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-7f48f0585a",
@@ -1609,7 +1641,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/1da9b2bd-369e-471d-b3c5-ed5d2a4f9bd1",
    "artist": "EVERLAST #27",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1636,7 +1668,7 @@
     "Dorothy∞Drop"
    ],
    "price": "一般販売 前方Sチケット: 3,500円 / 一般販売 一般Aチケット: 2,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1655,7 +1687,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/183308"
+   "detailUrlExtra": "https://idolwatch.jp/event/183308",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-870b369e15",
@@ -1669,7 +1702,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/4060415f-d646-406c-b73b-ecbd92f254e3",
    "artist": "Breakthrough vol.16",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿 club SCIENCE",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1690,7 +1723,7 @@
     "アズラ＝メレク"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1708,7 +1741,8 @@
     }
    ],
    "station": "新宿",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-8cd8d003ac",
@@ -1722,7 +1756,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/f249f159-3941-40ac-becc-00747fe11570",
    "artist": "Lなんフェスタ-年忘れSP-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿DHNoA",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1741,7 +1775,7 @@
     "ai*ai"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1759,7 +1793,8 @@
     }
    ],
    "station": "新宿",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-b20b6d4f80",
@@ -1773,7 +1808,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/7955f879-e19f-4f30-a93a-f0c7d7d8e195",
    "artist": "ぶっとび！パンデミック 出演",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "池袋Re:Voice",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1786,7 +1821,7 @@
     "ぶっとび！パンデミック"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1798,7 +1833,8 @@
    "searchQuery": "Ikebukuro--Tokyo--Japan",
    "search": "ぶっとび！パンデミック 出演 池袋re:voice ぶっとび！パンデミック",
    "station": "池袋",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-df0c1d494b",
@@ -1812,7 +1848,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/db6c47ab-03b5-43fd-a93a-858937095632",
    "artist": "『東京絶対帝都』 Vol.114",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "aube shibuya",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1847,7 +1883,7 @@
     "YA’ABURNEE"
    ],
    "price": "先行抽選 前方エリアチケット: 4,000円 / 一般販売 前方エリアチケット: 4,000円 / 一般販売 一般チケット: 1,500円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1866,7 +1902,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/181985"
+   "detailUrlExtra": "https://idolwatch.jp/event/181985",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-fe2e3e3f4b",
@@ -1880,7 +1917,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/3961ce16-7162-4299-a716-00384327709d",
    "artist": "すこフェス 2026 サンキュー！",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "池袋Re:Voice",
    "start": "2026-12-27",
    "end": "2026-12-27",
@@ -1902,7 +1939,7 @@
     "@youuuuu!!!"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1920,7 +1957,8 @@
     }
    ],
    "station": "池袋",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-659114483f",
@@ -1934,7 +1972,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/863e4b58-f118-4957-be4b-af6110aa8b12",
    "artist": "絶望の朝、僕は自由を手に入れてしまった。",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿 club SCIENCE",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -1954,7 +1992,7 @@
     "ワタシは雨、"
    ],
    "price": "S: 3,500円 / A: 2,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -1973,7 +2011,8 @@
    ],
    "station": "新宿",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/182715"
+   "detailUrlExtra": "https://idolwatch.jp/event/182715",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-b317aa9853",
@@ -1987,7 +2026,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/b8f8d0f4-29af-4a27-9a3c-d0b94f3884ef",
    "artist": "IDOL CAPSULE vol.4",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷clubasia",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -2006,7 +2045,7 @@
     "ぶっとび！パンデミック"
    ],
    "price": "一般販売 前方チケット: 3,500円 / 一般販売 一般チケット: 700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2025,7 +2064,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/184330"
+   "detailUrlExtra": "https://idolwatch.jp/event/184330",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-b87b125353",
@@ -2039,7 +2079,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/bfa1a11a-c456-463f-841d-ea8a73765923",
    "artist": "INFINITY LIVE presents『ASTROTRONIC - GRAND FINALE 2026 #1 - 』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "下北沢シャングリラ",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -2066,7 +2106,7 @@
     "LiVS"
    ],
    "price": "前売券販売 優先入場: 4,500円 / 前売券販売 前売券: 3,600円 / D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2085,7 +2125,8 @@
    ],
    "station": "下北沢",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/182822"
+   "detailUrlExtra": "https://idolwatch.jp/event/182822",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-bad18b7f85",
@@ -2099,7 +2140,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/63bd4830-6a32-49f4-8165-ee67baf092ac",
    "artist": "SICK!!! IDOL!!! 19",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷THE GAME",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -2116,7 +2157,7 @@
     "Dr.CUTTER"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2134,7 +2175,8 @@
     }
    ],
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-bb3effe194",
@@ -2148,7 +2190,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/2bb8a27d-741c-4e9e-887e-a604be871472",
    "artist": "Glitch Party - Thank you 2026 -",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "下北沢CLUB251",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -2163,7 +2205,7 @@
     "9DayzGlitchClubTokyo"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2181,7 +2223,8 @@
     }
    ],
    "station": "下北沢",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-f4dffe12af",
@@ -2195,7 +2238,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/05df322e-6d45-4c4b-a59a-2265adaca71c",
    "artist": "iDOL BANQUET～年末感謝祭 Vol.1～",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "金山CLUB SARU",
    "start": "2026-12-28",
    "end": "2026-12-28",
@@ -2214,7 +2257,7 @@
     "已己巳己-いこみき-"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2232,7 +2275,8 @@
     }
    ],
    "station": "金山",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-645b87fcd1",
@@ -2246,7 +2290,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/7aa474fd-ca1a-4c44-9d99-d110bf4dd47e",
    "artist": "Killer Tune SHIBUYA 感謝祭 Vol.1",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷CYCLONE",
    "start": "2026-12-29",
    "end": "2026-12-29",
@@ -2281,7 +2325,7 @@
     "BrainBeat"
    ],
    "price": "前売り: 4,000円 / D代600円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2300,7 +2344,8 @@
    ],
    "station": "渋谷",
    "eventType": "フェス",
-   "detailUrlExtra": "https://idolwatch.jp/event/182717"
+   "detailUrlExtra": "https://idolwatch.jp/event/182717",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-72e2d276f9",
@@ -2314,7 +2359,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/a934c463-501d-4a40-aca2-61fcb9518bf1",
    "artist": "AGE FES",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "Viblue EBISU",
    "start": "2026-12-29",
    "end": "2026-12-29",
@@ -2337,7 +2382,7 @@
     "SUPER JYAPON"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2355,7 +2400,8 @@
     }
    ],
    "station": "恵比寿",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-9534b495da",
@@ -2369,7 +2415,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/45b0ba9e-c9ad-47bf-b37f-154c4e88affb",
    "artist": "iDOL BANQUET～年末感謝祭 Vol.2～",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "金山CLUB SARU",
    "start": "2026-12-29",
    "end": "2026-12-29",
@@ -2387,7 +2433,7 @@
     "CleeeaN"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2405,7 +2451,8 @@
     }
    ],
    "station": "金山",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-275d75873c",
@@ -2419,7 +2466,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/112e327c-9533-4986-a3ed-5096531921e4",
    "artist": "EVERLAST #28",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2441,7 +2488,7 @@
     "僕と契約してライヴ信者になってよ。"
    ],
    "price": "一般販売 前方Sチケット: 3,500円 / 一般販売 一般Aチケット: 2,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2460,7 +2507,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/186044"
+   "detailUrlExtra": "https://idolwatch.jp/event/186044",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-27e179b20e",
@@ -2474,7 +2522,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/73de2dbc-6b48-4b85-b677-2137e05bd211",
    "artist": "iDOL BANQUET〜年末感謝祭 Vol.3〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "金山CLUB SARU",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2498,7 +2546,7 @@
     "アイドル教室NEW"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2516,7 +2564,8 @@
     }
    ],
    "station": "金山",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-3639397a76",
@@ -2530,7 +2579,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/87807be3-70e2-48be-a650-a892b8a4d243",
    "artist": "Killer Tune SHIBUYA 感謝祭 Vol.2",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷CYCLONE",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2560,7 +2609,7 @@
     "STRAY SHEEP CLAYMORE"
    ],
    "price": "前売り: 4,000円 / D代600円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2579,7 +2628,8 @@
    ],
    "station": "渋谷",
    "eventType": "フェス",
-   "detailUrlExtra": "https://idolwatch.jp/event/182720"
+   "detailUrlExtra": "https://idolwatch.jp/event/182720",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-3742e45b2f",
@@ -2593,7 +2643,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/6ec6b26d-93c1-408e-8dd0-16e0273dae34",
    "artist": "Lなん・リトシグ・ばんくる！・ゆいむに！4チーム合同忘年会！",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "TIME SHARING 新宿4A",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2609,7 +2659,7 @@
     "LittleSignal"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2626,7 +2676,8 @@
      "url": "https://tiget.net/events/544322"
     }
    ],
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-3fe25fcddf",
@@ -2640,7 +2691,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/e7e4617f-4e4c-4e08-8e73-264b81c65720",
    "artist": "ぶっとび！パンデミック LAST ONEMAN LIVE 『宇宙に咲け！』",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿ReNY",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2653,7 +2704,7 @@
     "ぶっとび！パンデミック"
    ],
    "price": "一般販売 SSチケット: 40,000円 / 一般販売 Sチケット: 15,000円 / 一般販売 撮影チケット: 10,000円 / 一般販売 Aチケット: 3,000円 / D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2672,7 +2723,8 @@
    ],
    "station": "新宿",
    "eventType": "ワンマン",
-   "detailUrlExtra": "https://idolwatch.jp/event/178874"
+   "detailUrlExtra": "https://idolwatch.jp/event/178874",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-45a2d1b619",
@@ -2686,7 +2738,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/35686ee3-51d5-497a-b9a5-8d1574600c98",
    "artist": "Ⱥstral単独公演『Ⱥsterisk vol.147（1部）』（Ⱥstral定期公演）",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "HOLIDAY SHINJUKU",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2703,7 +2755,7 @@
     "じん"
    ],
    "price": "整理番号券(12/30①): 0円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2722,7 +2774,8 @@
    ],
    "station": "西武新宿",
    "eventType": "単独公演",
-   "detailUrlExtra": "https://idolwatch.jp/event/181717"
+   "detailUrlExtra": "https://idolwatch.jp/event/181717",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-5a48b92fcb",
@@ -2736,7 +2789,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/4b3aae36-fb75-4855-a3bd-f6a12f696d4c",
    "artist": "NENMATSURIGHT/WRONG×2-Day.2-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "大塚 Live House Hearts+",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2758,7 +2811,7 @@
     "THE PINK MINDS"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2776,7 +2829,8 @@
     }
    ],
    "station": "大塚",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-6168d65702",
@@ -2790,7 +2844,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/728a7a7e-e502-4157-aa6a-db2011fa7ac3",
    "artist": "Ⱥstral単独公演『Ⱥsterisk vol.147（2部）』（Ⱥstral定期公演）",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "HOLIDAY SHINJUKU",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2807,7 +2861,7 @@
     "じん"
    ],
    "price": "整理番号券(12/30②): 4,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2826,7 +2880,8 @@
    ],
    "station": "西武新宿",
    "eventType": "単独公演",
-   "detailUrlExtra": "https://idolwatch.jp/event/181720"
+   "detailUrlExtra": "https://idolwatch.jp/event/181720",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-867239907a",
@@ -2840,7 +2895,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/c8ae6cfb-6d29-4662-8217-07f8e9b65ba0",
    "artist": "SWEET RIOT #16",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷Milkyway",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2861,7 +2916,7 @@
     "Vissare-ビザール-"
    ],
    "price": "一般販売 前方Sチケット: 3,500円 / 一般販売 一般Aチケット: 2,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2880,7 +2935,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/186155"
+   "detailUrlExtra": "https://idolwatch.jp/event/186155",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-a05c4855df",
@@ -2894,7 +2950,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/6995e58b-ac24-4f96-a1cb-b3d6c1bf3519",
    "artist": "IGNITION",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "SOUND SPACE DEEP",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2915,7 +2971,7 @@
     "ちゅ～るちゅーぶ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2933,7 +2989,8 @@
     }
    ],
    "station": "栄",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-b1ad7272ce",
@@ -2947,7 +3004,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/772b86ce-7811-4a1a-86a4-f315b7357d16",
    "artist": "RAY ONE-MAN SHOW「極北を目指すオルタナティヴアイドル」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "渋谷WWW X",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -2960,7 +3017,7 @@
     "RAY"
    ],
    "price": "D代600円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -2972,7 +3029,8 @@
    "searchQuery": "Shibuya--Tokyo--Japan",
    "search": "ray one-man show「極北を目指すオルタナティヴアイドル」 渋谷www x ray",
    "station": "渋谷",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-b80ecf4cb7",
@@ -2986,7 +3044,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/d7d93c57-5468-4ef4-ae49-29eefdf3665b",
    "artist": "ネクスタリアPresents 「NexTimeVol.4」",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "表参道GROUND",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -3003,7 +3061,7 @@
     "ネクスタリア"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3021,7 +3079,8 @@
     }
    ],
    "station": "表参道",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-ee42aec3d0",
@@ -3035,7 +3094,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/8f437229-7004-4269-8706-4bb181892a7b",
    "artist": "COMRIZED 大忘年会 2026",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "吉祥寺CLUB SEATA",
    "start": "2026-12-30",
    "end": "2026-12-30",
@@ -3052,7 +3111,7 @@
     "澪・モンスター"
    ],
    "price": "1,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3071,7 +3130,8 @@
    ],
    "station": "吉祥寺",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/186331"
+   "detailUrlExtra": "https://idolwatch.jp/event/186331",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-194a8af0c7",
@@ -3085,7 +3145,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/809811b5-066c-4e05-ac06-33e0defc289c",
    "artist": "コドモメンタル女子遊戯〜URTHANATOS〜CountDown SP",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "浅草VAMPKIN",
    "start": "2026-12-31",
    "end": "2026-12-31",
@@ -3104,7 +3164,7 @@
     "幽世脅嚇"
    ],
    "price": "3,500円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3123,7 +3183,8 @@
    ],
    "station": "浅草",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/188108"
+   "detailUrlExtra": "https://idolwatch.jp/event/188108",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-4ab6803cd1",
@@ -3137,7 +3198,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/a877708b-2ae1-4ac7-8e95-22e419d5e95b",
    "artist": "IDOL LIVE JAPAN 年越しSP",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "YOKOHAMA COAST garage+",
    "start": "2026-12-31",
    "end": "2026-12-31",
@@ -3158,7 +3219,7 @@
     "いつだって青い春。"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3176,7 +3237,8 @@
     }
    ],
    "station": "横浜",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-affbcc9296",
@@ -3190,7 +3252,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/a6c0b9f3-2c71-4177-adeb-1ec145700c2a",
    "artist": "FORM JAPAN〜IDOL 餅つき大会2026〜",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "金山CLUB SARU",
    "start": "2026-12-31",
    "end": "2026-12-31",
@@ -3208,7 +3270,7 @@
     "お願い!!フルハウス"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3226,7 +3288,8 @@
     }
    ],
    "station": "金山",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-968311d6d3",
@@ -3240,7 +3303,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/4ee2b7e3-0496-4252-82dd-3f29e9df13d3",
    "artist": "アイドル甲子園 in SHIBUYA RING -DAY1- supported by My-th",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "SHIBUYA RING",
    "start": "2027-01-02",
    "end": "2027-01-02",
@@ -3262,7 +3325,7 @@
     "有頂天メリー！"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3274,7 +3337,8 @@
    "searchQuery": "Shibuya--Tokyo--Japan",
    "search": "アイドル甲子園 in shibuya ring -day1- supported by my-th shibuya ring anluce♡sugar ゆにきゅーと claire♡dolls メモワールパルファム 美味しい水玉 new crown ai*ai meteorite of the huge ice 玉響storage 有頂天メリー！",
    "station": "神泉",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-451469e11b",
@@ -3288,7 +3352,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/2d858ac5-109b-4737-8a96-8939253fe224",
    "artist": "RAY presents「GOO!」supported by YOIMACHI",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "OTSUKA Hearts Next",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3310,7 +3374,7 @@
     "グデイ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3328,7 +3392,8 @@
     }
    ],
    "station": "大塚",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-58f23dfbb2",
@@ -3342,7 +3407,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/958d02f2-0da9-43a2-8c13-e62c2ae472e3",
    "artist": "EVERLAST #29-新春SP-",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "HOLIDAY SHINJUKU",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3364,7 +3429,7 @@
     "業-カルマ-"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3382,7 +3447,8 @@
     }
    ],
    "station": "西武新宿",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-744ddef877",
@@ -3396,7 +3462,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/5f7bb6e7-f7c3-4f87-bfe5-08aa4eca50fe",
    "artist": "NAGOYA JAMMIN'",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "NAGOYA JAMMIN'",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3418,7 +3484,7 @@
     "dela"
    ],
    "price": "D代700円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3436,7 +3502,8 @@
     }
    ],
    "station": "伏見",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-d68165f9b0",
@@ -3450,7 +3517,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/b695962d-7b73-438e-9bc9-a7a48331dc8e",
    "artist": "INSPIRE NEW YEAR LIVE 2027",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "BUZZ LIVE 渋谷",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3463,7 +3530,7 @@
     "INSPIRE"
    ],
    "price": "5,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3482,7 +3549,8 @@
    ],
    "station": "渋谷",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/185009"
+   "detailUrlExtra": "https://idolwatch.jp/event/185009",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-d7dfe0e74d",
@@ -3496,7 +3564,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/33aaa50e-01e4-4a4c-abfa-7017b69d2a5f",
    "artist": "IDOL♡PARTY",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "NAGOYA JAMIN",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3518,7 +3586,7 @@
     "TZTZ"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3535,7 +3603,8 @@
      "url": "https://t-dv.com/ip0103"
     }
    ],
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-fbc9560d7d",
@@ -3549,7 +3618,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/7f664207-1059-4cb5-82a1-5220773d7643",
    "artist": "GOO!",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "OTSUKA Hearts Next",
    "start": "2027-01-03",
    "end": "2027-01-03",
@@ -3573,7 +3642,7 @@
     "bibibibi"
    ],
    "price": "",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3591,7 +3660,8 @@
     }
    ],
    "station": "大塚",
-   "eventType": "フェス"
+   "eventType": "フェス",
+   "tourJa": "出典：アイドル現場"
   },
   {
    "id": "portal-idol-1d4954a9f8",
@@ -3605,7 +3675,7 @@
    "sourceSite": "idolgenba",
    "detailUrl": "https://idolgenba.com/events/21afd68b-f13f-4f2a-a6b5-cc9bec09ac1d",
    "artist": "LOVE DELUXE vol.19",
-   "tour": "전국 아이돌 일정 포털 자동 수집 (アイドル現場)",
+   "tour": "출처: 아이돌 현장",
    "venue": "新宿ANTIKNOCK",
    "start": "2027-01-04",
    "end": "2027-01-04",
@@ -3625,7 +3695,7 @@
     "IgikoPop"
    ],
    "price": "整理番号チケット: 3,000円",
-   "ticketNote": "자동 수집 · 최신 정보는 공식 페이지에서 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
     "mode": "fixed",
@@ -3644,7 +3714,8 @@
    ],
    "station": "新宿三丁目",
    "eventType": "対バン",
-   "detailUrlExtra": "https://idolwatch.jp/event/178211"
+   "detailUrlExtra": "https://idolwatch.jp/event/178211",
+   "tourJa": "出典：アイドル現場"
   }
  ],
  "patches": {

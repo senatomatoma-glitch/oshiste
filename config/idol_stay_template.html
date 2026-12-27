@@ -406,7 +406,7 @@
       .ticket:hover { transform: translateY(-2px); }
     }
 
-    /* 자동 수집 카드: 보라 계열 종이 + 점선 상단으로 수동 큐레이션과 구분 */
+    /* 수집 일정 카드: 보라 계열 종이 + 점선 상단으로 수동 큐레이션과 구분 */
     .ticket.auto {
       --ticket-accent: #9a8fc0;
       border-top-style: dashed;
@@ -1926,7 +1926,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="hero-brand">
-          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
+          <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">
           <div class="hero-brand-txt">
             <h1>오시스테</h1>
             <span class="hero-tagline" aria-hidden="true">IDOL LIVE × STAY</span>
@@ -1934,7 +1934,7 @@
         </div>
         <div class="hero-right">
           <a class="hero-board top-board" href="board.html" data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板">🎫 티켓 양도·교환 게시판</a>
-          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환" data-aria-ko="언어 전환" data-aria-ja="言語切替">JA</button>
         </div>
       </div>
       <div class="hero-meta">
@@ -1958,7 +1958,7 @@
       <button id="fav-toggle" class="fav-toggle summary-fav" type="button" aria-pressed="false">♡ 즐겨찾기 0</button>
     </div>
 
-    <section class="stats" aria-label="요약">
+    <section class="stats" aria-label="요약" data-aria-ko="요약" data-aria-ja="概要">
       <div class="stat">
         <div class="stat-num" id="stat-total">__IDOL_TOTAL__</div>
         <div class="stat-lbl">전체</div>
@@ -1977,7 +1977,7 @@
       </div>
     </section>
 
-    <section class="oshi-bar" id="oshi-bar" aria-label="내 오시" hidden>
+    <section class="oshi-bar" id="oshi-bar" aria-label="내 오시" data-aria-ko="내 오시" data-aria-ja="推し" hidden>
       <div class="oshi-bar-head">
         <span class="oshi-bar-title" data-ko="💗 내 오시" data-ja="💗 推し">💗 내 오시</span>
         <button class="oshi-add-btn" id="oshi-add-btn" type="button" data-ko="+ 오시 추가" data-ja="+ 推し追加">+ 오시 추가</button>
@@ -1985,14 +1985,14 @@
       <div class="oshi-chips" id="oshi-chips" role="group"></div>
     </section>
 
-    <section class="controls" aria-label="검색과 필터">
+    <section class="controls" aria-label="검색과 필터" data-aria-ko="검색과 필터" data-aria-ja="検索とフィルター">
       <div class="search-box">
         <input id="search" type="search" placeholder="그룹·공연장·지역 검색 (예: 아메무라, 난바)" autocomplete="off">
-        <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
+        <button id="clear-search" class="search-clear" type="button" aria-label="검색어 지우기" data-aria-ko="검색어 지우기" data-aria-ja="検索語をクリア">×</button>
       </div>
-      <div class="genre-strip" id="genre-strip" aria-label="장르 필터">
+      <div class="genre-strip" id="genre-strip" aria-label="장르 필터" data-aria-ko="장르 필터" data-aria-ja="ジャンルフィルター">
         <span class="genre-lbl" data-ko="장르" data-ja="ジャンル">장르</span>
-        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류">
+        <div class="fgroup-body" id="cat-filters" role="group" aria-label="공연 종류" data-aria-ko="공연 종류" data-aria-ja="公演の種類">
           <div class="chips-main">
             <button class="chip active fchip" type="button" data-cat="all" data-ko="전체" data-ja="すべて">전체</button>
             <button class="chip fchip" type="button" data-cat="kpop" data-ko="K-POP" data-ja="K-POP">K-POP</button>
@@ -2008,22 +2008,22 @@
           </div>
         </div>
       </div>
-      <nav class="pill-row" id="pill-row" aria-label="필터 열기">
-        <div class="pill-presets" id="pill-presets" role="group" aria-label="빠른 원탭 필터">
+      <nav class="pill-row" id="pill-row" aria-label="필터 열기" data-aria-ko="필터 열기" data-aria-ja="フィルターを開く">
+        <div class="pill-presets" id="pill-presets" role="group" aria-label="빠른 원탭 필터" data-aria-ko="빠른 원탭 필터" data-aria-ja="クイックフィルター">
           <button class="pill preset" id="pill-preset-osaka-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 오사카 지하" data-ja="⚡ 今日の大阪・地下アイドル"><span class="chip-lbl">⚡ 오늘의 오사카 지하</span></button>
           <button class="pill preset" id="pill-preset-tokyo-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 도쿄 지하" data-ja="⚡ 今日の東京・地下アイドル"><span class="chip-lbl">⚡ 오늘의 도쿄 지하</span></button>
         </div>
-        <div class="pill-dropdowns" id="pill-dropdowns" role="group" aria-label="상세 필터">
+        <div class="pill-dropdowns" id="pill-dropdowns" role="group" aria-label="상세 필터" data-aria-ko="상세 필터" data-aria-ja="詳細フィルター">
           <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
           <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
           <button class="pill" id="pill-month" type="button" data-open-sheet="period"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
           <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         </div>
       </nav>
-      <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
+      <div class="active-strip" id="active-strip" aria-label="선택한 조건" data-aria-ko="선택한 조건" data-aria-ja="選択中の条件" hidden></div>
     </section>
 
-    <section class="team-cal" id="team-cal" aria-label="팀 공연 달력" hidden>
+    <section class="team-cal" id="team-cal" aria-label="팀 공연 달력" data-aria-ko="팀 공연 달력" data-aria-ja="チーム公演カレンダー" hidden>
       <div class="team-cal-bar" id="team-cal-bar">
         <span class="tc-bar-ico" aria-hidden="true">📅</span>
         <span class="tc-bar-text"><strong id="team-cal-name"></strong><span class="tc-bar-count" id="team-cal-count"></span></span>
@@ -2031,9 +2031,9 @@
       </div>
       <div class="team-cal-body" id="team-cal-body">
         <div class="team-cal-head">
-          <button class="tc-nav" id="team-cal-prev" type="button" aria-label="이전 공연 달">‹</button>
+          <button class="tc-nav" id="team-cal-prev" type="button" aria-label="이전 공연 달" data-aria-ko="이전 공연 달" data-aria-ja="前の公演月">‹</button>
           <span class="tc-month" id="team-cal-month"></span>
-          <button class="tc-nav" id="team-cal-next" type="button" aria-label="다음 공연 달">›</button>
+          <button class="tc-nav" id="team-cal-next" type="button" aria-label="다음 공연 달" data-aria-ko="다음 공연 달" data-aria-ja="次の公演月">›</button>
         </div>
         <div class="tc-weekdays" id="team-cal-weekdays" aria-hidden="true"></div>
         <div class="tc-grid" id="team-cal-grid" role="grid"></div>
@@ -2041,7 +2041,7 @@
       <p class="team-cal-empty" id="team-cal-empty" hidden></p>
     </section>
 
-    <a class="pr-banner" id="pr-banner" href="ads.html" aria-label="공연·이벤트 홍보 신청">
+    <a class="pr-banner" id="pr-banner" href="ads.html" aria-label="공연·이벤트 홍보 신청" data-aria-ko="공연·이벤트 홍보 신청" data-aria-ja="公演・イベントPR掲載のお申し込み">
       <span class="pr-badge" data-ko="PR · 홍보" data-ja="PR · 広告">PR · 홍보</span>
       <span class="pr-title" data-ko="공연·이벤트 홍보 신청 — 목록 상위에 배치해 드립니다" data-ja="公演・イベントPR掲載 — 一覧の上位に固定表示します">공연·이벤트 홍보 신청 — 목록 상위에 배치해 드립니다</span>
       <span class="pr-cta" data-ko="신청하기 →" data-ja="申し込む →">신청하기 →</span>
@@ -2099,19 +2099,19 @@
         <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span id="sheet-title-text" data-ko="필터" data-ja="絞り込み">필터</span></h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
-      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기" data-aria-ko="닫기" data-aria-ja="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     <div class="sheet-body" id="sheet-body">
 
       <section class="fgroup" id="fgroup-region">
         <div class="fgroup-head"><h3 data-ko="지역" data-ja="地域">지역</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
-        <div class="fgroup-body" id="region-filters" role="group" aria-label="지역">
+        <div class="fgroup-body" id="region-filters" role="group" aria-label="지역" data-aria-ko="지역" data-aria-ja="地域">
           <div class="chips-main">
             <button class="chip sub fchip" type="button" data-region="osaka">오사카</button>
             <button class="chip sub fchip" type="button" data-region="kobe">고베</button>
             <button class="chip sub fchip" type="button" data-region="tokyo">도쿄·요코하마</button>
             <button class="chip sub fchip" type="button" data-region="other">나고야·후쿠오카</button>
-            <button class="chip sub korea fchip" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP">🇰🇷 서울·부산</button>
+            <button class="chip sub korea fchip" type="button" data-region="korea" data-ko="🇰🇷 서울·부산" data-ja="🇰🇷 ソウル・釜山" aria-label="서울·부산 K-POP" data-aria-ko="서울·부산 K-POP" data-aria-ja="ソウル・釜山 K-POP">🇰🇷 서울·부산</button>
           </div>
           <div class="fg-zero" id="region-zero" hidden>
             <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
@@ -2122,7 +2122,7 @@
 
       <section class="fgroup" id="fgroup-month">
         <div class="fgroup-head"><h3 data-ko="시기" data-ja="時期">시기</h3><span class="fgroup-hint" data-ko="월 선택" data-ja="月を選択">월 선택</span></div>
-        <div class="fgroup-body" id="quick-filters" role="group" aria-label="빠른 날짜 필터">
+        <div class="fgroup-body" id="quick-filters" role="group" aria-label="빠른 날짜 필터" data-aria-ko="빠른 날짜 필터" data-aria-ja="クイック日付フィルター">
           <div class="chips-main">
             <button class="chip quick fchip" type="button" data-quick="today" aria-pressed="false" data-ko="오늘" data-ja="今日">오늘</button>
             <button class="chip quick fchip" type="button" data-quick="weekend" aria-pressed="false" data-ko="이번 주말" data-ja="今週末">이번 주말</button>
@@ -2133,7 +2133,7 @@
           </div>
         </div>
         <div class="fgroup-body" id="month-group">
-          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-default="__IDOL_MONTH__"></div>
+          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="월별 보기" data-aria-ko="월별 보기" data-aria-ja="月別表示" data-default="__IDOL_MONTH__"></div>
           <div class="fg-zero" id="month-zero" hidden>
             <span class="zero-lbl" data-ko="0건" data-ja="0件">0건</span>
             <div class="chips zero" id="month-zero-chips"></div>
@@ -2143,7 +2143,7 @@
 
       <section class="fgroup" id="fgroup-format">
         <div class="fgroup-head"><h3 data-ko="형식" data-ja="形式">형식</h3><span class="fgroup-hint" data-ko="1개 선택" data-ja="1つ選択">1개 선택</span></div>
-        <div class="fgroup-body" id="format-filters" role="group" aria-label="형식 필터">
+        <div class="fgroup-body" id="format-filters" role="group" aria-label="형식 필터" data-aria-ko="형식 필터" data-aria-ja="形式フィルター">
           <div class="chips-main">
             <button class="chip multi fchip" type="button" data-format="solo" data-ko="단독" data-ja="単独">단독</button>
             <button class="chip multi fchip" type="button" data-format="multi" data-ko="합동" data-ja="対バン">합동</button>
@@ -2158,7 +2158,7 @@
 
       <section class="fgroup" id="fgroup-more">
         <div class="fgroup-head"><h3 data-ko="취향" data-ja="こだわり">취향</h3><span class="fgroup-hint" data-ko="선택" data-ja="任意">선택</span></div>
-        <div class="toggles" id="source-filters" role="group" aria-label="취향 옵션">
+        <div class="toggles" id="source-filters" role="group" aria-label="취향 옵션" data-aria-ko="취향 옵션" data-aria-ja="こだわりオプション">
           <button class="chip toggle toggle-card" type="button" id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false" data-auto-count="__IDOL_AUTO__">
             <span class="t-txt"><span class="t-name" data-ko="엄선만" data-ja="厳選のみ">엄선만</span><span class="t-sub" data-ko="에디터 추천" data-ja="編集部おすすめ">에디터 추천</span></span>
           </button>
@@ -2325,7 +2325,8 @@
     }
     function chunkUrl(ci) {
       const num = (ci < 10 ? "0" : "") + ci;
-      return CARD_META.chunkPrefix + num + ".json";
+      // 캐시 버스터 ?v= — 서버가 재생성할 때마다 바뀌는 index_doc.ver 을 붙인다(없으면 붙이지 않음).
+      return CARD_META.chunkPrefix + num + ".json" + (CARD_META.ver ? "?v=" + encodeURIComponent(CARD_META.ver) : "");
     }
     function inflateCardNode(card, html) {
       const holder = document.createElement("div");
@@ -2372,7 +2373,7 @@
       if (typeof fetch !== "function") return;
       chunkLoading[ci] = true;
       delete chunkFailed[ci];
-      fetch(chunkUrl(ci)).then(r => {
+      fetch(chunkUrl(ci), { cache: "no-cache" }).then(r => {
         if (!r || !r.ok) throw new Error("chunk " + ci + " " + (r && r.status));
         return r.json();
       }).then(doc => {
@@ -2852,7 +2853,7 @@
 
     let activeRegion = "all";
     let searchTerm = "";
-    // 스위치 OFF(기본) = 전체 표시. includeAuto=false 이면 ‘엄선만’(자동 수집 일정 숨김), includeUser=true 이면 ‘팬 제보’ 표시.
+    // 스위치 OFF(기본) = 전체 표시. includeAuto=false 이면 ‘엄선만’(수집 일정 숨김), includeUser=true 이면 ‘팬 제보’ 표시.
     let includeAuto = true;
     let includeUser = false;
     let activeQuick = "";
@@ -3535,7 +3536,7 @@
       return open ? "접기" : "상세 · 팁";
     }
 
-    // ‘엄선만’ 스위치: ON(핑크·오른쪽) = 자동 수집 일정 숨김(includeAuto=false), OFF(회색·왼쪽) = 전체 표시
+    // ‘엄선만’ 스위치: ON(핑크·오른쪽) = 수집 일정 숨김(includeAuto=false), OFF(회색·왼쪽) = 전체 표시
     function refreshAutoToggleLabel() {
       if (!autoToggle) return;
       const ja = currentLang() === "ja";
@@ -4167,9 +4168,19 @@
         document.documentElement.setAttribute("lang", lang);
         document.title = lang === "ja" ? "推しステ · アイドル公演 × 宿" : "오시스테 · 아이돌 공연 × 숙소";
         // 언어별 링크 — Airbnb 검색은 KO=airbnb.co.kr / JA=airbnb.jp (누쿠하우스 객실 직링크는 그대로)
+        // 제휴 링크(aff-btn)도 KO=/ko/ · JA=/ja/ 쌍을 data-ko-href / data-ja-href 로 가진다.
         document.querySelectorAll("[data-ko-href][data-ja-href]").forEach(el => {
           const href = el.getAttribute(lang === "ja" ? "data-ja-href" : "data-ko-href");
           if (href) el.setAttribute("href", href);
+        });
+        // aria-label · img alt 언어별 쌍 — JA 화면에 한국어 aria-label·alt 가 남지 않게 applyLang 이 바꾼다.
+        document.querySelectorAll("[data-aria-ko][data-aria-ja]").forEach(el => {
+          const v = el.getAttribute(lang === "ja" ? "data-aria-ja" : "data-aria-ko");
+          if (v) el.setAttribute("aria-label", v);
+        });
+        document.querySelectorAll("img[data-alt-ko][data-alt-ja]").forEach(el => {
+          const v = el.getAttribute(lang === "ja" ? "data-alt-ja" : "data-alt-ko");
+          if (v) el.setAttribute("alt", v);
         });
         const h1 = document.querySelector(".hero h1");
         const sub = document.querySelector(".hero-sub");
@@ -4214,7 +4225,6 @@
         const bodyPairs = [
           ["아메리카무라 BEYOND", "アメリカ村 BEYOND"],
           ["아메리카무라 DROP", "アメリカ村 DROP"],
-          ["아메무라 라이브하우스 공식 스케줄 자동 수집", "アメ村ライブハウス公式スケジュール自動収集"],
           ["최신 정보는 공식 페이지에서 확인", "最新情報は公式ページで確認"],
           ["누쿠하우스 1 · 노을 지는 발코니", "ぬくハウス 1・夕焼けのバルコニー"],
           ["누쿠하우스 2 · 아메리카무라 뷰", "ぬくハウス 2・アメ村ビュー"],
