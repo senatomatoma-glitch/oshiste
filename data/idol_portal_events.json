@@ -327,7 +327,7 @@
   },
   "extra_records": 2259,
   "records_total": 3935,
-  "dropped_duplicate": 5,
+  "dropped_duplicate": 4,
   "status": "cached",
   "unique_events": 2662,
   "duplicates_removed": 1125,
@@ -337,17 +337,16 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 5.6,
-  "events_now": 2677,
+  "age_hours": 6.1,
+  "events_now": 2682,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 980,
-   "kept": 980,
-   "fetchedAt": "2026-12-27T20:18:54+09:00",
-   "td_added": 4,
-   "td_patched": 4
+   "records": 1109,
+   "kept": 984,
+   "status": "collected",
+   "td_added": 9,
+   "td_patched": 5
   }
  },
  "events": [
@@ -29554,9 +29553,9 @@
    "end": "2026-12-29",
    "dateLabel": "2026.12.29(화)",
    "time": "START 19:15",
-   "openTime": "",
+   "openTime": "13:25",
    "startTime": "19:15",
-   "timeText": "",
+   "timeText": "OPEN 13:25 / START 13:40",
    "lineup": [
     "擬人化にゃんた"
    ],
@@ -29573,7 +29572,13 @@
    "searchQuery": "Shinjuku--Tokyo--Japan",
    "search": "arashi a go!! go!! 新宿arashi 擬人化にゃんた",
    "eventType": "対バン",
-   "tourJa": "出典：アイドル現場"
+   "tourJa": "出典：アイドル現場",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/ZYUkzuIgg3nOJtwfszDi"
+    }
+   ]
   },
   {
    "id": "portal-idol-ce86c5815a",
@@ -73942,6 +73947,61 @@
     }
    ],
    "tourJa": "出典：TicketDive"
+  },
+  {
+   "id": "portal-tick-ac6237fe61",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Tenrou_Utage",
+   "artist": "天狼ノ宴",
+   "tour": "출처: TicketDive",
+   "venue": "EX THEATER ROPPONGI",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "dateLabel": "2027.1.7(목)",
+   "time": "OPEN 14:00 / START 15:00",
+   "openTime": "14:00",
+   "startTime": "15:00",
+   "timeText": "OPEN 14:00 / START 15:00",
+   "lineup": [
+    "AIWO",
+    "Ill",
+    "ベロティカ",
+    "ガガピエロ",
+    "XINXIN",
+    "Quubi",
+    "NANIWA NOISE",
+    "ポンコツコンポ",
+    "マーキュロ",
+    "AdamLilith",
+    "ジエメイ",
+    "TENRIN"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-07",
+    "checkout": "2027-01-08",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Minato--Tokyo--Japan",
+   "search": "天狼ノ宴 ex theater roppongi aiwo ill ベロティカ ガガピエロ xinxin quubi naniwa noise ポンコツコンポ マーキュロ adamlilith ジエメイ tenrin",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Tenrou_Utage"
+    }
+   ]
   },
   {
    "id": "portal-tick-af4f462d40",
@@ -118823,6 +118883,50 @@
    "tourJa": "出典：TicketDive"
   },
   {
+   "id": "portal-tick-d3cef45053",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/solorin124",
+   "artist": "高坂りんソロライブ 『ふぁみりん♡ぱーてぃー』",
+   "tour": "출처: TicketDive",
+   "venue": "渋谷近未来会館",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 12:00 / START 12:30",
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "OPEN 12:00 / START 12:30",
+   "lineup": [
+    "ハルカエコー"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "高坂りんソロライブ 『ふぁみりん♡ぱーてぃー』 渋谷近未来会館 ハルカエコー",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/solorin124"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-e32a51221b",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -124686,6 +124790,50 @@
    "tourJa": "出典：TicketDive"
   },
   {
+   "id": "portal-tick-94b57c6cc6",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/aya_BirthDayLive2027",
+   "artist": "AYA BIRTHDAY LIVE 2027",
+   "tour": "출처: TicketDive",
+   "venue": "Spotify O-Crest",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "dateLabel": "2027.1.30(토)",
+   "time": "OPEN 10:15 / START 10:45",
+   "openTime": "10:15",
+   "startTime": "10:45",
+   "timeText": "OPEN 10:15 / START 10:45",
+   "lineup": [
+    "MAGICAL SPEC"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-30",
+    "checkout": "2027-01-31",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "aya birthday live 2027 spotify o-crest magical spec",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/aya_BirthDayLive2027"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-b19d99a523",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -127668,6 +127816,50 @@
     }
    ],
    "tourJa": "出典：TicketDive"
+  },
+  {
+   "id": "portal-tick-edb0d74f4d",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/sgtt_live",
+   "artist": "SUPER☆GiRLS 「ちょうぜちゅいんてーる♡」",
+   "tour": "출처: TicketDive",
+   "venue": "AKIBAカルチャーズ劇場",
+   "start": "2027-02-02",
+   "end": "2027-02-02",
+   "dateLabel": "2027.2.2(화)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "SUPER☆GiRLS"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-02",
+    "checkout": "2027-02-03",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Tokyo--Japan",
+   "search": "super☆girls 「ちょうぜちゅいんてーる♡」 akibaカルチャーズ劇場 super☆girls",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/sgtt_live"
+    }
+   ]
   },
   {
    "id": "portal-even-0e2b179ec1",
@@ -137708,6 +137900,50 @@
    "tourJa": "出典：TicketDive"
   },
   {
+   "id": "portal-tick-cecfb35f90",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/UTAPA_0228",
+   "artist": "泡沫パーティーズ６周年ライブ 「6周年だし、ROCKにいこうぜ☆」",
+   "tour": "출처: TicketDive",
+   "venue": "新宿ReNY",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "dateLabel": "2027.2.28(일)",
+   "time": "OPEN 18:30 / START 19:00",
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "lineup": [
+    "泡沫パーティーズ"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-28",
+    "checkout": "2027-03-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "泡沫パーティーズ６周年ライブ 「6周年だし、rockにいこうぜ☆」 新宿reny 泡沫パーティーズ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/UTAPA_0228"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-e2e68218d3",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -137752,5 +137988,5 @@
    "tourJa": "出典：TicketDive"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-27T20:50:10+09:00"
+ "ticketdiveRefreshedAt": "2026-12-27T21:22:14+09:00"
 }
