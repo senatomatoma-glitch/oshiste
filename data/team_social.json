@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T18:21:58+09:00",
+ "generatedAt": "2026-12-28T02:44:45+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1168,
-  "x": 927,
+  "teams": 1303,
+  "x": 1193,
   "instagram": 702,
   "youtube": 588,
   "mv": 658
@@ -23,15 +23,16 @@
   },
   "0番線と夜明け前": {
    "name": "0番線と夜明け前",
-   "x": "",
+   "x": "https://x.com/zsym_info",
    "instagram": "",
    "youtube": "https://www.youtube.com/@zsym_info",
    "mv": "https://www.youtube.com/watch?v=qte4TQvOk00",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "10feet": {
    "name": "10-FEET",
@@ -168,14 +169,15 @@
   },
   "acroa": {
    "name": "acro-A",
-   "x": "",
+   "x": "https://x.com/acroa_FUK",
    "instagram": "https://www.instagram.com/acroa_fuk_20210724/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "acugromov": {
    "name": "Ac!u Gromov",
@@ -190,16 +192,17 @@
   },
   "adamlilith": {
    "name": "AdamLilith",
-   "x": "",
+   "x": "https://x.com/Adamth_official",
    "instagram": "https://www.instagram.com/adamlilith_official/",
    "youtube": "https://www.youtube.com/@adamlilith_official",
    "mv": "https://www.youtube.com/watch?v=9yLjPWz67ok",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "adfiction": {
    "name": "AdFicTioN",
@@ -284,16 +287,17 @@
   },
   "ailicenoa": {
    "name": "AiliceNoa",
-   "x": "",
+   "x": "https://x.com/AiliceNoa_info",
    "instagram": "https://www.instagram.com/ailicenoa/",
    "youtube": "https://www.youtube.com/@ailicenoa",
    "mv": "https://www.youtube.com/watch?v=OiaivwiYJ0M",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ailos": {
    "name": "AILOS",
@@ -394,16 +398,17 @@
   },
   "akb48": {
    "name": "AKB48",
-   "x": "",
+   "x": "https://x.com/AKB48_staff",
    "instagram": "https://www.instagram.com/akb48/",
    "youtube": "https://www.youtube.com/@AKB48",
    "mv": "https://www.youtube.com/watch?v=sufdy32WTYs",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "akmu악뮤": {
    "name": "AKMU (악뮤)",
@@ -484,14 +489,15 @@
   },
   "alphalux": {
    "name": "alpha⁂Lux",
-   "x": "",
+   "x": "https://x.com/alphalux_info",
    "instagram": "https://www.instagram.com/alphaluxes/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "amini": {
    "name": "amini",
@@ -583,14 +589,15 @@
   },
   "anosora": {
    "name": "ANOSORA",
-   "x": "",
+   "x": "https://x.com/anosora_info",
    "instagram": "https://www.instagram.com/anosora.official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "aoao": {
    "name": "AOAO",
@@ -732,14 +739,15 @@
   },
   "arleyearly": {
    "name": "ARLEY×EARLY",
-   "x": "",
+   "x": "https://x.com/ARLEYEARLY_0801",
    "instagram": "https://www.instagram.com/arleyearly_0801/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "armaella": {
    "name": "ArmaElla",
@@ -875,15 +883,16 @@
   },
   "azatoy": {
    "name": "AZATOY",
-   "x": "",
+   "x": "https://x.com/AZATOY_idol",
    "instagram": "https://www.instagram.com/azatoy_idol/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=ljG0qsgXqQw",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "azon": {
    "name": "AZ-ON",
@@ -924,14 +933,15 @@
   },
   "babyquartz": {
    "name": "BabyQuartz",
-   "x": "",
+   "x": "https://x.com/Baby_Quartz_",
    "instagram": "https://www.instagram.com/baby_quartz_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "babytants": {
    "name": "BABYTANTS",
@@ -1034,14 +1044,15 @@
   },
   "bemylove": {
    "name": "#BEMYLOVE",
-   "x": "",
+   "x": "https://x.com/bemylove_japan",
    "instagram": "https://www.instagram.com/bemylove_japan/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "berlinerfillingwish": {
    "name": "berliner filling wish",
@@ -1080,16 +1091,17 @@
   },
   "blme": {
    "name": "Blüme",
-   "x": "",
+   "x": "https://x.com/blume_idol127",
    "instagram": "https://www.instagram.com/bllumeofficial/",
    "youtube": "https://www.youtube.com/@blume_idol127",
    "mv": "https://www.youtube.com/watch?v=3StcsI-Xh_4",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "blueberrygirls": {
    "name": "Blueberry Girls",
@@ -1106,14 +1118,15 @@
   },
   "bluedaysclub": {
    "name": "BLUE DAYS CLUB",
-   "x": "",
+   "x": "https://x.com/BLUEDAYSCLUB",
    "instagram": "https://www.instagram.com/bluedaysclub/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "bluegoats": {
    "name": "BLUEGOATS",
@@ -1144,14 +1157,15 @@
   },
   "bnsi": {
    "name": "BNSI",
-   "x": "",
+   "x": "https://x.com/BNSI_official",
    "instagram": "https://www.instagram.com/bnsi_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "bocchi": {
    "name": "BOCCHI.",
@@ -1290,14 +1304,15 @@
   },
   "candytune": {
    "name": "CANDY TUNE",
-   "x": "",
+   "x": "https://x.com/CANDY_TUNE_",
    "instagram": "https://www.instagram.com/candy__tune/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "caprice": {
    "name": "caprice",
@@ -1366,26 +1381,28 @@
   },
   "charmpallink": {
    "name": "Charmpal Link",
-   "x": "",
+   "x": "https://x.com/CharmpalLink",
    "instagram": "https://www.instagram.com/charmpallink_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "chemicalx": {
    "name": "CHEMICAL X",
-   "x": "",
+   "x": "https://x.com/chemicalx_jp",
    "instagram": "https://www.instagram.com/chemicalx_jp/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=wmgLnUO5cTE",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "cherie": {
    "name": "Cherie!",
@@ -1413,16 +1430,17 @@
   },
   "chimo": {
    "name": "Chimo",
-   "x": "",
+   "x": "https://x.com/CHIMO_OITA",
    "instagram": "https://www.instagram.com/chimo_oita/",
    "youtube": "https://www.youtube.com/@chimooita",
    "mv": "https://www.youtube.com/watch?v=etpADCqBtr0",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "chitchat": {
    "name": "Chit Chat",
@@ -1665,15 +1683,16 @@
   },
   "cun": {
    "name": "CuN",
-   "x": "",
+   "x": "https://x.com/CuN__idol",
    "instagram": "https://www.instagram.com/cancunairportcun/",
    "youtube": "https://www.youtube.com/@CuN-youtube",
    "mv": "",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "youtube": "profile:idol_team_profiles"
+    "youtube": "profile:idol_team_profiles",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "curet": {
    "name": "CURE'T",
@@ -1691,27 +1710,29 @@
   },
   "cuterobin": {
    "name": "Cute Robin",
-   "x": "",
+   "x": "https://x.com/CuteRobin_2019",
    "instagram": "https://www.instagram.com/cute_robin_1201/",
    "youtube": "https://www.youtube.com/@cuterobin9127",
    "mv": "https://www.youtube.com/watch?v=K-pQE-WnZjg",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "cutiestreet": {
    "name": "CUTIE STREET",
-   "x": "",
+   "x": "https://x.com/CUTIE_STREET_",
    "instagram": "https://www.instagram.com/cutie_street_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "cyclonista": {
    "name": "CYCLONISTA",
@@ -1903,16 +1924,17 @@
   },
   "drugdrop": {
    "name": "Drug&Drop",
-   "x": "",
+   "x": "https://x.com/DrugDrop_info",
    "instagram": "https://www.instagram.com/drdr_official/",
    "youtube": "https://www.youtube.com/@drdr0812",
    "mv": "https://www.youtube.com/watch?v=Y9wg-nsh4TE",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ecrurare": {
    "name": "EcruRare",
@@ -1941,26 +1963,28 @@
   },
   "ellememe": {
    "name": "Ellememe",
-   "x": "",
+   "x": "https://x.com/Ellememe_info",
    "instagram": "https://www.instagram.com/ellememe_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "emoe": {
    "name": "EMOE",
-   "x": "",
+   "x": "https://x.com/emoe_official",
    "instagram": "",
    "youtube": "https://www.youtube.com/@emoe_0916",
    "mv": "https://www.youtube.com/watch?v=X_7QBilnKWo",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "empathy": {
    "name": "EMPATHY",
@@ -2055,16 +2079,17 @@
   },
   "exciteoneself": {
    "name": "ExciteOneSelf",
-   "x": "",
+   "x": "https://x.com/ExciteOneSelf",
    "instagram": "https://www.instagram.com/exciteoneself/",
    "youtube": "https://www.youtube.com/@exciteoneself",
    "mv": "https://www.youtube.com/watch?v=Z4pBb9OkA1Q",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "exokase카이세훈": {
    "name": "EXO-KASE (카이·세훈)",
@@ -2107,15 +2132,16 @@
   },
   "fancyfilm": {
    "name": "Fancy Film*",
-   "x": "",
+   "x": "https://x.com/FancyFilm_info",
    "instagram": "",
    "youtube": "https://www.youtube.com/@FancyFilm_offical",
    "mv": "https://www.youtube.com/watch?v=x0EgdGrHH7c",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "fandl": {
    "name": "FandL",
@@ -2264,25 +2290,27 @@
   },
   "freshcharm": {
    "name": "FRESH CHARM",
-   "x": "",
+   "x": "https://x.com/FRESHCHARM_",
    "instagram": "https://www.instagram.com/freshcharm_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "fruitszipper": {
    "name": "FRUITS ZIPPER",
-   "x": "",
+   "x": "https://x.com/FRUITS_ZIPPER",
    "instagram": "https://www.instagram.com/fruits_zipper/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "fulitbox": {
    "name": "FULIT BOX",
@@ -2350,14 +2378,15 @@
   },
   "glimofgrand": {
    "name": "GLIM of GRAND",
-   "x": "",
+   "x": "https://x.com/GLIMofGRAND",
    "instagram": "https://www.instagram.com/glimofgrand_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "glna": {
    "name": "GΛLNØA",
@@ -2395,15 +2424,16 @@
   },
   "granciel": {
    "name": "Gran☆Ciel",
-   "x": "",
+   "x": "https://x.com/Gran_Ciel_0320",
    "instagram": "https://www.instagram.com/gran_ciel_0320/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=ud-Iu-geVEY",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "grancieljewelciel": {
    "name": "Gran☆Ciel(Jewel☆Ciel)",
@@ -2467,14 +2497,15 @@
   },
   "hakanai": {
    "name": "hakanai",
-   "x": "",
+   "x": "https://x.com/hakanai_story",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=Yue5TlsLNc4",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "hana": {
    "name": "HANA",
@@ -2490,16 +2521,17 @@
   },
   "happycreators": {
    "name": "HAPPY CREATORS",
-   "x": "",
+   "x": "https://x.com/hpcr__official",
    "instagram": "https://www.instagram.com/hpcr_official/",
    "youtube": "https://www.youtube.com/@hpcr1116",
    "mv": "https://www.youtube.com/watch?v=gz0bvnU1fik",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "hateno": {
    "name": "HATENO",
@@ -2681,15 +2713,16 @@
   },
   "honeydevil": {
    "name": "Honey Devil",
-   "x": "",
+   "x": "https://x.com/hd_viivo",
    "instagram": "https://www.instagram.com/hd_viivo/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=DjnKpvyd6BA",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "hotdogcat": {
    "name": "HOT DOG CAT",
@@ -2719,15 +2752,16 @@
   },
   "iandscape": {
    "name": "i_andscape.",
-   "x": "",
+   "x": "https://x.com/i_andscape",
    "instagram": "https://www.instagram.com/i_andscape/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=9GWxb8fJh8Y",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "icon": {
    "name": "iCON!",
@@ -2744,15 +2778,16 @@
   },
   "idealpeco": {
    "name": "ideal peco",
-   "x": "",
+   "x": "https://x.com/ideal_peco",
    "instagram": "https://www.instagram.com/ideal_peco/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=w6KjOHdqHJs",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "idevil": {
    "name": "I♡DEVIL",
@@ -2962,15 +2997,16 @@
   },
   "irink": {
    "name": "I'Rink",
-   "x": "",
+   "x": "https://x.com/irink_official",
    "instagram": "https://www.instagram.com/irink__official/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=QnqHeLYQeRM",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "itoucreaming": {
    "name": "I to U $CREAMing!!",
@@ -3091,14 +3127,15 @@
   },
   "jewelgarden": {
    "name": "Jewel☆Garden",
-   "x": "",
+   "x": "https://x.com/_JewelGarden_",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=cb55wEsnAFc",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "jinks": {
    "name": "JINKS",
@@ -3170,14 +3207,15 @@
   },
   "kamaitaci": {
    "name": "KAMAITACI",
-   "x": "",
+   "x": "https://x.com/KAMAITACI_O",
    "instagram": "https://www.instagram.com/kamaitaci_o/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "kamuro": {
    "name": "KAMuRO",
@@ -3307,14 +3345,15 @@
   },
   "kioku": {
    "name": "ki.o.ku",
-   "x": "",
+   "x": "https://x.com/ki_o_ku_team",
    "instagram": "https://www.instagram.com/ki_o_ku_team/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "kissbee": {
    "name": "KissBee",
@@ -3425,14 +3464,15 @@
   },
   "lilysash": {
    "name": "LilyS/ash",
-   "x": "",
+   "x": "https://x.com/lilsla_official",
    "instagram": "https://www.instagram.com/lilyslash_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "lilysdoll": {
    "name": "Lily's Doll",
@@ -3500,15 +3540,16 @@
   },
   "linq": {
    "name": "LinQ",
-   "x": "",
+   "x": "https://x.com/LinQ_official",
    "instagram": "",
    "youtube": "https://www.youtube.com/@Linqofficial",
    "mv": "https://www.youtube.com/watch?v=Q1PjuD2Z-9A",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "lionnetgirl": {
    "name": "Lion net girl",
@@ -3548,16 +3589,17 @@
   },
   "litmoon": {
    "name": "LIT MOON",
-   "x": "",
+   "x": "https://x.com/LITMOON_JPN",
    "instagram": "https://www.instagram.com/litmoon_jpn/",
    "youtube": "https://www.youtube.com/@LITMOON_official",
    "mv": "https://www.youtube.com/watch?v=J0ZN3EtJBps",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "littlerascal": {
    "name": "Little Rascal",
@@ -3832,14 +3874,15 @@
   },
   "lumiday": {
    "name": "LumiDay",
-   "x": "",
+   "x": "https://x.com/LumiDay2025",
    "instagram": "https://www.instagram.com/lumiday_2025/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "luminoir": {
    "name": "LUMI×NOIR",
@@ -3939,16 +3982,17 @@
   },
   "luvrix": {
    "name": "LUVRiX",
-   "x": "",
+   "x": "https://x.com/LUVRiX_idol",
    "instagram": "https://www.instagram.com/LUVRiX_idol/",
    "youtube": "https://www.youtube.com/@LUVRiX_IDOL",
    "mv": "https://www.youtube.com/watch?v=_xu4vnNURPg",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "lvcharm": {
    "name": "Lv.♡Charm",
@@ -4131,15 +4175,16 @@
   },
   "mapa": {
    "name": "MAPA",
-   "x": "",
+   "x": "https://x.com/xxxxMAPAxxxx",
    "instagram": "https://www.instagram.com/mapa0925/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=ha7q2zU-Yvg",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "marukado": {
    "name": "MARUKADO",
@@ -4333,14 +4378,15 @@
   },
   "mementoa": {
    "name": "mementoa",
-   "x": "",
+   "x": "https://x.com/_mementoa_",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=zGj0tyK_Zlg",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "meowmew": {
    "name": "MEOWMEW",
@@ -4385,16 +4431,17 @@
   },
   "metarium": {
    "name": "metarium",
-   "x": "",
+   "x": "https://x.com/metarium_info",
    "instagram": "https://www.instagram.com/metarium_info/",
    "youtube": "https://www.youtube.com/@metarium_official",
    "mv": "https://www.youtube.com/watch?v=BgtWgc3TarY",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "meteoriteofthehugeice": {
    "name": "Meteorite of the huge ICE",
@@ -4529,15 +4576,16 @@
   },
   "mixberry": {
    "name": "MiX BeRRY",
-   "x": "",
+   "x": "https://x.com/MiXBeRRY_idol",
    "instagram": "https://www.instagram.com/mixberry_idol/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=ODPyLrwYxgY",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "mixveil": {
    "name": "MixVeil",
@@ -4908,14 +4956,15 @@
   },
   "neoen": {
    "name": "neOen",
-   "x": "",
+   "x": "https://x.com/neOen_1123",
    "instagram": "https://www.instagram.com/neoen_1123/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "neojaponism": {
    "name": "NEO JAPONISM",
@@ -5076,14 +5125,15 @@
   },
   "normil": {
    "name": "NORMiL",
-   "x": "",
+   "x": "https://x.com/NORMiL_official",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=N32s-getnbg",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "nuance": {
    "name": "NUANCE",
@@ -5114,14 +5164,15 @@
   },
   "onefive": {
    "name": "@onefive",
-   "x": "",
+   "x": "https://x.com/onefive_music",
    "instagram": "https://www.instagram.com/15_onefive_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "onelastbloom": {
    "name": "One Last Bloom",
@@ -5189,16 +5240,17 @@
   },
   "orochi": {
    "name": "OROCHI",
-   "x": "",
+   "x": "https://x.com/cult_OROCHI",
    "instagram": "https://www.instagram.com/orochi/",
    "youtube": "https://www.youtube.com/@OROCHI_official0430",
    "mv": "https://www.youtube.com/watch?v=VU7MRUsHfC0",
    "sources": {
     "instagram": "profile:idol_team_profiles",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "osu": {
    "name": "OS☆U",
@@ -5216,14 +5268,15 @@
   },
   "otomichi": {
    "name": "OTOMICHI",
-   "x": "",
+   "x": "https://x.com/_OTOMICHI_",
    "instagram": "https://www.instagram.com/_oto_michi_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "otto": {
    "name": "Otto",
@@ -5352,16 +5405,17 @@
   },
   "pastelradio": {
    "name": "PASTEL RADIO",
-   "x": "",
+   "x": "https://x.com/PASTELRADIOInfo",
    "instagram": "https://www.instagram.com/pastelradio_info/",
    "youtube": "https://www.youtube.com/@PASTELRADIOinfo",
    "mv": "https://www.youtube.com/watch?v=1Vs5p_yRp4c",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "patipaticandy": {
    "name": "PATI PATI CANDY...☆",
@@ -5953,14 +6007,15 @@
   },
   "replay": {
    "name": "RePLAY",
-   "x": "",
+   "x": "https://x.com/RePLAY_BIR",
    "instagram": "https://www.instagram.com/replay_bir/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "rescene": {
    "name": "RESCENE",
@@ -6272,15 +6327,16 @@
   },
   "selfish": {
    "name": "selfish",
-   "x": "",
+   "x": "https://x.com/selfish_staff",
    "instagram": "",
    "youtube": "https://www.youtube.com/@selfishofficial",
    "mv": "https://www.youtube.com/watch?v=sGO_dr46hIA",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "sepiacode": {
    "name": "Sepiacode",
@@ -6669,14 +6725,15 @@
   },
   "straightangeli": {
    "name": "Straight Angeli",
-   "x": "",
+   "x": "https://x.com/stan__staff",
    "instagram": "https://www.instagram.com/straight_angeli_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "stral": {
    "name": "Ⱥstral",
@@ -6706,14 +6763,15 @@
   },
   "stu48": {
    "name": "STU48",
-   "x": "",
+   "x": "https://x.com/STU48_official_",
    "instagram": "https://www.instagram.com/stu48.official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "sugarmine": {
    "name": "SUGAR MINE",
@@ -6782,14 +6840,15 @@
   },
   "sunnyparade": {
    "name": "SUNNY PARADE",
-   "x": "",
+   "x": "https://x.com/328sunny_parade",
    "instagram": "https://www.instagram.com/328sunny_parade/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "supergirls": {
    "name": "SUPER☆GiRLS",
@@ -6821,14 +6880,15 @@
   },
   "superreplica": {
    "name": "SUPER REPLiCA",
-   "x": "",
+   "x": "https://x.com/super_replica",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=LXx5bDh1gOk",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "superstarjulie": {
    "name": "SUPERSTARJULIE",
@@ -6911,14 +6971,15 @@
   },
   "sweetsteady": {
    "name": "SWEET STEADY",
-   "x": "",
+   "x": "https://x.com/SWEET_STEADY",
    "instagram": "https://www.instagram.com/sweet_steady_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "syncsens": {
    "name": "sync-sens",
@@ -6933,14 +6994,15 @@
   },
   "syqsyq": {
    "name": "syqsyq",
-   "x": "",
+   "x": "https://x.com/syqsyq_info",
    "instagram": "https://www.instagram.com/syqsyq_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "taskhavefun": {
    "name": "Task have Fun",
@@ -6985,16 +7047,17 @@
   },
   "tenrin": {
    "name": "TENRIN",
-   "x": "",
+   "x": "https://x.com/TENRIN_official",
    "instagram": "https://www.instagram.com/tenrin_official/",
    "youtube": "https://www.youtube.com/@TENRINchannel",
    "mv": "https://www.youtube.com/watch?v=I1U5itJNXiE",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "terios": {
    "name": "TERIOS",
@@ -7058,14 +7121,15 @@
   },
   "thenulls": {
    "name": "the Nulls",
-   "x": "",
+   "x": "https://x.com/theNulls_info",
    "instagram": "https://www.instagram.com/theNulls_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "theorchestratokyo": {
    "name": "THE ORCHESTRA TOKYO",
@@ -7404,15 +7468,16 @@
   },
   "unsea": {
    "name": "unSea",
-   "x": "",
+   "x": "https://x.com/unSea_0616",
    "instagram": "https://www.instagram.com/unsea_0616/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=uGZzO6JWFgU",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "upローチ": {
    "name": "UPローチ",
@@ -7480,27 +7545,29 @@
   },
   "vvibe": {
    "name": "vVibe!",
-   "x": "",
+   "x": "https://x.com/vVibemuse",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=G78ZIDIp9Hg",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "vvsis": {
    "name": "VVSiS",
-   "x": "",
+   "x": "https://x.com/VVSiS_Official",
    "instagram": "https://www.instagram.com/vvsis_official_/",
    "youtube": "https://www.youtube.com/@vvsis_official",
    "mv": "https://www.youtube.com/watch?v=W3sQzVp5ebU",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "wasurena": {
    "name": "WASURENA",
@@ -7594,14 +7661,15 @@
   },
   "wqwq": {
    "name": "wqwq",
-   "x": "",
+   "x": "https://x.com/wqwq_official5",
    "instagram": "https://www.instagram.com/wqwq_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "wtegret": {
    "name": "WT☆Egret",
@@ -7689,14 +7757,15 @@
   },
   "xpa": {
    "name": "XP!A",
-   "x": "",
+   "x": "https://x.com/XPIA_info",
    "instagram": "https://www.instagram.com/xpia_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "yaaburnee": {
    "name": "YA’ABURNEE",
@@ -7737,16 +7806,17 @@
   },
   "yosugala": {
    "name": "yosugala",
-   "x": "",
+   "x": "https://x.com/yosugala_info",
    "instagram": "https://www.instagram.com/yosugala_official/",
    "youtube": "https://www.youtube.com/@yosugala",
    "mv": "https://www.youtube.com/watch?v=K5DhUNxzjtI",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "youmenosay": {
    "name": "youmenosay",
@@ -7904,14 +7974,15 @@
   },
   "zuttomotto": {
    "name": "ZUTTO MOTTO",
-   "x": "",
+   "x": "https://x.com/zuttomoofficial",
    "instagram": "https://www.instagram.com/zuttomoofficial_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "あいすくりーむぱれっと": {
    "name": "あいすくりーむぱれっと",
@@ -8003,14 +8074,15 @@
   },
   "いざ参らん": {
    "name": "いざ参らん",
-   "x": "",
+   "x": "https://x.com/izamairan2023",
    "instagram": "https://www.instagram.com/izamairan2023/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "いつかのネバーランド": {
    "name": "「いつかのネバーランド」",
@@ -8110,14 +8182,15 @@
   },
   "おむすびコロコロ": {
    "name": "おむすびコロコロ",
-   "x": "",
+   "x": "https://x.com/omusubi2koro2",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=lQyIwK51ufM",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "お願いフルハウス": {
    "name": "お願い!!フルハウス",
@@ -8187,16 +8260,17 @@
   },
   "きのホ": {
    "name": "きのホ。",
-   "x": "",
+   "x": "https://x.com/kinopo_idol",
    "instagram": "https://www.instagram.com/kinopo.official/",
    "youtube": "https://www.youtube.com/channel/UCsh_X1HPkAQbahUHMHXeJGQ",
    "mv": "https://www.youtube.com/watch?v=sG20XVJ-Z24",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "きゃらめるもんすたーず": {
    "name": "きゃらめるもんすたーず",
@@ -8226,14 +8300,15 @@
   },
   "きゅるりんってしてみて": {
    "name": "きゅるりんってしてみて",
-   "x": "",
+   "x": "https://x.com/KYURUSHITE",
    "instagram": "https://www.instagram.com/kyurushite/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "きゅんタヒに一生を": {
    "name": "きゅんﾀﾋに一生を!?",
@@ -8251,16 +8326,17 @@
   },
   "くぴぽ": {
    "name": "くぴぽ",
-   "x": "",
+   "x": "https://x.com/qppo_idol",
    "instagram": "https://www.instagram.com/qppo_idol/",
    "youtube": "https://www.youtube.com/channel/UC4KUqKagDMbd9qLenT9mZ0A",
    "mv": "https://www.youtube.com/watch?v=Qi5wmXkahp0",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "このアイドルはフィクションです": {
    "name": "このアイドルはフィクションです。",
@@ -8278,15 +8354,16 @@
   },
   "こみっきゅおん": {
    "name": "こみっきゅおん！",
-   "x": "",
+   "x": "https://x.com/comiqon",
    "instagram": "",
    "youtube": "https://www.youtube.com/@comiqon",
    "mv": "https://www.youtube.com/watch?v=YOvg02PGXVA",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "これピコ仮": {
    "name": "これピコ(仮)",
@@ -8313,16 +8390,17 @@
   },
   "さくまる": {
    "name": "さくまる。",
-   "x": "",
+   "x": "https://x.com/sakumaru_chan_",
    "instagram": "https://www.instagram.com/sakumaru_chan_/",
    "youtube": "https://www.youtube.com/@totomi_pro",
    "mv": "https://www.youtube.com/watch?v=uknMdWWXwd4",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "しろもん": {
    "name": "しろもん",
@@ -8514,16 +8592,17 @@
   },
   "てのひらえる": {
    "name": "てのひらえる",
-   "x": "",
+   "x": "https://x.com/tenohirael_info",
    "instagram": "https://www.instagram.com/tenohirael_official/",
    "youtube": "https://www.youtube.com/@tenohirael",
    "mv": "https://www.youtube.com/watch?v=D1GltP1fXfY",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "てんしめし": {
    "name": "てんしめし！",
@@ -8571,15 +8650,16 @@
   },
   "とわる": {
    "name": "とわる",
-   "x": "",
+   "x": "https://x.com/towaru_idol",
    "instagram": "",
    "youtube": "https://www.youtube.com/channel/UCeT9nzRj2cqA6fOZfU9xzlw",
    "mv": "https://www.youtube.com/watch?v=0v753-s23Iw",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "とんでもはっぷん": {
    "name": "とんでもはっぷん！",
@@ -8791,15 +8871,16 @@
   },
   "のんふぃく": {
    "name": "のんふぃく！",
-   "x": "",
+   "x": "https://x.com/Nonfic_official",
    "instagram": "",
    "youtube": "https://www.youtube.com/@NonficHeroines",
    "mv": "https://www.youtube.com/watch?v=AOucy5dZOpE",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "はいどーもテラスマです": {
    "name": "はいどーも！テラスマです！",
@@ -9039,14 +9120,15 @@
   },
   "まあちゃん8歳": {
    "name": "まあちゃん8歳",
-   "x": "",
+   "x": "https://x.com/maa_chan_0501",
    "instagram": "https://www.instagram.com/maa_chan_0501/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "まいどあり": {
    "name": "まいどあり！",
@@ -9113,16 +9195,17 @@
   },
   "まりえ45": {
    "name": "まりえ(45)",
-   "x": "",
+   "x": "https://x.com/marie_0627",
    "instagram": "https://www.instagram.com/marimatu0627/",
    "youtube": "https://www.youtube.com/@marie_0627",
    "mv": "https://www.youtube.com/watch?v=3Zeeau_Nyos",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "みありー": {
    "name": "みありー",
@@ -9287,15 +9370,16 @@
   },
   "めろばぐ": {
    "name": "めろばぐ",
-   "x": "",
+   "x": "https://x.com/melo__bug",
    "instagram": "https://www.instagram.com/melo__bug/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=ahZwe99oVbU",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "もふるクロス": {
    "name": "もふる×クロス",
@@ -9324,14 +9408,15 @@
   },
   "ゆにきゅーと": {
    "name": "ゆにきゅーと",
-   "x": "",
+   "x": "https://x.com/unicute131",
    "instagram": "https://www.instagram.com/naokan_waack29/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ゆるめるモ": {
    "name": "ゆるめるモ！",
@@ -9400,14 +9485,15 @@
   },
   "ろりぽっぷ": {
    "name": "ろりぽっぷ!!!!!!!",
-   "x": "",
+   "x": "https://x.com/lollipop_1116",
    "instagram": "https://www.instagram.com/lollipop_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "わくめる": {
    "name": "わくめる！",
@@ -9655,16 +9741,17 @@
   },
   "アキストゼネコ": {
    "name": "アキストゼネコ",
-   "x": "",
+   "x": "https://x.com/akistozeneco",
    "instagram": "https://www.instagram.com/akistozeneco/",
    "youtube": "https://www.youtube.com/channel/UCwY1q2HaDnVVrZ5DydvO4IA",
    "mv": "https://www.youtube.com/watch?v=R5_Nj17dE-I",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "アクアリウム": {
    "name": "アクアリウム。",
@@ -9842,25 +9929,27 @@
   },
   "エラバレシ": {
    "name": "エラバレシ",
-   "x": "",
+   "x": "https://x.com/_erabareshi_",
    "instagram": "https://www.instagram.com/erabareshi_/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "オカシリゾート": {
    "name": "オカシリゾート",
-   "x": "",
+   "x": "https://x.com/okashi_staff",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=BStYjNoVwwg",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "カイジューバイミー": {
    "name": "カイジューバイミー",
@@ -10192,14 +10281,15 @@
   },
   "コングラッチェ": {
    "name": "コングラッチェ！",
-   "x": "",
+   "x": "https://x.com/congrazie_R",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=VNXZqgJz_I0",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "サイレントフィルム": {
    "name": "サイレントフィルム",
@@ -10265,16 +10355,17 @@
   },
   "シャルロット": {
    "name": "シャルロット",
-   "x": "",
+   "x": "https://x.com/Charlotte_ljus_",
    "instagram": "https://www.instagram.com/charlotte_ljus_/",
    "youtube": "https://www.youtube.com/@CHANNEL-kg4pl",
    "mv": "https://www.youtube.com/watch?v=XROV9Ic4ld0",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "シュピネス": {
    "name": "シュピネス",
@@ -10443,15 +10534,16 @@
   },
   "スリジエ": {
    "name": "スリジエ",
-   "x": "",
+   "x": "https://x.com/cerisier_Rev",
    "instagram": "https://www.instagram.com/cerisier_rev/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=5Etfrz3lKt0",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "スワンスワンズ": {
    "name": "スワンスワンズ",
@@ -10538,14 +10630,15 @@
   },
   "センチメンタル喫茶": {
    "name": "センチメンタル喫茶",
-   "x": "",
+   "x": "https://x.com/senti_info",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=mAft-x80OZE",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ゼンゼロランカー": {
    "name": "ゼンゼロランカー",
@@ -10598,14 +10691,15 @@
   },
   "ツヅリカ": {
    "name": "ツヅリカ",
-   "x": "",
+   "x": "https://x.com/TSUZURIKA_info",
    "instagram": "https://www.instagram.com/tsuzurika_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "テラテラ": {
    "name": "テラテラ",
@@ -10634,26 +10728,28 @@
   },
   "テンシンランマン": {
    "name": "テンシンランマン",
-   "x": "",
+   "x": "https://x.com/tenran_official",
    "instagram": "",
    "youtube": "https://www.youtube.com/@tenshinranman_official",
    "mv": "https://www.youtube.com/watch?v=QmGbKiSVjD8",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ディアブルボア": {
    "name": "ディアブルボア",
-   "x": "",
+   "x": "https://x.com/diablevoix",
    "instagram": "https://www.instagram.com/haluka_0919/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ディノゾール": {
    "name": "ディノゾール",
@@ -10735,16 +10831,17 @@
   },
   "ドレスコード": {
    "name": "ドレスコード",
-   "x": "",
+   "x": "https://x.com/dreco_info",
    "instagram": "https://www.instagram.com/dresscode_info/",
    "youtube": "https://www.youtube.com/@dresscode_info",
    "mv": "https://www.youtube.com/watch?v=TESzHEoQ560",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ナナコロビヤオキ": {
    "name": "ナナコロビヤオキ",
@@ -10787,14 +10884,15 @@
   },
   "ネコプラpixx": {
    "name": "ネコプラpixx.",
-   "x": "",
+   "x": "https://x.com/NECOPLASTIC",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=7649CEgErC8",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ネテルダイヤ": {
    "name": "ネテルダイヤ",
@@ -10886,14 +10984,15 @@
   },
   "ハレとハレ": {
    "name": "ハレとハレ！",
-   "x": "",
+   "x": "https://x.com/_HARETOHARE",
    "instagram": "",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=TTTem0K7vmI",
    "sources": {
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "パイナップルクラブ": {
    "name": "パイナップルクラブ",
@@ -11034,16 +11133,17 @@
   },
   "フェノメナ": {
    "name": "フェノメナ",
-   "x": "",
+   "x": "https://x.com/Phenomenaidol",
    "instagram": "https://www.instagram.com/phenomenaidol/",
    "youtube": "https://www.youtube.com/channel/UCQLjXqk3tfOnhNFWJQoB1nQ",
    "mv": "https://www.youtube.com/watch?v=85lFmx_Imwg",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "フューチャーサイダー": {
    "name": "フューチャーサイダー",
@@ -11292,14 +11392,15 @@
   },
   "マシュマロドロップ": {
    "name": "マシュマロドロップ",
-   "x": "",
+   "x": "https://x.com/marshdoro_info",
    "instagram": "https://www.instagram.com/marshdoro_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "マジカル・パンチライン": {
    "name": "マジカル・パンチライン",
@@ -11480,15 +11581,16 @@
   },
   "メノニューイヤー": {
    "name": "メノニューイヤー",
-   "x": "",
+   "x": "https://x.com/MenoNewyear",
    "instagram": "https://www.instagram.com/menonewyear/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=urHAdDHStQg",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "メモワールパルファム": {
    "name": "メモワールパルファム",
@@ -11623,15 +11725,16 @@
   },
   "ラストブルー": {
    "name": "ラストブルー",
-   "x": "",
+   "x": "https://x.com/SharLieofficial",
    "instagram": "https://www.instagram.com/lastblue__official/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=8VqRpB7oXBU",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "ラナキュラ": {
    "name": "ラナキュラ",
@@ -12057,16 +12160,17 @@
   },
   "佐倉こうめ": {
    "name": "佐倉こうめ",
-   "x": "",
+   "x": "https://x.com/koume_0x0",
    "instagram": "https://www.instagram.com/koume_0x0/",
    "youtube": "https://www.youtube.com/@sakura_koume",
    "mv": "https://www.youtube.com/watch?v=oGCQN6j9Apo",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "僕と契約してライヴ信者になってよ": {
    "name": "僕と契約してライヴ信者になってよ。",
@@ -12092,14 +12196,15 @@
   },
   "出口陽": {
    "name": "出口陽",
-   "x": "",
+   "x": "https://x.com/akisun314",
    "instagram": "https://www.instagram.com/coffee_deguchi/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "別所あみか": {
    "name": "別所あみか",
@@ -12114,14 +12219,15 @@
   },
   "利根さやな": {
    "name": "利根さやな",
-   "x": "",
+   "x": "https://x.com/tonesayana",
    "instagram": "https://www.instagram.com/tonesayana/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "刹那のセピア": {
    "name": "刹那のセピア",
@@ -12261,16 +12367,17 @@
   },
   "君に胸キュン": {
    "name": "君に、胸キュン。",
-   "x": "",
+   "x": "https://x.com/kimikyun_office",
    "instagram": "https://www.instagram.com/kimikyun_official/",
    "youtube": "https://www.youtube.com/@kimikyun_official",
    "mv": "https://www.youtube.com/watch?v=ewgsDJJntY4",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "君のメインヒロイン": {
    "name": "君のメインヒロイン",
@@ -12310,16 +12417,17 @@
   },
   "夜光性アミューズ": {
    "name": "夜光性アミューズ",
-   "x": "",
+   "x": "https://x.com/Yoruamiofficial",
    "instagram": "https://www.instagram.com/yoruami_official/",
    "youtube": "https://www.youtube.com/c/yoruami",
    "mv": "https://www.youtube.com/watch?v=_Z4Z9l7kpHU",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "夢みるアドレセンス": {
    "name": "夢みるアドレセンス",
@@ -12815,16 +12923,17 @@
   },
   "手羽先センセーション": {
    "name": "手羽先センセーション",
-   "x": "",
+   "x": "https://x.com/tebasen_info",
    "instagram": "https://www.instagram.com/tebasaki_sensation/",
    "youtube": "https://www.youtube.com/channel/UCUk-hyJxfad25z1nbeGu19w",
    "mv": "https://www.youtube.com/watch?v=manIJU0GybQ",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "折れないしっぽ": {
    "name": "折れないしっぽ",
@@ -12914,14 +13023,15 @@
   },
   "新世界ギルドール": {
    "name": "新世界ギルドール",
-   "x": "",
+   "x": "https://x.com/shinsekaguild",
    "instagram": "https://www.instagram.com/shinsekaguild/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "新生大阪24区ガールズ": {
    "name": "新生★大阪24区ガールズ",
@@ -12977,14 +13087,15 @@
   },
   "星宮める": {
    "name": "星宮める",
-   "x": "",
+   "x": "https://x.com/meru_kimisen_y",
    "instagram": "https://www.instagram.com/merur_ustar/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "昼夜逆転": {
    "name": "昼夜逆転",
@@ -13016,16 +13127,17 @@
   },
   "最終未来少女": {
    "name": "最終未来少女",
-   "x": "",
+   "x": "https://x.com/SMS__Press",
    "instagram": "https://www.instagram.com/saishu_mirai_shoujo/",
    "youtube": "https://www.youtube.com/@SaishuMirai",
    "mv": "https://www.youtube.com/watch?v=fzoHhy7oSGw",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "月刊pam": {
    "name": "月刊PAM",
@@ -13113,15 +13225,16 @@
   },
   "木下りこ": {
    "name": "木下りこ",
-   "x": "",
+   "x": "https://x.com/ricoccha0402",
    "instagram": "",
    "youtube": "https://www.youtube.com/@ricoccha0402",
    "mv": "https://www.youtube.com/watch?v=GnWzFeaU2eU",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "未白ちあ": {
    "name": "未白ちあ",
@@ -13189,25 +13302,27 @@
   },
   "東京妄想地図": {
    "name": "東京妄想地図",
-   "x": "",
+   "x": "https://x.com/momap_official",
    "instagram": "https://www.instagram.com/momap_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "松山あおい": {
    "name": "松山あおい",
-   "x": "",
+   "x": "https://x.com/aoi_15candy",
    "instagram": "https://www.instagram.com/aoi_oix2/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "松田美里": {
    "name": "松田美里",
@@ -13344,14 +13459,15 @@
   },
   "漆黒ノ協奏曲": {
    "name": "漆黒ノ協奏曲",
-   "x": "",
+   "x": "https://x.com/Otogino_Maoi",
    "instagram": "https://www.instagram.com/snnmstn/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "澪・モンスター": {
    "name": "澪・モンスター",
@@ -13457,14 +13573,15 @@
   },
   "甘いものには毒がある": {
    "name": "甘いものには毒がある。",
-   "x": "",
+   "x": "https://x.com/amdk_official",
    "instagram": "https://www.instagram.com/amdk_official/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "甘酸っぱいリズム": {
    "name": "甘酸っぱいリズム",
@@ -13479,14 +13596,15 @@
   },
   "田中美郷": {
    "name": "田中美郷",
-   "x": "",
+   "x": "https://x.com/tanakamisatoxX",
    "instagram": "https://www.instagram.com/tanakamisatoxx/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "異国のルミナリア": {
    "name": "異国のルミナリア",
@@ -13503,15 +13621,16 @@
   },
   "異次元ポケットドール": {
    "name": "異次元ポケットドール",
-   "x": "",
+   "x": "https://x.com/Ijigen_PD",
    "instagram": "https://www.instagram.com/ijigen_pd/",
    "youtube": "https://www.youtube.com/channel/UC_u7f-kT2NuWVAaCVpVqFwA",
    "mv": "",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "youtube": "profile:idol_team_profiles"
+    "youtube": "profile:idol_team_profiles",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "白黒アリス": {
    "name": "白黒アリス",
@@ -13567,25 +13686,27 @@
   },
   "碧の途中式": {
    "name": "碧の途中式",
-   "x": "",
+   "x": "https://x.com/aoshiki_info",
    "instagram": "https://www.instagram.com/aoshiki_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "磯野未来": {
    "name": "磯野未来",
-   "x": "",
+   "x": "https://x.com/mikichi0223",
    "instagram": "https://www.instagram.com/mikichi0223/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "神様の言う通り": {
    "name": "神様の言う通り",
@@ -13614,27 +13735,29 @@
   },
   "福を架ける少女": {
    "name": "福を架ける少女",
-   "x": "",
+   "x": "https://x.com/fukujo_official",
    "instagram": "https://www.instagram.com/fukujo_official/",
    "youtube": "https://www.youtube.com/@fukujo_official",
    "mv": "https://www.youtube.com/watch?v=as7MgkI7T0s",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "私立恵比寿中学": {
    "name": "私立恵比寿中学",
-   "x": "",
+   "x": "https://x.com/ebichu_staff",
    "instagram": "https://www.instagram.com/shiritsuebisuchugaku/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "空想ロマンス": {
    "name": "空想ロマンス",
@@ -13713,14 +13836,15 @@
   },
   "絶世のインペリアルドール": {
    "name": "絶世のインペリアルドール",
-   "x": "",
+   "x": "https://x.com/mybnplove",
    "instagram": "https://www.instagram.com/zetsuperi/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "絶対少女": {
    "name": "絶対少女",
@@ -13762,27 +13886,29 @@
   },
   "美味しい曖昧": {
    "name": "美味しい曖昧",
-   "x": "",
+   "x": "https://x.com/official_aimai",
    "instagram": "https://www.instagram.com/oishii_aimai/",
    "youtube": "https://www.youtube.com/@oishii_aimai",
    "mv": "https://www.youtube.com/watch?v=k7bXE1QCmeM",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "美味しい贖罪": {
    "name": "美味しい贖罪",
-   "x": "",
+   "x": "https://x.com/ofc_shokuzai",
    "instagram": "",
    "youtube": "https://www.youtube.com/@oishii_shokuzai",
    "mv": "",
    "sources": {
-    "youtube": "profile:idol_team_profiles"
+    "youtube": "profile:idol_team_profiles",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "脳内パステル": {
    "name": "脳内パステル",
@@ -13837,15 +13963,16 @@
   },
   "花魁道中": {
    "name": "花魁道中",
-   "x": "",
+   "x": "https://x.com/oirandochu_info",
    "instagram": "",
    "youtube": "https://www.youtube.com/@oirandochu-official",
    "mv": "https://www.youtube.com/watch?v=wS5aqnG_A-c",
    "sources": {
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "苺愛あまね": {
    "name": "苺愛あまね",
@@ -13872,14 +13999,15 @@
   },
   "荒井優希": {
    "name": "荒井優希",
-   "x": "",
+   "x": "https://x.com/yuki_arai_",
    "instagram": "https://www.instagram.com/yuki_arai_322/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "蓋然性オルトイズム": {
    "name": "蓋然性オルトイズム",
@@ -14062,15 +14190,16 @@
   },
   "透色ドロップ": {
    "name": "透色ドロップ",
-   "x": "",
+   "x": "https://x.com/sukiiro_drop",
    "instagram": "https://www.instagram.com/sukiiro_drop/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=Uc2nqr0E6p4",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "mv": "sheet:YouTube MV (아이미)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "道玄坂69": {
    "name": "道玄坂69",
@@ -14224,27 +14353,29 @@
   },
   "高嶺のなでしこ": {
    "name": "高嶺のなでしこ",
-   "x": "",
+   "x": "https://x.com/takanenofficial",
    "instagram": "https://www.instagram.com/takanenofficial/",
    "youtube": "https://www.youtube.com/channel/UCoR4zZDvWvUIqgEWz4HS-sA",
    "mv": "https://www.youtube.com/watch?v=dtBq4Yo57rk",
    "sources": {
     "instagram": "sheet:Instagram (미유)",
     "youtube": "profile:idol_team_profiles",
-    "mv": "team_videos"
+    "mv": "team_videos",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "魔訶不思議変革者デスデス": {
    "name": "魔訶不思議変革者 -デスデス-",
-   "x": "",
+   "x": "https://x.com/desdes__info",
    "instagram": "https://www.instagram.com/desdes_info/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "x": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-27T18:19:25+09:00"
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   },
   "鳴ル神": {
    "name": "鳴ル神",
@@ -14564,6 +14695,1491 @@
     "mv": "team_videos"
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
+  },
+  "海凪きぬ": {
+   "name": "海凪きぬ",
+   "x": "https://x.com/MINAGI_kinu",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "青春シロップ": {
+   "name": "青春シロップ",
+   "x": "https://x.com/shiroppu_sakura",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "centheaven": {
+   "name": "Cent Heaven",
+   "x": "https://x.com/CentH_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "hypermelty": {
+   "name": "HyperMelty",
+   "x": "https://x.com/hymel_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "おやすみホログラム": {
+   "name": "おやすみホログラム",
+   "x": "https://x.com/oysm_hologram",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "プラリオン": {
+   "name": "プラリオン",
+   "x": "https://x.com/pralion_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ヨハクノベル": {
+   "name": "ヨハクノベル",
+   "x": "https://x.com/yohakunovel",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "hifigirlsproject": {
+   "name": "Hi-Fi GIRLs PROJECT",
+   "x": "https://x.com/hi_figirls",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "fenrir": {
+   "name": "FENRIR",
+   "x": "https://x.com/KidsKuwagata",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "fanaster": {
+   "name": "FanAster",
+   "x": "https://x.com/FanAster2026",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "itieto": {
+   "name": "I tie to",
+   "x": "https://x.com/i_tie_to",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "bkmrk": {
+   "name": "b∞km@rk",
+   "x": "https://x.com/bookmark__bkm",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "idoress": {
+   "name": "idoress",
+   "x": "https://x.com/idoress_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "あいらしっく": {
+   "name": "あいらしっく",
+   "x": "https://x.com/ailassic",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "あたまのなかは8ビット": {
+   "name": "あたまのなかは8ビット⁉︎",
+   "x": "https://x.com/8_bit_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "かいじゅうのうた": {
+   "name": "かいじゅうのうた",
+   "x": "https://x.com/KAIJUNOUTA_IDOL",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "絵恋ちゃん": {
+   "name": "絵恋ちゃん",
+   "x": "https://x.com/erenism",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "逆転ねこぱんちっ": {
+   "name": "逆転ねこぱんちっ！",
+   "x": "https://x.com/tenneko_NAGOYA",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "透明な栞": {
+   "name": "透明な栞",
+   "x": "https://x.com/toumeinashiori",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "あまでじ": {
+   "name": "あまでじ",
+   "x": "https://x.com/amadeji_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "きゅんと大本命": {
+   "name": "きゅんと♡大本命",
+   "x": "https://x.com/Kyunto_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "lunamoon": {
+   "name": "LunaMoon",
+   "x": "https://x.com/LunaMoon_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "yotaka": {
+   "name": "YOTAKA",
+   "x": "https://x.com/YOTAKA_IDOL",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ティアラボ": {
+   "name": "ティアラボ",
+   "x": "https://x.com/tearlabo_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "リルリボン": {
+   "name": "リルリボン",
+   "x": "https://x.com/lilribbon_2025",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "世ノ果テデ人形ハ唯哂フ": {
+   "name": "世ノ果テデ人形ハ唯哂フ。",
+   "x": "https://x.com/YNHTofficial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "codexiii": {
+   "name": "CODE:XIII",
+   "x": "https://x.com/CODEXIII_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "dusk": {
+   "name": "Dusk",
+   "x": "https://x.com/Dusk__info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "惑星通信社": {
+   "name": "惑星通信社",
+   "x": "https://x.com/WakuseiInfo",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "美味しい水玉": {
+   "name": "美味しい水玉",
+   "x": "https://x.com/oishii_mizutama",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "露光時間": {
+   "name": "露光時間",
+   "x": "https://x.com/rokou_jikan",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "bibbidichu": {
+   "name": "Bibbidi Chu",
+   "x": "https://x.com/Bibbidi_Chu",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cureris": {
+   "name": "CURE RiS",
+   "x": "https://x.com/cureris_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cosmelty": {
+   "name": "Cosmelty",
+   "x": "https://x.com/cosmelty_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "enderyeahhhz": {
+   "name": "ENDER YEAHHHz",
+   "x": "https://x.com/ENDERYEAHHHz",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "endresst": {
+   "name": "Endresst",
+   "x": "https://x.com/Endresst_OFC",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "gimmegimme": {
+   "name": "Gimme!×Gimme!",
+   "x": "https://x.com/Gimme2_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "halopallete": {
+   "name": "HALO PALLETE",
+   "x": "https://x.com/halopallete",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "innocentlucia": {
+   "name": "Innocent Lucia",
+   "x": "https://x.com/Innocent_Lucia_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "katachu": {
+   "name": "KATA☆CHU",
+   "x": "https://x.com/i_kataomoi_chu",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "kiramina": {
+   "name": "KIRA:MINA",
+   "x": "https://x.com/kiramina_jp",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "kimitrial": {
+   "name": "KimiTrial",
+   "x": "https://x.com/KimiTrial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "livreal": {
+   "name": "LiVREAL",
+   "x": "https://x.com/LiVREALofficial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "matemate": {
+   "name": "MATE×MATE!",
+   "x": "https://x.com/MATEMATE_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "sakasama": {
+   "name": "SAKA-SAMA",
+   "x": "https://x.com/sakasama_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "zenithcode": {
+   "name": "Zenith Code",
+   "x": "https://x.com/ZenithCodeStaff",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "noveljunction": {
+   "name": "novel junction",
+   "x": "https://x.com/novel_junction",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "あいどっぐる": {
+   "name": "あいどっぐる",
+   "x": "https://x.com/idogl_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "じゆりぴ": {
+   "name": "じゆりぴ",
+   "x": "https://x.com/JIYURIPI",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "すきゃんどーる": {
+   "name": "すきゃんどーる",
+   "x": "https://x.com/scandoll_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ぱふちゃーじ": {
+   "name": "ぱふちゃーじ！",
+   "x": "https://x.com/puffcharge",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ビーバイユー": {
+   "name": "ビーバイユー",
+   "x": "https://x.com/bebyu_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "幻色シアター": {
+   "name": "幻色シアター",
+   "x": "https://x.com/g_theater_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "愛野可奈": {
+   "name": "愛野可奈",
+   "x": "https://x.com/AinoKana",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "玉響storage": {
+   "name": "玉響storage",
+   "x": "https://x.com/tamayurastorage",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "空想と妄想とキミの恋した世界": {
+   "name": "空想と妄想とキミの恋した世界。",
+   "x": "https://x.com/info_kmkks",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "araidollab": {
+   "name": "ARA IDOL LAB",
+   "x": "https://x.com/ARAIdolLab",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "babblybubbly": {
+   "name": "BABBLY BUBBLY",
+   "x": "https://x.com/babbly_bubbly",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cotei": {
+   "name": "CoTei",
+   "x": "https://x.com/cotei_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "inoize": {
+   "name": "INOiZe♪",
+   "x": "https://x.com/hf_INOiZe",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "jewelgardensprout": {
+   "name": "Jewel☆Garden-Sprout!!",
+   "x": "https://x.com/_JewelGarden_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "level7": {
+   "name": "LEVEL7",
+   "x": "https://x.com/LEVEL7_koshiki",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "lunarise": {
+   "name": "LUNARISE",
+   "x": "https://x.com/LUNARISE_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "lilitetune": {
+   "name": "Lilite tune",
+   "x": "https://x.com/Lilitetune",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "lilywonder": {
+   "name": "Lily wonder",
+   "x": "https://x.com/LW___official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "marionetteinthemirror": {
+   "name": "Marionette in the Mirror",
+   "x": "https://x.com/mari_mira_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "miis": {
+   "name": "MiiS",
+   "x": "https://x.com/miis_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "nvel": {
+   "name": "NØVEL",
+   "x": "https://x.com/novel__info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "p1que": {
+   "name": "P1QUE",
+   "x": "https://x.com/P1QUE_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "superjyapon": {
+   "name": "SUPER JYAPON",
+   "x": "https://x.com/japon1201",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "amatsu": {
+   "name": "amatsu.",
+   "x": "https://x.com/amatsu_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "iconiq": {
+   "name": "iCONiQ",
+   "x": "https://x.com/iCONiQ_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "mahoroba": {
+   "name": "mahoroba",
+   "x": "https://x.com/mahoroba_diary",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "mimikiddy": {
+   "name": "mimi kiddy",
+   "x": "https://x.com/mimi_kiddy",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ugy": {
+   "name": "ug/y",
+   "x": "https://x.com/ug_y_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ひなてん": {
+   "name": "ひなてん！",
+   "x": "https://x.com/hinaten2026",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "めろぐらびてぃ": {
+   "name": "めろぐらびてぃ",
+   "x": "https://x.com/mrgr__official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "アタシノトリコ": {
+   "name": "アタシノトリコ",
+   "x": "https://x.com/atashinotoriko",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "キミリセット": {
+   "name": "キミリセット",
+   "x": "https://x.com/Kimi_Reset",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ノベルノア": {
+   "name": "ノベルノア",
+   "x": "https://x.com/novelnoah_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ラストレイ": {
+   "name": "ラストレイ",
+   "x": "https://x.com/lastray_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "恋するプロローグ": {
+   "name": "恋するプロローグ",
+   "x": "https://x.com/KoiLog_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "恋に落ちる確率は限りなく低いが0じゃない": {
+   "name": "恋に落ちる確率は限りなく低いが0じゃない",
+   "x": "https://x.com/koikagi_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "校庭カメラガールフュンフ": {
+   "name": "校庭カメラガールフュンフ",
+   "x": "https://x.com/ktcgf_jpn",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cute": {
+   "name": "&CUTE",
+   "x": "https://x.com/andcute_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "100yokai": {
+   "name": "100-YOKAI",
+   "x": "https://x.com/100yokai",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "6174": {
+   "name": "6174",
+   "x": "https://x.com/6174_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "youuuuu": {
+   "name": "@youuuuu!!!",
+   "x": "https://x.com/youuuuu_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "aliceumbra": {
+   "name": "Alice umbra",
+   "x": "https://x.com/AuR_OA",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "angemellow": {
+   "name": "Ange Mellow",
+   "x": "https://x.com/ange_mellow",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cheerful": {
+   "name": "CHEERFUL",
+   "x": "https://x.com/cheerup_pro",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "cortile": {
+   "name": "Cortile",
+   "x": "https://x.com/ship_Cortile",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "dizzyreverse": {
+   "name": "DIZZYREVERSE",
+   "x": "https://x.com/dizzymetal9999",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "fore": {
+   "name": "F!ORE",
+   "x": "https://x.com/hf_fiore",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "holohalo": {
+   "name": "HoLo!HaLo!",
+   "x": "https://x.com/HoLoHaLo_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "kittyz": {
+   "name": "Kitty_z",
+   "x": "https://x.com/Kitty_z_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "lielilie": {
+   "name": "LIE LILIE",
+   "x": "https://x.com/lielilieoffcial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "loveme": {
+   "name": "LOVEME",
+   "x": "https://x.com/LOVEME_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "margaret": {
+   "name": "Margaret",
+   "x": "https://x.com/Margaret__info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "palecrow": {
+   "name": "PaleCrow",
+   "x": "https://x.com/palecrow000",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "paralulu": {
+   "name": "ParaLulu",
+   "x": "https://x.com/ParaLulu_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "poupe2": {
+   "name": "Poupée²",
+   "x": "https://x.com/pp2_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "premuse": {
+   "name": "PreMuse",
+   "x": "https://x.com/PreMuse_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "realis": {
+   "name": "Rea Lis",
+   "x": "https://x.com/ReaLis_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "unroqk": {
+   "name": "UN:ROQK",
+   "x": "https://x.com/UNROQK_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "antares": {
+   "name": "antares",
+   "x": "https://x.com/antares_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "firstcrush": {
+   "name": "first crush",
+   "x": "https://x.com/first_crush117",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "fishbowl": {
+   "name": "fishbowl",
+   "x": "https://x.com/fishbowl2021",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "irotoridolly": {
+   "name": "iROTORiDOLLY",
+   "x": "https://x.com/iROTORiDOLLY_of",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "おのまとペッペ共和国": {
+   "name": "おのまとペッペ共和国",
+   "x": "https://x.com/pepeonomato",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "おやすみセカイ": {
+   "name": "おやすみセカイ",
+   "x": "https://x.com/oyasumisekai24",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "のーぷらん": {
+   "name": "のーぷらん。",
+   "x": "https://x.com/noplan_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "はぐっと": {
+   "name": "はぐっと！",
+   "x": "https://x.com/huggto_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "めろん畑agogo": {
+   "name": "めろん畑a go go",
+   "x": "https://x.com/MELONBATAKEAGO2",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "らぶららら": {
+   "name": "らぶららら",
+   "x": "https://x.com/LoveRalala",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ゑんら": {
+   "name": "ゑんら",
+   "x": "https://x.com/wyenra",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ウルトラめっちゃ凄く良いグループ": {
+   "name": "ウルトラめっちゃ凄く良いグループ",
+   "x": "https://x.com/umsg_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "エレクトロイド": {
+   "name": "エレクトロイド",
+   "x": "https://x.com/electroid_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "オトメルキュール": {
+   "name": "オトメルキュール",
+   "x": "https://x.com/otomercure",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "スキュラ": {
+   "name": "スキュラ",
+   "x": "https://x.com/scura_murder",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "スプラウト学園": {
+   "name": "スプラウト学園",
+   "x": "https://x.com/sprout_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "タイトル未定": {
+   "name": "タイトル未定",
+   "x": "https://x.com/MiteiTitle",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "チキータ": {
+   "name": "チキータ",
+   "x": "https://x.com/cheeky_chiquita",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ユイツムニ": {
+   "name": "ユイツムニ！",
+   "x": "https://x.com/YUITSUMUNI_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ラプラス": {
+   "name": "ラプラス",
+   "x": "https://x.com/Laplus_gr",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "リベルナント": {
+   "name": "リベルナント",
+   "x": "https://x.com/rebellnant",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "ルシフェルの園": {
+   "name": "ルシフェルの園。",
+   "x": "https://x.com/felsono_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "一凛": {
+   "name": "一凛",
+   "x": "https://x.com/hajimerin_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "代木女子音楽院": {
+   "name": "代々木女子音楽院",
+   "x": "https://x.com/YOYOJO_com",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "兎アイズ": {
+   "name": "兎アイズ",
+   "x": "https://x.com/_eyes_official_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "君とのシナリオ": {
+   "name": "君とのシナリオ",
+   "x": "https://x.com/staff_kimishina",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "天使に恋してっ": {
+   "name": "天使に恋してっ♡",
+   "x": "https://x.com/tenkoi_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "幻奏リフレクション": {
+   "name": "幻奏リフレクション",
+   "x": "https://x.com/g_reflection",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "有栖川かがみ": {
+   "name": "有栖川かがみ",
+   "x": "https://x.com/in_mirrorland",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "未完成パズル": {
+   "name": "未完成パズル",
+   "x": "https://x.com/mikanseipuzzle",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T02:44:45+09:00"
   }
  }
 }

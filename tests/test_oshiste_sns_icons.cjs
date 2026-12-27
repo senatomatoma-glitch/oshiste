@@ -382,11 +382,11 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,168팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,303팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
-  assert.equal(keys.length, 1168);
-  assert.equal(SOCIAL.counts.x, 927);
+  assert.equal(keys.length, 1303);
+  assert.equal(SOCIAL.counts.x, 1193);
   assert.equal(SOCIAL.counts.instagram, 702);
   assert.equal(SOCIAL.counts.youtube, 588);
   let withAny = 0;
