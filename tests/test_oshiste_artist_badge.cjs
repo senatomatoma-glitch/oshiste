@@ -220,3 +220,29 @@ test('데이터: 2026-12-28 캡처(IMG_5484~5490) — 성우 4팀 地下 해제(
   assert.ok(!byName.has('DJ shotac'));
   assert.ok(!byName.has('柊優花（声のみ）'));
 });
+
+test('데이터: 2026-12-28 아카네 전수 QA 확정 174건 — 재분류 33팀 artist · 비팀 표기 43개 제외 · 별칭 16쌍 aliasOf', () => {
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  const norm = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, '');
+  const RECLASS = ["DJ EVANGELION", "DJ Noriken", "DJ Shimamura", "DJシーザー", "DJダイノジ", "DJ和", "DJ後藤まりこ", "Days,near LAND", "電脳ヒメカ", "DeNeel", "Lavt", "NEE", "muque", "実波真白", "吉武千颯", "濵川明那", "鶴野有紗", "中井和哉", "入野自由", "古川慎", "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士", "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行", "近藤孝行", "野島健児", "野島裕史", "阪口大助", "雨宮天"];
+  for (const n of RECLASS) {
+    const t = byName.get(n);
+    if (!t) continue; // 날짜 롤오버로 팀 DB에서 빠졌으면 건너뜀
+    assert.equal(t.category, 'artist', n + ' category artist');
+    assert.equal(t.target_type, 'artist', n + ' target_type artist');
+  }
+  const NON_TEAM = ["ANISAMA FUKUOKA 2027", "ARABAKI ROCK FEST.27", "COMING KOBE27", "COUNTDOWN＋Alpha 2026→2027", "DEAD POP FESTiVAL 2027", "GMO SONIC 2027", "GO OUT JAMBOREE 2027", "KOBE MELLOW CRUISE 2027", "LISANI! TOKYO 2027", "MEGA VEGAS 2027", "SAKAE SP-RING 2027", "STARCORE MUSIC 年末感謝祭", "SYNCHRONICITY'27", "VIVA LA ROCK 2027", "docomo presents THE MUSIC STADIUM 2027", "その他", "and more...?", "《DJ》", "《客演》", "なし", "シークレットゲスト", "ワンマンライブ", "主催ライブ", "他", "定期ライブ", "B. 和佐田達彦 / Ds. ファンキー末吉", "Ba. 永田雄樹 (JABBERLOOP / POLYPLUS)", "Ba.IKUO", "Cl. Akane", "Cl. 辻本美博 (POLYPLUS / Calmera)", "DJ shotac", "Dr. 横田誓哉 (chang Project)", "Gt. 橋本孝太", "Gt.Kenshiro", "MC Kai", "O.A. ミズキ弾き語り(仮)", "Shom [DJ] Kimists(THE GAME SHOP", "UNVEIL【DJ】Kimists(THE GAME SHOP)", "Vo. 二井原実 / G. 橘高文彦", "dj: PMcK/bodymovers", "ビンゴ大会 (やすだ司会)", "枕芸者しと ワンマンライブ", "柊優花（声のみ）"];
+  for (const n of NON_TEAM) assert.ok(!byName.has(n), n + ' 은 팀 DB에 없어야 한다');
+  const NEW_ALIASES = [["DA•BAMBI", "DA・BAMBI"], ["虹色幻想曲〜プリズムファンタジア〜", "虹色幻想曲～プリズム・ファンタジア～"], ["まちだガールズクワイア", "まちだガールズ・クワイア"], ["Re:♡", "Re:♡【りらいく】"], ["べロティカ", "ベロティカ"], ["MOZU", "MØZU"], ["#PANnana", "#PANnana-パンダの指は実は7本ある。-"], [".BPM", "ドットビーピーエム"], ["Sophia la Mode", "Sophià la Mode"], ["spiralia", "spiralia【スピラリア】"], ["ELEVYZ [ONEMAN]", "ELEVYZ"], ["きのホ｡(kinopo)", "きのホ。"], ["ミスティア!(Mystear)", "ミスティア！"], ["うゆみゆう(兎遊みゆう)", "うゆみゆう"], ["ウイバナ Webana. (We=MUKASHIBANASHI)", "ウイバナ         webana."], ["中夢結（なかゆめり）", "中夢結"]];
+  for (const [alias, canon] of NEW_ALIASES) {
+    const row = byName.get(alias);
+    const canonRow = byName.get(canon);
+    if (row) {
+      assert.equal(norm(row.aliasOf), norm(canon), alias + ' aliasOf');
+      assert.ok(!row.photo, alias + ' 별칭 행은 정본 프로필 사본을 갖지 않는다');
+    }
+    if (canonRow) {
+      assert.ok(Array.isArray(canonRow.aliases) && canonRow.aliases.includes(alias), canon + ' aliases 에 ' + alias);
+    }
+  }
+});

@@ -2850,6 +2850,57 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     # 久遠(록 밴드) 3rd EP「万華鏡」Release Tour 大阪編 — '久遠'이라는 동명 아이돌과 혼동 금지.
     # 이름 규칙이 아니라 이 공연 ID만 정확히 뺀다(auto-clubdrop-58179).
     "auto-clubdrop-58179",
+    # 2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) 확정 — 「지하 제외/재분류 추천」 33건 중
+    # 아직 남아 있던 32건. 이름 규칙(전역 차단)은 같은 아티스트의 다른 날 공연·QA 보류(확인 필요) 건까지
+    # 함께 빼는 오탐이 있어(ヒトリエ → HITORI-ATELIER 확인 필요, Neu:NOIZ·ぼっちぼろまる 다른 날 등)
+    # 공연 ID를 정확히 지정해 뺀다. 이미 제거된 脱出ゲーム(portal-tick-7b1a1586bc)은 제외.
+    # (a) DJ·클럽 2
+    "portal-even-a2368aeba2",   # 電脳一舞踏会 -納年祭- (ZEROTOKYO, 클럽 DJ 행사)
+    "portal-even-83c911bba3",   # DJ和 ワンマンライブ「NIJIKAI with DJ和」
+    # (b) 게임·방탈출 1
+    "portal-even-f9fa18b0a3",   # ポケモンデー直前スペシャルステージ「あつまれ！ポケモン１０２５フェス」
+    # (c) 방송·시상 2
+    "portal-even-e1a10784bb",   # 第６８回輝く！日本レコード大賞
+    "portal-even-80ee32f000",   # COUNTDOWN CONCERT 2026-2027 STARTO to WORLD (기성 일본 아이돌 합동)
+    # (d) 밴드·록·일반 아티스트 15
+    "auto-clubdrop-45490",      # 新神楽忘年会 愛と誠2026 4th Day (DROP, 밴드 송년회)
+    "auto-starlounge-25862",    # Came Channel キャメちゃん BAND LIVE!! Vol.2
+    "auto-heartsplus-3cff006906",  # ALLiCA ONE MAN TOUR2026〜東京〜FINAL
+    "portal-idol-0bd7eb99ae",   # NEW HORIZON FEST 2026 (04 Limited Sazabys · Age Factory · coldrain)
+    "auto-starlounge-25682",    # defspiral new year live『RISING LIGHT 2027』
+    "auto-marz-44913",          # ライブナタリー “髭 × SPARTA LOCALS”
+    "auto-beyond-56137",        # LIQUIDTIME MOVEMENT × URBAN CRUISE pre.【LIQUIDTIME CRUISING】
+    "portal-tick-918d6d5c74",   # ↑와 같은 공연의 TicketDive 중복 행 — auto-beyond-56137 삭제로 숨어 있던 같은 공연이 드러나지 않게 함께 뺀다.
+    "auto-marz-48236",          # ANCIENT MYTH presents 2MAN SERIES “MYTHIC DUEL” 08 - FINAL!
+    "auto-shangrila-9852",      # HITORI-ESCAPE 2027 FIRST ESCAPE SOLD OUT (ヒトリエ)
+    "portal-even-39b0abbc31",   # ネクライトーキー ワンマンライブ＜ゴーゴートーキーズ！定期演奏会～QUATTRO編～2027＞
+    "portal-gori-ce69a180e9",   # ゼロフェス2027 (GORILLA HALL · 록/밴드 페스)
+    "auto-starlounge-25753",    # X.Y.Z.→A LIVE 2027 「Go On!」
+    "auto-goodman-47290",       # 【DAY TIME】真昼の脳髄伝説2【筋少コピバン】東日本脳髄液【ワンマンライブ】
+    "auto-starlounge-25839",    # Neu:NOIZ Tour 2027 → Underground Parade ←
+    "auto-deseo-e07a647adb",    # THE BEETHOVEN PREMIUM ONEMAN 「Darkness of Decadence Ⅷ」
+    # (e) 성우·애니 11
+    "portal-idol-fcf768df11",   # KoeLaLa Vol.5 1部 (성우 카라오케, MsmileBOX渋谷)
+    "portal-idol-f6025e141b",   # KoeLaLa Vol.5 2部
+    "portal-even-5e7fd75c1b",   # 吉武千颯 2nd 싱글 릴리스 이벤트 HMV＆BOOKS SHIBUYA 2部
+    "portal-even-04343fd42c",   # 斉藤壮馬 5th EP「nameless」リリースイベント 第1部
+    "portal-even-5b1f02d548",   # 『コードギアス 奪還のロゼ』Blu-ray BOX 발매기념 릴리스 이벤트
+    "portal-live-8e357b285c",   # 青二OFAファンミーティング 漢祭り ～いつも、ありがとう～
+    "portal-even-265e783d06",   # 吉武千颯 2nd 싱글 릴리스 이벤트 タワーレコード錦糸町パルコ店
+    "portal-even-00ddb0eb5b",   # 小澤亜李と佐藤日向は素直なふたり～チンフェス2027～ 第2部
+    "portal-even-27fad8bdf6",   # LIVE Blu-ray『蒼井翔太 LIVE 2026 WONDER lab. LIMITLESS』발매기념
+    "portal-even-0151439b2b",   # Irino Miyu Birthday Event 39 -Thank you- ＜1部 トーク＆ミニライブ＞
+    "portal-even-345b9b819c",   # ライブBlu-ray「雨宮天 Live Event 2026 -Room Theory-」발매기념
+    # (f) 토크·낭독 1
+    "auto-heartsnext-5028223405",  # ぼっちぼろまる弾き語り&トークライブ「ぼろ語り Vol.13」
+    # (g) 같은 성우 이벤트 시리즈의 형제 회차 5건 — 포털 캐시에는 있었지만 merge 중복 규칙에 가려져
+    #     플래너에 없던 1부/2부·2회째·3회째. 위 성우 이벤트를 빼면 같은 시리즈의 다른 회차가
+    #     드러나 地下/후보 팀이 새로 생기므로(井上ほの花·坂倉花 등) 시리즈를 함께 뺀다.
+    "portal-even-8d4ddb7f77",   # 吉武千颯 2nd 싱글 릴리스 이벤트 HMV＆BOOKS SHIBUYA 1部
+    "portal-even-9d5b6931ad",   # 斉藤壮馬 5th EP「nameless」リリースイベント 第2部
+    "portal-even-47f8b2e4b4",   # 小澤亜李と佐藤日向は素直なふたり～チンフェス2027～ 第1部
+    "portal-even-84d52d183f",   # LIVE Blu-ray『蒼井翔太 LIVE 2026 WONDER lab. LIMITLESS』발매기념 【2回目】
+    "portal-even-c5aba55a93",   # ↑ 같은 릴리스 이벤트【3回目】
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -4942,6 +4993,21 @@ TEAM_TARGET_OVERRIDES = {
     **{_norm_name(n): "artist" for n in (
         "鶴野有紗", "実波真白", "濵川明那", "東雲はる", "柊優花",
     )},
+    # 2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) 확정 — 「지하 팀 제외/재분류 추천」 33팀 중
+    # 성우·제작진·밴드·DJ·MC 는 지하아이돌이 아니다 → target_type=artist (기존 artist 배지 규칙 그대로).
+    # · DJ·MC 7: DJ EVANGELION · DJ Noriken · DJ Shimamura · DJシーザー · DJダイノジ · DJ和 · DJ後藤まりこ
+    # · 밴드·아티스트 6: Days,near LAND · 電脳ヒメカ · DeNeel · Lavt · NEE · muque
+    # · 성우·제작진 17: 吉武千颯 · 中井和哉 · 入野自由 · 古川慎 · 大橋誉志光 · 天﨑滉平 · 小澤亜李 · 川島零士 ·
+    #   斉藤壮馬 · 緑川光 · 蒼井翔太 · 豊永利行 · 近藤孝行 · 野島健児 · 野島裕史 · 阪口大助 · 雨宮天
+    **{_norm_name(n): "artist" for n in (
+        # DJ·MC
+        "DJ EVANGELION", "DJ Noriken", "DJ Shimamura", "DJシーザー", "DJダイノジ", "DJ和", "DJ後藤まりこ",
+        # 밴드·아티스트
+        "Days,near LAND", "電脳ヒメカ", "DeNeel", "Lavt", "NEE", "muque",
+        # 성우·제작진
+        "吉武千颯", "中井和哉", "入野自由", "古川慎", "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士",
+        "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行", "近藤孝行", "野島健児", "野島裕史", "阪口大助", "雨宮天",
+    )},
 }
 # 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드·솔로·성우 등은 category 까지 "artist" 로 분리한다.
 # (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 감사 보고서의 확실한 비아이돌만 정확 일치로 적는다.
@@ -4956,6 +5022,11 @@ TEAM_CATEGORY_OVERRIDES = {
         "MISIA", "Ayumu Imazu", "CHiCO with HoneyWorks", "LiSA", "きゃりーぱみゅぱみゅ", "ちゃんみな", "初音ミク",
         # 성우 (2026-12-28 캡처 IMG_5485~5488) — KoeLaLa Vol.5 성우 3인 + 東雲はる · 柊優花(声のみ)
         "鶴野有紗", "実波真白", "濵川明那", "東雲はる", "柊優花",
+        # 2026-12-28 아카네 전수 QA 확정 33팀 — DJ·MC 7 · 밴드·아티스트 6 · 성우·제작진 17 (category 도 artist)
+        "DJ EVANGELION", "DJ Noriken", "DJ Shimamura", "DJシーザー", "DJダイノジ", "DJ和", "DJ後藤まりこ",
+        "Days,near LAND", "電脳ヒメカ", "DeNeel", "Lavt", "NEE", "muque",
+        "吉武千颯", "中井和哉", "入野自由", "古川慎", "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士",
+        "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行", "近藤孝行", "野島健児", "野島裕史", "阪口大助", "雨宮天",
     )
 }
 # 2026-12-28 감사 — 「地下 | キャラクター」로 잘못 붙던 캐릭터·애니송 팀은 underground 를 해제한다(category null).
@@ -5021,11 +5092,31 @@ _PLACEHOLDER_TEAM_RE = re.compile(
     r"^[^\w]{1,5}$|"                                        # '…' / '???' / '????' 같은 기호만
     r"^.{1,2}…$",                                          # 'a…' 같은 말줄임
     re.I)
+# 2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) 확정 — 팀 DB 에 넣지 않는 비(非)팀 표기 43개.
+# 기호만 있는 이름(《DJ》→_norm_name 'dj' 등)은 정규화 비교가 위험해 원문 정확 일치로만 본다.
+NON_TEAM_NAME_EXACT = frozenset({
+    # (1) 페스티벌·행사 브랜드명이 그대로 팀으로 등록된 15개 — 행사(이벤트) 자체는 유지한다.
+    "ANISAMA FUKUOKA 2027", "ARABAKI ROCK FEST.27", "COMING KOBE27", "COUNTDOWN＋Alpha 2026→2027",
+    "DEAD POP FESTiVAL 2027", "GMO SONIC 2027", "GO OUT JAMBOREE 2027", "KOBE MELLOW CRUISE 2027",
+    "LISANI! TOKYO 2027", "MEGA VEGAS 2027", "SAKAE SP-RING 2027", "STARCORE MUSIC 年末感謝祭",
+    "SYNCHRONICITY'27", "VIVA LA ROCK 2027", "docomo presents THE MUSIC STADIUM 2027",
+    # (2) 출연진 칸의 플레이스홀더(기타/없음/추후 출연/행사 유형 표기) 10개.
+    "その他", "and more...?", "《DJ》", "《客演》", "なし", "シークレットゲスト",
+    "ワンマンライブ", "主催ライブ", "他", "定期ライブ",
+    # (3) 출연진 역할·주석·복합 표기 18개 — 밴드 멤버 역할 약어·주최자 메모 등 팀 이름이 아니다.
+    "B. 和佐田達彦 / Ds. ファンキー末吉", "Ba. 永田雄樹 (JABBERLOOP / POLYPLUS)", "Ba.IKUO",
+    "Cl. Akane", "Cl. 辻本美博 (POLYPLUS / Calmera)", "DJ shotac",
+    "Dr. 横田誓哉 (chang Project)", "Gt. 橋本孝太", "Gt.Kenshiro", "MC Kai",
+    "O.A. ミズキ弾き語り(仮)", "Shom [DJ] Kimists(THE GAME SHOP", "UNVEIL【DJ】Kimists(THE GAME SHOP)",
+    "Vo. 二井原実 / G. 橘高文彦", "dj: PMcK/bodymovers", "ビンゴ大会 (やすだ司会)",
+    "枕芸者しと ワンマンライブ", "柊優花（声のみ）",
+})
 
 
 def is_placeholder_team_name(name: str) -> bool:
-    """출연진 표기가 팀 이름이 아닌 안내문·빈칸이면 True (팀 DB·출연진 칩에 넣지 않는다)."""
-    return bool(_PLACEHOLDER_TEAM_RE.search(str(name or "").strip()))
+    """출연진 표기가 팀 이름이 아닌 안내문·빈칸·행사명·역할 주석이면 True (팀 DB·출연진 칩에 넣지 않는다)."""
+    s = str(name or "").strip()
+    return s in NON_TEAM_NAME_EXACT or bool(_PLACEHOLDER_TEAM_RE.search(s))
 
 
 def strip_placeholder_lineup(ev: dict) -> bool:

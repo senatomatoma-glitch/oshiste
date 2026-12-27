@@ -2118,8 +2118,9 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         # 플레이스홀더 팀명이 있던 공연 자체는 팀 DB에서만 빼고 이벤트로 유지한다.
         planner = json.loads(files["data/idol_planner_events.json"])
         ids = {ev["id"] for ev in planner["events"]}
-        for kept_id in ("auto-clubdrop-45490", "auto-beyond-53139"):
+        for kept_id in ("auto-beyond-53139",):
             self.assertIn(kept_id, ids)
+        # auto-clubdrop-45490(新神楽忘年会 愛と誠2026 4th Day)은 2026-12-28 아카네 전수 QA 확정분으로 제외됐다.
         # 실제 아이돌은 그대로 남긴다.
         page = files["idol-stay.html"]
         for keep in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール"):
@@ -2230,8 +2231,9 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertNotIn("IDORISE!! FESTIVAL 2027", names)
         self.assertIn("あおぞらをキミに", names)
         self.assertIn("Appare!", names)
-        # oshi(아티스트 대상) 페스티벌은 의도된 분류라 유지
-        self.assertIn("ARABAKI ROCK FEST.27", names)
+        # oshi(아티스트 대상) 페스티벌도 행사명을 팀으로 등록하지 않는다 — 2026-12-28 아카네 전수 QA 확정
+        # (ARABAKI ROCK FEST.27 같은 페스티벌 브랜드명 팀 엔트리 15개 제거. 행사 이벤트 자체는 유지).
+        self.assertNotIn("ARABAKI ROCK FEST.27", names)
 
     def test_public_artifacts_clear_of_third_batch(self):
         files = {
@@ -2284,7 +2286,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertNotIn('data-team="andmore"', page)
         self.assertNotIn('data-team="and more!!"', page)
         self.assertIn('data-team="Calls Name Again"', page)
-        self.assertIn('data-team="シンガーズハイ"', page)
+        # ゼロフェス2027(portal-gori-ce69a180e9)은 2026-12-28 아카네 전수 QA 확정분으로 제외돼 シンガーズハイ 칩도 빠졌다.
         self.assertIn('data-team="SKILL of light"', page)
         # 공식 확인된 GLION ARENA KOBE·날짜별 시간 보존
         ateez = next(ev for ev in planner["events"] if ev["id"] == "ateez-kobe-20270213")
@@ -2633,6 +2635,173 @@ class AirFesOsakaPatchTests(unittest.TestCase):
         self.assertIn("portal-tige-4851eafbdc", ids)
         self.assertNotIn("auto-varon-58550", idol.DROPPED_EVENT_IDS)
         self.assertNotIn("portal-tige-4851eafbdc", idol.DROPPED_EVENT_IDS)
+
+
+class AkaneQa20261228BatchTests(unittest.TestCase):
+    """2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) 확정 174건 — 공연 33 · 팀 76 · 별칭 65 회귀."""
+
+    # 공연 「지하 제외/재분류 추천」 33건 중 이미 빠진 脱出ゲーム(portal-tick-7b1a1586bc)을 뺀 32건 (+ auto-beyond-56137 과
+    # 같은 공연의 TicketDive 중복 행 portal-tick-918d6d5c74).
+    DROPPED_EVENT_IDS = (
+        "portal-even-a2368aeba2", "portal-even-83c911bba3", "portal-even-f9fa18b0a3", "portal-even-e1a10784bb",
+        "portal-even-80ee32f000", "auto-clubdrop-45490", "auto-starlounge-25862", "auto-heartsplus-3cff006906",
+        "portal-idol-0bd7eb99ae", "auto-starlounge-25682", "auto-marz-44913", "auto-beyond-56137",
+        "auto-marz-48236", "auto-shangrila-9852", "portal-even-39b0abbc31", "portal-gori-ce69a180e9",
+        "auto-starlounge-25753", "auto-goodman-47290", "auto-starlounge-25839", "auto-deseo-e07a647adb",
+        "portal-idol-fcf768df11", "portal-idol-f6025e141b", "portal-even-5e7fd75c1b", "portal-even-04343fd42c",
+        "portal-even-5b1f02d548", "portal-live-8e357b285c", "portal-even-265e783d06", "portal-even-00ddb0eb5b",
+        "portal-even-27fad8bdf6", "portal-even-0151439b2b", "portal-even-345b9b819c", "auto-heartsnext-5028223405",
+    )
+    # 같은 공연·시리즈의 중복/형제 회차 6건 — 같은 제외 판단이 적용돼야 하는 행: auto-beyond-56137 의 TicketDive 중복 1건 +
+    # 성우 이벤트 시리즈의 숨은 1부/2부·2회째·3회째 5건(빼지 않으면 merge 중복 규칙이 가렸던 회차가 드러난다).
+    SIBLING_EVENT_IDS = (
+        "portal-tick-918d6d5c74", "portal-even-8d4ddb7f77", "portal-even-9d5b6931ad",
+        "portal-even-47f8b2e4b4", "portal-even-84d52d183f", "portal-even-c5aba55a93",
+    )
+    # 팀 「지하 팀 제외/재분류 추천」 33개 — 전부 artist (category · target_type)
+    RECLASS_ARTIST = (
+        "DJ EVANGELION", "DJ Noriken", "DJ Shimamura", "DJシーザー",
+        "DJダイノジ", "DJ和", "DJ後藤まりこ", "Days,near LAND",
+        "電脳ヒメカ", "DeNeel", "Lavt", "NEE",
+        "muque", "実波真白", "吉武千颯", "濵川明那",
+        "鶴野有紗", "中井和哉", "入野自由", "古川慎",
+        "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士",
+        "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行",
+        "近藤孝行", "野島健児", "野島裕史", "阪口大助",
+        "雨宮天",
+    )
+    # 팀 「DB 제외 25개 + DB 제외/정규화 18개」 43개 — 팀 이름이 아닌 행사명·플레이스홀더·역할 주석
+    NON_TEAM_NAMES = (
+        "ANISAMA FUKUOKA 2027", "ARABAKI ROCK FEST.27", "COMING KOBE27",
+        "COUNTDOWN＋Alpha 2026→2027", "DEAD POP FESTiVAL 2027", "GMO SONIC 2027",
+        "GO OUT JAMBOREE 2027", "KOBE MELLOW CRUISE 2027", "LISANI! TOKYO 2027",
+        "MEGA VEGAS 2027", "SAKAE SP-RING 2027", "STARCORE MUSIC 年末感謝祭",
+        "SYNCHRONICITY'27", "VIVA LA ROCK 2027", "docomo presents THE MUSIC STADIUM 2027",
+        "その他", "and more...?", "《DJ》",
+        "《客演》", "なし", "シークレットゲスト",
+        "ワンマンライブ", "主催ライブ", "他",
+        "定期ライブ", "B. 和佐田達彦 / Ds. ファンキー末吉", "Ba. 永田雄樹 (JABBERLOOP / POLYPLUS)",
+        "Ba.IKUO", "Cl. Akane", "Cl. 辻本美博 (POLYPLUS / Calmera)",
+        "DJ shotac", "Dr. 横田誓哉 (chang Project)", "Gt. 橋本孝太",
+        "Gt.Kenshiro", "MC Kai", "O.A. ミズキ弾き語り(仮)",
+        "Shom [DJ] Kimists(THE GAME SHOP", "UNVEIL【DJ】Kimists(THE GAME SHOP)", "Vo. 二井原実 / G. 橘高文彦",
+        "dj: PMcK/bodymovers", "ビンゴ大会 (やすだ司会)", "枕芸者しと ワンマンライブ",
+        "柊優花（声のみ）",
+    )
+    # 별칭 「병합 추천」 65개 중 이번에 새로 aliasOf 로 연결한 16쌍 (나머지 49쌍은 이미 연결돼 있었다)
+    NEW_ALIASES = {
+        "DA•BAMBI": "DA・BAMBI",
+        "虹色幻想曲〜プリズムファンタジア〜": "虹色幻想曲～プリズム・ファンタジア～",
+        "まちだガールズクワイア": "まちだガールズ・クワイア",
+        "Re:♡": "Re:♡【りらいく】",
+        "べロティカ": "ベロティカ",
+        "MOZU": "MØZU",
+        "#PANnana": "#PANnana-パンダの指は実は7本ある。-",
+        ".BPM": "ドットビーピーエム",
+        "Sophia la Mode": "Sophià la Mode",
+        "spiralia": "spiralia【スピラリア】",
+        "ELEVYZ [ONEMAN]": "ELEVYZ",
+        "きのホ｡(kinopo)": "きのホ。",
+        "ミスティア!(Mystear)": "ミスティア！",
+        "うゆみゆう(兎遊みゆう)": "うゆみゆう",
+        "ウイバナ Webana. (We=MUKASHIBANASHI)": "ウイバナ         webana.",
+        "中夢結（なかゆめり）": "中夢結",
+    }
+
+
+    def test_event_exclusions_registered_and_absent_from_public_artifacts(self):
+        for eid in self.DROPPED_EVENT_IDS:
+            self.assertIn(eid, idol.MANUAL_DROP_EVENT_IDS)
+            self.assertIn(eid, idol.DROPPED_EVENT_IDS)
+        for eid in self.SIBLING_EVENT_IDS:
+            self.assertIn(eid, idol.MANUAL_DROP_EVENT_IDS)
+            self.assertIn(eid, idol.DROPPED_EVENT_IDS)
+        # 脱出ゲーム(portal-tick-7b1a1586bc)은 앞선 규칙으로 이미 빠졌다 — 수동 목록에 또 넣지 않는다.
+        self.assertNotIn("portal-tick-7b1a1586bc", idol.MANUAL_DROP_EVENT_IDS)
+        # 33건(및 같은 공연·시리즈 6건) 밖의 이벤트는 이 목록으로 지우지 않는다.
+        self.assertNotIn("auto-shangrila-9847", idol.MANUAL_DROP_EVENT_IDS)  # HITORI-ATELIER = 확인 필요(보류)
+        kept, dropped = idol.drop_duplicate_events([{"id": i} for i in self.DROPPED_EVENT_IDS])
+        self.assertEqual(kept, [])
+        self.assertEqual(dropped, len(self.DROPPED_EVENT_IDS))
+        for rel in ("data/idol_planner_events.json", "data/idol_portal_events.json",
+                    "data/idol_events_auto.json", "data/idol_availability.json"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            for eid in self.DROPPED_EVENT_IDS + self.SIBLING_EVENT_IDS:
+                self.assertNotIn(eid, text, "%s still contains %s" % (rel, eid))
+        page = _full_page()
+        for eid in self.DROPPED_EVENT_IDS + self.SIBLING_EVENT_IDS:
+            self.assertNotIn('data-id="%s"' % eid, page)
+
+    def test_non_team_names_filtered_from_team_db_only(self):
+        for name in self.NON_TEAM_NAMES:
+            self.assertTrue(idol.is_placeholder_team_name(name), name)
+        # 실제 활동 아이돌·기존 정상 팀명은 그대로 둔다(오탐 0).
+        for name in ("タイトル未定", "I♡DEVIL", "Devil ANTHEM.", "Dr.CUTTER", "G.O.A.T.",
+                     "マシンガンエチケット", "Appare!(天晴れ！原宿)", "アブソプ(Absopetus)", "TBA友の会"):
+            self.assertFalse(idol.is_placeholder_team_name(name), name)
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        names = {t["name"] for t in teams["teams"]}
+        for name in self.NON_TEAM_NAMES:
+            self.assertNotIn(name, names)
+        # 행사명·플레이스홀더를 빼도 공연(이벤트) 자체는 유지한다.
+        events = [{"id": "qa-20261228-1", "cat": "oshi", "targetType": "artist", "format": "fes",
+                   "artist": "ARABAKI ROCK FEST.27", "start": "2027-04-24",
+                   "lineup": ["その他", "《DJ》", "B. 和佐田達彦 / Ds. ファンキー末吉", "I♡DEVIL"]}]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 28, 9, 0))
+        self.assertEqual({t["name"] for t in doc["teams"]}, {"I♡DEVIL"})
+        kept, dropped = idol.drop_non_idol_band_events(events)
+        self.assertEqual((len(kept), dropped), (1, 0))
+
+    def test_reclassified_teams_follow_artist_badge_rule(self):
+        events = [{"id": "qa-20261228-2", "cat": "chika", "portal": True, "auto": True,
+                   "artist": "QA 声優·DJ·バンド", "lineup": list(self.RECLASS_ARTIST)}]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 28, 9, 0))
+        by = {t["name"]: t for t in doc["teams"]}
+        for name in self.RECLASS_ARTIST:
+            self.assertEqual(by[name]["category"], "artist", name)
+            self.assertEqual(by[name]["target_type"], "artist", name)
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        pub = {t["name"]: t for t in teams["teams"]}
+        for name in self.RECLASS_ARTIST:
+            row = pub.get(name)   # 날짜 롤오버로 팀 DB에서 빠졌으면 건너뜀
+            if row is not None:
+                self.assertEqual(row.get("category"), "artist", name)
+                self.assertEqual(row.get("target_type"), "artist", name)
+
+    def test_alias_merges_link_alias_of_without_cycles_or_profile_overwrite(self):
+        profiles = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        pnorm = {idol._norm_name(p["name"]): p for p in profiles["teams"]}
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        by = {t["name"]: t for t in teams["teams"]}
+        for alias, canon in self.NEW_ALIASES.items():
+            canon_prof = pnorm.get(idol._norm_name(canon))
+            self.assertIsNotNone(canon_prof, canon)
+            self.assertIn(alias, canon_prof.get("aliases") or [], canon)
+            self.assertNotIn(idol._norm_name(alias), pnorm, alias)  # 별칭 중복 프로필은 정본으로 합쳤다
+            self.assertNotEqual(idol._norm_name(alias), idol._norm_name(canon), alias)
+            row = by.get(alias)
+            if row is not None:  # 공개 팀 DB 별칭 행
+                self.assertEqual(idol._norm_name(row.get("aliasOf") or ""), idol._norm_name(canon), alias)
+                self.assertNotIn("photo", row, alias)  # 정본 프로필 사본 없음
+            canon_row = by.get(canon)
+            if canon_row is not None:
+                self.assertIn(alias, canon_row.get("aliases") or [], canon)
+        # 순환 별칭 0 — 새로 연결한 정본이 다시 다른 별칭의 alias 가 되지 않는다.
+        alias_keys = {idol._norm_name(a) for a in self.NEW_ALIASES}
+        for canon in self.NEW_ALIASES.values():
+            self.assertNotIn(idol._norm_name(canon), alias_keys, canon)
+        # 합성 이벤트로도 build_teams_doc 이 aliasOf 를 붙이는지 확인한다.
+        ev = dict(EV)
+        ev["artist"] = "QA alias check"
+        ev["lineup"] = ["MOZU", "MØZU", "Re:♡", "Re:♡【りらいく】", "うゆみゆう(兎遊みゆう)", "うゆみゆう"]
+        now = datetime.datetime(2026, 12, 28, 0, 0, tzinfo=idol.JST)
+        doc, _ = idol.build_teams_doc([ev], idol.load_team_profiles(), now)
+        row = next(t for t in doc["teams"] if t["name"] == "MOZU")
+        self.assertEqual(row.get("aliasOf"), "MØZU")
+        self.assertNotIn("photo", row)
+        row2 = next(t for t in doc["teams"] if t["name"] == "うゆみゆう(兎遊みゆう)")
+        self.assertEqual(row2.get("aliasOf"), "うゆみゆう")
+
 
 
 if __name__ == "__main__":

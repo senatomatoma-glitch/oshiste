@@ -62,9 +62,11 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["checkedAt"], doc["checkedAtLabel"][:10])
         self.assertEqual(doc["checkedAt"], doc["checkedAtLatest"][:10])
         self.assertRegex(doc["generatedAt"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$")
-        # 실제 수집분(6,483/7,087) — 사실값과 카운트가 서로 맞는다
-        # (2026-12-28 새 소스 병합으로 memberProfiles 233명 증가: 6,854→7,087)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7104)
+        # 실제 수집분(6,483/7,072) — 사실값과 카운트가 서로 맞는다
+        # (2026-12-28 새 소스 병합으로 memberProfiles 233명 증가: 6,854→7,087 → 7,104)
+        # (2026-12-28 아카네 전수 QA 별칭 병합 8팀: 같은 팀의 별칭 프로필에 중복돼 있던 memberProfiles 32명을
+        #  정본 프로필로 합쳐 7,104→7,072. 수집된 멤버 랭킹(6,439명)은 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7072)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
