@@ -50,35 +50,41 @@ class VenueGuidesDataTests(unittest.TestCase):
 
     def test_schema_count_and_slug_map_alignment(self):
         self.assertEqual(self.doc["schema"], 1)
-        self.assertEqual(self.doc["count"], 20)
-        self.assertEqual(len(self.venues), 20)
+        self.assertEqual(self.doc["count"], 23)
+        self.assertEqual(len(self.venues), 23)
         ids = [v["id"] for v in self.venues]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(set(ids), set(idol.GUIDE_SLUG_VENUES))
+        # 2026-12-27 오사카 3곳(우메다amHALL·신사이바시 VARON·우메다 BANGBOO)을 추가했다.
+        # GUIDE_SLUG_VENUES(이벤트 카드 칩 연결표, sync_idol_stay.py)는 아직 20곳이라
+        # 가이드 JSON 쪽이 그 부분집합을 모두 포함하는지까지 확인한다.
+        self.assertLessEqual(set(idol.GUIDE_SLUG_VENUES), set(ids))
+        for vid in ("umeda-amhall", "shinsaibashi-varon", "umeda-bangboo"):
+            self.assertIn(vid, ids, vid)
 
     def test_ko_ja_fields_are_clean(self):
         self.assertEqual(lang_violations(self.venues), [])
         self.assertEqual(idol.public_safety_violations(read("data/venue_guides.json")), [])
 
-    def test_groups_split_eleven_kansai_seven_shutoken_two_other(self):
+    def test_groups_split_fourteen_kansai_seven_shutoken_two_other(self):
         groups = [v["group"] for v in self.venues]
         kansai = [g for g in groups if g in ("osaka", "kansai")]
         shutoken = [g for g in groups if g in ("tokyo", "yokohama", "saitama", "chiba")]
         other = [g for g in groups if g in ("nagoya", "fukuoka")]
-        self.assertEqual(len(kansai), 11)
+        self.assertEqual(len(kansai), 14)
         self.assertEqual(len(shutoken), 7)
         self.assertEqual(len(other), 2)
-        self.assertEqual(len(kansai) + len(shutoken) + len(other), 20)
-        # 신규 8곳 포함 확인
+        self.assertEqual(len(kansai) + len(shutoken) + len(other), 23)
+        # 신규 8곳 + 2026-12-27 추가 오사카 3곳 포함 확인
         for vid in ("bigcat", "namba-hatch", "gorilla-hall-osaka", "nippon-budokan",
                     "gmo-arena-saitama", "mizuho-paypay-dome-fukuoka",
-                    "vantelin-dome-nagoya", "makuhari-messe"):
+                    "vantelin-dome-nagoya", "makuhari-messe",
+                    "umeda-amhall", "shinsaibashi-varon", "umeda-bangboo"):
             self.assertIn(vid, [v["id"] for v in self.venues], vid)
 
     def test_stay_link_only_for_kansai_venues_and_no_room_numbers(self):
         west = [v for v in self.venues if v["group"] in ("osaka", "kansai")]
         east = [v for v in self.venues if v["group"] not in ("osaka", "kansai")]
-        self.assertEqual(len(west), 11)
+        self.assertEqual(len(west), 14)
         self.assertEqual(len(east), 9)
         for v in west:
             self.assertTrue(v.get("stayLinkKo"), v["id"])
@@ -158,8 +164,8 @@ class VenuePageTests(unittest.TestCase):
                        'data-region-filter="kansai"', 'data-region-filter="shutoken"',
                        'data-region-filter="other"'):
             self.assertIn(needle, self.html, needle)
-        for needle in ('data-ko="전체 20곳" data-ja="すべて20会場"',
-                       'data-ko="오사카·간사이 11곳" data-ja="大阪・関西11会場"',
+        for needle in ('data-ko="전체 23곳" data-ja="すべて23会場"',
+                       'data-ko="오사카·간사이 14곳" data-ja="大阪・関西14会場"',
                        'data-ko="도쿄·수도권 7곳" data-ja="東京・首都圏7会場"',
                        'data-ko="나고야·후쿠오카 2곳" data-ja="名古屋・福岡2会場"'):
             self.assertIn(needle, self.html, needle)

@@ -134,7 +134,7 @@
   `🎵 진행 중` / `🎵 開催中`, 그 밖은 `hidden`. `data-t0` 가 없으면 추정하지 않고 아무것도 띄우지 않는다.
 - **공유 썸네일 · JSON-LD**: 모든 공개 페이지의 `og:image`/`twitter:image`는 `assets/og-image.png`(1200×630) 하나로 통일한다.
   `idol-stay.html` 은 `WebSite` + 대표 대형 공연 `MusicEvent` 최대 10건, `top.html` 은 `MusicEvent` 10건 `ItemList` 를
-  `render_page`·`update_static_jsonld` 가 실제 데이터로 생성한다. `venues.html` 은 회장 20곳 `EventVenue` `ItemList`
+  `render_page`·`update_static_jsonld` 가 실제 데이터로 생성한다. `venues.html` 은 회장 23곳 `EventVenue` `ItemList`
   (마커 `<!-- OSHISTE_JSONLD_START:venues -->` 안을 `sync_idol_stay.py` 가 최신 `data/venue_guides.json` 으로 갱신).
 
 ## 로컬 실행
