@@ -220,7 +220,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         # 이름·팀명·핸들·사진 경로 같은 문자열에 호실 번호·iCal 흔적이 없는지만 본다.
         raw = read("data/idol_member_followers.json")
         masked = re.sub(
-            r'"(rank|followers|followersSum|memberCount|countedMembers|officialXFollowers|collected|'
+            r'"(rank|rankDelta|followers|followersDelta|followersSum|memberCount|countedMembers|officialXFollowers|collected|'
             r'uniqueMembers|totalMembers|ratio|quarantined|previous|current|deltaPct|partialTeams|'
             r'fullTeams|members|teams|schema|version)":\s*-?[0-9.]+',
             r'"\1": 0', raw)
@@ -527,6 +527,227 @@ class SyncScriptTests(unittest.TestCase):
             self.assertNotIn("aa1", [m["handle"] for m in jumped["members"]])
 
 
+class RankDeltaTests(unittest.TestCase):
+    """📈 전주 대비 등락 — 스냅샷 보관 · 이전 스냅샷 자동 선택 · rankDelta/followersDelta/isNew · 기준 없음."""
+
+    def _profiles(self):
+        return {"teams": [
+            {"name": "ALPHA", "photo": "assets/teams/alpha.webp", "memberCount": 3,
+             "members": ["A One", "A Two", "A Three"],
+             "memberProfiles": [
+                 {"name": "A One", "nameKo": "에이원", "photo": "assets/teams/a1.webp", "xUrl": "https://x.com/aa1"},
+                 {"name": "A Two", "nameKo": "에이투", "photo": "assets/teams/a2.webp", "xUrl": "https://x.com/aa2"},
+                 {"name": "A Three", "nameKo": "에이쓰리", "photo": "assets/teams/a3.webp", "xUrl": "https://x.com/aa3"},
+             ]},
+            {"name": "BETA", "photo": "assets/teams/beta.webp", "memberCount": 2,
+             "members": ["B One", "B Two"],
+             "memberProfiles": [
+                 {"name": "B One", "nameKo": "비원", "photo": "assets/teams/b1.webp", "xUrl": "https://x.com/bb1"},
+                 {"name": "B Two", "nameKo": "비투", "photo": "assets/teams/b2.webp", "xUrl": "https://x.com/bb2"},
+             ]},
+        ]}
+
+    def test_apply_deltas_up_down_same_new(self):
+        # 이전 스냅샷(2026-12-21): aa1 1위·aa2 2위·aa3 3위, ALPHA 2위 — bb1·BETA 는 없음(신규)
+        prev = {
+            "date": "2026-12-21",
+            "members": {
+                "aa1": {"rank": 1, "followers": 20000},
+                "aa2": {"rank": 2, "followers": 15000},
+                "aa3": {"rank": 3, "followers": 10000},
+            },
+            "teams": {
+                "alpha": {"rank": 2, "followersSum": 45000},
+            },
+        }
+        results = [
+            {"handle": "aa1", "followers": 21000},   # 1→2 ▼1, +1,000
+            {"handle": "aa2", "followers": 25000},   # 2→1 ▲1, +10,000
+            {"handle": "aa3", "followers": 10000},   # 3→3 유지, 0
+            {"handle": "bb1", "followers": 500},     # 이전 스냅샷에 없음 → NEW
+        ]
+        doc, _ = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW, prev_snapshot=prev)
+        self.assertEqual(doc["comparedTo"], "2026-12-21")
+        self.assertEqual(doc["prevSnapshot"], "2026-12-21")
+        self.assertEqual([x["handle"] for x in doc["members"]], ["aa2", "aa1", "aa3", "bb1"])
+        m = {x["handle"]: x for x in doc["members"]}
+        self.assertEqual(m["aa2"]["rank"], 1)
+        self.assertEqual(m["aa2"]["rankDelta"], 1)       # 상승 ▲
+        self.assertEqual(m["aa2"]["followersDelta"], 10000)
+        self.assertIs(m["aa2"]["isNew"], False)
+        self.assertEqual(m["aa1"]["rank"], 2)
+        self.assertEqual(m["aa1"]["rankDelta"], -1)      # 하락 ▼
+        self.assertEqual(m["aa1"]["followersDelta"], 1000)
+        self.assertEqual(m["aa3"]["rankDelta"], 0)       # 유지 —
+        self.assertEqual(m["aa3"]["followersDelta"], 0)
+        self.assertIs(m["bb1"]["isNew"], True)           # 신규 NEW
+        self.assertIsNone(m["bb1"]["rankDelta"])
+        self.assertIsNone(m["bb1"]["followersDelta"])
+        t = {x["teamKey"]: x for x in doc["teams"]}
+        self.assertEqual(t["alpha"]["rank"], 1)
+        self.assertEqual(t["alpha"]["rankDelta"], 1)     # 2위 → 1위 상승
+        self.assertEqual(t["alpha"]["followersDelta"], (25000 + 21000 + 10000) - 45000)
+        self.assertIs(t["alpha"]["isNew"], False)
+        self.assertIs(t["beta"]["isNew"], True)          # 이전 스냅샷에 없던 팀
+        self.assertIsNone(t["beta"]["rankDelta"])
+        self.assertIsNone(t["beta"]["followersDelta"])
+
+    def test_no_prev_snapshot_never_invents_deltas(self):
+        # 기준 스냅샷이 없으면(최초 기준일) 가짜 ▲/▼ 나 NEW 를 지어내지 않는다
+        results = [{"handle": "aa1", "followers": 21000}, {"handle": "aa2", "followers": 25000}]
+        doc, _ = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW)
+        self.assertIsNone(doc["comparedTo"])
+        self.assertIsNone(doc["prevSnapshot"])
+        for rec in doc["members"] + doc["teams"]:
+            label = rec.get("handle") or rec.get("name")
+            self.assertIsNone(rec["rankDelta"], label)
+            self.assertIsNone(rec["followersDelta"], label)
+            self.assertIs(rec["isNew"], False, label)
+
+    def test_snapshot_shape_save_and_find_prev_latest_earlier_only(self):
+        base_results = [{"handle": "aa1", "followers": 21000}, {"handle": "aa2", "followers": 15000}]
+        doc, _ = followers.build_document(self._profiles(), {}, base_results, "2026-12-21", NOW)
+        snap = followers.make_snapshot(doc, "2026-12-21")
+        self.assertEqual(snap["date"], "2026-12-21")
+        self.assertEqual(set(snap["members"]), {"aa1", "aa2"})
+        self.assertEqual(snap["members"]["aa1"], {"rank": 1, "followers": 21000})
+        self.assertEqual(snap["teams"]["alpha"]["rank"], 1)
+        self.assertEqual(snap["teams"]["alpha"]["followersSum"], 36000)
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "follower_snapshots"
+            followers.save_snapshot(str(d), "2026-12-21", doc)
+            followers.save_snapshot(str(d), "2026-12-28", {**doc, "checkedAt": "2026-12-28"})
+            self.assertEqual(followers.list_snapshot_dates(str(d)), ["2026-12-21", "2026-12-28"])
+            self.assertTrue((d / "2026-12-21.json").exists())
+            saved = json.loads((d / "2026-12-21.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["members"]["aa1"], {"rank": 1, "followers": 21000})
+            # 현재 날짜보다 이전 날짜 중 가장 최근 스냅샷을 고른다
+            date, prev = followers.find_prev_snapshot(str(d), "2026-12-29")
+            self.assertEqual(date, "2026-12-28")
+            self.assertEqual(prev["date"], "2026-12-28")
+            # 같은 날짜·미래 날짜는 비교 대상에서 빠진다 → 이전이 없으면 (None, None)
+            self.assertEqual(followers.find_prev_snapshot(str(d), "2026-12-21"), (None, None))
+            self.assertEqual(followers.find_prev_snapshot(str(d), "2026-12-28")[0], "2026-12-21")
+            self.assertEqual(followers.find_prev_snapshot(str(d / "nope"), "2026-12-29"), (None, None))
+            # 샘플 문서는 스냅샷으로 보관하지 않는다
+            self.assertEqual(followers.archive_snapshot(str(d), {
+                "isSample": True, "checkedAt": "2026-12-29", "members": [], "teams": []}), "")
+
+    def test_cli_archives_snapshot_and_compares_with_previous_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            profiles_path = tmp_path / "profiles.json"
+            profiles_path.write_text(json.dumps(self._profiles(), ensure_ascii=False), encoding="utf-8")
+            out_path = tmp_path / "out.json"
+            html_path = tmp_path / "ranking.html"
+            html_path.write_text('<meta name="robots" content="index,follow">', encoding="utf-8")
+            snaps = tmp_path / "follower_snapshots"
+
+            def run(results, checked_at, name):
+                f = tmp_path / name
+                f.write_text(json.dumps(results), encoding="utf-8")
+                return followers.main([
+                    "--results", str(f), "--profiles", str(profiles_path),
+                    "--team-social", str(tmp_path / "none.json"), "--out", str(out_path),
+                    "--html", str(html_path), "--checked-at", checked_at,
+                    "--now", checked_at + "T05:30:00+09:00"])
+
+            # 1일차(2026-12-28) — 기준 스냅샷만 만들고 등락은 지어내지 않는다
+            self.assertEqual(run([
+                {"handle": "aa1", "followers": 20000}, {"handle": "aa2", "followers": 19000},
+                {"handle": "aa3", "followers": 10000},
+            ], "2026-12-28", "r1.json"), 0)
+            day1 = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertIsNone(day1["comparedTo"])
+            self.assertTrue((snaps / "2026-12-28.json").exists())
+            self.assertTrue(all(m["rankDelta"] is None and m["followersDelta"] is None and m["isNew"] is False
+                                for m in day1["members"]))
+            # 2일차(2026-12-29) — 전날 스냅샷과 비교한다 (급변 가드 ±30% 안쪽 변화)
+            self.assertEqual(run([
+                {"handle": "aa1", "followers": 17000}, {"handle": "aa2", "followers": 22000},
+                {"handle": "aa3", "followers": 10000}, {"handle": "bb1", "followers": 800},
+            ], "2026-12-29", "r2.json"), 0)
+            day2 = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(day2["comparedTo"], "2026-12-28")
+            self.assertEqual(day2["prevSnapshot"], "2026-12-28")
+            m = {x["handle"]: x for x in day2["members"]}
+            self.assertEqual(m["aa2"]["rank"], 1)
+            self.assertEqual(m["aa2"]["rankDelta"], 1)
+            self.assertEqual(m["aa2"]["followersDelta"], 3000)
+            self.assertEqual(m["aa1"]["rank"], 2)
+            self.assertEqual(m["aa1"]["rankDelta"], -1)
+            self.assertEqual(m["aa1"]["followersDelta"], -3000)
+            self.assertEqual(m["aa3"]["rankDelta"], 0)
+            self.assertEqual(m["aa3"]["followersDelta"], 0)
+            self.assertIs(m["bb1"]["isNew"], True)
+            self.assertIsNone(m["bb1"]["rankDelta"])
+            self.assertTrue((snaps / "2026-12-29.json").exists())
+            self.assertEqual(followers.list_snapshot_dates(str(snaps)), ["2026-12-28", "2026-12-29"])
+            self.assertEqual(day2["counts"]["quarantined"], 0)
+
+
+class RankDeltaLiveDataTests(unittest.TestCase):
+    """실제 배포 데이터 — 기준 스냅샷이 있고 comparedTo 와 레코드 델타가 실제로 맞는다."""
+
+    def test_live_doc_delta_fields_and_baseline_snapshot(self):
+        doc = json.loads(read("data/idol_member_followers.json"))
+        for key in ("comparedTo", "prevSnapshot"):
+            self.assertIn(key, doc)
+        self.assertEqual(doc["comparedTo"], doc["prevSnapshot"])
+        for m in doc["members"]:
+            for key in ("rankDelta", "followersDelta", "isNew"):
+                self.assertIn(key, m, m.get("handle"))
+            self.assertIsInstance(m["isNew"], bool)
+            if m["rankDelta"] is not None:
+                self.assertIsInstance(m["rankDelta"], int)
+            if m["followersDelta"] is not None:
+                self.assertIsInstance(m["followersDelta"], int)
+            if m["isNew"]:
+                self.assertIsNone(m["rankDelta"])
+                self.assertIsNone(m["followersDelta"])
+        for t in doc["teams"]:
+            for key in ("rankDelta", "followersDelta", "isNew"):
+                self.assertIn(key, t, t.get("name"))
+            self.assertIsInstance(t["isNew"], bool)
+        snaps = ROOT / "data" / "follower_snapshots"
+        self.assertTrue((snaps / "2026-12-28.json").exists())  # 2026-12-28 최초 기준 스냅샷
+        if doc["comparedTo"] is None:
+            # 최초 기준일 — 등락을 지어내지 않는다
+            self.assertTrue(all(m["rankDelta"] is None and m["followersDelta"] is None and m["isNew"] is False
+                                for m in doc["members"]))
+            self.assertTrue(all(t["rankDelta"] is None and t["followersDelta"] is None and t["isNew"] is False
+                                for t in doc["teams"]))
+            # 기준 스냅샷은 현재 데이터와 같은 구성원·순위·팔로워다
+            snap = json.loads((snaps / "2026-12-28.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(snap["members"]), len(doc["members"]))
+            self.assertEqual(len(snap["teams"]), len(doc["teams"]))
+            for m in doc["members"]:
+                self.assertEqual(snap["members"][m["handle"]],
+                                 {"rank": m["rank"], "followers": m["followers"]}, m["handle"])
+            for t in doc["teams"]:
+                self.assertEqual(snap["teams"][t["teamKey"]],
+                                 {"rank": t["rank"], "followersSum": t["followersSum"]}, t["teamKey"])
+        else:
+            # 비교 기준일이 있으면 그 스냅샷에서 계산한 값과 정확히 같아야 한다
+            prev_path = snaps / (doc["comparedTo"] + ".json")
+            self.assertTrue(prev_path.exists(), doc["comparedTo"])
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+            for m in doc["members"]:
+                p = prev["members"].get(m["handle"])
+                if p is None:
+                    self.assertIs(m["isNew"], True, m["handle"])
+                else:
+                    self.assertEqual(m["rankDelta"], p["rank"] - m["rank"], m["handle"])
+                    self.assertEqual(m["followersDelta"], m["followers"] - p["followers"], m["handle"])
+            for t in doc["teams"]:
+                p = prev["teams"].get(t["teamKey"])
+                if p is None:
+                    self.assertIs(t["isNew"], True, t["teamKey"])
+                else:
+                    self.assertEqual(t["rankDelta"], p["rank"] - t["rank"], t["teamKey"])
+                    self.assertEqual(t["followersDelta"], t["followersSum"] - p["followersSum"], t["teamKey"])
+
+
 class RankingPageTests(unittest.TestCase):
     def setUp(self):
         self.html = read("ranking.html")
@@ -753,6 +974,24 @@ class RankingPageTests(unittest.TestCase):
                     ".rank-exact", ".rk-status-banner", ".rk-asof", ".rk-stale-badge",
                     ".rk-controls", ".rk-search"):
             self.assertIn(cls, self.css, cls)
+
+    def test_rank_delta_note_markup_js_and_styles(self):
+        # comparedTo 가 없을 때 상단에 안내 한 줄만(D-KO/JA) — 화살표는 JS 가 comparedTo 있을 때만 그린다
+        self.assertIn('id="rk-delta-note"', self.html)
+        self.assertIn('data-ko="📈 다음 주 갱신부터 전주 대비 등락 표시"', self.html)
+        self.assertIn('data-ja="📈 次回更新から前週比を表示"', self.html)
+        for needle in ("comparedTo", "rankDelta", "followersDelta", "isNew",
+                       "다음 주 갱신부터 전주 대비 등락 표시", "次回更新から前週比を表示",
+                       "rank-delta up", "rank-delta down", "rank-delta same", "rank-delta new",
+                       "rank-fdelta up", "rank-fdelta down", "rk-delta-note", "▲ ", "▼ ", "NEW",
+                       "rankDeltaBadge", "followersDeltaHtml", "rankPosHtml", "compactDelta",
+                       "delta: { rank: rankDeltaBadge, followers: followersDeltaHtml, compact: compactDelta }"):
+            self.assertIn(needle, self.js, needle)
+        for sel in (".rk-delta-note", ".rank-pos", ".rank-delta", ".rank-delta.up", ".rank-delta.down",
+                    ".rank-delta.same", ".rank-delta.new", ".rank-fdelta", ".rank-fdelta.up", ".rank-fdelta.down"):
+            self.assertIn(sel, self.css, sel)
+        # 기존 그리드에서 첫 열이 등락 배지 폭만큼 늘어날 수 있어야 한다(모바일 줄바꿈 보호)
+        self.assertIn("minmax(30px, max-content)", self.css)
 
     def test_ja_stub_entry_is_japanese_only_and_redirects(self):
         self.assertTrue(self.ja.startswith('<!DOCTYPE html>\n<html lang="ja" data-lang="ja">'))

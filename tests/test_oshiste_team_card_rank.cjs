@@ -89,7 +89,7 @@ function loadTeamCard(lang, opts) {
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL
   };
-  if (withFollowers) docs['data/idol_member_followers.json'] = FOLLOWERS;
+  if (withFollowers) docs['data/idol_member_followers.json'] = (opts && opts.followersOverride) || FOLLOWERS;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
     fetchCalls.push({ url, init: init || {} });
@@ -137,7 +137,9 @@ test('team-card.js: 랭킹 데이터를 lazy fetch + no-cache 로 캐시한다',
   for (const needle of ['loadFollowers', 'findTeamRank', 'findMemberRank', 'compactFollowers', 'exactFollowers',
     'handleFromXUrl', 'makeTeamRankBadge', 'tc-badge--rank', 'tc-mp-followers', 'tc-rank-partial',
     'ranking.html?team=', '&lang=ja', 'data-rank-team', 'data-rank',
-    '🏆', 'rankTeamAria', 'rankMemberAria', 'rankPartial']) {
+    '🏆', 'rankTeamAria', 'rankMemberAria', 'rankPartial',
+    // 📈 전주 대비 등락 — comparedTo 가 있을 때만 ▲3/▼2/—/NEW
+    'followerComparedTo', 'teamRankDeltaEl', 'tc-rank-delta', 'rankDeltaUp', 'rankDeltaDown', 'rankDeltaSame', 'rankDeltaNew']) {
     assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
   }
   // I18N: KO 에 일본어 금지 / JA 에 한글 금지
@@ -145,7 +147,8 @@ test('team-card.js: 랭킹 데이터를 lazy fetch + no-cache 로 캐시한다',
   const jaBlock = TEAM_CARD.split('ja: {')[1];
   assert.equal(/[\u3040-\u30ff\u4e00-\u9fff]/.test(koBlock), false, 'KO block has JA');
   assert.equal(/[\uac00-\ud7a3]/.test(jaBlock.split('};')[0]), false, 'JA block has HANGUL');
-  for (const sel of ['.tc-badge--rank', '.tc-rank-partial', '.tc-mp-followers', '.tc-mp-followers-n', '.tc-mp-followers-r']) {
+  for (const sel of ['.tc-badge--rank', '.tc-rank-partial', '.tc-mp-followers', '.tc-mp-followers-n', '.tc-mp-followers-r',
+    '.tc-rank-delta', '.tc-rank-delta.up', '.tc-rank-delta.down', '.tc-rank-delta.same', '.tc-rank-delta.new']) {
     assert.ok(CSS.includes(sel), 'team-card.css :: ' + sel);
   }
 });
@@ -329,4 +332,108 @@ test('모달: 랭킹 데이터 로드 실패(404)해도 팀 카드는 그대로 
   assert.equal(byClass(overlay, 'tc-mp-followers').length, 0, 'no member badges without data');
   assert.ok(byClass(overlay, 'tc-mp-item').length > 0, 'member profiles still render');
   assert.ok(byClass(overlay, 'tc-name').length === 1, 'team name still renders');
+});
+
+/* ---------- 📈 전주 대비 등락 (comparedTo 가 있을 때만) ---------- */
+
+test('ranking.js: comparedTo 가 있을 때만 ▲/▼/—/NEW 와 (+1.2K)/(-50) 를 그리고 없으면 아무것도 그리지 않는다', () => {
+  const core = loadRankingCore('');
+  const d = core.delta;
+  assert.ok(d && typeof d.rank === 'function' && typeof d.followers === 'function' && typeof d.compact === 'function');
+  // 비교 기준이 없으면(null) 화살표를 지어내지 않는다
+  assert.equal(d.rank({ rankDelta: 3 }, null, 'ko'), '');
+  assert.equal(d.followers({ followersDelta: 1200 }, null, 'ko'), '');
+  assert.equal(d.rank({ rankDelta: 0 }, '', 'ja'), '');
+  // 상승 ▲ 민트/초록 · 하락 ▼ 코랄/빨강 · 유지 — 회색 · 신규 NEW
+  const up = d.rank({ rankDelta: 3, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(up.includes('▲ 3') && up.includes('rank-delta up'), up);
+  assert.ok(up.includes('전주 대비 3위 상승'), up);
+  const down = d.rank({ rankDelta: -2, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(down.includes('▼ 2') && down.includes('rank-delta down'), down);
+  const same = d.rank({ rankDelta: 0, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(same.includes('—') && same.includes('rank-delta same'), same);
+  const fresh = d.rank({ rankDelta: null, isNew: true }, '2026-12-21', 'ko');
+  assert.ok(fresh.includes('NEW') && fresh.includes('rank-delta new'), fresh);
+  // 값이 없으면(비교는 있는데 rankDelta null) 그리지 않는다
+  assert.equal(d.rank({ rankDelta: null, isNew: false }, '2026-12-21', 'ko'), '');
+  // 팔로워 델타 컴팩트 표기 (+1.2K) / (-50)
+  assert.equal(d.compact(1200, 'ko'), '1.2K');
+  assert.equal(d.compact(50, 'ko'), '50');
+  assert.equal(d.compact(12345, 'ko'), '1.2만');
+  assert.equal(d.compact(12345, 'ja'), '1.2万');
+  const fup = d.followers({ followersDelta: 1200, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(fup.includes('(+1.2K)') && fup.includes('rank-fdelta up'), fup);
+  const fdown = d.followers({ followersDelta: -50, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(fdown.includes('(-50)') && fdown.includes('rank-fdelta down'), fdown);
+  const fsame = d.followers({ followersDelta: 0, isNew: false }, '2026-12-21', 'ko');
+  assert.ok(fsame.includes('(±0)') && fsame.includes('rank-fdelta same'), fsame);
+  // 신규 멤버는 팔로워 델타 없음(이전 값이 없으므로)
+  assert.equal(d.followers({ followersDelta: 100, isNew: true }, '2026-12-21', 'ko'), '');
+  // JA 표기
+  assert.ok(d.rank({ rankDelta: 1 }, '2026-12-21', 'ja').includes('▲ 1'));
+  assert.ok(d.followers({ followersDelta: 25000 }, '2026-12-21', 'ja').includes('(+2.5万)'));
+});
+
+test('모달: comparedTo 가 있으면 🏆 배지에 ▲/▼/—/NEW 가 붙고, 없으면(comparedTo null) 붙지 않는다', async () => {
+  const rank = FOLLOWERS.teams.find((t) => normName(t.name) === normName('まいどあり！'));
+  assert.ok(rank, 'まいどあり！ in ranking');
+
+  // 현재 라이브 데이터는 comparedTo null(최초 기준일) — 등락 배지를 지어내지 않는다
+  {
+    const { api, document } = loadTeamCard('ko');
+    api.open('まいどあり！', null, {});
+    await settle();
+    const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+    const badge = byClass(overlay, 'tc-badge--rank')[0];
+    assert.ok(badge, 'rank badge');
+    assert.equal(byClass(overlay, 'tc-rank-delta').length, 0, 'no delta without comparedTo');
+    assert.ok(!badge.textContent.includes('▲') && !badge.textContent.includes('▼'));
+  }
+
+  const withDelta = (delta) => ({
+    ...FOLLOWERS,
+    comparedTo: '2026-12-21',
+    teams: FOLLOWERS.teams.map((t) => (t.teamKey === rank.teamKey
+      ? { ...t, rankDelta: delta.rankDelta, followersDelta: delta.followersDelta, isNew: delta.isNew }
+      : t)),
+    members: FOLLOWERS.members.map((m) => (m.teamKey === rank.teamKey
+      ? { ...m, rankDelta: 0, followersDelta: 0, isNew: false }
+      : m))
+  });
+
+  const cases = [
+    [{ rankDelta: 3, followersDelta: 1200, isNew: false }, '▲3', 'up'],
+    [{ rankDelta: -2, followersDelta: -50, isNew: false }, '▼2', 'down'],
+    [{ rankDelta: 0, followersDelta: 0, isNew: false }, '—', 'same'],
+    [{ rankDelta: null, followersDelta: null, isNew: true }, 'NEW', 'new']
+  ];
+  for (const [delta, text, cls] of cases) {
+    const { api, document } = loadTeamCard('ko', { followersOverride: withDelta(delta) });
+    api.open('まいどあり！', null, {});
+    await settle();
+    const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+    const badges = byClass(overlay, 'tc-badge--rank');
+    assert.equal(badges.length, 1, 'one rank badge');
+    const de = byClass(badges[0], 'tc-rank-delta');
+    assert.equal(de.length, 1, 'delta element for ' + cls);
+    assert.ok(de[0].textContent.includes(text), cls + ' :: ' + de[0].textContent);
+    assert.ok(String(de[0].className).includes(cls), 'class ' + cls + ' :: ' + de[0].className);
+    // 기존 배지 텍스트(#순위 · 합계)는 그대로 남는다
+    assert.ok(badges[0].textContent.includes('#' + rank.rank), badges[0].textContent);
+    assert.ok(badges[0].textContent.includes('3.5만'), badges[0].textContent);
+  }
+
+  // JA: 前週比 aria · &lang=ja 링크 유지
+  {
+    const { api, document } = loadTeamCard('ja', { followersOverride: withDelta({ rankDelta: 3, followersDelta: 1200, isNew: false }) });
+    api.open('まいどあり！', null, {});
+    await settle();
+    const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+    const de = byClass(overlay, 'tc-rank-delta')[0];
+    assert.ok(de && de.textContent.includes('▲3'), de && de.textContent);
+    assert.ok(de.getAttribute('aria-label').includes('前週比'));
+    const badge = byClass(overlay, 'tc-badge--rank')[0];
+    assert.ok(badge.href.endsWith('&lang=ja'), badge.href);
+    assert.ok(badge.textContent.includes('万'), badge.textContent);
+  }
 });
