@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T06:51:37+09:00",
+ "generatedAt": "2026-12-27T13:10:23+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 1506,
-  "alreadyProfiled": 523,
-  "blank": 983,
-  "matchedExact": 27,
+  "teamsTotal": 1431,
+  "alreadyProfiled": 529,
+  "blank": 902,
+  "matchedExact": 30,
   "ambiguous": 0,
   "nameOnlyNoLinks": 155,
-  "noMatch": 801
+  "noMatch": 717
  },
  "matches": [
   {
    "name": "Charlotte",
    "teamKey": "charlotte",
-   "eventCount": 7,
+   "eventCount": 10,
    "links": {
     "official": "https://charlotte-anime.jp"
    },
@@ -153,6 +153,24 @@
    "evidence": "contacts.csv 정확 매칭(팀명 'pureran story' → _norm_name 'pureranstory')"
   },
   {
+   "name": "にゃんずふぁーむ",
+   "teamKey": "にゃんずふぁーむ",
+   "eventCount": 2,
+   "links": {
+    "x": "https://x.com/nyanz_farm"
+   },
+   "contactName": "にゃんずふぁーむ",
+   "contactRows": 1,
+   "regions": [
+    "오사카"
+   ],
+   "lastLive": "2026-12-14",
+   "events6m": 11,
+   "events3m": 8,
+   "evidenceUrl": "https://idolwatch.jp/group/115804",
+   "evidence": "contacts.csv 정확 매칭(팀명 'にゃんずふぁーむ' → _norm_name 'にゃんずふぁーむ')"
+  },
+  {
    "name": "ヒロインズ研究生大阪",
    "teamKey": "ヒロインズ研究生大阪",
    "eventCount": 2,
@@ -192,6 +210,27 @@
    "evidence": "contacts.csv 정확 매칭(팀명 '#PANnana -パンダの指は実は7本ある-' → _norm_name 'pannanaパンダの指は実は7本ある')"
   },
   {
+   "name": "AQA",
+   "teamKey": "aqa",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/AQA_info",
+    "tiktok": "https://www.tiktok.com/@aqa__official"
+   },
+   "contactName": "AQA",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-21",
+   "events6m": 27,
+   "events3m": 10,
+   "evidenceUrl": "https://idolwatch.jp/group/2627",
+   "evidence": "contacts.csv 정확 매칭(팀명 'AQA' → _norm_name 'aqa')"
+  },
+  {
    "name": "FairyDOLL osaka",
    "teamKey": "fairydollosaka",
    "eventCount": 1,
@@ -228,6 +267,45 @@
    "events3m": 2,
    "evidenceUrl": "https://idolwatch.jp/group/98304",
    "evidence": "contacts.csv 정확 매칭(팀명 'MaNaMaNa' → _norm_name 'manamana')"
+  },
+  {
+   "name": "Paradox Risk",
+   "teamKey": "paradoxrisk",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/paradoxrisk___"
+   },
+   "contactName": "Paradox Risk",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "오사카"
+   ],
+   "lastLive": "2026-12-20",
+   "events6m": 42,
+   "events3m": 19,
+   "evidenceUrl": "https://idolwatch.jp/group/33818",
+   "evidence": "contacts.csv 정확 매칭(팀명 'Paradox Risk' → _norm_name 'paradoxrisk')"
+  },
+  {
+   "name": "S☆UTHERN CROSS",
+   "teamKey": "sutherncross",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/scasia2011",
+    "instagram": "https://www.instagram.com/scasia2011/"
+   },
+   "contactName": "S☆UTHERN CROSS",
+   "contactRows": 1,
+   "regions": [
+    "후쿠오카"
+   ],
+   "lastLive": "2026-12-12",
+   "events6m": 9,
+   "events3m": 3,
+   "evidenceUrl": "https://idolwatch.jp/group/1453",
+   "evidence": "contacts.csv 정확 매칭(팀명 'S☆UTHERN CROSS' → _norm_name 'sutherncross')"
   },
   {
    "name": "Tohkei",
@@ -352,24 +430,6 @@
    "events3m": 1,
    "evidenceUrl": "https://idolwatch.jp/group/172464",
    "evidence": "contacts.csv 정확 매칭(팀명 'あんふぃる！' → _norm_name 'あんふぃる')"
-  },
-  {
-   "name": "にゃんずふぁーむ",
-   "teamKey": "にゃんずふぁーむ",
-   "eventCount": 1,
-   "links": {
-    "x": "https://x.com/nyanz_farm"
-   },
-   "contactName": "にゃんずふぁーむ",
-   "contactRows": 1,
-   "regions": [
-    "오사카"
-   ],
-   "lastLive": "2026-12-14",
-   "events6m": 11,
-   "events3m": 8,
-   "evidenceUrl": "https://idolwatch.jp/group/115804",
-   "evidence": "contacts.csv 정확 매칭(팀명 'にゃんずふぁーむ' → _norm_name 'にゃんずふぁーむ')"
   },
   {
    "name": "アイマイ！",
@@ -553,17 +613,18 @@
   "おねがい!!フルハウス研究生",
   "#PANnana",
   "UNOW",
+  "ちくわ",
   "ゼンゼロランカー",
   "妄想エデン",
+  "惑星通信社",
   "BE≠CAN",
   "CANDY TUNE",
   "INOiZe♪",
   "MAPA",
+  "MyDearDarlin'",
   "ごんぬ",
-  "ちくわ",
   "タイトル未定",
   "ワタシは雨、",
-  "惑星通信社",
   "独裁人間",
   "美味しい水玉",
   "鈴川愛依",
@@ -574,12 +635,13 @@
   "Juice=Juice",
   "KACHIDOKI",
   "Lily wonder",
-  "MyDearDarlin'",
   "Sophià la Mode",
   "Tri-Sphere",
   "Unity",
   "anew",
   "bae<3",
+  "fishbowl",
+  "hakanai",
   "i_andscape.",
   "i☆Ris",
   "ponderosa may bloom",
@@ -617,6 +679,7 @@
   "CHiYO",
   "CODE:XIII",
   "CUTIE STREET",
+  "Calls Name Again",
   "Candye♡Syrup",
   "ConnectCall",
   "D-51",
@@ -626,7 +689,6 @@
   "Free Aqua Butterfly",
   "HoLo!HaLo!",
   "KAZALIN",
-  "KINJI",
   "LYL",
   "LiVS",
   "Liane・blood mare",
@@ -642,7 +704,6 @@
   "RE-GE",
   "RINARIA",
   "SKE48",
-  "SUBLIMINALS",
   "SUPER JYAPON",
   "SWEET STEADY",
   "Sirius",
@@ -650,13 +711,11 @@
   "THE CLAW BACK",
   "THE TRAINTRAINS",
   "TOP MODEL SCHOOL",
-  "UZMK",
   "WHA2THEBEAT-",
-  "fishbowl",
-  "hakanai",
   "iROTORiDOLLY",
   "mahoroba",
   "ug/y",
+  "≒JOY",
   "≠ME",
   "あおぞらをきみに",
   "あくる",
@@ -698,6 +757,7 @@
   "東雲きゃん",
   "桜花こりす",
   "虹色幻想曲〜プリズム・ファンタジア〜",
+  "衣笠利世",
   "谷麻由里",
   "青の流星群",
   "高崎愉快",
