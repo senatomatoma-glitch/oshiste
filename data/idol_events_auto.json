@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T19:41:49+09:00",
+ "generatedAt": "2026-12-27T20:18:54+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,21 +142,23 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 104,
-  "pages_failed": 0,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 835,
+  "entries": 829,
   "kept": 350,
-  "dropped_past": 461,
+  "dropped_past": 454,
   "dropped_curated": 4,
-  "dropped_same": 13,
+  "dropped_same": 14,
   "dropped_non_idol_band": 30,
   "detail_cached": 149,
   "detail_fetched": 7,
   "detail_failed": 0,
-  "keyword_filtered": 384,
+  "keyword_filtered": 371,
   "skipped": [],
-  "errors": []
+  "errors": [
+   "grit 2026-12 URLError"
+  ]
  },
  "events": [
   {
@@ -10718,6 +10720,27 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-18",
+   "ticketSales": [
+    {
+     "labelJa": "VIP販売",
+     "labelKo": "VIP판매",
+     "kind": "first",
+     "start": "2026-12-18T21:30+09:00",
+     "end": "2027-01-09T11:30+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-18T22:00+09:00",
+     "end": "2027-01-09T11:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-09T11:30+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -10775,6 +10798,43 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-10-27",
+   "ticketSales": [
+    {
+     "labelJa": "SSチケット",
+     "labelKo": "SS티켓",
+     "kind": "first",
+     "start": "2026-10-27T21:00+09:00",
+     "end": "2027-01-09T16:49+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "Sチケット",
+     "labelKo": "S티켓",
+     "kind": "first",
+     "start": "2026-10-27T21:30+09:00",
+     "end": "2027-01-09T16:49+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "Aチケット",
+     "labelKo": "A티켓",
+     "kind": "first",
+     "start": "2026-10-27T22:00+09:00",
+     "end": "2027-01-09T16:49+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "きみめろフレンズパスポート",
+     "labelKo": "키미메로후렌즈파스포토",
+     "kind": "first",
+     "start": "2026-11-18T21:00+09:00",
+     "end": "2027-01-06T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-09T16:49+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
