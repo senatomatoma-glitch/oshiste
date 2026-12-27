@@ -15,13 +15,20 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest import mock
-
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import sync_team_profiles as stp  # noqa: E402
+
+# sync_team_profiles.py는 requests·Pillow를 쓴다. 오시스테 Sync CI의 Python 환경에는 둘이 없어(cryptography만 설치)
+# 이 모듈만 건너뛴다. 로컬·수집기 환경에서는 그대로 실행된다.
+try:
+    from PIL import Image
+    import sync_team_profiles as stp  # noqa: E402
+    _DEPS_OK = True
+except ImportError:  # pragma: no cover
+    Image = None
+    stp = None
+    _DEPS_OK = False
 
 
 # --- 2026-12-27 idolwatch.jp 실제 응답에서 줄인 표본 ---------------------------------
@@ -134,7 +141,7 @@ def _png_bytes(size=400, color=(220, 120, 140)):
     return buf.getvalue()
 
 
-PNG = _png_bytes()
+PNG = _png_bytes() if _DEPS_OK else b""
 
 
 class FakeFetcher:
@@ -170,6 +177,7 @@ def _args(tmp, teams_path, contacts_path, **kw):
     return SimpleNamespace(**base)
 
 
+@unittest.skipUnless(_DEPS_OK, "Pillow·requests 필요(sync_team_profiles 의존성)")
 class IdolwatchSearchParseTests(unittest.TestCase):
     def test_query_variants_original_then_punctuation_space_removed(self):
         self.assertEqual(stp.idolwatch_query_variants("MyDearDarlin’"), ["MyDearDarlin’", "MyDearDarlin"])
@@ -219,6 +227,7 @@ class IdolwatchSearchParseTests(unittest.TestCase):
         self.assertFalse(stp.is_generic_og_image(""))
 
 
+@unittest.skipUnless(_DEPS_OK, "Pillow·requests 필요(sync_team_profiles 의존성)")
 class IdolwatchSearchFlowTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="idolwatch-search-test-"))
