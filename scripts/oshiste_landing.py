@@ -815,8 +815,10 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <script type="text/javascript">\n'
         '  window.dataLayer = window.dataLayer || [];\n'
         '  function gtag(){dataLayer.push(arguments);}\n'
+        "  gtag('set', 'send_page_view', false);\n"
         "  gtag('js', new Date());\n"
-        "  gtag('config', '%s', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });\n"
+        "  gtag('config', '%s');\n"
+        "  gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });\n"
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
         '</head>\n'

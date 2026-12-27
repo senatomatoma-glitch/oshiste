@@ -116,8 +116,10 @@
   <script type="text/javascript">
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('set', 'send_page_view', false);
   gtag('js', new Date());
-  gtag('config', 'G-G7CJCNWMYN', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
+  gtag('config', 'G-G7CJCNWMYN');
+  gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
 </head>

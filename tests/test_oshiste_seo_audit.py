@@ -160,10 +160,13 @@ class AnalyticsAndVerificationTests(unittest.TestCase):
             self.assertEqual(text.count("googletagmanager.com/gtag/js?id=%s" % self.GA_ID), 1, name)
             self.assertEqual(head.count(self.GA_ID), 2, name)  # script src + gtag('config')
             self.assertIn("<!-- Google tag (gtag.js) -->", head, name)
-            # 2026-12-27 P1: config 에 site_language(ko|ja) 를 싣는다 — 'G-…');' 형태가 아니라 옵션 객체가 붙는다.
-            self.assertIn("gtag('config', '%s'," % self.GA_ID, head, name)
-            self.assertIn("site_language", head, name)
+            # 2026-12-27 P1: 자동 page_view 를 끄고(send_page_view:false, gtag('js') 보다 먼저) site_language 를 실은 page_view 를 직접 보낸다.
+            self.assertIn("gtag('config', '%s');" % self.GA_ID, head, name)
+            self.assertIn("gtag('set', 'send_page_view', false);", head, name)
+            self.assertIn("gtag('event', 'page_view', { site_language:", head, name)
             self.assertEqual(head.count("gtag('config',"), 1, name)
+            self.assertEqual(head.count("gtag('event', 'page_view'"), 1, name)
+            self.assertLess(head.index("gtag('set', 'send_page_view', false)"), head.index("gtag('js', new Date())"), name)
             self.assertEqual(head.count(self.GSC_META), 1, name)
             self.assertEqual(text.count("google-site-verification"), 1, name)
             # GTM 컨테이너를 함께 넣으면 이중 집계가 된다 — 넣지 않는다.

@@ -135,8 +135,20 @@ class Ga4EventWiringTests(unittest.TestCase):
             self.assertEqual(head.count(GA_SCRIPT_TAG), 1, name)
             # gtag 로더 다음에 실린다(gtag 가 먼저 정의돼야 이벤트가 버퍼에 쌓인다)
             self.assertLess(head.find("googletagmanager.com/gtag/js"), head.find("assets/ga4-events.js"), name)
-            # page_view 에도 site_language 를 싣는다
-            self.assertRegex(head, r"gtag\('config', '%s', \{ site_language:" % GA_ID, name)
+            # 자동 page_view 를 끄고(gtag('js') 보다 먼저 set) site_language 를 실은 page_view 를 직접 보낸다
+            self.assertIn("gtag('set', 'send_page_view', false);", head, name)
+            self.assertIn("gtag('event', 'page_view', { site_language:", head, name)
+            self.assertEqual(head.count("gtag('event', 'page_view'"), 1, name)
+            self.assertEqual(head.count("gtag('config',"), 1, name)
+            self.assertLess(head.index("gtag('set', 'send_page_view', false)"),
+                            head.index("gtag('js', new Date())"), name)
+            self.assertLess(head.index("gtag('js', new Date())"),
+                            head.index("gtag('event', 'page_view'"), name)
+            # 검색 결과 카드에 뜨는 페이지 제목과 별개로 page_view 의 site_language 는 페이지 언어를 따른다
+            if name in ("index.html", "idol-stay.html", TEMPLATE):
+                self.assertIn("window.__oshBootLang === 'ja' ? 'ja' : 'ko'", head, name)
+            else:
+                self.assertIn("window.OshisteLang.detect() === 'ja'", head, name)
 
     def test_ja_stubs_have_no_ga4_tag_and_keep_hash_on_redirect(self):
         for name in JA_STUBS:
@@ -166,7 +178,8 @@ class Ga4EventWiringTests(unittest.TestCase):
         # 생성기(랜딩·신인) 출력이 체크인된 파일과 같은 gtag/이벤트 블록을 만든다
         for script in ("scripts/oshiste_landing.py", "scripts/oshiste_rookies.py"):
             src = read(script)
-            self.assertIn("gtag('config', '%s', { site_language:", src, script)
+            self.assertIn("gtag('set', 'send_page_view', false);", src, script)
+            self.assertIn("gtag('event', 'page_view', { site_language:", src, script)
             self.assertIn('assets/ga4-events.js?v=20261227', src, script)
 
 
