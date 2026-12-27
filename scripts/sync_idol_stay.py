@@ -228,6 +228,20 @@ VENUE_MASTER = {
         "note_ja": "",
         "url": "https://osaka-zeela.jp/",
     },
+    # OSAKA GIRLS GIRLS circuit!! (2027-02-21) 4개 회장 서킷 — TicketDive 공식 페이지의 会場 표기.
+    # 주소는 각 회장 공식/티켓 사이트 확인값(BANANA HALL 堂山町1-21 · amHALL 曽根崎2-14-17 ·
+    # BANGBOO 堂山町6-5 · Zeela 堂山町1-5).
+    "BANANA HALL · amhall · BANGBOO · Zeela": {
+        "name_ja": "BANANA HALL / amhall / BANGBOO / Zeela",
+        "address": "大阪市北区堂山町・曽根崎2（4会場）",
+        "access_ko": "히가시우메다역·우메다역 도보권 (4개 회장 모두 우메다 권역)",
+        "access_ja": "東梅田駅・梅田駅から徒歩圏内（4会場とも梅田エリア）",
+        "nearest_ko": "우메다·히가시우메다",
+        "nearest_ja": "梅田・東梅田",
+        "note_ko": "4개 회장을 도는 서킷 이벤트 — 회장 간 이동 안내를 확인.",
+        "note_ja": "4会場を回るサーキット形式—会場移動の案内を確認。",
+        "url": "https://osaka-zeela.jp/",
+    },
     "기타호리에 club vijon": {
         "name_ja": "北堀江 club vijon",
         "address": "大阪市西区北堀江1-22-3 マインズ北堀江 B1F",
@@ -2013,6 +2027,48 @@ DUPLICATE_EVENT_DROP_IDS = (
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
+
+# 공식 확인값 수동 보강 (2026-12-27) — 라이브하우스 자동 수집이 대표 회장 1곳 기준 표기로
+# 덮어쓰는 공연을 공식 페이지에서 확인한 값으로 다시 덮어쓴다(재수집돼도 매번 적용).
+# · auto-zeela-50854 = OSAKA GIRLS GIRLS circuit!! (2027-02-21) — Zeela 상세 페이지는 회장을
+#   '梅田 Zeela' 한 곳으로만 안내하지만 공식 티켓 페이지(TicketDive https://t-dv.com/ogg_0221)와
+#   Zeela 상세 본문의 会場 표기는 4개 회장 서킷: BANANA HALL / amhall / BANGBOO / Zeela.
+#   출연진 16팀도 TicketDive 공식 페이지의 出演 목록과 idol_teams.json 정본 이름에 맞춘다
+#   (Zeela 원문의 '【第一弾】AQUAPLANET'·'FIlle mimi' 표기를 정본 이름으로 정리).
+EVENT_FIELD_PATCHES = {
+    "auto-zeela-50854": {
+        "venue": "BANANA HALL · amhall · BANGBOO · Zeela",
+        "venueJa": "BANANA HALL / amhall / BANGBOO / Zeela",
+        "tour": "우메다 4개 회장 서킷 · 전방 ¥10,000 / 일반 ¥4,000 (+1D ¥700)",
+        "tourJa": "梅田4会場サーキット · 前方 ¥10,000 / 通常 ¥4,000（+1D ¥700）",
+        "lineup": [
+            "AQUAPLANET", "君に、胸キュン。", "サクヤコノハナ", "シンデレラ宣言！",
+            "SPRISE", "W.ダブルヴィー", "NANIWA NOISE", "虹色の飛行少女",
+            "ヒロインズ研究生大阪", "Fille mimi", "メイビーME", "metarium",
+            "MeltyBeaR", "RAViDAVi", "ルルネージュ", "ワッツ◎さーくる",
+        ],
+        "search": ("osaka girls girls circuit!! banana hall amhall bangboo zeela 우메다 "
+                   "4개 회장 서킷 osaka 2027-02-21 지하아이돌 "
+                   "aquaplanet 君に、胸キュン。 サクヤコノハナ シンデレラ宣言！ sprise "
+                   "w.ダブルヴィー naniwa noise 虹色の飛行少女 ヒロインズ研究生大阪 "
+                   "fille mimi メイビーme metarium meltybear ravidavi ルルネージュ ワッツ◎さーくる"),
+    },
+}
+
+
+def apply_event_patches(events: list) -> int:
+    """EVENT_FIELD_PATCHES 의 공식 확인값으로 이벤트 필드를 덮어쓴다(제자리 수정). 바뀐 건수 반환."""
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        patch = EVENT_FIELD_PATCHES.get(ev.get("id"))
+        if not patch:
+            continue
+        if any(ev.get(k) != v for k, v in patch.items()):
+            ev.update(patch)
+            changed += 1
+    return changed
 
 
 def drop_duplicate_events(events: list):
@@ -6251,6 +6307,10 @@ def main(argv=None) -> int:
         events, merge_report = merge_all_events(curated, auto_events, portal_events)
         print("IDOL_MERGE portal_kept=%d portal_dropped=%d total=%d" % (
             merge_report["portal_kept"], merge_report["portal_dropped"], len(events)))
+        # 공식 확인값 수동 보강(4개 회장 서킷 등) — 자동 수집분을 제자리에서 덮어쓴다(스냅샷 경로 포함).
+        patched_fields = apply_event_patches(events)
+        if patched_fields:
+            print("IDOL_EVENT_PATCH patched=%d" % patched_fields)
         # 중복 쌍 정리 — 어느 경로로 들어왔든 남기지 않기로 한 중복 id 는 여기서도 뺀다.
         events, dropped_dup_events = drop_duplicate_events(events)
         if dropped_dup_events:

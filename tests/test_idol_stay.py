@@ -2090,5 +2090,79 @@ class DuplicateEventDropTests(unittest.TestCase):
         self.assertEqual(stats["manual_patched"], 0)
 
 
+class CircuitVenuePatchTests(unittest.TestCase):
+    """OSAKA GIRLS GIRLS circuit!! (2027-02-21) — 4개 회장·제1탄 16팀 보강.
+
+    공식 TicketDive https://t-dv.com/ogg_0221 / Zeela 상세 https://osaka-zeela.jp/schedule/detail/50854 확인값.
+    """
+
+    EID = "auto-zeela-50854"
+    VENUES_KO = "BANANA HALL · amhall · BANGBOO · Zeela"
+    VENUES_JA = "BANANA HALL / amhall / BANGBOO / Zeela"
+    LINEUP = [
+        "AQUAPLANET", "君に、胸キュン。", "サクヤコノハナ", "シンデレラ宣言！",
+        "SPRISE", "W.ダブルヴィー", "NANIWA NOISE", "虹色の飛行少女",
+        "ヒロインズ研究生大阪", "Fille mimi", "メイビーME", "metarium",
+        "MeltyBeaR", "RAViDAVi", "ルルネージュ", "ワッツ◎さーくる",
+    ]
+
+    def test_patch_applies_to_auto_event(self):
+        ev = {"id": self.EID, "venue": "우메다 Zeela", "tour": "梅田Zeela 공식 스케줄 자동 수집",
+              "lineup": ["【第一弾】AQUAPLANET", "FIlle mimi"]}
+        self.assertEqual(idol.apply_event_patches([ev]), 1)
+        self.assertEqual(ev["venue"], self.VENUES_KO)
+        self.assertEqual(ev["venueJa"], self.VENUES_JA)
+        self.assertEqual(ev["lineup"], self.LINEUP)
+        self.assertEqual(len(ev["lineup"]), 16)
+        # 같은 값을 다시 적용하면 바뀌는 게 없다(캐시 문서 재기록 방지)
+        self.assertEqual(idol.apply_event_patches([ev]), 0)
+        # 모듈 상수에도 같은 보강이 들어 있다
+        self.assertEqual(idol.EVENT_FIELD_PATCHES[self.EID]["venue"], self.VENUES_KO)
+
+    def test_planner_data_has_four_venues_and_official_ticket_schedule(self):
+        doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        ev = next(e for e in doc["events"] if e["id"] == self.EID)
+        for name in ("BANANA HALL", "amhall", "BANGBOO", "Zeela"):
+            self.assertIn(name, ev["venueKo"])
+            self.assertIn(name, ev["venueJa"])
+        self.assertEqual(ev["venueKo"], self.VENUES_KO)
+        self.assertEqual(ev["venueJa"], self.VENUES_JA)
+        self.assertEqual(ev["priceJpy"], 4000)
+        self.assertEqual(ev["timeKo"], "OPEN 10:30 / START 11:00")
+        self.assertEqual(ev["ticketSales"][0]["start"], "2026-12-26T20:00+09:00")
+        self.assertEqual(ev["ticketSales"][0]["end"], "2027-01-04T23:59+09:00")
+        self.assertEqual(ev["ticketSales"][1]["start"], "2027-01-05T20:00+09:00")
+        self.assertEqual(ev["ticketSales"][1]["end"], "2027-02-21T23:59+09:00")
+        self.assertEqual(ev["walkIn"], "ok")
+        self.assertEqual(ev["walkInNoteKo"], "당일권 +¥1,000")
+        # 내부 수집 문구가 아니라 서킷 안내로 교체됐다
+        self.assertNotIn("자동 수집", ev["tourKo"])
+        self.assertNotIn("自動収集", ev["tourJa"])
+        self.assertIn("4개 회장", ev["tourKo"])
+
+    def test_lineup_teams_match_team_db_and_card_chips(self):
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))["teams"]
+        exact = {t["name"] for t in teams}
+        by_norm = {idol._norm_name(t["name"]): t for t in teams}
+        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        start = page.find('data-id="%s"' % self.EID)
+        self.assertGreater(start, 0)
+        card = page[start:page.find("</article>", start)]
+        for name in self.LINEUP:
+            self.assertIn(name, exact, name)              # idol_teams.json 정본 이름과 정확히 일치
+            self.assertIn(idol._norm_name(name), by_norm, name)
+            self.assertIn('data-team="%s"' % name, card)  # 출연 칩 → 팀 팝업(.team-link)
+        self.assertEqual(card.count('class="act-chip team-link"'), 16)
+        self.assertIn('data-ko="%s"' % self.VENUES_KO, card)
+        self.assertNotIn("우메다 Zeela", card)
+
+    def test_venue_master_entry_shows_all_four_venues(self):
+        v = idol.venue_info(self.VENUES_KO)
+        self.assertIsNotNone(v)
+        self.assertEqual(v["name_ja"], self.VENUES_JA)
+        self.assertTrue(v["address"])
+        self.assertEqual(v["address"], "大阪市北区堂山町・曽根崎2（4会場）")
+
+
 if __name__ == "__main__":
     unittest.main()
