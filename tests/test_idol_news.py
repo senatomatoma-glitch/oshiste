@@ -77,6 +77,14 @@ class FeedParseTests(unittest.TestCase):
         self.assertEqual(rdf[0]["title"], "AKB48が新公演を発表")
         self.assertEqual(rdf[0]["summary"], "")
 
+    def test_sources_exclude_legal_blocked_idol_report(self):
+        # 2026-12-28 세나님 결정·아이미 T-388: IDOL REPORT.com 은 약관 제2조(저작권 침해·상업적 이용 금지) → 자동 수집 소스에서 제외
+        keys = [s["key"] for s in news.SOURCES]
+        names = [s["name"] for s in news.SOURCES]
+        self.assertNotIn("idolreport", keys)
+        self.assertNotIn("IDOL REPORT.com", names)
+        self.assertEqual(len(news.SOURCES), 7)
+
     def test_summary_is_trimmed_and_idol_report_tail_removed(self):
         raw = ("<p>本文の抜粋です。</p> The post <a href=\"https://idol-report.com/x\">見出し</a> "
                "appeared first on IDOL REPORT.com.</a>")
@@ -170,6 +178,12 @@ class NewsPageWiringTests(unittest.TestCase):
         doc = json.loads(block)
         self.assertEqual([n["@type"] for n in doc["@graph"]], ["WebSite", "CollectionPage", "BreadcrumbList"])
         self.assertEqual(doc["@graph"][1]["isPartOf"], {"@id": "https://oshiste.com/idol-stay.html#website"})
+
+    def test_news_data_has_no_idol_report_items(self):
+        doc = json.loads(self.read("data/idol_news.json"))
+        self.assertTrue(doc["items"])
+        self.assertNotIn("IDOL REPORT.com", {i.get("source") for i in doc["items"]})
+        self.assertNotIn("IDOL REPORT", self.read("news.html"))  # 출처 안내 문구에서도 제거
 
     def test_news_link_is_in_shared_top_nav_and_sitemap(self):
         pages = ("idol-stay.html", "venues.html", "top.html", "rookies.html", "osaka-kpop.html",

@@ -15,7 +15,6 @@
    "items":[{"id","title","url","source","publishedAt","summary","image"?,"teams":[]}]}
 
 소스와 robots.txt 확인 (2026-12-28)
-  IDOL REPORT.com     https://idol-report.com/feed/          robots: /wp-admin·관리 경로만 차단 → 공개 피드 허용
   GIRLS特区!!          https://www.girlstokku.jp/rss.xml     robots: Allow / · 주석에 RSS feed 주소를 공식 안내
   GirlsNews           https://girlsnews.tv/feed/             robots: /wp-admin·일부 json만 차단 → 허용
   ORICON NEWS 芸能     https://assets.wor.jp/rss/rdf/oricon/entertainment.rdf   공식 RSS 배포 호스트(assets.wor.jp)
@@ -25,6 +24,8 @@
   MusicVoice          https://www.musicvoice.jp/feed/        공개 WP 피드(robots 기본 허용)
   (音楽ナタリー https://natalie.mu/music/news.rss 는 공개 RSS 주소이지만 2026-12-28 확인 당시
    로컬·GitHub Actions 양쪽에서 AWS WAF Human Verification 405 로 막혀 소스에서 뺐다.)
+  (2026-12-28 세나님 결정·아이미 T-388 법무 감수: IDOL REPORT.com 은 이용약관 제2조에 저작권 침해·상업적 이용 금지가
+   명시돼 있어 공개 RSS 라도 자동 수집 소스에서 뺐다. 수동 참고만 한다.)
 
 환경변수
   IDOL_NEWS_LIMIT   유지할 최대 기사 수(기본 150)
@@ -62,7 +63,6 @@ TIMEOUT = 20
 # 소스 표 — kind="general" 은 제목에 아이돌 키워드(또는 팀명)가 있을 때만 싣는다.
 # (전부 2026-12-28 실측 200 OK · 위 robots.txt 확인 완료)
 SOURCES = (
-    {"key": "idolreport", "name": "IDOL REPORT.com", "url": "https://idol-report.com/feed/", "kind": "idol"},
     {"key": "girlstokku", "name": "GIRLS特区!!", "url": "https://www.girlstokku.jp/rss.xml", "kind": "idol"},
     {"key": "girlsnews", "name": "GirlsNews", "url": "https://girlsnews.tv/feed/", "kind": "general"},
     {"key": "oricon", "name": "ORICON NEWS", "url": "https://assets.wor.jp/rss/rdf/oricon/entertainment.rdf",

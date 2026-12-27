@@ -2,7 +2,6 @@
 
 - idolgenba.com: 기존 공연 detailUrl(이벤트 페이지) → 그룹 페이지(/groups/g-xxxx) 역추적
 - TuneCore Japan: 이름 검색 → norm_name 완전 일치 후보 → 아티스트 페이지(핸들 겹침 확인 시만 채택)
-- liveidol.blog(地下アイドル戦線): /group-profile/ 목록의 정확 일치 그룹 페이지
 - lit.link: 공식 링크(링크허브) 또는 아는 핸들의 슬러그 → 페이지 안 핸들 확인 시만 채택
 - X 링크는 X 공식 oEmbed 200만 채택
 네트워크 없음. 마크업은 2026-12-28 실측 응답을 줄인 표본이다.
@@ -78,31 +77,6 @@ TC_ARTIST = (
     '"tiktok":{"url":"https://www.tiktok.com/@lumi7s_official?_t=1"}}}}}}}}</script></body></html>'
 )
 
-LIVEIDOL_LIST = (
-    '<html><body><ul>'
-    '<li class="grp-profile-item" data-grp-card data-kana="りぶす"><a class="grp-profile-card" href="/group-profile/livs_idol/">'
-    '<span class="grp-profile-image"><img src="/a.jpg"></span><span class="grp-profile-content">'
-    '<span class="grp-profile-name">LiVS</span><span class="grp-profile-meta">東京 / アトリーベ</span></span></a></li>'
-    '<li class="grp-profile-item" data-grp-card data-kana="ろり"><a class="grp-profile-card" href="/group-profile/rori/">'
-    '<span class="grp-profile-name">ろり</span></a></li>'
-    '</ul></body></html>'
-)
-
-LIVEIDOL_GROUP = (
-    '<html><head><title>LiVS メンバー一覧｜プロフィール・誕生日 | 地下アイドル戦線</title>'
-    '<meta property="og:image" content="https://liveidol.blog/wp-content/uploads/2026/06/livs.jpg"></head><body>'
-    '<h2 class="mi-title" id="profile-overview">グループ概要</h2><button>♡</button></div>'
-    '<div class="mi-box">LiVS（リブス）は、東京を中心にライブを行うガールズグループ。2023年8月にライブデビューした。<br>'
-    '「Life is Very Short」をコンセプトに掲げる。</div>'
-    '<table><tr><th>活動拠点</th><td>東京</td></tr>'
-    '<tr><th>Xアカウント</th><td><a href="https://x.com/livs_idol">@livs_idol</a></td></tr></table>'
-    '<h3 id="imi-mem-4159">コンニチハクリニック</h3><table><tr><th>Xアカウント</th><td>'
-    '<a href="https://x.com/HELLO_LiVS">@HELLO_LiVS</a></td></tr></table>'
-    '<h3 id="imi-mem-4163">ランルウ</h3><table><tr><th>Xアカウント</th><td>'
-    '<a href="https://x.com/RUNRUU_LiVS">@RUNRUU_LiVS</a></td></tr></table>'
-    '</body></html>'
-)
-
 LITLINK = (
     '<html><head><title>Mi&#x27;Line Hearts lit.link(リットリンク)</title>'
     '<meta property="og:description" content="ミラインハーツ｜2026.07.11-12 アニサマ2026 ミニステージでデビュー！｜'
@@ -163,7 +137,7 @@ def _args(tmp, teams_path, contacts_path, **kw):
     base = dict(out_dir=str(tmp / "state"), teams=str(teams_path), contacts=str(contacts_path),
                 delay=0.0, timeout=5.0, retry_days=7.0, force=False, image_size=400, member_image_size=300,
                 idolwatch_search=False, idolwatch_rescan=False, links_only=False, profiles_only=False,
-                idolgenba_lookup=True, tunecore_lookup=True, liveidol_lookup=True, litlink_lookup=True,
+                idolgenba_lookup=True, tunecore_lookup=True, litlink_lookup=True,
                 new_source_rescan=True)
     base.update(kw)
     return SimpleNamespace(**base)
@@ -232,17 +206,16 @@ class NewSourceParseTests(unittest.TestCase):
         self.assertEqual(stp.clean_social_url("youtube", "https://www.youtube.com/channel/UC1234567890"),
                          "https://www.youtube.com/channel/UC1234567890")
 
-    def test_liveidol_list_and_group_parse(self):
-        idx = stp.parse_liveidol_group_list(LIVEIDOL_LIST)
-        self.assertIn("livs", idx)
-        self.assertEqual(idx["livs"]["url"], "https://liveidol.blog/group-profile/livs_idol/")
-        g = stp.parse_liveidol_group(LIVEIDOL_GROUP)
-        self.assertTrue(g["bio"].startswith("LiVS（リブス）は、東京を中心に"))
-        self.assertEqual(g["base"], "東京")
-        self.assertEqual(g["x"], "https://x.com/livs_idol")
-        self.assertEqual(g["ogImage"], "https://liveidol.blog/wp-content/uploads/2026/06/livs.jpg")
-        self.assertEqual([m["name"] for m in g["members"]], ["コンニチハクリニック", "ランルウ"])
-        self.assertEqual(g["members"][0]["xUrl"], "https://x.com/HELLO_LiVS")
+    def test_liveidol_removed_from_collector(self):
+        # 2026-12-28 아이미 T-388 법무 감수 — liveidol.blog는 수익화 도감 사이트라 자동 수집기에서 제외.
+        self.assertFalse(hasattr(stp, "liveidol_lookup"))
+        self.assertFalse(hasattr(stp, "parse_liveidol_group"))
+        self.assertFalse(hasattr(stp, "parse_liveidol_group_list"))
+        self.assertNotIn("liveidol.blog", stp._NEW_BIO_RANK)
+        self.assertNotIn("liveidol", " ".join(getattr(stp, "LIVEIDOL", "")))
+        helper = getattr(stp, "Sync", None)
+        self.assertIsNotNone(helper)
+        self.assertFalse(hasattr(helper, "liveidol_lookup"))
 
     def test_litlink_page_parse_strips_boilerplate(self):
         p = stp.parse_litlink_page(LITLINK)
@@ -286,8 +259,6 @@ class NewSourceFlowTests(unittest.TestCase):
             "tunecore.co.jp/artists?id=846109": _html(TC_ARTIST),
             "keyword=Ainsel": _html(TC_SEARCH.replace("Lumi7’s", "AINSEL").replace("Lumi7s", "AINSEL")),
             "tunecore.co.jp/artists?id=999": _html(TC_ARTIST.replace("Lumi7s_official", "ainsel_official").replace("Lumi7’s", "AINSEL")),
-            "liveidol.blog/group-profile/": _html(LIVEIDOL_LIST),
-            "liveidol.blog/group-profile/livs_idol/": _html(LIVEIDOL_GROUP),
             "lit.link/milinehearts": _html(LITLINK),
             "lit.link/lumi7s_official": _html(LITLINK_OTHER),
         }
@@ -369,7 +340,7 @@ class NewSourceFlowTests(unittest.TestCase):
 
     def test_new_sources_can_be_disabled(self):
         s = stp.Sync(_args(self.tmp, self.teams_path, self.contacts_path,
-                           idolgenba_lookup=False, tunecore_lookup=False, liveidol_lookup=False, litlink_lookup=False))
+                           idolgenba_lookup=False, tunecore_lookup=False, litlink_lookup=False))
         s.fetcher = self.ff
         prof, st, errs = s.profile_team({"name": "Mi'Line Hearts", "eventCount": 13})
         self.assertNotIn("newSourceLookup", prof)

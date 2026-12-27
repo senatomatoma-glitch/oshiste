@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T06:32:06+09:00",
+ "generatedAt": "2026-12-28T07:04:30+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1544,
-  "x": 1487,
-  "instagram": 792,
-  "youtube": 797,
+  "teams": 1551,
+  "x": 1493,
+  "instagram": 795,
+  "youtube": 801,
   "mv": 659
  },
  "teams": {
@@ -93,6 +93,19 @@
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
   },
+  "4star5": {
+   "name": "4×stAr5",
+   "x": "https://x.com/4_star5",
+   "instagram": "https://www.instagram.com/4_star5.official/",
+   "youtube": "https://www.youtube.com/@4xstAr5",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
+  },
   "4次元コンパス": {
    "name": "4次元コンパス",
    "x": "https://x.com/4jicom_official",
@@ -126,6 +139,31 @@
     "instagram": "sheet:Instagram (미유)"
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
+  },
+  "7限目のフルール": {
+   "name": "7限目のフルール",
+   "x": "https://x.com/nanafuru_",
+   "instagram": "https://www.instagram.com/nanafuru_/",
+   "youtube": "https://www.youtube.com/@nana_furu",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
+  },
+  "82回目の終身刑": {
+   "name": "82回目の終身刑",
+   "x": "https://x.com/82_shushinkei",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/channel/UCs30-jkuX-EFNkKPfKqK9bw",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
   },
   "8angel": {
    "name": "8ANGEL",
@@ -832,16 +870,15 @@
   },
   "arcanaproject": {
    "name": "ARCANA PROJECT",
-   "x": "https://x.com/sakuranousa",
-   "instagram": "https://www.instagram.com/sakuranousa/",
+   "x": "",
+   "instagram": "https://www.instagram.com/arcana_project/",
    "youtube": "",
    "mv": "https://www.youtube.com/watch?v=StqrN9AZw3A",
    "sources": {
-    "x": "profile:idol_team_profiles",
-    "instagram": "profile:idol_team_profiles",
+    "instagram": "sheet:Instagram (미유)",
     "mv": "sheet:YouTube MV (아이미)"
    },
-   "updatedAt": "2026-12-28T06:32:06+09:00"
+   "updatedAt": "2026-12-28T06:58:22+09:00"
   },
   "archangel": {
    "name": "Arch Angel",
@@ -2490,6 +2527,17 @@
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
   },
+  "dreammakers": {
+   "name": "DreamMakers",
+   "x": "https://x.com/Dream____Makers",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
+  },
   "drugdrop": {
    "name": "Drug&Drop",
    "x": "https://x.com/DrugDrop_info",
@@ -3360,6 +3408,19 @@
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
   },
+  "herocharm": {
+   "name": "HERO CHARM",
+   "x": "https://x.com/hero_charm",
+   "instagram": "https://www.instagram.com/hero_charm_official/",
+   "youtube": "https://www.youtube.com/@herocharm_official",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
+  },
   "heroinecircus": {
    "name": "HEROINE CIRCUS",
    "x": "https://x.com/HEROINE_CIRCUS",
@@ -4056,6 +4117,28 @@
     "youtube": "profile:idol_team_profiles"
    },
    "updatedAt": "2026-12-28T06:32:06+09:00"
+  },
+  "jewelrypalette": {
+   "name": "Jewelry Palette",
+   "x": "https://x.com/jewelry_palette",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
+  },
+  "jiggyjade": {
+   "name": "JiggyJade",
+   "x": "https://x.com/_Jiggy_Jade_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T07:04:30+09:00"
   },
   "jinks": {
    "name": "JINKS",

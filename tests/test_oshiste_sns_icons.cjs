@@ -390,14 +390,14 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,544팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,551팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
-  // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,544팀
-  assert.equal(keys.length, 1544);
-  assert.equal(SOCIAL.counts.x, 1487);
-  assert.equal(SOCIAL.counts.instagram, 792);
-  assert.equal(SOCIAL.counts.youtube, 797);
+  // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
+  assert.equal(keys.length, 1551);
+  assert.equal(SOCIAL.counts.x, 1493);
+  assert.equal(SOCIAL.counts.instagram, 795);
+  assert.equal(SOCIAL.counts.youtube, 801);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);

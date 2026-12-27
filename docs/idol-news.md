@@ -3,13 +3,12 @@
 2026-12-28 세나님 지시("오시스테에 아이돌 관련 뉴스를 붙여라 · 기본적으로 시스템도 토큰 0으로 운영").
 `scripts/fetch_idol_news.py` 가 공개 RSS/Atom 피드만 읽어 `data/idol_news.json` 을 만들고,
 `.github/workflows/update-idol-news.yml` 이 3시간마다(`cron: 0 */3 * * *`) 돌린다.
-LLM 요약·번역·유료 API 없음. 소스는 실측 200 OK 인 8곳. 기사 제목·요약은 일본어 원문 그대로 보여 준다.
+LLM 요약·번역·유료 API 없음. 소스는 실측 200 OK 인 7곳(2026-12-28 아이미 T-388 법무 감수로 IDOL REPORT.com 제외). 기사 제목·요약은 일본어 원문 그대로 보여 준다.
 
 ## 소스 (정식 공개 RSS/Atom 만 · 2026-12-28 robots.txt/공개 여부 확인)
 
 | 매체 | 피드 URL | 성격 | robots.txt / 공개 여부 |
 |---|---|---|---|
-| IDOL REPORT.com | `https://idol-report.com/feed/` | 아이돌 전문 | `User-agent: *` /wp-admin·관리 파일만 차단 → 피드 허용 |
 | GIRLS特区!! | `https://www.girlstokku.jp/rss.xml` | 여성 아티스트·아이돌 전문 | `Allow: /` · robots 주석에 `RSS feed: https://www.girlstokku.jp/rss.xml` 공식 안내 |
 | GirlsNews | `https://girlsnews.tv/feed/` | 가희 엔터테인먼트 | /wp-admin·일부 json만 차단 → 허용 |
 | ORICON NEWS 芸能 | `https://assets.wor.jp/rss/rdf/oricon/entertainment.rdf` | 연예(일반) | ORICON 이 배포하는 공식 RSS(RDF). `www.oricon.co.jp` 는 Cloudflare 로 robots.txt 조회 불가 |

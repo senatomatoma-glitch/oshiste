@@ -550,16 +550,14 @@ def parse_official_site(html: str, url: str):
 # 2) TuneCore Japan — /artists?keyword=<이름> 검색(artistList) → norm_name 완전 일치 후보 → 아티스트 페이지.
 #    아티스트 페이지 JSON: profileJa · mainImage(서명 URL) · members · sns · genreJa · nameKana.
 #    동명 오매칭 차단: 후보의 SNS 핸들이 팀이 이미 아는 핸들(team_social · 기존 links)과 겹칠 때만 채택.
-# 3) liveidol.blog(地下アイドル戦線) — /group-profile/ 목록(그룹명→URL)에서 정확 일치하는 그룹만 그룹 페이지 파싱.
-#    그룹 사진(og:image) · グループ概要(소개글) · 활동거점 · 멤버 이름·X · 공식 X.
-# 4) lit.link — idolgenba의 公式サイト가 링크허브이거나, 아는 X/Instagram 핸들의 슬러그(lit.link/<handle>)로 찾고,
+# 3) lit.link — idolgenba의 公式サイト가 링크허브이거나, 아는 X/Instagram 핸들의 슬러그(lit.link/<handle>)로 찾고,
 #    페이지 안에 아는 핸들이 있을 때만 채택. og:image는 lit.link 템플릿이라 그룹 사진으로 쓰지 않는다.
 # (PassMarket은 서비스 종료·리다이렉트로 수집 대상에서 제외. teapawt.org는 2026-12-28 Cloudflare 429 챌린지로 보류.)
+# (2026-12-28 아이미 T-388 법무 감수: liveidol.blog는 수익화 도감 사이트라 자동 수집기에서 제외 — 재도입 금지.
+#  idol-report.com도 약관상 자동 수집 금지로 이 수집기에서는 사용하지 않는다.)
 
 IDOLGENBA_BASE = "https://idolgenba.com"
 TUNECORE_ARTISTS_URL = "https://www.tunecore.co.jp/artists"
-LIVEIDOL_BASE = "https://liveidol.blog"
-LIVEIDOL_LIST_URL = "https://liveidol.blog/group-profile/"
 LITLINK_BASE = "https://lit.link"
 
 
@@ -785,54 +783,6 @@ def parse_tunecore_artist(html: str):
             "genreJa": obj.get("genreJa") or "", "members": mem, "sns": sns, "image": img}
 
 
-# --- liveidol.blog (地下アイドル戦線) ----------------------------------------------
-
-def parse_liveidol_group_list(html: str):
-    """/group-profile/ 목록 → {norm_name(그룹명): {name, url}}."""
-    out = {}
-    for m in re.finditer(r'<li class="grp-profile-item"[^>]*>\s*<a class="grp-profile-card" href="(/group-profile/[^"/]+/)"[^>]*>.*?<span class="grp-profile-name">(.*?)</span>',
-                         html or "", re.S):
-        href, nm = m.group(1), unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
-        if nm:
-            out.setdefault(norm_name(nm), {"name": nm, "url": LIVEIDOL_BASE + href})
-    return out
-
-
-def parse_liveidol_group(html: str):
-    """liveidol.blog 그룹 프로필 → ogImage·bio·base·members([{name,xUrl}])·x."""
-    out = {"ogImage": _meta(html, "og:image"), "bio": "", "base": "", "members": [], "x": ""}
-    m = re.search(r'id="profile-overview".*?<div class="mi-box"[^>]*>(.*?)</div>', html or "", re.S)
-    if m:
-        out["bio"] = clean_text(m.group(1).replace("<br", " <br"), 600)
-
-    def _th(label):
-        mm = re.search(r"<th[^>]*>\s*" + re.escape(label) + r"\s*</th>\s*<td[^>]*>(.*?)</td>", html or "", re.S)
-        if not mm:
-            return "", ""
-        inner = mm.group(1)
-        href = re.search(r'href="([^"]+)"', inner)
-        return clean_text(inner, 120), (unescape(href.group(1)) if href else "")
-
-    base, _ = _th("活動拠点")
-    out["base"] = base
-    _, xurl = _th("Xアカウント")
-    xm = re.search(r"(?:x|twitter)\.com/([A-Za-z0-9_]{2,30})", xurl or "")
-    if xm:
-        out["x"] = f"https://x.com/{xm.group(1)}"
-    heads = list(re.finditer(r'<h3 id="imi-mem-(\d+)"[^>]*>(.*?)</h3>', html or "", re.S))
-    for i, hm in enumerate(heads):
-        nm = clean_text(hm.group(2), 60)
-        end = heads[i + 1].start() if i + 1 < len(heads) else hm.end() + 4000
-        blk = (html or "")[hm.end():end]
-        mx = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]{2,30})", blk)
-        item = {"name": nm}
-        if mx and mx.group(1).lower() not in _SOCIAL_BAD:
-            item["xUrl"] = f"https://x.com/{mx.group(1)}"
-        if nm:
-            out["members"].append(item)
-    return out
-
-
 # --- lit.link --------------------------------------------------------------------
 
 def parse_litlink_page(html: str):
@@ -847,9 +797,9 @@ def parse_litlink_page(html: str):
     return {"title": title, "description": desc, "handles": collect_social_handles(html or "")}
 
 
-# 새 소스가 채운 bioJa의 우선순위(높을수록 선호): idolgenba templated 1 < lit.link 2 < TuneCore 3 < liveidol.blog 4
+# 새 소스가 채운 bioJa의 우선순위(높을수록 선호): idolgenba templated 1 < lit.link 2 < TuneCore 3
 # idolwatch·공식사이트 등 기존 소스(rank 99)의 bio는 새 소스가 덮어쓰지 않는다.
-_NEW_BIO_RANK = {"idolgenba.com": 1, "lit.link": 2, "tunecore.co.jp": 3, "liveidol.blog": 4}
+_NEW_BIO_RANK = {"idolgenba.com": 1, "lit.link": 2, "tunecore.co.jp": 3}
 
 
 def _new_bio_rank(result) -> int:
@@ -948,13 +898,12 @@ class Sync:
         self.manual_sources_path = os.path.join(self.out_dir, "manual_sources.json")
         self.manual_sources = read_json(self.manual_sources_path, {}) or {}
 
-        # 2026-12-28 새 소스용: idolgenba 그룹 페이지는 HTML이 1MB를 넘고(멤버 RSC payload가 400KB 뒤),
-        # liveidol.blog 목록도 470KB라 기본 450KB 상한으로는 잘린다 → 이 실행에서는 상한을 올린다.
+        # 2026-12-28 새 소스용: idolgenba 그룹 페이지는 HTML이 1MB를 넘고(멤버 RSC payload가 400KB 뒤)라
+        # 기본 450KB 상한으로는 잘린다 → 이 실행에서는 상한을 올린다.
         self.fetcher.max_html = max(getattr(self.fetcher, "max_html", 0), 2_500_000)
         data_dir = os.path.dirname(self.teams_path)
         self.team_social = (read_json(os.path.join(data_dir, "team_social.json"), {}) or {}).get("teams") or {}
         self.ig_event_index = self._build_idolgenba_index(data_dir)
-        self._liveidol_index_cache = None
         self._apply_translations()
 
     def _build_idolgenba_index(self, data_dir):
@@ -1127,7 +1076,7 @@ class Sync:
         rest.sort(key=lambda x: (-int(x.get("eventCount") or 0), str(x.get("name", ""))))
         ordered = pinned + rest
         if getattr(self.args, "new_source_rescan", False):
-            # 2026-12-28 새 소스(idolgenba 역추적·TuneCore·liveidol.blog·lit.link)를 아직 안 돌린
+            # 2026-12-28 새 소스(idolgenba 역추적·TuneCore·lit.link)를 아직 안 돌린
             # 빈 팀만 공연 많은 순으로(쿨다운 무시, 별칭 전용 행은 제외). 끝난 팀은 newSourcesSearchedAt이 남는다.
             fresh = [t for t in rest if not t.get("aliasOf")
                      and not (self.state["teams"].get(norm_name(t.get("name", ""))) or {}).get("newSourcesSearchedAt")]
@@ -1172,7 +1121,7 @@ class Sync:
             # 결과 카드 0건 → 구두점·공백 제거 검색어로 재시도
         return {"status": "none", "query": queries[-1] if queries else "", "resultCount": 0, "queries": queries}
 
-    # -- 새 공개 소스 (2026-12-28): idolgenba · TuneCore · liveidol.blog · lit.link ----
+    # -- 새 공개 소스 (2026-12-28): idolgenba · TuneCore · lit.link ----
     def _known_handles(self, key: str, links=None):
         """팀이 이미 아는 SNS 핸들 토큰 집합(기존 links + team_social). 동명 오매칭 차단용."""
         out = set()
@@ -1247,25 +1196,6 @@ class Sync:
         return {"status": "matched", "url": best["page"], "artistId": best["cand"]["id"],
                 "data": best["data"], "overlap": best["overlap"],
                 "candidateIds": [c["id"] for c in cands]}
-
-    def _liveidol_index(self):
-        if self._liveidol_index_cache is None:
-            self._liveidol_index_cache = {}
-            r = self.fetcher.get(LIVEIDOL_LIST_URL, want="html")
-            if r.get("ok"):
-                self._liveidol_index_cache = parse_liveidol_group_list(r.get("content") or "")
-        return self._liveidol_index_cache
-
-    def liveidol_lookup(self, name: str):
-        """liveidol.blog /group-profile/ 목록에서 norm_name 완전 일치하는 그룹만 페이지 파싱."""
-        idx = self._liveidol_index()
-        hit = idx.get(norm_name(name))
-        if not hit:
-            return {"status": "none"}
-        r = self.fetcher.get(hit["url"], want="html")
-        if not r.get("ok"):
-            return {"status": "error", "url": hit["url"], "error": r.get("error")}
-        return {"status": "matched", "url": hit["url"], "group": parse_liveidol_group(r.get("content") or "")}
 
     def litlink_lookup(self, name: str, links, key: str):
         """lit.link 링크허브 — ① idolgenba 공식 링크가 lit.link ② 아는 핸들의 lit.link/<handle>.
@@ -1424,7 +1354,7 @@ class Sync:
                 result["_members"] = mem
                 result["memberCount"] = iw.get("memberCount") or len(mem)
 
-        # 2.5) 새 공개 소스 (2026-12-28) — idolgenba 역추적 · TuneCore · liveidol.blog · lit.link
+        # 2.5) 새 공개 소스 (2026-12-28) — idolgenba 역추적 · TuneCore · lit.link
         nsrc = {}
         if getattr(self.args, "idolgenba_lookup", True):
             ig = self.idolgenba_lookup(name)
@@ -1477,31 +1407,6 @@ class Sync:
                         links.setdefault(k_dst, cu)
             elif tc["status"] == "error":
                 status["errors"].append(f"tunecore:{tc.get('error')}")
-
-        if getattr(self.args, "liveidol_lookup", True):
-            li = self.liveidol_lookup(name)
-            nsrc["liveidol"] = {"status": li.get("status")}
-            if li.get("url"):
-                nsrc["liveidol"]["url"] = li["url"]
-            if li["status"] == "matched":
-                g = li["group"]
-                sources.append("liveidol.blog")
-                evidence.append(f"liveidol.blog {li['url']}")
-                if g.get("ogImage"):
-                    result.setdefault("_photoCandidates", []).append(("liveidol_og", g["ogImage"], li["url"]))
-                if (not result.get("bioJa") or _new_bio_rank(result) < 4) and g.get("bio") and not has_ko(g["bio"]):
-                    result["bioJa"] = g["bio"]
-                    result["bioJaSource"] = li["url"]
-                if not result.get("base") and g.get("base"):
-                    br = g["base"]
-                    result["base"] = re.sub(r"(都|府|県)$", "", br).strip() or br
-                    result["baseKo"] = pref_ko(br) or pref_ko(result["base"])
-                if g.get("x"):
-                    links.setdefault("x", g["x"])
-                if g.get("members") and not result.get("_members"):
-                    result["_members"] = [m for m in g["members"] if m.get("name")]
-            elif li["status"] == "error":
-                status["errors"].append(f"liveidol:{li.get('error')}")
 
         if getattr(self.args, "litlink_lookup", True):
             ll = self.litlink_lookup(name, links, key)
@@ -1764,7 +1669,7 @@ class Sync:
         return {}
 
     def _new_source_state_fields(self, key: str, prof: dict):
-        """새 소스(idolgenba·TuneCore·liveidol·lit.link) 진행 표시 — 완료 팀은 newSourcesSearchedAt.
+        """새 소스(idolgenba·TuneCore·lit.link) 진행 표시 — 완료 팀은 newSourcesSearchedAt.
 
         결과가 전부 error면 표시하지 않아 다음 배치에서 재시도한다.
         """
@@ -1988,12 +1893,10 @@ def main(argv=None):
                     help="기존 idolgenba 이벤트 detailUrl → 그룹 페이지 역추적(기본 켜짐)")
     ap.add_argument("--tunecore-lookup", action=argparse.BooleanOptionalAction, default=True,
                     help="TuneCore Japan 이름 검색+아티스트 페이지(핸들 일치 확인, 기본 켜짐)")
-    ap.add_argument("--liveidol-lookup", action=argparse.BooleanOptionalAction, default=True,
-                    help="liveidol.blog 그룹 프로필(목록 정확 일치, 기본 켜짐)")
     ap.add_argument("--litlink-lookup", action=argparse.BooleanOptionalAction, default=True,
                     help="lit.link 링크허브(공식 링크 또는 아는 핸들 슬러그, 기본 켜짐)")
     ap.add_argument("--new-source-rescan", action="store_true",
-                    help="새 소스(idolgenba·TuneCore·liveidol·lit.link)를 아직 안 돌린 빈 팀만 공연 많은 순(쿨다운 무시, --limit과 함께)")
+                    help="새 소스(idolgenba·TuneCore·lit.link)를 아직 안 돌린 빈 팀만 공연 많은 순(쿨다운 무시, --limit과 함께)")
     ap.add_argument("--links-only", action="store_true")
     ap.add_argument("--profiles-only", action="store_true")
     ap.add_argument("--status", action="store_true", help="진행 현황만 출력")
