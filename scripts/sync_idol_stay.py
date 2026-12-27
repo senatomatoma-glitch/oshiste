@@ -5478,6 +5478,66 @@ def sort_events_for_list(events: list) -> list:
     return sorted([e for e in (events or []) if isinstance(e, dict)], key=event_list_sort_key)
 
 
+# T-362 #15/#16 — 포털·라이브하우스 캐시에 예전 로직으로 저장된 KO 라벨·당일권 안내문을
+# 캐시가 새로 수집되기를 기다리지 않고 JA 원문에서 매 동기화마다 다시 만든다.
+_WALKIN_NOTE_KO_FIXED = {
+    "ADV/DOOR": "예매·당일권 있음",
+    "前売→当日": "당일권 있음",
+    "当日料金": "당일권 있음",
+    "当日券あり": "당일권 있음",
+    "当日券なし": "당일권 없음",
+    "前売のみ": "사전 판매만",
+    "事前予約のみ": "사전 예약만",
+    "完全予約制": "완전 예약제",
+    "全席予約制": "전석 예약제",
+    "SOLD OUT": "매진",
+    "完売": "매진",
+}
+
+
+def walkin_note_ko_from_ja(note_ja: str) -> str:
+    """walkInNoteJa(공식 근거 문구) → KO 안내문. 모르는 형태면 빈 문자열."""
+    ja = str(note_ja or "").strip()
+    if not ja:
+        return ""
+    if ja in _WALKIN_NOTE_KO_FIXED:
+        return _WALKIN_NOTE_KO_FIXED[ja]
+    m = re.match(r"^当日券\s*\+\s*¥([\d,]+)$", ja)
+    if m:
+        return "당일권 +¥%s" % m.group(1)
+    m = re.match(r"^当日券\s*¥([\d,]+)$", ja)
+    if m:
+        return "당일권 ¥%s" % m.group(1)
+    return ""
+
+
+def refresh_event_ko_fields(events: list) -> int:
+    """ticketSales.labelKo · walkInNoteKo 를 JA 원문 기준으로 다시 계산한다."""
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        sales = ev.get("ticketSales")
+        if isinstance(sales, list):
+            for s in sales:
+                if not isinstance(s, dict):
+                    continue
+                lja = str(s.get("labelJa") or "").strip()
+                if not lja:
+                    continue
+                new = extra_sources.ticket_sales_label_ko(lja, str(s.get("kind") or ""))
+                if new and new != s.get("labelKo"):
+                    s["labelKo"] = new
+                    changed += 1
+        nja = str(ev.get("walkInNoteJa") or "").strip()
+        if nja:
+            nko = walkin_note_ko_from_ja(nja)
+            if nko and nko != ev.get("walkInNoteKo"):
+                ev["walkInNoteKo"] = nko
+                changed += 1
+    return changed
+
+
 def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = None) -> dict:
     """planner.html 용 경량 이벤트 색인(공개 정보만).
 
@@ -6137,6 +6197,9 @@ def main(argv=None) -> int:
                 print("IDOL_WALKIN price_notes=%d" % filled)
             except Exception as exc:  # noqa: BLE001
                 print("IDOL_WALKIN error %s" % type(exc).__name__)
+
+        # T-362 — 캐시의 옛 KO 라벨(좌석 등급 소실·ADV/DOOR)도 JA 원문에서 다시 만든다.
+        print("IDOL_KO_REFRESH changed=%d" % refresh_event_ko_fields(events))
 
         # Airbnb 숙소 검색어 정규화 — 오사카 난바 연계는 그대로, 오사카 밖 원정은 그 공연 도시·회장 권역으로.
         for ev in events:

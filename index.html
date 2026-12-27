@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <script src="assets/lang-detect.js?v=20261226"></script>
   <title>오시스테 — 공연 일정으로 이동</title>
   <meta name="robots" content="index,follow">
   <meta http-equiv="refresh" content="0; url=idol-stay.html">
@@ -48,7 +49,22 @@
       box-shadow: 0 10px 22px rgba(196,61,104,.22); margin-bottom: 10px; }
     .go.ja { color: var(--ink); background: linear-gradient(135deg, var(--mint), #D9F7EC); box-shadow: 0 8px 18px rgba(60,150,120,.16); }
     .go:focus-visible { outline: 3px solid #7FD7BE; outline-offset: 2px; }
+    /* T-362 #27 — 루트 화면에 한/일을 동시에 병기하지 않는다. html[data-lang] 에 맞는 한쪽만 보인다. */
+    html[data-lang="ko"] [data-only="ja"], html[data-lang="ja"] [data-only="ko"] { display: none !important; }
   </style>
+  <script>
+    (function () {
+      var lang = (window.OshisteLang && window.OshisteLang.detect) ? window.OshisteLang.detect() : "ko";
+      if (lang !== "ja") lang = "ko";
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("data-lang", lang);
+      document.title = lang === "ja" ? "推しステ — 公演スケジュールへ移動" : "오시스테 — 공연 일정으로 이동";
+      // 목적지(idol-stay.html)에도 같은 언어를 들고 간다.
+      var dest = "idol-stay.html?lang=" + lang;
+      var m = document.querySelector('meta[http-equiv="refresh"]');
+      if (m) m.setAttribute("content", "0; url=" + dest);
+    })();
+  </script>
   <!-- OSHISTE_STATIC_JSONLD_START:index -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/#webpage","url":"https://oshiste.com/","name":"오시스테 — 공연 일정으로 이동","description":"오시스테 — 오사카·간사이 아이돌 공연 일정과 난바 숙소를 한눈에. 공연 캘린더로 바로 이동합니다.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"}}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:index -->
@@ -65,10 +81,19 @@
 <body>
   <main>
     <img class="mark" src="assets/oshiste-mark.png" alt="오시스테">
-    <h1 lang="ko">오시스테</h1>
-    <p lang="ja">推しステの公演スケジュールへ移動します。</p>
-    <a class="go" href="idol-stay.html" lang="ko">오시스테 공연 일정 보러 가기 →</a>
-    <a class="go ja" href="idol-stay.html" lang="ja">推しステ 公演スケジュールを見る →</a>
+    <h1><span data-only="ko" lang="ko">오시스테</span><span data-only="ja" lang="ja">推しステ</span></h1>
+    <p><span data-only="ko" lang="ko">오시스테 공연 일정으로 이동합니다.</span><span data-only="ja" lang="ja">推しステの公演スケジュールへ移動します。</span></p>
+    <a class="go" href="idol-stay.html" lang="ko" data-only="ko">오시스테 공연 일정 보러 가기 →</a>
+    <a class="go ja" href="idol-stay.html" lang="ja" data-only="ja">推しステ 公演スケジュールを見る →</a>
   </main>
+  <script>
+    (function () {
+      var lang = document.documentElement.getAttribute("data-lang") === "ja" ? "ja" : "ko";
+      var dest = "idol-stay.html?lang=" + lang;
+      document.querySelectorAll("a.go").forEach(function (a) { a.setAttribute("href", dest); });
+      var img = document.querySelector("img.mark");
+      if (img) img.setAttribute("alt", lang === "ja" ? "推しステ" : "오시스테");
+    })();
+  </script>
 </body>
 </html>
