@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-28T05:30:53+09:00",
+ "updatedAt": "2026-12-28T05:55:23+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -7009,7 +7009,7 @@
    "goodsPrices": []
   },
   "https://t-dv.com/popover_2026th": {
-   "fetchedAt": "2026-12-28T05:30:53+09:00",
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -7023,7 +7023,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-28T05:30:53+09:00",
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17038,7 +17038,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-28T05:30:53+09:00",
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -44828,6 +44828,970 @@
    "walkInNoteJa": "当日券 ¥3,500",
    "walkInNoteKo": "당일권 ¥3,500",
    "goodsPrices": []
+  },
+  "https://ticketdive.com/event/miuna-0214": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-30T22:00+09:00",
+   "saleEnd": "2027-02-13T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "鈴野みうな（販売開始から24時間はおひとり様1枠まで）",
+     "labelKo": "스즈노미우나(판매 카이시카라24시간하오히토리사마1와쿠마데)",
+     "kind": "first",
+     "start": "2026-12-30T22:00+09:00",
+     "end": "2027-02-13T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "gaSu0DX0YF5B629OW6T4"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "gaSu0DX0YF5B629OW6T4",
+     "date": "2027-02-14",
+     "name": "水道橋",
+     "open": "2027-02-14T03:55:00.000Z",
+     "start": "2027-02-14T04:00:00.000Z",
+     "venue": "水道橋"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/nefralise_lastlive": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-23T12:00+09:00",
+   "saleEnd": "2027-02-14T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-23T12:00+09:00",
+     "end": "2026-12-29T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "PqIhuJ5E4YyvLs5r25S3"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T21:00+09:00",
+     "end": "2027-02-14T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "PqIhuJ5E4YyvLs5r25S3"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "PqIhuJ5E4YyvLs5r25S3",
+     "date": "2027-02-15",
+     "name": "SHIBUYA DIVE",
+     "open": "2027-02-15T09:00:00.000Z",
+     "start": "2027-02-15T09:30:00.000Z",
+     "venue": "SHIBUYA DIVE"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/inbloom": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-04",
+   "saleStartEarliest": "2026-12-04T21:00+09:00",
+   "saleEnd": "2027-02-14T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-04T21:00+09:00",
+     "end": "2027-02-14T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "JodqYKGxexX5ytdVnwJ7"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-04T21:30+09:00",
+     "end": "2027-02-14T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "JodqYKGxexX5ytdVnwJ7"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-04T22:00+09:00",
+     "end": "2027-02-14T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "JodqYKGxexX5ytdVnwJ7"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "JodqYKGxexX5ytdVnwJ7",
+     "date": "2027-02-15",
+     "name": "Spotify O-EAST",
+     "open": "2027-02-15T09:00:00.000Z",
+     "start": "2027-02-15T10:00:00.000Z",
+     "venue": "Spotify O-EAST"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/jkPAoj4WukzWjacyPrLJ": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-11-03",
+   "saleStartEarliest": "2026-11-03T22:30+09:00",
+   "saleEnd": "2027-02-15T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-03T22:30+09:00",
+     "end": "2027-01-16T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "I48uRMyZ6sHzg6tTq4kU"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-03T22:30+09:00",
+     "end": "2027-02-15T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "I48uRMyZ6sHzg6tTq4kU"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "I48uRMyZ6sHzg6tTq4kU",
+     "date": "2027-02-16",
+     "name": "白金高輪SELENE b2",
+     "open": "2027-02-16T09:15:00.000Z",
+     "start": "2027-02-16T10:00:00.000Z",
+     "venue": "白金高輪SELENE b2"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/solennel3rdoneman": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-02",
+   "saleStartEarliest": "2026-11-25T20:00+09:00",
+   "saleEnd": "2027-02-16T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "抽選販売",
+     "labelKo": "추첨 판매",
+     "kind": "lottery",
+     "start": "2026-11-25T20:00+09:00",
+     "end": "2026-11-30T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "OiXkdlnGKcBGU6kh4EpL"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-02T22:00+09:00",
+     "end": "2027-02-16T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "OiXkdlnGKcBGU6kh4EpL"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "OiXkdlnGKcBGU6kh4EpL",
+     "date": "2027-02-17",
+     "name": "代官山UNIT",
+     "open": "2027-02-17T09:30:00.000Z",
+     "start": "2027-02-17T10:15:00.000Z",
+     "venue": "代官山UNIT"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥10,000",
+   "walkInNoteKo": "당일권 ¥10,000",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/X91oB5Z94JsWDuWavwMU": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-11",
+   "saleStartEarliest": "2026-11-17T10:00+09:00",
+   "saleEnd": "2027-02-16T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "Aプレオーダー",
+     "labelKo": "A푸레오다",
+     "kind": "lottery",
+     "start": "2026-11-17T10:00+09:00",
+     "end": "2026-12-01T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "FBa1JUuzHKAjvqqXdOxr"
+     ]
+    },
+    {
+     "labelJa": "B一般販売",
+     "labelKo": "B일반 판매",
+     "kind": "first",
+     "start": "2026-12-11T10:00+09:00",
+     "end": "2027-02-16T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "FBa1JUuzHKAjvqqXdOxr"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "FBa1JUuzHKAjvqqXdOxr",
+     "date": "2027-02-17",
+     "name": "心斎橋SOMA",
+     "open": "2027-02-17T08:30:00.000Z",
+     "start": "2027-02-17T09:00:00.000Z",
+     "venue": "心斎橋SOMA"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/bar-10": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2027-01-18",
+   "saleStartEarliest": "2027-01-05T20:00+09:00",
+   "saleEnd": "2027-02-15T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選販売",
+     "labelKo": "선행 추첨 판매",
+     "kind": "lottery",
+     "start": "2027-01-05T20:00+09:00",
+     "end": "2027-01-12T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "lottery",
+     "stageIds": [
+      "6Y6R6QAZnZ5gngClw0ZH"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-18T20:00+09:00",
+     "end": "2027-02-15T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "6Y6R6QAZnZ5gngClw0ZH"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "6Y6R6QAZnZ5gngClw0ZH",
+     "date": "2027-02-19",
+     "name": "新宿ANTIKNOCK",
+     "open": "2027-02-19T08:00:00.000Z",
+     "start": "2027-02-19T08:30:00.000Z",
+     "venue": "新宿ANTIKNOCK"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/rorschach_inc_ACME": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-14",
+   "saleStartEarliest": "2026-12-06T21:00+09:00",
+   "saleEnd": "2027-02-26T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-06T21:00+09:00",
+     "end": "2026-12-13T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "Yr5DkMzPcoQoDoCdZIu0"
+     ]
+    },
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-06T21:00+09:00",
+     "end": "2026-12-13T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "NtjmcVIhNKQLD52SHEts"
+     ]
+    },
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-13T21:00+09:00",
+     "end": "2026-12-20T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "EyN6K4UDDJMeb4BVCZUg"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-14T10:00+09:00",
+     "end": "2027-02-19T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "Yr5DkMzPcoQoDoCdZIu0"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-14T11:00+09:00",
+     "end": "2027-02-20T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "NtjmcVIhNKQLD52SHEts"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-21T10:00+09:00",
+     "end": "2027-02-26T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "EyN6K4UDDJMeb4BVCZUg"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "Yr5DkMzPcoQoDoCdZIu0",
+     "date": "2027-02-20",
+     "name": "Rorschach.inc× ACME\"絶頂地底人\"in OSAKA",
+     "open": "2027-02-20T08:00:00.000Z",
+     "start": "2027-02-20T08:30:00.000Z",
+     "venue": "心斎橋CLAPPER"
+    },
+    {
+     "id": "NtjmcVIhNKQLD52SHEts",
+     "date": "2027-02-21",
+     "name": "Rorschach.inc× ACME\"絶頂地底人\"in NAGOYA",
+     "open": "2027-02-21T08:00:00.000Z",
+     "start": "2027-02-21T08:30:00.000Z",
+     "venue": "名古屋R.A.D"
+    },
+    {
+     "id": "EyN6K4UDDJMeb4BVCZUg",
+     "date": "2027-02-27",
+     "name": "Rorschach.inc× ACME\"絶頂地底人\"TOUR FINAL",
+     "open": "2027-02-27T08:00:00.000Z",
+     "start": "2027-02-27T08:30:00.000Z",
+     "venue": "巣鴨獅子王"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/IKKIandSHIORI": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-01",
+   "saleStartEarliest": "2026-12-01T22:00+09:00",
+   "saleEnd": "2027-02-28T23:30+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "昼・早割りチケット",
+     "labelKo": "낮·소와리티켓",
+     "kind": "first",
+     "start": "2026-12-01T22:00+09:00",
+     "end": "2027-01-31T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "DnGEGJo4PNU5SGdwajzv"
+     ]
+    },
+    {
+     "labelJa": "夜・早割りチケット",
+     "labelKo": "밤·소와리티켓",
+     "kind": "first",
+     "start": "2026-12-01T22:00+09:00",
+     "end": "2027-02-20T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "j7H1Ri9eAQotlXx5dqds"
+     ]
+    },
+    {
+     "labelJa": "応援チケット",
+     "labelKo": "오엔티켓",
+     "kind": "first",
+     "start": "2026-12-01T22:00+09:00",
+     "end": "2027-02-28T23:30+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "VoBFfTBsFvGDCY5XKWy3"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "DnGEGJo4PNU5SGdwajzv",
+     "date": "2027-02-21",
+     "name": "昼の部「私の歌を聴けぇえええッ！」",
+     "open": "2027-02-21T03:30:00.000Z",
+     "start": "2027-02-21T04:00:00.000Z",
+     "venue": "ライブカフェ 赤坂ロマン"
+    },
+    {
+     "id": "j7H1Ri9eAQotlXx5dqds",
+     "date": "2027-02-21",
+     "name": "夜の部「うたおうよ！たたかいのうたを」",
+     "open": "2027-02-21T08:00:00.000Z",
+     "start": "2027-02-21T08:30:00.000Z",
+     "venue": "ライブカフェ 赤坂ロマン"
+    },
+    {
+     "id": "VoBFfTBsFvGDCY5XKWy3",
+     "date": "2027-02-28",
+     "name": "応援チケット",
+     "open": "2027-02-28T14:00:00.000Z",
+     "start": "2027-02-28T14:30:00.000Z",
+     "venue": "赤坂ロマン"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/pAgmRGPofORf1F9sAYcr": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-11-20",
+   "saleStartEarliest": "2026-11-20T22:30+09:00",
+   "saleEnd": "2027-02-21T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-20T22:30+09:00",
+     "end": "2027-02-21T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "popwpTgCOm6tws3axN0o"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "popwpTgCOm6tws3axN0o",
+     "date": "2027-02-22",
+     "name": "吉祥寺NEPO",
+     "open": "2027-02-22T09:30:00.000Z",
+     "start": "2027-02-22T10:00:00.000Z",
+     "venue": "吉祥寺NEPO"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/zenryoku_tokyo": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-11-09",
+   "saleStartEarliest": "2026-11-09T22:00+09:00",
+   "saleEnd": "2027-02-22T18:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-09T22:00+09:00",
+     "end": "2027-02-22T13:00+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "88wnhrWEX8nGht9gnclv"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-09T22:00+09:00",
+     "end": "2027-02-22T18:00+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "qQdZBLpD16aFWYBy6skC"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "88wnhrWEX8nGht9gnclv",
+     "date": "2027-02-22",
+     "name": " 2027年2月22日（月） 東京 Day いつだって青い春。東名阪ツアー『全力疾走！』",
+     "open": "2027-02-22T04:00:00.000Z",
+     "start": "2027-02-22T04:30:00.000Z",
+     "venue": "新宿ReNY"
+    },
+    {
+     "id": "qQdZBLpD16aFWYBy6skC",
+     "date": "2027-02-22",
+     "name": " 2027年2月22日（月） 東京 Night いつだって青い春。東名阪ツアー『全力疾走！』",
+     "open": "2027-02-22T09:00:00.000Z",
+     "start": "2027-02-22T09:30:00.000Z",
+     "venue": "いつだって青い春。"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/nekofes2927": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-18",
+   "saleStartEarliest": "2026-12-07T21:00+09:00",
+   "saleEnd": "2027-02-22T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-07T21:00+09:00",
+     "end": "2026-12-13T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "1hvV2dsU4l3WCOSA9Z9Y"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-18T21:00+09:00",
+     "end": "2027-02-22T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "1hvV2dsU4l3WCOSA9Z9Y"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "1hvV2dsU4l3WCOSA9Z9Y",
+     "date": "2027-02-23",
+     "name": "Spotify O-CREST",
+     "open": "2027-02-23T01:00:00.000Z",
+     "start": "2027-02-23T01:30:00.000Z",
+     "venue": "Spotify O-CREST"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/cL1CDjzaByZCrqse9Wri": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-11-02",
+   "saleStartEarliest": "2026-11-02T21:00+09:00",
+   "saleEnd": "2027-02-22T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般 Sチケット",
+     "labelKo": "일반 S티켓",
+     "kind": "first",
+     "start": "2026-11-02T21:00+09:00",
+     "end": "2027-02-22T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "ngQs6gEZVdEbC304zrHx"
+     ]
+    },
+    {
+     "labelJa": "一般 Aチケット",
+     "labelKo": "일반 A티켓",
+     "kind": "first",
+     "start": "2026-11-03T20:00+09:00",
+     "end": "2027-02-22T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "ngQs6gEZVdEbC304zrHx"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "ngQs6gEZVdEbC304zrHx",
+     "date": "2027-02-23",
+     "name": "赤羽ReNY alpha",
+     "open": "2027-02-23T07:45:00.000Z",
+     "start": "2027-02-23T08:30:00.000Z",
+     "venue": "赤羽ReNY alpha"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/Yukino_birthdayfand2027": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-11",
+   "saleStartEarliest": "2026-12-11T21:00+09:00",
+   "saleEnd": "2027-01-11T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "宮下ゆきの生誕クラウドファンディング",
+     "labelKo": "미야시타유키노생탄쿠라우도판딘구",
+     "kind": "first",
+     "start": "2026-12-11T21:00+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "hJcKqJN2J9X5Vxe88pNA"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "hJcKqJN2J9X5Vxe88pNA",
+     "date": "2027-02-23",
+     "name": "Spotify O-nest",
+     "open": "2027-02-22T15:00:00.000Z",
+     "start": "2027-02-22T15:00:00.000Z",
+     "venue": "Spotify O-nest"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://t-dv.com/zGlYkhkSuTc6XrEO0tUp": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "",
+   "saleStartEarliest": "2026-12-19T15:00+09:00",
+   "saleEnd": "2027-01-01T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-19T15:00+09:00",
+     "end": "2026-12-27T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "OwDNUdgYQKjYqFoj2VO9"
+     ]
+    },
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-19T15:00+09:00",
+     "end": "2026-12-27T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "Adg5gsiceey9gPzWvDd8"
+     ]
+    },
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-24T20:00+09:00",
+     "end": "2027-01-01T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "EVlBGPprQRUPzuFmoYCr"
+     ]
+    },
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-24T20:00+09:00",
+     "end": "2027-01-01T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "Km2wLaZOu1sJn97K2Y8m"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "OwDNUdgYQKjYqFoj2VO9",
+     "date": "2027-02-01",
+     "name": "“SITUASION STORE TOUR FOR CLUB CITTA’” ",
+     "open": "2027-02-01T09:30:00.000Z",
+     "start": "2027-02-01T10:00:00.000Z",
+     "venue": "Shibuya Milkyway"
+    },
+    {
+     "id": "Adg5gsiceey9gPzWvDd8",
+     "date": "2027-02-10",
+     "name": "“SITUASION STORE TOUR FOR CLUB CITTA’” ",
+     "open": "2027-02-10T09:30:00.000Z",
+     "start": "2027-02-10T10:00:00.000Z",
+     "venue": "SHIBUYA RING"
+    },
+    {
+     "id": "EVlBGPprQRUPzuFmoYCr",
+     "date": "2027-02-24",
+     "name": "“SITUASION STORE TOUR FOR CLUB CITTA’” ",
+     "open": "2027-02-24T09:30:00.000Z",
+     "start": "2027-02-24T10:00:00.000Z",
+     "venue": "SHIBUYA DESEO"
+    },
+    {
+     "id": "Km2wLaZOu1sJn97K2Y8m",
+     "date": "2027-03-09",
+     "name": "“SITUASION STORE TOUR FOR CLUB CITTA’” ",
+     "open": "2027-03-09T09:30:00.000Z",
+     "start": "2027-03-09T10:00:00.000Z",
+     "venue": "SHIBUYA DESEO"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/What-at-lazz-3rd-EP-HEART-Release-Tour-20270226": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-12",
+   "saleStartEarliest": "2026-12-12T21:00+09:00",
+   "saleEnd": "2027-02-26T17:30+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-12T21:00+09:00",
+     "end": "2027-02-26T17:30+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "cxdvyoBXnWgwjLLXZREE"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "cxdvyoBXnWgwjLLXZREE",
+     "date": "2027-02-26",
+     "name": "Zirco Tokyo",
+     "open": "2027-02-26T08:00:00.000Z",
+     "start": "2027-02-26T08:30:00.000Z",
+     "venue": "Zirco Tokyo"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥3,500",
+   "walkInNoteKo": "당일권 ¥3,500",
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/rinaaiuchimeetandgreet44": {
+   "fetchedAt": "2026-12-28T05:55:23+09:00",
+   "saleStart": "2026-12-28",
+   "saleStartEarliest": "2026-12-28T18:00+09:00",
+   "saleEnd": "2027-02-25T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-28T18:00+09:00",
+     "end": "2027-02-25T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "gwHlmuXMe1MEHQNPoUcE"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "gwHlmuXMe1MEHQNPoUcE",
+     "date": "2027-02-26",
+     "name": "SHIBUYA RING",
+     "open": "2027-02-26T10:00:00.000Z",
+     "start": "2027-02-26T10:30:00.000Z",
+     "venue": "渋谷Ring"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "goodsPrices": [
+    {
+     "labelJa": "ツーショットチェキ",
+     "labelKo": "2샷 체키",
+     "priceJpy": 3000
+    },
+    {
+     "labelJa": "ランダムチェキ",
+     "labelKo": "랜덤 체키",
+     "priceJpy": 1500
+    }
+   ]
   }
  }
 }
