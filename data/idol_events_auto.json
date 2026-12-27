@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T05:20:41+09:00",
+ "generatedAt": "2026-12-28T05:30:53+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,8 +142,8 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 104,
-  "pages_failed": 0,
+  "pages_ok": 102,
+  "pages_failed": 2,
   "pages_missing": 2,
   "entries": 840,
   "kept": 329,
@@ -156,7 +156,10 @@
   "detail_failed": 0,
   "keyword_filtered": 383,
   "skipped": [],
-  "errors": []
+  "errors": [
+   "marz 2027-03 URLError",
+   "marz 2027-04 URLError"
+  ]
  },
  "events": [
   {
@@ -19082,6 +19085,26 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-11-24",
+   "ticketSales": [
+    {
+     "labelJa": "最前確約チケット(Claire♡Dolls枠のみ/サイン･メッセージ入りTシャツ付き)",
+     "labelKo": "사이젠카쿠약티켓 (Claire♡Dolls와쿠만 /사인·멧세지이리T셔츠 포함)",
+     "kind": "first",
+     "start": "2026-11-24T22:00+09:00",
+     "end": "2027-02-10T18:30+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般チケット",
+     "labelKo": "일반 티켓",
+     "kind": "first",
+     "start": "2026-11-24T22:30+09:00",
+     "end": "2027-02-10T18:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-02-10T18:30+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 +¥500",
    "walkInNoteKo": "당일권 +¥500",
@@ -19191,6 +19214,27 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-08-13",
+   "ticketSales": [
+    {
+     "labelJa": "【東京公演・一般抽選】各日SPチケット受付",
+     "labelKo": "【도쿄 공연·일반 추첨】각니치SP티켓 접수",
+     "kind": "lottery",
+     "start": "2026-08-08T22:05+09:00",
+     "end": "2026-08-13T13:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "【東京】一般Aチケット受付",
+     "labelKo": "【도쿄】일반 A티켓 접수",
+     "kind": "first",
+     "start": "2026-08-13T20:00+09:00",
+     "end": "2027-02-10T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-02-10T23:59+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -19487,6 +19531,18 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-02",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-02T20:00+09:00",
+     "end": "2027-02-12T18:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-02-12T18:30+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3,500",
    "walkInNoteKo": "당일권 ¥3,500",
