@@ -366,6 +366,80 @@ def parse_idolwatch_group(html: str):
     return out
 
 
+# --------------------------------------------------------------------------- idolwatch 이름 검색
+# contacts.csv에 근거URL(idolwatch 그룹 페이지)이 없는 팀은 idolwatch.jp "이름 검색"으로
+# 그룹 페이지를 찾는다. 결과 카드의 팀명을 norm_name으로 완전 일치할 때만 채택(동명 복수는 보류).
+
+IDOLWATCH_SEARCH_URL = "https://idolwatch.jp/search"
+_GENERIC_OG_BASENAMES = ("ogp.webp", "ogp.jpg", "ogp.jpeg", "ogp.png",
+                         "og-image.webp", "og-image.jpg", "og-image.png")
+
+
+def is_generic_og_image(url: str) -> bool:
+    """idolwatch 범용 OGP 이미지(ogp.webp 등, 1200×600)인지 — 그룹 사진 후보에서 제외한다."""
+    try:
+        u = urllib.parse.urlsplit(url or "")
+    except Exception:  # noqa: BLE001
+        return False
+    base = os.path.basename(u.path or "").lower()
+    return (u.netloc or "").lower().endswith("idolwatch.jp") and base in _GENERIC_OG_BASENAMES
+
+
+def idolwatch_query_variants(name: str):
+    """idolwatch 검색어 후보: 1) 원문 그대로, 2) 구두점·공백 제거(NFKC) 재시도.
+
+    예: MyDearDarlin’ → (원문 0건) → MyDearDarlin / My Dresscode → (원문 0건) → MyDresscode
+    """
+    raw = re.sub(r"\s+", " ", str(name or "").strip())
+    out = [raw] if raw else []
+    compact = re.sub(r"[^\w]", "", unicodedata.normalize("NFKC", raw)).strip("_")
+    if compact and compact not in out:
+        out.append(compact)
+    return out
+
+
+def parse_idolwatch_search(html: str):
+    """idolwatch /search?idol_q=..&idol_type=group 결과 카드 → [{url, groupId, name, meta}].
+
+    카드: <a class="iw-s-item is-group" href="https://idolwatch.jp/group/<id>">…<b>팀명</b><small>지역・N人|N人</small></a>
+    """
+    items = []
+    for am in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html or "", re.S | re.I):
+        attrs, inner = am.group(1), am.group(2)
+        if "iw-s-item" not in attrs:
+            continue
+        hm = re.search(r'href=["\']([^"\']+)["\']', attrs)
+        if not hm:
+            continue
+        um = re.match(r"(?:https?://idolwatch\.jp)?/group/(\d+)", unescape(hm.group(1)).strip())
+        if not um:
+            continue
+        bm = re.search(r"<b[^>]*>(.*?)</b>", inner, re.S)
+        sm = re.search(r"<small[^>]*>(.*?)</small>", inner, re.S)
+        card_name = clean_text(bm.group(1), 120) if bm else ""
+        meta = clean_text(sm.group(1), 60) if sm else ""
+        if not card_name:
+            continue
+        items.append({"url": f"https://idolwatch.jp/group/{um.group(1)}", "groupId": um.group(1),
+                      "name": card_name, "meta": meta})
+    return items
+
+
+def pick_idolwatch_match(items, name: str):
+    """결과 카드 중 norm_name 완전 일치만 채택. 일치 0건 → none, 서로 다른 그룹 2개 이상 → ambiguous(보류)."""
+    key = norm_name(name)
+    exact = {}
+    for it in (items or []):
+        if key and norm_name(it.get("name", "")) == key:
+            exact.setdefault(it.get("groupId") or it.get("url") or "", it)
+    cands = list(exact.values())
+    if not cands:
+        return {"status": "none", "match": None, "candidates": []}
+    if len(cands) > 1:
+        return {"status": "ambiguous", "match": None, "candidates": cands}
+    return {"status": "matched", "match": cands[0], "candidates": cands}
+
+
 LINK_HUB_HOSTS = ("lit.link", "linktr.ee", "lnk.to", "linktr.ee", "beacons.ai", "potofu.me",
                   "t.co", "linkmix.co", "openlink.jp", "profilelinks.jp")
 NON_OFFICIAL_HOSTS = ("mora.jp", "music.apple.com", "open.spotify.com", "www.amazon.co.jp",
@@ -681,10 +755,46 @@ class Sync:
         rest = [t for t in cands if t.get("name") not in PINNED_TEAMS]
         rest.sort(key=lambda x: (-int(x.get("eventCount") or 0), str(x.get("name", ""))))
         ordered = pinned + rest
-        fresh = [t for t in ordered if self.args.force or not self._recently_attempted(norm_name(t.get("name", "")))]
+        if getattr(self.args, "idolwatch_rescan", False):
+            # idolwatch 이름 검색을 아직 해본 적 없는 빈 팀만 공연 많은 순으로 재시도(7일 쿨다운 무시).
+            # 한 번 검색한 팀은 idolwatchSearchedAt이 남아 다음 실행에서 건너뛰므로 잘라서 순차 진행된다.
+            fresh = [t for t in rest
+                     if not (self.state["teams"].get(norm_name(t.get("name", ""))) or {}).get("idolwatchSearchedAt")]
+        else:
+            fresh = [t for t in ordered if self.args.force or not self._recently_attempted(norm_name(t.get("name", "")))]
         if limit:
             fresh = fresh[:limit]
         return fresh
+
+    # -- idolwatch 이름 검색 -------------------------------------------------
+    def idolwatch_search(self, name: str):
+        """idolwatch.jp/search?idol_q=<이름>&idol_type=group → 그룹 페이지 1건.
+
+        원문 검색 0건이면 구두점·공백 제거 검색어로 1회 재시도. 결과 카드 팀명이 norm_name 완전 일치할 때만 채택,
+        동명 그룹이 2개 이상 일치하면 ambiguous(보류). 결과가 있으나 완전 일치가 없으면 재시도하지 않는다.
+        """
+        queries = []
+        for q in idolwatch_query_variants(name):
+            url = IDOLWATCH_SEARCH_URL + "?" + urllib.parse.urlencode({"idol_q": q, "idol_type": "group"})
+            queries.append(q)
+            r = self.fetcher.get(url, want="html")
+            if not r.get("ok"):
+                return {"status": "error", "error": r.get("error"), "query": q, "searchUrl": url, "queries": queries}
+            items = parse_idolwatch_search(r.get("content") or "")
+            pick = pick_idolwatch_match(items, name)
+            if pick["status"] == "matched":
+                return {"status": "matched", "url": pick["match"]["url"], "query": q, "searchUrl": url,
+                        "matchedName": pick["match"].get("name", ""), "meta": pick["match"].get("meta", ""),
+                        "queries": queries}
+            if pick["status"] == "ambiguous":
+                return {"status": "ambiguous", "query": q, "searchUrl": url,
+                        "candidates": [c["url"] for c in pick["candidates"]], "queries": queries}
+            if items:
+                # 결과 카드는 있으나 완전 일치 없음(예: Lily → Lily scale/Lily wonder…) → 보류(재시도 없음)
+                return {"status": "none", "query": q, "searchUrl": url, "resultCount": len(items),
+                        "candidates": [c["url"] for c in items[:5]], "queries": queries}
+            # 결과 카드 0건 → 구두점·공백 제거 검색어로 재시도
+        return {"status": "none", "query": queries[-1] if queries else "", "resultCount": 0, "queries": queries}
 
     # -- 한 팀 프로필 -----------------------------------------------------
     def profile_team(self, team: dict):
@@ -711,6 +821,19 @@ class Sync:
             if conn.get("groupUrl"):
                 result["_groupUrl"] = conn["groupUrl"]
         group_url = conn.get("groupUrl") or ""
+
+        # 1.2) idolwatch.jp 이름 검색 — contacts.csv에 근거URL(groupUrl)이 없는 팀만
+        if not group_url and getattr(self.args, "idolwatch_search", True):
+            sr = self.idolwatch_search(name)
+            result["idolwatchSearch"] = sr
+            if sr["status"] == "matched":
+                group_url = sr["url"]
+                sources.append("idolwatch.jp 검색")
+                evidence.append(f"idolwatch 이름 검색 '{sr.get('query')}' → {group_url}")
+            elif sr["status"] == "ambiguous":
+                evidence.append("idolwatch 이름 검색 동명 복수 → 보류: " + ", ".join(sr.get("candidates") or []))
+            elif sr["status"] == "error":
+                status["errors"].append(f"idolwatch_search:{sr.get('error')}")
 
         # 1.5) manual_sources.json (사람이 공식 사이트에서 직접 확인해 넣은 보충 소스)
         ms = self.manual_sources.get(name) or self.manual_sources.get(key) or {}
@@ -750,8 +873,8 @@ class Sync:
             if base and not has_ko(base):
                 result["base"] = base
                 result["baseKo"] = PREF_KO.get(base_raw) or PREF_KO.get(base)
-            # 그룹 사진
-            if iw.get("ogImage"):
+            # 그룹 사진(idolwatch 범용 OGP ogp.webp 1200×600은 제외)
+            if iw.get("ogImage") and not is_generic_og_image(iw["ogImage"]):
                 result["_photoCandidates"] = [("idolwatch_og", iw["ogImage"], group_url)]
             # 멤버
             mem = iw.get("members") or []
@@ -951,7 +1074,7 @@ class Sync:
                     (self.state["teams"].get(key) or {}).get("lastProfileSuccessAt"),
                 "attempts": ((self.state["teams"].get(key) or {}).get("attempts") or 0) + 1,
                 "lastErrors": errs[:10],
-            }
+            } | self._idolwatch_state_fields(key, prof)
             print(f"  [{idx}/{len(targets)}] {name} → {st} | photo={'Y' if prof.get('photo') else '-'} "
                   f"bio={'Y' if prof.get('bioJa') else '-'} members={len(prof.get('members') or [])} "
                   f"links={len(prof.get('links') or {})} {('; '.join(errs[:2])) if errs else ''}", flush=True)
@@ -962,6 +1085,17 @@ class Sync:
 
         self._save()
         return targets, done, failed
+
+    def _idolwatch_state_fields(self, key: str, prof: dict):
+        """idolwatch 이름 검색 진행 표시(재스캔 플래그가 이미 검색한 팀을 건너뛰게). error는 표시하지 않아 재시도한다."""
+        prev = self.state["teams"].get(key) or {}
+        iws = (prof or {}).get("idolwatchSearch") or {}
+        if iws.get("status") in ("matched", "none", "ambiguous"):
+            return {"idolwatchSearchedAt": now_iso(), "idolwatchSearchStatus": iws.get("status")}
+        if prev.get("idolwatchSearchedAt"):
+            return {"idolwatchSearchedAt": prev.get("idolwatchSearchedAt"),
+                    "idolwatchSearchStatus": prev.get("idolwatchSearchStatus")}
+        return {}
 
     def _save(self):
         doc = {
@@ -1153,6 +1287,10 @@ def main(argv=None):
     ap.add_argument("--timeout", type=float, default=20.0)
     ap.add_argument("--retry-days", type=float, default=RETRY_DAYS_DEFAULT)
     ap.add_argument("--force", action="store_true", help="쿨다운 무시하고 다시 시도")
+    ap.add_argument("--idolwatch-search", action=argparse.BooleanOptionalAction, default=True,
+                    help="contacts.csv groupUrl이 없는 팀은 idolwatch.jp 이름 검색으로 그룹 페이지를 찾는다(기본 켜짐; --no-idolwatch-search로 끔)")
+    ap.add_argument("--idolwatch-rescan", action="store_true",
+                    help="아직 idolwatch 이름 검색을 안 해본 빈 팀만 공연 많은 순으로 재시도(쿨다운 무시, --limit과 함께)")
     ap.add_argument("--links-only", action="store_true")
     ap.add_argument("--profiles-only", action="store_true")
     ap.add_argument("--status", action="store_true", help="진행 현황만 출력")
@@ -1181,6 +1319,8 @@ def main(argv=None):
             "attemptedKeys": len(attempted),
             "attemptedNotCollected": len(set(attempted) - done_keys),
             "remainingFreshCandidates": len([t for t in blank if not s._recently_attempted(norm_name(t.get("name", "")))]),
+            "idolwatchRescanRemaining": len([t for t in blank
+                                              if not (attempted.get(norm_name(t.get("name", ""))) or {}).get("idolwatchSearchedAt")]),
             "updatedAt": s.state.get("updatedAt"),
         }, ensure_ascii=False, indent=1))
         return 0
