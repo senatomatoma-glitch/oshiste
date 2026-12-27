@@ -1,7 +1,7 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-28T04:01:53+09:00
-- 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
+- 생성 시각: 2026-12-28T04:04:29+09:00
+- 산출물 폴더: `/workspace/work-x181-core691/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
 ## 1. contacts.csv 정확 매칭 → 공식 링크 일괄 보강 (`enriched_links.json`)
@@ -38,7 +38,7 @@
 ok=1147
 
 ### 이번 실행
-- 대상 54팀 · 성공(ok/partial) 0팀 · 실패/소스없음 54팀
+- 대상 4팀 · 성공(ok/partial) 0팀 · 실패/소스없음 4팀
 
 ## 3. NO♡AF 결과 (최우선)
 - 아직 수집 안 됨 (다음 실행에서 최우선 처리)
