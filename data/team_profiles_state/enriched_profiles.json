@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T22:20:47+09:00",
+ "generatedAt": "2026-12-27T22:22:12+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -109509,6 +109509,298 @@
     "idolwatch.jp"
    ],
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/795",
+   "status": "ok"
+  },
+  "星宮める": {
+   "name": "星宮める",
+   "teamKey": "星宮める",
+   "slug": "merukimiseny",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T22:21:39+09:00",
+   "bioJa": "星宮めるは東京都を拠点に活動するアイドルグループ。現在1人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/107484",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "links": {
+    "youtube": "https://www.youtube.com/channel/UCKDqNrK4wiVqm7pVIX3WTew",
+    "instagram": "https://www.instagram.com/merur_ustar/",
+    "tiktok": "https://www.tiktok.com/@meru_nemu"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/meru_kimisen_y",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/channel/UCKDqNrK4wiVqm7pVIX3WTew",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/merur_ustar/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmerur_ustar%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@meru_nemu",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/merukimiseny.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_meru_kimisen_y.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "星宮める",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/166287",
+     "photo": "images/merukimiseny-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_meru_kimisen_y-1.webp",
+     "nameKo": "호시미야메루"
+    }
+   ],
+   "memberNames": [
+    "星宮める"
+   ],
+   "membersKo": [
+    "호시미야메루"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/107484",
+   "status": "ok"
+  },
+  "時田えみり": {
+   "name": "時田えみり",
+   "teamKey": "時田えみり",
+   "slug": "emirireschu",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T22:21:49+09:00",
+   "bioJa": "時田えみりは東京都を拠点に活動するアイドルグループ。現在1人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/100616",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/Emiri_ResChu",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    }
+   },
+   "photo": "images/emirireschu.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Emiri_ResChu.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "時田えみり",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/159848",
+     "photo": "images/emirireschu-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Emiri_ResChu-1.webp",
+     "nameKo": "시타에미리"
+    }
+   ],
+   "memberNames": [
+    "時田えみり"
+   ],
+   "membersKo": [
+    "시타에미리"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/100616",
+   "status": "ok"
+  },
+  "東京妄想地図": {
+   "name": "東京妄想地図",
+   "teamKey": "東京妄想地図",
+   "slug": "momapofficial",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T22:21:58+09:00",
+   "bioJa": "東京妄想地図は東京都を拠点に活動するアイドルグループ。",
+   "bioJaSource": "https://idolwatch.jp/group/137521",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "youtube": "https://www.youtube.com/@momap",
+    "instagram": "https://www.instagram.com/momap_official/",
+    "tiktok": "https://www.tiktok.com/@momap_official"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/momap_official",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@momap",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/momap_official/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmomap_official%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@momap_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/momapofficial.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_momap_official.webp",
+   "photoSource": "idolwatch_og",
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/137521",
+   "status": "ok"
+  },
+  "松山あおい": {
+   "name": "松山あおい",
+   "teamKey": "松山あおい",
+   "slug": "aoi15candy",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T22:22:02+09:00",
+   "bioJa": "松山あおいは東京都を拠点に活動するアイドルグループ。現在1人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/96979",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "links": {
+    "link": "https://lit.link/matsuyamaaoi",
+    "youtube": "https://www.youtube.com/@matsuyamaaoi",
+    "instagram": "https://www.instagram.com/aoi_oix2/",
+    "tiktok": "https://www.tiktok.com/@aoi_15candy"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/aoi_15candy",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "link": {
+     "url": "https://lit.link/matsuyamaaoi",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@matsuyamaaoi",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/aoi_oix2/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Faoi_oix2%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@aoi_15candy",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/aoi15candy.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_aoi_15candy.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "松山あおい",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/159968",
+     "photo": "images/aoi15candy-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_aoi_15candy-1.webp",
+     "nameKo": "마츠야마아오이"
+    }
+   ],
+   "memberNames": [
+    "松山あおい"
+   ],
+   "membersKo": [
+    "마츠야마아오이"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "official_site"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/96979 · 공식 사이트 https://lit.link/matsuyamaaoi",
    "status": "ok"
   }
  }
