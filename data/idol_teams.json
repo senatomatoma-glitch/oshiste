@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generatedAt": "2026-12-28T06:22:04+09:00",
- "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
+ "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 4424,
   "gender": {
@@ -11,9 +11,10 @@
    "null": 4330
   },
   "category": {
-   "underground": 4051,
+   "underground": 4048,
    "major": 111,
-   "null": 262
+   "artist": 11,
+   "null": 254
   },
   "genres": {
    "ロック": 13,
@@ -27,8 +28,8 @@
   },
   "target_type": {
    "idol": 4124,
-   "artist": 254,
-   "character": 46,
+   "artist": 255,
+   "character": 45,
    "celebrity": 0
   },
   "with_genres": 57
@@ -45413,7 +45414,7 @@
   {
    "name": "04 Limited Sazabys",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -53922,7 +53923,7 @@
   {
    "name": "10-FEET",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -67522,7 +67523,7 @@
   {
    "name": "HEY-SMITH",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -70612,7 +70613,7 @@
   {
    "name": "SiM",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -71540,7 +71541,7 @@
   {
    "name": "coldrain",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -80238,7 +80239,7 @@
   {
    "name": "Age Factory",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -81093,9 +81094,9 @@
   {
    "name": "BLUE ENCOUNT",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
-   "target_type": "character",
+   "target_type": "artist",
    "sources": [
     "curated"
    ],
@@ -85033,7 +85034,7 @@
   {
    "name": "SUPER BEAVER",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -91812,7 +91813,7 @@
   {
    "name": "マキシマム ザ ホルモン",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -103118,7 +103119,7 @@
   {
    "name": "KANA-BOON",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [
@@ -108230,7 +108231,7 @@
   {
    "name": "THE ORAL CIGARETTES",
    "gender": null,
-   "category": null,
+   "category": "artist",
    "genres": [],
    "target_type": "artist",
    "sources": [

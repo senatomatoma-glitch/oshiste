@@ -1,0 +1,162 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+const TEAM_CARD = read('assets/team-card.js');
+const TEAMS = JSON.parse(read('data/idol_teams.json'));
+
+/*
+ * 🎸 록 밴드 팀 카드 배지 (2026-12-28 세나님 IMG_5475~5477 지시)
+ *  - アーティスト / 아티스트 / artist / band 표시가 있거나 category === 'artist' 인 팀에는
+ *    '地下' / '지하' 배지를 절대 렌더링하지 않는다(아티스트 배지만).
+ *  - data/idol_teams.json 의 비아이돌 록 밴드(04 Limited Sazabys 등)는 category === 'artist'.
+ */
+
+function makeNode(tag, text) {
+  const classes = new Set();
+  const node = {
+    nodeType: 1,
+    tagName: String(tag || 'div').toUpperCase(),
+    id: '',
+    hidden: false,
+    attrs: {},
+    dataset: {},
+    style: {},
+    href: '',
+    childNodes: [],
+    parentNode: null,
+    _text: text == null ? '' : String(text),
+    _inner: null,
+    offsetWidth: 0,
+    classList: {
+      add(c) { classes.add(c); },
+      remove(c) { classes.delete(c); },
+      contains(c) { return classes.has(c); },
+      toggle(c, on) { const w = on === undefined ? !classes.has(c) : !!on; if (w) classes.add(c); else classes.delete(c); return w; }
+    },
+    get className() { return Array.from(classes).join(' '); },
+    set className(v) { classes.clear(); String(v || '').split(/\s+/).filter(Boolean).forEach((c) => classes.add(c)); },
+    get children() { return this.childNodes; },
+    get textContent() { if (this.childNodes.length) return this.childNodes.map((c) => c.textContent).join(''); return this._text; },
+    set textContent(v) { this._text = String(v == null ? '' : v); this.childNodes.length = 0; },
+    get innerHTML() { return this._inner || ''; },
+    set innerHTML(v) { this._inner = String(v == null ? '' : v); this.childNodes.length = 0; this._text = ''; },
+    appendChild(child) { child.parentNode = this; this.childNodes.push(child); return child; },
+    insertBefore(child, ref) {
+      child.parentNode = this;
+      const i = this.childNodes.indexOf(ref);
+      if (i < 0) this.childNodes.push(child); else this.childNodes.splice(i, 0, child);
+      return child;
+    },
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'id') this.id = String(v); if (k === 'class') this.className = v; },
+    getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
+    addEventListener() {}, removeEventListener() {},
+    querySelectorAll() { return []; }, querySelector() { return null; },
+    contains() { return false; }, focus() {}, closest() { return null; }, remove() {}
+  };
+  return node;
+}
+function walk(node, out) { (out = out || []).push(node); (node.childNodes || []).forEach((c) => walk(c, out)); return out; }
+function byClass(root, cls) {
+  return walk(root).filter((n) => n.nodeType === 1 && String(n.className || '').split(/\s+/).includes(cls));
+}
+
+function loadTeamCard(lang, teamsDoc) {
+  const docs = {
+    'data/idol_teams.json': teamsDoc || TEAMS,
+    'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
+    'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
+    'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
+    'data/team_social.json': JSON.parse(read('data/team_social.json')),
+    'data/idol_member_followers.json': JSON.parse(read('data/idol_member_followers.json'))
+  };
+  const fetchFake = (url) => {
+    const base = String(url).split('?')[0];
+    if (!Object.prototype.hasOwnProperty.call(docs, base)) {
+      return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
+    }
+    const doc = docs[base];
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(doc) });
+  };
+  const body = makeNode('body');
+  const docEl = makeNode('html');
+  docEl.attrs['data-lang'] = lang;
+  const document = {
+    body, readyState: 'complete', documentElement: docEl,
+    getElementById() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; },
+    createElement(tag) { return makeNode(tag); },
+    addEventListener() {}, removeEventListener() {}, contains() { return false; }
+  };
+  const store = {};
+  const ctx = {
+    console, document,
+    localStorage: {
+      getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+      setItem(k, v) { store[k] = String(v); }, removeItem(k) { delete store[k]; }
+    },
+    fetch: fetchFake,
+    setTimeout() { return 1; }, clearTimeout() {},
+    MutationObserver: function () { this.observe = () => {}; },
+    CustomEvent: function (type, opts) { this.type = type; this.detail = opts && opts.detail; }
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(TEAM_CARD, ctx);
+  return { api: ctx.window.OshisteTeamCard, document };
+}
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+async function settle() { for (let i = 0; i < 10; i++) await flush(); }
+
+function badgeTexts(api, document) {
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  assert.ok(overlay, 'team card overlay');
+  return byClass(overlay, 'tc-badge');
+}
+
+test('팀 카드: 아티스트·밴드에는 地下/지하 배지를 띄우지 않는다(04 Limited Sazabys)', async () => {
+  for (const [lang, artistLabel] of [['ko', '아티스트'], ['ja', 'アーティスト']]) {
+    const { api, document } = loadTeamCard(lang);
+    api.open('04 Limited Sazabys', null, { target: 'artist', category: 'underground' });
+    await settle();
+    const list = badgeTexts(api, document);
+    const texts = list.map((b) => b.textContent);
+    assert.ok(texts.includes(artistLabel), lang + ' ' + JSON.stringify(texts));
+    assert.ok(!texts.some((t) => t === '地下' || t === '지하'), lang + ' ' + JSON.stringify(texts));
+    assert.equal(byClass(list[0].parentNode, 'tc-badge--under').length, 0, 'no underground badge class');
+  }
+});
+
+test('팀 카드: category === artist(또는 band) 팀은 아티스트 배지만 — 地下 배지 없음', async () => {
+  const teamsDoc = JSON.parse(JSON.stringify(TEAMS));
+  teamsDoc.teams.push({ name: 'TEST ARTIST ONE', nameKo: '테스트 아티스트', gender: null, category: 'artist|underground', genres: [], target_type: 'idol', sources: ['curated'], eventCount: 1, evidence: '' });
+  teamsDoc.teams.push({ name: 'TEST BAND TWO', nameKo: '테스트 밴드', gender: null, category: 'underground', genres: [], target_type: 'band', sources: ['curated'], eventCount: 1, evidence: '' });
+  teamsDoc.teams.push({ name: 'TEST ARTIST THREE', nameKo: '테스트 아티스트3', gender: null, category: 'underground', genres: [], target_type: 'artist', sources: ['curated'], eventCount: 1, evidence: '' });
+  for (const [name, lang, artistLabel] of [['TEST ARTIST ONE', 'ko', '아티스트'], ['TEST ARTIST ONE', 'ja', 'アーティスト'], ['TEST BAND TWO', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ja', 'アーティスト']]) {
+    const { api, document } = loadTeamCard(lang, teamsDoc);
+    api.open(name, null, { category: 'underground' });
+    await settle();
+    const texts = badgeTexts(api, document).map((b) => b.textContent);
+    assert.ok(texts.includes(artistLabel), name + ' ' + lang + ' ' + JSON.stringify(texts));
+    assert.ok(!texts.some((t) => t === '地下' || t === '지하'), name + ' ' + lang + ' ' + JSON.stringify(texts));
+  }
+});
+
+test('데이터: 비아이돌 록 밴드는 category artist 로 분리돼 있다', () => {
+  const names = ['04 Limited Sazabys', 'Age Factory', 'coldrain', 'SiM', 'HEY-SMITH', '10-FEET',
+    'マキシマム ザ ホルモン', 'SUPER BEAVER', 'BLUE ENCOUNT', 'THE ORAL CIGARETTES', 'KANA-BOON'];
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  for (const n of names) {
+    const t = byName.get(n);
+    assert.ok(t, n + ' exists in idol_teams.json');
+    assert.equal(t.category, 'artist', n);
+    assert.equal(t.target_type, 'artist', n);
+  }
+  // 일반 아이돌 팀의 category 는 그대로 underground/major
+  assert.equal(byName.get('=LOVE') ? byName.get('=LOVE').category : 'major', 'major');
+  assert.ok(TEAMS.teams.filter((t) => t.category === 'artist').length >= names.length);
+});

@@ -917,12 +917,17 @@
     var targets = team && team.target_type && team.target_type !== "idol"
       ? [team.target_type]
       : splitList(current.fallback.target);
+    // 아티스트·밴드(アーティスト 표시 또는 category === 'artist')는 地下·지하 배지를 절대 띄우지 않는다.
+    var isArtistTeam = !!((team && String(team.category || "").toLowerCase() === "artist") ||
+      (team && ["artist", "band"].indexOf(String(team.target_type || "").toLowerCase()) >= 0) ||
+      targets.some(function (x) { return x === "artist" || x === "band"; }));
 
     genders.forEach(function (g) {
       if (tr.genders[g]) addBadge(badges, tr.genders[g],
         g === "female" ? "tc-badge--female" : (g === "male" ? "tc-badge--male" : "tc-badge--mixed"));
     });
     categories.forEach(function (c) {
+      if (isArtistTeam && c === "underground") return;
       if (tr.categories[c]) addBadge(badges, tr.categories[c],
         c === "underground" ? "tc-badge--under" : "tc-badge--major");
     });
@@ -933,13 +938,19 @@
       var label = lang === "ja" ? g : (GENRE_KO[g] || g);
       addBadge(badges, label, "tc-badge--genre");
     });
+    var hasTypeBadge = false;
     if (team && team.target_type && tr.types[team.target_type]) {
       addBadge(badges, tr.types[team.target_type], "tc-badge--type");
+      hasTypeBadge = true;
     } else {
       targets.forEach(function (x) {
-        if (x !== "idol" && tr.types[x]) addBadge(badges, tr.types[x], "tc-badge--type");
+        if (x !== "idol" && tr.types[x]) {
+          addBadge(badges, tr.types[x], "tc-badge--type");
+          hasTypeBadge = true;
+        }
       });
     }
+    if (isArtistTeam && !hasTypeBadge) addBadge(badges, tr.types.artist, "tc-badge--type");
     if (badges.childNodes.length) head.appendChild(badges);
     hero.appendChild(head);
     badgesBox.appendChild(hero);

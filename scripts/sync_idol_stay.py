@@ -4929,6 +4929,15 @@ TARGET_TYPES = ("idol", "artist", "character", "celebrity")
 TEAM_TARGET_OVERRIDES = {
     _norm_name("朝練ガールズ"): "artist",
     _norm_name("哲誠"): "artist",
+    _norm_name("BLUE ENCOUNT"): "artist",   # 록 밴드인데 character 로 들어와 있던 것 정정(2026-12-28)
+}
+# 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드는 category 까지 "artist" 로 분리한다.
+# (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 데이터에 실제로 있는 밴드만 정확 일치로 적는다.
+TEAM_CATEGORY_OVERRIDES = {
+    _norm_name(n): "artist" for n in (
+        "04 Limited Sazabys", "Age Factory", "coldrain", "SiM", "HEY-SMITH", "10-FEET",
+        "マキシマム ザ ホルモン", "SUPER BEAVER", "BLUE ENCOUNT", "THE ORAL CIGARETTES", "KANA-BOON",
+    )
 }
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
@@ -5138,7 +5147,9 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             if canon:
                 prof = canon
                 alias_of = canon.get("name") or None
-        if "category" in prof:
+        if key in TEAM_CATEGORY_OVERRIDES:
+            category = TEAM_CATEGORY_OVERRIDES[key]
+        elif "category" in prof:
             category = prof.get("category")
         elif cur["curated_cats"] & {"kpop", "jidol"}:
             category = "major"
@@ -5215,7 +5226,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     counts = {
         "teams": len(teams),
         "gender": {k: sum(1 for t in teams if t["gender"] == k) for k in ("male", "female", "mixed", None)},
-        "category": {k: sum(1 for t in teams if t["category"] == k) for k in ("underground", "major", None)},
+        "category": {k: sum(1 for t in teams if t["category"] == k) for k in ("underground", "major", "artist", None)},
         "genres": {g: sum(1 for t in teams if g in t["genres"]) for g in GENRE_TAGS},
         "target_type": {k: sum(1 for t in teams if t["target_type"] == k) for k in TARGET_TYPES},
         "with_genres": sum(1 for t in teams if t["genres"]),
@@ -5223,7 +5234,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     counts["gender"] = {(k or "null"): v for k, v in counts["gender"].items()}
     counts["category"] = {(k or "null"): v for k, v in counts["category"].items()}
     doc = {"schema": 1, "generatedAt": now.isoformat(timespec="seconds"),
-           "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
+           "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
            "counts": counts, "teams": teams}
     return doc, index
 
