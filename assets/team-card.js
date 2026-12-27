@@ -894,13 +894,19 @@
     return btn;
   }
 
-  /* 「이 팀의 다른 공연 보기」: 모달을 닫고 검색창에 팀명을 넣어 바로 필터링 */
+  /* 「이 팀의 다른 공연 보기」: 모달을 닫고 팀명으로 필터링 — 화면 위에서부터
+     팀 필터 안내 바 → 팀 공연 달력 → 공연 카드 목록 순으로 보여 준다 */
   function viewOtherShows(name) {
     closeTeamCard();
     var input = document.getElementById("search");
     if (!input) return;
 
-    // 페이지 전역 필터 변수 초기화 (모든 예정 공연이 보이도록)
+    // idol-stay.html 의 팀 필터(안내 바·팀 공연 달력·목록·스크롤)가 있으면 그쪽에 맡긴다.
+    if (typeof window !== "undefined" && window.OshisteTeamFilter && typeof window.OshisteTeamFilter.apply === "function") {
+      if (window.OshisteTeamFilter.apply(name)) return;
+    }
+
+    // 폴백(팀 달력이 없는 페이지): 페이지 전역 필터 변수 초기화 (모든 예정 공연이 보이도록)
     try {
       if (typeof activeCat !== "undefined") activeCat = "all";
       if (typeof activeRegion !== "undefined") activeRegion = "all";
@@ -924,7 +930,8 @@
       var root = document.getElementById(id);
       if (root) root.querySelectorAll(".chip.active").forEach(function (c) { c.classList.remove("active"); });
     });
-    document.querySelectorAll("#month-tabs .month-tab").forEach(function (tab) {
+    // #month-tabs 와 0件 월 칩이 옮겨 다니는 #month-zero-chips 의 활성 표시도 함께 비운다
+    document.querySelectorAll("#month-tabs .month-tab, #month-zero-chips .month-tab").forEach(function (tab) {
       tab.classList.remove("active");
       tab.setAttribute("aria-selected", "false");
     });
@@ -935,9 +942,9 @@
     input.dispatchEvent(new Event("input", { bubbles: true }));
 
     setTimeout(function () {
-      var target = document.querySelector("#list .ticket:not([hidden])") || document.querySelector(".controls");
+      var target = document.getElementById("team-cal") || document.getElementById("list") || document.querySelector(".controls");
       if (!target) return;
-      try { target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
       catch (err) { target.scrollIntoView(); }
     }, 80);
   }
@@ -1009,6 +1016,7 @@
   window.OshisteTeamCard = {
     open: openTeamCard,
     close: closeTeamCard,
+    viewOtherShows: viewOtherShows,
     _norm: normName,
     _initials: initialsOf,
     oshiKeyOf: oshiKeyOf,

@@ -1365,7 +1365,15 @@
     .hero h1 { font-size: 19px; line-height: 1.08; letter-spacing: -0.03em; }
     .hero-tagline { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.10em; color: var(--muted); line-height: 1.2; white-space: nowrap; }
     .hero-right { gap: 6px; }
-    .hero-meta, .hero-sub { display: none; }
+    .hero-sub { display: none; }
+    /* 🌟 이달의 신인 등 상단 메뉴 칩 — 세로 모바일에서도 한 줄 가로 스와이프 칩 바 (전에는 .hero-meta 가 display:none 이라 통째로 숨었음) */
+    @media (max-width: 899.98px) {
+      .hero-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 4px; scrollbar-width: none; min-width: 0; }
+      .hero-meta::-webkit-scrollbar { display: none; }
+      .hero-meta > * { flex: 0 0 auto; white-space: nowrap; }
+      .hero-meta .hero-board { min-height: 28px; height: 28px; padding: 0 10px; font-size: 11px; line-height: 1; }
+      .hero-meta .hero-badge { order: 9; min-height: 24px; padding: 2px 8px; font-size: 10px; line-height: 1.2; }
+    }
     .top-board { display: inline-flex; align-items: center; gap: 4px; height: 32px; max-width: 52vw; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--pink); background: var(--pink-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
     .hero-right .lang-btn { min-width: 38px; min-height: 32px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; line-height: 1; }
 
@@ -1659,6 +1667,57 @@
       .pr-title { flex-basis: 150px; font-size: 12px; }
       .pr-cta { font-size: 11.5px; }
     }
+
+    /* OSHISTE_TEAM_CAL — 「이 팀의 다른 공연 보기」: 목록 위에 팀 필터 안내 바 → 팀 공연 달력 */
+    .team-cal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 2px;
+      padding: 10px 12px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--pink);
+      background: linear-gradient(160deg, #FFF6FA 0%, #FFFDFB 58%, #F3FBF7 100%);
+      box-shadow: 0 6px 18px rgba(242, 120, 155, 0.12);
+      scroll-margin-top: 8px;
+    }
+    .team-cal[hidden] { display: none !important; }
+    .team-cal-bar { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .tc-bar-ico { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+    .tc-bar-text { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tc-bar-text strong { color: var(--accent-strong); font-weight: 900; }
+    .tc-bar-count { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+    .tc-bar-clear { flex: 0 0 auto; height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--pink); background: #FFFFFF; color: var(--accent-strong); font-family: var(--font-body); font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .tc-bar-clear:active { transform: scale(0.96); }
+    .tc-bar-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .team-cal-body { display: flex; flex-direction: column; gap: 5px; }
+    .team-cal-body[hidden] { display: none !important; }
+    .team-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tc-nav { width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--accent-strong); font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+    .tc-nav:disabled { opacity: 0.3; cursor: default; }
+    .tc-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tc-month { flex: 1 1 auto; text-align: center; font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .tc-weekdays, .tc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .tc-weekdays span { text-align: center; font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 1px 0; }
+    .tc-weekdays span:first-child { color: var(--accent-strong); }
+    .tc-weekdays span:last-child { color: var(--mint-strong); }
+    .tc-cell { position: relative; min-height: 34px; padding: 3px 0 2px; border: 1.5px solid transparent; border-radius: 10px; background: rgba(255, 255, 255, 0.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .tc-cell.blank { background: transparent; }
+    .tc-cell.has-show { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); cursor: pointer; box-shadow: 0 3px 8px rgba(242, 120, 155, 0.18); }
+    .tc-cell.has-show:active { transform: scale(0.96); }
+    .tc-cell.is-today { outline: 2px solid var(--mint-strong); outline-offset: -2px; }
+    .tc-dot { min-height: 6px; font-size: 9px; font-weight: 800; line-height: 1; color: var(--accent-strong); }
+    .tc-cell.has-show .tc-dot::before { content: ""; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .tc-cell.has-show .tc-dot:not(:empty)::before { display: none; }
+    .team-cal-empty { margin: 0; padding: 8px 4px 2px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+    .team-cal-empty[hidden] { display: none !important; }
+    @media (max-width: 599.98px) {
+      .team-cal { padding: 9px 10px 10px; gap: 6px; border-radius: 14px; }
+      .tc-cell { min-height: 32px; font-size: 11.5px; border-radius: 9px; }
+      .tc-month { font-size: 14px; }
+      .tc-nav { width: 32px; height: 32px; }
+    }
+    html[data-lang="ja"] .tc-month, html[data-lang="ja"] .tc-bar-text, html[data-lang="ja"] .tc-bar-clear { font-family: var(--font-display); font-weight: 700; }
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261222d">
   <!--IDOL_JSONLD-->
@@ -1691,13 +1750,13 @@
       <div class="hero-meta">
         <span class="hero-badge">__IDOL_SPAN__</span>
         <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="hero-board" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
         <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
         <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
         <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
         <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
         <a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
-        <a class="hero-board" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
         <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
         <a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
       </div>
@@ -1766,6 +1825,24 @@
         <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
       </nav>
       <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
+    </section>
+
+    <section class="team-cal" id="team-cal" aria-label="팀 공연 달력" hidden>
+      <div class="team-cal-bar" id="team-cal-bar">
+        <span class="tc-bar-ico" aria-hidden="true">📅</span>
+        <span class="tc-bar-text"><strong id="team-cal-name"></strong><span class="tc-bar-count" id="team-cal-count"></span></span>
+        <button class="tc-bar-clear" id="team-cal-clear" type="button">전체 보기</button>
+      </div>
+      <div class="team-cal-body" id="team-cal-body">
+        <div class="team-cal-head">
+          <button class="tc-nav" id="team-cal-prev" type="button" aria-label="이전 공연 달">‹</button>
+          <span class="tc-month" id="team-cal-month"></span>
+          <button class="tc-nav" id="team-cal-next" type="button" aria-label="다음 공연 달">›</button>
+        </div>
+        <div class="tc-weekdays" id="team-cal-weekdays" aria-hidden="true"></div>
+        <div class="tc-grid" id="team-cal-grid" role="grid"></div>
+      </div>
+      <p class="team-cal-empty" id="team-cal-empty" hidden></p>
     </section>
 
     <a class="pr-banner" id="pr-banner" href="ads.html" aria-label="공연·이벤트 홍보 신청">
@@ -2311,6 +2388,10 @@
       const mt = document.getElementById("month-tabs");
       activeMonth = (mt && mt.dataset.default ? mt.dataset.default : "").slice(0, 7);
     }
+    // OSHISTE_TEAM_CAL — 「이 팀의 다른 공연 보기」로 들어온 팀 필터 상태 (빈 값이면 일반 목록)
+    let teamFilterName = "";
+    let teamFilterSource = "";
+    let teamCalMonth = "";
 
     function monthLabel(ym) {
       const parts = String(ym || "").split("-");
@@ -2836,6 +2917,9 @@
       syncFavsAndFilter();
     }
     function resetAllFilters() {
+      teamFilterName = "";
+      teamFilterSource = "";
+      teamCalMonth = "";
       activeCat = "all";
       activeRegion = "all";
       activeMonth = "";
@@ -2981,6 +3065,221 @@
       }
     }
 
+    /* OSHISTE_TEAM_CAL — 「이 팀의 다른 공연 보기」: 목록 위에 팀 필터 안내 바 → 팀 공연 달력 */
+    function teamFilterActive() {
+      return !!teamFilterName && searchTerm === teamFilterSource;
+    }
+    function teamCalPad2(n) { return (n < 10 ? "0" : "") + n; }
+    function teamShowCards() {
+      // 팀 공연 = 현재 필터(월 탭 제외)에 맞는 카드
+      return cards.filter(card => cardMatchesFilters(card, true));
+    }
+    function teamShowDates(cardList) {
+      const map = new Map();
+      cardList.forEach(card => {
+        const r = cardDateRange(card);
+        const s = r[0] || "";
+        const e = r[1] || s;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
+        const a = Date.parse(s + "T00:00:00Z");
+        if (isNaN(a)) return;
+        let b = /^\d{4}-\d{2}-\d{2}$/.test(e) ? Date.parse(e + "T00:00:00Z") : a;
+        if (isNaN(b) || b < a) b = a;
+        if (b - a > 14 * 86400000) b = a;  // 장기 이벤트는 시작일만 표시
+        for (let t = a; t <= b; t += 86400000) {
+          const d = new Date(t);
+          const key = d.getUTCFullYear() + "-" + teamCalPad2(d.getUTCMonth() + 1) + "-" + teamCalPad2(d.getUTCDate());
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(card);
+        }
+      });
+      return map;
+    }
+    function teamCalYmLabel(ym) {
+      const p = String(ym || "").split("-");
+      if (p.length < 2) return "";
+      const y = p[0];
+      const m = parseInt(p[1], 10) || 0;
+      return currentLang() === "ja" ? (y + "年" + m + "月") : (y + "년 " + m + "월");
+    }
+    function teamCalMonthsOf(dates) {
+      const set = new Set();
+      dates.forEach((v, k) => set.add(String(k).slice(0, 7)));
+      return Array.from(set).sort();
+    }
+    function renderTeamCalendar() {
+      const sec = document.getElementById("team-cal");
+      if (!sec) return;
+      if (!teamFilterActive()) {
+        sec.hidden = true;
+        return;
+      }
+      const ja = currentLang() === "ja";
+      const matched = teamShowCards();
+      const dates = teamShowDates(matched);
+      const months = teamCalMonthsOf(dates);
+      sec.hidden = false;
+      if (sec.setAttribute) sec.setAttribute("aria-label", ja ? "チーム公演カレンダー" : "팀 공연 달력");
+      const nameEl = document.getElementById("team-cal-name");
+      const cntEl = document.getElementById("team-cal-count");
+      const clearEl = document.getElementById("team-cal-clear");
+      if (nameEl) nameEl.textContent = teamFilterName;
+      if (cntEl) cntEl.textContent = ja ? (" の公演 " + matched.length + "件") : (" 공연 " + matched.length + "건");
+      if (clearEl) {
+        clearEl.textContent = ja ? "すべて表示" : "전체 보기";
+        if (clearEl.setAttribute) clearEl.setAttribute("aria-label", ja ? (teamFilterName + " の絞り込みを解除") : (teamFilterName + " 공연 필터 해제"));
+      }
+      const body = document.getElementById("team-cal-body");
+      const emptyEl = document.getElementById("team-cal-empty");
+      if (!months.length) {
+        if (body) body.hidden = true;
+        if (emptyEl) { emptyEl.hidden = false; emptyEl.textContent = ja ? "予定されている公演はありません。" : "예정된 공연이 없어요."; }
+        return;
+      }
+      if (body) body.hidden = false;
+      if (emptyEl) { emptyEl.hidden = true; emptyEl.textContent = ""; }
+      // 표시 월: 월 탭(activeMonth) → 달력에서 넘겨 본 달(teamCalMonth) → 팀 공연이 있는 첫 달
+      let ym = activeMonth || teamCalMonth || months[0];
+      if (!/^\d{4}-\d{2}$/.test(ym)) ym = months[0];
+      const monthEl = document.getElementById("team-cal-month");
+      if (monthEl) monthEl.textContent = teamCalYmLabel(ym);
+      const prevBtn = document.getElementById("team-cal-prev");
+      const nextBtn = document.getElementById("team-cal-next");
+      const prevM = months.filter(m => m < ym).slice(-1)[0] || "";
+      const nextM = months.filter(m => m > ym)[0] || "";
+      if (prevBtn) {
+        prevBtn.disabled = !prevM;
+        if (prevBtn.dataset) prevBtn.dataset.month = prevM;
+        if (prevBtn.setAttribute) prevBtn.setAttribute("aria-label", ja ? "前の公演月" : "이전 공연 달");
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !nextM;
+        if (nextBtn.dataset) nextBtn.dataset.month = nextM;
+        if (nextBtn.setAttribute) nextBtn.setAttribute("aria-label", ja ? "次の公演月" : "다음 공연 달");
+      }
+      const wdEl = document.getElementById("team-cal-weekdays");
+      const grid = document.getElementById("team-cal-grid");
+      if (!grid) return;
+      const wd = ja ? ["日", "月", "火", "水", "木", "金", "土"] : ["일", "월", "화", "수", "목", "금", "토"];
+      if (wdEl) {
+        wdEl.innerHTML = "";
+        wd.forEach(w => {
+          const s = document.createElement("span");
+          s.textContent = w;
+          wdEl.appendChild(s);
+        });
+      }
+      const y = parseInt(ym.slice(0, 4), 10);
+      const mo = parseInt(ym.slice(5, 7), 10);
+      const lead = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      const todayStr = jstToday(Date.now());
+      grid.innerHTML = "";
+      for (let i = 0; i < lead; i++) {
+        const blank = document.createElement("div");
+        blank.className = "tc-cell blank";
+        grid.appendChild(blank);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = ym + "-" + teamCalPad2(d);
+        const hits = dates.get(key) || [];
+        const cell = document.createElement(hits.length ? "button" : "div");
+        cell.className = "tc-cell" + (hits.length ? " has-show" : "") + (key === todayStr ? " is-today" : "");
+        if (hits.length) {
+          cell.type = "button";
+          if (cell.dataset) cell.dataset.day = key;
+          if (cell.setAttribute) cell.setAttribute("aria-label", key + (ja ? " の公演 " + hits.length + "件" : " 공연 " + hits.length + "건"));
+        }
+        const num = document.createElement("span");
+        num.className = "tc-day";
+        num.textContent = String(d);
+        cell.appendChild(num);
+        if (hits.length) {
+          const dot = document.createElement("span");
+          dot.className = "tc-dot";
+          dot.textContent = hits.length > 1 ? ("×" + hits.length) : "";
+          cell.appendChild(dot);
+        }
+        grid.appendChild(cell);
+      }
+    }
+    function teamCalStep(ym) {
+      if (!ym) return;
+      if (activeMonth) { setActiveMonth(ym, false); return; }
+      teamCalMonth = ym;
+      syncFavsAndFilter();
+    }
+    /* 「이 팀의 다른 공연 보기」로 들어왔을 때: 필터를 깔끔히 비우고 팀명으로 필터링한 뒤
+       화면 위에서부터 팀 필터 안내 바 → 팀 공연 달력 → 공연 카드 목록 순으로 스크롤한다. */
+    function applyTeamShowFilter(name) {
+      const team = String(name == null ? "" : name).trim();
+      const input = document.getElementById("search");
+      if (!input || !team) return false;
+      resetAllFilters();               // 칩·월 탭(#month-tabs·#month-zero-chips)·검색까지 전부 기본값으로
+      teamFilterName = team;
+      teamFilterSource = team.toLowerCase();
+      teamCalMonth = "";
+      includeAuto = true;
+      includeUser = true;              // 팬 제보 일정까지 포함해 팀 공연을 빠짐없이 보여 준다
+      input.value = team;
+      const clearBtn = document.getElementById("clear-search");
+      if (clearBtn) clearBtn.classList.add("show");
+      searchTerm = teamFilterSource;
+      renderMonthTabs();               // 팀 공연 건수로 월 탭을 다시 계산 (전체 탭 활성)
+      syncFavsAndFilter();             // 목록·팀 안내 바·달력 갱신
+      if (typeof setTimeout === "function") {
+        setTimeout(function () {
+          const sec = document.getElementById("team-cal");
+          if (!sec || sec.hidden) return;
+          try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (err) { try { sec.scrollIntoView(); } catch (err2) {} }
+        }, 60);
+      }
+      return true;
+    }
+    /* 팀 필터 안내 바의 「전체 보기 / すべて表示」: 검색어·필터를 비워 원래 목록으로 되돌린다 */
+    function clearTeamShowFilter() {
+      teamFilterName = "";
+      teamFilterSource = "";
+      teamCalMonth = "";
+      resetAllFilters();
+      const mt = document.getElementById("month-tabs");
+      const def = ((mt && ((mt.getAttribute && mt.getAttribute("data-default")) || (mt.dataset && mt.dataset.default))) || "").slice(0, 7);
+      if (def) setActiveMonth(def, false);
+      else syncFavsAndFilter();
+    }
+    {
+      const tcClear = document.getElementById("team-cal-clear");
+      if (tcClear && tcClear.addEventListener) tcClear.addEventListener("click", clearTeamShowFilter);
+      const tcPrev = document.getElementById("team-cal-prev");
+      const tcNext = document.getElementById("team-cal-next");
+      if (tcPrev && tcPrev.addEventListener) tcPrev.addEventListener("click", () => teamCalStep((tcPrev.dataset && tcPrev.dataset.month) || ""));
+      if (tcNext && tcNext.addEventListener) tcNext.addEventListener("click", () => teamCalStep((tcNext.dataset && tcNext.dataset.month) || ""));
+      const tcGrid = document.getElementById("team-cal-grid");
+      if (tcGrid && tcGrid.addEventListener) tcGrid.addEventListener("click", (e) => {
+        const cell = e.target && e.target.closest ? e.target.closest("[data-day]") : null;
+        if (!cell) return;
+        const day = (cell.dataset && cell.dataset.day) || (cell.getAttribute && cell.getAttribute("data-day")) || "";
+        if (!day) return;
+        const hit = cards.find(c => {
+          if (c.hidden) return false;
+          const r = cardDateRange(c);
+          return r[0] <= day && day <= (r[1] || r[0]);
+        });
+        if (hit && typeof hit.scrollIntoView === "function") {
+          try { hit.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          catch (err) { try { hit.scrollIntoView(); } catch (err2) {} }
+        }
+      });
+    }
+    if (typeof window !== "undefined") {
+      window.OshisteTeamFilter = {
+        apply: applyTeamShowFilter,
+        clear: clearTeamShowFilter,
+        active: teamFilterActive
+      };
+    }
+
     function syncFavsAndFilter() {
       const filterKey = currentFilterKey();
       if (filterKey !== lastFilterKey) {
@@ -3026,6 +3325,7 @@
       refreshAutoToggleLabel();
       refreshUserToggleLabel();
       syncFavToggle(favCount);
+      renderTeamCalendar();
     }
 
     document.getElementById("list").addEventListener("click", (e) => {
@@ -3136,12 +3436,21 @@
     const clearBtn = document.getElementById("clear-search");
     searchInput.addEventListener("input", () => {
       searchTerm = searchInput.value.trim().toLowerCase();
+      // 팀 필터로 들어온 뒤 검색어를 직접 고치면 팀 안내 바·달력은 접는다 (일반 검색으로 복귀)
+      if (teamFilterName && searchTerm !== teamFilterSource) {
+        teamFilterName = "";
+        teamFilterSource = "";
+        teamCalMonth = "";
+      }
       clearBtn.classList.toggle("show", searchTerm.length > 0);
       syncFavsAndFilter();
     });
     clearBtn.addEventListener("click", () => {
       searchInput.value = "";
       searchTerm = "";
+      teamFilterName = "";
+      teamFilterSource = "";
+      teamCalMonth = "";
       clearBtn.classList.remove("show");
       syncFavsAndFilter();
     });
@@ -3596,6 +3905,6 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20261223a" defer></script>
+  <script src="assets/team-card.js?v=20261227a" defer></script>
 </body>
 </html>
