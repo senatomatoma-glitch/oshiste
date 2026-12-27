@@ -3655,11 +3655,19 @@ _ANDMORE_ONLY_RE = re.compile(r"^(?:and\s*more|andmore)\s*(?:!!|!|…|\.\.\.)?$"
 _ANDMORE_SUFFIX_RE = re.compile(r"[\s　]+(?:and\s*more|andmore)\s*(?:!!|!|…|\.\.\.)?\s*$", re.I)
 
 
-def _team_clean(name: str) -> str:
-    s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+def _clean_andmore_name(name: str) -> str:
+    """출연진 칸의 'andmore' / 'and more!!' / '…' 추가출연자 안내문만 정리한 이름."""
+    s = str(name or "").strip()
+    if not s:
+        return s
     if _ANDMORE_ONLY_RE.match(s):
         return ""
     return _ANDMORE_SUFFIX_RE.sub("", s).strip()
+
+
+def _team_clean(name: str) -> str:
+    s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+    return _clean_andmore_name(s)
 
 
 # 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·
@@ -6387,6 +6395,21 @@ def main(argv=None) -> int:
         events, dropped_manual_ids = drop_duplicate_events(events)
         if dropped_manual_ids:
             print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_manual_ids, len(events)))
+
+        # 🧹 출연진(lineup)의 추가출연자 안내문(andmore/and more!!/…)은 카드 '출연' 칩에서도 뺀다 — 팀 DB 이름과 같은 규칙.
+        cleaned_lineups = 0
+        for ev in events:
+            lu = ev.get("lineup")
+            if isinstance(lu, list) and lu:
+                new_lu = [c for c in (_clean_andmore_name(x) for x in lu) if c]
+                if new_lu != lu:
+                    ev["lineup"] = new_lu
+                    cleaned_lineups += 1
+                luja = ev.get("lineupJa")
+                if isinstance(luja, list) and len(luja) == len(lu):
+                    ev["lineupJa"] = [c for c in (_clean_andmore_name(x) for x in luja) if c]
+        if cleaned_lineups:
+            print("IDOL_LINEUP_ANDMORE cleaned=%d" % cleaned_lineups)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

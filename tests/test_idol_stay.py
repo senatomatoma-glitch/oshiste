@@ -1898,6 +1898,10 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertEqual(idol._team_clean("Calls Name Again andmore!!"), "Calls Name Again")
         self.assertEqual(idol._team_clean("シンガーズハイ and more…"), "シンガーズハイ")
         self.assertEqual(idol._team_clean("SKILL of light andmore!!"), "SKILL of light")
+        # 출연 칩에서도 같은 규칙으로 안내문만 뗀다.
+        self.assertEqual(idol._clean_andmore_name("andmore"), "")
+        self.assertEqual(idol._clean_andmore_name("Calls Name Again andmore!!"), "Calls Name Again")
+        self.assertEqual(idol._clean_andmore_name("超！Lovely 新春 CIRCUIT SP"), "超！Lovely 新春 CIRCUIT SP")
         # 복합 표기는 건드리지 않는다.
         self.assertEqual(idol._team_clean("ODMR andmore!! 【DJ】Shige-Bitch"), "ODMR andmore!! 【DJ】Shige-Bitch")
         events = [
@@ -1981,6 +1985,12 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         page = files["idol-stay.html"]
         for keep in ("I♡DEVIL", "Devil ANTHEM.", "ATEEZ", "&amp;TEAM", "CNBLUE"):
             self.assertIn(keep, page)
+        # 추가출연자 안내문은 카드 출연 칩에서도 뺐다.
+        self.assertNotIn('data-team="andmore"', page)
+        self.assertNotIn('data-team="and more!!"', page)
+        self.assertIn('data-team="Calls Name Again"', page)
+        self.assertIn('data-team="シンガーズハイ"', page)
+        self.assertIn('data-team="SKILL of light"', page)
         # 공식 확인된 GLION ARENA KOBE·날짜별 시간 보존
         ateez = next(ev for ev in planner["events"] if ev["id"] == "ateez-kobe-20270213")
         self.assertEqual(ateez["venueJa"], "GLION ARENA KOBE")
