@@ -1,7 +1,7 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-28T00:43:04+09:00
-- 산출물 폴더: `/workspace/work-idolwatch-search/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
+- 생성 시각: 2026-12-28T00:52:41+09:00
+- 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
 ## 1. contacts.csv 정확 매칭 → 공식 링크 일괄 보강 (`enriched_links.json`)
@@ -9,12 +9,12 @@
 | 항목 | 수 |
 |---|---:|
 | idol_teams.json 전체 팀 | 4,186 |
-| 이미 프로필 있음(기존 63) | 972 |
-| 빈 팀(링크 없음) | 3,214 |
-| **정확 매칭으로 링크 새로 채움** | **4** |
+| 이미 프로필 있음(기존 63) | 1,111 |
+| 빈 팀(링크 없음) | 3,075 |
+| **정확 매칭으로 링크 새로 채움** | **0** |
 | 모호(중복 행 링크 충돌) 보류 | 1 |
-| 이름만 확인(링크 없음) | 629 |
-| contacts에 없음(매칭 불가) | 2,580 |
+| 이름만 확인(링크 없음) | 502 |
+| contacts에 없음(매칭 불가) | 2,572 |
 
 규칙: `_norm_name`(NFKC 소문자, 문자·숫자만) 완전 일치만. 부분일치·추측·퍼지 매칭 없음.
 
@@ -38,7 +38,7 @@
 ok=1038
 
 ### 이번 실행
-- 대상 1팀 · 성공(ok/partial) 1팀 · 실패/소스없음 0팀
+- 대상 4팀 · 성공(ok/partial) 0팀 · 실패/소스없음 4팀
 
 ## 3. NO♡AF 결과 (최우선)
 - 아직 수집 안 됨 (다음 실행에서 최우선 처리)
