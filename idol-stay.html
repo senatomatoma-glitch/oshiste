@@ -1621,9 +1621,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px 9px;
-      margin: 10px 0 2px;
-      padding: 9px 12px;
+      gap: 6px 12px;
+      margin: 12px 0 14px;
+      padding: 12px 16px;
       border-radius: 14px;
       border: 1.5px dashed #f2789b;
       background: linear-gradient(120deg, #fff1f6 0%, #fffaf0 55%, #fff6e9 100%);
@@ -1663,9 +1663,11 @@
     @media (max-width: 599.98px) {
       .sale-line { font-size: 10.5px; padding: 4px 8px; gap: 3px 4px; border-radius: 8px; }
       .sale-walkin, .sale-soldout { font-size: 9.5px; padding: 1px 5px; }
-      .pr-banner { padding: 8px 10px; gap: 4px 7px; border-radius: 12px; margin-top: 8px; }
-      .pr-title { flex-basis: 150px; font-size: 12px; }
-      .pr-cta { font-size: 11.5px; }
+      /* 모바일: 윗줄에 PR 배지(좌) + 신청하기(우), 아랫줄에 안내 문구를 전체 폭으로 — 좁게 접히지 않게 */
+      .pr-banner { padding: 12px 14px; gap: 8px 10px; border-radius: 14px; margin: 12px 0 14px; }
+      .pr-badge { order: 1; font-size: 11px; padding: 4px 10px; }
+      .pr-cta { order: 2; margin-left: auto; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid #f2789b; background: #fff; }
+      .pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }
     }
 
     /* OSHISTE_TEAM_CAL — 「이 팀의 다른 공연 보기」: 목록 위에 팀 필터 안내 바 → 팀 공연 달력 */

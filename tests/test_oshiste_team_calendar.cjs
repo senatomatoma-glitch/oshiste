@@ -418,11 +418,14 @@ function loadRuntime(opts) {
     removeItem(k) { delete store[k]; },
   };
   const windowObj = { addEventListener() {}, removeEventListener() {} };
+  // 타이머는 실제로 걸지 않고 기록만 한다 — 자정 D-DAY 타이머(scheduleDdayMidnight)가 살아 있으면 node --test 가 끝나지 않는다
+  const timers = [];
+  const fakeSetTimeout = (fn, ms) => { timers.push({ fn: fn, ms: ms }); return timers.length; };
 
   const m = TPL.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(m, 'template filter script');
   const pageFactory = new Function(
-    'document', 'window', 'location', 'localStorage', 'TextEncoder', 'console',
+    'document', 'window', 'location', 'localStorage', 'TextEncoder', 'console', 'setTimeout',
     m[1] + '\n;return {' +
       '\n  apply: applyTeamShowFilter,' +
       '\n  clear: clearTeamShowFilter,' +
@@ -430,7 +433,7 @@ function loadRuntime(opts) {
       '\n  state: function () { return { activeMonth: activeMonth, teamFilterName: teamFilterName, teamFilterSource: teamFilterSource, searchTerm: searchTerm, includeUser: includeUser }; }' +
       '\n};'
   );
-  const api = pageFactory(document, windowObj, { search: '' }, localStorage, TextEncoder, console);
+  const api = pageFactory(document, windowObj, { search: '' }, localStorage, TextEncoder, console, fakeSetTimeout);
 
   // 팀 프로필 모달 스크립트(team-card.js)도 같은 window·document 위에서 실행 — 📅 버튼의 viewOtherShows 경로를 그대로 탄다
   const teamFactory = new Function(
@@ -439,7 +442,7 @@ function loadRuntime(opts) {
   );
   teamFactory(windowObj, document, localStorage);
 
-  return { api, windowObj, document, cards, dom, store, els: byId };
+  return { api, windowObj, document, cards, dom, store, els: byId, timers };
 }
 
 test('「이 팀의 다른 공연 보기」: 안내 바 → 팀 공연 달력 → 목록, 전체 보기로 기본 목록 복귀', () => {
@@ -460,7 +463,7 @@ test('「이 팀의 다른 공연 보기」: 안내 바 → 팀 공연 달력 �
     { id: 's3', month: mB, start: d3, end: d3, search: 'sugar spark osaka chika' },
     { id: 'o1', month: mA, start: d1, end: d1, search: 'other team osaka chika' },
   ];
-  const { api, windowObj, cards, els } = loadRuntime({ months, defaultMonth, cardSpecs: specs });
+  const { api, windowObj, cards, els, timers } = loadRuntime({ months, defaultMonth, cardSpecs: specs });
 
   // 처음에는 팀 필터가 꺼져 있어 달력이 숨겨져 있고 기본 월 탭이 켜져 있다
   assert.equal(els['team-cal'].hidden, true);
@@ -470,6 +473,11 @@ test('「이 팀의 다른 공연 보기」: 안내 바 → 팀 공연 달력 �
   // 📅 이 팀의 다른 공연 보기 버튼(viewOtherShows)을 누른 것과 같은 경로
   assert.equal(typeof windowObj.OshisteTeamCard.viewOtherShows, 'function');
   windowObj.OshisteTeamCard.viewOtherShows('SUGAR SPARK');
+  // 스크롤은 팀 필터 안내 바·달력이 있는 #team-cal 맨 위로(block: start)
+  const scrollTimer = timers.filter((t) => t.ms === 60).pop();
+  assert.ok(scrollTimer, '팀 달력으로 스크롤하는 타이머');
+  scrollTimer.fn();
+  assert.equal(els['team-cal'].scrolled, true);
 
   // 검색어 · 월 필터 초기화(전체 기간) · 팀 필터 활성
   assert.equal(els['search'].value, 'SUGAR SPARK');

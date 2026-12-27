@@ -146,7 +146,9 @@ test('템플릿: 판매 일정·PR 배너 스타일 + data-ko/data-ja 언어 전
   assert.ok(TPL.indexOf('/* OSHISTE_PR_BANNER') > TPL.indexOf('/* /IDOL_EVENT_INFO */'));
   // 모바일 폭 보정 미디어쿼리 + 한글 단어 중간 줄바꿈 방지(keep-all)
   assert.ok(TPL.includes('.sale-line { font-size: 10.5px; padding: 4px 8px;'));
-  assert.ok(TPL.includes('.pr-title { flex-basis: 150px; font-size: 12px; }'));
+  assert.ok(TPL.includes('.pr-title { order: 3; flex: 1 1 100%; font-size: 13px; line-height: 1.45; }'));
+  assert.ok(TPL.includes('.pr-badge { order: 1; font-size: 11px; padding: 4px 10px; }'));
+  assert.ok(TPL.includes('.pr-cta { order: 2; margin-left: auto; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid #f2789b; background: #fff; }'));
   assert.ok(TPL.includes('word-break: keep-all;'));
 });
 
