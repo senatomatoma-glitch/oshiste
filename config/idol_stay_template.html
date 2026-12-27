@@ -1908,8 +1908,27 @@
       .meta-item.date-item { gap: 3px 6px; }
       .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
     }
+    /* T-374 (2026-12-27): 모바일 터치 타깃 44px 보완 — 시트 닫기 × · 필터 칩/탭 · 카드 주요 버튼.
+       기존 컴팩트 규격(위 규칙)은 그대로 두고 마지막에 최소 크기만 덮어쓴다. */
+    .sheet-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+    .sheet-close svg { width: 16px; height: 16px; }
+    .hero-meta .hero-board, .top-board { min-height: 44px; height: 44px; }
+    .hero-right .lang-btn { min-width: 44px; min-height: 44px; height: 44px; }
+    .summary-bar .summary-fav { min-height: 44px; height: 44px; }
+    .sheet-body .chip, .sheet-body .month-tab { min-height: 44px; height: 44px; }
+    .chips.zero .chip, .chips.zero .month-tab { min-height: 44px; height: 44px; }
+    .pill { min-height: 44px; height: 44px; }
+    .achip, .reset-chip { min-height: 44px; height: 44px; }
+    .genre-strip .chip { min-height: 44px; height: 44px; }
+    .fav-toggle { min-height: 44px; }
+    .lang-btn { min-width: 44px; min-height: 44px; }
+    .star-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+    .venue-map-link { min-height: 44px; }
+    .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { min-height: 44px; }
+    .btn-ics, .btn-detail, .btn-x-share, .btn-airbnb, .aff-btn { min-height: 44px; }
+    .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   </style>
-  <link rel="stylesheet" href="assets/team-card.css?v=20261227d">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261227e">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->

@@ -658,7 +658,8 @@ def build_jsonld(page: dict, title: str, desc: str, listed: list,
         "url": page_url,
         "name": title,
         "description": desc,
-        "inLanguage": "ko",
+        # KO 기본 + JA(?lang=ja) 토글 페이지 — T-375: WebSite 와 같은 이중 언어 표기
+        "inLanguage": ["ko", "ja"],
         "isPartOf": {"@id": WEBSITE_ID},
         "breadcrumb": {"@id": page_url + "#breadcrumb"},
         "mainEntity": {"@id": page_url + "#events"},
@@ -1407,6 +1408,18 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
     t = esc(title)
     d = esc(desc)
     alt = esc(JA_ENTRY_ALT)
+    # T-375: JA 진입 스텁도 기본 구조화 데이터(WebPage · inLanguage=ja)를 가진다.
+    # (전에는 JSON-LD 없음 → 검색·크롤러가 일본어 페이지 언어를 알 수 없었음)
+    ja_ld = _jsonld_script({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "url": url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "ja",
+        "isPartOf": {"@id": WEBSITE_ID},
+    })
     html_text = (
         '<!DOCTYPE html>\n'
         '<html lang="ja" data-lang="ja">\n'
@@ -1438,6 +1451,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="twitter:image" content="%s">\n'
         '  <meta name="twitter:image:alt" content="%s">\n'
+        '  %s\n'
         '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <script>\n'
@@ -1470,7 +1484,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '</html>\n'
     ) % (
         t, d, url, url, ko_url, ko_url, url, t, d, OG_IMAGE_JA, alt,
-        esc(JA_ENTRY_SITE_NAME), t, d, OG_IMAGE_JA, alt, esc(target), t, d, esc(target), esc(cta),
+        esc(JA_ENTRY_SITE_NAME), t, d, OG_IMAGE_JA, alt, ja_ld, esc(target), t, d, esc(target), esc(cta),
     )
     return html_text
 

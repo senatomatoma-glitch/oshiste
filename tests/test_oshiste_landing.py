@@ -288,7 +288,7 @@ class LandingJsonLdTests(unittest.TestCase):
             self.assertEqual(page["url"], page_url, name)
             self.assertEqual(page["name"], TITLE_RE.search(head_of(text)).group(1), name)
             self.assertEqual(page["description"], meta(head_of(text), "name", "description"), name)
-            self.assertEqual(page["inLanguage"], "ko", name)
+            self.assertEqual(page["inLanguage"], ["ko", "ja"], name)  # T-375: KO+JA 토글 페이지
             self.assertEqual(page["isPartOf"], {"@id": BASE + "idol-stay.html#website"}, name)
             self.assertEqual(page["breadcrumb"], {"@id": page_url + "#breadcrumb"}, name)
             self.assertEqual(page["mainEntity"], {"@id": page_url + "#events"}, name)

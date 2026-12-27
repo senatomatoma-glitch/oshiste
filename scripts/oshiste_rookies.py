@@ -915,7 +915,7 @@ def _build_jsonld(events: list) -> str:
     }
     webpage = {
         "@type": "CollectionPage", "@id": page_url + "#webpage", "url": page_url,
-        "name": TITLE_KO, "description": DESC_KO, "inLanguage": "ko",
+        "name": TITLE_KO, "description": DESC_KO, "inLanguage": ["ko", "ja"],  # T-375: KO+JA 토글 페이지
         "isPartOf": {"@id": WEBSITE_ID}, "breadcrumb": {"@id": page_url + "#breadcrumb"},
         "mainEntity": {"@id": page_url + "#events"},
     }

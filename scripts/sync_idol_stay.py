@@ -403,7 +403,7 @@ VENUE_MASTER = {
     "교세라돔 오사카": {
         "name_ja": "京セラドーム大阪",
         "address": "大阪市西区千代崎3-中2-1",
-        "access_ko": "돔마에지요자키역(나가호리쓰루미료쿠치선) 바로 · 돔마에역(한신난바선) 바로 · JR 다이쇼역 도보 7분 · 구조역 도보 9분",
+        "access_ko": "돔마에치요자키역(나가호리쓰루미료쿠치선) 바로 · 돔마에역(한신난바선) 바로 · JR 다이쇼역 도보 7분 · 구조역 도보 9분",
         "access_ja": "ドーム前千代崎駅（長堀鶴見緑地線）すぐ・ドーム前駅（阪神なんば線）すぐ・JR大正駅から徒歩7分・九条駅から徒歩9分",
         "nearest_ko": "돔마에·다이쇼",
         "nearest_ja": "ドーム前・大正",
@@ -6623,7 +6623,7 @@ def build_idol_stay_jsonld(events: list, limit: int = 10, venue_doc: dict = None
         "url": page_url,
         "name": "오시스테 · 아이돌 공연 × 숙소",
         "description": website["description"],
-        "inLanguage": "ko",
+        "inLanguage": ["ko", "ja"],   # KO 기본 + JA(?lang=ja / idol-stay-ja.html) 토글 페이지 — T-375
         "isPartOf": {"@id": page_url + "#website"},
         "mainEntity": {"@id": page_url + "#events"},
     }]

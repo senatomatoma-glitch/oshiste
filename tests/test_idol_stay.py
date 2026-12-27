@@ -2232,11 +2232,13 @@ class NonIdolBandExclusionTests(unittest.TestCase):
                         "kconjapan-chiba-20270507", "mihoudai-tokyo-20270306"):
             self.assertIn(kept_id, ids)
         # 중복 쌍에서 남긴 쪽과 실제 아이돌·K-POP 원본은 유지한다.
+        # 2026-12-27 21:22 자동 sync: 1/6 星宙きらり生誕LIVE《単独編》은 VARON 공식 스케줄(auto-varon-58583)이
+        # 추가되면서 공식 쪽을 남기고 portal-idol-8de3d5bebb 을 병합 제거했다 → 그 공식 id 로 확인한다.
         for kept_id in ("portal-idol-e6b9b8c95c", "portal-idol-a577aae8bb", "portal-idol-3647496e31",
-                        "portal-tick-034f5a002d", "portal-live-54dea76015", "portal-idol-8de3d5bebb",
+                        "portal-tick-034f5a002d", "portal-live-54dea76015", "auto-varon-58583",
                         "portal-tick-af5c103835", "portal-live-e5b5d871ce", "portal-tick-a0b5236f4f",
                         "ateez-kobe-20270213", "andteam-kobe-20270203", "cnblue-seoul-20270220",
-                        "portal-idol-79eddc3036"):
+                        "auto-varon-51862"):
             self.assertIn(kept_id, ids)
         page = files["idol-stay.html"]
         for keep in ("I♡DEVIL", "Devil ANTHEM.", "ATEEZ", "&amp;TEAM", "CNBLUE"):
