@@ -2359,7 +2359,8 @@ class CircuitVenuePatchTests(unittest.TestCase):
         self.assertGreater(start, 0)
         card = page[start:page.find("</article>", start)]
         for name in self.LINEUP:
-            self.assertIn(name, exact, name)              # idol_teams.json 정본 이름과 정확히 일치
+            # 팀 DB 정본 표기와 공백만 다를 수 있다(MeltyBeaR ↔ 공식 'Melty BeaR') — 정규화 이름으로 같은 레코드에 연결된다
+            self.assertTrue(name in exact or idol._norm_name(name) in by_norm, name)
             self.assertIn(idol._norm_name(name), by_norm, name)
             self.assertIn('data-team="%s"' % name, card)  # 출연 칩 → 팀 팝업(.team-link)
         self.assertEqual(card.count('class="act-chip team-link"'), 16)
@@ -2463,8 +2464,8 @@ class AirFesOsakaPatchTests(unittest.TestCase):
         ids = {e["id"] for e in doc["events"]}
         self.assertNotIn("portal-tick-0dc337793f", ids)
         self.assertIn("portal-idol-30a88ae011", ids)
-        # 도쿄 확장 후 같은 날 浅草花劇場의 'COUNTER FES - NEW RISING -' 도 들어온다 — 중복 판정 대상인
-        # 오사카 'RISING 巫女公演'만 골라 본다.
+        # 도쿄 확장(2026-12-27)으로 'COUNTER FES - NEW RISING -'(아사쿠사 하카게키죠) 가 생겨
+        # 제목의 RISING 만 보면 걸린다 — 공연명 'RISING 巫女公演' 으로 좁힌다.
         rising = [e for e in doc["events"] if e["start"] == "2027-01-03" and "RISING 巫女公演" in e["artistJa"]]
         self.assertEqual([e["id"] for e in rising], ["portal-idol-30a88ae011"])
         # ディノゾール 冬子・REX生誕: 昼 対バン編(11:40/12:10, TIGET 548241) vs 夜 生誕クエスト(17:30, TIGET 543273)

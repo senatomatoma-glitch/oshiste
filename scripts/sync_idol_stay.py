@@ -169,6 +169,76 @@ LIVEHOUSES = (
      "search_query": "Ikebukuro Tokyo Japan", "parser": "revoice",
      "auto_tour": "이케부쿠로 Re:voice 공식 스케줄 자동 수집", "auto_tour_ja": "池袋リヴォイス 公式スケジュール自動収集",
      "calendar_url": "https://re-voice.tokyo/schedule/month/{year}-{month:02d}/"},
+    # === 도쿄 지하아이돌 A급 라이브하우스 11곳 (2026-12-27 2차 대확장) ===
+    # 1) Bass On Top CMS 3곳 — 오사카 6곳·新宿Zirco 와 같은 달력/상세 파서(기본 parser=bassontop).
+    #    밴드·클럽 공연이 섞이므로 오사카 Bass On Top 4곳처럼 제목 아이돌 키워드 필터(keyword_filter)를 건다.
+    {"key": "deepa", "name": "大塚Deepa", "venue": "오츠카 Deepa", "venue_ja": "大塚Deepa",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
+     "search_query": "Otsuka Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
+     "auto_tour": "오츠카 Deepa 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Deepa 公式スケジュール自動収集",
+     "calendar_url": "https://www.otsukadeepa.jp/schedule/calendar/{year}/{month:02d}/",
+     "detail_base": "https://www.otsukadeepa.jp/schedule/detail/"},
+    {"key": "seata", "name": "吉祥寺CLUB SEATA", "venue": "키치조지 CLUB SEATA", "venue_ja": "吉祥寺CLUB SEATA",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "키치조지", "search_region": "tokyo",
+     "search_query": "Kichijoji Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
+     "auto_tour": "키치조지 CLUB SEATA 공식 스케줄 자동 수집", "auto_tour_ja": "吉祥寺CLUB SEATA 公式スケジュール自動収集",
+     "calendar_url": "https://seata.jp/schedule/calendar/{year}/{month:02d}/",
+     "detail_base": "https://seata.jp/schedule/detail/"},
+    {"key": "vampkin", "name": "浅草VAMPKIN", "venue": "아사쿠사 VAMPKIN", "venue_ja": "浅草VAMPKIN",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아사쿠사", "search_region": "tokyo",
+     "search_query": "Asakusa Tokyo Japan", "parser": "bassontop", "keyword_filter": True,
+     "auto_tour": "아사쿠사 VAMPKIN 공식 스케줄 자동 수집", "auto_tour_ja": "浅草VAMPKIN 公式スケジュール自動収集",
+     "calendar_url": "https://vampkin.jp/schedule/calendar/{year}/{month:02d}/",
+     "detail_base": "https://vampkin.jp/schedule/detail/"},
+    # 2) AKIBAカルチャーズ劇場 — 공식 사이트가 map.pigoo.jp JSON API 로 일정을 그린다(1요청, 전부 아이돌).
+    {"key": "akibacultures", "name": "AKIBAカルチャーズ劇場", "venue": "아키하바라 AKIBAカルチャーズ劇場",
+     "venue_ja": "AKIBAカルチャーズ劇場",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아키하바라", "search_region": "tokyo",
+     "search_query": "Akihabara Tokyo Japan", "parser": "pigoo", "detail_mode": "month",
+     "single_url": "https://map.pigoo.jp/events/get/list.json?limit=100&place_id=35",
+     "auto_tour": "AKIBAカルチャーズ劇場 공식 스케줄 자동 수집", "auto_tour_ja": "AKIBAカルチャーズ劇場 公式スケジュール自動収集",
+     "calendar_url": "https://akibalive.jp/schedule/"},
+    # 3) LD&K WordPress 2곳 — 월 페이지(/YYYY/MM/) + /page/N/ 페이지네이션(월 페이지에 10건씩).
+    {"key": "shangrila", "name": "下北沢シャングリラ", "venue": "시모키타자와 샹그리라", "venue_ja": "下北沢シャングリラ",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시모키타자와", "search_region": "tokyo",
+     "search_query": "Shimokitazawa Tokyo Japan", "parser": "ldk", "detail_mode": "month",
+     "auto_tour": "시모키타자와 シャングリラ 공식 스케줄 자동 수집", "auto_tour_ja": "下北沢シャングリラ 公式スケジュール自動収集",
+     "calendar_url": "https://www.shan-gri-la.jp/tokyo/{year}/{month:02d}/"},
+    {"key": "starlounge", "name": "渋谷Star Lounge", "venue": "시부야 Star Lounge", "venue_ja": "渋谷Star Lounge",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시부야", "search_region": "tokyo",
+     "search_query": "Shibuya Tokyo Japan", "parser": "ldk", "detail_mode": "month",
+     "auto_tour": "시부야 Star Lounge 공식 스케줄 자동 수집", "auto_tour_ja": "渋谷Star Lounge 公式スケジュール自動収集",
+     "calendar_url": "https://starlounge.jp/{year}/{month:02d}/"},
+    # 4) 大塚Hearts Next · 大塚Hearts + — 같은 WordPress 목록 테마(월 페이지 ?y=&m=, div.liveSpec).
+    {"key": "heartsnext", "name": "大塚Hearts Next", "venue": "오츠카 Hearts Next", "venue_ja": "大塚Hearts Next",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
+     "search_query": "Otsuka Tokyo Japan", "parser": "hearts", "detail_mode": "month",
+     "auto_tour": "오츠카 Hearts Next 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Hearts Next 公式スケジュール自動収集",
+     "calendar_url": "https://hearts-web.net/next/live-schedule/?y={year}&m={month:02d}"},
+    {"key": "heartsplus", "name": "大塚Hearts +", "venue": "오츠카 Hearts +", "venue_ja": "大塚Hearts +",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "오츠카", "search_region": "tokyo",
+     "search_query": "Otsuka Tokyo Japan", "parser": "hearts", "detail_mode": "month",
+     "auto_tour": "오츠카 Hearts + 공식 스케줄 자동 수집", "auto_tour_ja": "大塚Hearts+ 公式スケジュール自動収集",
+     "calendar_url": "https://hearts-web.net/plus/live-schedule/?y={year}&m={month:02d}"},
+    # 5) 新宿MARZ · GRIT at Shibuya · 秋葉原CLUB GOODMAN — 같은 omatsuri 플랫폼(events?date=YYYY/MM).
+    {"key": "marz", "name": "新宿MARZ", "venue": "신주쿠 MARZ", "venue_ja": "新宿MARZ",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "신주쿠", "search_region": "tokyo",
+     "search_query": "Shinjuku Tokyo Japan", "parser": "omatsuri", "base_url": "https://www.marz.jp",
+     "detail_mode": "month",
+     "auto_tour": "신주쿠 MARZ 공식 스케줄 자동 수집", "auto_tour_ja": "新宿MARZ 公式スケジュール自動収集",
+     "calendar_url": "https://www.marz.jp/events?date={year}%2F{month:02d}"},
+    {"key": "grit", "name": "GRIT at Shibuya", "venue": "GRIT at Shibuya", "venue_ja": "GRIT at Shibuya",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "시부야", "search_region": "tokyo",
+     "search_query": "Shibuya Tokyo Japan", "parser": "omatsuri", "base_url": "https://grit-live.jp",
+     "detail_mode": "month", "keyword_filter": True,
+     "auto_tour": "GRIT at Shibuya 공식 스케줄 자동 수집", "auto_tour_ja": "GRIT at Shibuya 公式スケジュール自動収集",
+     "calendar_url": "https://grit-live.jp/events?date={year}%2F{month:02d}"},
+    {"key": "goodman", "name": "秋葉原CLUB GOODMAN", "venue": "아키하바라 CLUB GOODMAN", "venue_ja": "秋葉原CLUB GOODMAN",
+     "region": "tokyo", "region_label": "도쿄·요코하마", "area_ko": "아키하바라", "search_region": "tokyo",
+     "search_query": "Akihabara Tokyo Japan", "parser": "omatsuri", "base_url": "https://club.goodman2020.com",
+     "detail_mode": "month", "keyword_filter": True,
+     "auto_tour": "아키하바라 CLUB GOODMAN 공식 스케줄 자동 수집", "auto_tour_ja": "秋葉原CLUB GOODMAN 公式スケジュール自動収集",
+     "calendar_url": "https://club.goodman2020.com/events?date={year}%2F{month:02d}"},
 )
 LIVEHOUSE_BY_KEY = {v["key"]: v for v in LIVEHOUSES}
 
@@ -1878,7 +1948,7 @@ def parse_livehouse_detail(text: str) -> dict:
         m = _DET_ACT_RE.search(text)
         if m:
             acts = [a.strip() for a in _clean_text(m.group(1)).split("/")]
-            out["lineup"] = [a for a in acts if a and len(a) <= 60]
+            out["lineup"] = [a for a in acts if a and len(a) <= 60 and not is_placeholder_team_name(a)]
     except Exception:  # noqa: BLE001
         pass
     try:
@@ -1933,12 +2003,17 @@ def parse_livehouse_detail(text: str) -> dict:
 
 def _decorate_from_detail(ev: dict, d: dict):
     """파싱 결과를 자동 수집 이벤트에 붙이고 표시용 time 문자열을 갱신한다."""
-    ev["lineup"] = list(d.get("lineup") or [])
+    # '詳細画像をご確認下さい。' 같은 안내문은 팀 이름이 아니다 — 출연 칩·팀 DB에 넣지 않는다.
+    ev["lineup"] = [x for x in (d.get("lineup") or []) if str(x).strip() and not is_placeholder_team_name(x)]
     ev["openTime"] = d.get("openTime") or ""
     ev["startTime"] = d.get("startTime") or ""
     ev["timeText"] = d.get("timeText") or ""
     ev["price"] = d.get("price") or ""
     ev["ticketLinks"] = list(d.get("ticketLinks") or [])
+    # pigoo JSON(AKIBAカルチャーズ劇場)의 予約期間 — 판매 일정·마감을 그대로 옮긴다.
+    for k in ("ticketSales", "saleEnd", "walkIn", "walkInNoteJa", "walkInNoteKo"):
+        if d.get(k):
+            ev[k] = d[k]
     ev["goodsPrices"] = goods_prices.merge_goods(d.get("goodsPrices"), [],
                                                  source_url=str(ev.get("detailUrl") or ""))
     if ev["openTime"] and ev["startTime"]:
@@ -1970,7 +2045,9 @@ def fetch_livehouse_detail(url: str, timeout: int = 20) -> dict:
 # - creato(恵比寿CreAto · 白金高輪SELENE b2) = 같은 CMS: 월 캘린더 ul#dayTile + 상세 events/index.html?r=NNNN.
 # - revoice(池袋リヴォイス) = 월별 목록 + 상세 post-NN(출연·개장/개연·料金·INFO).
 
-_PLACEHOLDER_TITLE_RE = re.compile(r"^\s*(?:HALL\s*RENTAL|貸切(?:り)?|休館|メンテナンス|点検)", re.I)
+_PLACEHOLDER_TITLE_RE = re.compile(
+    r"^\s*[【\[]?\s*(?:HALL\s*RENTAL|PRIVATE\s*(?:RENTAL|PARTY|EVENT)|RENTAL\s*EVENT|"
+    r"ホール\s*レンタル|貸切(?:り)?|休館|メンテナンス|点検|OFF(?![A-Za-z]))", re.I)
 
 
 def _split_names(fragment: str) -> list:
@@ -2243,6 +2320,348 @@ def parse_revoice_detail(text: str) -> dict:
     return out
 
 
+# --- LD&K WordPress (下北沢シャングリラ · 渋谷Star Lounge) · 大塚Hearts Next / + · omatsuri (新宿MARZ · GRIT · GOODMAN) · pigoo JSON (AKIBAカルチャーズ劇場) ---
+# 2026-12-27 도쿄 2차 대확장 — A급 11곳. 모두 목록·API 안에 출연진·시간·가격·티켓 링크가 있어
+# 개별 상세 요청 없이(detail_mode="month") 월 페이지/목록 파싱만으로 카드를 채운다.
+_LDK_POST_SPLIT = re.compile(r'(?=<div id="post-\d+")')
+_LDK_TITLE_DATE_RE = re.compile(r'<h2 class="post-title">\s*(?:<[^>]+>\s*)?(\d{1,2})/(\d{1,2})')
+_LDK_OPEN_RE = re.compile(
+    r"OPEN\s*(\d{1,2})\s*[:：]?\s*(\d{2})\s*[/／]\s*START\s*(\d{1,2})\s*[:：]?\s*(\d{2})", re.I)
+_LDK_STRONG_RE = re.compile(r"<strong[^>]*>(.*?)</strong>", re.S)
+_LDK_PART_RE = re.compile(r"^【?\s*(?:\d+|前売|当日)\s*部?\s*】?$|^[【\[].{0,6}部.{0,6}[】\]]$")
+_LDK_NEXT_RE = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>\s*Next\b', re.I)
+_LIVEHOUSE_TICKET_HOSTS = ("ticketdive.com", "t-dv.com", "tiget.net", "livepocket.jp", "eplus.jp",
+                           "l-tike.com", "lawson", "zaiko.io", "bambooticket", "ticketbook",
+                           "buzz-ticket.com", "ticketme.io", "linkticket", "peatix.com", "teket")
+_PRICE_LINE_RE = re.compile(r"[¥￥]|円|ドリンク|前売|当日|料金|無料|adv|door", re.I)
+
+
+def _livehouse_ticket_hosts_links(fragment: str) -> list:
+    """조각 안의 티켓 도메인 URL(href 또는 본문 URL) → [{label, url}]."""
+    out, seen = [], set()
+    frag = fragment or ""
+    for m in re.finditer(r'href="(https?://[^"]+)"', frag):
+        url = html.unescape(m.group(1)).strip()
+        low = url.lower()
+        if any(h in low for h in _LIVEHOUSE_TICKET_HOSTS) and url not in seen:
+            seen.add(url)
+            out.append({"label": _ticket_label(url), "url": url})
+    for m in re.finditer(r"https?://[^\s<>\"']+", re.sub(r"<[^>]+>", " ", frag)):
+        url = html.unescape(m.group(0)).strip().rstrip("。、,.")
+        low = url.lower()
+        if any(h in low for h in _LIVEHOUSE_TICKET_HOSTS) and url not in seen:
+            seen.add(url)
+            out.append({"label": _ticket_label(url), "url": url})
+    return out
+
+
+def _ldk_next_page(text: str, cur_url: str) -> str:
+    """LD&K 월 페이지의 'Next ›' 링크 → 다음 페이지 URL(없으면 '')."""
+    m = _LDK_NEXT_RE.search(text or "")
+    return html.unescape(m.group(1)) if m else ""
+
+
+def parse_ldk_month(text: str, y: int, m: int, site: str = "ldk", month_url: str = "") -> list:
+    """LD&K WordPress 월 페이지(div#post-N) → entries(detail 포함).
+
+    포스트 하나 = 공연 하나. h2.post-title 이 '1/3(日)' 날짜, 첫 <strong> 이 공연명,
+    나머지 줄이 출연진·OPEN/START·가격·티켓 링크다. 월 페이지는 10건씩 /page/N/ 로 이어진다.
+    """
+    out, seen = [], set()
+    for blk in _LDK_POST_SPLIT.split(text or "")[1:]:
+        try:
+            dm = _LDK_TITLE_DATE_RE.search(blk)
+            if not dm or int(dm.group(1)) != m:
+                continue
+            day = datetime.date(y, m, int(dm.group(2)))
+            pm = re.search(r'<div id="post-(\d+)"', blk)
+            pid = pm.group(1) if pm else hashlib.sha1(
+                ("%s|%s" % (day.isoformat(), month_url)).encode("utf-8")).hexdigest()[:10]
+            if pid in seen:
+                continue
+            seen.add(pid)
+            ci = blk.find('<div class="post-content-content">')
+            if ci < 0:
+                continue
+            content = blk[ci + len('<div class="post-content-content">'):]
+            cut = content.find('<div class="clear">')
+            if cut >= 0:
+                content = content[:cut]
+            strongs = _LDK_STRONG_RE.findall(content)
+            title = _clean_text(" ".join(strongs)).strip() if strongs else ""
+            body = _LDK_STRONG_RE.sub("\n", content)
+            lines = []
+            for part in re.split(r"<br\s*/?>|</p>|</div>", body, flags=re.I):
+                t = _clean_text(part)
+                if t:
+                    lines.append(t)
+            if not title:
+                title = next((x for x in lines if x.strip()), "")
+            if not title or _PLACEHOLDER_TITLE_RE.search(title):
+                continue
+            open_t = start_t = ""
+            t_idx = -1
+            for i, ln in enumerate(lines):
+                om = _LDK_OPEN_RE.search(ln)
+                if om:
+                    open_t = "%02d:%s" % (int(om.group(1)), om.group(2))
+                    start_t = _midnight_start(open_t, "%02d:%s" % (int(om.group(3)), om.group(4)))
+                    t_idx = i
+                    break
+            tnorm = _norm_name(title)
+            lineup = []
+            if t_idx > 0:
+                for ln in lines[:t_idx]:
+                    if _LDK_PART_RE.match(ln) or _norm_name(ln) == tnorm:
+                        continue
+                    if ln in ("出演", "出演者") or ln in lineup:
+                        continue
+                    if 1 < len(ln) <= 60:
+                        lineup.append(ln)
+            price_bits = []
+            tail_lines = lines[t_idx + 1:] if t_idx >= 0 else lines
+            for ln in tail_lines:
+                if _PRICE_LINE_RE.search(ln) and ln not in price_bits:
+                    price_bits.append(ln)
+            price = " / ".join(price_bits)[:220]
+            try:
+                goods = goods_prices.extract_goods_from_html(content)
+            except Exception:  # noqa: BLE001
+                goods = []
+            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+                      "price": price, "ticketLinks": _livehouse_ticket_hosts_links(content),
+                      "goodsPrices": goods}
+            out.append({"site": site, "date": day.isoformat(), "title": title,
+                        "detailUrl": month_url, "detailId": pid, "detail": detail})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+# --- 大塚Hearts Next / 大塚Hearts + (hearts-web.net, 같은 WordPress 테마) ---
+_HEARTS_SPLIT = re.compile(r'(?=<div class="liveSpec"\s*>)')
+_HEARTS_DAY_RE = re.compile(r'<p class="theDay">\s*(\d{1,2})')
+_HEARTS_TITLE_RE = re.compile(r'<h4 class="theTitle">(.*?)</h4>', re.S)
+_HEARTS_SUB_RE = re.compile(r'<p class="theSubTitle">(.*?)</p>', re.S)
+_HEARTS_LI_RE = re.compile(r'<li>(.*?)</li>', re.S)
+_HEARTS_URL_RE = re.compile(r'<a href="(https://hearts-web\.net/(?:next|plus)/live-schedule/[^"#]+)"')
+_HEARTS_OPEN_RE = re.compile(r"open\s*(\d{1,2})[:：](\d{2})\s*/\s*start\s*(\d{1,2})[:：](\d{2})", re.I)
+
+
+def parse_hearts_month(text: str, y: int, m: int, site: str = "heartsnext") -> list:
+    """大塚Hearts Next/+ 월별 목록(div.liveSpec) → entries(detail 포함).
+
+    월 헤더 <h3>2026.12</h3> 가 요청 월과 다르면 받지 않는다.
+    """
+    src = text or ""
+    hm = re.search(r"<h3>\s*(\d{4})\.(\d{1,2})\s*</h3>", src)
+    if hm and (int(hm.group(1)) != y or int(hm.group(2)) != m):
+        return []
+    out, seen = [], set()
+    for blk in _HEARTS_SPLIT.split(src)[1:]:
+        try:
+            dm = _HEARTS_DAY_RE.search(blk)
+            tm = _HEARTS_TITLE_RE.search(blk)
+            if not dm or not tm:
+                continue
+            day = datetime.date(y, m, int(dm.group(1)))
+            title = _clean_text(tm.group(1))
+            if not title:
+                sm = _HEARTS_SUB_RE.search(blk)
+                title = _clean_text(sm.group(1)) if sm else ""
+            if not title or _PLACEHOLDER_TITLE_RE.search(title):
+                continue
+            um = _HEARTS_URL_RE.search(blk)
+            url = html.unescape(um.group(1)) if um else ""
+            if url.endswith("/feed/"):
+                url = ""
+            did = hashlib.sha1((url or "%s|%s" % (day.isoformat(), title)).encode("utf-8")).hexdigest()[:10]
+            if did in seen:
+                continue
+            seen.add(did)
+            lis = _HEARTS_LI_RE.findall(blk)
+            lineup = []
+            if lis:
+                raw = _clean_text(re.sub(r"<br\s*/?>", " ", lis[0], flags=re.I))
+                for nm in re.split(r"\s*/\s*|／", raw):
+                    nm = nm.strip(" ・")
+                    if nm and nm not in ("出演", "出演者") and 1 < len(nm) <= 60 and nm not in lineup:
+                        lineup.append(nm)
+            open_t = start_t = price = ""
+            if len(lis) > 1:
+                info = _clean_text(lis[1])
+                om = _HEARTS_OPEN_RE.search(info)
+                if om:
+                    open_t = "%02d:%s" % (int(om.group(1)), om.group(2))
+                    start_t = _midnight_start(open_t, "%02d:%s" % (int(om.group(3)), om.group(4)))
+                if "|" in info or "｜" in info:
+                    price = re.split(r"[|｜]", info, 1)[1].strip()[:220]
+            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+                      "price": price, "ticketLinks": _livehouse_ticket_hosts_links(blk), "goodsPrices": []}
+            out.append({"site": site, "date": day.isoformat(), "title": title,
+                        "detailUrl": url, "detailId": did, "detail": detail})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+# --- 新宿MARZ · GRIT at Shibuya · 秋葉原CLUB GOODMAN (omatsuri 플랫폼) ---
+_OM_SPLIT = re.compile(r'(?=<div class="blog-entry event-wrap row")')
+_OM_DATE_RE = re.compile(r'event-date="(\d{4}-\d{2}-\d{2})"')
+_OM_HREF_RE = re.compile(r'<a href="(/events/\d+)">')
+_OM_TITLE_RE = re.compile(r'<h2>\s*<a href="/events/\d+">(.*?)</a>\s*</h2>', re.S)
+_OM_ACT_RE = re.compile(r'<p class="act">(.*?)</p>', re.S)
+_OM_TIME_RE = re.compile(r'<p class="time">(.*?)</p>', re.S)
+_OM_PRICE_RE = re.compile(r'<span class="ticket-price__label">(.*?)</span>', re.S)
+_OM_OPEN_RE = re.compile(r"OPEN\s*(\d{1,2}):(\d{2})\s*/\s*START\s*(\d{1,2}):(\d{2})")
+
+
+def parse_omatsuri_month(text: str, y: int, m: int, site: str = "marz", base_url: str = "") -> list:
+    """omatsuri 플랫폼 월별 이벤트 목록(div.blog-entry.event-wrap row) → entries(detail 포함)."""
+    out, seen = [], set()
+    for blk in _OM_SPLIT.split(text or "")[1:]:
+        try:
+            dm = _OM_DATE_RE.search(blk)
+            if not dm:
+                continue
+            iso = dm.group(1)
+            if iso[:7] != "%04d-%02d" % (y, m):
+                continue
+            hm = _OM_HREF_RE.search(blk)
+            tm = _OM_TITLE_RE.search(blk)
+            if not hm or not tm:
+                continue
+            title = _clean_text(tm.group(1))
+            if not title or _PLACEHOLDER_TITLE_RE.search(title):
+                continue
+            eid = hm.group(1).rsplit("/", 1)[-1]
+            if eid in seen:
+                continue
+            seen.add(eid)
+            lineup = []
+            am = _OM_ACT_RE.search(blk)
+            if am:
+                atxt = _clean_text(re.sub(r"<(?:br|/span)\s*/?>", " / ", am.group(1), flags=re.I))
+                for nm in re.split(r"\s*/\s*", atxt):
+                    nm = nm.strip()
+                    if nm and nm not in ("出演", "出演者") and 1 < len(nm) <= 60 and nm not in lineup:
+                        lineup.append(nm)
+            open_t = start_t = ""
+            mm = _OM_TIME_RE.search(blk)
+            if mm:
+                ttxt = re.sub(r"\s+", " ", _clean_text(mm.group(1)))
+                om = _OM_OPEN_RE.search(ttxt)
+                if om:
+                    oh, omi, sh, smi = (int(om.group(1)), om.group(2), int(om.group(3)), om.group(4))
+                    if (oh, omi) != (0, "00") or (sh, smi) != (0, "00"):
+                        open_t = "%02d:%s" % (oh, omi)
+                        start_t = _midnight_start(open_t, "%02d:%s" % (sh, smi))
+            prices = []
+            for pm2 in _OM_PRICE_RE.findall(blk):
+                t = _clean_text(pm2)
+                if t and t not in prices:
+                    prices.append(t)
+            price = " / ".join(prices)[:220] if prices else ""
+            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+                      "price": price, "ticketLinks": _livehouse_ticket_hosts_links(blk), "goodsPrices": []}
+            out.append({"site": site, "date": iso, "title": title,
+                        "detailUrl": (base_url.rstrip("/") + "/events/" + eid) if base_url else "",
+                        "detailId": eid, "detail": detail})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+# --- AKIBAカルチャーズ劇場 (map.pigoo.jp JSON API, place_id=35) ---
+def parse_pigoo_events(text: str, today: datetime.date = None, horizon: int = None,
+                       site: str = "akibacultures") -> list:
+    """map.pigoo.jp/events/get/list.json 응답 → entries(detail 포함). 전부 아이돌 일정."""
+    try:
+        doc = json.loads(text or "")
+    except Exception:  # noqa: BLE001
+        return []
+    items = ((doc or {}).get("results") or {}).get("items") or []
+    last_iso = ""
+    if today is not None and horizon is not None:
+        last_iso = (today + datetime.timedelta(days=horizon)).isoformat()
+    out = []
+    for it in items:
+        try:
+            ev = (it or {}).get("Event") or {}
+            if str(ev.get("status")) == "2":
+                continue  # 中止·취소 표기
+            start = str(ev.get("start_date") or "")
+            if len(start) < 10:
+                continue
+            iso = start[:10]
+            if today is not None and iso < today.isoformat():
+                continue
+            if last_iso and iso > last_iso:
+                continue
+            title = _clean_text(ev.get("title") or "")
+            if not title:
+                continue
+            eid = str(ev.get("id") or "")
+            if not eid:
+                continue
+            open_t = _hhmm(start[11:16]) if len(start) >= 16 else ""
+            od = str(ev.get("open_date") or "")
+            open_raw = _hhmm(od[11:16]) if len(od) >= 16 else ""
+            lineup = []
+            for a in (it.get("Artists") or []):
+                nm = _clean_text(((a or {}).get("Artist") or {}).get("name") or "")
+                if nm and nm not in lineup:
+                    lineup.append(nm)
+            bits = []
+            try:
+                if ev.get("price"):
+                    bits.append("前売 ¥%s" % "{:,}".format(int(ev["price"])))
+                if ev.get("day_price"):
+                    bits.append("当日 ¥%s" % "{:,}".format(int(ev["day_price"])))
+            except (TypeError, ValueError):
+                pass
+            if ev.get("1drink") and ev.get("drink_price"):
+                try:
+                    bits.append("1ドリンク ¥%s別" % "{:,}".format(int(ev["drink_price"])))
+                except (TypeError, ValueError):
+                    pass
+            ticket_links = []
+            for u in (ev.get("reservation_url"), ev.get("general_url")):
+                u = str(u or "").strip()
+                if u.startswith("http") and u not in [x["url"] for x in ticket_links]:
+                    ticket_links.append({"label": _ticket_label(u), "url": u})
+            sales = []
+            rs = str(ev.get("reserve_start_date") or "")
+            re_ = str(ev.get("reserve_end_date") or "")
+            if rs or re_:
+                sales.append({"labelJa": "予約", "labelKo": "예약", "kind": "general",
+                              "start": _iso_jst_naive(rs), "end": _iso_jst_naive(re_), "status": ""})
+            detail = {"lineup": lineup[:60], "openTime": open_raw if open_raw and open_raw != "00:00" else "",
+                      "startTime": _midnight_start(open_raw, open_t) if open_t else "", "timeText": "",
+                      "price": " / ".join(bits)[:220], "ticketLinks": ticket_links, "goodsPrices": []}
+            if sales:
+                detail["ticketSales"] = sales
+                ends = [s["end"] for s in sales if s.get("end")]
+                if ends:
+                    detail["saleEnd"] = max(ends)
+            out.append({"site": site, "date": iso, "title": title,
+                        "detailUrl": "https://map.pigoo.jp/events/view/%s" % eid,
+                        "detailId": eid, "detail": detail})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def _iso_jst_naive(value: str) -> str:
+    """'2026-12-08 21:00:00'(JST 표기) → '2026-12-08T21:00+09:00'. 못 읽으면 빈 값."""
+    s = str(value or "").strip()
+    mm = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})", s)
+    if not mm:
+        return s[:10] if re.match(r"^\d{4}-\d{2}-\d{2}$", s) else ""
+    return "%04d-%02d-%02dT%02d:%s+09:00" % (int(mm.group(1)), int(mm.group(2)), int(mm.group(3)),
+                                             int(mm.group(4)), mm.group(5))
+
+
 def parse_livehouse_month(text: str, y: int, m: int, site: dict, month_url: str = "") -> list:
     """회장별 월 페이지 → entries. parser 필드로 CMS 를 고른다(기본 bassontop)."""
     parser = site.get("parser", "bassontop")
@@ -2252,6 +2671,14 @@ def parse_livehouse_month(text: str, y: int, m: int, site: dict, month_url: str 
         return parse_creato_month(text, y, m, site["key"], site.get("base_url", ""))
     if parser == "revoice":
         return parse_revoice_month(text, y, m, site["key"])
+    if parser == "ldk":
+        return parse_ldk_month(text, y, m, site["key"], month_url)
+    if parser == "hearts":
+        return parse_hearts_month(text, y, m, site["key"])
+    if parser == "omatsuri":
+        return parse_omatsuri_month(text, y, m, site["key"], site.get("base_url", ""))
+    if parser == "pigoo":
+        return parse_pigoo_events(text, None, None, site["key"])
     return parse_livehouse_calendar(text, site["key"])
 
 
@@ -2301,15 +2728,16 @@ def attach_livehouse_details(events: list, prev_events=None, refresh: bool = Fal
 
     def _one(ev):
         try:
-            d = fetch_livehouse_detail_for(ev.get("sourceSite") or "", ev["detailUrl"])
-            time.sleep(0.4)  # 상대 사이트 부하 최소화(4스레드 유지, 회당 짧은 지연)
+            with extra_sources.host_semaphore(ev["detailUrl"]):
+                d = fetch_livehouse_detail_for(ev.get("sourceSite") or "", ev["detailUrl"])
+                time.sleep(0.4)  # 상대 사이트 부하 최소화(6스레드 유지, 회장 호스트별 동시 3 이하)
             return ev, d, None
         except Exception as exc:  # noqa: BLE001 - 개별 페이지 실패는 그 카드만 비워 둔다
             return ev, None, type(exc).__name__
 
     if todo:
         from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             for ev, d, _err in pool.map(_one, todo):
                 if d is None:
                     stats["detail_failed"] += 1
@@ -2412,6 +2840,8 @@ DUPLICATE_EVENT_DROP_IDS = (
     "portal-idol-726df056de",
     "kr-auto-ticketlink-66731",
     "portal-tick-0dc337793f",
+    # 2026-12-27: LuvHz 年末単独公演(TIGET 549265) = VARON 자동 수집 auto-varon-58035 와 같은 공연.
+    "portal-tige-73e4a355a8",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
@@ -2533,7 +2963,7 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
         if curated_match(ent["date"], title_norm, index):
             dropped_curated += 1
             continue
-        key = (ent["date"], title_norm)
+        key = (ent["date"], title_norm, str(ent.get("startTime") or (ent.get("detail") or {}).get("startTime") or ""))
         if key in seen:
             dropped_same += 1
             continue
@@ -2604,23 +3034,46 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     report["skipped"] = []
     report["keyword_filtered"] = 0
     report["dropped_non_idol_band"] = 0
-    # 페이지(회장×달)는 서로 독립이라 6스레드로 나눠 받는다 — 회장이 11곳(오사카 6+도쿄 5)으로 늘어
-    # 순차 요청(55페이지 × ~1.8초 ≈ 100초)이 15분 job 예산을 잡아먹지 않게 한다.
+    # 페이지(회장×달)는 서로 독립이라 6스레드로 나눠 받는다 — 회장이 22곳(오사카 6+도쿄 16)으로 늘어
+    # 순차 요청이 15분 job 예산을 잡아먹지 않게 한다. 회장(호스트)별 동시 3 이하로 제한한다.
+    # 창 끝(months 마지막 달의 말일) — 단일 요청 사이트(pigoo)의 먼 미래 일정을 자른다.
+    ly, lm = months[-1]
+    ny, nm = (ly + 1, 1) if lm == 12 else (ly, lm + 1)
+    window_end = (datetime.date(ny, nm, 1) - datetime.timedelta(days=1)).isoformat()
     tasks = []
     for site in LIVEHOUSES:
         if os.environ.get("IDOL_SRC_%s" % site["key"].upper(), "1").strip() == "0":
             report["skipped"].append(site["key"])
             continue
+        if site.get("single_url"):
+            # pigoo JSON API(AKIBAカルチャーズ劇場)처럼 월 구분 없이 전체 일정을 한 요청으로 주는 사이트.
+            tasks.append((site, None, None, site["single_url"], False))
+            continue
         for y, m in months:
-            tasks.append((site, y, m, site["calendar_url"].format(year=y, month=m)))
+            tasks.append((site, y, m, site["calendar_url"].format(year=y, month=m),
+                          site.get("parser", "bassontop") == "bassontop"))
 
     def _fetch_page(task):
-        site, y, m, url = task
+        site, y, m, url, expect = task
+        parser = site.get("parser", "bassontop")
         try:
-            text = fetch_livehouse_calendar(
-                url, expect_data_date=(site.get("parser", "bassontop") == "bassontop"))
-            time.sleep(0.4)  # 상대 사이트 부하 최소화(스레드마다 짧은 지연)
-            return site, y, m, parse_livehouse_month(text, y, m, site, url), None
+            with extra_sources.host_semaphore(url):
+                text = fetch_livehouse_calendar(url, expect_data_date=expect)
+                got = parse_livehouse_month(text, y, m, site, url)
+                # LD&K 월 페이지는 10건씩 /page/N/ 로 이어진다 — 'Next' 링크를 따라 그 달 전체를 읽는다.
+                if parser == "ldk":
+                    nxt = _ldk_next_page(text, url)
+                    pages = 1
+                    while nxt and pages < 8 and nxt != url:
+                        pages += 1
+                        time.sleep(0.3)
+                        t2 = fetch_livehouse_calendar(nxt, expect_data_date=False)
+                        got.extend(parse_livehouse_month(t2, y, m, site, nxt))
+                        nxt = _ldk_next_page(t2, nxt)
+                time.sleep(0.4)  # 상대 사이트 부하 최소화(스레드마다 짧은 지연)
+            if site.get("single_url"):
+                got = [g for g in got if (g.get("date") or "") <= window_end]
+            return site, y, m, got, None
         except Exception as exc:  # noqa: BLE001 - 사이트 구조 변경·타임아웃은 수집만 건너뛴다
             return site, y, m, None, exc
 
@@ -2634,7 +3087,8 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
                 report["pages_missing"] = report.get("pages_missing", 0) + 1
             else:
                 report["pages_failed"] += 1
-                report["errors"].append("%s %04d-%02d %s" % (site["key"], y, m, type(exc).__name__))
+                ym_lbl = ("%04d-%02d" % (y, m)) if y else "single"
+                report["errors"].append("%s %s %s" % (site["key"], ym_lbl, type(exc).__name__))
             continue
         if site.get("keyword_filter"):
             before = len(got)
@@ -2690,6 +3144,8 @@ PORTAL_SOURCES = {
     "idolgenba": "アイドル現場",
     "idol_live": "アイドルライブポータル",
     "idolwatch": "IDOL Watch",
+    "idol_live_tokyo": "アイドルライブポータル 東京",
+    "idolwatch_tokyo": "IDOL Watch 東京",
     "ticketdive": "TicketDive",
     "tiget": "TIGET",
     "gorilla": "GORILLA HALL OSAKA",
@@ -2715,7 +3171,9 @@ PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bay
                        "livepocket", "eventernote", "livefans",
                        "tower_shibuya", "riverplace", "qs_abeno", "qs_morinomiya")
 # 소스 정의를 새로 늘리면 예전 포털 캐시에는 이 키들이 없다 — 하나라도 빠진 캐시는 한 번 새로 수집한다.
-PORTAL_REQUIRED_SOURCES = ("tower_shibuya", "riverplace", "qs_abeno", "qs_morinomiya")
+# 2026-12-27 도쿄 2차 대확장: 무료 야외 4곳 + 도쿄 포털 2곳(idol_live_tokyo·idolwatch_tokyo) 추가.
+PORTAL_REQUIRED_SOURCES = ("tower_shibuya", "riverplace", "qs_abeno", "qs_morinomiya",
+                           "idol_live_tokyo", "idolwatch_tokyo")
 _PORTAL_TICKET_DOMAINS = ("livepocket.jp", "ticketdive.com", "t-dv.com", "l-tike.com",
                           "tiget.net", "eplus.jp", "lawson", "zaiko.io")
 
@@ -2723,7 +3181,8 @@ _REGION_RULES = (
     ("kobe", re.compile(r"神戸|三宮|元町|灘区|六甲|ポートアイランド|芦屋|西宮|尼崎")),
     ("osaka", re.compile(r"大阪|梅田|心斎橋|難波|なんば|アメ村|アメリカ村|堺|天王寺|本町|中崎|江坂|北堀江|京セラ|枚方|東大阪|阿倍野|西九条|弁天町|福島|十三|淡路|大正|南堀江|日本橋|恵美須|EBISUBASHI|動物園前|天下茶屋|吹田|豊中|谷町|長堀|四ツ橋|淀屋橋|天満|扇町|ドーム前|守口|門真|八尾|高槻|茨木|寝屋川|交野|堺筋|心斎橋筋|OSAKA|FairyTales|ロフトプラスワン|なんば|日本橋|NAP|SUNHALL")),
     ("tokyo", re.compile(r"東京|渋谷|新宿|池袋|下北沢|秋葉原|上野|品川|代官山|中野|高円寺|吉祥寺|横浜|川崎|新横浜|有明|豊洲|恵比寿|目黒|六本木|赤坂|神田|水道橋|後楽園|立川|町田|八王子|関内|桜木町|大宮|柏|幕張|浅草|押上|大塚|五反田|神泉|末広町|日暮里|白金高輪|青山|表参道|四谷|新大久保|高田馬場|錦糸町|両国|北千住|赤羽|巣鴨|王子|目白|飯田橋|市ヶ谷|九段下|初台|幡ヶ谷|笹塚|経堂|豪徳寺|自由が丘|田園調布|蒲田|大森|平和島|"
-                     r"(?i:shibuya|shinjuku|ikebukuro|akihabara|shimokitazawa|ebisu|gotanda|roppongi|meguro|shinagawa|ueno|nakano|koenji|kichijoji|yokohama|kawasaki|makuhari|tokyo|o-east|o-west|o-crest|o-nest|zirco|creato|deseo|re:?\s?voice|harevutai|twinbox|duo music exchange|selene)")),
+                     r"(?i:shibuya|shinjuku|ikebukuro|akihabara|shimokitazawa|ebisu|gotanda|roppongi|meguro|shinagawa|ueno|nakano|koenji|kichijoji|yokohama|kawasaki|makuhari|tokyo|o-east|o-west|o-crest|o-nest|zirco|creato|deseo|re:?\s?voice|harevutai|twinbox|duo music exchange|selene|"
+                     r"deepa|seata|vampkin|akiba|shangri|starlounge|star\s*lounge|hearts|marz|grit|goodman)")),
     ("other", re.compile(r"名古屋|栄|大須|今池|金山|福岡|博多|天神|札幌|仙台|京都|奈良|滋賀|和歌山")),
 )
 REGION_LABEL = {"osaka": "오사카", "kobe": "고베", "tokyo": "도쿄·요코하마", "other": "전국"}
@@ -2769,6 +3228,19 @@ _VENUE_CORE_RULES = (
     (re.compile(r"creato|クレアート"), "creato"),
     (re.compile(r"selene"), "selene"),
     (re.compile(r"リヴォイス|リボイス|re:?\s?voice|revoice"), "revoice"),
+    # 도쿄 2차 대확장 11곳 (2026-12-27) — 포털 표기(下北沢シャングリラ·Star Lounge·大塚Hearts·新宿MARZ 등)와
+    # 직수집 회장명이 달라도 같은 공연으로 묶는다.
+    (re.compile(r"大塚deepa|otsuka\s*deepa|오츠카\s*deepa|deepa"), "deepa"),
+    (re.compile(r"seata|시어타"), "seata"),
+    (re.compile(r"vampkin|ヴァンプキン|뱀프킨"), "vampkin"),
+    (re.compile(r"akibaカルチャーズ|カルチャーズ劇場|컬처즈|akibacultures"), "akibacultures"),
+    (re.compile(r"シャングリラ|샹그리라|샨구리라|shan-?gri-?la|shangri"), "shangrila"),
+    (re.compile(r"star\s*lounge|スターラウンジ|스타\s*라운지|starlounge"), "starlounge"),
+    (re.compile(r"hearts\s*next|ハーツネクスト|heartsnext"), "heartsnext"),
+    (re.compile(r"hearts\s*[+＋]|ハーツプラス|heartsplus"), "heartsplus"),
+    (re.compile(r"新宿\s*marz|\bmarz\b|マーズ"), "marz"),
+    (re.compile(r"grit\s*(?:at)?\s*shibuya|grit-live|그릿"), "grit"),
+    (re.compile(r"goodman|グッドマン|굿맨"), "goodman"),
     # 무료 야외·인스토어 직접 수집 (2026-12-27) — 출처마다 다른 표기("あべのキューズモール 3Fスカイコート" 등)를 묶는다.
     (re.compile(r"タワーレコード渋谷|tower\s*records?\s*shibuya"), "towershibuya"),
     (re.compile(r"あべの.*キューズモール|abeno.*qs"), "qsabeno"),
@@ -3017,20 +3489,28 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     if _portal_enabled("idolgenba"):
         st = {"pages_ok": 0, "pages_failed": 0, "errors": []}
         got = []
-        for i in range(days):
+
+        def _day(i):
             d = (today + datetime.timedelta(days=i)).isoformat()
             try:
                 text = _http_get_text("https://idolgenba.com/schedule/%s" % d, 25)
-                got.extend(parse_idolgenba_page(text, d, regions))
-                st["pages_ok"] += 1
+                time.sleep(1.2)  # 사이트 부담을 줄이려 요청 사이 간격
+                return d, parse_idolgenba_page(text, d, regions), None
             except Exception as exc:  # noqa: BLE001
+                return d, None, type(exc).__name__
+
+        import idol_extra_sources as _extra_src
+        # 14일치를 한 날씩 순차로 받으면 14×~2초 — 호스트 동시 3 이하로 묶어 병렬로 받는다.
+        for d, day_got, err in _extra_src.map_parallel(_day, list(range(days)), workers=3):
+            if err is not None:
                 st["pages_failed"] += 1
-                st["errors"].append("%s %s" % (d, type(exc).__name__))
-            time.sleep(1.2)  # 사이트 부담을 줄이려 요청 사이 간격
+                st["errors"].append("%s %s" % (d, err))
+                continue
+            st["pages_ok"] += 1
+            got.extend(day_got)
         st["records"] = len(got)
         if got:
             try:
-                import idol_extra_sources as _extra_src
                 st["lineup_expanded"] = _extra_src.expand_idolgenba_lineups(got).get("expanded", 0)
             except Exception:  # noqa: BLE001 - 상세 확장 실패는 카드 자체에 영향 없음
                 st["lineup_expanded"] = 0
@@ -3051,6 +3531,20 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     else:
         report["sources"]["idol_live"] = {"skipped": True, "records": 0}
 
+    # 도쿄 2차 대확장(2026-12-27) — 1요청으로 도쿄 오늘 일정 223건. 새 소스 키(idol_live_tokyo)라
+    # 옛 포털 캐시에는 이 키가 없어 PORTAL_REQUIRED_SOURCES 로 첫 1회 새로 수집된다.
+    if _portal_enabled("idol_live") and (not regions or "tokyo" in regions):
+        try:
+            text = _http_get_text("https://idol-live.net/events/tokyo", 25)
+            got = parse_idol_live_page(text, ("tokyo",))
+            report["sources"]["idol_live_tokyo"] = {"pages_ok": 1, "records": len(got)}
+            records.extend(got)
+        except Exception as exc:  # noqa: BLE001
+            report["sources"]["idol_live_tokyo"] = {"records": 0, "error": type(exc).__name__}
+        time.sleep(1.0)
+    else:
+        report["sources"]["idol_live_tokyo"] = {"skipped": True, "records": 0}
+
     if _portal_enabled("idolwatch"):
         try:
             text = _http_get_text("https://idolwatch.jp/live/osaka?es=all", 25)
@@ -3061,6 +3555,25 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
             report["sources"]["idolwatch"] = {"records": 0, "error": type(exc).__name__}
     else:
         report["sources"]["idolwatch"] = {"skipped": True, "records": 0}
+
+    # 도쿄 2차 대확장(2026-12-27) — idolwatch 도쿄 2페이지(pg=1,2) +32건.
+    if _portal_enabled("idolwatch") and (not regions or "tokyo" in regions):
+        try:
+            got = []
+            pages_ok = 0
+            for pg in (1, 2):
+                url = ("https://idolwatch.jp/live/tokyo?es=all" if pg == 1
+                       else "https://idolwatch.jp/live/tokyo?es=all&pg=%d" % pg)
+                text = _http_get_text(url, 25)
+                pages_ok += 1
+                got.extend(parse_idolwatch_page(text, ("tokyo",)))
+                time.sleep(0.6)
+            report["sources"]["idolwatch_tokyo"] = {"pages_ok": pages_ok, "records": len(got)}
+            records.extend(got)
+        except Exception as exc:  # noqa: BLE001
+            report["sources"]["idolwatch_tokyo"] = {"records": 0, "error": type(exc).__name__}
+    else:
+        report["sources"]["idolwatch_tokyo"] = {"skipped": True, "records": 0}
 
     # 추가 소스 — TicketDive·TIGET 검색, 주요 회장 공식 스케줄, LivePocket·Eventernote·LiveFans.
     if _portal_enabled("extra"):
@@ -3188,7 +3701,8 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
 
 def _portal_to_event(rec: dict) -> dict:
     day = datetime.date.fromisoformat(rec["date"])
-    lineup = [str(x).strip() for x in (rec.get("lineup") or []) if str(x).strip()][:30]
+    lineup = [str(x).strip() for x in (rec.get("lineup") or [])
+              if str(x).strip() and not is_placeholder_team_name(str(x).strip())][:30]
     title = (rec.get("title") or (lineup[0] if lineup else "공연")).strip()
     venue = (rec.get("venue") or "회장 미확인").strip()
     digest = hashlib.sha1((rec.get("detailUrl") or (rec["date"] + title)).encode("utf-8")).hexdigest()[:10]
@@ -4192,6 +4706,12 @@ GENDER_NAME_RULES = (
     (re.compile(r"ボーイズ|(?<![a-z])boys?(?![a-z])|boyz|男子|少年", re.I), "male"),
 )
 TARGET_TYPES = ("idol", "artist", "character", "celebrity")
+# 2026-12-27 세나님 확정 — 아이돌이 아닌 아티스트로 분류하는 팀(정규화 이름 → target_type).
+# 朝練ガールズ(3인조 힙합 유닛) · 哲誠(싱어송라이터·배우) 은 チーム DB 에서 artist(アーティスト) 로 고정한다.
+TEAM_TARGET_OVERRIDES = {
+    _norm_name("朝練ガールズ"): "artist",
+    _norm_name("哲誠"): "artist",
+}
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
 
@@ -4224,7 +4744,7 @@ def _team_clean(name: str) -> str:
 # 공연 자체는 실제 공연일 수 있으므로 이벤트는 빼지 않고 팀 DB 추출 단계에서만 뺀다.
 # 'タイトル未定'(실제 아이돌 그룹)·'ワガママきいて??'·'ya!ya?' 같은 실제 팀명은 걸리지 않게 좁게 본다.
 _PLACEHOLDER_TEAM_RE = re.compile(
-    r"詳細.{0,6}ご確認|ご確認(?:下さい|ください)|"           # 詳細画像をご確認下さい。 / 詳細欄をご確認下さい
+    r"詳細.{0,6}ご確認|ご確認(?:下さい|ください)|^詳細未定$|"       # 詳細画像をご確認下さい。 / 詳細未定
     r"^(?:com+ing|comig)\s*soon\b|"                        # coming soon... / comig soon!!
     r"^w?(?:TBA|TBD)$|"                                     # wTBA / TBA / TBD
     r"^[^\w]{1,3}$|"                                        # '…' / '???' 같은 기호만
@@ -4380,7 +4900,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             "gender": gender,
             "category": category,
             "genres": genres,
-            "target_type": prof.get("target_type") or default_target,
+            "target_type": prof.get("target_type") or TEAM_TARGET_OVERRIDES.get(key) or default_target,
             "sources": sorted(cur["sources"]),
             "eventCount": cur["events"],
             "evidence": prof.get("evidence", ""),

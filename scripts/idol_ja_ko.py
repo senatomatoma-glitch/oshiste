@@ -77,7 +77,9 @@ _KANA = {
     "ば": "바", "び": "비", "ぶ": "부", "べ": "베", "ぼ": "보",
     "ぱ": "파", "ぴ": "피", "ぷ": "푸", "ぺ": "페", "ぽ": "포",
     "ゔ": "부", "ゅ": "유", "ゃ": "야", "ょ": "요", "ぁ": "아", "ぃ": "이",
-    "ぅ": "우", "ぇ": "에", "ぉ": "오", "ゕ": "가", "ゖ": "가", "ゎ": "와",
+    "ぅ": "우", "ぇ": "에", "ぉ": "오", "ゕ": "가", "ゖ": "가",
+    # 작은 わ(ゎ) — 'ゎんみゅー' 같은 팀명이 KO 표기에 그대로 남지 않게(2026-12-27).
+    "ゎ": "와",
 }
 
 _YOON = {
@@ -136,16 +138,24 @@ _VOICE_JOONG = {"ㅏ": "아", "ㅐ": "애", "ㅓ": "어", "ㅔ": "에", "ㅗ": "
                 "ㅜ": "우", "ㅟ": "위", "ㅡ": "으", "ㅣ": "이"}
 
 
+def _expand_iteration_marks(h: str) -> str:
+    """반복 부호(ゝゞヽヾ)를 앞 가나로 펼친다 — 'すゝめ' → 'すすめ'(KO 표기에 'ゝ'가 남지 않게)."""
+    if not any(c in h for c in "ゝゞヽヾ"):
+        return h
+    out = []
+    for ch in h:
+        if ch in "ゝゞヽヾ" and out:
+            out.append(out[-1])
+        elif ch in "ゝゞヽヾ":
+            continue
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def kana_to_hangul(kana: str) -> str:
     """히라가나 문자열을 한국어 발음 표기로 옮긴다(가나가 아닌 글자는 그대로)."""
-    # 결합용 탁점·반탁점이 따로 붙은 표기(ゼ 등)는 NFC 로 합치고, 남는 결합 문자는 지운다.
-    h = unicodedata.normalize("NFC", kana)
-    h = _to_hira(h)
-    h = h.replace("\u3099", "").replace("\u309a", "")
-    # 오도리지(踊り字) 반복 부호 — すゝめ → すすめ · みヽ → みみ 처럼 앞 글자를 되풀이한다.
-    # (그대로 두면 KO 표시에 ゝ·ヽ 같은 가나류가 남아 언어 검사에 걸린다: 예 '…のすゝめ')
-    h = re.sub(r"([ぁ-ゖ])[ゝゞヽヾ]", r"\1\1", h)
-    h = re.sub(r"[ゝゞヽヾ]", "", h)
+    h = _expand_iteration_marks(_to_hira(kana))
     out = []  # list of hangul syllables (may include non-kana passthrough strings)
     i = 0
     n = len(h)
@@ -715,14 +725,10 @@ def _protect_original(text: str):
     return text, saved
 
 
-# 정자체·구자체 이형(異体) 한자 → 사전에 있는 통용 자형 (1:1 치환, 길이 유지)
-_VARIANT_KANJI = str.maketrans("髙﨑濵邉邊澤國櫻龍當榮冨舘嶋蜙", "高崎浜辺辺沢国桜竜当栄富館島蚣")
-
-
 def _reading_of(text: str) -> str:
     """일본어 문자열을 가나 읽기로 바꾼다(한자 부분은 사전 최장일치)."""
     _load()
-    text = text.translate(_VARIANT_KANJI)  # 髙橋 → 高橋 (사전에 없는 이형 한자 때문에 원문이 남는 것 방지)
+    text = text.translate(_COMPAT_KANJI)
     out = []
     last = ""
     i = 0
@@ -748,7 +754,7 @@ def _reading_of(text: str) -> str:
                             break
             if matched:
                 continue
-            r = _SINGLE.get(ch)
+            r = _SINGLE.get(ch) or _EXTRA_READING.get(ch)
             if r:
                 out.append(r)
                 last = r
@@ -756,8 +762,7 @@ def _reading_of(text: str) -> str:
                 # 반복 부호: 앞 글자의 읽기를 그대로 쓴다(例: 菜々 → 나나). 읽기가 없으면 남기지 않는다.
                 if last:
                     out.append(last)
-            else:
-                out.append(ch)
+            # 사전에 없는 한자는 KO 표기에 남기지 않는다(언어 순도 검사 — 이체자·드문 한자).
             i += 1
             continue
         # 비일본어(ASCII·기호·한글 등)는 그대로
@@ -768,12 +773,21 @@ def _reading_of(text: str) -> str:
 
 _JA_RUN = re.compile(r"[\u3040-\u30FF\u4E00-\u9FFF\u3005ー]+")
 
+# 이체자(호환 한자)·드문 한자를 표준 한자로 맞춘다(2026-12-27 도쿄 확장에서 등장한 이름들).
+# 표준 한자로 바꾸면 기존 읽기 사전이 그대로 쓰인다: 髙→高(たか) · 濵→浜(はま) · 﨑→崎(さき).
+_COMPAT_KANJI = str.maketrans("髙﨑濵邉邊澤國櫻龍當榮冨舘嶋蜙", "高崎浜辺辺沢国桜竜当栄富館島蚣")
+# 표준 한자로도 바꿀 수 없는 드문 한자 — 읽기만 직접 적는다.
+_EXTRA_READING = {"蜙": "しょう"}
+
 
 def ja_to_ko(text) -> str:
     """일본어가 섞인 표시 문자열을 한국어 표기로 바꾼다. 한글·ASCII는 그대로 둔다."""
     s = "" if text is None else str(text)
     if not s:
         return ""
+    # 분해된 탁점(ホ+゙ 등 NFD)을 합치고(NFC) 호환 한자를 표준 한자로 맞춘다.
+    # (이체자 한자는 문구 치환보다 뒤인 _reading_of 에서만 바꾼다 — '櫻坂46' 같은 문구 사전 항목 유지)
+    s = unicodedata.normalize("NFC", s).replace("\u3099", "").replace("\u309a", "")
     if not _JA.search(s):
         return s
     s, kept = _protect_original(s)
