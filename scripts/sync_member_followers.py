@@ -17,6 +17,10 @@
 - 같은 handle 결과가 여러 번이면 checkedAt 이 가장 늦은 값을 쓴다.
 - followers 가 숫자가 아니거나 null 이면 0으로 바꾸지 않고 랭킹·합계에서 제외한다.
   (status: protected / suspended / not_found 등도 같은 이유로 제외 — status 별 건수만 기록)
+- followers 가 0 이하(0명·음수)이면 점거·비활성·수집 오류로 보고 랭킹·합계에서 제외한다(excluded["zero_or_invalid"]).
+  0명을 0 으로도 랭킹에 올리지 않는다.
+- 팀+이름으로만 매칭됐는데 프로필에 확인된 X 링크(xUrl)가 없는 멤버는 결과의 handle 로 링크를 되살리지 않고
+  제외한다(excluded["no_profile_x"] — 점거·미확인 계정).
 - 급변 가드(quarantine): 직전 스냅샷(data/idol_member_followers.json) 대비 ±30% 또는 ±5,000명을 넘게
   달라진 값은 자동 보류한다(랭킹에 반영하지 않고 quarantine 목록에만 남김, --no-quarantine 로 해제).
 - 그룹 합계(followersSum)는 **팔로워 수가 확인된 멤버만 더한 값**이고,
@@ -342,6 +346,16 @@ def _checked_label(latest_iso: str, fallback_date: str):
     return fallback_date, fallback_date
 
 
+def is_nonpositive_raw(value) -> bool:
+    """parse_followers 가 None 을 돌려준 원본값이 0 이하 숫자인지(음수 등) — zero_or_invalid 로 분류."""
+    if isinstance(value, bool):
+        return False
+    try:
+        return float(str(value).replace(",", "").strip()) <= 0
+    except (TypeError, ValueError):
+        return False
+
+
 def is_quarantine(new_val: int, prev_val) -> bool:
     """직전 스냅샷 대비 ±30% 또는 ±5,000명 초과 급변이면 자동 보류."""
     if prev_val is None:
@@ -383,6 +397,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
     - 그룹 합계는 그 멤버가 속한 **각 팀에 모두** 더한다(팀의 실제 멤버 합산).
     - 팔로워 수가 확인된 멤버만 더하고, countedMembers < memberCount 면 partial=true(일부 집계).
     - followers null(status: protected/suspended/not_found 포함)은 0 으로 바꾸지 않고 제외한다.
+    - followers <= 0 은 랭킹·팀 합계에서 제외한다(excluded["zero_or_invalid"]).
     - 직전 스냅샷 대비 ±30% 또는 ±5,000명 급변은 자동 보류(quarantine)한다.
     """
     members_prof, by_handle, teams_prof = index_profiles(profiles_doc)
@@ -408,16 +423,28 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         if followers is None:
             stats["invalid"] += 1
             reason = status if status in EXCLUDED_STATUSES else "null"
+            if reason == "null" and is_nonpositive_raw(entry.get("followers")):
+                reason = "zero_or_invalid"
             excluded[reason] = excluded.get(reason, 0) + 1
             continue
         if status in EXCLUDED_STATUSES:
             stats["invalid"] += 1
             excluded[status] = excluded.get(status, 0) + 1
             continue
+        if followers <= 0:
+            # 0명(점거·비활성·수집 오류 의심)은 랭킹에도 팀 합계에도 올리지 않는다.
+            stats["invalid"] += 1
+            excluded["zero_or_invalid"] = excluded.get("zero_or_invalid", 0) + 1
+            continue
         handle = norm_handle(entry.get("handle") or entry.get("xUrl") or entry.get("url") or "")
         member = match_result(entry, members_prof, by_handle)
         if member is None:
             stats["unmatched"] += 1
+            continue
+        if not member["handle"]:
+            # 팀·이름만으로 걸린 멤버 — 프로필에 확인된 X 링크가 없으면 결과의 handle 로 링크를 되살리지 않는다.
+            stats["invalid"] += 1
+            excluded["no_profile_x"] = excluded.get("no_profile_x", 0) + 1
             continue
         clean_handle = handle if is_handle(handle) else member["handle"]
         prev_val = prev_map.get(clean_handle)

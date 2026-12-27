@@ -76,6 +76,7 @@ class MemberFollowersDataTests(unittest.TestCase):
                                round(doc["coverage"]["collected"] / doc["coverage"]["totalMembers"], 4), places=4)
         # followers null 등 제외 건수는 상태별로만 기록(null 을 0으로 바꾸지 않는다)
         self.assertIsInstance(doc["coverage"]["excluded"], dict)
+        self.assertEqual(doc["coverage"]["excluded"].get("zero_or_invalid"), 13)  # 0명 13명은 랭킹에서 제외
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
         self.assertGreaterEqual(len(self.teams), 100)
@@ -103,7 +104,8 @@ class MemberFollowersDataTests(unittest.TestCase):
             for key in ("name", "nameKo", "team", "handle", "followers", "photo", "category"):
                 self.assertIn(key, m, m.get("handle"))
             self.assertIsInstance(m["followers"], int)  # null·문자열이 0으로 바뀌어 들어오지 않는다
-            self.assertGreaterEqual(m["followers"], 0)
+            self.assertGreater(m["followers"], 0)  # 0명(점거·비활성)은 랭킹에 올리지 않는다
+            self.assertNotEqual(m["xUrl"], "https://x.com/0start_u_u")  # 점거 계정 링크 제거
             self.assertRegex(m["handle"], r"^[a-z0-9_]{1,30}$")
             self.assertEqual(m["xUrl"], "https://x.com/" + m["handle"])
             self.assertIn(m["category"], ("major", "underground", None))
@@ -189,6 +191,29 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertGreater(counts["other"], 0)
         self.assertEqual(sum(counts.values()), len(self.teams))
 
+    def test_removed_x_links_are_gone_and_no_seed_kept(self):
+        # 점거·미확인 12명 X 링크 제거 — 프로필·랭킹 데이터 어디에도 남지 않는다
+        removed = ("0start_u_u", "alice_kyunpani", "kimikyun_kohana", "kokoha_villain",
+                   "lastscene_uyu", "nanimono_azusa", "starnote_riosan", "lastscene_azusa",
+                   "rimu_heroines", "yachirincho", "melnoir_elu", "ai_festive")
+        for name in ("data/idol_team_profiles.json", "data/idol_teams.json",
+                     "data/team_profiles_state/enriched_profiles.json", "data/idol_member_followers.json"):
+            low = read(name).lower()
+            for handle in removed:
+                self.assertNotIn("x.com/" + handle, low, (name, handle))
+        # NO SEED 7명 링크는 그대로 유지
+        noseed = next(t for t in self.profiles["teams"] if t["name"] == "NO SEED")
+        kept = {followers.norm_handle(m.get("xUrl")) for m in noseed["memberProfiles"]}
+        self.assertEqual(kept, {"airu_noseed", "kao_noseed", "mina_noseed", "miubu_noseed",
+                                "rina_noseed", "sato_noseed", "yuika_noseed"})
+        # 12명은 멤버 랭킹에서도 빠지고, 0명 규칙으로 링크 없이 제외된 NO SEED 7명 중 1명(1폴로워)만 남는다
+        ranked = {m["handle"] for m in self.members}
+        self.assertFalse(ranked & set(removed))
+        self.assertIn("rina_noseed", ranked)
+        self.assertEqual([m["handle"] for m in self.members if m["followers"] < 10], ["rina_noseed"])
+        self.assertEqual(self.doc["coverage"]["excluded"].get("no_profile_x"), 5)
+        self.assertEqual(self.doc["coverage"]["excluded"].get("zero_or_invalid"), 13)
+
     def test_public_safety_clean(self):
         # rank·followers 같은 숫자 필드는 평가 대상에서 빼고(702·802 처럼 호실 번호 패턴과 겹치므로),
         # 이름·팀명·핸들·사진 경로 같은 문자열에 호실 번호·iCal 흔적이 없는지만 본다.
@@ -253,7 +278,7 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(stats["duplicates"], 1)
         self.assertEqual(stats["matched"], 5)
         self.assertEqual(stats["quarantined"], 0)
-        self.assertEqual(stats["excluded"], {"null": 2})  # N/A·음수는 null 로 0 처리 없이 제외
+        self.assertEqual(stats["excluded"], {"null": 1, "zero_or_invalid": 1})  # N/A 는 null, 음수는 zero_or_invalid 로 제외
 
         by_handle = {m["handle"]: m for m in doc["members"]}
         self.assertEqual(by_handle["aa1"]["followers"], 1500)
@@ -377,18 +402,45 @@ class SyncScriptTests(unittest.TestCase):
             {"handle": "aa2", "followers": None, "status": "suspended"},
             {"handle": "aa3", "followers": None, "status": "not_found"},
             {"handle": "bb1", "followers": None},
-            {"handle": "bb2", "followers": 0},  # 실제로 0 이라는 숫자가 온 경우는 숫자 그대로(별도 처리)
         ]
         doc, stats = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW)
         self.assertEqual(stats["excluded"], {"protected": 1, "suspended": 1, "not_found": 1, "null": 1})
-        self.assertEqual([m["handle"] for m in doc["members"]], ["bb2"])
-        self.assertEqual(doc["members"][0]["followers"], 0)
         # null 이었던 계정은 랭킹·그룹 합계 어디에도 0 으로 들어가지 않는다
-        self.assertNotIn("aa1", [m["handle"] for m in doc["members"]])
+        self.assertEqual(doc["members"], [])
+        self.assertEqual(doc["teams"], [])
+        for handle in ("aa1", "aa2", "aa3", "bb1"):
+            self.assertNotIn(handle, [m["handle"] for m in doc["members"]])
+
+    def test_zero_followers_excluded_from_ranking_and_sums(self):
+        # followers <= 0(0명 점거·비활성·수집 오류)은 랭킹·팀 합계 어디에도 올리지 않는다
+        results = [
+            {"handle": "aa1", "followers": 0},
+            {"handle": "aa2", "followers": 1200},
+            {"handle": "bb1", "followers": "0"},
+            {"handle": "bb2", "followers": -3},
+        ]
+        doc, stats = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW)
+        self.assertEqual(stats["excluded"], {"zero_or_invalid": 3})
+        self.assertEqual(doc["coverage"]["excluded"], {"zero_or_invalid": 3})
+        self.assertEqual([m["handle"] for m in doc["members"]], ["aa2"])
+        self.assertTrue(all(m["followers"] > 0 for m in doc["members"]))
+        self.assertEqual([m["rank"] for m in doc["members"]], [1])
         teams = {t["name"]: t for t in doc["teams"]}
-        self.assertEqual(set(teams), {"BETA"})
-        self.assertEqual(teams["BETA"]["countedMembers"], 1)
-        self.assertEqual(teams["BETA"]["followersSum"], 0)
+        self.assertEqual(set(teams), {"ALPHA"})  # BETA 는 전원 0명 → 팀 랭킹에서도 빠짐
+        self.assertEqual(teams["ALPHA"]["followersSum"], 1200)
+        self.assertEqual(teams["ALPHA"]["countedMembers"], 1)
+        self.assertIs(teams["ALPHA"]["partial"], True)
+
+    def test_member_without_profile_x_is_not_revived_by_team_name_match(self):
+        # xUrl 을 지운 멤버는 결과(handle+team+name)가 와도 team+name 매칭으로 링크를 되살리지 않는다
+        profiles = {"teams": [{"name": "GAMMA", "memberCount": 1, "members": ["G One"], "memberProfiles": [
+            {"name": "G One", "nameKo": "지원", "photo": "assets/teams/g1.webp"}]}]}
+        doc, stats = followers.build_document(profiles, {}, [
+            {"handle": "gg1", "followers": 50, "name": "G One", "team": "GAMMA"},
+        ], "2026-12-28", NOW)
+        self.assertEqual(stats["excluded"], {"no_profile_x": 1})
+        self.assertEqual(doc["members"], [])
+        self.assertEqual(doc["teams"], [])
 
     def test_quarantine_guard_holds_sudden_jumps(self):
         self.assertFalse(followers.is_quarantine(1200, 1000))      # +20% 통과
