@@ -1,0 +1,217 @@
+/* 오시스테 — 멤버·그룹 X 팔로워 랭킹 (ranking.html 전용 스타일)
+   landing.css 의 디자인 토큰(크림 배경·핑크/민트·라운드 카드·hero·footer)을 그대로 이어 쓴다.
+   기존에 없는 것은 랭킹 탭·검색/필터·순위 행뿐이다. */
+
+.hero-emoji { margin-right: 2px; }
+.rk-stat-date { font-size: 13px !important; letter-spacing: 0; }
+
+html[data-lang="ja"] .rk-tab, html[data-lang="ja"] .rank-name, html[data-lang="ja"] .rk-search,
+html[data-lang="ja"] .rk-select, html[data-lang="ja"] .rk-result, html[data-lang="ja"] .rk-asof,
+html[data-lang="ja"] .rk-sample-banner, html[data-lang="ja"] .rk-panel-note, html[data-lang="ja"] .rank-badge,
+html[data-lang="ja"] .retry-btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.rk-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 샘플 안내 배너 ---------- */
+.rk-sample-banner {
+  margin: 2px 0 10px;
+  padding: 10px 12px;
+  border: 1.5px dashed #E8B45C;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  color: var(--amber-strong);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 집계 시점 ---------- */
+.rk-asof {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 탭 (모바일 44px 이상) ---------- */
+.rk-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.rk-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  height: 46px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(11.5px, 3.5vw, 13.5px);
+  font-weight: 800;
+  line-height: 1.15;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+html[data-lang="ja"] .rk-tab { font-size: clamp(10.5px, 2.95vw, 12.5px); letter-spacing: 0; padding: 0 5px; }
+html[data-lang="ja"] .hero h1 { word-break: keep-all; }
+.rk-tab:active { transform: scale(0.97); }
+.rk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rk-tab.active, .rk-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--accent), #FF9DB8);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(242, 120, 155, 0.28);
+}
+
+/* ---------- 검색·그룹 필터 ---------- */
+.rk-panel { margin: 0 0 14px; }
+.rk-controls { display: flex; flex-direction: column; gap: 8px; margin: 0 0 4px; }
+@media (min-width: 640px) { .rk-controls { flex-direction: row; align-items: center; } .rk-field { flex: 1 1 0; } }
+.rk-field { display: block; min-width: 0; margin: 0; }
+.rk-search, .rk-select {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.rk-search::placeholder { color: #A8989E; font-weight: 600; }
+.rk-search:focus-visible, .rk-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.rk-result {
+  margin: 8px 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.rk-panel-note {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 로딩·오류 (venues.css 와 같은 결) ---------- */
+.loading { margin: 18px 0; padding: 20px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; }
+.load-error {
+  margin: 14px 0; padding: 16px; border: 1px dashed var(--pink); border-radius: 16px;
+  background: #FFF7FA; text-align: center; font-size: 13px; font-weight: 700; color: var(--accent-strong);
+}
+.load-error p { margin: 0 0 10px; }
+.retry-btn {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px;
+  background: var(--accent-strong); color: #FFFFFF; font-family: inherit;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+}
+
+/* ---------- 순위 목록 ---------- */
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank-row {
+  display: grid;
+  grid-template-columns: 30px 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.rank-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 999px;
+  background: var(--pink-soft); color: var(--accent-strong);
+  font-family: var(--font-mono); font-size: 13px; font-weight: 800; line-height: 1;
+}
+.rank-no.top1 { background: linear-gradient(135deg, #FFE28A, #FFC94D); color: #7A4E00; }
+.rank-no.top2 { background: linear-gradient(135deg, #EFF3F8, #D2DCE8); color: #44546B; }
+.rank-no.top3 { background: linear-gradient(135deg, #FFD9B8, #F2AE7A); color: #7E3E0E; }
+
+.rank-ava {
+  display: block; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid var(--line); background: var(--pink-soft); flex: 0 0 auto;
+  position: relative;
+}
+.rank-ava img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rank-ava-fallback {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--accent-strong);
+}
+.team-row .rank-ava { border-radius: 13px; background: var(--mint-soft); }
+
+.rank-body { min-width: 0; }
+.rank-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.rank-name { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; color: #3F3238; line-height: 1.3; overflow-wrap: anywhere; }
+.rank-team {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px;
+  border-radius: 999px; border: 1px solid var(--pink); background: var(--pink-soft);
+  color: var(--accent-strong); font-size: 11px; font-weight: 800;
+  text-decoration: none; white-space: nowrap;
+}
+.rank-team:hover, .rank-team:focus-visible { border-color: var(--accent); outline: none; }
+.rank-badge {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px;
+  border-radius: 999px; border: 1px solid; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+}
+.rank-badge.partial { background: var(--amber-soft); border-color: #E8B45C; color: var(--amber-strong); }
+.rank-badge.full { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-strong); }
+.rank-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.rank-meta-item { white-space: nowrap; }
+.rank-handle {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 2px;
+  color: var(--accent-strong); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.rank-handle:hover, .rank-handle:focus-visible { text-decoration: underline; outline: none; }
+
+.rank-figure { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; line-height: 1.15; }
+.rank-count { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--accent-strong); }
+.rank-exact { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+@media (max-width: 360px) {
+  .rank-row { grid-template-columns: 26px 40px minmax(0, 1fr) auto; gap: 6px; padding: 9px 9px; }
+  .rank-no { width: 26px; height: 26px; font-size: 12px; }
+  .rank-ava { width: 40px; height: 40px; }
+  .rank-count { font-size: 14px; }
+}

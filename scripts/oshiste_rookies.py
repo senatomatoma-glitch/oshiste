@@ -809,6 +809,7 @@ def _hero_meta_html(current: str = PAGE_FILE) -> str:
         ("planner.html", "🗓️ 내 원정", "🗓️ 参戦予定"),
         ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
         ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+        ("ranking.html", "🏆 랭킹", "🏆 ランキング"),
         (PAGE_FILE, H1_KO, H1_JA),
     )
     out = []
