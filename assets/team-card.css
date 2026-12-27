@@ -1126,3 +1126,58 @@ html[data-lang="ja"] .solo-member-name { font-family: "Hiragino Maru Gothic ProN
 .solo-sns-btn:hover,
 .solo-sns-btn:focus-visible { filter: brightness(1.08); outline: none; }
 .solo-sns-btn:active { transform: scale(0.94); }
+
+/* ── 🏆 단독 공연 카드 랭킹·팔로워 배지 (팀 카드 모달 tc-badge--rank · tc-mp-followers 와 같은 톤) ── */
+.solo-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #F0D08A;
+  background: linear-gradient(135deg, #FFF3D6 0%, #FFF9EA 55%, #EAF9F3 100%);
+  color: #8A5300;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.solo-rank-badge:hover,
+.solo-rank-badge:focus-visible { border-color: #E0A73C; outline: none; transform: translateY(-1px); }
+.solo-rank-badge:active { transform: scale(0.96); }
+.solo-rank-icon { font-size: 11px; line-height: 1; }
+.solo-rank-partial {
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #FFE8C2;
+  color: #8A5300;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.solo-member-followers {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid #F0D08A;
+  background: #FFF7E4;
+  color: #8A5300;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.solo-member-followers-n { color: #B4451F; }
+.solo-member-followers-r { color: #8A6B32; font-size: 8px; }

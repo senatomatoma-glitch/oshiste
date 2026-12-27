@@ -1258,11 +1258,17 @@
     var box = el("div", "solo-members");
     box.setAttribute("role", "list");
     box.setAttribute("aria-label", tr.memberSection);
+    box.setAttribute("data-team", (team && team.name) || "");
     var grid = el("div", "solo-members-grid");
     list.forEach(function (m) {
       var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
       var item = el("div", "solo-member");
       item.setAttribute("role", "listitem");
+      // 🏆 랭킹 데이터가 나중에 도착해도 멤버를 다시 찾을 수 있게 이름·X 주소를 남긴다.
+      item.setAttribute("data-m-name", m.name || "");
+      item.setAttribute("data-m-ko", m.nameKo || "");
+      item.setAttribute("data-m-x", m.xUrl || "");
+      item.setAttribute("data-team", (team && team.name) || "");
       var ava = el("span", "solo-member-ava");
       var img = document.createElement("img");
       img.alt = "";
@@ -1282,6 +1288,12 @@
       nm.setAttribute("data-ko", m.nameKo || m.name);
       nm.setAttribute("data-ja", m.name || m.nameKo);
       item.appendChild(nm);
+      // 🏆 멤버 팔로워·전체 순위 배지 — 랭킹이 이미 로드돼 있으면 바로(없으면 숨김, 0 표시 금지).
+      var mr = findMemberRank(m, team, team && team.name);
+      if (mr) {
+        item.setAttribute("data-solo-followers", "1");
+        item.appendChild(makeSoloMemberFollowerBadge(mr, display, lang));
+      }
       if (m.xUrl) {
         var a = document.createElement("a");
         a.className = "solo-member-x";
@@ -1317,6 +1329,174 @@
     var val = (row.querySelector && row.querySelector(".ei-val")) || row;
     if (val && typeof val.appendChild === "function") val.appendChild(block);
     return true;
+  }
+
+  /* 🏆 단독 공연 카드용 랭킹·팔로워 배지 — 팀 카드 모달(tc-badge--rank · tc-mp-followers)과 같은
+   *    data/idol_member_followers.json 을 쓴다. 데이터가 없으면 아무 배지도 만들지 않는다. */
+  function soloTeamFor(name, lookup) {
+    var team = null;
+    if (typeof lookup === "function") team = lookup(name);
+    if (!team && teamMap) team = teamMap.get(normName(name)) || null;
+    return team;
+  }
+
+  /* 공연 카드 안 「팀 정보」/「チーム情報」 줄 — 없으면 null. */
+  function soloInfoRow(card) {
+    if (!card || typeof card.querySelectorAll !== "function") return null;
+    var rows = card.querySelectorAll(".event-info .ei-row");
+    for (var i = 0; i < (rows ? rows.length : 0); i++) {
+      var row = rows[i];
+      var key = row && row.querySelector ? row.querySelector(".ei-key") : null;
+      if (!key) continue;
+      var k = (key.getAttribute && (key.getAttribute("data-ko") || key.getAttribute("data-ja"))) || key.textContent || "";
+      k = String(k).trim();
+      if (k === "팀 정보" || k === "チーム情報") return row;
+    }
+    return null;
+  }
+
+  /* 팀 랭킹 배지(🏆 #122 · 8.2万) — 탭하면 랭킹 페이지의 해당 그룹 필터로 이동(KO/JA 분기). */
+  function makeSoloRankBadge(teamRank, team, teamName, lang) {
+    var tr = I18N[lang] || I18N.ko;
+    var teamKey = teamRank.teamKey || normName(teamRank.name || teamName);
+    var nameJa = teamRank.name || (team && team.name) || teamName;
+    var nameKo = (team && team.nameKo) || nameJa;
+    var display = lang === "ja" ? nameJa : nameKo;
+    var a = el("a", "solo-rank-badge");
+    a.href = "ranking.html?team=" + encodeURIComponent(teamKey) + (lang === "ja" ? "&lang=ja" : "");
+    a.setAttribute("data-rank-team", teamKey);
+    a.setAttribute("data-rank", String(teamRank.rank));
+    a.setAttribute("data-followers-sum", String(teamRank.followersSum));
+    a.setAttribute("data-name-ko", nameKo);
+    a.setAttribute("data-name-ja", nameJa);
+    a.setAttribute("aria-label", tr.rankTeamAria(display, teamRank.rank));
+    a.appendChild(el("span", "solo-rank-icon", "🏆"));
+    a.appendChild(el("span", "solo-rank-text", "#" + teamRank.rank + " · " + compactFollowers(teamRank.followersSum, lang)));
+    if (teamRank.partial) a.appendChild(el("span", "solo-rank-partial", tr.rankPartial));
+    return a;
+  }
+
+  /* 멤버 팔로워·전체 순위 배지(2.4万 #430) — 멤버 이름 아래·𝕏 버튼 위. */
+  function makeSoloMemberFollowerBadge(mr, display, lang) {
+    var tr = I18N[lang] || I18N.ko;
+    var nameJa = mr.name || mr.nameKo || display;
+    var nameKo = mr.nameKo || mr.name || display;
+    var fb = el("span", "solo-member-followers");
+    fb.setAttribute("data-rank", String(mr.rank));
+    fb.setAttribute("data-followers", String(mr.followers));
+    fb.setAttribute("data-name-ko", nameKo);
+    fb.setAttribute("data-name-ja", nameJa);
+    fb.setAttribute("aria-label", tr.rankMemberAria(display, mr.rank, exactFollowers(mr.followers)));
+    fb.appendChild(el("span", "solo-member-followers-n", compactFollowers(mr.followers, lang)));
+    fb.appendChild(el("span", "solo-member-followers-r", "#" + mr.rank));
+    return fb;
+  }
+
+  /* 언어 전환 — 배지 숫자 표기(万/만)·링크(&lang=ja)·aria-label 을 맞춘다. */
+  function syncSoloRankBadge(a, lang) {
+    if (!a) return;
+    var tr = I18N[lang] || I18N.ko;
+    var sum = a.getAttribute("data-followers-sum");
+    var rank = a.getAttribute("data-rank") || "";
+    var teamKey = a.getAttribute("data-rank-team") || "";
+    var nameJa = a.getAttribute("data-name-ja") || "";
+    var nameKo = a.getAttribute("data-name-ko") || nameJa;
+    var display = lang === "ja" ? nameJa : nameKo;
+    if (teamKey) a.href = "ranking.html?team=" + encodeURIComponent(teamKey) + (lang === "ja" ? "&lang=ja" : "");
+    if (rank && sum !== null && sum !== undefined && sum !== "") {
+      var txt = (typeof a.querySelector === "function") ? a.querySelector(".solo-rank-text") : null;
+      if (txt) txt.textContent = "#" + rank + " · " + compactFollowers(sum, lang);
+      a.setAttribute("aria-label", tr.rankTeamAria(display, rank));
+    }
+  }
+
+  function syncSoloMemberBadge(fb, lang) {
+    if (!fb) return;
+    var tr = I18N[lang] || I18N.ko;
+    var followers = fb.getAttribute("data-followers");
+    var rank = fb.getAttribute("data-rank") || "";
+    var nameJa = fb.getAttribute("data-name-ja") || "";
+    var nameKo = fb.getAttribute("data-name-ko") || nameJa;
+    var display = lang === "ja" ? nameJa : nameKo;
+    if (followers === null || followers === undefined || followers === "") return;
+    var n = (typeof fb.querySelector === "function") ? fb.querySelector(".solo-member-followers-n") : null;
+    if (n) n.textContent = compactFollowers(followers, lang);
+    if (rank) fb.setAttribute("aria-label", tr.rankMemberAria(display, rank, exactFollowers(followers)));
+  }
+
+  /* 단독 출연 카드에 🏆 팀 랭킹 배지를 붙인다(「팀 정보」 줄 → 없으면 출연 줄). 랭킹에 없는 팀은 숨김. */
+  function applySoloRankBadge(card, lookup) {
+    if (!followerTeamMap) return false;
+    var row = soloLineupRow(card);
+    if (!row) return false;
+    var name = soloTeamName(row);
+    if (!name) return false;
+    var team = soloTeamFor(name, lookup);
+    var teamRank = findTeamRank(team, name);
+    if (!teamRank) return false;
+    var lang = getLang();
+    var infoHost = soloInfoRow(card);
+    var infoVal = (infoHost && infoHost.querySelector) ? infoHost.querySelector(".ei-val") : null;
+    var lineVal = (row.querySelector && row.querySelector(".ei-val")) || null;
+    var val = infoVal || lineVal || row;
+    if (!val || typeof val.appendChild !== "function") return false;
+    var existing = (typeof val.querySelector === "function") ? val.querySelector(".solo-rank-badge") : null;
+    if (val.getAttribute && val.getAttribute("data-solo-rank") === "1") {
+      if (existing) syncSoloRankBadge(existing, lang);
+      return false;
+    }
+    var badge = makeSoloRankBadge(teamRank, team, name, lang);
+    if (val.setAttribute) val.setAttribute("data-solo-rank", "1");
+    if (!infoVal && typeof val.insertBefore === "function") {
+      var members = (typeof val.querySelector === "function") ? val.querySelector(".solo-members") : null;
+      if (members) { val.insertBefore(badge, members); return true; }
+    }
+    val.appendChild(badge);
+    return true;
+  }
+
+  /* 단독 출연 카드의 멤버 칸마다 팔로워·순위 배지를 붙인다. 팔로워가 확인되지 않은 멤버는 숨김. */
+  function applySoloFollowerBadges(card, lookup) {
+    if (!followerMemberByHandle) return 0;
+    if (!card || typeof card.querySelectorAll !== "function") return 0;
+    var row = soloLineupRow(card);
+    var rowTeam = row ? soloTeamName(row) : "";
+    var items = card.querySelectorAll(".solo-member");
+    var lang = getLang();
+    var added = 0;
+    for (var i = 0; i < (items ? items.length : 0); i++) {
+      var item = items[i];
+      if (!item || typeof item.getAttribute !== "function") continue;
+      var teamName = item.getAttribute("data-team") || rowTeam;
+      var team = soloTeamFor(teamName, lookup);
+      var m = {
+        name: item.getAttribute("data-m-name") || "",
+        nameKo: item.getAttribute("data-m-ko") || "",
+        xUrl: item.getAttribute("data-m-x") || ""
+      };
+      var mr = findMemberRank(m, team || { name: teamName }, teamName);
+      if (!mr) continue;                       // 데이터 없는 멤버는 배지 없음(0 표시 금지)
+      if (item.getAttribute("data-solo-followers") === "1") {
+        var prev = (typeof item.querySelector === "function") ? item.querySelector(".solo-member-followers") : null;
+        if (prev) syncSoloMemberBadge(prev, lang);
+        continue;
+      }
+      var display = lang === "ja" ? (mr.name || mr.nameKo || m.name) : (mr.nameKo || mr.name || m.nameKo);
+      var fb = makeSoloMemberFollowerBadge(mr, display, lang);
+      item.setAttribute("data-solo-followers", "1");
+      var xBtn = (typeof item.querySelector === "function") ? item.querySelector(".solo-member-x") : null;
+      if (xBtn && typeof item.insertBefore === "function") item.insertBefore(fb, xBtn);
+      else if (typeof item.appendChild === "function") item.appendChild(fb);
+      added++;
+    }
+    return added;
+  }
+
+  function refreshSoloRankBadges() {
+    if (!document.querySelectorAll) return;
+    var lang = getLang();
+    Array.prototype.forEach.call(document.querySelectorAll(".solo-rank-badge[data-rank-team]"), function (a) { syncSoloRankBadge(a, lang); });
+    Array.prototype.forEach.call(document.querySelectorAll(".solo-member-followers[data-followers]"), function (fb) { syncSoloMemberBadge(fb, lang); });
   }
 
   /* ── 그룹명 칩 옆 미니 공식 SNS 아이콘 (X · Instagram · YouTube) — 단독 출연 카드 전용 ──
@@ -1369,6 +1549,7 @@
 
   var soloLoading = false;
   var soloSnsLoading = false;
+  var soloRankLoading = false;
   function renderSoloForOpenCard(card) {
     if (!card || !card.classList || !card.classList.contains("open")) return;
     var row = soloLineupRow(card);
@@ -1404,6 +1585,19 @@
         Array.prototype.forEach.call(open, function (c) { applySoloSnsBlock(c); });
       });
     }
+    // 🏆 팀 랭킹·멤버 팔로워 배지 — 랭킹 데이터가 도착하면 열린 공연 카드에 배지를 붙인다.
+    //    (실패해도 카드 기본 동작은 그대로)
+    if (followerTeamMap) {
+      applySoloRankBadge(card);
+      applySoloFollowerBadges(card);
+    } else if (!soloRankLoading) {
+      soloRankLoading = true;
+      loadFollowers().then(function () {
+        soloRankLoading = false;
+        var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+        Array.prototype.forEach.call(open, function (c) { applySoloRankBadge(c); applySoloFollowerBadges(c); });
+      }).catch(function () { soloRankLoading = false; });
+    }
   }
 
   /* 상세(상세 · 팁) 열림 클릭을 감지 — #list 핸들러가 .open 을 먼저 토글한 뒤 버블링으로 도착한다. */
@@ -1433,6 +1627,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".solo-members"), function (b) {
       b.setAttribute("aria-label", label);
     });
+    refreshSoloRankBadges();
   }
   if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
     try {
@@ -1705,7 +1900,15 @@
       apply: applySoloMemberBlock,
       buildSns: buildSoloSnsBlock,
       applySns: applySoloSnsBlock,
-      render: renderSoloForOpenCard
+      render: renderSoloForOpenCard,
+      infoRow: soloInfoRow,
+      buildRank: makeSoloRankBadge,
+      applyRank: applySoloRankBadge,
+      buildFollowerBadge: makeSoloMemberFollowerBadge,
+      applyFollowers: applySoloFollowerBadges,
+      syncRank: syncSoloRankBadge,
+      syncMember: syncSoloMemberBadge,
+      refreshBadges: refreshSoloRankBadges
     },
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
     _followers: {
