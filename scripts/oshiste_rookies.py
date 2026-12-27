@@ -810,6 +810,7 @@ def _hero_meta_html(current: str = PAGE_FILE) -> str:
         ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
         ("anniversary.html", "🎉 기념일", "🎉 記念日"),
         ("ranking.html", "🏆 랭킹", "🏆 ランキング"),
+        ("news.html", "📰 뉴스", "📰 ニュース"),
         (PAGE_FILE, H1_KO, H1_JA),
     )
     out = []
