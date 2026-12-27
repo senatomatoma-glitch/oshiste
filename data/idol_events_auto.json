@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T17:59:51+09:00",
+ "generatedAt": "2026-12-27T18:28:32+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,24 +142,21 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 102,
-  "pages_failed": 2,
+  "pages_ok": 104,
+  "pages_failed": 0,
   "pages_missing": 2,
-  "entries": 827,
+  "entries": 834,
   "kept": 349,
-  "dropped_past": 454,
+  "dropped_past": 461,
   "dropped_curated": 4,
   "dropped_same": 13,
   "dropped_non_idol_band": 30,
   "detail_cached": 148,
   "detail_fetched": 7,
   "detail_failed": 0,
-  "keyword_filtered": 358,
+  "keyword_filtered": 383,
   "skipped": [],
-  "errors": [
-   "grit 2026-12 URLError",
-   "grit 2027-01 URLError"
-  ]
+  "errors": []
  },
  "events": [
   {
@@ -7873,6 +7870,18 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-18",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-18T21:00+09:00",
+     "end": "2027-01-05T19:00+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-05T19:00+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",
@@ -8062,6 +8071,19 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-14",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-14T21:30+09:00",
+     "end": "2027-01-04T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-04T23:59+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
