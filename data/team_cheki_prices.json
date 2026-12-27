@@ -1,708 +1,708 @@
 {
- "schema": 1,
- "updatedAt": "2026-12-28",
- "checkedAt": "2026-12-28",
- "note": "팀별 상시 체키·특전권 요금표 (25팀). 공식 1차 출처(공식 사이트·공식 lit.link·공식 X)에서 실제 금액이 확인된 항목만 그대로 옮겼다. 추정·평균가 없음. 공연별로 금액이 달라질 수 있음.",
- "teams": {
-  "sugarspark": {
-   "name": "SUGAR SPARK",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ撮影",
-     "labelKo": "체키 촬영",
-     "priceJpy": 1000,
-     "noteJa": "2ショット or ソロ・交流60秒・日付/サイン/コメント付き",
-     "noteKo": "2샷 또는 솔로 · 교류 60초 · 날짜·사인·코멘트 포함"
+  "schema": 1,
+  "updatedAt": "2026-12-28",
+  "checkedAt": "2026-12-28",
+  "note": "팀별 상시 체키·특전권 요금표 (25팀). 공식 1차 출처(공식 사이트·공식 lit.link·공식 X)에서 실제 금액이 확인된 항목만 그대로 옮겼다. 추정·평균가 없음. 공연별로 금액이 달라질 수 있음.",
+  "teams": {
+    "sugarspark": {
+      "name": "SUGAR SPARK",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ撮影",
+          "labelKo": "체키 촬영",
+          "priceJpy": 1000,
+          "noteJa": "2ショット or ソロ・交流60秒・日付/サイン/コメント付き",
+          "noteKo": "2샷 또는 솔로 · 교류 60초 · 날짜·사인·코멘트 포함"
+        },
+        {
+          "labelJa": "デジショ撮影",
+          "labelKo": "디지쇼 촬영",
+          "priceJpy": 1000,
+          "noteJa": "2ショット or ソロ・交流90秒・日付/サイン/コメント付き",
+          "noteKo": "2샷 또는 솔로 · 교류 90초 · 날짜·사인·코멘트 포함"
+        },
+        {
+          "labelJa": "写真撮影",
+          "labelKo": "사진 촬영",
+          "priceJpy": 1000,
+          "noteJa": "ソロのみ・30秒写真撮り放題・スマホ/デジカメ撮影",
+          "noteKo": "솔로만 · 30초 사진 촬영 · 스마트폰·디지털카메라"
+        }
+      ],
+      "noteJa": "撮影券 ALL 1,000円・10枚まとめ買いで1枚プレゼント／ご新規様無料特典：公式＆メンバーXフォローで全員と写メ＆交流プレゼント",
+      "noteKo": "촬영권 모두 ¥1,000 · 10장 묶음 구매 시 1장 증정 / 신규 무료 특전: 공식·멤버 X 팔로우 시 전원과 셀카·교류 증정",
+      "sourceUrl": "https://lit.link/sugarspark",
+      "sourceLabel": "公式 lit.link（特典会レギュレーション）",
+      "checkedAt": "2026-12-27"
     },
-    {
-     "labelJa": "デジショ撮影",
-     "labelKo": "디지쇼 촬영",
-     "priceJpy": 1000,
-     "noteJa": "2ショット or ソロ・交流90秒・日付/サイン/コメント付き",
-     "noteKo": "2샷 또는 솔로 · 교류 90초 · 날짜·사인·코멘트 포함"
+    "うぃるめり": {
+      "name": "うぃるめり！",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "2,000円チェキ券",
+          "labelKo": "¥2,000 체키권",
+          "priceJpy": 2000,
+          "noteJa": "名前・日付・サイン・コメント・90秒お話し",
+          "noteKo": "이름·날짜·사인·코멘트 · 대화 90초"
+        },
+        {
+          "labelJa": "1,000円チェキ券",
+          "labelKo": "¥1,000 체키권",
+          "priceJpy": 1000,
+          "noteJa": "名前・日付・30秒お話し",
+          "noteKo": "이름·날짜 · 대화 30초"
+        }
+      ],
+      "noteJa": "全メンバー共通・有効期限なし／まとめ買い：10枚購入でもう1枚プレゼント",
+      "noteKo": "전 멤버 공통·유효기간 없음 / 묶음 구매: 10장 구매 시 1장 증정",
+      "sourceUrl": "https://lit.link/willmerry_idol",
+      "sourceLabel": "公式 lit.link（特典会レギュレーション）",
+      "checkedAt": "2026-12-27"
     },
-    {
-     "labelJa": "写真撮影",
-     "labelKo": "사진 촬영",
-     "priceJpy": 1000,
-     "noteJa": "ソロのみ・30秒写真撮り放題・スマホ/デジカメ撮影",
-     "noteKo": "솔로만 · 30초 사진 촬영 · 스마트폰·디지털카메라"
+    "matatabi": {
+      "name": "matatabi",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "小判チェキ券",
+          "labelKo": "고반(소형) 체키권",
+          "priceJpy": 1000,
+          "noteJa": "サインなし・撮影後トーク30秒・当日限り有効",
+          "noteKo": "사인 없음 · 촬영 후 대화 30초 · 당일 한정"
+        },
+        {
+          "labelJa": "大判チェキ券",
+          "labelKo": "오반(대형) 체키권",
+          "priceJpy": 1500,
+          "noteJa": "サインあり・撮影後トーク60秒・当日限り有効",
+          "noteKo": "사인 있음 · 촬영 후 대화 60초 · 당일 한정"
+        }
+      ],
+      "noteJa": "ご新規様特典：公式X＆メンバーX全員フォローで1人ずつと写メ＆60秒交流／ポイントカード：指名入場または5,000円以上のお買い上げ毎に1pt",
+      "noteKo": "신규 특전: 공식·멤버 X 전원 팔로우 시 1명씩 셀카·60초 교류 / 포인트카드: 지목 입장 또는 ¥5,000 이상 구매마다 1pt",
+      "sourceUrl": "https://lit.link/matatabiinfo",
+      "sourceLabel": "公式 lit.link（レギュレーションについて）",
+      "checkedAt": "2026-12-27"
+    },
+    "妖狐繚乱": {
+      "name": "妖狐繚乱",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "撮影交流札（チェキ）",
+          "labelKo": "촬영교류권(체키)",
+          "priceJpy": 1000,
+          "noteJa": "チェキ（ツーショット/ソロショット）+1分交流",
+          "noteKo": "체키(2샷/솔로) + 1분 교류"
+        },
+        {
+          "labelJa": "写文交流札",
+          "labelKo": "사문교류권",
+          "priceJpy": 1000,
+          "noteJa": "写真+メッセージカード+2分交流",
+          "noteKo": "사진+메시지 카드 + 2분 교류"
+        },
+        {
+          "labelJa": "写真札",
+          "labelKo": "사진권",
+          "priceJpy": 500,
+          "noteJa": "写真1枚・交流なし",
+          "noteKo": "사진 1장 · 교류 없음"
+        },
+        {
+          "labelJa": "署名札",
+          "labelKo": "서명권",
+          "priceJpy": 500,
+          "noteJa": "お好きなものにサイン+1分交流",
+          "noteKo": "원하는 물품에 사인 + 1분 교류"
+        }
+      ],
+      "noteJa": "お支払い：現金 / PayPay・撮影交流札のチェキを写真に代用可",
+      "noteKo": "결제: 현금 / PayPay · 촬영교류권 체키를 사진으로 대체 가능",
+      "sourceUrl": "https://lit.link/yokoryoran317",
+      "sourceLabel": "公式 lit.link（物販メニュー）",
+      "checkedAt": "2026-12-27"
+    },
+    "luvhz": {
+      "name": "LuvHz",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券（コメント付き）",
+          "labelKo": "체키권(코멘트 포함)",
+          "priceJpy": 1500,
+          "noteJa": "LuvHz.お目当て入場・初見の方は何枚でも1,000円",
+          "noteKo": "LuvHz. 지목 입장·첫 방문자는 몇 장이든 ¥1,000"
+        },
+        {
+          "labelJa": "チェキ券（コメント無し）",
+          "labelKo": "체키권(코멘트 없음)",
+          "priceJpy": 1000
+        },
+        {
+          "labelJa": "First Luv チェキ券（はじめての方限定）",
+          "labelKo": "First Luv 체키권(첫 방문자 한정)",
+          "priceJpy": 500,
+          "noteJa": "お一人様1枚限定",
+          "noteKo": "1인 1장 한정"
+        },
+        {
+          "labelJa": "Welcome Back チェキ券（久しぶりの方限定）",
+          "labelKo": "Welcome Back 체키권(오랜만에 오신 분 한정)",
+          "priceJpy": 500,
+          "noteJa": "お一人様1枚限定",
+          "noteKo": "1인 1장 한정"
+        }
+      ],
+      "noteJa": "GOODS MENU（物販メニュー）掲載のチェキ券価格",
+      "noteKo": "공식 GOODS MENU·INFORMATION 안내 기준",
+      "sourceUrl": "https://lit.link/luvhz0731",
+      "sourceLabel": "公式 lit.link（GOODS MENU / INFORMATION）",
+      "checkedAt": "2026-12-27"
+    },
+    "まいどあり": {
+      "name": "まいどあり！",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "サインチェキ券（個別・共通）",
+          "labelKo": "사인 체키권(개별·공통)",
+          "priceJpy": 1500,
+          "noteJa": "日付・宛名・サイン",
+          "noteKo": "날짜·받는 이름·사인"
+        },
+        {
+          "labelJa": "共通コメント券",
+          "labelKo": "공통 코멘트권",
+          "priceJpy": 500,
+          "noteJa": "サインチェキ券（別途）と併用・日付/宛名/サイン＋コメント",
+          "noteKo": "사인 체키권(별도)과 함께 사용 · 날짜·받는 이름·사인+코멘트"
+        },
+        {
+          "labelJa": "写メ券",
+          "labelKo": "셀카권",
+          "priceJpy": 1000,
+          "noteJa": "メンバーと写メ撮影（短めトーク付き）・スマホ/携帯のみ",
+          "noteKo": "멤버와 셀카 촬영(짧은 대화 포함) · 스마트폰·휴대폰만"
+        }
+      ],
+      "noteJa": "10枚まとめ買いでサインチェキ券1枚お渡し＋1ポイント進呈／ご新規様は無料特典あり／決済：現金・カード・各種電子決済・PayPay",
+      "noteKo": "10장 묶음 구매 시 사인 체키권 1장+포인트 1점 / 신규 방문자 무료 특전 있음 / 결제: 현금·카드·각종 전자결제·PayPay",
+      "sourceUrl": "https://lit.link/mydoari",
+      "sourceLabel": "公式 lit.link（CHEKI REGULATION）",
+      "checkedAt": "2026-12-27"
+    },
+    "sprise": {
+      "name": "SPRISE",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券",
+          "labelKo": "체키권",
+          "priceJpy": 1000,
+          "noteJa": "受付にて購入・交流60秒（撮影時間込み）",
+          "noteKo": "접수에서 구매 · 교류 60초(촬영 시간 포함)"
+        }
+      ],
+      "noteJa": "SPチケットやポイントカードも受付で引換可／2ショット撮影は1枚のみ・メンバー撮影のみは30秒／ワイドチェキは定期公演限定販売",
+      "noteKo": "SP티켓·포인트카드도 접수에서 교환 가능 / 2샷 촬영은 1장만·멤버 단독 촬영은 30초 / 와이드 체키는 정기공연 한정 판매",
+      "sourceUrl": "https://sprise.jp/notes",
+      "sourceLabel": "SPRISE 公式サイト（notes）",
+      "checkedAt": "2026-12-27"
+    },
+    "chancemovement": {
+      "name": "Chance Movement",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ撮影券",
+          "labelKo": "체키 촬영권",
+          "priceJpy": 1000,
+          "noteJa": "チェキ撮影・デジタルショット撮影",
+          "noteKo": "체키 촬영 · 디지털샷 촬영"
+        },
+        {
+          "labelJa": "サイン券",
+          "labelKo": "사인권",
+          "priceJpy": 500,
+          "noteJa": "1枚：私物等へのサイン記入（60秒）／2枚：ピン写2枚 など",
+          "noteKo": "1장: 소지품 사인(60초) / 2장: 솔로 사진 2장 등"
+        }
+      ],
+      "noteJa": "特典会への参加はチェキ券orサイン券が必要（1枚ずつ利用可能）",
+      "noteKo": "특전회 참가는 체키권 또는 사인권 필요(1장씩 사용 가능)",
+      "sourceUrl": "https://chancemovement.wixsite.com/my-site/shop",
+      "sourceLabel": "Chance Movement 公式サイト（物販）",
+      "checkedAt": "2026-12-27"
+    },
+    "caprice": {
+      "name": "caprice",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "トーク付きチェキ券",
+          "labelKo": "대화 포함 체키권",
+          "priceJpy": 1500,
+          "noteJa": "2shot or ソロチェキ・1分トーク・サイン・コメント付き／¥15,000ご購入で11枚",
+          "noteKo": "2샷 또는 솔로 체키 · 1분 대화·사인·코멘트 포함 / ¥15,000 구매 시 11장"
+        },
+        {
+          "labelJa": "サインのみチェキ券",
+          "labelKo": "사인만 체키권",
+          "priceJpy": 1000,
+          "noteJa": "2shot or ソロチェキ・交流なし・サイン付き",
+          "noteKo": "2샷 또는 솔로 체키 · 교류 없음 · 사인 포함"
+        }
+      ],
+      "noteJa": "お会計1万円毎に「スペシャルカプリス券」プレゼント",
+      "noteKo": "결제 ¥10,000마다 '스페셜 카프리스권' 증정",
+      "sourceUrl": "https://lit.link/caprice829",
+      "sourceLabel": "公式 lit.link（レギュレーション）",
+      "checkedAt": "2026-12-27"
+    },
+    "スキトオルアオ": {
+      "name": "スキトオルアオ",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券（交流のみ）",
+          "labelKo": "체키권(교류만)",
+          "priceJpy": 1000,
+          "noteJa": "サイン・コメントなし・2ショット/ソロ選択可・お手持ちのカメラで撮影可",
+          "noteKo": "사인·코멘트 없음 · 2샷/솔로 선택 가능 · 본인 카메라로 촬영 가능"
+        },
+        {
+          "labelJa": "集合チェキ",
+          "labelKo": "단체 체키",
+          "priceJpy": 3000
+        }
+      ],
+      "sourceUrl": "https://lit.link/sukitoruao",
+      "sourceLabel": "公式 lit.link（スキトオルアオ OFFICIAL GOODS）",
+      "checkedAt": "2026-12-27"
+    },
+    "skilloflight": {
+      "name": "SKILL of light",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券",
+          "labelKo": "체키권",
+          "priceJpy": 1500,
+          "noteJa": "お好きなメンバー1人と2ショットor1ショット・落書き＆交流2分付き",
+          "noteKo": "원하는 멤버 1명과 2샷 또는 1샷 · 낙서·교류 2분 포함"
+        },
+        {
+          "labelJa": "チェキ券 10枚まとめ買い",
+          "labelKo": "체키권 10장 묶음",
+          "priceJpy": 15000,
+          "noteJa": "約2,000円分のおまけ付き（チェキ券もう1枚＋30秒撮影券or10秒動画券）",
+          "noteKo": "약 ¥2,000 상당 덤 포함(체키권 1장 추가+30초 촬영권 또는 10초 영상권)"
+        },
+        {
+          "labelJa": "ワイドチェキ",
+          "labelKo": "와이드 체키",
+          "priceJpy": 3000,
+          "noteJa": "メンバー全員と一緒にワイドチェキ・全員サイン＆交流付き（1人1分）",
+          "noteKo": "전원과 와이드 체키 · 전원 사인·교류 포함(1인 1분)"
+        },
+        {
+          "labelJa": "30秒撮影",
+          "labelKo": "30초 촬영",
+          "priceJpy": 500,
+          "noteJa": "お手持ちのスマホorカメラで30秒撮影・何枚撮ってもOK",
+          "noteKo": "본인 스마트폰·카메라로 30초 촬영 · 몇 장이든 가능"
+        },
+        {
+          "labelJa": "2ショット撮影",
+          "labelKo": "2샷 촬영",
+          "priceJpy": 1000,
+          "noteJa": "お手持ちのスマホorカメラで2ショット撮影・交流1分付き",
+          "noteKo": "본인 스마트폰·카메라로 2샷 촬영 · 교류 1분 포함"
+        },
+        {
+          "labelJa": "グッズサイン",
+          "labelKo": "굿즈 사인",
+          "priceJpy": 500,
+          "noteJa": "公式グッズに1分間サイン・落書き（私物は不可）",
+          "noteKo": "공식 굿즈에 1분간 사인·낙서(소지품 불가)"
+        }
+      ],
+      "noteJa": "新規無料：初めましての方限定・お手持ちのスマホorカメラで2ショット撮影・交流1分（Xフォローでメンバー全員無料）",
+      "noteKo": "신규 무료: 첫 방문 한정 · 본인 스마트폰·카메라로 2샷 촬영 · 교류 1분(X 팔로우 시 전 멤버 무료)",
+      "sourceUrl": "https://lit.link/skilloflight",
+      "sourceLabel": "公式 lit.link（物販メニュー）",
+      "checkedAt": "2026-12-27"
+    },
+    "イロハサクラ": {
+      "name": "イロハサクラ",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ（サイン・お話1分つき）",
+          "labelKo": "체키(사인·대화 1분 포함)",
+          "priceJpy": 1500
+        },
+        {
+          "labelJa": "チェキ（サイン・お話なし）",
+          "labelKo": "체키(사인·대화 없음)",
+          "priceJpy": 1000
+        },
+        {
+          "labelJa": "デコプリ（デジタルのチェキ・サインとお話1分つき）",
+          "labelKo": "데코프리(디지털 체키 · 사인·대화 1분 포함)",
+          "priceJpy": 1000
+        }
+      ],
+      "noteJa": "はじめての方の写メ（メンバーカードつき・お1人1回）無料",
+      "noteKo": "첫 방문자 셀카(멤버 카드 포함·1인 1회) 무료",
+      "sourceUrl": "https://irohasakura.com/about/",
+      "sourceLabel": "イロハサクラ 公式サイト（about）",
+      "checkedAt": "2026-12-27"
+    },
+    "脳内パステル": {
+      "name": "脳内パステル",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "共通特典券",
+          "labelKo": "공통 특전권",
+          "priceJpy": 1000,
+          "noteJa": "メンバー1人とチェキor写メ（お話・サイン無し）・2枚使用で集合チェキ/写メ",
+          "noteKo": "멤버 1명과 체키 또는 셀카(대화·사인 없음) · 2장으로 단체 체키·셀카"
+        },
+        {
+          "labelJa": "サイン券",
+          "labelKo": "사인권",
+          "priceJpy": 500,
+          "noteJa": "特典券or白チェキとセットで使用可（お話・サインあり）",
+          "noteKo": "특전권 또는 흰 체키와 함께 사용(대화·사인 포함)"
+        },
+        {
+          "labelJa": "60秒撮影券",
+          "labelKo": "60초 촬영권",
+          "priceJpy": 1500,
+          "noteJa": "メンバー1人60秒間カメラまたはスマホで撮影可",
+          "noteKo": "멤버 1명 60초간 카메라·스마트폰 촬영 가능"
+        }
+      ],
+      "noteJa": "特典券11枚 ¥10,000／サイン券11枚 ¥5,000／特典券11枚＆サイン券11枚 ¥15,000／60秒撮影券11枚 ¥15,000／ご新規様・紹介者は写メ＋1分お話が無料／PayPay不可",
+      "noteKo": "특전권 11장 ¥10,000 / 사인권 11장 ¥5,000 / 특전권 11장+사인권 11장 ¥15,000 / 60초 촬영권 11장 ¥15,000 / 신규·소개자는 셀카+1분 대화 무료 / PayPay 불가",
+      "sourceUrl": "https://lit.link/nounaipastel",
+      "sourceLabel": "公式 lit.link（2026年 物販レギュレーション）",
+      "checkedAt": "2026-12-27"
+    },
+    "あおぞらをキミに": {
+      "name": "あおぞらをキミに",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "共通特典券",
+          "labelKo": "공통 특전권",
+          "priceJpy": 1000,
+          "noteJa": "メンバー1人とチェキor写メ（お話・サイン無し）・2枚使用で集合チェキ/写メ",
+          "noteKo": "멤버 1명과 체키 또는 셀카(대화·사인 없음) · 2장으로 단체 체키·셀카"
+        },
+        {
+          "labelJa": "サイン券",
+          "labelKo": "사인권",
+          "priceJpy": 500,
+          "noteJa": "特典券or白チェキとセットで使用可（お話・サインあり）",
+          "noteKo": "특전권 또는 흰 체키와 함께 사용(대화·사인 포함)"
+        },
+        {
+          "labelJa": "60秒撮影券",
+          "labelKo": "60초 촬영권",
+          "priceJpy": 1500,
+          "noteJa": "メンバー1人60秒間カメラまたはスマホで撮影可",
+          "noteKo": "멤버 1명 60초간 카메라·스마트폰 촬영 가능"
+        }
+      ],
+      "noteJa": "特典券11枚 ¥10,000／サイン券11枚 ¥5,000／特典券11枚＆サイン券11枚 ¥15,000／60秒撮影券11枚 ¥15,000／ご新規様・紹介者は写メ＋1分お話が無料",
+      "noteKo": "특전권 11장 ¥10,000 / 사인권 11장 ¥5,000 / 특전권 11장+사인권 11장 ¥15,000 / 60초 촬영권 11장 ¥15,000 / 신규·소개자는 셀카+1분 대화 무료",
+      "sourceUrl": "https://lit.link/aozorawokimini",
+      "sourceLabel": "公式 lit.link（物販レギュレーション）",
+      "checkedAt": "2026-12-27"
+    },
+    "ワッツさーくる": {
+      "name": "ワッツ◎さーくる",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券（トーク・コメント・サイン付き）",
+          "labelKo": "체키권(대화·코멘트·사인 포함)",
+          "priceJpy": 2000,
+          "noteJa": "現金 ¥2,000 / キャッシュレス ¥2,100",
+          "noteKo": "현금 ¥2,000 / 캐시리스 ¥2,100"
+        },
+        {
+          "labelJa": "写メ券（トーク付き）",
+          "labelKo": "셀카권(대화 포함)",
+          "priceJpy": 1500,
+          "noteJa": "現金 ¥1,500 / キャッシュレス ¥1,600",
+          "noteKo": "현금 ¥1,500 / 캐시리스 ¥1,600"
+        }
+      ],
+      "noteJa": "2026/7/1(水)より改定・スマホ/一眼レフ/自撮りで撮影可",
+      "noteKo": "2026/7/1(수)부터 개정 · 스마트폰·DSLR 카메라·셀카 촬영 가능",
+      "sourceUrl": "https://x.com/whatscircle/status/2066487131330195583",
+      "sourceLabel": "公式X @whatscircle（物販レギュレーション変更のお知らせ）",
+      "checkedAt": "2026-12-27"
+    },
+    "キラピュアップ": {
+      "name": "キラピュアップ",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券",
+          "labelKo": "체키권",
+          "priceJpy": 1500,
+          "noteJa": "チェキ撮影（ピン／2ショット）・トーク・日付／宛名／サイン／コメント・2枚出し可能（メンバー別絵柄）",
+          "noteKo": "체키 촬영(단독/2샷)·토크·날짜/수신인/사인/코멘트·2장 내기 가능(멤버별 그림)"
+        },
+        {
+          "labelJa": "ノーマル券",
+          "labelKo": "노멀권",
+          "priceJpy": 1000,
+          "noteJa": "トレカ風ブロマイド（トレカ＋トーク・日付／宛名／サイン／コメント・各メンバー10種ランダム）／写真撮影（カメラ・スマホ30秒・ピンのみ・トークなし）",
+          "noteKo": "트레카풍 브로마이드(트레카+토크·날짜/수신인/사인/코멘트·각 멤버 10종 랜덤) / 사진 촬영(카메라·스마트폰 30초·단독만·토크 없음)"
+        }
+      ],
+      "noteJa": "お会計10,000円ごとに1pt／新規無料券：公式＆全メンバーXフォローで全メンバーと写メ（ピン／2s）＋トーク／現金・PayPay利用可能／購入制限なし・使用期限なし・返金交換不可",
+      "noteKo": "결제 ¥10,000마다 1pt / 신규 무료권: 공식·전 멤버 X 팔로우 시 전 멤버와 셀피(단독/2샷)+토크 / 현금·PayPay 사용 가능 / 구매 제한 없음·사용 기한 없음·환불 교환 불가",
+      "sourceUrl": "https://x.com/KiraPure_up/status/2095868549965504885",
+      "sourceLabel": "キラピュアップ 公式X（特典券レギュレーション 2026-09-04）",
+      "checkedAt": "2026-12-27"
+    },
+    "マリークラウン": {
+      "name": "マリークラウン",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "サインありチェキ券",
+          "labelKo": "사인 체키권",
+          "priceJpy": 2000,
+          "noteJa": "メンバー個別チェキ券・トークあり",
+          "noteKo": "멤버 개별 체키권 · 대화 있음"
+        },
+        {
+          "labelJa": "サインなしチェキ券",
+          "labelKo": "사인 없는 체키권",
+          "priceJpy": 1000,
+          "noteJa": "メンバー共通券・トークなし",
+          "noteKo": "멤버 공통권 · 대화 없음"
+        }
+      ],
+      "noteJa": "決済：現金・クレジットカード・電子マネー（交通系IC・QUICPay・iD）・QRコードPayPay／有効期限は翌月末まで（券面に記載）／新規特典：公式Xとメンバー7人全員フォローで写メ・15秒動画（1回目・2回目：トーク付き写メ、3回目：15秒動画）",
+      "noteKo": "결제: 현금·신용카드·전자화폐(교통계 IC·QUICPay·iD)·QR코드 PayPay / 유효기간은 다음 달 말일까지(권면 기재) / 신규 특전: 공식 X와 멤버 7명 전원 팔로우 시 셀카·15초 영상(1·2회차: 대화 포함 셀카, 3회차: 15초 영상)",
+      "sourceUrl": "https://note.com/mariecrown/n/ndee59cfa9a4e",
+      "sourceLabel": "マリークラウン 公式note（物販レギュレーション 2026-05-30）",
+      "checkedAt": "2026-12-28"
+    },
+    "絶対少女": {
+      "name": "絶対少女",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "特典券",
+          "labelKo": "특전권",
+          "priceJpy": 1000,
+          "noteJa": "1枚：サインなしチェキ＋トーク／2枚：サインありチェキ＋トーク／3枚：サイン＆コメントチェキ＋トーク",
+          "noteKo": "1장: 사인 없는 체키+대화 / 2장: 사인 체키+대화 / 3장: 사인·코멘트 체키+대화"
+        }
+      ],
+      "noteJa": "現金・キャッシュレス／1回の会計で10枚まで／10枚購入ごとに2ショット写メ券1枚プレゼント（スマホ撮影）／1回のお並びでチェキは2枚まで",
+      "noteKo": "현금·캐시리스 / 1회 결제 10장까지 / 10장 구매마다 2샷 셀카권 1장 증정(스마트폰 촬영) / 1회 줄서기 체키 2장까지",
+      "sourceUrl": "https://zettaisyo-jo.com/tokutenkai/",
+      "sourceLabel": "絶対少女 公式サイト（特典会の流れ）",
+      "checkedAt": "2026-12-28"
+    },
+    "bluegoats": {
+      "name": "BLUEGOATS",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "青チェキ（サイン・トーク付き）単独",
+          "labelKo": "청 체키(사인·대화 포함) 단독",
+          "priceJpy": 2500,
+          "noteJa": "単独公演・女性は2,000円",
+          "noteKo": "단독 공연 · 여성 2,000엔"
+        },
+        {
+          "labelJa": "青チェキ（サイン・トーク付き）対バン",
+          "labelKo": "청 체키(사인·대화 포함) 합동",
+          "priceJpy": 2000,
+          "noteJa": "対バン公演・女性は1,500円",
+          "noteKo": "합동 공연 · 여성 1,500엔"
+        },
+        {
+          "labelJa": "赤チェキ（撮影のみ）",
+          "labelKo": "레드 체키(촬영만)",
+          "priceJpy": 1000,
+          "noteJa": "撮影のみ・サイン/トークなし",
+          "noteKo": "촬영만 · 사인·대화 없음"
+        }
+      ],
+      "noteJa": "料金・販売場所・時間は公演によって異なります／女性割引：主催公演・対バン1,500円、ワンマンライブ2,000円（サイン・トーク付きの青チェキ限定）／支払い：現金・クレジットカードOK",
+      "noteKo": "요금·판매 장소·시간은 공연마다 다름 / 여성 할인: 주최·합동 공연 1,500엔, 원맨 라이브 2,000엔(사인·대화 포함 청 체키 한정) / 결제: 현금·신용카드 가능",
+      "sourceUrl": "https://bluegoats.jp/news/9e4402a9-1dc2-492d-8e01-164b48f9265e",
+      "sourceLabel": "BLUEGOATS 公式サイト（特典会の参加方法）",
+      "checkedAt": "2026-12-28"
+    },
+    "prsmin": {
+      "name": "PRSMIN",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "サインありチェキ券",
+          "labelKo": "사인 체키권",
+          "priceJpy": 1500,
+          "noteJa": "サイン＆コメント付き・2ショット/ソロ選択可",
+          "noteKo": "사인·코멘트 포함 · 2샷/솔로 선택 가능"
+        },
+        {
+          "labelJa": "サインなしチェキ券",
+          "labelKo": "사인 없는 체키권",
+          "priceJpy": 1000,
+          "noteJa": "サインなし・2ショット/ソロ選択可・2枚で私物サイン券として使用可",
+          "noteKo": "사인 없음 · 2샷/솔로 선택 가능 · 2장으로 소지품 사인권 사용 가능"
+        }
+      ],
+      "noteJa": "券の有効期限は販売月の翌々月の月末まで（例：5月購入→7/31まで）",
+      "noteKo": "권 유효기간은 판매월 다음다음 달 말일까지(예: 5월 구매 → 7/31까지)",
+      "sourceUrl": "https://prsmin.com/news/0aa1d262-175b-4251-b1a0-91eb80f9d435",
+      "sourceLabel": "PRSMIN 公式サイト（物販・特典会につきまして 2025-06-12）",
+      "checkedAt": "2026-12-28"
+    },
+    "neverendroll": {
+      "name": "NEVER END ROLL",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券",
+          "labelKo": "체키권",
+          "priceJpy": 2000,
+          "noteJa": "1枚・税込・サインなし／2ショット or ソロ撮影＆トーク",
+          "noteKo": "1장 · 세금 포함 · 사인 없음 / 2샷 또는 솔로 촬영+대화"
+        }
+      ],
+      "noteJa": "当日限り有効／1会計につき1メンバー2枚まで／メンバー別 全9種類",
+      "noteKo": "당일 한정 유효 / 1회 결제당 멤버 1명 2장까지 / 멤버별 전 9종",
+      "sourceUrl": "https://neverendroll.com/news/2026-07-08/",
+      "sourceLabel": "NEVER END ROLL 公式サイト（ライブ・物販・特典会レギュレーション 2026-07-08）",
+      "checkedAt": "2026-12-28"
+    },
+    "yoloz": {
+      "name": "YOLOZ",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "サインありチェキ券",
+          "labelKo": "사인 체키권",
+          "priceJpy": 1500,
+          "noteJa": "サインありチェキ・2ショット/ソロ選択可",
+          "noteKo": "사인 체키 · 2샷/솔로 선택 가능"
+        },
+        {
+          "labelJa": "サインなしチェキ券",
+          "labelKo": "사인 없는 체키권",
+          "priceJpy": 1000,
+          "noteJa": "1枚でサインなしチェキ、2枚でサインありチェキ券として使用可・2ショット/ソロ選択可",
+          "noteKo": "1장은 사인 없는 체키, 2장은 사인 체키권으로 사용 가능 · 2샷/솔로 선택 가능"
+        }
+      ],
+      "noteJa": "すべてメンバー共通券／1度の撮影でチェキ合計2枚まで／券の有効期限は販売月の翌々月の月末まで",
+      "noteKo": "전부 멤버 공통권 / 1회 촬영 시 체키 합계 2장까지 / 권 유효기간은 판매월 다음다음 달 말일까지",
+      "sourceUrl": "https://yoloz.tokyo/news/835a7b58-014f-4025-9580-e85b0ba60d22",
+      "sourceLabel": "YOLOZ 公式サイト（ライブレギュレーション／特典会・物販について 2024-02-09）",
+      "checkedAt": "2026-12-28"
+    },
+    "アイドルは下剋上": {
+      "name": "アイドルは下剋上",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "チェキ券",
+          "labelKo": "체키권",
+          "priceJpy": 2000,
+          "noteJa": "1枚・サイン付きチェキ（2ショット or ピン）・撮影後サインを書きながら1分お話",
+          "noteKo": "1장 · 사인 체키(2샷 또는 단독) · 촬영 후 사인하며 1분 대화"
+        },
+        {
+          "labelJa": "写メ券",
+          "labelKo": "셀카권",
+          "priceJpy": 1500,
+          "noteJa": "2ショット or ピン・撮影後1分お話",
+          "noteKo": "2샷 또는 단독 · 촬영 후 1분 대화"
+        },
+        {
+          "labelJa": "トーク券",
+          "labelKo": "토크권",
+          "priceJpy": 1000,
+          "noteJa": "1枚につきトーク1分",
+          "noteKo": "1장당 대화 1분"
+        }
+      ],
+      "noteJa": "1度の並びで最大2枚まで／特典会内容：サイン付きチェキ（2ショット or ピン）・写メ（2ショット or ピン）・トーク券",
+      "noteKo": "1회 줄서기 최대 2장까지 / 특전회 내용: 사인 체키(2샷 또는 단독)·셀카(2샷 또는 단독)·토크권",
+      "sourceUrl": "https://aijou.luvly.jp/regulation/",
+      "sourceLabel": "アイドルは下剋上 公式サイト（レギュレーション）",
+      "checkedAt": "2026-12-28"
+    },
+    "lovepanic": {
+      "name": "LOVE PANIC!",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "サインチェキ",
+          "labelKo": "사인 체키",
+          "priceJpy": 1500,
+          "noteJa": "トーク40秒／日付・宛名・サイン入り／写メへの変更可",
+          "noteKo": "대화 40초 / 날짜·받는 이름·사인 포함 / 셀카로 변경 가능"
+        },
+        {
+          "labelJa": "コメント券",
+          "labelKo": "코멘트권",
+          "priceJpy": 500,
+          "noteJa": "サインチェキ券と併用でコメント記載／トーク追加20秒",
+          "noteKo": "사인 체키권과 함께 사용해 코멘트 기재 / 대화 20초 추가"
+        },
+        {
+          "labelJa": "30秒動画",
+          "labelKo": "30초 영상",
+          "priceJpy": 3000,
+          "noteJa": "メンバーと30秒動画を撮影できます",
+          "noteKo": "멤버와 30초 영상 촬영 가능"
+        }
+      ],
+      "noteJa": "同一会計でサインチェキ券10枚まとめ買いでスクラッチくじプレゼント／チェキ券の同時出しは3枚まで／FC会員は毎月サインチェキ券プレゼント／特典会の内容はイベントごとに異なる場合があります",
+      "noteKo": "같은 결제로 사인 체키권 10장 묶음 구매 시 스크래치 쿠폰 증정 / 체키권 동시 제출은 3장까지 / FC 회원은 매월 사인 체키권 증정 / 특전회 내용은 이벤트마다 다를 수 있음",
+      "sourceUrl": "https://lovepanic.info/",
+      "sourceLabel": "LOVE PANIC! 公式サイト（特典会レギュレーション）",
+      "checkedAt": "2026-12-28"
+    },
+    "あ恋見つけちゃいました": {
+      "name": "あ！恋見つけちゃいました…♡",
+      "currency": "JPY",
+      "items": [
+        {
+          "labelJa": "写メ",
+          "labelKo": "셀카",
+          "priceJpy": 1000
+        },
+        {
+          "labelJa": "サインありチェキ",
+          "labelKo": "사인 체키",
+          "priceJpy": 2000
+        }
+      ],
+      "noteJa": "チェキ10枚まとめ購入で「写メ券1枚」プレゼント（購入上限100枚）／特典会参加にはライブチケットが必要",
+      "noteKo": "체키 10장 묶음 구매 시 「셀카권 1장」 증정(구매 상한 100장) / 특전회 참가에는 라이브 티켓 필요",
+      "sourceUrl": "https://koimitu.live",
+      "sourceLabel": "あ！恋見つけちゃいました…♡ 公式サイト（特典会の流れ・レギュレーション）",
+      "checkedAt": "2026-12-28"
     }
-   ],
-   "noteJa": "撮影券 ALL 1,000円・10枚まとめ買いで1枚プレゼント／ご新規様無料特典：公式＆メンバーXフォローで全員と写メ＆交流プレゼント",
-   "noteKo": "촬영권 모두 ¥1,000 · 10장 묶음 구매 시 1장 증정 / 신규 무료 특전: 공식·멤버 X 팔로우 시 전원과 셀카·교류 증정",
-   "sourceUrl": "https://lit.link/sugarspark",
-   "sourceLabel": "公式 lit.link（特典会レギュレーション）",
-   "checkedAt": "2026-12-27"
-  },
-  "うぃるめり": {
-   "name": "うぃるめり！",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "2,000円チェキ券",
-     "labelKo": "¥2,000 체키권",
-     "priceJpy": 2000,
-     "noteJa": "名前・日付・サイン・コメント・90秒お話し",
-     "noteKo": "이름·날짜·사인·코멘트 · 대화 90초"
-    },
-    {
-     "labelJa": "1,000円チェキ券",
-     "labelKo": "¥1,000 체키권",
-     "priceJpy": 1000,
-     "noteJa": "名前・日付・30秒お話し",
-     "noteKo": "이름·날짜 · 대화 30초"
-    }
-   ],
-   "noteJa": "全メンバー共通・有効期限なし／まとめ買い：10枚購入でもう1枚プレゼント",
-   "noteKo": "전 멤버 공통·유효기간 없음 / 묶음 구매: 10장 구매 시 1장 증정",
-   "sourceUrl": "https://lit.link/willmerry_idol",
-   "sourceLabel": "公式 lit.link（特典会レギュレーション）",
-   "checkedAt": "2026-12-27"
-  },
-  "matatabi": {
-   "name": "matatabi",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "小判チェキ券",
-     "labelKo": "고반(소형) 체키권",
-     "priceJpy": 1000,
-     "noteJa": "サインなし・撮影後トーク30秒・当日限り有効",
-     "noteKo": "사인 없음 · 촬영 후 대화 30초 · 당일 한정"
-    },
-    {
-     "labelJa": "大判チェキ券",
-     "labelKo": "오반(대형) 체키권",
-     "priceJpy": 1500,
-     "noteJa": "サインあり・撮影後トーク60秒・当日限り有効",
-     "noteKo": "사인 있음 · 촬영 후 대화 60초 · 당일 한정"
-    }
-   ],
-   "noteJa": "ご新規様特典：公式X＆メンバーX全員フォローで1人ずつと写メ＆60秒交流／ポイントカード：指名入場または5,000円以上のお買い上げ毎に1pt",
-   "noteKo": "신규 특전: 공식·멤버 X 전원 팔로우 시 1명씩 셀카·60초 교류 / 포인트카드: 지목 입장 또는 ¥5,000 이상 구매마다 1pt",
-   "sourceUrl": "https://lit.link/matatabiinfo",
-   "sourceLabel": "公式 lit.link（レギュレーションについて）",
-   "checkedAt": "2026-12-27"
-  },
-  "妖狐繚乱": {
-   "name": "妖狐繚乱",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "撮影交流札（チェキ）",
-     "labelKo": "촬영교류권(체키)",
-     "priceJpy": 1000,
-     "noteJa": "チェキ（ツーショット/ソロショット）+1分交流",
-     "noteKo": "체키(2샷/솔로) + 1분 교류"
-    },
-    {
-     "labelJa": "写文交流札",
-     "labelKo": "사문교류권",
-     "priceJpy": 1000,
-     "noteJa": "写真+メッセージカード+2分交流",
-     "noteKo": "사진+메시지 카드 + 2분 교류"
-    },
-    {
-     "labelJa": "写真札",
-     "labelKo": "사진권",
-     "priceJpy": 500,
-     "noteJa": "写真1枚・交流なし",
-     "noteKo": "사진 1장 · 교류 없음"
-    },
-    {
-     "labelJa": "署名札",
-     "labelKo": "서명권",
-     "priceJpy": 500,
-     "noteJa": "お好きなものにサイン+1分交流",
-     "noteKo": "원하는 물품에 사인 + 1분 교류"
-    }
-   ],
-   "noteJa": "お支払い：現金 / PayPay・撮影交流札のチェキを写真に代用可",
-   "noteKo": "결제: 현금 / PayPay · 촬영교류권 체키를 사진으로 대체 가능",
-   "sourceUrl": "https://lit.link/yokoryoran317",
-   "sourceLabel": "公式 lit.link（物販メニュー）",
-   "checkedAt": "2026-12-27"
-  },
-  "luvhz": {
-   "name": "LuvHz",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券（コメント付き）",
-     "labelKo": "체키권(코멘트 포함)",
-     "priceJpy": 1500,
-     "noteJa": "LuvHz.お目当て入場・初見の方は何枚でも1,000円",
-     "noteKo": "LuvHz. 지목 입장·첫 방문자는 몇 장이든 ¥1,000"
-    },
-    {
-     "labelJa": "チェキ券（コメント無し）",
-     "labelKo": "체키권(코멘트 없음)",
-     "priceJpy": 1000
-    },
-    {
-     "labelJa": "First Luv チェキ券（はじめての方限定）",
-     "labelKo": "First Luv 체키권(첫 방문자 한정)",
-     "priceJpy": 500,
-     "noteJa": "お一人様1枚限定",
-     "noteKo": "1인 1장 한정"
-    },
-    {
-     "labelJa": "Welcome Back チェキ券（久しぶりの方限定）",
-     "labelKo": "Welcome Back 체키권(오랜만에 오신 분 한정)",
-     "priceJpy": 500,
-     "noteJa": "お一人様1枚限定",
-     "noteKo": "1인 1장 한정"
-    }
-   ],
-   "noteJa": "GOODS MENU（物販メニュー）掲載のチェキ券価格",
-   "noteKo": "공식 GOODS MENU·INFORMATION 안내 기준",
-   "sourceUrl": "https://lit.link/luvhz0731",
-   "sourceLabel": "公式 lit.link（GOODS MENU / INFORMATION）",
-   "checkedAt": "2026-12-27"
-  },
-  "まいどあり": {
-   "name": "まいどあり！",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "サインチェキ券（個別・共通）",
-     "labelKo": "사인 체키권(개별·공통)",
-     "priceJpy": 1500,
-     "noteJa": "日付・宛名・サイン",
-     "noteKo": "날짜·받는 이름·사인"
-    },
-    {
-     "labelJa": "共通コメント券",
-     "labelKo": "공통 코멘트권",
-     "priceJpy": 500,
-     "noteJa": "サインチェキ券（別途）と併用・日付/宛名/サイン＋コメント",
-     "noteKo": "사인 체키권(별도)과 함께 사용 · 날짜·받는 이름·사인+코멘트"
-    },
-    {
-     "labelJa": "写メ券",
-     "labelKo": "셀카권",
-     "priceJpy": 1000,
-     "noteJa": "メンバーと写メ撮影（短めトーク付き）・スマホ/携帯のみ",
-     "noteKo": "멤버와 셀카 촬영(짧은 대화 포함) · 스마트폰·휴대폰만"
-    }
-   ],
-   "noteJa": "10枚まとめ買いでサインチェキ券1枚お渡し＋1ポイント進呈／ご新規様は無料特典あり／決済：現金・カード・各種電子決済・PayPay",
-   "noteKo": "10장 묶음 구매 시 사인 체키권 1장+포인트 1점 / 신규 방문자 무료 특전 있음 / 결제: 현금·카드·각종 전자결제·PayPay",
-   "sourceUrl": "https://lit.link/mydoari",
-   "sourceLabel": "公式 lit.link（CHEKI REGULATION）",
-   "checkedAt": "2026-12-27"
-  },
-  "sprise": {
-   "name": "SPRISE",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券",
-     "labelKo": "체키권",
-     "priceJpy": 1000,
-     "noteJa": "受付にて購入・交流60秒（撮影時間込み）",
-     "noteKo": "접수에서 구매 · 교류 60초(촬영 시간 포함)"
-    }
-   ],
-   "noteJa": "SPチケットやポイントカードも受付で引換可／2ショット撮影は1枚のみ・メンバー撮影のみは30秒／ワイドチェキは定期公演限定販売",
-   "noteKo": "SP티켓·포인트카드도 접수에서 교환 가능 / 2샷 촬영은 1장만·멤버 단독 촬영은 30초 / 와이드 체키는 정기공연 한정 판매",
-   "sourceUrl": "https://sprise.jp/notes",
-   "sourceLabel": "SPRISE 公式サイト（notes）",
-   "checkedAt": "2026-12-27"
-  },
-  "chancemovement": {
-   "name": "Chance Movement",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ撮影券",
-     "labelKo": "체키 촬영권",
-     "priceJpy": 1000,
-     "noteJa": "チェキ撮影・デジタルショット撮影",
-     "noteKo": "체키 촬영 · 디지털샷 촬영"
-    },
-    {
-     "labelJa": "サイン券",
-     "labelKo": "사인권",
-     "priceJpy": 500,
-     "noteJa": "1枚：私物等へのサイン記入（60秒）／2枚：ピン写2枚 など",
-     "noteKo": "1장: 소지품 사인(60초) / 2장: 솔로 사진 2장 등"
-    }
-   ],
-   "noteJa": "特典会への参加はチェキ券orサイン券が必要（1枚ずつ利用可能）",
-   "noteKo": "특전회 참가는 체키권 또는 사인권 필요(1장씩 사용 가능)",
-   "sourceUrl": "https://chancemovement.wixsite.com/my-site/shop",
-   "sourceLabel": "Chance Movement 公式サイト（物販）",
-   "checkedAt": "2026-12-27"
-  },
-  "caprice": {
-   "name": "caprice",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "トーク付きチェキ券",
-     "labelKo": "대화 포함 체키권",
-     "priceJpy": 1500,
-     "noteJa": "2shot or ソロチェキ・1分トーク・サイン・コメント付き／¥15,000ご購入で11枚",
-     "noteKo": "2샷 또는 솔로 체키 · 1분 대화·사인·코멘트 포함 / ¥15,000 구매 시 11장"
-    },
-    {
-     "labelJa": "サインのみチェキ券",
-     "labelKo": "사인만 체키권",
-     "priceJpy": 1000,
-     "noteJa": "2shot or ソロチェキ・交流なし・サイン付き",
-     "noteKo": "2샷 또는 솔로 체키 · 교류 없음 · 사인 포함"
-    }
-   ],
-   "noteJa": "お会計1万円毎に「スペシャルカプリス券」プレゼント",
-   "noteKo": "결제 ¥10,000마다 '스페셜 카프리스권' 증정",
-   "sourceUrl": "https://lit.link/caprice829",
-   "sourceLabel": "公式 lit.link（レギュレーション）",
-   "checkedAt": "2026-12-27"
-  },
-  "スキトオルアオ": {
-   "name": "スキトオルアオ",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券（交流のみ）",
-     "labelKo": "체키권(교류만)",
-     "priceJpy": 1000,
-     "noteJa": "サイン・コメントなし・2ショット/ソロ選択可・お手持ちのカメラで撮影可",
-     "noteKo": "사인·코멘트 없음 · 2샷/솔로 선택 가능 · 본인 카메라로 촬영 가능"
-    },
-    {
-     "labelJa": "集合チェキ",
-     "labelKo": "단체 체키",
-     "priceJpy": 3000
-    }
-   ],
-   "sourceUrl": "https://lit.link/sukitoruao",
-   "sourceLabel": "公式 lit.link（スキトオルアオ OFFICIAL GOODS）",
-   "checkedAt": "2026-12-27"
-  },
-  "skilloflight": {
-   "name": "SKILL of light",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券",
-     "labelKo": "체키권",
-     "priceJpy": 1500,
-     "noteJa": "お好きなメンバー1人と2ショットor1ショット・落書き＆交流2分付き",
-     "noteKo": "원하는 멤버 1명과 2샷 또는 1샷 · 낙서·교류 2분 포함"
-    },
-    {
-     "labelJa": "チェキ券 10枚まとめ買い",
-     "labelKo": "체키권 10장 묶음",
-     "priceJpy": 15000,
-     "noteJa": "約2,000円分のおまけ付き（チェキ券もう1枚＋30秒撮影券or10秒動画券）",
-     "noteKo": "약 ¥2,000 상당 덤 포함(체키권 1장 추가+30초 촬영권 또는 10초 영상권)"
-    },
-    {
-     "labelJa": "ワイドチェキ",
-     "labelKo": "와이드 체키",
-     "priceJpy": 3000,
-     "noteJa": "メンバー全員と一緒にワイドチェキ・全員サイン＆交流付き（1人1分）",
-     "noteKo": "전원과 와이드 체키 · 전원 사인·교류 포함(1인 1분)"
-    },
-    {
-     "labelJa": "30秒撮影",
-     "labelKo": "30초 촬영",
-     "priceJpy": 500,
-     "noteJa": "お手持ちのスマホorカメラで30秒撮影・何枚撮ってもOK",
-     "noteKo": "본인 스마트폰·카메라로 30초 촬영 · 몇 장이든 가능"
-    },
-    {
-     "labelJa": "2ショット撮影",
-     "labelKo": "2샷 촬영",
-     "priceJpy": 1000,
-     "noteJa": "お手持ちのスマホorカメラで2ショット撮影・交流1分付き",
-     "noteKo": "본인 스마트폰·카메라로 2샷 촬영 · 교류 1분 포함"
-    },
-    {
-     "labelJa": "グッズサイン",
-     "labelKo": "굿즈 사인",
-     "priceJpy": 500,
-     "noteJa": "公式グッズに1分間サイン・落書き（私物は不可）",
-     "noteKo": "공식 굿즈에 1분간 사인·낙서(소지품 불가)"
-    }
-   ],
-   "noteJa": "新規無料：初めましての方限定・お手持ちのスマホorカメラで2ショット撮影・交流1分（Xフォローでメンバー全員無料）",
-   "noteKo": "신규 무료: 첫 방문 한정 · 본인 스마트폰·카메라로 2샷 촬영 · 교류 1분(X 팔로우 시 전 멤버 무료)",
-   "sourceUrl": "https://lit.link/skilloflight",
-   "sourceLabel": "公式 lit.link（物販メニュー）",
-   "checkedAt": "2026-12-27"
-  },
-  "イロハサクラ": {
-   "name": "イロハサクラ",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ（サイン・お話1分つき）",
-     "labelKo": "체키(사인·대화 1분 포함)",
-     "priceJpy": 1500
-    },
-    {
-     "labelJa": "チェキ（サイン・お話なし）",
-     "labelKo": "체키(사인·대화 없음)",
-     "priceJpy": 1000
-    },
-    {
-     "labelJa": "デコプリ（デジタルのチェキ・サインとお話1分つき）",
-     "labelKo": "데코프리(디지털 체키 · 사인·대화 1분 포함)",
-     "priceJpy": 1000
-    }
-   ],
-   "noteJa": "はじめての方の写メ（メンバーカードつき・お1人1回）無料",
-   "noteKo": "첫 방문자 셀카(멤버 카드 포함·1인 1회) 무료",
-   "sourceUrl": "https://irohasakura.com/about/",
-   "sourceLabel": "イロハサクラ 公式サイト（about）",
-   "checkedAt": "2026-12-27"
-  },
-  "脳内パステル": {
-   "name": "脳内パステル",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "共通特典券",
-     "labelKo": "공통 특전권",
-     "priceJpy": 1000,
-     "noteJa": "メンバー1人とチェキor写メ（お話・サイン無し）・2枚使用で集合チェキ/写メ",
-     "noteKo": "멤버 1명과 체키 또는 셀카(대화·사인 없음) · 2장으로 단체 체키·셀카"
-    },
-    {
-     "labelJa": "サイン券",
-     "labelKo": "사인권",
-     "priceJpy": 500,
-     "noteJa": "特典券or白チェキとセットで使用可（お話・サインあり）",
-     "noteKo": "특전권 또는 흰 체키와 함께 사용(대화·사인 포함)"
-    },
-    {
-     "labelJa": "60秒撮影券",
-     "labelKo": "60초 촬영권",
-     "priceJpy": 1500,
-     "noteJa": "メンバー1人60秒間カメラまたはスマホで撮影可",
-     "noteKo": "멤버 1명 60초간 카메라·스마트폰 촬영 가능"
-    }
-   ],
-   "noteJa": "特典券11枚 ¥10,000／サイン券11枚 ¥5,000／特典券11枚＆サイン券11枚 ¥15,000／60秒撮影券11枚 ¥15,000／ご新規様・紹介者は写メ＋1分お話が無料／PayPay不可",
-   "noteKo": "특전권 11장 ¥10,000 / 사인권 11장 ¥5,000 / 특전권 11장+사인권 11장 ¥15,000 / 60초 촬영권 11장 ¥15,000 / 신규·소개자는 셀카+1분 대화 무료 / PayPay 불가",
-   "sourceUrl": "https://lit.link/nounaipastel",
-   "sourceLabel": "公式 lit.link（2026年 物販レギュレーション）",
-   "checkedAt": "2026-12-27"
-  },
-  "あおぞらをキミに": {
-   "name": "あおぞらをキミに",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "共通特典券",
-     "labelKo": "공통 특전권",
-     "priceJpy": 1000,
-     "noteJa": "メンバー1人とチェキor写メ（お話・サイン無し）・2枚使用で集合チェキ/写メ",
-     "noteKo": "멤버 1명과 체키 또는 셀카(대화·사인 없음) · 2장으로 단체 체키·셀카"
-    },
-    {
-     "labelJa": "サイン券",
-     "labelKo": "사인권",
-     "priceJpy": 500,
-     "noteJa": "特典券or白チェキとセットで使用可（お話・サインあり）",
-     "noteKo": "특전권 또는 흰 체키와 함께 사용(대화·사인 포함)"
-    },
-    {
-     "labelJa": "60秒撮影券",
-     "labelKo": "60초 촬영권",
-     "priceJpy": 1500,
-     "noteJa": "メンバー1人60秒間カメラまたはスマホで撮影可",
-     "noteKo": "멤버 1명 60초간 카메라·스마트폰 촬영 가능"
-    }
-   ],
-   "noteJa": "特典券11枚 ¥10,000／サイン券11枚 ¥5,000／特典券11枚＆サイン券11枚 ¥15,000／60秒撮影券11枚 ¥15,000／ご新規様・紹介者は写メ＋1分お話が無料",
-   "noteKo": "특전권 11장 ¥10,000 / 사인권 11장 ¥5,000 / 특전권 11장+사인권 11장 ¥15,000 / 60초 촬영권 11장 ¥15,000 / 신규·소개자는 셀카+1분 대화 무료",
-   "sourceUrl": "https://lit.link/aozorawokimini",
-   "sourceLabel": "公式 lit.link（物販レギュレーション）",
-   "checkedAt": "2026-12-27"
-  },
-  "ワッツさーくる": {
-   "name": "ワッツ◎さーくる",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券（トーク・コメント・サイン付き）",
-     "labelKo": "체키권(대화·코멘트·사인 포함)",
-     "priceJpy": 2000,
-     "noteJa": "現金 ¥2,000 / キャッシュレス ¥2,100",
-     "noteKo": "현금 ¥2,000 / 캐시리스 ¥2,100"
-    },
-    {
-     "labelJa": "写メ券（トーク付き）",
-     "labelKo": "셀카권(대화 포함)",
-     "priceJpy": 1500,
-     "noteJa": "現金 ¥1,500 / キャッシュレス ¥1,600",
-     "noteKo": "현금 ¥1,500 / 캐시리스 ¥1,600"
-    }
-   ],
-   "noteJa": "2026/7/1(水)より改定・スマホ/一眼レフ/自撮りで撮影可",
-   "noteKo": "2026/7/1(수)부터 개정 · 스마트폰·DSLR 카메라·셀카 촬영 가능",
-   "sourceUrl": "https://x.com/whatscircle/status/2066487131330195583",
-   "sourceLabel": "公式X @whatscircle（物販レギュレーション変更のお知らせ）",
-   "checkedAt": "2026-12-27"
-  },
-  "キラピュアップ": {
-   "name": "キラピュアップ",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券",
-     "labelKo": "체키권",
-     "priceJpy": 1500,
-     "noteJa": "チェキ撮影（ピン／2ショット）・トーク・日付／宛名／サイン／コメント・2枚出し可能（メンバー別絵柄）",
-     "noteKo": "체키 촬영(단독/2샷)·토크·날짜/수신인/사인/코멘트·2장 내기 가능(멤버별 그림)"
-    },
-    {
-     "labelJa": "ノーマル券",
-     "labelKo": "노멀권",
-     "priceJpy": 1000,
-     "noteJa": "トレカ風ブロマイド（トレカ＋トーク・日付／宛名／サイン／コメント・各メンバー10種ランダム）／写真撮影（カメラ・スマホ30秒・ピンのみ・トークなし）",
-     "noteKo": "트레카풍 브로마이드(트레카+토크·날짜/수신인/사인/코멘트·각 멤버 10종 랜덤) / 사진 촬영(카메라·스마트폰 30초·단독만·토크 없음)"
-    }
-   ],
-   "noteJa": "お会計10,000円ごとに1pt／新規無料券：公式＆全メンバーXフォローで全メンバーと写メ（ピン／2s）＋トーク／現金・PayPay利用可能／購入制限なし・使用期限なし・返金交換不可",
-   "noteKo": "결제 ¥10,000마다 1pt / 신규 무료권: 공식·전 멤버 X 팔로우 시 전 멤버와 셀피(단독/2샷)+토크 / 현금·PayPay 사용 가능 / 구매 제한 없음·사용 기한 없음·환불 교환 불가",
-   "sourceUrl": "https://x.com/KiraPure_up/status/2095868549965504885",
-   "sourceLabel": "キラピュアップ 公式X（特典券レギュレーション 2026-09-04）",
-   "checkedAt": "2026-12-27"
-  },
-  "マリークラウン": {
-   "name": "マリークラウン",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "サインありチェキ券",
-     "labelKo": "사인 체키권",
-     "priceJpy": 2000,
-     "noteJa": "メンバー個別チェキ券・トークあり",
-     "noteKo": "멤버 개별 체키권 · 대화 있음"
-    },
-    {
-     "labelJa": "サインなしチェキ券",
-     "labelKo": "사인 없는 체키권",
-     "priceJpy": 1000,
-     "noteJa": "メンバー共通券・トークなし",
-     "noteKo": "멤버 공통권 · 대화 없음"
-    }
-   ],
-   "noteJa": "決済：現金・クレジットカード・電子マネー（交通系IC・QUICPay・iD）・QRコードPayPay／有効期限は翌月末まで（券面に記載）／新規特典：公式Xとメンバー7人全員フォローで写メ・15秒動画（1回目・2回目：トーク付き写メ、3回目：15秒動画）",
-   "noteKo": "결제: 현금·신용카드·전자화폐(교통계 IC·QUICPay·iD)·QR코드 PayPay / 유효기간은 다음 달 말일까지(권면 기재) / 신규 특전: 공식 X와 멤버 7명 전원 팔로우 시 셀카·15초 영상(1·2회차: 대화 포함 셀카, 3회차: 15초 영상)",
-   "sourceUrl": "https://note.com/mariecrown/n/ndee59cfa9a4e",
-   "sourceLabel": "マリークラウン 公式note（物販レギュレーション 2026-05-30）",
-   "checkedAt": "2026-12-28"
-  },
-  "絶対少女": {
-   "name": "絶対少女",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "特典券",
-     "labelKo": "특전권",
-     "priceJpy": 1000,
-     "noteJa": "1枚：サインなしチェキ＋トーク／2枚：サインありチェキ＋トーク／3枚：サイン＆コメントチェキ＋トーク",
-     "noteKo": "1장: 사인 없는 체키+대화 / 2장: 사인 체키+대화 / 3장: 사인·코멘트 체키+대화"
-    }
-   ],
-   "noteJa": "現金・キャッシュレス／1回の会計で10枚まで／10枚購入ごとに2ショット写メ券1枚プレゼント（スマホ撮影）／1回のお並びでチェキは2枚まで",
-   "noteKo": "현금·캐시리스 / 1회 결제 10장까지 / 10장 구매마다 2샷 셀카권 1장 증정(스마트폰 촬영) / 1회 줄서기 체키 2장까지",
-   "sourceUrl": "https://zettaisyo-jo.com/tokutenkai/",
-   "sourceLabel": "絶対少女 公式サイト（特典会の流れ）",
-   "checkedAt": "2026-12-28"
-  },
-  "bluegoats": {
-   "name": "BLUEGOATS",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "青チェキ（サイン・トーク付き）単独",
-     "labelKo": "청 체키(사인·대화 포함) 단독",
-     "priceJpy": 2500,
-     "noteJa": "単独公演・女性は2,000円",
-     "noteKo": "단독 공연 · 여성 2,000엔"
-    },
-    {
-     "labelJa": "青チェキ（サイン・トーク付き）対バン",
-     "labelKo": "청 체키(사인·대화 포함) 합동",
-     "priceJpy": 2000,
-     "noteJa": "対バン公演・女性は1,500円",
-     "noteKo": "합동 공연 · 여성 1,500엔"
-    },
-    {
-     "labelJa": "赤チェキ（撮影のみ）",
-     "labelKo": "레드 체키(촬영만)",
-     "priceJpy": 1000,
-     "noteJa": "撮影のみ・サイン/トークなし",
-     "noteKo": "촬영만 · 사인·대화 없음"
-    }
-   ],
-   "noteJa": "料金・販売場所・時間は公演によって異なります／女性割引：主催公演・対バン1,500円、ワンマンライブ2,000円（サイン・トーク付きの青チェキ限定）／支払い：現金・クレジットカードOK",
-   "noteKo": "요금·판매 장소·시간은 공연마다 다름 / 여성 할인: 주최·합동 공연 1,500엔, 원맨 라이브 2,000엔(사인·대화 포함 청 체키 한정) / 결제: 현금·신용카드 가능",
-   "sourceUrl": "https://bluegoats.jp/news/9e4402a9-1dc2-492d-8e01-164b48f9265e",
-   "sourceLabel": "BLUEGOATS 公式サイト（特典会の参加方法）",
-   "checkedAt": "2026-12-28"
-  },
-  "prsmin": {
-   "name": "PRSMIN",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "サインありチェキ券",
-     "labelKo": "사인 체키권",
-     "priceJpy": 1500,
-     "noteJa": "サイン＆コメント付き・2ショット/ソロ選択可",
-     "noteKo": "사인·코멘트 포함 · 2샷/솔로 선택 가능"
-    },
-    {
-     "labelJa": "サインなしチェキ券",
-     "labelKo": "사인 없는 체키권",
-     "priceJpy": 1000,
-     "noteJa": "サインなし・2ショット/ソロ選択可・2枚で私物サイン券として使用可",
-     "noteKo": "사인 없음 · 2샷/솔로 선택 가능 · 2장으로 소지품 사인권 사용 가능"
-    }
-   ],
-   "noteJa": "券の有効期限は販売月の翌々月の月末まで（例：5月購入→7/31まで）",
-   "noteKo": "권 유효기간은 판매월 다음다음 달 말일까지(예: 5월 구매 → 7/31까지)",
-   "sourceUrl": "https://prsmin.com/news/0aa1d262-175b-4251-b1a0-91eb80f9d435",
-   "sourceLabel": "PRSMIN 公式サイト（物販・特典会につきまして 2025-06-12）",
-   "checkedAt": "2026-12-28"
-  },
-  "neverendroll": {
-   "name": "NEVER END ROLL",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券",
-     "labelKo": "체키권",
-     "priceJpy": 2000,
-     "noteJa": "1枚・税込・サインなし／2ショット or ソロ撮影＆トーク",
-     "noteKo": "1장 · 세금 포함 · 사인 없음 / 2샷 또는 솔로 촬영+대화"
-    }
-   ],
-   "noteJa": "当日限り有効／1会計につき1メンバー2枚まで／メンバー別 全9種類",
-   "noteKo": "당일 한정 유효 / 1회 결제당 멤버 1명 2장까지 / 멤버별 전 9종",
-   "sourceUrl": "https://neverendroll.com/news/2026-07-08/",
-   "sourceLabel": "NEVER END ROLL 公式サイト（ライブ・物販・特典会レギュレーション 2026-07-08）",
-   "checkedAt": "2026-12-28"
-  },
-  "yoloz": {
-   "name": "YOLOZ",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "サインありチェキ券",
-     "labelKo": "사인 체키권",
-     "priceJpy": 1500,
-     "noteJa": "サインありチェキ・2ショット/ソロ選択可",
-     "noteKo": "사인 체키 · 2샷/솔로 선택 가능"
-    },
-    {
-     "labelJa": "サインなしチェキ券",
-     "labelKo": "사인 없는 체키권",
-     "priceJpy": 1000,
-     "noteJa": "1枚でサインなしチェキ、2枚でサインありチェキ券として使用可・2ショット/ソロ選択可",
-     "noteKo": "1장은 사인 없는 체키, 2장은 사인 체키권으로 사용 가능 · 2샷/솔로 선택 가능"
-    }
-   ],
-   "noteJa": "すべてメンバー共通券／1度の撮影でチェキ合計2枚まで／券の有効期限は販売月の翌々月の月末まで",
-   "noteKo": "전부 멤버 공통권 / 1회 촬영 시 체키 합계 2장까지 / 권 유효기간은 판매월 다음다음 달 말일까지",
-   "sourceUrl": "https://yoloz.tokyo/news/835a7b58-014f-4025-9580-e85b0ba60d22",
-   "sourceLabel": "YOLOZ 公式サイト（ライブレギュレーション／特典会・物販について 2024-02-09）",
-   "checkedAt": "2026-12-28"
-  },
-  "アイドルは下剋上": {
-   "name": "アイドルは下剋上",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "チェキ券",
-     "labelKo": "체키권",
-     "priceJpy": 2000,
-     "noteJa": "1枚・サイン付きチェキ（2ショット or ピン）・撮影後サインを書きながら1分お話",
-     "noteKo": "1장 · 사인 체키(2샷 또는 단독) · 촬영 후 사인하며 1분 대화"
-    },
-    {
-     "labelJa": "写メ券",
-     "labelKo": "셀카권",
-     "priceJpy": 1500,
-     "noteJa": "2ショット or ピン・撮影後1分お話",
-     "noteKo": "2샷 또는 단독 · 촬영 후 1분 대화"
-    },
-    {
-     "labelJa": "トーク券",
-     "labelKo": "토크권",
-     "priceJpy": 1000,
-     "noteJa": "1枚につきトーク1分",
-     "noteKo": "1장당 대화 1분"
-    }
-   ],
-   "noteJa": "1度の並びで最大2枚まで／特典会内容：サイン付きチェキ（2ショット or ピン）・写メ（2ショット or ピン）・トーク券",
-   "noteKo": "1회 줄서기 최대 2장까지 / 특전회 내용: 사인 체키(2샷 또는 단독)·셀카(2샷 또는 단독)·토크권",
-   "sourceUrl": "https://aijou.luvly.jp/regulation/",
-   "sourceLabel": "アイドルは下剋上 公式サイト（レギュレーション）",
-   "checkedAt": "2026-12-28"
-  },
-  "lovepanic": {
-   "name": "LOVE PANIC!",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "サインチェキ",
-     "labelKo": "사인 체키",
-     "priceJpy": 1500,
-     "noteJa": "トーク40秒／日付・宛名・サイン入り／写メへの変更可",
-     "noteKo": "대화 40초 / 날짜·받는 이름·사인 포함 / 셀카로 변경 가능"
-    },
-    {
-     "labelJa": "コメント券",
-     "labelKo": "코멘트권",
-     "priceJpy": 500,
-     "noteJa": "サインチェキ券と併用でコメント記載／トーク追加20秒",
-     "noteKo": "사인 체키권과 함께 사용해 코멘트 기재 / 대화 20초 추가"
-    },
-    {
-     "labelJa": "30秒動画",
-     "labelKo": "30초 영상",
-     "priceJpy": 3000,
-     "noteJa": "メンバーと30秒動画を撮影できます",
-     "noteKo": "멤버와 30초 영상 촬영 가능"
-    }
-   ],
-   "noteJa": "同一会計でサインチェキ券10枚まとめ買いでスクラッチくじプレゼント／チェキ券の同時出しは3枚まで／FC会員は毎月サインチェキ券プレゼント／特典会の内容はイベントごとに異なる場合があります",
-   "noteKo": "같은 결제로 사인 체키권 10장 묶음 구매 시 스크래치 쿠폰 증정 / 체키권 동시 제출은 3장까지 / FC 회원은 매월 사인 체키권 증정 / 특전회 내용은 이벤트마다 다를 수 있음",
-   "sourceUrl": "https://lovepanic.info/",
-   "sourceLabel": "LOVE PANIC! 公式サイト（特典会レギュレーション）",
-   "checkedAt": "2026-12-28"
-  },
-  "あ恋見つけちゃいました": {
-   "name": "あ！恋見つけちゃいました…♡",
-   "currency": "JPY",
-   "items": [
-    {
-     "labelJa": "写メ",
-     "labelKo": "셀카",
-     "priceJpy": 1000
-    },
-    {
-     "labelJa": "サインありチェキ",
-     "labelKo": "사인 체키",
-     "priceJpy": 2000
-    }
-   ],
-   "noteJa": "チェキ10枚まとめ購入で「写メ券1枚」プレゼント（購入上限100枚）／特典会参加にはライブチケットが必要",
-   "noteKo": "체키 10장 묶음 구매 시 「셀카권 1장」 증정(구매 상한 100장) / 특전회 참가에는 라이브 티켓 필요",
-   "sourceUrl": "https://koimitu.live",
-   "sourceLabel": "あ！恋見つけちゃいました…♡ 公式サイト（特典会の流れ・レギュレーション）",
-   "checkedAt": "2026-12-28"
   }
- }
 }
