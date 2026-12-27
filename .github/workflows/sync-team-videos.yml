@@ -15,9 +15,6 @@ on:
       only:
         description: "쉼표로 구분한 teamKey 만(선택)"
         default: ""
-      mv_limit:
-        description: "MV 파이프라인(T-385) 이번 실행 최대 팀 수(0=제한 없음, checkedAt 7일 지난 팀만)"
-        default: "0"
 
 permissions:
   contents: write
@@ -29,7 +26,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,20 +36,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      # T-385 1단계 — YouTube MV 0-토큰 파이프라인(주 1회 회전):
-      #   @handle → UC… 채널 ID 캐시 → RSS 최신 15건 → MV 없으면 /videos 탭(Shorts 제외)
-      #   → MV 정규식(Teaser/Shorts/オフショット 등 제외) → YouTube oEmbed(200·제목·채널 일치) 검증 → 검증된 MV 만 병합
-      # checkedAt 이 7일 지난 팀만 다시 확인하므로(기본 cron 매일) 팀당 사실상 주 1회 점검이다.
-      - name: MV pipeline (RSS → /videos → oEmbed · T-385)
-        env:
-          MV_LIMIT: ${{ github.event.inputs.mv_limit || '0' }}
-          ONLY: ${{ github.event.inputs.only }}
-        run: |
-          ARGS=(--state data/team_videos_mv_state.json --time-budget 600 --sleep 0.6 --retry-days 7)
-          if [ -n "$MV_LIMIT" ] && [ "$MV_LIMIT" != "0" ]; then ARGS+=(--limit "$MV_LIMIT"); fi
-          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY" --force); fi
-          python3 scripts/sync_team_videos.py "${ARGS[@]}"
 
       - name: Incremental video sync (new teams + refresh oldest)
         env:
@@ -72,7 +55,7 @@ jobs:
         run: |
           git config user.name "oshiste-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/team_videos.json data/team_videos_state.json data/team_videos_mv_state.json
+          git add data/team_videos.json data/team_videos_state.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "chore(team-videos): incremental sync $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
