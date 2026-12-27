@@ -5044,6 +5044,14 @@ _IDOL_KW = re.compile(
     r"|アイドル|아이돌|生誕|対バン|ワンマン|フェス|ガールズ|ライブ|推し|定期公演|単独公演|単独|단독",
     re.I,
 )
+# 제목 하이라이트(<mark class="kw-mark">) 전용 — 'SP'는 'スペシャル'의 준말이라 공연명에 흔해서
+# 단독으로는 강조하지 않는다(2026-12-27 세나님 지시 · IMG_5446 '〜2026年もありがとSP♡〜').
+# 키워드 배지·라이브하우스 필터 판정(_IDOL_KW)은 그대로 둔다.
+_IDOL_KW_HL = re.compile(
+    r"(?<![A-Za-z])(?:idol|live|fes|girls|oneman|one[\s\-]?man)(?![A-Za-z])"
+    r"|アイドル|아이돌|生誕|対バン|ワンマン|フェス|ガールズ|ライブ|推し|定期公演|単独公演|単独|단독",
+    re.I,
+)
 
 
 def has_idol_keyword(ev: dict) -> bool:
@@ -5054,7 +5062,7 @@ def highlight_idol_keyword(text) -> str:
     """공연명 안의 아이돌 키워드만 <mark class="kw-mark"> 로 감싸고 나머지는 HTML escape."""
     s = "" if text is None else str(text)
     out, pos = [], 0
-    for m in _IDOL_KW.finditer(s):
+    for m in _IDOL_KW_HL.finditer(s):
         out.append(esc(s[pos:m.start()]))
         out.append('<mark class="kw-mark">%s</mark>' % esc(m.group(0)))
         pos = m.end()
@@ -5356,10 +5364,12 @@ def render_goods_box(ev: dict) -> str:
             % (title, "".join(rows), src_link, note))
 
 
-def render_event_info(ev: dict, mini: bool = False) -> str:
+def render_event_info(ev: dict, mini: bool = False, hide_time: bool = False) -> str:
     """티켓 상세 안 「공연 정보」 블록. 값이 없는 줄은 아예 넣지 않는다.
 
     모든 값은 KO/JA 표시 쌍(data-ko/data-ja)으로 싣는다 — KO에 일본어, JA에 한글이 남지 않게.
+    hide_time=True: 접힌 카드 날짜 옆 시간 칩(.time-chip)이 같은 시간을 이미 보여 줄 때
+    OPEN/START 줄을 빼서 같은 시간이 상단·상세에 두 번 반복되지 않게 한다(2026-12-27 세나님 지시 · IMG_5446).
     """
     rows = []
 
@@ -5385,11 +5395,11 @@ def render_event_info(ev: dict, mini: bool = False) -> str:
         rows.append(team_row)
 
     time_val, time_ok = _time_display(ev)
-    if time_ok:
+    if time_ok and not hide_time:
         tv_ko, tv_ja = _pair(time_val, "time", ja=_ev_ja(ev, "timeJa"))
         rows.append(_ei_row("OPEN/START", "OPEN/START",
                             '<span %s>%s</span>' % (_pair_attrs(esc(tv_ko), esc(tv_ja)), esc(tv_ko)), "mono"))
-    elif ev.get("auto"):
+    elif ev.get("auto") and not hide_time:
         rows.append(_ei_row("OPEN/START", "OPEN/START",
                             '<span data-ko="시간 미확인" data-ja="時間未確認">시간 미확인</span>', "muted"))
 
@@ -5525,6 +5535,8 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
     """카드 안 빈방 안내 블록. 난바 연계(오사카) 일정이 아니면 빈 문자열.
 
     미니앱(mini=True)은 고유 링크 100개 상한 때문에 방을 링크 대신 칩으로 보여 준다.
+    만실·확인 범위 밖일 때는 안내문 바로 아래에 실제 Airbnb 주변 숙소 검색 버튼
+    (.nook-search-btn — KO airbnb.co.kr / JA airbnb.jp 분기)을 함께 붙인다.
     """
     status = av["status"]
     if status not in ("open", "full", "unknown"):
@@ -5542,11 +5554,15 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
             )
         return ('<div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 %d실 (%s):</strong>'
                 '<div class="mini-room-list">%s</div></div>' % (av["freeCount"], esc(span), chips))
+    search_btn = "" if mini else _nook_search_btn(av)
+    search_html = ("\n            " + search_btn) if search_btn else ""
+    # 버튼이 실제로 붙을 때만 안내문에 버튼을 언급한다(미니앱은 링크 상한 때문에 버튼 없음).
+    tail = " 아래 버튼에서 주변 숙소를 검색하실 수 있습니다." if search_btn else ""
     if status == "full":
-        return ('<div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(%s)에 예약이 마감되었습니다. '
-                '옆 버튼으로 주변 숙소를 확인하실 수 있습니다.</div>' % esc(span))
-    return ('<div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다(%s). '
-            '옆 버튼으로 주변 숙소를 확인하실 수 있습니다.</div>' % esc(span))
+        return ('<div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(%s)에 예약이 마감되었습니다.%s</div>%s'
+                % (esc(span), tail, search_html))
+    return ('<div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다(%s).%s</div>%s'
+            % (esc(span), tail, search_html))
 
 
 def _airbnb_href_attrs(url: str) -> str:
@@ -5559,6 +5575,21 @@ def _airbnb_href_attrs(url: str) -> str:
 def _airbnb_new_tab() -> str:
     """Airbnb 링크는 새 탭으로 — 지금 보던 공연 목록을 덮어쓰지 않는다(T-364 P1)."""
     return ' target="_blank" rel="noopener noreferrer"'
+
+
+def _nook_search_btn(av: dict) -> str:
+    """満室·확인 범위 밖 안내박스 바로 아래에 붙는 주변 숙소 검색(Airbnb) 버튼.
+
+    - KO href=airbnb.co.kr / JA data-ja-href=airbnb.jp (applyLang 이 전환)
+    - 라벨은 data-ko/data-ja 로 KO·JA 전환.
+    - 안내박스(.nook-status) 안쪽에 넣지 않는 이유: applyLang 의 .nook-status innerHTML
+      복원이 href 를 KO 로 되돌려 KO↔JA 왕복 시 링크가 어긋난다. 그래서 바로 아래 형제로 둔다.
+    """
+    url = str(av.get("nearbySearchUrl") or "").strip()
+    if not url.startswith(("https://", "http://")):
+        return ""
+    return ('<a class="nook-search-btn" %s%s data-ko="주변 숙소 검색" data-ja="周辺の宿を検索">주변 숙소 검색</a>'
+            % (_airbnb_href_attrs(url), _airbnb_new_tab()))
 
 
 # --------------------------------------------------------------------------- 𝕏 카드 공유
@@ -5945,7 +5976,14 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     kw_kw = has_idol_keyword(ev)
     kw_pill = ('\n              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>'
                if (kw_kw and not mini) else "")
-    event_info = render_event_info(ev, mini=mini)
+    time_ko, time_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+    time_chip = render_time_chip_html(time_ko, time_ja)
+    # 접힌 카드 날짜 옆 시간 칩(.time-chip)이 같은 시간을 이미 보여 주면
+    # 상세의 OPEN/START 줄과 하단 메모의 '시간:' 줄을 빼서 같은 시간이 3번 반복되지 않게 한다.
+    _time_disp, _ = _time_display(ev)
+    _chip_hides_detail = (bool(time_chip)
+                          and " ".join(str(_time_disp or "").split()) == " ".join(str(time_ko or "").split()))
+    event_info = render_event_info(ev, mini=mini, hide_time=_chip_hides_detail)
     info_pill = ('\n              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>'
                  if event_info else "")
     official_link = ""
@@ -6010,8 +6048,10 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     # '자동 수집' 내부 문구는 메모에서 빼고, 기본 안내문은 '메모:' 라벨 없이 시간 줄 뒤에 잇는다.
     note_ko, note_ja = clean_ticket_note(note_ko), clean_ticket_note(note_ja)
     generic_note = is_generic_ticket_note(note_ko, note_ja)
-    time_bit_ko = ('<strong>시간:</strong> %s' % esc(time_ko)) if (time_ko or time_ja) else ""
-    time_bit_ja = ('<strong>時間：</strong> %s' % esc(time_ja)) if (time_ko or time_ja) else ""
+    # 시간 칩이 상단에 이미 시간을 보여 주면 하단 메모의 '시간:' 줄은 뺀다(중복 정리).
+    _show_time_in_box = bool(time_ko or time_ja) and not time_chip
+    time_bit_ko = ('<strong>시간:</strong> %s' % esc(time_ko)) if _show_time_in_box else ""
+    time_bit_ja = ('<strong>時間：</strong> %s' % esc(time_ja)) if _show_time_in_box else ""
     if note_ko:
         note_bit_ko = esc(note_ko) if generic_note else '<strong>메모:</strong> %s' % esc(note_ko)
     else:
@@ -6035,6 +6075,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
             box_ko = '<strong>연동 숙박:</strong> %s' % esc(stay_ko)
             box_ja = '<strong>連携宿泊：</strong> %s' % esc(stay_ja)
     detail_box_attrs = _html_attrs(box_ko, box_ja)
+    if box_ko or box_ja:
+        detail_box = ('<div class="access-box" %s>\n              %s\n            </div>\n            '
+                      % (detail_box_attrs, box_ko))
+    else:
+        detail_box = ""
 
     alt_btn = ""
     if nights > 1 and not mini and not is_korea:
@@ -6107,10 +6152,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         </div>
         <div class="ticket-stub">
           <div class="ticket-detail">
-            %(event_info)s%(sale_box)s%(goods_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s<div class="access-box" %(detail_box_attrs)s>
-              %(detail_box_ko)s
-            </div>
-            %(alt_btn)s
+            %(event_info)s%(sale_box)s%(goods_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s%(detail_box)s%(alt_btn)s
           </div>
           <div class="stub-actions">
             %(ics_btn)s%(actions)s%(share_btn)s
@@ -6178,6 +6220,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "nook_status": nook_status,
         "detail_box_attrs": detail_box_attrs,
         "detail_box_ko": box_ko,
+        "detail_box": detail_box,
         "alt_btn": alt_btn,
         "actions": render_actions(ev, av, today, mini=mini),
         "share_btn": share_btn,

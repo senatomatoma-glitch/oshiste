@@ -11,6 +11,20 @@
   var VIDEOS_URL = "data/team_videos.json";
   // 📸 팀별 상시 체키·특전권 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
   var CHEKI_URL = "data/team_cheki_prices.json";
+  // 🔗 팀 공식 SNS 통합 목록(data/team_social.json — 시트 3탭 + 프로필 + MV 병합본).
+  //    X · Instagram · YouTube 공식 아이콘 버튼의 1차 출처다(로드 실패 시 기존 links 로 폴백).
+  var SOCIAL_URL = "data/team_social.json";
+  // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
+  var SNS_DEFS = [
+    { key: "x", label: "X" },
+    { key: "instagram", label: "Instagram" },
+    { key: "youtube", label: "YouTube" }
+  ];
+  var SNS_ICON_SVG = {
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8z"/><path fill="#FFFFFF" d="M9.6 15.6V8.4L15.8 12z"/></svg>'
+  };
   var YT_EMBED = "https://www.youtube-nocookie.com/embed/";
   // 팀·공연 정보 제공(제보) 폼 — JA·KO 분리.
   var SUBMIT_FORM_URLS = {
@@ -66,6 +80,7 @@
       chekiSource: "공식 안내 ↗",
       chekiMeta: "상시 요금 기준 · 공연별 변동 가능",
       chekiAria: function (name) { return name + " 체키·특전권 시세"; },
+      snsAria: function (name, label) { return name + " " + label + " 공식 계정"; },
       videoKinds: {
         official_mv: "공식 MV", official_live: "공식 라이브 영상", official_live_mv: "공식 라이브·MV",
         official_lyric_video: "공식 가사 영상", official_image_movie: "공식 이미지 무비",
@@ -107,6 +122,7 @@
       chekiSource: "公式案内 ↗",
       chekiMeta: "常時料金基準・公演により変動あり",
       chekiAria: function (name) { return name + " チェキ・特典会料金"; },
+      snsAria: function (name, label) { return name + " 公式" + label; },
       videoKinds: {
         official_mv: "公式MV", official_live: "公式ライブ映像", official_live_mv: "公式ライブ・MV",
         official_lyric_video: "公式リリックビデオ", official_image_movie: "公式イメージムービー",
@@ -140,6 +156,9 @@
   var boardsPromise = null;
   var chekiMap = null;
   var chekiPromise = null;
+  var socialMap = null;
+  var socialPromise = null;
+  var socialError = false;
   var langObserver = null;
 
   function getLang() {
@@ -345,6 +364,101 @@
     var key = normName(name);
     if (!key) return null;
     return chekiMap.get(key) || null;
+  }
+
+  /* 🔗 팀 공식 SNS 통합 목록(data/team_social.json) — 모달·단독 카드에서 1회만 lazy fetch.
+   *    teamKey(_norm_name) 기준 { teamKey: { name, x, instagram, youtube, mv, ... } }. */
+  function loadSocial() {
+    if (socialMap) return Promise.resolve(socialMap);
+    if (!socialPromise) {
+      // no-cache: 팀 소셜 시트 병합본이 갱신되면 ETag 재검증으로 즉시 최신을 받는다.
+      socialPromise = fetch(SOCIAL_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          var map = new Map();
+          var teams = (doc && doc.teams && typeof doc.teams === "object") ? doc.teams : {};
+          Object.keys(teams).forEach(function (key) {
+            var entry = teams[key];
+            if (!entry || typeof entry !== "object") return;
+            var k = String(key || "");
+            if (k) map.set(k, entry);
+            if (entry.name) map.set(normName(entry.name), entry);
+          });
+          socialMap = map;
+          socialError = false;
+          return map;
+        })
+        .catch(function (err) {
+          socialPromise = null;
+          socialError = true;
+          throw err;
+        });
+    }
+    return socialPromise;
+  }
+
+  /* 팀명·정본 이름·별칭(aliases) 순으로 team_social.json 항목을 찾는다. */
+  function findSocial(name, team) {
+    if (!socialMap) return null;
+    var keys = [normName(name)];
+    if (team) {
+      if (team.name) keys.push(normName(team.name));
+      if (Array.isArray(team.aliases)) {
+        team.aliases.forEach(function (a) { keys.push(normName(a)); });
+      }
+    }
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] && socialMap.has(keys[i])) return socialMap.get(keys[i]);
+    }
+    return null;
+  }
+
+  /* 공식 SNS 링크 목록 — 1차 team_social.json, 없으면 기존 team.links 로 폴백.
+   * 각 값은 http(s) URL 만 통과시킨다. */
+  function snsLinksFor(name, team) {
+    var social = findSocial(name, team);
+    var links = (team && team.links && typeof team.links === "object") ? team.links : {};
+    var out = [];
+    SNS_DEFS.forEach(function (def) {
+      var fromSocial = safeUrl(social ? social[def.key] : "");
+      var fromLinks = safeUrl(links[def.key]);
+      var url = /^https?:\/\//i.test(fromSocial) ? fromSocial
+        : (/^https?:\/\//i.test(fromLinks) ? fromLinks : "");
+      if (!url) return;
+      out.push({ key: def.key, label: def.label, url: url });
+    });
+    return out;
+  }
+
+  function snsAriaLabel(name, label) {
+    var tr = t();
+    if (typeof tr.snsAria === "function") return tr.snsAria(name, label);
+    return name + " " + label;
+  }
+
+  /* 팀 프로필 모달 — X · Instagram · YouTube 공식 아이콘 버튼 줄.
+   *  돌려주는 값은 이 줄에 이미 실은 link key 목록(기존 tc-link 텍스트 버튼에서 제외해 중복을 막는다). */
+  function renderSnsLinks(body, name, team) {
+    var list = snsLinksFor(name, team);
+    if (!list.length) return [];
+    var box = el("div", "tc-sns");
+    list.forEach(function (item) {
+      var a = document.createElement("a");
+      a.className = "tc-sns-btn tc-sns-btn--" + item.key;
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("data-sns", item.key);
+      a.setAttribute("aria-label", snsAriaLabel(name, item.label));
+      a.setAttribute("title", item.label);
+      a.innerHTML = SNS_ICON_SVG[item.key] || "";
+      box.appendChild(a);
+    });
+    body.appendChild(box);
+    return list.map(function (x) { return x.key; });
   }
 
   function makeBoardCta(name) {
@@ -556,6 +670,12 @@
       if (!current || current.name !== requestedName) return;
       if (overlay && !overlay.hidden) renderModal();
     }).catch(function () { /* 요금표 없이도 모달은 동작 */ });
+    // 🔗 팀 공식 SNS 통합 목록: 로드되면 모달을 다시 그려 공식 아이콘 버튼을 바로 띄운다.
+    //    (실패해도 기존 team.links 폴백으로 모달은 그대로 동작)
+    loadSocial().then(function () {
+      if (!current || current.name !== requestedName) return;
+      if (overlay && !overlay.hidden) renderModal();
+    }).catch(function () { /* 소셜 목록 없이도 모달은 동작 */ });
   }
 
   function closeTeamCard(afterClose) {
@@ -684,9 +804,10 @@
     body.appendChild(aux);
   }
 
-  function renderLinks(body, team) {
+  function renderLinks(body, team, skipKeys) {
     var tr = t();
     var links = (team && team.links && typeof team.links === "object") ? team.links : {};
+    var skip = Array.isArray(skipKeys) ? skipKeys : [];
     var keys = LINK_ORDER.slice();
     Object.keys(links).forEach(function (k) {
       if (keys.indexOf(k) < 0) keys.push(k);
@@ -694,6 +815,7 @@
     var box = el("div", "tc-links");
     var count = 0;
     keys.forEach(function (key) {
+      if (skip.indexOf(key) >= 0) return;      // 공식 SNS 아이콘 버튼으로 이미 표시
       var url = safeUrl(links[key]);
       if (!url || !/^https?:\/\//i.test(url)) return;
       var a = document.createElement("a");
@@ -1011,24 +1133,91 @@
     return true;
   }
 
+  /* ── 그룹명 칩 옆 미니 공식 SNS 아이콘 (X · Instagram · YouTube) — 단독 출연 카드 전용 ──
+   *  - 있는 링크만 깔끔하게: 터치 높이는 크게 키우지 않고 간격만 짜임새 있게.
+   *  - 1차 출처는 team_social.json, 없으면 team.links 폴백. */
+  function buildSoloSnsBlock(name, team) {
+    var list = snsLinksFor(name, team);
+    if (!list.length) return null;
+    var lang = getLang();
+    var box = el("span", "solo-sns");
+    list.forEach(function (item) {
+      var a = document.createElement("a");
+      a.className = "solo-sns-btn solo-sns-btn--" + item.key;
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("data-sns", item.key);
+      var labelKo = I18N.ko.snsAria(name, item.label);
+      var labelJa = I18N.ja.snsAria(name, item.label);
+      a.setAttribute("data-sns-ko", labelKo);
+      a.setAttribute("data-sns-ja", labelJa);
+      a.setAttribute("aria-label", lang === "ja" ? labelJa : labelKo);
+      a.setAttribute("title", item.label);
+      a.innerHTML = SNS_ICON_SVG[item.key] || "";
+      box.appendChild(a);
+    });
+    return box;
+  }
+
+  /* 출연 1팀 카드의 그룹명 칩 바로 뒤(멤버 블록 앞)에 미니 SNS 아이콘을 끼운다. */
+  function applySoloSnsBlock(card, lookup) {
+    var row = soloLineupRow(card);
+    if (!row) return false;
+    if (row.getAttribute && row.getAttribute("data-solo-sns")) return false;
+    var name = soloTeamName(row);
+    if (!name) return false;
+    var team = null;
+    if (typeof lookup === "function") team = lookup(name);
+    else if (teamMap) team = teamMap.get(normName(name)) || null;
+    var box = buildSoloSnsBlock(name, team);
+    if (!box) return false;                          // 링크 있는 SNS 없음 → 아이콘 줄 자체를 안 만든다
+    var val = (row.querySelector && row.querySelector(".ei-val")) || row;
+    if (!val || typeof val.appendChild !== "function") return false;
+    var members = (typeof val.querySelector === "function") ? val.querySelector(".solo-members") : null;
+    if (members && typeof val.insertBefore === "function") val.insertBefore(box, members);
+    else val.appendChild(box);
+    row.setAttribute("data-solo-sns", "1");
+    return true;
+  }
+
   var soloLoading = false;
+  var soloSnsLoading = false;
   function renderSoloForOpenCard(card) {
     if (!card || !card.classList || !card.classList.contains("open")) return;
     var row = soloLineupRow(card);
     if (!row) return;
-    if (row.getAttribute && row.getAttribute("data-solo-members")) return;
+    if (row.getAttribute && row.getAttribute("data-solo-members") === "skip") return;
     if (!soloTeamName(row)) {                        // 2팀 이상(합동)·출연 없음 — 기존 그대로
       if (row.setAttribute) row.setAttribute("data-solo-members", "skip");
       return;
     }
-    if (teamMap) { applySoloMemberBlock(card); return; }
-    if (soloLoading) return;
-    soloLoading = true;
-    loadTeams().then(function () {
-      soloLoading = false;
-      var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
-      Array.prototype.forEach.call(open, function (c) { applySoloMemberBlock(c); });
-    }).catch(function () { soloLoading = false; });
+    if (teamMap) {
+      applySoloMemberBlock(card);
+    } else if (!soloLoading) {
+      soloLoading = true;
+      loadTeams().then(function () {
+        soloLoading = false;
+        var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+        Array.prototype.forEach.call(open, function (c) { applySoloMemberBlock(c); });
+      }).catch(function () { soloLoading = false; });
+    }
+    // 🔗 미니 공식 SNS 아이콘 — team_social.json 이 도착한 뒤에 붙인다. 실패하면 links 폴백으로 붙인다.
+    if (socialMap || socialError) {
+      applySoloSnsBlock(card);
+    } else if (!soloSnsLoading) {
+      soloSnsLoading = true;
+      loadSocial().then(function () {
+        soloSnsLoading = false;
+        var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+        Array.prototype.forEach.call(open, function (c) { applySoloSnsBlock(c); });
+      }).catch(function () {
+        soloSnsLoading = false;
+        socialError = true;
+        var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+        Array.prototype.forEach.call(open, function (c) { applySoloSnsBlock(c); });
+      });
+    }
   }
 
   /* 상세(상세 · 팁) 열림 클릭을 감지 — #list 핸들러가 .open 을 먼저 토글한 뒤 버블링으로 도착한다. */
@@ -1048,6 +1237,10 @@
     var lang = getLang();
     Array.prototype.forEach.call(document.querySelectorAll(".solo-member-x[data-x-ko]"), function (a) {
       var v = a.getAttribute(lang === "ja" ? "data-x-ja" : "data-x-ko");
+      if (v) a.setAttribute("aria-label", v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".solo-sns-btn[data-sns-ko]"), function (a) {
+      var v = a.getAttribute(lang === "ja" ? "data-sns-ja" : "data-sns-ko");
       if (v) a.setAttribute("aria-label", v);
     });
     var label = (I18N[lang] || I18N.ko).memberSection;
@@ -1152,7 +1345,10 @@
     var chekiSection = renderCheki(findCheki(team.name || name), displayName);
     if (chekiSection) body.appendChild(chekiSection);
 
-    var linkCount = renderLinks(body, team);
+    // 🔗 공식 SNS 아이콘 버튼 (X · Instagram · YouTube) — team_social.json 우선, 실패 시 links 폴백.
+    //    같은 링크가 아래 tc-link 텍스트 버튼으로 또 나오지 않게 snsKeys 는 renderLinks 에서 뺀다.
+    var snsKeys = renderSnsLinks(body, name, team);
+    var linkCount = renderLinks(body, team, snsKeys);
 
     var videoSection = renderVideoSection(video, displayName);
     if (videoSection) body.appendChild(videoSection);
@@ -1160,7 +1356,7 @@
     body.appendChild(makeCta(name));
     appendAux(body, name);
 
-    if (!bio && !base && !members && !linkCount && !videoSection && !memberProfiles && !chekiSection && !safeUrl(team.photo)) {
+    if (!bio && !base && !members && !linkCount && !snsKeys.length && !videoSection && !memberProfiles && !chekiSection && !safeUrl(team.photo)) {
       body.appendChild(el("p", "tc-note", tr.missing));
     } else {
       body.appendChild(el("p", "tc-note", tr.note));
@@ -1310,8 +1506,11 @@
       lineupRow: soloLineupRow,
       build: buildSoloMemberBlock,
       apply: applySoloMemberBlock,
+      buildSns: buildSoloSnsBlock,
+      applySns: applySoloSnsBlock,
       render: renderSoloForOpenCard
     },
+    _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
     oshiKeyOf: oshiKeyOf,
     readOshi: readOshiList,
     toggleOshi: toggleOshiKey,

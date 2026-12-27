@@ -1,0 +1,392 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+const TEAM_CARD = read('assets/team-card.js');
+const CSS = read('assets/team-card.css');
+const TPL = read('config/idol_stay_template.html');
+const PAGE = read('idol-stay.html');
+const TEAMS = JSON.parse(read('data/idol_teams.json'));
+const SOCIAL = JSON.parse(read('data/team_social.json'));
+
+/*
+ * 🔗 팀 공식 SNS 아이콘 버튼 (X · Instagram · YouTube) — 2026-12-27 세나님 승인('개선 보완해줘', IMG_5446)
+ *  - assets/team-card.js: data/team_social.json 을 cache:"no-cache" 로 lazy fetch → 모달의 공식 아이콘 버튼
+ *    (팀 팝업) + 단독 출연 카드의 그룹명 칩 옆 미니 아이콘. 로드 실패 시 기존 team.links 폴백.
+ *  - 기존 tc-link 텍스트 버튼(X·Instagram·YouTube)은 아이콘 버튼과 중복되지 않게 빠진다.
+ */
+
+function normName(text) {
+  return String(text || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, '');
+}
+const teamByNorm = new Map(TEAMS.teams.map((t) => [normName(t.name), t]));
+const lookup = (name) => teamByNorm.get(normName(name)) || null;
+
+function makeNode(tag, text) {
+  const classes = new Set();
+  const node = {
+    nodeType: 1,
+    tagName: String(tag || 'div').toUpperCase(),
+    id: '',
+    hidden: false,
+    attrs: {},
+    dataset: {},
+    style: {},
+    childNodes: [],
+    parentNode: null,
+    _text: text == null ? '' : String(text),
+    _inner: null,
+    offsetWidth: 0,
+    classList: {
+      add(c) { classes.add(c); },
+      remove(c) { classes.delete(c); },
+      contains(c) { return classes.has(c); },
+      toggle(c, on) { const w = on === undefined ? !classes.has(c) : !!on; if (w) classes.add(c); else classes.delete(c); return w; }
+    },
+    get className() { return Array.from(classes).join(' '); },
+    set className(v) { classes.clear(); String(v || '').split(/\s+/).filter(Boolean).forEach((c) => classes.add(c)); },
+    get children() { return this.childNodes; },
+    get textContent() {
+      if (this.childNodes.length) return this.childNodes.map((c) => c.textContent).join('');
+      return this._text;
+    },
+    set textContent(v) { this._text = String(v == null ? '' : v); this.childNodes.length = 0; },
+    get innerHTML() { return this._inner || ''; },
+    set innerHTML(v) { this._inner = String(v == null ? '' : v); this.childNodes.length = 0; this._text = ''; },
+    appendChild(child) { child.parentNode = this; this.childNodes.push(child); return child; },
+    insertBefore(child, ref) {
+      child.parentNode = this;
+      const i = this.childNodes.indexOf(ref);
+      if (i < 0) this.childNodes.push(child); else this.childNodes.splice(i, 0, child);
+      return child;
+    },
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'id') this.id = String(v); if (k === 'class') this.className = v; },
+    getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
+    addEventListener() {},
+    removeEventListener() {},
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    contains() { return false; },
+    focus() {},
+    closest() { return null; },
+    remove() {}
+  };
+  return node;
+}
+
+function walk(node, out) {
+  (out = out || []).push(node);
+  (node.childNodes || []).forEach((c) => walk(c, out));
+  return out;
+}
+function byClass(root, cls) {
+  return walk(root).filter((n) => n.nodeType === 1 && String(n.className || '').split(/\s+/).includes(cls));
+}
+
+function loadTeamCard(lang, opts) {
+  const withSocial = !(opts && opts.noSocial);
+  const fetchCalls = [];
+  const docs = {
+    'data/idol_teams.json': TEAMS,
+    'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
+    'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
+    'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json'))
+  };
+  if (withSocial) docs['data/team_social.json'] = SOCIAL;
+  const fetchFake = (url, init) => {
+    fetchCalls.push({ url, init: init || {} });
+    if (!Object.prototype.hasOwnProperty.call(docs, url)) {
+      return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
+    }
+    const doc = docs[url];
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(doc) });
+  };
+  const body = makeNode('body');
+  const docEl = makeNode('html');
+  docEl.attrs['data-lang'] = lang;
+  const document = {
+    body,
+    readyState: 'complete',
+    documentElement: docEl,
+    getElementById() { return null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    createElement(tag) { return makeNode(tag); },
+    addEventListener() {},
+    removeEventListener() {},
+    contains() { return false; }
+  };
+  const store = {};
+  const ctx = {
+    console,
+    document,
+    localStorage: {
+      getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+      setItem(k, v) { store[k] = String(v); },
+      removeItem(k) { delete store[k]; }
+    },
+    fetch: fetchFake,
+    setTimeout() { return 1; },
+    clearTimeout() {},
+    MutationObserver: function () { this.observe = () => {}; },
+    CustomEvent: function (type, opts) { this.type = type; this.detail = opts && opts.detail; }
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(TEAM_CARD, ctx);
+  assert.ok(ctx.window.OshisteTeamCard, 'OshisteTeamCard exposed');
+  return { api: ctx.window.OshisteTeamCard, document, docEl, fetchCalls };
+}
+
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+function makeLineup(teamNames) {
+  const key = makeNode('span');
+  key.className = 'ei-key';
+  key.setAttribute('data-ko', '출연');
+  key.setAttribute('data-ja', '出演');
+  key.textContent = '출연';
+  const val = makeNode('div');
+  val.className = 'ei-val';
+  const chips = teamNames.map((n) => {
+    const c = makeNode('button');
+    c.className = 'act-chip team-link';
+    c.setAttribute('data-team', n);
+    return c;
+  });
+  chips.forEach((c) => val.appendChild(c));
+  val.querySelector = (sel) => (sel === '.solo-members' ? val.childNodes.find((c) => String(c.className).includes('solo-members')) || null : null);
+  val.insertBefore = (child, ref) => {
+    child.parentNode = val;
+    const i = val.childNodes.indexOf(ref);
+    if (i < 0) val.childNodes.push(child); else val.childNodes.splice(i, 0, child);
+    return child;
+  };
+  const attrs = {};
+  const row = {
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return Object.prototype.hasOwnProperty.call(attrs, k) ? attrs[k] : null; },
+    querySelector(sel) {
+      if (sel === '.ei-key') return key;
+      if (sel === '.ei-val') return val;
+      return null;
+    },
+    querySelectorAll(sel) {
+      if (sel === '.act-chip.team-link[data-team]') return chips;
+      return [];
+    }
+  };
+  const card = {
+    classList: { contains(c) { return c === 'open'; }, add() {}, remove() {} },
+    querySelectorAll(sel) { return sel === '.event-info .ei-row' ? [row] : []; }
+  };
+  return { card, row, val, chips, key };
+}
+
+/* ---------- 정적 확인 ---------- */
+
+test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이콘 버튼을 렌더한다', () => {
+  for (const needle of [
+    'var SOCIAL_URL = "data/team_social.json"',
+    'fetch(SOCIAL_URL, { cache: "no-cache" })',
+    'loadSocial', 'findSocial', 'snsLinksFor', 'renderSnsLinks',
+    'tc-sns-btn', 'tc-sns-btn--', 'solo-sns', 'solo-sns-btn', 'buildSoloSnsBlock', 'applySoloSnsBlock',
+    'data-solo-sns', 'SNS_DEFS', 'SNS_ICON_SVG', 'aria-hidden="true"'
+  ]) {
+    assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
+  }
+  // 공식 브랜드 3종 (X · Instagram · YouTube) 이 정의돼 있다
+  assert.ok(TEAM_CARD.includes('{ key: "x", label: "X" }'));
+  assert.ok(TEAM_CARD.includes('{ key: "instagram", label: "Instagram" }'));
+  assert.ok(TEAM_CARD.includes('{ key: "youtube", label: "YouTube" }'));
+  assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
+  // no-cache fetch: teams · videos · cheki · social = 4
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 4, 'teams/videos/cheki/social = 4 no-cache fetch');
+});
+
+test('team-card.css: 공식 SNS 아이콘 버튼(모달·단독 카드) 스타일이 있다', () => {
+  for (const sel of ['.tc-sns ', '.tc-sns-btn ', '.tc-sns-btn--x ', '.tc-sns-btn--instagram ', '.tc-sns-btn--youtube ',
+    '.solo-sns ', '.solo-sns-btn ', '.solo-sns-btn--x ', '.solo-sns-btn--instagram ', '.solo-sns-btn--youtube ']) {
+    assert.ok(CSS.includes(sel), 'team-card.css :: ' + sel.trim());
+  }
+  // 모달은 터치 44px, 단독 카드 미니 아이콘은 26px(터치는 크게 키우지 않음)
+  assert.ok(/\.tc-sns-btn\s*\{[^}]*width: 44px/.test(CSS));
+  assert.ok(/\.solo-sns-btn\s*\{[^}]*width: 26px/.test(CSS));
+});
+
+test('캐시 버스터: 템플릿과 idol-stay.html 의 team-card.js/css 버전이 같고 이전보다 새롭다', () => {
+  const pick = (html, re) => { const m = html.match(re); return m ? m[1] : ''; };
+  const jsTpl = pick(TPL, /assets\/team-card\.js\?v=([\w-]+)/);
+  const jsPage = pick(PAGE, /assets\/team-card\.js\?v=([\w-]+)/);
+  const cssTpl = pick(TPL, /assets\/team-card\.css\?v=([\w-]+)/);
+  const cssPage = pick(PAGE, /assets\/team-card\.css\?v=([\w-]+)/);
+  assert.ok(jsTpl && jsTpl === jsPage, `js ${jsTpl} vs ${jsPage}`);
+  assert.ok(cssTpl && cssTpl === cssPage, `css ${cssTpl} vs ${cssPage}`);
+  assert.ok(jsTpl >= '20261227d', jsTpl);
+  assert.ok(cssTpl >= '20261227d', cssTpl);
+});
+
+/* ---------- 모달: team_social.json → 공식 아이콘 버튼 ---------- */
+
+test('모달: More Sisters — team_social.json 의 X 공식 아이콘 버튼이 뜬다(있는 것만)', async () => {
+  const { api, document, fetchCalls } = loadTeamCard('ja');
+  api.open('More Sisters', null, {});
+  await flush(); await flush(); await flush(); await flush();
+
+  const socialCall = fetchCalls.find((c) => c.url === 'data/team_social.json');
+  assert.ok(socialCall, 'team_social.json fetched lazily');
+  assert.equal(socialCall.init.cache, 'no-cache');
+
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  const sns = byClass(overlay, 'tc-sns');
+  assert.equal(sns.length, 1, 'one tc-sns row');
+  const btns = byClass(sns[0], 'tc-sns-btn');
+  assert.equal(btns.length, 1, 'More Sisters 는 X 만 (instagram/youtube 없음)');
+  const x = btns[0];
+  assert.equal(x.className, 'tc-sns-btn tc-sns-btn--x');
+  assert.equal(x.href, 'https://x.com/moresisOfficial');
+  assert.equal(x.target, '_blank');
+  assert.ok(String(x.rel).includes('noopener'));
+  assert.ok(String(x.getAttribute('aria-label')).includes('More Sisters'));
+  assert.ok(String(x.getAttribute('aria-label')).includes('公式X'));
+  assert.ok(String(x.innerHTML).includes('<svg'), 'official icon svg');
+  // 같은 X 가 tc-link 텍스트 버튼으로 또 나오지 않는다
+  assert.equal(byClass(overlay, 'tc-link--x').length, 0);
+});
+
+test('모달: 脳内パステル — X · Instagram · YouTube 3개 공식 아이콘 버튼 · 기타 링크는 텍스트 버튼 유지', async () => {
+  const { api, document } = loadTeamCard('ko');
+  api.open('脳内パステル', null, {});
+  await flush(); await flush(); await flush(); await flush();
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  const sns = byClass(overlay, 'tc-sns')[0];
+  assert.ok(sns, 'tc-sns row');
+  const btns = byClass(sns, 'tc-sns-btn');
+  assert.deepEqual(btns.map((b) => b.className.split(' ').pop()), ['tc-sns-btn--x', 'tc-sns-btn--instagram', 'tc-sns-btn--youtube']);
+  assert.equal(btns[0].href, SOCIAL.teams['脳内パステル'].x);
+  assert.equal(btns[1].href, SOCIAL.teams['脳内パステル'].instagram);
+  assert.equal(btns[2].href, SOCIAL.teams['脳内パステル'].youtube);
+  for (const b of btns) {
+    assert.equal(b.target, '_blank');
+    assert.ok(String(b.rel).includes('noopener'));
+    assert.ok(String(b.getAttribute('aria-label')).includes('脳内パステル'));
+    assert.ok(String(b.getAttribute('aria-label')).includes('공식 계정'));
+    assert.ok(String(b.innerHTML).includes('<svg'));
+  }
+  // 텍스트 버튼 쪽에 x/instagram/youtube 중복 없음
+  for (const cls of ['tc-link--x', 'tc-link--instagram', 'tc-link--youtube']) {
+    assert.equal(byClass(overlay, cls).length, 0, 'duplicate ' + cls);
+  }
+  // 공식 사이트 등 다른 링크는 기존처럼 텍스트 버튼
+  const { api: api2, document: doc2 } = loadTeamCard('ko');
+  api2.open('SPRISE', null, {});
+  await flush(); await flush(); await flush(); await flush();
+  const overlay2 = doc2.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  assert.equal(byClass(overlay2, 'tc-sns-btn').length, 3);
+  assert.equal(byClass(overlay2, 'tc-link--x').length, 0);
+  assert.equal(byClass(overlay2, 'tc-link--official').length, 1, '공식 사이트 링크는 그대로');
+});
+
+test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 아이콘 버튼이 뜬다', async () => {
+  const { api, document, fetchCalls } = loadTeamCard('ko', { noSocial: true });
+  api.open('More Sisters', null, {});
+  await flush(); await flush(); await flush(); await flush();
+  assert.ok(fetchCalls.some((c) => c.url === 'data/team_social.json'), 'social fetch attempted');
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  const sns = byClass(overlay, 'tc-sns')[0];
+  assert.ok(sns, 'fallback tc-sns row');
+  const btns = byClass(sns, 'tc-sns-btn');
+  assert.equal(btns.length, 1);
+  assert.equal(btns[0].href, 'https://x.com/moresisOfficial');
+});
+
+test('모달: SNS 링크가 하나도 없는 팀은 tc-sns 줄을 만들지 않는다', async () => {
+  const { api, document } = loadTeamCard('ko');
+  api.open('ELVA', null, {});
+  await flush(); await flush(); await flush(); await flush();
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  assert.equal(byClass(overlay, 'tc-sns').length, 0);
+});
+
+/* ---------- 단독 출연 카드: 그룹명 칩 옆 미니 아이콘 ---------- */
+
+test('단독 카드: 그룹명 칩 옆에 미니 공식 SNS 아이콘 — 있는 것만 · 멤버 블록 앞에 끼운다', async () => {
+  const { api } = loadTeamCard('ja');
+  await api._social.load();
+  const { card, row, val } = makeLineup(['More Sisters']);
+  // 멤버 블록이 이미 붙어 있는 상태를 가정
+  const members = makeNode('div');
+  members.className = 'solo-members';
+  val.appendChild(members);
+  const ok = api._solo.applySns(card, lookup);
+  assert.equal(ok, true);
+  assert.equal(row.getAttribute('data-solo-sns'), '1');
+  assert.equal(val.childNodes.indexOf(members), 2, 'sns block inserted before solo-members');
+  const box = byClass(val, 'solo-sns')[0];
+  assert.ok(box, 'solo-sns span');
+  const btns = byClass(box, 'solo-sns-btn');
+  assert.equal(btns.length, 1);
+  assert.equal(btns[0].className, 'solo-sns-btn solo-sns-btn--x');
+  assert.equal(btns[0].href, 'https://x.com/moresisOfficial');
+  assert.equal(btns[0].target, '_blank');
+  assert.ok(String(btns[0].rel).includes('noopener'));
+  assert.ok(String(btns[0].getAttribute('aria-label')).includes('More Sisters'));
+  assert.ok(String(btns[0].getAttribute('aria-label')).includes('公式X'));
+  assert.ok(String(btns[0].innerHTML).includes('<svg'));
+  // 두 번 붙지 않는다
+  assert.equal(api._solo.applySns(card, lookup), false);
+  assert.equal(byClass(box, 'solo-sns-btn').length, 1);
+});
+
+test('단독 카드: 脳内パステル 는 X·Instagram·YouTube 3개 미니 아이콘', async () => {
+  const { api } = loadTeamCard('ko');
+  await api._social.load();
+  const { card, val } = makeLineup(['脳内パステル']);
+  assert.equal(api._solo.applySns(card, lookup), true);
+  const box = byClass(val, 'solo-sns')[0];
+  const btns = byClass(box, 'solo-sns-btn');
+  assert.deepEqual(btns.map((b) => b.className.split(' ').pop()), ['solo-sns-btn--x', 'solo-sns-btn--instagram', 'solo-sns-btn--youtube']);
+  assert.equal(btns[0].href, SOCIAL.teams['脳内パステル'].x);
+  assert.equal(btns[1].href, SOCIAL.teams['脳内パステル'].instagram);
+  assert.equal(btns[2].href, SOCIAL.teams['脳内パステル'].youtube);
+  assert.ok(String(btns[0].getAttribute('aria-label')).includes('공식 계정'));
+  assert.equal(btns[0].getAttribute('data-sns-ko'), '脳内パステル X 공식 계정');
+  assert.equal(btns[0].getAttribute('data-sns-ja'), '脳内パステル 公式X');
+});
+
+test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이콘을 만들지 않는다', async () => {
+  const { api } = loadTeamCard('ko');
+  await api._social.load();
+  const joint = makeLineup(['SPRISE', 'GRINOAH']);
+  assert.equal(api._solo.applySns(joint.card, lookup), false);
+  assert.equal(byClass(joint.val, 'solo-sns').length, 0);
+  const none = makeLineup(['ELVA']);
+  assert.equal(api._solo.applySns(none.card, lookup), false);
+  assert.equal(byClass(none.val, 'solo-sns').length, 0);
+});
+
+test('데이터: team_social.json 은 1,168팀 · X/Instagram/YouTube 정규 URL', () => {
+  assert.equal(SOCIAL.schema, 1);
+  const keys = Object.keys(SOCIAL.teams);
+  assert.equal(keys.length, 1168);
+  assert.equal(SOCIAL.counts.x, 927);
+  assert.equal(SOCIAL.counts.instagram, 702);
+  assert.equal(SOCIAL.counts.youtube, 588);
+  let withAny = 0;
+  for (const [key, t] of Object.entries(SOCIAL.teams)) {
+    assert.equal(key, normName(t.name), `key ${key}`);
+    if (t.x) { withAny += 1; assert.ok(/^https:\/\/(?:www\.)?(?:x|twitter)\.com\//.test(t.x), t.name + ' x ' + t.x); }
+    if (t.instagram) assert.ok(/^https:\/\/www\.instagram\.com\//.test(t.instagram), t.name + ' ig ' + t.instagram);
+    if (t.youtube) assert.ok(/^https:\/\/(?:www\.)?youtube\.com\//.test(t.youtube), t.name + ' yt ' + t.youtube);
+  }
+  assert.ok(withAny > 900);
+  assert.equal(SOCIAL.teams['moresisters'].x, 'https://x.com/moresisOfficial');
+});

@@ -852,6 +852,32 @@
       font-weight: 700;
     }
 
+    /* 만실·확인 범위 밖 안내박스(.nook-status) 바로 아래 — 실제 Airbnb 주변 숙소 검색 버튼
+       KO href=airbnb.co.kr / JA data-ja-href=airbnb.jp (applyLang 이 전환) */
+    .nook-search-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: #ff385c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(255, 56, 92, 0.22);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nook-search-btn::before { content: "🔍"; font-size: 12px; }
+    .nook-search-btn:active { transform: scale(0.98); opacity: 0.92; }
+    html[data-lang="ja"] .nook-search-btn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
     /* 공연 카드 사이에 끼워 넣는 인라인 제휴 스트립 — 티켓 사이의 교환권 슬립 느낌 */
     .aff-inline {
       grid-column: 1 / -1;
@@ -1883,7 +1909,7 @@
       .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
     }
   </style>
-  <link rel="stylesheet" href="assets/team-card.css?v=20261227c">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261227d">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->
@@ -4253,10 +4279,10 @@
           } else {
             let h = el.dataset.origHtml;
             h = h.replace(/라이브 이벤트 주변 추천 숙소 가능 (\d+)실 \(([^)]*)\):/g, "ライブイベント周辺のおすすめ宿 空き$1室（$2）：")
-              .replace(/라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다\(([^)]*)\)\. 옆 버튼으로 주변 숙소를 확인하실 수 있습니다\./g,
-                       "ライブイベント周辺のおすすめ宿の空室はまだ確認範囲外です（$1）。隣のボタンから周辺の宿を検索できます。")
-              .replace(/라이브 이벤트 주변 추천 숙소는 해당 날짜\(([^)]*)\)에 예약이 마감되었습니다\. 옆 버튼으로 주변 숙소를 확인하실 수 있습니다\./g,
-                       "ライブイベント周辺のおすすめ宿は該当期間（$1）に満室です。隣のボタンから周辺の宿を検索できます。");
+              .replace(/라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖입니다\(([^)]*)\)\. 아래 버튼에서 주변 숙소를 검색하실 수 있습니다\./g,
+                       "ライブイベント周辺のおすすめ宿の空室はまだ確認範囲外です（$1）。下のボタンから周辺の宿を検索できます。")
+              .replace(/라이브 이벤트 주변 추천 숙소는 해당 날짜\(([^)]*)\)에 예약이 마감되었습니다\. 아래 버튼에서 주변 숙소를 검색하실 수 있습니다\./g,
+                       "ライブイベント周辺のおすすめ宿は該当期間（$1）に満室です。下のボタンから周辺の宿を検索できます。");
             bodyPairs.forEach(([ko, ja]) => {
               if (h.includes(ko)) h = h.split(ko).join(ja);
             });
@@ -4477,6 +4503,6 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20261227c" defer></script>
+  <script src="assets/team-card.js?v=20261227d" defer></script>
 </body>
 </html>

@@ -592,6 +592,39 @@ html[data-lang="ja"] .tc-cheki-title {
 .tc-link--x:hover,
 .tc-link--x:focus-visible { border-color: #BDBDBD; background: #F4F4F4; color: #111111; }
 
+/* ── 🔗 공식 SNS 아이콘 버튼 (X · Instagram · YouTube) — 팀 프로필 모달 ──
+   data/team_social.json 의 링크로 전 팀에 바로 띄운다(없으면 team.links 폴백). */
+.tc-sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tc-sns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(120, 50, 78, 0.10);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+.tc-sns-btn svg { width: 22px; height: 22px; display: block; }
+.tc-sns-btn--x { background: #0F1419; color: #FFFFFF; }
+.tc-sns-btn--instagram {
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 45%, #8134AF 72%, #515BD4 100%);
+  color: #FFFFFF;
+}
+.tc-sns-btn--youtube { background: #FFFFFF; border: 1.5px solid #EADCE2; }
+.tc-sns-btn:hover,
+.tc-sns-btn:focus-visible { transform: translateY(-1px); filter: brightness(1.06); outline: none; }
+.tc-sns-btn:active { transform: scale(0.96); }
+
 .tc-cta {
   width: 100%;
   min-height: 48px;
@@ -923,12 +956,14 @@ html[data-lang="ja"] .tc-oshi-btn {
   .tc-sheet,
   .tc-close,
   .tc-link,
+  .tc-sns-btn,
   .tc-cta,
   .tc-aux-btn,
   .tc-oshi-btn,
   .tc-video-play,
   .tc-video-open,
-  .tc-cheki-src {
+  .tc-cheki-src,
+  .solo-sns-btn {
     transition: none !important;
   }
   .tc-spinner { animation-duration: 1.8s; }
@@ -1014,3 +1049,35 @@ html[data-lang="ja"] .solo-member-name { font-family: "Hiragino Maru Gothic ProN
 .solo-member-x:hover,
 .solo-member-x:focus-visible { border-color: #F2789B; background: #FFF4F8; outline: none; }
 .solo-member-x:active { transform: scale(0.95); }
+
+/* ── 🔗 단독 출연 카드 — 그룹명 칩 바로 옆 미니 공식 SNS 아이콘 (있는 것만) ──
+   터치 44px 까지는 키우지 않고, 줄 안에서 잔 글씨 없이 아이콘만 깔끔하게. */
+.solo-sns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin-left: 1px;
+}
+.solo-sns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: #FFFFFF;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.solo-sns-btn svg { width: 14px; height: 14px; display: block; }
+.solo-sns-btn--x { background: #0F1419; color: #FFFFFF; }
+.solo-sns-btn--instagram {
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 45%, #8134AF 72%, #515BD4 100%);
+  color: #FFFFFF;
+}
+.solo-sns-btn--youtube { background: #FFFFFF; border: 1.5px solid #EADCE2; }
+.solo-sns-btn:hover,
+.solo-sns-btn:focus-visible { filter: brightness(1.08); outline: none; }
+.solo-sns-btn:active { transform: scale(0.94); }

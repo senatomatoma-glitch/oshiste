@@ -73,8 +73,12 @@ class TimeChipUnitTests(unittest.TestCase):
         self.assertIn('<span class="time-chip" data-ko="START 10:15" data-ja="START 10:15">START 10:15</span>', main)
         self.assertIn('data-t0="10:15"', card)
         self.assertIn('<span class="cd-badge" hidden></span>', main)
-        # 상세(펼친 면)의 시간 안내는 그대로 유지
-        self.assertIn("<strong>시간:</strong> START 10:15", card)
+        # 2026-12-27: 시간이 상단 칩·상세·하단 메모에 3번 반복되던 것을 정리 —
+        # 시간 칩과 같은 시간이면 상세의 OPEN/START 줄과 하단 메모의 '시간:' 줄은 넣지 않는다.
+        self.assertNotIn('data-ko="시간:"', card)
+        self.assertNotIn("<strong>시간:</strong> START 10:15", card)
+        self.assertNotIn('data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span>', card)
+        self.assertIn("연동 숙박:</strong>", card)
 
     def test_card_render_without_clock_has_no_chip(self):
         ev = {"id": "x2", "cat": "chika", "catLabel": "지하아이돌", "region": "osaka", "regionLabel": "오사카",

@@ -38,7 +38,7 @@ class NookPhraseTests(unittest.TestCase):
     def test_full_room_message_is_polite(self):
         html = idol.render_nook_status(dict(EV), _av("full"), TODAY)
         self.assertIn("예약이 마감되었습니다", html)
-        self.assertIn("옆 버튼으로 주변 숙소를 확인하실 수 있습니다.", html)
+        self.assertIn("아래 버튼에서 주변 숙소를 검색하실 수 있습니다.", html)
         self.assertIn("(12/27~12/28)", html)
         for informal in ("마감됐어", "볼 수 있어", "볼 수 있습니다"):
             self.assertNotIn(informal, html)
@@ -46,7 +46,7 @@ class NookPhraseTests(unittest.TestCase):
     def test_unknown_room_message_is_polite(self):
         html = idol.render_nook_status(dict(EV), _av("unknown"), TODAY)
         self.assertIn("아직 확인 범위 밖입니다", html)
-        self.assertIn("옆 버튼으로 주변 숙소를 확인하실 수 있습니다.", html)
+        self.assertIn("아래 버튼에서 주변 숙소를 검색하실 수 있습니다.", html)
         for informal in ("범위 밖이야", "볼 수 있어"):
             self.assertNotIn(informal, html)
 
@@ -60,7 +60,8 @@ class NookPhraseTests(unittest.TestCase):
         tpl = (ROOT / "config" / "idol_stay_template.html").read_text(encoding="utf-8")
         self.assertIn("예약이 마감되었습니다", tpl)
         self.assertIn("확인 범위 밖입니다", tpl)
-        for old in ("예약 마감됐어", "확인 범위 밖이야", "볼 수 있어\\.", "確認範囲外だよ"):
+        self.assertIn("아래 버튼에서 주변 숙소를 검색하실 수 있습니다", tpl)
+        for old in ("예약 마감됐어", "확인 범위 밖이야", "볼 수 있어\\.", "확인범위 밖이야", "옆 버튼으로", "隣のボタン", "確認範囲外だよ"):
             self.assertNotIn(old, tpl)
 
 
@@ -83,9 +84,13 @@ class AutoNoteTests(unittest.TestCase):
         card = idol.render_card(dict(EV), _av("na"), TODAY)
         self.assertNotIn("자동 수집 · 최신", card)
         self.assertNotIn("自動収集・最新", card)
-        self.assertIn("시간:</strong> OPEN 12:45 / START 13:00 · 최신 정보는 공식 페이지에서 확인", card)
-        # JA 표시는 data-ja-html 속성(HTML 이스케이프)으로 들어간다
-        self.assertIn("時間：&lt;/strong&gt; OPEN 12:45 / START 13:00 · 最新情報は公式ページで確認", card)
+        # 2026-12-27: 상단 시간 칩(time-chip)이 시간을 이미 보여 주므로 하단 메모의 '시간:' 줄은 뺐다.
+        self.assertIn("time-chip", card)
+        self.assertNotIn("시간:</strong> OPEN 12:45 / START 13:00", card)
+        self.assertNotIn("時間：&lt;/strong&gt; OPEN 12:45 / START 13:00", card)
+        # 남은 것은 자동 안내문과 연동 숙박 줄
+        self.assertIn("최신 정보는 공식 페이지에서 확인<br>", card)
+        self.assertIn("最新情報は公式ページで確認&lt;br&gt;", card)
         self.assertNotIn("메모:</strong> 자동 수집", card)
         self.assertNotIn("메모:</strong> 최신 정보는", card)
         # 연동 숙박 줄은 그대로
