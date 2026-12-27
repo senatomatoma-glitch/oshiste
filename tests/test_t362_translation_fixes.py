@@ -215,8 +215,15 @@ class TeamNameReadingTests(unittest.TestCase):
 
     def test_unconfirmed_names_keep_original(self):
         self.assertEqual(jk.ja_to_ko("甘追いちご"), "甘追いちご")
-        self.assertEqual(jk.ja_to_ko("小鞠もあ"), "小鞠もあ")
-        self.assertEqual(jk.ja_to_ko("小鞠もあ(LuvHz)"), "小鞠もあ(LuvHz)")
+
+    def test_luvhz_komari_moa_and_sniper_nikaido_mugi(self):
+        # 2026-12-27: 小鞠もあ — 본인 X(@LuvHz_moa) 바이오 공식 표기 「こまりもあ」
+        self.assertEqual(jk.ja_to_ko("小鞠もあ"), "코마리 모아")
+        self.assertEqual(jk.ja_to_ko("小鞠もあ(LuvHz)"), "코마리 모아(LuvHz)")
+        # 2026-12-27: 二階堂むぎ — 二階(にかいどう)를 층(층도)으로 읽지 않는다
+        self.assertEqual(jk.ja_to_ko("二階堂むぎ"), "니카이도 무기")
+        self.assertNotIn("小鞠もあ", jk.KEEP_ORIGINAL_NAMES)
+        self.assertIn("甘追いちご", jk.KEEP_ORIGINAL_NAMES)
 
     def test_famous_artists_73(self):
         self.assertEqual(jk.ja_to_ko("稲葉浩志"), "이나바 코시")

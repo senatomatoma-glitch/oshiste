@@ -50,6 +50,34 @@ class StayTests(unittest.TestCase):
                         "nights": 2, "adults": 2})
         self.assertTrue(idol.resolve_stay(ev, TODAY)[3])
 
+    def test_fixed_stay_ongoing_multiday_clamps_past_checkin_to_today(self):
+        # 진행 중(12/26~12/28) 다일 공연: 지난 체크인(12/26)은 오늘(12/27)로 당기고 남은 밤만 센다
+        during = datetime.date(2026, 12, 27)
+        ev = dict(EV, start="2026-12-26", end="2026-12-28",
+                  stay={"mode": "fixed", "checkin": "2026-12-26", "checkout": "2026-12-29",
+                        "nights": 3, "adults": 2})
+        self.assertEqual(idol.resolve_stay(ev, during),
+                         (datetime.date(2026, 12, 27), datetime.date(2026, 12, 29), 2, False))
+        # 체크아웃이 오늘 이하로 밀리는 경우에도 최소 1박은 남긴다
+        ev2 = dict(EV, start="2026-12-26", end="2026-12-27",
+                   stay={"mode": "fixed", "checkin": "2026-12-26", "checkout": "2026-12-27",
+                         "nights": 1, "adults": 2})
+        self.assertEqual(idol.resolve_stay(ev2, during),
+                         (datetime.date(2026, 12, 27), datetime.date(2026, 12, 28), 1, False))
+        # 시작일 당일·다음 날에도 같은 계산을 하고, 끝난 공연은 원래 날짜 그대로 ended
+        self.assertEqual(idol.resolve_stay(ev, datetime.date(2026, 12, 26))[0],
+                         datetime.date(2026, 12, 26))
+        self.assertEqual(idol.resolve_stay(ev, datetime.date(2026, 12, 28))[0],
+                         datetime.date(2026, 12, 28))
+        self.assertTrue(idol.resolve_stay(ev, datetime.date(2026, 12, 29))[3])
+        self.assertEqual(idol.resolve_stay(ev, datetime.date(2026, 12, 29))[0],
+                         datetime.date(2026, 12, 26))
+        # availability 의 Airbnb 검색 URL 도 오늘 체크인으로 갱신된다
+        out = idol.build_availability([ev], ROOMS, "ics",
+                                      {"blocked": {"c1": set(), "c4": set(), "c4b": set()}}, during)
+        self.assertIn("checkin=2026-12-27&checkout=2026-12-29", out[0]["nearbySearchUrl"])
+        self.assertEqual(out[0]["stay"], {"checkin": "2026-12-27", "checkout": "2026-12-29", "nights": 2})
+
     def test_rolling_stay_follows_today_then_freezes_at_last_day(self):
         ev = dict(EV, start="2026-12-01", end="2026-12-25",
                   stay={"mode": "rolling", "checkin": "2026-12-22", "checkout": "2026-12-23",
@@ -1356,6 +1384,14 @@ class AirbnbRegionLinkTests(unittest.TestCase):
                 self.assertNotIn("Namba", url)
             self.assertNotIn("nook-direct", card)
             self.assertNotIn("nook-status", card)
+
+    def test_airbnb_links_open_in_new_tab(self):
+        # T-364 P1: 공연 카드의 Airbnb 링크(btn-airbnb · mini-room-link)는 새 탭으로 열린다
+        anchors = re.findall(r'<a class="(?:btn-airbnb[^"]*|mini-room-link)" [^>]*>', self.page)
+        self.assertGreater(len(anchors), 1000)
+        for tag in anchors:
+            self.assertIn('target="_blank"', tag)
+            self.assertIn('rel="noopener noreferrer"', tag)
 
     def test_ja_links_use_airbnb_jp_and_template_switches_href(self):
         m = re.search(r'<a class="btn-airbnb" href="(https://www\.airbnb\.co\.kr/[^"]+)" '

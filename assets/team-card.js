@@ -961,7 +961,8 @@
       return;
     }
 
-    var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || team.bioJa);
+    // KO 소개는 KO 원문(team.bio)만 — 일본어 bioJa 만 있는 팀은 KO 모달에서 소개를 비운다
+    var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || "");
     if (bio) body.appendChild(el("p", "tc-bio", bio));
 
     var base = lang === "ja" ? (team.base || team.baseKo) : (team.baseKo || team.base);

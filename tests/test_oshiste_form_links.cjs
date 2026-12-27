@@ -104,6 +104,31 @@ test('team-card.js: 팀 정보 제보 폼 링크가 데이터 언어(data-lang)�
   assert.ok(!/var SUBMIT_FORM_URL =\n/.test(js), '단일 JA 상수는 제거되어야 한다');
 });
 
+test('ads.html: 3개 구좌 버튼이 해당 구좌가 선택된 KO/JA 폼(prefill)으로 연결된다', () => {
+  const html = read('ads.html');
+  const koBase = 'https://docs.google.com/forms/d/e/1FAIpQLSdGtL8ygegDSsr1xwbmWayYZyX8_xrcFuCCZ22KRJLIr_nFOg/viewform?usp=pp_url&amp;entry.2036727436=';
+  const jaBase = 'https://docs.google.com/forms/d/e/1FAIpQLScQg6CZzr4uX1-O8iRJSnPmXW6f1Q9UXRPV3ykwgPyiqbmo9g/viewform?usp=pp_url&amp;entry.2058343806=';
+  const anchors = html.match(/<a class="btn primary" href="https:\/\/docs\.google\.com\/forms[^>]*>/g) || [];
+  assert.equal(anchors.length, 3, '구좌 카드 버튼 3개');
+  const want = [
+    ['%EC%83%81%EB%8B%A8%20%EB%9D%A0%EB%B0%B0%EB%84%88',
+     '%E3%83%98%E3%83%83%E3%83%80%E3%83%BC%E5%B8%AF%E3%83%90%E3%83%8A%E3%83%BC%EF%BC%88%E6%9C%80%E4%B8%8A%E9%83%A8%EF%BC%89'],
+    ['%EA%B3%B5%EC%97%B0%20%EB%AA%A9%EB%A1%9D%20%EC%9D%B8%EB%9D%BC%EC%9D%B8%20%EB%B0%B0%EB%84%88',
+     '%E5%85%AC%E6%BC%94%E4%B8%80%E8%A6%A7%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%90%E3%83%8A%E3%83%BC'],
+    ['%EC%9D%B4%EB%B2%A4%ED%8A%B8%C2%B7%EC%8B%A0%EA%B3%A1%20PR',
+     '%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%BB%E6%96%B0%E6%9B%B2PR'],
+  ];
+  anchors.forEach((tag, i) => {
+    assert.ok(tag.includes(`href="${koBase}${want[i][0]}"`), `KO href ${i + 1}`);
+    assert.ok(tag.includes(`data-ko-href="${koBase}${want[i][0]}"`), `data-ko-href ${i + 1}`);
+    assert.ok(tag.includes(`data-ja-href="${jaBase}${want[i][1]}"`), `data-ja-href ${i + 1}`);
+    assert.ok(tag.includes('target="_blank"'), `new tab ${i + 1}`);
+  });
+  // 하단 공통 CTA는 구좌 지정 없는 기본 폼 그대로
+  const cta = anchorByAttr(html, 'id="ads-form-link"');
+  assert.ok(cta && !cta.includes('entry.'));
+});
+
 test('미니앱에는 폼 URL이 직접 없다', () => {
   const mini = read('miniapp/idol-stay/index.html');
   assert.ok(!mini.includes('docs.google.com/forms'));

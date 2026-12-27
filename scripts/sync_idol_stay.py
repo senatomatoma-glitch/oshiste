@@ -1189,7 +1189,15 @@ def resolve_stay(ev: dict, today: datetime.date):
     nights = int(st.get("nights") or (co - ci).days)
     if nights <= 0 or (co - ci).days != nights:
         raise SourceError("stay dates inconsistent for event %r" % ev.get("id"))
-    return ci, co, nights, end < today
+    ended = end < today
+    if not ended and start <= today <= end and ci < today:
+        # 진행 중인 다일 공연(예: 12/26~12/28 페스) — 시작일이 지난 뒤에도 지난 체크인 날짜로
+        # 숙소를 검색하지 않게 오늘로 당긴다. 남은 밤 기준으로 checkout·nights 를 다시 센다.
+        ci = today
+        if co <= ci:
+            co = ci + datetime.timedelta(days=1)
+        nights = (co - ci).days
+    return ci, co, nights, ended
 
 
 def nights_of(ci: datetime.date, co: datetime.date):
@@ -4389,7 +4397,7 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
             chips = " ".join('<span class="mini-room-chip">%s</span>' % esc(r["label"]) for r in av["freeRooms"])
         else:
             chips = " ".join(
-                '<a class="mini-room-link" href="%s">%s</a>' % (esc(r["bookingUrl"]), esc(r["label"]))
+                '<a class="mini-room-link" href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(r["bookingUrl"]), esc(r["label"]))
                 for r in av["freeRooms"]
             )
         return ('<div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 %d실 (%s):</strong>'
@@ -4408,11 +4416,17 @@ def _airbnb_href_attrs(url: str) -> str:
     return 'href="%s" data-ko-href="%s" data-ja-href="%s"' % (ko, ko, ja)
 
 
+def _airbnb_new_tab() -> str:
+    """Airbnb 링크는 새 탭으로 — 지금 보던 공연 목록을 덮어쓰지 않는다(T-364 P1)."""
+    return ' target="_blank" rel="noopener noreferrer"'
+
+
 def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
     eid = esc(ev["id"])
     nights = av["stay"]["nights"]
     nearby_raw = av["nearbySearchUrl"]
     nearby_attrs = _airbnb_href_attrs(nearby_raw)
+    new_tab = _airbnb_new_tab()
     detail = '<button class="btn-detail" type="button" data-toggle="%s">상세 · 팁</button>' % eid
     if _is_korea_event(ev):
         # 🇰🇷 서울·부산 K-POP 은 난바 숙소 빈방 연계 대상(na)이 아니다 —
@@ -4422,25 +4436,25 @@ def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False)
         if ticket_url:
             parts.append('            <a class="btn-ticket" href="%s" target="_blank" rel="noopener noreferrer" '
                          'data-ko="🎫 티켓 예매" data-ja="🎫 チケット予約">🎫 티켓 예매</a>' % esc(ticket_url))
-        parts.append('            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
+        parts.append('            <a class="btn-airbnb" %s%s>에어비앤비 (%d박)</a>' % (nearby_attrs, new_tab, nights))
         return "\n".join(parts)
     status = av["status"]
     if status == "open":
         if mini:
             # 미니앱은 링크 100개 상한 때문에 '주변 검색' 링크를 생략한다.
             return (detail + "\n"
-                    '            <a class="btn-airbnb nook-direct" href="%s">★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>'
-                    % (esc(av["bookingUrl"]), av["freeCount"]))
+                    '            <a class="btn-airbnb nook-direct" href="%s"%s>★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>'
+                    % (esc(av["bookingUrl"]), new_tab, av["freeCount"]))
         return (detail + "\n"
-                '            <a class="btn-airbnb nook-direct" href="%s">★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>\n'
-                '            <a class="btn-airbnb sub-search" %s>주변 검색</a>'
-                % (esc(av["bookingUrl"]), av["freeCount"], nearby_attrs))
+                '            <a class="btn-airbnb nook-direct" href="%s"%s>★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>\n'
+                '            <a class="btn-airbnb sub-search" %s%s>주변 검색</a>'
+                % (esc(av["bookingUrl"]), new_tab, av["freeCount"], nearby_attrs, new_tab))
     if status == "full":
         return (detail + "\n"
                 '            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>\n'
-                '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
+                '            <a class="btn-airbnb" %s%s>에어비앤비 (%d박)</a>' % (nearby_attrs, new_tab, nights))
     return (detail + "\n"
-            '            <a class="btn-airbnb" %s>에어비앤비 (%d박)</a>' % (nearby_attrs, nights))
+            '            <a class="btn-airbnb" %s%s>에어비앤비 (%d박)</a>' % (nearby_attrs, new_tab, nights))
 
 
 def date_label_html(label: str) -> str:
@@ -4779,8 +4793,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     alt_btn = ""
     if nights > 1 and not mini and not is_korea:
         alt_url = search_url(airbnb_search_query(ev), ci, ci + datetime.timedelta(days=1), 2)
-        alt_btn = ('<a class="btn-airbnb alt" href="%s" data-ko-href="%s" data-ja-href="%s">첫날 1박 (%s)</a>\n            '
-                   % (esc(alt_url), esc(alt_url), esc(airbnb_ja_url(alt_url)), md(ci)))
+        alt_btn = ('<a class="btn-airbnb alt" href="%s" data-ko-href="%s" data-ja-href="%s"%s>첫날 1박 (%s)</a>\n            '
+                   % (esc(alt_url), esc(alt_url), esc(airbnb_ja_url(alt_url)), _airbnb_new_tab(), md(ci)))
 
     map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), "meta-map", mini=mini,
                               city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
@@ -5501,7 +5515,8 @@ def event_sold_out(ev: dict) -> bool:
 
 
 _PRICE_DRINK_CTX = re.compile(
-    r"(?:1D(?!AY)|1Ｄ(?!ＡＹ)|1Drink|1ドリンク|ドリンク|Drink|drink|DRINK|ﾜﾝﾄﾞﾘ|ワンドリ|D代|Ｄ代|手数料|수수료|別途|별도|配信|ツイキャス|オンライン)")
+    r"(?:1D(?!AY)|1Ｄ(?!ＡＹ)|1Drink|1ドリンク|ドリンク|Drink|drink|DRINK|ﾜﾝﾄﾞﾘ|ワンドリ|D代|Ｄ代|手数料|수수료|別途|별도|配信|ツイキャス|オンライン|"
+    r"手売り?|手売券)")
 
 
 def parse_min_jpy_price(text):

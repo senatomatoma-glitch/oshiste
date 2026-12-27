@@ -518,6 +518,7 @@ _RK_STYLE = """
     /* 공연·신인 홍보 PR 신청 배너 — idol-stay 템플릿과 같은 모양 */
     .pr-banner {
       display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px;
+      min-height: 44px;
       margin: 10px 0 2px; padding: 9px 12px; border-radius: 14px;
       border: 1.5px dashed #f2789b;
       background: linear-gradient(120deg, #fff1f6 0%, #fffaf0 55%, #fff6e9 100%);
@@ -543,7 +544,7 @@ _RK_STYLE = """
     .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
     .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
     .rk-tab, .rk-kind {
-      display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px;
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
       font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
       white-space: nowrap;
@@ -627,7 +628,7 @@ _RK_STYLE = """
     .rk-walkin.ng { color: #b42318; background: #FDECEC; border: 1px solid #F5C2C0; }
     .rk-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .rk-link {
-      display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 999px;
       border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink); font-size: 11.5px; font-weight: 800;
       text-decoration: none; white-space: nowrap;
     }
@@ -646,6 +647,11 @@ _RK_STYLE = """
       .rk-mem-ava { width: 46px; height: 46px; }
       .rk-mem-name { font-size: 10px; }
     }
+    /* 모바일 터치 타깃 44px (T-364 P1) — 상단 네비·언어 전환·푸터 링크는
+       landing.css 공용 값(34~42px)을 이 페이지에서만 올린다 */
+    .hero-board, .btn-prompt.secondary { min-height: 44px; }
+    .lang-btn { min-height: 44px; min-width: 44px; }
+    .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 """.strip()
 
 

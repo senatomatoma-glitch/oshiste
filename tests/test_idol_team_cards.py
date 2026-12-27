@@ -133,6 +133,25 @@ class TeamCardRenderTests(unittest.TestCase):
                        "activeMonth"):
             self.assertIn(needle, js)
 
+    def test_ko_bio_never_falls_back_to_japanese_bioja(self):
+        # T-364: bioJa 만 있는 421팀이 KO 모달에 일본어 소개를 띄우지 않는다
+        js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
+        self.assertIn('var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || "");', js)
+        self.assertNotIn("(team.bio || team.bioJa)", js)
+
+    def test_luvhz_and_sniper_member_readings(self):
+        # 2026-12-27: LuvHz 小鞠もあ(こまりもあ) · SNiPER 二階堂むぎ(にかいどう) KO 표기
+        doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        teams = {t["name"]: t for t in doc["teams"]}
+        luv = teams["LuvHz"]
+        self.assertEqual(luv["membersKo"][luv["members"].index("小鞠もあ")], "코마리 모아")
+        luv_mp = next(m for m in luv["memberProfiles"] if m["name"] == "小鞠もあ")
+        self.assertEqual(luv_mp["nameKo"], "코마리 모아")
+        sniper = teams["SNiPER"]
+        self.assertEqual(sniper["membersKo"][sniper["members"].index("二階堂むぎ")], "니카이도 무기")
+        sniper_mp = next(m for m in sniper["memberProfiles"] if m["name"] == "二階堂むぎ")
+        self.assertEqual(sniper_mp["nameKo"], "니카이도 무기")
+
     def test_checked_in_teams_json_exposes_profile_fields(self):
         doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
         teams = {t["name"]: t for t in doc["teams"]}

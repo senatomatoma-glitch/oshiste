@@ -408,8 +408,8 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(luv["members"], [
             {"name": "なぎ", "nameKo": "나기", "photo": "assets/teams/luvhz-m1.webp", "xUrl": "https://x.com/LuvHz_nagi"},
             {"name": "うみ", "nameKo": "우미", "photo": "assets/teams/luvhz-m2.webp", "xUrl": "https://x.com/LuvHz_umi"},
-            # 小鞠もあ — T-362 독음 미확정으로 원문 유지(nameKo 없음, KO 칸 비움)
-            {"name": "小鞠もあ", "photo": "assets/teams/luvhz-m3.webp", "xUrl": "https://x.com/LuvHz_moa"},
+            # 小鞠もあ — 본인 X 바이오 공식 표기 こまりもあ → 2026-12-27 부터 KO 독음 표시
+            {"name": "小鞠もあ", "nameKo": "코마리 모아", "photo": "assets/teams/luvhz-m3.webp", "xUrl": "https://x.com/LuvHz_moa"},
             {"name": "恋羽すい", "nameKo": "코하네 스이", "photo": "assets/teams/luvhz-m4.webp", "xUrl": "https://x.com/LuvHz_sui"},
             {"name": "みつば", "nameKo": "미츠바", "photo": "assets/teams/luvhz-m5.webp", "xUrl": "https://x.com/LuvHz_mitsuba"},
         ])
@@ -420,6 +420,8 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in sniper["members"]))
         self.assertEqual([m["name"] for m in sniper["members"]],
                          ["叶愛るあ", "二階堂むぎ", "道明寺いおり", "望月みる", "恋音ゆゆ", "涼音てん", "柑咲みかん"])
+        self.assertEqual([m.get("nameKo") for m in sniper["members"]],
+                         ["카노아이루아", "니카이도 무기", "도묘지이오리", "모치즈키미루", "코이오토유유", "료오토텐", "칸사키미칸"])
         self.assertEqual([m["xUrl"] for m in sniper["members"]],
                          ["https://x.com/sniper_rua", "https://x.com/sniper_mugi", "https://x.com/sniper_iori",
                           "https://x.com/sniper_miru", "https://x.com/sniper__yuyu", "https://x.com/sniper__ten",
@@ -467,7 +469,7 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(luv_card.count('class="rk-mem-photo"'), 5)
         self.assertEqual(luv_card.count('class="rk-mem-x"'), 5)
         self.assertEqual(luv_card.count('class="rk-mem"'), 5)
-        self.assertIn('data-ko="" data-ja="小鞠もあ"', luv_card)   # 독음 미확정 멤버는 KO 칸 비움
+        self.assertIn('data-ko="코마리 모아" data-ja="小鞠もあ"', luv_card)
         self.assertIn('href="https://x.com/LuvHz_mitsuba"', luv_card)
         # 멤버 블록이 있는 카드: SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T.
         self.assertEqual(self.html.count('class="rk-members"'), 7)
@@ -531,6 +533,15 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertLess(top, first_card)
         self.assertGreater(bottom, last_card)
         self.assertIn('data-ko="신청하기 →" data-ja="申し込む →"', self.html)
+
+    def test_mobile_touch_targets_are_44px(self):
+        # T-364 P1: rookies.html 주요 클릭 요소(PR 배너·필터·지도/티켓·상단 네비·언어 전환·푸터) 44px 이상
+        style = self.html.split("<style>", 1)[1].split("</style>", 1)[0]
+        for sel in (".pr-banner", ".rk-tab, .rk-kind", ".rk-link",
+                    ".hero-board, .btn-prompt.secondary", ".lang-btn", ".footer-legal a"):
+            m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", style)
+            self.assertTrue(m, sel)
+            self.assertIn("min-height: 44px", m.group(1), sel)
 
     def test_head_meta_jsonld_and_assets(self):
         head = self.html.split("</head>", 1)[0]

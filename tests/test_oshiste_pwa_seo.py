@@ -620,6 +620,9 @@ class JsonLdRegenerationTests(unittest.TestCase):
         self.assertIsNone(idol.event_price_jpy({"ticketNote": "레트로 한정 아트 굿즈 · ¥3,000+ 스티커 뽑기"}))
         self.assertIsNone(idol.event_price_jpy({"ticketNote": "드링크 ¥700 별도 · TicketDive 예매"}))
         self.assertIsNone(idol.event_price_jpy({"price": "ADV/DOOR ￥--/￥--（入場時別途1Drink代金¥700-必要）"}))
+        # 手売(手売り)·当日加算額は基本チケット料金として読まない (T-364 GOD PHAGE 일반권 2,000엔)
+        self.assertEqual(idol.event_price_jpy({"price": "特等券15,000円(前方エリア) / 一般券2,000円(後方エリア) / 当日+1,000円 / 手売1,000円/各+1D別"}), 2000)
+        self.assertEqual(idol.event_price_jpy({"price": "Sチケット：¥10,000 Aチケット：¥2,000 手売りチケット：¥500別途Drink代¥700"}), 2000)
         # organizer.url: 공식 링크 → 팀 프로필 링크 → sourceUrl → detailUrl → ticketUrl → 없음
         links = idol._team_link_lookup({"teamx": {"name": "TeamX", "links": {"x": "https://x.com/teamx"}}})
         self.assertEqual(idol.event_organizer_url({"artist": "TeamX", "detailUrl": "https://example.test/e"}, links),

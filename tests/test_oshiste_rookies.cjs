@@ -195,7 +195,7 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
     const photos = members.filter((m) => m.photo).length;
     assert.equal((block.match(/class="rk-mem-photo"/g) || []).length, photos, e.id);
     for (const m of members) {
-      // T-362: 독음 미확정 멤버(甘追いちご·小鞠もあ)는 nameKo 없이 KO 칸을 비운다
+      // T-362: 독음 미확정 멤버(甘追いちご)는 nameKo 없이 KO 칸을 비운다 (小鞠もあ는 12/27 공식 표기로 nameKo 생김)
       const ko = m.nameKo || '';
       assert.ok(block.includes(`data-ko="${ko}" data-ja="${m.name}"`), e.id + ' ' + m.name);
       if (m.xUrl) assert.ok(block.includes(`href="${m.xUrl}"`), m.xUrl);
@@ -223,9 +223,11 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   assert.equal(luv.teamProfile.members.length, 5);                  // 12/27 新멤버 みつば 포함
   assert.ok(luv.teamProfile.members.every((m) => m.photo && m.xUrl));
   assert.ok(cards[luv.id].includes('href="https://x.com/LuvHz_mitsuba"'));
+  assert.equal(luv.teamProfile.members.find((m) => m.name === '小鞠もあ').nameKo, '코마리 모아');
   const sniper = DOC.events.find((e) => e.teamKey === 'sniper');
   assert.equal(sniper.teamProfile.members.length, 7);
   assert.ok(sniper.teamProfile.members.every((m) => m.photo && m.xUrl));
+  assert.equal(sniper.teamProfile.members.find((m) => m.name === '二階堂むぎ').nameKo, '니카이도 무기');
   const goat = DOC.events.find((e) => e.teamKey === 'goat');
   assert.equal(goat.teamProfile.members.length, 4);
   assert.equal(goat.teamProfile.members.filter((m) => m.photo).length, 1);
