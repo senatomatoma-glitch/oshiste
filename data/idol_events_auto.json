@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T23:40:21+09:00",
+ "generatedAt": "2026-12-27T23:55:13+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -145,19 +145,19 @@
   "pages_ok": 103,
   "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 833,
+  "entries": 840,
   "kept": 353,
-  "dropped_past": 454,
+  "dropped_past": 461,
   "dropped_curated": 4,
   "dropped_same": 14,
   "dropped_non_idol_band": 31,
-  "detail_cached": 151,
-  "detail_fetched": 9,
+  "detail_cached": 152,
+  "detail_fetched": 8,
   "detail_failed": 0,
-  "keyword_filtered": 370,
+  "keyword_filtered": 383,
   "skipped": [],
   "errors": [
-   "grit 2026-12 URLError"
+   "marz 2027-03 URLError"
   ]
  },
  "events": [
@@ -7417,8 +7417,8 @@
      "url": "https://t-dv.com/newyeardrop2027"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-12-22",
    "ticketSales": [
     {
@@ -15660,6 +15660,27 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-20",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-05T22:00+09:00",
+     "end": "2026-12-19T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-20T22:00+09:00",
+     "end": "2027-01-15T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-15T23:59+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
