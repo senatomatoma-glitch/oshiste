@@ -42,7 +42,7 @@ JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 
 # 내부 수집 출처 문구(카드에서 뺀다)
-_COLLECTOR_TOUR_RE = re.compile(r"포털\s*자동\s*수집|ポータル自動収集|아이돌라이브포타루|アイドルライブポータル")
+_COLLECTOR_TOUR_RE = re.compile(r"포털\s*자동\s*수집|ポータル自動収集|아이돌라이브포타루|アイドルライブポータル|공식\s*스케줄\s*자동\s*수집|公式スケジュール自動収集")
 
 
 def esc(value) -> str:

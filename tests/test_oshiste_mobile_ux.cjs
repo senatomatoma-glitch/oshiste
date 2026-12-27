@@ -380,3 +380,40 @@ test('모바일 필터 UX 생성 페이지: 상단 요약 바와 시트가 실�
   assert.ok(PAGE.includes('function resetAllFilters()'));
   assert.ok(PAGE.includes('if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();'));
 });
+
+test('P0-2/P1: 지역 필터 시트 「N건 보기」는 필터를 적용하고 시트를 닫는다 · 닫기 버튼은 인라인 SVG X + aria-label', () => {
+  const { ctx, els, documentElement } = loadRuntime([{ id: 'x' }]);
+  ctx.setSheetOpen(true, 'region');
+  assert.equal(ctx.document.body.classList.contains('sheet-open'), true);
+  assert.equal(els['filter-sheet'].getAttribute('aria-hidden'), 'false');
+
+  // 「N건 보기」 클릭 → 시트가 확실히 닫힌다 (필터 재적용은 syncFavsAndFilter 경로)
+  els['sheet-apply'].dispatch('click');
+  assert.equal(ctx.document.body.classList.contains('sheet-open'), false);
+  assert.equal(els['filter-sheet'].getAttribute('aria-hidden'), 'true');
+
+  // 시트를 다시 열고 「초기화」를 누른 뒤에도 「747건 보기」 클릭으로 닫힌다
+  ctx.setSheetOpen(true, 'region');
+  els['sheet-reset'].dispatch('click');
+  assert.equal(ctx.document.body.classList.contains('sheet-open'), true);
+  els['sheet-apply'].dispatch('click');
+  assert.equal(ctx.document.body.classList.contains('sheet-open'), false);
+
+  // 닫기 버튼: 깨진 문자(토푸 □) 대신 인라인 SVG X + aria-label="닫기" (JA에선 閉じる)
+  ctx.refreshFilterUiLang();
+  assert.equal(els['sheet-close'].getAttribute('aria-label'), '닫기');
+  documentElement.setAttribute('data-lang', 'ja');
+  ctx.refreshFilterUiLang();
+  assert.equal(els['sheet-close'].getAttribute('aria-label'), '閉じる');
+  documentElement.setAttribute('data-lang', 'ko');
+  ctx.refreshFilterUiLang();
+  assert.equal(els['sheet-close'].getAttribute('aria-label'), '닫기');
+
+  for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
+    assert.ok(text.includes('id="sheet-close" type="button" aria-label="닫기"><svg'), name + ' :: SVG X');
+    assert.ok(!text.includes('aria-label="닫기">✕'), name + ' :: 깨진 ✕ 문자 제거');
+    assert.ok(text.includes('function applySheetFiltersAndClose()'), name);
+    assert.ok(text.includes('applyBtn.addEventListener("click", applySheetFiltersAndClose)'), name);
+    assert.ok(text.includes('.sheet-close svg {'), name);
+  }
+});

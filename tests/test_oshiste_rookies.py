@@ -445,11 +445,12 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(goat["members"][0]["xUrl"], "https://x.com/kosukeshimahara")
         self.assertEqual(sum(1 for m in goat["members"] if m.get("photo")), 1)
         self.assertEqual(goat["photo"], "assets/teams/goat.webp")
-        # 비아이돌 밴드로 확인된 팀(Requiem HARU.·ZIYOLA)은 임의로 프로필을 꾸미지 않는다
+        # 비아이돌 밴드로 확인된 팀(Requiem HARU.·ZIYOLA)은 신인 목록(rookies)에서 아예 빠진다
+        # (2026-12-27, 아카네 T-363 「제외 추천」). Requiem HARU. 공연 자체는 혼합 공연 가능성이 있어 남는다.
         for name in ("Requiem HARU.", "ZIYOLA"):
             ev = next((e for e in self.doc["events"] if rook._norm(e["team"]) == rook._norm(name)), None)
-            self.assertIsNotNone(ev, name)
-            self.assertFalse(ev.get("teamProfile"), name)
+            self.assertIsNone(ev, name)
+        self.assertEqual(self.doc["counts"]["total"], 7)
         # HTML: SUGAR SPARK 카드에 사진 5 · X 5 · 이름 쌍 5, LuvHz 카드에 사진 5 · X 5
         spark_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
                           if 'data-team="%s"' % rook._norm("SUGAR SPARK") in t)
@@ -655,6 +656,49 @@ class _LangDom(HTMLParser):
     @property
     def text(self):
         return "\n".join(self.pair_text + self.loose_text)
+
+
+class NonIdolAndTeamLinkTests(unittest.TestCase):
+    """2026-12-27: 비아이돌 신인 2건 제외 + 신인 카드 → idol-stay.html?team= 원탭 연결."""
+
+    def _ev(self, start, artist_ja, eid):
+        return _ev(start, artist_ja, eid=eid)
+
+    def test_non_idol_bands_requiem_and_ziyola_are_not_rookies(self):
+        events = [
+            _ev("2026-12-30", "Requiem HARU. 1st LIVE Black Requiem", eid="auto-clubdrop-56344"),
+            _ev("2027-01-29", "ZIYOLA再始動主催 「E.D.E.N」", eid="auto-clubdrop-58428"),
+            _ev("2027-01-16", "『SNiPERデビューLIVE~狙い撃ち~』", eid="portal-tick-5fe344281b"),
+        ]
+        doc, evs = rook.collect_rookies(events, TODAY, {"teams": []}, {"teams": []}, base_dir=str(ROOT))
+        ids = [e["id"] for e in evs]
+        self.assertEqual(ids, ["portal-tick-5fe344281b"])
+        self.assertEqual(doc["counts"]["total"], 1)
+        # 제목 분류 규칙 자체는 그대로다(제외는 팀 단위 규칙)
+        self.assertIsNotNone(rook.classify_title("Requiem HARU. 1st LIVE Black Requiem"))
+        self.assertIsNotNone(rook.classify_title("ZIYOLA再始動主催 「E.D.E.N」"))
+
+    def test_rookie_cards_link_to_idol_stay_team_filter(self):
+        from urllib.parse import quote
+        doc = json.loads(read("data/idol_rookies.json"))
+        html_text = read("rookies.html")
+        cards = {re.search(r'data-id="([^"]+)"', t).group(1): t
+                 for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', html_text, re.S)}
+        self.assertEqual(len(cards), len(doc["events"]))
+        for e in doc["events"]:
+            block = cards[e["id"]]
+            href = "idol-stay.html?team=" + quote(e["team"], safe="")
+            self.assertIn('href="%s"' % href, block, e["id"])
+            self.assertIn('class="rk-link team-cal"', block, e["id"])
+            self.assertIn('data-ko="📅 이 팀 공연·숙소 보기" data-ja="📅 このチームの公演を見る"', block, e["id"])
+            # 별도 창 없이 같은 창에서 이동한다(원탭 연결)
+            tag = re.search(r'<a class="rk-link team-cal"[^>]*>', block).group(0)
+            self.assertNotIn('target="_blank"', tag)
+        # 한글·기호가 있는 팀명도 URL 인코딩된다
+        what = next(e for e in doc["events"] if e["teamKey"] == rook._norm("ワッツ◎さーくる"))
+        self.assertIn('idol-stay.html?team=' + quote("ワッツ◎さーくる", safe=""), cards[what["id"]])
+        self.assertNotIn("Requiem HARU.", html_text)
+        self.assertNotIn("ZIYOLA", html_text)
 
 
 if __name__ == "__main__":

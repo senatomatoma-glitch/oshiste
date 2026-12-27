@@ -211,7 +211,9 @@ class TicketDiveTests(unittest.TestCase):
         self.assertTrue(ex.is_rookie_idol(rec("G.O.A.T. 1st ONE-MAN LIVE")))
         self.assertTrue(ex.is_rookie_idol(rec("新グループ結成ライブ")))
         self.assertTrue(ex.is_rookie_idol(rec("LuvHz 年末緊急単独SP公演 新メンバーお披露目")))
-        self.assertTrue(ex.is_rookie_idol(rec("ZIYOLA再始動主催 「E.D.E.N」")))
+        self.assertTrue(ex.is_rookie_idol(rec("A 再始動ライブ")))
+        # 2026-12-27 아카네 T-363 「제외 추천」: ZIYOLA 는 LOUD 록 밴드 — 신인 수집에서도 막는다
+        self.assertFalse(ex.is_rookie_idol(rec("ZIYOLA再始動主催 「E.D.E.N」")))
         # 기존 팀 기념·의상·투어, 노이즈, 신인 키워드 없는 일반 라이브 — 받지 않는다
         self.assertFalse(ex.is_rookie_idol(rec("イエスハッピー！デビュー15周年記念ワンマンライブ！")))
         self.assertFalse(ex.is_rookie_idol(rec("新衣装お披露目ライブ")))
@@ -975,6 +977,18 @@ class NonIdolBandRuleTests(unittest.TestCase):
              "lineup": ["ars puella (大阪芸術大学)", "おとめ座のスピカ (武庫川女子大学)"]},
         ):
             self.assertFalse(ex.is_non_idol_band_record(rec), rec)
+
+    def test_zizyola_band_rejected_but_requiem_haru_event_kept(self):
+        # 2026-12-27 아카네 T-363 「제외 추천」: ZIYOLA 는 LOUD 록 밴드 — 공연(1/29 DROP) 자체를 chika 에서 뺀다.
+        ziyola = {"title": "ZIYOLA再始動主催 「E.D.E.N」", "lineup": ["ZIYOLA"]}
+        self.assertTrue(ex.is_non_idol_band_record(ziyola))
+        self.assertFalse(ex.is_idol_relevant("ZIYOLA再始動主催 「E.D.E.N」", set()))
+        # Requiem HARU. 는 밴드지만 12/30 DROP 공연 자체는 혼합 공연 가능성이 있어 남기고 신인 목록에서만 뺀다.
+        requiem = {"title": "Requiem HARU. 1st LIVE Black Requiem ― 狂乱、解禁。― BURNING SAD MAN PR",
+                   "lineup": ["Requiem HARU."]}
+        self.assertFalse(ex.is_non_idol_band_record(requiem))
+        # 단어 경계: ASCII 이름은 다른 단어 안에서 걸리지 않는다
+        self.assertFalse(ex.is_non_idol_band_text("ZIYOLAX デビューライブ"))
 
 
 if __name__ == "__main__":

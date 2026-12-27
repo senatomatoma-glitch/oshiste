@@ -132,6 +132,7 @@ function buildDom() {
         (listeners[type] || []).forEach((fn) => fn(ev || {}));
       },
       get firstChild() { return el.children[0] || null; },
+      get childNodes() { return el.children; },
       appendChild(child) {
         if (!child) return child;
         if (child.parentNode) child.parentNode.removeChild(child);
@@ -394,6 +395,7 @@ function loadRuntime(opts) {
     readyState: 'complete',
     documentElement: {
       attrs: { 'data-lang': 'ko' },
+      classList: { add() {}, remove() {}, contains() { return false; } },
       getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
       setAttribute(k, v) { this.attrs[k] = String(v); },
     },
@@ -417,7 +419,7 @@ function loadRuntime(opts) {
     setItem(k, v) { store[k] = String(v); },
     removeItem(k) { delete store[k]; },
   };
-  const windowObj = { addEventListener() {}, removeEventListener() {} };
+  const windowObj = { addEventListener() {}, removeEventListener() {}, location: { search: opts.search || '' } };
   // 타이머는 실제로 걸지 않고 기록만 한다 — 자정 D-DAY 타이머(scheduleDdayMidnight)가 살아 있으면 node --test 가 끝나지 않는다
   const timers = [];
   const fakeSetTimeout = (fn, ms) => { timers.push({ fn: fn, ms: ms }); return timers.length; };
@@ -433,14 +435,15 @@ function loadRuntime(opts) {
       '\n  state: function () { return { activeMonth: activeMonth, teamFilterName: teamFilterName, teamFilterSource: teamFilterSource, searchTerm: searchTerm, includeUser: includeUser }; }' +
       '\n};'
   );
-  const api = pageFactory(document, windowObj, { search: '' }, localStorage, TextEncoder, console, fakeSetTimeout);
+  const api = pageFactory(document, windowObj, { search: opts.search || '' }, localStorage, TextEncoder, console, fakeSetTimeout);
 
   // 팀 프로필 모달 스크립트(team-card.js)도 같은 window·document 위에서 실행 — 📅 버튼의 viewOtherShows 경로를 그대로 탄다
+  // setTimeout 도 가짜 타이머를 넘겨 모달 숨김(260ms) 후 콜백 순서를 테스트가 직접 확인한다
   const teamFactory = new Function(
-    'window', 'document', 'localStorage',
+    'window', 'document', 'localStorage', 'setTimeout',
     TEAM_JS
   );
-  teamFactory(windowObj, document, localStorage);
+  teamFactory(windowObj, document, localStorage, fakeSetTimeout);
 
   return { api, windowObj, document, cards, dom, store, els: byId, timers };
 }
@@ -637,5 +640,92 @@ test('상단 메뉴 칩(🌟 이달의 신인): 세로 모바일에서도 한 �
     const iVenues = text.indexOf('class="hero-board" href="venues.html"');
     assert.ok(iPlanner > 0 && iRookies > iPlanner && iVenues > iRookies, name + ' :: 이달의 신인 앞쪽 배치');
     assert.ok(text.includes('data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人"'), name);
+  }
+});
+
+test('P0-1: 「이 팀의 다른 공연 보기」는 팀 프로필 팝업이 완전히 숨겨진 뒤에 팀 필터를 적용한다', () => {
+  const now = Date.now();
+  const todayStr = jstDateStr(now, 0);
+  const m0 = todayStr.slice(0, 7);
+  const mA = monthAdd(m0, 1);
+  const d1 = mA + '-10';
+  const specs = [
+    { id: 's1', month: mA, start: d1, end: d1, search: 'sugar spark osaka chika' },
+    { id: 'o1', month: mA, start: d1, end: d1, search: 'other team osaka chika' },
+  ];
+  const { windowObj, cards, els, timers, document } = loadRuntime({ months: [m0, mA], defaultMonth: m0, cardSpecs: specs });
+
+  // 팀 프로필 팝업을 연다 → .tc-overlay.tc-show 가 보이고 html.tc-open 으로 스크롤이 잠긴다
+  windowObj.OshisteTeamCard.open('SUGAR SPARK');
+  const overlay = document.body.children.find((c) => c.id === 'team-card-overlay');
+  assert.ok(overlay, 'team-card-overlay created');
+  assert.equal(overlay.classList.contains('tc-show'), true);
+  assert.equal(overlay.hidden, false);
+  assert.ok(!els['search'].value, '검색어는 아직 비어 있다');
+
+  // 📅 클릭: 먼저 팝업을 닫기 시작하고, 아직 숨김 전에는 팀 필터·달력을 건드리지 않는다
+  windowObj.OshisteTeamCard.viewOtherShows('SUGAR SPARK');
+  assert.equal(overlay.classList.contains('tc-show'), false, 'tc-show 제거');
+  assert.ok(!els['search'].value, '팝업이 숨겨지기 전에는 필터 적용 안 함');
+  assert.equal(els['team-cal'].hidden, true);
+
+  // 260ms 뒤 overlay.hidden = true 가 된 바로 그 시점에 팀 필터 적용(안내 바·달력·목록)
+  const hideTimer = timers.filter((t) => t.ms === 260).pop();
+  assert.ok(hideTimer, '모달 숨김 타이머');
+  hideTimer.fn();
+  assert.equal(overlay.hidden, true, 'popup hidden');
+  assert.equal(els['search'].value, 'SUGAR SPARK');
+  assert.equal(els['team-cal'].hidden, false);
+  assert.equal(els['team-cal-name'].textContent, 'SUGAR SPARK');
+  assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.dataset.id), ['s1']);
+
+  // 그 다음 달력으로 스크롤
+  const scrollTimer = timers.filter((t) => t.ms === 60).pop();
+  assert.ok(scrollTimer, '스크롤 타이머');
+  scrollTimer.fn();
+  assert.equal(els['team-cal'].scrolled, true);
+});
+
+test('P0-1: 팝업이 이미 닫혀 있으면(오버레이 없음) 「이 팀의 다른 공연 보기」는 즉시 필터를 적용한다', () => {
+  const now = Date.now();
+  const todayStr = jstDateStr(now, 0);
+  const m0 = todayStr.slice(0, 7);
+  const specs = [{ id: 's1', month: m0, start: todayStr, end: todayStr, search: 'sugar spark osaka' }];
+  const { windowObj, els, cards } = loadRuntime({ months: [m0], defaultMonth: m0, cardSpecs: specs });
+  windowObj.OshisteTeamCard.viewOtherShows('SUGAR SPARK');
+  assert.equal(els['search'].value, 'SUGAR SPARK');
+  assert.equal(els['team-cal'].hidden, false);
+  assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.dataset.id), ['s1']);
+});
+
+test('신인 카드 원탭 연결: idol-stay.html?team=<팀명> 로 들어오면 로드 직후 팀 필터(안내 바 → 달력 → 목록)가 열린다', () => {
+  const now = Date.now();
+  const todayStr = jstDateStr(now, 0);
+  const m0 = todayStr.slice(0, 7);
+  const mA = monthAdd(m0, 1);
+  const d1 = mA + '-12';
+  const specs = [
+    { id: 's1', month: mA, start: d1, end: d1, search: 'sugar spark osaka chika' },
+    { id: 'o1', month: mA, start: d1, end: d1, search: 'other team osaka chika' },
+    { id: 'w1', month: mA, start: d1, end: d1, search: 'ワッツ◎さーくる osaka chika' },
+  ];
+  // 한글·기호가 있는 팀명(ワッツ◎さーくる)을 encodeURIComponent 로 넣은 실제 링크 모양
+  const q = '?team=' + encodeURIComponent('ワッツ◎さーくる');
+  const { api, els, cards, timers } = loadRuntime({ months: [m0, mA], defaultMonth: m0, cardSpecs: specs, search: q });
+  assert.equal(api.state().teamFilterName, 'ワッツ◎さーくる');
+  assert.equal(api.state().activeMonth, '');
+  assert.equal(els['search'].value, 'ワッツ◎さーくる');
+  assert.equal(els['team-cal'].hidden, false);
+  assert.equal(els['team-cal-name'].textContent, 'ワッツ◎さーくる');
+  assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.dataset.id), ['w1']);
+  // 로드 직후 달력 위치로 스크롤
+  const scrollTimer = timers.filter((t) => t.ms === 60).pop();
+  assert.ok(scrollTimer);
+  scrollTimer.fn();
+  assert.equal(els['team-cal'].scrolled, true);
+  for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
+    for (const needle of ['function applyTeamQueryParam()', 'queryParam("team")', 'window.OshisteTeamFilter.apply(qTeam)']) {
+      assert.ok(text.includes(needle), name + ' :: ' + needle);
+    }
   }
 });

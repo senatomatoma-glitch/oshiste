@@ -54,12 +54,16 @@ _GOODS_ONLY = re.compile(r"スウェット|Tシャツ|パーカー|トートバ�
 # - 松岡英明: 1986년 데뷔 솔로 싱어송라이터. 2026년 59세 생일 투어 生誕祭가 生誕 키워드로 들어왔다.
 # - THE冠: 헤비메탈 보컬 冠徹弥의 솔로 프로젝트(전 So What?). 「新春大独演会〜笑う門には鉄兜ツアー2027〜」.
 # - 草野華余子: 싱어송라이터·작곡가(LiSA「紅蓮華」작곡). 「Band Oneman Live 2027」·「(band style)」 밴드 편성 공연.
+# 3차(2026-12-27, 아카네 T-363 「제외 추천」):
+# - ZIYOLA: LOUD 록 밴드(TuneCore·TicketDive 공식). 2027-01-29 アメリカ村 DROP 「ZIYOLA再始動主催 E.D.E.N」 (auto-clubdrop-58428).
+#   (Requiem HARU. 는 12/30 DROP 공연 자체가 혼합 공연일 수 있어 공연은 남기고 신인 목록(oshiste_rookies)에서만 뺀다.)
 # 'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌이 부분 일치로 걸리지 않게 ASCII 이름은
 # ASCII 영숫자 단어 경계로, 일본어 이름은 그대로 부분 일치로 대조한다.
 NON_IDOL_BAND_NAMES = ("DEVILOOF", "EGG BRAIN")
 NON_IDOL_ARTIST_NAMES = (
     "GASTUNK", "KRUELTY", "シナリオアート",
     "松岡英明", "THE冠", "草野華余子",
+    "ZIYOLA",
 )
 NON_IDOL_NAMES = NON_IDOL_BAND_NAMES + NON_IDOL_ARTIST_NAMES
 _NON_IDOL_ASCII = re.compile(

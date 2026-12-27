@@ -202,7 +202,8 @@ class LandingPageSetTests(unittest.TestCase):
             self.assertGreaterEqual(intro.count("<p "), 2, name)
             # 내부 수집 문구·금지 문구·안전 가드
             for banned in ("포털 자동 수집", "ポータル自動収集", "우리 숙소", "막차", "짐 박스",
-                           "BEGIN:VCALENDAR", "아이돌라이브포타루"):
+                           "BEGIN:VCALENDAR", "아이돌라이브포타루",
+                           "공식 스케줄 자동 수집", "公式スケジュール自動収集"):
                 self.assertNotIn(banned, text, (name, banned))
             self.assertEqual(idol.public_safety_violations(text), [], name)
 
@@ -763,6 +764,21 @@ class LandingRobotsSitemapTests(unittest.TestCase):
                                                  pairs=(("osaka-kpop.html", str(data)),)))
             last = sitemap.page_lastmods(tmp_path.read_text(encoding="utf-8"))
             self.assertEqual(last["osaka-kpop.html"], "2026-12-25")
+
+
+class CollectorTourFilterTests(unittest.TestCase):
+    """2026-12-27: 라이브하우스 자동 수집 투어명('공식 스케줄 자동 수집')도 내부 문구로 보고 숨긴다."""
+
+    def test_meaningful_tour_drops_auto_collector_phrases(self):
+        for tour in ("아메리카무라 DROP 공식 스케줄 자동 수집", "心斎橋VARON 공식 스케줄 자동 수집",
+                     "アメリカ村 DROP 公式スケジュール自動収集", "전국 아이돌 일정 포털 자동 수집 (TicketDive)"):
+            ev = {"tourKo": tour, "tourJa": tour, "artistKo": "LuvHz 単独公演", "artistJa": "LuvHz 単独公演"}
+            self.assertEqual(landing._meaningful_tour(ev), "", tour)
+            self.assertEqual(landing._tour_ja(ev), "", tour)
+        # 진짜 투어명은 그대로 남는다
+        ev = {"tourKo": "全国ツアー 2027", "tourJa": "全国ツアー 2027",
+              "artistKo": "LuvHz", "artistJa": "LuvHz"}
+        self.assertEqual(landing._meaningful_tour(ev), "全国ツアー 2027")
 
 
 if __name__ == "__main__":

@@ -1452,6 +1452,7 @@
     .sheet-sub { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
     .sheet-sub b { font-family: var(--font-mono); color: var(--accent-strong); font-size: 12px; }
     .sheet-close { width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--muted); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+    .sheet-close svg { width: 14px; height: 14px; display: block; pointer-events: none; }
     .sheet-body { padding: 9px 14px 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .sheet-body::-webkit-scrollbar { display: none; }
     .fgroup-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
@@ -1487,6 +1488,7 @@
     .btn-reset svg { width: 13px; height: 13px; color: var(--accent-strong); }
     .btn-apply { flex: 1; height: 46px; border: 0; border-radius: 14px; color: #FFFFFF; background: linear-gradient(100deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 8px 18px rgba(242, 120, 155, 0.32); font-family: var(--font-body); font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.01em; cursor: pointer; }
     .btn-apply b { font-family: var(--font-mono); font-size: 15px; font-weight: 700; margin-right: 1px; }
+    .btn-apply > * { pointer-events: none; }
     html[data-lang="ja"] .pill, html[data-lang="ja"] .top-board, html[data-lang="ja"] .achip, html[data-lang="ja"] .reset-chip, html[data-lang="ja"] .sheet-head h2, html[data-lang="ja"] .fgroup-head h3, html[data-lang="ja"] .btn-reset, html[data-lang="ja"] .btn-apply { font-family: var(--font-display); font-weight: 700; }
 
     /* 모바일 카드 컴팩트 — 390×844 첫 화면에 카드 2장 이상 */
@@ -1810,15 +1812,15 @@
 
     <section class="stats" aria-label="요약">
       <div class="stat">
-        <div class="stat-num" id="stat-total">747</div>
+        <div class="stat-num" id="stat-total">742</div>
         <div class="stat-lbl">전체</div>
       </div>
       <div class="stat">
-        <div class="stat-num mint" id="stat-osaka">517</div>
+        <div class="stat-num mint" id="stat-osaka">512</div>
         <div class="stat-lbl">오사카 (고베 27)</div>
       </div>
       <div class="stat">
-        <div class="stat-num amber" id="stat-chika">629</div>
+        <div class="stat-num amber" id="stat-chika">624</div>
         <div class="stat-lbl">지하·오시카츠</div>
       </div>
       <div class="stat">
@@ -2153,153 +2155,6 @@
           </div>
         </div>
       </article>
-      <article class="ticket auto" data-id="portal-even-207145caa2" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="みんがる night（2026/12/27） 梅田amhall(アムホール) 宇宙∞プラネクシア のぞみ(宇宙∞プラネクシア) てまり(宇宙∞プラネクシア) あず(宇宙∞プラネクシア) あかり(宇宙∞プラネクシア) ゆうあ(宇宙∞プラネクシア) w.ダブルヴィー はるか(w.) れな(w.) りん(w.) らん(w.) みのあ(w.) キューハチパーセント！ ゆら(キューハチパーセント！) きょう(キューハチパーセント！) あんり(キューハチパーセント！/榎宮あんり) れみ(キューハチパーセント！) 脳内パステル らら(ai♡rara／脳内パステル) りる(脳内パステル) なの(脳内パステル) ことこ(脳内パステル) あいな(脳内パステル) ai♡rara あいり(ai♡rara／脳内パステル) さほ(w.) あおぞらをキミに ほのり(あおぞらをキミに) ゆうり(あおぞらをキミに) ひな(あおぞらをキミに) 민가루 night（2026/12/27） 우메다amhall(아무홀) 우주∞플라넥시아 노조미(우주∞플라넥시아) 테마리(우주∞플라넥시아) 아즈(우주∞플라넥시아) 아카리(우주∞플라넥시아) 유우아(우주∞플라넥시아) w.다부루비 하루카(w.) 레나(w.) 린(w.) 란(w.) 미노아(w.) 큐하치 퍼센트！ 유라(큐하치 퍼센트！) 쿄(큐하치 퍼센트！) 안리(큐하치 퍼센트！/에노키미야안리) 레미(큐하치 퍼센트！) 노나이파스텔 라라(ai♡rara／노나이파스텔) 리루(노나이파스텔) 나노(노나이파스텔) 코토코(노나이파스텔) 아이나(노나이파스텔) ai♡rara 아이리(ai♡rara／노나이파스텔) 사호(w.) 아오조라오키미니 호노리(아오조라오키미니) 유우리(아오조라오키미니) 히나(아오조라오키미니)" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T090000Z" data-ics-end="20261227T110000Z" data-ics-allday="0" data-ics-title-ko="민가루 NIGHT（2026/12/27）" data-ics-title-ja="みんがる NIGHT（2026/12/27）" data-ics-loc-ko="우메다amHALL(아무홀)" data-ics-loc-ja="梅田amHALL(アムホール)" data-ics-desc-ko="🎤 공연: 민가루 NIGHT（2026/12/27）&#10;📍 회장: 우메다amHALL(아무홀)&#10;👥 출연: 우주∞플라넥시아, 노조미(우주∞플라넥시아), 테마리(우주∞플라넥시아), 아즈(우주∞플라넥시아), 아카리(우주∞플라넥시아), 유우아(우주∞플라넥시아), W.더블비, 하루카(W.), 레나(W.), 린(W.), 란(W.), 미노아(W.), 큐하치 퍼센트！, 유라(큐하치 퍼센트！), 쿄(큐하치 퍼센트！), 안리(큐하치 퍼센트！/에노키미야안리), 레미(큐하치 퍼센트！), 노나이파스텔, 라라(AI♡RARA／노나이파스텔), 리루(노나이파스텔), 나노(노나이파스텔), 코토코(노나이파스텔), 아이나(노나이파스텔), AI♡RARA, 아이리(AI♡RARA／노나이파스텔), 사호(W.), 아오조라오키미니, 호노리(아오조라오키미니), 유우리(아오조라오키미니), 히나(아오조라오키미니)&#10;🕒 시간: OPEN 17:30 / START 18:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: みんがる NIGHT（2026/12/27）&#10;📍 会場: 梅田amHALL(アムホール)&#10;👥 出演: 宇宙∞プラネクシア, のぞみ(宇宙∞プラネクシア), てまり(宇宙∞プラネクシア), あず(宇宙∞プラネクシア), あかり(宇宙∞プラネクシア), ゆうあ(宇宙∞プラネクシア), W.ダブルヴィー, はるか(W.), れな(W.), りん(W.), らん(W.), みのあ(W.), キューハチパーセント！, ゆら(キューハチパーセント！), きょう(キューハチパーセント！), あんり(キューハチパーセント！/榎宮あんり), れみ(キューハチパーセント！), 脳内パステル, らら(AI♡RARA／脳内パステル), りる(脳内パステル), なの(脳内パステル), ことこ(脳内パステル), あいな(脳内パステル), AI♡RARA, あいり(AI♡RARA／脳内パステル), さほ(W.), あおぞらをキミに, ほのり(あおぞらをキミに), ゆうり(あおぞらをキミに), ひな(あおぞらをキミに)&#10;🕒 時間: OPEN 17:30 / START 18:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA">
-        <div class="ticket-main" data-toggle="portal-even-207145caa2">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday live">D-DAY</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">오사카</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="portal-even-207145caa2" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="민가루 NIGHT（2026/12/27）" data-ja-html="みんがる NIGHT（2026/12/27）">민가루 NIGHT（2026/12/27）</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2026.12.27(일)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="우메다amHALL(아무홀)" data-ja="梅田amHALL(アムホール)">우메다amHALL(아무홀)</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 일반 12/11~12/26" data-ja="🎫 一般 12/11~12/26">🎫 일반 12/11~12/26</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="宇宙∞プラネクシア" aria-haspopup="dialog" title="宇宙∞プラネクシア" data-ko="우주∞플라넥시아" data-ja="宇宙∞プラネクシア">우주∞플라넥시아</button><button type="button" class="act-chip team-link" data-team="のぞみ(宇宙∞プラネクシア)" aria-haspopup="dialog" title="のぞみ(宇宙∞プラネクシア)" data-ko="노조미(우주∞플라넥시아)" data-ja="のぞみ(宇宙∞プラネクシア)">노조미(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="てまり(宇宙∞プラネクシア)" aria-haspopup="dialog" title="てまり(宇宙∞プラネクシア)" data-ko="테마리(우주∞플라넥시아)" data-ja="てまり(宇宙∞プラネクシア)">테마리(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="あず(宇宙∞プラネクシア)" aria-haspopup="dialog" title="あず(宇宙∞プラネクシア)" data-ko="아즈(우주∞플라넥시아)" data-ja="あず(宇宙∞プラネクシア)">아즈(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="あかり(宇宙∞プラネクシア)" aria-haspopup="dialog" title="あかり(宇宙∞プラネクシア)" data-ko="아카리(우주∞플라넥시아)" data-ja="あかり(宇宙∞プラネクシア)">아카리(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="ゆうあ(宇宙∞プラネクシア)" aria-haspopup="dialog" title="ゆうあ(宇宙∞プラネクシア)" data-ko="유우아(우주∞플라넥시아)" data-ja="ゆうあ(宇宙∞プラネクシア)">유우아(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="W.ダブルヴィー" aria-haspopup="dialog" title="W.ダブルヴィー" data-ko="W.더블비" data-ja="W.ダブルヴィー">W.더블비</button><button type="button" class="act-chip team-link" data-team="はるか(W.)" aria-haspopup="dialog" title="はるか(W.)" data-ko="하루카(W.)" data-ja="はるか(W.)">하루카(W.)</button><button type="button" class="act-chip team-link" data-team="れな(W.)" aria-haspopup="dialog" title="れな(W.)" data-ko="레나(W.)" data-ja="れな(W.)">레나(W.)</button><button type="button" class="act-chip team-link" data-team="りん(W.)" aria-haspopup="dialog" title="りん(W.)" data-ko="린(W.)" data-ja="りん(W.)">린(W.)</button><button type="button" class="act-chip team-link" data-team="らん(W.)" aria-haspopup="dialog" title="らん(W.)" data-ko="란(W.)" data-ja="らん(W.)">란(W.)</button><button type="button" class="act-chip team-link" data-team="みのあ(W.)" aria-haspopup="dialog" title="みのあ(W.)" data-ko="미노아(W.)" data-ja="みのあ(W.)">미노아(W.)</button><button type="button" class="act-chip team-link" data-team="キューハチパーセント！" aria-haspopup="dialog" title="キューハチパーセント！" data-ko="큐하치 퍼센트！" data-ja="キューハチパーセント！">큐하치 퍼센트！</button><button type="button" class="act-chip team-link" data-team="ゆら(キューハチパーセント！)" aria-haspopup="dialog" title="ゆら(キューハチパーセント！)" data-ko="유라(큐하치 퍼센트！)" data-ja="ゆら(キューハチパーセント！)">유라(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="きょう(キューハチパーセント！)" aria-haspopup="dialog" title="きょう(キューハチパーセント！)" data-ko="쿄(큐하치 퍼센트！)" data-ja="きょう(キューハチパーセント！)">쿄(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="あんり(キューハチパーセント！/榎宮あんり)" aria-haspopup="dialog" title="あんり(キューハチパーセント！/榎宮あんり)" data-ko="안리(큐하치 퍼센트！/에노키미야안리)" data-ja="あんり(キューハチパーセント！/榎宮あんり)">안리(큐하치 퍼센트！/에노키미야안리)</button><button type="button" class="act-chip team-link" data-team="れみ(キューハチパーセント！)" aria-haspopup="dialog" title="れみ(キューハチパーセント！)" data-ko="레미(큐하치 퍼센트！)" data-ja="れみ(キューハチパーセント！)">레미(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="脳内パステル" aria-haspopup="dialog" title="脳内パステル" data-ko="노나이파스텔" data-ja="脳内パステル">노나이파스텔</button><button type="button" class="act-chip team-link" data-team="らら(AI♡RARA／脳内パステル)" aria-haspopup="dialog" title="らら(AI♡RARA／脳内パステル)" data-ko="라라(AI♡RARA／노나이파스텔)" data-ja="らら(AI♡RARA／脳内パステル)">라라(AI♡RARA／노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="りる(脳内パステル)" aria-haspopup="dialog" title="りる(脳内パステル)" data-ko="리루(노나이파스텔)" data-ja="りる(脳内パステル)">리루(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="なの(脳内パステル)" aria-haspopup="dialog" title="なの(脳内パステル)" data-ko="나노(노나이파스텔)" data-ja="なの(脳内パステル)">나노(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="ことこ(脳内パステル)" aria-haspopup="dialog" title="ことこ(脳内パステル)" data-ko="코토코(노나이파스텔)" data-ja="ことこ(脳内パステル)">코토코(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="あいな(脳内パステル)" aria-haspopup="dialog" title="あいな(脳内パステル)" data-ko="아이나(노나이파스텔)" data-ja="あいな(脳内パステル)">아이나(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="AI♡RARA" aria-haspopup="dialog" title="AI♡RARA" data-ko="AI♡RARA" data-ja="AI♡RARA">AI♡RARA</button><button type="button" class="act-chip team-link" data-team="あいり(AI♡RARA／脳内パステル)" aria-haspopup="dialog" title="あいり(AI♡RARA／脳内パステル)" data-ko="아이리(AI♡RARA／노나이파스텔)" data-ja="あいり(AI♡RARA／脳内パステル)">아이리(AI♡RARA／노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="さほ(W.)" aria-haspopup="dialog" title="さほ(W.)" data-ko="사호(W.)" data-ja="さほ(W.)">사호(W.)</button><button type="button" class="act-chip team-link" data-team="あおぞらをキミに" aria-haspopup="dialog" title="あおぞらをキミに" data-ko="아오조라오키미니" data-ja="あおぞらをキミに">아오조라오키미니</button><button type="button" class="act-chip team-link" data-team="ほのり(あおぞらをキミに)" aria-haspopup="dialog" title="ほのり(あおぞらをキミに)" data-ko="호노리(아오조라오키미니)" data-ja="ほのり(あおぞらをキミに)">호노리(아오조라오키미니)</button><button type="button" class="act-chip team-link" data-team="ゆうり(あおぞらをキミに)" aria-haspopup="dialog" title="ゆうり(あおぞらをキミに)" data-ko="유우리(아오조라오키미니)" data-ja="ゆうり(あおぞらをキミに)">유우리(아오조라오키미니)</button><button type="button" class="act-chip team-link" data-team="ひな(あおぞらをキミに)" aria-haspopup="dialog" title="ひな(あおぞらをキミに)" data-ko="히나(아오조라오키미니)" data-ja="ひな(あおぞらをキミに)">히나(아오조라오키미니)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span><span class="act-chip genre-chip" data-ko="왕도계" data-ja="王道系">왕도계</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 17:30 / START 18:00" data-ja="OPEN 17:30 / START 18:00">OPEN 17:30 / START 18:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="우메다amHALL(아무홀)" data-ja="梅田amHALL(アムホール)">우메다amHALL(아무홀)</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/9h9Nq5mEieQMeCrDxSDt" target="_blank" rel="noopener" data-ko="티켓 ↗" data-ja="チケット ↗">티켓 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="일반 판매" data-ja="一般販売">일반 판매</span><span class="sale-badge closed" data-ko="마감" data-ja="終了">마감</span><span class="sale-row-time">2026/12/11 22:00 ~ 2026/12/26 23:59</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
-            <a class="official-link" href="https://www.eventernote.com/events/504439" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 17:30 / START 18:00 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; OPEN 17:30 / START 18:00 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2026-12-27 → 2026-12-28（1泊・大人2名基本）">
-              <strong>시간:</strong> OPEN 17:30 / START 18:00 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="portal-even-207145caa2" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="portal-even-207145caa2">상세 · 팁</button>
-            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
-          </div>
-        </div>
-      </article>
-      <article class="ticket auto" data-id="portal-even-61bdce09f3" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="heroines x&#x27;mas in osaka (2026/12/27) zepp osaka bayside imin! adamlilith あんふぃる! tenrin ドレスコード ナナコロビヤオキ naniwa noise のんふぃく！ ヒロインズ研究生大阪 megafon 夜光性アミューズ ラストシーン heroines x&#x27;mas in osaka (2026/12/27) zepp osaka bayside imin! adamlilith 암피루! tenrin 드레스코드 나나코로비야오키 naniwa noise 놈피쿠！ 히로인즈 연구생 오사카 megafon 밤히카리세이아뮤즈 라스트신" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T030000Z" data-ics-end="20261227T050000Z" data-ics-allday="0" data-ics-title-ko="HEROINES X&#x27;mas in Osaka (2026/12/27)" data-ics-title-ja="HEROINES X&#x27;mas in Osaka (2026/12/27)" data-ics-loc-ko="Zepp Osaka Bayside" data-ics-loc-ja="Zepp Osaka Bayside" data-ics-desc-ko="🎤 공연: HEROINES X&#x27;mas in Osaka (2026/12/27)&#10;📍 회장: Zepp Osaka Bayside&#10;👥 출연: iMiN!, AdamLilith, 암피루!, TENRIN, 드레스코드, 나나코로비야오키, NANIWA NOISE, 놈피쿠！, 히로인즈 연구생 오사카, MEGAFON, 밤히카리세이아뮤즈, 라스트신&#10;🕒 시간: OPEN 11:30 / START 12:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: HEROINES X&#x27;mas in Osaka (2026/12/27)&#10;📍 会場: Zepp Osaka Bayside&#10;👥 出演: iMiN!, AdamLilith, あんふぃる!, TENRIN, ドレスコード, ナナコロビヤオキ, NANIWA NOISE, のんふぃく！, ヒロインズ研究生大阪, MEGAFON, 夜光性アミューズ, ラストシーン&#10;🕒 時間: OPEN 11:30 / START 12:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA">
-        <div class="ticket-main" data-toggle="portal-even-61bdce09f3">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday live">D-DAY</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">오사카</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="portal-even-61bdce09f3" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="HEROINES X&amp;#x27;mas in Osaka (2026/12/27)" data-ja-html="HEROINES X&amp;#x27;mas in Osaka (2026/12/27)">HEROINES X&#x27;mas in Osaka (2026/12/27)</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2026.12.27(일)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認">🎫 공식 페이지 확인</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="iMiN!" aria-haspopup="dialog" title="iMiN!" data-ko="iMiN!" data-ja="iMiN!">iMiN!</button><button type="button" class="act-chip team-link" data-team="AdamLilith" aria-haspopup="dialog" title="AdamLilith" data-ko="AdamLilith" data-ja="AdamLilith">AdamLilith</button><button type="button" class="act-chip team-link" data-team="あんふぃる!" aria-haspopup="dialog" title="あんふぃる!" data-ko="암피루!" data-ja="あんふぃる!">암피루!</button><button type="button" class="act-chip team-link" data-team="TENRIN" aria-haspopup="dialog" title="TENRIN" data-ko="TENRIN" data-ja="TENRIN">TENRIN</button><button type="button" class="act-chip team-link" data-team="ドレスコード" aria-haspopup="dialog" title="ドレスコード" data-ko="드레스코드" data-ja="ドレスコード">드레스코드</button><button type="button" class="act-chip team-link" data-team="ナナコロビヤオキ" aria-haspopup="dialog" title="ナナコロビヤオキ" data-ko="나나코로비야오키" data-ja="ナナコロビヤオキ">나나코로비야오키</button><button type="button" class="act-chip team-link" data-team="NANIWA NOISE" aria-haspopup="dialog" title="NANIWA NOISE" data-ko="NANIWA NOISE" data-ja="NANIWA NOISE">NANIWA NOISE</button><button type="button" class="act-chip team-link" data-team="のんふぃく！" aria-haspopup="dialog" title="のんふぃく！" data-ko="놈피쿠！" data-ja="のんふぃく！">놈피쿠！</button><button type="button" class="act-chip team-link" data-team="ヒロインズ研究生大阪" aria-haspopup="dialog" title="ヒロインズ研究生大阪" data-ko="히로인즈 연구생 오사카" data-ja="ヒロインズ研究生大阪">히로인즈 연구생 오사카</button><button type="button" class="act-chip team-link" data-team="MEGAFON" aria-haspopup="dialog" title="MEGAFON" data-ko="MEGAFON" data-ja="MEGAFON">MEGAFON</button><button type="button" class="act-chip team-link" data-team="夜光性アミューズ" aria-haspopup="dialog" title="夜光性アミューズ" data-ko="밤히카리세이아뮤즈" data-ja="夜光性アミューズ">밤히카리세이아뮤즈</button><button type="button" class="act-chip team-link" data-team="ラストシーン" aria-haspopup="dialog" title="ラストシーン" data-ko="라스트신" data-ja="ラストシーン">라스트신</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 11:30 / START 12:00" data-ja="OPEN 11:30 / START 12:00">OPEN 11:30 / START 12:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.eventernote.com/events/503671" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
-            <a class="official-link" href="https://www.eventernote.com/events/503671" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 11:30 / START 12:00 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; OPEN 11:30 / START 12:00 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2026-12-27 → 2026-12-28（1泊・大人2名基本）">
-              <strong>시간:</strong> OPEN 11:30 / START 12:00 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="portal-even-61bdce09f3" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="portal-even-61bdce09f3">상세 · 팁</button>
-            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
-          </div>
-        </div>
-      </article>
-      <article class="ticket auto" data-id="portal-even-748b7b66a0" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="みんがる day（2026/12/27） 梅田amhall(アムホール) 宇宙∞プラネクシア のぞみ(宇宙∞プラネクシア) てまり(宇宙∞プラネクシア) あず(宇宙∞プラネクシア) あかり(宇宙∞プラネクシア) ゆうあ(宇宙∞プラネクシア) w.ダブルヴィー はるか(w.) れな(w.) りん(w.) らん(w.) みのあ(w.) キューハチパーセント！ ゆら(キューハチパーセント！) きょう(キューハチパーセント！) あんり(キューハチパーセント！/榎宮あんり) れみ(キューハチパーセント！) 脳内パステル らら(ai♡rara／脳内パステル) りる(脳内パステル) なの(脳内パステル) ことこ(脳内パステル) あいな(脳内パステル) ai♡rara あいり(ai♡rara／脳内パステル) さほ(w.) あおぞらをキミに ほのり(あおぞらをキミに) ゆうり(あおぞらをキミに) ひな(あおぞらをキミに) 민가루 day（2026/12/27） 우메다amhall(아무홀) 우주∞플라넥시아 노조미(우주∞플라넥시아) 테마리(우주∞플라넥시아) 아즈(우주∞플라넥시아) 아카리(우주∞플라넥시아) 유우아(우주∞플라넥시아) w.다부루비 하루카(w.) 레나(w.) 린(w.) 란(w.) 미노아(w.) 큐하치 퍼센트！ 유라(큐하치 퍼센트！) 쿄(큐하치 퍼센트！) 안리(큐하치 퍼센트！/에노키미야안리) 레미(큐하치 퍼센트！) 노나이파스텔 라라(ai♡rara／노나이파스텔) 리루(노나이파스텔) 나노(노나이파스텔) 코토코(노나이파스텔) 아이나(노나이파스텔) ai♡rara 아이리(ai♡rara／노나이파스텔) 사호(w.) 아오조라오키미니 호노리(아오조라오키미니) 유우리(아오조라오키미니) 히나(아오조라오키미니)" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T033000Z" data-ics-end="20261227T053000Z" data-ics-allday="0" data-ics-title-ko="민가루 DAY（2026/12/27）" data-ics-title-ja="みんがる DAY（2026/12/27）" data-ics-loc-ko="우메다amHALL(아무홀)" data-ics-loc-ja="梅田amHALL(アムホール)" data-ics-desc-ko="🎤 공연: 민가루 DAY（2026/12/27）&#10;📍 회장: 우메다amHALL(아무홀)&#10;👥 출연: 우주∞플라넥시아, 노조미(우주∞플라넥시아), 테마리(우주∞플라넥시아), 아즈(우주∞플라넥시아), 아카리(우주∞플라넥시아), 유우아(우주∞플라넥시아), W.더블비, 하루카(W.), 레나(W.), 린(W.), 란(W.), 미노아(W.), 큐하치 퍼센트！, 유라(큐하치 퍼센트！), 쿄(큐하치 퍼센트！), 안리(큐하치 퍼센트！/에노키미야안리), 레미(큐하치 퍼센트！), 노나이파스텔, 라라(AI♡RARA／노나이파스텔), 리루(노나이파스텔), 나노(노나이파스텔), 코토코(노나이파스텔), 아이나(노나이파스텔), AI♡RARA, 아이리(AI♡RARA／노나이파스텔), 사호(W.), 아오조라오키미니, 호노리(아오조라오키미니), 유우리(아오조라오키미니), 히나(아오조라오키미니)&#10;🕒 시간: OPEN 12:00 / START 12:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: みんがる DAY（2026/12/27）&#10;📍 会場: 梅田amHALL(アムホール)&#10;👥 出演: 宇宙∞プラネクシア, のぞみ(宇宙∞プラネクシア), てまり(宇宙∞プラネクシア), あず(宇宙∞プラネクシア), あかり(宇宙∞プラネクシア), ゆうあ(宇宙∞プラネクシア), W.ダブルヴィー, はるか(W.), れな(W.), りん(W.), らん(W.), みのあ(W.), キューハチパーセント！, ゆら(キューハチパーセント！), きょう(キューハチパーセント！), あんり(キューハチパーセント！/榎宮あんり), れみ(キューハチパーセント！), 脳内パステル, らら(AI♡RARA／脳内パステル), りる(脳内パステル), なの(脳内パステル), ことこ(脳内パステル), あいな(脳内パステル), AI♡RARA, あいり(AI♡RARA／脳内パステル), さほ(W.), あおぞらをキミに, ほのり(あおぞらをキミに), ゆうり(あおぞらをキミに), ひな(あおぞらをキミに)&#10;🕒 時間: OPEN 12:00 / START 12:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA">
-        <div class="ticket-main" data-toggle="portal-even-748b7b66a0">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday live">D-DAY</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">오사카</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="portal-even-748b7b66a0" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="민가루 DAY（2026/12/27）" data-ja-html="みんがる DAY（2026/12/27）">민가루 DAY（2026/12/27）</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2026.12.27(일)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="우메다amHALL(아무홀)" data-ja="梅田amHALL(アムホール)">우메다amHALL(아무홀)</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認">🎫 공식 페이지 확인</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="宇宙∞プラネクシア" aria-haspopup="dialog" title="宇宙∞プラネクシア" data-ko="우주∞플라넥시아" data-ja="宇宙∞プラネクシア">우주∞플라넥시아</button><button type="button" class="act-chip team-link" data-team="のぞみ(宇宙∞プラネクシア)" aria-haspopup="dialog" title="のぞみ(宇宙∞プラネクシア)" data-ko="노조미(우주∞플라넥시아)" data-ja="のぞみ(宇宙∞プラネクシア)">노조미(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="てまり(宇宙∞プラネクシア)" aria-haspopup="dialog" title="てまり(宇宙∞プラネクシア)" data-ko="테마리(우주∞플라넥시아)" data-ja="てまり(宇宙∞プラネクシア)">테마리(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="あず(宇宙∞プラネクシア)" aria-haspopup="dialog" title="あず(宇宙∞プラネクシア)" data-ko="아즈(우주∞플라넥시아)" data-ja="あず(宇宙∞プラネクシア)">아즈(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="あかり(宇宙∞プラネクシア)" aria-haspopup="dialog" title="あかり(宇宙∞プラネクシア)" data-ko="아카리(우주∞플라넥시아)" data-ja="あかり(宇宙∞プラネクシア)">아카리(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="ゆうあ(宇宙∞プラネクシア)" aria-haspopup="dialog" title="ゆうあ(宇宙∞プラネクシア)" data-ko="유우아(우주∞플라넥시아)" data-ja="ゆうあ(宇宙∞プラネクシア)">유우아(우주∞플라넥시아)</button><button type="button" class="act-chip team-link" data-team="W.ダブルヴィー" aria-haspopup="dialog" title="W.ダブルヴィー" data-ko="W.더블비" data-ja="W.ダブルヴィー">W.더블비</button><button type="button" class="act-chip team-link" data-team="はるか(W.)" aria-haspopup="dialog" title="はるか(W.)" data-ko="하루카(W.)" data-ja="はるか(W.)">하루카(W.)</button><button type="button" class="act-chip team-link" data-team="れな(W.)" aria-haspopup="dialog" title="れな(W.)" data-ko="레나(W.)" data-ja="れな(W.)">레나(W.)</button><button type="button" class="act-chip team-link" data-team="りん(W.)" aria-haspopup="dialog" title="りん(W.)" data-ko="린(W.)" data-ja="りん(W.)">린(W.)</button><button type="button" class="act-chip team-link" data-team="らん(W.)" aria-haspopup="dialog" title="らん(W.)" data-ko="란(W.)" data-ja="らん(W.)">란(W.)</button><button type="button" class="act-chip team-link" data-team="みのあ(W.)" aria-haspopup="dialog" title="みのあ(W.)" data-ko="미노아(W.)" data-ja="みのあ(W.)">미노아(W.)</button><button type="button" class="act-chip team-link" data-team="キューハチパーセント！" aria-haspopup="dialog" title="キューハチパーセント！" data-ko="큐하치 퍼센트！" data-ja="キューハチパーセント！">큐하치 퍼센트！</button><button type="button" class="act-chip team-link" data-team="ゆら(キューハチパーセント！)" aria-haspopup="dialog" title="ゆら(キューハチパーセント！)" data-ko="유라(큐하치 퍼센트！)" data-ja="ゆら(キューハチパーセント！)">유라(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="きょう(キューハチパーセント！)" aria-haspopup="dialog" title="きょう(キューハチパーセント！)" data-ko="쿄(큐하치 퍼센트！)" data-ja="きょう(キューハチパーセント！)">쿄(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="あんり(キューハチパーセント！/榎宮あんり)" aria-haspopup="dialog" title="あんり(キューハチパーセント！/榎宮あんり)" data-ko="안리(큐하치 퍼센트！/에노키미야안리)" data-ja="あんり(キューハチパーセント！/榎宮あんり)">안리(큐하치 퍼센트！/에노키미야안리)</button><button type="button" class="act-chip team-link" data-team="れみ(キューハチパーセント！)" aria-haspopup="dialog" title="れみ(キューハチパーセント！)" data-ko="레미(큐하치 퍼센트！)" data-ja="れみ(キューハチパーセント！)">레미(큐하치 퍼센트！)</button><button type="button" class="act-chip team-link" data-team="脳内パステル" aria-haspopup="dialog" title="脳内パステル" data-ko="노나이파스텔" data-ja="脳内パステル">노나이파스텔</button><button type="button" class="act-chip team-link" data-team="らら(AI♡RARA／脳内パステル)" aria-haspopup="dialog" title="らら(AI♡RARA／脳内パステル)" data-ko="라라(AI♡RARA／노나이파스텔)" data-ja="らら(AI♡RARA／脳内パステル)">라라(AI♡RARA／노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="りる(脳内パステル)" aria-haspopup="dialog" title="りる(脳内パステル)" data-ko="리루(노나이파스텔)" data-ja="りる(脳内パステル)">리루(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="なの(脳内パステル)" aria-haspopup="dialog" title="なの(脳内パステル)" data-ko="나노(노나이파스텔)" data-ja="なの(脳内パステル)">나노(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="ことこ(脳内パステル)" aria-haspopup="dialog" title="ことこ(脳内パステル)" data-ko="코토코(노나이파스텔)" data-ja="ことこ(脳内パステル)">코토코(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="あいな(脳内パステル)" aria-haspopup="dialog" title="あいな(脳内パステル)" data-ko="아이나(노나이파스텔)" data-ja="あいな(脳内パステル)">아이나(노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="AI♡RARA" aria-haspopup="dialog" title="AI♡RARA" data-ko="AI♡RARA" data-ja="AI♡RARA">AI♡RARA</button><button type="button" class="act-chip team-link" data-team="あいり(AI♡RARA／脳内パステル)" aria-haspopup="dialog" title="あいり(AI♡RARA／脳内パステル)" data-ko="아이리(AI♡RARA／노나이파스텔)" data-ja="あいり(AI♡RARA／脳内パステル)">아이리(AI♡RARA／노나이파스텔)</button><button type="button" class="act-chip team-link" data-team="さほ(W.)" aria-haspopup="dialog" title="さほ(W.)" data-ko="사호(W.)" data-ja="さほ(W.)">사호(W.)</button><button type="button" class="act-chip team-link" data-team="あおぞらをキミに" aria-haspopup="dialog" title="あおぞらをキミに" data-ko="아오조라오키미니" data-ja="あおぞらをキミに">아오조라오키미니</button><button type="button" class="act-chip team-link" data-team="ほのり(あおぞらをキミに)" aria-haspopup="dialog" title="ほのり(あおぞらをキミに)" data-ko="호노리(아오조라오키미니)" data-ja="ほのり(あおぞらをキミに)">호노리(아오조라오키미니)</button><button type="button" class="act-chip team-link" data-team="ゆうり(あおぞらをキミに)" aria-haspopup="dialog" title="ゆうり(あおぞらをキミに)" data-ko="유우리(아오조라오키미니)" data-ja="ゆうり(あおぞらをキミに)">유우리(아오조라오키미니)</button><button type="button" class="act-chip team-link" data-team="ひな(あおぞらをキミに)" aria-haspopup="dialog" title="ひな(あおぞらをキミに)" data-ko="히나(아오조라오키미니)" data-ja="ひな(あおぞらをキミに)">히나(아오조라오키미니)</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span><span class="act-chip genre-chip" data-ko="왕도계" data-ja="王道系">왕도계</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 12:00 / START 12:30" data-ja="OPEN 12:00 / START 12:30">OPEN 12:00 / START 12:30</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="우메다amHALL(아무홀)" data-ja="梅田amHALL(アムホール)">우메다amHALL(아무홀)</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%28%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%BC%E3%83%AB%29%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.eventernote.com/events/504438" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
-            <a class="official-link" href="https://www.eventernote.com/events/504438" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 12:00 / START 12:30 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; OPEN 12:00 / START 12:30 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2026-12-27 → 2026-12-28（1泊・大人2名基本）">
-              <strong>시간:</strong> OPEN 12:00 / START 12:30 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="portal-even-748b7b66a0" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="portal-even-748b7b66a0">상세 · 팁</button>
-            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Kita-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
-          </div>
-        </div>
-      </article>
       <article class="ticket auto" data-id="portal-idol-0d48851e46" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="もあしすと歌い納め大忘年会！ 〜2026年もありがとsp♡〜 大阪・心斎橋 ※会場詳細は参加者のみにお知らせいたします。 more sisters 모아시스토 노래 마무리 대망년회! ~2026년 모아리가토sp♡~ 오사카·신사이바시 ※회장 상세는 참가자에게만 안내합니다. more sisters" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="solo" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T080000Z" data-ics-end="20261227T100000Z" data-ics-allday="0" data-ics-title-ko="모아시스토 노래 마무리 대망년회! ~2026년도 고마워 SP♡~" data-ics-title-ja="もあしすと歌い納め大忘年会！ 〜2026年もありがとSP♡〜" data-ics-loc-ko="오사카·신사이바시 ※회장 상세는 참가자에게만 안내합니다." data-ics-loc-ja="大阪・心斎橋 ※会場詳細は参加者のみにお知らせいたします。" data-ics-desc-ko="🎤 공연: 모아시스토 노래 마무리 대망년회! ~2026년도 고마워 SP♡~&#10;📍 회장: 오사카·신사이바시 ※회장 상세는 참가자에게만 안내합니다.&#10;👥 출연: More Sisters&#10;🕒 시간: OPEN 17:00 / START 17:00" data-ics-desc-ja="🎤 公演: もあしすと歌い納め大忘年会！ 〜2026年もありがとSP♡〜&#10;📍 会場: 大阪・心斎橋 ※会場詳細は参加者のみにお知らせいたします。&#10;👥 出演: More Sisters&#10;🕒 時間: OPEN 17:00 / START 17:00">
         <div class="ticket-main" data-toggle="portal-idol-0d48851e46">
           <div class="ticket-row-top">
@@ -2397,17 +2252,6 @@
           </div>
         </div>
       </article>
-      <aside class="aff-inline" data-aff-strip="esim" aria-label="📶 공연장 데이터 걱정 끝 · 일본 eSIM">
-        <div class="aff-inline-head">
-          <p class="aff-inline-title" data-ko="📶 공연장 데이터 걱정 끝 · 일본 eSIM" data-ja="📶 会場でも快適 · 日本eSIM">📶 공연장 데이터 걱정 끝 · 일본 eSIM</p>
-          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
-        </div>
-        <div class="aff-grid">
-          <a class="aff-btn esim" data-aff="airalo" href="https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim" rel="sponsored nofollow noopener">Airalo 일본 eSIM</a>
-          <a class="aff-btn yesim" data-aff="yesim" href="https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F" rel="sponsored nofollow noopener">Yesim 일본 eSIM</a>
-        </div>
-        <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
-      </aside>
       <article class="ticket auto" data-id="portal-idol-11f820ba7b" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="diavel 皇妃あいる生誕祭-1部主催編-「狂愛中毒」 アメリカ村 fanj twice aimia elevyz mira doll カミサマパレード qu♡aly diavel diavel 코히아이루생탄제-1부주최헨-「쿄아이추우도쿠」 아메리카무라 fanj twice aimia elevyz mira doll 카미사마파레도 qu♡aly diavel" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T025500Z" data-ics-end="20261227T045500Z" data-ics-allday="0" data-ics-title-ko="DIAVEL 황비 아이루 생탄제 -1부 주최편- 「광애중독」" data-ics-title-ja="DIAVEL 皇妃あいる生誕祭-1部主催編-「狂愛中毒」" data-ics-loc-ko="아메리카무라 FANJ twice" data-ics-loc-ja="アメリカ村 FANJ twice" data-ics-desc-ko="🎤 공연: DIAVEL 황비 아이루 생탄제 -1부 주최편- 「광애중독」&#10;📍 회장: 아메리카무라 FANJ twice&#10;👥 출연: AIMIA, ELEVYZ, MIRA DOLL, 카미사마파레도, Qu♡Aly, DIAVEL&#10;🕒 시간: OPEN 11:30 / START 11:55&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20FANJ%20twice%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: DIAVEL 皇妃あいる生誕祭-1部主催編-「狂愛中毒」&#10;📍 会場: アメリカ村 FANJ twice&#10;👥 出演: AIMIA, ELEVYZ, MIRA DOLL, カミサマパレード, Qu♡Aly, DIAVEL&#10;🕒 時間: OPEN 11:30 / START 11:55&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20FANJ%20twice%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-11f820ba7b">
           <div class="ticket-row-top">
@@ -2550,6 +2394,17 @@
           </div>
         </div>
       </article>
+      <aside class="aff-inline" data-aff-strip="esim" aria-label="📶 공연장 데이터 걱정 끝 · 일본 eSIM">
+        <div class="aff-inline-head">
+          <p class="aff-inline-title" data-ko="📶 공연장 데이터 걱정 끝 · 일본 eSIM" data-ja="📶 会場でも快適 · 日本eSIM">📶 공연장 데이터 걱정 끝 · 일본 eSIM</p>
+          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
+        </div>
+        <div class="aff-grid">
+          <a class="aff-btn esim" data-aff="airalo" href="https://airalo.tpx.lu/uiZa2jXY?u=https%3A%2F%2Fwww.airalo.com%2Fko%2Fjapan-esim" rel="sponsored nofollow noopener">Airalo 일본 eSIM</a>
+          <a class="aff-btn yesim" data-aff="yesim" href="https://yesim.tpx.lu/kVoUK8R2?u=https%3A%2F%2Fyesim.tech%2Fko%2Fcountry%2Fjapan%2F" rel="sponsored nofollow noopener">Yesim 일본 eSIM</a>
+        </div>
+        <p class="aff-inline-note" data-ko="제휴 링크 구매 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご購入で報酬を受け取る場合があります。">제휴 링크 구매 시 일정 수수료를 제공받습니다.</p>
+      </aside>
       <article class="ticket auto" data-id="portal-idol-2e9e93015a" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="みんがる 夜の部 梅田amhall あおぞらをキミに ちょこみんと w.ダブルヴィー 脳内パステル ワッツ◎さーくる キューハチパーセント！ ai♡rara 宇宙∞プラネクシア gλlnøa 민가루 밤 공연 우메다amhall 아오조라오키미니 초코민토 w.다부루비 노나이파스텔 왓츠◎서클 큐하치 퍼센트！ ai♡rara 우주∞플라넥시아 gλlnøa" data-gender="" data-category="underground" data-genres="王道系" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T090000Z" data-ics-end="20261227T110000Z" data-ics-allday="0" data-ics-title-ko="민가루 밤 공연" data-ics-title-ja="みんがる 夜の部" data-ics-loc-ko="우메다amHALL" data-ics-loc-ja="梅田amHALL" data-ics-desc-ko="🎤 공연: 민가루 밤 공연&#10;📍 회장: 우메다amHALL&#10;👥 출연: 아오조라오키미니, 초코민토, W.더블비, 노나이파스텔, 왓츠◎서클, 큐하치 퍼센트！, AI♡RARA, 우주∞플라넥시아, GΛLNØA&#10;🕒 시간: OPEN 17:30 / START 18:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: みんがる 夜の部&#10;📍 会場: 梅田amHALL&#10;👥 出演: あおぞらをキミに, ちょこみんと, W.ダブルヴィー, 脳内パステル, ワッツ◎さーくる, キューハチパーセント！, AI♡RARA, 宇宙∞プラネクシア, GΛLNØA&#10;🕒 時間: OPEN 17:30 / START 18:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0amHALL%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-2e9e93015a">
           <div class="ticket-row-top">
@@ -2792,18 +2647,6 @@
           </div>
         </div>
       </article>
-      <aside class="aff-inline" data-aff-strip="hotel" aria-label="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스">
-        <div class="aff-inline-head">
-          <p class="aff-inline-title" data-ko="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스" data-ja="🏨 満室時の予備プラン · ホテル＆パス">🏨 숙소 마감됐을 때 · 호텔 &amp; 패스</p>
-          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
-        </div>
-        <div class="aff-grid">
-          <a class="aff-btn" data-aff="ohotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F" rel="sponsored nofollow noopener">Klook 오사카 호텔</a>
-          <a class="aff-btn" data-aff="thotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F" rel="sponsored nofollow noopener">Klook 도쿄 호텔</a>
-          <a class="aff-btn" data-aff="otrans" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F" rel="sponsored nofollow noopener">Klook 오사카 교통·패스</a>
-        </div>
-        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
-      </aside>
       <article class="ticket auto" data-id="portal-idol-43268e07b6" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="現衣装ラスト！撮可ライブこれ最後やからね！こーへんのやったらもうお母さんしらんからね！ほなもう明日楽しみにしとき、お母さん先楽しんでくるからね！ #g8「number gate」大阪 アブソプ 현 의상 라스트! 촬영 가능 라이브 이게 마지막이니까! 안 올 거면 이제 엄마 몰라! 그럼 내일 기대해 둬, 엄마가 먼저 즐기고 올게! #g8「number gate」오사카 아부소푸" data-gender="female" data-category="underground" data-genres="ロック" data-target="idol" data-format="solo" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T040000Z" data-ics-end="20261227T060000Z" data-ics-allday="0" data-ics-title-ko="현 의상 라스트! 촬영 가능 라이브 이게 마지막이니까! 안 올 거면 이제 엄마 몰라! 그럼 내일 기대해 둬, 엄마가 먼저 즐기고 올게!" data-ics-title-ja="現衣装ラスト！撮可ライブこれ最後やからね！こーへんのやったらもうお母さんしらんからね！ほなもう明日楽しみにしとき、お母さん先楽しんでくるからね！" data-ics-loc-ko="#G8「NUMBER GATE」오사카" data-ics-loc-ja="#G8「NUMBER GATE」大阪" data-ics-desc-ko="🎤 공연: 현 의상 라스트! 촬영 가능 라이브 이게 마지막이니까! 안 올 거면 이제 엄마 몰라! 그럼 내일 기대해 둬, 엄마가 먼저 즐기고 올게!&#10;📍 회장: #G8「NUMBER GATE」오사카&#10;👥 출연: 아부소푸&#10;🕒 시간: OPEN 12:45 / START 13:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%23G8%E3%80%8CNUMBER%20GATE%E3%80%8D%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: 現衣装ラスト！撮可ライブこれ最後やからね！こーへんのやったらもうお母さんしらんからね！ほなもう明日楽しみにしとき、お母さん先楽しんでくるからね！&#10;📍 会場: #G8「NUMBER GATE」大阪&#10;👥 出演: アブソプ&#10;🕒 時間: OPEN 12:45 / START 13:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%23G8%E3%80%8CNUMBER%20GATE%E3%80%8D%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-43268e07b6">
           <div class="ticket-row-top">
@@ -2952,6 +2795,18 @@
           </div>
         </div>
       </article>
+      <aside class="aff-inline" data-aff-strip="hotel" aria-label="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스">
+        <div class="aff-inline-head">
+          <p class="aff-inline-title" data-ko="🏨 숙소 마감됐을 때 · 호텔 &amp; 패스" data-ja="🏨 満室時の予備プラン · ホテル＆パス">🏨 숙소 마감됐을 때 · 호텔 &amp; 패스</p>
+          <span class="aff-inline-pr" data-ko="제휴 링크" data-ja="PR">제휴 링크</span>
+        </div>
+        <div class="aff-grid">
+          <a class="aff-btn" data-aff="ohotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F" rel="sponsored nofollow noopener">Klook 오사카 호텔</a>
+          <a class="aff-btn" data-aff="thotel" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F" rel="sponsored nofollow noopener">Klook 도쿄 호텔</a>
+          <a class="aff-btn" data-aff="otrans" href="https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F" rel="sponsored nofollow noopener">Klook 오사카 교통·패스</a>
+        </div>
+        <p class="aff-inline-note" data-ko="제휴 링크 예약 시 일정 수수료를 제공받습니다." data-ja="提携リンク経由のご予約で報酬を受け取る場合があります。">제휴 링크 예약 시 일정 수수료를 제공받습니다.</p>
+      </aside>
       <article class="ticket auto" data-id="portal-idol-6d466330be" data-cat="chika" data-region="tokyo" data-city="" data-nook="0" data-auto="1" data-user="0" data-search="exciting nova 渋谷milkyway aibeck amatsu. leiwan ラストレイ empathy armaella 魔訶不思議変革者 -デスデス- maleficium exciting nova 시부야milkyway aibeck amatsu. leiwan 라스트레이 empathy armaella 마카후시기헨카와모노 -데스데스- maleficium" data-gender="female" data-category="underground" data-genres="ダンス|ボーカル" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T060000Z" data-ics-end="20261227T080000Z" data-ics-allday="0" data-ics-title-ko="EXCITING NOVA" data-ics-title-ja="EXCITING NOVA" data-ics-loc-ko="시부야Milkyway" data-ics-loc-ja="渋谷Milkyway" data-ics-desc-ko="🎤 공연: EXCITING NOVA&#10;📍 회장: 시부야Milkyway&#10;👥 출연: AIBECK, amatsu., LEIWAN, 라스트레이, EMPATHY, ArmaElla, 마카후시기헨카와모노 -데스데스-, maleficium&#10;🕒 시간: OPEN 14:45 / START 15:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7Milkyway%20%E6%9D%B1%E4%BA%AC" data-ics-desc-ja="🎤 公演: EXCITING NOVA&#10;📍 会場: 渋谷Milkyway&#10;👥 出演: AIBECK, amatsu., LEIWAN, ラストレイ, EMPATHY, ArmaElla, 魔訶不思議変革者 -デスデス-, maleficium&#10;🕒 時間: OPEN 14:45 / START 15:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7Milkyway%20%E6%9D%B1%E4%BA%AC">
         <div class="ticket-main" data-toggle="portal-idol-6d466330be">
           <div class="ticket-row-top">
@@ -3077,7 +2932,7 @@
         <div class="ticket-stub">
           <div class="ticket-detail">
             <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="#PANnana" aria-haspopup="dialog" title="#PANnana" data-ko="#PANnana" data-ja="#PANnana">#PANnana</button><button type="button" class="act-chip team-link" data-team="Lumi Prima" aria-haspopup="dialog" title="Lumi Prima" data-ko="Lumi Prima" data-ja="Lumi Prima">Lumi Prima</button><button type="button" class="act-chip team-link" data-team="GRINOAH" aria-haspopup="dialog" title="GRINOAH" data-ko="GRINOAH" data-ja="GRINOAH">GRINOAH</button><button type="button" class="act-chip team-link" data-team="caprice" aria-haspopup="dialog" title="caprice" data-ko="caprice" data-ja="caprice">caprice</button><button type="button" class="act-chip team-link" data-team="SANUGLOW" aria-haspopup="dialog" title="SANUGLOW" data-ko="SANUGLOW" data-ja="SANUGLOW">SANUGLOW</button><button type="button" class="act-chip team-link" data-team="PeterBack" aria-haspopup="dialog" title="PeterBack" data-ko="PeterBack" data-ja="PeterBack">PeterBack</button><button type="button" class="act-chip team-link" data-team="無花果とマシンガン" aria-haspopup="dialog" title="無花果とマシンガン" data-ko="이치지쿠토마신간" data-ja="無花果とマシンガン">이치지쿠토마신간</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="여성" data-ja="女性">여성</span><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span><span class="act-chip genre-chip" data-ko="록" data-ja="ロック">록</span><span class="act-chip genre-chip" data-ko="귀여운 계" data-ja="かわいい系">귀여운 계</span><span class="act-chip genre-chip" data-ko="왕도계" data-ja="王道系">왕도계</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 10:20 / START 10:40" data-ja="OPEN 10:20 / START 10:40">OPEN 10:20 / START 10:40</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="D대700엔" data-ja="D代700円">D대700엔</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="우메다 BANGBOO" data-ja="梅田 BANGBOO">우메다 BANGBOO</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0%20BANGBOO%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="최근접역" data-ja="最寄駅">최근접역</span><div class="ei-val"><span data-ko="우메다" data-ja="梅田">우메다</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/zZiQ3YGAVXcCED" target="_blank" rel="noopener" data-ko="TicketDive ↗" data-ja="TicketDive ↗">TicketDive ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="일반 판매" data-ja="一般販売">일반 판매</span><span class="sale-badge open" data-ko="판매 중" data-ja="受付中">판매 중</span><span class="sale-row-time">2026/12/26 13:30 ~ 2026/12/27 10:40</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
+            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="일반 판매" data-ja="一般販売">일반 판매</span><span class="sale-badge closed" data-ko="마감" data-ja="終了">마감</span><span class="sale-row-time">2026/12/26 13:30 ~ 2026/12/27 10:40</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
             <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
             <a class="official-link" href="https://idolgenba.com/events/24908686-bc8e-477e-adf7-41a308839658" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
             <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 10:20 / START 10:40 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
@@ -3188,55 +3043,6 @@
             <button class="btn-ics" type="button" data-ics-save="portal-idol-7f48f0585a" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="portal-idol-7f48f0585a">상세 · 팁</button>
             <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Shibuya--Tokyo--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
-          </div>
-        </div>
-      </article>
-      <article class="ticket auto" data-id="portal-idol-80668cb083" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="luvhz 年末緊急単独公演 心斎橋varon luvhz luvhz 연말 긴급 단독 공연 신사이바시varon luvhz" data-gender="female" data-category="underground" data-genres="かわいい系|王道系" data-target="idol" data-format="solo" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T004000Z" data-ics-end="20261227T024000Z" data-ics-allday="0" data-ics-title-ko="LuvHz 연말 긴급 단독 공연" data-ics-title-ja="LuvHz 年末緊急単独公演" data-ics-loc-ko="신사이바시VARON" data-ics-loc-ja="心斎橋VARON" data-ics-desc-ko="🎤 공연: LuvHz 연말 긴급 단독 공연&#10;📍 회장: 신사이바시VARON&#10;👥 출연: LuvHz&#10;🕒 시간: START 09:40&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8BVARON%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: LuvHz 年末緊急単独公演&#10;📍 会場: 心斎橋VARON&#10;👥 出演: LuvHz&#10;🕒 時間: START 09:40&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8BVARON%20%E5%A4%A7%E9%98%AA">
-        <div class="ticket-main" data-toggle="portal-idol-80668cb083">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday live">D-DAY</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">오사카</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="portal-idol-80668cb083" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="LuvHz 연말 긴급 단독 공연" data-ja-html="LuvHz 年末緊急&lt;mark class=&quot;kw-mark&quot;&gt;単独公演&lt;/mark&gt;">LuvHz 연말 긴급 단독 공연</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2026.12.27(일)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="신사이바시VARON" data-ja="心斎橋VARON">신사이바시VARON</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8BVARON%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認">🎫 공식 페이지 확인</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="LuvHz" aria-haspopup="dialog" title="LuvHz" data-ko="LuvHz" data-ja="LuvHz">LuvHz</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="여성" data-ja="女性">여성</span><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span><span class="act-chip genre-chip" data-ko="귀여운 계" data-ja="かわいい系">귀여운 계</span><span class="act-chip genre-chip" data-ko="왕도계" data-ja="王道系">왕도계</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="START 09:40" data-ja="START 09:40">START 09:40</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="신사이바시VARON" data-ja="心斎橋VARON">신사이바시VARON</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%83%E6%96%8E%E6%A9%8BVARON%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://idol-live.net/events/106915" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
-            <a class="official-link" href="https://idol-live.net/events/106915" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; START 09:40 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; START 09:40 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2026-12-27 → 2026-12-28（1泊・大人2名基本）">
-              <strong>시간:</strong> START 09:40 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="portal-idol-80668cb083" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="portal-idol-80668cb083">상세 · 팁</button>
-            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
           </div>
         </div>
       </article>
@@ -4153,6 +3959,54 @@
           </div>
         </div>
       </article>
+      <article class="ticket auto" data-id="portal-tick-b5b87b1399" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="【heroines x&#x27;mas in osaka】のんふぃく！特典会優先整理券＠zepp osaka bayside zepp osaka bayside のんふぃく！ 【heroines x&#x27;mas in osaka】놈피쿠！특전회우선세이리켄＠zepp osaka bayside zepp osaka bayside 놈피쿠！" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="solo" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227" data-ics-end="20261228" data-ics-allday="1" data-ics-title-ko="【HEROINES X&#x27;mas in Osaka】놈피쿠！특전회우선세이리켄＠Zepp Osaka Bayside" data-ics-title-ja="【HEROINES X&#x27;mas in Osaka】のんふぃく！特典会優先整理券＠Zepp Osaka Bayside" data-ics-loc-ko="Zepp Osaka Bayside" data-ics-loc-ja="Zepp Osaka Bayside" data-ics-desc-ko="🎤 공연: 【HEROINES X&#x27;mas in Osaka】놈피쿠！특전회우선세이리켄＠Zepp Osaka Bayside&#10;📍 회장: Zepp Osaka Bayside&#10;👥 출연: 놈피쿠！&#10;🕒 시간: 공식 스케줄 확인&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: 【HEROINES X&#x27;mas in Osaka】のんふぃく！特典会優先整理券＠Zepp Osaka Bayside&#10;📍 会場: Zepp Osaka Bayside&#10;👥 出演: のんふぃく！&#10;🕒 時間: 公式スケジュール確認&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA">
+        <div class="ticket-main" data-toggle="portal-tick-b5b87b1399">
+          <div class="ticket-row-top">
+            <div class="tags">
+              <span class="dday live">D-DAY</span>
+              <span class="cat-pill chika">지하아이돌</span>
+              <span class="region-pill">오사카</span>
+              <span class="nook-pill">난바 연계</span>
+              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
+              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
+            </div>
+            <button class="star-btn" type="button" data-fav="portal-tick-b5b87b1399" aria-label="관심 일정 찜하기">☆</button>
+          </div>
+          <h2 class="artist" data-ko-html="【HEROINES X&amp;#x27;mas in Osaka】놈피쿠！특전회우선세이리켄＠Zepp Osaka Bayside" data-ja-html="【HEROINES X&amp;#x27;mas in Osaka】のんふぃく！特典会優先整理券＠Zepp Osaka Bayside">【HEROINES X&#x27;mas in Osaka】놈피쿠！특전회우선세이리켄＠Zepp Osaka Bayside</h2>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-lbl">날짜 · 기간</div>
+              <div class="meta-val mono"><span class="nw">2026.12.27(일)</span></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-lbl">장소</div>
+              <div class="meta-val" data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+            </div>
+          </div>
+          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 추첨 12/25~12/26" data-ja="🎫 抽選 12/25~12/26">🎫 추첨 12/25~12/26</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
+        </div>
+        <div class="ticket-stub">
+          <div class="ticket-detail">
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="のんふぃく！" aria-haspopup="dialog" title="のんふぃく！" data-ko="놈피쿠！" data-ja="のんふぃく！">놈피쿠！</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val muted"><span data-ko="시간 미확인" data-ja="時間未確認">시간 미확인</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/nonfic_1227" target="_blank" rel="noopener" data-ko="티켓 ↗" data-ja="チケット ↗">티켓 ↗</a></div></div></div>
+            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="FC한정 추첨" data-ja="FC限定抽選">FC한정 추첨</span><span class="sale-badge closed" data-ko="마감" data-ja="終了">마감</span><span class="sale-row-time">2026/12/25 20:00 ~ 2026/12/26 23:59</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
+            <div class="nook-status unknown-room">라이브 이벤트 주변 추천 숙소 빈방은 아직 확인 범위 밖이야(12/27~12/28). 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
+            <a class="official-link" href="https://ticketdive.com/event/nonfic_1227" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
+            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; 공식 스케줄 확인 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
+              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; 公式スケジュール確認 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
+              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2026-12-27 → 2026-12-28（1泊・大人2名基本）">
+              <strong>시간:</strong> 공식 스케줄 확인 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
+              <strong>연동 숙박:</strong> 2026-12-27 → 2026-12-28 (1박, 성인 2명 기본)
+            </div>
+            
+          </div>
+          <div class="stub-actions">
+            <button class="btn-ics" type="button" data-ics-save="portal-tick-b5b87b1399" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
+            <button class="btn-detail" type="button" data-toggle="portal-tick-b5b87b1399">상세 · 팁</button>
+            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Osaka--Japan/homes?checkin=2026-12-27&amp;checkout=2026-12-28&amp;adults=2">에어비앤비 (1박)</a>
+          </div>
+        </div>
+      </article>
       <article class="ticket auto" data-id="portal-tick-d4c6685860" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="scramble 梅田 bangboo sanuglow lumi prima peterback grinoah scramble 우메다 bangboo sanuglow lumi prima peterback grinoah" data-gender="female" data-category="underground" data-genres="ロック|かわいい系|王道系" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T053500Z" data-ics-end="20261227T073500Z" data-ics-allday="0" data-ics-title-ko="scramble" data-ics-title-ja="scramble" data-ics-loc-ko="우메다 BANGBOO" data-ics-loc-ja="梅田 BANGBOO" data-ics-desc-ko="🎤 공연: scramble&#10;📍 회장: 우메다 BANGBOO&#10;👥 출연: SANUGLOW, Lumi Prima, PeterBack, GRINOAH&#10;🕒 시간: OPEN 14:20 / START 14:35&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0%20BANGBOO%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: scramble&#10;📍 会場: 梅田 BANGBOO&#10;👥 出演: SANUGLOW, Lumi Prima, PeterBack, GRINOAH&#10;🕒 時間: OPEN 14:20 / START 14:35&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0%20BANGBOO%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-tick-d4c6685860">
           <div class="ticket-row-top">
@@ -4737,7 +4591,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket auto" data-id="portal-zepp-5fad5c0ee3" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="imin! / adamlilith / あんふぃる！ / tenrin / ドレスコード / ナナコロビヤオキ / naniwa noise / のんふぃく！ / ヒロインズ研究生大阪 / megafon / 夜光性アミューズ / ラストシーン — heroines x’mas in osaka zepp osaka bayside imin! / adamlilith / あんふぃる！ / tenrin / ドレスコード / ナナコロビヤオキ / naniwa noise / のんふぃく！ / ヒロインズ研究生大阪 / megafon / 夜光性アミューズ / ラストシーン imin! / adamlilith / 암피루！ / tenrin / 드레스코드 / 나나코로비야오키 / naniwa noise / 놈피쿠！ / 히로인즈 연구생 오사카 / megafon / 밤히카리세이아뮤즈 / 라스트신 — heroines x’mas in osaka zepp osaka bayside imin! / adamlilith / 암피루！ / tenrin / 드레스코드 / 나나코로비야오키 / naniwa noise / 놈피쿠！ / 히로인즈 연구생 오사카 / megafon / 밤히카리세이아뮤즈 / 라스트신" data-gender="" data-category="" data-genres="" data-target="idol" data-format="solo" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T030000Z" data-ics-end="20261227T050000Z" data-ics-allday="0" data-ics-title-ko="iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신 — HEROINES X’mas in Osaka" data-ics-title-ja="iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン — HEROINES X’mas in Osaka" data-ics-loc-ko="Zepp Osaka Bayside" data-ics-loc-ja="Zepp Osaka Bayside" data-ics-desc-ko="🎤 공연: iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신 — HEROINES X’mas in Osaka&#10;📍 회장: Zepp Osaka Bayside&#10;👥 출연: iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신&#10;🕒 시간: OPEN 11:30 / START 12:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン — HEROINES X’mas in Osaka&#10;📍 会場: Zepp Osaka Bayside&#10;👥 出演: iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン&#10;🕒 時間: OPEN 11:30 / START 12:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA">
+      <article class="ticket auto" data-id="portal-zepp-5fad5c0ee3" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="imin! / adamlilith / あんふぃる！ / tenrin / ドレスコード / ナナコロビヤオキ / naniwa noise / のんふぃく！ / ヒロインズ研究生大阪 / megafon / 夜光性アミューズ / ラストシーン — heroines x’mas in osaka zepp osaka bayside imin! / adamlilith / あんふぃる！ / tenrin / ドレスコード / ナナコロビヤオキ / naniwa noise / のんふぃく！ / ヒロインズ研究生大阪 / megafon / 夜光性アミューズ / ラストシーン imin! / adamlilith / 암피루！ / tenrin / 드레스코드 / 나나코로비야오키 / naniwa noise / 놈피쿠！ / 히로인즈 연구생 오사카 / megafon / 밤히카리세이아뮤즈 / 라스트신 — heroines x’mas in osaka zepp osaka bayside imin! / adamlilith / 암피루！ / tenrin / 드레스코드 / 나나코로비야오키 / naniwa noise / 놈피쿠！ / 히로인즈 연구생 오사카 / megafon / 밤히카리세이아뮤즈 / 라스트신" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2026-12" data-start="2026-12-27" data-end="2026-12-27" data-ics-start="20261227T030000Z" data-ics-end="20261227T050000Z" data-ics-allday="0" data-ics-title-ko="iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신 — HEROINES X’mas in Osaka" data-ics-title-ja="iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン — HEROINES X’mas in Osaka" data-ics-loc-ko="Zepp Osaka Bayside" data-ics-loc-ja="Zepp Osaka Bayside" data-ics-desc-ko="🎤 공연: iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신 — HEROINES X’mas in Osaka&#10;📍 회장: Zepp Osaka Bayside&#10;👥 출연: iMiN!, AdamLilith, 암피루!, TENRIN, 드레스코드, 나나코로비야오키, NANIWA NOISE, 놈피쿠！, 히로인즈 연구생 오사카, MEGAFON, 밤히카리세이아뮤즈, 라스트신&#10;🕒 시간: OPEN 11:30 / START 12:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン — HEROINES X’mas in Osaka&#10;📍 会場: Zepp Osaka Bayside&#10;👥 出演: iMiN!, AdamLilith, あんふぃる!, TENRIN, ドレスコード, ナナコロビヤオキ, NANIWA NOISE, のんふぃく！, ヒロインズ研究生大阪, MEGAFON, 夜光性アミューズ, ラストシーン&#10;🕒 時間: OPEN 11:30 / START 12:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-zepp-5fad5c0ee3">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4766,7 +4620,7 @@
         </div>
         <div class="ticket-stub">
           <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン" aria-haspopup="dialog" title="iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン" data-ko="iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신" data-ja="iMiN! / AdamLilith / あんふぃる！ / TENRIN / ドレスコード / ナナコロビヤオキ / NANIWA NOISE / のんふぃく！ / ヒロインズ研究生大阪 / MEGAFON / 夜光性アミューズ / ラストシーン">iMiN! / AdamLilith / 암피루！ / TENRIN / 드레스코드 / 나나코로비야오키 / NANIWA NOISE / 놈피쿠！ / 히로인즈 연구생 오사카 / MEGAFON / 밤히카리세이아뮤즈 / 라스트신</button></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 11:30 / START 12:00" data-ja="OPEN 11:30 / START 12:00">OPEN 11:30 / START 12:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.zepp.co.jp/hall/osakabayside/schedule/single/?rid=160892" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="iMiN!" aria-haspopup="dialog" title="iMiN!" data-ko="iMiN!" data-ja="iMiN!">iMiN!</button><button type="button" class="act-chip team-link" data-team="AdamLilith" aria-haspopup="dialog" title="AdamLilith" data-ko="AdamLilith" data-ja="AdamLilith">AdamLilith</button><button type="button" class="act-chip team-link" data-team="あんふぃる!" aria-haspopup="dialog" title="あんふぃる!" data-ko="암피루!" data-ja="あんふぃる!">암피루!</button><button type="button" class="act-chip team-link" data-team="TENRIN" aria-haspopup="dialog" title="TENRIN" data-ko="TENRIN" data-ja="TENRIN">TENRIN</button><button type="button" class="act-chip team-link" data-team="ドレスコード" aria-haspopup="dialog" title="ドレスコード" data-ko="드레스코드" data-ja="ドレスコード">드레스코드</button><button type="button" class="act-chip team-link" data-team="ナナコロビヤオキ" aria-haspopup="dialog" title="ナナコロビヤオキ" data-ko="나나코로비야오키" data-ja="ナナコロビヤオキ">나나코로비야오키</button><button type="button" class="act-chip team-link" data-team="NANIWA NOISE" aria-haspopup="dialog" title="NANIWA NOISE" data-ko="NANIWA NOISE" data-ja="NANIWA NOISE">NANIWA NOISE</button><button type="button" class="act-chip team-link" data-team="のんふぃく！" aria-haspopup="dialog" title="のんふぃく！" data-ko="놈피쿠！" data-ja="のんふぃく！">놈피쿠！</button><button type="button" class="act-chip team-link" data-team="ヒロインズ研究生大阪" aria-haspopup="dialog" title="ヒロインズ研究生大阪" data-ko="히로인즈 연구생 오사카" data-ja="ヒロインズ研究生大阪">히로인즈 연구생 오사카</button><button type="button" class="act-chip team-link" data-team="MEGAFON" aria-haspopup="dialog" title="MEGAFON" data-ko="MEGAFON" data-ja="MEGAFON">MEGAFON</button><button type="button" class="act-chip team-link" data-team="夜光性アミューズ" aria-haspopup="dialog" title="夜光性アミューズ" data-ko="밤히카리세이아뮤즈" data-ja="夜光性アミューズ">밤히카리세이아뮤즈</button><button type="button" class="act-chip team-link" data-team="ラストシーン" aria-haspopup="dialog" title="ラストシーン" data-ko="라스트신" data-ja="ラストシーン">라스트신</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 11:30 / START 12:00" data-ja="OPEN 11:30 / START 12:00">OPEN 11:30 / START 12:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="Zepp Osaka Bayside" data-ja="Zepp Osaka Bayside">Zepp Osaka Bayside</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Zepp%20Osaka%20Bayside%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.zepp.co.jp/hall/osakabayside/schedule/single/?rid=160892" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
             <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
             <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(12/27~12/28)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
             <a class="official-link" href="https://www.zepp.co.jp/hall/osakabayside/schedule/single/?rid=160892" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
@@ -16283,7 +16137,7 @@
           </div>
         </div>
       </article>
-      <article class="ticket auto" data-id="portal-idol-896a2bc6e7" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="seven♡loves ~beloved 四大都市tour~in大阪 viblue ebisu きっと大切だった seven♡loves ~beloved 욘다이토시tour~in오사카 viblue ebisu 킫토다이세츠닫타" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="solo" data-month="2027-01" data-start="2027-01-09" data-end="2027-01-09" data-ics-start="20270109T060000Z" data-ics-end="20270109T080000Z" data-ics-allday="0" data-ics-title-ko="seven♡Loves ~Beloved 욘다이토시tour~in오사카" data-ics-title-ja="seven♡Loves ~Beloved 四大都市tour~in大阪" data-ics-loc-ko="Viblue EBISU" data-ics-loc-ja="Viblue EBISU" data-ics-desc-ko="🎤 공연: seven♡Loves ~Beloved 욘다이토시tour~in오사카&#10;📍 회장: Viblue EBISU&#10;👥 출연: 킫토다이세츠닫타&#10;🕒 시간: OPEN 14:40 / START 15:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=Viblue%20EBISU%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: seven♡Loves ~Beloved 四大都市tour~in大阪&#10;📍 会場: Viblue EBISU&#10;👥 出演: きっと大切だった&#10;🕒 時間: OPEN 14:40 / START 15:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=Viblue%20EBISU%20%E5%A4%A7%E9%98%AA">
+      <article class="ticket auto" data-id="portal-idol-896a2bc6e7" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="seven♡loves ~beloved 四大都市tour~in大阪 梅田odyssey きっと大切だった seven♡loves ~beloved 욘다이토시tour~in오사카 우메다odyssey 킫토다이세츠닫타" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2027-01" data-start="2027-01-09" data-end="2027-01-09" data-ics-start="20270109T060000Z" data-ics-end="20270109T080000Z" data-ics-allday="0" data-ics-title-ko="seven♡Loves ~Beloved 욘다이토시tour~in오사카" data-ics-title-ja="seven♡Loves ~Beloved 四大都市tour~in大阪" data-ics-loc-ko="우메다ODYSSEY" data-ics-loc-ja="梅田ODYSSEY" data-ics-desc-ko="🎤 공연: seven♡Loves ~Beloved 욘다이토시tour~in오사카&#10;📍 회장: 우메다ODYSSEY&#10;👥 출연: Beloved, 킫토다이세츠닫타, 하피네스쿠락카&#10;🕒 시간: OPEN 14:40 / START 15:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: seven♡Loves ~Beloved 四大都市tour~in大阪&#10;📍 会場: 梅田ODYSSEY&#10;👥 出演: Beloved, きっと大切だった, ハピネスクラッカー&#10;🕒 時間: OPEN 14:40 / START 15:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA">
         <div class="ticket-main" data-toggle="portal-idol-896a2bc6e7">
           <div class="ticket-row-top">
             <div class="tags">
@@ -16304,15 +16158,15 @@
             </div>
             <div class="meta-item">
               <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="Viblue EBISU" data-ja="Viblue EBISU">Viblue EBISU</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=Viblue%20EBISU%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
+              <div class="meta-val" data-ko="우메다ODYSSEY" data-ja="梅田ODYSSEY">우메다ODYSSEY</div>
+              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
             </div>
           </div>
           <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 일반 12/25~1/9" data-ja="🎫 一般 12/25~1/9">🎫 일반 12/25~1/9</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
         </div>
         <div class="ticket-stub">
           <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="きっと大切だった" aria-haspopup="dialog" title="きっと大切だった" data-ko="킫토다이세츠닫타" data-ja="きっと大切だった">킫토다이세츠닫타</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 14:40 / START 15:00" data-ja="OPEN 14:40 / START 15:00">OPEN 14:40 / START 15:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="Viblue EBISU" data-ja="Viblue EBISU">Viblue EBISU</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Viblue%20EBISU%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="최근접역" data-ja="最寄駅">최근접역</span><div class="ei-val"><span data-ko="에비히사시" data-ja="恵比寿">에비히사시</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/sevenloves_0109" target="_blank" rel="noopener" data-ko="TicketDive ↗" data-ja="TicketDive ↗">TicketDive ↗</a></div></div></div>
+            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="Beloved" aria-haspopup="dialog" title="Beloved" data-ko="Beloved" data-ja="Beloved">Beloved</button><button type="button" class="act-chip team-link" data-team="きっと大切だった" aria-haspopup="dialog" title="きっと大切だった" data-ko="킫토다이세츠닫타" data-ja="きっと大切だった">킫토다이세츠닫타</button><button type="button" class="act-chip team-link" data-team="ハピネスクラッカー" aria-haspopup="dialog" title="ハピネスクラッカー" data-ko="하피네스쿠락카" data-ja="ハピネスクラッカー">하피네스쿠락카</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 14:40 / START 15:00" data-ja="OPEN 14:40 / START 15:00">OPEN 14:40 / START 15:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="우메다ODYSSEY" data-ja="梅田ODYSSEY">우메다ODYSSEY</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/sevenloves_0109" target="_blank" rel="noopener" data-ko="TicketDive ↗" data-ja="TicketDive ↗">TicketDive ↗</a></div></div></div>
             <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="일반 판매" data-ja="一般販売">일반 판매</span><span class="sale-badge open" data-ko="판매 중" data-ja="受付中">판매 중</span><span class="sale-row-time">2026/12/25 22:00 ~ 2027/1/9 15:00</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
             <div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 2실 (1/9~1/10):</strong><div class="mini-room-list"><a class="mini-room-link" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">누쿠하우스 1 · 노을 지는 발코니</a> <a class="mini-room-link" href="https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">누쿠하우스 5 · 아침 햇살</a></div></div>
             <a class="official-link" href="https://idolgenba.com/events/d7d42ab4-13a5-4b51-b9b9-4ec232953bc5" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
@@ -16328,7 +16182,7 @@
             <button class="btn-ics" type="button" data-ics-save="portal-idol-896a2bc6e7" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="portal-idol-896a2bc6e7">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">★ 라이브 이벤트 주변 추천 숙소 (2실 가능)</a>
-            <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2">주변 검색</a>
+            <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2">주변 검색</a>
           </div>
         </div>
       </article>
@@ -16771,55 +16625,6 @@
           <div class="stub-actions">
             <button class="btn-ics" type="button" data-ics-save="portal-tick-6428dcb07e" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
             <button class="btn-detail" type="button" data-toggle="portal-tick-6428dcb07e">상세 · 팁</button>
-            <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">★ 라이브 이벤트 주변 추천 숙소 (2실 가능)</a>
-            <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2">주변 검색</a>
-          </div>
-        </div>
-      </article>
-      <article class="ticket auto" data-id="portal-tick-f6a5e6cb92" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="seven♡loves ~beloved 四大都市tour~in大阪 梅田odyssey beloved きっと大切だった ハピネスクラッカー seven♡loves ~beloved 욘다이토시tour~in오사카 우메다odyssey beloved 킫토다이세츠닫타 하피네스쿠락카" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2027-01" data-start="2027-01-09" data-end="2027-01-09" data-ics-start="20270109T060000Z" data-ics-end="20270109T080000Z" data-ics-allday="0" data-ics-title-ko="seven♡Loves ~Beloved 욘다이토시tour~in오사카" data-ics-title-ja="seven♡Loves ~Beloved 四大都市tour~in大阪" data-ics-loc-ko="우메다ODYSSEY" data-ics-loc-ja="梅田ODYSSEY" data-ics-desc-ko="🎤 공연: seven♡Loves ~Beloved 욘다이토시tour~in오사카&#10;📍 회장: 우메다ODYSSEY&#10;👥 출연: Beloved, 킫토다이세츠닫타, 하피네스쿠락카&#10;🕒 시간: OPEN 14:40 / START 15:00&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" data-ics-desc-ja="🎤 公演: seven♡Loves ~Beloved 四大都市tour~in大阪&#10;📍 会場: 梅田ODYSSEY&#10;👥 出演: Beloved, きっと大切だった, ハピネスクラッカー&#10;🕒 時間: OPEN 14:40 / START 15:00&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA">
-        <div class="ticket-main" data-toggle="portal-tick-f6a5e6cb92">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday soon">D-13</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">오사카</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="portal-tick-f6a5e6cb92" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="seven♡Loves ~Beloved 욘다이토시tour~in오사카" data-ja-html="seven♡Loves ~Beloved 四大都市tour~in大阪">seven♡Loves ~Beloved 욘다이토시tour~in오사카</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2027.1.9(토)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="우메다ODYSSEY" data-ja="梅田ODYSSEY">우메다ODYSSEY</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="unknown"><span class="sale-sched" data-ko="🎫 일반 12/25~1/9" data-ja="🎫 一般 12/25~1/9">🎫 일반 12/25~1/9</span><span class="sale-walkin unknown" data-ko="당일권 확인 필요" data-ja="当日券要確認">당일권 확인 필요</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="Beloved" aria-haspopup="dialog" title="Beloved" data-ko="Beloved" data-ja="Beloved">Beloved</button><button type="button" class="act-chip team-link" data-team="きっと大切だった" aria-haspopup="dialog" title="きっと大切だった" data-ko="킫토다이세츠닫타" data-ja="きっと大切だった">킫토다이세츠닫타</button><button type="button" class="act-chip team-link" data-team="ハピネスクラッカー" aria-haspopup="dialog" title="ハピネスクラッカー" data-ko="하피네스쿠락카" data-ja="ハピネスクラッカー">하피네스쿠락카</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 14:40 / START 15:00" data-ja="OPEN 14:40 / START 15:00">OPEN 14:40 / START 15:00</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="우메다ODYSSEY" data-ja="梅田ODYSSEY">우메다ODYSSEY</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%85%E7%94%B0ODYSSEY%20%E5%A4%A7%E9%98%AA" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://ticketdive.com/event/sevenloves_0109" target="_blank" rel="noopener" data-ko="티켓 ↗" data-ja="チケット ↗">티켓 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="unknown"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-rows"><div class="sale-row"><span class="sale-row-label" data-ko="일반 판매" data-ja="一般販売">일반 판매</span><span class="sale-badge open" data-ko="판매 중" data-ja="受付中">판매 중</span><span class="sale-row-time">2026/12/25 22:00 ~ 2027/1/9 15:00</span></div></div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要">공식 확인 필요</span></div><p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 2실 (1/9~1/10):</strong><div class="mini-room-list"><a class="mini-room-link" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">누쿠하우스 1 · 노을 지는 발코니</a> <a class="mini-room-link" href="https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">누쿠하우스 5 · 아침 햇살</a></div></div>
-            <a class="official-link" href="https://ticketdive.com/event/sevenloves_0109" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 14:40 / START 15:00 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2027-01-09 → 2027-01-10 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; OPEN 14:40 / START 15:00 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2027-01-09 → 2027-01-10（1泊・大人2名基本）">
-              <strong>시간:</strong> OPEN 14:40 / START 15:00 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2027-01-09 → 2027-01-10 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="portal-tick-f6a5e6cb92" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="portal-tick-f6a5e6cb92">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-09&amp;check_out=2027-01-10&amp;adults=2">★ 라이브 이벤트 주변 추천 숙소 (2실 가능)</a>
             <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Kita-Ward--Osaka--Japan/homes?checkin=2027-01-09&amp;checkout=2027-01-10&amp;adults=2">주변 검색</a>
           </div>
@@ -23000,55 +22805,6 @@
             <button class="btn-detail" type="button" data-toggle="auto-clubdrop-57653">상세 · 팁</button>
             <a class="btn-airbnb nook-direct" href="https://www.airbnb.co.kr/rooms/1738338540034444815?check_in=2027-01-28&amp;check_out=2027-01-29&amp;adults=2">★ 라이브 이벤트 주변 추천 숙소 (1실 가능)</a>
             <a class="btn-airbnb sub-search" href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-28&amp;checkout=2027-01-29&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-28&amp;checkout=2027-01-29&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-28&amp;checkout=2027-01-29&amp;adults=2">주변 검색</a>
-          </div>
-        </div>
-      </article>
-      <article class="ticket auto" data-id="auto-clubdrop-58428" data-cat="chika" data-region="osaka" data-city="" data-nook="1" data-auto="1" data-user="0" data-search="ziyola再始動主催 「e.d.e.n」 아메리카무라 drop 아메무라 osaka 2027-01-29 지하아이돌 자동수집 ziyola uzmk last scream dayz subliminals kinji 羅刹 ziyola재시동주최 「e.d.e.n」 아메리카무라 drop 아메무라 osaka 2027-01-29 지하아이돌 자동수집 ziyola uzmk last scream dayz subliminals kinji 라세츠" data-gender="" data-category="underground" data-genres="" data-target="idol" data-format="multi" data-month="2027-01" data-start="2027-01-29" data-end="2027-01-29" data-ics-start="20270129T093000Z" data-ics-end="20270129T113000Z" data-ics-allday="0" data-ics-title-ko="ZIYOLA 재시동 주최 「E.D.E.N」" data-ics-title-ja="ZIYOLA再始動主催 「E.D.E.N」" data-ics-loc-ko="아메리카무라 DROP" data-ics-loc-ja="アメリカ村 DROP" data-ics-desc-ko="🎤 공연: ZIYOLA 재시동 주최 「E.D.E.N」&#10;📍 회장: 아메리카무라 DROP&#10;👥 출연: ZIYOLA, UZMK, LAST SCREAM DAYZ, SUBLIMINALS, KINJI, 라세츠&#10;🕒 시간: OPEN 18:00 / START 18:30&#10;🔗 지도: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP" data-ics-desc-ja="🎤 公演: ZIYOLA再始動主催 「E.D.E.N」&#10;📍 会場: アメリカ村 DROP&#10;👥 出演: ZIYOLA, UZMK, LAST SCREAM DAYZ, SUBLIMINALS, KINJI, 羅刹&#10;🕒 時間: OPEN 18:00 / START 18:30&#10;🔗 地図: https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP">
-        <div class="ticket-main" data-toggle="auto-clubdrop-58428">
-          <div class="ticket-row-top">
-            <div class="tags">
-              <span class="dday ">D-33</span>
-              <span class="cat-pill chika">지하아이돌</span>
-              <span class="region-pill">아메무라</span>
-              <span class="nook-pill">난바 연계</span>
-              <span class="info-pill" data-ko="ℹ️ 상세" data-ja="ℹ️ 詳細">ℹ️ 상세</span>
-            </div>
-            <button class="star-btn" type="button" data-fav="auto-clubdrop-58428" aria-label="관심 일정 찜하기">☆</button>
-          </div>
-          <h2 class="artist" data-ko-html="ZIYOLA 재시동 주최 「E.D.E.N」" data-ja-html="ZIYOLA再始動主催 「E.D.E.N」">ZIYOLA 재시동 주최 「E.D.E.N」</h2>
-          <div class="meta-grid">
-            <div class="meta-item">
-              <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono"><span class="nw">2027.1.29(금)</span></div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-lbl">장소</div>
-              <div class="meta-val" data-ko="아메리카무라 DROP" data-ja="アメリカ村 DROP">아메리카무라 DROP</div>
-              <a class="venue-map-link meta-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a>
-              <a class="venue-guide-link meta-map" href="venues.html#americamura-drop" data-ko="🏟️ 가이드" data-ja="🏟️ ガイド">🏟️ 가이드</a>
-            </div>
-          </div>
-          <div class="sale-line" data-walkin="ok"><span class="sale-sched" data-ko="🎫 공식 페이지 확인" data-ja="🎫 公式ページで確認">🎫 공식 페이지 확인</span><span class="sale-walkin ok" data-ko="당일권 가능" data-ja="当日券あり">당일권 가능</span></div>
-        </div>
-        <div class="ticket-stub">
-          <div class="ticket-detail">
-            <div class="event-info"><div class="ei-row"><span class="ei-key" data-ko="출연" data-ja="出演">출연</span><div class="ei-val"><button type="button" class="act-chip team-link" data-team="ZIYOLA" aria-haspopup="dialog" title="ZIYOLA" data-ko="ZIYOLA" data-ja="ZIYOLA">ZIYOLA</button><button type="button" class="act-chip team-link" data-team="UZMK" aria-haspopup="dialog" title="UZMK" data-ko="UZMK" data-ja="UZMK">UZMK</button><button type="button" class="act-chip team-link" data-team="LAST SCREAM DAYZ" aria-haspopup="dialog" title="LAST SCREAM DAYZ" data-ko="LAST SCREAM DAYZ" data-ja="LAST SCREAM DAYZ">LAST SCREAM DAYZ</button><button type="button" class="act-chip team-link" data-team="SUBLIMINALS" aria-haspopup="dialog" title="SUBLIMINALS" data-ko="SUBLIMINALS" data-ja="SUBLIMINALS">SUBLIMINALS</button><button type="button" class="act-chip team-link" data-team="KINJI" aria-haspopup="dialog" title="KINJI" data-ko="KINJI" data-ja="KINJI">KINJI</button><button type="button" class="act-chip team-link" data-team="羅刹" aria-haspopup="dialog" title="羅刹" data-ko="라세츠" data-ja="羅刹">라세츠</button></div></div><div class="ei-row"><span class="ei-key" data-ko="팀 정보" data-ja="チーム情報">팀 정보</span><div class="ei-val"><span class="act-chip team-chip" data-ko="지하" data-ja="地下">지하</span></div></div><div class="ei-row"><span class="ei-key" data-ko="OPEN/START" data-ja="OPEN/START">OPEN/START</span><div class="ei-val mono"><span data-ko="OPEN 18:00 / START 18:30" data-ja="OPEN 18:00 / START 18:30">OPEN 18:00 / START 18:30</span></div></div><div class="ei-row"><span class="ei-key" data-ko="요금" data-ja="料金">요금</span><div class="ei-val"><span data-ko="ADV/DOOR ￥3,000/￥--（입장 시 별도1D 요금¥700-필요）" data-ja="ADV/DOOR ￥3,000/￥--（入場時別途1D代金¥700-必要）">ADV/DOOR ￥3,000/￥--（입장 시 별도1D 요금¥700-필요）</span></div></div><div class="ei-row"><span class="ei-key" data-ko="회장" data-ja="会場">회장</span><div class="ei-val"><span data-ko="아메리카무라 DROP" data-ja="アメリカ村 DROP">아메리카무라 DROP</span><a class="venue-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP" target="_blank" rel="noopener noreferrer"><span data-ko="📍 지도" data-ja="🗺️ Googleマップ">📍 지도</span></a><span class="ei-sub" data-ko="오사카시 주오구니시신사이바시2-18-9 리아라이즈 니시신사이바시 B1F" data-ja="大阪市中央区西心斎橋2-18-9 リアライズ西心斎橋 B1F">오사카시 주오구니시신사이바시2-18-9 리아라이즈 니시신사이바시 B1F</span><span class="ei-sub" data-ko="BEYOND와 같은 건물의 위층(B1F)." data-ja="BEYONDと同じビルの上階（B1F）。">BEYOND와 같은 건물의 위층(B1F).</span></div></div><div class="ei-row"><span class="ei-key" data-ko="최근접역" data-ja="最寄駅">최근접역</span><div class="ei-val"><span data-ko="욧츠바시·신사이바시·욧츠바시역 5번 출구 도보 3분 · 신사이바시역 7번 출구 도보 6분" data-ja="四ツ橋・心斎橋・四ツ橋駅5番出口から徒歩3分・心斎橋駅7番出口から徒歩6分">욧츠바시·신사이바시·욧츠바시역 5번 출구 도보 3분 · 신사이바시역 7번 출구 도보 6분</span></div></div><div class="ei-row"><span class="ei-key" data-ko="티켓" data-ja="チケット">티켓</span><div class="ei-val"><a class="info-chip ticket-chip" href="https://www.clubdrop.jp/schedule/detail/58428" target="_blank" rel="noopener" data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a></div></div></div>
-            <div class="sale-box" data-walkin="ok"><div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div><div class="sale-walkin-row"><span class="sale-row-label" data-ko="당일권(워크인)" data-ja="当日券（当日入場）">당일권(워크인)</span><span class="sale-walkin-val ok" data-ko="가능" data-ja="あり">가능</span><span class="sale-walkin-note" data-ko="근거: 예매·당일권 있음" data-ja="根拠: ADV/DOOR">근거: 예매·당일권 있음</span></div><p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p></div>
-            <div class="nook-status full-room">라이브 이벤트 주변 추천 숙소는 해당 날짜(1/29~1/30)에 예약 마감됐어. 옆 버튼으로 주변 숙소를 볼 수 있어.</div>
-            <a class="official-link" href="https://www.clubdrop.jp/schedule/detail/58428" target="_blank" rel="noopener" data-ko="🔗 공식 스케줄 페이지에서 확인" data-ja="🔗 公式スケジュールページで確認">🔗 공식 스케줄 페이지에서 확인</a>
-            <div class="access-box" data-ko-html="&lt;strong&gt;시간:&lt;/strong&gt; OPEN 18:00 / START 18:30 · &lt;strong&gt;메모:&lt;/strong&gt; 자동 수집 · 최신 정보는 공식 페이지에서 확인&lt;br&gt;
-              &lt;strong&gt;연동 숙박:&lt;/strong&gt; 2027-01-29 → 2027-01-30 (1박, 성인 2명 기본)" data-ja-html="&lt;strong&gt;時間：&lt;/strong&gt; OPEN 18:00 / START 18:30 · &lt;strong&gt;メモ：&lt;/strong&gt; 自動収集・最新情報は公式ページで確認&lt;br&gt;
-              &lt;strong&gt;連携宿泊：&lt;/strong&gt; 2027-01-29 → 2027-01-30（1泊・大人2名基本）">
-              <strong>시간:</strong> OPEN 18:00 / START 18:30 · <strong>메모:</strong> 자동 수집 · 최신 정보는 공식 페이지에서 확인<br>
-              <strong>연동 숙박:</strong> 2027-01-29 → 2027-01-30 (1박, 성인 2명 기본)
-            </div>
-            
-          </div>
-          <div class="stub-actions">
-            <button class="btn-ics" type="button" data-ics-save="auto-clubdrop-58428" data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>
-            <button class="btn-detail" type="button" data-toggle="auto-clubdrop-58428">상세 · 팁</button>
-            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>
-            <a class="btn-airbnb" href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-29&amp;checkout=2027-01-30&amp;adults=2" data-ko-href="https://www.airbnb.co.kr/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-29&amp;checkout=2027-01-30&amp;adults=2" data-ja-href="https://www.airbnb.jp/s/Chuo-Ward--Osaka--Japan/homes?checkin=2027-01-29&amp;checkout=2027-01-30&amp;adults=2">에어비앤비 (1박)</a>
           </div>
         </div>
       </article>
@@ -38247,7 +38003,7 @@
         <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span id="sheet-title-text" data-ko="필터" data-ja="絞り込み">필터</span></h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
-      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     <div class="sheet-body" id="sheet-body">
 
@@ -38307,7 +38063,7 @@
       <section class="fgroup" id="fgroup-more">
         <div class="fgroup-head"><h3 data-ko="취향" data-ja="こだわり">취향</h3><span class="fgroup-hint" data-ko="선택" data-ja="任意">선택</span></div>
         <div class="toggles" id="source-filters" role="group" aria-label="취향 옵션">
-          <button class="chip toggle toggle-card" type="button" id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false" data-auto-count="536">
+          <button class="chip toggle toggle-card" type="button" id="auto-toggle" role="switch" aria-checked="false" aria-pressed="false" data-auto-count="531">
             <span class="t-txt"><span class="t-name" data-ko="엄선만" data-ja="厳選のみ">엄선만</span><span class="t-sub" data-ko="에디터 추천" data-ja="編集部おすすめ">에디터 추천</span></span>
           </button>
           <button class="chip toggle toggle-card" type="button" id="user-toggle" role="switch" aria-checked="false" aria-pressed="false" data-user-count="0">
@@ -39206,6 +38962,11 @@
         : { region: "지역", format: "형식", period: "시기", more: "상세", all: "필터" };
       titleEl.textContent = titles[mode] || titles.all;
     }
+    /* 시트의 「N건 보기」 버튼 — 지금 고른 필터를 다시 적용(목록·건수·칩·달력 갱신)한 뒤 시트를 확실히 닫는다. */
+    function applySheetFiltersAndClose() {
+      syncFavsAndFilter();
+      setSheetOpen(false);
+    }
     function setSheetOpen(open, mode) {
       const bodyEl = document.body;
       if (bodyEl && bodyEl.classList) bodyEl.classList.toggle("sheet-open", !!open);
@@ -39306,6 +39067,8 @@
       }
     }
     function refreshFilterUiLang() {
+      const closeBtnLang = document.getElementById("sheet-close");
+      if (closeBtnLang && closeBtnLang.setAttribute) closeBtnLang.setAttribute("aria-label", currentLang() === "ja" ? "閉じる" : "닫기");
       ensureChipCounts();
       refreshSheetMode();
       refreshFilterPills();
@@ -39738,7 +39501,7 @@
       const scrim = document.getElementById("sheet-scrim");
       if (scrim) scrim.addEventListener("click", () => setSheetOpen(false));
       const applyBtn = document.getElementById("sheet-apply");
-      if (applyBtn) applyBtn.addEventListener("click", () => setSheetOpen(false));
+      if (applyBtn) applyBtn.addEventListener("click", applySheetFiltersAndClose);
       const resetBtn = document.getElementById("sheet-reset");
       if (resetBtn) resetBtn.addEventListener("click", () => resetAllFilters());
       if (typeof document.addEventListener === "function") {
@@ -39856,6 +39619,16 @@
     uiReady = true;
     ensureChipCounts();
     syncFavsAndFilter();
+
+    // OSHISTE_TEAM_QUERY — rookies.html 「📅 이 팀 공연·숙소 보기」 등에서 idol-stay.html?team=<팀명>으로 들어오면
+    //  로드 직후 팀 필터(안내 바 → 팀 공연 달력 → 해당 팀 공연 목록)를 바로 적용한다.
+    (function applyTeamQueryParam() {
+      const qTeam = queryParam("team").trim();
+      if (!qTeam) return;
+      if (typeof window !== "undefined" && window.OshisteTeamFilter && typeof window.OshisteTeamFilter.apply === "function") {
+        window.OshisteTeamFilter.apply(qTeam);
+      }
+    })();
   </script>
   <script>
     (function() {

@@ -1799,5 +1799,68 @@ class NonIdolBandExclusionTests(unittest.TestCase):
             self.assertIn(keep_name, names)
 
 
+class DuplicateEventDropTests(unittest.TestCase):
+    """2026-12-27 중복 4쌍 정리 + seven♡Loves 회장 오기재 수정 (아카네 T-363)."""
+
+    DUP_IDS = ("portal-idol-80668cb083", "portal-even-748b7b66a0",
+               "portal-even-207145caa2", "portal-even-61bdce09f3")
+    KEPT_IDS = ("auto-varon-58035", "portal-idol-537c98d45c",
+                "portal-idol-2e9e93015a", "portal-zepp-5fad5c0ee3")
+
+    def test_drop_duplicate_events_removes_only_the_redundant_side(self):
+        events = [{"id": i} for i in self.DUP_IDS + self.KEPT_IDS + ("other-1",)]
+        kept, dropped = idol.drop_duplicate_events(events)
+        self.assertEqual(dropped, 4)
+        self.assertEqual(sorted(e["id"] for e in kept), sorted(self.KEPT_IDS + ("other-1",)))
+        self.assertEqual(idol.drop_duplicate_events([]), ([], 0))
+
+    def test_checked_in_planner_has_no_duplicate_pair_left(self):
+        doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        ids = {e["id"] for e in doc["events"]}
+        for i in self.DUP_IDS:
+            self.assertNotIn(i, ids, i)
+        for i in self.KEPT_IDS:
+            self.assertIn(i, ids, i)
+        # ZIYOLA(록 밴드) 공연 자체는 chika 제외 — Requiem HARU. 공연은 혼합 공연 가능성이 있어 유지
+        self.assertNotIn("auto-clubdrop-58428", ids)
+        self.assertIn("auto-clubdrop-56344", ids)
+        # 같은 공연(같은 날짜·회장·제목)이 두 장으로 남지 않는다
+        by_start = [e for e in doc["events"] if e["start"] == "2026-12-27" and e["venueJa"].startswith("梅田amHALL")
+                    and "みんがる" in e["artistJa"]]
+        self.assertEqual(sorted(e["id"] for e in by_start), ["portal-idol-2e9e93015a", "portal-idol-537c98d45c"])
+        luv = [e for e in doc["events"] if e["start"] == "2026-12-27" and "LuvHz" in e["artistJa"]]
+        self.assertEqual([e["id"] for e in luv], ["auto-varon-58035"])
+        hero = [e for e in doc["events"] if e["start"] == "2026-12-27" and "HEROINES" in e["artistJa"]
+                and "整理券" not in e["artistJa"]]
+        self.assertEqual([e["id"] for e in hero], ["portal-zepp-5fad5c0ee3"])
+        # seven♡Loves 2027-01-09: 잘못된 회장(Viblue EBISU) → 梅田ODYSSEY, 같은 공연은 1장만
+        seven = [e for e in doc["events"] if e["start"] == "2027-01-09" and "seven♡Loves" in e["artistJa"]]
+        self.assertEqual([e["id"] for e in seven], ["portal-idol-896a2bc6e7"])
+        self.assertEqual(seven[0]["venueJa"], "梅田ODYSSEY")
+        self.assertEqual(seven[0]["venueKo"], "우메다ODYSSEY")
+        self.assertNotIn("Viblue", json.dumps(seven[0], ensure_ascii=False))
+        self.assertIn("ODYSSEY", seven[0]["map"])
+
+    def test_manual_patches_fix_seven_loves_venue_and_heroines_lineup(self):
+        manual = idol.load_portal_manual()
+        patch = manual["patches"]["portal-idol-896a2bc6e7"]
+        self.assertEqual(patch["venue"], "梅田ODYSSEY")
+        self.assertEqual(patch["station"], "")
+        self.assertEqual(patch["searchQuery"], "Kita-Ward--Osaka--Japan")
+        self.assertNotIn("viblue", patch["search"].lower())
+        self.assertIn("梅田odyssey", patch["search"])
+        self.assertEqual(patch["lineup"], ["Beloved", "きっと大切だった", "ハピネスクラッカー"])
+        # HEROINES X'mas: 남긴 Zepp 공식 이벤트에 출연진 12팀을 병합
+        zepp = manual["patches"]["portal-zepp-5fad5c0ee3"]["lineup"]
+        self.assertEqual(len(zepp), 12)
+        self.assertIn("夜光性アミューズ", zepp)
+        # 실제 적용되면 값이 같은 이벤트는 다시 패치하지 않는다(캐시 문서 재기록 방지)
+        ev = {"id": "portal-idol-896a2bc6e7", "venue": "梅田ODYSSEY", "station": "",
+              "searchQuery": "Kita-Ward--Osaka--Japan", "search": patch["search"], "lineup": patch["lineup"]}
+        _out, stats = idol.apply_portal_manual([ev], {"events": [], "patches": {"portal-idol-896a2bc6e7": patch}},
+                                               datetime.date(2026, 12, 27))
+        self.assertEqual(stats["manual_patched"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

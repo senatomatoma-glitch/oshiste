@@ -1949,6 +1949,32 @@ def drop_non_idol_band_events(events: list):
     return kept, dropped
 
 
+# 중복 공연 정리 (2026-12-27, 아카네 T-363 중복 4쌍 중 오늘 12/27 4쌍) — 같은 공연이 서로 다른 출처에서
+# 따로 들어와 카드가 두 장씩 보이면, 정보가 더 많은 쪽을 남기고 아래 id 기록을 뺀다(재수집돼도 다시 안 붙는다).
+# - portal-idol-80668cb083 (LuvHz 연말긴급단독공연, 아이돌라이브포탈) → auto-varon-58035 유지 (VARON 공식 일정·가격·티켓·당일권)
+# - portal-even-748b7b66a0 (みんがる DAY 12:30, 이벤타노트) → portal-idol-537c98d45c 유지 (TicketDive 링크)
+# - portal-even-207145caa2 (みんがる NIGHT 18:00, 이벤타노트·DAY 티켓 링크 오류) → portal-idol-2e9e93015a 유지 (TicketDive NIGHT 링크)
+# - portal-even-61bdce09f3 (HEROINES X'mas 12:00, 이벤타노트) → portal-zepp-5fad5c0ee3 유지 (Zepp 공식·출연진 상세)
+DUPLICATE_EVENT_DROP_IDS = (
+    "portal-idol-80668cb083",
+    "portal-even-748b7b66a0",
+    "portal-even-207145caa2",
+    "portal-even-61bdce09f3",
+)
+DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
+
+
+def drop_duplicate_events(events: list):
+    """중복 쌍의 불필요한 쪽(DUPLICATE_EVENT_DROP_IDS)을 빼고 (남긴 목록, 뺀 수)를 돌려준다."""
+    kept, dropped = [], 0
+    for ev in events or []:
+        if isinstance(ev, dict) and ev.get("id") in DUPLICATE_EVENT_DROP_SET:
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
 def _curated_chika_index(curated: list) -> dict:
     idx = {}
     for ev in curated:
@@ -2703,9 +2729,11 @@ def apply_portal_manual(events, manual, today: datetime.date, horizon_days: int 
     patched = 0
     for e in events:
         if isinstance(e, dict) and e.get("id") in patches:
-            e = dict(e)
-            e.update(patches[e["id"]])
-            patched += 1
+            patch = patches[e["id"]]
+            if any(e.get(k) != v for k, v in patch.items()):
+                e = dict(e)
+                e.update(patch)
+                patched += 1
         out.append(e)
     last_iso = (today + datetime.timedelta(days=horizon_days)).isoformat()
     today_iso = today.isoformat()
@@ -2839,11 +2867,14 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             except Exception as exc:  # noqa: BLE001 - 갱신 실패는 캐시 그대로 계속
                 td_stat = {"status": "error", "error": type(exc).__name__}
         events, mstats = apply_portal_manual(events, load_portal_manual(), today)
+        events, dropped_dup = drop_duplicate_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
         rep.update(mstats)
         if dropped_band:
             rep["dropped_non_idol_band"] = dropped_band
+        if dropped_dup:
+            rep["dropped_duplicate"] = dropped_dup
         if td_stat is not None:
             rep["ticketdive_refresh"] = td_stat
         if td_text is not None and td_cache_path and not dry:
@@ -2853,7 +2884,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
                 pass
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
-        if dropped_band or td_changed:
+        manual_changed = bool(mstats and mstats.get("manual_patched"))
+        if dropped_band or dropped_dup or td_changed or manual_changed:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -2881,6 +2913,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     events, dropped_band = drop_non_idol_band_events(events)
     if dropped_band:
         report["dropped_non_idol_band"] = dropped_band
+    # 중복 쌍 정리 — 같은 규칙을 새 수집 결과에도 마지막으로 적용한다.
+    events, dropped_dup = drop_duplicate_events(events)
+    if dropped_dup:
+        report["dropped_duplicate"] = dropped_dup
     report["status"] = "collected"
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
@@ -6106,6 +6142,10 @@ def main(argv=None) -> int:
         events, merge_report = merge_all_events(curated, auto_events, portal_events)
         print("IDOL_MERGE portal_kept=%d portal_dropped=%d total=%d" % (
             merge_report["portal_kept"], merge_report["portal_dropped"], len(events)))
+        # 중복 쌍 정리 — 어느 경로로 들어왔든 남기지 않기로 한 중복 id 는 여기서도 뺀다.
+        events, dropped_dup_events = drop_duplicate_events(events)
+        if dropped_dup_events:
+            print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_dup_events, len(events)))
         # 팬 제보(반영済) 공연 — 운영이 확인한 것만. 실패해도 기본 일정은 그대로.
         user_report = {"user_kept": 0, "user_dropped": 0}
         if os.environ.get("IDOL_USER_EVENTS", "1").strip() != "0":

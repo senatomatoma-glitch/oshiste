@@ -33,7 +33,7 @@
     "ダンス": "댄스",
     "ボーカル": "보컬"
   };
-  var LINK_ORDER = ["x", "official", "link", "youtube", "instagram", "tiktok", "shop"];
+  var LINK_ORDER = ["x", "official", "site", "link", "youtube", "instagram", "tiktok", "shop"];
   // 💗 오시(최애 팀) 등록 — idol-stay.html 의 내 오시 바와 같은 localStorage 키를 쓴다.
   var OSHI_KEY = "oshi:v1";
 
@@ -72,7 +72,7 @@
         official_song_video: "공식 영상"
       },
       links: {
-        x: "X", official: "공식 사이트", link: "공식 링크", youtube: "YouTube",
+        x: "X", official: "공식 사이트", site: "공식 사이트", link: "공식 링크", youtube: "YouTube",
         instagram: "Instagram", tiktok: "TikTok", shop: "공식 숍", other: "링크"
       },
       genders: { male: "남성", female: "여성", mixed: "혼성" },
@@ -113,7 +113,7 @@
         official_song_video: "公式動画"
       },
       links: {
-        x: "X", official: "公式サイト", link: "公式リンク", youtube: "YouTube",
+        x: "X", official: "公式サイト", site: "公式サイト", link: "公式リンク", youtube: "YouTube",
         instagram: "Instagram", tiktok: "TikTok", shop: "公式ショップ", other: "リンク"
       },
       genders: { male: "男性", female: "女性", mixed: "混成" },
@@ -127,6 +127,9 @@
   var content = null;
   var closeBtn = null;
   var hideTimer = null;
+  // 모달이 완전히 닫힌 뒤(숨김 처리된 뒤)에 실행할 콜백 — 「이 팀의 다른 공연 보기」가
+  // 닫히는 중인 팝업에 가려 스크롤이 먹히지 않게 하는 용도.
+  var pendingAfterClose = null;
   var current = null;
   var lastTrigger = null;
   var teamMap = null;
@@ -499,6 +502,7 @@
       clearTimeout(hideTimer);
       hideTimer = null;
     }
+    pendingAfterClose = null;
     lastTrigger = trigger || null;
     current = {
       name: name,
@@ -554,8 +558,21 @@
     }).catch(function () { /* 요금표 없이도 모달은 동작 */ });
   }
 
-  function closeTeamCard() {
-    if (!overlay || overlay.hidden) return;
+  function closeTeamCard(afterClose) {
+    if (typeof afterClose === "function") {
+      if (pendingAfterClose) {
+        var prevDone = pendingAfterClose;
+        pendingAfterClose = function () { prevDone(); afterClose(); };
+      } else {
+        pendingAfterClose = afterClose;
+      }
+    }
+    if (!overlay || overlay.hidden) {
+      var doneNow = pendingAfterClose;
+      pendingAfterClose = null;
+      if (doneNow) doneNow();
+      return;
+    }
     overlay.classList.remove("tc-show");
     document.documentElement.classList.remove("tc-open");
     document.removeEventListener("keydown", onKeydown);
@@ -569,6 +586,9 @@
     hideTimer = setTimeout(function () {
       if (overlay && !overlay.classList.contains("tc-show")) overlay.hidden = true;
       hideTimer = null;
+      var done = pendingAfterClose;
+      pendingAfterClose = null;
+      if (done) done();
     }, 260);
   }
 
@@ -1003,10 +1023,13 @@
     return btn;
   }
 
-  /* 「이 팀의 다른 공연 보기」: 모달을 닫고 팀명으로 필터링 — 화면 위에서부터
-     팀 필터 안내 바 → 팀 공연 달력 → 공연 카드 목록 순으로 보여 준다 */
+  /* 「이 팀의 다른 공연 보기」: 먼저 모달을 닫고, 팝업이 완전히 숨겨진 뒤(overlay.hidden = true)
+     팀명으로 필터링 — 화면 위에서부터 팀 필터 안내 바 → 팀 공연 달력 → 공연 카드 목록 순으로 보여 준다 */
   function viewOtherShows(name) {
-    closeTeamCard();
+    closeTeamCard(function () { applyOtherShows(name); });
+  }
+
+  function applyOtherShows(name) {
     var input = document.getElementById("search");
     if (!input) return;
 

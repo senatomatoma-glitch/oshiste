@@ -1452,6 +1452,7 @@
     .sheet-sub { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); }
     .sheet-sub b { font-family: var(--font-mono); color: var(--accent-strong); font-size: 12px; }
     .sheet-close { width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--muted); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+    .sheet-close svg { width: 14px; height: 14px; display: block; pointer-events: none; }
     .sheet-body { padding: 9px 14px 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .sheet-body::-webkit-scrollbar { display: none; }
     .fgroup-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
@@ -1487,6 +1488,7 @@
     .btn-reset svg { width: 13px; height: 13px; color: var(--accent-strong); }
     .btn-apply { flex: 1; height: 46px; border: 0; border-radius: 14px; color: #FFFFFF; background: linear-gradient(100deg, var(--accent) 0%, var(--accent-strong) 100%); box-shadow: 0 8px 18px rgba(242, 120, 155, 0.32); font-family: var(--font-body); font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.01em; cursor: pointer; }
     .btn-apply b { font-family: var(--font-mono); font-size: 15px; font-weight: 700; margin-right: 1px; }
+    .btn-apply > * { pointer-events: none; }
     html[data-lang="ja"] .pill, html[data-lang="ja"] .top-board, html[data-lang="ja"] .achip, html[data-lang="ja"] .reset-chip, html[data-lang="ja"] .sheet-head h2, html[data-lang="ja"] .fgroup-head h3, html[data-lang="ja"] .btn-reset, html[data-lang="ja"] .btn-apply { font-family: var(--font-display); font-weight: 700; }
 
     /* 모바일 카드 컴팩트 — 390×844 첫 화면에 카드 2장 이상 */
@@ -1943,7 +1945,7 @@
         <h2 id="sheet-title"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg></span><span id="sheet-title-text" data-ko="필터" data-ja="絞り込み">필터</span></h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
-      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기">✕</button>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     <div class="sheet-body" id="sheet-body">
 
@@ -2902,6 +2904,11 @@
         : { region: "지역", format: "형식", period: "시기", more: "상세", all: "필터" };
       titleEl.textContent = titles[mode] || titles.all;
     }
+    /* 시트의 「N건 보기」 버튼 — 지금 고른 필터를 다시 적용(목록·건수·칩·달력 갱신)한 뒤 시트를 확실히 닫는다. */
+    function applySheetFiltersAndClose() {
+      syncFavsAndFilter();
+      setSheetOpen(false);
+    }
     function setSheetOpen(open, mode) {
       const bodyEl = document.body;
       if (bodyEl && bodyEl.classList) bodyEl.classList.toggle("sheet-open", !!open);
@@ -3002,6 +3009,8 @@
       }
     }
     function refreshFilterUiLang() {
+      const closeBtnLang = document.getElementById("sheet-close");
+      if (closeBtnLang && closeBtnLang.setAttribute) closeBtnLang.setAttribute("aria-label", currentLang() === "ja" ? "閉じる" : "닫기");
       ensureChipCounts();
       refreshSheetMode();
       refreshFilterPills();
@@ -3434,7 +3443,7 @@
       const scrim = document.getElementById("sheet-scrim");
       if (scrim) scrim.addEventListener("click", () => setSheetOpen(false));
       const applyBtn = document.getElementById("sheet-apply");
-      if (applyBtn) applyBtn.addEventListener("click", () => setSheetOpen(false));
+      if (applyBtn) applyBtn.addEventListener("click", applySheetFiltersAndClose);
       const resetBtn = document.getElementById("sheet-reset");
       if (resetBtn) resetBtn.addEventListener("click", () => resetAllFilters());
       if (typeof document.addEventListener === "function") {
@@ -3552,6 +3561,16 @@
     uiReady = true;
     ensureChipCounts();
     syncFavsAndFilter();
+
+    // OSHISTE_TEAM_QUERY — rookies.html 「📅 이 팀 공연·숙소 보기」 등에서 idol-stay.html?team=<팀명>으로 들어오면
+    //  로드 직후 팀 필터(안내 바 → 팀 공연 달력 → 해당 팀 공연 목록)를 바로 적용한다.
+    (function applyTeamQueryParam() {
+      const qTeam = queryParam("team").trim();
+      if (!qTeam) return;
+      if (typeof window !== "undefined" && window.OshisteTeamFilter && typeof window.OshisteTeamFilter.apply === "function") {
+        window.OshisteTeamFilter.apply(qTeam);
+      }
+    })();
   </script>
   <script>
     (function() {

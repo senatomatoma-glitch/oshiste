@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T10:33:14+09:00",
+ "generatedAt": "2026-12-27T10:43:16+09:00",
  "today": "2026-12-27",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,14 +12,14 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 9,
-  "debut": 6,
-  "member_restart": 3,
+  "total": 7,
+  "debut": 5,
+  "member_restart": 2,
   "new_member": 2,
-  "restart": 1,
+  "restart": 0,
   "byMonth": {
-   "2026-12": 4,
-   "2027-01": 5
+   "2026-12": 3,
+   "2027-01": 4
   }
  },
  "events": [
@@ -181,47 +181,6 @@
     "videoKind": "official_live",
     "title": "SUGAR SPARK(シュガースパーク) 【ハイファイバイブス】LIVE at 2026.10.12 十三GABU"
    }
-  },
-  {
-   "id": "auto-clubdrop-56344",
-   "kind": "debut",
-   "badge": "debut",
-   "keyword": "1st LIVE",
-   "titleKo": "Requiem HARU. 1st LIVE Black Requiem ― 쿄란, 카이킨. ― BURNING SAD MAN PR",
-   "titleJa": "Requiem HARU. 1st LIVE Black Requiem ― 狂乱、解禁。― BURNING SAD MAN PR",
-   "team": "Requiem HARU.",
-   "teamKey": "requiemharu",
-   "start": "2026-12-30",
-   "end": "2026-12-30",
-   "month": "2026-12",
-   "timeKo": "OPEN 17:30 / START 18:00",
-   "timeJa": "OPEN 17:30 / START 18:00",
-   "t0": "18:00",
-   "venueKo": "아메리카무라 DROP",
-   "venueJa": "アメリカ村 DROP",
-   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP",
-   "detailUrl": "https://www.clubdrop.jp/schedule/detail/56344",
-   "ticketUrl": "https://t-dv.com/requiemharu1stlive",
-   "ticketSales": [
-    {
-     "labelKo": "일반 판매",
-     "labelJa": "一般販売",
-     "kind": "first",
-     "start": "2026-10-05T20:00+09:00",
-     "end": "2026-12-29T23:59+09:00",
-     "status": "open"
-    }
-   ],
-   "walkIn": "ok",
-   "walkInNoteKo": "예매·당일권 있음",
-   "walkInNoteJa": "ADV/DOOR",
-   "priceJpy": 3000,
-   "validFrom": "2026-10-05",
-   "saleStart": "2026-10-05T20:00+09:00",
-   "saleEnd": "2026-12-29T23:59+09:00",
-   "mergedIds": [
-    "auto-clubdrop-56344"
-   ]
   },
   {
    "id": "portal-live-07638c87bd",
@@ -561,33 +520,6 @@
      }
     ]
    }
-  },
-  {
-   "id": "auto-clubdrop-58428",
-   "kind": "member_restart",
-   "badge": "restart",
-   "keyword": "再始動",
-   "titleKo": "ZIYOLA 재시동 주최 「E.D.E.N」",
-   "titleJa": "ZIYOLA再始動主催 「E.D.E.N」",
-   "team": "ZIYOLA",
-   "teamKey": "ziyola",
-   "start": "2027-01-29",
-   "end": "2027-01-29",
-   "month": "2027-01",
-   "timeKo": "OPEN 18:00 / START 18:30",
-   "timeJa": "OPEN 18:00 / START 18:30",
-   "t0": "18:30",
-   "venueKo": "아메리카무라 DROP",
-   "venueJa": "アメリカ村 DROP",
-   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP",
-   "detailUrl": "https://www.clubdrop.jp/schedule/detail/58428",
-   "walkIn": "ok",
-   "walkInNoteKo": "예매·당일권 있음",
-   "walkInNoteJa": "ADV/DOOR",
-   "priceJpy": 3000,
-   "mergedIds": [
-    "auto-clubdrop-58428"
-   ]
   },
   {
    "id": "portal-tick-af5c103835",

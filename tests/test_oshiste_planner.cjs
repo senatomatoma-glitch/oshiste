@@ -190,3 +190,25 @@ test('icsEscape / icsFold: RFC 5545 이스케이프와 75옥텟 접기', () => {
   const back = lines.map((l, i) => (i === 0 ? l : l.slice(1))).join('');
   assert.equal(back, 'LOCATION:' + long);
 });
+
+test('내부 수집 문구("공식 스케줄 자동 수집"·포털 자동 수집)는 카드 부제목(evTour)으로 노출하지 않는다', () => {
+  const e = ev({
+    tourKo: '아메리카무라 DROP 공식 스케줄 자동 수집', tourJa: 'アメリカ村 DROP 公式スケジュール自動収集',
+  });
+  assert.equal(core.evTour(e, 'ko'), '');
+  assert.equal(core.evTour(e, 'ja'), '');
+  for (const t of ['전국 아이돌 일정 포털 자동 수집 (TicketDive)', '全国アイドル日程ポータル自動収集（TicketDive）']) {
+    assert.equal(core.evTour(ev({ tourKo: t, tourJa: t }), 'ko'), '');
+    assert.equal(core.evTour(ev({ tourKo: t, tourJa: t }), 'ja'), '');
+  }
+  // 진짜 투어명은 그대로
+  const real = ev({ tourKo: '전국 투어 2027', tourJa: '全国ツアー 2027' });
+  assert.equal(core.evTour(real, 'ko'), '전국 투어 2027');
+  assert.equal(core.evTour(real, 'ja'), '全国ツアー 2027');
+});
+
+test('oshi-board.js 의 팀 목록 fetch 는 no-cache (force-cache 잔존 0)', () => {
+  const ob = read('assets/oshi-board.js');
+  assert.ok(!ob.includes('force-cache'), 'force-cache 잔존');
+  assert.ok(ob.includes('fetch(TEAMS_URL, { cache: "no-cache" })'));
+});

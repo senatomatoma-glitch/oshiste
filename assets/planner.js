@@ -442,7 +442,12 @@
 
   /* ------------------------------------------------------------------ 이벤트 표시 헬퍼 */
   function evArtist(ev, lang) { return (ev && (lang === "ja" ? ev.artistJa : ev.artistKo)) || ""; }
-  function evTour(ev, lang) { return (ev && (lang === "ja" ? ev.tourJa : ev.tourKo)) || ""; }
+  /* 내부 수집 출처 문구(포털 자동 수집·공식 스케줄 자동 수집)는 카드 부제목으로 보여 주지 않는다. */
+  var COLLECTOR_TOUR_RE = /포털\s*자동\s*수집|ポータル自動収集|아이돌라이브포타루|アイドルライブポータル|공식\s*스케줄\s*자동\s*수집|公式スケジュール自動収集/;
+  function evTour(ev, lang) {
+    var tour = (ev && (lang === "ja" ? ev.tourJa : ev.tourKo)) || "";
+    return COLLECTOR_TOUR_RE.test(tour) ? "" : tour;
+  }
   function evVenue(ev, lang) { return (ev && (lang === "ja" ? ev.venueJa : ev.venueKo)) || ""; }
   function evTime(ev, lang) { return (ev && (lang === "ja" ? ev.timeJa : ev.timeKo)) || ""; }
   function evCat(ev, lang) { return (ev && (lang === "ja" ? ev.catJa : ev.catKo)) || ""; }
@@ -1120,6 +1125,7 @@
       buildPlannerState: buildPlannerState, reasonsForEventOnDate: reasonsForEventOnDate,
       defaultChecklist: defaultChecklist, checksFor: checksFor, checklistCounts: checklistCounts,
       icsEscape: icsEscape, icsFold: icsFold, icsUtcStamp: icsUtcStamp, joinSummary: joinSummary,
+      evTour: evTour,
       icsLocalized: icsLocalized, buildVCalendar: buildVCalendar,
       SHARE_MAX: SHARE_MAX, sanitizeShareIds: sanitizeShareIds, parseShareHash: parseShareHash,
       buildShareHash: buildShareHash, buildShareUrl: buildShareUrl, buildTweetIntent: buildTweetIntent,

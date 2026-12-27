@@ -30,6 +30,7 @@ import os
 import re
 import sys
 import unicodedata
+from urllib.parse import quote
 
 import oshiste_landing as landing
 
@@ -82,6 +83,13 @@ _DEBUT_RE = re.compile(
 )
 _ANY_KW_RE = re.compile("|".join(p.pattern for p in (_RESTART_RE, _DEBUT_RE)), re.I)
 
+# 비아이돌 신인 제외 (2026-12-27, 아카네 T-363 「제외 추천」) — 공식 음악이 LOUD 록 밴드로 확인된 팀.
+# - Requiem HARU.: 전자·LOUD 록 밴드(공식 eggs.mu·YouTube). 12/30 DROP 공연 자체는 혼합 공연 가능성이 있어
+#   남기고, 신인 목록(rookies.html·idol_rookies.json)에서만 뺀다.
+# - ZIYOLA: LOUD 록 밴드(TuneCore·TicketDive). 1/29 DROP 공연은 chika 제외 규칙(idol_extra_sources)으로
+#   통째로 빼고 신인 목록에서도 뺀다.
+_NON_IDOL_ROOKIE_TEAM_NAMES = ("Requiem HARU.", "ZIYOLA")
+
 # 구분 배지 (KO / JA)
 BADGES = {
     "debut": ("데뷔", "デビュー"),
@@ -116,6 +124,9 @@ def _norm(text: str) -> str:
     """팀·회장 비교용: NFKC 소문자, 문자·숫자(가나·한자·한글 포함)만 남긴다."""
     s = unicodedata.normalize("NFKC", text or "").lower()
     return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "", s)
+
+
+_NON_IDOL_ROOKIE_KEYS = {_norm(n) for n in _NON_IDOL_ROOKIE_TEAM_NAMES}
 
 
 def _http_url(value) -> str:
@@ -406,6 +417,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         if month not in month_set:
             continue
         team_name, team_key = extract_team(title_ja or title_ko, pairs)
+        if (team_key in _NON_IDOL_ROOKIE_KEYS or _norm(team_name) in _NON_IDOL_ROOKIE_KEYS
+                or any(k in _norm(title_ja or title_ko) for k in _NON_IDOL_ROOKIE_KEYS)):
+            continue                          # 비아이돌 밴드(Requiem HARU.·ZIYOLA) — 신인 목록 제외
         rec = {
             "id": str(ev.get("id") or ""),
             "kind": cls["kind"],
@@ -620,6 +634,7 @@ _RK_STYLE = """
     .rk-link.ticket { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
     .rk-link.map { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
     .rk-link.mv { border-color: #d6c8f0; background: #f5efff; color: #5b4694; }
+    .rk-link.team-cal { border-color: var(--pink); background: #FFF6E9; color: var(--accent-strong); font-weight: 900; }
     .rk-empty { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); padding: 18px 0; }
     .rk-note { margin: 4px 0 12px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
     .rk-note p { margin: 0 0 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
@@ -972,6 +987,11 @@ def render_card(ev: dict, today: datetime.date) -> str:
         parts.append('</div>')
 
     links = []
+    if str(ev.get("team") or "").strip():
+        # 신인 카드 → idol-stay.html?team=<팀명> 원탭 연결: 팀 필터 안내 바 → 팀 공연 달력 → 해당 팀 공연 목록.
+        team_ko, team_ja = "📅 이 팀 공연·숙소 보기", "📅 このチームの公演を見る"
+        links.append('<a class="rk-link team-cal" href="idol-stay.html?team=%s" %s>%s</a>' % (
+            quote(str(ev.get("team")).strip(), safe=""), pa(team_ko, team_ja), esc(team_ko)))
     vid = ev.get("video") or {}
     if str(vid.get("url") or "").startswith("https://"):
         vko, vja = _video_label(str(vid.get("videoKind") or ""))

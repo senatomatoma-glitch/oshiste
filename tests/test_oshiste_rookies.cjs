@@ -95,10 +95,10 @@ test('rookies.html: 카드 DOM 이 JSON 과 1:1 (id·구분·배지·월)', () =
     assert.equal(attrOf(found, 'data-badge'), e.badge, e.id);
     assert.equal(attrOf(found, 'data-month'), e.month, e.id);
   }
-  // 배지 문구 KO/JA 쌍
+  // 배지 문구 KO/JA 쌍 (비아이돌 밴드 ZIYOLA 제외 뒤로는 재시동 배지가 없다 — 데뷔·신멤버 배지만)
   assert.ok(PAGE.includes('data-ko="데뷔" data-ja="デビュー"'));
   assert.ok(PAGE.includes('data-ko="신멤버" data-ja="新メンバー"'));
-  assert.ok(PAGE.includes('data-ko="재시동" data-ja="再始動"'));
+  assert.ok(!PAGE.includes('data-ko="재시동" data-ja="再始動"'));
 });
 
 test('rookies.html: 월 탭 두 달 + 구분 칩, 건수 표기 일치', () => {
@@ -232,6 +232,6 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   assert.equal(goat.teamProfile.members.filter((m) => m.xUrl).length, 1);
   for (const key of ['requiemharu', 'ziyola']) {
     const band = DOC.events.find((e) => e.teamKey === key);
-    assert.equal(band.teamProfile, undefined, key + ' — 비아이돌 밴드는 프로필 없음');
+    assert.equal(band, undefined, key + ' — 비아이돌 밴드는 신인 목록에서 제외');
   }
 });
