@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T18:41:55+09:00",
+ "generatedAt": "2026-12-27T19:09:33+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 4492,
+  "teams": 4494,
   "gender": {
    "male": 23,
    "female": 70,
    "mixed": 0,
-   "null": 4399
+   "null": 4401
   },
   "category": {
-   "underground": 4123,
+   "underground": 4125,
    "major": 109,
    "null": 260
   },
@@ -26,7 +26,7 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4189,
+   "idol": 4191,
    "artist": 257,
    "character": 46,
    "celebrity": 0
@@ -20441,6 +20441,21 @@
    ]
   },
   {
+   "name": "開歌-かいか-",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "",
+   "nameKo": "카이우타-카이카-"
+  },
+  {
    "name": "#Luvless",
    "gender": null,
    "category": "underground",
@@ -25813,21 +25828,6 @@
     "오다≠오다시",
     "사이운아야"
    ]
-  },
-  {
-   "name": "開歌-かいか-",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "",
-   "nameKo": "카이우타-카이카-"
   },
   {
    "name": "아이묭",
@@ -46322,6 +46322,83 @@
    ]
   },
   {
+   "name": "Aerolipop",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2631",
+   "photo": "assets/teams/aerolipop.webp",
+   "bioJa": "Aerolipopは2024年結成、東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "成瀬翠",
+    "吉岡莉菜",
+    "夢咲めろあ",
+    "長岡茉央",
+    "紫月ゆら"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/@aerolipop",
+    "instagram": "https://www.instagram.com/aerolipop_official/",
+    "tiktok": "https://www.tiktok.com/@aerolipop_official",
+    "x": "https://x.com/Aerolipop"
+   },
+   "memberProfiles": [
+    {
+     "name": "成瀬翠",
+     "nameKo": "나루세스이",
+     "photo": "assets/teams/aerolipop-m1.webp",
+     "xUrl": "https://x.com/aerolipop_sui",
+     "tiktokUrl": "https://www.tiktok.com/@narusesui",
+     "instagramUrl": "https://www.instagram.com/aerolipop_sui"
+    },
+    {
+     "name": "吉岡莉菜",
+     "nameKo": "요시오카리나",
+     "photo": "assets/teams/aerolipop-m2.webp",
+     "xUrl": "https://x.com/aerolipop_rina",
+     "tiktokUrl": "https://www.tiktok.com/@aerolipop_rina",
+     "instagramUrl": "https://www.instagram.com/aerolipop_rina"
+    },
+    {
+     "name": "夢咲めろあ",
+     "nameKo": "유메사키메로아",
+     "photo": "assets/teams/aerolipop-m3.webp",
+     "xUrl": "https://x.com/aerolipop_meroa",
+     "tiktokUrl": "https://www.tiktok.com/@aerolipop_meroa",
+     "instagramUrl": "https://www.instagram.com/aerolipop_meroa"
+    },
+    {
+     "name": "長岡茉央",
+     "nameKo": "나가오카마츠오",
+     "photo": "assets/teams/aerolipop-m4.webp",
+     "xUrl": "https://x.com/aerolipop_mao",
+     "tiktokUrl": "https://www.tiktok.com/@aerolipop_mao",
+     "instagramUrl": "https://www.instagram.com/aerolipop_mao"
+    },
+    {
+     "name": "紫月ゆら",
+     "nameKo": "시즈키유라",
+     "photo": "assets/teams/aerolipop-m5.webp",
+     "xUrl": "https://x.com/aerolipop_yura"
+    }
+   ],
+   "membersKo": [
+    "나루세스이",
+    "요시오카리나",
+    "유메사키메로아",
+    "나가오카마츠오",
+    "시즈키유라"
+   ]
+  },
+  {
    "name": "Alice umbra",
    "gender": null,
    "category": "underground",
@@ -53889,80 +53966,16 @@
    ]
   },
   {
-   "name": "Aerolipop",
+   "name": "After Midnight",
    "gender": null,
    "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse"
+    "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2631",
-   "photo": "assets/teams/aerolipop.webp",
-   "bioJa": "Aerolipopは2024年結成、東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "成瀬翠",
-    "吉岡莉菜",
-    "夢咲めろあ",
-    "長岡茉央",
-    "紫月ゆら"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/@aerolipop",
-    "instagram": "https://www.instagram.com/aerolipop_official/",
-    "tiktok": "https://www.tiktok.com/@aerolipop_official",
-    "x": "https://x.com/Aerolipop"
-   },
-   "memberProfiles": [
-    {
-     "name": "成瀬翠",
-     "nameKo": "나루세스이",
-     "photo": "assets/teams/aerolipop-m1.webp",
-     "xUrl": "https://x.com/aerolipop_sui",
-     "tiktokUrl": "https://www.tiktok.com/@narusesui",
-     "instagramUrl": "https://www.instagram.com/aerolipop_sui"
-    },
-    {
-     "name": "吉岡莉菜",
-     "nameKo": "요시오카리나",
-     "photo": "assets/teams/aerolipop-m2.webp",
-     "xUrl": "https://x.com/aerolipop_rina",
-     "tiktokUrl": "https://www.tiktok.com/@aerolipop_rina",
-     "instagramUrl": "https://www.instagram.com/aerolipop_rina"
-    },
-    {
-     "name": "夢咲めろあ",
-     "nameKo": "유메사키메로아",
-     "photo": "assets/teams/aerolipop-m3.webp",
-     "xUrl": "https://x.com/aerolipop_meroa",
-     "tiktokUrl": "https://www.tiktok.com/@aerolipop_meroa",
-     "instagramUrl": "https://www.instagram.com/aerolipop_meroa"
-    },
-    {
-     "name": "長岡茉央",
-     "nameKo": "나가오카마츠오",
-     "photo": "assets/teams/aerolipop-m4.webp",
-     "xUrl": "https://x.com/aerolipop_mao",
-     "tiktokUrl": "https://www.tiktok.com/@aerolipop_mao",
-     "instagramUrl": "https://www.instagram.com/aerolipop_mao"
-    },
-    {
-     "name": "紫月ゆら",
-     "nameKo": "시즈키유라",
-     "photo": "assets/teams/aerolipop-m5.webp",
-     "xUrl": "https://x.com/aerolipop_yura"
-    }
-   ],
-   "membersKo": [
-    "나루세스이",
-    "요시오카리나",
-    "유메사키메로아",
-    "나가오카마츠오",
-    "시즈키유라"
-   ]
+   "evidence": ""
   },
   {
    "name": "AliceSyndrome",
@@ -54395,6 +54408,18 @@
   },
   {
    "name": "DA•BAMBI",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": ""
+  },
+  {
+   "name": "DIASTRO",
    "gender": null,
    "category": "underground",
    "genres": [],
@@ -55097,6 +55122,18 @@
    "target_type": "idol",
    "sources": [
     "livehouse",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": ""
+  },
+  {
+   "name": "Last moment",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
     "portal"
    ],
    "eventCount": 3,
@@ -56386,6 +56423,18 @@
    ]
   },
   {
+   "name": "Reset Code",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": ""
+  },
+  {
    "name": "Rorschach.inc",
    "gender": null,
    "category": "underground",
@@ -56393,6 +56442,18 @@
    "target_type": "idol",
    "sources": [
     "livehouse",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": ""
+  },
+  {
+   "name": "SHADOW TIME",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
     "portal"
    ],
    "eventCount": 3,
@@ -58094,6 +58155,19 @@
    "eventCount": 3,
    "evidence": "",
    "nameKo": "쿄(큐하치 퍼센트！)"
+  },
+  {
+   "name": "きるたいむ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "",
+   "nameKo": "키루타이무"
   },
   {
    "name": "くぴぽ",
@@ -62636,6 +62710,19 @@
    ]
   },
   {
+   "name": "青春タイムラグ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "",
+   "nameKo": "세이슌타임라구"
+  },
+  {
    "name": "飯田里穂",
    "gender": null,
    "category": "underground",
@@ -63433,18 +63520,6 @@
     "미야코유나",
     "밤쇼야무"
    ]
-  },
-  {
-   "name": "After Midnight",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
   },
   {
    "name": "Age Factory",
@@ -64339,18 +64414,6 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "DIANNA푸로제쿠토도쿄렌슈우나마"
-  },
-  {
-   "name": "DIASTRO",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
   },
   {
    "name": "DOPA!LOVE",
@@ -65323,18 +65386,6 @@
   },
   {
    "name": "Lanan",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
-  },
-  {
-   "name": "Last moment",
    "gender": null,
    "category": "underground",
    "genres": [],
@@ -67008,18 +67059,6 @@
    "evidence": ""
   },
   {
-   "name": "Reset Code",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
-  },
-  {
    "name": "Risky Melody",
    "gender": null,
    "category": "underground",
@@ -67091,18 +67130,6 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "SEKAMONO(세카모노,헨와루세카이토헨와라나이모노)"
-  },
-  {
-   "name": "SHADOW TIME",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
   },
   {
    "name": "SHIMEN-SOCA",
@@ -69845,19 +69872,6 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "캬리파뮤파뮤"
-  },
-  {
-   "name": "きるたいむ",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "",
-   "nameKo": "키루타이무"
   },
   {
    "name": "ごいちー",
@@ -77547,19 +77561,6 @@
    "nameKo": "시모나기아오(요코야마아오이)"
   },
   {
-   "name": "青春タイムラグ",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "",
-   "nameKo": "세이슌타임라구"
-  },
-  {
    "name": "青春リセット",
    "gender": null,
    "category": "underground",
@@ -84535,6 +84536,18 @@
    "evidence": ""
   },
   {
+   "name": "M&N",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
    "name": "MAGIC OF LiFE",
    "gender": null,
    "category": "underground",
@@ -86761,6 +86774,18 @@
   },
   {
    "name": "Re:VOLT",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
+   "name": "Re:clock",
    "gender": null,
    "category": "underground",
    "genres": [],
