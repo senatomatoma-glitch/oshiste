@@ -1,6 +1,6 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-27T22:26:05+09:00
+- 생성 시각: 2026-12-27T22:27:00+09:00
 - 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
@@ -38,7 +38,7 @@
 ok=829
 
 ### 이번 실행
-- 대상 200팀 · 성공(ok/partial) 7팀 · 실패/소스없음 193팀
+- 대상 6팀 · 성공(ok/partial) 0팀 · 실패/소스없음 6팀
 
 ## 3. NO♡AF 결과 (최우선)
 - 아직 수집 안 됨 (다음 실행에서 최우선 처리)
