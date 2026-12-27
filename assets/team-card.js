@@ -918,7 +918,8 @@
       ? [team.target_type]
       : splitList(current.fallback.target);
     // 아티스트·밴드(アーティスト 표시 또는 category === 'artist')는 地下·지하 배지를 절대 띄우지 않는다.
-    var isArtistTeam = !!((team && String(team.category || "").toLowerCase() === "artist") ||
+    var catL = splitList(team ? team.category : current.fallback.category).map(function (x) { return String(x).toLowerCase(); });
+    var isArtistTeam = !!(catL.indexOf("artist") >= 0 || catL.indexOf("band") >= 0 ||
       (team && ["artist", "band"].indexOf(String(team.target_type || "").toLowerCase()) >= 0) ||
       targets.some(function (x) { return x === "artist" || x === "band"; }));
 

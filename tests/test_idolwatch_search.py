@@ -172,7 +172,10 @@ def _html(body):
 def _args(tmp, teams_path, contacts_path, **kw):
     base = dict(out_dir=str(tmp / "state"), teams=str(teams_path), contacts=str(contacts_path),
                 delay=0.0, timeout=5.0, retry_days=7.0, force=False, image_size=400, member_image_size=300,
-                idolwatch_search=True, idolwatch_rescan=False, links_only=False, profiles_only=False)
+                idolwatch_search=True, idolwatch_rescan=False, links_only=False, profiles_only=False,
+                # 2026-12-28 새 소스는 이 파일의 idolwatch 경로 테스트와 무관하게 끈다(새 소스 테스트는 test_new_sources.py).
+                idolgenba_lookup=False, tunecore_lookup=False, liveidol_lookup=False, litlink_lookup=False,
+                new_source_rescan=False)
     base.update(kw)
     return SimpleNamespace(**base)
 
