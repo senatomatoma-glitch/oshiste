@@ -1760,6 +1760,48 @@
       .tc-nav { width: 32px; height: 32px; }
     }
     html[data-lang="ja"] .tc-month, html[data-lang="ja"] .tc-bar-text, html[data-lang="ja"] .tc-bar-clear { font-family: var(--font-display); font-weight: 700; }
+
+    /* OSHISTE_CARD_TIME — 접힌 카드 날짜 옆 시간 칩 + 실시간 카운트다운 배지(JST) */
+    .meta-item.date-item { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+    .meta-item.date-item .meta-lbl { flex: 1 0 100%; }
+    .meta-item.date-item .meta-val { flex: 0 1 auto; }
+    .time-chip {
+      display: inline-block;
+      max-width: 100%;
+      min-width: 0;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      border: 1px solid #F7C3D6;
+      color: var(--accent-strong);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+    }
+    .cd-badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .cd-badge[hidden] { display: none; }
+    .cd-badge.soon { background: #FFF4E5; color: #9A4A0B; border-color: #F6D3A7; }
+    .cd-badge.live { background: var(--mint-soft); color: var(--mint-strong); border-color: #9DE8CC; }
+    html[data-lang="ja"] .time-chip, html[data-lang="ja"] .cd-badge { font-family: var(--font-display); font-weight: 700; }
+    @media (max-width: 599.98px) {
+      .meta-item.date-item { gap: 3px 6px; }
+      .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
+    }
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261227a">
   <!--IDOL_JSONLD-->
@@ -2295,12 +2337,104 @@
     scheduleDdayMidnight();
     if (typeof document.addEventListener === "function") {
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) refreshDday();
+        if (!document.hidden) { refreshDday(); refreshCountdown(); }
       });
     }
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-      window.addEventListener("focus", () => refreshDday());
+      window.addEventListener("focus", () => { refreshDday(); refreshCountdown(); });
     }
+
+    // OSHISTE_LIVE_COUNTDOWN — 카드의 시작 시각(data-t0, HH:MM · JST)까지 남은 시간 배지.
+    //  · 기준 시각은 항상 Asia/Tokyo(+09:00). data-t0 가 없는 카드는 추정하지 않고 아무것도 띄우지 않는다.
+    //  · 시작 전 72시간(3일) 이내 → 카운트다운 / 시작 시각이 지나고 끝나기 전 → 진행 중 / 그 밖 → 숨김.
+    const CD_HOUR_MS = 60 * 60 * 1000;
+    const CD_WINDOW_MS = 72 * CD_HOUR_MS;
+
+    function jstClockMs(dayStr, clockStr) {
+      const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dayStr || "").trim());
+      const cm = /^(\d{1,2}):(\d{2})$/.exec(String(clockStr || "").trim());
+      if (!dm || !cm) return null;
+      const h = parseInt(cm[1], 10), mi = parseInt(cm[2], 10);
+      if (isNaN(h) || isNaN(mi) || h < 0 || h > 47 || mi > 59) return null;
+      // Date.UTC 는 h=24 이상을 다음 날로 넘겨 계산한다(라이브하우스 '24:00'·'25:45' 표기).
+      return Date.UTC(parseInt(dm[1], 10), parseInt(dm[2], 10) - 1, parseInt(dm[3], 10), h, mi, 0) - JST_OFFSET_MS;
+    }
+
+    function liveCountdownLabel(startStr, endStr, t0, t1, nowMs, ja) {
+      const clock = String(t0 || "").trim();
+      if (!clock) return null;                       // 시작 시각이 없는 카드는 추정하지 않는다
+      const startDay = String(startStr || "").trim();
+      const startMs = jstClockMs(startDay, clock);
+      if (startMs == null || nowMs == null || isNaN(nowMs)) return null;
+      const endDay = String(endStr || "").trim() || startDay;
+      const verifiedEnd = t1 ? jstClockMs(startDay, t1) : null;
+      let endMs;
+      if (endDay > startDay) {
+        // 여러 날 공연: 마지막 날 23:59까지 진행 중
+        const last = jstClockMs(endDay, "23:59");
+        endMs = last == null ? null : last + 59000;
+      } else if (verifiedEnd != null && verifiedEnd > startMs) {
+        endMs = verifiedEnd;                         // 데이터에 직접 적힌 종료 시각(t1)
+      } else {
+        // 종료 시각 미정 — 시작 후 2시간, 단 당일 23:59를 넘기지 않는다
+        const dayEnd = jstClockMs(startDay, "23:59");
+        endMs = dayEnd == null ? startMs + 2 * CD_HOUR_MS : Math.min(startMs + 2 * CD_HOUR_MS, dayEnd + 59000);
+      }
+      if (nowMs < startMs) {
+        const diff = startMs - nowMs;
+        if (diff > CD_WINDOW_MS) return null;        // 3일 넘게 남은 카드는 조용히 숨김
+        const totalMin = Math.ceil(diff / 60000);
+        if (totalMin >= 1440) {
+          const d = Math.floor(totalMin / 1440);
+          const h = Math.floor((totalMin % 1440) / 60);
+          return { text: ja ? ("⏰ あと " + d + "日" + (h ? h + "時間" : ""))
+                            : ("⏰ " + d + "일" + (h ? " " + h + "시간" : "") + " 후"), cls: "soon" };
+        }
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (h >= 1) {
+          return { text: ja ? ("⏰ 開始まで " + h + "時間" + (m ? m + "分" : ""))
+                            : ("⏰ " + h + "시간" + (m ? " " + m + "분" : "") + " 후 시작"), cls: "soon" };
+        }
+        const mins = Math.max(1, m);
+        return { text: ja ? ("⏰ 開始まで " + mins + "分") : ("⏰ " + mins + "분 후 시작"), cls: "soon" };
+      }
+      if (endMs != null && nowMs < endMs) {
+        return { text: ja ? "🎵 開催中" : "🎵 진행 중", cls: "live" };
+      }
+      return null;
+    }
+
+    function refreshCountdown(nowMs) {
+      const now = nowMs == null ? Date.now() : nowMs;
+      const ja = document.documentElement.getAttribute("data-lang") === "ja";
+      cards.forEach(card => {
+        const badge = card && card.querySelector ? card.querySelector(".cd-badge") : null;
+        if (!badge) return;
+        const ds = card.dataset || {};
+        const start = ds.start || ds.date || "";
+        const info = liveCountdownLabel(start, ds.end || ds.endDate || start, ds.t0 || "", ds.t1 || "", now, ja);
+        if (!info) {
+          badge.hidden = true;
+          badge.textContent = "";
+          return;
+        }
+        badge.hidden = false;
+        badge.textContent = info.text;
+        if (badge.classList) {
+          badge.classList.remove("soon");
+          badge.classList.remove("live");
+          if (info.cls) badge.classList.add(info.cls);
+        }
+      });
+    }
+    refreshCountdown();
+    // 60초마다 다시 그린다 — setInterval 대신 setTimeout 체인(테스트가 타이머를 기록만 해도 안전).
+    function scheduleCountdownTick() {
+      if (typeof setTimeout !== "function") return;
+      setTimeout(() => { refreshCountdown(); scheduleCountdownTick(); }, 60000);
+    }
+    scheduleCountdownTick();
 
     function icsEscape(text) {
       return String(text == null ? "" : text)
@@ -3949,6 +4083,8 @@
         if (typeof refreshUserToggleLabel === "function") refreshUserToggleLabel();
         // D-DAY 배지도 지금 언어(KO: 종료/D-DAY/D-N · JA: 終了/今日開催/D-N)로 다시 칠한다
         if (typeof refreshDday === "function") refreshDday();
+        // 시작 시각 카운트다운 배지도 지금 언어(KO/JA)로 다시 칠한다
+        if (typeof refreshCountdown === "function") refreshCountdown();
         // 모바일 필터 UI(요약 바·필·활성 칩·시트)도 지금 언어로 다시 그린다
         if (typeof refreshFilterUiLang === "function") refreshFilterUiLang();
       }

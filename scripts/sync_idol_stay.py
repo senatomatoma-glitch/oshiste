@@ -4598,6 +4598,27 @@ def date_label_html(label: str) -> str:
     return '<span class="nw">%s</span>' % esc(s)
 
 
+_CLOCK_TEXT_RE = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
+
+
+def render_time_chip_html(time_ko: str, time_ja: str) -> str:
+    """접힌 카드 날짜 옆 시간 칩 — 시각(HH:MM)이 든 시간 문구만 싣는다(상세를 펼치지 않아도 보이게).
+
+    예: 'START 10:15' · 'OPEN 10:30 / START 11:00' · '11:00–21:00' · '토 17:00 / 일 16:00'
+    '공식 스케줄 확인' 같은 안내 문구·빈 값에는 칩을 띄우지 않는다.
+    """
+    ko = str(time_ko or "").strip()
+    ja = str(time_ja or "").strip()
+    if not (_CLOCK_TEXT_RE.search(ko) or _CLOCK_TEXT_RE.search(ja)):
+        return ""
+    if not ko:
+        ko = ja
+    if not ja:
+        ja = ko
+    return ('<span class="time-chip" data-ko="%s" data-ja="%s">%s</span>'
+            % (esc(ko), esc(ja), esc(ko)))
+
+
 # --------------------------------------------------------------------------- 캘린더 저장 (카드별 .ics 데이터)
 
 _ICS_DEFAULT_MINUTES = 120
@@ -4920,6 +4941,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     stay_ja = "%s → %s（%d泊・大人2名基本）" % (ci.isoformat(), co.isoformat(), nights)
 
     time_ko, time_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
+    time_chip = render_time_chip_html(time_ko, time_ja)
+    t0_clock = event_start_clock(ev)
+    t1_clock = _explicit_end_clock(ev)
     note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote", ja=_ev_ja(ev, "ticketNoteJa"))
     is_korea = _is_korea_event(ev)
     if is_korea:
@@ -4982,7 +5006,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
                'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
 
-    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
+    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-t0="%(t0)s" data-t1="%(t1)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
           <div class="ticket-row-top">
             <div class="tags">
@@ -4994,9 +5018,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
           </div>
           <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>%(tour_line)s
           <div class="meta-grid">
-            <div class="meta-item">
+            <div class="meta-item date-item">
               <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono">%(date_label)s</div>
+              <div class="meta-val mono">%(date_label)s</div>%(time_chip)s<span class="cd-badge" hidden></span>
             </div>
             <div class="meta-item">
               <div class="meta-lbl">장소</div>
@@ -5042,6 +5066,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "month": esc(str(ev.get("start") or "")[:7]),
         "start": esc(ev.get("start") or ""),
         "end": esc(ev.get("end") or ev.get("start") or ""),
+        "t0": esc(t0_clock),
+        "t1": esc(t1_clock),
+        "time_chip": time_chip,
         "ics_start": ics_values["ics_start"],
         "ics_end": ics_values["ics_end"],
         "ics_allday": ics_values["ics_allday"],
@@ -5718,19 +5745,47 @@ def _finalize_ticket_sales(sales, now):
         return [dict(s) for s in (sales or []) if isinstance(s, dict)]
 
 
+_LIST_SORT_MISSING_CLOCK = "99:99"
+
+
+def event_start_clock(ev: dict) -> str:
+    """카드 시작 시각 'HH:MM' — startTime → openTime → time/timeText 의 START·開演 → 첫 HH:MM.
+
+    시각 단서가 없으면 빈 문자열(추정하지 않는다). 플래너 색인의 t0·카드 data-t0 와 같은 값이다.
+    """
+    if not isinstance(ev, dict):
+        return ""
+    t0 = str(ev.get("t0") or "").strip()
+    m = _ICS_HHMM_EXACT.match(t0)
+    if m:
+        clock = _ics_clock(m.group(1), m.group(2))
+        if clock:
+            return clock
+    st, _en, allday = ics_clock_range(ev)
+    if st and not allday:
+        return st
+    return ""
+
+
 def event_list_sort_key(ev: dict):
-    """목록 카드 정렬 키 — 지하 아이돌(cat == "chika") 먼저, 그 안에서도 start 오름차순(동률 id 순)."""
+    """목록 카드 정렬 키 — 지하 아이돌(cat == "chika") 먼저 → start 오름차순 → 시작 시각 빠른 순 → id 순.
+
+    2026-12-27 세나님 지시 "카드 순서도 날짜 그리고 빠른 시간 순서 대로 카드 순서 바꿔줘":
+    같은 날이면 시작 시각(t0)이 빠른 카드가 먼저 온다. 시작 시각이 없는 카드는 그날 맨 뒤("99:99").
+    """
     ev = ev if isinstance(ev, dict) else {}
+    clock = event_start_clock(ev) or _LIST_SORT_MISSING_CLOCK
     return (0 if str(ev.get("cat") or "") == "chika" else 1,
-            str(ev.get("start") or ""), str(ev.get("id") or ""))
+            str(ev.get("start") or ""), clock, str(ev.get("id") or ""))
 
 
 def sort_events_for_list(events: list) -> list:
     """idol-stay 목록 카드·플래너 색인·빈방 JSON 공통 순서.
 
-    2026-12-27 세나님 지시 "지하, 지하 아이돌 걸 먼저 제일 위로 올리자":
-    cat == "chika" 가 상위 → 그 안에서 start 오름차순(동률 id 순), 나머지 카테고리도 같은 기준.
-    필터·건수 집계는 카드 순서와 무관하게 그대로 동작한다.
+    2026-12-27 세나님 지시 "지하, 지하 아이돌 걸 먼저 제일 위로 올리자" +
+    "카드 순서도 날짜 그리고 빠른 시간 순서 대로 카드 순서 바꿔줘":
+    cat == "chika" 가 상위 → 그 안에서 start 오름차순 → 시작 시각(t0) 빠른 순 → id 순.
+    나머지 카테고리도 같은 기준. 필터·건수 집계는 카드 순서와 무관하게 그대로 동작한다.
     """
     return sorted([e for e in (events or []) if isinstance(e, dict)], key=event_list_sort_key)
 

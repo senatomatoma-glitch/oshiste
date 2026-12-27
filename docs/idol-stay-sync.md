@@ -121,6 +121,17 @@
   오늘은 `D-DAY`(KO)/`今日開催`(JA), 다일 공연은 `진행 중`/`開催中`, 앞으로는 `D-N`(14일 이내 `.soon`)으로
   바뀌고 자정(JST)·탭 복귀·포커스 때 다시 칠한다. `data-end-date` 가 없는 단발 공연은 `data-date`(없으면 `data-start`)로 계산한다.
   언어 전환(`applyLang`) 끝에서도 `refreshDday()` 를 다시 부른다.
+- **목록 카드 순서**: 지하 아이돌(`cat == "chika"`)이 맨 위 → 그 안에서도 날짜(`start`) 오름차순 →
+  시작 시각(`t0`, 없으면 `99:99`) 오름차순 → `id` 순(`event_list_sort_key` · `sort_events_for_list`).
+  `idol-stay.html` 카드 DOM · `data/idol_planner_events.json` · `data/idol_availability.json` 이 같은 순서다.
+  시작 시각은 `event_start_clock()` — `startTime` → `openTime` → `time`/`timeText` 의 `START`·`開演` → 첫 `HH:MM`.
+- **접힌 카드 시간 칩**: 상세를 펼치지 않아도 날짜 옆에 시간 문구(`timeKo`/`timeJa`)가 `.time-chip` 으로 보인다
+  (`render_time_chip_html`). 시각(`HH:MM`)이 든 문구만 — '공식 스케줄 확인' 같은 안내문·빈 값에는 칩을 띄우지 않는다.
+  카드 `article` 의 `data-t0`(시작 시각) · `data-t1`(데이터에 직접 적힌 종료 시각만)은 아래 카운트다운이 읽는다.
+- **실시간 카운트다운 배지(클라이언트, JST)**: `data-t0` 가 있는 카드만, 60초마다(`scheduleCountdownTick`) 다시 그린다
+  (`refreshCountdown` · `liveCountdownLabel` · `jstClockMs`). 시작 전 72시간 이내 `⏰ 1시간 12분 후 시작` / `⏰ 開始まで 1時間12分`
+  (`⏰ 1일 5시간 후` / `⏰ あと 1日5時間`), 시작 시각이 지나고 끝나기 전(당일 t1 또는 시작+2시간·당일 23:59, 다일은 마지막 날까지)
+  `🎵 진행 중` / `🎵 開催中`, 그 밖은 `hidden`. `data-t0` 가 없으면 추정하지 않고 아무것도 띄우지 않는다.
 - **공유 썸네일 · JSON-LD**: 모든 공개 페이지의 `og:image`/`twitter:image`는 `assets/og-image.png`(1200×630) 하나로 통일한다.
   `idol-stay.html` 은 `WebSite` + 대표 대형 공연 `MusicEvent` 최대 10건, `top.html` 은 `MusicEvent` 10건 `ItemList` 를
   `render_page`·`update_static_jsonld` 가 실제 데이터로 생성한다. `venues.html` 은 회장 20곳 `EventVenue` `ItemList`
