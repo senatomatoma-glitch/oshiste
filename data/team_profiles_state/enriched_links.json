@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T22:26:59+09:00",
+ "generatedAt": "2026-12-27T22:36:16+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 4500,
+  "teamsTotal": 4511,
   "alreadyProfiled": 957,
-  "blank": 3543,
+  "blank": 3554,
   "matchedExact": 67,
   "ambiguous": 1,
-  "nameOnlyNoLinks": 692,
-  "noMatch": 2783
+  "nameOnlyNoLinks": 693,
+  "noMatch": 2793
  },
  "matches": [
   {
@@ -1486,6 +1486,8 @@
   "hakanai",
   "syqsyq",
   "vVibe!",
+  "きゅんと♡大本命",
+  "センチメンタル喫茶",
   "メノニューイヤー",
   "ラストブルー",
   "=LOVE",
@@ -1500,16 +1502,15 @@
   "MiX BeRRY",
   "NORMiL",
   "YOTAKA",
-  "きゅんと♡大本命",
   "ウザ好き！",
   "スリジエ",
-  "センチメンタル喫茶",
   "ブルベア",
   "僕と契約してライヴ信者になってよ。",
   "太陽と踊れ月夜に唄え",
   "有頂天メリー！",
   "ADMIRAL×BANQUET",
   "Connect Call",
+  "KATACOTO＊BANK",
   "Melty BeaR",
   "SUPER REPLiCA",
   "WONDER STORY",
@@ -1535,7 +1536,6 @@
   "FRESH CHARM",
   "HYOS1N",
   "KACHIDOKI",
-  "KATACOTO＊BANK",
   "MixVeil",
   "PEDIOPHOBIA",
   "PIAGRIM",
@@ -2088,6 +2088,7 @@
   "和泉きみえ",
   "和田輪",
   "四葉あみ",
+  "坂本夏海",
   "城田ゆりあ",
   "夜が明ければ",
   "夜明けの一番星",
