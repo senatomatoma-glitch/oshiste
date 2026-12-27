@@ -3,7 +3,7 @@
 2026-12-28 세나님 지시("오시스테에 아이돌 관련 뉴스를 붙여라 · 기본적으로 시스템도 토큰 0으로 운영").
 `scripts/fetch_idol_news.py` 가 공개 RSS/Atom 피드만 읽어 `data/idol_news.json` 을 만들고,
 `.github/workflows/update-idol-news.yml` 이 3시간마다(`cron: 0 */3 * * *`) 돌린다.
-LLM 요약·번역·유료 API 없음. 기사 제목·요약은 일본어 원문 그대로 보여 준다.
+LLM 요약·번역·유료 API 없음. 소스는 실측 200 OK 인 8곳. 기사 제목·요약은 일본어 원문 그대로 보여 준다.
 
 ## 소스 (정식 공개 RSS/Atom 만 · 2026-12-28 robots.txt/공개 여부 확인)
 
@@ -17,7 +17,7 @@ LLM 요약·번역·유료 API 없음. 기사 제목·요약은 일본어 원문
 | エンタメラッシュ | `https://entamerush.jp/feed/` | 엔터 PR(일반) | WordPress 공개 피드 |
 | ザ・テレビジョン | `https://www.tvlife.jp/feed` | TV(일반) | WordPress 공개 피드 |
 | MusicVoice | `https://www.musicvoice.jp/feed/` | 음악(일반) | WordPress 공개 피드 |
-| 音楽ナタリー | `https://natalie.mu/music/news.rss` | 음악(일반) | 공개 RSS 주소. 해외 IP 에서 AWS WAF `Human Verification` 405 → 실패하면 이 소스만 건너뜀 |
+| 音楽ナタリー | `https://natalie.mu/music/news.rss` | 음악(일반) | 공개 RSS 주소이지만 로컬·GitHub Actions 양쪽에서 AWS WAF `Human Verification` **405** → 소스에서 제외(억지 스크래핑 없음) |
 
 - HTML 스크래핑 없음. 피드가 없거나 막힌 소스는 억지로 긁지 않고 그 소스만 건너뛴다.
 - SPICE(`spice-api.eplus.jp`)는 `robots.txt` 가 `Disallow: /` 라 넣지 않았다. まんたんウェブ는 403, ガルポ! 등은 도메인 해석 불가로 제외.

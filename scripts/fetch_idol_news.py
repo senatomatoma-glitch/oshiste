@@ -23,8 +23,8 @@
   エンタメラッシュ      https://entamerush.jp/feed/            공개 WP 피드(robots 기본 허용)
   ザ・テレビジョン      https://www.tvlife.jp/feed             공개 WP 피드(robots 기본 허용)
   MusicVoice          https://www.musicvoice.jp/feed/        공개 WP 피드(robots 기본 허용)
-  音楽ナタリー          https://natalie.mu/music/news.rss      공개 RSS 주소이지만 해외 IP 에서 AWS WAF(Human Verification)
-                                                            405 이 나올 수 있음 → 실패하면 이 소스만 건너뛴다.
+  (音楽ナタリー https://natalie.mu/music/news.rss 는 공개 RSS 주소이지만 2026-12-28 확인 당시
+   로컬·GitHub Actions 양쪽에서 AWS WAF Human Verification 405 로 막혀 소스에서 뺐다.)
 
 환경변수
   IDOL_NEWS_LIMIT   유지할 최대 기사 수(기본 150)
@@ -60,11 +60,11 @@ SUMMARY_LIMIT = 140
 TIMEOUT = 20
 
 # 소스 표 — kind="general" 은 제목에 아이돌 키워드(또는 팀명)가 있을 때만 싣는다.
+# (전부 2026-12-28 실측 200 OK · 위 robots.txt 확인 완료)
 SOURCES = (
     {"key": "idolreport", "name": "IDOL REPORT.com", "url": "https://idol-report.com/feed/", "kind": "idol"},
     {"key": "girlstokku", "name": "GIRLS特区!!", "url": "https://www.girlstokku.jp/rss.xml", "kind": "idol"},
     {"key": "girlsnews", "name": "GirlsNews", "url": "https://girlsnews.tv/feed/", "kind": "general"},
-    {"key": "natalie", "name": "音楽ナタリー", "url": "https://natalie.mu/music/news.rss", "kind": "general"},
     {"key": "oricon", "name": "ORICON NEWS", "url": "https://assets.wor.jp/rss/rdf/oricon/entertainment.rdf",
      "kind": "general"},
     {"key": "barks", "name": "BARKS", "url": "https://barks.jp/feed/", "kind": "general"},
