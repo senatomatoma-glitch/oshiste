@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T15:06:50+09:00",
+ "generatedAt": "2026-12-27T15:14:41+09:00",
  "today": "2026-12-27",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -357,7 +357,30 @@
    "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20RING%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://idolgenba.com/events/aaf97e7a-0f97-4807-a5fc-5c6e26f1eadb",
    "ticketUrl": "https://ticketdive.com/event/PrismPrince1229",
-   "walkIn": "unknown",
+   "ticketSales": [
+    {
+     "labelKo": "S티켓 추첨",
+     "labelJa": "Sチケット抽選",
+     "kind": "lottery",
+     "start": "2026-10-18T22:00+09:00",
+     "end": "2026-10-20T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "A티켓 선착",
+     "labelJa": "Aチケット先着",
+     "kind": "first",
+     "start": "2026-10-21T22:00+09:00",
+     "end": "2026-12-29T13:00+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "validFrom": "2026-10-21",
+   "saleStart": "2026-10-18T22:00+09:00",
+   "saleEnd": "2026-12-29T13:00+09:00",
    "mergedIds": [
     "portal-idol-351fa87a75"
    ]
@@ -413,6 +436,36 @@
    "mergedIds": [
     "portal-idol-a60c94e3a6"
    ],
+   "teamProfile": {
+    "photo": "assets/teams/kiko.webp",
+    "bioJa": "KIKOは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
+    "members": [
+     {
+      "name": "ミカゲ ナギ",
+      "nameKo": "미카게 나기",
+      "photo": "assets/teams/kiko-m1.webp",
+      "xUrl": "https://x.com/KIKO_nagi"
+     },
+     {
+      "name": "アタフタ ユメナ",
+      "nameKo": "아타후타 유메나",
+      "photo": "assets/teams/kiko-m2.webp",
+      "xUrl": "https://x.com/KIKO_yumena"
+     },
+     {
+      "name": "チャン バク",
+      "nameKo": "찬 바쿠",
+      "photo": "assets/teams/kiko-m3.webp",
+      "xUrl": "https://x.com/KIKO_baku"
+     },
+     {
+      "name": "ツムギ ルリ",
+      "nameKo": "츠무기 루리",
+      "photo": "assets/teams/kiko-m4.webp",
+      "xUrl": "https://x.com/KIKO_ruri"
+     }
+    ]
+   },
    "video": {
     "url": "https://www.youtube.com/watch?v=jIRphbfw09g",
     "videoKind": "official_mv",
@@ -1522,7 +1575,43 @@
    "walkIn": "unknown",
    "mergedIds": [
     "portal-tick-ee8401c31a"
-   ]
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/japanarizm.webp",
+    "bioJa": "JAPANARIZMは東京都を拠点に活動するアイドルグループ。ひとことで言うと「楽しい元気」。現在5人で活動中。",
+    "members": [
+     {
+      "name": "熊田なつ",
+      "nameKo": "쿠마타나츠",
+      "photo": "assets/teams/japanarizm-m1.webp",
+      "xUrl": "https://x.com/natsu_japanari"
+     },
+     {
+      "name": "佐藤絵里香",
+      "nameKo": "사토에리카",
+      "photo": "assets/teams/japanarizm-m2.webp",
+      "xUrl": "https://x.com/Erika_JAPANARI"
+     },
+     {
+      "name": "七瀬りお",
+      "nameKo": "시치세리오",
+      "photo": "assets/teams/japanarizm-m3.webp",
+      "xUrl": "https://x.com/Rio_JAPANARI"
+     },
+     {
+      "name": "代永雪菜",
+      "nameKo": "요나가유키나",
+      "photo": "assets/teams/japanarizm-m4.webp",
+      "xUrl": "https://x.com/Yukina_JAPANARI"
+     },
+     {
+      "name": "成瀬かのん",
+      "nameKo": "나루세카논",
+      "photo": "assets/teams/japanarizm-m5.webp",
+      "xUrl": "https://x.com/Kanon_JAPANARI"
+     }
+    ]
+   }
   },
   {
    "id": "portal-tick-2e059c3130",
@@ -1548,7 +1637,61 @@
    "walkIn": "unknown",
    "mergedIds": [
     "portal-tick-2e059c3130"
-   ]
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/polarismile0530.webp",
+    "bioJa": "ポラリスマイルは2025年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「笑顔王道系宇宙」。現在8人で活動中。",
+    "members": [
+     {
+      "name": "七瀬美羽",
+      "nameKo": "시치세미와",
+      "photo": "assets/teams/polarismile0530-m1.webp",
+      "xUrl": "https://x.com/miu_n_pls"
+     },
+     {
+      "name": "川崎碧海",
+      "nameKo": "가와사키헤키우미",
+      "photo": "assets/teams/polarismile0530-m2.webp",
+      "xUrl": "https://x.com/ami_k_pls"
+     },
+     {
+      "name": "山田まひろ",
+      "nameKo": "야마다마히로",
+      "photo": "assets/teams/polarismile0530-m3.webp",
+      "xUrl": "https://x.com/mahiro_y_pls"
+     },
+     {
+      "name": "柳川みあ",
+      "nameKo": "야나가와미아",
+      "photo": "assets/teams/polarismile0530-m4.webp",
+      "xUrl": "https://x.com/mia_y__pls"
+     },
+     {
+      "name": "彩良菜月",
+      "nameKo": "사이료나가츠",
+      "photo": "assets/teams/polarismile0530-m5.webp",
+      "xUrl": "https://x.com/natsuki_s_pls"
+     },
+     {
+      "name": "愛月れな",
+      "nameKo": "아이가츠레나",
+      "photo": "assets/teams/polarismile0530-m6.webp",
+      "xUrl": "https://x.com/rena_a___pls"
+     },
+     {
+      "name": "綾瀬ねね",
+      "nameKo": "아야세네네",
+      "photo": "assets/teams/polarismile0530-m7.webp",
+      "xUrl": "https://x.com/nene_a___pls"
+     },
+     {
+      "name": "大場結女",
+      "nameKo": "오바유메",
+      "photo": "assets/teams/polarismile0530-m8.webp",
+      "xUrl": "https://x.com/yume_o__pls"
+     }
+    ]
+   }
   },
   {
    "id": "portal-tick-c3985a16da",
@@ -1626,7 +1769,43 @@
    "walkIn": "unknown",
    "mergedIds": [
     "portal-tick-e057402457"
-   ]
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/melodyshigh.webp",
+    "bioJa": "Melodys Highは2025年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在5人で活動中。",
+    "members": [
+     {
+      "name": "愛葉はる",
+      "nameKo": "아이하하루",
+      "photo": "assets/teams/melodyshigh-m1.webp",
+      "xUrl": "https://x.com/haru_mh1127"
+     },
+     {
+      "name": "麻倉えいみ",
+      "nameKo": "아사쿠라에이미",
+      "photo": "assets/teams/melodyshigh-m2.webp",
+      "xUrl": "https://x.com/eimi_mh1209"
+     },
+     {
+      "name": "青羽ひかる",
+      "nameKo": "아오바히카루",
+      "photo": "assets/teams/melodyshigh-m3.webp",
+      "xUrl": "https://x.com/hikaru_mh0822"
+     },
+     {
+      "name": "越智あいり",
+      "nameKo": "에츠사토루아이리",
+      "photo": "assets/teams/melodyshigh-m4.webp",
+      "xUrl": "https://x.com/airi_mh0910"
+     },
+     {
+      "name": "みさきのあ",
+      "nameKo": "미사키노아",
+      "photo": "assets/teams/melodyshigh-m5.webp",
+      "xUrl": "https://x.com/noa_mh0407"
+     }
+    ]
+   }
   },
   {
    "id": "portal-tick-b19d99a523",
