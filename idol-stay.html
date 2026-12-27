@@ -1454,8 +1454,12 @@
     .search-box::before { content: ""; position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6B70' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
     .search-box input { min-height: 44px; height: 44px; padding: 0 40px 0 38px; border-radius: 14px; font-size: 13.5px; }
     .search-clear { right: 2px; width: 40px; height: 40px; }
-    .pill-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
-    .pill-row { gap: 3px; row-gap: 4px; flex-wrap: wrap; }
+    /* 모바일 필터 2줄: 윗줄 = 원탭 프리셋 칩 2개(오사카·도쿄), 아랫줄 = 드롭다운 필 4개(地域·形式·時期·詳細) 한 줄 */
+    .pill-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
+    .pill-presets { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .pill-presets .pill.preset { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; }
+    .pill-dropdowns { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; min-width: 0; }
+    .pill .chip-lbl { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .pill { flex: 0 1 auto; min-width: 0; height: 32px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; cursor: pointer; }
     .pill .pk { font-size: 9px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
     html[data-lang="ja"] .pill { font-size: 11px; padding: 0 7px; }
@@ -1468,9 +1472,16 @@
     .pill.on .caret { color: var(--accent-strong); }
     .pill:active { transform: scale(0.96); }
     .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pill.more { margin-left: auto; flex: 0 0 auto; }
-    /* 좁은 화면에서도 地域·形式·時期 필이 말줄임으로 잘리지 않도록 줄어들지 않고, 정말 넘칠 때만 다음 줄로 내려간다 */
-    .pill-row .pill:not(.more) { flex: 0 0 auto; }
+    /* 드롭다운 필 4개가 한 줄을 고르게 채운다 — 詳細 혼자 아랫줄로 떨어지지 않고, 긴 값은 말줄임 */
+    .pill.more { margin-left: 0; flex: 1 1 auto; justify-content: center; }
+    .pill-row .pill { flex: 1 1 auto; justify-content: center; min-width: 0; }
+    @media (max-width: 599.98px) {
+      .pill-dropdowns .pill { padding: 0 6px; gap: 2px; font-size: 11px; }
+      html[data-lang="ja"] .pill-dropdowns .pill { padding: 0 6px; font-size: 10.5px; }
+      .pill-dropdowns .pk { font-size: 8.5px; }
+      .pill-dropdowns .caret { width: 8px; height: 8px; }
+      .pill-dropdowns .sliders { width: 11px; height: 11px; }
+    }
     /* 필별 전용 시트: 지역·형식·시기·상세(data-mode=region/format/period/more)는 각자 해당 그룹 하나만 보여준다 — 필 사이 중복 없음 */
     #filter-sheet[data-mode="region"] .fgroup,
     #filter-sheet[data-mode="format"] .fgroup,
@@ -1595,6 +1606,13 @@
       .controls { gap: 10px; margin-bottom: 14px; }
       .search-box input { min-height: 48px; height: 48px; font-size: 15px; }
       .pill { height: 36px; font-size: 12px; padding: 0 10px; }
+      /* 데스크톱은 한 줄 필 바 — 프리셋 2개와 드롭다운 4개가 자연 폭으로 나란히 */
+      .pill-row { flex-direction: row; align-items: center; gap: 3px; }
+      .pill-presets { flex: 0 1 auto; }
+      .pill-presets .pill.preset { flex: 0 1 auto; padding: 0 10px; }
+      .pill-dropdowns { flex: 1 1 auto; }
+      .pill-row .pill { flex: 0 0 auto; justify-content: flex-start; }
+      .pill-row .pill.more { margin-left: auto; flex: 0 0 auto; }
       .genre-strip .chip { height: 38px; min-height: 38px; font-size: 13px; padding: 0 14px; }
       .filter-sheet { left: 50%; right: auto; bottom: auto; top: 84px; width: min(560px, calc(100vw - 48px)); max-height: min(84vh, 760px); border-radius: 24px; transform: translate(-50%, -10px); box-shadow: 0 24px 60px rgba(74, 63, 68, 0.28); }
       body.sheet-open .filter-sheet { transform: translate(-50%, 0); }
@@ -1965,11 +1983,16 @@
         </div>
       </div>
       <nav class="pill-row" id="pill-row" aria-label="필터 열기">
-        <button class="pill preset" id="pill-preset-osaka-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 오사카 지하" data-ja="⚡ 今日の大阪・地下アイドル">⚡ 오늘의 오사카 지하</button>
-        <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
-        <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
-        <button class="pill" id="pill-month" type="button" data-open-sheet="period"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
-        <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <div class="pill-presets" id="pill-presets" role="group" aria-label="빠른 원탭 필터">
+          <button class="pill preset" id="pill-preset-osaka-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 오사카 지하" data-ja="⚡ 今日の大阪・地下アイドル"><span class="chip-lbl">⚡ 오늘의 오사카 지하</span></button>
+          <button class="pill preset" id="pill-preset-tokyo-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 도쿄 지하" data-ja="⚡ 今日の東京・地下アイドル"><span class="chip-lbl">⚡ 오늘의 도쿄 지하</span></button>
+        </div>
+        <div class="pill-dropdowns" id="pill-dropdowns" role="group" aria-label="상세 필터">
+          <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+          <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+          <button class="pill" id="pill-month" type="button" data-open-sheet="period"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+          <button class="pill more" id="pill-more" type="button" data-open-sheet="more"><svg class="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg><span class="pv" data-ko="자세히" data-ja="詳細">자세히</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        </div>
       </nav>
       <div class="active-strip" id="active-strip" aria-label="선택한 조건" hidden></div>
     </section>
@@ -4994,42 +5017,53 @@
       }
     }
 
-    // OSHISTE_QUICK_PRESET — 상단 원탭 프리셋 칩: 「오늘의 오사카 지하 / 今日の大阪・地下アイドル」
-    //   한 번 누르면 idol-stay.html?cat=chika&region=osaka&quick=today 와 같은 3조건이 한꺼번에 걸린다.
-    //   다시 누르면 세 조건만 해제. 다른 필터를 만지면 표시 상태(.on)는 syncPresetChip 이 맞춘다.
+    // OSHISTE_QUICK_PRESET — 상단 원탭 프리셋 칩: 「오늘의 오사카 지하 / 今日の大阪・地下アイドル」·「오늘의 도쿄 지하 / 今日の東京・地下アイドル」
+    //   한 번 누르면 idol-stay.html?cat=chika&region=osaka&quick=today (도쿄는 region=tokyo) 와 같은 3조건이 한꺼번에 걸린다.
+    //   오사카 ↔ 도쿄 칩은 서로 배타 전환(하나를 누르면 다른 쪽은 꺼짐), 같은 칩을 다시 누르면 세 조건만 해제.
+    //   다른 필터를 만지면 표시 상태(.on)는 syncPresetChip 이 맞춘다.
     function presetChipOn() {
       return activeCat === "chika" && activeRegion === "osaka" && activeQuick === "today";
     }
+    function presetChipActive(region) {
+      return activeCat === "chika" && activeRegion === region && activeQuick === "today";
+    }
     function syncPresetChip() {
-      const el = document.getElementById("pill-preset-osaka-chika-today");
-      if (!el || !el.classList) return;
-      const on = presetChipOn();
-      el.classList.toggle("on", on);
-      if (el.setAttribute) el.setAttribute("aria-pressed", on ? "true" : "false");
+      [
+        ["pill-preset-osaka-chika-today", "osaka"],
+        ["pill-preset-tokyo-chika-today", "tokyo"],
+      ].forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (!el || !el.classList) return;
+        const on = presetChipActive(pair[1]);
+        el.classList.toggle("on", on);
+        if (el.setAttribute) el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function applyPresetChip(region) {
+      const off = presetChipActive(region);
+      activeCat = off ? "all" : "chika";
+      if (region === "osaka") activeRegion = off ? "all" : "osaka";
+      else activeRegion = off ? "all" : region;
+      activeQuick = off ? "" : "today";
+      document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === activeCat));
+      document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
+      document.querySelectorAll("#quick-filters [data-quick]").forEach(c => {
+        const on = !!activeQuick && c.dataset.quick === activeQuick;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      // 지금 보는 월에 결과가 없고 다른 달에는 있으면 '전체 기간'(全期間)으로 자동 전환
+      if (activeMonth && !cards.some(card => cardMatchesFilters(card, false))
+          && cards.some(card => cardMatchesFilters(card, true))) {
+        setActiveMonth("", true);
+      }
+      syncFavsAndFilter();
     }
     {
-      const presetEl = document.getElementById("pill-preset-osaka-chika-today");
-      if (presetEl) {
-        presetEl.addEventListener("click", () => {
-          const off = presetChipOn();
-          activeCat = off ? "all" : "chika";
-          activeRegion = off ? "all" : "osaka";
-          activeQuick = off ? "" : "today";
-          document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === activeCat));
-          document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
-          document.querySelectorAll("#quick-filters [data-quick]").forEach(c => {
-            const on = !!activeQuick && c.dataset.quick === activeQuick;
-            c.classList.toggle("active", on);
-            c.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-          // 지금 보는 월에 결과가 없고 다른 달에는 있으면 '전체 기간'(全期間)으로 자동 전환
-          if (activeMonth && !cards.some(card => cardMatchesFilters(card, false))
-              && cards.some(card => cardMatchesFilters(card, true))) {
-            setActiveMonth("", true);
-          }
-          syncFavsAndFilter();
-        });
-      }
+      const osakaPresetEl = document.getElementById("pill-preset-osaka-chika-today");
+      if (osakaPresetEl) osakaPresetEl.addEventListener("click", () => applyPresetChip("osaka"));
+      const tokyoPresetEl = document.getElementById("pill-preset-tokyo-chika-today");
+      if (tokyoPresetEl) tokyoPresetEl.addEventListener("click", () => applyPresetChip("tokyo"));
     }
 
 
