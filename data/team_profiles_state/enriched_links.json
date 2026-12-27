@@ -1,21 +1,42 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T18:57:20+09:00",
+ "generatedAt": "2026-12-27T22:07:20+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 4492,
+  "teamsTotal": 4500,
   "alreadyProfiled": 957,
-  "blank": 3535,
+  "blank": 3543,
   "matchedExact": 67,
   "ambiguous": 1,
-  "nameOnlyNoLinks": 690,
-  "noMatch": 2777
+  "nameOnlyNoLinks": 692,
+  "noMatch": 2783
  },
  "matches": [
+  {
+   "name": "泡沫パーティーズ",
+   "teamKey": "泡沫パーティーズ",
+   "eventCount": 2,
+   "links": {
+    "x": "https://x.com/utapa_official",
+    "tiktok": "https://www.tiktok.com/@utapa_official"
+   },
+   "contactName": "泡沫パーティーズ",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "요코하마"
+   ],
+   "lastLive": "2026-12-06",
+   "events6m": 12,
+   "events3m": 6,
+   "evidenceUrl": "https://idolwatch.jp/group/2982",
+   "evidence": "contacts.csv 정확 매칭(팀명 '泡沫パーティーズ' → _norm_name '泡沫パーティーズ')"
+  },
   {
    "name": "DOKUDOKU",
    "teamKey": "dokudoku",
@@ -1198,27 +1219,6 @@
    "evidence": "contacts.csv 정확 매칭(팀명 '松山あおい' → _norm_name '松山あおい')"
   },
   {
-   "name": "泡沫パーティーズ",
-   "teamKey": "泡沫パーティーズ",
-   "eventCount": 1,
-   "links": {
-    "x": "https://x.com/utapa_official",
-    "tiktok": "https://www.tiktok.com/@utapa_official"
-   },
-   "contactName": "泡沫パーティーズ",
-   "contactRows": 3,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-06",
-   "events6m": 12,
-   "events3m": 6,
-   "evidenceUrl": "https://idolwatch.jp/group/2982",
-   "evidence": "contacts.csv 정확 매칭(팀명 '泡沫パーティーズ' → _norm_name '泡沫パーティーズ')"
-  },
-  {
    "name": "漆黒ノ協奏曲",
    "teamKey": "漆黒ノ協奏曲",
    "eventCount": 1,
@@ -1953,6 +1953,7 @@
   "MaoMao",
   "Mashiro Yukiya",
   "Mesia",
+  "Misty Serena",
   "My Little Devil",
   "Märmi",
   "NORÉVE",
@@ -2038,6 +2039,7 @@
   "まだ、何色でもない。",
   "みづきるな",
   "みみっchu",
+  "みれい",
   "るん",
   "れいてんご",
   "ゎんみゅー",
