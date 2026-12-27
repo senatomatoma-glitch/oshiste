@@ -243,8 +243,8 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   assert.ok(withMembers >= 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T. (+ 도쿄 확장 팀)');
   const spark = DOC.events.find((e) => e.teamKey === 'sugarspark');
   assert.equal(spark.teamProfile.members.length, 5);
-  assert.ok(spark.teamProfile.bioJa && !spark.teamProfile.bioKo);
-  assert.ok(cards[spark.id].includes('data-ko="" data-ja="'));   // JA 소개만 있는 팀은 KO 칸을 비운다
+  assert.ok(spark.teamProfile.bioJa && spark.teamProfile.bioKo);
+  assert.ok(cards[spark.id].includes('data-ko="' + spark.teamProfile.bioKo + '"'));   // 2026-12-27 KO 소개 보강
   const luv = DOC.events.find((e) => e.teamKey === 'luvhz');
   assert.equal(luv.teamProfile.members.length, 5);                  // 12/27 新멤버 みつば 포함
   assert.ok(luv.teamProfile.members.every((m) => m.photo && m.xUrl));

@@ -397,7 +397,8 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(len(spark["members"]), 5)
         self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in spark["members"]))
         self.assertIn("bioJa", spark)
-        self.assertNotIn("bioKo", spark)                     # KO 소개 없음 — 지어내지 않는다
+        # 2026-12-27 신인 프로필 보강: bioJa(공식 확인 문구)를 그대로 옮긴 KO 소개를 채웠다.
+        self.assertEqual(spark["bioKo"], "오사카를 거점으로 활동하는 5인조 아이돌 그룹.")
         self.assertTrue(spark["bioJa"].startswith("SUGAR SPARK") and HANGUL.search(spark["bioJa"]) is None)
         self.assertEqual([m["name"] for m in spark["members"]],
                          ["姫川りる", "夢ちろる", "甘追いちご", "水瀬けい", "明音りん"])
@@ -490,6 +491,20 @@ class CheckedInFileTests(unittest.TestCase):
         # 사진은 로컬 에셋으로 실제 존재
         for src in re.findall(r'class="rk-mem-photo" src="([^"]+)"', self.html):
             self.assertTrue((ROOT / src).is_file(), src)
+
+    def test_rookie_team_extraction_overrides_and_team_x(self):
+        # 2026-12-27: 제목의 LOVE OVERFLOW→Overflow, アトリエパレット→미등록 팀으로 잘못 잡힌 2건을 공식 출처로 정정.
+        by_id = {e["id"]: e for e in self.doc["events"]}
+        self.assertEqual(by_id["auto-shangrila-9867"]["team"], "ウザ好き！")
+        self.assertEqual(by_id["portal-tick-c3985a16da"]["team"], "Atelier Palette")
+        # 팀 공식 X 버튼은 teamProfile.xUrl 이 있는 카드에만 1개씩.
+        want = sum(1 for e in self.doc["events"] if (e.get("teamProfile") or {}).get("xUrl"))
+        self.assertGreaterEqual(want, 10)
+        self.assertEqual(self.html.count('class="rk-link team-x"'), want)
+        for e in self.doc["events"]:
+            x_url = (e.get("teamProfile") or {}).get("xUrl")
+            if x_url:
+                self.assertRegex(x_url, r"^https://(www\.)?(x|twitter)\.com/")
 
     def test_counts_and_required_examples(self):
         c = self.doc["counts"]

@@ -237,7 +237,8 @@ class TeamProfileMergeTests(unittest.TestCase):
         self.assertEqual(photos, sum(1 for r in mp_rows for m in r["memberProfiles"] if m.get("photo")))
         # 사진이 없는 멤버는 소수만(おちゃめぼしくん · Dolly Kiss 2명 + 2026-12-27 자동 수집분 병합 중 사진 미확보 멤버).
         # 자동 수집(sync_team_profiles)이 새 팀을 병합하면 늘 수 있으므로 상한만 둔다(추측 사진 금지 원칙은 그대로).
-        self.assertLessEqual(total - photos, 32)   # 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명)
+        # 2026-12-27 신인 수동 보강: NO SEED 7명(멤버 X 보호 계정·사진 없음) + Baby DONT Cry 4명(공식 프로필 이름만) = +11.
+        self.assertLessEqual(total - photos, 38)   # 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명) + 신인 보강 11명
 
     def test_profile_rows_are_pure_language(self):
         # 독음 미확정(天ヶ瀬りあ, 瑚々 等)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용

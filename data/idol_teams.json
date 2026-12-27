@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T22:46:13+09:00",
+ "generatedAt": "2026-12-27T23:09:55+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 4511,
@@ -26,8 +26,8 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4208,
-   "artist": 257,
+   "idol": 4209,
+   "artist": 256,
    "character": 46,
    "celebrity": 0
   },
@@ -13292,6 +13292,7 @@
    "eventCount": 10,
    "evidence": "contacts.csv 정확 매칭(팀명 'FandL' → _norm_name 'fandl')",
    "photo": "assets/teams/fandl.webp",
+   "bio": "도쿄를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '왕도계'.",
    "bioJa": "FandLは東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在7人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -15579,6 +15580,7 @@
    "eventCount": 10,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2609",
    "photo": "assets/teams/polarismile0530.webp",
+   "bio": "2025년 결성, 도쿄를 거점으로 활동하는 8인조 아이돌 그룹. 한마디로 '미소·왕도계·우주'.",
    "bioJa": "ポラリスマイルは2025年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「笑顔王道系宇宙」。現在8人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -19297,8 +19299,61 @@
     "portal"
    ],
    "eventCount": 9,
-   "evidence": "",
-   "nameKo": "우자스키！"
+   "evidence": "공식 X @uzasuki_ 프로필·2026-12-27 데뷔 포스트·고정 트윗(멤버 5명·담당컬러) · TicketDive https://ticketdive.com/event/uzasuki_debut1227 · 2026-12-25 공지: 翠野なこ 활동 사퇴 → 5인 체제",
+   "photo": "assets/teams/uzasuki.webp",
+   "bio": "「짜증날 만큼 좋아하는 건 다 너 때문!」을 내건 5인조 아이돌 그룹. 2026년 12월 27일 시모키타자와 샹그릴라에서 데뷔 라이브 'LOVE OVERFLOW'를 열었다.",
+   "bioJa": "「ウザいくらい好きなのは、全部君のせい！」を掲げる5人組アイドルグループ。2026年12月27日、下北沢シャングリラでデビューライブ「LOVE OVERFLOW」を開催。",
+   "members": [
+    "東いちか",
+    "園田あね",
+    "水瀬ひより",
+    "望月ひいろ",
+    "夢取えりな"
+   ],
+   "links": {
+    "x": "https://x.com/uzasuki_",
+    "link": "https://lit.link/uzaki_info"
+   },
+   "memberProfiles": [
+    {
+     "name": "東いちか",
+     "nameKo": "아즈마 이치카",
+     "photo": "assets/teams/uzasuki-m1.webp",
+     "xUrl": "https://x.com/ichika_uzasuki"
+    },
+    {
+     "name": "園田あね",
+     "nameKo": "소노다 아네",
+     "photo": "assets/teams/uzasuki-m2.webp",
+     "xUrl": "https://x.com/ane_uzasuki"
+    },
+    {
+     "name": "水瀬ひより",
+     "nameKo": "미나세 히요리",
+     "photo": "assets/teams/uzasuki-m3.webp",
+     "xUrl": "https://x.com/hiyori_uzasuki"
+    },
+    {
+     "name": "望月ひいろ",
+     "nameKo": "모치즈키 히이로",
+     "photo": "assets/teams/uzasuki-m4.webp",
+     "xUrl": "https://x.com/hiiro_uzasuki"
+    },
+    {
+     "name": "夢取えりな",
+     "nameKo": "유메토리 에리나",
+     "photo": "assets/teams/uzasuki-m5.webp",
+     "xUrl": "https://x.com/erina_uzasuki"
+    }
+   ],
+   "nameKo": "우자스키！",
+   "membersKo": [
+    "아즈마 이치카",
+    "소노다 아네",
+    "미나세 히요리",
+    "모치즈키 히이로",
+    "유메토리 에리나"
+   ]
   },
   {
    "name": "カイジューバイミー",
@@ -20113,6 +20168,7 @@
    "eventCount": 9,
    "evidence": "contacts.csv 정확 매칭(팀명 'ワッツ◎さーくる' → _norm_name 'ワッツさーくる')",
    "photo": "assets/teams/whatscircle.webp",
+   "bio": "2020년 결성, 오사카를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '팝·개성파·즐거움'.",
    "bioJa": "ワッツ◎さーくるは2020年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ個性派楽しい」。現在7人で活動中。",
    "base": "大阪",
    "baseKo": "오사카",
@@ -20378,6 +20434,7 @@
    "eventCount": 9,
    "evidence": "contacts.csv 정확 매칭(팀명 '大スッキ♡新党！' → _norm_name '大スッキ新党')",
    "photo": "assets/teams/daisukkiof.webp",
+   "bio": "2026년 결성, 도쿄를 거점으로 활동하는 7인조 아이돌 그룹.",
    "bioJa": "大スッキ♡新党！は2026年結成、東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -22131,6 +22188,7 @@
    "eventCount": 8,
    "evidence": "contacts.csv 정확 매칭(팀명 'KIKO' → _norm_name 'kiko')",
    "photo": "assets/teams/kiko.webp",
+   "bio": "도쿄를 거점으로 활동하는 4인조 아이돌 그룹.",
    "bioJa": "KIKOは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -27567,6 +27625,7 @@
    "eventCount": 7,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2917",
    "photo": "assets/teams/japanarizm.webp",
+   "bio": "도쿄를 거점으로 활동하는 5인조 아이돌 그룹. 한마디로 '즐겁고 기운찬'.",
    "bioJa": "JAPANARIZMは東京都を拠点に活動するアイドルグループ。ひとことで言うと「楽しい元気」。現在5人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -32993,8 +33052,70 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": "",
-   "nameKo": "하루카, 카레호"
+   "evidence": "공식 X @harukana_info 프로필·공지 · 공식 사이트 https://tambourine.co.jp/harukana/ · TicketDive https://ticketdive.com/event/harukana0108 · 小日向美海 2026-12-28 졸업(공식 X 공지)",
+   "photo": "assets/teams/harukana.webp",
+   "bio": "「그 시절의 여름이 되살아난다.」를 콘셉트로 활동하는 정통파 아이돌 그룹. 2023년 7월 프리데뷔, 그해 10월 데뷔. 2027년 1월 8일 신멤버 코하네 미오·사사키 유카를 맞이한 신멤버 공개 공연을 연다.",
+   "bioJa": "『あの頃の夏が、蘇る。』をコンセプトに活動する正統派アイドルグループ。2023年7月プレデビュー、同年10月デビュー。2027年1月8日、新メンバー小羽澪音・佐々木優香を迎えた新メンバーお披露目公演を開催。",
+   "members": [
+    "松岡光希",
+    "山下千晶",
+    "清水まつり",
+    "桜木莉子",
+    "小羽澪音",
+    "佐々木優香"
+   ],
+   "links": {
+    "x": "https://x.com/harukana_info",
+    "official": "https://tambourine.co.jp/harukana/",
+    "youtube": "https://www.youtube.com/@harukana_info"
+   },
+   "memberProfiles": [
+    {
+     "name": "松岡光希",
+     "nameKo": "마쓰오카 미쓰키",
+     "photo": "assets/teams/harukana-m1.webp",
+     "xUrl": "https://x.com/haruka_michan"
+    },
+    {
+     "name": "山下千晶",
+     "nameKo": "야마시타 치아키",
+     "photo": "assets/teams/harukana-m2.webp",
+     "xUrl": "https://x.com/harukana_chiaki"
+    },
+    {
+     "name": "清水まつり",
+     "nameKo": "시미즈 마쓰리",
+     "photo": "assets/teams/harukana-m3.webp",
+     "xUrl": "https://x.com/harukana_machan"
+    },
+    {
+     "name": "桜木莉子",
+     "nameKo": "사쿠라기 리코",
+     "photo": "assets/teams/harukana-m4.webp",
+     "xUrl": "https://x.com/haruka_riconyan"
+    },
+    {
+     "name": "小羽澪音",
+     "nameKo": "코하네 미오",
+     "photo": "assets/teams/harukana-m5.webp",
+     "xUrl": "https://x.com/harukana_mio"
+    },
+    {
+     "name": "佐々木優香",
+     "nameKo": "사사키 유카",
+     "photo": "assets/teams/harukana-m6.webp",
+     "xUrl": "https://x.com/harukana_yuuka_"
+    }
+   ],
+   "nameKo": "하루카, 카레호",
+   "membersKo": [
+    "마쓰오카 미쓰키",
+    "야마시타 치아키",
+    "시미즈 마쓰리",
+    "사쿠라기 리코",
+    "코하네 미오",
+    "사사키 유카"
+   ]
   },
   {
    "name": "露光時間",
@@ -35303,7 +35424,68 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "공식 X @sekamono 프로필·멤버 표기 · Wikipedia セカモノ(공개 X 링크·멤버) · TicketDive https://ticketdive.com/event/sekamono0115",
+   "photo": "assets/teams/sekamono.webp",
+   "bio": "「세계를 사로잡는 아이돌」을 콘셉트로 활동하는 6인조 아이돌 그룹. 2027년 1월 15일 고탄다 G3에서 새 체제 공개 라이브 'INTO THE WORLD LIVE'를 연다.",
+   "bioJa": "『世界を虜にするアイドル』をコンセプトに活動する6人組アイドルグループ。2027年1月15日、GOTANDA G3で新体制お披露目ライブ『INTO THE WORLD LIVE』を開催。",
+   "members": [
+    "音海りほ",
+    "飯塚蒔彩",
+    "恋珀まりん",
+    "輝羽さわ",
+    "小川なな",
+    "翡翠心春"
+   ],
+   "links": {
+    "x": "https://x.com/sekamono",
+    "instagram": "https://www.instagram.com/sekamono_official"
+   },
+   "memberProfiles": [
+    {
+     "name": "音海りほ",
+     "nameKo": "오토미 리호",
+     "photo": "assets/teams/sekamono-m1.webp",
+     "xUrl": "https://x.com/sekamono_riho"
+    },
+    {
+     "name": "飯塚蒔彩",
+     "nameKo": "이이즈카 마아야",
+     "photo": "assets/teams/sekamono-m2.webp",
+     "xUrl": "https://x.com/sekamono_maaya"
+    },
+    {
+     "name": "恋珀まりん",
+     "nameKo": "코하쿠 마린",
+     "photo": "assets/teams/sekamono-m3.webp",
+     "xUrl": "https://x.com/sekamono_marin"
+    },
+    {
+     "name": "輝羽さわ",
+     "nameKo": "테루하 사와",
+     "photo": "assets/teams/sekamono-m4.webp",
+     "xUrl": "https://x.com/sekamono_sawa"
+    },
+    {
+     "name": "小川なな",
+     "nameKo": "오가와 나나",
+     "photo": "assets/teams/sekamono-m5.webp",
+     "xUrl": "https://x.com/sekamono_nana"
+    },
+    {
+     "name": "翡翠心春",
+     "nameKo": "히스이 코하루",
+     "photo": "assets/teams/sekamono-m6.webp",
+     "xUrl": "https://x.com/sekamono_koharu"
+    }
+   ],
+   "membersKo": [
+    "오토미 리호",
+    "이이즈카 마아야",
+    "코하쿠 마린",
+    "테루하 사와",
+    "오가와 나나",
+    "히스이 코하루"
+   ]
   },
   {
    "name": "SKILL of light",
@@ -35830,7 +36012,92 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "공식 X @dbll_official 프로필·신멤버 발표 포스트 · 공식 사이트 https://diabell-official.com/ · 공식 팬클럽 PROFILE(9명·컬러) · TicketDive/LivePocket",
+   "photo": "assets/teams/diabell.webp",
+   "bio": "「타락한 천사들의 이야기」를 콘셉트로 활동하는 9인조 보이 아이돌 그룹. 2027년 1월 15일 신주쿠 ReNY에서 새 체제 공개 라이브 '타천식'을 연다.",
+   "bioJa": "「堕ちた天使たちの物語」をコンセプトに活動する9人組メンズアイドルグループ。2027年1月15日、新宿ReNYで新体制お披露目ライブ『堕天式』を開催。",
+   "members": [
+    "ゆり",
+    "Rim",
+    "えいじ",
+    "くれぁ",
+    "らいむ",
+    "ぜん",
+    "りゅうき",
+    "りと",
+    "たくみん"
+   ],
+   "links": {
+    "x": "https://x.com/dbll_official",
+    "official": "https://diabell-official.com/"
+   },
+   "memberProfiles": [
+    {
+     "name": "ゆり",
+     "nameKo": "유리",
+     "photo": "assets/teams/diabell-m1.webp",
+     "xUrl": "https://x.com/dbll_yuri"
+    },
+    {
+     "name": "Rim",
+     "nameKo": "림",
+     "photo": "assets/teams/diabell-m2.webp",
+     "xUrl": "https://x.com/dbll_rim"
+    },
+    {
+     "name": "えいじ",
+     "nameKo": "에이지",
+     "photo": "assets/teams/diabell-m3.webp",
+     "xUrl": "https://x.com/dbll_eiji"
+    },
+    {
+     "name": "くれぁ",
+     "nameKo": "쿠레아",
+     "photo": "assets/teams/diabell-m4.webp",
+     "xUrl": "https://x.com/dbll_kurex"
+    },
+    {
+     "name": "らいむ",
+     "nameKo": "라이무",
+     "photo": "assets/teams/diabell-m5.webp",
+     "xUrl": "https://x.com/dbll_rhyme"
+    },
+    {
+     "name": "ぜん",
+     "nameKo": "젠",
+     "photo": "assets/teams/diabell-m6.webp",
+     "xUrl": "https://x.com/dbll_zen"
+    },
+    {
+     "name": "りゅうき",
+     "nameKo": "류키",
+     "photo": "assets/teams/diabell-m7.webp",
+     "xUrl": "https://x.com/dbll_ryuki"
+    },
+    {
+     "name": "りと",
+     "nameKo": "리토",
+     "photo": "assets/teams/diabell-m8.webp",
+     "xUrl": "https://x.com/dbll_rito"
+    },
+    {
+     "name": "たくみん",
+     "nameKo": "다쿠민",
+     "photo": "assets/teams/diabell-m9.webp",
+     "xUrl": "https://x.com/dbll_takumin"
+    }
+   ],
+   "membersKo": [
+    "유리",
+    "림",
+    "에이지",
+    "쿠레아",
+    "라이무",
+    "젠",
+    "류키",
+    "리토",
+    "다쿠민"
+   ]
   },
   {
    "name": "jamstep",
@@ -40146,6 +40413,7 @@
    "eventCount": 5,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2286",
    "photo": "assets/teams/melodyshigh.webp",
+   "bio": "2025년 결성, 도쿄를 거점으로 활동하는 5인조 아이돌 그룹. 한마디로 '왕도계'.",
    "bioJa": "Melodys Highは2025年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在5人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -41184,6 +41452,7 @@
    "eventCount": 5,
    "evidence": "contacts.csv 정확 매칭(팀명 'SUGAR SPARK' → _norm_name 'sugarspark') · idolwatch 프로필 https://idolwatch.jp/group/118680 · 공식 사이트 https://lit.link/sugarspark",
    "photo": "assets/teams/sugarspark.webp",
+   "bio": "오사카를 거점으로 활동하는 5인조 아이돌 그룹.",
    "bioJa": "SUGAR SPARKは大阪府を拠点に活動するアイドルグループ。現在5人で活動中。",
    "base": "大阪",
    "baseKo": "오사카",
@@ -41253,6 +41522,7 @@
    "eventCount": 5,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/82008 · 공식 사이트 https://lit.link/sugarvegadotcom",
    "photo": "assets/teams/sugarvegacom.webp",
+   "bio": "도쿄를 거점으로 활동하는 6인조 아이돌 그룹.",
    "bioJa": "SUGAR☆VEGA.comは東京都を拠点に活動するアイドルグループ。現在6人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
@@ -54681,13 +54951,90 @@
    "gender": null,
    "category": "underground",
    "genres": [],
-   "target_type": "artist",
+   "target_type": "idol",
    "sources": [
     "curated",
     "portal"
    ],
    "eventCount": 3,
-   "evidence": ""
+   "evidence": "공식 X @CHEERiUMstaff 프로필·공지 · 공식 lit.link/cheerium 멤버 목록 · Spotify O-WEST 공식 스케줄 https://shibuya-o.com/west/schedule/cheerium-... · TicketDive https://ticketdive.com/event/CHEERiUM_DEBUTLIVE",
+   "photo": "assets/teams/cheerium.webp",
+   "bio": "「힘내는 모든 사람에게 응원을.」 CHEERiUM(치아리움)은 '응원'을 콘셉트로 결성된 8인조 아이돌 그룹. 2027년 1월 6일 Spotify O-WEST에서 데뷔 라이브를 연다.",
+   "bioJa": "「頑張るすべての人に、エールを。」CHEERiUM（チアリウム）は「応援」をコンセプトに結成された8人組アイドルグループ。2027年1月6日、Spotify O-WESTでデビューライブ「私たち、CHEERiUMです!」を開催。",
+   "members": [
+    "音咲あやね",
+    "羽瀬ゆか",
+    "蒼羽りる",
+    "椎名しずく",
+    "桃月りこ",
+    "神田はな",
+    "紺野ありす",
+    "星夏あめり"
+   ],
+   "links": {
+    "x": "https://x.com/CHEERiUMstaff",
+    "link": "https://lit.link/cheerium"
+   },
+   "memberProfiles": [
+    {
+     "name": "音咲あやね",
+     "nameKo": "오토사키 아야네",
+     "photo": "assets/teams/cheerium-m1.webp",
+     "xUrl": "https://x.com/AYANE_CHEERiUM"
+    },
+    {
+     "name": "羽瀬ゆか",
+     "nameKo": "하세 유카",
+     "photo": "assets/teams/cheerium-m2.webp",
+     "xUrl": "https://x.com/YUKA_CHEERiUM"
+    },
+    {
+     "name": "蒼羽りる",
+     "nameKo": "아오하네 리루",
+     "photo": "assets/teams/cheerium-m3.webp",
+     "xUrl": "https://x.com/RIRU_CHEERiUM"
+    },
+    {
+     "name": "椎名しずく",
+     "nameKo": "시이나 시즈쿠",
+     "photo": "assets/teams/cheerium-m4.webp",
+     "xUrl": "https://x.com/SIZUKU_CHEERiUM"
+    },
+    {
+     "name": "桃月りこ",
+     "nameKo": "모모즈키 리코",
+     "photo": "assets/teams/cheerium-m5.webp",
+     "xUrl": "https://x.com/RIKO_CHEERiUM"
+    },
+    {
+     "name": "神田はな",
+     "nameKo": "간다 하나",
+     "photo": "assets/teams/cheerium-m6.webp",
+     "xUrl": "https://x.com/HANA_CHEERiUM"
+    },
+    {
+     "name": "紺野ありす",
+     "nameKo": "곤노 아리스",
+     "photo": "assets/teams/cheerium-m7.webp",
+     "xUrl": "https://x.com/ALICE_CHEERiUM"
+    },
+    {
+     "name": "星夏あめり",
+     "nameKo": "호시나쓰 아메리",
+     "photo": "assets/teams/cheerium-m8.webp",
+     "xUrl": "https://x.com/AMERI_CHEERiUM"
+    }
+   ],
+   "membersKo": [
+    "오토사키 아야네",
+    "하세 유카",
+    "아오하네 리루",
+    "시이나 시즈쿠",
+    "모모즈키 리코",
+    "간다 하나",
+    "곤노 아리스",
+    "호시나쓰 아메리"
+   ]
   },
   {
    "name": "CHICKEN BLOW THE IDOL",
@@ -59740,8 +60087,60 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "",
-   "nameKo": "세츠나∞렌사"
+   "evidence": "공식 X @setsuna_staff · TicketDive https://ticketdive.com/event/setsuna_debutLIVE · 아이돌현장 프로필(5명·컬러) · 멤버 X 프로필",
+   "photo": "assets/teams/setsunarensa.webp",
+   "bio": "「그 순간을, 다시 한번.」을 내건 5인조 아이돌 그룹. 2027년 1월 14일 MARQUEE Fes Vol.188에서 프리데뷔, 1월 18일 에비스 LIQUIDROOM에서 단독 데뷔 공연 '시작의 종'을 연다.",
+   "bioJa": "「あの瞬間を、もう一度。」を掲げる5人組アイドルグループ。2027年1月14日にMARQUEE祭 Vol.188でプレデビュー、1月18日、恵比寿LIQUIDROOMで単独デビュー公演『はじまりの鐘』を開催。",
+   "members": [
+    "桜ちい",
+    "夢未明日香",
+    "心花おと",
+    "桃羽初季",
+    "朝陽あいか"
+   ],
+   "links": {
+    "x": "https://x.com/setsuna_staff"
+   },
+   "memberProfiles": [
+    {
+     "name": "桜ちい",
+     "nameKo": "사쿠라 치이",
+     "photo": "assets/teams/setsunarensa-m1.webp",
+     "xUrl": "https://x.com/chiiii_nooo"
+    },
+    {
+     "name": "夢未明日香",
+     "nameKo": "유메미 아스카",
+     "photo": "assets/teams/setsunarensa-m2.webp",
+     "xUrl": "https://x.com/asukadayou213"
+    },
+    {
+     "name": "心花おと",
+     "nameKo": "코하나 오토",
+     "photo": "assets/teams/setsunarensa-m3.webp",
+     "xUrl": "https://x.com/oto_kohana"
+    },
+    {
+     "name": "桃羽初季",
+     "nameKo": "모모하 하쓰키",
+     "photo": "assets/teams/setsunarensa-m4.webp",
+     "xUrl": "https://x.com/hatsuki_0810"
+    },
+    {
+     "name": "朝陽あいか",
+     "nameKo": "아사히 아이카",
+     "photo": "assets/teams/setsunarensa-m5.webp",
+     "xUrl": "https://x.com/aika___asahi"
+    }
+   ],
+   "nameKo": "세츠나∞렌사",
+   "membersKo": [
+    "사쿠라 치이",
+    "유메미 아스카",
+    "코하나 오토",
+    "모모하 하쓰키",
+    "아사히 아이카"
+   ]
   },
   {
    "name": "セツナフロート",
@@ -63856,7 +64255,188 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": ""
+   "evidence": "공식 X @_AtelierPalette · 공식 lit.link/atelier-palette · PR TIMES(키라리에테테인먼트) 멤버 21명·요미가나 · TicketDive https://ticketdive.com/event/AtelierPalet_2027-01-29",
+   "photo": "assets/teams/atelierpalette.webp",
+   "bio": "2027년 1월 29일 데뷔. 7인조 3개 그룹 'Sugar Lily'·'Aether Note'·'Daisy Noir' 총 21명의 아이돌 프로젝트. 시로가네타카와 SELENE b2에서 데뷔 라이브를 연다.",
+   "bioJa": "2027年1月29日デビュー。7人組の3グループ「Sugar Lily」「Aether Note」「Daisy Noir」総勢21名によるアイドルプロジェクト。「きっと見つかる、あなただけの『色』」を掲げ、白金高輪SELENE b2でデビューライブを開催。",
+   "members": [
+    "新井累那",
+    "桃瀬おうか",
+    "甘音なつみ",
+    "月城優愛",
+    "夢咲もあ",
+    "白鳥沙凪乃",
+    "猫宮あいか",
+    "宮園結花",
+    "花守杏",
+    "星見あかり",
+    "緒川みや",
+    "藤嶋奏羽",
+    "透羽せいら",
+    "藍原紬",
+    "詩月美遥",
+    "可愛ふに",
+    "白木美羽",
+    "久遠莉子",
+    "海老野ちひろ",
+    "星名しほ",
+    "黒川莉央"
+   ],
+   "links": {
+    "x": "https://x.com/_AtelierPalette",
+    "link": "https://lit.link/atelier-palette"
+   },
+   "memberProfiles": [
+    {
+     "name": "新井累那",
+     "nameKo": "아라이 루나",
+     "photo": "assets/teams/atelierpalette-m1.webp",
+     "xUrl": "https://x.com/AP_LUNA_SL"
+    },
+    {
+     "name": "桃瀬おうか",
+     "nameKo": "모모세 오우카",
+     "photo": "assets/teams/atelierpalette-m2.webp",
+     "xUrl": "https://x.com/AP_OUKA_SL"
+    },
+    {
+     "name": "甘音なつみ",
+     "nameKo": "아마네 나쓰미",
+     "photo": "assets/teams/atelierpalette-m3.webp",
+     "xUrl": "https://x.com/AP_NATSUMI_SL"
+    },
+    {
+     "name": "月城優愛",
+     "nameKo": "쓰키시로 유아",
+     "photo": "assets/teams/atelierpalette-m4.webp",
+     "xUrl": "https://x.com/AP_YUA_SL"
+    },
+    {
+     "name": "夢咲もあ",
+     "nameKo": "유메사키 모아",
+     "photo": "assets/teams/atelierpalette-m5.webp",
+     "xUrl": "https://x.com/AP_MOA_SL"
+    },
+    {
+     "name": "白鳥沙凪乃",
+     "nameKo": "시라토리 사나노",
+     "photo": "assets/teams/atelierpalette-m6.webp",
+     "xUrl": "https://x.com/AP_SANANO_SL"
+    },
+    {
+     "name": "猫宮あいか",
+     "nameKo": "네코미야 아이카",
+     "photo": "assets/teams/atelierpalette-m7.webp",
+     "xUrl": "https://x.com/AP_AIKA_SL"
+    },
+    {
+     "name": "宮園結花",
+     "nameKo": "미야조노 유카",
+     "photo": "assets/teams/atelierpalette-m8.webp",
+     "xUrl": "https://x.com/AP_YUUKA_EN"
+    },
+    {
+     "name": "花守杏",
+     "nameKo": "하나모리 안",
+     "photo": "assets/teams/atelierpalette-m9.webp",
+     "xUrl": "https://x.com/AP_ANN_EN"
+    },
+    {
+     "name": "星見あかり",
+     "nameKo": "호시미 아카리",
+     "photo": "assets/teams/atelierpalette-m10.webp",
+     "xUrl": "https://x.com/AP_AKARI_EN"
+    },
+    {
+     "name": "緒川みや",
+     "nameKo": "오가와 미야",
+     "photo": "assets/teams/atelierpalette-m11.webp",
+     "xUrl": "https://x.com/AP_MIYA_EN"
+    },
+    {
+     "name": "藤嶋奏羽",
+     "nameKo": "후지시마 칸나",
+     "photo": "assets/teams/atelierpalette-m12.webp",
+     "xUrl": "https://x.com/AP_KANNA_EN"
+    },
+    {
+     "name": "透羽せいら",
+     "nameKo": "도와 세이라",
+     "photo": "assets/teams/atelierpalette-m13.webp",
+     "xUrl": "https://x.com/AP_SEIRA_EN"
+    },
+    {
+     "name": "藍原紬",
+     "nameKo": "이하라 쓰무기",
+     "photo": "assets/teams/atelierpalette-m14.webp",
+     "xUrl": "https://x.com/AP_TSUMUGI_EN"
+    },
+    {
+     "name": "詩月美遥",
+     "nameKo": "우타쓰키 미노리",
+     "photo": "assets/teams/atelierpalette-m15.webp",
+     "xUrl": "https://x.com/AP_MINORI_DN"
+    },
+    {
+     "name": "可愛ふに",
+     "nameKo": "가와이 후니",
+     "photo": "assets/teams/atelierpalette-m16.webp",
+     "xUrl": "https://x.com/AP_FUNI_DN"
+    },
+    {
+     "name": "白木美羽",
+     "nameKo": "시라키 미우",
+     "photo": "assets/teams/atelierpalette-m17.webp",
+     "xUrl": "https://x.com/AP_MIU_DN"
+    },
+    {
+     "name": "久遠莉子",
+     "nameKo": "구온 리코",
+     "photo": "assets/teams/atelierpalette-m18.webp",
+     "xUrl": "https://x.com/AP_RIKO_DN"
+    },
+    {
+     "name": "海老野ちひろ",
+     "nameKo": "에비노 치히로",
+     "photo": "assets/teams/atelierpalette-m19.webp",
+     "xUrl": "https://x.com/AP_CHIHIRO_DN"
+    },
+    {
+     "name": "星名しほ",
+     "nameKo": "호시나 시호",
+     "photo": "assets/teams/atelierpalette-m20.webp",
+     "xUrl": "https://x.com/AP_SHIHO_DN"
+    },
+    {
+     "name": "黒川莉央",
+     "nameKo": "구로카와 리오",
+     "photo": "assets/teams/atelierpalette-m21.webp",
+     "xUrl": "https://x.com/AP_RIO_DN"
+    }
+   ],
+   "membersKo": [
+    "아라이 루나",
+    "모모세 오우카",
+    "아마네 나쓰미",
+    "쓰키시로 유아",
+    "유메사키 모아",
+    "시라토리 사나노",
+    "네코미야 아이카",
+    "미야조노 유카",
+    "하나모리 안",
+    "호시미 아카리",
+    "오가와 미야",
+    "후지시마 칸나",
+    "도와 세이라",
+    "이하라 쓰무기",
+    "우타쓰키 미노리",
+    "가와이 후니",
+    "시라키 미우",
+    "구온 리코",
+    "에비노 치히로",
+    "호시나 시호",
+    "구로카와 리오"
+   ]
   },
   {
    "name": "Aぇ! group",
@@ -64113,7 +64693,44 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": ""
+   "evidence": "공식 사이트 https://babydontcryjapan.com/ · Warner Music Japan https://wmg.jp/babydontcry · 공식 X @BabyDONTCry_BDC · 타워레코드渋谷 이벤트 페이지",
+   "photo": "assets/teams/babydontcry.webp",
+   "bio": "PSY가 이끄는 P NATION 최초의 걸그룹. 2025년 6월 23일 한국에서 데뷔, 2027년 1월 20일 미니앨범 'DAYBREAK / Replay -Japanese ver.-'로 일본 데뷔. 이현·쿠미·미아·베니 4인조.",
+   "bioJa": "PSYが率いるP NATION初のガールズグループ。2025年6月23日に韓国でデビューし、2027年1月20日にミニアルバム『DAYBREAK / Replay -Japanese ver.-』で日本デビュー。イヒョン・クミ・ミア・ベニの4人組。",
+   "members": [
+    "イヒョン",
+    "クミ",
+    "ミア",
+    "ベニ"
+   ],
+   "links": {
+    "x": "https://x.com/BabyDONTCry_BDC",
+    "official": "https://babydontcryjapan.com/"
+   },
+   "memberProfiles": [
+    {
+     "name": "イヒョン",
+     "nameKo": "이현"
+    },
+    {
+     "name": "クミ",
+     "nameKo": "쿠미"
+    },
+    {
+     "name": "ミア",
+     "nameKo": "미아"
+    },
+    {
+     "name": "ベニ",
+     "nameKo": "베니"
+    }
+   ],
+   "membersKo": [
+    "이현",
+    "쿠미",
+    "미아",
+    "베니"
+   ]
   },
   {
    "name": "Beloved",
@@ -66391,7 +67008,69 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": ""
+   "evidence": "공식 X @noseed_info 프로필·멤버 소개(로마자 표기) · UNIT 공식 스케줄 https://www.unit-tokyo.com/schedule/15635/ · TicketDive https://ticketdive.com/event/noseeddebut",
+   "photo": "assets/teams/noseed.webp",
+   "bio": "연예 경험이 없는 7인조 아이돌 그룹. 2026년 12월 30일 다이칸야마 UNIT에서 데뷔 라이브 '처음에 시드권은 필요 없어.'를 연다.",
+   "bioJa": "芸能経験者なしの7人組アイドルグループ。2026年12月30日、代官山UNITでデビューライブ「はじまりに、シード権はいらない。」を開催。",
+   "members": [
+    "佐伯あいる",
+    "近藤香央",
+    "菅山美那",
+    "福原実初",
+    "野々莉奈",
+    "絵本さと",
+    "柳木結花"
+   ],
+   "links": {
+    "x": "https://x.com/noseed_info",
+    "link": "https://lit.link/noseed_official_sns"
+   },
+   "memberProfiles": [
+    {
+     "name": "佐伯あいる",
+     "nameKo": "사에키 아이루",
+     "xUrl": "https://x.com/airu_noseed"
+    },
+    {
+     "name": "近藤香央",
+     "nameKo": "곤도 카오",
+     "xUrl": "https://x.com/kao_noseed"
+    },
+    {
+     "name": "菅山美那",
+     "nameKo": "스가야마 미나",
+     "xUrl": "https://x.com/mina_noseed"
+    },
+    {
+     "name": "福原実初",
+     "nameKo": "후쿠하라 미우부",
+     "xUrl": "https://x.com/miubu_noseed"
+    },
+    {
+     "name": "野々莉奈",
+     "nameKo": "노노 리나",
+     "xUrl": "https://x.com/rina_noseed"
+    },
+    {
+     "name": "絵本さと",
+     "nameKo": "에모토 사토",
+     "xUrl": "https://x.com/sato_noseed"
+    },
+    {
+     "name": "柳木結花",
+     "nameKo": "야나기 유이카",
+     "xUrl": "https://x.com/yuika_noseed"
+    }
+   ],
+   "membersKo": [
+    "사에키 아이루",
+    "곤도 카오",
+    "스가야마 미나",
+    "후쿠하라 미우부",
+    "노노 리나",
+    "에모토 사토",
+    "야나기 유이카"
+   ]
   },
   {
    "name": "NOSUKE",
@@ -70661,8 +71340,36 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
-   "nameKo": "논치마"
+   "evidence": "공식 X @nonchima_3 프로필(멤버 @ 표기)·데뷔 공지 · TicketDive https://ticketdive.com/event/nonchimaDebutLive · 아이돌현장 프로필",
+   "photo": "assets/teams/nonchima.webp",
+   "bio": "논논논치(@nonnon_nonchi03)와 치마요이치마유(@CHIMAYOI_jp)의 2인조 아이돌 그룹. 2026년 10월 24일부터 프리데뷔 기간을 거쳐 2027년 1월 9일 신주쿠 motion에서 데뷔 라이브를 연다.",
+   "bioJa": "のんのんのんち（@nonnon_nonchi03）とちまよいちまゆ（@CHIMAYOI_jp）の2人組アイドルグループ。2026年10月24日からプレデビュー期間を経て、2027年1月9日に新宿motionでデビューライブを開催。",
+   "members": [
+    "のんのんのんち",
+    "ちまよいちまゆ"
+   ],
+   "links": {
+    "x": "https://x.com/nonchima_3"
+   },
+   "memberProfiles": [
+    {
+     "name": "のんのんのんち",
+     "nameKo": "논논논치",
+     "photo": "assets/teams/nonchima-m1.webp",
+     "xUrl": "https://x.com/nonnon_nonchi03"
+    },
+    {
+     "name": "ちまよいちまゆ",
+     "nameKo": "치마요이치마유",
+     "photo": "assets/teams/nonchima-m2.webp",
+     "xUrl": "https://x.com/CHIMAYOI_jp"
+    }
+   ],
+   "nameKo": "논치마",
+   "membersKo": [
+    "논논논치",
+    "치마요이치마유"
+   ]
   },
   {
    "name": "はるか(W.)",
@@ -73109,8 +73816,68 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
-   "nameKo": "후루보류무"
+   "evidence": "공식 X @fullvolume_ofc 프로필·공지 · TicketDive https://ticketdive.com/event/fullvolume_debut0103 · 멤버 X 프로필(공식 표기: 花木はなき りお·恋羽こはね るるか·南みなみ ねる)",
+   "photo": "assets/teams/fullvolume.webp",
+   "bio": "「플로어에 울려라! 우리의 전력 보이스」 매일을 힘내는 사람들을 전력으로 응원하는 기운 넘치는 왕도계 아이돌 그룹. 2027년 1월 3일 오쓰카 FUTURE에서 데뷔 라이브『첫걸음.』을 연다.",
+   "bioJa": "「フロアに響かせろ！私たちの全力ボイス」毎日を頑張る人たちを全力で応援する元気系王道アイドルグループ。2027年1月3日、大塚FUTUREでデビューライブ『はじめの一歩。』を開催。",
+   "members": [
+    "城猫みねあ",
+    "花木りお",
+    "南ねる",
+    "姫瀬めろ",
+    "藤宮すみれ",
+    "恋羽るるか"
+   ],
+   "links": {
+    "x": "https://x.com/fullvolume_ofc"
+   },
+   "memberProfiles": [
+    {
+     "name": "城猫みねあ",
+     "nameKo": "시로네코 미네아",
+     "photo": "assets/teams/fullvolume-m1.webp",
+     "xUrl": "https://x.com/minea_volume"
+    },
+    {
+     "name": "花木りお",
+     "nameKo": "하나키 리오",
+     "photo": "assets/teams/fullvolume-m2.webp",
+     "xUrl": "https://x.com/rio_volume"
+    },
+    {
+     "name": "南ねる",
+     "nameKo": "미나미 네루",
+     "photo": "assets/teams/fullvolume-m3.webp",
+     "xUrl": "https://x.com/neru_volume"
+    },
+    {
+     "name": "姫瀬めろ",
+     "nameKo": "히메세 메로",
+     "photo": "assets/teams/fullvolume-m4.webp",
+     "xUrl": "https://x.com/mero_volume"
+    },
+    {
+     "name": "藤宮すみれ",
+     "nameKo": "후지미야 스미레",
+     "photo": "assets/teams/fullvolume-m5.webp",
+     "xUrl": "https://x.com/sumire_volume"
+    },
+    {
+     "name": "恋羽るるか",
+     "nameKo": "코하네 루루카",
+     "photo": "assets/teams/fullvolume-m6.webp",
+     "xUrl": "https://x.com/ruruka_volume"
+    }
+   ],
+   "nameKo": "후루보류무",
+   "membersKo": [
+    "시로네코 미네아",
+    "하나키 리오",
+    "미나미 네루",
+    "히메세 메로",
+    "후지미야 스미레",
+    "코하네 루루카"
+   ]
   },
   {
    "name": "ブロドハイ",
@@ -81867,7 +82634,75 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "공식 X @DearTulle_of 프로필·멤버 공개 포스트 · TicketDive https://ticketdive.com/event/DearTulle_Debut · 아이돌미케! 멤버 목록",
+   "photo": "assets/teams/deartulle.webp",
+   "bio": "2027년 1월 13일 데뷔. 「귀여움을 두르고, 너와 사랑에 빠진다.」 도쿄 도내를 중심으로 활동하는 7인조 왕도계 아이돌 그룹. 2027년 1월 13일 시부야 DESEO mini에서 데뷔 라이브를 연다.",
+   "bioJa": "2027.1.13 Debut 「かわいいを纏って、君に恋する。」都内を中心に活動する7人組王道アイドルグループ。2027年1月13日、渋谷DESEO miniでデビューライブを開催。",
+   "members": [
+    "彩瀬みらい",
+    "福来なを",
+    "緋宮さくら",
+    "星那れいら",
+    "百瀬その",
+    "雛月める",
+    "神崎あいか"
+   ],
+   "links": {
+    "x": "https://x.com/DearTulle_of"
+   },
+   "memberProfiles": [
+    {
+     "name": "彩瀬みらい",
+     "nameKo": "아야세 미라이",
+     "photo": "assets/teams/deartulle-m1.webp",
+     "xUrl": "https://x.com/DearTulle_mirai"
+    },
+    {
+     "name": "福来なを",
+     "nameKo": "후쿠라이 나오",
+     "photo": "assets/teams/deartulle-m2.webp",
+     "xUrl": "https://x.com/DearTulle_nawo"
+    },
+    {
+     "name": "緋宮さくら",
+     "nameKo": "히미야 사쿠라",
+     "photo": "assets/teams/deartulle-m3.webp",
+     "xUrl": "https://x.com/DearTulle_saku"
+    },
+    {
+     "name": "星那れいら",
+     "nameKo": "호시나 레이라",
+     "photo": "assets/teams/deartulle-m4.webp",
+     "xUrl": "https://x.com/DearTulle_reira"
+    },
+    {
+     "name": "百瀬その",
+     "nameKo": "모모세 소노",
+     "photo": "assets/teams/deartulle-m5.webp",
+     "xUrl": "https://x.com/DearTulle_sono"
+    },
+    {
+     "name": "雛月める",
+     "nameKo": "히나즈키 메루",
+     "photo": "assets/teams/deartulle-m6.webp",
+     "xUrl": "https://x.com/DearTulle_meru"
+    },
+    {
+     "name": "神崎あいか",
+     "nameKo": "칸자키 아이카",
+     "photo": "assets/teams/deartulle-m7.webp",
+     "xUrl": "https://x.com/DearTulle_aika"
+    }
+   ],
+   "membersKo": [
+    "아야세 미라이",
+    "후쿠라이 나오",
+    "히미야 사쿠라",
+    "호시나 레이라",
+    "모모세 소노",
+    "히나즈키 메루",
+    "칸자키 아이카"
+   ]
   },
   {
    "name": "Dear≠Nova",
@@ -84672,7 +85507,36 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "공식 X @lalalamimimi00 프로필·멤버 표기 · Rooftop 기사(공식 콘셉트·데뷔일) · TicketDive/Eventernote",
+   "photo": "assets/teams/lastmira.webp",
+   "bio": "「인간에게 남겨진 마지막 서정적 행위.」를 콘셉트로, 춤에 특화된 2인조 아이돌 그룹. 2027년 1월 16일 아오야마 쓰키미루키미소에서 데뷔 라이브를 연다.",
+   "bioJa": "「人間に残された、最後の叙情的な営み。」をコンセプトに、踊りに特化した2人組アイドルグループ。2027年1月16日、青山 月見ル君想フでデビューライブを開催。",
+   "members": [
+    "山之口理香子",
+    "ミク"
+   ],
+   "links": {
+    "x": "https://x.com/lalalamimimi00",
+    "instagram": "https://www.instagram.com/lastmira.00/"
+   },
+   "memberProfiles": [
+    {
+     "name": "山之口理香子",
+     "nameKo": "야마노쿠치 리카코",
+     "photo": "assets/teams/lastmira-m1.webp",
+     "xUrl": "https://x.com/0oWatashi00"
+    },
+    {
+     "name": "ミク",
+     "nameKo": "미쿠",
+     "photo": "assets/teams/lastmira-m2.webp",
+     "xUrl": "https://x.com/miku_lastmira"
+    }
+   ],
+   "membersKo": [
+    "야마노쿠치 리카코",
+    "미쿠"
+   ]
   },
   {
    "name": "Laview",
@@ -87180,7 +88044,68 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "공식 X @PrincessBunnyJP 프로필·멤버 공개 · 공식 lit.link/princessbunny · TicketDive https://ticketdive.com/event/princessbunny_bakutan",
+   "photo": "assets/teams/princessbunny.webp",
+   "bio": "「최고로 귀여운 여섯 빛깔의 프린세스」 「함께 미래를 뛰어넘자?」를 내건 6인조 아이돌 그룹. 2027년 1월 16일 ESP 엔터테인먼트 도쿄 12호관에서 공개 라이브 '푱다풀!'을 연다.",
+   "bioJa": "「とびきりかわいい六色のプリンセス」「一緒に未来跳ねさせよ？」を掲げる6人組アイドルグループ。2027年1月16日、ESPエンタテインメント東京 12号館でお披露目ライブ『ぴょんだふる！』を開催。",
+   "members": [
+    "木立ふゆ",
+    "咲桜ねむり",
+    "萌月のい",
+    "実莉あや",
+    "楽夢ららの",
+    "天晴さくや"
+   ],
+   "links": {
+    "x": "https://x.com/PrincessBunnyJP",
+    "link": "https://lit.link/princessbunny"
+   },
+   "memberProfiles": [
+    {
+     "name": "木立ふゆ",
+     "nameKo": "고다치 후유",
+     "photo": "assets/teams/princessbunny-m1.webp",
+     "xUrl": "https://x.com/PB_Fuyu_"
+    },
+    {
+     "name": "咲桜ねむり",
+     "nameKo": "사쿠라 네무리",
+     "photo": "assets/teams/princessbunny-m2.webp",
+     "xUrl": "https://x.com/PB_Nemuri__"
+    },
+    {
+     "name": "萌月のい",
+     "nameKo": "호즈키 노이",
+     "photo": "assets/teams/princessbunny-m3.webp",
+     "xUrl": "https://x.com/PB_Noi_"
+    },
+    {
+     "name": "実莉あや",
+     "nameKo": "미노리 아야",
+     "photo": "assets/teams/princessbunny-m4.webp",
+     "xUrl": "https://x.com/PB_Aya_"
+    },
+    {
+     "name": "楽夢ららの",
+     "nameKo": "라무 라라노",
+     "photo": "assets/teams/princessbunny-m5.webp",
+     "xUrl": "https://x.com/PB_Rarano_"
+    },
+    {
+     "name": "天晴さくや",
+     "nameKo": "아파레 사쿠야",
+     "photo": "assets/teams/princessbunny-m6.webp",
+     "xUrl": "https://x.com/PB_Sakuya_"
+    }
+   ],
+   "membersKo": [
+    "고다치 후유",
+    "사쿠라 네무리",
+    "호즈키 노이",
+    "미노리 아야",
+    "라무 라라노",
+    "아파레 사쿠야"
+   ]
   },
   {
    "name": "Prompts",
@@ -91763,7 +92688,59 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "공식 X @silentdrop_info 프로필·공지 · TicketDive https://ticketdive.com/event/silentdrop-DebutLive · 아이돌미케! 멤버 목록",
+   "photo": "assets/teams/silentdrop.webp",
+   "bio": "오우카 나쓰 프로듀스의 5인조 아이돌 그룹. 「조용히, 마음을 쏜다」를 내걸고 2027년 1월 19일 SHIBUYA THE GAME에서 데뷔 라이브를 연다.",
+   "bioJa": "おうかなつプロデュースの5人組アイドルグループ。『静かに、心を撃つ』を掲げ、2027年1月19日にSHIBUYA THE GAMEでデビューライブ「はじまりの波紋」を開催。",
+   "members": [
+    "沙月まなか",
+    "榛澪りねん",
+    "苺姫にか",
+    "西村美玲",
+    "山口ねね"
+   ],
+   "links": {
+    "x": "https://x.com/silentdrop_info"
+   },
+   "memberProfiles": [
+    {
+     "name": "沙月まなか",
+     "nameKo": "사쓰키 마나카",
+     "photo": "assets/teams/silentdrop-m1.webp",
+     "xUrl": "https://x.com/Manaka_silent"
+    },
+    {
+     "name": "榛澪りねん",
+     "nameKo": "하리미 리넨",
+     "photo": "assets/teams/silentdrop-m2.webp",
+     "xUrl": "https://x.com/Linen_silent"
+    },
+    {
+     "name": "苺姫にか",
+     "nameKo": "이치고히메 니카",
+     "photo": "assets/teams/silentdrop-m3.webp",
+     "xUrl": "https://x.com/Nika_silent"
+    },
+    {
+     "name": "西村美玲",
+     "nameKo": "니시무라 미레이",
+     "photo": "assets/teams/silentdrop-m4.webp",
+     "xUrl": "https://x.com/Mirei_silent"
+    },
+    {
+     "name": "山口ねね",
+     "nameKo": "야마구치 네네",
+     "photo": "assets/teams/silentdrop-m5.webp",
+     "xUrl": "https://x.com/Nene_silent"
+    }
+   ],
+   "membersKo": [
+    "사쓰키 마나카",
+    "하리미 리넨",
+    "이치고히메 니카",
+    "니시무라 미레이",
+    "야마구치 네네"
+   ]
   },
   {
    "name": "snow flakes",
@@ -96832,6 +97809,7 @@
    "eventCount": 1,
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3086",
    "photo": "assets/teams/anthurium0317.webp",
+   "bio": "2019년 결성, 도쿄를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '팝'.",
    "bioJa": "アンスリュームは2019年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「ポップ」。現在7人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",

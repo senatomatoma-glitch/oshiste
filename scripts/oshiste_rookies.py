@@ -94,6 +94,13 @@ _ANY_KW_RE = re.compile("|".join(p.pattern for p in (_RESTART_RE, _DEBUT_RE)), r
 #   통째로 빼고 신인 목록에서도 뺀다.
 _NON_IDOL_ROOKIE_TEAM_NAMES = ("Requiem HARU.", "ZIYOLA")
 
+# 팀 오추출 정정 — 제목에 우연히 들어간 팀 DB 이름(LOVE OVERFLOW→Overflow, アトリエパレット→미등록)은
+# 공식 페이지(TicketDive 出演·공식 X)로 확인한 실제 팀명으로 바꾼다(2026-12-27).
+_ROOKIE_TEAM_OVERRIDES = {
+    "auto-shangrila-9867": "ウザ好き！",          # ウザ好き！ Debut LIVE 「LOVE OVERFLOW」 @下北沢シャングリラ
+    "portal-tick-c3985a16da": "Atelier Palette",  # アトリエパレット デビューライブ (TicketDive 出演: Atelier Palette)
+}
+
 # 신인 아님 — 이미 데뷔·활동 중인 팀의 원맨·생일·DVD 발매·정기공연 (2026-12-27 T-373 공식 확인 제외 추천 7건).
 # 공식 근거를 직접 확인한 것만 넣는다(조건부·미확인 Lastmira portal-even-fef18c6327 는 넣지 않음).
 #  · portal-tige-b1c846b2c0 モードラ — “モードラ1st LIVE DVD リリースPARTY” (1st LIVE DVD 발매 파티)
@@ -497,6 +504,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         if month not in month_set:
             continue
         team_name, team_key = extract_team(title_ja or title_ko, pairs)
+        _ov = _ROOKIE_TEAM_OVERRIDES.get(str(ev.get("id") or ""))
+        if _ov:
+            team_name, team_key = _ov, _norm(_ov)
         if not str(team_name or "").strip() or not str(team_key or "").strip():
             # 제목만으로 팀을 찾지 못하는 공연(예: '新体制お披露目公演' — 日暮里ネコシアター)은
             # 어느 신인 그룹인지 알 수 없어 신인 목록에서 뺀다(팀 필터 링크도 만들 수 없다).
@@ -568,6 +578,11 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
             profile["bioKo"] = bio_ko
         if bio_ja:
             profile["bioJa"] = bio_ja
+        # 팀 공식 X — 팀 프로필 links.x 에 공식 확인된 값이 있을 때만.
+        _links = row.get("links") if isinstance(row.get("links"), dict) else {}
+        _team_x = _http_url(_links.get("x"))
+        if _team_x and _X_URL_RE.match(_team_x):
+            profile["xUrl"] = _team_x
         members = member_list(row, base_dir)
         if members:
             profile["members"] = members
@@ -1120,6 +1135,10 @@ def render_card(ev: dict, today: datetime.date) -> str:
         team_ko, team_ja = "📅 이 팀 공연·숙소 보기", "📅 このチームの公演を見る"
         links.append('<a class="rk-link team-cal" href="idol-stay.html?team=%s" %s>%s</a>' % (
             quote(str(ev.get("team")).strip(), safe=""), pa(team_ko, team_ja), esc(team_ko)))
+    team_x = str(profile.get("xUrl") or "")
+    if team_x.startswith("https://"):
+        links.append('<a class="rk-link team-x" href="%s" target="_blank" rel="noopener noreferrer" %s>'
+                     '𝕏 공식 X</a>' % (esc(team_x), pa("𝕏 공식 X", "𝕏 公式X")))
     vid = ev.get("video") or {}
     if str(vid.get("url") or "").startswith("https://"):
         vko, vja = _video_label(str(vid.get("videoKind") or ""))
