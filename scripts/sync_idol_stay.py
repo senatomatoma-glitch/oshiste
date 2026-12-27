@@ -3548,6 +3548,24 @@ def _team_clean(name: str) -> str:
     return re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
 
 
+# 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·
+# 'coming soon...'·'wTBA' 처럼 팀 이름이 아닌 안내문·빈칸이 섞여 팀 DB(idol_teams.json)에 들어온다.
+# 공연 자체는 실제 공연일 수 있으므로 이벤트는 빼지 않고 팀 DB 추출 단계에서만 뺀다.
+# 'タイトル未定'(실제 아이돌 그룹)·'ワガママきいて??'·'ya!ya?' 같은 실제 팀명은 걸리지 않게 좁게 본다.
+_PLACEHOLDER_TEAM_RE = re.compile(
+    r"詳細.{0,6}ご確認|ご確認(?:下さい|ください)|"           # 詳細画像をご確認下さい。 / 詳細欄をご確認下さい
+    r"^(?:com+ing|comig)\s*soon\b|"                        # coming soon... / comig soon!!
+    r"^w?(?:TBA|TBD)$|"                                     # wTBA / TBA / TBD
+    r"^[^\w]{1,3}$|"                                        # '…' / '???' 같은 기호만
+    r"^.{1,2}…$",                                          # 'a…' 같은 말줄임
+    re.I)
+
+
+def is_placeholder_team_name(name: str) -> bool:
+    """출연진 표기가 팀 이름이 아닌 안내문·빈칸이면 True (팀 DB에만 넣지 않는다)."""
+    return bool(_PLACEHOLDER_TEAM_RE.search(str(name or "").strip()))
+
+
 def _clean_member_profiles(items) -> list:
     """memberProfiles 정제: 이름만 필수, 사진은 assets/·https만, SNS는 https만 남긴다."""
     out = []
@@ -3625,7 +3643,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
         for x in (ev.get("lineup") or []):
             names.append(_team_clean(x))
         for nm in names:
-            if not nm or len(nm) > 40:
+            if not nm or len(nm) > 40 or is_placeholder_team_name(nm):
                 continue
             key = _norm_name(nm)
             if not key:

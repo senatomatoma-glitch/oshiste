@@ -1722,6 +1722,82 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertIn("I♡DEVIL", names)
         self.assertIn("Devil ANTHEM.", names)
 
+    def test_second_batch_non_idol_names_and_club_patterns_blocked(self):
+        for text in ("RETALIATORY ATTACK A DAY OF … 報復攻撃 GASTUNK DOOM", "gastunk",
+                     "Counterfeit Killers Syndikate showcase 2027 KRUELTY MIRRORS", "kruelty",
+                     "TANAKA EXPLOSION メルトタイマー シナリオアート the blah blahs",
+                     "【昼公演】松岡英明生誕祭《Happy 59th Birthday》東名阪ツアー_大阪公演",
+                     "THE冠「新春大独演会〜笑う門には鉄兜ツアー2027〜」",
+                     "草野華余子 Band Oneman Live 2027 「Reboot on the Deadline」",
+                     "goodtimes 草野華余子(band style) urio band",
+                     "大和大学軽音楽部", "軽音部ライブ", "京産OBOG年末ライブ"):
+            self.assertTrue(idol.extra_sources.is_non_idol_band_text(text), text)
+
+    def test_second_batch_keeps_real_idols_and_university_idol_teams(self):
+        for text in ("I♡DEVIL Debut Live", "Devil ANTHEM. 定期公演", "ディノゾール(BAND SET)",
+                     "VELLE.J 超生誕祭", "タイトル未定 定期公演", "ya!ya?",
+                     "UNISTAGE 関西編 ars puella (大阪芸術大学) おとめ座のスピカ (武庫川女子大学)",
+                     "THE 冠", "冠徹弥", "DESCENDANT DEVIL", "EGG BRAINER"):
+            self.assertFalse(idol.extra_sources.is_non_idol_band_text(text), text)
+
+    def test_placeholder_team_names_filtered_only_in_team_db(self):
+        for name in ("詳細画像をご確認下さい。", "詳細欄をご確認下さい", "coming soon...", "comig soon!!",
+                     "wTBA", "a…", "…", "???"):
+            self.assertTrue(idol.is_placeholder_team_name(name), name)
+        for name in ("タイトル未定", "ディノゾール(BAND SET)", "ya!ya?", "ワガママきいて??",
+                     "僕と契約して狂依存してよ…", "シンガーズハイ and more…", "I♡DEVIL", "Devil ANTHEM.",
+                     "[Guest] ちっぽけほのか"):
+            self.assertFalse(idol.is_placeholder_team_name(name), name)
+        events = [
+            {"id": "auto-clubdrop-45490", "artist": "新神楽忘年会 愛と誠2026 4th Day",
+             "lineup": ["詳細画像をご確認下さい。"], "auto": True, "cat": "chika"},
+            {"id": "auto-clubdrop-53417", "artist": "BLOODAXE TOUR DRAIN JAPAN TOUR 2027",
+             "lineup": ["DRAIN", "wTBA"], "auto": True, "cat": "chika"},
+            {"id": "auto-vijon-56036", "artist": "I♡DEVIL Debut Live",
+             "lineup": ["I♡DEVIL"], "auto": True, "cat": "chika"},
+        ]
+        doc, index = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 27, 9, 0))
+        names = {t["name"] for t in doc["teams"]}
+        self.assertNotIn("詳細画像をご確認下さい。", names)
+        self.assertNotIn("wTBA", names)
+        self.assertIn("I♡DEVIL", names)
+        self.assertIn("DRAIN", names)
+        # 팀 DB에서만 빼고 공연(이벤트) 자체는 날리지 않는다.
+        kept, dropped = idol.drop_non_idol_band_events(events)
+        self.assertEqual(dropped, 0)
+        self.assertEqual(len(kept), 3)
+
+    def test_public_artifacts_clear_of_second_batch_non_idol_and_placeholders(self):
+        files = {
+            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
+            "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
+            "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
+            "data/idol_teams.json": (ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"),
+        }
+        banned_events = ("auto-vijon-56585", "auto-vijon-58422", "portal-tige-0b1c1a4aed",
+                         "auto-bangboo-53898", "auto-zeela-52271", "auto-zeela-50504", "auto-zeela-55202",
+                         "auto-beyond-52403", "auto-beyond-55465", "auto-varon-56260", "auto-clubdrop-54936")
+        for name, text in files.items():
+            for banned in ("松岡英明", "GASTUNK", "KRUELTY", "THE冠", "シナリオアート", "草野華余子",
+                           "軽音楽部", "京産OBOG年末ライブ") + banned_events:
+                self.assertFalse(banned in text, "%s contains %s" % (name, banned))
+        teams = json.loads(files["data/idol_teams.json"])
+        names = {t["name"] for t in teams["teams"]}
+        for ph in ("詳細画像をご確認下さい。", "coming soon...", "comig soon!!", "wTBA", "a…"):
+            self.assertNotIn(ph, names)
+        # 플레이스홀더 팀명이 있던 공연 자체는 팀 DB에서만 빼고 이벤트로 유지한다.
+        planner = json.loads(files["data/idol_planner_events.json"])
+        ids = {ev["id"] for ev in planner["events"]}
+        for kept_id in ("auto-clubdrop-45490", "auto-clubdrop-53417", "auto-beyond-53139"):
+            self.assertIn(kept_id, ids)
+        # 실제 아이돌은 그대로 남긴다.
+        page = files["idol-stay.html"]
+        for keep in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール"):
+            self.assertIn(keep, page)
+        for keep_name in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール(BAND SET)", "VELLE.J", "タイトル未定"):
+            self.assertIn(keep_name, names)
+
 
 if __name__ == "__main__":
     unittest.main()

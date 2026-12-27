@@ -38,23 +38,44 @@ _NOT_IDOL = re.compile(r"お笑い|演劇|ミュージカル|落語|コメディ
 _GOODS_ONLY = re.compile(r"スウェット|Tシャツ|パーカー|トートバッグ|タオル|アクスタ|アクリルスタンド|生写真|ブロマイド|"
                         r"缶バッジ|キーホルダー|予約販売|通販")
 
-# --- 비아이돌 밴드 제외 규칙 (2026-12-27) -----------------------------------------
-# 라이브하우스·포털 자동 수집은 生誕·ワンマン 같은 키워드만으로 밴드 공연을 아이돌로 오인한다.
-# 아이돌이 아닌 밴드로 확인된 이름이 제목·출연진에 있으면 아이돌 공연이 아니라고 보고 뺀다.
+# --- 비아이돌 밴드·아티스트 제외 규칙 (2026-12-27) -----------------------------------
+# 라이브하우스·포털 자동 수집은 生誕·ワンマン 같은 키워드만으로 밴드·솔로 공연을 아이돌로 오인한다.
+# 아이돌이 아닌 것으로 확인된 이름이 제목·출연진에 있으면 아이돌 공연이 아니라고 보고 뺀다.
 # - DEVILOOF: 2015년 오사카 결성 4인조 데스코어(비주얼계 메탈) 밴드. 2023년 메이저 데뷔.
 #   2026-12-27 「桂佑生誕ワンマン BIRTHDAY LIVE2026」(보컬 桂佑 생일 공연)이 生誕 키워드로 들어왔다.
 # - EGG BRAIN: 고베·오사카에서 활동하는 멜로딕 펑크 록 밴드(2007년 결성).
-# 'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌이 부분 일치로 걸리지 않게 ASCII 단어 경계로 대조한다.
+# 2차(2026-12-27 「의심 건도 같이 정리해 줘」 승인): 같은 날 발견된 비아이돌 의심 건을 웹 공식 정보로
+# 확인해 명백한 비아이돌만 아래에 추가했다.
+# - GASTUNK: 도쿄 하드코어·헤비메탈 록 밴드(1983년 결성).
+# - KRUELTY: 도쿄 데스/둠 메탈·하드코어 밴드(2017년 결성).
+# - シナリオアート: 시가 출신 3인조 록 밴드(2009년 결성).
+# - 松岡英明: 1986년 데뷔 솔로 싱어송라이터. 2026년 59세 생일 투어 生誕祭가 生誕 키워드로 들어왔다.
+# - THE冠: 헤비메탈 보컬 冠徹弥의 솔로 프로젝트(전 So What?). 「新春大独演会〜笑う門には鉄兜ツアー2027〜」.
+# - 草野華余子: 싱어송라이터·작곡가(LiSA「紅蓮華」작곡). 「Band Oneman Live 2027」·「(band style)」 밴드 편성 공연.
+# 'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌이 부분 일치로 걸리지 않게 ASCII 이름은
+# ASCII 영숫자 단어 경계로, 일본어 이름은 그대로 부분 일치로 대조한다.
 NON_IDOL_BAND_NAMES = ("DEVILOOF", "EGG BRAIN")
-_NON_IDOL_BAND = re.compile(
+NON_IDOL_ARTIST_NAMES = (
+    "GASTUNK", "KRUELTY", "シナリオアート",
+    "松岡英明", "THE冠", "草野華余子",
+)
+NON_IDOL_NAMES = NON_IDOL_BAND_NAMES + NON_IDOL_ARTIST_NAMES
+_NON_IDOL_ASCII = re.compile(
     r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])"
-    % "|".join(r"[\s　]+".join(re.escape(part) for part in name.split()) for name in NON_IDOL_BAND_NAMES),
+    % "|".join(r"[\s　]+".join(re.escape(part) for part in name.split())
+               for name in NON_IDOL_NAMES if name.isascii()),
     re.I)
+_NON_IDOL_JA = re.compile(
+    "|".join(re.escape(name) for name in NON_IDOL_NAMES if not name.isascii()), re.I)
+# 대학 경음악부·OBOG 라이브처럼 밴드 연주 단체의 아마추어 공연임이 분명한 표기.
+# (대학 이름이 괄호에 붙은 대학 아이돌 팀 'ars puella (大阪芸術大学)' 같은 실제 아이돌은 걸리지 않는다.)
+_NON_IDOL_CLUB = re.compile(r"軽音楽部|軽音部|OBOG\s*(?:年末)?ライブ|OB[・/／]OGライブ", re.I)
 
 
 def is_non_idol_band_text(text: str) -> bool:
-    """제목·출연진 문자열에 비아이돌 밴드 이름이 있으면 True (제외 대상)."""
-    return bool(_NON_IDOL_BAND.search(text or ""))
+    """제목·출연진 문자열에 비아이돌 밴드·아티스트 이름 또는 경음악부 공연 표기가 있으면 True."""
+    t = text or ""
+    return bool(_NON_IDOL_ASCII.search(t) or _NON_IDOL_JA.search(t) or _NON_IDOL_CLUB.search(t))
 
 
 def is_non_idol_band_record(rec: dict) -> bool:

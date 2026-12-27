@@ -948,6 +948,34 @@ class NonIdolBandRuleTests(unittest.TestCase):
         self.assertFalse(ex.is_rookie_idol(band_rookie, empty))
         self.assertTrue(ex.is_rookie_idol(idol_rookie, empty))
 
+    def test_second_batch_artists_and_club_patterns_rejected(self):
+        for rec in (
+            {"title": "【昼公演】松岡英明生誕祭《Happy 59th Birthday》東名阪ツアー_大阪公演", "lineup": ["松岡英明"]},
+            {"title": "THE冠「新春大独演会〜笑う門には鉄兜ツアー2027〜」", "lineup": ["THE冠"]},
+            {"title": "草野華余子 Band Oneman Live 2027 「Reboot on the Deadline」", "lineup": ["草野華余子"]},
+            {"title": "TANAKA EXPLOSION", "lineup": ["メルトタイマー", "シナリオアート"]},
+            {"title": "RETALIATORY ATTACK", "lineup": ["GASTUNK", "DOOM"]},
+            {"title": "Counterfeit Killers Syndikate showcase 2027", "lineup": ["KRUELTY"]},
+            {"title": "京産OBOG年末ライブ", "lineup": []},
+            {"title": "SOMETHING NEW vol.2", "lineup": ["大和大学軽音楽部", "大阪経済大学軽音楽部"]},
+        ):
+            self.assertTrue(ex.is_non_idol_band_record(rec), rec)
+            self.assertFalse(ex.is_fanmeet_idol(dict(rec, title=rec["title"] + " 握手会")))
+            self.assertFalse(ex.is_rookie_idol(dict(rec, title=rec["title"] + " デビューライブ")))
+            self.assertFalse(ex.is_idol_relevant(rec["title"] + " " + " ".join(rec["lineup"]), set()))
+
+    def test_second_batch_keeps_real_idols(self):
+        for rec in (
+            {"title": "I♡DEVIL Debut Live", "lineup": ["I♡DEVIL"]},
+            {"title": "Devil ANTHEM. 定期公演", "lineup": ["Devil ANTHEM."]},
+            {"title": "冬子・REX生誕祭", "lineup": ["ディノゾール(BAND SET)"]},
+            {"title": "超生誕祭 -YUSUKE/KENTO/TAICHI BIRTHDAY LIVE-", "lineup": ["VELLE.J"]},
+            {"title": "超Eden2027 Day1", "lineup": ["タイトル未定", "Kolokol"]},
+            {"title": "UNISTAGE 〜あけおめ！〜 関西編",
+             "lineup": ["ars puella (大阪芸術大学)", "おとめ座のスピカ (武庫川女子大学)"]},
+        ):
+            self.assertFalse(ex.is_non_idol_band_record(rec), rec)
+
 
 if __name__ == "__main__":
     unittest.main()
