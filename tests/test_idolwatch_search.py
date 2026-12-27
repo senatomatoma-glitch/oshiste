@@ -389,5 +389,87 @@ class IdolwatchSearchFlowTests(unittest.TestCase):
         self.assertEqual(self.sync._idolwatch_state_fields(stp.norm_name("MyDearDarlin’"), prof), {})
 
 
+GROUP_EQUAL_LOVE = (
+    '<html><head>'
+    '<meta property="og:image" content="https://idolwatch.jp/wp-content/uploads/2026/08/profile_Equal_LOVE_12.webp">'
+    '</head><body>'
+    '<p class="iw-g-desc">＝LOVEは2017年結成、東京都を拠点に活動するアイドルグループ。現在12人で活動中。</p>'
+    '<dl><dt>活動拠点</dt><dd>東京都</dd></dl>'
+    '<section class="iw-g-card" id="members"><h2><span>＝LOVEのメンバー 1人</span></h2>'
+    '<div class="iw-g-member"><a class="iw-g-member__link" href="https://idolwatch.jp/member/1">'
+    '<span class="iw-g-member__icon"><img src="https://idolwatch.jp/wp-content/uploads/2026/03/profile_eq_m1.jpg" alt="멤버"></span>'
+    '<span class="iw-g-member__name">佐々木舞香</span></a></div>'
+    '</section></body></html>'
+)
+
+SEARCH_EQUAL_LOVE = (
+    '<div class="iw-s-grid"><a class="iw-s-item is-group" href="https://idolwatch.jp/group/777">'
+    '<b>＝LOVE</b><small>10人</small></a></div>'
+)
+
+SEARCH_LOVE = (
+    '<div class="iw-s-grid"><a class="iw-s-item is-group" href="https://idolwatch.jp/group/888">'
+    '<b>LOVE</b><small>3人</small></a></div>'
+)
+
+GROUP_LOVE = (
+    '<html><head>'
+    '<meta property="og:image" content="https://idolwatch.jp/wp-content/uploads/2026/07/profile_love.webp">'
+    '</head><body>'
+    '<p class="iw-g-desc">LOVEは東京都を拠点に活動するアイドルグループ。</p>'
+    '<section class="iw-g-card" id="members"><h2><span>LOVEのメンバー 1人</span></h2>'
+    '<div class="iw-g-member"><a class="iw-g-member__link" href="https://idolwatch.jp/member/2">'
+    '<span class="iw-g-member__icon"><img src="https://idolwatch.jp/wp-content/uploads/2026/03/profile_love_m1.jpg" alt="멤버"></span>'
+    '<span class="iw-g-member__name">멤버</span></a></div>'
+    '</section></body></html>'
+)
+
+
+@unittest.skipUnless(_DEPS_OK, "Pillow·requests 필요(sync_team_profiles 의존성)")
+class SlugCollisionTests(unittest.TestCase):
+    """기존 팀 사진 덮어쓰기 방지 — =LOVE(slugify→love) ↔ ギガLOVEアップビート(assets/teams/love.webp)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="idolwatch-slug-test-"))
+        (self.tmp / "state").mkdir(parents=True, exist_ok=True)
+        teams = [
+            {"name": "ギガLOVEアップビート", "eventCount": 5, "photo": "assets/teams/love.webp",
+             "members": ["小牟礼愛子"]},
+            {"name": "=LOVE", "eventCount": 9, "category": "major", "target_type": "idol"},
+        ]
+        self.teams_path = self.tmp / "idol_teams.json"
+        self.teams_path.write_text(json.dumps({"schema": 1, "teams": teams}, ensure_ascii=False), encoding="utf-8")
+        self.contacts_path = self.tmp / "contacts.csv"
+        with self.contacts_path.open("w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh).writerow(["지역", "팀명", "지역(활동거점)", "최근공연일", "6개월공연수", "3개월공연수",
+                                     "공식X", "공식사이트", "Instagram", "YouTube", "TikTok", "근거URL"])
+        self.routes = {
+            "idol_q=%3DLOVE": _html(SEARCH_EQUAL_LOVE),
+            "idolwatch.jp/group/777": _html(GROUP_EQUAL_LOVE),
+            "idol_q=LOVE&": _html(SEARCH_LOVE.replace("<b>LOVE</b>", "<b>LOVE</b>")),
+            "idolwatch.jp/group/888": _html(GROUP_LOVE),
+            # '=LOVE' 검색어의 부분일치 방지(위 라우트 순서상 %3DLOVE가 먼저 잡힌다)
+        }
+        self.ff = FakeFetcher(self.routes)
+        self.sync = stp.Sync(_args(self.tmp, self.teams_path, self.contacts_path))
+        self.sync.fetcher = self.ff
+
+    def test_live_slug_collision_uses_photo_filename_token(self):
+        prof, st, errs = self.sync.profile_team({"name": "=LOVE", "eventCount": 9})
+        self.assertEqual(errs, [])
+        # slugify('=LOVE')='love' 는 ギガLOVEアップビート가 쓰는 슬러그 → 사진 파일명 토큰 equallove12 로 고유화
+        self.assertEqual(prof["slug"], "equallove12")
+        self.assertEqual(prof["photo"], "images/equallove12.webp")
+        self.assertEqual(prof["members"][0]["photo"], "images/equallove12-m1.webp")
+        self.assertEqual(prof["bioJaSource"], "https://idolwatch.jp/group/777")
+
+    def test_hash_suffix_when_photo_token_also_taken(self):
+        # 'LOVE'도 slugify → 'love'(충돌) + 사진 파일명 토큰도 'love'(충돌) → 짧은 해시 접미사
+        prof, st, errs = self.sync.profile_team({"name": "LOVE", "eventCount": 9})
+        self.assertTrue(prof["slug"].startswith("love-"), prof["slug"])
+        self.assertEqual(prof["photo"], f"images/{prof['slug']}.webp")
+        self.assertEqual(prof["members"][0]["photo"], f"images/{prof['slug']}-m1.webp")
+
+
 if __name__ == "__main__":
     unittest.main()

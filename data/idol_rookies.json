@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T00:24:33+09:00",
+ "generatedAt": "2026-12-28T00:43:27+09:00",
  "today": "2026-12-28",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -1631,7 +1631,36 @@
    "map": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BF%20LIQUIDROOM%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/setsuna_debutLIVE",
    "ticketUrl": "https://ticketdive.com/event/setsuna_debutLIVE",
+   "ticketSales": [
+    {
+     "labelKo": "S티켓 판매",
+     "labelJa": "Sチケット販売",
+     "kind": "lottery",
+     "start": "2026-12-26T20:00+09:00",
+     "end": "2026-12-28T23:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "A티켓 판매",
+     "labelJa": "Aチケット販売",
+     "kind": "first",
+     "start": "2026-12-29T19:00+09:00",
+     "end": "2027-01-17T22:00+09:00",
+     "status": "upcoming"
+    },
+    {
+     "labelKo": "B티켓 판매",
+     "labelJa": "Bチケット販売",
+     "kind": "first",
+     "start": "2026-12-29T19:30+09:00",
+     "end": "2027-01-17T22:00+09:00",
+     "status": "upcoming"
+    }
+   ],
    "walkIn": "unknown",
+   "validFrom": "2026-12-29",
+   "saleStart": "2026-12-26T20:00+09:00",
+   "saleEnd": "2027-01-17T22:00+09:00",
    "mergedIds": [
     "portal-tick-ea24c10c1c"
    ],
@@ -1695,7 +1724,28 @@
    "map": "https://www.google.com/maps/search/?api=1&query=duo%20MUSIC%20EXCHANGE%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/QueSera_Debut_tokyo",
    "ticketUrl": "https://ticketdive.com/event/QueSera_Debut_tokyo",
+   "ticketSales": [
+    {
+     "labelKo": "선행 추첨",
+     "labelJa": "先行抽選",
+     "kind": "lottery",
+     "start": "2026-12-05T12:00+09:00",
+     "end": "2026-12-15T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-12-18T20:00+09:00",
+     "end": "2027-01-17T23:59+09:00",
+     "status": "open"
+    }
+   ],
    "walkIn": "unknown",
+   "validFrom": "2026-12-18",
+   "saleStart": "2026-12-05T12:00+09:00",
+   "saleEnd": "2027-01-17T23:59+09:00",
    "mergedIds": [
     "portal-even-66d991a019",
     "portal-tick-5da2d089b4"

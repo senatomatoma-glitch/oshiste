@@ -797,6 +797,29 @@ class Sync:
         return {"status": "none", "query": queries[-1] if queries else "", "resultCount": 0, "queries": queries}
 
     # -- 한 팀 프로필 -----------------------------------------------------
+    def taken_slugs(self):
+        """이미 다른 팀이 쓰는 이미지 슬러그 → 그 팀 teamKey.
+
+        예: ギガLOVEアップビート(라이브 photo assets/teams/love.webp) 와 =LOVE(slugify → love) 처럼
+        ASCII 조각이 같은 일본어 팀명이 같은 슬러그로 충돌해 기존 팀 사진을 덮어쓰는 것을 막는다.
+        """
+        taken = {}
+        for t in self.teams:
+            m = re.match(r"assets/teams/(.+)\.webp$", str(t.get("photo") or ""))
+            if m:
+                base = re.sub(r"-m\d+$", "", m.group(1)).lower()
+                taken.setdefault(base, norm_name(t.get("name", "")))
+        for k, r in (self.profiles_doc.get("teams") or {}).items():
+            if not isinstance(r, dict):
+                continue
+            m = re.match(r"images/(.+)\.webp$", str(r.get("photo") or ""))
+            if m:
+                base = re.sub(r"-m\d+$", "", m.group(1)).lower()
+                taken.setdefault(base, k)
+            if r.get("slug"):
+                taken.setdefault(str(r["slug"]).lower(), k)
+        return taken
+
     def profile_team(self, team: dict):
         name = team.get("name", "")
         key = norm_name(name)
@@ -962,6 +985,27 @@ class Sync:
                         slug = cand_slug[:48]
                         result["slug"] = slug
                     break
+
+        # 4.6) 슬러그 충돌 방지 — 다른 팀이 이미 쓰는 슬러그면 사진 파일명 토큰 → 짧은 해시 접미사 순으로 고유화
+        taken = self.taken_slugs()
+        if taken.get(slug.lower()) not in (None, key):
+            alt = []
+            for _kind, _url, _ref in (result.get("_photoCandidates") or []):
+                mfn = re.search(r"/profile_([A-Za-z0-9_\-]+)\.(?:webp|jpg|jpeg|png)", _url or "", re.I)
+                if mfn:
+                    tok = re.sub(r"[^0-9a-z]+", "", mfn.group(1).lower())
+                    if len(tok) >= 3:
+                        alt.append(tok[:48])
+                    break
+            chosen = next((c for c in alt if taken.get(c) in (None, key)), None)
+            if not chosen:
+                h = hashlib.sha1(name.encode("utf-8")).hexdigest()[:4]
+                chosen, n = f"{slug[:43]}-{h}", 1
+                while taken.get(chosen.lower()) not in (None, key):
+                    n += 1
+                    chosen = f"{slug[:42]}-{h}{n}"
+            slug = chosen
+            result["slug"] = slug
 
         # 5) 그룹 사진 다운로드
         photo_saved = False

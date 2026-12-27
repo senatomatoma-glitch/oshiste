@@ -1,7 +1,7 @@
 # 오시스테 팀 프로필 배치 — 스테이징 결과 리포트
 
-- 생성 시각: 2026-12-28T00:37:31+09:00
-- 산출물 폴더: `/home/runner/work/oshiste/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
+- 생성 시각: 2026-12-28T00:43:04+09:00
+- 산출물 폴더: `/workspace/work-idolwatch-search/oshiste/data/team_profiles_state` (라이브 data/assets 무수정)
 - 스크립트: `scripts/sync_team_profiles.py` (증분 배치, `--limit N`, `sync_state.json`의 `lastProfileAttemptAt`)
 
 ## 1. contacts.csv 정확 매칭 → 공식 링크 일괄 보강 (`enriched_links.json`)
@@ -80,7 +80,7 @@ ok=1038
 | 31 | トウトイナ。 | 10 | ok | ✅ | ✅ | — | 4/5 | 1 |
 | 32 | メノニューイヤー | 10 | ok | ✅ | ✅ | — | 7/7 | 2 |
 | 33 | ラストブルー | 10 | ok | ✅ | ✅ | — | 5/5 | 3 |
-| 34 | =LOVE | 9 | ok | ✅ | ✅ | — | 10/10 | 3 |
+| 34 | =LOVE | 9 | ok | ✅ | ✅ | — | 10/10 | 4 |
 | 35 | ARLEY×EARLY | 9 | ok | ✅ | ✅ | — | 4/4 | 3 |
 | 36 | AZATOY | 9 | ok | ✅ | ✅ | — | 6/6 | 2 |
 | 37 | Honey Devil | 9 | ok | ✅ | ✅ | — | 6/6 | 3 |
