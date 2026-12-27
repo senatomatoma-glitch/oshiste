@@ -2108,6 +2108,11 @@ EVENTENTERNOTE_PLACES = (
     (884, "秋葉原P.A.R.M.S", "tokyo"),
     (7880, "白金高輪SELENE b2", "tokyo"),
     (200, "HOLIDAY SHINJUKU", "tokyo"),
+    # --- 무료 야외·인스토어 확장 (2026-12-27) ---
+    # 430 池袋サンシャインシティ アルパB1F 噴水広場 — 도쿄 이케부쿠로, 상업시설 무료 공개 라이브(성우·아이돌 리리이벤트).
+    (430, "池袋サンシャインシティ アルパB1F 噴水広場", "tokyo"),
+    # 704 タワーレコード梅田NU茶屋町店 — 오사카 우메다 인스토어. tower.jp 는 503(장애)이라 Eventernote 로 받는다.
+    (704, "タワーレコード梅田NU茶屋町店", "osaka"),
 )
 EVENTENTERNOTE_OSAKA_PREF = 27
 EVENTENTERNOTE_HYOGO_PREF = 28
@@ -2348,6 +2353,273 @@ def collect_livefans(today: datetime.date, horizon: int, cache_path: str,
     return out, st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
+# --------------------------------------------------------------------------- タワーレコード渋谷店 (S3 JSON)
+# 2026-12-27 확장 (무료 야외·인스토어 1순위). 공식 사이트(https://www.towershibuya.jp/history/events)는 SPA 라서
+# 화면이 읽는 공개 S3 JSON 을 그대로 읽는다:
+#   https://tshibuya-calendar-json-bucket.s3.ap-northeast-1.amazonaws.com/events_YYYY-MM_.json
+# 이번 달·다음 달 2개 파일만 GET(각 20~130KB, 생일 없는 달은 404 → 건너뜀). data.posts.nodes[] 에 제목·날짜·
+# 시각(eventTime/eventTimeDetail)·태그(아티스트)·층 카테고리가 있다.
+# - 5F·屋上·B1F CUTUP STUDIO·7F 는 아이돌 인스토어(미니라이브·特典会·フリーライブ)가 대부분이지만
+#   6F TOWER VINYL(DJ·레코드 행사)·8F TOWER CLASSICAL·토크/사진집 행사·비아이돌 밴드도 섞여 있다.
+#   → 층 카테고리(VINYL·CLASSICAL)를 먼저 빼고, 잡음(토크·DJ·전시·사진집 …)과 비아이돌 밴드 이름을 뺀 뒤
+#     아이돌·인스토어·프리라이브 표기가 있는 행사만 남긴다.
+TW_S3_URL = "https://tshibuya-calendar-json-bucket.s3.ap-northeast-1.amazonaws.com/events_%04d-%02d_.json"
+TW_VENUE_JA = "タワーレコード渋谷店"
+TW_EVENT_PAGE = "https://www.towershibuya.jp/history/events"
+TW_EVENT_BASE = "https://www.towershibuya.jp/history"
+_TW_NOISE_CAT = re.compile(r"TOWER VINYL|TOWER CLASSICAL|タワーレコード渋谷店6F")
+_TW_NOISE_HARD = re.compile(
+    r"お笑い|落語|写真集|サイン本|上映|試写|配信|オンライン|セミナー|展示|POP[\s・\-]?UP|ポップアップ|"
+    r"コメディ|朗読|クラシック|オーケストラ|\bDJ\b|DJイベント|DJ\s*PARTY|\bDVD\b|Blu-?ray|延期|中止", re.I)
+# 토크 행사는 원칙적으로 빼되, 'ミニライブ＆トークショー' 처럼 라이브가 함께 있는 아이돌 행사는 살린다.
+_TW_NOISE_TALK = re.compile(r"トークショー|トークイベント|トークライブ|トーク＆|トーク&|語る")
+_TW_LIVE = re.compile(r"ミニライブ|フリーライブ|無料(?:ミニ)?ライブ|release\s*live|Free\s*Live", re.I)
+_TW_IDOL = re.compile(
+    r"ミニライブ|フリーライブ|無料(?:ミニ)?ライブ|release\s*live|特典会|インストア|リリースイベント|"
+    r"RELEASE\s*EVENT|リリース記念|発売記念|合同イベント|合同フリーライブ|フリーイベント|Free\s*Live|"
+    r"お渡し会|チェキ|サイン会|アイドル|生誕|定期公演|ワンマン|デビュー|お披露目|FCイベント|"
+    r"ファンミ|撮影会|感謝祭|プレデビュー|pre-?debut|イベント開催が決定|JACK\s+in|Free\s+Found", re.I)
+# 무료 표기(제목) — 무료로 관람할 수 있는 라이브. priceJpy 0 근거는 price="観覧無料" 에서 나온다.
+_TW_FREE = re.compile(
+    r"フリーライブ|無料(?:ミニ)?ライブ|入場無料|観覧無料|Free\s+(?:Live|Found)|フリーイベント|FREE\s*インストア", re.I)
+
+
+def is_tower_shibuya_idol(rec: dict, matcher: dict = None) -> bool:
+    """タワーレコード渋谷店 S3 행사 1건이 아이돌·프리라이브인지 판정."""
+    cats = rec.get("cats") or []
+    text = str(rec.get("title") or "") + " " + " ".join(str(x) for x in (rec.get("lineup") or []))
+    if any(_TW_NOISE_CAT.search(c) for c in cats):
+        return False
+    if _NOT_IDOL.search(text) or _GOODS_ONLY.search(text) or is_non_idol_band_text(text):
+        return False
+    if _TW_NOISE_HARD.search(text):
+        return False
+    if _TW_NOISE_TALK.search(text) and not _TW_LIVE.search(text):
+        return False
+    if matcher:
+        if _team_norm_hit(rec.get("lineup") or [], matcher):
+            return True
+        for nm in matcher.get("ja") or []:
+            if nm and nm in text:
+                return True
+    return bool(_TW_IDOL.search(text))
+
+
+def parse_tower_shibuya_posts(doc, today: datetime.date, horizon: int) -> list:
+    """S3 JSON(events_YYYY-MM_.json) → 오늘~horizon 행사 rec 목록(아이돌 판정 전)."""
+    out = []
+    nodes = (((doc or {}).get("data") or {}).get("posts") or {}).get("nodes") or []
+    last = (today + datetime.timedelta(days=horizon)).isoformat()
+    for p in nodes:
+        try:
+            if not isinstance(p, dict):
+                continue
+            acf = p.get("eventACF") or {}
+            d = str(acf.get("eventDate") or "").strip()[:10]
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", d) or d < today.isoformat() or d > last:
+                continue
+            title = _clean(str(p.get("title") or ""))
+            if not title:
+                continue
+            day = datetime.date.fromisoformat(d)
+            tags = [str(t.get("name") or "").strip() for t in ((p.get("tags") or {}).get("nodes") or [])
+                    if isinstance(t, dict) and str(t.get("name") or "").strip()]
+            cats = [str(c.get("name") or "").strip() for c in ((p.get("categories") or {}).get("nodes") or [])
+                    if isinstance(c, dict) and str(c.get("name") or "").strip()]
+            start_t = _hhmm(str(acf.get("eventTime") or ""))
+            if not start_t:
+                m = re.search(r"(\d{1,2})[:：](\d{2})", str(acf.get("eventTimeDetail") or ""))
+                if m:
+                    start_t = _hhmm(m.group(0))
+            bid = p.get("databaseId")
+            # 공식 SPA 의 상세 라우트 /history/{YYYY}/{M}/{D}/{databaseId} (basename=/history, 0 패딩 없음)
+            detail_url = ("%s/%d/%d/%d/%s" % (TW_EVENT_BASE, day.year, day.month, day.day, bid)) if bid else ""
+            rec = {"source": "tower_shibuya", "date": d, "title": title, "venue": TW_VENUE_JA,
+                   "lineup": tags[:30], "startTime": start_t, "region": "tokyo", "long": True,
+                   "detailUrl": detail_url, "cats": cats}
+            if _TW_FREE.search(title + " " + " ".join(tags)):
+                rec["price"] = "観覧無料"
+                rec["walkIn"] = "ok"
+                rec["walkInNoteJa"] = "観覧無料"
+                rec["walkInNoteKo"] = "관람 무료"
+            out.append(rec)
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+# --------------------------------------------------------------------------- 湊町リバープレイス (プラザ1/3)
+# 오사카 난바 湊町リバープレイス 야외 광장(プラザ1·プラザ3) 공식 이벤트 공지. 서버렌더 HTML 25KB, 목록 1장당 2 GET.
+#   <li><time>2026年12月27日</time><div class="ctg_info-plaza1">プラザ１</div><p class="subpage_txt">押忍フェス</p>
+# 시각·출연진은 없고 제목·날짜·플라자뿐. 아이돌·음악 페스와 프리라이브만 남기고 프리마켓·고스펠·마라톤 등은 뺀다.
+# 주의: 목록에 '2027年12月11日 イサミッチフェス'(실제 2026-12-11, 링크 URL 이 /2026-12-11/)처럼
+# 연도가 잘못 적힌 행이 있어 날짜가 오늘보다 1년 넘게 먼 행은 받지 않는다.
+RV_PLAZAS = (
+    ("info-plaza1", "湊町リバープレイス プラザ1",
+     "https://www.oud.co.jp/riverplace/info/info-plaza/info-plaza1/"),
+    ("info-plaza3", "湊町リバープレイス プラザ3",
+     "https://www.oud.co.jp/riverplace/info/info-plaza/info-plaza3/"),
+)
+_RV_NOISE = re.compile(
+    r"フリーマーケット|マーケット|ゴスペル|マラソン|日本酒|ハワイ|Hawaii|太鼓|吹奏楽|よさこい|ダンス|健康|"
+    r"マルシェ|物産|スポーツ|バスケ|HOOP|ヨガ|体操|講座|セミナー|展示|フェア|ランニング|ウォーク|清掃|献血|"
+    r"チャリティ|クリスマス", re.I)
+_RV_LIVE = re.compile(
+    r"フェス|Fes|FES|CIRCUIT|サーキット|ライブ|LIVE|リリース|アイドル|生誕|定期公演|ワンマン|対バン|"
+    r"ガールズ|少女|♡|推し|デビュー|お披露目|パフォーマンス|Lumi7|Aster")
+# x.com·instagram 등 SNS 프로필·게시물 링크는 행사별 고유 페이지가 아니어서(같은 계정 링크가 여러 행사에 반복)
+# detailUrl 로 쓰면 id 해시가 겹친다 → 대신 고유한 공식 페이지 링크만 쓴다.
+_RV_SOCIAL = re.compile(r"^https?://(?:www\.)?(?:x\.com|twitter\.com|instagram\.com|facebook\.com)/", re.I)
+
+
+def is_riverplace_idol(title: str) -> bool:
+    t = title or ""
+    if not t or _RV_NOISE.search(t) or _NOT_IDOL.search(t) or _GOODS_ONLY.search(t) or is_non_idol_band_text(t):
+        return False
+    return bool(_RV_LIVE.search(t))
+
+
+def parse_riverplace_list(text: str, venue: str, today: datetime.date, horizon: int) -> list:
+    """湊町リバープレイス 플라자1/3 목록 HTML → 오늘~horizon 아이돌·음악 페스 rec 목록.
+
+    목록에는 무료·시각 표기가 없다 — 가격·워크인은 추정하지 않고 비워 둔다(unknown).
+    """
+    out = []
+    last = (today + datetime.timedelta(days=horizon)).isoformat()
+    hard_last = (today + datetime.timedelta(days=180)).isoformat()  # 2027年12月11日 같은 연도 오타 가드
+    used_urls = set()
+    for blk in re.findall(r'<li class="font_mplusone">(.*?)</li>', text or "", re.S):
+        try:
+            tm = re.search(r"<time>(.*?)</time>", blk, re.S)
+            pm = re.search(r'<p class="subpage_txt">(.*?)</p>', blk, re.S)
+            if not tm or not pm:
+                continue
+            title = _clean(pm.group(1))
+            dtext = _clean(tm.group(1))
+            # '2026年11月21日～22日' 는 시작일만, '11月8日' 처럼 연도 없는 행은 연도를 알 수 없어 건너뛴다.
+            dm = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", dtext)
+            if not dm:
+                continue
+            try:
+                day = datetime.date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)))
+            except ValueError:
+                continue
+            hm = re.search(r'href="([^"]+)"', blk)
+            href = html.unescape(hm.group(1)).strip() if hm else ""
+            # 연도 오타 보정: 링크 URL 에 같은 월·일의 연도가 적혀 있고 그 해만 다르면 링크의 해를 따른다
+            # (例: 2027年12月11日 イサミッチフェス ↔ https://suzukitaro133ent.jp/2026-12-11/).
+            um = re.search(r"/(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})", href)
+            if um and int(um.group(2)) == day.month and int(um.group(3)) == day.day and int(um.group(1)) != day.year:
+                try:
+                    day = datetime.date(int(um.group(1)), day.month, day.day)
+                except ValueError:
+                    pass
+            d = day.isoformat()
+            if d < today.isoformat() or d > last or d > hard_last:
+                continue
+            if not is_riverplace_idol(title):
+                continue
+            detail_url = ""
+            if href.startswith("http") and not _RV_SOCIAL.match(href) and href not in used_urls:
+                detail_url = href
+                used_urls.add(href)
+            out.append({"source": "riverplace", "date": d, "title": title, "venue": venue,
+                        "lineup": [], "region": "osaka", "long": True, "detailUrl": detail_url})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+# --------------------------------------------------------------------------- あべの/もりのみや キューズモール
+# 두 몰이 같은 템플릿(qs-mall.jp/{abeno,morinomiya}/event/)이다. 목록에서 카테고리 '芸能'만 골라
+# 상세 1회씩 GET → 시각·층(会場)·관람 무료를 확인한다. 2026-12-27 현재 芸能 은 あべの 5건(그중 전시 2)·
+# もりのみや 1건이고, 전시(ポスター·パネル展示)는 라이브가 아니므로 제목 단계에서 뺀다.
+QS_MALLS = (
+    ("abeno", "あべのキューズモール", "https://qs-mall.jp/abeno/event/", "qs_abeno"),
+    ("morinomiya", "もりのみやキューズモールBASE", "https://qs-mall.jp/morinomiya/event/", "qs_morinomiya"),
+)
+_QS_NOISE_TITLE = re.compile(
+    r"展示|パネル|ポスター|POP[\s・\-]?UP|ポップアップ|フォトスポット|スタンプラリー|キャンぺ?ーン|抽選会|フェア|特集|プレゼント")
+_QS_LIVE = re.compile(
+    r"ミニライブ|ライブ|特典会|撮影会|お渡し会|サイン会|握手会|チェキ会|お見送り会|ハイタッチ|リリースイベント|"
+    r"トークショー|パフォーマンス|ステージ")
+_QS_FREE = re.compile(
+    r"観覧無料|入場無料|観覧フリー|フリー観覧|観覧はフリー|無料でご観覧|どなたでも無料|フリー入場|無料観覧")
+
+
+def parse_qs_event_list(text: str) -> list:
+    """qs-mall.jp/{abeno,morinomiya}/event/ 목록 HTML → 카드 목록(category·title·href·dateText)."""
+    out = []
+    for blk in re.split(r'<div class="l-content-item[^"]*">', text or "")[1:]:
+        hm = re.search(r'href="([^"]+)"', blk)
+        cm = re.search(r'class="event_cat[^"]*">(.*?)</p>', blk, re.S)
+        tm = re.search(r'class="title[^"]*">(.*?)</p>', blk, re.S)
+        if not hm or not tm:
+            continue
+        href = html.unescape(hm.group(1)).split("?")[0]
+        out.append({"href": href, "category": _clean(cm.group(1)) if cm else "",
+                    "title": _clean(tm.group(1))})
+    return out
+
+
+def _qs_body_text(art: str) -> str:
+    """상세 HTML 의 event-detail 본문(관련 키워드 앞까지)을 줄바꿈 있는 텍스트로."""
+    di = art.find('<div class="event-detail">')
+    body = art[di:] if di >= 0 else art
+    body = body.split('class="related-keywords"')[0]
+    body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
+    body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    lines = [re.sub(r"\s+", " ", x).strip() for x in body.split("\n")]
+    return "\n".join(x for x in lines if x)
+
+
+def _qs_extract_venue(body_text: str) -> str:
+    text = body_text or ""
+    for m in re.finditer(r"(?:【会場】|■\s*会場\s*[:：]?|会場\s*[:：])\s*([^\n]{2,60})", text):
+        cand = re.sub(r"\s+", " ", m.group(1)).strip(" /・")
+        if not cand or re.search(r"への|のお問|まで|では|のご案内", cand):
+            continue
+        return cand[:60]
+    m = re.search(r"((?:あべの|もりのみや)[^\n]{0,16}?キューズモール(?:BASE)?(?:\s*[0-9０-９]+F[^\n/【（(]{0,20})?)", text)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip()
+    return ""
+
+
+def parse_qs_event_detail(text: str) -> dict:
+    """qs-mall.jp/{mall}/event/detail/{id} → 카테고리·제목·날짜·시각·회장·관람무료·라이브 여부."""
+    src = text or ""
+    out = {"category": "", "title": "", "date": "", "endDate": "", "startTime": "",
+           "venue": "", "free": False, "live": False}
+    a = src.find('<article class="article">')
+    art = src[a:] if a >= 0 else src
+    cm = re.search(r'class="event-category[^"]*">(.*?)</p>', art, re.S)
+    out["category"] = _clean(cm.group(1)) if cm else ""
+    hm = re.search(r'<h1[^>]*class="[^"]*l-title-line[^"]*"[^>]*>(.*?)</h1>', art, re.S)
+    if not hm:
+        hm = re.search(r"<h1[^>]*>(.*?)</h1>", art, re.S)
+    out["title"] = _clean(hm.group(1)) if hm else ""
+    dm = re.search(r"<dt>\s*日程\s*</dt>\s*<dd>(.*?)</dd>", art, re.S)
+    date_html = dm.group(1) if dm else ""
+    dates = re.findall(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", date_html)
+    if dates:
+        out["date"] = "%04d-%02d-%02d" % tuple(int(x) for x in dates[0])
+        if len(dates) > 1:
+            out["endDate"] = "%04d-%02d-%02d" % tuple(int(x) for x in dates[-1])
+    rest = _clean(re.sub(r"<span>.*?</span>", " ", date_html, count=1, flags=re.S))
+    if rest:
+        out["startTime"] = _hhmm(rest)  # '[1部]13:00～、[2部]15:30～' → 첫 시각
+    body = _qs_body_text(art)
+    out["free"] = bool(_QS_FREE.search(out["title"] + "\n" + body))
+    out["live"] = bool(_QS_LIVE.search(out["title"]) or _QS_LIVE.search(body))
+    out["venue"] = _qs_extract_venue(body)
+    if not out["startTime"]:
+        m = re.search(r"(?:ライブ開演|開演|START|スタート)\s*[:：]?\s*(\d{1,2}[:：]\d{2})", body)
+        if m:
+            out["startTime"] = _hhmm(m.group(1))
+    return out
+
+
 # --------------------------------------------------------------------------- 수집 오케스트레이션
 # TicketDive 검색은 q 하나에 공연 20건(날짜순)까지만 돌려준다. 지역 키워드만 쓰면 회장에 공연이 몰린
 # 기간에는 먼 날짜 공연이 20건 밖으로 밀려 빠진다 — 2027-01-31 HABATAKE! IDOL!! Vol.32 @ BananaHall
@@ -2376,8 +2648,12 @@ TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "�
                      "Zirco Tokyo", "SHIBUYA DESEO", "恵比寿CreAto", "白金高輪SELENE", "池袋リヴォイス")
 TIGET_KEYWORDS = (("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス")
                   + FANMEET_KEYWORDS + ROOKIE_KEYWORDS)
-# TicketDive 검색 키워드 — 지역 + 회장명 + 팬 접촉형 + 신인·데뷔(2026-12-27). 중복 키워드는 한 번만 보낸다.
-TD_SEARCH_KEYWORDS = _dedupe_keywords(TD_KEYWORDS, TD_VENUE_KEYWORDS, FANMEET_KEYWORDS, ROOKIE_KEYWORDS)
+# TicketDive 무료 라이브 키워드 (2026-12-27) — 押忍フェス는 지방 투어 포함 아이돌 페스(9건 중 8건 신규),
+# 無銭은 '入場無料·무료 라이브' 표기(도쿄권 7건). LivePocket word 검색은 폴백이라 효과가 없어 넣지 않는다.
+TD_FREE_KEYWORDS = ("押忍フェス", "無銭")
+# TicketDive 검색 키워드 — 지역 + 회장명 + 팬 접촉형 + 신인·데뷔 + 무료 라이브(2026-12-27). 중복 키워드는 한 번만 보낸다.
+TD_SEARCH_KEYWORDS = _dedupe_keywords(TD_KEYWORDS, TD_VENUE_KEYWORDS, FANMEET_KEYWORDS, ROOKIE_KEYWORDS,
+                                      TD_FREE_KEYWORDS)
 
 # TicketDive 검색만 따로 쓰는 짧은 TTL 캐시. 포털 전체 캐시(12시간)가 신선한 동안에도
 # 판매 공개와 동시에 검색에 올라온 공연을 1시간 안에 잡는다.
@@ -2452,6 +2728,130 @@ def load_ticketdive_search(today: datetime.date, regions, cache_path: str, now: 
     doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"),
            "entries": {"search": {"fetchedAt": now.isoformat(timespec="seconds"), "records": recs}}}
     return recs, st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+
+
+def collect_tower_shibuya(today: datetime.date, long_horizon: int, matcher: dict = None) -> tuple:
+    """タワーレコード渋谷店 S3 JSON — 이번 달·다음 달 2 GET. (records, stats)."""
+    st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0, "posts": 0, "missing_months": 0}
+    out = []
+    y, m = today.year, today.month
+    months = [(y, m)]
+    m2 = m + 1
+    y2 = y
+    if m2 == 13:
+        m2, y2 = 1, y + 1
+    months.append((y2, m2))
+    for (yy, mm) in months:
+        url = TW_S3_URL % (yy, mm)
+        try:
+            text = http_get(url, timeout=25)
+            st["pages_ok"] += 1
+        except Exception as exc:  # noqa: BLE001
+            if getattr(exc, "code", None) == 404:
+                st["missing_months"] += 1  # 아직 등록 전인 달 — 오류가 아니다
+            else:
+                st["pages_failed"] += 1
+                st.setdefault("errors", []).append("%04d-%02d %s" % (yy, mm, type(exc).__name__))
+            time.sleep(0.3)
+            continue
+        try:
+            doc = json.loads(text)
+        except Exception:  # noqa: BLE001
+            st["pages_failed"] += 1
+            st.setdefault("errors", []).append("%04d-%02d json" % (yy, mm))
+            continue
+        for rec in parse_tower_shibuya_posts(doc, today, long_horizon):
+            st["posts"] += 1
+            if is_tower_shibuya_idol(rec, matcher):
+                rec.pop("cats", None)
+                out.append(rec)
+                st["kept"] += 1
+        time.sleep(0.3)
+    st["records"] = st["posts"]
+    return out, st
+
+
+def collect_riverplace(today: datetime.date, long_horizon: int) -> tuple:
+    """湊町リバープレイス プラザ1/3 목록 2 GET. (records, stats)."""
+    st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
+    out = []
+    for _key, venue, url in RV_PLAZAS:
+        try:
+            text = http_get(url, timeout=25)
+            st["pages_ok"] += 1
+        except Exception as exc:  # noqa: BLE001
+            st["pages_failed"] += 1
+            st.setdefault("errors", []).append("%s %s" % (venue, type(exc).__name__))
+            time.sleep(0.4)
+            continue
+        got = parse_riverplace_list(text, venue, today, long_horizon)
+        st["kept"] += len(got)
+        out.extend(got)
+        time.sleep(0.4)
+    st["records"] = st["kept"]
+    return out, st
+
+
+def collect_qs_mall(site: str, venue_name: str, list_url: str, source: str,
+                    today: datetime.date, long_horizon: int) -> tuple:
+    """큐즈몰 목록 1 GET + 芸能 상세 각 1 GET. (records, stats)."""
+    st = {"pages_ok": 0, "pages_failed": 0, "cards": 0, "candidates": 0, "detail_ok": 0,
+          "records": 0, "kept": 0}
+    out = []
+    try:
+        text = http_get(list_url, timeout=25)
+        st["pages_ok"] += 1
+    except Exception as exc:  # noqa: BLE001
+        st["pages_failed"] += 1
+        st.setdefault("errors", []).append("list %s" % type(exc).__name__)
+        return out, st
+    last = (today + datetime.timedelta(days=long_horizon)).isoformat()
+    for card in parse_qs_event_list(text):
+        st["cards"] += 1
+        if card["category"] != "芸能":
+            continue
+        title = card["title"]
+        if not title or _QS_NOISE_TITLE.search(title):
+            continue  # ポスター·パネル展示 같은 전시는 라이브가 아니다
+        href = card["href"]
+        if href.startswith("/"):
+            href = "https://qs-mall.jp" + href
+        if not href.startswith("http"):
+            continue
+        st["candidates"] += 1
+        try:
+            dtext = http_get(href, timeout=25)
+            st["pages_ok"] += 1
+        except Exception as exc:  # noqa: BLE001
+            st["pages_failed"] += 1
+            st.setdefault("errors", []).append("detail %s %s" % (href.rsplit("/", 1)[-1], type(exc).__name__))
+            time.sleep(0.4)
+            continue
+        info = parse_qs_event_detail(dtext)
+        time.sleep(0.4)
+        if info["category"] and info["category"] != "芸能":
+            continue
+        d = info["date"]
+        if not d or d < today.isoformat() or d > last:
+            continue
+        if not info["live"]:
+            continue
+        ttl = info["title"] or title
+        if _NOT_IDOL.search(ttl) or _GOODS_ONLY.search(ttl) or is_non_idol_band_text(ttl + " " + title):
+            continue
+        rec = {"source": source, "date": d, "title": ttl, "venue": info["venue"] or venue_name,
+               "lineup": [], "startTime": info["startTime"], "region": "osaka", "long": True,
+               "detailUrl": href}
+        if info["free"]:
+            rec["price"] = "観覧無料"
+            rec["walkIn"] = "ok"
+            rec["walkInNoteJa"] = "観覧無料"
+            rec["walkInNoteKo"] = "관람 무료"
+        out.append(rec)
+        st["detail_ok"] += 1
+        st["kept"] += 1
+    st["records"] = st["kept"]
+    return out, st
 
 
 def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int = 45,
@@ -2863,6 +3263,40 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
         cache_files[LF_CACHE_REL] = lf_cache_text
     except Exception as exc:  # noqa: BLE001
         report["sources"]["livefans"] = {"records": 0, "error": type(exc).__name__}
+
+    # 7) タワーレコード渋谷店 공식 S3 JSON — 이번 달·다음 달 2 GET (도쿄).
+    if not regions or "tokyo" in regions:
+        try:
+            tw_records, tw_st = collect_tower_shibuya(today, long_horizon, matcher)
+            report["sources"]["tower_shibuya"] = tw_st
+            records.extend(tw_records)
+        except Exception as exc:  # noqa: BLE001
+            report["sources"]["tower_shibuya"] = {"records": 0, "error": type(exc).__name__}
+    else:
+        report["sources"]["tower_shibuya"] = {"skipped": True, "records": 0}
+
+    # 8) 湊町リバープレイス プラザ1/3 로그 — 2 GET (오사카).
+    if not regions or "osaka" in regions:
+        try:
+            rv_records, rv_st = collect_riverplace(today, long_horizon)
+            report["sources"]["riverplace"] = rv_st
+            records.extend(rv_records)
+        except Exception as exc:  # noqa: BLE001
+            report["sources"]["riverplace"] = {"records": 0, "error": type(exc).__name__}
+    else:
+        report["sources"]["riverplace"] = {"skipped": True, "records": 0}
+
+    # 9) あべの·もりのみや キューズモール — 목록 2 GET + 芸能 상세 (오사카).
+    for site, venue_name, list_url, source in QS_MALLS:
+        if regions and "osaka" not in regions:
+            report["sources"][source] = {"skipped": True, "records": 0}
+            continue
+        try:
+            qs_records, qs_st = collect_qs_mall(site, venue_name, list_url, source, today, long_horizon)
+            report["sources"][source] = qs_st
+            records.extend(qs_records)
+        except Exception as exc:  # noqa: BLE001
+            report["sources"][source] = {"records": 0, "error": type(exc).__name__}
 
     report["cache_files"] = cache_files
     report["records_total"] = len(records)

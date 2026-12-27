@@ -2703,11 +2703,19 @@ PORTAL_SOURCES = {
     "livepocket": "LivePocket",
     "eventernote": "イベンターノート",
     "livefans": "LiveFans",
+    # 무료 야외·인스토어 직접 수집 (2026-12-27)
+    "tower_shibuya": "タワーレコード渋谷店",
+    "riverplace": "湊町リバープレイス",
+    "qs_abeno": "あべのキューズモール",
+    "qs_morinomiya": "もりのみやキューズモールBASE",
 }
 # 14일(기본 포털 창)을 넘어 미리 모으는 소스 — 공식 회장 스케줄·티켓 플랫폼·티켓/공연 집계.
 PORTAL_LONG_SOURCES = ("ticketdive", "tiget", "gorilla", "zepp_namba", "zepp_bayside",
                        "namba_hatch", "sunhall", "esaka_muse", "kyoto_muse", "kobe_world",
-                       "livepocket", "eventernote", "livefans")
+                       "livepocket", "eventernote", "livefans",
+                       "tower_shibuya", "riverplace", "qs_abeno", "qs_morinomiya")
+# 소스 정의를 새로 늘리면 예전 포털 캐시에는 이 키들이 없다 — 하나라도 빠진 캐시는 한 번 새로 수집한다.
+PORTAL_REQUIRED_SOURCES = ("tower_shibuya", "riverplace", "qs_abeno", "qs_morinomiya")
 _PORTAL_TICKET_DOMAINS = ("livepocket.jp", "ticketdive.com", "t-dv.com", "l-tike.com",
                           "tiget.net", "eplus.jp", "lawson", "zaiko.io")
 
@@ -2761,6 +2769,11 @@ _VENUE_CORE_RULES = (
     (re.compile(r"creato|クレアート"), "creato"),
     (re.compile(r"selene"), "selene"),
     (re.compile(r"リヴォイス|リボイス|re:?\s?voice|revoice"), "revoice"),
+    # 무료 야외·인스토어 직접 수집 (2026-12-27) — 출처마다 다른 표기("あべのキューズモール 3Fスカイコート" 등)를 묶는다.
+    (re.compile(r"タワーレコード渋谷|tower\s*records?\s*shibuya"), "towershibuya"),
+    (re.compile(r"あべの.*キューズモール|abeno.*qs"), "qsabeno"),
+    (re.compile(r"もりのみや.*キューズモール|キューズモール\s*base"), "qsmorinomiya"),
+    (re.compile(r"湊町リバープレイス|リバープレイス"), "riverplace"),
 )
 
 
@@ -3070,14 +3083,32 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     return records, report
 
 
+_TITLE_AT_TAIL = re.compile(r"\s*[@＠][^\s@＠]*\s*$")
+_TITLE_DECL_TAIL = re.compile(r"(?:詳細|開催|実施|発売|追加|出演|情報|デビュー|のお知らせ)*(?:決定|発表|公開|のお知らせ)$")
+
+
 def _title_similar(a: str, b: str) -> bool:
-    na, nb = _norm_name(a or ""), _norm_name(b or "")
+    """두 공연명이 같은 공연인지 — 정규화 후 같거나 포함 관계.
+
+    출처마다 붙이는 꼬리표가 달라도 같은 공연으로 묶는다:
+    Eventernote 는 제목 끝에 ' @会場' 을 붙이고('…[大阪会場] @あべのキューズモール'),
+    공식 페이지는 '…詳細決定！'·'…開催決定！' 같은 선언문을 달기도 한다
+    (2026-12-27 逢田梨香子 あべのキューズモール: eventernote 과 qs_abeno 중복).
+    """
+    sa = _TITLE_AT_TAIL.sub("", str(a or ""))
+    sb = _TITLE_AT_TAIL.sub("", str(b or ""))
+    na, nb = _norm_name(sa), _norm_name(sb)
     if not na or not nb:
         return False
     if na == nb:
         return True
     if min(len(na), len(nb)) >= 4 and (na in nb or nb in na):
         return True
+    ta = _TITLE_DECL_TAIL.sub("", na)
+    tb = _TITLE_DECL_TAIL.sub("", nb)
+    if ta != na or tb != nb:
+        if min(len(ta), len(tb)) >= 4 and (ta in tb or tb in ta):
+            return True
     return False
 
 
@@ -3089,7 +3120,9 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
     """포털 레코드 → 이벤트. (날짜+회장+공연명) 기준으로 소스 간 중복을 제거하고,
     정보가 더 많은 소스(idolgenba)를 우선한다."""
     prio = {"idolgenba": 0, "gorilla": 0, "zepp": 0, "namba_hatch": 0, "sunhall": 0,
-            "esaka_muse": 0, "kyoto_muse": 0, "kobe_world": 0, "ticketdive": 1, "tiget": 2,
+            "esaka_muse": 0, "kyoto_muse": 0, "kobe_world": 0,
+            "tower_shibuya": 0, "riverplace": 0, "qs_abeno": 0, "qs_morinomiya": 0,
+            "ticketdive": 1, "tiget": 2,
             "livepocket": 3, "eventernote": 4, "livefans": 5,
             "idol_live": 8, "idolwatch": 9}
     best = {}
@@ -3405,6 +3438,13 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     except ValueError:
         horizon = 14
     if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list):
+        # 새로 추가한 소스의 키가 캐시 report 에 없으면(소스 정의가 늘어난 직후) 한 번은 다시 수집한다.
+        cached_srcs = (doc.get("report") or {}).get("sources") or {}
+        cache_complete = (not isinstance(cached_srcs, dict) or not cached_srcs
+                          or all(k in cached_srcs for k in PORTAL_REQUIRED_SOURCES))
+    else:
+        cache_complete = False
+    if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list) and cache_complete:
         events = [e for e in doc["events"]
                   if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
         events, dropped_band = drop_non_idol_band_events(events)
@@ -6260,6 +6300,9 @@ _WALKIN_NOTE_KO_FIXED = {
     "前売→当日": "당일권 있음",
     "当日料金": "당일권 있음",
     "当日券あり": "당일권 있음",
+    # 무료 관람(観覧無料) 표기 — 무료 야외·인스토어 소스의 당일권 근거 문구.
+    "観覧無料": "관람 무료",
+    "入場無料": "입장 무료",
     "当日券なし": "당일권 없음",
     "前売のみ": "사전 판매만",
     "事前予約のみ": "사전 예약만",
