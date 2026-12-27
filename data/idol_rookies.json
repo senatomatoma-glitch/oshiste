@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T14:24:38+09:00",
+ "generatedAt": "2026-12-27T14:49:44+09:00",
  "today": "2026-12-27",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 24,
-  "debut": 15,
-  "member_restart": 9,
-  "new_member": 9,
+  "total": 38,
+  "debut": 25,
+  "member_restart": 13,
+  "new_member": 13,
   "restart": 0,
   "byMonth": {
-   "2026-12": 3,
-   "2027-01": 21
+   "2026-12": 8,
+   "2027-01": 30
   },
   "byRegion": {
-   "tokyo": 17,
+   "tokyo": 31,
    "osaka": 7,
    "other": 0
   }
@@ -112,6 +112,103 @@
    }
   },
   {
+   "id": "portal-idol-6e0302e1d4",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "FandL신체제스타토라이브「＋」 - NOW LOADING...90％ -",
+   "titleJa": "FandL新体制スタートライブ「＋」 - NOW LOADING...90％ -",
+   "team": "FandL",
+   "teamKey": "fandl",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 12:00 / START 12:40",
+   "timeJa": "OPEN 12:00 / START 12:40",
+   "t0": "12:40",
+   "venueKo": "요츠야LOTUS",
+   "venueJa": "四谷LOTUS",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E8%B0%B7LOTUS%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/54f80596-d9cc-449b-bb04-2b75bd94fa2d",
+   "ticketUrl": "https://ticketdive.com/event/newfandl1227",
+   "ticketSales": [
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-12-21T21:00+09:00",
+     "end": "2026-12-26T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "당일 판매",
+     "labelJa": "当日販売",
+     "kind": "first",
+     "start": "2026-12-27T00:00+09:00",
+     "end": "2026-12-27T21:30+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "validFrom": "2026-12-21",
+   "saleStart": "2026-12-21T21:00+09:00",
+   "saleEnd": "2026-12-27T21:30+09:00",
+   "mergedIds": [
+    "portal-idol-6e0302e1d4"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/fandl.webp",
+    "bioJa": "FandLは東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在7人で活動中。",
+    "members": [
+     {
+      "name": "鈴宮るな",
+      "nameKo": "스즈미야루나",
+      "photo": "assets/teams/fandl-m1.webp",
+      "xUrl": "https://x.com/Runa_FandL"
+     },
+     {
+      "name": "紗紗",
+      "nameKo": "사사",
+      "photo": "assets/teams/fandl-m2.webp",
+      "xUrl": "https://x.com/Sasa_FandL"
+     },
+     {
+      "name": "明風まる",
+      "nameKo": "메이카제마루",
+      "photo": "assets/teams/fandl-m3.webp",
+      "xUrl": "https://x.com/Maru_FandL"
+     },
+     {
+      "name": "月野うた",
+      "nameKo": "츠키노타",
+      "photo": "assets/teams/fandl-m4.webp",
+      "xUrl": "https://x.com/Uta_FandL"
+     },
+     {
+      "name": "ウノウノパラドックス",
+      "nameKo": "우노노파라독쿠스",
+      "photo": "assets/teams/fandl-m5.webp",
+      "xUrl": "https://x.com/Unopara_FandL"
+     },
+     {
+      "name": "カコミライ",
+      "nameKo": "카코미라이",
+      "photo": "assets/teams/fandl-m6.webp",
+      "xUrl": "https://x.com/Mirai_FandL"
+     },
+     {
+      "name": "浦丸ゆうか",
+      "nameKo": "우라마루유우카",
+      "photo": "assets/teams/fandl-m7.webp",
+      "xUrl": "https://x.com/Uramaru_y_FandL"
+     }
+    ]
+   }
+  },
+  {
    "id": "auto-varon-49445",
    "kind": "debut",
    "badge": "debut",
@@ -188,6 +285,138 @@
     "url": "https://www.youtube.com/watch?v=7nHuVH0YmI4",
     "videoKind": "official_live",
     "title": "SUGAR SPARK(シュガースパーク) 【ハイファイバイブス】LIVE at 2026.10.12 十三GABU"
+   }
+  },
+  {
+   "id": "portal-idol-4a405cc165",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "Debut",
+   "titleKo": "우자스키！ Debut LIVE 「LOVE OVERFLOW」",
+   "titleJa": "ウザ好き！ Debut LIVE 「LOVE OVERFLOW」",
+   "team": "ウザ好き！",
+   "teamKey": "ウザ好き",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:30",
+   "timeJa": "OPEN 18:00 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "시모키타자와샨구리라",
+   "venueJa": "下北沢シャングリラ",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%8C%97%E6%B2%A2%E3%82%B7%E3%83%A3%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%A9%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/cc706c90-7705-4192-8e3e-2cbdffebdcb9",
+   "ticketUrl": "https://t-dv.com/uzasuki_debut1227",
+   "ticketSales": [
+    {
+     "labelKo": "전방",
+     "labelJa": "前方",
+     "kind": "first",
+     "start": "2026-11-30T20:00+09:00",
+     "end": "2026-12-26T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-11-30T20:00+09:00",
+     "end": "2026-12-26T23:59+09:00",
+     "status": "closed"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "validFrom": "2026-11-30",
+   "saleStart": "2026-11-30T20:00+09:00",
+   "saleEnd": "2026-12-26T23:59+09:00",
+   "mergedIds": [
+    "portal-idol-4a405cc165"
+   ]
+  },
+  {
+   "id": "portal-idol-351fa87a75",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONE MAN",
+   "titleKo": "Prism☆Prince 1st ONE MAN LIVE『Prilogue』",
+   "titleJa": "Prism☆Prince 1st ONE MAN LIVE『Prilogue』",
+   "team": "Prism⭐︎Prince",
+   "teamKey": "prismprince",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 13:00 / START 13:30",
+   "timeJa": "OPEN 13:00 / START 13:30",
+   "t0": "13:30",
+   "venueKo": "SHIBUYA RING",
+   "venueJa": "SHIBUYA RING",
+   "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20RING%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/aaf97e7a-0f97-4807-a5fc-5c6e26f1eadb",
+   "ticketUrl": "https://ticketdive.com/event/PrismPrince1229",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-351fa87a75"
+   ]
+  },
+  {
+   "id": "portal-idol-d82f3df2b1",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "DEBUT",
+   "titleKo": "NO SEED DEBUT LIVE「하지마리니, 시도켄하이라나이. 」",
+   "titleJa": "NO SEED DEBUT LIVE「はじまりに、シード権はいらない。」",
+   "team": "NO SEED",
+   "teamKey": "noseed",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 13:30 / START 14:00",
+   "timeJa": "OPEN 13:30 / START 14:00",
+   "t0": "14:00",
+   "venueKo": "다이칸야마UNIT",
+   "venueJa": "代官山UNIT",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E4%BB%A3%E5%AE%98%E5%B1%B1UNIT%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/514f1f46-7600-4061-9209-8aa998466c5d",
+   "ticketUrl": "https://ticketdive.com/event/noseeddebut",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-d82f3df2b1"
+   ]
+  },
+  {
+   "id": "portal-idol-a60c94e3a6",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "KIKO신체제공개원맨 라이브『NEXT』",
+   "titleJa": "KIKO新体制お披露目ワンマンライブ『NEXT』",
+   "team": "KIKO",
+   "teamKey": "kiko",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 12:20 / START 12:40",
+   "timeJa": "OPEN 12:20 / START 12:40",
+   "t0": "12:40",
+   "venueKo": "GARRET udagawa",
+   "venueJa": "GARRET udagawa",
+   "map": "https://www.google.com/maps/search/?api=1&query=GARRET%20udagawa%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/466ac541-e98a-4df2-bbda-d0fc9e6e809c",
+   "ticketUrl": "https://t-dv.com/NEXT_1231",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-a60c94e3a6"
+   ],
+   "video": {
+    "url": "https://www.youtube.com/watch?v=jIRphbfw09g",
+    "videoKind": "official_mv",
+    "title": "Kiko - Blue Moon【Official Music Video】"
    }
   },
   {
@@ -380,12 +609,74 @@
    }
   },
   {
-   "id": "portal-tick-744e654d1b",
+   "id": "portal-idol-dd2cca306e",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONEMAN",
+   "titleKo": "MELYUME 1st ONEMAN LIVE",
+   "titleJa": "MELYUME 1st ONEMAN LIVE",
+   "team": "MELYUME",
+   "teamKey": "melyume",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 18:30",
+   "timeJa": "START 18:30",
+   "t0": "18:30",
+   "venueKo": "Veats Shibuya",
+   "venueJa": "Veats Shibuya",
+   "map": "https://www.google.com/maps/search/?api=1&query=Veats%20Shibuya%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/5792160f-849e-4eac-94cc-c2e14d60a97c",
+   "ticketUrl": "https://livepocket.jp/e/melyume_1stoneman",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-dd2cca306e"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/melyume.webp",
+    "bioJa": "MELYUMEは2026年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「清純派」。現在5人で活動中。",
+    "members": [
+     {
+      "name": "水町夏月",
+      "nameKo": "미즈마치카즈키",
+      "photo": "assets/teams/melyume-m1.webp",
+      "xUrl": "https://x.com/natsuki_mlym"
+     },
+     {
+      "name": "夢乃みみ",
+      "nameKo": "유메노미미",
+      "photo": "assets/teams/melyume-m2.webp",
+      "xUrl": "https://x.com/mimi_mlym"
+     },
+     {
+      "name": "綾瀬いろは",
+      "nameKo": "아야세이로하",
+      "photo": "assets/teams/melyume-m3.webp",
+      "xUrl": "https://x.com/iroha_mlym"
+     },
+     {
+      "name": "百菜まる",
+      "nameKo": "햐쿠나마루",
+      "photo": "assets/teams/melyume-m4.webp",
+      "xUrl": "https://x.com/maru_mlym"
+     },
+     {
+      "name": "七瀬みなみ",
+      "nameKo": "시치세미나미",
+      "photo": "assets/teams/melyume-m5.webp",
+      "xUrl": "https://x.com/minami_MLYM"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-idol-1570be9d22",
    "kind": "debut",
    "badge": "debut",
    "keyword": "デビュー",
-   "titleKo": "CHEERiUM 데뷔라이브「와타시타치, CHEERiUM데스!」",
-   "titleJa": "CHEERiUM デビューライブ「私たち、CHEERiUMです!」",
+   "titleKo": "CHEERiUM 데뷔라이브 「와타시타치, CHEERiUM데스!」",
+   "titleJa": "CHEERiUM デビューライブ 「私たち、CHEERiUMです!」",
    "team": "CHEERiUM",
    "teamKey": "cheerium",
    "start": "2027-01-06",
@@ -398,11 +689,11 @@
    "venueKo": "Spotify O-WEST",
    "venueJa": "Spotify O-WEST",
    "map": "https://www.google.com/maps/search/?api=1&query=Spotify%20O-WEST%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://ticketdive.com/event/CHEERiUM_DEBUTLIVE",
+   "detailUrl": "https://idolgenba.com/events/20a40114-37c8-4b67-8711-3db8d9538d74",
    "ticketUrl": "https://ticketdive.com/event/CHEERiUM_DEBUTLIVE",
    "walkIn": "unknown",
    "mergedIds": [
-    "portal-tick-744e654d1b"
+    "portal-idol-1570be9d22"
    ]
   },
   {
@@ -432,12 +723,68 @@
    ]
   },
   {
-   "id": "portal-tick-fc24286193",
+   "id": "portal-idol-5c8fbe2593",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "Debut",
+   "titleKo": "I♡DEVIL Debut Live",
+   "titleJa": "I♡DEVIL Debut Live",
+   "team": "I♡DEVIL",
+   "teamKey": "idevil",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 12:30 / START 13:00",
+   "timeJa": "OPEN 12:30 / START 13:00",
+   "t0": "13:00",
+   "venueKo": "아카바네ReNY alpha",
+   "venueJa": "赤羽ReNY alpha",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E7%BE%BDReNY%20alpha%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/cf59dd99-2682-4ce1-b238-a1825f06bdb4",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-5c8fbe2593"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/idevil.webp",
+    "bioKo": "DEVIL or TREAT? 악마 아이돌들이 영원한 할로윈 파티에 초대한다♡ 2027년 1월 9일 아카바ReNy에서 데뷔, 1월 16~17일 나고야·1월 23~24일 오사카 오미세 투어!",
+    "bioJa": "DEVIL or TREAT？あくまのアイドルたちがあなたを永遠のハロウィンパーティにご招待♡ 2027年1月9日、赤羽ReNyでデビュー。1月16・17日名古屋、1月23・24日大阪お披露目ツアー！",
+    "members": [
+     {
+      "name": "羽生ゆか",
+      "nameKo": "하뉴우유카",
+      "photo": "assets/teams/idevil-m1.webp",
+      "xUrl": "https://x.com/yukanekonyun"
+     },
+     {
+      "name": "葉月すみれ",
+      "nameKo": "하즈키스미레",
+      "photo": "assets/teams/idevil-m2.webp",
+      "xUrl": "https://x.com/sumirecos0"
+     },
+     {
+      "name": "神八つかさ",
+      "nameKo": "카미하치츠카사",
+      "photo": "assets/teams/idevil-m3.webp",
+      "xUrl": "https://x.com/kamiyanyan_TKS"
+     },
+     {
+      "name": "月城美紅",
+      "nameKo": "가츠시로미쿠",
+      "photo": "assets/teams/idevil-m4.webp",
+      "xUrl": "https://x.com/tsukishiromiku"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-idol-7873313b8b",
    "kind": "debut",
    "badge": "debut",
    "keyword": "デビュー",
-   "titleKo": "♡ 논치마 데뷔라이브 ♡",
-   "titleJa": "♡ のんちま デビューライブ ♡",
+   "titleKo": "논치마데뷔라이브",
+   "titleJa": "のんちまデビューライブ",
    "team": "のんちま",
    "teamKey": "のんちま",
    "start": "2027-01-09",
@@ -450,11 +797,117 @@
    "venueKo": "신주쿠motion",
    "venueJa": "新宿motion",
    "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFmotion%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://ticketdive.com/event/nonchimaDebutLive",
+   "detailUrl": "https://idolgenba.com/events/5d5fa136-5f37-4f41-a0a0-94cadf4f5959",
    "ticketUrl": "https://ticketdive.com/event/nonchimaDebutLive",
    "walkIn": "unknown",
    "mergedIds": [
-    "portal-tick-fc24286193"
+    "portal-idol-7873313b8b"
+   ]
+  },
+  {
+   "id": "portal-live-3f57f8a0ac",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONEMAN",
+   "titleKo": "Dr.CUTTER 1st ONEMAN LIVE『헤이사뵤우토』",
+   "titleJa": "Dr.CUTTER 1st ONEMAN LIVE『閉鎖病棟』",
+   "team": "Dr.CUTTER",
+   "teamKey": "drcutter",
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 19:00",
+   "timeJa": "START 19:00",
+   "t0": "19:00",
+   "venueKo": "시부야THE GAME",
+   "venueJa": "渋谷THE GAME",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7THE%20GAME%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/t2fo1",
+   "ticketUrl": "https://livepocket.jp/e/t2fo1",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-live-3f57f8a0ac"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/drcutter.webp",
+    "bioJa": "Dr.CUTTERは東京都を拠点に活動するアイドルグループ。ひとことで言うと「Neo原宿毒Kawaii」。現在8人で活動中。",
+    "members": [
+     {
+      "name": "眠夢",
+      "nameKo": "민유메",
+      "photo": "assets/teams/drcutter-m1.webp",
+      "xUrl": "https://x.com/Dr__nemu"
+     },
+     {
+      "name": "毒喰 病",
+      "nameKo": "도쿠쇼쿠 뵤우",
+      "photo": "assets/teams/drcutter-m2.webp",
+      "xUrl": "https://x.com/Dr__yami"
+     },
+     {
+      "name": "堕天使=憂憂",
+      "nameKo": "다텐시=유우유우",
+      "photo": "assets/teams/drcutter-m3.webp",
+      "xUrl": "https://x.com/Dr_uiui"
+     },
+     {
+      "name": "可哀 よごれ",
+      "nameKo": "카아이 요고레",
+      "photo": "assets/teams/drcutter-m4.webp",
+      "xUrl": "https://x.com/Dr_yogore"
+     },
+     {
+      "name": "ルカ",
+      "nameKo": "루카",
+      "photo": "assets/teams/drcutter-m5.webp",
+      "xUrl": "https://x.com/Dr__ruka"
+     },
+     {
+      "name": "Nekkkky",
+      "nameKo": "Nekkkky",
+      "photo": "assets/teams/drcutter-m6.webp",
+      "xUrl": "https://x.com/Dr_Nekky"
+     },
+     {
+      "name": "週休七日",
+      "nameKo": "슈우큐시치니치",
+      "photo": "assets/teams/drcutter-m7.webp",
+      "xUrl": "https://x.com/Dr_nanoka"
+     },
+     {
+      "name": "十アルタ",
+      "nameKo": "주우아루타",
+      "photo": "assets/teams/drcutter-m8.webp",
+      "xUrl": "https://x.com/Dr_aruta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-tick-ad6860ffd7",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONEMAN",
+   "titleKo": "Gimme!×Gimme! 1st ONEMAN LIVE “THE BEGINNING OF CHAOS”",
+   "titleJa": "Gimme!×Gimme! 1st ONEMAN LIVE “THE BEGINNING OF CHAOS”",
+   "team": "Gimme!×Gimme!",
+   "teamKey": "gimmegimme",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:30 / START 19:10",
+   "timeJa": "OPEN 18:30 / START 19:10",
+   "t0": "19:10",
+   "venueKo": "Spotify O-Crest",
+   "venueJa": "Spotify O-Crest",
+   "map": "https://www.google.com/maps/search/?api=1&query=Spotify%20O-Crest%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/Gimme2_1st",
+   "ticketUrl": "https://ticketdive.com/event/Gimme2_1st",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-ad6860ffd7"
    ]
   },
   {
@@ -585,6 +1038,11 @@
       "nameKo": "MOTOKI OHARA"
      }
     ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=Kb0og30uFlM",
+    "videoKind": "official_song_video",
+    "title": "G.O.A.T. 「Shadow」"
    }
   },
   {
@@ -611,6 +1069,32 @@
    "walkIn": "unknown",
    "mergedIds": [
     "portal-tick-d3060d80dc"
+   ]
+  },
+  {
+   "id": "portal-live-e677c54d9c",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "【다텐시키】 (diabell신체제공개공연)",
+   "titleJa": "【堕天式】 (diabell新体制お披露目公演)",
+   "team": "diabell",
+   "teamKey": "diabell",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 17:00",
+   "timeJa": "START 17:00",
+   "t0": "17:00",
+   "venueKo": "신주쿠ReNY",
+   "venueJa": "新宿ReNY",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFReNY%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/datenshiki-2027115-",
+   "ticketUrl": "https://livepocket.jp/e/datenshiki-2027115-",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-live-e677c54d9c"
    ]
   },
   {
@@ -756,13 +1240,40 @@
    }
   },
   {
+   "id": "portal-live-1a4f55479e",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "お披露目",
+   "titleKo": "【밤 공연】LEAP!유닏토다이치단공개라이브~와레와레하myao데아루. 나마에하마다나이~",
+   "titleJa": "【夜の部】LEAP!ユニット第一弾お披露目ライブ〜我々はmyaoである。名前はまだ無い〜",
+   "team": "LEAP!",
+   "teamKey": "leap",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 18:30",
+   "timeJa": "START 18:30",
+   "t0": "18:30",
+   "venueKo": "LIVEHOUSE＆CLUB ANTHEM AKIBA",
+   "venueJa": "LIVEHOUSE＆CLUB ANTHEM AKIBA",
+   "map": "https://www.google.com/maps/search/?api=1&query=LIVEHOUSE%EF%BC%86CLUB%20ANTHEM%20AKIBA%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/leap270116_night",
+   "ticketUrl": "https://livepocket.jp/e/leap270116_night",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-live-1a4f55479e",
+    "portal-live-836e3a429d"
+   ]
+  },
+  {
    "id": "portal-tick-ea24c10c1c",
    "kind": "debut",
    "badge": "debut",
    "keyword": "デビュー",
    "titleKo": "세츠나♾️렌사 단독데뷔라이브 ~하지마리노카네~（1/18）",
    "titleJa": "セツナ♾️レンサ 単独デビューライブ 〜はじまりの鐘〜（1/18）",
-   "team": "セツナ♾️レンサ",
+   "team": "セツナ∞レンサ",
    "teamKey": "セツナレンサ",
    "start": "2027-01-18",
    "end": "2027-01-18",
@@ -877,6 +1388,57 @@
    ]
   },
   {
+   "id": "portal-tick-44fadecb7e",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "Debut",
+   "titleKo": "silent drop Debut Live「하지마리노나미몬」",
+   "titleJa": "silent drop Debut Live「はじまりの波紋」",
+   "team": "silent drop",
+   "teamKey": "silentdrop",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:40 / START 19:00",
+   "timeJa": "OPEN 18:40 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "SHIBUYA THE GAME",
+   "venueJa": "SHIBUYA THE GAME",
+   "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20THE%20GAME%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/silentdrop-DebutLive",
+   "ticketUrl": "https://ticketdive.com/event/silentdrop-DebutLive",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-44fadecb7e"
+   ]
+  },
+  {
+   "id": "portal-towe-618cd78a2c",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "DEBUT",
+   "titleKo": "【Baby DONT Cry】JAPAN DEBUT MINI ALBUM『DAYBREAK / Replay -Japanese ver.-』미니 라이브＆토크 인스토어이벤트",
+   "titleJa": "【Baby DONT Cry】JAPAN DEBUT MINI ALBUM『DAYBREAK / Replay -Japanese ver.-』ミニライブ＆トーク インストアイベント",
+   "team": "Baby DONT Cry",
+   "teamKey": "babydontcry",
+   "start": "2027-01-22",
+   "end": "2027-01-22",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 19:00",
+   "timeJa": "START 19:00",
+   "t0": "19:00",
+   "venueKo": "타와레코도시부야미세",
+   "venueJa": "タワーレコード渋谷店",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E6%B8%8B%E8%B0%B7%E5%BA%97%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://www.towershibuya.jp/history/2027/1/22/238334",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-towe-618cd78a2c"
+   ]
+  },
+  {
    "id": "auto-vijon-56036",
    "kind": "debut",
    "badge": "debut",
@@ -963,6 +1525,32 @@
    ]
   },
   {
+   "id": "portal-tick-2e059c3130",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "포라리스마이루 신체제1st원맨 라이브 ~보쿠타치노타~",
+   "titleJa": "ポラリスマイル 新体制1stワンマンライブ 〜僕たちの歌〜",
+   "team": "ポラリスマイル",
+   "teamKey": "ポラリスマイル",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 19:00",
+   "timeJa": "OPEN 18:00 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "신주쿠ReNY",
+   "venueJa": "新宿ReNY",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFReNY%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/Yb37XvXSudNLQQUzeIPS",
+   "ticketUrl": "https://ticketdive.com/event/Yb37XvXSudNLQQUzeIPS",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-2e059c3130"
+   ]
+  },
+  {
    "id": "portal-tick-c3985a16da",
    "kind": "debut",
    "badge": "debut",
@@ -995,8 +1583,8 @@
    "keyword": "新体制",
    "titleKo": "코네코루신체제공개LIVE",
    "titleJa": "こねこる新体制お披露目LIVE",
-   "team": "こねこる",
-   "teamKey": "こねこる",
+   "team": "ねこ",
+   "teamKey": "ねこ",
    "start": "2027-01-30",
    "end": "2027-01-30",
    "month": "2027-01",
