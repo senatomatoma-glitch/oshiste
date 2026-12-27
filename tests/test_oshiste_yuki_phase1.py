@@ -1,0 +1,269 @@
+"""오시스테 유키 점검 1단계(②④⑤⑥⑦⑨) 회귀 검증.
+
+② 일본어 전용 OGP 진입 URL(‑ja.html) + og:locale=ja_JP · 일본어 og/title
+④ 「오늘의 오사카 지하 / 今日の大阪・地下アイドル」 원탭 칩 (cat=chika & region=osaka & quick=today)
+⑤ 추천 숙소 직링크(nook-direct) airbnb.jp 분기
+⑥ 공연 카드 𝕏 공유 버튼(+ @oshiste_jp 멘션 · ?event=<id> 링크) · planner.js @oshiste_jp 멘션
+⑦ 0건 메뉴(게시판·굿즈·공동구매·오시 게시판) 상단 메뉴 맨 뒤로
+⑨ hreflang(ja/ko) 상호 연결 + sitemap.xml 에 osaka-today-ja · 새 ‑ja URL 등록
+
+표준 라이브러리만 쓴다(네트워크·브라우저 없음).
+"""
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import oshiste_landing as landing  # noqa: E402
+import sync_idol_stay as idol  # noqa: E402
+
+BASE = "https://oshiste.com/"
+HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+      "xhtml": "http://www.w3.org/1999/xhtml"}
+
+# 파일 → (도착 KO 페이지, 제목) — 5장 모두 일본어 전용 OGP 진입 페이지
+JA_ENTRIES = {
+    "osaka-today-ja.html": ("osaka-today.html", "推しステ · 今日の大阪アイドル公演日程"),
+    "idol-stay-ja.html": ("idol-stay.html", "推しステ · アイドル公演日程 × ライブ周辺のおすすめ宿"),
+    "rookies-ja.html": ("rookies.html", "推しステ · 今月の新人アイドル公演"),
+    "venues-ja.html": ("venues.html", "推しステ · 会場ガイド（ライブハウス・ホール）"),
+    "index-ja.html": ("idol-stay.html", "推しステ（オシステ） — アイドル公演日程 × おすすめ宿"),
+}
+KO_WITH_JA = {
+    "idol-stay.html": "idol-stay-ja.html",
+    "osaka-today.html": "osaka-today-ja.html",
+    "rookies.html": "rookies-ja.html",
+    "index.html": "index-ja.html",
+}
+# index.html 은 canonical 이 idol-stay.html — hreflang ko/x-default 도 idol-stay.html 을 가리킨다.
+KO_HREFLANG_SELF = {"index.html": "idol-stay.html"}
+
+
+def read(name: str) -> str:
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def head_of(text: str) -> str:
+    return text.split("</head>", 1)[0]
+
+
+def meta(head: str, attr: str, name: str):
+    m = re.search(r'<meta %s="%s" content="([^"]*)">' % (attr, re.escape(name)), head)
+    return m.group(1) if m else None
+
+
+class JaOgpEntryPagesTests(unittest.TestCase):
+    def test_every_ja_entry_is_japanese_only_with_og_locale_ja_jp(self):
+        for name, (target, title) in JA_ENTRIES.items():
+            text = read(name)
+            head = head_of(text)
+            self.assertTrue(text.startswith('<!DOCTYPE html>\n<html lang="ja" data-lang="ja">'), name)
+            self.assertEqual(re.search(r"<title>(.*?)</title>", head, re.S).group(1), title, name)
+            self.assertIn('lang="ja"', text)
+            self.assertEqual(meta(head, "property", "og:locale"), "ja_JP", name)
+            self.assertEqual(meta(head, "property", "og:title"), title, name)
+            self.assertEqual(meta(head, "name", "twitter:title"), title, name)
+            self.assertEqual(meta(head, "property", "og:image"), BASE + "assets/og-image-ja.png", name)
+            self.assertEqual(meta(head, "name", "twitter:image"), BASE + "assets/og-image-ja.png", name)
+            self.assertEqual(meta(head, "property", "og:site_name"), "推しステ（オシステ）", name)
+            self.assertEqual(meta(head, "property", "og:url"), BASE + name, name)
+            self.assertEqual(meta(head, "property", "og:type"), "website", name)
+            self.assertEqual(meta(head, "name", "twitter:card"), "summary_large_image", name)
+            desc = meta(head, "name", "description")
+            self.assertTrue(desc and JA_RE.search(desc), name)
+            self.assertEqual(meta(head, "property", "og:description"), desc, name)
+            # 한글 0건 · 한국어 og-image.png 를 가리키지 않는다 · meta refresh 금지(X 카드 크롤러)
+            self.assertIsNone(HANGUL.search(text), name)
+            self.assertNotIn("assets/og-image.png", text, name)
+            self.assertNotIn("http-equiv", head, name)
+            self.assertNotIn("refresh", text, name)
+            # 자기 URL canonical · noindex 없음
+            self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, name), head)
+            self.assertIsNone(meta(head, "name", "robots"), name)
+            self.assertNotIn("noindex", text, name)
+            # 日本語に切り替えてから 〈도착 페이지〉?…&lang=ja 로 이동한다(쿼리 보존)
+            self.assertIn("window.OshisteLang.save(\"ja\")", text, name)
+            self.assertIn('window.location.replace("%s?" + rest.join("&"))' % target, text, name)
+            self.assertIn('rest.push("lang=ja")', text, name)
+            self.assertIn('href="%s?lang=ja"' % target, text, name)
+            self.assertIn('<script src="assets/lang-detect.js?v=20261226"></script>', head, name)
+            self.assertIn('<link rel="manifest" href="manifest.webmanifest">', head, name)
+
+    def test_ja_entry_pages_cross_link_ko_and_self_with_hreflang(self):
+        for name, (target, _title) in JA_ENTRIES.items():
+            head = head_of(read(name))
+            self.assertIn('<link rel="alternate" hreflang="ja" href="%s%s">' % (BASE, name), head, name)
+            # ko 상대: 도착 페이지(단 index-ja 의 ko 는 idol-stay.html — index.html canonical 과 동일)
+            ko_page = "idol-stay.html" if name == "index-ja.html" else target
+            self.assertIn('<link rel="alternate" hreflang="ko" href="%s%s">' % (BASE, ko_page), head, name)
+            self.assertIn('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, ko_page), head, name)
+
+    def test_ko_pages_link_back_to_their_ja_entry(self):
+        for ko, ja in KO_WITH_JA.items():
+            head = head_of(read(ko))
+            self_ko = KO_HREFLANG_SELF.get(ko, ko)
+            self.assertIn('<link rel="alternate" hreflang="ja" href="%s%s">' % (BASE, ja), head, ko)
+            self.assertIn('<link rel="alternate" hreflang="ko" href="%s%s">' % (BASE, self_ko), head, ko)
+            self.assertIn('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, self_ko), head, ko)
+
+    def test_ja_entry_generator_matches_checked_in_files(self):
+        docs = landing.build_ja_entries()
+        self.assertEqual(set(docs), {"idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html"})
+        for name, html in docs.items():
+            self.assertEqual(html, read(name), name)
+        # 기존 osaka-today-ja.html 도 같은 형식(제네레이터 출력 == 체크인 파일)
+        self.assertTrue(read("osaka-today-ja.html").startswith('<!DOCTYPE html>\n<html lang="ja" data-lang="ja">'))
+
+    def test_sync_hook_builds_all_ja_entries(self):
+        src = (ROOT / "scripts/sync_idol_stay.py").read_text(encoding="utf-8")
+        self.assertIn("oshiste_landing.build_ja_entries(", src)
+
+
+class SitemapRobotsHreflangTests(unittest.TestCase):
+    def test_sitemap_lists_ja_entry_urls_with_hreflang_alternates(self):
+        root = ET.fromstring(read("sitemap.xml"))
+        urls = root.findall("sm:url", NS)
+        by_loc = {}
+        for u in urls:
+            loc = u.findtext("sm:loc", namespaces=NS)
+            links = {l.get("hreflang"): l.get("href") for l in u.findall("xhtml:link", NS)}
+            by_loc[loc] = links
+        for name in JA_ENTRIES:
+            loc = BASE + name
+            self.assertIn(loc, by_loc, name)
+            self.assertEqual(by_loc[loc].get("ja"), loc, name)
+        for ko, ja in KO_WITH_JA.items():
+            if ko == "index.html":
+                continue  # index.html 은 사이트맵에 넣지 않는다(리다이렉트 루트) — index-ja 의 ko 상대는 idol-stay.html
+            loc = BASE + ko
+            self.assertIn(loc, by_loc, ko)
+            self.assertEqual(by_loc[loc].get("ja"), BASE + ja, ko)
+        # venues.html 도 sitemap 에서 venues-ja.html 과 상호 연결(파일 자체는 병렬 작업 보호로 미수정)
+        self.assertEqual(by_loc[BASE + "venues.html"].get("ja"), BASE + "venues-ja.html")
+
+    def test_robots_allows_every_ja_entry_page(self):
+        robots = read("robots.txt")
+        for name in JA_ENTRIES:
+            self.assertIn("Allow: /" + name, robots, name)
+
+
+class NookDirectJaLinkTests(unittest.TestCase):
+    def test_every_nook_direct_link_has_ko_and_ja_href(self):
+        page = read("idol-stay.html")
+        tags = re.findall(r'<a class="btn-airbnb nook-direct" [^>]*>', page)
+        self.assertGreater(len(tags), 100)
+        for tag in tags:
+            self.assertIn('data-ko-href="https://www.airbnb.co.kr/rooms/', tag)
+            self.assertIn('data-ja-href="https://www.airbnb.jp/rooms/', tag)
+            self.assertIn('target="_blank"', tag)
+            self.assertIn('rel="noopener noreferrer"', tag)
+            ko = re.search(r'data-ko-href="([^"]+)"', tag).group(1)
+            ja = re.search(r'data-ja-href="([^"]+)"', tag).group(1)
+            # 같은 객실·같은 체크인/아웃 — 도메인만 airbnb.jp 로 바뀐다
+            self.assertEqual(ja.replace("www.airbnb.jp/", "www.airbnb.co.kr/"), ko)
+
+    def test_airbnb_ja_url_switches_room_booking_url(self):
+        url = "https://www.airbnb.co.kr/rooms/1738341041853429094?check_in=2027-01-01&check_out=2027-01-02&adults=2"
+        self.assertEqual(idol.airbnb_ja_url(url),
+                         "https://www.airbnb.jp/rooms/1738341041853429094?check_in=2027-01-01&check_out=2027-01-02&adults=2")
+
+
+class CardXShareTests(unittest.TestCase):
+    def setUp(self):
+        self.page = read("idol-stay.html")
+
+    def test_every_card_has_one_x_share_button(self):
+        cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', self.page)
+        self.assertGreater(len(cards), 0)
+        self.assertEqual(self.page.count('class="btn-x-share"'), len(cards))
+        self.assertEqual(self.page.count('data-ko="𝕏 공유" data-ja="𝕏 シェア"'), len(cards))
+
+    def test_share_button_has_ko_and_ja_intent_urls_with_mention(self):
+        anchors = re.findall(r'<a class="btn-x-share" [^>]*>', self.page)
+        self.assertGreater(len(anchors), 0)
+        seen_ja = 0
+        for tag in anchors:
+            self.assertIn('target="_blank"', tag)
+            self.assertIn('rel="noopener noreferrer"', tag)
+            ko = unquote(re.search(r'data-ko-href="([^"]+)"', tag).group(1)).replace("&amp;", "&")
+            ja = unquote(re.search(r'data-ja-href="([^"]+)"', tag).group(1)).replace("&amp;", "&")
+            self.assertTrue(ko.startswith("https://twitter.com/intent/tweet?text="), ko)
+            self.assertTrue(ja.startswith("https://twitter.com/intent/tweet?text="), ja)
+            self.assertIn("@oshiste_jp", ko)
+            self.assertIn("@oshiste_jp", ja)
+            self.assertIn("url=https://oshiste.com/idol-stay.html?event=", ko)
+            self.assertIn("url=https://oshiste.com/idol-stay-ja.html?event=", ja)
+            # KO 문구에는 한글, JA 문구에는 일본어가 실제로 들어 있다
+            ko_text = ko.split("text=", 1)[1].split("&url=", 1)[0]
+            ja_text = ja.split("text=", 1)[1].split("&url=", 1)[0]
+            self.assertRegex(ko_text, HANGUL)
+            self.assertRegex(ja_text, JA_RE)
+            self.assertNotRegex(ko_text, JA_RE)
+            self.assertNotRegex(ja_text, HANGUL)
+            if "2026." in ja_text or "2027." in ja_text:
+                seen_ja += 1
+        self.assertGreater(seen_ja, 0)
+
+    def test_share_intent_urls_helper(self):
+        ev = {"id": "ev-1", "start": "2026-12-27", "end": "2026-12-27", "dateLabel": "2026.12.27(일)"}
+        ko, ja = idol.share_intent_urls(ev, "아사7시다요！쿄센슈우고", "朝7時だョ！強セン集合", "신주쿠WALLY", "新宿WALLY")
+        self.assertIn("idol-stay.html%3Fevent%3Dev-1", ko)
+        self.assertIn("idol-stay-ja.html%3Fevent%3Dev-1", ja)
+        self.assertIn("%40oshiste_jp", ko)
+        self.assertIn("%40oshiste_jp", ja)
+        self.assertEqual(idol.share_date_ja("2026.12.27(일)"), "2026.12.27（日）")
+        self.assertEqual(idol.share_date_ja("2026.12.10(목)–12.27(일)"), "2026.12.10（木）〜12.27（日）")
+
+    def test_planner_share_tweet_mentions_oshiste_jp(self):
+        js = read("assets/planner.js")
+        lines = [ln for ln in js.splitlines() if "shareTweet: function (n)" in ln]
+        self.assertEqual(len(lines), 2)
+        self.assertIn("@oshiste_jp", lines[0])
+        self.assertIn("@oshiste_jp", lines[1])
+        self.assertRegex(lines[0], HANGUL)
+        self.assertRegex(lines[1], JA_RE)
+
+
+class QuickPresetAndMenuOrderTests(unittest.TestCase):
+    def test_quick_preset_chip_exists_in_template_and_page(self):
+        for name in ("config/idol_stay_template.html", "idol-stay.html"):
+            text = read(name)
+            self.assertIn('id="pill-preset-osaka-chika-today"', text, name)
+            self.assertIn('data-ko="⚡ 오늘의 오사카 지하" data-ja="⚡ 今日の大阪・地下アイドル"', text, name)
+            self.assertIn("function syncPresetChip()", text, name)
+            self.assertIn("function presetChipOn()", text, name)
+            # 한 번 누르면 cat=chika · region=osaka · quick=today 3조건이 걸린다
+            self.assertIn('activeCat = off ? "all" : "chika"', text, name)
+            self.assertIn('activeRegion = off ? "all" : "osaka"', text, name)
+            self.assertIn('activeQuick = off ? "" : "today"', text, name)
+
+    def test_empty_menus_are_moved_to_the_back_of_hero_menu(self):
+        for name in ("config/idol_stay_template.html", "idol-stay.html"):
+            text = read(name)
+            i_rk = text.index('class="hero-board" href="rookies.html"')
+            i_ven = text.index('class="hero-board" href="venues.html"')
+            i_plan = text.index('class="hero-board planner-entry" href="planner.html"')
+            i_top = text.index('class="hero-board" href="top.html"')
+            i_ann = text.index('class="hero-board" href="anniversary.html"')
+            i_ads = text.index('class="hero-board" href="ads.html"')
+            i_board = text.index('href="board.html" data-ko="🎟️ 게시판"')
+            i_shop = text.index('href="shop.html" data-ko="🛍 굿즈·체키 주문"')
+            i_group = text.index('href="groupbuy.html" data-ko="🎂 공동구매"')
+            i_oshi = text.index('href="oshi-board.html" data-ko="👑 오시 게시판"')
+            self.assertTrue(i_rk < i_ven < i_plan < i_top < i_ann < i_ads, name)
+            self.assertTrue(i_ads < i_board < i_shop < i_group < i_oshi, name)
+            # 삭제하지 않는다 — 4개 0건 메뉴 모두 남아 있다
+            self.assertIn('data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板"', text)
+            self.assertIn('data-ko="👑 오시 게시판" data-ja="👑 推し掲示板"', text)
+            self.assertIn('data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文"', text)
+            self.assertIn('data-ko="🎂 공동구매" data-ja="🎂 共同購入"', text)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -35,11 +35,12 @@ TODAY_FILES = ("osaka-today.html",)
 LANDING_FILES = GENRE_FILES + AREA_FILES + VENUE_FILES + TODAY_FILES
 CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
               "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "ads.html", "legal.html")
-# sitemap.xml 순서 — 핵심 페이지(+🌟 이달의 신인 rookies.html) 다음에 SEO 랜딩.
+# sitemap.xml 순서 — 핵심 페이지(+🌟 이달의 신인 rookies.html) 다음에 SEO 랜딩, 맨 끝에 일본어 전용 OGP 진입 페이지.
 SITEMAP_CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                       "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "rookies.html",
                       "ads.html", "legal.html")
-ALL_PUBLIC = SITEMAP_CORE_PAGES + LANDING_FILES
+JA_ENTRY_FILES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html")
+ALL_PUBLIC = SITEMAP_CORE_PAGES + LANDING_FILES + JA_ENTRY_FILES
 
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")

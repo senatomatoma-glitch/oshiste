@@ -5582,7 +5582,7 @@ def share_date_ja(label) -> str:
     out = str(label or "")
     for ko, ja in _SHARE_WEEKDAY_JA.items():
         out = out.replace(ko, ja)
-    return out.replace(")–", "）〜")
+    return out.replace("）–", "）〜")
 
 
 def share_intent_urls(ev: dict, artist_ko: str, artist_ja: str, venue_ko: str, venue_ja: str):
@@ -6440,7 +6440,7 @@ def build_idol_stay_jsonld(events: list, limit: int = 10, venue_doc: dict = None
 
 
 def build_venues_jsonld(doc: dict) -> str:
-    """venues.html: 회장 20곳 ItemList of EventVenue (공개 가이드 JSON 의 실제 이름·주소)."""
+    """venues.html: 회장 23곳 ItemList of EventVenue (공개 가이드 JSON 의 실제 이름·주소)."""
     venues = [v for v in (doc or {}).get("venues") or [] if isinstance(v, dict)]
     items = []
     for i, v in enumerate(venues, 1):
@@ -6464,7 +6464,7 @@ def build_venues_jsonld(doc: dict) -> str:
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": SITE_BASE_URL + "venues.html#venues",
-        "name": "오시스테 주요 회장 원정 가이드 20곳",
+        "name": "오시스테 주요 회장 원정 가이드 23곳",
         "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListElement": items,
@@ -7031,7 +7031,7 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
 
 
 # --------------------------------------------------------------------------- 회장 가이드 칩 · 주목 공연 TOP 10
-# 2번: 주요 회장 원정 가이드 20곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
+# 2번: 주요 회장 원정 가이드 23곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
 #       공연 카드 회장 이름이 이 목록과 '정확히' 같을 때만 🏟️ 가이드 칩을 붙인다(복수 회장 표기는 제외).
 GUIDE_SLUG_VENUES = {
     "kyocera-dome-osaka": ("교세라돔 오사카", "교세라돔 오사카(오사카돔)", "京セラドーム大阪", "京セラドーム大阪(大阪ドーム)"),
@@ -7051,6 +7051,10 @@ GUIDE_SLUG_VENUES = {
     "namba-hatch": ("난바 Hatch", "난바Hatch", "난바 해치", "なんばHatch", "NAMBA Hatch"),
     "gorilla-hall-osaka": ("고릴라 홀 오사카 (GORILLA HALL OSAKA)", "고릴라 홀 오사카", "고릴라 홀",
                            "GORILLA HALL OSAKA", "GORILLA HALL"),
+    # ↓ 2026-12-27 추가 오사카 3곳 (venue_guides.json 20→23곳)
+    "umeda-amhall": ("梅田amHALL", "우메다amHALL", "梅田amHALL(アムホール)", "amHALL"),
+    "shinsaibashi-varon": ("心斎橋 VARON", "心斎橋VARON", "신사이바시 VARON", "신사이바시VARON"),
+    "umeda-bangboo": ("梅田 BANGBOO", "梅田BANGBOO", "우메다 BANGBOO", "우메다BANGBOO"),
     "nippon-budokan": ("일본 무도관 (니폰 부도칸)", "일본 무도관", "니폰 부도칸", "日本武道館", "Nippon Budokan"),
     "gmo-arena-saitama": ("GMO 아레나 사이타마 (구 사이타마 슈퍼아레나)", "GMO 아레나 사이타마", "GMO아레나 사이타마",
                           "GMOアリーナさいたま", "GMOアリーナさいたま（さいたまスーパーアリーナ）",

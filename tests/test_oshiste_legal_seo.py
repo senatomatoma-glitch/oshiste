@@ -22,6 +22,9 @@ PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "bo
                 "osaka-artist.html", "osaka-oshi.html",
                 "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html", "amemura-beyond.html",
                 "osaka-today.html")
+# sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 페이지 5장 (osaka-today-ja 는 기존부터 있던 것).
+JA_ENTRY_PAGES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html")
+SITEMAP_PAGES = PUBLIC_PAGES + JA_ENTRY_PAGES
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -298,6 +301,8 @@ class RobotsSitemapTests(unittest.TestCase):
         self.assertNotIn("/oshiste/", read("robots.txt"))
         for page in PUBLIC_PAGES:
             self.assertTrue(robots_allows(rules, "/" + page), page)
+        for page in JA_ENTRY_PAGES:
+            self.assertTrue(robots_allows(rules, "/" + page), page)
         for data in ("data/board.json", "data/shop.json", "data/groupbuys.json",
                      "data/idol_availability.json", "data/idol_events.json",
                      "data/idol_events_auto.json", "data/idol_teams.json"):
@@ -315,8 +320,8 @@ class RobotsSitemapTests(unittest.TestCase):
         root = ET.fromstring(read("sitemap.xml"))
         urls = root.findall("sm:url", NS)
         locs = [u.findtext("sm:loc", namespaces=NS) for u in urls]
-        self.assertEqual(len(locs), len(PUBLIC_PAGES))
-        self.assertEqual(locs, [BASE + page for page in PUBLIC_PAGES])
+        self.assertEqual(len(locs), len(SITEMAP_PAGES))
+        self.assertEqual(locs, [BASE + page for page in SITEMAP_PAGES])
         # lastmod 는 sync_idol_stay.py 가 데이터·페이지 변경에 맞춰 자동으로 올린다(고정 날짜 하드코딩 금지).
         # 날짜 형식은 YYYY-MM-DD, 하한은 SEO 최적화 배포일, 상한은 오늘(JST).
         today_jst = datetime.datetime.now(

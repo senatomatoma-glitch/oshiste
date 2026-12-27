@@ -1599,11 +1599,13 @@ class AirbnbRegionLinkTests(unittest.TestCase):
             if rec.get("status") == "open":
                 open_cards += 1
         self.assertGreater(open_cards, 0)
-        # nook-direct(누쿠하우스 객실 직링크)는 기존 airbnb.co.kr 그대로 — JA 전환 속성 없음
+        # nook-direct(누쿠하우스 객실 직링크) — KO 기본 href=airbnb.co.kr 그대로 + JA 모드 data-ja-href=airbnb.jp
+        # (일반 Airbnb 버튼과 같은 airbnb.jp 전환을 2026-12-27 부터 함께 단다).
         m = re.search(r'<a class="btn-airbnb nook-direct" [^>]*>', self.page)
         self.assertTrue(m)
         self.assertIn("https://www.airbnb.co.kr/rooms/", m.group(0))
-        self.assertNotIn("data-ja-href", m.group(0))
+        self.assertIn('data-ko-href="https://www.airbnb.co.kr/rooms/', m.group(0))
+        self.assertIn('data-ja-href="https://www.airbnb.jp/rooms/', m.group(0))
 
     def test_korea_cards_have_airbnb_search_buttons_but_no_nook_blocks(self):
         korea = [eid for eid, ev in self.planner.items() if ev.get("region") == "korea"]
