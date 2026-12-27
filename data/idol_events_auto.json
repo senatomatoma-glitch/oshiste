@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T21:22:14+09:00",
+ "generatedAt": "2026-12-27T22:30:11+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,23 +142,22 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 102,
-  "pages_failed": 2,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 831,
-  "kept": 352,
-  "dropped_past": 454,
+  "entries": 840,
+  "kept": 353,
+  "dropped_past": 461,
   "dropped_curated": 4,
   "dropped_same": 14,
-  "dropped_non_idol_band": 30,
-  "detail_cached": 149,
+  "dropped_non_idol_band": 31,
+  "detail_cached": 151,
   "detail_fetched": 9,
   "detail_failed": 0,
-  "keyword_filtered": 359,
+  "keyword_filtered": 384,
   "skipped": [],
   "errors": [
-   "grit 2026-12 URLError",
-   "grit 2027-01 URLError"
+   "marz 2027-03 URLError"
   ]
  },
  "events": [
@@ -8900,8 +8899,8 @@
      "url": "https://livepocket.jp/e/cozmic20270106taiban"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSales": [
     {
      "labelJa": "先着販売受付",
@@ -8968,8 +8967,8 @@
      "url": "https://livepocket.jp/e/cozmic20270106"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSales": [
     {
      "labelJa": "先着販売受付",
@@ -12573,6 +12572,21 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-06",
+   "ticketSales": [
+    {
+     "labelJa": "先着販売",
+     "labelKo": "선착 판매",
+     "kind": "first",
+     "start": "2026-12-06T20:00+09:00",
+     "end": "2027-01-11T11:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-11T11:30+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
    "teamAttrs": {
     "genders": [
      "female"
@@ -12640,6 +12654,19 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-26",
+   "ticketSales": [
+    {
+     "labelJa": "先着販売",
+     "labelKo": "선착 판매",
+     "kind": "first",
+     "start": "2026-12-26T20:00+09:00",
+     "end": "2027-01-11T16:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-11T16:30+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -20851,6 +20878,60 @@
    "ticketLinks": [],
    "detailParsed": true,
    "goodsPrices": [],
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-beyond-58584",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "아메무라",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "beyond",
+   "detailUrl": "https://www.beyond-osaka.jp/schedule/detail/58584",
+   "artist": "虜なるプレリュードLIVE TOUR 2027",
+   "tour": "アメリカ村 BEYOND 공식 스케줄",
+   "venue": "아메리카무라 BEYOND",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "dateLabel": "2027.2.13(토)",
+   "time": "OPEN 17:00 / START 17:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-13",
+    "checkout": "2027-02-14",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "虜なるプレリュードlive tour 2027 아메리카무라 beyond 아메무라 osaka 2027-02-13 虜なるプレリュード",
+   "lineup": [
+    "虜なるプレリュード"
+   ],
+   "openTime": "17:00",
+   "startTime": "17:30",
+   "timeText": "",
+   "price": "Sチケット ¥5,000 / 一般チケット ¥2,000（別途1Drink代金¥700-必要）",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://toripre-fc.com/blogs/news/yFxXcqi3sGHGjXrwuhp23"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
    "teamAttrs": {
     "genders": [],
     "categories": [
