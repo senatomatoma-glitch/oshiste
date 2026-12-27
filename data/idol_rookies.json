@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T04:30:17+09:00",
+ "generatedAt": "2026-12-28T04:38:37+09:00",
  "today": "2026-12-28",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -2136,7 +2136,30 @@
    "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFCat%E2%80%99s%20hole%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%96%E2%88%92%EF%BC%91%EF%BC%90%20%E6%96%B0%E5%AE%BF%E7%AC%AC%E4%BA%8C%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%20B1",
    "detailUrl": "https://ticketdive.com/event/9eap9b596Ra7opgBcCUW",
    "ticketUrl": "https://ticketdive.com/event/9eap9b596Ra7opgBcCUW",
-   "walkIn": "unknown",
+   "ticketSales": [
+    {
+     "labelKo": "1/28(목) 1부제 RC DA 아오라구 ST LM 키루 AM MN RE",
+     "labelJa": "1/28(木) 1部制 RC DA 青ラグ ST LM きる AM MN RE",
+     "kind": "first",
+     "start": "2026-12-27T19:10+09:00",
+     "end": "2027-01-28T15:30+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "Re:clock사이젠추첨",
+     "labelJa": "Re:clock最前抽選",
+     "kind": "lottery",
+     "start": "2026-12-28T20:00+09:00",
+     "end": "2027-01-24T23:00+09:00",
+     "status": "upcoming"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 ¥700",
+   "walkInNoteJa": "当日券 ¥700",
+   "validFrom": "2026-12-27",
+   "saleStart": "2026-12-27T19:10+09:00",
+   "saleEnd": "2027-01-28T15:30+09:00",
    "mergedIds": [
     "portal-tick-78d5629f5e"
    ]
@@ -2162,7 +2185,38 @@
    "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFReNY%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/Yb37XvXSudNLQQUzeIPS",
    "ticketUrl": "https://ticketdive.com/event/Yb37XvXSudNLQQUzeIPS",
-   "walkIn": "unknown",
+   "ticketSales": [
+    {
+     "labelKo": "FC선행 추첨",
+     "labelJa": "FC先行抽選",
+     "kind": "lottery",
+     "start": "2026-10-11T20:30+09:00",
+     "end": "2026-10-18T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-10-20T20:00+09:00",
+     "end": "2027-01-27T23:59+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-12-22T22:00+09:00",
+     "end": "2027-01-27T23:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ng",
+   "walkInNoteKo": "당일권 없음",
+   "walkInNoteJa": "当日券なし",
+   "validFrom": "2026-10-20",
+   "saleStart": "2026-10-11T20:30+09:00",
+   "saleEnd": "2027-01-27T23:59+09:00",
    "mergedIds": [
     "portal-tick-2e059c3130"
    ],
@@ -2249,7 +2303,36 @@
    "map": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AASELENE%20b2%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
    "ticketUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
+   "ticketSales": [
+    {
+     "labelKo": "선행 추첨 (전방 (S)에리어)",
+     "labelJa": "先行抽選（前方(S)エリア）",
+     "kind": "lottery",
+     "start": "2026-12-01T20:00+09:00",
+     "end": "2026-12-08T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "통상판매 (일반 에리어)",
+     "labelJa": "通常販売（一般エリア）",
+     "kind": "first",
+     "start": "2026-12-10T20:00+09:00",
+     "end": "2027-01-28T20:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "통상판매 (후방 에리어)",
+     "labelJa": "通常販売（後方エリア）",
+     "kind": "first",
+     "start": "2027-01-20T20:00+09:00",
+     "end": "2027-01-29T18:15+09:00",
+     "status": "upcoming"
+    }
+   ],
    "walkIn": "unknown",
+   "validFrom": "2026-12-10",
+   "saleStart": "2026-12-01T20:00+09:00",
+   "saleEnd": "2027-01-29T18:15+09:00",
    "mergedIds": [
     "portal-tick-c3985a16da"
    ],
@@ -2409,7 +2492,22 @@
    "map": "https://www.google.com/maps/search/?api=1&query=GOTANDA%20G3%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/connect0130",
    "ticketUrl": "https://ticketdive.com/event/connect0130",
-   "walkIn": "unknown",
+   "ticketSales": [
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-12-27T22:30+09:00",
+     "end": "2027-01-29T23:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 +¥1,000",
+   "walkInNoteJa": "当日券 +¥1,000",
+   "validFrom": "2026-12-27",
+   "saleStart": "2026-12-27T22:30+09:00",
+   "saleEnd": "2027-01-29T23:59+09:00",
    "mergedIds": [
     "portal-tick-d6d34bb671"
    ]
@@ -2504,7 +2602,28 @@
    "map": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BF%20The%20Garden%20Hall%20%E6%9D%B1%E4%BA%AC",
    "detailUrl": "https://ticketdive.com/event/270130_anthurium",
    "ticketUrl": "https://ticketdive.com/event/270130_anthurium",
+   "ticketSales": [
+    {
+     "labelKo": "선행 추첨 판매",
+     "labelJa": "先行抽選販売",
+     "kind": "lottery",
+     "start": "2026-12-23T21:00+09:00",
+     "end": "2027-01-10T23:59+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "일반 선착 판매",
+     "labelJa": "一般先着販売",
+     "kind": "first",
+     "start": "2027-01-12T20:00+09:00",
+     "end": "2027-01-29T23:59+09:00",
+     "status": "upcoming"
+    }
+   ],
    "walkIn": "unknown",
+   "validFrom": "2027-01-12",
+   "saleStart": "2026-12-23T21:00+09:00",
+   "saleEnd": "2027-01-29T23:59+09:00",
    "mergedIds": [
     "portal-tick-b19d99a523"
    ],

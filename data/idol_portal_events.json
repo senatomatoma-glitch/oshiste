@@ -327,8 +327,8 @@
   },
   "extra_records": 2328,
   "records_total": 3934,
-  "dropped_duplicate": 14,
-  "status": "collected",
+  "dropped_duplicate": 2,
+  "status": "cached",
   "unique_events": 2620,
   "duplicates_removed": 1115,
   "carried_over": 7,
@@ -336,7 +336,9 @@
    "other"
   ],
   "manual_added": 0,
-  "manual_patched": 3
+  "manual_patched": 0,
+  "age_hours": 0.5,
+  "events_now": 2618
  },
  "events": [
   {
@@ -1722,55 +1724,6 @@
    ]
   },
   {
-   "id": "portal-idol-210306936e",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/c8eed515-a4f3-407f-b01e-8c456f7f506e",
-   "artist": "東京×大阪 過去衣装特典会（ASOBIFACTORY）",
-   "tour": "출처: 아이돌 현장",
-   "venue": "ASOBIFACTORY",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "dateLabel": "2026.12.28(월)",
-   "time": "START 11:00",
-   "openTime": "",
-   "startTime": "11:00",
-   "timeText": "",
-   "lineup": [
-    "Poifull",
-    "Morpho",
-    "F!ORE",
-    "pureran story",
-    "INOiZe♪"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "東京×大阪 過去衣装特典会（asobifactory） asobifactory poifull morpho f!ore pureran story inoize♪",
-   "tourJa": "出典：アイドル現場",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/"
-    }
-   ],
-   "eventType": "その他"
-  },
-  {
    "id": "portal-idol-255a60e03f",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -2326,48 +2279,6 @@
    "search": "【2部】ライブ×ファンミーティング grit at shibuya 東雲はる",
    "tourJa": "出典：アイドルライブポータル",
    "eventType": "ライブ"
-  },
-  {
-   "id": "portal-idol-440a38a9bb",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idol_live",
-   "detailUrl": "https://idol-live.net/events/102671",
-   "artist": "まんぷく祭～2026年ありがとう♡年末SP〜",
-   "tour": "출처: 아이돌 라이브 포털",
-   "venue": "SHIBUYA BUZZLIVE",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "dateLabel": "2026.12.28(월)",
-   "time": "START 11:00",
-   "openTime": "",
-   "startTime": "11:00",
-   "timeText": "START 11:00",
-   "lineup": [
-    "びっくえんじぇる"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "まんぷく祭～2026年ありがとう♡年末sp〜 shibuya buzzlive びっくえんじぇる",
-   "tourJa": "出典：アイドルライブポータル",
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "idolwatch"
-   ]
   },
   {
    "id": "portal-idol-54a9aa2d98",

@@ -687,5 +687,62 @@ class TeamProfileAutomationInstallTests(unittest.TestCase):
             self.assertIn("default: \"40\"", wf)
 
 
+class BracketAliasLinkTests(unittest.TestCase):
+    """괄호 별칭 76쌍 중 정본이 같은 팀인 쌍(50쌍)이 정본 프로필로 연결되는지 검증(2026-12-28)."""
+
+    def setUp(self):
+        self.profiles = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        self.teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        self.p_by = {idol._norm_name(r["name"]): r for r in self.profiles["teams"]}
+        self.t_by = {idol._norm_name(t["name"]): t for t in self.teams_doc["teams"]}
+
+    def test_representative_bracket_aliases_resolve_to_canonical_profile(self):
+        cases = {
+            "Appare!(天晴れ！原宿)": "Appare!",
+            "Gran☆Ciel(Jewel☆Ciel)": "Gran☆Ciel",
+            "アンチテーゼ(アカツキ)": "アンチテーゼ",
+            "泡沫パーティーズ(駆け出しの飛行少女)": "泡沫パーティーズ",
+            "JAPANARIZM(はっぴっぴ)": "JAPANARIZM",
+            "LIE LILIE(KITTIES)": "LIE LILIE",
+            "テラテラ(テラス×テラス)": "テラテラ",
+            "ドットビーピーエム(.BPM)": "ドットビーピーエム",
+            "独裁人間(独ちゃんず)": "独裁人間",
+            "kimikara": "kimikara（きみから)",
+            "사쿠라자카46": "사쿠라자카46 (櫻坂46)",
+        }
+        for alias_name, canon_name in cases.items():
+            alias_row = self.t_by.get(idol._norm_name(alias_name))
+            canon = self.p_by.get(idol._norm_name(canon_name))
+            self.assertIsNotNone(alias_row, alias_name)
+            self.assertIsNotNone(canon, canon_name)
+            self.assertEqual(alias_row.get("aliasOf"), canon["name"], alias_name)
+            self.assertIn(alias_name, canon.get("aliases") or [], canon_name)
+            self.assertTrue(any(canon.get(k) for k in ("photo", "bioJa", "bio", "members", "links", "gender")), canon_name)
+            # 별칭 행은 프로필 사본(사진)을 따로 두지 않는다(상세 프로필 중복 집계 방지).
+            self.assertNotIn("photo", alias_row, alias_name)
+
+    def test_every_alias_row_points_to_canonical_row_with_alias(self):
+        checked = 0
+        for key, row in self.t_by.items():
+            canon_name = row.get("aliasOf")
+            if not canon_name:
+                continue
+            canon = self.t_by.get(idol._norm_name(canon_name))
+            if canon is None:
+                continue  # 롤오버로 정본 행이 공개 팀 DB에서 빠진 경우
+            self.assertIn(row["name"], canon.get("aliases") or [], row["name"])
+            self.assertNotIn("photo", row, row["name"])
+            checked += 1
+        self.assertGreaterEqual(checked, 40)
+
+    def test_risky_member_style_bracket_pair_is_not_linked(self):
+        # 'ゆら(キューハチパーセント！)' 는 멤버 표기(다른 팀 'ゆら'와 동일인 아님) — 별칭으로 연결하지 않는다.
+        row = self.t_by.get(idol._norm_name("ゆら(キューハチパーセント！)"))
+        if row is not None:
+            self.assertNotIn("aliasOf", row)
+        for p in self.profiles["teams"]:
+            self.assertNotIn("ゆら(キューハチパーセント！)", p.get("aliases") or [])
+
+
 if __name__ == "__main__":
     unittest.main()

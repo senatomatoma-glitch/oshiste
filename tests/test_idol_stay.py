@@ -2034,11 +2034,14 @@ class NonIdolBandExclusionTests(unittest.TestCase):
 
     def test_placeholder_team_names_filtered_only_in_team_db(self):
         for name in ("詳細画像をご確認下さい。", "詳細欄をご確認下さい", "coming soon...", "comig soon!!",
-                     "wTBA", "a…", "…", "???"):
+                     "wTBA", "TBA", "TBC", "a…", "…", "???", "詳細画像", "詳細画像参照",
+                     "後日発表", "出演者後日発表", "随時更新", "画像参照", "フライヤー参照",
+                     "チラシ参照", "タイムテーブル参照", "タイムテーブルをご確認ください"):
             self.assertTrue(idol.is_placeholder_team_name(name), name)
         for name in ("タイトル未定", "ディノゾール(BAND SET)", "ya!ya?", "ワガママきいて??",
                      "僕と契約して狂依存してよ…", "シンガーズハイ and more…", "I♡DEVIL", "Devil ANTHEM.",
-                     "[Guest] ちっぽけほのか"):
+                     "[Guest] ちっぽけほのか", "マシンガンエチケット", "大石裕太郎(BAND SET)",
+                     "タイムテーブル", "TBA友の会"):
             self.assertFalse(idol.is_placeholder_team_name(name), name)
         events = [
             {"id": "auto-clubdrop-45490", "artist": "新神楽忘年会 愛と誠2026 4th Day",
@@ -2058,6 +2061,40 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         kept, dropped = idol.drop_non_idol_band_events(events)
         self.assertEqual(dropped, 0)
         self.assertEqual(len(kept), 3)
+
+    def test_placeholder_lineup_stripped_from_event_chips_and_cache(self):
+        # 공연 카드 '출연' 칩에서 안내문을 뺀다 — 같은 이벤트의 진짜 출연팀은 그대로 둔다.
+        ev = {"id": "auto-clubdrop-45490", "artist": "新神楽忘年会 愛と誠2026 4th Day",
+              "lineup": ["詳細画像をご確認下さい。", "I♡DEVIL"],
+              "search": "新神楽忘年会 愛と誠2026 4th day 아메무라 osaka 2026-12-28 詳細画像をご確認下さい。 i♡devil"}
+        self.assertTrue(idol.strip_placeholder_lineup(ev))
+        self.assertEqual(ev["lineup"], ["I♡DEVIL"])
+        self.assertNotIn("詳細画像", ev["search"])
+        self.assertIn("i♡devil", ev["search"])
+        # 後日発表·フライヤー参照·タイムテーブル参照 등 비슷한 안내문도 출연 칩에서만 뺀다(진짜 팀명은 유지).
+        ev2 = {"lineup": ["後日発表", "随時更新", "フライヤー参照", "チラシ参照", "タイムテーブル参照", "マシンガンエチケット"],
+               "search": "x 2026-12-28 後日発表 フライヤー参照 マシンガンエチケット"}
+        self.assertTrue(idol.strip_placeholder_lineup(ev2))
+        self.assertEqual(ev2["lineup"], ["マシンガンエチケット"])
+        self.assertEqual(ev2["search"], "x 2026-12-28 マシンガンエチケット")
+        # 캐시 히트 경로(attach_livehouse_details)·스냅샷 로드(load_auto_events)에서도 옛 안내문 출연진이 되살아나지 않는다.
+        prev = [{"detailUrl": "https://www.clubdrop.jp/schedule/detail/45490", "detailParsed": True,
+                 "goodsPrices": [], "lineup": ["詳細画像をご確認下さい。"],
+                 "search": "x 2026-12-28 詳細画像をご確認下さい。", "openTime": "12:30"}]
+        events = [{"id": "auto-clubdrop-45490", "sourceSite": "clubdrop",
+                   "detailUrl": "https://www.clubdrop.jp/schedule/detail/45490"}]
+        stats = idol.attach_livehouse_details(events, prev_events=prev)
+        self.assertEqual(stats["detail_cached"], 1)
+        self.assertEqual(events[0]["lineup"], [])
+        self.assertNotIn("詳細画像", events[0].get("search", ""))
+        # 스냅샷 파일과 공개 산출물에도 안내문 출연 버튼이 없어야 한다.
+        auto = json.loads((ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"))
+        for e in auto["events"]:
+            for x in (e.get("lineup") or []) + (e.get("lineupJa") or []):
+                self.assertFalse(idol.is_placeholder_team_name(x), (e.get("id"), x))
+        page = _full_page()
+        self.assertNotIn('data-team="詳細画像をご確認下さい。"', page)
+        self.assertNotIn("詳細画像", page)
 
     def test_public_artifacts_clear_of_second_batch_non_idol_and_placeholders(self):
         files = {

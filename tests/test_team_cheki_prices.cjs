@@ -78,7 +78,10 @@ test('team-card.js: fetch 는 모두 no-cache(force-cache 0건) · 체키 데이
   assert.ok(TEAM_CARD.includes('fetch(VIDEOS_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(CHEKI_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(SOCIAL_URL, { cache: "no-cache" })'));
-  assert.ok(TEAM_CARD.includes('var CHEKI_URL = "data/team_cheki_prices.json"'));
+  assert.ok(TEAM_CARD.includes('var CHEKI_URL = dataUrl("data/team_cheki_prices.json")'));
+  for (const u of ['data/idol_teams.json', 'data/team_videos.json', 'data/team_cheki_prices.json', 'data/team_social.json', 'data/oshi_boards.json']) {
+    assert.ok(TEAM_CARD.includes('dataUrl("' + u + '")'), 'cache-busted via dataUrl: ' + u);
+  }
   for (const needle of [
     'tc-cheki', 'tc-cheki-price', 'tc-cheki-src', 'chekiTitle', 'chekiSource', 'chekiMeta',
     '📸 체키·특전회 요금', '📸 チェキ・特典会料金', '공식 안내 ↗', '公式案内 ↗',
@@ -178,10 +181,11 @@ function loadTeamCard(lang) {
   };
   const fetchFake = (url, init) => {
     fetchCalls.push({ url, init: init || {} });
-    if (!Object.prototype.hasOwnProperty.call(docs, url)) {
+    const base = String(url).split('?')[0];  // ?v= 캐시 버스터(T-375) 제외한 경로로 문서 조회
+    if (!Object.prototype.hasOwnProperty.call(docs, base)) {
       return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
     }
-    const doc = docs[url];
+    const doc = docs[base];
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(doc) });
   };
   const body = makeNode('body');
@@ -228,12 +232,13 @@ test('모달: 체키 요금표가 있는 팀은 📸 박스(라벨 | ¥가격 ·
   api.open('脳内パステル', null, {});
   await flush(); await flush(); await flush();
 
-  const chekiCall = fetchCalls.find((c) => c.url === 'data/team_cheki_prices.json');
+  const chekiCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_cheki_prices.json');
   assert.ok(chekiCall, 'cheki json fetched lazily');
+  assert.ok(/\?v=\d+$/.test(String(chekiCall.url)), 'cheki json has ?v=');
   assert.equal(chekiCall.init.cache, 'no-cache');
-  const teamsCall = fetchCalls.find((c) => c.url === 'data/idol_teams.json');
+  const teamsCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_teams.json');
   assert.equal(teamsCall.init.cache, 'no-cache');
-  const videosCall = fetchCalls.find((c) => c.url === 'data/team_videos.json');
+  const videosCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_videos.json');
   assert.equal(videosCall.init.cache, 'no-cache');
 
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');

@@ -110,10 +110,11 @@ function loadTeamCard(lang, opts) {
   if (withSocial) docs['data/team_social.json'] = SOCIAL;
   const fetchFake = (url, init) => {
     fetchCalls.push({ url, init: init || {} });
-    if (!Object.prototype.hasOwnProperty.call(docs, url)) {
+    const base = String(url).split('?')[0];  // ?v= 캐시 버스터(T-375) 제외한 경로로 문서 조회
+    if (!Object.prototype.hasOwnProperty.call(docs, base)) {
       return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
     }
-    const doc = docs[url];
+    const doc = docs[base];
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(doc) });
   };
   const body = makeNode('body');
@@ -202,7 +203,13 @@ function makeLineup(teamNames) {
 
 test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이콘 버튼을 렌더한다', () => {
   for (const needle of [
-    'var SOCIAL_URL = "data/team_social.json"',
+    'var DATA_VER = "20261228"',
+    'function dataUrl(path)',
+    'var SOCIAL_URL = dataUrl("data/team_social.json")',
+    'var DATA_URL = dataUrl("data/idol_teams.json")',
+    'var VIDEOS_URL = dataUrl("data/team_videos.json")',
+    'var CHEKI_URL = dataUrl("data/team_cheki_prices.json")',
+    'var BOARDS_URL = dataUrl("data/oshi_boards.json")',
     'fetch(SOCIAL_URL, { cache: "no-cache" })',
     'loadSocial', 'findSocial', 'snsLinksFor', 'renderSnsLinks',
     'tc-sns-btn', 'tc-sns-btn--', 'solo-sns', 'solo-sns-btn', 'buildSoloSnsBlock', 'applySoloSnsBlock',
@@ -249,8 +256,9 @@ test('모달: X 만 있는 팀 — team_social.json 의 X 공식 아이콘 버�
   api.open(X_ONLY_TEAM.name, null, {});
   await flush(); await flush(); await flush(); await flush();
 
-  const socialCall = fetchCalls.find((c) => c.url === 'data/team_social.json');
+  const socialCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_social.json');
   assert.ok(socialCall, 'team_social.json fetched lazily');
+  assert.ok(/\?v=\d+$/.test(String(socialCall.url)), 'team_social.json has ?v= cache buster: ' + socialCall.url);
   assert.equal(socialCall.init.cache, 'no-cache');
 
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
@@ -308,7 +316,7 @@ test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 
   const { api, document, fetchCalls } = loadTeamCard('ko', { noSocial: true });
   api.open(X_ONLY_TEAM.name, null, {});
   await flush(); await flush(); await flush(); await flush();
-  assert.ok(fetchCalls.some((c) => c.url === 'data/team_social.json'), 'social fetch attempted');
+  assert.ok(fetchCalls.some((c) => String(c.url).split('?')[0] === 'data/team_social.json'), 'social fetch attempted');
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   const sns = byClass(overlay, 'tc-sns')[0];
   assert.ok(sns, 'fallback tc-sns row');

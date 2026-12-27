@@ -1866,11 +1866,13 @@ def build_availability_preserved(events: list, rooms: list, today: datetime.date
         stay = {"checkin": ci.isoformat(), "checkout": co.isoformat(), "nights": nights}
         old = prev_by_id.get(ev["id"])
         if (old and (old.get("stay") or {}).get("checkin") == stay["checkin"]
-                and (old.get("stay") or {}).get("checkout") == stay["checkout"]):
+                and (old.get("stay") or {}).get("checkout") == stay["checkout"]
+                and eligible):
             rec = dict(old)
             rec["id"] = ev["id"]
             rec["stay"] = stay
         else:
+            # 직전 캐시가 있어도 이제 난바 연계 대상이 아니게 된 공연(예: region 오연결 교정)은 na 로 다시 매긴다.
             rec = {"id": ev["id"], "stay": stay}
             if not eligible:
                 rec["status"] = "na"
@@ -2059,6 +2061,8 @@ def _decorate_from_detail(ev: dict, d: dict):
     """파싱 결과를 자동 수집 이벤트에 붙이고 표시용 time 문자열을 갱신한다."""
     # '詳細画像をご確認下さい。' 같은 안내문은 팀 이름이 아니다 — 출연 칩·팀 DB에 넣지 않는다.
     ev["lineup"] = [x for x in (d.get("lineup") or []) if str(x).strip() and not is_placeholder_team_name(x)]
+    if isinstance(ev.get("lineupJa"), list):
+        ev["lineupJa"] = [x for x in ev["lineupJa"] if str(x).strip() and not is_placeholder_team_name(str(x))]
     ev["openTime"] = d.get("openTime") or ""
     ev["startTime"] = d.get("startTime") or ""
     ev["timeText"] = d.get("timeText") or ""
@@ -2776,6 +2780,8 @@ def attach_livehouse_details(events: list, prev_events=None, refresh: bool = Fal
             for k in _DETAIL_FIELDS:
                 if k in prev:
                     ev[k] = prev[k]
+            # 캐시에 남은 옛 안내문 출연진('詳細画像をご確認下さい。' 등)은 물려받지 않는다.
+            strip_placeholder_lineup(ev)
             stats["detail_cached"] += 1
         else:
             todo.append(ev)
@@ -2900,6 +2906,14 @@ DUPLICATE_EVENT_DROP_IDS = (
     # portal-idol-83d5cea311(idolgenba, 13:00/13:30 · 会場 'Akihabara CafeBar & EventSpace Galaxy')을 빼고
     # portal-tick-b2c15c51be(TicketDive 공식 https://ticketdive.com/event/vLoGFrA5Czx0iXcVpQ6k, 12:15/12:45 · 秋葉原Galaxy) 유지.
     "portal-idol-83d5cea311",
+    # 2026-12-28 T-375 (아카네 QA) — 오늘(12/28) 하라주쿠 이벤트가 두 줄로 겹침:
+    # 정본 portal-idol-145ae55f55(原宿AF GALLERY · 공식 TicketDive https://ticketdive.com/event/L8Q8ku6veWDVvoztiMm4)만 유지하고
+    # 같은 이벤트를 'ASOBIFACTORY' 표기로 따로 받은 idolgenba 중복 행 portal-idol-210306936e 를 뺀다.
+    "portal-idol-210306936e",
+    # 2026-12-28 T-375 (아카네 QA) — 오늘(12/28) まんぷく祭～2026年ありがとう♡年末SP〜 이중 2행:
+    # 주최자 정본(idolgenba · portal-idol-2a005de762 · TicketDive https://ticketdive.com/event/thankyou2026 · BUZZ LIVE 渋谷)만 유지하고
+    # idol_live 포털 중복 행 portal-idol-440a38a9bb(SHIBUYA BUZZLIVE) 를 뺄다.
+    "portal-idol-440a38a9bb",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
@@ -3005,6 +3019,59 @@ EVENT_FIELD_PATCHES = {
         "openTime": "12:15",
         "startTime": "12:45",
         "timeText": "OPEN 12:15 / START 12:45",
+    },
+    # 2026-12-28 T-375 (아카네 QA) — 오늘(12/28) 【東京×大阪】過去衣装特典会.
+    # 아이돌현장 포털이 제목의 '大阪'을 보고 region=osaka·nook=true 로 오연결 → 도쿄(시부야 하라주쿠) 숙소·빈방 연계가 잘못 붙었다.
+    # 공식 TicketDive https://ticketdive.com/event/L8Q8ku6veWDVvoztiMm4 기준:
+    #   회장 原宿AF GALLERY (東京都渋谷区神宮前3-21-8 ASOBI FACTORY) · OPEN 10:50 / START 11:00
+    #   4부 구성 11:00-12:30 / 13:00-14:30 / 15:00-16:30 / 17:00-18:30 → 종료 18:30
+    #   특전권 ¥1,000 / 動画券 ¥1,500 / グループ写真券 ¥2,000 / ペアチェキ券 ¥3,000（각부 티켓 ¥500）
+    # 중복 행(ASOBIFACTORY 표기 portal-idol-210306936e)은 DUPLICATE_EVENT_DROP_IDS 에서 뺀다.
+    "portal-idol-145ae55f55": {
+        "region": "tokyo",
+        "regionLabel": "도쿄·요코하마",
+        "nook": False,
+        "venue": "原宿AF GALLERY",
+        "venueJa": "原宿AF GALLERY（東京都渋谷区神宮前3-21-8 ASOBI FACTORY）",
+        "venueQuery": "原宿AF GALLERY 渋谷区神宮前3-21-8 ASOBI FACTORY 東京",
+        "time": "OPEN 10:50 / START 11:00",
+        "timeJa": "OPEN 10:50 / START 11:00",
+        "timeText": "OPEN 10:50 / START 11:00 / CLOSE 18:30",
+        "openTime": "10:50",
+        "startTime": "11:00",
+        "endTime": "18:30",
+        "price": "특전권 ¥1,000 / 동영상권 ¥1,500 / 그룹사진권 ¥2,000 / 페어체키권 ¥3,000",
+        "price_ja": "特典券 ¥1,000 / 動画券 ¥1,500 / グループ写真券 ¥2,000 / ペアチェキ券 ¥3,000",
+        "searchQuery": "Shibuya--Tokyo--Japan",
+        "ticketLinks": [{"label": "TicketDive", "url": "https://ticketdive.com/event/L8Q8ku6veWDVvoztiMm4"}],
+    },
+    # 2026-12-31 HEROINES COUNTDOWN 26/27 (Kanadevia Hall · 도쿄) — 세나님 승인 타임테이블 보강(근거: IMG_5468).
+    # 18:00 개연 → 18:30~23:00 유닛 라이브(A/B블록) · 23:00 お年玉企画 · 23:30 카운트다운 → 00:00~ HEROINES LEAGUE
+    # 순위 발표 라이브(のんふぃく！ → iON! → AdamLilith → TENRIN → MEGAFON → 夜光性アミューズ → iLiFE! 02:50~),
+    # 특전회 포함 03:30경까지. 자정 넘김 공연 관례(같은 날짜 + 27:xx 시각 표기)에 맞춰 end=2026-12-31 유지,
+    # CLOSE 27:30 (= 2027-01-01 03:30 JST, cal.end 20261231T183000Z)로 고정한다.
+    # 출연진은 IMG_5468 타임테이블에서 실제 확인되는 28팀만 반영(기존 포털 21팀 + 누락 7팀 보강).
+    "portal-idol-ce2b554019": {
+        "time": "OPEN 17:00 / START 18:00",
+        "timeJa": "OPEN 17:00 / START 18:00",
+        "timeText": "OPEN 17:00 / START 18:00 / CLOSE 27:30",
+        "openTime": "17:00",
+        "startTime": "18:00",
+        "endTime": "27:30",
+        "lineup": [
+            "iLiFE!", "夜光性アミューズ", "MEGAFON", "TENRIN", "AdamLilith", "iON!", "のんふぃく！",
+            "LADYBABY", "chuLa", "ZUTTOMOTTO", "パラディーク", "Pastel Closet", "アキシブproject",
+            "パラレルサイダー", "ポンコツコンポ", "ナナコロビヤオキ", "ラストシーン", "ドレスコード",
+            "テンシンランマン", "III", "フルコース", "CAL&RES", "ウメコマチ", "ハルカエコー",
+            "ガガピエロ", "iMiN!", "なう♡すとれーじ", "あんふぃる！",
+        ],
+        "search": ("heroines countdown 26/27 kanadevia hall ilife! 夜光性アミューズ megafon tenrin adamlilith ion! "
+                   "のんふぃく！ ladybaby chula zuttomotto パラディーク pastel closet アキシブproject "
+                   "パラレルサイダー ポンコツコンポ ナナコロビヤオキ ラストシーン ドレスコード "
+                   "テンシンランマン iii フルコース cal&res ウメコマチ ハルカエコー ガガピエロ imin! "
+                   "なう♡すとれーじ あんふぃる！"),
+        "tour": "18:00 개연 · 23:30 카운트다운 · 00:00~ HEROINES LEAGUE 순위 발표 라이브(최종 iLiFE! 02:50~ · 03:30경 종료)",
+        "tourJa": "18:00 開演・23:30 カウントダウン・00:00〜 HEROINES LEAGUE ランキング発表ライブ（ラスト iLiFE! 02:50〜・3:30頃終了）",
     },
 }
 
@@ -3242,6 +3309,8 @@ def load_auto_events() -> list:
         events = [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
         kept, _ = drop_non_idol_band_events(events)
         kept, _ = drop_duplicate_events(kept)
+        for e in kept:  # 스냅샷에 남은 안내문 출연진('詳細画像をご確認下さい。' 등)은 공개 산출물에서 뺀다.
+            strip_placeholder_lineup(e)
         return kept
     except Exception:
         return []
@@ -4889,21 +4958,67 @@ def _team_clean(name: str) -> str:
 
 
 # 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·
-# 'coming soon...'·'wTBA' 처럼 팀 이름이 아닌 안내문·빈칸이 섞여 팀 DB(idol_teams.json)에 들어온다.
-# 공연 자체는 실제 공연일 수 있으므로 이벤트는 빼지 않고 팀 DB 추출 단계에서만 뺀다.
-# 'タイトル未定'(실제 아이돌 그룹)·'ワガママきいて??'·'ya!ya?' 같은 실제 팀명은 걸리지 않게 좁게 본다.
+# 'coming soon...'·'wTBA' 처럼 팀 이름이 아닌 안내문·빈칸이 섞여 팀 DB(idol_teams.json)와
+# 공연 카드 '출연' 칩에 들어온다.
+# 공연 자체는 실제 공연일 수 있으므로 이벤트는 빼지 않고 팀 DB·출연진(lineup)에서만 뺀다.
+# 'タイトル未定'(실제 아이돌 그룹)·'ワガママきいて??'·'ya!ya?'·'マシンガンエチケット' 같은 실제 팀명은 걸리지 않게 좁게 본다.
+_PLACEHOLDER_MESSAGE_RE = re.compile(
+    r"詳細.{0,6}ご確認(?:下さい|ください)?[。.！!]*|"          # 詳細画像をご確認下さい。 / 詳細欄をご確認下さい
+    r"詳細画像(?:を(?:ご)?(?:確認|参照))?[。.！!]*|"
+    r"ご確認(?:下さい|ください)[。.！!]*|"
+    r"詳細未定[。.！!]*|"
+    r"(?:後日発表|随時更新)[。.！!]*|"                        # 出演者後日発表 / 随時更新
+    r"(?:画像|フライヤー|チラシ|ビラ|タイムテーブル|タイムスケジュール)(?:を|で)?(?:ご)?(?:参照|確認)(?:下さい|ください)?[。.！!]*|"
+    r"(?:com+ing|comig)\s*soon[!！.。]*|"                  # coming soon... / comig soon!!
+    r"\bw?(?:TBA|TBD|TBC)\b",                              # wTBA / TBA / TBD / TBC
+    re.I)
 _PLACEHOLDER_TEAM_RE = re.compile(
-    r"詳細.{0,6}ご確認|ご確認(?:下さい|ください)|^詳細未定$|"       # 詳細画像をご確認下さい。 / 詳細未定
-    r"^(?:com+ing|comig)\s*soon\b|"                        # coming soon... / comig soon!!
-    r"^w?(?:TBA|TBD)$|"                                     # wTBA / TBA / TBD
-    r"^[^\w]{1,3}$|"                                        # '…' / '???' 같은 기호만
+    _PLACEHOLDER_MESSAGE_RE.pattern + r"|" +
+    r"^[^\w]{1,5}$|"                                        # '…' / '???' / '????' 같은 기호만
     r"^.{1,2}…$",                                          # 'a…' 같은 말줄임
     re.I)
 
 
 def is_placeholder_team_name(name: str) -> bool:
-    """출연진 표기가 팀 이름이 아닌 안내문·빈칸이면 True (팀 DB에만 넣지 않는다)."""
+    """출연진 표기가 팀 이름이 아닌 안내문·빈칸이면 True (팀 DB·출연진 칩에 넣지 않는다)."""
     return bool(_PLACEHOLDER_TEAM_RE.search(str(name or "").strip()))
+
+
+def strip_placeholder_lineup(ev: dict) -> bool:
+    """이벤트의 lineup·lineupJa·search 에서 안내문 플레이스홀더를 뺸다(이벤트 자체는 유지).
+
+    스냅샷·캐시(prev_events)에 남은 옛 출연진을 그대로 물려받는 경로(load_auto_events·
+    attach_livehouse_details 캐시 히트)에서도 반드시 불러, '詳細画像をご確認下さい。' 같은
+    안내문이 카드 '출연' 버튼으로 다시 새어 나오지 않게 한다.
+    search 는 제목·회장의 기호 토큰(×·「」 등)을 건드리지 않도록, 안내문 문구 패턴과
+    실제로 lineup 에서 뺸 토큰만 지운다.
+    """
+    changed = False
+    removed = set()
+    for key in ("lineup", "lineupJa"):
+        lu = ev.get(key)
+        if isinstance(lu, list) and lu:
+            new_lu = []
+            for x in lu:
+                s = str(x).strip()
+                if not s:
+                    continue
+                if is_placeholder_team_name(s):
+                    removed.add(s.lower())
+                    continue
+                new_lu.append(x)
+            if new_lu != lu:
+                ev[key] = new_lu
+                changed = True
+    se = ev.get("search")
+    if isinstance(se, str) and se:
+        se2 = _PLACEHOLDER_MESSAGE_RE.sub(" ", se)
+        kept = [t for t in se2.split(" ") if t and t not in removed]
+        se2 = " ".join(kept)
+        if se2 != se:
+            ev["search"] = se2
+            changed = True
+    return changed
 
 
 def _clean_member_profiles(items) -> list:
@@ -6007,6 +6122,9 @@ def ics_schedule(ev: dict) -> dict:
         base = datetime.datetime(day.year, day.month, day.day, tzinfo=JST)
         return (base + datetime.timedelta(hours=h, minutes=mi)).astimezone(datetime.timezone.utc)
 
+    if _explicit_end_clock(ev):
+        # timeText·time·endTime 에 명시된 종료 시각(CLOSE 27:30 · END 18:30 등)을 캘린더 종료에도 우선 반영한다.
+        en = _explicit_end_clock(ev)
     ds = to_utc(start, st)
     de = to_utc(end, en) if en else (to_utc(end, st) + datetime.timedelta(minutes=_ICS_DEFAULT_MINUTES))
     if de <= ds:
@@ -8037,6 +8155,15 @@ def main(argv=None) -> int:
                     ev["lineupJa"] = [c for c in (_clean_andmore_name(x) for x in luja) if c]
         if cleaned_lineups:
             print("IDOL_LINEUP_ANDMORE cleaned=%d" % cleaned_lineups)
+
+        # 🧹 출연진(lineup)에 섞인 안내문 플레이스홀더('詳細画像をご確認下さい。'·'後日発表' 등)도 카드 '출연' 칩에서 뺀다.
+        #   수동·자동 스냅샷·포털 어느 소스에서 왔든 여기서 한 번 더 걸러, 팀 DB 추출 전에 lineup 이 깨끗해진다.
+        cleaned_placeholders = 0
+        for ev in events:
+            if strip_placeholder_lineup(ev):
+                cleaned_placeholders += 1
+        if cleaned_placeholders:
+            print("IDOL_LINEUP_PLACEHOLDER cleaned=%d" % cleaned_placeholders)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

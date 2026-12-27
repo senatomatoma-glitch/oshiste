@@ -6,14 +6,18 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "data/idol_teams.json";
+  // JSON 데이터 5종 캐시 버스터(T-375) — 배포일 버전(?v=)을 붙여 브라우저·CDN 캐시를 비운다.
+  // fetch 의 캐시 정책(no-cache / no-store)은 그대로 둔다.
+  var DATA_VER = "20261228";
+  function dataUrl(path) { return path + (path.indexOf("?") === -1 ? "?" : "&") + "v=" + DATA_VER; }
+  var DATA_URL = dataUrl("data/idol_teams.json");
   // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
-  var VIDEOS_URL = "data/team_videos.json";
+  var VIDEOS_URL = dataUrl("data/team_videos.json");
   // 📸 팀별 상시 체키·특전회 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
-  var CHEKI_URL = "data/team_cheki_prices.json";
+  var CHEKI_URL = dataUrl("data/team_cheki_prices.json");
   // 🔗 팀 공식 SNS 통합 목록(data/team_social.json — 시트 3탭 + 프로필 + MV 병합본).
   //    X · Instagram · YouTube 공식 아이콘 버튼의 1차 출처다(로드 실패 시 기존 links 로 폴백).
-  var SOCIAL_URL = "data/team_social.json";
+  var SOCIAL_URL = dataUrl("data/team_social.json");
   // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
   var SNS_DEFS = [
     { key: "x", label: "X" },
@@ -35,7 +39,7 @@
     return SUBMIT_FORM_URLS[getLang()] || SUBMIT_FORM_URLS.ja;
   }
   // 아티스트별 오시 게시판 — 승인된 팀이면 게시판으로, 미개설 팀이면 게시판장 신청 안내로 연결.
-  var BOARDS_URL = "data/oshi_boards.json";
+  var BOARDS_URL = dataUrl("data/oshi_boards.json");
   var BOARD_PAGE = "oshi-board.html";
   var GENRE_KO = {
     "ロック": "록",
