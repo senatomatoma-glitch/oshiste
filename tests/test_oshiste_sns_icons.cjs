@@ -29,6 +29,13 @@ function normName(text) {
 }
 const teamByNorm = new Map(TEAMS.teams.map((t) => [normName(t.name), t]));
 const lookup = (name) => teamByNorm.get(normName(name)) || null;
+// 공식 SNS 가 X 하나뿐이고 팀 DB 에 현재 남아 있는 팀 — 특정 팀이 날짜 롤오버로 빠져도 같은 조건으로 검증한다.
+const X_ONLY_TEAM = TEAMS.teams.find((t) => {
+  const s = SOCIAL.teams[normName(t.name)];
+  const l = t.links || {};
+  return s && s.x && !s.instagram && !s.youtube && l.x && !l.instagram && !l.youtube;
+});
+const X_ONLY_SOCIAL = X_ONLY_TEAM ? SOCIAL.teams[normName(X_ONLY_TEAM.name)] : null;
 
 function makeNode(tag, text) {
   const classes = new Set();
@@ -236,9 +243,10 @@ test('캐시 버스터: 템플릿과 idol-stay.html 의 team-card.js/css 버전�
 
 /* ---------- 모달: team_social.json → 공식 아이콘 버튼 ---------- */
 
-test('모달: More Sisters — team_social.json 의 X 공식 아이콘 버튼이 뜬다(있는 것만)', async () => {
+test('모달: X 만 있는 팀 — team_social.json 의 X 공식 아이콘 버튼이 뜬다(있는 것만)', async () => {
+  assert.ok(X_ONLY_TEAM, 'X 만 있는 팀 후보');
   const { api, document, fetchCalls } = loadTeamCard('ja');
-  api.open('More Sisters', null, {});
+  api.open(X_ONLY_TEAM.name, null, {});
   await flush(); await flush(); await flush(); await flush();
 
   const socialCall = fetchCalls.find((c) => c.url === 'data/team_social.json');
@@ -249,13 +257,13 @@ test('모달: More Sisters — team_social.json 의 X 공식 아이콘 버튼이
   const sns = byClass(overlay, 'tc-sns');
   assert.equal(sns.length, 1, 'one tc-sns row');
   const btns = byClass(sns[0], 'tc-sns-btn');
-  assert.equal(btns.length, 1, 'More Sisters 는 X 만 (instagram/youtube 없음)');
+  assert.equal(btns.length, 1, X_ONLY_TEAM.name + ' 는 X 만 (instagram/youtube 없음)');
   const x = btns[0];
   assert.equal(x.className, 'tc-sns-btn tc-sns-btn--x');
-  assert.equal(x.href, 'https://x.com/moresisOfficial');
+  assert.equal(x.href, X_ONLY_SOCIAL.x);
   assert.equal(x.target, '_blank');
   assert.ok(String(x.rel).includes('noopener'));
-  assert.ok(String(x.getAttribute('aria-label')).includes('More Sisters'));
+  assert.ok(String(x.getAttribute('aria-label')).includes(X_ONLY_TEAM.name));
   assert.ok(String(x.getAttribute('aria-label')).includes('公式X'));
   assert.ok(String(x.innerHTML).includes('<svg'), 'official icon svg');
   // 같은 X 가 tc-link 텍스트 버튼으로 또 나오지 않는다
@@ -296,8 +304,9 @@ test('모달: 脳内パステル — X · Instagram · YouTube 3개 공식 아�
 });
 
 test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 아이콘 버튼이 뜬다', async () => {
+  assert.ok(X_ONLY_TEAM, 'X 만 있는 팀 후보');
   const { api, document, fetchCalls } = loadTeamCard('ko', { noSocial: true });
-  api.open('More Sisters', null, {});
+  api.open(X_ONLY_TEAM.name, null, {});
   await flush(); await flush(); await flush(); await flush();
   assert.ok(fetchCalls.some((c) => c.url === 'data/team_social.json'), 'social fetch attempted');
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
@@ -305,7 +314,7 @@ test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 
   assert.ok(sns, 'fallback tc-sns row');
   const btns = byClass(sns, 'tc-sns-btn');
   assert.equal(btns.length, 1);
-  assert.equal(btns[0].href, 'https://x.com/moresisOfficial');
+  assert.equal(btns[0].href, X_ONLY_TEAM.links.x);
 });
 
 test('모달: SNS 링크가 하나도 없는 팀은 tc-sns 줄을 만들지 않는다', async () => {

@@ -19,9 +19,9 @@ test('team-card.js: 링크 key "site" 를 KO "공식 사이트" / JA "公式サ�
   assert.match(jaBlock, /site:\s*"公式サイト"/);
   assert.match(TEAM_JS, /var LINK_ORDER = \["x", "official", "site",/);
 
-  // 데이터의 모든 링크 key 가 번역표에 있다 — 특히 site 33팀
+  // 데이터의 모든 링크 key 가 번역표에 있다 — site 링크 팀 수는 팀 DB 롤오버(더보이즈 등)로 변한다
   const siteTeams = TEAMS.teams.filter((t) => t.links && t.links.site);
-  assert.equal(siteTeams.length, 33);
+  assert.ok(siteTeams.length > 0, 'site 링크 팀이 있어야 site 번역을 검증한다');
   const keys = new Set();
   for (const t of TEAMS.teams) for (const k of Object.keys(t.links || {})) keys.add(k);
   for (const k of keys) {

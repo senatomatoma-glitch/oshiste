@@ -129,15 +129,26 @@ class EventPatchTests(unittest.TestCase):
         self.assertEqual(e["venueJa"], "心斎橋Music Club JANUS")
 
     def test_t373_time_fixes(self):
-        reine = self.by["portal-even-34890f3c3b"]
-        self.assertEqual(reine["timeKo"], "OPEN 11:30 / START 11:50")
-        self.assertEqual(reine["t0"], "11:50")
-        katchu = self.by["portal-idol-3b86674928"]
-        self.assertEqual(katchu["timeKo"], "OPEN 10:55 / START 11:15")
-        self.assertEqual(katchu["t0"], "11:15")
-        waccha = self.by["portal-tick-b2c15c51be"]
-        self.assertEqual(waccha["timeKo"], "OPEN 12:15 / START 12:45")
-        self.assertEqual(waccha["venueJa"], "秋葉原Galaxy")
+        # 날짜가 지난 공연(12/27 ワチャチャライブ 등)은 자정 롤오버로 공개 일정에서 빠질 수 있다 —
+        # 패치는 합성 이벤트로 날짜와 무관하게 검증하고, 공개 일정에 남아 있으면 실제 값도 함께 확인한다.
+        time_fixes = {
+            "portal-even-34890f3c3b": ("11:30", "11:50", "OPEN 11:30 / START 11:50", "11:50"),
+            "portal-idol-3b86674928": ("10:55", "11:15", "OPEN 10:55 / START 11:15", "11:15"),
+            "portal-tick-b2c15c51be": ("12:15", "12:45", "OPEN 12:15 / START 12:45", "12:45"),
+        }
+        for eid, (open_time, start_time, time_ko, t0) in time_fixes.items():
+            ev = {"id": eid, "time": "00:00", "timeJa": "00:00", "openTime": "00:00", "startTime": "00:00",
+                  "timeText": "00:00", "timeKo": "00:00", "t0": "00:00"}
+            self.assertEqual(idol.apply_event_patches([ev]), 1, eid)
+            self.assertEqual(ev["openTime"], open_time, eid)
+            self.assertEqual(ev["startTime"], start_time, eid)
+            live = self.by.get(eid)
+            if live is not None:
+                self.assertEqual(live["timeKo"], time_ko, eid)
+                self.assertEqual(live["t0"], t0, eid)
+        waccha = self.by.get("portal-tick-b2c15c51be")
+        if waccha is not None:
+            self.assertEqual(waccha["venueJa"], "秋葉原Galaxy")
         self.assertNotIn("portal-idol-83d5cea311", self.by)
         self.assertIn("portal-idol-83d5cea311", idol.DUPLICATE_EVENT_DROP_IDS)
 

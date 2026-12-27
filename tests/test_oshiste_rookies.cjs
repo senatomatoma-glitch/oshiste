@@ -8,6 +8,8 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const PAGE = read('rookies.html');
 const DOC = JSON.parse(read('data/idol_rookies.json'));
+const TEAMS = JSON.parse(read('data/idol_teams.json'));
+const PLANNER = JSON.parse(read('data/idol_planner_events.json')).events;
 
 const JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const HANGUL = /[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]/;
@@ -94,7 +96,17 @@ test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데�
   assert.equal(DOC.window.months.length, 2);
   assert.ok(c.total >= 5, 'total=' + c.total);
   const titles = DOC.events.map((e) => e.titleJa).join(' / ');
-  for (const needle of ['SUGAR SPARK', 'SNiPER', 'I♡DEVIL', 'ケセラブルー']) assert.ok(titles.includes(needle), needle);
+  // 종료된 공연은 자정 롤오버로 창에서 정상 제외된다 — 창에 남아 있는 공연이 있는 예시만 필수로 확인한다.
+  const ROOKIE_RE = /(DEBUT|Debut|デビュー|お披露目|新メンバー|新体制|再始動)/;
+  for (const needle of ['SUGAR SPARK', 'SNiPER', 'I♡DEVIL', 'ケセラブルー']) {
+    const scheduled = PLANNER.some((e) => {
+      const title = String(e.artistJa || e.titleJa || '');
+      const end = String(e.end || e.start || '').slice(0, 10);
+      const month = String(e.start || '').slice(0, 7);
+      return title.includes(needle) && ROOKIE_RE.test(title) && end >= DOC.today && DOC.window.months.includes(month);
+    });
+    if (scheduled) assert.ok(titles.includes(needle), needle);
+  }
   for (const bad of ['15周年', '新衣装', '1st LIVE TOUR', '1st One-Man Tour']) assert.ok(!titles.includes(bad), bad);
   for (const e of DOC.events) {
     assert.ok(['debut', 'member_restart'].includes(e.kind), e.id);
@@ -103,11 +115,14 @@ test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데�
     assert.ok(e.end >= DOC.today, e.id + ' ended');
   }
   // 도쿄 확장(2026-12-27) 후 케세라부르는 도쿄(1/18)·오사카(1/31) 2회차 — 각각 1건, 오사카 쪽 mergedIds 1개.
+  // 날짜가 지나 자정 롤오버로 빠지는 회차가 있어도 창에 남은 회차만 확인한다.
   const kes = DOC.events.filter((e) => e.titleJa.includes('ケセラブルー'));
-  assert.deepEqual(kes.map((e) => e.start).sort(), ['2027-01-18', '2027-01-31']);
+  for (const e of kes) assert.ok(['2027-01-18', '2027-01-31'].includes(e.start), e.id);
   const osakaKes = kes.find((e) => e.start === '2027-01-31');
-  assert.equal(osakaKes.id, 'portal-tick-af5c103835');
-  assert.deepEqual(osakaKes.mergedIds, ['portal-tick-af5c103835']);
+  if (osakaKes) {
+    assert.equal(osakaKes.id, 'portal-tick-af5c103835');
+    assert.deepEqual(osakaKes.mergedIds, ['portal-tick-af5c103835']);
+  }
 });
 
 test('rookies.html: 카드 DOM 이 JSON 과 1:1 (id·구분·배지·월)', () => {
@@ -241,15 +256,25 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   }
   assert.equal(withMembers, DOC.events.filter((e) => ((e.teamProfile || {}).members || []).length).length);
   assert.ok(withMembers >= 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T. (+ 도쿄 확장 팀)');
-  const spark = DOC.events.find((e) => e.teamKey === 'sugarspark');
-  assert.equal(spark.teamProfile.members.length, 5);
-  assert.ok(spark.teamProfile.bioJa && spark.teamProfile.bioKo);
-  assert.ok(cards[spark.id].includes('data-ko="' + spark.teamProfile.bioKo + '"'));   // 2026-12-27 KO 소개 보강
-  const luv = DOC.events.find((e) => e.teamKey === 'luvhz');
-  assert.equal(luv.teamProfile.members.length, 5);                  // 12/27 新멤버 みつば 포함
-  assert.ok(luv.teamProfile.members.every((m) => m.photo && m.xUrl));
-  assert.ok(cards[luv.id].includes('href="https://x.com/LuvHz_mitsuba"'));
-  assert.equal(luv.teamProfile.members.find((m) => m.name === '小鞠もあ').nameKo, '코마리 모아');
+  // 12/27 공연이 지난 뒤 자정 롤오버로 신인 목록에서 빠진 팀은 팀 DB(profile) 검증값으로 같은 내용을 확인한다.
+  const teamRow = (name) => TEAMS.teams.find((t) => t.name === name) || {};
+  const sparkEv = DOC.events.find((e) => e.teamKey === 'sugarspark');
+  const sparkRow = teamRow('SUGAR SPARK');
+  const spark = (sparkEv && sparkEv.teamProfile) || {
+    members: sparkRow.memberProfiles || [], bioJa: sparkRow.bioJa || '', bioKo: sparkRow.bio || '',
+  };
+  assert.equal(spark.members.length, 5);
+  assert.ok(spark.bioJa && spark.bioKo);
+  if (sparkEv) assert.ok(cards[sparkEv.id].includes('data-ko="' + spark.bioKo + '"'));   // 2026-12-27 KO 소개 보강
+  const luvEv = DOC.events.find((e) => e.teamKey === 'luvhz');
+  const luvRow = teamRow('LuvHz');
+  const luv = (luvEv && luvEv.teamProfile) || {
+    members: luvRow.memberProfiles || [], bioJa: luvRow.bioJa || '', bioKo: luvRow.bio || '',
+  };
+  assert.equal(luv.members.length, 5);                  // 12/27 新멤버 みつば 포함
+  assert.ok(luv.members.every((m) => m.photo && m.xUrl));
+  if (luvEv) assert.ok(cards[luvEv.id].includes('href="https://x.com/LuvHz_mitsuba"'));
+  assert.equal(luv.members.find((m) => m.name === '小鞠もあ').nameKo, '코마리 모아');
   const sniper = DOC.events.find((e) => e.teamKey === 'sniper');
   assert.equal(sniper.teamProfile.members.length, 7);
   assert.ok(sniper.teamProfile.members.every((m) => m.photo && m.xUrl));

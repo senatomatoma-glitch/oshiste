@@ -532,8 +532,9 @@ class FinalProfilePackMergeTests(unittest.TestCase):
         with_photo = 0
         for name in self.KPOP_TEAMS:
             key = idol._norm_name(name)
-            team = self.t_by[key]
             row = self.p_by[key]
+            # 이벤트가 날짜 지나 팀 DB에서 빠진 팀(롤오버)은 프로필 문서 레코드로 계속 검증한다
+            team = self.t_by.get(key) or row
             self.assertTrue(team.get("bio"), name)
             self.assertTrue(team.get("bioJa"), name)
             self.assertEqual(team.get("bio"), row.get("bio"), name)
@@ -550,7 +551,7 @@ class FinalProfilePackMergeTests(unittest.TestCase):
                     self.assertTrue(u.startswith("https://"), (name, k, u))
         # 사진 확보 39팀 — 미확보 1팀은 LUCY × 엔플라잉(공동 공연 라벨)
         self.assertEqual(with_photo, 39)
-        combo = self.t_by[idol._norm_name("LUCY × 엔플라잉")]
+        combo = self.t_by.get(idol._norm_name("LUCY × 엔플라잉")) or self.p_by[idol._norm_name("LUCY × 엔플라잉")]
         self.assertIsNone(combo.get("photo"))
         self.assertFalse(combo.get("links"))
 
