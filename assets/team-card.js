@@ -922,13 +922,17 @@
     var isArtistTeam = !!(catL.indexOf("artist") >= 0 || catL.indexOf("band") >= 0 ||
       (team && ["artist", "band"].indexOf(String(team.target_type || "").toLowerCase()) >= 0) ||
       targets.some(function (x) { return x === "artist" || x === "band"; }));
+    // 캐릭터(target_type === 'character')도 地下 배지를 띄우지 않는다.
+    var hideUnderBadge = isArtistTeam ||
+      !!(team && String(team.target_type || "").toLowerCase() === "character") ||
+      targets.indexOf("character") >= 0;
 
     genders.forEach(function (g) {
       if (tr.genders[g]) addBadge(badges, tr.genders[g],
         g === "female" ? "tc-badge--female" : (g === "male" ? "tc-badge--male" : "tc-badge--mixed"));
     });
     categories.forEach(function (c) {
-      if (isArtistTeam && c === "underground") return;
+      if (hideUnderBadge && c === "underground") return;
       if (tr.categories[c]) addBadge(badges, tr.categories[c],
         c === "underground" ? "tc-badge--under" : "tc-badge--major");
     });

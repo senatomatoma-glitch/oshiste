@@ -11,10 +11,11 @@ const TEAM_CARD = read('assets/team-card.js');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 
 /*
- * 🎸 록 밴드 팀 카드 배지 (2026-12-28 세나님 IMG_5475~5477 지시)
- *  - アーティスト / 아티스트 / artist / band 표시가 있거나 category === 'artist' 인 팀에는
+ * 🎸 록 밴드·캐릭터 팀 카드 배지 (2026-12-28 세나님 IMG_5475~5477 지시 + 4,424팀 전수 감사)
+ *  - アーティスト / 아티스트 / artist / band 표시가 있거나 category 에 'artist' 인 팀에는
  *    '地下' / '지하' 배지를 절대 렌더링하지 않는다(아티스트 배지만).
- *  - data/idol_teams.json 의 비아이돌 록 밴드(04 Limited Sazabys 등)는 category === 'artist'.
+ *  - target_type === 'character' 인 팀에도 '地下' / '지하' 배지를 띄우지 않는다(캐릭터 배지만).
+ *  - data/idol_teams.json 의 비아이돌 아티스트는 category === 'artist', 캐릭터·애니송 팀은 underground 해제.
  */
 
 function makeNode(tag, text) {
@@ -90,7 +91,7 @@ function loadTeamCard(lang, teamsDoc) {
     body, readyState: 'complete', documentElement: docEl,
     getElementById() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; },
     createElement(tag) { return makeNode(tag); },
-    addEventListener() {}, removeEventListener() {}, contains() { return false; }
+    addEventListener() {}, removeEventListener() {}, contains() { return false; }, dispatchEvent() {}
   };
   const store = {};
   const ctx = {
@@ -131,18 +132,30 @@ test('팀 카드: 아티스트·밴드에는 地下/지하 배지를 띄우지 �
   }
 });
 
-test('팀 카드: category === artist(또는 band) 팀은 아티스트 배지만 — 地下 배지 없음', async () => {
+test('팀 카드: artist·band·character 팀은 地下 배지 없이 해당 배지만 — category 는 | 목록 포함 판정', async () => {
   const teamsDoc = JSON.parse(JSON.stringify(TEAMS));
   teamsDoc.teams.push({ name: 'TEST ARTIST ONE', nameKo: '테스트 아티스트', gender: null, category: 'artist|underground', genres: [], target_type: 'idol', sources: ['curated'], eventCount: 1, evidence: '' });
   teamsDoc.teams.push({ name: 'TEST BAND TWO', nameKo: '테스트 밴드', gender: null, category: 'underground', genres: [], target_type: 'band', sources: ['curated'], eventCount: 1, evidence: '' });
   teamsDoc.teams.push({ name: 'TEST ARTIST THREE', nameKo: '테스트 아티스트3', gender: null, category: 'underground', genres: [], target_type: 'artist', sources: ['curated'], eventCount: 1, evidence: '' });
-  for (const [name, lang, artistLabel] of [['TEST ARTIST ONE', 'ko', '아티스트'], ['TEST ARTIST ONE', 'ja', 'アーティスト'], ['TEST BAND TWO', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ja', 'アーティスト']]) {
+  teamsDoc.teams.push({ name: 'TEST CHARACTER FOUR', nameKo: '테스트 캐릭터4', gender: null, category: 'underground', genres: [], target_type: 'character', sources: ['curated'], eventCount: 1, evidence: '' });
+  for (const [name, lang, artistLabel] of [['TEST ARTIST ONE', 'ko', '아티스트'], ['TEST ARTIST ONE', 'ja', 'アーティスト'], ['TEST BAND TWO', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ko', '아티스트'], ['TEST ARTIST THREE', 'ja', 'アーティスト'], ['TEST CHARACTER FOUR', 'ko', '캐릭터'], ['TEST CHARACTER FOUR', 'ja', 'キャラクター']]) {
     const { api, document } = loadTeamCard(lang, teamsDoc);
     api.open(name, null, { category: 'underground' });
     await settle();
     const texts = badgeTexts(api, document).map((b) => b.textContent);
     assert.ok(texts.includes(artistLabel), name + ' ' + lang + ' ' + JSON.stringify(texts));
     assert.ok(!texts.some((t) => t === '地下' || t === '지하'), name + ' ' + lang + ' ' + JSON.stringify(texts));
+  }
+});
+
+test('팀 카드: 데이터에 없는 팀의 fallback target 이 artist·character 여도 地下 배지를 숨긴다', async () => {
+  for (const [target, lang, label] of [['artist', 'ja', 'アーティスト'], ['character', 'ja', 'キャラクター'], ['character', 'ko', '캐릭터']]) {
+    const { api, document } = loadTeamCard(lang);
+    api.open('UNKNOWN TEAM FALLBACK TEST', null, { category: 'underground', target });
+    await settle();
+    const texts = badgeTexts(api, document).map((b) => b.textContent);
+    assert.ok(texts.includes(label), target + ' ' + lang + ' ' + JSON.stringify(texts));
+    assert.ok(!texts.some((t) => t === '地下' || t === '지하'), target + ' ' + lang + ' ' + JSON.stringify(texts));
   }
 });
 
@@ -159,4 +172,30 @@ test('데이터: 비아이돌 록 밴드는 category artist 로 분리돼 있다
   // 일반 아이돌 팀의 category 는 그대로 underground/major
   assert.equal(byName.get('=LOVE') ? byName.get('=LOVE').category : 'major', 'major');
   assert.ok(TEAMS.teams.filter((t) => t.category === 'artist').length >= names.length);
+});
+
+test('데이터: 감사(audit-non-idol) 결과 — 아이돌 10팀 artist 해제 · 비아이돌 17팀 artist · 캐릭터 10팀 地下 해제', () => {
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  for (const n of ['FRUITS ZIPPER', 'CANDY TUNE', 'SWEET STEADY', 'CUTIE STREET', 'BEYOOOOONDS', '乃木坂46', 'Juice=Juice', 'iLiFE!', 'ME:I', 'Number_i']) {
+    const t = byName.get(n);
+    assert.ok(t, n);
+    assert.equal(t.target_type, 'idol', n + ' target_type idol');
+  }
+  for (const n of ['Mrs. GREEN APPLE', 'MISIA', '04 Limited Sazabys', '初音ミク', '四星球', 'Ayumu Imazu', 'CHiCO with HoneyWorks', 'coldrain', 'マカロニえんぴつ', 'Age Factory', 'Dannie May', 'LiSA', 'NELKE', 'きゃりーぱみゅぱみゅ', 'ちゃんみな', 'トップシークレットマン', 'ネクライトーキー']) {
+    const t = byName.get(n);
+    assert.ok(t, n);
+    assert.equal(t.category, 'artist', n + ' category artist');
+  }
+  for (const n of ['FLOW', 'angela', 'PENGUIN RESEARCH', "Poppin'Party", 'i☆Ris', 'いきづらい部！', 'プリキュアシンガーズ', '夏川椎菜', '夢限大みゅーたいぷ', '青木陽菜']) {
+    const t = byName.get(n);
+    assert.ok(t, n);
+    assert.notEqual(t.category, 'underground', n + ' underground 해제');
+  }
+  for (const t of TEAMS.teams) {
+    if (t.name === '中島健人') continue; // 감사에서도 모호로 보류 — 그대로 둔다
+    const tt = String(t.target_type || '').toLowerCase();
+    if ((tt === 'artist' || tt === 'character') && t.category === 'underground') {
+      assert.fail(t.name + ' still 地下|' + tt);
+    }
+  }
 });

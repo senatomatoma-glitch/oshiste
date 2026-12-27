@@ -4930,15 +4930,30 @@ TEAM_TARGET_OVERRIDES = {
     _norm_name("朝練ガールズ"): "artist",
     _norm_name("哲誠"): "artist",
     _norm_name("BLUE ENCOUNT"): "artist",   # 록 밴드인데 character 로 들어와 있던 것 정정(2026-12-28)
+    # 2026-12-28 비아이돌 전수 감사(audit-non-idol) — 아이돌인데 artist 로 잘못 박힌 팀을 idol 로 복구
+    **{_norm_name(n): "idol" for n in (
+        "FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "BEYOOOOONDS",
+        "乃木坂46", "Juice=Juice", "iLiFE!", "ME:I", "Number_i",
+    )},
 }
-# 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드는 category 까지 "artist" 로 분리한다.
-# (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 데이터에 실제로 있는 밴드만 정확 일치로 적는다.
+# 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드·솔로·성우 등은 category 까지 "artist" 로 분리한다.
+# (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 감사 보고서의 확실한 비아이돌만 정확 일치로 적는다.
 TEAM_CATEGORY_OVERRIDES = {
     _norm_name(n): "artist" for n in (
+        # 밴드
         "04 Limited Sazabys", "Age Factory", "coldrain", "SiM", "HEY-SMITH", "10-FEET",
         "マキシマム ザ ホルモン", "SUPER BEAVER", "BLUE ENCOUNT", "THE ORAL CIGARETTES", "KANA-BOON",
+        "Mrs. GREEN APPLE", "四星球", "マカロニえんぴつ", "Dannie May", "NELKE",
+        "トップシークレットマン", "ネクライトーキー",
+        # 솔로·유닛·버추얼
+        "MISIA", "Ayumu Imazu", "CHiCO with HoneyWorks", "LiSA", "きゃりーぱみゅぱみゅ", "ちゃんみな", "初音ミク",
     )
 }
+# 2026-12-28 감사 — 「地下 | キャラクター」로 잘못 붙던 캐릭터·애니송 팀은 underground 를 해제한다(category null).
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in (
+    "FLOW", "angela", "PENGUIN RESEARCH", "Poppin'Party", "i☆Ris", "いきづらい部！",
+    "プリキュアシンガーズ", "夏川椎菜", "夢限大みゅーたいぷ", "青木陽菜",
+)})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
 
@@ -5175,7 +5190,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             "gender": gender,
             "category": category,
             "genres": genres,
-            "target_type": prof.get("target_type") or TEAM_TARGET_OVERRIDES.get(key) or default_target,
+            "target_type": TEAM_TARGET_OVERRIDES.get(key) or prof.get("target_type") or default_target,
             "sources": sorted(cur["sources"]),
             "eventCount": cur["events"],
             "evidence": prof.get("evidence", ""),
