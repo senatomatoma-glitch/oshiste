@@ -33,17 +33,17 @@ function normName(text) {
     .replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, '');
 }
 
-test('team_cheki_prices.json: 시범 10~20팀 · 모든 항목에 출처 URL·checkedAt·정수 가격(>0)', () => {
-  assert.equal(CHEKI.updatedAt, '2026-12-27');
-  assert.equal(CHEKI.checkedAt, '2026-12-27');
+test('team_cheki_prices.json: 시범 10~40팀 · 모든 항목에 출처 URL·checkedAt·정수 가격(>0)', () => {
+  assert.equal(CHEKI.updatedAt, '2026-12-28');
+  assert.equal(CHEKI.checkedAt, '2026-12-28');
   const keys = Object.keys(CHEKI.teams || {});
-  assert.ok(keys.length >= 10 && keys.length <= 20, 'teams=' + keys.length);
+  assert.ok(keys.length >= 10 && keys.length <= 40, 'teams=' + keys.length);
   for (const [key, t] of Object.entries(CHEKI.teams)) {
     assert.equal(key, normName(t.name), `key ${key} must equal normName(${t.name})`);
     assert.ok(t.name && t.name.trim(), key + ' name');
     assert.equal(t.currency, 'JPY', t.name);
     assert.ok(/^https:\/\/\S+/.test(t.sourceUrl || ''), `${t.name} sourceUrl=${t.sourceUrl}`);
-    assert.equal(t.checkedAt, '2026-12-27', t.name);
+    assert.ok(['2026-12-27', '2026-12-28'].includes(t.checkedAt), t.name);
     assert.ok(Array.isArray(t.items) && t.items.length > 0, `${t.name} items`);
     for (const it of t.items) {
       assert.ok(Number.isInteger(it.priceJpy) && it.priceJpy > 0, `${t.name} priceJpy=${it.priceJpy}`);
