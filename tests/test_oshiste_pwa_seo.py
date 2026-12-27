@@ -395,13 +395,13 @@ class JsonLdParseTests(unittest.TestCase):
             self.assertEqual(planner[eid]["start"], real["start"], eid)
         self.assertEqual(len(seen), 10)
 
-    def test_venues_jsonld_lists_23_real_event_venues_with_addresses(self):
+    def test_venues_jsonld_lists_35_real_event_venues_with_addresses(self):
         doc = json.loads(self._blocks("venues.html")[0])
         self.assertEqual(doc["@type"], "ItemList")
         venues = load_json("data/venue_guides.json")["venues"]
-        self.assertEqual(doc["numberOfItems"], 23)
-        self.assertEqual(len(doc["itemListElement"]), 23)
-        self.assertEqual([e["position"] for e in doc["itemListElement"]], list(range(1, 24)))
+        self.assertEqual(doc["numberOfItems"], 35)
+        self.assertEqual(len(doc["itemListElement"]), 35)
+        self.assertEqual([e["position"] for e in doc["itemListElement"]], list(range(1, 36)))
         self.assertEqual([e["item"]["name"] for e in doc["itemListElement"]],
                          [v["nameKo"] for v in venues])
         for entry, real in zip(doc["itemListElement"], venues):
@@ -421,7 +421,7 @@ class JsonLdParseTests(unittest.TestCase):
                 self.assertNotIn("postalCode", addr)
             # 회장 이름·주소는 실제 값 그대로 (가짜 데이터 없음)
             self.assertTrue(ev["name"] and addr["streetAddress"])
-        self.assertEqual(len({e["item"]["name"] for e in doc["itemListElement"]}), 23)
+        self.assertEqual(len({e["item"]["name"] for e in doc["itemListElement"]}), 35)
 
     def test_top_jsonld_lists_10_real_music_events_with_dates_and_venues(self):
         doc = json.loads(self._blocks("top.html")[0])

@@ -6790,7 +6790,7 @@ def build_idol_stay_jsonld(events: list, limit: int = 10, venue_doc: dict = None
 
 
 def build_venues_jsonld(doc: dict) -> str:
-    """venues.html: 회장 23곳 ItemList of EventVenue (공개 가이드 JSON 의 실제 이름·주소)."""
+    """venues.html: 회장 35곳 ItemList of EventVenue (공개 가이드 JSON 의 실제 이름·주소)."""
     venues = [v for v in (doc or {}).get("venues") or [] if isinstance(v, dict)]
     items = []
     for i, v in enumerate(venues, 1):
@@ -6814,7 +6814,7 @@ def build_venues_jsonld(doc: dict) -> str:
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": SITE_BASE_URL + "venues.html#venues",
-        "name": "오시스테 주요 회장 원정 가이드 23곳",
+        "name": "오시스테 주요 회장 원정 가이드 %d곳" % len(items),
         "isPartOf": {"@id": SITE_BASE_URL + "idol-stay.html#website"},
         "numberOfItems": len(items),
         "itemListElement": items,
@@ -7568,7 +7568,7 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
 
 
 # --------------------------------------------------------------------------- 회장 가이드 칩 · 주목 공연 TOP 10
-# 2번: 주요 회장 원정 가이드 23곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
+# 2번: 주요 회장 원정 가이드 35곳 — venues.html 이 읽는 data/venue_guides.json 과 같은 슬러그.
 #       공연 카드 회장 이름이 이 목록과 '정확히' 같을 때만 🏟️ 가이드 칩을 붙인다(복수 회장 표기는 제외).
 GUIDE_SLUG_VENUES = {
     "kyocera-dome-osaka": ("교세라돔 오사카", "교세라돔 오사카(오사카돔)", "京セラドーム大阪", "京セラドーム大阪(大阪ドーム)"),
@@ -7606,6 +7606,21 @@ GUIDE_SLUG_VENUES = {
                        "幕張メッセ", "幕張イベントホール", "幕張メッセ イベントホール",
                        "幕張メッセ 幕張イベントホール", "幕張メッセ 国際展示場1～11ホール・イベントホール",
                        "Makuhari Messe"),
+    # ↓ 2026-12-28 추가 도쿄·오사카 라이브하우스 12곳 (venue_guides.json 23→35곳, T-386)
+    "shimokitazawa-shangri-la": ("下北沢シャングリラ", "시모키타자와 샹그리라"),
+    "shinjuku-marz": ("新宿MARZ", "신주쿠 MARZ", "신주쿠MARZ"),
+    "shibuya-star-lounge": ("渋谷Star Lounge", "渋谷Star lounge", "시부야 Star Lounge", "시부야Star lounge"),
+    "shibuya-kinmirai-kaikan": ("渋谷近未来会館", "시부야 킨미라이 회관"),
+    "ebisu-creato": ("恵比寿CreAto", "에비스 CreAto"),
+    "spotify-o-west": ("Spotify O-WEST", "Spotify O-WEST(Shibuya O-WEST)", "O-WEST"),
+    "shinsaibashi-clapper": ("心斎橋CLAPPER", "신사이바시CLAPPER", "신사이바시 CLAPPER"),
+    "rocktown": ("ROCKTOWN", "阿倍野ROCKTOWN", "阿倍野 ROCKTOWN", "아베노ROCKTOWN", "아베노 ROCKTOWN"),
+    "umeda-banana-hall": ("梅田BananaHall", "梅田 BananaHall", "梅田 Banana Hall", "梅田バナナホール", "バナナホール",
+                          "우메다BananaHall", "우메다 바나나홀", "BananaHall", "Banana Hall", "梅田バナナホール(BananaHall)"),
+    "osaka-ruido": ("OSAKA RUIDO", "大阪RUIDO", "오사카 RUIDO", "大阪RUIDO(OSAKA RUIDO)", "오사카RUIDO(OSAKA RUIDO)"),
+    "umeda-zeela": ("梅田 Zeela", "梅田Zeela", "우메다 Zeela", "우메다Zeela"),
+    "shinsaibashi-sunhall": ("心斎橋SUNHALL", "心斎橋 SUNHALL", "心斎橋サンホール",
+                             "신사이바시SUNHALL", "신사이바시 SUNHALL", "신사이바시 산홀"),
 }
 
 

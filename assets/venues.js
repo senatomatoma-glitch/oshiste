@@ -1,5 +1,5 @@
 /* 오시스테 — 주요 회장 원정 가이드 (venues.html)
- * data/venue_guides.json(23곳)을 읽어 지역 필터·KO/JA 전환을 처리한다.
+ * data/venue_guides.json(35곳)을 읽어 지역 필터·KO/JA 전환을 처리한다.
  * - 모든 표시 문자열은 레코드의 *Ko / *Ja 필드를 골라 쓰고, KO 칸엔 일본어, JA 칸엔 한글이
  *   섞이지 않는다.
  * - 지도 링크는 공식 주소(addressJa) + 회장명(nameJa)으로 만든 Google Maps 검색 링크.
@@ -15,8 +15,8 @@
 
   var STR = {
     ko: {
-      docTitle: "오시스테 · 주요 회장 원정 가이드 23곳",
-      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마·우메다 amHALL·신사이바시 VARON·우메다 BANGBOO 등 주요 23개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
+      docTitle: "오시스테 · 주요 회장 원정 가이드 35곳",
+      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마·우메다 amHALL·신사이바시 VARON·우메다 BANGBOO·시모키타자와 샹그리라·신주쿠 MARZ·Spotify O-WEST 등 주요 35개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
       ariaLang: "언어 전환",
       regionKansai: "오사카·간사이",
       regionShutoken: "도쿄·수도권",
@@ -31,6 +31,7 @@
       tipEntry: "입장",
       tipExit: "퇴장",
       stayTitle: "💤 난바·아메무라 숙소 연계",
+      stayTitleNear: "💤 주변 추천 숙소",
       linkAccess: "공식 액세스 페이지 ↗",
       linkOfficial: "공식 사이트 ↗",
       linkMap: "📍 구글맵",
@@ -40,8 +41,8 @@
       error: "회장 가이드를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘."
     },
     ja: {
-      docTitle: "推しステ · 主要会場遠征ガイド23会場",
-      metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜・日本武道館・GMOアリーナさいたま・梅田amHALL・心斎橋VARON・梅田BANGBOOなど主要23会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
+      docTitle: "推しステ · 主要会場遠征ガイド35会場",
+      metaDesc: "京セラドーム大阪・東京ドーム・Kアリーナ横浜・日本武道館・GMOアリーナさいたま・梅田amHALL・心斎橋VARON・梅田BANGBOO・下北沢シャングリラ・新宿MARZ・Spotify O-WESTなど主要35会場の最寄駅・出口・徒歩時間、コインロッカー・荷物預かり、入退場のヒントを公式案内で確認した遠征ガイド。",
       ariaLang: "言語切替",
       regionKansai: "大阪・関西",
       regionShutoken: "東京・首都圏",
@@ -56,6 +57,7 @@
       tipEntry: "入場",
       tipExit: "退場",
       stayTitle: "💤 難波・アメ村の宿泊連携",
+      stayTitleNear: "💤 周辺のおすすめ宿",
       linkAccess: "公式アクセスページ ↗",
       linkOfficial: "公式サイト ↗",
       linkMap: "📍 Googleマップ",
@@ -101,7 +103,7 @@
     } catch (e) {}
   }
   function bucket(group) {
-    // 오사카·간사이(오사카 13 + 고베 1) / 도쿄·수도권(도쿄·요코하마·사이타마·지바) / 나고야·후쿠오카
+    // 오사카·간사이(오사카 19 + 고베 1) / 도쿄·수도권(도쿄 9 + 요코하마 2 + 사이타마 1 + 지바 1) / 나고야·후쿠오카
     if (group === "osaka" || group === "kansai") return "kansai";
     if (group === "tokyo" || group === "yokohama" || group === "saitama" || group === "chiba") return "shutoken";
     return "other";
@@ -190,7 +192,8 @@
       "</div>";
 
     var stay = pick(v, "stayLink", lang);
-    var stayHtml = stay ? '<div class="stay-box"><span class="stay-lbl">' + esc(tr.stayTitle) + "</span>" + esc(stay) + "</div>" : "";
+    var stayLbl = b === "kansai" ? tr.stayTitle : tr.stayTitleNear;
+    var stayHtml = stay ? '<div class="stay-box"><span class="stay-lbl">' + esc(stayLbl) + "</span>" + esc(stay) + "</div>" : "";
 
     var official = /^https?:\/\//i.test(v.officialUrl || "") ? v.officialUrl : "";
     var access = /^https?:\/\//i.test(v.accessUrl || "") ? v.accessUrl : "";

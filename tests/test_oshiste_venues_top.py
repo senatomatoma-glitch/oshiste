@@ -54,46 +54,62 @@ class VenueGuidesDataTests(unittest.TestCase):
 
     def test_schema_count_and_slug_map_alignment(self):
         self.assertEqual(self.doc["schema"], 1)
-        self.assertEqual(self.doc["count"], 23)
-        self.assertEqual(len(self.venues), 23)
+        self.assertEqual(self.doc["count"], 35)
+        self.assertEqual(len(self.venues), 35)
         ids = [v["id"] for v in self.venues]
         self.assertEqual(len(ids), len(set(ids)))
-        # 2026-12-27 오사카 3곳(우메다amHALL·신사이바시 VARON·우메다 BANGBOO)을 추가했다.
-        # GUIDE_SLUG_VENUES(이벤트 카드 칩 연결표, sync_idol_stay.py)는 아직 20곳이라
-        # 가이드 JSON 쪽이 그 부분집합을 모두 포함하는지까지 확인한다.
+        # 2026-12-27 오사카 3곳(우메다amHALL·신사이바시 VARON·우메다 BANGBOO),
+        # 2026-12-28 도쿄·오사카 라이브하우스 12곳(T-386)을 추가했다(23→35곳).
         self.assertLessEqual(set(idol.GUIDE_SLUG_VENUES), set(ids))
-        for vid in ("umeda-amhall", "shinsaibashi-varon", "umeda-bangboo"):
+        self.assertEqual(set(idol.GUIDE_SLUG_VENUES), set(ids))
+        for vid in ("umeda-amhall", "shinsaibashi-varon", "umeda-bangboo",
+                    "shimokitazawa-shangri-la", "shinjuku-marz", "shibuya-star-lounge",
+                    "shibuya-kinmirai-kaikan", "ebisu-creato", "spotify-o-west",
+                    "shinsaibashi-clapper", "rocktown", "umeda-banana-hall",
+                    "osaka-ruido", "umeda-zeela", "shinsaibashi-sunhall"):
             self.assertIn(vid, ids, vid)
 
     def test_ko_ja_fields_are_clean(self):
         self.assertEqual(lang_violations(self.venues), [])
         self.assertEqual(idol.public_safety_violations(read("data/venue_guides.json")), [])
 
-    def test_groups_split_fourteen_kansai_seven_shutoken_two_other(self):
+    def test_groups_split_twenty_kansai_thirteen_shutoken_two_other(self):
         groups = [v["group"] for v in self.venues]
         kansai = [g for g in groups if g in ("osaka", "kansai")]
         shutoken = [g for g in groups if g in ("tokyo", "yokohama", "saitama", "chiba")]
         other = [g for g in groups if g in ("nagoya", "fukuoka")]
-        self.assertEqual(len(kansai), 14)
-        self.assertEqual(len(shutoken), 7)
+        self.assertEqual(len(kansai), 20)   # 오사카 19 + 고베 1
+        self.assertEqual(len(shutoken), 13)  # 도쿄 9 + 요코하마 2 + 사이타마 1 + 지바 1
         self.assertEqual(len(other), 2)
-        self.assertEqual(len(kansai) + len(shutoken) + len(other), 23)
-        # 신규 8곳 + 2026-12-27 추가 오사카 3곳 포함 확인
+        self.assertEqual(len(kansai) + len(shutoken) + len(other), 35)
+        # 신규 8곳 + 2026-12-27 추가 오사카 3곳 + 2026-12-28 라이브하우스 12곳 포함 확인
         for vid in ("bigcat", "namba-hatch", "gorilla-hall-osaka", "nippon-budokan",
                     "gmo-arena-saitama", "mizuho-paypay-dome-fukuoka",
                     "vantelin-dome-nagoya", "makuhari-messe",
-                    "umeda-amhall", "shinsaibashi-varon", "umeda-bangboo"):
+                    "umeda-amhall", "shinsaibashi-varon", "umeda-bangboo",
+                    "shimokitazawa-shangri-la", "shinjuku-marz", "shibuya-star-lounge",
+                    "shibuya-kinmirai-kaikan", "ebisu-creato", "spotify-o-west",
+                    "shinsaibashi-clapper", "rocktown", "umeda-banana-hall",
+                    "osaka-ruido", "umeda-zeela", "shinsaibashi-sunhall"):
             self.assertIn(vid, [v["id"] for v in self.venues], vid)
 
     def test_stay_link_only_for_kansai_venues_and_no_room_numbers(self):
+        # 2026-12-28 T-386: 간사이 20곳 + 도쿄 라이브하우스 6곳은 숙소 연계 문구를 싣고,
+        # 기존 도쿄·수도권 7곳(도쿄돔 등)·나고야·후쿠오카 2곳은 싣지 않는다.
+        new_tokyo = {"shimokitazawa-shangri-la", "shinjuku-marz", "shibuya-star-lounge",
+                     "shibuya-kinmirai-kaikan", "ebisu-creato", "spotify-o-west"}
         west = [v for v in self.venues if v["group"] in ("osaka", "kansai")]
         east = [v for v in self.venues if v["group"] not in ("osaka", "kansai")]
-        self.assertEqual(len(west), 14)
-        self.assertEqual(len(east), 9)
-        for v in west:
+        east_no_stay = [v for v in east if v["id"] not in new_tokyo]
+        east_new = [v for v in east if v["id"] in new_tokyo]
+        self.assertEqual(len(west), 20)
+        self.assertEqual(len(east), 15)
+        self.assertEqual(len(east_new), 6)
+        self.assertEqual(len(east_no_stay), 9)
+        for v in west + east_new:
             self.assertTrue(v.get("stayLinkKo"), v["id"])
             self.assertTrue(v.get("stayLinkJa"), v["id"])
-        for v in east:
+        for v in east_no_stay:
             self.assertFalse(v.get("stayLinkKo"), v["id"])
             self.assertFalse(v.get("stayLinkJa"), v["id"])
         for v in self.venues:
@@ -104,8 +120,13 @@ class VenueGuidesDataTests(unittest.TestCase):
         for v in self.venues:
             for key in ("officialUrl", "accessUrl"):
                 self.assertRegex(v[key], r"^https?://", (v["id"], key))
-            self.assertEqual(v.get("officialHttp"), 200, v["id"])
-            self.assertEqual(v.get("accessHttp"), 200, v["id"])
+            if v["id"] == "umeda-banana-hall":
+                # 공식 사이트가 자동 접속을 거부(HTTP 403)해 직접 확인하지 못했다 — 기록 그대로 403.
+                self.assertEqual(v.get("officialHttp"), 403, v["id"])
+                self.assertEqual(v.get("accessHttp"), 403, v["id"])
+            else:
+                self.assertEqual(v.get("officialHttp"), 200, v["id"])
+                self.assertEqual(v.get("accessHttp"), 200, v["id"])
             self.assertTrue(v.get("nameKo") and v.get("nameJa") and v.get("addressKo") and v.get("addressJa"))
             self.assertIn("lockers", v)
             self.assertIn("tips", v)
@@ -145,6 +166,39 @@ class VenueGuidesDataTests(unittest.TestCase):
         self.assertEqual(idol.venue_guide_slug("마쿠하리 멧세"), "makuhari-messe")
         self.assertEqual(idol.venue_guide_slug("幕張メッセ"), "makuhari-messe")
         self.assertEqual(idol.venue_guide_slug("幕張メッセ 国際展示場1～11ホール・イベントホール"), "makuhari-messe")
+        # 2026-12-28 라이브하우스 12곳(T-386) — 공연 데이터에 실제로 나오는 표기가 같은 슬러그로 붙는다.
+        self.assertEqual(idol.venue_guide_slug("下北沢シャングリラ"), "shimokitazawa-shangri-la")
+        self.assertEqual(idol.venue_guide_slug("시모키타자와 샹그리라"), "shimokitazawa-shangri-la")
+        self.assertEqual(idol.venue_guide_slug("新宿MARZ"), "shinjuku-marz")
+        self.assertEqual(idol.venue_guide_slug("신주쿠 MARZ"), "shinjuku-marz")
+        self.assertEqual(idol.venue_guide_slug("渋谷Star Lounge"), "shibuya-star-lounge")
+        self.assertEqual(idol.venue_guide_slug("시부야 Star Lounge"), "shibuya-star-lounge")
+        self.assertEqual(idol.venue_guide_slug("渋谷近未来会館"), "shibuya-kinmirai-kaikan")
+        self.assertEqual(idol.venue_guide_slug("시부야 킨미라이 회관"), "shibuya-kinmirai-kaikan")
+        self.assertEqual(idol.venue_guide_slug("恵比寿CreAto"), "ebisu-creato")
+        self.assertEqual(idol.venue_guide_slug("에비스 CreAto"), "ebisu-creato")
+        self.assertEqual(idol.venue_guide_slug("Spotify O-WEST"), "spotify-o-west")
+        self.assertEqual(idol.venue_guide_slug("Spotify O-WEST(Shibuya O-WEST)"), "spotify-o-west")
+        self.assertEqual(idol.venue_guide_slug("心斎橋CLAPPER"), "shinsaibashi-clapper")
+        self.assertEqual(idol.venue_guide_slug("신사이바시CLAPPER"), "shinsaibashi-clapper")
+        self.assertEqual(idol.venue_guide_slug("ROCKTOWN"), "rocktown")
+        self.assertEqual(idol.venue_guide_slug("阿倍野ROCKTOWN"), "rocktown")
+        self.assertEqual(idol.venue_guide_slug("梅田BananaHall"), "umeda-banana-hall")
+        self.assertEqual(idol.venue_guide_slug("梅田バナナホール"), "umeda-banana-hall")
+        self.assertEqual(idol.venue_guide_slug("OSAKA RUIDO"), "osaka-ruido")
+        self.assertEqual(idol.venue_guide_slug("大阪RUIDO"), "osaka-ruido")
+        self.assertEqual(idol.venue_guide_slug("梅田 Zeela"), "umeda-zeela")
+        self.assertEqual(idol.venue_guide_slug("우메다 Zeela"), "umeda-zeela")
+        self.assertEqual(idol.venue_guide_slug("心斎橋SUNHALL"), "shinsaibashi-sunhall")
+        self.assertEqual(idol.venue_guide_slug("신사이바시SUNHALL"), "shinsaibashi-sunhall")
+        # 다른 회장·복수 회장 표기·옛 이름은 붙이지 않는다(엉뚱한 가이드 금지).
+        self.assertEqual(idol.venue_guide_slug("梅田シャングリラ"), "")
+        self.assertEqual(idol.venue_guide_slug("新栄シャングリラ"), "")
+        self.assertEqual(idol.venue_guide_slug("原宿RUIDO"), "")
+        self.assertEqual(idol.venue_guide_slug("下北沢シャングリラ・MOSAiC・ERA・WAVER"), "")
+        self.assertEqual(idol.venue_guide_slug("心斎橋JANUS / MUSE / SOMA / CLAPPER"), "")
+        self.assertEqual(idol.venue_guide_slug("SHIBUYA THE GAME & Star Lounge"), "")
+        self.assertEqual(idol.venue_guide_slug("BANANA HALL / amhall / BANGBOO / Zeela"), "")
 
 
 class VenuePageTests(unittest.TestCase):
@@ -168,9 +222,9 @@ class VenuePageTests(unittest.TestCase):
                        'data-region-filter="kansai"', 'data-region-filter="shutoken"',
                        'data-region-filter="other"'):
             self.assertIn(needle, self.html, needle)
-        for needle in ('data-ko="전체 23곳" data-ja="すべて23会場"',
-                       'data-ko="오사카·간사이 14곳" data-ja="大阪・関西14会場"',
-                       'data-ko="도쿄·수도권 7곳" data-ja="東京・首都圏7会場"',
+        for needle in ('data-ko="전체 35곳" data-ja="すべて35会場"',
+                       'data-ko="오사카·간사이 20곳" data-ja="大阪・関西20会場"',
+                       'data-ko="도쿄·수도권 13곳" data-ja="東京・首都圏13会場"',
                        'data-ko="나고야·후쿠오카 2곳" data-ja="名古屋・福岡2会場"'):
             self.assertIn(needle, self.html, needle)
             self.assertIn(needle, self.html, needle)
