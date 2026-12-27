@@ -452,7 +452,10 @@ class CheckedInFileTests(unittest.TestCase):
         for name in ("Requiem HARU.", "ZIYOLA"):
             ev = next((e for e in self.doc["events"] if rook._norm(e["team"]) == rook._norm(name)), None)
             self.assertIsNone(ev, name)
-        self.assertEqual(self.doc["counts"]["total"], 7)
+        # 2026-12-27 도쿄 확장(도쿄 라이브하우스·포털 키워드) 후 7건 → 24건(도쿄 17·오사카 7).
+        self.assertGreaterEqual(self.doc["counts"]["total"], 7)
+        self.assertEqual(self.doc["counts"]["byRegion"]["tokyo"],
+                         sum(1 for e in self.doc["events"] if e.get("region") == "tokyo"))
         # HTML: SUGAR SPARK 카드에 사진 5 · X 5 · 이름 쌍 5, LuvHz 카드에 사진 5 · X 5
         spark_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
                           if 'data-team="%s"' % rook._norm("SUGAR SPARK") in t)
@@ -471,9 +474,12 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(luv_card.count('class="rk-mem"'), 5)
         self.assertIn('data-ko="코마리 모아" data-ja="小鞠もあ"', luv_card)
         self.assertIn('href="https://x.com/LuvHz_mitsuba"', luv_card)
-        # 멤버 블록이 있는 카드: SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T.
-        self.assertEqual(self.html.count('class="rk-members"'), 7)
-        self.assertEqual(len(re.findall(r'data-rk-members="\d+"', self.html)), 7)
+        # 멤버 블록이 있는 카드: 프로필(멤버 목록)이 검증된 팀만 — 카드 수와 정확히 맞는다
+        # (도쿄 확장 전 7팀 → 이후에는 프로필 있는 팀만 동적으로 센다).
+        member_cards = sum(1 for e in self.doc["events"] if (e.get("teamProfile") or {}).get("members"))
+        self.assertGreaterEqual(member_cards, 7)
+        self.assertEqual(self.html.count('class="rk-members"'), member_cards)
+        self.assertEqual(len(re.findall(r'data-rk-members="\d+"', self.html)), member_cards)
         # 사진은 로컬 에셋으로 실제 존재
         for src in re.findall(r'class="rk-mem-photo" src="([^"]+)"', self.html):
             self.assertTrue((ROOT / src).is_file(), src)
@@ -501,12 +507,14 @@ class CheckedInFileTests(unittest.TestCase):
             self.assertIn(e["badge"], ("debut", "new_member", "restart"), e["id"])
             self.assertTrue(e["keyword"], e["id"])
             self.assertGreaterEqual(e["end"], self.doc["today"], e["id"])  # 종료된 공연 없음
-        # 케세라부르는 두 포털(이벤타노트+TicketDive)이 1건으로 병합됐고,
-        # 2026-12-27 T-363 확정 중복 정리로 이벤타노트 쪽이 빠져 mergedIds 는 1개다.
+        # 케세라부르는 도쿄(2027-01-18 duo MUSIC EXCHANGE)와 오사카(2027-01-31 BananaHall) 2회차 —
+        # 도쿄 확장 후 두 도시 공연이 각각 1건으로 들어오고, 오사카 쪽은 T-363 확정 중복 정리로
+        # 이벤타노트 짝이 빠져 mergedIds 가 1개다.
         kes = [e for e in evs if e.get("teamKey") == rook._norm("ケセラブルー")]
-        self.assertEqual(len(kes), 1)
-        self.assertEqual(kes[0]["id"], "portal-tick-af5c103835")
-        self.assertEqual(kes[0]["mergedIds"], ["portal-tick-af5c103835"])
+        self.assertEqual(sorted(e["start"] for e in kes), ["2027-01-18", "2027-01-31"])
+        osaka_kes = next(e for e in kes if e["start"] == "2027-01-31")
+        self.assertEqual(osaka_kes["id"], "portal-tick-af5c103835")
+        self.assertEqual(osaka_kes["mergedIds"], ["portal-tick-af5c103835"])
 
     def test_html_cards_and_filters(self):
         cards = CARD_RE.findall(self.html)

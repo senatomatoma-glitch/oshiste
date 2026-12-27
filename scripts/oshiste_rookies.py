@@ -71,6 +71,7 @@ HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 # 기존 팀의 기념·의상·투어 공개 — 신인 이벤트가 아니므로 먼저 제외한다.
 _EXCLUDE_RE = re.compile(
     r"周年|anniversary|アニバーサリー|新衣装|衣装お披露目|新曲|新アルバム|ベストアルバム|"
+    r"半年記念|全曲お披露目|"
     r"1st\s*(?:(?:ONE[\s\-–—]?MAN|LIVE)\s*)*TOUR|1st\s*One[\s\-–—]?Man\s*Tour|FIRST\s*TOUR|初ツアー",
     re.I,
 )
@@ -301,7 +302,8 @@ def extract_team(title: str, pairs):
         idx = tn.find(norm_name)
         if idx < 0:
             continue
-        cand = (idx, -len(norm_name), key, nm)
+        # 긴 이름 우선 — 짧은 ASCII 팀명(HE 등)이 다른 단어('THE') 안에서 먼저 걸리는 오탐을 막는다.
+        cand = (-len(norm_name), idx, key, nm)
         if best is None or cand < best:
             best = cand
     if best:
@@ -454,6 +456,10 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         if month not in month_set:
             continue
         team_name, team_key = extract_team(title_ja or title_ko, pairs)
+        if not str(team_name or "").strip() or not str(team_key or "").strip():
+            # 제목만으로 팀을 찾지 못하는 공연(예: '新体制お披露目公演' — 日暮里ネコシアター)은
+            # 어느 신인 그룹인지 알 수 없어 신인 목록에서 뺀다(팀 필터 링크도 만들 수 없다).
+            continue
         if (team_key in _NON_IDOL_ROOKIE_KEYS or _norm(team_name) in _NON_IDOL_ROOKIE_KEYS
                 or any(k in _norm(title_ja or title_ko) for k in _NON_IDOL_ROOKIE_KEYS)):
             continue                          # 비아이돌 밴드(Requiem HARU.·ZIYOLA) — 신인 목록 제외

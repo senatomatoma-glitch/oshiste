@@ -96,10 +96,12 @@ test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데�
     assert.ok(e.keyword, e.id);
     assert.ok(e.end >= DOC.today, e.id + ' ended');
   }
+  // 도쿄 확장(2026-12-27) 후 케세라부르는 도쿄(1/18)·오사카(1/31) 2회차 — 각각 1건, 오사카 쪽 mergedIds 1개.
   const kes = DOC.events.filter((e) => e.titleJa.includes('ケセラブルー'));
-  assert.equal(kes.length, 1, 'ケセラブルー 중복 정리 후 1건');
-  assert.equal(kes[0].id, 'portal-tick-af5c103835');
-  assert.deepEqual(kes[0].mergedIds, ['portal-tick-af5c103835']);
+  assert.deepEqual(kes.map((e) => e.start).sort(), ['2027-01-18', '2027-01-31']);
+  const osakaKes = kes.find((e) => e.start === '2027-01-31');
+  assert.equal(osakaKes.id, 'portal-tick-af5c103835');
+  assert.deepEqual(osakaKes.mergedIds, ['portal-tick-af5c103835']);
 });
 
 test('rookies.html: 카드 DOM 이 JSON 과 1:1 (id·구분·배지·월)', () => {
@@ -232,7 +234,7 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
     }
   }
   assert.equal(withMembers, DOC.events.filter((e) => ((e.teamProfile || {}).members || []).length).length);
-  assert.equal(withMembers, 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T.');
+  assert.ok(withMembers >= 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T. (+ 도쿄 확장 팀)');
   const spark = DOC.events.find((e) => e.teamKey === 'sugarspark');
   assert.equal(spark.teamProfile.members.length, 5);
   assert.ok(spark.teamProfile.bioJa && !spark.teamProfile.bioKo);

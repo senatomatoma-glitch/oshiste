@@ -960,7 +960,8 @@ class QuickFilterCalendarTests(unittest.TestCase):
             if [a for a in (ev.get("lineup") or []) if str(a).strip()]:
                 self.assertIn("출연", tx["desc_ko"])
                 self.assertIn("出演", tx["desc_ja"])
-            url = idol.venue_map_url(ev.get("venue") or "", ev.get("region"))
+            url = idol.venue_map_url(ev.get("venue") or "", ev.get("region"), ev.get("city") or "",
+                                     ev.get("venueQuery") or "")
             if url:
                 self.assertIn(url, tx["desc_ko"])
                 self.assertIn(url, tx["desc_ja"])
