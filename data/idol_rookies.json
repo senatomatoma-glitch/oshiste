@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T13:29:23+09:00",
+ "generatedAt": "2026-12-27T13:55:16+09:00",
  "today": "2026-12-27",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 7,
-  "debut": 5,
-  "member_restart": 2,
-  "new_member": 2,
+  "total": 27,
+  "debut": 17,
+  "member_restart": 10,
+  "new_member": 10,
   "restart": 0,
   "byMonth": {
-   "2026-12": 3,
-   "2027-01": 4
+   "2026-12": 4,
+   "2027-01": 23
   },
   "byRegion": {
-   "tokyo": 0,
+   "tokyo": 20,
    "osaka": 7,
    "other": 0
   }
@@ -191,6 +191,84 @@
    }
   },
   {
+   "id": "portal-tick-79fa741b66",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "お披露目",
+   "titleKo": "Peel the Apple 젠쿄쿠공개LIVE",
+   "titleJa": "Peel the Apple 全曲お披露目LIVE",
+   "team": "Peel the Apple",
+   "teamKey": "peeltheapple",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "month": "2026-12",
+   "region": "tokyo",
+   "timeKo": "OPEN 13:00 / START 13:30",
+   "timeJa": "OPEN 13:00 / START 13:30",
+   "t0": "13:30",
+   "venueKo": "다이칸야마UNIT",
+   "venueJa": "代官山UNIT",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E4%BB%A3%E5%AE%98%E5%B1%B1UNIT%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/PtA_AllsongsunveiledLive",
+   "ticketUrl": "https://ticketdive.com/event/PtA_AllsongsunveiledLive",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-79fa741b66"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/peeltheapple.webp",
+    "bioJa": "Peel the Appleは2020年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「可愛い」。現在7人で活動中。",
+    "members": [
+     {
+      "name": "佐野心音",
+      "nameKo": "사노신온",
+      "photo": "assets/teams/peeltheapple-m1.webp",
+      "xUrl": "https://twitter.com/PtA_kokone"
+     },
+     {
+      "name": "浅原凛",
+      "nameKo": "센하라린",
+      "photo": "assets/teams/peeltheapple-m2.webp",
+      "xUrl": "https://twitter.com/PtA_rin"
+     },
+     {
+      "name": "山崎玲奈",
+      "nameKo": "야마자키레이나",
+      "photo": "assets/teams/peeltheapple-m3.webp",
+      "xUrl": "https://twitter.com/PtA_reina"
+     },
+     {
+      "name": "髙月りな",
+      "photo": "assets/teams/peeltheapple-m4.webp",
+      "xUrl": "https://x.com/PtA_rina"
+     },
+     {
+      "name": "岸上いお",
+      "nameKo": "키시가미이오",
+      "photo": "assets/teams/peeltheapple-m5.webp",
+      "xUrl": "https://x.com/PtA_io"
+     },
+     {
+      "name": "天宮けい",
+      "nameKo": "텐구우케이",
+      "photo": "assets/teams/peeltheapple-m6.webp",
+      "xUrl": "https://x.com/PtA_kei"
+     },
+     {
+      "name": "江嶋綾恵梨",
+      "nameKo": "코시마아야메구미나시",
+      "photo": "assets/teams/peeltheapple-m7.webp",
+      "xUrl": "https://x.com/aeri_ejima"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=BG4-8rQi5BQ",
+    "videoKind": "official_mv",
+    "title": "【Music Video】お願いサマータイム！ - Peel the Apple -"
+   }
+  },
+  {
    "id": "portal-live-07638c87bd",
    "kind": "member_restart",
    "badge": "new_member",
@@ -278,6 +356,236 @@
      }
     ]
    }
+  },
+  {
+   "id": "portal-tick-8d53ee39f0",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "신체제공개공연",
+   "titleJa": "新体制お披露目公演",
+   "team": "",
+   "teamKey": "",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 13:20 / START 13:30",
+   "timeJa": "OPEN 13:20 / START 13:30",
+   "t0": "13:30",
+   "venueKo": "니치쿠레사토네코시어터",
+   "venueJa": "日暮里ネコシアター",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9A%AE%E9%87%8C%E3%83%8D%E3%82%B3%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/JsdaAEdkH98TKk3z9H9a",
+   "ticketUrl": "https://ticketdive.com/event/JsdaAEdkH98TKk3z9H9a",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-8d53ee39f0"
+   ]
+  },
+  {
+   "id": "portal-tick-69695ff243",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "후루보류무데뷔라이브『하지메노입포. 』",
+   "titleJa": "フルボリュームデビューライブ『はじめの一歩。』",
+   "team": "フルボリューム",
+   "teamKey": "フルボリューム",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 12:00 / START 12:30",
+   "timeJa": "OPEN 12:00 / START 12:30",
+   "t0": "12:30",
+   "venueKo": "다이츠카FUTURE",
+   "venueJa": "大塚FUTURE",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%A1%9AFUTURE%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/fullvolume_debut0103",
+   "ticketUrl": "https://ticketdive.com/event/fullvolume_debut0103",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-69695ff243"
+   ]
+  },
+  {
+   "id": "portal-tick-957dcf5dee",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "다이슥키♡신토！신체제공개단독 공연~NewYearLive♡2027~",
+   "titleJa": "大スッキ♡新党！新体制お披露目単独公演〜NewYearLive♡2027〜",
+   "team": "大スッキ♡新党！",
+   "teamKey": "大スッキ新党",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:30 / START 18:00",
+   "timeJa": "OPEN 17:30 / START 18:00",
+   "t0": "18:00",
+   "venueKo": "다이츠카FUTURE",
+   "venueJa": "大塚FUTURE",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%A1%9AFUTURE%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/new_daisukki2027",
+   "ticketUrl": "https://ticketdive.com/event/new_daisukki2027",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-957dcf5dee"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/daisukkiof.webp",
+    "bioJa": "大スッキ♡新党！は2026年結成、東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
+    "members": [
+     {
+      "name": "蜜咲ちろる",
+      "nameKo": "미츠사키치로루",
+      "photo": "assets/teams/daisukkiof-m1.webp",
+      "xUrl": "https://x.com/chirorudaisukki"
+     },
+     {
+      "name": "和佳なずな",
+      "nameKo": "와카나즈나",
+      "photo": "assets/teams/daisukkiof-m2.webp",
+      "xUrl": "https://x.com/nazuna_daisukki"
+     },
+     {
+      "name": "胡桃あやしゃ",
+      "nameKo": "코모모아야샤",
+      "photo": "assets/teams/daisukkiof-m3.webp",
+      "xUrl": "https://x.com/ayasha_daisukki"
+     },
+     {
+      "name": "姫羽望愛",
+      "nameKo": "히메하네보아이",
+      "photo": "assets/teams/daisukkiof-m4.webp",
+      "xUrl": "https://x.com/noa_daisukki"
+     },
+     {
+      "name": "花咲みのか",
+      "nameKo": "하나사키미노카",
+      "photo": "assets/teams/daisukkiof-m5.webp",
+      "xUrl": "https://x.com/minoka_daisukki"
+     },
+     {
+      "name": "宙乃るな",
+      "nameKo": "추우노루나",
+      "photo": "assets/teams/daisukkiof-m6.webp",
+      "xUrl": "https://x.com/runa_daisukki"
+     },
+     {
+      "name": "甘依ゆあ",
+      "nameKo": "칸이유아",
+      "photo": "assets/teams/daisukkiof-m7.webp",
+      "xUrl": "https://x.com/yua_daisukki"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-tick-744e654d1b",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "CHEERiUM 데뷔라이브「와타시타치, CHEERiUM데스!」",
+   "titleJa": "CHEERiUM デビューライブ「私たち、CHEERiUMです!」",
+   "team": "CHEERiUM",
+   "teamKey": "cheerium",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 19:00",
+   "timeJa": "OPEN 18:00 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "Spotify O-WEST",
+   "venueJa": "Spotify O-WEST",
+   "map": "https://www.google.com/maps/search/?api=1&query=Spotify%20O-WEST%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/CHEERiUM_DEBUTLIVE",
+   "ticketUrl": "https://ticketdive.com/event/CHEERiUM_DEBUTLIVE",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-744e654d1b"
+   ]
+  },
+  {
+   "id": "auto-deseo-1b620862cb",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新メンバーお披露目",
+   "titleKo": "하루카, 카레호. 신멤버 공개공연",
+   "titleJa": "遥か、彼方。新メンバーお披露目公演",
+   "team": "遥か、彼方",
+   "teamKey": "遥か彼方",
+   "start": "2027-01-08",
+   "end": "2027-01-08",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 19:00 / START 19:30",
+   "timeJa": "OPEN 19:00 / START 19:30",
+   "t0": "19:30",
+   "venueKo": "시부야 DESEO",
+   "venueJa": "SHIBUYA DESEO",
+   "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20DESEO",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "ticketUrl": "https://t-dv.com/harukana0108",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "auto-deseo-1b620862cb"
+   ]
+  },
+  {
+   "id": "portal-tick-fc24286193",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "♡ 논치마 데뷔라이브 ♡",
+   "titleJa": "♡ のんちま デビューライブ ♡",
+   "team": "のんちま",
+   "teamKey": "のんちま",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 16:00 / START 16:30",
+   "timeJa": "OPEN 16:00 / START 16:30",
+   "t0": "16:30",
+   "venueKo": "신주쿠motion",
+   "venueJa": "新宿motion",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFmotion%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/nonchimaDebutLive",
+   "ticketUrl": "https://ticketdive.com/event/nonchimaDebutLive",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-fc24286193"
+   ]
+  },
+  {
+   "id": "portal-tick-fa32e92ddf",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "DearTulle 데뷔라이브",
+   "titleJa": "DearTulle デビューライブ",
+   "team": "DearTulle",
+   "teamKey": "deartulle",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 19:00 / START 19:30",
+   "timeJa": "OPEN 19:00 / START 19:30",
+   "t0": "19:30",
+   "venueKo": "시부야DESEO mini",
+   "venueJa": "渋谷DESEO mini",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7DESEO%20mini%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/DearTulle_Debut",
+   "ticketUrl": "https://ticketdive.com/event/DearTulle_Debut",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-fa32e92ddf"
+   ]
   },
   {
    "id": "portal-live-0d5defb29d",
@@ -384,6 +692,84 @@
    }
   },
   {
+   "id": "portal-tick-d3060d80dc",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "【X CODE데뷔라이브】1/14 사이엔스 2부오비",
+   "titleJa": "【X CODEデビューライブ】1/14 サイエンス 2部帯",
+   "team": "XCODE",
+   "teamKey": "xcode",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:30",
+   "timeJa": "OPEN 18:00 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "Shinjuku club SCIENCE",
+   "venueJa": "Shinjuku club SCIENCE",
+   "map": "https://www.google.com/maps/search/?api=1&query=Shinjuku%20club%20SCIENCE%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/LGQJQTJ3PYUziULhWu3J",
+   "ticketUrl": "https://ticketdive.com/event/LGQJQTJ3PYUziULhWu3J",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-d3060d80dc"
+   ]
+  },
+  {
+   "id": "portal-tick-4e6d4dda9d",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "『INTO THE WORLD LIVE ~SEKAMONO신체제공개~ 』",
+   "titleJa": "『INTO THE WORLD LIVE ~SEKAMONO新体制お披露目~ 』",
+   "team": "HE",
+   "teamKey": "he",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:15 / START 18:30",
+   "timeJa": "OPEN 18:15 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "GOTANDA G3",
+   "venueJa": "GOTANDA G3",
+   "map": "https://www.google.com/maps/search/?api=1&query=GOTANDA%20G3%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/sekamono0115",
+   "ticketUrl": "https://ticketdive.com/event/sekamono0115",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-4e6d4dda9d"
+   ]
+  },
+  {
+   "id": "portal-tick-91a29131bd",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "お披露目",
+   "titleKo": "Princess Bunny공개라이브『푠다후루！』",
+   "titleJa": "Princess Bunnyお披露目ライブ『ぴょんだふる！』",
+   "team": "Princess Bunny",
+   "teamKey": "princessbunny",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 13:30 / START 14:00",
+   "timeJa": "OPEN 13:30 / START 14:00",
+   "t0": "14:00",
+   "venueKo": "ESP엔타테임멘토도쿄 12고칸",
+   "venueJa": "ESPエンタテインメント東京 12号館",
+   "map": "https://www.google.com/maps/search/?api=1&query=ESP%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%86%E3%82%A4%E3%83%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%9D%B1%E4%BA%AC%2012%E5%8F%B7%E9%A4%A8",
+   "detailUrl": "https://ticketdive.com/event/princessbunny_bakutan",
+   "ticketUrl": "https://ticketdive.com/event/princessbunny_bakutan",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-91a29131bd"
+   ]
+  },
+  {
    "id": "portal-tick-5fe344281b",
    "kind": "debut",
    "badge": "debut",
@@ -474,6 +860,127 @@
    }
   },
   {
+   "id": "portal-tick-ea24c10c1c",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "세츠나♾️렌사 단독데뷔라이브 ~하지마리노카네~（1/18）",
+   "titleJa": "セツナ♾️レンサ 単独デビューライブ 〜はじまりの鐘〜（1/18）",
+   "team": "セツナ♾️レンサ",
+   "teamKey": "セツナレンサ",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:30 / START 19:00",
+   "timeJa": "OPEN 18:30 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "에비히사시 LIQUIDROOM",
+   "venueJa": "恵比寿 LIQUIDROOM",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BF%20LIQUIDROOM%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/setsuna_debutLIVE",
+   "ticketUrl": "https://ticketdive.com/event/setsuna_debutLIVE",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-ea24c10c1c"
+   ]
+  },
+  {
+   "id": "portal-tick-5da2d089b4",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "【도쿄공연】케세라블루 데뷔 라이브「새벽 전의 파랑 ~시작은, 조용한 결의로부터.~」",
+   "titleJa": "【東京公演】ケセラブルー デビューライブ「夜明け前の青 〜はじまりは、静かな決意から。〜」",
+   "team": "ケセラブルー",
+   "teamKey": "ケセラブルー",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 19:00 / START 19:30",
+   "timeJa": "OPEN 19:00 / START 19:30",
+   "t0": "19:30",
+   "venueKo": "duo MUSIC EXCHANGE",
+   "venueJa": "duo MUSIC EXCHANGE",
+   "map": "https://www.google.com/maps/search/?api=1&query=duo%20MUSIC%20EXCHANGE%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/QueSera_Debut_tokyo",
+   "ticketUrl": "https://ticketdive.com/event/QueSera_Debut_tokyo",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-5da2d089b4"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/queserablue.webp",
+    "bioKo": "「사라질 듯한 꿈을, 너와 잇는다.」 우메야마 코코나가 프로듀스한 아이돌 그룹. 2027년 1월 18일 데뷔, 그룹 컬러는 페일 블루.",
+    "bioJa": "「消えそうな夢を、君とつなぐ。」梅山恋和プロデュースのアイドルグループ。2027年1月18日デビュー。グループカラー：ペールブルー。",
+    "members": [
+     {
+      "name": "梅山恋和",
+      "nameKo": "우메야마 코코나",
+      "photo": "assets/teams/queserablue-m1.webp",
+      "xUrl": "https://x.com/QueSera_cocona"
+     },
+     {
+      "name": "日野美羽",
+      "nameKo": "히노 미하네",
+      "photo": "assets/teams/queserablue-m2.webp",
+      "xUrl": "https://x.com/QueSera_mihane"
+     },
+     {
+      "name": "瀬名彩葉",
+      "nameKo": "세나 이로하",
+      "photo": "assets/teams/queserablue-m3.webp",
+      "xUrl": "https://x.com/QueSera_iroha"
+     },
+     {
+      "name": "壁島唯華",
+      "nameKo": "카베시마 유이카",
+      "photo": "assets/teams/queserablue-m4.webp",
+      "xUrl": "https://x.com/QueSera_yuika"
+     },
+     {
+      "name": "高坂杏実",
+      "nameKo": "코사카 아미",
+      "photo": "assets/teams/queserablue-m5.webp",
+      "xUrl": "https://x.com/QueSera_ami"
+     },
+     {
+      "name": "白石美空",
+      "nameKo": "시라이시 미소라",
+      "photo": "assets/teams/queserablue-m6.webp",
+      "xUrl": "https://x.com/QueSera_misora"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-tick-b040a18de7",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "【Diamante데뷔라이브】사이엔스 1/19 2부 LC MP BD AA DM",
+   "titleJa": "【Diamanteデビューライブ】サイエンス 1/19 2部 LC MP BD AA DM",
+   "team": "Diamante",
+   "teamKey": "diamante",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:30",
+   "timeJa": "OPEN 18:00 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "도쿄도신주쿠쿠카부키마치2-25-6 히사카즈다이6빌딩B1F",
+   "venueJa": "東京都新宿区歌舞伎町2-25-6 永和第6ビルB1F",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA2-25-6%20%E6%B0%B8%E5%92%8C%E7%AC%AC6%E3%83%93%E3%83%ABB1F",
+   "detailUrl": "https://ticketdive.com/event/Y9JGZNNtRuuuTYKvUrEY",
+   "ticketUrl": "https://ticketdive.com/event/Y9JGZNNtRuuuTYKvUrEY",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-b040a18de7"
+   ]
+  },
+  {
    "id": "auto-vijon-56036",
    "kind": "debut",
    "badge": "debut",
@@ -532,6 +1039,162 @@
      }
     ]
    }
+  },
+  {
+   "id": "portal-tick-ee8401c31a",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "2027/1/25(월) 『JAPANARIZM신체제공개라이브~신신쿄에이~』 @Veats Shibuya",
+   "titleJa": "2027/1/25(月) 『JAPANARIZM新体制お披露目ライブ〜新進狂鋭〜』 @Veats Shibuya",
+   "team": "JAPANARIZM",
+   "teamKey": "japanarizm",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:50 / START 19:20",
+   "timeJa": "OPEN 18:50 / START 19:20",
+   "t0": "19:20",
+   "venueKo": "Veats Shibuya",
+   "venueJa": "Veats Shibuya",
+   "map": "https://www.google.com/maps/search/?api=1&query=Veats%20Shibuya%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/JAPA_0125",
+   "ticketUrl": "https://ticketdive.com/event/JAPA_0125",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-ee8401c31a"
+   ]
+  },
+  {
+   "id": "portal-tick-c3985a16da",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "아토리에파렏토 데뷔라이브『보쿠하코노아토리에데 키미노쇼쿠니코이오시타. 』",
+   "titleJa": "アトリエパレット デビューライブ『僕はこのアトリエで キミの色に恋をした。』",
+   "team": "アトリエパレット",
+   "teamKey": "アトリエパレット",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:15 / START 18:15",
+   "timeJa": "OPEN 17:15 / START 18:15",
+   "t0": "18:15",
+   "venueKo": "시로가네타카와SELENE b2",
+   "venueJa": "白金高輪SELENE b2",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AASELENE%20b2%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
+   "ticketUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-c3985a16da"
+   ]
+  },
+  {
+   "id": "portal-tick-01a781dbba",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "-Re:IDOL 데뷔한토시기념단독 라이브- 『Re:WRITE!!』",
+   "titleJa": "-Re:IDOL デビュー半年記念単独ライブ- 『Re:WRITE!!』",
+   "team": "Re:IDOL",
+   "teamKey": "reidol",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 10:30 / START 11:00",
+   "timeJa": "OPEN 10:30 / START 11:00",
+   "t0": "11:00",
+   "venueKo": "SHIBUYA ONE5",
+   "venueJa": "SHIBUYA ONE5",
+   "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20ONE5%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/rewrite",
+   "ticketUrl": "https://ticketdive.com/event/rewrite",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-01a781dbba"
+   ]
+  },
+  {
+   "id": "portal-tick-d6d34bb671",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "코네코루신체제공개LIVE",
+   "titleJa": "こねこる新体制お披露目LIVE",
+   "team": "こねこる",
+   "teamKey": "こねこる",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 11:00 / START 11:30",
+   "timeJa": "OPEN 11:00 / START 11:30",
+   "t0": "11:30",
+   "venueKo": "GOTANDA G3",
+   "venueJa": "GOTANDA G3",
+   "map": "https://www.google.com/maps/search/?api=1&query=GOTANDA%20G3%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/connect0130",
+   "ticketUrl": "https://ticketdive.com/event/connect0130",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-d6d34bb671"
+   ]
+  },
+  {
+   "id": "portal-tick-e057402457",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "2027/1/30(토) Melodys High 신체제공개LIVE『 안코루도라마 』",
+   "titleJa": "2027/1/30(土) Melodys High 新体制お披露目LIVE『 アンコールドラマ 』",
+   "team": "Melodys High",
+   "teamKey": "melodyshigh",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:20",
+   "timeJa": "OPEN 18:00 / START 18:20",
+   "t0": "18:20",
+   "venueKo": "에비히사시CreAto",
+   "venueJa": "恵比寿CreAto",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BFCreAto%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/encoredrama0130",
+   "ticketUrl": "https://ticketdive.com/event/encoredrama0130",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-e057402457"
+   ]
+  },
+  {
+   "id": "portal-tick-b19d99a523",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "안스류무 신체제데뷔라이브『뉴~안스 !』",
+   "titleJa": "アンスリューム 新体制デビューライブ『にゅ〜あんすっ !』",
+   "team": "アンスリューム",
+   "teamKey": "アンスリューム",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:45",
+   "timeJa": "OPEN 18:00 / START 18:45",
+   "t0": "18:45",
+   "venueKo": "에비히사시 The Garden Hall",
+   "venueJa": "恵比寿 The Garden Hall",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BF%20The%20Garden%20Hall%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/270130_anthurium",
+   "ticketUrl": "https://ticketdive.com/event/270130_anthurium",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-tick-b19d99a523"
+   ]
   },
   {
    "id": "portal-tick-af5c103835",
