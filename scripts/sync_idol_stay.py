@@ -4935,6 +4935,13 @@ TEAM_TARGET_OVERRIDES = {
         "FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "BEYOOOOONDS",
         "乃木坂46", "Juice=Juice", "iLiFE!", "ME:I", "Number_i",
     )},
+    # 2026-12-28 세나님 캡처(IMG_5485~5487 · IMG_5488) — 성우·솔로 가수(声優・歌手)는 아이돌이 아니다.
+    # 鶴野有紗 · 実波真白 · 濵川明那 = KoeLaLa Vol.5(성우 카라오케 이벤트 · MsmileBOX渋谷) 출연 성우
+    # (青二プロ · ホーリーピーク · スターダスト声優부) · 東雲はる = 성우·스트리머·솔로 가수(脱出ゲーム×LIVE 이벤트).
+    # 柊優花 = 声優·歌手(같은 脱出ゲーム 이벤트에 '（声のみ）' 주석으로 출연 → 주석을 떼면 이 이름).
+    **{_norm_name(n): "artist" for n in (
+        "鶴野有紗", "実波真白", "濵川明那", "東雲はる", "柊優花",
+    )},
 }
 # 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드·솔로·성우 등은 category 까지 "artist" 로 분리한다.
 # (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 감사 보고서의 확실한 비아이돌만 정확 일치로 적는다.
@@ -4947,6 +4954,8 @@ TEAM_CATEGORY_OVERRIDES = {
         "トップシークレットマン", "ネクライトーキー",
         # 솔로·유닛·버추얼
         "MISIA", "Ayumu Imazu", "CHiCO with HoneyWorks", "LiSA", "きゃりーぱみゅぱみゅ", "ちゃんみな", "初音ミク",
+        # 성우 (2026-12-28 캡처 IMG_5485~5488) — KoeLaLa Vol.5 성우 3인 + 東雲はる · 柊優花(声のみ)
+        "鶴野有紗", "実波真白", "濵川明那", "東雲はる", "柊優花",
     )
 }
 # 2026-12-28 감사 — 「地下 | キャラクター」로 잘못 붙던 캐릭터·애니송 팀은 underground 를 해제한다(category null).
@@ -4976,9 +4985,20 @@ def _clean_andmore_name(name: str) -> str:
     return _ANDMORE_SUFFIX_RE.sub("", s).strip()
 
 
+# 2026-12-28 세나님 캡처(IMG_5489) — 출연진 칸의 주석 괄호: '柊優花（声のみ）'처럼 역할·출연 형태를 괄호로 덧붙인 표기.
+# 팀 이름이 아니므로 괄호 주석만 떼고 팀명('柊優花')으로 정리한다. 실제 팀명의 괄호 표기
+# ('Appare!(天晴れ！原宿)' · 'アブソプ(Absopetus)' 같은 별칭·구분 표기)는 건드리지 않는다.
+_CAST_NOTE_PAREN_RE = re.compile(r"[（(]\s*(?:声のみ|声だけ|声の出演|音声のみ|VTR(?:出演)?|写真のみ|映像のみ)\s*[)）]\s*$")
+
+
+def _strip_cast_note(name: str) -> str:
+    """출연진 이름 끝의 주석 괄호('（声のみ）' 등)만 뗀 이름."""
+    return _CAST_NOTE_PAREN_RE.sub("", str(name or "")).strip()
+
+
 def _team_clean(name: str) -> str:
     s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
-    return _clean_andmore_name(s)
+    return _clean_andmore_name(_strip_cast_note(s))
 
 
 # 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·

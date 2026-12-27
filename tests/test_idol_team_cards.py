@@ -744,6 +744,32 @@ class BracketAliasLinkTests(unittest.TestCase):
         for p in self.profiles["teams"]:
             self.assertNotIn("ゆら(キューハチパーセント！)", p.get("aliases") or [])
 
+    def test_symbol_variant_alias_resolves_to_root_plus_fort(self):
+        # 2026-12-28 세나님 캡처(IMG_5484) — 기호 표기 ≪√PlusF✯rt≫~ルートプリュフォール~ → 정본 ルートプリュフォール.
+        # 전각·반각 가타카나 표기 모두 NFKC 정규화로 같은 키가 된다.
+        alias_names = ("≪√PlusF✯rt≫~ルートプリュフォール~", "≪√PlusF✯rt≫~ﾙｰﾄﾌﾟﾘｭﾌｫｰﾙ~")
+        canon = self.p_by.get(idol._norm_name("ルートプリュフォール"))
+        self.assertIsNotNone(canon)
+        for alias_name in alias_names:
+            self.assertIn(alias_name, canon.get("aliases") or [], alias_name)
+            alias_row = self.t_by.get(idol._norm_name(alias_name))
+            if alias_row is not None:
+                self.assertEqual(alias_row.get("aliasOf"), "ルートプリュフォール", alias_name)
+                self.assertNotIn("photo", alias_row, alias_name)
+        # 합성 이벤트로도 build_teams_doc 이 aliasOf 를 붙이는지 확인한다.
+        profiles = idol.load_team_profiles()
+        ev = dict(EV)
+        ev["artist"] = "蓋然性オルトイズム 美月るびい生誕祭"
+        ev["lineup"] = ["≪√PlusF✯rt≫~ルートプリュフォール~", "ルートプリュフォール", "蓋然性オルトイズム"]
+        now = datetime.datetime(2026, 12, 28, 0, 0, tzinfo=idol.JST)
+        doc, _ = idol.build_teams_doc([ev], profiles, now)
+        row = next(t for t in doc["teams"] if t["name"] == "≪√PlusF✯rt≫~ルートプリュフォール~")
+        self.assertEqual(row.get("aliasOf"), "ルートプリュフォール")
+        self.assertNotIn("photo", row)
+        canon_row = next(t for t in doc["teams"] if t["name"] == "ルートプリュフォール")
+        self.assertIn("≪√PlusF✯rt≫~ルートプリュフォール~", canon_row.get("aliases") or [])
+
 
 if __name__ == "__main__":
+    unittest.main()
     unittest.main()

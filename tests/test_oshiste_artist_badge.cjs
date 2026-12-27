@@ -199,3 +199,24 @@ test('데이터: 감사(audit-non-idol) 결과 — 아이돌 10팀 artist 해제
     }
   }
 });
+
+test('데이터: 2026-12-28 캡처(IMG_5484~5490) — 성우 4팀 地下 해제(artist) · ルートプリュフォール 별칭 병합 · 脱出ゲーム 팀 제거', () => {
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  // KoeLaLa Vol.5 성우 3인 + 東雲はる — 12/28 하루 한정 팀이라 날짜가 지나면 팀 DB에서 빠질 수 있다(롤오버).
+  for (const n of ['鶴野有紗', '実波真白', '濵川明那', '東雲はる']) {
+    const t = byName.get(n);
+    if (!t) continue;
+    assert.equal(t.category, 'artist', n + ' category artist');
+    assert.equal(t.target_type, 'artist', n + ' target_type artist');
+  }
+  const alias = byName.get('≪√PlusF✯rt≫~ルートプリュフォール~');
+  const canon = byName.get('ルートプリュフォール');
+  if (alias && canon) {
+    assert.equal(alias.aliasOf, 'ルートプリュフォール');
+    assert.ok(Array.isArray(canon.aliases) && canon.aliases.includes('≪√PlusF✯rt≫~ルートプリュフォール~'));
+    assert.ok(!alias.photo, '별칭 행은 정본 프로필 사본을 갖지 않는다');
+  }
+  // 脱出ゲーム 이벤트에서만 나오던 이름은 팀 DB에 없다.
+  assert.ok(!byName.has('DJ shotac'));
+  assert.ok(!byName.has('柊優花（声のみ）'));
+});

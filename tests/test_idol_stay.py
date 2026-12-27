@@ -2298,6 +2298,98 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertEqual(cnblue.get("ticketUrl"), "https://www.ticketlink.co.kr/product/66731")
 
 
+class EscapeRoomAndVoiceActorTests(unittest.TestCase):
+    """2026-12-28 세나님 캡처(IMG_5484~5490) — 脱出ゲーム 제외 · （声のみ） 주석 괄호 · 성우 地下 해제 · ルートプリュフォール 별칭."""
+
+    ESCAPE_ID = "portal-tick-7b1a1586bc"
+    ESCAPE_TITLE = "脱出ゲーム『囚われた親友と未来への手紙』"
+    VOICE_ACTORS = ("鶴野有紗", "実波真白", "濵川明那", "東雲はる")
+
+    def test_escape_room_event_blocked_and_dropped(self):
+        for text in (self.ESCAPE_TITLE,
+                     self.ESCAPE_TITLE + " grit at shibuya 東雲はる 柊優花（声のみ） dj shotac"):
+            self.assertTrue(idol.extra_sources.is_non_idol_band_text(text), text)
+        # 방탈출과 무관한 아이돌 공연 표기는 그대로 둔다.
+        for text in ("I♡DEVIL Debut Live", "KoeLaLa Vol.5 1部", "【2部】ライブ×ファンミーティング",
+                     "「囚われた親友と未来への手紙」トークショー"):
+            self.assertFalse(idol.extra_sources.is_non_idol_band_text(text), text)
+        events = [
+            {"id": self.ESCAPE_ID, "cat": "chika", "artist": self.ESCAPE_TITLE,
+             "lineup": ["東雲はる", "柊優花（声のみ）", "DJ shotac"]},
+            {"id": "portal-idol-434d05b410", "cat": "chika", "artist": "【2部】ライブ×ファンミーティング",
+             "lineup": ["東雲はる"]},
+        ]
+        kept, dropped = idol.drop_non_idol_band_events(events)
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["id"] for e in kept], ["portal-idol-434d05b410"])
+        # 포털 레코드 경로(build_portal_events)에서도 같은 규칙으로 빠진다.
+        recs = [
+            {"source": "ticketdive", "date": "2026-12-28", "title": self.ESCAPE_TITLE,
+             "venue": "GRIT at Shibuya", "lineup": ["東雲はる", "柊優花（声のみ）", "DJ shotac"],
+             "detailUrl": "https://ticketdive.com/event/nazotoki-toramira", "region": "tokyo"},
+            {"source": "idol_live", "date": "2026-12-28", "title": "【2部】ライブ×ファンミーティング",
+             "venue": "GRIT at Shibuya", "lineup": ["東雲はる"],
+             "detailUrl": "https://idol-live.net/events/107875", "region": "tokyo"},
+        ]
+        evs, dropped_n = idol.build_portal_events(recs, datetime.date(2026, 12, 28),
+                                                 horizon_days=14, long_horizon_days=45)
+        self.assertEqual(dropped_n, 1)
+        self.assertEqual([e["artist"] for e in evs], ["【2部】ライブ×ファンミーティング"])
+
+    def test_cast_note_parenthesis_stripped_from_team_names(self):
+        self.assertEqual(idol._team_clean("柊優花（声のみ）"), "柊優花")
+        self.assertEqual(idol._team_clean("柊優花(声のみ)"), "柊優花")
+        # 실제 팀명의 괄호(별칭·구분 표기)는 그대로 둔다.
+        for name in ("Appare!(天晴れ！原宿)", "アブソプ(Absopetus)", "J.Y. Park (박진영)"):
+            self.assertEqual(idol._team_clean(name), name)
+        events = [{"id": "x-1", "cat": "chika", "artist": "KoeLaLa Vol.5 1部",
+                   "lineup": ["柊優花（声のみ）", "鶴野有紗"]}]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 28, 9, 0))
+        names = {t["name"] for t in doc["teams"]}
+        self.assertNotIn("柊優花（声のみ）", names)
+        self.assertIn("柊優花", names)
+
+    def test_voice_actors_category_artist_not_underground(self):
+        events = [
+            {"id": "portal-idol-fcf768df11", "cat": "chika", "portal": True, "auto": True,
+             "artist": "KoeLaLa Vol.5 1部", "lineup": ["鶴野有紗", "濵川明那", "実波真白"]},
+            {"id": "portal-idol-434d05b410", "cat": "chika", "portal": True, "auto": True,
+             "artist": "【2部】ライブ×ファンミーティング", "lineup": ["東雲はる"]},
+        ]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 28, 9, 0))
+        by = {t["name"]: t for t in doc["teams"]}
+        for name in self.VOICE_ACTORS:
+            self.assertEqual(by[name]["category"], "artist", name)
+            self.assertEqual(by[name]["target_type"], "artist", name)
+
+    def test_public_artifacts_clear_of_escape_room_and_voice_actors_not_underground(self):
+        files = {
+            "idol-stay.html": _full_page(),
+            "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
+            "data/idol_availability.json": (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"),
+            "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
+            "data/idol_teams.json": (ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"),
+        }
+        for name, text in files.items():
+            for banned in ("脱出ゲーム", "囚われた親友と未来への手紙", self.ESCAPE_ID, "DJ shotac", "柊優花（声のみ）"):
+                self.assertNotIn(banned, text, "%s contains %s" % (name, banned))
+        teams = json.loads(files["data/idol_teams.json"])
+        by = {t["name"]: t for t in teams["teams"]}
+        # 12/28 하루 한정 팀 — 날짜가 지나 팀 DB에서 빠질 수 있어(롤오버) 살아 있을 때만 값을 확인한다.
+        for name in self.VOICE_ACTORS:
+            t = by.get(name)
+            if t is not None:
+                self.assertEqual(t.get("category"), "artist", name)
+                self.assertEqual(t.get("target_type"), "artist", name)
+        # 별칭 병합: 기호 표기 팀은 정본 ルートプリュフォール 행에 aliasOf 로 붙고 프로필 사본은 없다.
+        alias = by.get("≪√PlusF✯rt≫~ルートプリュフォール~")
+        canon = by.get("ルートプリュフォール")
+        if alias is not None and canon is not None:
+            self.assertEqual(alias.get("aliasOf"), "ルートプリュフォール")
+            self.assertNotIn("photo", alias)
+            self.assertIn("≪√PlusF✯rt≫~ルートプリュフォール~", canon.get("aliases") or [])
+
+
 class DuplicateEventDropTests(unittest.TestCase):
     """2026-12-27 중복 4쌍 정리 + seven♡Loves 회장 오기재 수정 (아카네 T-363)."""
 

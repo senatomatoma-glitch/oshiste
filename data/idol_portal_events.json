@@ -337,17 +337,19 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 3.4,
-  "events_now": 2624,
+  "age_hours": 3.5,
+  "events_now": 2623,
   "ticketdive_refresh": {
-   "pages_ok": 141,
+   "status": "cached",
+   "pages_ok": 0,
    "pages_failed": 0,
-   "records": 1074,
+   "records": 964,
    "kept": 964,
-   "status": "collected",
+   "fetchedAt": "2026-12-28T07:32:29+09:00",
    "td_added": 4,
    "td_patched": 3
-  }
+  },
+  "dropped_non_idol_band": 1
  },
  "events": [
   {
@@ -7999,52 +8001,6 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/andyou_261228_1"
-    }
-   ]
-  },
-  {
-   "id": "portal-tick-7b1a1586bc",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "ticketdive",
-   "detailUrl": "https://ticketdive.com/event/nazotoki-toramira",
-   "artist": "脱出ゲーム『囚われた親友と未来への手紙』",
-   "tour": "출처: TicketDive",
-   "venue": "GRIT at Shibuya",
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "dateLabel": "2026.12.28(월)",
-   "time": "OPEN 13:30 / START 14:00",
-   "openTime": "13:30",
-   "startTime": "14:00",
-   "timeText": "OPEN 13:30 / START 14:00",
-   "lineup": [
-    "東雲はる",
-    "柊優花（声のみ）",
-    "DJ shotac"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-28",
-    "checkout": "2026-12-29",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "脱出ゲーム『囚われた親友と未来への手紙』 grit at shibuya 東雲はる 柊優花（声のみ） dj shotac",
-   "tourJa": "出典：TicketDive",
-   "ticketLinks": [
-    {
-     "label": "티켓",
-     "url": "https://ticketdive.com/event/nazotoki-toramira"
     }
    ]
   },
@@ -135048,5 +135004,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-28T07:32:29+09:00"
+ "ticketdiveRefreshedAt": "2026-12-28T07:37:01+09:00"
 }

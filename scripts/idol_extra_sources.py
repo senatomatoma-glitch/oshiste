@@ -104,12 +104,18 @@ _NON_IDOL_JA = re.compile(
 # 대학 경음악부·OBOG 라이브처럼 밴드 연주 단체의 아마추어 공연임이 분명한 표기.
 # (대학 이름이 괄호에 붙은 대학 아이돌 팀 'ars puella (大阪芸術大学)' 같은 실제 아이돌은 걸리지 않는다.)
 _NON_IDOL_CLUB = re.compile(r"軽音楽部|軽音部|OBOG\s*(?:年末)?ライブ|OB[・/／]OGライブ", re.I)
+# 🚪 방탈출 게임(脱出ゲーム) 제외 (2026-12-28 세나님 캡처 IMG_5488~5490) — 최소 안전 규칙.
+# TicketDive 「脱出ゲーム『囚われた親友と未来への手紙』」(GRIT at Shibuya · 東雲はる 4thLIVE 이벤트)이
+# 아이돌 포털에 섞여 들어와 출연진(東雲はる·柊優花（声のみ）·DJ shotac)까지 地下 팀으로 등록됐다.
+# 공연 이름·출연진 문자열에 '脱出ゲーム'가 있을 때만 빼는 좁은 규칙(아카네 전수 조사 전까지).
+_ESCAPE_ROOM_RE = re.compile(r"脱出ゲーム")
 
 
 def is_non_idol_band_text(text: str) -> bool:
-    """제목·출연진 문자열에 비아이돌 밴드·아티스트 이름 또는 경음악부 공연 표기가 있으면 True."""
+    """제목·출연진 문자열에 비아이돌 밴드·아티스트 이름, 경음악부 공연 표기 또는 방탈출 게임(脱出ゲーム) 표기가 있으면 True."""
     t = text or ""
-    return bool(_NON_IDOL_ASCII.search(t) or _NON_IDOL_JA.search(t) or _NON_IDOL_CLUB.search(t))
+    return bool(_NON_IDOL_ASCII.search(t) or _NON_IDOL_JA.search(t) or _NON_IDOL_CLUB.search(t)
+                or _ESCAPE_ROOM_RE.search(t))
 
 
 def is_non_idol_band_record(rec: dict) -> bool:
