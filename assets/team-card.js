@@ -18,6 +18,9 @@
   // 🔗 팀 공식 SNS 통합 목록(data/team_social.json — 시트 3탭 + 프로필 + MV 병합본).
   //    X · Instagram · YouTube 공식 아이콘 버튼의 1차 출처다(로드 실패 시 기존 links 로 폴백).
   var SOCIAL_URL = dataUrl("data/team_social.json");
+  // 🏆 멤버·그룹 X 팔로워 랭킹(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
+  //    팀 헤더의 🏆 순위 배지 · 멤버 칸의 팔로워·#순위 배지에 쓴다. 실패해도 카드 기본 동작은 그대로.
+  var FOLLOWERS_URL = dataUrl("data/idol_member_followers.json");
   // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
   var SNS_DEFS = [
     { key: "x", label: "X" },
@@ -96,7 +99,10 @@
       },
       genders: { male: "남성", female: "여성", mixed: "혼성" },
       categories: { underground: "지하", major: "메이저" },
-      types: { artist: "아티스트", character: "캐릭터", celebrity: "셀럽" }
+      types: { artist: "아티스트", character: "캐릭터", celebrity: "셀럽" },
+      rankPartial: "일부",
+      rankTeamAria: function (name, rank) { return name + " 그룹 팔로워 랭킹 " + rank + "위 · 랭킹 페이지에서 보기"; },
+      rankMemberAria: function (name, rank, followers) { return name + " 팔로워 " + followers + "명 · 전체 " + rank + "위"; }
     },
     ja: {
       kicker: "推しステ・出演チーム",
@@ -138,7 +144,10 @@
       },
       genders: { male: "男性", female: "女性", mixed: "混成" },
       categories: { underground: "地下", major: "メジャー" },
-      types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" }
+      types: { artist: "アーティスト", character: "キャラクター", celebrity: "セレブ" },
+      rankPartial: "一部",
+      rankTeamAria: function (name, rank) { return name + " グループフォロワーランキング " + rank + "位・ランキングページで見る"; },
+      rankMemberAria: function (name, rank, followers) { return name + " フォロワー " + followers + "人・全体 " + rank + "位"; }
     }
   };
 
@@ -163,6 +172,10 @@
   var socialMap = null;
   var socialPromise = null;
   var socialError = false;
+  var followerTeamMap = null;         // teamKey / normName(name) -> 그룹 랭킹 레코드
+  var followerMemberByHandle = null;  // handle(소문자) -> 멤버 랭킹 레코드
+  var followerMemberByKey = null;     // teamKey|normName(name) -> 멤버 랭킹 레코드(handle 없는 프로필용 폴백)
+  var followersPromise = null;
   var langObserver = null;
 
   function getLang() {
@@ -418,6 +431,139 @@
       if (keys[i] && socialMap.has(keys[i])) return socialMap.get(keys[i]);
     }
     return null;
+  }
+
+  /* 🏆 랭킹 데이터(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
+   *    실패해도 모달의 기본 동작(프로필 표시)은 그대로 유지한다. */
+  function loadFollowers() {
+    if (followerTeamMap) return Promise.resolve(followerTeamMap);
+    if (!followersPromise) {
+      followersPromise = fetch(FOLLOWERS_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          if (!doc || !Array.isArray(doc.members) || !Array.isArray(doc.teams)) {
+            throw new Error("bad schema");
+          }
+          var tmap = new Map();
+          (doc.teams || []).forEach(function (t) {
+            if (!t || typeof t !== "object") return;
+            if (t.followersSum === null || t.followersSum === undefined) return;
+            if (!isFinite(Number(t.followersSum))) return;
+            if (t.teamKey) tmap.set(String(t.teamKey), t);
+            if (t.name) tmap.set(normName(t.name), t);
+          });
+          var mmap = new Map();
+          var kmap = new Map();
+          (doc.members || []).forEach(function (m) {
+            if (!m || typeof m !== "object") return;
+            if (m.followers === null || m.followers === undefined) return;
+            if (!isFinite(Number(m.followers))) return;
+            var h = String(m.handle || "").toLowerCase();
+            if (h) mmap.set(h, m);
+            if (m.teamKey) {
+              var tk = String(m.teamKey);
+              if (m.name) kmap.set(tk + "|" + normName(m.name), m);
+              if (m.nameKo) kmap.set(tk + "|" + normName(m.nameKo), m);
+            }
+          });
+          followerTeamMap = tmap;
+          followerMemberByHandle = mmap;
+          followerMemberByKey = kmap;
+          return tmap;
+        })
+        .catch(function (err) {
+          followersPromise = null;
+          throw err;
+        });
+    }
+    return followersPromise;
+  }
+
+  function findTeamRank(team, name) {
+    if (!followerTeamMap) return null;
+    var keys = [];
+    if (team && team.teamKey) keys.push(String(team.teamKey));
+    if (team && team.name) keys.push(normName(team.name));
+    keys.push(normName(name));
+    if (team && Array.isArray(team.aliases)) {
+      team.aliases.forEach(function (a) { keys.push(normName(a)); });
+    }
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] && followerTeamMap.has(keys[i])) return followerTeamMap.get(keys[i]);
+    }
+    return null;
+  }
+
+  /* xUrl → X 핸들(소문자). 프로필 URL 이 아니면 빈 문자열. */
+  function handleFromXUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return "";
+    var m = s.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})(?:[\/?#]|$)/i);
+    if (!m) return "";
+    var h = m[1].toLowerCase();
+    if (h === "i" || h === "intent" || h === "search" || h === "home" || h === "share") return "";
+    return h;
+  }
+
+  function findMemberRank(m, team, name) {
+    if (!followerMemberByHandle) return null;
+    var h = handleFromXUrl(m && m.xUrl);
+    if (h && followerMemberByHandle.has(h)) return followerMemberByHandle.get(h);
+    var tkeys = [];
+    if (team) {
+      if (team.teamKey) tkeys.push(String(team.teamKey));
+      if (team.name) tkeys.push(normName(team.name));
+    }
+    if (name) tkeys.push(normName(name));
+    for (var i = 0; i < tkeys.length; i++) {
+      var tk = tkeys[i];
+      if (!tk) continue;
+      var k1 = tk + "|" + normName(m && m.name);
+      if (followerMemberByKey.has(k1)) return followerMemberByKey.get(k1);
+      var k2 = tk + "|" + normName(m && m.nameKo);
+      if (followerMemberByKey.has(k2)) return followerMemberByKey.get(k2);
+    }
+    return null;
+  }
+
+  /* 랭킹 페이지와 같은 축약 표기: 46만 / 46万 · 4.2K · 9,523 */
+  function compactFollowers(n, lang) {
+    if (n === null || n === undefined || n === "") return "";
+    var v = Number(n);
+    if (!isFinite(v) || v < 0) return "";
+    if (v >= 10000) {
+      var man = v / 10000;
+      var txt = man >= 100 ? String(Math.round(man)) : man.toFixed(1).replace(/\.0$/, "");
+      return txt + (lang === "ja" ? "万" : "만");
+    }
+    if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return exactFollowers(v);
+  }
+
+  function exactFollowers(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return "";
+    return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  /* 그룹 헤더의 🏆 랭킹 배지 — 탭하면 랭킹 페이지의 해당 그룹 필터로 이동(KO/JA 자동 분기). */
+  function makeTeamRankBadge(teamRank, team, name, lang) {
+    var tr = I18N[lang] || I18N.ko;
+    var teamKey = teamRank.teamKey || normName(teamRank.name || name);
+    var href = "ranking.html?team=" + encodeURIComponent(teamKey);
+    if (lang === "ja") href += "&lang=ja";
+    var a = el("a", "tc-badge tc-badge--rank");
+    a.href = href;
+    a.setAttribute("data-rank-team", teamKey);
+    var display = (lang === "ko" && team && team.nameKo) ? team.nameKo : (teamRank.name || name);
+    a.setAttribute("aria-label", tr.rankTeamAria(display, teamRank.rank));
+    a.appendChild(el("span", "tc-rank-icon", "🏆"));
+    a.appendChild(el("span", "tc-rank-text", "#" + teamRank.rank + " · " + compactFollowers(teamRank.followersSum, lang)));
+    if (teamRank.partial) a.appendChild(el("span", "tc-rank-partial", tr.rankPartial));
+    return a;
   }
 
   /* 공식 SNS 링크 목록 — 1차 team_social.json, 없으면 기존 team.links 로 폴백.
@@ -685,6 +831,12 @@
       if (!current || current.name !== requestedName) return;
       if (overlay && !overlay.hidden) renderModal();
     }).catch(function () { /* 소셜 목록 없이도 모달은 동작 */ });
+    // 🏆 팔로워 랭킹: 로드되면 모달을 다시 그려 그룹 헤더·멤버 칸에 순위·팔로워 배지를 넣는다.
+    //    (실패해도 배지 없이 카드 기본 동작은 그대로)
+    loadFollowers().then(function () {
+      if (!current || current.name !== requestedName) return;
+      if (overlay && !overlay.hidden) renderModal();
+    }).catch(function () { /* 랭킹 데이터 없이도 모달은 동작 */ });
   }
 
   function closeTeamCard(afterClose) {
@@ -774,6 +926,9 @@
       if (tr.categories[c]) addBadge(badges, tr.categories[c],
         c === "underground" ? "tc-badge--under" : "tc-badge--major");
     });
+    // 🏆 그룹 팔로워 랭킹 배지 — 랭킹에 있는 팀만(일부 집계면 '일부' 표시), 탭하면 랭킹 페이지로.
+    var teamRank = findTeamRank(team, name);
+    if (teamRank) badges.appendChild(makeTeamRankBadge(teamRank, team, name, lang));
     genres.forEach(function (g) {
       var label = lang === "ja" ? g : (GENRE_KO[g] || g);
       addBadge(badges, label, "tc-badge--genre");
@@ -1026,6 +1181,16 @@
       ava.appendChild(el("span", "tc-mp-initials", initialsOf(display)));
       item.appendChild(ava);
       item.appendChild(el("div", "tc-mp-name", display));
+      // 🏆 멤버 팔로워·전체 순위 배지 — followers 가 확인된 멤버만(없으면 숨김, 0 으로 표시하지 않는다).
+      var mr = findMemberRank(m, team, team && team.name);
+      if (mr) {
+        var fb = el("span", "tc-mp-followers");
+        fb.setAttribute("data-rank", String(mr.rank));
+        fb.setAttribute("aria-label", tr.rankMemberAria(display, mr.rank, exactFollowers(mr.followers)));
+        fb.appendChild(el("span", "tc-mp-followers-n", compactFollowers(mr.followers, lang)));
+        fb.appendChild(el("span", "tc-mp-followers-r", "#" + mr.rank));
+        item.appendChild(fb);
+      }
       if (m.xUrl) {
         var a = document.createElement("a");
         a.className = "tc-mp-x";
@@ -1390,7 +1555,18 @@
 
   function applyOtherShows(name) {
     var input = document.getElementById("search");
-    if (!input) return;
+    if (!input) {
+      // 랭킹처럼 공연 검색 필드가 없는 페이지 → idol-stay 팀 필터(예정 공연 목록)로 이동.
+      try {
+        if (typeof window !== "undefined" && window.location) {
+          var q = "team=" + encodeURIComponent(name);
+          if (getLang() === "ja") q += "&lang=ja";
+          window.location.href = "idol-stay.html?" + q;
+          return;
+        }
+      } catch (err) { /* 이동 실패해도 이하 로직은 그대로 */ }
+      return;
+    }
 
     // idol-stay.html 의 팀 필터(안내 바·팀 공연 달력·목록·스크롤)가 있으면 그쪽에 맡긴다.
     if (typeof window !== "undefined" && window.OshisteTeamFilter && typeof window.OshisteTeamFilter.apply === "function") {
@@ -1520,6 +1696,10 @@
       render: renderSoloForOpenCard
     },
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
+    _followers: {
+      load: loadFollowers, team: findTeamRank, member: findMemberRank,
+      compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl
+    },
     oshiKeyOf: oshiKeyOf,
     readOshi: readOshiList,
     toggleOshi: toggleOshiKey,

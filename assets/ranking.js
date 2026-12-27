@@ -44,6 +44,7 @@
       handleAria: function (name) { return name + " X 프로필"; },
       loading: "랭킹을 불러오는 중…",
       error: "랭킹 데이터를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
+      sortAria: "정렬",
       suffix: "만"
     },
     ja: {
@@ -79,13 +80,14 @@
       handleAria: function (name) { return name + " のXプロフィール"; },
       loading: "ランキングを読み込み中…",
       error: "ランキングデータを読み込めなかったよ。通信状況を確認して、もう一度試してね。",
+      sortAria: "並び替え",
       suffix: "万"
     }
   };
 
   /* tier: 전체 / 메이저 / 지하 필터 — 두 탭(멤버·그룹 합계)에 똑같이 걸리고,
    *       걸러진 목록 기준으로 순위(1, 2, 3…)를 다시 매긴다. data 의 tier 필드(major|underground)를 쓴다. */
-  var state = { lang: "ko", tab: "members", tier: "all", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null };
+  var state = { lang: "ko", tab: "members", tier: "all", region: "all", sort: "desc", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -154,6 +156,19 @@
     return tierOf(item) === state.tier;
   }
 
+  /* ---------- 지역(활동 거점) : 전체 / 오사카 / 도쿄 / 기타 ---------- */
+  function regionOf(item) {
+    var r = item && item.region;
+    return (r === "osaka" || r === "tokyo" || r === "other") ? r : "unknown";
+  }
+  function regionAllows(item) {
+    if (state.region === "all") return true;
+    var r = regionOf(item);
+    // '기타' 칩은 활동 거점이 기재된 '그 외' 지역과 미기재(unknown)를 함께 보여 준다.
+    if (state.region === "other") return r === "other" || r === "unknown";
+    return r === state.region;
+  }
+
   /* ---------- 언어 ---------- */
   function applyStaticCopy() {
     var lang = state.lang;
@@ -187,6 +202,8 @@
     }
     var sel = byId("rk-team-filter");
     if (sel) sel.setAttribute("aria-label", T.filterAria);
+    var sortSel = byId("rk-sort");
+    if (sortSel) sortSel.setAttribute("aria-label", T.sortAria);
     var tabs = byId("rk-panel-members") && byId("rk-panel-members").parentNode.querySelector(".rk-tabs");
     if (tabs) tabs.setAttribute("aria-label", T.tabAria);
     var loading = byId("loading");
@@ -237,7 +254,7 @@
   function visibleTeams() {
     return (state.data && state.data.teams ? state.data.teams : []).filter(function (t) {
       if (t.followersSum === null || t.followersSum === undefined || !isFinite(Number(t.followersSum))) return false;
-      return tierAllows(t);
+      return tierAllows(t) && regionAllows(t);
     });
   }
 
@@ -252,6 +269,7 @@
       // followers 가 null/숫자 아님인 계정은 0으로 바꾸지 않고 랭킹에서 뺀다(protected·suspended·not_found 포함).
       if (m.followers === null || m.followers === undefined || !isFinite(Number(m.followers))) return false;
       if (!tierAllows(m)) return false;
+      if (!regionAllows(m)) return false;
       if (team !== "all" && m.teamKey !== team) return false;
       if (!terms.length) return true;
       var hay = [m.name, m.nameKo, m.handle, "@" + m.handle, m.team].join(" ").toLowerCase();
@@ -301,12 +319,12 @@
         esc(T.handleAria(name)) + '">@' + esc(m.handle) + "</a>";
     }
     var rank = displayRank || m.rank;
-    return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '">' +
+    return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '" data-team-card="' + esc(m.team || "") + '">' +
       rankNoHtml(Number(rank)) +
       avatarHtml(m.photo, name, name) +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
-          '<span class="rank-name">' + esc(name) + "</span>" +
+          '<button type="button" class="rank-name rank-name-btn" aria-label="' + esc(T.teamLinkAria(m.team || name)) + '">' + esc(name) + "</button>" +
           (m.team ? '<a class="rank-team" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(m.team)) + '">' + esc(m.team) + "</a>" : "") +
         "</div>" +
         '<div class="rank-meta">' + handleHtml + "</div>" +
@@ -334,7 +352,7 @@
       officialFollowers = '<span class="rank-meta-item">' + esc(T.noOfficialFollowers) + "</span>";
     }
     var rank = displayRank || t.rank;
-    return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '">' +
+    return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '" data-team-card="' + esc(t.name || "") + '">' +
       rankNoHtml(Number(rank)) +
       avatarHtml(t.photo, t.name, t.name, "team-ava") +
       '<div class="rank-body">' +
@@ -351,19 +369,50 @@
       "</li>";
   }
 
+  function normKey(text) {
+    try {
+      return String(text || "").normalize("NFKC").toLowerCase()
+        .replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, "");
+    } catch (e) {
+      return String(text || "").toLowerCase().replace(/\s+/g, "");
+    }
+  }
+
+  /* ?team= 파라미터·그룹 배지 링크가 teamKey·팀명 어느 쪽이어도 맞는 teamKey 를 찾는다. */
+  function resolveTeamKey(value) {
+    var raw = String(value || "").trim();
+    if (!raw) return "all";
+    var teams = (state.data && state.data.teams) || [];
+    var i;
+    for (i = 0; i < teams.length; i++) {
+      if (teams[i].teamKey === raw) return teams[i].teamKey;
+    }
+    for (i = 0; i < teams.length; i++) {
+      if (teams[i].name === raw) return teams[i].teamKey;
+    }
+    var nraw = normKey(raw);
+    if (nraw) {
+      for (i = 0; i < teams.length; i++) {
+        if (normKey(teams[i].name) === nraw || normKey(teams[i].teamKey) === nraw) return teams[i].teamKey;
+      }
+    }
+    return "all";
+  }
+
   function rebuildTeamSelect() {
     var sel = byId("rk-team-filter");
     if (!sel) return;
     var T = tr();
     var doc = state.data;
-    var teams = ((doc && doc.teams) || []).filter(function (t) { return tierAllows(t); });
+    var teams = ((doc && doc.teams) || []).filter(function (t) { return tierAllows(t) && regionAllows(t); });
     var html = '<option value="all">' + esc(T.allTeams) + "</option>";
     teams.forEach(function (t) {
       html += '<option value="' + esc(t.teamKey || "") + '">' + esc(t.name || "") + "</option>";
     });
     sel.innerHTML = html;
-    var exists = state.team === "all" || teams.some(function (t) { return t.teamKey === state.team; });
-    sel.value = exists ? state.team : "all";
+    var wanted = resolveTeamKey(state.team);
+    var exists = wanted === "all" || teams.some(function (t) { return t.teamKey === wanted; });
+    sel.value = exists ? wanted : "all";
     state.team = sel.value;
   }
 
@@ -375,8 +424,12 @@
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
     var rows = filteredMembers();
-    // 필터(메이저/지하·그룹·검색) 결과 기준으로 순위를 1, 2, 3… 다시 매긴다.
-    list.innerHTML = rows.map(function (m, i) { return memberRowHtml(m, i + 1); }).join("");
+    // 순위 배지(#1, #2…)는 정렬을 바꿔도 '팔로워 많은 순'(필터된 집합 내) 기준 실제 등수를 유지한다 — 오름차순으로 봐도 진짜 1위와 꼴찌가 보인다.
+    var rankOf = rankMapByDesc(rows, function (m) { return m.followers; });
+    var ordered = (state.sort === "asc")
+      ? rows.slice().sort(function (a, b) { return (Number(a.followers) - Number(b.followers)) || ((a.rank || 0) - (b.rank || 0)); })
+      : rows;
+    list.innerHTML = ordered.map(function (m) { return memberRowHtml(m, rankOf.get(m)); }).join("");
     if (empty) empty.hidden = rows.length > 0;
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
@@ -389,10 +442,26 @@
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
     var teams = visibleTeams();
-    // 필터 결과 기준으로 그룹 순위도 1, 2, 3… 다시 매긴다.
-    list.innerHTML = teams.map(function (t, i) { return teamRowHtml(t, i + 1); }).join("");
+    // 그룹 순위 배지도 같은 규칙: '합계 많은 순'(필터된 집합 내) 실제 등수를 유지한다.
+    var rankOf = rankMapByDesc(teams, function (t) { return t.followersSum; });
+    var ordered = (state.sort === "asc")
+      ? teams.slice().sort(function (a, b) { return (Number(a.followersSum) - Number(b.followersSum)) || ((a.rank || 0) - (b.rank || 0)); })
+      : teams;
+    list.innerHTML = ordered.map(function (t) { return teamRowHtml(t, rankOf.get(t)); }).join("");
     if (empty) empty.hidden = teams.length > 0;
     if (res) res.textContent = T.resultTeams(teams.length);
+  }
+
+  /* 필터된 집합 안에서 값 내림차순 등수(동률은 원래 순위 순) — 정렬과 별개로 배지에 쓰는 실제 순위. */
+  function rankMapByDesc(list, valueOf) {
+    var sorted = list.slice().sort(function (a, b) {
+      var d = Number(valueOf(b)) - Number(valueOf(a));
+      if (d) return d;
+      return (a.rank || 0) - (b.rank || 0);
+    });
+    var map = new Map();
+    sorted.forEach(function (item, i) { map.set(item, i + 1); });
+    return map;
   }
 
   function renderStats() {
@@ -484,11 +553,15 @@
 
     var initialTier = queryParam("tier");
     if (initialTier === "major" || initialTier === "underground") state.tier = initialTier;
+    var initialRegion = queryParam("region");
+    if (initialRegion === "osaka" || initialRegion === "tokyo" || initialRegion === "other") state.region = initialRegion;
     var initialTab = queryParam("tab");
     if (initialTab !== "teams" && initialTab !== "members") {
       initialTab = (window.location.hash || "").replace(/^#/, "");
     }
     if (initialTab === "teams") state.tab = "teams";
+    var initialTeam = queryParam("team");
+    if (initialTeam) state.team = initialTeam;
 
     var tabs = document.querySelectorAll("[data-rk-tab]");
     tabs.forEach(function (btn) {
@@ -526,6 +599,34 @@
     });
     syncTierChips();
 
+    // 지역(활동 거점) 필터 칩 — 전체 / 오사카 / 도쿄 / 기타. tier 필터와 AND 로 함께 걸린다.
+    function syncRegionChips() {
+      document.querySelectorAll("[data-rk-region]").forEach(function (btn) {
+        var on = btn.getAttribute("data-rk-region") === state.region;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function setRegion(region, silent) {
+      state.region = (region === "osaka" || region === "tokyo" || region === "other") ? region : "all";
+      syncRegionChips();
+      if (state.data) {
+        rebuildTeamSelect();
+        renderMembers();
+        renderTeams();
+        updateDynamicCopy();
+      }
+      if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+        window.OshisteGA4.event("filter_use", { filter_type: "ranking_region", filter_value: state.region });
+      }
+    }
+    document.querySelectorAll("[data-rk-region]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setRegion(btn.getAttribute("data-rk-region"));
+      });
+    });
+    syncRegionChips();
+
     var search = byId("rk-search");
     if (search) {
       search.addEventListener("input", function () {
@@ -556,8 +657,40 @@
       });
     }
 
+    // 정렬 — 많은 순(기본) / 적은 순. 멤버는 팔로워, 그룹은 합계 기준(두 탭 공통).
+    var sortSel = byId("rk-sort");
+    if (sortSel) {
+      sortSel.value = state.sort;
+      sortSel.addEventListener("change", function () {
+        state.sort = sortSel.value === "asc" ? "asc" : "desc";
+        renderMembers();
+        renderTeams();
+        updateDynamicCopy();
+        if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+          window.OshisteGA4.event("filter_use", { filter_type: "ranking_sort", filter_value: state.tab + ":" + state.sort });
+        }
+      });
+    }
+
     var retry = byId("retry-btn");
     if (retry) retry.addEventListener("click", load);
+
+    // 랭킹 행(그룹명·사진·멤버)을 누르면 해당 팀의 팀 카드 팝업을 바로 연다.
+    // 팀 카드 스크립트가 없으면 기존 링크(idol-stay.html?team=…)대로 이동한다.
+    // 𝕏 @handle · 공식 X 링크(rank-handle)는 기존처럼 X 로 이동한다.
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("a.rank-handle")) return;
+      var node = t.closest("[data-team-card]");
+      if (!node) return;
+      var teamName = node.getAttribute("data-team-card");
+      if (!teamName) return;
+      if (window.OshisteTeamCard && typeof window.OshisteTeamCard.open === "function") {
+        e.preventDefault();
+        window.OshisteTeamCard.open(teamName, node, {});
+      }
+    });
 
     var lt = byId("lang-toggle");
     if (lt) {
@@ -583,7 +716,11 @@
       isStale: isStale,
       tierOf: tierOf,
       tierAllows: tierAllows,
-      switchTab: switchTab
+      regionOf: regionOf,
+      regionAllows: regionAllows,
+      rankMapByDesc: rankMapByDesc,
+      switchTab: switchTab,
+      resolveTeamKey: resolveTeamKey
     };
   }
 })();

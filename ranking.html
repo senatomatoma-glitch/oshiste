@@ -34,7 +34,8 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261224">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261228">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261228a">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"CollectionPage","@id":"https://oshiste.com/ranking.html#webpage","url":"https://oshiste.com/ranking.html","name":"오시스테 · 🏆 멤버·그룹 X 팔로워 랭킹","description":"오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.","inLanguage":["ko","ja"],"isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/ranking.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/ranking.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"🏆 랭킹","item":"https://oshiste.com/ranking.html"}]}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:ranking -->
@@ -108,6 +109,25 @@
     </div>
     <p class="rk-tier-note" data-ko="ℹ️ 메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있어요." data-ja="ℹ️ メジャー分類の基準は推しステ独自の基準で、今後見直す場合があります。">ℹ️ 메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있어요.</p>
 
+    <div class="rk-region-chips" role="group" data-aria-ko="지역 필터" data-aria-ja="地域フィルター" aria-label="지역 필터">
+      <button class="rk-region-chip active" type="button" data-rk-region="all" aria-pressed="true" data-ko="전체" data-ja="すべて">전체</button>
+      <button class="rk-region-chip" type="button" data-rk-region="osaka" aria-pressed="false" data-ko="오사카" data-ja="大阪">오사카</button>
+      <button class="rk-region-chip" type="button" data-rk-region="tokyo" aria-pressed="false" data-ko="도쿄" data-ja="東京">도쿄</button>
+      <button class="rk-region-chip" type="button" data-rk-region="other" aria-pressed="false" data-ko="기타" data-ja="その他">기타</button>
+    </div>
+    <p class="rk-tier-note rk-region-note" data-ko="ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄 외는 기타 · 미기재 포함)" data-ja="ℹ️ 地域はチームプロフィールの活動拠点表記に基づきます。（大阪・東京以外はその他・未記載を含む）">ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄 외는 기타 · 미기재 포함)</p>
+
+    <div class="rk-sort-bar">
+      <span class="rk-sort-label" data-ko="↕ 정렬" data-ja="↕ 並び替え">↕ 정렬</span>
+      <label class="rk-field rk-sort-field">
+        <span class="rk-sr-only" data-ko="정렬" data-ja="並び替え">정렬</span>
+        <select id="rk-sort" class="rk-select rk-sort-select" aria-label="정렬">
+          <option value="desc" data-ko="많은 순" data-ja="多い順">많은 순</option>
+          <option value="asc" data-ko="적은 순" data-ja="少ない順">적은 순</option>
+        </select>
+      </label>
+    </div>
+
     <section class="rk-panel" id="rk-panel-members" role="tabpanel" aria-labelledby="rk-tab-members">
       <div class="rk-controls">
         <label class="rk-field">
@@ -176,6 +196,7 @@
     <p class="note" data-ko="출처: X 공개 프로필 · 오시스테 멤버 프로필(idol_team_profiles.json) 기준 · 멤버·그룹 사진은 오시스테 프로필 이미지" data-ja="出典：Xの公開プロフィール・推しステのメンバープロフィール（idol_team_profiles.json）基準・メンバー・グループ写真は推しステのプロフィール画像">출처: X 공개 프로필 · 오시스테 멤버 프로필(idol_team_profiles.json) 기준 · 멤버·그룹 사진은 오시스테 프로필 이미지</p>
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
-  <script src="assets/ranking.js?v=20261228" defer></script>
+  <script src="assets/team-card.js?v=20261228a" defer></script>
+  <script src="assets/ranking.js?v=20261228a" defer></script>
 </body>
 </html>

@@ -225,6 +225,30 @@ html.tc-open body { overflow: hidden; }
 .tc-badge--major { background: #FFF2D9; color: #A8620C; border-color: #F0D08A; }
 .tc-badge--genre { background: #FFF4F8; color: #8B4A60; border-color: #F3E4E9; }
 .tc-badge--type { background: #F5F0FF; color: #6D3FA8; border-color: #DCC9F5; }
+/* 🏆 그룹 팔로워 랭킹 배지 — 탭하면 ranking.html 의 해당 그룹 필터로 이동 */
+.tc-badge--rank {
+  gap: 4px;
+  background: linear-gradient(135deg, #FFF3D6 0%, #FFF9EA 55%, #EAF9F3 100%);
+  color: #8A5300;
+  border-color: #F0D08A;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.tc-badge--rank:hover,
+.tc-badge--rank:focus-visible { border-color: #E0A73C; outline: none; transform: translateY(-1px); }
+.tc-badge--rank:active { transform: scale(0.96); }
+.tc-rank-icon { font-size: 11px; line-height: 1; }
+.tc-rank-partial {
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #FFE8C2;
+  color: #8A5300;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+}
 
 /* ── 본문 ── */
 .tc-body {
@@ -428,6 +452,27 @@ html[data-lang="ja"] .tc-mp-title {
   transform: translateY(-1px);
 }
 .tc-mp-x:active { transform: scale(0.95); }
+/* 🏆 멤버 팔로워·전체 순위 배지 (멤버 이름 아래 · 𝕏 버튼 위) */
+.tc-mp-followers {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #F0D08A;
+  background: #FFF7E4;
+  color: #8A5300;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tc-mp-followers-n { color: #B4451F; }
+.tc-mp-followers-r { color: #8A6B32; font-size: 9.5px; }
 
 /* ── 📸 체키·특전권 시세 (공식 확인 요금표) ── */
 .tc-cheki {

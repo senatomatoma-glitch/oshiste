@@ -79,6 +79,25 @@ MAJOR_TEAM_NAMES = (
 )
 TIER_NOTE = "메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있다."
 
+# 지역 필터 — 팀 프로필에 실제로 적힌 활동 거점(base)만으로 분류한다(추측 금지).
+# 大阪 → osaka · 東京 → tokyo · 그 외 기재값 → other · 미기재(빈 값) → unknown
+# UI 의 '기타' 칩은 other + unknown 을 함께 보여 준다.
+REGION_NOTE = "지역은 팀 프로필에 적힌 활동 거점 표기 기준이며 추측으로 채우지 않는다."
+REGIONS = ("osaka", "tokyo", "other", "unknown")
+
+
+def region_of(team) -> str:
+    """팀 프로필의 base(없으면 baseKo) 표기만으로 지역을 정한다."""
+    raw = str((team or {}).get("base") or (team or {}).get("baseKo") or "").strip()
+    if not raw:
+        return "unknown"
+    s = unicodedata.normalize("NFKC", raw)
+    if "大阪" in s or "오사카" in s:
+        return "osaka"
+    if "東京" in s or "도쿄" in s:
+        return "tokyo"
+    return "other"
+
 
 def tier_of(team_name: str, team_key: str = "") -> str:
     """확실한 메이저 목록에 있으면 "major", 그 외는 자동 "underground"."""
@@ -218,6 +237,8 @@ def index_profiles(profiles_doc: dict):
             "category": cat if cat in ("major", "underground") else None,
             "memberCount": total,
             "officialX": valid_x_url(links.get("x") or ""),
+            "base": str(t.get("base") or "").strip(),
+            "region": region_of(t),
         }
         teams.append(team)
         for m in profiles:
@@ -228,6 +249,8 @@ def index_profiles(profiles_doc: dict):
                 "nameKo": str(m.get("nameKo") or "").strip(),
                 "team": name,
                 "teamKey": team_key,
+                "base": team.get("base", ""),
+                "region": team.get("region", "unknown"),
                 "xUrl": x_url,
                 "handle": handle if is_handle(handle) else "",
                 "photo": str(m.get("photo") or ""),
@@ -367,6 +390,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
     if not isinstance(social, dict):
         social = {}
     team_cat = {t["teamKey"]: t.get("category") for t in teams_prof}
+    team_region = {t["teamKey"]: t.get("region", "unknown") for t in teams_prof}
     prev_map = prev_follower_map(prev_doc) if quarantine_enabled else {}
 
     # 결과 정리 — 유효한 숫자이면서 프로필에 맞는 멤버만 남긴다(지어내지 않는다).
@@ -439,6 +463,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
             "teamKey": m["teamKey"],
             "category": team_cat.get(m["teamKey"]),
             "tier": tier_of(m["team"], m["teamKey"]),
+            "region": team_region.get(m["teamKey"], "unknown"),
+            "base": m.get("base", ""),
             "handle": r["handle"],
             "xUrl": ("https://x.com/" + r["handle"]) if r["handle"] else m["xUrl"],
             "followers": r["followers"],
@@ -472,6 +498,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
             "photo": t["photo"],
             "category": t.get("category"),
             "tier": tier_of(t["name"], t["teamKey"]),
+            "base": t.get("base", ""),
+            "region": t.get("region", "unknown"),
             "followersSum": sum(r["followers"] for r in rows_t),
             "memberCount": t["memberCount"],
             "countedMembers": counted,
@@ -481,7 +509,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         })
     out_teams.sort(key=lambda t: (-t["followersSum"], -t["countedMembers"], t["name"]))
     out_teams = [{"rank": i, "name": t["name"], "teamKey": t["teamKey"], "photo": t["photo"],
-                  "category": t["category"], "tier": t["tier"], "followersSum": t["followersSum"],
+                  "category": t["category"], "tier": t["tier"], "base": t.get("base", ""),
+                  "region": t.get("region", "unknown"), "followersSum": t["followersSum"],
                   "memberCount": t["memberCount"], "countedMembers": t["countedMembers"],
                   "partial": t["partial"], "officialX": t["officialX"],
                   "officialXFollowers": t["officialXFollowers"]} for i, t in enumerate(out_teams, 1)]
@@ -518,6 +547,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         },
         "quarantine": quarantined,
         "tierNote": TIER_NOTE,
+        "regionNote": REGION_NOTE,
         "tierCounts": {
             "membersMajor": sum(1 for m in out_members if m["tier"] == "major"),
             "membersUnderground": sum(1 for m in out_members if m["tier"] != "major"),

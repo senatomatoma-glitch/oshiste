@@ -162,6 +162,33 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(self.doc["counts"]["partialTeams"], sum(1 for t in self.teams if t["partial"]))
         self.assertEqual(self.doc["counts"]["fullTeams"], sum(1 for t in self.teams if not t["partial"]))
 
+    def test_region_tagged_from_base_only(self):
+        # 지역 필터 — 팀 프로필의 활동 거점(base) 표기만으로 분류(추측 금지)
+        self.assertEqual(self.doc["regionNote"], followers.REGION_NOTE)
+        self.assertEqual(followers.region_of({"base": "東京"}), "tokyo")
+        self.assertEqual(followers.region_of({"base": "大阪"}), "osaka")
+        self.assertEqual(followers.region_of({"base": "名古屋、大阪"}), "osaka")
+        self.assertEqual(followers.region_of({"base": "愛知"}), "other")
+        self.assertEqual(followers.region_of({"base": "関西"}), "other")
+        self.assertEqual(followers.region_of({"baseKo": "도쿄"}), "tokyo")
+        self.assertEqual(followers.region_of({}), "unknown")
+        self.assertEqual(followers.region_of({"base": "  "}), "unknown")
+        for t in self.teams:
+            prof = self.by_team[t["name"]]
+            self.assertIn(t["region"], followers.REGIONS, t["name"])
+            self.assertEqual(t["region"], followers.region_of(prof), t["name"])
+            self.assertEqual(t.get("base"), str(prof.get("base") or "").strip())
+            if not (prof.get("base") or "").strip():
+                self.assertEqual(t["region"], "unknown", t["name"])  # 미기재는 추측하지 않는다
+        team_region = {t["teamKey"]: t["region"] for t in self.teams}
+        for m in self.members:
+            self.assertEqual(m["region"], team_region[m["teamKey"]], m["handle"])
+        counts = {r: sum(1 for t in self.teams if t["region"] == r) for r in followers.REGIONS}
+        self.assertGreater(counts["tokyo"], 0)
+        self.assertGreater(counts["osaka"], 0)
+        self.assertGreater(counts["other"], 0)
+        self.assertEqual(sum(counts.values()), len(self.teams))
+
     def test_public_safety_clean(self):
         # rank·followers 같은 숫자 필드는 평가 대상에서 빼고(702·802 처럼 호실 번호 패턴과 겹치므로),
         # 이름·팀명·핸들·사진 경로 같은 문자열에 호실 번호·iCal 흔적이 없는지만 본다.
@@ -590,9 +617,11 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261224">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228a">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261228" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261228a" defer></script>', self.html)
+        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228a">', self.head)
+        self.assertIn('<script src="assets/team-card.js?v=20261228a" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
 
     def test_js_reads_data_and_renders_both_rankings(self):
@@ -610,7 +639,10 @@ class RankingPageTests(unittest.TestCase):
                        "followers === null", "protected", "suspended", "not_found",
                        # 전체 / 메이저 / 지하 필터 — 두 탭 공통, 필터 결과 기준 재랭킹
                        "tierAllows", "tierOf", "data-rk-tier", "data-tier", "ranking_tier",
-                       "i + 1", "syncTierChips", "setTier", "major", "underground"):
+                       "i + 1", "syncTierChips", "setTier", "major", "underground",
+                       # 행 클릭 → 팀 카드 팝업 · ?team= 파라미터 · team-card 자산 연결
+                       "data-team-card", "OshisteTeamCard", "resolveTeamKey", "queryParam(\"team\")",
+                       "a.rank-handle", "rank-name-btn"):
             self.assertIn(needle, self.js, needle)
         self.assertIn('suffix: "만"', self.js)
         self.assertIn('suffix: "万"', self.js)
@@ -623,6 +655,24 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotIn("sena-office", self.html + self.js)
         self.assertEqual(idol.public_safety_violations(self.html), [])
         self.assertEqual(idol.public_safety_violations(self.js), [])
+
+    def test_region_filter_and_sort_ui(self):
+        # 지역 필터 칩 — 전체/오사카/도쿄/기타 (JA: すべて/大阪/東京/その他)
+        for value, ko, ja in (("all", "전체", "すべて"), ("osaka", "오사카", "大阪"),
+                              ("tokyo", "도쿄", "東京"), ("other", "기타", "その他")):
+            self.assertIn('data-rk-region="%s"' % value, self.html, value)
+            self.assertIn('data-ko="%s" data-ja="%s"' % (ko, ja), self.html, value)
+        # 정렬 셀렉트 — 많은 순 / 적은 순 두 개만 (JA: 多い順 / 少ない順)
+        self.assertIn('id="rk-sort"', self.html)
+        self.assertIn('data-ko="많은 순" data-ja="多い順"', self.html)
+        self.assertIn('data-ko="적은 순" data-ja="少ない順"', self.html)
+        self.assertNotIn("이름순", self.html)
+        self.assertNotIn("名前順", self.html)
+        for needle in ("regionAllows", "regionOf", "ranking_region", "data-rk-region",
+                       "rk-sort", "ranking_sort", "rankMapByDesc", "state.sort === \"asc\""):
+            self.assertIn(needle, self.js, needle)
+        for cls in (".rk-region-chips", ".rk-region-chip", ".rk-region-chip.active", ".rk-sort-bar", ".rk-sort-select"):
+            self.assertIn(cls, self.css, cls)
 
     def test_css_mobile_tab_target_44px_and_design_tokens(self):
         # 탭 칩 44px 이상 (모바일 390x844)

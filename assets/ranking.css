@@ -148,6 +148,62 @@ html[data-lang="ja"] .rk-tier-chip, html[data-lang="ja"] .rk-tier-note { font-fa
   overflow-wrap: anywhere;
 }
 
+/* ---------- 지역(활동 거점) 필터 칩 — 전체 / 오사카 / 도쿄 / 기타 (모바일 44px 이상) ---------- */
+.rk-region-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 4px;
+}
+.rk-region-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+.rk-region-chip:active { transform: scale(0.97); }
+.rk-region-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rk-region-chip.active, .rk-region-chip[aria-pressed="true"] {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  color: var(--accent-strong);
+  box-shadow: 0 4px 10px rgba(242, 120, 155, 0.18);
+}
+html[data-lang="ja"] .rk-region-chip, html[data-lang="ja"] .rk-region-note { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+
+/* ---------- 정렬 셀렉트 (44px · 멤버/그룹 탭 공통) ---------- */
+.rk-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 12px;
+}
+.rk-sort-label {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rk-sort-field { flex: 1 1 auto; min-width: 0; }
+.rk-sort-select { font-weight: 800; }
+html[data-lang="ja"] .rk-sort-select, html[data-lang="ja"] .rk-sort-label { font-family: var(--font-display); font-weight: 700; }
+
 /* ---------- 검색·그룹 필터 ---------- */
 .rk-panel { margin: 0 0 14px; }
 .rk-controls { display: flex; flex-direction: column; gap: 8px; margin: 0 0 4px; }
@@ -216,6 +272,10 @@ html[data-lang="ja"] .rk-tier-chip, html[data-lang="ja"] .rk-tier-note { font-fa
   box-shadow: var(--shadow-sm);
   min-width: 0;
 }
+/* 행을 누르면 해당 팀의 팀 카드 팝업이 열린다(팀 카드 스크립트가 있을 때) */
+.rank-row[data-team-card] { cursor: pointer; }
+.rank-row[data-team-card]:active { transform: scale(0.995); }
+.rank-row[data-team-card] .rank-ava { cursor: pointer; }
 .rank-no {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 999px;
@@ -241,6 +301,12 @@ html[data-lang="ja"] .rk-tier-chip, html[data-lang="ja"] .rk-tier-note { font-fa
 .rank-body { min-width: 0; }
 .rank-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
 .rank-name { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; color: #3F3238; line-height: 1.3; overflow-wrap: anywhere; }
+.rank-name-btn {
+  appearance: none; -webkit-appearance: none;
+  margin: 0; padding: 0; border: 0; background: none;
+  text-align: left; cursor: pointer;
+}
+.rank-name-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
 .rank-team {
   display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px;
   border-radius: 999px; border: 1px solid var(--pink); background: var(--pink-soft);
