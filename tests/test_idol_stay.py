@@ -2164,5 +2164,104 @@ class CircuitVenuePatchTests(unittest.TestCase):
         self.assertEqual(v["address"], "大阪市北区堂山町・曽根崎2（4会場）")
 
 
+class AirFesOsakaPatchTests(unittest.TestCase):
+    """AIR FES OSAKA 2027 -新春SP- (portal-idol-1dc6d74210) — 공식 플라이어 기준 시간·요금·당일권·문구 정리.
+
+    공식 플라이어(うぃるめり！ @willmerry_idol 2027-01-03 포스트 이미지): OPEN 10:50 / START 11:20 ·
+    優先 ¥5,000 / 一般 ¥2,500 · 当日 各+¥500（1D別途+drink）· TicketDive https://ticketdive.com/event/AIRFES20270103.
+    TicketDive 상세 stage 도 open 10:50 / start 11:20 으로 일치한다.
+    """
+
+    EID = "portal-idol-1dc6d74210"
+
+    def test_patch_applies_to_auto_event(self):
+        ev = {"id": self.EID, "time": "OPEN 11:00 / START 11:30", "openTime": "11:00",
+              "startTime": "11:30", "timeText": "", "price": "",
+              "tour": "전국 아이돌 일정 포털 자동 수집 (아이돌현장)", "walkIn": "unknown"}
+        self.assertEqual(idol.apply_event_patches([ev]), 1)
+        self.assertEqual(ev["time"], "OPEN 10:50 / START 11:20")
+        self.assertEqual(ev["timeJa"], "OPEN 10:50 / START 11:20")
+        self.assertEqual(ev["openTime"], "10:50")
+        self.assertEqual(ev["startTime"], "11:20")
+        self.assertEqual(ev["timeText"], "OPEN 10:50 / START 11:20")
+        self.assertEqual(ev["price"], "우선 ¥5,000 / 일반 ¥2,500 (+1D)")
+        self.assertEqual(ev["price_ja"], "優先 ¥5,000 / 一般 ¥2,500（+1D）")
+        self.assertEqual(ev["tour"], "신춘 SP · 우선 ¥5,000 / 일반 ¥2,500 (+1D)")
+        self.assertEqual(ev["tourJa"], "新春SP · 優先 ¥5,000 / 一般 ¥2,500（+1D）")
+        self.assertEqual(ev["walkIn"], "ok")
+        self.assertEqual(ev["walkInNoteKo"], "당일권 +¥500")
+        self.assertEqual(ev["walkInNoteJa"], "当日券 +¥500")
+        self.assertNotIn("자동 수집", ev["tour"] + ev["tourJa"])
+        # 같은 값을 다시 적용하면 바뀌는 게 없다(캐시 문서 재기록 방지)
+        self.assertEqual(idol.apply_event_patches([ev]), 0)
+        # 최저 가격은 일반 ¥2,500 (우선 ¥5,000 보다 낮다)
+        self.assertEqual(idol.event_price_jpy(ev), 2500)
+
+    def test_patch_overrides_unknown_walkin_from_enrichment(self):
+        # TicketDive 캐시의 walkIn="unknown" 이 보강 단계에서 패치값을 되돌려도
+        # 뒤이은 재적용으로 공식 확인값(ok +¥500)이 유지돼야 한다.
+        ev = {"id": self.EID}
+        idle = [dict(ev)]
+        self.assertEqual(idol.apply_event_patches(idle), 1)
+        idle[0].update({"walkIn": "unknown"})
+        self.assertEqual(idol.apply_event_patches(idle), 1)
+        self.assertEqual(idle[0]["walkIn"], "ok")
+        self.assertEqual(idle[0]["walkInNoteKo"], "당일권 +¥500")
+
+    def test_planner_data_has_official_time_price_and_walkin(self):
+        doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        ev = next(e for e in doc["events"] if e["id"] == self.EID)
+        self.assertEqual(ev["timeKo"], "OPEN 10:50 / START 11:20")
+        self.assertEqual(ev["timeJa"], "OPEN 10:50 / START 11:20")
+        self.assertEqual(ev["t0"], "11:20")
+        self.assertEqual(ev["t1"], "13:20")
+        self.assertEqual(ev["cal"]["start"], "20270103T022000Z")
+        self.assertEqual(ev["priceJpy"], 2500)
+        self.assertEqual(ev["walkIn"], "ok")
+        self.assertEqual(ev["walkInNoteKo"], "당일권 +¥500")
+        self.assertEqual(ev["walkInNoteJa"], "当日券 +¥500")
+        self.assertEqual(ev["tourKo"], "신춘 SP · 우선 ¥5,000 / 일반 ¥2,500 (+1D)")
+        self.assertEqual(ev["tourJa"], "新春SP · 優先 ¥5,000 / 一般 ¥2,500（+1D）")
+        self.assertNotIn("자동 수집", ev["tourKo"])
+        self.assertNotIn("自動収集", ev["tourJa"])
+        self.assertEqual(ev["ticketUrl"], "https://ticketdive.com/event/AIRFES20270103")
+        self.assertEqual(ev["ticketSales"][0]["start"], "2026-12-27T20:00+09:00")
+        self.assertEqual(ev["ticketSales"][0]["end"], "2027-01-03T22:00+09:00")
+
+    def test_card_reflects_new_time_price_and_walkin(self):
+        page = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
+        start = page.find('data-id="%s"' % self.EID)
+        self.assertGreater(start, 0)
+        card = page[start:page.find("</article>", start)]
+        self.assertIn('data-t0="11:20"', card)
+        self.assertIn('data-ics-start="20270103T022000Z"', card)
+        self.assertIn('<span class="time-chip" data-ko="OPEN 10:50 / START 11:20" '
+                      'data-ja="OPEN 10:50 / START 11:20">OPEN 10:50 / START 11:20</span>', card)
+        self.assertIn('data-ko="우선 ¥5,000 / 일반 ¥2,500 (+1D)" data-ja="優先 ¥5,000 / 一般 ¥2,500（+1D）"', card)
+        self.assertIn('class="sale-line" data-walkin="ok"', card)
+        self.assertIn('data-ko="당일권 가능" data-ja="当日券あり"', card)
+        self.assertIn('data-ko="근거: 당일권 +¥500" data-ja="根拠: 当日券 +¥500"', card)
+        self.assertNotIn("자동 수집", card)
+        self.assertNotIn("自動収集", card)
+        self.assertNotIn("OPEN 11:00 / START 11:30", card)
+
+    def test_rising_miko_duplicate_dropped_and_dinozoru_two_shows_kept(self):
+        # RISING 巫女公演: 같은 공연(idolgenba vs TicketDive) 1쌍 → TicketDive 쪽만 정리
+        self.assertIn("portal-tick-0dc337793f", idol.DUPLICATE_EVENT_DROP_IDS)
+        self.assertNotIn("portal-idol-30a88ae011", idol.DROPPED_EVENT_IDS)
+        doc = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        ids = {e["id"] for e in doc["events"]}
+        self.assertNotIn("portal-tick-0dc337793f", ids)
+        self.assertIn("portal-idol-30a88ae011", ids)
+        rising = [e for e in doc["events"] if e["start"] == "2027-01-03" and "RISING" in e["artistJa"]]
+        self.assertEqual([e["id"] for e in rising], ["portal-idol-30a88ae011"])
+        # ディノゾール 冬子・REX生誕: 昼 対バン編(11:40/12:10, TIGET 548241) vs 夜 生誕クエスト(17:30, TIGET 543273)
+        # — TIGET 이벤트 ID·개장 시각이 달라 별개 공연 → 둘 다 유지
+        self.assertIn("auto-varon-58550", ids)
+        self.assertIn("portal-tige-4851eafbdc", ids)
+        self.assertNotIn("auto-varon-58550", idol.DROPPED_EVENT_IDS)
+        self.assertNotIn("portal-tige-4851eafbdc", idol.DROPPED_EVENT_IDS)
+
+
 if __name__ == "__main__":
     unittest.main()

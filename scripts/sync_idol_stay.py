@@ -2035,6 +2035,12 @@ MANUAL_DROP_EVENT_IDS = frozenset({
 # - portal-live-fc1ed07733 → andteam-kobe-20270203 (2/4 &TEAM, K-POP 손 큐레이션 정본 유지)
 # - portal-idol-726df056de → portal-tick-a0b5236f4f (12/31 25:45/26:00 표기 → TicketDive 공식 1/1 1:45/2:00)
 # - kr-auto-ticketlink-66731 → cnblue-seoul-20270220 (2/20~21 CNBLUE, 2027 H1 손 큐레이션 정본 유지)
+# 3차 — 2027-01-03 오사카 중복 1쌍 (2026-12-27 세나님 확인 요청):
+# - portal-tick-0dc337793f (TicketDive 13risingmiko) → portal-idol-30a88ae011 (idolgenba 유지 — 같은 공연·같은
+#   TicketDive 링크·같은 11:30/11:50·같은 출연 ボクセカ/CRYZ. idolgenba 쪽이 회장 정식명(心斎橋Bigtwin Diner SHOVEL)·
+#   최근접역까지 더 상세).
+# · ディノゾール 冬子・REX生誕 auto-varon-58550(11:40/12:10 対バン編) vs portal-tige-4851eafbdc(17:30 生誕クエスト)는
+#   TIGET 이벤트 ID(548241 vs 543273)·개장 시각이 달라 같은 날 昼/夜 별개 공연 → 중복 아님, 둘 다 유지.
 DUPLICATE_EVENT_DROP_IDS = (
     "portal-idol-80668cb083",
     "portal-even-748b7b66a0",
@@ -2054,6 +2060,7 @@ DUPLICATE_EVENT_DROP_IDS = (
     "portal-live-fc1ed07733",
     "portal-idol-726df056de",
     "kr-auto-ticketlink-66731",
+    "portal-tick-0dc337793f",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
@@ -2082,6 +2089,24 @@ EVENT_FIELD_PATCHES = {
                    "aquaplanet 君に、胸キュン。 サクヤコノハナ シンデレラ宣言！ sprise "
                    "w.ダブルヴィー naniwa noise 虹色の飛行少女 ヒロインズ研究生大阪 "
                    "fille mimi メイビーme metarium meltybear ravidavi ルルネージュ ワッツ◎さーくる"),
+    },
+    # AIR FES OSAKA 2027 -新春SP- (2027-01-03, なんばHatch) — 세나님 지시(2026-12-27, 공식 플라이어 이미지).
+    # 공식 플라이어: OPEN 10:50 / START 11:20 · 優先 ¥5,000 / 一般 ¥2,500 · 当日 各+¥500（1D別途+drink）
+    # (うぃるめり！ 공식 X @willmerry_idol 2027-01-03 포스트 · TicketDive 상세 stage open 10:50 / start 11:20 과도 일치).
+    # 아이돌현장 포털이 OPEN 11:00 / START 11:30(옛 표기)으로 넘겨서 패치로 공식 값 고정 — 내부 자동수집 문구도 정리.
+    "portal-idol-1dc6d74210": {
+        "time": "OPEN 10:50 / START 11:20",
+        "timeJa": "OPEN 10:50 / START 11:20",
+        "openTime": "10:50",
+        "startTime": "11:20",
+        "timeText": "OPEN 10:50 / START 11:20",
+        "price": "우선 ¥5,000 / 일반 ¥2,500 (+1D)",
+        "price_ja": "優先 ¥5,000 / 一般 ¥2,500（+1D）",
+        "tour": "신춘 SP · 우선 ¥5,000 / 일반 ¥2,500 (+1D)",
+        "tourJa": "新春SP · 優先 ¥5,000 / 一般 ¥2,500（+1D）",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 +¥500",
+        "walkInNoteJa": "当日券 +¥500",
     },
 }
 
@@ -6557,6 +6582,12 @@ def main(argv=None) -> int:
                 print("IDOL_WALKIN price_notes=%d" % filled)
             except Exception as exc:  # noqa: BLE001
                 print("IDOL_WALKIN error %s" % type(exc).__name__)
+
+        # 소스별 보강(TicketDive 캐시의 walkIn="unknown" 등)이 공식 확인값 패치를 되돌리므로
+        # 보강·가격 메모 fallback 뒤에 패치를 한 번 더 덮어쓴다(재수집마다 같은 값 유지).
+        patched_again = apply_event_patches(events)
+        if patched_again:
+            print("IDOL_EVENT_PATCH re-applied=%d" % patched_again)
 
         # T-362 — 캐시의 옛 KO 라벨(좌석 등급 소실·ADV/DOOR)도 JA 원문에서 다시 만든다.
         print("IDOL_KO_REFRESH changed=%d" % refresh_event_ko_fields(events))
