@@ -542,7 +542,7 @@
   /* ---------------- data ---------------- */
   function loadTeams() {
     if (!window.fetch) return;
-    fetch(TEAMS_URL, { cache: "force-cache" })
+    fetch(TEAMS_URL, { cache: "no-cache" })
       .then(function (res) { if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?")); return res.json(); })
       .then(function (doc) {
         var map = new Map();

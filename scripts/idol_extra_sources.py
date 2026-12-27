@@ -20,6 +20,8 @@ import time
 import unicodedata
 import urllib.request
 
+import event_goods_prices as _goods_prices
+
 JST = datetime.timezone(datetime.timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; oshiste-sync/1.0; +https://oshiste.com/)"
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -756,7 +758,8 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
         return {}
     infos = ed.get("ticketInfoList") or []
     first_starts = []
-    walk_texts = [str((ed.get("event") or {}).get("detail") or "")]
+    detail_text = str((ed.get("event") or {}).get("detail") or "")
+    walk_texts = [detail_text]
     for ti in infos:
         if not isinstance(ti, dict):
             continue
@@ -799,6 +802,8 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
         "walkInNoteKo": walk_ko,
         "stages": stages,
         "name": _clean(str((ed.get("event") or {}).get("name") or "")),
+        # 🛍️ 공식 이벤트 설명 본문에 실제로 적힌 물판·체키 가격만(티켓 가격 제외).
+        "goodsPrices": _goods_prices.extract_goods_prices(detail_text),
     }
 
 
@@ -851,7 +856,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         candidates.append((ev, url))
     for ev, url in candidates:
         ent = entries.get(url)
-        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
+        fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
+                 and "ticketSales" in ent and "goodsPrices" in ent)
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
@@ -863,7 +869,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                        "ticketSales": info.get("ticketSales") or [],
                        "walkIn": info.get("walkIn") or "unknown",
                        "walkInNoteJa": info.get("walkInNoteJa") or "",
-                       "walkInNoteKo": info.get("walkInNoteKo") or ""}
+                       "walkInNoteKo": info.get("walkInNoteKo") or "",
+                       "goodsPrices": info.get("goodsPrices") or []}
                 entries[url] = ent
                 time.sleep(0.6)
             except Exception as exc:  # noqa: BLE001
@@ -898,6 +905,9 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                 ev["walkInNoteJa"] = ent["walkInNoteJa"]
             if ent.get("walkInNoteKo"):
                 ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        gp = ent.get("goodsPrices")
+        if isinstance(gp, list) and gp and _goods_prices.attach_goods(ev, gp, source_url=url):
             applied = True
         if applied:
             out["enriched"] += 1
@@ -1039,6 +1049,8 @@ def parse_tiget_detail(text: str) -> dict:
     if walk[0] == "unknown" and offers and sold_n and sold_n == sum(1 for o in offers if isinstance(o, dict)):
         walk = ("ng", "完売", "매진")
     out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
+    # 🛍️ 공식 이벤트 설명(JSON-LD description)에 적힌 물판·체키 가격만.
+    out["goodsPrices"] = _goods_prices.extract_goods_prices(ld_desc)
     return out
 
 
@@ -1089,7 +1101,8 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
         candidates.append((ev, url))
     for ev, url in candidates:
         ent = entries.get(url)
-        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
+        fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
+                 and "ticketSales" in ent and "goodsPrices" in ent)
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
@@ -1099,7 +1112,8 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
                        "ticketSaleStart": info.get("ticketSaleStart") or "",
                        "walkIn": info.get("walkIn") or "unknown",
                        "walkInNoteJa": info.get("walkInNoteJa") or "",
-                       "walkInNoteKo": info.get("walkInNoteKo") or ""}
+                       "walkInNoteKo": info.get("walkInNoteKo") or "",
+                       "goodsPrices": info.get("goodsPrices") or []}
                 entries[url] = ent
                 time.sleep(0.6)
             except Exception:  # noqa: BLE001
@@ -1126,6 +1140,9 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
                 ev["walkInNoteJa"] = ent["walkInNoteJa"]
             if ent.get("walkInNoteKo"):
                 ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        gp = ent.get("goodsPrices")
+        if isinstance(gp, list) and gp and _goods_prices.attach_goods(ev, gp, source_url=url):
             applied = True
         if applied:
             out["enriched"] += 1
@@ -1560,6 +1577,9 @@ def parse_livepocket_detail(text: str) -> dict:
             walk_texts.append(_clean(sec))
     walk = walkin_from_text(*walk_texts)
     out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
+    # 🛍️ 「詳細情報」(공식 설명 본문)에 적힌 물판·체키 가격만 — 티켓 목록(受付・チケット情報)은 쓰지 않는다.
+    detail_html = _lp_marked_section(text, "詳細情報")
+    out["goodsPrices"] = _goods_prices.extract_goods_from_html(detail_html) if detail_html else []
     return out
 
 
@@ -1760,7 +1780,8 @@ def apply_livepocket_enrichment(events: list, today: datetime.date, now: datetim
         candidates.append((ev, url))
     for ev, url in candidates:
         ent = entries.get(url)
-        fresh = _cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict) and "ticketSales" in ent
+        fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
+                 and "ticketSales" in ent and "goodsPrices" in ent)
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
@@ -1789,6 +1810,9 @@ def apply_livepocket_enrichment(events: list, today: datetime.date, now: datetim
                 ev["walkInNoteJa"] = ent["walkInNoteJa"]
             if ent.get("walkInNoteKo"):
                 ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        gp = ent.get("goodsPrices")
+        if isinstance(gp, list) and gp and _goods_prices.attach_goods(ev, gp, source_url=url):
             applied = True
         if applied:
             out["enriched"] += 1

@@ -65,6 +65,7 @@ from urllib.parse import quote
 
 from idol_ja_ko import ja_to_ko, has_ja, has_ko
 import idol_extra_sources as extra_sources
+import event_goods_prices as goods_prices
 import oshiste_landing
 import oshiste_rookies
 import oshiste_sitemap
@@ -85,6 +86,8 @@ OUT_HTML = os.path.join(BASE, "idol-stay.html")
 OUT_PLANNER_JSON = os.path.join(BASE, "data", "idol_planner_events.json")
 # 🔥 주목 공연 TOP 10(top.html) — data/idol_planner_events.json 에서 공개 규칙으로 자동 선정.
 OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
+# 🛍️ 공연별 물판·체키·특전권 가격(data/event_goods_prices.json) — 공식 티켓·상세 페이지 본문에서만 추출.
+GOODS_PRICES_PATH = os.path.join(BASE, "data", "event_goods_prices.json")
 # 정적 공개 페이지(회장 가이드·주목 TOP 10)와 공개 JSON 구조화 데이터
 OUT_TOP_HTML = os.path.join(BASE, "top.html")
 OUT_VENUES_HTML = os.path.join(BASE, "venues.html")
@@ -1831,6 +1834,11 @@ def parse_livehouse_detail(text: str) -> dict:
                 out["ticketLinks"].append({"label": _ticket_label(url), "url": url})
     except Exception:  # noqa: BLE001
         pass
+    try:
+        # 🛍️ 라이브하우스 공식 상세 본문에 실제로 적힌 물판·체키 가격만(티켓 가격 줄은 파서가 거른다).
+        out["goodsPrices"] = goods_prices.extract_goods_from_html(text)
+    except Exception:  # noqa: BLE001
+        out["goodsPrices"] = []
     return out
 
 
@@ -1842,6 +1850,8 @@ def _decorate_from_detail(ev: dict, d: dict):
     ev["timeText"] = d.get("timeText") or ""
     ev["price"] = d.get("price") or ""
     ev["ticketLinks"] = list(d.get("ticketLinks") or [])
+    ev["goodsPrices"] = goods_prices.merge_goods(d.get("goodsPrices"), [],
+                                                 source_url=str(ev.get("detailUrl") or ""))
     if ev["openTime"] and ev["startTime"]:
         ev["time"] = "OPEN %s / START %s" % (ev["openTime"], ev["startTime"])
     elif ev["timeText"]:
@@ -1852,7 +1862,7 @@ def _decorate_from_detail(ev: dict, d: dict):
 
 
 _DETAIL_FIELDS = ("lineup", "openTime", "startTime", "timeText", "price", "ticketLinks",
-                  "detailParsed", "time", "search")
+                  "detailParsed", "time", "search", "goodsPrices")
 
 
 def fetch_livehouse_detail(url: str, timeout: int = 20) -> dict:
@@ -1871,7 +1881,7 @@ def attach_livehouse_details(events: list, prev_events=None, refresh: bool = Fal
     """
     cache = {}
     for e in prev_events or []:
-        if isinstance(e, dict) and e.get("detailUrl") and e.get("detailParsed"):
+        if isinstance(e, dict) and e.get("detailUrl") and e.get("detailParsed") and "goodsPrices" in e:
             cache[e["detailUrl"]] = e
     stats = {"detail_cached": 0, "detail_fetched": 0, "detail_failed": 0}
     todo = []
@@ -4117,6 +4127,51 @@ def render_ticket_sale_box(ev: dict, now: datetime.datetime = None) -> str:
         walk, title, rows_html, walkin_row, "".join(notes))
 
 
+def render_goods_box(ev: dict) -> str:
+    """「상세 · 팁」 팝업의 🛍️ 물판·체키 가격 블록 — 공식 페이지 본문에서 뽑은 항목만. 없으면 빈 문자열."""
+    items = [it for it in (ev.get("goodsPrices") or []) if isinstance(it, dict)]
+    rows = []
+    source = ""
+    seen = set()
+    for it in items:
+        ja = str(it.get("labelJa") or "").strip()
+        ko = str(it.get("labelKo") or "").strip()
+        try:
+            price = int(it.get("priceJpy"))
+        except (TypeError, ValueError):
+            continue
+        if not ja or not ko or price <= 0:
+            continue
+        if has_ja(ko) or has_ko(ja):   # 언어 순도 가드 — KO에 일본어·JA에 한글이 남으면 버린다
+            continue
+        key = (ja, price)
+        if key in seen:
+            continue
+        seen.add(key)
+        url = str(it.get("sourceUrl") or "").strip()
+        if not source and url.startswith("http"):
+            source = url
+        p_txt = "¥{:,}".format(price)
+        rows.append(
+            '<div class="goods-row">'
+            '<span class="goods-label" data-ko="%s" data-ja="%s">%s</span>'
+            '<span class="goods-price">%s</span>'
+            '</div>' % (esc(ko), esc(ja), esc(ko), esc(p_txt)))
+    if not rows:
+        return ""
+    title = ('<div class="goods-box-title" data-ko="🛍️ 물판·체키 가격" '
+             'data-ja="🛍️ 物販・チェキ料金">🛍️ 물판·체키 가격</div>')
+    src_link = ""
+    if source:
+        src_link = ('<a class="goods-src" href="%s" target="_blank" rel="noopener" '
+                    'data-ko="공식 페이지 ↗" data-ja="公式ページ ↗">공식 페이지 ↗</a>' % esc(source))
+    note = ('<span class="goods-note" data-ko="공식 텍스트 기준 · 현장 변동 가능" '
+            'data-ja="公式テキスト基準・現地で変動あり">공식 텍스트 기준 · 현장 변동 가능</span>')
+    return ('<div class="goods-box">%s<div class="goods-rows">%s</div>'
+            '<div class="goods-foot">%s%s</div></div>\n            '
+            % (title, "".join(rows), src_link, note))
+
+
 def render_event_info(ev: dict, mini: bool = False) -> str:
     """티켓 상세 안 「공연 정보」 블록. 값이 없는 줄은 아예 넣지 않는다.
 
@@ -4752,7 +4807,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         </div>
         <div class="ticket-stub">
           <div class="ticket-detail">
-            %(event_info)s%(sale_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s<div class="access-box" %(detail_box_attrs)s>
+            %(event_info)s%(sale_box)s%(goods_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s<div class="access-box" %(detail_box_attrs)s>
               %(detail_box_ko)s
             </div>
             %(alt_btn)s
@@ -4816,6 +4871,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "tip_box": tip_box,
         "sale_line": ticket_sale_line_html(ev, sale_now),
         "sale_box": render_ticket_sale_box(ev, sale_now),
+        "goods_box": render_goods_box(ev),
         "nook_status": nook_status,
         "detail_box_attrs": detail_box_attrs,
         "detail_box_ko": box_ko,
@@ -6222,6 +6278,10 @@ def main(argv=None) -> int:
         # 목록 카드·플래너 색인·빈방 JSON 순서: 지하 아이돌(chika) 먼저 → 나머지, 각각 start 오름차순.
         events = sort_events_for_list(events)
         print("IDOL_DROP_ENDED dropped_ended=%d total=%d" % (dropped_ended, len(events)))
+        # 🛍️ 공연별 물판·체키 가격 요약(공식 페이지 본문에서 뽑은 값만) — 공개 JSON + 카드 상세 팝업.
+        goods_doc, goods_text = goods_prices.build_goods_doc(events, now)
+        print("IDOL_GOODS prices_events=%d items=%d" % (
+            goods_doc["count"], sum(len(v["items"]) for v in goods_doc["events"].values())))
         teams_text = json.dumps(teams_doc, ensure_ascii=False, indent=1) + "\n"
         tc = teams_doc["counts"]
         print("IDOL_TEAMS teams=%d gender=%s category=%s genres=%s target=%s" % (
@@ -6357,6 +6417,7 @@ def main(argv=None) -> int:
             checks.append(("data/idol_livepocket_cache.json", lp_enrich_text))
         if korea_auto_text is not None:
             checks.append(("data/idol_korea_auto.json", korea_auto_text))
+        checks.append(("data/event_goods_prices.json", goods_text))
         checks.append(("data/idol_teams.json", teams_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
@@ -6398,6 +6459,7 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(lp_cache_path, lp_enrich_text))
             if korea_auto_text is not None:
                 wrote.append(write_if_changed(KOREA_AUTO_PATH, korea_auto_text))
+            wrote.append(write_if_changed(GOODS_PRICES_PATH, goods_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
@@ -6429,7 +6491,7 @@ def main(argv=None) -> int:
             + (["tigetcache"] if tiget_cache_text is not None else []) \
             + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
-            + ["teams", "json", "planner", "top", "html"] \
+            + ["goods", "teams", "json", "planner", "top", "html"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] \
             + [os.path.splitext(os.path.basename(name))[0] for name in rookies_docs] + ["sitemap"]
