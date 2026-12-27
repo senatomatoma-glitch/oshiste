@@ -2604,7 +2604,7 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     report["skipped"] = []
     report["keyword_filtered"] = 0
     report["dropped_non_idol_band"] = 0
-    # 페이지(회장×달)는 서로 독립이라 3스레드로 나눠 받는다 — 회장이 11곳(오사카 6+도쿄 5)으로 늘어
+    # 페이지(회장×달)는 서로 독립이라 6스레드로 나눠 받는다 — 회장이 11곳(오사카 6+도쿄 5)으로 늘어
     # 순차 요청(55페이지 × ~1.8초 ≈ 100초)이 15분 job 예산을 잡아먹지 않게 한다.
     tasks = []
     for site in LIVEHOUSES:
@@ -2625,7 +2625,7 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
             return site, y, m, None, exc
 
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(_fetch_page, tasks))  # pool.map 은 입력 순서를 지킨다
     for site, y, m, got, exc in results:
         if exc is not None:
