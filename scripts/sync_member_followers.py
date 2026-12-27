@@ -15,9 +15,13 @@
 - 결과의 handle(@ 제거·소문자)을 data/idol_team_profiles.json 의 멤버 xUrl handle 과 맞춘다.
 - handle 이 없거나 안 맞으면 team + (name 또는 nameKo) 정확 일치로만 맞춘다(추측 매칭 금지).
 - 같은 handle 결과가 여러 번이면 checkedAt 이 가장 늦은 값을 쓴다.
-- followers 가 숫자가 아니거나 0 미만이면 지어내지 않고 버린다(미수집으로 둔다).
+- followers 가 숫자가 아니거나 null 이면 0으로 바꾸지 않고 랭킹·합계에서 제외한다.
+  (status: protected / suspended / not_found 등도 같은 이유로 제외 — status 별 건수만 기록)
+- 급변 가드(quarantine): 직전 스냅샷(data/idol_member_followers.json) 대비 ±30% 또는 ±5,000명을 넘게
+  달라진 값은 자동 보류한다(랭킹에 반영하지 않고 quarantine 목록에만 남김, --no-quarantine 로 해제).
 - 그룹 합계(followersSum)는 **팔로워 수가 확인된 멤버만 더한 값**이고,
   countedMembers < memberCount 이면 partial=true(화면에 `일부 집계` 표시)로 남긴다.
+  같은 멤버가 두 팀에 등록돼 있으면 그 멤버의 팔로워는 두 팀 합계에 모두 들어간다(멤버 랭킹은 한 줄).
 - 공식 X 팔로워(officialXFollowers)는 수집 결과에 있을 때만 넣고, 없으면 null.
 - 실제 수집 결과가 반영되면(비샘플) ranking.html 의 robots 메타를 index,follow 로 바꾼다.
 
@@ -47,6 +51,40 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 SAMPLE_NOTE = "샘플 데이터 — 수집 중"
 REAL_NOTE = ("실제 수집값 — oshiste-followers/result_*.json 을 scripts/sync_member_followers.py 로 합친 값. "
              "X 팔로워 수는 수집 시점 기준이며 이후 달라질 수 있다.")
+
+# followers 가 없을 때의 상태값(수집 담당이 result 파일에 status 로 적어 보낼 수 있다).
+# null 은 절대 0 으로 바꾸지 않는다 — 랭킹·그룹 합계에서 제외한다.
+EXCLUDED_STATUSES = ("protected", "suspended", "not_found")
+# 급변 자동 보류(quarantine): 직전 스냅샷 대비 이 비율 또는 절대 인원을 넘으면 보류.
+QUARANTINE_PCT = 0.30
+QUARANTINE_ABS = 5000
+
+# 전체 / 메이저 / 지하 필터 — **확실한 메이저만** 명시적 목록으로 tier="major", 나머지는 자동 "underground".
+# 데이터에 실제 있는 팀만 태그되며(없는 이름은 무시), 목록에 없는 모호한 팀은 억지로 메이저에 넣지 않는다.
+# 메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있다.
+MAJOR_TEAM_NAMES = (
+    # KYA / ＝LOVE 계열
+    "=LOVE", "≠ME", "≒JOY",
+    # KAWAII LAB.
+    "FRUITS ZIPPER", "CUTIE STREET", "CANDY TUNE", "SWEET STEADY",
+    # 스타더스트(超ときめき♡宣伝部·私立恵比寿中学·ももいろクローバーZ)
+    "超ときめき♡宣伝部", "私立恵比寿中学", "ももいろクローバーZ", "超特急",
+    # 사카미치(프로필 표기 별칭 포함)
+    "乃木坂46", "櫻坂46", "日向坂46",
+    "노기자카46 (乃木坂46)", "사쿠라자카46 (櫻坂46)", "히나타자카46 (日向坂46)",
+    # 48그룹
+    "AKB48", "SKE48", "NMB48", "HKT48", "NGT48", "STU48",
+    # 하로프로
+    "モーニング娘。", "アンジュルム", "Juice=Juice", "つばきファクトリー", "BEYOOOOONDS", "OCHA NORMA",
+)
+TIER_NOTE = "메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있다."
+
+
+def tier_of(team_name: str, team_key: str = "") -> str:
+    """확실한 메이저 목록에 있으면 "major", 그 외는 자동 "underground"."""
+    key = team_key or norm_name(team_name)
+    major_keys = {norm_name(n) for n in MAJOR_TEAM_NAMES}
+    return "major" if (team_name in MAJOR_TEAM_NAMES or key in major_keys) else "underground"
 
 # UI 목업용 샘플 구성: (팀명, 뽑을 멤버 수, 팔로워 하한, 상한)
 # 앞 팀들은 전원 집계(full), 뒤 팀들은 일부만 집계(partial)해 두 표시 규칙을 모두 보여 준다.
@@ -172,10 +210,12 @@ def index_profiles(profiles_doc: dict):
         if isinstance(t.get("members"), list):
             total = max(total, len(t["members"]))
         total = max(total, len(profiles))
+        cat = t.get("category")
         team = {
             "name": name,
             "teamKey": team_key,
             "photo": str(t.get("photo") or ""),
+            "category": cat if cat in ("major", "underground") else None,
             "memberCount": total,
             "officialX": valid_x_url(links.get("x") or ""),
         }
@@ -262,49 +302,132 @@ def collect_result_files(inputs) -> list:
 
 # --------------------------------------------------------------------------- 빌더
 
+def _checked_label(latest_iso: str, fallback_date: str):
+    """최신 checkedAt(ISO) → (날짜, 라벨 'YYYY-MM-DD HH:MM JST'). 없으면 fallback."""
+    raw = str(latest_iso or "").strip()
+    if raw and "T" not in raw and " " not in raw:
+        return raw, raw
+    if raw:
+        try:
+            dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=JST)
+            dt = dt.astimezone(JST)
+            return dt.date().isoformat(), dt.strftime("%Y-%m-%d %H:%M JST")
+        except ValueError:
+            pass
+    return fallback_date, fallback_date
+
+
+def is_quarantine(new_val: int, prev_val) -> bool:
+    """직전 스냅샷 대비 ±30% 또는 ±5,000명 초과 급변이면 자동 보류."""
+    if prev_val is None:
+        return False
+    try:
+        prev_val = int(prev_val)
+    except (TypeError, ValueError):
+        return False
+    delta = abs(int(new_val) - prev_val)
+    if delta > QUARANTINE_ABS:
+        return True
+    if prev_val == 0:
+        return int(new_val) > 0
+    return (delta / float(prev_val)) > QUARANTINE_PCT
+
+
+def prev_follower_map(prev_doc) -> dict:
+    """직전 data/idol_member_followers.json → {handle: followers}. 샘플 스냅샷은 비교 대상에서 뺀다."""
+    if not isinstance(prev_doc, dict) or prev_doc.get("isSample"):
+        return {}
+    out = {}
+    for m in prev_doc.get("members") or []:
+        if not isinstance(m, dict):
+            continue
+        handle = str(m.get("handle") or "").lower().lstrip("@")
+        val = parse_followers(m.get("followers"))
+        if handle and val is not None:
+            out[handle] = val
+    return out
+
+
 def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
                    checked_at: str, now: datetime.datetime,
-                   is_sample: bool = False) -> tuple:
-    """(document, stats). results: [{handle, followers, name?, team?, checkedAt?}, ...]"""
+                   is_sample: bool = False, prev_doc=None,
+                   quarantine_enabled: bool = True) -> tuple:
+    """(document, stats). results: [{handle, followers, name?, team?, checkedAt?, status?}, ...]
+
+    - 멤버 랭킹은 사람(handle) 단위로 중복을 정리한다 — 같은 멤버가 두 팀에 등록돼 두 결과가 와도 한 줄.
+    - 그룹 합계는 그 멤버가 속한 **각 팀에 모두** 더한다(팀의 실제 멤버 합산).
+    - 팔로워 수가 확인된 멤버만 더하고, countedMembers < memberCount 면 partial=true(일부 집계).
+    - followers null(status: protected/suspended/not_found 포함)은 0 으로 바꾸지 않고 제외한다.
+    - 직전 스냅샷 대비 ±30% 또는 ±5,000명 급변은 자동 보류(quarantine)한다.
+    """
     members_prof, by_handle, teams_prof = index_profiles(profiles_doc)
     social = (team_social_doc or {}).get("teams") if isinstance(team_social_doc, dict) else {}
     if not isinstance(social, dict):
         social = {}
+    team_cat = {t["teamKey"]: t.get("category") for t in teams_prof}
+    prev_map = prev_follower_map(prev_doc) if quarantine_enabled else {}
 
-    # 결과 정리 — handle 키 기준으로 checkedAt 이 가장 늦은 값만 남긴다.
-    cleaned = {}
-    stats = {"raw": len(results or []), "invalid": 0, "unmatched": 0, "duplicates": 0, "matched": 0}
+    # 결과 정리 — 유효한 숫자이면서 프로필에 맞는 멤버만 남긴다(지어내지 않는다).
+    matched = []
+    quarantined = []
+    excluded = {}
+    stats = {"raw": len(results or []), "invalid": 0, "unmatched": 0, "duplicates": 0,
+             "matched": 0, "quarantined": 0, "excluded": excluded}
     for entry in results or []:
         if not isinstance(entry, dict):
             stats["invalid"] += 1
             continue
+        status = str(entry.get("status") or "").strip().lower()
         followers = parse_followers(entry.get("followers"))
         if followers is None:
             stats["invalid"] += 1
+            reason = status if status in EXCLUDED_STATUSES else "null"
+            excluded[reason] = excluded.get(reason, 0) + 1
+            continue
+        if status in EXCLUDED_STATUSES:
+            stats["invalid"] += 1
+            excluded[status] = excluded.get(status, 0) + 1
             continue
         handle = norm_handle(entry.get("handle") or entry.get("xUrl") or entry.get("url") or "")
         member = match_result(entry, members_prof, by_handle)
         if member is None:
             stats["unmatched"] += 1
             continue
-        key = member["handle"] or ("%s|%s" % (member["teamKey"], member["name"]))
-        c_at = str(entry.get("checkedAt") or "").strip()
-        prev = cleaned.get(key)
-        if prev and prev["checkedAt"] >= c_at:
-            stats["duplicates"] += 1
+        clean_handle = handle if is_handle(handle) else member["handle"]
+        prev_val = prev_map.get(clean_handle)
+        if quarantine_enabled and prev_val is not None and is_quarantine(followers, prev_val):
+            stats["quarantined"] += 1
+            quarantined.append({
+                "handle": clean_handle,
+                "name": member["name"],
+                "team": member["team"],
+                "previous": prev_val,
+                "current": followers,
+                "deltaPct": round((followers - prev_val) / float(prev_val or 1), 4),
+            })
             continue
-        if prev:
-            stats["duplicates"] += 1
-        cleaned[key] = {
+        matched.append({
             "member": member,
+            "handle": clean_handle,
             "followers": followers,
-            "checkedAt": c_at,
-            "handle": handle if is_handle(handle) else member["handle"],
-        }
+            "checkedAt": str(entry.get("checkedAt") or "").strip(),
+            "key": member["handle"] or ("%s|%s" % (member["teamKey"], member["name"])),
+        })
 
-    # 멤버 목록 (팔로워 내림차순 → 동률이면 핸들·팀명·이름)
-    rows = list(cleaned.values())
-    rows.sort(key=lambda r: (-r["followers"], r["member"]["handle"], r["member"]["teamKey"], r["member"]["name"]))
+    # 멤버 랭킹 — 같은 사람(handle)은 한 줄로 중복 정리. checkedAt 이 가장 늦은 값(같으면 먼저 온 팀)을 남긴다.
+    people = {}
+    for rec in matched:
+        prev = people.get(rec["key"])
+        if prev is None:
+            people[rec["key"]] = rec
+        else:
+            stats["duplicates"] += 1
+            if rec["checkedAt"] > prev["checkedAt"]:
+                people[rec["key"]] = rec
+    rows = sorted(people.values(), key=lambda r: (-r["followers"], r["member"]["handle"], r["member"]["teamKey"], r["member"]["name"]))
+
     out_members = []
     for i, r in enumerate(rows, 1):
         m = r["member"]
@@ -314,61 +437,92 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
             "nameKo": m["nameKo"],
             "team": m["team"],
             "teamKey": m["teamKey"],
+            "category": team_cat.get(m["teamKey"]),
+            "tier": tier_of(m["team"], m["teamKey"]),
             "handle": r["handle"],
-            "xUrl": m["xUrl"] or ("https://x.com/" + r["handle"] if r["handle"] else ""),
+            "xUrl": ("https://x.com/" + r["handle"]) if r["handle"] else m["xUrl"],
             "followers": r["followers"],
             "photo": m["photo"],
             "checkedAt": r["checkedAt"] or checked_at,
         })
     stats["matched"] = len(out_members)
 
-    # 팀 합계 — 팔로워가 확인된 멤버만 더하고, 덜 찼으면 partial=true
-    sums = {}
-    for r in rows:
-        tk = r["member"]["teamKey"]
-        bucket = sums.setdefault(tk, {"sum": 0, "counted": 0})
-        bucket["sum"] += r["followers"]
-        bucket["counted"] += 1
+    # 그룹 합계 — 그 멤버가 속한 팀마다 더한다(두 팀 등록 멤버는 양쪽 팀 합계에 들어간다).
+    team_buckets = {}
+    for rec in matched:
+        tk = rec["member"]["teamKey"]
+        bucket = team_buckets.setdefault(tk, {})
+        prev = bucket.get(rec["key"])
+        if prev is None or rec["checkedAt"] > prev["checkedAt"]:
+            bucket[rec["key"]] = rec
+
     out_teams = []
     for t in teams_prof:
-        bucket = sums.get(t["teamKey"])
-        if not bucket or not bucket["counted"]:
+        bucket = team_buckets.get(t["teamKey"])
+        if not bucket:
             continue
+        rows_t = list(bucket.values())
         soc = social.get(t["teamKey"]) if isinstance(social.get(t["teamKey"]), dict) else {}
         official_x = t["officialX"] or valid_x_url((soc or {}).get("x") or "")
         soc_followers = (soc or {}).get("xFollowers")
+        counted = len(rows_t)
         out_teams.append({
             "name": t["name"],
             "teamKey": t["teamKey"],
             "photo": t["photo"],
-            "followersSum": bucket["sum"],
+            "category": t.get("category"),
+            "tier": tier_of(t["name"], t["teamKey"]),
+            "followersSum": sum(r["followers"] for r in rows_t),
             "memberCount": t["memberCount"],
-            "countedMembers": bucket["counted"],
-            "partial": bucket["counted"] < t["memberCount"],
+            "countedMembers": counted,
+            "partial": counted < t["memberCount"],
             "officialX": official_x or None,
             "officialXFollowers": parse_followers(soc_followers) if soc_followers is not None else None,
         })
     out_teams.sort(key=lambda t: (-t["followersSum"], -t["countedMembers"], t["name"]))
-    for i, t in enumerate(out_teams, 1):
-        t["rank"] = i
-    # 키 순서를 natural display order 로 정리
-    out_teams = [{"rank": t["rank"], "name": t["name"], "teamKey": t["teamKey"], "photo": t["photo"],
-                  "followersSum": t["followersSum"], "memberCount": t["memberCount"],
-                  "countedMembers": t["countedMembers"], "partial": t["partial"],
-                  "officialX": t["officialX"], "officialXFollowers": t["officialXFollowers"]} for t in out_teams]
+    out_teams = [{"rank": i, "name": t["name"], "teamKey": t["teamKey"], "photo": t["photo"],
+                  "category": t["category"], "tier": t["tier"], "followersSum": t["followersSum"],
+                  "memberCount": t["memberCount"], "countedMembers": t["countedMembers"],
+                  "partial": t["partial"], "officialX": t["officialX"],
+                  "officialXFollowers": t["officialXFollowers"]} for i, t in enumerate(out_teams, 1)]
 
+    # 집계 시점 · 수집 커버리지(사실값만)
+    latest = max((r["checkedAt"] for r in matched if r["checkedAt"]), default="")
+    checked_date, checked_label = _checked_label(latest, checked_at)
+    total_profiles = sum(len(t.get("memberProfiles") or []) for t in (profiles_doc or {}).get("teams") or [] if isinstance(t, dict))
+    collected = len(matched)
     doc = {
         "schema": 1,
         "version": 1,
         "generatedAt": now.astimezone(JST).isoformat(timespec="seconds"),
-        "checkedAt": checked_at,
+        "checkedAt": checked_date,
+        "checkedAtLatest": latest or None,
+        "checkedAtLabel": checked_label,
         "isSample": bool(is_sample),
         "note": SAMPLE_NOTE if is_sample else REAL_NOTE,
+        "coverage": {
+            "collected": collected,
+            "uniqueMembers": len(out_members),
+            "totalMembers": total_profiles,
+            "ratio": round(collected / total_profiles, 4) if total_profiles else 0,
+            "excluded": dict(excluded),
+        },
         "counts": {
             "members": len(out_members),
             "teams": len(out_teams),
             "partialTeams": sum(1 for t in out_teams if t["partial"]),
             "fullTeams": sum(1 for t in out_teams if not t["partial"]),
+            "collected": collected,
+            "totalMembers": total_profiles,
+            "quarantined": len(quarantined),
+        },
+        "quarantine": quarantined,
+        "tierNote": TIER_NOTE,
+        "tierCounts": {
+            "membersMajor": sum(1 for m in out_members if m["tier"] == "major"),
+            "membersUnderground": sum(1 for m in out_members if m["tier"] != "major"),
+            "teamsMajor": sum(1 for t in out_teams if t["tier"] == "major"),
+            "teamsUnderground": sum(1 for t in out_teams if t["tier"] != "major"),
         },
         "members": out_members,
         "teams": out_teams,
@@ -445,6 +599,8 @@ def main(argv=None) -> int:
     ap.add_argument("--checked-at", default=None, help="집계 시점 YYYY-MM-DD (기본: 오늘 JST)")
     ap.add_argument("--now", default=None, help="generatedAt 용 ISO 시각(테스트·재현용)")
     ap.add_argument("--sample", action="store_true", help="UI 목업용 샘플 데이터 생성(실제 수치 아님)")
+    ap.add_argument("--no-quarantine", action="store_true",
+                    help="직전 스냅샷 대비 ±30%%·±5,000명 급변 자동 보류를 끈다(명시적으로 확인한 경우만)")
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 요약만 출력")
     args = ap.parse_args(argv)
 
@@ -469,7 +625,10 @@ def main(argv=None) -> int:
         if not results:
             print("FOLLOWERS error: 결과 레코드가 0건이다 — 기존 데이터·페이지를 덮어쓰지 않는다.", file=sys.stderr)
             return 2
-        doc, stats = build_document(profiles_doc, team_social_doc, results, checked_at, now, is_sample=False)
+        prev_doc = load_json(args.out)
+        doc, stats = build_document(profiles_doc, team_social_doc, results, checked_at, now,
+                                     is_sample=False, prev_doc=prev_doc,
+                                     quarantine_enabled=not args.no_quarantine)
         if doc["counts"]["members"] == 0:
             print("FOLLOWERS error: 매칭된 멤버가 0명이다 — 기존 데이터·페이지를 덮어쓰지 않는다.", file=sys.stderr)
             return 3
@@ -488,11 +647,12 @@ def main(argv=None) -> int:
                     html_changed = write_if_changed(args.html, new_html)
             except OSError:
                 pass
-    print("FOLLOWERS members=%d teams=%d partial=%d full=%d checkedAt=%s sample=%s changed=%s html_changed=%s raw=%d unmatched=%d invalid=%d dup=%d"
+    print("FOLLOWERS members=%d teams=%d partial=%d full=%d checkedAt=%s sample=%s changed=%s html_changed=%s raw=%d unmatched=%d invalid=%d dup=%d quarantined=%d"
           % (doc["counts"]["members"], doc["counts"]["teams"], doc["counts"]["partialTeams"],
              doc["counts"]["fullTeams"], doc["checkedAt"], str(doc["isSample"]).lower(),
              "yes" if changed else "no", "yes" if html_changed else "no",
-             stats["raw"], stats["unmatched"], stats["invalid"], stats["duplicates"]))
+             stats["raw"], stats["unmatched"], stats["invalid"], stats["duplicates"],
+             stats.get("quarantined", 0)))
     return 0
 
 

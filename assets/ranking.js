@@ -9,8 +9,6 @@
   "use strict";
 
   var DATA_URL = "data/idol_member_followers.json";
-  var LANG_PREF = "pref:lang";
-  var LANG_ALT = "oshiste_lang";
 
   var STR = {
     ko: {
@@ -34,6 +32,14 @@
       noMembers: "검색 조건에 맞는 멤버가 없어요.",
       noTeams: "아직 집계된 그룹이 없어요.",
       asof: function (d) { return "집계 시점: " + d + " · X 팔로워 수는 수집 시점 기준"; },
+      status: function (label, collected, total) {
+        return "📊 " + label + " 기준 · 일부 집계 (" + exactNumber(collected) + "/" + exactNumber(total) + "명 수집 완료) · 수집이 진행 중이라 순위는 바뀔 수 있어요.";
+      },
+      statusDone: function (label, collected, total) {
+        return "📊 " + label + " 기준 · 전체 집계 (" + exactNumber(collected) + "/" + exactNumber(total) + "명 수집 완료)";
+      },
+      sample: "🧪 샘플 데이터 — 수집 중 · 지금 보이는 팔로워 수는 실제 수치가 아닙니다. 실제 수집이 끝나면 교체됩니다.",
+      stale: "오래됨",
       teamLinkAria: function (team) { return team + " 공연·숙소 보기"; },
       handleAria: function (name) { return name + " X 프로필"; },
       loading: "랭킹을 불러오는 중…",
@@ -61,6 +67,14 @@
       noMembers: "検索条件に合うメンバーがいません。",
       noTeams: "まだ集計されたグループがいません。",
       asof: function (d) { return "集計時点: " + d + "・Xフォロワー数は収集時点基準"; },
+      status: function (label, collected, total) {
+        return "📊 " + label + " 時点・一部集計（" + exactNumber(total) + "人中" + exactNumber(collected) + "人収集完了）・収集中のため順位は変わる場合があります。";
+      },
+      statusDone: function (label, collected, total) {
+        return "📊 " + label + " 時点・全体集計（" + exactNumber(total) + "人中" + exactNumber(collected) + "人収集完了）";
+      },
+      sample: "🧪 サンプルデータ — 収集中・表示中のフォロワー数は実際の数値ではありません。収集完了後に差し替わります。",
+      stale: "更新が古い",
       teamLinkAria: function (team) { return team + " の公演・宿を見る"; },
       handleAria: function (name) { return name + " のXプロフィール"; },
       loading: "ランキングを読み込み中…",
@@ -69,7 +83,9 @@
     }
   };
 
-  var state = { lang: "ko", tab: "members", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null };
+  /* tier: 전체 / 메이저 / 지하 필터 — 두 탭(멤버·그룹 합계)에 똑같이 걸리고,
+   *       걸러진 목록 기준으로 순위(1, 2, 3…)를 다시 매긴다. data 의 tier 필드(major|underground)를 쓴다. */
+  var state = { lang: "ko", tab: "members", tier: "all", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -88,12 +104,6 @@
       try { return window.OshisteLang.detect() === "ja" ? "ja" : "ko"; } catch (e) { /* ignore */ }
     }
     return "ko";
-  }
-  function writeLang(lang) {
-    try {
-      localStorage.setItem(LANG_PREF, lang);
-      localStorage.setItem(LANG_ALT, lang);
-    } catch (e) { /* ignore */ }
   }
   function queryParam(name) {
     try {
@@ -123,6 +133,25 @@
     if (man >= 100) text = Math.round(man).toLocaleString("en-US");
     else text = man.toFixed(1).replace(/\.0$/, "");
     return text + (lang === "ja" ? "万" : "만");
+  }
+
+  /* ---------- 오래됨(7일 이상) · 전체 / 메이저 / 지하 ---------- */
+  var STALE_DAYS = 7;
+  function isStale(checkedAtValue, nowMs) {
+    var raw = String(checkedAtValue || "").trim();
+    if (!raw) return false;
+    var t = Date.parse(raw);
+    if (isNaN(t)) return false;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    return (now - t) >= STALE_DAYS * 24 * 60 * 60 * 1000;
+  }
+  function tierOf(item) {
+    // data 에 tier 가 없으면(예전 스냅샷) 지하로 본다 — 추측으로 메이저에 넣지 않는다.
+    return (item && item.tier === "major") ? "major" : "underground";
+  }
+  function tierAllows(item) {
+    if (state.tier === "all") return true;
+    return tierOf(item) === state.tier;
   }
 
   /* ---------- 언어 ---------- */
@@ -176,15 +205,40 @@
     var T = tr();
     var doc = state.data;
     if (!doc) return;
+    var label = doc.checkedAtLabel || doc.checkedAt || "—";
     var asof = byId("rk-asof");
-    if (asof) asof.textContent = T.asof(doc.checkedAt || "—");
+    if (asof) asof.textContent = T.asof(label);
+    var stale = byId("rk-stale-badge");
+    if (stale) stale.hidden = !isStale(doc.checkedAtLatest || doc.checkedAt, Date.now());
+    // 상단 상태 안내 — 사실만: 기준 시각(YYYY-MM-DD HH:MM JST) · 수집 커버리지
+    var banner = byId("ranking-status-banner");
+    if (banner) {
+      if (doc.isSample) {
+        banner.textContent = T.sample;
+      } else {
+        var cov = doc.coverage || {};
+        var counts = doc.counts || {};
+        var collected = (cov.collected !== undefined && cov.collected !== null) ? cov.collected : (counts.collected || 0);
+        var total = (cov.totalMembers !== undefined && cov.totalMembers !== null) ? cov.totalMembers : (counts.totalMembers || 0);
+        banner.textContent = (total > 0 && Number(collected) >= Number(total))
+          ? T.statusDone(label, collected, total)
+          : T.status(label, collected, total);
+      }
+    }
     var resM = byId("rk-member-result");
     if (resM) {
-      var total = (doc.members || []).length;
-      resM.textContent = T.result(filteredMembers().length, total);
+      var totalM = (doc.members || []).length;
+      resM.textContent = T.result(filteredMembers().length, totalM);
     }
     var resT = byId("rk-team-result");
-    if (resT) resT.textContent = T.resultTeams((doc.teams || []).length);
+    if (resT) resT.textContent = T.resultTeams(visibleTeams().length);
+  }
+
+  function visibleTeams() {
+    return (state.data && state.data.teams ? state.data.teams : []).filter(function (t) {
+      if (t.followersSum === null || t.followersSum === undefined || !isFinite(Number(t.followersSum))) return false;
+      return tierAllows(t);
+    });
   }
 
   /* ---------- 데이터 ---------- */
@@ -195,6 +249,9 @@
     var team = state.team;
     var terms = state.search.toLowerCase().split(/\s+/).filter(Boolean);
     return list.filter(function (m) {
+      // followers 가 null/숫자 아님인 계정은 0으로 바꾸지 않고 랭킹에서 뺀다(protected·suspended·not_found 포함).
+      if (m.followers === null || m.followers === undefined || !isFinite(Number(m.followers))) return false;
+      if (!tierAllows(m)) return false;
       if (team !== "all" && m.teamKey !== team) return false;
       if (!terms.length) return true;
       var hay = [m.name, m.nameKo, m.handle, "@" + m.handle, m.team].join(" ").toLowerCase();
@@ -233,7 +290,7 @@
       '<span class="rank-exact">' + esc(exactNumber(followers)) + "</span></div>";
   }
 
-  function memberRowHtml(m) {
+  function memberRowHtml(m, displayRank) {
     var T = tr();
     var name = displayName(m);
     var teamHref = "idol-stay.html?team=" + encodeURIComponent(m.team || "");
@@ -243,8 +300,9 @@
       handleHtml = '<a class="rank-handle" href="' + esc(handleUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
         esc(T.handleAria(name)) + '">@' + esc(m.handle) + "</a>";
     }
-    return '<li class="rank-row member-row" data-rank="' + esc(m.rank) + '" data-team-key="' + esc(m.teamKey || "") + '">' +
-      rankNoHtml(Number(m.rank)) +
+    var rank = displayRank || m.rank;
+    return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '">' +
+      rankNoHtml(Number(rank)) +
       avatarHtml(m.photo, name, name) +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -257,7 +315,7 @@
       "</li>";
   }
 
-  function teamRowHtml(t) {
+  function teamRowHtml(t, displayRank) {
     var T = tr();
     var teamHref = "idol-stay.html?team=" + encodeURIComponent(t.name || "");
     var counted = Number(t.countedMembers) || 0;
@@ -275,8 +333,9 @@
     } else {
       officialFollowers = '<span class="rank-meta-item">' + esc(T.noOfficialFollowers) + "</span>";
     }
-    return '<li class="rank-row team-row" data-rank="' + esc(t.rank) + '" data-team-key="' + esc(t.teamKey || "") + '">' +
-      rankNoHtml(Number(t.rank)) +
+    var rank = displayRank || t.rank;
+    return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '">' +
+      rankNoHtml(Number(rank)) +
       avatarHtml(t.photo, t.name, t.name, "team-ava") +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -297,7 +356,7 @@
     if (!sel) return;
     var T = tr();
     var doc = state.data;
-    var teams = (doc && doc.teams) || [];
+    var teams = ((doc && doc.teams) || []).filter(function (t) { return tierAllows(t); });
     var html = '<option value="all">' + esc(T.allTeams) + "</option>";
     teams.forEach(function (t) {
       html += '<option value="' + esc(t.teamKey || "") + '">' + esc(t.name || "") + "</option>";
@@ -316,7 +375,8 @@
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
     var rows = filteredMembers();
-    list.innerHTML = rows.map(memberRowHtml).join("");
+    // 필터(메이저/지하·그룹·검색) 결과 기준으로 순위를 1, 2, 3… 다시 매긴다.
+    list.innerHTML = rows.map(function (m, i) { return memberRowHtml(m, i + 1); }).join("");
     if (empty) empty.hidden = rows.length > 0;
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
@@ -328,8 +388,9 @@
     var res = byId("rk-team-result");
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
-    var teams = state.data.teams || [];
-    list.innerHTML = teams.map(teamRowHtml).join("");
+    var teams = visibleTeams();
+    // 필터 결과 기준으로 그룹 순위도 1, 2, 3… 다시 매긴다.
+    list.innerHTML = teams.map(function (t, i) { return teamRowHtml(t, i + 1); }).join("");
     if (empty) empty.hidden = teams.length > 0;
     if (res) res.textContent = T.resultTeams(teams.length);
   }
@@ -351,8 +412,6 @@
     if (tc) tc.textContent = String(counts.teams !== undefined ? counts.teams : totalTeams);
     var pc = byId("rk-partial-count");
     if (pc) pc.textContent = String(partial);
-    var banner = byId("ranking-sample-banner");
-    if (banner) banner.hidden = !doc.isSample;
   }
 
   function renderAll() {
@@ -423,6 +482,8 @@
   function init() {
     state.lang = currentLang();
 
+    var initialTier = queryParam("tier");
+    if (initialTier === "major" || initialTier === "underground") state.tier = initialTier;
     var initialTab = queryParam("tab");
     if (initialTab !== "teams" && initialTab !== "members") {
       initialTab = (window.location.hash || "").replace(/^#/, "");
@@ -436,6 +497,34 @@
       });
     });
     switchTab(state.tab, true);
+
+    // 전체 / 메이저 / 지하 필터 칩 — 멤버 탭·그룹 합계 탭에 똑같이 걸린다.
+    function syncTierChips() {
+      document.querySelectorAll("[data-rk-tier]").forEach(function (btn) {
+        var on = btn.getAttribute("data-rk-tier") === state.tier;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function setTier(tier, silent) {
+      state.tier = (tier === "major" || tier === "underground") ? tier : "all";
+      syncTierChips();
+      if (state.data) {
+        rebuildTeamSelect();
+        renderMembers();
+        renderTeams();
+        updateDynamicCopy();
+      }
+      if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+        window.OshisteGA4.event("filter_use", { filter_type: "ranking_tier", filter_value: state.tier });
+      }
+    }
+    document.querySelectorAll("[data-rk-tier]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setTier(btn.getAttribute("data-rk-tier"));
+      });
+    });
+    syncTierChips();
 
     var search = byId("rk-search");
     if (search) {
@@ -491,6 +580,9 @@
       STR: STR,
       compactNumber: compactNumber,
       exactNumber: exactNumber,
+      isStale: isStale,
+      tierOf: tierOf,
+      tierAllows: tierAllows,
       switchTab: switchTab
     };
   }

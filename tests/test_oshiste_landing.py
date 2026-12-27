@@ -38,8 +38,9 @@ CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "boar
 # sitemap.xml 순서 — 핵심 페이지(+🌟 이달의 신인 rookies.html) 다음에 SEO 랜딩, 맨 끝에 일본어 전용 OGP 진입 페이지.
 SITEMAP_CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                       "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "rookies.html",
-                      "news.html", "ads.html", "legal.html")
-JA_ENTRY_FILES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html")
+                      "news.html", "ranking.html", "ads.html", "legal.html")
+JA_ENTRY_FILES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html",
+                  "ranking-ja.html")
 ALL_PUBLIC = SITEMAP_CORE_PAGES + LANDING_FILES + JA_ENTRY_FILES
 
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")

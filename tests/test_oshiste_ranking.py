@@ -46,69 +46,116 @@ class MemberFollowersDataTests(unittest.TestCase):
         cls.teams = cls.doc["teams"]
         cls.profiles = json.loads(read("data/idol_team_profiles.json"))
         cls.by_team = {t["name"]: t for t in cls.profiles["teams"] if t.get("name")}
+        cls.total_profiles = sum(len(t.get("memberProfiles") or []) for t in cls.profiles["teams"])
 
-    def test_sample_file_is_marked_as_sample_not_real(self):
+    def test_file_is_real_collected_data_not_sample(self):
         doc = self.doc
         self.assertEqual(doc["schema"], 1)
         self.assertEqual(doc["version"], 1)
-        self.assertIs(doc["isSample"], True)
-        self.assertEqual(doc["note"], "샘플 데이터 — 수집 중")
-        self.assertIn("샘플", doc["note"])
+        self.assertIs(doc["isSample"], False)
+        self.assertEqual(doc["note"], followers.REAL_NOTE)
+        self.assertNotIn("샘플", doc["note"])
         self.assertRegex(doc["checkedAt"], r"^\d{4}-\d{2}-\d{2}$")
+        # 기준 시각은 YYYY-MM-DD HH:MM JST 로 고정 표기
+        self.assertRegex(doc["checkedAtLabel"], r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2} JST$")
+        self.assertRegex(doc["checkedAtLatest"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$")
+        self.assertEqual(doc["checkedAt"], doc["checkedAtLabel"][:10])
+        self.assertEqual(doc["checkedAt"], doc["checkedAtLatest"][:10])
         self.assertRegex(doc["generatedAt"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$")
-        # 목업용 샘플은 20~30명 범위
-        self.assertGreaterEqual(len(self.members), 20)
-        self.assertLessEqual(len(self.members), 30)
-        self.assertGreaterEqual(len(self.teams), 2)
+        # 실제 수집분(1,907/6,854) — 사실값과 카운트가 서로 맞는다
+        self.assertEqual(doc["coverage"]["totalMembers"], 6854)
+        self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
+        self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
         self.assertEqual(doc["counts"]["teams"], len(self.teams))
+        self.assertEqual(doc["counts"]["collected"], doc["coverage"]["collected"])
+        self.assertEqual(doc["counts"]["totalMembers"], doc["coverage"]["totalMembers"])
+        self.assertGreaterEqual(doc["coverage"]["collected"], 1000)
+        self.assertLessEqual(doc["coverage"]["collected"], doc["coverage"]["totalMembers"])
+        self.assertAlmostEqual(doc["coverage"]["ratio"],
+                               round(doc["coverage"]["collected"] / doc["coverage"]["totalMembers"], 4), places=4)
+        # followers null 등 제외 건수는 상태별로만 기록(null 을 0으로 바꾸지 않는다)
+        self.assertIsInstance(doc["coverage"]["excluded"], dict)
+        self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
+        self.assertGreaterEqual(len(self.members), 1000)
+        self.assertGreaterEqual(len(self.teams), 100)
+        # 전체 / 메이저 / 지하 필터용 tier — 확실한 메이저 목록만 major, 나머지는 자동 underground
+        self.assertEqual(doc["tierNote"], followers.TIER_NOTE)
+        self.assertIn("오시스테 자체 기준", doc["tierNote"])
+        self.assertIn("추후 보정", doc["tierNote"])
+        self.assertGreater(doc["tierCounts"]["membersMajor"], 0)
+        self.assertGreater(doc["tierCounts"]["membersUnderground"], doc["tierCounts"]["membersMajor"])
+        self.assertGreater(doc["tierCounts"]["teamsMajor"], 0)
+        self.assertGreater(doc["tierCounts"]["teamsUnderground"], 0)
+        self.assertEqual(doc["tierCounts"]["membersMajor"], sum(1 for m in self.members if m["tier"] == "major"))
+        self.assertEqual(doc["tierCounts"]["membersUnderground"], sum(1 for m in self.members if m["tier"] == "underground"))
+        self.assertEqual(doc["tierCounts"]["teamsMajor"], sum(1 for x in self.teams if x["tier"] == "major"))
+        self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
-    def test_members_have_required_fields_and_real_profile_links(self):
+    def test_members_unique_ranked_and_profile_linked(self):
         ranks = [m["rank"] for m in self.members]
         self.assertEqual(ranks, list(range(1, len(self.members) + 1)))
         followers_seq = [m["followers"] for m in self.members]
         self.assertEqual(followers_seq, sorted(followers_seq, reverse=True))
         handles = [m["handle"] for m in self.members]
-        self.assertEqual(len(handles), len(set(handles)))
+        self.assertEqual(len(handles), len(set(handles)))  # 멤버 탭은 사람(handle) 단위 중복 정리
         for m in self.members:
-            for key in ("name", "nameKo", "team", "handle", "followers", "photo"):
+            for key in ("name", "nameKo", "team", "handle", "followers", "photo", "category"):
                 self.assertIn(key, m, m.get("handle"))
-            self.assertIsInstance(m["followers"], int)
-            self.assertGreater(m["followers"], 0)
+            self.assertIsInstance(m["followers"], int)  # null·문자열이 0으로 바뀌어 들어오지 않는다
+            self.assertGreaterEqual(m["followers"], 0)
             self.assertRegex(m["handle"], r"^[a-z0-9_]{1,30}$")
-            self.assertEqual(m["xUrl"].lower(), "https://x.com/" + m["handle"])
+            self.assertEqual(m["xUrl"], "https://x.com/" + m["handle"])
+            self.assertIn(m["category"], ("major", "underground", None))
+            self.assertIn(m["tier"], ("major", "underground"))
             self.assertIsNone(JA.search(m["nameKo"]), m["nameKo"])
             self.assertIsNone(HANGUL.search(m["handle"]), m["handle"])
             self.assertTrue((ROOT / m["photo"]).exists(), m["photo"])
-            # 팀 프로필이 실제 라이브 데이터에 있고, 그 팀 안에 같은 X 핸들 멤버가 있다.
             team = self.by_team.get(m["team"])
             self.assertIsNotNone(team, m["team"])
             team_handles = {followers.norm_handle(p.get("xUrl")) for p in (team.get("memberProfiles") or [])}
             self.assertIn(m["handle"], team_handles, (m["team"], m["handle"]))
+        # 상위권에 메이저(=LOVE·FRUITS ZIPPER 등)와 지하가 함께 있다 — tier 가 명시 메이저 목록대로 붙는다
+        self.assertIn("=LOVE", {m["team"] for m in self.members[:15]})
+        self.assertEqual({m["tier"] for m in self.members[:15]}, {"major", "underground"})
+        by_team_tier = {m["team"]: m["tier"] for m in self.members}
+        for name in ("=LOVE", "≠ME", "≒JOY", "FRUITS ZIPPER", "CUTIE STREET", "CANDY TUNE", "AKB48", "STU48"):
+            self.assertEqual(by_team_tier[name], "major", name)
+        for name in ("iLiFE!", "i☆Ris", "KAWAII LAB. MATES"):  # 모호한 팀은 억지로 major 에 넣지 않는다
+            self.assertEqual(by_team_tier[name], "underground", name)
 
-    def test_team_sums_follow_partial_rule_and_match_members(self):
+    def test_team_partial_rule_and_aggregation(self):
         self.assertEqual([t["rank"] for t in self.teams], list(range(1, len(self.teams) + 1)))
         sums = [t["followersSum"] for t in self.teams]
         self.assertEqual(sums, sorted(sums, reverse=True))
         members_by_team = {}
         for m in self.members:
             members_by_team.setdefault(m["teamKey"], []).append(m)
+        total_counted = 0
         for t in self.teams:
             for key in ("name", "photo", "followersSum", "memberCount", "countedMembers",
-                        "partial", "officialX", "officialXFollowers"):
+                        "partial", "officialX", "officialXFollowers", "category", "tier"):
                 self.assertIn(key, t, t["name"])
             rows = members_by_team.get(t["teamKey"], [])
-            self.assertEqual(t["countedMembers"], len(rows), t["name"])
-            self.assertEqual(t["followersSum"], sum(m["followers"] for m in rows), t["name"])
+            self.assertIsInstance(t["followersSum"], int)
+            self.assertGreaterEqual(t["followersSum"], 0)
+            self.assertGreaterEqual(t["countedMembers"], len(rows), t["name"])
             self.assertGreaterEqual(t["memberCount"], t["countedMembers"], t["name"])
             self.assertEqual(t["partial"], t["countedMembers"] < t["memberCount"], t["name"])
-            # 프로필의 전체 인원수와 일치(적어도 counted 보다 작지 않음)
+            # 대표 팀으로 표시된 멤버 합계는 팀 합계 이하(두 팀 등록 멤버는 합계에 양쪽 다 들어감)
+            self.assertGreaterEqual(t["followersSum"], sum(m["followers"] for m in rows), t["name"])
+            self.assertIn(t["category"], ("major", "underground", None))
+            self.assertIn(t["tier"], ("major", "underground"))
             prof = self.by_team[t["name"]]
             total = prof.get("memberCount") or len(prof.get("members") or []) or len(prof.get("memberProfiles") or [])
             self.assertEqual(t["memberCount"], max(total, len(prof.get("memberProfiles") or [])), t["name"])
             if t["officialX"] is not None:
                 self.assertRegex(t["officialX"], r"^https://x\.com/")
             self.assertIsNone(t["officialXFollowers"])  # 아직 공식 X 팔로워 수집값 없음(null)
+            total_counted += t["countedMembers"]
+        # 각 수집 행은 한 팀 버킷에만 들어가고, 중복 정리된 멤버 수보다는 많거나 같다
+        self.assertLessEqual(total_counted, self.doc["coverage"]["collected"])
+        self.assertGreaterEqual(total_counted, self.doc["counts"]["members"])
         # 두 표시 규칙(전체 집계·일부 집계)을 모두 보여 준다.
         self.assertGreaterEqual(sum(1 for t in self.teams if t["partial"]), 1)
         self.assertGreaterEqual(sum(1 for t in self.teams if not t["partial"]), 1)
@@ -116,7 +163,15 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(self.doc["counts"]["fullTeams"], sum(1 for t in self.teams if not t["partial"]))
 
     def test_public_safety_clean(self):
-        self.assertEqual(idol.public_safety_violations(read("data/idol_member_followers.json")), [])
+        # rank·followers 같은 숫자 필드는 평가 대상에서 빼고(702·802 처럼 호실 번호 패턴과 겹치므로),
+        # 이름·팀명·핸들·사진 경로 같은 문자열에 호실 번호·iCal 흔적이 없는지만 본다.
+        raw = read("data/idol_member_followers.json")
+        masked = re.sub(
+            r'"(rank|followers|followersSum|memberCount|countedMembers|officialXFollowers|collected|'
+            r'uniqueMembers|totalMembers|ratio|quarantined|previous|current|deltaPct|partialTeams|'
+            r'fullTeams|members|teams|schema|version)":\s*-?[0-9.]+',
+            r'"\1": 0', raw)
+        self.assertEqual(idol.public_safety_violations(masked), [])
 
 
 class SyncScriptTests(unittest.TestCase):
@@ -170,6 +225,8 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(stats["unmatched"], 1)
         self.assertEqual(stats["duplicates"], 1)
         self.assertEqual(stats["matched"], 5)
+        self.assertEqual(stats["quarantined"], 0)
+        self.assertEqual(stats["excluded"], {"null": 2})  # N/A·음수는 null 로 0 처리 없이 제외
 
         by_handle = {m["handle"]: m for m in doc["members"]}
         self.assertEqual(by_handle["aa1"]["followers"], 1500)
@@ -194,17 +251,37 @@ class SyncScriptTests(unittest.TestCase):
         self.assertIs(teams["BETA"]["partial"], True)
         self.assertEqual(teams["BETA"]["officialX"], "https://x.com/beta_social")  # 팀 소셜에서 보완
         self.assertEqual([t["name"] for t in doc["teams"]], ["ALPHA", "BETA"])
-        self.assertEqual(doc["counts"], {"members": 5, "teams": 2, "partialTeams": 1, "fullTeams": 1})
+        self.assertEqual(doc["counts"], {"members": 5, "teams": 2, "partialTeams": 1, "fullTeams": 1,
+                                         "collected": 6, "totalMembers": 6, "quarantined": 0})
+        # 수집 커버리지 · 기준 시각 라벨
+        self.assertEqual(doc["coverage"]["collected"], 6)       # 유효 수집 행(중복 행 포함)
+        self.assertEqual(doc["coverage"]["uniqueMembers"], 5)   # 중복 정리된 멤버
+        self.assertEqual(doc["coverage"]["totalMembers"], 6)    # 프로필 전체 멤버(3+2+1)
+        self.assertEqual(doc["quarantine"], [])
 
-    def test_duplicate_handle_picks_matching_team_member(self):
+    def test_duplicate_handle_two_teams_counts_both_team_sums_but_one_member_row(self):
+        # 같은 멤버가 두 팀에 등록된 경우(실측 데이터의 중복 핸들 10명과 같은 상황)
         profiles = {"teams": [{"name": "T1", "memberCount": 1, "members": ["X"], "memberProfiles": [
             {"name": "X", "nameKo": "엑스", "xUrl": "https://x.com/shared"}]},
             {"name": "T2", "memberCount": 1, "members": ["Y"], "memberProfiles": [
                 {"name": "Y", "nameKo": "와이", "xUrl": "https://x.com/shared"}]}]}
-        doc, _ = followers.build_document(profiles, {}, [
-            {"handle": "shared", "followers": 100, "team": "T2"}], "2026-12-28", NOW)
+        doc, stats = followers.build_document(profiles, {}, [
+            {"handle": "shared", "followers": 100, "team": "T1", "checkedAt": "2026-12-28T05:13:00+09:00"},
+            {"handle": "shared", "followers": 100, "team": "T2", "checkedAt": "2026-12-28T05:14:00+09:00"},
+        ], "2026-12-28", NOW)
+        # 멤버 랭킹은 한 줄(중복 정리)
         self.assertEqual(len(doc["members"]), 1)
-        self.assertEqual(doc["members"][0]["team"], "T2")
+        self.assertEqual(doc["members"][0]["handle"], "shared")
+        self.assertEqual(doc["coverage"]["collected"], 2)
+        self.assertEqual(doc["coverage"]["uniqueMembers"], 1)
+        self.assertEqual(stats["duplicates"], 1)
+        # 그룹 합계는 두 팀 모두에 이 멤버의 팔로워가 들어간다
+        teams = {t["name"]: t for t in doc["teams"]}
+        self.assertEqual(set(teams), {"T1", "T2"})
+        for name in ("T1", "T2"):
+            self.assertEqual(teams[name]["followersSum"], 100, name)
+            self.assertEqual(teams[name]["countedMembers"], 1, name)
+            self.assertIs(teams[name]["partial"], False, name)
 
     def test_parse_followers_formats(self):
         self.assertEqual(followers.parse_followers("12.3万"), 123000)
@@ -217,6 +294,32 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(followers.norm_handle("https://x.com/@Some_One/"), "some_one")
         self.assertEqual(followers.norm_handle("@Some_One"), "some_one")
         self.assertEqual(followers.norm_handle("https://x.com/Someone/status/123"), "someone")
+
+    def test_tier_tagging_explicit_major_list_only(self):
+        self.assertEqual(followers.tier_of("=LOVE"), "major")
+        self.assertEqual(followers.tier_of("FRUITS ZIPPER"), "major")
+        self.assertEqual(followers.tier_of("AKB48"), "major")
+        self.assertEqual(followers.tier_of("사쿠라자카46 (櫻坂46)"), "major")
+        self.assertEqual(followers.tier_of("Juice=Juice"), "major")
+        self.assertEqual(followers.tier_of("iLiFE!"), "underground")         # 목록에 없으면 자동 지하
+        self.assertEqual(followers.tier_of("KAWAII LAB. MATES"), "underground")
+        self.assertEqual(followers.tier_of("어떤 지하 팀"), "underground")
+        profiles = {"teams": [
+            {"name": "=LOVE", "memberCount": 1, "members": ["M"], "memberProfiles": [
+                {"name": "M", "nameKo": "엠", "xUrl": "https://x.com/mm1"}]},
+            {"name": "LOCAL IDOL", "memberCount": 1, "members": ["L"], "memberProfiles": [
+                {"name": "L", "nameKo": "엘", "xUrl": "https://x.com/ll1"}]}]}
+        doc, _ = followers.build_document(profiles, {}, [
+            {"handle": "mm1", "followers": 1000}, {"handle": "ll1", "followers": 500}], "2026-12-28", NOW)
+        teams = {x["name"]: x for x in doc["teams"]}
+        self.assertEqual(teams["=LOVE"]["tier"], "major")
+        self.assertEqual(teams["LOCAL IDOL"]["tier"], "underground")
+        members = {m["handle"]: m for m in doc["members"]}
+        self.assertEqual(members["mm1"]["tier"], "major")
+        self.assertEqual(members["ll1"]["tier"], "underground")
+        self.assertEqual(doc["tierCounts"], {"membersMajor": 1, "membersUnderground": 1,
+                                             "teamsMajor": 1, "teamsUnderground": 1})
+        self.assertEqual(doc["tierNote"], followers.TIER_NOTE)
 
     def test_sample_builder_on_live_profiles_marks_sample(self):
         profiles = json.loads(read("data/idol_team_profiles.json"))
@@ -233,12 +336,62 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(doc, doc2)
 
     def test_promote_html_flips_robots_only_for_real_data(self):
-        html = read("ranking.html")
-        self.assertIn('<meta name="robots" content="noindex,follow">', html)
+        html = '<meta name="robots" content="noindex,follow">'
         self.assertEqual(followers.promote_html(html, True), html)
         promoted = followers.promote_html(html, False)
         self.assertIn('<meta name="robots" content="index,follow">', promoted)
         self.assertNotIn("noindex", promoted)
+        # 현재 ranking.html 은 실제 데이터 배포 상태 = index,follow
+        self.assertIn('<meta name="robots" content="index,follow">', read("ranking.html"))
+
+    def test_null_followers_never_turn_into_zero_and_status_is_recorded(self):
+        results = [
+            {"handle": "aa1", "followers": None, "status": "protected"},
+            {"handle": "aa2", "followers": None, "status": "suspended"},
+            {"handle": "aa3", "followers": None, "status": "not_found"},
+            {"handle": "bb1", "followers": None},
+            {"handle": "bb2", "followers": 0},  # 실제로 0 이라는 숫자가 온 경우는 숫자 그대로(별도 처리)
+        ]
+        doc, stats = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW)
+        self.assertEqual(stats["excluded"], {"protected": 1, "suspended": 1, "not_found": 1, "null": 1})
+        self.assertEqual([m["handle"] for m in doc["members"]], ["bb2"])
+        self.assertEqual(doc["members"][0]["followers"], 0)
+        # null 이었던 계정은 랭킹·그룹 합계 어디에도 0 으로 들어가지 않는다
+        self.assertNotIn("aa1", [m["handle"] for m in doc["members"]])
+        teams = {t["name"]: t for t in doc["teams"]}
+        self.assertEqual(set(teams), {"BETA"})
+        self.assertEqual(teams["BETA"]["countedMembers"], 1)
+        self.assertEqual(teams["BETA"]["followersSum"], 0)
+
+    def test_quarantine_guard_holds_sudden_jumps(self):
+        self.assertFalse(followers.is_quarantine(1200, 1000))      # +20% 통과
+        self.assertFalse(followers.is_quarantine(1300, 1000))      # +30% 경계 통과
+        self.assertTrue(followers.is_quarantine(1301, 1000))       # +30.1% 보류
+        self.assertTrue(followers.is_quarantine(699, 1000))        # -30.1% 보류
+        self.assertTrue(followers.is_quarantine(6001, 1000))       # +5,001명 보류
+        self.assertTrue(followers.is_quarantine(26000, 20000))     # 비율 30%·절대 +6,000명 보류
+        self.assertFalse(followers.is_quarantine(25000, 20000))    # +25%, +5,000명 경계 통과
+        self.assertFalse(followers.is_quarantine(500, None))       # 직전 값 없음 → 비교 안 함
+        prev_doc = {"isSample": False, "members": [{"handle": "aa1", "followers": 1000}]}
+        results = [
+            {"handle": "aa1", "followers": 5000},   # +400% → 보류
+            {"handle": "aa2", "followers": 23000},  # 직전 값 없음 → 통과
+        ]
+        doc, stats = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW, prev_doc=prev_doc)
+        self.assertEqual(stats["quarantined"], 1)
+        self.assertEqual(doc["counts"]["quarantined"], 1)
+        self.assertEqual(doc["quarantine"][0]["handle"], "aa1")
+        self.assertEqual(doc["quarantine"][0]["previous"], 1000)
+        self.assertEqual(doc["quarantine"][0]["current"], 5000)
+        self.assertEqual([m["handle"] for m in doc["members"]], ["aa2"])
+        self.assertEqual(sum(t["countedMembers"] for t in doc["teams"]), 1)
+        # 가드는 끌 수 있다(명시적으로 넘긴 경우)
+        doc2, stats2 = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW,
+                                                prev_doc=prev_doc, quarantine_enabled=False)
+        self.assertEqual(stats2["quarantined"], 0)
+        self.assertEqual(len(doc2["members"]), 2)
+        # 샘플 스냅샷은 비교 대상으로 쓰지 않는다
+        self.assertEqual(followers.prev_follower_map({"isSample": True, "members": [{"handle": "aa1", "followers": 1000}]}), {})
 
     def test_cli_reads_result_files_and_writes_output(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -274,7 +427,24 @@ class SyncScriptTests(unittest.TestCase):
             self.assertEqual(followers.main([
                 "--results", str(tmp_path / "empty"), "--profiles", str(profiles_path),
                 "--out", str(out_path)],), 2)
-            self.assertIn('<meta name="robots" content="noindex,follow">', read("ranking.html"))
+            self.assertIn('<meta name="robots" content="index,follow">', read("ranking.html"))
+            # 직전 스냅샷 대비 급변이면 CLI 도 자동 보류한다
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            for m in prev["members"]:
+                if m["handle"] == "aa1":
+                    m["followers"] = 100
+            out_path.write_text(json.dumps(prev, ensure_ascii=False), encoding="utf-8")
+            (tmp_path / "result_jump.json").write_text(json.dumps([
+                {"handle": "aa1", "followers": 5000, "checkedAt": "2026-12-28"},
+                {"handle": "aa2", "followers": 3333, "checkedAt": "2026-12-28"}]), encoding="utf-8")
+            self.assertEqual(followers.main([
+                "--results", str(tmp_path / "result_jump.json"), "--profiles", str(profiles_path),
+                "--team-social", str(tmp_path / "none.json"), "--out", str(out_path),
+                "--html", str(html_path), "--now", "2026-12-28T05:30:00+09:00"]), 0)
+            jumped = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(jumped["counts"]["quarantined"], 1)
+            self.assertEqual([q["handle"] for q in jumped["quarantine"]], ["aa1"])
+            self.assertNotIn("aa1", [m["handle"] for m in jumped["members"]])
 
 
 class RankingPageTests(unittest.TestCase):
@@ -296,31 +466,44 @@ class RankingPageTests(unittest.TestCase):
         for v in ja:
             self.assertFalse(HANGUL.search(v), v)
 
-    def test_required_tabs_regions_and_sample_banner(self):
+    def test_required_tabs_regions_and_status_banner(self):
         for needle in ('id="rk-panel-members"', 'id="rk-panel-teams"', 'id="rk-member-list"',
                        'id="rk-team-list"', 'id="rk-search"', 'id="rk-team-filter"',
                        'id="rk-member-result"', 'id="rk-team-result"', 'id="rk-member-empty"',
                        'id="rk-team-empty"', 'id="lang-toggle"', 'id="loading"',
                        'id="load-error"', 'id="retry-btn"', 'id="rk-checked-at"',
                        'id="rk-member-count"', 'id="rk-team-count"', 'id="rk-partial-count"',
-                       'id="ranking-sample-banner"', 'id="rk-asof"',
+                       'id="ranking-status-banner"', 'id="rk-asof"', 'id="rk-stale-badge"',
                        'data-rk-tab="members"', 'data-rk-tab="teams"', 'role="tablist"',
                        'role="tab"', 'role="tabpanel"', 'aria-selected="true"', 'aria-selected="false"',
-                       'aria-current="page"', 'data-page="ranking.html"'):
+                       'aria-current="page"', 'data-page="ranking.html"',
+                       # 전체 / 메이저 / 지하 필터 칩 + 분류 기준 안내
+                       'data-rk-tier="all"', 'data-rk-tier="major"', 'data-rk-tier="underground"',
+                       'aria-pressed="true"', 'class="rk-tier-chips"', 'class="rk-tier-note"'):
             self.assertIn(needle, self.html, needle)
-        # 샘플 표시는 화면에 눈에 보이게(숨김 아님) + 문구
-        banner = self.html.split('id="ranking-sample-banner"', 1)[1].split(">", 1)[1]
-        self.assertNotIn("hidden", self.html.split('id="ranking-sample-banner"', 1)[1].split(">", 1)[0])
-        self.assertIn("샘플 데이터 — 수집 중", banner)
-        self.assertIn("실제 수치가 아닙니다", banner)
-        # 탭 이름 · 집계 시점 · 하단 참고값 안내
+        # 상단 안내는 가짜 샘플 문구가 아니라 사실 표기(집계 중 · 기준 시각은 JS 가 데이터에서 채운다)
+        self.assertNotIn("샘플 데이터", self.html)
+        self.assertNotIn("실제 수치가 아닙니다", self.html)
+        self.assertIn("📊 집계 중 · 팔로워 수는 수집 시점 기준", self.html)
+        self.assertIn("📊 集計中・フォロワー数は収集時点基準", self.html)
+        # 기준 시각은 YYYY-MM-DD HH:MM JST 형식으로 상단에 고정 표기
+        self.assertIn("집계 시점: 2026-12-28 05:16 JST", self.html)
+        self.assertIn("集計時点: 2026-12-28 05:16 JST", self.html)
+        # 7일 이상 지나면 보이는 오래됨 배지(기본 숨김)
+        self.assertIn('id="rk-stale-badge" hidden data-ko="오래됨" data-ja="更新が古い"', self.html)
+        # 탭 이름 · 하단 참고값 안내
         self.assertIn("data-ko=\"👤 멤버 랭킹\" data-ja=\"👤 メンバーランキング\"", self.html)
         self.assertIn("data-ko=\"👥 그룹 합계 랭킹\" data-ja=\"👥 グループ合計ランキング\"", self.html)
-        self.assertIn("집계 시점: 2026-12-28", self.html)
         self.assertIn("데이터는 참고값입니다", self.html)
         self.assertIn("データは参考値です", self.html)
         self.assertIn("일부 집계", self.html)
         self.assertIn("一部集計", self.html)
+        # 필터 칩 문구(한/일)와 분류 기준 안내 문구
+        self.assertIn('data-rk-tier="all" aria-pressed="true" data-ko="전체" data-ja="すべて">전체</button>', self.html)
+        self.assertIn('data-rk-tier="major" aria-pressed="false" data-ko="메이저" data-ja="メジャー">메이저</button>', self.html)
+        self.assertIn('data-rk-tier="underground" aria-pressed="false" data-ko="지하" data-ja="地下">지하</button>', self.html)
+        self.assertIn("메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있어요", self.html)
+        self.assertIn("メジャー分類の基準は推しステ独自の基準で、今後見直す場合があります", self.html)
 
     def test_nav_and_footer_links(self):
         hero = self.html.split('class="hero-meta"', 1)[1].split("</div>", 1)[0]
@@ -353,8 +536,8 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="alternate" hreflang="ko" href="https://oshiste.com/ranking.html">', head)
         self.assertIn('<link rel="alternate" hreflang="ja" href="https://oshiste.com/ranking-ja.html">', head)
         self.assertIn('<link rel="alternate" hreflang="x-default" href="https://oshiste.com/ranking.html">', head)
-        # 샘플 데이터 동안은 검색 색인을 막는다(실제 데이터가 들어오면 sync 스크립트가 index 로 바꾼다).
-        self.assertEqual(meta(head, "name", "robots"), "noindex,follow")
+        # 실제 수집 데이터가 반영된 상태 — 검색 색인 허용(샘플 동안은 sync 스크립트가 noindex 로 둔다)
+        self.assertEqual(meta(head, "name", "robots"), "index,follow")
         self.assertIn('<meta name="color-scheme" content="dark light">', head)
         self.assertIn("G-G7CJCNWMYN", head)
         self.assertEqual(head.count("G-G7CJCNWMYN"), 2)  # script src + gtag('config')
@@ -380,8 +563,10 @@ class RankingPageTests(unittest.TestCase):
         self.assertEqual(crumb["itemListElement"][0]["item"], "https://oshiste.com/idol-stay.html")
         self.assertEqual(crumb["itemListElement"][1]["item"], "https://oshiste.com/ranking.html")
         self.assertNotIn("followers", blocks[0].lower())
-        for value in ("954423", "954,423", "412430", "412,430"):
-            self.assertNotIn(value, blocks[0])
+        real = json.loads(read("data/idol_member_followers.json"))
+        top = real["members"][0]["followers"]
+        self.assertNotIn(str(top), blocks[0])
+        self.assertNotIn("{:,}".format(top), blocks[0])
         # 샘플 숫자가 JSON-LD 에 새지 않도록 문자열이 정밀하게 한국어만 포함하는지 확인
         def walk_str(obj):
             if isinstance(obj, dict):
@@ -415,8 +600,17 @@ class RankingPageTests(unittest.TestCase):
         for needle in ("filteredMembers", "rk-team-filter", "rk-search", "data-rk-tab",
                        "rk-member-list", "rk-team-list", "isSample", "checkedAt",
                        "일부 집계", "一部集計", "공식 X", "公式X", "handle", "teamKey",
-                       "localStorage", "OshisteGA4", "idol-stay.html?team=",
-                       "target=\"_blank\"", "rel=\"noopener noreferrer\""):
+                       "OshisteGA4", "idol-stay.html?team=",
+                       "target=\"_blank\"", "rel=\"noopener noreferrer\"",
+                       # 기준 시각 고정 표기 · 7일 이상 오래됨 배지
+                       "checkedAtLabel", "rk-stale-badge", "STALE_DAYS = 7", "isStale",
+                       # 수집 커버리지 사실 표기
+                       "coverage", "ranking-status-banner", "statusDone",
+                       # null/paused 계정 제외(0 으로 바꾸지 않음) · 상태값 확장
+                       "followers === null", "protected", "suspended", "not_found",
+                       # 전체 / 메이저 / 지하 필터 — 두 탭 공통, 필터 결과 기준 재랭킹
+                       "tierAllows", "tierOf", "data-rk-tier", "data-tier", "ranking_tier",
+                       "i + 1", "syncTierChips", "setTier", "major", "underground"):
             self.assertIn(needle, self.js, needle)
         self.assertIn('suffix: "만"', self.js)
         self.assertIn('suffix: "万"', self.js)
@@ -442,12 +636,19 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn("ヒラギノ丸ゴ ProN", self.landing_css)
         for color in ("#FFFDFB", "#F2789B", "#A8E6CF"):
             self.assertIn(color, self.landing_css)
+        # 필터 칩(전체/메이저/지하)도 모바일 44px 이상
+        chip_rule = re.search(r"\.rk-tier-chip\s*\{([^}]*)\}", self.css, re.S).group(1)
+        chip_heights = [int(x) for x in re.findall(r"(?:min-height|height)\s*:\s*(\d+)px", chip_rule)]
+        self.assertTrue(chip_heights and all(h >= 44 for h in chip_heights), chip_heights)
+        for cls in (".rk-tier-chips", ".rk-tier-chip", ".rk-tier-chip.active", ".rk-tier-note"):
+            self.assertIn(cls, self.css, cls)
         # JA 탭 글자가 넘치지 않도록 언어별 크기 조정이 있다
         self.assertIn('html[data-lang="ja"] .rk-tab', self.css)
         # 순위 행·배지 스타일
         for cls in (".rank-list", ".rank-row", ".rank-no", ".rank-ava", ".rank-name",
                     ".rank-team", ".rank-badge.partial", ".rank-badge.full", ".rank-count",
-                    ".rank-exact", ".rk-sample-banner", ".rk-asof", ".rk-controls", ".rk-search"):
+                    ".rank-exact", ".rk-status-banner", ".rk-asof", ".rk-stale-badge",
+                    ".rk-controls", ".rk-search"):
             self.assertIn(cls, self.css, cls)
 
     def test_ja_stub_entry_is_japanese_only_and_redirects(self):
@@ -501,6 +702,21 @@ class RankingNavTests(unittest.TestCase):
         robots = read("robots.txt")
         self.assertIn("Allow: /ranking.html", robots)
         self.assertIn("Allow: /ranking-ja.html", robots)
+
+    def test_sitemap_includes_ranking_and_lastmod_follows_data(self):
+        import xml.etree.ElementTree as ET
+        import oshiste_sitemap as sitemap
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        root = ET.fromstring(read("sitemap.xml"))
+        urls = root.findall("sm:url", ns)
+        locs = [u.findtext("sm:loc", namespaces=ns) for u in urls]
+        self.assertIn("https://oshiste.com/ranking.html", locs)
+        self.assertIn("https://oshiste.com/ranking-ja.html", locs)
+        pairs = dict(sitemap.DATA_DRIVEN_PAGES)
+        self.assertEqual(pairs.get("ranking.html"), str(ROOT / "data" / "idol_member_followers.json"))
+        last = sitemap.data_lastmod_dates()[("ranking.html")]
+        block = next(u for u in urls if u.findtext("sm:loc", namespaces=ns) == "https://oshiste.com/ranking.html")
+        self.assertEqual(block.findtext("sm:lastmod", namespaces=ns), last)
 
 
 if __name__ == "__main__":

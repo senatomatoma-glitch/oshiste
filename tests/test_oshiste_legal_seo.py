@@ -16,14 +16,15 @@ import sync_idol_stay as idol  # noqa: E402
 BASE = "https://oshiste.com/"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                 "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html",
-                "rookies.html", "news.html", "ads.html", "legal.html",
+                "rookies.html", "news.html", "ranking.html", "ads.html", "legal.html",
                 # SEO 키워드 랜딩 — 장르(1순위) → 지역(2순위) → 오늘/주말 (sitemap 순서와 동일)
                 "osaka-kpop.html", "osaka-jidol.html", "osaka-chika-idol.html",
                 "osaka-artist.html", "osaka-oshi.html",
                 "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html", "amemura-beyond.html",
                 "osaka-today.html")
 # sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 페이지 5장 (osaka-today-ja 는 기존부터 있던 것).
-JA_ENTRY_PAGES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html")
+JA_ENTRY_PAGES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html",
+                  "ranking-ja.html")
 SITEMAP_PAGES = PUBLIC_PAGES + JA_ENTRY_PAGES
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
