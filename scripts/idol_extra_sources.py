@@ -1085,6 +1085,11 @@ def _ticketdive_url(ev: dict) -> str:
 
 
 # --------------------------------------------------------------------------- TIGET
+# TIGET 카드의 場所(도도부현) → 권역. 도쿄는 東京都 + 도쿄 권역(가나가와·사이타마·치바).
+TIGET_PLACE_REGION = {"大阪府": "osaka", "兵庫県": "kobe", "東京都": "tokyo",
+                      "神奈川県": "tokyo", "埼玉県": "tokyo", "千葉県": "tokyo"}
+
+
 def parse_tiget_list(text: str, today: datetime.date, horizon: int, regions=("osaka", "kobe")) -> list:
     """tiget.net/events?q[words]=… 카드(서버 렌더 HTML) → rec 목록(회장은 상세에서 채움)."""
     out = []
@@ -1106,9 +1111,13 @@ def parse_tiget_list(text: str, today: datetime.date, horizon: int, regions=("os
             d = datetime.date(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)))
             if d < today or d > last:
                 continue
-            if place and place not in ("大阪府", "兵庫県"):
-                continue
-            region = "kobe" if place == "兵庫県" else ("osaka" if place == "大阪府" else classify_region_local(title + " " + perf))
+            if place:
+                # 도쿄 확장(2026-12-27): 東京都(+가나가와·사이타마·치바 = 도쿄 권역)도 받는다.
+                if place not in TIGET_PLACE_REGION:
+                    continue
+                region = TIGET_PLACE_REGION[place]
+            else:
+                region = classify_region_local(title + " " + perf)
             if regions and region not in regions:
                 continue
             out.append({
@@ -1484,10 +1493,22 @@ def parse_kobe_world(text: str, y: int, m: int) -> list:
 
 
 # --------------------------------------------------------------------------- region helper
+# 도쿄 확장(2026-12-27): 간사이 규칙 뒤에 이어지는 도쿄 권역 규칙 — 도쿄 23구·요코하마·사이타마·치바.
+# 로마자 회장명(SHIBUYA DESEO·Zirco Tokyo·Spotify O-EAST 등)도 도쿄로 잡는다.
 _REGION_RULES = (
     ("kobe", re.compile(r"神戸|三宮|元町|灘区|六甲|ポートアイランド|芦屋|西宮|尼崎")),
     ("osaka", re.compile(r"大阪|梅田|心斎橋|難波|なんば|アメ村|アメリカ村|堺|天王寺|本町|中崎|江坂|北堀江|京セラ|枚方|東大阪|阿倍野|西九条|弁天町|福島|十三|淡路|大正|南堀江|日本橋|恵美須|動物園前|天下茶屋|吹田|豊中|谷町|長堀|四ツ橋|淀屋橋|天満|扇町|ドーム前|守口|門真|八尾|高槻|茨木|寝屋川|交野|堺筋|OSAKA|Namba|Bayside|SUNHALL|amHALL|Panhead|CLAPPER|SHOVEL|VARON|Zeela|BANGBOO|SOMALI|CONPASS|ODYSSEY")),
-    ("tokyo", re.compile(r"東京|渋谷|新宿|池袋|下北沢|秋葉原|上野|品川|代官山|中野|高円寺|吉祥寺|横浜|川崎|幕張")),
+    ("tokyo", re.compile(
+        r"東京|渋谷|新宿|池袋|下北沢|秋葉原|上野|品川|代官山|中野|高円寺|吉祥寺|横浜|川崎|幕張|"
+        r"恵比寿|五反田|六本木|目黒|赤坂|神田|水道橋|後楽園|高田馬場|新大久保|代々木|原宿|表参道|青山|"
+        r"麻布|広尾|大崎|田町|浜松町|新橋|有楽町|銀座|御徒町|鶯谷|日暮里|田端|駒込|巣鴨|大塚|北千住|赤羽|"
+        r"王子|板橋|練馬|阿佐ヶ谷|荻窪|三軒茶屋|初台|幡ヶ谷|笹塚|経堂|豪徳寺|自由が丘|田園調布|大井町|大森|"
+        r"蒲田|平和島|白金高輪|高輪|市ヶ谷|飯田橋|九段下|神保町|御茶ノ水|四ツ谷|目白|要町|千川|両国|錦糸町|"
+        r"浅草|押上|蔵前|有明|豊洲|お台場|新横浜|桜木町|関内|武蔵小杉|溝の口|二子玉川|大宮|浦和|さいたま|"
+        r"船橋|千葉|所沢|町田|八王子|立川|調布|府中|国分寺|三鷹|武蔵野|"
+        r"(?i:shibuya|shinjuku|ikebukuro|akihabara|shimokitazawa|ebisu|gotanda|roppongi|meguro|shinagawa|"
+        r"ueno|nakano|koenji|kichijoji|yokohama|kawasaki|makuhari|tokyo|o-east|o-west|o-crest|o-nest|"
+        r"zirco|creato|deseo|re:?\s?voice|harevutai|twinbox|duo music exchange|selene)")),
 )
 
 
@@ -1510,12 +1531,18 @@ LP_SEARCH_URL = ("https://livepocket.jp/event/search?l_cat=%s&pref=%s&sort=1&pag
 # 주의: word 검색은 pref 지정이 무시돼 다른 도도시가 섎이는 경우가 있어 수집 때 venuePrefecture 를 대조한다.
 LP_WORD_SEARCH_URL = ("https://livepocket.jp/event/search?l_cat=%s&word=%s&pref=%s&sort=1&page=1")
 LP_CATEGORY = "ファン・アイドル"
-LP_PREFS = (("大阪府", "osaka"), ("兵庫県", "kobe"), ("京都府", "other"))
+LP_PREFS = (("大阪府", "osaka"), ("兵庫県", "kobe"), ("京都府", "other"), ("東京都", "tokyo"))
 LP_PAGE_SIZE = 20
 LP_MAX_PAGES = 12
+# 도쿄는 ファン・アイドル 1,058건(53페이지)이라 오늘 날짜까지 내려가는 데 ~45페이지가 필요하다(2026-12-27 실측).
+LP_MAX_PAGES_TOKYO = 48
 LP_DETAIL_BUDGET = 60
+# 도쿄 상세(가격·개장/개연 시각) — 오사카 예산과 따로 잡아 오사카가 밀리지 않게 한다.
+# 15분 job timeout 예산 때문에 20건으로 묶는다(24h 캐시로 매 회차 천천히 촘촘해짐).
+LP_DETAIL_BUDGET_TOKYO = 20
 LP_CACHE_REL = os.path.join("data", "idol_livepocket_cache.json")
-_LP_PREF_REGION = {"大阪府": "osaka", "兵庫県": "kobe", "京都府": "other"}
+_LP_PREF_REGION = {"大阪府": "osaka", "兵庫県": "kobe", "京都府": "other",
+                   "東京都": "tokyo", "神奈川県": "tokyo", "埼玉県": "tokyo", "千葉県": "tokyo"}
 _LP_LIVE_KW = re.compile(
     r"ライブ|LIVE|Live|live|公演|ワンマン|ONE[-\s]?MAN|生誕|BIRTHDAY|バースデー|対バン|フェス|ふぇす|"
     r"フェスティバル|FES|定期公演|リリースイベント|ミニライブ|お披露目|卒業|単独|ツアー|TOUR|"
@@ -1590,9 +1617,13 @@ def _lp_card_records(text: str) -> list:
             vm = re.search(r'<span class="event-card__place">会場</span>(.*?)</p>', blk, re.S)
             vtxt = _clean(vm.group(1)) if vm else ""
             pref = ""
-            pm = re.search(r"[（(](大阪府|京都府|兵庫県)[）)]\s*$", vtxt)
-            if pm:
-                pref = pm.group(1)
+            # 도도부현 표기 — 도쿄 카드에는 'BAZZ Live 渋谷 (東京都)（東京都）'처럼 괄호가 겹쳐 붙는다.
+            # 목록 밖의 도(愛知県 등)도 pref 로 잡아 두어야 요청 권역(tokyo)으로 잘못 물리지 않는다.
+            for _ in range(2):
+                pm = re.search(r"[（(]([^\s（）()]{1,4}?(?:都|道|府|県))[）)]\s*$", vtxt)
+                if not pm:
+                    break
+                pref = pref or pm.group(1)
                 vtxt = vtxt[:pm.start()].strip()
             cm = re.search(r'<span class="event-card__cast">出演者</span>(.*?)</p>', blk, re.S)
             lineup = [x.strip() for x in _clean(cm.group(1)).split(" / ") if x.strip()] if cm else []
@@ -1615,7 +1646,12 @@ def parse_livepocket_search(text: str, today: datetime.date, horizon: int,
         d = c.get("date") or ""
         if not d or d < today.isoformat() or d > last:
             continue
-        preg = _LP_PREF_REGION.get(c.get("pref") or "") or region or "other"
+        # 요청한 도도부현 pref 가 카드에 적혀 있으면 그 값으로 권역을 정한다(愛知県 등 다른 도는 other → regions 밖).
+        # pref 표기가 없는 카드만 요청 권역(region)으로 물려준다.
+        if c.get("pref"):
+            preg = _LP_PREF_REGION.get(c.get("pref") or "", "other")
+        else:
+            preg = region or "other"
         out.append({
             "source": "livepocket",
             "date": d,
@@ -1638,6 +1674,82 @@ def livepocket_page_state(text: str) -> tuple:
     cards = _lp_card_records(text)
     dates = [c["date"] for c in cards if c.get("date")]
     return len(cards), (min(dates) if dates else "")
+
+
+def collect_livepocket_tokyo(pref: str, today: datetime.date, long_horizon: int,
+                             st: dict, matcher: dict) -> list:
+    """LivePocket 도쿄(pref=東京都) ファン・アイドル 검색 — sort=1 은 *먼 날짜 → 가까운 날짜* 라
+    도쿄(1,058건 · 53페이지)은 1페이지가 2027-11, 오늘 날짜는 ~45페이지다(2026-12-27 실측).
+
+    앞에서부터 48페이지를 다 읽으면 ~90초가 들지만, 지평선(오늘~오늘+long_horizon일) 안 카드는
+    페이지 36~46 구간에만 있다. 이진 탐색(≤6회)으로 '가장 이른 카드가 지평선 안으로 들어오는
+    첫 페이지'를 찾아 거기서부터 오늘 날짜에 닿을 때까지만 읽는다(요청 ~17회).
+    """
+    import urllib.parse as _up
+    last_iso = (today + datetime.timedelta(days=long_horizon)).isoformat()
+    today_iso = today.isoformat()
+    out = []
+
+    def _fetch(page):
+        """(text|None, error_name|None) — 스레드에서 불러도 안전하게 통계는 메인 스레드에서 모은다."""
+        url = LP_SEARCH_URL % (_up.quote(LP_CATEGORY), _up.quote(pref), page)
+        try:
+            text = http_get(url, timeout=20)
+        except Exception as exc:  # noqa: BLE001
+            time.sleep(0.2)
+            return None, type(exc).__name__
+        time.sleep(0.4)
+        return text, None
+
+    def _note(page, err):
+        if err:
+            st["pages_failed"] += 1
+            st.setdefault("errors", []).append("livepocket %s p%d %s" % (pref, page, err))
+        else:
+            st["pages_ok"] += 1
+
+    lo, hi, start = 1, LP_MAX_PAGES_TOKYO, None
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        text, err = _fetch(mid)
+        _note(mid, err)
+        if text is None:
+            return out
+        n_cards, mind = livepocket_page_state(text)
+        st["records"] += n_cards
+        if n_cards <= 0 or (mind and mind > last_iso):
+            lo = mid + 1      # 이 페이지는 전부 지평선보다 먼 날짜 → 더 뒤(가까운 날짜)로
+        else:
+            start = mid
+            hi = mid - 1
+    if start is None:
+        return out
+    # 지평선 안 구간 — 페이지 3장씩 동시에 받아(스레드 3) 오늘 날짜에 닿으면 멈춘다.
+    from concurrent.futures import ThreadPoolExecutor
+    page = start
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        while page <= LP_MAX_PAGES_TOKYO:
+            chunk = list(range(page, min(page + 3, LP_MAX_PAGES_TOKYO + 1)))
+            results = list(pool.map(_fetch, chunk))
+            for pg, (_text, err) in zip(chunk, results):
+                _note(pg, err)
+            stop = False
+            for pg, (text, _err) in zip(chunk, results):
+                if text is None:
+                    continue
+                n_cards, mind = livepocket_page_state(text)
+                st["records"] += n_cards
+                for r in parse_livepocket_search(text, today, long_horizon, "tokyo"):
+                    if is_livepocket_idol(r, matcher):
+                        out.append(r)
+                        st["kept"] += 1
+                if n_cards < LP_PAGE_SIZE or (mind and mind < today_iso):
+                    stop = True
+                    break
+            if stop:
+                break
+            page += 3
+    return out
 
 
 def parse_livepocket_detail(text: str) -> dict:
@@ -1835,15 +1947,20 @@ def _apply_livepocket_entry(rec: dict, ent: dict) -> None:
 
 
 def apply_livepocket_details(records: list, cache_path: str, now: datetime.datetime,
-                             budget: int = LP_DETAIL_BUDGET, ttl_hours: float = 24.0) -> tuple:
+                             budget: int = LP_DETAIL_BUDGET, ttl_hours: float = 24.0,
+                             budget_tokyo: int = LP_DETAIL_BUDGET_TOKYO) -> tuple:
     """LivePocket 레코드에 상세 JSON-LD(가격·판매원·회장·개장/개연 시간)를 보강한다.
 
     - 모든 LivePocket 레코드에 티켓 판매 페이지(livepocket.jp/e/...) ticketLinks 를 단다.
-    - 상세는 24h TTL 캐시로 재사용하고, 회당 예산(budget)까지만 새로 요청한다.
+    - 상세는 24h TTL 캐시로 재사용하고, 회당 예산까지만 새로 요청한다.
+      도쿄(region=tokyo)는 budget_tokyo 로 따로 세어 오사카·고베 몫을 밀지 않는다.
     - JSON-LD 에 실제로 있는 값만 옮긴다(가격 없으면 price 비움, 매진/재고 표기도 넣지 않는다).
     """
     entries = _cache_load(cache_path)
-    st = {"cached": 0, "fetched": 0, "failed": 0, "budget_left": budget}
+    st = {"cached": 0, "fetched": 0, "failed": 0, "budget_left": budget,
+          "fetched_tokyo": 0, "budget_tokyo_left": budget_tokyo}
+    fetched_home = 0
+    fetched_tokyo = 0
     for rec in records or []:
         if not isinstance(rec, dict) or rec.get("source") != "livepocket":
             continue
@@ -1852,9 +1969,15 @@ def apply_livepocket_details(records: list, cache_path: str, now: datetime.datet
             continue
         rec.setdefault("ticketLinks", [{"label": "LivePocket", "url": url}])
         ent = entries.get(url)
+        is_tokyo = str(rec.get("region") or "") == "tokyo"
         if _cache_fresh(ent, now, ttl_hours):
             st["cached"] += 1
-        elif st["fetched"] < budget:
+        elif (fetched_tokyo < budget_tokyo) if is_tokyo else (fetched_home < budget):
+            if is_tokyo:
+                fetched_tokyo += 1
+                st["fetched_tokyo"] += 1
+            else:
+                fetched_home += 1
             st["fetched"] += 1
             try:
                 txt = http_get(url, timeout=20)
@@ -1867,7 +1990,8 @@ def apply_livepocket_details(records: list, cache_path: str, now: datetime.datet
                 continue
         if isinstance(ent, dict):
             _apply_livepocket_entry(rec, ent)
-    st["budget_left"] = max(0, budget - st["fetched"])
+    st["budget_left"] = max(0, budget - fetched_home)
+    st["budget_tokyo_left"] = max(0, budget_tokyo - fetched_tokyo)
     doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"), "entries": entries}
     return st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
@@ -1980,12 +2104,21 @@ EVENTENTERNOTE_PLACES = (
     (474, "大阪城音楽堂", "osaka"),
     (59, "京都KBSホール", "other"),
     (19195, "GLION ARENA KOBE(ジーライオンアリーナ神戸)", "kobe"),
+    # --- 도쿄 확장 (2026-12-27) — eventernote.com/places/{id} 확정 3곳 ---
+    (884, "秋葉原P.A.R.M.S", "tokyo"),
+    (7880, "白金高輪SELENE b2", "tokyo"),
+    (200, "HOLIDAY SHINJUKU", "tokyo"),
 )
 EVENTENTERNOTE_OSAKA_PREF = 27
 EVENTENTERNOTE_HYOGO_PREF = 28
+EVENTENTERNOTE_TOKYO_PREF = 13
 EN_PAGE_SIZE = 30
 EN_PLACE_MAX_PAGES = 4
 EN_MONTH_MAX_PAGES = 8
+# 도쿄 월 검색은 페이지가 많다(30행 × 30~60페이지) — 15분 예산 안에서 3페이지씩만 읽는다.
+EN_MONTH_MAX_PAGES_TOKYO = 3
+# 도쿄 팬접촉 키워드 검색은 키워드당 1페이지(11키워드 × 4페이지=44요청 방지).
+EN_WORD_MAX_PAGES_TOKYO = 1
 EN_WORD_MAX_PAGES = 4
 
 
@@ -2222,7 +2355,11 @@ def collect_livefans(today: datetime.date, horizon: int, cache_path: str,
 # (대개 20건 미만) 창 끝까지 들어온다. 2026-12-26 실측으로 지역어 13개 검색 70건 →
 # 회장명 포함 136건(오사카·고베 아이돌, 창 64일).
 TD_KEYWORDS = ("梅田", "心斎橋", "なんば", "難波", "大阪", "堺", "アメリカ村", "京セラドーム", "新大阪", "江坂",
-               "十三", "神戸", "北堀江")
+               "十三", "神戸", "北堀江",
+               # --- 도쿄 확장 (2026-12-27) — 핵심 도시어 8개 ---
+               # 15분 workflow timeout 안에 들어가도록 도시어는 통과율 높은 핵심만(6개+恵比寿·品川).
+               # (조사: 渋谷 13/19 · 新宿 12/19 · 池袋 9/20 · 秋葉原 9/19 · 下北沢 11/17 · 東京 8/16)
+               "渋谷", "新宿", "池袋", "秋葉原", "下北沢", "東京", "恵比寿", "品川")
 TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "アムホール", "Zeela", "ODYSSEY",
                      "SUNHALL", "VARON", "CLAPPER", "SHOVEL", "PANHEAD", "CONPASS", "JANUS", "FANJ", "BEYOND",
                      "DROP", "MUSE", "Hatch", "ANIMA", "サウンドノート", "月世界", "2nd LINE",
@@ -2233,7 +2370,10 @@ TD_VENUE_KEYWORDS = ("BananaHall", "バナナホール", "BANGBOO", "amHALL", "�
                      # 각자의 20건 창을 쓰게 한다. 주요 하우스도 '지역명+회장명' 표기(梅田BANGBOO 등)를 같은 이유로 더한다.
                      "FANJ twice", "FANJtwice", "心斎橋FANJ", "アメリカ村FANJ",
                      "梅田BANGBOO", "梅田amHALL", "梅田Zeela", "心斎橋SUNHALL", "心斎橋VARON",
-                     "LIVE SQUARE 2nd LINE", "心斎橋ROCKTOWN", "アメリカ村BEYOND", "心斎橋CONPASS", "心斎橋PANHEAD")
+                     "LIVE SQUARE 2nd LINE", "心斎橋ROCKTOWN", "アメリカ村BEYOND", "心斎橋CONPASS", "心斎橋PANHEAD",
+                     # --- 도쿄 확장 (2026-12-27) — 도쿄 직수집 5회장 + Zirco/Ticket 키워드 5개 ---
+                     # (요청 수를 15분 예산 안에 묶기 위해 도쿄 회장명은 직수집 5회장으로 먼저 좁혔다)
+                     "Zirco Tokyo", "SHIBUYA DESEO", "恵比寿CreAto", "白金高輪SELENE", "池袋リヴォイス")
 TIGET_KEYWORDS = (("アイドル", "対バン", "生誕", "定期公演", "ワンマン", "アイドルフェス")
                   + FANMEET_KEYWORDS + ROOKIE_KEYWORDS)
 # TicketDive 검색 키워드 — 지역 + 회장명 + 팬 접촉형 + 신인·데뷔(2026-12-27). 중복 키워드는 한 번만 보낸다.
@@ -2276,7 +2416,7 @@ def collect_ticketdive(today: datetime.date, regions, long_horizon: int, team_na
         except Exception as exc:  # noqa: BLE001
             st["pages_failed"] += 1
             st.setdefault("errors", []).append("%s %s" % (kw, type(exc).__name__))
-        time.sleep(0.7)
+        time.sleep(0.4)
     return out, st
 
 
@@ -2315,7 +2455,8 @@ def load_ticketdive_search(today: datetime.date, regions, cache_path: str, now: 
 
 
 def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int = 45,
-            tiget_detail_budget: int = 40, now: datetime.datetime = None) -> tuple:
+            tiget_detail_budget: int = 40, now: datetime.datetime = None,
+            tiget_detail_budget_tokyo: int = 15) -> tuple:
     """추가 소스 전체 수집. (records, report) — 소스별 실패 격리.
 
     report["cache_files"] 에 {상대경로: 텍스트} 가 담긴다(호출 측이 저장).
@@ -2371,9 +2512,15 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                         cands.setdefault(r["tigetId"], r)
                 if got and max(x["date"] for x in got) > last.isoformat():
                     break
-                time.sleep(0.7)
+                time.sleep(0.4)
         st["candidates"] = len(cands)
-        for r in list(cands.values())[:tiget_detail_budget]:
+        # 도쿄 확장(2026-12-27): 상세 예산을 도쿄와 따로 쓰게 나눈다 — 도쿄 후보가 오사카 몫(40건)을 밀지 않는다.
+        cand_list = list(cands.values())
+        detail_queue = ([r for r in cand_list if r.get("region") != "tokyo"][:tiget_detail_budget]
+                        + [r for r in cand_list if r.get("region") == "tokyo"][:tiget_detail_budget_tokyo])
+        st["candidates_tokyo"] = sum(1 for r in cand_list if r.get("region") == "tokyo")
+        st["detail_planned"] = len(detail_queue)
+        for r in detail_queue:
             if not r.get("date"):
                 continue
             try:
@@ -2382,7 +2529,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 st["detail_ok"] += 1
             except Exception as exc:  # noqa: BLE001
                 st.setdefault("errors", []).append("detail %s %s" % (r["tigetId"], type(exc).__name__))
-                time.sleep(0.5)
+                time.sleep(0.4)
                 continue
             if info.get("venue"):
                 r["venue"] = info["venue"]
@@ -2404,7 +2551,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 continue
             records.append(r)
             st["records"] += 1
-            time.sleep(0.5)
+            time.sleep(0.4)
     except Exception as exc:  # noqa: BLE001
         st["error"] = type(exc).__name__
     report["sources"]["tiget"] = st
@@ -2440,7 +2587,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 got.extend(parse_gorilla_month(t, yy, mm))
             except Exception:  # noqa: BLE001
                 s["pages_failed"] += 1
-            time.sleep(0.7)
+            time.sleep(0.4)
         return got
     _run("gorilla", gorilla, "GORILLA HALL OSAKA")
 
@@ -2454,7 +2601,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     got.extend(parse_zepp_month(t, venue, source=source))
                 except Exception:  # noqa: BLE001
                     s["pages_failed"] += 1
-                time.sleep(0.7)
+                time.sleep(0.4)
             return got
         return _f
     _run("zepp_namba", zepp("namba", "Zepp Namba(OSAKA)", "zepp_namba"), "Zepp Namba")
@@ -2469,7 +2616,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 got.extend(parse_namba_hatch(t, yy, mm))
             except Exception:  # noqa: BLE001
                 s["pages_failed"] += 1
-            time.sleep(0.7)
+            time.sleep(0.4)
         return got
     _run("namba_hatch", hatch, "なんばHatch")
 
@@ -2493,7 +2640,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 got.extend(parse_esaka_muse(t, yy, mm))
             except Exception:  # noqa: BLE001
                 s["pages_failed"] += 1
-            time.sleep(0.7)
+            time.sleep(0.4)
         return got
     _run("esaka_muse", esaka, "ESAKA MUSE")
 
@@ -2509,7 +2656,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     base_url="http://www.muse-live.com/kyoto/liveschedule.html"))
             except Exception:  # noqa: BLE001
                 s["pages_failed"] += 1
-            time.sleep(0.7)
+            time.sleep(0.4)
         return got
     _run("kyoto_muse", kyoto_muse, "KYOTO MUSE")
 
@@ -2522,7 +2669,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                 got.extend(parse_kobe_world(t, yy, mm))
             except Exception:  # noqa: BLE001
                 s["pages_failed"] += 1
-            time.sleep(0.7)
+            time.sleep(0.4)
         return got
     _run("kobe_world", kobe_world, "神戸ワールド記念ホール")
 
@@ -2533,6 +2680,13 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
         import urllib.parse as _up
         lp_records = []
         for pref, pregion in LP_PREFS:
+            # 요청 권역(regions) 밖의 도도부현은 묻지 않는다(京都府=other 는 기존대로 묻는다).
+            if regions and pregion not in regions and pregion != "other":
+                continue
+            if pregion == "tokyo":
+                # 도쿄는 53페이지 중 지평선 안 구간만 이진 탐색으로 골라 읽는다.
+                lp_records.extend(collect_livepocket_tokyo(pref, today, long_horizon, st, matcher))
+                continue
             page = 1
             while page <= LP_MAX_PAGES:
                 url = LP_SEARCH_URL % (_up.quote(LP_CATEGORY), _up.quote(pref), page)
@@ -2550,7 +2704,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     if is_livepocket_idol(r, matcher):
                         lp_records.append(r)
                         st["kept"] += 1
-                time.sleep(0.5)
+                time.sleep(0.4)
                 if n_cards < LP_PAGE_SIZE or (mind and mind < today.isoformat()):
                     break
                 page += 1
@@ -2559,6 +2713,11 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
         # word 검색 결과에는 pref 가 다른 도도시가 섎이므로 요청한 pref 와 같은 것만 받는다.
         for kw in FANMEET_KEYWORDS + ROOKIE_KEYWORDS:
             for pref, pregion in LP_PREFS:
+                if regions and pregion not in regions and pregion != "other":
+                    continue
+                if pregion == "tokyo" and kw not in ROOKIE_KEYWORDS:
+                    # 도쿄는 신인·데뷔 키워드 6개만(20→6요청). 팬 접촉형 도쿄는 TicketDive·TIGET 가 메운다.
+                    continue
                 url = LP_WORD_SEARCH_URL % (_up.quote(LP_CATEGORY), _up.quote(kw), _up.quote(pref))
                 try:
                     text = http_get(url, timeout=20)
@@ -2576,11 +2735,13 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                             kw in ROOKIE_KEYWORDS and is_rookie_idol(r, matcher=matcher, team_names=team_names)):
                         lp_records.append(r)
                         st["kept"] += 1
-                time.sleep(0.5)
+                time.sleep(0.4)
         dstats, lp_cache_text = apply_livepocket_details(
-            lp_records, os.path.join(BASE, LP_CACHE_REL), now, budget=LP_DETAIL_BUDGET)
+            lp_records, os.path.join(BASE, LP_CACHE_REL), now, budget=LP_DETAIL_BUDGET,
+            budget_tokyo=LP_DETAIL_BUDGET_TOKYO)
         st["details_cached"] = dstats["cached"]
         st["details_fetched"] = dstats["fetched"]
+        st["details_fetched_tokyo"] = dstats.get("fetched_tokyo", 0)
         st["details_failed"] = dstats["failed"]
         records.extend(lp_records)
         cache_files[LP_CACHE_REL] = lp_cache_text
@@ -2593,6 +2754,8 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
     try:
         en_records = []
         for pid, vname, pregion in EVENTENTERNOTE_PLACES:
+            if regions and pregion not in regions:
+                continue
             page = 1
             while page <= EN_PLACE_MAX_PAGES:
                 url = "https://www.eventernote.com/places/%d/events?limit=30&page=%d" % (pid, page)
@@ -2611,41 +2774,50 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                         en_records.append(r)
                         st["kept"] += 1
                 dates = [r["date"] for r in rows if r.get("date")]
-                time.sleep(0.6)
+                time.sleep(0.4)
                 if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
                     break
                 page += 1
         for (yy, mm) in ym:
-            page = 1
-            while page <= EN_MONTH_MAX_PAGES:
-                url = ("https://www.eventernote.com/events/search?keyword=&year=%d&month=%d"
-                       "&prefecture_id=%d&limit=30&page=%d") % (yy, mm, EVENTENTERNOTE_OSAKA_PREF, page)
-                try:
-                    text = http_get(url, timeout=20)
-                    st["pages_ok"] += 1
-                except Exception as exc:  # noqa: BLE001
-                    st["pages_failed"] += 1
-                    st.setdefault("errors", []).append(
-                        "eventernote %04d-%02d p%d %s" % (yy, mm, page, type(exc).__name__))
-                    break
-                rows = _eventernote_rows(text)
-                st["records"] += len(rows)
-                for r in parse_eventernote_events(text, today, long_horizon, "osaka"):
-                    if is_eventernote_idol(r, matcher):
-                        en_records.append(r)
-                        st["kept"] += 1
-                dates = [r["date"] for r in rows if r.get("date")]
-                time.sleep(0.6)
-                if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
-                    break
-                page += 1
+            for pref_id, pregion in ((EVENTENTERNOTE_OSAKA_PREF, "osaka"),
+                                     (EVENTENTERNOTE_TOKYO_PREF, "tokyo")):
+                if regions and pregion not in regions:
+                    continue
+                page = 1
+                month_max = EN_MONTH_MAX_PAGES_TOKYO if pregion == "tokyo" else EN_MONTH_MAX_PAGES
+                while page <= month_max:
+                    url = ("https://www.eventernote.com/events/search?keyword=&year=%d&month=%d"
+                           "&prefecture_id=%d&limit=30&page=%d") % (yy, mm, pref_id, page)
+                    try:
+                        text = http_get(url, timeout=20)
+                        st["pages_ok"] += 1
+                    except Exception as exc:  # noqa: BLE001
+                        st["pages_failed"] += 1
+                        st.setdefault("errors", []).append(
+                            "eventernote %04d-%02d p%d %s" % (yy, mm, page, type(exc).__name__))
+                        break
+                    rows = _eventernote_rows(text)
+                    st["records"] += len(rows)
+                    for r in parse_eventernote_events(text, today, long_horizon, pregion):
+                        if is_eventernote_idol(r, matcher):
+                            en_records.append(r)
+                            st["kept"] += 1
+                    dates = [r["date"] for r in rows if r.get("date")]
+                    time.sleep(0.4)
+                    if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
+                        break
+                    page += 1
         # 악수회·사인회·물관회 등 팬 접촉형 키워드 검색 (오사카·효고) — 2026-12-26 세나님 승인.
         # Eventernote 검색은 날짜 내림차순이라 오늘보다 이른 날이 나올 때까지 페이징한다.
         import urllib.parse as _up
         for kw in FANMEET_KEYWORDS:
-            for pref_id, pregion in ((EVENTENTERNOTE_OSAKA_PREF, "osaka"), (EVENTENTERNOTE_HYOGO_PREF, "kobe")):
+            for pref_id, pregion in ((EVENTENTERNOTE_OSAKA_PREF, "osaka"), (EVENTENTERNOTE_HYOGO_PREF, "kobe"),
+                                     (EVENTENTERNOTE_TOKYO_PREF, "tokyo")):
+                if regions and pregion not in regions:
+                    continue
                 page = 1
-                while page <= EN_WORD_MAX_PAGES:
+                word_max = EN_WORD_MAX_PAGES_TOKYO if pregion == "tokyo" else EN_WORD_MAX_PAGES
+                while page <= word_max:
                     url = ("https://www.eventernote.com/events/search?keyword=%s"
                            "&prefecture_id=%d&limit=30&page=%d") % (_up.quote(kw), pref_id, page)
                     try:
@@ -2664,7 +2836,7 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                             en_records.append(r)
                             st["kept"] += 1
                     dates = [r["date"] for r in rows if r.get("date")]
-                    time.sleep(0.6)
+                    time.sleep(0.4)
                     if len(rows) < EN_PAGE_SIZE or not dates or min(dates) < today.isoformat():
                         break
                     page += 1

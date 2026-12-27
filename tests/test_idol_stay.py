@@ -507,6 +507,215 @@ class LivehouseTests(unittest.TestCase):
                 self.assertIsNone(idol._gate_age_minutes(now))
 
 
+class TokyoLivehouseTests(unittest.TestCase):
+    """도쿄 지하아이돌 A급 라이브하우스 5곳(2026-12-27 확장) 오프라인 파서·분류 검증."""
+
+    ZIRCO = (
+        '<table><tr>'
+        '<td class="" data-date="20261230">'
+        '<a href="https://www.zirco-tokyo.jp/schedule/detail/54330" '
+        'class="schedule schedule_category_2 subject unfinished">BRIGHT FUTURE IDOL Vol.16</a>'
+        '</td><td class="empty" data-date="20261231"><span>&nbsp;</span></td>'
+        '</tr></table>'
+    )
+    DESEO = (
+        '<h2>2026.12 Live Schedule</h2>'
+        '<article class="schedule-box"><h3>12/1(TUE)</h3><section class="schedule-inner">'
+        '<section class="sched-width-100"><h4><img alt="night" /><span class="title">'
+        'Sophià la Mode定期公演『Three à la Mode』</span></h4>'
+        '<p>Sophià la Mode/Bunny La Crew/未完成パズル</p>'
+        '<p class="schedule-detail">Open/Start:18:30/19:00<br />\n'
+        'Ticket:adv 前方 3,500YEN/一般 1,500YEN/door +500YEN<br />\n'
+        '<a href="https://t-dv.com/three" target="_blank">https://t-dv.com/three</a></p>'
+        '</section></section></article>'
+        '<article class="schedule-box"><h3>12/9(WED)</h3><section class="schedule-inner">'
+        '<section class="sched-width-100"><h4><img alt="all night" /><span class="title">'
+        '長男生誕〜オトナのお誕生日会〜</span></h4>'
+        '<p>Daisy745</p><p class="schedule-detail">Open/Start:23:30/0:00<br />\n'
+        'Ticket:adv 4,000YEN/door 4,500YEN<br />\n'
+        '<a href="https://livepocket.jp/e/0mczb">https://livepocket.jp/e/0mczb</a></p>'
+        '</section></section></article>'
+        '<article class="schedule-box"><h3>12/12(SAT)</h3><h4><span class="title">HALL RENTAL</span></h4>'
+        '<p></p><p class="schedule-detail">Open/Start:10:00/10:00</p></article>'
+    )
+    CREATO = (
+        '<dl id="callenderDate"><dt class="ox_Month">12</dt><dd class="ox_Year">December 2026</dd></dl>'
+        '<div id="callender"><ul id="dayTile">'
+        '<li class="exMonth"><div class="ox_Day">30</div></li>'
+        '<li><div class="ox_Day">5</div><p class="note">'
+        '<a href="#"></a>'
+        '<a href="/schedule/events/index.html?r=20642">ポラリスマイル初舞台記念！ぬかどこライブ</a>'
+        '</p></li>'
+        '<li><div class="ox_Day">9</div><p class="note">'
+        '<a href="/schedule/events/index.html?r=22225">コングラッチェ！12月定期公演</a></p></li>'
+        '</ul></div>'
+    )
+    CREATO_DETAIL = (
+        '<div id="infoDate"><div class="ox_Date Weekend">12.5</div></div>'
+        '<div id="infoBody"><h2>ポラリスマイル初舞台記念！ぬかどこライブ</h2>'
+        '<p class="performer">\nポラリスマイル / iCON! / UPローチ\n</p>'
+        '<div class="timeTable"><p class="evOpen">12:30</p><p class="evStart">13:00</p></div>'
+        '<p class="tiketPrice">\n前方：\\6,000 / 一般：\\1,000 / + drink（¥700）</p>'
+        '<p class="tiketInfo"><a href="https://ticketdive.com/event/C4y5" target="_blank">'
+        'チケットの購入はこちらから（外部リンク）</a></p></div>'
+    )
+    REVOICE = (
+        '<div class="schedule-ym"><strong>2026-12</strong></div>'
+        '<div class="schedule-date-wrap">'
+        '<time class="schedule-date" datetime="2026-12-03">12.3<span>Thu</span></time>'
+        '<div class="schedule-date-box"><dl class="schedule-list">'
+        '<dt><a href="https://re-voice.tokyo/schedule/post-7227/"><img src="x.jpg" alt=""></a></dt>'
+        '<dd><a href="https://re-voice.tokyo/schedule/post-7227/">空音くるみ生誕祭2026</a>'
+        '<p>OPEN 19:00 / START 19:30</p>'
+        '<p>チケット料金<br>優先入場 ¥7,000 / 一般 ¥2,000</p></dd>'
+        '<dt><a href="https://re-voice.tokyo/schedule/post-7219/"><img src="y.jpg" alt=""></a></dt>'
+        '<dd><a href="https://re-voice.tokyo/schedule/post-7219/">IDOL SODA Stream!!</a>'
+        '<p>OPEN 11:45 / START 12:00</p>'
+        '<p>チケット料金<br>前方 4,000円 / 一般 2,000円</p></dd>'
+        '</dl></div></div>'
+    )
+    REVOICE_DETAIL = (
+        '<h1 class="section-lv2-title">空音くるみ生誕祭2026</h1>'
+        '<dl class="schedule-single-list">'
+        '<dt>出演</dt><dd>彗星♩dropTune°</dd>'
+        '<dt>開場 / 開演</dt><dd>19:00 / 19:30</dd>'
+        '<dt>チケット料金</dt><dd>優先入場 ¥7,000 / 一般 ¥2,000</dd>'
+        '<dt>INFO</dt><dd><div class="gl-post-content"><p>'
+        '<a href="https://ticketdive.com/event/kurumi-sorane">https://ticketdive.com/event/kurumi-sorane</a>'
+        '</p></div></dd></dl>'
+    )
+
+    def test_zirco_uses_bassontop_calendar(self):
+        site = idol.LIVEHOUSE_BY_KEY["zirco"]
+        self.assertEqual((site["region"], site["parser"]), ("tokyo", "bassontop"))
+        got = idol.parse_livehouse_month(self.ZIRCO, 2026, 12, site, "https://www.zirco-tokyo.jp/schedule/calendar/2026/12/")
+        self.assertEqual([(g["date"], g["title"], g["detailId"]) for g in got],
+                         [("2026-12-30", "BRIGHT FUTURE IDOL Vol.16", "54330")])
+
+    def test_deseo_month_parses_lineup_time_price_tickets_and_midnight(self):
+        site = idol.LIVEHOUSE_BY_KEY["deseo"]
+        self.assertEqual(site.get("detail_mode"), "month")
+        got = idol.parse_livehouse_month(self.DESEO, 2026, 12, site, "http://www.deseo.co.jp/schedule/2026-12")
+        self.assertEqual([g["title"] for g in got],
+                         ["Sophià la Mode定期公演『Three à la Mode』", "長男生誕〜オトナのお誕生日会〜"])
+        first = got[0]
+        self.assertEqual(first["date"], "2026-12-01")
+        self.assertEqual(first["detailUrl"], "http://www.deseo.co.jp/schedule/2026-12")
+        d = first["detail"]
+        self.assertEqual(d["lineup"], ["Sophià la Mode", "Bunny La Crew", "未完成パズル"])
+        self.assertEqual((d["openTime"], d["startTime"]), ("18:30", "19:00"))
+        self.assertIn("3,500YEN", d["price"])
+        self.assertEqual(d["ticketLinks"][0]["label"], "TicketDive")
+        # 자정을 넘긴 all night 공연: START 0:00 → 24:00 (날짜는 12/9 그대로)
+        mid = got[1]["detail"]
+        self.assertEqual((got[1]["date"], mid["openTime"], mid["startTime"]), ("2026-12-09", "23:30", "24:00"))
+        self.assertEqual(mid["ticketLinks"][0]["label"], "LivePocket")
+        # HALL RENTAL 은 공연이 아니므로 뺴다
+        self.assertNotIn("HALL RENTAL", [g["title"] for g in got])
+        # 다른 달 페이지를 돌려받으면(헤더 불일치) 빈 목록
+        self.assertEqual(idol.parse_livehouse_month(self.DESEO, 2027, 3, site, "u"), [])
+
+    def test_creato_selene_month_and_detail(self):
+        for key, base, href_prefix in (("creato", "https://www.creato.bz", "/schedule/"),
+                                       ("selene", "https://www.selene.studio", "/hall/schedule/")):
+            site = idol.LIVEHOUSE_BY_KEY[key]
+            self.assertEqual((site["region"], site["parser"]), ("tokyo", "creato"))
+            html = self.CREATO.replace('href="/schedule/', 'href="%s' % href_prefix)
+            got = idol.parse_livehouse_month(html, 2026, 12, site, "u")
+            self.assertEqual([(g["date"], g["title"], g["detailId"]) for g in got],
+                             [("2026-12-05", "ポラリスマイル初舞台記念！ぬかどこライブ", "20642"),
+                              ("2026-12-09", "コングラッチェ！12月定期公演", "22225")])
+            self.assertTrue(got[0]["detailUrl"].startswith(base + href_prefix), got[0]["detailUrl"])
+            # 이 CMS 는 없는 먼 달 요청에 이번 달 페이지를 돌려준다 → 헤더 달이 다르면 받지 않는다
+            self.assertEqual(idol.parse_livehouse_month(html, 2027, 2, site, "u"), [])
+        d = idol.parse_creato_detail(self.CREATO_DETAIL)
+        self.assertEqual(d["lineup"], ["ポラリスマイル", "iCON!", "UPローチ"])
+        self.assertEqual((d["openTime"], d["startTime"]), ("12:30", "13:00"))
+        self.assertEqual(d["price"], "前方：¥6,000 / 一般：¥1,000 / + drink（¥700）")
+        self.assertEqual(d["ticketLinks"], [{"label": "TicketDive", "url": "https://ticketdive.com/event/C4y5"}])
+
+    def test_revoice_month_and_detail(self):
+        site = idol.LIVEHOUSE_BY_KEY["revoice"]
+        self.assertEqual((site["region"], site["parser"]), ("tokyo", "revoice"))
+        got = idol.parse_livehouse_month(self.REVOICE, 2026, 12, site, "u")
+        self.assertEqual([(g["date"], g["detailId"], g["detail"]["openTime"], g["detail"]["startTime"])
+                          for g in got],
+                         [("2026-12-03", "7227", "19:00", "19:30"), ("2026-12-03", "7219", "11:45", "12:00")])
+        self.assertEqual(got[0]["detailUrl"], "https://re-voice.tokyo/schedule/post-7227/")
+        self.assertIn("7,000", got[0]["detail"]["price"])
+        d = idol.parse_revoice_detail(self.REVOICE_DETAIL)
+        self.assertEqual(d["lineup"], ["彗星♩dropTune°"])
+        self.assertEqual((d["openTime"], d["startTime"]), ("19:00", "19:30"))
+        self.assertEqual(d["price"], "優先入場 ¥7,000 / 一般 ¥2,000")
+        self.assertEqual(d["ticketLinks"], [{"label": "TicketDive", "url": "https://ticketdive.com/event/kurumi-sorane"}])
+
+    def test_build_auto_events_tokyo_region_nook_and_search(self):
+        entries = [
+            {"site": "zirco", "date": "2026-12-30", "title": "BRIGHT FUTURE IDOL Vol.16",
+             "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/54330", "detailId": "54330"},
+            {"site": "deseo", "date": "2026-12-30", "title": "DESEO 年末スペシャル",
+             "detailUrl": "http://www.deseo.co.jp/schedule/2026-12", "detailId": "deseohash1",
+             "detail": {"lineup": ["A", "B"], "openTime": "18:30", "startTime": "19:00", "timeText": "",
+                        "price": "adv 3,000YEN", "ticketLinks": [{"label": "TicketDive", "url": "https://t-dv.com/x"}],
+                        "goodsPrices": []}},
+            {"site": "creato", "date": "2026-12-31", "title": "CreAto カウントダウン",
+             "detailUrl": "https://www.creato.bz/schedule/events/index.html?r=99999", "detailId": "99999"},
+        ]
+        today = datetime.date(2026, 12, 27)
+        events, stats = idol.build_auto_events(entries, [], today,
+                                               datetime.datetime(2026, 12, 27, 13, 0, tzinfo=idol.JST))
+        self.assertEqual(stats["kept"], 3)
+        for ev in events:
+            self.assertEqual(ev["region"], "tokyo")
+            self.assertEqual(ev["regionLabel"], "도쿄·요코하마")
+            self.assertFalse(ev["nook"])            # 난바 연계 배지가 붙지 않는다
+            self.assertNotIn("osaka", ev["search"])
+            self.assertIn("tokyo", ev["search"])
+            self.assertIn("venueJa", ev)
+            self.assertIn("tourJa", ev)
+            self.assertIn(idol.airbnb_search_query(ev),
+                          ("Shinjuku--Tokyo--Japan", "Shibuya--Tokyo--Japan", "Tokyo--Japan"))
+        self.assertEqual(idol.planner_region_pair(events[0]), ("도쿄·요코하마", "東京・横浜"))
+        deseo = next(e for e in events if e["sourceSite"] == "deseo")
+        self.assertEqual(deseo["time"], "OPEN 18:30 / START 19:00")
+        self.assertEqual(deseo["lineup"], ["A", "B"])
+        self.assertTrue(deseo.get("detailParsed"))
+        z = next(e for e in events if e["sourceSite"] == "zirco")
+        self.assertEqual(z["venue"], "신주쿠 Zirco Tokyo")
+        self.assertEqual(z["venueJa"], "新宿Zirco Tokyo")
+        self.assertEqual(z["venueQuery"], "新宿Zirco Tokyo")
+
+    def test_osaka_livehouse_still_nook_true(self):
+        entries = [{"site": "clubdrop", "date": "2026-12-30", "title": "アイドル忘年会",
+                    "detailUrl": "https://www.clubdrop.jp/schedule/detail/1", "detailId": "1"}]
+        events, _ = idol.build_auto_events(entries, [], datetime.date(2026, 12, 27),
+                                           datetime.datetime.now(idol.JST))
+        self.assertEqual(events[0]["region"], "osaka")
+        self.assertTrue(events[0]["nook"])
+        self.assertIn("osaka", events[0]["search"])
+        self.assertNotIn("venueQuery", events[0])
+
+    def test_venue_key_merges_tokyo_official_and_portal_spellings(self):
+        pairs = [
+            ("신주쿠 Zirco Tokyo", "Zirco Tokyo"),
+            ("시부야 DESEO", "SHIBUYA DESEO"),
+            ("에비스 CreAto", "恵比寿CreAto"),
+            ("시로카네다카나와 SELENE b2", "白金高輪SELENE b2"),
+            ("이케부쿠로 Re:voice", "池袋リヴォイス 東京都豊島区池袋2-12-9 広瀬ビルB1"),
+            ("이케부쿠로 Re:voice", "池袋Re:Voice"),
+        ]
+        for a, b in pairs:
+            self.assertEqual(idol._venue_key(a), idol._venue_key(b), (a, b))
+
+    def test_midnight_start_and_ticket_links_helper(self):
+        self.assertEqual(idol._midnight_start("23:30", "00:00"), "24:00")
+        self.assertEqual(idol._midnight_start("18:30", "00:00"), "00:00")
+        links = idol._livehouse_ticket_links(
+            '<a href="https://t-dv.com/a">x</a><a href="https://twitter.com/x">t</a>'
+            '<a href="https://www.deseo.co.jp/schedule/2026-12">m</a><a href="https://t-dv.com/a">dup</a>')
+        self.assertEqual(links, [{"label": "TicketDive", "url": "https://t-dv.com/a"}])
+
+
 class VenueMapTests(unittest.TestCase):
     """회장 → Google Maps 검색 링크(주소 우선 · 없으면 회장명+지역 · 지도 불가 항목은 생략)."""
 

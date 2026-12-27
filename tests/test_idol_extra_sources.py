@@ -991,5 +991,173 @@ class NonIdolBandRuleTests(unittest.TestCase):
         self.assertFalse(ex.is_non_idol_band_text("ZIYOLAX デビューライブ"))
 
 
+class TokyoPortalExpansionTests(unittest.TestCase):
+    """도쿄 포털 확장(2026-12-27): LivePocket·TicketDive·TIGET·Eventernote 도쿄 권역 수집 규칙."""
+
+    def test_livepocket_tokyo_pref_double_paren_and_other_pref(self):
+        # 도쿄 카드는 'BAZZ Live 渋谷 (東京都)（東京都）'처럼 괄호가 겹쳐 붙는다.
+        # (LP_CARD 가 회장 뒤에 （pref） 를 붙이므로 venue 에 '(東京都)' 를 남긴다)
+        tokyo = _lp_card(id="tk01", title="渋谷アイドルフェス", date="2027年1月10日(日)",
+                         venue="BAZZ Live 渋谷 (東京都)", pref="東京都")
+        aichi = _lp_card(id="ai01", title="名古屋アイドル", date="2027年1月11日(月)",
+                         venue="岡崎市民会館", pref="愛知県")
+        html = '<ul class="event-card-list">' + tokyo + aichi + '</ul>'
+        recs = ex.parse_livepocket_search(html, TODAY, 64, "tokyo")
+        self.assertEqual(len(recs), 2)
+        tk = next(r for r in recs if r["lpId"] == "tk01")
+        self.assertEqual(tk["region"], "tokyo")
+        self.assertEqual(tk["venue"], "BAZZ Live 渋谷")
+        self.assertEqual(tk["venuePrefecture"], "東京都")
+        # 요청 권역이 도쿄여도 다른 도(愛知県) 카드는 tokoyo 로 물려주지 않는다(other → regions 밖).
+        ai = next(r for r in recs if r["lpId"] == "ai01")
+        self.assertEqual(ai["region"], "other")
+        # 요청 목록에 東京都·도쿄 페이지 상한이 있다
+        self.assertIn(("東京都", "tokyo"), ex.LP_PREFS)
+        self.assertGreaterEqual(ex.LP_MAX_PAGES_TOKYO, 45)
+        self.assertGreater(ex.LP_DETAIL_BUDGET_TOKYO, 0)
+        # 카드 파서 자체가 겹친 괄호를 모두 뗀다
+        cards = ex._lp_card_records(html)
+        self.assertEqual(cards[0]["pref"], "東京都")
+        self.assertEqual(cards[0]["venue"], "BAZZ Live 渋谷")
+
+    def test_livepocket_tokyo_binary_search_reads_only_window_pages(self):
+        # sort=1 은 먼 날짜 → 가까운 날짜. 50페이지 중 1~34페이지는 지평선(64일) 밖,
+        # 35~44페이지는 창 안, 45페이지부터는 과거라고 가정한다.
+        def page_html(page):
+            if page <= 34:
+                d = "2027年6月1日(火)"
+            elif page <= 44:
+                d = "2027年2月1日(月)"
+            else:
+                d = "2026年12月1日(火)"
+            cards = "".join(_lp_card(id="p%02d_%02d" % (page, i), title="東京アイドルライブ", date=d,
+                                     venue="渋谷WWW", pref="東京都") for i in range(20))
+            return '<ul class="event-card-list">' + cards + '</ul>'
+        calls = []
+        orig_get, orig_sleep = ex.http_get, ex.time.sleep
+
+        def fake_get(url, timeout=20, encoding=None):
+            calls.append(url)
+            page = int(url.rsplit("page=", 1)[1])
+            return page_html(page)
+        ex.http_get, ex.time.sleep = fake_get, (lambda *_: None)
+        try:
+            st = {"pages_ok": 0, "pages_failed": 0, "records": 0, "kept": 0}
+            got = ex.collect_livepocket_tokyo("東京都", TODAY, 64, st, {})
+        finally:
+            ex.http_get, ex.time.sleep = orig_get, orig_sleep
+        pages = [int(u.rsplit("page=", 1)[1]) for u in calls]
+        # 이진 탐색(≤6) + 창 안 구간(35~46, 3장씩) — 48페이지를 전부 읽지 않는다
+        self.assertLessEqual(len(pages), 18, pages)
+        self.assertIn(35, pages)
+        self.assertIn(45, pages)
+        self.assertNotIn(1, pages)
+        self.assertEqual(len(got), 10 * 20)   # 35~44페이지 10페이지 × 20카드 = 창 안 카드만
+        self.assertEqual(st["pages_failed"], 0)
+        self.assertEqual({r["region"] for r in got}, {"tokyo"})
+
+    def test_livepocket_detail_budget_tokyo_is_separate(self):
+        import tempfile
+        html = ('<script type="application/ld+json">%s</script>' % json.dumps(
+            {"@type": "Event", "name": "X", "location": {"name": "渋谷 duo"},
+             "offers": [{"@type": "Offer", "price": 2500}]}, ensure_ascii=False))
+        calls = []
+        orig = ex.http_get
+        ex.http_get = lambda url, timeout=20, encoding=None: (calls.append(url), html)[1]
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = Path(td) / "lp.json"
+                recs = [
+                    {"source": "livepocket", "date": "2027-01-10", "detailUrl": "https://livepocket.jp/e/os",
+                     "title": "T", "venue": "v", "lineup": [], "region": "osaka"},
+                    {"source": "livepocket", "date": "2027-01-10", "detailUrl": "https://livepocket.jp/e/tk",
+                     "title": "T", "venue": "v", "lineup": [], "region": "tokyo"},
+                ]
+                now = datetime.datetime(2026, 12, 27, 12, 0, tzinfo=ex.JST)
+                st, _ = ex.apply_livepocket_details(recs, str(cache), now, budget=1, budget_tokyo=1)
+                self.assertEqual((st["fetched"], st["fetched_tokyo"]), (2, 1))
+                self.assertEqual(len(calls), 2)
+                # 오사카 예산이 0이어도 도쿄 몫은 따로 쓴다
+                recs2 = [{"source": "livepocket", "date": "2027-01-10",
+                          "detailUrl": "https://livepocket.jp/e/os", "title": "T",
+                          "venue": "v", "lineup": [], "region": "osaka"},
+                         {"source": "livepocket", "date": "2027-01-10",
+                          "detailUrl": "https://livepocket.jp/e/tk", "title": "T",
+                          "venue": "v", "lineup": [], "region": "tokyo"}]
+                st2, _ = ex.apply_livepocket_details(recs2, str(cache), now + datetime.timedelta(hours=25),
+                                                    budget=0, budget_tokyo=1)
+                self.assertEqual(st2["fetched"], 1)
+                self.assertEqual(calls[-1], "https://livepocket.jp/e/tk")
+                self.assertEqual(recs2[1]["price"], "¥2,500〜")
+                self.assertNotIn("price", recs2[0])
+        finally:
+            ex.http_get = orig
+
+    def test_ticketdive_tokyo_keywords_and_region(self):
+        self.assertIn("渋谷", ex.TD_KEYWORDS)
+        self.assertIn("新宿", ex.TD_KEYWORDS)
+        self.assertIn("Zirco Tokyo", ex.TD_VENUE_KEYWORDS)
+        self.assertIn("池袋リヴォイス", ex.TD_VENUE_KEYWORDS)
+        doc = {"props": {"pageProps": {"__superjsonProps": {"json": {"eventList": [
+            {"id": "t", "url": "tokyo-yes", "title": "渋谷アイドルフェス",
+             "startEventDate": "2027-01-10T09:00:00.000Z", "venueName": "SHIBUYA DESEO",
+             "performers": [{"name": "あおぞらをキミに"}]},
+            {"id": "z", "url": "zirco-yes", "title": "BRIGHT FUTURE IDOL",
+             "startEventDate": "2027-01-10T09:00:00.000Z", "venueName": "Zirco Tokyo", "performers": []},
+            {"id": "n", "url": "nagoya-no", "title": "名古屋アイドル",
+             "startEventDate": "2027-01-10T09:00:00.000Z", "venueName": "名古屋ReNY", "performers": []},
+        ]}}}}}
+        html = '<script id="__NEXT_DATA__">%s</script>' % json.dumps(doc, ensure_ascii=False)
+        got = ex.parse_ticketdive_search(html, TODAY, 64, ("osaka", "kobe", "tokyo"))
+        self.assertEqual({r["detailUrl"]: r["region"] for r in got},
+                         {"https://ticketdive.com/event/tokyo-yes": "tokyo",
+                          "https://ticketdive.com/event/zirco-yes": "tokyo"})
+        # 지역 목록이 간사이만이면 도쿄는 여전히 빠진다
+        got2 = ex.parse_ticketdive_search(html, TODAY, 64, ("osaka", "kobe"))
+        self.assertEqual(got2, [])
+
+    def test_tiget_tokyo_pref_accepted_only_when_region_enabled(self):
+        card = ('<a class="c-event-card c-event-card--panel pg-events-index__card" href="/events/545145">'
+                '<div class="c-event-card__body"><div class="c-event-card__title">RING IDOL CIRCUS</div>'
+                '<div class="c-event-card__meta"><div class="c-event-card__meta-label">開催</div>'
+                '<div class="c-event-card__meta-value">2026年12月29日(火)</div></div>'
+                '<div class="c-event-card__meta"><div class="c-event-card__meta-label">出演</div>'
+                '<div class="c-event-card__meta-value">AIMIA / meluQ</div></div>'
+                '<div class="c-event-card__meta"><div class="c-event-card__meta-label">場所</div>'
+                '<div class="c-event-card__meta-value">%s</div></div></div></a>')
+        tokyo = card % "東京都"
+        osaka = card % "大阪府"
+        aichi = card % "愛知県"
+        html = tokyo + osaka + aichi
+        got = ex.parse_tiget_list(html, TODAY, 45, ("osaka", "kobe", "tokyo"))
+        self.assertEqual([(r["region"], r["venuePrefecture"]) for r in got],
+                         [("tokyo", "東京都"), ("osaka", "大阪府")])
+        got2 = ex.parse_tiget_list(html, TODAY, 45, ("osaka", "kobe"))
+        self.assertEqual([r["region"] for r in got2], ["osaka"])
+        # 가나가와도 도쿄 권역(도쿄·요코하마)으로 받는다
+        self.assertEqual(ex.TIGET_PLACE_REGION["神奈川県"], "tokyo")
+
+    def test_eventernote_tokyo_places_pref_and_region(self):
+        places = {(pid, region) for pid, _name, region in ex.EVENTENTERNOTE_PLACES}
+        self.assertIn((884, "tokyo"), places)     # 秋葉原P.A.R.M.S
+        self.assertIn((7880, "tokyo"), places)    # 白金高輪SELENE b2
+        self.assertIn((200, "tokyo"), places)     # HOLIDAY SHINJUKU
+        self.assertEqual(ex.EVENTENTERNOTE_TOKYO_PREF, 13)
+        html = '<div class="gb_event_list clearfix"><ul>' + _en_block(
+            "2027-01-20", "497151", "東京アイドル定期公演", ["あおぞらをキミに"],
+            venue="白金高輪SELENE b2") + '</ul></div>'
+        got = ex.parse_eventernote_events(html, TODAY, 45, region="tokyo", venue_fallback="白金高輪SELENE b2")
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["region"], "tokyo")
+
+    def test_region_rules_cover_tokyo_venues_and_keep_osaka(self):
+        for venue in ("SHIBUYA DESEO", "Zirco Tokyo", "恵比寿CreAto", "白金高輪SELENE b2",
+                      "池袋リヴォイス", "池袋Re:Voice", "duo MUSIC EXCHANGE", "Spotify O-EAST",
+                      "新宿ReNY", "渋谷REX", "池袋BlackHole", "新宿MARZ"):
+            self.assertEqual(ex.classify_region_local(venue), "tokyo", venue)
+        for venue in ("梅田BANGBOO", "心斎橋VARON", "なんばHatch", "神戸ワールド記念ホール"):
+            self.assertNotEqual(ex.classify_region_local(venue), "tokyo", venue)
+
+
 if __name__ == "__main__":
     unittest.main()
