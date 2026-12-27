@@ -101,6 +101,42 @@ KIND_LABELS = {
     "member_restart": ("신멤버·재시동", "新メンバー・再始動"),
 }
 
+# 지역 탭 (2026-12-27 세나님 지시) — 신인 목록을 전체 · 도쿄 · 오사카 · 그 외로 나눈다.
+#   data-region-group = tokyo(region == "tokyo") · osaka(region == "osaka") ·
+#   other(tokyo·osaka 가 아닌 모든 지역: 고베·나고야·후쿠오카·한국 …)
+REGION_GROUPS = (
+    ("tokyo", "도쿄", "東京"),
+    ("osaka", "오사카", "大阪"),
+    ("other", "그 외", "その他"),
+)
+
+
+def region_group(region) -> str:
+    """planner region → 카드 data-region-group ('tokyo' | 'osaka' | 'other')."""
+    r = str(region or "").strip().lower()
+    if r == "tokyo":
+        return "tokyo"
+    if r == "osaka":
+        return "osaka"
+    return "other"
+
+
+def event_region(ev: dict) -> str:
+    """planner 레코드의 공연 지역 — region 이 비어 있으면 공연 지역 정규화 기준으로 채운다.
+
+    planner region 은 sync_idol_stay.classify_region 이 회장·제목 텍스트로 정규화한 값이다.
+    값이 비어 있는 레코드는 'other' 로 몰지 않고 같은 기준(classify_region)으로 다시 분류한다.
+    """
+    region = str(ev.get("region") or "").strip().lower()
+    if region:
+        return region
+    text = " ".join(str(ev.get(k) or "") for k in ("venueJa", "venueKo", "artistJa", "artistKo"))
+    try:
+        import sync_idol_stay as idol  # sync_idol_stay 가 이 모듈을 import 하므로 런타임 import
+        return str(idol.classify_region(text) or "other").strip().lower()
+    except Exception:  # noqa: BLE001 - 기준 모듈을 못 읽어도 페이지 생성은 계속
+        return "other"
+
 _SALE_KIND_LABELS = {"lottery": ("추첨", "抽選"), "first": ("선착", "先着"),
                      "general": ("일반", "一般"), "other": ("판매", "販売")}
 _SALE_STATUS_LABELS = {"open": ("판매 중", "受付中"), "upcoming": ("예정", "開始前"),
@@ -306,7 +342,8 @@ def _rec_score(rec: dict):
 
 
 _FILL_FIELDS = ("ticketSales", "ticketUrl", "detailUrl", "map", "walkIn", "walkInNoteKo", "walkInNoteJa",
-                "timeKo", "timeJa", "t0", "t1", "priceJpy", "validFrom", "saleStart", "saleEnd")
+                "timeKo", "timeJa", "t0", "t1", "priceJpy", "validFrom", "saleStart", "saleEnd",
+                "region")
 
 
 def dedupe_rookies(records: list):
@@ -432,6 +469,7 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
             "start": start,
             "end": end,
             "month": month,
+            "region": event_region(ev),
             "timeKo": str(ev.get("timeKo") or ""),
             "timeJa": str(ev.get("timeJa") or ev.get("timeKo") or ""),
             "t0": str(ev.get("t0") or ""),
@@ -490,6 +528,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
             rec["video"] = dict(vid)
 
     by_month = {m: sum(1 for e in events if e["month"] == m) for m in months}
+    by_region = {key: 0 for key, _, _ in REGION_GROUPS}
+    for e in events:
+        by_region[region_group(e.get("region"))] += 1
     doc = {
         "schema": 1,
         "generatedAt": "",
@@ -505,6 +546,7 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
             "new_member": sum(1 for e in events if e["badge"] == "new_member"),
             "restart": sum(1 for e in events if e["badge"] == "restart"),
             "byMonth": by_month,
+            "byRegion": by_region,
         },
         "events": events,
     }
@@ -542,14 +584,16 @@ _RK_STYLE = """
     }
     .rk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .rk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
-    .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
-    .rk-tab, .rk-kind {
+    .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rk-tab, .rk-kind, .rk-region {
       display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
       font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
       white-space: nowrap;
     }
-    .rk-tab.on, .rk-kind.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
+    .rk-tab.on, .rk-kind.on, .rk-region.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
+    .rk-result { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+    .rk-result:empty { display: none; }
     .rk-list { display: grid; gap: 12px; margin: 0 0 14px; }
     .rk-card {
       background: var(--bg-elev); border: 1.5px solid var(--line); border-radius: 18px;
@@ -914,9 +958,10 @@ def render_card(ev: dict, today: datetime.date) -> str:
     bko, bja = BADGES.get(ev.get("badge") or "", ("신인", "新人"))
     parts = []
     parts.append('<article class="rk-card" data-rk-card data-id="%s" data-kind="%s" data-badge="%s" '
-                 'data-month="%s" data-date="%s" data-team="%s">' % (
+                 'data-month="%s" data-date="%s" data-team="%s" data-region-group="%s">' % (
                      esc(ev.get("id")), esc(ev.get("kind")), esc(ev.get("badge")),
-                     esc(ev.get("month")), esc(ev.get("start")), esc(ev.get("teamKey"))))
+                     esc(ev.get("month")), esc(ev.get("start")), esc(ev.get("teamKey")),
+                     esc(region_group(ev.get("region")))))
     parts.append('<div class="rk-head">')
     parts.append('<span class="rk-badge %s" %s>%s</span>' % (
         esc(ev.get("badge")), pa(bko, bja), esc(bko)))
@@ -1021,8 +1066,13 @@ def render_card(ev: dict, today: datetime.date) -> str:
 def render_html(doc: dict, today: datetime.date) -> str:
     events = doc.get("events") or []
     counts = doc.get("counts") or {}
+    total = counts.get("total", len(events))
     months = (doc.get("window") or {}).get("months") or []
     by_month = counts.get("byMonth") or {}
+    # 지역 탭 건수 — 카드의 data-region-group 과 같은 기준(region → tokyo / osaka / other).
+    region_counts = {key: 0 for key, _, _ in REGION_GROUPS}
+    for ev in events:
+        region_counts[region_group(ev.get("region"))] += 1
     m1_ko, m1_ja = month_key_label(months[0]) if len(months) > 0 else ("", "")
     m2_ko, m2_ja = month_key_label(months[1]) if len(months) > 1 else ("", "")
     win_ko = "%s~%s" % (m1_ko, m2_ko) if m2_ko else m1_ko
@@ -1062,6 +1112,17 @@ def render_html(doc: dict, today: datetime.date) -> str:
                         esc(months[1]),
                         pa("다음 달 · %s (%d건)" % (m2_ko, c), "来月・%s（%d件）" % (m2_ja, c)),
                         esc("다음 달 · %s (%d건)" % (m2_ko, c))))
+    # 지역 탭 — 전체 · 도쿄 · 오사카 · 그 외. 0건인 지역 탭은 숨기고, 수집이 올라와 재생성하면 자동으로 나타난다.
+    rtabs = ['<button class="rk-region on" type="button" role="tab" aria-selected="true" '
+             'data-rk-region-tab="all" %s>%s</button>' % (
+                 pa("전체 %d" % total, "すべて %d" % total), esc("전체 %d" % total))]
+    for key, ko_lbl, ja_lbl in REGION_GROUPS:
+        rc = region_counts.get(key, 0)
+        if rc <= 0:
+            continue
+        lko, lja = "%s %d" % (ko_lbl, rc), "%s %d" % (ja_lbl, rc)
+        rtabs.append('<button class="rk-region" type="button" role="tab" aria-selected="false" '
+                     'data-rk-region-tab="%s" %s>%s</button>' % (key, pa(lko, lja), esc(lko)))
     kinds = [
         '<button class="rk-kind on" type="button" aria-pressed="true" data-rk-kind-chip="all" %s>전체</button>'
         % pa("전체", "すべて"),
@@ -1071,20 +1132,25 @@ def render_html(doc: dict, today: datetime.date) -> str:
         '신멤버·재시동</button>' % pa("신멤버·재시동", "新メンバー・再始動"),
     ]
     controls = (
-        '<section class="rk-controls" data-aria-ko="월·구분 필터" data-aria-ja="月・区分フィルター" '
-        'aria-label="월·구분 필터">'
+        '<section class="rk-controls" data-aria-ko="지역·월·구분 필터" data-aria-ja="地域・月・区分フィルター" '
+        'aria-label="지역·월·구분 필터">'
+        '<div class="rk-regions" role="tablist" data-aria-ko="지역 선택" data-aria-ja="地域を選択" '
+        'aria-label="지역 선택">%s</div>'
         '<div class="rk-tabs" role="tablist" data-aria-ko="월 선택" data-aria-ja="月を選択" '
         'aria-label="월 선택">%s</div>'
         '<div class="rk-kinds" role="group" data-aria-ko="구분" data-aria-ja="区分" aria-label="구분">%s</div>'
-        '</section>' % ("".join(tabs), "".join(kinds))
+        '</section>' % ("".join(rtabs), "".join(tabs), "".join(kinds))
     )
+    result_ko = "전체 %d건 중 %d건 표시" % (total, total)
+    result_ja = "全%d件中 %d件表示" % (total, total)
+    result_line = ('<p class="rk-result" id="rk-result" aria-live="polite" %s>%s</p>'
+                   % (pa(result_ko, result_ja), esc(result_ko)))
 
     cards = "".join(render_card(ev, today) for ev in events)
     empty_hidden = " hidden" if events else ""
     empty = ('<p class="rk-empty" id="rk-empty"%s %s>조건에 맞는 신인 공연이 없어요.</p>'
              % (empty_hidden, pa("조건에 맞는 신인 공연이 없어요.", "条件に合う新人公演がありません。")))
 
-    total = counts.get("total", 0)
     sec_head = (
         '<div class="sec-head"><h2 class="sec-title" id="h-rookies" %s>이번 달·다음 달 신인 공연</h2>'
         '<span class="sec-count" %s>%s</span></div>'
@@ -1113,59 +1179,99 @@ def render_html(doc: dict, today: datetime.date) -> str:
            "グループ写真・紹介・メンバー・代表映像は、公式に確認できたプロフィールがあるグループのみ表示します。"),
     )
 
-    inline_js = (
-        "<script>\n"
-        "(function () {\n"
-        "  \"use strict\";\n"
-        "  var state = { month: \"all\", kind: \"all\" };\n"
-        "  var tabs = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-month-tab]\"));\n"
-        "  var kinds = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-kind-chip]\"));\n"
-        "  var cards = Array.prototype.slice.call(document.querySelectorAll(\"[data-rk-card]\"));\n"
-        "  var empty = document.getElementById(\"rk-empty\");\n"
-        "  function apply() {\n"
-        "    var shown = 0;\n"
-        "    cards.forEach(function (card) {\n"
-        "      var okM = state.month === \"all\" || card.getAttribute(\"data-month\") === state.month;\n"
-        "      var okK = state.kind === \"all\" || card.getAttribute(\"data-kind\") === state.kind;\n"
-        "      var show = okM && okK;\n"
-        "      card.hidden = !show;\n"
-        "      if (show) shown += 1;\n"
-        "    });\n"
-        "    tabs.forEach(function (t) {\n"
-        "      var on = t.getAttribute(\"data-rk-month-tab\") === state.month;\n"
-        "      t.classList.toggle(\"on\", on);\n"
-        "      t.setAttribute(\"aria-selected\", on ? \"true\" : \"false\");\n"
-        "    });\n"
-        "    kinds.forEach(function (t) {\n"
-        "      var on = t.getAttribute(\"data-rk-kind-chip\") === state.kind;\n"
-        "      t.classList.toggle(\"on\", on);\n"
-        "      t.setAttribute(\"aria-pressed\", on ? \"true\" : \"false\");\n"
-        "    });\n"
-        "    if (empty) empty.hidden = shown > 0;\n"
-        "  }\n"
-        "  tabs.forEach(function (t) {\n"
-        "    t.addEventListener(\"click\", function () {\n"
-        "      state.month = t.getAttribute(\"data-rk-month-tab\") || \"all\";\n"
-        "      apply();\n"
-        "    });\n"
-        "  });\n"
-        "  kinds.forEach(function (t) {\n"
-        "    t.addEventListener(\"click\", function () {\n"
-        "      state.kind = t.getAttribute(\"data-rk-kind-chip\") || \"all\";\n"
-        "      apply();\n"
-        "    });\n"
-        "  });\n"
-        "  apply();\n"
-        "  // 멤버 사진 로드 실패 → 이니셜 원형으로 대체\n"
-        "  document.querySelectorAll(\"img.rk-mem-photo\").forEach(function (img) {\n"
-        "    img.addEventListener(\"error\", function () {\n"
-        "      var box = img.parentNode;\n"
-        "      if (box && box.classList) box.classList.add(\"rk-mem-noimg\");\n"
-        "    });\n"
-        "  });\n"
-        "})();\n"
-        "</script>\n"
-    )
+    inline_js = """<script>
+(function () {
+  "use strict";
+  var state = { month: "all", kind: "all", region: "all" };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-rk-month-tab]"));
+  var kinds = Array.prototype.slice.call(document.querySelectorAll("[data-rk-kind-chip]"));
+  var regions = Array.prototype.slice.call(document.querySelectorAll("[data-rk-region-tab]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-rk-card]"));
+  var empty = document.getElementById("rk-empty");
+  var result = document.getElementById("rk-result");
+  var lastShown = cards.length;
+  function currentLang() {
+    var de = document.documentElement;
+    var lang = (de && (de.getAttribute("data-lang") || de.getAttribute("lang"))) || "ko";
+    return lang === "ja" ? "ja" : "ko";
+  }
+  function updateResult(shown) {
+    if (!result) return;
+    var total = cards.length;
+    var ko = "전체 " + total + "건 중 " + shown + "건 표시";
+    var ja = "全" + total + "件中 " + shown + "件表示";
+    result.setAttribute("data-ko", ko);
+    result.setAttribute("data-ja", ja);
+    result.textContent = currentLang() === "ja" ? ja : ko;
+  }
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okM = state.month === "all" || card.getAttribute("data-month") === state.month;
+      var okK = state.kind === "all" || card.getAttribute("data-kind") === state.kind;
+      var okR = state.region === "all" || card.getAttribute("data-region-group") === state.region;
+      var show = okM && okK && okR;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-rk-month-tab") === state.month;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    kinds.forEach(function (t) {
+      var on = t.getAttribute("data-rk-kind-chip") === state.kind;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    regions.forEach(function (t) {
+      var on = t.getAttribute("data-rk-region-tab") === state.region;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (empty) empty.hidden = shown > 0;
+    lastShown = shown;
+    updateResult(shown);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      state.month = t.getAttribute("data-rk-month-tab") || "all";
+      apply();
+    });
+  });
+  kinds.forEach(function (t) {
+    t.addEventListener("click", function () {
+      state.kind = t.getAttribute("data-rk-kind-chip") || "all";
+      apply();
+    });
+  });
+  regions.forEach(function (t) {
+    t.addEventListener("click", function () {
+      state.region = t.getAttribute("data-rk-region-tab") || "all";
+      apply();
+    });
+  });
+  // 언어 전환(KO/JA) 이 applyLang 으로 탭 이름·건수 안내를 바꾼 뒤, 건수 안내를 현재 언어로 한 번 더 맞춘다.
+  var lt = document.getElementById("lang-toggle");
+  if (lt) {
+    lt.addEventListener("click", function () {
+      updateResult(lastShown);
+      if (typeof window !== "undefined" && window.setTimeout) {
+        window.setTimeout(function () { updateResult(lastShown); }, 0);
+      }
+    });
+  }
+  apply();
+  // 멤버 사진 로드 실패 → 이니셜 원형으로 대체
+  document.querySelectorAll("img.rk-mem-photo").forEach(function (img) {
+    img.addEventListener("error", function () {
+      var box = img.parentNode;
+      if (box && box.classList) box.classList.add("rk-mem-noimg");
+    });
+  });
+})();
+</script>
+"""
 
     head = _head_html(_build_jsonld(events))
     body = [
@@ -1188,6 +1294,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
         '  ' + _pr_banner_html("pr-banner-top"),
         '  ' + stat_row,
         '  ' + controls,
+        '  ' + result_line,
         '  <main>',
         '    <section class="day-sec" id="rookies" aria-labelledby="h-rookies">',
         '      ' + sec_head,

@@ -180,3 +180,18 @@ python3 -m unittest tests.test_idol_stay -v
 - `IDOL_KOREA_EVENTS=0` 이면 시범 목록을 빼고 생성. `IDOL_USE_SNAPSHOT=1` 은 네트워크 수집 없이 저장된 자동 수집 스냅샷만으로 재생성한다.
 - 공개 안전 가드(`public_safety_violations`)는 JSON 의 집계 블록(`counts`·`summary`)을 빼고 호실 번호 패턴을 검사한다
   (예: 성별 미분류 팀 수 `805` 같은 집계값을 호실 번호로 오인하지 않게).
+
+## 🌟 이달의 신인 (`rookies.html` · `data/idol_rookies.json`)
+
+`scripts/oshiste_rookies.py` 가 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드만으로 분류해 만든다
+(`sync_idol_stay.py` 가 매 동기화마다 `build_all` 로 다시 낸다).
+
+- **지역 탭 (2026-12-27)**: `전체 / すべて` · `도쿄 / 東京` · `오사카 / 大阪` · `그 외 / その他` (`data-rk-region-tab`).
+  각 탭에 실제 건수(`전체 7` · `오사카 7`)를 붙이고, **0건인 지역 탭은 그리지 않는다** — 도쿄 수집이 올라와
+  재생성하면 그때 자동으로 나타난다. 월 탭(`이번 달 / 다음 달 / 전체`) · 구분 칩(`전체 / 데뷔 / 신멤버·재시동`)과 AND로 교차한다.
+- **지역 그룹**: 이벤트의 `region`(planner 의 공연 지역 정규화 값)이 `tokyo` → `tokyo`, `osaka` → `osaka`,
+  그 밖(`kobe`·`other`·`korea` 등)은 모두 `other`. 카드의 `data-region-group` 이 이 값이다.
+  `region` 이 빈 레코드는 `other` 로 몰지 않고 `sync_idol_stay.classify_region`(회장·제목 키워드 기준)으로 채운다.
+  `counts.byRegion = {"tokyo": n, "osaka": n, "other": n}` (합 = `counts.total`).
+- **건수 안내**: 필터 아래 `#rk-result` 가 지금 보이는 건수를 `전체 7건 중 3건 표시` / `全7件中 3件表示` 로 갱신한다.
+  KO/JA 전환 때 탭 이름(`data-ko`/`data-ja`)과 함께 즉시 바뀐다.

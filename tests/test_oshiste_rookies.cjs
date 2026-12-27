@@ -33,33 +33,50 @@ function makeEl(attrs) {
   return el;
 }
 
-function loadPageControls() {
+function loadPageControls(opts) {
+  opts = opts || {};
   const scripts = [...PAGE.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const code = scripts.find((s) => s.includes('data-rk-month-tab') && s.includes('data-rk-card'));
   assert.ok(code, 'inline rookies filter script missing');
 
-  const cards = cardTags().map((tag) => makeEl({
+  const cardDefs = opts.cards || cardTags().map((tag) => ({
     'data-rk-card': '', 'data-id': attrOf(tag, 'data-id'), 'data-kind': attrOf(tag, 'data-kind'),
     'data-badge': attrOf(tag, 'data-badge'), 'data-month': attrOf(tag, 'data-month'),
+    'data-region-group': attrOf(tag, 'data-region-group'),
   }));
-  const tabs = [...PAGE.matchAll(/<button[^>]*data-rk-month-tab="([^"]*)"[^>]*>/g)].map((m) => makeEl({ 'data-rk-month-tab': m[1] }));
-  const kinds = [...PAGE.matchAll(/<button[^>]*data-rk-kind-chip="([^"]*)"[^>]*>/g)].map((m) => makeEl({ 'data-rk-kind-chip': m[1] }));
+  const cards = cardDefs.map((attrs) => makeEl(attrs));
+  const tabs = (opts.tabs || [...PAGE.matchAll(/<button[^>]*data-rk-month-tab="([^"]*)"[^>]*>/g)].map((m) => ({ 'data-rk-month-tab': m[1] })))
+    .map((attrs) => makeEl(attrs));
+  const kinds = (opts.kinds || [...PAGE.matchAll(/<button[^>]*data-rk-kind-chip="([^"]*)"[^>]*>/g)].map((m) => ({ 'data-rk-kind-chip': m[1] })))
+    .map((attrs) => makeEl(attrs));
+  const regions = (opts.regions || [...PAGE.matchAll(/<button[^>]*data-rk-region-tab="([^"]*)"[^>]*>/g)].map((m) => ({ 'data-rk-region-tab': m[1] })))
+    .map((attrs) => makeEl(attrs));
   const empty = makeEl({ id: 'rk-empty' });
   empty.hidden = true;
+  const result = makeEl({ id: 'rk-result' });
+  const documentElement = makeEl({ lang: opts.lang || 'ko', 'data-lang': opts.lang || 'ko' });
+  const langToggle = makeEl({ id: 'lang-toggle' });
 
   const document = {
+    documentElement,
     querySelectorAll(sel) {
       if (sel === '[data-rk-month-tab]') return tabs;
       if (sel === '[data-rk-kind-chip]') return kinds;
+      if (sel === '[data-rk-region-tab]') return regions;
       if (sel === '[data-rk-card]') return cards;
       return [];
     },
-    getElementById(id) { return id === 'rk-empty' ? empty : null; },
+    getElementById(id) {
+      if (id === 'rk-empty') return empty;
+      if (id === 'rk-result') return result;
+      if (id === 'lang-toggle') return langToggle;
+      return null;
+    },
   };
   const ctx = { document };
   vm.createContext(ctx);
   vm.runInContext(code, ctx);
-  return { cards, tabs, kinds, empty };
+  return { cards, tabs, kinds, regions, empty, result, documentElement, langToggle };
 }
 
 test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데모 예시 포함/제외', () => {
@@ -236,5 +253,133 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   for (const key of ['requiemharu', 'ziyola']) {
     const band = DOC.events.find((e) => e.teamKey === key);
     assert.equal(band, undefined, key + ' — 비아이돌 밴드는 신인 목록에서 제외');
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 2026-12-27 세나님 지시: 🌟 이달의 신인 지역 탭 (전체 · 도쿄 · 오사카 · 그 외)
+// ---------------------------------------------------------------------------
+
+test('rookies.html: 지역 탭 — 전체·오사카에 실제 건수, 0건(도쿄·그 외)은 숨김, 카드 data-region-group', () => {
+  const total = DOC.counts.total;
+  assert.equal(sumOf(DOC.counts.byRegion), total);
+  assert.deepEqual(Object.keys(DOC.counts.byRegion).sort(), ['osaka', 'other', 'tokyo']);
+  const regionTabs = [...PAGE.matchAll(/<button[^>]*data-rk-region-tab="([^"]*)"[^>]*>/g)].map((m) => m[1]);
+  const expected = ['all'].concat(['tokyo', 'osaka', 'other'].filter((k) => DOC.counts.byRegion[k] > 0));
+  assert.deepEqual(regionTabs, expected);
+  assert.ok(PAGE.includes(`data-rk-region-tab="all" data-ko="전체 ${total}" data-ja="すべて ${total}"`));
+  if (DOC.counts.byRegion.osaka > 0) {
+    assert.ok(PAGE.includes(`data-rk-region-tab="osaka" data-ko="오사카 ${DOC.counts.byRegion.osaka}" data-ja="大阪 ${DOC.counts.byRegion.osaka}"`));
+  }
+  // 0건인 지역 탭은 버튼 자체를 그리지 않는다 (수집이 올라와 재생성하면 자동 노출)
+  for (const key of ['tokyo', 'other']) {
+    if (DOC.counts.byRegion[key] === 0) assert.ok(!PAGE.includes(`data-rk-region-tab="${key}"`), key);
+  }
+  // 카드 data-region-group — JSON region 필드에서 결정 (tokyo·osaka 외에는 모두 other)
+  const tags = cardTags();
+  for (const e of DOC.events) {
+    const found = tags.find((t) => attrOf(t, 'data-id') === e.id);
+    assert.ok(found, e.id);
+    const want = e.region === 'tokyo' ? 'tokyo' : (e.region === 'osaka' ? 'osaka' : 'other');
+    assert.equal(attrOf(found, 'data-region-group'), want, e.id + ' region=' + e.region);
+  }
+  // 건수 안내 문구 (KO/JA)
+  assert.ok(PAGE.includes(`id="rk-result"`));
+  assert.ok(PAGE.includes(`data-ko="전체 ${total}건 중 ${total}건 표시" data-ja="全${total}件中 ${total}件表示"`));
+});
+
+function sumOf(obj) {
+  return Object.values(obj).reduce((a, b) => a + b, 0);
+}
+
+test('인라인 필터: 지역 탭이 월·구분과 AND로 교차 필터링하고 건수 안내가 갱신된다', () => {
+  const cards = [
+    { 'data-rk-card': '', 'data-id': 't-dec-d', 'data-kind': 'debut', 'data-badge': 'debut', 'data-month': '2026-12', 'data-region-group': 'tokyo' },
+    { 'data-rk-card': '', 'data-id': 't-jan-m', 'data-kind': 'member_restart', 'data-badge': 'new_member', 'data-month': '2027-01', 'data-region-group': 'tokyo' },
+    { 'data-rk-card': '', 'data-id': 'o-dec-d', 'data-kind': 'debut', 'data-badge': 'debut', 'data-month': '2026-12', 'data-region-group': 'osaka' },
+    { 'data-rk-card': '', 'data-id': 'o-jan-m', 'data-kind': 'member_restart', 'data-badge': 'new_member', 'data-month': '2027-01', 'data-region-group': 'osaka' },
+    { 'data-rk-card': '', 'data-id': 'x-jan-d', 'data-kind': 'debut', 'data-badge': 'debut', 'data-month': '2027-01', 'data-region-group': 'other' },
+  ];
+  const regions = ['all', 'tokyo', 'osaka', 'other'].map((k) => ({ 'data-rk-region-tab': k }));
+  const tabs = ['all', '2026-12', '2027-01'].map((k) => ({ 'data-rk-month-tab': k }));
+  const kinds = ['all', 'debut', 'member_restart'].map((k) => ({ 'data-rk-kind-chip': k }));
+  const { cards: cs, regions: rs, tabs: ts, kinds: ks, empty, result } = loadPageControls({ cards, tabs, kinds, regions });
+  const visibleIds = () => cs.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id'));
+  const regionFor = (k) => rs.find((t) => t.getAttribute('data-rk-region-tab') === k);
+  const tabFor = (m) => ts.find((t) => t.getAttribute('data-rk-month-tab') === m);
+  const kindFor = (k) => ks.find((t) => t.getAttribute('data-rk-kind-chip') === k);
+
+  assert.deepEqual(visibleIds(), ['t-dec-d', 't-jan-m', 'o-dec-d', 'o-jan-m', 'x-jan-d']);
+  assert.equal(result.textContent, '전체 5건 중 5건 표시');
+  assert.equal(regionFor('all').getAttribute('aria-selected'), 'true');
+
+  // 지역 = 도쿄
+  regionFor('tokyo').click();
+  assert.deepEqual(visibleIds(), ['t-dec-d', 't-jan-m']);
+  assert.equal(regionFor('tokyo').getAttribute('aria-selected'), 'true');
+  assert.equal(regionFor('all').getAttribute('aria-selected'), 'false');
+  assert.equal(regionFor('tokyo').classes.on, true);
+  assert.equal(result.textContent, '전체 5건 중 2건 표시');
+  assert.equal(empty.hidden, true);
+
+  // 도쿄 + 이번 달(2026-12)
+  tabFor('2026-12').click();
+  assert.deepEqual(visibleIds(), ['t-dec-d']);
+  assert.equal(result.textContent, '전체 5건 중 1건 표시');
+
+  // 도쿄 + 2026-12 + 신멤버·재시동 → 0건 → 빈 결과 안내
+  kindFor('member_restart').click();
+  assert.deepEqual(visibleIds(), []);
+  assert.equal(empty.hidden, false);
+  assert.equal(result.textContent, '전체 5건 중 0건 표시');
+
+  // 2027-01 로 바꾸면 t-jan-m 하나
+  tabFor('2027-01').click();
+  assert.deepEqual(visibleIds(), ['t-jan-m']);
+  assert.equal(empty.hidden, true);
+
+  // 그 외 지역 + 2027-01 + 신멤버·재시동 → 0건
+  regionFor('other').click();
+  assert.deepEqual(visibleIds(), []);
+  kindFor('all').click();
+  assert.deepEqual(visibleIds(), ['x-jan-d']);
+  assert.equal(result.textContent, '전체 5건 중 1건 표시');
+
+  // 오사카 + 2027-01 + 전체 구분 → o-jan-m
+  regionFor('osaka').click();
+  assert.deepEqual(visibleIds(), ['o-jan-m']);
+
+  // 전체로 되돌리기
+  regionFor('all').click();
+  tabFor('all').click();
+  kindFor('all').click();
+  assert.equal(cs.filter((c) => !c.hidden).length, 5);
+  assert.equal(result.textContent, '전체 5건 중 5건 표시');
+});
+
+test('건수 안내·지역 탭 이름: JA 모드에서는 즉시 JA 문구로 바뀐다', () => {
+  const total = DOC.counts.total;
+  const { result, documentElement, langToggle } = loadPageControls({ lang: 'ja' });
+  assert.equal(result.textContent, `全${total}件中 ${total}件表示`);
+  assert.equal(result.getAttribute('data-ko'), `전체 ${total}건 중 ${total}건 표시`);
+  assert.equal(result.getAttribute('data-ja'), `全${total}件中 ${total}件表示`);
+
+  // KO 로 전환 — landing.js applyLang 이 documentElement 의 data-lang 을 바꾼 뒤 토글 클릭
+  documentElement.setAttribute('data-lang', 'ko');
+  langToggle.click();
+  assert.equal(result.textContent, `전체 ${total}건 중 ${total}건 표시`);
+
+  // 다시 JA
+  documentElement.setAttribute('data-lang', 'ja');
+  langToggle.click();
+  assert.equal(result.textContent, `全${total}件中 ${total}件表示`);
+
+  // 지역 탭 버튼은 data-ko/data-ja 쌍을 달아 applyLang 이 탭 이름을 즉시 바꾼다
+  for (const m of PAGE.matchAll(/<button[^>]*data-rk-region-tab="([^"]+)"[^>]*>/g)) {
+    const tag = m[0];
+    assert.ok(/data-ko="[^"]+"/.test(tag), tag);
+    assert.ok(/data-ja="[^"]+"/.test(tag), tag);
+    assert.ok(!JA.test(attrOf(tag, 'data-ko')), tag);
+    assert.ok(!HANGUL.test(attrOf(tag, 'data-ja')), tag);
   }
 });

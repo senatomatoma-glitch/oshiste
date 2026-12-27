@@ -539,7 +539,7 @@ class CheckedInFileTests(unittest.TestCase):
     def test_mobile_touch_targets_are_44px(self):
         # T-364 P1: rookies.html 주요 클릭 요소(PR 배너·필터·지도/티켓·상단 네비·언어 전환·푸터) 44px 이상
         style = self.html.split("<style>", 1)[1].split("</style>", 1)[0]
-        for sel in (".pr-banner", ".rk-tab, .rk-kind", ".rk-link", ".rk-mem-x",
+        for sel in (".pr-banner", ".rk-tab, .rk-kind, .rk-region", ".rk-link", ".rk-mem-x",
                     ".hero-board, .btn-prompt.secondary", ".lang-btn", ".footer-legal a"):
             m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", style)
             self.assertTrue(m, sel)
@@ -712,6 +712,139 @@ class NonIdolAndTeamLinkTests(unittest.TestCase):
         self.assertIn('idol-stay.html?team=' + quote("ワッツ◎さーくる", safe=""), cards[what["id"]])
         self.assertNotIn("Requiem HARU.", html_text)
         self.assertNotIn("ZIYOLA", html_text)
+
+
+class RegionFilterTests(unittest.TestCase):
+    """2026-12-27 세나님 지시: 신인 탭을 전체 · 도쿄 · 오사카 · 그 외 지역으로 나눈다."""
+
+    def _collect(self, events, today=TODAY):
+        return rook.collect_rookies(events, today, {"teams": []}, {"teams": []}, base_dir=str(ROOT))
+
+    def test_region_group_maps_tokyo_osaka_and_everything_else(self):
+        self.assertEqual(rook.region_group("tokyo"), "tokyo")
+        self.assertEqual(rook.region_group("Tokyo"), "tokyo")
+        self.assertEqual(rook.region_group("osaka"), "osaka")
+        for other in ("kobe", "other", "korea", "nagoya", "fukuoka", "seoul", "", None):
+            self.assertEqual(rook.region_group(other), "other", repr(other))
+        self.assertEqual([g[0] for g in rook.REGION_GROUPS], ["tokyo", "osaka", "other"])
+        self.assertEqual([(g[1], g[2]) for g in rook.REGION_GROUPS],
+                         [("도쿄", "東京"), ("오사카", "大阪"), ("그 외", "その他")])
+
+    def test_region_copied_from_planner_and_filled_by_region_rules_when_missing(self):
+        ev_tokyo = _ev("2027-01-10", "☆テストA 1st LIVE☆", eid="r-tokyo", region="tokyo",
+                       venue_ja="渋谷Milkyway", venue_ko="시부야Milkyway")
+        ev_kobe = _ev("2027-01-11", "☆テストB デビューLIVE☆", eid="r-kobe", region="kobe",
+                      venue_ja="GLION ARENA KOBE", venue_ko="글리온 아레나 고베")
+        # region 이 비어 있는 레코드는 other 로 몰지 않고 공연 지역 정규화 기준(회장·제목)으로 채운다
+        no_region_tokyo = _ev("2027-01-12", "☆テストC デビューLIVE☆", eid="r-missing-tokyo",
+                              venue_ja="新宿DHNoA", venue_ko="신주쿠DHNoA")
+        no_region_tokyo.pop("region")
+        no_region_osaka = _ev("2027-01-13", "☆テストD デビューLIVE☆", eid="r-missing-osaka",
+                              venue_ja="心斎橋VARON", venue_ko="신사이바시 VARON")
+        no_region_osaka.pop("region")
+        no_region_other = _ev("2027-01-14", "☆テストE デビューLIVE☆", eid="r-missing-other",
+                              venue_ja="名古屋CLUB QUATTRO", venue_ko="나고야CLUB QUATTRO")
+        no_region_other.pop("region")
+        doc, evs = self._collect([ev_tokyo, ev_kobe, no_region_tokyo, no_region_osaka, no_region_other])
+        by = {e["id"]: e for e in evs}
+        self.assertEqual(by["r-tokyo"]["region"], "tokyo")
+        self.assertEqual(by["r-kobe"]["region"], "kobe")
+        self.assertEqual(by["r-missing-tokyo"]["region"], "tokyo")
+        self.assertEqual(by["r-missing-osaka"]["region"], "osaka")
+        self.assertEqual(by["r-missing-other"]["region"], "other")
+        self.assertEqual(doc["counts"]["byRegion"], {"tokyo": 2, "osaka": 1, "other": 2})
+        self.assertEqual(sum(doc["counts"]["byRegion"].values()), doc["counts"]["total"])
+
+    def _mixed_events(self):
+        return [
+            _ev("2026-12-28", "☆テスト東京A デビューLIVE☆", "테스트 도쿄A 데뷔 라이브", eid="m-t1", region="tokyo",
+                venue_ja="渋谷CYCLONE", venue_ko="시부야CYCLONE"),
+            _ev("2027-01-05", "☆テスト東京B 新メンバーお披露目☆", "테스트 도쿄B 신멤버 공개", eid="m-t2", region="tokyo",
+                venue_ja="新宿club SCIENCE", venue_ko="신주쿠club SCIENCE"),
+            _ev("2026-12-29", "☆テスト大阪A デビューLIVE☆", "테스트 오사카A 데뷔 라이브", eid="m-o1", region="osaka"),
+            _ev("2027-01-06", "☆テスト大阪B 新メンバーお披露目☆", "테스트 오사카B 신멤버 공개", eid="m-o2", region="osaka"),
+            _ev("2027-01-07", "☆テスト神戸A デビューLIVE☆", "테스트 고베A 데뷔 라이브", eid="m-k1", region="kobe",
+                venue_ja="神戸HarborStudio", venue_ko="고베HarborStudio"),
+            _ev("2027-01-08", "☆テストソウルA デビューLIVE☆", "테스트 서울A 데뷔 라이브", eid="m-s1", region="korea",
+                venue_ja="ブルースクエア", venue_ko="블루스퀘어"),
+        ]
+
+    def test_region_tabs_with_counts_and_card_data_region_group(self):
+        doc, _ = self._collect(self._mixed_events())
+        self.assertEqual(doc["counts"]["total"], 6)
+        self.assertEqual(doc["counts"]["byRegion"], {"tokyo": 2, "osaka": 2, "other": 2})
+        html_text = rook.render_html(doc, TODAY)
+        # 탭 순서: 전체 → 도쿄 → 오사카 → 그 외, 각 탭에 실제 건수
+        tabs = re.findall(r'<button class="rk-region[^"]*"[^>]*data-rk-region-tab="([^"]+)"', html_text)
+        self.assertEqual(tabs, ["all", "tokyo", "osaka", "other"])
+        for key, ko, ja in (("all", "전체 6", "すべて 6"), ("tokyo", "도쿄 2", "東京 2"),
+                            ("osaka", "오사카 2", "大阪 2"), ("other", "그 외 2", "その他 2")):
+            self.assertIn('data-rk-region-tab="%s" data-ko="%s" data-ja="%s"' % (key, ko, ja), html_text)
+        # 기본은 전체 탭이 켜짐
+        self.assertRegex(html_text, r'<button class="rk-region on"[^>]*aria-selected="true"[^>]*data-rk-region-tab="all"')
+        # 카드 data-region-group — JSON region 필드에서 결정 (kobe·korea → other)
+        cards = CARD_RE.findall(html_text)
+        self.assertEqual(len(cards), 6)
+        for e in doc["events"]:
+            tag = next(t for t in cards if 'data-id="%s"' % e["id"] in t)
+            self.assertIn('data-region-group="%s"' % rook.region_group(e["region"]), tag, e["id"])
+        by_id = {e["id"]: e for e in doc["events"]}
+        self.assertEqual(rook.region_group(by_id["m-k1"]["region"]), "other")
+        self.assertEqual(rook.region_group(by_id["m-s1"]["region"]), "other")
+        # 건수 안내 문구 — KO/JA 쌍, 언어 순도
+        self.assertIn('data-ko="전체 6건 중 6건 표시" data-ja="全6件中 6件表示"', html_text)
+        for v in re.findall(r'data-ko="([^"]*)"', html_text):
+            self.assertIsNone(JA.search(v), v)
+        for v in re.findall(r'data-ja="([^"]*)"', html_text):
+            self.assertIsNone(HANGUL.search(v), v)
+
+    def test_zero_count_region_tabs_are_hidden_and_appear_after_regeneration(self):
+        only_osaka = [_ev("2026-12-29", "☆テスト大阪A デビューLIVE☆", "테스트 오사카A 데뷔 라이브", eid="z-o1", region="osaka")]
+        doc, _ = self._collect(only_osaka)
+        self.assertEqual(doc["counts"]["byRegion"], {"tokyo": 0, "osaka": 1, "other": 0})
+        html_text = rook.render_html(doc, TODAY)
+        self.assertIn('data-rk-region-tab="all" data-ko="전체 1" data-ja="すべて 1"', html_text)
+        self.assertIn('data-rk-region-tab="osaka" data-ko="오사카 1" data-ja="大阪 1"', html_text)
+        self.assertNotIn('data-rk-region-tab="tokyo"', html_text)
+        self.assertNotIn('data-rk-region-tab="other"', html_text)
+        # 도쿄 공연이 들어오면 재생성만으로 도쿄 탭이 자동으로 나타난다
+        with_tokyo = only_osaka + [_ev("2027-01-05", "☆テスト東京A デビューLIVE☆", "테스트 도쿄A 데뷔 라이브", eid="z-t1",
+                                       region="tokyo", venue_ja="渋谷CYCLONE", venue_ko="시부야CYCLONE")]
+        doc2, _ = self._collect(with_tokyo)
+        html2 = rook.render_html(doc2, TODAY)
+        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1" data-ja="東京 1"', html2)
+        self.assertNotIn('data-rk-region-tab="other"', html2)
+        # 도쿄만 있으면 오사카 탭은 숨는다
+        doc3, _ = self._collect([with_tokyo[1]])
+        html3 = rook.render_html(doc3, TODAY)
+        self.assertIn('data-rk-region-tab="tokyo" data-ko="도쿄 1" data-ja="東京 1"', html3)
+        self.assertNotIn('data-rk-region-tab="osaka"', html3)
+
+    def test_checked_in_region_data_and_tabs(self):
+        doc = json.loads(read("data/idol_rookies.json"))
+        html_text = read("rookies.html")
+        total = doc["counts"]["total"]
+        by_region = doc["counts"]["byRegion"]
+        self.assertEqual(set(by_region), {"tokyo", "osaka", "other"})
+        self.assertEqual(sum(by_region.values()), total)
+        for e in doc["events"]:
+            self.assertTrue(e.get("region"), e["id"])
+        self.assertIn('data-rk-region-tab="all" data-ko="전체 %d" data-ja="すべて %d"' % (total, total), html_text)
+        for key, ko, ja in rook.REGION_GROUPS:
+            c = by_region[key]
+            if c > 0:
+                self.assertIn('data-rk-region-tab="%s" data-ko="%s %d" data-ja="%s %d"'
+                              % (key, ko, c, ja, c), html_text)
+            else:
+                self.assertNotIn('data-rk-region-tab="%s"' % key, html_text)
+        cards = CARD_RE.findall(html_text)
+        for e in doc["events"]:
+            tag = next(t for t in cards if 'data-id="%s"' % e["id"] in t)
+            self.assertIn('data-region-group="%s"' % rook.region_group(e["region"]), tag)
+        self.assertIn('id="rk-result"', html_text)
+        self.assertIn('data-ko="전체 %d건 중 %d건 표시" data-ja="全%d件中 %d件表示"'
+                      % (total, total, total, total), html_text)
+        self.assertIn('data-aria-ko="지역 선택" data-aria-ja="地域を選択"', html_text)
 
 
 if __name__ == "__main__":
