@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T00:33:01+09:00",
+ "generatedAt": "2026-12-28T00:37:31+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -140812,6 +140812,203 @@
     "idolwatch.jp"
    ],
    "evidence": "idolwatch 이름 검색 '未完成パズル' → https://idolwatch.jp/group/95909 · idolwatch 프로필 https://idolwatch.jp/group/95909",
+   "status": "ok"
+  },
+  "ネコプラpixx": {
+   "name": "ネコプラpixx.",
+   "teamKey": "ネコプラpixx",
+   "slug": "pixx",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 7,
+   "lastProfileAttemptAt": "2026-12-28T00:37:10+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/2979",
+    "query": "ネコプラpixx.",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E3%83%8D%E3%82%B3%E3%83%97%E3%83%A9pixx.&idol_type=group",
+    "matchedName": "ネコプラpixx.",
+    "meta": "東京都・9人",
+    "queries": [
+     "ネコプラpixx."
+    ]
+   },
+   "bioJa": "ネコプラpixx.は2016年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「ダークファンタジー個性派」。現在9人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/2979",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 9,
+   "links": {
+    "tiktok": "https://www.tiktok.com/@necopla.official"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/NECOPLASTIC",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@necopla.official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/pixx.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_NECOPLASTIC.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "佐藤りりな",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/ririnaNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/lysriri",
+     "sourceUrl": "https://idolwatch.jp/member/9713",
+     "photo": "images/pixx-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_ririnaNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "사토리리나"
+    },
+    {
+     "name": "白石すい",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/suiNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/suinecopla",
+     "sourceUrl": "https://idolwatch.jp/member/9714",
+     "photo": "images/pixx-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_suiNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "시로이시스이"
+    },
+    {
+     "name": "奏歌らら",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/raraNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/raranecopla",
+     "sourceUrl": "https://idolwatch.jp/member/9715",
+     "photo": "images/pixx-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_raraNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "소타라라"
+    },
+    {
+     "name": "月野るる",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/rurunecopla",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/ruru.necopla",
+     "sourceUrl": "https://idolwatch.jp/member/9716",
+     "photo": "images/pixx-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_rurunecopla.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "츠키노루루"
+    },
+    {
+     "name": "夏音れいら",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/reiraNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/9717",
+     "photo": "images/pixx-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_reiraNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "카온레이라"
+    },
+    {
+     "name": "増田みい",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/miiNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/0324miiii/",
+     "sourceUrl": "https://idolwatch.jp/member/9718",
+     "photo": "images/pixx-m6.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_miiNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "조타미이"
+    },
+    {
+     "name": "熊乃しおん",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/shioNECOPLA",
+     "tiktokUrl": "https://www.tiktok.com/@kuma_san_dayo",
+     "instagramUrl": "https://www.instagram.com/shion__day",
+     "sourceUrl": "https://idolwatch.jp/member/9719",
+     "photo": "images/pixx-m7.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_shioNECOPLA.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "쿠마노시온"
+    },
+    {
+     "name": "小梨さわ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/sawaNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146200",
+     "photo": "images/pixx-m8.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_sawaNECOPLA.webp",
+     "xUrlCheck": 403,
+     "nameKo": "쇼나시사와"
+    },
+    {
+     "name": "那都奈つな",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/tsunaNECOPLA",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/146203",
+     "photo": "images/pixx-m9.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_tsunaNECOPLA.webp",
+     "xUrlCheck": 403,
+     "nameKo": "나미야코나츠나"
+    }
+   ],
+   "memberNames": [
+    "佐藤りりな",
+    "白石すい",
+    "奏歌らら",
+    "月野るる",
+    "夏音れいら",
+    "増田みい",
+    "熊乃しおん",
+    "小梨さわ",
+    "那都奈つな"
+   ],
+   "membersKo": [
+    "사토리리나",
+    "시로이시스이",
+    "소타라라",
+    "츠키노루루",
+    "카온레이라",
+    "조타미이",
+    "쿠마노시온",
+    "쇼나시사와",
+    "나미야코나츠나"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 이름 검색 'ネコプラpixx.' → https://idolwatch.jp/group/2979 · idolwatch 프로필 https://idolwatch.jp/group/2979",
    "status": "ok"
   }
  }
