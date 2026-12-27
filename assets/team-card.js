@@ -9,6 +9,8 @@
   var DATA_URL = "data/idol_teams.json";
   // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
   var VIDEOS_URL = "data/team_videos.json";
+  // 📸 팀별 상시 체키·특전권 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
+  var CHEKI_URL = "data/team_cheki_prices.json";
   var YT_EMBED = "https://www.youtube-nocookie.com/embed/";
   // 팀·공연 정보 제공(제보) 폼 — JA·KO 분리.
   var SUBMIT_FORM_URLS = {
@@ -60,6 +62,10 @@
       videoPlay: "여기서 재생",
       videoOpen: "▶ YouTube에서 열기",
       videoNote: "클릭하면 이 자리에서 바로 재생돼요. 영상은 YouTube에서 불러와요.",
+      chekiTitle: "📸 체키·특전권 시세",
+      chekiSource: "공식 안내 ↗",
+      chekiMeta: "상시 요금 기준 · 공연별 변동 가능",
+      chekiAria: function (name) { return name + " 체키·특전권 시세"; },
       videoKinds: {
         official_mv: "공식 MV", official_live: "공식 라이브 영상", official_live_mv: "공식 라이브·MV",
         official_lyric_video: "공식 가사 영상", official_image_movie: "공식 이미지 무비",
@@ -97,6 +103,10 @@
       videoPlay: "ここで再生",
       videoOpen: "▶ YouTubeで開く",
       videoNote: "クリックするとこの場所で再生されます。動画はYouTubeから読み込みます。",
+      chekiTitle: "📸 チェキ・特典会料金",
+      chekiSource: "公式案内 ↗",
+      chekiMeta: "常時料金基準・公演により変動あり",
+      chekiAria: function (name) { return name + " チェキ・特典会料金"; },
       videoKinds: {
         official_mv: "公式MV", official_live: "公式ライブ映像", official_live_mv: "公式ライブ・MV",
         official_lyric_video: "公式リリックビデオ", official_image_movie: "公式イメージムービー",
@@ -125,6 +135,8 @@
   var videosPromise = null;
   var boardMap = null;
   var boardsPromise = null;
+  var chekiMap = null;
+  var chekiPromise = null;
   var langObserver = null;
 
   function getLang() {
@@ -186,7 +198,8 @@
   function loadTeams() {
     if (teamMap) return Promise.resolve(teamMap);
     if (!teamsPromise) {
-      teamsPromise = fetch(DATA_URL, { cache: "force-cache" })
+      // no-cache: ETag 조건부 재검증(안 바뀌면 304, 바뀌면 즉시 최신본) — 새벽 전수 갱신 뒤 옛 캐시가 남지 않게 한다.
+      teamsPromise = fetch(DATA_URL, { cache: "no-cache" })
         .then(function (res) {
           if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
           return res.json();
@@ -224,7 +237,7 @@
   function loadVideos() {
     if (videoMap) return Promise.resolve(videoMap);
     if (!videosPromise) {
-      videosPromise = fetch(VIDEOS_URL, { cache: "force-cache" })
+      videosPromise = fetch(VIDEOS_URL, { cache: "no-cache" })
         .then(function (res) {
           if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
           return res.json();
@@ -286,6 +299,49 @@
       if (normName(keys[i]) === key) return boardMap.get(keys[i]);
     }
     return null;
+  }
+
+  /* 📸 체키·특전권 요금표 — 모달을 열 때 1회만 lazy fetch. 공식 출처 URL 이 있고 가격이 확인된 팀만 싣는다. */
+  function loadCheki() {
+    if (chekiMap) return Promise.resolve(chekiMap);
+    if (!chekiPromise) {
+      chekiPromise = fetch(CHEKI_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          var map = new Map();
+          var teams = (doc && doc.teams && typeof doc.teams === "object") ? doc.teams : {};
+          Object.keys(teams).forEach(function (key) {
+            var entry = teams[key];
+            if (!entry || !Array.isArray(entry.items) || !entry.items.length) return;
+            if (!/^https:\/\//i.test(String(entry.sourceUrl || ""))) return;
+            var valid = entry.items.filter(function (it) {
+              var price = it ? Number(it.priceJpy) : NaN;
+              return it && isFinite(price) && price > 0 && (it.labelJa || it.labelKo);
+            });
+            if (!valid.length) return;
+            var clean = { entry: entry, items: valid };
+            if (key) map.set(String(key), clean);
+            if (entry.name) map.set(normName(entry.name), clean);
+          });
+          chekiMap = map;
+          return map;
+        })
+        .catch(function (err) {
+          chekiPromise = null;
+          throw err;
+        });
+    }
+    return chekiPromise;
+  }
+
+  function findCheki(name) {
+    if (!chekiMap) return null;
+    var key = normName(name);
+    if (!key) return null;
+    return chekiMap.get(key) || null;
   }
 
   function makeBoardCta(name) {
@@ -491,6 +547,11 @@
       if (!current || current.name !== requestedName) return;
       if (overlay && !overlay.hidden) renderModal();
     }).catch(function () { /* 게시판 목록 없이도 모달은 동작 */ });
+    // 📸 체키·특전권 요금표: 로드되면 모달을 다시 그려 요금 박스를 넣는다. 없거나 실패해도 모달은 그대로.
+    loadCheki().then(function () {
+      if (!current || current.name !== requestedName) return;
+      if (overlay && !overlay.hidden) renderModal();
+    }).catch(function () { /* 요금표 없이도 모달은 동작 */ });
   }
 
   function closeTeamCard() {
@@ -704,6 +765,50 @@
     return box;
   }
 
+  /* 📸 체키·특전권 시세 박스 — 공식 출처에서 확인된 항목만 미니 표로 보여 준다. 없으면 null(섹션 숨김). */
+  function renderCheki(cheki, displayName) {
+    if (!cheki || !cheki.entry || !Array.isArray(cheki.items) || !cheki.items.length) return null;
+    var tr = t();
+    var lang = getLang();
+    var entry = cheki.entry;
+    var src = String(entry.sourceUrl || "");
+    if (!/^https:\/\//i.test(src)) return null;
+    var box = el("section", "tc-cheki");
+    box.setAttribute("aria-label", (tr.chekiAria && displayName) ? tr.chekiAria(displayName) : tr.chekiTitle);
+    var head = el("div", "tc-cheki-head");
+    head.appendChild(el("h3", "tc-cheki-title", tr.chekiTitle));
+    box.appendChild(head);
+    var list = el("ul", "tc-cheki-list");
+    cheki.items.forEach(function (it) {
+      var label = (lang === "ja" ? (it.labelJa || it.labelKo) : (it.labelKo || it.labelJa)) || "";
+      var note = (lang === "ja" ? (it.noteJa || "") : (it.noteKo || "")) || "";
+      if (!label) return;
+      var row = el("li", "tc-cheki-row");
+      var main = el("div", "tc-cheki-main");
+      main.appendChild(el("span", "tc-cheki-label", label));
+      if (note) main.appendChild(el("span", "tc-cheki-note", note));
+      row.appendChild(main);
+      var price = Number(it.priceJpy);
+      row.appendChild(el("span", "tc-cheki-price", "¥" + price.toLocaleString("ja-JP")));
+      list.appendChild(row);
+    });
+    if (!list.childNodes.length) return null;
+    box.appendChild(list);
+    var teamNote = (lang === "ja" ? (entry.noteJa || "") : (entry.noteKo || "")) || "";
+    if (teamNote) box.appendChild(el("p", "tc-cheki-sub", teamNote));
+    var foot = el("div", "tc-cheki-foot");
+    var a = document.createElement("a");
+    a.className = "tc-cheki-src";
+    a.href = src;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = tr.chekiSource;
+    foot.appendChild(a);
+    foot.appendChild(el("span", "tc-cheki-meta", tr.chekiMeta));
+    box.appendChild(foot);
+    return box;
+  }
+
   function membersView(members, lang) {
     var countLabel = function (n) { return lang === "ja" ? n + "人" : n + "명"; };
     if (Array.isArray(members)) {
@@ -869,6 +974,10 @@
 
     if (memberProfiles) body.appendChild(memberProfiles);
 
+    // 📸 체키·특전권 시세 — 공식 출처에서 확인된 팀만 표시(없는 팀은 섹션 자체를 넣지 않는다).
+    var chekiSection = renderCheki(findCheki(team.name || name), displayName);
+    if (chekiSection) body.appendChild(chekiSection);
+
     var linkCount = renderLinks(body, team);
 
     var videoSection = renderVideoSection(video, displayName);
@@ -877,7 +986,7 @@
     body.appendChild(makeCta(name));
     appendAux(body, name);
 
-    if (!bio && !base && !members && !linkCount && !videoSection && !memberProfiles && !safeUrl(team.photo)) {
+    if (!bio && !base && !members && !linkCount && !videoSection && !memberProfiles && !chekiSection && !safeUrl(team.photo)) {
       body.appendChild(el("p", "tc-note", tr.missing));
     } else {
       body.appendChild(el("p", "tc-note", tr.note));

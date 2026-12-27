@@ -429,6 +429,135 @@ html[data-lang="ja"] .tc-mp-title {
 }
 .tc-mp-x:active { transform: scale(0.95); }
 
+/* ── 📸 체키·특전권 시세 (공식 확인 요금표) ── */
+.tc-cheki {
+  border: 1px solid #F6E4EA;
+  border-radius: 14px;
+  background:
+    radial-gradient(200px 110px at 100% 0%, rgba(255, 184, 206, 0.32), transparent 72%),
+    radial-gradient(180px 100px at 0% 100%, rgba(168, 230, 207, 0.28), transparent 74%),
+    linear-gradient(160deg, #FFF7FA 0%, #FFFFFF 55%, #F3FCF8 100%);
+  padding: 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.tc-cheki-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.tc-cheki-title {
+  margin: 0;
+  font-family: var(--font-display, "Do Hyeon", "Pretendard", sans-serif);
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #3F3238;
+}
+html[data-lang="ja"] .tc-cheki-title {
+  font-family: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", sans-serif;
+  letter-spacing: 0.02em;
+}
+.tc-cheki-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tc-cheki-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid #F3E4E9;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(120, 50, 78, 0.05);
+}
+.tc-cheki-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tc-cheki-label {
+  color: #3F3238;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tc-cheki-note {
+  color: #8B7A80;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tc-cheki-price {
+  flex: 0 0 auto;
+  align-self: center;
+  font-family: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--accent-strong, #C43D68);
+  white-space: nowrap;
+  text-align: right;
+}
+.tc-cheki-sub {
+  margin: 0;
+  color: #7A6B70;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.tc-cheki-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.tc-cheki-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid #EADCE2;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--accent-strong, #C43D68);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(120, 50, 78, 0.06);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tc-cheki-src:hover,
+.tc-cheki-src:focus-visible {
+  transform: translateY(-1px);
+  border-color: #F2789B;
+  background: #FFF4F8;
+  outline: none;
+}
+.tc-cheki-src:active { transform: scale(0.97); }
+.tc-cheki-meta {
+  color: #9A8B90;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .tc-links {
   display: flex;
   flex-wrap: wrap;
@@ -798,7 +927,8 @@ html[data-lang="ja"] .tc-oshi-btn {
   .tc-aux-btn,
   .tc-oshi-btn,
   .tc-video-play,
-  .tc-video-open {
+  .tc-video-open,
+  .tc-cheki-src {
     transition: none !important;
   }
   .tc-spinner { animation-duration: 1.8s; }
