@@ -195,7 +195,9 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
     const photos = members.filter((m) => m.photo).length;
     assert.equal((block.match(/class="rk-mem-photo"/g) || []).length, photos, e.id);
     for (const m of members) {
-      assert.ok(block.includes(`data-ko="${m.nameKo}" data-ja="${m.name}"`), e.id + ' ' + m.name);
+      // T-362: 독음 미확정 멤버(甘追いちご·小鞠もあ)는 nameKo 없이 KO 칸을 비운다
+      const ko = m.nameKo || '';
+      assert.ok(block.includes(`data-ko="${ko}" data-ja="${m.name}"`), e.id + ' ' + m.name);
       if (m.xUrl) assert.ok(block.includes(`href="${m.xUrl}"`), m.xUrl);
       if (m.photo) assert.ok(block.includes(`src="${m.photo}"`), m.photo);
     }
@@ -205,19 +207,31 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
       assert.ok(a.includes('data-aria-ko='), a);
       assert.ok(a.includes('data-aria-ja='), a);
     }
-    // 사진·X 가 없는 팀(LuvHz)은 텍스트 칩만
+    // 사진·X 가 모두 없는 멤버만 있는 팀은 텍스트 칩만
     if (xLinks === 0 && photos === 0) {
       assert.equal((block.match(/class="rk-mem-chip"/g) || []).length, members.length, e.id);
       assert.ok(!block.includes('class="rk-mem-x"'), e.id);
     }
   }
   assert.equal(withMembers, DOC.events.filter((e) => ((e.teamProfile || {}).members || []).length).length);
-  assert.equal(withMembers, 3, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz');
+  assert.equal(withMembers, 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T.');
   const spark = DOC.events.find((e) => e.teamKey === 'sugarspark');
   assert.equal(spark.teamProfile.members.length, 5);
   assert.ok(spark.teamProfile.bioJa && !spark.teamProfile.bioKo);
   assert.ok(cards[spark.id].includes('data-ko="" data-ja="'));   // JA 소개만 있는 팀은 KO 칸을 비운다
   const luv = DOC.events.find((e) => e.teamKey === 'luvhz');
-  assert.equal(luv.teamProfile.members.length, 4);
-  assert.ok(luv.teamProfile.members.every((m) => !m.photo && !m.xUrl));
+  assert.equal(luv.teamProfile.members.length, 5);                  // 12/27 新멤버 みつば 포함
+  assert.ok(luv.teamProfile.members.every((m) => m.photo && m.xUrl));
+  assert.ok(cards[luv.id].includes('href="https://x.com/LuvHz_mitsuba"'));
+  const sniper = DOC.events.find((e) => e.teamKey === 'sniper');
+  assert.equal(sniper.teamProfile.members.length, 7);
+  assert.ok(sniper.teamProfile.members.every((m) => m.photo && m.xUrl));
+  const goat = DOC.events.find((e) => e.teamKey === 'goat');
+  assert.equal(goat.teamProfile.members.length, 4);
+  assert.equal(goat.teamProfile.members.filter((m) => m.photo).length, 1);
+  assert.equal(goat.teamProfile.members.filter((m) => m.xUrl).length, 1);
+  for (const key of ['requiemharu', 'ziyola']) {
+    const band = DOC.events.find((e) => e.teamKey === key);
+    assert.equal(band.teamProfile, undefined, key + ' — 비아이돌 밴드는 프로필 없음');
+  }
 });

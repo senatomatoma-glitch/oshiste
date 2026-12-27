@@ -383,8 +383,9 @@ class CheckedInFileTests(unittest.TestCase):
             self.assertEqual(has_mv, bool(e.get("video")), e["id"])
 
     def test_rookie_cards_show_members_for_verified_teams_only(self):
-        # 2026-12-27 기준 data/idol_teams.json 검증값: SUGAR SPARK 5명(사진·X), ワッツ◎さーくる 7명(사진·X),
-        # LuvHz 4명(이름만 — memberProfiles 없음)
+        # 2026-12-27 기준 data/idol_teams.json 검증값:
+        # SUGAR SPARK 5명(사진·X), ワッツ◎さーくる 7명(사진·X), LuvHz 5명(사진·X — 12/27 新멤버 みつば 포함),
+        # SNiPER 7명·I♡DEVIL 4명·ケセラブルー 6명(사진·X), G.O.A.T. 4명(1명만 사진·X)
         by_team = {e.get("teamKey"): e for e in self.doc["events"]}
         spark = by_team[rook._norm("SUGAR SPARK")]["teamProfile"]
         self.assertEqual(len(spark["members"]), 5)
@@ -394,8 +395,9 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertTrue(spark["bioJa"].startswith("SUGAR SPARK") and HANGUL.search(spark["bioJa"]) is None)
         self.assertEqual([m["name"] for m in spark["members"]],
                          ["姫川りる", "夢ちろる", "甘追いちご", "水瀬けい", "明音りん"])
-        self.assertEqual([m["nameKo"] for m in spark["members"]],
-                         ["히메가와리루", "유메치로루", "칸츠이치고", "미나세케이", "아카네린"])
+        # T-362: 공식 읽기가 확인된 멤버는 띄어쓴 독음, 독음 미확정(甘追いちご)은 nameKo 없음
+        self.assertEqual([m.get("nameKo") for m in spark["members"]],
+                         ["히메가와 리루", "유메 치로루", None, "미나세 케이", "아카네 린"])
         self.assertEqual([m["xUrl"] for m in spark["members"]],
                          ["https://x.com/sgsp_riru", "https://x.com/sgsp_chirol", "https://x.com/sgsp_ichigo",
                           "https://x.com/sgsp_kei", "https://x.com/sgsp_rin"])
@@ -404,16 +406,51 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in what["members"]))
         luv = by_team[rook._norm("LuvHz")]["teamProfile"]
         self.assertEqual(luv["members"], [
-            {"name": "なぎ", "nameKo": "나기"}, {"name": "うみ", "nameKo": "우미"},
-            {"name": "小鞠もあ", "nameKo": "쇼마리모아"}, {"name": "恋羽すい", "nameKo": "코이하네스이"},
+            {"name": "なぎ", "nameKo": "나기", "photo": "assets/teams/luvhz-m1.webp", "xUrl": "https://x.com/LuvHz_nagi"},
+            {"name": "うみ", "nameKo": "우미", "photo": "assets/teams/luvhz-m2.webp", "xUrl": "https://x.com/LuvHz_umi"},
+            # 小鞠もあ — T-362 독음 미확정으로 원문 유지(nameKo 없음, KO 칸 비움)
+            {"name": "小鞠もあ", "photo": "assets/teams/luvhz-m3.webp", "xUrl": "https://x.com/LuvHz_moa"},
+            {"name": "恋羽すい", "nameKo": "코하네 스이", "photo": "assets/teams/luvhz-m4.webp", "xUrl": "https://x.com/LuvHz_sui"},
+            {"name": "みつば", "nameKo": "미츠바", "photo": "assets/teams/luvhz-m5.webp", "xUrl": "https://x.com/LuvHz_mitsuba"},
         ])
         self.assertEqual(luv["bioKo"], "토끼굴과 원더랜드를 모티프로 한 오사카 아이돌")
-        # 검증된 멤버가 없는 팀은 카드에도 멤버 섹션이 없다
-        for name in ("Requiem HARU.", "G.O.A.T.", "SNiPER", "I♡DEVIL", "ZIYOLA", "ケセラブルー"):
+        # 12/27 공식 X·공식 사이트·티켓 페이지로 확인된 팀 (사진·멤버·소개)
+        sniper = by_team[rook._norm("SNiPER")]["teamProfile"]
+        self.assertEqual(len(sniper["members"]), 7)
+        self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in sniper["members"]))
+        self.assertEqual([m["name"] for m in sniper["members"]],
+                         ["叶愛るあ", "二階堂むぎ", "道明寺いおり", "望月みる", "恋音ゆゆ", "涼音てん", "柑咲みかん"])
+        self.assertEqual([m["xUrl"] for m in sniper["members"]],
+                         ["https://x.com/sniper_rua", "https://x.com/sniper_mugi", "https://x.com/sniper_iori",
+                          "https://x.com/sniper_miru", "https://x.com/sniper__yuyu", "https://x.com/sniper__ten",
+                          "https://x.com/sniper__mikan"])
+        self.assertEqual(sniper["photo"], "assets/teams/sniper.webp")
+        self.assertIn("bioJa", sniper)
+        self.assertIsNone(HANGUL.search(sniper["bioJa"]))
+        devil = by_team[rook._norm("I♡DEVIL")]["teamProfile"]
+        self.assertEqual(len(devil["members"]), 4)
+        self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in devil["members"]))
+        self.assertEqual([m["xUrl"] for m in devil["members"]],
+                         ["https://x.com/yukanekonyun", "https://x.com/sumirecos0",
+                          "https://x.com/kamiyanyan_TKS", "https://x.com/tsukishiromiku"])
+        kes = by_team[rook._norm("ケセラブルー")]["teamProfile"]
+        self.assertEqual(len(kes["members"]), 6)
+        self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in kes["members"]))
+        self.assertEqual([m["nameKo"] for m in kes["members"]],
+                         ["우메야마 코코나", "히노 미하네", "세나 이로하", "카베시마 유이카", "코사카 아미", "시라이시 미소라"])
+        self.assertEqual(kes["photo"], "assets/teams/queserablue.webp")
+        goat = by_team[rook._norm("G.O.A.T.")]["teamProfile"]
+        self.assertEqual([m["name"] for m in goat["members"]],
+                         ["Kosuke Shimabara", "Riku", "SORA", "MOTOKI OHARA"])
+        self.assertEqual(goat["members"][0]["xUrl"], "https://x.com/kosukeshimahara")
+        self.assertEqual(sum(1 for m in goat["members"] if m.get("photo")), 1)
+        self.assertEqual(goat["photo"], "assets/teams/goat.webp")
+        # 비아이돌 밴드로 확인된 팀(Requiem HARU.·ZIYOLA)은 임의로 프로필을 꾸미지 않는다
+        for name in ("Requiem HARU.", "ZIYOLA"):
             ev = next((e for e in self.doc["events"] if rook._norm(e["team"]) == rook._norm(name)), None)
             self.assertIsNotNone(ev, name)
-            self.assertFalse((ev.get("teamProfile") or {}).get("members"), name)
-        # HTML: SUGAR SPARK 카드에 사진 5 · X 5 · 이름 쌍 5, LuvHz 카드에 텍스트 칩 4
+            self.assertFalse(ev.get("teamProfile"), name)
+        # HTML: SUGAR SPARK 카드에 사진 5 · X 5 · 이름 쌍 5, LuvHz 카드에 사진 5 · X 5
         spark_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
                           if 'data-team="%s"' % rook._norm("SUGAR SPARK") in t)
         self.assertIn('data-ko="👥 멤버" data-ja="👥 メンバー"', spark_card)
@@ -421,18 +458,19 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertEqual(spark_card.count('class="rk-mem-photo"'), 5)
         self.assertEqual(spark_card.count('class="rk-mem-x"'), 5)
         self.assertEqual(spark_card.count('class="rk-mem"'), 5)
-        self.assertIn('data-ko="히메가와리루" data-ja="姫川りる"', spark_card)
+        self.assertIn('data-ko="히메가와 리루" data-ja="姫川りる"', spark_card)
         self.assertIn('href="https://x.com/sgsp_riru"', spark_card)
         luv_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
                         if 'data-team="%s"' % rook._norm("LuvHz") in t)
-        self.assertIn('data-ko="4명" data-ja="4人"', luv_card)
-        self.assertEqual(luv_card.count('class="rk-mem-chip"'), 4)
-        self.assertNotIn('class="rk-mem-x"', luv_card)        # X 링크가 확인되지 않은 멤버는 버튼 없음
-        self.assertNotIn('class="rk-mem-photo"', luv_card)    # 확인된 사진 없음
-        self.assertIn('data-ko="쇼마리모아" data-ja="小鞠もあ"', luv_card)
-        # 멤버가 없는 카드에는 멤버 섹션 자체가 없다
-        self.assertEqual(self.html.count('class="rk-members"'), 3)
-        self.assertEqual(len(re.findall(r'data-rk-members="\d+"', self.html)), 3)
+        self.assertIn('data-ko="5명" data-ja="5人"', luv_card)
+        self.assertEqual(luv_card.count('class="rk-mem-photo"'), 5)
+        self.assertEqual(luv_card.count('class="rk-mem-x"'), 5)
+        self.assertEqual(luv_card.count('class="rk-mem"'), 5)
+        self.assertIn('data-ko="" data-ja="小鞠もあ"', luv_card)   # 독음 미확정 멤버는 KO 칸 비움
+        self.assertIn('href="https://x.com/LuvHz_mitsuba"', luv_card)
+        # 멤버 블록이 있는 카드: SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T.
+        self.assertEqual(self.html.count('class="rk-members"'), 7)
+        self.assertEqual(len(re.findall(r'data-rk-members="\d+"', self.html)), 7)
         # 사진은 로컬 에셋으로 실제 존재
         for src in re.findall(r'class="rk-mem-photo" src="([^"]+)"', self.html):
             self.assertTrue((ROOT / src).is_file(), src)
