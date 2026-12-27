@@ -74,7 +74,7 @@ class AnniversaryPageTests(unittest.TestCase):
     def test_oshite_design_tokens_and_assets(self):
         self.assertIn('src="assets/oshiste-mark.png"', self.body)
         self.assertIn('id="lang-toggle"', self.body)
-        self.assertIn('href="assets/anniversary.css"', self.head)
+        self.assertIn('href="assets/anniversary.css?v=', self.head)
         self.assertIn('src="assets/anniversary.js', self.body)
         for color in ("#FFFDFB", "#F2789B", "#A8E6CF"):
             self.assertIn(color, self.css)

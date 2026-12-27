@@ -501,10 +501,12 @@ class CheckedInFileTests(unittest.TestCase):
             self.assertIn(e["badge"], ("debut", "new_member", "restart"), e["id"])
             self.assertTrue(e["keyword"], e["id"])
             self.assertGreaterEqual(e["end"], self.doc["today"], e["id"])  # 종료된 공연 없음
-        # 케세라부르는 두 포털(이벤타노트+TicketDive)이 1건으로 병합됐다
+        # 케세라부르는 두 포털(이벤타노트+TicketDive)이 1건으로 병합됐고,
+        # 2026-12-27 T-363 확정 중복 정리로 이벤타노트 쪽이 빠져 mergedIds 는 1개다.
         kes = [e for e in evs if e.get("teamKey") == rook._norm("ケセラブルー")]
         self.assertEqual(len(kes), 1)
-        self.assertEqual(len(kes[0]["mergedIds"]), 2)
+        self.assertEqual(kes[0]["id"], "portal-tick-af5c103835")
+        self.assertEqual(kes[0]["mergedIds"], ["portal-tick-af5c103835"])
 
     def test_html_cards_and_filters(self):
         cards = CARD_RE.findall(self.html)

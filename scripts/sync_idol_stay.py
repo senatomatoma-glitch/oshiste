@@ -1941,6 +1941,10 @@ def is_non_idol_band_event(ev: dict) -> bool:
     """공연 제목(artist)·공연명(title)·출연진(lineup)에 비아이돌 밴드 이름이 있으면 True."""
     if not isinstance(ev, dict):
         return False
+    # oshi(오시카츠) 카테고리는 일반 아티스트·록페스(見放題東京·RADIO CRAZY 등)의 의도된 분류다.
+    # 밴드 이름이 출연진에 있어도 oshi 이벤트는 이 규칙으로 거르지 않는다(T-363).
+    if str(ev.get("cat") or "") == "oshi":
+        return False
     parts = [ev.get("artist"), ev.get("title")]
     parts.extend(str(x) for x in (ev.get("lineup") or []))
     return extra_sources.is_non_idol_band_text(" ".join(str(p) for p in parts if p))
@@ -1957,26 +1961,66 @@ def drop_non_idol_band_events(events: list):
     return kept, dropped
 
 
-# 중복 공연 정리 (2026-12-27, 아카네 T-363 중복 4쌍 중 오늘 12/27 4쌍) — 같은 공연이 서로 다른 출처에서
-# 따로 들어와 카드가 두 장씩 보이면, 정보가 더 많은 쪽을 남기고 아래 id 기록을 뺀다(재수집돼도 다시 안 붙는다).
+# 수동 이벤트 제외 (2026-12-27, T-363 아카네 데이터 QA) -------------------------------
+# 이름 규칙만으로 거르면 오탐이 나는 건 공연 ID를 정확히 지정해 뺀다.
+MANUAL_DROP_EVENT_IDS = frozenset({
+    # 久遠(록 밴드) 3rd EP「万華鏡」Release Tour 大阪編 — '久遠'이라는 동명 아이돌과 혼동 금지.
+    # 이름 규칙이 아니라 이 공연 ID만 정확히 뺀다(auto-clubdrop-58179).
+    "auto-clubdrop-58179",
+})
+
+# 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
+# 정보가 더 많은 쪽을 남기고 아래 id 를 뺀다(재수집돼도 다시 안 붙는다).
+# 1차 — 오늘(12/27) 4쌍:
 # - portal-idol-80668cb083 (LuvHz 연말긴급단독공연, 아이돌라이브포탈) → auto-varon-58035 유지 (VARON 공식 일정·가격·티켓·당일권)
 # - portal-even-748b7b66a0 (みんがる DAY 12:30, 이벤타노트) → portal-idol-537c98d45c 유지 (TicketDive 링크)
 # - portal-even-207145caa2 (みんがる NIGHT 18:00, 이벤타노트·DAY 티켓 링크 오류) → portal-idol-2e9e93015a 유지 (TicketDive NIGHT 링크)
 # - portal-even-61bdce09f3 (HEROINES X'mas 12:00, 이벤타노트) → portal-zepp-5fad5c0ee3 유지 (Zepp 공식·출연진 상세)
+# 2차 — T-363 2순위 확정 중복 14건 (다른 회장 표기·제목으로 잡힌 같은 공연 쌍):
+# - portal-tick-3c098e5c8c → portal-idol-e6b9b8c95c (12/28 ちょこみんと初単独公演, idolgenba 유지)
+# - portal-tick-56423fdde8 → portal-idol-a577aae8bb (12/31 RISING 2026 ▶︎2027, idolgenba 유지)
+# - portal-tick-321549d1e7 → portal-idol-3647496e31 (1/9 #キラピュランド vol.3, idolgenba 유지)
+# - portal-even-5fa0410aa0 → portal-tick-034f5a002d (1/20 feelNEO大阪定期公演, 판매 일정·티켓 링크 있는 TicketDive 유지)
+# - portal-even-e1d8c7ad9e → portal-live-54dea76015 (2/5 Hexagram-望まひろLAST LIVE-, 라인업·티켓 풍부한 LivePocket 유지)
+# - portal-idol-098da0bf17 → portal-idol-8de3d5bebb (1/6 星宙きらり生誕LIVE《単独編》17:30, OPEN·티켓 있는 idolgenba 유지)
+# - portal-idol-9af47a8d9e → portal-idol-79eddc3036 (1/6 同 공연 19:00 대반편, OPEN 18:30 있는 idolgenba 유지)
+# - portal-even-265052a174 → portal-tick-af5c103835 (1/31 ケセラブルー デビューライブ, 판매 일정·티켓 링크 있는 TicketDive 유지)
+# - portal-zepp-13fe56bc23 → portal-live-e5b5d871ce (2/10 おこさまぷれ〜と。10th, 판매 일정·가격·티켓 링크 있는 LivePocket 유지)
+# - portal-live-933803f33e → ateez-kobe-20270213 (2/13 ATEEZ, K-POP 손 큐레이션 정본 유지)
+# - portal-live-12d5169415 → ateez-kobe-20270213 (2/14 ATEEZ, K-POP 손 큐레이션 정본 유지)
+# - portal-live-fc1ed07733 → andteam-kobe-20270203 (2/4 &TEAM, K-POP 손 큐레이션 정본 유지)
+# - portal-idol-726df056de → portal-tick-a0b5236f4f (12/31 25:45/26:00 표기 → TicketDive 공식 1/1 1:45/2:00)
+# - kr-auto-ticketlink-66731 → cnblue-seoul-20270220 (2/20~21 CNBLUE, 2027 H1 손 큐레이션 정본 유지)
 DUPLICATE_EVENT_DROP_IDS = (
     "portal-idol-80668cb083",
     "portal-even-748b7b66a0",
     "portal-even-207145caa2",
     "portal-even-61bdce09f3",
+    "portal-tick-3c098e5c8c",
+    "portal-tick-56423fdde8",
+    "portal-tick-321549d1e7",
+    "portal-even-5fa0410aa0",
+    "portal-even-e1d8c7ad9e",
+    "portal-idol-098da0bf17",
+    "portal-idol-9af47a8d9e",
+    "portal-even-265052a174",
+    "portal-zepp-13fe56bc23",
+    "portal-live-933803f33e",
+    "portal-live-12d5169415",
+    "portal-live-fc1ed07733",
+    "portal-idol-726df056de",
+    "kr-auto-ticketlink-66731",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
+DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
 
 
 def drop_duplicate_events(events: list):
-    """중복 쌍의 불필요한 쪽(DUPLICATE_EVENT_DROP_IDS)을 빼고 (남긴 목록, 뺀 수)를 돌려준다."""
+    """중복 쌍의 불필요한 쪽(DUPLICATE_EVENT_DROP_IDS)·수동 제외 id(MANUAL_DROP_EVENT_IDS)를 빼고
+    (남긴 목록, 뺀 수)를 돌려준다."""
     kept, dropped = [], 0
     for ev in events or []:
-        if isinstance(ev, dict) and ev.get("id") in DUPLICATE_EVENT_DROP_SET:
+        if isinstance(ev, dict) and ev.get("id") in DROPPED_EVENT_IDS:
             dropped += 1
             continue
         kept.append(ev)
@@ -2110,17 +2154,21 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     report.update(dstats)
     # 출연진(lineup)에 비아이돌 밴드 이름이 있으면 상세를 붙인 뒤 빠낸다.
     events, dropped_band = drop_non_idol_band_events(events)
+    events, dropped_id = drop_duplicate_events(events)
     report["dropped_non_idol_band"] = report.get("dropped_non_idol_band", 0) + dropped_band
+    if dropped_id:
+        report["dropped_duplicate"] = report.get("dropped_duplicate", 0) + dropped_id
     report["kept"] = len(events)
     return events, report
 
 
 def load_auto_events() -> list:
-    """직전에 저장된 자동 수집분(실패 시 대체용). 비아이돌 밴드 규칙에 걸리는 이벤트는 뺀다."""
+    """직전에 저장된 자동 수집분(실패 시 대체용). 비아이돌 밴드 규칙·수동 제외 id 에 걸리는 이벤트는 뺀다."""
     try:
         doc = load_json(AUTO_EVENTS_PATH)
         events = [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
         kept, _ = drop_non_idol_band_events(events)
+        kept, _ = drop_duplicate_events(kept)
         return kept
     except Exception:
         return []
@@ -3598,8 +3646,20 @@ TARGET_TYPES = ("idol", "artist", "character", "celebrity")
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
 
+# 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).
+# - 'andmore'·'and more!!' 만 있는 항목은 팀이 아니므로 빈 문자열로.
+# - 'Calls Name Again andmore!!'→'Calls Name Again', 'シンガーズハイ and more…'→'シンガーズハイ',
+#   'SKILL of light andmore!!'→'SKILL of light' 처럼 뒤에 붙은 안내문만 뗀다.
+#   ('ODMR andmore!! 【DJ】Shige-Bitch' 처럼 뒤에 다른 출연·괄호가 더 붙은 복합 표기는 건드리지 않는다.)
+_ANDMORE_ONLY_RE = re.compile(r"^(?:and\s*more|andmore)\s*(?:!!|!|…|\.\.\.)?$", re.I)
+_ANDMORE_SUFFIX_RE = re.compile(r"[\s　]+(?:and\s*more|andmore)\s*(?:!!|!|…|\.\.\.)?\s*$", re.I)
+
+
 def _team_clean(name: str) -> str:
-    return re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+    s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+    if _ANDMORE_ONLY_RE.match(s):
+        return ""
+    return _ANDMORE_SUFFIX_RE.sub("", s).strip()
 
 
 # 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·
@@ -3693,7 +3753,10 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             ev_target = "idol"
         names = []
         if src == "curated" and ev.get("artist"):
-            names.append(_team_clean(ev["artist"]))
+            # 페스티벌(아이돌 대상)의 공연명은 팀명이 아니다 — 출연진(lineup)만 팀으로 담는다.
+            # (見放題東京·RADIO CRAZY 같은 oshi 아티스트 대상 페스티벌은 의도된 분류라 그대로 둔다.)
+            if not (ev_target == "idol" and event_format(ev) == "fes"):
+                names.append(_team_clean(ev["artist"]))
         for x in (ev.get("lineup") or []):
             names.append(_team_clean(x))
         for nm in names:
@@ -6321,6 +6384,9 @@ def main(argv=None) -> int:
         events, dropped_non_idol_band = drop_non_idol_band_events(events)
         if dropped_non_idol_band:
             print("IDOL_NON_IDOL_BAND dropped=%d total=%d" % (dropped_non_idol_band, len(events)))
+        events, dropped_manual_ids = drop_duplicate_events(events)
+        if dropped_manual_ids:
+            print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_manual_ids, len(events)))
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

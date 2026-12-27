@@ -80,8 +80,9 @@ test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데�
     assert.ok(e.end >= DOC.today, e.id + ' ended');
   }
   const kes = DOC.events.filter((e) => e.titleJa.includes('ケセラブルー'));
-  assert.equal(kes.length, 1, 'ケセラブルー 두 포털은 1건으로 병합');
-  assert.equal(kes[0].mergedIds.length, 2);
+  assert.equal(kes.length, 1, 'ケセラブルー 중복 정리 후 1건');
+  assert.equal(kes[0].id, 'portal-tick-af5c103835');
+  assert.deepEqual(kes[0].mergedIds, ['portal-tick-af5c103835']);
 });
 
 test('rookies.html: 카드 DOM 이 JSON 과 1:1 (id·구분·배지·월)', () => {

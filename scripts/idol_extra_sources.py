@@ -57,13 +57,35 @@ _GOODS_ONLY = re.compile(r"スウェット|Tシャツ|パーカー|トートバ�
 # 3차(2026-12-27, 아카네 T-363 「제외 추천」):
 # - ZIYOLA: LOUD 록 밴드(TuneCore·TicketDive 공식). 2027-01-29 アメリカ村 DROP 「ZIYOLA再始動主催 E.D.E.N」 (auto-clubdrop-58428).
 #   (Requiem HARU. 는 12/30 DROP 공연 자체가 혼합 공연일 수 있어 공연은 남기고 신인 목록(oshiste_rookies)에서만 뺀다.)
+# - COUNTERPARTS: 미국 하드코어 밴드(BLOODAXE TOUR 일본 투어 상대 출연, auto-clubdrop-55850).
+# - DRAIN: 하드코어 밴드(BLOODAXE TOUR, auto-clubdrop-53417).
+# - NETH PRIERE CAIN: 비주얼계 밴드(梅田Zeela 1/21·1/22, auto-zeela-54420/54421).
+# - the paddles: 록 밴드(FC 한정 라이브, auto-zeela-56384).
+# - Amber's: 소니뮤직 2인 밴드·음악 유닛(auto-beyond-56376).
+# - Crab 蟹 Club: 밴드(투어, auto-clubdrop-55079).
+# - 超☆社会的サンダル: 록 밴드(FC 라이브, auto-vijon-56261).
+# - soratobiwo: 밴드(15주년 원맨, auto-vijon-56961).
+# - 畑歩: 싱어송라이터(생일 원맨, auto-bangboo-55873).
+# - Adam's miss: 록 밴드(미니 앨범 투어, auto-beyond-56676). 데이터에 곱은따옴표 표기(Adam’s miss)도 있어 둘 다 둔다.
+# - OneOnceOver: 밴드(원맨 투어, auto-varon-51962).
+# - ベリーグッドマン: 일반 보컬 유닛(메이저 10주년 투어, portal-idol-388a543c06).
+# - 大野瞬: 솔로 싱어송라이터(神戸ワンマンライブ, portal-tige-f88d883631·후속 편 portal-tige-167053ea0a).
+# - トッポギ侍: 유튜버 이벤트(1부·2부, portal-live-6e5104975f/portal-live-3a302290d9).
+# '久遠'(록 밴드 3rd EP「万華鏡」Release Tour 大阪編, auto-clubdrop-58179)은 동명 아이돌과 혼동될 수 있어
+# 이름 규칙에 넣지 않고 sync_idol_stay.MANUAL_DROP_EVENT_IDS 에서 그 공연 ID만 정확히 뺀다.
 # 'I♡DEVIL'·'Devil ANTHEM.' 같은 실제 아이돌이 부분 일치로 걸리지 않게 ASCII 이름은
 # ASCII 영숫자 단어 경계로, 일본어 이름은 그대로 부분 일치로 대조한다.
-NON_IDOL_BAND_NAMES = ("DEVILOOF", "EGG BRAIN")
+NON_IDOL_BAND_NAMES = (
+    "DEVILOOF", "EGG BRAIN",
+    "COUNTERPARTS", "DRAIN", "NETH PRIERE CAIN", "the paddles", "Amber's",
+    "Crab 蟹 Club", "超☆社会的サンダル", "soratobiwo", "Adam's miss", "Adam’s miss",
+    "OneOnceOver",
+)
 NON_IDOL_ARTIST_NAMES = (
     "GASTUNK", "KRUELTY", "シナリオアート",
     "松岡英明", "THE冠", "草野華余子",
     "ZIYOLA",
+    "畑歩", "ベリーグッドマン", "大野瞬", "トッポギ侍",
 )
 NON_IDOL_NAMES = NON_IDOL_BAND_NAMES + NON_IDOL_ARTIST_NAMES
 _NON_IDOL_ASCII = re.compile(

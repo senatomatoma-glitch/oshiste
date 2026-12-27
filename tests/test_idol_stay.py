@@ -1787,8 +1787,8 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         events = [
             {"id": "auto-clubdrop-45490", "artist": "新神楽忘年会 愛と誠2026 4th Day",
              "lineup": ["詳細画像をご確認下さい。"], "auto": True, "cat": "chika"},
-            {"id": "auto-clubdrop-53417", "artist": "BLOODAXE TOUR DRAIN JAPAN TOUR 2027",
-             "lineup": ["DRAIN", "wTBA"], "auto": True, "cat": "chika"},
+            {"id": "auto-sample-53417", "artist": "SAMPLE STAGE 2027",
+             "lineup": ["SAMPLE", "wTBA"], "auto": True, "cat": "chika"},
             {"id": "auto-vijon-56036", "artist": "I♡DEVIL Debut Live",
              "lineup": ["I♡DEVIL"], "auto": True, "cat": "chika"},
         ]
@@ -1797,7 +1797,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         self.assertNotIn("詳細画像をご確認下さい。", names)
         self.assertNotIn("wTBA", names)
         self.assertIn("I♡DEVIL", names)
-        self.assertIn("DRAIN", names)
+        self.assertIn("SAMPLE", names)
         # 팀 DB에서만 빼고 공연(이벤트) 자체는 날리지 않는다.
         kept, dropped = idol.drop_non_idol_band_events(events)
         self.assertEqual(dropped, 0)
@@ -1825,7 +1825,7 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         # 플레이스홀더 팀명이 있던 공연 자체는 팀 DB에서만 빼고 이벤트로 유지한다.
         planner = json.loads(files["data/idol_planner_events.json"])
         ids = {ev["id"] for ev in planner["events"]}
-        for kept_id in ("auto-clubdrop-45490", "auto-clubdrop-53417", "auto-beyond-53139"):
+        for kept_id in ("auto-clubdrop-45490", "auto-beyond-53139"):
             self.assertIn(kept_id, ids)
         # 실제 아이돌은 그대로 남긴다.
         page = files["idol-stay.html"]
@@ -1833,6 +1833,164 @@ class NonIdolBandExclusionTests(unittest.TestCase):
             self.assertIn(keep, page)
         for keep_name in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール(BAND SET)", "VELLE.J", "タイトル未定"):
             self.assertIn(keep_name, names)
+
+    # ---- 3차 (2026-12-27 T-363): 비아이돌 17건·가짜 팀·확정 중복 ----
+    def test_third_batch_non_idol_names_blocked(self):
+        for text in (
+            "BLOODAXE TOUR COUNTERPARTS JAPAN TOUR 2027",
+            "BLOODAXE TOUR DRAIN JAPAN TOUR 2027",
+            "NETH PRIERE CAIN 新春単独公演TOUR2027「新春祈願-大阪編DAY1-」",
+            "the paddles FC限定ライブツアー “フアンクラブ感謝祭vol.1”",
+            "Amber's LIVE 2027「Dead Stock」対バンTOUR",
+            "Crab 蟹 Club LIVE TOUR 「From C to YOU」",
+            "超☆社会的サンダル 2027FCライブ「歯恋汰陰♡彡 楽園、此処二有リ。其之二」",
+            "soratobiwo 15th Anniversary 「soratobiwo with FRIENDS」one-man live",
+            "畑歩 Birthday One-man live 「ORBIT」",
+            "Adam's miss 2nd mini album 「MY ANATOMY」release -PSYCHE CYCLE TOUR-",
+            "Adam’s miss 他",
+            "OneOnceOver presents『Magic Glow Live Tour 2026』－Tour Final－",
+            "ベリーグッドマン メジャーデビュー10周年記念 ツアー2027",
+            "大野瞬『First Light』【神戸ワンマンライブ】",
+            "トッポギ侍 〜大阪公演〜【1部】",
+        ):
+            self.assertTrue(idol.extra_sources.is_non_idol_band_text(text), text)
+
+    def test_third_batch_keeps_real_idols_and_coldrain(self):
+        for text in ("I♡DEVIL Debut Live", "Devil ANTHEM. 定期公演", "coldrain", "MEGA VEGAS 2027",
+                     "SOOPIN 生誕ライブ", "久遠 生誕祭"):
+            self.assertFalse(idol.extra_sources.is_non_idol_band_text(text), text)
+
+    def test_oshi_category_events_are_not_dropped_by_non_idol_rule(self):
+        events = [
+            {"id": "mihoudai-tokyo-20270306", "cat": "oshi", "artist": "見放題東京2027",
+             "lineup": ["超☆社会的サンダル", "the paddles"]},
+            {"id": "auto-zeela-56384", "cat": "chika",
+             "artist": "the paddles FC限定ライブツアー", "lineup": ["the paddles"]},
+        ]
+        kept, dropped = idol.drop_non_idol_band_events(events)
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["id"] for e in kept], ["mihoudai-tokyo-20270306"])
+
+    def test_manual_drop_ids_exact(self):
+        events = [
+            {"id": "auto-clubdrop-58179", "artist": "久遠 3rd EP「万華鏡」Release Tour 大阪編", "lineup": ["久遠"]},
+            {"id": "auto-clubdrop-99999", "artist": "久遠 生誕祭", "lineup": ["久遠"]},
+            {"id": "portal-tick-3c098e5c8c", "artist": "ちょこみんと初単独公演"},
+            {"id": "portal-idol-e6b9b8c95c", "artist": "ちょこみんと初単独公演"},
+        ]
+        kept, dropped = idol.drop_duplicate_events(events)
+        self.assertEqual(dropped, 2)
+        self.assertEqual([e["id"] for e in kept], ["auto-clubdrop-99999", "portal-idol-e6b9b8c95c"])
+        self.assertIn("auto-clubdrop-58179", idol.MANUAL_DROP_EVENT_IDS)
+        self.assertIn("auto-clubdrop-58179", idol.DROPPED_EVENT_IDS)
+        # 중복 쌍: 버릴 id 목록에 있고, 남길 id(유지 쪽)는 그 목록에 없어야 한다.
+        self.assertTrue(set(idol.DUPLICATE_EVENT_DROP_IDS) <= idol.DROPPED_EVENT_IDS)
+        for keep_id in ("portal-idol-e6b9b8c95c", "portal-idol-a577aae8bb", "portal-idol-3647496e31",
+                        "portal-tick-034f5a002d", "portal-live-54dea76015", "portal-idol-8de3d5bebb",
+                        "portal-idol-79eddc3036", "portal-tick-af5c103835", "portal-live-e5b5d871ce",
+                        "ateez-kobe-20270213", "andteam-kobe-20270203", "portal-tick-a0b5236f4f",
+                        "cnblue-seoul-20270220"):
+            self.assertNotIn(keep_id, idol.DROPPED_EVENT_IDS, keep_id)
+
+    def test_andmore_suffix_cleaned_from_team_names(self):
+        self.assertEqual(idol._team_clean("andmore"), "")
+        self.assertEqual(idol._team_clean("and more!!"), "")
+        self.assertEqual(idol._team_clean("Calls Name Again andmore!!"), "Calls Name Again")
+        self.assertEqual(idol._team_clean("シンガーズハイ and more…"), "シンガーズハイ")
+        self.assertEqual(idol._team_clean("SKILL of light andmore!!"), "SKILL of light")
+        # 복합 표기는 건드리지 않는다.
+        self.assertEqual(idol._team_clean("ODMR andmore!! 【DJ】Shige-Bitch"), "ODMR andmore!! 【DJ】Shige-Bitch")
+        events = [
+            {"id": "auto-clubdrop-55218", "artist": "ABSOLUTE ZERO TOUR2026-2027",
+             "lineup": ["Calls Name Again andmore!!"], "auto": True, "cat": "chika"},
+            {"id": "auto-clubdrop-54384", "artist": "HATENO 東名阪神対バンツアー2027",
+             "lineup": ["HATENO", "and more!!"], "auto": True, "cat": "chika"},
+            {"id": "portal-gori-ce69a180e9", "artist": "ゼロフェス2027",
+             "lineup": ["Dannie May", "シンガーズハイ and more…"], "portal": True, "cat": "chika"},
+            {"id": "portal-gori-ab0321035e", "artist": "あかつきフェス",
+             "lineup": ["チアフル☆メルティー", "andmore"], "portal": True, "cat": "chika"},
+        ]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 27, 9, 0))
+        names = {t["name"] for t in doc["teams"]}
+        self.assertNotIn("andmore", names)
+        self.assertNotIn("and more!!", names)
+        self.assertIn("Calls Name Again", names)
+        self.assertIn("シンガーズハイ", names)
+        self.assertIn("HATENO", names)
+
+    def test_festival_name_not_team_for_idol_festivals(self):
+        events = [
+            {"id": "chika-minitif-20270109", "cat": "chika", "artist": "mini TIF in Osaka Vol.17",
+             "start": "2027-01-09", "lineup": ["【1部】あおぞらをキミに", "POLARiS"]},
+            {"id": "idorise-tokyo-20270313", "cat": "jidol", "targetType": "idol", "format": "fes",
+             "artist": "IDORISE!! FESTIVAL 2027", "start": "2027-03-13", "lineup": ["Appare!"]},
+            {"id": "arabaki-miyagi-20270424", "cat": "oshi", "targetType": "artist", "format": "fes",
+             "artist": "ARABAKI ROCK FEST.27", "start": "2027-04-24", "lineup": []},
+        ]
+        doc, _ = idol.build_teams_doc(events, {}, datetime.datetime(2026, 12, 27, 9, 0))
+        names = {t["name"] for t in doc["teams"]}
+        self.assertNotIn("mini TIF in Osaka Vol.17", names)
+        self.assertNotIn("IDORISE!! FESTIVAL 2027", names)
+        self.assertIn("あおぞらをキミに", names)
+        self.assertIn("Appare!", names)
+        # oshi(아티스트 대상) 페스티벌은 의도된 분류라 유지
+        self.assertIn("ARABAKI ROCK FEST.27", names)
+
+    def test_public_artifacts_clear_of_third_batch(self):
+        files = {
+            "idol-stay.html": (ROOT / "idol-stay.html").read_text(encoding="utf-8"),
+            "data/idol_planner_events.json": (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"),
+            "data/idol_availability.json": (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"),
+            "data/idol_events_auto.json": (ROOT / "data" / "idol_events_auto.json").read_text(encoding="utf-8"),
+            "data/idol_portal_events.json": (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"),
+            "data/idol_teams.json": (ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"),
+        }
+        banned_events = ("auto-clubdrop-55850", "auto-clubdrop-53417", "auto-zeela-54420", "auto-zeela-54421",
+                         "auto-zeela-56384", "auto-beyond-56376", "auto-clubdrop-55079", "auto-vijon-56261",
+                         "auto-vijon-56961", "auto-bangboo-55873", "auto-clubdrop-58179", "auto-beyond-56676",
+                         "auto-varon-51962", "portal-idol-388a543c06", "portal-tige-f88d883631",
+                         "portal-live-6e5104975f", "portal-live-3a302290d9")
+        dup_dropped = ("portal-tick-3c098e5c8c", "portal-tick-56423fdde8", "portal-tick-321549d1e7",
+                       "portal-even-5fa0410aa0", "portal-even-e1d8c7ad9e", "portal-idol-098da0bf17",
+                       "portal-even-265052a174", "portal-zepp-13fe56bc23", "portal-live-933803f33e",
+                       "portal-live-12d5169415", "portal-live-fc1ed07733", "portal-idol-726df056de",
+                       "portal-idol-9af47a8d9e", "kr-auto-ticketlink-66731")
+        for name, text in files.items():
+            for banned in banned_events + dup_dropped:
+                self.assertNotIn(banned, text, "%s contains %s" % (name, banned))
+        teams = json.loads(files["data/idol_teams.json"])
+        names = {t["name"] for t in teams["teams"]}
+        for fake in ("andmore", "Calls Name Again andmore!!", "シンガーズハイ and more…",
+                     "ASIA POP GIRL FEST 2027", "IDORISE!! FESTIVAL 2027", "KCON JAPAN 2027", "NIG FES 2027",
+                     "ASTROFES 2027 -OSAKA-", "mini TIF in Osaka Vol.17", "mini TIF in Osaka Vol.18"):
+            self.assertNotIn(fake, names, fake)
+        # 이벤트 자체(페스티벌)는 유지한다.
+        planner = json.loads(files["data/idol_planner_events.json"])
+        ids = {ev["id"] for ev in planner["events"]}
+        for kept_id in ("chika-minitif-20270109", "chika-astrofes-20270131", "chika-minitif-20270211",
+                        "asiapopgirl-chiba-20270122", "idorise-tokyo-20270313", "nigfes-tokyo-20270325",
+                        "kconjapan-chiba-20270507", "mihoudai-tokyo-20270306"):
+            self.assertIn(kept_id, ids)
+        # 중복 쌍에서 남긴 쪽과 실제 아이돌·K-POP 원본은 유지한다.
+        for kept_id in ("portal-idol-e6b9b8c95c", "portal-idol-a577aae8bb", "portal-idol-3647496e31",
+                        "portal-tick-034f5a002d", "portal-live-54dea76015", "portal-idol-8de3d5bebb",
+                        "portal-tick-af5c103835", "portal-live-e5b5d871ce", "portal-tick-a0b5236f4f",
+                        "ateez-kobe-20270213", "andteam-kobe-20270203", "cnblue-seoul-20270220",
+                        "portal-idol-79eddc3036"):
+            self.assertIn(kept_id, ids)
+        page = files["idol-stay.html"]
+        for keep in ("I♡DEVIL", "Devil ANTHEM.", "ATEEZ", "&amp;TEAM", "CNBLUE"):
+            self.assertIn(keep, page)
+        # 공식 확인된 GLION ARENA KOBE·날짜별 시간 보존
+        ateez = next(ev for ev in planner["events"] if ev["id"] == "ateez-kobe-20270213")
+        self.assertEqual(ateez["venueJa"], "GLION ARENA KOBE")
+        self.assertIn("17:30", ateez["timeJa"])
+        self.assertIn("15:30", ateez["timeJa"])
+        andteam = next(ev for ev in planner["events"] if ev["id"] == "andteam-kobe-20270203")
+        self.assertIn("18:00", andteam["timeJa"])
+        self.assertIn("17:30", andteam["timeJa"])
+        cnblue = next(ev for ev in planner["events"] if ev["id"] == "cnblue-seoul-20270220")
+        self.assertEqual(cnblue.get("ticketUrl"), "https://www.ticketlink.co.kr/product/66731")
 
 
 class DuplicateEventDropTests(unittest.TestCase):
