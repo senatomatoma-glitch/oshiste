@@ -537,7 +537,7 @@ class CheckedInFileTests(unittest.TestCase):
     def test_mobile_touch_targets_are_44px(self):
         # T-364 P1: rookies.html 주요 클릭 요소(PR 배너·필터·지도/티켓·상단 네비·언어 전환·푸터) 44px 이상
         style = self.html.split("<style>", 1)[1].split("</style>", 1)[0]
-        for sel in (".pr-banner", ".rk-tab, .rk-kind", ".rk-link",
+        for sel in (".pr-banner", ".rk-tab, .rk-kind", ".rk-link", ".rk-mem-x",
                     ".hero-board, .btn-prompt.secondary", ".lang-btn", ".footer-legal a"):
             m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", style)
             self.assertTrue(m, sel)

@@ -601,8 +601,8 @@ _RK_STYLE = """
     .rk-mem-ava.rk-mem-noimg .rk-mem-ini { display: flex; }
     .rk-mem-name { max-width: 100%; font-size: 10.5px; font-weight: 700; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
     .rk-mem-x {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 6px;
-      border: 1px solid #EADCE2; border-radius: 999px; background: #fff; color: #111; font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px;
+      border: 1px solid #EADCE2; border-radius: 999px; background: #fff; color: #111; font-size: 12px; font-weight: 800;
       line-height: 1; text-decoration: none;
     }
     .rk-mem-x:hover, .rk-mem-x:focus-visible { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); outline: none; }
