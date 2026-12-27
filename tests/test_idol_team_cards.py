@@ -277,11 +277,13 @@ class TeamProfileMergeTests(unittest.TestCase):
         self.assertEqual(ws["links"].get("official"), "https://wondersnake.com")
         self.assertTrue(ws["links"].get("x"))
         # 404 링크(mora)와 애니메이션 공식 사이트(Charlotte)는 프로필 링크에서 제외 유지
+        # (Charlotte 는 2026-12-27 팀 소셜 취합 시트에서 확인된 공식 Instagram 만 빈 links 를 채워 들일 수 있다)
         nova = self.t_by[idol._norm_name("超★NOVA24’")]
         self.assertNotIn("official", nova["links"])
         self.assertEqual(nova["links"].get("x"), "https://x.com/supernova24sr")
         charlotte = self.t_by[idol._norm_name("Charlotte")]
-        self.assertFalse(charlotte.get("links"))
+        self.assertNotIn("official", charlotte.get("links") or {})
+        self.assertNotIn("charlotte-anime.jp", json.dumps(charlotte.get("links") or {}))
         self.assertTrue(charlotte.get("photo"))
 
     def test_photo_profile_count_and_public_safety(self):
