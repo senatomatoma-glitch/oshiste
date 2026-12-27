@@ -13,8 +13,9 @@
   - 기간은 오늘 기준 이번 달 + 다음 달(자동 롤링). 시작 월이 그 두 달 안일 때만.
   - 같은 날짜·같은 팀·같은 회장이 여러 포털에서 들어오면 1장으로 병합한다.
 - KO/JA 두 버전(data-ko/data-ja + assets/landing.js 토글). KO 칸에는 일본어 0건, JA 칸에는 한글 0건.
-- 팀 사진·소개는 data/idol_teams.json 에 검증된 값(profile)이 있을 때만, 대표곡·신작 MV 은 team_videos.json 에
-  있을 때만 표시한다. 없으면 깔끔히 생략.
+- 팀 사진·소개·멤버(사진·이름·개인 X)는 data/idol_teams.json 에 검증된 값(profile)이 있을 때만, 대표곡·신작 MV 은
+  team_videos.json 에 있을 때만 표시한다. 멤버는 memberProfiles(사진·X) → 없으면 members/membersKo 텍스트만.
+  값이 없는 팀·멤버는 지어내지 않고 그 블록 자체를 그리지 않는다.
 - 상·하단에 공연·신인 홍보 PR 신청 배너(ads.html)를 둔다.
 
 표준 라이브러리만 쓴다.
@@ -122,6 +123,64 @@ def _http_url(value) -> str:
     return u if u.startswith(("https://", "http://")) else ""
 
 
+# 개인 X 프로필만 카드에 건다(https·x.com/twitter.com 경로만 통과).
+_X_URL_RE = re.compile(r"^https://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_.\-]+(?:[/?#]\S*)?$", re.I)
+
+
+def _asset_or_url(value, base_dir: str) -> str:
+    """검증된 사진 경로 — assets/ 로컬 파일이 실제로 있을 때만, 또는 https URL."""
+    u = str(value or "").strip()
+    if u.startswith(("https://", "http://")):
+        return u
+    if u.startswith("assets/") and os.path.isfile(os.path.join(base_dir, u)):
+        return u
+    return ""
+
+
+def member_list(row: dict, base_dir: str = BASE) -> list:
+    """검증된 멤버 목록 — memberProfiles(사진·X) 우선, 없으면 members(+membersKo) 이름만.
+
+    돌려주는 각 항목: {"name"(JA), "nameKo"(KO), "photo"?, "xUrl"?}. 확인된 값만 남기고 추측으로 채우지 않는다.
+    """
+    out = []
+    profs = row.get("memberProfiles")
+    if isinstance(profs, list):
+        for m in profs:
+            if not isinstance(m, dict):
+                continue
+            name = str(m.get("name") or "").strip()
+            name_ko = str(m.get("nameKo") or "").strip()
+            if not name and not name_ko:
+                continue
+            item = {}
+            if name:
+                item["name"] = name
+            if name_ko:
+                item["nameKo"] = name_ko
+            photo = _asset_or_url(m.get("photo"), base_dir)
+            if photo:
+                item["photo"] = photo
+            x_url = _http_url(m.get("xUrl"))
+            if x_url and _X_URL_RE.match(x_url):
+                item["xUrl"] = x_url
+            out.append(item)
+    if out:
+        return out
+    mem = row.get("members")
+    if isinstance(mem, list):
+        ko_list = row.get("membersKo") if isinstance(row.get("membersKo"), list) else []
+        for i, m in enumerate(mem):
+            name = str(m if isinstance(m, str) else "").strip()
+            if not name:
+                continue
+            item = {"name": name}
+            ko = str(ko_list[i]).strip() if i < len(ko_list) and isinstance(ko_list[i], str) else ""
+            if ko:
+                item["nameKo"] = ko
+            out.append(item)
+    return out
+
+
 # --------------------------------------------------------------------------- 기간 창
 
 def window_months(today: datetime.date):
@@ -175,6 +234,11 @@ def team_index(teams_doc):
         kko = _norm(ko)
         if kko and kko not in pairs:
             pairs[kko] = (key, nm)
+        # 별칭(aliases)은 프로필 조회용으로만 — 제목 스캔(pairs)은 그대로 두어 기존 추출 결과를 바꾸지 않는다.
+        for alias in (row.get("aliases") or []):
+            ak = _norm(str(alias or ""))
+            if ak:
+                by_key.setdefault(ak, row)
     ordered = sorted(pairs.items(), key=lambda kv: (-len(kv[0]), kv[0]))
     return by_key, ordered
 
@@ -388,16 +452,23 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
     for rec in events:
         row = by_key.get(rec.get("teamKey")) or {}
         profile = {}
-        photo = str(row.get("photo") or "").strip()
+        photo = _asset_or_url(row.get("photo"), base_dir)
         if photo:
-            if photo.startswith(("https://", "http://")):
-                profile["photo"] = photo
-            elif photo.startswith("assets/") and os.path.isfile(os.path.join(base_dir, photo)):
-                profile["photo"] = photo
+            profile["photo"] = photo
+        # 팀 소개는 있는 언어 쪽만 — KO 칸엔 일본어 0건, JA 칸엔 한글 0건.
         bio_ko = str(row.get("bio") or "").strip()
         bio_ja = str(row.get("bioJa") or "").strip()
-        if bio_ko and bio_ja and not JA_RE.search(bio_ko) and not HANGUL_RE.search(bio_ja):
-            profile["bioKo"], profile["bioJa"] = bio_ko, bio_ja
+        if bio_ko and JA_RE.search(bio_ko):
+            bio_ko = ""
+        if bio_ja and HANGUL_RE.search(bio_ja):
+            bio_ja = ""
+        if bio_ko:
+            profile["bioKo"] = bio_ko
+        if bio_ja:
+            profile["bioJa"] = bio_ja
+        members = member_list(row, base_dir)
+        if members:
+            profile["members"] = members
         if profile:
             rec["teamProfile"] = profile
         vid = videos.get(rec.get("teamKey"))
@@ -488,6 +559,44 @@ _RK_STYLE = """
     .rk-main { flex: 1 1 auto; min-width: 0; }
     .rk-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
     .rk-bio { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .rk-bio:empty { display: none; }
+    /* 👥 멤버 — 검증된 사진·이름·개인 X 가 있을 때만 그린다(없으면 이 블록 자체가 없다) */
+    .rk-members { margin: 10px 0 0; padding: 9px 10px 10px; border-radius: 14px; border: 1px solid var(--line); background: #FFF9FB; min-width: 0; }
+    .rk-mem-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+    .rk-mem-title { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .rk-mem-count {
+      display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+      background: var(--pink-soft); color: var(--accent-strong); font-size: 10.5px; font-weight: 800;
+      line-height: 1.5; white-space: nowrap;
+    }
+    .rk-mem-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 4px; }
+    .rk-mem {
+      flex: 0 0 calc((100% - 12px) / 4); max-width: 84px; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    }
+    .rk-mem-ava {
+      position: relative; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+      border: 2px solid #fff; background: linear-gradient(135deg, #FFE6EE 0%, #F7C8DA 100%);
+      box-shadow: 0 2px 7px rgba(120, 50, 78, 0.14);
+      display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    }
+    .rk-mem-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rk-mem-ini { display: none; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--accent-strong); font-size: 16px; font-weight: 800; }
+    .rk-mem-ava.rk-mem-noimg img { display: none; }
+    .rk-mem-ava.rk-mem-noimg .rk-mem-ini { display: flex; }
+    .rk-mem-name { max-width: 100%; font-size: 10.5px; font-weight: 700; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+    .rk-mem-x {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 6px;
+      border: 1px solid #EADCE2; border-radius: 999px; background: #fff; color: #111; font-size: 10px; font-weight: 800;
+      line-height: 1; text-decoration: none;
+    }
+    .rk-mem-x:hover, .rk-mem-x:focus-visible { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); outline: none; }
+    .rk-mem-x:active { transform: scale(0.95); }
+    .rk-mem-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+    .rk-mem-chip {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.3;
+    }
     .rk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink); }
     .rk-venue { font-weight: 800; }
     .rk-time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
@@ -517,6 +626,10 @@ _RK_STYLE = """
     @media (max-width: 420px) {
       .rk-thumb { flex-basis: 64px; width: 64px; height: 64px; }
       .rk-title { font-size: 15px; }
+    }
+    @media (max-width: 359.98px) {
+      .rk-mem-ava { width: 46px; height: 46px; }
+      .rk-mem-name { font-size: 10px; }
     }
 """.strip()
 
@@ -706,6 +819,75 @@ def _video_label(kind: str):
     return "🎬 대표곡·신작 MV 보기 ↗", "🎬 代表曲・新作MVを見る ↗"
 
 
+def _member_names(m: dict):
+    """멤버 표시 이름 쌍 (ko, ja) — KO 칸엔 일본어 0건, JA 칸엔 한글 0건.
+
+    일본어뿐인 이름은 KO 칸을 비워 KO 모드에서 숨기고(지어낸 음역 금지), 한글뿐인 이름은 JA 칸을 비운다.
+    """
+    ja = str(m.get("name") or "").strip()
+    ko = str(m.get("nameKo") or "").strip()
+    if ko and JA_RE.search(ko):
+        ko = ""
+    if ja and HANGUL_RE.search(ja):
+        ja = ""
+    if not ko and ja and not JA_RE.search(ja):
+        ko = ja
+    if not ja and ko and not HANGUL_RE.search(ko):
+        ja = ko
+    return ko, ja
+
+
+def _members_html(members) -> str:
+    """검증된 멤버 목록 → 👥 멤버 N명 블록. 빈 목록이면 빈 문자열(섹션 전체 숨김)."""
+    rows = []
+    for m in members or []:
+        if not isinstance(m, dict):
+            continue
+        ko, ja = _member_names(m)
+        if not ko and not ja:
+            continue
+        rows.append((m, ko, ja))
+    if not rows:
+        return ""
+    n = len(rows)
+    head = ('<div class="rk-mem-head">'
+            '<span class="rk-mem-title" %s>%s</span>'
+            '<span class="rk-mem-count" %s>%s</span>'
+            '</div>') % (
+        pa("👥 멤버", "👥 メンバー"), esc("👥 멤버"),
+        pa("%d명" % n, "%d人" % n), esc("%d명" % n),
+    )
+    # 사진이나 개인 X 가 하나라도 있으면 사진 그리드, 이름만 있으면 텍스트 칩.
+    with_avatar = any(str(m.get("photo") or "") or str(m.get("xUrl") or "") for m, _, _ in rows)
+    items = []
+    if with_avatar:
+        for m, ko, ja in rows:
+            photo = str(m.get("photo") or "")
+            x_url = str(m.get("xUrl") or "")
+            ava = '<span class="rk-mem-ava%s">' % ("" if photo else " rk-mem-noimg")
+            if photo:
+                ava += ('<img class="rk-mem-photo" src="%s" alt="" loading="lazy" decoding="async">'
+                        % esc(photo))
+            ava += '<span class="rk-mem-ini" %s>%s</span></span>' % (
+                pa(ko[:1] or "·", ja[:1] or "·"), esc(ko[:1] or "·"))
+            cell = [ava, '<span class="rk-mem-name" %s>%s</span>' % (pa(ko, ja), esc(ko))]
+            if x_url:
+                aria_ko = ("%s X 프로필" % ko) if ko else "X 프로필"
+                aria_ja = ("%s X プロフィール" % ja) if ja else "X プロフィール"
+                # aria 라벨은 data-aria-* 로만 — data-ko/data-ja 를 달면 applyLang 이 𝕏 글자를 덮어쓴다.
+                cell.append('<a class="rk-mem-x" href="%s" target="_blank" rel="noopener noreferrer" '
+                            'data-aria-ko="%s" data-aria-ja="%s" aria-label="%s">𝕏</a>' % (
+                                esc(x_url), esc(aria_ko), esc(aria_ja), esc(aria_ko)))
+            items.append('<li class="rk-mem" data-member="%s">%s</li>' % (esc(ja or ko), "".join(cell)))
+        grid = '<ul class="rk-mem-grid">%s</ul>' % "".join(items)
+    else:
+        for m, ko, ja in rows:
+            items.append('<li class="rk-mem-chip" %s>%s</li>' % (pa(ko, ja), esc(ko)))
+        grid = '<ul class="rk-mem-chips">%s</ul>' % "".join(items)
+    return '<section class="rk-members" data-rk-members="%d" data-aria-ko="%s" data-aria-ja="%s" aria-label="%s">%s%s</section>' % (
+        n, esc("멤버 %d명" % n), esc("メンバー %d人" % n), esc("멤버 %d명" % n), head, grid)
+
+
 def render_card(ev: dict, today: datetime.date) -> str:
     ko, ja = KIND_LABELS.get(ev.get("kind") or "", ("신인", "新人"))
     bko, bja = BADGES.get(ev.get("badge") or "", ("신인", "新人"))
@@ -735,9 +917,10 @@ def render_card(ev: dict, today: datetime.date) -> str:
     parts.append('<h3 class="rk-title" %s>%s</h3>' % (
         pa(ev.get("titleKo") or ev.get("titleJa"), ev.get("titleJa") or ev.get("titleKo")),
         esc(ev.get("titleKo") or ev.get("titleJa"))))
-    if profile.get("bioKo") and profile.get("bioJa"):
+    if profile.get("bioKo") or profile.get("bioJa"):
         parts.append('<p class="rk-bio" %s>%s</p>' % (
-            pa(profile["bioKo"], profile["bioJa"]), esc(profile["bioKo"])))
+            pa(profile.get("bioKo") or "", profile.get("bioJa") or ""),
+            esc(profile.get("bioKo") or "")))
     parts.append('<div class="rk-meta">')
     if ev.get("venueKo") or ev.get("venueJa"):
         parts.append('<span class="rk-venue" %s>%s</span>' % (
@@ -754,6 +937,7 @@ def render_card(ev: dict, today: datetime.date) -> str:
     parts.append('</div>')  # rk-meta
     parts.append('</div>')  # rk-main
     parts.append('</div>')  # rk-body
+    parts.append(_members_html(profile.get("members")))
 
     sales = ev.get("ticketSales") or []
     walk = str(ev.get("walkIn") or "unknown")
@@ -892,15 +1076,15 @@ def render_html(doc: dict, today: datetime.date) -> str:
         '<section class="rk-note">'
         '<p %s>제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 담았어요. 기존 팀의 기념일·신의상·1st TOUR 공개는 뺐어요.</p>'
         '<p %s>끝난 공연은 자동으로 빠지고, 이번 달과 다음 달 공연을 매일 새로 분류해요.</p>'
-        '<p %s>팀 사진·소개·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.</p>'
+        '<p %s>팀 사진·소개·멤버·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.</p>'
         '</section>'
     ) % (
         pa("제목에 데뷔·신멤버·재시동 키워드가 있는 공연만 담았어요. 기존 팀의 기념일·신의상·1st TOUR 공개는 뺐어요.",
            "タイトルに「デビュー」「新メンバー」「再始動」などのキーワードがある公演だけを掲載。既存グループの周年・新衣装・1st TOUR は除外しています。"),
         pa("끝난 공연은 자동으로 빠지고, 이번 달과 다음 달 공연을 매일 새로 분류해요.",
            "終了した公演は自動で除外し、今月・来月の公演を毎日分類し直します。"),
-        pa("팀 사진·소개·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.",
-           "グループ写真・紹介・代表映像は、公式に確認できたプロフィールがあるグループのみ表示します。"),
+        pa("팀 사진·소개·멤버·대표 영상은 공식 확인된 프로필이 있는 팀만 표시해요.",
+           "グループ写真・紹介・メンバー・代表映像は、公式に確認できたプロフィールがあるグループのみ表示します。"),
     )
 
     inline_js = (
@@ -946,6 +1130,13 @@ def render_html(doc: dict, today: datetime.date) -> str:
         "    });\n"
         "  });\n"
         "  apply();\n"
+        "  // 멤버 사진 로드 실패 → 이니셜 원형으로 대체\n"
+        "  document.querySelectorAll(\"img.rk-mem-photo\").forEach(function (img) {\n"
+        "    img.addEventListener(\"error\", function () {\n"
+        "      var box = img.parentNode;\n"
+        "      if (box && box.classList) box.classList.add(\"rk-mem-noimg\");\n"
+        "    });\n"
+        "  });\n"
         "})();\n"
         "</script>\n"
     )

@@ -179,10 +179,17 @@ class CollectTests(unittest.TestCase):
 
     def test_team_profile_and_video_only_when_verified(self):
         teams = {"teams": [
-            {"name": "SUGAR SPARK", "photo": "assets/teams/sugarspark.webp", "bioJa": "説明", "bio": ""},
+            {"name": "SUGAR SPARK", "photo": "assets/teams/sugarspark.webp", "bioJa": "説明", "bio": "",
+             "memberProfiles": [
+                 {"name": "姫川りる", "nameKo": "히메가와리루", "photo": "assets/teams/sugarspark-m1.webp",
+                  "xUrl": "https://x.com/sgsp_riru"},
+                 {"name": "夢ちろる", "nameKo": "유메치로루", "photo": "assets/teams/sugarspark-m2.webp",
+                  "xUrl": "https://x.com/sgsp_chirol"},
+             ]},
             {"name": "LuvHz", "photo": "assets/teams/luvhz.webp",
              "bioJa": "うさぎの穴／ワンダーランドをモチーフにした大阪アイドル",
-             "bio": "토끼굴과 원더랜드를 모티프로 한 오사카 아이돌"},
+             "bio": "토끼굴과 원더랜드를 모티프로 한 오사카 아이돌",
+             "members": ["なぎ", "うみ"], "membersKo": ["나기", "우미"]},
             {"name": "SNiPER"},
         ]}
         videos = {"teams": [
@@ -198,12 +205,92 @@ class CollectTests(unittest.TestCase):
         ]
         doc, out = self._collect(evs, teams=teams, videos=videos)
         by = {e["id"]: e for e in out}
-        # 사진만 있고 KO 소개가 비면 사진만 (bio 는 생략)
-        self.assertEqual(by["spark"]["teamProfile"], {"photo": "assets/teams/sugarspark.webp"})
+        spark = by["spark"]["teamProfile"]
+        # JA 소개만 있는 팀은 bioJa 만 싣는다 — KO 소개를 지어내지 않는다
+        self.assertEqual(spark["photo"], "assets/teams/sugarspark.webp")
+        self.assertEqual(spark["bioJa"], "説明")
+        self.assertNotIn("bioKo", spark)
+        # memberProfiles(사진·이름·X) 그대로, 확인된 값만
+        self.assertEqual(spark["members"], [
+            {"name": "姫川りる", "nameKo": "히메가와리루", "photo": "assets/teams/sugarspark-m1.webp",
+             "xUrl": "https://x.com/sgsp_riru"},
+            {"name": "夢ちろる", "nameKo": "유메치로루", "photo": "assets/teams/sugarspark-m2.webp",
+             "xUrl": "https://x.com/sgsp_chirol"},
+        ])
         self.assertEqual(by["luv"]["teamProfile"]["bioKo"], "토끼굴과 원더랜드를 모티프로 한 오사카 아이돌")
+        # memberProfiles 가 없으면 members/membersKo 이름만(사진·X 없음)
+        self.assertEqual(by["luv"]["teamProfile"]["members"],
+                         [{"name": "なぎ", "nameKo": "나기"}, {"name": "うみ", "nameKo": "우미"}])
         self.assertEqual(by["luv"]["video"]["videoKind"], "official_live")
         self.assertNotIn("teamProfile", by["sniper"])
         self.assertNotIn("video", by["sniper"])  # verified=False 영상은 표시하지 않는다
+
+    def test_members_drop_unsafe_values_and_never_invent(self):
+        teams = {"teams": [
+            {"name": "SUGAR SPARK", "memberProfiles": [
+                {"name": "姫川りる", "nameKo": "히메가와리루", "photo": "assets/teams/__missing__.webp",
+                 "xUrl": "http://x.com/insecure"},          # 없는 파일·http X → 버린다
+                {"name": "", "nameKo": ""},               # 이름 없는 항목 → 버린다
+                {"name": "夢ちろる", "nameKo": "유메치로루", "photo": "https://example.com/m.jpg",
+                 "xUrl": "https://x.com/sgsp_chirol"},      # https 사진·X 는 유지
+                {"name": "水瀬けい", "xUrl": "https://example.com/not-x"},  # X 가 아닌 URL → 버린다
+            ]},
+            {"name": "SNiPER"},
+        ]}
+        evs = [
+            _ev("2026-12-27", "SUGAR SPARK -DEBUT ONEMAN LIVE-", eid="spark"),
+            _ev("2027-01-16", "『SNiPERデビューLIVE~狙い撃ち~』", eid="sniper"),
+        ]
+        _, out = self._collect(evs, teams=teams)
+        by = {e["id"]: e for e in out}
+        mem = by["spark"]["teamProfile"]["members"]
+        self.assertEqual(mem, [
+            {"name": "姫川りる", "nameKo": "히메가와리루"},
+            {"name": "夢ちろる", "nameKo": "유메치로루", "photo": "https://example.com/m.jpg",
+             "xUrl": "https://x.com/sgsp_chirol"},
+            {"name": "水瀬けい"},
+        ])
+        self.assertNotIn("teamProfile", by["sniper"])  # 검증된 값이 없는 팀은 아무것도 지어내지 않는다
+
+    def test_team_aliases_resolve_profile_without_changing_extraction(self):
+        teams = {"teams": [
+            {"name": "Requiem HARU.", "aliases": ["レクイエムハル"], "photo": "assets/teams/luvhz.webp",
+             "members": ["なぎ"], "membersKo": ["나기"]},
+        ]}
+        _, pairs = rook.team_index(teams)
+        # 별칭은 제목 스캔(pairs)에 넣지 않는다 — 기존 추출 결과를 바꾸지 않는다
+        self.assertNotIn(rook._norm("レクイエムハル"), [k for k, _ in pairs])
+        evs = [_ev("2026-12-30", "レクイエムハル 1st LIVE", eid="alias1")]
+        _, out = self._collect(evs, teams=teams)
+        by = {e["id"]: e for e in out}
+        self.assertEqual(by["alias1"]["teamKey"], rook._norm("レクイエムハル"))
+        # 제목에서 뽑은 키가 별칭과 같으면 정본 프로필로 이어진다
+        self.assertEqual(by["alias1"]["teamProfile"]["photo"], "assets/teams/luvhz.webp")
+        self.assertEqual(by["alias1"]["teamProfile"]["members"], [{"name": "なぎ", "nameKo": "나기"}])
+
+    def test_member_names_stay_language_pure(self):
+        # 일본어 이름만 있고 nameKo 가 없으면 KO 칸은 비운다(추측 음역 금지)
+        self.assertEqual(rook._member_names({"name": "天ヶ瀬りあ"}), ("", "天ヶ瀬りあ"))
+        self.assertEqual(rook._member_names({"name": "なぎ", "nameKo": "나기"}), ("나기", "なぎ"))
+        self.assertEqual(rook._member_names({"name": "RIRU", "nameKo": "리루"}), ("리루", "RIRU"))
+        # 멤버가 없으면 빈 문자열 → 카드에 섹션 자체가 없다
+        self.assertEqual(rook._members_html([]), "")
+        self.assertEqual(rook._members_html([{"name": ""}]), "")
+        html = rook._members_html([{"name": "なぎ", "nameKo": "나기"}])
+        self.assertIn('data-rk-members="1"', html)
+        self.assertIn('data-ko="나기" data-ja="なぎ"', html)
+        # 이름만 있는 멤버는 텍스트 칩(사진·X 버튼 없음)
+        self.assertIn('class="rk-mem-chips"', html)
+        self.assertNotIn("rk-mem-x", html)
+        html = rook._members_html([{"name": "姫川りる", "nameKo": "히메가와리루",
+                                    "photo": "assets/teams/sugarspark-m1.webp", "xUrl": "https://x.com/sgsp_riru"}])
+        self.assertIn('class="rk-mem-grid"', html)
+        self.assertIn('class="rk-mem-photo"', html)
+        self.assertIn('href="https://x.com/sgsp_riru"', html)
+        # X 버튼에 data-ko/data-ja(텍스트 쌍)를 달면 applyLang 이 𝕏 글자를 덮어쓴다 — aria 전용만
+        x_btn = re.search(r'<a class="rk-mem-x"[^>]*>', html).group(0)
+        self.assertNotIn("data-ko=", x_btn)
+        self.assertIn('data-aria-ko="히메가와리루 X 프로필"', x_btn)
 
     def test_team_extraction_matches_db_and_falls_back_to_prefix(self):
         _, pairs = rook.team_index({"teams": [{"name": "ケセラブルー"}, {"name": "SUGAR SPARK"}]})
@@ -250,27 +337,105 @@ class CheckedInFileTests(unittest.TestCase):
                     self.assertEqual(prof["photo"], row.get("photo"), e["id"])
                     if prof["photo"].startswith("assets/"):
                         self.assertTrue((ROOT / prof["photo"]).is_file(), prof["photo"])
-                if prof.get("bioKo"):
-                    self.assertEqual(prof["bioKo"], row.get("bio"), e["id"])
-                    self.assertEqual(prof["bioJa"], row.get("bioJa"), e["id"])
+                # 팀 소개는 있는 언어 쪽만 — 원문 그대로(지어낸 번역 없음)
+                for key, src in (("bioKo", "bio"), ("bioJa", "bioJa")):
+                    if prof.get(key):
+                        self.assertEqual(prof[key], str(row.get(src) or "").strip(), e["id"])
+                if str(row.get("bio") or "").strip() or str(row.get("bioJa") or "").strip():
+                    self.assertTrue(prof.get("bioKo") or prof.get("bioJa"), e["id"])
+                # 멤버 — 원본 memberProfiles / members 와 1:1 (검증된 값만)
+                self.assertEqual(prof.get("members") or [], rook.member_list(row, str(ROOT)), e["id"])
+                for m in prof.get("members") or []:
+                    if m.get("photo"):
+                        ok = (m["photo"].startswith("https://")
+                              or (m["photo"].startswith("assets/") and (ROOT / m["photo"]).is_file()))
+                        self.assertTrue(ok, m["photo"])
+                        # 로컬 사진은 idol_teams.json 에도 같은 경로가 있다
+                    if m.get("xUrl"):
+                        self.assertRegex(m["xUrl"], r"^https://(www\.)?(x|twitter)\.com/")
+                        self.assertTrue(any(pm.get("xUrl") == m["xUrl"]
+                                            for pm in (row.get("memberProfiles") or [])), m["xUrl"])
+                self.assertTrue(prof.get("members") or prof.get("photo") or prof.get("bioKo") or prof.get("bioJa"),
+                                e["id"])
             vid = e.get("video")
             if vid:
                 src = videos.get(e.get("teamKey"))
                 self.assertIsNotNone(src, e["id"])
                 self.assertIs(src.get("verified"), True, e["id"])
                 self.assertEqual(vid["url"], src.get("url"), e["id"])
-        # HTML 카드의 사진·MV 링크도 JSON 과 1:1
+        # HTML 카드의 사진·소개·멤버·MV 링크도 JSON 과 1:1
         cards = {re.search(r'data-id="([^"]+)"', t).group(1): t
                  for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)}
         self.assertEqual(set(cards), {e["id"] for e in self.doc["events"]})
         for e in self.doc["events"]:
             block = cards[e["id"]]
+            prof = e.get("teamProfile") or {}
             has_photo = '<img class="rk-photo"' in block
-            self.assertEqual(has_photo, bool((e.get("teamProfile") or {}).get("photo")), e["id"])
+            self.assertEqual(has_photo, bool(prof.get("photo")), e["id"])
             has_bio = 'class="rk-bio"' in block
-            self.assertEqual(has_bio, bool((e.get("teamProfile") or {}).get("bioKo")), e["id"])
+            self.assertEqual(has_bio, bool(prof.get("bioKo") or prof.get("bioJa")), e["id"])
+            has_members = 'class="rk-members"' in block
+            self.assertEqual(has_members, bool(prof.get("members")), e["id"])
+            if has_members:
+                members = prof["members"]
+                self.assertIn('data-rk-members="%d"' % len(members), block, e["id"])
             has_mv = 'class="rk-link mv"' in block
             self.assertEqual(has_mv, bool(e.get("video")), e["id"])
+
+    def test_rookie_cards_show_members_for_verified_teams_only(self):
+        # 2026-12-27 기준 data/idol_teams.json 검증값: SUGAR SPARK 5명(사진·X), ワッツ◎さーくる 7명(사진·X),
+        # LuvHz 4명(이름만 — memberProfiles 없음)
+        by_team = {e.get("teamKey"): e for e in self.doc["events"]}
+        spark = by_team[rook._norm("SUGAR SPARK")]["teamProfile"]
+        self.assertEqual(len(spark["members"]), 5)
+        self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in spark["members"]))
+        self.assertIn("bioJa", spark)
+        self.assertNotIn("bioKo", spark)                     # KO 소개 없음 — 지어내지 않는다
+        self.assertTrue(spark["bioJa"].startswith("SUGAR SPARK") and HANGUL.search(spark["bioJa"]) is None)
+        self.assertEqual([m["name"] for m in spark["members"]],
+                         ["姫川りる", "夢ちろる", "甘追いちご", "水瀬けい", "明音りん"])
+        self.assertEqual([m["nameKo"] for m in spark["members"]],
+                         ["히메가와리루", "유메치로루", "칸츠이치고", "미나세케이", "아카네린"])
+        self.assertEqual([m["xUrl"] for m in spark["members"]],
+                         ["https://x.com/sgsp_riru", "https://x.com/sgsp_chirol", "https://x.com/sgsp_ichigo",
+                          "https://x.com/sgsp_kei", "https://x.com/sgsp_rin"])
+        what = by_team[rook._norm("ワッツ◎さーくる")]["teamProfile"]
+        self.assertEqual(len(what["members"]), 7)
+        self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in what["members"]))
+        luv = by_team[rook._norm("LuvHz")]["teamProfile"]
+        self.assertEqual(luv["members"], [
+            {"name": "なぎ", "nameKo": "나기"}, {"name": "うみ", "nameKo": "우미"},
+            {"name": "小鞠もあ", "nameKo": "쇼마리모아"}, {"name": "恋羽すい", "nameKo": "코이하네스이"},
+        ])
+        self.assertEqual(luv["bioKo"], "토끼굴과 원더랜드를 모티프로 한 오사카 아이돌")
+        # 검증된 멤버가 없는 팀은 카드에도 멤버 섹션이 없다
+        for name in ("Requiem HARU.", "G.O.A.T.", "SNiPER", "I♡DEVIL", "ZIYOLA", "ケセラブルー"):
+            ev = next((e for e in self.doc["events"] if rook._norm(e["team"]) == rook._norm(name)), None)
+            self.assertIsNotNone(ev, name)
+            self.assertFalse((ev.get("teamProfile") or {}).get("members"), name)
+        # HTML: SUGAR SPARK 카드에 사진 5 · X 5 · 이름 쌍 5, LuvHz 카드에 텍스트 칩 4
+        spark_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
+                          if 'data-team="%s"' % rook._norm("SUGAR SPARK") in t)
+        self.assertIn('data-ko="👥 멤버" data-ja="👥 メンバー"', spark_card)
+        self.assertIn('data-ko="5명" data-ja="5人"', spark_card)
+        self.assertEqual(spark_card.count('class="rk-mem-photo"'), 5)
+        self.assertEqual(spark_card.count('class="rk-mem-x"'), 5)
+        self.assertEqual(spark_card.count('class="rk-mem"'), 5)
+        self.assertIn('data-ko="히메가와리루" data-ja="姫川りる"', spark_card)
+        self.assertIn('href="https://x.com/sgsp_riru"', spark_card)
+        luv_card = next(t for t in re.findall(r'<article class="rk-card"[^>]*>.*?</article>', self.html, re.S)
+                        if 'data-team="%s"' % rook._norm("LuvHz") in t)
+        self.assertIn('data-ko="4명" data-ja="4人"', luv_card)
+        self.assertEqual(luv_card.count('class="rk-mem-chip"'), 4)
+        self.assertNotIn('class="rk-mem-x"', luv_card)        # X 링크가 확인되지 않은 멤버는 버튼 없음
+        self.assertNotIn('class="rk-mem-photo"', luv_card)    # 확인된 사진 없음
+        self.assertIn('data-ko="쇼마리모아" data-ja="小鞠もあ"', luv_card)
+        # 멤버가 없는 카드에는 멤버 섹션 자체가 없다
+        self.assertEqual(self.html.count('class="rk-members"'), 3)
+        self.assertEqual(len(re.findall(r'data-rk-members="\d+"', self.html)), 3)
+        # 사진은 로컬 에셋으로 실제 존재
+        for src in re.findall(r'class="rk-mem-photo" src="([^"]+)"', self.html):
+            self.assertTrue((ROOT / src).is_file(), src)
 
     def test_counts_and_required_examples(self):
         c = self.doc["counts"]

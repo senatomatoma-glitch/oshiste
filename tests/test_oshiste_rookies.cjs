@@ -167,3 +167,57 @@ test('rookies.html: KO/JA 쌍에 다른 언어 0건 · 헤더/타이틀 전환 �
   assert.ok(PAGE.includes('assets/landing.js'));
   assert.ok(PAGE.includes('assets/lang-detect.js'));
 });
+
+const cardsById = () => {
+  const out = {};
+  for (const m of PAGE.matchAll(/<article class="rk-card"[^>]*>.*?<\/article>/gs)) {
+    out[attrOf(m[0].slice(0, m[0].indexOf('>') + 1), 'data-id')] = m[0];
+  }
+  return out;
+};
+
+test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X 는 JSON 과 1:1', () => {
+  const cards = cardsById();
+  let withMembers = 0;
+  for (const e of DOC.events) {
+    const block = cards[e.id];
+    assert.ok(block, e.id);
+    const members = (e.teamProfile && e.teamProfile.members) || [];
+    const has = block.includes('class="rk-members"');
+    assert.equal(has, members.length > 0, e.id);
+    if (!has) continue;
+    withMembers += 1;
+    assert.ok(block.includes(`data-rk-members="${members.length}"`), e.id);
+    assert.ok(block.includes('data-ko="👥 멤버" data-ja="👥 メンバー"'), e.id);
+    assert.ok(block.includes(`data-ko="${members.length}명" data-ja="${members.length}人"`), e.id);
+    const xLinks = members.filter((m) => m.xUrl).length;
+    assert.equal((block.match(/class="rk-mem-x"/g) || []).length, xLinks, e.id);
+    const photos = members.filter((m) => m.photo).length;
+    assert.equal((block.match(/class="rk-mem-photo"/g) || []).length, photos, e.id);
+    for (const m of members) {
+      assert.ok(block.includes(`data-ko="${m.nameKo}" data-ja="${m.name}"`), e.id + ' ' + m.name);
+      if (m.xUrl) assert.ok(block.includes(`href="${m.xUrl}"`), m.xUrl);
+      if (m.photo) assert.ok(block.includes(`src="${m.photo}"`), m.photo);
+    }
+    // X 버튼은 data-ko/data-ja 텍스트 쌍을 달면 applyLang 이 𝕏 글자를 덮어쓴다 — aria 전용만
+    for (const a of block.match(/<a class="rk-mem-x"[^>]*>/g) || []) {
+      assert.ok(!a.includes('data-ko='), a);
+      assert.ok(a.includes('data-aria-ko='), a);
+      assert.ok(a.includes('data-aria-ja='), a);
+    }
+    // 사진·X 가 없는 팀(LuvHz)은 텍스트 칩만
+    if (xLinks === 0 && photos === 0) {
+      assert.equal((block.match(/class="rk-mem-chip"/g) || []).length, members.length, e.id);
+      assert.ok(!block.includes('class="rk-mem-x"'), e.id);
+    }
+  }
+  assert.equal(withMembers, DOC.events.filter((e) => ((e.teamProfile || {}).members || []).length).length);
+  assert.equal(withMembers, 3, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz');
+  const spark = DOC.events.find((e) => e.teamKey === 'sugarspark');
+  assert.equal(spark.teamProfile.members.length, 5);
+  assert.ok(spark.teamProfile.bioJa && !spark.teamProfile.bioKo);
+  assert.ok(cards[spark.id].includes('data-ko="" data-ja="'));   // JA 소개만 있는 팀은 KO 칸을 비운다
+  const luv = DOC.events.find((e) => e.teamKey === 'luvhz');
+  assert.equal(luv.teamProfile.members.length, 4);
+  assert.ok(luv.teamProfile.members.every((m) => !m.photo && !m.xUrl));
+});
