@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T16:16:56+09:00",
+ "generatedAt": "2026-12-27T18:57:39+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -102884,6 +102884,137 @@
     "idolwatch.jp"
    ],
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/81928",
+   "status": "ok"
+  },
+  "itieto": {
+   "name": "I tie to",
+   "teamKey": "itieto",
+   "slug": "itieto",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2026-12-27T18:57:23+09:00",
+   "bioJa": "I tie toは福岡県を拠点に活動するアイドルグループ。ひとことで言うと「楽曲派」。現在5人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/1337",
+   "base": "福岡",
+   "baseKo": "후쿠오카",
+   "memberCount": 5,
+   "links": {
+    "youtube": "https://www.youtube.com/@i_tie_to",
+    "tiktok": "https://www.tiktok.com/@i_tie_to"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/i_tie_to",
+     "ok": false,
+     "status": 403,
+     "robots": "disallowed",
+     "verified": false
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@i_tie_to",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@i_tie_to",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/itieto.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_i_tie_to.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "世迷めい",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/me_me_nakuna",
+     "sourceUrl": "https://idolwatch.jp/member/3402",
+     "nameKo": "요메이메이"
+    },
+    {
+     "name": "姫陽依",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/hiyori_i_tie_to",
+     "tiktokUrl": "https://www.tiktok.com/@hiyori.princess",
+     "instagramUrl": "https://www.instagram.com/hiyori_i_tie_to/",
+     "sourceUrl": "https://idolwatch.jp/member/3404",
+     "photo": "images/itieto-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_hiyori_i_tie_to.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "히메요이"
+    },
+    {
+     "name": "桃瀬みかな",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/mikana_i_tie_to",
+     "tiktokUrl": "https://www.tiktok.com/@_mikachanman",
+     "instagramUrl": "https://www.instagram.com/mkn__chanman/",
+     "sourceUrl": "https://idolwatch.jp/member/3406",
+     "photo": "images/itieto-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_mikana_i_tie_to.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "모모세미카나"
+    },
+    {
+     "name": "蕾苑空夢",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/soran_i_tie_to",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/3408",
+     "photo": "images/itieto-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_soran_i_tie_to.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "츠보미엔소라유메"
+    },
+    {
+     "name": "星七ねいろ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/neiro_i_tie_to",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/143059",
+     "photo": "images/itieto-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_neiro_i_tie_to.webp",
+     "xUrlCheck": 403,
+     "nameKo": "호시시치네이로"
+    }
+   ],
+   "memberNames": [
+    "世迷めい",
+    "姫陽依",
+    "桃瀬みかな",
+    "蕾苑空夢",
+    "星七ねいろ"
+   ],
+   "membersKo": [
+    "요메이메이",
+    "히메요이",
+    "모모세미카나",
+    "츠보미엔소라유메",
+    "호시시치네이로"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1337",
    "status": "ok"
   }
  }
