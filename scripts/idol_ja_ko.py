@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 import zlib
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -76,7 +77,7 @@ _KANA = {
     "ば": "바", "び": "비", "ぶ": "부", "べ": "베", "ぼ": "보",
     "ぱ": "파", "ぴ": "피", "ぷ": "푸", "ぺ": "페", "ぽ": "포",
     "ゔ": "부", "ゅ": "유", "ゃ": "야", "ょ": "요", "ぁ": "아", "ぃ": "이",
-    "ぅ": "우", "ぇ": "에", "ぉ": "오", "ゕ": "가", "ゖ": "가",
+    "ぅ": "우", "ぇ": "에", "ぉ": "오", "ゕ": "가", "ゖ": "가", "ゎ": "와",
 }
 
 _YOON = {
@@ -137,7 +138,14 @@ _VOICE_JOONG = {"ㅏ": "아", "ㅐ": "애", "ㅓ": "어", "ㅔ": "에", "ㅗ": "
 
 def kana_to_hangul(kana: str) -> str:
     """히라가나 문자열을 한국어 발음 표기로 옮긴다(가나가 아닌 글자는 그대로)."""
-    h = _to_hira(kana)
+    # 결합용 탁점·반탁점이 따로 붙은 표기(ゼ 등)는 NFC 로 합치고, 남는 결합 문자는 지운다.
+    h = unicodedata.normalize("NFC", kana)
+    h = _to_hira(h)
+    h = h.replace("\u3099", "").replace("\u309a", "")
+    # 오도리지(踊り字) 반복 부호 — すゝめ → すすめ · みヽ → みみ 처럼 앞 글자를 되풀이한다.
+    # (그대로 두면 KO 표시에 ゝ·ヽ 같은 가나류가 남아 언어 검사에 걸린다: 예 '…のすゝめ')
+    h = re.sub(r"([ぁ-ゖ])[ゝゞヽヾ]", r"\1\1", h)
+    h = re.sub(r"[ゝゞヽヾ]", "", h)
     out = []  # list of hangul syllables (may include non-kana passthrough strings)
     i = 0
     n = len(h)
@@ -707,9 +715,14 @@ def _protect_original(text: str):
     return text, saved
 
 
+# 정자체·구자체 이형(異体) 한자 → 사전에 있는 통용 자형 (1:1 치환, 길이 유지)
+_VARIANT_KANJI = str.maketrans("髙﨑濵邉邊澤國櫻龍當榮冨舘嶋蜙", "高崎浜辺辺沢国桜竜当栄富館島蚣")
+
+
 def _reading_of(text: str) -> str:
     """일본어 문자열을 가나 읽기로 바꾼다(한자 부분은 사전 최장일치)."""
     _load()
+    text = text.translate(_VARIANT_KANJI)  # 髙橋 → 高橋 (사전에 없는 이형 한자 때문에 원문이 남는 것 방지)
     out = []
     last = ""
     i = 0

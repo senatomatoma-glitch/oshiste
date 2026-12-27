@@ -2433,7 +2433,7 @@ EVENT_FIELD_PATCHES = {
             "AQUAPLANET", "君に、胸キュン。", "サクヤコノハナ", "シンデレラ宣言！",
             "SPRISE", "W.ダブルヴィー", "NANIWA NOISE", "虹色の飛行少女",
             "ヒロインズ研究生大阪", "Fille mimi", "メイビーME", "metarium",
-            "MeltyBeaR", "RAViDAVi", "ルルネージュ", "ワッツ◎さーくる",
+            "Melty BeaR", "RAViDAVi", "ルルネージュ", "ワッツ◎さーくる",
         ],
         "search": ("osaka girls girls circuit!! banana hall amhall bangboo zeela 우메다 "
                    "4개 회장 서킷 osaka 2027-02-21 지하아이돌 "
