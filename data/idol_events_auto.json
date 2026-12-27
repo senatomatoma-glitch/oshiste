@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T15:27:32+09:00",
+ "generatedAt": "2026-12-27T16:59:22+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,21 +142,23 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 104,
-  "pages_failed": 0,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 830,
-  "kept": 345,
+  "entries": 833,
+  "kept": 348,
   "dropped_past": 461,
   "dropped_curated": 4,
   "dropped_same": 13,
   "dropped_non_idol_band": 30,
   "detail_cached": 145,
-  "detail_fetched": 7,
+  "detail_fetched": 10,
   "detail_failed": 0,
-  "keyword_filtered": 382,
+  "keyword_filtered": 371,
   "skipped": [],
-  "errors": []
+  "errors": [
+   "grit 2027-01 URLError"
+  ]
  },
  "events": [
   {
@@ -4297,6 +4299,21 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-11-16",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-16T21:00+09:00",
+     "end": "2026-12-29T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-29T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -4356,6 +4373,21 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-22",
+   "ticketSales": [
+    {
+     "labelJa": "先行販売",
+     "labelKo": "선행 판매",
+     "kind": "first",
+     "start": "2026-12-22T23:00+09:00",
+     "end": "2026-12-30T21:00+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-30T21:00+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -4584,9 +4616,29 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-11-13",
+   "ticketSales": [
+    {
+     "labelJa": "抽選先行",
+     "labelKo": "추첨 선행",
+     "kind": "lottery",
+     "start": "2026-11-07T21:00+09:00",
+     "end": "2026-11-12T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般先着",
+     "labelKo": "일반 선착",
+     "kind": "first",
+     "start": "2026-11-13T21:00+09:00",
+     "end": "2026-12-29T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-29T23:59+09:00",
    "walkIn": "ok",
-   "walkInNoteJa": "当日券あり",
-   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券 ¥3,500",
+   "walkInNoteKo": "당일권 ¥3,500",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -4642,9 +4694,29 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-11-13",
+   "ticketSales": [
+    {
+     "labelJa": "抽選先行",
+     "labelKo": "추첨 선행",
+     "kind": "lottery",
+     "start": "2026-11-07T21:00+09:00",
+     "end": "2026-11-12T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般先着",
+     "labelKo": "일반 선착",
+     "kind": "first",
+     "start": "2026-11-13T21:00+09:00",
+     "end": "2026-12-29T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-29T23:59+09:00",
    "walkIn": "ok",
-   "walkInNoteJa": "当日券あり",
-   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券 ¥3,500",
+   "walkInNoteKo": "당일권 ¥3,500",
    "teamAttrs": {
     "genders": [],
     "categories": [],
@@ -4777,6 +4849,19 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-07",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-07T23:00+09:00",
+     "end": "2026-12-30T08:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-30T08:59+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -4833,7 +4918,45 @@
     }
    ],
    "detailParsed": true,
-   "goodsPrices": [],
+   "goodsPrices": [
+    {
+     "labelJa": "Tシャツ",
+     "labelKo": "T셔츠",
+     "priceJpy": 1000,
+     "sourceUrl": "https://ticketdive.com/event/tysn_oneman_1230"
+    }
+   ],
+   "ticketSaleStart": "2026-10-28",
+   "ticketSales": [
+    {
+     "labelJa": "Sチケット",
+     "labelKo": "S티켓",
+     "kind": "first",
+     "start": "2026-10-28T21:00+09:00",
+     "end": "2026-12-30T16:29+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "Aチケット",
+     "labelKo": "A티켓",
+     "kind": "first",
+     "start": "2026-10-28T21:15+09:00",
+     "end": "2026-12-30T16:29+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "Bチケット",
+     "labelKo": "B티켓",
+     "kind": "first",
+     "start": "2026-10-28T21:30+09:00",
+     "end": "2026-12-30T16:29+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-30T16:29+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -5859,6 +5982,27 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-20",
+   "ticketSales": [
+    {
+     "labelJa": "一般チケット",
+     "labelKo": "일반 티켓",
+     "kind": "first",
+     "start": "2026-12-20T22:00+09:00",
+     "end": "2026-12-31T20:30+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "福袋付チケット(ヨノハテ用)",
+     "labelKo": "후쿠부쿠로츠키티켓 (요노하테요)",
+     "kind": "first",
+     "start": "2026-12-20T22:00+09:00",
+     "end": "2026-12-31T20:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-31T20:30+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -6062,6 +6206,26 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-11",
+   "ticketSales": [
+    {
+     "labelJa": "先行販売",
+     "labelKo": "선행 판매",
+     "kind": "first",
+     "start": "2026-12-11T22:00+09:00",
+     "end": "2026-12-16T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-17T22:00+09:00",
+     "end": "2026-12-31T11:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-31T11:30+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥4,300",
    "walkInNoteKo": "당일권 ¥4,300",
@@ -6434,6 +6598,18 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-02",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-02T21:00+09:00",
+     "end": "2026-12-30T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2026-12-30T23:59+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "ADV/DOOR",
    "walkInNoteKo": "예매·당일권 있음",
@@ -6494,6 +6670,26 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-23",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選販売",
+     "labelKo": "선행 추첨 판매",
+     "kind": "lottery",
+     "start": "2026-12-17T21:00+09:00",
+     "end": "2026-12-22T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-23T21:00+09:00",
+     "end": "2027-01-02T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-02T23:59+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",
@@ -6675,6 +6871,19 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-18",
+   "ticketSales": [
+    {
+     "labelJa": "先着販売 (サーキットチケットのみ)",
+     "labelKo": "선착 판매 (사킫토티켓 만)",
+     "kind": "first",
+     "start": "2026-12-18T21:00+09:00",
+     "end": "2027-01-03T11:30+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-03T11:30+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -8098,6 +8307,18 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-20T23:33+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-20",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -8268,6 +8489,57 @@
     "categories": [
      "underground"
     ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-seata-50715",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "seata",
+   "detailUrl": "https://seata.jp/schedule/detail/50715",
+   "artist": "あけおめッサンスvol.39 新春SP",
+   "tour": "키치조지 CLUB SEATA 공식 스케줄 자동 수집",
+   "venue": "키치조지 CLUB SEATA",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "dateLabel": "2027.1.6(수)",
+   "time": "OPEN 11:30 / START 12:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Musashino--Tokyo--Japan",
+   "search": "あけおめッサンスvol.39 新春sp 키치조지 club seata 키치조지 tokyo 2027-01-06 지하아이돌 자동수집",
+   "venueJa": "吉祥寺CLUB SEATA",
+   "tourJa": "吉祥寺CLUB SEATA 公式スケジュール自動収集",
+   "venueQuery": "吉祥寺CLUB SEATA",
+   "lineup": [],
+   "openTime": "11:30",
+   "startTime": "12:00",
+   "timeText": "",
+   "price": "ADV/DOOR ￥3,500/￥4,000 (1Drink代金￥700別途必要)",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "ADV/DOOR",
+   "walkInNoteKo": "예매·당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [],
     "genres": [],
     "targets": [
      "idol"
@@ -8912,6 +9184,73 @@
     "categories": [
      "underground"
     ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-seata-55123",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "seata",
+   "detailUrl": "https://seata.jp/schedule/detail/55123",
+   "artist": "I:COLE vol.23-新年SP!-",
+   "tour": "키치조지 CLUB SEATA 공식 스케줄 자동 수집",
+   "venue": "키치조지 CLUB SEATA",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "dateLabel": "2027.1.7(목)",
+   "time": "OPEN 12:50 / START 13:10",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-07",
+    "checkout": "2027-01-08",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Musashino--Tokyo--Japan",
+   "search": "i:cole vol.23-新年sp!- 키치조지 club seata 키치조지 tokyo 2027-01-07 지하아이돌 자동수집",
+   "venueJa": "吉祥寺CLUB SEATA",
+   "tourJa": "吉祥寺CLUB SEATA 公式スケジュール自動収集",
+   "venueQuery": "吉祥寺CLUB SEATA",
+   "lineup": [],
+   "openTime": "12:50",
+   "startTime": "13:10",
+   "timeText": "",
+   "price": "ADV/DOOR ￥3,500/￥4,000 (1Drink代金￥700別途必要)",
+   "ticketLinks": [
+    {
+     "label": "LivePocket",
+     "url": "https://livepocket.jp/e/cx-mn"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "先着販売受付",
+     "labelKo": "선착 판매 접수",
+     "kind": "first",
+     "start": "2026-12-26T22:50+09:00",
+     "end": "2027-01-07T13:10+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-07T13:10+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "ADV/DOOR",
+   "walkInNoteKo": "예매·당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [],
     "genres": [],
     "targets": [
      "idol"
@@ -9868,6 +10207,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-17T04:14+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-17",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3000",
    "walkInNoteKo": "당일권 ¥3000",
@@ -10703,6 +11053,18 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-11-17T01:15+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-11-17",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -13000,6 +13362,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-10-23T12:00+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-10-23",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥4,000",
    "walkInNoteKo": "당일권 ¥4,000",
@@ -13650,6 +14023,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-11-03T09:52+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-11-03",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥4,000",
    "walkInNoteKo": "당일권 ¥4,000",
@@ -14827,6 +15211,63 @@
    }
   },
   {
+   "id": "auto-beyond-50873",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "아메무라",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "beyond",
+   "detailUrl": "https://www.beyond-osaka.jp/schedule/detail/50873",
+   "artist": "SEKAIE 1st TOUR「僕らは世界をまだ知らない」大阪公演",
+   "tour": "アメリカ村 BEYOND 공식 스케줄 자동 수집",
+   "venue": "아메리카무라 BEYOND",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.17(일)",
+   "time": "OPEN 17:00 / START 17:45",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "sekaie 1st tour「僕らは世界をまだ知らない」大阪公演 아메리카무라 beyond 아메무라 osaka 2027-01-17 지하아이돌 자동수집 sekaie",
+   "lineup": [
+    "SEKAIE"
+   ],
+   "openTime": "17:00",
+   "startTime": "17:45",
+   "timeText": "",
+   "price": "ADV/DOOR ￥1,500/￥2,000（別途1Drink代金¥700-必要）",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/SEKAIE1stTOUR-Osaka"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "ADV/DOOR",
+   "walkInNoteKo": "예매·당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-deseo-e91d0e53c7",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -15379,9 +15820,20 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-01T17:18+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-01",
    "walkIn": "ok",
-   "walkInNoteJa": "当日券あり",
-   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券 ¥3,500",
+   "walkInNoteKo": "당일권 ¥3,500",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -16867,9 +17319,20 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-11-20T23:31+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-11-20",
    "walkIn": "ok",
-   "walkInNoteJa": "当日券あり",
-   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券 ¥3500",
+   "walkInNoteKo": "당일권 ¥3500",
    "teamAttrs": {
     "genders": [
      "female"
@@ -19267,6 +19730,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-11-25T20:23+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-11-25",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3500",
    "walkInNoteKo": "당일권 ¥3500",
@@ -19335,6 +19809,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-12T12:59+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-12",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3500",
    "walkInNoteKo": "당일권 ¥3500",
@@ -19784,6 +20269,17 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-08-05T16:16+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-08-05",
    "walkIn": "ok",
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",

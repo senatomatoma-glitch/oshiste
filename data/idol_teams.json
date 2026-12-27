@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T16:18:15+09:00",
+ "generatedAt": "2026-12-27T16:59:22+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/null · genres=複数タグ · target_type=idol/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 4477,
+  "teams": 4490,
   "gender": {
    "male": 23,
    "female": 70,
    "mixed": 0,
-   "null": 4384
+   "null": 4397
   },
   "category": {
-   "underground": 4108,
+   "underground": 4121,
    "major": 109,
    "null": 260
   },
@@ -26,7 +26,7 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4174,
+   "idol": 4187,
    "artist": 257,
    "character": 46,
    "celebrity": 0
@@ -17685,6 +17685,116 @@
    ]
   },
   {
+   "name": "SEKAIE☆",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/621",
+   "photo": "assets/teams/sekaie.webp",
+   "bioJa": "SEKAIE☆は2026年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在9人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "柚木毬乃",
+    "三好りん",
+    "中村美結",
+    "仲原芙海",
+    "立華みくる",
+    "桜井愛莉",
+    "齋藤なな",
+    "相葉はる",
+    "真白りりあ"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/@sekaie-youtube",
+    "instagram": "https://www.instagram.com/sekaie.official/",
+    "tiktok": "https://www.tiktok.com/@sekaie.official",
+    "x": "https://x.com/SEKAIEofficial"
+   },
+   "memberProfiles": [
+    {
+     "name": "柚木毬乃",
+     "nameKo": "유노키마리노",
+     "photo": "assets/teams/sekaie-m1.webp",
+     "xUrl": "https://x.com/marino_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/marino_1210"
+    },
+    {
+     "name": "三好りん",
+     "nameKo": "미요시린",
+     "photo": "assets/teams/sekaie-m2.webp",
+     "xUrl": "https://x.com/rin_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/rin_sekaie/"
+    },
+    {
+     "name": "中村美結",
+     "nameKo": "나카무라미유",
+     "photo": "assets/teams/sekaie-m3.webp",
+     "xUrl": "https://x.com/miyu_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/nakamura_miyu_/"
+    },
+    {
+     "name": "仲原芙海",
+     "nameKo": "나카하라후우미",
+     "photo": "assets/teams/sekaie-m4.webp",
+     "xUrl": "https://x.com/fuumi_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/fu_min0127"
+    },
+    {
+     "name": "立華みくる",
+     "nameKo": "릭카미쿠루",
+     "photo": "assets/teams/sekaie-m5.webp",
+     "xUrl": "https://x.com/mikuru_SEKAIE",
+     "tiktokUrl": "https://www.tiktok.com/@mikuru_nn",
+     "instagramUrl": "https://www.instagram.com/mikuru_nn"
+    },
+    {
+     "name": "桜井愛莉",
+     "nameKo": "사쿠라이아이리",
+     "photo": "assets/teams/sekaie-m6.webp",
+     "xUrl": "https://x.com/airi_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/airi_sekaie"
+    },
+    {
+     "name": "齋藤なな",
+     "nameKo": "사이후지나나",
+     "photo": "assets/teams/sekaie-m7.webp",
+     "xUrl": "https://x.com/nana_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/nana_sekaie"
+    },
+    {
+     "name": "相葉はる",
+     "nameKo": "아이바하루",
+     "photo": "assets/teams/sekaie-m8.webp",
+     "xUrl": "https://x.com/haru_SEKAIE",
+     "instagramUrl": "https://www.instagram.com/haruchan._.zzz"
+    },
+    {
+     "name": "真白りりあ",
+     "nameKo": "맛시로리리아",
+     "photo": "assets/teams/sekaie-m9.webp",
+     "xUrl": "https://x.com/riria_SEKAIE"
+    }
+   ],
+   "membersKo": [
+    "유노키마리노",
+    "미요시린",
+    "나카무라미유",
+    "나카하라후우미",
+    "릭카미쿠루",
+    "사쿠라이아이리",
+    "사이후지나나",
+    "아이바하루",
+    "맛시로리리아"
+   ]
+  },
+  {
    "name": "SiLENT←NOiSE",
    "gender": null,
    "category": "underground",
@@ -22639,115 +22749,6 @@
     "미요시나노",
     "타카오카카오루",
     "나카무라호시니지"
-   ]
-  },
-  {
-   "name": "SEKAIE☆",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/621",
-   "photo": "assets/teams/sekaie.webp",
-   "bioJa": "SEKAIE☆は2026年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「王道系」。現在9人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "柚木毬乃",
-    "三好りん",
-    "中村美結",
-    "仲原芙海",
-    "立華みくる",
-    "桜井愛莉",
-    "齋藤なな",
-    "相葉はる",
-    "真白りりあ"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/@sekaie-youtube",
-    "instagram": "https://www.instagram.com/sekaie.official/",
-    "tiktok": "https://www.tiktok.com/@sekaie.official",
-    "x": "https://x.com/SEKAIEofficial"
-   },
-   "memberProfiles": [
-    {
-     "name": "柚木毬乃",
-     "nameKo": "유노키마리노",
-     "photo": "assets/teams/sekaie-m1.webp",
-     "xUrl": "https://x.com/marino_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/marino_1210"
-    },
-    {
-     "name": "三好りん",
-     "nameKo": "미요시린",
-     "photo": "assets/teams/sekaie-m2.webp",
-     "xUrl": "https://x.com/rin_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/rin_sekaie/"
-    },
-    {
-     "name": "中村美結",
-     "nameKo": "나카무라미유",
-     "photo": "assets/teams/sekaie-m3.webp",
-     "xUrl": "https://x.com/miyu_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/nakamura_miyu_/"
-    },
-    {
-     "name": "仲原芙海",
-     "nameKo": "나카하라후우미",
-     "photo": "assets/teams/sekaie-m4.webp",
-     "xUrl": "https://x.com/fuumi_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/fu_min0127"
-    },
-    {
-     "name": "立華みくる",
-     "nameKo": "릭카미쿠루",
-     "photo": "assets/teams/sekaie-m5.webp",
-     "xUrl": "https://x.com/mikuru_SEKAIE",
-     "tiktokUrl": "https://www.tiktok.com/@mikuru_nn",
-     "instagramUrl": "https://www.instagram.com/mikuru_nn"
-    },
-    {
-     "name": "桜井愛莉",
-     "nameKo": "사쿠라이아이리",
-     "photo": "assets/teams/sekaie-m6.webp",
-     "xUrl": "https://x.com/airi_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/airi_sekaie"
-    },
-    {
-     "name": "齋藤なな",
-     "nameKo": "사이후지나나",
-     "photo": "assets/teams/sekaie-m7.webp",
-     "xUrl": "https://x.com/nana_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/nana_sekaie"
-    },
-    {
-     "name": "相葉はる",
-     "nameKo": "아이바하루",
-     "photo": "assets/teams/sekaie-m8.webp",
-     "xUrl": "https://x.com/haru_SEKAIE",
-     "instagramUrl": "https://www.instagram.com/haruchan._.zzz"
-    },
-    {
-     "name": "真白りりあ",
-     "nameKo": "맛시로리리아",
-     "photo": "assets/teams/sekaie-m9.webp",
-     "xUrl": "https://x.com/riria_SEKAIE"
-    }
-   ],
-   "membersKo": [
-    "유노키마리노",
-    "미요시린",
-    "나카무라미유",
-    "나카하라후우미",
-    "릭카미쿠루",
-    "사쿠라이아이리",
-    "사이후지나나",
-    "아이바하루",
-    "맛시로리리아"
    ]
   },
   {
@@ -56095,6 +56096,19 @@
    ]
   },
   {
+   "name": "Rorschach.inc",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": ""
+  },
+  {
    "name": "SHAKEBE",
    "gender": null,
    "category": "underground",
@@ -66516,6 +66530,18 @@
    "evidence": ""
   },
   {
+   "name": "RENGEKI",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "RESCENE",
    "gender": null,
    "category": "major",
@@ -67073,6 +67099,19 @@
    "evidence": ""
   },
   {
+   "name": "SUPERKNOVA",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "SUTEBO",
    "gender": null,
    "category": "underground",
@@ -67369,6 +67408,20 @@
    "membersKo": [
     "Suzuha."
    ]
+  },
+  {
+   "name": "THE 南無ズ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "THE 나무즈"
   },
   {
    "name": "THEE MOZ",
@@ -73568,6 +73621,19 @@
    "nameKo": "나카시마타케토"
   },
   {
+   "name": "中川翔子",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "나카가와쇼코"
+  },
+  {
    "name": "乃木坂46",
    "gender": null,
    "category": "underground",
@@ -78615,6 +78681,18 @@
    "target_type": "artist",
    "sources": [
     "curated"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
+   "name": "ACME",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
    ],
    "eventCount": 1,
    "evidence": ""
@@ -85629,6 +85707,18 @@
    "evidence": ""
   },
   {
+   "name": "ON THE AIR",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
    "name": "ORCALAND",
    "gender": null,
    "category": "underground",
@@ -86387,18 +86477,6 @@
    "evidence": ""
   },
   {
-   "name": "RENGEKI",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
    "name": "REVEL3",
    "gender": null,
    "category": "underground",
@@ -86671,18 +86749,6 @@
    "target_type": "idol",
    "sources": [
     "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
-   "name": "Rorschach.inc",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
    ],
    "eventCount": 1,
    "evidence": ""
@@ -87253,18 +87319,6 @@
    "aliases": [
     "슈퍼주니어-83z (이특·희철)"
    ]
-  },
-  {
-   "name": "SUPERKNOVA",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": ""
   },
   {
    "name": "SUTENEKO",
@@ -87973,19 +88027,6 @@
    ],
    "eventCount": 1,
    "evidence": ""
-  },
-  {
-   "name": "THE 南無ズ",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "THE 나무즈"
   },
   {
    "name": "THE・五右衛門",
@@ -98429,19 +98470,6 @@
    "nameKo": "나카시마비카"
   },
   {
-   "name": "中川翔子",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "나카가와쇼코"
-  },
-  {
    "name": "中本こまり(中本羽鞠)",
    "gender": null,
    "category": "underground",
@@ -100696,6 +100724,19 @@
    "nameKo": "사카이미나토"
   },
   {
+   "name": "夏乃ひめ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "나츠노히메"
+  },
+  {
    "name": "夏凪来未(NEO BREAK)",
    "gender": null,
    "category": "underground",
@@ -100811,6 +100852,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "유메노후우(SIR)"
+  },
+  {
+   "name": "夢叶めれ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "유메카노메레"
   },
   {
    "name": "夢咲なお",
@@ -102045,6 +102099,19 @@
    "nameKo": "미야시타유키노(후나도유키노/하마베유키노)"
   },
   {
+   "name": "宮内タカユキ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "미야우치타카유키"
+  },
+  {
    "name": "宮内桃子",
    "gender": null,
    "category": "underground",
@@ -102082,6 +102149,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "미야오하루(하루노코토하,세나코토하)"
+  },
+  {
+   "name": "宮島咲良",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "미야지마사쿠라"
   },
   {
    "name": "宮崎りゅう",
@@ -103480,6 +103560,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "코이케츠미루"
+  },
+  {
+   "name": "恋羽れいら",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "코이하네레이라"
   },
   {
    "name": "悠希こころ(木更かのん)",
@@ -105761,6 +105854,19 @@
    "nameKo": "모모하네스즈(Alice girl'sＦ4)"
   },
   {
+   "name": "桃萌りぼん",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "모모호리본"
+  },
+  {
    "name": "桐亜",
    "gender": null,
    "category": "underground",
@@ -106916,6 +107022,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "쿠라게아사히"
+  },
+  {
+   "name": "海月せな",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "쿠라게세나"
   },
   {
    "name": "海老一陽南",
@@ -109436,6 +109555,19 @@
    "nameKo": "비쇼조덴세츠"
   },
   {
+   "name": "美影みなみ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "미카게미나미"
+  },
+  {
    "name": "美月莉子",
    "gender": null,
    "category": "underground",
@@ -110357,6 +110489,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "미츠사키치로루"
+  },
+  {
+   "name": "蝋燭",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "로쇼쿠"
   },
   {
    "name": "蟹沢萌子",
@@ -111894,6 +112039,32 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "메시츠카마유"
+  },
+  {
+   "name": "香山咲希",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "카야마사키"
+  },
+  {
+   "name": "高取ヒデアキ and Big Band Z",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "타카토리히데아키 and Big Band Z"
   },
   {
    "name": "高坂杏実",
