@@ -493,13 +493,22 @@ def ticket_sale_status(start, end, now: datetime.datetime) -> str:
 
 
 def finalize_ticket_sales(sales, now: datetime.datetime) -> list:
-    """ticketSales 목록에 지금 시각 기준 status 를 채워 돌려준다(원본은 건드리지 않는다)."""
+    """ticketSales 목록에 지금 시각 기준 status 를 채워 돌려준다(원본은 건드리지 않는다).
+
+    TicketDive 공식 응답이 受付終了(status == "closed")인 회차는 마감 시각(endApply) 전이라도
+    "closed" 로 둔다 — 공식 상태가 시각 계산보다 우선한다.
+    """
     out = []
     for s in sales or []:
         if not isinstance(s, dict):
             continue
         row = dict(s)
-        row["status"] = ticket_sale_status(row.get("start"), row.get("end"), now)
+        official_closed = (str(row.get("receptionStatus") or "").strip().lower() == "closed"
+                           or str(row.get("status") or "").strip().lower() == "closed")
+        if official_closed:
+            row["status"] = "closed"
+        else:
+            row["status"] = ticket_sale_status(row.get("start"), row.get("end"), now)
         out.append(row)
     out.sort(key=lambda r: (str(r.get("start") or "9999"), str(r.get("end") or "")))
     return out
@@ -807,12 +816,15 @@ def _td_sales_from_infos(infos) -> list:
         kind = ticket_sale_kind(name, rt)
         label_ja = name or {"lottery": "抽選", "first": "先着販売", "general": "一般販売"}.get(kind, "販売")
         stage_ids = _td_sale_stage_ids(ti)
-        key = (label_ja, start, end, tuple(stage_ids))
+        # 공식 응답의 접수 상태(closed=受付終了, applied=受付中, coming=開始前 …) — 캐시에만 두고 공개하지 않는다.
+        reception_status = str(ti.get("status") or "").strip().lower()
+        key = (label_ja, start, end, tuple(stage_ids), reception_status)
         if key in seen:
             continue
         seen.add(key)
         out.append({"labelJa": label_ja, "labelKo": ticket_sales_label_ko(label_ja, kind),
                     "kind": kind, "start": start, "end": end, "status": "",
+                    "receptionStatus": reception_status,
                     "receptionType": rt, "stageIds": stage_ids})
     out.sort(key=lambda s: (s.get("start") or "9999", s.get("end") or ""))
     return out
@@ -822,8 +834,14 @@ _TD_PUBLIC_SALE_KEYS = ("labelJa", "labelKo", "kind", "start", "end", "status")
 
 
 def _td_public_sale(sale: dict) -> dict:
-    """캐시의 판매 회차 → 공개 ticketSales 형식(내부 stageIds·receptionType 제외)."""
-    return {k: sale.get(k, "") for k in _TD_PUBLIC_SALE_KEYS}
+    """캐시의 판매 회차 → 공개 ticketSales 형식(내부 stageIds·receptionType·receptionStatus 제외).
+
+    공식 접수 상태가 closed(受付終了)면 마감 시각 전이라도 status 를 "closed" 로 싣는다.
+    """
+    out = {k: sale.get(k, "") for k in _TD_PUBLIC_SALE_KEYS}
+    if str(sale.get("receptionStatus") or "").strip().lower() == "closed":
+        out["status"] = "closed"
+    return out
 
 
 def _td_sales_for_event(ent: dict, ev: dict) -> list:
@@ -958,7 +976,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         ent = entries.get(url)
         fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
                  and "ticketSales" in ent and "goodsPrices" in ent
-                 and ent.get("stageAware") is True)
+                 and ent.get("stageAware") is True and ent.get("receptionAware") is True)
         if not fresh and out["fetched"] < budget:
             out["fetched"] += 1
             try:
@@ -970,6 +988,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                        "ticketSales": info.get("ticketSales") or [],
                        "stages": info.get("stages") or [],
                        "stageAware": True,
+                       "receptionAware": True,
                        "walkIn": info.get("walkIn") or "unknown",
                        "walkInNoteJa": info.get("walkInNoteJa") or "",
                        "walkInNoteKo": info.get("walkInNoteKo") or "",
@@ -981,7 +1000,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                 # 404·이상 URL 을 매 실행마다 다시 부르지 않도록 실패 기록을 24시간 보관한다.
                 entries[url] = {"fetchedAt": now.isoformat(timespec="seconds"), "saleStart": "",
                                 "saleStartEarliest": "", "saleEnd": "", "ticketSales": [],
-                                "stages": [], "stageAware": True,
+                                "stages": [], "stageAware": True, "receptionAware": True,
                                 "walkIn": "unknown", "walkInNoteJa": "", "walkInNoteKo": "",
                                 "error": type(exc).__name__}
                 continue

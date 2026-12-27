@@ -458,6 +458,112 @@ class PlannerDocTicketSalesTests(unittest.TestCase):
         self.assertEqual(kept[0]["walkIn"], "ok")
 
 
+class TicketDiveReceptionClosedTests(unittest.TestCase):
+    """🚫 TicketDive 공식 접수 상태 closed(受付終了) — 마감 시각(endApply) 전이라도 status=closed.
+
+    예: アルルカン 東名阪FREE LIVE「NEW DAWN」大阪公演(2027-01-09) — endApply 는 1/8 23:59 이지만
+    ticketInfoList.status 가 "closed" 라 실제로는 受付終了. 東京公演(status=applied)은 시각대로.
+    """
+
+    STAGES = [
+        {"id": "st-osaka", "stageName": "大阪公演", "openVenue": "2027-01-09T07:00:00.000Z",
+         "startStage": "2027-01-09T08:00:00.000Z", "venue": {"name": "梅田 BananaHall"}},
+        {"id": "st-tokyo", "stageName": "東京公演", "openVenue": "2027-02-05T09:00:00.000Z",
+         "startStage": "2027-02-05T10:00:00.000Z", "venue": {"name": "Spotify O-EAST"}},
+    ]
+
+    def _infos(self):
+        return [
+            {"name": "前売", "receptionType": "first", "status": "closed",
+             "startApply": "2026-11-28T01:00:00.000Z", "endApply": "2027-01-08T14:59:59.000Z",
+             "ticketTypes": [{"name": "前売", "stageIds": ["st-osaka"], "price": 0}]},
+            {"name": "前売", "receptionType": "first", "status": "applied",
+             "startApply": "2026-11-28T01:00:00.000Z", "endApply": "2027-02-04T14:59:59.000Z",
+             "ticketTypes": [{"name": "前売", "stageIds": ["st-tokyo"], "price": 0}]},
+        ]
+
+    def _fetch(self):
+        doc = {"props": {"pageProps": {"__superjsonProps": {"json": {"eventDetail": {
+            "event": {"name": "東名阪ツアー", "detail": ""},
+            "stages": self.STAGES, "ticketInfoList": self._infos()}}}}}}
+        html = '<script id="__NEXT_DATA__">%s</script>' % json.dumps(doc)
+        orig = ex.http_get
+        ex.http_get = lambda url, timeout=20, encoding=None: html
+        try:
+            return ex.fetch_ticketdive_detail("https://ticketdive.com/event/tour")
+        finally:
+            ex.http_get = orig
+
+    def test_fetch_keeps_reception_status_but_public_hides_it(self):
+        info = self._fetch()
+        self.assertEqual([s["receptionStatus"] for s in info["ticketSales"]], ["closed", "applied"])
+        pub = [ex._td_public_sale(s) for s in info["ticketSales"]]
+        # 공식 closed 만 공개 status 에 바로 실린다 — applied 는 시각 계산에 맡긴다(빈 값).
+        self.assertEqual([p["status"] for p in pub], ["closed", ""])
+        for p in pub:
+            self.assertEqual(set(p), {"labelJa", "labelKo", "kind", "start", "end", "status"})
+            self.assertNotIn("receptionStatus", p)
+
+    def test_finalize_keeps_official_closed_before_sale_end(self):
+        # 2026-12-27 시점: 마감 시각(1/8) 전이지만 공식 receptionStatus=closed → closed
+        sales = ex.finalize_ticket_sales([
+            {"labelJa": "前売", "labelKo": "사전", "kind": "first",
+             "start": "2026-11-28T10:00+09:00", "end": "2027-01-08T23:59+09:00",
+             "status": "", "receptionStatus": "closed"},
+            {"labelJa": "前売", "labelKo": "사전", "kind": "first",
+             "start": "2026-11-28T10:00+09:00", "end": "2027-02-04T23:59+09:00",
+             "status": "", "receptionStatus": "applied"},
+        ], NOW)
+        self.assertEqual([s["status"] for s in sales], ["closed", "open"])
+        # 공개 형식(receptionStatus 없이 status="closed")으로 넘어와도 시각 계산이 덮지 않는다
+        pub = [{"labelJa": "前売", "labelKo": "사전", "kind": "first",
+                "start": "2026-11-28T10:00+09:00", "end": "2027-01-08T23:59+09:00", "status": "closed"}]
+        self.assertEqual([s["status"] for s in ex.finalize_ticket_sales(pub, NOW)], ["closed"])
+        # upcoming 이어야 할 회차가 official closed 로 바뀌지는 않는다
+        self.assertEqual([s["status"] for s in ex.finalize_ticket_sales(
+            [{"start": "2027-01-05T10:00+09:00", "end": "2027-01-20T23:59+09:00",
+              "status": "", "receptionStatus": "coming"}], NOW)], ["upcoming"])
+
+    def test_apply_marks_closed_before_end_and_renders_closed_badge(self):
+        info = self._fetch()
+        orig_fetch, orig_sleep = ex.fetch_ticketdive_detail, ex.time.sleep
+        ex.fetch_ticketdive_detail = lambda url, timeout=20: info
+        ex.time.sleep = lambda *_: None
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cache = str(Path(td) / "td.json")
+                osaka = {"id": "ev-osaka", "cat": "chika", "region": "osaka", "regionLabel": "오사카",
+                         "start": "2027-01-09", "end": "2027-01-09", "dateLabel": "2027.1.9(토)",
+                         "venue": "梅田 BananaHall", "time": "OPEN 16:00 / START 17:00",
+                         "stay": {"mode": "fixed", "checkin": "2027-01-09", "checkout": "2027-01-10",
+                                  "nights": 1, "adults": 2},
+                         "ticketUrl": "https://ticketdive.com/event/tour"}
+                tokyo = dict(osaka, id="ev-tokyo", start="2027-02-05", end="2027-02-05",
+                             dateLabel="2027.2.5(금)")
+                _, text = ex.apply_ticketdive_enrichment([osaka, tokyo], TODAY, NOW, cache, budget=5, days=90)
+                Path(cache).write_text(text, encoding="utf-8")
+                # 오사카: 마감 시각 전이지만 공식 closed
+                self.assertEqual(len(osaka["ticketSales"]), 1)
+                self.assertEqual(osaka["ticketSales"][0]["status"], "closed")
+                self.assertEqual(osaka["ticketSales"][0]["end"], "2027-01-08T23:59+09:00")
+                # 도쿄: applied → 시각 기준 open, status="closed" 가 아니다
+                self.assertEqual(tokyo["ticketSales"][0]["status"], "")
+                box = idol.render_ticket_sale_box(dict(osaka, walkIn="unknown"), NOW)
+                self.assertIn('class="sale-badge closed" data-ko="마감" data-ja="終了"', box)
+                # 캐시 항목은 receptionAware 로 표시된다
+                doc = json.loads(Path(cache).read_text(encoding="utf-8"))
+                ent = doc["entries"]["https://ticketdive.com/event/tour"]
+                self.assertTrue(ent.get("receptionAware"))
+                # stageAware 는 있지만 receptionAware 가 없는 옛 캐시는 신선해도 다시 읽는다
+                ent.pop("receptionAware")
+                Path(cache).write_text(json.dumps(doc), encoding="utf-8")
+                ev3 = dict(osaka, ticketSales=[], ticketSaleStart="")
+                st3, _ = ex.apply_ticketdive_enrichment([ev3], TODAY, NOW, cache, budget=5, days=90)
+                self.assertEqual(st3["fetched"], 1)
+        finally:
+            ex.fetch_ticketdive_detail, ex.time.sleep = orig_fetch, orig_sleep
+
+
 class CardTicketSalesRenderTests(unittest.TestCase):
     def _card(self, ev, now=NOW, today=TODAY):
         av = dict(AV, id=ev["id"], stay=ev["stay"])
