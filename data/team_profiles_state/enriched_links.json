@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-27T16:01:29+09:00",
+ "generatedAt": "2026-12-27T16:08:13+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
@@ -8,9 +8,9 @@
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
   "teamsTotal": 4477,
-  "alreadyProfiled": 879,
-  "blank": 3598,
-  "matchedExact": 144,
+  "alreadyProfiled": 902,
+  "blank": 3575,
+  "matchedExact": 121,
   "ambiguous": 1,
   "nameOnlyNoLinks": 689,
   "noMatch": 2764
@@ -36,166 +36,6 @@
    "evidence": "contacts.csv 정확 매칭(팀명 'Charlotte' → _norm_name 'charlotte')"
   },
   {
-   "name": "水槽とクレマチス",
-   "teamKey": "水槽とクレマチス",
-   "eventCount": 4,
-   "links": {
-    "x": "https://x.com/suisouclematis"
-   },
-   "contactName": "水槽とクレマチス",
-   "contactRows": 4,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "요코하마",
-    "후쿠오카"
-   ],
-   "lastLive": "2026-12-02",
-   "events6m": 10,
-   "events3m": 7,
-   "evidenceUrl": "https://idolwatch.jp/group/83811",
-   "evidence": "contacts.csv 정확 매칭(팀명 '水槽とクレマチス' → _norm_name '水槽とクレマチス')"
-  },
-  {
-   "name": "THE POWER",
-   "teamKey": "thepower",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/THE_POWER712"
-   },
-   "contactName": "THE POWER",
-   "contactRows": 3,
-   "regions": [
-    "도쿄",
-    "오사카",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-13",
-   "events6m": 13,
-   "events3m": 6,
-   "evidenceUrl": "https://idolwatch.jp/group/2294",
-   "evidence": "contacts.csv 정확 매칭(팀명 'THE POWER' → _norm_name 'thepower')"
-  },
-  {
-   "name": "じわっときてる",
-   "teamKey": "じわっときてる",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/jiwattokiteru"
-   },
-   "contactName": "じわっときてる",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-22",
-   "events6m": 8,
-   "events3m": 5,
-   "evidenceUrl": "https://idolwatch.jp/group/117382",
-   "evidence": "contacts.csv 정확 매칭(팀명 'じわっときてる' → _norm_name 'じわっときてる')"
-  },
-  {
-   "name": "ハルカエコー",
-   "teamKey": "ハルカエコー",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/HARUKAECHO_IDOL"
-   },
-   "contactName": "ハルカエコー",
-   "contactRows": 3,
-   "regions": [
-    "도쿄",
-    "오사카",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-20",
-   "events6m": 24,
-   "events3m": 10,
-   "evidenceUrl": "https://idolwatch.jp/group/82747",
-   "evidence": "contacts.csv 정확 매칭(팀명 'ハルカエコー' → _norm_name 'ハルカエコー')"
-  },
-  {
-   "name": "マリーメトロノーム*",
-   "teamKey": "マリーメトロノーム",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/M_Metronom"
-   },
-   "contactName": "マリーメトロノーム*",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-20",
-   "events6m": 13,
-   "events3m": 8,
-   "evidenceUrl": "https://idolwatch.jp/group/94380",
-   "evidence": "contacts.csv 정확 매칭(팀명 'マリーメトロノーム*' → _norm_name 'マリーメトロノーム')"
-  },
-  {
-   "name": "ミニスカポリス",
-   "teamKey": "ミニスカポリス",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/minisuka18"
-   },
-   "contactName": "ミニスカポリス",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-13",
-   "events6m": 33,
-   "events3m": 16,
-   "evidenceUrl": "https://idolwatch.jp/group/2237",
-   "evidence": "contacts.csv 정확 매칭(팀명 'ミニスカポリス' → _norm_name 'ミニスカポリス')"
-  },
-  {
-   "name": "メランコリック少女物語",
-   "teamKey": "メランコリック少女物語",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/offi_Melacis"
-   },
-   "contactName": "メランコリック少女物語",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-10-23",
-   "events6m": 4,
-   "events3m": 1,
-   "evidenceUrl": "https://idolwatch.jp/group/84571",
-   "evidence": "contacts.csv 정확 매칭(팀명 'メランコリック少女物語' → _norm_name 'メランコリック少女物語')"
-  },
-  {
-   "name": "天使の羽衣",
-   "teamKey": "天使の羽衣",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/tenharo_o",
-    "official": "https://tenharo.com/",
-    "youtube": "https://www.youtube.com/channel/UCRzc0ZP4rk9CsScPZWtSSag",
-    "instagram": "https://www.instagram.com/tenharo_o/",
-    "tiktok": "https://www.tiktok.com/@tenharo_idol"
-   },
-   "contactName": "天使の羽衣",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-13",
-   "events6m": 7,
-   "events3m": 7,
-   "evidenceUrl": "https://idolwatch.jp/group/95898",
-   "evidence": "contacts.csv 정확 매칭(팀명 '天使の羽衣' → _norm_name '天使の羽衣')"
-  },
-  {
    "name": "岡ちひろ",
    "teamKey": "岡ちひろ",
    "eventCount": 3,
@@ -213,93 +53,6 @@
    "events3m": 4,
    "evidenceUrl": "https://idolwatch.jp/group/111250",
    "evidence": "contacts.csv 정확 매칭(팀명 '岡ちひろ' → _norm_name '岡ちひろ')"
-  },
-  {
-   "name": "彩星夏海",
-   "teamKey": "彩星夏海",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/natsumi_tss",
-    "link": "https://lit.link/nacchanbutterfly",
-    "youtube": "https://www.youtube.com/@ayase-natsumi08",
-    "instagram": "https://www.instagram.com/natsumi_t.s.s/",
-    "tiktok": "https://www.tiktok.com/@natsumi_tss"
-   },
-   "contactName": "彩星夏海",
-   "contactRows": 3,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-11-21",
-   "events6m": 6,
-   "events3m": 4,
-   "evidenceUrl": "https://idolwatch.jp/group/107483",
-   "evidence": "contacts.csv 정확 매칭(팀명 '彩星夏海' → _norm_name '彩星夏海')"
-  },
-  {
-   "name": "放課後プリンセス",
-   "teamKey": "放課後プリンセス",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/houkagoprincess",
-    "instagram": "https://www.instagram.com/houkagoprincess_official/",
-    "tiktok": "https://www.tiktok.com/@houkagoprincess"
-   },
-   "contactName": "放課後プリンセス",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-19",
-   "events6m": 12,
-   "events3m": 7,
-   "evidenceUrl": "https://idolwatch.jp/group/1751",
-   "evidence": "contacts.csv 정확 매칭(팀명 '放課後プリンセス' → _norm_name '放課後プリンセス')"
-  },
-  {
-   "name": "東京CuteCute",
-   "teamKey": "東京cutecute",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/TOKYO_Cute2",
-    "youtube": "https://www.youtube.com/@cutecuteofficialyoutube8241",
-    "tiktok": "https://www.tiktok.com/@tokyocute2_official"
-   },
-   "contactName": "東京CuteCute",
-   "contactRows": 3,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-10-21",
-   "events6m": 10,
-   "events3m": 2,
-   "evidenceUrl": "https://idolwatch.jp/group/2835",
-   "evidence": "contacts.csv 정확 매칭(팀명 '東京CuteCute' → _norm_name '東京cutecute')"
-  },
-  {
-   "name": "瞬きのネビュラ",
-   "teamKey": "瞬きのネビュラ",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/M_nebula_info",
-    "youtube": "https://www.youtube.com/@M_nebula_info"
-   },
-   "contactName": "瞬きのネビュラ",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-12-19",
-   "events6m": 8,
-   "events3m": 6,
-   "evidenceUrl": "https://idolwatch.jp/group/85503",
-   "evidence": "contacts.csv 정확 매칭(팀명 '瞬きのネビュラ' → _norm_name '瞬きのネビュラ')"
   },
   {
    "name": "茉白彩聖",
@@ -321,67 +74,6 @@
    "evidence": "contacts.csv 정확 매칭(팀명 '茉白彩聖' → _norm_name '茉白彩聖')"
   },
   {
-   "name": "限りなく白く",
-   "teamKey": "限りなく白く",
-   "eventCount": 3,
-   "links": {
-    "x": "https://x.com/HOKKAIDO__IDOL",
-    "youtube": "https://www.youtube.com/@Hokkaido_idol"
-   },
-   "contactName": "限りなく白く",
-   "contactRows": 2,
-   "regions": [
-    "나고야",
-    "도쿄"
-   ],
-   "lastLive": "2026-12-13",
-   "events6m": 35,
-   "events3m": 12,
-   "evidenceUrl": "https://idolwatch.jp/group/2475",
-   "evidence": "contacts.csv 정확 매칭(팀명 '限りなく白く' → _norm_name '限りなく白く')"
-  },
-  {
-   "name": "#MOUWAY",
-   "teamKey": "mouway",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/mme_northFC",
-    "instagram": "https://www.instagram.com/mme_north/"
-   },
-   "contactName": "#MOUWAY",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-08-15",
-   "events6m": 7,
-   "events3m": 0,
-   "evidenceUrl": "https://idolwatch.jp/group/2398",
-   "evidence": "contacts.csv 정확 매칭(팀명 '#MOUWAY' → _norm_name 'mouway')"
-  },
-  {
-   "name": "365°",
-   "teamKey": "365",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/365official_",
-    "official": "https://buzz-ticket.com/posts/4846",
-    "youtube": "https://www.youtube.com/@365official-jp",
-    "instagram": "https://www.instagram.com/365official__"
-   },
-   "contactName": "365°",
-   "contactRows": 1,
-   "regions": [
-    "나고야"
-   ],
-   "lastLive": "2026-08-09",
-   "events6m": 1,
-   "events3m": 0,
-   "evidenceUrl": "https://idolwatch.jp/group/46269",
-   "evidence": "contacts.csv 정확 매칭(팀명 '365°' → _norm_name '365')"
-  },
-  {
    "name": "AILOS",
    "teamKey": "ailos",
    "eventCount": 2,
@@ -399,114 +91,6 @@
    "events3m": 5,
    "evidenceUrl": "https://idolwatch.jp/group/1493",
    "evidence": "contacts.csv 정확 매칭(팀명 'AILOS' → _norm_name 'ailos')"
-  },
-  {
-   "name": "BOCCHI.",
-   "teamKey": "bocchi",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/BOCCHI_GDL",
-    "youtube": "https://www.youtube.com/@bocchi886",
-    "instagram": "https://www.instagram.com/bocchi_official_/",
-    "tiktok": "https://www.tiktok.com/@bocchi_official_"
-   },
-   "contactName": "BOCCHI。",
-   "contactRows": 3,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-12-22",
-   "events6m": 10,
-   "events3m": 2,
-   "evidenceUrl": "https://idolwatch.jp/group/2902",
-   "evidence": "contacts.csv 정확 매칭(팀명 'BOCCHI。' → _norm_name 'bocchi')"
-  },
-  {
-   "name": "Clapotis",
-   "teamKey": "clapotis",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/clapotisr",
-    "instagram": "https://www.instagram.com/clap0tis"
-   },
-   "contactName": "Clapotis",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-07",
-   "events6m": 9,
-   "events3m": 4,
-   "evidenceUrl": "https://idolwatch.jp/group/48772",
-   "evidence": "contacts.csv 정확 매칭(팀명 'Clapotis' → _norm_name 'clapotis')"
-  },
-  {
-   "name": "Croire Grato-クログラ-",
-   "teamKey": "croiregratoクログラ",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/CroireGrato0628",
-    "link": "https://lit.link/croiregrato0628",
-    "youtube": "https://www.youtube.com/@NDCPROJECT-0220",
-    "tiktok": "https://www.tiktok.com/@croiregrato0628"
-   },
-   "contactName": "Croire Grato-クログラ-",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-10-25",
-   "events6m": 2,
-   "events3m": 1,
-   "evidenceUrl": "https://idolwatch.jp/group/84436",
-   "evidence": "contacts.csv 정확 매칭(팀명 'Croire Grato-クログラ-' → _norm_name 'croiregratoクログラ')"
-  },
-  {
-   "name": "GrrrDoll",
-   "teamKey": "grrrdoll",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/GrrrDoll_idol",
-    "official": "https://grrrdoll.harmilia.jp/"
-   },
-   "contactName": "GrrrDoll",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-19",
-   "events6m": 2,
-   "events3m": 2,
-   "evidenceUrl": "https://idolwatch.jp/group/83078",
-   "evidence": "contacts.csv 정확 매칭(팀명 'GrrrDoll' → _norm_name 'grrrdoll')"
-  },
-  {
-   "name": "IWI!",
-   "teamKey": "iwi",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/IWI_idol",
-    "official": "https://www.showroom-live.com/room/profile",
-    "youtube": "https://www.youtube.com/@iwi_idol",
-    "instagram": "https://www.instagram.com/project.iwi/",
-    "tiktok": "https://www.tiktok.com/@project.iwi"
-   },
-   "contactName": "IWI!",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-15",
-   "events6m": 20,
-   "events3m": 13,
-   "evidenceUrl": "https://idolwatch.jp/group/37249",
-   "evidence": "contacts.csv 정확 매칭(팀명 'IWI!' → _norm_name 'iwi')"
   },
   {
    "name": "KiDULT.",
@@ -545,28 +129,6 @@
    "events3m": 6,
    "evidenceUrl": "https://idolwatch.jp/group/111266",
    "evidence": "contacts.csv 정확 매칭(팀명 'Krays' → _norm_name 'krays')"
-  },
-  {
-   "name": "Li-V-RAVE",
-   "teamKey": "livrave",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/Li_V_RAVE_info",
-    "official": "https://oshipal.com/ja/groups/27b8a91e-07f1-4dda-9075-6d9e77d4de11",
-    "youtube": "https://www.youtube.com/@LiVRAVEOFFICIAL"
-   },
-   "contactName": "Li-V-RAVE",
-   "contactRows": 3,
-   "regions": [
-    "나고야",
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-12-15",
-   "events6m": 25,
-   "events3m": 10,
-   "evidenceUrl": "https://idolwatch.jp/group/48559",
-   "evidence": "contacts.csv 정확 매칭(팀명 'Li-V-RAVE' → _norm_name 'livrave')"
   },
   {
    "name": "Lily's Doll",
@@ -623,46 +185,6 @@
    "events3m": 0,
    "evidenceUrl": "https://idolwatch.jp/group/107860",
    "evidence": "contacts.csv 정확 매칭(팀명 'Luminous♡Paradox' → _norm_name 'luminousparadox')"
-  },
-  {
-   "name": "NaNoMoRaL",
-   "teamKey": "nanomoral",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/NaNoMoRaL_info",
-    "official": "https://nanomoral.com/"
-   },
-   "contactName": "NaNoMoRaL",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-07",
-   "events6m": 5,
-   "events3m": 3,
-   "evidenceUrl": "https://idolwatch.jp/group/83334",
-   "evidence": "contacts.csv 정확 매칭(팀명 'NaNoMoRaL' → _norm_name 'nanomoral')"
-  },
-  {
-   "name": "Re:♡",
-   "teamKey": "re",
-   "eventCount": 2,
-   "links": {
-    "x": "https://x.com/ReLike_Official",
-    "instagram": "https://www.instagram.com/relike_official/"
-   },
-   "contactName": "Re:♡",
-   "contactRows": 2,
-   "regions": [
-    "도쿄",
-    "요코하마"
-   ],
-   "lastLive": "2026-12-05",
-   "events6m": 14,
-   "events3m": 5,
-   "evidenceUrl": "https://idolwatch.jp/group/2203",
-   "evidence": "contacts.csv 정확 매칭(팀명 'Re:♡' → _norm_name 're')"
   },
   {
    "name": "SUGAR MINE",
