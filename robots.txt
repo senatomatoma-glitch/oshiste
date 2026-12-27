@@ -34,8 +34,12 @@ Allow: /umeda-idol.html
 Allow: /namba-idol.html
 Allow: /amemura-beyond.html
 Allow: /osaka-today.html
-# 일본어 전용 진입 페이지(@oshiste_jp 링크 → osaka-today.html?lang=ja 로 즉시 이동)
+# 일본어 전용 진입 페이지(@oshiste_jp 링크 → 각 ?lang=ja 로 즉시 이동)
 Allow: /osaka-today-ja.html
+Allow: /idol-stay-ja.html
+Allow: /rookies-ja.html
+Allow: /venues-ja.html
+Allow: /index-ja.html
 Allow: /sitemap.xml
 Allow: /manifest.webmanifest
 Allow: /assets/

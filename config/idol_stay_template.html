@@ -18,6 +18,9 @@
   <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://oshiste.com/idol-stay.html">
+  <link rel="alternate" hreflang="ko" href="https://oshiste.com/idol-stay.html">
+  <link rel="alternate" hreflang="ja" href="https://oshiste.com/idol-stay-ja.html">
+  <link rel="alternate" hreflang="x-default" href="https://oshiste.com/idol-stay.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oshiste.com/idol-stay.html">
   <meta property="og:site_name" content="오시스테 (推しステ)">
@@ -1310,6 +1313,36 @@
     .btn-ics:active { transform: scale(0.96); }
     .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
+    /* 𝕏 공유 버튼 — 공연 카드 1건을 X로 공유 (KO/JA 문구·링크 쌍은 data-ko-href / data-ja-href) */
+    .btn-x-share {
+      flex: 0 0 auto;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--stub-line);
+      background: #FFFFFF;
+      color: var(--stub-ink);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-x-share:active { transform: scale(0.96); opacity: 0.92; }
+    .btn-x-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang="ja"] .btn-x-share { font-family: var(--font-display); font-weight: 700; }
+    /* ?event=<id> 공유 링크으로 바로 띄운 공연 카드 — 잠깐 확인되도록 테두리를 강조 */
+    .ticket.pinned-focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.22), var(--shadow); }
+    /* ⚡ 상단 원탭 프리셋 칩 — 오늘의 오사카 지하(cat=chika & region=osaka & quick=today) */
+    .pill.preset { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
+    .pill.preset.on { background: var(--mint-strong); border-color: var(--mint-strong); color: #FFFFFF; box-shadow: 0 4px 10px rgba(46, 125, 100, 0.22); }
+    html[data-lang="ja"] .pill.preset { font-family: var(--font-display); font-weight: 700; }
     /* 🇰🇷 서울·부산 K-POP 카드 CTA — 난바 숙소 버튼 대신 공식 티켓으로 보낸다 */
     .btn-ticket {
       flex: 1 1 120px;
@@ -1512,7 +1545,7 @@
       .venue-map-link.meta-map { margin-top: 3px; min-height: 26px; padding: 2px 8px; font-size: 10.5px; }
       .ticket-stub { padding: 9px 13px 11px; gap: 8px; }
       .stub-actions { gap: 6px; }
-      .btn-ics, .btn-detail, .btn-airbnb, .btn-ticket { min-height: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; padding: 0 9px; }
+      .btn-ics, .btn-detail, .btn-airbnb, .btn-ticket, .btn-x-share { min-height: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; padding: 0 9px; }
       .btn-detail { padding: 0 10px; }
     }
 
@@ -1833,16 +1866,16 @@
       </div>
       <div class="hero-meta">
         <span class="hero-badge">__IDOL_SPAN__</span>
-        <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
         <a class="hero-board" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
         <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
         <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
-        <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
-        <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
-        <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
         <a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
         <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
-        <a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
+        <a class="hero-board hero-board-zero" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+        <a class="hero-board hero-board-zero" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+        <a class="hero-board hero-board-zero" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+        <a class="hero-board hero-board-zero" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
       </div>
       <p class="hero-sub">K-POP · 일본 아이돌 · 지하아이돌 · 오시카츠 일정과 에어비앤비 체크인/아웃 날짜를 한 번에!</p>
     </header>
@@ -1903,6 +1936,7 @@
         </div>
       </div>
       <nav class="pill-row" id="pill-row" aria-label="필터 열기">
+        <button class="pill preset" id="pill-preset-osaka-chika-today" type="button" aria-pressed="false" data-ko="⚡ 오늘의 오사카 지하" data-ja="⚡ 今日の大阪・地下アイドル">⚡ 오늘의 오사카 지하</button>
         <button class="pill" id="pill-region" type="button" data-open-sheet="region"><span class="pk" data-ko="지역" data-ja="地域">지역</span><span class="pv" id="pill-region-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill" id="pill-format" type="button" data-open-sheet="format"><span class="pk" data-ko="형식" data-ja="形式">형식</span><span class="pv" id="pill-format-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
         <button class="pill" id="pill-month" type="button" data-open-sheet="period"><span class="pk" data-ko="시기" data-ja="時期">시기</span><span class="pv" id="pill-month-val">전체</span><svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
@@ -2611,6 +2645,24 @@
     let teamFilterName = "";
     let teamFilterSource = "";
     let teamCalMonth = "";
+    // OSHISTE_EVENT_QUERY — 카드 𝕏 공유 링크(idol-stay.html?event=<id> · idol-stay-ja.html?event=<id>)로 들어오면
+    //   그 공연 카드 하나만 보이게 잡아 둔다. 다른 필터를 만지면 풀리고 일반 목록으로 돌아간다.
+    let pinnedEventId = "";
+    let pinnedScrolled = false;
+    function clearPinnedEvent() {
+      if (pinnedEventId) { pinnedEventId = ""; pinnedScrolled = false; }
+    }
+    function scrollToPinnedEvent() {
+      if (!pinnedEventId || pinnedScrolled) return;
+      const hit = cards.find(c => c.dataset.id === pinnedEventId);
+      if (!hit || hit.hidden || !hit.querySelector || !hit.querySelector(".ticket-main")) return;
+      pinnedScrolled = true;
+      if (hit.classList && hit.classList.add) hit.classList.add("pinned-focus");
+      if (typeof hit.scrollIntoView === "function") {
+        try { hit.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        catch (err) { try { hit.scrollIntoView(); } catch (err2) {} }
+      }
+    }
 
     function monthLabel(ym) {
       const parts = String(ym || "").split("-");
@@ -2640,6 +2692,8 @@
 
     // 현재 필터(월 선택은 제외)에 맞는 카드인지 판정 — 월별 탭 건수 실시간 계산과 카드 숨김에 공용.
     function cardMatchesFilters(card, ignoreMonth) {
+      // ?event=<id> 공유 링크로 들어온 순간엔 그 공연 카드 1장만 보여 준다. (월별 탭 건수 계산 ignoreMonth=true 는 평소대로)
+      if (pinnedEventId && !ignoreMonth) return card.dataset.id === pinnedEventId;
       const fav = isFav(card.dataset.id);
       if (activeCat === "fav") {
         if (!fav) return false;
@@ -2795,6 +2849,7 @@
       el.addEventListener("click", (e) => {
         const chip = e.target.closest("[data-" + dataKey + "]");
         if (!chip) return;
+        clearPinnedEvent();
         const val = chip.dataset[dataKey];
         if (set.has(val)) set.delete(val); else set.add(val);
         chip.classList.toggle("active", set.has(val));
@@ -2811,6 +2866,7 @@
         qf.addEventListener("click", (e) => {
           const chip = e.target.closest("[data-quick]");
           if (!chip) return;
+          clearPinnedEvent();
           activeQuick = activeQuick === chip.dataset.quick ? "" : chip.dataset.quick;
           qf.querySelectorAll("[data-quick]").forEach(c => {
             const on = c.dataset.quick === activeQuick;
@@ -2830,6 +2886,44 @@
           const tab = e.target && e.target.closest ? e.target.closest("[data-month]") : null;
           if (!tab) return;
           setActiveMonth(tab.dataset.month);
+        });
+      }
+    }
+
+    // OSHISTE_QUICK_PRESET — 상단 원탭 프리셋 칩: 「오늘의 오사카 지하 / 今日の大阪・地下アイドル」
+    //   한 번 누르면 idol-stay.html?cat=chika&region=osaka&quick=today 와 같은 3조건이 한꺼번에 걸린다.
+    //   다시 누르면 세 조건만 해제. 다른 필터를 만지면 표시 상태(.on)는 syncPresetChip 이 맞춘다.
+    function presetChipOn() {
+      return activeCat === "chika" && activeRegion === "osaka" && activeQuick === "today";
+    }
+    function syncPresetChip() {
+      const el = document.getElementById("pill-preset-osaka-chika-today");
+      if (!el || !el.classList) return;
+      const on = presetChipOn();
+      el.classList.toggle("on", on);
+      if (el.setAttribute) el.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    {
+      const presetEl = document.getElementById("pill-preset-osaka-chika-today");
+      if (presetEl) {
+        presetEl.addEventListener("click", () => {
+          const off = presetChipOn();
+          activeCat = off ? "all" : "chika";
+          activeRegion = off ? "all" : "osaka";
+          activeQuick = off ? "" : "today";
+          document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === activeCat));
+          document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
+          document.querySelectorAll("#quick-filters [data-quick]").forEach(c => {
+            const on = !!activeQuick && c.dataset.quick === activeQuick;
+            c.classList.toggle("active", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          // 지금 보는 월에 결과가 없고 다른 달에는 있으면 '전체 기간'(全期間)으로 자동 전환
+          if (activeMonth && !cards.some(card => cardMatchesFilters(card, false))
+              && cards.some(card => cardMatchesFilters(card, true))) {
+            setActiveMonth("", true);
+          }
+          syncFavsAndFilter();
         });
       }
     }
@@ -3101,11 +3195,13 @@
       }
     }
     function applyRegionFilter(val) {
+      clearPinnedEvent();
       activeRegion = val || "all";
       document.querySelectorAll("#region-filters .chip").forEach(c => c.classList.toggle("active", activeRegion !== "all" && c.dataset.region === activeRegion));
       syncFavsAndFilter();
     }
     function applyCatFilter(value, fromChip) {
+      clearPinnedEvent();
       activeCat = value || "all";
       document.querySelectorAll("#cat-filters .chip").forEach(c => c.classList.toggle("active", activeCat !== "fav" && c.dataset.cat === activeCat));
       // 지금 보고 있는 월에 이 카테고리 카드가 한 장도 없으면 전체(全期間) 탭으로 자동 전환한다.
@@ -3117,6 +3213,7 @@
       syncFavsAndFilter();
     }
     function setActiveMonth(ym, silent) {
+      clearPinnedEvent();
       activeMonth = ym || "";
       monthTabEls().forEach(x => {
         const on = (x.dataset.month || "") === activeMonth;
@@ -3126,6 +3223,7 @@
       if (!silent) syncFavsAndFilter();
     }
     function applyQuickFilter(val) {
+      clearPinnedEvent();
       activeQuick = val || "";
       const qf = document.getElementById("quick-filters");
       if (qf && qf.querySelectorAll) qf.querySelectorAll("[data-quick]").forEach(c => {
@@ -3136,11 +3234,13 @@
       syncFavsAndFilter();
     }
     function clearFormatFilter(val) {
+      clearPinnedEvent();
       activeFormats.delete(val);
       document.querySelectorAll("#format-filters .chip").forEach(c => c.classList.toggle("active", activeFormats.has(c.dataset.format)));
       syncFavsAndFilter();
     }
     function resetAllFilters() {
+      clearPinnedEvent();
       teamFilterName = "";
       teamFilterSource = "";
       teamCalMonth = "";
@@ -3552,6 +3652,7 @@
       refreshUserToggleLabel();
       syncFavToggle(favCount);
       renderTeamCalendar();
+      syncPresetChip();
     }
 
     document.getElementById("list").addEventListener("click", (e) => {
@@ -3644,6 +3745,7 @@
 
     if (autoToggle) {
       autoToggle.addEventListener("click", () => {
+        clearPinnedEvent();
         includeAuto = !includeAuto;
         syncFavsAndFilter();
         keepToggleInSheet(autoToggle);
@@ -3652,6 +3754,7 @@
 
     if (userToggle) {
       userToggle.addEventListener("click", () => {
+        clearPinnedEvent();
         includeUser = !includeUser;
         syncFavsAndFilter();
         keepToggleInSheet(userToggle);
@@ -3661,6 +3764,7 @@
     const searchInput = document.getElementById("search");
     const clearBtn = document.getElementById("clear-search");
     searchInput.addEventListener("input", () => {
+      clearPinnedEvent();
       searchTerm = searchInput.value.trim().toLowerCase();
       // 팀 필터로 들어온 뒤 검색어를 직접 고치면 팀 안내 바·달력은 접는다 (일반 검색으로 복귀)
       if (teamFilterName && searchTerm !== teamFilterSource) {
@@ -3672,6 +3776,7 @@
       syncFavsAndFilter();
     });
     clearBtn.addEventListener("click", () => {
+      clearPinnedEvent();
       searchInput.value = "";
       searchTerm = "";
       teamFilterName = "";
@@ -3746,6 +3851,22 @@
       if (!qTeam) return;
       if (typeof window !== "undefined" && window.OshisteTeamFilter && typeof window.OshisteTeamFilter.apply === "function") {
         window.OshisteTeamFilter.apply(qTeam);
+      }
+    })();
+
+    // OSHISTE_EVENT_QUERY — 카드 𝕏 공유 링크(?event=<id>)로 들어오면 그 공연 카드로 바로 스크롤한다.
+    //  (모든 필터를 비우고 전체 기간 · 그 카드 1장만 보이게 한 터에. 다른 필터를 누르면 pinned 해제)
+    (function applyEventQueryParam() {
+      const qEvent = queryParam("event").trim();
+      if (!qEvent) return;
+      if (!cards.some(c => c.dataset.id === qEvent)) return;
+      resetAllFilters();
+      pinnedEventId = qEvent;
+      pinnedScrolled = false;
+      syncFavsAndFilter();
+      scrollToPinnedEvent();
+      if (typeof setTimeout === "function") {
+        setTimeout(function () { scrollToPinnedEvent(); }, 80);
       }
     })();
   </script>

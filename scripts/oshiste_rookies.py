@@ -788,6 +788,11 @@ def _footer_html() -> str:
 
 def _head_html(jsonld_script: str) -> str:
     page_url = BASE_URL + PAGE_FILE
+    hreflang = (
+        '  <link rel="alternate" hreflang="ko" href="%srookies.html">\n'
+        '  <link rel="alternate" hreflang="ja" href="%srookies-ja.html">\n'
+        '  <link rel="alternate" hreflang="x-default" href="%srookies.html">\n'
+    ) % (BASE_URL, BASE_URL, BASE_URL)
     return (
         '<!DOCTYPE html>\n'
         '<html lang="ko" data-lang="ko">\n'
@@ -808,6 +813,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="description" content="%s">\n'
         '  <meta name="robots" content="index,follow">\n'
         '  <link rel="canonical" href="%s">\n'
+        '%s'
         '  <meta property="og:type" content="website">\n'
         '  <meta property="og:url" content="%s">\n'
         '  <meta property="og:site_name" content="%s">\n'
@@ -836,7 +842,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <style>\n%s\n  </style>\n'
         '</head>\n'
     ) % (
-        esc(TITLE_KO), esc(TITLE_KO), esc(DESC_KO), OG_IMAGE, OG_ALT, esc(DESC_KO), page_url, page_url,
+        esc(TITLE_KO), esc(TITLE_KO), esc(DESC_KO), OG_IMAGE, OG_ALT, esc(DESC_KO), page_url, hreflang, page_url,
         SITE_NAME, OG_IMAGE, OG_ALT, esc(TITLE_KO), esc(DESC_KO), AUTHOR,
         jsonld_script, GSC_TOKEN, GA_ID, GA_ID, _RK_STYLE,
     )

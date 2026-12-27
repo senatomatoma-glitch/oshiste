@@ -760,6 +760,14 @@ def _footer_html() -> str:
 
 def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
     page_url = BASE_URL + esc(page["file"])
+    # 오늘 랜딩(osaka-today.html)은 일본어 전용 OGP 진입 페이지(osaka-today-ja.html)와 hreflang 상호 연결.
+    hreflang = ""
+    if page["file"] == "osaka-today.html":
+        hreflang = (
+            '  <link rel="alternate" hreflang="ko" href="%sosaka-today.html">\n'
+            '  <link rel="alternate" hreflang="ja" href="%sosaka-today-ja.html">\n'
+            '  <link rel="alternate" hreflang="x-default" href="%sosaka-today.html">\n'
+        ) % (BASE_URL, BASE_URL, BASE_URL)
     return (
         '<!DOCTYPE html>\n'
         '<html lang="ko" data-lang="ko">\n'
@@ -780,6 +788,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta name="description" content="%s">\n'
         '  <meta name="robots" content="index,follow">\n'
         '  <link rel="canonical" href="%s">\n'
+        '%s'
         '  <meta property="og:type" content="website">\n'
         '  <meta property="og:url" content="%s">\n'
         '  <meta property="og:site_name" content="%s">\n'
@@ -807,7 +816,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  </script>\n'
         '</head>\n'
     ) % (
-        esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, page_url,
+        esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, hreflang, page_url,
         SITE_NAME, OG_IMAGE, OG_ALT, esc(title), esc(desc), AUTHOR,
         page["key"], jsonld_script, page["key"], GSC_TOKEN, GA_ID, GA_ID,
     )
@@ -1341,28 +1350,59 @@ def build_all(events: list, today: datetime.date, now=None,
     return docs
 
 
-def build_ja_entry(events: list, today: datetime.date) -> str:
-    """일본어 전용 진입 페이지(osaka-today-ja.html) HTML. 오늘 페이지에 이벤트가 없으면 빈 문자열.
+# 일본어 전용 OGP 진입 페이지 목록 — 파일 · 도착(한국어) 페이지 · hreflang 상대 · 제목 · 설명 · 본문 링크 라벨.
+# (osaka-today-ja.html 은 오늘 이벤트가 있을 때만 build_ja_entry 가 만들고, 아래 4장은 항상 build_ja_entries 가 만든다.)
+JA_ENTRY_PAGES = (
+    {
+        "file": "idol-stay-ja.html",
+        "target": "idol-stay.html",
+        "ko_file": "idol-stay.html",
+        "title": "推しステ · アイドル公演日程 × ライブ周辺のおすすめ宿",
+        "desc": "K-POP・アイドル・地下アイドル・推し活の公演日程を1ページでチェック。会場周辺のおすすめ宿の空室と一緒に探せます。",
+        "cta": "公演日程・おすすめ宿を見る →",
+    },
+    {
+        "file": "rookies-ja.html",
+        "target": "rookies.html",
+        "ko_file": "rookies.html",
+        "title": "推しステ · 今月の新人アイドル公演",
+        "desc": "今月・来月にデビュー・新メンバー加入・再始動した新人アイドルの公演日程をまとめてチェック。会場とアクセスも一緒に確認できます。",
+        "cta": "今月の新人公演を見る →",
+    },
+    {
+        "file": "venues-ja.html",
+        "target": "venues.html",
+        "ko_file": "venues.html",
+        "title": "推しステ · 会場ガイド（ライブハウス・ホール）",
+        "desc": "大阪・東京の地下アイドルのライブハウスやホールのアクセス・最寄り駅・コインロッカー・ドリンク代を公式情報でまとめた会場ガイド。",
+        "cta": "会場ガイドを見る →",
+    },
+    {
+        "file": "index-ja.html",
+        "target": "idol-stay.html",
+        "ko_file": "idol-stay.html",
+        "title": "推しステ（オシステ） — アイドル公演日程 × おすすめ宿",
+        "desc": "アイドル・K-POP・地下アイドルの公演日程と、ライブ会場周辺のおすすめ宿をまとめてチェック。推しステの公演スケジュールへ。",
+        "cta": "推しステ 公演スケジュールを見る →",
+    },
+)
 
-    - <title>·<head> 메타·OG/Twitter 가 전부 일본어(한글 글자 0건) — X 크롤러가 일본어 카드를 읽는다.
-    - og:image 는 일본어 전용 카드 assets/og-image-ja.png.
-    - 실제 방문자는 즉시 osaka-today.html?lang=ja (일본어 모드)로 이동한다. 페이지를 여는 순간
-      표시 언어를 ja 로 저장하고, 도착 페이지의 landing.js 가 ?lang=ja 를 소비하므로
-      이후 다른 페이지에서도 일본어가 유지된다. 도착 페이지의 KO 토글은 그대로 동작한다.
+
+def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: str, cta: str) -> str:
+    """일본어 전용 OGP 진입 페이지 1장 — <head>·OG/Twitter 메타·본문 전부 일본어(한글 0건).
+
+    - og:image 는 일본어 전용 카드 assets/og-image-ja.png, og:locale=ja_JP.
+    - 실제 방문자는 즉시 <target>?lang=ja (일본어 모드)로 이동한다. 주소에 다른 쿼리(?event=, ?cat= …)가
+      있으면 그대로 들고 가고 lang=ja 만 붙인다. 표시 언어를 ja 로 저장하므로 이후 다른 페이지에서도 일본어가 유지된다.
     - 이동은 JS(window.location.replace) + 본문 링크로만 한다. <meta http-equiv="refresh"> 는 쓰지 않는다 —
-      2026-12-26 X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지(og:url=osaka-today.html)에서
-      끝나 버려 링크 미리보기 카드가 통째로 빠졌다(일본어 카드가 안 붙음). 크롤러가 이 페이지의
-      일본어 og/twitter 메타를 그대로 읽어야 카드가 붙는다.
-    - robots noindex / 다른 페이지를 가리키는 canonical 도 두지 않는다(2026-12-26 같은 날 제거) —
-      그 둘이 있으면 X 가 카드를 붙이지 않는 것 아니냐는 단서가 있어, 카드가 붙는 것만 확인하고
-      자기 URL 을 canonical·og:url 로 가진 일반 페이지처럼 둔다.
+      X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지에서 끝나면 일본어 카드가 빠진다.
+    - robots noindex / 다른 페이지를 가리키는 canonical 도 두지 않는다(자기 URL 을 canonical·og:url 로).
+    - hreflang 으로 한국어 원본 페이지와 상호 연결한다.
     """
-    if not filter_events(events, TODAY_PAGE, today):
-        return ""
-    url = BASE_URL + JA_ENTRY_FILE
-    target = "osaka-today.html?lang=ja"
-    title = esc(JA_ENTRY_TITLE)
-    desc = esc(JA_ENTRY_DESC)
+    url = BASE_URL + file_name
+    ko_url = BASE_URL + ko_file
+    t = esc(title)
+    d = esc(desc)
     alt = esc(JA_ENTRY_ALT)
     html_text = (
         '<!DOCTYPE html>\n'
@@ -1374,6 +1414,9 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '  <title>%s</title>\n'
         '  <meta name="description" content="%s">\n'
         '  <link rel="canonical" href="%s">\n'
+        '  <link rel="alternate" hreflang="ja" href="%s">\n'
+        '  <link rel="alternate" hreflang="ko" href="%s">\n'
+        '  <link rel="alternate" hreflang="x-default" href="%s">\n'
         '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
         '  <link rel="manifest" href="manifest.webmanifest">\n'
         '  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">\n'
@@ -1406,7 +1449,7 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '          rest.push(query[i]);\n'
         '        }\n'
         '        rest.push("lang=ja");\n'
-        '        window.location.replace("osaka-today.html?" + rest.join("&"));\n'
+        '        window.location.replace("%s?" + rest.join("&"));\n'
         '      } catch (e) {}\n'
         '    })();\n'
         '  </script>\n'
@@ -1414,19 +1457,50 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
         '<body>\n'
         '  <main class="wrap">\n'
         '    <section class="hero">\n'
-        '      <h1>推しステ · 今日の大阪アイドル公演日程</h1>\n'
-        '      <p>今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。</p>\n'
-        '      <p><a href="%s">今日の大阪アイドル公演日程を見る →</a></p>\n'
+        '      <h1>%s</h1>\n'
+        '      <p>%s</p>\n'
+        '      <p><a href="%s?lang=ja">%s</a></p>\n'
         '      <p>自動で移動しない場合は上のリンクを押してください。</p>\n'
         '    </section>\n'
         '  </main>\n'
         '</body>\n'
         '</html>\n'
     ) % (
-        title, desc, url, url, title, desc, OG_IMAGE_JA, alt,
-        esc(JA_ENTRY_SITE_NAME), title, desc, OG_IMAGE_JA, alt, esc(target),
+        t, d, url, url, ko_url, ko_url, url, t, d, OG_IMAGE_JA, alt,
+        esc(JA_ENTRY_SITE_NAME), t, d, OG_IMAGE_JA, alt, esc(target), t, d, esc(target), esc(cta),
     )
     return html_text
+
+
+def build_ja_entries(events: list = None, today: datetime.date = None) -> dict:
+    """日本語専用 OGP 入口ページ 4 枚(idol-stay-ja · rookies-ja · venues-ja · index-ja) → {파일: HTML}."""
+    return {
+        spec["file"]: _ja_entry_html(spec["file"], spec["target"], spec["ko_file"],
+                                     spec["title"], spec["desc"], spec["cta"])
+        for spec in JA_ENTRY_PAGES
+    }
+
+
+def build_ja_entry(events: list, today: datetime.date) -> str:
+    """일본어 전용 진입 페이지(osaka-today-ja.html) HTML. 오늘 페이지에 이벤트가 없으면 빈 문자열.
+
+    - <title>·<head> 메타·OG/Twitter 가 전부 일본어(한글 글자 0건) — X 크롤러가 일본어 카드를 읽는다.
+    - og:image 는 일본어 전용 카드 assets/og-image-ja.png.
+    - 실제 방문자는 즉시 osaka-today.html?lang=ja (일본어 모드)로 이동한다. 페이지를 여는 순간
+      표시 언어를 ja 로 저장하고, 도착 페이지의 landing.js 가 ?lang=ja 를 소비하므로
+      이후 다른 페이지에서도 일본어가 유지된다. 도착 페이지의 KO 토글은 그대로 동작한다.
+    - 이동은 JS(window.location.replace) + 본문 링크로만 한다. <meta http-equiv="refresh"> 는 쓰지 않는다 —
+      2026-12-26 X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지(og:url=osaka-today.html)에서
+      끝나 버려 링크 미리보기 카드가 통째로 빠졌다(일본어 카드가 안 붙음). 크롤러가 이 페이지의
+      일본어 og/twitter 메타를 그대로 읽어야 카드가 붙는다.
+    - robots noindex / 다른 페이지를 가리키는 canonical 도 두지 않는다(2026-12-26 같은 날 제거) —
+      그 둘이 있으면 X 가 카드를 붙이지 않는 것 아니냐는 단서가 있어, 카드가 붙는 것만 확인하고
+      자기 URL 을 canonical·og:url 로 가진 일반 페이지처럼 둔다.
+    """
+    if not filter_events(events, TODAY_PAGE, today):
+        return ""
+    return _ja_entry_html(JA_ENTRY_FILE, "osaka-today.html", "osaka-today.html",
+                          JA_ENTRY_TITLE, JA_ENTRY_DESC, "今日の大阪アイドル公演日程を見る →")
 
 
 def main(argv=None) -> int:
@@ -1446,6 +1520,8 @@ def main(argv=None) -> int:
     ja_entry = build_ja_entry(planner.get("events") or [], today)
     if ja_entry:
         docs[JA_ENTRY_FILE] = ja_entry
+    for name, text in build_ja_entries(planner.get("events") or [], today).items():
+        docs[name] = text
     changed = []
     for name, text in docs.items():
         path = os.path.join(base, name)

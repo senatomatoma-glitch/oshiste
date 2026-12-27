@@ -5561,6 +5561,53 @@ def _airbnb_new_tab() -> str:
     return ' target="_blank" rel="noopener noreferrer"'
 
 
+# --------------------------------------------------------------------------- 𝕏 카드 공유
+
+_SHARE_WEEKDAY_JA = {
+    "(월)": "（月）", "(화)": "（火）", "(수)": "（水）", "(목)": "（木）",
+    "(금)": "（金）", "(토)": "（土）", "(일)": "（日）",
+}
+
+
+def _share_clip(text, limit: int = 48) -> str:
+    """공유 문구용 짧은 한 줄 — 공백 정리 후 limit 자를 넘으면 말줄임."""
+    s = " ".join(str(text or "").split())
+    if len(s) <= limit:
+        return s
+    return s[:limit - 1].rstrip() + "…"
+
+
+def share_date_ja(label) -> str:
+    """KO 날짜 라벨('2026.12.27(일)' · '2026.12.10(목)–12.27(일)') → JA 표기."""
+    out = str(label or "")
+    for ko, ja in _SHARE_WEEKDAY_JA.items():
+        out = out.replace(ko, ja)
+    return out.replace(")–", "）〜")
+
+
+def share_intent_urls(ev: dict, artist_ko: str, artist_ja: str, venue_ko: str, venue_ja: str):
+    """공연 카드 𝕏 공유 버튼의 (KO URL, JA URL).
+
+    - KO 문구: 한국어 공연명·날짜·회장 + @oshiste_jp / 링크 idol-stay.html?event=<id>
+    - JA 문구: 일본어 공연명·날짜·회장 + @oshiste_jp / 링크 idol-stay-ja.html?event=<id>
+      (일본어 전용 OGP 진입 페이지 → 도착하면 idol-stay.html?event=<id>&lang=ja 로 이동·해당 카드로 스크롤)
+    """
+    eid = str(ev.get("id") or "")
+    qid = quote(eid, safe="")
+    date_ko = str(ev.get("dateLabel") or ev.get("start") or "")
+    date_ja = share_date_ja(date_ko)
+    ko_text = "🎤 %s｜%s %s｜오시스테 @oshiste_jp" % (
+        _share_clip(artist_ko or artist_ja), date_ko, _share_clip(venue_ko or venue_ja, 28))
+    ja_text = "🎤 %s｜%s %s｜推しステ @oshiste_jp" % (
+        _share_clip(artist_ja or artist_ko), date_ja, _share_clip(venue_ja or venue_ko, 28))
+    ko_url = SITE_BASE_URL + "idol-stay.html?event=" + qid
+    ja_url = SITE_BASE_URL + "idol-stay-ja.html?event=" + qid
+    return (
+        "https://twitter.com/intent/tweet?text=%s&url=%s" % (quote(ko_text, safe=""), quote(ko_url, safe="")),
+        "https://twitter.com/intent/tweet?text=%s&url=%s" % (quote(ja_text, safe=""), quote(ja_url, safe="")),
+    )
+
+
 def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
     eid = esc(ev["id"])
     nights = av["stay"]["nights"]
@@ -5585,10 +5632,12 @@ def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False)
             return (detail + "\n"
                     '            <a class="btn-airbnb nook-direct" href="%s"%s>★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>'
                     % (esc(av["bookingUrl"]), new_tab, av["freeCount"]))
+        # 누쿠하우스 객실 직링크(예약 URL)도 일반 Airbnb 버튼처럼 JA 모드에서는 airbnb.jp 로 간다.
+        nook_attrs = _airbnb_href_attrs(av["bookingUrl"])
         return (detail + "\n"
-                '            <a class="btn-airbnb nook-direct" href="%s"%s>★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>\n'
+                '            <a class="btn-airbnb nook-direct" %s%s>★ 라이브 이벤트 주변 추천 숙소 (%d실 가능)</a>\n'
                 '            <a class="btn-airbnb sub-search" %s%s>주변 검색</a>'
-                % (esc(av["bookingUrl"]), new_tab, av["freeCount"], nearby_attrs, new_tab))
+                % (nook_attrs, new_tab, av["freeCount"], nearby_attrs, new_tab))
     if status == "full":
         return (detail + "\n"
                 '            <span class="btn-airbnb full-badge">라이브 이벤트 주변 추천 숙소 마감</span>\n'
@@ -6028,6 +6077,10 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     ics_btn = ('<button class="btn-ics" type="button" data-ics-save="%s" '
                'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
+    share_ko_url, share_ja_url = share_intent_urls(ev, artist_ko, artist_ja, venue_ko, venue_ja)
+    share_btn = ('\n            <a class="btn-x-share" href="%s" data-ko-href="%s" data-ja-href="%s" '
+                 'target="_blank" rel="noopener noreferrer" data-ko="𝕏 공유" data-ja="𝕏 シェア">𝕏 공유</a>'
+                 % (esc(share_ko_url), esc(share_ko_url), esc(share_ja_url)))
 
     return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-t0="%(t0)s" data-t1="%(t1)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
@@ -6060,7 +6113,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
             %(alt_btn)s
           </div>
           <div class="stub-actions">
-            %(ics_btn)s%(actions)s
+            %(ics_btn)s%(actions)s%(share_btn)s
           </div>
         </div>
       </article>""" % {
@@ -6127,6 +6180,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "detail_box_ko": box_ko,
         "alt_btn": alt_btn,
         "actions": render_actions(ev, av, today, mini=mini),
+        "share_btn": share_btn,
     }
 
 
@@ -7674,6 +7728,9 @@ def main(argv=None) -> int:
             ja_entry = oshiste_landing.build_ja_entry(planner_doc["events"], today)
             if ja_entry:
                 landing_docs[oshiste_landing.JA_ENTRY_FILE] = ja_entry
+            # 일본어 전용 OGP 진입 URL 4장 — idol-stay-ja · rookies-ja · venues-ja · index-ja
+            for ja_name, ja_text in oshiste_landing.build_ja_entries(planner_doc["events"], today).items():
+                landing_docs[ja_name] = ja_text
         except Exception as exc:  # noqa: BLE001 - 랜딩 실패가 메인 페이지 갱신을 막지 않는다
             print("IDOL_LANDING error %s" % type(exc).__name__)
             landing_docs = {}
