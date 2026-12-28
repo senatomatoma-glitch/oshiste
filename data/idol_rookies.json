@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T08:41:40+09:00",
+ "generatedAt": "2026-12-29T08:44:13+09:00",
  "today": "2026-12-29",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 36,
+  "total": 37,
   "debut": 23,
-  "member_restart": 13,
-  "new_member": 13,
+  "member_restart": 14,
+  "new_member": 14,
   "restart": 0,
   "byMonth": {
    "2026-12": 3,
-   "2027-01": 33
+   "2027-01": 34
   },
   "byRegion": {
-   "tokyo": 31,
+   "tokyo": 32,
    "osaka": 5,
    "nagoya": 0,
    "fukuoka": 0,
@@ -841,6 +841,45 @@
      }
     ]
    }
+  },
+  {
+   "id": "portal-tige-ae95a76beb",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "a-plan. 신체제하츠노원맨 라이브",
+   "titleJa": "a-plan。新体制初のワンマンライブ",
+   "team": "a-plan。",
+   "teamKey": "aplan",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "공식 스케줄 확인",
+   "timeJa": "公式スケジュール確認",
+   "t0": "",
+   "venueKo": "GOTANDA G+",
+   "venueJa": "GOTANDA G+",
+   "map": "https://www.google.com/maps/search/?api=1&query=GOTANDA%20G%2B%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://tiget.net/events/543885",
+   "ticketSales": [
+    {
+     "labelKo": "티켓 판매",
+     "labelJa": "チケット販売",
+     "kind": "general",
+     "start": "2026-12-02T02:35+09:00",
+     "end": "",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 ¥2000",
+   "walkInNoteJa": "当日券 ¥2000",
+   "validFrom": "2026-12-02",
+   "saleStart": "2026-12-02T02:35+09:00",
+   "mergedIds": [
+    "portal-tige-ae95a76beb"
+   ]
   },
   {
    "id": "portal-tick-fa32e92ddf",
