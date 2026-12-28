@@ -337,17 +337,16 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 9.0,
-  "events_now": 2599,
+  "age_hours": 10.0,
+  "events_now": 2600,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 964,
-   "kept": 964,
-   "fetchedAt": "2026-12-28T12:38:23+09:00",
-   "td_added": 5,
-   "td_patched": 3
+   "records": 1075,
+   "kept": 965,
+   "status": "collected",
+   "td_added": 6,
+   "td_patched": 4
   },
   "dropped_non_idol_band": 1
  },
@@ -28069,6 +28068,58 @@
    ],
    "alsoFrom": [
     "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-327030d7a2",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/IDOLOVERDRIVE",
+   "artist": "IDOL OVERDRIVE",
+   "tour": "출처: TicketDive",
+   "venue": "秋葉原MOGRA",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "dateLabel": "2026.12.30(수)",
+   "time": "OPEN 12:20 / START 12:40",
+   "openTime": "12:20",
+   "startTime": "12:40",
+   "timeText": "OPEN 12:20 / START 12:40",
+   "lineup": [
+    "カイト",
+    "村長",
+    "おみくん",
+    "さぎり",
+    "deodeo",
+    "Nagomu Takamaki",
+    "あおふゆ",
+    "幼女",
+    "わくめる！"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-30",
+    "checkout": "2026-12-31",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "idol overdrive 秋葉原mogra カイト 村長 おみくん さぎり deodeo nagomu takamaki あおふゆ 幼女 わくめる！",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/IDOLOVERDRIVE"
+    }
    ]
   },
   {
@@ -126424,7 +126475,7 @@
    "time": "OPEN 18:20 / START 19:00",
    "openTime": "18:20",
    "startTime": "19:00",
-   "timeText": "",
+   "timeText": "OPEN 18:20 / START 19:00",
    "lineup": [
     "ZOCX",
     "MAPA",
@@ -126443,7 +126494,13 @@
    },
    "searchQuery": "Shibuya--Tokyo--Japan",
    "search": "tokyo pink fes! vol.32 veats shibuya(ビーツ渋谷) zocx mapa the pink minds 絶対少女",
-   "tourJa": "出典：イベンターノート"
+   "tourJa": "出典：イベンターノート",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/TOKYOPINKFES_34"
+    }
+   ]
   },
   {
    "id": "portal-live-7936b85df9",
@@ -133954,5 +134011,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-28T13:09:24+09:00"
+ "ticketdiveRefreshedAt": "2026-12-28T14:05:00+09:00"
 }
