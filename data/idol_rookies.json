@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T14:38:03+09:00",
+ "generatedAt": "2026-12-28T17:46:03+09:00",
  "today": "2026-12-28",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 34,
+  "total": 36,
   "debut": 23,
-  "member_restart": 11,
-  "new_member": 11,
+  "member_restart": 13,
+  "new_member": 13,
   "restart": 0,
   "byMonth": {
    "2026-12": 3,
-   "2027-01": 31
+   "2027-01": 33
   },
   "byRegion": {
-   "tokyo": 29,
+   "tokyo": 31,
    "osaka": 5,
    "other": 0
   }
@@ -478,6 +478,45 @@
     "videoKind": "official_song_video",
     "title": "【Dance Video】大スッキ♡新党！『キュートラブレッション♡』"
    }
+  },
+  {
+   "id": "portal-live-4ed4c23078",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "~ KNIGHT of ROUND'z ~ 신체제공개무료단독 사이젠카쿠테이티켓",
+   "titleJa": "~ KNIGHT of ROUND'z ~ 新体制お披露目無銭単独 最前確定チケット",
+   "team": "~ KNIGHT of ROUND'z ~",
+   "teamKey": "knightofroundz",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:30 / START 18:00",
+   "timeJa": "OPEN 17:30 / START 18:00",
+   "t0": "18:00",
+   "venueKo": "SHIBUYA Freedom",
+   "venueJa": "SHIBUYA Freedom",
+   "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA%20Freedom%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/i88nc",
+   "ticketUrl": "https://livepocket.jp/e/i88nc",
+   "ticketSales": [
+    {
+     "labelKo": "선착 판매 접수",
+     "labelJa": "先着販売受付",
+     "kind": "first",
+     "start": "2026-12-27T23:15+09:00",
+     "end": "2027-01-04T17:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 5000,
+   "saleStart": "2026-12-27T23:15+09:00",
+   "saleEnd": "2027-01-04T17:59+09:00",
+   "mergedIds": [
+    "portal-live-4ed4c23078"
+   ]
   },
   {
    "id": "portal-idol-1570be9d22",
@@ -1657,6 +1696,45 @@
      }
     ]
    }
+  },
+  {
+   "id": "portal-live-bb0e099bbc",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "Next:GEM!신체제공개라이브",
+   "titleJa": "Next:GEM!新体制お披露目ライブ",
+   "team": "Next:GEM!",
+   "teamKey": "nextgem",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 16:40 / START 17:20",
+   "timeJa": "OPEN 16:40 / START 17:20",
+   "t0": "17:20",
+   "venueKo": "아키하바라P.A.R.M.S",
+   "venueJa": "秋葉原P.A.R.M.S",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E7%A7%8B%E8%91%89%E5%8E%9FP.A.R.M.S%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/nextgem0118",
+   "ticketUrl": "https://livepocket.jp/e/nextgem0118",
+   "ticketSales": [
+    {
+     "labelKo": "선착 판매 접수",
+     "labelJa": "先着販売受付",
+     "kind": "first",
+     "start": "2026-12-26T22:45+09:00",
+     "end": "2027-01-18T17:20+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 3000,
+   "saleStart": "2026-12-26T22:45+09:00",
+   "saleEnd": "2027-01-18T17:20+09:00",
+   "mergedIds": [
+    "portal-live-bb0e099bbc"
+   ]
   },
   {
    "id": "portal-tick-ea24c10c1c",
