@@ -68,7 +68,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  정본 프로필로 합쳐 7,104→7,072. 수집된 멤버 랭킹(6,439명)은 그대로.)
         # (2026-12-28 T-398 lit.link 멤버 파싱: MYUZAI 6명 · 推さめなら推させてみようホトトギス 4명 = +10 → 7,082.
         #  팔로워 미수집 멤버라 collected 6,216 · ratio 0.8777 로만 반영.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7082)
+        # (2026-12-28 T-397 유키 95팀 병합: 확실한 멤버 48명(21팀) 추가 → 7,130 · ratio 0.8718.
+        #  보류(오연결 6·불확실 멤버 5·CleeeaN·アレキサンドライト·JiggyJade·K-pop 솔로 6)는 제외. 팔로워 미수집.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7130)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
