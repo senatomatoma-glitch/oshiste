@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T06:55:03+09:00",
+ "generatedAt": "2026-12-28T20:54:02+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -169822,6 +169822,202 @@
     "idolwatch.jp"
    ],
    "evidence": "idolwatch 이름 검색 'JiggyJade' → https://idolwatch.jp/group/110291 · idolwatch 프로필 https://idolwatch.jp/group/110291",
+   "status": "ok"
+  },
+  "ochanorma": {
+   "name": "OCHA NORMA",
+   "teamKey": "ochanorma",
+   "slug": "ochanorma",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 8,
+   "lastProfileAttemptAt": "2026-12-28T20:52:19+09:00",
+   "bioJa": "OCHA NORMAは2021年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「ダンス＆ボーカル」。現在8人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/2959",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 8,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "matched",
+     "url": "https://lit.link/ochanorma"
+    }
+   },
+   "links": {
+    "x": "https://x.com/ocha_norma",
+    "youtube": "https://www.youtube.com/c/ochanorma",
+    "instagram": "https://www.instagram.com/ocha_norma_official/",
+    "tiktok": "https://www.tiktok.com/@ocha_norma"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/ocha_norma",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/c/ochanorma",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/ocha_norma_official/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Focha_norma_official%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ocha_norma",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/ochanorma.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_ocha_norma.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "斉藤円香",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/madoka_saito.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9591",
+     "photo": "images/ochanorma-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_madoka_saito.official.webp",
+     "nameKo": "사이토엔카오리"
+    },
+    {
+     "name": "窪田七海",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/nanami_kubota.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9592",
+     "photo": "images/ochanorma-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_nanami_kubota.official.webp",
+     "nameKo": "쿠보타시치우미"
+    },
+    {
+     "name": "中山夏月姫",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/natsume_nakayama.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9593",
+     "photo": "images/ochanorma-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_natsume_nakayama.official.webp",
+     "nameKo": "나카야마카즈키히메"
+    },
+    {
+     "name": "広本瑠璃",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/ruli_hiromoto.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9594",
+     "photo": "images/ochanorma-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_ruli_hiromoto.official.webp",
+     "nameKo": "코혼루리"
+    },
+    {
+     "name": "米村姫良々",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/kirara_yonemura.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9595",
+     "photo": "images/ochanorma-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_kirara_yonemura.official.webp",
+     "nameKo": "코메무라히메료료"
+    },
+    {
+     "name": "西﨑美空",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/miku_nishizaki.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9596",
+     "photo": "images/ochanorma-m6.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_miku_nishizaki.official.webp",
+     "nameKo": "니시﨑미소라"
+    },
+    {
+     "name": "筒井澪心",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/roko_tsutsui.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9597",
+     "photo": "images/ochanorma-m7.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_roko_tsutsui.official.webp",
+     "nameKo": "츠츠이미오코코로"
+    },
+    {
+     "name": "北原もも",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": "https://www.instagram.com/momo_kitahara.official/",
+     "sourceUrl": "https://idolwatch.jp/member/9598",
+     "photo": "images/ochanorma-m8.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/official_momo_kitahara.official.webp",
+     "nameKo": "키타하라모모"
+    }
+   ],
+   "memberNames": [
+    "斉藤円香",
+    "窪田七海",
+    "中山夏月姫",
+    "広本瑠璃",
+    "米村姫良々",
+    "西﨑美空",
+    "筒井澪心",
+    "北原もも"
+   ],
+   "membersKo": [
+    "사이토엔카오리",
+    "쿠보타시치우미",
+    "나카야마카즈키히메",
+    "코혼루리",
+    "코메무라히메료료",
+    "니시﨑미소라",
+    "츠츠이미오코코로",
+    "키타하라모모"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "lit.link"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2959 · lit.link https://lit.link/ochanorma",
    "status": "ok"
   }
  }
