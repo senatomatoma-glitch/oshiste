@@ -1116,6 +1116,17 @@ class KoreaPilotTests(unittest.TestCase):
         # 값 안에 호실 번호가 있으면 그대로 잡는다
         self.assertIn("room-number", idol.public_safety_violations('{"label": "누쿠하우스 ' + _ROOM_SAMPLE + '"}'))
 
+    def test_public_safety_ignores_percent_encoded_share_link_false_positive(self):
+        # 2026-12-29 CI 공유링크 오탐 — quote('...쇼홀2') = '...%ED%99%802' 안의 '802' 는 호실 번호가 아니다
+        from urllib.parse import quote
+        enc = quote("도쿄게이주츠극장 시어터우에스토(쇼홀2)", safe="")
+        self.assertIn("802", enc)
+        page = '{"href": "https://twitter.com/intent/tweet?text=%s"}' % enc
+        self.assertEqual(idol.public_safety_violations(page), [])
+        # 진짜 호실 번호는 그대로 잡는다
+        self.assertIn("room-number", idol.public_safety_violations("누쿠하우스 805"))
+
+
     def test_mobile_meta_grid_single_column_guard(self):
         # 좁은 화면에서 날짜·장소는 1열로 쌓여 긴 날짜가 회장 칼럼과 겹치지 않는다
         self.assertIn("@media (max-width: 599.98px)", self.template)
