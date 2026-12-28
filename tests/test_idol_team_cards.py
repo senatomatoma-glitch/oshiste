@@ -395,23 +395,27 @@ class Batch2ProfileMergeTests(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for t in teams if t.get("photo")), 91)
         self.assertGreaterEqual(len(mp_teams), 26)
 
-    def test_ivill_group_photo_missing_but_members_and_links_ok(self):
+    def test_ivill_group_photo_filled_2026_12_29_official_x_avatar(self):
+        # 2026-12-29 빈 사진 1차 보강: I.VILL 팀 사진 = 공식 X 아바타(로고) 반영.
         key = idol._norm_name("I.VILL")
         team = self.t_by[key]
-        self.assertFalse(team.get("photo"))
+        self.assertEqual(team.get("photo"), "assets/teams/ivill.webp")
+        self.assertEqual(team.get("photoSource"), "official_x_avatar")
         self.assertTrue(team.get("bioJa"))
         self.assertEqual(len(team.get("memberProfiles") or []), 4)
         self.assertTrue(all(m.get("photo") for m in team["memberProfiles"]))
         self.assertEqual(len(team.get("links") or {}), 2)
 
-    def test_ochame_member_without_photo_is_omitted_photo_only(self):
+    def test_ochame_members_all_have_photo_2026_12_29(self):
+        # 2026-12-29 빈 사진 1차 보강: おちゃめぼしくん = idolwatch 멤버 아이콘 반영 → 7/7.
         team = self.t_by[idol._norm_name("おちゃメンタル☆パーティー")]
         mp = team["memberProfiles"]
         self.assertEqual(len(mp), 7)
-        no_photo = [m for m in mp if not m.get("photo")]
-        self.assertEqual([m["name"] for m in no_photo], ["おちゃめぼしくん"])
-        self.assertEqual(no_photo[0].get("nameKo"), "오차메보시쿤")
-        self.assertEqual(sum(1 for m in mp if m.get("photo")), 6)
+        self.assertTrue(all(m.get("photo") for m in mp))
+        ochame = next(m for m in mp if m["name"] == "おちゃめぼしくん")
+        self.assertEqual(ochame.get("photo"), "assets/teams/ochamental-m6.webp")
+        self.assertEqual(ochame.get("nameKo"), "오차메보시쿤")
+        self.assertEqual(sum(1 for m in mp if m.get("photo")), 7)
 
     def test_envy_paranoid_preserved_with_ko_bio(self):
         team = self.t_by["envyparanoid"]

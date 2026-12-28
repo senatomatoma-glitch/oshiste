@@ -205,6 +205,14 @@ class MemberFollowersDataTests(unittest.TestCase):
         for name in ("iLiFE!", "i☆Ris", "KAWAII LAB. MATES"):  # 모호한 팀은 억지로 major 에 넣지 않는다
             self.assertEqual(by_team_tier[name], "underground", name)
 
+    def test_ranking_team_photos_all_filled_2026_12_29(self):
+        # 2026-12-29 빈 사진 1차 보강: 랭킹 팀(1,267팀) 빈 사진 18 → 0.
+        empty = [t["name"] for t in self.teams if not str(t.get("photo") or "").strip()]
+        self.assertEqual(empty, [])
+        for name in ("LYSLIY", "BELLRING少女ハート", "開歌-かいか-", "I.VILL", "MANATY", "MYUZAI"):
+            t = next(x for x in self.teams if x["name"] == name)
+            self.assertTrue((ROOT / t["photo"]).is_file(), (name, t["photo"]))
+
     def test_team_partial_rule_and_aggregation(self):
         self.assertEqual([t["rank"] for t in self.teams], list(range(1, len(self.teams) + 1)))
         sums = [t["followersSum"] for t in self.teams]
@@ -227,6 +235,9 @@ class MemberFollowersDataTests(unittest.TestCase):
             self.assertGreaterEqual(t["followersSum"], sum(m["followers"] for m in rows), t["name"])
             self.assertIn(t["category"], ("major", "underground", None))
             self.assertIn(t["tier"], ("major", "underground"))
+            # 2026-12-29 빈 사진 1차 보강: 랭킹 팀 사진 18→0 — photo 가 있으면 로컬 파일이 실제로 있어야 한다.
+            if str(t.get("photo") or "").strip():
+                self.assertTrue((ROOT / t["photo"]).is_file(), t["photo"])
             prof = self.by_team[t["name"]]
             total = prof.get("memberCount") or len(prof.get("members") or []) or len(prof.get("memberProfiles") or [])
             self.assertEqual(t["memberCount"], max(total, len(prof.get("memberProfiles") or [])), t["name"])
