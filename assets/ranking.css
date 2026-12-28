@@ -33,9 +33,7 @@ html[data-lang="ja"] .retry-btn {
   /* 짧은 문장이 390px 에서 1~2글자만 다음 줄로 떨어지지 않게 줄을 고르게 나눈다 */
   text-wrap: pretty;
   text-wrap: balance;
-}
-html[data-lang="ko"] .rk-status-banner, html[data-lang="ko"] .rk-sample-banner {
-  /* 한국어는 단어 중간에서 줄이 끊기지 않게 띄어쓰기 단위로 줄바꿈 */
+  /* 단어 중간(예: 時/点)이나 한국어 음절 중간에서 줄이 끊기지 않게 띄어쓰기 단위로 줄바꿈 */
   word-break: keep-all;
 }
 
