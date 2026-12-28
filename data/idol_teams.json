@@ -1,38 +1,38 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T09:18:33+09:00",
+ "generatedAt": "2026-12-28T09:29:17+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 4288,
+  "teams": 4286,
   "gender": {
    "male": 23,
-   "female": 70,
+   "female": 72,
    "mixed": 0,
-   "null": 4195
+   "null": 4191
   },
   "category": {
-   "underground": 3889,
-   "major": 112,
-   "artist": 34,
-   "null": 253
+   "underground": 3868,
+   "major": 122,
+   "artist": 45,
+   "null": 251
   },
   "genres": {
    "ロック": 11,
    "ガールズロック": 0,
    "アイドルロック": 1,
-   "かわいい系": 9,
-   "王道系": 18,
+   "かわいい系": 10,
+   "王道系": 20,
    "エモ": 0,
-   "ダンス": 21,
+   "ダンス": 22,
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4002,
-   "artist": 243,
+   "idol": 3989,
+   "artist": 254,
    "character": 43,
    "celebrity": 0
   },
-  "with_genres": 54
+  "with_genres": 56
  },
  "teams": [
   {
@@ -11854,7 +11854,10 @@
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-95707ca72b",
    "bioJa": "Lilyは東京都を中心に活動するアイドルグループ。",
    "base": "東京",
-   "baseKo": "도쿄"
+   "baseKo": "도쿄",
+   "aliases": [
+    "Lily(アイドル)"
+   ]
   },
   {
    "name": "Luv:Chat",
@@ -34867,6 +34870,9 @@
    "bioJa": "±♡（プラマイハート）は東京都を中心に活動するアイドルグループ。",
    "base": "東京",
    "baseKo": "도쿄",
+   "aliases": [
+    "±♡(ex.MeMeQ)"
+   ],
    "nameKo": "±♡（푸라마이하토）"
   },
   {
@@ -46051,6 +46057,9 @@
    ],
    "eventCount": 6,
    "evidence": "",
+   "aliases": [
+    "西尾桃子（Mi'Line Hearts）"
+   ],
    "nameKo": "니시오모모코"
   },
   {
@@ -48104,6 +48113,9 @@
      "name": "結城心陽",
      "nameKo": "유우키코코로요"
     }
+   ],
+   "aliases": [
+    "Magi(アイドル)"
    ],
    "membersKo": [
     "유키오토네유",
@@ -52989,6 +53001,9 @@
      "xUrl": "https://x.com/miina_benjas"
     }
    ],
+   "aliases": [
+    "ベンジャス!(ex.BenjaminJasmine)"
+   ],
    "nameKo": "벤자스！",
    "membersKo": [
     "나루미야카나타",
@@ -53532,11 +53547,64 @@
    "bioJa": "2017年6月始動。あれもしたい、これもしたい。 色んな事にチャレンジ！ 2021年10月10日新体制スタート。 メンバーは こむぎ @wgmm_komugi さくら @wgmm_sakura さとり @wgmm_satori しらせ @wgmm_shirase ねごと @wgmm_negoto もゆる @wgmm_moyuru るい @wgmm_rui",
    "base": "東京",
    "baseKo": "도쿄",
+   "members": [
+    "みぃみ",
+    "じゅりあ",
+    "すずは",
+    "みくも",
+    "りた"
+   ],
    "links": {
     "x": "https://x.com/wgmmkiite",
     "official": "https://timetr.ee/pc/wgmmkiite"
    },
-   "nameKo": "와가마마키이테??"
+   "memberProfiles": [
+    {
+     "name": "みぃみ",
+     "nameKo": "미이미",
+     "photo": "assets/teams/wgmmkiite-m1.webp",
+     "xUrl": "https://x.com/wgmm_mi_mi"
+    },
+    {
+     "name": "じゅりあ",
+     "nameKo": "주리아",
+     "photo": "assets/teams/wgmmkiite-m2.webp",
+     "xUrl": "https://x.com/wgmm_juria",
+     "instagramUrl": "https://www.instagram.com/wgmm_juria"
+    },
+    {
+     "name": "すずは",
+     "nameKo": "스즈하",
+     "photo": "assets/teams/wgmmkiite-m3.webp",
+     "xUrl": "https://x.com/wgmm_suzuha"
+    },
+    {
+     "name": "みくも",
+     "nameKo": "미쿠모",
+     "photo": "assets/teams/wgmmkiite-m4.webp",
+     "xUrl": "https://x.com/wgmm_mikumo",
+     "instagramUrl": "https://www.instagram.com/wgmm_mikumo/"
+    },
+    {
+     "name": "りた",
+     "nameKo": "리타",
+     "photo": "assets/teams/wgmmkiite-m5.webp",
+     "xUrl": "https://x.com/wgmm_rita",
+     "tiktokUrl": "https://www.tiktok.com/@wgmm__rita",
+     "instagramUrl": "https://www.instagram.com/wgmm_rita/"
+    }
+   ],
+   "aliases": [
+    "ワガマき"
+   ],
+   "nameKo": "와가마마키이테??",
+   "membersKo": [
+    "미이미",
+    "주리아",
+    "스즈하",
+    "미쿠모",
+    "리타"
+   ]
   },
   {
    "name": "七五三むい",
@@ -56284,7 +56352,7 @@
   {
    "name": "FRUITS ZIPPER",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -59337,7 +59405,7 @@
   {
    "name": "Snow Man",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -72352,6 +72420,9 @@
      "instagramUrl": "https://www.instagram.com/omorimori/"
     }
    ],
+   "aliases": [
+    "zocx（荼緒あいみ・天國３ゅ姫・千椿真夢)"
+   ],
    "membersKo": [
     "네코네코네코하우",
     "텐고쿠３유히메",
@@ -73949,9 +74020,9 @@
   {
    "name": "すごいバンド名にしたかった。",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -77289,65 +77360,9 @@
     "livehouse"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 이름 검색 'ワガマき' → https://idolwatch.jp/group/2383 · idolwatch 프로필 https://idolwatch.jp/group/2383",
-   "photo": "assets/teams/wgmmkiite.webp",
-   "bioJa": "ワガマきは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "みぃみ",
-    "じゅりあ",
-    "すずは",
-    "みくも",
-    "りた"
-   ],
-   "links": {
-    "x": "https://x.com/wgmmkiite"
-   },
-   "memberProfiles": [
-    {
-     "name": "みぃみ",
-     "nameKo": "미이미",
-     "photo": "assets/teams/wgmmkiite-m1.webp",
-     "xUrl": "https://x.com/wgmm_mi_mi"
-    },
-    {
-     "name": "じゅりあ",
-     "nameKo": "주리아",
-     "photo": "assets/teams/wgmmkiite-m2.webp",
-     "xUrl": "https://x.com/wgmm_juria",
-     "instagramUrl": "https://www.instagram.com/wgmm_juria"
-    },
-    {
-     "name": "すずは",
-     "nameKo": "스즈하",
-     "photo": "assets/teams/wgmmkiite-m3.webp",
-     "xUrl": "https://x.com/wgmm_suzuha"
-    },
-    {
-     "name": "みくも",
-     "nameKo": "미쿠모",
-     "photo": "assets/teams/wgmmkiite-m4.webp",
-     "xUrl": "https://x.com/wgmm_mikumo",
-     "instagramUrl": "https://www.instagram.com/wgmm_mikumo/"
-    },
-    {
-     "name": "りた",
-     "nameKo": "리타",
-     "photo": "assets/teams/wgmmkiite-m5.webp",
-     "xUrl": "https://x.com/wgmm_rita",
-     "tiktokUrl": "https://www.tiktok.com/@wgmm__rita",
-     "instagramUrl": "https://www.instagram.com/wgmm_rita/"
-    }
-   ],
-   "nameKo": "와가마키",
-   "membersKo": [
-    "미이미",
-    "주리아",
-    "스즈하",
-    "미쿠모",
-    "리타"
-   ]
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-bab273c8c7 · TuneCore Japan https://www.tunecore.co.jp/artists?id=368137 · 공식 사이트 https://timetr.ee/pc/wgmmkiite",
+   "aliasOf": "ワガママきいて??",
+   "nameKo": "와가마키"
   },
   {
    "name": "一ノ瀬天音(来咲天音)",
@@ -79159,6 +79174,9 @@
      "nameKo": "쿠루미아이",
      "photo": "assets/teams/kurumis2ai-m1.webp"
     }
+   ],
+   "aliases": [
+    "來未あい"
    ],
    "nameKo": "쿠루미아이",
    "membersKo": [
@@ -82099,6 +82117,7 @@
    ],
    "eventCount": 2,
    "evidence": "",
+   "aliasOf": "Aurora",
    "nameKo": "Aurora(아이돌)"
   },
   {
@@ -83079,6 +83098,7 @@
    ],
    "eventCount": 2,
    "evidence": "",
+   "aliasOf": "Cotton Candy",
    "nameKo": "Cotton Candy (교토 여자대학)"
   },
   {
@@ -92064,9 +92084,9 @@
   {
    "name": "ウルトラ寿司ふぁいやー",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -94619,7 +94639,7 @@
   {
    "name": "乃木坂46",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -95127,14 +95147,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-94ceded519 · lit.link https://lit.link/en/kurumiai · 공식 사이트 https://lit.link/en/kurumiai",
-   "bioJa": "くるみあい🍓",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "links": {
-    "x": "https://x.com/kurumiS2ai",
-    "link": "https://lit.link/en/kurumiai"
-   },
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/170443 · 공식 사이트 https://lit.link/8fc34996-cd0f-4f4c-a6cb-1e340c9a4c41",
+   "aliasOf": "来未あい",
    "nameKo": "키히츠지아이"
   },
   {
@@ -95972,6 +95986,19 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "오바하나나"
+  },
+  {
+   "name": "大石裕太郎",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 2,
+   "evidence": "",
+   "nameKo": "다이시히로시타로"
   },
   {
    "name": "大谷映美里",
@@ -98810,7 +98837,7 @@
   {
    "name": "超ときめき♡宣伝部",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -99594,7 +99621,8 @@
    "eventCount": 2,
    "evidence": "櫻坂46 공식",
    "aliases": [
-    "사쿠라자카46"
+    "사쿠라자카46",
+    "櫻坂46"
    ],
    "nameKo": "사쿠라자카46"
   },
@@ -99957,6 +99985,9 @@
    ],
    "eventCount": 2,
    "evidence": "日向坂46 공식",
+   "aliases": [
+    "日向坂46"
+   ],
    "nameKo": "히나타자카46"
   },
   {
@@ -101317,7 +101348,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "",
+   "aliases": [
+    "Aurora(アイドル)"
+   ]
   },
   {
    "name": "Ayaka",
@@ -101359,7 +101393,7 @@
   {
    "name": "Aぇ! group",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -102351,7 +102385,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "",
+   "aliases": [
+    "Cotton Candy (京都女子大学)"
+   ]
   },
   {
    "name": "Creepy Nuts",
@@ -103828,11 +103865,11 @@
    "evidence": ""
   },
   {
-   "name": "Goo Goo Goo (O.A)",
+   "name": "Goo Goo Goo",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -103890,7 +103927,7 @@
   {
    "name": "HANA(B-RAVE所属ガールズグループ)",
    "gender": "female",
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -104300,7 +104337,7 @@
   {
    "name": "ILLIT",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -104559,9 +104596,9 @@
   {
    "name": "JILUKA",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -104688,9 +104725,9 @@
   {
    "name": "Jo(ex.SOLZICK)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -105525,7 +105562,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-95707ca72b",
+   "aliasOf": "Lily",
    "nameKo": "Lily(아이돌)"
   },
   {
@@ -105993,18 +106031,6 @@
    "evidence": ""
   },
   {
-   "name": "MERRY POP (GRINOAH · Lumi Prima 외)",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
    "name": "MILLION HEAVEN TOKYO",
    "gender": null,
    "category": "underground",
@@ -106298,7 +106324,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-1a3684db95 · TuneCore Japan https://www.tunecore.co.jp/artists?id=1142934 · 공식 사이트 https://licht2026.my.canva.site/magi",
+   "aliasOf": "Magi",
    "nameKo": "Magi(아이돌)"
   },
   {
@@ -108845,7 +108872,10 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "",
+   "aliases": [
+    "SUZUNE(鈴音)"
+   ]
   },
   {
    "name": "SUZUNE(鈴音)",
@@ -108858,6 +108888,7 @@
    ],
    "eventCount": 1,
    "evidence": "",
+   "aliasOf": "SUZUNE",
    "nameKo": "SUZUNE(스즈네)"
   },
   {
@@ -112514,7 +112545,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317",
+   "aliasOf": "ZOCX",
    "nameKo": "zocx（토오아이미·텐고쿠３유히메·센츠바키마코토유메)"
   },
   {
@@ -112539,7 +112571,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-7af5ee26ca",
+   "aliasOf": "±♡（プラマイハート）"
   },
   {
    "name": "Ø EDEN",
@@ -112960,7 +112993,7 @@
    "nameKo": "아마네"
   },
   {
-   "name": "あま神まりあ(BAND SET)",
+   "name": "あま神まりあ",
    "gender": null,
    "category": "underground",
    "genres": [],
@@ -112970,7 +113003,7 @@
    ],
    "eventCount": 1,
    "evidence": "",
-   "nameKo": "아마카미마리아(BAND SET)"
+   "nameKo": "아마카미마리아"
   },
   {
    "name": "あむ",
@@ -116046,7 +116079,7 @@
   {
    "name": "ももいろクローバーZ",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
@@ -117549,9 +117582,9 @@
   {
    "name": "サカナクション",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -118648,17 +118681,17 @@
    "nameKo": "하치마키"
   },
   {
-   "name": "ハヤシケイ(BAND SET)",
+   "name": "ハヤシケイ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
    "eventCount": 1,
    "evidence": "",
-   "nameKo": "하야시케이(BAND SET)"
+   "nameKo": "하야시케이"
   },
   {
    "name": "ハリケーンミキサー",
@@ -119435,7 +119468,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3021",
+   "aliasOf": "ベンジャス！",
    "nameKo": "벤자스!(ex.BenjaminJasmine)"
   },
   {
@@ -120435,17 +120469,17 @@
    "nameKo": "미시마케이카"
   },
   {
-   "name": "三島想平(BAND SET)",
+   "name": "三島想平",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
    "evidence": "",
-   "nameKo": "미시마소타이라(BAND SET)"
+   "nameKo": "미시마소타이라"
   },
   {
    "name": "三森みな",
@@ -121660,9 +121694,9 @@
   {
    "name": "前澤(@maezawa_lab)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -121673,9 +121707,9 @@
   {
    "name": "前田佳織里",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -123204,32 +123238,6 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "오시로모모코"
-  },
-  {
-   "name": "大石裕太郎",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "다이시히로시타로"
-  },
-  {
-   "name": "大石裕太郎(BAND SET)",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "다이시히로시타로(BAND SET)"
   },
   {
    "name": "大祀(天照、Neu:NOIZ)",
@@ -126076,15 +126084,19 @@
   },
   {
    "name": "日向坂46",
-   "gender": null,
-   "category": null,
-   "genres": [],
+   "gender": "female",
+   "category": "major",
+   "genres": [
+    "かわいい系",
+    "王道系"
+   ],
    "target_type": "artist",
    "sources": [
     "curated"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "日向坂46 공식",
+   "aliasOf": "히나타자카46 (日向坂46)",
    "nameKo": "히나타자카46"
   },
   {
@@ -127437,6 +127449,9 @@
    ],
    "eventCount": 1,
    "evidence": "",
+   "aliases": [
+    "松永天馬(アーバンギャルド)"
+   ],
    "nameKo": "마츠나가텐우마"
   },
   {
@@ -127450,6 +127465,7 @@
    ],
    "eventCount": 1,
    "evidence": "",
+   "aliasOf": "松永天馬",
    "nameKo": "마츠나가텐우마(아반갸루도)"
   },
   {
@@ -128299,15 +128315,19 @@
   },
   {
    "name": "櫻坂46",
-   "gender": null,
-   "category": null,
-   "genres": [],
+   "gender": "female",
+   "category": "major",
+   "genres": [
+    "王道系",
+    "ダンス"
+   ],
    "target_type": "artist",
    "sources": [
     "curated"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "櫻坂46 공식",
+   "aliasOf": "사쿠라자카46 (櫻坂46)",
    "nameKo": "사쿠라자카46"
   },
   {
@@ -132559,6 +132579,7 @@
    ],
    "eventCount": 1,
    "evidence": "",
+   "aliasOf": "西尾桃子",
    "nameKo": "니시오모모코（Mi'Line Hearts）"
   },
   {
@@ -132857,7 +132878,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2723",
+   "aliasOf": "逆転ねこぱんちっ！",
    "nameKo": "갸쿠코로네코판치！(ex.#안노와루도)"
   },
   {

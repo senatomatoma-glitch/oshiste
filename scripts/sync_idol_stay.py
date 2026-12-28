@@ -5008,6 +5008,23 @@ TEAM_TARGET_OVERRIDES = {
         "吉武千颯", "中井和哉", "入野自由", "古川慎", "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士",
         "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行", "近藤孝行", "野島健児", "野島裕史", "阪口大助", "雨宮天",
     )},
+    # 2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) '확인 필요' 팀 49건 중 확정 —
+    # 메이저 아이돌 8팀: 대형 소속·데뷔 확인(소니·STARTO·HYBE·스타더스트·에이벡스·BMSG 등) → target_type=idol
+    **{_norm_name(n): "idol" for n in (
+        "FRUITS ZIPPER", "Snow Man", "Aぇ! group", "HANA(B-RAVE所属ガールズグループ)",
+        "ILLIT", "乃木坂46", "超ときめき♡宣伝部", "ももいろクローバーZ",
+    )},
+    # 밴드·솔로 아티스트·성우·DJ 11(아이돌 아님 — 공식 소스 확인) → target_type=artist
+    # · 前澤(@maezawa_lab)=DJ·작곡가 · 前田佳織里=성우(아뮤즈) · ウルトラ寿司ふぁいやー=6인조 밴드
+    # · JILUKA=비주얼계 메탈 밴드(DPR JAPAN) · サカナクション=록 밴드 · すごいバンド名にしたかった。=록 밴드
+    # · Goo Goo Goo=록 밴드(OST 주석 '(O.A)' 제거) · Jo(ex.SOLZICK)=솔로 아티스트(옛 SOLZICK)
+    # · ハヤシケイ=싱어송라이터·보카로P(HOMING ECHO) · 三島想平=뮤지션(cinema staff)·사운드 프로듀서
+    # · 大石裕太郎=솔로 싱어송라이터
+    **{_norm_name(n): "artist" for n in (
+        "前澤(@maezawa_lab)", "前田佳織里", "ウルトラ寿司ふぁいやー", "JILUKA", "サカナクション",
+        "すごいバンド名にしたかった。", "Goo Goo Goo", "Jo(ex.SOLZICK)",
+        "ハヤシケイ", "三島想平", "大石裕太郎",
+    )},
 }
 # 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드·솔로·성우 등은 category 까지 "artist" 로 분리한다.
 # (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 감사 보고서의 확실한 비아이돌만 정확 일치로 적는다.
@@ -5033,6 +5050,17 @@ TEAM_CATEGORY_OVERRIDES = {
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in (
     "FLOW", "angela", "PENGUIN RESEARCH", "Poppin'Party", "i☆Ris", "いきづらい部！",
     "プリキュアシンガーズ", "夏川椎菜", "夢限大みゅーたいぷ", "青木陽菜",
+)})
+# 2026-12-28 아카네 전수 QA '확인 필요' 팀 49건 확정 —
+# 메이저 아이돌 8팀은 category=major (underground 배지 해제), 비아이돌 11팀/아티스트는 category=artist.
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "major" for n in (
+    "FRUITS ZIPPER", "Snow Man", "Aぇ! group", "HANA(B-RAVE所属ガールズグループ)",
+    "ILLIT", "乃木坂46", "超ときめき♡宣伝部", "ももいろクローバーZ",
+)})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
+    "前澤(@maezawa_lab)", "前田佳織里", "ウルトラ寿司ふぁいやー", "JILUKA", "サカナクション",
+    "すごいバンド名にしたかった。", "Goo Goo Goo", "Jo(ex.SOLZICK)",
+    "ハヤシケイ", "三島想平", "大石裕太郎",
 )})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
 
@@ -5067,9 +5095,23 @@ def _strip_cast_note(name: str) -> str:
     return _CAST_NOTE_PAREN_RE.sub("", str(name or "")).strip()
 
 
+# 2026-12-28 아카네 전수 QA '확인 필요' 팀 49건 확정 — 출연 형태 주석만 붙은 표기를 실제 이름으로 정리한다.
+# '(O.A)' = 오프닝 액트, '(BAND SET)' = 밴드 세트 연주. 같은 공연에 맨이름 표기가 따로 있는 팀은
+# (大石裕太郎) 그 맨이름 팀으로 합쳐진다. 다른 팀의 '(BAND SET)' 표기(妖狐繚乱 등)는 이미 aliasOf 로
+# 연결돼 있으므로 여기 넣지 않는다(이름을 바꾸면 별칭 연결이 끊긴다).
+TEAM_NAME_NOTE_FIXES = {
+    "Goo Goo Goo (O.A)": "Goo Goo Goo",
+    "あま神まりあ(BAND SET)": "あま神まりあ",
+    "ハヤシケイ(BAND SET)": "ハヤシケイ",
+    "三島想平(BAND SET)": "三島想平",
+    "大石裕太郎(BAND SET)": "大石裕太郎",
+}
+
+
 def _team_clean(name: str) -> str:
     s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
-    return _clean_andmore_name(_strip_cast_note(s))
+    s = _clean_andmore_name(_strip_cast_note(s))
+    return TEAM_NAME_NOTE_FIXES.get(s, s)
 
 
 # 플레이스홀더성 팀명 (2026-12-27) — 라이브하우스·포털 출연진 칸에 '詳細画像をご確認下さい。'·
@@ -5110,6 +5152,9 @@ NON_TEAM_NAME_EXACT = frozenset({
     "O.A. ミズキ弾き語り(仮)", "Shom [DJ] Kimists(THE GAME SHOP", "UNVEIL【DJ】Kimists(THE GAME SHOP)",
     "Vo. 二井原実 / G. 橘高文彦", "dj: PMcK/bodymovers", "ビンゴ大会 (やすだ司会)",
     "枕芸者しと ワンマンライブ", "柊優花（声のみ）",
+    # 2026-12-28 아카네 전수 QA '확인 필요' 확정 — MERRY POP 은 공연 기획명(출연: GRINOAH · Lumi Prima 외)이라
+    # 팀이 아니다. 공연 이벤트 자체와 출연진(lineup: SPRISE·アブソプ·GRINOAH 등)은 그대로 둔다.
+    "MERRY POP (GRINOAH · Lumi Prima 외)",
 })
 
 

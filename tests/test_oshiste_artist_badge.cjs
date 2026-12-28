@@ -246,3 +246,61 @@ test('데이터: 2026-12-28 아카네 전수 QA 확정 174건 — 재분류 33�
     }
   }
 });
+
+test('데이터: 2026-12-28 아카네 전수 QA 확인 필요 배치 — 메이저 8 · artist 11 · 주석 5 정리 · 별칭 15쌍', () => {
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  const norm = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+/g, '');
+  const MAJOR = ['FRUITS ZIPPER', 'Snow Man', 'Aぇ! group', 'HANA(B-RAVE所属ガールズグループ)', 'ILLIT', '乃木坂46', '超ときめき♡宣伝部', 'ももいろクローバーZ'];
+  for (const n of MAJOR) {
+    const t = byName.get(n);
+    if (!t) continue; // 날짜 롤오버로 팀 DB에서 빠졌으면 건너뜀
+    assert.equal(t.category, 'major', n + ' category major');
+    assert.equal(t.target_type, 'idol', n + ' target_type idol');
+  }
+  const ARTIST = ['前澤(@maezawa_lab)', '前田佳織里', 'ウルトラ寿司ふぁいやー', 'JILUKA', 'サカナクション', 'すごいバンド名にしたかった。', 'Goo Goo Goo', 'Jo(ex.SOLZICK)', 'ハヤシケイ', '三島想平', '大石裕太郎'];
+  for (const n of ARTIST) {
+    const t = byName.get(n);
+    if (!t) continue;
+    assert.equal(t.category, 'artist', n + ' category artist');
+    assert.equal(t.target_type, 'artist', n + ' target_type artist');
+  }
+  // 출연 형태 주석((O.A)/(BAND SET))은 이름에서 떼고, 행사명 MERRY POP 은 팀이 아니다.
+  for (const old of ['Goo Goo Goo (O.A)', 'あま神まりあ(BAND SET)', 'ハヤシケイ(BAND SET)', '三島想平(BAND SET)', '大石裕太郎(BAND SET)', 'MERRY POP (GRINOAH · Lumi Prima 외)']) {
+    assert.ok(!byName.has(old), old + ' 은 팀 DB에 없어야 한다');
+  }
+  const mari = byName.get('あま神まりあ');
+  if (mari) assert.equal(mari.target_type, 'idol', 'あま神まりあ 은 아이돌');
+  const ALIASES = [
+    ['±♡(ex.MeMeQ)', '±♡（プラマイハート）'],
+    ['ベンジャス!(ex.BenjaminJasmine)', 'ベンジャス！'],
+    ['逆転ねこぱんちっ！(ex.#あんのわーるど)', '逆転ねこぱんちっ！'],
+    ['Lily(アイドル)', 'Lily'],
+    ['Magi(アイドル)', 'Magi'],
+    ['zocx（荼緒あいみ・天國３ゅ姫・千椿真夢)', 'ZOCX'],
+    ['Aurora(アイドル)', 'Aurora'],
+    ['Cotton Candy (京都女子大学)', 'Cotton Candy'],
+    ['SUZUNE(鈴音)', 'SUZUNE'],
+    ['松永天馬(アーバンギャルド)', '松永天馬'],
+    ["西尾桃子（Mi'Line Hearts）", '西尾桃子'],
+    ['日向坂46', '히나타자카46 (日向坂46)'],
+    ['櫻坂46', '사쿠라자카46 (櫻坂46)'],
+    ['ワガマき', 'ワガママきいて??'],
+    ['來未あい', '来未あい'],
+  ];
+  for (const [alias, canon] of ALIASES) {
+    const row = byName.get(alias);
+    const crow = byName.get(canon);
+    if (row) {
+      assert.equal(norm(row.aliasOf), norm(canon), alias + ' aliasOf');
+      assert.ok(!row.photo, alias + ' 별칭 행은 정본 프로필 사본을 갖지 않는다');
+    }
+    if (crow) assert.ok(Array.isArray(crow.aliases) && crow.aliases.includes(alias), canon + ' aliases 에 ' + alias);
+  }
+  // 보류 2쌍(별개 팀) — 병합하지 않는다.
+  for (const [alias, canon] of [['シャルロット', 'Charlotte'], ['Lexari♡R', 'PRiYAnCeR']]) {
+    const row = byName.get(alias);
+    const crow = byName.get(canon);
+    if (row) assert.ok(!row.aliasOf, alias + ' 은 병합하지 않는다');
+    if (crow) assert.ok(!(crow.aliases || []).includes(alias), canon + ' 에 ' + alias + ' 별칭 없음');
+  }
+});

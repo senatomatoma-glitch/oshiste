@@ -2804,5 +2804,165 @@ class AkaneQa20261228BatchTests(unittest.TestCase):
 
 
 
+class AkaneQa20261228ConfirmBatchTests(unittest.TestCase):
+    """2026-12-28 아카네 전수 QA(akane_qa_20261228.csv) '확인 필요' 중 팀 49건 · 별칭 24쌍 근거 검증 후 확정 정리."""
+
+    # 「메이저 아이돌 분류」 15건 중 팀 DB에 남아 있는 8팀 — category=major · target_type=idol
+    MAJOR = (
+        "FRUITS ZIPPER", "Snow Man", "Aぇ! group", "HANA(B-RAVE所属ガールズグループ)",
+        "ILLIT", "乃木坂46", "超ときめき♡宣伝部", "ももいろクローバーZ",
+    )
+    # 비아이돌 확정 — 밴드·솔로 아티스트·성우·DJ 11 (category·target_type 모두 artist)
+    ARTIST = (
+        "前澤(@maezawa_lab)", "前田佳織里", "ウルトラ寿司ふぁいやー", "JILUKA", "サカナクション",
+        "すごいバンド名にしたかった。", "Goo Goo Goo", "Jo(ex.SOLZICK)",
+        "ハヤシケイ", "三島想平", "大石裕太郎",
+    )
+    # 출연 형태 주석((O.A)/(BAND SET))만 붙어 있던 5개 → 주석을 떼고 실제 이름으로 정리
+    NOTE_FIXES = {
+        "Goo Goo Goo (O.A)": "Goo Goo Goo",
+        "あま神まりあ(BAND SET)": "あま神まりあ",
+        "ハヤシケイ(BAND SET)": "ハヤシケイ",
+        "三島想平(BAND SET)": "三島想平",
+        "大石裕太郎(BAND SET)": "大石裕太郎",
+    }
+    # 별칭 24쌍 중 이번에 근거로 확정해 정본 profiles.aliases 에 넣은 15쌍 (이하 「이미 연결 10쌍」 외)
+    NEW_ALIASES = {
+        "±♡(ex.MeMeQ)": "±♡（プラマイハート）",
+        "ベンジャス!(ex.BenjaminJasmine)": "ベンジャス！",
+        "逆転ねこぱんちっ！(ex.#あんのわーるど)": "逆転ねこぱんちっ！",
+        "Lily(アイドル)": "Lily",
+        "Magi(アイドル)": "Magi",
+        "zocx（荼緒あいみ・天國３ゅ姫・千椿真夢)": "ZOCX",
+        "Aurora(アイドル)": "Aurora",
+        "Cotton Candy (京都女子大学)": "Cotton Candy",
+        "SUZUNE(鈴音)": "SUZUNE",
+        "松永天馬(アーバンギャルド)": "松永天馬",
+        "西尾桃子（Mi'Line Hearts）": "西尾桃子",
+        "日向坂46": "히나타자카46 (日向坂46)",
+        "櫻坂46": "사쿠라자카46 (櫻坂46)",
+        "ワガマき": "ワガママきいて??",
+        "來未あい": "来未あい",
+    }
+    # 확인 결과 별개 팀/별개 활동이라 병합하지 않은 2쌍
+    # · シャルロット(유스프로덕션·도쿄·7인) vs Charlotte(오사카·다른 멤버 5인) — 동명이인
+    # · Lexari♡R vs PRiYAnCeR — Kwan 이 두 팀에 兼任하는 별개 그룹
+    HELD = {
+        "シャルロット": "Charlotte",
+        "Lexari♡R": "PRiYAnCeR",
+    }
+
+    def test_major_and_artist_classification(self):
+        for n in self.MAJOR:
+            k = idol._norm_name(n)
+            self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "major", n)
+            self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "idol", n)
+        for n in self.ARTIST:
+            k = idol._norm_name(n)
+            self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "artist", n)
+            self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        pub = {t["name"]: t for t in teams["teams"]}
+        for n in self.MAJOR:
+            row = pub.get(n)
+            if row is not None:   # 날짜 롤오버로 팀 DB에서 빠졌으면 건너뜀
+                self.assertEqual(row.get("category"), "major", n)
+                self.assertEqual(row.get("target_type"), "idol", n)
+        for n in self.ARTIST:
+            row = pub.get(n)
+            if row is not None:
+                self.assertEqual(row.get("category"), "artist", n)
+                self.assertEqual(row.get("target_type"), "artist", n)
+
+    def test_merry_pop_excluded_and_note_suffix_cleaned(self):
+        self.assertTrue(idol.is_placeholder_team_name("MERRY POP (GRINOAH · Lumi Prima 외)"))
+        for old, new in self.NOTE_FIXES.items():
+            self.assertEqual(idol._team_clean(old), new, old)
+            self.assertFalse(idol.is_placeholder_team_name(new), new)
+        events = [{"id": "qa-confirm-1", "cat": "chika", "auto": True, "portal": True,
+                   "artist": "QA 확인 필요 배치",
+                   "lineup": list(self.NOTE_FIXES) + ["MERRY POP (GRINOAH · Lumi Prima 외)", "GRINOAH", "Lumi Prima"]}]
+        doc, _ = idol.build_teams_doc(events, idol.load_team_profiles(), datetime.datetime(2026, 12, 28, 9, 0))
+        by = {t["name"]: t for t in doc["teams"]}
+        self.assertEqual(set(by), {"Goo Goo Goo", "あま神まりあ", "ハヤシケイ", "三島想平", "大石裕太郎", "GRINOAH", "Lumi Prima"})
+        self.assertEqual(by["あま神まりあ"]["target_type"], "idol")       # あま神まりあ = 오사카 아이돌 그룹
+        for n in ("Goo Goo Goo", "ハヤシケイ", "三島想平", "大石裕太郎"):
+            self.assertEqual(by[n]["category"], "artist", n)
+            self.assertEqual(by[n]["target_type"], "artist", n)
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        names = {t["name"] for t in teams["teams"]}
+        self.assertNotIn("MERRY POP (GRINOAH · Lumi Prima 외)", names)
+        for old in self.NOTE_FIXES:
+            self.assertNotIn(old, names)
+        # 같은 공연의 다른 출연진(GRINOAH·Lumi Prima)은 팀 DB에 그대로 남는다(행사명만 뺐다).
+        self.assertIn("GRINOAH", names)
+        self.assertIn("Lumi Prima", names)
+
+    def test_alias_merges_without_cycles_or_overwrite(self):
+        profiles = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+        pnorm = {idol._norm_name(p["name"]): p for p in profiles["teams"]}
+        teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+        by = {t["name"]: t for t in teams["teams"]}
+        for alias, canon in self.NEW_ALIASES.items():
+            cp = pnorm.get(idol._norm_name(canon))
+            self.assertIsNotNone(cp, canon)
+            self.assertIn(alias, cp.get("aliases") or [], canon)
+            self.assertNotIn(idol._norm_name(alias), pnorm, alias)   # 별칭 중복 프로필은 정본으로 합쳤다
+            self.assertNotEqual(idol._norm_name(alias), idol._norm_name(canon), alias)
+            row = by.get(alias)
+            if row is not None:
+                self.assertEqual(idol._norm_name(row.get("aliasOf") or ""), idol._norm_name(canon), alias)
+                self.assertNotIn("photo", row, alias)
+            crow = by.get(canon)
+            if crow is not None:
+                self.assertIn(alias, crow.get("aliases") or [], canon)
+        # 병합한 중복 프로필 2개(ワガマき·來未あい)는 목록에서 사라지고 멤버 정보는 정본에만 남는다.
+        self.assertNotIn(idol._norm_name("ワガマき"), pnorm)
+        self.assertNotIn(idol._norm_name("來未あい"), pnorm)
+        self.assertEqual(len(pnorm[idol._norm_name("ワガママきいて??")].get("memberProfiles") or []), 5)
+        # 순환 별칭 0 — 정본이 다른 별칭의 alias 가 되지 않는다.
+        for alias, canon in self.NEW_ALIASES.items():
+            self.assertNotIn(idol._norm_name(canon), {idol._norm_name(a) for a in self.NEW_ALIASES})
+            cur = canon
+            seen = set()
+            while True:
+                k = idol._norm_name(cur)
+                self.assertNotIn(k, seen, canon)
+                seen.add(k)
+                nxt = None
+                for p in profiles["teams"]:
+                    if k in [idol._norm_name(a) for a in (p.get("aliases") or [])] and idol._norm_name(p["name"]) != k:
+                        nxt = p["name"]
+                        break
+                if not nxt:
+                    break
+                cur = nxt
+        # 보류 2쌍은 병합하지 않는다.
+        for alias, canon in self.HELD.items():
+            cp = pnorm.get(idol._norm_name(canon))
+            if cp is not None:
+                self.assertNotIn(alias, cp.get("aliases") or [], alias)
+            row = by.get(alias)
+            if row is not None:
+                self.assertIsNone(row.get("aliasOf"), alias)
+        # 기존 별칭(シャルロット(ユースプロダクション) → シャルロット)은 그대로 유지된다.
+        cp = pnorm.get(idol._norm_name("シャルロット"))
+        self.assertIn("シャルロット(ユースプロダクション)", cp.get("aliases") or [])
+        # 합성 이벤트로도 build_teams_doc 이 새 aliasOf 를 붙이는지 확인한다.
+        ev = dict(EV)
+        ev["artist"] = "QA alias confirm check"
+        ev["lineup"] = ["Aurora(アイドル)", "Aurora", "Cotton Candy (京都女子大学)", "Cotton Candy",
+                        "ワガマき", "ワガママきいて??", "MERRY POP (GRINOAH · Lumi Prima 외)"]
+        now = datetime.datetime(2026, 12, 28, 0, 0, tzinfo=idol.JST)
+        doc, _ = idol.build_teams_doc([ev], idol.load_team_profiles(), now)
+        rows = {t["name"]: t for t in doc["teams"]}
+        self.assertEqual(rows["Aurora(アイドル)"].get("aliasOf"), "Aurora")
+        self.assertEqual(rows["Cotton Candy (京都女子大学)"].get("aliasOf"), "Cotton Candy")
+        self.assertEqual(rows["ワガマき"].get("aliasOf"), "ワガママきいて??")
+        self.assertNotIn("MERRY POP (GRINOAH · Lumi Prima 외)", rows)
+        self.assertNotIn("photo", rows["Aurora(アイドル)"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
