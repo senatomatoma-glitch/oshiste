@@ -867,8 +867,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertEqual(meta(head, "property", "og:url"), "https://oshiste.com/ranking.html")
         self.assertIn('<link rel="canonical" href="https://oshiste.com/ranking.html">', head)
         self.assertIn('<link rel="alternate" hreflang="ko" href="https://oshiste.com/ranking.html">', head)
-        self.assertIn('<link rel="alternate" hreflang="ja" href="https://oshiste.com/ranking-ja.html">', head)
         self.assertIn('<link rel="alternate" hreflang="x-default" href="https://oshiste.com/ranking.html">', head)
+        # 2026-12-28 GSC 중복 canonical 정리 — ‑ja 스텁을 지목하는 hreflang ja 는 뺐다
+        self.assertNotIn('hreflang="ja"', head)
         # 실제 수집 데이터가 반영된 상태 — 검색 색인 허용(샘플 동안은 sync 스크립트가 noindex 로 둔다)
         self.assertEqual(meta(head, "name", "robots"), "index,follow")
         self.assertIn('<meta name="color-scheme" content="dark light">', head)
@@ -1033,8 +1034,10 @@ class RankingPageTests(unittest.TestCase):
     def test_ja_stub_entry_is_japanese_only_and_redirects(self):
         self.assertTrue(self.ja.startswith('<!DOCTYPE html>\n<html lang="ja" data-lang="ja">'))
         self.assertEqual(HANGUL.findall(self.ja), [])
-        self.assertIn('<link rel="canonical" href="https://oshiste.com/ranking-ja.html">', self.ja)
-        self.assertIn('<link rel="alternate" hreflang="ko" href="https://oshiste.com/ranking.html">', self.ja)
+        # 2026-12-28 GSC 중복 canonical 정리 — 스텁은 색인 대상이 아니라 도착 KO 페이지로 canonical 을 모은다
+        self.assertIn('<link rel="canonical" href="https://oshiste.com/ranking.html">', self.ja)
+        self.assertNotIn('<link rel="canonical" href="https://oshiste.com/ranking-ja.html">', self.ja)
+        self.assertNotIn("hreflang", self.ja)
         self.assertNotIn("http-equiv", self.ja)  # meta refresh 금지(X 카드 크롤러)
         self.assertIn('window.location.replace("ranking.html?" + rest.join("&"))', self.ja)
         self.assertIn('href="ranking.html?lang=ja"', self.ja)
@@ -1094,7 +1097,8 @@ class RankingNavTests(unittest.TestCase):
         urls = root.findall("sm:url", ns)
         locs = [u.findtext("sm:loc", namespaces=ns) for u in urls]
         self.assertIn("https://oshiste.com/ranking.html", locs)
-        self.assertIn("https://oshiste.com/ranking-ja.html", locs)
+        # 2026-12-28 GSC 정리 — ranking-ja.html 스텁은 sitemap 에서 빠졌다
+        self.assertNotIn("https://oshiste.com/ranking-ja.html", locs)
         pairs = dict(sitemap.DATA_DRIVEN_PAGES)
         self.assertEqual(pairs.get("ranking.html"), str(ROOT / "data" / "idol_member_followers.json"))
         last = sitemap.data_lastmod_dates()[("ranking.html")]

@@ -47,14 +47,26 @@ DATA_DRIVEN_PAGES = (
 URL_BLOCK_RE = re.compile(r"<url>[\s\S]*?</url>")
 
 
+def page_key_from_loc(loc: str) -> str:
+    """<loc> URL → 페이지 키. 루트 URL(https://oshiste.com/)은 본문 페이지 idol-stay.html 의 키로 둔다.
+
+    2026-12-28 GSC 중복 canonical 정리로 사이트맵의 홈 URL 이 idol-stay.html → / 로 바뀌어도
+    DATA_DRIVEN_PAGES 의 idol-stay.html (idol_availability.json) lastmod 가 그대로 갱신되게 한다.
+    """
+    url = str(loc or "").strip()
+    if url in ("https://oshiste.com", "https://oshiste.com/", "/"):
+        return "idol-stay.html"
+    return url.rstrip("/").rsplit("/", 1)[-1]
+
+
 def page_lastmods(xml_text: str) -> dict:
-    """{페이지 파일명: lastmod 문자열}"""
+    """{페이지 파일명: lastmod 문자열} (루트 URL 은 idol-stay.html 키)"""
     out = {}
     for block in URL_BLOCK_RE.findall(xml_text):
         loc = re.search(r"<loc>([^<]+)</loc>", block)
         lm = re.search(r"<lastmod>([^<]+)</lastmod>", block)
         if loc and lm:
-            out[loc.group(1).rstrip("/").rsplit("/", 1)[-1]] = lm.group(1)
+            out[page_key_from_loc(loc.group(1))] = lm.group(1)
     return out
 
 
@@ -68,7 +80,7 @@ def set_page_lastmods(xml_text: str, updates: dict):
         lm = re.search(r"<lastmod>([^<]+)</lastmod>", block)
         if not loc or not lm:
             return block
-        page = loc.group(1).rstrip("/").rsplit("/", 1)[-1]
+        page = page_key_from_loc(loc.group(1))
         new = (updates or {}).get(page)
         if not new or new == lm.group(1) or lm.group(1) >= new:
             return block

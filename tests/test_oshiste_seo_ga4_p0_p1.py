@@ -1,10 +1,12 @@
 """오시스테 SEO·GA4 P0·P1 (유키 요청 · 2026-12-27) 회귀 검증.
 
-- P0-1: /(index.html) 의 안내용 title·description → 검색 클릭용 KO 문구, canonical 은 idol-stay.html 유지.
+- P0-1: /(index.html) 의 안내용 title·description → 검색 클릭용 KO 문구.
+        2026-12-28 GSC 중복 canonical 정리: 홈 canonical 을 Google 선택인 https://oshiste.com/ 로 통일
+        (index.html·idol-stay.html 둘 다 canonical=/, ‑ja 스텁에 대한 hreflang ja 없음).
 - P0-2: / → idol-stay.html 리다이렉트가 쿼리(UTM)와 해시를 유지(location.search·location.hash).
         JA 진입 스텁 5장도 해시 유지, 스텁에는 GA4 태그 없음.
 - P1: gtag 로더가 있는 공개 페이지 전부 + 템플릿에 assets/ga4-events.js 1회 · page_view(site_language) ·
-      venues.html hreflang 3줄 · ga4-events.js 맞춤 이벤트 8종 · team-card.js 의 team_popup_open 이벤트.
+      venues.html hreflang ko/x-default 2줄 · ga4-events.js 맞춤 이벤트 8종 · team-card.js 의 team_popup_open 이벤트.
 
 런타임 동작(이벤트 분류·리다이렉트 목적지)은 tests/test_oshiste_ga4_events.cjs 가 본다.
 표준 라이브러리만 쓴다(네트워크·브라우저 없음).
@@ -82,14 +84,16 @@ class IndexP0Tests(unittest.TestCase):
         self.assertEqual(meta(self.head, "property", "og:description"), self.desc)
         self.assertEqual(meta(self.head, "name", "twitter:description"), self.desc)
 
-    def test_canonical_stays_on_idol_stay_and_hreflang_matches(self):
-        # / 는 리다이렉트 진입점 — canonical 은 본문 페이지 idol-stay.html 하나로 모은다
-        self.assertIn('<link rel="canonical" href="%sidol-stay.html">' % BASE, self.head)
-        self.assertIn('<link rel="alternate" hreflang="ko" href="%sidol-stay.html">' % BASE, self.head)
-        self.assertIn('<link rel="alternate" hreflang="x-default" href="%sidol-stay.html">' % BASE, self.head)
-        self.assertIn('<link rel="alternate" hreflang="ja" href="%sindex-ja.html">' % BASE, self.head)
-        # idol-stay.html 자신도 같은 canonical 을 선언한다(충돌 없음)
-        self.assertIn('<link rel="canonical" href="%sidol-stay.html">' % BASE, head_of(read("idol-stay.html")))
+    def test_canonical_is_root_and_hreflang_matches(self):
+        # 2026-12-28 GSC 중복 canonical 정리 — Google 이 루트 / 를 표준으로 선택한 것에 맞춰
+        # index.html·idol-stay.html 모두 canonical = https://oshiste.com/ (루트).
+        self.assertIn('<link rel="canonical" href="%s">' % BASE, self.head)
+        self.assertIn('<link rel="alternate" hreflang="ko" href="%s">' % BASE, self.head)
+        self.assertIn('<link rel="alternate" hreflang="x-default" href="%s">' % BASE, self.head)
+        # ‑ja 리다이렉트 스텁을 지목하는 hreflang ja 는 두지 않는다
+        self.assertNotIn('hreflang="ja"', self.head)
+        # idol-stay.html 도 같은 루트 canonical 을 선언한다(충돌 없음)
+        self.assertIn('<link rel="canonical" href="%s">' % BASE, head_of(read("idol-stay.html")))
 
     def test_index_jsonld_matches_title_and_description(self):
         doc = json.loads(LD_RE.findall(self.html)[0])
@@ -116,14 +120,16 @@ class IndexP0Tests(unittest.TestCase):
 
 
 class VenuesHreflangTests(unittest.TestCase):
-    def test_venues_head_has_three_hreflang_lines(self):
+    def test_venues_head_has_ko_self_hreflang_without_ja_stub(self):
         head = head_of(read("venues.html"))
         self.assertIn('<link rel="alternate" hreflang="ko" href="%svenues.html">' % BASE, head)
-        self.assertIn('<link rel="alternate" hreflang="ja" href="%svenues-ja.html">' % BASE, head)
         self.assertIn('<link rel="alternate" hreflang="x-default" href="%svenues.html">' % BASE, head)
-        # 상대 페이지(venues-ja.html)는 자기 URL 을 canonical·og:url 로 가진다
+        self.assertNotIn('hreflang="ja"', head)  # venues-ja.html 리다이렉트 스텁은 색인 대체가 아님
+        # 스텁(venues-ja.html)은 자기 URL 이 아니라 도착 KO 페이지를 canonical 로 가진다(og:url 은 자기 URL)
         ja = read("venues-ja.html")
-        self.assertIn('<link rel="canonical" href="%svenues-ja.html">' % BASE, ja)
+        self.assertIn('<link rel="canonical" href="%svenues.html">' % BASE, ja)
+        self.assertIn('<meta property="og:url" content="%svenues-ja.html">' % BASE, ja)
+        self.assertNotIn("hreflang", ja)
 
 
 class Ga4EventWiringTests(unittest.TestCase):

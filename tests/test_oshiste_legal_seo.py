@@ -22,10 +22,12 @@ PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "bo
                 "osaka-artist.html", "osaka-oshi.html",
                 "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html", "amemura-beyond.html",
                 "osaka-today.html")
-# sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 페이지 5장 (osaka-today-ja 는 기존부터 있던 것).
+# sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 스텁 6장 — robots 에서는 크롤러( X 카드)를 허용하지만,
+# 2026-12-28 GSC 중복 canonical 정리 뒤로는 색인 대상이 아니라 sitemap 에 넣지 않는다.
 JA_ENTRY_PAGES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html",
                   "ranking-ja.html")
-SITEMAP_PAGES = PUBLIC_PAGES + JA_ENTRY_PAGES
+# 2026-12-28 이후 sitemap: 홈은 루트 URL(""), 본문 페이지 idol-stay.html 은 중복이라 뺐다.
+SITEMAP_PAGES = ("",) + tuple(p for p in PUBLIC_PAGES if p != "idol-stay.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -192,7 +194,8 @@ class HeadMetaTests(unittest.TestCase):
         page = page or name
         head = head_of(read(name))
         self.assertIn('<meta name="robots" content="index,follow">', head, name)
-        self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, page), head, name)
+        canonical = BASE if page == "idol-stay.html" else BASE + page
+        self.assertIn('<link rel="canonical" href="%s">' % canonical, head, name)
         self.assertIn('<meta property="og:url" content="%s%s">' % (BASE, page), head, name)
         self.assertIn('<meta property="og:type" content="website">', head, name)
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', head, name)
@@ -285,7 +288,9 @@ class RobotsSitemapTests(unittest.TestCase):
         html = read("index.html")
         head = head_of(html)
         self.assertIn('<meta http-equiv="refresh" content="0; url=idol-stay.html">', head)
-        self.assertIn('<link rel="canonical" href="%sidol-stay.html">' % BASE, head)
+        # 2026-12-28 GSC 중복 canonical 정리 — Google  선택인 루트 / 가 canonical
+        self.assertIn('<link rel="canonical" href="%s">' % BASE, head)
+        self.assertNotIn('hreflang="ja"', head)
         self.assertIn('<meta name="robots" content="index,follow">', head)
         self.assertIn('href="idol-stay.html" lang="ko"', html)
         self.assertIn('href="idol-stay.html" lang="ja"', html)
@@ -323,6 +328,9 @@ class RobotsSitemapTests(unittest.TestCase):
         locs = [u.findtext("sm:loc", namespaces=NS) for u in urls]
         self.assertEqual(len(locs), len(SITEMAP_PAGES))
         self.assertEqual(locs, [BASE + page for page in SITEMAP_PAGES])
+        # ‑ja 스텁은 sitemap 에 없다
+        for name in JA_ENTRY_PAGES:
+            self.assertNotIn(BASE + name, locs, name)
         # lastmod 는 sync_idol_stay.py 가 데이터·페이지 변경에 맞춰 자동으로 올린다(고정 날짜 하드코딩 금지).
         # 날짜 형식은 YYYY-MM-DD, 하한은 SEO 최적화 배포일, 상한은 오늘(JST).
         today_jst = datetime.datetime.now(

@@ -764,14 +764,15 @@ def _footer_html() -> str:
 
 def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
     page_url = BASE_URL + esc(page["file"])
-    # 오늘 랜딩(osaka-today.html)은 일본어 전용 OGP 진입 페이지(osaka-today-ja.html)와 hreflang 상호 연결.
+    # 오늘 랜딩(osaka-today.html)은 일본어 OGP 진입 스텁(osaka-today-ja.html)으로 이동하지만,
+    # 2026-12-28 GSC 중복 canonical 정리: 스텁은 색인 대상이 아니라 KO 원본으로 canonical을 모은다.
+    # 그래서 KO 쪽 hreflang ja(스텁 지목)는 뺐다 — 실본문 일본어 페이지(P0-3)가 생기면 다시 연결한다.
     hreflang = ""
     if page["file"] == "osaka-today.html":
         hreflang = (
             '  <link rel="alternate" hreflang="ko" href="%sosaka-today.html">\n'
-            '  <link rel="alternate" hreflang="ja" href="%sosaka-today-ja.html">\n'
             '  <link rel="alternate" hreflang="x-default" href="%sosaka-today.html">\n'
-        ) % (BASE_URL, BASE_URL, BASE_URL)
+        ) % (BASE_URL, BASE_URL)
     return (
         '<!DOCTYPE html>\n'
         '<html lang="ko" data-lang="ko">\n'
@@ -1366,13 +1367,16 @@ def build_all(events: list, today: datetime.date, now=None,
     return docs
 
 
-# 일본어 전용 OGP 진입 페이지 목록 — 파일 · 도착(한국어) 페이지 · hreflang 상대 · 제목 · 설명 · 본문 링크 라벨.
+# 일본어 전용 OGP 진입 페이지 목록 — 파일 · 도착(한국어) 페이지 · canonical(도착 페이지) · 제목 · 설명 · 본문 링크 라벨.
 # (osaka-today-ja.html 은 오늘 이벤트가 있을 때만 build_ja_entry 가 만들고, 아래 4장은 항상 build_ja_entries 가 만든다.)
+# canonical: 2026-12-28 GSC 중복 canonical 경고 뒤 — JS 리다이렉트 스텁은 색인할 별도 페이지가 아니라
+# 도착(한국어) 페이지의 중복이므로, canonical 을 도착 페이지의 canonical URL 로 모은다(og:url 은 자기 URL 유지 — X 카드용).
 JA_ENTRY_PAGES = (
     {
         "file": "idol-stay-ja.html",
         "target": "idol-stay.html",
         "ko_file": "idol-stay.html",
+        "canonical": "https://oshiste.com/",
         "title": "推しステ · アイドル公演日程 × ライブ周辺のおすすめ宿",
         "desc": "K-POP・アイドル・地下アイドル・推し活の公演日程を1ページでチェック。会場周辺のおすすめ宿の空室と一緒に探せます。",
         "cta": "公演日程・おすすめ宿を見る →",
@@ -1381,6 +1385,7 @@ JA_ENTRY_PAGES = (
         "file": "rookies-ja.html",
         "target": "rookies.html",
         "ko_file": "rookies.html",
+        "canonical": "https://oshiste.com/rookies.html",
         "title": "推しステ · 今月の新人アイドル公演",
         "desc": "今月・来月にデビュー・新メンバー加入・再始動した新人アイドルの公演日程をまとめてチェック。会場とアクセスも一緒に確認できます。",
         "cta": "今月の新人公演を見る →",
@@ -1389,6 +1394,7 @@ JA_ENTRY_PAGES = (
         "file": "venues-ja.html",
         "target": "venues.html",
         "ko_file": "venues.html",
+        "canonical": "https://oshiste.com/venues.html",
         "title": "推しステ · 会場ガイド（ライブハウス・ホール）",
         "desc": "大阪・東京の地下アイドルのライブハウスやホールのアクセス・最寄り駅・コインロッカー・ドリンク代を公式情報でまとめた会場ガイド。",
         "cta": "会場ガイドを見る →",
@@ -1397,6 +1403,7 @@ JA_ENTRY_PAGES = (
         "file": "index-ja.html",
         "target": "idol-stay.html",
         "ko_file": "idol-stay.html",
+        "canonical": "https://oshiste.com/",
         "title": "推しステ（オシステ） — アイドル公演日程 × おすすめ宿",
         "desc": "アイドル・K-POP・地下アイドルの公演日程と、ライブ会場周辺のおすすめ宿をまとめてチェック。推しステの公演スケジュールへ。",
         "cta": "推しステ 公演スケジュールを見る →",
@@ -1404,7 +1411,8 @@ JA_ENTRY_PAGES = (
 )
 
 
-def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: str, cta: str) -> str:
+def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: str, cta: str,
+                   canonical: str = None) -> str:
     """일본어 전용 OGP 진입 페이지 1장 — <head>·OG/Twitter 메타·본문 전부 일본어(한글 0건).
 
     - og:image 는 일본어 전용 카드 assets/og-image-ja.png, og:locale=ja_JP.
@@ -1412,15 +1420,17 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
       있으면 그대로 들고 가고 lang=ja 만 붙인다. 표시 언어를 ja 로 저장하므로 이후 다른 페이지에서도 일본어가 유지된다.
     - 이동은 JS(window.location.replace) + 본문 링크로만 한다. <meta http-equiv="refresh"> 는 쓰지 않는다 —
       X 카드 크롤러가 meta refresh 를 따라가 한국어 도착 페이지에서 끝나면 일본어 카드가 빠진다.
-    - robots noindex / 다른 페이지를 가리키는 canonical 도 두지 않는다(자기 URL 을 canonical·og:url 로).
-    - hreflang 으로 한국어 원본 페이지와 상호 연결한다.
+    - robots noindex 는 두지 않는다(X 카드). 대신 2026-12-28 GSC '중복 페이지, Google에서 사용자와 다른 표준을 선택함' 대응으로
+      canonical 을 도착(한국어) 페이지의 canonical URL 로 둔다 — 스텁은 별도 색인 대상이 아니라 도착 페이지의 중복이다.
+      og:url 은 자기 URL 그대로 둔다(X 카드·공유용). hreflang 은 두지 않는다(canonical 이 다른 페이지라 언어 대체가 아님).
     """
     url = BASE_URL + file_name
     ko_url = BASE_URL + ko_file
+    canon = canonical or ko_url
     t = esc(title)
     d = esc(desc)
     alt = esc(JA_ENTRY_ALT)
-    # T-375: JA 진입 스텁도 기본 구조화 데이터(WebPage · inLanguage=ja)를 가진다.
+    # T-375: JA 진입 스텁也与 기본 구조화 데이터(WebPage · inLanguage=ja)를 가진다.
     # (전에는 JSON-LD 없음 → 검색·크롤러가 일본어 페이지 언어를 알 수 없었음)
     ja_ld = _jsonld_script({
         "@context": "https://schema.org",
@@ -1442,9 +1452,6 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '  <title>%s</title>\n'
         '  <meta name="description" content="%s">\n'
         '  <link rel="canonical" href="%s">\n'
-        '  <link rel="alternate" hreflang="ja" href="%s">\n'
-        '  <link rel="alternate" hreflang="ko" href="%s">\n'
-        '  <link rel="alternate" hreflang="x-default" href="%s">\n'
         '  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">\n'
         '  <link rel="manifest" href="manifest.webmanifest">\n'
         '  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">\n'
@@ -1496,7 +1503,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '</body>\n'
         '</html>\n'
     ) % (
-        t, d, url, url, ko_url, ko_url, url, t, d, OG_IMAGE_JA, alt,
+        t, d, canon, url, t, d, OG_IMAGE_JA, alt,
         esc(JA_ENTRY_SITE_NAME), t, d, OG_IMAGE_JA, alt, ja_ld, esc(target), t, d, esc(target), esc(cta),
     )
     return html_text
@@ -1506,7 +1513,8 @@ def build_ja_entries(events: list = None, today: datetime.date = None) -> dict:
     """日本語専用 OGP 入口ページ 4 枚(idol-stay-ja · rookies-ja · venues-ja · index-ja) → {파일: HTML}."""
     return {
         spec["file"]: _ja_entry_html(spec["file"], spec["target"], spec["ko_file"],
-                                     spec["title"], spec["desc"], spec["cta"])
+                                     spec["title"], spec["desc"], spec["cta"],
+                                     canonical=spec.get("canonical"))
         for spec in JA_ENTRY_PAGES
     }
 
@@ -1530,7 +1538,8 @@ def build_ja_entry(events: list, today: datetime.date) -> str:
     if not filter_events(events, TODAY_PAGE, today):
         return ""
     return _ja_entry_html(JA_ENTRY_FILE, "osaka-today.html", "osaka-today.html",
-                          JA_ENTRY_TITLE, JA_ENTRY_DESC, "今日の大阪アイドル公演日程を見る →")
+                          JA_ENTRY_TITLE, JA_ENTRY_DESC, "今日の大阪アイドル公演日程を見る →",
+                          canonical=BASE_URL + "osaka-today.html")
 
 
 def main(argv=None) -> int:

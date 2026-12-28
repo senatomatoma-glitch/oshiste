@@ -5,7 +5,9 @@
 ⑤ 추천 숙소 직링크(nook-direct) airbnb.jp 분기
 ⑥ 공연 카드 𝕏 공유 버튼(+ @oshiste_jp 멘션 · ?event=<id> 링크) · planner.js @oshiste_jp 멘션
 ⑦ 0건 메뉴(게시판·굿즈·공동구매·오시 게시판) 상단 메뉴 맨 뒤로
-⑨ hreflang(ja/ko) 상호 연결 + sitemap.xml 에 osaka-today-ja · 새 ‑ja URL 등록
+⑨ 2026-12-28 GSC 중복 canonical 정리: ‑ja.html 은 JS 리다이렉트 스텁이라 sitemap 에서 빼고,
+  canonical 은 도착 KO 페이지로 모으며, KO 페이지 hreflang ja(스텁 지목)는 두지 않는다.
+  ・홈은 https://oshiste.com/ (Google 선택 canonical) 하나로 통일.
 
 표준 라이브러리만 쓴다(네트워크·브라우저 없음).
 """
@@ -51,8 +53,15 @@ KO_WITH_JA = {
     "rookies.html": "rookies-ja.html",
     "index.html": "index-ja.html",
 }
-# index.html 은 canonical 이 idol-stay.html — hreflang ko/x-default 도 idol-stay.html 을 가리킨다.
-KO_HREFLANG_SELF = {"index.html": "idol-stay.html"}
+# index.html·idol-stay.html 은 canonical 이 루트 https://oshiste.com/ — hreflang ko/x-default 도 루트.
+# 2026-12-28 GSC 중복 canonical 정리로 ‑ja 스텁은 canonical을 도착 KO 페이지로 모은다(자기 URL canonical 아님).
+JA_CANONICAL = {
+    "osaka-today-ja.html": BASE + "osaka-today.html",
+    "idol-stay-ja.html": BASE,
+    "rookies-ja.html": BASE + "rookies.html",
+    "venues-ja.html": BASE + "venues.html",
+    "index-ja.html": BASE,
+}
 
 
 def read(name: str) -> str:
@@ -93,8 +102,10 @@ class JaOgpEntryPagesTests(unittest.TestCase):
             self.assertNotIn("assets/og-image.png", text, name)
             self.assertNotIn("http-equiv", head, name)
             self.assertNotIn("refresh", text, name)
-            # 자기 URL canonical · noindex 없음
-            self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, name), head)
+            # canonical 은 자기 URL 이 아니라 도착 KO 페이지(의 canonical URL)를 가리킨다 · noindex 없음
+            self.assertIn('<link rel="canonical" href="%s">' % JA_CANONICAL[name], head, name)
+            self.assertNotIn('<link rel="canonical" href="%s%s">' % (BASE, name), head, name)
+            self.assertNotIn("hreflang", head, name)
             self.assertIsNone(meta(head, "name", "robots"), name)
             self.assertNotIn("noindex", text, name)
             # 日本語に切り替えてから 〈도착 페이지〉?…&lang=ja 로 이동한다(쿼리 보존)
@@ -105,22 +116,20 @@ class JaOgpEntryPagesTests(unittest.TestCase):
             self.assertIn('<script src="assets/lang-detect.js?v=20261226"></script>', head, name)
             self.assertIn('<link rel="manifest" href="manifest.webmanifest">', head, name)
 
-    def test_ja_entry_pages_cross_link_ko_and_self_with_hreflang(self):
-        for name, (target, _title) in JA_ENTRIES.items():
+    def test_ja_entry_canonical_points_to_ko_target_without_hreflang(self):
+        # JS 리다이렉트 스텁은 색인할 별도 페이지가 아니라 도착 KO 페이지의 중복이다 —
+        # canonical 을 도착 KO 페이지로 모으고, hreflang(ja=자기 자신)은 두지 않는다.
+        for name, (_target, _title) in JA_ENTRIES.items():
             head = head_of(read(name))
-            self.assertIn('<link rel="alternate" hreflang="ja" href="%s%s">' % (BASE, name), head, name)
-            # ko 상대: 도착 페이지(단 index-ja 의 ko 는 idol-stay.html — index.html canonical 과 동일)
-            ko_page = "idol-stay.html" if name == "index-ja.html" else target
-            self.assertIn('<link rel="alternate" hreflang="ko" href="%s%s">' % (BASE, ko_page), head, name)
-            self.assertIn('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, ko_page), head, name)
+            self.assertIn('<link rel="canonical" href="%s">' % JA_CANONICAL[name], head, name)
+            self.assertNotIn("hreflang", head, name)
 
-    def test_ko_pages_link_back_to_their_ja_entry(self):
-        for ko, ja in KO_WITH_JA.items():
+    def test_ko_pages_do_not_point_hreflang_at_ja_stubs(self):
+        for ko in KO_WITH_JA:
             head = head_of(read(ko))
-            self_ko = KO_HREFLANG_SELF.get(ko, ko)
-            self.assertIn('<link rel="alternate" hreflang="ja" href="%s%s">' % (BASE, ja), head, ko)
-            self.assertIn('<link rel="alternate" hreflang="ko" href="%s%s">' % (BASE, self_ko), head, ko)
-            self.assertIn('<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, self_ko), head, ko)
+            self.assertNotIn('hreflang="ja"', head, ko)
+            canonical = BASE if ko in ("index.html", "idol-stay.html") else BASE + ko
+            self.assertIn('<link rel="canonical" href="%s">' % canonical, head, ko)
 
     def test_ja_entry_generator_matches_checked_in_files(self):
         docs = landing.build_ja_entries()
@@ -136,7 +145,7 @@ class JaOgpEntryPagesTests(unittest.TestCase):
 
 
 class SitemapRobotsHreflangTests(unittest.TestCase):
-    def test_sitemap_lists_ja_entry_urls_with_hreflang_alternates(self):
+    def test_sitemap_excludes_ja_stubs_and_lists_root_home(self):
         root = ET.fromstring(read("sitemap.xml"))
         urls = root.findall("sm:url", NS)
         by_loc = {}
@@ -144,18 +153,19 @@ class SitemapRobotsHreflangTests(unittest.TestCase):
             loc = u.findtext("sm:loc", namespaces=NS)
             links = {l.get("hreflang"): l.get("href") for l in u.findall("xhtml:link", NS)}
             by_loc[loc] = links
+        # 리다이렉트 스텁(‑ja.html)은 sitemap 에서 뺄 것 — 색인 대상 페이지가 아니다
         for name in JA_ENTRIES:
-            loc = BASE + name
-            self.assertIn(loc, by_loc, name)
-            self.assertEqual(by_loc[loc].get("ja"), loc, name)
-        for ko, ja in KO_WITH_JA.items():
-            if ko == "index.html":
-                continue  # index.html 은 사이트맵에 넣지 않는다(리다이렉트 루트) — index-ja 의 ko 상대는 idol-stay.html
-            loc = BASE + ko
-            self.assertIn(loc, by_loc, ko)
-            self.assertEqual(by_loc[loc].get("ja"), BASE + ja, ko)
-        # venues.html 도 sitemap 에서 venues-ja.html 과 상호 연결(파일 자체는 병렬 작업 보호로 미수정)
-        self.assertEqual(by_loc[BASE + "venues.html"].get("ja"), BASE + "venues-ja.html")
+            self.assertNotIn(BASE + name, by_loc, name)
+            self.assertNotIn("ranking-ja.html", " ".join(by_loc), name)
+        # 홈은 Google 선택 canonical 인 루트 URL 하나로 등록
+        self.assertIn(BASE, by_loc)
+        self.assertEqual(by_loc[BASE].get("ko"), BASE)
+        self.assertEqual(by_loc[BASE].get("x-default"), BASE)
+        self.assertNotIn(BASE + "idol-stay.html", by_loc)
+        # sitemap 어디에도 ‑ja 스텁을 가리키는 hreflang 은 없다
+        for loc, links in by_loc.items():
+            self.assertNotIn("ja", links, loc)
+            self.assertNotIn("-ja.html", " ".join(str(v) for v in links.values()), loc)
 
     def test_robots_allows_every_ja_entry_page(self):
         robots = read("robots.txt")

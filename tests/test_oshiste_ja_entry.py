@@ -115,10 +115,13 @@ class JaEntryHeadTests(unittest.TestCase):
         self.assertIn('id="lang-toggle"', today)
         self.assertIn('<script src="assets/lang-detect.js?v=20261226"></script>', today)
 
-    def test_entry_has_no_robots_directives_and_canonical_to_itself(self):
-        # X 카드 크롤러를 막는 단서(noindex · 다른 URL 을 가리키는 canonical)를 두지 않는다
+    def test_entry_has_no_robots_directives_and_canonical_to_ko_target(self):
+        # X 카드 크롤러를 막는 단서(noindex)는 두지 않는다.
+        # 2026-12-28 GSC 중복 canonical 경고 뒤 — JS 리다이렉트 스텁은 도착 KO 페이지의 중복이므로
+        # canonical 은 도착 페이지(osaka-today.html)로 모으고, hreflang 은 두지 않는다.
         self.assertIsNone(meta(self.head, "name", "robots"))
-        self.assertIn('<link rel="canonical" href="%s%s">' % (BASE, JA_FILE), self.head)
+        self.assertIn('<link rel="canonical" href="%sosaka-today.html">' % BASE, self.head)
+        self.assertNotIn("hreflang", self.head)
         self.assertNotIn("noindex", self.text)
 
     def test_manifest_and_icon_links(self):

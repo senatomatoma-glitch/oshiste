@@ -864,11 +864,12 @@ def _footer_html() -> str:
 
 def _head_html(jsonld_script: str) -> str:
     page_url = BASE_URL + PAGE_FILE
+    # 2026-12-28 GSC 중복 canonical 정리 — 일본어 OGP 스텁(rookies-ja.html)은 색인 대상이 아니라
+    # KO 원본으로 canonical을 모으므로, KO 쪽 hreflang ja(스텁 지목)는 두지 않는다.
     hreflang = (
         '  <link rel="alternate" hreflang="ko" href="%srookies.html">\n'
-        '  <link rel="alternate" hreflang="ja" href="%srookies-ja.html">\n'
         '  <link rel="alternate" hreflang="x-default" href="%srookies.html">\n'
-    ) % (BASE_URL, BASE_URL, BASE_URL)
+    ) % (BASE_URL, BASE_URL)
     return (
         '<!DOCTYPE html>\n'
         '<html lang="ko" data-lang="ko">\n'
