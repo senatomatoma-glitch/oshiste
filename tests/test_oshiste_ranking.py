@@ -66,7 +66,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-28 새 소스 병합으로 memberProfiles 233명 증가: 6,854→7,087 → 7,104)
         # (2026-12-28 아카네 전수 QA 별칭 병합 8팀: 같은 팀의 별칭 프로필에 중복돼 있던 memberProfiles 32명을
         #  정본 프로필로 합쳐 7,104→7,072. 수집된 멤버 랭킹(6,439명)은 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7072)
+        # (2026-12-28 T-398 lit.link 멤버 파싱: MYUZAI 6명 · 推さめなら推させてみようホトトギス 4명 = +10 → 7,082.
+        #  팔로워 미수집 멤버라 collected 6,216 · ratio 0.8777 로만 반영.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7082)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
