@@ -784,11 +784,13 @@ class RankingPageTests(unittest.TestCase):
                        'data-rk-tier="all"', 'data-rk-tier="major"', 'data-rk-tier="underground"',
                        'aria-pressed="true"', 'class="rk-tier-chips"', 'class="rk-tier-note"'):
             self.assertIn(needle, self.html, needle)
-        # 상단 안내는 가짜 샘플 문구가 아니라 사실 표기(집계 중 · 기준 시각은 JS 가 데이터에서 채운다)
+        # 상단 안내는 가짜 샘플 문구가 아니라 사실 표기(집계 완료 · 기준 시각과 게재 인원은 JS 가 데이터에서 채운다)
         self.assertNotIn("샘플 데이터", self.html)
         self.assertNotIn("실제 수치가 아닙니다", self.html)
-        self.assertIn("📊 집계 중 · 팔로워 수는 수집 시점 기준", self.html)
-        self.assertIn("📊 集計中・フォロワー数は収集時点基準", self.html)
+        self.assertIn("📊 집계 완료 · 팔로워 수는 집계 시점 기준", self.html)
+        self.assertIn("📊 集計済み・フォロワー数は集計時点基準", self.html)
+        self.assertNotIn("집계 중", self.html)
+        self.assertNotIn("集計中", self.html)
         # 기준 시각은 YYYY-MM-DD HH:MM JST 형식으로 상단에 고정 표기
         self.assertIn("집계 시점: 2026-12-28 05:16 JST", self.html)
         self.assertIn("集計時点: 2026-12-28 05:16 JST", self.html)
@@ -893,9 +895,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261228a">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228a">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261228a" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261228b" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
@@ -910,7 +912,9 @@ class RankingPageTests(unittest.TestCase):
                        # 기준 시각 고정 표기 · 7일 이상 오래됨 배지
                        "checkedAtLabel", "rk-stale-badge", "STALE_DAYS = 7", "isStale",
                        # 수집 커버리지 사실 표기
-                       "coverage", "ranking-status-banner", "statusDone",
+                       "coverage", "ranking-status-banner", "statusDone", "uniqueMembers",
+                       # 배너는 카드와 같은 게재 인원(uniqueMembers) · 진행 중 문구 없음
+                       "集計済み", "人掲載", "집계 완료", "명 게재",
                        # null/paused 계정 제외(0 으로 바꾸지 않음) · 상태값 확장
                        "followers === null", "protected", "suspended", "not_found",
                        # 전체 / 메이저 / 지하 필터 — 두 탭 공통, 필터 결과 기준 재랭킹
@@ -923,6 +927,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('suffix: "만"', self.js)
         self.assertIn('suffix: "万"', self.js)
         self.assertIn('(lang === "ja" ? "万" : "만")', self.js)
+        # 배너에서 게재 인원 외의 수집 원본 수 표기와 '수집 중' 문구는 사라졌다
+        for gone in ("収集中", "収集完了", "수집 완료", "수집 중", "수집이 진행 중"):
+            self.assertNotIn(gone, self.js, gone)
         # 외부 링크는 새 탭 + noopener, HTML 은 escape
         self.assertIn("function esc(", self.js)
         self.assertNotIn("innerHTML = state", self.js)

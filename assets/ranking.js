@@ -32,13 +32,13 @@
       noMembers: "검색 조건에 맞는 멤버가 없어요.",
       noTeams: "아직 집계된 그룹이 없어요.",
       asof: function (d) { return "집계 시점: " + d + " · X 팔로워 수는 수집 시점 기준"; },
-      status: function (label, collected, total) {
-        return "📊 " + label + " 기준 · 일부 집계 (" + exactNumber(collected) + "/" + exactNumber(total) + "명 수집 완료) · 수집이 진행 중이라 순위는 바뀔 수 있어요.";
+      status: function (label, shown) {
+        return "📊 " + label + " 기준 · 집계 완료 (" + exactNumber(shown) + "명 게재)";
       },
-      statusDone: function (label, collected, total) {
-        return "📊 " + label + " 기준 · 전체 집계 (" + exactNumber(collected) + "/" + exactNumber(total) + "명 수집 완료)";
+      statusDone: function (label, shown) {
+        return "📊 " + label + " 기준 · 집계 완료 (" + exactNumber(shown) + "명 게재)";
       },
-      sample: "🧪 샘플 데이터 — 수집 중 · 지금 보이는 팔로워 수는 실제 수치가 아닙니다. 실제 수집이 끝나면 교체됩니다.",
+      sample: "🧪 샘플 데이터 — 지금 보이는 팔로워 수는 실제 수치가 아닙니다. 실제 집계가 끝나면 교체됩니다.",
       stale: "오래됨",
       teamLinkAria: function (team) { return team + " 공연·숙소 보기"; },
       handleAria: function (name) { return name + " X 프로필"; },
@@ -77,13 +77,13 @@
       noMembers: "検索条件に合うメンバーがいません。",
       noTeams: "まだ集計されたグループがいません。",
       asof: function (d) { return "集計時点: " + d + "・Xフォロワー数は収集時点基準"; },
-      status: function (label, collected, total) {
-        return "📊 " + label + " 時点・一部集計（" + exactNumber(total) + "人中" + exactNumber(collected) + "人収集完了）・収集中のため順位は変わる場合があります。";
+      status: function (label, shown) {
+        return "📊 " + label + " 時点・集計済み（" + exactNumber(shown) + "人掲載）";
       },
-      statusDone: function (label, collected, total) {
-        return "📊 " + label + " 時点・全体集計（" + exactNumber(total) + "人中" + exactNumber(collected) + "人収集完了）";
+      statusDone: function (label, shown) {
+        return "📊 " + label + " 時点・集計済み（" + exactNumber(shown) + "人掲載）";
       },
-      sample: "🧪 サンプルデータ — 収集中・表示中のフォロワー数は実際の数値ではありません。収集完了後に差し替わります。",
+      sample: "🧪 サンプルデータ — 表示中のフォロワー数は実際の数値ではありません。実際の集計後に差し替わります。",
       stale: "更新が古い",
       teamLinkAria: function (team) { return team + " の公演・宿を見る"; },
       handleAria: function (name) { return name + " のXプロフィール"; },
@@ -245,7 +245,9 @@
     if (asof) asof.textContent = T.asof(label);
     var stale = byId("rk-stale-badge");
     if (stale) stale.hidden = !isStale(doc.checkedAtLatest || doc.checkedAt, Date.now());
-    // 상단 상태 안내 — 사실만: 기준 시각(YYYY-MM-DD HH:MM JST) · 수집 커버리지
+    // 상단 상태 안내 — 사실만: 기준 시각(YYYY-MM-DD HH:MM JST) · 실제 게재 인원(uniqueMembers = 카드의 '등재 멤버')
+    // 수집 원본 수(collected: 중복·제외 포함)나 전체 프로필 수(totalMembers)는 카드 인원과 달라 보여
+    // 버그처럼 보이므로 배너에는 쓰지 않는다. 진행 중 문구 없이 짧게 1~2줄로 끝낸다.
     var banner = byId("ranking-status-banner");
     if (banner) {
       if (doc.isSample) {
@@ -253,11 +255,10 @@
       } else {
         var cov = doc.coverage || {};
         var counts = doc.counts || {};
-        var collected = (cov.collected !== undefined && cov.collected !== null) ? cov.collected : (counts.collected || 0);
-        var total = (cov.totalMembers !== undefined && cov.totalMembers !== null) ? cov.totalMembers : (counts.totalMembers || 0);
-        banner.textContent = (total > 0 && Number(collected) >= Number(total))
-          ? T.statusDone(label, collected, total)
-          : T.status(label, collected, total);
+        var shown = (cov.uniqueMembers !== undefined && cov.uniqueMembers !== null)
+          ? cov.uniqueMembers
+          : ((counts.members !== undefined && counts.members !== null) ? counts.members : (doc.members || []).length);
+        banner.textContent = T.statusDone(label, Number(shown) || 0);
       }
     }
     var resM = byId("rk-member-result");
