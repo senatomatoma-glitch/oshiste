@@ -70,6 +70,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  팔로워 미수집 멤버라 collected 6,216 · ratio 0.8777 로만 반영.)
         # (2026-12-28 T-397 유키 95팀 병합: 확실한 멤버 48명(21팀) 추가 → 7,130 · ratio 0.8718.
         #  보류(오연결 6·불확실 멤버 5·CleeeaN·アレキサンドライト·JiggyJade·K-pop 솔로 6)는 제외. 팔로워 미수집.)
+        # (2026-12-28 T-400 유키 신규 멤버 317명 팔로워 2차 병합: 성공 306명 반영 → 6,462명·1,267팀 · collected 6,522 ·
+        #  ratio 0.9147. protected 2 · not_found 9 는 상태값만 보존.)
         self.assertEqual(doc["coverage"]["totalMembers"], 7130)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
@@ -83,12 +85,13 @@ class MemberFollowersDataTests(unittest.TestCase):
                                round(doc["coverage"]["collected"] / doc["coverage"]["totalMembers"], 4), places=4)
         # followers null 등 제외 건수는 상태별로만 기록(null 을 0으로 바꾸지 않는다)
         self.assertIsInstance(doc["coverage"]["excluded"], dict)
-        # 2026-12-28 10:18 JST 유키 전수 재수집(result_유키_2026-12-28.json, 6,796행) 반영
-        #   성공 6,216행 / 실패 86행(not_found 79 · suspended 7) / 예외 494행(protected 53 · no_handle 441)
+        # 2026-12-28 10:18 JST 유키 전수 재수집(result_유키_2026-12-28.json, 6,796행) + 13:08 JST T-400 신규 317행 반영
+        #   성공 6,522행 / 실패 95행(not_found 88 · suspended 7) / 예외 496행(protected 55 · no_handle 441)
+        #   (T-400: 성공 306 · protected 2 · not_found 9)
         self.assertEqual(doc["coverage"]["excluded"], {
-            "protected": 53, "no_handle": 441, "not_found": 79, "suspended": 7})
+            "protected": 55, "no_handle": 441, "not_found": 88, "suspended": 7})
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
-        self.assertEqual(doc["coverage"]["collected"], 6216)
+        self.assertEqual(doc["coverage"]["collected"], 6522)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -288,8 +291,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         # 신규 미존재 1명: 菫川みお(@RiMMiR_mio, 오전 196명 → not_found) — 랭킹에서 빠진다
         self.assertNotIn("rimmir_mio", ranked)
         self.assertNotIn("菫川みお", {m["name"] for m in self.members})
-        self.assertEqual(self.doc["coverage"]["excluded"].get("protected"), 53)  # 비공개 53명 상태값 보존
-        self.assertEqual(self.doc["coverage"]["excluded"].get("not_found"), 79)
+        self.assertEqual(self.doc["coverage"]["excluded"].get("protected"), 55)  # 비공개 55명 상태값 보존(53 + T-400 2)
+        self.assertEqual(self.doc["coverage"]["excluded"].get("not_found"), 88)   # 미존재 88명(79 + T-400 9)
         self.assertIsNone(self.doc["coverage"]["excluded"].get("no_profile_x"))
 
     def test_public_safety_clean(self):

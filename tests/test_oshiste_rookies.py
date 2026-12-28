@@ -361,8 +361,10 @@ class CheckedInFileTests(unittest.TestCase):
                         self.assertRegex(m["xUrl"], r"^https://(www\.)?(x|twitter)\.com/")
                         self.assertTrue(any(pm.get("xUrl") == m["xUrl"]
                                             for pm in (row.get("memberProfiles") or [])), m["xUrl"])
-                self.assertTrue(prof.get("members") or prof.get("photo") or prof.get("bioKo") or prof.get("bioJa"),
-                                e["id"])
+                # 공식 X(xUrl)만 확인된 팀(예: LEAP! — T-399 티켓 3사 출연진 보강 후 자동 동기화에서 링크만 추가)도
+                # teamProfile 로 표시할 검증값이 있는 것으로 본다.
+                self.assertTrue(prof.get("members") or prof.get("photo") or prof.get("bioKo") or prof.get("bioJa")
+                                or prof.get("xUrl"), e["id"])
             vid = e.get("video")
             if vid:
                 src = videos.get(e.get("teamKey"))
