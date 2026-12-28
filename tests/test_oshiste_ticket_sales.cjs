@@ -24,6 +24,14 @@ const cards = () => PAGE_ALL.match(/<article class="ticket[\s\S]*?<\/article>/g)
 function cardById(id) {
   return cards().find((b) => b.includes(`data-id="${id}"`)) || '';
 }
+// 2026-12-28 T-402: 판매 상태 배지는 생성 시각(JST) 기준으로 바뀐다(예: 12/28 19:00 일반 판매 개시 → upcoming→open,
+// 선행 추첨 17:59 마감 → open→closed). 시각이 지나면 깨지던 고정 문자열 대신 현재 시각 기준 기대 배지를 계산한다.
+function saleBadge(startIso, endIso) {
+  const t = Date.now();
+  const st = t < Date.parse(startIso) ? 'upcoming' : (t <= Date.parse(endIso) ? 'open' : 'closed');
+  const label = { open: ['판매 중', '受付中'], upcoming: ['예정', '開始前'], closed: ['마감', '終了'] }[st];
+  return `<span class="sale-badge ${st}" data-ko="${label[0]}" data-ja="${label[1]}">`;
+}
 
 test('모든 카드에 판매 1줄(sale-line)이 하나씩 · walkIn 칩이 데이터와 정확히 일치', () => {
   const list = cards();
@@ -58,10 +66,10 @@ test('dcandy13: 카드 1줄(선행·일반) + 상세 팝업 전체 일정·상�
   assert.ok(card.includes('class="sale-box" data-walkin="unknown"'));
   assert.ok(card.includes('data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程"'));
   assert.ok(card.includes('data-ko="선행 추첨" data-ja="先行抽選"'));
-  assert.ok(card.includes('class="sale-badge open" data-ko="판매 중" data-ja="受付中"'));
+  assert.ok(card.includes(saleBadge('2026-12-26T22:00:00+09:00', '2026-12-28T17:59:00+09:00')));
   assert.ok(card.includes('<span class="sale-row-time">2026/12/26 22:00 ~ 2026/12/28 17:59</span>'));
   assert.ok(card.includes('data-ko="일반 판매" data-ja="一般販売"'));
-  assert.ok(card.includes('class="sale-badge upcoming" data-ko="예정" data-ja="開始前"'));
+  assert.ok(card.includes(saleBadge('2026-12-28T19:00:00+09:00', '2027-01-14T18:00:00+09:00')));
   assert.ok(card.includes('<span class="sale-row-time">2026/12/28 19:00 ~ 2027/1/14 18:00</span>'));
   // 당일권(워크인) 행: 언급이 없으므로 '공식 확인 필요'
   assert.ok(card.includes('data-ko="당일권(워크인)" data-ja="当日券（当日入場）"'));

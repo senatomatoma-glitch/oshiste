@@ -390,16 +390,17 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,574팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,580팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
   // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
   // 2026-12-28 T-399 티켓 3사 출연진 보강(LivePocket オフィシャルリンク 공식 X 24팀): 1,551→1575팀 · X 1,493→1517
   // 2026-12-28 T-397 실사 반영: 月深乃絢 별칭 통합(-1팀) · 창민/태용 오연결 X 제거(-2 X) → 1574팀 · X 1514
-  assert.equal(keys.length, 1574);
-  assert.equal(SOCIAL.counts.x, 1514);
-  assert.equal(SOCIAL.counts.instagram, 795);
-  assert.equal(SOCIAL.counts.youtube, 801);
+  // 2026-12-28 T-402: テディアンドロイド(X·YouTube) · ジグソウ(X) · 月時雨に花束を(X·Instagram) · FUR(X·YouTube) · 蜈蚣(X) · ミスイ(X) = +6팀 → 1580팀 · X 1520 · IG 796 · YT 803
+  assert.equal(keys.length, 1580);
+  assert.equal(SOCIAL.counts.x, 1520);
+  assert.equal(SOCIAL.counts.instagram, 796);
+  assert.equal(SOCIAL.counts.youtube, 803);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);
@@ -409,4 +410,10 @@ test('데이터: team_social.json 은 1,574팀 · X/Instagram/YouTube 정규 URL
   }
   assert.ok(withAny > 900);
   assert.equal(SOCIAL.teams['moresisters'].x, 'https://x.com/moresisOfficial');
+  // 2026-12-28 T-402 — テディアンドロイド(공식 X·YouTube) · V계 밴드 5팀 공식 X
+  assert.equal(SOCIAL.teams['テディアンドロイド'].x, 'https://x.com/Teddy_Android');
+  assert.equal(SOCIAL.teams['テディアンドロイド'].youtube, 'https://www.youtube.com/@Teddy_Android');
+  for (const [key, url] of [['ジグソウ', 'https://x.com/jigsaw_offi'], ['月時雨に花束を', 'https://x.com/tksg_info'], ['fur', 'https://x.com/FUR_OFFICIAL_X'], ['蜈蚣', 'https://x.com/Status_Unknown4'], ['ミスイ', 'https://x.com/misui_official']]) {
+    assert.equal(SOCIAL.teams[key].x, url, key);
+  }
 });

@@ -3,10 +3,10 @@
  "generatedAt": "2026-12-28T13:07:06+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1574,
-  "x": 1514,
-  "instagram": 795,
-  "youtube": 801,
+  "teams": 1580,
+  "x": 1520,
+  "instagram": 796,
+  "youtube": 803,
   "mv": 659
  },
  "teams": {
@@ -19518,6 +19518,75 @@
     "x": "ticket:livepocket_official_link"
    },
    "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "テディアンドロイド": {
+   "name": "テディアンドロイド",
+   "x": "https://x.com/Teddy_Android",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@Teddy_Android",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
+  },
+  "ジグソウ": {
+   "name": "ジグソウ",
+   "x": "https://x.com/jigsaw_offi",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
+  },
+  "月時雨に花束を": {
+   "name": "月時雨に花束を",
+   "x": "https://x.com/tksg_info",
+   "instagram": "https://www.instagram.com/tksg_official/",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
+  },
+  "fur": {
+   "name": "FUR",
+   "x": "https://x.com/FUR_OFFICIAL_X",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@FUR_OFFICIAL",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
+  },
+  "蜈蚣": {
+   "name": "蜈蚣",
+   "x": "https://x.com/Status_Unknown4",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
+  },
+  "ミスイ": {
+   "name": "ミスイ",
+   "x": "https://x.com/misui_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-28T19:20:00+09:00"
   }
  }
 }

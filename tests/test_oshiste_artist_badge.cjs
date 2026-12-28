@@ -304,3 +304,36 @@ test('데이터: 2026-12-28 아카네 전수 QA 확인 필요 배치 — 메이�
     if (crow) assert.ok(!(crow.aliases || []).includes(alias), canon + ' 에 ' + alias + ' 별칭 없음');
   }
 });
+
+test('데이터: 2026-12-28 T-402 — テディアンドロイド(남성 7인조 아이돌) · V계 밴드 5팀 artist 분리', async () => {
+  const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
+  // テディアンドロイド — idol(地下) · nameKo '테디 안드로이드' · 멤버 7명 프로필/사진
+  const teddy = byName.get('テディアンドロイド');
+  assert.ok(teddy, 'テディアンドロイド in idol_teams.json');
+  assert.equal(teddy.category, 'underground');
+  assert.equal(teddy.target_type, 'idol');
+  assert.equal(teddy.gender, 'male');
+  assert.equal(teddy.nameKo, '테디 안드로이드');
+  assert.equal(teddy.links.x, 'https://x.com/Teddy_Android');
+  assert.equal(teddy.links.youtube, 'https://www.youtube.com/@Teddy_Android');
+  assert.equal((teddy.memberProfiles || []).length, 7);
+  assert.equal((teddy.memberProfiles || []).filter((m) => m.photo && m.xUrl).length, 7);
+  // V계 밴드 5팀 — 팀 DB에 남아 있으면(지금은 ジグソウ·ミスイ) category·target_type 모두 artist
+  for (const n of ['ジグソウ', '月時雨に花束を', 'FUR', '蜈蚣', 'ミスイ']) {
+    const t = byName.get(n);
+    if (!t) continue; // 공연 제외·날짜 롤오버로 팀 DB에서 빠질 수 있음
+    assert.equal(t.category, 'artist', n + ' category artist');
+    assert.equal(t.target_type, 'artist', n + ' target_type artist');
+  }
+  // ジグソウ 팀 카드는 アーティスト 배지만 — 地下 배지 금지
+  if (byName.get('ジグソウ')) {
+    for (const [lang, artistLabel] of [['ko', '아티스트'], ['ja', 'アーティスト']]) {
+      const { api, document } = loadTeamCard(lang);
+      api.open('ジグソウ', null, { target: 'artist', category: 'artist' });
+      await settle();
+      const texts = badgeTexts(api, document).map((b) => b.textContent);
+      assert.ok(texts.includes(artistLabel), lang + ' ' + JSON.stringify(texts));
+      assert.ok(!texts.some((t) => t === '地下' || t === '지하'), lang + ' ' + JSON.stringify(texts));
+    }
+  }
+});

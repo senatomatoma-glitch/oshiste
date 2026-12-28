@@ -2901,6 +2901,14 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     "portal-even-47f8b2e4b4",   # 小澤亜李と佐藤日向は素直なふたり～チンフェス2027～ 第1部
     "portal-even-84d52d183f",   # LIVE Blu-ray『蒼井翔太 LIVE 2026 WONDER lab. LIMITLESS』발매기념 【2回目】
     "portal-even-c5aba55a93",   # ↑ 같은 릴리스 이벤트【3回目】
+    # 2026-12-28 T-402 세나님 제보 정리 — BUKIMI BIRTH DAY EVENT「THE SPOOKY#6 -666-」(12/28 新宿Zirco Tokyo).
+    # 출연진 ジグソウ / 月時雨に花束を / FUR / 蜈蚣 / ミスイ = 전원 V계 록 밴드(아이돌 0).
+    # 新宿Zirco Tokyo 공식 스케줄 https://zirco-tokyo.jp/schedule/detail/53468 · TicketDive
+    # https://ticketdive.com/event/QrHlKzlOesiHfysxvjQe · 각 밴드 공식 사이트/X 로 확인 → 아이돌 공연이 아니다.
+    # 아카네 QA(공연 33건 제외)와 같은 방식으로 공연 ID 정확 일치로 뺀다. 이름 규칙(NON_IDOL_BAND_NAMES)은
+    # 같은 밴드들의 다른 V계 공연(1/7 ジグソウ 원맨·1/13 4MAN·2/17 蜈蚣×ジグソウ 등)까지 팀과 함께 지워져
+    # 'artist 분리' 확인이 불가능해 쓰지 않는다.
+    "auto-zirco-53468",
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -5025,6 +5033,15 @@ TEAM_TARGET_OVERRIDES = {
         "すごいバンド名にしたかった。", "Goo Goo Goo", "Jo(ex.SOLZICK)",
         "ハヤシケイ", "三島想平", "大石裕太郎",
     )},
+    # 2026-12-28 T-402 세나님 제보 정리 — V계 록 밴드 5팀(아이돌 아님, 공식 소스 확인) → target_type=artist.
+    # · ジグソウ = 4인조 비주얼계 밴드(2018년 결성 · 도쿄 · https://jigsaw-official.jp/ · 공식 X @jigsaw_offi)
+    # · 月時雨に花束を = 비주얼계 라우드계 밴드(2025-07-20 池袋BlackHole 始動 · 공식 X @tksg_info · Vo.紗七/Gt.竜哉/Ba.Ryuji/Dr.兎麻呂)
+    # · FUR = 5인조 비주얼계 밴드(2026-05-28 デビュー · https://fur-official.com/ · 공식 X @FUR_OFFICIAL_X)
+    # · 蜈蚣(Mukade) = 도쿄 비주얼계 밴드(メンヘラ系 · 2026-05 活動開始 · 공식 X @Status_Unknown4)
+    # · ミスイ = 5인조 비주얼계 록 밴드(2019 結成 · 컨셉 「弱」 · https://www.misui-official.com/ · 공식 X @misui_official)
+    **{_norm_name(n): "artist" for n in (
+        "ジグソウ", "月時雨に花束を", "FUR", "蜈蚣", "ミスイ",
+    )},
 }
 # 2026-12-28 세나님 확정 — 아이돌이 아닌 록·메탈·일반 밴드·솔로·성우 등은 category 까지 "artist" 로 분리한다.
 # (기본값 underground 가 붙어 팀 카드에 '地下' 배지가 함께 뜨던 문제) 감사 보고서의 확실한 비아이돌만 정확 일치로 적는다.
@@ -5044,6 +5061,11 @@ TEAM_CATEGORY_OVERRIDES = {
         "Days,near LAND", "電脳ヒメカ", "DeNeel", "Lavt", "NEE", "muque",
         "吉武千颯", "中井和哉", "入野自由", "古川慎", "大橋誉志光", "天﨑滉平", "小澤亜李", "川島零士",
         "斉藤壮馬", "緑川光", "蒼井翔太", "豊永利行", "近藤孝行", "野島健児", "野島裕史", "阪口大助", "雨宮天",
+        # 2026-12-28 T-402 세나님 제보 정리 — V계 록 밴드 5팀(위 TEAM_TARGET_OVERRIDES 와 같은 팀)
+        "ジグソウ", "月時雨に花束を", "FUR", "蜈蚣", "ミスイ",
+        # 2026-12-28 자동 동기화(HY SKY Fes 2027 출연)로 target_type 이 artist 가 된 보컬 그룹 ゴスペラーズ —
+        # category 가 underground 로 남아 'artist 팀 地下 배지 금지' 가드(test_oshiste_artist_badge)가 실패해 artist 로 맞춘다.
+        "ゴスペラーズ",
     )
 }
 # 2026-12-28 감사 — 「地下 | キャラクター」로 잘못 붙던 캐릭터·애니송 팀은 underground 를 해제한다(category null).

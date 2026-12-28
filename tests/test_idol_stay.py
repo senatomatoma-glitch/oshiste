@@ -2964,5 +2964,120 @@ class AkaneQa20261228ConfirmBatchTests(unittest.TestCase):
 
 
 
+class T402VkeiTeddyTests(unittest.TestCase):
+    """2026-12-28 T-402 세나님 제보 정리 — テディアンドロイド 보강 · V계 밴드 5팀 artist 분리 · THE SPOOKY#6 공연 제외."""
+
+    VKEI = ("ジグソウ", "月時雨に花束を", "FUR", "蜈蚣", "ミスイ")
+    DROP_ID = "auto-zirco-53468"
+    TEDDY_MEMBERS = ("なき", "らい", "桜 れき", "甘宮 ねむ", "おず", "りきや", "そら")
+    TEDDY_HANDLES = ("_naki_q", "AT_FlELD", "reki_tibibou", "l1lnemu", "__oz__y", "Rikiya_TA", "Sora_Teddy_")
+    BAND_LINKS = {
+        "ジグソウ": ("https://x.com/jigsaw_offi", "https://jigsaw-official.jp/"),
+        "月時雨に花束を": ("https://x.com/tksg_info", None),
+        "FUR": ("https://x.com/FUR_OFFICIAL_X", "https://fur-official.com/"),
+        "蜈蚣": ("https://x.com/Status_Unknown4", None),
+        "ミスイ": ("https://x.com/misui_official", "https://www.misui-official.com/"),
+    }
+    BAND_MEMBERS = {"ジグソウ": 4, "月時雨に花束を": 4, "FUR": 5, "蜈蚣": 5, "ミスイ": 5}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.profiles = {t["name"]: t for t in json.loads(
+            (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))["teams"]}
+        cls.teams = {t["name"]: t for t in json.loads(
+            (ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))["teams"]}
+        cls.social = json.loads((ROOT / "data" / "team_social.json").read_text(encoding="utf-8"))["teams"]
+        cls.planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        cls.avail = json.loads((ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8"))
+        cls.html = _full_page()
+
+    def test_ko_readings_fixed(self):
+        self.assertEqual(idol.ja_to_ko("月時雨に花束を"), "쓰키시구레니 하나타바오")
+        self.assertEqual(idol.ja_to_ko("テディアンドロイド"), "테디 안드로이드")
+
+    def test_vkei_overrides_and_event_drop(self):
+        for n in self.VKEI:
+            k = idol._norm_name(n)
+            self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
+            self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "artist", n)
+        self.assertIn(self.DROP_ID, idol.MANUAL_DROP_EVENT_IDS)
+        self.assertIn(self.DROP_ID, idol.DROPPED_EVENT_IDS)
+        # 자동 동기화로 artist 가 된 ゴスペラーズ 도 category artist (아티스트 地下 배지 금지 가드)
+        self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(idol._norm_name("ゴスペラーズ")), "artist")
+        # 같은 밴드의 다른 V계 공연(1/7 ジグソウ 원맨 등)은 이름 규칙으로 지우지 않는다 — 팀의 artist 분리가 남도록.
+        self.assertNotIn("ジグソウ", idol.extra_sources.NON_IDOL_BAND_NAMES if hasattr(idol, "extra_sources") else ())
+
+    def test_spooky_event_removed_from_idol_outputs(self):
+        for doc in (self.planner, self.avail):
+            ids = [e.get("id") for e in doc.get("events") or []]
+            self.assertNotIn(self.DROP_ID, ids)
+            self.assertFalse(any("THE SPOOKY" in json.dumps(e, ensure_ascii=False) for e in doc.get("events") or []))
+        self.assertNotIn("THE SPOOKY#6", self.html)
+
+    def test_teddy_android_profile_and_team_card(self):
+        p = self.profiles["テディアンドロイド"]
+        self.assertEqual(p.get("gender"), "male")
+        self.assertEqual(p.get("category"), "underground")
+        self.assertEqual(p.get("target_type"), "idol")
+        self.assertEqual(p["links"].get("x"), "https://x.com/Teddy_Android")
+        self.assertEqual(p["links"].get("youtube"), "https://www.youtube.com/@Teddy_Android")
+        self.assertIn("2027년 1월 8일", p["bio"])
+        self.assertIn("Good-bye Teddy.", p["bio"])
+        self.assertIn("2027年1月8日", p["bioJa"])
+        self.assertIn("解散", p["bioJa"])
+        self.assertTrue((ROOT / p["photo"]).is_file(), p["photo"])
+        self.assertEqual(p["members"], list(self.TEDDY_MEMBERS))
+        self.assertEqual(len(p["membersKo"]), 7)
+        mp = p["memberProfiles"]
+        self.assertEqual(len(mp), 7)
+        self.assertEqual([m["name"] for m in mp], list(self.TEDDY_MEMBERS))
+        self.assertEqual([m["xUrl"] for m in mp], ["https://x.com/" + h for h in self.TEDDY_HANDLES])
+        for m in mp:
+            self.assertTrue((ROOT / m["photo"]).is_file(), m["photo"])
+            self.assertFalse(idol.has_ja(m["nameKo"]), m["nameKo"])
+        row = self.teams["テディアンドロイド"]
+        self.assertEqual(row.get("category"), "underground")
+        self.assertEqual(row.get("target_type"), "idol")
+        self.assertEqual(row.get("nameKo"), "테디 안드로이드")
+        self.assertEqual(len(row.get("memberProfiles") or []), 7)
+        self.assertTrue((ROOT / row["photo"]).is_file(), row["photo"])
+
+    def test_vkei_band_profiles_links_members(self):
+        for n, (x, official) in self.BAND_LINKS.items():
+            p = self.profiles[n]
+            self.assertEqual(p.get("category"), "artist", n)
+            self.assertEqual(p.get("target_type"), "artist", n)
+            self.assertEqual(p["links"].get("x"), x, n)
+            if official:
+                self.assertEqual(p["links"].get("official"), official, n)
+            self.assertTrue((ROOT / p["photo"]).is_file(), n)
+            self.assertTrue(p.get("bio") and p.get("bioJa"), n)
+            self.assertEqual(len(p.get("memberProfiles") or []), self.BAND_MEMBERS[n], n)
+            self.assertEqual(len(p.get("membersKo") or []), self.BAND_MEMBERS[n], n)
+            for m in p.get("memberProfiles") or []:
+                self.assertFalse(idol.has_ja(m.get("nameKo", "")), (n, m))
+                if "photo" in m:
+                    self.assertTrue((ROOT / m["photo"]).is_file(), (n, m["photo"]))
+            row = self.teams.get(n)
+            if row is not None:   # 날짜 롤오버로 팀 DB에서 빠질 수 있음
+                self.assertEqual(row.get("category"), "artist", n)
+                self.assertEqual(row.get("target_type"), "artist", n)
+
+    def test_team_social_entries(self):
+        want = {
+            "テディアンドロイド": {"x": "https://x.com/Teddy_Android", "youtube": "https://www.youtube.com/@Teddy_Android"},
+            "ジグソウ": {"x": "https://x.com/jigsaw_offi"},
+            "月時雨に花束を": {"x": "https://x.com/tksg_info", "instagram": "https://www.instagram.com/tksg_official/"},
+            "fur": {"x": "https://x.com/FUR_OFFICIAL_X", "youtube": "https://www.youtube.com/@FUR_OFFICIAL"},
+            "蜈蚣": {"x": "https://x.com/Status_Unknown4"},
+            "ミスイ": {"x": "https://x.com/misui_official"},
+        }
+        for key, fields in want.items():
+            rec = self.social.get(key)
+            self.assertIsNotNone(rec, key)
+            for k, v in fields.items():
+                self.assertEqual(rec.get(k), v, (key, k))
+
+
 if __name__ == "__main__":
     unittest.main()
