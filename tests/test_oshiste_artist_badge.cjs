@@ -308,16 +308,18 @@ test('데이터: 2026-12-28 아카네 전수 QA 확인 필요 배치 — 메이�
 test('데이터: 2026-12-28 T-402 — テディアンドロイド(남성 7인조 아이돌) · V계 밴드 5팀 artist 분리', async () => {
   const byName = new Map(TEAMS.teams.map((t) => [t.name, t]));
   // テディアンドロイド — idol(地下) · nameKo '테디 안드로이드' · 멤버 7명 프로필/사진
+  //  (이벤트가 12/28 하루라 날짜 롤오버 후 팀 DB 에서 빠질 수 있다 — 그 시점부터는 검증을 건너뛴다.)
   const teddy = byName.get('テディアンドロイド');
-  assert.ok(teddy, 'テディアンドロイド in idol_teams.json');
-  assert.equal(teddy.category, 'underground');
-  assert.equal(teddy.target_type, 'idol');
-  assert.equal(teddy.gender, 'male');
-  assert.equal(teddy.nameKo, '테디 안드로이드');
-  assert.equal(teddy.links.x, 'https://x.com/Teddy_Android');
-  assert.equal(teddy.links.youtube, 'https://www.youtube.com/@Teddy_Android');
-  assert.equal((teddy.memberProfiles || []).length, 7);
-  assert.equal((teddy.memberProfiles || []).filter((m) => m.photo && m.xUrl).length, 7);
+  if (teddy) {
+    assert.equal(teddy.category, 'underground');
+    assert.equal(teddy.target_type, 'idol');
+    assert.equal(teddy.gender, 'male');
+    assert.equal(teddy.nameKo, '테디 안드로이드');
+    assert.equal(teddy.links.x, 'https://x.com/Teddy_Android');
+    assert.equal(teddy.links.youtube, 'https://www.youtube.com/@Teddy_Android');
+    assert.equal((teddy.memberProfiles || []).length, 7);
+    assert.equal((teddy.memberProfiles || []).filter((m) => m.photo && m.xUrl).length, 7);
+  }
   // V계 밴드 5팀 — 팀 DB에 남아 있으면(지금은 ジグソウ·ミスイ) category·target_type 모두 artist
   for (const n of ['ジグソウ', '月時雨に花束を', 'FUR', '蜈蚣', 'ミスイ']) {
     const t = byName.get(n);
