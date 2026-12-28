@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T19:15:34+09:00",
+ "generatedAt": "2026-12-28T19:42:39+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,11 +142,11 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 104,
-  "pages_failed": 0,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 842,
-  "kept": 317,
+  "entries": 846,
+  "kept": 321,
   "dropped_past": 487,
   "dropped_curated": 3,
   "dropped_same": 14,
@@ -156,7 +156,9 @@
   "detail_failed": 0,
   "keyword_filtered": 383,
   "skipped": [],
-  "errors": []
+  "errors": [
+   "marz 2027-03 URLError"
+  ]
  },
  "events": [
   {
@@ -4620,6 +4622,102 @@
    }
   },
   {
+   "id": "auto-deseo-80359af440",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "공식 스케줄 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。 시부야 deseo 시부야 tokyo 2027-01-01",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "",
+   "price": "",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-453f1af69c",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "dateLabel": "2027.1.2(토)",
+   "time": "공식 스케줄 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-02",
+    "checkout": "2027-01-03",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。 시부야 deseo 시부야 tokyo 2027-01-02",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "",
+   "price": "",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-deepa-58541",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -4693,6 +4791,54 @@
     "categories": [
      "underground"
     ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-7fcd2213d2",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "dateLabel": "2027.1.3(일)",
+   "time": "공식 스케줄 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-03",
+    "checkout": "2027-01-04",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。 시부야 deseo 시부야 tokyo 2027-01-03",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "",
+   "price": "",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [],
     "genres": [],
     "targets": [
      "idol"
@@ -13284,6 +13430,69 @@
      "かわいい系",
      "王道系"
     ],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-c498cc0cbb",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "INFINITY LIVE presents『COSMISM-DAY-』",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 10:20 / START 10:40",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "infinity live presents『cosmism-day-』 시부야 deseo 시부야 tokyo 2027-01-16 sequel 開歌-かいか- looparade ラストブルー your advisory board puremorph trisphere",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [
+    "sequel",
+    "開歌-かいか-",
+    "LOOPARADE",
+    "ラストブルー",
+    "YOUR ADVISORY BOARD",
+    "PUREMORPH",
+    "TRiSPHERE"
+   ],
+   "openTime": "10:20",
+   "startTime": "10:40",
+   "timeText": "",
+   "price": "adv 2,500YEN/優先入場 3,100YEN/door 3,200YEN",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://t-dv.com/20270116_day"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
     "targets": [
      "idol"
     ]
