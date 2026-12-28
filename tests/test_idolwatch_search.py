@@ -229,6 +229,29 @@ class IdolwatchSearchParseTests(unittest.TestCase):
         self.assertFalse(stp.is_generic_og_image("https://example.com/assets/ogp.webp"))
         self.assertFalse(stp.is_generic_og_image(""))
 
+    def test_member_icon_badge_class_and_twitter_url_normalized(self):
+        # 2026-12-28 회귀 방지: 생일·생탄제 당일 아이콘 span 에 is-celebrating 클래스가 붙어도 사진을 놓치지 않는다.
+        # (2026-12-28 스캔에서 吉田菜々世·雪幸ユイ 가 이 클래스 때문에 빈 사진이 됐다)
+        html = (
+            '<section class="iw-g-card" id="members"><h2><span>テストのメンバー 3人</span></h2>'
+            '<div class="iw-g-member"><a class="iw-g-member__link" href="https://idolwatch.jp/member/1">'
+            '<span class="iw-g-member__icon is-celebrating"><img src="https://idolwatch.jp/wp-content/uploads/2026/03/profile_yalice_himegoto-1.jpg" alt="雪幸ユイ"></span>'
+            '<span class="iw-g-member__name">雪幸ユイ</span></a>'
+            '<span class="iw-g-member__sns"><a href="https://twitter.com/yalice_himegoto">X</a></span></div>'
+            '<div class="iw-g-member"><a class="iw-g-member__link" href="https://idolwatch.jp/member/2">'
+            '<span class="iw-g-member__icon is-initial" aria-hidden="true">紫</span>'
+            '<span class="iw-g-member__name">紫王博士</span></a>'
+            '<span class="iw-g-member__sns"><a href="https://x.com/atarayo_hakase">X</a></span></div>'
+            '</section>'
+        )
+        out = stp.parse_idolwatch_group(html)
+        by = {m["name"]: m for m in out["members"]}
+        self.assertEqual(by["雪幸ユイ"]["photoUrl"],
+                         "https://idolwatch.jp/wp-content/uploads/2026/03/profile_yalice_himegoto-1.jpg")
+        self.assertEqual(by["雪幸ユイ"]["xUrl"], "https://x.com/yalice_himegoto")  # twitter.com → x.com 정규화
+        self.assertEqual(by["紫王博士"]["photoUrl"], "")  # 사진 없는 이니셜 아이콘은 빈 값
+        self.assertEqual(by["紫王博士"]["xUrl"], "https://x.com/atarayo_hakase")
+
 
 @unittest.skipUnless(_DEPS_OK, "Pillow·requests 필요(sync_team_profiles 의존성)")
 class IdolwatchSearchFlowTests(unittest.TestCase):

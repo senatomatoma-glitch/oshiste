@@ -381,7 +381,9 @@ def parse_idolwatch_group(html: str):
             if not nm:
                 continue
             name = clean_text(nm.group(1), 60)
-            im = re.search(r'class="iw-g-member__icon"[^>]*>\s*<img[^>]+src="([^"]+)"', b)
+            # 아이콘 span 은 배지·상태에 따라 class 가 붙는다(is-celebrating: 생일·생탄제, is-initial: 사진 없음 이니셜).
+            # class 를 정확히 일치시키면 생일 당일에 사진을 놓치므로 `iw-g-member__icon` 으로 시작하는 class 를 허용한다.
+            im = re.search(r'class="iw-g-member__icon[^"]*"[^>]*>\s*<img[^>]+src="([^"]+)"', b)
             photo = unescape(im.group(1)).strip() if im else ""
             page = ""
             pm = re.search(r'class="iw-g-member__link"[^>]*href="([^"]+)"', b) or \
@@ -395,7 +397,7 @@ def parse_idolwatch_group(html: str):
                 if k in ("x", "instagram", "tiktok", "youtube"):
                     sns.setdefault(k, href)
             out["members"].append({"name": name, "photoUrl": photo, "memberPage": page,
-                                   "xUrl": sns.get("x", ""), "instagramUrl": sns.get("instagram", ""),
+                                   "xUrl": clean_social_url("x", sns.get("x", "")), "instagramUrl": sns.get("instagram", ""),
                                    "tiktokUrl": sns.get("tiktok", ""), "youtubeUrl": sns.get("youtube", "")})
     return out
 
@@ -1561,7 +1563,7 @@ class Sync:
         members_out = []
         for i, m in enumerate(result.pop("_members", []) or []):
             mo = {"name": m["name"], "role": None, "color": None,
-                  "xUrl": m.get("xUrl") or None, "tiktokUrl": m.get("tiktokUrl") or None,
+                  "xUrl": clean_social_url("x", m.get("xUrl") or "") or None, "tiktokUrl": m.get("tiktokUrl") or None,
                   "instagramUrl": m.get("instagramUrl") or None,
                   "sourceUrl": m.get("memberPage") or None}
             url = m.get("photoUrl") or ""

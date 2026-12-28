@@ -102,6 +102,61 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsMajor"], sum(1 for x in self.teams if x["tier"] == "major"))
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
+    def test_photo_coverage_top100_and_explicit_exceptions_only(self):
+        """📷 빈 사진 규칙(2026-12-28): TOP 100 전원 사진 보유 · 빈 사진은 명시 예외(あまでじ 2명)만."""
+        gaps = followers.photo_gaps(self.doc)
+        self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
+        self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
+        self.assertEqual({(m["team"], m["name"]) for m in gaps["empty"]},
+                         set(followers.PHOTO_EMPTY_EXCEPTIONS))
+        top100 = [m for m in self.members if m["rank"] <= 100]
+        self.assertEqual(len(top100), 100)
+        for m in top100:
+            self.assertTrue(str(m.get("photo") or "").strip(), (m["rank"], m["name"]))
+            p = ROOT / m["photo"]
+            self.assertTrue(p.is_file() and p.stat().st_size > 500, m["photo"])
+        # 2026-12-28 공식 보강: #4 ちとせよしの 포함 21명 사진 채움(빈 사진 23 → 2)
+        by_rank = {m["rank"]: m for m in self.members}
+        self.assertEqual(by_rank[4]["name"], "ちとせよしの")
+        self.assertEqual(by_rank[4]["photo"], "assets/teams/amatsume111-m4.webp")
+        self.assertTrue((ROOT / by_rank[4]["photo"]).is_file())
+        self.assertLessEqual(len(gaps["empty"]), 2)
+
+    def test_photo_gaps_flags_new_empty_photo_and_top100_violation(self):
+        # 새로 빈 사진이 생기면(명시 예외 밖) unexpected 로 잡히고, TOP 100 안이면 top 으로도 잡힌다.
+        doc = {"members": [
+            {"rank": 1, "team": "=LOVE", "name": "A", "photo": "assets/teams/a.webp"},
+            {"rank": 2, "team": "=LOVE", "name": "B", "photo": ""},
+            {"rank": 150, "team": "あまでじ", "name": "ねむ", "photo": ""},
+            {"rank": 151, "team": "あまでじ", "name": "しの"},
+            {"rank": 152, "team": "新チーム", "name": "C", "photo": " "},
+        ]}
+        gaps = followers.photo_gaps(doc)
+        self.assertEqual([m["rank"] for m in gaps["empty"]], [2, 150, 151, 152])
+        self.assertEqual([m["rank"] for m in gaps["top"]], [2])
+        self.assertEqual([m["rank"] for m in gaps["unexpected"]], [2, 152])
+        self.assertEqual(followers.PHOTO_TOP_REQUIRED, 100)
+
+    def test_x_url_normalized_twitter_to_x(self):
+        # 2026-12-28 규칙: twitter.com/<handle> → x.com/<handle> 정규화
+        self.assertEqual(followers.valid_x_url("https://twitter.com/chitose_yoshino"),
+                         "https://x.com/chitose_yoshino")
+        self.assertEqual(followers.valid_x_url("https://mobile.twitter.com/Some_One/?s=20"),
+                         "https://x.com/Some_One")
+        self.assertEqual(followers.valid_x_url("https://www.twitter.com/Abc_1/"), "https://x.com/Abc_1")
+        self.assertEqual(followers.valid_x_url("http://twitter.com/foo"), "https://x.com/foo")
+        self.assertEqual(followers.valid_x_url("https://x.com/Someone/status/123"),
+                         "https://x.com/Someone/status/123")
+        self.assertEqual(followers.valid_x_url("https://instagram.com/foo"), "")
+        self.assertEqual(followers.valid_x_url(""), "")
+        # 라이브 프로필에 옛 twitter.com 링크가 남아 있지 않는다(멤버 개인 X 전수)
+        raw = read("data/idol_team_profiles.json")
+        self.assertNotIn("twitter.com/", raw)
+        for t in self.profiles["teams"]:
+            for m in t.get("memberProfiles") or []:
+                if m.get("xUrl"):
+                    self.assertRegex(m["xUrl"], r"^https://x\.com/[A-Za-z0-9_]{1,30}$", (t.get("name"), m.get("name")))
+
     def test_members_unique_ranked_and_profile_linked(self):
         ranks = [m["rank"] for m in self.members]
         self.assertEqual(ranks, list(range(1, len(self.members) + 1)))
@@ -121,7 +176,11 @@ class MemberFollowersDataTests(unittest.TestCase):
             self.assertIn(m["tier"], ("major", "underground"))
             self.assertIsNone(JA.search(m["nameKo"]), m["nameKo"])
             self.assertIsNone(HANGUL.search(m["handle"]), m["handle"])
-            self.assertTrue((ROOT / m["photo"]).exists(), m["photo"])
+            # 사진 커버리지 규칙(2026-12-28): 빈 사진은 명시 예외만, 사진이 있으면 로컬 파일이 실제로 있어야 한다.
+            if str(m.get("photo") or "").strip():
+                self.assertTrue((ROOT / m["photo"]).is_file(), m["photo"])
+            else:
+                self.assertIn((m["team"], m["name"]), followers.PHOTO_EMPTY_EXCEPTIONS, (m["team"], m["name"]))
             team = self.by_team.get(m["team"])
             self.assertIsNotNone(team, m["team"])
             team_handles = {followers.norm_handle(p.get("xUrl")) for p in (team.get("memberProfiles") or [])}

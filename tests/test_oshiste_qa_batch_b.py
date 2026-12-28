@@ -108,6 +108,19 @@ class TransliterationFixTests(unittest.TestCase):
         self.assertIn("KATA☆CHU", ev["artistKo"])
         self.assertNotEqual(ev["artistJa"], "ワンマン")
 
+    def test_shinomi_seina_ko_name_fix(self):
+        # 2026-12-28 세나님 지시: 篠見星奈(あまいものつめあわせ) 기계 음독 '시노켄호시나' → '시노미 세이나'
+        self.assertEqual(jk.ja_to_ko("篠見星奈"), "시노미 세이나")
+        # 원본 프로필·팀 DB·랭킹 데이터에도 오독이 남아 있지 않다
+        self.assertNotIn("시노켄호시나", read("data/idol_team_profiles.json"))
+        self.assertNotIn("시노켄호시나", read("data/idol_teams.json"))
+        self.assertNotIn("시노켄호시나", read("data/idol_member_followers.json"))
+        prof = json.loads(read("data/idol_team_profiles.json"))
+        team = next(t for t in prof["teams"] if t["name"] == "あまいものつめあわせ")
+        member = next(m for m in team["memberProfiles"] if m["name"] == "篠見星奈")
+        self.assertEqual(member["nameKo"], "시노미 세이나")
+        self.assertIn("시노미 세이나", team["membersKo"])
+
 
 class BoardAndTouchTargetTests(unittest.TestCase):
     def test_board_has_no_developer_wording(self):

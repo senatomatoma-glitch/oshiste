@@ -135,6 +135,16 @@ SAMPLE_PLAN = (
 HANDLE_RE = re.compile(r"^[A-Za-z0-9_]{1,30}$")
 X_HOSTS = ("x.com", "twitter.com", "www.x.com", "www.twitter.com", "mobile.twitter.com")
 
+# 랭킹 사진 커버리지 규칙(2026-12-28 세나님 지시):
+# - 랭킹에 오른 멤버의 photo 는 비어 있으면 안 된다. 공식 1차 출처에서 본인 사진을 못 찾은 멤버만
+#   (팀명, 이름)으로 명시 예외를 둔다. 예외가 아닌 빈 사진이 생기면 테스트·CI 가 바로 잡는다.
+# - TOP PHOTO_TOP_REQUIRED 안에는 예외도 두지 않는다 — 전원 사진 보유.
+PHOTO_TOP_REQUIRED = 100
+PHOTO_EMPTY_EXCEPTIONS = frozenset({
+    ("あまでじ", "ねむ"),   # idolwatch placeholder(빈 이미지)·공개 X 아바타도 빈 이미지
+    ("あまでじ", "しの"),   # 〃
+})
+
 
 # --------------------------------------------------------------------------- 유틸
 
@@ -197,7 +207,12 @@ def parse_followers(value):
     return n if n >= 0 else None
 
 
-def valid_x_url(url: str) -> str:
+def canonical_x_url(url: str) -> str:
+    """X/Twitter URL → 정규형 `https://x.com/<handle>`. 옛 twitter.com·mobile·쿼리·끝슬래시 정리.
+
+    2026-12-28 세나님 규칙: `twitter.com/<handle>` 는 `x.com/<handle>` 으로 통일한다(핸들 표기는 원문 대소문자 유지).
+    X 호스트가 아니거나 프로필 핸들 경로가 아니면 ""(수동 경로 URL 은 원문 유지).
+    """
     s = str(url or "").strip()
     if not s:
         return ""
@@ -205,9 +220,30 @@ def valid_x_url(url: str) -> str:
         parsed = urlparse(s)
     except ValueError:
         return ""
-    if parsed.scheme in ("http", "https") and (parsed.hostname or "").lower() in X_HOSTS:
+    if parsed.scheme not in ("http", "https") or (parsed.hostname or "").lower() not in X_HOSTS:
+        return ""
+    segs = [seg for seg in (parsed.path or "").split("/") if seg]
+    if not segs:
         return s
-    return ""
+    handle = segs[0].lstrip("@")
+    if not is_handle(handle):
+        return s
+    tail = "/" + "/".join(segs[1:]) if len(segs) > 1 else ""
+    return "https://x.com/" + handle + tail
+
+
+def valid_x_url(url: str) -> str:
+    return canonical_x_url(url)
+
+
+def photo_gaps(doc: dict, top_n: int = PHOTO_TOP_REQUIRED, allowed=PHOTO_EMPTY_EXCEPTIONS) -> dict:
+    """빈 사진(photo "") 멤버 감사 — {"empty", "unexpected", "top"} (rank 오름차순)."""
+    members = [m for m in (doc or {}).get("members") or [] if isinstance(m, dict)]
+    members.sort(key=lambda m: m.get("rank") or 0)
+    empty = [m for m in members if not str(m.get("photo") or "").strip()]
+    unexpected = [m for m in empty if (m.get("team"), m.get("name")) not in allowed]
+    top = [m for m in empty if (m.get("rank") or 0) <= top_n]
+    return {"empty": empty, "unexpected": unexpected, "top": top}
 
 
 def today_jst(now: datetime.datetime) -> str:
@@ -885,6 +921,14 @@ def main(argv=None) -> int:
                     html_changed = write_if_changed(args.html, new_html)
             except OSError:
                 pass
+    if not doc.get("isSample"):
+        gaps = photo_gaps(doc)
+        if gaps["unexpected"] or gaps["top"]:
+            shown = ", ".join("#%s %s(%s)" % (m.get("rank"), m.get("name"), m.get("team"))
+                             for m in gaps["empty"][:10])
+            print("FOLLOWERS warning: 빈 사진 멤버 %d명 · 명시 예외 %d · 미등록 %d · TOP%d %d — %s" % (
+                len(gaps["empty"]), len(gaps["empty"]) - len(gaps["unexpected"]),
+                len(gaps["unexpected"]), PHOTO_TOP_REQUIRED, len(gaps["top"]), shown), file=sys.stderr)
     print("FOLLOWERS members=%d teams=%d partial=%d full=%d checkedAt=%s comparedTo=%s sample=%s changed=%s html_changed=%s raw=%d unmatched=%d invalid=%d dup=%d quarantined=%d"
           % (doc["counts"]["members"], doc["counts"]["teams"], doc["counts"]["partialTeams"],
              doc["counts"]["fullTeams"], doc["checkedAt"], doc.get("comparedTo") or "-",
