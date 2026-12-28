@@ -339,3 +339,347 @@ def identity_matches(team_name: str, known_links: dict | None, parsed: dict) -> 
         if a and b and norm_name(a) == norm_name(b):
             return True
     return False
+
+
+# =========================================================================== 확장(T-398)
+# linktr.ee 파서 · 공식 사이트 카드 · 멤버 섹션 · 금지 출처/제거 핸들 가드.
+# 모두 공개 HTML 만으로 동작(토큰 0·키 불필요). 추측 없음.
+
+from urllib.parse import urlparse as _urlparse  # noqa: E402
+
+_NEXT_DATA_RE = re.compile(
+    r'<script[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', re.S | re.I)
+
+# T-388 확정: 수익화 도감·약관상 자동 수집 금지 — 출처로 쓰지 않는다(링크도 넣지 않는다).
+FORBIDDEN_DOMAINS = ("liveidol.blog", "idol-report.com")
+
+# 2026-12-28 점거·죽은 12개 핸들 — 어떤 경로로도 재유입되지 않게 파서·파이프라인에서 차단한다.
+REMOVED_X_HANDLES = frozenset((
+    "0start_u_u", "alice_kyunpani", "kimikyun_kohana", "kokoha_villain",
+    "lastscene_uyu", "nanimono_azusa", "starnote_riosan", "lastscene_azusa",
+    "rimu_heroines", "yachirincho", "melnoir_elu", "ai_festive",
+))
+
+
+def url_host(url: str) -> str:
+    try:
+        return (_urlparse(str(url or "").strip()).hostname or "").lower()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def is_forbidden_url(url: str) -> bool:
+    """liveidol.blog · idol-report.com 은 출처로 쓰지 않는다(T-388)."""
+    host = url_host(url)
+    return any(host == d or host.endswith("." + d) for d in FORBIDDEN_DOMAINS)
+
+
+def x_handle_from_url(url: str) -> str:
+    m = re.search(r"(?:^|[/.])(?:x|twitter)\.com/([A-Za-z0-9_]{1,30})", str(url or ""), re.I)
+    return m.group(1) if m else ""
+
+
+def is_removed_handle(handle: str) -> bool:
+    h = str(handle or "").strip()
+    if "/" in h:
+        h = x_handle_from_url(h) or h
+    return h.lstrip("@").lower() in REMOVED_X_HANDLES
+
+
+def is_linktr_url(url: str) -> bool:
+    return url_host(url) in ("linktr.ee", "www.linktr.ee")
+
+
+def is_litlink_url(url: str) -> bool:
+    return url_host(url) in ("lit.link", "www.lit.link")
+
+
+def is_profile_link_url(url: str) -> bool:
+    return is_litlink_url(url) or is_linktr_url(url)
+
+
+def _linktr_kind(it: dict) -> str:
+    t = " ".join(str(x or "") for x in (it.get("type"), it.get("urlType"), it.get("title"))).lower()
+    if "twitter" in t or re.search(r"(?:^|[^a-z])x(?:[^a-z]|$)", t):
+        return "x"
+    if "instagram" in t:
+        return "instagram"
+    if "youtube" in t:
+        return "youtube"
+    if "tiktok" in t:
+        return "tiktok"
+    return ""
+
+
+def parse_linktr(html: str) -> dict:
+    """linktr.ee 공개 페이지 HTML → {title, sns, links, texts}. Next.js `__NEXT_DATA__` 기반.
+
+    pageProps.links → 카드 목록(kind='link'), socialLinks → 추가 카드. SNS 는 링크의
+    타입/제목이 플랫폼을 가리키고 URL 도 그 플랫폼일 때만(clean_sns_url 통과) 넣는다.
+    """
+    out = {"title": "", "sns": {}, "links": [], "texts": []}
+    m = _NEXT_DATA_RE.search(html or "")
+    if not m:
+        out["title"] = page_title(html or "")
+        return out
+    try:
+        data = json.loads(m.group(1))
+    except Exception:  # noqa: BLE001
+        out["title"] = page_title(html or "")
+        return out
+    pp = (((data.get("props") or {}).get("pageProps")) or {})
+    account = pp.get("account") or {}
+    title = str(account.get("pageTitle") or pp.get("pageTitle") or "").strip()
+    if not title:
+        title = page_title(html or "")
+    out["title"] = title.lstrip("@")
+    links = []
+    for it in (pp.get("links") or []):
+        if not isinstance(it, dict):
+            continue
+        title_i = clean_text(it.get("title"))
+        links.append({"kind": "link", "title": title_i, "description": "",
+                      "url": str(it.get("url") or "").strip(),
+                      "urlType": str(it.get("type") or "").lower()})
+        out["texts"].append(title_i)
+    for sl in (pp.get("socialLinks") or account.get("socialLinks") or []):
+        if not isinstance(sl, dict):
+            continue
+        url = str(sl.get("url") or "").strip()
+        if url:
+            links.append({"kind": "social", "title": clean_text(sl.get("type") or sl.get("title")),
+                          "description": "", "url": url,
+                          "urlType": str(sl.get("type") or "").lower()})
+    out["links"] = links
+    sns: dict[str, str] = {}
+    for it in links:
+        if is_forbidden_url(it.get("url") or ""):
+            continue
+        kind = _linktr_kind(it)
+        if not kind or kind in sns:
+            continue
+        cu = clean_sns_url(kind, it.get("url") or "")
+        if cu:
+            sns[kind] = cu
+    out["sns"] = sns
+    return out
+
+
+def parse_profile_page(url: str, html: str) -> dict:
+    """URL 종류에 맞는 파서(lit.link flight / linktr.ee __NEXT_DATA__)로 파싱."""
+    if is_linktr_url(url):
+        return parse_linktr(html)
+    return parse_litlink(html)
+
+
+# ---------------------------------------------------------------- 공식 사이트 카드
+_SITE_KEYWORD_RE = re.compile(
+    r"公式\s*(?:サイト|ホームページ|HP|WEB|ウェブ|ページ)|オフィシャル\s*(?:サイト|ホームページ)|"
+    r"OFFICIAL\s*(?:SITE|WEBSITE|HP|WEB)|ホームページ", re.I)
+_SITE_REJECT_RE = re.compile(
+    r"合同会社|株式会社|有限会社|プロダクション|事務所|レーベル|会社概要|求人|採用|オーディション|スクール|運営会社", re.I)
+_OFFICIAL_SITE_SKIP_HOSTS = (
+    "x.com", "twitter.com", "instagram.com", "youtube.com", "youtu.be", "tiktok.com",
+    "lit.link", "linktr.ee", "lin.ee", "line.me", "timetreeapp.com", "ticketdive.com",
+    "tiget.net", "livepocket.jp", "twitcasting.tv", "showroom-live.com", "thebase.in",
+    "base.shop", "stores.jp", "official.ec", "amazon.co.jp", "amazon.jp", "amzn.to",
+    "music.apple.com", "open.spotify.com", "tunecore.co.jp", "note.com", "radiko.jp",
+    "mixch.tv", "google.com", "pixiv.net", "fanbox.cc", "fantia.jp", "ci-en.net",
+    "youtube-nocookie.com", "litlink.com",
+)
+
+
+def extract_official_site(parsed: dict) -> str:
+    """lit.link/linktr 페이지의 링크 카드 중 '公式サイト·OFFICIAL SITE·ホームページ' 라벨이 붙은 공식 사이트 URL.
+
+    회사·프로덕션·사무소 홈페이지는 팀 공식 사이트가 아니므로 제외한다. 추측 없음 — 없으면 ''.
+    """
+    for it in (parsed or {}).get("links") or []:
+        if not isinstance(it, dict) or it.get("kind") not in ("button", "image", "link"):
+            continue
+        url = str(it.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")) or is_forbidden_url(url):
+            continue
+        host = url_host(url)
+        if not host or any(host == d or host.endswith("." + d) for d in _OFFICIAL_SITE_SKIP_HOSTS):
+            continue
+        label = nfkc(" ".join(str(x or "") for x in (it.get("title"), it.get("description"))))
+        if _SITE_REJECT_RE.search(label):
+            continue
+        if _SITE_KEYWORD_RE.search(label):
+            return url
+    return ""
+
+
+# ---------------------------------------------------------------- 멤버 섹션
+_MEMBER_HEADING_RE = re.compile(r"member|メンバー", re.I)
+_MEMBER_HEADING_EXCLUDE_RE = re.compile(
+    r"募集|オーディション|卒業|新メンバー|メンバー限定|メンバー特典|メンバーシップ|会員", re.I)
+_MEMBER_NAME_BAD_RE = re.compile(
+    r"official|公式|twitter|instagram|youtube|tiktok|line|ホームページ|サイト|規約|レギュレーション|"
+    r"チェキ|撮影|予約|スケジュール|schedule|contact|お問い合わせ|チケット|ticket|news|ニュース|"
+    r"グッズ|goods|通販|shop|ストア|store|配信|ライブ|live|限定|特典|会場|アクセス|概要|募集|"
+    r"オーディション|メンバー|member|アカウント|sns|一覧|プロフィール|profile|カレンダー|schedule|"
+    r"モバイル|メルマガ|ファンクラブ|会員", re.I)
+_MEMBER_HANDLE_RE = re.compile(r"[@＠]([A-Za-z0-9_]{2,15})(?![A-Za-z0-9_])")
+_SNS_LABEL_RE = re.compile(
+    r"^(?:x|𝕩|twitter|旧twitter|旧x|インスタ|インスタグラム|instagram|tiktok|ティックトック|youtube|ユーチューブ)$", re.I)
+_SNS_LABEL_NAMES = frozenset(("x", "twitter", "instagram", "tiktok", "youtube", "line", "sns", "url", "link"))
+
+
+def _member_name_ok(name: str) -> bool:
+    if not name or len(name) > 24:
+        return False
+    if _MEMBER_NAME_BAD_RE.search(name):
+        return False
+    if norm_name(name) in _SNS_LABEL_NAMES:
+        return False
+    if re.search(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+", name):
+        return False
+    if re.fullmatch(r"[\d\s.,:/#¥￥円\-]+", name):
+        return False
+    return True
+
+
+def _is_sns_label_card(it: dict) -> bool:
+    """멤버 카드 아래 붙는 'X'·'Instagram'·'TikTok' 같은 SNS 라벨 카드(제목이 비면 urlType 으로)."""
+    if not isinstance(it, dict) or it.get("kind") not in ("image", "button", "link", "social"):
+        return False
+    title = nfkc(it.get("title") or "").strip()
+    if title:
+        return bool(_SNS_LABEL_RE.match(title))
+    ut = str(it.get("urlType") or "").lower()
+    return ut in ("x", "twitter", "instagram", "tiktok", "youtube")
+
+
+def _attach_sns_to_member(member: dict, it: dict, official: set | None = None) -> None:
+    """SNS 라벨 카드의 URL 을 바로 위 멤버의 빈 SNS 필드에만 붙인다(팀 공식 SNS 와 같으면 제외)."""
+    for fld, val in _member_sns_fields(it.get("url") or "", it.get("urlType") or "").items():
+        if official and norm_name(val) in official:
+            continue
+        if not member.get(fld):
+            member[fld] = val
+
+
+def _member_sns_fields(url: str, url_type: str = "") -> dict:
+    """카드 URL → memberProfiles 의 SNS 필드(xUrl·instagramUrl·tiktokUrl). 공식 SNS 만."""
+    out: dict[str, str] = {}
+    u = str(url or "").strip()
+    if not u or is_forbidden_url(u):
+        return out
+    if re.search(r"(?:^|[/.])(?:x|twitter)\.com/", u, re.I):
+        handle = x_handle_from_url(u)
+        if handle and not is_removed_handle(handle):
+            out["xUrl"] = f"https://x.com/{handle}"
+    elif re.search(r"instagram\.com/", u, re.I):
+        cu = clean_sns_url("instagram", u)
+        if cu:
+            out["instagramUrl"] = cu
+    elif re.search(r"tiktok\.com/@", u, re.I):
+        cu = clean_sns_url("tiktok", u)
+        if cu:
+            out["tiktokUrl"] = cu
+    return out
+
+
+def _member_from_card(it: dict, official: set | None = None):
+    """멤버 섹션의 이미지·버튼 카드 → {name, xUrl?...}. 멤버 카드가 아니면 None."""
+    if not isinstance(it, dict) or it.get("kind") not in ("image", "button", "link", "social"):
+        return None
+    name = re.sub(r"\s+", " ", str(it.get("title") or "")).strip()
+    if not _member_name_ok(name):
+        return None
+    url = str(it.get("url") or "").strip()
+    if url and not url.startswith(("http://", "https://")):
+        return None
+    if url and is_forbidden_url(url):
+        return None
+    if url and not re.search(
+            r"(?:^|[/.])(?:x|twitter)\.com/|instagram\.com/|tiktok\.com/@|lit\.link/|linktr\.ee/", url, re.I):
+        return None
+    m = {"name": name}
+    for fld, val in _member_sns_fields(url, it.get("urlType") or "").items():
+        if official and norm_name(val) in official:
+            continue
+        m[fld] = val
+    return m
+
+
+def _member_from_text(it: dict, official: set | None = None):
+    """텍스트 카드(이름 + 본문의 @handle) → 멤버. 예: '猫宮るい | ねこみや るい ■@osahoto_rui ■…'."""
+    if not isinstance(it, dict) or it.get("kind") != "text":
+        return None
+    name = re.sub(r"\s+", " ", str(it.get("title") or "")).strip()
+    if not _member_name_ok(name):
+        return None
+    mh = _MEMBER_HANDLE_RE.search(nfkc(it.get("description") or ""))
+    if not mh:
+        return None
+    handle = mh.group(1)
+    if is_removed_handle(handle):
+        return None
+    xurl = f"https://x.com/{handle}"
+    if official and norm_name(xurl) in official:
+        return None
+    return {"name": name, "xUrl": xurl}
+
+
+def _dedupe_members(members: list) -> list:
+    out, seen = [], set()
+    for m in members:
+        key = norm_name(m.get("name") or "")
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(m)
+    return out
+
+
+def extract_members(parsed: dict) -> list[dict]:
+    """lit.link/linktr 페이지에서 멤버 이름·멤버 X/Instagram/TikTok 을 구조화 추출.
+
+    1) 'MEMBER'·'メンバー' 등 머리글 카드 뒤의 이미지/버튼 카드(이름 + SNS URL) 묶음
+    2) 이름 카드 본문에 '@handle' 이 적힌 텍스트 카드 묶음
+    확실한 묶음(2명 이상)만 돌려주고, 애매하면 빈 목록을 돌려준다(추측 없음).
+    """
+    links = [x for x in ((parsed or {}).get("links") or []) if isinstance(x, dict)]
+    official = {norm_name(v) for v in ((parsed or {}).get("sns") or {}).values() if v}
+    for i, it in enumerate(links):
+        if it.get("kind") != "text":
+            continue
+        head = nfkc(" ".join(str(x or "") for x in (it.get("title"), it.get("description"))))
+        if not _MEMBER_HEADING_RE.search(head) or _MEMBER_HEADING_EXCLUDE_RE.search(head):
+            continue
+        members = []
+        for c in links[i + 1:]:
+            if c.get("kind") in ("movie", "music", "calendar", "shop"):
+                break
+            if c.get("kind") == "text":
+                tm = _member_from_text(c, official)
+                if tm:
+                    members.append(tm)
+                    continue
+                if not str(c.get("title") or "").strip() and not str(c.get("description") or "").strip():
+                    continue
+                break
+            if (c.get("kind") == "image" and not str(c.get("title") or "").strip()
+                    and not str(c.get("url") or "").strip()):
+                continue
+            cm = _member_from_card(c, official)
+            if cm:
+                members.append(cm)
+                continue
+            if members and _is_sns_label_card(c):
+                _attach_sns_to_member(members[-1], c, official)
+                continue
+            break
+        members = _dedupe_members(members)
+        if len(members) >= 2:
+            return members
+    tmembers = []
+    for it in links:
+        tm = _member_from_text(it, official)
+        if tm:
+            tmembers.append(tm)
+    tmembers = _dedupe_members(tmembers)
+    return tmembers if len(tmembers) >= 2 else []
