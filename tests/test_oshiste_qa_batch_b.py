@@ -46,8 +46,9 @@ class TransliterationFixTests(unittest.TestCase):
         self.assertIn('"王道系": "왕도계"', idol_src)
         team_card = read("assets/team-card.js")
         self.assertIn('"王道系": "왕도계"', team_card)
-        # 생성된 카드의 장르 칩은 KO 로 왕도계
-        page = read("idol-stay.html")
+        # 생성된 카드의 장르 칩은 KO 로 왕도계 — 첫 40장 인라인(날짜 롤오버로 바뀜)뿐 아니라
+        # 전체 지연 로딩 카드 청크까지 합쳐 확인한다(장르 칩은 데이터 순서에 따라 인라인에 없을 수 있다).
+        page = full_page_html()
         ko_labels = re.findall(r'<span class="act-chip genre-chip"[^>]*>([^<]*)</span>', page)
         self.assertIn("왕도계", ko_labels)
         self.assertNotIn("王道系", ko_labels)

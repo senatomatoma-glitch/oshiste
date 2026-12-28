@@ -2273,12 +2273,19 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         # 중복 쌍에서 남긴 쪽과 실제 아이돌·K-POP 원본은 유지한다.
         # 2026-12-27 21:22 자동 sync: 1/6 星宙きらり生誕LIVE《単独編》은 VARON 공식 스케줄(auto-varon-58583)이
         # 추가되면서 공식 쪽을 남기고 portal-idol-8de3d5bebb 을 병합 제거했다 → 그 공식 id 로 확인한다.
-        for kept_id in ("portal-idol-e6b9b8c95c", "portal-idol-a577aae8bb", "portal-idol-3647496e31",
+        for kept_id in ("portal-idol-a577aae8bb", "portal-idol-3647496e31",
                         "portal-tick-034f5a002d", "portal-live-54dea76015", "auto-varon-58583",
                         "portal-tick-af5c103835", "portal-live-e5b5d871ce", "portal-tick-a0b5236f4f",
                         "ateez-kobe-20270213", "andteam-kobe-20270203", "cnblue-seoul-20270220",
                         "auto-varon-51862"):
             self.assertIn(kept_id, ids)
+        # 12/28 단발 공연 ちょこみんと初単独公演(portal-idol-e6b9b8c95c)은 자정 롤오버로 공개 일정에서 빠질 수 있다 —
+        # 12/28 일정이 아직 남아 있을 때만 유지 여부를 확인한다(6fb8d15 롤오버 가드와 같은 방식).
+        has_dec28 = any(str(ev.get("start") or "")[:10] == "2026-12-28" for ev in planner["events"])
+        if has_dec28:
+            self.assertIn("portal-idol-e6b9b8c95c", ids)
+        else:
+            self.assertNotIn("portal-idol-e6b9b8c95c", ids)
         page = files["idol-stay.html"]
         for keep in ("I♡DEVIL", "Devil ANTHEM.", "ATEEZ", "&amp;TEAM", "CNBLUE"):
             self.assertIn(keep, page)

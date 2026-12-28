@@ -5417,6 +5417,21 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
                 row["membersKo"] = [ja_to_ko(str(m)) for m in mem]
         teams.append(row)
         index[key] = row
+    # 괄호 너비 등 표기만 다른 별칭 행(예: バブロス(BubRoS.W.A.T) ↔ 프로필 alias バブロス（BubRoS.W.A.T）)은
+    # 정본 aliases 목록에 실제 행 표기도 남긴다 — 데이터만 봐도 별칭 행이 정본에 연결됨을 알 수 있게 한다.
+    for row in teams:
+        canon_key = _norm_name(str(row.get("aliasOf") or ""))
+        if not canon_key:
+            continue
+        canon_row = index.get(canon_key)
+        if canon_row is None or canon_row is row:
+            continue
+        aliases = canon_row.get("aliases")
+        if not isinstance(aliases, list):
+            aliases = []
+            canon_row["aliases"] = aliases
+        if row["name"] not in aliases:
+            aliases.append(row["name"])
     teams.sort(key=lambda r: (-r["eventCount"], r["name"]))
     counts = {
         "teams": len(teams),
