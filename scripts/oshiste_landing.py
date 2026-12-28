@@ -807,6 +807,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
+        '  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">\n'
         '  <!-- OSHISTE_LANDING_JSONLD_START:%s -->\n'
         '  %s\n'
         '  <!-- OSHISTE_LANDING_JSONLD_END:%s -->\n'
@@ -822,6 +823,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         "  gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });\n"
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
+        '  <script src="assets/home-btn.js?v=20261228a" defer></script>\n'
         '</head>\n'
     ) % (
         esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, hreflang, page_url,
@@ -1291,11 +1293,11 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '<div class="wrap" data-today="%s" data-page="%s">' % (esc(today_iso), esc(page["file"])),
         '  <header class="hero">',
         '    <div class="hero-top">',
-        '      <div class="hero-brand">',
+        '      <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">',
         '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">',
         '        <h1 %s>%s</h1>' % (pa(page["h1_ko"], page["h1_ja"]), esc(page["h1_ko"])),
-        '      </div>',
-        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',
+        '      </a>',
+        '      <div class="hero-right"><a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a><button id="lang-toggle" class="lang-btn" type="button" data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',
         '    </div>',
         '    <p class="hero-sub" %s>%s</p>' % (pa(hero_sub_ko, hero_sub_ja), esc(hero_sub_ko)),
         '    <div class="hero-meta">',

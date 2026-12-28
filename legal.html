@@ -54,6 +54,7 @@
     .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 20px clamp(14px, 4vw, 22px) 0; }
     .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
     .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 {
@@ -113,6 +114,7 @@
     .updated-foot { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: right; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
   </style>
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:legal -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/legal.html#webpage","url":"https://oshiste.com/legal.html","name":"오시스테 · 법적 표시 및 운영 안내 (이용약관·개인정보·특상법)","description":"오시스테 이용약관, 개인정보처리방침, 특정상거래법 및 운영자 안내입니다. 정가 이하 양도·동행·사전주문 접수 창구로서의 서비스 성격과 개인정보 취급, 제휴 링크(PR) 고지를 안내합니다.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/legal.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/legal.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"법적 표시 · 운영 안내","item":"https://oshiste.com/legal.html"}]}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:legal -->
@@ -128,16 +130,20 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
 </head>
 <body id="top">
   <div class="wrap">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
           <h1 data-ko="법적 표시 · 운영 안내" data-ja="法的表示・運営案内">법적 표시 · 운영 안내</h1>
+        </a>
+        <div class="hero-right">
+          <a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
         </div>
-        <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
       </div>
       <p class="hero-sub" data-ko="오시스테 이용약관 · 개인정보처리방침 · 특정상거래법 및 운영자 안내" data-ja="推しステ 利用規約・プライバシーポリシー・特定商取引法・運営者案内">오시스테 이용약관 · 개인정보처리방침 · 특정상거래법 및 운영자 안내</p>
       <nav class="nav" aria-label="오시스테 메뉴">

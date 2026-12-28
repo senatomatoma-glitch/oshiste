@@ -1928,6 +1928,7 @@
     .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->
@@ -1941,18 +1942,19 @@
   gtag('event', 'page_view', { site_language: window.__oshBootLang === 'ja' ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">
           <div class="hero-brand-txt">
             <h1>오시스테</h1>
             <span class="hero-tagline" aria-hidden="true">IDOL LIVE × STAY</span>
           </div>
-        </div>
+        </a>
         <div class="hero-right">
           <a class="hero-board top-board" href="board.html" data-ko="🎫 티켓 양도·교환 게시판" data-ja="🎫 チケット譲渡・交換 掲示板">🎫 티켓 양도·교환 게시판</a>
           <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환" data-aria-ko="언어 전환" data-aria-ja="言語切替">JA</button>

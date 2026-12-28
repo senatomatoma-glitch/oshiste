@@ -272,6 +272,7 @@
       .post-list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
     }
   </style>
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:board -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"CollectionPage","@id":"https://oshiste.com/board.html#webpage","url":"https://oshiste.com/board.html","name":"오시스테 게시판 · 정가양도 · 동행 모집 · 팬 제보","description":"아이돌 티켓 정가양도·교환·동행 모집 게시판. 정가 이하만 등록되고, 팬 제보 공연 정보와 공식·본인 인증 배지를 함께 확인할 수 있습니다.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/board.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/board.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"오시스테 게시판","item":"https://oshiste.com/board.html"}]}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:board -->
@@ -287,16 +288,18 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
           <h1><span data-i18n="brand">오시스테</span> <span class="sub" data-i18n="boardTitle">게시판</span></h1>
-        </div>
+        </a>
         <div class="hero-right">
+          <a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a>
           <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
         </div>
       </div>

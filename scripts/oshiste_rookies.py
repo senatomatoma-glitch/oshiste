@@ -919,7 +919,9 @@ def _head_html(jsonld_script: str) -> str:
         "  gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });\n"
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
+        '  <script src="assets/home-btn.js?v=20261228a" defer></script>\n'
         '  <style>\n%s\n  </style>\n'
+        '  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">\n'
         '</head>\n'
     ) % (
         esc(TITLE_KO), esc(TITLE_KO), esc(DESC_KO), OG_IMAGE, OG_ALT, esc(DESC_KO), page_url, hreflang, page_url,
@@ -1457,12 +1459,12 @@ def render_html(doc: dict, today: datetime.date) -> str:
             esc(today.isoformat()), esc(PAGE_FILE), esc(doc.get("generatedAt") or "")),
         '  <header class="hero">',
         '    <div class="hero-top">',
-        '      <div class="hero-brand">',
+        '      <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">',
         '        <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">',
         '        <h1><span class="hero-emoji">%s</span><span class="hero-title" %s>%s</span></h1>' % (
             esc(H1_EMOJI), pa(H1_TEXT_KO, H1_TEXT_JA), esc(H1_TEXT_KO)),
-        '      </div>',
-        '      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" '
+        '      </a>',
+        '      <div class="hero-right"><a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a><button id="lang-toggle" class="lang-btn" type="button" '
         'data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>',
         '    </div>',
         '    <p class="hero-sub" %s>%s</p>' % (pa(sub_ko, sub_ja), esc(sub_ko)),

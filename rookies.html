@@ -47,6 +47,7 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
   <style>
 /* 🌟 이달의 신인 전용 — 랜딩 공용 토큰/헤더/푸터(landing.css) 위에 카드만 얹는다 */
     /* 🌟 이모지 분리 — landing.css 의 .hero h1 그라데이션(background-clip: text · color: transparent)이
@@ -210,16 +211,17 @@
     .lang-btn { min-height: 44px; min-width: 44px; }
     .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
   </style>
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
 </head>
 <body data-title-ko="오시스테 · 🌟 이달의 신인 — 데뷔·신멤버·재시동 공연" data-title-ja="推しステ · 🌟 今月の新人 — デビュー・新メンバー・再始動公演" data-desc-ko="이번 달과 다음 달에 데뷔·신멤버 공개·재시동 무대를 갖는 아이돌 신인 그룹 공연을 공연 제목 근거로 분류해 모았어요. 회장·티켓 판매 일정·당일권 정보까지 한눈에 확인하세요." data-desc-ja="今月・来月にデビュー・新メンバー発表・再始動のステージを迎える新人アイドルグループの公演を、公演タイトルの根拠だけで分類してまとめました。会場・チケット販売日程・当日券情報まで一目で確認できます。">
 <div class="wrap" data-today="2026-12-28" data-page="rookies.html" data-generated="2026-12-28T11:01:03+09:00">
   <header class="hero">
     <div class="hero-top">
-      <div class="hero-brand">
+      <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
         <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">
         <h1><span class="hero-emoji">🌟</span><span class="hero-title" data-ko="이달의 신인" data-ja="今月の新人">이달의 신인</span></h1>
-      </div>
-      <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>
+      </a>
+      <div class="hero-right"><a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a><button id="lang-toggle" class="lang-btn" type="button" data-aria-ko="언어 전환" data-aria-ja="言語切替" aria-label="언어 전환">JA</button></div>
     </div>
     <p class="hero-sub" data-ko="이번 달·다음 달(2026.12~2027.1) 데뷔·신멤버·재시동 공연 34건 · 2026.12.28(월) 기준" data-ja="今月・来月（2026年12月〜2027年1月）のデビュー・新メンバー・再始動公演34件・2026.12.28（月）時点">이번 달·다음 달(2026.12~2027.1) 데뷔·신멤버·재시동 공연 34건 · 2026.12.28(월) 기준</p>
     <div class="hero-meta"><a class="hero-board" href="ranking.html" data-ko="🏆 랭킹" data-ja="🏆 ランキング">🏆 랭킹</a><a class="hero-board" href="rookies.html" aria-current="page" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a><a class="hero-board" href="news.html" data-ko="📰 뉴스" data-ja="📰 ニュース">📰 뉴스</a><a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a><a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a><a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a><a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a><a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a><a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a><a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a><a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a><a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a><a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a></div>

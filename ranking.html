@@ -33,8 +33,9 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261228a">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261228c">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261228d">
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"CollectionPage","@id":"https://oshiste.com/ranking.html#webpage","url":"https://oshiste.com/ranking.html","name":"오시스테 · 🏆 멤버·그룹 X 팔로워 랭킹","description":"오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.","inLanguage":["ko","ja"],"isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/ranking.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/ranking.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"🏆 랭킹","item":"https://oshiste.com/ranking.html"}]}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:ranking -->
@@ -50,16 +51,17 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
 </head>
 <body data-title-ko="오시스테 · 🏆 멤버·그룹 X 팔로워 랭킹" data-title-ja="推しステ · 🏆 メンバー・グループ フォロワーランキング" data-desc-ko="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요." data-desc-ja="推しステに収録されたアイドルメンバーとグループのXフォロワー数を、メンバー別・グループ合計別にランキングで表示。メンバー写真・名前・グループ・個人Xリンクと集計時点を一緒に確認でき、グループ絞り込みや検索で探せます。">
   <div class="wrap" data-page="ranking.html" data-today="2026-12-28">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">
           <h1><span class="hero-emoji">🏆</span><span class="hero-title" data-ko="멤버·그룹 팔로워 랭킹" data-ja="メンバー・グループ フォロワーランキング">멤버·그룹 팔로워 랭킹</span></h1>
-        </div>
-        <div class="hero-right"><button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button></div>
+        </a>
+        <div class="hero-right"><a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a><button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button></div>
       </div>
       <p class="hero-sub" data-ko="💗 아이돌 멤버와 그룹의 X 팔로워 수를 순위로 모았어요. 멤버 랭킹과 그룹 합계 랭킹을 탭으로 전환하고, 이름·핸들·그룹으로 찾아보세요." data-ja="💗 アイドルメンバーとグループのXフォロワー数をランキングでまとめました。メンバーランキングとグループ合計ランキングをタブで切り替え、名前・ID・グループで探せます。">💗 아이돌 멤버와 그룹의 X 팔로워 수를 순위로 모았어요. 멤버 랭킹과 그룹 합계 랭킹을 탭으로 전환하고, 이름·핸들·그룹으로 찾아보세요.</p>
       <div class="hero-meta">

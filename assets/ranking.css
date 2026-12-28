@@ -381,3 +381,11 @@ html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-wei
   .rank-ava { width: 40px; height: 40px; }
   .rank-count { font-size: 14px; }
 }
+
+/* 하단 안내 문구(JA) — 마지막 줄에 'す。' 같은 한 조각만 남지 않게 줄을 고르게 나눈다 (2026-12-28)
+ * word-break: keep-all 을 함께 쓰면 '。'가 다음 줄 머리로 떨어져(kinsoku 위반) 오히려 지저분해져서
+ * 기본 일본어 줄바꿈을 두고 text-wrap: balance 로 마지막 줄만 짧아지는 것을 막는다. */
+html[data-lang="ja"] .note {
+  text-wrap: pretty;
+  text-wrap: balance;
+}

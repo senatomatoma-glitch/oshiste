@@ -54,6 +54,7 @@
     .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 20px clamp(14px, 4vw, 22px) 0; }
     .hero { padding: 6px 2px 12px; display: flex; flex-direction: column; gap: 8px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hero-brand { display: flex; align-items: center; gap: 1px; min-width: 0; }
     .hero-logo { height: clamp(38px, 9.6vw, 56px); width: auto; display: block; flex: 0 0 auto; margin-right: -2px; transform: translateY(-1.5px); filter: drop-shadow(0 2px 5px rgba(196, 61, 104, 0.18)); }
     .hero h1 {
@@ -116,6 +117,7 @@
     .updated { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: right; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:groupbuy -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"CollectionPage","@id":"https://oshiste.com/groupbuy.html#webpage","url":"https://oshiste.com/groupbuy.html","name":"오시스테 · 생일·기념일 공동구매 (모금 현황)","description":"공식 계정 인증(공식)이 확인된 아이돌 팀의 생일 광고·축하 화환·배너 공동구매 진행률과 정산 내역을 보여주는 게시판. 송금·환불은 팬과 팀이 직접 진행합니다.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/groupbuy.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/groupbuy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"생일·기념일 공동구매","item":"https://oshiste.com/groupbuy.html"}]}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:groupbuy -->
@@ -131,16 +133,20 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테">
           <h1 data-ko="생일·기념일 공동구매" data-ja="生誕祭・記念日 共同購入">생일·기념일 공동구매</h1>
+        </a>
+        <div class="hero-right">
+          <a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
         </div>
-        <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button>
       </div>
       <p class="hero-sub" data-ko="팬이 모여 생일 광고·축하 화환·배너를 사 주는 팀 공식 공동구매의 진행률 판입니다." data-ja="ファンが集まって生誕広告・お祝いフラワー・バナーを贈る、チーム公式の共同購入の進捗ボードです。">팬이 모여 생일 광고·축하 화환·배너를 사 주는 팀 공식 공동구매의 진행률 판입니다.</p>
       <nav class="nav" aria-label="오시스테 메뉴">

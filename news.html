@@ -48,6 +48,7 @@
   gtag('event', 'page_view', { site_language: (window.OshisteLang && window.OshisteLang.detect && window.OshisteLang.detect() === 'ja') ? 'ja' : 'ko' });
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
+  <script src="assets/home-btn.js?v=20261228a" defer></script>
   <style>
     /* 🌟 이모지 분리 — landing.css 의 .hero h1 그라데이션(background-clip: text · color: transparent)이
        이모지까지 덮어 검게 뭉개지는 것을 막는다 (rookies.html 과 같은 처리) */
@@ -130,16 +131,18 @@
       .news-title { font-size: 15px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
 </head>
 <body data-title-ko="오시스테 · 아이돌 뉴스" data-title-ja="推しステ · アイドルニュース" data-desc-ko="일본 아이돌·K-POP·지하아이돌 매체가 공개한 RSS에서 최신 기사 제목과 매체, 시각, 짧은 설명을 한눈에 모아 보여 주는 오시스테 아이돌 뉴스 코너예요. 기사에 나온 팀 이름을 누르면 오시스테 팀 페이지로 바로 이어집니다." data-desc-ja="アイドル・K-POP・地下アイドルの各メディアが公開しているRSSから、最新記事の見出し・媒体・時刻・短い説明をまとめて表示する推しステのアイドルニュースコーナーです。記事に出てくるチーム名を押すと、推しステのチームページに移動します。">
   <div class="wrap" data-page="news.html">
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
           <img class="hero-logo" src="assets/oshiste-mark.png" alt="오시스테" data-alt-ko="오시스테" data-alt-ja="推しステ">
           <h1><span class="hero-emoji">📰</span><span class="hero-title" data-ko="아이돌 뉴스" data-ja="アイドルニュース">아이돌 뉴스</span></h1>
-        </div>
+        </a>
         <div class="hero-right">
+          <a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a>
           <button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환" data-aria-ko="언어 전환" data-aria-ja="言語切替">JA</button>
         </div>
       </div>

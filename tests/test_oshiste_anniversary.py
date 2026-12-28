@@ -117,7 +117,8 @@ class AnniversaryPageTests(unittest.TestCase):
         self.assertGreaterEqual(check("data-ko", "data-ja", "text"), 40)
         self.assertEqual(check("data-ko-placeholder", "data-ja-placeholder", "placeholder"), 2)
         self.assertEqual(check("data-ko-alt", "data-ja-alt", "alt"), 1)
-        self.assertEqual(check("data-aria-ko", "data-aria-ja", "aria"), 2)
+        # 2026-12-28: 상단 🏠 홈 버튼 + 왼쪽 위 로고 홈 링크가 늘어 2 → 4
+        self.assertEqual(check("data-aria-ko", "data-aria-ja", "aria"), 4)
 
     def test_js_str_blocks_are_language_pure(self):
         m = re.search(r"var STR = \{\s*ko: \{(.*?)\n    \},\s*\n    ja: \{(.*?)\n    \}\s*\n  \};",
