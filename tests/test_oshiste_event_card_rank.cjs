@@ -250,7 +250,7 @@ test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #122 ·
   const team = lookup('びっくえんじぇる');
   assert.ok(team && team.memberProfiles.length === 7, 'team fixture');
   const rank = FOLLOWERS.teams.find((t) => normName(t.name) === normName('びっくえんじぇる'));
-  assert.ok(rank && rank.rank === 122 && rank.followersSum === 81591, 'team rank fixture');
+  assert.ok(rank && rank.rank === 123 && rank.followersSum === 81597, 'team rank fixture');
   const members = FOLLOWERS.members.filter((m) => m.teamKey === rank.teamKey);
   assert.equal(members.length, 7);
 
@@ -269,10 +269,10 @@ test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #122 ·
   assert.equal(badges.length, 1, 'one team rank badge in 팀 정보 row');
   const badge = badges[0];
   assert.ok(badge.textContent.includes('🏆'), badge.textContent);
-  assert.ok(badge.textContent.includes('#122'), badge.textContent);
+  assert.ok(badge.textContent.includes('#123'), badge.textContent);
   assert.ok(badge.textContent.includes('8.2만'), badge.textContent);
   assert.equal(badge.href, 'ranking.html?team=' + encodeURIComponent(rank.teamKey));
-  assert.ok(badge.getAttribute('aria-label').includes('그룹 팔로워 랭킹 122위'));
+  assert.ok(badge.getAttribute('aria-label').includes('그룹 팔로워 랭킹 123위'));
   assert.equal(byClass(badge, 'solo-rank-partial').length, 0, 'full team has no 일부');
 
   // 멤버 그리드 — 7명 전원 팔로워 배지
@@ -290,7 +290,7 @@ test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #122 ·
   assert.equal(topBadge.getAttribute('data-rank'), String(top.rank));
   assert.ok(topBadge.textContent.includes('2.4만'), topBadge.textContent);
   assert.ok(topBadge.textContent.includes('#' + top.rank), topBadge.textContent);
-  assert.ok(topBadge.getAttribute('aria-label').includes('팔로워 23,506명'));
+  assert.ok(topBadge.getAttribute('aria-label').includes('팔로워 23,505명'));
   // 배지는 이름 아래·𝕏 버튼 위
   const kids = topItem.childNodes.map((n) => n.className);
   assert.ok(kids.indexOf('solo-member-followers') >= 0 && kids.indexOf('solo-member-x') > kids.indexOf('solo-member-followers'));
@@ -312,11 +312,11 @@ test('JA 공연 카드: 8.2万 표기 · 랭킹 링크에 &lang=ja · 멤버 2.4
   assert.ok(badge, 'rank badge');
   assert.ok(badge.textContent.includes('8.2万'), badge.textContent);
   assert.equal(badge.href, 'ranking.html?team=' + encodeURIComponent('びっくえんじぇる') + '&lang=ja');
-  assert.ok(badge.getAttribute('aria-label').includes('グループフォロワーランキング 122位'));
+  assert.ok(badge.getAttribute('aria-label').includes('グループフォロワーランキング 123位'));
   const top = FOLLOWERS.members.filter((m) => m.teamKey === 'びっくえんじぇる').sort((a, b) => b.followers - a.followers)[0];
   const topBadge = memberItem(c.card, top.name).querySelector('.solo-member-followers');
   assert.ok(topBadge.textContent.includes('2.4万'), topBadge.textContent);
-  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,506人・全体 430位'));
+  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 427位'));
   // JA 배지에 한글 없음
   const rankText = byClass(badge, 'solo-rank-text')[0].textContent;
   assert.equal(/[\uac00-\ud7a3]/.test(rankText), false, rankText);

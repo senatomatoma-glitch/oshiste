@@ -79,7 +79,13 @@ class MemberFollowersDataTests(unittest.TestCase):
                                round(doc["coverage"]["collected"] / doc["coverage"]["totalMembers"], 4), places=4)
         # followers null 등 제외 건수는 상태별로만 기록(null 을 0으로 바꾸지 않는다)
         self.assertIsInstance(doc["coverage"]["excluded"], dict)
-        self.assertEqual(doc["coverage"]["excluded"].get("zero_or_invalid"), 13)  # 0명 13명은 랭킹에서 제외
+        # 2026-12-28 10:18 JST 유키 전수 재수집(result_유키_2026-12-28.json, 6,796행) 반영
+        #   성공 6,216행 / 실패 86행(not_found 79 · suspended 7) / 예외 494행(protected 53 · no_handle 441)
+        self.assertEqual(doc["coverage"]["excluded"], {
+            "protected": 53, "no_handle": 441, "not_found": 79, "suspended": 7})
+        self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
+        self.assertEqual(doc["coverage"]["collected"], 6216)
+        self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
         self.assertGreaterEqual(len(self.teams), 100)
@@ -209,13 +215,19 @@ class MemberFollowersDataTests(unittest.TestCase):
         kept = {followers.norm_handle(m.get("xUrl")) for m in noseed["memberProfiles"]}
         self.assertEqual(kept, {"airu_noseed", "kao_noseed", "mina_noseed", "miubu_noseed",
                                 "rina_noseed", "sato_noseed", "yuika_noseed"})
-        # 12명은 멤버 랭킹에서도 빠지고, 0명 규칙으로 링크 없이 제외된 NO SEED 7명 중 1명(1폴로워)만 남는다
+        # 12명은 멤버 랭킹에서도 빠지고, NO SEED 7명은 X 링크·핸들은 프로필에 유지하되
+        # 2026-12-28 10:18 결과에서 protected · excludeFromRanking=true → 랭킹에서는만 제외된다.
         ranked = {m["handle"] for m in self.members}
         self.assertFalse(ranked & set(removed))
-        self.assertIn("rina_noseed", ranked)
-        self.assertEqual([m["handle"] for m in self.members if m["followers"] < 10], ["rina_noseed"])
-        self.assertEqual(self.doc["coverage"]["excluded"].get("no_profile_x"), 5)
-        self.assertEqual(self.doc["coverage"]["excluded"].get("zero_or_invalid"), 13)
+        noseed_handles = {"airu_noseed", "kao_noseed", "mina_noseed", "miubu_noseed",
+                          "rina_noseed", "sato_noseed", "yuika_noseed"}
+        self.assertEqual(ranked & noseed_handles, set())
+        # 신규 미존재 1명: 菫川みお(@RiMMiR_mio, 오전 196명 → not_found) — 랭킹에서 빠진다
+        self.assertNotIn("rimmir_mio", ranked)
+        self.assertNotIn("菫川みお", {m["name"] for m in self.members})
+        self.assertEqual(self.doc["coverage"]["excluded"].get("protected"), 53)  # 비공개 53명 상태값 보존
+        self.assertEqual(self.doc["coverage"]["excluded"].get("not_found"), 79)
+        self.assertIsNone(self.doc["coverage"]["excluded"].get("no_profile_x"))
 
     def test_public_safety_clean(self):
         # rank·followers 같은 숫자 필드는 평가 대상에서 빼고(702·802 처럼 호실 번호 패턴과 겹치므로),
@@ -412,6 +424,22 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(doc["members"], [])
         self.assertEqual(doc["teams"], [])
         for handle in ("aa1", "aa2", "aa3", "bb1"):
+            self.assertNotIn(handle, [m["handle"] for m in doc["members"]])
+
+    def test_no_handle_status_and_exclude_from_ranking_flag(self):
+        # status 가 no_handle(핸들 없음)도 null 로 뭉개지 않고 상태 그대로 counts 된다.
+        # excludeFromRanking=true 는 followers 숫자가 있어도 랭킹·합계에서만 뺀다(NO SEED 규칙).
+        results = [
+            {"handle": None, "followers": None, "name": "A Three", "team": "ALPHA", "status": "no_handle"},
+            {"handle": "aa1", "followers": 1300, "status": "ok", "excludeFromRanking": True},
+            {"handle": "aa2", "followers": None, "status": "protected", "excludeFromRanking": True},
+            {"handle": "bb1", "followers": 400, "status": "ok", "excludeFromRanking": False},
+        ]
+        doc, stats = followers.build_document(self._profiles(), {}, results, "2026-12-28", NOW)
+        self.assertEqual(stats["excluded"], {"no_handle": 1, "exclude_from_ranking": 1, "protected": 1})
+        self.assertEqual([m["handle"] for m in doc["members"]], ["bb1"])
+        self.assertEqual({t["name"]: t["countedMembers"] for t in doc["teams"]}, {"BETA": 1})
+        for handle in ("aa1", "aa2"):
             self.assertNotIn(handle, [m["handle"] for m in doc["members"]])
 
     def test_zero_followers_excluded_from_ranking_and_sums(self):

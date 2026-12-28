@@ -16,7 +16,9 @@
 - handle 이 없거나 안 맞으면 team + (name 또는 nameKo) 정확 일치로만 맞춘다(추측 매칭 금지).
 - 같은 handle 결과가 여러 번이면 checkedAt 이 가장 늦은 값을 쓴다.
 - followers 가 숫자가 아니거나 null 이면 0으로 바꾸지 않고 랭킹·합계에서 제외한다.
-  (status: protected / suspended / not_found 등도 같은 이유로 제외 — status 별 건수만 기록)
+  (status: protected / suspended / not_found / no_handle 등도 같은 이유로 제외 — status 별 건수만 기록)
+- 결과 행의 excludeFromRanking 이 true 이면 followers 숫자가 있어도 랭킹·합계에서 제외한다
+  (NO SEED 처럼 X 핸들·프로필 링크는 유지하되 랭킹에서만 빼는 계정 — excluded["exclude_from_ranking"]).
 - followers 가 0 이하(0명·음수)이면 점거·비활성·수집 오류로 보고 랭킹·합계에서 제외한다(excluded["zero_or_invalid"]).
   0명을 0 으로도 랭킹에 올리지 않는다.
 - 팀+이름으로만 매칭됐는데 프로필에 확인된 X 링크(xUrl)가 없는 멤버는 결과의 handle 로 링크를 되살리지 않고
@@ -66,7 +68,7 @@ REAL_NOTE = ("실제 수집값 — oshiste-followers/result_*.json 을 scripts/s
 
 # followers 가 없을 때의 상태값(수집 담당이 result 파일에 status 로 적어 보낼 수 있다).
 # null 은 절대 0 으로 바꾸지 않는다 — 랭킹·그룹 합계에서 제외한다.
-EXCLUDED_STATUSES = ("protected", "suspended", "not_found")
+EXCLUDED_STATUSES = ("protected", "suspended", "not_found", "no_handle")
 # 급변 자동 보류(quarantine): 직전 스냅샷 대비 이 비율 또는 절대 인원을 넘으면 보류.
 QUARANTINE_PCT = 0.30
 QUARANTINE_ABS = 5000
@@ -589,6 +591,11 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
             # 0명(점거·비활성·수집 오류 의심)은 랭킹에도 팀 합계에도 올리지 않는다.
             stats["invalid"] += 1
             excluded["zero_or_invalid"] = excluded.get("zero_or_invalid", 0) + 1
+            continue
+        if entry.get("excludeFromRanking") is True:
+            # NO SEED 등 — X 핸들·프로필 링크는 유지하되 랭킹·합계에서만 빼는 계정.
+            stats["invalid"] += 1
+            excluded["exclude_from_ranking"] = excluded.get("exclude_from_ranking", 0) + 1
             continue
         handle = norm_handle(entry.get("handle") or entry.get("xUrl") or entry.get("url") or "")
         member = match_result(entry, members_prof, by_handle)
