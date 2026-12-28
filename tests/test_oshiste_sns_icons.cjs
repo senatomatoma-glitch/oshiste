@@ -390,13 +390,14 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,551팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,574팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
   // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
   // 2026-12-28 T-399 티켓 3사 출연진 보강(LivePocket オフィシャルリンク 공식 X 24팀): 1,551→1575팀 · X 1,493→1517
-  assert.equal(keys.length, 1575);
-  assert.equal(SOCIAL.counts.x, 1517);
+  // 2026-12-28 T-397 실사 반영: 月深乃絢 별칭 통합(-1팀) · 창민/태용 오연결 X 제거(-2 X) → 1574팀 · X 1514
+  assert.equal(keys.length, 1574);
+  assert.equal(SOCIAL.counts.x, 1514);
   assert.equal(SOCIAL.counts.instagram, 795);
   assert.equal(SOCIAL.counts.youtube, 801);
   let withAny = 0;

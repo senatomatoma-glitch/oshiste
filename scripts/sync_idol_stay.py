@@ -5062,7 +5062,7 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
     "すごいバンド名にしたかった。", "Goo Goo Goo", "Jo(ex.SOLZICK)",
     "ハヤシケイ", "三島想平", "大石裕太郎",
 )})
-TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases")
+TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking")
 
 
 # 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).
@@ -5227,6 +5227,8 @@ def _clean_member_profiles(items) -> list:
             val = m.get(field)
             if isinstance(val, str) and val.strip():
                 item[field] = val.strip()
+        if m.get("excludeFromRanking") is True:
+            item["excludeFromRanking"] = True  # K-POP 솔로 등 랭킹 제외 멤버(2026-12-28)
         out.append(item)
     return out
 

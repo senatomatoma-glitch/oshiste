@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261228a">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261228d">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261228e">
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -84,8 +84,9 @@
     <p class="rk-status-banner" id="ranking-status-banner" role="status" data-ko="📊 집계 완료 · 팔로워 수는 집계 시점 기준" data-ja="📊 集計済み・フォロワー数は集計時点基準">📊 집계 완료 · 팔로워 수는 집계 시점 기준</p>
 
     <section class="stat-row rk-stats" data-aria-ko="요약" data-aria-ja="概要" aria-label="요약">
-      <div class="stat-card">
+      <div class="stat-card rk-stat-when">
         <span class="stat-k" data-ko="집계 시점" data-ja="集計時点">집계 시점</span>
+        <span class="stat-u rk-stat-year" id="rk-checked-year">—</span>
         <span class="stat-v rk-stat-date" id="rk-checked-at">—</span>
       </div>
       <div class="stat-card">
@@ -122,9 +123,11 @@
       <button class="rk-region-chip active" type="button" data-rk-region="all" aria-pressed="true" data-ko="전체" data-ja="すべて">전체</button>
       <button class="rk-region-chip" type="button" data-rk-region="osaka" aria-pressed="false" data-ko="오사카" data-ja="大阪">오사카</button>
       <button class="rk-region-chip" type="button" data-rk-region="tokyo" aria-pressed="false" data-ko="도쿄" data-ja="東京">도쿄</button>
+      <button class="rk-region-chip" type="button" data-rk-region="nagoya" aria-pressed="false" data-ko="나고야" data-ja="名古屋">나고야</button>
+      <button class="rk-region-chip" type="button" data-rk-region="fukuoka" aria-pressed="false" data-ko="후쿠오카" data-ja="福岡">후쿠오카</button>
       <button class="rk-region-chip" type="button" data-rk-region="other" aria-pressed="false" data-ko="기타" data-ja="その他">기타</button>
     </div>
-    <p class="rk-tier-note rk-region-note" data-ko="ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄 외는 기타 · 미기재 포함)" data-ja="ℹ️ 地域はチームプロフィールの活動拠点表記に基づきます。（大阪・東京以外はその他・未記載を含む）">ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄 외는 기타 · 미기재 포함)</p>
+    <p class="rk-tier-note rk-region-note" data-ko="ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄·나고야·후쿠오카 외는 기타 · 미기재 포함)" data-ja="ℹ️ 地域はチームプロフィールの活動拠点表記に基づきます。（大阪・東京・名古屋・福岡以外はその他・未記載を含む）">ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄·나고야·후쿠오카 외는 기타 · 미기재 포함)</p>
 
     <div class="rk-sort-bar">
       <span class="rk-sort-label" data-ko="↕ 정렬" data-ja="↕ 並び替え">↕ 정렬</span>
@@ -206,6 +209,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20261228b" defer></script>
-  <script src="assets/ranking.js?v=20261228b" defer></script>
+  <script src="assets/ranking.js?v=20261228c" defer></script>
 </body>
 </html>

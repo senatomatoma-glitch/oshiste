@@ -23,6 +23,9 @@
   0명을 0 으로도 랭킹에 올리지 않는다.
 - 팀+이름으로만 매칭됐는데 프로필에 확인된 X 링크(xUrl)가 없는 멤버는 결과의 handle 로 링크를 되살리지 않고
   제외한다(excluded["no_profile_x"] — 점거·미확인 계정).
+- K-POP 가드(2026-12-28 세나님 확정): 팀명·별칭에 한글이 있는 팀(K-POP)이거나 팀·멤버 프로필에
+  excludeFromRanking=true 가 붙은 팀/멤버는 팔로워 결과가 숫자로 와도 일본 아이돌 랭킹(members·teams 합계)에
+  절대 올리지 않는다(excluded["kpop_guard"]). 프로필·링크는 유지하되 랭킹에서만 뺀다.
 - 급변 가드(quarantine): 직전 스냅샷(data/idol_member_followers.json) 대비 ±30% 또는 ±5,000명을 넘게
   달라진 값은 자동 보류한다(랭킹에 반영하지 않고 quarantine 목록에만 남김, --no-quarantine 로 해제).
 - 그룹 합계(followersSum)는 **팔로워 수가 확인된 멤버만 더한 값**이고,
@@ -97,11 +100,17 @@ TIER_NOTE = "메이저 분류 기준은 오시스테 자체 기준이며 추후 
 # 大阪 → osaka · 東京 → tokyo · 그 외 기재값 → other · 미기재(빈 값) → unknown
 # UI 의 '기타' 칩은 other + unknown 을 함께 보여 준다.
 REGION_NOTE = "지역은 팀 프로필에 적힌 활동 거점 표기 기준이며 추측으로 채우지 않는다."
-REGIONS = ("osaka", "tokyo", "other", "unknown")
+REGIONS = ("osaka", "tokyo", "nagoya", "fukuoka", "other", "unknown")
+NAGOYA_KEYS = ("愛知", "名古屋", "아이치", "나고야")
+FUKUOKA_KEYS = ("福岡", "博多", "후쿠오카", "하카타")
 
 
 def region_of(team) -> str:
-    """팀 프로필의 base(없으면 baseKo) 표기만으로 지역을 정한다."""
+    """팀 프로필의 base(없으면 baseKo) 표기만으로 지역을 정한다.
+
+    2026-12-28 세나님 확정: 오사카·도쿄 외에 나고야(愛知·名古屋)와 후쿠오카(福岡·博多)를 별도 지역으로 둔다.
+    복수 표기('名古屋、大阪')는 기존처럼 오사카를 먼저 본다.
+    """
     raw = str((team or {}).get("base") or (team or {}).get("baseKo") or "").strip()
     if not raw:
         return "unknown"
@@ -110,6 +119,10 @@ def region_of(team) -> str:
         return "osaka"
     if "東京" in s or "도쿄" in s:
         return "tokyo"
+    if any(k in s for k in NAGOYA_KEYS):
+        return "nagoya"
+    if any(k in s for k in FUKUOKA_KEYS):
+        return "fukuoka"
     return "other"
 
 
@@ -144,6 +157,32 @@ PHOTO_EMPTY_EXCEPTIONS = frozenset({
     ("あまでじ", "ねむ"),   # idolwatch placeholder(빈 이미지)·공개 X 아바타도 빈 이미지
     ("あまでじ", "しの"),   # 〃
 })
+
+# K-POP 가드 — 한글 팀명·별칭(예: 태연 (소녀시대)·서은광 (비투비)·아이유) 또는
+# 프로필/멤버 프로필의 excludeFromRanking=true(예: J.Y. Park)면 일본 아이돌 랭킹에 넣지 않는다.
+HANGUL_RE = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+
+
+def has_hangul(text) -> bool:
+    return bool(HANGUL_RE.search(str(text or "")))
+
+
+def is_kpop_or_excluded_team(team) -> bool:
+    """팀이 K-POP(한글 팀명/별칭)이거나 excludeFromRanking=true 면 랭킹에서 뺀다."""
+    if not isinstance(team, dict):
+        return False
+    if team.get("excludeFromRanking") is True:
+        return True
+    if has_hangul(team.get("name") or ""):
+        return True
+    return any(has_hangul(a) for a in (team.get("aliases") or []))
+
+
+def is_excluded_member(profile, team_blocked: bool = False) -> bool:
+    """멤버 프로필의 excludeFromRanking=true 또는 K-POP 팀 소속이면 랭킹에서 뺀다."""
+    if team_blocked:
+        return True
+    return isinstance(profile, dict) and profile.get("excludeFromRanking") is True
 
 
 # --------------------------------------------------------------------------- 유틸
@@ -280,6 +319,7 @@ def index_profiles(profiles_doc: dict):
             total = max(total, len(t["members"]))
         total = max(total, len(profiles))
         cat = t.get("category")
+        team_blocked = is_kpop_or_excluded_team(t)
         team = {
             "name": name,
             "teamKey": team_key,
@@ -289,6 +329,7 @@ def index_profiles(profiles_doc: dict):
             "officialX": valid_x_url(links.get("x") or ""),
             "base": str(t.get("base") or "").strip(),
             "region": region_of(t),
+            "excludeFromRanking": team_blocked,
         }
         teams.append(team)
         for m in profiles:
@@ -304,6 +345,7 @@ def index_profiles(profiles_doc: dict):
                 "xUrl": x_url,
                 "handle": handle if is_handle(handle) else "",
                 "photo": str(m.get("photo") or ""),
+                "excludeFromRanking": is_excluded_member(m, team_blocked),
             }
             members.append(rec)
             if rec["handle"]:
@@ -638,6 +680,11 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         if member is None:
             stats["unmatched"] += 1
             continue
+        if member.get("excludeFromRanking") is True:
+            # K-POP(한글 팀명) 또는 excludeFromRanking 팀/멤버 — 숫자가 있어도 랭킹·합계에 넣지 않는다.
+            stats["invalid"] += 1
+            excluded["kpop_guard"] = excluded.get("kpop_guard", 0) + 1
+            continue
         if not member["handle"]:
             # 팀·이름만으로 걸린 멤버 — 프로필에 확인된 X 링크가 없으면 결과의 handle 로 링크를 되살리지 않는다.
             stats["invalid"] += 1
@@ -708,6 +755,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
 
     out_teams = []
     for t in teams_prof:
+        if t.get("excludeFromRanking") is True:
+            continue  # K-POP·랭킹 제외 팀은 그룹 합계 랭킹에도 넣지 않는다(이중 방어).
         bucket = team_buckets.get(t["teamKey"])
         if not bucket:
             continue

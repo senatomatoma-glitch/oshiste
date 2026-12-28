@@ -72,7 +72,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  보류(오연결 6·불확실 멤버 5·CleeeaN·アレキサンドライト·JiggyJade·K-pop 솔로 6)는 제외. 팔로워 미수집.)
         # (2026-12-28 T-400 유키 신규 멤버 317명 팔로워 2차 병합: 성공 306명 반영 → 6,462명·1,267팀 · collected 6,522 ·
         #  ratio 0.9147. protected 2 · not_found 9 는 상태값만 보존.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7130)
+        # (2026-12-28 T-397 실사 확정분 + K-POP 솔로 6팀: 확정 멤버 20명 + K-POP 6명 = +26 → 7,156 · ratio 0.9114.
+        #  K-POP 솔로 6팀은 excludeFromRanking=true(팀·멤버) 로 랭킹 제외, 月深乃絢 은 AVAM 별칭으로 통합.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7156)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -245,11 +247,20 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(followers.region_of({"base": "東京"}), "tokyo")
         self.assertEqual(followers.region_of({"base": "大阪"}), "osaka")
         self.assertEqual(followers.region_of({"base": "名古屋、大阪"}), "osaka")
-        self.assertEqual(followers.region_of({"base": "愛知"}), "other")
+        # 2026-12-28 세나님 확정: 나고야(愛知·名古屋)·후쿠오카(福岡·博多) 별도 지역
+        self.assertEqual(followers.region_of({"base": "愛知"}), "nagoya")
+        self.assertEqual(followers.region_of({"base": "名古屋"}), "nagoya")
+        self.assertEqual(followers.region_of({"baseKo": "아이치"}), "nagoya")
+        self.assertEqual(followers.region_of({"baseKo": "나고야"}), "nagoya")
+        self.assertEqual(followers.region_of({"base": "福岡"}), "fukuoka")
+        self.assertEqual(followers.region_of({"base": "博多"}), "fukuoka")
+        self.assertEqual(followers.region_of({"baseKo": "후쿠오카"}), "fukuoka")
+        self.assertEqual(followers.region_of({"baseKo": "하카타"}), "fukuoka")
         self.assertEqual(followers.region_of({"base": "関西"}), "other")
         self.assertEqual(followers.region_of({"baseKo": "도쿄"}), "tokyo")
         self.assertEqual(followers.region_of({}), "unknown")
         self.assertEqual(followers.region_of({"base": "  "}), "unknown")
+        self.assertEqual(followers.REGIONS, ("osaka", "tokyo", "nagoya", "fukuoka", "other", "unknown"))
         for t in self.teams:
             prof = self.by_team[t["name"]]
             self.assertIn(t["region"], followers.REGIONS, t["name"])
@@ -263,8 +274,36 @@ class MemberFollowersDataTests(unittest.TestCase):
         counts = {r: sum(1 for t in self.teams if t["region"] == r) for r in followers.REGIONS}
         self.assertGreater(counts["tokyo"], 0)
         self.assertGreater(counts["osaka"], 0)
+        self.assertGreater(counts["nagoya"], 0)    # 愛知·名古屋 팀
+        self.assertGreater(counts["fukuoka"], 0)   # 福岡·博多 팀
         self.assertGreater(counts["other"], 0)
         self.assertEqual(sum(counts.values()), len(self.teams))
+
+    def test_kpop_solo_excluded_from_ranking_and_flagged(self):
+        # 2026-12-28 세나님 확정: K-POP 솔로 6팀은 excludeFromRanking=true(팀·멤버 모두) — 랭킹에 절대 넣지 않는다.
+        kpop = ("태연 (소녀시대)", "서은광 (비투비)", "아이유", "이준호 (2PM)", "정은지 (에이핑크)", "J.Y. Park")
+        for name in kpop:
+            prof = self.by_team[name]
+            self.assertIs(prof.get("excludeFromRanking"), True, name)
+            mp = prof.get("memberProfiles") or []
+            self.assertTrue(mp, name)
+            for m in mp:
+                self.assertIs(m.get("excludeFromRanking"), True, (name, m.get("name")))
+        ranked_member_teams = {m["team"] for m in self.members}
+        ranked_team_names = {t["name"] for t in self.teams}
+        kpop_keys = {followers.norm_name(n) for n in kpop}
+        for n in kpop:
+            self.assertNotIn(n, ranked_member_teams, n)
+            self.assertNotIn(n, ranked_team_names, n)
+        self.assertFalse(any(m["teamKey"] in kpop_keys for m in self.members))
+        self.assertFalse(any(t["teamKey"] in kpop_keys for t in self.teams))
+        # 한글 팀명(K-POP)은 프로필에 있어도 랭킹 팀·멤버에 섞이지 않는다
+        for t in self.teams:
+            self.assertIsNone(HANGUL.search(t["name"]), t["name"])
+        # K-POP 멤버 프로필 핸들도 랭킹 멤버 handle 집합에 없다
+        ranked_handles = {m["handle"] for m in self.members}
+        for h in ("taeyeonsmtown", "btob_sekwang", "_iuofficial", "dlwnsghek", "apinkjej", "followjyp"):
+            self.assertNotIn(h, ranked_handles)
 
     def test_removed_x_links_are_gone_and_no_seed_kept(self):
         # 점거·미확인 12명 X 링크 제거 — 프로필·랭킹 데이터 어디에도 남지 않는다
@@ -507,6 +546,35 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual({t["name"]: t["countedMembers"] for t in doc["teams"]}, {"BETA": 1})
         for handle in ("aa1", "aa2"):
             self.assertNotIn(handle, [m["handle"] for m in doc["members"]])
+
+    def test_kpop_guard_blocks_hangul_team_and_exclude_flags(self):
+        # 한글 팀명(K-POP)·excludeFromRanking 팀/멤버는 숫자 결과가 와도 랭킹·그룹 합계에 들어가지 않는다.
+        profiles = {"teams": [
+            {"name": "태연 (소녀시대)", "memberCount": 1, "members": ["TAEYEON"], "memberProfiles": [
+                {"name": "TAEYEON", "nameKo": "태연", "xUrl": "https://x.com/TAEYEONsmtown"}]},
+            {"name": "J.Y. Park", "excludeFromRanking": True, "memberCount": 1, "members": ["J.Y. Park"],
+             "memberProfiles": [{"name": "J.Y. Park", "nameKo": "박진영", "xUrl": "https://x.com/followjyp",
+                                 "excludeFromRanking": True}]},
+            {"name": "NORMAL IDOL", "memberCount": 2, "members": ["A", "B"], "memberProfiles": [
+                {"name": "A", "nameKo": "에이", "xUrl": "https://x.com/aa1"},
+                {"name": "B", "nameKo": "비", "xUrl": "https://x.com/bb1", "excludeFromRanking": True}]},
+        ]}
+        results = [
+            {"handle": "TAEYEONsmtown", "followers": 247893},
+            {"handle": "followjyp", "followers": 788591},
+            {"handle": "aa1", "followers": 1000},
+            {"handle": "bb1", "followers": 50000},
+        ]
+        self.assertIs(followers.is_kpop_or_excluded_team(profiles["teams"][0]), True)
+        self.assertIs(followers.is_kpop_or_excluded_team(profiles["teams"][1]), True)
+        self.assertIs(followers.is_kpop_or_excluded_team(profiles["teams"][2]), False)
+        doc, stats = followers.build_document(profiles, {}, results, "2026-12-28", NOW)
+        self.assertEqual([m["handle"] for m in doc["members"]], ["aa1"])
+        self.assertEqual([t["name"] for t in doc["teams"]], ["NORMAL IDOL"])
+        self.assertEqual(doc["teams"][0]["followersSum"], 1000)
+        self.assertEqual(doc["teams"][0]["countedMembers"], 1)
+        self.assertEqual(stats["excluded"].get("kpop_guard"), 3)
+        self.assertEqual(stats["matched"], 1)
 
     def test_zero_followers_excluded_from_ranking_and_sums(self):
         # followers <= 0(0명 점거·비활성·수집 오류)은 랭킹·팀 합계 어디에도 올리지 않는다
@@ -990,9 +1058,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261228a">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228d">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228e">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261228b" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261228c" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
@@ -1034,12 +1102,44 @@ class RankingPageTests(unittest.TestCase):
         self.assertEqual(idol.public_safety_violations(self.html), [])
         self.assertEqual(idol.public_safety_violations(self.js), [])
 
+    def test_tier_badge_and_kpi_balance_markup(self):
+        # 멤버·그룹 행 공통 작은 메이저·지하 배지 + 왼쪽 포인트 선
+        for needle in ("tierBadgeHtml", "rank-tier", "tierMajor", "tierUnderground"):
+            self.assertIn(needle, self.js, needle)
+        ko_block = self.js.split("ko: {")[1].split("ja: {")[0]
+        ja_block = self.js.split("ja: {")[1]
+        self.assertNotIn("メジャー", ko_block)
+        self.assertIn('tierMajor: "메이저"', ko_block)
+        self.assertIn('tierUnderground: "지하"', ko_block)
+        self.assertIn('tierMajor: "メジャー"', ja_block)
+        self.assertIn('tierUnderground: "地下"', ja_block)
+        self.assertIsNone(HANGUL.search(ja_block.split("\n  };")[0]))
+        for sel in (".rank-tier", ".rank-tier.major", ".rank-tier.underground",
+                    '.rank-row[data-tier="major"]', '.rank-row[data-tier="underground"]'):
+            self.assertIn(sel, self.css, sel)
+        # 상단 KPI — 첫 카드는 연도(작은 줄)+월·일(큰 숫자), 4카드 flex 중앙 정렬, 천단위 쉼표
+        self.assertIn('id="rk-checked-year"', self.html)
+        self.assertIn('id="rk-checked-at"', self.html)
+        self.assertIn('rk-stat-year', self.html)
+        for needle in ("rk-stat-year", "flex-direction: column", "align-items: center",
+                       "justify-content: center", "min-height: 88px"):
+            self.assertIn(needle, self.css, needle)
+        self.assertIn('dm[2] + "/" + dm[3]', self.js)
+        for needle in ("exactNumber(counts.members", "exactNumber(counts.teams", "exactNumber(partial)"):
+            self.assertIn(needle, self.js, needle)
+
     def test_region_filter_and_sort_ui(self):
         # 지역 필터 칩 — 전체/오사카/도쿄/기타 (JA: すべて/大阪/東京/その他)
         for value, ko, ja in (("all", "전체", "すべて"), ("osaka", "오사카", "大阪"),
-                              ("tokyo", "도쿄", "東京"), ("other", "기타", "その他")):
+                              ("tokyo", "도쿄", "東京"), ("nagoya", "나고야", "名古屋"),
+                              ("fukuoka", "후쿠오카", "福岡"), ("other", "기타", "その他")):
             self.assertIn('data-rk-region="%s"' % value, self.html, value)
             self.assertIn('data-ko="%s" data-ja="%s"' % (ko, ja), self.html, value)
+        # 칩 순서: 전체 / 오사카 / 도쿄 / 나고야 / 후쿠오카 / 기타
+        idx = [self.html.index('data-rk-region="%s"' % v) for v in ("all", "osaka", "tokyo", "nagoya", "fukuoka", "other")]
+        self.assertEqual(idx, sorted(idx))
+        for needle in ("REGION_KEYS", "nagoya", "fukuoka"):
+            self.assertIn(needle, self.js, needle)
         # 정렬 셀렉트 — 많은 순 / 적은 순 두 개만 (JA: 多い順 / 少ない順)
         self.assertIn('id="rk-sort"', self.html)
         self.assertIn('data-ko="많은 순" data-ja="多い順"', self.html)

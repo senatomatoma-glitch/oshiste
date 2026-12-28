@@ -3,7 +3,22 @@
    기존에 없는 것은 랭킹 탭·검색/필터·순위 행뿐이다. */
 
 .hero-emoji { margin-right: 2px; }
-.rk-stat-date { font-size: 13px !important; letter-spacing: 0; }
+/* 상단 4칸 KPI 카드 — 동일 높이·수직/수평 중앙 정렬. 첫 카드는 연도(작은 줄)+월·일(큰 숫자) 리듬. */
+.rk-stats .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  padding: 8px 4px;
+  gap: 1px;
+}
+.rk-stats .stat-k { line-height: 1.25; }
+.rk-stats .stat-v { line-height: 1.15; }
+.rk-stats .stat-u { line-height: 1.2; }
+.rk-stat-year { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0; }
+.rk-stat-date { font-size: 20px !important; letter-spacing: 0; }
+html[data-lang="ja"] .rk-stats .stat-k, html[data-lang="ja"] .rk-stats .stat-u { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 
 html[data-lang="ja"] .rk-tab, html[data-lang="ja"] .rank-name, html[data-lang="ja"] .rk-search,
 html[data-lang="ja"] .rk-select, html[data-lang="ja"] .rk-result, html[data-lang="ja"] .rk-asof,
@@ -153,12 +168,15 @@ html[data-lang="ja"] .rk-tier-chip, html[data-lang="ja"] .rk-tier-note { font-fa
   overflow-wrap: anywhere;
 }
 
-/* ---------- 지역(활동 거점) 필터 칩 — 전체 / 오사카 / 도쿄 / 기타 (모바일 44px 이상) ---------- */
+/* ---------- 지역(활동 거점) 필터 칩 — 전체 / 오사카 / 도쿄 / 나고야 / 후쿠오카 / 기타 (모바일 44px 이상, 3+3 두 줄) ---------- */
 .rk-region-chips {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin: 0 0 4px;
+}
+@media (min-width: 640px) {
+  .rk-region-chips { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 .rk-region-chip {
   appearance: none;
@@ -277,6 +295,17 @@ html[data-lang="ja"] .rk-sort-select, html[data-lang="ja"] .rk-sort-label { font
   box-shadow: var(--shadow-sm);
   min-width: 0;
 }
+/* 메이저·지하 구분 — 왼쪽 3px 포인트 선 + 작은 배지 */
+.rank-row[data-tier="major"] { border-left: 3px solid #fcd34d; }
+.rank-row[data-tier="underground"] { border-left: 3px solid #c4b5fd; }
+.rank-tier {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 20px; padding: 0 7px; border-radius: 999px; border: 1px solid;
+  font-family: var(--font-body); font-size: 10px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+.rank-tier.major { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+.rank-tier.underground { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; }
+html[data-lang="ja"] .rank-tier { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 /* 행을 누르면 해당 팀의 팀 카드 팝업이 열린다(팀 카드 스크립트가 있을 때) */
 .rank-row[data-team-card] { cursor: pointer; }
 .rank-row[data-team-card]:active { transform: scale(0.995); }

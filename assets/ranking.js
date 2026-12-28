@@ -54,6 +54,8 @@
       loading: "랭킹을 불러오는 중…",
       error: "랭킹 데이터를 불러오지 못했어. 인터넷 연결을 확인하고 다시 시도해 줘.",
       sortAria: "정렬",
+      tierMajor: "메이저",
+      tierUnderground: "지하",
       suffix: "만"
     },
     ja: {
@@ -99,6 +101,8 @@
       loading: "ランキングを読み込み中…",
       error: "ランキングデータを読み込めなかったよ。通信状況を確認して、もう一度試してね。",
       sortAria: "並び替え",
+      tierMajor: "メジャー",
+      tierUnderground: "地下",
       suffix: "万"
     }
   };
@@ -173,11 +177,22 @@
     if (state.tier === "all") return true;
     return tierOf(item) === state.tier;
   }
+  /* 작은 메이저·지하 배지 — 행 오른쪽 그룹 칩 옆에 붙는다(아이콘 대신 짧은 텍스트). */
+  function tierBadgeHtml(item) {
+    var tier = tierOf(item);
+    var major = tier === "major";
+    var T = tr();
+    var ko = major ? STR.ko.tierMajor : STR.ko.tierUnderground;
+    var ja = major ? STR.ja.tierMajor : STR.ja.tierUnderground;
+    return '<span class="rank-tier ' + tier + '" data-tier="' + tier + '" data-ko="' + esc(ko) + '" data-ja="' + esc(ja) + '">' +
+      esc(major ? T.tierMajor : T.tierUnderground) + "</span>";
+  }
 
-  /* ---------- 지역(활동 거점) : 전체 / 오사카 / 도쿄 / 기타 ---------- */
+  /* ---------- 지역(활동 거점) : 전체 / 오사카 / 도쿄 / 나고야 / 후쿠오카 / 기타 ---------- */
+  var REGION_KEYS = ["osaka", "tokyo", "nagoya", "fukuoka", "other"];
   function regionOf(item) {
     var r = item && item.region;
-    return (r === "osaka" || r === "tokyo" || r === "other") ? r : "unknown";
+    return REGION_KEYS.indexOf(r) >= 0 ? r : "unknown";
   }
   function regionAllows(item) {
     if (state.region === "all") return true;
@@ -414,6 +429,7 @@
         '<div class="rank-line">' +
           '<button type="button" class="rank-name rank-name-btn" aria-label="' + esc(T.teamLinkAria(m.team || name)) + '">' + esc(name) + "</button>" +
           (m.team ? '<a class="rank-team" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(m.team)) + '">' + esc(m.team) + "</a>" : "") +
+          tierBadgeHtml(m) +
         "</div>" +
         '<div class="rank-meta">' + handleHtml + "</div>" +
       "</div>" +
@@ -446,7 +462,7 @@
       '<div class="rank-body">' +
         '<div class="rank-line">' +
           '<a class="rank-name rank-name-link" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(t.name)) + '">' + esc(t.name) + "</a>" +
-          badge +
+          badge + tierBadgeHtml(t) +
         "</div>" +
         '<div class="rank-meta">' +
           '<span class="rank-meta-item">' + esc(T.counted(counted, total)) + "</span>" +
@@ -555,8 +571,6 @@
   function renderStats() {
     var doc = state.data;
     if (!doc) return;
-    var checked = byId("rk-checked-at");
-    if (checked) checked.textContent = doc.checkedAt || "—";
     var counts = doc.counts || {};
     var totalTeams = (doc.teams || []).length;
     var partial = counts.partialTeams;
@@ -564,11 +578,23 @@
       partial = (doc.teams || []).filter(function (t) { return t.partial; }).length;
     }
     var mc = byId("rk-member-count");
-    if (mc) mc.textContent = String(counts.members !== undefined ? counts.members : (doc.members || []).length);
+    if (mc) mc.textContent = exactNumber(counts.members !== undefined ? counts.members : (doc.members || []).length);
     var tc = byId("rk-team-count");
-    if (tc) tc.textContent = String(counts.teams !== undefined ? counts.teams : totalTeams);
+    if (tc) tc.textContent = exactNumber(counts.teams !== undefined ? counts.teams : totalTeams);
     var pc = byId("rk-partial-count");
-    if (pc) pc.textContent = String(partial);
+    if (pc) pc.textContent = exactNumber(partial);
+    // 집계 시점 카드: 연도(작은 줄) 2026 / 월·일(큰 숫자) 12/28
+    var checked = byId("rk-checked-at");
+    var yearEl = byId("rk-checked-year");
+    var checkedRaw = String(doc.checkedAt || "").trim();
+    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(checkedRaw);
+    if (dm) {
+      if (checked) checked.textContent = dm[2] + "/" + dm[3];
+      if (yearEl) yearEl.textContent = dm[1];
+    } else {
+      if (checked) checked.textContent = checkedRaw || "—";
+      if (yearEl) yearEl.textContent = "—";
+    }
   }
 
   function renderAll() {
@@ -642,7 +668,7 @@
     var initialTier = queryParam("tier");
     if (initialTier === "major" || initialTier === "underground") state.tier = initialTier;
     var initialRegion = queryParam("region");
-    if (initialRegion === "osaka" || initialRegion === "tokyo" || initialRegion === "other") state.region = initialRegion;
+    if (REGION_KEYS.indexOf(initialRegion) >= 0) state.region = initialRegion;
     var initialTab = queryParam("tab");
     if (initialTab !== "teams" && initialTab !== "members") {
       initialTab = (window.location.hash || "").replace(/^#/, "");
@@ -696,7 +722,7 @@
       });
     }
     function setRegion(region, silent) {
-      state.region = (region === "osaka" || region === "tokyo" || region === "other") ? region : "all";
+      state.region = (region === "all" || REGION_KEYS.indexOf(region) >= 0) ? region : "all";
       syncRegionChips();
       if (state.data) {
         rebuildTeamSelect();
@@ -809,6 +835,9 @@
       rankMapByDesc: rankMapByDesc,
       switchTab: switchTab,
       resolveTeamKey: resolveTeamKey,
+      memberRow: memberRowHtml,
+      teamRow: teamRowHtml,
+      tierBadge: tierBadgeHtml,
       delta: { rank: rankDeltaBadge, followers: followersDeltaHtml, compact: compactDelta }
     };
   }
