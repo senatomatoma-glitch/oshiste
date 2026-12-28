@@ -76,7 +76,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  K-POP 솔로 6팀은 excludeFromRanking=true(팀·멤버) 로 랭킹 제외, 月深乃絢 은 AVAM 별칭으로 통합.)
         # (2026-12-28 T-402 テディアンドロイド 7명 + V계 밴드 5팀 23명(ジグソウ 4·月時雨に花束を 4·FUR 5·蜈蚣 5·ミスイ 5) = +30 → 7,186.
         #  새 멤버는 유키 팔로워 미조회 라 팔로워 숫자는 넣지 않음(가짜 숫자 금지) — collected 6,522 그대로, ratio 0.9076.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7186)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7672)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

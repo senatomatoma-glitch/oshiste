@@ -390,17 +390,18 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,580팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,727팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
   // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
   // 2026-12-28 T-399 티켓 3사 출연진 보강(LivePocket オフィシャルリンク 공식 X 24팀): 1,551→1575팀 · X 1,493→1517
   // 2026-12-28 T-397 실사 반영: 月深乃絢 별칭 통합(-1팀) · 창민/태용 오연결 X 제거(-2 X) → 1574팀 · X 1514
   // 2026-12-28 T-402: テディアンドロイド(X·YouTube) · ジグソウ(X) · 月時雨に花束を(X·Instagram) · FUR(X·YouTube) · 蜈蚣(X) · ミスイ(X) = +6팀 → 1580팀 · X 1520 · IG 796 · YT 803
-  assert.equal(keys.length, 1580);
-  assert.equal(SOCIAL.counts.x, 1520);
-  assert.equal(SOCIAL.counts.instagram, 796);
-  assert.equal(SOCIAL.counts.youtube, 803);
+  // 2026-12-29 야간 스캔 고신뢰 214+중간 13팀 프로필 병합 → merge_team_social 재실행: 1580→1727팀 · X 1673 · IG 859 · YT 872
+  assert.equal(keys.length, 1727);
+  assert.equal(SOCIAL.counts.x, 1673);
+  assert.equal(SOCIAL.counts.instagram, 859);
+  assert.equal(SOCIAL.counts.youtube, 872);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);
