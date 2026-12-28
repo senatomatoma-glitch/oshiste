@@ -623,7 +623,7 @@ test('템플릿·생성 페이지·team-card.js 에 팀 필터 안내 바와 팀
   }
 });
 
-test('상단 메뉴 칩(🌟 이달의 신인): 세로 모바일에서도 한 줄 가로 스와이프로 보이고 이달의 신인이 앞쪽에 온다', () => {
+test('상단 메뉴 칩(🌟 이달의 신인): 세로 모바일에서도 한 줄 가로 스와이프로 보이고 ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 순서로 앞쪽에 온다', () => {
   for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
     // .hero-meta 는 더 이상 display:none 으로 숨기지 않는다 (hero-sub 만 숨김)
     assert.ok(!text.includes('.hero-meta, .hero-sub { display: none; }'), name + ' :: hero-meta 숨김 제거');
@@ -634,19 +634,22 @@ test('상단 메뉴 칩(🌟 이달의 신인): 세로 모바일에서도 한 �
     assert.ok(text.includes('.hero-meta .hero-board { min-height: 28px; height: 28px;'), name + ' :: 컴팩트 높이');
     assert.ok(text.includes('@media (max-width: 899.98px) {'), name);
     assert.ok(text.includes('.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }'), name + ' :: 데스크톱 wrap 유지');
-    // 순서: 🌟 이달의 신인 → 회장 가이드 → 내 원정 → 🔥 주목 TOP 10 → 기념일(채워진 메뉴가 앞자리) …
+    // 순서(2026-12-28 승인): ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 → ⑤ 주목 TOP 10 → ⑥ 회장 가이드 → ⑦ 내 원정
+    //   → ⑧ 광고·홍보·배너 → ⑨ 게시판 → ⑩ 굿즈·체키 주문 → ⑪ 공동구매 → ⑫ 오시 게시판
     //       0건인 게시판·굿즈·공동구매·오시 게시판은 삭제하지 않고 맨 뒤로.
+    const iRank = text.indexOf('class="hero-board" href="ranking.html"');
     const iRookies = text.indexOf('class="hero-board" href="rookies.html"');
+    const iNews = text.indexOf('class="hero-board" href="news.html"');
+    const iAnni = text.indexOf('class="hero-board" href="anniversary.html"');
+    const iTop = text.indexOf('class="hero-board" href="top.html"');
     const iVenues = text.indexOf('class="hero-board" href="venues.html"');
     const iPlanner = text.indexOf('class="hero-board planner-entry" href="planner.html"');
-    const iTop = text.indexOf('class="hero-board" href="top.html"');
-    const iAnni = text.indexOf('class="hero-board" href="anniversary.html"');
     const iBoard = text.indexOf('href="board.html" data-ko="🎟️ 게시판"');
     const iShop = text.indexOf('href="shop.html" data-ko="🛍 굿즈·체키 주문"');
     const iGroup = text.indexOf('href="groupbuy.html" data-ko="🎂 공동구매"');
     const iOshi = text.indexOf('href="oshi-board.html" data-ko="👑 오시 게시판"');
-    assert.ok(iRookies > 0 && iVenues > iRookies && iPlanner > iVenues && iTop > iPlanner && iAnni > iTop, name + ' :: 채워진 메뉴 앞쪽 배치');
-    assert.ok(iBoard > iAnni && iShop > iBoard && iGroup > iShop && iOshi > iGroup, name + ' :: 0건 메뉴 맨 뒤');
+    assert.ok(iRank > 0 && iRookies > iRank && iNews > iRookies && iAnni > iNews && iTop > iAnni && iVenues > iTop && iPlanner > iVenues, name + ' :: 인기 메뉴 앞쪽 배치');
+    assert.ok(iBoard > iPlanner && iShop > iBoard && iGroup > iShop && iOshi > iGroup, name + ' :: 0건 메뉴 맨 뒤');
     assert.ok(text.includes('data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人"'), name);
   }
 });

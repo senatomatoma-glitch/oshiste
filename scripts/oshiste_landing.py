@@ -805,7 +805,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
         '  <!-- OSHISTE_LANDING_JSONLD_START:%s -->\n'
         '  %s\n'
         '  <!-- OSHISTE_LANDING_JSONLD_END:%s -->\n'
@@ -1298,12 +1298,19 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '    </div>',
         '    <p class="hero-sub" %s>%s</p>' % (pa(hero_sub_ko, hero_sub_ja), esc(hero_sub_ko)),
         '    <div class="hero-meta">',
-        '      <a class="hero-board" href="idol-stay.html" %s>🎤 공연 일정</a>' % pa("🎤 공연 일정", "🎤 公演日程"),
+        '      <a class="hero-board" href="ranking.html" %s>🏆 랭킹</a>' % pa("🏆 랭킹", "🏆 ランキング"),
+        '      <a class="hero-board" href="rookies.html" %s>🌟 이달의 신인</a>' % pa("🌟 이달의 신인", "🌟 今月の新人"),
+        '      <a class="hero-board" href="news.html" %s>📰 뉴스</a>' % pa("📰 뉴스", "📰 ニュース"),
+        '      <a class="hero-board" href="anniversary.html" %s>🎉 기념일</a>' % pa("🎉 기념일", "🎉 記念日"),
+        '      <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
         '      <a class="hero-board" href="venues.html" %s>🏟️ 회장 가이드</a>' % pa("🏟️ 회장 가이드", "🏟️ 会場ガイド"),
         '      <a class="hero-board" href="planner.html" %s>🗓️ 내 원정</a>' % pa("🗓️ 내 원정", "🗓️ 参戦予定"),
-        '      <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
-        '      <a class="hero-board" href="ranking.html" %s>🏆 랭킹</a>' % pa("🏆 랭킹", "🏆 ランキング"),
-        '      <a class="hero-board" href="news.html" %s>📰 뉴스</a>' % pa("📰 뉴스", "📰 ニュース"),
+        '      <a class="hero-board" href="ads.html" %s>📣 광고·홍보·배너</a>' % pa("📣 광고·홍보·배너", "📣 広告・PR・バナー"),
+        '      <a class="hero-board" href="board.html" %s>🎟️ 게시판</a>' % pa("🎟️ 게시판", "🎟️ 掲示板"),
+        '      <a class="hero-board" href="shop.html" %s>🛍 굿즈·체키 주문</a>' % pa("🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
+        '      <a class="hero-board" href="groupbuy.html" %s>🎂 공동구매</a>' % pa("🎂 공동구매", "🎂 共同購入"),
+        '      <a class="hero-board" href="oshi-board.html" %s>👑 오시 게시판</a>' % pa("👑 오시 게시판", "👑 推し掲示板"),
+        '      <a class="hero-board" href="idol-stay.html" %s>🎤 공연 일정</a>' % pa("🎤 공연 일정", "🎤 公演日程"),
         '    </div>',
         '  </header>',
         '  ' + _nav_html(page["file"]),
@@ -1457,7 +1464,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '  <meta name="twitter:image" content="%s">\n'
         '  <meta name="twitter:image:alt" content="%s">\n'
         '  %s\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <script>\n'
         '    (function () {\n'

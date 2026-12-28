@@ -803,15 +803,22 @@ def _pr_banner_html(anchor_id: str) -> str:
 
 
 def _hero_meta_html(current: str = PAGE_FILE) -> str:
+    # 전 페이지 공통 상단 탭 순서(2026-12-28 승인): 랭킹 → 이달의 신인 → 뉴스 → 기념일 → 주목 TOP 10 → 회장 가이드 → 내 원정
+    # → 광고·홍보·배너 → 게시판 → 굿즈·체키 주문 → 공동구매 → 오시 게시판 → (맨 끝) 공연 일정
     links = (
-        ("idol-stay.html", "🎤 공연 일정", "🎤 公演日程"),
+        ("ranking.html", "🏆 랭킹", "🏆 ランキング"),
+        (PAGE_FILE, H1_KO, H1_JA),
+        ("news.html", "📰 뉴스", "📰 ニュース"),
+        ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+        ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
         ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
         ("planner.html", "🗓️ 내 원정", "🗓️ 参戦予定"),
-        ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
-        ("anniversary.html", "🎉 기념일", "🎉 記念日"),
-        ("ranking.html", "🏆 랭킹", "🏆 ランキング"),
-        ("news.html", "📰 뉴스", "📰 ニュース"),
-        (PAGE_FILE, H1_KO, H1_JA),
+        ("ads.html", "📣 광고·홍보·배너", "📣 広告・PR・バナー"),
+        ("board.html", "🎟️ 게시판", "🎟️ 掲示板"),
+        ("shop.html", "🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
+        ("groupbuy.html", "🎂 공동구매", "🎂 共同購入"),
+        ("oshi-board.html", "👑 오시 게시판", "👑 推し掲示板"),
+        ("idol-stay.html", "🎤 공연 일정", "🎤 公演日程"),
     )
     out = []
     for href, ko, ja in links:
@@ -895,7 +902,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261224">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_END -->\n'

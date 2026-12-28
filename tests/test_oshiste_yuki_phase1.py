@@ -254,20 +254,16 @@ class QuickPresetAndMenuOrderTests(unittest.TestCase):
             self.assertIn('activeQuick = off ? "" : "today"', text, name)
 
     def test_empty_menus_are_moved_to_the_back_of_hero_menu(self):
+        # 2026-12-28 승인 순서: ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 → ⑤ 주목 TOP 10 → ⑥ 회장 가이드 → ⑦ 내 원정
+        #   → ⑧ 광고·홍보·배너 → ⑨ 게시판 → ⑩ 굿즈·체키 주문 → ⑪ 공동구매 → ⑫ 오시 게시판
         for name in ("config/idol_stay_template.html", "idol-stay.html"):
             text = read(name)
-            i_rk = text.index('class="hero-board" href="rookies.html"')
-            i_ven = text.index('class="hero-board" href="venues.html"')
-            i_plan = text.index('class="hero-board planner-entry" href="planner.html"')
-            i_top = text.index('class="hero-board" href="top.html"')
-            i_ann = text.index('class="hero-board" href="anniversary.html"')
-            i_ads = text.index('class="hero-board" href="ads.html"')
-            i_board = text.index('href="board.html" data-ko="🎟️ 게시판"')
-            i_shop = text.index('href="shop.html" data-ko="🛍 굿즈·체키 주문"')
-            i_group = text.index('href="groupbuy.html" data-ko="🎂 공동구매"')
-            i_oshi = text.index('href="oshi-board.html" data-ko="👑 오시 게시판"')
-            self.assertTrue(i_rk < i_ven < i_plan < i_top < i_ann < i_ads, name)
-            self.assertTrue(i_ads < i_board < i_shop < i_group < i_oshi, name)
+            hero = text.split('class="hero-meta"', 1)[1].split("</div>", 1)[0]
+            idx = [hero.index('href="%s"' % h) for h in (
+                "ranking.html", "rookies.html", "news.html", "anniversary.html", "top.html",
+                "venues.html", "planner.html", "ads.html", "board.html", "shop.html",
+                "groupbuy.html", "oshi-board.html")]
+            self.assertEqual(idx, sorted(idx), name)
             # 삭제하지 않는다 — 4개 0건 메뉴 모두 남아 있다
             self.assertIn('data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板"', text)
             self.assertIn('data-ko="👑 오시 게시판" data-ja="👑 推し掲示板"', text)

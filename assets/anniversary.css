@@ -96,6 +96,13 @@ html[data-lang="ja"] body { font-family: var(--font-body); letter-spacing: 0.02e
 .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hero-sub { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 64ch; overflow-wrap: anywhere; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* 전 페이지 공통 상단 탭 바(2026-12-28 순서) — 세로 모바일에서도 idol-stay 와 같은 한 줄 가로 스와이프 */
+@media (max-width: 899.98px) {
+  .hero-meta { flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 4px; scrollbar-width: none; min-width: 0; }
+  .hero-meta::-webkit-scrollbar { display: none; }
+  .hero-meta > * { flex: 0 0 auto; white-space: nowrap; }
+}
+
 .hero-board {
   display: inline-flex;
   align-items: center;

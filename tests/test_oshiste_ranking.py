@@ -892,7 +892,7 @@ class RankingPageTests(unittest.TestCase):
         first = self.head.find("<script src=")
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
-        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261224">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261228a">', self.head)
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228a">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
         self.assertIn('<script src="assets/ranking.js?v=20261228a" defer></script>', self.html)
@@ -1026,19 +1026,23 @@ class RankingNavTests(unittest.TestCase):
             self.assertEqual(idol.public_safety_violations(text), [], name)
 
     def test_ranking_link_keeps_existing_nav_order(self):
-        # idol-stay 계열: 기념일 뒤, 0건 메뉴(게시판…) 앞
+        # 2026-12-28 승인 순서: ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 → ⑤ 주목 TOP 10 → ⑥ 회장 가이드 → ⑦ 내 원정
+        #   → ⑧ 광고·홍보·배너 → ⑨ 게시판 → ⑩ 굿즈·체키 주문 → ⑪ 공동구매 → ⑫ 오시 게시판 → (끝) 공연 일정
         for name in ("config/idol_stay_template.html", "idol-stay.html"):
-            text = read(name)
-            i_ann = text.index('href="anniversary.html"')
-            i_rk = text.index('href="ranking.html"')
-            i_ads = text.index('href="ads.html"')
-            self.assertLess(i_ann, i_rk, name)
-            self.assertLess(i_rk, i_ads, name)
-        # 랜딩: top.html 뒤
+            hero = read(name).split('class="hero-meta"', 1)[1].split("</div>", 1)[0]
+            idx = [hero.index('href="%s"' % h) for h in (
+                "ranking.html", "rookies.html", "news.html", "anniversary.html", "top.html",
+                "venues.html", "planner.html", "ads.html", "board.html", "shop.html",
+                "groupbuy.html", "oshi-board.html")]
+            self.assertEqual(idx, sorted(idx), name)
+            self.assertLess(hero.index('href="ranking.html"'), hero.index('href="ads.html"'), name)
+        # 랜딩도 같은 순서: 랭킹이 맨 앞, 주목 TOP 10·회장 가이드·내 원정 뒤
         for name in ("osaka-kpop.html", "osaka-today.html"):
-            text = read(name)
-            self.assertLess(text.index('href="top.html"'), text.index('href="ranking.html"'), name)
-        # rookies: 현재 페이지(rookies) 앞
+            hero = read(name).split('class="hero-meta"', 1)[1].split("</div>", 1)[0]
+            self.assertLess(hero.index('href="ranking.html"'), hero.index('href="top.html"'), name)
+            self.assertLess(hero.index('href="top.html"'), hero.index('href="venues.html"'), name)
+            self.assertLess(hero.index('href="venues.html"'), hero.index('href="planner.html"'), name)
+        # rookies: 현재 페이지(rookies) 앞에 랭킹
         text = read("rookies.html")
         self.assertLess(text.index('href="ranking.html"'), text.index('href="rookies.html"'), "rookies.html")
 

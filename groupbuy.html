@@ -65,6 +65,12 @@
     html[data-lang="ja"] .hero h1 { font-size: clamp(21px, 5vw, 31px); word-break: keep-all; }
     .lang-btn { border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; box-shadow: var(--shadow-sm); }
     .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    /* 전 페이지 공통 상단 탭 바(2026-12-28 순서) — 세로 모바일에서는 idol-stay 처럼 한 줄 가로 스와이프 */
+    @media (max-width: 899.98px) {
+      .nav { flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 4px; scrollbar-width: none; min-width: 0; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav > * { flex: 0 0 auto; white-space: nowrap; }
+    }
     .nav-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); background: var(--bg-elev); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; box-shadow: var(--shadow-sm); }
     .nav-btn.active { background: var(--mint-strong); border-color: var(--mint-strong); color: #fff; }
     .rules { margin-top: 14px; border: 1px solid var(--pink); background: var(--pink-soft); border-radius: var(--radius); padding: 14px 16px; font-size: 13px; line-height: 1.7; }
@@ -138,13 +144,19 @@
       </div>
       <p class="hero-sub" data-ko="팬이 모여 생일 광고·축하 화환·배너를 사 주는 팀 공식 공동구매의 진행률 판입니다." data-ja="ファンが集まって生誕広告・お祝いフラワー・バナーを贈る、チーム公式の共同購入の進捗ボードです。">팬이 모여 생일 광고·축하 화환·배너를 사 주는 팀 공식 공동구매의 진행률 판입니다.</p>
       <nav class="nav" aria-label="오시스테 메뉴">
+        <a class="nav-btn" href="ranking.html" data-ko="🏆 랭킹" data-ja="🏆 ランキング">🏆 랭킹</a>
+        <a class="nav-btn" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
+        <a class="nav-btn" href="news.html" data-ko="📰 뉴스" data-ja="📰 ニュース">📰 뉴스</a>
+        <a class="nav-btn" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
+        <a class="nav-btn" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+        <a class="nav-btn" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+        <a class="nav-btn" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+        <a class="nav-btn" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+        <a class="nav-btn" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
         <a class="nav-btn" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
         <a class="nav-btn active" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
-        <a class="nav-btn" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
-        <a class="nav-btn" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
-        <a class="nav-btn" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
         <a class="nav-btn" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
-        <a class="nav-btn" href="news.html" data-ko="📰 뉴스" data-ja="📰 ニュース">📰 뉴스</a>
+        <a class="nav-btn" href="idol-stay.html" data-ko="🎤 공연 일정·숙소" data-ja="🎤 公演日程・宿泊">🎤 공연 일정·숙소</a>
       </nav>
     </header>
 
