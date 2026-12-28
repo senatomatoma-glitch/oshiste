@@ -6155,27 +6155,46 @@ def share_date_ja(label) -> str:
     return out.replace("）–", "）〜")
 
 
-def share_intent_urls(ev: dict, artist_ko: str, artist_ja: str, venue_ko: str, venue_ja: str):
-    """공연 카드 𝕏 공유 버튼의 (KO URL, JA URL).
+def share_urls(eid) -> tuple:
+    """공연 카드 공유 딥링크 (KO, JA) — 기존 URL 규칙(idol-stay.html / idol-stay-ja.html + ?event=<id>)."""
+    qid = quote(str(eid or ""), safe="")
+    return (SITE_BASE_URL + "idol-stay.html?event=" + qid,
+            SITE_BASE_URL + "idol-stay-ja.html?event=" + qid)
 
-    - KO 문구: 한국어 공연명·날짜·회장 + @oshiste_jp / 링크 idol-stay.html?event=<id>
-    - JA 문구: 일본어 공연명·날짜·회장 + @oshiste_jp / 링크 idol-stay-ja.html?event=<id>
+
+def share_intent_urls(ev: dict, artist_ko: str, artist_ja: str, venue_ko: str, venue_ja: str):
+    """공연 카드 X 공유 버튼의 (KO URL, JA URL).
+
+    - KO 문구: 한국어 공연명·날짜·회장 + #오시스테 @oshiste_jp / 링크 idol-stay.html?event=<id>
+    - JA 문구: 일본어 공연명·날짜·회장 + #推しステ @oshiste_jp / 링크 idol-stay-ja.html?event=<id>
       (일본어 전용 OGP 진입 페이지 → 도착하면 idol-stay.html?event=<id>&lang=ja 로 이동·해당 카드로 스크롤)
     """
     eid = str(ev.get("id") or "")
-    qid = quote(eid, safe="")
     date_ko = str(ev.get("dateLabel") or ev.get("start") or "")
     date_ja = share_date_ja(date_ko)
-    ko_text = "🎤 %s｜%s %s｜오시스테 @oshiste_jp" % (
+    ko_text = "🎤 %s｜%s %s｜#오시스테 @oshiste_jp" % (
         _share_clip(artist_ko or artist_ja), date_ko, _share_clip(venue_ko or venue_ja, 28))
-    ja_text = "🎤 %s｜%s %s｜推しステ @oshiste_jp" % (
+    ja_text = "🎤 %s｜%s %s｜#推しステ @oshiste_jp" % (
         _share_clip(artist_ja or artist_ko), date_ja, _share_clip(venue_ja or venue_ko, 28))
-    ko_url = SITE_BASE_URL + "idol-stay.html?event=" + qid
-    ja_url = SITE_BASE_URL + "idol-stay-ja.html?event=" + qid
+    ko_url, ja_url = share_urls(eid)
     return (
-        "https://twitter.com/intent/tweet?text=%s&url=%s" % (quote(ko_text, safe=""), quote(ko_url, safe="")),
-        "https://twitter.com/intent/tweet?text=%s&url=%s" % (quote(ja_text, safe=""), quote(ja_url, safe="")),
+        "https://x.com/intent/tweet?text=%s&url=%s" % (quote(ko_text, safe=""), quote(ko_url, safe="")),
+        "https://x.com/intent/tweet?text=%s&url=%s" % (quote(ja_text, safe=""), quote(ja_url, safe="")),
     )
+
+
+def share_button_html(eid: str) -> str:
+    """공연 카드 오른쪽 위 ☆ 옆 공유 버튼 — 누르면 작은 공유 시트(공유하기·링크 복사·X 공유)가 열린다.
+
+    버튼 자체에는 언어별 aria-label(data-aria-ko / data-aria-ja)만 둔다 — data-ko/data-ja 를 붙이면
+    applyLang 의 textContent 치환이 안쪽 SVG 아이콘을 지우므로 아이콘은 그대로 둔다.
+    """
+    return ('<button class="share-btn" type="button" data-share="%s" aria-label="공연 공유하기" '
+            'data-aria-ko="공연 공유하기" data-aria-ja="公演をシェア">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+            '<path d="M12 15V3"></path><path d="M8 7l4-4 4 4"></path>'
+            '<path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></button>' % esc(eid))
 
 
 def render_actions(ev: dict, av: dict, today: datetime.date, mini: bool = False) -> str:
@@ -6677,7 +6696,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
               <span class="cat-pill %(cat)s">%(cat_label)s</span>
               <span class="region-pill">%(region_label)s</span>%(nook_pill)s%(overlap_pill)s%(auto_pill)s%(user_pill)s%(fan_badge)s%(kw_pill)s%(info_pill)s
             </div>
-            <button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기" data-aria-ko="관심 일정 찜하기" data-aria-ja="お気に入りに追加">☆</button>
+            <div class="card-tools">%(share_icon_btn)s<button class="star-btn" type="button" data-fav="%(eid)s" aria-label="관심 일정 찜하기" data-aria-ko="관심 일정 찜하기" data-aria-ja="お気に入りに追加">☆</button></div>
           </div>
           <h2 class="artist" %(artist_attrs)s>%(artist_html)s</h2>%(tour_line)s
           <div class="meta-grid">
@@ -6687,7 +6706,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
             </div>
             <div class="meta-item">
               <div class="meta-lbl">장소</div>
-              <div class="meta-val" %(venue_attrs)s>%(venue)s</div>%(venue_map)s
+              <div class="meta-val venue-val" %(venue_attrs)s>%(venue)s</div>%(venue_map)s
             </div>
           </div>
           %(sale_line)s
@@ -6766,6 +6785,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "alt_btn": alt_btn,
         "actions": render_actions(ev, av, today, mini=mini),
         "share_btn": share_btn,
+        "share_icon_btn": share_button_html(ev["id"]),
     }
 
 

@@ -582,6 +582,37 @@
     .star-btn.on { color: #ff8c00; }
     .star-btn:active { transform: scale(0.86); }
 
+    /* OSHISTE_CARD_SHARE — 카드 오른쪽 위 ☆ 옆 공유 버튼(↗) + 작은 공유 시트 */
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+      margin: -8px -10px -8px 0;
+    }
+    .card-tools .star-btn { margin: 0; }
+    .share-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #b5adc4;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .share-btn svg { width: 19px; height: 19px; display: block; pointer-events: none; }
+    .share-btn:hover { color: var(--accent-strong); background: var(--pink-soft); }
+    .share-btn:active { transform: scale(0.88); }
+    .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     .artist {
       margin: 0;
       font-family: var(--font-display);
@@ -1391,8 +1422,14 @@
     .btn-x-share:active { transform: scale(0.96); opacity: 0.92; }
     .btn-x-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-x-share { font-family: var(--font-display); font-weight: 700; }
-    /* ?event=<id> 공유 링크으로 바로 띄운 공연 카드 — 잠깐 확인되도록 테두리를 강조 */
-    .ticket.pinned-focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.22), var(--shadow); }
+    /* ?event=<id> 공유 링크으로 바로 띄운 공연 카드 — 잠깐 부드럽게 반짝인 뒤 테두리 강조 유지 */
+    .ticket.pinned-focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.22), var(--shadow); animation: pinnedGlow 1.7s ease-out 1; }
+    @keyframes pinnedGlow {
+      0% { box-shadow: 0 0 0 0 rgba(242, 120, 155, 0.55), var(--shadow); }
+      45% { box-shadow: 0 0 0 8px rgba(242, 120, 155, 0.28), var(--shadow); }
+      100% { box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.22), var(--shadow); }
+    }
+    @media (prefers-reduced-motion: reduce) { .ticket.pinned-focus { animation: none; } }
     /* ⚡ 상단 원탭 프리셋 칩 — 오늘의 오사카 지하(cat=chika & region=osaka & quick=today) */
     .pill.preset { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
     .pill.preset.on { background: var(--mint-strong); border-color: var(--mint-strong); color: #FFFFFF; box-shadow: 0 4px 10px rgba(46, 125, 100, 0.22); }
@@ -1599,7 +1636,10 @@
       .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { margin-top: 0; margin-left: auto; flex: 0 0 auto; min-height: 24px; padding: 2px 8px; font-size: 10px; }
       .tags { gap: 4px; }
       .dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .auto-pill, .fan-pill, .vbadge, .info-pill, .kw-pill { font-size: 10px; padding: 3.5px 6px; }
-      .star-btn { min-width: 34px; min-height: 34px; margin: -6px -8px -6px 0; font-size: 19px; }
+      .card-tools { margin: -6px -8px -6px 0; }
+      .star-btn { min-width: 34px; min-height: 34px; margin: 0; font-size: 19px; }
+      .share-btn { min-width: 34px; min-height: 34px; }
+      .share-btn svg { width: 17px; height: 17px; }
       .artist { font-size: 21px; line-height: 1.16; }
       .ticket.auto .artist { font-size: 19px; line-height: 1.22; }
       .tour { font-size: 11.5px; line-height: 1.35; }
@@ -1907,6 +1947,53 @@
       .meta-item.date-item { gap: 3px 6px; }
       .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
     }
+    /* OSHISTE_CARD_SHARE — 작은 공유 시트(공유하기 · 링크 복사 · X 공유) + 토스트 */
+    .share-scrim { position: fixed; inset: 0; background: rgba(58, 48, 61, 0.42); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .share-scrim.open { opacity: 1; pointer-events: auto; }
+    .share-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      padding: 0 14px calc(16px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, #FFFDFB 0%, #FFF7FA 100%);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -14px 40px rgba(74, 63, 68, 0.24);
+      transform: translateY(110%); visibility: hidden;
+      transition: transform 0.22s ease, visibility 0.22s ease;
+    }
+    .share-sheet.open { transform: translateY(0); visibility: visible; }
+    .share-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 4px; }
+    .share-head h2 { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .share-head h2::before { content: ""; width: 3px; height: 14px; border-radius: 999px; background: var(--accent); }
+    .share-event { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .share-actions { display: flex; gap: 8px; }
+    .share-action {
+      flex: 1 1 0; min-width: 0; min-height: 78px; padding: 10px 6px;
+      border-radius: 16px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--stub-ink);
+      font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.25;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; cursor: pointer; text-align: center;
+      box-shadow: 0 4px 12px rgba(242, 120, 155, 0.08);
+    }
+    .share-action svg { width: 22px; height: 22px; display: block; }
+    .share-action .x-mark { font-size: 20px; font-weight: 900; line-height: 22px; }
+    .share-action.native { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
+    .share-action.copy { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
+    .share-action:active { transform: scale(0.97); opacity: 0.92; }
+    .share-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .share-action[hidden] { display: none; }
+    html[data-lang="ja"] .share-head h2, html[data-lang="ja"] .share-action { font-family: var(--font-display); font-weight: 700; }
+    .share-toast {
+      position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 95;
+      transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+      padding: 9px 16px; border-radius: 999px; background: rgba(74, 63, 68, 0.94); color: #FFFFFF;
+      font-size: 12.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 8px 20px rgba(74, 63, 68, 0.25);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .share-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .share-toast[hidden] { display: none; }
+    @media (min-width: 900px) {
+      .share-sheet { left: 50%; right: auto; bottom: 24px; width: min(420px, calc(100vw - 40px)); border-radius: 22px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease; }
+      .share-sheet.open { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    }
     /* T-374 (2026-12-27): 모바일 터치 타깃 44px 보완 — 시트 닫기 × · 필터 칩/탭 · 카드 주요 버튼.
        기존 컴팩트 규격(위 규칙)은 그대로 두고 마지막에 최소 크기만 덮어쓴다. */
     .sheet-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
@@ -1922,6 +2009,7 @@
     .fav-toggle { min-height: 44px; }
     .lang-btn { min-width: 44px; min-height: 44px; }
     .star-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+    .share-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
     .venue-map-link { min-height: 44px; }
     .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { min-height: 44px; }
     .btn-ics, .btn-detail, .btn-x-share, .btn-airbnb, .aff-btn { min-height: 44px; }
@@ -2200,6 +2288,23 @@
     </div>
   </section>
 
+  <!-- OSHISTE_CARD_SHARE — 카드 공유 시트(모바일 바텀시트 / 데스크톱 작은 팝오버) + 토스트 -->
+  <div class="share-scrim" id="share-scrim" aria-hidden="true"></div>
+  <section class="share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-hidden="true">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="share-head">
+      <h2 id="share-title"><span id="share-title-text">공유하기</span></h2>
+      <button class="sheet-close" id="share-close" type="button" aria-label="닫기" data-aria-ko="닫기" data-aria-ja="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <p class="share-event" id="share-event"></p>
+    <div class="share-actions">
+      <button class="share-action native" id="share-native" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M8 7l4-4 4 4"></path><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg><span id="share-native-label">공유하기</span></button>
+      <button class="share-action copy" id="share-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg><span id="share-copy-label">링크 복사</span></button>
+      <a class="share-action" id="share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer"><span class="x-mark" aria-hidden="true">𝕏</span><span id="share-x-label">X 공유</span></a>
+    </div>
+  </section>
+  <div class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></div>
+
   <script type="application/json" id="idol-card-index">__IDOL_INDEX_JSON__</script>
   <script>
     const cards = Array.from(document.querySelectorAll("#list .ticket"));
@@ -2390,8 +2495,12 @@
       }
       if (typeof refreshDday === "function") refreshDday();
       if (typeof refreshCountdown === "function") refreshCountdown();
-      if (pinnedEventId) scrollToPinnedEvent();
       syncFavsAndFilter();
+      // ?event=<id> 딜링크 카드가 방금 청크에서 채워졌으면 — 숨김이 풀린 뒤에 스크롤·하이라이트한다.
+      if (pinnedEventId) {
+        scrollToPinnedEvent();
+        if (typeof setTimeout === "function") setTimeout(function () { scrollToPinnedEvent(); }, 60);
+      }
     }
     function requestChunk(ci) {
       if (!CARD_META || ci < 0 || chunkCache[ci] || chunkLoading[ci]) return;
@@ -2897,7 +3006,11 @@
     let pinnedEventId = "";
     let pinnedScrolled = false;
     function clearPinnedEvent() {
-      if (pinnedEventId) { pinnedEventId = ""; pinnedScrolled = false; }
+      if (pinnedEventId) {
+        const prev = cards.find(c => c.dataset.id === pinnedEventId);
+        if (prev && prev.classList && prev.classList.remove) prev.classList.remove("pinned-focus");
+        pinnedEventId = ""; pinnedScrolled = false;
+      }
     }
     function scrollToPinnedEvent() {
       if (!pinnedEventId || pinnedScrolled) return;
@@ -2909,6 +3022,154 @@
         try { hit.scrollIntoView({ behavior: "smooth", block: "center" }); }
         catch (err) { try { hit.scrollIntoView(); } catch (err2) {} }
       }
+    }
+
+    // OSHISTE_CARD_SHARE — 카드 오른쪽 위 ↗ 공유 버튼 · 작은 공유 시트(공유하기 / 링크 복사 / X 공유) · 토스트
+    //  · 공유 링크는 지금 언어를 보존한다 — KO idol-stay.html?event=<id> · JA idol-stay-ja.html?event=<id>
+    //  · 문구는 카드의 지금 언어 텍스트(공연명 · 날짜 · 회장) + #오시스테 / #推しステ + @oshiste_jp
+    let shareCard = null;
+    let shareToastTimer = null;
+
+    function sharePlain(html) {
+      return String(html == null ? "" : html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function shareClipText(text, limit) {
+      const s = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+      const chars = Array.from(s);
+      if (chars.length <= limit) return s;
+      return chars.slice(0, limit - 1).join("").trim() + "…";
+    }
+    function shareEventUrl(id, lang) {
+      const q = encodeURIComponent(String(id == null ? "" : id));
+      return "https://oshiste.com/" + (lang === "ja" ? "idol-stay-ja.html?event=" : "idol-stay.html?event=") + q;
+    }
+    function buildCardShare(card) {
+      const lang = (typeof currentLang === "function" ? currentLang() : (document.documentElement.getAttribute("data-lang") === "ja" ? "ja" : "ko"));
+      const id = (card && card.dataset && card.dataset.id) || "";
+      const find = (sel) => (card && typeof card.querySelector === "function" ? card.querySelector(sel) : null);
+      const artistEl = find(".artist");
+      let artist = "";
+      if (artistEl) {
+        const attrs = artistEl.getAttribute ? artistEl.getAttribute : function () { return null; };
+        const html = lang === "ja"
+          ? (attrs.call(artistEl, "data-ja-html") || attrs.call(artistEl, "data-ko-html"))
+          : (attrs.call(artistEl, "data-ko-html") || attrs.call(artistEl, "data-ja-html"));
+        artist = sharePlain(html || artistEl.textContent || "");
+      }
+      const dateEl = find(".date-item .meta-val");
+      const date = dateEl ? sharePlain(dateEl.textContent || "") : "";
+      const venueEl = find(".venue-val");
+      let venue = "";
+      if (venueEl) {
+        const attrs = venueEl.getAttribute ? venueEl.getAttribute : function () { return null; };
+        const v = lang === "ja"
+          ? (attrs.call(venueEl, "data-ja") || attrs.call(venueEl, "data-ko"))
+          : (attrs.call(venueEl, "data-ko") || attrs.call(venueEl, "data-ja"));
+        venue = sharePlain(v || venueEl.textContent || "");
+      }
+      const url = shareEventUrl(id, lang);
+      const brand = lang === "ja" ? "推しステ" : "오시스테";
+      const tag = lang === "ja" ? "#推しステ" : "#오시스테";
+      const parts = [];
+      if (artist) parts.push("🎤 " + shareClipText(artist, 48));
+      const whenWhere = [date, shareClipText(venue, 28)].filter(Boolean).join(" ");
+      if (whenWhere) parts.push(whenWhere);
+      parts.push(tag + " @oshiste_jp");
+      const text = parts.join("｜");
+      return {
+        id: id,
+        lang: lang,
+        artist: artist,
+        date: date,
+        venue: venue,
+        title: (artist ? artist + " · " : "") + brand,
+        text: text,
+        url: url,
+        xUrl: "https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url)
+      };
+    }
+    function closeShareSheet() {
+      const sheet = document.getElementById("share-sheet");
+      if (sheet) {
+        if (sheet.classList) sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      const scrim = document.getElementById("share-scrim");
+      if (scrim && scrim.classList) scrim.classList.remove("open");
+      shareCard = null;
+    }
+    function openShareSheet(card) {
+      if (!card) return;
+      const sheet = document.getElementById("share-sheet");
+      if (!sheet) return;
+      shareCard = card;
+      const data = buildCardShare(card);
+      const ja = data.lang === "ja";
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setText("share-title-text", ja ? "シェア" : "공유하기");
+      setText("share-event", [data.artist, data.date].filter(Boolean).join(" · "));
+      setText("share-native-label", ja ? "シェアする" : "공유하기");
+      setText("share-copy-label", ja ? "リンクをコピー" : "링크 복사");
+      setText("share-x-label", ja ? "Xでシェア" : "X 공유");
+      const nativeBtn = document.getElementById("share-native");
+      if (nativeBtn) nativeBtn.hidden = !(typeof navigator !== "undefined" && navigator && typeof navigator.share === "function");
+      const xLink = document.getElementById("share-x");
+      if (xLink) xLink.setAttribute("href", data.xUrl);
+      if (sheet.classList) sheet.classList.add("open");
+      sheet.setAttribute("aria-hidden", "false");
+      const scrim = document.getElementById("share-scrim");
+      if (scrim && scrim.classList) scrim.classList.add("open");
+    }
+    function showShareToast(msg) {
+      const el = document.getElementById("share-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+      if (el.classList) el.classList.add("show");
+      if (shareToastTimer && typeof clearTimeout === "function") clearTimeout(shareToastTimer);
+      if (typeof setTimeout === "function") {
+        shareToastTimer = setTimeout(function () {
+          if (el.classList) el.classList.remove("show");
+          el.hidden = true;
+        }, 1900);
+      }
+    }
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        if (ta.setAttribute) ta.setAttribute("readonly", "");
+        if (ta.style) { ta.style.position = "fixed"; ta.style.opacity = "0"; }
+        document.body.appendChild(ta);
+        if (ta.select) ta.select();
+        const ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
+        if (ta.parentNode && ta.parentNode.removeChild) ta.parentNode.removeChild(ta);
+        else if (document.body.removeChild) document.body.removeChild(ta);
+        return !!ok;
+      } catch (err) { return false; }
+    }
+    function copyShareLink(text) {
+      try {
+        if (typeof navigator !== "undefined" && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return copyTextFallback(text); });
+        }
+      } catch (err) {}
+      return Promise.resolve(copyTextFallback(text));
+    }
+    function nativeShareCard(data) {
+      if (typeof navigator === "undefined" || !navigator || typeof navigator.share !== "function") return null;
+      try {
+        return navigator.share({ title: data.title, text: data.text, url: data.url });
+      } catch (err) { return err; }
+    }
+    if (typeof window !== "undefined") {
+      window.OshisteShare = {
+        build: buildCardShare,
+        open: openShareSheet,
+        close: closeShareSheet,
+        eventUrl: shareEventUrl,
+        toast: showShareToast
+      };
     }
 
     function monthLabel(ym) {
@@ -3924,6 +4185,13 @@
         if (card) downloadCardIcs(card);
         return;
       }
+      const shareBtn = e.target.closest("[data-share]");
+      if (shareBtn) {
+        e.stopPropagation();
+        const shareCardEl = shareBtn.closest(".ticket");
+        if (shareCardEl) openShareSheet(shareCardEl);
+        return;
+      }
       const favBtn = e.target.closest("[data-fav]");
       if (favBtn) {
         e.stopPropagation();
@@ -3943,6 +4211,44 @@
         }
       }
     });
+
+    // OSHISTE_CARD_SHARE — 공유 시트 버튼(닫기·공유하기·링크 복사·X)·배경·Escape
+    {
+      const shareClose = document.getElementById("share-close");
+      if (shareClose) shareClose.addEventListener("click", closeShareSheet);
+      const shareScrim = document.getElementById("share-scrim");
+      if (shareScrim) shareScrim.addEventListener("click", closeShareSheet);
+      const shareCopyEl = document.getElementById("share-copy");
+      if (shareCopyEl) shareCopyEl.addEventListener("click", () => {
+        if (!shareCard) return;
+        const data = buildCardShare(shareCard);
+        const done = (ok) => {
+          closeShareSheet();
+          if (ok) showShareToast(data.lang === "ja" ? "リンクをコピーしました" : "링크 복사됐어!");
+          else showShareToast(data.lang === "ja" ? "コピーできませんでした" : "복사가 안 됐어");
+        };
+        const p = copyShareLink(data.url);
+        if (p && typeof p.then === "function") p.then(done);
+        else done(true);
+      });
+      const shareXEl = document.getElementById("share-x");
+      if (shareXEl) shareXEl.addEventListener("click", closeShareSheet);
+      const shareNativeEl = document.getElementById("share-native");
+      if (shareNativeEl) shareNativeEl.addEventListener("click", () => {
+        if (!shareCard) return;
+        const data = buildCardShare(shareCard);
+        const res = nativeShareCard(data);
+        if (res === null) { closeShareSheet(); return; }
+        if (res && typeof res.then === "function") {
+          res.then(function () { closeShareSheet(); }, function (err) {
+            // 취소(AbortError)는 조용히 닫고, 그 밖의 실패는 링크 복사·X를 고를 수 있게 시트를 둔다.
+            if (err && err.name === "AbortError") closeShareSheet();
+          });
+        } else if (!res || res.name === "AbortError") {
+          closeShareSheet();
+        }
+      });
+    }
 
     document.getElementById("cat-filters").addEventListener("click", (e) => {
       const chip = e.target.closest("[data-cat]");
@@ -3987,7 +4293,7 @@
       if (resetBtn) resetBtn.addEventListener("click", () => resetAllFilters());
       if (typeof document.addEventListener === "function") {
         document.addEventListener("keydown", (e) => {
-          if (e && e.key === "Escape") setSheetOpen(false);
+          if (e && e.key === "Escape") { setSheetOpen(false); if (typeof closeShareSheet === "function") closeShareSheet(); }
         });
       }
     }
