@@ -57,6 +57,9 @@ function loadPageControls(opts) {
   const tabs = (opts.tabs || buttonDefs('data-rk-month-tab')).map((attrs) => makeEl(attrs));
   const kinds = (opts.kinds || buttonDefs('data-rk-kind-chip')).map((attrs) => makeEl(attrs));
   const regions = (opts.regions || buttonDefs('data-rk-region-tab')).map((attrs) => makeEl(attrs));
+  const statDefs = opts.stats || [...PAGE.matchAll(/<span[^>]*data-rk-stat-v="([^"]*)"[^>]*>([^<]*)<\/span>/g)]
+    .map((m) => ({ 'data-rk-stat-v': m[1], _text: m[2] }));
+  const stats = statDefs.map((d) => { const el = makeEl({ 'data-rk-stat-v': d['data-rk-stat-v'] }); el.textContent = d._text || ''; return el; });
   const empty = makeEl({ id: 'rk-empty' });
   empty.hidden = true;
   const result = makeEl({ id: 'rk-result' });
@@ -71,6 +74,7 @@ function loadPageControls(opts) {
       if (sel === '[data-rk-kind-chip]') return kinds;
       if (sel === '[data-rk-region-tab]') return regions;
       if (sel === '[data-rk-card]') return cards;
+      if (sel === '[data-rk-stat-v]') return stats;
       return [];
     },
     getElementById(id) {
@@ -84,7 +88,7 @@ function loadPageControls(opts) {
   const ctx = { document };
   vm.createContext(ctx);
   vm.runInContext(code, ctx);
-  return { cards, tabs, kinds, regions, empty, result, secCount, documentElement, langToggle };
+  return { cards, tabs, kinds, regions, stats, empty, result, secCount, documentElement, langToggle };
 }
 
 test('data/idol_rookies.json: 이번 달·다음 달 창, 건수 일관성, 데모 예시 포함/제외', () => {
@@ -293,32 +297,40 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
 // 2026-12-27 세나님 지시: 🌟 이달의 신인 지역 탭 (전체 · 도쿄 · 오사카 · 그 외)
 // ---------------------------------------------------------------------------
 
-test('rookies.html: 지역 탭 — 전체·오사카에 실제 건수, 0건(도쿄·그 외)은 숨김, 카드 data-region-group', () => {
+test('rookies.html: 지역 탭 — 전체·도쿄·오사카·나고야·후쿠오카·그 외 6칩(0건은 zero 로 흐리게 보임), 카드 data-region-group', () => {
   const total = DOC.counts.total;
   assert.equal(sumOf(DOC.counts.byRegion), total);
-  assert.deepEqual(Object.keys(DOC.counts.byRegion).sort(), ['osaka', 'other', 'tokyo']);
+  assert.deepEqual(Object.keys(DOC.counts.byRegion).sort(), ['fukuoka', 'nagoya', 'osaka', 'other', 'tokyo']);
   const regionTabs = [...PAGE.matchAll(/<button[^>]*data-rk-region-tab="([^"]*)"[^>]*>/g)].map((m) => m[1]);
-  const expected = ['all'].concat(['tokyo', 'osaka', 'other'].filter((k) => DOC.counts.byRegion[k] > 0));
-  assert.deepEqual(regionTabs, expected);
+  assert.deepEqual(regionTabs, ['all', 'tokyo', 'osaka', 'nagoya', 'fukuoka', 'other']);
   assert.ok(PAGE.includes(`data-rk-region-tab="all" data-ko="전체 ${total}건" data-ja="すべて ${total}件"`));
-  if (DOC.counts.byRegion.osaka > 0) {
-    assert.ok(PAGE.includes(`data-rk-region-tab="osaka" data-ko="오사카 ${DOC.counts.byRegion.osaka}건" data-ja="大阪 ${DOC.counts.byRegion.osaka}件"`));
+  for (const [key, ko, ja] of [['tokyo', '도쿄', '東京'], ['osaka', '오사카', '大阪'], ['nagoya', '나고야', '名古屋'], ['fukuoka', '후쿠오카', '福岡'], ['other', '그 외', 'その他']]) {
+    const n = DOC.counts.byRegion[key];
+    assert.ok(PAGE.includes(`data-rk-region-tab="${key}" data-ko="${ko} ${n}건" data-ja="${ja} ${n}件"`), key);
+    const tag = PAGE.match(new RegExp(`<button[^>]*data-rk-region-tab="${key}"[^>]*>`))[0];
+    assert.equal(/class="rk-region[^"]*\bzero\b/.test(tag), n === 0, key + ' zero class');
   }
-  // 0건인 지역 탭은 버튼 자체를 그리지 않는다 (수집이 올라와 재생성하면 자동 노출)
-  for (const key of ['tokyo', 'other']) {
-    if (DOC.counts.byRegion[key] === 0) assert.ok(!PAGE.includes(`data-rk-region-tab="${key}"`), key);
-  }
-  // 카드 data-region-group — JSON region 필드에서 결정 (tokyo·osaka 외에는 모두 other)
+  // 카드 data-region-group — JSON region 필드(+회장·제목 단서)에서 결정 (tokyo·osaka 외에는 나고야·후쿠오카 또는 other)
+  const regionOf = (e) => {
+    if (['tokyo', 'osaka', 'nagoya', 'fukuoka'].includes(e.region)) return e.region;
+    const text = [e.venueJa, e.venueKo, e.titleJa].filter(Boolean).join(' ');
+    if (/名古屋|ナゴヤ|今池|大須|金山|愛知|バンテリン|나고야/i.test(text)) return 'nagoya';
+    if (/福岡|博多|天神|唐人町|みずほPayPay|マリンメッセ|후쿠오카|fukuoka/i.test(text)) return 'fukuoka';
+    return 'other';
+  };
   const tags = cardTags();
   for (const e of DOC.events) {
     const found = tags.find((t) => attrOf(t, 'data-id') === e.id);
     assert.ok(found, e.id);
-    const want = e.region === 'tokyo' ? 'tokyo' : (e.region === 'osaka' ? 'osaka' : 'other');
-    assert.equal(attrOf(found, 'data-region-group'), want, e.id + ' region=' + e.region);
+    assert.equal(attrOf(found, 'data-region-group'), regionOf(e), e.id + ' region=' + e.region);
   }
   // 건수 안내 문구 (KO/JA)
   assert.ok(PAGE.includes(`id="rk-result"`));
   assert.ok(PAGE.includes(`data-ko="전체 ${total}건 중 ${total}건 표시" data-ja="全${total}件中 ${total}件表示"`));
+  // 상단 KPI 3칸 — JS 가 선택 지역 기준으로 다시 쓰도록 data-rk-stat-v 를 단다
+  for (const [key, n] of [['all', DOC.counts.total], ['debut', DOC.counts.debut], ['member_restart', DOC.counts.member_restart]]) {
+    assert.ok(PAGE.includes(`<span class="stat-v" data-rk-stat-v="${key}">${n}</span>`), key);
+  }
 });
 
 function sumOf(obj) {
@@ -333,10 +345,13 @@ test('인라인 필터: 지역 탭이 월·구분과 AND로 교차 필터링하�
     { 'data-rk-card': '', 'data-id': 'o-jan-m', 'data-kind': 'member_restart', 'data-badge': 'new_member', 'data-month': '2027-01', 'data-region-group': 'osaka' },
     { 'data-rk-card': '', 'data-id': 'x-jan-d', 'data-kind': 'debut', 'data-badge': 'debut', 'data-month': '2027-01', 'data-region-group': 'other' },
   ];
-  const regions = ['all', 'tokyo', 'osaka', 'other'].map((k) => ({ 'data-rk-region-tab': k }));
+  const regionLabels = [['all', '전체', 'すべて'], ['tokyo', '도쿄', '東京'], ['osaka', '오사카', '大阪'],
+    ['nagoya', '나고야', '名古屋'], ['fukuoka', '후쿠오카', '福岡'], ['other', '그 외', 'その他']];
+  const regions = regionLabels.map(([k, ko, ja]) => ({ 'data-rk-region-tab': k, 'data-rk-chip-label-ko': ko, 'data-rk-chip-label-ja': ja }));
   const tabs = ['all', '2026-12', '2027-01'].map((k) => ({ 'data-rk-month-tab': k }));
   const kinds = ['all', 'debut', 'member_restart'].map((k) => ({ 'data-rk-kind-chip': k }));
-  const { cards: cs, regions: rs, tabs: ts, kinds: ks, empty, result } = loadPageControls({ cards, tabs, kinds, regions });
+  const { cards: cs, regions: rs, tabs: ts, kinds: ks, stats, empty, result } = loadPageControls({ cards, tabs, kinds, regions });
+  const statsNow = () => Object.fromEntries(stats.map((s) => [s.getAttribute('data-rk-stat-v'), s.textContent]));
   const visibleIds = () => cs.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id'));
   const regionFor = (k) => rs.find((t) => t.getAttribute('data-rk-region-tab') === k);
   const tabFor = (m) => ts.find((t) => t.getAttribute('data-rk-month-tab') === m);
@@ -344,43 +359,50 @@ test('인라인 필터: 지역 탭이 월·구분과 AND로 교차 필터링하�
 
   assert.deepEqual(visibleIds(), ['t-dec-d', 't-jan-m', 'o-dec-d', 'o-jan-m', 'x-jan-d']);
   assert.equal(result.textContent, '전체 5건 중 5건 표시');
+  assert.deepEqual(statsNow(), { all: '5', debut: '3', member_restart: '2' });
   assert.equal(regionFor('all').getAttribute('aria-selected'), 'true');
 
-  // 지역 = 도쿄
+  // 지역 = 도쿄 → 카드·건수 안내·상단 KPI 3칸이 모두 도쿄 기준으로 바뀐다
   regionFor('tokyo').click();
   assert.deepEqual(visibleIds(), ['t-dec-d', 't-jan-m']);
   assert.equal(regionFor('tokyo').getAttribute('aria-selected'), 'true');
   assert.equal(regionFor('all').getAttribute('aria-selected'), 'false');
   assert.equal(regionFor('tokyo').classes.on, true);
-  assert.equal(result.textContent, '전체 5건 중 2건 표시');
+  assert.equal(result.textContent, '도쿄 2건 중 2건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
   assert.equal(empty.hidden, true);
 
-  // 도쿄 + 이번 달(2026-12)
+  // 도쿄 + 이번 달(2026-12) — KPI 는 지역 기준 그대로, 건수 안내는 도쿄 2건 중 1건
   tabFor('2026-12').click();
   assert.deepEqual(visibleIds(), ['t-dec-d']);
-  assert.equal(result.textContent, '전체 5건 중 1건 표시');
+  assert.equal(result.textContent, '도쿄 2건 중 1건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
 
   // 도쿄 + 2026-12 + 신멤버·재시동 → 0건 → 빈 결과 안내
   kindFor('member_restart').click();
   assert.deepEqual(visibleIds(), []);
   assert.equal(empty.hidden, false);
-  assert.equal(result.textContent, '전체 5건 중 0건 표시');
+  assert.equal(result.textContent, '도쿄 2건 중 0건 표시');
 
   // 2027-01 로 바꾸면 t-jan-m 하나
   tabFor('2027-01').click();
   assert.deepEqual(visibleIds(), ['t-jan-m']);
   assert.equal(empty.hidden, true);
+  assert.equal(result.textContent, '도쿄 2건 중 1건 표시');
 
   // 그 외 지역 + 2027-01 + 신멤버·재시동 → 0건
   regionFor('other').click();
   assert.deepEqual(visibleIds(), []);
+  assert.equal(result.textContent, '그 외 1건 중 0건 표시');
+  assert.deepEqual(statsNow(), { all: '1', debut: '1', member_restart: '0' });
   kindFor('all').click();
   assert.deepEqual(visibleIds(), ['x-jan-d']);
-  assert.equal(result.textContent, '전체 5건 중 1건 표시');
+  assert.equal(result.textContent, '그 외 1건 중 1건 표시');
 
   // 오사카 + 2027-01 + 전체 구분 → o-jan-m
   regionFor('osaka').click();
   assert.deepEqual(visibleIds(), ['o-jan-m']);
+  assert.equal(result.textContent, '오사카 2건 중 1건 표시');
 
   // 전체로 되돌리기
   regionFor('all').click();
@@ -388,6 +410,7 @@ test('인라인 필터: 지역 탭이 월·구분과 AND로 교차 필터링하�
   kindFor('all').click();
   assert.equal(cs.filter((c) => !c.hidden).length, 5);
   assert.equal(result.textContent, '전체 5건 중 5건 표시');
+  assert.deepEqual(statsNow(), { all: '5', debut: '3', member_restart: '2' });
 });
 
 test('건수 안내·지역 탭 이름: JA 모드에서는 즉시 JA 문구로 바뀐다', () => {
@@ -456,11 +479,14 @@ test('rookies.html: 초기 칩 건수·섹션 배지가 데이터 counts 와 일
   const c = DOC.counts;
   const m = DOC.window.months;
   assert.ok(PAGE.includes(`<span class="sec-count" id="rk-sec-count" data-ko="${c.total}건" data-ja="${c.total}件">${c.total}건</span>`));
-  const { tabs, regions, kinds, secCount, result } = loadPageControls();
+  const { tabs, regions, kinds, stats, secCount, result } = loadPageControls();
   assert.equal(secCount.textContent, `${c.total}건`);
   assert.equal(secCount.getAttribute('data-ko'), `${c.total}건`);
   assert.equal(secCount.getAttribute('data-ja'), `${c.total}件`);
   assert.equal(result.textContent, `전체 ${c.total}건 중 ${c.total}건 표시`);
+  // 상단 KPI 3칸 초기값 = 전체 건수
+  assert.deepEqual(Object.fromEntries(stats.map((s) => [s.getAttribute('data-rk-stat-v'), s.textContent])),
+    { all: String(c.total), debut: String(c.debut), member_restart: String(c.member_restart) });
   const koLabel = (k) => k.slice(0, 4) + '.' + Number(k.slice(5, 7));
   const jaLabel = (k) => `${Number(k.slice(0, 4))}年${Number(k.slice(5, 7))}月`;
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
@@ -472,11 +498,11 @@ test('rookies.html: 초기 칩 건수·섹션 배지가 데이터 counts 와 일
   assert.equal(tabBy(m[1]).textContent, `다음 달 · ${koLabel(m[1])} ${c.byMonth[m[1]]}건`);
   assert.equal(tabBy(m[1]).getAttribute('data-ja'), `来月・${jaLabel(m[1])} ${c.byMonth[m[1]]}件`);
   assert.equal(regBy('all').textContent, `전체 ${c.total}건`);
-  for (const [k, ko, ja] of [['tokyo', '도쿄', '東京'], ['osaka', '오사카', '大阪'], ['other', '그 외', 'その他']]) {
-    if (c.byRegion[k] > 0) {
-      assert.equal(regBy(k).textContent, `${ko} ${c.byRegion[k]}건`);
-      assert.equal(regBy(k).getAttribute('data-ja'), `${ja} ${c.byRegion[k]}件`);
-    }
+  for (const [k, ko, ja] of [['tokyo', '도쿄', '東京'], ['osaka', '오사카', '大阪'], ['nagoya', '나고야', '名古屋'],
+    ['fukuoka', '후쿠오카', '福岡'], ['other', '그 외', 'その他']]) {
+    assert.equal(regBy(k).textContent, `${ko} ${c.byRegion[k]}건`, k);
+    assert.equal(regBy(k).getAttribute('data-ja'), `${ja} ${c.byRegion[k]}件`, k);
+    assert.equal(regBy(k).classes.zero, c.byRegion[k] === 0, k);
   }
   assert.equal(kindBy('all').textContent, `전체 ${c.total}건`);
   assert.equal(kindBy('debut').textContent, `데뷔 ${c.debut}건`);
@@ -487,7 +513,8 @@ test('rookies.html: 초기 칩 건수·섹션 배지가 데이터 counts 와 일
 
 test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 재계산되고 섹션 배지도 따라 바뀐다', () => {
   const f = syntheticChips();
-  const { cards, tabs, regions, kinds, empty, result, secCount } = loadPageControls(f);
+  const { cards, tabs, regions, kinds, stats, empty, result, secCount } = loadPageControls(f);
+  const statsNow = () => Object.fromEntries(stats.map((s) => [s.getAttribute('data-rk-stat-v'), s.textContent]));
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
   const regBy = (k) => regions.find((t) => t.getAttribute('data-rk-region-tab') === k);
   const kindBy = (k) => kinds.find((t) => t.getAttribute('data-rk-kind-chip') === k);
@@ -501,10 +528,13 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 5건', debut: '데뷔 3건', member_restart: '신멤버·재시동 2건' });
   assert.equal(secCount.textContent, '5건');
   assert.equal(result.textContent, '전체 5건 중 5건 표시');
+  assert.deepEqual(statsNow(), { all: '5', debut: '3', member_restart: '2' });
 
-  // 지역 = 오사카 → 1줄 지역 칩은 여전히 전체 기준, 2줄 월·3줄 유형 칩은 오사카 기준
+  // 지역 = 오사카 → 1줄 지역 칩은 여전히 전체 기준, 2줄 월·3줄 유형 칩은 오사카 기준, KPI 3칸도 오사카 기준
   regBy('osaka').click();
   assert.equal(cards.filter((c) => !c.hidden).length, 2);
+  assert.equal(result.textContent, '오사카 2건 중 2건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
   assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
     all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
@@ -522,7 +552,8 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1건', debut: '데뷔 1건', member_restart: '신멤버·재시동 0건' });
   assert.equal(secCount.textContent, '1건');
   assert.equal(secCount.getAttribute('data-ja'), '1件');
-  assert.equal(result.textContent, '전체 5건 중 1건 표시');
+  assert.equal(result.textContent, '오사카 2건 중 1건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
   // 0건 유형 칩은 zero 클래스로 흐리게 — 숨기지 않고 클릭(선택)도 그대로 된다
   assert.equal(kindBy('member_restart').classes.zero, true);
   assert.equal(kindBy('debut').classes.zero, false);
@@ -536,7 +567,7 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.equal(cards.filter((c) => !c.hidden).length, 0);
   assert.equal(empty.hidden, false);
   assert.equal(secCount.textContent, '0건');
-  assert.equal(result.textContent, '전체 5건 중 0건 표시');
+  assert.equal(result.textContent, '오사카 2건 중 0건 표시');
   assert.deepEqual(texts(kinds, 'data-rk-kind-chip'), { all: '전체 1건', debut: '데뷔 1건', member_restart: '신멤버·재시동 0건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
     all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
@@ -549,6 +580,8 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   regBy('tokyo').click();
   tabBy('2027-01').click();
   assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['t-jan-m']);
+  assert.equal(result.textContent, '도쿄 2건 중 1건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
   assert.deepEqual(texts(regions, 'data-rk-region-tab'), { all: '전체 5건', tokyo: '도쿄 2건', osaka: '오사카 2건', other: '그 외 1건' });
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
     all: '전체 2건', '2026-12': '이번 달 · 2026.12 1건', '2027-01': '다음 달 · 2027.1 1건',
@@ -563,6 +596,7 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.deepEqual(texts(tabs, 'data-rk-month-tab'), {
     all: '전체 1건', '2026-12': '이번 달 · 2026.12 0건', '2027-01': '다음 달 · 2027.1 1건',
   });
+  assert.deepEqual(statsNow(), { all: '1', debut: '1', member_restart: '0' });
   assert.equal(tabBy('2026-12').classes.zero, true);
   assert.equal(tabBy('2027-01').classes.zero, false);
   // 0건 월 칩도 그대로 눌러 선택할 수 있다(빈 결과 안내)
@@ -570,7 +604,7 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.equal(tabBy('2026-12').getAttribute('aria-selected'), 'true');
   assert.equal(tabBy('2026-12').classes.zero, true);
   assert.equal(empty.hidden, false);
-  assert.equal(result.textContent, '전체 5건 중 0건 표시');
+  assert.equal(result.textContent, '그 외 1건 중 0건 표시');
   tabBy('2027-01').click();
   assert.deepEqual(cards.filter((c) => !c.hidden).map((c) => c.getAttribute('data-id')), ['x-jan-d']);
 
@@ -586,11 +620,14 @@ test('인라인 필터: 필터 칩 숫자가 위→아래 단계별(cascade)로 
   assert.equal(kinds.filter((k) => k.classes.zero).length, 0);
   assert.equal(tabs.filter((k) => k.classes.zero).length, 0);
   assert.equal(secCount.textContent, '5건');
+  assert.equal(result.textContent, '전체 5건 중 5건 표시');
+  assert.deepEqual(statsNow(), { all: '5', debut: '3', member_restart: '2' });
 });
 
 test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 단위(건/件)가 깨지지 않는다', () => {
   const f = syntheticChips();
-  const { tabs, regions, kinds, secCount, result, documentElement, langToggle } = loadPageControls(f);
+  const { tabs, regions, kinds, stats, secCount, result, documentElement, langToggle } = loadPageControls(f);
+  const statsNow = () => Object.fromEntries(stats.map((s) => [s.getAttribute('data-rk-stat-v'), s.textContent]));
   const tabBy = (k) => tabs.find((t) => t.getAttribute('data-rk-month-tab') === k);
   const regBy = (k) => regions.find((t) => t.getAttribute('data-rk-region-tab') === k);
   const kindBy = (k) => kinds.find((t) => t.getAttribute('data-rk-kind-chip') === k);
@@ -601,12 +638,15 @@ test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 단위(건/件)�
   assert.equal(tabBy('2026-12').textContent, '이번 달 · 2026.12 1건');
   assert.equal(tabBy('all').textContent, '전체 2건');
   assert.equal(regBy('tokyo').textContent, '도쿄 2건');
+  assert.equal(result.textContent, '오사카 2건 중 1건 표시');
   // JA 로 전환 — landing.js applyLang 이 documentElement data-lang 을 바꾼 뒤 토글 클릭
   documentElement.setAttribute('data-lang', 'ja');
   langToggle.click();
   assert.equal(secCount.textContent, '1件');
   assert.equal(secCount.getAttribute('data-ja'), '1件');
-  assert.equal(result.textContent, '全5件中 1件表示');
+  assert.equal(result.textContent, '大阪 2件中 1件表示');
+  assert.equal(result.getAttribute('data-ko'), '오사카 2건 중 1건 표시');
+  assert.deepEqual(statsNow(), { all: '2', debut: '1', member_restart: '1' });
   assert.equal(tabBy('2026-12').textContent, '今月・2026年12月 1件');
   assert.equal(tabBy('2027-01').textContent, '来月・2027年1月 1件');
   assert.equal(tabBy('all').textContent, 'すべて 2件');
@@ -623,6 +663,7 @@ test('필터 칩·섹션 배지: JA 전환 후에도 숫자와 단위(건/件)�
   assert.equal(regBy('tokyo').textContent, '東京 2件');
   assert.equal(secCount.textContent, '2件');
   assert.equal(result.textContent, '全5件中 2件表示');
+  assert.deepEqual(statsNow(), { all: '5', debut: '3', member_restart: '2' });
   // data-ko/data-ja 둘 다 최신 숫자로 갱신 (KO 로 되돌려도 맞다)
   assert.equal(tabBy('2026-12').getAttribute('data-ko'), '이번 달 · 2026.12 2건');
   assert.equal(regBy('other').getAttribute('data-ja'), 'その他 1件');

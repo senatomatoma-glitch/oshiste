@@ -140,24 +140,39 @@ KIND_LABELS = {
     "member_restart": ("신멤버·재시동", "新メンバー・再始動"),
 }
 
-# 지역 탭 (2026-12-27 세나님 지시) — 신인 목록을 전체 · 도쿄 · 오사카 · 그 외로 나눈다.
-#   data-region-group = tokyo(region == "tokyo") · osaka(region == "osaka") ·
-#   other(tokyo·osaka 가 아닌 모든 지역: 고베·나고야·후쿠오카·한국 …)
+# 지역 탭 (2026-12-27 세나님 지시 → 2026-12-28 확장) — 신인 목록을 전체 · 도쿄 · 오사카 · 나고야 · 후쿠오카 · 그 외로 나눈다.
+#   data-region-group = tokyo · osaka · nagoya · fukuoka ·
+#   other(그 밖의 모든 지역: 고베·한국 등)
+#   planner region 이 'other' 로만 적혀 있어도 회장·제목에 나고야/후쿠오카 단서가 있으면 그 지역으로 묶는다.
 REGION_GROUPS = (
     ("tokyo", "도쿄", "東京"),
     ("osaka", "오사카", "大阪"),
+    ("nagoya", "나고야", "名古屋"),
+    ("fukuoka", "후쿠오카", "福岡"),
     ("other", "그 외", "その他"),
 )
 
+_NAGOYA_HINT_RE = re.compile(r"名古屋|ナゴヤ|今池|大須|金山|愛知|バンテリン|IGアリーナ|日本ガイシ|ガイシホール|나고야|nagoya", re.I)
+_FUKUOKA_HINT_RE = re.compile(r"福岡|博多|天神|唐人町|みずほPayPay|PayPayドーム|マリンメッセ|후쿠오카|fukuoka", re.I)
 
-def region_group(region) -> str:
-    """planner region → 카드 data-region-group ('tokyo' | 'osaka' | 'other')."""
+
+def region_group(region, *hints) -> str:
+    """planner region(+회장·제목 단서) → 카드 data-region-group ('tokyo' | 'osaka' | 'nagoya' | 'fukuoka' | 'other')."""
     r = str(region or "").strip().lower()
-    if r == "tokyo":
-        return "tokyo"
-    if r == "osaka":
-        return "osaka"
+    if r in ("tokyo", "osaka", "nagoya", "fukuoka"):
+        return r
+    text = " ".join(str(h or "") for h in hints)
+    if text:
+        if _NAGOYA_HINT_RE.search(text):
+            return "nagoya"
+        if _FUKUOKA_HINT_RE.search(text):
+            return "fukuoka"
     return "other"
+
+
+def event_region_group(ev: dict) -> str:
+    """신인 이벤트(또는 planner 레코드)의 지역 그룹 — region 이 'other' 여도 회장·제목 단서로 나고야·후쿠오카를 구분한다."""
+    return region_group(ev.get("region"), ev.get("venueJa"), ev.get("venueKo"), ev.get("titleJa"), ev.get("artistJa"))
 
 
 def event_region(ev: dict) -> str:
@@ -595,7 +610,7 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
     by_month = {m: sum(1 for e in events if e["month"] == m) for m in months}
     by_region = {key: 0 for key, _, _ in REGION_GROUPS}
     for e in events:
-        by_region[region_group(e.get("region"))] += 1
+        by_region[event_region_group(e)] += 1
     doc = {
         "schema": 1,
         "generatedAt": "",
@@ -677,6 +692,23 @@ _RK_STYLE = """
     .rk-tab.on, .rk-kind.on, .rk-region.on { border-color: var(--accent); background: var(--pink-soft); color: var(--accent-strong); }
     /* 0건 칩은 흐리게 — pointer-events·disabled 없이 클릭(선택·해제)은 그대로 가능 */
     .rk-tab.zero, .rk-kind.zero, .rk-region.zero { opacity: 0.45; }
+    /* 모바일(≤700px) — 칩 여백·글자를 줄여 月·タイプ 3칩이 390px 폭에서도 한 줄에 들어가게 한다 */
+    @media (max-width: 699.98px) {
+      .rk-row { gap: 3px; }
+      .rk-row-label { min-width: 30px; height: 22px; margin-top: 11px; padding: 0 4px; font-size: 10.5px; letter-spacing: 0; }
+      .rk-regions, .rk-tabs, .rk-kinds { gap: 2px; }
+      .rk-tab, .rk-kind, .rk-region { padding: 0 4px; font-size: 10.5px; letter-spacing: 0; }
+    }
+    /* 좁은 휴대폰(≤460px) — 지역 6칩은 3×2 같은 폭 그리드로 정렬 */
+    @media (max-width: 459.98px) {
+      .rk-regions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .rk-regions .rk-region { justify-content: center; padding: 0 4px; }
+    }
+    /* 375~389px 기기에서도 月·タイプ 3칩이 한 줄에 있도록 한 단계 더 조인 규칙 */
+    @media (max-width: 389.98px) {
+      .rk-row-label { min-width: 30px; padding: 0 3px; }
+      .rk-tab, .rk-kind, .rk-region { padding: 0 4px; font-size: 10px; }
+    }
     .rk-result { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
     .rk-result:empty { display: none; }
     .rk-list { display: grid; gap: 12px; margin: 0 0 14px; }
@@ -1068,7 +1100,7 @@ def render_card(ev: dict, today: datetime.date) -> str:
                  'data-month="%s" data-date="%s" data-team="%s" data-region-group="%s">' % (
                      esc(ev.get("id")), esc(ev.get("kind")), esc(ev.get("badge")),
                      esc(ev.get("month")), esc(ev.get("start")), esc(ev.get("teamKey")),
-                     esc(region_group(ev.get("region")))))
+                     esc(event_region_group(ev))))
     parts.append('<div class="rk-head">')
     parts.append('<span class="rk-badge %s" %s>%s</span>' % (
         esc(ev.get("badge")), pa(bko, bja), esc(bko)))
@@ -1180,10 +1212,10 @@ def render_html(doc: dict, today: datetime.date) -> str:
     total = counts.get("total", len(events))
     months = (doc.get("window") or {}).get("months") or []
     by_month = counts.get("byMonth") or {}
-    # 지역 탭 건수 — 카드의 data-region-group 과 같은 기준(region → tokyo / osaka / other).
+    # 지역 탭 건수 — 카드의 data-region-group 과 같은 기준(region + 회장·제목 단서 → tokyo / osaka / nagoya / fukuoka / other).
     region_counts = {key: 0 for key, _, _ in REGION_GROUPS}
     for ev in events:
-        region_counts[region_group(ev.get("region"))] += 1
+        region_counts[event_region_group(ev)] += 1
     m1_ko, m1_ja = month_key_label(months[0]) if len(months) > 0 else ("", "")
     m2_ko, m2_ja = month_key_label(months[1]) if len(months) > 1 else ("", "")
     win_ko = "%s~%s" % (m1_ko, m2_ko) if m2_ko else m1_ko
@@ -1193,16 +1225,17 @@ def render_html(doc: dict, today: datetime.date) -> str:
     sub_ja = "今月・来月（%s）のデビュー・新メンバー・再始動公演%d件・%s時点" % (
         win_ja, counts.get("total", 0), landing.fmt_date_ja(today.isoformat()))
 
+    # 상단 요약 KPI 3칸 — data-rk-stat-v 로 JS 가 선택한 지역 기준 건수로 다시 쓴다.
     stats = (
-        ("전체", "すべて", counts.get("total", 0)),
-        ("데뷔", "デビュー", counts.get("debut", 0)),
-        ("신멤버·재시동", "新メンバー・再始動", counts.get("member_restart", 0)),
+        ("all", "전체", "すべて", counts.get("total", 0)),
+        ("debut", "데뷔", "デビュー", counts.get("debut", 0)),
+        ("member_restart", "신멤버·재시동", "新メンバー・再始動", counts.get("member_restart", 0)),
     )
     stat_cards = "".join(
         '<div class="stat-card"><span class="stat-k" %s>%s</span>'
-        '<span class="stat-v">%d</span><span class="stat-u" %s>%s</span></div>'
-        % (pa(k_ko, k_ja), esc(k_ko), val, pa("건", "件"), esc("건"))
-        for k_ko, k_ja, val in stats
+        '<span class="stat-v" data-rk-stat-v="%s">%d</span><span class="stat-u" %s>%s</span></div>'
+        % (pa(k_ko, k_ja), esc(k_ko), key, val, pa("건", "件"), esc("건"))
+        for key, k_ko, k_ja, val in stats
     )
     stat_row = ('<section class="stat-row rk-stats" data-aria-ko="건수" data-aria-ja="件数" '
                 'aria-label="건수">%s</section>' % stat_cards)
@@ -1236,14 +1269,13 @@ def render_html(doc: dict, today: datetime.date) -> str:
         tabs.append('<button class="rk-tab%s" type="button" role="tab" aria-selected="false" '
                     'data-rk-month-tab="%s" %s%s>%s</button>' % (
                         _zero(c), esc(months[1]), pa(tko, tja), t_extra, esc(tko)))
-    # 지역 탭 — 전체 · 도쿄 · 오사카 · 그 외. 0건인 지역 탭은 숨기고, 수집이 올라와 재생성하면 자동으로 나타난다.
+    # 지역 탭 — 전체 · 도쿄 · 오사카 · 나고야 · 후쿠오카 · 그 외.
+    #   0건 지역도 숨기지 않고 .zero 로 흐리게 보여준다 — 수집이 늘어 재생성하면 숫자만 바뀐다.
     rko, rja, r_extra = _chip("전체", "すべて", total)
     rtabs = ['<button class="rk-region on%s" type="button" role="tab" aria-selected="true" '
              'data-rk-region-tab="all" %s%s>%s</button>' % (_zero(total), pa(rko, rja), r_extra, esc(rko))]
     for key, ko_lbl, ja_lbl in REGION_GROUPS:
         rc = region_counts.get(key, 0)
-        if rc <= 0:
-            continue
         rko, rja, r_extra = _chip(ko_lbl, ja_lbl, rc)
         rtabs.append('<button class="rk-region%s" type="button" role="tab" aria-selected="false" '
                      'data-rk-region-tab="%s" %s%s>%s</button>' % (_zero(rc), key, pa(rko, rja), r_extra, esc(rko)))
@@ -1316,6 +1348,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
   var kinds = Array.prototype.slice.call(document.querySelectorAll("[data-rk-kind-chip]"));
   var regions = Array.prototype.slice.call(document.querySelectorAll("[data-rk-region-tab]"));
   var cards = Array.prototype.slice.call(document.querySelectorAll("[data-rk-card]"));
+  var stats = Array.prototype.slice.call(document.querySelectorAll("[data-rk-stat-v]"));
   var empty = document.getElementById("rk-empty");
   var result = document.getElementById("rk-result");
   var secCount = document.getElementById("rk-sec-count");
@@ -1331,12 +1364,45 @@ def render_html(doc: dict, today: datetime.date) -> str:
     el.setAttribute("data-ja", ja);
     el.textContent = currentLang() === "ja" ? ja : ko;
   }
+  function inRegion(card) {
+    return state.region === "all" || card.getAttribute("data-region-group") === state.region;
+  }
+  function regionLabel(lang) {
+    if (state.region === "all") return lang === "ja" ? "すべて" : "전체";
+    for (var i = 0; i < regions.length; i++) {
+      if (regions[i].getAttribute("data-rk-region-tab") === state.region) {
+        var v = regions[i].getAttribute(lang === "ja" ? "data-rk-chip-label-ja" : "data-rk-chip-label-ko");
+        if (v) return v;
+      }
+    }
+    return state.region;
+  }
+  function scopeTotal() {
+    var n = 0;
+    cards.forEach(function (card) { if (inRegion(card)) n += 1; });
+    return n;
+  }
   function updateResult(shown) {
+    // 건수 안내 — 선택한 지역 기준으로 "전체 36건 중 N건" / "도쿄 31건 중 N건" (JA: 全36件中 / 東京 31件中)
+    var scope = scopeTotal();
     if (result) {
-      setPair(result, "전체 " + cards.length + "건 중 " + shown + "건 표시", "全" + cards.length + "件中 " + shown + "件表示");
+      var ko = state.region === "all"
+        ? ("전체 " + scope + "건 중 " + shown + "건 표시")
+        : (regionLabel("ko") + " " + scope + "건 중 " + shown + "건 표시");
+      var ja = state.region === "all"
+        ? ("全" + scope + "件中 " + shown + "件表示")
+        : (regionLabel("ja") + " " + scope + "件中 " + shown + "件表示");
+      setPair(result, ko, ja);
     }
     // 섹션 제목 옆 배지도 현재 표시 건수로 실시간 갱신
     if (secCount) setPair(secCount, shown + "건", shown + "件");
+  }
+  // 상단 요약 KPI 3칸 — 선택한 지역 기준(지역 필터만 반영)으로 전체·데뷔·신멤버·재시동 건수를 다시 쓴다.
+  function updateStats() {
+    stats.forEach(function (el) {
+      var key = el.getAttribute("data-rk-stat-v") || "all";
+      el.textContent = String(countCards("data-kind", key, inRegion));
+    });
   }
   function cardMatches(card, skip) {
     if (skip !== "month" && state.month !== "all" && card.getAttribute("data-month") !== state.month) return false;
@@ -1364,9 +1430,6 @@ def render_html(doc: dict, today: datetime.date) -> str:
   // 필터 칩 건수 — 위→아래 단계별(cascade) 기준으로 다시 계산한다.
   //   1줄 지역 = 전체 기준 · 2줄 월 = 선택한 지역 기준 · 3줄 유형 = 선택한 지역+월 기준
   function updateChips() {
-    function inRegion(card) {
-      return state.region === "all" || card.getAttribute("data-region-group") === state.region;
-    }
     function inRegionMonth(card) {
       return inRegion(card) && (state.month === "all" || card.getAttribute("data-month") === state.month);
     }
@@ -1383,6 +1446,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
   function refreshTexts() {
     updateResult(lastShown);
     updateChips();
+    updateStats();
   }
   function apply() {
     var shown = 0;
@@ -1410,6 +1474,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
     lastShown = shown;
     updateResult(shown);
     updateChips();
+    updateStats();
   }
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
