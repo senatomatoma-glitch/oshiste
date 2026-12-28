@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-28T07:04:30+09:00",
+ "generatedAt": "2026-12-28T13:07:06+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1551,
-  "x": 1493,
+  "teams": 1575,
+  "x": 1517,
   "instagram": 795,
   "youtube": 801,
   "mv": 659
@@ -19267,6 +19267,270 @@
     "mv": "team_videos"
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
+  },
+  "wha2thebeat": {
+   "name": "WHA2THEBEAT-",
+   "x": "https://x.com/WHA2THEBEAT",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "zavage": {
+   "name": "Zavage",
+   "x": "https://x.com/___zavage___",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "sevendeuce": {
+   "name": "Seven Deuce",
+   "x": "https://x.com/seven_deuce_oa",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "tyriz": {
+   "name": "TYRIZ.",
+   "x": "https://x.com/TYRIZ_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "icontinew": {
+   "name": "icontinew",
+   "x": "https://x.com/icontinew_JP",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "sunnycircle": {
+   "name": "SUNNY CIRCLE",
+   "x": "https://x.com/sunnycofficial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "bybe物語": {
+   "name": "Bybe物語",
+   "x": "https://x.com/bybe_romance",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "parademia": {
+   "name": "PARADEMIA",
+   "x": "https://x.com/parademia_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "ivyjct": {
+   "name": "IVYJCT",
+   "x": "https://x.com/ivyjct_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "diannaプロジェクト東京練習生": {
+   "name": "DIANNAプロジェクト東京練習生",
+   "x": "https://x.com/diannapro",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "leap": {
+   "name": "LEAP!",
+   "x": "https://x.com/LEAPPROJECTS",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "harmilia研修生": {
+   "name": "Harmilia研修生",
+   "x": "https://x.com/Harmilia_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "v2": {
+   "name": "V*2",
+   "x": "https://x.com/V2VivaVoyage",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "原宿yankeez": {
+   "name": "原宿YANKEEZ",
+   "x": "https://x.com/h_yankeez",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "vip": {
+   "name": "Vip$",
+   "x": "https://x.com/vip_s_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "rei": {
+   "name": "REI",
+   "x": "https://x.com/dl_reikun",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "onfleek": {
+   "name": "ON FLEEK",
+   "x": "https://x.com/ON_FLEEK_staff",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "roman": {
+   "name": "ROMAN",
+   "x": "https://x.com/ROMAN_officialX",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "cultofnigma": {
+   "name": "Cult of ənigma",
+   "x": "https://x.com/c_enigma_info",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "acesquad": {
+   "name": "A.C.E SQUAD",
+   "x": "https://x.com/a_c_e_squad",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "axxx1s": {
+   "name": "AXXX1S",
+   "x": "https://x.com/axxx1s_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "特撮boyz": {
+   "name": "特撮Boyz",
+   "x": "https://x.com/TOKUSATSU_Boyz",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "garocktokyo": {
+   "name": "GAROCKTOKYO",
+   "x": "https://x.com/garocktokyo",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
+  },
+  "kolme": {
+   "name": "kolme",
+   "x": "https://x.com/kolmeofficial",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "ticket:livepocket_official_link"
+   },
+   "updatedAt": "2026-12-28T13:07:06+09:00"
   }
  }
 }
