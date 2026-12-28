@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "🇰🇷 한국 K-POP 공연 자동 수집",
- "generatedAt": "2026-12-28T01:59:47+09:00",
+ "generatedAt": "2026-12-29T03:04:41+09:00",
  "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
  "sources": {
   "ticketlink": "Ticketlink",
@@ -15,14 +15,14 @@
    "ticketlink": {
     "pages_ok": 5,
     "pages_failed": 0,
-    "records": 128,
+    "records": 129,
     "errors": [],
-    "accepted": 15
+    "accepted": 16
    },
    "nol_kr": {
     "pages_ok": 1,
     "pages_failed": 0,
-    "records": 43,
+    "records": 46,
     "errors": [],
     "accepted": 6
    },
@@ -48,14 +48,14 @@
     "accepted": 2
    }
   },
-  "candidates": 222,
-  "filtered_out": 180,
+  "candidates": 226,
+  "filtered_out": 183,
   "past": 11,
-  "duplicates": 3,
-  "duplicates_curated": 11,
-  "kept": 17,
+  "duplicates": 4,
+  "duplicates_curated": 10,
+  "kept": 18,
   "status": "collected",
-  "events_now": 17
+  "events_now": 18
  },
  "events": [
   {
@@ -244,7 +244,7 @@
    "sourceSite": "nol_world"
   },
   {
-   "id": "kr-auto-nol_world-26017699",
+   "id": "kr-auto-nol_kr-26017699",
    "regionLabel": "서울",
    "artist": "ALPHA DRIVE ONE 1ST ANNIVERSARY 〈ALLYZ BASECAMP〉",
    "tour": "",
@@ -255,13 +255,17 @@
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "ticketLinks": [
     {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26017699"
+    },
+    {
      "label": "NOL World",
      "url": "https://world.nol.com/en/ticket/products/26017699"
     }
    ],
-   "detailUrl": "https://world.nol.com/en/ticket/products/26017699",
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26017699",
    "searchQuery": "",
-   "search": "alpha drive one 1st anniversary 〈allyz basecamp〉 코엑스 아티움 coex artium woori bank hall 서울",
+   "search": "alpha drive one 1st anniversary 〈allyz basecamp〉 코엑스 아티움 코엑스아티움 우리은행홀 서울",
    "dateLabel": "2027.1.17(일)",
    "stay": {
     "mode": "fixed",
@@ -277,7 +281,7 @@
    "lineup": [],
    "auto": true,
    "koreaAuto": true,
-   "sourceSite": "nol_world"
+   "sourceSite": "nol_kr"
   },
   {
    "id": "kr-auto-ticketlink-67626",
@@ -643,6 +647,42 @@
    "sourceSite": "ticketlink",
    "price": "R석 165,000원 S석 143,000원 A석 121,000원",
    "sourceUrl": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5187"
+  },
+  {
+   "id": "kr-auto-ticketlink-67883",
+   "regionLabel": "서울",
+   "artist": "2027 FTISLAND 20th Anniversary Concert",
+   "tour": "",
+   "venue": "TBD",
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "time": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "티켓링크",
+     "url": "https://www.ticketlink.co.kr/product/67883"
+    }
+   ],
+   "detailUrl": "https://www.ticketlink.co.kr/product/67883",
+   "searchQuery": "",
+   "search": "2027 ftisland 20th anniversary concert tbd tbd 서울",
+   "dateLabel": "2027.6.5(토)–6.6(일)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-06-05",
+    "checkout": "2027-06-07",
+    "nights": 2,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "ticketlink"
   },
   {
    "id": "kr-auto-ticketlink-66847",
