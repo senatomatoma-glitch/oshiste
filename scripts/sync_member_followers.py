@@ -188,10 +188,13 @@ def has_hangul(text) -> bool:
 
 
 def is_kpop_or_excluded_team(team) -> bool:
-    """팀이 K-POP(한글 팀명/별칭)이거나 excludeFromRanking=true 면 랭킹에서 뺀다."""
+    """팀이 K-POP(한글 팀명/별칭)이거나 excludeFromRanking=true, 또는 비아이돌(artist·character)이면 랭킹에서 뺀다."""
     if not isinstance(team, dict):
         return False
     if team.get("excludeFromRanking") is True:
+        return True
+    # 2026-12-29 유키 #114084 — artist·character 로 분류된 팀은 아이돌 랭킹 대상이 아니다(오분류 잔여 방지).
+    if str(team.get("target_type") or "idol").strip().lower() in ("artist", "character"):
         return True
     if has_hangul(team.get("name") or ""):
         return True

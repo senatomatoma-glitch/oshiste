@@ -120,12 +120,14 @@ class MemberFollowersDataTests(unittest.TestCase):
         # 2026-12-28 10:18 JST 유키 전수 재수집(result_유키_2026-12-28.json, 6,796행) + 13:08 JST T-400 신규 317행 반영
         #   성공 6,522행 / 실패 95행(not_found 88 · suspended 7) / 예외 496행(protected 55 · no_handle 441)
         #   (T-400: 성공 306 · protected 2 · not_found 9)
+        # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제외 → kpop_guard 9.
         self.assertEqual(doc["coverage"]["excluded"], {
-            "protected": 55, "no_handle": 441, "not_found": 88, "suspended": 7})
+            "protected": 55, "no_handle": 441, "not_found": 88, "suspended": 7, "kpop_guard": 9})
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
         # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
         # (2026-12-29 라운드7 島村嬉唄 · エンジェルリリア 제거로 6,521→6,519 — uniqueMembers 6,461→6,459)
-        self.assertEqual(doc["coverage"]["collected"], 6519)
+        # (2026-12-29 유키 #114084 artist 3팀 멤버 9명 제거로 6,519→6,510 — uniqueMembers 6,459→6,450)
+        self.assertEqual(doc["coverage"]["collected"], 6510)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -144,7 +146,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
-        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,459/6,459 전원 사진 보유 — 빈 사진 예외 0."""
+        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,450/6,450 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
         self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
@@ -936,17 +938,30 @@ class RankDeltaLiveDataTests(unittest.TestCase):
             #  · 라운드6 커밋2: ≠ME 菅波 美玲(스냅샷 rank 61 · 138,093) 졸업 → 제거.
             #  · 라운드7: 島村嬉唄(きゅるりんってしてみて · 스냅샷 rank 76 · 120,918) 탈퇴 ·
             #    エンジェルリリア(ハイシーユース · 스냅샷 rank 6131 · 255) 활동휴지 → 제거.
-            #    · 멤버: 스냅샷에서 위 3명을 뺀 전원이 같은 팔로워, 순서·rank 는 스냅샷 순서대로 다시 매긴 값.
+            #  · 2026-12-29 유키 #114084: artist 3팀 朝練ガールズ(548위) · すごいバンド名にしたかった。(584위) ·
+            #    哲誠(1174위) = 멤버 9명(handles: ufk_yeshappy·ikuro9·yamaga_jr_gong·bavorock0223·sugoigasuto·
+            #    kousukeusemusic·boasenpai·buchi_sugoi_usa·tsi_999) → 제거(팀 3팀도 함께).
+            #    · 멤버: 스냅샷에서 위 12명을 뺀 전원이 같은 팔로워, 순서·rank 는 스냅샷 순서대로 다시 매긴 값.
             #    · 팀: ≠ME 1,946,114→1,808,021 · きゅるりんってしてみて 649,615→528,697 ·
             #      ハイシーユース 24,103→23,848. 팀 순위는 새 followersSum 으로 다시 정렬한 값.
             snap = json.loads((snaps / "2026-12-28.json").read_text(encoding="utf-8"))
             self.assertEqual(snap["members"]["suganami_mirei"], {"rank": 61, "followers": 138093})
             self.assertEqual(snap["members"]["uta__0624"], {"rank": 76, "followers": 120918})
             self.assertEqual(snap["members"]["lilia_hns"], {"rank": 6131, "followers": 255})
-            removed = {"suganami_mirei", "uta__0624", "lilia_hns"}
+            # artist 3팀 9명 (#114084) — 스냅샷에는 원본 그대로 남아 있다(과거 스냅샷 무변경)
+            self.assertEqual(snap["members"]["ufk_yeshappy"], {"rank": 1149, "followers": 8427})
+            self.assertEqual(snap["members"]["tsi_999"], {"rank": 3326, "followers": 1882})
+            self.assertEqual(snap["teams"]["朝練ガールズ"], {"rank": 548, "followersSum": 14133})
+            self.assertEqual(snap["teams"]["すごいバンド名にしたかった"], {"rank": 584, "followersSum": 12598})
+            self.assertEqual(snap["teams"]["哲誠"], {"rank": 1174, "followersSum": 1882})
+            removed = {"suganami_mirei", "uta__0624", "lilia_hns",
+                       "ufk_yeshappy", "ikuro9", "yamaga_jr_gong", "bavorock0223", "sugoigasuto",
+                       "kousukeusemusic", "boasenpai", "buchi_sugoi_usa", "tsi_999"}
+            removed_teams = {"朝練ガールズ", "すごいバンド名にしたかった", "哲誠"}
             self.assertEqual(len(snap["members"]) - len(removed), len(doc["members"]))
-            self.assertEqual(len(snap["teams"]), len(doc["teams"]))
+            self.assertEqual(len(snap["teams"]) - len(removed_teams), len(doc["teams"]))
             self.assertEqual({m["handle"] for m in doc["members"]} & removed, set())
+            self.assertEqual({t["teamKey"] for t in doc["teams"]} & removed_teams, set())
             exp_members = sorted([(h, v) for h, v in snap["members"].items() if h not in removed],
                                  key=lambda kv: kv[1]["rank"])
             for i, (h, v) in enumerate(exp_members, 1):
@@ -956,7 +971,8 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                 self.assertEqual(m["rank"], i, h)
             team_over = {"me": 1808021, "きゅるりんってしてみて": 528697, "ハイシーユース": 23848}
             exp_teams = sorted([(tk, team_over.get(tk, v["followersSum"]), v["rank"])
-                                for tk, v in snap["teams"].items()], key=lambda x: (-x[1], x[2]))
+                                for tk, v in snap["teams"].items() if tk not in removed_teams],
+                               key=lambda x: (-x[1], x[2]))
             for i, (tk, s, _) in enumerate(exp_teams, 1):
                 t = doc["teams"][i - 1]
                 self.assertEqual(t["teamKey"], tk, i)

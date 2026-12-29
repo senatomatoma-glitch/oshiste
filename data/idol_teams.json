@@ -91374,7 +91374,7 @@
     "livehouse"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 이름 검색 'すごいバンド名にしたかった。' → https://idolwatch.jp/group/1785 · idolwatch 프로필 https://idolwatch.jp/group/1785 · 2026-12-29 라운드8: 프로필 category underground→artist · target_type idol→artist · bioJa 'アイドルグループ…「バンド」' → 'ロックバンド' 로 정정(팀 행 오버라이드와 정합화, 공식 확인 록 밴드).",
+   "evidence": "idolwatch 이름 검색 'すごいバンド名にしたかった。' → https://idolwatch.jp/group/1785 · idolwatch 프로필 https://idolwatch.jp/group/1785 · 2026-12-29 라운드8: 프로필 category underground→artist · target_type idol→artist · bioJa 'アイドルグループ…「バンド」' → 'ロックバンド' 로 정정(팀 행 오버라이드와 정합화, 공식 확인 록 밴드). · 2026-12-29 유키 #114084 QA: artist(비아이돌)인데 랭킹에 지하아이돌로 남아 있어 excludeFromRanking=true(팀·멤버 — 랭킹 멤버·팀 합계 제외).",
    "photo": "assets/teams/sug0ban.webp",
    "bioJa": "すごいバンド名にしたかった。は東京都を拠点に活動するロックバンド。現在5人で活動中。",
    "base": "東京",
@@ -91398,13 +91398,15 @@
      "nameKo": "랴쿠시테, 코스케.",
      "photo": "assets/teams/sug0ban-m1.webp",
      "xUrl": "https://x.com/Kousukeusemusic",
-     "instagramUrl": "https://www.instagram.com/earphone_is_kousuke"
+     "instagramUrl": "https://www.instagram.com/earphone_is_kousuke",
+     "excludeFromRanking": true
     },
     {
      "name": "ぼあ先輩",
      "nameKo": "보아사키야카라",
      "photo": "assets/teams/sug0ban-m2.webp",
-     "xUrl": "https://x.com/boasenpai"
+     "xUrl": "https://x.com/boasenpai",
+     "excludeFromRanking": true
     },
     {
      "name": "りーぺ",
@@ -91412,13 +91414,15 @@
      "photo": "assets/teams/sug0ban-m3.webp",
      "xUrl": "https://x.com/BaVorock0223",
      "tiktokUrl": "https://www.tiktok.com/@xrexxpex",
-     "instagramUrl": "https://www.instagram.com/snoopy_0223repe/"
+     "instagramUrl": "https://www.instagram.com/snoopy_0223repe/",
+     "excludeFromRanking": true
     },
     {
      "name": "ガストたけ",
      "nameKo": "가스토타케",
      "photo": "assets/teams/sug0ban-m4.webp",
-     "xUrl": "https://x.com/sugoigasuto"
+     "xUrl": "https://x.com/sugoigasuto",
+     "excludeFromRanking": true
     },
     {
      "name": "りな",
@@ -91426,9 +91430,11 @@
      "photo": "assets/teams/sug0ban-m5.webp",
      "xUrl": "https://x.com/Buchi_Sugoi_Usa",
      "tiktokUrl": "https://www.tiktok.com/@rina_key_sugoban",
-     "instagramUrl": "https://www.instagram.com/sugoban_key_rina"
+     "instagramUrl": "https://www.instagram.com/sugoban_key_rina",
+     "excludeFromRanking": true
     }
    ],
+   "excludeFromRanking": true,
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_SUG0BAN.webp",
    "nameKo": "스고이밴드메이니시타칻타. ",
@@ -164899,7 +164905,7 @@
    "target_type": "artist",
    "sources": [],
    "eventCount": 0,
-   "evidence": "공식 X @tsi_999 바이오(歌手/役者/大阪八尾生まれ)·아바타 · TuneCore Japan 아티스트 정보 · MONA 아티스트",
+   "evidence": "공식 X @tsi_999 바이오(歌手/役者/大阪八尾生まれ)·아바타 · TuneCore Japan 아티스트 정보 · MONA 아티스트 · 2026-12-29 유키 #114084 QA: artist(비아이돌)인데 랭킹에 지하아이돌로 남아 있어 excludeFromRanking=true(팀·멤버 — 랭킹 멤버·팀 합계 제외). 프로필 category underground→artist 정합(팀 행·오버라이드 artist 와 일치).",
    "photo": "assets/teams/tessei.webp",
    "bio": "오사카부 야오시 출신 싱어송라이터·배우.",
    "bioJa": "大阪府八尾市生まれのシンガーソングライター。俳優としても舞台や映画にも出演。",
@@ -164916,9 +164922,11 @@
      "name": "哲誠",
      "nameKo": "테쓰세이",
      "photo": "assets/teams/tessei-m1.webp",
-     "xUrl": "https://x.com/tsi_999"
+     "xUrl": "https://x.com/tsi_999",
+     "excludeFromRanking": true
     }
    ],
+   "excludeFromRanking": true,
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/tsi_999",
    "nameKo": "사토시마코토",
@@ -165117,7 +165125,7 @@
    "target_type": "artist",
    "sources": [],
    "eventCount": 0,
-   "evidence": "공식 사이트 https://wf87memories.wixsite.com/asarengirls · 공식 X @asarengirls 바이오(イクロー @ikuro9·さやか @UFK_YesHappy) · Wikipedia(ワタナベフラワー·ガーヤマちゃん @yamaga_jr_gong) · TuneCore Japan",
+   "evidence": "공식 사이트 https://wf87memories.wixsite.com/asarengirls · 공식 X @asarengirls 바이오(イクロー @ikuro9·さやか @UFK_YesHappy) · Wikipedia(ワタナベフラワー·ガーヤマちゃん @yamaga_jr_gong) · TuneCore Japan · 2026-12-29 유키 #114084 QA: artist(비아이돌)인데 랭킹에 지하아이돌로 남아 있어 excludeFromRanking=true(팀·멤버 — 랭킹 멤버·팀 합계 제외). 프로필 category underground→artist 정합(팀 행·오버라이드 artist 와 일치).",
    "photo": "assets/teams/asarengirls.webp",
    "bio": "2021년 페스 기획 유닛으로 결성된 3인조 Chill HipHop 유닛. 뮤지션·아이돌·예능인 3인이 모여 JAZZ·ROCK·가요 등에 랩을 얹는다.",
    "bioJa": "2021年にフェスの企画ユニットとして結成。吉本発のアイドル「つぼみ大革命」を愛する、ミュージシャン、アイドル、芸人の異業種3人組。",
@@ -165137,21 +165145,25 @@
      "name": "イクロー",
      "nameKo": "이쿠로",
      "photo": "assets/teams/asarengirls-m1.webp",
-     "xUrl": "https://x.com/ikuro9"
+     "xUrl": "https://x.com/ikuro9",
+     "excludeFromRanking": true
     },
     {
      "name": "さやか",
      "nameKo": "사야카",
      "photo": "assets/teams/asarengirls-m2.webp",
-     "xUrl": "https://x.com/UFK_YesHappy"
+     "xUrl": "https://x.com/UFK_YesHappy",
+     "excludeFromRanking": true
     },
     {
      "name": "ガーヤマちゃん",
      "nameKo": "가야마짱",
      "photo": "assets/teams/asarengirls-m3.webp",
-     "xUrl": "https://x.com/yamaga_jr_gong"
+     "xUrl": "https://x.com/yamaga_jr_gong",
+     "excludeFromRanking": true
     }
    ],
+   "excludeFromRanking": true,
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/asarengirls",
    "nameKo": "아사렌걸즈",

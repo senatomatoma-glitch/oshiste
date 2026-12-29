@@ -471,8 +471,10 @@ class Round11CoverageTests(unittest.TestCase):
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
-                                                 "teamsMajor": 56, "teamsUnderground": 1211})
+        # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
+        #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5973,
+                                                 "teamsMajor": 56, "teamsUnderground": 1208})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))
         self.assertTrue(snap)

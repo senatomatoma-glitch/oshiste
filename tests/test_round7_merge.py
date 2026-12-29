@@ -196,8 +196,9 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
 
     def test_tier_counts_and_rank_invariants(self):
         mf = self.mf
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
-                                            "teamsMajor": 56, "teamsUnderground": 1211})
+        # 2026-12-29 유키 #114084: artist 3팀(멤버 9명) 제거 → membersUnderground 5,973 · teamsUnderground 1,208.
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5973,
+                                            "teamsMajor": 56, "teamsUnderground": 1208})
         self.assertEqual(mf["tierCounts"]["membersMajor"],
                          sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(mf["tierCounts"]["teamsMajor"],
@@ -209,16 +210,17 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         for m in mf["members"]:
             self.assertEqual(m["tier"], team_tier[NORM(m["team"])], m["handle"])
             self.assertEqual(m["category"], team_cat[NORM(m["team"])], m["handle"])
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6460)))
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1265)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6451)))
         self.assertEqual(mf["counts"]["partialTeams"], 135)
-        self.assertEqual(mf["counts"]["fullTeams"], 1132)
-        self.assertEqual(mf["counts"]["members"], 6459)
-        self.assertEqual(mf["coverage"]["collected"], 6519)
+        # 2026-12-29 유키 #114084: artist 3팀(전원 full) 제거로 fullTeams 1,132→1,129.
+        self.assertEqual(mf["counts"]["fullTeams"], 1129)
+        self.assertEqual(mf["counts"]["members"], 6450)
+        self.assertEqual(mf["coverage"]["collected"], 6510)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(mf["coverage"]["totalMembers"], 7891)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7891.0, 4), places=4)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6510 / 7891.0, 4), places=4)
 
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]

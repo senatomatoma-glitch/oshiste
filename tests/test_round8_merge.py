@@ -471,17 +471,18 @@ class Round8CoverageTests(unittest.TestCase):
 
     def test_ranking_file_unchanged_except_total_members(self):
         mf = self.mf
-        self.assertEqual(mf["counts"]["members"], 6459)
-        self.assertEqual(mf["counts"]["collected"], 6519)
+        # 2026-12-29 유키 #114084: artist 3팀 멤버 9명 제거 → 6,459→6,450 · collected 6,519→6,510.
+        self.assertEqual(mf["counts"]["members"], 6450)
+        self.assertEqual(mf["counts"]["collected"], 6510)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(mf["coverage"]["totalMembers"], 7891)
         self.assertEqual(mf["counts"]["totalMembers"], 7891)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7891.0, 4), places=4)
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
-                                            "teamsMajor": 56, "teamsUnderground": 1211})
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6460)))
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6510 / 7891.0, 4), places=4)
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5973,
+                                            "teamsMajor": 56, "teamsUnderground": 1208})
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1265)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6451)))
 
 
 class Round8LivehouseDegradedFallbackTests(unittest.TestCase):

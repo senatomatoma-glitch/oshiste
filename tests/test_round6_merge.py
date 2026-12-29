@@ -234,18 +234,19 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         #  6,461→6,459 · collected 6,521→6,519 · totalMembers 7,795→7,864(신규 프로필 high 23팀 +70 · 島村 −1) ·
         #  membersMajor 145→477(B 42팀 · i☆Ris · iLiFE! · 高嶺のなでしこ) · membersUnderground 6,316→5,982.
         members = self.mf["members"]
-        self.assertEqual(len(members), 6459)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6459)
-        self.assertEqual(self.mf["counts"]["members"], 6459)
-        self.assertEqual(self.mf["coverage"]["collected"], 6519)
-        self.assertEqual(self.mf["counts"]["collected"], 6519)
+        # 2026-12-29 유키 #114084: artist 3팀 멤버 9명 제거 → 6,459→6,450 · collected 6,519→6,510.
+        self.assertEqual(len(members), 6450)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6450)
+        self.assertEqual(self.mf["counts"]["members"], 6450)
+        self.assertEqual(self.mf["coverage"]["collected"], 6510)
+        self.assertEqual(self.mf["counts"]["collected"], 6510)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
         self.assertEqual(self.mf["counts"]["totalMembers"], 7891)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(6519 / 7891.0, 4), places=4)
-        self.assertEqual([m["rank"] for m in members], list(range(1, 6460)))
+                               round(6510 / 7891.0, 4), places=4)
+        self.assertEqual([m["rank"] for m in members], list(range(1, 6451)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)
         self.assertNotIn("uta__0624", handles)
@@ -255,7 +256,7 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"), names)
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"), names)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], 477)
-        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 5982)
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 5973)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
         self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
                          sum(1 for m in members if m["tier"] == "underground"))
