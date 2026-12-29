@@ -58,7 +58,7 @@ NEW10 = {
     "Number_i": {
         "photo": "assets/teams/numberi.webp", "category": "major", "gender": "male",
         "members": ["神宮寺勇太", "平野紫耀", "岸優太"],
-        "photoSource": "official_site",
+        "photoSource": "official_x_avatar",
         "links": {"official": "https://tobe-official.jp/artists/number_i", "x": "https://x.com/number_i_offic"},
         "aliases": [],
     },
