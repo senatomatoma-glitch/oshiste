@@ -84,7 +84,10 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  HFGP osaka 상위 레코드는 subUnits 만 두고 memberProfiles 없음(중복 집계 금지). 팔로워 미수집 — collected 6,522 그대로, ratio 0.8409.)
         # (2026-12-29 라운드4 스캔 병합: 신규 4팀 ゆるっと革命団 8·藍色アステリズム 3·恋情アークライト 4·PRECODE 3
         #  + Bybe物語 멤버 4 보강 = +22 → 7,778. 팔로워 미수집 — collected 6,522 그대로, ratio 0.8385.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7778)
+        # (2026-12-29 라운드5 스캔 병합: ≠ME 신멤버 3명(林澪花·宮野陽菜·吉野心春) + 大スッキ♡新党！ 運命かえで = +4,
+        #  藍色アステリズム 三森みな -1 · 恋情アークライト 藍川さゆ·兎乃みみ -2 → 7,779 · ratio 0.8384.
+        #  ≠ME 팀 memberCount 12→15(partialTeams 131→132), collected 6,522 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7779)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

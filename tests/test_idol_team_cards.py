@@ -741,12 +741,13 @@ class BracketAliasLinkTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 40)
 
     def test_risky_member_style_bracket_pair_is_not_linked(self):
-        # 'ゆら(キューハチパーセント！)' 는 멤버 표기(다른 팀 'ゆら'와 동일인 아님) — 별칭으로 연결하지 않는다.
+        # 2026-12-29 라운드5: 'ゆら(キューハチパーセント！)' 는 같은 그룹 단독 생일 라이브
+        # 「キューハチパーセント！ゆらお誕生日ライブ」 라인업·프로필 멤버 일치 근거로 별칭 승격(3단계 보류 해제).
         row = self.t_by.get(idol._norm_name("ゆら(キューハチパーセント！)"))
-        if row is not None:
-            self.assertNotIn("aliasOf", row)
-        for p in self.profiles["teams"]:
-            self.assertNotIn("ゆら(キューハチパーセント！)", p.get("aliases") or [])
+        self.assertIsNotNone(row)
+        self.assertEqual(row.get("aliasOf"), "キューハチパーセント！")
+        self.assertIn("ゆら(キューハチパーセント！)",
+                      self.p_by[idol._norm_name("キューハチパーセント！")].get("aliases") or [])
 
     def test_symbol_variant_alias_resolves_to_root_plus_fort(self):
         # 2026-12-28 세나님 캡처(IMG_5484) — 기호 표기 ≪√PlusF✯rt≫~ルートプリュフォール~ → 정본 ルートプリュフォール.

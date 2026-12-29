@@ -4990,6 +4990,19 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
         "Cuckoo(クーク)", "FUNA", "NON BRAINER", "What at lazz", "ZipOut", "にゃんにゃん倶楽部", "サイモンガー・モバイル", "佐倉絆",
         "宮内タカユキ", "桃白美沙", "比留川マイ", "羅刹",
 )})
+# 2026-12-29 라운드5 스캔 — 비아이돌 22팀 → target_type=artist · category=artist.
+# OTOTOY 빈 장르 120건 재검증에서 artist_confirmed 18팀 + 재확인 artist 확정 4팀(人人オピトピア·イロムク·ハタガヤシロメ·センチネル).
+# 랭킹 데이터(data/idol_member_followers.json)와 겹침 0 확인.
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in (
+        "ug", "あやぽんず＊", "End Paloma", "MaoMao", "Reptile", "Ryosuke", "TOMOYA", "Tokyoかけひき倶楽部", "Ura",
+        "WAVER", "XCODE", "fui", "ya!ya?", "yuya", "しぇれん", "べりー", "ベアディーコリー", "夕月",
+        "人人オピトピア", "イロムク", "ハタガヤシロメ", "センチネル",
+)})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
+        "ug", "あやぽんず＊", "End Paloma", "MaoMao", "Reptile", "Ryosuke", "TOMOYA", "Tokyoかけひき倶楽部", "Ura",
+        "WAVER", "XCODE", "fui", "ya!ya?", "yuya", "しぇれん", "べりー", "ベアディーコリー", "夕月",
+        "人人オピトピア", "イロムク", "ハタガヤシロメ", "センチネル",
+)})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "photoSource", "photoSourceUrl", "subUnits")
 
@@ -5202,6 +5215,224 @@ def _auto_gender(name: str):
     return None
 
 
+# --------------------------------------------------------------------------- 자동 별칭 규칙 (2026-12-29 라운드5)
+# 공연 라인업에 그룹명과 함께 개별 표기된 멤버 이름이 빈 팀 행(프로필·별칭 없음)으로 팀 DB 분모에
+# 새는 것을 막는 보수적 자동 별칭 규칙(auto_dedup_proposal.md). 수동 별칭(TEAM_ALIASES·프로필
+# aliases)이 항상 최우선이며, 이 규칙은 프로필도 수동 별칭도 없는 빈 팀 행에만 적용한다.
+# 오탐 방지 가드:
+#  · 라틴 문자만인 이름(예: YUI·sana·Ami)은 자동 승격 금지
+#  · 3자 이하 짧은 이름·일반 명사(ことり·うな·ねこ 등)는 자동 승격 금지(후보 로그만)
+#  · 솔로 병행(SOLO_RISK)·라운드4 보류 41건은 수동 확인 전 자동 승격 금지
+#  · 괄호 안 그룹명은 프로필이 있고 members 명단도 있는 idol 그룹일 때만(멤버 명단 없는 그룹 금지)
+#  · 멤버 인덱스는 프로필 members·memberProfiles·기존 별칭 행 이름만 사용
+#  · 곡·커버 밴드·강사처럼 멤버가 아닌 이름은 AUTO_ALIAS_DENY 로 차단
+AUTO_ALIAS_DENY = frozenset((
+    "あけぼし☆りさいくる (LiSA)", "KATSU(angela)", "atsuko(angela)", "上杉真央(mAO)",
+    "葉月(色彩RECORDS大阪/82回目の終身刑)", "三森みな",
+))
+AUTO_ALIAS_SOLO_RISK = frozenset((
+    "芹澤優", "佐々木彩夏", "梅山恋和", "玉井詩織", "石田晴香", "藤江れいな", "百田夏菜子", "高城れに",
+))
+# 라운드4 보류 41건(held_round4.json) — 수동 확인 전 자동 승격 금지.
+AUTO_ALIAS_R4_HELD = frozenset((
+    "芹澤優", "AI", "ALM", "AiRI", "Ayaka", "HINA", "KIRI", "ReNa", "Rina", "hono", "あむ", "こんちゃん",
+    "たくみん", "ちとせよしの", "ふゆみ", "みう", "みりあ", "み～こ", "めあり", "めい", "ゆら", "佐々木彩夏",
+    "半澤みよこ", "南歩唯", "宇佐木にの", "成瀬るな", "星奈れい", "梅山恋和", "橘こよい", "玉井詩織", "百田夏菜子",
+    "石田晴香", "蓼丸いちれん", "藤江れいな", "陽向なつみ", "高城れに", "ことり", "うな", "ima", "ねこ", "ot",
+))
+# 흔한 일반 명사·호칭 — 동명이인 위험(짧은 이름 가드와 함께 이중 차단).
+AUTO_ALIAS_COMMON_NOUNS = frozenset((
+    "ことり", "うな", "ねこ", "もも", "さくら", "あい", "はな", "ゆめ", "こころ", "ひめ", "みかん", "いちご", "すずめ",
+))
+_AUTO_PAREN_RE = re.compile(r"^(?P<base>.+?)[（(](?P<inner>[^()（）]{1,40})[)）]$")
+_AUTO_JA_KO_RE = re.compile(r"[ぁ-んァ-ヶ一-龯가-힣]")
+_AUTO_TITLE_SOLO_RE = re.compile(
+    r"ワンマン|定期公演|単独公演|生誕|卒業|お披露目|ANNIVERSARY|ONEMAN|Last Live|presents|周年祭", re.I)
+_AUTO_TITLE_BAN_RE = re.compile(
+    r"対バン|フェス|サーキット|ゲスト|Guest|O\.?A|オープニングアクト|主催舞台|オーケストラ|交響楽団|先生|3マン|4MAN|2MAN|vs|×|ツーマン|PLAYLIST", re.I)
+
+
+def _auto_alias_blocked(name: str, base: str) -> str:
+    """자동 별칭 금지 가드 — 막히면 사유 문자열, 통과하면 빈 문자열."""
+    nm, b = str(name or "").strip(), str(base or "").strip()
+    if nm in AUTO_ALIAS_DENY or b in AUTO_ALIAS_DENY:
+        return "deny"
+    if nm in AUTO_ALIAS_SOLO_RISK or b in AUTO_ALIAS_SOLO_RISK:
+        return "solo_risk"
+    if nm in AUTO_ALIAS_R4_HELD or b in AUTO_ALIAS_R4_HELD:
+        return "r4_held"
+    if b and not _AUTO_JA_KO_RE.search(b):
+        return "latin_only"
+    if len(_norm_name(b)) <= 3:
+        return "short_name"
+    if b in AUTO_ALIAS_COMMON_NOUNS:
+        return "common_noun"
+    return ""
+
+
+def _compute_auto_aliases(info: dict, profiles: dict, events: list, alias_map: dict):
+    """보수적 자동 별칭 맵을 만든다 — 반환: (auto_map {행 key: (정본 프로필 key, 규칙)}, 후보 로그 list).
+
+    규칙(프로필·이벤트 근거가 겹칠 때만 자동 승격):
+      A  이름 괄호가 idol 그룹 프로필명이고, 괄호 앞 이름이 그 그룹 members 명단과 일치
+      B  괄호 앞 이름이 프로필 멤버(또는 기존 별칭 행) 이름과 일치 — 후보 그룹이 여럿이면
+         같은 이벤트 라인업에 그 그룹(또는 다른 멤버)이 있을 때만 하나로 확정
+      C  단일 그룹 공연(제목에 그룹명·멤버명 + 単独公演·定期公演·生誕 등) 라인업의 기존 멤버 개별 표기
+      D  2명 라인업 [그룹, 멤버] + 제목에 그룹·멤버 명기(생일·졸업·라스트 등)
+      E  제목에 그룹명 + 라인업이 그 그룹 멤버 전원(그룹명은 라인업에 없음)
+    """
+    norm = _norm_name
+    # 1) 그룹 후보 — 프로필이 있고 target_type=idol 이며 members 명단이 비어 있지 않은 팀만
+    group_keys = {}                   # norm(그룹명) -> 프로필 key
+    members_of = {}                   # 프로필 key -> set(norm 멤버명)
+    members_only = {}                 # norm 멤버명 -> set(프로필 key)
+    for k, p in (profiles or {}).items():
+        if not isinstance(p, dict):
+            continue
+        if (TEAM_TARGET_OVERRIDES.get(k) or p.get("target_type") or "idol") != "idol":
+            continue
+        if TEAM_CATEGORY_OVERRIDES.get(k) == "artist":
+            continue
+        names = []
+        if isinstance(p.get("members"), list):
+            names += [str(m).strip() for m in p["members"] if str(m).strip()]
+        for mp in (p.get("memberProfiles") or []):
+            if isinstance(mp, dict) and str(mp.get("name") or "").strip():
+                names.append(str(mp["name"]).strip())
+        mem = {norm(m) for m in names if norm(m)}
+        if not mem:
+            continue
+        gk = norm(p.get("name") or k) or k
+        group_keys[gk] = k
+        members_of[k] = mem
+        for mk in mem:
+            if mk != gk:
+                members_only.setdefault(mk, set()).add(k)
+    member_to_groups = {mk: set(v) for mk, v in members_only.items()}
+    for ak, ck in (alias_map or {}).items():   # 기존 별칭 행 이름도 소속 멤버 후보(旧名 별칭 등)
+        if ck in members_of and ak != ck:
+            member_to_groups.setdefault(ak, set()).add(ck)
+
+    # 2) 이벤트 컨텍스트 — 라인업 정규화 이름 집합과 제목(한 번만 훑는다)
+    ev_rows = []                      # [(title, norm(title), frozenset(라인업 norm))]
+    key_events = {}                   # 행 key -> [이벤트 index]
+    for ev in (events or []):
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("cat") == "oshi" and not ev.get("targetType"):
+            continue
+        src = "portal" if ev.get("portal") else ("livehouse" if ev.get("auto") else "curated")
+        ev_target = str(ev.get("targetType") or "idol").strip().lower()
+        if ev_target not in TARGET_TYPES:
+            ev_target = "idol"
+        names = []
+        if src == "curated" and ev.get("artist"):
+            if not (ev_target == "idol" and event_format(ev) == "fes"):
+                names.append(_team_clean(ev["artist"]))
+        for x in (ev.get("lineup") or []):
+            names.append(_team_clean(x))
+        lk = set()
+        for nm in names:
+            if not nm or len(nm) > 40 or is_placeholder_team_name(nm):
+                continue
+            nk = norm(nm)
+            if nk:
+                lk.add(nk)
+        if not lk:
+            continue
+        title = str(ev.get("artist") or "")
+        ei = len(ev_rows)
+        ev_rows.append((title, norm(title), frozenset(lk)))
+        for nk in lk:
+            key_events.setdefault(nk, []).append(ei)
+
+    auto = {}
+    logs = []
+    for key, cur in (info or {}).items():
+        if key in (profiles or {}) or key in (alias_map or {}):
+            continue
+        if TEAM_TARGET_OVERRIDES.get(key) in ("artist", "character"):
+            continue
+        if (cur.get("target_types") or set()) - {"idol"}:
+            continue
+        nm = str(cur.get("name") or "").strip()
+        m = _AUTO_PAREN_RE.match(nm)
+        base = m.group("base").strip() if m else nm
+        inner = m.group("inner").strip() if m else ""
+        hit = None
+        # 규칙 A — 괄호가 idol 그룹명 + 괄호 앞 이름이 그 그룹 members 명단과 일치
+        if m and inner and not re.match(r"^(元|旧|ex\.?|feat\.?|with\b)", inner, re.I):
+            g = group_keys.get(norm(inner))
+            if g is not None and norm(base) in members_of.get(g, ()):
+                hit = ("A", g)
+        # 규칙 B — 괄호 앞 이름이 프로필 멤버(또는 기존 별칭 행) 이름과 일치
+        if hit is None and m and base:
+            cands = {c for c in (member_to_groups.get(norm(base)) or ()) if c != key}
+            if len(cands) == 1:
+                hit = ("B", next(iter(cands)))
+            elif len(cands) > 1:
+                for ei in (key_events.get(key) or ()):
+                    lk = ev_rows[ei][2]
+                    res = set()
+                    for c in cands:
+                        gn = norm((profiles.get(c) or {}).get("name") or c)
+                        if gn in lk or (members_of.get(c, set()) & lk):
+                            res.add(c)
+                    if len(res) == 1:
+                        hit = ("B_event", next(iter(res)))
+                        break
+                    if len(res) > 1:
+                        break
+        # 규칙 C/D/E — 이벤트 문맥
+        if hit is None:
+            for ei in (key_events.get(key) or ()):
+                title, tn, lk = ev_rows[ei]
+                gs = {group_keys[x] for x in lk if x in group_keys}
+                # 규칙 C — 단일 그룹 공연 라인업의 기존 멤버 개별 표기
+                if len(gs) == 1 and not _AUTO_TITLE_BAN_RE.search(title) and _AUTO_TITLE_SOLO_RE.search(title):
+                    g = next(iter(gs))
+                    gn = norm((profiles.get(g) or {}).get("name") or g)
+                    mem = members_of.get(g, set())
+                    if len(mem) >= 2 and key in mem and key != gn:
+                        unknown = [x for x in lk if x != gn and x not in mem]
+                        if len(unknown) <= 1 and (gn in tn or any(x in tn for x in lk if x in mem)):
+                            hit = ("C", g)
+                            break
+                # 규칙 D — 2명 라인업 [그룹, 멤버] + 제목에 그룹/멤버 명기
+                if len(lk) == 2 and not _AUTO_TITLE_BAN_RE.search(title):
+                    other = [x for x in lk if x != key]
+                    if other and other[0] in group_keys:
+                        g = group_keys[other[0]]
+                        gn = norm((profiles.get(g) or {}).get("name") or g)
+                        if key in members_of.get(g, set()) and (norm(base) in tn or gn in tn):
+                            hit = ("D", g)
+                            break
+                # 규칙 E — 제목에 그룹명, 라인업엔 그 그룹 멤버만
+                if not gs:
+                    common = set(members_only.get(next(iter(lk))) or ())
+                    for x in lk:
+                        common &= (members_only.get(x) or set())
+                        if not common:
+                            break
+                    for g in sorted(common):
+                        gn = norm((profiles.get(g) or {}).get("name") or g)
+                        if len(gn) >= 4 and gn in tn and lk <= members_of.get(g, set()):
+                            hit = ("E", g)
+                            break
+                    if hit is not None:
+                        break
+        if hit is None:
+            continue
+        rule, g = hit
+        canon_name = str((profiles.get(g) or {}).get("name") or g)
+        blocked = _auto_alias_blocked(nm, base)
+        if blocked:
+            logs.append({"name": nm, "aliasOf": canon_name, "rule": rule, "reason": "blocked:" + blocked})
+            continue
+        auto[key] = (g, rule)
+    return auto, logs
+
+
 def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     """이벤트 출연진에서 팀 목록을 만들고 성별·구분·장르·target_type을 붙인다.
     규칙: 수동 프로필(profiles) > 출처 기본값(수동 큐레이션 cat, 지하계 포털=underground) >
@@ -5262,12 +5493,30 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             continue
         info[ponly] = {"name": prow.get("name") or ponly, "sources": set(), "curated_cats": set(),
                        "events": 0, "target_types": {"idol"}}
+    # 2026-12-29 라운드5 — 개인 멤버 행이 팀 DB 분모로 새지 않도록 보수적 자동 별칭 규칙(A~E).
+    # 수동 alias_map(TEAM_ALIASES·프로필 aliases)이 항상 최우선이다.
+    auto_alias_map, auto_alias_log = _compute_auto_aliases(info, profiles, events, alias_map)
+    if auto_alias_map or auto_alias_log:
+        _rule_counts = {}
+        for _c, _r in auto_alias_map.values():
+            _rule_counts[_r] = _rule_counts.get(_r, 0) + 1
+        print("IDOL_AUTO_ALIAS applied=%d %s candidates=%d" % (
+            len(auto_alias_map),
+            " ".join("%s=%d" % (_r, _rule_counts[_r]) for _r in sorted(_rule_counts)),
+            len(auto_alias_log)))
+        for _k, (_c, _r) in sorted(auto_alias_map.items(), key=lambda kv: (kv[1][1], kv[0])):
+            print("  AUTO_ALIAS [%s] %s -> %s" % (_r, info[_k]["name"], (profiles.get(_c) or {}).get("name") or _c))
     for key, cur in info.items():
         name = cur["name"]
         prof = profiles.get(key) or {}
         alias_of = None
         if not prof and key in alias_map:
             canon = profiles.get(alias_map[key]) or {}
+            if canon:
+                prof = canon
+                alias_of = canon.get("name") or None
+        elif not prof and key in auto_alias_map:
+            canon = profiles.get(auto_alias_map[key][0]) or {}
             if canon:
                 prof = canon
                 alias_of = canon.get("name") or None

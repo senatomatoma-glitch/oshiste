@@ -69,8 +69,10 @@ class Round4MergeTests(unittest.TestCase):
                 self.assertEqual(t.get("category"), "artist", n)
 
     def test_non_idol_conservative_exclusions_kept_idol(self):
-        for n in ("スウィーティ！", "人人オピトピア", "グラビティ", "ハタガヤシロメ", "センチネル",
-                  "イロムク", "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
+        # 2026-12-29 라운드5 스캔 재확인으로 artist 확정 4팀(人人オピトピア·イロムク·ハタガヤシロメ·センチネル)은
+        #   비아이돌 22팀 분리에 포함됐다 — 나머지 12팀은 그대로 idol 유지.
+        for n in ("スウィーティ！", "グラビティ",
+                  "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
                   "momoca", "Mio", "Shun", "北林楓"):
             k = NORM(n)
             self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
@@ -86,8 +88,10 @@ class Round4MergeTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_new_teams_profiles_photos_and_rows(self):
-        for n, n_members, has_photo in (("ゆるっと革命団", 8, True), ("藍色アステリズム", 3, True),
-                                        ("恋情アークライト", 4, True), ("PRECODE", 3, False)):
+        # 2026-12-29 라운드5 멤버 정정: 藍色アステリズム 3→2(三森みな 2025-09-15 탈퇴),
+        #   恋情アークライト 4→2(藍川さゆ 2026-11-07 卒業·兎乃みみ 2025-09-15 탈퇴).
+        for n, n_members, has_photo in (("ゆるっと革命団", 8, True), ("藍色アステリズム", 2, True),
+                                        ("恋情アークライト", 2, True), ("PRECODE", 3, False)):
             p = self.profiles.get(NORM(n))
             self.assertIsNotNone(p, n)
             self.assertEqual(len(p.get("members") or []), n_members, n)

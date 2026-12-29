@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T12:47:04+09:00",
+ "generatedAt": "2026-12-29T13:48:55+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 4622,
   "gender": {
    "male": 37,
-   "female": 89,
+   "female": 91,
    "mixed": 0,
-   "null": 4496
+   "null": 4494
   },
   "category": {
-   "underground": 3885,
-   "major": 208,
-   "artist": 281,
+   "underground": 3851,
+   "major": 220,
+   "artist": 303,
    "null": 248
   },
   "genres": {
@@ -21,18 +21,18 @@
    "ガールズロック": 0,
    "アイドルロック": 1,
    "かわいい系": 10,
-   "王道系": 27,
+   "王道系": 34,
    "エモ": 0,
    "ダンス": 22,
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4091,
-   "artist": 480,
+   "idol": 4069,
+   "artist": 502,
    "character": 51,
    "celebrity": 0
   },
-  "with_genres": 63
+  "with_genres": 70
  },
  "teams": [
   {
@@ -946,7 +946,10 @@
     "咲乃ゆい",
     "宇佐美ことは",
     "羽賀うるな",
-    "茜音ぱぴこ"
+    "茜音ぱぴこ",
+    "みゆう(奥野未悠)",
+    "伊吹うに(青猫くれは)",
+    "紬希わかな(三原わかな)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_info_UtaGe.webp",
@@ -1046,7 +1049,14 @@
     }
    ],
    "aliases": [
-    "はるか(W.)"
+    "はるか(W.)",
+    "さほ(W.)",
+    "せら(W.)",
+    "みのあ(W.)",
+    "ゆな(W.)",
+    "らん(W.)",
+    "りん(W.)",
+    "れな(W.)"
    ],
    "nameKo": "W.더블비",
    "membersKo": [
@@ -5784,7 +5794,8 @@
     }
    ],
    "aliases": [
-    "神谷美玲"
+    "神谷美玲",
+    "仲川ちせ（強がりセンセーション）"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_tysn_info.webp",
@@ -6335,7 +6346,9 @@
     "仁科茉彩",
     "小柴あいり",
     "星乃ななみ",
-    "白宮瑠夏"
+    "白宮瑠夏",
+    "カワイレナ(河井玲奈)",
+    "琴るり(Miyuu)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_FESTIVEofficial.webp",
@@ -8704,7 +8717,9 @@
     "成瀬ももか",
     "東莉央",
     "江﨑葵",
-    "山岸奈津美"
+    "山岸奈津美",
+    "最中詩乃(小山詩乃)",
+    "沙良さらさ(寅丸さらさ/笹ノ葉さらさ)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_nijihikoushojo.webp",
@@ -11283,7 +11298,8 @@
     "あんり(キューハチパーセント！/榎宮あんり)",
     "きょう(キューハチパーセント！)",
     "にな(キューハチパーセント！)",
-    "れみ(キューハチパーセント！)"
+    "れみ(キューハチパーセント！)",
+    "ゆら(キューハチパーセント！)"
    ],
    "nameKo": "큐하치 퍼센트！",
    "membersKo": [
@@ -12785,7 +12801,12 @@
     }
    ],
    "aliases": [
-    "すずめ(INUWASI)"
+    "すずめ(INUWASI)",
+    "がるむ(INUWASI)",
+    "はのんまゆ(INUWASI)",
+    "カリヲリ(INUWASI)",
+    "ライカ(INUWASI)",
+    "六椛(INUWASI)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_INUWASI_O.webp",
@@ -14429,6 +14450,15 @@
     "니시타니 니이나",
     "아사히나 츄나",
     "시라이시 후타바"
+   ],
+   "aliases": [
+    "一ノ瀬てあ(tune time capsule)",
+    "佐倉萌乃(tune time capsule)",
+    "佐野まい(tune time capsule)",
+    "日富ひよ(tune time capsule)",
+    "朝日奈ちゅな(tune time capsule)",
+    "白石ふたば(tune time capsule)",
+    "西谷にいな(tune time capsule)"
    ]
   },
   {
@@ -16231,6 +16261,9 @@
     "쿠로다카렌",
     "오사와리아",
     "가츠노미우미"
+   ],
+   "aliases": [
+    "悠希こころ(木更かのん)"
    ]
   },
   {
@@ -16858,6 +16891,10 @@
     "코모모나나",
     "스즈네카나",
     "아이소노미이사"
+   ],
+   "aliases": [
+    "夢望なこ(宮内なこ)",
+    "金澤茉里香（踊れ！神風）"
    ]
   },
   {
@@ -17394,7 +17431,11 @@
     "大空うた",
     "髙橋瑞希",
     "鹿目双葉",
-    "宮下ゆきの"
+    "宮下ゆきの",
+    "咲良南那(関口南那)",
+    "宮下ゆきの(船戸ゆきの/浜辺ゆきの)",
+    "成瀬愛理(藤枝愛理)",
+    "柊みこと(樹美琴/楠みこと)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_CoC___info.webp",
@@ -17592,7 +17633,8 @@
    "aliases": [
     "Gran☆Ciel(Jewel☆Ciel)",
     "小林夢叶",
-    "櫻かのん"
+    "櫻かのん",
+    "花奏さくら(月野桜良)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_Gran_Ciel_0320.webp",
@@ -22442,7 +22484,9 @@
     "今咲ひめの",
     "市瀬りりあ",
     "皐月ことは",
-    "達家まきほ"
+    "達家まきほ",
+    "叶岡あみな(高本あみ/吉川あみ)",
+    "島本かなみ(島袋香菜)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_hanairoha_ww.webp",
@@ -25671,7 +25715,9 @@
     "小野寺梓",
     "川岸瑠那",
     "澪川舞香",
-    "瀬乃まりん"
+    "瀬乃まりん",
+    "中本こまり(中本羽鞠)",
+    "阿部かれん(fav me)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile__fav_me_.webp",
@@ -35524,10 +35570,10 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "contacts.csv 정확 매칭(팀명 '大スッキ♡新党！' → _norm_name '大スッキ新党')",
+   "evidence": "contacts.csv 정확 매칭(팀명 '大スッキ♡新党！' → _norm_name '大スッキ新党') · 2026-12-29 라운드5: 新体制お披露目単独公演(2027-01-03 大塚FUTURE · TicketDive new_daisukki2027 · idol-live 102829) 라인업에 기존 멤버 6명+그룹과 함께 運命かえで 개별 표기 → 신멤버로 members 8명 편성(SHOWROOM 프로필 'あいどる').",
    "photo": "assets/teams/daisukkiof.webp",
-   "bio": "2026년 결성, 도쿄를 거점으로 활동하는 7인조 아이돌 그룹.",
-   "bioJa": "大スッキ♡新党！は2026年結成、東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
+   "bio": "2026년 결성, 도쿄를 거점으로 활동하는 8인조 아이돌 그룹.",
+   "bioJa": "大スッキ♡新党！は2026年結成、東京都を拠点に活動するアイドルグループ。現在8人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
    "members": [
@@ -35537,7 +35583,8 @@
     "姫羽望愛",
     "花咲みのか",
     "宙乃るな",
-    "甘依ゆあ"
+    "甘依ゆあ",
+    "運命かえで"
    ],
    "links": {
     "x": "https://x.com/daisukki_of",
@@ -35587,6 +35634,10 @@
      "nameKo": "칸이유아",
      "photo": "assets/teams/daisukkiof-m7.webp",
      "xUrl": "https://x.com/yua_daisukki"
+    },
+    {
+     "name": "運命かえで",
+     "nameKo": "운메이 카에데"
     }
    ],
    "aliases": [
@@ -35595,7 +35646,8 @@
     "宙乃るな",
     "甘依ゆあ",
     "胡桃あやしゃ",
-    "蜜咲ちろる"
+    "蜜咲ちろる",
+    "運命かえで"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_daisukki_of.webp",
@@ -35607,7 +35659,8 @@
     "히메하네보아이",
     "하나사키미노카",
     "추우노루나",
-    "칸이유아"
+    "칸이유아",
+    "운메이 카에데"
    ]
   },
   {
@@ -38920,7 +38973,12 @@
     "千葉祐夕",
     "河本景",
     "瀬戸みなみ",
-    "藤咲ゆいね"
+    "藤咲ゆいね",
+    "宮尾はる(春野ことは,瀬名ことは)",
+    "水島あいり(竹本あいり)",
+    "渡辺莉星(芹乃莉星/木月莉星)",
+    "辻野けいと(辻野もも)",
+    "近藤沙瑛子(宇崎さえ子)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_NEVER_END_ROLL_.webp",
@@ -39953,7 +40011,9 @@
     "前垣さら",
     "橋本萌花",
     "萩田こころ",
-    "谷屋杏香"
+    "谷屋杏香",
+    "山田せいあ(我侍楽丸せいあ)",
+    "星野ティナ(工藤茶南)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_toitoitoi_staff.webp",
@@ -40743,7 +40803,9 @@
    "aliases": [
     "八伏紗世",
     "小島瑠那",
-    "小林智絵"
+    "小林智絵",
+    "彩鈴杏(赤津杏子)",
+    "朧音るる(小田切瑠衣/小田切るる)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_unFinaleTokyo.webp",
@@ -42211,7 +42273,10 @@
    ],
    "aliases": [
     "日女白りこ",
-    "栗原えみる"
+    "栗原えみる",
+    "佐倉あむ(神楽もも/蒔田逢乃)",
+    "狸々みょん(宮坂美波)",
+    "玖遠いのり(久遠りんね)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_kingsari_0430.webp",
@@ -43590,6 +43655,9 @@
     "시로아코아이",
     "코코로코이큔",
     "가츠레이마리아"
+   ],
+   "aliases": [
+    "月祈まりあ(星乃まりな)"
    ]
   },
   {
@@ -44661,6 +44729,9 @@
     "AIKU",
     "RINO",
     "YURA"
+   ],
+   "aliases": [
+    "KIRI"
    ]
   },
   {
@@ -56949,6 +57020,9 @@
     "니시오리리",
     "치토세요시노",
     "나카무라미즈키"
+   ],
+   "aliases": [
+    "ちとせよしの"
    ]
   },
   {
@@ -58537,7 +58611,8 @@
     }
    ],
    "aliases": [
-    "アンチテーゼ(アカツキ)"
+    "アンチテーゼ(アカツキ)",
+    "新菜まこ"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Antithese_info.webp",
@@ -63960,6 +64035,13 @@
     "유우하유키노",
     "이치노세안즈",
     "미야마사에카"
+   ],
+   "aliases": [
+    "一ノ瀬あんず",
+    "七倉さち",
+    "幽生ゆきの",
+    "月宮むぎ",
+    "美山さえか"
    ]
   },
   {
@@ -64073,6 +64155,9 @@
     "쿄제로",
     "아이모토미이",
     "쇼바아비이"
+   ],
+   "aliases": [
+    "猫好杏（IQ99）"
    ]
   },
   {
@@ -67372,6 +67457,9 @@
     "미뉸",
     "나츠미에마",
     "오쿠야마우이"
+   ],
+   "aliases": [
+    "オクヤマ ウイ（the Nulls）"
    ]
   },
   {
@@ -68394,7 +68482,8 @@
     "portal"
    ],
    "eventCount": 4,
-   "evidence": "",
+   "evidence": "공식 X 바이오(残り2%はあなたと作る！·2026年4月18日デビュー·5인)·IDOL Watch 그룹 페이지(5인) · 공식 X 바이오(5인 개인 X @yura_98percent·@kyou_98percent·@nina_98percent·@anri_98percent·@remi_98percent)",
+   "aliasOf": "キューハチパーセント！",
    "nameKo": "유라(큐하치 퍼센트！)"
   },
   {
@@ -80379,7 +80468,8 @@
     "谷口茉妃菜",
     "迫姫華",
     "野中莉央",
-    "高雄さやか"
+    "高雄さやか",
+    "中村舞(STU48)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_STU48_official_.webp",
@@ -98803,9 +98893,9 @@
   {
    "name": "ug",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -99135,9 +99225,9 @@
   {
    "name": "あやぽんず＊",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -99397,7 +99487,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "LivePocket 2027-02-28「ぱっちわーく 可憐なアイボリー コピーダンス単独公演 \"ぱっちわーくでよかった。\"」(https://livepocket.jp/e/7tk5_ · 주최 ぱっちわーく · 회장 アキバステラキューブ) 상세 'ぱっちわーくメンバー総勢9名' · 공식 X @patchworkevent (fxtwitter 200 · name 'ぱっちわーく いべんと🎪' · bio 'ぱっちわーくのイベントに関する情報… ぱっちわーく本垢 @Patchwork808' · followers 214) · 출연 9명 = ことり·うな·ima·ゆちゃあ·ゆりあん·ねこ·あやﾃｬ·ot·てん · 본계 @Patchwork808은 fxtwitter 404(미확인).",
+   "aliasOf": "ぱっちわーく",
    "nameKo": "우나"
   },
   {
@@ -112179,6 +112270,12 @@
     "혿타레이아이",
     "사쿠라하네사야",
     "유우키히토시미즈우미"
+   ],
+   "aliases": [
+    "一ノ瀬莉里歌",
+    "堀田怜愛",
+    "桜羽紗矢",
+    "結城仁湖"
    ]
   },
   {
@@ -113751,9 +113848,9 @@
   {
    "name": "End Paloma",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -116333,7 +116430,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/96290",
+   "aliasOf": "ACEQUAD"
   },
   {
    "name": "KIRINJI",
@@ -117931,9 +118029,9 @@
   {
    "name": "MaoMao",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "curated"
    ],
@@ -119745,7 +119843,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "DIANNAプロジェクト 공식 사이트(https://diannaproject.jp/) · 공식 X @diannapro 유닛 목록에 PRECODE · 아이돌ミッケ(https://jpop-idol.live/idol-group/girls/precode-7b4042a2/) 멤버 3인(穂実·梅咲せりあ·羽菜) · 2026-11-22 데뷔. 회장 공연 portal-live-5f1e08162d(DIANNAプロジェクト東京定期公演 vol.9 · 2027-01-17). 유닛 단독 공식 X·아ー写 미발견 → 사진 없음. 穂実 MERUCHU 겸임 · 羽菜 My Rabbit 겸임.",
+   "evidence": "DIANNAプロジェクト 공식 사이트(https://diannaproject.jp/) · 공식 X @diannapro 유닛 목록에 PRECODE · 아이돌ミッケ(https://jpop-idol.live/idol-group/girls/precode-7b4042a2/) 멤버 3인(穂実·梅咲せりあ·羽菜) · 2026-11-22 데뷔. 회장 공연 portal-live-5f1e08162d(DIANNAプロジェクト東京定期公演 vol.9 · 2027-01-17). 유닛 단독 공식 X·아ー写 미발견 → 사진 없음. 穂実 MERUCHU 겸임 · 羽菜 My Rabbit 겸임. · 2026-12-29 라운드5 재확인: 유닛 단독 공식 X 계정 미발견(추정) — DIANNA프로젝트 계정 @diannapro와 멤버 개인 계정으로 발신. links.x는 @diannapro 유지.",
    "members": [
     "穂実",
     "梅咲せりあ",
@@ -120516,9 +120614,9 @@
   {
    "name": "Reptile",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -120721,9 +120819,9 @@
   {
    "name": "Ryosuke",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -122783,9 +122881,9 @@
   {
    "name": "TOMOYA",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -122974,9 +123072,9 @@
   {
    "name": "Tokyoかけひき倶楽部",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -123273,9 +123371,9 @@
   {
    "name": "Ura",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123437,9 +123535,9 @@
   {
    "name": "WAVER",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123746,9 +123844,9 @@
   {
    "name": "XCODE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -124797,9 +124895,9 @@
   {
    "name": "fui",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -125078,7 +125176,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "LivePocket 2027-02-28「ぱっちわーく 可憐なアイボリー コピーダンス単独公演 \"ぱっちわーくでよかった。\"」(https://livepocket.jp/e/7tk5_ · 주최 ぱっちわーく · 회장 アキバステラキューブ) 상세 'ぱっちわーくメンバー総勢9名' · 공식 X @patchworkevent (fxtwitter 200 · name 'ぱっちわーく いべんと🎪' · bio 'ぱっちわーくのイベントに関する情報… ぱっちわーく本垢 @Patchwork808' · followers 214) · 출연 9명 = ことり·うな·ima·ゆちゃあ·ゆりあん·ねこ·あやﾃｬ·ot·てん · 본계 @Patchwork808은 fxtwitter 404(미확인).",
+   "aliasOf": "ぱっちわーく"
   },
   {
    "name": "image",
@@ -125679,7 +125778,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "LivePocket 2027-02-28「ぱっちわーく 可憐なアイボリー コピーダンス単独公演 \"ぱっちわーくでよかった。\"」(https://livepocket.jp/e/7tk5_ · 주최 ぱっちわーく · 회장 アキバステラキューブ) 상세 'ぱっちわーくメンバー総勢9名' · 공식 X @patchworkevent (fxtwitter 200 · name 'ぱっちわーく いべんと🎪' · bio 'ぱっちわーくのイベントに関する情報… ぱっちわーく本垢 @Patchwork808' · followers 214) · 출연 9명 = ことり·うな·ima·ゆちゃあ·ゆりあん·ねこ·あやﾃｬ·ot·てん · 본계 @Patchwork808은 fxtwitter 404(미확인).",
+   "aliasOf": "ぱっちわーく"
   },
   {
    "name": "ple-a-story",
@@ -126558,9 +126658,9 @@
   {
    "name": "ya!ya?",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -126660,9 +126760,9 @@
   {
    "name": "yuya",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -126744,9 +126844,9 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "idolwatch 이름 검색 '≠ME' → https://idolwatch.jp/group/19567 · idolwatch 프로필 https://idolwatch.jp/group/19567 · 공식 사이트 https://not-equal-me.jp",
+   "evidence": "idolwatch 이름 검색 '≠ME' → https://idolwatch.jp/group/19567 · idolwatch 프로필 https://idolwatch.jp/group/19567 · 공식 사이트 https://not-equal-me.jp · 2026-12-29 라운드5 정정: 공식 X @Notequal_ME 2026-12-08 신멤버 3명(林 澪花·宮野 陽菜·吉野 心春 — 日刊スポーツ 2026-12-10·ORICON 2026-12-08) 추가(14인 체제). 菅波美玲은 2026-06-12 NHKホール 졸업 콘서트로 졸업(위키백과·KING RECORDS 2026-06-15) — 랭킹 수집 데이터(idol_member_followers.json) 정합성 때문에 members 제거는 이번 라운드에서 하지 않고 다음 정리 후보로 남김.",
    "photo": "assets/teams/notequalme.webp",
-   "bioJa": "≠MEは2025年結成、東京都を拠点に活動するアイドルグループ。現在12人で活動中。",
+   "bioJa": "≠MEは2025年結成、東京都を拠点に活動するアイドルグループ。2026年12月に新メンバー3名が加入した。",
    "base": "東京",
    "baseKo": "도쿄",
    "members": [
@@ -126761,7 +126861,10 @@
     "谷崎 早耶",
     "冨田 菜々風",
     "永田 詩央里",
-    "本田 珠由記"
+    "本田 珠由記",
+    "林 澪花",
+    "宮野 陽菜",
+    "吉野 心春"
    ],
    "links": {
     "x": "https://x.com/Notequal_ME",
@@ -126864,6 +126967,18 @@
      "xUrl": "https://x.com/honda_miyuki_",
      "tiktokUrl": "https://www.tiktok.com/@notequal_me_miyuki",
      "instagramUrl": "https://www.instagram.com/honda_miyuki__/"
+    },
+    {
+     "name": "林 澪花",
+     "nameKo": "하야시 레이카"
+    },
+    {
+     "name": "宮野 陽菜",
+     "nameKo": "미야노 히나"
+    },
+    {
+     "name": "吉野 心春",
+     "nameKo": "요시노 코하루"
     }
    ],
    "aliases": [
@@ -126877,7 +126992,10 @@
     "落合希来里",
     "蟹沢萌子",
     "谷崎早耶",
-    "鈴木瞳美"
+    "鈴木瞳美",
+    "吉野心春",
+    "宮野陽菜(葵ひな)",
+    "林澪花(林美澪)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_Notequal_ME.webp",
@@ -126893,8 +127011,12 @@
     "타니자키 사야",
     "토미타 나나카제",
     "나가타 시오리",
-    "혼다 슈유키"
-   ]
+    "혼다 슈유키",
+    "하야시 레이카",
+    "미야노 히나",
+    "요시노 코하루"
+   ],
+   "bio": "도쿄를 거점으로 활동하는 아이돌 그룹. 2026년 12월 신멤버 3명이 합류했다."
   },
   {
    "name": "└BHNX┘",
@@ -128166,14 +128288,15 @@
   {
    "name": "がるむ(INUWASI)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'INUWASI' → _norm_name 'inuwasi')",
+   "aliasOf": "INUWASI",
    "nameKo": "가루무(INUWASI)"
   },
   {
@@ -128292,7 +128415,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "LivePocket 2027-02-28「ぱっちわーく 可憐なアイボリー コピーダンス単独公演 \"ぱっちわーくでよかった。\"」(https://livepocket.jp/e/7tk5_ · 주최 ぱっちわーく · 회장 アキバステラキューブ) 상세 'ぱっちわーくメンバー総勢9名' · 공식 X @patchworkevent (fxtwitter 200 · name 'ぱっちわーく いべんと🎪' · bio 'ぱっちわーくのイベントに関する情報… ぱっちわーく本垢 @Patchwork808' · followers 214) · 출연 9명 = ことり·うな·ima·ゆちゃあ·ゆりあん·ねこ·あやﾃｬ·ot·てん · 본계 @Patchwork808은 fxtwitter 404(미확인).",
+   "aliasOf": "ぱっちわーく",
    "nameKo": "코토리"
   },
   {
@@ -128377,13 +128501,16 @@
    "name": "さほ(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "사호(W.)"
   },
   {
@@ -128481,7 +128608,8 @@
     "日永陽咲",
     "根岸かのん",
     "桃ノ井理子",
-    "萌波あかり"
+    "萌波あかり",
+    "城谷美温(叶井みるか)"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_sayostay.webp",
@@ -128511,9 +128639,9 @@
   {
    "name": "しぇれん",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -128888,13 +129016,16 @@
    "name": "せら(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "세라(W.)"
   },
   {
@@ -129054,7 +129185,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547",
+   "aliasOf": "あまいものつめあわせ",
    "nameKo": "치토세요시노"
   },
   {
@@ -129633,7 +129765,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "LivePocket 2027-02-28「ぱっちわーく 可憐なアイボリー コピーダンス単独公演 \"ぱっちわーくでよかった。\"」(https://livepocket.jp/e/7tk5_ · 주최 ぱっちわーく · 회장 アキバステラキューブ) 상세 'ぱっちわーくメンバー総勢9名' · 공식 X @patchworkevent (fxtwitter 200 · name 'ぱっちわーく いべんと🎪' · bio 'ぱっちわーくのイベントに関する情報… ぱっちわーく本垢 @Patchwork808' · followers 214) · 출연 9명 = ことり·うな·ima·ゆちゃあ·ゆりあん·ねこ·あやﾃｬ·ot·てん · 본계 @Patchwork808은 fxtwitter 404(미확인).",
+   "aliasOf": "ぱっちわーく",
    "nameKo": "네코"
   },
   {
@@ -129731,14 +129864,15 @@
   {
    "name": "はのんまゆ(INUWASI)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'INUWASI' → _norm_name 'inuwasi')",
+   "aliasOf": "INUWASI",
    "nameKo": "하놈마유(INUWASI)"
   },
   {
@@ -129884,7 +130018,12 @@
    "aliases": [
     "ゆちゃあ",
     "ゆりあん",
-    "あやﾃｬ"
+    "あやﾃｬ",
+    "ima",
+    "ot",
+    "うな",
+    "ことり",
+    "ねこ"
    ],
    "photoSource": "official_x_avatar (@patchworkevent)",
    "photoSourceUrl": "https://x.com/patchworkevent",
@@ -130371,9 +130510,9 @@
   {
    "name": "べりー",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -130643,13 +130782,16 @@
    "name": "みのあ(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "미노아(W.)"
   },
   {
@@ -130668,14 +130810,15 @@
   {
    "name": "みゆう(奥野未悠)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'UtaGe!' → _norm_name 'utage')",
+   "aliasOf": "UtaGe!",
    "nameKo": "미유우(오쿠노히츠지유우)"
   },
   {
@@ -131376,13 +131519,16 @@
    "name": "ゆな(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "유나(W.)"
   },
   {
@@ -131455,13 +131601,16 @@
    "name": "らん(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "란(W.)"
   },
   {
@@ -131520,13 +131669,16 @@
    "name": "りん(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "린(W.)"
   },
   {
@@ -131572,13 +131724,16 @@
    "name": "れな(W.)",
    "gender": null,
    "category": "underground",
-   "genres": [],
+   "genres": [
+    "王道系"
+   ],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "IDOL Watch 그룹 페이지(8인·2018年8月25日結成·ひとことで言うと 王道系) · 공식 X 바이오(8인 개인 X @w_saho_·@w_ran__·@w_haruka_·@w_rena_·@w_sera_·@w_minoa·@w__rin_·@w_yuna__)",
+   "aliasOf": "W.ダブルヴィー",
    "nameKo": "레나(W.)"
   },
   {
@@ -132487,9 +132642,9 @@
   {
    "name": "イロムク",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -132688,7 +132843,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/114395 · 공식 사이트 https://lit.link/giBFsy4lDsenxjSQUgVbeqlmQ8u1",
+   "aliasOf": "the Nulls",
    "nameKo": "오쿠야마 우이（the Nulls）"
   },
   {
@@ -132798,14 +132954,15 @@
   {
    "name": "カリヲリ(INUWASI)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'INUWASI' → _norm_name 'inuwasi')",
+   "aliasOf": "INUWASI",
    "nameKo": "카리오리(INUWASI)"
   },
   {
@@ -132824,14 +132981,15 @@
   {
    "name": "カワイレナ(河井玲奈)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'FES☆TIVE' → _norm_name 'festive')",
+   "aliasOf": "FES☆TIVE",
    "nameKo": "카와이레나(카와이레이나)"
   },
   {
@@ -133667,9 +133825,9 @@
   {
    "name": "センチネル",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -134466,9 +134624,9 @@
   {
    "name": "ハタガヤシロメ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -135209,9 +135367,9 @@
   {
    "name": "ベアディーコリー",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -136002,14 +136160,15 @@
   {
    "name": "ライカ(INUWASI)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'INUWASI' → _norm_name 'inuwasi')",
+   "aliasOf": "INUWASI",
    "nameKo": "라이카(INUWASI)"
   },
   {
@@ -136520,7 +136679,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'HALO PALLETE' → https://idolwatch.jp/group/36384 · idolwatch 프로필 https://idolwatch.jp/group/36384",
+   "aliasOf": "HALO PALLETE",
    "nameKo": "이치노세안즈"
   },
   {
@@ -136533,7 +136693,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "이치노세테아(tune time capsule)"
   },
   {
@@ -136624,7 +136785,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
+   "aliasOf": "Bybe物語",
    "nameKo": "이치노세리리우타"
   },
   {
@@ -136677,7 +136839,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'HALO PALLETE' → https://idolwatch.jp/group/36384 · idolwatch 프로필 https://idolwatch.jp/group/36384",
+   "aliasOf": "HALO PALLETE",
    "nameKo": "시치쿠라사치"
   },
   {
@@ -137069,14 +137232,15 @@
   {
    "name": "中本こまり(中本羽鞠)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'fav me' → _norm_name 'favme')",
+   "aliasOf": "fav me",
    "nameKo": "나카모토코마리(나카모토하네마리)"
   },
   {
@@ -137089,7 +137253,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/82528",
+   "aliasOf": "STU48",
    "nameKo": "나카무라마이(STU48)"
   },
   {
@@ -137297,9 +137462,9 @@
   {
    "name": "人人オピトピア",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -137410,7 +137575,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2645",
+   "aliasOf": "強がりセンセーション",
    "nameKo": "나카카와치세（쿄가리센세숀）"
   },
   {
@@ -137429,14 +137595,15 @@
   {
    "name": "伊吹うに(青猫くれは)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'UtaGe!' → _norm_name 'utage')",
+   "aliasOf": "UtaGe!",
    "nameKo": "이스이우니(아오네코쿠레하)"
   },
   {
@@ -137557,7 +137724,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3009",
+   "aliasOf": "キングサリ",
    "nameKo": "사쿠라아무(카구라모모/지타호노)"
   },
   {
@@ -137621,7 +137789,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "사쿠라모에노(tune time capsule)"
   },
   {
@@ -137662,7 +137831,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "사노마이(tune time capsule)"
   },
   {
@@ -138088,14 +138258,15 @@
   {
    "name": "六椛(INUWASI)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'INUWASI' → _norm_name 'inuwasi')",
+   "aliasOf": "INUWASI",
    "nameKo": "로쿠카바(INUWASI)"
   },
   {
@@ -138726,7 +138897,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2781",
+   "aliasOf": "花いろは",
    "nameKo": "카노오카아미나(타카모토아미/요시카와아미)"
   },
   {
@@ -138888,7 +139060,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '≠ME' → https://idolwatch.jp/group/19567 · idolwatch 프로필 https://idolwatch.jp/group/19567 · 공식 사이트 https://not-equal-me.jp · 2026-12-29 라운드5 정정: 공식 X @Notequal_ME 2026-12-08 신멤버 3명(林 澪花·宮野 陽菜·吉野 心春 — 日刊スポーツ 2026-12-10·ORICON 2026-12-08) 추가(14인 체제). 菅波美玲은 2026-06-12 NHKホール 졸업 콘서트로 졸업(위키백과·KING RECORDS 2026-06-15) — 랭킹 수집 데이터(idol_member_followers.json) 정합성 때문에 members 제거는 이번 라운드에서 하지 않고 다음 정리 후보로 남김.",
+   "aliasOf": "≠ME",
    "nameKo": "요시노코코로하루"
   },
   {
@@ -139125,7 +139298,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1725",
+   "aliasOf": "COLOR of COLOR",
    "nameKo": "사쿠라나나(칸출구나나)"
   },
   {
@@ -139391,7 +139565,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'さよならステイチューン' → https://idolwatch.jp/group/2519 · idolwatch 프로필 https://idolwatch.jp/group/2519",
+   "aliasOf": "さよならステイチューン",
    "nameKo": "시로야비온(카노이미루카)"
   },
   {
@@ -139417,7 +139592,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
+   "aliasOf": "Bybe物語",
    "nameKo": "혿타레이아이"
   },
   {
@@ -139547,9 +139723,9 @@
   {
    "name": "夕月",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -139828,7 +140004,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2427",
+   "aliasOf": "踊れ！神風",
    "nameKo": "유메노조나코(미야우치나코)"
   },
   {
@@ -141084,7 +141261,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1725",
+   "aliasOf": "COLOR of COLOR",
    "nameKo": "미야시타유키노(후나도유키노/하마베유키노)"
   },
   {
@@ -141159,7 +141337,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/105699 · 공식 사이트 https://neverendroll.com/",
+   "aliasOf": "NEVER END ROLL",
    "nameKo": "미야오하루(하루노코토하,세나코토하)"
   },
   {
@@ -141263,7 +141442,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '≠ME' → https://idolwatch.jp/group/19567 · idolwatch 프로필 https://idolwatch.jp/group/19567 · 공식 사이트 https://not-equal-me.jp · 2026-12-29 라운드5 정정: 공식 X @Notequal_ME 2026-12-08 신멤버 3명(林 澪花·宮野 陽菜·吉野 心春 — 日刊スポーツ 2026-12-10·ORICON 2026-12-08) 추가(14인 체제). 菅波美玲은 2026-06-12 NHKホール 졸업 콘서트로 졸업(위키백과·KING RECORDS 2026-06-15) — 랭킹 수집 데이터(idol_member_followers.json) 정합성 때문에 members 제거는 이번 라운드에서 하지 않고 다음 정리 후보로 남김.",
+   "aliasOf": "≠ME",
    "nameKo": "미야노요나(아오이히나)"
   },
   {
@@ -142029,7 +142209,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2592",
+   "aliasOf": "Toi Toi Toi",
    "nameKo": "야마다세이아(와레사무라이라쿠마루세이아)"
   },
   {
@@ -142148,7 +142329,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2781",
+   "aliasOf": "花いろは",
    "nameKo": "시마모토카나미(시마부쿠로카오리나)"
   },
   {
@@ -142376,7 +142558,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'HALO PALLETE' → https://idolwatch.jp/group/36384 · idolwatch 프로필 https://idolwatch.jp/group/36384",
+   "aliasOf": "HALO PALLETE",
    "nameKo": "유우하유키노"
   },
   {
@@ -142442,7 +142625,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/78980 · 공식 사이트 https://www.unfinaletokyo.com",
+   "aliasOf": "unFinale Tokyo",
    "nameKo": "사이스즈안즈(아카츠안즈코)"
   },
   {
@@ -142689,7 +142873,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2365",
+   "aliasOf": "ワガママなラストノート",
    "nameKo": "유우코이네가하코코로(키후카논)"
   },
   {
@@ -143055,7 +143240,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1725",
+   "aliasOf": "COLOR of COLOR",
    "nameKo": "나루세에리(후지에다에리)"
   },
   {
@@ -143283,7 +143469,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'アンチテーゼ' → _norm_name 'アンチテーゼ')",
+   "aliasOf": "アンチテーゼ",
    "nameKo": "신나마코"
   },
   {
@@ -143424,7 +143611,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "니치토미히요(tune time capsule)"
   },
   {
@@ -143782,7 +143970,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2592",
+   "aliasOf": "Toi Toi Toi",
    "nameKo": "호시노티나(쿠도차미나미)"
   },
   {
@@ -143968,7 +144157,7 @@
   },
   {
    "name": "最中詩乃(小山詩乃)",
-   "gender": null,
+   "gender": "female",
    "category": "underground",
    "genres": [],
    "target_type": "idol",
@@ -143976,7 +144165,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2868",
+   "aliasOf": "虹色の飛行少女",
    "nameKo": "사이추우시노(오야마시노)"
   },
   {
@@ -144150,7 +144340,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'HALO PALLETE' → https://idolwatch.jp/group/36384 · idolwatch 프로필 https://idolwatch.jp/group/36384",
+   "aliasOf": "HALO PALLETE",
    "nameKo": "겍큐무기"
   },
   {
@@ -144177,7 +144368,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3074",
+   "aliasOf": "夜光性アミューズ",
    "nameKo": "가츠레이마리아(호시노마리나)"
   },
   {
@@ -144413,7 +144605,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "아사히나추나(tune time capsule)"
   },
   {
@@ -144467,7 +144660,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/78980 · 공식 사이트 https://www.unfinaletokyo.com",
+   "aliasOf": "unFinale Tokyo",
    "nameKo": "로오토루루(오다세츠루코로모/오다세츠루루)"
   },
   {
@@ -145020,7 +145214,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '≠ME' → https://idolwatch.jp/group/19567 · idolwatch 프로필 https://idolwatch.jp/group/19567 · 공식 사이트 https://not-equal-me.jp · 2026-12-29 라운드5 정정: 공식 X @Notequal_ME 2026-12-08 신멤버 3명(林 澪花·宮野 陽菜·吉野 心春 — 日刊スポーツ 2026-12-10·ORICON 2026-12-08) 추가(14인 체제). 菅波美玲은 2026-06-12 NHKホール 졸업 콘서트로 졸업(위키백과·KING RECORDS 2026-06-15) — 랭킹 수집 데이터(idol_member_followers.json) 정합성 때문에 members 제거는 이번 라운드에서 하지 않고 다음 정리 후보로 남김.",
+   "aliasOf": "≠ME",
    "nameKo": "하야시미오하나(하야시비미오)"
   },
   {
@@ -145033,7 +145228,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1725",
+   "aliasOf": "COLOR of COLOR",
    "nameKo": "히이라기미코토(키미코토/쿠스노키미코토)"
   },
   {
@@ -145524,7 +145720,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
+   "aliasOf": "Bybe物語",
    "nameKo": "사쿠라하네사야"
   },
   {
@@ -146012,7 +146209,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/105699 · 공식 사이트 https://neverendroll.com/",
+   "aliasOf": "NEVER END ROLL",
    "nameKo": "미즈시마아이리(타케혼아이리)"
   },
   {
@@ -146359,7 +146557,7 @@
   },
   {
    "name": "沙良さらさ(寅丸さらさ/笹ノ葉さらさ)",
-   "gender": null,
+   "gender": "female",
    "category": "underground",
    "genres": [],
    "target_type": "idol",
@@ -146367,7 +146565,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2868",
+   "aliasOf": "虹色の飛行少女",
    "nameKo": "사요사라사(토라마루사라사/사사노하사라사)"
   },
   {
@@ -146764,7 +146963,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/105699 · 공식 사이트 https://neverendroll.com/",
+   "aliasOf": "NEVER END ROLL",
    "nameKo": "와타나베리호시(세리노리호시/키즈키리호시)"
   },
   {
@@ -147212,7 +147412,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3009",
+   "aliasOf": "キングサリ",
    "nameKo": "타누키타누키묜(미야사카미나미)"
   },
   {
@@ -147225,7 +147426,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'IQ99' → _norm_name 'iq99')",
+   "aliasOf": "IQ99",
    "nameKo": "네코코안즈（IQ99）"
   },
   {
@@ -147277,7 +147479,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/3009",
+   "aliasOf": "キングサリ",
    "nameKo": "쿠토오이노리(쿠도린네)"
   },
   {
@@ -147296,14 +147499,15 @@
   {
    "name": "琴るり(Miyuu)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'FES☆TIVE' → _norm_name 'festive')",
+   "aliasOf": "FES☆TIVE",
    "nameKo": "콘루리(Miyuu)"
   },
   {
@@ -147871,7 +148075,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "시로이시후타바(tune time capsule)"
   },
   {
@@ -149161,14 +149366,15 @@
   {
    "name": "紬希わかな(三原わかな)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'UtaGe!' → _norm_name 'utage')",
+   "aliasOf": "UtaGe!",
    "nameKo": "츠무기마레와카나(미하라와카나)"
   },
   {
@@ -149274,7 +149480,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
+   "aliasOf": "Bybe物語",
    "nameKo": "유우키히토시미즈우미"
   },
   {
@@ -149609,7 +149816,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'HALO PALLETE' → https://idolwatch.jp/group/36384 · idolwatch 프로필 https://idolwatch.jp/group/36384",
+   "aliasOf": "HALO PALLETE",
    "nameKo": "미야마사에카"
   },
   {
@@ -149889,7 +150097,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'Gran☆Ciel' → https://idolwatch.jp/group/2990 · idolwatch 프로필 https://idolwatch.jp/group/2990",
+   "aliasOf": "Gran☆Ciel",
    "nameKo": "하나소사쿠라(츠키노사쿠라료)"
   },
   {
@@ -150679,7 +150888,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 사이트 tunetimecapsule.ntrecords.com(『この一瞬を、未来に残す。』)·공식 X 바이오·IDOL Watch 그룹 페이지(7인) · 공식 사이트 tunetimecapsule.ntrecords.com(MEMBER 7인·개인 X @mai__ttc·@hiyo_ttc·@tea_ttc·@moeno_ttc·@nina_ttc·@chuna_ttc·@futaba_ttc)",
+   "aliasOf": "tune time capsule",
    "nameKo": "니시타니니이나(tune time capsule)"
   },
   {
@@ -150965,7 +151175,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/105699 · 공식 사이트 https://neverendroll.com/",
+   "aliasOf": "NEVER END ROLL",
    "nameKo": "츠지노케이토(츠지노모모)"
   },
   {
@@ -150978,7 +151189,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/105699 · 공식 사이트 https://neverendroll.com/",
+   "aliasOf": "NEVER END ROLL",
    "nameKo": "콘도사에이코(우자키사에코)"
   },
   {
@@ -151115,7 +151327,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '大スッキ♡新党！' → _norm_name '大スッキ新党') · 2026-12-29 라운드5: 新体制お披露目単独公演(2027-01-03 大塚FUTURE · TicketDive new_daisukki2027 · idol-live 102829) 라인업에 기존 멤버 6명+그룹과 함께 運命かえで 개별 표기 → 신멤버로 members 8명 편성(SHOWROOM 프로필 'あいどる').",
+   "aliasOf": "大スッキ♡新党！",
    "nameKo": "운이노치카에데"
   },
   {
@@ -151375,7 +151588,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2427",
+   "aliasOf": "踊れ！神風",
    "nameKo": "카나자와마츠리카（요레！카미카제）"
   },
   {
@@ -151667,14 +151881,15 @@
   {
    "name": "阿部かれん(fav me)",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'fav me' → _norm_name 'favme')",
+   "aliasOf": "fav me",
    "nameKo": "아부카렌(fav me)"
   },
   {
@@ -152724,12 +152939,10 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/renarc) · 공식 lit.link(https://lit.link/renarc) — 活動休止 중 표기. 멤버 藍川さゆ·橋本澪莉·兎乃みみ·小日向ゆめ. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음).",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/renarc) · 공식 lit.link(https://lit.link/renarc) — 活動休止 중 표기. 멤버 藍川さゆ·橋本澪莉·兎乃みみ·小日向ゆめ. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음). · 2026-12-29 라운드5 정정: 活動休止 메모를 bio/bioJa에 반영(모달 표시). 藍川さゆ(2026-11-07 卒業)·兎乃みみ(2025-09-15 脱退)를 members에서 제거 → 橋本澪莉·小日向ゆめ 2명. 아이돌ミッケ(2026-11-06)現メンバー는 瀬戸真凜·橋本澪莉·小日向ゆめ — 瀬戸真凜·橋本澪莉는 ラプラス 정본 별칭(라운드4)과 겹쳐 공식 계정 확인 필요.",
    "photo": "assets/teams/t0ed001cf.webp",
    "members": [
-    "藍川さゆ",
     "橋本澪莉",
-    "兎乃みみ",
     "小日向ゆめ"
    ],
    "links": {
@@ -152738,16 +152951,8 @@
    },
    "memberProfiles": [
     {
-     "name": "藍川さゆ",
-     "nameKo": "아이카와사유"
-    },
-    {
      "name": "橋本澪莉",
      "nameKo": "하시모토미오리"
-    },
-    {
-     "name": "兎乃みみ",
-     "nameKo": "우사기노미미"
     },
     {
      "name": "小日向ゆめ",
@@ -152758,11 +152963,11 @@
    "photoSourceUrl": "https://gravity.co.jp/g/wp-content/uploads/2024/08/ER5_0775w2_logo_0.jpg",
    "nameKo": "렌조아쿠라이토",
    "membersKo": [
-    "아이카와사유",
     "하시모토미오리",
-    "우사기노미미",
     "오비나타유메"
-   ]
+   ],
+   "bio": "현재 활동 휴지 중(공식 lit.link 표기). 2025년 9월 15일 우사기노 미미 탈퇴, 2026년 11월 7일 아이카와 사유 졸업.",
+   "bioJa": "現在は活動休止中（公式lit.link表記）。2025年9月15日に兎乃みみが脱退、2026年11月7日に藍川さゆが卒業。"
   },
   {
    "name": "藍色アステリズム",
@@ -152772,12 +152977,11 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/aias) · 공식 lit.link(https://lit.link/aias0603) — 活動休止 중 표기. 멤버 細谷要凪·水無月ゆゆ·三森みな. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음).",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/aias) · 공식 lit.link(https://lit.link/aias0603) — 活動休止 중 표기. 멤버 細谷要凪·水無月ゆゆ·三森みな. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음). · 2026-12-29 라운드5 정정: 活動休止 메모를 bio/bioJa에 반영(모달 표시). 三森みな(療養のため 2025-09-15 脱退 — 공식 X @aias_official)를 members에서 제거 → 細谷要凪·水無月ゆゆ 2명.",
    "photo": "assets/teams/t256e8c78.webp",
    "members": [
     "細谷要凪",
-    "水無月ゆゆ",
-    "三森みな"
+    "水無月ゆゆ"
    ],
    "links": {
     "x": "https://x.com/aias_official",
@@ -152791,10 +152995,6 @@
     {
      "name": "水無月ゆゆ",
      "nameKo": "미나츠키유유"
-    },
-    {
-     "name": "三森みな",
-     "nameKo": "미츠모리미나"
     }
    ],
    "photoSource": "official_site_main",
@@ -152802,9 +153002,10 @@
    "nameKo": "아이쇼쿠아스테리즈무",
    "membersKo": [
     "호소야요나기",
-    "미나츠키유유",
-    "미츠모리미나"
-   ]
+    "미나츠키유유"
+   ],
+   "bio": "현재 활동 휴지 중(공식 lit.link에 휴지 중이라고 기재). 2025년 9월 15일 미츠모리 미나가 요양을 위해 탈퇴(공식 X @aias_official 발표).",
+   "bioJa": "現在は活動休止中（公式lit.linkに「ただいま、活動休止中となります」と記載）。2025年9月15日、三森みなが療養のため脱退（公式X @aias_official 発表）。"
   }
  ]
 }
