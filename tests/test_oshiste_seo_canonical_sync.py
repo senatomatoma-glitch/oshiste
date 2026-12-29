@@ -34,6 +34,7 @@ JA_STUB_CANONICAL = {
     "rookies-ja.html": BASE + "rookies.html",
     "venues-ja.html": BASE + "venues.html",
     "ranking-ja.html": BASE + "ranking.html",
+    "free-live-ja.html": BASE + "free-live.html",
 }
 
 

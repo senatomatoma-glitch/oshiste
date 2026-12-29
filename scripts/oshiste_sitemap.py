@@ -30,6 +30,7 @@ DATA_DRIVEN_PAGES = (
     ("anniversary.html", os.path.join(BASE_DIR, "data", "idol_anniversaries.json")),
     ("rookies.html", os.path.join(BASE_DIR, "data", "idol_rookies.json")),
     ("ranking.html", os.path.join(BASE_DIR, "data", "idol_member_followers.json")),
+    ("free-live.html", os.path.join(BASE_DIR, "data", "idol_free_lives.json")),
     ("ads.html", os.path.join(BASE_DIR, "data", "idol_availability.json")),
     # SEO 키워드 랜딩(장르 → 지역 → 오늘/주말): 오사카 일정 색인에서 생성된다.
     ("osaka-kpop.html", os.path.join(BASE_DIR, "data", "idol_planner_events.json")),

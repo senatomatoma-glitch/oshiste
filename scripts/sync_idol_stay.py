@@ -67,6 +67,7 @@ from idol_ja_ko import ja_to_ko, has_ja, has_ko
 import idol_extra_sources as extra_sources
 import event_goods_prices as goods_prices
 import oshiste_landing
+import oshiste_free_live
 import oshiste_rookies
 import oshiste_sitemap
 
@@ -8535,6 +8536,21 @@ def main(argv=None) -> int:
             print("IDOL_ROOKIES error %s" % type(exc).__name__)
             rookies_docs = {}
 
+        # 🆓 무료 라이브(free-live.html + data/idol_free_lives.json + free-live-ja.html 스텁)
+        #   제목·요금 문구 근거로 complete(일반 무료) / conditional(조건부 ¥0) 분류, 오탐(초·중학생 무료 등) 제외.
+        free_live_docs = {}
+        try:
+            free_live_docs = oshiste_free_live.build_all(
+                planner_doc["events"], curated, auto_events, portal_events, today, now, base_dir=BASE)
+            fdoc = json.loads(free_live_docs["data/idol_free_lives.json"])
+            fc = fdoc["counts"]
+            print("IDOL_FREE_LIVE total=%d complete=%d conditional=%d excluded=%d regions=%s" % (
+                fc["total"], fc["complete"], fc["conditional"], fc["excluded"],
+                ",".join("%s:%d" % (k, v) for k, v in sorted(fc["byRegion"].items()))))
+        except Exception as exc:  # noqa: BLE001 - 무료 라이브 실패가 메인 페이지 갱신을 막지 않는다
+            print("IDOL_FREE_LIVE error %s" % type(exc).__name__)
+            free_live_docs = {}
+
         auto_doc_text = None
         if auto_report.get("status") == "ok":
             last = max([datetime.date.fromisoformat(e["end"]) for e in curated] + [today])
@@ -8579,6 +8595,8 @@ def main(argv=None) -> int:
         for name, text in landing_docs.items():
             checks.append((name, text))
         for name, text in rookies_docs.items():
+            checks.append((name, text))
+        for name, text in free_live_docs.items():
             checks.append((name, text))
         for name, text in checks:
             bad = public_safety_violations(text)
@@ -8641,6 +8659,11 @@ def main(argv=None) -> int:
                 wrote.append(flag)
                 if flag:
                     changed_pages.append(name)
+            for name, text in free_live_docs.items():
+                flag = write_if_changed(os.path.join(BASE, name), text)
+                wrote.append(flag)
+                if flag:
+                    changed_pages.append(name)
             wrote.append(oshiste_sitemap.sync_sitemap(today, changed_pages))
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
@@ -8654,7 +8677,8 @@ def main(argv=None) -> int:
             + ["chunk%d" % i for i in range(len(chunk_docs))] + ["chunkclean"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] \
-            + [os.path.splitext(os.path.basename(name))[0] for name in rookies_docs] + ["sitemap"]
+            + [os.path.splitext(os.path.basename(name))[0] for name in rookies_docs] \
+            + [os.path.splitext(os.path.basename(name))[0] for name in free_live_docs] + ["sitemap"]
         print("IDOL_STAY_FILES " + " ".join("%s=%s" % (k, "changed" if w else "same") for k, w in zip(labels, wrote)))
         return 0
     except SourceError as exc:

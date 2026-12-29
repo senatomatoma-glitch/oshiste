@@ -842,6 +842,7 @@ def _hero_meta_html(current: str = PAGE_FILE) -> str:
         (PAGE_FILE, H1_KO, H1_JA),
         ("news.html", "📰 뉴스", "📰 ニュース"),
         ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+        ("free-live.html", "🆓 무료", "🆓 無銭"),
         ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
         ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
         ("planner.html", "🗓️ 내 원정", "🗓️ 参戦予定"),

@@ -16,16 +16,16 @@ import sync_idol_stay as idol  # noqa: E402
 BASE = "https://oshiste.com/"
 PUBLIC_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "board.html",
                 "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html",
-                "rookies.html", "news.html", "ranking.html", "ads.html", "legal.html",
+                "rookies.html", "news.html", "ranking.html", "free-live.html", "ads.html", "legal.html",
                 # SEO 키워드 랜딩 — 장르(1순위) → 지역(2순위) → 오늘/주말 (sitemap 순서와 동일)
                 "osaka-kpop.html", "osaka-jidol.html", "osaka-chika-idol.html",
                 "osaka-artist.html", "osaka-oshi.html",
                 "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html", "amemura-beyond.html",
                 "osaka-today.html")
-# sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 스텁 6장 — robots 에서는 크롤러( X 카드)를 허용하지만,
+# sitemap.xml 끝에 붙는 일본어 전용 OGP 진입 스텁 7장 — robots 에서는 크롤러( X 카드)를 허용하지만,
 # 2026-12-28 GSC 중복 canonical 정리 뒤로는 색인 대상이 아니라 sitemap 에 넣지 않는다.
 JA_ENTRY_PAGES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html",
-                  "ranking-ja.html")
+                  "ranking-ja.html", "free-live-ja.html")
 # 2026-12-28 이후 sitemap: 홈은 루트 URL(""), 본문 페이지 idol-stay.html 은 중복이라 뺐다.
 SITEMAP_PAGES = ("",) + tuple(p for p in PUBLIC_PAGES if p != "idol-stay.html")
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}

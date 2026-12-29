@@ -1305,6 +1305,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '      <a class="hero-board" href="rookies.html" %s>🌟 이달의 신인</a>' % pa("🌟 이달의 신인", "🌟 今月の新人"),
         '      <a class="hero-board" href="news.html" %s>📰 뉴스</a>' % pa("📰 뉴스", "📰 ニュース"),
         '      <a class="hero-board" href="anniversary.html" %s>🎉 기념일</a>' % pa("🎉 기념일", "🎉 記念日"),
+        '      <a class="hero-board" href="free-live.html" %s>🆓 무료</a>' % pa("🆓 무료", "🆓 無銭"),
         '      <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
         '      <a class="hero-board" href="venues.html" %s>🏟️ 회장 가이드</a>' % pa("🏟️ 회장 가이드", "🏟️ 会場ガイド"),
         '      <a class="hero-board" href="planner.html" %s>🗓️ 내 원정</a>' % pa("🗓️ 내 원정", "🗓️ 参戦予定"),

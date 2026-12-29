@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SUB_PAGES = (
     "ranking.html", "news.html", "rookies.html", "venues.html", "planner.html", "top.html",
-    "anniversary.html", "oshi-board.html", "board.html",
+    "anniversary.html", "free-live.html", "oshi-board.html", "board.html",
     # SEO 랜딩 10장
     "osaka-kpop.html", "osaka-jidol.html", "osaka-chika-idol.html", "osaka-artist.html",
     "osaka-oshi.html", "shinsaibashi-idol.html", "umeda-idol.html", "namba-idol.html",
@@ -46,7 +46,7 @@ def head_of(text: str) -> str:
 
 class HomeButtonMarkupTests(unittest.TestCase):
     def test_each_sub_page_has_one_home_button_next_to_lang_toggle(self):
-        self.assertEqual(len(SUB_PAGES), 23)
+        self.assertEqual(len(SUB_PAGES), 24)
         for name in SUB_PAGES:
             text = read(name)
             self.assertEqual(text.count('class="home-btn"'), 1, name)

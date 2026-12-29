@@ -23,6 +23,7 @@ ORDER = [
     ("rookies.html", "🌟 이달의 신인", "🌟 今月の新人"),
     ("news.html", "📰 뉴스", "📰 ニュース"),
     ("anniversary.html", "🎉 기념일", "🎉 記念日"),
+    ("free-live.html", "🆓 무료", "🆓 無銭"),
     ("top.html", "🔥 주목 TOP 10", "🔥 注目TOP10"),
     ("venues.html", "🏟️ 회장 가이드", "🏟️ 会場ガイド"),
     ("planner.html", "🗓️ 내 원정", "🗓️ 参戦予定"),
@@ -35,7 +36,7 @@ ORDER = [
 
 HERO_PAGES = [
     "idol-stay.html", "config/idol_stay_template.html", "ranking.html", "rookies.html",
-    "news.html", "anniversary.html", "top.html", "venues.html", "planner.html",
+    "news.html", "anniversary.html", "free-live.html", "top.html", "venues.html", "planner.html",
     "oshi-board.html", "board.html", "osaka-kpop.html", "osaka-jidol.html",
     "osaka-chika-idol.html", "osaka-artist.html", "osaka-oshi.html", "shinsaibashi-idol.html",
     "umeda-idol.html", "namba-idol.html", "amemura-beyond.html", "osaka-today.html",

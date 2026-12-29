@@ -39,9 +39,9 @@ CORE_PAGES = ("idol-stay.html", "planner.html", "venues.html", "top.html", "boar
 # 2026-12-28 GSC 중복 canonical 정리 — 홈은 루트 URL("")로 등록하고, ‑ja.html 리다이렉트 스텁은 sitemap 에서 뺸다.
 SITEMAP_CORE_PAGES = ("", "planner.html", "venues.html", "top.html", "board.html",
                       "oshi-board.html", "shop.html", "groupbuy.html", "anniversary.html", "rookies.html",
-                      "news.html", "ranking.html", "ads.html", "legal.html")
+                      "news.html", "ranking.html", "free-live.html", "ads.html", "legal.html")
 JA_ENTRY_FILES = ("osaka-today-ja.html", "idol-stay-ja.html", "rookies-ja.html", "venues-ja.html", "index-ja.html",
-                  "ranking-ja.html")
+                  "ranking-ja.html", "free-live-ja.html")
 ALL_PUBLIC = SITEMAP_CORE_PAGES + LANDING_FILES
 
 JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
