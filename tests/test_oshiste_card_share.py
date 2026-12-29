@@ -10,7 +10,6 @@ import re
 import sys
 import unittest
 from pathlib import Path
-from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -116,30 +115,49 @@ class CardShareButtonTests(unittest.TestCase):
         self.assertIn('hit.classList.add("pinned-focus")', tpl)
 
 
+class StubActionsOneRowTests(unittest.TestCase):
+    """하단 버튼 3개(캘린더 · 상세/닫기 · Airbnb) 1줄 정렬 — 중복 𝕏 공유 제거 뒤."""
+
+    def setUp(self):
+        self.tpl = read("config/idol_stay_template.html")
+        self.page = _full_page()
+
+    def test_css_forces_three_button_row_to_single_line(self):
+        for needle in (
+            ".stub-actions.row-3 { flex-wrap: nowrap; }",
+            ".stub-actions.row-3 .btn-airbnb { flex: 1 1 0; min-width: 0; overflow: hidden; }",
+            ".stub-actions.row-3 { gap: 5px; }",
+            ".stub-actions.row-3 .btn-ics, .stub-actions.row-3 .btn-detail { padding: 0 8px; }",
+            ".stub-actions.row-3 .btn-airbnb { padding: 0 6px; }",
+        ):
+            self.assertIn(needle, self.tpl, needle)
+        # 중복 하단 𝕏 공유 버튼의 CSS 는 남기지 않는다
+        self.assertNotIn(".btn-x-share", self.tpl)
+
+    def test_every_stub_actions_row_is_clean_and_three_button_rows_are_marked(self):
+        rows = re.findall(r'<div class="stub-actions( row-3)?">(.*?)</div>', self.page, re.S)
+        self.assertGreater(len(rows), 100)
+        marked = 0
+        for cls, inner in rows:
+            kids = re.findall(r'<(?:button|a|span) class="btn-', inner)
+            self.assertNotIn("btn-x-share", inner)
+            self.assertIn("btn-ics", inner)
+            self.assertIn("btn-detail", inner)
+            if len(kids) == 3:
+                marked += 1
+                self.assertEqual(cls, " row-3", inner[:160])
+            else:
+                self.assertEqual(cls, "", inner[:160])
+        # 기본 카드(3버튼)가 다수다 — 전부 row-3 로 묶여 한 줄 고정
+        self.assertGreater(marked, len(rows) // 2)
+
+    def test_generated_chunk_cards_also_carry_row_3(self):
+        chunk_html = "".join(h for d in _chunk_docs() for h in (d.get("html") or []))
+        self.assertIn('class="stub-actions row-3"', chunk_html)
+        self.assertNotIn("btn-x-share", chunk_html)
+
+
 class ServerShareHelperTests(unittest.TestCase):
-    def test_share_urls_keep_existing_url_rules(self):
-        ko, ja = idol.share_urls("portal-idol-34f213e799")
-        self.assertEqual(ko, "https://oshiste.com/idol-stay.html?event=portal-idol-34f213e799")
-        self.assertEqual(ja, "https://oshiste.com/idol-stay-ja.html?event=portal-idol-34f213e799")
-        ko2, ja2 = idol.share_urls("ev 1&x")
-        self.assertEqual(ko2, "https://oshiste.com/idol-stay.html?event=ev%201%26x")
-        self.assertEqual(ja2, "https://oshiste.com/idol-stay-ja.html?event=ev%201%26x")
-
-    def test_share_intent_urls_x_com_with_hashtags(self):
-        ev = {"id": "ev-1", "start": "2026-12-29", "end": "2026-12-29", "dateLabel": "2026.12.29(화)"}
-        ko, ja = idol.share_intent_urls(ev, "IDOORLOVES", "IDOORLOVES", "신사이바시Music Club JANUS", "心斎橋Music Club JANUS")
-        self.assertTrue(ko.startswith("https://x.com/intent/tweet?text="), ko)
-        self.assertTrue(ja.startswith("https://x.com/intent/tweet?text="), ja)
-        ko_text = unquote(ko.split("text=", 1)[1].split("&url=", 1)[0])
-        ja_text = unquote(ja.split("text=", 1)[1].split("&url=", 1)[0])
-        self.assertIn("#오시스테", ko_text)
-        self.assertIn("#推しステ", ja_text)
-        self.assertIn("@oshiste_jp", ko_text)
-        self.assertIn("2026.12.29(화)", ko_text)
-        self.assertIn("2026.12.29（火）", ja_text)
-        self.assertIn("url=https://oshiste.com/idol-stay.html?event=ev-1", unquote(ko))
-        self.assertIn("url=https://oshiste.com/idol-stay-ja.html?event=ev-1", unquote(ja))
-
     def test_share_button_html_escapes_id(self):
         html = idol.share_button_html('ev-1"><script>')
         self.assertIn('data-share="ev-1&quot;&gt;&lt;script&gt;"', html)

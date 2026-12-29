@@ -6131,57 +6131,9 @@ def _nook_search_btn(av: dict) -> str:
             % (_airbnb_href_attrs(url), _airbnb_new_tab()))
 
 
-# --------------------------------------------------------------------------- 𝕏 카드 공유
-
-_SHARE_WEEKDAY_JA = {
-    "(월)": "（月）", "(화)": "（火）", "(수)": "（水）", "(목)": "（木）",
-    "(금)": "（金）", "(토)": "（土）", "(일)": "（日）",
-}
-
-
-def _share_clip(text, limit: int = 48) -> str:
-    """공유 문구용 짧은 한 줄 — 공백 정리 후 limit 자를 넘으면 말줄임."""
-    s = " ".join(str(text or "").split())
-    if len(s) <= limit:
-        return s
-    return s[:limit - 1].rstrip() + "…"
-
-
-def share_date_ja(label) -> str:
-    """KO 날짜 라벨('2026.12.27(일)' · '2026.12.10(목)–12.27(일)') → JA 표기."""
-    out = str(label or "")
-    for ko, ja in _SHARE_WEEKDAY_JA.items():
-        out = out.replace(ko, ja)
-    return out.replace("）–", "）〜")
-
-
-def share_urls(eid) -> tuple:
-    """공연 카드 공유 딥링크 (KO, JA) — 기존 URL 규칙(idol-stay.html / idol-stay-ja.html + ?event=<id>)."""
-    qid = quote(str(eid or ""), safe="")
-    return (SITE_BASE_URL + "idol-stay.html?event=" + qid,
-            SITE_BASE_URL + "idol-stay-ja.html?event=" + qid)
-
-
-def share_intent_urls(ev: dict, artist_ko: str, artist_ja: str, venue_ko: str, venue_ja: str):
-    """공연 카드 X 공유 버튼의 (KO URL, JA URL).
-
-    - KO 문구: 한국어 공연명·날짜·회장 + #오시스테 @oshiste_jp / 링크 idol-stay.html?event=<id>
-    - JA 문구: 일본어 공연명·날짜·회장 + #推しステ @oshiste_jp / 링크 idol-stay-ja.html?event=<id>
-      (일본어 전용 OGP 진입 페이지 → 도착하면 idol-stay.html?event=<id>&lang=ja 로 이동·해당 카드로 스크롤)
-    """
-    eid = str(ev.get("id") or "")
-    date_ko = str(ev.get("dateLabel") or ev.get("start") or "")
-    date_ja = share_date_ja(date_ko)
-    ko_text = "🎤 %s｜%s %s｜#오시스테 @oshiste_jp" % (
-        _share_clip(artist_ko or artist_ja), date_ko, _share_clip(venue_ko or venue_ja, 28))
-    ja_text = "🎤 %s｜%s %s｜#推しステ @oshiste_jp" % (
-        _share_clip(artist_ja or artist_ko), date_ja, _share_clip(venue_ja or venue_ko, 28))
-    ko_url, ja_url = share_urls(eid)
-    return (
-        "https://x.com/intent/tweet?text=%s&url=%s" % (quote(ko_text, safe=""), quote(ko_url, safe="")),
-        "https://x.com/intent/tweet?text=%s&url=%s" % (quote(ja_text, safe=""), quote(ja_url, safe="")),
-    )
-
+# --------------------------------------------------------------------------- 공연 카드 공유 시트(☆ 옆 ↗)
+# 카드의 X 공유는 하단 중복 버튼 없이 이 공유 시트 안의 'X 공유'(id=share-x) 하나만 쓴다.
+# 시트 안 X 링크(text·url·해시태그·@oshiste_jp)는 템플릿 JS(buildCardShare)가 그때그때 만든다.
 
 def share_button_html(eid: str) -> str:
     """공연 카드 오른쪽 위 ☆ 옆 공유 버튼 — 누르면 작은 공유 시트(공유하기·링크 복사·X 공유)가 열린다.
@@ -6683,10 +6635,10 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     ics_btn = ('<button class="btn-ics" type="button" data-ics-save="%s" '
                'data-ko="📅 캘린더" data-ja="📅 カレンダー">📅 캘린더</button>\n            '
                % eid)
-    share_ko_url, share_ja_url = share_intent_urls(ev, artist_ko, artist_ja, venue_ko, venue_ja)
-    share_btn = ('\n            <a class="btn-x-share" href="%s" data-ko-href="%s" data-ja-href="%s" '
-                 'target="_blank" rel="noopener noreferrer" data-ko="𝕏 공유" data-ja="𝕏 シェア">𝕏 공유</a>'
-                 % (esc(share_ko_url), esc(share_ko_url), esc(share_ja_url)))
+    actions = render_actions(ev, av, today, mini=mini)
+    # ics(캘린더) + actions 가 정확히 3버튼이면 한 줄 고정 클래스를 붙인다(390px 모바일 줄바꿈 방지).
+    stub_action_count = 1 + len([ln for ln in actions.splitlines() if ln.strip()])
+    actions_cls = " row-3" if stub_action_count == 3 else ""
 
     return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-t0="%(t0)s" data-t1="%(t1)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
@@ -6715,8 +6667,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
           <div class="ticket-detail">
             %(event_info)s%(sale_box)s%(goods_box)s%(overlap_box)s%(tip_box)s%(nook_status)s%(official_link)s%(detail_box)s%(alt_btn)s
           </div>
-          <div class="stub-actions">
-            %(ics_btn)s%(actions)s%(share_btn)s
+          <div class="stub-actions%(actions_cls)s">
+            %(ics_btn)s%(actions)s
           </div>
         </div>
       </article>""" % {
@@ -6783,8 +6735,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "detail_box_ko": box_ko,
         "detail_box": detail_box,
         "alt_btn": alt_btn,
-        "actions": render_actions(ev, av, today, mini=mini),
-        "share_btn": share_btn,
+        "actions": actions,
+        "actions_cls": actions_cls,
         "share_icon_btn": share_button_html(ev["id"]),
     }
 

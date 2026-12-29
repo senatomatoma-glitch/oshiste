@@ -75,7 +75,7 @@ class TokyoChikaChipTests(unittest.TestCase):
         # 경량화 예산(2.4MB급)과 핵심 표식 유지
         self.assertLess(len(page.encode("utf-8")), 2_700_000)
         self.assertEqual(len(re.findall(r'<article class="ticket', page)), 40)
-        for needle in ("btn-x-share", "airbnb.jp", "refreshCountdown", "refreshDday", ".pill.preset.on"):
+        for needle in ("share-btn", "airbnb.jp", "refreshCountdown", "refreshDday", ".pill.preset.on"):
             self.assertIn(needle, page, needle)
         self.assertIn("INLINE_CARD_LIMIT = 40", read("scripts/sync_idol_stay.py"))
         self.assertIn("lang-ready", tpl)

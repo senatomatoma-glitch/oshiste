@@ -180,11 +180,14 @@ test('𝕏⑥ ?event=<id> 공유 링크: 그 공연 카드 1장만 보이고, �
   assert.ok(!visible.includes('ev-b'));
 });
 
-test('𝕏⑥ 카드 공유 버튼은 모든 공연 카드에 1개씩 — KO/JA 문구·링크 쌍(data-ko-href/data-ja-href)', () => {
+test('𝕏⑥ 카드 공유 — 하단 중복 𝕏 버튼 제거, 카드마다 상단 ↗ 공유 버튼(share-btn) 1개 + 시트의 X 공유', () => {
   const arts = PAGE_ALL.match(/<article class="ticket[^"]*"[^>]*>/g) || [];
   assert.ok(arts.length > 100);
-  assert.equal((PAGE_ALL.match(/class="btn-x-share"/g) || []).length, arts.length);
+  assert.equal((PAGE_ALL.match(/class="btn-x-share"/g) || []).length, 0, '카드 하단 중복 𝕏 공유 버튼 없음');
+  assert.equal((PAGE_ALL.match(/class="share-btn"/g) || []).length, arts.length, '상단 ↗ 공유 버튼 1개씩');
   assert.equal((PAGE.match(/<article class="ticket[^"]*"[^>]*>/g) || []).length, 40, '인라인 카드 40장');
-  assert.ok(TPL.includes('.btn-x-share {'));
+  assert.ok(!TPL.includes('btn-x-share'), '템플릿에 중복 𝕏 버튼 CSS 없음');
+  assert.ok(TPL.includes('id="share-x"'), '공유 시트의 X 공유 링크');
+  assert.ok(TPL.includes('https://x.com/intent/tweet?text='), 'X intent 링크 규칙 유지');
   assert.ok(TPL.includes('[data-ko-href][data-ja-href]'));
 });

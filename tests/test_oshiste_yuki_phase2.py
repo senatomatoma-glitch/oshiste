@@ -121,7 +121,9 @@ class CardChunkPayloadTests(unittest.TestCase):
         self.assertEqual(len(full_blocks), 40)
         for b in full_blocks:
             self.assertIn('class="ticket-main"', b)
-            self.assertIn('class="btn-x-share"', b)
+            # 카드 공유는 상단 ↗ 공유 버튼 하나 — 하단 중복 𝕏 공유 버튼은 없다
+            self.assertIn('class="share-btn"', b)
+            self.assertNotIn('btn-x-share', b)
 
     def test_template_and_page_have_chunk_loader(self):
         for name, text in (("template", TEMPLATE), ("idol-stay.html", idol_stay_page())):

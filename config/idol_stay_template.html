@@ -775,6 +775,10 @@
       gap: 8px;
       align-items: stretch;
     }
+    /* 3버튼(캘린더 · 상세/닫기 · Airbnb) 카드 — 접었을 때도 폈을 때도 390px 모바일에서 한 줄 고정.
+       Airbnb 버튼이 남는 폭을 채우고, 매우 좁은 화면에서도 줄바꿈 대신 줄어든다. */
+    .stub-actions.row-3 { flex-wrap: nowrap; }
+    .stub-actions.row-3 .btn-airbnb { flex: 1 1 0; min-width: 0; overflow: hidden; }
 
     .btn-airbnb {
       flex: 1 1 120px;
@@ -1398,30 +1402,6 @@
     .btn-ics:active { transform: scale(0.96); }
     .btn-ics:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     html[data-lang="ja"] .btn-ics { font-family: var(--font-display); font-weight: 700; }
-    /* 𝕏 공유 버튼 — 공연 카드 1건을 X로 공유 (KO/JA 문구·링크 쌍은 data-ko-href / data-ja-href) */
-    .btn-x-share {
-      flex: 0 0 auto;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0 11px;
-      border-radius: 12px;
-      border: 1.5px solid var(--stub-line);
-      background: #FFFFFF;
-      color: var(--stub-ink);
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .btn-x-share:active { transform: scale(0.96); opacity: 0.92; }
-    .btn-x-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    html[data-lang="ja"] .btn-x-share { font-family: var(--font-display); font-weight: 700; }
     /* ?event=<id> 공유 링크으로 바로 띄운 공연 카드 — 잠깐 부드럽게 반짝인 뒤 테두리 강조 유지 */
     .ticket.pinned-focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(242, 120, 155, 0.22), var(--shadow); animation: pinnedGlow 1.7s ease-out 1; }
     @keyframes pinnedGlow {
@@ -1650,8 +1630,11 @@
       .venue-map-link.meta-map { margin-top: 3px; min-height: 26px; padding: 2px 8px; font-size: 10.5px; }
       .ticket-stub { padding: 9px 13px 11px; gap: 8px; }
       .stub-actions { gap: 6px; }
-      .btn-ics, .btn-detail, .btn-airbnb, .btn-ticket, .btn-x-share { min-height: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; padding: 0 9px; }
+      .btn-ics, .btn-detail, .btn-airbnb, .btn-ticket { min-height: 40px; height: 40px; border-radius: 10px; font-size: 11.5px; padding: 0 9px; }
       .btn-detail { padding: 0 10px; }
+      .stub-actions.row-3 { gap: 5px; }
+      .stub-actions.row-3 .btn-ics, .stub-actions.row-3 .btn-detail { padding: 0 8px; }
+      .stub-actions.row-3 .btn-airbnb { padding: 0 6px; }
     }
 
     /* 데스크톱(≥900px) — 기존 헤더·KPI 유지, 시트는 중앙 팝오버 */
@@ -2012,7 +1995,7 @@
     .share-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
     .venue-map-link { min-height: 44px; }
     .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { min-height: 44px; }
-    .btn-ics, .btn-detail, .btn-x-share, .btn-airbnb, .aff-btn { min-height: 44px; }
+    .btn-ics, .btn-detail, .btn-airbnb, .aff-btn { min-height: 44px; }
     .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">

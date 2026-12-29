@@ -16,7 +16,6 @@ import sys
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -195,52 +194,36 @@ class NookDirectJaLinkTests(unittest.TestCase):
 
 
 class CardXShareTests(unittest.TestCase):
+    """⑥ 카드 X 공유 — 하단 중복 𝕏 공유 버튼은 제거하고, ☆ 옆 ↗ 공유 시트의 'X 공유'(id=share-x) 하나만 남긴다."""
+
     def setUp(self):
         self.page = _full_page()  # 인라인 40장 + 지연 로딩 청크 카드 전체
+        self.tpl = read("config/idol_stay_template.html")
 
-    def test_every_card_has_one_x_share_button(self):
+    def test_every_card_has_one_share_button_and_no_duplicate_x_button(self):
         cards = re.findall(r'<article class="ticket[^"]*"[^>]*>', self.page)
         self.assertGreater(len(cards), 0)
-        self.assertEqual(self.page.count('class="btn-x-share"'), len(cards))
-        self.assertEqual(self.page.count('data-ko="𝕏 공유" data-ja="𝕏 シェア"'), len(cards))
+        # 하단 중복 𝕏 공유 버튼·CSS 제거
+        self.assertEqual(self.page.count('class="btn-x-share"'), 0)
+        self.assertEqual(self.page.count('data-ko="𝕏 공유" data-ja="𝕏 シェア"'), 0)
+        self.assertEqual(self.tpl.count("btn-x-share"), 0)
+        self.assertEqual(self.page.count("btn-x-share"), 0)
+        # 카드마다 상단 ↗ 공유 버튼(share-btn) 1개가 유일한 공유 진입점
+        self.assertEqual(self.page.count('class="share-btn"'), len(cards))
 
-    def test_share_button_has_ko_and_ja_intent_urls_with_mention(self):
-        anchors = re.findall(r'<a class="btn-x-share" [^>]*>', self.page)
-        self.assertGreater(len(anchors), 0)
-        seen_ja = 0
-        for tag in anchors:
-            self.assertIn('target="_blank"', tag)
-            self.assertIn('rel="noopener noreferrer"', tag)
-            ko = unquote(re.search(r'data-ko-href="([^"]+)"', tag).group(1)).replace("&amp;", "&")
-            ja = unquote(re.search(r'data-ja-href="([^"]+)"', tag).group(1)).replace("&amp;", "&")
-            self.assertTrue(ko.startswith("https://x.com/intent/tweet?text="), ko)
-            self.assertTrue(ja.startswith("https://x.com/intent/tweet?text="), ja)
-            self.assertIn("@oshiste_jp", ko)
-            self.assertIn("@oshiste_jp", ja)
-            self.assertIn("#오시스테", ko)
-            self.assertIn("#推しステ", ja)
-            self.assertIn("url=https://oshiste.com/idol-stay.html?event=", ko)
-            self.assertIn("url=https://oshiste.com/idol-stay-ja.html?event=", ja)
-            # KO 문구에는 한글, JA 문구에는 일본어가 실제로 들어 있다
-            ko_text = ko.split("text=", 1)[1].split("&url=", 1)[0]
-            ja_text = ja.split("text=", 1)[1].split("&url=", 1)[0]
-            self.assertRegex(ko_text, HANGUL)
-            self.assertRegex(ja_text, JA_RE)
-            self.assertNotRegex(ko_text, JA_RE)
-            self.assertNotRegex(ja_text, HANGUL)
-            if "2026." in ja_text or "2027." in ja_text:
-                seen_ja += 1
-        self.assertGreater(seen_ja, 0)
-
-    def test_share_intent_urls_helper(self):
-        ev = {"id": "ev-1", "start": "2026-12-27", "end": "2026-12-27", "dateLabel": "2026.12.27(일)"}
-        ko, ja = idol.share_intent_urls(ev, "아사7시다요！쿄센슈우고", "朝7時だョ！強セン集合", "신주쿠WALLY", "新宿WALLY")
-        self.assertIn("idol-stay.html%3Fevent%3Dev-1", ko)
-        self.assertIn("idol-stay-ja.html%3Fevent%3Dev-1", ja)
-        self.assertIn("%40oshiste_jp", ko)
-        self.assertIn("%40oshiste_jp", ja)
-        self.assertEqual(idol.share_date_ja("2026.12.27(일)"), "2026.12.27（日）")
-        self.assertEqual(idol.share_date_ja("2026.12.10(목)–12.27(일)"), "2026.12.10（木）〜12.27（日）")
+    def test_share_sheet_x_button_keeps_ko_ja_intent_rule(self):
+        # 상단 ↗ 공유 시트의 X 공유(id=share-x) — 문구·해시태그·@oshiste_jp·딥링크 규칙은 템플릿 JS 가 만든다.
+        for name, text in (("template", self.tpl), ("idol-stay.html", _page_only())):
+            for needle in (
+                'id="share-x"', 'id="share-x-label"',
+                'https://x.com/intent/tweet?text=', 'xUrl: "https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url="',
+                '"#오시스테"', '"#推しステ"', '@oshiste_jp',
+                '"idol-stay.html?event="', '"idol-stay-ja.html?event="',
+                'function buildCardShare(card)', 'function shareEventUrl(id, lang)',
+            ):
+                self.assertIn(needle, text, (name, needle))
+        # KO/JA 문구의 해시태그 분기 그대로
+        self.assertIn('lang === "ja" ? "#推しステ" : "#오시스테"', self.tpl)
 
     def test_planner_share_tweet_mentions_oshiste_jp(self):
         js = read("assets/planner.js")
