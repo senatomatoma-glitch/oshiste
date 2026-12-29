@@ -402,10 +402,11 @@ test('데이터: team_social.json 은 1,801팀 · X/Instagram/YouTube 정규 URL
   // 2026-12-29 Historia·Love Holic(오사카 Sugar Fairy) 공식 프로필 보강: +2팀 · X +2 → 1766팀 · X 1726
   // 2026-12-29 라운드2 스캔 신규 43팀 프로필 반영 → merge_team_social 재실행(시트 3탭): 1766→1808팀 · X 1767 · IG 887 · YT 902 (+42팀 · 빈칸 5건 보강 · 기존값 덮어쓰기 0)
   // 2026-12-29 별칭 정리(佐伯七海→AVAM · 같은 공식 X 중복 6쌍 → aliases/aliasOf): 별칭 키 7개 제거 → 1801팀 · X 1760 · IG 887 · YT 901
-  assert.equal(keys.length, 1801);
-  assert.equal(SOCIAL.counts.x, 1760);
-  assert.equal(SOCIAL.counts.instagram, 887);
-  assert.equal(SOCIAL.counts.youtube, 901);
+  // 2026-12-29 라운드3 스캔 신규 프로필 18팀 반영: 공식 X/IG/YouTube 있는 6팀 추가 → 1807팀 · X 1766 · IG 889 · YT 902 (덮어쓰기 0)
+  assert.equal(keys.length, 1807);
+  assert.equal(SOCIAL.counts.x, 1766);
+  assert.equal(SOCIAL.counts.instagram, 889);
+  assert.equal(SOCIAL.counts.youtube, 902);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);

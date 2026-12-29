@@ -4955,7 +4955,7 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in (
     "蓮ノ空女学院スクールアイドルクラブ", "虹ヶ咲学園スクールアイドル同好会", "Aqours", "Liella!",
 )})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
-                        "photoSource", "photoSourceUrl")
+                        "photoSource", "photoSourceUrl", "subUnits")
 
 
 # 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).

@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T11:05:00+09:00",
+ "generatedAt": "2026-12-29T11:48:15+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1801,
-  "x": 1760,
-  "instagram": 887,
-  "youtube": 901,
+  "teams": 1807,
+  "x": 1766,
+  "instagram": 889,
+  "youtube": 902,
   "mv": 756
  },
  "teams": {
@@ -3946,6 +3946,39 @@
     "x": "profile:idol_team_profiles"
    },
    "updatedAt": "2026-12-28T02:44:45+09:00"
+  },
+  "hifigirlsprojectosaka": {
+   "name": "Hi-Fi GIRLs PROJECT osaka",
+   "x": "https://x.com/HFGP_osaka",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
+  },
+  "hifigirlsprojectosakamorpho": {
+   "name": "Hi-Fi GIRLs PROJECT osaka Morpho",
+   "x": "https://x.com/HF_Morpho",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
+  },
+  "hifigirlsprojectosakapoifull": {
+   "name": "Hi-Fi GIRLs PROJECT osaka Poifull",
+   "x": "https://x.com/HF_Poifull",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
   },
   "highspecbazka": {
    "name": "Highspec Ba【Z∞】Ka",
@@ -13223,6 +13256,17 @@
    },
    "updatedAt": "2026-12-28T06:32:06+09:00"
   },
+  "ぱっちわーく": {
+   "name": "ぱっちわーく",
+   "x": "https://x.com/patchworkevent",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
+  },
   "ぱふちゃーじ": {
    "name": "ぱふちゃーじ！",
    "x": "https://x.com/puffcharge",
@@ -19017,6 +19061,19 @@
    },
    "updatedAt": "2026-12-27T18:19:25+09:00"
   },
+  "山下学園": {
+   "name": "山下学園",
+   "x": "https://x.com/y_gakuen",
+   "instagram": "https://www.instagram.com/y_gakuen/",
+   "youtube": "https://www.youtube.com/@yamashita_gakuen",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
+  },
   "岡ちひろ": {
    "name": "岡ちひろ",
    "x": "https://x.com/okachinohibi",
@@ -19918,6 +19975,18 @@
     "x": "profile:idol_team_profiles"
    },
    "updatedAt": "2026-12-29T02:58:14+09:00"
+  },
+  "木村海斗": {
+   "name": "木村海斗",
+   "x": "https://x.com/kaito_urahara",
+   "instagram": "https://www.instagram.com/kaito_kimura0107/",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T11:48:15+09:00"
   },
   "未完成パズル": {
    "name": "未完成パズル",
