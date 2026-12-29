@@ -327,7 +327,7 @@
   },
   "extra_records": 2540,
   "records_total": 4240,
-  "dropped_duplicate": 4,
+  "dropped_duplicate": 3,
   "status": "cached",
   "unique_events": 2858,
   "duplicates_removed": 1236,
@@ -337,15 +337,14 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 3.1,
-  "events_now": 2862,
+  "age_hours": 4.0,
+  "events_now": 2863,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 957,
-   "kept": 957,
-   "fetchedAt": "2026-12-29T11:14:59+09:00",
+   "records": 1077,
+   "kept": 952,
+   "status": "collected",
    "td_added": 4,
    "td_patched": 3
   }
@@ -120718,6 +120717,54 @@
    ]
   },
   {
+   "id": "portal-tick-75fc6fe171",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/HALOPALLETE-sanpo-20270124",
+   "artist": "HALO PALLETE 横浜中華街お散歩会",
+   "tour": "출처: TicketDive",
+   "venue": "横浜中華街周辺",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "OPEN 15:55 / START 16:00",
+   "openTime": "15:55",
+   "startTime": "16:00",
+   "timeText": "OPEN 15:55 / START 16:00",
+   "lineup": [
+    "七倉さち",
+    "月宮むぎ",
+    "幽生ゆきの",
+    "美山さえか",
+    "一ノ瀬あんず"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Yokohama--Kanagawa--Japan",
+   "search": "halo pallete 横浜中華街お散歩会 横浜中華街周辺 七倉さち 月宮むぎ 幽生ゆきの 美山さえか 一ノ瀬あんず",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/HALOPALLETE-sanpo-20270124"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-b0732a90db",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -147035,5 +147082,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-29T11:52:35+09:00"
+ "ticketdiveRefreshedAt": "2026-12-29T12:47:04+09:00"
 }

@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T12:41:48+09:00",
+ "generatedAt": "2026-12-29T12:47:04+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 4617,
+  "teams": 4622,
   "gender": {
    "male": 37,
    "female": 89,
    "mixed": 0,
-   "null": 4491
+   "null": 4496
   },
   "category": {
-   "underground": 3880,
+   "underground": 3885,
    "major": 208,
    "artist": 281,
    "null": 248
@@ -27,7 +27,7 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4086,
+   "idol": 4091,
    "artist": 480,
    "character": 51,
    "celebrity": 0
@@ -5783,6 +5783,9 @@
      "xUrl": "https://x.com/tysn_honoka"
     }
    ],
+   "aliases": [
+    "神谷美玲"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_tysn_info.webp",
    "nameKo": "쿄가리센세숀",
@@ -5795,9 +5798,6 @@
     "하시모토콘하루",
     "카미야비레이",
     "나가이호하나"
-   ],
-   "aliases": [
-    "神谷美玲"
    ]
   },
   {
@@ -12860,6 +12860,9 @@
      "instagramUrl": "https://www.instagram.com/mys_mk"
     }
    ],
+   "aliases": [
+    "乃咲菜那"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile__JewelGarden_.webp",
    "membersKo": [
@@ -12868,9 +12871,6 @@
     "사노스즈우타",
     "히토시카모에",
     "미야세미카"
-   ],
-   "aliases": [
-    "乃咲菜那"
    ]
   },
   {
@@ -14244,6 +14244,12 @@
      "xUrl": "https://x.com/rei_pmb"
     }
    ],
+   "aliases": [
+    "小毬零",
+    "日和咲かなめ",
+    "明瀬美砂",
+    "花丘くれは"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_pmbtokyo.webp",
    "membersKo": [
@@ -14251,12 +14257,6 @@
     "메이세미사",
     "히요리사카나메",
     "쇼마리레이"
-   ],
-   "aliases": [
-    "小毬零",
-    "日和咲かなめ",
-    "明瀬美砂",
-    "花丘くれは"
    ]
   },
   {
@@ -19620,6 +19620,9 @@
      "xUrl": "https://x.com/omitaminds"
     }
    ],
+   "aliases": [
+    "海老一陽南"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_the_pink_minds.webp",
    "membersKo": [
@@ -19627,9 +19630,6 @@
     "우미로이치요미나미",
     "히가시데츠테루",
     "오미칸"
-   ],
-   "aliases": [
-    "海老一陽南"
    ]
   },
   {
@@ -22668,15 +22668,15 @@
      "xUrl": "https://x.com/cozmic_mars"
     }
    ],
+   "aliases": [
+    "星宙きらり"
+   ],
    "nameKo": "COzMIC파레도",
    "membersKo": [
     "코이에이사야",
     "호시추우키라리",
     "호시하나메루",
     "오츠세하나조노"
-   ],
-   "aliases": [
-    "星宙きらり"
    ]
   },
   {
@@ -27609,6 +27609,100 @@
     "아사히유키노",
     "아이자와리리",
     "타키혼리나"
+   ]
+  },
+  {
+   "name": "ワッツ◎さーくる",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "contacts.csv 정확 매칭(팀명 'ワッツ◎さーくる' → _norm_name 'ワッツさーくる')",
+   "photo": "assets/teams/whatscircle.webp",
+   "bio": "2020년 결성, 오사카를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '팝·개성파·즐거움'.",
+   "bioJa": "ワッツ◎さーくるは2020年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ個性派楽しい」。現在7人で活動中。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "members": [
+    "宇佐こもも",
+    "廣瀬ぴぃ",
+    "涼風ねる",
+    "須藤あすか",
+    "夢乃きらり",
+    "春瀬わかな",
+    "藍沢あい"
+   ],
+   "links": {
+    "x": "https://x.com/whatscircle"
+   },
+   "memberProfiles": [
+    {
+     "name": "宇佐こもも",
+     "nameKo": "우사코모모",
+     "photo": "assets/teams/whatscircle-m1.webp",
+     "xUrl": "https://x.com/komomo_usa"
+    },
+    {
+     "name": "廣瀬ぴぃ",
+     "nameKo": "히로세피이",
+     "photo": "assets/teams/whatscircle-m2.webp",
+     "xUrl": "https://x.com/pii_hirose",
+     "tiktokUrl": "https://www.tiktok.com/@pii_wakkuru",
+     "instagramUrl": "https://www.instagram.com/pii_wakkuru"
+    },
+    {
+     "name": "涼風ねる",
+     "nameKo": "스즈카제네루",
+     "photo": "assets/teams/whatscircle-m3.webp",
+     "xUrl": "https://x.com/neru_suzukaze",
+     "instagramUrl": "https://www.instagram.com/neru_wakkuru"
+    },
+    {
+     "name": "須藤あすか",
+     "nameKo": "스도아스카",
+     "photo": "assets/teams/whatscircle-m4.webp",
+     "xUrl": "https://x.com/asuka_sudo",
+     "tiktokUrl": "https://www.tiktok.com/@asuka_wakkuru",
+     "instagramUrl": "https://www.instagram.com/asuka_wakkuru/"
+    },
+    {
+     "name": "夢乃きらり",
+     "nameKo": "유메노키라리",
+     "photo": "assets/teams/whatscircle-m5.webp",
+     "xUrl": "https://x.com/kirari_yumeno",
+     "tiktokUrl": "https://www.tiktok.com/@kirari_wakkuru",
+     "instagramUrl": "https://www.instagram.com/kirari_wakkuru/"
+    },
+    {
+     "name": "春瀬わかな",
+     "nameKo": "하루세와카나",
+     "photo": "assets/teams/whatscircle-m6.webp",
+     "xUrl": "https://x.com/haru__wakana"
+    },
+    {
+     "name": "藍沢あい",
+     "nameKo": "아이사와아이",
+     "photo": "assets/teams/whatscircle-m7.webp",
+     "xUrl": "https://x.com/ai__aizawa"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_whatscircle.webp",
+   "nameKo": "왓츠◎서클",
+   "membersKo": [
+    "우사코모모",
+    "히로세피이",
+    "스즈카제네루",
+    "스도아스카",
+    "유메노키라리",
+    "하루세와카나",
+    "아이사와아이"
    ]
   },
   {
@@ -33614,6 +33708,9 @@
      "tiktokUrl": "https://www.tiktok.com/@mikuru_hinaten"
     }
    ],
+   "aliases": [
+    "鈴野みうな"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_hinaten2026.webp",
    "nameKo": "히나텐！",
@@ -33624,9 +33721,6 @@
     "스즈노미우나",
     "하네가츠스미이",
     "하나세미쿠루"
-   ],
-   "aliases": [
-    "鈴野みうな"
    ]
   },
   {
@@ -35065,100 +35159,6 @@
     "이마미야무기",
     "가츠시로키키",
     "오키노안즈나"
-   ]
-  },
-  {
-   "name": "ワッツ◎さーくる",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ワッツ◎さーくる' → _norm_name 'ワッツさーくる')",
-   "photo": "assets/teams/whatscircle.webp",
-   "bio": "2020년 결성, 오사카를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '팝·개성파·즐거움'.",
-   "bioJa": "ワッツ◎さーくるは2020年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ個性派楽しい」。現在7人で活動中。",
-   "base": "大阪",
-   "baseKo": "오사카",
-   "members": [
-    "宇佐こもも",
-    "廣瀬ぴぃ",
-    "涼風ねる",
-    "須藤あすか",
-    "夢乃きらり",
-    "春瀬わかな",
-    "藍沢あい"
-   ],
-   "links": {
-    "x": "https://x.com/whatscircle"
-   },
-   "memberProfiles": [
-    {
-     "name": "宇佐こもも",
-     "nameKo": "우사코모모",
-     "photo": "assets/teams/whatscircle-m1.webp",
-     "xUrl": "https://x.com/komomo_usa"
-    },
-    {
-     "name": "廣瀬ぴぃ",
-     "nameKo": "히로세피이",
-     "photo": "assets/teams/whatscircle-m2.webp",
-     "xUrl": "https://x.com/pii_hirose",
-     "tiktokUrl": "https://www.tiktok.com/@pii_wakkuru",
-     "instagramUrl": "https://www.instagram.com/pii_wakkuru"
-    },
-    {
-     "name": "涼風ねる",
-     "nameKo": "스즈카제네루",
-     "photo": "assets/teams/whatscircle-m3.webp",
-     "xUrl": "https://x.com/neru_suzukaze",
-     "instagramUrl": "https://www.instagram.com/neru_wakkuru"
-    },
-    {
-     "name": "須藤あすか",
-     "nameKo": "스도아스카",
-     "photo": "assets/teams/whatscircle-m4.webp",
-     "xUrl": "https://x.com/asuka_sudo",
-     "tiktokUrl": "https://www.tiktok.com/@asuka_wakkuru",
-     "instagramUrl": "https://www.instagram.com/asuka_wakkuru/"
-    },
-    {
-     "name": "夢乃きらり",
-     "nameKo": "유메노키라리",
-     "photo": "assets/teams/whatscircle-m5.webp",
-     "xUrl": "https://x.com/kirari_yumeno",
-     "tiktokUrl": "https://www.tiktok.com/@kirari_wakkuru",
-     "instagramUrl": "https://www.instagram.com/kirari_wakkuru/"
-    },
-    {
-     "name": "春瀬わかな",
-     "nameKo": "하루세와카나",
-     "photo": "assets/teams/whatscircle-m6.webp",
-     "xUrl": "https://x.com/haru__wakana"
-    },
-    {
-     "name": "藍沢あい",
-     "nameKo": "아이사와아이",
-     "photo": "assets/teams/whatscircle-m7.webp",
-     "xUrl": "https://x.com/ai__aizawa"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_whatscircle.webp",
-   "nameKo": "왓츠◎서클",
-   "membersKo": [
-    "우사코모모",
-    "히로세피이",
-    "스즈카제네루",
-    "스도아스카",
-    "유메노키라리",
-    "하루세와카나",
-    "아이사와아이"
    ]
   },
   {
@@ -40336,6 +40336,9 @@
      "xUrl": "https://x.com/oresama_pappara"
     }
    ],
+   "aliases": [
+    "和田輪"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_demipogune_info.webp",
    "membersKo": [
@@ -40343,9 +40346,6 @@
     "세이아이노모나",
     "카렌찬",
     "오레노레노"
-   ],
-   "aliases": [
-    "和田輪"
    ]
   },
   {
@@ -43001,6 +43001,9 @@
      "instagramUrl": "https://www.instagram.com/minari_nagata"
     }
    ],
+   "aliases": [
+    "長田美成"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_primarytides.webp",
    "nameKo": "푸라이마리타이즈",
@@ -43011,9 +43014,6 @@
     "아마노히카리",
     "스기야마아이카",
     "나가타비세이"
-   ],
-   "aliases": [
-    "長田美成"
    ]
   },
   {
@@ -54701,6 +54701,9 @@
      "xUrl": "https://x.com/hanami_next"
     }
    ],
+   "aliases": [
+    "井上ふわり"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_Stand_Up_Next.webp",
    "membersKo": [
@@ -54713,9 +54716,6 @@
     "후유사키나즈나",
     "호시아이카오리노",
     "사키유키하나미"
-   ],
-   "aliases": [
-    "井上ふわり"
    ]
   },
   {
@@ -60358,6 +60358,9 @@
      "instagramUrl": "https://www.instagram.com/ktbk810haruka/"
     }
    ],
+   "aliases": [
+    "ソラ豆琴美"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_M_Metronom.webp",
    "nameKo": "마리메토로노무*",
@@ -60367,9 +60370,6 @@
     "타케우치아비",
     "출구이시메구미",
     "히사시슌카"
-   ],
-   "aliases": [
-    "ソラ豆琴美"
    ]
   },
   {
@@ -68166,6 +68166,9 @@
      "xUrl": "https://x.com/r1_wkn"
     }
    ],
+   "aliases": [
+    "もぐゆうか"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_noplan_idol.webp",
    "nameKo": "노푸란. ",
@@ -68174,9 +68177,6 @@
     "모구유우카",
     "호시노에미",
     "코모리와카나"
-   ],
-   "aliases": [
-    "もぐゆうか"
    ]
   },
   {
@@ -75391,6 +75391,9 @@
      "xUrl": "https://x.com/hinachi_032"
     }
    ],
+   "aliases": [
+    "まふゆふう"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_ange_mellow.webp",
    "membersKo": [
@@ -75398,9 +75401,6 @@
     "호시미야코토리",
     "에토호시시치",
     "스가와라히나"
-   ],
-   "aliases": [
-    "まふゆふう"
    ]
   },
   {
@@ -83693,6 +83693,9 @@
      "instagramUrl": "https://www.instagram.com/masaki_bigangel/"
     }
    ],
+   "aliases": [
+    "多田えり"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_big_angel5.webp",
    "nameKo": "빅쿠엔제루",
@@ -83704,9 +83707,6 @@
     "아마기주리",
     "와라이하라하나",
     "시라유키마사키"
-   ],
-   "aliases": [
-    "多田えり"
    ]
   },
   {
@@ -87084,6 +87084,9 @@
      "xUrl": "https://x.com/yuna_tenharo"
     }
    ],
+   "aliases": [
+    "希ノ楓ゆうな"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_tenharo_o.webp",
    "nameKo": "텐시노하고로모",
@@ -87092,9 +87095,6 @@
     "카구야라무",
     "페코리가부",
     "마레노모미지유우나"
-   ],
-   "aliases": [
-    "希ノ楓ゆうな"
    ]
   },
   {
@@ -99334,6 +99334,9 @@
      "instagramUrl": "https://www.instagram.com/ritsuki_hikaru_official/"
     }
    ],
+   "aliases": [
+    "律月ひかる"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_madeintohoku.webp",
    "nameKo": "이기나리토호쿠산",
@@ -99347,9 +99350,6 @@
     "키세마코토슈",
     "암모리하네카",
     "리츠가츠히카루"
-   ],
-   "aliases": [
-    "律月ひかる"
    ]
   },
   {
@@ -103732,6 +103732,15 @@
      "xUrl": "https://x.com/hashimoto_miio"
     }
    ],
+   "aliases": [
+    "八田 晴",
+    "瀬戸真凜",
+    "星乃まい",
+    "城西桜花",
+    "蒼井美々",
+    "綾田せりか",
+    "橋本澪莉"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_Laplus_gr.webp",
    "nameKo": "라푸라스",
@@ -103743,15 +103752,6 @@
     "아오이비비",
     "아야타세리카",
     "하시모토미오리"
-   ],
-   "aliases": [
-    "八田 晴",
-    "瀬戸真凜",
-    "星乃まい",
-    "城西桜花",
-    "蒼井美々",
-    "綾田せりか",
-    "橋本澪莉"
    ]
   },
   {
@@ -107574,6 +107574,12 @@
      "xUrl": "https://x.com/jsa_uto"
     }
    ],
+   "aliases": [
+    "甘糖いちご",
+    "恋結みる",
+    "月城あいか",
+    "花羽うと"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_junamu_official.webp",
    "nameKo": "준신아무렏토",
@@ -107582,12 +107588,6 @@
     "코이케츠미루",
     "가츠시로아이카",
     "하나하네우토"
-   ],
-   "aliases": [
-    "甘糖いちご",
-    "恋結みる",
-    "月城あいか",
-    "花羽うと"
    ]
   },
   {
@@ -110788,13 +110788,13 @@
      "xUrl": "https://x.com/ayaka_aizawa"
     }
    ],
+   "aliases": [
+    "愛沢絢夏"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_ASH_FRAST.webp",
    "membersKo": [
     "아이자와아야나츠"
-   ],
-   "aliases": [
-    "愛沢絢夏"
    ]
   },
   {
@@ -112140,19 +112140,16 @@
    "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
    "photo": "assets/teams/bybe.webp",
    "bioJa": "〝Bybe物語″（バイビーロマンス） 千葉テレビで毎週月曜23時より放送の『転生アイドルオーディション』により選ばれた【令和歌謡】をコンセプトにした4人組アイドルグループ👗✨",
-   "links": {
-    "x": "https://x.com/bybe_romance",
-    "official": "https://bybe-romance.fanpla.jp/"
-   },
-   "photoSource": "official_x_avatar",
-   "photoSourceUrl": "https://x.com/bybe_romance",
-   "nameKo": "Bybe모노가타리",
    "members": [
     "一ノ瀬莉里歌",
     "堀田怜愛",
     "桜羽紗矢",
     "結城仁湖"
    ],
+   "links": {
+    "x": "https://x.com/bybe_romance",
+    "official": "https://bybe-romance.fanpla.jp/"
+   },
    "memberProfiles": [
     {
      "name": "一ノ瀬莉里歌",
@@ -112174,6 +112171,9 @@
      "xUrl": "https://x.com/niko_by_roma"
     }
    ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/bybe_romance",
+   "nameKo": "Bybe모노가타리",
    "membersKo": [
     "이치노세리리우타",
     "혿타레이아이",
@@ -124094,15 +124094,15 @@
      "xUrl": "https://x.com/AX_nozomi"
     }
    ],
+   "aliases": [
+    "叶星のぞみ"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_alphalux_info.webp",
    "membersKo": [
     "야이타미하루",
     "에츠사토루케이코",
     "카노호시노조미"
-   ],
-   "aliases": [
-    "叶星のぞみ"
    ]
   },
   {
@@ -124321,6 +124321,9 @@
      "xUrl": "https://x.com/aoi_hana_08"
     }
    ],
+   "aliases": [
+    "素直ちゃん"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_bookmark__bkm.webp",
    "membersKo": [
@@ -124330,9 +124333,6 @@
     "모토타다찬",
     "키노시타쿠루미",
     "아이하나"
-   ],
-   "aliases": [
-    "素直ちゃん"
    ]
   },
   {
@@ -136511,6 +136511,19 @@
    "nameKo": "완숃토"
   },
   {
+   "name": "一ノ瀬あんず",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "이치노세안즈"
+  },
+  {
    "name": "一ノ瀬てあ(tune time capsule)",
    "gender": null,
    "category": "underground",
@@ -136653,6 +136666,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "일곱 명의 카리스마 성우"
+  },
+  {
+   "name": "七倉さち",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "시치쿠라사치"
   },
   {
    "name": "七尾旅人",
@@ -139778,6 +139804,9 @@
      "instagramUrl": "https://www.instagram.com/rico._.okamoto/"
     }
    ],
+   "aliases": [
+    "水葵綺乃"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_yume_uta914.webp",
    "nameKo": "무겐니사쿠시",
@@ -139787,9 +139816,6 @@
     "미즈아오이키노",
     "하야마코하루",
     "오카모토리고"
-   ],
-   "aliases": [
-    "水葵綺乃"
    ]
   },
   {
@@ -142341,6 +142367,19 @@
    "nameKo": "요온나"
   },
   {
+   "name": "幽生ゆきの",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "유우하유키노"
+  },
+  {
    "name": "幽閉サテライト",
    "gender": null,
    "category": "underground",
@@ -144100,6 +144139,19 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "겍큐사기"
+  },
+  {
+   "name": "月宮むぎ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "겍큐무기"
   },
   {
    "name": "月宮らな",
@@ -149546,6 +149598,19 @@
     "모모미야키사키",
     "카노호시유메사이"
    ]
+  },
+  {
+   "name": "美山さえか",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "미야마사에카"
   },
   {
    "name": "美影みなみ",

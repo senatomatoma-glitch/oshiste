@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T11:52:35+09:00",
+ "generatedAt": "2026-12-29T12:47:04+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -145,20 +145,20 @@
   "pages_ok": 102,
   "pages_failed": 2,
   "pages_missing": 2,
-  "entries": 859,
-  "kept": 326,
+  "entries": 860,
+  "kept": 327,
   "dropped_past": 500,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 31,
   "detail_cached": 134,
-  "detail_fetched": 8,
+  "detail_fetched": 9,
   "detail_failed": 0,
   "keyword_filtered": 374,
   "skipped": [],
   "errors": [
-   "marz 2027-03 URLError",
-   "grit 2027-01 URLError"
+   "grit 2027-01 URLError",
+   "goodman 2027-04 URLError"
   ]
  },
  "events": [
@@ -4426,11 +4426,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -4976,10 +4978,12 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
+     "artist",
      "underground"
     ],
     "genres": [],
     "targets": [
+     "artist",
      "idol"
     ]
    }
@@ -5127,11 +5131,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -7789,13 +7793,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "artist",
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "artist",
-     "idol"
+     "artist"
     ]
    }
   },
@@ -7936,11 +7938,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -8106,6 +8110,63 @@
     "genres": [
      "王道系"
     ],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-clubdrop-50619",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "아메무라",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "clubdrop",
+   "detailUrl": "https://www.clubdrop.jp/schedule/detail/50619",
+   "artist": "ワッツ◎さーくる単独公演",
+   "tour": "アメリカ村 DROP 공식 스케줄",
+   "venue": "아메리카무라 DROP",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 11:00 / START 11:20",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ワッツ◎さーくる単独公演 아메리카무라 drop 아메무라 osaka 2027-01-09 ワッツ◎さーくる",
+   "lineup": [
+    "ワッツ◎さーくる"
+   ],
+   "openTime": "11:00",
+   "startTime": "11:20",
+   "timeText": "",
+   "price": "前方チケット¥2500/通常チケット¥1000/当日券各+¥500",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://t.co/0NiNzg0ex2"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
     "targets": [
      "idol"
     ]
@@ -8701,11 +8762,11 @@
      "male"
     ],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -11173,13 +11234,15 @@
      "female"
     ],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [
      "ロック"
     ],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -14634,11 +14697,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -17181,12 +17246,10 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground",
      "artist"
     ],
     "genres": [],
     "targets": [
-     "idol",
      "artist"
     ]
    }
@@ -17317,11 +17380,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -17888,13 +17953,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "artist",
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "artist",
-     "idol"
+     "artist"
     ]
    }
   },
@@ -18032,10 +18095,12 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
+     "artist",
      "underground"
     ],
     "genres": [],
     "targets": [
+     "artist",
      "idol"
     ]
    }
@@ -19106,11 +19171,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -19993,13 +20060,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground",
-     "artist"
+     "artist",
+     "underground"
     ],
     "genres": [],
     "targets": [
-     "idol",
-     "artist"
+     "artist",
+     "idol"
     ]
    }
   },
@@ -20454,13 +20521,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground",
-     "artist"
+     "artist",
+     "underground"
     ],
     "genres": [],
     "targets": [
-     "idol",
-     "artist"
+     "artist",
+     "idol"
     ]
    }
   },
@@ -20681,11 +20748,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -20813,10 +20882,12 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
+     "artist",
      "underground"
     ],
     "genres": [],
     "targets": [
+     "artist",
      "idol"
     ]
    }
@@ -20926,11 +20997,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
