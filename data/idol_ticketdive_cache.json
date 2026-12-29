@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-30T00:51:14+09:00",
+ "updatedAt": "2026-12-30T01:12:44+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -7284,7 +7284,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-30T00:51:14+09:00",
+   "fetchedAt": "2026-12-30T01:12:44+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17527,7 +17527,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-30T00:51:14+09:00",
+   "fetchedAt": "2026-12-30T01:12:44+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -55955,6 +55955,136 @@
    "walkInNoteJa": "当日券 ¥3,500",
    "walkInNoteKo": "당일권 ¥3,500",
    "price": "¥3,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/jumpingkiss_2027hatsumode": {
+   "fetchedAt": "2026-12-30T01:12:44+09:00",
+   "saleStart": "2026-12-08",
+   "saleStartEarliest": "2026-12-08T22:00+09:00",
+   "saleEnd": "2027-01-02T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "JumpingKiss 謹賀新年〜メンバーと一緒に初詣！2027 参加券",
+     "labelKo": "JumpingKiss 킨가신넨~멤버토잇쇼니하츠케이!2027 참가 켄",
+     "kind": "first",
+     "start": "2026-12-08T22:00+09:00",
+     "end": "2027-01-02T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "R22gf0FUXVD2H9ALkduj"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "R22gf0FUXVD2H9ALkduj",
+     "date": "2027-01-03",
+     "name": "秋葉原周辺",
+     "open": "2027-01-03T02:45:00.000Z",
+     "start": "2027-01-03T03:00:00.000Z",
+     "venue": "秋葉原周辺"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥5,000",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/KeytoCharm": {
+   "fetchedAt": "2026-12-30T01:12:44+09:00",
+   "saleStart": "2026-11-27",
+   "saleStartEarliest": "2026-11-14T21:00+09:00",
+   "saleEnd": "2027-02-20T16:45+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "最前列チケット",
+     "labelKo": "사이젠레츠티켓",
+     "kind": "lottery",
+     "start": "2026-11-14T21:00+09:00",
+     "end": "2026-11-25T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "yKBP4xsOi73coTndmQbS"
+     ]
+    },
+    {
+     "labelJa": "Tシャツ付き前方チケット",
+     "labelKo": "T셔츠 포함 전방 티켓",
+     "kind": "first",
+     "start": "2026-11-27T21:00+09:00",
+     "end": "2026-12-31T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "yKBP4xsOi73coTndmQbS"
+     ]
+    },
+    {
+     "labelJa": "招待チケット",
+     "labelKo": "초대티켓",
+     "kind": "first",
+     "start": "2026-11-27T21:00+09:00",
+     "end": "2027-02-19T18:00+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "yKBP4xsOi73coTndmQbS"
+     ]
+    },
+    {
+     "labelJa": "前方チケット",
+     "labelKo": "전방 티켓",
+     "kind": "first",
+     "start": "2026-11-27T21:00+09:00",
+     "end": "2027-02-20T16:45+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "yKBP4xsOi73coTndmQbS"
+     ]
+    },
+    {
+     "labelJa": "一般チケット",
+     "labelKo": "일반 티켓",
+     "kind": "first",
+     "start": "2026-11-27T21:00+09:00",
+     "end": "2027-02-20T16:45+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "yKBP4xsOi73coTndmQbS"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "yKBP4xsOi73coTndmQbS",
+     "date": "2027-02-20",
+     "name": "Spotify O-Crest",
+     "open": "2027-02-20T07:45:00.000Z",
+     "start": "2027-02-20T08:30:00.000Z",
+     "venue": "Spotify O-Crest"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ng",
+   "walkInNoteJa": "当日券なし",
+   "walkInNoteKo": "당일권 없음",
+   "price": "¥1,000〜",
    "priceAware": true,
    "goodsPrices": []
   }

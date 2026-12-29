@@ -330,7 +330,7 @@
   "records_total": 4327,
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 2,
-  "dropped_duplicate": 5,
+  "dropped_duplicate": 6,
   "status": "cached",
   "unique_events": 2904,
   "duplicates_removed": 1245,
@@ -340,18 +340,17 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 2.9,
-  "events_now": 2728,
+  "age_hours": 3.2,
+  "events_now": 2729,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 933,
-   "kept": 933,
-   "fetchedAt": "2026-12-30T00:04:54+09:00",
-   "td_added": 8,
-   "td_patched": 14,
-   "td_expanded": 0
+   "records": 1073,
+   "kept": 939,
+   "status": "collected",
+   "td_added": 10,
+   "td_patched": 4,
+   "td_expanded": 1
   }
  },
  "events": [
@@ -22102,58 +22101,6 @@
    "ticketSaleStart": "2026-12-28"
   },
   {
-   "id": "portal-tige-d5e3f2ce48",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "tiget",
-   "detailUrl": "https://tiget.net/events/550471",
-   "artist": "年越しなんちゃらフェス2026〜2027",
-   "tour": "출처: TIGET",
-   "venue": "渋谷La.mama",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "공식 스케줄 확인",
-   "openTime": "",
-   "startTime": "",
-   "timeText": "",
-   "lineup": [
-    "なんちゃらアイドル、S.B.Q.アイドル部、人喰いチャウチャウズ、NEKO、sommeil sommeil、元祖☆令嬢倶楽部、盛りたかった千里、Momoka Kagamiya、山村茜、小日向由衣、ぬる、御茶海マミ、ヒゲと味噌汁",
-    "御茶海マミ",
-    "ヒゲと味噌汁"
-   ],
-   "price": "¥3,000",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "年越しなんちゃらフェス2026〜2027 渋谷la.mama なんちゃらアイドル、s.b.q.アイドル部、人喰いチャウチャウズ、neko、sommeil sommeil、元祖☆令嬢倶楽部、盛りたかった千里、momoka kagamiya、山村茜、小日向由衣、ぬる、御茶海マミ、ヒゲと味噌汁 御茶海マミ ヒゲと味噌汁",
-   "tourJa": "出典：TIGET",
-   "ticketSales": [
-    {
-     "labelJa": "チケット販売",
-     "labelKo": "티켓 판매",
-     "kind": "general",
-     "start": "2026-12-27T16:44+09:00",
-     "end": "",
-     "status": ""
-    }
-   ],
-   "walkIn": "unknown",
-   "ticketSaleStart": "2026-12-27"
-  },
-  {
    "id": "portal-tige-d5fe7464b3",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -27257,9 +27204,15 @@
    "time": "OPEN 13:45 / START 14:00",
    "openTime": "13:45",
    "startTime": "14:00",
-   "timeText": "",
+   "timeText": "OPEN 13:45 / START 14:00",
    "lineup": [
-    "Jumping Kiss"
+    "秋月柑七（JumpingKiss）",
+    "山田莉愛（JumpingKiss）",
+    "平川咲衣（JumpingKiss)",
+    "桜井里咲（JumpingKiss )",
+    "中井ささ（JumpingKiss研修生）",
+    "羽田妃杏（JumpingKiss研修生）",
+    "結木まりん（JumpingKiss研修生）"
    ],
    "price": "¥3,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -27272,7 +27225,7 @@
     "adults": 2
    },
    "searchQuery": "Taito--Tokyo--Japan",
-   "search": "jumpingkiss単独公演〜happy new year 歌い初めlive！〜 秋葉原zest jumping kiss",
+   "search": "jumpingkiss単独公演〜happy new year 歌い初めlive！〜 秋葉原zest 秋月柑七（jumpingkiss） 山田莉愛（jumpingkiss） 平川咲衣（jumpingkiss) 桜井里咲（jumpingkiss ) 中井ささ（jumpingkiss研修生） 羽田妃杏（jumpingkiss研修生） 結木まりん（jumpingkiss研修生）",
    "tourJa": "出典：アイドル現場",
    "ticketLinks": [
     {
@@ -32181,6 +32134,56 @@
    "alsoFrom": [
     "ticketdive",
     "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-dcca8d2aea",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/jumpingkiss_2027hatsumode",
+   "artist": "JumpingKiss 謹賀新年〜メンバーと一緒に初詣！2027",
+   "tour": "출처: TicketDive",
+   "venue": "秋葉原周辺",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "dateLabel": "2027.1.3(일)",
+   "time": "OPEN 11:45 / START 12:00",
+   "openTime": "11:45",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:45 / START 12:00",
+   "lineup": [
+    "秋月柑七（JumpingKiss）",
+    "山田莉愛（JumpingKiss）",
+    "平川咲衣（JumpingKiss)",
+    "桜井里咲（JumpingKiss )",
+    "中井ささ（JumpingKiss研修生）",
+    "羽田妃杏（JumpingKiss研修生）",
+    "結木まりん（JumpingKiss研修生）"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-03",
+    "checkout": "2027-01-04",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "jumpingkiss 謹賀新年〜メンバーと一緒に初詣！2027 秋葉原周辺 秋月柑七（jumpingkiss） 山田莉愛（jumpingkiss） 平川咲衣（jumpingkiss) 桜井里咲（jumpingkiss ) 中井ささ（jumpingkiss研修生） 羽田妃杏（jumpingkiss研修生） 結木まりん（jumpingkiss研修生）",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/jumpingkiss_2027hatsumode"
+    }
    ]
   },
   {
@@ -60897,7 +60900,7 @@
    "time": "OPEN 18:30 / START 19:00",
    "openTime": "18:30",
    "startTime": "19:00",
-   "timeText": "",
+   "timeText": "OPEN 18:30 / START 19:00",
    "lineup": [
     "ワガママきいて??"
    ],
@@ -138944,6 +138947,53 @@
    "walkInNoteKo": "관람 무료"
   },
   {
+   "id": "portal-tick-2095464f2b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/KeytoCharm",
+   "artist": "ArcanaCharm 2nd Anniversary Live『Key to Charm』",
+   "tour": "출처: TicketDive",
+   "venue": "Spotify O-Crest",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "dateLabel": "2027.2.20(토)",
+   "time": "OPEN 16:45 / START 17:30",
+   "openTime": "16:45",
+   "startTime": "17:30",
+   "timeText": "OPEN 16:45 / START 17:30",
+   "lineup": [
+    "ArcanaCharm"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-20",
+    "checkout": "2027-02-21",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "arcanacharm 2nd anniversary live『key to charm』 spotify o-crest arcanacharm",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/KeytoCharm"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tick-cb8fb61638",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -143786,5 +143836,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-30T00:51:14+09:00"
+ "ticketdiveRefreshedAt": "2026-12-30T01:12:44+09:00"
 }

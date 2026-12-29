@@ -409,7 +409,8 @@ class Round11CaptureFixTests(unittest.TestCase):
         ev = self.planner_by[KEMONO_ID]
         self.assertEqual(ev.get("priceJpy"), 2300)
         self.assertEqual(ev.get("venueJa"), "新宿HEIST")
-        self.assertEqual(ev.get("timeJa"), "OPEN 15:00 / START 15:10")
+        # 2026-12-30 라운드12 — 주최 TIGET 538168 기준 OPEN 14:45 정정(포털 idolgenba 의 開場 15:00 은 옛 표기).
+        self.assertEqual(ev.get("timeJa"), "OPEN 14:45 / START 15:10")
         html = _chunk_html(KEMONO_ID)
         self.assertIn("予約 ¥2,300 / 当日 ¥2,800 (+1D)", html)
         self.assertIn("예약 ¥2,300 / 당일 ¥2,800 (+1D)", html)
@@ -470,7 +471,8 @@ class Round11CoverageTests(unittest.TestCase):
         alias_rows = [t for t in teams if t.get("aliasOf")]
         direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.60)
-        self.assertEqual(len(self.prof_doc["teams"]), 2241)
+        # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296).
+        self.assertEqual(len(self.prof_doc["teams"]), 2296)
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)

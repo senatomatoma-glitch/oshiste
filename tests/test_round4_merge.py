@@ -73,9 +73,11 @@ class Round4MergeTests(unittest.TestCase):
         #   비아이돌 22팀 분리에 포함됐다 — 나머지 12팀은 그대로 idol 유지.
         # 2026-12-29 라운드10 — Mio 는 ECLAT Vol.2 / BUZZ JAM 댄스 쇼케이스 출연 댄서로 확인돼 artist 로 확정(ROUND10_NON_IDOL_ARTIST).
         self.assertIn(NORM("Mio"), {NORM(x) for x in idol.ROUND10_NON_IDOL_ARTIST})
+        # 2026-12-30 라운드12 — momoca 는 PiAまつり 출연 싱어송라이터(공식 사이트 '1人Aco'·TIGET 532926)로 확인돼 artist 확정(ROUND12_NON_IDOL_ARTIST).
+        self.assertIn(NORM("momoca"), {NORM(x) for x in idol.ROUND12_NON_IDOL_ARTIST})
         for n in ("スウィーティ！", "グラビティ",
                   "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
-                  "momoca", "Shun", "北林楓"):
+                  "Shun", "北林楓"):
             k = NORM(n)
             self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
             t = self.teams.get(k)

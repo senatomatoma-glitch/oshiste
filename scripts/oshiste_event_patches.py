@@ -184,11 +184,18 @@ EVENT_FIELD_PATCHES = {
         "search": "infinity live presents『astrofes 2027 -osaka-』 心斎橋janus muse soma clapper mapa fokalite krd8 雨模様のソラリス wt☆egret lonlium magmaz no♡af 8°世界が変われば、 ゆるめるモ！ chancemovement 新章 大阪☆春夏秋冬 シンセカイヒーロー aimia 開歌-かいか- 感情線は時をこえて イロハサクラ yuguremi tune time capsule rebel rebel everything is wonder メリーミューズ キューハチパーセント pulsar_climax 天色のメロディー il pleut elevyz squall line polaris sus-tain kamuro lωpara your advisory board プラチナリボン matatabi fille mimi twilight bloom. løisloid わんだふる×ぱにっく paramilia arch angel clancrown be≠can bae<3 ひろいんあっぷでーと 狂鳴-ｷｮｳﾒｲ- リリシック学園 リボンのないぷれぜんと スキトオルアオ aiwo すいーとふりる セツナフロート うぃるめり！ berliner filling wish charlotte",
     },
     # 2026-12-29 라운드11 (#113874 세나님 캡처) — KEMONO FES -ゆく年くる年- (新宿HEIST) 요금 누락 보강.
+    # 2026-12-30 라운드12 — 개장 시각 정정: 주최 TIGET 538168 기준 OPEN 14:45 / START 15:10.
+    #  (포털 idolgenba 3bfc9f4d 는 開場 15:00 — 주최가 직접 넣은 TIGET 538168 값이 정본.)
     # 진짜 지하아이돌 공연 → 제외 금지. 공식 TIGET https://tiget.net/events/538168
     #   「料金：予約￥2300/当日￥2800(各+1D)」· 2026-12-31 OPEN 14:45 / START 15:10.
     # 포털(idolgenba · portal-idol-cfd078a40c)은 price 가 빈 값이라 카드 料金 줄이 안 떴다 → 공식 확인값으로 고정.
     # KO 표시는 ja_to_ko 로 만든다: 예약 ¥2,300 / 당일 ¥2,800 (+1D) · JA: 予約 ¥2,300 / 当日 ¥2,800 (+1D).
     "portal-idol-cfd078a40c": {
+        "time": "OPEN 14:45 / START 15:10",
+        "timeJa": "OPEN 14:45 / START 15:10",
+        "timeText": "OPEN 14:45 / START 15:10",
+        "openTime": "14:45",
+        "startTime": "15:10",
         "price": "予約 ¥2,300 / 当日 ¥2,800 (+1D)",
         "price_ja": "予約 ¥2,300 / 当日 ¥2,800 (+1D)",
     },

@@ -532,6 +532,61 @@ TEAM_ALIASES.update({
     "Not Found": "EBiDAN NEXT",
     "by standard": "EBiDAN NEXT",
 })
+# 2026-12-30 라운드12 스캔 — 별칭 high 50건(43그룹) → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 표기 괄호 = 구명/약칭/설명(18) · 공식 X 대조 표기 변형(13) · 유닛·편성·선발·약칭(9) · 멤버명(괄호 그룹명)(10).
+#  · canon 신규 프로필 2건: チアフル☆メルティー · ミームトーキョー(meme tokyo.) — 같은 라운드 신규 프로필(환경 ③) 선행 등록.
+TEAM_ALIASES.update({
+    "Morpho(Hi-Fi GIRLs PROJECT osaka)": "Morpho",
+    "Poifull(Hi-Fi GIRLs PROJECT osaka)": "Poifull",
+    "初瀬心晴(チアフル☆メルティー)": "チアフル☆メルティー",
+    "MINORI(ミームトーキョー)": "ミームトーキョー(meme tokyo.)",
+    "にぃよん！(NI＝YON)": "にぃよん！",
+    "caprice(カプリス)": "caprice",
+    "CAL&RES(天使にはなれない)": "CAL&RES",
+    "Lumi Cherie(Luna Amour)": "Lumi Cherie",
+    "ATARAYO (ex.ヲドルマヨナカ)": "ATARAYO",
+    "Charlotte(関西アイドル)": "Charlotte",
+    "SORRY.IDOL(すみません。)": "SORRY.IDOL",
+    "にっぽんワチャチャ(にっぽんのウイルス)": "にっぽんワチャチャ",
+    "もふる×クロス(ORE-YOME)": "もふる×クロス",
+    "シュピネス(Shupines)": "シュピネス",
+    "ハイシーユース(ハイシー練習生)": "ハイシーユース",
+    "ラプラス(つばプリ)": "ラプラス",
+    "MANATY(御伽マナ)": "MANATY",
+    "とわる(アイドル)": "とわる",
+    "UNION×CARAT": "UNIONxCARAT",
+    "√REAL ｰルートリアルｰ": "√REAL -ルートリアル-",
+    "Honey DeviI": "Honey Devil",
+    "笑う門には福来る": "笑う門には福来たる",
+    "bo∞km@rk": "b∞km@rk",
+    "アイデライト": "アイディライト",
+    "Orphlia": "Orphelia",
+    "EVERYTHNG IS WONDER": "EVERYTHING IS WONDER",
+    "Starlight Garden -ほしにわ-": "Starlight Garden",
+    "DatuRA": "DaTuRa-ダチュラ-",
+    "漆黒ノ協奏曲〜コンチェルト〜": "漆黒ノ協奏曲",
+    "Tool to トゥール・トゥ": "Tool to",
+    "GALNØA ｰガルノアｰ": "GΛLNØA",
+    "新章 大阪☆春夏秋冬 with SYUKASYUN BAND": "新章 大阪☆春夏秋冬",
+    "RAY BAND SET": "RAY",
+    "RAY GROOVE SET": "RAY",
+    "大阪24区ガールズ～お正月編成～": "大阪24区ガールズ",
+    "道⽞坂69 姫初め選抜": "道玄坂69",
+    "アイドルカレッジフレッシュ選抜": "アイドルカレッジ",
+    "やっぱりまかろん。": "大集合やっぱりまかろん。",
+    "chocolat lumière": "chocolat lumière（明治大学）",
+    "BLUE PRINCIPAL": "BLUE PRINCIPAL 8期生",
+    "かえかな(スプラウト学園)": "スプラウト学園",
+    "さらん+しほ(スプラウト学園)": "スプラウト学園",
+    "しほ+さらん(スプラウト学園)": "スプラウト学園",
+    "なぎさ(スプラウト学園)": "スプラウト学園",
+    "はななん(スプラウト学園)": "スプラウト学園",
+    "ゆのん(スプラウト学園)": "スプラウト学園",
+    "ゆめ(スプラウト学園)": "スプラウト学園",
+    "みすず(ぴゅあふるすくりーむ)": "ぴゅあふるすくりーむ",
+    "天乃えりん(first crush)": "first crush",
+    "服部真希(くぴぽ)": "くぴぽ",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -3337,6 +3392,10 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     "portal-even-143832a9ae",   # 岸谷香感謝祭2027 和田唱 and HIS BAND×岸谷香/Unlock the girls (2027-02-14 EXシアター六本木)
     "portal-even-e494b66129",   # 岸谷香感謝祭2027 LINDBERG×岸谷香/Unlock the girls (2027-02-21 なんばHatch)
     "portal-even-7314e1f22b",   # 岸谷香感謝祭2027 スターダスト☆レビュー×岸谷香/Unlock the girls (2027-02-23 豊洲PIT)
+    # 2026-12-30 라운드12 스캔 — 年越しなんちゃらフェス 중복 쌍: 공식 유지 portal-tige-ec9d857d76(TIGET 550190, 渋谷La.mama 공식 등록·15팀 전체 라인업)
+    #  + 개인 예약 폼 portal-tige-d5e3f2ce48(TIGET 550471, 小日向由衣専用予約フォーム·일부 멤버 누락·줄 중복) 제거.
+    #  두 행 모두 2026-12-31 渋谷La.mama OPEN 20:00/START 20:30 ¥3,000(+D) 같은 공연 — 중복.
+    "portal-tige-d5e3f2ce48",
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -5703,6 +5762,18 @@ TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND11_NON_IDOL_
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND11_NON_IDOL_ARTIST})
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND11_CHARACTER})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND11_CHARACTER})
+# 2026-12-30 라운드12 스캔 — 라운드11 medium 66팀 공식 재검증에서 비아이돌 확정 high 28팀(8클러스터) → artist.
+#  내역: 무대배우·주최 6(みつきちゃんのお誕生日会) · 성우·밴드 프로젝트 6(リ・クレッシェンド！) · 밴드 5(ESAKA MUSE BAND×IDOL 3 · 武蔵野音楽祭 2) ·
+#        싱어송라이터 5(PiAまつり) · 토크 3(ゾマ 2 · テレビの話をするライブ 1) · 동인보컬 3(ぷてぃりぼん＃2).
+#  공식 스케줄·주최 TIGET·공식 X/사이트 확인 기준 · 랭킹(data/idol_member_followers.json) 팀·멤버 겹침 0 ·
+#  실제 아이돌·ex-idol·동명 충돌(hold 56·medium 18)은 전부 제외. artist+underground 금지 가드 준수(category 도 artist).
+ROUND12_NON_IDOL_ARTIST = (
+    "おめがリオ", "ゾマやかじゃない！(リアルアキバボーイズ)", "タカフジチヒロ", "山腰美月", "戌岡あやめ", "星乃彩月", "溝渕智都", "鈴木南", "あいの", "むむ猫", "セラフィー", "Fuki(Fuki Commune,天外冬黄)",
+    "成美(ex-DESTROSE)", "三村遙佳", "槇すいれん", "星野沙織", "蓮水杏那", "NEAD", "Romansquall", "ロマンス失敗学", "CORAL", "David Wei", "Gigi", "momoca", "みさーもん", "奇奇愛愛",
+    "宇宙団", "木月洋介",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND12_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND12_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -5761,9 +5832,13 @@ ROUND12_PROFILE_ONLY_RANKING_TEAMS = (
     "戦闘力、たったの3。", "新生★大阪24区ガールズ", "Break the Limit", "超ねこぱーてぃー", "るみのん°",
     "ki.o.ku", "セカイシティ", "JiggyJade",
 )
+# 2026-12-30 라운드12 — 신규 프로필 high 55팀 중 12/30 자정 롤오버로 12/29 공연이 끝나 팀 행이 빠진 5팀을
+# 프로필 전용(idol·eventCount 0) 팀 행으로 포함한다(라운드9 신규 프로필 3그룹·라운드10 椿あやね 과 같은 폴백).
+ROUND12_NEW_PROFILE_TEAMS = ("PPPR!!-ピポパロ-", "わたりがに.com", "名称非公開", "森あんぱん", "ミームトーキョー(meme tokyo.)")
 PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
                            + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
-                           + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS)
+                           + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
+                           + ROUND12_NEW_PROFILE_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
@@ -5862,6 +5937,25 @@ NON_TEAM_NAME_EXACT = frozenset({
     # 팀이 아니다. 공연 이벤트 자체와 출연진(lineup: SPRISE·アブソプ·GRINOAH 등)은 그대로 둔다.
     "MERRY POP (GRINOAH · Lumi Prima 외)",
 })
+# 2026-12-30 라운드12 스캔 — 라운드11 junk 14건 재검증에서 안전 제거 12건(이벤트명·회장명·크레딧·안내문 혼입).
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 실제 아이돌 공연이라 유지한다.
+#  · 名称非公開 는 실제 익명 아이돌 그룹(idolwatch 1371 · X @MEISHOHIKOKAI)으로 확인돼 신규 프로필로 편입(이 목록 제외).
+#  · メンバー募集卍(バカは死ぬまでなおらない。) 는 idolwatch 동명 그룹 존재로 보류 — 이 목록에 넣지 않는다.
+ROUND12_NON_TEAM_JUNK = frozenset({
+    "ブラジル料理",
+    "2会場サーキット",
+    "SHIBUYA THE GAME & Star Lounge",
+    "sugarland (AIWO · Axelight · AZ-ON 외)",
+    "一般入場不可",
+    "企画",
+    "MC 鈴野なご実",
+    "ウォーリー木下（演出）",
+    "叶望立夏 주최",
+    "超！Lovely 年末SP",
+    "その他新人モデルも出演予定",
+    "下北沢シャングリラ",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND12_NON_TEAM_JUNK
 
 
 def is_placeholder_team_name(name: str) -> bool:
@@ -9500,6 +9594,10 @@ def main(argv=None) -> int:
 
         auto_doc_text = None
         if auto_report.get("status") == "ok":
+            # 2026-12-30 라운드12 — 자동 수집 스냅샷에도 안내문·정크 출연진(플레이스홀더·정크 12건)이 남지 않게 저장 전에 거른다.
+            # (merge 뒤 공개 산출물 정리와 같은 규칙 — 라이브하우스 월간 페이지 파싱 lineup 은 이 정리를 거치지 않는다.)
+            for _e in auto_events:
+                strip_placeholder_lineup(_e)
             last = max([datetime.date.fromisoformat(e["end"]) for e in curated] + [today])
             mm = month_list(today, last)
             auto_doc = {
