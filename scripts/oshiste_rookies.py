@@ -834,9 +834,21 @@ def _pr_banner_html(anchor_id: str) -> str:
     )
 
 
+def _hero_more_btn_html(is_open: bool = False, cls: str = "hero-board") -> str:
+    """상단 탭 바 '더보기 ▾' 토글 버튼(2026-12-29). 모바일 3×2 그리드의 6번째 칸."""
+    if is_open:
+        return ('<button class="%s hero-more-btn" type="button" aria-expanded="true" aria-controls="hero-meta-more" '
+                'data-ko="접기 ▴" data-ja="閉じる ▴" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" '
+                'data-ko-less="접기 ▴" data-ja-less="閉じる ▴">접기 ▴</button>') % cls
+    return ('<button class="%s hero-more-btn" type="button" aria-expanded="false" aria-controls="hero-meta-more" '
+            'data-ko="더보기 ▾" data-ja="もっと見る ▾" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" '
+            'data-ko-less="접기 ▴" data-ja-less="閉じる ▴">더보기 ▾</button>') % cls
+
+
 def _hero_meta_html(current: str = PAGE_FILE) -> str:
-    # 전 페이지 공통 상단 탭 순서(2026-12-28 승인): 랭킹 → 이달의 신인 → 뉴스 → 기념일 → 주목 TOP 10 → 회장 가이드 → 내 원정
+    # 전 페이지 공통 상단 탭 순서(2026-12-28 승인): 랭킹 → 이달의 신인 → 뉴스 → 기념일 → 무료 → 주목 TOP 10 → 회장 가이드 → 내 원정
     # → 광고·홍보·배너 → 게시판 → 굿즈·체키 주문 → 공동구매 → 오시 게시판 → (맨 끝) 공연 일정
+    # 2026-12-29: 모바일은 앞 5개(핵심) + '더보기' 토글만 3×2 그리드로 보이고, 나머지는 .hero-meta-more 안에서 펼쳐진다.
     links = (
         ("ranking.html", "🏆 랭킹", "🏆 ランキング"),
         (PAGE_FILE, H1_KO, H1_JA),
@@ -857,7 +869,9 @@ def _hero_meta_html(current: str = PAGE_FILE) -> str:
     for href, ko, ja in links:
         cur = ' aria-current="page"' if href == current else ""
         out.append('<a class="hero-board" href="%s"%s %s>%s</a>' % (esc(href), cur, pa(ko, ja), esc(ko)))
-    return "".join(out)
+    core = "".join(out[:5])
+    more = "".join(out[5:])
+    return core + '<span class="hero-meta-more" id="hero-meta-more">' + more + '</span>' + _hero_more_btn_html(False)
 
 
 _FOOTER_LINKS = (
@@ -936,7 +950,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_END -->\n'
@@ -953,6 +967,7 @@ def _head_html(jsonld_script: str) -> str:
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
         '  <script src="assets/home-btn.js?v=20261228a" defer></script>\n'
+        '  <script src="assets/hero-more.js?v=20261229a" defer></script>\n'
         '  <style>\n%s\n  </style>\n'
         '  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">\n'
         '</head>\n'

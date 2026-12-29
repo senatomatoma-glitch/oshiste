@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="찜한 공연을 월간 달력, 일정 겹침 경고, 원정 체크리스트, 캘린더 저장으로 한 번에 관리하는 오시스테 내 원정 플래너.">
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="찜한 공연을 월간 달력, 일정 겹침 경고, 원정 체크리스트, 캘린더 저장으로 한 번에 관리하는 오시스테 내 원정 플래너.">
-  <link rel="stylesheet" href="assets/planner.css?v=20261228a">
+  <link rel="stylesheet" href="assets/planner.css?v=20261229a">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:planner -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/planner.html#webpage","url":"https://oshiste.com/planner.html","name":"오시스테 · 내 원정 플래너","description":"찜한 공연을 월간 달력, 일정 겹침 경고, 원정 체크리스트, 캘린더 저장으로 한 번에 관리하는 오시스테 내 원정 플래너.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/planner.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/planner.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"내 원정 플래너","item":"https://oshiste.com/planner.html"}]}]}</script>
@@ -48,6 +48,7 @@
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
   <script src="assets/home-btn.js?v=20261228a" defer></script>
+  <script src="assets/hero-more.js?v=20261229a" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -63,22 +64,25 @@
         </div>
       </div>
       <p class="hero-sub" data-ko="★ 찜한 공연이 달력에 핑크·민트 점으로 표시되고, 같은 날 겹치면 경고해 줘. 원정 준비물 체크리스트도 공연별로 저장돼!" data-ja="★ お気に入りの公演がカレンダーにピンク・ミントの点で表示され、同じ日にかぶると注意してくれるよ。参戦準備チェックリストも公演ごとに保存される！">★ 찜한 공연이 달력에 핑크·민트 점으로 표시되고, 같은 날 겹치면 경고해 줘. 원정 준비물 체크리스트도 공연별로 저장돼!</p>
-      <div class="hero-meta">
+      <div class="hero-meta" data-more-open="true">
         <span class="hero-badge" id="fav-count">★ 찜 0</span>
         <a class="hero-board" href="ranking.html" data-ko="🏆 랭킹" data-ja="🏆 ランキング">🏆 랭킹</a>
         <a class="hero-board" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
         <a class="hero-board" href="news.html" data-ko="📰 뉴스" data-ja="📰 ニュース">📰 뉴스</a>
         <a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
         <a class="hero-board" href="free-live.html" data-ko="🆓 무료" data-ja="🆓 無銭">🆓 무료</a>
-        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
-        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
-        <a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
-        <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
-        <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
-        <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
-        <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
-        <a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
-        <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a>
+        <span class="hero-meta-more" id="hero-meta-more">
+          <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+          <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+          <a class="hero-board" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+          <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+          <a class="hero-board" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+          <a class="hero-board" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+          <a class="hero-board" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+          <a class="hero-board" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
+          <a class="hero-board" href="idol-stay.html" data-ko="🎤 공연 일정" data-ja="🎤 公演日程">🎤 공연 일정</a>
+        </span>
+        <button class="hero-board hero-more-btn" type="button" aria-expanded="true" aria-controls="hero-meta-more" data-ko="접기 ▴" data-ja="閉じる ▴" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" data-ko-less="접기 ▴" data-ja-less="閉じる ▴">접기 ▴</button>
       </div>
       <div class="share-bar" id="share-bar">
         <button id="share-copy" class="share-btn primary" type="button" data-ko="🔗 내 원정 링크 복사" data-ja="🔗 参戦予定をシェア">🔗 내 원정 링크 복사</button>

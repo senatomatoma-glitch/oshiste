@@ -1470,13 +1470,19 @@
     .hero-tagline { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.10em; color: var(--muted); line-height: 1.2; white-space: nowrap; }
     .hero-right { gap: 6px; }
     .hero-sub { display: none; }
-    /* 🌟 이달의 신인 등 상단 메뉴 칩 — 세로 모바일에서도 한 줄 가로 스와이프 칩 바 (전에는 .hero-meta 가 display:none 이라 통째로 숨었음) */
+    /* 상단 메뉴 칩(2026-12-29) — 모바일은 핵심 5탭 + '더보기' 3×2 그리드, 나머지 탭은 펼침 (전에는 .hero-meta 가 display:none 이라 통째로 숨었음) */
+    .hero-meta-more { display: contents; }
+    .hero-board.hero-more-btn { display: none; }
     @media (max-width: 899.98px) {
-      .hero-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 4px; scrollbar-width: none; min-width: 0; }
-      .hero-meta::-webkit-scrollbar { display: none; }
-      .hero-meta > * { flex: 0 0 auto; white-space: nowrap; }
+      .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 5px 6px; padding: 2px 0 4px; min-width: 0; }
+      .hero-meta > .hero-board { order: 1; justify-content: center; width: 100%; min-width: 0; }
+      .hero-meta > .hero-board.hero-more-btn { order: 2; display: inline-flex; border-style: dashed; background: #FFFFFF; color: var(--accent-strong); cursor: pointer; font-family: inherit; }
+      .hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+      .hero-meta[data-more-open="true"] > .hero-meta-more { display: flex; }
+      .hero-meta > .hero-badge { order: 4; grid-column: 1 / -1; justify-self: start; display: none; min-height: 24px; padding: 2px 8px; font-size: 10px; line-height: 1.2; }
+      .hero-meta[data-more-open="true"] > .hero-badge { display: inline-block; }
+      .hero-meta > .hero-meta-more > * { flex: 0 0 auto; white-space: nowrap; }
       .hero-meta .hero-board { min-height: 28px; height: 28px; padding: 0 10px; font-size: 11px; line-height: 1; }
-      .hero-meta .hero-badge { order: 9; min-height: 24px; padding: 2px 8px; font-size: 10px; line-height: 1.2; }
     }
     .top-board { display: inline-flex; align-items: center; gap: 4px; height: 32px; max-width: 52vw; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--pink); background: var(--pink-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
     .hero-right .lang-btn { min-width: 38px; min-height: 32px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; line-height: 1; }
@@ -2014,6 +2020,7 @@
   </script>
   <script src="assets/ga4-events.js?v=20261227" defer></script>
   <script src="assets/home-btn.js?v=20261228a" defer></script>
+  <script src="assets/hero-more.js?v=20261229a" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -2038,14 +2045,17 @@
         <a class="hero-board" href="news.html" data-ko="📰 뉴스" data-ja="📰 ニュース">📰 뉴스</a>
         <a class="hero-board" href="anniversary.html" data-ko="🎉 기념일" data-ja="🎉 記念日">🎉 기념일</a>
         <a class="hero-board" href="free-live.html" data-ko="🆓 무료" data-ja="🆓 無銭">🆓 무료</a>
-        <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
-        <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
-        <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
-        <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
-        <a class="hero-board hero-board-zero" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
-        <a class="hero-board hero-board-zero" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
-        <a class="hero-board hero-board-zero" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
-        <a class="hero-board hero-board-zero" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
+        <span class="hero-meta-more" id="hero-meta-more">
+          <a class="hero-board" href="top.html" data-ko="🔥 주목 TOP 10" data-ja="🔥 注目TOP10">🔥 주목 TOP 10</a>
+          <a class="hero-board" href="venues.html" data-ko="🏟️ 회장 가이드" data-ja="🏟️ 会場ガイド">🏟️ 회장 가이드</a>
+          <a class="hero-board planner-entry" href="planner.html" data-ko="🗓️ 내 원정" data-ja="🗓️ 参戦予定">🗓️ 내 원정</a>
+          <a class="hero-board" href="ads.html" data-ko="📣 광고·홍보·배너" data-ja="📣 広告・PR・バナー">📣 광고·홍보·배너</a>
+          <a class="hero-board hero-board-zero" href="board.html" data-ko="🎟️ 게시판" data-ja="🎟️ 掲示板">🎟️ 게시판</a>
+          <a class="hero-board hero-board-zero" href="shop.html" data-ko="🛍 굿즈·체키 주문" data-ja="🛍 グッズ・チェキ注文">🛍 굿즈·체키 주문</a>
+          <a class="hero-board hero-board-zero" href="groupbuy.html" data-ko="🎂 공동구매" data-ja="🎂 共同購入">🎂 공동구매</a>
+          <a class="hero-board hero-board-zero" href="oshi-board.html" data-ko="👑 오시 게시판" data-ja="👑 推し掲示板">👑 오시 게시판</a>
+        </span>
+        <button class="hero-board hero-more-btn" type="button" aria-expanded="false" aria-controls="hero-meta-more" data-ko="더보기 ▾" data-ja="もっと見る ▾" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" data-ko-less="접기 ▴" data-ja-less="閉じる ▴">더보기 ▾</button>
       </div>
       <p class="hero-sub">K-POP · 일본 아이돌 · 지하아이돌 · 오시카츠 일정과 에어비앤비 체크인/아웃 날짜를 한 번에!</p>
     </header>

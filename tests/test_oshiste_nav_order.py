@@ -8,7 +8,7 @@
 - KO·JA 모두 같은 순서 · 모든 항목이 data-ko / data-ja 쌍을 가진다
 - 우측 상단 고정 큰 버튼 🎫 티켓 양도·교환 게시판(top-board)은 그대로 유지
 - 생성기(scripts/oshiste_landing.py · scripts/oshiste_rookies.py)와 템플릿도 같은 순서
-- 세로 모바일에서 모든 공개 페이지 상단 탭이 한 줄 가로 스와이프(idol-stay 와 동일)
+- 모바일(≤899.98px): 핵심 5탭 + '더보기' 토글이 3×2 그리드(딱 2줄), 나머지 탭은 .hero-meta-more 안에서 펼침 (2026-12-29)
 """
 import re
 import sys
@@ -42,6 +42,7 @@ HERO_PAGES = [
     "umeda-idol.html", "namba-idol.html", "amemura-beyond.html", "osaka-today.html",
 ]
 LEGACY_NAV_PAGES = ["ads.html", "shop.html", "groupbuy.html", "legal.html"]
+MORE_OPEN_PAGES = ("top.html", "venues.html", "planner.html", "ads.html", "board.html", "shop.html", "groupbuy.html", "oshi-board.html")
 MAIN_PAGES = ("idol-stay.html", "config/idol_stay_template.html")
 CSS_FILES = ("assets/landing.css", "assets/venues.css", "assets/top.css",
              "assets/planner.css", "assets/anniversary.css", "assets/oshi-board.css")
@@ -102,20 +103,100 @@ class NavOrderTests(unittest.TestCase):
         self.assertEqual(hrefs, [h for h, _, _ in ORDER] + ["idol-stay.html"])
         # 생성기 출력 == 체크인된 랜딩 10장 (다른 테스트가 날짜 고정으로 재생성해 비교)
 
-    def test_mobile_horizontal_scroll_tab_bar_on_every_page_css(self):
+    def test_mobile_two_row_grid_css_on_every_page(self):
+        # 2026-12-29: 모바일은 핵심 5탭 + '더보기' 토글 = 3×2 그리드(딱 2줄), 나머지 탭은 .hero-meta-more 에서 펼침
         for css in CSS_FILES:
             text = read(css)
-            self.assertIn(".hero-meta { flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;", text, css)
-            self.assertIn(".hero-meta > * { flex: 0 0 auto; white-space: nowrap; }", text, css)
+            self.assertIn(".hero-meta-more { display: contents; }", text, css)
+            self.assertIn(".hero-board.hero-more-btn { display: none; }", text, css)
+            self.assertIn(".hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));", text, css)
+            self.assertIn(".hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none;", text, css)
+            self.assertIn('.hero-meta[data-more-open="true"] > .hero-meta-more { display: flex; }', text, css)
+            self.assertNotIn(".hero-meta { flex-wrap: nowrap", text, css)
+            self.assertNotIn(".hero-meta::-webkit-scrollbar", text, css)
         # board.html 은 자체 인라인 CSS
         board = read("board.html")
-        self.assertIn(".hero-meta { flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;", board)
-        # 광고·쇼핑·공동구매·법적 표시 페이지의 .nav 도 모바일에서 한 줄 스와이프
+        self.assertIn(".hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));", board)
+        self.assertIn(".hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none;", board)
+        # 광고·쇼핑·공동구매·법적 표시 페이지의 .nav 도 모바일 3×2 그리드
         for name in LEGACY_NAV_PAGES:
-            self.assertIn(".nav { flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;", read(name), name)
-        # idol-stay 는 기존 규칙 유지
+            text = read(name)
+            self.assertIn(".nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));", text, name)
+            self.assertIn(".nav > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none;", text, name)
+        # idol-stay 도 같은 그리드 규칙
         for name in MAIN_PAGES:
-            self.assertIn(".hero-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;", read(name), name)
+            self.assertIn(".hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));", read(name), name)
+            self.assertIn(".hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none;", read(name), name)
+
+    def test_hero_meta_core5_more_span_and_toggle_button(self):
+        """앞 5탭(핵심)은 그리드 칸, 나머지는 .hero-meta-more 안, 바로 뒤에 더보기 토글 버튼(hero-more.js)."""
+        core = [h for h, _, _ in ORDER[:5]]
+        for name in HERO_PAGES:
+            text = read(name)
+            m = re.search(r'<div class="hero-meta"[^>]*>(.*?)</div>', text, re.S)
+            hero = m.group(1)
+            self.assertEqual(len(re.findall(r'class="hero-board hero-more-btn"', hero)), 1, name)
+            self.assertIn('aria-controls="hero-meta-more"', hero, name)
+            before, rest = hero.split('<span class="hero-meta-more" id="hero-meta-more">', 1)
+            more = rest.split("</span>", 1)[0]
+            self.assertEqual(re.findall(r'<a class="hero-board[^"]*" href="([^"]+)"', before), core, name)
+            more_hrefs = re.findall(r'<a class="hero-board[^"]*" href="([^"]+)"', more)
+            want_more = [h for h, _, _ in ORDER[5:]] + ([] if name in MAIN_PAGES else ["idol-stay.html"])
+            self.assertEqual(more_hrefs, want_more, name)
+            # 현재 페이지가 '더보기' 쪽이면 기본 펼침(data-more-open="true") + '접기 ▴' 문구
+            if name in MORE_OPEN_PAGES:
+                self.assertIn('<div class="hero-meta" data-more-open="true">', text, name)
+                self.assertIn('aria-expanded="true"', hero, name)
+            else:
+                self.assertNotIn('data-more-open="true"', hero, name)
+                self.assertIn('aria-expanded="false"', hero, name)
+            for needle in ('data-ko-more="더보기 ▾"', 'data-ja-more="もっと見る ▾"', 'data-ko-less="접기 ▴"', 'data-ja-less="閉じる ▴"'):
+                self.assertIn(needle, hero, (name, needle))
+            self.assertIn('<script src="assets/hero-more.js?v=20261229a" defer></script>', text, name)
+
+    def test_legacy_nav_core5_more_span_and_toggle_button(self):
+        core = [h for h, _, _ in ORDER[:5]]
+        for name in LEGACY_NAV_PAGES:
+            text = read(name)
+            m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', text, re.S)
+            nav = m.group(1)
+            self.assertEqual(len(re.findall(r'class="nav-btn hero-more-btn"', nav)), 1, name)
+            before, rest = nav.split('<span class="hero-meta-more" id="hero-meta-more">', 1)
+            more = rest.split("</span>", 1)[0]
+            self.assertEqual(re.findall(r'<a class="nav-btn[^"]*" href="([^"]+)"', before), core, name)
+            self.assertEqual(re.findall(r'<a class="nav-btn[^"]*" href="([^"]+)"', more),
+                             [h for h, _, _ in ORDER[5:]] + ["idol-stay.html"], name)
+            nav_tag = re.search(r'<nav class="nav"[^>]*>', text).group(0)
+            if name in MORE_OPEN_PAGES:
+                self.assertIn('data-more-open="true"', nav_tag, name)
+                self.assertIn('aria-expanded="true"', nav, name)
+            else:
+                self.assertNotIn('data-more-open="true"', nav_tag, name)
+                self.assertIn('aria-expanded="false"', nav, name)
+            self.assertIn('<script src="assets/hero-more.js?v=20261229a" defer></script>', text, name)
+
+    def test_hero_more_js_exists_and_toggles(self):
+        js = read("assets/hero-more.js")
+        for needle in ("hero-more-btn", "data-more-open", "aria-expanded", "data-ko-less", "data-ja-less", "MutationObserver"):
+            self.assertIn(needle, js, needle)
+        self.assertTrue((ROOT / "assets" / "hero-more.js").is_file())
+
+    def test_generators_emit_more_span_and_toggle(self):
+        import oshiste_rookies as rook
+        import oshiste_free_live as fl
+        import oshiste_landing as landing
+        hero = rook._hero_meta_html()
+        self.assertIn('<span class="hero-meta-more" id="hero-meta-more">', hero)
+        self.assertIn('class="hero-board hero-more-btn"', hero)
+        self.assertIn("assets/landing.css?v=20261229a", read("scripts/oshiste_rookies.py"))
+        self.assertIn("assets/hero-more.js?v=20261229a", read("scripts/oshiste_rookies.py"))
+        self.assertIn("assets/landing.css?v=20261229a", read("scripts/oshiste_free_live.py"))
+        self.assertIn("assets/hero-more.js?v=20261229a", read("scripts/oshiste_free_live.py"))
+        self.assertIn("assets/landing.css?v=20261229a", read("scripts/oshiste_landing.py"))
+        self.assertIn("assets/hero-more.js?v=20261229a", read("scripts/oshiste_landing.py"))
+        self.assertIn('<span class="hero-meta-more" id="hero-meta-more">', read("scripts/oshiste_landing.py"))
+        for name in MAIN_PAGES:
+            self.assertIn("assets/hero-more.js?v=20261229a", read(name), name)
 
 
 if __name__ == "__main__":

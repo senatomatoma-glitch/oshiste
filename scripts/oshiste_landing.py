@@ -26,6 +26,13 @@ OG_IMAGE_JA = BASE_URL + "assets/og-image-ja.png"
 
 # 일본어 전용 진입 페이지(@oshiste_jp 등 일본어 링크용) — <head>·OG/Twitter 전부 일본어, 한글 0건
 JA_ENTRY_FILE = "osaka-today-ja.html"
+
+# 상단 탭 바 '더보기 ▾' 토글 버튼(2026-12-29) — 모바일 3×2 그리드의 6번째 칸 (scripts/oshiste_rookies._hero_more_btn_html 와 같은 문구)
+HERO_MORE_BTN_HTML = (
+    '<button class="hero-board hero-more-btn" type="button" aria-expanded="false" aria-controls="hero-meta-more" '
+    'data-ko="더보기 ▾" data-ja="もっと見る ▾" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" '
+    'data-ko-less="접기 ▴" data-ja-less="閉じる ▴">더보기 ▾</button>'
+)
 JA_ENTRY_TITLE = "推しステ · 今日の大阪アイドル公演日程"
 JA_ENTRY_DESC = "今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
 JA_ENTRY_ALT = "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿"
@@ -806,7 +813,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
         '  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">\n'
         '  <!-- OSHISTE_LANDING_JSONLD_START:%s -->\n'
         '  %s\n'
@@ -824,6 +831,7 @@ def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
         '  <script src="assets/home-btn.js?v=20261228a" defer></script>\n'
+        '  <script src="assets/hero-more.js?v=20261229a" defer></script>\n'
         '</head>\n'
     ) % (
         esc(title), esc(title), esc(desc), OG_IMAGE, OG_ALT, esc(desc), page_url, hreflang, page_url,
@@ -1306,15 +1314,18 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         '      <a class="hero-board" href="news.html" %s>📰 뉴스</a>' % pa("📰 뉴스", "📰 ニュース"),
         '      <a class="hero-board" href="anniversary.html" %s>🎉 기념일</a>' % pa("🎉 기념일", "🎉 記念日"),
         '      <a class="hero-board" href="free-live.html" %s>🆓 무료</a>' % pa("🆓 무료", "🆓 無銭"),
-        '      <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
-        '      <a class="hero-board" href="venues.html" %s>🏟️ 회장 가이드</a>' % pa("🏟️ 회장 가이드", "🏟️ 会場ガイド"),
-        '      <a class="hero-board" href="planner.html" %s>🗓️ 내 원정</a>' % pa("🗓️ 내 원정", "🗓️ 参戦予定"),
-        '      <a class="hero-board" href="ads.html" %s>📣 광고·홍보·배너</a>' % pa("📣 광고·홍보·배너", "📣 広告・PR・バナー"),
-        '      <a class="hero-board" href="board.html" %s>🎟️ 게시판</a>' % pa("🎟️ 게시판", "🎟️ 掲示板"),
-        '      <a class="hero-board" href="shop.html" %s>🛍 굿즈·체키 주문</a>' % pa("🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
-        '      <a class="hero-board" href="groupbuy.html" %s>🎂 공동구매</a>' % pa("🎂 공동구매", "🎂 共同購入"),
-        '      <a class="hero-board" href="oshi-board.html" %s>👑 오시 게시판</a>' % pa("👑 오시 게시판", "👑 推し掲示板"),
-        '      <a class="hero-board" href="idol-stay.html" %s>🎤 공연 일정</a>' % pa("🎤 공연 일정", "🎤 公演日程"),
+        '      <span class="hero-meta-more" id="hero-meta-more">',
+        '        <a class="hero-board" href="top.html" %s>🔥 주목 TOP 10</a>' % pa("🔥 주목 TOP 10", "🔥 注目TOP10"),
+        '        <a class="hero-board" href="venues.html" %s>🏟️ 회장 가이드</a>' % pa("🏟️ 회장 가이드", "🏟️ 会場ガイド"),
+        '        <a class="hero-board" href="planner.html" %s>🗓️ 내 원정</a>' % pa("🗓️ 내 원정", "🗓️ 参戦予定"),
+        '        <a class="hero-board" href="ads.html" %s>📣 광고·홍보·배너</a>' % pa("📣 광고·홍보·배너", "📣 広告・PR・バナー"),
+        '        <a class="hero-board" href="board.html" %s>🎟️ 게시판</a>' % pa("🎟️ 게시판", "🎟️ 掲示板"),
+        '        <a class="hero-board" href="shop.html" %s>🛍 굿즈·체키 주문</a>' % pa("🛍 굿즈·체키 주문", "🛍 グッズ・チェキ注文"),
+        '        <a class="hero-board" href="groupbuy.html" %s>🎂 공동구매</a>' % pa("🎂 공동구매", "🎂 共同購入"),
+        '        <a class="hero-board" href="oshi-board.html" %s>👑 오시 게시판</a>' % pa("👑 오시 게시판", "👑 推し掲示板"),
+        '        <a class="hero-board" href="idol-stay.html" %s>🎤 공연 일정</a>' % pa("🎤 공연 일정", "🎤 公演日程"),
+        '      </span>',
+        '      ' + HERO_MORE_BTN_HTML,
         '    </div>',
         '  </header>',
         '  ' + _nav_html(page["file"]),
@@ -1474,7 +1485,7 @@ def _ja_entry_html(file_name: str, target: str, ko_file: str, title: str, desc: 
         '  <meta name="twitter:image" content="%s">\n'
         '  <meta name="twitter:image:alt" content="%s">\n'
         '  %s\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
         '  <script>\n'
         '    (function () {\n'

@@ -1073,7 +1073,7 @@ class RankingPageTests(unittest.TestCase):
         first = self.head.find("<script src=")
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
-        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261228a">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229a">', self.head)
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228e">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
         self.assertIn('<script src="assets/ranking.js?v=20261228c" defer></script>', self.html)

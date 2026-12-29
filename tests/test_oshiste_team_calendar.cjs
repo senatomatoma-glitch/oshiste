@@ -623,14 +623,16 @@ test('템플릿·생성 페이지·team-card.js 에 팀 필터 안내 바와 팀
   }
 });
 
-test('상단 메뉴 칩(🌟 이달의 신인): 세로 모바일에서도 한 줄 가로 스와이프로 보이고 ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 순서로 앞쪽에 온다', () => {
+test('상단 메뉴 칩(🌟 이달의 신인): 모바일은 핵심 5탭 + 더보기 3×2 그리드(딱 2줄)이고 ① 랭킹 → ② 이달의 신인 → ③ 뉴스 → ④ 기념일 순서로 앞쪽에 온다', () => {
   for (const [name, text] of [['template', TPL], ['idol-stay.html', PAGE]]) {
     // .hero-meta 는 더 이상 display:none 으로 숨기지 않는다 (hero-sub 만 숨김)
     assert.ok(!text.includes('.hero-meta, .hero-sub { display: none; }'), name + ' :: hero-meta 숨김 제거');
     assert.ok(text.includes('.hero-sub { display: none; }'), name + ' :: hero-sub 숨김 유지');
-    // 모바일( <900px ) 가로 스와이프 칩 바 + 데스크톱 flex-wrap 유지
-    assert.ok(text.includes('.hero-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;'), name + ' :: 모바일 한 줄 스와이프');
-    assert.ok(text.includes('.hero-meta > * { flex: 0 0 auto; white-space: nowrap; }'), name);
+    // 모바일( <900px ) 핵심 5탭 + '더보기' 3×2 그리드, 나머지는 .hero-meta-more 펼침 + 데스크톱 flex-wrap 유지
+    assert.ok(text.includes('.hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));'), name + ' :: 모바일 3×2 그리드');
+    assert.ok(text.includes('.hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none;'), name + ' :: 더보기 접힘');
+    assert.ok(text.includes('.hero-meta[data-more-open="true"] > .hero-meta-more { display: flex; }'), name + ' :: 더보기 펼침');
+    assert.ok(text.includes('<button class="hero-board hero-more-btn"'), name + ' :: 더보기 버튼');
     assert.ok(text.includes('.hero-meta .hero-board { min-height: 28px; height: 28px;'), name + ' :: 컴팩트 높이');
     assert.ok(text.includes('@media (max-width: 899.98px) {'), name);
     assert.ok(text.includes('.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }'), name + ' :: 데스크톱 wrap 유지');

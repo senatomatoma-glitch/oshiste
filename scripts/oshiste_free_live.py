@@ -683,7 +683,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261228a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
         '  <!-- OSHISTE_FREE_LIVE_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_FREE_LIVE_JSONLD_END -->\n'
@@ -700,6 +700,7 @@ def _head_html(jsonld_script: str) -> str:
         '  </script>\n'
         '  <script src="assets/ga4-events.js?v=20261227" defer></script>\n'
         '  <script src="assets/home-btn.js?v=20261228a" defer></script>\n'
+        '  <script src="assets/hero-more.js?v=20261229a" defer></script>\n'
         '  <style>\n%s\n  </style>\n'
         '  <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">\n'
         '</head>\n'
@@ -1219,7 +1220,7 @@ def render_ja_stub() -> str:
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image-ja.png">
   <meta name="twitter:image:alt" content="%(og_alt)s">
   <script type="application/ld+json">%(jsonld)s</script>
-  <link rel="stylesheet" href="assets/landing.css?v=20261228a">
+  <link rel="stylesheet" href="assets/landing.css?v=20261229a">
   <script src="assets/lang-detect.js?v=20261226"></script>
   <script>
     (function () {
