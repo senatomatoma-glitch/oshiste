@@ -4225,6 +4225,9 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             except Exception as exc:  # noqa: BLE001 - 갱신 실패는 캐시 그대로 계속
                 td_stat = {"status": "error", "error": type(exc).__name__}
         events, mstats = apply_portal_manual(events, load_portal_manual(), today)
+        # TicketDive 갱신·수동 보강으로 뒤늦게 붙은 이벤트에도 お笑い 전용 회장 가드를 한 번 더 적용한다.
+        events, dropped_owarai_late = drop_owarai_only_venue_events(events)
+        dropped_owarai += dropped_owarai_late
         events, dropped_dup = drop_duplicate_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
