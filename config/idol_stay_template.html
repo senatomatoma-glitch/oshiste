@@ -2021,6 +2021,16 @@
       .btn-ics, .btn-detail, .btn-airbnb, .aff-btn, .btn-ticket { min-height: 36px; height: 36px; }
       .toggles .chip.toggle { min-height: 40px; padding: 6px 8px 6px 9px; }
     }
+    /* 2026-12-29 라운드11 (#113874 세나님 캡처) — 모바일 390px 카드 상단 배지 줄에서 'ℹ️ 詳細' 배지가 혼자
+       둘째 줄로 밀리지 않게 슬림화한다: D-day·분류·지역·🎤 아이돌계·ℹ️ 詳細 5개가 한 줄에 들어간다.
+       칩 간격·여백·글자를 조금 줄이고 카드 우상단 공유·찜 버튼 폭을 34px 로 — 기존 모바일 칩 슬림 톤 유지.
+       데스크톱(>599.98px)은 그대로. (위 44px 터치 타깃 규칙보다 뒤에 와서 이긴다.) */
+    @media (max-width: 599.98px) {
+      .ticket-row-top { gap: 4px; }
+      .tags { gap: 2px; }
+      .dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .auto-pill, .fan-pill, .vbadge, .info-pill, .kw-pill { font-size: 9px; padding: 2.5px 3.5px; }
+      .card-tools .star-btn, .card-tools .share-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+    }
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">

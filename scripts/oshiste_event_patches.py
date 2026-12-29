@@ -183,6 +183,26 @@ EVENT_FIELD_PATCHES = {
         "walkInNoteJa": "当日券 ¥5,500",
         "search": "infinity live presents『astrofes 2027 -osaka-』 心斎橋janus muse soma clapper mapa fokalite krd8 雨模様のソラリス wt☆egret lonlium magmaz no♡af 8°世界が変われば、 ゆるめるモ！ chancemovement 新章 大阪☆春夏秋冬 シンセカイヒーロー aimia 開歌-かいか- 感情線は時をこえて イロハサクラ yuguremi tune time capsule rebel rebel everything is wonder メリーミューズ キューハチパーセント pulsar_climax 天色のメロディー il pleut elevyz squall line polaris sus-tain kamuro lωpara your advisory board プラチナリボン matatabi fille mimi twilight bloom. løisloid わんだふる×ぱにっく paramilia arch angel clancrown be≠can bae<3 ひろいんあっぷでーと 狂鳴-ｷｮｳﾒｲ- リリシック学園 リボンのないぷれぜんと スキトオルアオ aiwo すいーとふりる セツナフロート うぃるめり！ berliner filling wish charlotte",
     },
+    # 2026-12-29 라운드11 (#113874 세나님 캡처) — KEMONO FES -ゆく年くる年- (新宿HEIST) 요금 누락 보강.
+    # 진짜 지하아이돌 공연 → 제외 금지. 공식 TIGET https://tiget.net/events/538168
+    #   「料金：予約￥2300/当日￥2800(各+1D)」· 2026-12-31 OPEN 14:45 / START 15:10.
+    # 포털(idolgenba · portal-idol-cfd078a40c)은 price 가 빈 값이라 카드 料金 줄이 안 떴다 → 공식 확인값으로 고정.
+    # KO 표시는 ja_to_ko 로 만든다: 예약 ¥2,300 / 당일 ¥2,800 (+1D) · JA: 予約 ¥2,300 / 当日 ¥2,800 (+1D).
+    "portal-idol-cfd078a40c": {
+        "price": "予約 ¥2,300 / 当日 ¥2,800 (+1D)",
+        "price_ja": "予約 ¥2,300 / 当日 ¥2,800 (+1D)",
+    },
+    # 2026-12-29 라운드11 (#113874 세나님 캡처) — なんちゃらアイドル主催 2026年～2027年 年越しなんちゃらフェス！ (渋谷La.mama)
+    # 진짜 지하아이돌 주최 공연 → 제외 금지. 포털(TIGET 550190 · portal-tige-ec9d857d76)이 time='공식 스케줄 확인'·openTime/startTime
+    # 없음 → 時間未確認(allday) 로 뜨던 것을 공식 https://www.lamama.net/article/s-20261231-n/ (200) 값으로 고정:
+    #   OPEN/START 20:00/20:30 ※CLOSE 29:00 · TICKET ¥3,000(+D). 요금(¥3,000)은 이미 맞아 그대로 둔다.
+    "portal-tige-ec9d857d76": {
+        "time": "OPEN 20:00 / START 20:30",
+        "timeJa": "OPEN 20:00 / START 20:30",
+        "timeText": "OPEN 20:00 / START 20:30",
+        "openTime": "20:00",
+        "startTime": "20:30",
+    },
 }
 
 

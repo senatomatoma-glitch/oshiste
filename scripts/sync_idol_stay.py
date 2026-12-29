@@ -365,6 +365,173 @@ TEAM_ALIASES.update({
     "末澤誠也": "Aぇ! group",
     "正門良規": "Aぇ! group",
 })
+# 2026-12-29 라운드11 스캔 — 별칭 high 156건(39그룹) + 신규 프로필 의존 별칭 3건.
+#  정본 프로필 aliases 와 같은 값(이중 안전장치 — 수동 별칭이 자동 규칙·자동 별칭보다 우선).
+#   · 櫻坂46 멤버 29명(田村保乃 卒業コンサート 라인업 개인명) → 사쿠라자카46 (櫻坂46)
+#   · Hello! Project 2027 Winter「Crossroads」 30명(ロージークロニクル·Juice=Juice·BEYOOOOONDS·OCHA NORMA) → 각 그룹
+#   · 그룹 주최 공연 라인업의 멤버 개인명(こみっきゅおん!·HzMe·Merry BAD TUNE.·アイドルカレッジ·クマリデパート 등) → 각 그룹
+#   · 표기 변형·괄호 그룹명 일치(脳内パステル·ちょこみんと·ジエメイ·GΛLNØA 등) · 신규 프로필: spinel→つぶつぶ★DOLL · Not Found·by standard→EBiDAN NEXT
+TEAM_ALIASES.update({
+    "上村麗菜": "ロージークロニクル",
+    "吉田姫杷": "ロージークロニクル",
+    "小野田華凜": "ロージークロニクル",
+    "島川波菜": "ロージークロニクル",
+    "村越彩菜": "ロージークロニクル",
+    "松原ユリヤ": "ロージークロニクル",
+    "植村葉純": "ロージークロニクル",
+    "橋田歩果": "ロージークロニクル",
+    "相馬優芽": "ロージークロニクル",
+    "入江里咲": "Juice=Juice",
+    "川嶋美楓": "Juice=Juice",
+    "有澤一華": "Juice=Juice",
+    "林仁愛": "Juice=Juice",
+    "江端妃咲": "Juice=Juice",
+    "石山咲良": "Juice=Juice",
+    "遠藤彩加里": "Juice=Juice",
+    "大坪茉乃": "BEYOOOOONDS",
+    "小島はな": "BEYOOOOONDS",
+    "小林萌花": "BEYOOOOONDS",
+    "平井美葉": "BEYOOOOONDS",
+    "杉山結菜": "BEYOOOOONDS",
+    "江口紗耶": "BEYOOOOONDS",
+    "清野桃々姫": "BEYOOOOONDS",
+    "西田汐里": "BEYOOOOONDS",
+    "中山夏月姫": "OCHA NORMA",
+    "広本瑠璃": "OCHA NORMA",
+    "斉藤円香": "OCHA NORMA",
+    "窪田七海": "OCHA NORMA",
+    "米村姫良々": "OCHA NORMA",
+    "西﨑美空": "OCHA NORMA",
+    "中嶋優月": "사쿠라자카46 (櫻坂46)",
+    "石森璃花": "사쿠라자카46 (櫻坂46)",
+    "大園玲": "사쿠라자카46 (櫻坂46)",
+    "藤吉夏鈴": "사쿠라자카46 (櫻坂46)",
+    "村井優": "사쿠라자카46 (櫻坂46)",
+    "小田倉麗奈": "사쿠라자카46 (櫻坂46)",
+    "中川智尋": "사쿠라자카46 (櫻坂46)",
+    "勝又春": "사쿠라자카46 (櫻坂46)",
+    "遠藤理子(櫻坂46)": "사쿠라자카46 (櫻坂46)",
+    "山下瞳月": "사쿠라자카46 (櫻坂46)",
+    "田村保乃": "사쿠라자카46 (櫻坂46)",
+    "谷口愛季": "사쿠라자카46 (櫻坂46)",
+    "森田ひかる": "사쿠라자카46 (櫻坂46)",
+    "守屋麗奈": "사쿠라자카46 (櫻坂46)",
+    "幸阪茉里乃": "사쿠라자카46 (櫻坂46)",
+    "山川宇衣": "사쿠라자카46 (櫻坂46)",
+    "稲熊ひな": "사쿠라자카46 (櫻坂46)",
+    "山田桃実": "사쿠라자카46 (櫻坂46)",
+    "村山美羽": "사쿠라자카46 (櫻坂46)",
+    "遠藤光莉": "사쿠라자카46 (櫻坂46)",
+    "松本和子(櫻坂46)": "사쿠라자카46 (櫻坂46)",
+    "的野美青": "사쿠라자카46 (櫻坂46)",
+    "浅井恋乃未": "사쿠라자카46 (櫻坂46)",
+    "山﨑天": "사쿠라자카46 (櫻坂46)",
+    "向井純葉": "사쿠라자카46 (櫻坂46)",
+    "大沼晶保": "사쿠라자카46 (櫻坂46)",
+    "佐藤愛桜": "사쿠라자카46 (櫻坂46)",
+    "小島凪紗": "사쿠라자카46 (櫻坂46)",
+    "目黒陽色": "사쿠라자카46 (櫻坂46)",
+    "四宮るな": "こみっきゅおん!",
+    "石浜もも": "こみっきゅおん!",
+    "塩崎なづな": "こみっきゅおん!",
+    "花咲みゆ": "こみっきゅおん!",
+    "松永すみな": "こみっきゅおん!",
+    "月城はるの": "こみっきゅおん!",
+    "三浦翠": "HzMe",
+    "小熊来実": "HzMe",
+    "伊波凛(聖山倫加)": "HzMe",
+    "藤井優衣": "HzMe",
+    "橋本美桜": "HzMe",
+    "早川渚紗": "HzMe",
+    "三倉みく": "Merry BAD TUNE.",
+    "久留あずさ": "Merry BAD TUNE.",
+    "柊木あいな": "Merry BAD TUNE.",
+    "森乃ゆめは": "Merry BAD TUNE.",
+    "星島ゆい": "Merry BAD TUNE.",
+    "平澤芽衣": "THE ORCHESTRA TOKYO",
+    "流川乃莉子": "THE ORCHESTRA TOKYO",
+    "裕木真生": "THE ORCHESTRA TOKYO",
+    "市川ここ": "Lunaria",
+    "新名まひる": "Lunaria",
+    "橘花ひかり": "Lunaria",
+    "穂果ゆな": "Lunaria",
+    "平野七夕": "ラナキュラ",
+    "百瀬あぐり": "ラナキュラ",
+    "藍川さな": "ラナキュラ",
+    "黒木いろ": "ラナキュラ",
+    "あみ乃(三野あみ乃)": "ラナキュラ",
+    "姫乃るか": "myojou",
+    "真希しの": "myojou",
+    "澪奈ゆん": "myojou",
+    "夏木まいか": "玉響storage",
+    "天音ゆき": "玉響storage",
+    "深音れい": "玉響storage",
+    "月読えめ": "玉響storage",
+    "藍澤ゆあ": "玉響storage",
+    "三ツ矢真歩": "アイドルカレッジ",
+    "今野穂乃花": "アイドルカレッジ",
+    "伊藤歌音": "アイドルカレッジ",
+    "峯島叶夢": "アイドルカレッジ",
+    "島田詩音": "アイドルカレッジ",
+    "志賀乃愛": "アイドルカレッジ",
+    "熊里あかり": "アイドルカレッジ",
+    "石塚汐花": "アイドルカレッジ",
+    "若林春来": "アイドルカレッジ",
+    "藤代梨々花": "アイドルカレッジ",
+    "高橋舞夏": "アイドルカレッジ",
+    "菜乙": "おむすびコロコロ",
+    "徳富りん": "Gran☆Ciel",
+    "氷ノ黎": "Gran☆Ciel",
+    "源かんな": "Gran☆Ciel",
+    "悠月れいあ": "ワンダーウィード 天",
+    "東雲しおり": "ワンダーウィード 天",
+    "山根優佳": "天空のシラバス",
+    "貴野萌": "天空のシラバス",
+    "園宮るか": "シークレットシャノワール",
+    "日野美羽": "ケセラブルー",
+    "木乃伊みさと": "ゑんら",
+    "滝口きらら": "ゑんら",
+    "哀原なな": "I to U $CREAMing!!",
+    "有未りん": "I to U $CREAMing!!",
+    "ましましゅろん": "STARNOTE",
+    "播磨かな": "STARNOTE",
+    "星乃あくあ": "STARNOTE",
+    "結愛ゆあ": "STARNOTE",
+    "花瀬みる": "STARNOTE",
+    "七瀬マナ": "クマリデパート",
+    "桃々シオン": "クマリデパート",
+    "楓フウカ": "クマリデパート",
+    "葵ミヅキ": "クマリデパート",
+    "鈴音リン": "クマリデパート",
+    "千浜もあな": "SCRAMBLE SMILE",
+    "あいな(脳内パステル)": "脳内パステル",
+    "あいり(AI♡RARA／脳内パステル)": "脳内パステル",
+    "ことこ(脳内パステル)": "脳内パステル",
+    "なの(脳内パステル)": "脳内パステル",
+    "らら(AI♡RARA／脳内パステル)": "脳内パステル",
+    "りる(脳内パステル)": "脳内パステル",
+    "つき(ちょこみんと)": "ちょこみんと",
+    "まほ(ちょこみんと)": "ちょこみんと",
+    "みりな(ちょこみんと)": "ちょこみんと",
+    "ゆき(ちょこみんと)": "ちょこみんと",
+    "りぼん(ちょこみんと)": "ちょこみんと",
+    "ちょこみんと(mint練習生)": "ちょこみんと",
+    "あんり (キューハチパーセント！)": "キューハチパーセント！",
+    "みのり（unSea）": "unSea",
+    "まあちゃん8歳+虹花まる(ハイシーユース)": "ハイシーユース",
+    "夜那香月": "GΛLNØA",
+    "冬野ななせ": "ジエメイ",
+    "天使茉莉": "MofruRock",
+    "奈波芽生": "HoLo!HaLo!",
+    "小川のの": "ROY Limited GIRLFRIEND",
+    "来栖れんり": "ATLEPY",
+    "口石めぐみ": "マリーメトロノーム*",
+    "八雲りく": "ももいろプロジェクト",
+    "葵ふう": "アキシブproject",
+    "つぶつぶ★DOLL バンドスタイル「spinel」": "つぶつぶ★DOLL",
+    "Not Found": "EBiDAN NEXT",
+    "by standard": "EBiDAN NEXT",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -3159,6 +3326,17 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     "portal-even-b088659b37",   # VIRAL(2026.12.30) (ZEROTOKYO — 올나이트 클럽 DJ 이벤트)
     "portal-tige-638895b2fe",   # 渋谷 パーティースペ | 忘年会Party (2026-12-29 予約制DJバー SWIPE池尻大橋)
     "portal-tige-0f4c06243c",   # ♡♡(すき)しか勝たん！vol.6 - 年末スペシャル - (2026-12-30 クラブ マーキュリー — 踊ってみたイベント)
+    # 2026-12-29 라운드11 (#113874 세나님 캡처) — YEAR END FESTIVAL☆2026-2027「浪漫チック★大暴走!?」 (SHIBUYA DESEO, 2026-12-31).
+    # V계·아트팝 밴드/솔로 15팀(전원 artist)만 출연 — 아이돌 없음 → 공연 자체를 뺀다.
+    # 근거: https://thebenjamin.jp/schedule.php?id=1032 · http://www.deseo.co.jp/schedule/2026-12 (라운드11 스캔 event_drop_candidates).
+    "auto-deseo-0999f1432b",
+    # 2026-12-29 라운드11 스캔 event_drop_candidates 중 안전한 것(FP 0) — 비아이돌 전용 공연 7건.
+    "auto-beyond-58211",        # Core Change!! Docking, Go!! (2027-03-23 アメリカ村BEYOND) — 밴드 4팀(3939GIRLY·SkaPunCelt·Skade·ノーサイド・アウトサイダー)
+    "portal-idol-6c0365eb53",   # 八王子RIPS&MatchVox 年末！八王子わっしょい 第四夜 (2026-12-29 八王子Match Vox) — CELCY·Recca
+    "portal-even-08938dc572",   # 岸谷香感謝祭2027 ～ガチで対バン！4番勝負～ 矢井田瞳×岸谷香/Unlock the girls (2027-02-13 EXシアター六本木)
+    "portal-even-143832a9ae",   # 岸谷香感謝祭2027 和田唱 and HIS BAND×岸谷香/Unlock the girls (2027-02-14 EXシアター六本木)
+    "portal-even-e494b66129",   # 岸谷香感謝祭2027 LINDBERG×岸谷香/Unlock the girls (2027-02-21 なんばHatch)
+    "portal-even-7314e1f22b",   # 岸谷香感謝祭2027 スターダスト☆レビュー×岸谷香/Unlock the girls (2027-02-23 豊洲PIT)
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -5477,6 +5655,54 @@ ROUND10_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND10_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND10_NON_IDOL_ARTIST})
+# 2026-12-29 라운드11 스캔 — 빈 idol 1,122팀 전수 감사에서 비아이돌 확정 고신뢰 249팀 → artist(캐릭터 15팀은 character).
+#  내역(17클러스터): 第77回NHK紅白歌合戦 50 · 第10回ももいろ歌合戦 50 · ECLAT Vol.2 댄스 쇼케이스 59 · GOLD DISC 2027 35 ·
+#   AniRAVE DAY2 15 · MOGRA YEAR END PARTY 2 · COUNTDOWN AKIHABARA 7 · ヘブンバーンズレッド 5th 7 · 劇団TEAM-ODAC 11 ·
+#   Core Change!! 4 · 存在声明 2 · 八王子わっしょい 2 · 岸谷香感謝祭 1 · しりあがり寿presents 1 · シネマダミス 2 ·
+#   프로하ンバーガー巨匠＆사이버凡人 1(なんちゃらフェス 라인업) → 합 249팀.
+#  YEAR END FESTIVAL☆2026-2027「浪漫チック★大暴走!?」 15팀은 이미 artist(추가 전환 0) — 이벤트 자체는 MANUAL_DROP_EVENT_IDS 로 제외.
+#  공연 상세(회장·주최 공식 스케줄·TicketDive·TIGET·공식 사이트·공식 X) 확인 기준 · 랭킹(data/idol_member_followers.json)
+#  팀·멤버 겹침 0(동명 충돌 hold 63건은 전부 제외 — AI·HINA·Rina·hono·AYAKA·Momo·NANAKA·RIKU·RINO·SHiON 등) ·
+#  실제 아이돌 0건(EBiDAN TOKYO·M!LK·DXTEEN·EBiDAN NEXT·ONE LOVE ONE HEART·ピンク・レディー·VIBY·MADAMADA·ROIROM·
+#  스타프라넷·Not Found·by standard·MyM·ex-idol 다수는 전부 high 제외) · KEMONO FES·なんちゃらフェス는 진짜 지하아이돌 공연이라 유지.
+#  · 실제 캐릭터(애니·마스코트·작품명) 15팀은 target_type=character(category null) — ピカチュウ·ちいかわ·くまモン·ルフィ·
+#    パンどろぼう·ポムポムプリン 등 팀 카드가 'キャラクター' 배지만 달게 한다(地下 배지 금지 가드 그대로).
+ROUND11_NON_IDOL_ARTIST = (
+    "野田クリスタル(マヂカルラブリー)", "荒木さくら", "加賀まりこ", "L'Arc〜en〜Ciel", "小室哲哉", "青木遥", "田中誠人", "Vaundy", "T.M.Revolution",
+    "村上宗隆", "三浦璃来", "りくりゅう", "TM NETWORK(TMN)", "若林正恭(オードリー)", "春日俊彰(オードリー)", "モナキ", "鈴木聖美", "さだまさし",
+    "新浜レオン", "寺田心", "中島みゆき", "オードリー", "浜辺美波", "松坂桃李", "豊崎愛生", "朝井リョウ", "角野隼斗",
+    "鈴木雅之", "未唯mie", "朝井彩加", "髙木美帆", "木原龍一", "瀬戸光", "小林旭", "青木マッチョ", "福山雅治",
+    "増田惠子", "玉置浩二", "浅田春奈", "飯塚悟志(東京03)", "伊勢大貴", "エレガント桐生", "オーイシマサヨシ(大石昌良)", "大江裕", "大原櫻子",
+    "かが屋", "氣志團", "しなこ", "ジョー・力一", "東京ホテイソン", "土佐兄弟", "Night Tempo", "仲村宗悟", "野々村真",
+    "花柳糸之社中", "パンダドラゴン", "ヒダノ修一", "一彩", "松崎しげる", "松本明子", "松本梨香", "三山ひろし", "亜咲花",
+    "和泉風花", "関根瞳", "海弓シュリ", "近貞月乃", "髙橋美空", "嶋野花", "上原りさ", "佐藤弘道", "島津亜矢(アヤ・シマヅ)",
+    "スパイシーガーリック", "はいだしょうこ", "ハラミちゃん", "微熱DANJI", "横山だいすけ", "小山璃奈(小山リーナ)", "国松真梨華", "臼井萌音", "ちばひなの",
+    "中村茉稟", "梶川愛美", "本堂環稀", "福田桃芭", "飯島優花", "杏莉", "Ami（Clown・Momo number）", "Fuma sano", "HONOKA",
+    "KAICHI", "MiYu（Momo number他）", "Nayuna", "RION", "Rinku", "Rukia.", "Ryota", "SAM", "SENKA＊千夏",
+    "SHOYA", "SHU", "TAIJU", "TAIKI", "TAKETO", "TAKUMI", "TATSUKING", "TKTR", "Taiga",
+    "Taishi", "Tatsuya", "Towa", "UJI", "YONA", "YU,", "YUKITO", "You-Ya", "Yukari",
+    "ayu", "chihiro", "maimai", "mako", "manami", "mirika", "mocchan", "nagisa", "okamoo",
+    "riko", "rikuto", "tela", "to-ko", "wayz", "けんけんは。", "みなも", "ゆうや", "ゆぱみじは",
+    "ゆーた", "りょーま", "クラモトマユ", "トミー", "ハル", "ユカリ", "一咲永", "大翔", "百琴",
+    "紫苑", "遼", "Alicemetix", "DJ Heero Yuy", "DJ naePi-YO", "GEKIYABA GEKIKAWA GANG", "Hylen / 宇佐美祐二", "K's", "KMNZ",
+    "KMNZ LITA", "KMNZ NERO", "KMNZ TINA", "KOTONOHOUSE", "LAKU", "Mone(OKINI☆PARTY’S from 電音部)", "PSYQUI", "Pa's Lam System", "Renka chan",
+    "Syoronpo.", "Tyrkouaz", "WATARU", "YUC’e", "hara", "phritz", "quoree", "t+pazolite", "yuigot",
+    "あぽろ", "つんこ", "ウ山あまね", "ケンモチヒデフミ", "ハレトキドキ", "ヒラテマリノ", "原口沙輔", "天乃おつげ", "椎乃味醂",
+    "玲音", "Suupeas", "はるぽん", "チバニャン", "ヒゲドライバー", "七海うらら", "三波春香", "咲川ひなの", "春日さくら",
+    "本村玲奈", "櫻川めぐ", "武田雛歩", "百瀬帆南", "絵森彩", "倉知玲鳳", "D.watt/七条レタス(IOSYS)", "高木美佑", "Aoto(REAL AKIBA JUNIORZ)",
+    "Assertive", "Shinnosuke", "VJ SyuN", "ぽにょ皇子", "パルム", "龍(リアルアキバボーイズ)", "前川涼子", "古賀葵", "天海由梨奈",
+    "柿沼洋平(ヘブンバーンズレッドプロデューサー)", "楠木ともり", "田口尚平", "いとう大樹", "河合健太郎", "河下楽", "堺萌香", "春斗(CUBERS)", "山田ジェームス武",
+    "飯塚理恵", "小西啓太", "中太花梨", "坂場明日香", "瀧澤僚太", "3939GIRLY", "SkaPunCelt", "Skade", "ノーサイド・アウトサイダー",
+    "ES-TRUS", "Machinearhythm", "CELCY", "Recca", "Unlock the girls", "Romi-Hari-Club", "春川芽生", "飯田ヒカル", "プロハンバーガー巨匠＆サイバー凡人",
+)
+ROUND11_CHARACTER = (
+    "ピカチュウ", "ちいかわ", "くまモン", "ピーチ姫", "ルフィ", "うさぎ(アニメちいかわ)", "ヨッシー", "キノピオ", "ルイージ",
+    "にせパンどろぼう", "パンどろぼう", "ウマ娘 プリティーダービー(gal’up!)", "ポムポムプリン", "前橋ウィッチーズ", "ヘブンバーンズレッド",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND11_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND11_NON_IDOL_ARTIST})
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND11_CHARACTER})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND11_CHARACTER})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
