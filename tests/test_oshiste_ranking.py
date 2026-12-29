@@ -100,7 +100,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  팀 랭킹 きゅるりんってしてみて 12→13위 · ハイシーユース 372→375위. partialTeams 135 그대로.)
         # (2026-12-29 라운드8 스캔 병합: 신규 프로필 high 3 중 がおがおfluffy 2명 · BABY HEART 4명 = +6 → 7,870 ·
         #  ratio 0.829→0.8283. 팔로워 미수집이라 collected 6,519 · 랭킹 tierCounts 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7870)
+        # (2026-12-29 라운드9: 晴れのち恋 공식 X 근거로 members 7명·memberProfiles 7명 보완 = +5 → 7,875 ·
+        #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7875)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

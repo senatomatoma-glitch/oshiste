@@ -420,8 +420,9 @@ class Round8CleanupTests(unittest.TestCase):
             m = re.search(r"(\d+)人組", p.get("bioJa") or "")
             if m and p.get("members") is not None and len(p["members"]) != int(m.group(1)):
                 bad.append((p["name"], m.group(0), len(p["members"])))
-        # 허용 2건(라운드7 감사 확인): Atelier Palette(3그룹×7명=21명 합산) · 晴れのち恋(7人組이나 확인 멤버 2명만 기재)
-        allowed = {"Atelier Palette", "晴れのち恋"}
+        # 허용 1건(라운드7 감사 확인): Atelier Palette(3그룹×7명=21명 합산).
+        # 晴れのち恋는 라운드9(2026-12-29)에서 members 7명으로 보완돼 이제 불일치 0건 — 허용 목록에서 뺀다.
+        allowed = {"Atelier Palette"}
         self.assertEqual([b for b in bad if b[0] not in allowed], [])
 
     def test_unreferenced_asset_deleted(self):
@@ -467,9 +468,10 @@ class Round8CoverageTests(unittest.TestCase):
         mf = self.mf
         self.assertEqual(mf["counts"]["members"], 6459)
         self.assertEqual(mf["counts"]["collected"], 6519)
-        self.assertEqual(mf["coverage"]["totalMembers"], 7870)
-        self.assertEqual(mf["counts"]["totalMembers"], 7870)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7870.0, 4), places=4)
+        # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
+        self.assertEqual(mf["coverage"]["totalMembers"], 7875)
+        self.assertEqual(mf["counts"]["totalMembers"], 7875)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7875.0, 4), places=4)
         self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
                                             "teamsMajor": 56, "teamsUnderground": 1211})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))

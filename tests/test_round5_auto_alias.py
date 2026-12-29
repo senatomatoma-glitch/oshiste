@@ -226,6 +226,10 @@ class Round5DataRegressionTests(unittest.TestCase):
             "百田夏菜子", "玉井詩織", "佐々木彩夏", "高城れに", "芹澤優", "梅山恋和", "石田晴香", "藤江れいな",
             "暁みゆ（From.リベルナント）", "オープニングアクト：BLUE DAYS CLUB",
             "葉月(色彩RECORDS大阪/82回目の終身刑)", "[Guest] ちっぽけほのか",
+            # 라운드9 승격 7건 — 라운드4 보류 41건(AUTO_ALIAS_R4_HELD) 중 랭킹 members[].team 근거로 수동 승격.
+            # (같은 high 10건 중 나머지 3건 成瀬るな·星奈れい·橘こよい는 이 hold 목록에 없었고, 유일한 출연 공연이
+            #  촬영회 드롭으로 빠지며 팀 행이 사라져 aliasOf 행이 없다. 이 목록은 hold 중 aliasOf 행이 있는 이름만 본다.)
+            "こんちゃん", "たくみん", "ふゆみ", "み～こ", "めあり", "半澤みよこ", "南歩唯",
         ]))
 
     def test_round5_medium_held_promoted_in_round6(self):

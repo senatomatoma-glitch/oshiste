@@ -322,6 +322,33 @@ TEAM_ALIASES.update({
     "葉月(色彩RECORDS大阪/82回目の終身刑)": "82回目の終身刑",
     "[Guest] ちっぽけほのか": "ちっぽけほのか",
 })
+# 2026-12-29 라운드9 스캔 — 별칭 high 10건(랭킹 data/idol_member_followers.json members[].team 으로 소속 확정).
+# R4_HELD 로 자동 승격이 막혀 있던 10건만 수동 승격 — AUTO_ALIAS_R4_HELD 에서 이 10개만 해제한다.
+# 정본 프로필 aliases 와 같은 값(이중 안전장치).
+TEAM_ALIASES.update({
+    "こんちゃん": "MØZU",
+    "たくみん": "diabell",
+    "ふゆみ": "#Luvless",
+    "み～こ": "終幕劇場",
+    "めあり": "ゆるめるモ！",
+    "半澤みよこ": "レプスルプス",
+    "南歩唯": "アイビーの咲く頃に",
+    "成瀬るな": "ステラリオン",
+    "星奈れい": "すてねこキャッツ",
+    "橘こよい": "4次元コンパス",
+})
+# 2026-12-29 라운드9 — 신규 프로필 3그룹(SIR·天神娘·CoCoRo学園)의 멤버 표기 별칭 행 연결.
+TEAM_ALIASES.update({
+    "夢乃ふう(SIR)": "SIR",
+    "安井京香(SIR)": "SIR",
+    "島咲舞(SIR)": "SIR",
+    "星科さや(SIR)": "SIR",
+    "桜ののは(SIR)": "SIR",
+    "相川仁奈(SIR)": "SIR",
+    "高橋しよは(SIR)": "SIR",
+    "野々下璃子(天神娘)": "天神娘",
+    "白鳥さき(CoCoRo学園)": "CoCoRo学園",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -2960,6 +2987,46 @@ def drop_owarai_only_venue_events(events: list):
     return kept, dropped
 
 
+# 비아이돌 전용 회장 기본 제외 가드 (2026-12-29 라운드9) — 사진 촬영 전용 스튜디오.
+# スタジオエコロ(STUDIO ECOLO)에서 열리는 이벤트는 전부 촬영회(グラヴィティ撮影会·RIPGIRLS新年撮影会·全東京写真連盟 水着撮影会)로
+# 라이브 공연이 아니다. 포털(TIGET·TicketDive)이 장르 태그 없이 회장만 넣어도 처음부터 뺀다(재발 방지).
+# dry-run(전체 planner 3,044 + portal 2,857, 2026-12-29): 24건 전부 촬영회, 프로필 보유(커버) 팀 충돌 0건.
+# ⚠ 제목 키워드 "撮影会" 는 절대 가드하지 않는다 — 실제 아이돌 사진회·체키회 제목에도 쓰여 오탐 13건(おちゃメンタル☆パーティー 等) 확인.
+#   순수 촬영회·즉매회·DJ/踊ってみた 이벤트는 정확한 이벤트 ID(MANUAL_DROP_EVENT_IDS)로만 뺀다.
+NON_IDOL_VENUE_KEYWORDS = ("スタジオエコロ", "STUDIO ECOLO")
+
+
+def _non_idol_venue_norm(venue: str) -> str:
+    s = unicodedata.normalize("NFKC", str(venue or "")).lower()
+    return re.sub(r"[\s　・]+", "", s)
+
+
+_NON_IDOL_VENUE_KEYS = tuple(_non_idol_venue_norm(k) for k in NON_IDOL_VENUE_KEYWORDS)
+
+
+def is_non_idol_venue_event(ev: dict) -> bool:
+    """비아이돌 전용 회장(사진 촬영 스튜디오)에서 열리는 공연이면 True (아이돌 공연 아님 — 기본 제외)."""
+    if not isinstance(ev, dict):
+        return False
+    if str(ev.get("cat") or "") == "oshi":      # oshi(아티스트·록페스)는 의도된 분류 — 거르지 않는다
+        return False
+    venue = _non_idol_venue_norm(ev.get("venue") or "")
+    if not venue:
+        return False
+    return any(k in venue for k in _NON_IDOL_VENUE_KEYS)
+
+
+def drop_non_idol_venue_events(events: list):
+    """비아이돌 전용 회장(사진 촬영 스튜디오) 이벤트를 빼고 (남긴 목록, 뺀 수)를 돌려준다."""
+    kept, dropped = [], 0
+    for ev in events or []:
+        if is_non_idol_venue_event(ev):
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
 def livehouse_collection_degraded(auto_report: dict, prev_events: list, events: list) -> bool:
     """라이브하우스 자동 수집이 status=ok 인데도 페이지 절반 이상이 네트워크 오류로 실패해
     수집 결과가 직전 스냅샷보다 줄었으면 True (직전 스냅샷 유지).
@@ -3058,6 +3125,24 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     "portal-live-ad5747323a",   # 第7回「万馬券で一緒に乾杯ライブ」日経新春杯編 (A Talk Club WOOFER) — 경마 예상가·작가·게이닌 토크
     # ※ portal-tige-99612568b0 「音喜利」(2027-01-07 Music Bar LIVEHOLIC 下北沢)는 유지 — 밴드맨·아이돌이
     #    개인 명의로 나오는 혼합 大喜利 라이브라 뺄 수 없다.
+    # 2026-12-29 라운드9 스캔 — 순수 사진 촬영회·즉매회 11건 + 순수 클럽 DJ·踊ってみた 3건(이벤트 ID 정확 일치).
+    #  (회장 가드 NON_IDOL_VENUE_KEYWORDS 는 スタジオエコロ 계열만 잡는다 — 나머지 회장은 아이돌도 써서 ID 로만 뺀다.)
+    # (a) 촬영회 11 — 라이브 공연이 아닌 사진 촬영 세션·즉매회
+    "portal-tick-7edb2b13ab",   # 全東京写真連盟 新春スタジオ水着撮影会（エコロ スカイ） (2027-01-03 STUDIO ECOLO 2F SKY)
+    "portal-tick-fe850c10ab",   # RIPGIRLS新年撮影会2027 (2027-01-09 スタジオエコロ)
+    "portal-tige-044d3b25b9",   # グラヴィティ撮影会_三森みな (2027-01-10 スタジオエコロ)
+    "portal-tige-0a81a5082f",   # グラヴィティ撮影会_小日向ゆめ (2027-01-10 スタジオエコロ)
+    "portal-tige-0f1b2a4d79",   # グラヴィティ撮影会_雨宮いおん (2027-01-10 スタジオエコロ)
+    "portal-tige-317a887ed4",   # グラヴィティ撮影会_細谷要凪 (2027-01-10 スタジオエコロ)
+    "portal-tige-8038640eba",   # グラヴィティ撮影会_月乃りな (2027-01-10 スタジオエコロ)
+    "portal-tige-b9e6e96ae1",   # グラヴィティ撮影会_高本真緒 (2027-01-10 スタジオエコロ)
+    "portal-tige-192ff4a07c",   # Peony撮影会 (2027-01-09 gallery o2)
+    "portal-tige-d883c1815e",   # 2026.最後の撮影会 (2026-12-29 上野駅公園口前ロータリー)
+    "portal-tick-604e6da199",   # フェチフェス33（18禁イベント） (2027-02-11 東京文具共和会館 — 즉매회·퍼포먼스)
+    # (b) 순수 클럽 DJ·踊ってみた 3 — 아이돌 라이브 아님
+    "portal-even-b088659b37",   # VIRAL(2026.12.30) (ZEROTOKYO — 올나이트 클럽 DJ 이벤트)
+    "portal-tige-638895b2fe",   # 渋谷 パーティースペ | 忘年会Party (2026-12-29 予約制DJバー SWIPE池尻大橋)
+    "portal-tige-0f4c06243c",   # ♡♡(すき)しか勝たん！vol.6 - 年末スペシャル - (2026-12-30 クラブ マーキュリー — 踊ってみたイベント)
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -3346,6 +3431,7 @@ def load_auto_events() -> list:
         events = [e for e in (doc.get("events") or []) if isinstance(e, dict) and e.get("id")]
         kept, _ = drop_non_idol_band_events(events)
         kept, _ = drop_owarai_only_venue_events(kept)
+        kept, _ = drop_non_idol_venue_events(kept)
         kept, _ = drop_duplicate_events(kept)
         for e in kept:  # 스냅샷에 남은 안내문 출연진('詳細画像をご確認下さい。' 등)은 공개 산출물에서 뺀다.
             strip_placeholder_lineup(e)
@@ -4219,6 +4305,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
                   if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
         events, dropped_band = drop_non_idol_band_events(events)
         events, dropped_owarai = drop_owarai_only_venue_events(events)
+        events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
         td_stat = None
         td_text = None
         td_cache_path = None
@@ -4246,6 +4333,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         # TicketDive 갱신·수동 보강으로 뒤늦게 붙은 이벤트에도 お笑い 전용 회장 가드를 한 번 더 적용한다.
         events, dropped_owarai_late = drop_owarai_only_venue_events(events)
         dropped_owarai += dropped_owarai_late
+        events, dropped_non_idol_venue_late = drop_non_idol_venue_events(events)
+        dropped_non_idol_venue += dropped_non_idol_venue_late
         events, dropped_dup = drop_duplicate_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
@@ -4254,6 +4343,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             rep["dropped_non_idol_band"] = dropped_band
         if dropped_owarai:
             rep["dropped_owarai_venue"] = dropped_owarai
+        if dropped_non_idol_venue:
+            rep["dropped_non_idol_venue"] = dropped_non_idol_venue
         if dropped_dup:
             rep["dropped_duplicate"] = dropped_dup
         if td_stat is not None:
@@ -4266,7 +4357,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_dup or td_changed or manual_changed:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_dup or td_changed or manual_changed:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -4298,6 +4389,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     events, dropped_owarai = drop_owarai_only_venue_events(events)
     if dropped_owarai:
         report["dropped_owarai_venue"] = dropped_owarai
+    # 비아이돌 전용 회장(사진 촬영 스튜디오) 제외 — 수동 보강·이어받기 뒤 마지막으로 한 번 더 거른다(재발 방지 가드).
+    events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
+    if dropped_non_idol_venue:
+        report["dropped_non_idol_venue"] = dropped_non_idol_venue
     # 중복 쌍 정리 — 같은 규칙을 새 수집 결과에도 마지막으로 적용한다.
     events, dropped_dup = drop_duplicate_events(events)
     if dropped_dup:
@@ -5277,6 +5372,57 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("アルバカーキ")] = "artist"
 # 그중 이미 artist 로 정한 2팀은 랭킹 모달 팀 행이 artist+underground 조합이 되지 않게 category 도 artist 로 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("朝練ガールズ")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("哲誠")] = "artist"
+
+# 2026-12-29 라운드9 스캔 — 빈 idol 850팀 전수 감사에서 비아이돌 확정 212팀 → artist.
+#  내역: 밴드·록·V계 76 · 애니송·성우·캐릭터 37 · 연극·무대·리딩드라마 34 · 촬영회(スタジオエコロ 34−정크1, 기타 5) 38 · 클럽·DJ·踊ってみた 27.
+#  공연 상세(공식·티켓 페이지) 확인 기준 · 랭킹(data/idol_member_followers.json) 겹침 0(팀·멤버 모두) ·
+#  실제 아이돌(EBiDAN TOKYO·ILLIT·HANA·Number_i·Aぇ! group·Hey! Say! JUMP·ACEes·4EVE·BINI·DIALOGUE＋·Lienel·iLOUZ·
+# つぶつぶ★DOLL·S 및 high 제외 6명) 0건 확인.
+#  정크 2건(ROUND9_NON_IDOL_JUNK: '受付：みおり' '特になし')은 사람·팀 이름이 아니라 artist 로 넣지 않는다 —
+#  각각 全東京写真連盟 新春スタジオ水着撮影会(portal-tick-7edb2b13ab)·フェチフェス33(portal-tick-604e6da199) 회장 접수/빈칸 라인업이라
+#  이벤트 드롭으로 팀 행이 사라진다.
+ROUND9_NON_IDOL_ARTIST = (
+    "三森みな", "三田悠貴", "佐野エリカ", "佐野水柚", "南かりん", "司馬わかな", "堀みなみ", "宗像 茜衣（むなかた　あい）", "山田あい", "心心", "春槻 奈々（はるき なな）",
+    "月乃りな", "東かなめ", "松島かのん", "林未珠", "桜木美貴", "橋本梨菜", "櫻 あきの（さくら あきの）", "河路由希子", "湊みそら", "潮崎まりん", "白木聖菜", "白石莉子",
+    "秋田そな", "稲葉　ちひろ（いなば　ちひろ）", "絹笠　奈桜子（きぬがさ　なおこ）", "美神みな", "葉月あや", "谷碧", "野村　ひとみ（のむら　ひとみ）", "雨宮いおん", "須能咲良",
+    "高本真緒", "ばぶみもえ", "ぷっぷちゃん", "冬尻ぼむ", "和泉うれい", "大内真佑花", "中村栄里", "伊地華鈴", "佳倉ななか", "内海里菜", "南名弥", "坂本夏海",
+    "夢望めい", "夢望めい(山乃メイ)", "小椋愛理", "岡本麻李", "岸川佳世", "工藤ひなき", "影山貴広", "新木美優", "日渡美伽", "柴田柚巴", "栗原みさ", "桜木まつり",
+    "梅岡希", "椿あい子(丸山あいこ)", "橋本羽来", "清水大登", "清水聖(@04maria_s)", "百瀬るう", "石井未来", "福岡芽依", "糟谷舞", "織本真綺", "美澄空",
+    "花川怜奈", "里美咲華", "門野翔", "髙宮らん", "鵜飼りんね", "ASH(ASH DA HERO)", "CHiCO", "Dhalsim(ASH DA HERO)", "JELEE",
+    "KATSU(angela)", "Straylight", "atsuko(angela)", "sajou no hana", "sana(37/sajou no hana)",
+    "アイドルマスターシャイニーカラーズ", "シスター・クレア", "北原沙弥香", "坂野愛羽", "大熊和奏", "天沢朱音", "奥村優季", "学園アイドルマスター", "宮野芹", "小宮有紗",
+    "小戸森穂花", "星宮じゅりあ", "朝陽花菜", "水樹あや", "涼ノ瀬葵音", "温泉むすめ", "湯浅かなえ", "瀬古梨愛", "田所あずさ", "石井あみ(歌手)", "綾咲穂音", "花宮初奈",
+    "薮島朱音", "藤野こころ", "角田信朗", "鈴原希実", "鈴木みのり", "青山なぎさ", "9W3R7Y", "DJ 眠眠", "FAIO", "HEAVEN’S GATE CREW",
+    "Hatoto", "MR", "NOIA", "Q -Rabbit", "higma", "icesawder", "usabeni", "いぶてそ", "かもだしょ", "きょりっくあ", "きりん",
+    "しぐりあ/Sigria", "なぎヒナ", "はっぱ/Leaf", "ほり", "もゆる", "凛空", "前髪ぱっつん少年", "松林てろる", "神と和解せよ", "負傷クレア", "重音テト",
+    "長谷川迷子", "-ACT- Sleepless Endorphine", "ADLER゜", "Are Square", "Ba 那オキ）", "COPES", "COPY CRUSADERS",
+    "CRACKS", "Cats Rule The World", "DD5", "DENTAKU", "DUBLE DOOR", "DaNNY", "Dacco", "DiVFlax",
+    "Die!! Oh!! Joe!!", "Drum：Shinya", "EVE OF THE LAIN", "Free Aqua Butterfly", "Have a good age",
+    "In Droves", "Inner rice field (オリジナル)", "Junkie Machine", "Kegoi", "MARY.!!!", "Maxx Xero",
+    "NKG (as ASIAN KUNG-FUGENERATION )", "No Mad", "ODMR", "Orangey", "QUENN RABBIT", "Rakshasa", "SKA FACE",
+    "SPIKE", "Shige-Bitch", "Support Member Guitar：JOHN", "TANGERINE", "THE JAPANESE PRIDE",
+    "THE RABBIT'S FOOT", "THE・五右衛門", "TЯicKY", "UNDEREDGE", "UNFACTION", "Wienners /打⾸獄⾨同好会",
+    "botolph dissidents", "byakko", "craft unit/trailer: prunus dulcis", "flyer: miwa suzuki",
+    "food: harry’s sandwich co. pop-up", "gaizao", "materia.", "shallm", "snow flakes", "tAiki (STOVE ROOM)",
+    "the FꓤAIL", "vj: Namidia", "あけぼし☆りさいくる (LiSA)", "あをいはる", "けいさく&べーやん(SUBLIMINALS)", "すぴか＠弾き語り", "ちびらり",
+    "のろゐみこ", "アノコロイド", "アルル", "ノイロウゼ", "ノーサイド・アウトサウダー", "ハイダンシークドロシー", "ヒルマ弘バンド", "ピノキヲ", "人格ラヂオ （Vo,Gu 悠希",
+    "大祀(天照、Neu:NOIZ)", "定時後ビアタイム (90年代アニソン)", "小川屋", "小川徹（piano）", "最強", "東京、君がいない街", "石井真之",
+)
+ROUND9_NON_IDOL_JUNK = ("受付：みおり", "特になし")
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND9_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND9_NON_IDOL_ARTIST})
+# 2026-12-29 라운드9 — 오분류 정리(YOASOBI·HANA·二宮和也).
+#  · YOASOBI: 포털(紅白歌合戦 라인업)에서 idol·underground 로 떨어진 음악 듀오 → artist.
+#  · HANA: B-RAVE 소속 7인조 걸그룹(ちゃんみな 프로듀스「No No Girls」출신 · 공식 https://hana.b-rave.tokyo/profile/ ·
+#    Wikipedia「HANA (ガールズグループ)」· ソニー・ミュージックレーベルズ 보도자료 2026-08-28 「7人組ガールズグループ」).
+#    oshi 페스티벌(targetType=artist) 라인업 하나 때문에 artist 로 굳어 있었으므로 idol·major 로 정정.
+#  · 二宮和也: 紅白歌合戦 라인업에서 idol·underground 로 떨어졌으나 실제로는 ARASHI 멤버·솔로 가수·배우 — target_type idol 유지,
+#    category 만 major 로 정정(강제 artist 강등하지 않는다).
+TEAM_TARGET_OVERRIDES[_norm_name("YOASOBI")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("YOASOBI")] = "artist"
+TEAM_TARGET_OVERRIDES[_norm_name("HANA")] = "idol"
+TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
+TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "major"
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "photoSource", "photoSourceUrl", "subUnits")
 
@@ -5296,7 +5442,11 @@ ROUND8_PROFILE_ONLY_RANKING_TEAMS = (
     "ぱぁなしぁ", "Hello ∵ Mallo", "限界RABBIT", "SHiroFraiN", "かいじゅうのうた", "patria parade", "Hi-Fi GIRLs PROJECT",
     "リトルシェノン", "衣笠利世",
 )
-PROFILE_ONLY_TEAM_NAMES = ("ゆるっと革命団", "藍色アステリズム", "恋情アークライト") + ROUND8_PROFILE_ONLY_RANKING_TEAMS
+# 2026-12-29 라운드9 — 신규 프로필 3그룹(공식 사이트·공식 X 확인)은 이벤트 라인업에 그룹명 단독 표기가 아직 없어
+# 프로필 전용(idol·eventCount 0) 팀 행으로 포함한다. 멤버 개별 표기 행(○○(SIR) 등)은 별칭 행이 된다.
+ROUND9_NEW_PROFILE_TEAMS = ("SIR", "天神娘", "CoCoRo学園")
+PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
+                           + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
@@ -5528,11 +5678,14 @@ AUTO_ALIAS_SOLO_RISK = frozenset((
 ))
 # 라운드4 보류 41건(held_round4.json) — 수동 확인 전 자동 승격 금지.
 AUTO_ALIAS_R4_HELD = frozenset((
-    "芹澤優", "AI", "ALM", "AiRI", "Ayaka", "HINA", "KIRI", "ReNa", "Rina", "hono", "あむ", "こんちゃん",
-    "たくみん", "ちとせよしの", "ふゆみ", "みう", "みりあ", "み～こ", "めあり", "めい", "ゆら", "佐々木彩夏",
-    "半澤みよこ", "南歩唯", "宇佐木にの", "成瀬るな", "星奈れい", "梅山恋和", "橘こよい", "玉井詩織", "百田夏菜子",
+    "芹澤優", "AI", "ALM", "AiRI", "Ayaka", "HINA", "KIRI", "ReNa", "Rina", "hono", "あむ",
+    "ちとせよしの", "みう", "みりあ", "めい", "ゆら", "佐々木彩夏",
+    "宇佐木にの", "梅山恋和", "玉井詩織", "百田夏菜子",
     "石田晴香", "蓼丸いちれん", "藤江れいな", "陽向なつみ", "高城れに", "ことり", "うな", "ima", "ねこ", "ot",
 ))
+# 2026-12-29 라운드9: R4_HELD 41건 중 별칭 high 10건(こんちゃん·たくみん·ふゆみ·み～こ·めあり·半澤みよこ·南歩唯·
+# 成瀬るな·星奈れい·橘こよい)은 랭킹 members[].team 근거로 수동 별칭(TEAM_ALIASES·프로필 aliases)에 승격해 여기서 해제했다.
+# (라운드8 별칭 8건은 자동 규칙과 무관하게 수동 별칭으로만 처리해 이 목록에 그대로 둔다.)
 # 흔한 일반 명사·호칭 — 동명이인 위험(짧은 이름 가드와 함께 이중 차단).
 AUTO_ALIAS_COMMON_NOUNS = frozenset((
     "ことり", "うな", "ねこ", "もも", "さくら", "あい", "はな", "ゆめ", "こころ", "ひめ", "みかん", "いちご", "すずめ",
@@ -8830,6 +8983,9 @@ def main(argv=None) -> int:
         events, dropped_owarai_venue = drop_owarai_only_venue_events(events)
         if dropped_owarai_venue:
             print("IDOL_OWARAI_VENUE dropped=%d total=%d" % (dropped_owarai_venue, len(events)))
+        events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
+        if dropped_non_idol_venue:
+            print("IDOL_NON_IDOL_VENUE dropped=%d total=%d" % (dropped_non_idol_venue, len(events)))
         events, dropped_manual_ids = drop_duplicate_events(events)
         if dropped_manual_ids:
             print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_manual_ids, len(events)))

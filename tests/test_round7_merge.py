@@ -215,8 +215,9 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["fullTeams"], 1132)
         self.assertEqual(mf["counts"]["members"], 6459)
         self.assertEqual(mf["coverage"]["collected"], 6519)
-        self.assertEqual(mf["coverage"]["totalMembers"], 7870)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7870.0, 4), places=4)
+        # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
+        self.assertEqual(mf["coverage"]["totalMembers"], 7875)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7875.0, 4), places=4)
 
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
@@ -277,11 +278,13 @@ class Round7NewProfilesTests(unittest.TestCase):
         g = self.pby[NORM("GOODNESS")]
         self.assertNotIn("members", g)
         self.assertEqual(g["links"]["x"], "https://x.com/GOODNESS__39")
-        # 晴れのち恋 — 7人組 이지만 확인된 멤버 2명만(memberCount 없음)
+        # 晴れのち恋 — 라운드9(2026-12-29)에서 공식 X @harekoi_info 근거로 7명 명단 보완(기존 확인분 2명만 기재).
+        # (memberCount 는 여전히 넣지 않는다 — 라운드7 규칙.)
         h = self.pby[NORM("晴れのち恋")]
-        self.assertEqual(h["members"], ["久白れん", "陽向れお"])
+        self.assertEqual(h["members"][:2], ["久白れん", "陽向れお"])
+        self.assertEqual(len(h["members"]), 7)
         self.assertNotIn("memberCount", h)
-        self.assertEqual(len(h["memberProfiles"]), 2)
+        self.assertEqual(len(h["memberProfiles"]), 7)
 
 
 class Round7ArtistSplitTests(unittest.TestCase):
