@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T17:01:05+09:00",
+ "generatedAt": "2026-12-29T18:55:36+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,23 +142,22 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 102,
-  "pages_failed": 2,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 852,
-  "kept": 327,
-  "dropped_past": 493,
+  "entries": 864,
+  "kept": 331,
+  "dropped_past": 500,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 31,
   "detail_cached": 136,
   "detail_fetched": 8,
   "detail_failed": 0,
-  "keyword_filtered": 370,
+  "keyword_filtered": 386,
   "skipped": [],
   "errors": [
-   "grit 2026-12 URLError",
-   "goodman 2027-02 URLError"
+   "marz 2027-03 URLError"
   ]
  },
  "events": [
@@ -217,11 +216,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -672,7 +671,7 @@
    "openTime": "11:00",
    "startTime": "11:20",
    "timeText": "",
-   "price": "adv 2,000YEN/door 未定",
+   "price": "adv 2,000YEN/door 3,000YEN",
    "ticketLinks": [
     {
      "label": "TicketDive",
@@ -1159,7 +1158,7 @@
      "labelJa": "チケット販売",
      "labelKo": "티켓 판매",
      "kind": "general",
-     "start": "2026-12-22T22:09+09:00",
+     "start": "2026-12-22T22:10+09:00",
      "end": "",
      "status": ""
     }
@@ -1435,13 +1434,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [
      "ダンス"
     ],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -4902,11 +4901,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -5352,11 +5351,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -7584,6 +7583,7 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-30",
    "ticketSales": [
     {
      "labelJa": "先行抽選",
@@ -7592,9 +7592,17 @@
      "start": "2026-12-21T20:30+09:00",
      "end": "2026-12-24T23:59+09:00",
      "status": "closed"
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T20:00+09:00",
+     "end": "2027-01-07T23:59+09:00",
+     "status": ""
     }
    ],
-   "saleEnd": "2026-12-24T23:59+09:00",
+   "saleEnd": "2027-01-07T23:59+09:00",
    "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
@@ -13143,11 +13151,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -15465,13 +15473,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [
      "ロック"
     ],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -18445,6 +18453,85 @@
    }
   },
   {
+   "id": "auto-goodman-48588",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "goodman",
+   "detailUrl": "https://club.goodman2020.com/events/48588",
+   "artist": "【DAY TIME】水葵綺乃生誕主催 BLUE CORONATION",
+   "tour": "아키하바라 CLUB GOODMAN 공식 스케줄",
+   "venue": "아키하바라 CLUB GOODMAN",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "dateLabel": "2027.2.7(일)",
+   "time": "OPEN 10:30 / START 11:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-07",
+    "checkout": "2027-02-08",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "【day time】水葵綺乃生誕主催 blue coronation 아키하바라 club goodman 아키하바라 tokyo 2027-02-07 水葵綺乃 夢幻に咲く詩 キラナ 一凛 加藤いくみ 織原レイ ゆりざべす air 茉白彩聖",
+   "venueJa": "秋葉原CLUB GOODMAN",
+   "tourJa": "秋葉原CLUB GOODMAN 公式スケジュール",
+   "venueQuery": "秋葉原CLUB GOODMAN",
+   "lineup": [
+    "水葵綺乃",
+    "夢幻に咲く詩",
+    "キラナ",
+    "一凛",
+    "加藤いくみ",
+    "織原レイ",
+    "ゆりざべす",
+    "AiR",
+    "茉白彩聖"
+   ],
+   "openTime": "10:30",
+   "startTime": "11:00",
+   "timeText": "",
+   "price": "前売り¥3000 当日 ¥3500 DD+¥1000 配信チケット¥3000 / 1ドリンク",
+   "ticketLinks": [
+    {
+     "label": "TIGET",
+     "url": "https://tiget.net/events/546821"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-12T12:59+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-12",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥3500",
+   "walkInNoteKo": "당일권 ¥3500",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-heartsplus-c51ed46cd6",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18967,6 +19054,78 @@
    "teamAttrs": {
     "genders": [],
     "categories": [],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-goodman-42413",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "goodman",
+   "detailUrl": "https://club.goodman2020.com/events/42413",
+   "artist": "地底湖 × シドロ喪ドロ ツーマンライブ 「溺葬」",
+   "tour": "아키하바라 CLUB GOODMAN 공식 스케줄",
+   "venue": "아키하바라 CLUB GOODMAN",
+   "start": "2027-02-12",
+   "end": "2027-02-12",
+   "dateLabel": "2027.2.12(금)",
+   "time": "공식 스케줄 확인",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-12",
+    "checkout": "2027-02-13",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "地底湖 × シドロ喪ドロ ツーマンライブ 「溺葬」 아키하바라 club goodman 아키하바라 tokyo 2027-02-12 地底湖 シドロ喪ドロ",
+   "venueJa": "秋葉原CLUB GOODMAN",
+   "tourJa": "秋葉原CLUB GOODMAN 公式スケジュール",
+   "venueQuery": "秋葉原CLUB GOODMAN",
+   "lineup": [
+    "地底湖",
+    "シドロ喪ドロ"
+   ],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "",
+   "price": "前売券(税込) / 当日券(税込)",
+   "ticketLinks": [
+    {
+     "label": "TIGET",
+     "url": "https://tiget.net/events/512288"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-08-05T16:16+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-08-05",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
     "genres": [],
     "targets": [
      "idol"
@@ -19564,6 +19723,63 @@
    }
   },
   {
+   "id": "auto-goodman-48360",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "goodman",
+   "detailUrl": "https://club.goodman2020.com/events/48360",
+   "artist": "NS Fes 2027",
+   "tour": "아키하바라 CLUB GOODMAN 공식 스케줄",
+   "venue": "아키하바라 CLUB GOODMAN",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "dateLabel": "2027.2.19(금)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-19",
+    "checkout": "2027-02-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "ns fes 2027 아키하바라 club goodman 아키하바라 tokyo 2027-02-19 dd5 duble door ヒルマ弘バンド",
+   "venueJa": "秋葉原CLUB GOODMAN",
+   "tourJa": "秋葉原CLUB GOODMAN 公式スケジュール",
+   "venueQuery": "秋葉原CLUB GOODMAN",
+   "lineup": [
+    "DD5",
+    "DUBLE DOOR",
+    "ヒルマ弘バンド"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "前売券(税込) / 当日券(税込) / 1ドリンク",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-heartsnext-323ba06a08",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -20054,6 +20270,58 @@
    ],
    "saleEnd": "2027-01-07T23:59+09:00",
    "walkIn": "unknown",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-goodman-49127",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "goodman",
+   "detailUrl": "https://club.goodman2020.com/events/49127",
+   "artist": "【DAY TIME】 \"Majestic Sky ワンマン\"",
+   "tour": "아키하바라 CLUB GOODMAN 공식 스케줄",
+   "venue": "아키하바라 CLUB GOODMAN",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "dateLabel": "2027.2.28(일)",
+   "time": "OPEN 12:00 / START 12:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-28",
+    "checkout": "2027-03-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "【day time】 \"majestic sky ワンマン\" 아키하바라 club goodman 아키하바라 tokyo 2027-02-28 majestic sky",
+   "venueJa": "秋葉原CLUB GOODMAN",
+   "tourJa": "秋葉原CLUB GOODMAN 公式スケジュール",
+   "venueQuery": "秋葉原CLUB GOODMAN",
+   "lineup": [
+    "Majestic Sky"
+   ],
+   "openTime": "12:00",
+   "startTime": "12:30",
+   "timeText": "",
+   "price": "チケット料金 ￥2,500（1ドリンク込）",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
    "teamAttrs": {
     "genders": [],
     "categories": [
