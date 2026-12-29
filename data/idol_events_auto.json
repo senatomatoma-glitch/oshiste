@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T20:36:11+09:00",
+ "generatedAt": "2026-12-29T21:58:59+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -145,19 +145,19 @@
   "pages_ok": 103,
   "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 865,
-  "kept": 332,
+  "entries": 869,
+  "kept": 336,
   "dropped_past": 500,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 31,
-  "detail_cached": 136,
-  "detail_fetched": 8,
+  "detail_cached": 135,
+  "detail_fetched": 12,
   "detail_failed": 0,
   "keyword_filtered": 388,
   "skipped": [],
   "errors": [
-   "marz 2027-04 URLError"
+   "marz 2027-03 URLError"
   ]
  },
  "events": [
@@ -283,7 +283,7 @@
      "kind": "first",
      "start": "2026-10-30T00:00+09:00",
      "end": "2026-12-29T19:30+09:00",
-     "status": ""
+     "status": "closed"
     }
    ],
    "saleEnd": "2026-12-29T19:30+09:00",
@@ -12191,9 +12191,17 @@
      "start": "2026-12-14T21:00+09:00",
      "end": "2026-12-21T23:59+09:00",
      "status": ""
+    },
+    {
+     "labelJa": "1/14 先着チケット（1部）",
+     "labelKo": "1/14 선착 티켓 (1부)",
+     "kind": "first",
+     "start": "2026-12-28T21:20+09:00",
+     "end": "2027-01-13T23:59+09:00",
+     "status": ""
     }
    ],
-   "saleEnd": "2026-12-21T23:59+09:00",
+   "saleEnd": "2027-01-13T23:59+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥4,000",
    "walkInNoteKo": "당일권 ¥4,000",
@@ -13030,6 +13038,80 @@
      "アイドルロック",
      "かわいい系",
      "王道系"
+    ],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-0a45e39cf0",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "INFINITY LIVE presents『OVERTONE』",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 15:40 / START 16:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "infinity live presents『overtone』 시부야 deseo 시부야 tokyo 2027-01-16 雨模様のソラリス ピューパ!! inspire alma syqsyq ningenkyou 棘-おどろ- luvhz 始発待ちアンダーグラウンド mask of goddess lion net girl",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [
+    "雨模様のソラリス",
+    "ピューパ!!",
+    "INSPIRE",
+    "alma",
+    "syqsyq",
+    "NINGENKYOU",
+    "棘-おどろ-",
+    "LuvHz",
+    "始発待ちアンダーグラウンド",
+    "MASK OF GODDESS",
+    "Lion net girl"
+   ],
+   "openTime": "15:40",
+   "startTime": "16:00",
+   "timeText": "",
+   "price": "adv 2,800YEN/door 3,500YEN",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://t-dv.com/20270116_night"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [
+     "female"
+    ],
+    "categories": [
+     "underground"
+    ],
+    "genres": [
+     "かわいい系",
+     "王道系",
+     "ダンス",
+     "ボーカル"
     ],
     "targets": [
      "idol"
@@ -14256,6 +14338,62 @@
    "ticketLinks": [],
    "goodsPrices": [],
    "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-vijon-58206",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "기타호리에",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "vijon",
+   "detailUrl": "https://vijon.jp/schedule/detail/58206",
+   "artist": "まなみんpresents.【みん祭-MIN FES-】",
+   "tour": "北堀江club vijon 공식 스케줄",
+   "venue": "기타호리에 club vijon",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "dateLabel": "2027.1.19(화)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-19",
+    "checkout": "2027-01-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Nishi-Ward--Osaka--Japan",
+   "search": "まなみんpresents.【みん祭-min fes-】 기타호리에 club vijon 기타호리에 osaka 2027-01-19 ガーベラマフラー pup turtle frog re.ripe chao’s mall",
+   "lineup": [
+    "ガーベラマフラー",
+    "pup",
+    "Turtle Frog",
+    "Re.ripe",
+    "Chao’s Mall"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "ADV/DOOR ￥2500/3000￥別途Drink代￥700",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "ADV/DOOR",
+   "walkInNoteKo": "예매·당일권 있음",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -15735,6 +15873,89 @@
    }
   },
   {
+   "id": "auto-vampkin-50103",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "vampkin",
+   "detailUrl": "https://vampkin.jp/schedule/detail/50103",
+   "artist": "Girls Face in VAMPKIN",
+   "tour": "아사쿠사 VAMPKIN 공식 스케줄",
+   "venue": "아사쿠사 VAMPKIN",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dateLabel": "2027.1.24(일)",
+   "time": "開場：10:00 開演：10:15",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-24",
+    "checkout": "2027-01-25",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "girls face in vampkin 아사쿠사 vampkin 아사쿠사 tokyo 2027-01-24 甘いものには毒がある。 antares prism⭐︎prince wondaria らいあ→ちゅ→ん deartulle lovmore!!! ぱふちゃーじ ときめきのhoneypalette シブヤdominion ara idol lab strawberry featherstar lanan ハイシーユース rainbow_moon tiara palette holo!halo! ツボミシンフォニー 擬人化にゃんた dream pochette 佐々木まゆ girls girls idol project",
+   "venueJa": "浅草VAMPKIN",
+   "tourJa": "浅草VAMPKIN 公式スケジュール",
+   "venueQuery": "浅草VAMPKIN",
+   "lineup": [
+    "甘いものには毒がある。",
+    "antares",
+    "prism⭐︎prince",
+    "WONDARIA",
+    "らいあ→ちゅ→ん",
+    "DearTulle",
+    "LOVMORE!!!",
+    "ぱふちゃーじ",
+    "ときめきのHoneyPalette",
+    "シブヤDOMINION",
+    "ARA IDOL LAB",
+    "STRAWBERRY FEATHERSTAR",
+    "Lanan",
+    "ハイシーユース",
+    "Rainbow_Moon",
+    "Tiara Palette",
+    "HoLo!HaLo!",
+    "ツボミシンフォニー",
+    "擬人化にゃんた",
+    "dream pochette",
+    "佐々木まゆ",
+    "GIRLS GIRLS IDOL PROJECT"
+   ],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "開場：10:00 開演：10:15",
+   "price": "料金：前方4000円 通常2500円 当日+500円 (入場時1ドリンク必須)",
+   "ticketLinks": [
+    {
+     "label": "TIGET",
+     "url": "https://tiget.net/events/550959"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "teamAttrs": {
+    "genders": [
+     "female"
+    ],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-vijon-56036",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -16263,7 +16484,7 @@
    }
   },
   {
-   "id": "auto-clubdrop-57037",
+   "id": "auto-clubdrop-58615",
    "cat": "chika",
    "catLabel": "지하아이돌",
    "region": "osaka",
@@ -16271,7 +16492,7 @@
    "nook": true,
    "auto": true,
    "sourceSite": "clubdrop",
-   "detailUrl": "https://www.clubdrop.jp/schedule/detail/57037",
+   "detailUrl": "https://www.clubdrop.jp/schedule/detail/58615",
    "artist": "存在声明",
    "tour": "アメリカ村 DROP 공식 스케줄",
    "venue": "아메리카무라 DROP",
@@ -16301,8 +16522,8 @@
    "timeText": "",
    "price": "ADV/DOOR ￥3000/￥3500（入場時別途1D代金¥700-必要）",
    "ticketLinks": [],
-   "detailParsed": true,
    "goodsPrices": [],
+   "detailParsed": true,
    "walkIn": "ok",
    "walkInNoteJa": "ADV/DOOR",
    "walkInNoteKo": "예매·당일권 있음",
@@ -19048,6 +19269,87 @@
    "ticketLinks": [],
    "goodsPrices": [],
    "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-vampkin-51005",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "vampkin",
+   "detailUrl": "https://vampkin.jp/schedule/detail/51005",
+   "artist": "Girls Face in VAMPKIN",
+   "tour": "아사쿠사 VAMPKIN 공식 스케줄",
+   "venue": "아사쿠사 VAMPKIN",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "dateLabel": "2027.2.11(목)",
+   "time": "開場：10:00 開演：10:15",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-11",
+    "checkout": "2027-02-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "girls face in vampkin 아사쿠사 vampkin 아사쿠사 tokyo 2027-02-11 blue regret。 bocchi。 yo2la antares tears-ティアーズ- にとくり。 sistersあにま 蓋然性オルトイズム メモワールパルファム ルートプリュフォール irotoridolly first dream 世界逆転宣言 lily's doll ぱふちゃーじ ときめきのhoneypalette lovmore!!! deartulle tiara palette holo!halo! rainbow_moon 擬人化にゃんた",
+   "venueJa": "浅草VAMPKIN",
+   "tourJa": "浅草VAMPKIN 公式スケジュール",
+   "venueQuery": "浅草VAMPKIN",
+   "lineup": [
+    "BLUE REGRET。",
+    "BOCCHI。",
+    "Yo2La",
+    "antares",
+    "TEARS-ティアーズ-",
+    "にとくり。",
+    "Sistersあにま",
+    "蓋然性オルトイズム",
+    "メモワールパルファム",
+    "ルートプリュフォール",
+    "iROTORiDOLLY",
+    "FIRST DREAM",
+    "世界逆転宣言",
+    "Lily's Doll",
+    "ぱふちゃーじ",
+    "ときめきのHoneyPalette",
+    "LOVMORE!!!",
+    "DearTulle",
+    "Tiara Palette",
+    "HoLo!HaLo!",
+    "Rainbow_Moon",
+    "擬人化にゃんた"
+   ],
+   "openTime": "",
+   "startTime": "",
+   "timeText": "開場：10:00 開演：10:15",
+   "price": "料金：前方4000円 通常2500円 当日+500円 (入場時1ドリンク必須)",
+   "ticketLinks": [
+    {
+     "label": "TIGET",
+     "url": "https://tiget.net/events/550962"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
    "teamAttrs": {
     "genders": [],
     "categories": [
