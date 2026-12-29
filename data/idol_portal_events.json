@@ -327,7 +327,7 @@
   },
   "extra_records": 2540,
   "records_total": 4240,
-  "dropped_duplicate": 3,
+  "dropped_duplicate": 4,
   "status": "cached",
   "unique_events": 2858,
   "duplicates_removed": 1236,
@@ -337,18 +337,18 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 9.5,
-  "events_now": 2856,
+  "age_hours": 9.9,
+  "events_now": 2857,
   "ticketdive_refresh": {
    "pages_ok": 141,
    "pages_failed": 0,
-   "records": 1077,
-   "kept": 951,
+   "records": 1078,
+   "kept": 949,
    "status": "collected",
-   "td_added": 5,
+   "td_added": 6,
    "td_patched": 3
   },
-  "dropped_owarai_venue": 6
+  "dropped_owarai_venue": 1
  },
  "events": [
   {
@@ -93535,6 +93535,52 @@
    ]
   },
   {
+   "id": "portal-tick-bc11b132a6",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/20270112_buGG",
+   "artist": "buGG presents「TOP GEAR」",
+   "tour": "출처: TicketDive",
+   "venue": "渋谷近未来会館",
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "dateLabel": "2027.1.12(화)",
+   "time": "OPEN 18:45 / START 19:10",
+   "openTime": "18:45",
+   "startTime": "19:10",
+   "timeText": "OPEN 18:45 / START 19:10",
+   "lineup": [
+    "buGG",
+    "PIAGRIM",
+    "アキストゼネコ"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-12",
+    "checkout": "2027-01-13",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "bugg presents「top gear」 渋谷近未来会館 bugg piagrim アキストゼネコ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/20270112_buGG"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-c1bb47c47d",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -146660,5 +146706,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-29T17:01:05+09:00"
+ "ticketdiveRefreshedAt": "2026-12-29T18:40:35+09:00"
 }
