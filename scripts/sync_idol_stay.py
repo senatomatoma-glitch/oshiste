@@ -352,6 +352,19 @@ TEAM_ALIASES.update({
     "野々下璃子(天神娘)": "天神娘",
     "白鳥さき(CoCoRo学園)": "CoCoRo学園",
 })
+# 2026-12-29 라운드10 스캔 — 별칭 high 7건(표기 차이 2 · 신규 프로필 의존 5).
+# 정본 프로필 aliases 와 같은 값(이중 안전장치·수동 별칭이 자동 규칙보다 우선).
+#  · HANA(B-RAVE所属ガールズグループ) → HANA 는 유키 b7e97104 에서 이미 프로필 aliases·별칭 행(aliasOf HANA)으로 연결돼
+#    있으므로 프로필 aliases 는 중복 추가하지 않고 TEAM_ALIASES 에만 같은 값을 명시한다(이중 안전장치).
+TEAM_ALIASES.update({
+    "感情線は時を越えて": "感情線は時をこえて",
+    "宮原あこ(立花あこ(ex.ひめもすオーケストラ))": "泡沫パーティーズ",
+    "HANA(B-RAVE所属ガールズグループ)": "HANA",
+    "佐野晶哉": "Aぇ! group",
+    "小島健": "Aぇ! group",
+    "末澤誠也": "Aぇ! group",
+    "正門良規": "Aぇ! group",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5438,6 +5451,41 @@ ROUND9_NON_IDOL_ARTIST = (
 ROUND9_NON_IDOL_JUNK = ("受付：みおり", "特になし")
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND9_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND9_NON_IDOL_ARTIST})
+
+# 2026-12-29 라운드10 스캔 — 빈 idol 628팀 전수 감사에서 비아이돌 확정 140팀(52클러스터) → artist.
+#  내역: 밴드·록 60 · 댄스 쇼케이스 22 · 어쿠스틱 12 · 크리에이터(게임 스트리머) 9 · 밴드/DJ 7 · 애니송·성우 7 ·
+#  싱어송라이터 8 · 토크 8 · 아카펠라 3 · 탤런트 2 · 오케스트라 1 · 보컬 유닛 1.
+#  공연 상세(공식 회장 스케줄·TicketDive·TIGET·공식 사이트·공식 X) 확인 기준 · 랭킹(data/idol_member_followers.json)
+#  팀·멤버 겹침 0(동명 충돌 8명은 전원 high 제외 — AI·HINA·hono·Rina·Ayaka·あむ·めい·ゆら·蓼丸いちれん) ·
+#  실제 아이돌(EBiDAN TOKYO·ILLIT·HANA·Number_i·Aぇ! group·Hey! Say! JUMP·ACEes·4EVE·BINI·DIALOGUE＋·Lienel·
+#  iLOUZ·つぶつぶ★DOLL·MAX) 0건 확인. 잡종 라이브하우스가 많아 회장 가드 대신 팀 단위 artist 오버라이드만 적용한다.
+ROUND10_NON_IDOL_ARTIST = (
+    "777Lee", "Aiha", "Ami（Momo number他）", "Coney", "IRoHA(AGELESS他）", "KINARI", "Ka_chan", "MIZUKI", "Mio", "NAJU", "Ricky", "ShiNJu",
+    "ami（FEALESS他）", "cohane", "harama", "iroha(ami×MIO×iroha他）", "saaya", "shi-h⭐︎", "レナ", "咲綺", "市川珠葵", "泉里晏", "RURI", "うさたん", "じんとに【ジントニックの隠れ家】",
+    "ぴょん", "ゆきドラ", "りなてぃ（天音利梛）", "サイちゃんネル", "サワコ", "砂利ボーイ", "HIPLIN & Unruly BE", "Kamachu(DENIMS)", "MASIB", "MOTTY(Zeela)", "N4TURALKILLERS",
+    "ajiheng", "ザストロングパンタロンX", "シュガーズ", "限界突破♡らぶ電波（立命館大学 Clef）", "鳶尾海（関西大学 Brooklyn304）", "ClubGalaxyProject", "Ots_ma_Q", "あこまく（仮）",
+    "ずっとマクロスでいいのに。", "娘々飯店大塚店", "銀河クジラ7号", "闇キュルル！", "Stage-Flight", "mosh dive", "MazeWalker", "Beyond of the Garden", "GTK GROOVE LABO",
+    "SAMURAI HEAD", "玉野莉音。", "アゴノス", "モノノケノノモ", "あらいやかしこ", "KNOTS BAND", "Gum Girl", "jasui vision", "ロマネスク実験", "HEART RATE QUEEN", "ドナーノンシュガー",
+    "夜が明ければ", "HEP BURN", "PHOEBE", "Yokai Village", "シドロ喪ドロ", "地底湖", "Majestic Sky", "Hiyu", "Soier", "YOMOSUGARA (acoustic)", "落成書",
+    "Phantom Style", "ender:tic", "令和黎明期", "成田童夢", "遠山大輔(グランジ)", "ichigo(岸田教団&THE明星ロケッツ)", "上杉真央(mAO)", "霧島若歌", "そのた(SONOTA)", "吉田凜音(RINNEEE)",
+    "堀越せな", "長谷川玲奈", "大浦康平", "白噛ましゅー", "神谷玲", "竹之下拓哉", "AC!U GROMOV CHIMAIRA", "Tokyoかけひき俱楽部", "オフィスカジュアルズ", "Emanone", "Nothing Neverminds",
+    "Qoonelu FOOD: 高山クオリティー", "ORBIT", "岡田治郎", "樋口素之助", "CRAYON YUCHI", "KING RYO", "NAOMICHI", "NEVER FADE", "ミスエルバンド", "ammo", "the奥歯's",
+    "telesquall", "くらし FOOD: Handies 高山クオリティー", "ぁみ(ありがとう)", "田中俊行", "マツタケワークス", "怪人二十面奏", "中西豪", "松澤由実(松澤由美)", "山口タイト", "渡辺“kagome”佑輔",
+    "DOG inThePWO", "Dragon Pony", "NRQ", "OLEDICKFOGGY", "mekakushe", "おおきあさみ", "カノエラナ【あにまるぐみ】", "ハリケーンミキサー", "パシフィック フィルハーモニア東京",
+    "モリナオフミ（フラチナリズム）", "原口誠", "植田健一 原口誠", "Hama(Psalm)", "伊沢ビンコウ", "PANA", "藤田ユウキ(バンビーノ)", "Calls Name Again", "ELISE", "HIKKA", "メイ・シモネス",
+    "ASOBI同盟", "ちょまど", "ジョニーヘンドリクス",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND10_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND10_NON_IDOL_ARTIST})
+# 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
+#  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
+#  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
+#  · ヤバイTシャツ屋さん·King Gnu·キタニタツヤ·かりゆし58·ゆず·稲葉浩志 = artist(가수·밴드)
+#  · 森口博子 = character(ANISAMA FUKUOKA 2027 애니송 페스) → category null(FLOW·鈴木このみ 등 다른 애니송 캐릭터 팀과 동일)
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
+    "ヤバイTシャツ屋さん", "King Gnu", "キタニタツヤ", "かりゆし58", "ゆず", "稲葉浩志",
+)})
+TEAM_CATEGORY_OVERRIDES[_norm_name("森口博子")] = None
 # 2026-12-29 라운드9 — 오분류 정리(YOASOBI·HANA·二宮和也).
 #  · YOASOBI: 포털(紅白歌合戦 라인업)에서 idol·underground 로 떨어진 음악 듀오 → artist.
 #  · HANA: B-RAVE 소속 7인조 걸그룹(ちゃんみな 프로듀스「No No Girls」출신 · 공식 https://hana.b-rave.tokyo/profile/ ·
@@ -5472,8 +5520,12 @@ ROUND8_PROFILE_ONLY_RANKING_TEAMS = (
 # 2026-12-29 라운드9 — 신규 프로필 3그룹(공식 사이트·공식 X 확인)은 이벤트 라인업에 그룹명 단독 표기가 아직 없어
 # 프로필 전용(idol·eventCount 0) 팀 행으로 포함한다. 멤버 개별 표기 행(○○(SIR) 등)은 별칭 행이 된다.
 ROUND9_NEW_PROFILE_TEAMS = ("SIR", "天神娘", "CoCoRo学園")
+# 2026-12-29 라운드10 — 유키 b7e97104 보존: 椿あやね(솔로) 프로필은 2026-12-30 秋葉原SinfoniA 공연(LivePocket) 이벤트가
+# 자동싱크 갱신에서 빠져 팀 행이 사라졌다 → 프로필 전용 팀 행(eventCount 0)으로 남겨 프로필·멤버·링크 보존.
+ROUND10_KEEP_PROFILE_TEAMS = ("椿あやね",)
 PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
-                           + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS)
+                           + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
+                           + ROUND10_KEEP_PROFILE_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 

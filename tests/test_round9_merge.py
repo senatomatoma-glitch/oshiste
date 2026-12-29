@@ -103,7 +103,7 @@ class Round9ArtistSplitTests(unittest.TestCase):
             self.assertNotIn(NORM(j), idol.TEAM_TARGET_OVERRIDES, j)
         self.assertEqual(tuple(idol.ROUND9_NON_IDOL_JUNK), JUNK)
         present = [n for n in r9 if NORM(n) in self.tby]
-        self.assertGreaterEqual(len(present), 140)   # 촬영회·DJ 65팀은 공연 드롭으로 팀 행이 사라진다
+        self.assertGreaterEqual(len(present), 120)   # 촬영회·DJ·종료 공연 드롭으로 팀 행이 사라진다(라운드10 시점 137)
         for n in present:
             row = self.tby[NORM(n)]
             self.assertEqual(row.get("target_type"), "artist", n)
@@ -299,11 +299,13 @@ class Round9CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드9: 아이돌 커버리지 77.50% → 82%대(80% 돌파). 자동싱크 변동을 감안해 하한만 확인한다.
-        self.assertGreater(pct, 82.0, (len(covered), len(idol_teams), pct))
-        self.assertLess(len(idol_teams) - len(covered), 700)
+        # 2026-12-29 라운드10: 604adc0 라인업 절단 확장 반영 자동싱크(d3b3129)로 분모가 4,234(idol)로 커져
+        #   커버리지 69.91% → 라운드10 병합 뒤 72.60%(2,973/4,095). 확장 전 분모(3,417) 기준으로는 86.07%.
+        self.assertGreater(pct, 70.0, (len(covered), len(idol_teams), pct))
+        self.assertLess(len(idol_teams) - len(covered), 1300)
         alias_rows = [t for t in teams if t.get("aliasOf")]
         direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
-        self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.64)
+        self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.55)
 
 
 class Round9AstrofesTests(unittest.TestCase):

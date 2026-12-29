@@ -404,10 +404,12 @@ class FreeLivePatchDeterminismTests(unittest.TestCase):
     def test_raw_price_index_applies_official_patch_without_mutating_source(self):
         portal = load_json("data/idol_portal_events.json")["events"]
         raw = next(e for e in portal if e.get("id") == self.PATCHED_ID)
-        self.assertEqual(raw.get("price") or "", "")  # 체크인 원본은 보강 전
+        # 2026-12-29 라운드10(604adc0 전 포털 가격 자동 추출): TicketDive 상세 캐시 가격이 원본 이벤트에도 채워졌다 —
+        #   예전처럼 빈 값이 아니라 자동 추출 최저가 ¥2,000 이 들어 있다(공식 확인 패치가 이 위에 적용).
+        self.assertEqual(raw.get("price") or "", "¥2,000")
         idx = fl.raw_price_index([], [], [raw])
         self.assertEqual(idx[self.PATCHED_ID]["price_ja"], "優先 ¥2,000（+1D） / 一般 ¥0（+2D）")
-        self.assertEqual(raw.get("price") or "", "")  # 원본 dict 는 그대로
+        self.assertEqual(raw.get("price") or "", "¥2,000")  # 원본 dict 는 그대로
 
     def test_patched_free_event_is_included_identically_to_sync_path(self):
         doc = load_json("data/idol_free_lives.json")

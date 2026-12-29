@@ -71,9 +71,11 @@ class Round4MergeTests(unittest.TestCase):
     def test_non_idol_conservative_exclusions_kept_idol(self):
         # 2026-12-29 라운드5 스캔 재확인으로 artist 확정 4팀(人人オピトピア·イロムク·ハタガヤシロメ·センチネル)은
         #   비아이돌 22팀 분리에 포함됐다 — 나머지 12팀은 그대로 idol 유지.
+        # 2026-12-29 라운드10 — Mio 는 ECLAT Vol.2 / BUZZ JAM 댄스 쇼케이스 출연 댄서로 확인돼 artist 로 확정(ROUND10_NON_IDOL_ARTIST).
+        self.assertIn(NORM("Mio"), {NORM(x) for x in idol.ROUND10_NON_IDOL_ARTIST})
         for n in ("スウィーティ！", "グラビティ",
                   "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
-                  "momoca", "Mio", "Shun", "北林楓"):
+                  "momoca", "Shun", "北林楓"):
             k = NORM(n)
             self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
             t = self.teams.get(k)
