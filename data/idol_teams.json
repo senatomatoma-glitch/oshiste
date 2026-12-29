@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T20:36:11+09:00",
+ "generatedAt": "2026-12-29T21:32:13+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 4522,
   "gender": {
-   "male": 37,
-   "female": 95,
+   "male": 38,
+   "female": 96,
    "mixed": 0,
-   "null": 4390
+   "null": 4388
   },
   "category": {
    "underground": 3182,
@@ -46407,7 +46407,7 @@
   },
   {
    "name": "HANA",
-   "gender": null,
+   "gender": "female",
    "category": "major",
    "genres": [],
    "target_type": "idol",
@@ -46415,7 +46415,93 @@
     "curated"
    ],
    "eventCount": 6,
-   "evidence": ""
+   "evidence": "2026-12-29 유키 1/4 조회 전 보완 — 공식 사이트 https://hana.b-rave.tokyo/profile/ (BMSG × CHANMINA GIRLS GROUP AUDITION PROJECT 2024“No No Girls”から誕生 · CHIKA, NAOKO, JISOO, YURI, MOMOKA, KOHARU, MAHINA 7名) · 공식 X @HANA__BRAVE https://x.com/HANA__BRAVE (HANA Official X / CHIKA, NAOKO, JISOO, YURI, MOMOKA, KOHARU, MAHINA · fxtwitter 581,556 팔로워 확인) · 공식 YouTube/Instagram/TikTok 링크는 공식 사이트 푸터 링크 · 홍백 라인업 표기 'HANA(B-RAVE所属ガールズグループ)'는 별칭으로 연결. 멤버 개인 X는 공식 X가 2026-08-03 「メンバー個人のX公式アカウントは存在しない」와 유사 계정 주의를 밝혀 xUrl을 넣지 않음(추측 금지). 사진은 공식 사이트 그룹·멤버 이미지.",
+   "photo": "assets/teams/hana.webp",
+   "bio": "BMSG와 챤미나가 함께한 오디션 ‘No No Girls’에서 탄생한 7인조 걸그룹. CHIKA·NAOKO·JISOO·YURI·MOMOKA·KOHARU·MAHINA.",
+   "bioJa": "BMSG×CHANMINA GIRLS GROUP AUDITION PROJECT 2024“No No Girls”から誕生した、CHIKA・NAOKO・JISOO・YURI・MOMOKA・KOHARU・MAHINAの7人組ガールズグループ。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "CHIKA",
+    "NAOKO",
+    "JISOO",
+    "YURI",
+    "MOMOKA",
+    "KOHARU",
+    "MAHINA"
+   ],
+   "links": {
+    "x": "https://x.com/HANA__BRAVE",
+    "official": "https://hana.b-rave.tokyo/",
+    "youtube": "https://www.youtube.com/@HANA_BRAVE_Official",
+    "instagram": "https://www.instagram.com/hana_brave_official/",
+    "tiktok": "https://www.tiktok.com/@hana_brave_official"
+   },
+   "memberProfiles": [
+    {
+     "name": "CHIKA",
+     "nameKo": "치카",
+     "photo": "assets/teams/hana-m1.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/CHIKA-1024x1024.jpeg"
+    },
+    {
+     "name": "NAOKO",
+     "nameKo": "나오코",
+     "photo": "assets/teams/hana-m2.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/NAOKO-1024x1024.jpeg"
+    },
+    {
+     "name": "JISOO",
+     "nameKo": "지수",
+     "photo": "assets/teams/hana-m3.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/JISOO2-1024x1024.jpg"
+    },
+    {
+     "name": "YURI",
+     "nameKo": "유리",
+     "photo": "assets/teams/hana-m4.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/YURI-1024x1024.jpeg"
+    },
+    {
+     "name": "MOMOKA",
+     "nameKo": "모모카",
+     "photo": "assets/teams/hana-m5.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/MOMOKA-1024x1024.jpeg"
+    },
+    {
+     "name": "KOHARU",
+     "nameKo": "코하루",
+     "photo": "assets/teams/hana-m6.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/KOHARU-1024x1024.jpeg"
+    },
+    {
+     "name": "MAHINA",
+     "nameKo": "마히나",
+     "photo": "assets/teams/hana-m7.webp",
+     "photoSource": "official_site",
+     "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/MAHINA-1024x1024.jpeg"
+    }
+   ],
+   "aliases": [
+    "HANA(B-RAVE所属ガールズグループ)"
+   ],
+   "photoSource": "official_site",
+   "photoSourceUrl": "https://hana.b-rave.tokyo/wp/wp-content/uploads/2026/10/HANA_Artisit_Photo_0828_squ_S.jpg",
+   "membersKo": [
+    "치카",
+    "나오코",
+    "지수",
+    "유리",
+    "모모카",
+    "코하루",
+    "마히나"
+   ]
   },
   {
    "name": "HOT DOG CAT",
@@ -115640,7 +115726,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 유키 1/4 조회 전 보완 — 공식 사이트 https://hana.b-rave.tokyo/profile/ (BMSG × CHANMINA GIRLS GROUP AUDITION PROJECT 2024“No No Girls”から誕生 · CHIKA, NAOKO, JISOO, YURI, MOMOKA, KOHARU, MAHINA 7名) · 공식 X @HANA__BRAVE https://x.com/HANA__BRAVE (HANA Official X / CHIKA, NAOKO, JISOO, YURI, MOMOKA, KOHARU, MAHINA · fxtwitter 581,556 팔로워 확인) · 공식 YouTube/Instagram/TikTok 링크는 공식 사이트 푸터 링크 · 홍백 라인업 표기 'HANA(B-RAVE所属ガールズグループ)'는 별칭으로 연결. 멤버 개인 X는 공식 X가 2026-08-03 「メンバー個人のX公式アカウントは存在しない」와 유사 계정 주의를 밝혀 xUrl을 넣지 않음(추측 금지). 사진은 공식 사이트 그룹·멤버 이미지.",
+   "aliasOf": "HANA",
    "nameKo": "HANA(B-RAVE토코로조쿠걸즈그룹)"
   },
   {
@@ -137422,7 +137509,7 @@
   },
   {
    "name": "二宮和也",
-   "gender": null,
+   "gender": "male",
    "category": "major",
    "genres": [],
    "target_type": "idol",
@@ -137430,8 +137517,36 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "니노미야와야"
+   "evidence": "2026-12-29 유키 1/4 조회 전 보완 — オフィスにの 공식 사이트 https://office-nino.co.jp/ (Artist 二宮和也 · 東京都出身 | 1983年6月17日生まれ | 血液型A型) · 아티스트 페이지 https://office-nino.co.jp/s/nino/artist/kazunarininomiya · 공식 X @nino_honmono (office-nino.co.jp 공식 X 링크 · fxtwitter 확인: 이름 二宮和也 · 2,966,782 팔로워 · 웹사이트 office-nino.co.jp) · 공식 Instagram @officenino (office-nino.co.jp 공식 링크). 사진은 공식 X 아바타.",
+   "photo": "assets/teams/ninomiya-kazunari.webp",
+   "bio": "도쿄도 출신의 가수·배우. 오피스니노 소속 솔로 아티스트.",
+   "bioJa": "二宮和也（にのみや かずなり）は東京都出身の歌手・俳優。株式会社オフィスにの所属。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "二宮和也"
+   ],
+   "links": {
+    "x": "https://x.com/nino_honmono",
+    "official": "https://office-nino.co.jp/",
+    "instagram": "https://www.instagram.com/officenino/"
+   },
+   "memberProfiles": [
+    {
+     "name": "二宮和也",
+     "nameKo": "니노미야 카즈나리",
+     "photo": "assets/teams/ninomiya-kazunari-m1.webp",
+     "xUrl": "https://x.com/nino_honmono",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://pbs.twimg.com/profile_images/1762358175653937152/cKI7-wkI_400x400.jpg"
+    }
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/nino_honmono",
+   "nameKo": "니노미야와야",
+   "membersKo": [
+    "니노미야 카즈나리"
+   ]
   },
   {
    "name": "井上ふわり",
@@ -139634,7 +139749,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "유메노후우(SIR)"
   },
@@ -140901,7 +141016,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "안이쿄카오리(SIR)"
   },
@@ -142058,7 +142173,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "시마사키마이(SIR)"
   },
@@ -143543,7 +143658,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "호시카사야(SIR)"
   },
@@ -143674,7 +143789,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드7 스캔 — OTOTOY 아티스트 페이지 https://ototoy.jp/_/default/a/1698847 · 공식 X https://x.com/harekoi_info · X @harekoi_info(1.8K) · 7人組 · 2025-01 개설 · TuneCore アルバム ファンタジアム(2026-12-16). · 2026-12-29 라운드9: bioJa 「7人組」와 members 2명 불일치 정정 — 공식 X @harekoi_info 프로필 문구 「7人組メンズアイドルグループ」· 2026-12-17 라인업 트윗 7명(れん·らす·れお·そうき·みなと·すなお·そら) · 12-27 現場回し特典 「橘颯祈」「一ノ瀬みなと」 · jpop-idol.live 명단(らす·れん·れお·そうき·みなと·天翔そら·山本すなお) 확인 → members 7명·membersKo·memberProfiles 보완. 天翔そら 2027-02 졸업 예정(12-17 れん @ren_harekoi 트윗).",
+   "evidence": "2026-12-29 라운드7 스캔 — OTOTOY 아티스트 페이지 https://ototoy.jp/_/default/a/1698847 · 공식 X https://x.com/harekoi_info · X @harekoi_info(1.8K) · 7人組 · 2025-01 개설 · TuneCore アルバム ファンタジアム(2026-12-16). · 2026-12-29 라운드9: bioJa 「7人組」와 members 2명 불일치 정정 — 공식 X @harekoi_info 프로필 문구 「7人組メンズアイドルグループ」· 2026-12-17 라인업 트윗 7명(れん·らす·れお·そうき·みなと·すなお·そら) · 12-27 現場回し特典 「橘颯祈」「一ノ瀬みなと」 · jpop-idol.live 명단(らす·れん·れお·そうき·みなと·天翔そら·山本すなお) 확인 → members 7명·membersKo·memberProfiles 보완. 天翔そら 2027-02 졸업 예정(12-17 れん @ren_harekoi 트윗). · 2026-12-29 유키 1/4 조회 전 보완: 나머지 5명 개인 X 확인·추가 — らす @rasu_harekoi(프로필 '@harekoi_info みどり'), 橘颯祈 @soki_harekoi(프로필 '晴れのち恋(@harekoi_info) ピンク色'), 一ノ瀬みなと @minato_harekoi(프로필 '@harekoi_info .水色'), 山本すなお @sunao_harekoi(프로필 '晴れのち恋（@harekoi_info）紫バイオレット担当'), 天翔そら @sora_harekoi(프로필 '晴れのち恋 (@harekoi_info) 赤色担当') — fxtwitter/xitter.cf 프로필 문구로 본인 확인. 7명 전원 memberProfiles 사진(본인 X 아바타 300×300 webp) 보강(久白れん·陽向れお 포함).",
    "photo": "assets/teams/t3c8e77cc.webp",
    "bioJa": "晴れのち恋（はれのちこい）は7人組メンズアイドルグループ。久白れん・陽向れお・らす・橘颯祈・一ノ瀬みなと・山本すなお・天翔そらの7人組。",
    "members": [
@@ -143693,32 +143808,58 @@
     {
      "name": "久白れん",
      "nameKo": "큐시로렌",
-     "xUrl": "https://x.com/ren_harekoi"
+     "photo": "assets/teams/t3c8e77cc-m1.webp",
+     "xUrl": "https://x.com/ren_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/ren_harekoi"
     },
     {
      "name": "陽向れお",
      "nameKo": "요코레오",
-     "xUrl": "https://x.com/reo_harekoi"
+     "photo": "assets/teams/t3c8e77cc-m2.webp",
+     "xUrl": "https://x.com/reo_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/reo_harekoi"
     },
     {
      "name": "らす",
-     "nameKo": "라스"
+     "nameKo": "라스",
+     "photo": "assets/teams/t3c8e77cc-m3.webp",
+     "xUrl": "https://x.com/rasu_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/rasu_harekoi"
     },
     {
      "name": "橘颯祈",
-     "nameKo": "타치바나 소키"
+     "nameKo": "타치바나 소키",
+     "photo": "assets/teams/t3c8e77cc-m4.webp",
+     "xUrl": "https://x.com/soki_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/soki_harekoi"
     },
     {
      "name": "一ノ瀬みなと",
-     "nameKo": "이치노세 미나토"
+     "nameKo": "이치노세 미나토",
+     "photo": "assets/teams/t3c8e77cc-m5.webp",
+     "xUrl": "https://x.com/minato_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/minato_harekoi"
     },
     {
      "name": "山本すなお",
-     "nameKo": "야마모토 스나오"
+     "nameKo": "야마모토 스나오",
+     "photo": "assets/teams/t3c8e77cc-m6.webp",
+     "xUrl": "https://x.com/sunao_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/sunao_harekoi"
     },
     {
      "name": "天翔そら",
-     "nameKo": "텐쇼 소라"
+     "nameKo": "텐쇼 소라",
+     "photo": "assets/teams/t3c8e77cc-m7.webp",
+     "xUrl": "https://x.com/sora_harekoi",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/sora_harekoi"
     }
    ],
    "photoSource": "ototoy_artist_image",
@@ -145086,7 +145227,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "사쿠라노노하(SIR)"
   },
@@ -145427,16 +145568,32 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드8 스캔(라운드7 medium 재검증 high) — TuneCore Japan https://www.tunecore.co.jp/artists/AYANE-t (2024-02-14「Pledge to the world」) · 공식 lit.link https://lit.link/ayanetty · X @ayane_tty (椿 あやね🍒 · fxtwitter 확인 · 2026-12-30 秋葉原SinfoniA 라이브) — 스캔의 구 핸들 @ayane_0211 은 조회 불가(404)라 현행 @ayane_tty 로 연결. 元MystericGirl(2022-05-05 졸업)·元amber rain.(2025-03-09 졸업) · animenewswire. 사진은 TuneCore 아티스트 이미지.",
+   "evidence": "2026-12-29 라운드8 스캔(라운드7 medium 재검증 high) — TuneCore Japan https://www.tunecore.co.jp/artists/AYANE-t (2024-02-14「Pledge to the world」) · 공식 lit.link https://lit.link/ayanetty · X @ayane_tty (椿 あやね🍒 · fxtwitter 확인 · 2026-12-30 秋葉原SinfoniA 라이브) — 스캔의 구 핸들 @ayane_0211 은 조회 불가(404)라 현행 @ayane_tty 로 연결. 元MystericGirl(2022-05-05 졸업)·元amber rain.(2025-03-09 졸업) · animenewswire. 사진은 TuneCore 아티스트 이미지. · 2026-12-29 유키 1/4 조회 전 보완: 솔로 members/memberProfiles 추가 — 공식 lit.link https://lit.link/ayanetty·팀 links.x 와 본인 X @ayane_tty(椿 あやね🍒 · fxtwitter/xitter.cf 미러 확인) 일치. 사진은 본인 X 아바타 300×300 webp.",
    "photo": "assets/teams/t7c216939.webp",
    "bioJa": "椿あやねはCmajor Works / Omowaku Company所属のソロアイドル。元MystericGirl・元amber rain.。",
+   "members": [
+    "椿あやね"
+   ],
    "links": {
     "x": "https://x.com/ayane_tty",
     "link": "https://lit.link/ayanetty"
    },
+   "memberProfiles": [
+    {
+     "name": "椿あやね",
+     "nameKo": "츠바키 아야네",
+     "photo": "assets/teams/t7c216939-m1.webp",
+     "xUrl": "https://x.com/ayane_tty",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/ayane_tty"
+    }
+   ],
    "photoSource": "tunecore_artist_image",
    "photoSourceUrl": "https://www.tunecore.co.jp/artists/AYANE-t",
-   "nameKo": "츠바키아야네"
+   "nameKo": "츠바키아야네",
+   "membersKo": [
+    "츠바키 아야네"
+   ]
   },
   {
    "name": "椿野ゆうこ",
@@ -147390,7 +147547,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 X @cocorogakuen (「群馬県元祖（自称）アイドルグループ・笑顔と優しさで世界中の人々を元気する大泉町観光協会ＰＲ大使」· 팔로워 7.4K · 2018-11 개설 · 최근 게시물은 「CoCoRo学園白鳥さき」 단독 표기 일관) · jpop-idol.live 掲載メンバー 白鳥さき · 2026-12-06 定期公演 영상 · 2026-12-08 元メンバー 葵ひな(宮野陽菜) ≠ME 合格 소식. 彩月めいな·Loveli 는 게스트·콜라보(12-24 「白鳥さき＆Loveli コラボ」)로만 확인돼 멤버로 확정하지 않음. 사진은 공식 X 아바타(로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 X @cocorogakuen (「群馬県元祖（自称）アイドルグループ・笑顔と優しさで世界中の人々を元気する大泉町観光協会ＰＲ大使」· 팔로워 7.4K · 2018-11 개설 · 최근 게시물은 「CoCoRo学園白鳥さき」 단독 표기 일관) · jpop-idol.live 掲載メンバー 白鳥さき · 2026-12-06 定期公演 영상 · 2026-12-08 元メンバー 葵ひな(宮野陽菜) ≠ME 合格 소식. 彩月めいな·Loveli 는 게스트·콜라보(12-24 「白鳥さき＆Loveli コラボ」)로만 확인돼 멤버로 확정하지 않음. 사진은 공식 X 아바타(로고). · 2026-12-29 유키 1/4 조회 전 보완: 白鳥さき 개인 X는 공식 출처(공식 X @cocorogakuen·jpop-idol.live 그룹 페이지·웹 검색)에서 확인되지 않아 memberProfiles/xUrl을 추가하지 않음(공식 X @cocorogakuen이 유일한 공식 발신 창구로 확인).",
    "aliasOf": "CoCoRo学園",
    "nameKo": "시로토리사키(CoCoRo학원)"
   },
@@ -147512,7 +147669,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "아이카와니나(SIR)"
   },
@@ -150446,8 +150603,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시).",
    "aliasOf": "天神娘",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
    "nameKo": "노노시타리코(텐진무스메)"
   },
   {
@@ -151294,7 +151453,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "aliasOf": "SIR",
    "nameKo": "타카하시시요하(SIR)"
   },
@@ -152163,7 +152322,7 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 X @cocorogakuen (「群馬県元祖（自称）アイドルグループ・笑顔と優しさで世界中の人々を元気する大泉町観光協会ＰＲ大使」· 팔로워 7.4K · 2018-11 개설 · 최근 게시물은 「CoCoRo学園白鳥さき」 단독 표기 일관) · jpop-idol.live 掲載メンバー 白鳥さき · 2026-12-06 定期公演 영상 · 2026-12-08 元メンバー 葵ひな(宮野陽菜) ≠ME 合格 소식. 彩月めいな·Loveli 는 게스트·콜라보(12-24 「白鳥さき＆Loveli コラボ」)로만 확인돼 멤버로 확정하지 않음. 사진은 공식 X 아바타(로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 X @cocorogakuen (「群馬県元祖（自称）アイドルグループ・笑顔と優しさで世界中の人々を元気する大泉町観光協会ＰＲ大使」· 팔로워 7.4K · 2018-11 개설 · 최근 게시물은 「CoCoRo学園白鳥さき」 단독 표기 일관) · jpop-idol.live 掲載メンバー 白鳥さき · 2026-12-06 定期公演 영상 · 2026-12-08 元メンバー 葵ひな(宮野陽菜) ≠ME 合格 소식. 彩月めいな·Loveli 는 게스트·콜라보(12-24 「白鳥さき＆Loveli コラボ」)로만 확인돼 멤버로 확정하지 않음. 사진은 공식 X 아바타(로고). · 2026-12-29 유키 1/4 조회 전 보완: 白鳥さき 개인 X는 공식 출처(공식 X @cocorogakuen·jpop-idol.live 그룹 페이지·웹 검색)에서 확인되지 않아 memberProfiles/xUrl을 추가하지 않음(공식 X @cocorogakuen이 유일한 공식 발신 창구로 확인).",
    "photo": "assets/teams/cocoro.webp",
    "bioJa": "CoCoRo学園は群馬県のご当地アイドルグループ。大泉町観光協会PR大使。現在は白鳥さき（ふるり）が中心となって活動している。",
    "members": [
@@ -153035,7 +153194,7 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 사이트 https://www.sir-777.com/ (スロパチアイドルリポーター SIR · 멤버 7명) · 공식 X @SIR7777777 (프로필에 7명 명기: 安井京香 @930_kyoka · 島咲舞 @_xOzebraOx_ · 高橋しよは @shiyoha_448 · 相川仁奈 @Niina_0212 · 桜ののは @sakuranonoha · 夢乃ふう @fuchan__0 · 星科さや @saya_SIR777 · 팔로워 9.6K) · jpop-idol.live 掲載メンバー 7명(安井京香 2027-02-27 卒業予定) · TicketDive SIR_KAKUHEN2027 (SIR14thワンマンライブ歌駆変2027 · 2027-01-30 横浜ReNY beta · https://ticketdive.com/event/SIR_KAKUHEN2027). 사진은 공식 X 아바타(SIR 로고). · 2026-12-29 유키 1/4 조회 전 보완: memberProfiles 7명 추가 — 공식 사이트 https://www.sir-777.com/ 회원별 X 링크 (x.com/930_kyoka·_xOzebraOx_·shiyoha_448·Niina_0212·sakuranonoha·fuchan__0·saya_SIR777)와 공식 X @SIR7777777 바이오 7명 핸들 일치. X 프로필명에서 소속 확인(fxtwitter/xitter.cf 미러: 安井 京香(SIR)·島咲 舞🦓🖤SIR·高橋しよは【SIR】·相川 仁奈☀️🧡SIR·桜ののは【SIR】·夢乃ふう【SIR】·星科さや【SIR実習生】). 사진은 본인 X 아바타 300×300 webp.",
    "photo": "assets/teams/sir.webp",
    "bioJa": "SIR（スロパチアイドルリポーター）はパチンコ・パチスロ取材を中心に活動するアイドルユニット。安井京香・島咲舞・高橋しよは・相川仁奈・桜ののは・夢乃ふう・星科さやの7人組。",
    "members": [
@@ -153051,6 +153210,64 @@
     "x": "https://x.com/SIR7777777",
     "official": "https://www.sir-777.com/"
    },
+   "memberProfiles": [
+    {
+     "name": "安井京香",
+     "nameKo": "야스이 쿄카",
+     "photo": "assets/teams/sir-m1.webp",
+     "xUrl": "https://x.com/930_kyoka",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/930_kyoka"
+    },
+    {
+     "name": "島咲舞",
+     "nameKo": "시마사키 마이",
+     "photo": "assets/teams/sir-m2.webp",
+     "xUrl": "https://x.com/_xOzebraOx_",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/_xOzebraOx_"
+    },
+    {
+     "name": "高橋しよは",
+     "nameKo": "타카하시 시요하",
+     "photo": "assets/teams/sir-m3.webp",
+     "xUrl": "https://x.com/shiyoha_448",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/shiyoha_448"
+    },
+    {
+     "name": "相川仁奈",
+     "nameKo": "아이카와 니나",
+     "photo": "assets/teams/sir-m4.webp",
+     "xUrl": "https://x.com/Niina_0212",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/Niina_0212"
+    },
+    {
+     "name": "桜ののは",
+     "nameKo": "사쿠라 노노하",
+     "photo": "assets/teams/sir-m5.webp",
+     "xUrl": "https://x.com/sakuranonoha",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/sakuranonoha"
+    },
+    {
+     "name": "夢乃ふう",
+     "nameKo": "유메노 후우",
+     "photo": "assets/teams/sir-m6.webp",
+     "xUrl": "https://x.com/fuchan__0",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/fuchan__0"
+    },
+    {
+     "name": "星科さや",
+     "nameKo": "호시카 사야",
+     "photo": "assets/teams/sir-m7.webp",
+     "xUrl": "https://x.com/saya_SIR777",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://x.com/saya_SIR777"
+    }
+   ],
    "aliases": [
     "安井京香(SIR)",
     "島咲舞(SIR)",
@@ -155558,7 +155775,7 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시).",
    "photo": "assets/teams/t7b57ba32.webp",
    "bioJa": "天神娘（てんじんむすめ）は福岡発のご当地アイドルユニット。スパイラルミュージック・ウエスト所属。小島かえで・野々下璃子・宮嶌ひな・渚ここな・はなぱんまんの5人組。",
    "members": [
@@ -155574,6 +155791,8 @@
    "aliases": [
     "野々下璃子(天神娘)"
    ],
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
    "photoSource": "official_site",
    "photoSourceUrl": "https://spiral-w.jp/tenjinmusume/",
    "nameKo": "텐진무스메",

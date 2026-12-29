@@ -275,7 +275,9 @@ class Round8NewProfilesTests(unittest.TestCase):
         ay = self.pby[NORM("椿あやね")]
         self.assertEqual(ay["links"]["x"], "https://x.com/ayane_tty")
         self.assertEqual(ay["links"]["link"], "https://lit.link/ayanetty")
-        self.assertNotIn("members", ay)
+        # 2026-12-29 유키 1/4 조회 전 보완: 솔로인데 memberProfiles 가 없던 것 → members/memberProfiles(사진·@ayane_tty) 추가
+        self.assertEqual(ay["members"], ["椿あやね"])
+        self.assertEqual(ay["memberProfiles"][0]["xUrl"], "https://x.com/ayane_tty")
 
 
 class Round8AliasTests(unittest.TestCase):
@@ -469,9 +471,10 @@ class Round8CoverageTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["members"], 6459)
         self.assertEqual(mf["counts"]["collected"], 6519)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
-        self.assertEqual(mf["coverage"]["totalMembers"], 7875)
-        self.assertEqual(mf["counts"]["totalMembers"], 7875)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7875.0, 4), places=4)
+        # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
+        self.assertEqual(mf["coverage"]["totalMembers"], 7891)
+        self.assertEqual(mf["counts"]["totalMembers"], 7891)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7891.0, 4), places=4)
         self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
                                             "teamsMajor": 56, "teamsUnderground": 1211})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))

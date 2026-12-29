@@ -526,6 +526,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
             # 제목만으로 팀을 찾지 못하는 공연(예: '新体制お披露目公演' — 日暮里ネコシアター)은
             # 어느 신인 그룹인지 알 수 없어 신인 목록에서 뺀다(팀 필터 링크도 만들 수 없다).
             continue
+        _trow = by_key.get(team_key)
+        if isinstance(_trow, dict) and (_trow.get("excludeFromPromotion") is True or _trow.get("excludeFromRanking") is True):
+            continue                          # 랭킹·홍보 제외 팀(excludeFromPromotion·excludeFromRanking) — 신인 홍보 목록에서도 뺀다
         if (team_key in _NON_IDOL_ROOKIE_KEYS or _norm(team_name) in _NON_IDOL_ROOKIE_KEYS
                 or any(k in _norm(title_ja or title_ko) for k in _NON_IDOL_ROOKIE_KEYS)):
             continue                          # 비아이돌 밴드(Requiem HARU.·ZIYOLA) — 신인 목록 제외

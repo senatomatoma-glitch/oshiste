@@ -230,10 +230,11 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["collected"], 6519)
         self.assertEqual(self.mf["counts"]["collected"], 6519)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7875)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 7875)
+        # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 7891)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(6519 / 7875.0, 4), places=4)
+                               round(6519 / 7891.0, 4), places=4)
         self.assertEqual([m["rank"] for m in members], list(range(1, 6460)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)

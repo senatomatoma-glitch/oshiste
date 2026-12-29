@@ -99,6 +99,9 @@ MAJOR_TEAM_NAMES = (
     #    高嶺のなでしこ(ビクター 2024-02-21 메이저) · i☆Ris(エイベックス×81プロデュース 声優アイドル 유닛).
     "モーニング娘。'27", "アンジュルム(ex.スマイレージ)", "ロージークロニクル", "Hey! Say! JUMP",
     "iLiFE!", "高嶺のなでしこ", "i☆Ris",
+    # 2026-12-29 유키 1/4 조회 전 보완 — 새로 idol major 프로필을 보강한 HANA·二宮和也(둘 다 category=major)를
+    # 랭킹 tier 에서도 「메이저」 로 맞춘다(프로필만 있고 순위 데이터에는 아직 없음 — 1/4 수집 뒤 tier 정합).
+    "HANA", "二宮和也",
     # 2026-12-29 라운드7 배지 정합화 — teams·profile category=major 와 랭킹 tier 를 맞춘 B 42팀
     #  (category=major 인데 화이트리스트 누락으로 랭킹에서 「地下」 로 표시되던 팀).
     "Root mimi", "fav me", "JamsCollection", "わーすた", "Sweet Alley", "Rain Tree", "虹のコンキスタドール",

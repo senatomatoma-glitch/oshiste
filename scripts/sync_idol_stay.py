@@ -5427,7 +5427,7 @@ TEAM_TARGET_OVERRIDES[_norm_name("HANA")] = "idol"
 TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
 TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "major"
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
-                        "photoSource", "photoSourceUrl", "subUnits")
+                        "excludeFromPromotion", "photoSource", "photoSourceUrl", "subUnits")
 
 # 2026-12-29 라운드4 — 이벤트 출연 기록이 아직 없어도 팀 DB 에 남기는 프로필 전용 팀(소속사 공식 프로필로 확인).
 # 株式会社グラヴィティ 공식 사이트·공식 lit.link(ゆるっと革命団 · 藍色アステリズム · 恋情アークライト).
@@ -6007,6 +6007,12 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
         # team-card.js 가 aliases 로 정본 레코드를 찾는다.
         if alias_of:
             row["aliasOf"] = alias_of
+            # 랭킹·홍보 제외 플래그(2026-12-29 · 天神娘 등)는 별칭 행에도 복사 — 별칭 행 이름으로 들어온 이벤트도
+            # 홍보 목록(TOP 10·이달의 신인)에서 빠지게 한다.
+            if prof.get("excludeFromRanking") is True:
+                row["excludeFromRanking"] = True
+            if prof.get("excludeFromPromotion") is True:
+                row["excludeFromPromotion"] = True
             if has_ja(name):
                 row["nameKo"] = ja_to_ko(name)
             teams.append(row)
@@ -8515,11 +8521,35 @@ def load_festival_ids() -> set:
         return set()
 
 
+def promo_excluded_team_keys(teams_doc) -> set:
+    """랭킹·홍보 제외 팀(excludeFromRanking·excludeFromPromotion) → top10 묶음 키 집합.
+
+    2026-12-29 유키 제안·세나님 동의(#113668): 天神娘(초등학생 5인 유닛)처럼 랭킹과 홍보 노출에서
+    빼야 하는 팀은 프로필·팀 행에 flag 를 달고, 주목 공연 TOP 10 · 이달의 신인 같은 홍보 목록에서도 뺀다.
+    """
+    keys = set()
+    for t in (teams_doc or {}).get("teams") or []:
+        if not isinstance(t, dict):
+            continue
+        if t.get("excludeFromPromotion") is True or t.get("excludeFromRanking") is True:
+            nm = str(t.get("name") or "").strip()
+            if nm:
+                keys.add(top10_group_key(nm))
+                k = _norm_name(nm)
+                if k:
+                    keys.add(k)
+    return keys
+
+
 def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
-                    limit: int = 10, now: datetime.datetime = None) -> dict:
-    """🔥 주목 공연 TOP 10 — planner 레코드(KO/JA 분리된 공개 정보)에서 공개 규칙으로 자동 선정."""
+                    limit: int = 10, now: datetime.datetime = None, exclude_keys=None) -> dict:
+    """🔥 주목 공연 TOP 10 — planner 레코드(KO/JA 분리된 공개 정보)에서 공개 규칙으로 자동 선정.
+
+    exclude_keys: 홍보 제외 팀 키(promo_excluded_team_keys) — 해당 팀 묶음은 선정에서 뺀다.
+    """
     if festival_ids is None:
         festival_ids = load_festival_ids()
+    exclude_keys = set(exclude_keys or ())
     today_s = today.isoformat()
     groups = {}
     for ev in events or []:
@@ -8530,6 +8560,8 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
         if not start or end < today_s:
             continue
         gk = top10_group_key(ev.get("artistJa") or ev.get("artistKo") or "", ev.get("id") or "")
+        if gk in exclude_keys or _norm_name(ev.get("artistJa") or ev.get("artistKo") or "") in exclude_keys:
+            continue                          # 랭킹·홍보 제외 팀 — 주목 공연 TOP 10 에서도 뺀다
         groups.setdefault(gk, []).append(ev)
     ranked = []
     for gk, items in groups.items():
@@ -9089,7 +9121,8 @@ def main(argv=None) -> int:
         planner_doc = build_planner_doc(events, now)
         planner_text = json.dumps(planner_doc, ensure_ascii=False,
                                   separators=(",", ":")) + "\n"
-        top_doc = build_top10_doc(planner_doc["events"], today, now=now)
+        top_doc = build_top10_doc(planner_doc["events"], today, now=now,
+                                  exclude_keys=promo_excluded_team_keys(teams_doc))
         top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
         # JSON-LD 구조화 데이터: idol-stay 대표 대형 공연은 top10(실제 데이터)에서 가져온다.
         # ① 경량화 — 첫 화면 카드만 HTML 인라인, 나머지는 청크 JSON(chunk_docs)으로 나는다.

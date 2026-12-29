@@ -216,8 +216,9 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["members"], 6459)
         self.assertEqual(mf["coverage"]["collected"], 6519)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
-        self.assertEqual(mf["coverage"]["totalMembers"], 7875)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7875.0, 4), places=4)
+        # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
+        self.assertEqual(mf["coverage"]["totalMembers"], 7891)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7891.0, 4), places=4)
 
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
