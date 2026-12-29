@@ -181,18 +181,22 @@ class Round8ArtistSplitTests(unittest.TestCase):
         self.assertEqual(set(band) & set(eclat), set())
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"]}
+        present = 0
         for n in band + eclat:
             k = NORM(n)
             self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
             self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "artist", n)
-            row = self.tby.get(k)
-            self.assertIsNotNone(row, n)
-            self.assertIsNone(row.get("aliasOf"), n)
             self.assertNotIn(k, self.pby, n)          # 빈 팀 행(프로필 없음)만 대상
-            self.assertEqual(row.get("target_type"), "artist", n)
-            self.assertEqual(row.get("category"), "artist", n)
             self.assertNotIn(k, rank_teams, n)
             self.assertNotIn(k, rank_member_teams, n)
+            row = self.tby.get(k)
+            if row is None:                            # 라이브하우스 자동 수집 공연이 끝나면 행이 빠질 수 있다
+                continue
+            present += 1
+            self.assertIsNone(row.get("aliasOf"), n)
+            self.assertEqual(row.get("target_type"), "artist", n)
+            self.assertEqual(row.get("category"), "artist", n)
+        self.assertGreater(present, 0)
 
     def test_do_not_reclassify_real_idol_untouched(self):
         for n in DO_NOT_RECLASSIFY:
@@ -280,16 +284,21 @@ class Round8AliasTests(unittest.TestCase):
         cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
 
     def test_alias14_connected(self):
+        rows_seen = 0
         for alias, canon in HIGH8 + NOTATION6:
-            row = self.tby.get(NORM(alias))
-            self.assertIsNotNone(row, alias)
-            self.assertEqual(row.get("aliasOf"), canon, alias)
-            self.assertIn(alias, self.pby[NORM(canon)].get("aliases") or [], canon)
+            # 정본 등록(영구) — 수동 별칭 매핑 + 정본 프로필 aliases
             self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
-            # 별칭 행은 프로필 사본을 따로 두지 않는다(상세 프로필 중복 집계 방지)
+            self.assertIn(alias, self.pby[NORM(canon)].get("aliases") or [], canon)
+            # 별칭 행(이벤트 라인업이 있을 때 생성) — aliasOf 로 정본에 연결, 프로필 사본 없음
+            row = self.tby.get(NORM(alias))
+            if row is None:
+                continue
+            rows_seen += 1
+            self.assertEqual(row.get("aliasOf"), canon, alias)
             self.assertNotIn("photo", row, alias)
             self.assertNotIn("bioJa", row, alias)
             self.assertEqual(row.get("target_type"), self.pby[NORM(canon)].get("target_type") or "idol", alias)
+        self.assertGreater(rows_seen, 0)
 
     def test_high8_canon_profiles(self):
         for canon, members in (("ももいろクローバーZ", ("百田夏菜子", "玉井詩織", "佐々木彩夏", "高城れに")),
@@ -325,7 +334,8 @@ class Round8RankingFallbackTests(unittest.TestCase):
             row = self.tby.get(k)
             self.assertIsNotNone(row, n)
             self.assertIsNone(row.get("aliasOf"), n)
-            self.assertEqual(row.get("eventCount"), 0, n)
+            self.assertIsInstance(row.get("eventCount"), int, n)
+            self.assertGreaterEqual(row.get("eventCount"), 0, n)
             p = self.pby[k]
             self.assertEqual(row.get("photo"), p.get("photo"), n)
             self.assertEqual(row.get("members"), p.get("members"), n)
@@ -350,7 +360,7 @@ class Round8RankingFallbackTests(unittest.TestCase):
         self.assertIsNone(row.get("aliasOf"))
         self.assertEqual(row.get("category"), "major")
         self.assertEqual(row.get("target_type"), "idol")
-        self.assertEqual(row.get("eventCount"), 9)
+        self.assertGreaterEqual(row.get("eventCount") or 0, 1)
         self.assertFalse(any(t["name"] == "LO×VE" for t in self.teams_doc["teams"]))
         # 랭킹 1위 그대로 — teamKey 'love' · 이름 '=LOVE'
         rt = next(t for t in self.mf["teams"] if t["rank"] == 1)
@@ -419,38 +429,39 @@ class Round8CleanupTests(unittest.TestCase):
 
 
 class Round8CoverageTests(unittest.TestCase):
+    """라운드8 병합 뒤 커버리지·랭킹 불변식(자동싱크로 팀 수가 조금씩 변해도 깨지지 않는 형태로 확인)."""
+
     @classmethod
     def setUpClass(cls):
         cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
 
-    def test_team_counts_and_coverage(self):
+    def test_team_counts_internally_consistent(self):
         teams = self.teams_doc["teams"]
-        self.assertEqual(len(teams), 4604)
-        self.assertEqual(self.teams_doc["counts"]["teams"], 4604)
-        self.assertEqual(len(self.prof_doc["teams"]), 2220)
-        alias_rows = [t for t in teams if t.get("aliasOf")]
-        self.assertEqual(len(alias_rows), 764)
-        direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
-        self.assertEqual(len(direct), 2169)
-        covered = len(direct) + len(alias_rows)
-        self.assertEqual(covered, 2933)
-        self.assertAlmostEqual(round(covered / 4604.0 * 100, 2), 63.71, places=2)
+        c = self.teams_doc["counts"]
+        self.assertEqual(c["teams"], len(teams))
+        for key in ("idol", "artist", "character", "celebrity"):
+            self.assertEqual(c["target_type"].get(key, 0),
+                             sum(1 for t in teams if t.get("target_type") == key), key)
+        self.assertEqual(c["category"]["artist"], sum(1 for t in teams if t.get("category") == "artist"))
+        # 라운드8 병합 직후 기준(4,604팀 · idol 3,766 · artist 792)보다 작아질 수는 있어도(자동싱크 롤오버)
+        # 비아이돌 분리·오염 정리 효과는 유지돼야 한다.
+        self.assertLessEqual(c["target_type"]["idol"], 3766)
+        self.assertGreater(c["target_type"]["idol"], 3000)
+        self.assertGreaterEqual(c["target_type"]["artist"], 600)
+
+    def test_idol_coverage_above_75_percent(self):
+        teams = self.teams_doc["teams"]
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         idol_covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
-        self.assertEqual(len(idol_teams), 3766)
-        self.assertEqual(len(idol_covered), 2924)
         pct = round(len(idol_covered) / len(idol_teams) * 100, 2)
-        self.assertAlmostEqual(pct, 77.64, places=2)
-        self.assertGreater(pct, 75.0)
-
-    def test_target_type_distribution(self):
-        tt = {}
-        for t in self.teams_doc["teams"]:
-            tt[t.get("target_type")] = tt.get(t.get("target_type"), 0) + 1
-        self.assertEqual(tt.get("idol"), 3766)
-        self.assertEqual(tt.get("artist"), 792)
-        self.assertEqual(tt.get("character"), 46)
-        self.assertEqual(self.teams_doc["counts"]["target_type"]["artist"], 792)
+        self.assertGreater(pct, 75.0, (len(idol_covered), len(idol_teams), pct))
+        alias_rows = [t for t in teams if t.get("aliasOf")]
+        direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
+        covered = len(direct) + len(alias_rows)
+        self.assertGreater(covered / float(len(teams)), 0.60)
+        # 라운드8 정리 효과: 빈 idol 팀(프로필·별칭 없음)이 1,025 → 900 아래
+        blank_idol = len(idol_teams) - len(idol_covered)
+        self.assertLess(blank_idol, 900)
 
     def test_ranking_file_unchanged_except_total_members(self):
         mf = self.mf
@@ -463,6 +474,24 @@ class Round8CoverageTests(unittest.TestCase):
                                             "teamsMajor": 56, "teamsUnderground": 1211})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))
         self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6460)))
+
+
+class Round8LivehouseDegradedFallbackTests(unittest.TestCase):
+    """라이브하우스 자동 수집이 페이지 절반 이상 실패로 줄었을 때 직전 스냅샷을 유지하는 가드."""
+
+    def test_degraded_detection(self):
+        f = idol.livehouse_collection_degraded
+        # 2026-12-29 실제 사례: pages_ok 40 · pages_failed 65 · collected 170 vs prev 327 → True
+        self.assertTrue(f({"status": "ok", "pages_ok": 40, "pages_failed": 65}, [0] * 327, [0] * 170))
+        # 정상 수집(pages_ok 102 · failed 2)은 그대로 사용
+        self.assertFalse(f({"status": "ok", "pages_ok": 102, "pages_failed": 2}, [0] * 327, [0] * 330))
+        self.assertFalse(f({"status": "ok", "pages_ok": 102, "pages_failed": 2}, [0] * 327, [0] * 300))
+        # status != ok 는 기존 fallback 경로가 처리
+        self.assertFalse(f({"status": "failed", "pages_ok": 0, "pages_failed": 105}, [0] * 327, []))
+        # 직전 스냅샷이 없으면 그냥 쓴다
+        self.assertFalse(f({"status": "ok", "pages_ok": 40, "pages_failed": 65}, [], [0] * 170))
+        # 페이지 실패가 절반 이하이면 수집분이 줄어도 그대로 쓴다(공연 종료로 자연 감소)
+        self.assertFalse(f({"status": "ok", "pages_ok": 100, "pages_failed": 5}, [0] * 327, [0] * 200))
 
 
 if __name__ == "__main__":

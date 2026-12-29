@@ -2960,6 +2960,24 @@ def drop_owarai_only_venue_events(events: list):
     return kept, dropped
 
 
+def livehouse_collection_degraded(auto_report: dict, prev_events: list, events: list) -> bool:
+    """라이브하우스 자동 수집이 status=ok 인데도 페이지 절반 이상이 네트워크 오류로 실패해
+    수집 결과가 직전 스냅샷보다 줄었으면 True (직전 스냅샷 유지).
+
+    2026-12-29 사례: GitHub Actions 러너에서 clubdrop·beyond 등 주요 사이트가 한꺼번에 URLError 로
+    실패(pages_ok 40 · pages_failed 65)했는데도 status=ok 로 처리돼 라이브하우스 일정이 통째로
+    사라지고 팀 DB 가 4,604→4,436 으로 줄었다."""
+    rep = auto_report or {}
+    if rep.get("status") != "ok":
+        return False
+    try:
+        ok_pages = int(rep.get("pages_ok") or 0)
+        failed_pages = int(rep.get("pages_failed") or 0)
+    except (TypeError, ValueError):
+        return False
+    return failed_pages > ok_pages and len(prev_events or []) > len(events or [])
+
+
 # 수동 이벤트 제외 (2026-12-27, T-363 아카네 데이터 QA) -------------------------------
 # 이름 규칙만으로 거르면 오탐이 나는 건 공연 ID를 정확히 지정해 뺀다.
 MANUAL_DROP_EVENT_IDS = frozenset({
@@ -8593,6 +8611,14 @@ def main(argv=None) -> int:
                 auto_report.get("status"), auto_report.get("pages_ok", 0), auto_report.get("pages_failed", 0),
                 auto_report.get("entries", 0), auto_report.get("kept", 0), auto_report.get("dropped_past", 0),
                 auto_report.get("dropped_curated", 0), auto_report.get("dropped_same", 0)))
+            if livehouse_collection_degraded(auto_report, prev_auto, auto_events):
+                # 부분 수집 실패 가드 — 직전 스냅샷을 유지해 라이브하우스 일정이 통째로 사라지지 않게 한다.
+                print("IDOL_LIVEHOUSE degraded pages_ok=%s pages_failed=%s collected=%d prev=%d -> fallback previous" % (
+                    auto_report.get("pages_ok", 0), auto_report.get("pages_failed", 0),
+                    len(auto_events), len(prev_auto)))
+                auto_events = prev_auto
+                auto_report = {"status": "snapshot", "entries": len(auto_events), "degraded_fallback": True,
+                               "pages_ok": auto_report.get("pages_ok", 0), "pages_failed": auto_report.get("pages_failed", 0)}
             if auto_report.get("status") == "ok":
                 print("IDOL_DETAIL cached=%d fetched=%d failed=%d" % (
                     auto_report.get("detail_cached", 0), auto_report.get("detail_fetched", 0),
