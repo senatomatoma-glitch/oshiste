@@ -5724,6 +5724,10 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("YOASOBI")] = "artist"
 TEAM_TARGET_OVERRIDES[_norm_name("HANA")] = "idol"
 TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
 TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "major"
+# 2026-12-29 유키 #114053 — EBiDAN NEXT(149명)는 STARDUST PROMOTION 소속 研究生(신인·젊은 배우 집단 EBiDAN) → category major 로 정정.
+#  미성년자가 섞여 있을 수 있어 랭킹·홍보 노출은 제외한다 — excludeFromRanking·excludeFromPromotion 플래그는 프로필에 두고
+#  아래 TEAM_OPTIONAL_FIELDS 로 팀 행에 옮기며, 별칭 행('Not Found'·'by standard')에는 build_teams_doc 이 그대로 상속한다.
+TEAM_CATEGORY_OVERRIDES[_norm_name("EBiDAN NEXT")] = "major"
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "excludeFromPromotion", "photoSource", "photoSourceUrl", "subUnits")
 

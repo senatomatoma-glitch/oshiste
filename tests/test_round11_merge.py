@@ -121,7 +121,8 @@ NEW10 = {
         "aliases": [],
     },
     "EBiDAN NEXT": {
-        "photo": "assets/teams/ebidannext.webp", "category": "underground", "gender": "male",
+        # 2026-12-29 유키 #114053: STARDUST PROMOTION 소속 研究生 → major 정정 · 랭킹·홍보 제외(excludeFrom*)
+        "photo": "assets/teams/ebidannext.webp", "category": "major", "gender": "male",
         "members": None,   # ebidan.com/profiles 149명 — 아래에서 길이·표본 확인
         "photoSource": "official_site",
         "links": {"official": "https://ebidan.com/", "x": "https://x.com/ebi_dan"},
