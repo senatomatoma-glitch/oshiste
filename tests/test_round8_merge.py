@@ -1,0 +1,469 @@
+"""오시스테 라운드8 스캔 병합(2026-12-29) 회귀 테스트.
+
+- お笑い 전용 공연 9건 제외(MANUAL_DROP_EVENT_IDS) · 音喜利는 유지 · 자동 생성 껍데기 프로필 7개 정리
+- お笑い 전용 회장 기본 제외 가드(OWARAI_ONLY_VENUE_KEYWORDS · 회귀 단위 테스트 + 라이브 데이터 전수 확인)
+- 비아이돌 밴드 83팀 + ECLAT 댄서 12명 artist 분리(랭킹 겹침 0 · do_not_reclassify_real_idol 불변)
+- 라운드7 medium → high 3 프로필 신설 (BABY HEART · がおがおfluffy · 椿あやね) — 사진 2장 300×300 webp
+- 별칭 high 8 + 표기 변형 6 연결(TEAM_ALIASES·프로필 aliases·aliasOf) · AUTO_ALIAS_DENY 최소 조정
+- 랭킹 64팀 모달 누락 폴백(PROFILE_ONLY_TEAM_KEYS) · =LOVE 표시명 정리
+- 잔여 정리: 櫻坂46·日向坂46 target_type=idol · すごいバンド名にしたかった。 artist · bioJa 인원 2건 ·
+  미참조 assets/teams/productionhns-m10.webp 삭제
+
+표준 라이브러리만 쓴다(네트워크 없음).
+"""
+import datetime
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_idol_stay as idol  # noqa: E402
+
+NORM = idol._norm_name
+JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+DROP9 = [
+    "portal-tige-240225f15e",   # 二足のわらじvol.290 (舞台袖)
+    "portal-tick-bef001dd4e",   # 1/5 東京御笑博覧会 (座・高円寺2)
+    "portal-tick-1b12649ef1",   # ピンピン魂！ (新宿バッシュ!!)
+    "portal-tick-6e0389fb7a",   # 1/6ぶちぬき魂！プレーオフ (新宿バッシュ!!)
+    "portal-tick-32741a0ff5",   # 12/30 FLASH (新宿バッシュ!!)
+    "portal-tick-396836b518",   # 12/30 ろくろっ首 (新宿バッシュ!!)
+    "portal-tick-8c56ec25b5",   # 12/30 さよなら午年ライブ〜馬バイバイ〜 (新宿バッシュ!!)
+    "portal-tige-d00b200400",   # V-1グランプリ2027 (シアターミネルヴァ)
+    "portal-live-ad5747323a",   # 第7回「万馬券で一緒に乾杯ライブ」日経新春杯編 (A Talk Club WOOFER)
+]
+KEEP_AONORI = "portal-tige-99612568b0"   # 音喜利 (2027-01-07 Music Bar LIVEHOLIC 下北沢) — 유지
+AONORI_LINEUP = ["猫好杏（IQ99）", "オクヤマ ウイ（the Nulls）", "にべ子（the Nulls）", "たかはら さくら",
+                 "山田太郎（Pororoca）", "高円寺のHIRO（a.k.a. ぱるてのんず）",
+                 "ティグ（ex.サヨナラの最終回／アビルシティ）", "なつき（borderline case）"]
+AUTO7 = ["アルバカーキ", "シャワーカーテニスト", "ストレッチーズ", "トワイライト渚 中野", "ボブのコーラ", "兄弟", "十九人"]
+
+HIGH8 = [
+    ("百田夏菜子", "ももいろクローバーZ"), ("玉井詩織", "ももいろクローバーZ"),
+    ("佐々木彩夏", "ももいろクローバーZ"), ("高城れに", "ももいろクローバーZ"),
+    ("芹澤優", "i☆Ris"), ("梅山恋和", "ケセラブルー"),
+    ("石田晴香", "unFinale Tokyo"), ("藤江れいな", "unFinale Tokyo"),
+]
+NOTATION6 = [
+    ("IVY(アイドル)", "IVY"), ("暁みゆ（From.リベルナント）", "リベルナント"),
+    ("オープニングアクト：BLUE DAYS CLUB", "BLUE DAYS CLUB"),
+    ("大阪24区ガールズ～2027お正月特別編成～", "大阪24区ガールズ"),
+    ("葉月(色彩RECORDS大阪/82回目の終身刑)", "82回目の終身刑"), ("[Guest] ちっぽけほのか", "ちっぽけほのか"),
+]
+DO_NOT_RECLASSIFY = ["ACEes", "Aぇ! group", "Hey! Say! JUMP", "Number_i", "ILLIT", "4EVE", "BINI",
+                     "HANA(B-RAVE所属ガールズグループ)", "EBiDAN TOKYO", "Lienel", "DIALOGUE＋", "iLOUZ",
+                     "つぶつぶ★DOLL", "つぶつぶ★DOLL バンドスタイル「spinel」"]
+NEW_HIGH3 = ["BABY HEART", "がおがおfluffy", "椿あやね"]
+NEW_PHOTO2 = ("がおがおfluffy", "椿あやね")
+RANK_ONLY_SAMPLE = ("サークルライチ塾生", "More Sisters", "ふぇありーているず！", "ルチアーズ", "AQA")
+IDOL_VENUES_KEPT = ["座・高円寺2", "シアターミネルヴァ", "A Talk Club WOOFER", "浅草花劇場", "YES THEATER",
+                    "下北沢LIVEHOLIC", "Music Bar LIVEHOLIC Shimokitazawa(4F)", "新高円寺LOFT X", "高円寺HIGH"]
+
+
+def _load():
+    prof_doc = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+    teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+    mf = json.loads((ROOT / "data" / "idol_member_followers.json").read_text(encoding="utf-8"))
+    pby = {NORM(p["name"]): p for p in prof_doc["teams"]}
+    tby = {}
+    for t in teams_doc["teams"]:
+        tby.setdefault(NORM(t["name"]), t)
+    return prof_doc, teams_doc, mf, pby, tby
+
+
+class Round8ComedyDropTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+        cls.planner_txt = (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8")
+        cls.portal_txt = (ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8")
+        cls.avail_txt = (ROOT / "data" / "idol_availability.json").read_text(encoding="utf-8")
+        cls.planner = json.loads(cls.planner_txt)["events"]
+        cls.portal = json.loads(cls.portal_txt)["events"]
+
+    def test_manual_drop_ids_include_9_and_keep_aonori(self):
+        for eid in DROP9:
+            self.assertIn(eid, idol.MANUAL_DROP_EVENT_IDS, eid)
+        self.assertNotIn(KEEP_AONORI, idol.MANUAL_DROP_EVENT_IDS)
+
+    def test_dropped_events_absent_from_public_data(self):
+        for eid in DROP9:
+            self.assertNotIn(eid, self.planner_txt, eid)
+            self.assertNotIn(eid, self.portal_txt, eid)
+            self.assertNotIn(eid, self.avail_txt, eid)
+        self.assertEqual([e for e in self.planner if e.get("id") in DROP9], [])
+        self.assertEqual([e for e in self.portal if e.get("id") in DROP9], [])
+        # 라인업에 있던 お笑い 게이닌 팀 행은 공연과 함께 사라진다
+        for n in ("二足のわらじ", "もぎたて果実", "デングシ", "ストレッチーズ", "十九人", "兄弟",
+                  "Dr.プリンセス", "少女仮面"):
+            self.assertNotIn(NORM(n), self.tby, n)
+
+    def test_aonori_kept_with_lineup(self):
+        evs = [e for e in self.portal if e.get("id") == KEEP_AONORI]
+        self.assertEqual(len(evs), 1)
+        self.assertEqual(evs[0].get("lineup"), AONORI_LINEUP)
+        self.assertEqual([e for e in self.planner if e.get("id") == KEEP_AONORI].__len__(), 1)
+        for n in AONORI_LINEUP:
+            row = self.tby.get(NORM(n))
+            self.assertIsNotNone(row, n)
+            self.assertEqual(row.get("target_type"), "idol", n)
+            self.assertGreaterEqual(row.get("eventCount") or 0, 1, n)
+
+    def test_auto_stub_profiles_removed(self):
+        for n in AUTO7:
+            self.assertNotIn(NORM(n), self.pby, n)
+        for n in AUTO7:
+            if n == "アルバカーキ":      # 남은 お笑い 컴비 출연 이벤트(池袋西口GEKIBA) — artist 로 분리
+                row = self.tby.get(NORM(n))
+                if row is not None:
+                    self.assertEqual(row.get("target_type"), "artist", n)
+                    self.assertEqual(row.get("category"), "artist", n)
+                continue
+            self.assertNotIn(NORM(n), self.tby, n)
+
+
+class Round8OwaraiVenueGuardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_guard_keywords_present(self):
+        for kw in ("舞台袖", "楽屋A", "新宿バッシュ", "よしもと漫才劇場", "森ノ宮よしもと"):
+            self.assertIn(kw, idol.OWARAI_ONLY_VENUE_KEYWORDS, kw)
+
+    def test_guard_drops_owarai_only_venues(self):
+        for venue in ("舞台袖", "新宿バッシュ!!", "新宿バッシュ", "よしもと漫才劇場", "森ノ宮よしもと漫才劇場",
+                      "ルミネtheよしもと", "なんばグランド花月", "よしもと祇園花月", "浅草東洋館",
+                      "楽屋A", "楽屋A/W", "新宿末広亭"):
+            ev = {"id": "x", "venue": venue, "lineup": ["ゲイニン"]}
+            self.assertTrue(idol.is_owarai_only_venue_event(ev), venue)
+        kept, dropped = idol.drop_owarai_only_venue_events([
+            {"id": "a", "venue": "舞台袖"}, {"id": "b", "venue": "新宿バッシュ!!"},
+            {"id": "c", "venue": "座・高円寺2"}, {"id": "d", "venue": "浅草花劇場"},
+        ])
+        self.assertEqual([e["id"] for e in kept], ["c", "d"])
+        self.assertEqual(dropped, 2)
+
+    def test_guard_keeps_real_idol_venues(self):
+        for venue in IDOL_VENUES_KEPT:
+            self.assertFalse(idol.is_owarai_only_venue_event({"venue": venue}), venue)
+        # oshi(아티스트·록페스) 카테고리는 거르지 않는다
+        self.assertFalse(idol.is_owarai_only_venue_event({"venue": "新宿バッシュ!!", "cat": "oshi"}))
+
+    def test_no_live_event_at_owarai_only_venue(self):
+        # 라이브 공개 일정·포털 캐시·자동 스냅샷 전수 — お笑い 전용 회장 공연이 하나도 남아 있지 않다
+        docs = []
+        for rel in ("data/idol_planner_events.json", "data/idol_portal_events.json",
+                    "data/idol_events_auto.json", "data/idol_festivals.json"):
+            doc = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            evs = doc.get("events", doc) if isinstance(doc, dict) else doc
+            docs.extend((rel, e) for e in evs if isinstance(e, dict))
+        hits = [(rel, e.get("id"), e.get("venue")) for rel, e in docs
+                if idol.is_owarai_only_venue_event(e)]
+        self.assertEqual(hits, [])
+
+
+class Round8ArtistSplitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_band83_and_eclat12_artist(self):
+        band = list(idol.ROUND8_BAND_ARTIST)
+        eclat = list(idol.ROUND8_ECLAT_DANCERS)
+        self.assertEqual(len(band), 83)
+        self.assertEqual(len(set(band)), 83)
+        self.assertEqual(len(eclat), 12)
+        self.assertEqual(set(band) & set(eclat), set())
+        rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
+        rank_member_teams = {NORM(m["team"]) for m in self.mf["members"]}
+        for n in band + eclat:
+            k = NORM(n)
+            self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
+            self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "artist", n)
+            row = self.tby.get(k)
+            self.assertIsNotNone(row, n)
+            self.assertIsNone(row.get("aliasOf"), n)
+            self.assertNotIn(k, self.pby, n)          # 빈 팀 행(프로필 없음)만 대상
+            self.assertEqual(row.get("target_type"), "artist", n)
+            self.assertEqual(row.get("category"), "artist", n)
+            self.assertNotIn(k, rank_teams, n)
+            self.assertNotIn(k, rank_member_teams, n)
+
+    def test_do_not_reclassify_real_idol_untouched(self):
+        for n in DO_NOT_RECLASSIFY:
+            row = self.tby.get(NORM(n))
+            if row is None:
+                continue
+            self.assertEqual(row.get("target_type"), "idol", n)
+            self.assertNotEqual(row.get("category"), "artist", n)
+            self.assertNotIn(NORM(n), {NORM(x) for x in idol.ROUND8_BAND_ARTIST})
+            self.assertNotIn(NORM(n), {NORM(x) for x in idol.ROUND8_ECLAT_DANCERS})
+
+    def test_no_artist_or_character_with_underground_badge(self):
+        bad = [(t["name"], t.get("target_type"), t.get("category")) for t in self.teams_doc["teams"]
+               if str(t.get("target_type") or "").lower() in ("artist", "character")
+               and t.get("category") == "underground" and t["name"] != "中島健人"]
+        self.assertEqual(bad, [])
+
+
+class Round8NewProfilesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_new_high3_profiles(self):
+        for n in NEW_HIGH3:
+            p = self.pby.get(NORM(n))
+            self.assertIsNotNone(p, n)
+            self.assertEqual(p.get("target_type"), "idol", n)
+            self.assertEqual(p.get("category"), "underground", n)
+            self.assertTrue(p.get("bioJa") and JA.search(p["bioJa"]), n)
+            self.assertFalse(idol.has_ko(p.get("bioJa", "")), n)
+            row = self.tby[NORM(n)]
+            self.assertEqual(row.get("bioJa"), p.get("bioJa"), n)
+            self.assertEqual((row.get("links") or {}).get("x"), (p.get("links") or {}).get("x"), n)
+            if p.get("members") is not None:
+                self.assertEqual(len(row.get("members") or []), len(p["members"]), n)
+                self.assertEqual(len(row.get("membersKo") or []), len(p["members"]), n)
+                self.assertEqual(len(row.get("memberProfiles") or []), len(p["members"]), n)
+                for m in row["memberProfiles"]:
+                    self.assertFalse(idol.has_ja(m.get("nameKo", "")), (n, m))
+
+    def test_photo_only_for_verified_two(self):
+        # がおがおfluffy(공식 X @gaomofu0406 아바타) · 椿あやね(TuneCore 아티스트 이미지) — 실제 확인분만
+        for n in NEW_PHOTO2:
+            p = self.pby[NORM(n)]
+            photo = str(p.get("photo") or "")
+            self.assertTrue(photo.startswith("assets/teams/") and photo.endswith(".webp"), n)
+            fp = ROOT / photo
+            self.assertTrue(fp.is_file(), photo)
+            raw = fp.read_bytes()
+            self.assertEqual(raw[:4], b"RIFF", n)
+            self.assertEqual(raw[8:12], b"WEBP", n)
+            self.assertGreater(len(raw), 500, n)
+            self.assertEqual(self.tby[NORM(n)].get("photo"), photo, n)
+        self.assertEqual(self.pby[NORM("がおがおfluffy")].get("photoSource"), "official_x_avatar")
+        self.assertEqual(self.pby[NORM("がおがおfluffy")].get("photoSourceUrl"), "https://x.com/gaomofu0406")
+        self.assertEqual(self.pby[NORM("椿あやね")].get("photoSource"), "tunecore_artist_image")
+        self.assertIn("tunecore.co.jp/artists/AYANE-t", self.pby[NORM("椿あやね")].get("photoSourceUrl", ""))
+        # BABY HEART — 공식 단체 사진 미확보: 억지 사진을 넣지 않는다
+        self.assertNotIn("photo", self.pby[NORM("BABY HEART")])
+        self.assertNotIn("photo", self.tby[NORM("BABY HEART")])
+
+    def test_new_profile_details(self):
+        bh = self.pby[NORM("BABY HEART")]
+        self.assertEqual(bh["members"], ["みゆ", "ゆら", "ゆいか", "ゆあ"])
+        self.assertEqual(bh["memberCount"], 4)
+        self.assertEqual(bh["links"]["x"], "https://x.com/TOPMODELSCHOOL2")
+        for mp, handle in zip(bh["memberProfiles"], ("miyuyun2424", "y_u_r_a1118", "ochui_channel", "yua19127")):
+            self.assertEqual(mp.get("xUrl"), "https://x.com/" + handle)
+        gg = self.pby[NORM("がおがおfluffy")]
+        self.assertEqual(gg["members"], ["みらん", "あくび"])
+        self.assertEqual(gg["memberCount"], 2)
+        self.assertEqual(gg["links"]["x"], "https://x.com/gaomofu0406")
+        self.assertEqual([m.get("xUrl") for m in gg["memberProfiles"]],
+                         ["https://x.com/mxxran12", "https://x.com/akubi_ephemeral"])
+        ay = self.pby[NORM("椿あやね")]
+        self.assertEqual(ay["links"]["x"], "https://x.com/ayane_tty")
+        self.assertEqual(ay["links"]["link"], "https://lit.link/ayanetty")
+        self.assertNotIn("members", ay)
+
+
+class Round8AliasTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_alias14_connected(self):
+        for alias, canon in HIGH8 + NOTATION6:
+            row = self.tby.get(NORM(alias))
+            self.assertIsNotNone(row, alias)
+            self.assertEqual(row.get("aliasOf"), canon, alias)
+            self.assertIn(alias, self.pby[NORM(canon)].get("aliases") or [], canon)
+            self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
+            # 별칭 행은 프로필 사본을 따로 두지 않는다(상세 프로필 중복 집계 방지)
+            self.assertNotIn("photo", row, alias)
+            self.assertNotIn("bioJa", row, alias)
+            self.assertEqual(row.get("target_type"), self.pby[NORM(canon)].get("target_type") or "idol", alias)
+
+    def test_high8_canon_profiles(self):
+        for canon, members in (("ももいろクローバーZ", ("百田夏菜子", "玉井詩織", "佐々木彩夏", "高城れに")),
+                               ("i☆Ris", ("芹澤優",)), ("ケセラブルー", ("梅山恋和",)),
+                               ("unFinale Tokyo", ("石田晴香", "藤江れいな"))):
+            p = self.pby[NORM(canon)]
+            for m in members:
+                self.assertIn(m, p.get("members") or [], (canon, m))
+
+    def test_auto_alias_deny_minimal_change(self):
+        self.assertNotIn("葉月(色彩RECORDS大阪/82回目の終身刑)", idol.AUTO_ALIAS_DENY)
+        # 나머지 AUTO_ALIAS_DENY 항목은 그대로
+        for n in ("あけぼし☆りさいくる (LiSA)", "KATSU(angela)", "atsuko(angela)", "上杉真央(mAO)", "三森みな"):
+            self.assertIn(n, idol.AUTO_ALIAS_DENY)
+        # 자동 승격 금지 가드(솔로 병행)는 수동 별칭 우선 원칙에 따라 그대로 둔다
+        for n in ("芹澤優", "佐々木彩夏", "梅山恋和", "玉井詩織", "石田晴香", "藤江れいな", "百田夏菜子", "高城れに"):
+            self.assertIn(n, idol.AUTO_ALIAS_SOLO_RISK)
+            self.assertEqual(idol._auto_alias_blocked(n, n), "solo_risk")
+        self.assertEqual(idol._auto_alias_blocked("あけぼし☆りさいくる (LiSA)", "あけぼし☆りさいくる"), "deny")
+
+
+class Round8RankingFallbackTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_ranking_only_64_have_team_rows(self):
+        names = list(idol.ROUND8_PROFILE_ONLY_RANKING_TEAMS)
+        self.assertEqual(len(names), 64)
+        for n in names:
+            k = NORM(n)
+            self.assertIn(k, idol.PROFILE_ONLY_TEAM_KEYS, n)
+            row = self.tby.get(k)
+            self.assertIsNotNone(row, n)
+            self.assertIsNone(row.get("aliasOf"), n)
+            self.assertEqual(row.get("eventCount"), 0, n)
+            p = self.pby[k]
+            self.assertEqual(row.get("photo"), p.get("photo"), n)
+            self.assertEqual(row.get("members"), p.get("members"), n)
+            self.assertEqual(row.get("bioJa"), p.get("bioJa"), n)
+
+    def test_ranking_team_sample_names(self):
+        for n in RANK_ONLY_SAMPLE:
+            self.assertIn(NORM(n), idol.PROFILE_ONLY_TEAM_KEYS, n)
+        row = self.tby[NORM("ふぇありーているず！")]
+        self.assertEqual(row.get("name"), "ふぇありーているず！")
+        self.assertTrue(str(row.get("photo", "")).startswith("assets/teams/"))
+        self.assertEqual(len(row.get("members") or []), 7)
+
+    def test_every_ranking_team_has_team_row(self):
+        missing = [t["name"] for t in self.mf["teams"] if NORM(t["name"]) not in self.tby]
+        self.assertEqual(missing, [], missing[:10])
+
+    def test_love_display_name_and_ranking(self):
+        row = self.tby.get(NORM("=LOVE"))
+        self.assertIsNotNone(row)
+        self.assertEqual(row.get("name"), "=LOVE")
+        self.assertIsNone(row.get("aliasOf"))
+        self.assertEqual(row.get("category"), "major")
+        self.assertEqual(row.get("target_type"), "idol")
+        self.assertEqual(row.get("eventCount"), 9)
+        self.assertFalse(any(t["name"] == "LO×VE" for t in self.teams_doc["teams"]))
+        # 랭킹 1위 그대로 — teamKey 'love' · 이름 '=LOVE'
+        rt = next(t for t in self.mf["teams"] if t["rank"] == 1)
+        self.assertEqual(rt["name"], "=LOVE")
+        self.assertEqual(rt["teamKey"], "love")
+        self.assertEqual(rt["followersSum"], 4176275)
+        self.assertEqual(NORM(rt["name"]), NORM(row["name"]))
+        self.assertEqual(NORM(row["name"]), "love")
+        self.assertEqual(idol.TEAM_DISPLAY_NAME_OVERRIDES.get("love"), "=LOVE")
+        love_members = [m for m in self.mf["members"] if m["teamKey"] == "love"]
+        self.assertEqual(len(love_members), 10)
+        for m in love_members:
+            self.assertEqual(m["rank"], m["rank"])  # 순위 연속성은 아래에서 전수 확인
+        self.assertEqual(sorted(m["rank"] for m in love_members)[0] >= 1, True)
+
+
+class Round8CleanupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_sakamichi_target_type_idol(self):
+        for n in ("사쿠라자카46 (櫻坂46)", "히나타자카46 (日向坂46)"):
+            p = self.pby[NORM(n)]
+            self.assertEqual(p.get("target_type"), "idol", n)
+            self.assertEqual(p.get("category"), "major", n)
+            self.assertEqual(self.tby[NORM(n)].get("target_type"), "idol", n)
+        for a in ("櫻坂46", "日向坂46", "사쿠라자카46"):
+            row = self.tby[NORM(a)]
+            self.assertEqual(row.get("target_type"), "idol", a)
+            self.assertEqual(row.get("category"), "major", a)
+
+    def test_sugoi_band_profile_artist(self):
+        p = self.pby[NORM("すごいバンド名にしたかった。")]
+        self.assertEqual(p.get("category"), "artist")
+        self.assertEqual(p.get("target_type"), "artist")
+        self.assertIn("ロックバンド", p.get("bioJa", ""))
+        self.assertNotIn("アイドルグループ", p.get("bioJa", ""))
+        row = self.tby[NORM("すごいバンド名にしたかった。")]
+        self.assertEqual((row.get("category"), row.get("target_type")), ("artist", "artist"))
+
+    def test_bioja_member_counts(self):
+        anew = self.pby[NORM("anew")]
+        self.assertIn("5人組アイドルグループanew", anew["bioJa"])
+        self.assertNotIn("4人組", anew["bioJa"])
+        self.assertEqual(len(anew["members"]), 5)
+        self.assertEqual(self.tby[NORM("anew")].get("bioJa"), anew["bioJa"])
+        q = self.pby[NORM("クマリデパート")]
+        self.assertIn("5人組アイドルグループ", q["bioJa"])
+        self.assertNotIn("６人組", q["bioJa"])
+        self.assertNotIn("6人組", q["bioJa"])
+        self.assertEqual(len(q["members"]), 5)
+        self.assertEqual(self.tby[NORM("クマリデパート")].get("bioJa"), q["bioJa"])
+        rx = re.compile(r"(現在(\d+)人で活動中|(\d+)人組)")
+        bad = []
+        for p in self.prof_doc["teams"]:
+            m = re.search(r"(\d+)人組", p.get("bioJa") or "")
+            if m and p.get("members") is not None and len(p["members"]) != int(m.group(1)):
+                bad.append((p["name"], m.group(0), len(p["members"])))
+        # 허용 2건(라운드7 감사 확인): Atelier Palette(3그룹×7명=21명 합산) · 晴れのち恋(7人組이나 확인 멤버 2명만 기재)
+        allowed = {"Atelier Palette", "晴れのち恋"}
+        self.assertEqual([b for b in bad if b[0] not in allowed], [])
+
+    def test_unreferenced_asset_deleted(self):
+        self.assertFalse((ROOT / "assets" / "teams" / "productionhns-m10.webp").exists())
+
+
+class Round8CoverageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
+
+    def test_team_counts_and_coverage(self):
+        teams = self.teams_doc["teams"]
+        self.assertEqual(len(teams), 4604)
+        self.assertEqual(self.teams_doc["counts"]["teams"], 4604)
+        self.assertEqual(len(self.prof_doc["teams"]), 2220)
+        alias_rows = [t for t in teams if t.get("aliasOf")]
+        self.assertEqual(len(alias_rows), 764)
+        direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
+        self.assertEqual(len(direct), 2169)
+        covered = len(direct) + len(alias_rows)
+        self.assertEqual(covered, 2933)
+        self.assertAlmostEqual(round(covered / 4604.0 * 100, 2), 63.71, places=2)
+        idol_teams = [t for t in teams if t.get("target_type") == "idol"]
+        idol_covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
+        self.assertEqual(len(idol_teams), 3766)
+        self.assertEqual(len(idol_covered), 2924)
+        pct = round(len(idol_covered) / len(idol_teams) * 100, 2)
+        self.assertAlmostEqual(pct, 77.64, places=2)
+        self.assertGreater(pct, 75.0)
+
+    def test_target_type_distribution(self):
+        tt = {}
+        for t in self.teams_doc["teams"]:
+            tt[t.get("target_type")] = tt.get(t.get("target_type"), 0) + 1
+        self.assertEqual(tt.get("idol"), 3766)
+        self.assertEqual(tt.get("artist"), 792)
+        self.assertEqual(tt.get("character"), 46)
+        self.assertEqual(self.teams_doc["counts"]["target_type"]["artist"], 792)
+
+    def test_ranking_file_unchanged_except_total_members(self):
+        mf = self.mf
+        self.assertEqual(mf["counts"]["members"], 6459)
+        self.assertEqual(mf["counts"]["collected"], 6519)
+        self.assertEqual(mf["coverage"]["totalMembers"], 7870)
+        self.assertEqual(mf["counts"]["totalMembers"], 7870)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7870.0, 4), places=4)
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5982,
+                                            "teamsMajor": 56, "teamsUnderground": 1211})
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1268)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6460)))
+
+
+if __name__ == "__main__":
+    unittest.main()

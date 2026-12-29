@@ -229,10 +229,10 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["members"], 6459)
         self.assertEqual(self.mf["coverage"]["collected"], 6519)
         self.assertEqual(self.mf["counts"]["collected"], 6519)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7864)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 7864)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7870)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 7870)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(6519 / 7864.0, 4), places=4)
+                               round(6519 / 7870.0, 4), places=4)
         self.assertEqual([m["rank"] for m in members], list(range(1, 6460)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)

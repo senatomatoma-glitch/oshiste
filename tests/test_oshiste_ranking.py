@@ -98,7 +98,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  totalMembers 7,795→7,864(신규 프로필 high 23팀 memberProfiles +70 · 島村 −1) · ratio 0.829 ·
         #  membersMajor 145→477(B 42팀 312 + i☆Ris 5 + iLiFE! 7 + 高嶺のなでしこ 8) · teamsMajor 11→56 ·
         #  팀 랭킹 きゅるりんってしてみて 12→13위 · ハイシーユース 372→375위. partialTeams 135 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7864)
+        # (2026-12-29 라운드8 스캔 병합: 신규 프로필 high 3 중 がおがおfluffy 2명 · BABY HEART 4명 = +6 → 7,870 ·
+        #  ratio 0.829→0.8283. 팔로워 미수집이라 collected 6,519 · 랭킹 tierCounts 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7870)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

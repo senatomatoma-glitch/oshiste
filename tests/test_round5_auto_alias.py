@@ -205,6 +205,8 @@ class Round5DataRegressionTests(unittest.TestCase):
         #  · YUI·COCO(RAD SUPERIORS) · sana(Sakur Bloom Superiors): harmonize-company 공식 멤버 목록
         #  · LってなんのLですか？→Lって何のLですか？ · Maid in Maiden→Made in Maiden: 공식 표기 확인
         #  (Lua-flory 는 라운드6에서 정본 행이 되어 aliasOf 없음 — Lua-fllory 가 별칭 행.)
+        # 2026-12-29 라운드8: round8 스캔에서 high 8(그룹+멤버 동시 라인업)+표기 변형 6 중 hold 목록에 있던 12건을
+        #  수동 별칭(TEAM_ALIASES·프로필 aliases)으로 승격 — 자동 규칙(AUTO_ALIAS_SOLO_RISK·R4_HELD)은 그대로 둔다.
         hold_path = None
         for cand in (ROOT.parent / "oshiste-round5-scan" / "event_member_aliases_round5.json",
                      Path("/workspace/oshiste-round5-scan/event_member_aliases_round5.json")):
@@ -219,6 +221,11 @@ class Round5DataRegressionTests(unittest.TestCase):
         self.assertEqual(merged, sorted([
             "COCO(RAD SUPERIORS)", "LってなんのLですか？", "Maid in Maiden",
             "YUI(RAD SUPERIORS)", "sana(Sakur Bloom Superiors)",
+            # 라운드8 승격 10건 (high 8 + 표기 변형 6 중 round5 hold 목록에 있던 10건.
+            #  IVY(アイドル)·大阪24区ガールズ～2027お正月特別編成～ 는 round5 hold 목록에 없던 표기 변형.)
+            "百田夏菜子", "玉井詩織", "佐々木彩夏", "高城れに", "芹澤優", "梅山恋和", "石田晴香", "藤江れいな",
+            "暁みゆ（From.リベルナント）", "オープニングアクト：BLUE DAYS CLUB",
+            "葉月(色彩RECORDS大阪/82回目の終身刑)", "[Guest] ちっぽけほのか",
         ]))
 
     def test_round5_medium_held_promoted_in_round6(self):

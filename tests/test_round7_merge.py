@@ -215,8 +215,8 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["fullTeams"], 1132)
         self.assertEqual(mf["counts"]["members"], 6459)
         self.assertEqual(mf["coverage"]["collected"], 6519)
-        self.assertEqual(mf["coverage"]["totalMembers"], 7864)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7864.0, 4), places=4)
+        self.assertEqual(mf["coverage"]["totalMembers"], 7870)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(6519 / 7870.0, 4), places=4)
 
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
