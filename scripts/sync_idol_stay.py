@@ -5122,6 +5122,13 @@ def _clean_member_profiles(items) -> list:
                 item[field] = val.strip()
         if m.get("excludeFromRanking") is True:
             item["excludeFromRanking"] = True  # K-POP 솔로 등 랭킹 제외 멤버(2026-12-28)
+        # 멤버 사진 출처(프로필 문서와 같은 값 보존 · 2026-12-29)
+        p_src = str(m.get("photoSource") or "").strip()
+        if p_src:
+            item["photoSource"] = p_src
+        p_src_url = str(m.get("photoSourceUrl") or "").strip()
+        if p_src_url.startswith("https://"):
+            item["photoSourceUrl"] = p_src_url
         out.append(item)
     return out
 
