@@ -77,6 +77,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; idol-stay-sync/1.0)"
+# 출연진(lineup) 최대 길이 (2026-12-29 라운드9) — [:30]/[:60] 하드캡으로 대형 페스 출연진이 잘리지 않게
+# 200팀까지 보존한다. idol_extra_sources.LINEUP_MAX 와 같은 값(두 모듈 공통 규약, 회귀 테스트 test_round9_merge.py).
+LINEUP_MAX = 200
 
 EVENTS_PATH = os.path.join(BASE, "data", "idol_events.json")
 CONFIG_PATH = os.path.join(BASE, "config", "nook_listings.json")
@@ -2293,7 +2296,7 @@ def parse_deseo_month(text: str, y: int, m: int, site: str = "deseo", month_url:
                 goods = goods_prices.extract_goods_from_html(detail_html)
             except Exception:  # noqa: BLE001
                 goods = []
-            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+            detail = {"lineup": lineup[:LINEUP_MAX], "openTime": open_t, "startTime": start_t, "timeText": "",
                       "price": price, "ticketLinks": _livehouse_ticket_links(detail_html), "goodsPrices": goods}
             # 개별 상세 페이지가 없어 제목·날짜로 고정 ID 을 만든다(실행할 때마다 같은 ID).
             digest = hashlib.sha1(("%s|%s" % (day.isoformat(), title)).encode("utf-8")).hexdigest()[:10]
@@ -2358,7 +2361,7 @@ def parse_creato_detail(text: str) -> dict:
     try:
         m = re.search(r'<p class="performer">(.*?)</p>', src, re.S)
         if m:
-            out["lineup"] = _split_names(m.group(1))[:60]
+            out["lineup"] = _split_names(m.group(1))[:LINEUP_MAX]
     except Exception:  # noqa: BLE001
         pass
     try:
@@ -2454,7 +2457,7 @@ def parse_revoice_detail(text: str) -> dict:
             for label, val in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", dl.group(1), re.S):
                 key = _clean_text(label).replace(" ", "")
                 if key in ("出演", "出演者"):
-                    out["lineup"] = _split_names(val)[:60]
+                    out["lineup"] = _split_names(val)[:LINEUP_MAX]
                 elif "開場" in key and "開演" in key:
                     v = _clean_text(re.sub(r"<br\s*/?>", " ", val, flags=re.I))
                     hm = re.match(r"\s*(\d{1,2}:\d{2})\s*[/／]\s*(\d{1,2}:\d{2})", v)
@@ -2584,7 +2587,7 @@ def parse_ldk_month(text: str, y: int, m: int, site: str = "ldk", month_url: str
                 goods = goods_prices.extract_goods_from_html(content)
             except Exception:  # noqa: BLE001
                 goods = []
-            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+            detail = {"lineup": lineup[:LINEUP_MAX], "openTime": open_t, "startTime": start_t, "timeText": "",
                       "price": price, "ticketLinks": _livehouse_ticket_hosts_links(content),
                       "goodsPrices": goods}
             out.append({"site": site, "date": day.isoformat(), "title": title,
@@ -2652,7 +2655,7 @@ def parse_hearts_month(text: str, y: int, m: int, site: str = "heartsnext") -> l
                     start_t = _midnight_start(open_t, "%02d:%s" % (int(om.group(3)), om.group(4)))
                 if "|" in info or "｜" in info:
                     price = re.split(r"[|｜]", info, 1)[1].strip()[:220]
-            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+            detail = {"lineup": lineup[:LINEUP_MAX], "openTime": open_t, "startTime": start_t, "timeText": "",
                       "price": price, "ticketLinks": _livehouse_ticket_hosts_links(blk), "goodsPrices": []}
             out.append({"site": site, "date": day.isoformat(), "title": title,
                         "detailUrl": url, "detailId": did, "detail": detail})
@@ -2718,7 +2721,7 @@ def parse_omatsuri_month(text: str, y: int, m: int, site: str = "marz", base_url
                 if t and t not in prices:
                     prices.append(t)
             price = " / ".join(prices)[:220] if prices else ""
-            detail = {"lineup": lineup[:60], "openTime": open_t, "startTime": start_t, "timeText": "",
+            detail = {"lineup": lineup[:LINEUP_MAX], "openTime": open_t, "startTime": start_t, "timeText": "",
                       "price": price, "ticketLinks": _livehouse_ticket_hosts_links(blk), "goodsPrices": []}
             out.append({"site": site, "date": iso, "title": title,
                         "detailUrl": (base_url.rstrip("/") + "/events/" + eid) if base_url else "",
@@ -2792,7 +2795,7 @@ def parse_pigoo_events(text: str, today: datetime.date = None, horizon: int = No
             if rs or re_:
                 sales.append({"labelJa": "予約", "labelKo": "예약", "kind": "general",
                               "start": _iso_jst_naive(rs), "end": _iso_jst_naive(re_), "status": ""})
-            detail = {"lineup": lineup[:60], "openTime": open_raw if open_raw and open_raw != "00:00" else "",
+            detail = {"lineup": lineup[:LINEUP_MAX], "openTime": open_raw if open_raw and open_raw != "00:00" else "",
                       "startTime": _midnight_start(open_raw, open_t) if open_t else "", "timeText": "",
                       "price": " / ".join(bits)[:220], "ticketLinks": ticket_links, "goodsPrices": []}
             if sales:
@@ -3709,7 +3712,7 @@ def parse_idolgenba_page(text: str, date_iso: str, regions=("osaka", "kobe")) ->
                 if name and name not in lineup:
                     lineup.append(name)
             if lineup:
-                rec["lineup"] = lineup[:30]
+                rec["lineup"] = lineup[:LINEUP_MAX]
             links = _ticket_links_from(art)
             if links:
                 rec["ticketLinks"] = links
@@ -3758,7 +3761,7 @@ def parse_idolwatch_page(text: str, regions=("osaka", "kobe")) -> list:
             v_m = re.search(r'class="iw-l-ev__venue"[^>]*>(.*?)</span>', blk, re.S)
             if v_m:
                 rec["venue"] = _clean_text(re.sub(r"<svg.*?</svg>", " ", v_m.group(1), flags=re.S))
-            rec["lineup"] = [_clean_text(x) for x in re.findall(r'class="iw-l-chip"[^>]*>(.*?)</span>', blk, re.S)][:30]
+            rec["lineup"] = [_clean_text(x) for x in re.findall(r'class="iw-l-chip"[^>]*>(.*?)</span>', blk, re.S)][:LINEUP_MAX]
             region = classify_region(" ".join([rec.get("venue", ""), rec["title"]]))
             if regions and region not in regions:
                 continue
@@ -3803,7 +3806,7 @@ def parse_idol_live_page(text: str, regions=("osaka", "kobe")) -> list:
                 rec["venue"] = re.sub(r"[（(][^）)]*(?:府|県|都|道)[）)]\s*$", "", vm.group(1)).strip()
             pm = re.search(r'class="ev-perf">(.*?)</span>', blk, re.S)
             if pm:
-                rec["lineup"] = [x.strip() for x in _clean_text(pm.group(1)).split(" / ") if x.strip()][:30]
+                rec["lineup"] = [x.strip() for x in _clean_text(pm.group(1)).split(" / ") if x.strip()][:LINEUP_MAX]
             region = classify_region(" ".join([rec.get("venue", ""), rec.get("title", "")]))
             if regions and region not in regions:
                 continue
@@ -4040,7 +4043,7 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
 def _portal_to_event(rec: dict) -> dict:
     day = datetime.date.fromisoformat(rec["date"])
     lineup = [str(x).strip() for x in (rec.get("lineup") or [])
-              if str(x).strip() and not is_placeholder_team_name(str(x).strip())][:30]
+              if str(x).strip() and not is_placeholder_team_name(str(x).strip())][:LINEUP_MAX]
     title = (rec.get("title") or (lineup[0] if lineup else "공연")).strip()
     venue = (rec.get("venue") or "회장 미확인").strip()
     digest = hashlib.sha1((rec.get("detailUrl") or (rec["date"] + title)).encode("utf-8")).hexdigest()[:10]

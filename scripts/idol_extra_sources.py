@@ -28,6 +28,11 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; oshiste-sync/1.0; +https://oshiste.com/)"
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# 출연진(lineup) 최대 길이 (2026-12-29 라운드9) — 예전에는 파서·확장 경로곳곳에 [:30] 하드캡이 있어
+# 대형 페스(예: ASTROFES 2027 -OSAKA- 55팀)의 출연진이 30팀에서 잘렸다. 200팀까지 보존한다(사실상 상한 없음).
+# ⚠ lineup·performer·actors·tags·names 를 자를 때 이 상수를 쓴다 — [:30] 같은 숫자 하드캡을 다시 넣지 않는다.
+LINEUP_MAX = 200
+
 # --- 아이돌 판별(관련 팀명 또는 키워드) -----------------------------------------
 _IDOL_KW = re.compile(
     r"アイドル|対バン|対バンライブ|定期公演|生誕祭|生誕ライブ|生誕公演|生誕|学園|ガールズ|"
@@ -799,7 +804,7 @@ def parse_ticketdive_search(text: str, today: datetime.date, horizon: int, regio
                 "title": title,
                 "venue": venue,
                 "startTime": "",
-                "lineup": performers[:30],
+                "lineup": performers[:LINEUP_MAX],
                 "ticketLinks": [{"label": "티켓", "url": "https://ticketdive.com/event/%s" % url_key}],
                 "region": region,
                 "long": True,
@@ -1210,7 +1215,7 @@ def parse_tiget_list(text: str, today: datetime.date, horizon: int, regions=("os
                 "title": title,
                 "venue": "",
                 "venuePrefecture": place,
-                "lineup": [x.strip() for x in perf.split(" / ") if x.strip()][:30],
+                "lineup": [x.strip() for x in perf.split(" / ") if x.strip()][:LINEUP_MAX],
                 "region": region,
                 "long": True,
                 "tigetId": eid,
@@ -1425,7 +1430,7 @@ def parse_gorilla_month(text: str, y: int, m: int) -> list:
                 start_t = _hhmm(sm.group(1))
             out.append({"source": "gorilla", "date": _iso(d), "detailUrl": href, "title": title,
                         "venue": "GORILLA HALL OSAKA", "openTime": open_t, "startTime": start_t,
-                        "lineup": lineup[:30], "region": "osaka", "long": True, "_text": _clean(blk)})
+                        "lineup": lineup[:LINEUP_MAX], "region": "osaka", "long": True, "_text": _clean(blk)})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -1555,7 +1560,7 @@ def parse_esaka_muse(text: str, y: int, m: int, venue: str = "ESAKA MUSE",
             out.append({"source": source, "date": _iso(d),
                         "detailUrl": "%s?year=%d&month=%02d" % (base_url, y, m),
                         "title": title, "venue": venue, "openTime": op, "startTime": st,
-                        "lineup": lineup[:30], "region": region, "long": True, "_text": title + " " + " / ".join(lineup) + " " + ptxt})
+                        "lineup": lineup[:LINEUP_MAX], "region": region, "long": True, "_text": title + " " + " / ".join(lineup) + " " + ptxt})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -1729,7 +1734,7 @@ def _lp_card_records(text: str) -> list:
             tag = _clean(gmatch.group(1)) if gmatch else ""
             out.append({"lpId": eid, "title": title, "date": d0, "endDate": d1,
                         "startTime": start_t, "venue": vtxt, "pref": pref,
-                        "lineup": lineup[:30], "tag": tag})
+                        "lineup": lineup[:LINEUP_MAX], "tag": tag})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -1894,7 +1899,7 @@ def parse_livepocket_detail(text: str) -> dict:
                     if x and x not in names:
                         names.append(x)
         if names:
-            out["performer"] = names[:30]
+            out["performer"] = names[:LINEUP_MAX]
         org = node.get("organizer")
         if isinstance(org, dict):
             if org.get("name"):
@@ -2026,7 +2031,7 @@ def _apply_livepocket_entry(rec: dict, ent: dict) -> None:
         rec["price"] = "¥%s〜" % "{:,}".format(min(prices))
     perf = [str(x).strip() for x in (ent.get("performer") or []) if str(x).strip()]
     if perf and len(perf) > len(rec.get("lineup") or []):
-        rec["lineup"] = perf[:30]
+        rec["lineup"] = perf[:LINEUP_MAX]
     if ent.get("organizerName"):
         rec["organizerName"] = ent["organizerName"]
     if ent.get("organizerUrl"):
@@ -2289,7 +2294,7 @@ def _eventernote_rows(text: str, venue_fallback: str = "") -> list:
             sm = re.search(r"開演\s*(\d{1,2}[:：]\d{2})", t)
             out.append({"enId": tm.group(1), "date": dm.group(1), "title": _clean(tm.group(2)),
                         "venue": venue, "openTime": _hhmm(om.group(1)) if om else "",
-                        "startTime": _hhmm(sm.group(1)) if sm else "", "lineup": actors[:30]})
+                        "startTime": _hhmm(sm.group(1)) if sm else "", "lineup": actors[:LINEUP_MAX]})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -2407,7 +2412,7 @@ def parse_livefans_venue_page(text: str, venue: str = "", region: str = "osaka")
             out.append({"source": "livefans", "date": day,
                         "detailUrl": "https://www.livefans.jp/events/%s" % eid.group(1),
                         "title": title, "venue": vname, "startTime": start_t,
-                        "lineup": lineup[:30], "region": region, "long": True,
+                        "lineup": lineup[:LINEUP_MAX], "region": region, "long": True,
                         "lfId": eid.group(1), "lfGenres": genres})
         except Exception:  # noqa: BLE001
             continue
@@ -2566,7 +2571,7 @@ def parse_tower_shibuya_posts(doc, today: datetime.date, horizon: int) -> list:
             # 공식 SPA 의 상세 라우트 /history/{YYYY}/{M}/{D}/{databaseId} (basename=/history, 0 패딩 없음)
             detail_url = ("%s/%d/%d/%d/%s" % (TW_EVENT_BASE, day.year, day.month, day.day, bid)) if bid else ""
             rec = {"source": "tower_shibuya", "date": d, "title": title, "venue": TW_VENUE_JA,
-                   "lineup": tags[:30], "startTime": start_t, "region": "tokyo", "long": True,
+                   "lineup": tags[:LINEUP_MAX], "startTime": start_t, "region": "tokyo", "long": True,
                    "detailUrl": detail_url, "cats": cats}
             if _TW_FREE.search(title + " " + " ".join(tags)):
                 rec["price"] = "観覧無料"
@@ -3636,7 +3641,7 @@ def parse_idolgenba_detail_lineup(text: str) -> list:
                     nm = _clean(str(p["name"]))
                     if nm and nm not in names:
                         names.append(nm)
-            return names[:60]
+            return names[:LINEUP_MAX]
     return []
 
 
@@ -3668,6 +3673,6 @@ def expand_idolgenba_lineups(records: list, budget: int = 40) -> dict:
             continue
         st["fetched"] += 1
         if names and len(names) > len(rec.get("lineup") or []):
-            rec["lineup"] = names[:30]
+            rec["lineup"] = names[:LINEUP_MAX]
             st["expanded"] += 1
     return st

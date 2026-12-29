@@ -167,6 +167,22 @@ EVENT_FIELD_PATCHES = {
         "tour": "18:00 개연 · 23:30 카운트다운 · 00:00~ HEROINES LEAGUE 순위 발표 라이브(최종 iLiFE! 02:50~ · 03:30경 종료)",
         "tourJa": "18:00 開演・23:30 カウントダウン・00:00〜 HEROINES LEAGUE ランキング発表ライブ（ラスト iLiFE! 02:50〜・3:30頃終了）",
     },
+    # ASTROFES 2027 -OSAKA- (2027-01-31, 心斎橋JANUS / OSAKA MUSE / THE LIVE HOUSE soma / 心斎橋CLAPPER)
+    # — 세나님 승인 #113475 (2026-12-29). 공식 TicketDive https://ticketdive.com/event/20270131_astrofes
+    #   · 공식 페이지 【出演者】 55팀(meta description) — 포털 자동수집이 lineup[:30] 하드캡으로 앞 30팀에서
+    #     잘려 있던 것을 공식 55팀 전체로 고정한다(KAMuRO〜Charlotte 누락 25팀 포함).
+    #   · 공식 페이지 前売券 ¥4,500・ドリンク代別（+1Drink ¥700）확인. 当日券 ¥5,500 은 세나님 지시값.
+    "portal-tick-79adf683fc": {
+        "lineup": ["MAPA", "FOKALITE", "KRD8", "雨模様のソラリス", "WT☆Egret", "lonlium", "MAGMAZ", "NO♡AF", "8°世界が変われば、", "ゆるめるモ！", "ChanceMovement", "新章 大阪☆春夏秋冬", "シンセカイヒーロー", "AIMIA", "開歌-かいか-", "感情線は時をこえて", "イロハサクラ", "YUGUREMI", "tune time capsule", "Rebel Rebel", "EVERYTHING IS WONDER", "メリーミューズ", "キューハチパーセント", "PULSAR_CLIMAX", "天色のメロディー", "il pleut", "ELEVYZ", "Squall Line", "POLARIS", "sus-tain", "KAMuRO", "LΩPARA", "YOUR ADVISORY BOARD", "プラチナリボン", "matatabi", "fille mimi", "Twilight BlooM.", "LØISLOID", "わんだふる×ぱにっく", "ParaMilia", "Arch Angel", "CLANCROWN", "BE≠CAN", "bae<3", "ひろいんあっぷでーと", "狂鳴-ｷｮｳﾒｲ-", "リリシック学園", "リボンのないぷれぜんと", "スキトオルアオ", "AIWO", "すいーとふりる", "セツナフロート", "うぃるめり！", "berliner filling wish", "Charlotte"],
+        "price": "前売 ¥4,500 / 当日 ¥5,500 (+1D ¥700)",
+        "price_ja": "前売券 ¥4,500 / 当日券 ¥5,500（+1D ¥700）",
+        "tour": "신사이바시 4개장 55조+ 대형 페스 · 전매 ¥4,500 / 당일 ¥5,500 (+1D ¥700)",
+        "tourJa": "心斎橋4会場 55組+ 大型フェス · 前売 ¥4,500 / 当日 ¥5,500（+1D ¥700）",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 ¥5,500",
+        "walkInNoteJa": "当日券 ¥5,500",
+        "search": "infinity live presents『astrofes 2027 -osaka-』 心斎橋janus muse soma clapper mapa fokalite krd8 雨模様のソラリス wt☆egret lonlium magmaz no♡af 8°世界が変われば、 ゆるめるモ！ chancemovement 新章 大阪☆春夏秋冬 シンセカイヒーロー aimia 開歌-かいか- 感情線は時をこえて イロハサクラ yuguremi tune time capsule rebel rebel everything is wonder メリーミューズ キューハチパーセント pulsar_climax 天色のメロディー il pleut elevyz squall line polaris sus-tain kamuro lωpara your advisory board プラチナリボン matatabi fille mimi twilight bloom. løisloid わんだふる×ぱにっく paramilia arch angel clancrown be≠can bae<3 ひろいんあっぷでーと 狂鳴-ｷｮｳﾒｲ- リリシック学園 リボンのないぷれぜんと スキトオルアオ aiwo すいーとふりる セツナフロート うぃるめり！ berliner filling wish charlotte",
+    },
 }
 
 

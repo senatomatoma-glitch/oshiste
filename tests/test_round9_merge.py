@@ -306,5 +306,99 @@ class Round9CoverageTests(unittest.TestCase):
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.64)
 
 
+class Round9AstrofesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.portal = json.loads((ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"))["events"]
+        cls.planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))["events"]
+        cls.curated = json.loads((ROOT / "data" / "idol_events.json").read_text(encoding="utf-8"))["events"]
+
+    def test_portal_astrofes_lineup_55_and_price(self):
+        ev = [e for e in self.portal if e.get("id") == "portal-tick-79adf683fc"][0]
+        self.assertEqual(len(ev["lineup"]), 55)
+        self.assertEqual(ev["lineup"][0], "MAPA")
+        self.assertEqual(ev["lineup"][-1], "Charlotte")
+        for n in ASTRO_MISSING25:
+            self.assertIn(n, ev["lineup"], n)
+        self.assertEqual(len(set(ev["lineup"])), 55)
+        self.assertIn("¥4,500", ev["price"])
+        self.assertIn("¥5,500", ev["price"])
+        self.assertIn("1D", ev["price"])
+        self.assertEqual(ev.get("walkIn"), "ok")
+        self.assertIn("5,500", ev.get("walkInNoteKo", ""))
+
+    def test_curated_and_planner_astrofes(self):
+        ev = [e for e in self.curated if e.get("id") == "chika-astrofes-20270131"][0]
+        self.assertEqual(len(ev["lineup"]), 55)
+        self.assertIn("当日 ¥5,500", ev["price"])
+        self.assertIn("当日 ¥5,500", ev["price_ja"])
+        pe = [e for e in self.planner if e.get("id") == "chika-astrofes-20270131"][0]
+        self.assertEqual(pe.get("priceJpy"), 4500)
+        self.assertEqual(pe.get("walkIn"), "ok")
+        self.assertIn("5,500", pe.get("walkInNoteKo", ""))
+        # planner 색인은 모든 이벤트에 lineup 필드를 두지 않는다(경량 색인 스키마) — 카드 본문은 별도 청크 HTML.
+        self.assertEqual(sum(1 for e in self.planner if "lineup" in e), 0)
+
+    def test_card_html_contains_all_55(self):
+        blob = ""
+        for f in sorted(glob.glob(str(ROOT / "data" / "idol_stay_events_chunk_*.json"))):
+            d = json.loads(Path(f).read_text(encoding="utf-8"))
+            for h in d.get("html") or []:
+                if "ASTROFES" in h and "KAMuRO" in h:
+                    blob = h
+                    break
+            if blob:
+                break
+        self.assertTrue(blob)
+        self.assertIn("Charlotte", blob)
+
+
+class Round9LineupCapTests(unittest.TestCase):
+    """lineup 30팀 하드캡 재도입 방지 — 라운드9(ASTROFES 55팀 절단) 회귀."""
+
+    def test_lineup_max_constant(self):
+        self.assertEqual(extra.LINEUP_MAX, 200)
+        self.assertEqual(idol.LINEUP_MAX, 200)
+        self.assertGreaterEqual(extra.LINEUP_MAX, 120)
+
+    def test_no_small_numeric_lineup_slices_in_collectors(self):
+        pat = re.compile(r"\[\s*:\s*(\d{1,3})\s*\]")
+        offenders = []
+        for rel in ("scripts/idol_extra_sources.py", "scripts/sync_idol_stay.py"):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            # 주석(COMMENT)·문자열(STRING) 토큰은 코드가 아니므로 제외
+            pieces = []
+            for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+                if tok.type in (tokenize.COMMENT, tokenize.STRING, tokenize.NL, tokenize.NEWLINE):
+                    pieces.append(" ")
+                else:
+                    pieces.append(tok.string)
+            code = " ".join(pieces)
+            for m in pat.finditer(code):
+                n = int(m.group(1))
+                if n <= 100:
+                    ctx = code[max(0, m.start() - 60):m.end() + 10]
+                    if re.search(r"lineup|performers|actors|tags|names|performer", ctx, re.I):
+                        offenders.append((rel, n, ctx.strip()))
+        self.assertEqual(offenders, [])
+
+    def test_portal_to_event_keeps_55_lineup(self):
+        names = ["MAPA", "FOKALITE"] + ["チーム%d" % i for i in range(52)] + ["Charlotte"]
+        self.assertEqual(len(names), 55)
+        rec = {"source": "ticketdive", "date": "2027-01-31", "detailUrl": "https://ticketdive.com/event/x",
+               "title": "ASTROFES", "venue": "心斎橋JANUS", "lineup": names}
+        ev = idol._portal_to_event(rec)
+        self.assertEqual(len(ev["lineup"]), 55)
+        self.assertEqual(ev["lineup"][-1], "Charlotte")
+
+    def test_idolgenba_detail_lineup_keeps_55(self):
+        perf = [{"@type": "MusicGroup", "name": "チーム%d" % i} for i in range(55)]
+        html = '<script type="application/ld+json">' + json.dumps(
+            {"@type": "MusicEvent", "performer": perf}, ensure_ascii=False) + "</script>"
+        names = extra.parse_idolgenba_detail_lineup(html)
+        self.assertEqual(len(names), 55)
+        self.assertEqual(names[-1], "チーム54")
+
+
 if __name__ == "__main__":
     unittest.main()
