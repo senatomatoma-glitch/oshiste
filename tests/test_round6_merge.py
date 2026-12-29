@@ -66,16 +66,17 @@ ALIAS_37 = [
 MEMBER_ENRICHED = {
     "the Nulls": ["みにゅん", "ナツミエマ", "オクヤマウイ", "にべ子"],
     "ハイシーユース": ["十南りお", "花咲ゆゆ", "華山結名", "マチカネアオイ", "虹花まる", "星沢玲衣",
-                     "真白モカ", "天乃みりおん", "千斗星愛莉", "エンジェルリリア", "久保田もも"],
+                     "真白モカ", "天乃みりおん", "千斗星愛莉", "久保田もも", "桜乃いち葉"],
     "RAD SUPERIORS": ["ANJU", "YUI", "YURI", "SARA", "COCO"],
     "Sakura Bloom Superiors": ["miko", "sa-ra", "sana", "nami", "cocco"],
     "スプラウト学園": ["あかり", "いちの", "かな", "すいね", "しほ"],
 }
 
 # 메이저·STARTO 아이돌 오분류 0 가드
+# (2026-12-29 라운드7 — 純烈은 ja.wikipedia 확인으로 artist medium 8팀에 포함돼 artist 로 분리 — 이 가드에서 제외.)
 MAJOR_IDOLS_KEEP_IDOL = (
     "Aぇ! group", "Hey! Say! JUMP", "Number_i", "&TEAM", "King & Prince", "EBiDAN TOKYO",
-    "乃木坂46", "純烈", "ILLIT", "Snow Man", "FRUITS ZIPPER", "ME:I", "超ときめき♡宣伝部",
+    "乃木坂46", "ILLIT", "Snow Man", "FRUITS ZIPPER", "ME:I", "超ときめき♡宣伝部",
     "ももいろクローバーZ", "=LOVE", "≒JOY", "AKB48", "STU48",
 )
 
@@ -219,23 +220,30 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
             self.assertEqual(len(row.get("memberProfiles") or []), 14)
 
     def test_ranking_member_removed_and_reranked(self):
+        # 2026-12-29 라운드7 추가: 島村嬉唄(きゅるりんってしてみて) · エンジェルリリア(ハイシーユース) 제거로
+        #  6,461→6,459 · collected 6,521→6,519 · totalMembers 7,795→7,864(신규 프로필 high 23팀 +70 · 島村 −1) ·
+        #  membersMajor 145→477(B 42팀 · i☆Ris · iLiFE! · 高嶺のなでしこ) · membersUnderground 6,316→5,982.
         members = self.mf["members"]
-        self.assertEqual(len(members), 6461)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6461)
-        self.assertEqual(self.mf["counts"]["members"], 6461)
-        self.assertEqual(self.mf["coverage"]["collected"], 6521)
-        self.assertEqual(self.mf["counts"]["collected"], 6521)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7795)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 7795)
+        self.assertEqual(len(members), 6459)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6459)
+        self.assertEqual(self.mf["counts"]["members"], 6459)
+        self.assertEqual(self.mf["coverage"]["collected"], 6519)
+        self.assertEqual(self.mf["counts"]["collected"], 6519)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7864)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 7864)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(6521 / 7795.0, 4), places=4)
-        self.assertEqual([m["rank"] for m in members], list(range(1, 6462)))
+                               round(6519 / 7864.0, 4), places=4)
+        self.assertEqual([m["rank"] for m in members], list(range(1, 6460)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)
+        self.assertNotIn("uta__0624", handles)
+        self.assertNotIn("lilia_hns", handles)
         names = {(m["team"], m["name"]) for m in members}
         self.assertNotIn(("≠ME", "菅波 美玲"), names)
-        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 145)
-        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6316)
+        self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"), names)
+        self.assertNotIn(("ハイシーユース", "エンジェルリリア"), names)
+        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 477)
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 5982)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
         self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
                          sum(1 for m in members if m["tier"] == "underground"))

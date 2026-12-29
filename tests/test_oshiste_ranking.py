@@ -93,7 +93,12 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-29 라운드6 커밋2 — ≠ME 菅波 美玲(rank 61 · 138,093) 졸업 정리: members 6,462→6,461 · collected 6,522→6,521 ·
         #  totalMembers 7,796→7,795 · ratio 0.8366 · membersMajor 146→145 · ≠ME counted 12→11 · followersSum 1,946,114→1,808,021 ·
         #  팀 랭킹 3위→4위(FRUITS ZIPPER 에 역전). partialTeams 135 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7795)
+        # (2026-12-29 라운드7 스캔 병합 — 島村嬉唄(きゅるりんってしてみて · rank 75 · 120,918) 탈퇴 ·
+        #  エンジェルリリア(ハイシーユース · rank 6130 · 255) 제외: members 6,461→6,459 · collected 6,521→6,519 ·
+        #  totalMembers 7,795→7,864(신규 프로필 high 23팀 memberProfiles +70 · 島村 −1) · ratio 0.829 ·
+        #  membersMajor 145→477(B 42팀 312 + i☆Ris 5 + iLiFE! 7 + 高嶺のなでしこ 8) · teamsMajor 11→56 ·
+        #  팀 랭킹 きゅるりんってしてみて 12→13위 · ハイシーユース 372→375위. partialTeams 135 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7864)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -113,7 +118,8 @@ class MemberFollowersDataTests(unittest.TestCase):
             "protected": 55, "no_handle": 441, "not_found": 88, "suspended": 7})
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
         # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
-        self.assertEqual(doc["coverage"]["collected"], 6521)
+        # (2026-12-29 라운드7 島村嬉唄 · エンジェルリリア 제거로 6,521→6,519 — uniqueMembers 6,461→6,459)
+        self.assertEqual(doc["coverage"]["collected"], 6519)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -132,7 +138,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
-        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,461/6,461 전원 사진 보유 — 빈 사진 예외 0."""
+        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,459/6,459 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
         self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
@@ -219,9 +225,10 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertIn("=LOVE", {m["team"] for m in self.members[:15]})
         self.assertEqual({m["tier"] for m in self.members[:15]}, {"major", "underground"})
         by_team_tier = {m["team"]: m["tier"] for m in self.members}
-        for name in ("=LOVE", "≠ME", "≒JOY", "FRUITS ZIPPER", "CUTIE STREET", "CANDY TUNE", "AKB48", "STU48"):
+        for name in ("=LOVE", "≠ME", "≒JOY", "FRUITS ZIPPER", "CUTIE STREET", "CANDY TUNE", "AKB48", "STU48",
+                     "iLiFE!", "i☆Ris", "高嶺のなでしこ"):  # 2026-12-29 라운드7 배지 정합화로 C·i☆Ris 도 major
             self.assertEqual(by_team_tier[name], "major", name)
-        for name in ("iLiFE!", "i☆Ris", "KAWAII LAB. MATES"):  # 모호한 팀은 억지로 major 에 넣지 않는다
+        for name in ("KAWAII LAB. MATES",):  # 모호한 팀은 억지로 major 에 넣지 않는다
             self.assertEqual(by_team_tier[name], "underground", name)
 
     def test_ranking_team_photos_all_filled_2026_12_29(self):
@@ -505,7 +512,13 @@ class SyncScriptTests(unittest.TestCase):
         self.assertEqual(followers.tier_of("AKB48"), "major")
         self.assertEqual(followers.tier_of("사쿠라자카46 (櫻坂46)"), "major")
         self.assertEqual(followers.tier_of("Juice=Juice"), "major")
-        self.assertEqual(followers.tier_of("iLiFE!"), "underground")         # 목록에 없으면 자동 지하
+        # 2026-12-29 라운드7 배지 정합화 — C 10팀 · i☆Ris · B 42팀을 명시 메이저 목록에 추가
+        self.assertEqual(followers.tier_of("iLiFE!"), "major")
+        self.assertEqual(followers.tier_of("i☆Ris"), "major")
+        self.assertEqual(followers.tier_of("高嶺のなでしこ"), "major")
+        self.assertEqual(followers.tier_of("Hey! Say! JUMP"), "major")
+        self.assertEqual(followers.tier_of("Root mimi"), "major")
+        self.assertEqual(followers.tier_of("かすみ草とステラ"), "major")
         self.assertEqual(followers.tier_of("KAWAII LAB. MATES"), "underground")
         self.assertEqual(followers.tier_of("어떤 지하 팀"), "underground")
         profiles = {"teams": [
@@ -913,27 +926,36 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                                 for m in doc["members"]))
             self.assertTrue(all(t["rankDelta"] is None and t["followersDelta"] is None and t["isNew"] is False
                                 for t in doc["teams"]))
-            # 기준 스냅샷은 과거 원본 그대로 — 2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 졸업 정리로
-            # 현재 doc 은 스냅샷에서 그 1명(rank 61 · 138,093)을 뺀 보정본이다.
-            #  · 멤버: 스냅샷에서 suganami_mirei 제외한 전원이 같은 팔로워, rank 는 61위 아래에서 −1.
-            #  · 팀: ≠ME followersSum 1,946,114→1,808,021 · 팀 랭킹 ≠ME 3→4위 · FRUITS ZIPPER 4→3위(그 밖의 팀 순위 그대로).
+            # 기준 스냅샷(2026-12-28)은 과거 원본 그대로 — 그 뒤 수동 정리로 현재 doc 은 보정본이다.
+            #  · 라운드6 커밋2: ≠ME 菅波 美玲(스냅샷 rank 61 · 138,093) 졸업 → 제거.
+            #  · 라운드7: 島村嬉唄(きゅるりんってしてみて · 스냅샷 rank 76 · 120,918) 탈퇴 ·
+            #    エンジェルリリア(ハイシーユース · 스냅샷 rank 6131 · 255) 활동휴지 → 제거.
+            #    · 멤버: 스냅샷에서 위 3명을 뺀 전원이 같은 팔로워, 순서·rank 는 스냅샷 순서대로 다시 매긴 값.
+            #    · 팀: ≠ME 1,946,114→1,808,021 · きゅるりんってしてみて 649,615→528,697 ·
+            #      ハイシーユース 24,103→23,848. 팀 순위는 새 followersSum 으로 다시 정렬한 값.
             snap = json.loads((snaps / "2026-12-28.json").read_text(encoding="utf-8"))
             self.assertEqual(snap["members"]["suganami_mirei"], {"rank": 61, "followers": 138093})
-            self.assertEqual(len(snap["members"]) - 1, len(doc["members"]))
+            self.assertEqual(snap["members"]["uta__0624"], {"rank": 76, "followers": 120918})
+            self.assertEqual(snap["members"]["lilia_hns"], {"rank": 6131, "followers": 255})
+            removed = {"suganami_mirei", "uta__0624", "lilia_hns"}
+            self.assertEqual(len(snap["members"]) - len(removed), len(doc["members"]))
             self.assertEqual(len(snap["teams"]), len(doc["teams"]))
-            self.assertNotIn("suganami_mirei", {m["handle"] for m in doc["members"]})
-            for m in doc["members"]:
-                sm = snap["members"][m["handle"]]
-                self.assertEqual(m["followers"], sm["followers"], m["handle"])
-                self.assertEqual(m["rank"], sm["rank"] - (1 if sm["rank"] > 61 else 0), m["handle"])
-            for t in doc["teams"]:
-                st = snap["teams"][t["teamKey"]]
-                if t["teamKey"] == "me":
-                    self.assertEqual(t["followersSum"], 1808021)
-                    self.assertEqual(t["rank"], 4)
-                else:
-                    self.assertEqual(t["followersSum"], st["followersSum"], t["teamKey"])
-                    self.assertEqual(t["rank"], st["rank"] - (1 if st["rank"] == 4 else 0), t["teamKey"])
+            self.assertEqual({m["handle"] for m in doc["members"]} & removed, set())
+            exp_members = sorted([(h, v) for h, v in snap["members"].items() if h not in removed],
+                                 key=lambda kv: kv[1]["rank"])
+            for i, (h, v) in enumerate(exp_members, 1):
+                m = doc["members"][i - 1]
+                self.assertEqual(m["handle"], h, i)
+                self.assertEqual(m["followers"], v["followers"], h)
+                self.assertEqual(m["rank"], i, h)
+            team_over = {"me": 1808021, "きゅるりんってしてみて": 528697, "ハイシーユース": 23848}
+            exp_teams = sorted([(tk, team_over.get(tk, v["followersSum"]), v["rank"])
+                                for tk, v in snap["teams"].items()], key=lambda x: (-x[1], x[2]))
+            for i, (tk, s, _) in enumerate(exp_teams, 1):
+                t = doc["teams"][i - 1]
+                self.assertEqual(t["teamKey"], tk, i)
+                self.assertEqual(t["followersSum"], s, tk)
+                self.assertEqual(t["rank"], i, tk)
         else:
             # 비교 기준일이 있으면 그 스냅샷에서 계산한 값과 정확히 같아야 한다
             prev_path = snaps / (doc["comparedTo"] + ".json")

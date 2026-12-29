@@ -51,6 +51,10 @@ RAW_SOURCE_FILES = (
 OG_IMAGE = landing.OG_IMAGE
 OG_ALT = landing.OG_ALT
 SITE_NAME = landing.SITE_NAME
+# 2026-12-29 라운드7 — free-live-ja.html (일본어 OGP 스텁) 전용 메타. 다른 -ja 진입 페이지와 같은 일본어 표기를 쓴다.
+# (한국어 원문 free-live.html 은 OG_ALT·SITE_NAME 그대로.)
+JA_OG_ALT = landing.JA_ENTRY_ALT
+JA_SITE_NAME = landing.JA_ENTRY_SITE_NAME
 AUTHOR = landing.AUTHOR
 GSC_TOKEN = landing.GSC_TOKEN
 GA_ID = landing.GA_ID
@@ -1275,7 +1279,7 @@ def render_ja_stub() -> str:
 </html>
 """ % {
         "title": esc(TITLE_JA), "desc": esc(desc_ja), "canonical": BASE_URL + PAGE_FILE,
-        "stub_url": stub_url, "og_alt": esc(OG_ALT), "site_name": esc(SITE_NAME),
+        "stub_url": stub_url, "og_alt": esc(JA_OG_ALT), "site_name": esc(JA_SITE_NAME),
         "jsonld": jsonld.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e"),
     })
 

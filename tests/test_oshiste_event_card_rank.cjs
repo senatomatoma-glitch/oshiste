@@ -317,7 +317,8 @@ test('JA 공연 카드: 8.2万 표기 · 랭킹 링크에 &lang=ja · 멤버 2.4
   const topBadge = memberItem(c.card, top.name).querySelector('.solo-member-followers');
   assert.ok(topBadge.textContent.includes('2.4万'), topBadge.textContent);
   // 2026-12-28 T-400 신규 306명 병합으로 427位 → 431位 → 2026-12-29 라운드6 ≠ME 菅波 美玲 제거로 430位
-  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 430位'));
+  //  → 2026-12-29 라운드7 島村嬉唄(きゅるりんってしてみて · 75位) 탈퇴 제거로 429位
+  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 429位'));
   // JA 배지에 한글 없음
   const rankText = byClass(badge, 'solo-rank-text')[0].textContent;
   assert.equal(/[\uac00-\ud7a3]/.test(rankText), false, rankText);

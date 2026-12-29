@@ -4968,8 +4968,9 @@ TEAM_CATEGORY_OVERRIDES = {
     )
 }
 # 2026-12-28 감사 — 「地下 | キャラクター」로 잘못 붙던 캐릭터·애니송 팀은 underground 를 해제한다(category null).
+# (2026-12-29 라운드7 — i☆Ris 는 声優アイドル 유닛으로 확인돼 아래에서 category=major·target_type=idol 로 옮긴다.)
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in (
-    "FLOW", "angela", "PENGUIN RESEARCH", "Poppin'Party", "i☆Ris", "いきづらい部！",
+    "FLOW", "angela", "PENGUIN RESEARCH", "Poppin'Party", "いきづらい部！",
     "プリキュアシンガーズ", "夏川椎菜", "夢限大みゅーたいぷ", "青木陽菜",
 )})
 # 2026-12-28 아카네 전수 QA '확인 필요' 팀 49건 확정 —
@@ -5096,6 +5097,39 @@ ROUND6_ARTIST_HIGH = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND6_ARTIST_HIGH})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND6_ARTIST_HIGH})
+# 2026-12-29 라운드7 스캔 — メジャー/地下 배지 정합화(tier_badge_audit.json).
+# 모달 배지는 idol_teams.json 의 category, 랭킹 배지는 idol_member_followers.json 의 tier(화이트리스트
+# MAJOR_TEAM_NAMES)에서 나와 서로 어긋나던 팀들을 한 소스로 맞춘다.
+#  · A 7팀(이미 tier=major) · C 10팀(ハロプロ 7 · Hey! Say! JUMP · iLiFE! · 高嶺のなでしこ) · i☆Ris:
+#    category underground/null → major (C·i☆Ris 는 sync_member_followers.MAJOR_TEAM_NAMES 에도 추가).
+#  · E 3팀(FRUITS ZIPPER·乃木坂46·超ときめき♡宣伝部): teams 는 이미 major, profile 만 구버전이라 profile 도 동기화.
+#  · i☆Ris: 声優アイドル 유닛(エイベックス×81プロデュース · 2012-11-07 DIVE II entertainment 데뷔) — character → idol,
+#    category null → major (エイベックス 메이저 레이블).
+ROUND7_MAJOR_CATEGORY = (
+    "≠ME", "≒JOY", "CUTIE STREET", "SWEET STEADY", "AKB48", "STU48", "私立恵比寿中学",
+    "モーニング娘。'27", "アンジュルム(ex.スマイレージ)", "Juice=Juice", "つばきファクトリー",
+    "BEYOOOOONDS", "OCHA NORMA", "ロージークロニクル", "Hey! Say! JUMP", "iLiFE!", "高嶺のなでしこ",
+    "i☆Ris",
+)
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "major" for n in ROUND7_MAJOR_CATEGORY})
+TEAM_TARGET_OVERRIDES[_norm_name("i☆Ris")] = "idol"
+# 2026-12-29 라운드7 스캔 — 신규 비아이돌 +28팀(라이브하우스 일정의 퍼포머 오추출) + artist medium 8팀 → artist.
+#  · +28: MATS LEVEN JAPAN SOLO SHOW 2027 5팀 · アメリカ村DROP 0107 NO ALCOHOL TO DIE 23팀(밴드·DJ·코미디 등).
+#  · medium 8: 純烈 · 星川サラ · ONIGAWARA · 稲場愛香 · 矢口真里 · KAJI · 日髙大介 · 矢野了平
+#    (ja.wikipedia 첫 문장 8/8 비아이돌 확인 — 2026-12-29 재확인).
+# 랭킹 데이터(data/idol_member_followers.json)와 겹침 0 확인. A-beck→AIBECK 별칭은 오탐 의심으로 보류 유지.
+ROUND7_ARTIST_NEW = (
+    "Jien Takahashi", "Mats Leven", "Kohta", "Kota Mikawa", "Ollie Bernstein",
+    "<BAND>チャミラビッツ", "DJ ナツキ・オバナ", "DJ 筋肉", "JUU", "OMANKO MANKO Ⅱ", "UxMxE(DROP)",
+    "tanki∞machi", "your the END", "ごま油師匠&マッチョ高倉", "せりな。", "だいそん(来れたら来る)",
+    "ちびっ子ひろし(BOT)", "ちんぽーず", "アイドルマネージャー恭平", "タイキマタマックス",
+    "ペロペロ！おきゃん玉！", "ポセイドン奥田", "マツモ・デラックス", "ラルクアンディシエル",
+    "ロットンぽいグラフティー <SHOW CASE> ハイサイ大阪", "天髙恵咲fr.北新地",
+    "山口健人(猥談) <DJ>たにちゃんのおことばbot", "輝 from キングダム",
+)
+ROUND7_ARTIST_MEDIUM = ("純烈", "星川サラ", "ONIGAWARA", "稲場愛香", "矢口真里", "KAJI", "日髙大介", "矢野了平")
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND7_ARTIST_NEW + ROUND7_ARTIST_MEDIUM})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND7_ARTIST_NEW + ROUND7_ARTIST_MEDIUM})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "photoSource", "photoSourceUrl", "subUnits")
 

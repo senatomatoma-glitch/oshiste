@@ -93,6 +93,21 @@ MAJOR_TEAM_NAMES = (
     "AKB48", "SKE48", "NMB48", "HKT48", "NGT48", "STU48",
     # 하로프로
     "モーニング娘。", "アンジュルム", "Juice=Juice", "つばきファクトリー", "BEYOOOOONDS", "OCHA NORMA",
+    # 2026-12-29 라운드7 배지 정합화(tier_badge_audit.json) — C 10팀 + i☆Ris.
+    #  · 하로프로 7팀의 현행 팀 DB 표기(モーニング娘。'27 · アンジュルム(ex.スマイレージ) · ロージークロニクル) +
+    #    STARTO(Hey! Say! JUMP) · iLiFE!(2026 日本コロムビア → 2027 Sony Music 메이저) ·
+    #    高嶺のなでしこ(ビクター 2024-02-21 메이저) · i☆Ris(エイベックス×81プロデュース 声優アイドル 유닛).
+    "モーニング娘。'27", "アンジュルム(ex.スマイレージ)", "ロージークロニクル", "Hey! Say! JUMP",
+    "iLiFE!", "高嶺のなでしこ", "i☆Ris",
+    # 2026-12-29 라운드7 배지 정합화 — teams·profile category=major 와 랭킹 tier 를 맞춘 B 42팀
+    #  (category=major 인데 화이트리스트 누락으로 랭킹에서 「地下」 로 표시되던 팀).
+    "Root mimi", "fav me", "JamsCollection", "わーすた", "Sweet Alley", "Rain Tree", "虹のコンキスタドール",
+    "THE ORCHESTRA TOKYO", "MORE STAR", "ラフ×ラフ", "FES☆TIVE", "NEO JAPONISM", "WHITE SCORPION",
+    "Peel the Apple", "AOAO", "INUWASI", "ドラマチックレコード", "MyDearDarlin’", "RE-GE", "メイビーME",
+    "Appare!", "UtaGe!", "タイトル未定", "Task have Fun", "Devil ANTHEM.", "カラフルスクリーム",
+    "衛星とカラテア", "マジカル・パンチライン", "なみだ色の消しごむ", "CYNHN", "SUPER☆GiRLS", "fishbowl",
+    "Palette Parade", "ほくりくアイドル部", "アイドルカレッジ", "アップアップガールズ（２）", "AsIs",
+    "手羽先センセーション", "二丁目の魁カミングアウト", "まねきケチャ", "@onefive", "かすみ草とステラ",
 )
 TIER_NOTE = "메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있다."
 

@@ -358,6 +358,20 @@ class FreeLivePageTests(unittest.TestCase):
         self.assertIn('window.location.replace("free-live.html?" + rest.join("&"))', self.ja)
         self.assertIn("free-live.html?lang=ja", self.ja)
 
+    def test_ja_stub_meta_is_japanese_no_hangul(self):
+        # 2026-12-29 라운드7 — free-live-ja.html 의 한국어 메타 3줄(og:image:alt · og:site_name · twitter:image:alt)을
+        # 다른 -ja 진입 페이지와 같은 일본어 값(landing.JA_ENTRY_ALT · JA_ENTRY_SITE_NAME)으로 바꿨다.
+        hits = sorted(set(HANGUL.findall(self.ja)))
+        self.assertEqual(hits, [], hits)
+        self.assertEqual(len([ln for ln in self.ja.splitlines() if HANGUL.search(ln)]), 0)
+        head = head_of(self.ja)
+        self.assertEqual(meta(head, "property", "og:image:alt"),
+                         "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿")
+        self.assertEqual(meta(head, "name", "twitter:image:alt"),
+                         "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿")
+        self.assertEqual(meta(head, "property", "og:site_name"), "推しステ（オシステ）")
+        self.assertEqual(fl.render_ja_stub(), self.ja)
+
     def test_generation_is_deterministic_and_matches_checked_in_files(self):
         now = datetime.datetime.fromisoformat(self.doc["generatedAt"])
         today = datetime.date.fromisoformat(self.doc["today"])
