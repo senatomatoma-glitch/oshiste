@@ -27,6 +27,7 @@ import os
 import re
 import sys
 
+import oshiste_event_patches
 import oshiste_landing as landing
 import oshiste_rookies as rookies
 from idol_ja_ko import ja_to_ko
@@ -362,18 +363,34 @@ def _safe_url(value) -> str:
 # --------------------------------------------------------------------------- 수집·분류
 
 
+def _patched_raw(ev: dict) -> dict:
+    """원본 이벤트에 공식 확인값(sync_idol_stay.EVENT_FIELD_PATCHES)을 씌운 사본.
+
+    CI(sync_idol_stay)는 수집한 이벤트에 apply_event_patches 를 적용한 뒤 free-live 를 만들지만,
+    체크인된 원본 JSON(idol_portal_events.json 등)은 보강 전 값(price 빈 값)을 그대로 둔다.
+    단독 실행(`python3 scripts/oshiste_free_live.py`)·결정성 테스트도 같은 표를 읽어야
+    CI 자동싱크와 건수·내용이 완전히 같아진다(원본 dict 는 건드리지 않는다).
+    """
+    patch = oshiste_event_patches.EVENT_FIELD_PATCHES.get(str(ev.get("id") or ""))
+    if not patch:
+        return ev
+    merged = dict(ev)
+    merged.update(patch)
+    return merged
+
+
 def raw_price_index(curated, auto_events, portal_events) -> dict:
-    """id → 원본 이벤트(요금 문구 price/price_ja 포함)."""
+    """id → 원본 이벤트(요금 문구 price/price_ja 포함 · 공식 확인값 보강 후)."""
     out = {}
     for ev in list(curated or []):
         if isinstance(ev, dict) and ev.get("id"):
-            out[str(ev["id"])] = ev
+            out[str(ev["id"])] = _patched_raw(ev)
     for ev in list(auto_events or []):
         if isinstance(ev, dict) and ev.get("id"):
-            out[str(ev["id"])] = ev
+            out[str(ev["id"])] = _patched_raw(ev)
     for ev in list(portal_events or []):
         if isinstance(ev, dict) and ev.get("id"):
-            out[str(ev["id"])] = ev
+            out[str(ev["id"])] = _patched_raw(ev)
     return out
 
 

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""오시스테 이벤트 공식 확인값 보강표 — `scripts/sync_idol_stay.py` · `scripts/oshiste_free_live.py` 공용 단일 출처.
+
+- EVENT_FIELD_PATCHES: 자동 수집 이벤트를 공식 페이지에서 확인한 값으로 덮어쓰는 표(재수집돼도 매번 적용).
+- apply_event_patches(events): 표에 있는 id 의 이벤트 필드를 제자리에서 덮어쓰고 바뀐 건수를 돌려준다.
+
+왜 따로 뺐나: 종전에는 이 표가 sync_idol_stay.py 안에만 있어서, 무료 라이브(free-live) 생성이
+  · CI(sync_idol_stay) 경로: 보강된(price 포함) 이벤트로 분류 → 148건
+  · 로컬 단독(`python3 scripts/oshiste_free_live.py`)·결정성 테스트: 체크인된 원본 JSON(price 빈 값)으로 분류 → 147건
+  으로 갈렸다(2026-12-29). oshiste_free_live 도 같은 표를 읽어 어느 경로든 같은 결과를 내게 한다.
+"""
+from __future__ import annotations
+
+# 공식 확인값 수동 보강 (2026-12-27) — 라이브하우스 자동 수집이 대표 회장 1곳 기준 표기로
+# 덮어쓰는 공연을 공식 페이지에서 확인한 값으로 다시 덮어쓴다(재수집돼도 매번 적용).
+# · auto-zeela-50854 = OSAKA GIRLS GIRLS circuit!! (2027-02-21) — Zeela 상세 페이지는 회장을
+#   '梅田 Zeela' 한 곳으로만 안내하지만 공식 티켓 페이지(TicketDive https://t-dv.com/ogg_0221)와
+#   Zeela 상세 본문의 会場 표기는 4개 회장 서킷: BANANA HALL / amhall / BANGBOO / Zeela.
+#   출연진 16팀도 TicketDive 공식 페이지의 出演 목록과 idol_teams.json 정본 이름에 맞춘다
+#   (Zeela 원문의 '【第一弾】AQUAPLANET'·'FIlle mimi' 표기를 정본 이름으로 정리).
+EVENT_FIELD_PATCHES = {
+    "auto-zeela-50854": {
+        "venue": "BANANA HALL · amhall · BANGBOO · Zeela",
+        "venueJa": "BANANA HALL / amhall / BANGBOO / Zeela",
+        "tour": "우메다 4개 회장 서킷 · 전방 ¥10,000 / 일반 ¥4,000 (+1D ¥700)",
+        "tourJa": "梅田4会場サーキット · 前方 ¥10,000 / 通常 ¥4,000（+1D ¥700）",
+        "lineup": [
+            "AQUAPLANET", "君に、胸キュン。", "サクヤコノハナ", "シンデレラ宣言！",
+            "SPRISE", "W.ダブルヴィー", "NANIWA NOISE", "虹色の飛行少女",
+            "ヒロインズ研究生大阪", "Fille mimi", "メイビーME", "metarium",
+            "Melty BeaR", "RAViDAVi", "ルルネージュ", "ワッツ◎さーくる",
+        ],
+        "search": ("osaka girls girls circuit!! banana hall amhall bangboo zeela 우메다 "
+                   "4개 회장 서킷 osaka 2027-02-21 지하아이돌 "
+                   "aquaplanet 君に、胸キュン。 サクヤコノハナ シンデレラ宣言！ sprise "
+                   "w.ダブルヴィー naniwa noise 虹色の飛行少女 ヒロインズ研究生大阪 "
+                   "fille mimi メイビーme metarium meltybear ravidavi ルルネージュ ワッツ◎さーくる"),
+    },
+    # AIR FES OSAKA 2027 -新春SP- (2027-01-03, なんばHatch) — 세나님 지시(2026-12-27, 공식 플라이어 이미지).
+    # 공식 플라이어: OPEN 10:50 / START 11:20 · 優先 ¥5,000 / 一般 ¥2,500 · 当日 各+¥500（1D別途+drink）
+    # (うぃるめり！ 공식 X @willmerry_idol 2027-01-03 포스트 · TicketDive 상세 stage open 10:50 / start 11:20 과도 일치).
+    # 아이돌현장 포털이 OPEN 11:00 / START 11:30(옛 표기)으로 넘겨서 패치로 공식 값 고정 — 내부 자동수집 문구도 정리.
+    "portal-idol-1dc6d74210": {
+        "time": "OPEN 10:50 / START 11:20",
+        "timeJa": "OPEN 10:50 / START 11:20",
+        "openTime": "10:50",
+        "startTime": "11:20",
+        "timeText": "OPEN 10:50 / START 11:20",
+        "price": "우선 ¥5,000 / 일반 ¥2,500 (+1D)",
+        "price_ja": "優先 ¥5,000 / 一般 ¥2,500（+1D）",
+        "tour": "신춘 SP · 우선 ¥5,000 / 일반 ¥2,500 (+1D)",
+        "tourJa": "新春SP · 優先 ¥5,000 / 一般 ¥2,500（+1D）",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 +¥500",
+        "walkInNoteJa": "当日券 +¥500",
+    },
+    # 2027-01-07 「アイドル好きで何がわるい」 — 세나님 직접 요청(2026-12-27).
+    # 공식 TicketDive https://ticketdive.com/event/u7f7dK1geSPr6c :
+    #   会場 アメリカ村 FANJ twice + ナンバーゲート / 優先 ¥2,000（+1D）· 一般 ¥0（+2D）/ OPEN 18:00 / START 18:20.
+    # 아이돌현장 포털이 회장을 'FANJ twice' 한 곳으로, 요금을 빈 값으로 넘겨서 공식 확인값으로 고정한다.
+    # (내부 자동수집 문구 '全国アイドル日程ポータル自動収集（アイドル現場）' 도 tour 빈 값으로 뺀다.)
+    "portal-idol-d9c5512c05": {
+        "venue": "アメリカ村 FANJ twice & NUMBER GATE",
+        "venueJa": "アメリカ村 FANJ twice & NUMBER GATE",
+        "price": "우선 ¥2,000 (+1D) / 일반 ¥0 (+2D)",
+        "price_ja": "優先 ¥2,000（+1D） / 一般 ¥0（+2D）",
+        "tour": "",
+        "tourJa": "",
+    },
+    # 2026-12-29(화) IDOORLOVES -2026終わらせへんでぇ祭- (心斎橋Music Club JANUS) — 세나님 추가 요청(2026-12-27).
+    # 공식 LivePocket https://livepocket.jp/e/261229id : OPEN 14:30 / START 14:50 /
+    #   一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）/ 当日券 ¥2,000.
+    # 아이돌현장 포털은 START 14:50 만 넘기고 요금이 빈 값 → 공식 확인값으로 고정. 옛 '자동수집' tour 문구도 요금 안내로 교체.
+    "portal-idol-34f213e799": {
+        "time": "OPEN 14:30 / START 14:50",
+        "timeJa": "OPEN 14:30 / START 14:50",
+        "openTime": "14:30",
+        "startTime": "14:50",
+        "timeText": "OPEN 14:30 / START 14:50",
+        "price": "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)",
+        "price_ja": "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）",
+        "tour": "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)",
+        "tourJa": "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 ¥2,000",
+        "walkInNoteJa": "当日券 ¥2,000",
+    },
+    # T-373 시간 역전/불일치 3건(2026-12-27, 공식 페이지 직접 확인) — 매 sync 재적용.
+    # · 12/30 IDOL REINE 2026 year end — TIGET https://tiget.net/events/546090 : OPEN 11:30 / START 11:50 (DB 11:50/11:30 역전)
+    "portal-even-34890f3c3b": {
+        "time": "OPEN 11:30 / START 11:50",
+        "timeJa": "OPEN 11:30 / START 11:50",
+        "openTime": "11:30",
+        "startTime": "11:50",
+        "timeText": "OPEN 11:30 / START 11:50",
+    },
+    # · 12/31 KATA☆CHU ワンマンライブ〜Cherry on top〜 — TicketDive https://ticketdive.com/event/katachuoneman_cherryontop1231 :
+    #   SHIBUYA DIVE · OPEN 10:55 / START 11:15 (DB OPEN 15:10 / START 11:15 역전)
+    "portal-idol-3b86674928": {
+        "time": "OPEN 10:55 / START 11:15",
+        "timeJa": "OPEN 10:55 / START 11:15",
+        "openTime": "10:55",
+        "startTime": "11:15",
+        "timeText": "OPEN 10:55 / START 11:15",
+    },
+    # · 12/27 ワチャチャライブ 12月東京定期 — 공식 TicketDive https://ticketdive.com/event/vLoGFrA5Czx0iXcVpQ6k :
+    #   秋葉原Galaxy · OPEN 12:15 / START 12:45. 중복인 idolgenba 쪽(portal-idol-83d5cea311, 13:00/13:30)은
+    #   DUPLICATE_EVENT_DROP_IDS 에서 빼고 TicketDive 쪽(portal-tick-b2c15c51be)을 남긴다.
+    "portal-tick-b2c15c51be": {
+        "time": "OPEN 12:15 / START 12:45",
+        "timeJa": "OPEN 12:15 / START 12:45",
+        "openTime": "12:15",
+        "startTime": "12:45",
+        "timeText": "OPEN 12:15 / START 12:45",
+    },
+    # 2026-12-28 T-375 (아카네 QA) — 오늘(12/28) 【東京×大阪】過去衣装特典会.
+    # 아이돌현장 포털이 제목의 '大阪'을 보고 region=osaka·nook=true 로 오연결 → 도쿄(시부야 하라주쿠) 숙소·빈방 연계가 잘못 붙었다.
+    # 공식 TicketDive https://ticketdive.com/event/L8Q8ku6veWDVvoztiMm4 기준:
+    #   회장 原宿AF GALLERY (東京都渋谷区神宮前3-21-8 ASOBI FACTORY) · OPEN 10:50 / START 11:00
+    #   4부 구성 11:00-12:30 / 13:00-14:30 / 15:00-16:30 / 17:00-18:30 → 종료 18:30
+    #   특전권 ¥1,000 / 動画券 ¥1,500 / グループ写真券 ¥2,000 / ペアチェキ券 ¥3,000（각부 티켓 ¥500）
+    # 중복 행(ASOBIFACTORY 표기 portal-idol-210306936e)은 DUPLICATE_EVENT_DROP_IDS 에서 뺀다.
+    "portal-idol-145ae55f55": {
+        "region": "tokyo",
+        "regionLabel": "도쿄·요코하마",
+        "nook": False,
+        "venue": "原宿AF GALLERY",
+        "venueJa": "原宿AF GALLERY（東京都渋谷区神宮前3-21-8 ASOBI FACTORY）",
+        "venueQuery": "原宿AF GALLERY 渋谷区神宮前3-21-8 ASOBI FACTORY 東京",
+        "time": "OPEN 10:50 / START 11:00",
+        "timeJa": "OPEN 10:50 / START 11:00",
+        "timeText": "OPEN 10:50 / START 11:00 / CLOSE 18:30",
+        "openTime": "10:50",
+        "startTime": "11:00",
+        "endTime": "18:30",
+        "price": "특전권 ¥1,000 / 동영상권 ¥1,500 / 그룹사진권 ¥2,000 / 페어체키권 ¥3,000",
+        "price_ja": "特典券 ¥1,000 / 動画券 ¥1,500 / グループ写真券 ¥2,000 / ペアチェキ券 ¥3,000",
+        "searchQuery": "Shibuya--Tokyo--Japan",
+        "ticketLinks": [{"label": "TicketDive", "url": "https://ticketdive.com/event/L8Q8ku6veWDVvoztiMm4"}],
+    },
+    # 2026-12-31 HEROINES COUNTDOWN 26/27 (Kanadevia Hall · 도쿄) — 세나님 승인 타임테이블 보강(근거: IMG_5468).
+    # 18:00 개연 → 18:30~23:00 유닛 라이브(A/B블록) · 23:00 お年玉企画 · 23:30 카운트다운 → 00:00~ HEROINES LEAGUE
+    # 순위 발표 라이브(のんふぃく！ → iON! → AdamLilith → TENRIN → MEGAFON → 夜光性アミューズ → iLiFE! 02:50~),
+    # 특전회 포함 03:30경까지. 자정 넘김 공연 관례(같은 날짜 + 27:xx 시각 표기)에 맞춰 end=2026-12-31 유지,
+    # CLOSE 27:30 (= 2027-01-01 03:30 JST, cal.end 20261231T183000Z)로 고정한다.
+    # 출연진은 IMG_5468 타임테이블에서 실제 확인되는 28팀만 반영(기존 포털 21팀 + 누락 7팀 보강).
+    "portal-idol-ce2b554019": {
+        "time": "OPEN 17:00 / START 18:00",
+        "timeJa": "OPEN 17:00 / START 18:00",
+        "timeText": "OPEN 17:00 / START 18:00 / CLOSE 27:30",
+        "openTime": "17:00",
+        "startTime": "18:00",
+        "endTime": "27:30",
+        "lineup": [
+            "iLiFE!", "夜光性アミューズ", "MEGAFON", "TENRIN", "AdamLilith", "iON!", "のんふぃく！",
+            "LADYBABY", "chuLa", "ZUTTOMOTTO", "パラディーク", "Pastel Closet", "アキシブproject",
+            "パラレルサイダー", "ポンコツコンポ", "ナナコロビヤオキ", "ラストシーン", "ドレスコード",
+            "テンシンランマン", "III", "フルコース", "CAL&RES", "ウメコマチ", "ハルカエコー",
+            "ガガピエロ", "iMiN!", "なう♡すとれーじ", "あんふぃる！",
+        ],
+        "search": ("heroines countdown 26/27 kanadevia hall ilife! 夜光性アミューズ megafon tenrin adamlilith ion! "
+                   "のんふぃく！ ladybaby chula zuttomotto パラディーク pastel closet アキシブproject "
+                   "パラレルサイダー ポンコツコンポ ナナコロビヤオキ ラストシーン ドレスコード "
+                   "テンシンランマン iii フルコース cal&res ウメコマチ ハルカエコー ガガピエロ imin! "
+                   "なう♡すとれーじ あんふぃる！"),
+        "tour": "18:00 개연 · 23:30 카운트다운 · 00:00~ HEROINES LEAGUE 순위 발표 라이브(최종 iLiFE! 02:50~ · 03:30경 종료)",
+        "tourJa": "18:00 開演・23:30 カウントダウン・00:00〜 HEROINES LEAGUE ランキング発表ライブ（ラスト iLiFE! 02:50〜・3:30頃終了）",
+    },
+}
+
+
+def apply_event_patches(events: list) -> int:
+    """EVENT_FIELD_PATCHES 의 공식 확인값으로 이벤트 필드를 덮어쓴다(제자리 수정). 바뀐 건수 반환."""
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        patch = EVENT_FIELD_PATCHES.get(ev.get("id"))
+        if not patch:
+            continue
+        if any(ev.get(k) != v for k, v in patch.items()):
+            ev.update(patch)
+            changed += 1
+    return changed

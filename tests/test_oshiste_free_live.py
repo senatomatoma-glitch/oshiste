@@ -371,5 +371,46 @@ class FreeLivePageTests(unittest.TestCase):
         self.assertEqual(docs["data/idol_free_lives.json"], read("data/idol_free_lives.json"))
 
 
+class FreeLivePatchDeterminismTests(unittest.TestCase):
+    """CI(sync_idol_stay) 경로와 단독(oshiete_free_live) 경로의 드리프트 회귀 방지 (2026-12-29).
+
+    sync_idol_stay 는 수집 이벤트에 공식 확인값 EVENT_FIELD_PATCHES 를 적용한 뒤 free-live 를 만들고,
+    체크인된 원본 JSON(idol_portal_events.json)에는 보강 전 값(price 빈 값)이 남는다.
+    단독 실행·결정성 테스트도 같은 표를 읽어야 147 vs 148 같은 건수 드리프트가 다시 생기지 않는다.
+    """
+
+    PATCHED_ID = "portal-idol-d9c5512c05"  # 2027-01-07 アイドル好きで何がわるい — 一般 ¥0（+2D）
+
+    def test_patch_table_is_shared_single_source(self):
+        import oshiste_event_patches as patches
+        import sync_idol_stay as idol
+        self.assertIs(idol.EVENT_FIELD_PATCHES, patches.EVENT_FIELD_PATCHES)
+        self.assertIs(idol.apply_event_patches, patches.apply_event_patches)
+
+    def test_raw_price_index_applies_official_patch_without_mutating_source(self):
+        portal = load_json("data/idol_portal_events.json")["events"]
+        raw = next(e for e in portal if e.get("id") == self.PATCHED_ID)
+        self.assertEqual(raw.get("price") or "", "")  # 체크인 원본은 보강 전
+        idx = fl.raw_price_index([], [], [raw])
+        self.assertEqual(idx[self.PATCHED_ID]["price_ja"], "優先 ¥2,000（+1D） / 一般 ¥0（+2D）")
+        self.assertEqual(raw.get("price") or "", "")  # 원본 dict 는 그대로
+
+    def test_patched_free_event_is_included_identically_to_sync_path(self):
+        doc = load_json("data/idol_free_lives.json")
+        hit = [e for e in doc["events"] if e["id"] == self.PATCHED_ID]
+        self.assertEqual(len(hit), 1)
+        self.assertEqual(hit[0]["kind"], "conditional")
+        self.assertIn("一般 ¥0", hit[0]["feeNoteJa"])
+        # build_all 은 보강 전 원본 입력만으로도 체크인 파일과 같은 건수를 낸다
+        planner = load_json("data/idol_planner_events.json")["events"]
+        curated = load_json("data/idol_events.json")["events"]
+        auto = load_json("data/idol_events_auto.json")["events"]
+        portal = load_json("data/idol_portal_events.json")["events"]
+        now = datetime.datetime.fromisoformat(doc["generatedAt"])
+        today = datetime.date.fromisoformat(doc["today"])
+        docs = fl.build_all(planner, curated, auto, portal, today, now)
+        self.assertEqual(json.loads(docs["data/idol_free_lives.json"])["counts"], doc["counts"])
+
+
 if __name__ == "__main__":
     unittest.main()
