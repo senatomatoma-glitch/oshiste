@@ -269,7 +269,8 @@ test('모달(KO): まいどあり！ 그룹 헤더에 🏆 #순위 · 합계 배
   const badge = rankBadges[0];
   assert.ok(badge.textContent.includes('🏆'), badge.textContent);
   assert.ok(badge.textContent.includes('#' + rank.rank), badge.textContent);
-  assert.ok(badge.textContent.includes('3.5만'), badge.textContent);   // 35,114 → 3.5만
+  // 2026-12-30 유키 #114119 랭킹 갱신: まいどあり！ 296위 · 35,134 → 3.5만
+  assert.ok(badge.textContent.includes('3.5만'), badge.textContent);   // 35,134 → 3.5만
   assert.equal(badge.href, 'ranking.html?team=' + encodeURIComponent(rank.teamKey));
   assert.ok(badge.getAttribute('aria-label').includes('그룹 팔로워 랭킹 ' + rank.rank + '위'));
   assert.equal(byClass(badge, 'tc-rank-partial').length, 0, 'full team has no 일부');
@@ -284,12 +285,12 @@ test('모달(KO): まいどあり！ 그룹 헤더에 🏆 #순위 · 합계 배
     assert.ok(handle && /^\d+$/.test(handle), 'data-rank');
     assert.ok(b.textContent.includes('#' + handle), b.textContent);
   }
-  // 夏井ちひろ(25,290 → 2.5만 · #401) 이 포함된다
+  // 夏井ちひろ(25,260 → 2.5만 · #425) 이 포함된다
   const top = members.slice().sort((a, b) => b.followers - a.followers)[0];
   const topBadge = badges.find((b) => b.getAttribute('data-rank') === String(top.rank));
   assert.ok(topBadge, 'top member badge');
   assert.ok(topBadge.textContent.includes('2.5만'), topBadge.textContent);
-  assert.ok(topBadge.getAttribute('aria-label').includes('팔로워 25,290명'));
+  assert.ok(topBadge.getAttribute('aria-label').includes('팔로워 25,260명'));
   assert.ok(byHandle.size > 0);
 });
 
@@ -378,9 +379,27 @@ test('모달: comparedTo 가 있으면 🏆 배지에 ▲/▼/—/NEW 가 붙고
   const rank = FOLLOWERS.teams.find((t) => normName(t.name) === normName('まいどあり！'));
   assert.ok(rank, 'まいどあり！ in ranking');
 
-  // 현재 라이브 데이터는 comparedTo null(최초 기준일) — 등락 배지를 지어내지 않는다
+  // 2026-12-30 유키 #114119 랭킹 갱신으로 라이브 데이터에도 comparedTo(2026-12-28)와 등락이 들어왔다.
+  assert.equal(FOLLOWERS.comparedTo, '2026-12-28');
   {
     const { api, document } = loadTeamCard('ko');
+    api.open('まいどあり！', null, {});
+    await settle();
+    const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+    const badge = byClass(overlay, 'tc-badge--rank')[0];
+    assert.ok(badge, 'rank badge');
+    const liveDelta = byClass(overlay, 'tc-rank-delta');
+    assert.equal(liveDelta.length, 1, 'live delta shown when comparedTo exists');
+    // まいどあり！ 296위(직전 310위 → rankDelta 음수 = ▼)
+    assert.ok(Number(rank.rankDelta) < 0, 'rankDelta ' + rank.rankDelta);
+    assert.ok(liveDelta[0].textContent.includes('▼' + Math.abs(Math.round(Number(rank.rankDelta)))), liveDelta[0].textContent);
+  }
+
+  // comparedTo 가 없으면(null) 등락 배지를 지어내지 않는다
+  {
+    const { api, document } = loadTeamCard('ko', {
+      followersOverride: { ...FOLLOWERS, comparedTo: null, prevSnapshot: null }
+    });
     api.open('まいどあり！', null, {});
     await settle();
     const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');

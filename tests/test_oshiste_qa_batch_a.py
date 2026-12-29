@@ -115,18 +115,36 @@ class EventPatchTests(unittest.TestCase):
         self.assertIn('data-ko="아메리카무라 FANJ twice &amp; NUMBER GATE"', page)
 
     def test_dec29_idoorloves(self):
-        e = self.by["portal-idol-34f213e799"]
-        self.assertEqual(e["start"], "2026-12-29")
-        self.assertEqual(e["timeKo"], "OPEN 14:30 / START 14:50")
-        self.assertEqual(e["timeJa"], "OPEN 14:30 / START 14:50")
-        self.assertEqual(e["t0"], "14:50")
-        self.assertEqual(e["priceJpy"], 390)
-        self.assertEqual(e["tourJa"], "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）")
-        self.assertEqual(e["tourKo"], "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)")
-        self.assertEqual(e["walkIn"], "ok")
-        self.assertEqual(e["walkInNoteJa"], "当日券 ¥2,000")
-        self.assertEqual(e["walkInNoteKo"], "당일권 ¥2,000")
-        self.assertEqual(e["venueJa"], "心斎橋Music Club JANUS")
+        # 2026-12-29 공연은 12-30 자정 롤오버로 공개 일정(idol_planner_events.json)에서 빠졌다 —
+        # 패치(EVENT_FIELD_PATCHES · 공식 LivePocket https://livepocket.jp/e/261229id 확인값)는 합성 이벤트로 날짜와 무관하게 검증하고,
+        # 공개 일정에 남아 있으면 실제 값도 함께 확인한다.
+        ev = {"id": "portal-idol-34f213e799", "start": "2026-12-29", "time": "START 14:50", "timeJa": "START 14:50",
+              "openTime": "14:50", "startTime": "14:50", "timeText": "START 14:50", "price": "", "price_ja": "",
+              "tour": "출처: 아이돌 현장", "tourJa": "出典：アイドル現場", "walkIn": "unknown",
+              "venueJa": "心斎橋Music Club JANUS"}
+        self.assertEqual(idol.apply_event_patches([ev]), 1)
+        self.assertEqual(ev["openTime"], "14:30")
+        self.assertEqual(ev["startTime"], "14:50")
+        self.assertEqual(ev["time"], "OPEN 14:30 / START 14:50")
+        self.assertEqual(ev["price"], "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)")
+        self.assertEqual(ev["price_ja"], "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）")
+        self.assertEqual(ev["tourJa"], "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）")
+        self.assertEqual(ev["walkIn"], "ok")
+        self.assertEqual(ev["walkInNoteJa"], "当日券 ¥2,000")
+        self.assertEqual(ev["walkInNoteKo"], "당일권 ¥2,000")
+        live = self.by.get("portal-idol-34f213e799")
+        if live is not None:
+            self.assertEqual(live["start"], "2026-12-29")
+            self.assertEqual(live["timeKo"], "OPEN 14:30 / START 14:50")
+            self.assertEqual(live["timeJa"], "OPEN 14:30 / START 14:50")
+            self.assertEqual(live["t0"], "14:50")
+            self.assertEqual(live["priceJpy"], 390)
+            self.assertEqual(live["tourJa"], "一般前売 ¥390 / 一般当日 ¥2,000（+1D ¥700）")
+            self.assertEqual(live["tourKo"], "일반 예매 ¥390 / 일반 당일 ¥2,000 (+1D ¥700)")
+            self.assertEqual(live["walkIn"], "ok")
+            self.assertEqual(live["walkInNoteJa"], "当日券 ¥2,000")
+            self.assertEqual(live["walkInNoteKo"], "당일권 ¥2,000")
+            self.assertEqual(live["venueJa"], "心斎橋Music Club JANUS")
 
     def test_t373_time_fixes(self):
         # 날짜가 지난 공연(12/27 ワチャチャライブ 등)은 자정 롤오버로 공개 일정에서 빠질 수 있다 —

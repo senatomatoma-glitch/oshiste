@@ -5753,9 +5753,17 @@ ROUND9_NEW_PROFILE_TEAMS = ("SIR", "天神娘", "CoCoRo学園")
 # 2026-12-29 라운드10 — 유키 b7e97104 보존: 椿あやね(솔로) 프로필은 2026-12-30 秋葉原SinfoniA 공연(LivePocket) 이벤트가
 # 자동싱크 갱신에서 빠져 팀 행이 사라졌다 → 프로필 전용 팀 행(eventCount 0)으로 남겨 프로필·멤버·링크 보존.
 ROUND10_KEEP_PROFILE_TEAMS = ("椿あやね",)
+# 2026-12-30 유키 #114119 랭킹 갱신(6,450→7,002명 · 1,264→1,392팀) — 랭킹에는 있지만 업커밍 공연이 없어 팀 행이 없던
+# 20팀을 프로필 전용(idol·eventCount 0) 팀 행으로 포함한다(랭킹에서 팀 카드를 누르면 모달이 비지 않게 — 라운드8 64팀과 같은 폴백).
+ROUND12_PROFILE_ONLY_RANKING_TEAMS = (
+    "みるせんっ！", "アップアップガールズ（プロレス）", "テディアンドロイド", "さよならステイチューン", "フルーティー♡",
+    "MANACLE", "奏音コレクト", "Secret Pinky", "ハウツー世界征服", "i Moon", "pureran story", "KIMIDOKU",
+    "戦闘力、たったの3。", "新生★大阪24区ガールズ", "Break the Limit", "超ねこぱーてぃー", "るみのん°",
+    "ki.o.ku", "セカイシティ", "JiggyJade",
+)
 PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
                            + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
-                           + ROUND10_KEEP_PROFILE_TEAMS)
+                           + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 

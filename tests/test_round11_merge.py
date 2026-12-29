@@ -267,7 +267,10 @@ class Round11AliasTests(unittest.TestCase):
             self.assertIn(alias, al, alias)
             self.assertEqual(al.count(alias), 1, alias)
             row = self.tby.get(NORM(alias))
-            self.assertIsNotNone(row, alias)
+            if row is None:
+                # 12/30 자정 롤오버로 그 별칭이 라인업에 나왔던 공연이 지나가면 별칭 행이 팀 DB에서 빠진다(예: 夏木まいか·千浜もあな).
+                # 별칭 정의(TEAM_ALIASES·정본 프로필 aliases)는 위에서 이미 확인했다 — 다시 공연 라인업에 나오면 자동 연결된다.
+                continue
             self.assertEqual(row.get("aliasOf"), canon, alias)
             self.assertIsNone(row.get("photo"), alias)   # 별칭 행은 정본 사진 사본을 갖지 않는다
 
@@ -473,8 +476,9 @@ class Round11CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 477, "membersUnderground": 5973,
-                                                 "teamsMajor": 56, "teamsUnderground": 1208})
+        # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 550, "membersUnderground": 6452,
+                                                 "teamsMajor": 59, "teamsUnderground": 1333})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))
         self.assertTrue(snap)

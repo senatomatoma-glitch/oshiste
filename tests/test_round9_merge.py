@@ -153,7 +153,13 @@ class Round9AliasTests(unittest.TestCase):
     def test_alias_rows_linked(self):
         for alias in HIGH10_ALIAS_ROWS:
             row = self.tby.get(NORM(alias))
-            self.assertIsNotNone(row, alias)
+            if row is None:
+                # 12/30 자정 롤오버로 그 별칭이 라인업에 나왔던 공연이 지나가면 별칭 행이 팀 DB에서 빠진다(半澤みよこ·南歩唯).
+                # 별칭 정의는 프로필 aliases 에 유지(아래 확인) — 다시 공연 라인업에 나오면 자동 연결된다.
+                canon = dict(HIGH10)[alias]
+                self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
+                self.assertIn(alias, self.pby[NORM(canon)].get("aliases") or [], alias)
+                continue
             self.assertEqual(row.get("aliasOf"), dict(HIGH10)[alias], alias)
         # 유일한 공연이 촬영회 드롭으로 빠진 3명은 팀 행이 없다(별칭 정의는 프로필 aliases 에 남아 다음 출연 때 자동 연결).
         for alias in HIGH10_DROPPED_ROWS:
