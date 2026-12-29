@@ -3933,6 +3933,14 @@ def collect_portal_sources(today: datetime.date, now: datetime.datetime, regions
     else:
         report["sources"]["extra"] = {"skipped": True, "records": 0}
 
+    # 💰 상세 캐시(priceAware)의 공식 가격을 모든 소스 레코드의 빈 price 에만 채운다(TicketDive·TIGET 링크 포함).
+    try:
+        import idol_extra_sources as _extra_price
+        report["cached_prices_filled"] = _extra_price.apply_cached_portal_prices(records)
+    except Exception as exc:  # noqa: BLE001 - 가격 보강 실패는 수집 자체에 영향 없음
+        report["cached_prices_filled"] = 0
+        report["cached_prices_error"] = type(exc).__name__
+
     report["records_total"] = len(records)
     return records, report
 
@@ -4003,10 +4011,15 @@ def build_portal_events(records: list, today: datetime.date, horizon_days: int =
         if k in best:
             cur = best[k]
             for f in ("venue", "station", "openTime", "startTime", "timeText", "drink",
-                      "detailUrl", "lineup", "ticketLinks", "type",
+                      "detailUrl", "lineup", "ticketLinks", "type", "price",
                       "ticketSales", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart", "saleEnd"):
                 if not cur.get(f) and rec.get(f):
                     cur[f] = rec[f]
+            # 라운드10 — 소스 간 중복 병합에서도 더 긴 lineup 이 이긴다(30팀 하드캡 시절 캐시 확장).
+            rec_lu = rec.get("lineup") if isinstance(rec.get("lineup"), list) else []
+            cur_lu = cur.get("lineup") if isinstance(cur.get("lineup"), list) else []
+            if len(rec_lu) > len(cur_lu):
+                cur["lineup"] = rec_lu
             cur.setdefault("also_from", [])
             if rec.get("source") not in cur["also_from"]:
                 cur["also_from"].append(rec.get("source"))
@@ -4229,17 +4242,28 @@ def merge_ticketdive_refresh(events: list, td_events: list) -> tuple:
     idx = [(e.get("id"), e.get("start") or "", _venue_key(e.get("venue") or ""), _norm_name(e.get("artist") or ""))
            for e in out]
     fill_fields = ("venue", "time", "openTime", "startTime", "timeText", "lineup", "detailUrl", "ticketLinks",
-                   "ticketSales", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart", "saleEnd")
+                   "price", "ticketSales", "walkIn", "walkInNoteJa", "walkInNoteKo", "ticketSaleStart", "saleEnd")
 
     def _missing(v):
         return not v or v in ("회장 미확인", "공식 스케줄 확인")
 
+    expanded = 0
+
     def _fill(cur, te):
+        nonlocal expanded
         changed = False
         for f in fill_fields:
             if _missing(cur.get(f)) and te.get(f):
                 cur[f] = te[f]
                 changed = True
+        # 라운드10 — 새 파싱 결과가 캐시보다 긴 lineup 이면 교체한다(30팀 하드캡 시절 캐시 확장).
+        # 예: 기존 캐시 30팀 → 새 TicketDive 검색 35팀. 수동 패치(idol_portal_manual)는 이 뒤에 다시 덮어쓴다.
+        cur_lu = cur.get("lineup") if isinstance(cur.get("lineup"), list) else []
+        te_lu = te.get("lineup") if isinstance(te.get("lineup"), list) else []
+        if len(te_lu) > len(cur_lu):
+            cur["lineup"] = list(te_lu)
+            changed = True
+            expanded += 1
         if changed:
             cur["search"] = " ".join([str(cur.get("artist") or ""), str(cur.get("venue") or "")]
                                      + [str(x) for x in (cur.get("lineup") or [])]).lower()
@@ -4274,7 +4298,7 @@ def merge_ticketdive_refresh(events: list, td_events: list) -> tuple:
         by_id[tid] = te
         idx.append((tid, d, vk, tn))
         added += 1
-    return out, {"td_added": added, "td_patched": patched}
+    return out, {"td_added": added, "td_patched": patched, "td_expanded": expanded}
 
 
 def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool = False):

@@ -33,6 +33,11 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ⚠ lineup·performer·actors·tags·names 를 자를 때 이 상수를 쓴다 — [:30] 같은 숫자 하드캡을 다시 넣지 않는다.
 LINEUP_MAX = 200
 
+# 상세 캐시 경로(2026-12-29 라운드10 — 가격 자동 채우기). sync_idol_stay 의 enrich 경로와 같은 파일을 읽는다.
+# 검색 레코드 단계에서도 캐시에 저장된 공식 상세 가격을 붙여야 data/idol_portal_events.json 의 빈 price 가 채워진다.
+TD_DETAIL_CACHE_REL = os.path.join("data", "idol_ticketdive_cache.json")
+TIGET_CACHE_REL = os.path.join("data", "idol_tiget_cache.json")
+
 # --- 아이돌 판별(관련 팀명 또는 키워드) -----------------------------------------
 _IDOL_KW = re.compile(
     r"アイドル|対バン|対バンライブ|定期公演|生誕祭|生誕ライブ|生誕公演|生誕|学園|ガールズ|"
@@ -944,8 +949,85 @@ def _td_sales_for_event(ent: dict, ev: dict) -> list:
     return picked or sales
 
 
+_PRICE_FREE_WORD_RE = re.compile(r"無料|フリー|FREE|0\s*円|[¥￥]\s*0(?![0-9,])", re.I)
+
+
+def _price_text_from_values(values) -> str:
+    """실제 가격 숫자 목록 → 공개 price 문구. 최저가 기준, 단일가는 '¥4,500', 복수 가격대는 '¥2,500〜'."""
+    vals = sorted({int(v) for v in (values or []) if isinstance(v, int) and not isinstance(v, bool) and v > 0})
+    if not vals:
+        return ""
+    if len(vals) == 1:
+        return "¥%s" % "{:,}".format(vals[0])
+    return "¥%s〜" % "{:,}".format(vals[0])
+
+
+def ticketdive_price_text(infos) -> str:
+    """TicketDive ticketInfoList[].ticketTypes → 공식 가격 문구(확인 불가면 "" — 빈칸 유지).
+
+    - ticketTypes[].price 가 양의 정수면 그 값을 그대로 쓴다(공식 응답 값).
+    - price 가 0 인 티켓은 '予約'처럼 현장결제라 구조화 값이 비어 있다 — 티켓 이름에 적힌
+      '一般 ¥1,000 (予約)'·'前方1600円' 같은 공식 표기만 보조로 읽는다(추정 아님).
+    - 양의 가격이 하나도 없고 이름이 無料/¥0 를 명시한 경우에만 '無料'.
+    - 그 밖에는 빈 문자열 — 가짜·추정 가격을 만들지 않는다.
+    """
+    prices = []
+    free_word = False
+    for ti in infos or []:
+        if not isinstance(ti, dict):
+            continue
+        for tt in ti.get("ticketTypes") or []:
+            if not isinstance(tt, dict):
+                continue
+            p = tt.get("price")
+            val = None
+            if not isinstance(p, bool):
+                if isinstance(p, (int, float)) and p > 0:
+                    val = int(p)
+                elif isinstance(p, str):
+                    m = re.match(r"^\s*([\d,]+)(?:\.\d+)?\s*$", p)
+                    if m:
+                        n = int(m.group(1).replace(",", ""))
+                        if n > 0:
+                            val = n
+            if val:
+                prices.append(val)
+                continue
+            nm = str(tt.get("name") or "")
+            m = re.search(r"[¥￥]\s*([\d,]+)", nm) or re.search(r"([\d,]+)\s*円", nm)
+            if m:
+                n = int(m.group(1).replace(",", ""))
+                if n > 0:
+                    prices.append(n)
+                    continue
+            if _PRICE_FREE_WORD_RE.search(nm):
+                free_word = True
+    text = _price_text_from_values(prices)
+    if text:
+        return text
+    return "無料" if free_word else ""
+
+
+def tiget_price_text(offers) -> str:
+    """TIGET JSON-LD offers[].price → 공식 가격 문구. 0(무료·미설정)·비정상 값은 제외, 없으면 ""."""
+    prices = []
+    for o in offers or []:
+        if not isinstance(o, dict):
+            continue
+        p = o.get("price")
+        if isinstance(p, bool) or p is None:
+            continue
+        try:
+            v = int(float(str(p).replace(",", "")))
+        except (TypeError, ValueError):
+            continue
+        if v > 0:
+            prices.append(v)
+    return _price_text_from_values(prices)
+
+
 def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
-    """TicketDive 이벤트 상세(__NEXT_DATA__) → 판매 회차(ticketSales)·판매 개시일·당일권 근거."""
+    """TicketDive 이벤트 상세(__NEXT_DATA__) → 판매 회차(ticketSales)·판매 개시일·당일권 근거·가격."""
     text = http_get_limited(url, timeout=timeout)
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', text, re.S)
     if not m:
@@ -992,6 +1074,8 @@ def fetch_ticketdive_detail(url: str, timeout: int = 20) -> dict:
         "walkInNoteKo": walk_ko,
         "stages": stages,
         "name": _clean(str((ed.get("event") or {}).get("name") or "")),
+        # 💰 공식 ticketInfoList[].ticketTypes 의 티켓 가격(양의 price 값만, 없으면 빈칸).
+        "priceText": ticketdive_price_text(infos),
         # 🛍️ 공식 이벤트 설명 본문에 실제로 적힌 물판·체키 가격만(티켓 가격 제외).
         "goodsPrices": _goods_prices.extract_goods_prices(detail_text),
     }
@@ -1031,7 +1115,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         cache = {}
     entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
     out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget,
-           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0}
+           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0, "price_set": 0}
     last = today + datetime.timedelta(days=days)
     candidates = []
     for ev in events or []:
@@ -1050,7 +1134,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
         ent = entries.get(url)
         fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
                  and "ticketSales" in ent and "goodsPrices" in ent
-                 and ent.get("stageAware") is True and ent.get("receptionAware") is True)
+                 and ent.get("stageAware") is True and ent.get("receptionAware") is True
+                 and ent.get("priceAware") is True)
         if not fresh and url not in todo_urls and len(todo) < budget:
             todo_urls.add(url)
             todo.append((ev, url))
@@ -1073,6 +1158,8 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                    "walkIn": info.get("walkIn") or "unknown",
                    "walkInNoteJa": info.get("walkInNoteJa") or "",
                    "walkInNoteKo": info.get("walkInNoteKo") or "",
+                   "price": info.get("priceText") or "",
+                   "priceAware": True,
                    "goodsPrices": info.get("goodsPrices") or []}
             time.sleep(0.5)
             return url, ent, None
@@ -1088,6 +1175,7 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                             "saleStartEarliest": "", "saleEnd": "", "ticketSales": [],
                             "stages": [], "stageAware": True, "receptionAware": True,
                             "walkIn": "unknown", "walkInNoteJa": "", "walkInNoteKo": "",
+                            "price": "", "priceAware": True,
                             "error": err}
             continue
         entries[url] = ent
@@ -1126,6 +1214,12 @@ def apply_ticketdive_enrichment(events: list, today: datetime.date, now: datetim
                 ev["walkInNoteJa"] = ent["walkInNoteJa"]
             if ent.get("walkInNoteKo"):
                 ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        # 💰 공식 상세의 티켓 가격은 '빈 price' 에만 채운다 — 수동 패치·다른 소스의 기존 가격은 덮어쓰지 않는다.
+        price_text = str(ent.get("price") or "").strip()
+        if price_text and not str(ev.get("price") or "").strip():
+            ev["price"] = price_text
+            out["price_set"] += 1
             applied = True
         gp = ent.get("goodsPrices")
         if isinstance(gp, list) and gp and _goods_prices.attach_goods(ev, gp, source_url=url):
@@ -1279,6 +1373,8 @@ def parse_tiget_detail(text: str) -> dict:
     if walk[0] == "unknown" and offers and sold_n and sold_n == sum(1 for o in offers if isinstance(o, dict)):
         walk = ("ng", "完売", "매진")
     out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
+    # 💰 공식 JSON-LD offers[].price — 양의 가격만(0·미설정은 제외), 없으면 빈 문자열.
+    out["priceText"] = tiget_price_text(offers)
     # 🛍️ 공식 이벤트 설명(JSON-LD description)에 적힌 물판·체키 가격만.
     out["goodsPrices"] = _goods_prices.extract_goods_prices(ld_desc)
     return out
@@ -1316,7 +1412,7 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
         cache = {}
     entries = cache.get("entries") if isinstance(cache.get("entries"), dict) else {}
     out = {"enriched": 0, "fetched": 0, "failed": 0, "cached": 0, "budget_left": budget,
-           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0}
+           "sales": 0, "walkin_ok": 0, "walkin_ng": 0, "walkin_unknown": 0, "price_set": 0}
     last = today + datetime.timedelta(days=days)
     candidates = []
     for ev in events or []:
@@ -1334,7 +1430,8 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
     for ev, url in candidates:
         ent = entries.get(url)
         fresh = (_cache_entry_fresh(ent, now, ttl_hours) and isinstance(ent, dict)
-                 and "ticketSales" in ent and "goodsPrices" in ent)
+                 and "ticketSales" in ent and "goodsPrices" in ent
+                 and ent.get("priceAware") is True)
         if not fresh and url not in todo_urls and len(todo) < budget:
             todo_urls.add(url)
             todo.append((ev, url))
@@ -1353,6 +1450,8 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
                          "walkIn": info.get("walkIn") or "unknown",
                          "walkInNoteJa": info.get("walkInNoteJa") or "",
                          "walkInNoteKo": info.get("walkInNoteKo") or "",
+                         "price": info.get("priceText") or "",
+                         "priceAware": True,
                          "goodsPrices": info.get("goodsPrices") or []}, None
         except Exception as exc:  # noqa: BLE001
             return url, None, type(exc).__name__
@@ -1384,6 +1483,12 @@ def apply_tiget_enrichment(events: list, today: datetime.date, now: datetime.dat
                 ev["walkInNoteJa"] = ent["walkInNoteJa"]
             if ent.get("walkInNoteKo"):
                 ev["walkInNoteKo"] = ent["walkInNoteKo"]
+            applied = True
+        # 💰 공식 상세의 가격은 '빈 price' 에만 — 수동 패치·기존 값은 덮어쓰지 않는다.
+        price_text = str(ent.get("price") or "").strip()
+        if price_text and not str(ev.get("price") or "").strip():
+            ev["price"] = price_text
+            out["price_set"] += 1
             applied = True
         gp = ent.get("goodsPrices")
         if isinstance(gp, list) and gp and _goods_prices.attach_goods(ev, gp, source_url=url):
@@ -2015,6 +2120,77 @@ def _cache_fresh(ent, now: datetime.datetime, ttl_hours: float) -> bool:
         return (now - at).total_seconds() < ttl_hours * 3600
     except Exception:  # noqa: BLE001
         return False
+
+
+def _portal_rec_urls(rec: dict) -> list:
+    """레코드의 상세·티켓 URL 후보(티켓 링크 포함) — 상세 캐시 조회용."""
+    urls = []
+    for l in (rec.get("ticketLinks") or []):
+        if isinstance(l, dict) and l.get("url"):
+            urls.append(str(l["url"]).strip().split("#")[0].split("?")[0])
+    for k in ("detailUrl", "ticketUrl", "ticketURL"):
+        if rec.get(k):
+            urls.append(str(rec[k]).strip().split("#")[0].split("?")[0])
+    out = []
+    for u in urls:
+        if u and u not in out:
+            out.append(u)
+    return out
+
+
+def _cached_detail_price(entries: dict, urls: list, kind: str) -> str:
+    """entries 에서 이 레코드의 TicketDive/TIGET 상세 가격(priceAware)을 찾아 돌려준다."""
+    keys = []
+    for u in urls:
+        if kind == "ticketdive":
+            m = re.search(r"https?://(?:ticketdive\.com/event/|t-dv\.com/)([A-Za-z0-9_\-]+)", u)
+            if m:
+                key = m.group(1)
+                keys.extend([u, "https://ticketdive.com/event/%s" % key, "https://t-dv.com/%s" % key])
+        else:
+            m = re.search(r"https?://tiget\.net/events/(\d+)", u)
+            if m:
+                key = "https://tiget.net/events/%s" % m.group(1)
+                keys.extend([u, key])
+    seen = set()
+    for k in keys:
+        if k in seen:
+            continue
+        seen.add(k)
+        ent = entries.get(k)
+        if isinstance(ent, dict) and ent.get("priceAware") is True:
+            price = str(ent.get("price") or "").strip()
+            if price:
+                return price
+    return ""
+
+
+def apply_cached_portal_prices(records: list) -> int:
+    """상세 캐시(priceAware)에 저장된 공식 가격을 검색 레코드의 빈 price 에만 채운다.
+
+    TicketDive 상세 보강은 포털 캐시를 만든 뒤(합성 이벤트 단계)에 돌기 때문에 그 가격이
+    data/idol_portal_events.json 에는 반영되지 않는다. 검색 레코드 단계에서 캐시의 가격을
+    붙여야 포털 이벤트 JSON 의 빈 price 칸이 채워진다(이미 값이 있으면 덮어쓰지 않는다).
+    TicketDive·TIGET 상세 캐시 모두 이 함수를 쓴다. idolgenba 처럼 TicketDive/TIGET
+    티켓 링크를 단 다른 소스 레코드도 그 링크의 캐시 가격을 쓴다.
+    """
+    recs = [r for r in (records or []) if isinstance(r, dict)]
+    if not recs:
+        return 0
+    td_entries = _cache_load(os.path.join(BASE, TD_DETAIL_CACHE_REL))
+    tg_entries = _cache_load(os.path.join(BASE, TIGET_CACHE_REL))
+    filled = 0
+    for rec in recs:
+        if str(rec.get("price") or "").strip():
+            continue
+        urls = _portal_rec_urls(rec)
+        if not urls:
+            continue
+        price = _cached_detail_price(td_entries, urls, "ticketdive") or _cached_detail_price(tg_entries, urls, "tiget")
+        if price:
+            rec["price"] = price
+            filled += 1
+    return filled
 
 
 def _apply_livepocket_entry(rec: dict, ent: dict) -> None:
@@ -2874,6 +3050,7 @@ def load_ticketdive_search(today: datetime.date, regions, cache_path: str, now: 
 
     if not force and _cache_fresh(ent, now, ttl_hours):
         recs = _usable((ent or {}).get("records"))
+        apply_cached_portal_prices(recs)
         st = {"status": "cached", "pages_ok": 0, "pages_failed": 0, "records": len(recs),
               "kept": len(recs), "fetchedAt": (ent or {}).get("fetchedAt")}
         return recs, st, None
@@ -2881,8 +3058,10 @@ def load_ticketdive_search(today: datetime.date, regions, cache_path: str, now: 
     st["status"] = "collected"
     if st.get("pages_ok", 0) <= 0 and isinstance(ent, dict) and ent.get("records"):
         prev = _usable(ent.get("records"))
+        apply_cached_portal_prices(prev)
         st["status"] = "failed_keep_previous"
         return prev, st, None
+    apply_cached_portal_prices(recs)
     doc = {"schema": 1, "updatedAt": now.isoformat(timespec="seconds"),
            "entries": {"search": {"fetchedAt": now.isoformat(timespec="seconds"), "records": recs}}}
     return recs, st, json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
@@ -3133,6 +3312,8 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
                     r["ticketSales"] = info["ticketSales"]
                 if info.get("ticketSaleStart"):
                     r["ticketSaleStart"] = info["ticketSaleStart"]
+                if info.get("priceText") and not r.get("price"):
+                    r["price"] = info["priceText"]
                 for k in ("walkIn", "walkInNoteJa", "walkInNoteKo"):
                     if info.get(k):
                         r[k] = info[k]
@@ -3620,6 +3801,8 @@ def collect(today: datetime.date, regions=("osaka", "kobe"), long_horizon: int =
         except Exception as exc:  # noqa: BLE001
             report["sources"][source] = {"records": 0, "error": type(exc).__name__}
 
+    # 상세 캐시에 저장된 공식 가격(TicketDive·TIGET)을 검색 레코드의 빈 price 칸에만 채운다.
+    apply_cached_portal_prices(records)
     report["cache_files"] = cache_files
     report["records_total"] = len(records)
     return records, report
