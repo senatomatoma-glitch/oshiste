@@ -253,6 +253,54 @@ TEAM_ALIASES = {
     "サクハナ": "サクヤコノハナ",
     "さくはな": "サクヤコノハナ",
 }
+
+# 2026-12-29 라운드6 스캔 — 이름 변형·공식 멤버 목록·スプラウト学園 研修生 별칭 37건의 수동 alias → 정본 매핑.
+# 정본 프로필 aliases 와 같은 값(이중 안전장치) — build_teams_doc 은 TEAM_ALIASES 를 먼저 읽는다.
+#  · 이름 변형 22: 표기 오타·약칭·旧名 병기 등 공식 확인분(근거는 data/idol_team_profiles.json aliases·evidence)
+#  · 공식 멤버 목록 11: RAD SUPERIORS 5(ANJU·YUI·YURI·SARA·COCO) · Sakura Bloom Superiors 4(miko·sa-ra·sana·cocco)
+#    · the Nulls 1(にべ子) · ハイシーユース 1(久保田もも)
+#  · スプラウト学園 研修生 4: あかり·いちの·かな·すいね
+#  · Lua-flory: 공식 표기 Lua-flory(LivePocket 2026-06-02 デビューライブ·12/31 라인업) —
+#    정본 프로필의 오타 이름을 Lua-fllory → Lua-flory 로 정정하고, Lua-fllory 를 별칭으로 둔다.
+TEAM_ALIASES.update({
+    "Highspec BaKa": "Highspec Ba【Z∞】Ka",
+    "Lily's Dolls": "Lily's Doll",
+    "Lua-fllory": "Lua-flory",  # 정본명 오타 정정(공식 Lua-flory) — 기존 Lua-fllory 가 별칭
+    "LってなんのLですか？": "Lって何のLですか？",
+    "Maid in Maiden": "Made in Maiden",
+    "Misty Serena": "Misty Syrena",
+    "MyDearDalrin'": "MyDearDarlin’",
+    "PUREMOROH": "PUREMORPH",
+    "ROY Limited GIIRFRIEND": "ROY Limited GIRLFRIEND",
+    "SOCIALxMATCH": "SOCIAL×MATCH",
+    "USHIMITSU": "丑03-USHIMITSU-",
+    "スパンコールグットタイムズ": "スパンコールグッドタイムズ",
+    "僕が見たかった⻘空(⻘空組)": "僕が見たかった青空",
+    "僕と契約して共依存してよ…": "僕と契約して狂依存してよ…",
+    "大阪☆春夏秋冬": "新章 大阪☆春夏秋冬",
+    "あおぞらをきみに": "あおぞらをキミに",
+    "あかぎ団-AKAGIDAN-": "あかぎ団",
+    "泡沫リリックス(泡沫Lyrics)": "泡沫リリックス",
+    "ЯiＭ:MiR(リムミル)": "ЯiM:MiR",
+    "FLORERISA(ex.elseed)": "FLORERISA",
+    "AVAM(ex.MiKiOdA IDOL PROJECT)": "AVAM",
+    "RURU:MERRY(ex.グラたまneo)": "RURU:MERRY",
+    "ANJU(RAD SUPERIORS)": "RAD SUPERIORS",
+    "YUI(RAD SUPERIORS)": "RAD SUPERIORS",
+    "YURI(RAD SUPERIORS)": "RAD SUPERIORS",
+    "SARA(RAD SUPERIORS)": "RAD SUPERIORS",
+    "COCO(RAD SUPERIORS)": "RAD SUPERIORS",
+    "miko(Sakur Bloom Superiors)": "Sakura Bloom Superiors",
+    "sa-ra(Sakur Bloom Superiors)": "Sakura Bloom Superiors",
+    "sana(Sakur Bloom Superiors)": "Sakura Bloom Superiors",
+    "cocco(Sakur Bloom Superiors)": "Sakura Bloom Superiors",
+    "にべ子（the Nulls）": "the Nulls",
+    "久保田もも(ハイシーユース)": "ハイシーユース",
+    "あかり(スプラウト学園)": "スプラウト学園",
+    "いちの(スプラウト学園)": "スプラウト学園",
+    "かな(スプラウト学園)": "スプラウト学園",
+    "すいね(スプラウト学園)": "スプラウト学園",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5003,6 +5051,51 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
         "WAVER", "XCODE", "fui", "ya!ya?", "yuya", "しぇれん", "べりー", "ベアディーコリー", "夕月",
         "人人オピトピア", "イロムク", "ハタガヤシロメ", "センチネル",
 )})
+# 2026-12-29 라운드6 스캔 — 비아이돌 high 180팀 → target_type=artist · category=artist.
+# ja.wikipedia 첫 문장(밴드·싱어송라이터·성우·배우·개그맨·연가가수·작곡가·무용·오케스트라 등)으로 확인한
+# 동일 표제 문서 164팀 + redirect/동음이의 문서 확인 16팀. STARTO/메이저 아이돌(Aぇ! group·Hey! Say! JUMP·
+# Number_i·ACEes·&TEAM·King & Prince·EBiDAN TOKYO·乃木坂46 등)·純烈·ILLIT 는 제외(미변경).
+# 랭킹 데이터(data/idol_member_followers.json) 겹침 0 확인.
+ROUND6_ARTIST_HIGH = (
+        "AiRI", "Aiobahn", "Ado", "13.3g", "ChouCho",
+        "BabyKingdom", "Conton Candy", "DayRe:", "HINONABE", "KOTOKO",
+        "JESTIVAL", "Hi-Fi Un!corn", "IneedS", "LINDBERG", "Motsu",
+        "MOSAIC.WAV", "Machico", "MAYSON's PARTY", "Nikoん", "SLIGHT SLAPPERS",
+        "SAKURAI", "THE NEUTRAL", "THE NEATBEATS", "TOKYO流星群", "Yohei Nakamura",
+        "TCクラクション", "TEAM近藤", "TETORA", "UtaKata", "The Number Zero",
+        "Yunomi", "上杉輝", "丸岡和佳奈", "今夜も星が綺麗", "佐久間友理",
+        "人間横丁", "伊藤舞音", "三浦魁", "名塚佳織", "南條愛乃",
+        "原田千栄", "兎味ペロリナ", "加藤ミリガン", "内山悠里菜", "各務華梨",
+        "前田有加里", "叶矢りか", "倉丸莉子", "堺雅人", "天童よしみ",
+        "坂本冬美", "大森俊之", "大橋彩香", "大塚紗英", "夢乃ゆき",
+        "坂泰斗", "城崎桃華", "宮島咲良", "安済知佳", "安里勇哉",
+        "小岩井ことり", "奥野香耶", "守屋亨香", "宮島小百合", "小原莉子",
+        "小坂井祐莉絵", "小原好美", "安倍彩野夏", "小川華果", "島袋寛子",
+        "広石武彦", "小池雅也", "小野賢章", "島﨑信長", "山本綾",
+        "市ノ瀬加那", "幸村恵理", "小虎", "小林私", "希水しお",
+        "岡村明香", "小日向美香", "小松海佑", "川石奈奈", "愛美",
+        "星咲花那", "成田道行", "朝倉世界一", "栗林みな実", "柏森進",
+        "木ノ下ゆり", "有森聡美", "梅原裕一郎", "東城咲耶子", "有沢澪風",
+        "桜井雅斗", "村上まなつ", "柴田茉莉", "森山良子", "氏原ワタル",
+        "水森かおり", "森田遊", "河井克夫", "橘美來", "海老車",
+        "櫻井孝宏", "森田理紗子", "渡辺美里", "相羽あいな", "田中有紀",
+        "澤田真里愛", "相川奏多", "澤村光彩", "石川さゆり", "矢井田瞳",
+        "秋奈", "福山沙織", "稗田寧々", "緒方佑奈", "立花日菜",
+        "終活クラブ", "細川美菜子", "しりあがり寿", "かわいしのぶ", "おべんとばこ",
+        "そいつどいつ", "ちゃくら", "ぼっちぼろまる", "アルカラ", "オラキオ",
+        "わっきゃい", "ストレイテナー", "クリトリック・リス", "シロハタ", "セプテンバーミー",
+        "ヒカシュー", "ヒトリエ", "ファイヤーサンダー", "ドラマ☆麺", "羽生生純",
+        "芦田愛菜", "ラブリーサマーちゃん", "プーケットマーケット", "ポップしなないで", "ミニマムジーク",
+        "ヤッホイ", "群青団地", "酒井藍", "藤本彩花", "茜音愛",
+        "藤寺美徳", "衣笠晴香", "鈴木奈穂子", "金光宣明", "顔田顔彦",
+        "駒形友梨", "鈴木亜美", "飯塚麻結", "金の国", "阿部寿世",
+        "金澤TKCファクトリー", "鬼怒無月", "黒木ほの香", "鳴島萌華", "HoneyWorks",
+        "LM.C", "TRF", "ULTRA-PRISM", "WOLF HOWL HARMONY from EXILE TRIBE", "幽閉サテライト",
+        "少女フラクタル", "日本センチュリー交響楽団", "ダイナマイトしゃかりきサ〜カス", "セックスマシーン!!", "高取ヒデアキ and Big Band Z",
+        "和田唱", "秋葉正志", "坂田光", "Rita", "騎田悠暉",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND6_ARTIST_HIGH})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND6_ARTIST_HIGH})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "photoSource", "photoSourceUrl", "subUnits")
 

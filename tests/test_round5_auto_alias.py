@@ -201,6 +201,10 @@ class Round5DataRegressionTests(unittest.TestCase):
             self.assertIn(alias, self.profiles[NORM(canon)].get("aliases") or [], canon)
 
     def test_hold_191_names_stay_unmerged(self):
+        # 2026-12-29 라운드6: round5 hold 191건 중 5건만 공식 근거(공식 멤버 목록·공식 표기)로 승격됐고 나머지는 그대로다.
+        #  · YUI·COCO(RAD SUPERIORS) · sana(Sakur Bloom Superiors): harmonize-company 공식 멤버 목록
+        #  · LってなんのLですか？→Lって何のLですか？ · Maid in Maiden→Made in Maiden: 공식 표기 확인
+        #  (Lua-flory 는 라운드6에서 정본 행이 되어 aliasOf 없음 — Lua-fllory 가 별칭 행.)
         hold_path = None
         for cand in (ROOT.parent / "oshiste-round5-scan" / "event_member_aliases_round5.json",
                      Path("/workspace/oshiste-round5-scan/event_member_aliases_round5.json")):
@@ -210,15 +214,31 @@ class Round5DataRegressionTests(unittest.TestCase):
         if hold_path is None:
             self.skipTest("round5 scan JSON not in workspace (CI)")
         hold = json.loads(hold_path.read_text(encoding="utf-8"))["hold"]
-        merged = [h["name"] for h in hold
-                  if (self.teams.get(NORM(h["name"])) or {}).get("aliasOf")]
-        self.assertEqual(merged, [])
+        merged = sorted(h["name"] for h in hold
+                        if (self.teams.get(NORM(h["name"])) or {}).get("aliasOf"))
+        self.assertEqual(merged, sorted([
+            "COCO(RAD SUPERIORS)", "LってなんのLですか？", "Maid in Maiden",
+            "YUI(RAD SUPERIORS)", "sana(Sakur Bloom Superiors)",
+        ]))
 
-    def test_medium_held_items_not_aliased(self):
-        for n in ("ANJU(RAD SUPERIORS)", "あかり(スプラウト学園)", "にべ子（the Nulls）", "久保田もも(ハイシーユース)"):
+    def test_round5_medium_held_promoted_in_round6(self):
+        # 라운드5 medium 보류 9건은 라운드6에서 공식 멤버 목록·표기 근거(high)로 전원 승격됐다.
+        promoted = {
+            "ANJU(RAD SUPERIORS)": "RAD SUPERIORS", "YURI(RAD SUPERIORS)": "RAD SUPERIORS",
+            "SARA(RAD SUPERIORS)": "RAD SUPERIORS", "あかり(スプラウト学園)": "スプラウト学園",
+            "いちの(スプラウト学園)": "スプラウト学園", "かな(スプラウト学園)": "スプラウト学園",
+            "すいね(スプラウト学園)": "スプラウト学園", "にべ子（the Nulls）": "the Nulls",
+            "久保田もも(ハイシーユース)": "ハイシーユース",
+        }
+        for n, canon in promoted.items():
             row = self.teams.get(NORM(n))
-            if row is not None:
-                self.assertIsNone(row.get("aliasOf"), n)
+            self.assertIsNotNone(row, n)
+            self.assertEqual(row.get("aliasOf"), canon, n)
+            self.assertIn(n, self.profiles[NORM(canon)].get("aliases") or [], n)
+        # 라운드6 alias medium 1건(A-beck→AIBECK)은 근거 미확인이라 여전히 빈 행이다.
+        abeck = self.teams.get(NORM("A-beck"))
+        if abeck is not None:
+            self.assertIsNone(abeck.get("aliasOf"))
 
     def test_non_idol_22_artist(self):
         names = ("ug", "あやぽんず＊", "End Paloma", "夕月", "人人オピトピア", "イロムク", "ハタガヤシロメ", "センチネル")

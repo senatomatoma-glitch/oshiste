@@ -87,7 +87,10 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-29 라운드5 스캔 병합: ≠ME 신멤버 3명(林澪花·宮野陽菜·吉野心春) + 大スッキ♡新党！ 運命かえで = +4,
         #  藍色アステリズム 三森みな -1 · 恋情アークライト 藍川さゆ·兎乃みみ -2 → 7,779 · ratio 0.8384.
         #  ≠ME 팀 memberCount 12→15(partialTeams 131→132), collected 6,522 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7779)
+        # (2026-12-29 라운드6 스캔 병합: members 보강 = the Nulls にべ子 +1 · ハイシーユース 久保田もも +1 ·
+        #  RAD SUPERIORS 5 · Sakura Bloom Superiors 5 · スプラウト学園 5 = +17 → 7,796 · ratio 0.8366.
+        #  팔로워 미수집이라 collected 6,522 그대로, partialTeams 133→135(the Nulls 3→4 · ハイシーユース 10→11).)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7796)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
