@@ -614,13 +614,20 @@ class CheckedInFileTests(unittest.TestCase):
         self.assertIn('data-ko="신청하기 →" data-ja="申し込む →"', self.html)
 
     def test_mobile_touch_targets_are_44px(self):
-        # T-364 P1: rookies.html 주요 클릭 요소(PR 배너·필터·지도/티켓·상단 네비·언어 전환·푸터) 44px 이상
+        # T-364 P1 → 2026-12-29 모바일 슬림(세나님 지시): 필터 칩 34 · 카드 링크 36 · 상단 네비 36 · 언어 34 로
+        # 위아래 두께만 다듬고, PR 배너·멤버 X 버튼·보조 버튼·푸터 링크는 44px 터치 타깃을 유지한다.
         style = self.html.split("<style>", 1)[1].split("</style>", 1)[0]
-        for sel in (".pr-banner", ".rk-tab, .rk-kind, .rk-region", ".rk-link", ".rk-mem-x",
-                    ".hero-board, .btn-prompt.secondary", ".lang-btn", ".footer-legal a"):
+        for sel, want in ((".pr-banner", "min-height: 44px"),
+                          (".rk-tab, .rk-kind, .rk-region", "min-height: 34px"),
+                          (".rk-link", "min-height: 36px"),
+                          (".rk-mem-x", "min-height: 44px"),
+                          (".hero-board", "min-height: 36px"),
+                          (".btn-prompt.secondary", "min-height: 44px"),
+                          (".lang-btn", "min-height: 34px"),
+                          (".footer-legal a", "min-height: 44px")):
             m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", style)
             self.assertTrue(m, sel)
-            self.assertIn("min-height: 44px", m.group(1), sel)
+            self.assertIn(want, m.group(1), sel)
 
     def test_head_meta_jsonld_and_assets(self):
         head = self.html.split("</head>", 1)[0]

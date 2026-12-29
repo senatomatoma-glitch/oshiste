@@ -154,8 +154,8 @@ X_HOSTS = ("x.com", "twitter.com", "www.x.com", "www.twitter.com", "mobile.twitt
 # - TOP PHOTO_TOP_REQUIRED 안에는 예외도 두지 않는다 — 전원 사진 보유.
 PHOTO_TOP_REQUIRED = 100
 PHOTO_EMPTY_EXCEPTIONS = frozenset({
-    ("あまでじ", "ねむ"),   # idolwatch placeholder(빈 이미지)·공개 X 아바타도 빈 이미지
-    ("あまでじ", "しの"),   # 〃
+    # 2026-12-29: 마지막 2명(あまでじ ねむ·しの)도 공식 X @amadeji_info 미디어(official_x_media)에서
+    # 실제 사진을 받아 보강 → 예외 목록 비움. 랭킹 멤버 6,462/6,462 (100.00%) · 팀 1,267/1,267 (100%).
 })
 
 # K-POP 가드 — 한글 팀명·별칭(예: 태연 (소녀시대)·서은광 (비투비)·아이유) 또는

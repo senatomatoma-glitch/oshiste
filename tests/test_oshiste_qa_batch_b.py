@@ -122,6 +122,23 @@ class TransliterationFixTests(unittest.TestCase):
         self.assertEqual(member["nameKo"], "시노미 세이나")
         self.assertIn("시노미 세이나", team["membersKo"])
 
+    def test_20261229_sanritto_title_misread_fixed(self):
+        # 2026-12-29 라이브 캡처 live_ko_expanded_390.png: '2회장사킫토 … 연말다이칸샤 … 아키하바라사킫토유메셈마츠리' 오독 교정
+        src = "2会場サーキット【 IDOL CONTENT EXPO～年末大感謝！秋葉原サーキット夢千祭SP!!!～ 】"
+        ko = jk.ja_to_ko(src)
+        self.assertEqual(ko, "2회장 서킷【 IDOL CONTENT EXPO~연말 대감사！아키하바라 서킷 유메센마츠리SP!!!~ 】")
+        for bad in ("사킫토", "다이칸샤", "유메셈"):
+            self.assertNotIn(bad, ko)
+        # 일반 낱말도 같은 규칙으로 — 기존 大感謝祭→대감사제 치환은 그대로 유지
+        self.assertEqual(jk.ja_to_ko("サーキット"), "서킷")
+        self.assertEqual(jk.ja_to_ko("年末大感謝祭"), "연말 대감사제")
+        self.assertIn("서킷 이벤트", jk.ja_to_ko("サーキットイベント"))
+        # 오늘 자동 수집분(플래너 데이터)에 오독이 남아있지 않다
+        planner = json.loads(read("data/idol_planner_events.json"))["events"]
+        blob = json.dumps(planner, ensure_ascii=False)
+        for bad in ("사킫토", "다이칸샤", "유메셈마츠리"):
+            self.assertNotIn(bad, blob)
+
 
 class BoardAndTouchTargetTests(unittest.TestCase):
     def test_board_has_no_developer_wording(self):

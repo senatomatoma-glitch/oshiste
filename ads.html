@@ -83,8 +83,9 @@
     .nav-btn.hero-more-btn { display: none; }
     @media (max-width: 899.98px) {
       .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 5px 6px; padding: 2px 0 4px; min-width: 0; }
-      .nav > .nav-btn { order: 1; justify-content: center; width: 100%; min-width: 0; padding: 8px 6px; font-size: 12px; }
+      .nav > .nav-btn { order: 1; justify-content: center; width: 100%; min-width: 0; min-height: 36px; padding: 5px 6px; font-size: 12px; line-height: 1.15; }
       .nav > .nav-btn.hero-more-btn { order: 2; display: inline-flex; border-style: dashed; background: #FFFFFF; color: var(--accent-strong); cursor: pointer; font-family: inherit; }
+      .nav .nav-btn { min-height: 36px; height: 36px; padding: 5px 6px; line-height: 1.15; }
       .nav > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
       .nav[data-more-open="true"] > .hero-meta-more { display: flex; }
       .nav > .hero-meta-more > * { flex: 0 0 auto; white-space: nowrap; }
@@ -237,7 +238,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-k" data-ko="상세 프로필" data-ja="詳細プロフィール">상세 프로필</div>
-        <div class="stat-v">1,736<span data-ko="팀" data-ja="チーム">팀</span></div>
+        <div class="stat-v">1,729<span data-ko="팀" data-ja="チーム">팀</span></div>
         <div class="stat-n" data-ko="사진·소개가 등록된 팀" data-ja="写真・紹介が登録されたチーム">사진·소개가 등록된 팀</div>
       </div>
       <div class="stat-card">

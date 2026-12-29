@@ -101,7 +101,8 @@
     .hero-board.hero-more-btn { display: none; }
     @media (max-width: 899.98px) {
       .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 5px 6px; padding: 2px 0 4px; min-width: 0; }
-      .hero-meta > .hero-board { order: 1; justify-content: center; width: 100%; min-width: 0; }
+      .hero-meta > .hero-board { order: 1; justify-content: center; width: 100%; min-width: 0; min-height: 36px; height: 36px; padding: 0 8px; line-height: 1.15; }
+      .hero-meta .hero-board { min-height: 36px; height: 36px; padding: 0 8px; line-height: 1.15; }
       .hero-meta > .hero-board.hero-more-btn { order: 2; display: inline-flex; border-style: dashed; background: #FFFFFF; color: var(--accent-strong); cursor: pointer; font-family: inherit; }
       .hero-meta > .hero-meta-more { order: 3; grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
       .hero-meta[data-more-open="true"] > .hero-meta-more { display: flex; }
@@ -275,6 +276,11 @@
     @media (min-width: 720px) {
       .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .post-list { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+    }
+  
+    /* 2026-12-29 모바일 슬림 — 게시판 필터 칩 위아래만 32px 로(기본 .chip 규칙보다 뒤에 와야 이긴다) */
+    @media (max-width: 899.98px) {
+      .chip { min-height: 32px; padding: 4px 10px; line-height: 1.15; }
     }
   </style>
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">

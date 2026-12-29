@@ -684,7 +684,7 @@ _RK_STYLE = """
     }
     .rk-regions, .rk-tabs, .rk-kinds { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
     .rk-tab, .rk-kind, .rk-region {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+      display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
       font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
       white-space: nowrap;
@@ -790,7 +790,7 @@ _RK_STYLE = """
     .rk-walkin.ng { color: #b42318; background: #FDECEC; border: 1px solid #F5C2C0; }
     .rk-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .rk-link {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 999px;
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px;
       border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink); font-size: 11.5px; font-weight: 800;
       text-decoration: none; white-space: nowrap;
     }
@@ -811,8 +811,9 @@ _RK_STYLE = """
     }
     /* 모바일 터치 타깃 44px (T-364 P1) — 상단 네비·언어 전환·푸터 링크는
        landing.css 공용 값(34~42px)을 이 페이지에서만 올린다 */
-    .hero-board, .btn-prompt.secondary { min-height: 44px; }
-    .lang-btn { min-height: 44px; min-width: 44px; }
+    .hero-board { min-height: 36px; height: 36px; }
+    .btn-prompt.secondary { min-height: 44px; }
+    .lang-btn { min-height: 34px; min-width: 38px; }
     .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 """.strip()
 
@@ -950,7 +951,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229b">\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_END -->\n'

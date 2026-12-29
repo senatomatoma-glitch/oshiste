@@ -418,3 +418,13 @@ html[data-lang="ja"] .note {
   text-wrap: pretty;
   text-wrap: balance;
 }
+
+/* 2026-12-29 모바일 슬림 — 랭킹 탭·필터 칩·정렬 셀렉트의 위아래 두께만 줄인다(글자 크기는 그대로).
+ * 데스크톱(≥900px)은 기존 값을 유지한다. */
+@media (max-width: 899.98px) {
+  .rk-tab { min-height: 36px; height: 36px; }
+  .rk-tier-chip { min-height: 34px; height: 34px; }
+  .rk-region-chip { min-height: 34px; height: 34px; }
+  .rk-search, .rk-select { min-height: 38px; height: 38px; }
+  .retry-btn { min-height: 38px; }
+}

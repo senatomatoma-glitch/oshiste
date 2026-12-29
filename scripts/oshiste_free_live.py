@@ -521,7 +521,7 @@ _FL_STYLE = """
     }
     .fl-regions, .fl-kinds { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
     .fl-chip {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
       font-family: var(--font-body); font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
       white-space: nowrap;
@@ -556,7 +556,7 @@ _FL_STYLE = """
       white-space: nowrap;
     }
     .fl-region-tag {
-      margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--muted);
+      margin-left: 0; font-size: 10.5px; font-weight: 800; color: var(--muted);
       background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
       white-space: nowrap;
     }
@@ -576,7 +576,7 @@ _FL_STYLE = """
     .fl-fee b { color: var(--ink); font-weight: 800; }
     .fl-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .fl-link {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 13px;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px;
       border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink);
       font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
     }
@@ -593,6 +593,9 @@ _FL_STYLE = """
       .fl-regions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
       .fl-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
       .fl-chip { padding: 0 4px; font-size: 10.5px; letter-spacing: 0; }
+      /* 2026-12-29: JA 390px 에서 '公演詳細 · チケット·公式情報 · 共有リンク' 3버튼이 1줄에 들어가게 간격만 조정 */
+      .fl-links { gap: 4px; }
+      .fl-link { padding: 0 8px; }
     }
     @media (max-width: 420px) {
       .fl-title { font-size: 15px; }
@@ -601,6 +604,7 @@ _FL_STYLE = """
       .fl-date { font-size: 11.5px; }
       .fl-dday { font-size: 10px; padding: 1px 6px; }
       .fl-region-tag { padding: 1px 6px; font-size: 10px; }
+      .fl-link { padding: 0 6px; }
     }
     @media (max-width: 389.98px) {
       .fl-chip { font-size: 10px; padding: 0 3px; }
@@ -610,8 +614,9 @@ _FL_STYLE = """
       .fl-dday { font-size: 9.5px; padding: 1px 5px; }
       .fl-region-tag { padding: 1px 5px; font-size: 9.5px; }
     }
-    .hero-board, .btn-prompt.secondary { min-height: 44px; }
-    .lang-btn { min-height: 44px; min-width: 44px; }
+    .hero-board { min-height: 36px; height: 36px; }
+    .btn-prompt.secondary { min-height: 44px; }
+    .lang-btn { min-height: 34px; min-width: 38px; }
     .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
     html[data-lang="ja"] .fl-chip, html[data-lang="ja"] .fl-badge, html[data-lang="ja"] .fl-cond,
     html[data-lang="ja"] .fl-link { font-family: var(--font-display); font-weight: 700; }
@@ -700,7 +705,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261229a">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261229b">\n'
         '  <!-- OSHISTE_FREE_LIVE_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_FREE_LIVE_JSONLD_END -->\n'
@@ -1237,7 +1242,7 @@ def render_ja_stub() -> str:
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image-ja.png">
   <meta name="twitter:image:alt" content="%(og_alt)s">
   <script type="application/ld+json">%(jsonld)s</script>
-  <link rel="stylesheet" href="assets/landing.css?v=20261229a">
+  <link rel="stylesheet" href="assets/landing.css?v=20261229b">
   <script src="assets/lang-detect.js?v=20261226"></script>
   <script>
     (function () {

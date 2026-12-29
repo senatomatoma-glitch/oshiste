@@ -79,7 +79,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-29 라운드2 스캔 병합: 신규 43팀 멤버 43명 + 기존 빈칸 보강 19명(Sucré･Box! 5·WAAARZ 7·ネロ 7) = +62 → 7,734.
         # (2026-12-29 Historia·Love Holic(Sugar Fairy) 공식 프로필 보강: Historia 3명 + Love Holic 6명 = +9 → 7,743.
         #  팔로워 미수집이라 collected 6,522 그대로 — ratio 0.8501→0.8433.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7743)
+        # (2026-12-29 佐伯七海 → AVAM 별칭 통합: 정본 AVAM memberProfiles 에 있는 6명 사본 제거 → 7,737 · ratio 0.8430.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7737)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -117,12 +118,12 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
-        """📷 빈 사진 규칙(2026-12-28): TOP 100 전원 사진 보유 · 빈 사진은 명시 예외(あまでじ 2명)만."""
+        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,462/6,462 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
         self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
-        self.assertEqual({(m["team"], m["name"]) for m in gaps["empty"]},
-                         set(followers.PHOTO_EMPTY_EXCEPTIONS))
+        self.assertEqual(gaps["empty"], [])      # 2026-12-29 あまでじ 마지막 2명 보강 → 빈 사진 0 · 예외 목록 비움
+        self.assertEqual(set(followers.PHOTO_EMPTY_EXCEPTIONS), set())
         top100 = [m for m in self.members if m["rank"] <= 100]
         self.assertEqual(len(top100), 100)
         for m in top100:
@@ -148,7 +149,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         gaps = followers.photo_gaps(doc)
         self.assertEqual([m["rank"] for m in gaps["empty"]], [2, 150, 151, 152])
         self.assertEqual([m["rank"] for m in gaps["top"]], [2])
-        self.assertEqual([m["rank"] for m in gaps["unexpected"]], [2, 152])
+        # 2026-12-29 あまでじ 2명 보강으로 예외 목록이 비었다 → 빈 사진은 모두 unexpected 로 잡힌다.
+        self.assertEqual([m["rank"] for m in gaps["unexpected"]], [2, 150, 151, 152])
         self.assertEqual(followers.PHOTO_TOP_REQUIRED, 100)
 
     def test_x_url_normalized_twitter_to_x(self):
@@ -1073,8 +1075,8 @@ class RankingPageTests(unittest.TestCase):
         first = self.head.find("<script src=")
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
-        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229a">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261228e">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229b">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261229a">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
         self.assertIn('<script src="assets/ranking.js?v=20261228c" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
