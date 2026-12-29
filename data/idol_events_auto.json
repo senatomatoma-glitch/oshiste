@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T12:47:04+09:00",
+ "generatedAt": "2026-12-29T13:53:05+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -151,14 +151,14 @@
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 31,
-  "detail_cached": 134,
-  "detail_fetched": 9,
+  "detail_cached": 135,
+  "detail_fetched": 8,
   "detail_failed": 0,
-  "keyword_filtered": 374,
+  "keyword_filtered": 373,
   "skipped": [],
   "errors": [
    "grit 2027-01 URLError",
-   "goodman 2027-04 URLError"
+   "grit 2027-04 URLError"
   ]
  },
  "events": [
@@ -855,10 +855,12 @@
      "female"
     ],
     "categories": [
+     "artist",
      "underground"
     ],
     "genres": [],
     "targets": [
+     "artist",
      "idol"
     ]
    }
@@ -4294,11 +4296,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -8156,8 +8160,8 @@
      "url": "https://t.co/0NiNzg0ex2"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "walkIn": "ok",
    "walkInNoteJa": "当日券 +¥500",
    "walkInNoteKo": "당일권 +¥500",
@@ -11711,11 +11715,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
