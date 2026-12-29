@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T11:48:15+09:00",
+ "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1807,
-  "x": 1766,
+  "teams": 1811,
+  "x": 1770,
   "instagram": 889,
-  "youtube": 902,
+  "youtube": 904,
   "mv": 756
  },
  "teams": {
@@ -8461,6 +8461,18 @@
    },
    "updatedAt": "2026-12-28T06:32:06+09:00"
   },
+  "precode": {
+   "name": "PRECODE",
+   "x": "https://x.com/diannapro",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@DIANNAPROJECT",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T12:41:48+09:00"
+  },
   "premuse": {
    "name": "PreMuse",
    "x": "https://x.com/PreMuse_info",
@@ -14010,6 +14022,18 @@
    },
    "updatedAt": "2026-12-28T02:44:45+09:00"
   },
+  "ゆるっと革命団": {
+   "name": "ゆるっと革命団",
+   "x": "https://x.com/yuruttokakumei",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/channel/UCWRvHlZbDw2J4qGVEu6BAeA",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T12:41:48+09:00"
+  },
   "ゆるめるモ": {
    "name": "ゆるめるモ！",
    "x": "https://x.com/ylmlm_staff",
@@ -19313,6 +19337,17 @@
    },
    "updatedAt": "2026-12-28T02:44:45+09:00"
   },
+  "恋情アークライト": {
+   "name": "恋情アークライト",
+   "x": "https://x.com/renarc_gr",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T12:41:48+09:00"
+  },
   "恋汐りんご汐りんくりーむ": {
    "name": "恋汐りんご(汐りんくりーむ)",
    "x": "https://x.com/sioringogo",
@@ -21461,6 +21496,17 @@
     "instagram": "profile:idol_team_profiles"
    },
    "updatedAt": "2026-12-29T02:58:14+09:00"
+  },
+  "藍色アステリズム": {
+   "name": "藍色アステリズム",
+   "x": "https://x.com/aias_official",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T12:41:48+09:00"
   },
   "虜なるプレリュード": {
    "name": "虜なるプレリュード",

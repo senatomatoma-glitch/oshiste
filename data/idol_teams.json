@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T11:52:35+09:00",
+ "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 4614,
+  "teams": 4617,
   "gender": {
    "male": 37,
-   "female": 88,
+   "female": 89,
    "mixed": 0,
-   "null": 4489
+   "null": 4491
   },
   "category": {
-   "underground": 3977,
+   "underground": 3880,
    "major": 208,
-   "artist": 181,
+   "artist": 281,
    "null": 248
   },
   "genres": {
@@ -27,8 +27,8 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 4183,
-   "artist": 380,
+   "idol": 4086,
+   "artist": 480,
    "character": 51,
    "celebrity": 0
   },
@@ -5795,6 +5795,9 @@
     "하시모토콘하루",
     "카미야비레이",
     "나가이호하나"
+   ],
+   "aliases": [
+    "神谷美玲"
    ]
   },
   {
@@ -8700,7 +8703,8 @@
     "内藤桃子",
     "成瀬ももか",
     "東莉央",
-    "江﨑葵"
+    "江﨑葵",
+    "山岸奈津美"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_nijihikoushojo.webp",
@@ -12864,6 +12868,9 @@
     "사노스즈우타",
     "히토시카모에",
     "미야세미카"
+   ],
+   "aliases": [
+    "乃咲菜那"
    ]
   },
   {
@@ -14244,6 +14251,12 @@
     "메이세미사",
     "히요리사카나메",
     "쇼마리레이"
+   ],
+   "aliases": [
+    "小毬零",
+    "日和咲かなめ",
+    "明瀬美砂",
+    "花丘くれは"
    ]
   },
   {
@@ -17380,7 +17393,8 @@
    "aliases": [
     "大空うた",
     "髙橋瑞希",
-    "鹿目双葉"
+    "鹿目双葉",
+    "宮下ゆきの"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_CoC___info.webp",
@@ -19613,6 +19627,9 @@
     "우미로이치요미나미",
     "히가시데츠테루",
     "오미칸"
+   ],
+   "aliases": [
+    "海老一陽南"
    ]
   },
   {
@@ -22657,6 +22674,9 @@
     "호시추우키라리",
     "호시하나메루",
     "오츠세하나조노"
+   ],
+   "aliases": [
+    "星宙きらり"
    ]
   },
   {
@@ -26277,7 +26297,8 @@
     "桜井来海",
     "桧山こさ",
     "紫咲凪",
-    "蒼羽まりん"
+    "蒼羽まりん",
+    "一ノ瀬ひかり"
    ],
    "nameKo": "마이도아리！",
    "membersKo": [
@@ -33603,6 +33624,9 @@
     "스즈노미우나",
     "하네가츠스미이",
     "하나세미쿠루"
+   ],
+   "aliases": [
+    "鈴野みうな"
    ]
   },
   {
@@ -40319,6 +40343,9 @@
     "세이아이노모나",
     "카렌찬",
     "오레노레노"
+   ],
+   "aliases": [
+    "和田輪"
    ]
   },
   {
@@ -42984,6 +43011,9 @@
     "아마노히카리",
     "스기야마아이카",
     "나가타비세이"
+   ],
+   "aliases": [
+    "長田美成"
    ]
   },
   {
@@ -54683,6 +54713,9 @@
     "후유사키나즈나",
     "호시아이카오리노",
     "사키유키하나미"
+   ],
+   "aliases": [
+    "井上ふわり"
    ]
   },
   {
@@ -60334,6 +60367,9 @@
     "타케우치아비",
     "출구이시메구미",
     "히사시슌카"
+   ],
+   "aliases": [
+    "ソラ豆琴美"
    ]
   },
   {
@@ -63955,9 +63991,9 @@
   {
    "name": "HIDE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -68138,6 +68174,9 @@
     "모구유우카",
     "호시노에미",
     "코모리와카나"
+   ],
+   "aliases": [
+    "もぐゆうか"
    ]
   },
   {
@@ -75359,6 +75398,9 @@
     "호시미야코토리",
     "에토호시시치",
     "스가와라히나"
+   ],
+   "aliases": [
+    "まふゆふう"
    ]
   },
   {
@@ -79897,9 +79939,9 @@
   {
    "name": "Rorschach.inc",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse",
     "portal"
@@ -82465,7 +82507,8 @@
     "流川るぅ",
     "真白愛菜",
     "芹沢あかり",
-    "音羽みずか"
+    "音羽みずか",
+    "佐藤らら"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_caramelmonsters.webp",
@@ -83661,6 +83704,9 @@
     "아마기주리",
     "와라이하라하나",
     "시라유키마사키"
+   ],
+   "aliases": [
+    "多田えり"
    ]
   },
   {
@@ -86353,9 +86399,9 @@
   {
    "name": "三木眞一郎",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -87046,6 +87092,9 @@
     "카구야라무",
     "페코리가부",
     "마레노모미지유우나"
+   ],
+   "aliases": [
+    "希ノ楓ゆうな"
    ]
   },
   {
@@ -95023,9 +95072,9 @@
   {
    "name": "ORSEAS",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse",
     "portal"
@@ -95972,9 +96021,9 @@
   {
    "name": "Redo",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse",
     "portal"
@@ -98567,9 +98616,9 @@
   {
    "name": "picco",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -99298,6 +99347,9 @@
     "키세마코토슈",
     "암모리하네카",
     "리츠가츠히카루"
+   ],
+   "aliases": [
+    "律月ひかる"
    ]
   },
   {
@@ -101267,9 +101319,9 @@
   {
    "name": "をとは",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -103691,6 +103743,15 @@
     "아오이비비",
     "아야타세리카",
     "하시모토미오리"
+   ],
+   "aliases": [
+    "八田 晴",
+    "瀬戸真凜",
+    "星乃まい",
+    "城西桜花",
+    "蒼井美々",
+    "綾田せりか",
+    "橋本澪莉"
    ]
   },
   {
@@ -104196,9 +104257,9 @@
   {
    "name": "健やかなる子ら",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -104209,9 +104270,9 @@
   {
    "name": "健屋花那",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -104807,9 +104868,9 @@
   {
    "name": "大阪紅牛會",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -106231,9 +106292,9 @@
   {
    "name": "杏里",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -106532,9 +106593,9 @@
   {
    "name": "楠田敏之",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -106964,9 +107025,9 @@
   {
    "name": "澁谷梓希",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -107521,6 +107582,12 @@
     "코이케츠미루",
     "가츠시로아이카",
     "하나하네우토"
+   ],
+   "aliases": [
+    "甘糖いちご",
+    "恋結みる",
+    "月城あいか",
+    "花羽うと"
    ]
   },
   {
@@ -107739,9 +107806,9 @@
   {
    "name": "能登麻美子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -109790,9 +109857,9 @@
   {
    "name": "29+dimensioN.",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -110245,9 +110312,9 @@
   {
    "name": "ACME",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -110504,9 +110571,9 @@
   {
    "name": "ANTHEM",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -110516,9 +110583,9 @@
   {
    "name": "ANYDOUBT",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -110725,6 +110792,9 @@
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_ASH_FRAST.webp",
    "membersKo": [
     "아이자와아야나츠"
+   ],
+   "aliases": [
+    "愛沢絢夏"
    ]
   },
   {
@@ -110779,9 +110849,9 @@
   {
    "name": "AYUKA",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -111005,9 +111075,9 @@
   {
    "name": "Akira",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -111297,9 +111367,9 @@
   {
    "name": "Azami",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -112067,7 +112137,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1",
+   "evidence": "티켓3사 출연진 — https://livepocket.jp/e/byberomance_regularlive_1 · 멤버 4명(一ノ瀬莉里歌·堀田怜愛·桜羽紗矢·結城仁湖) 보강(공식 FC https://bybe-romance.fanpla.jp/ · Wikipedia 2026-10-13 楠城ひめか·本郷悠 탈퇴 후 4인 체제)",
    "photo": "assets/teams/bybe.webp",
    "bioJa": "〝Bybe物語″（バイビーロマンス） 千葉テレビで毎週月曜23時より放送の『転生アイドルオーディション』により選ばれた【令和歌謡】をコンセプトにした4人組アイドルグループ👗✨",
    "links": {
@@ -112076,7 +112146,40 @@
    },
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/bybe_romance",
-   "nameKo": "Bybe모노가타리"
+   "nameKo": "Bybe모노가타리",
+   "members": [
+    "一ノ瀬莉里歌",
+    "堀田怜愛",
+    "桜羽紗矢",
+    "結城仁湖"
+   ],
+   "memberProfiles": [
+    {
+     "name": "一ノ瀬莉里歌",
+     "nameKo": "이치노세리리우타"
+    },
+    {
+     "name": "堀田怜愛",
+     "nameKo": "혿타레이아이",
+     "xUrl": "https://x.com/remana_by_roma"
+    },
+    {
+     "name": "桜羽紗矢",
+     "nameKo": "사쿠라하네사야",
+     "xUrl": "https://x.com/saya_by_roma"
+    },
+    {
+     "name": "結城仁湖",
+     "nameKo": "유우키히토시미즈우미",
+     "xUrl": "https://x.com/niko_by_roma"
+    }
+   ],
+   "membersKo": [
+    "이치노세리리우타",
+    "혿타레이아이",
+    "사쿠라하네사야",
+    "유우키히토시미즈우미"
+   ]
   },
   {
    "name": "C.FIRST",
@@ -112093,9 +112196,9 @@
   {
    "name": "CANTOY",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -112597,9 +112700,9 @@
   {
    "name": "Cuckoo(クーク)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -112758,9 +112861,9 @@
   {
    "name": "DIS:ORDER",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -112770,9 +112873,9 @@
   {
    "name": "DIVIBE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -113031,9 +113134,9 @@
   {
    "name": "DazzlingBAD",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -113460,9 +113563,9 @@
   {
    "name": "ELLIE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -113520,9 +113623,9 @@
   {
    "name": "ERA",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -113684,9 +113787,9 @@
   {
    "name": "Eye",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -113920,9 +114023,9 @@
   {
    "name": "FRAGILE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -113932,9 +114035,9 @@
   {
    "name": "FUNA",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -114472,9 +114575,9 @@
   {
    "name": "HE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -115416,9 +115519,9 @@
   {
    "name": "HoneyHoney",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -116718,9 +116821,9 @@
   {
    "name": "LYNX",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -117226,9 +117329,9 @@
   {
    "name": "MAHO",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -117293,9 +117396,9 @@
   {
    "name": "MAO",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -118619,9 +118722,9 @@
   {
    "name": "NON BRAINER",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -119223,9 +119326,9 @@
   {
    "name": "ORCALAND",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -119419,9 +119522,9 @@
   {
    "name": "OWL",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -119642,7 +119745,39 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "DIANNAプロジェクト 공식 사이트(https://diannaproject.jp/) · 공식 X @diannapro 유닛 목록에 PRECODE · 아이돌ミッケ(https://jpop-idol.live/idol-group/girls/precode-7b4042a2/) 멤버 3인(穂実·梅咲せりあ·羽菜) · 2026-11-22 데뷔. 회장 공연 portal-live-5f1e08162d(DIANNAプロジェクト東京定期公演 vol.9 · 2027-01-17). 유닛 단독 공식 X·아ー写 미발견 → 사진 없음. 穂実 MERUCHU 겸임 · 羽菜 My Rabbit 겸임.",
+   "members": [
+    "穂実",
+    "梅咲せりあ",
+    "羽菜"
+   ],
+   "links": {
+    "x": "https://x.com/diannapro",
+    "official": "https://diannaproject.jp/",
+    "youtube": "https://www.youtube.com/@DIANNAPROJECT"
+   },
+   "memberProfiles": [
+    {
+     "name": "穂実",
+     "nameKo": "호미",
+     "xUrl": "https://x.com/DP_HONOMI"
+    },
+    {
+     "name": "梅咲せりあ",
+     "nameKo": "우메사키세리아",
+     "xUrl": "https://x.com/dp_seria"
+    },
+    {
+     "name": "羽菜",
+     "nameKo": "하네나",
+     "xUrl": "https://x.com/DP_HANA79"
+    }
+   ],
+   "membersKo": [
+    "호미",
+    "우메사키세리아",
+    "하네나"
+   ]
   },
   {
    "name": "PULSAR_CLIMAX",
@@ -120060,9 +120195,9 @@
   {
    "name": "R1cefarm",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120319,9 +120454,9 @@
   {
    "name": "Ray_Oh",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120466,9 +120601,9 @@
   {
    "name": "Rons week",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -122487,9 +122622,9 @@
   {
    "name": "THE GAME SHOP",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123357,9 +123492,9 @@
   {
    "name": "WOMCADOLE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123462,9 +123597,9 @@
   {
    "name": "What at lazz",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123844,9 +123979,9 @@
   {
    "name": "ZipOut",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123905,9 +124040,9 @@
   {
    "name": "akiko",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -123965,6 +124100,9 @@
     "야이타미하루",
     "에츠사토루케이코",
     "카노호시노조미"
+   ],
+   "aliases": [
+    "叶星のぞみ"
    ]
   },
   {
@@ -124192,6 +124330,9 @@
     "모토타다찬",
     "키노시타쿠루미",
     "아이하나"
+   ],
+   "aliases": [
+    "素直ちゃん"
    ]
   },
   {
@@ -124692,9 +124833,9 @@
   {
    "name": "hakua.",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -125223,9 +125364,9 @@
   {
    "name": "mahina",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -125409,9 +125550,9 @@
   {
    "name": "melty",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -125507,9 +125648,9 @@
   {
    "name": "mzsrz",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -125954,9 +126095,9 @@
   {
    "name": "shino.no.me",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -126531,9 +126672,9 @@
   {
    "name": "zen",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -127282,9 +127423,9 @@
   {
    "name": "あっこゴリラ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -128248,9 +128389,9 @@
   {
    "name": "さやぴ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -128396,9 +128537,9 @@
   {
    "name": "しおん共和国",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -129207,9 +129348,9 @@
   {
    "name": "とにかく見せない鈴木",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -129394,9 +129535,9 @@
   {
    "name": "にゃんにゃん倶楽部",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -129763,9 +129904,9 @@
   {
    "name": "ひさし",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -130342,7 +130483,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'Ange Mellow' → https://idolwatch.jp/group/177330 · idolwatch 프로필 https://idolwatch.jp/group/177330",
+   "aliasOf": "Ange Mellow",
    "nameKo": "마후유후우"
   },
   {
@@ -130574,9 +130716,9 @@
   {
    "name": "みりあち",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -130738,9 +130880,9 @@
   {
    "name": "めるにゃん",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -130967,7 +131109,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'のーぷらん。' → https://idolwatch.jp/group/85484 · idolwatch 프로필 https://idolwatch.jp/group/85484 · 공식 사이트 https://lit.link/noplan_0209",
+   "aliasOf": "のーぷらん。",
    "nameKo": "모구유우카"
   },
   {
@@ -131954,9 +132097,9 @@
   {
    "name": "アズマックス",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -132044,9 +132187,9 @@
   {
    "name": "アルルカン",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -133045,9 +133188,9 @@
   {
    "name": "サイモンガー・モバイル",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -133238,9 +133381,9 @@
   {
    "name": "シャバダバふじ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -133544,7 +133687,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/94380",
+   "aliasOf": "マリーメトロノーム*",
    "nameKo": "소라마메코토미"
   },
   {
@@ -134543,9 +134687,9 @@
   {
    "name": "パスカルズ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -135133,9 +135277,9 @@
   {
    "name": "ペルシカリア",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -136356,9 +136500,9 @@
   {
    "name": "ワンショット",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -136389,7 +136533,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "공식 X 바이오(大阪発！アイドルグループ『まいどあり！』·2027年五大都市ツアー開催決定)·IDOL Watch 그룹 페이지(7인) · 공식 lit.link lit.link/mydoari(7인 개인 X @ch1san_·@mydoari_kurumi·@mydoari_hikari·@mydoari_kosa·@mydoari_kokona·@mydoari_marin·@mydoari_nagi)·멤버 X 프로필 '【まいどあり！】'",
+   "aliasOf": "まいどあり！",
    "nameKo": "이치노세히카리"
   },
   {
@@ -136512,9 +136657,9 @@
   {
    "name": "七尾旅人",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -136704,9 +136849,9 @@
   {
    "name": "三田麻央",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -137012,7 +137157,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'Jewel☆Garden' → https://idolwatch.jp/group/2085 · idolwatch 프로필 https://idolwatch.jp/group/2085",
+   "aliasOf": "Jewel☆Garden",
    "nameKo": "노자키나나"
   },
   {
@@ -137045,9 +137191,9 @@
   {
    "name": "久遠",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -137105,7 +137251,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/664",
+   "aliasOf": "Next☆Rico",
    "nameKo": "이노에후와리"
   },
   {
@@ -137289,7 +137436,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "aliasOf": "ゆるっと革命団",
    "nameKo": "이모리유키"
   },
   {
@@ -137427,9 +137575,9 @@
   {
    "name": "佐倉絆",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -137460,7 +137608,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2175",
+   "aliasOf": "きゃらめるもんすたーず",
    "nameKo": "사토라라"
   },
   {
@@ -137906,7 +138055,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "하치타 세이"
   },
   {
@@ -138100,9 +138250,9 @@
   {
    "name": "前澤",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -138563,7 +138713,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/53066 · 공식 사이트 https://luminatwinklarity.amebaownd.com",
+   "aliasOf": "alpha⁂Lux",
    "nameKo": "카노호시노조미"
   },
   {
@@ -138907,7 +139058,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'demipogune' → _norm_name 'demipogune')",
+   "aliasOf": "demipogune",
    "nameKo": "와다와"
   },
   {
@@ -138953,9 +139105,9 @@
   {
    "name": "哀と凛人の無所属",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -139199,7 +139351,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "조사이오카"
   },
   {
@@ -139402,7 +139555,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2696",
+   "aliasOf": "びっくえんじぇる",
    "nameKo": "타다에리"
   },
   {
@@ -139633,6 +139787,9 @@
     "미즈아오이키노",
     "하야마코하루",
     "오카모토리고"
+   ],
+   "aliases": [
+    "水葵綺乃"
    ]
   },
   {
@@ -140291,7 +140448,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "aliasOf": "ゆるっと革命団",
    "nameKo": "아마노나나"
   },
   {
@@ -140774,9 +140932,9 @@
   {
    "name": "安月名莉子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -140886,7 +141044,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1725",
+   "aliasOf": "COLOR of COLOR",
    "nameKo": "미야시타유키노"
   },
   {
@@ -140905,9 +141064,9 @@
   {
    "name": "宮内タカユキ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141437,9 +141596,9 @@
   {
    "name": "小林梓",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141450,9 +141609,9 @@
   {
    "name": "小林清美",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141512,7 +141671,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ponderosa may bloom' → https://idolwatch.jp/group/1988 · idolwatch 프로필 https://idolwatch.jp/group/1988",
+   "aliasOf": "ponderosa may bloom",
    "nameKo": "쇼마리레이"
   },
   {
@@ -141769,7 +141929,7 @@
   },
   {
    "name": "山岸奈津美",
-   "gender": null,
+   "gender": "female",
    "category": "underground",
    "genres": [],
    "target_type": "idol",
@@ -141777,7 +141937,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2868",
+   "aliasOf": "虹色の飛行少女",
    "nameKo": "야마기시나츠미"
   },
   {
@@ -141809,9 +141970,9 @@
   {
    "name": "山根綺",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -142095,7 +142256,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/95898 · 공식 사이트 https://tenharo.com/",
+   "aliasOf": "天使の羽衣",
    "nameKo": "마레노모미지유우나"
   },
   {
@@ -142267,7 +142429,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09)",
+   "aliasOf": "いぎなり東北産",
    "nameKo": "리츠가츠히카루"
   },
   {
@@ -142337,9 +142500,9 @@
   {
    "name": "心愛ちのん",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -142459,7 +142622,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '純真アムレット' → https://idolwatch.jp/group/109678",
+   "aliasOf": "純真アムレット",
    "nameKo": "코이케츠미루"
   },
   {
@@ -142772,7 +142936,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ASH FRAST' → https://idolwatch.jp/group/100427",
+   "aliasOf": "ASH FRAST",
    "nameKo": "아이자와아야나츠"
   },
   {
@@ -143192,7 +143357,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ponderosa may bloom' → https://idolwatch.jp/group/1988 · idolwatch 프로필 https://idolwatch.jp/group/1988",
+   "aliasOf": "ponderosa may bloom",
    "nameKo": "히요리사카나메"
   },
   {
@@ -143311,7 +143477,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ponderosa may bloom' → https://idolwatch.jp/group/1988 · idolwatch 프로필 https://idolwatch.jp/group/1988",
+   "aliasOf": "ponderosa may bloom",
    "nameKo": "메이세미사"
   },
   {
@@ -143352,7 +143519,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "호시노마이"
   },
   {
@@ -143433,7 +143601,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19652",
+   "aliasOf": "COzMICぱれーど",
    "nameKo": "호시추우키라리"
   },
   {
@@ -143656,9 +143825,9 @@
   {
    "name": "時速36㎞",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -143883,7 +144052,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '純真アムレット' → https://idolwatch.jp/group/109678",
+   "aliasOf": "純真アムレット",
    "nameKo": "가츠시로아이카"
   },
   {
@@ -144118,9 +144288,9 @@
   {
    "name": "有野いく",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -144475,9 +144645,9 @@
   {
    "name": "東堂とも",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -144502,9 +144672,9 @@
   {
    "name": "東雲りか",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -144595,9 +144765,9 @@
   {
    "name": "松岡奈々",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145002,9 +145172,9 @@
   {
    "name": "桃山えりか",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145028,9 +145198,9 @@
   {
    "name": "桃白美沙",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145559,7 +145729,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "하시모토미오리"
   },
   {
@@ -145716,9 +145887,9 @@
   {
    "name": "毒針",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145729,9 +145900,9 @@
   {
    "name": "比留川マイ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145755,9 +145926,9 @@
   {
    "name": "水中、それは苦しい",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145905,7 +146076,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/795",
+   "aliasOf": "夢幻に咲く詩",
    "nameKo": "미즈아오이키노"
   },
   {
@@ -145960,7 +146132,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "aliasOf": "ゆるっと革命団",
    "nameKo": "나가이코코"
   },
   {
@@ -146007,9 +146180,9 @@
   {
    "name": "汐月しゅう",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146381,7 +146554,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'THE PINK MINDS' → _norm_name 'thepinkminds')",
+   "aliasOf": "THE PINK MINDS",
    "nameKo": "우미로이치요미나미"
   },
   {
@@ -146768,7 +146942,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "세토마코토린"
   },
   {
@@ -147143,7 +147318,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '純真アムレット' → https://idolwatch.jp/group/109678",
+   "aliasOf": "純真アムレット",
    "nameKo": "칸토이치고"
   },
   {
@@ -147875,9 +148051,9 @@
   {
    "name": "真木今日子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147915,9 +148091,9 @@
   {
    "name": "真白ゆう",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147994,9 +148170,9 @@
   {
    "name": "知久寿焼",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148126,9 +148302,9 @@
   {
    "name": "砂利BoyZ",
    "gender": "male",
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -148223,7 +148399,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "aliasOf": "ゆるっと革命団",
    "nameKo": "칸자키라라"
   },
   {
@@ -148357,7 +148534,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2645",
+   "aliasOf": "強がりセンセーション",
    "nameKo": "카미야비레이"
   },
   {
@@ -148705,9 +148883,9 @@
   {
    "name": "突然段ボール",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148897,7 +149075,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/121730",
+   "aliasOf": "b∞km@rk",
    "nameKo": "모토타다찬"
   },
   {
@@ -148996,9 +149175,9 @@
   {
    "name": "終生、顔を成し。",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -149225,7 +149404,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "아야타세리카"
   },
   {
@@ -149292,9 +149472,9 @@
   {
    "name": "羅刹",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -149398,9 +149578,9 @@
   {
    "name": "美泉咲",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -149617,7 +149797,8 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ponderosa may bloom' → https://idolwatch.jp/group/1988 · idolwatch 프로필 https://idolwatch.jp/group/1988",
+   "aliasOf": "ponderosa may bloom",
    "nameKo": "하나오카쿠레하"
   },
   {
@@ -149669,7 +149850,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 '純真アムレット' → https://idolwatch.jp/group/109678",
+   "aliasOf": "純真アムレット",
    "nameKo": "하나하네우토"
   },
   {
@@ -150029,7 +150211,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ラプラス' → https://idolwatch.jp/group/2794 · idolwatch 프로필 https://idolwatch.jp/group/2794",
+   "aliasOf": "ラプラス",
    "nameKo": "아오이비비"
   },
   {
@@ -151281,7 +151464,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ひなてん' → https://idolwatch.jp/group/105851 · idolwatch 프로필 https://idolwatch.jp/group/105851 · 공식 사이트 https://lit.link/hinaten2026",
+   "aliasOf": "ひなてん！",
    "nameKo": "스즈노미우나"
   },
   {
@@ -151359,7 +151543,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'プライマリタイズ' → _norm_name 'プライマリタイズ')",
+   "aliasOf": "プライマリタイズ",
    "nameKo": "나가타비세이"
   },
   {
@@ -152057,9 +152242,9 @@
   {
    "name": "鳥海かう",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -152132,7 +152317,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "aliasOf": "ゆるっと革命団",
    "nameKo": "쿠로노리카"
   },
   {
@@ -152376,6 +152562,184 @@
    "eventCount": 1,
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-d6d1162a4a (이벤트 https://idolgenba.com/events/4ab0901f-c8f1-42a0-a501-883a62a726a4)",
    "aliasOf": "ディディスコッコ!!DDS!!"
+  },
+  {
+   "name": "ゆるっと革命団",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [],
+   "eventCount": 0,
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/yurukaku) · 공식 lit.link(https://lit.link/yuruttokakumei) · tiget 548531 グラヴィティ撮影会 조직자 프로필 '所属アイドルユニット『ゆるっと革命団』…'. 공식 lit.link 에 멤버 8명(伊森ゆき·黒乃りか·天野なな·小日向ゆめ·永井ここ·海堂みなみ·細谷要凪(サポートメンバー)·神崎らら)과 개인 X 링크. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시·당시 멤버 7명 — 현재 8명 명단과 차이 가능).",
+   "photo": "assets/teams/t1b799ff1.webp",
+   "members": [
+    "伊森ゆき",
+    "黒乃りか",
+    "天野なな",
+    "小日向ゆめ",
+    "永井ここ",
+    "海堂みなみ",
+    "細谷要凪",
+    "神崎らら"
+   ],
+   "links": {
+    "x": "https://x.com/yuruttokakumei",
+    "link": "https://lit.link/yuruttokakumei",
+    "youtube": "https://youtube.com/channel/UCWRvHlZbDw2J4qGVEu6BAeA"
+   },
+   "memberProfiles": [
+    {
+     "name": "伊森ゆき",
+     "nameKo": "이모리유키",
+     "xUrl": "https://x.com/imoriyuki"
+    },
+    {
+     "name": "黒乃りか",
+     "nameKo": "쿠로노리카",
+     "xUrl": "https://x.com/rika_96_"
+    },
+    {
+     "name": "天野なな",
+     "nameKo": "아마노나나",
+     "xUrl": "https://x.com/amano_nyanya"
+    },
+    {
+     "name": "小日向ゆめ",
+     "nameKo": "오비나타유메",
+     "xUrl": "https://x.com/kohinyan_yuru"
+    },
+    {
+     "name": "永井ここ",
+     "nameKo": "나가이코코",
+     "xUrl": "https://x.com/cocoa_yurukaku"
+    },
+    {
+     "name": "海堂みなみ",
+     "nameKo": "카이도미나미",
+     "xUrl": "https://x.com/minami_yurutto"
+    },
+    {
+     "name": "細谷要凪",
+     "nameKo": "호소야요나기",
+     "xUrl": "https://x.com/kana_hosoya1"
+    },
+    {
+     "name": "神崎らら",
+     "nameKo": "칸자키라라",
+     "xUrl": "https://x.com/mlnycv"
+    }
+   ],
+   "aliases": [
+    "伊森ゆき",
+    "黒乃りか",
+    "天野なな",
+    "永井ここ",
+    "神崎らら"
+   ],
+   "photoSource": "official_site_main",
+   "photoSourceUrl": "https://gravity.co.jp/g/wp-content/uploads/2024/08/yuru.jpg",
+   "nameKo": "유룯토카와이노치단",
+   "membersKo": [
+    "이모리유키",
+    "쿠로노리카",
+    "아마노나나",
+    "오비나타유메",
+    "나가이코코",
+    "카이도미나미",
+    "호소야요나기",
+    "칸자키라라"
+   ]
+  },
+  {
+   "name": "恋情アークライト",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [],
+   "eventCount": 0,
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/renarc) · 공식 lit.link(https://lit.link/renarc) — 活動休止 중 표기. 멤버 藍川さゆ·橋本澪莉·兎乃みみ·小日向ゆめ. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음).",
+   "photo": "assets/teams/t0ed001cf.webp",
+   "members": [
+    "藍川さゆ",
+    "橋本澪莉",
+    "兎乃みみ",
+    "小日向ゆめ"
+   ],
+   "links": {
+    "x": "https://x.com/renarc_gr",
+    "link": "https://lit.link/renarc"
+   },
+   "memberProfiles": [
+    {
+     "name": "藍川さゆ",
+     "nameKo": "아이카와사유"
+    },
+    {
+     "name": "橋本澪莉",
+     "nameKo": "하시모토미오리"
+    },
+    {
+     "name": "兎乃みみ",
+     "nameKo": "우사기노미미"
+    },
+    {
+     "name": "小日向ゆめ",
+     "nameKo": "오비나타유메"
+    }
+   ],
+   "photoSource": "official_site_main",
+   "photoSourceUrl": "https://gravity.co.jp/g/wp-content/uploads/2024/08/ER5_0775w2_logo_0.jpg",
+   "nameKo": "렌조아쿠라이토",
+   "membersKo": [
+    "아이카와사유",
+    "하시모토미오리",
+    "우사기노미미",
+    "오비나타유메"
+   ]
+  },
+  {
+   "name": "藍色アステリズム",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [],
+   "eventCount": 0,
+   "evidence": "株式会社グラヴィティ 공식 사이트 포트폴리오(https://gravity.co.jp/portfolio_page/aias) · 공식 lit.link(https://lit.link/aias0603) — 活動休止 중 표기. 멤버 細谷要凪·水無月ゆゆ·三森みな. 사진 = 소속사 공식 그룹 비주얼(2024-08 게시 — 현재 멤버 구성과 다를 수 있음).",
+   "photo": "assets/teams/t256e8c78.webp",
+   "members": [
+    "細谷要凪",
+    "水無月ゆゆ",
+    "三森みな"
+   ],
+   "links": {
+    "x": "https://x.com/aias_official",
+    "link": "https://lit.link/aias0603"
+   },
+   "memberProfiles": [
+    {
+     "name": "細谷要凪",
+     "nameKo": "호소야요나기"
+    },
+    {
+     "name": "水無月ゆゆ",
+     "nameKo": "미나츠키유유"
+    },
+    {
+     "name": "三森みな",
+     "nameKo": "미츠모리미나"
+    }
+   ],
+   "photoSource": "official_site_main",
+   "photoSourceUrl": "https://gravity.co.jp/g/wp-content/uploads/2024/08/aias.jpg",
+   "nameKo": "아이쇼쿠아스테리즈무",
+   "membersKo": [
+    "호소야요나기",
+    "미나츠키유유",
+    "미츠모리미나"
+   ]
   }
  ]
 }

@@ -82,7 +82,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-29 佐伯七海 → AVAM 별칭 통합: 정본 AVAM memberProfiles 에 있는 6명 사본 제거 → 7,737 · ratio 0.8430.)
         # (2026-12-29 라운드3 스캔 병합: 신규 18팀 중 Morpho 5 + Poifull 5 + ぱっちわーく 9 = +19 → 7,756.
         #  HFGP osaka 상위 레코드는 subUnits 만 두고 memberProfiles 없음(중복 집계 금지). 팔로워 미수집 — collected 6,522 그대로, ratio 0.8409.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7756)
+        # (2026-12-29 라운드4 스캔 병합: 신규 4팀 ゆるっと革命団 8·藍色アステリズム 3·恋情アークライト 4·PRECODE 3
+        #  + Bybe物語 멤버 4 보강 = +22 → 7,778. 팔로워 미수집 — collected 6,522 그대로, ratio 0.8385.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7778)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

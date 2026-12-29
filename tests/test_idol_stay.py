@@ -2901,7 +2901,9 @@ class AkaneQa20261228ConfirmBatchTests(unittest.TestCase):
                    "artist": "QA 확인 필요 배치",
                    "lineup": list(self.NOTE_FIXES) + ["MERRY POP (GRINOAH · Lumi Prima 외)", "GRINOAH", "Lumi Prima"]}]
         doc, _ = idol.build_teams_doc(events, idol.load_team_profiles(), datetime.datetime(2026, 12, 28, 9, 0))
-        by = {t["name"]: t for t in doc["teams"]}
+        # 2026-12-29 라운드4 — 프로필만 있는 3팀(PROFILE_ONLY_TEAM_KEYS)은 이벤트가 없어도 팀 행으로 포함되므로 비교에서 뺀다.
+        by = {t["name"]: t for t in doc["teams"]
+              if idol._norm_name(t["name"]) not in idol.PROFILE_ONLY_TEAM_KEYS}
         self.assertEqual(set(by), {"Goo Goo Goo", "あま神まりあ", "ハヤシケイ", "三島想平", "大石裕太郎", "GRINOAH", "Lumi Prima"})
         self.assertEqual(by["あま神まりあ"]["target_type"], "idol")       # あま神まりあ = 오사카 아이돌 그룹
         for n in ("Goo Goo Goo", "ハヤシケイ", "三島想平", "大石裕太郎"):

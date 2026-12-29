@@ -4954,8 +4954,50 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in (
     "蓮ノ空女学院スクールアイドルクラブ", "虹ヶ咲学園スクールアイドル同好会", "Aqours", "Liella!",
 )})
+# 2026-12-29 라운드4 스캔 — 명백 비아이돌 100팀 → target_type=artist · category=artist.
+# 근거: OTOTOY 장르 태그(비-Idol: Rock/Pop/HipHop/Anime·Voice Actor/Jazz/Classical) 72팀 +
+#       OTOTOY 장르 빈칸 중 밴드·싱어·성우·탤런트·그라비아·코스프레 모델 등 명백 비아이돌 28팀 +
+#       공식 사이트·X bio로 확인된 개인(フェチフェス 출연자·무대배우·성우·AV 배우·메이드카페 등).
+# 보수 제외 16팀(アイドルイベント 접점 큼/동명이인/버추얼 아이돌): スウィーティ！·人人オピトピア·グラビティ·
+#   ハタガヤシロメ·センチネル·イロムク·Aぇ! group·まりなす·アイデス·Unity·Jewel·あまね·momoca·Mio·Shun·北林楓.
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in (
+        "真白ゆう", "桃山えりか", "心愛ちのん", "ひさし", "とにかく見せない鈴木", "東雲りか", "MAHO", "しおん共和国",
+        "melty", "めるにゃん", "みりあち", "松岡奈々", "さやぴ", "shino.no.me", "東堂とも", "鳥海かう",
+        "小林梓", "汐月しゅう", "有野いく", "三田麻央", "シャバダバふじ", "真木今日子", "美泉咲", "砂利BoyZ",
+        "久遠", "アルルカン", "HoneyHoney", "Eye", "アズマックス", "山根綺", "HIDE", "picco",
+        "をとは", "健やかなる子ら", "健屋花那", "杏里", "楠田敏之", "29+dimensioN.", "ACME", "Akira",
+        "Azami", "DIS:ORDER", "DIVIBE", "DazzlingBAD", "ELLIE", "ERA", "FRAGILE", "HE",
+        "LYNX", "MAO", "ORCALAND", "OWL", "R1cefarm", "Ray_Oh", "Rons week", "THE GAME SHOP",
+        "WOMCADOLE", "akiko", "hakua.", "mahina", "mzsrz", "zen", "あっこゴリラ", "パスカルズ",
+        "ペルシカリア", "ワンショット", "七尾旅人", "前澤", "哀と凛人の無所属", "安月名莉子", "小林清美", "時速36㎞",
+        "毒針", "水中、それは苦しい", "知久寿焼", "突然段ボール", "終生、顔を成し。", "Rorschach.inc", "三木眞一郎", "ORSEAS",
+        "Redo", "大阪紅牛會", "澁谷梓希", "能登麻美子", "ANTHEM", "ANYDOUBT", "AYUKA", "CANTOY",
+        "Cuckoo(クーク)", "FUNA", "NON BRAINER", "What at lazz", "ZipOut", "にゃんにゃん倶楽部", "サイモンガー・モバイル", "佐倉絆",
+        "宮内タカユキ", "桃白美沙", "比留川マイ", "羅刹",
+)})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in (
+        "真白ゆう", "桃山えりか", "心愛ちのん", "ひさし", "とにかく見せない鈴木", "東雲りか", "MAHO", "しおん共和国",
+        "melty", "めるにゃん", "みりあち", "松岡奈々", "さやぴ", "shino.no.me", "東堂とも", "鳥海かう",
+        "小林梓", "汐月しゅう", "有野いく", "三田麻央", "シャバダバふじ", "真木今日子", "美泉咲", "砂利BoyZ",
+        "久遠", "アルルカン", "HoneyHoney", "Eye", "アズマックス", "山根綺", "HIDE", "picco",
+        "をとは", "健やかなる子ら", "健屋花那", "杏里", "楠田敏之", "29+dimensioN.", "ACME", "Akira",
+        "Azami", "DIS:ORDER", "DIVIBE", "DazzlingBAD", "ELLIE", "ERA", "FRAGILE", "HE",
+        "LYNX", "MAO", "ORCALAND", "OWL", "R1cefarm", "Ray_Oh", "Rons week", "THE GAME SHOP",
+        "WOMCADOLE", "akiko", "hakua.", "mahina", "mzsrz", "zen", "あっこゴリラ", "パスカルズ",
+        "ペルシカリア", "ワンショット", "七尾旅人", "前澤", "哀と凛人の無所属", "安月名莉子", "小林清美", "時速36㎞",
+        "毒針", "水中、それは苦しい", "知久寿焼", "突然段ボール", "終生、顔を成し。", "Rorschach.inc", "三木眞一郎", "ORSEAS",
+        "Redo", "大阪紅牛會", "澁谷梓希", "能登麻美子", "ANTHEM", "ANYDOUBT", "AYUKA", "CANTOY",
+        "Cuckoo(クーク)", "FUNA", "NON BRAINER", "What at lazz", "ZipOut", "にゃんにゃん倶楽部", "サイモンガー・モバイル", "佐倉絆",
+        "宮内タカユキ", "桃白美沙", "比留川マイ", "羅刹",
+)})
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
                         "photoSource", "photoSourceUrl", "subUnits")
+
+# 2026-12-29 라운드4 — 이벤트 출연 기록이 아직 없어도 팀 DB 에 남기는 프로필 전용 팀(소속사 공식 프로필로 확인).
+# 株式会社グラヴィティ 공식 사이트·공식 lit.link(ゆるっと革命団 · 藍色アステリズム · 恋情アークライト).
+# 이벤트가 하나도 없으면 build_teams_doc 이 팀 행을 만들지 않아 팀 DB에서 빠지므로, 이 3팀만 eventCount 0 팀 행으로 포함한다.
+PROFILE_ONLY_TEAM_NAMES = ("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
+PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
 # 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).
@@ -5211,6 +5253,15 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             akey = _norm_name(str(alias))
             if akey and akey != pkey:
                 alias_map.setdefault(akey, pkey)
+    # 2026-12-29 라운드4 — 프로필만 있는 팀(PROFILE_ONLY_TEAM_KEYS)도 팀 DB 에 포함한다(이벤트가 없으면 info 에 없음).
+    for ponly in sorted(PROFILE_ONLY_TEAM_KEYS):
+        if ponly in info:
+            continue
+        prow = (profiles or {}).get(ponly)
+        if not isinstance(prow, dict):
+            continue
+        info[ponly] = {"name": prow.get("name") or ponly, "sources": set(), "curated_cats": set(),
+                       "events": 0, "target_types": {"idol"}}
     for key, cur in info.items():
         name = cur["name"]
         prof = profiles.get(key) or {}
