@@ -4,6 +4,7 @@
 - 비아이돌 artist high 180건(target_type·category artist · 랭킹 겹침 0)
 - bioJa 오타·사실 오류 3건(≠ME 2019年結成 · kimikara 괄호 · THE TRAINTRAINS 괄호)
 - members 보강(the Nulls 4 · ハイシーユース 11 · RAD SUPERIORS 5 · Sakura Bloom Superiors 5 · スプラウト学園 5)
+- ≠ME 菅波 美玲 졸업 정리(커밋 2) — 14명 · 랭킹 재계산 결과(members 6,461 · ≠ME 팀 랭킹 4위)
 
 표준 라이브러리만 쓴다(네트워크 없음).
 """
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
+import sync_member_followers as followers  # noqa: E402
 
 NORM = idol._norm_name
 
@@ -191,6 +193,75 @@ class Round6MergeDataTests(unittest.TestCase):
                 self.assertEqual(row.get("members"), members, name)
                 self.assertEqual(row.get("membersKo"), p.get("membersKo"), name)
                 self.assertEqual(len(row.get("memberProfiles") or []), len(members), name)
+
+
+class Round6NeqMeCleanupTests(unittest.TestCase):
+    """≠ME 菅波 美玲 졸업 정리(커밋 2) — 프로필 14명 · 랭킹 재계산."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pby, cls.tby, cls.mf = _load()
+
+    def test_neqme_profile_and_row_14_members(self):
+        p = self.pby[NORM("≠ME")]
+        self.assertEqual(p.get("memberCount"), 14)
+        self.assertEqual(len(p.get("members") or []), 14)
+        self.assertEqual(len(p.get("memberProfiles") or []), 14)
+        self.assertEqual(len(p.get("membersKo") or []), 14)
+        self.assertNotIn("菅波 美玲", p.get("members") or [])
+        self.assertNotIn("菅波 美玲", [m.get("name") for m in p.get("memberProfiles") or []])
+        self.assertIn("卒業", p.get("evidence", ""))
+        self.assertIn("2026-06-12", p.get("evidence", ""))
+        row = self.tby.get(NORM("≠ME"))
+        if row is not None:
+            self.assertEqual(row.get("members"), p.get("members"))
+            self.assertNotIn("菅波 美玲", row.get("members") or [])
+            self.assertEqual(len(row.get("memberProfiles") or []), 14)
+
+    def test_ranking_member_removed_and_reranked(self):
+        members = self.mf["members"]
+        self.assertEqual(len(members), 6461)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6461)
+        self.assertEqual(self.mf["counts"]["members"], 6461)
+        self.assertEqual(self.mf["coverage"]["collected"], 6521)
+        self.assertEqual(self.mf["counts"]["collected"], 6521)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7795)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 7795)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"],
+                               round(6521 / 7795.0, 4), places=4)
+        self.assertEqual([m["rank"] for m in members], list(range(1, 6462)))
+        handles = {m["handle"] for m in members}
+        self.assertNotIn("suganami_mirei", handles)
+        names = {(m["team"], m["name"]) for m in members}
+        self.assertNotIn(("≠ME", "菅波 美玲"), names)
+        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 145)
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6316)
+        self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
+                         sum(1 for m in members if m["tier"] == "underground"))
+        # 랭킹 멤버 전원이 팀 프로필 memberProfiles 에 남아 있어야 한다(고아 행 0)
+        for m in members:
+            team = self.pby.get(NORM(m["team"]))
+            self.assertIsNotNone(team, m["team"])
+            hs = {followers.norm_handle(mp.get("xUrl")) for mp in team.get("memberProfiles") or [] if mp.get("xUrl")}
+            self.assertIn(m["handle"], hs, (m["team"], m["handle"]))
+
+    def test_neqme_team_rank_4(self):
+        teams = self.mf["teams"]
+        self.assertEqual([t["rank"] for t in teams], list(range(1, len(teams) + 1)))
+        sums = [t["followersSum"] for t in teams]
+        self.assertEqual(sums, sorted(sums, reverse=True))
+        ne = next(t for t in teams if t["name"] == "≠ME")
+        self.assertEqual(ne["rank"], 4)
+        self.assertEqual(ne["followersSum"], 1808021)
+        self.assertEqual(ne["countedMembers"], 11)
+        self.assertEqual(ne["memberCount"], 14)
+        self.assertTrue(ne["partial"])
+        by_rank = {t["rank"]: t["name"] for t in teams}
+        self.assertEqual(by_rank[3], "FRUITS ZIPPER")
+        self.assertEqual(by_rank[5], "iLiFE!")
+        self.assertEqual(self.mf["counts"]["partialTeams"], sum(1 for t in teams if t.get("partial")))
+        self.assertEqual(self.mf["counts"]["fullTeams"], sum(1 for t in teams if not t.get("partial")))
 
 
 if __name__ == "__main__":

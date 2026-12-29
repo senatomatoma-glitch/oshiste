@@ -90,7 +90,10 @@ class MemberFollowersDataTests(unittest.TestCase):
         # (2026-12-29 라운드6 스캔 병합: members 보강 = the Nulls にべ子 +1 · ハイシーユース 久保田もも +1 ·
         #  RAD SUPERIORS 5 · Sakura Bloom Superiors 5 · スプラウト学園 5 = +17 → 7,796 · ratio 0.8366.
         #  팔로워 미수집이라 collected 6,522 그대로, partialTeams 133→135(the Nulls 3→4 · ハイシーユース 10→11).)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7796)
+        # (2026-12-29 라운드6 커밋2 — ≠ME 菅波 美玲(rank 61 · 138,093) 졸업 정리: members 6,462→6,461 · collected 6,522→6,521 ·
+        #  totalMembers 7,796→7,795 · ratio 0.8366 · membersMajor 146→145 · ≠ME counted 12→11 · followersSum 1,946,114→1,808,021 ·
+        #  팀 랭킹 3위→4위(FRUITS ZIPPER 에 역전). partialTeams 135 그대로.)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7795)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -109,7 +112,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["coverage"]["excluded"], {
             "protected": 55, "no_handle": 441, "not_found": 88, "suspended": 7})
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
-        self.assertEqual(doc["coverage"]["collected"], 6522)
+        # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
+        self.assertEqual(doc["coverage"]["collected"], 6521)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -128,7 +132,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
-        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,462/6,462 전원 사진 보유 — 빈 사진 예외 0."""
+        """📷 빈 사진 규칙(2026-12-29): 랭킹 멤버 6,461/6,461 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
         self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
@@ -909,16 +913,27 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                                 for m in doc["members"]))
             self.assertTrue(all(t["rankDelta"] is None and t["followersDelta"] is None and t["isNew"] is False
                                 for t in doc["teams"]))
-            # 기준 스냅샷은 현재 데이터와 같은 구성원·순위·팔로워다
+            # 기준 스냅샷은 과거 원본 그대로 — 2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 졸업 정리로
+            # 현재 doc 은 스냅샷에서 그 1명(rank 61 · 138,093)을 뺀 보정본이다.
+            #  · 멤버: 스냅샷에서 suganami_mirei 제외한 전원이 같은 팔로워, rank 는 61위 아래에서 −1.
+            #  · 팀: ≠ME followersSum 1,946,114→1,808,021 · 팀 랭킹 ≠ME 3→4위 · FRUITS ZIPPER 4→3위(그 밖의 팀 순위 그대로).
             snap = json.loads((snaps / "2026-12-28.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(snap["members"]), len(doc["members"]))
+            self.assertEqual(snap["members"]["suganami_mirei"], {"rank": 61, "followers": 138093})
+            self.assertEqual(len(snap["members"]) - 1, len(doc["members"]))
             self.assertEqual(len(snap["teams"]), len(doc["teams"]))
+            self.assertNotIn("suganami_mirei", {m["handle"] for m in doc["members"]})
             for m in doc["members"]:
-                self.assertEqual(snap["members"][m["handle"]],
-                                 {"rank": m["rank"], "followers": m["followers"]}, m["handle"])
+                sm = snap["members"][m["handle"]]
+                self.assertEqual(m["followers"], sm["followers"], m["handle"])
+                self.assertEqual(m["rank"], sm["rank"] - (1 if sm["rank"] > 61 else 0), m["handle"])
             for t in doc["teams"]:
-                self.assertEqual(snap["teams"][t["teamKey"]],
-                                 {"rank": t["rank"], "followersSum": t["followersSum"]}, t["teamKey"])
+                st = snap["teams"][t["teamKey"]]
+                if t["teamKey"] == "me":
+                    self.assertEqual(t["followersSum"], 1808021)
+                    self.assertEqual(t["rank"], 4)
+                else:
+                    self.assertEqual(t["followersSum"], st["followersSum"], t["teamKey"])
+                    self.assertEqual(t["rank"], st["rank"] - (1 if st["rank"] == 4 else 0), t["teamKey"])
         else:
             # 비교 기준일이 있으면 그 스냅샷에서 계산한 값과 정확히 같아야 한다
             prev_path = snaps / (doc["comparedTo"] + ".json")
