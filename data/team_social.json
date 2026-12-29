@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T08:41:50+09:00",
+ "generatedAt": "2026-12-29T10:15:00+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1764,
-  "x": 1724,
+  "teams": 1766,
+  "x": 1726,
   "instagram": 862,
   "youtube": 878,
   "mv": 756
@@ -21869,6 +21869,28 @@
     "mv": "team_videos"
    },
    "updatedAt": "2026-12-29T02:58:14+09:00"
+  },
+  "historia": {
+   "name": "Historia",
+   "x": "https://x.com/Historia_Sugar",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T10:15:00+09:00"
+  },
+  "loveholic": {
+   "name": "Love Holic",
+   "x": "https://x.com/LoveHolic_info_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2026-12-29T10:15:00+09:00"
   }
  }
 }

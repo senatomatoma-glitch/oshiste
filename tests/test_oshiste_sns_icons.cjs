@@ -390,7 +390,7 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,764팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,766팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
   // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
@@ -399,8 +399,9 @@ test('데이터: team_social.json 은 1,764팀 · X/Instagram/YouTube 정규 URL
   // 2026-12-28 T-402: テディアンドロイド(X·YouTube) · ジグソウ(X) · 月時雨に花束を(X·Instagram) · FUR(X·YouTube) · 蜈蚣(X) · ミスイ(X) = +6팀 → 1580팀 · X 1520 · IG 796 · YT 803
   // 2026-12-29 야간 스캔 고신뢰 214+중간 13팀 프로필 병합 → merge_team_social 재실행: 1580→1727팀 · X 1673 · IG 859 · YT 872
   // 2026-12-29 유키 X22+P1 622팀 확정분 병합(아이돌 59팀 X·bio·아바타) → merge_team_social 재실행: 1727→1764팀 · X 1724 · IG 862 · YT 878
-  assert.equal(keys.length, 1764);
-  assert.equal(SOCIAL.counts.x, 1724);
+  // 2026-12-29 Historia·Love Holic(오사카 Sugar Fairy) 공식 프로필 보강: +2팀 · X +2 → 1766팀 · X 1726
+  assert.equal(keys.length, 1766);
+  assert.equal(SOCIAL.counts.x, 1726);
   assert.equal(SOCIAL.counts.instagram, 862);
   assert.equal(SOCIAL.counts.youtube, 878);
   let withAny = 0;
