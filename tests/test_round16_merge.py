@@ -56,7 +56,8 @@ HOLD_NEW = (
     "うたた寝シスギタ byりかち・あんず", "Fuuma＋Sho-ta", "haneul (Ayaka＋みれい)", "みれい+早乙女ゆめ",
     "めゆ×とわねこコラボステージ", "Shin&Minato", "YJC妹組(YJCダンススタジオ)",
 )
-MEDIUM_NEW = ("NEW♡ME (大阪経済大学)", "せちかえ", "フェアリーブーケ", "LUMiNOX", "ailly", "谷口慶介 (Playwright)", "ゆぼくん(DJ Leeway)")
+# 2026-12-30 라운드17 스캔에서 NEW♡ME (大阪経済大学) · LUMiNOX 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드17).
+MEDIUM_NEW = ("せちかえ", "フェアリーブーケ", "ailly", "谷口慶介 (Playwright)", "ゆぼくん(DJ Leeway)")
 
 
 @lru_cache(maxsize=1)
@@ -290,7 +291,7 @@ class Round16NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2361)
+        self.assertEqual(len(rows), 2395)
 
 
 class Round16CoverageTests(unittest.TestCase):
@@ -312,16 +313,17 @@ class Round16CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드16 병합 후(기준 origin/main ae3a2ad3 자동싱크 뒤) 3,286 / 3,744 = 87.77% · 빈 idol 458 · 팀 5,122.
+        # 라운드17 병합 후(기준 origin/main 247fb7a8): 3,331 / 3,736 = 89.16% · 빈 idol 405 · 팀 5,122 · artist 1,325 · 프로필 2,395.
         self.assertEqual(len(teams), 5122)
-        self.assertEqual(len(idol_teams), 3744)
-        self.assertEqual(len(covered), 3286)
-        self.assertEqual(round(pct, 2), 87.77)
-        self.assertEqual(len(idol_teams) - len(covered), 458)
-        self.assertEqual(c["target_type"].get("artist", 0), 1317)
+        self.assertEqual(len(idol_teams), 3736)
+        self.assertEqual(len(covered), 3331)
+        self.assertEqual(round(pct, 2), 89.16)
+        self.assertEqual(len(idol_teams) - len(covered), 405)
+        self.assertEqual(c["target_type"].get("artist", 0), 1325)
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1127)
+        self.assertEqual(c["category"].get("artist"), 1135)
         self.assertEqual(c["category"].get("major"), 483)
-        self.assertEqual(len(self.prof_doc["teams"]), 2361)
+        self.assertEqual(len(self.prof_doc["teams"]), 2395)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

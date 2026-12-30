@@ -49,12 +49,10 @@ ALIAS = (
     ("Rintan(おやまLove it♡)", "おやまLove it♡"),
     ("こっちゃん&あーちゃん(おやまLove it♡)", "おやまLove it♡"),
 )
-# canon 프로필이 있어 aliasOf 로 연결된 12건 / canon 프로필이 없어 정의만 예약한 정리용 7건
-ALIAS_LINKED = 12
-ALIAS_RESERVED = (
-    "七星あいん(Alice girl'sＦ4)", "桃羽すず(Alice girl'sＦ4)", "空条あかり(Alice girl'sＦ4)", "紫音 りせ(Alice girl'sＦ4)",
-    "Nana(おやまLove it♡)", "Rintan(おやまLove it♡)", "こっちゃん&あーちゃん(おやまLove it♡)",
-)
+# canon 프로필이 있어 aliasOf 로 연결된 19건 — 라운드17에서 おやまLove it♡ · Alice girl'sＦ4 프로필이 신설돼
+# 정리용 예약 7건(七星あいん·桃羽すず·空条あかり·紫音 りせ·Nana·Rintan·こっちゃん&あーちゃん)도 함께 연결됐다.
+ALIAS_LINKED = 19
+ALIAS_RESERVED = ()
 NEWPROF = (
     "悪女時代", "Ever After", "Zinnia", "FILME+", "Sunny Smile", "リットクロス", "Unity", "X3NA", "ハレの日チャイム",
     "HEROINES SCHOOL A1", "NEYM", "R.I.P.研究所", "esola", "minipure", "you/17", "∀-Chu☆", "カンロヂ//COOL", "僕は僕だから美しい",
@@ -163,7 +161,7 @@ class Round13AliasTests(unittest.TestCase):
             self.assertIsNone(row.get("photo"), alias)
             linked += 1
         self.assertEqual(linked, ALIAS_LINKED)
-        self.assertEqual(len(ALIAS_RESERVED), 7)
+        self.assertEqual(len(ALIAS_RESERVED), 0)
 
 
 class Round13NewProfileTests(unittest.TestCase):
@@ -320,8 +318,8 @@ class Round13CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거. 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344) · 라운드16 17팀 추가(2344 → 2361).
-        self.assertEqual(len(self.prof_doc["teams"]), 2361)
+        # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거. 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344) · 라운드16 17팀 추가(2344 → 2361) · 라운드17 34팀 추가(2361 → 2395).
+        self.assertEqual(len(self.prof_doc["teams"]), 2395)
 
     def test_round12_and_ranking_preserved(self):
         # 라운드11·12 신규 프로필·안전 플래그 보존

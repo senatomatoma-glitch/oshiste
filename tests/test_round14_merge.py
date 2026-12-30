@@ -304,7 +304,8 @@ class Round14NewProfileTests(unittest.TestCase):
                 self.assertFalse(has_ko(x), (name, x))
 
     def test_medium_new_profiles_not_added(self):
-        for n in ("櫻乃ゆうぎ姫", "真田林佳(志之田佳林)", "柊木あずみ", "三咲はる", "えなみる！", "COX2", "FIRE ON FIRE", "花園ひまり", "江織杏", "じゅみか"):
+        # 2026-12-30 라운드17 스캔에서 櫻乃ゆうぎ姫 · 三咲はる 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드17).
+        for n in ("真田林佳(志之田佳林)", "柊木あずみ", "えなみる！", "COX2", "FIRE ON FIRE", "花園ひまり", "江織杏", "じゅみか"):
             self.assertIsNone(self.pby.get(NORM(n)), n)
 
 
@@ -368,8 +369,9 @@ class Round14CoverageTests(unittest.TestCase):
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339) · 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344).
-        # 라운드15 병합 뒤 커버리지 3,266 / 3,742 = 87.28% · 빈 idol 476 · 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361).
-        self.assertEqual(len(self.prof_doc["teams"]), 2361)
+        # 라운드15 병합 뒤 커버리지 3,266 / 3,742 = 87.28% · 빈 idol 476 · 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361) ·
+        # 라운드17 병합으로 신규 프로필 34팀 추가(2361 → 2395).
+        self.assertEqual(len(self.prof_doc["teams"]), 2395)
 
     def test_ranking_preserved(self):
         # 랭킹(data/idol_member_followers.json) — 수집 멤버 7,000명 · 1,391팀 무변경.

@@ -656,6 +656,17 @@ TEAM_ALIASES.update({
     "ひめ(めり〜めろん)": "めり〜めろん",
     "大森靖子": "ZOCX",
 })
+# 2026-12-30 라운드17 스캔 — 별칭 high 4건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · NOVEL → NØVEL: 공식 X @novel__info · jpop-idol slug 'novel'(novel-185d4b3e) — Ø→O 표기 변형.
+#  · ぴゅあふるすくりーむ(ノースサウンド新グループ候補生) → ぴゅあふるすくりーむ: idolgenba g-613e28b0bd(멤버 8명 일치·X Clf_Trainee).
+#  · メンバー募集卍(バカは死ぬまでなおらない。) → バカは死ぬまでなおらない。: idolgenba g-357e241a29 · jpop-idol 공식 X bakashinu_.
+#  · SYUKASYUN BAND → 新章 大阪☆春夏秋冬: TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).
+TEAM_ALIASES.update({
+    "NOVEL": "NØVEL",
+    "ぴゅあふるすくりーむ(ノースサウンド新グループ候補生)": "ぴゅあふるすくりーむ",
+    "メンバー募集卍(バカは死ぬまでなおらない。)": "バカは死ぬまでなおらない。",
+    "SYUKASYUN BAND": "新章 大阪☆春夏秋冬",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5957,6 +5968,19 @@ ROUND16_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND16_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND16_NON_IDOL_ARTIST})
+# 2026-12-30 라운드17 스캔 — 비아이돌 high 8팀 → artist(전원 blank · 분모만 −8).
+#  ① Star Lounge(渋谷) 2027-01-13·14「anniversary of meeting」 공식 스케줄 링크 라인업(밴드·싱어송라이터·힙합):
+#     ELBRUNCH(힙합 아티스트 · elbrunch.jp) · マエノミドリ(男女二人組アーティスト · bitfan PROFILE) · ILL-800(래퍼 · TuneCore Japan) ·
+#     HOMEY(ラッパー·싱어송라이터 · homey-web.com) · RHYME CHOP(힙합 아티스트 · Spotify·Eggs) ·
+#     白羽-Kiyoha-(소리아티스트 ex.Dippin'SHE · nextstar-journal) · Levii(Self-produced Singer-Songwriter · lit.link/levii).
+#  ② 銀ゲンタ — 배우·연출가(Ruby Parade 공식 프로필 · TOKYO流星群 가입 발표 · gentashirogane.com).
+#  공식 사이트·X oembed 등 200 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −8 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND17_NON_IDOL_ARTIST = (
+    "ELBRUNCH", "マエノミドリ", "ILL-800", "HOMEY", "銀ゲンタ", "RHYME CHOP", "白羽-Kiyoha-", "Levii",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND17_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND17_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T16:16:42+09:00",
+ "generatedAt": "2026-12-30T17:56:03+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5122,
@@ -11,9 +11,9 @@
    "null": 4919
   },
   "category": {
-   "underground": 3262,
+   "underground": 3254,
    "major": 483,
-   "artist": 1127,
+   "artist": 1135,
    "null": 250
   },
   "genres": {
@@ -27,8 +27,8 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3744,
-   "artist": 1317,
+   "idol": 3736,
+   "artist": 1325,
    "character": 61,
    "celebrity": 0
   },
@@ -36032,7 +36032,7 @@
     "portal"
    ],
    "eventCount": 9,
-   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).",
    "photo": "assets/teams/syukasyun.webp",
    "bioJa": "新章 大阪☆春夏秋冬は大阪府を拠点に活動するアイドルグループ。現在4人で活動中。",
    "base": "大阪",
@@ -36078,7 +36078,8 @@
    "aliases": [
     "新章 大阪☆春夏秋冬(BAND SET)",
     "大阪☆春夏秋冬",
-    "新章 大阪☆春夏秋冬 with SYUKASYUN BAND"
+    "新章 大阪☆春夏秋冬 with SYUKASYUN BAND",
+    "SYUKASYUN BAND"
    ],
    "nameKo": "신쇼 오사카☆슌카슈우토",
    "membersKo": [
@@ -47194,7 +47195,7 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": "idolwatch 이름 검색 'NØVEL' → https://idolwatch.jp/group/168262 · idolwatch 프로필 https://idolwatch.jp/group/168262",
+   "evidence": "idolwatch 이름 검색 'NØVEL' → https://idolwatch.jp/group/168262 · idolwatch 프로필 https://idolwatch.jp/group/168262 · 2026-12-30 라운드17 별칭 승격: 'NOVEL' → NØVEL 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — 공식 X @novel__info · jpop-idol slug 'novel'(novel-185d4b3e) Ø→O 표기 변형.",
    "photo": "assets/teams/nvel.webp",
    "bioJa": "NØVELは東京都を拠点に活動するアイドルグループ。現在3人で活動中。",
    "base": "東京",
@@ -47226,6 +47227,9 @@
      "photo": "assets/teams/nvel-m3.webp",
      "xUrl": "https://x.com/novel_haku"
     }
+   ],
+   "aliases": [
+    "NOVEL"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_novel__info.webp",
@@ -84408,7 +84412,25 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Alice girl's F4. 1주년 기념 LIVE(LIVE HOUSE KuRaGe) 등 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/alice-girls-f4-1f4b074c/ (공식 X Alicegirlsf4, 200) · https://x.com/Alicegirlsf4 (oembed 200) · 공식 X https://x.com/Alicegirlsf4 · 공식 사진 없음(초등학생 보호로 비공개). 2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。 멤버 실명·생년월일은 공개 evidence 에 적지 않음(초등학생 보호). 공개 프로필상 멤버가 초등학생으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "bio": "2026년 데뷔한 4인조 아이돌 그룹. 2027년 1월 9일 신사이바시 KuRaGe에서 데뷔 1주년 라이브를 연다.",
+   "bioJa": "2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。",
+   "links": {
+    "x": "https://x.com/Alicegirlsf4"
+   },
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
+   "aliases": [
+    "七星あいん(Alice girl'sＦ4)",
+    "桃羽すず(Alice girl'sＦ4)",
+    "空条あかり(Alice girl'sＦ4)",
+    "紫音 りせ(Alice girl'sＦ4)"
+   ]
   },
   {
    "name": "Alice umbra",
@@ -85732,7 +85754,15 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Dear≠Nova (KingsCreate). 2026-12-16 お披露目公演 외 출연.. 확인 URL: Yahoo 검색: Dear≠Nova (@dearnova_info) / X · https://x.com/dearnova_info (oembed 200+unavatar 200) · 공식 X https://x.com/dearnova_info · 공식 사진 https://unavatar.io/x/dearnova_info. 4人組アイドルグループ。2026年7月16日デビュー。平日ライブ・毎週日曜の撮影会を開催。 4人組 · 2026-07-16 데뷔 · 공식 X 프로필 기준.",
+   "photo": "assets/teams/dearnova-e471.webp",
+   "bio": "4인조 아이돌 그룹. 2026년 7월 16일 데뷔해 평일 라이브와 매주 일요일 촬영회를 연다.",
+   "bioJa": "4人組アイドルグループ。2026年7月16日デビュー。平日ライブ・毎週日曜の撮影会を開催。",
+   "links": {
+    "x": "https://x.com/dearnova_info"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/dearnova_info"
   },
   {
    "name": "Diamante",
@@ -86741,7 +86771,15 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 LUCERA. 渋谷Ring·新宿HEAD POWER 등 출연.. 확인 URL: Yahoo 검색: LUCERA (@lucera_info) / X · https://x.com/lucera_info (oembed 200+unavatar 200) · 공식 X https://x.com/lucera_info · 공식 사진 https://unavatar.io/x/lucera_info. 4人組アイドルグループ。2026年8月25日デビュー。渋谷Ring・新宿HEAD POWERなどに出演。 4人組 · 2026-08-25 데뷔 · 공식 X 프로필 기준.",
+   "photo": "assets/teams/lucera-54e3.webp",
+   "bio": "4인조 아이돌 그룹. 2026년 8월 25일 데뷔했으며 시부야 Ring과 신주쿠 HEAD POWER 등에 출연한다.",
+   "bioJa": "4人組アイドルグループ。2026年8月25日デビュー。渋谷Ring・新宿HEAD POWERなどに出演。",
+   "links": {
+    "x": "https://x.com/lucera_info"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/lucera_info"
   },
   {
    "name": "LUMINOUS PARADE",
@@ -103730,7 +103768,18 @@
     "livehouse"
    ],
    "eventCount": 2,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 虹月 RainbowMoon（レインボームーン）. 2027-01-17 日暮里ネコシアター 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e8%99%b9%e6%9c%88-rainbowmoon-95ae31ac/ (虹月 RainbowMoon — 공식 X RainbowMoongp·사이트, 200) · https://idolgenba.com/groups/g-10e033899e (Rainbowmoon, 公式 moonsky.hp.peraichi.com, 200) · https://x.com/RainbowMoongp (oembed 200) · 공식 X https://x.com/RainbowMoongp · 공식 사진 https://pbs.twimg.com/profile_images/2102684943143124992/b2DWGehx_400x400.jpg. 虹月 RainbowMoon（レインボームーン）。2027年1月17日に日暮里ネコシアターへ出演。 jpop-idol 공식 링크 @RainbowMoongp 채택(검색의 Rainbowmoongrou 와 별개) · 공식 사이트 lime731630.studio.site 200 · idolgenba g-10e033899e(공식 moonsky.hp.peraichi.com). unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/rainbowmoon-3562.webp",
+   "bio": "반짝이는 왕도계 아이돌 그룹. 2027년 1월 17일 닛포리 네코시어터에 출연한다.",
+   "bioJa": "虹月 RainbowMoon（レインボームーン）。2027年1月17日に日暮里ネコシアターへ出演。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "x": "https://x.com/RainbowMoongp",
+    "official": "https://lime731630.studio.site/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2102684943143124992/b2DWGehx_400x400.jpg"
   },
   {
    "name": "Ray_oh",
@@ -103791,7 +103840,15 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — KingsCreate 계열 아이돌 그룹 RiMiSiA. 2026-12-30 渋谷Ring 출연.. 확인 URL: Yahoo 검색: RiMiSiA (@RiMiSiA_info) / X · https://x.com/RiMiSiA_info (oembed 200+unavatar 200) · https://evemo.me/creators/idol/rimisia (EVEMO 아티스트 페이지) · 공식 X https://x.com/RiMiSiA_info · 공식 사진 https://unavatar.io/x/RiMiSiA_info. 2026年12月22日にお披露目されたアイドルグループ。渋谷Ringなどに出演。 2026-12-22 お披露目 · 2026-12-30 渋谷Ring 출연.",
+   "photo": "assets/teams/rimisia-166d.webp",
+   "bio": "2026년 12월 22일 첫 공개된 아이돌 그룹. 12월 30일 시부야 Ring 무대에 올랐다.",
+   "bioJa": "2026年12月22日にお披露目されたアイドルグループ。渋谷Ringなどに出演。",
+   "links": {
+    "x": "https://x.com/RiMiSiA_info"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/RiMiSiA_info"
   },
   {
    "name": "Risky Melody",
@@ -108776,7 +108833,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-613e28b0bd · 공식 사이트 https://ntrecords.com/ · 2026-12-30 라운드12 별칭 승격: 'みすず(ぴゅあふるすくりーむ)' → ぴゅあふるすくりーむ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'ぴゅあふるすくりーむ(ノースサウンド新グループ候補生)' → ぴゅあふるすくりーむ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — idolgenba g-613e28b0bd(멤버 8명 일치·X Clf_Trainee).",
+   "aliasOf": "ぴゅあふるすくりーむ",
    "nameKo": "퓨아후루스쿠리무(노스사운도신그룹소로호나마)"
   },
   {
@@ -108996,7 +109054,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-613e28b0bd · 공식 사이트 https://ntrecords.com/ · 2026-12-30 라운드12 별칭 승격: 'みすず(ぴゅあふるすくりーむ)' → ぴゅあふるすくりーむ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-613e28b0bd · 공식 사이트 https://ntrecords.com/ · 2026-12-30 라운드12 별칭 승격: 'みすず(ぴゅあふるすくりーむ)' → ぴゅあふるすくりーむ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'ぴゅあふるすくりーむ(ノースサウンド新グループ候補生)' → ぴゅあふるすくりーむ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — idolgenba g-613e28b0bd(멤버 8명 일치·X Clf_Trainee).",
    "aliasOf": "ぴゅあふるすくりーむ",
    "nameKo": "미스즈(퓨아후루스쿠리무)"
   },
@@ -109581,7 +109639,16 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 2024-06-10 데뷔 아이돌 그룹. 신체제 오디션 진행 중. 「れんてつwithわがなま」 콜라보 출연.. 확인 URL: https://waganama.net/ (공식 사이트) · https://jpop-idol.live/idol-group/girls/%e3%82%8f%e3%81%8c%e3%81%aa%e3%81%be-b764703f/ (공식 X wgnm_info·사이트, 200) · Yahoo 검색: わがなま【新体制オーディション開催中】(@wgnm_info) / X · https://x.com/wgnm_info (oembed 200+unavatar 200) · 공식 X https://x.com/wgnm_info · 공식 사진 https://unavatar.io/x/wgnm_info. 2024年6月10日デビューのアイドルグループ。2026年4月22日に現体制を終了し、新体制オーディションを開催中。 공식 사이트 200 · 2026-04-22 현 체제 종료 · 신체제 오디션 진행 중.",
+   "photo": "assets/teams/tfd4e6d63-fd4e.webp",
+   "bio": "2024년 6월 10일 데뷔한 아이돌 그룹. 2026년 4월 22일 현재 체제를 마치고 새 체제 오디션을 진행 중이다.",
+   "bioJa": "2024年6月10日デビューのアイドルグループ。2026年4月22日に現体制を終了し、新体制オーディションを開催中。",
+   "links": {
+    "x": "https://x.com/wgnm_info",
+    "official": "https://waganama.net/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/wgnm_info",
    "nameKo": "와가나마"
   },
   {
@@ -111184,10 +111251,13 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-357e241a29 (이벤트 https://idolgenba.com/events/3bfc9f4d-0bc3-4682-92c0-6dbe68500a9d)",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-357e241a29 (이벤트 https://idolgenba.com/events/3bfc9f4d-0bc3-4682-92c0-6dbe68500a9d) · 2026-12-30 라운드17 별칭 승격: 'メンバー募集卍(バカは死ぬまでなおらない。)' → バカは死ぬまでなおらない。 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — idolgenba g-357e241a29 · jpop-idol 공식 X bakashinu_.",
    "bioJa": "バカは死ぬまでなおらない。は東京都を中心に活動するアイドルグループ。",
    "base": "東京",
    "baseKo": "도쿄",
+   "aliases": [
+    "メンバー募集卍(バカは死ぬまでなおらない。)"
+   ],
    "nameKo": "바카하시누마데나오라나이. "
   },
   {
@@ -111733,7 +111803,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-357e241a29 (이벤트 https://idolgenba.com/events/3bfc9f4d-0bc3-4682-92c0-6dbe68500a9d) · 2026-12-30 라운드17 별칭 승격: 'メンバー募集卍(バカは死ぬまでなおらない。)' → バカは死ぬまでなおらない。 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — idolgenba g-357e241a29 · jpop-idol 공식 X bakashinu_.",
+   "aliasOf": "バカは死ぬまでなおらない。",
    "nameKo": "멤버보슈우만지(바카하시누마데나오라나이. )"
   },
   {
@@ -114433,7 +114504,16 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — ソロアイドル·오거나이저 文瀬 朱 (Ayase Syu, ex.Symdolick 2017-2025). #BUNFES 주최.. 확인 URL: https://lit.link/en/bun0719 (공식 lit.link — X Bun_0719, 200) · https://x.com/Bun_0719 (oembed 200) · 공식 X https://x.com/Bun_0719 · 공식 사진 https://pbs.twimg.com/profile_images/2078585269809491968/wX3ZZ-00_400x400.jpg. ソロアイドル・イベントオーガナイザー 文瀬朱（Ayase Syu）。2017年から2025年までSymdolickとして活動し、#BUNFESを主催。 공식 lit.link/bun0719 200(프로필 아이콘 200) · ex.Symdolick(2017-2025) · #BUNFES 주최 · 솔로. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/te3590350.webp",
+   "bio": "솔로 아이돌·이벤트 오거나이저. 2017년부터 2025년까지 그룹에서 활동한 뒤 솔로로 전향했고 #BUNFES를 주최한다.",
+   "bioJa": "ソロアイドル・イベントオーガナイザー 文瀬朱（Ayase Syu）。2017年から2025年までSymdolickとして活動し、#BUNFESを主催。",
+   "links": {
+    "x": "https://x.com/Bun_0719",
+    "link": "https://lit.link/bun0719"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2078585269809491968/wX3ZZ-00_400x400.jpg",
    "nameKo": "분세슈"
   },
   {
@@ -117404,9 +117484,9 @@
   {
    "name": "銀ゲンタ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120065,7 +120145,15 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 AiR. 2027-02-07 秋葉原CLUB GOODMAN 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/air-abab5a46/ (공식 X oxAiRox, 200) · https://x.com/oxAiRox (oembed 200) · 공식 X https://x.com/oxAiRox · 공식 사진 https://pbs.twimg.com/profile_images/1964622572185886720/MSZtWeWP_400x400.jpg. 一凛と水葵綺乃による2人組ユニット AiR（えあー）。2025年9月7日デビュー。2027年2月7日に秋葉原CLUB GOODMANへ出演。 一凛×水葵綺乃 2인조(2025-09-07 데뷔) · 공식 X 프로필 기준. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인(teapawt 미러로 핸들 일치).",
+   "photo": "assets/teams/air-b2fa.webp",
+   "bio": "2인조 아이돌 유닛. 2025년 9월 7일 데뷔했고 2027년 2월 7일 아키하바라 CLUB GOODMAN에 출연한다.",
+   "bioJa": "一凛と水葵綺乃による2人組ユニット AiR（えあー）。2025年9月7日デビュー。2027年2月7日に秋葉原CLUB GOODMANへ出演。",
+   "links": {
+    "x": "https://x.com/oxAiRox"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1964622572185886720/MSZtWeWP_400x400.jpg"
   },
   {
    "name": "Aiha",
@@ -120738,7 +120826,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 BISCODE (ビスコッド). 2027-01-05 日本橋Pollux Theater 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/bis-code-c2b9b97a/ (공식 X BISCODE_idol·lit.link/biscode_idol·인스타·틱톡·유튜브, 200) · https://x.com/BISCODE_idol (oembed 200) · 공식 X https://x.com/BISCODE_idol · 공식 사진 https://pbs.twimg.com/profile_images/2079597040603205632/lKHn4cO8_400x400.jpg. 2026年10月デビューの2人組アイドルユニット。2027年1月5日に日本橋Pollux Theaterへ出演。 2026年10月デビュー 2人組 · 공식 lit.link/biscode_idol 200. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/biscode-2b56.webp",
+   "bio": "2026년 10월 데뷔한 2인조 아이돌 유닛. 2027년 1월 5일 니혼바시 Pollux Theater에 출연한다.",
+   "bioJa": "2026年10月デビューの2人組アイドルユニット。2027年1月5日に日本橋Pollux Theaterへ出演。",
+   "links": {
+    "x": "https://x.com/BISCODE_idol",
+    "link": "https://lit.link/biscode_idol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2079597040603205632/lKHn4cO8_400x400.jpg"
   },
   {
    "name": "BISCUIT",
@@ -123034,9 +123131,9 @@
   {
    "name": "ELBRUNCH",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123102,7 +123199,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 엔카 아이돌 그룹 ENKA GIRLS REVOLUTION. rock field ULTRA LIVE in 上野 WINTER 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/enka-girls-revolution-469e87fb/ (공식 X Enkagirls2·사이트, 200) · https://x.com/Enkagirls2 (oembed 200) · 공식 X https://x.com/Enkagirls2 · 공식 사진 https://pbs.twimg.com/profile_images/2096211033883058176/rieKt4oN_400x400.jpg. 望月琉叶プロデュースの5人組エンカガールズユニット。演歌・童謡・歌謡と現代のビートを融合する。rock field ULTRA LIVE in 上野 WINTERに出演。 望月琉叶プロデュース 5人組 · 공식 사이트 enka-girls.jp 200(mfi-inc.tokyo/egr2/ 리다이렉트) · 공식 사이트 emblem.png 200. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/enkagirlsrevolution-2afd.webp",
+   "bio": "모치즈키 루카가 프로듀스한 5인조 엔카 걸즈 유닛. 엔카·동요·가요에 현대적 비트를 섞는다. rock field ULTRA LIVE in 우에노 WINTER에 출연한다.",
+   "bioJa": "望月琉叶プロデュースの5人組エンカガールズユニット。演歌・童謡・歌謡と現代のビートを融合する。rock field ULTRA LIVE in 上野 WINTERに出演。",
+   "links": {
+    "x": "https://x.com/Enkagirls2",
+    "official": "https://enka-girls.jp/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2096211033883058176/rieKt4oN_400x400.jpg"
   },
   {
    "name": "ERA",
@@ -124071,7 +124177,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — HEROINES SCHOOL의 클래스 유닛 C. HEROINES 成人式 朱(神田スクエアホール) 출연. (A1·A2·A3·B1은 라운드13·15에서 동일 방식으로 프로필 신설됨). 확인 URL: https://jpop-idol.live/idol-group/girls/heroines-school-b74cad5a/ (HEROINES SCHOOL 공식 X Heroineschool·사이트, 200) · https://x.com/Heroineschool (oembed 200) · DB 선례: HEROINES SCHOOL A1/A2/A3/B1 프로필 = 공식 X @Heroineschool · 공식 X https://x.com/Heroineschool · 공식 사진 https://pbs.twimg.com/profile_images/1905217221158420481/qzuMCLAz_400x400.jpg. HEROINES SCHOOLのクラスユニットC。HEROINES成人式「朱」（神田スクエアホール）に出演。 HEROINES SCHOOL 클래스 유닛(선례 HEROINES SCHOOL A1·A2·A3·B1 과 동일하게 공식 X @Heroineschool 아바타 사용) · 공식 사이트 wix 200(OGP 200). unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/heroinesschoolc.webp",
+   "bio": "히로인즈 스쿨의 클래스 유닛 C. 간다 스퀘어 홀에서 열린 HEROINES 성인식에 출연한다.",
+   "bioJa": "HEROINES SCHOOLのクラスユニットC。HEROINES成人式「朱」（神田スクエアホール）に出演。",
+   "links": {
+    "x": "https://x.com/Heroineschool",
+    "official": "https://myanai.wixsite.com/heroinesschool"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1905217221158420481/qzuMCLAz_400x400.jpg"
   },
   {
    "name": "HIKKA",
@@ -124412,9 +124527,9 @@
   {
    "name": "HOMEY",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -124880,7 +124995,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Hug Blue Gau. もんがるフェスタ vol.1(品川インターシティホール) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/hug-blue-gau-105efb67/ (공식 X HugBlueGau, 200) · https://x.com/HugBlueGau (oembed 200) · 공식 X https://x.com/HugBlueGau · 공식 사진 https://pbs.twimg.com/profile_images/2127246518625484800/mHCzmcMW_400x400.jpg. 来栖りん・深瀬美桜の2人によるユニット。2026年10月31日結成。2027年1月17日の「もんがるフェスタ vol.1」に出演。 来栖りん·深瀬美桜 2人ユニット(2026-10-31 결성 · 멤버 생년 2000) · 공식 사이트 hug-blue-gau.bitfan.id 200(팬클럽 WOLF PACK) · 공식 사이트 OGP 200. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/hugbluegau-e4ac.webp",
+   "bio": "구리세 린과 후카세 미오의 2인조 유닛. 2026년 10월 31일 결성해 2027년 1월 17일 몬가루 페스타 vol.1에 출연한다.",
+   "bioJa": "来栖りん・深瀬美桜の2人によるユニット。2026年10月31日結成。2027年1月17日の「もんがるフェスタ vol.1」に出演。",
+   "links": {
+    "x": "https://x.com/HugBlueGau",
+    "official": "https://hug-blue-gau.bitfan.id/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2127246518625484800/mHCzmcMW_400x400.jpg"
   },
   {
    "name": "Hylen / 宇佐美祐二",
@@ -124944,9 +125068,9 @@
   {
    "name": "ILL-800",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -126100,7 +126224,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 2027-02-27 新宿ARASHI ワンマン. 「2027年2月、グループ名を LUMiNOX(ルミノクス) へ変更」— 공식 이벤트 페이지 오피셜 링크 X @arc_re_official.. 확인 URL: https://livepocket.jp/e/8f5_j (LivePocket 이벤트 페이지: オフィシャルリンク https://x.com/arc_re_official?s=11, 판매원 LUMiNOX_lani, 200 — 라운드16 스냅샷) · https://x.com/arc_re_official (oembed 200) · 공식 X https://x.com/arc_re_official · 공식 사진 https://pbs.twimg.com/profile_images/2136458249260220417/rdDW483C_400x400.jpg. アイドルコピーグループ。2027年2月にグループ名をLUMiNOX（ルミノクス）へ変更し、2月27日に新宿ARASHIでワンマンライブを開催。 2027年2月グループ名 LUMiNOX 変更(공식 이벤트 페이지 오피셜 링크 X @arc_re_official) · 2027-02-27 新宿ARASHI ワンマン. unavatar 429(일일 한도) → 공식 X 아바타 pbs.twimg.com 직접 확인(teapawt 미러로 핸들 일치).",
+   "photo": "assets/teams/luminox-c3cf.webp",
+   "bio": "아이돌 코피 그룹. 2027년 2월 그룹명을 LUMiNOX(루미노쿠스)로 바꾸고 2월 27일 신주쿠 ARASHI에서 원맨 라이브를 연다.",
+   "bioJa": "アイドルコピーグループ。2027年2月にグループ名をLUMiNOX（ルミノクス）へ変更し、2月27日に新宿ARASHIでワンマンライブを開催。",
+   "links": {
+    "x": "https://x.com/arc_re_official"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2136458249260220417/rdDW483C_400x400.jpg"
   },
   {
    "name": "LUMiRiSE",
@@ -126178,9 +126310,9 @@
   {
    "name": "Levii",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -128074,7 +128206,17 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 大阪経済大学のアイドルコピーダンスサークル NEW♡ME. UNISTAGE 関西編(2027-01-07 アメリカ村BEYOND) 출연.. 확인 URL: Yahoo 검색: NEW ME（大阪経済大学 アイドル コピーダンスサークル）(@NEWME_info) / X, Instagram @newme_info · https://livepocket.jp/e/ws0z- (UNISTAGE 関西編 출연 명단, 200) · https://x.com/NEWME_info (oembed 200+unavatar 200) · 공식 X https://x.com/NEWME_info · 공식 사진 https://unavatar.io/x/NEWME_info. 大阪経済大学のアイドルコピーダンスサークル NEW♡ME。2027年1月7日にアメリカ村BEYONDで行われるUNISTAGE関西編に出演。 오사카경제대학 아이돌 코피댄스 서클 → 멤버 비움 · UNISTAGE 간사이 편 2027-01-07 アメリカ村BEYOND.",
+   "photo": "assets/teams/newme-ca94.webp",
+   "bio": "오사카경제대학 아이돌 코피댄스 서클. 2027년 1월 7일 아메리카무라 BEYOND에서 열리는 UNISTAGE 간사이 편에 출연한다.",
+   "bioJa": "大阪経済大学のアイドルコピーダンスサークル NEW♡ME。2027年1月7日にアメリカ村BEYONDで行われるUNISTAGE関西編に出演。",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "links": {
+    "x": "https://x.com/NEWME_info"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/NEWME_info",
    "nameKo": "NEW♡ME (오사카 경제대학)"
   },
   {
@@ -128171,7 +128313,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "idolwatch 이름 검색 'NØVEL' → https://idolwatch.jp/group/168262 · idolwatch 프로필 https://idolwatch.jp/group/168262 · 2026-12-30 라운드17 별칭 승격: 'NOVEL' → NØVEL 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — 공식 X @novel__info · jpop-idol slug 'novel'(novel-185d4b3e) Ø→O 표기 변형.",
+   "aliasOf": "NØVEL"
   },
   {
    "name": "NRQ",
@@ -128233,7 +128376,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 小山市応援型キッズアイドルユニット「おやまLove it♡」(おやラビ).. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%81%8a%e3%82%84%e3%81%belove-it-3a1e52f2/ (공식 X oyama_love_it, 200) · Yahoo 검색: おやまLove it (@oyama_love_it) / X · https://x.com/oyama_love_it (oembed 200+unavatar 200) · 공식 X https://x.com/oyama_love_it · 공식 사진 없음(초등학생 보호로 비공개). 栃木県小山市を拠点に活動するキッズガールズユニット「おやまLove it♡」（おやラビ）。 공식 X 프로필 문구 '栃木県小山市を拠点に…キッズガールズユニット' 확인. 공식 X 프로필에 '키즈걸즈유닛'으로 표기된 초등학생 유닛 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "おやまLove it♡",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "Nana(오야마Love it♡)"
   },
   {
@@ -129498,7 +129649,19 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Picotte. 大阪アイドルパレードvol.11 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/picotte-72203292/ (공식 X picotte_officia, 200) · https://x.com/picotte_officia (oembed 200) · 공식 X https://x.com/picotte_officia · 공식 사진 없음(초등학생 보호로 비공개). 3人組アイドルグループ。大阪アイドルパレードvol.11などに出演。 3인조(공식 X 프로필) · TOP MODEL SCHOOL 大阪校 계열. 개인 X·멤버 실명은 공개 evidence 에 적지 않음(초등학생 보호). 멤버 1명이 초등학생(본인 공개 프로필에 小学5年生 기재)으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "bio": "3인조 아이돌 그룹. 오사카 아이돌 퍼레이드 vol.11 등에 출연한다.",
+   "bioJa": "3人組アイドルグループ。大阪アイドルパレードvol.11などに出演。",
+   "links": {
+    "x": "https://x.com/picotte_officia"
+   },
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   }
   },
   {
    "name": "Pixie Monster",
@@ -129899,9 +130062,9 @@
   {
    "name": "RHYME CHOP",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -130247,7 +130410,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 小山市応援型キッズアイドルユニット「おやまLove it♡」(おやラビ).. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%81%8a%e3%82%84%e3%81%belove-it-3a1e52f2/ (공식 X oyama_love_it, 200) · Yahoo 검색: おやまLove it (@oyama_love_it) / X · https://x.com/oyama_love_it (oembed 200+unavatar 200) · 공식 X https://x.com/oyama_love_it · 공식 사진 없음(초등학생 보호로 비공개). 栃木県小山市を拠点に活動するキッズガールズユニット「おやまLove it♡」（おやラビ）。 공식 X 프로필 문구 '栃木県小山市を拠点に…キッズガールズユニット' 확인. 공식 X 프로필에 '키즈걸즈유닛'으로 표기된 초등학생 유닛 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "おやまLove it♡",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "Rintan(오야마Love it♡)"
   },
   {
@@ -130484,7 +130655,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — S.B.Q.アイドル部 (長岡苅宿?). なんちゃらアイドル 주최 年越しなんちゃらフェス 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/s-b-q-%e3%82%a2%e3%82%a4%e3%83%89%e3%83%ab%e9%83%a8-795a1985/ (공식 X SBQ_idol_·lit.link/SBQidol, 200) · https://x.com/SBQ_idol_ (oembed 200+unavatar 200) · 공식 X https://x.com/SBQ_idol_ · 공식 사진 https://unavatar.io/x/SBQ_idol_. Studio S.B.Q所属モデルのシフト制アイドルグループ。年越しなんちゃらフェスに出演。 Studio S.B.Q所属モデルのシフト制アイドルグループ · 공식 lit.link/SBQidol 200.",
+   "photo": "assets/teams/sbq-360c.webp",
+   "bio": "스튜디오 S.B.Q 소속 모델들로 꾸린 시프트제 아이돌 그룹. 연말 난차라 페스에 출연한다.",
+   "bioJa": "Studio S.B.Q所属モデルのシフト制アイドルグループ。年越しなんちゃらフェスに出演。",
+   "links": {
+    "x": "https://x.com/SBQ_idol_",
+    "link": "https://lit.link/SBQidol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/SBQ_idol_",
    "nameKo": "S.B.Q.아이돌부"
   },
   {
@@ -131663,7 +131843,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).",
+   "aliasOf": "新章 大阪☆春夏秋冬"
   },
   {
    "name": "Sakurashimeji",
@@ -132646,7 +132827,15 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Tialiss. はなまるっ Vol.165(浅草VAMPKIN) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/tialiss-90b8e78f/ (공식 X Tialiss_idol, 200) · https://x.com/Tialiss_idol (oembed 200) · 공식 X https://x.com/Tialiss_idol · 공식 사진 https://pbs.twimg.com/profile_images/2129249937481474048/Jl-Q1NQt_400x400.jpg. 2026年12月6日デビューのアイドルグループ。「お城から飛び出たプリンセスたちの物語」がコンセプト。はなまるっ Vol.165（浅草VAMPKIN）に出演。 2026-12-06 데뷔 · 공식 X 프로필 기준. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인(fxtwitter·teapawt 교차).",
+   "photo": "assets/teams/tialiss-a40d.webp",
+   "bio": "2026년 12월 6일 데뷔한 아이돌 그룹. '성에서 뛰어나온 공주들의 이야기'를 콘셉트로 한다. 아사쿠사 VAMPKIN에서 열린 vol.165에 출연한다.",
+   "bioJa": "2026年12月6日デビューのアイドルグループ。「お城から飛び出たプリンセスたちの物語」がコンセプト。はなまるっ Vol.165（浅草VAMPKIN）に出演。",
+   "links": {
+    "x": "https://x.com/Tialiss_idol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2129249937481474048/Jl-Q1NQt_400x400.jpg"
   },
   {
    "name": "Tiaraアイドルプロジェクト",
@@ -138028,8 +138217,27 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "오야마Love it♡"
+   "evidence": "2026-12-30 라운드17 스캔 — 小山市応援型キッズアイドルユニット「おやまLove it♡」(おやラビ).. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%81%8a%e3%82%84%e3%81%belove-it-3a1e52f2/ (공식 X oyama_love_it, 200) · Yahoo 검색: おやまLove it (@oyama_love_it) / X · https://x.com/oyama_love_it (oembed 200+unavatar 200) · 공식 X https://x.com/oyama_love_it · 공식 사진 없음(초등학생 보호로 비공개). 栃木県小山市を拠点に活動するキッズガールズユニット「おやまLove it♡」（おやラビ）。 공식 X 프로필 문구 '栃木県小山市を拠点に…キッズガールズユニット' 확인. 공식 X 프로필에 '키즈걸즈유닛'으로 표기된 초등학생 유닛 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "bio": "도치기현 오야마시를 거점으로 활동하는 키즈 걸즈 유닛. 애칭은 오야라비.",
+   "bioJa": "栃木県小山市を拠点に活動するキッズガールズユニット「おやまLove it♡」（おやラビ）。",
+   "base": "栃木",
+   "baseKo": "도치기",
+   "links": {
+    "x": "https://x.com/oyama_love_it"
+   },
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
+   "nameKo": "오야마Love it♡",
+   "aliases": [
+    "Nana(おやまLove it♡)",
+    "Rintan(おやまLove it♡)",
+    "こっちゃん&あーちゃん(おやまLove it♡)"
+   ]
   },
   {
    "name": "お目当て無し",
@@ -138291,7 +138499,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 小山市応援型キッズアイドルユニット「おやまLove it♡」(おやラビ).. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%81%8a%e3%82%84%e3%81%belove-it-3a1e52f2/ (공식 X oyama_love_it, 200) · Yahoo 검색: おやまLove it (@oyama_love_it) / X · https://x.com/oyama_love_it (oembed 200+unavatar 200) · 공식 X https://x.com/oyama_love_it · 공식 사진 없음(초등학생 보호로 비공개). 栃木県小山市を拠点に活動するキッズガールズユニット「おやまLove it♡」（おやラビ）。 공식 X 프로필 문구 '栃木県小山市を拠点に…キッズガールズユニット' 확인. 공식 X 프로필에 '키즈걸즈유닛'으로 표기된 초등학생 유닛 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "おやまLove it♡",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "콛찬&아찬(오야마Love it♡)"
   },
   {
@@ -141112,7 +141328,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 もんしゅしゅ. IDOL KYUN2 大晦日 Fes(秋葉原Galaxy) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%82%82%e3%82%93%e3%81%97%e3%82%85%e3%81%97%e3%82%85-27c44a5a/ (공식 X monchouofficial, 200) · https://x.com/monchouofficial (oembed 200) · 공식 X https://x.com/monchouofficial · 공식 사진 https://pbs.twimg.com/profile_images/1352671671203766272/-N-3oXZ3_400x400.jpg. アイドルユニット「もんしゅしゅ」。IDOL KYUN2 大晦日Fes（秋葉原Galaxy）に出演。 공식 YouTube 채널「もんしゅしゅ【公式】」200(og:image 확인). unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/t2594288f-2594.webp",
+   "bio": "아이돌 유닛. 연말 아키하바라 Galaxy에서 열리는 IDOL KYUN2 페스에 출연한다.",
+   "bioJa": "アイドルユニット「もんしゅしゅ」。IDOL KYUN2 大晦日Fes（秋葉原Galaxy）に出演。",
+   "links": {
+    "x": "https://x.com/monchouofficial"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1352671671203766272/-N-3oXZ3_400x400.jpg",
    "nameKo": "몬슈슈"
   },
   {
@@ -142826,7 +143050,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 カレーガールズ. Pretty Festa‼ Vol.06(恵比寿CreAto) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%82%ab%e3%83%ac%e3%83%bc%e3%82%ac%e3%83%bc%e3%83%ab%e3%82%ba-66cd4b2c/ (공식 X karegaruzu·lit.link/greencurryyasan, 200) · https://x.com/karegaruzu (oembed 200) · 공식 X https://x.com/karegaruzu · 공식 사진 https://pbs.twimg.com/profile_images/1982431114535878656/eOTZS_8V_400x400.jpg. カレー屋さんのキャストで構成されたユニット。ライブや撮影会などを開催し、派生ユニット『₌sweet.Y♡』『すみかりん』も所属。 秘密cafeグリーンカレー屋さん(@himitu_green) お給仕ユニット · 공식 lit.link/greencurryyasan 200(프로필 아이콘 200). unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/tc19b5122-c19b.webp",
+   "bio": "카레 가게 캐스트로 꾸린 유닛. 라이브와 촬영회 등을 열며 파생 유닛도 활동한다.",
+   "bioJa": "カレー屋さんのキャストで構成されたユニット。ライブや撮影会などを開催し、派生ユニット『₌sweet.Y♡』『すみかりん』も所属。",
+   "links": {
+    "x": "https://x.com/karegaruzu",
+    "link": "https://lit.link/greencurryyasan"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1982431114535878656/eOTZS_8V_400x400.jpg",
    "nameKo": "카레걸즈"
   },
   {
@@ -143505,7 +143738,20 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — スタープラネットアイドルアカデミー. 第10回 ももいろ歌合戦(有明アリーナ) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%82%b9%e3%82%bf%e3%83%bc%e3%83%97%e3%83%a9%e3%83%8d%e3%83%83%e3%83%88%e3%82%a2%e3%82%a4%e3%83%89%e3%83%ab%e3%82%a2%e3%82%ab%e3%83%87%e3%83%9f%e3%83%bc-719fef1e/ (공식 X starpla_academy·사이트, 200) · https://x.com/starpla_academy (oembed 200) · 공식 X https://x.com/starpla_academy · 공식 사진 https://pbs.twimg.com/profile_images/2050029574936010752/VqQr11KL_400x400.jpg. スターダストプロモーションのアイドル育成プロジェクト。第10回ももいろ歌合戦（有明アリーナ）に出演。 STARDUST PROMOTION 공식 사이트 200(OGP 200) · 공식 X 프로필 기준. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인. 멤버 8명 중 초등학생 2명(공식 블로그에 小学6年生 기재)과 중학생 이상 멤버가 함께 있어 혼합 팀으로 분류 — 팀 사진 유지 · 개인 X·멤버 사진은 싣지 않고 보호 안내(privacyNotice)만 표시.",
+   "photo": "assets/teams/te833bdce-e833.webp",
+   "bio": "스타더스트 프로모션이 운영하는 데뷔 전 아이돌 육성 아카데미. 제10회 모모이로 가센(아리아케 아레나)에 출연했다.",
+   "bioJa": "スターダストプロモーションのアイドル育成プロジェクト。第10回ももいろ歌合戦（有明アリーナ）に出演。",
+   "links": {
+    "x": "https://x.com/starpla_academy",
+    "official": "https://starplanet-academy.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2050029574936010752/VqQr11KL_400x400.jpg",
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "스타푸라넫토아이돌아카데미"
   },
   {
@@ -144756,7 +145002,18 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 人狼パフォーマンスユニット BABYWOLF（ベイビーウルフ）.. 확인 URL: https://babywolf.jp/ (공식 사이트, 200 — X J_babywolf) · https://idolgenba.com/groups/g-555c2ac8df (BABYWOLF, 200) · https://jpop-idol.live/idol-group/girls/%e3%83%99%e3%82%a4%e3%83%93%e3%83%bc%e3%82%a6%e3%83%ab%e3%83%95-ce64ddc4/ (公式 X J_babywolf, 200) · https://x.com/J_babywolf (oembed 200+unavatar 200) · 공식 X https://x.com/J_babywolf · 공식 사진 https://unavatar.io/x/J_babywolf. 人狼ゲームをモチーフにしたパフォーマンスユニット BABYWOLF（ベイビーウルフ）。 人狼パフォーマンスユニット BABYWOLF · babywolf.jp 200 · idolgenba g-555c2ac8df.",
+   "photo": "assets/teams/ta5afc4f5-a5af.webp",
+   "bio": "인랑 게임을 모티브로 한 퍼포먼스 유닛.",
+   "bioJa": "人狼ゲームをモチーフにしたパフォーマンスユニット BABYWOLF（ベイビーウルフ）。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "x": "https://x.com/J_babywolf",
+    "official": "https://babywolf.jp/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/J_babywolf",
    "nameKo": "베이비우루후"
   },
   {
@@ -145026,9 +145283,9 @@
   {
    "name": "マエノミドリ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -145098,7 +145355,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 マドロミ・サイドエフェクト. MISHIMALIVE♡Vol.32(BUZZLIVE渋谷) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e3%83%9e%e3%83%89%e3%83%ad%e3%83%9f%e3%83%bb%e3%82%b5%e3%82%a4%e3%83%89%e3%82%a8%e3%83%95%e3%82%a7%e3%82%af%e3%83%88-d850d69c/ (공식 X madoromi_side·사이트, 200) · https://x.com/madoromi_side (oembed 200) · 공식 X https://x.com/madoromi_side · 공식 사진 https://pbs.twimg.com/profile_images/2084610773750624256/W-_YNhPR_400x400.jpg. 「ナイトメア」をコンセプトとした夢カワ×ロックユニット。2026年9月22日にBUZZLIVE渋谷で行われたMISHIMALIVE vol.29に出演。 공식 사이트 ohayo-elementary.com 200(OGP 이미지) · 2人組(ミシマちゃん·アイノちゃん). unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인.",
+   "photo": "assets/teams/t60a43961-60a4.webp",
+   "bio": "나이트메어를 콘셉트로 한 드림카와 록 유닛. 2026년 9월 22일 시부야 BUZZLIVE에서 열린 MISHIMALIVE vol.29에 출연했다.",
+   "bioJa": "「ナイトメア」をコンセプトとした夢カワ×ロックユニット。2026年9月22日にBUZZLIVE渋谷で行われたMISHIMALIVE vol.29に出演。",
+   "links": {
+    "x": "https://x.com/madoromi_side",
+    "official": "https://ohayo-elementary.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2084610773750624256/W-_YNhPR_400x400.jpg",
    "nameKo": "마도로미·사이도에페쿠토"
   },
   {
@@ -145783,7 +146049,17 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 RURU:MERRY（ルルメリー）.. 확인 URL: https://idolgenba.com/groups/g-4d59d79c91 (RURU:MERRY, X RURUMERRY_idol, 200) · https://x.com/RURUMERRY_idol (oembed 200+unavatar 200) · 공식 X https://x.com/RURUMERRY_idol · 공식 사진 https://unavatar.io/x/RURUMERRY_idol. 2026年8月10日デビューのアイドルグループ RURU:MERRY（ルルメリー）。「魔法の言葉で広がる楽しい世界」がコンセプト。 idolgenba グループページ「RURU:MERRY」(g-4d59d79c91) 200 · 2026-08-10 데뷔.",
+   "photo": "assets/teams/tfa57beaa-fa57.webp",
+   "bio": "2026년 8월 10일 데뷔한 아이돌 그룹. '마법의 말로 펼쳐지는 즐거운 세계'를 콘셉트로 한다.",
+   "bioJa": "2026年8月10日デビューのアイドルグループ RURU:MERRY（ルルメリー）。「魔法の言葉で広がる楽しい世界」がコンセプト。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "x": "https://x.com/RURUMERRY_idol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/RURUMERRY_idol",
    "nameKo": "루루메리"
   },
   {
@@ -146167,7 +146443,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Alice girl's F4. 1주년 기념 LIVE(LIVE HOUSE KuRaGe) 등 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/alice-girls-f4-1f4b074c/ (공식 X Alicegirlsf4, 200) · https://x.com/Alicegirlsf4 (oembed 200) · 공식 X https://x.com/Alicegirlsf4 · 공식 사진 없음(초등학생 보호로 비공개). 2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。 멤버 실명·생년월일은 공개 evidence 에 적지 않음(초등학생 보호). 공개 프로필상 멤버가 초등학생으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "Alice girl'sＦ4",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "시치호시아인(Alice girl'sＦ4)"
   },
   {
@@ -146297,7 +146581,17 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 栃木県拠点 아이돌 三咲はる. Artispark vol.210(秋葉原CLUB GOODMAN) 출연.. 확인 URL: https://idolgenba.com/groups/misaki-haru (idolgenba 그룹 페이지, 200) · Yahoo 검색: 三咲はる♉️ (@Haaania) / X · https://x.com/Haaania (oembed 200+unavatar 200) · 공식 X https://x.com/Haaania · 공식 사진 https://unavatar.io/x/Haaania. 栃木県拠点のアイドル 三咲はる。秋葉原CLUB GOODMANのArtispark vol.210に出演。 idolgenba 그룹 페이지(misaki-haru) 200 · 栃木県拠点.",
+   "photo": "assets/teams/t34780ac8-3478.webp",
+   "bio": "도치기현 거점의 아이돌. 아키하바라 CLUB GOODMAN에서 열린 Artispark vol.210에 출연했다.",
+   "bioJa": "栃木県拠点のアイドル 三咲はる。秋葉原CLUB GOODMANのArtispark vol.210に出演。",
+   "base": "栃木",
+   "baseKo": "도치기",
+   "links": {
+    "x": "https://x.com/Haaania"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/Haaania",
    "nameKo": "미사키하루"
   },
   {
@@ -148365,7 +148659,17 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 東京拠点のソロアイドル 卯咲ゆめ. 2027-01-31 ワンマン 예정.. 확인 URL: Yahoo 검색: 卯咲ゆめ official (@yumepi_official) / X · 卯咲ゆめ 1/31(日)ワンマン (@_UpxqU_yumerody) · https://x.com/yumepi_official (oembed 200+unavatar 200) · https://x.com/_UpxqU_yumerody (oembed 200+unavatar 200) · 공식 X https://x.com/yumepi_official · 공식 사진 https://unavatar.io/x/yumepi_official. 東京拠点のソロアイドル 卯咲ゆめ。2027年1月31日にワンマンライブを予定。 공식(official) 핸들 yumepi_official 채택 · 서브 계정 별도 존재.",
+   "photo": "assets/teams/tb71c42a3-b71c.webp",
+   "bio": "도쿄 거점의 솔로 아이돌. 2027년 1월 31일에 원맨 라이브가 예정돼 있다.",
+   "bioJa": "東京拠点のソロアイドル 卯咲ゆめ。2027年1月31日にワンマンライブを予定。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "x": "https://x.com/yumepi_official"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/yumepi_official",
    "nameKo": "우사키유메"
   },
   {
@@ -148950,7 +149254,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — ソロアイドル 四葉あみ（あみんぐ）. 元・君に、胸キュン。 (2025-01-05 졸업 공연). 2026-12-30 大阪 출연.. 확인 URL: Yahoo 검색: 四葉あみ (happy_aming_) / X · 元君に、胸キュン。 · https://x.com/happy_aming_ (oembed 200+unavatar 200) · 공식 X https://x.com/happy_aming_ · 공식 사진 https://unavatar.io/x/happy_aming_. ソロアイドル 四葉あみ（あみんぐ）。元・君に、胸キュン。（2025年1月5日卒業公演）。 솔로 전향(元・君に、胸キュン。 2025-01-05 졸업) · idolgenba 그룹 페이지 g-a846852b9c.",
+   "photo": "assets/teams/td46d7fe7-d46d.webp",
+   "bio": "솔로 아이돌. 2025년 1월 5일 졸업 공연을 끝으로 기존 그룹에서 나와 솔로로 활동 중이다.",
+   "bioJa": "ソロアイドル 四葉あみ（あみんぐ）。元・君に、胸キュン。（2025年1月5日卒業公演）。",
+   "links": {
+    "x": "https://x.com/happy_aming_"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/happy_aming_",
    "nameKo": "요츠바아미"
   },
   {
@@ -149854,7 +150166,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).",
    "aliasOf": "新章 大阪☆春夏秋冬",
    "nameKo": "오사카☆슌카슈우토"
   },
@@ -150161,7 +150473,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — ソロアイドル 天谷瑠那（あまやるな）. ソロっしょ！vol.36(GOTANDA G2) 출연.. 확인 URL: Yahoo 검색: 天谷瑠那（あまやるな）(@luna_thuki) / X · https://x.com/luna_thuki (oembed 200+unavatar 200) · 공식 X https://x.com/luna_thuki · 공식 사진 https://unavatar.io/x/luna_thuki. ソロアイドル 天谷瑠那（あまやるな）。GOTANDA G2の「ソロっしょ！vol.36」に出演。 솔로 아이돌 · 개인 X/사진 없음.",
+   "photo": "assets/teams/t9ba13d00-9ba1.webp",
+   "bio": "솔로 아이돌. 고탄다 G2에서 열린 솔로 아이돌 공연 vol.36에 출연했다.",
+   "bioJa": "ソロアイドル 天谷瑠那（あまやるな）。GOTANDA G2の「ソロっしょ！vol.36」に出演。",
+   "links": {
+    "x": "https://x.com/luna_thuki"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/luna_thuki",
    "nameKo": "아마야루나"
   },
   {
@@ -151095,7 +151415,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — ソロアイドル 宮白ゆきの（SUGAR VEGA.com）. ソロっしょ！vol.36 출연.. 확인 URL: Yahoo 검색: 宮白ゆきの (@yukinomiyashiro) / X · SUGAR VEGA.com 卒業公演 · https://x.com/yukinomiyashiro (oembed 200+unavatar 200) · 공식 X https://x.com/yukinomiyashiro · 공식 사진 https://unavatar.io/x/yukinomiyashiro. ソロアイドル 宮白ゆきの。GOTANDA G2の「ソロっしょ！vol.36」に出演。 솔로 아이돌 · 개인 X/사진 없음.",
+   "photo": "assets/teams/t4fc60367-4fc6.webp",
+   "bio": "솔로 아이돌. 고탄다 G2에서 열린 솔로 공연 vol.36에 출연했다.",
+   "bioJa": "ソロアイドル 宮白ゆきの。GOTANDA G2の「ソロっしょ！vol.36」に出演。",
+   "links": {
+    "x": "https://x.com/yukinomiyashiro"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/yukinomiyashiro",
    "nameKo": "미야시로유키노"
   },
   {
@@ -153230,7 +153558,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).",
    "aliasOf": "新章 大阪☆春夏秋冬",
    "nameKo": "신쇼 오사카☆슌카슈우토 with SYUKASYUN BAND"
   },
@@ -153244,7 +153572,7 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 '新章 大阪☆春夏秋冬' → _norm_name '新章大阪春夏秋冬') · idolwatch 프로필 https://idolwatch.jp/group/37043 · 공식 사이트 https://syukasyun.com/news · 2026-12-30 라운드12 별칭 승격: '新章 大阪☆春夏秋冬 with SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드17 별칭 승격: 'SYUKASYUN BAND' → 新章 大阪☆春夏秋冬 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드17 스캔 별칭 high — TIGET 536044 밴드 세트 명의(기존 with SYUKASYUN BAND·(BAND SET) 별칭과 동일 규칙).",
    "aliasOf": "新章 大阪☆春夏秋冬",
    "nameKo": "신쇼 오사카☆슌카슈우토(BAND SET)"
   },
@@ -154065,8 +154393,29 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "돈리노치, "
+   "evidence": "2026-12-30 라운드17 스캔 — エモーショナルロックアイドル クモリノチ。 3인조(おと·かい·みりん). 2027-01-11 오츠카 Hearts+ 출연.. 확인 URL: https://idolgenba.com/groups/g-a69c0e86c4 (그룹 페이지 クモリノチ。, X Kumorinochi2024, lit.link/kmrnc_official, 200) · https://lit.link/kmrnc_official (공식 lit.link, 200) · https://x.com/Kumorinochi2024 (oembed 200+unavatar 200) · 공식 X https://x.com/Kumorinochi2024 · 공식 사진 https://unavatar.io/x/Kumorinochi2024. エモーショナルロックアイドル クモリノチ。3人組（おと・かい・みりん）。2027年1月11日に大塚Hearts+へ出演。 idolgenba グループページ「クモリノチ。」(g-a69c0e86c4) · 멤버 3명(おと·かい·みりん) · lit.link/kmrnc_official 200.",
+   "photo": "assets/teams/t9c1d7f19-9c1d.webp",
+   "bio": "이모셔널 록 아이돌 3인조. 멤버는 오토·카이·미린. 2027년 1월 11일 오츠카 Hearts+에 출연한다.",
+   "bioJa": "エモーショナルロックアイドル クモリノチ。3人組（おと・かい・みりん）。2027年1月11日に大塚Hearts+へ出演。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "おと",
+    "かい",
+    "みりん"
+   ],
+   "links": {
+    "x": "https://x.com/Kumorinochi2024",
+    "link": "https://lit.link/kmrnc_official"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/Kumorinochi2024",
+   "nameKo": "돈리노치, ",
+   "membersKo": [
+    "오토",
+    "카이",
+    "미린"
+   ]
   },
   {
    "name": "月丘つかさ",
@@ -155490,7 +155839,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Alice girl's F4. 1주년 기념 LIVE(LIVE HOUSE KuRaGe) 등 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/alice-girls-f4-1f4b074c/ (공식 X Alicegirlsf4, 200) · https://x.com/Alicegirlsf4 (oembed 200) · 공식 X https://x.com/Alicegirlsf4 · 공식 사진 없음(초등학생 보호로 비공개). 2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。 멤버 실명·생년월일은 공개 evidence 에 적지 않음(초등학생 보호). 공개 프로필상 멤버가 초등학생으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "Alice girl'sＦ4",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "모모하네스즈(Alice girl'sＦ4)"
   },
   {
@@ -156128,7 +156485,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 女性アイドル·パフォーマー 櫻乃ゆうぎ姫. TD MUSIC PARTY vol30(フェアリーテイルズ) 출연.. 확인 URL: Yahoo 검색: 櫻乃ゆうぎ姫 (@yyy_1_1_) / X · https://x.com/yyy_1_1_ (oembed 200+unavatar 200) · 공식 X https://x.com/yyy_1_1_ · 공식 사진 https://unavatar.io/x/yyy_1_1_. 女性アイドル・パフォーマー 櫻乃ゆうぎ姫。TD MUSIC PARTY vol.30（フェアリーテイルズ）などに出演。 솔로 아이돌·퍼포머 · 공식 X(본인) 계정.",
+   "photo": "assets/teams/t9d2db628-9d2d.webp",
+   "bio": "여성 아이돌·퍼포머. 오사카 페어리테일즈에서 열린 TD MUSIC PARTY vol.30 등에 출연한다.",
+   "bioJa": "女性アイドル・パフォーマー 櫻乃ゆうぎ姫。TD MUSIC PARTY vol.30（フェアリーテイルズ）などに出演。",
+   "links": {
+    "x": "https://x.com/yyy_1_1_"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/yyy_1_1_",
    "nameKo": "사쿠라노유우기히메"
   },
   {
@@ -156787,8 +157152,35 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "아와마츠Lyrics"
+   "evidence": "2026-12-30 라운드17 스캔 — ロック・ラウド系を軸にデジタルサウンドを融合した6人組女性アイドルグループ（BELLAGENCY）。2026-09-09 ANTHEM AKIBA 첫 단독, 2027-03-09 池袋harevutai 2ndワンマン.. 확인 URL: https://utakata.net/ (공식 사이트, 200) · https://x.com/utakatalyrics (공식 X, oembed 200) · https://idolgenba.com/groups/g-a1883d2f8a (idolgenba 그룹 페이지, 200 — X utakatalyrics·公式 utakata.net·멤버 6명) · https://jpop-idol.live/idol-group/girls/%e6%b3%a1%e6%b2%ablyrics-c470c342/ (公式サイト・SNS 섹션에 utakata.net·x.com/utakatalyrics, 200) · 공식 X https://x.com/utakatalyrics · 공식 사진 https://unavatar.io/x/utakatalyrics. ロック・ラウド系を軸にデジタルサウンドを融合した6人組女性アイドルグループ（BELLAGENCY）。2026年9月9日にANTHEM AKIBAで初の単独公演、2027年3月9日に池袋harevutaiで2ndワンマンを開催。 멤버 6명 명단은 idolgenba 그룹 페이지 기준 · 개인 X·사진/멤버 생년 미확인 → memberProfiles 없음.",
+   "photo": "assets/teams/lyrics-37e7.webp",
+   "bio": "록·라우드 사운드에 디지털 사운드를 섞은 6인조 여성 아이돌 그룹. 2026년 9월 9일 ANTHEM AKIBA에서 첫 단독 공연을, 2027년 3월 9일 이케부쿠로 harevutai에서 2nd 원맨 공연을 연다.",
+   "bioJa": "ロック・ラウド系を軸にデジタルサウンドを融合した6人組女性アイドルグループ（BELLAGENCY）。2026年9月9日にANTHEM AKIBAで初の単独公演、2027年3月9日に池袋harevutaiで2ndワンマンを開催。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "ひばりのあまら",
+    "一ノ瀬ゆい",
+    "奏乃依まや",
+    "心ノ音かな",
+    "結城ゆうか",
+    "風愛ことり"
+   ],
+   "links": {
+    "x": "https://x.com/utakatalyrics",
+    "official": "https://utakata.net/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/utakatalyrics",
+   "nameKo": "아와마츠Lyrics",
+   "membersKo": [
+    "히바리노아마라",
+    "이치노세유이",
+    "소노이마야",
+    "코코로노오토카나",
+    "유우키유우카",
+    "카제아이코토리"
+   ]
   },
   {
    "name": "泡沫ひよこ",
@@ -156813,7 +157205,18 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 文教大学の大学生を中心に活動するアイドルダンスコピーサークル（チームカラー：ラベンダー）。UNIDOL·藍蓼祭 등 출연.. 확인 URL: https://utarab.stores.jp/about (공식 스토어 ABOUT: x.com/utarab_·instagram utakata_adorable, 문교대 서클 — Yahoo 검색 스니펫) · https://x.com/utarab_ (공식 X, oembed 200+unavatar 200) · 공식 X https://x.com/utarab_ · 공식 사진 https://unavatar.io/x/utarab_. 文京大学の学生を中心に活動するアイドルダンスコピーサークル（チームカラー：ラベンダー）。UNIDOLなどに出演。 분쿄대(文教大) 아이돌 댄스 코피 서클(UNIDOL) → 멤버 비움 · 공식 스토어 ABOUT 200.",
+   "photo": "assets/teams/t55f53adf-55f5.webp",
+   "bio": "분쿄대 학생을 중심으로 활동하는 아이돌 댄스 코피 서클. 팀 컬러는 라벤더이며 UNIDOL 등 무대에 출연한다.",
+   "bioJa": "文京大学の学生を中心に活動するアイドルダンスコピーサークル（チームカラー：ラベンダー）。UNIDOLなどに出演。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "links": {
+    "x": "https://x.com/utarab_",
+    "official": "https://utarab.stores.jp/about"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://unavatar.io/x/utarab_",
    "nameKo": "아와마츠아도라부루"
   },
   {
@@ -158441,9 +158844,9 @@
   {
    "name": "白羽-Kiyoha-",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -159460,7 +159863,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Alice girl's F4. 1주년 기념 LIVE(LIVE HOUSE KuRaGe) 등 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/alice-girls-f4-1f4b074c/ (공식 X Alicegirlsf4, 200) · https://x.com/Alicegirlsf4 (oembed 200) · 공식 X https://x.com/Alicegirlsf4 · 공식 사진 없음(초등학생 보호로 비공개). 2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。 멤버 실명·생년월일은 공개 evidence 에 적지 않음(초등학생 보호). 공개 프로필상 멤버가 초등학생으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "Alice girl'sＦ4",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "쿠우조아카리(Alice girl'sＦ4)"
   },
   {
@@ -159750,7 +160161,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 아이돌 그룹 Alice girl's F4. 1주년 기념 LIVE(LIVE HOUSE KuRaGe) 등 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/alice-girls-f4-1f4b074c/ (공식 X Alicegirlsf4, 200) · https://x.com/Alicegirlsf4 (oembed 200) · 공식 X https://x.com/Alicegirlsf4 · 공식 사진 없음(초등학생 보호로 비공개). 2026年にデビューした4人組アイドルグループ。2027年1月9日に心斎橋KuRaGeでデビュー1周年ライブを開催。 멤버 실명·생년월일은 공개 evidence 에 적지 않음(초등학생 보호). 공개 프로필상 멤버가 초등학생으로 확인됨 → 프로필 사진·멤버 비움(hidePhotosAndMemberX) · 랭킹·홍보 제외 · 보호 안내.",
+   "aliasOf": "Alice girl'sＦ4",
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "시온 리세(Alice girl'sＦ4)"
   },
   {
@@ -162826,7 +163245,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드17 스캔 — 鶴らんたん♡あいどるぷろじぇくと. PPP～Princess Pop New Year Party!!～ #10(秋葉原Venus) 출연.. 확인 URL: https://jpop-idol.live/idol-group/girls/%e9%b6%b4%e3%82%89%e3%82%93%e3%81%9f%e3%82%93%e2%99%a1%e3%81%82%e3%81%84%e3%81%a9%e3%82%8b%e3%81%b7%e3%82%8d%e3%81%98%e3%81%87%e3%81%8f%e3%81%a8-f893365e/ (公式 X tsuru_ipuro, 200) · https://x.com/tsuru_ipuro (oembed 200) · 공식 X https://x.com/tsuru_ipuro · 공식 사진 https://pbs.twimg.com/profile_images/2104757426327302144/Bqn7hcxb_400x400.jpg. 鶴らんたん♡あいどるぷろじぇくと（2026年10月4日デビュー）。PPP～Princess Pop New Year Party!!～ #10（秋葉原Venus）に出演。 정식 명칭 鶴らんたん♡あいどるぷろじぇくと · 2026-10-04 데뷔. unavatar 429 → 공식 X 아바타 pbs.twimg.com 직접 확인(fxtwitter·teapawt 교차).",
+   "photo": "assets/teams/teccceb1e.webp",
+   "bio": "2026년 10월 4일 데뷔한 아이돌 그룹. 정식 명칭은 츠루란탄♡아이돌 프로젝트. 아키하바라 Venus에서 열리는 PPP ~Princess Pop New Year Party!!~ #10에 출연한다.",
+   "bioJa": "鶴らんたん♡あいどるぷろじぇくと（2026年10月4日デビュー）。PPP～Princess Pop New Year Party!!～ #10（秋葉原Venus）に出演。",
+   "links": {
+    "x": "https://x.com/tsuru_ipuro"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2104757426327302144/Bqn7hcxb_400x400.jpg",
    "nameKo": "츠루란탄"
   },
   {

@@ -44,9 +44,10 @@ NULL_CATEGORY_TEAMS = (
     "アップアップガールズ（プロレス）", "フルーティー♡", "ケセラブルー", "I♡DEVIL", "奏音コレクト",
     "KIMIDOKU", "るみのん°", "SNiPER", "Bybe物語", "G.O.A.T.",
 )
+# 2026-12-30 라운드17 스캔에서 ENKA GIRLS REVOLUTION · スタープラネットアイドルアカデミー · Alice girl'sＦ4 는
+# 공식 X 확인으로 high 승격 → 프로필 신설(라운드17). 남은 medium·hold 만 미반영으로 남긴다.
 MEDIUM_HOLD_NOT_REFLECTED = (
-    "ENKA GIRLS REVOLUTION", "カレンちゃん生誕バンド", "月菜", "スタープラネットアイドルアカデミー",
-    "MADAMADA", "MyM", "Alice girl'sＦ4",
+    "カレンちゃん生誕バンド", "月菜", "MADAMADA", "MyM",
 )
 
 
@@ -348,14 +349,15 @@ class Round15CoverageTests(unittest.TestCase):
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드15 병합 후(기준 origin/main 4c4e7797 자동싱크 뒤) 3,269 / 3,752 = 87.13% · 빈 idol 483 · 팀 5,123.
         # 라운드16 병합 후(기준 origin/main ae3a2ad3): 3,286 / 3,744 = 87.77% · 빈 idol 458 · 팀 5,122 · artist 1,317 · 프로필 2,361.
+        # 라운드17 병합 후(기준 origin/main 247fb7a8): 3,331 / 3,736 = 89.16% · 빈 idol 405 · 팀 5,122 · artist 1,325 · 프로필 2,395.
         self.assertEqual(len(teams), 5122)
-        self.assertEqual(len(idol_teams), 3744)
-        self.assertEqual(len(covered), 3286)
-        self.assertEqual(round(pct, 2), 87.77)
-        self.assertEqual(len(idol_teams) - len(covered), 458)
-        self.assertEqual(c["target_type"].get("artist", 0), 1317)
+        self.assertEqual(len(idol_teams), 3736)
+        self.assertEqual(len(covered), 3331)
+        self.assertEqual(round(pct, 2), 89.16)
+        self.assertEqual(len(idol_teams) - len(covered), 405)
+        self.assertEqual(c["target_type"].get("artist", 0), 1325)
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(len(self.prof_doc["teams"]), 2361)
+        self.assertEqual(len(self.prof_doc["teams"]), 2395)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

@@ -236,6 +236,8 @@ class Round5DataRegressionTests(unittest.TestCase):
             # 2026-12-30 라운드13 승격 4건 — round5 hold 목록에 있던 이름 4건을 스캔 대조(표기 변형 uijn→uijin ·
             #  멤버명(그룹명) 天ヶ瀬なつ·水浦愛心·本田ほのか(深月フユ)→Mi'Line Hearts)로 수동 별칭(TEAM_ALIASES) 승격.
             "uijn", "天ヶ瀬なつ", "水浦愛心", "本田ほのか(深月フユ)",
+            # 2026-12-30 라운드17 — おやまLove it♡ 프로필 신설로 라운드13 예약 별칭 중 hold 목록에 있던 Nana(おやまLove it♡)가 연결됐다.
+            "Nana(おやまLove it♡)",
         ])
         # 2026-12-30 자정 롤오버 — 승격 별칭 중 라인업 공연이 지나간 이름(葉月(色彩RECORDS大阪/82回目の終身刑)·半澤みよこ·南歩唯)은
         # 별칭 행이 팀 DB에서 빠진다. 별칭 정의(정본 프로필 aliases)는 그대로 남아 다시 라인업에 나오면 자동 연결된다.

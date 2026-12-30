@@ -1,0 +1,421 @@
+"""오시스테 라운드17 스캔 병합(2026-12-30) 회귀 테스트.
+
+- 비아이돌 high 8팀 → artist (target_type·category, artist+underground 금지 가드)
+- 별칭 high 4건 → TEAM_ALIASES + 정본 프로필 aliases (NOVEL→NØVEL 등)
+- 신규 프로필 high 34팀 — 공식 사진 31장(300×300 VP8 webp) · 초등학생 보호 3팀 사진 빈칸 · 혼합 1팀 privacyNotice
+  · 17팀 unavatar.io/x 공식 X 아바타 · 14팀 pbs.twimg.com 공식 X 아바타(unavatar 429 대체, HTTP 200)
+  · 34팀 모두 memberProfiles(개인 X·사진) 없음 · members 는 泡沫Lyrics(6)·曇りのち、(3)만
+- 커버리지 3,331 / 3,736 = 89.16% (빈 idol 405) · 팀 5,122 · 프로필 2,395
+  · 라운드13 예약 별칭 7건(おやまLove it♡·Alice girl'sＦ4 멤버명)도 프로필 신설로 연결(+7)
+- 보호: 과거 스냅샷 2026-12-28.json·2026-12-30.json 무변경 · 天神娘·BABY HEART·EBiDAN NEXT·ハロプロ研修生 설정 무변경 ·
+  9時間1500円 0건 · Atelier Palette 21명 유지
+
+표준 라이브러리만 쓴다(네트워크 없음).
+"""
+import hashlib
+import json
+import sys
+import unittest
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_idol_stay as idol  # noqa: E402
+from idol_ja_ko import has_ja, has_ko  # noqa: E402
+
+NORM = idol._norm_name
+
+NONIDOL = (
+    "ELBRUNCH", "マエノミドリ", "ILL-800", "HOMEY", "銀ゲンタ", "RHYME CHOP", "白羽-Kiyoha-", "Levii",
+)
+ALIASES = (
+    ("NOVEL", "NØVEL"),
+    ("ぴゅあふるすくりーむ(ノースサウンド新グループ候補生)", "ぴゅあふるすくりーむ"),
+    ("メンバー募集卍(バカは死ぬまでなおらない。)", "バカは死ぬまでなおらない。"),
+    ("SYUKASYUN BAND", "新章 大阪☆春夏秋冬"),
+)
+
+NEWPROF = (
+    "泡沫Lyrics", "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
+    "おやまLove it♡", "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる",
+    "曇りのち、", "ベイビーウルフ", "ルルメリー", "四葉あみ", "LUMiNOX", "Rainbow_Moon",
+    "Alice girl'sＦ4", "AiR", "BISCODE", "ENKA GIRLS REVOLUTION", "Hug Blue Gau", "Picotte",
+    "S.B.Q.アイドル部", "Tialiss", "もんしゅしゅ", "カレーガールズ", "スタープラネットアイドルアカデミー",
+    "マドロミ・サイドエフェクト", "HEROINES SCHOOL C", "鶴らんたん", "文瀬朱",
+)
+UNV_PHOTO = (
+    "泡沫Lyrics", "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
+    "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる", "曇りのち、",
+    "ベイビーウルフ", "ルルメリー", "四葉あみ", "S.B.Q.アイドル部",
+)
+PBS_PHOTO = (
+    "LUMiNOX", "Rainbow_Moon", "AiR", "BISCODE", "ENKA GIRLS REVOLUTION", "Hug Blue Gau", "Tialiss",
+    "もんしゅしゅ", "カレーガールズ", "スタープラネットアイドルアカデミー", "マドロミ・サイドエフェクト",
+    "HEROINES SCHOOL C", "鶴らんたん", "文瀬朱",
+)
+MINOR_TEAMS = ("おやまLove it♡", "Alice girl'sＦ4", "Picotte")
+MIXED_TEAM = "スタープラネットアイドルアカデミー"
+BLANK_PHOTO = MINOR_TEAMS
+PT_JA = "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。"
+PT_KO = "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+RESERVED7 = {
+    "七星あいん(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "桃羽すず(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "空条あかり(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "紫音 りせ(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "Nana(おやまLove it♡)": "おやまLove it♡",
+    "Rintan(おやまLove it♡)": "おやまLove it♡",
+    "こっちゃん&あーちゃん(おやまLove it♡)": "おやまLove it♡",
+}
+MEDIUM_NOT_REFLECTED = (
+    "TOP MODEL SCHOOL", "ノーミスガールズ", "はーと♡ぶらっつ", "れべるあっぷ", "Re:ARIA", "TNP",
+    "柊木あずみ", "月菜", "もふる×クロス大阪", "Lumi Proma", "センゼロランカー", "TEARS",
+    "ばっちりすfrom 夏目坂46 （早稲田大学）", "せちかえ", "フェアリーブーケ",
+)
+SNAPSHOT_SHA256 = {
+    "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
+    "2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+}
+
+
+@lru_cache(maxsize=1)
+def _load_cached():
+    prof_doc = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+    teams_doc = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))
+    mf = json.loads((ROOT / "data" / "idol_member_followers.json").read_text(encoding="utf-8"))
+    planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))["events"]
+    portal = json.loads((ROOT / "data" / "idol_portal_events.json").read_text(encoding="utf-8"))["events"]
+    pby = {NORM(p["name"]): p for p in prof_doc["teams"]}
+    tby = {}
+    for t in teams_doc["teams"]:
+        tby.setdefault(NORM(t["name"]), t)
+    return prof_doc, teams_doc, mf, planner, portal, pby, tby
+
+
+DATA_ATTRS = ("prof_doc", "teams_doc", "mf", "planner", "portal", "pby", "tby")
+
+
+def _drop(cls):
+    for k in DATA_ATTRS:
+        if k in cls.__dict__:
+            setattr(cls, k, None)
+    _load_cached.cache_clear()
+
+
+class Round17NonIdolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (cls.prof_doc, cls.teams_doc, cls.mf, cls.planner, cls.portal,
+         cls.pby, cls.tby) = _load_cached()
+
+    @classmethod
+    def tearDownClass(cls):
+        _drop(cls)
+
+    def test_non_idol_artist_8(self):
+        self.assertEqual(len(NONIDOL), 8)
+        self.assertEqual(len({NORM(n) for n in NONIDOL}), 8)
+        self.assertEqual(tuple(idol.ROUND17_NON_IDOL_ARTIST), NONIDOL)
+        for n in NONIDOL:
+            k = NORM(n)
+            self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)
+            self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(k), "artist", n)
+            row = self.tby.get(k)
+            self.assertIsNotNone(row, n)
+            self.assertEqual(row.get("target_type"), "artist", n)
+            self.assertEqual(row.get("category"), "artist", n)
+            self.assertIsNone(row.get("aliasOf"), n)
+
+    def test_artist_character_never_underground(self):
+        bad = [(t["name"], t.get("target_type"), t.get("category")) for t in self.teams_doc["teams"]
+               if str(t.get("target_type") or "").lower() in ("artist", "character")
+               and t.get("category") == "underground" and t["name"] != "中島健人"]
+        self.assertEqual(bad, [])
+
+    def test_no_ranking_overlap(self):
+        rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
+        rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
+        rank_member_names = {NORM(m["name"]) for m in self.mf["members"] if m.get("name")}
+        nn = {NORM(n) for n in NONIDOL + tuple(a for a, _ in ALIASES) + NEWPROF}
+        self.assertEqual(nn & rank_teams, set())
+        self.assertEqual(nn & rank_member_teams, set())
+        self.assertEqual(nn & rank_member_names, set())
+
+    def test_medium_hold_not_reflected(self):
+        # medium/hold 는 이번에도 반영하지 않는다 — 프로필 없음 · artist 전환 없음.
+        for n in MEDIUM_NOT_REFLECTED:
+            self.assertIsNone(self.pby.get(NORM(n)), n)
+            self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(NORM(n)), "artist", n)
+            row = self.tby.get(NORM(n))
+            if row is not None:
+                self.assertNotEqual(row.get("target_type"), "artist", n)
+
+
+class Round17AliasTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (cls.prof_doc, cls.teams_doc, cls.mf, cls.planner, cls.portal,
+         cls.pby, cls.tby) = _load_cached()
+
+    @classmethod
+    def tearDownClass(cls):
+        _drop(cls)
+
+    def test_alias_high_4(self):
+        self.assertEqual(len(ALIASES), 4)
+        for alias, canon in ALIASES:
+            self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
+            row = self.tby.get(NORM(alias))
+            self.assertIsNotNone(row, alias)
+            self.assertEqual(row.get("aliasOf"), canon, alias)
+            self.assertIsNone(row.get("photo"), alias)
+            cp = self.pby.get(NORM(canon))
+            self.assertIsNotNone(cp, canon)
+            self.assertIn(alias, cp.get("aliases") or [], alias)
+            self.assertEqual((cp.get("aliases") or []).count(alias), 1, alias)
+
+    def test_reserved_aliases_7_now_linked(self):
+        # 라운드13 정리용 예약 7건 — 라운드17에서 おやまLove it♡ · Alice girl'sＦ4 프로필 신설로 연결.
+        for alias, canon in RESERVED7.items():
+            row = self.tby.get(NORM(alias))
+            self.assertIsNotNone(row, alias)
+            self.assertEqual(row.get("aliasOf"), canon, alias)
+            cp = self.pby.get(NORM(canon))
+            self.assertIsNotNone(cp, canon)
+            self.assertIn(alias, cp.get("aliases") or [], alias)
+        # 초등학생 보호 팀의 별칭 행에도 보호 필드가 복사된다
+        for alias, canon in RESERVED7.items():
+            row = self.tby.get(NORM(alias))
+            self.assertIs(row.get("hidePhotosAndMemberX"), True, alias)
+            self.assertIs(row.get("excludeFromPromotion"), True, alias)
+            self.assertIs(row.get("excludeFromRanking"), True, alias)
+            self.assertEqual((row.get("privacyNotice") or {}).get("ja"), PT_JA, alias)
+
+
+class Round17NewProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (cls.prof_doc, cls.teams_doc, cls.mf, cls.planner, cls.portal,
+         cls.pby, cls.tby) = _load_cached()
+
+    @classmethod
+    def tearDownClass(cls):
+        _drop(cls)
+
+    def test_34_profiles_rows(self):
+        self.assertEqual(len(NEWPROF), 34)
+        self.assertEqual(len({NORM(n) for n in NEWPROF}), 34)
+        self.assertEqual(len(UNV_PHOTO), 17)
+        self.assertEqual(len(PBS_PHOTO), 14)
+        self.assertEqual(set(UNV_PHOTO) | set(PBS_PHOTO) | set(BLANK_PHOTO), set(NEWPROF))
+        for name in NEWPROF:
+            p = self.pby.get(NORM(name))
+            self.assertIsNotNone(p, name)
+            self.assertEqual(p.get("target_type"), "idol", name)
+            self.assertEqual(p.get("category"), "underground", name)
+            self.assertTrue(p.get("bio"), name)
+            self.assertTrue(p.get("bioJa"), name)
+            self.assertTrue(p.get("evidence"), name)
+            row = self.tby.get(NORM(name))
+            self.assertIsNotNone(row, name)
+            self.assertEqual(row.get("target_type"), "idol", name)
+            self.assertEqual(row.get("category"), "underground", name)
+            self.assertIsNone(row.get("aliasOf"), name)
+            links = p.get("links") or {}
+            self.assertEqual(row.get("links"), links, name)
+            self.assertTrue(links.get("x", "").startswith("https://x.com/"), name)
+            for url in links.values():
+                self.assertTrue(str(url).startswith("https://"), (name, url))
+
+    def test_photo_present_for_31(self):
+        photos = []
+        for name in NEWPROF:
+            p = self.pby[NORM(name)]
+            if name in BLANK_PHOTO:
+                self.assertNotIn("photo", p, name)
+                self.assertNotIn("photoSource", p, name)
+                self.assertNotIn("photoSourceUrl", p, name)
+                row = self.tby[NORM(name)]
+                self.assertNotIn("photo", row, name)
+                continue
+            self.assertTrue(str(p.get("photo") or "").startswith("assets/teams/"), name)
+            self.assertEqual(self.tby[NORM(name)].get("photo"), p.get("photo"), name)
+            fp = ROOT / p["photo"]
+            self.assertTrue(fp.is_file() and fp.stat().st_size > 1000, name)
+            raw = fp.read_bytes()
+            self.assertEqual(raw[:4], b"RIFF", name)
+            self.assertEqual(raw[8:12], b"WEBP", name)
+            self.assertEqual(raw[12:16], b"VP8 ", name)
+            self.assertEqual(int.from_bytes(raw[26:28], "little"), 300, name)
+            self.assertEqual(int.from_bytes(raw[28:30], "little"), 300, name)
+            photos.append(p["photo"])
+        self.assertEqual(len(photos), 31)
+        self.assertEqual(len(set(photos)), 31)
+
+    def test_photo_sources(self):
+        for name in UNV_PHOTO:
+            p = self.pby[NORM(name)]
+            self.assertEqual(p.get("photoSource"), "official_x_avatar", name)
+            handle = p["links"]["x"].rstrip("/").split("/")[-1]
+            self.assertEqual(p.get("photoSourceUrl"), "https://unavatar.io/x/" + handle, name)
+        for name in PBS_PHOTO:
+            p = self.pby[NORM(name)]
+            self.assertEqual(p.get("photoSource"), "official_x_avatar", name)
+            self.assertTrue(str(p.get("photoSourceUrl")).startswith("https://pbs.twimg.com/profile_images/"), name)
+
+    def test_minor_protection_3_teams(self):
+        for name in MINOR_TEAMS:
+            p = self.pby[NORM(name)]
+            row = self.tby[NORM(name)]
+            for rec in (p, row):
+                self.assertIs(rec.get("hidePhotosAndMemberX"), True, name)
+                self.assertIs(rec.get("excludeFromPromotion"), True, name)
+                self.assertIs(rec.get("excludeFromRanking"), True, name)
+                self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_JA, name)
+                self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_KO, name)
+                self.assertNotIn("photo", rec, name)
+                self.assertFalse(rec.get("memberProfiles"), name)
+                self.assertFalse(rec.get("members"), name)
+
+    def test_mixed_team_privacy_notice_keeps_team_photo(self):
+        p = self.pby[NORM(MIXED_TEAM)]
+        row = self.tby[NORM(MIXED_TEAM)]
+        for rec in (p, row):
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_JA)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_KO)
+            self.assertIsNot(rec.get("hidePhotosAndMemberX"), True)
+            self.assertIsNot(rec.get("excludeFromPromotion"), True)
+            self.assertIsNot(rec.get("excludeFromRanking"), True)
+            self.assertIn("photo", rec)
+            self.assertFalse(rec.get("memberProfiles"))
+
+    def test_members_only_two_teams(self):
+        for name, members in {
+            "泡沫Lyrics": ["ひばりのあまら", "一ノ瀬ゆい", "奏乃依まや", "心ノ音かな", "結城ゆうか", "風愛ことり"],
+            "曇りのち、": ["おと", "かい", "みりん"],
+        }.items():
+            p = self.pby[NORM(name)]
+            self.assertEqual(p.get("members"), members, name)
+            self.assertEqual(p.get("memberCount"), len(members), name)
+            self.assertEqual(self.tby[NORM(name)].get("members"), members, name)
+        for name in NEWPROF:
+            if name in ("泡沫Lyrics", "曇りのち、", MIXED_TEAM):
+                continue
+            p = self.pby[NORM(name)]
+            self.assertFalse(p.get("members"), name)
+            self.assertFalse(p.get("memberProfiles"), name)
+            self.assertIsNone(self.tby[NORM(name)].get("memberProfiles"), name)
+
+    def test_profile_language_purity(self):
+        for name in NEWPROF:
+            p = self.pby[NORM(name)]
+            self.assertFalse(has_ja(p.get("bio", "")), (name, "bio"))
+            self.assertFalse(has_ko(p.get("bioJa", "")), (name, "bioJa"))
+            for x in p.get("members") or []:
+                self.assertFalse(has_ko(x), (name, x))
+
+    def test_links_and_base(self):
+        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("links"),
+                         {"x": "https://x.com/utakatalyrics", "official": "https://utakata.net/"})
+        self.assertEqual(self.tby[NORM("曇りのち、")].get("links"),
+                         {"x": "https://x.com/Kumorinochi2024", "link": "https://lit.link/kmrnc_official"})
+        self.assertEqual(self.tby[NORM("BISCODE")].get("links"),
+                         {"x": "https://x.com/BISCODE_idol", "link": "https://lit.link/biscode_idol"})
+        self.assertEqual(self.tby[NORM("ENKA GIRLS REVOLUTION")].get("links"),
+                         {"x": "https://x.com/Enkagirls2", "official": "https://enka-girls.jp/"})
+        self.assertEqual(self.tby[NORM("Hug Blue Gau")].get("links"),
+                         {"x": "https://x.com/HugBlueGau", "official": "https://hug-blue-gau.bitfan.id/"})
+        self.assertEqual(self.tby[NORM("HEROINES SCHOOL C")].get("links"),
+                         {"x": "https://x.com/Heroineschool", "official": "https://myanai.wixsite.com/heroinesschool"})
+        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("base"), "東京")
+        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("baseKo"), "도쿄")
+        self.assertEqual(self.tby[NORM("NEW♡ME (大阪経済大学)")].get("base"), "大阪")
+        self.assertEqual(self.tby[NORM("おやまLove it♡")].get("base"), "栃木")
+        self.assertEqual(self.tby[NORM("おやまLove it♡")].get("baseKo"), "도치기")
+        self.assertIsNone(self.tby[NORM("AiR")].get("base"))
+        # 프로필 JSON 에 'twitter.com/' 문자열 0 (x.com 으로 정규화 — test_oshiste_ranking 가드).
+        self.assertNotIn("twitter.com/", (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
+
+    def test_profile_one_team_per_line(self):
+        text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
+        rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
+        self.assertEqual(len(rows), 2395)
+
+
+class Round17CoverageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (cls.prof_doc, cls.teams_doc, cls.mf, cls.planner, cls.portal,
+         cls.pby, cls.tby) = _load_cached()
+
+    @classmethod
+    def tearDownClass(cls):
+        _drop(cls)
+
+    def test_idol_coverage_round17(self):
+        teams = self.teams_doc["teams"]
+        c = self.teams_doc["counts"]
+        self.assertEqual(c["teams"], len(teams))
+        self.assertEqual(c["target_type"].get("idol", 0), sum(1 for t in teams if t.get("target_type") == "idol"))
+        idol_teams = [t for t in teams if t.get("target_type") == "idol"]
+        covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
+        pct = round(len(covered) / len(idol_teams) * 100, 2)
+        # 라운드17 병합 후(기준 origin/main 247fb7a8): 3,331 / 3,736 = 89.16% · 빈 idol 405 · 팀 5,122.
+        self.assertEqual(len(teams), 5122)
+        self.assertEqual(len(idol_teams), 3736)
+        self.assertEqual(len(covered), 3331)
+        self.assertEqual(round(pct, 2), 89.16)
+        self.assertEqual(len(idol_teams) - len(covered), 405)
+        self.assertEqual(c["target_type"].get("artist", 0), 1325)
+        self.assertEqual(c["target_type"].get("character", 0), 61)
+        self.assertEqual(c["category"].get("artist"), 1135)
+        self.assertEqual(c["category"].get("major"), 483)
+        self.assertEqual(len(self.prof_doc["teams"]), 2395)
+        for name in NEWPROF:
+            row = self.tby.get(NORM(name))
+            self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
+        for alias, canon in ALIASES:
+            self.assertTrue(self.tby[NORM(alias)].get("aliasOf"), alias)
+
+    def test_ranking_untouched(self):
+        self.assertEqual(self.mf["counts"]["members"], 6996)
+        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
+                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
+        self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
+
+    def test_protected_items_preserved(self):
+        for fn, exp in SNAPSHOT_SHA256.items():
+            fp = ROOT / "data" / "follower_snapshots" / fn
+            self.assertTrue(fp.is_file(), fn)
+            self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest(), exp, fn)
+        for nm in ("天神娘", "BABY HEART"):
+            p = self.pby.get(NORM(nm))
+            self.assertIsNotNone(p, nm)
+            self.assertIs(p.get("hidePhotosAndMemberX"), True, nm)
+            self.assertIs(p.get("excludeFromPromotion"), True, nm)
+            self.assertIs(p.get("excludeFromRanking"), True, nm)
+            row = self.tby.get(NORM(nm))
+            self.assertIs(row.get("hidePhotosAndMemberX"), True, nm)
+            self.assertIs(row.get("excludeFromPromotion"), True, nm)
+        ebidan = self.pby.get(NORM("EBiDAN NEXT"))
+        self.assertEqual(ebidan.get("category"), "major")
+        self.assertIsNot(ebidan.get("excludeFromRanking"), True)
+        self.assertEqual(sum(1 for m in ebidan.get("memberProfiles") or [] if m.get("excludeFromRanking") is True), 22)
+        hello = self.pby.get(NORM("ハロプロ研修生"))
+        self.assertEqual(hello.get("category"), "major")
+        self.assertIsNot(hello.get("excludeFromRanking"), True)
+        self.assertEqual(sum(1 for m in hello.get("memberProfiles") or [] if m.get("excludeFromRanking") is True), 10)
+        self.assertIn("9時間1500円", idol.EXCLUDED_TEAM_NAMES)
+        self.assertNotIn("9時間1500円", {t["name"] for t in self.teams_doc["teams"]})
+        self.assertIsNone(self.pby.get(NORM("9時間1500円")))
+        ap = self.pby[NORM("Atelier Palette")]
+        self.assertEqual(len(ap.get("members") or []), 21)
+        self.assertEqual(ap.get("memberCount"), 21)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -290,10 +290,12 @@ class NinomiyaArtistTests(_Base):
         # 2026-12-30 라운드16 병합(기준 origin/main ae3a2ad3): 비아이돌 밴드 high 7팀 → artist · 정크 'wish me luck' 제거(−1) ·
         #  신규 프로필 17(ベッド･イン·AEN major) → 팀 5,122 · artist 1,317 · idol 3,744 · character 61 ·
         #  major 483 · artist(category) 1,127 · null 250 그대로.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1317)
-        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3744)
+        # 2026-12-30 라운드17 병합: 비아이돌 high 8팀 → artist · 별칭 4건 · 신규 프로필 34팀 → 팀 5,122 · artist 1,325 · idol 3,736 ·
+        #  major 483 · artist(category) 1,135 · null 250.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1325)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3736)
         self.assertEqual(self.teams_db["counts"]["category"]["major"], 483)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1127)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1135)
 
 
 class TierRankDeltaTests(_Base):
