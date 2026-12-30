@@ -284,3 +284,45 @@ TikTok 배치2 `corrections` 13건 중 핸들이 바뀐 12건을 프로필 원�
 - 프로필 `links.youtube` **1,058 → 1,536팀**(478팀 빈칸만 채움 · 덮어쓰기 0)
 - `data/targets/aimi_missing_youtube.csv` 1,407 → **929행** · Drive 고정 CSV `oshiste_aimi_yt_missing.csv`(`1Olz5xhgEDqabQ_ncAcI4bJSmCT1sxdLs`)도 같은 929행(미보유 최신 명단)으로 갱신
 - 상위 신규 유효: `メノニューイヤー` 369,000 · `豆柴の大群` 141,000 · `仮面女子` 116,000 · `STU48` 97,900 · `ぜんぶ君のせいだ。` 45,100 · `ギガLOVEアップビート` 40,500 · `iMiN!` 28,200 · `マーキュロ` 23,500
+
+## YouTube 아이미 검증 배치4 (2026-12-31 00:40 · `aimi_batch4`)
+
+`아이미`가 Drive 최상위에 새로 올린 **`result_아이미_yt_2026-12-31_all927.json`**(927팀 중 **ok 139** · subscribers 전부 null)을
+**전수 공개 HTML 재조회(hl=ja)로 교차 검증**한 뒤 배치로 병합했다.
+재조회·정제 스크립트는 `/workspace/oshiste-aimi-yt-1231/build_aimi_batch_1231.py`(0크레딧), 배치 파일은 `result_aimi_yt_batch_2026-12-31.json`.
+재생성: `python3 scripts/build_sns_totals.py --yt … --yt-batch2 … --yt-aimi result_aimi_yt_batch_2026-12-30.json --yt-aimi result_aimi_yt_batch_2026-12-31.json --ig … --tt … --tt-batch2 … --write` (`--yt-aimi` 여러 번 지정 = 순서대로 병합)
+
+### 검증 (아이미 ok 139팀 → 재조회)
+
+| 재조회 결과 | 팀 수 | 내용 |
+| --- | ---: | --- |
+| ok | 137 | 채널 실존(HTTP 200) · channelId · channelTitle · 구독자 수 실측(전원 값 있음) |
+| not_found | 1 | `SEVEN4` — 재조회 'このチャンネルは存在しません。' |
+| http_404 | 1 | `NIis` (@niis-official) — 죽은 링크 |
+
+- 아이미 원본 `subscribers` 는 139팀 전부 `null` — 재조회에서 읽은 실측값(137팀)을 썼다.
+- 연령 보호 2팀 **`CHEERFUL` · `メトロポリス`** 는 이번 결과 파일 자체에 없음(927팀에 미포함) → **채택 0 · SNS 합계 YT 미수집 유지**.
+- 기존 `links.youtube` 보유 팀 덮어쓰기 **0건**(139팀 모두 빈칸이었음).
+
+### 정제 (거절 24팀 · 채택 115팀)
+
+| 사유 | 팀 수 | 내용 |
+| --- | ---: | --- |
+| `shared_channel_with_existing_team` | 9 | 기존 팀과 같은 channelId: `大阪24区ガールズ`(新生★大阪24区ガールズ) · `노기자카46 (乃木坂46)`(乃木坂46) · `Charlotte`(シャルロット) · `Hi-Fi GIRLs PROJECT`(F!ORE) · `Hi-Fi GIRLs PROJECT osaka Morpho`(Morpho) · `永久のLovin'Struck（とこらび）`(永久のLovin'Struck) · `MELT THE BULLET`(レミニセンスパレード · Prince-Entertainment 공용) · `逆転ねこぱんちっ！`(君に、胸キュン。) · `世ノ果テデ人形ハ唯晒フ`(표기 변형 ↔ 世ノ果テデ人形ハ唯哂フ。) |
+| `topic_channel` | 5 | YouTube 자동생성 Topic(음악) 채널 — 공식 채널 아님: `ちょこはち`(공식 'ちょこはち'는 약 4.8만) · `原宿眠眠` · `奥津マリリ` · `FORWAN` · `Will Never Stop` |
+| `duplicate_team_variant` | 3 | 표기 변형 동일 팀 — **정본 한쪽만 채택(중복 합산 금지)**: `ぱたんキュン`→`ばたんキュン`(1,670) · `寄絃-Yo2La`→`Yo2La`(304) · `Hi-Fi GIRLs PROJECT osaka Poifull`→`Poifull`(238) |
+| `personal_channel_mismatch` | 2 | `相沢梨紗`(有閑シネマ倶楽部 = 영화 소개 취미 채널, 배치3과 동일 사유) · `何芸娜x何芝蓉`(何芸娜 개인 솔로 채널 @TheUnaHo — 두 사람 합작 아님) |
+| `fan_channel` | 1 | `田中れいな` — 'Channel 017'(13.3만) 설명이 "本物のチャンネルじゃない… only a fan channel" = 팬 채널 |
+| `mismatch_same_name_channel` | 1 | `城田 ゆりあ` — 'じゆりぴ'(404)는 X @jiyuripi · YouTube @user-im6xq2dn1i 의 다른 사람(프로필 X @yurianroll124) |
+| `shared_agency_channel` | 1 | `リットクロス` — KOKO project 채널(研修生 공용, 배치3과 동일) |
+| `not_found` | 1 | `SEVEN4` |
+| `http_404` | 1 | `NIis` |
+
+### 결과
+
+- YouTube 스냅샷 **1,647항목**(base 913 + 배치2 141 + 아이미 배치3 478 + 배치4 115) · 정제 후 **유효 1,032팀** (1,005 → **1,032**, +27 — 랭킹 안 채택 27팀)
+- 합계 배지: `X+YT` 287→305 · `X+YT+TT` 157→161 · `X+YT+IG` 182→185 · `X+YT+IG+TT` 379→381 · `X` 245→227 · `X+IG` 44→41 · `X+TT` 54→50 · `X+IG+TT` 42→40 · `youtubeAndInstagram` 561→566
+- 프로필 `links.youtube` **1,536 → 1,651팀**(115팀 빈칸만 채움 · 덮어쓰기 0) · `data/idol_teams.json` 링크 동기 96팀
+- `data/targets/aimi_missing_youtube.csv` 929 → **814행** · Drive 고정 CSV `oshiste_aimi_yt_missing.csv`(`1Olz5xhgEDqabQ_ncAcI4bJSmCT1sxdLs`)도 814행으로 갱신(원본 스키마 `name,category,x,official,site` · BOM · CRLF 유지)
+- 랭킹 안 신규 유효(상위): `ウメコマチ` 4,000 · `わんふぁす！` 1,740 · `ばたんキュン` 1,670 · `ワガママなラストノート` 1,440 · `空想と妄想とキミの恋した世界。` 1,300 · `ミケネコガールズ` 901 · `幻色シアター` 620
+- 랭킹 밖 신규 유효(상위): `CLASS SEVEN` 50,500 · `JAM HEADS` 37,500 · `ベッド･イン` 37,700 · `まりなす` 68,600 · `ENKA GIRLS REVOLUTION` 6,970

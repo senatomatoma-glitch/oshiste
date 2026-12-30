@@ -162,12 +162,12 @@ class SharedInstagramHandleTests(unittest.TestCase):
         for n in ALL_SHARED_IG_TEAMS:
             self.assertIsNone(by[n]["instagram"], n)
         self.assertEqual(doc["counts"]["instagram"], 647)
-        # 2026-12-30 23:45 아이미 YouTube 검증 배치(478팀 채택) 반영 — YT 748→1,005 (배지 분포 갱신)
-        self.assertEqual(doc["counts"]["youtube"], 1005)
+        # 2026-12-30 23:45 아이미 YouTube 검증 배치3(478팀) → 2026-12-31 00:40 배치4(115팀) 반영 — YT 748→1,005→1,032
+        self.assertEqual(doc["counts"]["youtube"], 1032)
         self.assertEqual(doc["counts"]["tiktok"], 632)
         self.assertEqual(doc["counts"]["badges"], {
-            "X": 245, "X+IG": 44, "X+IG+TT": 42, "X+TT": 54,
-            "X+YT": 287, "X+YT+IG": 182, "X+YT+IG+TT": 379, "X+YT+TT": 157,
+            "X": 227, "X+IG": 41, "X+IG+TT": 40, "X+TT": 50,
+            "X+YT": 305, "X+YT+IG": 185, "X+YT+IG+TT": 381, "X+YT+TT": 161,
         })
         self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1390 - 647)
         ig_rep = report["instagram"]

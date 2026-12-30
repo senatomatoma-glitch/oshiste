@@ -59,6 +59,14 @@ OFFICIAL_NAMES = (
     "田中れいな", "宮田愛萌", "平松可奈子", "福本大晴", "CLASS SEVEN", "まりなす", "SEVEN4", "ピンク・レディー",
 )
 NO_LINK_NAMES = BLANK_PHOTO
+# 2026-12-31 아이미 YouTube 배치4 — 빈 링크였던 라운드19 프로필 5팀에 공개 YouTube 채널이 더해졌다(재조회 실측).
+YT_BATCH4_LINKS = {
+    "村田寛奈": "https://www.youtube.com/channel/UC9Xvkrvbt9J6iAKNmjeOVtQ",
+    "白川愛梨": "https://www.youtube.com/channel/UC_rgA7DRwfFJepl2NKbYi4Q",
+    "一条ゆう": "https://www.youtube.com/@yuuichijo",
+    "雨宮みき": "https://www.youtube.com/@miki_amamiya",
+    "畑美紗起": "https://www.youtube.com/@HataMisaki",
+}
 WIKIMEDIA_PHOTO = "椿野ゆうこ"
 OFFICIAL_SITE_PHOTO = "ピンク・レディー"
 MONODOLL_MEMBERS = ("末原千早里", "井手璃夏")
@@ -227,7 +235,9 @@ class Round19NewProfileTests(unittest.TestCase):
                 self.assertNotIn("x", links, name)
             if name in OFFICIAL_NAMES:
                 self.assertTrue(str(links.get("official", "")).startswith("https://"), name)
-            if name in NO_LINK_NAMES:
+            if name in YT_BATCH4_LINKS:
+                self.assertEqual(links, {"youtube": YT_BATCH4_LINKS[name]}, name)
+            elif name in NO_LINK_NAMES:
                 self.assertEqual(links, {}, name)
             row = self.tby.get(NORM(name))
             self.assertIsNotNone(row, name)

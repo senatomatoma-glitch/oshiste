@@ -826,7 +826,7 @@ def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
 
 
 def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
-          tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None):
+          tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None, yt_aimi_docs=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
     yt_merged = yt_doc
@@ -836,11 +836,42 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
     if yt_batch2_doc is not None:
         merged_yt_items, yt_applied, yt_merge_info = merge_youtube_docs(yt_doc, yt_batch2_doc)
         yt_items = merged_yt_items
+    yt_aimi_docs = list(yt_aimi_docs or [])
+    if not yt_aimi_docs and yt_aimi_doc is not None:
+        yt_aimi_docs = [yt_aimi_doc]
     yt_aimi_info = None
-    if yt_aimi_doc is not None:
-        yt_aimi_added, _yt_aimi_skipped, yt_aimi_info = merge_aimi_youtube(yt_items, yt_aimi_doc)
-        yt_items = yt_items + yt_aimi_added
-    if yt_batch2_doc is not None or yt_aimi_doc is not None:
+    yt_aimi_batches = []
+    yt_aimi_agg = None
+    if yt_aimi_docs:
+        added_total, skipped_total = 0, 0
+        counts_total, rejected_all, isolated_all = {}, [], []
+        aimi_files = source_files.get("youtube_aimi_files") or []
+        for bi, bdoc in enumerate(yt_aimi_docs):
+            yt_aimi_added, _yt_aimi_skipped, _binfo = merge_aimi_youtube(yt_items, bdoc)
+            yt_items = yt_items + yt_aimi_added
+            added_total += _binfo["rows"]
+            skipped_total += _binfo["skipped_existing"]
+            for k, v in ((bdoc or {}).get("counts") or {}).items():
+                counts_total[k] = counts_total.get(k, 0) + v
+            rejected_all += list((bdoc or {}).get("rejected") or [])
+            isolated_all += list((bdoc or {}).get("review_isolated") or [])
+            yt_aimi_batches.append({
+                "batch": (bdoc or {}).get("batch"),
+                "file": (aimi_files[bi] if bi < len(aimi_files) else None) or source_files.get("youtube_aimi"),
+                "collectedAt": (bdoc or {}).get("collectedAt"),
+                "verifiedAt": (bdoc or {}).get("verifiedAt"),
+                "source": (bdoc or {}).get("source"),
+                "rows": _binfo["rows"],
+                "skipped_existing": _binfo["skipped_existing"],
+                "counts": (bdoc or {}).get("counts") or {},
+                "rejected_count": len((bdoc or {}).get("rejected") or []),
+                "review_isolated_count": len((bdoc or {}).get("review_isolated") or []),
+            })
+        yt_aimi_info = {"rows": added_total, "skipped_existing": skipped_total}
+        yt_aimi_agg = {"counts": dict(sorted(counts_total.items())), "rejected": rejected_all,
+                       "review_isolated": isolated_all}
+        yt_aimi_last = yt_aimi_docs[-1] or {}
+    if yt_batch2_doc is not None or yt_aimi_docs:
         yt_merged = {
             "platform": "youtube",
             "collectedAt": (yt_batch2_doc or {}).get("collectedAt") or yt_doc.get("collectedAt"),
@@ -856,14 +887,15 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
         yt_report["aimi"] = {
             "rows": yt_aimi_info["rows"],
             "skipped_existing": yt_aimi_info["skipped_existing"],
-            "counts": (yt_aimi_doc or {}).get("counts") or {},
-            "rejected": (yt_aimi_doc or {}).get("rejected") or [],
-            "review_isolated": (yt_aimi_doc or {}).get("review_isolated") or [],
+            "counts": yt_aimi_agg["counts"],
+            "rejected": yt_aimi_agg["rejected"],
+            "review_isolated": yt_aimi_agg["review_isolated"],
+            "batches": yt_aimi_batches,
             "meta": {
-                "file": source_files.get("youtube_aimi"),
-                "collectedAt": (yt_aimi_doc or {}).get("collectedAt"),
-                "verifiedAt": (yt_aimi_doc or {}).get("verifiedAt"),
-                "source": (yt_aimi_doc or {}).get("source"),
+                "file": yt_aimi_batches[-1]["file"] if yt_aimi_batches else source_files.get("youtube_aimi"),
+                "collectedAt": yt_aimi_last.get("collectedAt"),
+                "verifiedAt": yt_aimi_last.get("verifiedAt"),
+                "source": yt_aimi_last.get("source"),
             },
         }
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
@@ -958,12 +990,14 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "newTeamRows": (yt_merge_info or {}).get("new_team_rows"),
             "correctionsApplied": (yt_merge_info or {}).get("corrections_applied"),
         }
-    if yt_aimi_doc is not None:
+    if yt_aimi_docs:
         yt_source["aimi"] = {
-            "file": source_files.get("youtube_aimi") or "result_aimi_yt_batch_2026-12-30.json",
-            "collectedAt": yt_aimi_doc.get("collectedAt"),
-            "verifiedAt": yt_aimi_doc.get("verifiedAt"),
+            "file": yt_aimi_batches[-1]["file"] or "result_aimi_yt_batch_2026-12-30.json",
+            "collectedAt": yt_aimi_last.get("collectedAt"),
+            "verifiedAt": yt_aimi_last.get("verifiedAt"),
             "rows": (yt_aimi_info or {}).get("rows"),
+            "batches": [{"batch": b["batch"], "file": b["file"], "collectedAt": b["collectedAt"],
+                         "rows": b["rows"]} for b in yt_aimi_batches],
         }
     tt_source = {"status": "uncollected"}
     if tt_report is not None:
@@ -1059,8 +1093,8 @@ def main(argv=None):
     ap.add_argument("--yt", required=True, help="YouTube 결과 JSON 경로")
     ap.add_argument("--yt-batch2", default=None,
                     help="YouTube 배치2 결과 JSON(신규 141팀 items + 오기 수정 corrections) — --yt 와 함께 병합")
-    ap.add_argument("--yt-aimi", default=None,
-                    help="아이미 YouTube 검증 배치 JSON(aimi_batch3 — HTTP 재조회·교차 검증 통과분 items) — --yt·--yt-batch2 와 함께 병합")
+    ap.add_argument("--yt-aimi", action="append", default=None,
+                    help="아이미 YouTube 검증 배치 JSON(aimi_batch3·batch4 … — HTTP 재조회·교차 검증 통과분 items) — --yt·--yt-batch2 와 함께 병합. 여러 번 지정하면 순서대로 합친다")
     ap.add_argument("--ig", required=True, help="Instagram 결과 JSON 경로")
     ap.add_argument("--tt", default=None, help="TikTok 결과 JSON 경로(없으면 TikTok 은 전 팀 미수집)")
     ap.add_argument("--tt-batch2", default=None,
@@ -1076,7 +1110,7 @@ def main(argv=None):
 
     yt_doc = load_json(args.yt)
     yt_batch2_doc = load_json(args.yt_batch2) if args.yt_batch2 else None
-    yt_aimi_doc = load_json(args.yt_aimi) if args.yt_aimi else None
+    yt_aimi_docs = [load_json(p) for p in (args.yt_aimi or [])]
     ig_doc = load_json(args.ig)
     tt_doc = load_json(args.tt) if args.tt else None
     tt_batch2_doc = load_json(args.tt_batch2) if args.tt_batch2 else None
@@ -1087,14 +1121,15 @@ def main(argv=None):
     if args.yt_batch2:
         source_files["youtube_batch2"] = os.path.basename(args.yt_batch2)
     if args.yt_aimi:
-        source_files["youtube_aimi"] = os.path.basename(args.yt_aimi)
+        source_files["youtube_aimi"] = os.path.basename(args.yt_aimi[-1])
+        source_files["youtube_aimi_files"] = [os.path.basename(p) for p in args.yt_aimi]
     if args.tt:
         source_files["tiktok"] = os.path.basename(args.tt)
     if args.tt_batch2:
         source_files["tiktok_batch2"] = os.path.basename(args.tt_batch2)
     doc, report = build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc,
                         source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc,
-                        yt_batch2_doc=yt_batch2_doc, yt_aimi_doc=yt_aimi_doc)
+                        yt_batch2_doc=yt_batch2_doc, yt_aimi_docs=yt_aimi_docs)
     counts = doc["counts"]
     print("teams=%d · youtube=%d · instagram=%d · tiktok=%d · both=%d · badges=%s" % (
         counts["teams"], counts["youtube"], counts["instagram"], counts["tiktok"], counts["youtubeAndInstagram"],

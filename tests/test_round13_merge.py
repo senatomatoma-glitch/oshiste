@@ -218,10 +218,11 @@ class Round13NewProfileTests(unittest.TestCase):
         self.assertEqual(p.get("memberCount"), 4)
         self.assertEqual(p.get("members"), ["野澤美穂", "明石紬希", "月城遥華", "藤波マリン"])
         self.assertNotIn("茉広めぐみ", p["members"])
-        # FILME+ — 해산(2026-11-10) · 공식 X 계정 삭제 → 사진·링크 없이 5명
+        # FILME+ — 해산(2026-11-10) · 공식 X 계정 삭제 → 사진·X·사이트 없이 5명.
+        # 2026-12-31 아이미 YouTube 배치4로 공개 채널(@filmeplus0 · 285명)만 더해졌다.
         p = self.pby[NORM("FILME+")]
         self.assertEqual(p.get("memberCount"), 5)
-        self.assertFalse(p.get("links"))
+        self.assertEqual(p.get("links"), {"youtube": "https://www.youtube.com/@filmeplus0"})
         self.assertIsNone(p.get("photo"))
         # 공식 X 자기소개로 확인한 KingsCreate 멤버 수·성별
         self.assertEqual(self.pby[NORM("Primera")].get("memberCount"), 4)

@@ -292,9 +292,10 @@ class Round16NewProfileTests(unittest.TestCase):
                          {"x": "https://x.com/Quinaria05", "official": "https://quin-aria.com/"})
         self.assertEqual(self.tby[NORM("AEN")].get("links"),
                          {"x": "https://x.com/AEN_offcl", "official": "https://aen-official.jp/"})
-        # 공식 사이트가 http 뿐인 NSLE · 위키/티켓 페이지만 있는 a-plan。 는 X 링크만(공식 사이트 없음).
-        for n in ("Not Secured,Loose Ends", "a-plan。"):
-            self.assertEqual(list(self.tby[NORM(n)].get("links") or {}), ["x"], n)
+        # 공식 사이트가 http 뿐인 NSLE · 위키/티켓 페이지만 있는 a-plan。 는 공식 사이트 없음.
+        # 2026-12-31 아이미 YouTube 배치4로 NSLE 에만 youtube 가 더해졌다(@NotSecuredLooseEnds 채널 · 7,990명).
+        self.assertEqual(list(self.tby[NORM("Not Secured,Loose Ends")].get("links") or {}), ["x", "youtube"])
+        self.assertEqual(list(self.tby[NORM("a-plan。")].get("links") or {}), ["x"])
         # ミライノカケラ 는 2026-12-30 SNS 링크 발굴로 tiktok 이 더해졌고, 공식 사이트는 여전히 없다.
         mirai_links = self.tby[NORM("ミライノカケラ")].get("links") or {}
         self.assertEqual(mirai_links.get("x"), "https://x.com/MirainoKakeraJP")
