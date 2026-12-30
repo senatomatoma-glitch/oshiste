@@ -246,8 +246,14 @@ class Round15NewProfileTests(unittest.TestCase):
             row = self.tby[NORM(name)]
             self.assertEqual(row.get("members"), NEWPROF_MEMBERS[name], name)
             self.assertIsNone(row.get("memberProfiles"), name)
-        self.assertEqual(self.tby[NORM("ROIROM")].get("links"), {"x": "https://x.com/roirom_official", "official": "https://roirom.com/"})
-        self.assertEqual(self.tby[NORM("VIBY")].get("links"), {"x": "https://x.com/Official_VIBY", "official": "https://viby-official.com/"})
+        # 2026-12-30 SNS 링크 발굴로 youtube·instagram·tiktok 이 뒤에 더해졌다 — 라운드15 가 만든 x·official 은 그대로.
+        roirom_links = self.tby[NORM("ROIROM")].get("links") or {}
+        self.assertEqual(roirom_links.get("x"), "https://x.com/roirom_official")
+        self.assertEqual(roirom_links.get("official"), "https://roirom.com/")
+        self.assertEqual(roirom_links.get("youtube"), "https://www.youtube.com/@ROIROM_Official")
+        viby_links = self.tby[NORM("VIBY")].get("links") or {}
+        self.assertEqual(viby_links.get("x"), "https://x.com/Official_VIBY")
+        self.assertEqual(viby_links.get("official"), "https://viby-official.com/")
         for name in ("HEROINES SCHOOL A2", "HEROINES SCHOOL A3", "HEROINES SCHOOL B1"):
             self.assertEqual(self.tby[NORM(name)].get("links"), {"x": "https://x.com/Heroineschool", "official": "https://timetr.ee/p/heroineschool"}, name)
 
@@ -357,7 +363,7 @@ class Round15CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)
+        self.assertEqual(c["target_type"].get("artist", 0), 1340)  # 2026-12-30 자동싱크 뒤 1,340
         self.assertEqual(c["target_type"].get("character", 0), 61)
         self.assertEqual(len(self.prof_doc["teams"]), 2410)
         for name in NEWPROF:

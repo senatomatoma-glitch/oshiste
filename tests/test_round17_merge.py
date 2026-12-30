@@ -320,18 +320,23 @@ class Round17NewProfileTests(unittest.TestCase):
                 self.assertFalse(has_ko(x), (name, x))
 
     def test_links_and_base(self):
-        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("links"),
-                         {"x": "https://x.com/utakatalyrics", "official": "https://utakata.net/"})
-        self.assertEqual(self.tby[NORM("曇りのち、")].get("links"),
-                         {"x": "https://x.com/Kumorinochi2024", "link": "https://lit.link/kmrnc_official"})
-        self.assertEqual(self.tby[NORM("BISCODE")].get("links"),
-                         {"x": "https://x.com/BISCODE_idol", "link": "https://lit.link/biscode_idol"})
-        self.assertEqual(self.tby[NORM("ENKA GIRLS REVOLUTION")].get("links"),
-                         {"x": "https://x.com/Enkagirls2", "official": "https://enka-girls.jp/"})
-        self.assertEqual(self.tby[NORM("Hug Blue Gau")].get("links"),
-                         {"x": "https://x.com/HugBlueGau", "official": "https://hug-blue-gau.bitfan.id/"})
-        self.assertEqual(self.tby[NORM("HEROINES SCHOOL C")].get("links"),
-                         {"x": "https://x.com/Heroineschool", "official": "https://myanai.wixsite.com/heroinesschool"})
+        # 2026-12-30 SNS 링크 발굴로 youtube·instagram·tiktok 등이 더해질 수 있어
+        # 라운드17 이 만든 키(x·link·official)가 그 값 그대로 있는지만 본다.
+        def links_of(name):
+            return self.tby[NORM(name)].get("links") or {}
+        for name, want in (
+            ("泡沫Lyrics", {"x": "https://x.com/utakatalyrics", "official": "https://utakata.net/"}),
+            ("曇りのち、", {"x": "https://x.com/Kumorinochi2024", "link": "https://lit.link/kmrnc_official",
+                         "tiktok": "https://www.tiktok.com/@kumorinochi_official"}),
+            ("BISCODE", {"x": "https://x.com/BISCODE_idol", "link": "https://lit.link/biscode_idol",
+                         "tiktok": "https://www.tiktok.com/@biscode_idol"}),
+            ("ENKA GIRLS REVOLUTION", {"x": "https://x.com/Enkagirls2", "official": "https://enka-girls.jp/"}),
+            ("Hug Blue Gau", {"x": "https://x.com/HugBlueGau", "official": "https://hug-blue-gau.bitfan.id/"}),
+            ("HEROINES SCHOOL C", {"x": "https://x.com/Heroineschool", "official": "https://myanai.wixsite.com/heroinesschool"}),
+        ):
+            got = links_of(name)
+            for k, v in want.items():
+                self.assertEqual(got.get(k), v, (name, k))
         self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("base"), "東京")
         self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("baseKo"), "도쿄")
         self.assertEqual(self.tby[NORM("NEW♡ME (大阪経済大学)")].get("base"), "大阪")
@@ -373,9 +378,9 @@ class Round17CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)
+        self.assertEqual(c["target_type"].get("artist", 0), 1340)  # 2026-12-30 자동싱크 뒤 1,340
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1147)
+        self.assertEqual(c["category"].get("artist"), 1150)  # 2026-12-30 자동싱크 뒤 1,150
         self.assertEqual(c["category"].get("major"), 484)
         self.assertEqual(len(self.prof_doc["teams"]), 2410)
         for name in NEWPROF:

@@ -279,9 +279,14 @@ class Round16NewProfileTests(unittest.TestCase):
                          {"x": "https://x.com/Quinaria05", "official": "https://quin-aria.com/"})
         self.assertEqual(self.tby[NORM("AEN")].get("links"),
                          {"x": "https://x.com/AEN_offcl", "official": "https://aen-official.jp/"})
-        # 공식 사이트가 http 뿐인 NSLE · 위키/티켓 페이지만 있는 a-plan。·ミライノカケラ 는 X 링크만.
-        for n in ("Not Secured,Loose Ends", "a-plan。", "ミライノカケラ"):
+        # 공식 사이트가 http 뿐인 NSLE · 위키/티켓 페이지만 있는 a-plan。 는 X 링크만(공식 사이트 없음).
+        for n in ("Not Secured,Loose Ends", "a-plan。"):
             self.assertEqual(list(self.tby[NORM(n)].get("links") or {}), ["x"], n)
+        # ミライノカケラ 는 2026-12-30 SNS 링크 발굴로 tiktok 이 더해졌고, 공식 사이트는 여전히 없다.
+        mirai_links = self.tby[NORM("ミライノカケラ")].get("links") or {}
+        self.assertEqual(mirai_links.get("x"), "https://x.com/MirainoKakeraJP")
+        self.assertEqual(mirai_links.get("tiktok"), "https://www.tiktok.com/@mirainokakera_jp")
+        self.assertNotIn("official", mirai_links)
         self.assertEqual(self.tby[NORM("雷華ｰRAIKAｰ")].get("links"),
                          {"x": "https://x.com/_RAIKA_official", "link": "https://lit.link/en/raika_official"})
         self.assertEqual(self.tby[NORM("ベッド･イン")].get("base"), "東京")
@@ -324,9 +329,9 @@ class Round16CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)
+        self.assertEqual(c["target_type"].get("artist", 0), 1340)  # 2026-12-30 자동싱크 뒤 1,340
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1147)
+        self.assertEqual(c["category"].get("artist"), 1150)  # 2026-12-30 자동싱크 뒤 1,150
         self.assertEqual(c["category"].get("major"), 484)
         self.assertEqual(len(self.prof_doc["teams"]), 2410)
         for name in NEWPROF:

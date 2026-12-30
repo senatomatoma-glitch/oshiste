@@ -296,11 +296,12 @@ class NinomiyaArtistTests(_Base):
         #  major 483 · artist(category) 1,135 · null 250.
         # 2026-12-30 라운드18 병합: 비아이돌 high 2팀 + 자동싱크 드리프트 비아이돌 13팀 → artist · 신규 프로필 15(石田みなみ 포함) ·
         #  EBiDAN TOKYO 별칭(major) → artist 1,325→1,337 · major 483→484 · artist(category) 1,135→1,147.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1337)
-        # 2026-12-30 SUNNY CIRCLE 프로필 정리 뒤 자동싱크로 팀이 늘어 idol 3,749 — 자동 수집분은 하한만 고정.
+        # 2026-12-30 20:13 JST 자동싱크 뒤: artist 1,340 · artist(category) 1,150 · major 484 그대로 · idol 3,742.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1340)
+        # 자동 수집분은 하한만 고정.
         self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3730)
         self.assertEqual(self.teams_db["counts"]["category"]["major"], 484)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1147)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1150)
 
 
 class TierRankDeltaTests(_Base):
