@@ -559,6 +559,9 @@ html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-wei
   gap: 6px;
   margin: 0 0 6px;
 }
+/* 2026-12-31 #118129 — 멤버 랭킹 SNS 칩은 3개(X · Instagram · TikTok) 한 줄 그리드. */
+.rk-msns-plat-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rk-msns-plat-chips .rk-sns-plat-chip { font-size: clamp(11px, 3.3vw, 12.5px); }
 .rk-sns-plat-chip {
   appearance: none;
   -webkit-appearance: none;

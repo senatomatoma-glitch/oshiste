@@ -1,0 +1,488 @@
+{
+ "generatedAt": "2026-12-31T00:10:07+09:00",
+ "status": "final",
+ "out": "/workspace/work-member-sns/oshiste/data/idol_member_sns.json",
+ "outBytes": 1821487,
+ "sha256": "d3791820e3f9ea815a23a1659d82842ec08d85a6f24697c36978727d9d47e91b",
+ "counts": {
+  "members": 6996,
+  "x": 6996,
+  "instagram": 1624,
+  "tiktok": 1667,
+  "badges": {
+   "X": 4612,
+   "X+IG": 717,
+   "X+IG+TT": 907,
+   "X+TT": 760
+  },
+  "uncollected": {
+   "instagram": 5372,
+   "tiktok": 5329
+  }
+ },
+ "sources": {
+  "x": {
+   "file": "data/idol_member_followers.json",
+   "generatedAt": "2026-12-30T09:06:13+09:00",
+   "checkedAt": "2026-12-30",
+   "checkedAtLabel": "2026-12-30 00:06 JST",
+   "members": 6996
+  },
+  "instagram": {
+   "file": "result_미유_member_ig_2026-12-30.json",
+   "collectedAt": "2026-12-30T23:45:35+09:00",
+   "source": "미유",
+   "validated": "member_ig_validated_2026-12-30.json",
+   "validatedAt": "2026-12-31T00:09:53+09:00",
+   "numeric": 1626,
+   "members": 1719
+  },
+  "tiktok": {
+   "file": "tt_checkpoint_snapshot.json",
+   "status": "in_progress",
+   "total_targets": 2168,
+   "done_terminal": 1765,
+   "counts": {
+    "ok": 1676,
+    "not_found": 89,
+    "pending": 403
+   },
+   "updated_at": "2026-12-31T00:10:05+09:00"
+  }
+ },
+ "excluded": {
+  "shared_instagram_url": [
+   {
+    "handle": "ranka_history",
+    "name": "星ノ藍海",
+    "team": "HiSTORY",
+    "instagram": 510
+   },
+   {
+    "handle": "minori_history",
+    "name": "板花実音里",
+    "team": "HiSTORY",
+    "instagram": 510
+   }
+  ],
+  "shared_tiktok_url": [
+   {
+    "handle": "rutan_elevyz",
+    "name": "十代目るたん",
+    "team": "ELEVYZ",
+    "tiktok": 1417
+   },
+   {
+    "handle": "amu_elevyz",
+    "name": "アイアムアム",
+    "team": "ELEVYZ",
+    "tiktok": 1417
+   },
+   {
+    "handle": "mofrurock_mary",
+    "name": "稲荷めりぃ",
+    "team": "MofruRock",
+    "tiktok": 1518
+   },
+   {
+    "handle": "mofrurock_mary_",
+    "name": "稲荷めりぃ",
+    "team": "MofruRock",
+    "tiktok": 1518
+   }
+  ],
+  "ig_ratio_verified_ok": [
+   {
+    "handle": "euph__kanon",
+    "name": "津田華音",
+    "team": "THE EUPHORIA",
+    "instagram": 103415,
+    "x": 3158,
+    "note": "津田華音(THE EUPHORIA) 본인 IG — 공식 lit.link/81___Kanon(ハッピーウイルス 津田華音)이 instagram.com/81___kanon 링크(2026-12-30 웹 확인)"
+   }
+  ],
+  "tt_ratio_verified_ok": [
+   {
+    "handle": "euph__kanon",
+    "name": "津田華音",
+    "team": "THE EUPHORIA",
+    "tiktok": 187823,
+    "x": 3158,
+    "note": "津田華音(THE EUPHORIA) 본인 TikTok — 같은 lit.link 가 tiktok.com/@81___kanon 링크 · statsV2 nickname 'ハッピーウイルス(津田華音)'(2026-12-30 웹 확인)"
+   }
+  ],
+  "tt_ratio_outlier": [
+   {
+    "handle": "tiara_kamiya",
+    "name": "華宮てぃあら",
+    "team": "きゅんと♡大本命",
+    "tiktok": 103741,
+    "x": 1785
+   },
+   {
+    "handle": "melobug_mitsuha",
+    "name": "臼井三葉",
+    "team": "めろばぐ",
+    "tiktok": 397990,
+    "x": 1437
+   },
+   {
+    "handle": "rika_laftia",
+    "name": "月白りか",
+    "team": "ラフティア",
+    "tiktok": 263868,
+    "x": 1042
+   }
+  ]
+ },
+ "checks": [
+  {
+   "name": "members length == followers.members",
+   "pass": true,
+   "detail": "6996 vs 6996"
+  },
+  {
+   "name": "handle unique",
+   "pass": true,
+   "detail": "6996 unique"
+  },
+  {
+   "name": "handle set == followers handles",
+   "pass": true,
+   "detail": "missing 0 extra 0"
+  },
+  {
+   "name": "no zero/negative numbers (null or >0 only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "total == sum(platforms)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "platforms ∪ uncollected == 3 keys, disjoint",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "x present for every member (X 랭킹 등재 멤버)",
+   "pass": true,
+   "detail": "0 without x"
+  },
+  {
+   "name": "badges sum == members",
+   "pass": true,
+   "detail": "{\"X\": 4612, \"X+IG\": 717, \"X+IG+TT\": 907, \"X+TT\": 760}"
+  },
+  {
+   "name": "instagram numeric == validated numeric - exclusions(shared/ratio)",
+   "pass": true,
+   "detail": "1624 == 1626 - 2 - 0"
+  },
+  {
+   "name": "instagram <-> uncollected == members",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "tiktok numeric <= tiktok status ok rows",
+   "pass": true,
+   "detail": "1667 <= 1676"
+  },
+  {
+   "name": "guards excluded == 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "shared IG url excluded (instagram=null)",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "name": "IG ratio outlier guard applied (instagram=null)",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "TikTok ratio outlier guard applied (excluded from tiktok)",
+   "pass": true,
+   "detail": "3"
+  }
+ ],
+ "allPass": true,
+ "board_samples": {
+  "x": {
+   "shown": 6996,
+   "top": [
+    {
+     "rank": 1,
+     "name": "佐々木舞香",
+     "team": "=LOVE",
+     "handle": "sasaki_maika",
+     "total": 585807,
+     "originXRank": 1
+    },
+    {
+     "rank": 2,
+     "name": "野口衣織",
+     "team": "=LOVE",
+     "handle": "noguchi_iori",
+     "total": 583664,
+     "originXRank": 2
+    },
+    {
+     "rank": 3,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 574381,
+     "originXRank": 3
+    },
+    {
+     "rank": 4,
+     "name": "ちとせよしの",
+     "team": "あまいものつめあわせ",
+     "handle": "chitose_yoshino",
+     "total": 504868,
+     "originXRank": 4
+    },
+    {
+     "rank": 5,
+     "name": "大森靖子",
+     "team": "ZOCX",
+     "handle": "oomoriseiko",
+     "total": 493461,
+     "originXRank": 5
+    }
+   ]
+  },
+  "instagram": {
+   "shown": 1624,
+   "top": [
+    {
+     "rank": 1,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 1073173,
+     "originXRank": 3
+    },
+    {
+     "rank": 2,
+     "name": "佐々木舞香",
+     "team": "=LOVE",
+     "handle": "sasaki_maika",
+     "total": 896506,
+     "originXRank": 1
+    },
+    {
+     "rank": 3,
+     "name": "野口衣織",
+     "team": "=LOVE",
+     "handle": "noguchi_iori",
+     "total": 847737,
+     "originXRank": 2
+    },
+    {
+     "rank": 4,
+     "name": "齋藤樹愛羅",
+     "team": "=LOVE",
+     "handle": "saitou_kiara",
+     "total": 683223,
+     "originXRank": 6
+    },
+    {
+     "rank": 5,
+     "name": "桜庭遥花",
+     "team": "CUTIE STREET",
+     "handle": "haruka_cs0129",
+     "total": 619326,
+     "originXRank": 21
+    }
+   ]
+  },
+  "tiktok": {
+   "shown": 1667,
+   "top": [
+    {
+     "rank": 1,
+     "name": "岩本 蓮加",
+     "team": "乃木坂46",
+     "handle": "renka_1stphoto",
+     "total": 1204885,
+     "originXRank": 145
+    },
+    {
+     "rank": 2,
+     "name": "那須ほほみ",
+     "team": "RE-GE",
+     "handle": "hohomi_nasu",
+     "total": 1151684,
+     "originXRank": 74
+    },
+    {
+     "rank": 3,
+     "name": "古澤里紗",
+     "team": "CUTIE STREET",
+     "handle": "risa_cs1108",
+     "total": 924369,
+     "originXRank": 50
+    },
+    {
+     "rank": 4,
+     "name": "姫野ひなの",
+     "team": "#Mooove!",
+     "handle": "aquamarin__",
+     "total": 875704,
+     "originXRank": 24
+    },
+    {
+     "rank": 5,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 825683,
+     "originXRank": 3
+    }
+   ]
+  },
+  "x+instagram": {
+   "shown": 6996,
+   "top": [
+    {
+     "rank": 1,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 1647554,
+     "originXRank": 3
+    },
+    {
+     "rank": 2,
+     "name": "佐々木舞香",
+     "team": "=LOVE",
+     "handle": "sasaki_maika",
+     "total": 1482313,
+     "originXRank": 1
+    },
+    {
+     "rank": 3,
+     "name": "野口衣織",
+     "team": "=LOVE",
+     "handle": "noguchi_iori",
+     "total": 1431401,
+     "originXRank": 2
+    },
+    {
+     "rank": 4,
+     "name": "齋藤樹愛羅",
+     "team": "=LOVE",
+     "handle": "saitou_kiara",
+     "total": 1144050,
+     "originXRank": 6
+    },
+    {
+     "rank": 5,
+     "name": "ちとせよしの",
+     "team": "あまいものつめあわせ",
+     "handle": "chitose_yoshino",
+     "total": 1025915,
+     "originXRank": 4
+    }
+   ]
+  },
+  "x+tiktok": {
+   "shown": 6996,
+   "top": [
+    {
+     "rank": 1,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 1400064,
+     "originXRank": 3
+    },
+    {
+     "rank": 2,
+     "name": "那須ほほみ",
+     "team": "RE-GE",
+     "handle": "hohomi_nasu",
+     "total": 1273995,
+     "originXRank": 74
+    },
+    {
+     "rank": 3,
+     "name": "岩本 蓮加",
+     "team": "乃木坂46",
+     "handle": "renka_1stphoto",
+     "total": 1273807,
+     "originXRank": 145
+    },
+    {
+     "rank": 4,
+     "name": "齋藤樹愛羅",
+     "team": "=LOVE",
+     "handle": "saitou_kiara",
+     "total": 1173577,
+     "originXRank": 6
+    },
+    {
+     "rank": 5,
+     "name": "姫野ひなの",
+     "team": "#Mooove!",
+     "handle": "aquamarin__",
+     "total": 1113016,
+     "originXRank": 24
+    }
+   ]
+  },
+  "x+instagram+tiktok": {
+   "shown": 6996,
+   "top": [
+    {
+     "rank": 1,
+     "name": "大谷映美里",
+     "team": "=LOVE",
+     "handle": "otani_emiri",
+     "total": 2473237,
+     "originXRank": 3
+    },
+    {
+     "rank": 2,
+     "name": "齋藤樹愛羅",
+     "team": "=LOVE",
+     "handle": "saitou_kiara",
+     "total": 1856800,
+     "originXRank": 6
+    },
+    {
+     "rank": 3,
+     "name": "古澤里紗",
+     "team": "CUTIE STREET",
+     "handle": "risa_cs1108",
+     "total": 1614187,
+     "originXRank": 50
+    },
+    {
+     "rank": 4,
+     "name": "那須ほほみ",
+     "team": "RE-GE",
+     "handle": "hohomi_nasu",
+     "total": 1558973,
+     "originXRank": 74
+    },
+    {
+     "rank": 5,
+     "name": "増田彩乃",
+     "team": "CUTIE STREET",
+     "handle": "ayano_cs0526",
+     "total": 1524873,
+     "originXRank": 30
+    }
+   ]
+  }
+ }
+}

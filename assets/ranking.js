@@ -18,6 +18,11 @@
   var SNS_PLAT_KEYS = ["x", "youtube", "instagram", "tiktok"];
   var SNS_PLAT_LABEL = { x: "X", youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
   var SNS_PLAT_SHORT = { x: "X", youtube: "YT", instagram: "IG", tiktok: "TT" };
+  /* 👤 멤버 랭킹 SNS 멀티 토글 칩 (2026-12-31 #118129) — [X] 기본 ON · Instagram · TikTok 3개.
+   *  데이터는 data/idol_member_sns.json 을 IG/TT 를 처음 켤 때만 lazy-load.
+   *  [X] 단독이면 기존 멤버 랭킹(증감 ▲/▼ · 기간 탭)을 1바이트도 바꾸지 않는다. */
+  var MEMBER_SNS_DATA_URL = "data/idol_member_sns.json";
+  var MEMBER_SNS_PLAT_KEYS = ["x", "instagram", "tiktok"];
   /* 증감 기간 탭 — 2026-12-30 세나님 확정 #114489·#114494: 증감수는 주 / 월 / 분기 / 반년 / 연도.
    *  - 주(7일)는 기존 기본값(문서의 comparedTo = 가장 가까운 과거 스냅샷)을 그대로 쓴다.
    *  - 월(30)·분기(90)·반년(180)·연도(365)는 「오늘 - 기간일」 이전에 있는 스냅샷 중 가장 최근 것을 골라
@@ -109,6 +114,9 @@
       snsResetAll: "4개 모두 더하기",
       snsResetXOnly: "X만 보기",
       snsMinOne: "최소 1개는 켜 둬야 해요.",
+      snsResultDynMembers: function (shown, total, sel) { return exactNumber(total) + "명 중 " + exactNumber(shown) + "명 표시 · " + sel + " 기준"; },
+      snsEmptyMembers: "아직 멤버 SNS 합계를 낼 수 없어요.",
+      snsResetAllMembers: "3개 모두 더하기",
       originAll: "전체",
       originRank: function (prefix, rank) { return prefix + " #" + rank; },
       regionRankAria: function (rank) { return "지역 " + rank + "위"; },
@@ -187,6 +195,9 @@
       snsResetAll: "4つ全部オン",
       snsResetXOnly: "Xだけ表示",
       snsMinOne: "1つ以上はオンにしてください。",
+      snsResultDynMembers: function (shown, total, sel) { return "全" + exactNumber(total) + "人中 " + exactNumber(shown) + "人表示・" + sel + " 基準"; },
+      snsEmptyMembers: "まだメンバーSNS合計を出せません。",
+      snsResetAllMembers: "3つ全部オン",
       originAll: "全体",
       originRank: function (prefix, rank) { return prefix + " #" + rank; },
       regionRankAria: function (rank) { return "地域 " + rank + "位"; },
@@ -199,7 +210,9 @@
   var state = { lang: "ko", tab: "members", tier: "all", region: "all", sort: "desc", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null,
     period: "week", periodDeltas: null, periodActiveDate: "", periodError: false, periodReqId: 0, snapCache: {},
     sns: null, snsLoading: false, snsFailed: false,
-    snsSel: { x: true, youtube: false, instagram: false, tiktok: false }, snsHintTimer: null };
+    snsSel: { x: true, youtube: false, instagram: false, tiktok: false }, snsHintTimer: null,
+    memberSns: null, memberSnsLoading: false, memberSnsFailed: false,
+    msnsSel: { x: true, instagram: false, tiktok: false }, msnsHintTimer: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -377,6 +390,7 @@
     var emptyT = byId("rk-team-empty");
     if (emptyT) emptyT.textContent = T.noTeams;
     syncSnsPlatChips();
+    syncMemberSnsPlatChips();
   }
 
   function updateDynamicCopy() {
@@ -406,9 +420,16 @@
     }
     var resM = byId("rk-member-result");
     if (resM) {
-      var totalM = (doc.members || []).length;
-      resM.textContent = T.result(filteredMembers().length, totalM);
+      if (memberIsXOnly()) {
+        var totalM = (doc.members || []).length;
+        resM.textContent = T.result(filteredMembers().length, totalM);
+      } else {
+        resM.textContent = memberSnsResultText();
+      }
     }
+    // #118129 — IG/TT 를 켜면 멤버 SNS 안내문 1줄을 보여 주고, X 단독이면 숨긴다.
+    var memberSnsNote = byId("rk-member-sns-note");
+    if (memberSnsNote) memberSnsNote.hidden = memberIsXOnly();
     var resT = byId("rk-team-result");
     if (resT) resT.textContent = groupResultText();
     // 📈 등락 안내 한 줄 — 기간 탭(주/월/분기/반년/연도)에 따라 문구가 바뀐다.
@@ -1394,6 +1415,29 @@
     var res = byId("rk-member-result");
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
+    // 2026-12-31 #118129 — 멤버 랭킹 SNS 멀티 토글: [X] 단독이면 기존 X 랭킹(증감 ▲/▼ · 기간 탭) 100% 그대로,
+    //  Instagram/TikTok 을 하나 이상 켜면 선택 실측값 합산·재순위 SNS 보드.
+    var xOnly = memberIsXOnly();
+    if (list.setAttribute) list.setAttribute("data-member-mode", xOnly ? "x" : "sns");
+    if (list.classList) list.classList.toggle("sns-rank-list", !xOnly);
+    syncMemberSnsNote();
+    if (!xOnly) {
+      if (!state.memberSns) {
+        list.innerHTML = "";
+        if (empty) { empty.hidden = false; empty.textContent = T.snsEmptyMembers; }
+        if (res) res.textContent = "";
+        return;
+      }
+      var B = memberSnsBoard();
+      list.innerHTML = B.ordered.map(function (m) {
+        var origin = B.scopedRank.get(m);
+        if (B.regional) return memberSnsRowHtml(m, B.regionRank.get(m), snsRankOriginLabel(m, B.scopedRank), true, origin);
+        return memberSnsRowHtml(m, origin, null, false, origin);
+      }).join("");
+      if (empty) { empty.hidden = B.teams.length > 0; empty.textContent = T.snsEmptyMembers; }
+      if (res) res.textContent = memberSnsResultText(B.teams.length);
+      return;
+    }
     var rows = filteredMembers();
     // 순위 배지(#1, #2…)는 정렬을 바꿔도 멤버의 원래 순위(전체 rank · tier 필터면 tierRank)를 유지한다.
     //  필터·검색으로 걸러진 집합 안에서 1,2,3… 으로 다시 매기지 않는다(#114941).
@@ -1407,7 +1451,7 @@
       return regional ? memberRowHtml(m, regionRank.get(m), originRankLabel(m), true)
                       : memberRowHtml(m, displayRankOf(m));
     }).join("");
-    if (empty) empty.hidden = rows.length > 0;
+    if (empty) { empty.hidden = rows.length > 0; empty.textContent = T.noMembers; }
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
 
@@ -1567,6 +1611,258 @@
     return true;
   }
 
+  /* ---------- 👤 멤버 랭킹 SNS 멀티 토글 칩 ([X] · Instagram · TikTok) — 2026-12-31 #118129 ----------
+   *  - [X] 단독(기본): 기존 멤버 랭킹 그대로 — 증감 ▲/▼ · 기간 탭(주/월/분기/반년/연도) · 지역 순위.
+   *  - Instagram/TikTok 을 하나 이상 켜면: 선택한 SNS 실측값만 더해 순위 1,2,3… 재부여 + 미수집 표기 + 꺼진 플랫폼 opacity 0.36.
+   *  - 데이터는 data/idol_member_sns.json 을 IG/TT 를 처음 켤 때만 읽는다(지연 로드 · X 단독이면 요청 0). */
+  function msnsSelKeys(sel) {
+    var map = sel || state.msnsSel;
+    return MEMBER_SNS_PLAT_KEYS.filter(function (k) { return !!map[k]; });
+  }
+  function memberSnsSelectedKeys() { return msnsSelKeys(); }
+  function memberIsXOnly() {
+    var keys = memberSnsSelectedKeys();
+    return keys.length === 1 && keys[0] === "x";
+  }
+  function memberIsAllSelected() { return memberSnsSelectedKeys().length === MEMBER_SNS_PLAT_KEYS.length; }
+  function memberSnsSelectionLabel() {
+    var keys = memberSnsSelectedKeys();
+    if (keys.length === 1) return SNS_PLAT_LABEL[keys[0]];
+    return keys.map(function (k) { return SNS_PLAT_SHORT[k]; }).join("+");
+  }
+  /* 멤버별 플랫폼 실측값 — X 는 followers(>0), IG/TT 는 idol_member_sns.json byHandle[handle][key](>0). 없으면 null(미수집). */
+  function memberPlatValue(m, key) {
+    if (!m) return null;
+    if (key === "x") {
+      if (m.followers === null || m.followers === undefined) return null;
+      var xv = Number(m.followers);
+      return (isFinite(xv) && xv > 0) ? xv : null;
+    }
+    if (MEMBER_SNS_PLAT_KEYS.indexOf(key) < 0) return null;
+    var byHandle = (state.memberSns && state.memberSns.byHandle) ? state.memberSns.byHandle : null;
+    var rec = byHandle ? byHandle[memberKeyOf(m)] : null;
+    if (!rec) return null;
+    var v = rec[key];
+    if (v === null || v === undefined) return null;
+    var n = Number(v);
+    return (isFinite(n) && n > 0) ? n : null;
+  }
+  function memberSnsSelectedTotal(m) {
+    var keys = memberSnsSelectedKeys(), sum = 0, n = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var v = memberPlatValue(m, keys[i]);
+      if (v !== null) { sum += v; n++; }
+    }
+    return n > 0 ? sum : null;
+  }
+  function memberSnsSelectedBadge(m) {
+    var parts = [];
+    MEMBER_SNS_PLAT_KEYS.forEach(function (k) {
+      if (state.msnsSel[k] && memberPlatValue(m, k) !== null) parts.push(SNS_PLAT_SHORT[k]);
+    });
+    return parts.join("+");
+  }
+  function memberSnsMetaHtml(m) {
+    var T = tr();
+    return SNS_PLAT_META.filter(function (p) { return MEMBER_SNS_PLAT_KEYS.indexOf(p.key) >= 0; }).map(function (p) {
+      var v = memberPlatValue(m, p.field || p.key);
+      var on = !!state.msnsSel[p.key];
+      var cls = "sns-plat " + (on ? "on" : "off");
+      var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
+      if (v !== null) {
+        return '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + exactNumber(v)) + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
+      }
+      return '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + T.snsUncollected) + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+    }).join("");
+  }
+  function memberSnsBadgeHtml(m) {
+    var T = tr();
+    var badge = memberSnsSelectedBadge(m);
+    if (!badge) return "";
+    return '<span class="rank-badge sns-cov" data-sns-badge="' + esc(badge) + '" title="' + esc(T.snsBadgeTitle(badge)) + '">' + esc(badge) + "</span>";
+  }
+  /* SNS 보드 행 — memberRowHtml 과 같은 뼈대. 증감(▲/▼·(+18))은 넣지 않는다(IG/TT 는 증감 스냅샷 없음). */
+  function memberSnsRowHtml(m, displayRank, subLabel, regional, originRank) {
+    var T = tr();
+    if (!m) return "";
+    var name = displayName(m);
+    var teamHref = "idol-stay.html?team=" + encodeURIComponent(m.team || "");
+    var handleUrl = /^https?:/i.test(m.xUrl || "") ? m.xUrl : (m.handle ? "https://x.com/" + m.handle : "");
+    var handleHtml = "";
+    if (m.handle && handleUrl) {
+      handleHtml = '<a class="rank-handle" href="' + esc(handleUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        esc(T.handleAria(name)) + '">@' + esc(m.handle) + "</a>";
+    }
+    var rank = (displayRank === 0 || displayRank) ? displayRank : m.rank;
+    var total = memberSnsSelectedTotal(m);
+    if (total === null) total = 0;
+    var badge = memberSnsSelectedBadge(m);
+    var orig = (originRank !== undefined && originRank !== null) ? originRank : m.rank;
+    var posItem = { rankDelta: null, tierRankDelta: null, isNew: false };
+    return '<li class="rank-row member-row sns-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '" data-team-card="' + esc(m.team || "") + '" data-sns-badge="' + esc(badge) + '" data-origin-rank="' + esc(orig) + '" data-sns-sel="' + esc(memberSnsSelectedKeys().join("+")) + '">' +
+      rankPosHtml(Number(rank), posItem, subLabel, regional) +
+      avatarHtml(m.photo, name, name) +
+      '<div class="rank-body">' +
+        '<div class="rank-line">' +
+          '<button type="button" class="rank-name rank-name-btn" aria-label="' + esc(T.teamLinkAria(m.team || name)) + '">' + esc(name) + "</button>" +
+          (m.team ? '<a class="rank-team" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(m.team)) + '">' + esc(m.team) + "</a>" : "") +
+          memberSnsBadgeHtml(m) + tierBadgeHtml(m) +
+        "</div>" +
+        '<div class="rank-meta sns-meta">' + handleHtml + memberSnsMetaHtml(m) + "</div>" +
+      "</div>" +
+      '<div class="rank-figure" title="' + esc(exactNumber(total)) + '" aria-label="' + esc(T.snsTotalAria(exactNumber(total))) + '">' +
+        '<span class="rank-count">' + esc(compactNumber(total, state.lang)) + "</span>" +
+        '<span class="rank-exact">' + esc(exactNumber(total)) + "</span></div>" +
+      "</li>";
+  }
+  function memberSnsCompare(a, b, dir) {
+    var d = (Number(memberSnsSelectedTotal(a)) - Number(memberSnsSelectedTotal(b))) * dir;
+    if (d) return d;
+    return (a.rank || 0) - (b.rank || 0);
+  }
+  /* 검색어(이름·한글 이름·핸들·@핸들·팀)·그룹 필터 — 기존 filteredMembers() 와 같은 규칙. */
+  function memberSnsMatchesFilters(m) {
+    var team = state.team;
+    if (team !== "all" && m.teamKey !== team) return false;
+    var terms = String(state.search || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return true;
+    var hay = [m.name, m.nameKo, m.handle, "@" + m.handle, m.team].join(" ").toLowerCase();
+    for (var i = 0; i < terms.length; i++) {
+      if (hay.indexOf(terms[i]) < 0) return false;
+    }
+    return true;
+  }
+  /* SNS 보드 — snsBoard() 의 멤버 버전. 선택 합계 내림차순으로 1,2,3… 재부여.
+   *  - 전체 / 메이저 / 지하: tier 안에서 다시 매긴 순위
+   *  - 지역 탭(검색·팀 필터 없음): 지역 안 순위를 크게 + 원래(전체/지하) 보드 순위를 작게 병기 */
+  function memberSnsBoard() {
+    var members = (state.data && Array.isArray(state.data.members)) ? state.data.members : [];
+    var all = members.filter(function (m) { return memberSnsSelectedTotal(m) !== null; });
+    var globalRank = rankMapByDesc(all, memberSnsSelectedTotal);
+    var tierFiltered = state.tier === "major" || state.tier === "underground";
+    var scoped = tierFiltered ? all.filter(tierAllows) : all;
+    var scopedRank = tierFiltered ? rankMapByDesc(scoped, memberSnsSelectedTotal) : globalRank;
+    var regionScoped = scoped.filter(regionAllows);
+    var teams = regionScoped.filter(memberSnsMatchesFilters);
+    var ordered = teams.slice().sort(function (a, b) { return memberSnsCompare(a, b, state.sort === "asc" ? 1 : -1); });
+    var regional = regionRankActive();
+    var regionRank = regional ? rankMapByDesc(teams, memberSnsSelectedTotal) : null;
+    return { all: all, teams: teams, ordered: ordered, globalRank: globalRank, scopedRank: scopedRank, regionRank: regionRank, regional: regional };
+  }
+  function memberSnsResultText(shown) {
+    var T = tr();
+    if (!state.data || !state.memberSns) return "";
+    var count = (shown === undefined || shown === null) ? memberSnsBoard().teams.length : shown;
+    var total = (state.data.members || []).length;
+    return T.snsResultDynMembers(count, total, memberSnsSelectionLabel());
+  }
+  function syncMemberSnsNote() {
+    var note = byId("rk-member-sns-note");
+    if (note) note.hidden = memberIsXOnly();
+  }
+  function syncMemberSnsPlatChips() {
+    var T = tr();
+    document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
+      var key = btn.getAttribute("data-rk-msns-plat");
+      var on = !!state.msnsSel[key];
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var reset = byId("rk-msns-plat-reset");
+    if (reset) {
+      var all = memberIsAllSelected();
+      reset.textContent = all ? T.snsResetXOnly : T.snsResetAllMembers;
+      reset.setAttribute("data-mode", all ? "xonly" : "all");
+    }
+    var hint = byId("rk-msns-plat-hint");
+    if (hint && !hint.hidden) hint.textContent = T.snsMinOne;
+  }
+  function hideMsnsGuardHint() {
+    if (state.msnsHintTimer) { window.clearTimeout(state.msnsHintTimer); state.msnsHintTimer = null; }
+    var hint = byId("rk-msns-plat-hint");
+    if (hint) hint.hidden = true;
+  }
+  function showMsnsGuardHint() {
+    var hint = byId("rk-msns-plat-hint");
+    if (!hint) return;
+    hint.textContent = tr().snsMinOne;
+    hint.hidden = false;
+    if (state.msnsHintTimer) window.clearTimeout(state.msnsHintTimer);
+    state.msnsHintTimer = window.setTimeout(function () { state.msnsHintTimer = null; hint.hidden = true; }, 2600);
+  }
+  function applyMemberSnsChrome() {
+    syncMemberSnsPlatChips();
+    syncMemberSnsNote();
+    if (state.data) {
+      syncPeriodChrome();
+      renderMembers();
+      updateDynamicCopy();
+    }
+  }
+  /* keys 예: ["x"] · ["x","instagram"] · ["x","instagram","tiktok"] — 빈 배열이면 기본(X)로 되돌린다. */
+  function setMemberSnsSelection(keys) {
+    var next = { x: false, instagram: false, tiktok: false };
+    (Array.isArray(keys) ? keys : []).forEach(function (k) {
+      if (MEMBER_SNS_PLAT_KEYS.indexOf(k) >= 0) next[k] = true;
+    });
+    if (msnsSelKeys(next).length === 0) next.x = true;   // 최소 1개 ON 가드
+    state.msnsSel = next;
+    hideMsnsGuardHint();
+    syncMemberSnsPlatChips();
+    if (!memberIsXOnly() && !state.memberSns) loadMemberSns();
+    applyMemberSnsChrome();
+  }
+  /* 마지막 1개 켜진 칩은 끄지 않는다(눌러도 유지 + 가벼운 안내 1줄). */
+  function toggleMemberSnsPlat(key) {
+    if (MEMBER_SNS_PLAT_KEYS.indexOf(key) < 0) return false;
+    var on = !!state.msnsSel[key];
+    if (on && memberSnsSelectedKeys().length === 1) {
+      showMsnsGuardHint();
+      return false;
+    }
+    var next = { x: !!state.msnsSel.x, instagram: !!state.msnsSel.instagram, tiktok: !!state.msnsSel.tiktok };
+    next[key] = !on;
+    state.msnsSel = next;
+    hideMsnsGuardHint();
+    syncMemberSnsPlatChips();
+    if (!memberIsXOnly() && !state.memberSns) loadMemberSns();
+    applyMemberSnsChrome();
+    return true;
+  }
+  /* doc.members → handle 소문자 맵(byHandle). 조인 키 = X 핸들(memberKeyOf). */
+  function memberSnsByHandle(doc) {
+    if (!doc || !Array.isArray(doc.members)) return null;
+    var byHandle = {};
+    doc.members.forEach(function (r) {
+      if (r && r.handle) byHandle[String(r.handle).toLowerCase()] = r;
+    });
+    doc.byHandle = byHandle;
+    return doc;
+  }
+  function loadMemberSns() {
+    if (state.memberSns || state.memberSnsLoading) return;
+    state.memberSnsLoading = true;
+    fetch(MEMBER_SNS_DATA_URL, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (doc) {
+        state.memberSnsLoading = false;
+        if (!doc || !Array.isArray(doc.members)) throw new Error("bad schema");
+        state.memberSns = memberSnsByHandle(doc);
+        state.memberSnsFailed = false;
+        renderMembers();
+        updateDynamicCopy();
+      })
+      .catch(function () {
+        state.memberSnsLoading = false;
+        state.memberSnsFailed = true;
+        renderMembers();
+        updateDynamicCopy();
+      });
+  }
+
   /* 필터된 집합 안에서 값 내림차순 등수(동률은 원래 순위 순) — 정렬과 별개로 배지에 쓰는 실제 순위. */
   function rankMapByDesc(list, valueOf) {
     var sorted = list.slice().sort(function (a, b) {
@@ -1693,8 +1989,8 @@
   }
 
   /* ---------- 탭 (👤 멤버 랭킹 / 👥 그룹 랭킹 2탭 · 2026-12-30 #117724·#117732) ---------- */
-  /* 그룹 랭킹이 X 단독 ON 일 때는 X 증감 기간 탭이 유효하고, YT/IG/TT 를 켜면 기간 정보가 없어 숨긴다. */
-  function periodControlsVisible() { return state.tab === "members" || groupIsXOnly(); }
+  /* X 증감 기간 탭은 선택한 칩이 X 단독일 때만 유효하다 — 그룹 랭킹은 YT/IG/TT, 멤버 랭킹은 IG/TT 를 켜면 기간 정보가 없어 숨긴다. */
+  function periodControlsVisible() { return state.tab === "members" ? memberIsXOnly() : groupIsXOnly(); }
   function syncPeriodChrome() {
     var periodChips = byId("rk-period-chips");
     if (periodChips) periodChips.hidden = !periodControlsVisible();
@@ -1721,6 +2017,11 @@
       if (!groupIsXOnly() && !state.sns) loadSns();
       syncSnsPlatChips();
       renderTeams();
+    }
+    if (state.tab === "members") {
+      if (!memberIsXOnly() && !state.memberSns) loadMemberSns();
+      syncMemberSnsPlatChips();
+      renderMembers();
     }
     if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
       window.OshisteGA4.event("filter_use", { filter_type: "ranking_tab", filter_value: state.tab });
@@ -1910,6 +2211,27 @@
     }
     syncSnsPlatChips();
 
+    // 👤 멤버 랭킹 SNS 플랫폼 멀티 토글 칩 — 기본 X만 ON, IG/TT 를 켜면 선택 실측값 합산·재순위.
+    document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-rk-msns-plat");
+        if (!toggleMemberSnsPlat(key)) return;
+        if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+          window.OshisteGA4.event("filter_use", { filter_type: "ranking_member_sns_platform", filter_value: memberSnsSelectedKeys().join("+") });
+        }
+      });
+    });
+    var msnsReset = byId("rk-msns-plat-reset");
+    if (msnsReset) {
+      msnsReset.addEventListener("click", function () {
+        setMemberSnsSelection(memberIsAllSelected() ? ["x"] : MEMBER_SNS_PLAT_KEYS);
+        if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+          window.OshisteGA4.event("filter_use", { filter_type: "ranking_member_sns_platform_reset", filter_value: memberSnsSelectedKeys().join("+") });
+        }
+      });
+    }
+    syncMemberSnsPlatChips();
+
     var search = byId("rk-search");
     if (search) {
       search.addEventListener("input", function () {
@@ -2030,6 +2352,24 @@
       setSort: function (s) { state.sort = s === "asc" ? "asc" : "desc"; },
       SNS_PLAT_KEYS: SNS_PLAT_KEYS,
       visibleSnsTeams: visibleSnsTeams,
+      /* 👤 멤버 랭킹 SNS 멀티 토글 칩 (#118129) — 테스트·디버그용 */
+      MEMBER_SNS_PLAT_KEYS: MEMBER_SNS_PLAT_KEYS,
+      memberSnsRow: memberSnsRowHtml,
+      memberSnsMeta: memberSnsMetaHtml,
+      memberSnsBadge: memberSnsBadgeHtml,
+      memberSnsBoard: memberSnsBoard,
+      memberSnsSelectedTotal: memberSnsSelectedTotal,
+      memberSnsSelectedBadge: memberSnsSelectedBadge,
+      memberSnsSelectedKeys: memberSnsSelectedKeys,
+      memberSnsSelectionLabel: memberSnsSelectionLabel,
+      memberSnsResultText: memberSnsResultText,
+      memberSnsIsAllSelected: memberIsAllSelected,
+      memberPlatValue: memberPlatValue,
+      memberIsXOnly: memberIsXOnly,
+      toggleMemberSnsPlat: toggleMemberSnsPlat,
+      setMemberSnsSelection: setMemberSnsSelection,
+      setMemberSnsData: function (doc) { state.memberSns = doc ? memberSnsByHandle(doc) : null; },
+      getMemberSns: function () { return state.memberSns; },
       regionRankActive: regionRankActive,
       originRankLabel: originRankLabel,
       noteWrapHtml: noteWrapHtml,

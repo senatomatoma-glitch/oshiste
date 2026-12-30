@@ -891,8 +891,8 @@ class SnsRankingPageTests(unittest.TestCase):
         self.assertIn('t === "sns"', self.js)
         self.assertIn('t === "rk-panel-sns"', self.js)
         self.assertIn('t === "rk-panel-groups"', self.js)
-        # 그룹 랭킹에서 YT/IG/TT 를 켜면 기간 탭·등락 안내를 숨긴다 (X 단독이면 유지)
-        self.assertIn("function periodControlsVisible() { return state.tab === \"members\" || groupIsXOnly(); }", self.js)
+        # 그룹 랭킹에서 YT/IG/TT 를 켜면 기간 탭·등락 안내를 숨긴다 (X 단독이면 유지 · #118129 멤버 랭킹도 IG/TT 켜면 숨김)
+        self.assertIn("function periodControlsVisible() { return state.tab === \"members\" ? memberIsXOnly() : groupIsXOnly(); }", self.js)
         self.assertIn("periodChips.hidden = !periodControlsVisible()", self.js)
         # X 단독 모드에서는 기존 그룹 합계 보드(증감·구성 변경 제외·멤버 수)를 그대로 유지
         self.assertIn("teamRowHtml(t, displayRankOf(t))", self.js)
@@ -929,11 +929,11 @@ class SnsRankingPageTests(unittest.TestCase):
             self.assertIn(sel, self.css, sel)
         rule = re.search(r"\.rk-nb\s*\{([^}]*)\}", self.css)
         self.assertTrue(rule and "nowrap" in rule.group(1))
-        # 랭킹 버전 bump (2026-12-30 #117724·#117732 2탭 통합 → #117937 ?tab=sns 직행 링크)
-        self.assertIn("assets/ranking.js?v=20261230j", self.html)
-        self.assertIn("assets/ranking.css?v=20261230i", self.html)
-        self.assertNotIn("assets/ranking.js?v=20261230h", self.html)
-        self.assertNotIn("assets/ranking.css?v=20261230g", self.html)
+        # 랭킹 버전 bump (2026-12-30 #117724·#117732 2탭 통합 → #117937 ?tab=sns 직행 링크 → #118129 멤버 랭킹 SNS 칩)
+        self.assertIn("assets/ranking.js?v=20261231a", self.html)
+        self.assertIn("assets/ranking.css?v=20261231a", self.html)
+        self.assertNotIn("assets/ranking.js?v=20261230j", self.html)
+        self.assertNotIn("assets/ranking.css?v=20261230i", self.html)
 
     def test_ja_stub_still_redirects_to_ja_ranking(self):
         self.assertIn('window.location.replace("ranking.html?" + rest.join("&"))', self.ja)
