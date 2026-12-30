@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "아이돌 공연 × 숙소 일정 원장 (idol-stay)",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-30",
  "note": "공개용 일정 데이터. 공개명(누쿠하우스 1~5)과 공개 Airbnb 링크만 담는다. 호실 번호·iCal 주소는 여기에 두지 않는다. stay.mode=rolling 은 장기 팝업(1박 연동)으로, 당일을 기준으로 체크인을 굴린다.",
  "events": [
   {
@@ -1541,6 +1541,55 @@
      "x": "https://x.com/aespaJPofficial"
     }
    ]
+  },
+  {
+   "id": "chika-badivy-sunnycircle-20270116",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "신사이바시",
+   "nook": true,
+   "artist": "BAD IVY × SUNNY CIRCLE 도메이한투어 2026→2027 ~오사카공연~",
+   "artistJa": "🩸BAD IVY✖️SUNNY CIRCLE☀️ 東名阪ツアー 2026→2027 〜大阪公演〜",
+   "tour": "도메이한(도쿄·나고야·오사카) 3개장 투어 · 오사카편",
+   "tourJa": "東名阪ツアー 2026→2027 大阪公演",
+   "venue": "기타호리에 club vijon",
+   "venueJa": "北堀江club vijon",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "dateLabel": "2027.1.16(토)",
+   "time": "OPEN 15:30 / START 16:30",
+   "ticketNote": "LivePocket 예정 수량 종료(완매) · 전석 스탠딩 · 미취학 아동 입장 불가",
+   "ticketNoteJa": "LivePocket 予定販売枚数終了（完売）・オールスタンディング・未就学児入場不可",
+   "tipTitle": "라이브 이벤트 주변 추천 숙소 · 이동 포인트",
+   "tip": "도쿄·나고야를 돌고 오사카로 오는 투어 마지막 공연! 니시오바시 역 도보 2분, 난바 숙소에서도 이동이 짧아.",
+   "transit": "🚇 막차·짐: 미도스지선 난바·신사이바시 막차 23:45~23:55 · 종연 후 특전회 대비해 도보권 숙소가 편함",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-16",
+    "checkout": "2027-01-17",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Nishi-Ohashi Osaka Japan",
+   "search": "bad ivy sunny circle 도메이한투어 오사카공연 기타호리에 club vijon 오사카 2027-01-16 지하아이돌",
+   "lineup": [
+    "SUNNY CIRCLE",
+    "BAD IVY",
+    "New Crown"
+   ],
+   "openTime": "15:30",
+   "startTime": "16:30",
+   "price": "사전 ¥4,000 / +1D ¥700 별도",
+   "price_ja": "前売 ¥4,000（+1D ¥700）",
+   "ticketLinks": [
+    {
+     "label": "LivePocket",
+     "url": "https://livepocket.jp/e/b24xq"
+    }
+   ],
+   "detailUrl": "https://idolgenba.com/events/a41d04c2-0824-496d-9761-1586d3553aac"
   }
  ]
 }
