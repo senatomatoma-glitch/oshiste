@@ -310,7 +310,9 @@ class Round11NewProfileTests(unittest.TestCase):
             self.assertEqual(p.get("gender"), spec["gender"], name)
             self.assertEqual(p.get("photo"), spec["photo"], name)
             self.assertEqual(p.get("photoSource"), spec["photoSource"], name)
-            self.assertEqual(p.get("links"), spec["links"], name)
+            # 라운드11 시점에 확인한 링크는 그대로 보존된다(2026-12-30 SNS 발굴 반영으로 빈칸 kind 추가 가능).
+            for k, u in spec["links"].items():
+                self.assertEqual((p.get("links") or {}).get(k), u, (name, k))
             self.assertEqual(p.get("aliases") or [], spec["aliases"], name)
             self.assertTrue(p.get("bio"), name)
             self.assertTrue(p.get("bioJa"), name)

@@ -552,8 +552,11 @@ class FinalProfilePackMergeTests(unittest.TestCase):
                 self.assertTrue(team["photo"].startswith("assets/teams/"), team["photo"])
                 self.assertTrue((ROOT / team["photo"]).is_file(), team["photo"])
             if team.get("links"):
-                self.assertEqual(team["links"], row.get("links"), name)
+                # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+                # 빈칸(kind)이 더해질 수 있어(예: &TEAM tiktok) 부분집합 관계로 확인한다.
+                prof_links = row.get("links") or {}
                 for k, u in team["links"].items():
+                    self.assertEqual(prof_links.get(k), u, (name, k))
                     self.assertTrue(u.startswith("https://"), (name, k, u))
         # 사진 확보 39팀 — 미확보 1팀은 LUCY × 엔플라잉(공동 공연 라벨)
         self.assertEqual(with_photo, 39)
