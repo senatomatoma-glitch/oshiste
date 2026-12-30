@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-30T19:41:04+09:00",
+ "updatedAt": "2026-12-30T20:09:51+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -4498,7 +4498,7 @@
    "goodsPrices": []
   },
   "https://t-dv.com/LIQUIDTIME_CRUISING": {
-   "fetchedAt": "2026-12-27T11:17:49+09:00",
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
    "saleStart": "2026-11-28",
    "saleStartEarliest": "2026-11-28T20:00+09:00",
    "saleEnd": "2027-01-14T23:59+09:00",
@@ -4532,6 +4532,8 @@
    "walkIn": "ok",
    "walkInNoteJa": "ADV/DOOR",
    "walkInNoteKo": "예매·당일권 있음",
+   "price": "¥3,000",
+   "priceAware": true,
    "goodsPrices": []
   },
   "https://ticketdive.com/event/mydotour_0117osaka": {
@@ -7284,7 +7286,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-30T19:41:04+09:00",
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17527,7 +17529,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-30T19:41:04+09:00",
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -57161,6 +57163,136 @@
    "walkInNoteJa": "",
    "walkInNoteKo": "",
    "price": "¥4,000",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/wDiBvobachiFES20273": {
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-30T20:00+09:00",
+   "saleEnd": "2027-01-03T11:40+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行販売",
+     "labelKo": "선행 판매",
+     "kind": "first",
+     "start": "2026-12-30T20:00+09:00",
+     "end": "2027-01-03T11:40+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "YD40ExOvOTEBEbb1xDQ0"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "YD40ExOvOTEBEbb1xDQ0",
+     "date": "2027-01-03",
+     "name": "秋葉原COSMIC LAB",
+     "open": "2027-01-03T03:20:00.000Z",
+     "start": "2027-01-03T03:40:00.000Z",
+     "venue": "秋葉原COSMIC LAB"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥2,300",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/KONOME2027-0108": {
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
+   "saleStart": "2026-12-31",
+   "saleStartEarliest": "2026-12-31T20:00+09:00",
+   "saleEnd": "2027-01-08T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売⸜ 絵馬風メッセージカード付き ‪⸝‍",
+     "labelKo": "일반 판매 ⸜ 에우마카제멧세지카도포함 ‪⸝‍",
+     "kind": "first",
+     "start": "2026-12-31T20:00+09:00",
+     "end": "2027-01-07T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "02rPGNZ1vlHUlw5E2VNV"
+     ]
+    },
+    {
+     "labelJa": "当日販売",
+     "labelKo": "당일 판매",
+     "kind": "first",
+     "start": "2027-01-08T00:00+09:00",
+     "end": "2027-01-08T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "02rPGNZ1vlHUlw5E2VNV"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "02rPGNZ1vlHUlw5E2VNV",
+     "date": "2027-01-08",
+     "name": "秋葉原Venus",
+     "open": "2027-01-08T09:40:00.000Z",
+     "start": "2027-01-08T10:00:00.000Z",
+     "venue": "秋葉原Venus"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "price": "¥3,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/NanaseMahiro_birthday": {
+   "fetchedAt": "2026-12-30T20:09:51+09:00",
+   "saleStart": "2026-12-31",
+   "saleStartEarliest": "2026-12-31T12:00+09:00",
+   "saleEnd": "2027-01-13T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-31T12:00+09:00",
+     "end": "2027-01-13T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "yHPu6K4ahB2dZDMXySAy"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "yHPu6K4ahB2dZDMXySAy",
+     "date": "2027-01-14",
+     "name": "秋葉原CLUB GOODMAN",
+     "open": "2027-01-14T08:00:00.000Z",
+     "start": "2027-01-14T09:15:00.000Z",
+     "venue": "秋葉原CLUB GOODMAN"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "price": "¥2,000〜",
    "priceAware": true,
    "goodsPrices": []
   }

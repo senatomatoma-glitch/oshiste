@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T19:34:33+09:00",
+ "generatedAt": "2026-12-30T20:09:51+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -145,20 +145,20 @@
   "pages_ok": 102,
   "pages_failed": 2,
   "pages_missing": 2,
-  "entries": 877,
-  "kept": 332,
-  "dropped_past": 510,
+  "entries": 885,
+  "kept": 334,
+  "dropped_past": 517,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 32,
   "detail_cached": 139,
   "detail_fetched": 9,
   "detail_failed": 0,
-  "keyword_filtered": 376,
+  "keyword_filtered": 389,
   "skipped": [],
   "errors": [
-   "grit 2026-12 URLError",
-   "goodman 2027-03 URLError"
+   "marz 2027-03 URLError",
+   "marz 2027-04 URLError"
   ]
  },
  "events": [
@@ -8919,11 +8919,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -8971,11 +8971,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -11321,6 +11321,86 @@
     "genres": [],
     "targets": [
      "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-beyond-58618",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "아메무라",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "beyond",
+   "detailUrl": "https://www.beyond-osaka.jp/schedule/detail/58618",
+   "artist": "LIQUIDTIME MOVEMENT × URBAN CRUISE pre.【LIQUIDTIME CRUISING】",
+   "tour": "アメリカ村 BEYOND 공식 스케줄",
+   "venue": "아메리카무라 BEYOND",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "dateLabel": "2027.1.15(금)",
+   "time": "OPEN 17:30 / START 18:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-15",
+    "checkout": "2027-01-16",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "liquidtime movement × urban cruise pre.【liquidtime cruising】 아메리카무라 beyond 아메무라 osaka 2027-01-15 k-106 ajiheng 宇宙森 ホシミッツ ハヤシライフ p.c.e) masarchy massco mikity(pistol) rickey-style",
+   "lineup": [
+    "K-106",
+    "ajiheng",
+    "宇宙森",
+    "ホシミッツ",
+    "ハヤシライフ",
+    "P.C.E)",
+    "MASARCHY",
+    "MASSCO",
+    "Mikity(PISTOL)",
+    "Rickey-style"
+   ],
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "",
+   "price": "ADV/DOOR ￥3,000/￥3,800（別途1Drink代金¥700-必要）",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://t-dv.com/LIQUIDTIME_CRUISING"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSaleStart": "2026-11-28",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-28T20:00+09:00",
+     "end": "2027-01-14T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-14T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "ADV/DOOR",
+   "walkInNoteKo": "예매·당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground",
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "idol",
+     "artist"
     ]
    }
   },
@@ -18422,13 +18502,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "artist",
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "artist",
-     "idol"
+     "artist"
     ]
    }
   },
@@ -20284,11 +20362,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -21112,6 +21190,60 @@
     "genres": [],
     "targets": [
      "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-goodman-48706",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "goodman",
+   "detailUrl": "https://club.goodman2020.com/events/48706",
+   "artist": "【DAY TIME】Have a good age 5周年 WWWワンマン壮行会 -SPECIAL 3MAN LIVE- 「ハバグを応援してくだ祭(さい)！」",
+   "tour": "아키하바라 CLUB GOODMAN 공식 스케줄",
+   "venue": "아키하바라 CLUB GOODMAN",
+   "start": "2027-03-14",
+   "end": "2027-03-14",
+   "dateLabel": "2027.3.14(일)",
+   "time": "OPEN 11:40 / START 12:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-03-14",
+    "checkout": "2027-03-15",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "【day time】have a good age 5周年 wwwワンマン壮行会 -special 3man live- 「ハバグを応援してくだ祭(さい)！」 아키하바라 club goodman 아키하바라 tokyo 2027-03-14 danny mary.!!! have a good age",
+   "venueJa": "秋葉原CLUB GOODMAN",
+   "tourJa": "秋葉原CLUB GOODMAN 公式スケジュール",
+   "venueQuery": "秋葉原CLUB GOODMAN",
+   "lineup": [
+    "DaNNY",
+    "MARY.!!!",
+    "Have a good age"
+   ],
+   "openTime": "11:40",
+   "startTime": "12:00",
+   "timeText": "",
+   "price": "入場¥3,300ドリンク代別 / 1ドリンク",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "artist"
     ]
    }
   },

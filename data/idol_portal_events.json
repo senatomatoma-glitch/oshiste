@@ -340,18 +340,17 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 9.5,
-  "events_now": 2836,
+  "age_hours": 10.0,
+  "events_now": 2839,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 929,
+   "records": 1080,
    "kept": 929,
-   "fetchedAt": "2026-12-30T19:07:18+09:00",
-   "td_added": 11,
-   "td_patched": 2,
-   "td_expanded": 0
+   "status": "collected",
+   "td_added": 14,
+   "td_patched": 3,
+   "td_expanded": 1
   },
   "dropped_excluded_team": 3
  },
@@ -28748,17 +28747,18 @@
    "time": "OPEN 12:20 / START 12:40",
    "openTime": "12:20",
    "startTime": "12:40",
-   "timeText": "",
+   "timeText": "OPEN 12:20 / START 12:40",
    "lineup": [
+    "おばち",
+    "七海こなみ",
     "HEAVENLY",
-    "神薙-時うさぎ-",
-    "スキにNaRaReYo",
     "Try me",
-    "Seirius",
+    "スキにNaRaReYo",
+    "天空のシラバス",
     "Re:INCARNATION",
     "MASK OF GODDESS",
-    "七海こなみ",
-    "天空のシラバス"
+    "Seirius",
+    "神薙-時うさぎ-"
    ],
    "price": "",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -28771,10 +28771,16 @@
     "adults": 2
    },
    "searchQuery": "Taito--Tokyo--Japan",
-   "search": "おばちフェス.lab〜vol.6〜 秋葉原cosmiclab heavenly 神薙-時うさぎ- スキにnarareyo try me seirius re:incarnation mask of goddess 七海こなみ 天空のシラバス",
+   "search": "おばちフェス.lab〜vol.6〜 秋葉原cosmiclab おばち 七海こなみ heavenly try me スキにnarareyo 天空のシラバス re:incarnation mask of goddess seirius 神薙-時うさぎ-",
    "tourJa": "出典：アイドル現場",
    "station": "末広町",
-   "eventType": "対バン"
+   "eventType": "対バン",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/wDiBvobachiFES20273"
+    }
+   ]
   },
   {
    "id": "portal-idol-38a61a00f6",
@@ -56654,6 +56660,53 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/QV7BsCJxsTXjNoiRa4pW"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-212abfea2c",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/KONOME2027-0108",
+   "artist": "1/8(金)「KONOMATE新年会イベント」@秋葉原Venus",
+   "tour": "출처: TicketDive",
+   "venue": "秋葉原Venus",
+   "start": "2027-01-08",
+   "end": "2027-01-08",
+   "dateLabel": "2027.1.8(금)",
+   "time": "OPEN 18:40 / START 19:00",
+   "openTime": "18:40",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:40 / START 19:00",
+   "lineup": [
+    "MORE*",
+    "昼夜逆転",
+    "わんだふるぱれーど！",
+    "Cortile"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-08",
+    "checkout": "2027-01-09",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "1/8(金)「konomate新年会イベント」@秋葉原venus 秋葉原venus more* 昼夜逆転 わんだふるぱれーど！ cortile",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/KONOME2027-0108"
     }
    ]
   },
@@ -94437,6 +94490,54 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/bar-09"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-5e8d9e5a83",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/NanaseMahiro_birthday",
+   "artist": "💙七瀬まひろ 生誕祭2027🎤",
+   "tour": "출처: TicketDive",
+   "venue": "秋葉原CLUB GOODMAN",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "dateLabel": "2027.1.14(목)",
+   "time": "OPEN 17:00 / START 18:15",
+   "openTime": "17:00",
+   "startTime": "18:15",
+   "timeText": "OPEN 17:00 / START 18:15",
+   "lineup": [
+    "Fancy Film*",
+    "Coloration",
+    "青春のフロンティア",
+    "はいどーも！テラスマです！",
+    "ヴィランの掟"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-14",
+    "checkout": "2027-01-15",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "💙七瀬まひろ 生誕祭2027🎤 秋葉原club goodman fancy film* coloration 青春のフロンティア はいどーも！テラスマです！ ヴィランの掟",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/NanaseMahiro_birthday"
     }
    ]
   },
@@ -132864,6 +132965,50 @@
    ]
   },
   {
+   "id": "portal-tick-3ea82525ab",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/ayane-botti-time",
+   "artist": "橘彩音の『ぼっちじかん』",
+   "tour": "출처: TicketDive",
+   "venue": "Zirco Tokyo",
+   "start": "2027-02-01",
+   "end": "2027-02-01",
+   "dateLabel": "2027.2.1(월)",
+   "time": "OPEN 19:45 / START 20:15",
+   "openTime": "19:45",
+   "startTime": "20:15",
+   "timeText": "OPEN 19:45 / START 20:15",
+   "lineup": [
+    "橘彩音"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-01",
+    "checkout": "2027-02-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Tokyo--Japan",
+   "search": "橘彩音の『ぼっちじかん』 zirco tokyo 橘彩音",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/ayane-botti-time"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-7d6b1baaf7",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -149273,5 +149418,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-30T19:41:04+09:00"
+ "ticketdiveRefreshedAt": "2026-12-30T20:09:51+09:00"
 }
