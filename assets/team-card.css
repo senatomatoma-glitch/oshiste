@@ -706,7 +706,7 @@ html[data-lang="ja"] .tc-cheki-title {
 .tc-link--x:hover,
 .tc-link--x:focus-visible { border-color: #BDBDBD; background: #F4F4F4; color: #111111; }
 
-/* ── 🔗 공식 SNS 아이콘 버튼 (X · Instagram · YouTube) — 팀 프로필 모달 ──
+/* ── 🔗 공식 SNS 아이콘 버튼 (X · Instagram · YouTube · TikTok) — 팀 프로필 모달 ──
    data/team_social.json 의 링크로 전 팀에 바로 띄운다(없으면 team.links 폴백). */
 .tc-sns {
   display: flex;
@@ -735,6 +735,7 @@ html[data-lang="ja"] .tc-cheki-title {
   color: #FFFFFF;
 }
 .tc-sns-btn--youtube { background: #FFFFFF; border: 1.5px solid #EADCE2; }
+.tc-sns-btn--tiktok { background: #010101; color: #FFFFFF; }
 .tc-sns-btn:hover,
 .tc-sns-btn:focus-visible { transform: translateY(-1px); filter: brightness(1.06); outline: none; }
 .tc-sns-btn:active { transform: scale(0.96); }
@@ -1192,6 +1193,7 @@ html[data-lang="ja"] .solo-member-name { font-family: "Hiragino Maru Gothic ProN
   color: #FFFFFF;
 }
 .solo-sns-btn--youtube { background: #FFFFFF; border: 1.5px solid #EADCE2; }
+.solo-sns-btn--tiktok { background: #010101; color: #FFFFFF; }
 .solo-sns-btn:hover,
 .solo-sns-btn:focus-visible { filter: brightness(1.08); outline: none; }
 .solo-sns-btn:active { transform: scale(0.94); }

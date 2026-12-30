@@ -77,9 +77,10 @@ test('ranking.html: 세 번째 탭 `🌐 SNS 합계` · 전용 패널 · 한/일
   assert.ok(/<button class="rk-tab active"[^>]*data-rk-tab="members"[^>]*aria-selected="true"/.test(RANKING_HTML), 'X 멤버 탭 기본');
   const order = ['members', 'teams', 'sns'].map((t) => RANKING_HTML.indexOf('data-rk-tab="' + t + '"'));
   assert.deepEqual(order, order.slice().sort((a, b) => a - b));
-  // 안내문에 미수집(0 아님) 원칙이 적혀 있다
-  assert.ok(RANKING_HTML.includes("'미수집'으로 표시하고 합계에서 빼요"));
-  assert.ok(RANKING_HTML.includes('「未収集」と表示し、合計には含めません'));
+  // 안내문에 미수집(합계 제외) 원칙이 2줄 문구로 적혀 있다 (#117523 · 🌐 이모지 제거 #117536)
+  assert.ok(RANKING_HTML.includes("선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요."));
+  assert.ok(RANKING_HTML.includes('選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。'));
+  assert.ok(!RANKING_HTML.includes('data-ko="🌐 SNS 합계는'));
 });
 
 /* ---------- 🌐 SNS 합계 행 ---------- */
@@ -291,31 +292,31 @@ test('noteWrapHtml: `今後見直す場合があります。` 는 한 덩어리 
   assert.equal(core.noteWrapHtml('<b>x</b>'), '&lt;b&gt;x&lt;/b&gt;');
 });
 
-test('SNS 패널 일본어 안내문도 문구 단위 nowrap — 마지막 `す。` 외톨이 줄 방지 · 4大SNS 배지 8종', () => {
+test('SNS 패널 안내문 2줄 축약(#117523·#117536) — 한/일 문구 단위 nowrap · 🌐 이모지 제거', () => {
   const m = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?class="rk-panel-note"[^>]*data-ja="([^"]+)"/);
   assert.ok(m, 'SNS panel JA note attr');
   const jaNote = m[1];
-  assert.ok(jaNote.includes('TikTokフォロワーまで4大SNSの実測値'));
-  assert.ok(jaNote.includes('X・X+YT・X+IG・X+TT・X+YT+IG・X+YT+TT・X+IG+TT・X+YT+IG+TT'));
-  assert.ok(jaNote.includes('最初はXだけオン'), '기본 X만 ON 안내');
-  assert.ok(!jaNote.includes('TikTokはまだ未収集です'), '낡은 TikTok 미수집 문구 없음');
+  assert.equal(jaNote, '選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。');
+  assert.ok(!jaNote.includes('🌐'), '🌐 이모지 없음');
   const h = core.noteWrapHtml(jaNote);
-  assert.ok(h.includes('<span class="rk-nb">SNSの組み合わせです。</span>'), '마지막 문구가 통째로 nowrap');
-  assert.ok(h.includes('<span class="rk-nb">「未収集」と表示し、</span>'));
-  assert.ok(h.includes('<span class="rk-nb">TikTokフォロワーまで</span>'));
-  assert.ok(h.includes('<span class="rk-nb">4大SNSの</span>'));
-  assert.ok(h.includes('<span class="rk-nb">X+YT+IG+TT）は</span>'), '마지막 배지+）는 한 덩어리');
-  assert.ok(h.includes('<span class="rk-nb">計算し直します。</span>'), '새 문장도 문구 단위 nowrap');
-  assert.ok(h.includes('<span class="rk-nb">（最初はXだけオン）</span>'));
-  // 배지 목록은 조합 단위로 끊겨 줄바꿈 가능(태그 span 이 조합을 쪼개지 않는다)
-  for (const combo of ['X+YT・', 'X+IG・', 'X+TT・', 'X+YT+TT・', 'X+IG+TT・']) {
-    assert.ok(h.includes('<span class="rk-nb">' + combo + '</span>'), combo);
-  }
+  assert.ok(h.includes('<span class="rk-nb">選んだSNSの</span>'));
+  assert.ok(h.includes('<span class="rk-nb">実測値だけを</span>'));
+  assert.ok(h.includes('<span class="rk-nb">計算します。</span>'), '문장 끝 통째로 nowrap');
+  assert.ok(h.includes('<span class="rk-nb">「未収集」は</span>'));
+  assert.ok(h.includes('<span class="rk-nb">合計外です。</span>'));
   assert.equal(h.replace(/<[^>]+>/g, ''), jaNote);
   assert.ok(!jaNote.includes('収集中'), '금지 문구 収集中 없음');
-  // KO 안내문에도 칩 설명이 있다
+  // KO 안내문도 같은 2줄 문구 · 🌐 없음 · 문구 단위 nowrap
   const mk = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?class="rk-panel-note"[^>]*data-ko="([^"]+)"/);
-  assert.ok(mk && mk[1].includes('기본: X만 켜짐'));
+  assert.ok(mk && mk[1]);
+  const koNote = mk[1];
+  assert.equal(koNote, "선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.");
+  assert.ok(!koNote.includes('🌐'), '🌐 이모지 없음');
+  const hk = core.noteWrapHtml(koNote);
+  assert.ok(hk.includes('<span class="rk-nb">선택한 SNS 실측값만</span>'));
+  assert.ok(hk.includes('<span class="rk-nb">더해 순위를 계산해요.</span>'));
+  assert.ok(hk.includes('<span class="rk-nb">&#39;미수집&#39;은 합계에서 빠져요.</span>'), '따옴표는 HTML escape');
+  assert.equal(hk.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'"), koNote);
 });
 
 test('applyStaticCopy 가 안내문(분류·지역·패널)을 noteWrapHtml 로 다시 그리도록 연결돼 있다', () => {
@@ -345,7 +346,7 @@ test('SNS 멀티 토글 칩: ranking.html 에 X·YouTube·Instagram·TikTok 4칩
   const sortPos = RANKING_HTML.indexOf('class="rk-sort-bar"');
   assert.ok(sortPos < panelStart && panelStart < barPos && barPos < panelNotePos && panelNotePos < listPos);
   // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230g'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230h'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261230g'));
   // 상태 기본값도 X만 ON
   reset();

@@ -729,15 +729,13 @@ class SnsRankingPageTests(unittest.TestCase):
         # 기본 탭은 X 랭킹(멤버) 유지 — SNS 패널은 hidden
         self.assertRegex(self.html, r'<button class="rk-tab active"[^>]*data-rk-tab="members"[^>]*aria-selected="true"')
         self.assertRegex(self.html, r'<section class="rk-panel" id="rk-panel-sns"[^>]*hidden>')
-        # 안내문: 미수집(0 아님) · 4대 SNS 실측 · 8가지 조합 배지 설명, 한/일 쌍
-        self.assertIn("'미수집'으로 표시하고 합계에서 빼요", self.html)
-        self.assertIn("「未収集」と表示し、合計には含めません", self.html)
-        self.assertIn("4대 SNS 실측값", self.html)
-        self.assertIn("4大SNSの実測値", self.html)
-        self.assertIn("X+YT+IG+TT", self.html)
-        self.assertIn("X+TT", self.html)
-        self.assertIn("X+YT+TT", self.html)
-        self.assertIn("X+IG+TT", self.html)
+        # 안내문: 2026-12-30 #117523 2줄 문구로 축약 · #117536 🌐 이모지 제거 — 한/일 쌍
+        self.assertIn("선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.", self.html)
+        self.assertIn("選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。", self.html)
+        self.assertNotIn("4대 SNS 실측값을 그대로", self.html)
+        self.assertNotIn("4大SNSの実測値をそのまま", self.html)
+        self.assertNotIn('data-ko="🌐 SNS 합계는', self.html)
+        self.assertNotIn('data-ja="🌐 SNS合計は', self.html)
         # '아직 미수집' 이라는 낡은 TikTok 문구 제거
         self.assertNotIn("TikTok은 아직 미수집이에요", self.html)
         self.assertNotIn("TikTokはまだ未収集です", self.html)
@@ -759,7 +757,7 @@ class SnsRankingPageTests(unittest.TestCase):
                        "snsUncollected", "미수집", "未収集", "sns-cov", "rank-subrank",
                        "data-origin-rank", "data-sns-badge", "rankPosHtml(",
                        "tab === \"sns\"", "loadSns", "rk-period-chips",
-                       "TikTokフォロワーまで", "4大SNSの", "X+YT+IG+TT）は"):
+                       "선택한 SNS 실측값만", "実測値だけを", "合計外です。"):
             self.assertIn(needle, self.js, needle)
         # SNS 합계 탭에서는 기간 탭·등락 안내를 숨긴다
         self.assertIn("periodChips.hidden = state.tab === \"sns\"", self.js)
@@ -791,7 +789,7 @@ class SnsRankingPageTests(unittest.TestCase):
         rule = re.search(r"\.rk-nb\s*\{([^}]*)\}", self.css)
         self.assertTrue(rule and "nowrap" in rule.group(1))
         # 랭킹 버전 bump (#117315~#117365 SNS 플랫폼 멀티 토글 칩)
-        self.assertIn("assets/ranking.js?v=20261230g", self.html)
+        self.assertIn("assets/ranking.js?v=20261230h", self.html)
         self.assertIn("assets/ranking.css?v=20261230g", self.html)
         self.assertNotIn("assets/ranking.js?v=20261230f", self.html)
 

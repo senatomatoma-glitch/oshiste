@@ -33,7 +33,7 @@ const lookup = (name) => teamByNorm.get(normName(name)) || null;
 const X_ONLY_TEAM = TEAMS.teams.find((t) => {
   const s = SOCIAL.teams[normName(t.name)];
   const l = t.links || {};
-  return s && s.x && !s.instagram && !s.youtube && l.x && !l.instagram && !l.youtube;
+  return s && s.x && !s.instagram && !s.youtube && l.x && !l.instagram && !l.youtube && !l.tiktok;
 });
 const X_ONLY_SOCIAL = X_ONLY_TEAM ? SOCIAL.teams[normName(X_ONLY_TEAM.name)] : null;
 
@@ -221,16 +221,21 @@ test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이�
   assert.ok(TEAM_CARD.includes('{ key: "x", label: "X" }'));
   assert.ok(TEAM_CARD.includes('{ key: "instagram", label: "Instagram" }'));
   assert.ok(TEAM_CARD.includes('{ key: "youtube", label: "YouTube" }'));
+  // 2026-12-30 #117551·#117554 — TikTok 도 같은 정사각형 아이콘 버튼(검정 배경 + 시안/핑크 음표)
+  assert.ok(TEAM_CARD.includes('{ key: "tiktok", label: "TikTok" }'));
+  assert.ok(TEAM_CARD.includes('#25F4EE') && TEAM_CARD.includes('#FE2C55'), 'TikTok 시안/핑크 포인트');
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
   // no-cache fetch: teams · videos · cheki · social · followers = 5
   assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 5, 'teams/videos/cheki/social/followers = 5 no-cache fetch');
 });
 
 test('team-card.css: 공식 SNS 아이콘 버튼(모달·단독 카드) 스타일이 있다', () => {
-  for (const sel of ['.tc-sns ', '.tc-sns-btn ', '.tc-sns-btn--x ', '.tc-sns-btn--instagram ', '.tc-sns-btn--youtube ',
-    '.solo-sns ', '.solo-sns-btn ', '.solo-sns-btn--x ', '.solo-sns-btn--instagram ', '.solo-sns-btn--youtube ']) {
+  for (const sel of ['.tc-sns ', '.tc-sns-btn ', '.tc-sns-btn--x ', '.tc-sns-btn--instagram ', '.tc-sns-btn--youtube ', '.tc-sns-btn--tiktok ',
+    '.solo-sns ', '.solo-sns-btn ', '.solo-sns-btn--x ', '.solo-sns-btn--instagram ', '.solo-sns-btn--youtube ', '.solo-sns-btn--tiktok ']) {
     assert.ok(CSS.includes(sel), 'team-card.css :: ' + sel.trim());
   }
+  // TikTok 은 다른 3개와 같은 44px 정사각형 · 검정 배경
+  assert.ok(/\.tc-sns-btn--tiktok\s*\{[^}]*background:\s*#010101/.test(CSS));
   // 모달은 터치 44px, 단독 카드 미니 아이콘은 26px(터치는 크게 키우지 않음)
   assert.ok(/\.tc-sns-btn\s*\{[^}]*width: 44px/.test(CSS));
   assert.ok(/\.solo-sns-btn\s*\{[^}]*width: 26px/.test(CSS));
@@ -309,6 +314,28 @@ test('모달: 脳内パステル — X · Instagram · YouTube 3개 공식 아�
   assert.equal(byClass(overlay2, 'tc-sns-btn').length, 3);
   assert.equal(byClass(overlay2, 'tc-link--x').length, 0);
   assert.equal(byClass(overlay2, 'tc-link--official').length, 1, '공식 사이트 링크는 그대로');
+});
+
+test('모달: =LOVE — X·Instagram·YouTube·TikTok 4개 아이콘 버튼이 한 줄에 (#117551·#117554)', async () => {
+  const { api, document } = loadTeamCard('ko');
+  api.open('=LOVE', null, {});
+  await flush(); await flush(); await flush(); await flush();
+  const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
+  const sns = byClass(overlay, 'tc-sns')[0];
+  assert.ok(sns, 'tc-sns row');
+  const btns = byClass(sns, 'tc-sns-btn');
+  assert.deepEqual(btns.map((b) => b.className.split(' ').pop()),
+    ['tc-sns-btn--x', 'tc-sns-btn--instagram', 'tc-sns-btn--youtube', 'tc-sns-btn--tiktok']);
+  const love = TEAMS.teams.find((t) => t.name === '=LOVE');
+  assert.equal(btns[3].href, love.links.tiktok);
+  assert.equal(btns[3].target, '_blank');
+  assert.ok(String(btns[3].rel).includes('noopener'));
+  assert.ok(String(btns[3].getAttribute('aria-label')).includes('=LOVE'));
+  assert.ok(String(btns[3].getAttribute('aria-label')).includes('TikTok'));
+  const svg = String(btns[3].innerHTML);
+  assert.ok(svg.includes('<svg') && svg.includes('#25F4EE') && svg.includes('#FE2C55'), 'TikTok SVG 아이콘');
+  // TikTok 이 tc-link 텍스트 버튼(`TikTok ↗`)으로 다음 줄에 또 나오지 않는다
+  assert.equal(byClass(overlay, 'tc-link--tiktok').length, 0, 'no duplicate TikTok text button');
 });
 
 test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 아이콘 버튼이 뜬다', async () => {

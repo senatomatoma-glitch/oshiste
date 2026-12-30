@@ -1277,9 +1277,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261230a">', self.head)
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230g">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261230g" defer></script>', self.html)
-        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261230b">', self.head)
-        self.assertIn('<script src="assets/team-card.js?v=20261230b" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230h" defer></script>', self.html)
+        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261230c">', self.head)
+        self.assertIn('<script src="assets/team-card.js?v=20261230c" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
 
     def test_js_reads_data_and_renders_both_rankings(self):

@@ -34,7 +34,7 @@
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261230a">
   <link rel="stylesheet" href="assets/ranking.css?v=20261230g">
-  <link rel="stylesheet" href="assets/team-card.css?v=20261230b">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261230c">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"CollectionPage","@id":"https://oshiste.com/ranking.html#webpage","url":"https://oshiste.com/ranking.html","name":"오시스테 · 🏆 멤버·그룹 X 팔로워 랭킹","description":"오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.","inLanguage":["ko","ja"],"isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"breadcrumb":{"@id":"https://oshiste.com/ranking.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oshiste.com/ranking.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"오시스테","item":"https://oshiste.com/idol-stay.html"},{"@type":"ListItem","position":2,"name":"🏆 랭킹","item":"https://oshiste.com/ranking.html"}]}]}</script>
@@ -212,7 +212,7 @@
           <button class="rk-sns-plat-reset" id="rk-sns-plat-reset" type="button" data-mode="all">4개 모두 더하기</button>
         </div>
       </div>
-      <p class="rk-panel-note" data-ko="🌐 SNS 합계는 X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워까지 4대 SNS 실측값을 그대로 더한 값이에요. 아직 수집하지 않은 플랫폼은 0 대신 '미수집'으로 표시하고 합계에서 빼요. 팀 옆 배지(X · X+YT · X+IG · X+TT · X+YT+IG · X+YT+TT · X+IG+TT · X+YT+IG+TT)는 합계에 실제로 들어간 SNS 조합이에요. 위 칩으로 플랫폼을 켜고 끄면 선택한 SNS만 더해 합계와 순위를 바로 다시 계산해요. (기본: X만 켜짐)" data-ja="🌐 SNS合計は、X（グループメンバー合計）＋YouTube登録者＋Instagramフォロワー＋TikTokフォロワーまで4大SNSの実測値をそのまま足した値です。まだ収集していないプラットフォームは0ではなく「未収集」と表示し、合計には含めません。チーム横のバッジ（X・X+YT・X+IG・X+TT・X+YT+IG・X+YT+TT・X+IG+TT・X+YT+IG+TT）は合計に実際に含まれたSNSの組み合わせです。上のチップでプラットフォームをオン・オフすると、選んだSNSだけを足して合計と順位をすぐに計算し直します。（最初はXだけオン）">🌐 SNS 합계는 X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워까지 4대 SNS 실측값을 그대로 더한 값이에요. 아직 수집하지 않은 플랫폼은 0 대신 '미수집'으로 표시하고 합계에서 빼요. 팀 옆 배지(X · X+YT · X+IG · X+TT · X+YT+IG · X+YT+TT · X+IG+TT · X+YT+IG+TT)는 합계에 실제로 들어간 SNS 조합이에요. 위 칩으로 플랫폼을 켜고 끄면 선택한 SNS만 더해 합계와 순위를 바로 다시 계산해요. (기본: X만 켜짐)</p>
+      <p class="rk-panel-note" data-ko="선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요." data-ja="選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。">선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.</p>
       <p class="rk-result" id="rk-sns-result" aria-live="polite"></p>
       <ol id="rk-sns-list" class="rank-list team-rank-list sns-rank-list" aria-live="polite"></ol>
       <p class="empty-note" id="rk-sns-empty" hidden data-ko="아직 SNS 합계를 낼 수 있는 팀이 없어요." data-ja="まだSNS合計を出せるチームがいません。">아직 SNS 합계를 낼 수 있는 팀이 없어요.</p>
@@ -256,7 +256,7 @@
     <p class="note" data-ko="출처: X 공개 프로필 · 오시스테 멤버 프로필(idol_team_profiles.json) 기준 · 멤버·그룹 사진은 오시스테 프로필 이미지" data-ja="出典：Xの公開プロフィール・推しステのメンバープロフィール（idol_team_profiles.json）基準・メンバー・グループ写真は推しステのプロフィール画像">출처: X 공개 프로필 · 오시스테 멤버 프로필(idol_team_profiles.json) 기준 · 멤버·그룹 사진은 오시스테 프로필 이미지</p>
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
-  <script src="assets/team-card.js?v=20261230b" defer></script>
-  <script src="assets/ranking.js?v=20261230g" defer></script>
+  <script src="assets/team-card.js?v=20261230c" defer></script>
+  <script src="assets/ranking.js?v=20261230h" defer></script>
 </body>
 </html>
