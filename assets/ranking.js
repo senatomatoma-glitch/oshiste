@@ -9,6 +9,22 @@
   "use strict";
 
   var DATA_URL = "data/idol_member_followers.json";
+  /* 증감 기간 탭 — 2026-12-30 세나님 확정 #114489·#114494: 증감수는 주 / 월 / 분기 / 반년 / 연도.
+   *  - 주(7일)는 기존 기본값(문서의 comparedTo = 가장 가까운 과거 스냅샷)을 그대로 쓴다.
+   *  - 월(30)·분기(90)·반년(180)·연도(365)는 「오늘 - 기간일」 이전에 있는 스냅샷 중 가장 최근 것을 골라
+   *    data/follower_snapshots/<날짜>.json 을 동적으로 읽어 followersDelta · rankDelta · tierRankDelta 를 다시 계산한다.
+   *  - 그 기간만큼 오래된 스냅샷이 아직 없으면(현재는 2026-12-28 최초 스냅샷뿐) 숫자를 지어내지 않고
+   *    「데이터 축적 중」 안내만 보여 준다. 스냅샷이 쌓이면 자동으로 활성화된다. */
+  var SNAPSHOTS_BASE = "data/follower_snapshots/";
+  var PERIODS = [
+    { key: "week", days: 7 },
+    { key: "month", days: 30 },
+    { key: "quarter", days: 90 },
+    { key: "half", days: 180 },
+    { key: "year", days: 365 }
+  ];
+  var PERIOD_KEYS = ["week", "month", "quarter", "half", "year"];
+  var YMD_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
   var STR = {
     ko: {
@@ -44,6 +60,12 @@
       handleAria: function (name) { return name + " X 프로필"; },
       deltaNotePending: "📈 다음 주 갱신부터 전주 대비 등락 표시",
       deltaNoteCompared: function (d) { return "📈 전주 대비 등락 (" + d + " 기준)"; },
+      periodAria: "증감 기간 선택",
+      periods: { week: "주", month: "월", quarter: "분기", half: "반년", year: "연도" },
+      periodWide: { week: "전주 대비", month: "전월 대비", quarter: "전분기 대비", half: "반년 대비", year: "전년 대비" },
+      deltaNotePeriod: function (wide, d) { return "📈 " + wide + " 등락 (" + d + " 기준)"; },
+      accumulating: function (start, ym) { return "데이터 축적 중 · 집계 시작: " + start + " (약 " + ym + "부터 표시 예정)"; },
+      periodLoadError: "기간 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
       deltaUpAria: function (n) { return "전주 대비 " + n + "위 상승"; },
       deltaDownAria: function (n) { return "전주 대비 " + n + "위 하락"; },
       deltaSameAria: "전주 대비 순위 변동 없음",
@@ -62,6 +84,7 @@
       newsDown: "🔻 급감",
       newsMore: function (n) { return "외 " + n + "명"; },
       newsUntil: function (d) { return "~" + d + "까지"; },
+      newsGo: function (who) { return who + " 관련 공연 보기"; },
       suffix: "만"
     },
     ja: {
@@ -97,6 +120,12 @@
       handleAria: function (name) { return name + " のXプロフィール"; },
       deltaNotePending: "📈 次回更新から前週比を表示",
       deltaNoteCompared: function (d) { return "📈 前週比の変動（" + d + " 基準）"; },
+      periodAria: "増減期間の選択",
+      periods: { week: "週", month: "月", quarter: "四半期", half: "半年", year: "年" },
+      periodWide: { week: "前週比", month: "前月比", quarter: "前四半期比", half: "半年比", year: "前年比" },
+      deltaNotePeriod: function (wide, d) { return "📈 " + wide + "の変動（" + d + " 基準）"; },
+      accumulating: function (start, ym) { return "データ蓄積中・集計開始: " + start + "（" + ym + "頃から表示予定）"; },
+      periodLoadError: "期間データを読み込めませんでした。しばらくしてからもう一度お試しください。",
       deltaUpAria: function (n) { return "前週比 " + n + "位上昇"; },
       deltaDownAria: function (n) { return "前週比 " + n + "位下落"; },
       deltaSameAria: "前週比 順位変動なし",
@@ -115,13 +144,15 @@
       newsDown: "🔻 急減",
       newsMore: function (n) { return "ほか" + n + "名"; },
       newsUntil: function (d) { return "~" + d + "まで"; },
+      newsGo: function (who) { return who + " の関連公演を見る"; },
       suffix: "万"
     }
   };
 
   /* tier: 전체 / 메이저 / 지하 필터 — 두 탭(멤버·그룹 합계)에 똑같이 걸리고,
    *       걸러진 목록 기준으로 순위(1, 2, 3…)를 다시 매긴다. data 의 tier 필드(major|underground)를 쓴다. */
-  var state = { lang: "ko", tab: "members", tier: "all", region: "all", sort: "desc", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null };
+  var state = { lang: "ko", tab: "members", tier: "all", region: "all", sort: "desc", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null,
+    period: "week", periodDeltas: null, periodActiveDate: "", periodError: false, periodReqId: 0, snapCache: {} };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -295,18 +326,14 @@
     }
     var resT = byId("rk-team-result");
     if (resT) resT.textContent = T.resultTeams(visibleTeams().length);
-    // 📈 전주 대비 등락 안내 한 줄 — 비교 기준(comparedTo)이 아직 없으면 다음 갱신부터 표시한다고만 알린다.
+    // 📈 등락 안내 한 줄 — 기간 탭(주/월/분기/반년/연도)에 따라 문구가 바뀐다.
+    // 기간 스냅샷이 아직 없으면 숫자를 지어내지 않고 「데이터 축적 중」 컴팩트 안내만 보여 준다.
     var deltaNote = byId("rk-delta-note");
     if (deltaNote) {
-      if (doc.isSample) {
-        deltaNote.hidden = true;
-      } else if (doc.comparedTo) {
-        deltaNote.hidden = false;
-        deltaNote.textContent = T.deltaNoteCompared(doc.comparedTo);
-      } else {
-        deltaNote.hidden = false;
-        deltaNote.textContent = T.deltaNotePending;
-      }
+      var note = deltaNoteState(doc);
+      deltaNote.hidden = !!note.hidden;
+      deltaNote.textContent = note.text;
+      if (deltaNote.classList) deltaNote.classList.toggle("is-pending", !!note.pending);
     }
     renderNewsBanner();
   }
@@ -371,17 +398,39 @@
     var p = Math.abs(Number(pct) * 100).toFixed(1);
     return (Number(pct) < 0 ? "-" : "+") + p + "%";
   }
-  function newsItemHtml(q, T) {
+  /* 급변 배너 행 → 관련 공연: 팀 카드 모달의 「이 팀의 다른 공연 보기」와 같은 팀 공연 필터 URL.
+   * (team-card.js applyOtherShows: idol-stay.html?team=<팀명>, JA 는 &lang=ja — idol-stay 의 팀 필터는 팀명 검색)
+   * 팀 키가 없으면 @handle X 프로필 링크, 그것도 없으면 비클릭 폴백. 2026-12-30 세나님 지시 #114553. */
+  function newsTeamHref(q, lang) {
+    var team = String((q && (q.team || q.teamKey)) || "").trim();
+    if (!team) return "";
+    var href = "idol-stay.html?team=" + encodeURIComponent(team);
+    if (lang === "ja") href += "&lang=ja";
+    return href;
+  }
+  function newsItemHtml(q, T, lang) {
+    lang = lang || (T === STR.ja ? "ja" : "ko");
     var who = (q.team ? q.team + " " : "") + (q.name || "") + (q.handle ? " (" + "@" + q.handle + ")" : "");
     var nums = exactNumber(Number(q.previous)) + " → " + exactNumber(Number(q.current)) + " (" + newsPctText(newsPct(q)) + ")";
     var up = newsDelta(q) >= 0;
     var dir = up ? "up" : "down";
-    return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
+    var inner =
       '<span class="rk-news-dir ' + dir + '">' + esc(up ? T.newsUp : T.newsDown) + "</span>" +
       '<span class="rk-news-name">' + esc(who) + "</span>" +
       '<span class="rk-news-num">' + esc(nums) + "</span>" +
-      '<span class="rk-news-why">' + esc(up ? T.newsWhyUp : T.newsWhyDown) + "</span>" +
-      "</li>";
+      '<span class="rk-news-why">' + esc(up ? T.newsWhyUp : T.newsWhyDown) + "</span>";
+    var go = '<span class="rk-news-go" aria-label="' + esc(T.newsGo ? T.newsGo(who) : "") + '">↗</span>';
+    var teamHref = newsTeamHref(q, lang);
+    if (teamHref) {
+      return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
+        '<a class="rk-news-link" href="' + esc(teamHref) + '">' + inner + go + "</a></li>";
+    }
+    var handle = String((q && q.handle) || "").trim().replace(/^@/, "");
+    if (handle) {
+      return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
+        '<a class="rk-news-link" href="' + esc("https://x.com/" + handle) + '" target="_blank" rel="noopener noreferrer">' + inner + go + "</a></li>";
+    }
+    return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '"><div class="rk-news-plain">' + inner + "</div></li>";
   }
   function renderNewsBanner(nowMs) {
     var box = byId("rk-news-banner");
@@ -402,7 +451,7 @@
       if (untilEl) untilEl.textContent = "";
       return;
     }
-    if (list) list.innerHTML = news.shown.map(function (q) { return newsItemHtml(q, T); }).join("");
+    if (list) list.innerHTML = news.shown.map(function (q) { return newsItemHtml(q, T, state.lang); }).join("");
     if (more) {
       more.hidden = news.hidden <= 0;
       more.textContent = news.hidden > 0 ? T.newsMore(news.hidden) : "";
@@ -472,7 +521,235 @@
 
   /* ---------- 📈 전주 대비 등락 (comparedTo 가 있을 때만 — 없으면 아무 화살표도 그리지 않는다) ---------- */
   function comparedTo() {
+    if (state.period !== "week") return state.periodActiveDate || "";
     return (state.data && state.data.comparedTo) ? String(state.data.comparedTo) : "";
+  }
+
+  /* ---------- 📅 증감 기간 탭 (주 / 월 / 분기 / 반년 / 연도) ----------
+   * 스냅샷 JSON(data/follower_snapshots/<YYYY-MM-DD>.json)에는 tier 가 없는 2026-12-28 최초 스냅샷이 있다.
+   * sync_member_followers.py 의 SNAPSHOT_TIER_HINTS 와 같은 보완표로 그날 tier 를 복원해 tierRankDelta 를 다시 매긴다. */
+  var SNAPSHOT_TIER_HINTS = {
+    "2026-12-28": {
+      members: {
+        suganami_mirei: "major", "13mizuki_5": "underground", uta__0624: "underground", ufk_yeshappy: "underground",
+        jiemei_tsumugi: "underground", bavorock0223: "underground", ikuro9: "underground",
+        yamaga_jr_gong: "underground", arisa_rabbitbit: "underground", sugoigasuto: "underground",
+        kousukeusemusic: "underground", boasenpai: "underground", mby_ruru_: "underground",
+        momose_sena: "underground", tsi_999: "underground", livreal_fuyumu: "underground",
+        more_mio_m: "underground", buchi_sugoi_usa: "underground", mby_mei: "underground",
+        mint_icenuts: "underground", yokoyama_hiyori: "underground", asagiri_s2: "underground",
+        ic_usagi: "underground", lilia_hns: "underground", melnoir_nana: "underground"
+      },
+      teams: {
+        "朝練ガールズ": "underground", "すごいバンド名にしたかった": "underground", "哲誠": "underground"
+      }
+    }
+  };
+
+  function periodDef(key) {
+    for (var i = 0; i < PERIODS.length; i++) if (PERIODS[i].key === key) return PERIODS[i];
+    return PERIODS[0];
+  }
+  function periodLabel(key, lang) {
+    var T = STR[lang] || STR.ko;
+    return (T.periods && T.periods[key]) || key;
+  }
+  function parseYmd(value) {
+    var m = YMD_RE.exec(String(value || "").trim());
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function ymdFromMs(ms) {
+    var d = new Date(ms);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+  function addDaysYmd(ymd, days) {
+    var t = parseYmd(ymd);
+    if (t === null) return "";
+    return ymdFromMs(t + Number(days || 0) * 24 * 60 * 60 * 1000);
+  }
+  function memberKeyOf(m) {
+    return String((m && m.handle) || "").trim().toLowerCase().replace(/^@/, "");
+  }
+  function teamKeyOf(t) {
+    return String((t && t.teamKey) || "").trim();
+  }
+  function validTier(value) {
+    return (value === "major" || value === "underground") ? value : "";
+  }
+
+  /* 문서에 노출된 스냅샷 날짜 목록(availableSnapshots + comparedTo/prevSnapshot) — 오름차순·중복 제거. */
+  function availableSnapshotDates(doc) {
+    var out = [];
+    function add(d) {
+      d = String(d || "").trim();
+      if (YMD_RE.test(d) && out.indexOf(d) < 0) out.push(d);
+    }
+    if (doc) {
+      (Array.isArray(doc.availableSnapshots) ? doc.availableSnapshots : []).forEach(add);
+      add(doc.comparedTo);
+      add(doc.prevSnapshot);
+    }
+    out.sort();
+    return out;
+  }
+  function accumulationStart(doc) {
+    if (!doc) return "";
+    var dates = availableSnapshotDates(doc);
+    return dates.length ? dates[0] : String(doc.checkedAt || "").trim();
+  }
+  /* 기간별 비교 대상 스냅샷 날짜 — 없으면 ""(숫자를 지어내지 않는다).
+   *  - 주: 문서의 comparedTo(기본값 = 가장 가까운 과거 스냅샷)
+   *  - 월/분기/반년/연도: 기준일 - 기간일 이전(<=)의 스냅샷 중 가장 최근 날짜. */
+  function pickSnapshotDate(doc, periodKey) {
+    if (!doc) return "";
+    var today = String(doc.checkedAt || "").trim();
+    if (periodKey === "week") {
+      var cmp = String(doc.comparedTo || "").trim();
+      return (YMD_RE.test(cmp) && (!today || cmp < today)) ? cmp : "";
+    }
+    if (!periodDef(periodKey) || PERIOD_KEYS.indexOf(periodKey) < 0) return "";
+    if (!YMD_RE.test(today)) return "";
+    var target = addDaysYmd(today, -periodDef(periodKey).days);
+    var dates = availableSnapshotDates(doc).filter(function (d) { return d < today && d <= target; });
+    return dates.length ? dates[dates.length - 1] : "";
+  }
+  /* 기간 스냅샷이 아직 없을 때 「약 YYYY-MM부터 표시 예정」 — 최초 스냅샷 날짜 + 기간일. */
+  function expectedAvailableMonth(doc, periodKey) {
+    var P = periodDef(periodKey);
+    var start = accumulationStart(doc);
+    if (!start) return "";
+    var ready = addDaysYmd(start, P.days);
+    return ready ? ready.slice(0, 7) : "";
+  }
+
+  function tierRankMap(items, keyOf, tierOfFn) {
+    var sorted = items.slice().sort(function (a, b) {
+      return (Number(a && a.rank) || 0) - (Number(b && b.rank) || 0);
+    });
+    var counters = { major: 0, underground: 0 };
+    var out = {};
+    sorted.forEach(function (it) {
+      var k = keyOf(it), t = tierOfFn(it);
+      if (!k || !t) return;
+      counters[t] += 1;
+      out[k] = counters[t];
+    });
+    return out;
+  }
+  function snapshotTierRankMap(entries, hintMap, currTierMap) {
+    var list = [];
+    Object.keys(entries || {}).forEach(function (k) { list.push({ key: k, rec: entries[k] }); });
+    list.sort(function (a, b) { return (Number(a.rec && a.rec.rank) || 0) - (Number(b.rec && b.rec.rank) || 0); });
+    var counters = { major: 0, underground: 0 };
+    var out = {};
+    list.forEach(function (x) {
+      var rec = x.rec;
+      if (!rec || typeof rec !== "object") return;
+      var t = validTier(rec.tier) || (hintMap && hintMap[x.key]) || currTierMap[x.key] || "";
+      if (!t) return;
+      counters[t] += 1;
+      out[x.key] = counters[t];
+    });
+    return out;
+  }
+  function isIntegerNumber(v) {
+    return typeof v === "number" && isFinite(v);
+  }
+
+  /* 현재 문서 + 기간 스냅샷 → 멤버·팀별 {rankDelta, followersDelta, tierRankDelta, isNew} 재계산.
+   * rankDelta = 지난 순위 - 지금 순위 (양수 = 상승 ▲), followersDelta = 지금 - 지난 (팀은 followersSum).
+   * 스냅샷에 없는 멤버·팀은 isNew=true(비교값 없음). */
+  function computePeriodDeltas(doc, snap, snapshotDate) {
+    var result = { date: String(snapshotDate || ""), members: {}, teams: {} };
+    if (!doc || !snap) return result;
+    var dateKey = String(snapshotDate || snap.date || "").trim();
+    var hints = SNAPSHOT_TIER_HINTS[dateKey] || {};
+    var snapMembers = (snap.members && typeof snap.members === "object") ? snap.members : {};
+    var snapTeams = (snap.teams && typeof snap.teams === "object") ? snap.teams : {};
+    var members = Array.isArray(doc.members) ? doc.members : [];
+    var teams = Array.isArray(doc.teams) ? doc.teams : [];
+
+    var currMemberTier = {};
+    members.forEach(function (m) { var k = memberKeyOf(m); if (k) currMemberTier[k] = validTier(m.tier) || "underground"; });
+    var currMemberTierRank = tierRankMap(members, memberKeyOf, function (m) { return validTier(m.tier) || "underground"; });
+    var prevMemberTierRank = snapshotTierRankMap(snapMembers, hints.members || {}, currMemberTier);
+    members.forEach(function (m) {
+      var k = memberKeyOf(m);
+      if (!k) return;
+      var prev = snapMembers[k];
+      var tr = currMemberTierRank[k], ptr = prevMemberTierRank[k];
+      var rec = { rankDelta: null, followersDelta: null, tierRankDelta: null, isNew: false };
+      rec.tierRank = (tr === undefined) ? null : tr;
+      rec.tierRankDelta = (tr !== undefined && ptr !== undefined) ? (ptr - tr) : null;
+      if (!prev || !isIntegerNumber(prev.rank) || !isIntegerNumber(prev.followers)) {
+        rec.isNew = true;
+      } else {
+        rec.rankDelta = prev.rank - Number(m.rank);
+        rec.followersDelta = Number(m.followers) - prev.followers;
+      }
+      result.members[k] = rec;
+    });
+
+    var currTeamTier = {};
+    teams.forEach(function (t) { var k = teamKeyOf(t); if (k) currTeamTier[k] = validTier(t.tier) || "underground"; });
+    var currTeamTierRank = tierRankMap(teams, teamKeyOf, function (t) { return validTier(t.tier) || "underground"; });
+    var prevTeamTierRank = snapshotTierRankMap(snapTeams, hints.teams || {}, currTeamTier);
+    teams.forEach(function (t) {
+      var k = teamKeyOf(t);
+      if (!k) return;
+      var prev = snapTeams[k];
+      var tr = currTeamTierRank[k], ptr = prevTeamTierRank[k];
+      var rec = { rankDelta: null, followersDelta: null, tierRankDelta: null, isNew: false };
+      rec.tierRank = (tr === undefined) ? null : tr;
+      rec.tierRankDelta = (tr !== undefined && ptr !== undefined) ? (ptr - tr) : null;
+      if (!prev || !isIntegerNumber(prev.rank) || !isIntegerNumber(prev.followersSum)) {
+        rec.isNew = true;
+      } else {
+        rec.rankDelta = prev.rank - Number(t.rank);
+        rec.followersDelta = Number(t.followersSum) - prev.followersSum;
+      }
+      result.teams[k] = rec;
+    });
+    return result;
+  }
+
+  /* 기간 오버레이 — 주(기본)는 문서에 들어 있는 기존 등락 값을 그대로 쓰고,
+   * 다른 기간은 그 기간 스냅샷에서 다시 계산한 값으로 갈아 끼운다. 데이터가 없으면 등락 없음(null). */
+  function cloneWithDeltas(item, d) {
+    var out = {};
+    for (var k in item) { if (Object.prototype.hasOwnProperty.call(item, k)) out[k] = item[k]; }
+    out.rankDelta = d ? d.rankDelta : null;
+    out.followersDelta = d ? d.followersDelta : null;
+    out.tierRankDelta = d ? d.tierRankDelta : null;
+    out.isNew = d ? !!d.isNew : false;
+    return out;
+  }
+  function viewMember(m) {
+    if (state.period === "week" || !m) return m;
+    var d = (state.periodDeltas && state.periodDeltas.members) ? state.periodDeltas.members[memberKeyOf(m)] : null;
+    return cloneWithDeltas(m, d);
+  }
+  function viewTeam(t) {
+    if (state.period === "week" || !t) return t;
+    var d = (state.periodDeltas && state.periodDeltas.teams) ? state.periodDeltas.teams[teamKeyOf(t)] : null;
+    return cloneWithDeltas(t, d);
+  }
+
+  /* 상단 등락 안내 한 줄 — 기간별 문구. 상태 없음(축적 중)은 컴팩트 안내 + is-pending(중립색). */
+  function deltaNoteState(doc) {
+    var T = tr();
+    if (!doc || doc.isSample) return { text: "", pending: false, hidden: true };
+    if (state.period === "week") {
+      if (doc.comparedTo) return { text: T.deltaNoteCompared(doc.comparedTo), pending: false, hidden: false };
+      return { text: T.deltaNotePending, pending: false, hidden: false };
+    }
+    if (state.periodError) return { text: T.periodLoadError, pending: true, hidden: false };
+    if (state.periodActiveDate) return { text: T.deltaNotePeriod(T.periodWide[state.period], state.periodActiveDate), pending: false, hidden: false };
+    var start = accumulationStart(doc) || String(doc.checkedAt || "");
+    var ym = expectedAvailableMonth(doc, state.period);
+    return { text: T.accumulating(start, ym), pending: true, hidden: false };
   }
   function compactDelta(n, lang) {
     var v = Math.abs(Number(n));
@@ -536,6 +813,7 @@
 
   function memberRowHtml(m, displayRank) {
     var T = tr();
+    var m = viewMember(m);
     var name = displayName(m);
     var teamHref = "idol-stay.html?team=" + encodeURIComponent(m.team || "");
     var handleUrl = /^https?:/i.test(m.xUrl || "") ? m.xUrl : (m.handle ? "https://x.com/" + m.handle : "");
@@ -562,6 +840,7 @@
 
   function teamRowHtml(t, displayRank) {
     var T = tr();
+    var t = viewTeam(t);
     var teamHref = "idol-stay.html?team=" + encodeURIComponent(t.name || "");
     var counted = Number(t.countedMembers) || 0;
     var total = Number(t.memberCount) || counted;
@@ -723,9 +1002,85 @@
   function renderAll() {
     renderStats();
     rebuildTeamSelect();
+    applyPeriod(false);
+  }
+
+  /* ---------- 증감 기간 탭: 주 / 월 / 분기 / 반년 / 연도 ---------- */
+  function refreshLists() {
     renderMembers();
     renderTeams();
     updateDynamicCopy();
+  }
+  function syncPeriodChips() {
+    document.querySelectorAll("[data-rk-period]").forEach(function (btn) {
+      var on = btn.getAttribute("data-rk-period") === state.period;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  /* 선택한 기간의 스냅샷을 찾아(있으면) 동적으로 읽고 등락을 다시 계산한다. 없으면 등락 없음 + 축적 중 안내. */
+  function applyPeriod(forceLoad) {
+    var doc = state.data;
+    if (!doc) return;
+    if (state.period === "week") {
+      state.periodDeltas = null;
+      state.periodError = false;
+      state.periodActiveDate = doc.comparedTo ? String(doc.comparedTo) : "";
+      refreshLists();
+      return;
+    }
+    var date = pickSnapshotDate(doc, state.period);
+    state.periodError = false;
+    state.periodActiveDate = date || "";
+    state.periodDeltas = null;
+    if (!date) { refreshLists(); return; }
+    var cached = state.snapCache[date];
+    if (cached && cached.status === "ready") {
+      state.periodDeltas = computePeriodDeltas(doc, cached.data, date);
+      refreshLists();
+      return;
+    }
+    if (cached && cached.status === "error") {
+      state.periodActiveDate = "";
+      state.periodError = true;
+      refreshLists();
+      return;
+    }
+    // 로드 중에는 등락 없이 안내만 (숫자를 지어내지 않는다)
+    refreshLists();
+    if (cached && cached.status === "loading" && !forceLoad) return;
+    state.snapCache[date] = { status: "loading", data: null };
+    var reqPeriod = state.period;
+    var reqId = ++state.periodReqId;
+    fetch(SNAPSHOTS_BASE + date + ".json", { cache: "force-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (snap) {
+        if (!snap || typeof snap !== "object" || !snap.members || !snap.teams) throw new Error("bad snapshot");
+        state.snapCache[date] = { status: "ready", data: snap };
+        if (state.period !== reqPeriod || state.periodActiveDate !== date || reqId !== state.periodReqId) return;
+        if (!state.data) return;
+        state.periodDeltas = computePeriodDeltas(state.data, snap, date);
+        refreshLists();
+      })
+      .catch(function () {
+        state.snapCache[date] = { status: "error", data: null };
+        if (state.period !== reqPeriod || state.periodActiveDate !== date || reqId !== state.periodReqId) return;
+        state.periodActiveDate = "";
+        state.periodError = true;
+        refreshLists();
+      });
+  }
+  function setPeriod(key, silent) {
+    if (PERIOD_KEYS.indexOf(key) < 0) key = "week";
+    state.period = key;
+    syncPeriodChips();
+    applyPeriod(true);
+    if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+      window.OshisteGA4.event("filter_use", { filter_type: "ranking_period", filter_value: key });
+    }
   }
 
   /* ---------- 탭 ---------- */
@@ -799,6 +1154,16 @@
     if (initialTab === "teams") state.tab = "teams";
     var initialTeam = queryParam("team");
     if (initialTeam) state.team = initialTeam;
+    var initialPeriod = queryParam("period");
+    if (PERIOD_KEYS.indexOf(initialPeriod) >= 0) state.period = initialPeriod;
+
+    // 증감 기간 탭 (주 / 월 / 분기 / 반년 / 연도) — 기본 선택 주.
+    document.querySelectorAll("[data-rk-period]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setPeriod(btn.getAttribute("data-rk-period"));
+      });
+    });
+    syncPeriodChips();
 
     var tabs = document.querySelectorAll("[data-rk-tab]");
     tabs.forEach(function (btn) {
@@ -968,7 +1333,33 @@
       isNewsWorthy: isNewsWorthy,
       newsValidUntil: newsValidUntil,
       newsItemHtml: newsItemHtml,
+      newsTeamHref: newsTeamHref,
       NEWS_MAX: NEWS_MAX,
+      NEWS_MIN: { prev: NEWS_MIN_PREV, delta: NEWS_MIN_DELTA, pct: NEWS_MIN_PCT },
+      /* 📅 기간 탭 (주/월/분기/반년/연도) — 순수 계산·테스트용 */
+      periods: PERIODS,
+      periodKeys: PERIOD_KEYS,
+      periodLabel: periodLabel,
+      addDaysYmd: addDaysYmd,
+      availableSnapshotDates: availableSnapshotDates,
+      accumulationStart: accumulationStart,
+      pickSnapshotDate: pickSnapshotDate,
+      expectedAvailableMonth: expectedAvailableMonth,
+      computePeriodDeltas: computePeriodDeltas,
+      deltaNoteState: deltaNoteState,
+      viewMember: viewMember,
+      viewTeam: viewTeam,
+      comparedTo: comparedTo,
+      memberKeyOf: memberKeyOf,
+      teamKeyOf: teamKeyOf,
+      setPeriodView: function (period, overlay, activeDate) {
+        state.period = PERIOD_KEYS.indexOf(period) >= 0 ? period : "week";
+        state.periodDeltas = overlay || null;
+        state.periodActiveDate = activeDate || "";
+        state.periodError = false;
+      },
+      setLang: function (lang) { state.lang = lang === "ja" ? "ja" : "ko"; },
+      setData: function (doc) { state.data = doc || null; },
       delta: { rank: rankDeltaBadge, followers: followersDeltaHtml, compact: compactDelta }
     };
   }

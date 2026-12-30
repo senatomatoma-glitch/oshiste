@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261229b">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261230a">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261230b">
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -64,6 +64,7 @@
         <strong class="rk-news-title" data-ko="다음 주 업데이트까지 · 급변 계정 자동 보류" data-ja="次回更新まで・急変動アカウントは一時保留">다음 주 업데이트까지 · 급변 계정 자동 보류</strong>
       </div>
       <ul class="rk-news-list" id="rk-news-list"></ul>
+      <p class="rk-news-criteria" data-ko="기준: 이전 100명 이상 · 변동 ±100명 이상 · ±20% 이상 (상위 10명)" data-ja="基準: 前回100人以上・増減±100人以上・±20%以上（上位10名）">기준: 이전 100명 이상 · 변동 ±100명 이상 · ±20% 이상 (상위 10명)</p>
       <p class="rk-news-foot"><span class="rk-news-more" id="rk-news-more" hidden></span><span class="rk-news-until" id="rk-news-until"></span></p>
     </aside>
     <header class="hero">
@@ -119,6 +120,14 @@
     </section>
 
     <p class="rk-asof"><span id="rk-asof" data-ko="집계 시점: 2026-12-28 05:16 JST · X 팔로워 수는 수집 시점 기준" data-ja="集計時点: 2026-12-28 05:16 JST・Xフォロワー数は収集時点基準">집계 시점: 2026-12-28 05:16 JST · X 팔로워 수는 수집 시점 기준</span> <span class="rk-stale-badge" id="rk-stale-badge" hidden data-ko="오래됨" data-ja="更新が古い">오래됨</span></p>
+
+    <div class="rk-period-chips" id="rk-period-chips" role="group" data-aria-ko="증감 기간 선택" data-aria-ja="増減期間の選択" aria-label="증감 기간 선택">
+      <button class="rk-period-chip active" type="button" data-rk-period="week" aria-pressed="true" data-ko="주" data-ja="週">주</button>
+      <button class="rk-period-chip" type="button" data-rk-period="month" aria-pressed="false" data-ko="월" data-ja="月">월</button>
+      <button class="rk-period-chip" type="button" data-rk-period="quarter" aria-pressed="false" data-ko="분기" data-ja="四半期">분기</button>
+      <button class="rk-period-chip" type="button" data-rk-period="half" aria-pressed="false" data-ko="반년" data-ja="半年">반년</button>
+      <button class="rk-period-chip" type="button" data-rk-period="year" aria-pressed="false" data-ko="연도" data-ja="年">연도</button>
+    </div>
 
     <p class="rk-delta-note" id="rk-delta-note" data-ko="📈 다음 주 갱신부터 전주 대비 등락 표시" data-ja="📈 次回更新から前週比を表示">📈 다음 주 갱신부터 전주 대비 등락 표시</p>
 
@@ -224,6 +233,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20261228b" defer></script>
-  <script src="assets/ranking.js?v=20261230a" defer></script>
+  <script src="assets/ranking.js?v=20261230b" defer></script>
 </body>
 </html>

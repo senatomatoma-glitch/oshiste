@@ -74,10 +74,32 @@ html[data-lang="ja"] .retry-btn {
 .rk-news-title { font-size: 12.5px; font-weight: 800; color: var(--accent-strong); overflow-wrap: anywhere; word-break: keep-all; }
 .rk-news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .rk-news-item {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
-  padding: 5px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--line);
+  display: block;
+  padding: 0; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--line);
   overflow-wrap: anywhere; word-break: keep-all;
 }
+/* 2026-12-30 #114553 — 급변 배너 각 행은 관련 공연(idol-stay.html?team=…) 링크. 행 전체가 누르는 영역. */
+.rk-news-link, .rk-news-plain {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+  padding: 5px 8px; min-height: 34px;
+  color: inherit; text-decoration: none;
+}
+a.rk-news-link { cursor: pointer; border-radius: 9px; transition: background 0.15s ease, transform 0.08s ease; }
+a.rk-news-link:hover, a.rk-news-link:focus-visible { background: var(--pink-soft); outline: none; }
+a.rk-news-link:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+a.rk-news-link:active { transform: scale(0.99); }
+.rk-news-go {
+  flex: 0 0 auto; margin-left: auto; align-self: center;
+  font-size: 11px; font-weight: 800; line-height: 1; color: var(--accent-strong); white-space: nowrap;
+}
+/* 2026-12-30 #114601 — 급변 선정 기준 1줄 (다른 사람도 보면 알 수 있게) */
+.rk-news-criteria {
+  margin: 5px 0 0; padding: 5px 8px;
+  border-radius: 9px; background: var(--bg-elev); border: 1px solid var(--line);
+  font-size: 10.5px; font-weight: 700; line-height: 1.45; color: var(--muted);
+  overflow-wrap: anywhere; word-break: keep-all;
+}
+html[data-lang="ja"] .rk-news-criteria { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 .rk-news-dir { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .rk-news-dir.up { background: var(--pink-soft); color: var(--accent-strong); }
 .rk-news-dir.down { background: #E7EEF8; color: #3E5C8A; }
@@ -430,6 +452,52 @@ html[data-lang="ja"] .rank-tier { font-family: var(--font-display); font-weight:
   text-align: center;
   overflow-wrap: anywhere;
 }
+/* 기간 스냅샷이 아직 없을 때(데이터 축적 중)는 중립색 — 숫자가 없다는 걸 색으로도 구분한다 */
+.rk-delta-note.is-pending {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--bg-elev);
+  color: var(--muted);
+}
+
+/* ---------- 증감 기간 선택 탭 — 주 / 월 / 분기 / 반년 / 연도 (모바일 390px 5버튼 한 줄) ----------
+   2026-12-30 세나님 확정 #114489·#114494. 기존 칩(소프트 화이트 바탕 + 핑크 액티브)과 같은 결. */
+.rk-period-chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.rk-period-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(11px, 3.1vw, 12.5px);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+html[data-lang="ja"] .rk-period-chip { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; font-size: clamp(10.5px, 2.9vw, 12px); }
+.rk-period-chip:active { transform: scale(0.97); }
+.rk-period-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rk-period-chip.active, .rk-period-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), #FF9DB8);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(242, 120, 155, 0.25);
+}
 html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 .rank-pos { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
 .rank-delta {
@@ -470,6 +538,7 @@ html[data-lang="ja"] .note {
   .rk-tab { min-height: 36px; height: 36px; }
   .rk-tier-chip { min-height: 34px; height: 34px; }
   .rk-region-chip { min-height: 34px; height: 34px; }
+  .rk-period-chip { min-height: 34px; height: 34px; }
   .rk-search, .rk-select { min-height: 38px; height: 38px; }
   .retry-btn { min-height: 38px; }
 }

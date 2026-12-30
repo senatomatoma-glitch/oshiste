@@ -38,6 +38,10 @@
   rankDelta(양수=상승 ▲ · 음수=하락 ▼ · 0=유지 · 비교 없음/신규=null) · followersDelta(팀은 followersSum 기준) ·
   isNew(이전 스냅샷에 없던 멤버/팀)를, 루트에 comparedTo(비교 기준일 YYYY-MM-DD, 없으면 null)를 남긴다.
   비교할 이전 스냅샷이 없으면(null) 등락을 지어내지 않고 모두 null / isNew=false 로 둔다.
+- 기간 탭(주/월/분기/반년/연도 — 2026-12-30 세나님 확정 #114489·#114494): data/follower_snapshots/ 에
+  실제로 있는 스냅샷 날짜 목록을 문서 루트 `availableSnapshots`(["YYYY-MM-DD", ...])에 노출한다.
+  ranking.html 의 JS 는 이 목록에서 기간에 맞는 스냅샷을 골라 그 JSON 을 동적으로 읽어 등락을 다시 계산한다.
+  (원본 스냅샷이 없는 기간은 숫자를 지어내지 않고 「데이터 축적 중」 안내만 보여 준다.)
 - 실제 수집 결과가 반영되면(비샘플) ranking.html 의 robots 메타를 index,follow 로 바꾼다.
 
 표준 라이브러리만 쓴다. 네트워크 요청 없음.
@@ -949,6 +953,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         "isSample": bool(is_sample),
         "comparedTo": None,
         "prevSnapshot": None,
+        "availableSnapshots": [],
         "note": SAMPLE_NOTE if is_sample else REAL_NOTE,
         "coverage": {
             "collected": collected,
@@ -1094,6 +1099,15 @@ def main(argv=None) -> int:
         if doc["counts"]["members"] == 0:
             print("FOLLOWERS error: 매칭된 멤버가 0명이다 — 기존 데이터·페이지를 덮어쓰지 않는다.", file=sys.stderr)
             return 3
+
+    if not doc.get("isSample"):
+        # 기간 탭(주/월/분기/반년/연도) — 실제 스냅샷 목록을 문서에 노출한다(이번 기준일 스냅샷은 아래에서 저장된다).
+        snap_dates = list_snapshot_dates(snapshots_dir)
+        snap_checked = str(doc.get("checkedAt") or "").strip()
+        if SNAPSHOT_DATE_RE.match(snap_checked + ".json") and snap_checked not in snap_dates:
+            snap_dates.append(snap_checked)
+            snap_dates.sort()
+        doc["availableSnapshots"] = snap_dates
 
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     changed = False

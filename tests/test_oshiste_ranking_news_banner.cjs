@@ -307,3 +307,50 @@ test('라이브 데이터: tierRankDelta 는 2026-12-28 스냅샷에서 같은 t
   assert.equal(amatsume.tierRank, 2);
   assert.equal(amatsume.tierRankDelta, 0); // 2026-12-28 스냅샷에서도 지하 2위(전체 11위 → 13위 → 지금 12위) 였다
 });
+
+/* ---------- #114553 급변 배너 행 → 관련 공연 링크 / #114601 선정 기준 1줄 ---------- */
+
+test('급변 배너 행: 팀 공연 필터 링크(idol-stay.html?team=팀명) · JA 는 &lang=ja · 없으면 X/비클릭 폴백', () => {
+  const item = FOLLOWERS.quarantine[0]; // アイコノクラズム サラ (@ic_usagi)
+  assert.equal(item.team, 'アイコノクラズム');
+  const teamHref = 'idol-stay.html?team=' + encodeURIComponent(item.team);
+  const ko = core.newsItemHtml(item, core.STR.ko, 'ko');
+  assert.ok(ko.includes('<a class="rk-news-link" href="' + teamHref + '">'), ko);
+  assert.ok(ko.includes('rk-news-go') && ko.includes('↗'), ko);
+  assert.ok(ko.includes('アイコノクラズム サラ (@ic_usagi)'), ko);
+  assert.ok(!ko.includes('target="_blank"'), 'internal team link stays in same tab');
+  const ja = core.newsItemHtml(item, core.STR.ja, 'ja');
+  assert.ok(ja.includes('href="' + teamHref + '&amp;lang=ja"'), ja);
+  assert.ok(ja.includes('関連公演を見る'), ja);
+  // 팀 키가 없으면 @handle X 프로필 링크
+  const noTeam = { ...item, team: '', teamKey: '' };
+  const xOnly = core.newsItemHtml(noTeam, core.STR.ko, 'ko');
+  assert.ok(xOnly.includes('<a class="rk-news-link" href="https://x.com/' + item.handle + '"'), xOnly);
+  assert.ok(xOnly.includes('target="_blank" rel="noopener noreferrer"'), xOnly);
+  // 팀·핸들 둘 다 없으면 비클릭 폴백
+  const neither = { ...item, team: '', teamKey: '', handle: '' };
+  const plain = core.newsItemHtml(neither, core.STR.ko, 'ko');
+  assert.ok(!plain.includes('<a '), plain);
+  assert.ok(plain.includes('rk-news-plain'), plain);
+  // 링크 스타일 — 클릭 가능·호버 피드백
+  for (const sel of ['.rk-news-link', 'a.rk-news-link', 'a.rk-news-link:hover', '.rk-news-go', 'cursor: pointer']) {
+    assert.ok(RANKING_CSS.includes(sel), 'ranking.css :: ' + sel);
+  }
+});
+
+test('급변 배너 선정 기준 1줄: KO/JA 문구가 ranking.html 에 있고 스타일이 있다', () => {
+  const koline = '기준: 이전 100명 이상 · 변동 ±100명 이상 · ±20% 이상 (상위 10명)';
+  const jaline = '基準: 前回100人以上・増減±100人以上・±20%以上（上位10名）';
+  assert.ok(RANKING_HTML.includes('class="rk-news-criteria"'), 'criteria element');
+  assert.ok(RANKING_HTML.includes('data-ko="' + koline + '"'), 'KO data-ko');
+  assert.ok(RANKING_HTML.includes('data-ja="' + jaline + '"'), 'JA data-ja');
+  assert.ok(RANKING_HTML.includes('>' + koline + '<'), 'KO text');
+  // 배너 안(리스트 아래·foot 위)에 위치
+  const banner = RANKING_HTML.indexOf('id="rk-news-banner"');
+  const crit = RANKING_HTML.indexOf('class="rk-news-criteria"');
+  assert.ok(banner > 0 && crit > banner && crit < RANKING_HTML.indexOf('<header class="hero">'), 'criteria inside banner');
+  assert.ok(crit > RANKING_HTML.indexOf('id="rk-news-list"'), 'criteria below list');
+  for (const sel of ['.rk-news-criteria', 'html[data-lang="ja"] .rk-news-criteria']) {
+    assert.ok(RANKING_CSS.includes(sel), 'ranking.css :: ' + sel);
+  }
+});

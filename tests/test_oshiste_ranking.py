@@ -904,6 +904,8 @@ class RankDeltaTests(unittest.TestCase):
             ], "2026-12-28", "r1.json"), 0)
             day1 = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertIsNone(day1["comparedTo"])
+            # 2026-12-30 #114489·#114494 — 기간 탭(주/월/분기/반년/연도)용 실제 스냅샷 날짜 목록
+            self.assertEqual(day1["availableSnapshots"], ["2026-12-28"])
             self.assertTrue((snaps / "2026-12-28.json").exists())
             self.assertTrue(all(m["rankDelta"] is None and m["followersDelta"] is None and m["isNew"] is False
                                 for m in day1["members"]))
@@ -915,6 +917,7 @@ class RankDeltaTests(unittest.TestCase):
             day2 = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertEqual(day2["comparedTo"], "2026-12-28")
             self.assertEqual(day2["prevSnapshot"], "2026-12-28")
+            self.assertEqual(day2["availableSnapshots"], ["2026-12-28", "2026-12-29"])
             m = {x["handle"]: x for x in day2["members"]}
             self.assertEqual(m["aa2"]["rank"], 1)
             self.assertEqual(m["aa2"]["rankDelta"], 1)
@@ -1025,6 +1028,17 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                 else:
                     self.assertEqual(t["rankDelta"], p["rank"] - t["rank"], t["teamKey"])
                     self.assertEqual(t["followersDelta"], t["followersSum"] - p["followersSum"], t["teamKey"])
+
+    def test_live_doc_exposes_available_snapshots_for_period_tabs(self):
+        """기간 탭(주/월/분기/반년/연도) — 문서의 availableSnapshots 가 실제 스냅샷 파일 목록과 일치한다."""
+        doc = json.loads(read("data/idol_member_followers.json"))
+        snaps = ROOT / "data" / "follower_snapshots"
+        on_disk = sorted(p.name[:-5] for p in snaps.glob("*.json")
+                         if followers.SNAPSHOT_DATE_RE.match(p.name))
+        self.assertIn("availableSnapshots", doc)
+        self.assertEqual(doc["availableSnapshots"], on_disk)
+        self.assertIn("2026-12-28", doc["availableSnapshots"])
+        self.assertIn(doc["checkedAt"], doc["availableSnapshots"])
 
 
 class RankingPageTests(unittest.TestCase):
@@ -1173,9 +1187,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229b">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230a">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230b">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261230a" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230b" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
