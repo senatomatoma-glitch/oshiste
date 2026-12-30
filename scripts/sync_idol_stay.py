@@ -736,6 +736,28 @@ TEAM_ALIASES.update({
     "星宮ひかる(HIKARU(ex.QUEENS))": "マリークラウン",
     "天音啓 from とこらび": "永久のLovin'Struck（とこらび）",
 })
+# 2026-12-30 라운드21 스캔 — 별칭 high 14건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · TOKYOPINK 2027代表会議(LOFT9 Shibuya 2027-01-12 · loft-prj.co.jp/schedule/loft9/371323 · zoc.life/live/31741) 공식 표기 「개인명(그룹명)」 8건:
+#    荼緒あいみ→ZOCX · 紫凰ゆすら·宇城茉世→MAPA · 北川すず奈·近江環→THE PINK MINDS · 苺ﾕﾙ·杏守ｺｺｱ·透泡ｳﾀ→絶対少女(반각 가나 — NFKC 정규화로 프로필 members 와 일치).
+#  · ENGimon 멤버 5(田中涼大·木村昂太·小林裕馬·林出有史·高橋翔吾) — ENGimon 공식 사이트 MEMBER 6명 · SURPASS 프로필 「◯◯（ENGimon）」 · ENGimon フリーイベント(2026-12-30 요도바시카메라 이케부쿠로).
+#    ENGimon 프로필 빈 members 도 공식 6명(木村昂太·林出有史·濱崎勘良·小林裕馬·高橋翔吾·田中涼大)으로 보강.
+#  · Catharsis → Catharsis〜カタルシス〜 — TIGET 551021 출연 표기 Catharsis · 공식 X @mens_idol0615 · 공식 사이트 catharsis-official.com.
+TEAM_ALIASES.update({
+    "荼緒あいみ": "ZOCX",
+    "紫凰ゆすら": "MAPA",
+    "宇城茉世": "MAPA",
+    "北川すず奈": "THE PINK MINDS",
+    "近江環": "THE PINK MINDS",
+    "苺ﾕﾙ": "絶対少女",
+    "杏守ｺｺｱ": "絶対少女",
+    "透泡ｳﾀ": "絶対少女",
+    "田中涼大": "ENGimon",
+    "木村昂太": "ENGimon",
+    "小林裕馬": "ENGimon",
+    "林出有史": "ENGimon",
+    "高橋翔吾": "ENGimon",
+    "Catharsis": "Catharsis〜カタルシス〜",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6103,6 +6125,30 @@ ROUND20_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND20_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND20_NON_IDOL_ARTIST})
+# 2026-12-30 라운드21 스캔 — 비아이돌 high 49팀 → artist(신규 blank 68 중 44 + 잔여 blank 293 중 5 · 전원 blank · 분모만 −49).
+#  ① 舞台『死にたがりの完全犯罪と部屋に降る七時前の雨』캐스트 12 (有楽町朝日ホール 2027-02-16~20 · TOブックス 공식 캐스트 표 tobooks.jp/shinitagari-stage/cast.html · PR TIMES):
+#     中島一博(モリウエさん) · 古幡亮(神崎春人A · WATWING) · 富田麻帆(小3ママさん) · 山川ありそ(楢原さん) · 廣瀬智紀(桂月也) · 福圓美里(ユカリさん) ·
+#     蒼生みなみ(水城環A) · 鈴木祐大(日下陽介) · 関谷真由(ボーカル少女さん) · 鮎川太陽(鷹野直純) · 一瀬晴来(水城環B) · 田口司(神崎春人B).
+#  ② Project JUVENILE vol.17 『咎狗の詩』캐스트 14 (新生館スタジオ 2027-02-24~28 · eventernote 505605 · X @ActJuvenile):
+#     三枝聖 · 井川直紀 · 佐藤梨菜 · 八城怜之祐 · 加藤さや花 · 土山哲朗 · 新井舞衣 · 片山健 · 窪田裕仁郎 · 竹田直央 · 船津祐太 · 荒井日昇 · 藤澤知香 · 藤白結子.
+#  ③ フェアリーテイルシアター リーディングライブ #25 チーム紫電(朗読劇) 6 (2027-01-30 · ticketdive.com/event/violet_explosion):
+#     伊地華鈴(幸橋鈴和) · 斉藤まなか · 新田柚花 · 河上英里子 · 花沢詩織 · 野村友也.
+#  ④ 아스테르오피스 배우 1: 逢咲日彩(18세 · X @Hiiro_Aisaki · アステール☆パーティー2027 2027-02-13 Route Theater).
+#  ⑤ お笑いコンビ 2: ガクテンソク · ザ・パンチ(吉本興業 · ロフトプラスワン 공개수록 2027-01-13, livepocket intrb).
+#  ⑥ 歌い手 4인 유닛 1: そらまふうらさか(そらる·まふまふ·うらたぬき·あほの坂田。 · 2027-01-02/03 LaLa arena TOKYO-BAY).
+#  ⑦ 싱어·밴드 8: 吉田拓郎(第77回NHK紅白) · 上原ひろみ(재즈 피아니스트 · Blue Note Tokyo 2027-01-01) · C-GATE · MIRRORS · View From The Soyuz(新宿ANTIKNOCK 日本男児 vol.68) ·
+#     おしりふりふりバンド(ててぱ · bangboo.jp) · 陽音アリア(Singer/작사작곡 · Hal Alia) · 藤本あかり(시즈오카 출신 SSW · UNIVERSAL MUSIC).
+#  ⑧ 잔여 blank 293 중 비아이돌 5: 蝋燭 · 轍(하드록·메탈 밴드 · 新宿ANTIKNOCK·池袋BlackHole) · 月宮うさぎ(ULTRA-PRISM 보컬) · 長澤明日香(싱어송라이터) · 山末あつみ(인터뷰어).
+#  공식 사이트·위키·티켓 페이지 확인 · 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −49 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND21_NON_IDOL_ARTIST = (
+    "中島一博", "古幡亮", "富田麻帆", "山川ありそ", "廣瀬智紀", "福圓美里", "蒼生みなみ", "鈴木祐大", "関谷真由", "鮎川太陽", "一瀬晴来", "田口司", "三枝聖", "井川直紀", "佐藤梨菜",
+    "八城怜之祐", "加藤さや花", "土山哲朗", "新井舞衣", "片山健", "窪田裕仁郎", "竹田直央", "船津祐太", "荒井日昇", "藤澤知香", "藤白結子", "伊地華鈴(幸橋鈴和)", "斉藤まなか", "新田柚花",
+    "河上英里子", "花沢詩織", "野村友也", "逢咲日彩", "ガクテンソク", "ザ・パンチ", "そらまふうらさか", "吉田拓郎", "上原ひろみ", "C-GATE", "MIRRORS", "View From The Soyuz",
+    "おしりふりふりバンド", "陽音アリア", "藤本あかり", "蝋燭", "轍", "月宮うさぎ", "長澤明日香", "山末あつみ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND21_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND21_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6384,6 +6430,16 @@ ROUND20_NON_TEAM_JUNK = frozenset({
     "MOSAiC",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND20_NON_TEAM_JUNK
+# 2026-12-30 라운드21 스캔 — 정크 safeRemove 2건(LivePocket 출연자 표기 "/" 분리 파편).
+#  · 1 · 2Diary = LivePocket 『月乃りりか卒業公演～Dear Memories 月が綺麗な夜に～』(白金高輪SELENE b2 2027-01-22 · livepocket.jp/e/ree1e)
+#    출연자 표기 "SAI²Rium / 1/2Diary" 가 "/" 에서 갈려 생긴 파편 2행. 실제 그룹은 1/2Diary(ニブンノイチダイアリー, 2023-07~2024-01 · 멤버 月乃りりか · ja.wikipedia).
+#    해산 그룹이라 정본 신설은 보류(이번 라운드에서는 파편 행 삭제만).
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+ROUND21_NON_TEAM_JUNK = frozenset({
+    "1",
+    "2Diary",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND21_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.

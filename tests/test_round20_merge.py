@@ -326,7 +326,7 @@ class Round20NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2476)
+        self.assertEqual(len(rows), 2482)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -373,18 +373,20 @@ class Round20CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드20 병합 뒤(기준 origin/main d4549a50 · 자동싱크 22:19 포털 재수집 뒤): 팀 5,190 · idol 3,792 · 커버 3,431 = 90.48% · 빈 idol 361 · 프로필 2,476.
+        # 2026-12-30 라운드21 병합 뒤(기준 origin/main aa6c52b4): 팀 5,188 · idol 3,741 · 커버 3,451 = 92.25% · 빈 idol 290 · 프로필 2,482 ·
+        #  artist 1,386 · artist(category) 1,197 · underground 3,256 · major 486.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
-        self.assertGreaterEqual(len(teams), 5190)
-        self.assertGreaterEqual(len(idol_teams), 3792)
-        self.assertGreaterEqual(len(covered), 3431)
-        self.assertGreaterEqual(round(pct, 2), 90.48)
-        self.assertLessEqual(len(idol_teams) - len(covered), 361)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)
+        self.assertGreaterEqual(len(teams), 5188)
+        self.assertGreaterEqual(len(idol_teams), 3741)
+        self.assertGreaterEqual(len(covered), 3451)
+        self.assertGreaterEqual(round(pct, 2), 92.25)
+        self.assertLessEqual(len(idol_teams) - len(covered), 290)
+        self.assertEqual(c["target_type"].get("artist", 0), 1386)
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1148)
-        self.assertEqual(c["category"].get("underground"), 3307)
+        self.assertEqual(c["category"].get("artist"), 1197)
+        self.assertEqual(c["category"].get("underground"), 3256)
         self.assertEqual(c["category"].get("major"), 486)
-        self.assertEqual(len(self.prof_doc["teams"]), 2476)
+        self.assertEqual(len(self.prof_doc["teams"]), 2482)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

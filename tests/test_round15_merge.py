@@ -363,13 +363,13 @@ class Round15CoverageTests(unittest.TestCase):
         # 2026-12-30 SUNNY CIRCLE 프로필 정리 뒤 자동싱크로 공연·팀이 계속 늘고 줄어(팀 5,135 · idol 3,749 · 커버 3,330 = 88.82% ·
         #  빈 idol 419) — 이 수치들은 자동 수집에 따라 매일 달라지므로 **하한**만 고정하고, 라운드가 만든 값(프로필 수·별칭 정의)은 그대로 정확히 본다.
         self.assertGreaterEqual(len(teams), 5122)
-        self.assertGreaterEqual(len(idol_teams), 3780)  # 2026-12-30 라운드20 병합 뒤 3,788
+        self.assertGreaterEqual(len(idol_teams), 3741)  # 2026-12-30 라운드21 병합 뒤 3,741
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)  # 2026-12-30 라운드20 병합 뒤 1,337
+        self.assertEqual(c["target_type"].get("artist", 0), 1386)  # 2026-12-30 라운드21 병합 뒤 1,386
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(len(self.prof_doc["teams"]), 2476)
+        self.assertEqual(len(self.prof_doc["teams"]), 2482)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

@@ -301,7 +301,7 @@ class Round19NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2476)
+        self.assertEqual(len(rows), 2482)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -327,15 +327,15 @@ class Round19CoverageTests(unittest.TestCase):
         #  빈 idol 361 · 프로필 2,476 · artist 1,337 · artist(category) 1,147 · major 486.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
         self.assertGreaterEqual(len(teams), 5180)  # 2026-12-30 라운드20 정크 MOSAiC 제거 뒤 5,186
-        self.assertGreaterEqual(len(idol_teams), 3780)  # 2026-12-30 라운드20 병합 뒤 3,788
-        self.assertGreaterEqual(len(covered), 3427)  # 2026-12-30 라운드20 병합 뒤 3,427
+        self.assertGreaterEqual(len(idol_teams), 3741)  # 2026-12-30 라운드21 병합 뒤 3,741
+        self.assertGreaterEqual(len(covered), 3451)  # 2026-12-30 라운드21 병합 뒤 3,451
         self.assertGreaterEqual(round(pct, 2), 90.4)
         self.assertLessEqual(len(idol_teams) - len(covered), 361)
-        self.assertEqual(c["target_type"].get("artist", 0), 1337)  # 2026-12-30 라운드20 병합 뒤 1,337
+        self.assertEqual(c["target_type"].get("artist", 0), 1386)  # 2026-12-30 라운드21 병합 뒤 1,386
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1148)  # 2026-12-30 라운드20 병합 뒤 1,147
+        self.assertEqual(c["category"].get("artist"), 1197)  # 2026-12-30 라운드21 병합 뒤 1,197
         self.assertEqual(c["category"].get("major"), 486)  # 2026-12-30 라운드20 병합 뒤 486
-        self.assertEqual(len(self.prof_doc["teams"]), 2476)
+        self.assertEqual(len(self.prof_doc["teams"]), 2482)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

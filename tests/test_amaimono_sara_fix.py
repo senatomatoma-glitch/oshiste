@@ -301,11 +301,13 @@ class NinomiyaArtistTests(_Base):
         #  별칭 8건(ラフ×ラフ 齋藤有紗 = major) · 신규 프로필 41팀 → artist 1,340→1,345 · major 484→485 · artist(category) 1,150→1,155.
         # 2026-12-30 라운드20 병합: 비아이돌 high 5팀(Turtle Frog·山田太郎（Pororoca）·ティンカーベル初野·kikato(色々な十字架)·ささかまリス子(安藤紗々)) → artist ·
         #  별칭 3건(THE ORCHESTRA TOKYO クスノキロア(楠ろあ) = major) · 정크 MOSAiC 제거 · 신규 프로필 25팀 → artist 1,332→1,337 · major 485→486 · artist(category) 1,142→1,147.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1337)
+        # 2026-12-30 라운드21 병합: 비아이돌 high 49팀 → artist · 정크 1·2Diary 제거 · 신규 프로필 6팀 · 별칭 14건 →
+        #  artist 1,337→1,386 · artist(category) 1,148→1,197 · idol 3,792→3,741 · major 486 그대로.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1386)
         # 자동 수집분은 하한만 고정.
-        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3780)
+        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3741)
         self.assertEqual(self.teams_db["counts"]["category"]["major"], 486)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1148)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1197)
 
 
 class TierRankDeltaTests(_Base):
