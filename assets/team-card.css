@@ -30,6 +30,40 @@
 }
 .act-chip.team-link:active { transform: scale(0.96); }
 
+/* ── 🏷 출연 칩 안 구분 순위 배지 ( underground: 지하 #158 / 地下 #158, major: 메이저 #12 / メジャー #12 ) ──
+ * 팀 이름 옆에 작게 붙고, 칩이 길면 배지가 다음 줄로 자연스럽게 내려가도록 wrap 을 허용한다. */
+.act-chip.team-link {
+  flex-wrap: wrap;
+  row-gap: 1px;
+  max-width: 100%;
+}
+.chip-rank-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid #B7E6D8;
+  background: #E8F7F2;
+  color: #2E7F6B;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.chip-rank-badge.is-major {
+  border-color: #F0D08A;
+  background: #FFF3D6;
+  color: #8A5300;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-rank-badge { transition: none !important; }
+}
+
 /* ── 모달 (모바일 바텀시트 / 데스크톱 중앙 다이얼로그) ── */
 html.tc-open,
 html.tc-open body { overflow: hidden; }

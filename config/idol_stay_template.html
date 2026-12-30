@@ -2032,7 +2032,7 @@
       .card-tools .star-btn, .card-tools .share-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
     }
   </style>
-  <link rel="stylesheet" href="assets/team-card.css?v=20261230a">
+  <link rel="stylesheet" href="assets/team-card.css?v=20261230b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
@@ -2518,6 +2518,11 @@
       if (typeof refreshDday === "function") refreshDday();
       if (typeof refreshCountdown === "function") refreshCountdown();
       syncFavsAndFilter();
+      // 🏷 출연 칩 구분 순위 배지·정렬 — 방금 채운 카드의 출연 칩에도 랭킹 데이터가 있으면 바로 반영한다.
+      if (typeof window !== "undefined" && window.OshisteTeamCard && window.OshisteTeamCard._chipRank
+          && typeof window.OshisteTeamCard._chipRank.onInflate === "function") {
+        try { window.OshisteTeamCard._chipRank.onInflate(); } catch (err) {}
+      }
       // ?event=<id> 딜링크 카드가 방금 청크에서 채워졌으면 — 숨김이 풀린 뒤에 스크롤·하이라이트한다.
       if (pinnedEventId) {
         scrollToPinnedEvent();
@@ -4866,6 +4871,6 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20261230a" defer></script>
+  <script src="assets/team-card.js?v=20261230b" defer></script>
 </body>
 </html>

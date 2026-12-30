@@ -1569,6 +1569,189 @@
     Array.prototype.forEach.call(document.querySelectorAll(".solo-member-followers[data-followers]"), function (fb) { syncSoloMemberBadge(fb, lang); });
   }
 
+  /* ── 🏷 출연 칩(.act-chip.team-link) 구분 순위 배지 + X 팔로워 합계순 정렬 ─────────────────────
+   *  - 배지: 地下 #158 / メジャー #12 (KO: 지하 #158 / 메이저 #12). data/idol_member_followers.json
+   *    teams[]{tier, tierRank, rank, followersSum} 를 그대로 쓴다 = ranking.html 의 구분 순위.
+   *    excludeFromRanking·tierRank 없음·랭킹 미수집 팀은 배지를 붙이지 않는다(빈 — 금지).
+   *  - 정렬: 팔로워 합계(followersSum)가 있는 팀이 앞, 내림차순(전체 rank 오름차순) → 동률 rank →
+   *    원래 DOM 순서. 메이저/지하 구분 없이 순수 숫자만 본다(지하가 메이저보다 많으면 지하가 앞).
+   *    숫자가 없는 팀은 뒤쪽에 원래 DOM 순서 그대로(안정 정렬).
+   *  - 정렬은 기존 칩 노드를 슬롯 자리에 insertBefore 로 옮길 뿐(복제·재바인딩 없음) — 문서 위임 클릭
+   *    (팀 프로필 모달)은 그대로 동작한다. 랭킹 데이터는 출연 칩을 펼쳐 볼 때 1회 lazy fetch. */
+  function chipTeamName(chip) {
+    if (!chip || typeof chip.getAttribute !== "function") return "";
+    return chip.getAttribute("data-team") || chip.getAttribute("data-ja") || chip.getAttribute("data-ko") || "";
+  }
+
+  /* data-team 이름 → { tier, tierRank, rank, followersSum }. 랭킹에 없거나 제외된 팀은 null. */
+  function chipRankInfo(name) {
+    if (!followerTeamMap) return null;
+    var key = normName(name);
+    if (!key) return null;
+    var rec = followerTeamMap.get(key);
+    if (!rec || rec.excludeFromRanking === true) return null;
+    var sum = rec.followersSum;
+    if (sum === null || sum === undefined || sum === "") sum = rec.totalFollowers;
+    if (sum === null || sum === undefined || sum === "") sum = rec.followers;
+    var hasSum = sum !== null && sum !== undefined && sum !== "" && isFinite(Number(sum));
+    var tier = (rec.tier === "major" || rec.tier === "underground") ? rec.tier
+      : ((rec.category === "major" || rec.category === "underground") ? rec.category : "");
+    var tr = rec.tierRank;
+    var hasTierRank = tier !== "" && tr !== null && tr !== undefined && tr !== ""
+      && isFinite(Number(tr)) && Number(tr) > 0;
+    var rk = rec.rank;
+    var hasRank = rk !== null && rk !== undefined && rk !== "" && isFinite(Number(rk)) && Number(rk) > 0;
+    return {
+      tier: hasTierRank ? tier : "",
+      tierRank: hasTierRank ? Math.round(Number(tr)) : null,
+      rank: hasRank ? Math.round(Number(rk)) : null,
+      followersSum: hasSum ? Number(sum) : null
+    };
+  }
+
+  /* 구분 순위 라벨 — KO `지하 #158` / `메이저 #12`, JA `地下 #158` / `メジャー #12` */
+  function chipRankLabel(info, lang) {
+    if (!info || info.tierRank === null) return "";
+    if (info.tier === "major") return (lang === "ja" ? "メジャー #" : "메이저 #") + info.tierRank;
+    return (lang === "ja" ? "地下 #" : "지하 #") + info.tierRank;
+  }
+
+  function chipRankBadgeNode(info, lang) {
+    var ko = chipRankLabel(info, "ko");
+    var ja = chipRankLabel(info, "ja");
+    var b = el("span", "chip-rank-badge " + (info.tier === "major" ? "is-major" : "is-underground"),
+      lang === "ja" ? ja : ko);
+    b.setAttribute("data-ko", ko);
+    b.setAttribute("data-ja", ja);
+    b.setAttribute("data-chip-rank", String(info.tierRank));
+    b.setAttribute("data-chip-rank-tier", info.tier);
+    if (info.rank !== null) b.setAttribute("data-rank", String(info.rank));
+    if (info.followersSum !== null) b.setAttribute("data-followers-sum", String(info.followersSum));
+    b.setAttribute("aria-hidden", "true");
+    return b;
+  }
+
+  /* 칩 하나에 배지 반영 — 데이터 없으면 배지 없음, 이미 있으면 글자·언어만 동기화(중복 배지 금지). */
+  function decorateChipBadge(chip, lang) {
+    if (!chip || typeof chip.querySelector !== "function") return;
+    var info = chipRankInfo(chipTeamName(chip));
+    var cur = chip.querySelector(".chip-rank-badge");
+    if (!info || info.tierRank === null) {
+      if (cur && cur.parentNode === chip && typeof chip.removeChild === "function") chip.removeChild(cur);
+      return;
+    }
+    var ko = chipRankLabel(info, "ko");
+    var ja = chipRankLabel(info, "ja");
+    if (cur) {
+      cur.textContent = lang === "ja" ? ja : ko;
+      cur.setAttribute("data-ko", ko);
+      cur.setAttribute("data-ja", ja);
+      cur.setAttribute("data-chip-rank", String(info.tierRank));
+      cur.setAttribute("data-chip-rank-tier", info.tier);
+      if (info.rank !== null) cur.setAttribute("data-rank", String(info.rank));
+      if (info.followersSum !== null) cur.setAttribute("data-followers-sum", String(info.followersSum));
+      return;
+    }
+    chip.appendChild(chipRankBadgeNode(info, lang));
+  }
+
+  function chipSortTuple(chip) {
+    var info = chipRankInfo(chipTeamName(chip));
+    var has = !!(info && info.followersSum !== null);
+    return {
+      has: has,
+      sum: has ? info.followersSum : 0,
+      rank: (has && info.rank !== null) ? info.rank : Number.MAX_SAFE_INTEGER
+    };
+  }
+
+  function isTeamLinkChip(node) {
+    return !!(node && node.nodeType === 1 && node.classList &&
+      node.classList.contains("act-chip") && node.classList.contains("team-link"));
+  }
+
+  /* 한 출연 줄(.ei-val)의 팀 칩만 팔로워 합계 내림차순으로 — 기존 노드를 각자 슬롯 자리에 다시 끼워 넣는다. */
+  function sortChipRow(row) {
+    if (!row || !row.childNodes) return false;
+    var chips = [];
+    for (var i = 0; i < row.childNodes.length; i++) {
+      if (isTeamLinkChip(row.childNodes[i])) chips.push(row.childNodes[i]);
+    }
+    if (chips.length < 2) return false;
+    var items = chips.map(function (chip, idx) {
+      var tu = chipSortTuple(chip);
+      return { chip: chip, idx: idx, has: tu.has, sum: tu.sum, rank: tu.rank };
+    });
+    items.sort(function (a, b) {
+      if (a.has !== b.has) return a.has ? -1 : 1;
+      if (a.has && a.sum !== b.sum) return b.sum - a.sum;
+      if (a.has && a.rank !== b.rank) return a.rank - b.rank;
+      return a.idx - b.idx;                    // 동률·미랭킹은 원래 DOM 순서(안정 정렬)
+    });
+    var same = true;
+    for (var k = 0; k < items.length; k++) {
+      if (items[k].chip !== chips[k]) { same = false; break; }
+    }
+    if (same) return false;
+    var slots = [];
+    for (var j = 0; j < row.childNodes.length; j++) {
+      if (isTeamLinkChip(row.childNodes[j])) slots.push(j);
+    }
+    for (var s = 0; s < slots.length; s++) {
+      var target = row.childNodes[slots[s]];
+      var want = items[s].chip;
+      if (target === want) continue;
+      if (want.parentNode === row && typeof row.removeChild === "function") row.removeChild(want);
+      if (typeof row.insertBefore === "function") row.insertBefore(want, target);
+    }
+    return true;
+  }
+
+  /* 화면의 모든 출연 칩에 배지를 입히고 출연 줄을 정렬한다(랭킹 데이터가 이미 있을 때만). */
+  function refreshChipRank() {
+    if (!followerTeamMap || typeof document.querySelectorAll !== "function") return 0;
+    var lang = getLang();
+    var chips = document.querySelectorAll(".act-chip.team-link[data-team]");
+    if (!chips || !chips.length) return 0;
+    var rows = [];
+    for (var i = 0; i < chips.length; i++) {
+      var chip = chips[i];
+      decorateChipBadge(chip, lang);
+      var row = chip.parentNode;
+      if (row && row.classList && row.classList.contains("ei-val") && rows.indexOf(row) < 0) rows.push(row);
+    }
+    for (var r = 0; r < rows.length; r++) sortChipRow(rows[r]);
+    return chips.length;
+  }
+
+  var chipRankLoading = false;
+  function ensureChipRankLoaded() {
+    if (followerTeamMap) { refreshChipRank(); return; }
+    if (chipRankLoading) return;
+    chipRankLoading = true;
+    loadFollowers().then(function () {
+      chipRankLoading = false;
+      refreshChipRank();
+    }).catch(function () { chipRankLoading = false; });
+  }
+
+  /* 청크로 카드가 채워진 뒤(템플릿 onChunkInflated) — 데이터가 아직 없으면 열려 있는 카드일 때만 부른다. */
+  function chipRankOnInflate() {
+    if (!followerTeamMap) {
+      var openChips = typeof document.querySelectorAll === "function"
+        ? document.querySelectorAll(".ticket.open .act-chip.team-link[data-team]") : [];
+      if (openChips && openChips.length) ensureChipRankLoaded();
+      return;
+    }
+    refreshChipRank();
+  }
+
+  function initChipRank() {
+    if (typeof document.querySelectorAll !== "function") return;
+    var openChips = document.querySelectorAll(".ticket.open .act-chip.team-link[data-team]");
+    if (openChips && openChips.length) ensureChipRankLoaded();
+  }
+
   /* ── 그룹명 칩 옆 미니 공식 SNS 아이콘 (X · Instagram · YouTube) — 단독 출연 카드 전용 ──
    *  - 있는 링크만 깔끔하게: 터치 높이는 크게 키우지 않고 간격만 짜임새 있게.
    *  - 1차 출처는 team_social.json, 없으면 team.links 폴백. */
@@ -1677,7 +1860,11 @@
       if (!t) return;
       var card = t.closest(".ticket");
       if (!card) return;
-      if (card.classList && card.classList.contains("open")) renderSoloForOpenCard(card);
+      if (card.classList && card.classList.contains("open")) {
+        renderSoloForOpenCard(card);
+        // 🏷 출연 칩 구분 순위 배지·정렬 — 카드를 펼쳐 출연 칩이 보일 때 랭킹 데이터를 1회만 불러온다.
+        if (card.querySelector && card.querySelector(".act-chip.team-link[data-team]")) ensureChipRankLoaded();
+      }
     });
   }
 
@@ -1698,6 +1885,8 @@
       b.setAttribute("aria-label", label);
     });
     refreshSoloRankBadges();
+    // 언어 전환(applyLang)이 [data-ko][data-ja] 칩의 textContent 를 갈아끼운 뒤 — 출연 칩 배지를 다시 입힌다.
+    refreshChipRank();
   }
   if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
     try {
@@ -1961,8 +2150,10 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initSearchMonthRestore);
+    document.addEventListener("DOMContentLoaded", initChipRank);
   } else {
     initSearchMonthRestore();
+    initChipRank();
   }
 
   window.OshisteTeamCard = {
@@ -1987,6 +2178,14 @@
       syncRank: syncSoloRankBadge,
       syncMember: syncSoloMemberBadge,
       refreshBadges: refreshSoloRankBadges
+    },
+    _chipRank: {
+      refresh: refreshChipRank,
+      ensure: ensureChipRankLoaded,
+      onInflate: chipRankOnInflate,
+      info: chipRankInfo,
+      label: chipRankLabel,
+      sortRow: sortChipRow
     },
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
     _followers: {
