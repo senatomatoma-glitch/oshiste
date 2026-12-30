@@ -372,7 +372,7 @@ class Round15CoverageTests(unittest.TestCase):
         self.assertLessEqual(len(idol_teams) - len(covered), 800)
         self.assertEqual(c["target_type"].get("artist", 0), sum(1 for t in teams if t.get("target_type") == "artist"))
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2482)
+        self.assertEqual(len(self.prof_doc["teams"]), 2483)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

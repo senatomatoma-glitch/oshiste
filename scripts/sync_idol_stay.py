@@ -758,6 +758,16 @@ TEAM_ALIASES.update({
     "高橋翔吾": "ENGimon",
     "Catharsis": "Catharsis〜カタルシス〜",
 })
+# 2026-12-31 라운드22 스캔 — 별칭 high 3건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 藤野セイラ → Jewel☆Garden-Sprout!! — 『Jewel☆Garden藤野バースデークラファン』(GOTANDA G7 2027-01-16 · ticketdive.com/event/seira_kurafan) · 공식 사이트 sprout.jewel-garden.jp/profile MEMBER 藤野セイラ(1/16 · 神奈川県) · 그룹 공식 X @_JewelGarden_.
+#    보호 재확인: 공식 프로필에 생년·학년 없음 · 기존 memberProfiles 11명 공개 그대로 → 초등학생 이하 근거 없음(보호 플래그 무변경).
+#  · III → Ill — 『Débutante vol.11』(品川ステラボール 2027-01-21) Eventernote 506347 「Ill(ex.twinpale)」 · LivePocket 표기 III · 프로필 Ill aliases Ill(ex.twinpale)·기존 alias 행 Ill(ex.twinpale)→Ill.
+#  · 先生アイドルかなで → 放課後センセイ。 — 本人 X @senseidolkanade(oembed 200) 「33歳公務員の先生を辞めアイドルに挑戦中…」 · 東洋経済オンライン 2026-12-30 「「放課後センセイ。」のリーダーかなで(33)」 · 라이브포켓 笑顔¥0(2027-01-20)·Challenge Fes vol.4(2027-01-29) 출연 표기.
+TEAM_ALIASES.update({
+    "藤野セイラ": "Jewel☆Garden-Sprout!!",
+    "III": "Ill",
+    "先生アイドルかなで": "放課後センセイ。",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6162,6 +6172,22 @@ ROUND21_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND21_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND21_NON_IDOL_ARTIST})
+# 2026-12-31 라운드22 스캔 — 비아이돌 high 21팀 → artist(전원 blank · 분모만 −21).
+#  ① ECLAT Vol.2 댄스 쇼케이스 12 (世界館 2027-02-06 · ticketdive.com/event/eclat2): TicketDive 공식 상세문 「このステージに立つのは、それぞれが“主役”として輝くダンサーたち。」— 댄서 쇼케이스(아이돌 라이브 아님).
+#     Momo · NANAKA · RIKU · RINO · SHiON · Yu-ka · ami(ami×MIO×iroha・FEARLESS） · hono · miyu（hono.miyu number） · yuna · ももこ · はるか.
+#     ※ hono·はるか·Yu-ka·ももこ·RIKU·RINO·SHiON·NANAKA·Momo 는 프로필 members 에 같은 이름이 있으나 출처 이벤트가 댄스 쇼케이스 1건뿐 → 팀 행을 artist 로.
+#  ② LIQUIDTIME CRUISING 8 (アメリカ村 BEYOND 2027-01-15 · ticketdive.com/event/LIQUIDTIME_CRUISING · beyond-osaka.jp/schedule/detail/58618):
+#     TicketDive 상세 「[ACT] K-106 / ajiheng / 宇宙森 / ホシミッツ / ハヤシライフ / Shom  [DJ] Kimists(THE GAME SHOP/P.C.E) / MASARCHY / MASSCO / Mikity(PISTOL) / Rickey-style」 — 클럽/뮤직 이벤트.
+#     K-106 · 宇宙森 · ホシミッツ · ハヤシライフ(ACT) · MASARCHY · MASSCO · Mikity(PISTOL) · Rickey-style(DJ).
+#  ③ CHOP STICK 1 — 『ガラストロメ!!2』(TOKYOSQUARE in Itabashi 2027-01-09 · garafes.com/events/events-3867) 공식 페이지 「【司会】 CHOP STICK」 = 행사 MC(お笑い · 공식 블로그 「エキサイティング日記」).
+#  공식 상세·티켓 페이지 확인 · 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −21 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND22_NON_IDOL_ARTIST = (
+    "Momo", "NANAKA", "RIKU", "RINO", "SHiON", "Yu-ka", "ami(ami×MIO×iroha・FEARLESS）", "hono", "miyu（hono.miyu number）", "yuna",
+    "ももこ", "はるか", "K-106", "宇宙森", "ホシミッツ", "ハヤシライフ", "MASARCHY", "MASSCO", "Mikity(PISTOL)", "Rickey-style", "CHOP STICK",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND22_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND22_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6478,6 +6504,14 @@ ROUND21_NON_TEAM_JUNK = frozenset({
     "2Diary",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND21_NON_TEAM_JUNK
+# 2026-12-31 라운드22 스캔 — 정크 safeRemove 1건(LIQUIDTIME CRUISING 출연자 표기 "/" 분리 파편).
+#  · P.C.E) = BEYOND 『LIQUIDTIME MOVEMENT × URBAN CRUISE pre.【LIQUIDTIME CRUISING】』(アメリカ村 BEYOND 2027-01-15 · beyond-osaka.jp/schedule/detail/58618)
+#    출연자 표기 「[DJ] Kimists(THE GAME SHOP/P.C.E)」 가 "/" 에서 갈려 생긴 괄호 파편 행. 정본은 DJ Kimists(THE GAME SHOP) 1인이며 같은 이벤트의 K-106 등 8개 이름은 비아이돌 high(클럽/DJ)로 분류.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+ROUND22_NON_TEAM_JUNK = frozenset({
+    "P.C.E)",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND22_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
