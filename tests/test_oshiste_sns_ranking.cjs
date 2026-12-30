@@ -13,10 +13,10 @@ const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
 const SNS = JSON.parse(read('data/idol_sns_totals.json'));
 
 /*
- * 🌐 오시스테 랭킹 — SNS 합계 탭 + 지역별 1등 순위 (2026-12-30 #116554 · #116625 · #116671 · #116738)
- *  - SNS 합계: X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 실측. TikTok 은 미수집.
+ * 🌐 오시스테 랭킹 — SNS 합계 탭 + 지역별 1등 순위 (2026-12-30 #116554 · #116625 · #116671 · #116738 · TikTok 통합)
+ *  - SNS 합계: X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워 실측(4대 SNS).
  *  - 수집 안 된 플랫폼은 0 이 아니라 `미수집 / 未収集` 으로 표시하고 합계에서 뺀다.
- *  - 팀마다 합계에 들어간 SNS 조합 배지(X · X+YT · X+IG · X+YT+IG).
+ *  - 팀마다 합계에 들어간 SNS 조합 배지(X · X+YT · X+IG · X+TT · X+YT+IG · X+YT+TT · X+IG+TT · X+YT+IG+TT).
  *  - 지역 탭(오사카·도쿄·나고야·후쿠오카·기타) 선택 시 그 지역 안 순위 1,2,3… 을 크게 + 원래 순위를 작게 병기.
  *    검색어·그룹 필터가 들어오면 기존 원칙대로 원래 순위 유지.
  */
@@ -79,24 +79,27 @@ test('ranking.html: 세 번째 탭 `🌐 SNS 합계` · 전용 패널 · 한/일
 
 /* ---------- 🌐 SNS 합계 행 ---------- */
 
-test('SNS 합계: 합계 = X + YT + IG 실측 · 배지 X+YT+IG · TikTok 미수집 · 0 표기 없음', () => {
+test('SNS 합계: 합계 = X + YT + IG + TT 실측 · 배지 X+YT+IG+TT · 715만 · 0 표기 없음', () => {
   reset();
   core.setTab('sns');
   assert.equal(core.visibleSnsTeams().length, SNS.teams.length);
   const love = SNS.teams.find((t) => t.name === '=LOVE');
-  assert.deepEqual([love.x, love.youtube, love.instagram, love.total], [4178328, 935000, 1011933, 6125261]);
+  assert.deepEqual([love.x, love.youtube, love.instagram, love.tiktok, love.total],
+    [4178328, 935000, 1011933, 1020098, 7145359]);
   const row = core.snsRow(love, core.displayRankOf(love));
   assert.ok(row.includes('sns-row'));
-  assert.ok(row.includes('data-sns-badge="X+YT+IG"'));
+  assert.ok(row.includes('data-sns-badge="X+YT+IG+TT"'));
   assert.ok(row.includes('class="rank-badge sns-cov"'));
-  assert.ok(row.includes('>X+YT+IG<'));
+  assert.ok(row.includes('>X+YT+IG+TT<'));
   assert.ok(row.includes('<b>X</b> 418만'), 'X 값 표기');
   assert.ok(row.includes('<b>YouTube</b> 93.5만'));
   assert.ok(row.includes('<b>Instagram</b> 101만'));
-  assert.ok(row.includes('<b>TikTok</b> 미수집'), 'TikTok 은 0 이 아니라 미수집');
+  assert.ok(row.includes('<b>TikTok</b> 102만'), 'TikTok 실측값 표기');
+  assert.ok(row.includes('715만'), 'KO 715만');
+  assert.ok(!row.includes('미수집'), '=LOVE 는 4대 SNS 모두 실측 — 미수집 없음');
   assert.ok(!row.includes('rank-delta'), 'SNS 합계 행에는 X 증감 배지가 없다');
   assert.ok(!row.includes('rank-subrank'), '전체 지역에서는 원래 순위 병기 없음');
-  assert.ok(row.includes('6,125,261'), '정확한 합계 숫자');
+  assert.ok(row.includes('7,145,359'), '정확한 합계 숫자');
   // 미수집 플랫폼이 0 으로 보이지 않는다
   const zeroPlat = /<span class="sns-plat[^"]*"[^>]*>[^<]*<b>[^<]+<\/b>\s*0[<\s]/;
   assert.ok(!zeroPlat.test(row), '0 표기 금지');
@@ -114,18 +117,22 @@ test('SNS 합계: X 전용 팀은 배지 X · YouTube/Instagram/TikTok 모두 �
   assert.ok(!row.includes('X+YT'));
 });
 
-test('SNS 합계: 네 가지 배지 조합이 실제 데이터에 모두 있다', () => {
+test('SNS 합계: 여덟 가지 배지 조합이 실제 데이터에 모두 있다 (4대 SNS 완성)', () => {
   const badges = new Set(SNS.teams.map((t) => t.badge));
-  assert.deepEqual([...badges].sort(), ['X', 'X+IG', 'X+YT', 'X+YT+IG']);
-  // 모든 팀 — total 은 실제 값 합, tiktok 은 null, 0 값 없음
+  assert.deepEqual([...badges].sort(),
+    ['X', 'X+IG', 'X+IG+TT', 'X+TT', 'X+YT', 'X+YT+IG', 'X+YT+IG+TT', 'X+YT+TT']);
+  // 모든 팀 — total 은 실제 값 합, 미수집은 null(0 아님), tiktok 미수집이면 uncollected 에 tiktok
   for (const t of SNS.teams) {
-    assert.equal(t.total, t.x + (t.youtube || 0) + (t.instagram || 0), t.name);
-    assert.equal(t.tiktok, null, t.name);
-    for (const k of ['x', 'youtube', 'instagram']) {
+    assert.equal(t.total, t.x + (t.youtube || 0) + (t.instagram || 0) + (t.tiktok || 0), t.name);
+    for (const k of ['x', 'youtube', 'instagram', 'tiktok']) {
       assert.ok(t[k] === null || t[k] > 0, t.name + ' ' + k);
     }
-    assert.ok(t.uncollected.includes('tiktok'), t.name);
+    if (t.tiktok === null) assert.ok(t.uncollected.includes('tiktok'), t.name);
+    else assert.ok(!t.uncollected.includes('tiktok'), t.name);
   }
+  // TikTok 실측 632팀(배치2 병합 후) · 미수집 758팀
+  assert.equal(SNS.counts.tiktok, 632);
+  assert.equal(SNS.counts.uncollectedTeams.tiktok, 758);
 });
 
 test('SNS 합계 ja: 未収集 표기 · 탭/결과 문구가 일본어', () => {
@@ -137,6 +144,12 @@ test('SNS 합계 ja: 未収集 표기 · 탭/결과 문구가 일본어', () => 
   assert.ok(row.includes('<b>TikTok</b> 未収集'));
   assert.ok(row.includes('<b>YouTube</b> 未収集'));
   assert.ok(!row.includes('미수집'));
+  // JA 에서도 실측 TikTok 은 万 표기
+  const love = SNS.teams.find((t) => t.name === '=LOVE');
+  const loveRow = core.snsRow(love, core.displayRankOf(love));
+  assert.ok(loveRow.includes('<b>TikTok</b> 102万'));
+  assert.ok(loveRow.includes('715万'));
+  assert.ok(loveRow.includes('>X+YT+IG+TT<'));
   assert.equal(core.STR.ja.snsResult(3), 'SNS合計 3組');
   assert.equal(core.STR.ko.snsResult(3), 'SNS 합계 3팀');
   core.setLang('ko');
@@ -267,13 +280,23 @@ test('noteWrapHtml: `今後見直す場合があります。` 는 한 덩어리 
   assert.equal(core.noteWrapHtml('<b>x</b>'), '&lt;b&gt;x&lt;/b&gt;');
 });
 
-test('SNS 패널 일본어 안내문도 문구 단위 nowrap — 마지막 `す。` 외톨이 줄 방지', () => {
+test('SNS 패널 일본어 안내문도 문구 단위 nowrap — 마지막 `す。` 외톨이 줄 방지 · 4大SNS 배지 8종', () => {
   const m = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?data-ja="([^"]+)"/);
   assert.ok(m, 'SNS panel JA note attr');
   const jaNote = m[1];
+  assert.ok(jaNote.includes('TikTokフォロワーまで4大SNSの実測値'));
+  assert.ok(jaNote.includes('X・X+YT・X+IG・X+TT・X+YT+IG・X+YT+TT・X+IG+TT・X+YT+IG+TT'));
+  assert.ok(!jaNote.includes('TikTokはまだ未収集です'), '낡은 TikTok 미수집 문구 없음');
   const h = core.noteWrapHtml(jaNote);
   assert.ok(h.includes('<span class="rk-nb">SNSの組み合わせです。</span>'), '마지막 문구가 통째로 nowrap');
   assert.ok(h.includes('<span class="rk-nb">「未収集」と表示し、</span>'));
+  assert.ok(h.includes('<span class="rk-nb">TikTokフォロワーまで</span>'));
+  assert.ok(h.includes('<span class="rk-nb">4大SNSの</span>'));
+  assert.ok(h.includes('<span class="rk-nb">X+YT+IG+TT）は</span>'), '마지막 배지+）는 한 덩어리');
+  // 배지 목록은 조합 단위로 끊겨 줄바꿈 가능(태그 span 이 조합을 쪼개지 않는다)
+  for (const combo of ['X+YT・', 'X+IG・', 'X+TT・', 'X+YT+TT・', 'X+IG+TT・']) {
+    assert.ok(h.includes('<span class="rk-nb">' + combo + '</span>'), combo);
+  }
   assert.equal(h.replace(/<[^>]+>/g, ''), jaNote);
   assert.ok(!jaNote.includes('収集中'), '금지 문구 収集中 없음');
 });

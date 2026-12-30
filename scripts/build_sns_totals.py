@@ -2,15 +2,16 @@
 """오시스테 🌐 SNS 합계(팬파워) 랭킹 데이터 빌더 — data/idol_sns_totals.json
 
 `data/idol_member_followers.json` 의 그룹 합계(X = 멤버 X 팔로워 합계 followersSum)에
-실측으로 수집된 YouTube 구독자 수 · Instagram 팔로워 수를 팀 단위로 더해
+실측으로 수집된 YouTube 구독자 수 · Instagram 팔로워 수 · TikTok 팔로워 수를 팀 단위로 더해
 `ranking.html` 의 「🌐 SNS 합계」 탭이 읽는 `data/idol_sns_totals.json` 을 만든다.
 
-규칙 (2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 긴급 갱신 #116738)
+규칙 (2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 긴급 갱신 #116738 · TikTok 통합)
 - **수집하지 못한 플랫폼은 0 으로 적지 않는다** — 값을 모르면 `null` 로 두고 화면이 `미수집 / 未収集`
   으로 표기한다. 합계(total)에는 실제 값이 있는 플랫폼만 더한다.
-- TikTok 은 아직 수집하지 않는다 → 모든 팀 `tiktok: null`, uncollected 에 `tiktok`.
-- 팀마다 합계에 실제로 들어간 플랫폼 목록(platforms: x · youtube · instagram)을 남긴다.
-  화면은 이 목록으로 `X`, `X+YT`, `X+IG`, `X+YT+IG` 배지를 그린다.
+- TikTok 은 2026-12-30 전수 수집(831팀 스냅샷 → ok 785) + 배치2(신규 64팀 ok 63 · 오기 수정 13건 중 ok 12)
+  를 합친 895항목에서 정제를 통과한 팀만 숫자로 쓴다. not_found·정제 제외·값이 비어 있는 팀은 모두 `tiktok: null`(미수집).
+- 팀마다 합계에 실제로 들어간 플랫폼 목록(platforms: x · youtube · instagram · tiktok)을 남긴다.
+  화면은 이 목록으로 `X`, `X+YT`, `X+IG`, `X+TT`, `X+YT+IG`, `X+YT+TT`, `X+IG+TT`, `X+YT+IG+TT` 배지를 그린다.
 - 랭킹 대상 팀은 X 랭킹과 같은 `idol_member_followers.json` 의 teams(1,390팀)다 — X 가 항상 들어간다.
 - 가드 100% 유지: K-POP(팀명 한글)·excludeFromRanking·비아이돌(artist/character)
   ·초등학생 보호로 랭킹에서 빠진 팀/멤버는 넣지 않는다.
@@ -27,18 +28,33 @@
   · 비계정 핸들(explore 등)·기업/브랜드/개인 계정 오매칭(검증 목록 IG_MISMATCH) → 제외.
   · 이상치 가드: IG 팔로워가 X 합계의 20배 이상이면서 10만 이상이면 오매칭 의심
     (excluded["ratio_outlier"]) — 단 웹에서 본인 계정임을 확인한 IG_VERIFIED_OK 는 통과.
-- 정제 내역은 `data/sns_totals_report.json` 에 남긴다(어떤 팀이 왜 빠졌는지 전부).
+- TikTok 정제
+  · status ok + followers > 0 만 숫자로 쓴다(not_found·실측 0 은 미수집).
+  · 영상 URL(/video/) — 게시자 계정 값을 팀 값으로 쓰지 않는다(video_url_not_profile_url, 3건:
+    HyperMelty·idy·Lily wonder).
+  · 오매칭(TT_MISMATCH): 乃木坂46(@nogizaka46 → 무관 개인 계정 Steph, 24 — 배치2에서 공식 @nogizaka46_official 로
+    복구되기 전까지의 가드) · Pixy(@pixyofficial → 한국 K-POP PIXY) · メリーミューズ(@joysound_pr → JOYSOUND 기업 계정) → 제외.
+  · 공용/중복 URL(같은 TikTok URL 을 2팀 이상이 공유, 10그룹) → 어느 팀 몫인지 알 수 없으므로
+    공유 팀 모두 제외(excluded["shared_tiktok_url"] — YT 공용 채널과 같은 원칙, 팀 단위 뻥튀기 방지).
+  · X 랭킹 팀이 아닌 항목 → 제외(excluded["not_in_ranking"] / kpop_guard).
+  · 이상치 가드: TikTok 팔로워가 X 합계의 50배 이상이면서 10만 이상이면 오매칭 의심
+    (excluded["ratio_outlier"]) — 단 웹에서 공식 계정임을 확인한 TT_VERIFIED_OK(Red Radiance·愛探眼影)는 통과.
+  · --tt-batch2 로 받은 배치2 결과는 merge_tiktok_docs() 가 기존 스냅샷과 합친다(수정 팀은 새 핸들 레코드로 교체).
+- 정제 내역은 `data/sns_totals_report.json` 에 남긴다(어떤 팀이 왜 빠졌는지 전부 + 배치2 병합·수정 이력).
 
 표준 라이브러리만 쓴다. 네트워크 요청 없음.
 
 사용 예:
     python3 scripts/build_sns_totals.py \
         --yt /workspace/oshiste-youtube-followers/result_python_yt_2026-12-30.json \
-        --ig /workspace/work-sns-sum/result_miyu_ig_2026-12-30.json
+        --ig /workspace/work-sns-sum/result_miyu_ig_2026-12-30_v2.json \
+        --tt /workspace/oshiste-tiktok-test/result_python_tiktok_2026-12-30.json \
+        --tt-batch2 /workspace/oshiste-tiktok-test/result_python_tiktok_batch2_2026-12-30.json --write
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import json
 import os
@@ -129,6 +145,46 @@ RESERVED_IG_HANDLES = {"explore", "p", "reel", "reels", "tv", "stories", "accoun
 OUTLIER_MIN_RATIO = 20.0
 OUTLIER_MIN_FOLLOWERS = 100000
 
+# ---- TikTok 검증된 오매칭 (2026-12-30 웹 확인) ----
+# 프로필 링크의 TikTok 핸들이 다른 계정(개인·K-POP·기업)을 가리킨 경우. handle 일치 시에만 적용한다.
+TT_MISMATCH = {
+    "乃木坂46": {
+        "handle": "nogizaka46",
+        "reason": "mismatch_other_account",
+        "note": "@nogizaka46 — TikTok 에서는 무관한 개인 계정(Steph, 24명). 공식 X 핸들이 TikTok 칸에 들어간 오기. "
+                "공식 TikTok 은 @nogizaka46_official(약 120만, nogizaka46.com·handledex 확인)",
+    },
+    "Pixy": {
+        "handle": "pixyofficial",
+        "reason": "kpop_mismatch",
+        "note": "@pixyofficial '픽시(PIXY)' (345,296) — 한국 K-POP PIXY 공식 TikTok(웹 확인). "
+                "이 Pixy 는 X @kumamoto_pixy 의 일본 지하 아이돌 그룹",
+    },
+    "メリーミューズ": {
+        "handle": "joysound_pr",
+        "reason": "corporate_shared_account",
+        "note": "@joysound_pr 'JOYSOUND公式' (9,210) — 카라오케 회사 JOYSOUND 공식 계정(웹 확인). 팀 프로필 링크 오염",
+    },
+}
+
+# TikTok 이상치 가드에서 예외로 통과시킨 계정(웹 확인: 팀 공식 계정)
+TT_VERIFIED_OK = {
+    "Red Radiance": {
+        "handle": "asianz_idol_redradiance",
+        "note": "공식 TikTok 약 210만 — GCE 공식 프로필·IDOL Watch·tokranks 모두 동일 핸들(2026-12-30 웹 확인)",
+    },
+    "愛探眼影": {
+        "handle": "aisagasu.es",
+        "note": "ユキナ 솔로 프로젝트 愛探眼影 공식 TikTok — 같은 프로젝트 IG @yukina0000v 를 웹에서 본인 계정으로 확인",
+    },
+}
+
+TT_OUTLIER_MIN_RATIO = 50.0
+TT_OUTLIER_MIN_FOLLOWERS = 100000
+
+# TikTok 공용/중복 URL 판정 — 스냅샷 전체(랭킹 밖 팀 포함)에서 같은 URL 을 2팀 이상이 쓰면 공용으로 본다.
+# 신규 유입 팀이 수집 스냅샷에 없는 경우는 0 이 아니라 미수집(null)으로 둔다(tt_targets 로 대조).
+
 # team 프로필의 category 가 아이돌이 아니면 랭킹에서 뺀다(비아이돌 가드).
 NON_IDOL_CATEGORIES = {"artist", "character", "non_idol", "band", "dancer"}
 
@@ -188,9 +244,10 @@ def _profile_index(profiles_doc):
 
 def _iter_items(doc):
     if isinstance(doc, dict):
-        items = doc.get("items")
-        if isinstance(items, list):
-            return items
+        for key in ("items", "results"):
+            items = doc.get(key)
+            if isinstance(items, list):
+                return items
     if isinstance(doc, list):
         return doc
     return []
@@ -201,9 +258,9 @@ def _yt_meta(doc):
         return {}
     return {
         "file": doc.get("file"),
-        "platform": doc.get("platform") or "youtube",
-        "collectedAt": doc.get("collectedAt"),
-        "source": doc.get("source"),
+        "platform": doc.get("platform"),
+        "collectedAt": doc.get("collectedAt") or doc.get("completed_at") or doc.get("generated_at"),
+        "source": doc.get("source") or doc.get("source_csv"),
         "stats": doc.get("stats"),
     }
 
@@ -371,11 +428,245 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
     return values, report
 
 
-def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None):
+def _tt_handle(url):
+    m = re.search(r"tiktok\.com/@([^/?#]+)", str(url or ""), re.I)
+    if not m:
+        m = re.match(r"@([^/?#]+)", str(url or "").strip())
+    return (m.group(1) if m else "").strip().lower()
+
+
+def _norm_tt_url(url):
+    return str(url or "").strip().lower().split("?")[0].split("#")[0].rstrip("/")
+
+
+def _tt_nickname(note):
+    m = re.search(r"nickname=(.*)$", str(note or ""))
+    return (m.group(1).strip() if m else "")
+
+
+def clean_tiktok(tt_doc, members_doc, profiles_doc):
+    """TikTok 결과 → (팀명 -> 팔로워 수, 정제 리포트 dict)."""
+    teams = members_doc.get("teams") or []
+    rank_names = {str(t.get("name") or "").strip() for t in teams}
+    x_by_name = {str(t.get("name") or "").strip(): num(t.get("followersSum")) or 0 for t in teams}
+    profiles = _profile_index(profiles_doc)
+    items = _iter_items(tt_doc)
+
+    excluded = []
+    reasons = defaultdict(int)
+    candidates = []
+
+    def ex(team, reason, detail=""):
+        excluded.append({"team": team, "reason": reason, "detail": detail})
+        reasons[reason] += 1
+
+    # 공용/중복 URL — 스냅샷 전체(랭킹 밖 팀 포함)에서 같은 TikTok URL 을 2팀 이상이 쓰면 공용 핸들.
+    by_url = defaultdict(list)
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        u = _norm_tt_url(it.get("tiktok_url"))
+        if u:
+            by_url[u].append(str(it.get("team") or "").strip())
+    shared_urls = {u: names for u, names in by_url.items() if len(names) > 1}
+
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        name = str(it.get("team") or "").strip()
+        status = str(it.get("status") or "").strip().lower()
+        followers = num(it.get("followers"))
+        url = str(it.get("tiktok_url") or "").strip()
+        handle = _tt_handle(url)
+        if it.get("excludeFromRanking") is True:
+            ex(name, "exclude_from_ranking", "excludeFromRanking=true")
+            continue
+        if "/video/" in url.lower():
+            ex(name, "video_url_not_profile_url",
+               "프로필이 아니라 영상 URL — 게시자 계정 값을 팀 값으로 쓰지 않는다 | %s" % url)
+            continue
+        rule = TT_MISMATCH.get(name)
+        if rule and rule.get("handle") == handle:
+            ex(name, rule["reason"], rule.get("note", "") + " | @%s followers=%s" % (handle, it.get("followers")))
+            continue
+        if status != "ok":
+            ex(name, "status_" + (status or "null"), "status=%s followers=%r" % (status, it.get("followers")))
+            continue
+        if followers is None:
+            ex(name, "zero_followers",
+               "status=ok followers=%r — 0 은 숫자로 쓰지 않고 미수집 처리(0 표기 금지)" % (it.get("followers"),))
+            continue
+        if name not in rank_names:
+            prof = profiles.get(name)
+            if is_blocked_team(name, prof):
+                ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
+            else:
+                ex(name, "not_in_ranking", "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음")
+            continue
+        if is_blocked_team(name, profiles.get(name)):
+            ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
+            continue
+        candidates.append({
+            "team": name, "handle": handle, "followers": followers, "url": url,
+            "nickname": _tt_nickname(it.get("note")),
+            "ratio": followers / float(max(x_by_name.get(name, 0), 1)),
+        })
+
+    # 공용/중복 URL — 어느 팀 몫인지 알 수 없으므로 공유 팀 모두 제외(YT 공용 채널과 같은 원칙).
+    shared_groups = []
+    for u, names in sorted(shared_urls.items()):
+        shared_groups.append({
+            "tiktok_url": u,
+            "handle": "@" + _tt_handle(u) if _tt_handle(u) else "",
+            "teams": sorted(names),
+            "in_ranking_teams": sorted(n for n in names if n in rank_names),
+        })
+    final_candidates = []
+    for c in candidates:
+        u = _norm_tt_url(c["url"])
+        if u in shared_urls:
+            group = shared_urls[u]
+            ex(c["team"], "shared_tiktok_url",
+               "@%s 를 %d팀이 공유(%s) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=%s" % (
+                   c["handle"], len(group), ", ".join(sorted(group)), c["followers"]))
+            continue
+        final_candidates.append(c)
+
+    values = {}
+    verified_ok = []
+    for c in final_candidates:
+        ok_rule = TT_VERIFIED_OK.get(c["team"])
+        if ok_rule and ok_rule.get("handle") == c["handle"]:
+            values[c["team"]] = c["followers"]
+            verified_ok.append({"team": c["team"], "handle": c["handle"], "followers": c["followers"],
+                                "ratio": round(c["ratio"], 1)})
+            continue
+        if c["ratio"] >= TT_OUTLIER_MIN_RATIO and c["followers"] >= TT_OUTLIER_MIN_FOLLOWERS:
+            ex(c["team"], "ratio_outlier",
+               "TikTok %s vs X %s (%.1f배) — 이상치 가드(>=%d배 · >=%s) | @%s" % (
+                   c["followers"], x_by_name.get(c["team"], 0), c["ratio"],
+                   TT_OUTLIER_MIN_RATIO, TT_OUTLIER_MIN_FOLLOWERS, c["handle"]))
+            continue
+        values[c["team"]] = c["followers"]
+
+    tt_meta = _yt_meta(tt_doc)
+    tt_meta["platform"] = "tiktok"
+    report = {
+        "meta": tt_meta,
+        "total_items": len(items),
+        "valid_teams": len(values),
+        "excluded_counts": dict(reasons),
+        "excluded": excluded,
+        "shared_url_groups": shared_groups,
+        "verified_ok": verified_ok,
+        "outlier_guard": {"min_ratio": TT_OUTLIER_MIN_RATIO, "min_followers": TT_OUTLIER_MIN_FOLLOWERS},
+        "mismatch": {k: {"handle": v["handle"], "reason": v["reason"], "note": v["note"]}
+                     for k, v in TT_MISMATCH.items()},
+    }
+    return values, report
+
+
+def merge_tiktok_docs(tt_doc, tt_batch2_doc):
+    """기존 831팀 결과 + 배치2(신규 64팀 · 오기 수정 13건)을 하나의 결과 목록으로 합친다.
+
+    - corrections.results 의 팀은 기존 스냅샷 레코드를 새 핸들 결과로 교체한다.
+    - 배치2 최상위 results 는 새로 유입된 64팀(신규)이다.
+    - 읽어온 값(status·followers·note)은 그대로 쓰고, 교체 이력만 report 에 남긴다.
+    """
+    base = [it for it in _iter_items(tt_doc) if isinstance(it, dict)]
+    b2 = tt_batch2_doc or {}
+    corr = list(((b2.get("corrections") or {}).get("results") or []))
+    corrected_teams = {str(r.get("team") or "").strip() for r in corr if isinstance(r, dict)}
+    new_teams = [it for it in _iter_items(b2) if isinstance(it, dict)]
+    merged = [it for it in base if str(it.get("team") or "").strip() not in corrected_teams]
+    applied = []
+    for r in corr:
+        if not isinstance(r, dict):
+            continue
+        team = str(r.get("team") or "").strip()
+        rec = {
+            "team": team,
+            "tiktok_url": r.get("new_tiktok_url") or r.get("tiktok_url"),
+            "followers": r.get("new_followers"),
+            "status": r.get("new_status") or "not_found",
+            "http_code": r.get("http_code", 200),
+            "note": r.get("new_note") or "",
+            "followers_display": r.get("new_followers_display"),
+            "fetched_at": r.get("fetched_at"),
+            "category": r.get("category"),
+            "corrected_from": r.get("old_tiktok_url"),
+            "correction_evidence": r.get("evidence_url"),
+        }
+        merged.append(rec)
+        applied.append({
+            "team": team,
+            "old_url": r.get("old_tiktok_url"),
+            "new_url": rec["tiktok_url"],
+            "old_followers": r.get("old_followers"),
+            "new_followers": rec["followers"],
+            "status": rec["status"],
+            "evidence_url": r.get("evidence_url"),
+        })
+    merged.extend(new_teams)
+    info = {
+        "rows": len(merged),
+        "base_rows": len(base),
+        "new_team_rows": len(new_teams),
+        "corrections_applied": len(applied),
+    }
+    return merged, applied, info
+
+
+def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
+    """수집 스냅샷에 없던 타깃 팀(신규 유입) — 0 이 아니라 미수집으로 둔다."""
+    items = _iter_items(tt_doc)
+    collected = {str(it.get("team") or "").strip() for it in items if isinstance(it, dict)}
+    teams = members_doc.get("teams") or []
+    rank_names = {str(t.get("name") or "").strip() for t in teams}
+    target_names = []
+    for r in tt_targets or []:
+        if isinstance(r, dict):
+            n = str(r.get("team") or "").strip()
+            if n:
+                target_names.append(n)
+    pending = [n for n in target_names if n not in collected]
+    return {
+        "target_rows": len(target_names),
+        "collected_rows": len(collected),
+        "not_yet_collected": len(pending),
+        "in_ranking": sorted(n for n in pending if n in rank_names),
+        "teams": sorted(pending),
+        "note": ("타깃 목록(data/targets/tiktok_targets.csv)에 있으나 이번 수집 결과에 없는 팀 — "
+                 "절대 0 으로 적지 않고 미수집(null)으로 둔다. 랭킹 팀은 SNS 합계에 tiktok: null / 「미수집」으로 보인다."),
+    }
+
+
+def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
+          tt_batch2_doc=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
     yt_values, yt_report = clean_youtube(yt_doc, members_doc, profiles_doc)
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
+    tt_merged = None
+    tt_applied = []
+    tt_merge_info = None
+    if tt_doc is not None:
+        if tt_batch2_doc is not None:
+            merged_items, tt_applied, tt_merge_info = merge_tiktok_docs(tt_doc, tt_batch2_doc)
+            tt_merged = {
+                "results": merged_items,
+                "completed_at": tt_batch2_doc.get("completed_at") or tt_doc.get("completed_at"),
+                "source_csv": tt_doc.get("source_csv"),
+            }
+        else:
+            tt_merged = tt_doc
+        tt_values, tt_report = clean_tiktok(tt_merged, members_doc, profiles_doc)
+        if tt_merge_info is not None:
+            tt_report["merge"] = tt_merge_info
+            tt_report["corrections_applied"] = tt_applied
+        tt_report["pending_targets"] = pending_tiktok_targets(tt_merged, tt_targets, members_doc)
+    else:
+        tt_values, tt_report = {}, None
     now = now or datetime.datetime.now(JST)
 
     teams = members_doc.get("teams") or []
@@ -387,18 +678,22 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
             continue  # X 합계가 없는 팀은 X 랭킹에 없으므로 SNS 합계에도 넣지 않는다.
         yt = yt_values.get(name)
         ig = ig_values.get(name)
-        total = x + (yt or 0) + (ig or 0)
+        tt = tt_values.get(name)
+        total = x + (yt or 0) + (ig or 0) + (tt or 0)
         platforms = ["x"]
         if yt is not None:
             platforms.append("youtube")
         if ig is not None:
             platforms.append("instagram")
+        if tt is not None:
+            platforms.append("tiktok")
         uncollected = []
         if yt is None:
             uncollected.append("youtube")
         if ig is None:
             uncollected.append("instagram")
-        uncollected.append("tiktok")  # TikTok 은 아직 수집하지 않는다.
+        if tt is None:
+            uncollected.append("tiktok")
         rows.append({
             "name": name,
             "teamKey": t.get("teamKey") or "",
@@ -410,7 +705,7 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
             "x": x,
             "youtube": yt,
             "instagram": ig,
-            "tiktok": None,
+            "tiktok": tt,
             "total": total,
             "platforms": platforms,
             "uncollected": uncollected,
@@ -431,14 +726,27 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
 
     with_yt = sum(1 for r in out_teams if r["youtube"] is not None)
     with_ig = sum(1 for r in out_teams if r["instagram"] is not None)
+    with_tt = sum(1 for r in out_teams if r["tiktok"] is not None)
     with_both = sum(1 for r in out_teams if r["youtube"] is not None and r["instagram"] is not None)
+    tt_source = {"status": "uncollected"}
+    if tt_report is not None:
+        tt_source = {"file": tt_report["meta"].get("file") or source_files.get("tiktok") or "result_python_tiktok_2026-12-30.json",
+                     "collectedAt": tt_report["meta"].get("collectedAt"),
+                     "source": tt_report["meta"].get("source")}
+        if tt_batch2_doc is not None:
+            tt_source["batch2"] = {
+                "file": source_files.get("tiktok_batch2") or "result_python_tiktok_batch2_2026-12-30.json",
+                "collectedAt": tt_batch2_doc.get("completed_at") or tt_batch2_doc.get("generated_at"),
+                "newTeamRows": (tt_merge_info or {}).get("new_team_rows"),
+                "correctionsApplied": (tt_merge_info or {}).get("corrections_applied"),
+            }
     doc = {
         "schema": 1,
         "version": 1,
         "generatedAt": now.astimezone(JST).isoformat(timespec="seconds"),
         "isSample": False,
-        "note": ("실측 SNS 합계 — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워. "
-                 "수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이며 합계에서 뺀다. TikTok 은 아직 미수집."),
+        "note": ("실측 SNS 합계 — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워. "
+                 "수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이며 합계에서 뺀다."),
         "sources": {
             "x": {
                 "file": "data/idol_member_followers.json",
@@ -452,7 +760,7 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
             "instagram": {"file": ig_report["meta"].get("file") or source_files.get("instagram") or "result_miyu_ig_2026-12-30.json",
                           "collectedAt": ig_report["meta"].get("collectedAt"),
                           "source": ig_report["meta"].get("source")},
-            "tiktok": {"status": "uncollected"},
+            "tiktok": tt_source,
         },
         "platformLabels": {"x": "X", "youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"},
         "counts": {
@@ -460,13 +768,13 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
             "x": len(out_teams),
             "youtube": with_yt,
             "instagram": with_ig,
+            "tiktok": with_tt,
             "youtubeAndInstagram": with_both,
-            "tiktok": 0,
             "badges": dict(sorted(badge_counts.items())),
             "uncollectedTeams": {
                 "youtube": len(out_teams) - with_yt,
                 "instagram": len(out_teams) - with_ig,
-                "tiktok": len(out_teams),
+                "tiktok": len(out_teams) - with_tt,
             },
         },
         "teams": out_teams,
@@ -474,29 +782,49 @@ def build(yt_doc, ig_doc, members_doc, profiles_doc, now=None, source_files=None
 
     yt_report["meta"]["file"] = yt_report["meta"].get("file") or source_files.get("youtube")
     ig_report["meta"]["file"] = ig_report["meta"].get("file") or source_files.get("instagram")
+    if tt_report is not None:
+        tt_report["meta"]["file"] = tt_report["meta"].get("file") or source_files.get("tiktok")
     report = {
         "generatedAt": doc["generatedAt"],
         "rules": {
             "uncollected_is_null_never_zero": True,
-            "total_includes_only_collected": ["x", "youtube", "instagram"],
-            "tiktok": "uncollected (null for every team)",
+            "total_includes_only_collected": ["x", "youtube", "instagram", "tiktok"],
             "outlier_guard": {"min_ratio": OUTLIER_MIN_RATIO, "min_followers": OUTLIER_MIN_FOLLOWERS},
             "verified_ok": IG_VERIFIED_OK,
             "yt_mismatch": {k: {"reason": v["reason"], "note": v["note"]} for k, v in YT_MISMATCH.items()},
             "ig_mismatch": {k: {"handle": v["handle"], "reason": v["reason"], "note": v["note"]}
                             for k, v in IG_MISMATCH.items()},
+            "tiktok_outlier_guard": {"min_ratio": TT_OUTLIER_MIN_RATIO, "min_followers": TT_OUTLIER_MIN_FOLLOWERS},
+            "tiktok_verified_ok": TT_VERIFIED_OK,
+            "tiktok_mismatch": {k: {"handle": v["handle"], "reason": v["reason"], "note": v["note"]}
+                                for k, v in TT_MISMATCH.items()},
+            "tiktok_video_url_not_profile": ["HyperMelty", "idy", "Lily wonder"],
+            "tiktok_shared_url_all_excluded": True,
         },
         "youtube": yt_report,
         "instagram": ig_report,
+        "tiktok": tt_report,
         "result_counts": doc["counts"],
     }
     return doc, report
+
+
+def _read_targets_csv(path):
+    if not path or not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="오시스테 SNS 합계 랭킹 데이터 빌더")
     ap.add_argument("--yt", required=True, help="YouTube 결과 JSON 경로")
     ap.add_argument("--ig", required=True, help="Instagram 결과 JSON 경로")
+    ap.add_argument("--tt", default=None, help="TikTok 결과 JSON 경로(없으면 TikTok 은 전 팀 미수집)")
+    ap.add_argument("--tt-batch2", default=None,
+                    help="TikTok 배치2 결과 JSON(신규 64팀 results + 오기 수정 corrections) — --tt 와 함께 병합")
+    ap.add_argument("--tt-targets", default=os.path.join(BASE, "data", "targets", "tiktok_targets.csv"),
+                    help="현재 TikTok 타깃 CSV(신규 유입 미수집 팀 대조용)")
     ap.add_argument("--members", default=MEMBERS_PATH)
     ap.add_argument("--profiles", default=PROFILES_PATH)
     ap.add_argument("--out", default=OUT_PATH)
@@ -506,16 +834,29 @@ def main(argv=None):
 
     yt_doc = load_json(args.yt)
     ig_doc = load_json(args.ig)
+    tt_doc = load_json(args.tt) if args.tt else None
+    tt_batch2_doc = load_json(args.tt_batch2) if args.tt_batch2 else None
     members_doc = load_json(args.members)
     profiles_doc = load_json(args.profiles) if os.path.exists(args.profiles) else {"teams": []}
-    doc, report = build(yt_doc, ig_doc, members_doc, profiles_doc,
-                        source_files={"youtube": os.path.basename(args.yt), "instagram": os.path.basename(args.ig)})
+    tt_targets = _read_targets_csv(args.tt_targets) if tt_doc is not None else None
+    source_files = {"youtube": os.path.basename(args.yt), "instagram": os.path.basename(args.ig)}
+    if args.tt:
+        source_files["tiktok"] = os.path.basename(args.tt)
+    if args.tt_batch2:
+        source_files["tiktok_batch2"] = os.path.basename(args.tt_batch2)
+    doc, report = build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc,
+                        source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc)
     counts = doc["counts"]
-    print("teams=%d · youtube=%d · instagram=%d · both=%d · badges=%s" % (
-        counts["teams"], counts["youtube"], counts["instagram"], counts["youtubeAndInstagram"],
+    print("teams=%d · youtube=%d · instagram=%d · tiktok=%d · both=%d · badges=%s" % (
+        counts["teams"], counts["youtube"], counts["instagram"], counts["tiktok"], counts["youtubeAndInstagram"],
         json.dumps(counts["badges"], ensure_ascii=False, sort_keys=True)))
     print("youtube excluded: %s" % json.dumps(report["youtube"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
     print("instagram excluded: %s" % json.dumps(report["instagram"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
+    if report.get("tiktok") is not None:
+        print("tiktok excluded: %s" % json.dumps(report["tiktok"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
+        print("tiktok pending targets: %d (in ranking %d)" % (
+            report["tiktok"]["pending_targets"]["not_yet_collected"],
+            len(report["tiktok"]["pending_targets"]["in_ranking"])))
     if args.write:
         changed = write_if_changed(args.out, json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
         write_if_changed(args.report, json.dumps(report, ensure_ascii=False, indent=1, sort_keys=False) + "\n")

@@ -9,8 +9,8 @@
   "use strict";
 
   var DATA_URL = "data/idol_member_followers.json";
-  /* 🌐 SNS 합계(팬파워) — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 실측 합계.
-   * 2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 미유 IG 전수 #116738.
+  /* 🌐 SNS 합계(팬파워) — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워 실측 합계.
+   * 2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 미유 IG 전수 #116738 · TikTok 전수 통합(ok 785 → 정제 582).
    *  수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이라 값이 없는 칸은 「미수집 / 未収集」으로 그린다. */
   var SNS_DATA_URL = "data/idol_sns_totals.json";
   /* 증감 기간 탭 — 2026-12-30 세나님 확정 #114489·#114494: 증감수는 주 / 월 / 분기 / 반년 / 연도.
@@ -208,11 +208,12 @@
     "ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄·나고야·후쿠오카 외는 기타 · 미기재 포함)": [
       "ℹ️", "지역은", "팀 프로필에 적힌", "활동 거점 기준이에요.", "(오사카·도쿄·나고야·후쿠오카 외는", "기타 · 미기재 포함)"
     ],
-    "🌐 SNS合計は、X（グループメンバー合計）＋YouTube登録者＋Instagramフォロワーの実測値をそのまま足した値です。まだ収集していないプラットフォームは0ではなく「未収集」と表示し、合計には含めません。TikTokはまだ未収集です。チーム横のバッジ（X・X+YT・X+IG・X+YT+IG）は合計に実際に含まれたSNSの組み合わせです。": [
-      "🌐 ", "SNS合計は、", "X（グループメンバー合計）＋", "YouTube登録者＋", "Instagramフォロワーの",
-      "実測値をそのまま", "足した値です。", "まだ収集していない", "プラットフォームは", "0ではなく",
-      "「未収集」と表示し、", "合計には含めません。", "TikTokはまだ未収集です。", "チーム横のバッジ",
-      "（X・X+YT・X+IG・X+YT+IG）は", "合計に実際に含まれた", "SNSの組み合わせです。"
+    "🌐 SNS合計は、X（グループメンバー合計）＋YouTube登録者＋Instagramフォロワー＋TikTokフォロワーまで4大SNSの実測値をそのまま足した値です。まだ収集していないプラットフォームは0ではなく「未収集」と表示し、合計には含めません。チーム横のバッジ（X・X+YT・X+IG・X+TT・X+YT+IG・X+YT+TT・X+IG+TT・X+YT+IG+TT）は合計に実際に含まれたSNSの組み合わせです。": [
+      "🌐 ", "SNS合計は、", "X（グループメンバー合計）＋", "YouTube登録者＋", "Instagramフォロワー＋", "TikTokフォロワーまで",
+      "4大SNSの", "実測値をそのまま", "足した値です。", "まだ収集していない", "プラットフォームは", "0ではなく",
+      "「未収集」と表示し、", "合計には含めません。", "チーム横のバッジ",
+      "（X・", "X+YT・", "X+IG・", "X+TT・", "X+YT+IG・", "X+YT+TT・", "X+IG+TT・", "X+YT+IG+TT）は",
+      "合計に実際に含まれた", "SNSの組み合わせです。"
     ]
   };
   function noteWrapHtml(text) {
@@ -1170,7 +1171,7 @@
   }
 
   /* ---------- 🌐 SNS 합계 행 ----------
-   * 합계 = X + YouTube + Instagram(실측). TikTok 은 미수집.
+   * 합계 = X + YouTube + Instagram + TikTok(실측). 미수집 플랫폼은 합계에서 뺀다.
    * 값이 없는 플랫폼은 0 이 아니라 「미수집 / 未収集」으로, 합계에 들어간 SNS 조합은 배지로 보여 준다. */
   var SNS_PLAT_META = [
     { key: "x", label: "X", field: "x" },
@@ -1196,6 +1197,7 @@
       if (t && t.x !== null && t.x !== undefined) list.push("X");
       if (t && t.youtube !== null && t.youtube !== undefined) list.push("YT");
       if (t && t.instagram !== null && t.instagram !== undefined) list.push("IG");
+      if (t && t.tiktok !== null && t.tiktok !== undefined) list.push("TT");
       badge = list.join("+");
     }
     return '<span class="rank-badge sns-cov" data-sns-badge="' + esc(badge) + '" title="' + esc(T.snsBadgeTitle(badge)) + '">' + esc(badge) + "</span>";
