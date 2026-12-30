@@ -667,6 +667,34 @@
         t === "rk-tab-teams" || t === "rk-tab-sns") return "teams";
     return "";
   }
+  /* 🌐 직행 링크 파라미터 (2026-12-30 #117937) — `?tab=sns` · `#sns` 로 들어오면 그룹 랭킹(teams) 탭을
+   *  4개 SNS(X·YouTube·Instagram·TikTok) 전부 ON 으로 연다(12/31 X 게시물용 링크).
+   *  `?tab=teams&sns=all` · `?sns=x,yt,ig,tt` 같은 쿼리도 지원 — 잘못된 `sns` 값은 기본 X 단독 폴백,
+   *  파라미터가 없는 일반 접속은 기존 그대로 기본 X 단독 ON 이다. */
+  var SNS_PARAM_ALIAS = {
+    x: "x", twitter: "x",
+    yt: "youtube", youtube: "youtube",
+    ig: "instagram", instagram: "instagram",
+    tt: "tiktok", tiktok: "tiktok"
+  };
+  function isSnsTabAlias(raw) {
+    var t = String(raw == null ? "" : raw).trim().toLowerCase().replace(/^#/, "");
+    return t === "sns" || t === "rk-panel-sns" || t === "rk-tab-sns";
+  }
+  /* "all" · "4" · "4개" → 4개 전부 / "x,yt,ig,tt" · "tiktok" · "X+IG" → 그 플랫폼들(키 순서는 SNS_PLAT_KEYS).
+   *  비었거나 아는 플랫폼이 하나도 없으면 null(→ 기본 X 단독 폴백). */
+  function parseSnsParam(raw) {
+    var s = String(raw == null ? "" : raw).trim().toLowerCase();
+    if (!s) return null;
+    if (s === "all" || s === "4" || s === "all4" || s === "4개") return SNS_PLAT_KEYS.slice();
+    var out = [];
+    s.split(/[,\s+]+/).forEach(function (part) {
+      var k = SNS_PARAM_ALIAS[part];
+      if (k && out.indexOf(k) < 0) out.push(k);
+    });
+    if (!out.length) return null;
+    return SNS_PLAT_KEYS.filter(function (k) { return out.indexOf(k) >= 0; });
+  }
   /* 선택한 플랫폼마다 실측값(>0, null 제외)이 있으면 더한다. 하나도 없으면 null(표시 제외). */
   function snsSelectedTotal(t) {
     var keys = snsSelectedKeys(), sum = 0, n = 0;
@@ -1768,8 +1796,20 @@
     if (initialTier === "major" || initialTier === "underground") state.tier = initialTier;
     var initialRegion = queryParam("region");
     if (REGION_KEYS.indexOf(initialRegion) >= 0) state.region = initialRegion;
-    var initialTab = normalizeTab(queryParam("tab"));
-    if (!initialTab) initialTab = normalizeTab(window.location.hash || "");
+    var rawTab = queryParam("tab");
+    var rawHash = window.location.hash || "";
+    var initialTab = normalizeTab(rawTab);
+    if (!initialTab) initialTab = normalizeTab(rawHash);
+    // 🌐 SNS 토글 직행 파라미터 — `?tab=sns`·`#sns` 는 4개 SNS 전부 ON, `?sns=...` 는 지정한 플랫폼만 ON.
+    var snsRaw = queryParam("sns");
+    if (snsRaw !== "") {
+      var snsParamKeys = parseSnsParam(snsRaw);
+      setSnsSelection(snsParamKeys || ["x"]);   // 잘못된 값은 기본 X 단독 폴백
+      if (!initialTab && snsParamKeys) initialTab = "teams";
+    } else if (isSnsTabAlias(rawTab) || isSnsTabAlias(rawHash)) {
+      setSnsSelection(SNS_PLAT_KEYS.slice());
+      if (!initialTab) initialTab = "teams";
+    }
     if (initialTab) state.tab = initialTab;
     var initialTeam = queryParam("team");
     if (initialTeam) state.team = initialTeam;
@@ -1995,7 +2035,10 @@
       noteWrapHtml: noteWrapHtml,
       setSnsData: function (doc) { state.sns = doc || null; },
       setTab: function (tab) { state.tab = normalizeTab(tab) || "members"; },
+      getTab: function () { return state.tab; },
       normalizeTab: normalizeTab,
+      parseSnsParam: parseSnsParam,
+      isSnsTabAlias: isSnsTabAlias,
       groupIsXOnly: groupIsXOnly,
       groupResultText: groupResultText,
       periodControlsVisible: periodControlsVisible,

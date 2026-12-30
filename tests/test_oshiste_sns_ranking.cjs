@@ -23,7 +23,7 @@ const SNS = JSON.parse(read('data/idol_sns_totals.json'));
  *    선택한 플랫폼만 더해 합계·순위를 실시간 재계산 · 최소 1개 ON 가드 · 리셋 버튼.
  */
 
-function loadRankingCore(search) {
+function loadRankingCore(search, hash) {
   const doc = {
     readyState: 'complete',
     title: '',
@@ -37,7 +37,7 @@ function loadRankingCore(search) {
     document: doc,
     fetch: () => Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) }),
     navigator: { language: 'ko' },
-    location: { search: search || '' },
+    location: { search: search || '', hash: hash || '' },
     setTimeout, clearTimeout, console
   };
   ctx.window = ctx;
@@ -366,8 +366,8 @@ test('SNS 멀티 토글 칩: 통합 그룹 패널 안에 X·YouTube·Instagram·
   const listPos = RANKING_HTML.indexOf('id="rk-team-list"');
   const sortPos = RANKING_HTML.indexOf('class="rk-sort-bar"');
   assert.ok(sortPos < panelStart && panelStart < barPos && barPos < panelNotePos && panelNotePos < listPos);
-  // 에셋 버전 bump (2탭 통합)
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230i'));
+  // 에셋 버전 bump (2탭 통합 → #117937 직행 링크)
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230j'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261230i'));
   // 상태 기본값도 X만 ON
   reset();
@@ -633,4 +633,116 @@ test('통합 그룹 랭킹 기간 컨트롤: 멤버 탭·X 단독이면 표시, 
   assert.equal(core.periodControlsVisible(), false);
   core.setSnsSelection(['x']);
   assert.equal(core.periodControlsVisible(), true);
+});
+
+/* ---------- 🌐 ?tab=sns 직행 링크 — 그룹 랭킹 + 4개 SNS 모두 ON (#117937) ---------- */
+
+test('직행 링크 ?tab=sns: 그룹 랭킹(teams) 탭 + 4개 SNS 전부 ON · =LOVE 7,145,359 · 기간 컨트롤 숨김', () => {
+  const c = loadRankingCore('?tab=sns');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'youtube', 'instagram', 'tiktok']);
+  assert.equal(c.snsIsAllSelected(), true);
+  assert.equal(c.snsSelectionLabel(), 'X+YT+IG+TT');
+  c.setData(FOLLOWERS);
+  c.setSnsData(SNS);
+  assert.equal(c.groupIsXOnly(), false);
+  assert.equal(c.groupResultText(), '1,390팀 중 1,390팀 표시 · X+YT+IG+TT 기준');
+  assert.equal(c.periodControlsVisible(), false, '4개 모두 ON 이면 X 기간 탭은 숨김');
+  const love = SNS.teams.find((t) => t.name === '=LOVE');
+  assert.equal(c.snsSelectedTotal(love), 7145359);
+  const B = c.snsBoard();
+  assert.equal(B.ordered[0].name, '=LOVE');
+  assert.equal(c.snsRow(love, 1, null, false, 1).includes('7,145,359'), true);
+  assert.ok(c.snsRow(love, 1, null, false, 1).includes('data-sns-badge="X+YT+IG+TT"'));
+  // JA 페이지(ranking-ja.html?tab=sns → ranking.html?tab=sns&lang=ja)
+  c.setLang('ja');
+  assert.equal(c.groupResultText(), '1,390組中 1,390組表示・X+YT+IG+TT基準');
+  c.setLang('ko');
+  // ranking-ja.html 은 쿼리(탭·sns)를 lang=ja 와 함께 넘긴다
+  const JA = read('ranking-ja.html');
+  assert.ok(JA.includes('window.location.search'));
+  assert.ok(JA.includes('ranking.html?'));
+});
+
+test('직행 링크 #sns 해시 · 구 패널 해시(#rk-panel-sns): 그룹 랭킹 + 4개 SNS 전부 ON', () => {
+  const c = loadRankingCore('', '#sns');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'youtube', 'instagram', 'tiktok']);
+  assert.equal(c.snsIsAllSelected(), true);
+  const c2 = loadRankingCore('', '#rk-panel-sns');
+  assert.equal(c2.getTab(), 'teams');
+  assert.equal(c2.snsIsAllSelected(), true);
+});
+
+test('일반 접속(파라미터 없음): 기존 그대로 멤버 랭킹 탭 + X 단독 ON', () => {
+  const c = loadRankingCore('');
+  assert.equal(c.getTab(), 'members');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x']);
+  assert.equal(c.snsIsAllSelected(), false);
+  const c2 = loadRankingCore('?lang=ja');
+  assert.equal(c2.getTab(), 'members');
+  assert.deepEqual(Array.from(c2.snsSelectedKeys()), ['x']);
+  const c3 = loadRankingCore('', '#rk-panel-members');
+  assert.equal(c3.getTab(), 'members');
+  assert.deepEqual(Array.from(c3.snsSelectedKeys()), ['x']);
+  // ?tab=teams 는 X 단독 그대로
+  const c4 = loadRankingCore('?tab=teams');
+  assert.equal(c4.getTab(), 'teams');
+  assert.deepEqual(Array.from(c4.snsSelectedKeys()), ['x']);
+  assert.equal(c4.groupIsXOnly(), true);
+});
+
+test('보조 쿼리: ?tab=teams&sns=all · ?sns=x,yt,ig,tt · ?sns=tiktok', () => {
+  let c = loadRankingCore('?tab=teams&sns=all');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'youtube', 'instagram', 'tiktok']);
+
+  c = loadRankingCore('?sns=x,yt,ig,tt');
+  assert.equal(c.getTab(), 'teams', 'tab 없이 sns 만 있으면 그룹 랭킹을 연다');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'youtube', 'instagram', 'tiktok']);
+
+  c = loadRankingCore('?sns=tiktok');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['tiktok']);
+  c.setData(FOLLOWERS);
+  c.setSnsData(SNS);
+  assert.equal(c.groupIsXOnly(), false);
+  assert.equal(c.groupResultText(), '1,390팀 중 632팀 표시 · TikTok 기준');
+
+  c = loadRankingCore('?sns=x,instagram');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'instagram']);
+  c = loadRankingCore('?sns=IG');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['instagram']);
+  c = loadRankingCore('?sns=X%2CYT%2CIG%2CTT');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'youtube', 'instagram', 'tiktok']);
+  // 명시 tab=members 는 탭을 바꾸지 않고 선택만 적용
+  c = loadRankingCore('?tab=members&sns=all');
+  assert.equal(c.getTab(), 'members');
+  assert.equal(c.snsIsAllSelected(), true);
+});
+
+test('sns 파라미터 잘못된 값 → 기본 X 단독 폴백 · parseSnsParam/isSnsTabAlias 단위', () => {
+  let c = loadRankingCore('?sns=bogus');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x']);
+  assert.equal(c.getTab(), 'members', '잘못된 값은 일반 접속과 같은 상태');
+  c = loadRankingCore('?tab=teams&sns=bogus');
+  assert.equal(c.getTab(), 'teams');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x']);
+  c = loadRankingCore('?sns=');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x']);
+  c = loadRankingCore('?tab=sns&sns=bogus');
+  assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x'], '명시 sns 값이 잘못되면 tab=sns 기본값보다 X 폴백이 우선');
+  // 단위
+  assert.deepEqual(Array.from(c.parseSnsParam('all')), ['x', 'youtube', 'instagram', 'tiktok']);
+  assert.deepEqual(Array.from(c.parseSnsParam('4개')), ['x', 'youtube', 'instagram', 'tiktok']);
+  assert.deepEqual(Array.from(c.parseSnsParam('tt')), ['tiktok']);
+  assert.deepEqual(Array.from(c.parseSnsParam('twitter,yt')), ['x', 'youtube']);
+  assert.deepEqual(Array.from(c.parseSnsParam('TikTok+X+IG')), ['x', 'instagram', 'tiktok']);
+  assert.deepEqual(Array.from(c.parseSnsParam('x,x,yt')), ['x', 'youtube'], '중복 제거 · 키 순서 고정');
+  assert.equal(c.parseSnsParam(''), null);
+  assert.equal(c.parseSnsParam('bogus'), null);
+  assert.equal(c.isSnsTabAlias('sns'), true);
+  assert.equal(c.isSnsTabAlias('#sns'), true);
+  assert.equal(c.isSnsTabAlias('teams'), false);
 });
