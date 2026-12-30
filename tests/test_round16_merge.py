@@ -59,7 +59,9 @@ HOLD_NEW = (
 # 2026-12-30 라운드17 스캔에서 NEW♡ME (大阪経済大学) · LUMiNOX 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드17).
 # 2026-12-30 라운드19 스캔: 谷口慶介 (Playwright) 는 Playwright 레이블 디렉터(음악 프로듀서·DJ)로 확인돼 비아이돌 high → artist 승격.
 # 2026-12-30 라운드20 스캔: ailly 는 공식 X·공식 사이트·2nd EP「ailly2」 발매기념 이벤트 확인으로 high 승격 → 프로필 신설(라운드20).
-MEDIUM_NEW = ("せちかえ", "フェアリーブーケ", "ゆぼくん(DJ Leeway)")
+# 2026-12-31 라운드23 스캔: ゆぼくん(DJ Leeway) 은 『音喜利』 출연표기·X @yubokun(oembed 200) 「(株)トイプラ取締役 / Leeway 代表 / アイドル運営·イベント制作」로
+# 비아이돌(DJ·아이돌 프로듀서) high 승격 → artist. 남은 medium 만 미반영으로 남긴다.
+MEDIUM_NEW = ("せちかえ", "フェアリーブーケ")
 
 
 @lru_cache(maxsize=1)
@@ -319,7 +321,7 @@ class Round16NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2483)
+        self.assertEqual(len(rows), 2497)
 
 
 class Round16CoverageTests(unittest.TestCase):
@@ -353,7 +355,7 @@ class Round16CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2483)
+        self.assertEqual(len(self.prof_doc["teams"]), 2497)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:
@@ -367,7 +369,7 @@ class Round16CoverageTests(unittest.TestCase):
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8104)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])

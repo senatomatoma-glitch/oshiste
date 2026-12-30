@@ -113,6 +113,11 @@ class Round8ComedyDropTests(unittest.TestCase):
             if n == "山田太郎（Pororoca）":
                 # 2026-12-30 라운드20 스캔: Pororoca(록 밴드) 공식 사이트 BIOGRAPHY 드럼 山田太郎 → artist 전환.
                 self.assertEqual(row.get("target_type"), "artist", n)
+            elif n in ("高円寺のHIRO（a.k.a. ぱるてのんず）", "ティグ（ex.サヨナラの最終回／アビルシティ）", "なつき（borderline case）"):
+                # 2026-12-31 라운드23 스캔: 『音喜利』(2027-01-07)은 「バンドマン・アイドルによる新春大喜利ライブ」 —
+                #  록밴드 ぱるてのんず·borderline case·IDOL 프로듀서 ティグ 는 비아이돌 high → artist 전환.
+                self.assertEqual(row.get("target_type"), "artist", n)
+                self.assertEqual(row.get("category"), "artist", n)
             else:
                 self.assertEqual(row.get("target_type"), "idol", n)
             self.assertGreaterEqual(row.get("eventCount") or 0, 1, n)
@@ -508,9 +513,9 @@ class Round8CoverageTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["collected"], 7097)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
-        self.assertEqual(mf["coverage"]["totalMembers"], 8104)
-        self.assertEqual(mf["counts"]["totalMembers"], 8104)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7097 / 8104.0, 4), places=4)
+        self.assertEqual(mf["coverage"]["totalMembers"], 8105)
+        self.assertEqual(mf["counts"]["totalMembers"], 8105)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7097 / 8105.0, 4), places=4)
         self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                             "teamsMajor": 58, "teamsUnderground": 1332})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1391)))

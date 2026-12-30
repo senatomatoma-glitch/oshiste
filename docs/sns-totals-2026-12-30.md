@@ -326,3 +326,21 @@ TikTok 배치2 `corrections` 13건 중 핸들이 바뀐 12건을 프로필 원�
 - `data/targets/aimi_missing_youtube.csv` 929 → **814행** · Drive 고정 CSV `oshiste_aimi_yt_missing.csv`(`1Olz5xhgEDqabQ_ncAcI4bJSmCT1sxdLs`)도 814행으로 갱신(원본 스키마 `name,category,x,official,site` · BOM · CRLF 유지)
 - 랭킹 안 신규 유효(상위): `ウメコマチ` 4,000 · `わんふぁす！` 1,740 · `ばたんキュン` 1,670 · `ワガママなラストノート` 1,440 · `空想と妄想とキミの恋した世界。` 1,300 · `ミケネコガールズ` 901 · `幻色シアター` 620
 - 랭킹 밖 신규 유효(상위): `CLASS SEVEN` 50,500 · `JAM HEADS` 37,500 · `ベッド･イン` 37,700 · `まりなす` 68,600 · `ENKA GIRLS REVOLUTION` 6,970
+
+## YouTube 아이미 delta1 (2026-12-31 01:54 · `aimi_yt_delta1`)
+
+`아이미`가 Drive 최상위에 올린 **`result_아이미_yt_2026-12-31_delta1.json`**(1행: `紫桜倖那` → `https://www.youtube.com/@siou0103`)을
+공개 HTML 재조회(hl=ja)로 검증해 배치로 병합했다. 배치 파일은 `result_aimi_yt_delta1_2026-12-31.json`
+(`/workspace/work-merge-round23/`), 재생성은 `build_sns_totals.py … --yt-aimi result_aimi_yt_delta1_2026-12-31.json --write`.
+
+| 항목 | 실측 |
+| --- | --- |
+| URL | https://www.youtube.com/@siou0103 (HTTP 200) |
+| channelId | `UCocSNNcp4NhY3nd6t9MsQLQ` |
+| channelTitle | `紫桜倖那*SiouYukina*` |
+| 구독자 수 | **349人** (status ok) |
+
+- 라운드22 신규 프로필 `紫桜倖那` 의 빈 `links.youtube` 를 채웠다(프로필·`idol_teams.json` 링크 동기).
+- `紫桜倖那` 는 X 랭킹(1,390팀) 밖 팀 → SNS 합계 유효 YouTube **1,032팀 그대로**(합계·배지 무변경) · report `youtube.excluded` 에 `not_in_ranking` 1건 추가(515→516).
+- `data/targets/aimi_missing_youtube.csv` 815 → **823행**(紫桜倖那 제거 −1 · 라운드23 신규 프로필 중 YouTube 미보유 9팀 추가 +9) · `profilesSha256` 갱신.
+- 대조: 라운드23 신규 프로필 14팀 중 YouTube 링크 5팀 확인(音宮りる @lillil_0 · 千愛ももこ @cheermomoCh · 塚本のべる channel/UCGsYwogFsaHmYREWUvXAOCA · アイデス channel/UCwrCVLCD5Lm3EKpfiwg9PBA · スーパー・アブソリュート・デス子 @スーパーアブソリュートデス子) · `くまま` 공식 YouTube 핸들 @kumama_idol 은 404 → 빈칸 유지.

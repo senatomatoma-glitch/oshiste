@@ -768,6 +768,21 @@ TEAM_ALIASES.update({
     "III": "Ill",
     "先生アイドルかなで": "放課後センセイ。",
 })
+# 2026-12-31 라운드23 스캔 — 별칭 high 8건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 九條·塩崎·ハルト·叶·いつき → イリーガルポップ — anarchy inc. 공식 아티스트 페이지 MEMBER 6명 · LivePocket 『INiTiATiON 特別版 -塩崎生誕祭-』(初台DOORS 2027-01-06 · livepocket.jp/e/arczf) 출연 표기(イリーガルポップ / 九條 / 塩崎 / ハルト / 叶 / いつき). 프로필 빈 members 5명 보강.
+#  · 涼凪ゆゆ → キミと青春をもっと — idolgenba 멤버 페이지(メンバーカラー 青 · 2027-01-16 卒業予定) · X @kimiao_yuyu(oembed 200) · 2027-01-16 池袋Only You 『キミと青春をもっと 涼凪ゆゆ卒業公演』. 프로필 members 5→6명·memberProfiles 추가.
+#  · 燈舞りん·鈴鳴すばる → まりなす — VEXZ 공식 vexz.co.jp 「燈舞りんと天才猫型帰国子女の鈴鳴すばるの二人組！」 · 燈舞りん TOMA RIN(2002-07-31) · 鈴鳴すばる SUZUNA SUBARU(2002-09-17) · X @tomarindesu(oembed 200). 프로필 빈 members 2명 보강 + bio 4인조→2인조 정정.
+#  보호 재확인: 8건 모두 성인/버추얼 공식 생년 공개 · 초등학생 이하 근거 없음 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "九條": "イリーガルポップ",
+    "塩崎": "イリーガルポップ",
+    "ハルト": "イリーガルポップ",
+    "叶": "イリーガルポップ",
+    "いつき": "イリーガルポップ",
+    "涼凪ゆゆ": "キミと青春をもっと",
+    "燈舞りん": "まりなす",
+    "鈴鳴すばる": "まりなす",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6188,6 +6203,22 @@ ROUND22_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND22_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND22_NON_IDOL_ARTIST})
+# 2026-12-31 라운드23 스캔 — 비아이돌 high 11팀 → artist(전원 blank · 분모만 −11).
+#  ① 『音喜利』(下北沢 Music Bar LIVEHOLIC 4F, 2027-01-07, TIGET 550719) — 공식 설명 「バンドマン・アイドルによる新春大喜利ライブ … 音楽ではなく「笑い」で対バン」:
+#     ティグ（ex.サヨナラの最終回／アビルシティ）(IDOLプロデューサー·作編曲家 · X @TIG_mfmf) · なつき（borderline case）(록밴드 기타 · borderlinecase.jp) · 高円寺のHIRO（a.k.a. ぱるてのんず）(록밴드 ぱるてのんず · parthenons.website).
+#  ② 『バトルホビー女子部 Vol.4』(LIVE SPACE racine du noix 2027-01-30, TIGET 550228 「対戦型玩具でアイドルや声優がガチバトル」) — バンドマン·코스프레 퍼포머·성우:
+#     うさみけP(ボカロP·2인조 코스프레 퍼포머 · X @usmkP) · せんす(声優 · REBOOT 준소속 · reboottokyo.com) · ゆぼくん(DJ Leeway)((株)トイプラ取締役·아이돌 프로듀서 · X @yubokun) · アオキサトシ(세션 기타리스트 · SUZUNE 공식 suzune.bm-r.jp SPECIAL SUPPORT Guitar).
+#  ③ 第10回 ももいろ歌合戦 출연(有明アリーナ 2026-12-31) — お笑い 음악 유닛·가수·여배우:
+#     MyM(お笑い芸인 음악 유닛 · STARBASE 공식 starbase.jp/artists/mym/ · 森三中/大島美幸·ガンバレルーヤ/よしこ·まひる) · 南野陽子(歌手·女優 1985 데뷔 · ja.wikipedia) ·
+#     inari · Overflow(록 밴드 2팀 — 『KTN pre.『YOHAKUTO』』新宿MARZ 2027-01-18 marz.jp/events/48585 「ARTIST セプテンバーミー, inari, Overflow, すごいバンド名にしたかった。」).
+#  공식 상세·티켓 페이지 확인 · 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 없음(테스트 확인) ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −11 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND23_NON_IDOL_ARTIST = (
+    "ティグ（ex.サヨナラの最終回／アビルシティ）", "なつき（borderline case）", "高円寺のHIRO（a.k.a. ぱるてのんず）", "うさみけP", "せんす", "ゆぼくん(DJ Leeway)", "アオキサトシ",
+    "MyM", "南野陽子", "inari", "Overflow",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND23_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND23_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6512,6 +6543,14 @@ ROUND22_NON_TEAM_JUNK = frozenset({
     "P.C.E)",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND22_NON_TEAM_JUNK
+# 2026-12-31 라운드23 스캔 — 정크 safeRemove 1건(출연자 표기 두 팀을 "/" 로 붙인 혼합 행).
+#  · KRD8 /matatabi = 『ESAKA MUSE×新章 大阪☆春夏秋冬『BAND×IDOL -FUSION- 』 HOLIDAY SPECIAL EDITION』(ESAKA MUSE 2027-01-11 · idolgenba.com/events/ca061878-bc78-45b0-b7e9-4f3707fcc1a3)
+#    출연표기 「KRD8 /matatabi」. KRD8(大阪·8인)·matatabi(大阪·4인·2026-06 데뷔) 는 각각 프로필 있는 별도 팀이라 혼합 행만 뺀다.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+ROUND23_NON_TEAM_JUNK = frozenset({
+    "KRD8 /matatabi",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND23_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.

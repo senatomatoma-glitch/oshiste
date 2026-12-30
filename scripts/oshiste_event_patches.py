@@ -281,6 +281,17 @@ EVENT_FIELD_PATCHES = {
         "price": "전방 ¥3,500 / 후방 ¥3,000 / 현장 ¥2,300 / 당일 ¥4,000 (+1D)",
         "price_ja": "前方 ¥3,500 / 後方 ¥3,000 / 手売り ¥2,300 / 当日 ¥4,000（+1D）",
     },
+    # 2026-12-31 02:00 자동싱크가 TicketDive(idolegion157 · fetchedAt 2026-12-31T02:00:27+09:00)에서 채운
+    # 공식 요금 ¥2,000〜 · 当日券 +¥500 이 체크인된 원본 포털(idol_portal_events.json, price 빈 값)에는 없어
+    # free-live 결정성 테스트(싱크 경로 HTML ≠ 단독 재생성 HTML)가 갈라졌다 → 공식 확인값 표로 고정.
+    # 『NEO IDOLEGION FREELIVE Vol.157』NEW YEAR スペシャルSP (2027-01-06 新宿DHNoA · idolgenba c373a8cd).
+    "portal-idol-d47f0ed98e": {
+        "price": "¥2,000〜",
+        "price_ja": "¥2,000〜",
+        "walkIn": "ok",
+        "walkInNoteKo": "당일권 +¥500",
+        "walkInNoteJa": "当日券 +¥500",
+    },
 }
 
 

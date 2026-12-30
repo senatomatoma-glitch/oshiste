@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T01:02:09+09:00",
+ "generatedAt": "2026-12-31T02:14:34+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -125,18 +125,18 @@
    "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 1647,
-    "ok": 1619,
+    "total": 1648,
+    "ok": 1620,
     "hidden": 8,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 1647,
+  "total_items": 1648,
   "valid_teams": 1032,
   "excluded_counts": {
-   "not_in_ranking": 515,
+   "not_in_ranking": 516,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -3025,6 +3025,11 @@
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
    },
    {
+    "team": "紫桜倖那",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
     "team": "LuvHz",
     "reason": "shared_agency_channel",
     "detail": "channel UC-iPpMx4k0U_CGfRRw7cPGw '【アイドル事務所 Neon Sign】' 를 2팀이 공유: LuvHz, ハウツー世界征服"
@@ -3504,11 +3509,11 @@
    }
   ],
   "aimi": {
-   "rows": 593,
+   "rows": 594,
    "skipped_existing": 0,
    "counts": {
     "accepted_hidden": 1,
-    "accepted_ok": 592,
+    "accepted_ok": 593,
     "duplicate_team_variant": 3,
     "fan_channel": 1,
     "http_404": 5,
@@ -4258,12 +4263,26 @@
      },
      "rejected_count": 24,
      "review_isolated_count": 0
+    },
+    {
+     "batch": "aimi_yt_delta1",
+     "file": "result_aimi_yt_delta1_2026-12-31.json",
+     "collectedAt": "2026-12-31T01:54:09+09:00",
+     "verifiedAt": "2026-12-31T02:12:41+09:00",
+     "source": "아이미",
+     "rows": 1,
+     "skipped_existing": 0,
+     "counts": {
+      "accepted_ok": 1
+     },
+     "rejected_count": 0,
+     "review_isolated_count": 0
     }
    ],
    "meta": {
-    "file": "result_aimi_yt_batch_2026-12-31.json",
-    "collectedAt": "2026-12-31T00:40:07+09:00",
-    "verifiedAt": "2026-12-31T01:00:13+09:00",
+    "file": "result_aimi_yt_delta1_2026-12-31.json",
+    "collectedAt": "2026-12-31T01:54:09+09:00",
+    "verifiedAt": "2026-12-31T02:12:41+09:00",
     "source": "아이미"
    }
   }
