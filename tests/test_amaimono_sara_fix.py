@@ -327,7 +327,12 @@ class OmePricePatchTests(unittest.TestCase):
         auto = load_json("data/idol_events_auto.json")
         events = auto if isinstance(auto, list) else auto.get("events") or []
         ev = next(e for e in events if e.get("id") == self.EID)
-        self.assertEqual(idol.event_price_jpy(ev), 0)  # 보강 전 원문(18歳未満0円)만으로는 0으로 읽혔다
+        # 2026-12-30 자동 싱크가 보강된 가격 문구(18歳以上 ¥1,000 / 18歳未満 無料)를 원문에도 반영했다 —
+        # 이제 원문 그대로도 0엔이 아니라 1,000엔으로 읽혀야 한다(최저가가 18歳未満 0円으로 떨어지지 않는다).
+        self.assertEqual(idol.event_price_jpy(ev), 1000)
+        # 회귀 가드: 보강 전 원문(18歳未満0円만)이라면 0으로 읽혔다는 사실은 그대로다.
+        legacy = {"price_ja": "18歳未満0円（ﾜﾝﾄﾞﾘ付き）", "price": "", "priceJa": "", "priceKo": ""}
+        self.assertEqual(idol.event_price_jpy(legacy), 0)
         patched = dict(ev)
         patched.update(patches.EVENT_FIELD_PATCHES[self.EID])
         self.assertEqual(idol.event_price_jpy(patched), 1000)
