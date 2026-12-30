@@ -133,7 +133,8 @@ test('⚡ 원탭 프리셋 칩: 오늘의 오사카 지하 = cat=chika · region
     { id: 'hit', dataset: { cat: 'chika', region: 'osaka', month, start: today, end: today } },
     { id: 'tokyo-chika', dataset: { cat: 'chika', region: 'tokyo', month, start: today, end: today } },
     { id: 'osaka-kpop', dataset: { cat: 'kpop', region: 'osaka', month, start: today, end: today } },
-    { id: 'osaka-chika-tomorrow', dataset: { cat: 'chika', region: 'osaka', month: tomorrow.slice(0, 7), start: tomorrow, end: tomorrow } },
+    // 12/31 처럼 내일이 다음 달이어도 기본 월 탭에 남도록 month 사용(날짜 경계 플레이키 방지)
+    { id: 'osaka-chika-tomorrow', dataset: { cat: 'chika', region: 'osaka', month, start: tomorrow, end: tomorrow } },
   ];
   const { cards, els } = loadRuntime(specs, { defaultMonth: month });
   const preset = els['pill-preset-osaka-chika-today'];

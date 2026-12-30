@@ -134,7 +134,8 @@ function tokyoSpecs() {
       { id: 'osaka-hit', dataset: { cat: 'chika', region: 'osaka', month, start: today, end: today } },
       { id: 'tokyo-hit', dataset: { cat: 'chika', region: 'tokyo', month, start: today, end: today } },
       { id: 'tokyo-kpop', dataset: { cat: 'kpop', region: 'tokyo', month, start: today, end: today } },
-      { id: 'tokyo-chika-tomorrow', dataset: { cat: 'chika', region: 'tokyo', month: tomorrow.slice(0, 7), start: tomorrow, end: tomorrow } },
+      // 12/31 처럼 내일이 다음 달이어도 기본 월 탭에 남도록 month 사용(날짜 경계 플레이키 방지)
+      { id: 'tokyo-chika-tomorrow', dataset: { cat: 'chika', region: 'tokyo', month, start: tomorrow, end: tomorrow } },
     ],
   };
 }
