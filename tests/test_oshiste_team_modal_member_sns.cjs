@@ -12,6 +12,7 @@ const CSS = read('assets/team-card.css');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
 const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
 /*
@@ -103,6 +104,7 @@ function loadTeamCard(lang, opts) {
     'data/idol_member_followers.json': o.followers || FOLLOWERS
   };
   if (!o.noMemberSns) docs['data/idol_member_sns.json'] = o.memberSns || MEMBER_SNS;
+  if (!o.noSnsNotFound) docs['data/sns_not_found.json'] = o.snsNotFound || SNS_NOT_FOUND;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
     fetchCalls.push({ url, init: init || {} });
@@ -176,6 +178,10 @@ test('team-card.js: idol_member_sns.json 지연 로드 + 플랫폼별 경쟁 순
   for (const needle of [
     'var MEMBER_SNS_URL = dataUrl("data/idol_member_sns.json")',
     'fetch(MEMBER_SNS_URL, { cache: "no-cache" })',
+    'var SNS_NOT_FOUND_URL = dataUrl("data/sns_not_found.json")',
+    'fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })',
+    'loadSnsNotFound', 'isSnsNotFound', 'snsNotFoundMap',
+    'MEMBER_TIKTOK_ICON_SVG',
     'loadMemberSns', 'competitionRanks', 'findMemberSnsRecord', 'memberSnsRankOf',
     'memberRankBadges', 'memberSnsIconRow', 'tc-mp-ranks', 'tc-mp-rank', 'tc-mp-sns-row',
     'tc-mp-sns', 'memberSnsAria', 'rankMemberPlatAria', 'data-sns-ranks', 'data-plat'
@@ -184,6 +190,13 @@ test('team-card.js: idol_member_sns.json 지연 로드 + 플랫폼별 경쟁 순
   }
   // std 기반 표준 경쟁 순위(동률 공동 · 다음 순위 건너뜀)
   assert.ok(TEAM_CARD.includes('if (prev === null || vals[i].v !== prev) { rank = i + 1; prev = vals[i].v; }'));
+  // 🧹 죽은 링크(not_found 확정) 자동 숨김 — 팀 공식(team) · 멤버 개인(member) 아이콘 모두 같은 목록으로 판정
+  assert.ok(TEAM_CARD.includes('if (isSnsNotFound("team", def.key, url)) return;'), '팀 공식 아이콘 숨김');
+  assert.ok(TEAM_CARD.includes('if (isSnsNotFound("member", d.key, d.url)) return;'), '멤버 개인 아이콘 숨김');
+  assert.ok(TEAM_CARD.includes('if (isSnsNotFound("team", key, url)) return;'), '팀 링크 텍스트 버튼도 숨김');
+  // 🎵 멤버 카드 TikTok 아이콘은 흰 바탕에서 사라지던 흰 음표(#FFFFFF)를 진한 검정(#111111)으로 바꾼 변형을 쓴다
+  assert.ok(TEAM_CARD.includes('(SNS_ICON_SVG.tiktok || "").replace(\'fill="#FFFFFF"\', \'fill="#111111"\')'));
+  assert.ok(TEAM_CARD.includes('d.key === "tiktok" ? MEMBER_TIKTOK_ICON_SVG : (SNS_ICON_SVG[d.key] || "")'));
 });
 
 test('team-card.css: 아이콘 줄은 flex-wrap nowrap · gap 4px · 가운데 정렬, 미니 배지는 103px 칸용 9.5px', () => {
@@ -443,4 +456,173 @@ test('모달: 랭킹·SNS 데이터가 모두 없어도 카드 기본 동작(아
   assert.ok(fetchCalls.some((c) => String(c.url).split('?')[0] === 'data/idol_member_sns.json'), 'attempted');
   assert.ok(byClass(overlay, 'tc-mp-item').length > 0, 'members still render');
   assert.ok(byClass(overlay, 'tc-mp-sns').length > 0, 'icons still render');
+});
+
+/* ---------- 🧹 not_found 확정 죽은 SNS 링크 아이콘 자동 숨김 (2026-12-31 세나님 #118766~#118800 · #118821) ---------- */
+
+const snsKey = (u) => String(u || '').trim().toLowerCase()
+  .replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+
+test('데이터: data/sns_not_found.json — not_found 확정 URL만 · 개수·중복·형식 · 교정/gated/failed/private 제외', () => {
+  assert.equal(SNS_NOT_FOUND.schema, 'oshiste-sns-not-found/1');
+  for (const scope of ['member', 'team']) {
+    for (const plat of ['instagram', 'tiktok']) {
+      const list = SNS_NOT_FOUND[scope][plat];
+      assert.ok(Array.isArray(list) && list.length > 0, scope + '.' + plat);
+      assert.equal(SNS_NOT_FOUND.counts[scope][plat], list.length, 'counts ' + scope + '.' + plat);
+      const keys = list.map(snsKey);
+      assert.equal(new Set(keys).size, keys.length, 'unique ' + scope + '.' + plat);
+      for (const u of list) {
+        if (plat === 'instagram') assert.ok(/^https:\/\/www\.instagram\.com\/[a-z0-9._]+\/$/.test(u), u);
+        else assert.ok(/^https:\/\/www\.tiktok\.com\/@[a-z0-9._]+$/.test(u), u);
+      }
+    }
+  }
+  // 海月らな · 織多莉鈴 · 華山あかり (LinQ) — 미유 최종본 not_found
+  for (const h of ['kaizukirana', 'orita_rizu0811', 'hanayama_akari0602']) {
+    assert.ok(SNS_NOT_FOUND.member.instagram.includes('https://www.instagram.com/' + h + '/'), h);
+  }
+  // 같은 멤버의 TikTok 은 ok(팔로워 실측) → dead 목록에 없다(아이콘 유지)
+  assert.equal(SNS_NOT_FOUND.member.tiktok.some((u) => /kaizuki|orita_rizu|hanayama/.test(u)), false);
+  // 팀 공식 — FLORERISA IG·TT not_found / AISTEAL TT not_found / EURO' N NIGHT IG not_found
+  assert.ok(SNS_NOT_FOUND.team.instagram.includes('https://www.instagram.com/florerisa_idol/'));
+  assert.ok(SNS_NOT_FOUND.team.tiktok.includes('https://www.tiktok.com/@aisteal_official'));
+  assert.ok(SNS_NOT_FOUND.team.instagram.includes('https://www.instagram.com/uron0906/'));
+  // 오기 교정으로 살아난 URL(CUTIE STREET @cutie_street · HKT48 @hkt48official)은 dead 목록에 없다
+  for (const u of ['https://www.tiktok.com/@cutie_street', 'https://www.tiktok.com/@hkt48official']) {
+    assert.equal(SNS_NOT_FOUND.team.tiktok.includes(u), false, 'corrected url kept: ' + u);
+  }
+  // failed/private 는 숨기지 않는다 — 목록에 없다
+  for (const u of ['https://www.instagram.com/4_star5.official/', 'https://www.instagram.com/antares_official0613/']) {
+    assert.equal(SNS_NOT_FOUND.team.instagram.includes(u), false, 'not dead (failed/private): ' + u);
+  }
+  for (const u of ['https://www.instagram.com/kono.ionpw/', 'https://www.instagram.com/hinata_nanoda_1214/']) {
+    assert.equal(SNS_NOT_FOUND.member.instagram.includes(u), false, 'not dead (failed/private): ' + u);
+  }
+  // gated(209002, oEmbed 존재 확인) W.ダブルヴィー @w__official 도 넣지 않는다
+  assert.equal(SNS_NOT_FOUND.team.tiktok.includes('https://www.tiktok.com/@w__official'), false);
+});
+
+test('모달(JA) LinQ: 海月らな · 織多莉鈴 · 華山あかり IG not_found → IG 아이콘 숨김 (X·TT 유지 · 다른 멤버 IG 유지)', async () => {
+  const { overlay, fetchCalls } = await openModal('ja', 'LinQ');
+  const nfCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/sns_not_found.json');
+  assert.ok(nfCall, 'sns_not_found.json fetched lazily');
+  assert.equal(nfCall.init.cache, 'no-cache');
+  const team = teamOf('LinQ');
+  const items = byClass(overlay, 'tc-mp-item');
+  assert.equal(items.length, team.memberProfiles.length);
+  const deadIg = new Set(['海月らな', '織多莉鈴', '華山あかり']);
+  let dead = 0, keptIg = 0;
+  team.memberProfiles.forEach((mp, i) => {
+    const name = byClass(items[i], 'tc-mp-name')[0].textContent;
+    const row = byClass(items[i], 'tc-mp-sns-row')[0];
+    assert.ok(row, name + ' sns row');
+    const keys = byTag(row, 'a').map((a) => a.getAttribute('data-sns'));
+    assert.ok(keys.includes('x'), name + ' X kept');
+    if (deadIg.has(mp.name)) {
+      assert.equal(keys.includes('instagram'), false, name + ' dead IG icon hidden');
+      assert.equal(byTag(row, 'a').some((a) => String(a.href).includes('instagram.com')), false, name + ' no dead IG link');
+      if (mp.tiktokUrl) assert.ok(keys.includes('tiktok'), name + ' TT kept');
+      dead++;
+    } else if (mp.instagramUrl) {
+      assert.ok(keys.includes('instagram'), name + ' live IG kept');
+      keptIg++;
+    }
+  });
+  assert.equal(dead, 3, '3 dead IG icons hidden');
+  assert.equal(keptIg, 4, '4 live IG icons kept');
+  // 海月らな: X · TikTok 2개만 (IG 사라짐) · TikTok 은 진한 검정 음표 아이콘
+  const rana = items[team.memberProfiles.findIndex((m) => m.name === '海月らな')];
+  const ranaLinks = byTag(byClass(rana, 'tc-mp-sns-row')[0], 'a');
+  assert.deepEqual(ranaLinks.map((a) => a.getAttribute('data-sns')), ['x', 'tiktok']);
+  assert.equal(ranaLinks.some((a) => String(a.href).includes('instagram.com')), false);
+});
+
+test('숨김은 URL 단위 — 목록에 없는 다른 멤버의 같은 플랫폼(IG) 아이콘은 그대로 유지된다', async () => {
+  const doc = {
+    schema: 'oshiste-sns-not-found/1',
+    member: { instagram: ['https://www.instagram.com/kaizukirana/'], tiktok: [] },
+    team: { instagram: [], tiktok: [] }
+  };
+  const { overlay } = await openModal('ja', 'LinQ', { snsNotFound: doc });
+  const team = teamOf('LinQ');
+  const items = byClass(overlay, 'tc-mp-item');
+  team.memberProfiles.forEach((mp, i) => {
+    if (!mp.instagramUrl) return;
+    const keys = byTag(byClass(items[i], 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
+    if (mp.name === '海月らな') assert.equal(keys.includes('instagram'), false, '海月らな hidden');
+    else assert.ok(keys.includes('instagram'), mp.name + ' IG kept');
+  });
+});
+
+test('모달(JA) =LOVE: 멤버 카드 TikTok 아이콘은 진한 검정 음표(#111111) · 팀 공식 버튼(검정 배경)은 흰 음표 유지', async () => {
+  const { overlay } = await openModal('ja', '=LOVE');
+  const item = byClass(overlay, 'tc-mp-item')[1];  // 大谷映美里 (X · IG · TT)
+  const links = byTag(byClass(item, 'tc-mp-sns-row')[0], 'a');
+  assert.deepEqual(links.map((a) => a.getAttribute('data-sns')), ['x', 'instagram', 'tiktok']);
+  const tt = links.find((a) => a.getAttribute('data-sns') === 'tiktok');
+  assert.ok(String(tt.innerHTML).includes('fill="#111111"'), 'dark note body');
+  assert.equal(String(tt.innerHTML).includes('#FFFFFF'), false, 'white note gone (was invisible on white)');
+  assert.ok(String(tt.innerHTML).includes('#25F4EE') && String(tt.innerHTML).includes('#FE2C55'), 'neon accents kept');
+  // 팀 공식 TikTok 버튼(검정 배경)은 기존 흰 음표 그대로
+  const teamTt = byClass(overlay, 'tc-sns-btn--tiktok')[0];
+  assert.ok(teamTt && String(teamTt.innerHTML).includes('#FFFFFF'), 'team button keeps white note on black');
+  // 팀 공식 X·IG·YouTube·TikTok 4개 유지
+  assert.deepEqual(byClass(byClass(overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns')),
+    ['x', 'instagram', 'youtube', 'tiktok']);
+});
+
+test('모달: FLORERISA — 팀 공식 IG · TikTok not_found → 아이콘 숨김, X·YouTube 유지 · 텍스트 버튼에도 없음', async () => {
+  const { overlay } = await openModal('ja', 'FLORERISA');
+  const sns = byClass(overlay, 'tc-sns')[0];
+  assert.ok(sns, 'tc-sns row');
+  assert.deepEqual(byClass(sns, 'tc-sns-btn').map((b) => b.getAttribute('data-sns')), ['x', 'youtube']);
+  assert.equal(byClass(overlay, 'tc-link--instagram').length, 0, 'no IG text link');
+  assert.equal(byClass(overlay, 'tc-link--tiktok').length, 0, 'no TikTok text link');
+  assert.equal(byTag(sns, 'a').some((a) => /florerisa_idol|flore__risa/.test(String(a.href))), false);
+});
+
+test('모달: AISTEAL — 팀 공식 TikTok not_found → TT 아이콘만 숨김 (X·YouTube 유지)', async () => {
+  const { overlay } = await openModal('ja', 'AISTEAL');
+  assert.deepEqual(byClass(byClass(overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns')),
+    ['x', 'youtube']);
+});
+
+test('모달: 교정된 URL(CUTIE STREET TT) · gated(W.ダブルヴィー TT) · failed/private(4×stAr5 · antares IG) 아이콘은 유지', async () => {
+  const cutie = await openModal('ja', 'CUTIE STREET');
+  assert.deepEqual(byClass(byClass(cutie.overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns')),
+    ['x', 'instagram', 'youtube', 'tiktok']);
+  const cutieTt = byClass(cutie.overlay, 'tc-sns-btn--tiktok')[0];
+  assert.equal(cutieTt.href, 'https://www.tiktok.com/@cutie_street');
+  const w = await openModal('ja', 'W.ダブルヴィー');
+  const wKeys = byClass(byClass(w.overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns'));
+  assert.ok(wKeys.includes('tiktok'), 'gated TT kept: ' + wKeys.join(','));
+  const star = await openModal('ja', '4×stAr5');
+  const starKeys = byClass(byClass(star.overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns'));
+  assert.ok(starKeys.includes('instagram'), 'failed IG kept: ' + starKeys.join(','));
+  const antares = await openModal('ja', 'antares');
+  const antaresKeys = byClass(byClass(antares.overlay, 'tc-sns')[0], 'tc-sns-btn').map((b) => b.getAttribute('data-sns'));
+  assert.ok(antaresKeys.includes('instagram'), 'private IG kept: ' + antaresKeys.join(','));
+});
+
+test('모달: 멤버 IG 가 failed(儚寧この · iON!) · private(佐倉ひなた)여도 아이콘은 유지된다 (not_found 만 숨김)', async () => {
+  const ion = await openModal('ja', 'iON!');
+  const ionItem = byClass(ion.overlay, 'tc-mp-item').find((it) => byClass(it, 'tc-mp-name')[0].textContent === '儚寧この');
+  assert.ok(ionItem, '儚寧この card');
+  const ionKeys = byTag(byClass(ionItem, 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
+  assert.ok(ionKeys.includes('instagram'), 'failed IG kept: ' + ionKeys.join(','));
+  const f = await openModal('ja', 'ふぇありーているず！');
+  const fItem = byClass(f.overlay, 'tc-mp-item').find((it) => byClass(it, 'tc-mp-name')[0].textContent === '佐倉ひなた');
+  assert.ok(fItem, '佐倉ひなた card');
+  const fKeys = byTag(byClass(fItem, 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
+  assert.ok(fKeys.includes('instagram'), 'private IG kept: ' + fKeys.join(','));
+});
+
+test('폴백: sns_not_found.json 404 → 숨김 없이 기존처럼 모든 아이콘이 보인다', async () => {
+  const { overlay } = await openModal('ja', 'LinQ', { noSnsNotFound: true });
+  const team = teamOf('LinQ');
+  const items = byClass(overlay, 'tc-mp-item');
+  const rana = items[team.memberProfiles.findIndex((m) => m.name === '海月らな')];
+  assert.deepEqual(byTag(byClass(rana, 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns')),
+    ['x', 'instagram', 'tiktok']);
 });

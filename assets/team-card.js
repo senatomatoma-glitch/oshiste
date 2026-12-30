@@ -24,6 +24,10 @@
   // 📊 멤버별 SNS(X·Instagram·TikTok) 팔로워 실측값(data/idol_member_sns.json) — 모달을 열 때 1회만 lazy fetch.
   //    멤버 카드의 플랫폼별 미니 배지(X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #4)와 플랫폼별 순위에 쓴다.
   var MEMBER_SNS_URL = dataUrl("data/idol_member_sns.json");
+  // 🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록(data/sns_not_found.json) — 모달을 열 때 1회만 lazy fetch.
+  //    수집 결과에서 status=not_found 로 확정된 URL만 담는다(pending/private/failed·교정된 URL 은 넣지 않는다).
+  //    team = 팀 공식 SNS 아이콘 버튼, member = 멤버 카드 개인 SNS 아이콘을 같은 URL 이면 숨긴다.
+  var SNS_NOT_FOUND_URL = dataUrl("data/sns_not_found.json");
   var MEMBER_SNS_PLATS = ["x", "instagram", "tiktok"];
   var MEMBER_SNS_SHORT = { x: "X", instagram: "IG", tiktok: "TT" };
   // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
@@ -40,6 +44,9 @@
 ,
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) scale(0.86) translate(-12 -12)"><path fill="#25F4EE" transform="translate(-0.9 -0.6)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(0.9 0.6)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FFFFFF" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g></svg>'
   };
+  // 🎵 멤버 카드용 TikTok 아이콘 — 흰 바탕에서 흰 음표 몸통(#FFFFFF)이 사라져 흐려 보이던 문제(2026-12-31 지시)로
+  //    음표 몸통을 진한 검정(#111111)으로 바꾸고 시안·핑크 네온은 가장자리 포인트로만 남겨 X·IG 와 시인성을 맞춘다.
+  var MEMBER_TIKTOK_ICON_SVG = (SNS_ICON_SVG.tiktok || "").replace('fill="#FFFFFF"', 'fill="#111111"');
   var YT_EMBED = "https://www.youtube-nocookie.com/embed/";
   // 팀·공연 정보 제공(제보) 폼 — JA·KO 분리.
   var SUBMIT_FORM_URLS = {
@@ -204,6 +211,9 @@
   var memberSnsByTtUrl = null;        // tiktokUrl 키 -> 레코드(같은 폴백)
   var memberSnsRanks = null;          // { x: Map(handle -> 순위), instagram: …, tiktok: … } 표준 경쟁 순위
   var memberSnsPromise = null;
+  var snsNotFoundMap = null;          // { member: { instagram: Set(urlKey), tiktok: Set(urlKey) }, team: { … } }
+  var snsNotFoundPromise = null;
+  var snsNotFoundError = false;
   var langObserver = null;
 
   function getLang() {
@@ -618,6 +628,51 @@
     return (h && map.has(h)) ? map.get(h) : null;
   }
 
+  /* ── 🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 (2026-12-31 세나님 #118766~#118800 · #118821) ──
+   * data/sns_not_found.json 의 URL(수집 결과 status=not_found 확정분만)과 같은 링크의 아이콘 버튼은
+   * 팀 공식 SNS(team) · 멤버 개인 SNS(member) 모두 숨긴다. failed/private/pending·교정된 URL 은 목록에 없다. */
+  function loadSnsNotFound() {
+    if (snsNotFoundMap) return Promise.resolve(snsNotFoundMap);
+    if (!snsNotFoundPromise) {
+      snsNotFoundPromise = fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          var out = { member: {}, team: {} };
+          ["member", "team"].forEach(function (scope) {
+            var src = (doc && doc[scope]) || {};
+            ["instagram", "tiktok"].forEach(function (plat) {
+              var set = new Set();
+              (Array.isArray(src[plat]) ? src[plat] : []).forEach(function (u) {
+                var k = snsUrlKey(u);
+                if (k) set.add(k);
+              });
+              out[scope][plat] = set;
+            });
+          });
+          snsNotFoundMap = out;
+          snsNotFoundError = false;
+          return out;
+        })
+        .catch(function (err) {
+          snsNotFoundPromise = null;
+          snsNotFoundError = true;
+          throw err;
+        });
+    }
+    return snsNotFoundPromise;
+  }
+
+  function isSnsNotFound(scope, plat, url) {
+    if (!snsNotFoundMap || !url) return false;
+    var set = snsNotFoundMap[scope] && snsNotFoundMap[scope][plat];
+    if (!set) return false;
+    var k = snsUrlKey(url);
+    return !!k && set.has(k);
+  }
+
   /* xUrl → X 핸들(소문자). 프로필 URL 이 아니면 빈 문자열. */
   function handleFromXUrl(url) {
     var s = String(url || "").trim();
@@ -728,6 +783,8 @@
       var url = /^https?:\/\//i.test(fromSocial) ? fromSocial
         : (/^https?:\/\//i.test(fromLinks) ? fromLinks : "");
       if (!url) return;
+      // 🧹 not_found 확정 죽은 링크는 팀 공식 아이콘 버튼에서 숨긴다(교정된 URL·pending/private 는 유지).
+      if (isSnsNotFound("team", def.key, url)) return;
       out.push({ key: def.key, label: def.label, url: url });
     });
     return out;
@@ -966,6 +1023,12 @@
       current.error = true;
       renderModal();
     });
+    // 🧹 죽은 SNS 링크(not_found 확정) 목록: 로드되면 모달을 다시 그려 팀·멤버의 죽은 아이콘 버튼을 숨긴다.
+    //    (실패해도 목록 없이 기존처럼 아이콘을 그대로 보여 준다)
+    loadSnsNotFound().then(function () {
+      if (!current || current.name !== requestedName) return;
+      if (overlay && !overlay.hidden) renderModal();
+    }).catch(function () { /* 목록 없이도 카드 기본 동작은 그대로 */ });
     // 대표곡 MV/라이브 영상: 모달을 열 때만 1회 lazy fetch. 없거나 실패해도 모달은 그대로.
     loadVideos().then(function (vmap) {
       if (!current || current.name !== requestedName) return;
@@ -1156,6 +1219,8 @@
       if (skip.indexOf(key) >= 0) return;      // 공식 SNS 아이콘 버튼으로 이미 표시
       var url = safeUrl(links[key]);
       if (!url || !/^https?:\/\//i.test(url)) return;
+      // 🧹 not_found 확정 죽은 팀 SNS 링크는 텍스트 버튼으로도 싣지 않는다(아이콘과 같은 규칙).
+      if (isSnsNotFound("team", key, url)) return;
       var a = document.createElement("a");
       a.className = "tc-link tc-link--" + String(key).replace(/[^a-z0-9_-]/gi, "");
       a.href = url;
@@ -1454,6 +1519,8 @@
     var box = null;
     defs.forEach(function (d) {
       if (!d.url) return;
+      // 🧹 not_found 확정 죽은 링크(예: 海月らな IG)는 멤버 카드 아이콘을 숨긴다(pending/private 는 유지).
+      if (isSnsNotFound("member", d.key, d.url)) return;
       if (!box) {
         box = el("div", "tc-mp-sns-row");
         box.setAttribute("data-member-sns", "1");
@@ -1466,7 +1533,8 @@
       a.setAttribute("data-sns", d.key);
       a.setAttribute("aria-label", tr.memberSnsAria(display, d.label));
       a.setAttribute("title", d.label);
-      a.innerHTML = SNS_ICON_SVG[d.key] || "";
+      // 🎵 TikTok 은 흰 바탕에서도 또렷한 진한 검정 음표 아이콘(MEMBER_TIKTOK_ICON_SVG)을 쓴다.
+      a.innerHTML = d.key === "tiktok" ? MEMBER_TIKTOK_ICON_SVG : (SNS_ICON_SVG[d.key] || "");
       box.appendChild(a);
     });
     return box;
@@ -2031,6 +2099,7 @@
 
   var soloLoading = false;
   var soloSnsLoading = false;
+  var soloSnsDeadLoading = false;
   var soloRankLoading = false;
   function renderSoloForOpenCard(card) {
     if (!card || !card.classList || !card.classList.contains("open")) return;
@@ -2052,7 +2121,18 @@
       }).catch(function () { soloLoading = false; });
     }
     // 🔗 미니 공식 SNS 아이콘 — team_social.json 이 도착한 뒤에 붙인다. 실패하면 links 폴백으로 붙인다.
-    if (socialMap || socialError) {
+    //    🧹 죽은 링크(not_found) 목록이 아직 없으면 먼저 불러온 뒤에 그린다(죽은 아이콘을 먼저 그리지 않게).
+    if (!snsNotFoundMap && !snsNotFoundError) {
+      if (!soloSnsDeadLoading) {
+        soloSnsDeadLoading = true;
+        loadSnsNotFound().then(function () { soloSnsDeadLoading = false; })
+          .catch(function () { soloSnsDeadLoading = false; })
+          .then(function () {
+            var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
+            Array.prototype.forEach.call(open, function (c) { renderSoloForOpenCard(c); });
+          });
+      }
+    } else if (socialMap || socialError) {
       applySoloSnsBlock(card);
     } else if (!soloSnsLoading) {
       soloSnsLoading = true;
@@ -2418,6 +2498,7 @@
       sortRow: sortChipRow
     },
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
+    _snsNotFound: { load: loadSnsNotFound, isNotFound: isSnsNotFound },
     _followers: {
       load: loadFollowers, team: findTeamRank, member: findMemberRank,
       compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl,

@@ -17,3 +17,9 @@
 - **3열 `103px` 칸 규칙** — 배지는 `.tc-mp-rank` `9.5px` · 좌우 패딩 `6px` · `white-space: nowrap`, 아이콘 줄은 `gap: 4px` 로 `overflowX > 0` 없이 들어간다.
 
 회귀 테스트: `tests/test_oshiste_team_modal_member_sns.cjs`.
+
+## 6. `not_found` 확정 SNS 링크 아이콘 자동 숨김 (2026-12-31 세나님 `#118766`~`#118800` · `#118821`)
+
+- 수집 결과에서 **`status == "not_found"` 로 확정된 URL만** `data/sns_not_found.json` 에 담아 두고(`scripts/build_sns_not_found.py`), `team-card.js` 가 모달을 열 때 lazy fetch 해서 **팀 공식 SNS 아이콘 버튼(`team`: X·Instagram·YouTube·TikTok, `snsLinksFor`·`renderLinks`)과 멤버 카드 개인 SNS 아이콘(`member`: Instagram·TikTok, `memberSnsIconRow`)을 같은 URL 이면 숨긴다**. `failed`·`private`·`pending`·계정 존재가 확인된 gated(209002)·오기 교정으로 살아난 URL 은 목록에 넣지 않는다(아이콘 유지). 멤버 카드 TikTok 아이콘은 흰 바탕에서 사라지던 흰 음표를 진한 검정 `#111111` 음표로 바꾼 `MEMBER_TIKTOK_ICON_SVG` 를 쓴다.
+
+회귀 테스트: `tests/test_oshiste_team_modal_member_sns.cjs` · `tests/test_oshiste_sns_not_found.py`.
