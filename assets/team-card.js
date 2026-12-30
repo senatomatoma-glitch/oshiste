@@ -1236,6 +1236,40 @@
     return tr.privacyNotice || "";
   }
 
+  /* ── 🧍 1인 팀 소개 정규화 (2026-12-31 세나님 #118239 · IMG_5566 ちっぽけほのか) ──
+   * 자동 생성 소개가 1인 팀인데 「アイドルグループ。現在1人で活動中。」처럼 모순이면
+   *  · JA: 「ソロアイドル」 (예: 「〇〇は△△を拠点に活動するソロアイドル。」)
+   *  · KO: 「1인 솔로 아이돌」
+   * 로 바꿔 보여준다. 데이터(data/)는 건드리지 않고 표시 시점에만 정규화한다. */
+  function memberCountOf(team) {
+    if (!team || typeof team !== "object") return null;
+    if (Array.isArray(team.memberProfiles) && team.memberProfiles.length) return team.memberProfiles.length;
+    if (Array.isArray(team.members) && team.members.length) return team.members.length;
+    if (Array.isArray(team.membersKo) && team.membersKo.length) return team.membersKo.length;
+    if (typeof team.members === "number" && team.members > 0) return team.members;
+    return null;
+  }
+
+  function soloBioText(bio, lang, team) {
+    var text = String(bio || "");
+    if (!text) return text;
+    if (memberCountOf(team) !== 1) return text;
+    if (lang === "ja") {
+      if (text.indexOf("現在1人で活動中") !== -1) {
+        text = text.replace(/現在1人で活動中。?/g, "").replace(/アイドルグループ/g, "ソロアイドル");
+      } else if (text.indexOf("メンバー1人") !== -1) {
+        text = text.replace(/メンバー1人。?/g, "").replace(/アイドルグループ。?/g, "ソロアイドル。");
+      }
+      text = text.replace(/1人組アイドルグループ/g, "ソロアイドル");
+    } else {
+      if (/1인\s*아이돌\s*그룹/.test(text) || (/아이돌\s*그룹/.test(text) && /(현재\s*)?멤버\s*1명/.test(text))) {
+        text = text.replace(/1인\s*아이돌\s*그룹/g, "1인 솔로 아이돌").replace(/아이돌\s*그룹/g, "1인 솔로 아이돌");
+        text = text.replace(/(^|[.。]\s*)(현재\s*)?멤버\s*1명[.。]?/g, "$1").replace(/\s+$/, "");
+      }
+    }
+    return text;
+  }
+
   function renderMemberProfiles(team, lang) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
@@ -1247,6 +1281,8 @@
     head.appendChild(el("span", "tc-mp-count", tr.count(list.length)));
     box.appendChild(head);
     var grid = el("div", "tc-mp-grid");
+    // 2026-12-31 세나님 #118216 — 1~2명 팀 가운데 정렬용 인원 수(data-count). 3명 이상은 3열 그대로.
+    grid.setAttribute("data-count", String(list.length));
     list.forEach(function (m) {
       var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
       var item = el("div", "tc-mp-item");
@@ -1952,6 +1988,7 @@
 
     // KO 소개는 KO 원문(team.bio)만 — 일본어 bioJa 만 있는 팀은 KO 모달에서 소개를 비운다
     var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || "");
+    bio = soloBioText(bio, lang, team);
     if (bio) body.appendChild(el("p", "tc-bio", bio));
 
     // 🔒 초등학생 멤버 개인정보 보호 안내(2026-12-30 #114992) — 사진·멤버 X 링크를 싣지 않는 이유
@@ -2196,6 +2233,7 @@
       compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl,
       comparedTo: function () { return followerComparedTo; }, delta: teamRankDeltaEl
     },
+    _ui: { soloBio: soloBioText, memberCount: memberCountOf },
     oshiKeyOf: oshiKeyOf,
     readOshi: readOshiList,
     toggleOshi: toggleOshiKey,

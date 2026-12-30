@@ -323,7 +323,14 @@ html.tc-open body { overflow: hidden; }
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.65;
-  overflow-wrap: anywhere;
+  /* 2026-12-31 세나님 #118216 · IMG_5564 — 소개글 줄바꿈 규칙: 한국어는 어절(keep-all),
+     일본어는 文節(auto-phrase) 단위로 끊는다(「グルー / プ」 방지). 미지원 브라우저는 normal 폴백. */
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  line-break: strict;
+}
+html[data-lang="ja"] .tc-bio {
+  word-break: auto-phrase;
 }
 
 /* 초등학생 멤버 개인정보 보호 안내(2026-12-30 #114992) — 사진·멤버 X 링크를 싣지 않는 이유 */
@@ -353,13 +360,13 @@ html.tc-open body { overflow: hidden; }
 .tc-meta-row {
   display: flex;
   align-items: flex-start;
+  justify-content: flex-start;
   gap: 10px;
   font-size: 12.8px;
   line-height: 1.55;
 }
 .tc-meta-key {
   flex: 0 0 auto;
-  min-width: 4.9em;
   margin-top: 1px;
   padding: 2px 7px;
   border: 1px solid #F3E4E9;
@@ -374,6 +381,8 @@ html.tc-open body { overflow: hidden; }
 .tc-meta-val {
   flex: 1 1 auto;
   min-width: 0;
+  /* dd 기본 margin-inline-start(40px) 제거 — 라벨과 값 사이는 row gap 10px 뿐 */
+  margin: 0;
   color: #4A3F44;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -448,6 +457,18 @@ html[data-lang="ja"] .tc-mp-title {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
   gap: 12px 8px;
+}
+/* 2026-12-31 세나님 #118216 · IMG_5564 — 1~2명 팀은 가운데 정렬(칸 너비는 3열과 동일), 3명 이상은 기존 3열 그대로. */
+.tc-mp-grid[data-count="1"],
+.tc-mp-grid[data-count="2"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tc-mp-grid[data-count="1"] .tc-mp-item,
+.tc-mp-grid[data-count="2"] .tc-mp-item {
+  flex: 0 0 calc((100% - 16px) / 3);
+  max-width: calc((100% - 16px) / 3);
 }
 .tc-mp-item {
   display: flex;
