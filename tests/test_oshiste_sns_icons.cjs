@@ -36,6 +36,14 @@ const X_ONLY_TEAM = TEAMS.teams.find((t) => {
   return s && s.x && !s.instagram && !s.youtube && l.x && !l.instagram && !l.youtube && !l.tiktok;
 });
 const X_ONLY_SOCIAL = X_ONLY_TEAM ? SOCIAL.teams[normName(X_ONLY_TEAM.name)] : null;
+// 공식 SNS(X·IG·YT·TT) 링크가 하나도 없는 팀 — 2026-12-30 아이미 YouTube 검증 배치로 ELVA 에 YouTube 가
+// 붙어서(profile → idol_teams.json) 동적 선택으로 바꿈. 같은 조건이면 어느 팀이든 검증한다.
+const hasHttpUrl = (o, k) => !!(o && /^https?:\/\//i.test(String(o[k] || '')));
+const NO_SNS_TEAM = TEAMS.teams.find((t) => {
+  const s = SOCIAL.teams[normName(t.name)];
+  const l = t.links || {};
+  return ['x', 'instagram', 'youtube', 'tiktok'].every((k) => !hasHttpUrl(s, k) && !hasHttpUrl(l, k));
+});
 
 function makeNode(tag, text) {
   const classes = new Set();
@@ -353,8 +361,9 @@ test('모달: team_social.json 로드 실패 시 기존 team.links 폴백으로 
 });
 
 test('모달: SNS 링크가 하나도 없는 팀은 tc-sns 줄을 만들지 않는다', async () => {
+  assert.ok(NO_SNS_TEAM, 'SNS 링크 없는 팀 후보');
   const { api, document } = loadTeamCard('ko');
-  api.open('ELVA', null, {});
+  api.open(NO_SNS_TEAM.name, null, {});
   await flush(); await flush(); await flush(); await flush();
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   assert.equal(byClass(overlay, 'tc-sns').length, 0);
@@ -363,9 +372,10 @@ test('모달: SNS 링크가 하나도 없는 팀은 tc-sns 줄을 만들지 않�
 /* ---------- 단독 출연 카드: 그룹명 칩 옆 미니 아이콘 ---------- */
 
 test('단독 카드: 그룹명 칩 옆에 미니 공식 SNS 아이콘 — 있는 것만 · 멤버 블록 앞에 끼운다', async () => {
+  assert.ok(X_ONLY_TEAM, 'X 만 있는 팀 후보');
   const { api } = loadTeamCard('ja');
   await api._social.load();
-  const { card, row, val } = makeLineup(['More Sisters']);
+  const { card, row, val } = makeLineup([X_ONLY_TEAM.name]);
   // 멤버 블록이 이미 붙어 있는 상태를 가정
   const members = makeNode('div');
   members.className = 'solo-members';
@@ -379,10 +389,10 @@ test('단독 카드: 그룹명 칩 옆에 미니 공식 SNS 아이콘 — 있는
   const btns = byClass(box, 'solo-sns-btn');
   assert.equal(btns.length, 1);
   assert.equal(btns[0].className, 'solo-sns-btn solo-sns-btn--x');
-  assert.equal(btns[0].href, 'https://x.com/moresisOfficial');
+  assert.equal(btns[0].href, X_ONLY_SOCIAL.x); // 1차 출처 team_social.json (링크 폴백은 225 테스트)
   assert.equal(btns[0].target, '_blank');
   assert.ok(String(btns[0].rel).includes('noopener'));
-  assert.ok(String(btns[0].getAttribute('aria-label')).includes('More Sisters'));
+  assert.ok(String(btns[0].getAttribute('aria-label')).includes(X_ONLY_TEAM.name));
   assert.ok(String(btns[0].getAttribute('aria-label')).includes('公式X'));
   assert.ok(String(btns[0].innerHTML).includes('<svg'));
   // 두 번 붙지 않는다
@@ -412,7 +422,8 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   const joint = makeLineup(['SPRISE', 'GRINOAH']);
   assert.equal(api._solo.applySns(joint.card, lookup), false);
   assert.equal(byClass(joint.val, 'solo-sns').length, 0);
-  const none = makeLineup(['ELVA']);
+  assert.ok(NO_SNS_TEAM, 'SNS 링크 없는 팀 후보');
+  const none = makeLineup([NO_SNS_TEAM.name]);
   assert.equal(api._solo.applySns(none.card, lookup), false);
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });

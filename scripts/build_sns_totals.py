@@ -473,6 +473,43 @@ def _ig_handle(url):
     return (m.group(1) if m else "").strip().lower()
 
 
+def merge_aimi_youtube(merged_items, yt_aimi_doc):
+    """기존 병합 스냅샷(913 + 배치2 141)에 아이미 검증 배치(aimi_batch3)를 더한다.
+
+    - 배치의 items 는 이미 교차 검증(HTTP 200 실존 · channelId 실측 · 공용/중복 채널·오매칭 제외)을
+      통과한 항목만 담겨 있다(아이미 원본 result_aimi_yt_2026-12-30.json → build_aimi_batch.py).
+    - 같은 팀 이름이 이미 스냅샷에 있으면 배치 항목을 쓰지 않는다(덮어쓰기 금지).
+    - rejected/review_isolated 목록은 정제 리포트에 그대로 남긴다.
+    """
+    existing = {str(it.get("team") or "").strip() for it in merged_items}
+    added, skipped = [], []
+    for it in _iter_items(yt_aimi_doc):
+        if not isinstance(it, dict):
+            continue
+        team = str(it.get("team") or "").strip()
+        if not team or team in existing:
+            skipped.append(team)
+            continue
+        rec = {
+            "type": "team",
+            "team": team,
+            "category": it.get("category"),
+            "excludeFromRanking": bool(it.get("excludeFromRanking", False)),
+            "url": it.get("url"),
+            "channelId": it.get("channelId"),
+            "channelTitle": it.get("channelTitle"),
+            "subscribers": it.get("subscribers"),
+            "subscribersText": it.get("subscribersText"),
+            "status": it.get("status") or "not_found",
+            "source": it.get("source") or "aimi",
+            "note": it.get("note") or "",
+        }
+        added.append(rec)
+        existing.add(team)
+    info = {"rows": len(added), "skipped_existing": len(skipped)}
+    return added, skipped, info
+
+
 def clean_instagram(ig_doc, members_doc, profiles_doc):
     """Instagram 결과 → (팀명 -> 팔로워 수, 정제 리포트 dict)."""
     teams = members_doc.get("teams") or []
@@ -789,25 +826,46 @@ def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
 
 
 def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
-          tt_batch2_doc=None, yt_batch2_doc=None):
+          tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
     yt_merged = yt_doc
     yt_applied = []
     yt_merge_info = None
+    yt_items = [it for it in _iter_items(yt_doc) if isinstance(it, dict)]
     if yt_batch2_doc is not None:
         merged_yt_items, yt_applied, yt_merge_info = merge_youtube_docs(yt_doc, yt_batch2_doc)
+        yt_items = merged_yt_items
+    yt_aimi_info = None
+    if yt_aimi_doc is not None:
+        yt_aimi_added, _yt_aimi_skipped, yt_aimi_info = merge_aimi_youtube(yt_items, yt_aimi_doc)
+        yt_items = yt_items + yt_aimi_added
+    if yt_batch2_doc is not None or yt_aimi_doc is not None:
         yt_merged = {
             "platform": "youtube",
-            "collectedAt": yt_batch2_doc.get("collectedAt") or yt_doc.get("collectedAt"),
+            "collectedAt": (yt_batch2_doc or {}).get("collectedAt") or yt_doc.get("collectedAt"),
             "source": yt_doc.get("source"),
-            "stats": count_yt_status(merged_yt_items),
-            "items": merged_yt_items,
+            "stats": count_yt_status(yt_items),
+            "items": yt_items,
         }
     yt_values, yt_report = clean_youtube(yt_merged, members_doc, profiles_doc)
     if yt_merge_info is not None:
         yt_report["merge"] = yt_merge_info
         yt_report["corrections_applied"] = yt_applied
+    if yt_aimi_info is not None:
+        yt_report["aimi"] = {
+            "rows": yt_aimi_info["rows"],
+            "skipped_existing": yt_aimi_info["skipped_existing"],
+            "counts": (yt_aimi_doc or {}).get("counts") or {},
+            "rejected": (yt_aimi_doc or {}).get("rejected") or [],
+            "review_isolated": (yt_aimi_doc or {}).get("review_isolated") or [],
+            "meta": {
+                "file": source_files.get("youtube_aimi"),
+                "collectedAt": (yt_aimi_doc or {}).get("collectedAt"),
+                "verifiedAt": (yt_aimi_doc or {}).get("verifiedAt"),
+                "source": (yt_aimi_doc or {}).get("source"),
+            },
+        }
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
     tt_merged = None
     tt_applied = []
@@ -899,6 +957,13 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "collectedAt": yt_batch2_doc.get("collectedAt") or yt_batch2_doc.get("generated_at"),
             "newTeamRows": (yt_merge_info or {}).get("new_team_rows"),
             "correctionsApplied": (yt_merge_info or {}).get("corrections_applied"),
+        }
+    if yt_aimi_doc is not None:
+        yt_source["aimi"] = {
+            "file": source_files.get("youtube_aimi") or "result_aimi_yt_batch_2026-12-30.json",
+            "collectedAt": yt_aimi_doc.get("collectedAt"),
+            "verifiedAt": yt_aimi_doc.get("verifiedAt"),
+            "rows": (yt_aimi_info or {}).get("rows"),
         }
     tt_source = {"status": "uncollected"}
     if tt_report is not None:
@@ -994,6 +1059,8 @@ def main(argv=None):
     ap.add_argument("--yt", required=True, help="YouTube 결과 JSON 경로")
     ap.add_argument("--yt-batch2", default=None,
                     help="YouTube 배치2 결과 JSON(신규 141팀 items + 오기 수정 corrections) — --yt 와 함께 병합")
+    ap.add_argument("--yt-aimi", default=None,
+                    help="아이미 YouTube 검증 배치 JSON(aimi_batch3 — HTTP 재조회·교차 검증 통과분 items) — --yt·--yt-batch2 와 함께 병합")
     ap.add_argument("--ig", required=True, help="Instagram 결과 JSON 경로")
     ap.add_argument("--tt", default=None, help="TikTok 결과 JSON 경로(없으면 TikTok 은 전 팀 미수집)")
     ap.add_argument("--tt-batch2", default=None,
@@ -1009,6 +1076,7 @@ def main(argv=None):
 
     yt_doc = load_json(args.yt)
     yt_batch2_doc = load_json(args.yt_batch2) if args.yt_batch2 else None
+    yt_aimi_doc = load_json(args.yt_aimi) if args.yt_aimi else None
     ig_doc = load_json(args.ig)
     tt_doc = load_json(args.tt) if args.tt else None
     tt_batch2_doc = load_json(args.tt_batch2) if args.tt_batch2 else None
@@ -1018,13 +1086,15 @@ def main(argv=None):
     source_files = {"youtube": os.path.basename(args.yt), "instagram": os.path.basename(args.ig)}
     if args.yt_batch2:
         source_files["youtube_batch2"] = os.path.basename(args.yt_batch2)
+    if args.yt_aimi:
+        source_files["youtube_aimi"] = os.path.basename(args.yt_aimi)
     if args.tt:
         source_files["tiktok"] = os.path.basename(args.tt)
     if args.tt_batch2:
         source_files["tiktok_batch2"] = os.path.basename(args.tt_batch2)
     doc, report = build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc,
                         source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc,
-                        yt_batch2_doc=yt_batch2_doc)
+                        yt_batch2_doc=yt_batch2_doc, yt_aimi_doc=yt_aimi_doc)
     counts = doc["counts"]
     print("teams=%d · youtube=%d · instagram=%d · tiktok=%d · both=%d · badges=%s" % (
         counts["teams"], counts["youtube"], counts["instagram"], counts["tiktok"], counts["youtubeAndInstagram"],
@@ -1033,6 +1103,10 @@ def main(argv=None):
         print("youtube merge: %s · corrections=%s" % (
             json.dumps(report["youtube"]["merge"], ensure_ascii=False),
             json.dumps(report["youtube"].get("corrections_applied", []), ensure_ascii=False)))
+    if report["youtube"].get("aimi"):
+        print("youtube aimi: rows=%s skipped_existing=%s counts=%s" % (
+            report["youtube"]["aimi"]["rows"], report["youtube"]["aimi"]["skipped_existing"],
+            json.dumps(report["youtube"]["aimi"]["counts"], ensure_ascii=False, sort_keys=True)))
     print("youtube excluded: %s" % json.dumps(report["youtube"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
     print("instagram excluded: %s" % json.dumps(report["instagram"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
     if report.get("tiktok") is not None:

@@ -280,7 +280,8 @@ test('SNS 합계 지역 순위: 地下+大阪 — 지역 1위를 크게 + 지하
   assert.equal(top.name, 'にっぽんワチャチャ', '4대 SNS 합계 오사카 지하 1위');
   assert.equal(B.regionRank.get(top), 1);
   const origin = B.scopedRank.get(top);
-  assert.ok(origin >= 1 && origin <= 58, '지하 안에서 다시 매긴 순위');
+  // 2026-12-30 아이미 YouTube 검증 배치(478팀) 반영으로 にっぽんワチャチャ 지하 순위 57→59 (상한만 둔다)
+  assert.ok(origin >= 1 && origin <= 60, '지하 안에서 다시 매긴 순위');
   const row = core.snsRow(top, 1, core.snsRankOriginLabel(top, B.scopedRank), true, origin);
   assert.ok(row.includes('class="rank-pos regional"'));
   assert.ok(row.includes('class="rank-no regional top1"'));

@@ -366,6 +366,51 @@ class BuildSnsTotalsLogicTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["youtube"]["batch2"]["newTeamRows"], 2)
         self.assertEqual(doc["sources"]["youtube"]["batch2"]["correctionsApplied"], 1)
 
+    def test_youtube_aimi_batch_merges_new_teams_only_never_overwrites(self):
+        """아이미 검증 배치(aimi_batch3) — 새 팀만 더하고 이미 있는 팀은 덮어쓰지 않는다."""
+        members = {"teams": [team("Alpha", "alpha", "underground", "tokyo", 1000),
+                             team("Beta", "beta", "underground", "tokyo", 2000),
+                             team("Gamma", "gamma", "underground", "osaka", 3000)]}
+        profiles = {"teams": [{"name": n, "category": "underground"} for n in ("Alpha", "Beta", "Gamma")]}
+        yt = {"platform": "youtube", "collectedAt": "2026-12-30T14:28:29+09:00", "source": "python_public_html",
+              "items": [
+                  {"type": "team", "team": "Alpha", "status": "ok", "subscribers": 5000,
+                   "channelId": "c_alpha", "channelTitle": "Alpha"},
+                  {"type": "team", "team": "Beta", "status": "ok", "subscribers": 7000,
+                   "channelId": "c_beta", "channelTitle": "Beta"},
+              ]}
+        aimi = {"platform": "youtube", "source": "아이미", "batch": "aimi_batch3",
+                "collectedAt": "2026-12-30T23:24:00+09:00", "verifiedAt": "2026-12-30T23:42:05+09:00",
+                "counts": {"accepted_ok": 1},
+                "items": [
+                    {"type": "team", "team": "Gamma", "status": "ok", "subscribers": 1234,
+                     "channelId": "c_gamma", "channelTitle": "Gamma", "url": "https://www.youtube.com/@gamma"},
+                    # 이미 스냅샷에 있는 Alpha — 배치에 들어 있어도 덮어쓰지 않는다
+                    {"type": "team", "team": "Alpha", "status": "ok", "subscribers": 9999,
+                     "channelId": "c_other", "channelTitle": "Alpha 2", "url": "https://www.youtube.com/@alpha2"},
+                ],
+                "rejected": [{"team": "Rejected", "reason": "http_404", "detail": "404", "url": "x"}],
+                "review_isolated": [{"team": "Held", "status": "not_found", "reviewStatus": "needs_check"}]}
+        doc, report = sns.build(
+            yt, {"items": []}, {"platform": "tiktok", "results": []}, members, profiles,
+            source_files={"youtube": "result_python_yt_2026-12-30.json",
+                          "youtube_aimi": "result_aimi_yt_batch_2026-12-30.json"},
+            yt_aimi_doc=aimi)
+        teams = {t["name"]: t for t in doc["teams"]}
+        self.assertEqual(teams["Gamma"]["youtube"], 1234)
+        self.assertEqual(teams["Gamma"]["badge"], "X+YT")
+        self.assertEqual(teams["Alpha"]["youtube"], 5000)  # 기존 값 유지
+        yt_report = report["youtube"]
+        self.assertEqual(yt_report["total_items"], 3)
+        self.assertEqual(yt_report["valid_teams"], 3)
+        self.assertEqual(yt_report["aimi"]["rows"], 1)
+        self.assertEqual(yt_report["aimi"]["skipped_existing"], 1)
+        self.assertEqual(yt_report["aimi"]["rejected"][0]["reason"], "http_404")
+        self.assertEqual(yt_report["aimi"]["review_isolated"][0]["team"], "Held")
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["rows"], 1)
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["collectedAt"], "2026-12-30T23:24:00+09:00")
+        self.assertEqual(doc["counts"]["youtube"], 3)
+
     def test_tiktok_batch2_merges_new_teams_and_corrections(self):
         members = {"teams": [team("乃木坂46", "nogizaka46", "major", "tokyo", 383166),
                              team("Alpha", "alpha", "underground", "tokyo", 1000),
@@ -451,16 +496,19 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(sum(doc["counts"]["badges"].values()), len(self.teams))
         self.assertEqual(set(doc["counts"]["badges"]), {
             "X", "X+IG", "X+IG+TT", "X+TT", "X+YT", "X+YT+IG", "X+YT+IG+TT", "X+YT+TT"})
-        # 2026-12-30 실측 커버리지 (YT 913+배치2 141=1,054항목·IG 955항목 최신본·TikTok 831+배치2 64 = 895항목)
+        # 2026-12-30 실측 커버리지 (YT 913+배치2 141+아이미 검증 배치 478=1,532항목·IG 955항목 최신본·TikTok 831+배치2 64 = 895항목)
         # 2026-12-30 23:15 유키 QA #117937 B3 — 공용 Instagram 핸들 8그룹(랭킹 안 10팀) 제외로 IG 657→647.
-        self.assertEqual(doc["counts"]["youtube"], 748)
+        # 2026-12-30 23:45 아이미 YouTube 검증 배치(채택 478팀) — YT 748→1,005.
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["rows"], 478)
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["collectedAt"], "2026-12-30T23:24:00+09:00")
+        self.assertEqual(doc["counts"]["youtube"], 1005)
         self.assertEqual(doc["counts"]["instagram"], 647)
         self.assertEqual(doc["counts"]["tiktok"], 632)
-        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 475)
+        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 561)
         self.assertEqual(doc["counts"]["badges"], {
-            "X": 389, "X+IG": 94, "X+IG+TT": 78, "X+TT": 81,
-            "X+YT": 143, "X+YT+IG": 132, "X+YT+IG+TT": 343, "X+YT+TT": 130})
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1390 - 748)
+            "X": 245, "X+IG": 44, "X+IG+TT": 42, "X+TT": 54,
+            "X+YT": 287, "X+YT+IG": 182, "X+YT+IG+TT": 379, "X+YT+TT": 157})
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1390 - 1005)
         self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1390 - 632)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
@@ -572,12 +620,70 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
                              + (self.by_name[name]["youtube"] or 0)
                              + (self.by_name[name]["instagram"] or 0), name)
 
+    def test_aimi_youtube_batch_verified_and_merged(self):
+        """아이미 검증 배치(aimi_batch3) — 채택 478 · 제외 사유별 58 · needs_check 28격리."""
+        doc = self.doc
+        yt = self.report["youtube"]
+        aimi = yt["aimi"]
+        self.assertEqual(aimi["rows"], 478)
+        self.assertEqual(aimi["skipped_existing"], 0)
+        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_batch_2026-12-30.json")
+        self.assertEqual(aimi["meta"]["collectedAt"], "2026-12-30T23:24:00+09:00")
+        self.assertEqual(aimi["counts"], {
+            "accepted_hidden": 1, "accepted_ok": 477, "http_404": 4,
+            "mismatch_same_name_channel": 1, "occupied_existing_value": 37,
+            "personal_channel_mismatch": 3, "shared_agency_channel": 1,
+            "shared_channel_in_batch": 6, "shared_channel_with_existing_team": 6,
+        })
+        rej = aimi["rejected"]
+        self.assertEqual(len(rej), 58)
+        by_reason = {}
+        for r in rej:
+            by_reason.setdefault(r["reason"], set()).add(r["team"])
+        self.assertEqual(by_reason["http_404"], {"アカデミック・ホラー", "小原涼", "有栖川かがみ", "TYRIZ."})
+        self.assertEqual(by_reason["shared_channel_with_existing_team"], {
+            "大阪24区ガールズ", "노기자카46 (乃木坂46)", "Charlotte",
+            "Hi-Fi GIRLs PROJECT osaka Morpho", "Hi-Fi GIRLs PROJECT", "水木春花(はるまし)"})
+        self.assertEqual(by_reason["shared_channel_in_batch"], {
+            "Yo2La", "寄絃-Yo2La", "ばたんキュン", "ぱたんキュン",
+            "Hi-Fi GIRLs PROJECT osaka Poifull", "Poifull"})
+        self.assertEqual(by_reason["personal_channel_mismatch"], {"相沢梨紗", "YOTAKA", "らいあ→ちゅ→ん"})
+        self.assertEqual(by_reason["mismatch_same_name_channel"], {"瞬間シネマ"})
+        self.assertEqual(by_reason["shared_agency_channel"], {"リットクロス"})
+        self.assertEqual(len(aimi["review_isolated"]), 28)
+        self.assertTrue(all(r["reviewStatus"] == "needs_check" for r in aimi["review_isolated"]))
+        # 연령 보호 2팀(CHEERFUL · メトロポリス)은 needs_check 격리 — 채택 0 · 후보 URL 만 남는다
+        iso = {r["team"]: r for r in aimi["review_isolated"]}
+        self.assertIn("CHEERFUL", iso)
+        self.assertIn("メトロポリス", iso)
+        self.assertTrue(iso["CHEERFUL"].get("candidateYoutubeUrl"))
+        self.assertTrue(iso["メトロポリス"].get("candidateYoutubeUrl"))
+        for name in ("CHEERFUL", "メトロポリス"):
+            if name in self.by_name:
+                self.assertIsNone(self.by_name[name]["youtube"], name)
+        # 채택분은 숫자가 들어가고 — 상위 대형 팀
+        self.assertEqual(self.by_name["メノニューイヤー"]["youtube"], 369000)
+        self.assertEqual(self.by_name["豆柴の大群"]["youtube"], 141000)
+        self.assertEqual(self.by_name["仮面女子"]["youtube"], 116000)
+        self.assertEqual(self.by_name["STU48"]["youtube"], 97900)
+        self.assertEqual(self.by_name["ミスティア！"]["youtube"], 788)
+        # 제외분은 숫자가 없다(미수집) — 동명 뉴스 채널(瞬間シネマ) · 공유/중복 · 개인 채널
+        for name in ("瞬間シネマ", "大阪24区ガールズ", "ばたんキュン", "YOTAKA",
+                     "Hi-Fi GIRLs PROJECT", "Hi-Fi GIRLs PROJECT osaka Morpho", "Poifull"):
+            self.assertIsNone(self.by_name[name]["youtube"], name)
+        # 기존 유효 팀은 그대로 유지(공유 채널로 빠지지 않는다)
+        self.assertEqual(self.by_name["乃木坂46"]["youtube"], 1740000)
+        self.assertEqual(self.by_name["新生★大阪24区ガールズ"]["youtube"], 1230)
+        # 이미 YouTube 값이 있던 팀은 덮어쓰지 않는다(값 유지)
+        self.assertEqual(self.by_name["buGG"]["youtube"], 5950)
+        self.assertEqual(self.by_name["Red Radiance"]["youtube"], 26400)
+
     def test_cleaning_report_records_every_exclusion(self):
         yt = self.report["youtube"]
         ig = self.report["instagram"]
         tt = self.report["tiktok"]
-        self.assertEqual(yt["total_items"], 1054)
-        self.assertEqual(yt["valid_teams"], 748)
+        self.assertEqual(yt["total_items"], 1532)
+        self.assertEqual(yt["valid_teams"], 1005)
         self.assertEqual(ig["total_items"], 955)
         self.assertEqual(ig["valid_teams"], 647)
         self.assertEqual(tt["total_items"], 895)
@@ -587,12 +693,12 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("mismatch_official_channel"), 1)
         self.assertEqual(yc.get("kpop_channel_mismatch"), 1)
         self.assertEqual(yc.get("mismatch_other_group"), 1)
-        self.assertEqual(yc.get("status_hidden"), 6)  # CUTIE STREET 은 개인 계정 오매칭으로 분류
+        self.assertEqual(yc.get("status_hidden"), 7)  # CUTIE STREET 은 개인 계정 오매칭 · DOPA!LOVE(아이미 배치·구독자 비공개)
         self.assertEqual(yc.get("mismatch_private_account"), 1)
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
-        self.assertEqual(yc.get("kpop_guard"), 20)
-        self.assertEqual(yc.get("not_in_ranking"), 209)
+        self.assertEqual(yc.get("kpop_guard"), 22)  # 20 + 아이미 배치 2
+        self.assertEqual(yc.get("not_in_ranking"), 427)  # 209 + 아이미 배치 218
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 19)
         self.assertEqual(sum(len(g["in_ranking_teams"]) for g in yt["shared_channels"]), 40)
@@ -606,7 +712,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yt["corrections_applied"][0]["team"], "buGG")
         self.assertEqual(yt["corrections_applied"][0]["new_url"], "https://www.youtube.com/@buGG_idol")
         self.assertEqual(yt["corrections_applied"][0]["new_subscribers"], 5950)
-        self.assertEqual(yt["meta"]["stats"], {"total": 1054, "ok": 1027, "hidden": 7, "video_url": 3,
+        self.assertEqual(yt["meta"]["stats"], {"total": 1532, "ok": 1504, "hidden": 8, "video_url": 3,
                                                 "not_found": 17, "failed": 0})
         shared_teams = {e["team"] for e in yt["excluded"] if e["reason"] == "shared_agency_channel"}
         for name in ("Atelier Palette", "お願い!!フルハウス", "リリシック学園", "クモリノチ。",

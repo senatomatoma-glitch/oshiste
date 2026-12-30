@@ -405,7 +405,9 @@ class Batch2ProfileMergeTests(unittest.TestCase):
         self.assertTrue(team.get("bioJa"))
         self.assertEqual(len(team.get("memberProfiles") or []), 4)
         self.assertTrue(all(m.get("photo") for m in team["memberProfiles"]))
-        self.assertEqual(len(team.get("links") or {}), 2)
+        # 2026-12-30 아이미 YouTube 검증 배치로 @I.VILLofficial 추가 — x · tiktok · youtube 3개
+        self.assertEqual(len(team.get("links") or {}), 3)
+        self.assertEqual(team["links"].get("youtube"), "https://www.youtube.com/@I.VILLofficial")
 
     def test_ochame_members_all_have_photo_2026_12_29(self):
         # 2026-12-29 빈 사진 1차 보강: おちゃめぼしくん = idolwatch 멤버 아이콘 반영 → 7/7.

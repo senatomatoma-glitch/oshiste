@@ -242,3 +242,45 @@ TikTok 배치2 `corrections` 13건 중 핸들이 바뀐 12건을 프로필 원�
 | にちようびのきしかいせい | `@sundayrevival_` → `@uchinoko_kawaii_h2` |
 | Poupée² | `@pp2_official` → `@poupee2_official` |
 | buGG (YouTube) | `@buGG_ido` → `@buGG_idol` |
+
+## YouTube 아이미 검증 배치 (2026-12-30 23:24 · `aimi_batch3`)
+
+`아이미`가 `oshiste_aimi_yt_missing.csv`(1,333팀) 전수 조사 결과로 Drive 최상위에 올린 **`result_아이미_yt_2026-12-30.json`**
+(최신본 23:24 · ok 536 · 구독자 수 383 · needs_check 28 격리)을 **전수 공개 HTML 재조회(hl=ja)로 교차 검증**한 뒤 배치로 병합했다.
+재조회·정제 스크립트는 `/workspace/oshiste-aimi-yt/build_aimi_batch.py`(0크레딧), 배치 파일은 `result_aimi_yt_batch_2026-12-30.json`.
+재생성: `python3 scripts/build_sns_totals.py --yt … --yt-batch2 … --yt-aimi result_aimi_yt_batch_2026-12-30.json --ig … --tt … --tt-batch2 … --write`
+
+### 검증 (아이미 ok 536팀 → 재조회)
+
+| 재조회 결과 | 팀 수 | 내용 |
+| --- | ---: | --- |
+| ok | 531 | 채널 실존(HTTP 200) · channelId · channelTitle · 구독자 수 실측 |
+| hidden | 1 | `DOPA!LOVE` — 채널은 있으나 구독자 비공개(숫자 없음 · 프로필 링크만 채택) |
+| http_404 | 4 | `アカデミック・ホラー` · `小原涼` · `有栖川かがみ` · `TYRIZ.` — 죽은 링크 |
+
+- 아이미 신고 구독자 수와 재조회 값은 383팀 중 **364팀이 소폭 증가(0.76~1.01배)· 나머지 동일** — 이상값 0.
+- 아이미 channelId 4건(`Dolly Kiss`·`LOVEME`·`Lumi7's`·`ももちもも`)은 재조회 channelId 와 달랐고, URL·제목·구독자가 일치하므로 **재조회 channelId 를 정본**으로 썼다.
+- 아이미가 구독자 수를 비워 둔 **채택 137팀**은 이 재조회(같은 공개 HTML 방식)에서 읽은 실측값을 썼다.
+- 제목이 다른 39건은 상당수가 이모지·개명 등 표기 변화이며, 채널 설명·X 링크로 동일 채널임을 확인했다.
+
+### 정제 (거절 58팀 · 격리 28팀)
+
+| 사유 | 팀 수 | 내용 |
+| --- | ---: | --- |
+| `occupied_existing_value` | 37 | 프로필에 이미 YouTube 링크가 있는 팀 — 덮어쓰기 안 함(기존 값 유지, 재조회 값도 같은 채널) |
+| `shared_channel_with_existing_team` | 6 | 기존 스냅샷의 다른 팀과 같은 channelId — 중복/공용: `大阪24区ガールズ`(新生★大阪24区ガールズ와 공유) · `노기자카46 (乃木坂46)`(乃木坂46) · `Charlotte`(シャルロット) · `Hi-Fi GIRLs PROJECT osaka Morpho`(Morpho) · `Hi-Fi GIRLs PROJECT`(F!ORE) · `水木春花(はるまし)`(水木春花) |
+| `shared_channel_in_batch` | 6 | 배치 안 두 팀이 같은 channelId: `Yo2La`·`寄絃-Yo2La` / `ばたんキュン`·`ぱたんキュン` / `Hi-Fi GIRLs PROJECT osaka Poifull`·`Poifull` |
+| `http_404` | 4 | `アカデミック・ホラー` · `小原涼` · `有栖川かがみ` · `TYRIZ.` |
+| `personal_channel_mismatch` | 3 | `相沢梨紗`(有閑シネマ倶楽部 = 영화 소개 개인 채널) · `YOTAKA`(こむたん = 旧メンバー 중심 채널) · `らいあ→ちゅ→ん`(素直ちゃん🌽 = 멤버 개인 채널 X @oyasu_mi9) |
+| `mismatch_same_name_channel` | 1 | `瞬間シネマ` — @shunkancinema(3.58만)는 뉴스·해설 채널, 아이돌 그룹 아님 |
+| `shared_agency_channel` | 1 | `リットクロス` — KOKO project 채널("所属… リットクロスxxx、KOKO projectアイドル研修生") = 研修生과 공용 |
+| (격리) `review_isolated` | 28 | 아이미 `needs_check`(not_found · 후보 URL만) — **연령 보호 2팀 `CHEERFUL`·`メトロポリス`** 포함. 채택 0 |
+
+### 결과
+
+- YouTube 스냅샷 **1,532항목**(base 913 + 배치2 141 + 아이미 478) · 정제 후 **유효 1,005팀** (748 → **1,005**, +257)
+- 병합 후 `excluded_counts`: `not_in_ranking` 209→427 · `kpop_guard` 20→22 · `status_hidden` 6→7, `shared_agency_channel` 40 유지(기존 팀뻥튀기 없음)
+- 합계 배지: `X+YT+IG+TT` 343→379 · `X+YT` 143→287 · `X+YT+IG` 132→182 · `X+YT+TT` 130→157 · `X` 389→245 · `X+IG` 94→44 · `X+TT` 81→54 · `X+IG+TT` 78→42
+- 프로필 `links.youtube` **1,058 → 1,536팀**(478팀 빈칸만 채움 · 덮어쓰기 0)
+- `data/targets/aimi_missing_youtube.csv` 1,407 → **929행** · Drive 고정 CSV `oshiste_aimi_yt_missing.csv`(`1Olz5xhgEDqabQ_ncAcI4bJSmCT1sxdLs`)도 같은 929행(미보유 최신 명단)으로 갱신
+- 상위 신규 유효: `メノニューイヤー` 369,000 · `豆柴の大群` 141,000 · `仮面女子` 116,000 · `STU48` 97,900 · `ぜんぶ君のせいだ。` 45,100 · `ギガLOVEアップビート` 40,500 · `iMiN!` 28,200 · `マーキュロ` 23,500
