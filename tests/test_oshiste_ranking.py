@@ -1294,7 +1294,7 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261230a">', self.head)
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230i">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261230i" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230j" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261230c">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261230c" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
