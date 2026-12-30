@@ -543,24 +543,47 @@ test('랭킹 데이터 로드 실패(404)해도 배지·정렬 없이 카드와 
 
 /* ---------- 실제 페이지: 年忘れ 카드(portal-idol-ef89809f41) ---------- */
 
-test('실제 chunk_00 年忘れ 카드(portal-idol-ef89809f41): 원래 DOM 순서 ネコプラpixx.→SUPER JYAPON→Falench. → 팔로워 합계순 Falench.→ネコプラpixx.→SUPER JYAPON', async () => {
-  const cardHtml = (CHUNK0.html || []).find((h) => h.includes('data-id="portal-idol-ef89809f41"'));
-  assert.ok(cardHtml, 'event card present in chunk_00');
-  const domOrder = [];
-  const re = /<button[^>]*class="act-chip team-link"[^>]*data-team="([^"]*)"/g;
-  let m;
-  while ((m = re.exec(cardHtml))) domOrder.push(m[1]);
-  assert.deepEqual(domOrder, ['ネコプラpixx.', 'SUPER JYAPON', 'Falench.'], 'original DOM order');
+test('실제 청크 카드: 원래 DOM 순서 → 팔로워 합계순으로 재정렬되고 배지가 붙는다', async () => {
+  // 2026-12-31 자정 롤오버로 특정 공연(年忘れ portal-idol-ef89809f41) 카드가 청크에서 빠질 수 있어
+  // 청크에 실제로 실린 카드 중 팀 칩 3개 이상·전원 랭킹 보유·합계가 서로 다른 카드를 동적으로 고른다.
+  const chunkFiles = fs.readdirSync(path.join(ROOT, 'data'))
+    .filter((f) => /^idol_stay_events_chunk_\d+\.json$/.test(f)).sort();
+  let picked = null;
+  for (const file of chunkFiles) {
+    const chunk = file === 'idol_stay_events_chunk_00.json' ? CHUNK0 : JSON.parse(read('data/' + file));
+    for (const html of chunk.html || []) {
+      if (typeof html !== 'string') continue;
+      const chips = [];
+      const re = /<button[^>]*class="act-chip team-link"[^>]*data-team="([^"]*)"/g;
+      let m;
+      while ((m = re.exec(html))) chips.push(m[1]);
+      const uniq = [...new Set(chips)];
+      if (uniq.length < 3) continue;
+      const teams = uniq.map((n) => foldTeam(n));
+      if (teams.some((t) => !t || t.followersSum == null || t.tierRank == null)) continue;
+      if (new Set(teams.map((t) => t.followersSum)).size !== uniq.length) continue;
+      picked = { file, domOrder: uniq };
+      break;
+    }
+    if (picked) break;
+  }
+  assert.ok(picked, 'real chunk card with 3+ ranked teams');
 
   const { api, body } = loadApi('ja');
-  const c = buildCard(domOrder);
+  const c = buildCard(picked.domOrder);
   body.appendChild(c.card);
   api._chipRank.ensure();
   await settle();
-  assert.deepEqual(orderOf(c.val), ['Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #158');
-  assert.equal(byClass(c.byName['ネコプラpixx.'], 'chip-rank-badge')[0].textContent, '地下 #258');
-  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #665');
+
+  const want = [...picked.domOrder].sort((a, b) => foldTeam(b).followersSum - foldTeam(a).followersSum);
+  assert.deepEqual(orderOf(c.val), want);
+  for (const name of want) {
+    const t = foldTeam(name);
+    const prefix = t.tier === 'major' ? 'メジャー #' : '地下 #';
+    const badge = byClass(c.byName[name], 'chip-rank-badge')[0];
+    assert.ok(badge, name + ' badge');
+    assert.equal(badge.textContent, prefix + t.tierRank, name + ' label');
+  }
 });
 
 /* ---------- tier/tierRank 은 ranking.html 의 구분 순위와 일치 ---------- */

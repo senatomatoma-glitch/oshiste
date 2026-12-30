@@ -38,11 +38,21 @@ const X_ONLY_TEAM = TEAMS.teams.find((t) => {
 const X_ONLY_SOCIAL = X_ONLY_TEAM ? SOCIAL.teams[normName(X_ONLY_TEAM.name)] : null;
 // 공식 SNS(X·IG·YT·TT) 링크가 하나도 없는 팀 — 2026-12-30 아이미 YouTube 검증 배치로 ELVA 에 YouTube 가
 // 붙어서(profile → idol_teams.json) 동적 선택으로 바꿈. 같은 조건이면 어느 팀이든 검증한다.
+// 2026-12-31 — team-card.js 의 loadTeams 처럼 정본 aliases 로 매칭되는 행(예: 小野瑞歩 → つばきファクトリー)은
+// 모달이 정본 레코드(team.links)로 열리므로, 정본까지 합쳐 SNS 가 0인 팀만 고른다.
 const hasHttpUrl = (o, k) => !!(o && /^https?:\/\//i.test(String(o[k] || '')));
+const resolvedTeamMap = new Map(TEAMS.teams.map((t) => [normName(t.name), t]));
+TEAMS.teams.forEach((canon) => {
+  if (!Array.isArray(canon.aliases)) return;
+  canon.aliases.forEach((a) => { const k = normName(a); if (k) resolvedTeamMap.set(k, canon); });
+});
+const SNS_KEYS = ['x', 'instagram', 'youtube', 'tiktok'];
+const noSns = (o) => SNS_KEYS.every((k) => !hasHttpUrl(o, k));
 const NO_SNS_TEAM = TEAMS.teams.find((t) => {
-  const s = SOCIAL.teams[normName(t.name)];
-  const l = t.links || {};
-  return ['x', 'instagram', 'youtube', 'tiktok'].every((k) => !hasHttpUrl(s, k) && !hasHttpUrl(l, k));
+  const resolved = resolvedTeamMap.get(normName(t.name)) || t;
+  if (!noSns(t.links || {}) || !noSns(resolved.links || {})) return false;
+  const names = [t.name, resolved.name, ...(t.aliases || []), ...(resolved.aliases || [])];
+  return names.every((n) => noSns(SOCIAL.teams[normName(n)] || {}));
 });
 
 function makeNode(tag, text) {

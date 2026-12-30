@@ -163,8 +163,13 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         for n in E3:
             self.assertEqual(self.pby[NORM(n)].get("category"), "major", n)
             self.assertEqual(self.tby[NORM(n)].get("category"), "major", n)
-        # 프로필 없는 Hey! Say! JUMP 도 팀 행은 major
-        self.assertEqual(self.tby[NORM("Hey! Say! JUMP")].get("category"), "major")
+        # Hey! Say! JUMP 도 팀 행은 major — 2026-12-31 자정 롤오버로 12/30 단발 공연 팀 행이 빠졌을 수 있어 행이 있으면 확인하고,
+        # 없으면 프로필 category 로 대신 확인한다.
+        hsj = self.tby.get(NORM("Hey! Say! JUMP"))
+        if hsj is not None:
+            self.assertEqual(hsj.get("category"), "major")
+        else:
+            self.assertEqual(self.pby[NORM("Hey! Say! JUMP")].get("category"), "major")
         # ロージークロニクル 별칭 행도 정본 category(major) 를 따른다
         alias = self.tby[NORM("ロージークロニクル(ex.ハロプロ研修生ユニット’24)")]
         self.assertTrue(alias.get("aliasOf"))

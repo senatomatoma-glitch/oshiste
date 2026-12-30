@@ -136,7 +136,16 @@ class HeroinesCountdownEnhanceTests(unittest.TestCase):
         for p in list(ROOT.glob("data/idol_stay_events_chunk_*.json")) + [ROOT / "idol-stay.html"]:
             txt = p.read_text(encoding="utf-8")
             self.assertNotIn("푸레이가이드", txt, p.name)
-        self.assertIn("플레이가이드 일반 판매", _joined_chunks())
+        # 2026-12-31 자정 롤오버로 12/30 공연(EVE 라벨이 붙던 카드)이 공개 청크에서 빠졌을 수 있다 —
+        # 아직 プレイガイド一般販売 표기가 공개 일정에 있으면 수정된 한글 라벨이 그대로 나와야 한다.
+        if "プレイガイド一般販売" in (ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"):
+            self.assertIn("플레이가이드 일반 판매", _joined_chunks())
+        # 캐시에 남은 プレイガイド一般販売 라벨의 한글 표기도 오타 없이 저장돼 있다.
+        cache_doc = json.loads(cache)
+        for entry in (cache_doc.get("entries") or {}).values():
+            for ts in entry.get("ticketSales") or []:
+                if ts.get("labelJa") == "プレイガイド一般販売":
+                    self.assertEqual(ts.get("labelKo"), "플레이가이드 일반 판매")
 
 
 def _joined_chunks():

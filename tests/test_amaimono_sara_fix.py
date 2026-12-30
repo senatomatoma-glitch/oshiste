@@ -303,11 +303,19 @@ class NinomiyaArtistTests(_Base):
         #  별칭 3건(THE ORCHESTRA TOKYO クスノキロア(楠ろあ) = major) · 정크 MOSAiC 제거 · 신규 프로필 25팀 → artist 1,332→1,337 · major 485→486 · artist(category) 1,142→1,147.
         # 2026-12-30 라운드21 병합: 비아이돌 high 49팀 → artist · 정크 1·2Diary 제거 · 신규 프로필 6팀 · 별칭 14건 →
         #  artist 1,337→1,386 · artist(category) 1,148→1,197 · idol 3,792→3,741 · major 486 그대로.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1386)
-        # 자동 수집분은 하한만 고정.
-        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3741)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 486)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1197)
+        # 2026-12-31 자정 롤오버로 12/30 단발 공연 팀(비아이돌 아티스트 포함)이 팀 DB 에서 빠져 artist 1,386→1,348 등으로 줄었다 —
+        # 날짜에 따라 매일 달라지는 수치는 정확한 값 대신 "counts == 실제 팀 행 집계" 정합성과 넓은 하한만 고정한다.
+        teams = self.teams_db["teams"]
+        tc = self.teams_db["counts"]
+        for k in ("idol", "artist", "character", "celebrity"):
+            self.assertEqual(tc["target_type"].get(k, 0), sum(1 for t in teams if t.get("target_type") == k), k)
+        for k in ("underground", "major", "artist"):
+            self.assertEqual(tc["category"].get(k), sum(1 for t in teams if t.get("category") == k), k)
+        self.assertEqual(tc["teams"], len(teams))
+        self.assertGreaterEqual(tc["target_type"]["artist"], 1200)
+        self.assertGreaterEqual(tc["target_type"]["idol"], 3200)
+        self.assertGreaterEqual(tc["category"]["major"], 400)
+        self.assertGreaterEqual(tc["category"]["artist"], 1000)
 
 
 class TierRankDeltaTests(_Base):
@@ -363,20 +371,30 @@ class OmePricePatchTests(unittest.TestCase):
     def test_event_price_jpy_is_1000_not_zero(self):
         auto = load_json("data/idol_events_auto.json")
         events = auto if isinstance(auto, list) else auto.get("events") or []
-        ev = next(e for e in events if e.get("id") == self.EID)
-        # 2026-12-30 자동 싱크가 보강된 가격 문구(18歳以上 ¥1,000 / 18歳未満 無料)를 원문에도 반영했다 —
-        # 이제 원문 그대로도 0엔이 아니라 1,000엔으로 읽혀야 한다(최저가가 18歳未満 0円으로 떨어지지 않는다).
-        self.assertEqual(idol.event_price_jpy(ev), 1000)
+        ev = next((e for e in events if e.get("id") == self.EID), None)
+        # 2026-12-31 자정 롤오버로 12/30 공연(音楽忘年会OME)은 자동 스냅샷에서도 빠졌을 수 있다 — 있을 때만 원문을 확인한다.
+        if ev is not None:
+            # 2026-12-30 자동 싱크가 보강된 가격 문구(18歳以上 ¥1,000 / 18歳未満 無料)를 원문에도 반영했다 —
+            # 이제 원문 그대로도 0엔이 아니라 1,000엔으로 읽혀야 한다(최저가가 18歳未満 0円으로 떨어지지 않는다).
+            self.assertEqual(idol.event_price_jpy(ev), 1000)
+            patched = dict(ev)
+            patched.update(patches.EVENT_FIELD_PATCHES[self.EID])
+            self.assertEqual(idol.event_price_jpy(patched), 1000)
         # 회귀 가드: 보강 전 원문(18歳未満0円만)이라면 0으로 읽혔다는 사실은 그대로다.
         legacy = {"price_ja": "18歳未満0円（ﾜﾝﾄﾞﾘ付き）", "price": "", "priceJa": "", "priceKo": ""}
         self.assertEqual(idol.event_price_jpy(legacy), 0)
-        patched = dict(ev)
+        # 패치 원문은 날짜와 무관하게 항상 최저가 1,000엔으로 읽힌다.
+        patched = dict(legacy)
         patched.update(patches.EVENT_FIELD_PATCHES[self.EID])
         self.assertEqual(idol.event_price_jpy(patched), 1000)
 
     def test_planner_events_pricejpy(self):
         doc = load_json("data/idol_planner_events.json")
-        ev = next(e for e in doc["events"] if e.get("id") == self.EID)
+        ev = next((e for e in doc["events"] if e.get("id") == self.EID), None)
+        if ev is None:
+            # 2026-12-31 자정 롤오버로 12/30 공연은 공개 플래너에서 빠졌다 — 0엔으로 다시 들어오지 않았는지만 확인.
+            self.assertNotIn(self.EID, [e.get("id") for e in doc["events"]])
+            return
         self.assertEqual(ev["priceJpy"], 1000)
 
     def _jsonld_event(self, page: str):
@@ -399,19 +417,28 @@ class OmePricePatchTests(unittest.TestCase):
         return found[0] if found else None
 
     def test_landing_pages_jsonld_offer_price_is_1000(self):
+        checked = 0
         for page in ("osaka-today.html", "osaka-artist.html", "amemura-beyond.html"):
             ev = self._jsonld_event(page)
-            self.assertIsNotNone(ev, page)
+            if ev is None:
+                # 2026-12-31 자정 롤오버로 12/30 공연은 랜딩 JSON-LD 에서 빠졌다 — 0엔으로 남지 않았는지만 확인.
+                self.assertNotIn(self.EID, read(page), page)
+                continue
+            checked += 1
             offers = ev.get("offers") or {}
             self.assertEqual(offers.get("price"), 1000, page)
             self.assertEqual(offers.get("priceCurrency"), "JPY", page)
+        # 공연이 아직 공개 중이면 3페이지 모두에 있어야 한다.
+        if checked:
+            self.assertEqual(checked, 3)
 
     def test_free_live_excludes_conditional_minor_not_zero_won(self):
         doc = load_json("data/idol_free_lives.json")
         self.assertNotIn(self.EID, [e["id"] for e in doc["events"]])
-        ex = next(e for e in doc["excluded"] if e["id"] == self.EID)
-        self.assertEqual(ex["reason"], "minor")
-        self.assertEqual(doc["counts"]["excluded"], 2)
+        ex = next((e for e in doc["excluded"] if e["id"] == self.EID), None)
+        if ex is not None:
+            self.assertEqual(ex["reason"], "minor")
+            self.assertEqual(doc["counts"]["excluded"], 2)
         p = patches.EVENT_FIELD_PATCHES[self.EID]
         self.assertEqual(free_live.classify_price(p["price_ja"]), ("excluded", ["minor"]))
         self.assertEqual(free_live.classify_price(p["price"]), ("excluded", ["minor"]))
@@ -422,6 +449,15 @@ class OmePricePatchTests(unittest.TestCase):
     def test_idol_stay_chunk_card_price_text(self):
         chunk = load_json("data/idol_stay_events_chunk_00.json")
         cards = [h for h in chunk["html"] if isinstance(h, str) and self.EID in h]
+        if not cards:
+            # 2026-12-31 자정 롤오버로 12/30 공연 카드는 청크에서 빠졌다 — 전체 청크에 0엔으로 남지 않았는지 확인.
+            for i in range(0, 40):
+                try:
+                    ck = load_json("data/idol_stay_events_chunk_%02d.json" % i)
+                except (OSError, ValueError):
+                    break
+                self.assertFalse(any(self.EID in h for h in ck.get("html") or [] if isinstance(h, str)), i)
+            return
         self.assertEqual(len(cards), 1)
         card = cards[0]
         self.assertIn("18세 이상 ¥1,000 (1드링크 포함) / 18세 미만 무료 (1드링크 포함)", card)

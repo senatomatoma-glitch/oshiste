@@ -6257,7 +6257,32 @@ ROUND20_PROFILE_ONLY_RANKING_TEAMS = ("fairy☆elements", "アイドル失格", 
 #  → 팀 행에 aliases 가 실려 team-card 가 「天音啓 from とこらび」 모달을 그룹 정본 프로필로 연다.
 ROUND20_PROFILE_ONLY_TEAM_NAMES = ("永久のLovin'Struck（とこらび）",)
 PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND20_PROFILE_ONLY_RANKING_TEAMS + ROUND20_PROFILE_ONLY_TEAM_NAMES
-PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
+# 2026-12-31 자정 롤오버 — 랭킹(data/idol_member_followers.json)에 오른 팀은 업커밍 공연 0건이 돼도(어제 공연이 끝나
+# 팀 행이 통째로 빠지면 랭킹 카드 모달이 비고 랭킹↔팀 DB 매칭이 깨진다) 프로필이 있으면 팀 행(eventCount 0)을 유지한다.
+# 날짜에 묶인 고정 목록(ROUND8/12/20) 대신 랭킹 파일에서 매 실행마다 동적으로 뽑아 내일 자정 롤오버에도 스스로 복구된다.
+# (프로필이 없는 랭킹 팀은 build_teams_doc 의 profiles.get(ponly) 검사에서 걸러져 행이 생기지 않는다.)
+MEMBER_FOLLOWERS_PATH = os.path.join(BASE, "data", "idol_member_followers.json")
+
+
+def _ranking_profile_only_keys() -> frozenset:
+    try:
+        doc = load_json(MEMBER_FOLLOWERS_PATH)
+    except Exception:  # noqa: BLE001 - 랭킹 파일이 없으면 정적 목록만 쓴다
+        return frozenset()
+    keys = set()
+    for row in (doc.get("teams") or []):
+        if not isinstance(row, dict):
+            continue
+        name = row.get("name") or row.get("teamKey")
+        if not name or row.get("excludeFromRanking") is True:
+            continue
+        key = _norm_name(str(name))
+        if key:
+            keys.add(key)
+    return frozenset(keys)
+
+
+PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES) | _ranking_profile_only_keys()
 
 
 # 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).

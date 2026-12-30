@@ -2138,6 +2138,10 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         for keep in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール"):
             self.assertIn(keep, page)
         for keep_name in ("I♡DEVIL", "Devil ANTHEM.", "ディノゾール(BAND SET)", "VELLE.J", "タイトル未定"):
+            # 프로필 없는 팀(ディノゾール(BAND SET))은 그 날 공연이 끝나면 팀 DB 에서 빠진다(2026-12-31 롤오버) —
+            # 프로필이 있는 팀만 날짜와 무관하게 팀 행을 확인한다.
+            if idol._norm_name(keep_name) not in idol.load_team_profiles():
+                continue
             self.assertIn(keep_name, names)
 
     # ---- 3차 (2026-12-27 T-363): 비아이돌 17건·가짜 팀·확정 중복 ----
@@ -2440,7 +2444,13 @@ class DuplicateEventDropTests(unittest.TestCase):
                 self.assertNotIn(i, ids, i)
         # ZIYOLA(록 밴드) 공연 자체는 chika 제외 — Requiem HARU. 공연은 혼합 공연 가능성이 있어 유지
         self.assertNotIn("auto-clubdrop-58428", ids)
-        self.assertIn("auto-clubdrop-56344", ids)
+        # 12/30 단발 공연이라 자정 롤오버로 공개 일정에서 빠질 수 있다 — 그 날짜 단발 일정이 남아 있을 때만 존재를 확인한다.
+        # (12/30→12/31 걸친 공연은 롤오버 뒤에도 남으므로 날짜만으로 판단하지 않는다.)
+        if any(str(e.get("start") or "")[:10] == "2026-12-30" and str(e.get("end") or e.get("start") or "")[:10] == "2026-12-30"
+               for e in doc["events"]):
+            self.assertIn("auto-clubdrop-56344", ids)
+        else:
+            self.assertNotIn("auto-clubdrop-56344", ids)
         # 같은 공연(같은 날짜·회장·제목)이 두 장으로 남지 않는다 (12/27 공연은 롤오버로 빠지면 생략)
         if has_dec27:
             by_start = [e for e in doc["events"] if e["start"] == "2026-12-27" and e["venueJa"].startswith("梅田amHALL")
@@ -2903,9 +2913,14 @@ class AkaneQa20261228ConfirmBatchTests(unittest.TestCase):
                    "lineup": list(self.NOTE_FIXES) + ["MERRY POP (GRINOAH · Lumi Prima 외)", "GRINOAH", "Lumi Prima"]}]
         doc, _ = idol.build_teams_doc(events, idol.load_team_profiles(), datetime.datetime(2026, 12, 28, 9, 0))
         # 2026-12-29 라운드4 — 프로필만 있는 3팀(PROFILE_ONLY_TEAM_KEYS)은 이벤트가 없어도 팀 행으로 포함되므로 비교에서 뺀다.
+        # 2026-12-31 롤오버 수리 — PROFILE_ONLY_TEAM_KEYS 에 랭킹 프로필 보유 팀(동적 유지 목록)이 더해져 GRINOAH · Lumi Prima 도
+        #  합성 이벤트 없이 팀 행으로 포함된다. 라인업 팀 행이 만들어졌는지는 PROFILE_ONLY 가 아닌 이름으로 확인한다.
         by = {t["name"]: t for t in doc["teams"]
               if idol._norm_name(t["name"]) not in idol.PROFILE_ONLY_TEAM_KEYS}
-        self.assertEqual(set(by), {"Goo Goo Goo", "あま神まりあ", "ハヤシケイ", "三島想平", "大石裕太郎", "GRINOAH", "Lumi Prima"})
+        self.assertEqual(set(by), {"Goo Goo Goo", "あま神まりあ", "ハヤシケイ", "三島想平", "大石裕太郎"})
+        all_names = {t["name"] for t in doc["teams"]}
+        for n in ("GRINOAH", "Lumi Prima"):
+            self.assertIn(n, all_names, n)
         self.assertEqual(by["あま神まりあ"]["target_type"], "idol")       # あま神まりあ = 오사카 아이돌 그룹
         for n in ("Goo Goo Goo", "ハヤシケイ", "三島想平", "大石裕太郎"):
             self.assertEqual(by[n]["category"], "artist", n)

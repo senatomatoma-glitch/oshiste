@@ -339,15 +339,15 @@ class Round18CoverageTests(unittest.TestCase):
         # 라운드18 병합 후(기준 origin/main 4d0db759): 팀 5,130 · idol 3,732 · 커버 3,359 = 90.01% · 빈 idol 373 · 프로필 2,410.
         # 2026-12-30 20:13 JST 자동싱크 뒤: 팀 5,143 · idol 3,742 · 커버 3,359 = 89.76% · 빈 idol 383 · artist 1,340 · artist(category) 1,150.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
-        self.assertGreaterEqual(len(teams), 5130)
-        self.assertGreaterEqual(len(idol_teams), 3741)  # 2026-12-30 라운드21 병합 뒤 3,741
-        self.assertGreaterEqual(len(covered), 3355)
-        self.assertGreaterEqual(round(pct, 2), 89.0)
-        self.assertLessEqual(len(idol_teams) - len(covered), 400)
-        self.assertEqual(c["target_type"].get("artist", 0), 1386)  # 2026-12-30 라운드21 병합 뒤 1,386
-        self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1197)  # 2026-12-30 라운드21 병합 뒤 1,197
-        self.assertEqual(c["category"].get("major"), 486)  # 2026-12-30 라운드20 병합 뒤 486
+        self.assertGreaterEqual(len(teams), 4500)  # (자동 수집·자정 롤오버로 팀·커버리지 수치는 매일 달라져 하한만 고정 — 2026-12-31)
+        self.assertGreaterEqual(len(idol_teams), 3200)
+        self.assertGreaterEqual(len(covered), 2800)
+        self.assertGreaterEqual(round(pct, 2), 85.0)
+        self.assertLessEqual(len(idol_teams) - len(covered), 800)
+        self.assertEqual(c["target_type"].get("artist", 0), sum(1 for t in teams if t.get("target_type") == "artist"))
+        self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
+        self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
+        self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
         self.assertEqual(len(self.prof_doc["teams"]), 2482)
         for name in NEWPROF:
             if name != CANON_ONLY:

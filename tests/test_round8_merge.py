@@ -368,6 +368,21 @@ class Round8RankingFallbackTests(unittest.TestCase):
         missing = [t["name"] for t in self.mf["teams"] if NORM(t["name"]) not in self.tby]
         self.assertEqual(missing, [], missing[:10])
 
+    def test_dynamic_ranking_keep_list_survives_rollover(self):
+        # 2026-12-31 자정 롤오버 수리 — 랭킹 팀 중 프로필이 있으면 그 날 공연이 0건이어도 build_teams_doc 이
+        # 프로필 전용(eventCount 0) 팀 행을 만든다(고정 목록이 아니라 랭킹 파일에서 매 실행마다 동적 유지).
+        dyn = idol._ranking_profile_only_keys()
+        self.assertGreaterEqual(len(dyn), 1000)
+        profs = idol.load_team_profiles()
+        doc, idx = idol.build_teams_doc([], profs, datetime.datetime(2026, 12, 31, 0, 30, tzinfo=idol.JST))
+        missing = [n for n in dyn if n in profs and n not in idx]
+        self.assertEqual(missing, [], missing[:10])
+        for n in ("AMO million", "WONDER SNAKE", "ハチキュウ"):
+            row = idx.get(NORM(n))
+            self.assertIsNotNone(row, n)
+            self.assertEqual(row.get("eventCount"), 0, n)
+            self.assertEqual(row.get("target_type"), "idol", n)
+
     def test_love_display_name_and_ranking(self):
         row = self.tby.get(NORM("=LOVE"))
         self.assertIsNotNone(row)

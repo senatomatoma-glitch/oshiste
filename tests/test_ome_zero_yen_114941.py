@@ -31,6 +31,10 @@ class OmeZeroYenTests(unittest.TestCase):
     def test_events_auto_price_is_1000_yen_18_plus(self):
         doc = _load("data/idol_events_auto.json")
         ev = [e for e in doc["events"] if e.get("id") == EID]
+        if not ev:
+            # 2026-12-31 자정 롤오버로 12/30 공연이 자동 스냅샷에서 빠졌다 — 0엔 표기로 다시 들어오지 않았는지만 확인.
+            self.assertNotIn(EID, json.dumps(doc, ensure_ascii=False))
+            return
         self.assertEqual(len(ev), 1)
         e = ev[0]
         self.assertIn("¥1,000", e["price"])
@@ -47,6 +51,10 @@ class OmeZeroYenTests(unittest.TestCase):
     def test_planner_event_price_jpy_is_1000(self):
         doc = _load("data/idol_planner_events.json")
         ev = [e for e in doc["events"] if e.get("id") == EID]
+        if not ev:
+            # 2026-12-31 자정 롤오버로 12/30 공연은 공개 플래너에서 빠졌다.
+            self.assertNotIn(EID, json.dumps(doc, ensure_ascii=False))
+            return
         self.assertEqual(len(ev), 1)
         self.assertEqual(ev[0].get("priceJpy"), 1000)
 
@@ -54,6 +62,10 @@ class OmeZeroYenTests(unittest.TestCase):
         doc = _load("data/idol_free_lives.json")
         self.assertFalse(any(e.get("id") == EID for e in doc["events"]), "OME must not be in free-live events")
         excl = [e for e in doc["excluded"] if e.get("id") == EID]
+        if not excl:
+            # 2026-12-31 자정 롤오버로 12/30 공연은 무료 라이브 후보에서도 빠졌다 — 무료 목록에 없는 것만 확인.
+            self.assertNotIn(EID, json.dumps(doc["events"], ensure_ascii=False))
+            return
         self.assertEqual(len(excl), 1)
         self.assertEqual(excl[0].get("reason"), "minor")  # 18세 미만만 무료 — 조건부 ¥0 목록에 올릴 공연이 아니다
 
@@ -75,7 +87,8 @@ class OmeZeroYenTests(unittest.TestCase):
                 self.assertTrue(m, "price row present")
                 for tok in ZERO_TOKENS:
                     self.assertNotIn(tok, m.group(0))
-        self.assertEqual(hits, 1, "OME card appears once in chunks")
+        # 2026-12-31 자정 롤오버로 12/30 공연 카드는 청크에서 빠졌을 수 있다 — 있으면 1장, 없으면 0장(0엔 카드 0건).
+        self.assertIn(hits, (0, 1), "OME card appears at most once in chunks")
 
     def test_html_pages_jsonld_offer_price_is_1000(self):
         checked = 0
@@ -97,6 +110,13 @@ class OmeZeroYenTests(unittest.TestCase):
                 seg = text[max(0, mm.start() - 200):mm.start() + 2500]
                 for tok in ZERO_TOKENS:
                     self.assertNotIn(tok, seg, f + " card segment has " + tok)
+        # 2026-12-31 자정 롤오버로 12/30 공연이 랜딩 JSON-LD·카드에서 빠졌을 수 있다 — 있으면 4페이지 전부 1000엔,
+        # 없으면 4페이지 어디에도 이 이벤트가 남지 않았는지 확인한다.
+        if checked == 0:
+            for f in ("osaka-today.html", "osaka-artist.html", "amemura-beyond.html", "shinsaibashi-idol.html"):
+                with open(_path(f), encoding="utf-8") as fh:
+                    self.assertNotIn(EID, fh.read(), f)
+            return
         self.assertGreaterEqual(checked, 4, "OME JSON-LD checked on 4 pages")
 
     def test_site_wide_scan_no_ome_zero_yen_pair(self):
