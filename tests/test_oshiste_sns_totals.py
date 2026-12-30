@@ -766,8 +766,17 @@ class SnsRankingPageTests(unittest.TestCase):
         # 안내문 문구 wrap — 東京·す。가 한 span 안에 있어 중간에서 끊기지 않는다
         self.assertIn('"東京・"', self.js)
         self.assertIn('"今後見直す場合があります。"', self.js)
-        # 배지 fallback 에도 TikTok(TT) 포함
-        self.assertIn('list.push("TT")', self.js)
+        # 배지 fallback 에도 TikTok(TT) 포함 — 2026-12-30 #117315~#117365 멀티 토글 칩: 선택 플랫폼 중 실측값 있는 것만 배지로
+        self.assertIn('SNS_PLAT_SHORT = { x: "X", youtube: "YT", instagram: "IG", tiktok: "TT" }', self.js)
+        self.assertIn("snsSelectedBadge", self.js)
+        for needle in ("data-rk-sns-plat", "rk-sns-plat-reset", "rk-sns-plat-hint",
+                       "snsSelectedTotal", "snsBoard", "snsResultDyn", "toggleSnsPlat",
+                       "setSnsSelection", "snsMinOne", "snsResetAll", "snsResetXOnly"):
+            self.assertIn(needle, self.js, needle)
+        # 기본은 X만 ON (#117365) · 4개 칩은 HTML 에 있다
+        for key in ("x", "youtube", "instagram", "tiktok"):
+            self.assertIn('data-rk-sns-plat="%s"' % key, self.html, key)
+        self.assertIn('snsSel: { x: true, youtube: false, instagram: false, tiktok: false }', self.js)
         ko_block = self.js.split("ko: {")[1].split("ja: {")[0]
         ja_block = self.js.split("ja: {")[1]
         self.assertIsNone(HANGUL.search(ja_block.split("\n  };")[0]), "ja STR 에 한글")
@@ -776,14 +785,15 @@ class SnsRankingPageTests(unittest.TestCase):
     def test_css_for_sns_and_region_rank(self):
         for sel in ('.rk-tab[data-rk-tab="sns"]', ".rk-nb", ".rank-pos.regional",
                     ".rank-no.regional", ".rank-subrank", ".rank-badge.sns-cov",
-                    ".sns-plat", ".sns-plat.uncollected"):
+                    ".sns-plat", ".sns-plat.uncollected", ".sns-plat.off", ".rk-sns-plat-chip",
+                    ".rk-sns-plat-bar", ".rk-sns-plat-reset"):
             self.assertIn(sel, self.css, sel)
         rule = re.search(r"\.rk-nb\s*\{([^}]*)\}", self.css)
         self.assertTrue(rule and "nowrap" in rule.group(1))
-        # 랭킹 버전 bump (TikTok 4대 SNS 통합)
-        self.assertIn("assets/ranking.js?v=20261230f", self.html)
-        self.assertIn("assets/ranking.css?v=20261230f", self.html)
-        self.assertNotIn("assets/ranking.js?v=20261230e", self.html)
+        # 랭킹 버전 bump (#117315~#117365 SNS 플랫폼 멀티 토글 칩)
+        self.assertIn("assets/ranking.js?v=20261230g", self.html)
+        self.assertIn("assets/ranking.css?v=20261230g", self.html)
+        self.assertNotIn("assets/ranking.js?v=20261230f", self.html)
 
     def test_ja_stub_still_redirects_to_ja_ranking(self):
         self.assertIn('window.location.replace("ranking.html?" + rest.join("&"))', self.ja)
