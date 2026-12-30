@@ -20,8 +20,11 @@
   · excludeFromRanking=true → 제외(excluded["exclude_from_ranking"], 7건).
   · X 랭킹 팀이 아닌 항목 → 제외(excluded["not_in_ranking"] — K-POP·랭킹 밖 팀).
   · 오매칭/개인 계정(검증 목록 YT_MISMATCH) → 제외.
-  · 소속사 공용 채널(같은 channelId 를 2팀 이상이 공유, 예 @StandUpRecords·@ArcJewel)
+  · 소속사 공용/중복 채널(병합 스냅샷 전체에서 같은 channelId 를 2팀 이상이 공유, 예 @StandUpRecords·@ArcJewel)
     → 어느 팀 몫인지 알 수 없으므로 공유 팀 모두 제외(excluded["shared_agency_channel"]).
+    판정은 병합 1,054항목 전체(랭킹 밖 팀 포함)에서 한다 — TikTok 공용 URL 과 같은 원칙.
+  · --yt-batch2 로 받은 배치2 결과(신규 141팀 items · 오기 수정 1건 corrections)는 merge_youtube_docs() 가
+    기존 913팀 스냅샷과 합친다(수정 팀 buGG 은 @buGG_ido(404) → @buGG_idol(5,950) 레코드로 교체).
 - Instagram 정제
   · status ok + followers > 0 만 숫자로 쓴다(not_found·private·failed 는 미수집).
   · X 랭킹 팀이 아닌 항목 → 제외(excluded["not_in_ranking"]).
@@ -47,6 +50,7 @@
 사용 예:
     python3 scripts/build_sns_totals.py \
         --yt /workspace/oshiste-youtube-followers/result_python_yt_2026-12-30.json \
+        --yt-batch2 /workspace/oshiste-youtube-followers/result_python_yt_batch2_2026-12-30.json \
         --ig /workspace/work-sns-sum/result_miyu_ig_2026-12-30_v2.json \
         --tt /workspace/oshiste-tiktok-test/result_python_tiktok_2026-12-30.json \
         --tt-batch2 /workspace/oshiste-tiktok-test/result_python_tiktok_batch2_2026-12-30.json --write
@@ -322,23 +326,49 @@ def clean_youtube(yt_doc, members_doc, profiles_doc):
             "url": str(it.get("url") or ""),
         })
 
-    # 소속사 공용 채널 — 같은 channelId 를 2팀 이상이 공유하면 모두 제외.
-    by_channel = defaultdict(list)
+    # 소속사 공용/중복 채널 — 병합 스냅샷 전체(랭킹 밖 팀 포함)에서 같은 channelId 를 2팀 이상이 공유하면
+    # 어느 팀 몫인지 알 수 없으므로(팀 단위 뻥튀기 방지) 랭킹 안 후보를 모두 제외한다.
+    # 예: @atelierpalette_official(Atelier Palette + Sugar Lily·Aether Note·Daisy Noir 4팀),
+    #     @onefull_official(お願い!!フルハウス + 研究生), リリシック学園(+研修生), クモリノチ。(+曇りのち、 중복),
+    #     upupgirlsofficial(3팀), user/spiritwalkerjapan(REBEL REBEL + EVERYTHING IS WONDER), @nagaokatasuku(2팀).
+    all_by_channel = defaultdict(list)
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        cid = str(it.get("channelId") or it.get("url") or "").strip()
+        nm = str(it.get("team") or "").strip()
+        if cid and nm and nm not in all_by_channel[cid]:
+            all_by_channel[cid].append(nm)
+    shared_channel_teams = {cid: names for cid, names in all_by_channel.items() if len(names) > 1}
     for c in candidates:
-        if c["channelId"]:
-            by_channel[c["channelId"]].append(c)
-    shared_ids = {k: v for k, v in by_channel.items() if len(v) > 1}
-    for cid, group in shared_ids.items():
-        for c in group:
+        cid = c["channelId"]
+        if cid in shared_channel_teams:
+            names = shared_channel_teams[cid]
             ex(c["team"], "shared_agency_channel",
                "channel %s '%s' 를 %d팀이 공유: %s" % (
-                   cid, group[0]["channelTitle"], len(group), ", ".join(sorted(g["team"] for g in group))))
+                   cid, c["channelTitle"], len(names), ", ".join(sorted(names))))
 
     values = {}
     for c in candidates:
-        if c["channelId"] in shared_ids:
+        if c["channelId"] in shared_channel_teams:
             continue
         values[c["team"]] = c["subscribers"]
+
+    # 리포트에는 랭킹 안 후보를 하나라도 빼게 한 공용 채널 그룹만 남긴다.
+    shared_report = []
+    for cid, names in all_by_channel.items():
+        if len(names) < 2:
+            continue
+        cands = [c for c in candidates if c["channelId"] == cid]
+        if not cands:
+            continue
+        shared_report.append({
+            "channelId": cid, "channelTitle": cands[0]["channelTitle"],
+            "teams": sorted(names),
+            "in_ranking_teams": sorted(c["team"] for c in cands),
+            "subscribers": cands[0]["subscribers"],
+        })
+    shared_report.sort(key=lambda g: (-(g["subscribers"] or 0), g["channelTitle"] or ""))
 
     report = {
         "meta": _yt_meta(yt_doc),
@@ -346,14 +376,78 @@ def clean_youtube(yt_doc, members_doc, profiles_doc):
         "valid_teams": len(values),
         "excluded_counts": dict(reasons),
         "excluded": excluded,
-        "shared_channels": [
-            {"channelId": cid, "channelTitle": g[0]["channelTitle"],
-             "teams": sorted(x["team"] for x in g), "subscribers": g[0]["subscribers"]}
-            for cid, g in shared_ids.items()
-        ],
+        "shared_channels": shared_report,
+        "shared_channel_rule": ("병합 스냅샷 전체(랭킹 밖·미수집 포함)에서 같은 channelId 를 2팀 이상이 공유하면 "
+                                "랭킹 안 팀도 전부 제외(팀 단위 뻥튀기 방지)"),
         "verified_ok_examples": [k for k in values if k in YT_MISMATCH],
     }
     return values, report
+
+
+def count_yt_status(items):
+    """YouTube 결과 항목 목록 → 상태별 건수(stats)."""
+    st = {"total": len(items), "ok": 0, "hidden": 0, "video_url": 0, "not_found": 0, "failed": 0}
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        s = str(it.get("status") or "").strip().lower()
+        if s in st:
+            st[s] += 1
+    return st
+
+
+def merge_youtube_docs(yt_doc, yt_batch2_doc):
+    """기존 913팀 결과 + 배치2(신규 141팀 · 오기 수정 1건)을 하나의 결과 목록으로 합친다.
+
+    - 배치2 items 는 기존 스냅샷에 없던 신규 팀(겹침 0)이다 그대로 추가한다.
+    - corrections.results 의 팀은 기존 레코드를 새 URL 결과로 교체한다
+      (buGG: @buGG_ido(404) → @buGG_idol 5,950명. 프로필 URL 오타 교정).
+    - 읽어온 값(status·subscribers·channelId)은 그대로 쓰고, 교체 이력만 report 에 남긴다.
+    """
+    base = [it for it in _iter_items(yt_doc) if isinstance(it, dict)]
+    b2 = yt_batch2_doc or {}
+    corr = list(((b2.get("corrections") or {}).get("results") or []))
+    corrected_teams = {str(r.get("team") or "").strip() for r in corr if isinstance(r, dict)}
+    new_teams = [it for it in _iter_items(b2) if isinstance(it, dict)]
+    merged = [it for it in base if str(it.get("team") or "").strip() not in corrected_teams]
+    merged.extend(it for it in new_teams if str(it.get("team") or "").strip() not in corrected_teams)
+    applied = []
+    for r in corr:
+        if not isinstance(r, dict):
+            continue
+        team = str(r.get("team") or "").strip()
+        rec = {
+            "type": "team",
+            "team": team,
+            "category": r.get("category"),
+            "excludeFromRanking": bool(r.get("excludeFromRanking", False)),
+            "url": r.get("new_url"),
+            "channelId": r.get("new_channelId"),
+            "channelTitle": r.get("new_channelTitle"),
+            "subscribers": r.get("new_subscribers"),
+            "subscribersText": r.get("new_subscribersText"),
+            "status": r.get("new_status") or "not_found",
+            "corrected_from": r.get("old_url"),
+            "correction_evidence": r.get("evidence_url"),
+            "targetType": "idol",
+        }
+        merged.append(rec)
+        applied.append({
+            "team": team,
+            "old_url": r.get("old_url"),
+            "new_url": rec["url"],
+            "old_subscribers": r.get("old_subscribers"),
+            "new_subscribers": rec["subscribers"],
+            "status": rec["status"],
+            "evidence_url": r.get("evidence_url"),
+        })
+    info = {
+        "rows": len(merged),
+        "base_rows": len(base),
+        "new_team_rows": len(new_teams),
+        "corrections_applied": len(applied),
+    }
+    return merged, applied, info
 
 
 def clean_instagram(ig_doc, members_doc, profiles_doc):
@@ -642,10 +736,25 @@ def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
 
 
 def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
-          tt_batch2_doc=None):
+          tt_batch2_doc=None, yt_batch2_doc=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
-    yt_values, yt_report = clean_youtube(yt_doc, members_doc, profiles_doc)
+    yt_merged = yt_doc
+    yt_applied = []
+    yt_merge_info = None
+    if yt_batch2_doc is not None:
+        merged_yt_items, yt_applied, yt_merge_info = merge_youtube_docs(yt_doc, yt_batch2_doc)
+        yt_merged = {
+            "platform": "youtube",
+            "collectedAt": yt_batch2_doc.get("collectedAt") or yt_doc.get("collectedAt"),
+            "source": yt_doc.get("source"),
+            "stats": count_yt_status(merged_yt_items),
+            "items": merged_yt_items,
+        }
+    yt_values, yt_report = clean_youtube(yt_merged, members_doc, profiles_doc)
+    if yt_merge_info is not None:
+        yt_report["merge"] = yt_merge_info
+        yt_report["corrections_applied"] = yt_applied
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
     tt_merged = None
     tt_applied = []
@@ -728,6 +837,16 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
     with_ig = sum(1 for r in out_teams if r["instagram"] is not None)
     with_tt = sum(1 for r in out_teams if r["tiktok"] is not None)
     with_both = sum(1 for r in out_teams if r["youtube"] is not None and r["instagram"] is not None)
+    yt_source = {"file": yt_report["meta"].get("file") or source_files.get("youtube") or "result_python_yt_2026-12-30.json",
+                 "collectedAt": yt_report["meta"].get("collectedAt"),
+                 "source": yt_report["meta"].get("source")}
+    if yt_batch2_doc is not None:
+        yt_source["batch2"] = {
+            "file": source_files.get("youtube_batch2") or "result_python_yt_batch2_2026-12-30.json",
+            "collectedAt": yt_batch2_doc.get("collectedAt") or yt_batch2_doc.get("generated_at"),
+            "newTeamRows": (yt_merge_info or {}).get("new_team_rows"),
+            "correctionsApplied": (yt_merge_info or {}).get("corrections_applied"),
+        }
     tt_source = {"status": "uncollected"}
     if tt_report is not None:
         tt_source = {"file": tt_report["meta"].get("file") or source_files.get("tiktok") or "result_python_tiktok_2026-12-30.json",
@@ -754,9 +873,7 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                 "checkedAtLabel": members_doc.get("checkedAtLabel"),
                 "generatedAt": members_doc.get("generatedAt"),
             },
-            "youtube": {"file": yt_report["meta"].get("file") or source_files.get("youtube") or "result_python_yt_2026-12-30.json",
-                        "collectedAt": yt_report["meta"].get("collectedAt"),
-                        "source": yt_report["meta"].get("source")},
+            "youtube": yt_source,
             "instagram": {"file": ig_report["meta"].get("file") or source_files.get("instagram") or "result_miyu_ig_2026-12-30.json",
                           "collectedAt": ig_report["meta"].get("collectedAt"),
                           "source": ig_report["meta"].get("source")},
@@ -800,6 +917,7 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                                 for k, v in TT_MISMATCH.items()},
             "tiktok_video_url_not_profile": ["HyperMelty", "idy", "Lily wonder"],
             "tiktok_shared_url_all_excluded": True,
+            "youtube_shared_channel_all_excluded": True,
         },
         "youtube": yt_report,
         "instagram": ig_report,
@@ -819,6 +937,8 @@ def _read_targets_csv(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="오시스테 SNS 합계 랭킹 데이터 빌더")
     ap.add_argument("--yt", required=True, help="YouTube 결과 JSON 경로")
+    ap.add_argument("--yt-batch2", default=None,
+                    help="YouTube 배치2 결과 JSON(신규 141팀 items + 오기 수정 corrections) — --yt 와 함께 병합")
     ap.add_argument("--ig", required=True, help="Instagram 결과 JSON 경로")
     ap.add_argument("--tt", default=None, help="TikTok 결과 JSON 경로(없으면 TikTok 은 전 팀 미수집)")
     ap.add_argument("--tt-batch2", default=None,
@@ -833,6 +953,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     yt_doc = load_json(args.yt)
+    yt_batch2_doc = load_json(args.yt_batch2) if args.yt_batch2 else None
     ig_doc = load_json(args.ig)
     tt_doc = load_json(args.tt) if args.tt else None
     tt_batch2_doc = load_json(args.tt_batch2) if args.tt_batch2 else None
@@ -840,16 +961,23 @@ def main(argv=None):
     profiles_doc = load_json(args.profiles) if os.path.exists(args.profiles) else {"teams": []}
     tt_targets = _read_targets_csv(args.tt_targets) if tt_doc is not None else None
     source_files = {"youtube": os.path.basename(args.yt), "instagram": os.path.basename(args.ig)}
+    if args.yt_batch2:
+        source_files["youtube_batch2"] = os.path.basename(args.yt_batch2)
     if args.tt:
         source_files["tiktok"] = os.path.basename(args.tt)
     if args.tt_batch2:
         source_files["tiktok_batch2"] = os.path.basename(args.tt_batch2)
     doc, report = build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc,
-                        source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc)
+                        source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc,
+                        yt_batch2_doc=yt_batch2_doc)
     counts = doc["counts"]
     print("teams=%d · youtube=%d · instagram=%d · tiktok=%d · both=%d · badges=%s" % (
         counts["teams"], counts["youtube"], counts["instagram"], counts["tiktok"], counts["youtubeAndInstagram"],
         json.dumps(counts["badges"], ensure_ascii=False, sort_keys=True)))
+    if report["youtube"].get("merge"):
+        print("youtube merge: %s · corrections=%s" % (
+            json.dumps(report["youtube"]["merge"], ensure_ascii=False),
+            json.dumps(report["youtube"].get("corrections_applied", []), ensure_ascii=False)))
     print("youtube excluded: %s" % json.dumps(report["youtube"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
     print("instagram excluded: %s" % json.dumps(report["instagram"]["excluded_counts"], ensure_ascii=False, sort_keys=True))
     if report.get("tiktok") is not None:

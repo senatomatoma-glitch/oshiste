@@ -10,6 +10,7 @@
   · 3종 모두 498→547 · 하나 이상 1,334→1,382.
 - data/targets/* 4파일(summary.json 포함)이 같은 프로필 sha256 기준으로 최신화된다.
 - 과거 스냅샷(data/follower_snapshots/2026-12-28.json · 2026-12-30.json) 무변경.
+- 단, buGG YouTube 링크는 2026-12-30 오기 교정(@buGG_ido 404 → @buGG_idol 5,950)으로 교체됨.
 표준 라이브러리만 쓴다(네트워크 없음).
 """
 import hashlib
@@ -65,7 +66,7 @@ Tohkei	youtube	https://www.youtube.com/@tohkei_info
 UPローチ	tiktok	https://www.tiktok.com/@uproach
 LOOPARADE	youtube	https://www.youtube.com/@looparade_official
 LOOPARADE	tiktok	https://www.tiktok.com/@looparade5
-buGG	youtube	https://www.youtube.com/@buGG_ido
+buGG	youtube	https://www.youtube.com/@buGG_idol
 buGG	tiktok	https://www.tiktok.com/@bugg_idol
 アルテミスの翼	instagram	https://www.instagram.com/wingsofartemis/
 ハニースパイスRe.	tiktok	https://www.tiktok.com/@honeyspice_tiktok

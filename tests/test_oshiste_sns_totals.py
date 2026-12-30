@@ -5,6 +5,7 @@
 
 표준 라이브러리만 쓴다(네트워크·브라우저 없음).
 """
+import csv
 import json
 import re
 import sys
@@ -173,6 +174,7 @@ class BuildSnsTotalsLogicTests(unittest.TestCase):
         shared = report["youtube"]["shared_channels"]
         self.assertEqual(len(shared), 1)
         self.assertEqual(sorted(shared[0]["teams"]), ["Delta", "Epsilon"])
+        self.assertEqual(sorted(shared[0]["in_ranking_teams"]), ["Delta", "Epsilon"])
 
     def test_instagram_guards_status_mismatch_outlier_verified_ok(self):
         doc, report = self.build(
@@ -301,6 +303,69 @@ class BuildSnsTotalsLogicTests(unittest.TestCase):
         self.assertEqual(pt["in_ranking"], ["NewTeam"])
         self.assertEqual(pt["teams"], ["NewTeam"])
 
+    def test_youtube_batch2_merges_new_teams_corrections_and_shared_channel(self):
+        members = {"teams": [team("Alpha", "alpha", "underground", "tokyo", 1000),
+                             team("Beta", "beta", "underground", "tokyo", 2000),
+                             team("Gamma", "gamma", "underground", "osaka", 3000),
+                             team("Delta", "delta", "underground", "tokyo", 4000)]}
+        profiles = {"teams": [{"name": n, "category": "underground"}
+                              for n in ("Alpha", "Beta", "Gamma", "Delta")]}
+        yt = {"platform": "youtube", "collectedAt": "2026-12-30T14:28:29+09:00", "source": "python_public_html",
+              "items": [
+                  {"type": "team", "team": "Alpha", "status": "ok", "subscribers": 5000,
+                   "channelId": "c_alpha", "channelTitle": "Alpha"},
+                  {"type": "team", "team": "Beta", "status": "ok", "subscribers": 7000,
+                   "channelId": "c_beta", "channelTitle": "Beta"},
+                  {"type": "team", "team": "Delta", "status": "not_found", "subscribers": None,
+                   "url": "https://www.youtube.com/@delta_ido", "channelId": None, "channelTitle": None},
+                  {"type": "team", "team": "NotInRanking", "status": "ok", "subscribers": 99,
+                   "channelId": "c_nir", "channelTitle": "NIR"},
+              ]}
+        yt2 = {"platform": "youtube", "collectedAt": "2026-12-30T21:31:21+09:00", "source": "python_public_html",
+               "items": [
+                   {"type": "team", "team": "Gamma", "status": "ok", "subscribers": 9000,
+                    "channelId": "c_gamma", "channelTitle": "Gamma"},
+                   # 랭킹 밖 신규 팀이 기존 랭킹 팀 Alpha 와 같은 공용 채널을 쓴다 → Alpha 도 제외(뻥튀기 방지)
+                   {"type": "team", "team": "OutOfRank", "status": "ok", "subscribers": 4500,
+                    "channelId": "c_alpha", "channelTitle": "Alpha"},
+               ],
+               "corrections": {"results": [{
+                   "team": "Delta", "category": "underground",
+                   "old_url": "https://www.youtube.com/@delta_ido", "old_status": "not_found", "old_subscribers": None,
+                   "new_url": "https://www.youtube.com/@delta_idol", "new_channelId": "c_delta",
+                   "new_channelTitle": "Delta", "new_status": "ok", "new_subscribers": 5950,
+                   "new_subscribersText": "5,950人", "evidence_url": "https://www.youtube.com/@delta_idol",
+               }]}}
+        doc, report = sns.build(
+            yt, {"items": []}, {"platform": "tiktok", "results": []}, members, profiles,
+            source_files={"youtube": "result_python_yt_2026-12-30.json",
+                          "youtube_batch2": "result_python_yt_batch2_2026-12-30.json"},
+            yt_batch2_doc=yt2)
+        teams = {t["name"]: t for t in doc["teams"]}
+        # 오기 수정 — 404 였던 @delta_ido 대신 @delta_idol 5,950 이 들어간다
+        self.assertEqual(teams["Delta"]["youtube"], 5950)
+        self.assertEqual(teams["Delta"]["badge"], "X+YT")
+        self.assertEqual(teams["Beta"]["youtube"], 7000)
+        # 배치2 신규 팀도 합쳐진다
+        self.assertEqual(teams["Gamma"]["youtube"], 9000)
+        # 병합 스냅샷 전체에서 공용 채널(랭킹 밖 팀 포함)을 공유하면 랭킹 팀도 제외
+        self.assertIsNone(teams["Alpha"]["youtube"])
+        yt_report = report["youtube"]
+        self.assertEqual(yt_report["total_items"], 6)
+        self.assertEqual(yt_report["valid_teams"], 3)
+        self.assertEqual(yt_report["excluded_counts"], {"shared_agency_channel": 1, "not_in_ranking": 2})
+        self.assertEqual(yt_report["merge"], {"rows": 6, "base_rows": 4, "new_team_rows": 2, "corrections_applied": 1})
+        self.assertEqual(yt_report["corrections_applied"][0]["team"], "Delta")
+        self.assertEqual(yt_report["corrections_applied"][0]["new_url"], "https://www.youtube.com/@delta_idol")
+        self.assertEqual(yt_report["corrections_applied"][0]["new_subscribers"], 5950)
+        self.assertEqual(len(yt_report["shared_channels"]), 1)
+        self.assertEqual(sorted(yt_report["shared_channels"][0]["teams"]), ["Alpha", "OutOfRank"])
+        self.assertEqual(yt_report["shared_channels"][0]["in_ranking_teams"], ["Alpha"])
+        self.assertEqual(doc["counts"]["youtube"], 3)
+        self.assertEqual(doc["sources"]["youtube"]["collectedAt"], "2026-12-30T21:31:21+09:00")
+        self.assertEqual(doc["sources"]["youtube"]["batch2"]["newTeamRows"], 2)
+        self.assertEqual(doc["sources"]["youtube"]["batch2"]["correctionsApplied"], 1)
+
     def test_tiktok_batch2_merges_new_teams_and_corrections(self):
         members = {"teams": [team("乃木坂46", "nogizaka46", "major", "tokyo", 383166),
                              team("Alpha", "alpha", "underground", "tokyo", 1000),
@@ -372,7 +437,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["tiktok"]["batch2"]["newTeamRows"], 64)
         self.assertEqual(doc["sources"]["tiktok"]["batch2"]["correctionsApplied"], 13)
         self.assertEqual(doc["sources"]["instagram"]["collectedAt"], "2026-12-30T20:45:29+09:00")
-        self.assertEqual(doc["sources"]["youtube"]["collectedAt"], "2026-12-30T14:28:29+09:00")
+        self.assertEqual(doc["sources"]["youtube"]["collectedAt"], "2026-12-30T21:31:21+09:00")
+        self.assertEqual(doc["sources"]["youtube"]["batch2"]["file"], "result_python_yt_batch2_2026-12-30.json")
+        self.assertEqual(doc["sources"]["youtube"]["batch2"]["newTeamRows"], 141)
+        self.assertEqual(doc["sources"]["youtube"]["batch2"]["correctionsApplied"], 1)
         # X 랭킹의 모든 그룹(1,390팀)이 SNS 합계에도 있다 — X 가 항상 들어간다
         self.assertEqual(len(self.teams), len(self.followers["teams"]))
         self.assertEqual(doc["counts"]["teams"], len(self.teams))
@@ -383,14 +451,15 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(sum(doc["counts"]["badges"].values()), len(self.teams))
         self.assertEqual(set(doc["counts"]["badges"]), {
             "X", "X+IG", "X+IG+TT", "X+TT", "X+YT", "X+YT+IG", "X+YT+IG+TT", "X+YT+TT"})
-        # 2026-12-30 실측 커버리지 (YT 913항목·IG 955항목 최신본·TikTok 831+배치2 64 = 895항목)
-        self.assertEqual(doc["counts"]["youtube"], 697)
+        # 2026-12-30 실측 커버리지 (YT 913+배치2 141=1,054항목·IG 955항목 최신본·TikTok 831+배치2 64 = 895항목)
+        self.assertEqual(doc["counts"]["youtube"], 748)
         self.assertEqual(doc["counts"]["instagram"], 657)
         self.assertEqual(doc["counts"]["tiktok"], 632)
-        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 449)
+        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 478)
         self.assertEqual(doc["counts"]["badges"], {
-            "X": 401, "X+IG": 101, "X+IG+TT": 107, "X+TT": 84,
-            "X+YT": 127, "X+YT+IG": 129, "X+YT+IG+TT": 320, "X+YT+TT": 121})
+            "X": 387, "X+IG": 96, "X+IG+TT": 83, "X+TT": 76,
+            "X+YT": 141, "X+YT+IG": 134, "X+YT+IG+TT": 344, "X+YT+TT": 129})
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1390 - 748)
         self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1390 - 632)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
@@ -465,9 +534,22 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(self.by_name["MAGICAL SPEC"]["tiktok"], 113498)
         self.assertEqual(self.by_name["INUWASI"]["tiktok"], 9784)
         self.assertEqual(self.by_name["カラフルスクリーム"]["tiktok"], 10547)
-        # Verified OK — Red Radiance(공식 210만) · 愛探眼影(유키나 프로젝트)는 유지
+        # Verified OK — Red Radiance(공식 210만 + YT 26,400 배치2) · 愛探眼影(유키나 프로젝트)는 유지
         rr = self.by_name["Red Radiance"]
-        self.assertEqual((rr["tiktok"], rr["badge"]), (2148437, "X+IG+TT"))
+        self.assertEqual((rr["tiktok"], rr["youtube"], rr["badge"]), (2148437, 26400, "X+YT+IG+TT"))
+        # 배치2 신규 유효 56팀 — 큰 값 예: BAD IVY 427,000 · XP!A 88,200 · buGG 5,950(오기 @buGG_ido → @buGG_idol 교정)
+        self.assertEqual(self.by_name["BAD IVY"]["youtube"], 427000)
+        self.assertEqual(self.by_name["XP!A"]["youtube"], 88200)
+        self.assertEqual(self.by_name["buGG"]["youtube"], 5950)
+        self.assertEqual(self.by_name["buGG"]["badge"], "X+YT+TT")
+        # 배치2 공용/중복 채널 7그룹(팀 뻥튀기 방지) — 랭킹 팀은 YT 미수집으로 빠진다
+        for name in ("Atelier Palette", "お願い!!フルハウス", "リリシック学園", "クモリノチ。",
+                     "REBEL REBEL", "EVERYTHING IS WONDER", "アップアップガールズ（プロレス）",
+                     "アップアップガールズ(仮)", "アップアップガールズ（２）"):
+            self.assertIsNone(self.by_name[name]["youtube"], name)
+        # X 랭킹(1,390팀) 밖 대형 팀은 SNS 합계 행에 넣지 않는다 (M!LK·King & Prince·BE:FIRST·櫻坂46 등)
+        for name in ("M!LK", "King & Prince", "BE:FIRST", "사쿠라자카46 (櫻坂46)", "ILLIT", "BINI"):
+            self.assertNotIn(name, self.by_name, name)
         aisagasu = self.by_name["愛探眼影"]
         self.assertEqual((aisagasu["instagram"], aisagasu["youtube"], aisagasu["tiktok"]),
                          (739917, 114000, 495606))
@@ -492,8 +574,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         yt = self.report["youtube"]
         ig = self.report["instagram"]
         tt = self.report["tiktok"]
-        self.assertEqual(yt["total_items"], 913)
-        self.assertEqual(yt["valid_teams"], 697)
+        self.assertEqual(yt["total_items"], 1054)
+        self.assertEqual(yt["valid_teams"], 748)
         self.assertEqual(ig["total_items"], 955)
         self.assertEqual(ig["valid_teams"], 657)
         self.assertEqual(tt["total_items"], 895)
@@ -507,13 +589,27 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("mismatch_private_account"), 1)
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
-        self.assertEqual(len(yt["shared_channels"]), 14)
-        self.assertEqual(sum(len(g["teams"]) for g in yt["shared_channels"]), 33)
-        self.assertEqual(yc.get("shared_agency_channel"), 33)
-        # 공용 채널 팀들은 youtube 가 전부 null
+        self.assertEqual(yc.get("kpop_guard"), 20)
+        self.assertEqual(yc.get("not_in_ranking"), 209)
+        # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
+        self.assertEqual(len(yt["shared_channels"]), 19)
+        self.assertEqual(sum(len(g["in_ranking_teams"]) for g in yt["shared_channels"]), 40)
+        self.assertEqual(yc.get("shared_agency_channel"), 40)
+        # 공용 채널로 빠진 랭킹 팀들은 youtube 가 전부 null
         for g in yt["shared_channels"]:
-            for name in g["teams"]:
+            for name in g["in_ranking_teams"]:
                 self.assertIsNone(self.by_name[name]["youtube"], name)
+        # 배치2 병합·오기 수정 기록 — buGG @buGG_ido(404) → @buGG_idol 5,950
+        self.assertEqual(yt["merge"], {"rows": 1054, "base_rows": 913, "new_team_rows": 141, "corrections_applied": 1})
+        self.assertEqual(yt["corrections_applied"][0]["team"], "buGG")
+        self.assertEqual(yt["corrections_applied"][0]["new_url"], "https://www.youtube.com/@buGG_idol")
+        self.assertEqual(yt["corrections_applied"][0]["new_subscribers"], 5950)
+        self.assertEqual(yt["meta"]["stats"], {"total": 1054, "ok": 1027, "hidden": 7, "video_url": 3,
+                                                "not_found": 17, "failed": 0})
+        shared_teams = {e["team"] for e in yt["excluded"] if e["reason"] == "shared_agency_channel"}
+        for name in ("Atelier Palette", "お願い!!フルハウス", "リリシック学園", "クモリノチ。",
+                     "REBEL REBEL", "EVERYTHING IS WONDER", "アップアップガールズ（プロレス）"):
+            self.assertIn(name, shared_teams)
         # ウルトラ·CUTIE STREET 오매칭 기록
         excluded = {(e["team"], e["reason"]) for e in yt["excluded"]}
         self.assertIn(("ウルトラめっちゃ凄く良いグループ", "mismatch_official_channel"), excluded)
@@ -567,6 +663,54 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(sum(yc.values()) + yt["valid_teams"], yt["total_items"])
         self.assertEqual(sum(ic.values()) + ig["valid_teams"], ig["total_items"])
         self.assertEqual(sum(tc.values()) + tt["valid_teams"], tt["total_items"])
+
+
+class SnsProfileHandleCorrectionTests(unittest.TestCase):
+    """TikTok 구 핸들 12건 + buGG YouTube 오타 1건 — 프로필 원본·대상 CSV 교정(2026-12-30)."""
+
+    TT_EXPECTED = {
+        "乃木坂46": "https://www.tiktok.com/@nogizaka46_official",
+        "CUTIE STREET": "https://www.tiktok.com/@cutie_street",
+        "HKT48": "https://www.tiktok.com/@hkt48official",
+        "hakanai": "https://www.tiktok.com/@hakanaistory",
+        "彩星夏海": "https://www.tiktok.com/@natsumi_tss_v",
+        "ジエメイ": "https://www.tiktok.com/@jiemei.idol",
+        "STAiNY": "https://www.tiktok.com/@stainy_official7",
+        "フューチャーサイダー": "https://www.tiktok.com/@chaider_info_",
+        "Sophià la Mode": "https://www.tiktok.com/@sophi.la.mode",
+        "むーぷり": "https://www.tiktok.com/@mupuri_official_2",
+        "にちようびのきしかいせい": "https://www.tiktok.com/@uchinoko_kawaii_h2",
+        "Poupée²": "https://www.tiktok.com/@poupee2_official",
+        "チルミチル": "https://www.tiktok.com/@chiru_mi_chiru",  # 동일 핸들(209002 열람 제한)
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.profiles = json.loads(read("data/idol_team_profiles.json"))
+        cls.by_name = {t["name"]: t for t in cls.profiles["teams"]}
+        with open(ROOT / "data" / "targets" / "tiktok_targets.csv", encoding="utf-8-sig", newline="") as fh:
+            cls.targets = {r["team"]: r for r in csv.DictReader(fh)}
+
+    def test_tiktok_profile_links_use_official_handles(self):
+        self.assertEqual(len(self.TT_EXPECTED), 13)
+        for name, url in self.TT_EXPECTED.items():
+            links = self.by_name[name].get("links") or {}
+            self.assertEqual(links.get("tiktok"), url, name)
+
+    def test_bugg_youtube_typo_fixed_in_profile(self):
+        links = self.by_name["buGG"]["links"]
+        self.assertEqual(links["youtube"], "https://www.youtube.com/@buGG_idol")
+        self.assertNotIn("@buGG_ido\"", read("data/idol_team_profiles.json"))
+
+    def test_tiktok_targets_csv_follows_profile(self):
+        for name, url in self.TT_EXPECTED.items():
+            self.assertEqual(self.targets[name]["tiktok_url"], url, name)
+        csv_text = read("data/targets/tiktok_targets.csv")
+        for old in ("@nogizaka46,", "@nogizaka46\n", "@cutie_street_,", "@hkt48_official_", "@pp2_official",
+                    "@hakanai_story", "@sundayrevival_", "@mupuri_official,", "@jiemei_idol",
+                    "@stainy_official,", "@natsumi_tss,", "@chaider_info,", "@sophia_la_mode"):
+            self.assertNotIn(old, csv_text, old)
+        self.assertEqual(len(self.targets), 895)
 
 
 class SnsRankingPageTests(unittest.TestCase):

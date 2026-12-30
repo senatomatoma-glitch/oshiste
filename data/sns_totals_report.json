@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T20:59:30+09:00",
+ "generatedAt": "2026-12-30T21:42:03+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -104,37 +104,38 @@
    "idy",
    "Lily wonder"
   ],
-  "tiktok_shared_url_all_excluded": true
+  "tiktok_shared_url_all_excluded": true,
+  "youtube_shared_channel_all_excluded": true
  },
  "youtube": {
   "meta": {
    "file": "result_python_yt_2026-12-30.json",
    "platform": "youtube",
-   "collectedAt": "2026-12-30T14:28:29+09:00",
+   "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 913,
-    "ok": 886,
+    "total": 1054,
+    "ok": 1027,
     "hidden": 7,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 913,
-  "valid_teams": 697,
+  "total_items": 1054,
+  "valid_teams": 748,
   "excluded_counts": {
-   "not_in_ranking": 129,
+   "not_in_ranking": 209,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 6,
-   "kpop_guard": 17,
+   "kpop_guard": 20,
    "mismatch_other_group": 1,
    "status_video_url": 3,
    "kpop_channel_mismatch": 1,
    "mismatch_private_account": 1,
    "mismatch_official_channel": 1,
-   "shared_agency_channel": 33
+   "shared_agency_channel": 40
   },
   "excluded": [
    {
@@ -1053,12 +1054,422 @@
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "LuvHz",
-    "reason": "shared_agency_channel",
-    "detail": "channel UC-iPpMx4k0U_CGfRRw7cPGw '【アイドル事務所 Neon Sign】' 를 2팀이 공유: LuvHz, ハウツー世界征服"
+    "team": "사쿠라자카46 (櫻坂46)",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
-    "team": "ハウツー世界征服",
+    "team": "文坂なの",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "QunQun",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ヤギヌマメイ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "絵恋ちゃん",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "月森楓",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "愛原まな",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "おねがい!!フルハウス研究生",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "MeMeQ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "TJP",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "なんちゃらアイドル",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Melo＊Traum",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Aurora",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Cotton Candy",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "BAGUUU！",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Zavage",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "IVYJCT",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "原宿YANKEEZ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ON FLEEK",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "kolme",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ジグソウ",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
+   },
+   {
+    "team": "ミスイ",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
+   },
+   {
+    "team": "三品瑠香",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "BE:FIRST",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "King & Prince",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ももいろクローバーZ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "永井絵梨沙(Rhyz Beat)",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Kaho",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Whimey",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ジョナゴールド",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "月丘つかさ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "木之宮有香",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "雷都少女",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "アンジュルム(ex.スマイレージ)",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "モーニング娘。'27",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "リリシック学園研修生",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Kis-My-Ft2",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "STARGLOW",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "木村海斗",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "19Si.",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Mashiro Yukiya",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "安城夢那",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "月とソーダ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Aぇ! group",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Hey! Say! JUMP",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ILLIT",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Lienel",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "DIALOGUE＋",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "BINI",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "M!LK",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "DXTEEN",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "天女神樂",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "滄茫RESONICA",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "夏焼雅",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "市川美織",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "高柳明音",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "悪女時代",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Zinnia",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "X3NA",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "R.I.P.研究所",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "esola",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "you/17",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "カンロヂ//COOL",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "寿々木はるか",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Sugar Lily",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Aether Note",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Daisy Noir",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "WinkU",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "あまたてみこ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "相沢瞳",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "姫野リオ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ROIROM",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "VIBY",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "星空パレット (関西学院大学)",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "夏目坂46(ユニドル)",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "わがなま",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "曇りのち、",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "ベイビーウルフ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "BISCODE",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Hug Blue Gau",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "S.B.Q.アイドル部",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "マドロミ・サイドエフェクト",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "B/JeweL",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "LuvHz",
     "reason": "shared_agency_channel",
     "detail": "channel UC-iPpMx4k0U_CGfRRw7cPGw '【アイドル事務所 Neon Sign】' 를 2팀이 공유: LuvHz, ハウツー世界征服"
    },
@@ -1068,24 +1479,14 @@
     "detail": "channel UCnonqmCT7xPYqssTNhoEa3A 'FreeK Channel' 를 3팀이 공유: Falench., KATA☆CHU, アイテムはてるてるのみ"
    },
    {
-    "team": "Falench.",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCnonqmCT7xPYqssTNhoEa3A 'FreeK Channel' 를 3팀이 공유: Falench., KATA☆CHU, アイテムはてるてるのみ"
-   },
-   {
-    "team": "KATA☆CHU",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCnonqmCT7xPYqssTNhoEa3A 'FreeK Channel' 를 3팀이 공유: Falench., KATA☆CHU, アイテムはてるてるのみ"
-   },
-   {
     "team": "XILUX",
     "reason": "shared_agency_channel",
     "detail": "channel UC9I8shvyt-vf12vY-0a6-jw 'O-VER-KiLL公式Channel' 를 2팀이 공유: O-VER-KiLL, XILUX"
    },
    {
-    "team": "O-VER-KiLL",
+    "team": "お願い!!フルハウス",
     "reason": "shared_agency_channel",
-    "detail": "channel UC9I8shvyt-vf12vY-0a6-jw 'O-VER-KiLL公式Channel' 를 2팀이 공유: O-VER-KiLL, XILUX"
+    "detail": "channel UCZBxCtFBRn14Tgg_-teybfg 'お願い!!フルハウス' 를 2팀이 공유: おねがい!!フルハウス研究生, お願い!!フルハウス"
    },
    {
     "team": "カイジューバイミー",
@@ -1093,9 +1494,14 @@
     "detail": "channel UCM4gD8lgfFXotu203ZnmbNQ 'I LOVE YOU ENTERTAINMENT MUSIC' 를 2팀이 공유: カイジューバイミー, スパンコールグッドタイムズ"
    },
    {
-    "team": "スパンコールグッドタイムズ",
+    "team": "REBEL REBEL",
     "reason": "shared_agency_channel",
-    "detail": "channel UCM4gD8lgfFXotu203ZnmbNQ 'I LOVE YOU ENTERTAINMENT MUSIC' 를 2팀이 공유: カイジューバイミー, スパンコールグッドタイムズ"
+    "detail": "channel UC0Mj8KKYbTYoEKpdS_LiXxw 'Spiritwalker Production' 를 2팀이 공유: EVERYTHING IS WONDER, REBEL REBEL"
+   },
+   {
+    "team": "リリシック学園",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCJHSxAm3RUMAgBkg76QzpaA 'リリシック学園' 를 2팀이 공유: リリシック学園, リリシック学園研修生"
    },
    {
     "team": "BANZAI JAPAN",
@@ -1103,9 +1509,9 @@
     "detail": "channel UCJ7e0mun3K8UBEgGQyHwPmA 'Cospanic Entertainment' 를 2팀이 공유: BANZAI JAPAN, いつだって青い春。"
    },
    {
-    "team": "いつだって青い春。",
+    "team": "Falench.",
     "reason": "shared_agency_channel",
-    "detail": "channel UCJ7e0mun3K8UBEgGQyHwPmA 'Cospanic Entertainment' 를 2팀이 공유: BANZAI JAPAN, いつだって青い春。"
+    "detail": "channel UCnonqmCT7xPYqssTNhoEa3A 'FreeK Channel' 를 3팀이 공유: Falench., KATA☆CHU, アイテムはてるてるのみ"
    },
    {
     "team": "PRSMIN",
@@ -1123,19 +1529,24 @@
     "detail": "channel UC3iBDkS94HJ3DOHxxG6Svkg 'Wicky.Records' 를 2팀이 공유: I'mew（あいみゅう）, kimikara（きみから)"
    },
    {
-    "team": "I'mew（あいみゅう）",
+    "team": "いつだって青い春。",
     "reason": "shared_agency_channel",
-    "detail": "channel UC3iBDkS94HJ3DOHxxG6Svkg 'Wicky.Records' 를 2팀이 공유: I'mew（あいみゅう）, kimikara（きみから)"
+    "detail": "channel UCJ7e0mun3K8UBEgGQyHwPmA 'Cospanic Entertainment' 를 2팀이 공유: BANZAI JAPAN, いつだって青い春。"
    },
    {
     "team": "アップアップガールズ（２）",
     "reason": "shared_agency_channel",
-    "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 2팀이 공유: アップアップガールズ(仮), アップアップガールズ（２）"
+    "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 3팀이 공유: アップアップガールズ(仮), アップアップガールズ（プロレス）, アップアップガールズ（２）"
    },
    {
-    "team": "アップアップガールズ(仮)",
+    "team": "スパンコールグッドタイムズ",
     "reason": "shared_agency_channel",
-    "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 2팀이 공유: アップアップガールズ(仮), アップアップガールズ（２）"
+    "detail": "channel UCM4gD8lgfFXotu203ZnmbNQ 'I LOVE YOU ENTERTAINMENT MUSIC' 를 2팀이 공유: カイジューバイミー, スパンコールグッドタイムズ"
+   },
+   {
+    "team": "ハウツー世界征服",
+    "reason": "shared_agency_channel",
+    "detail": "channel UC-iPpMx4k0U_CGfRRw7cPGw '【アイドル事務所 Neon Sign】' 를 2팀이 공유: LuvHz, ハウツー世界征服"
    },
    {
     "team": "Lonely²＜3",
@@ -1143,9 +1554,9 @@
     "detail": "channel UCIhq6Gmv1dZQm1h5xhA7z3w '【公式】スマートオブジェクト.' 를 2팀이 공유: Lonely²＜3, スマートオブジェクト"
    },
    {
-    "team": "スマートオブジェクト",
+    "team": "クモリノチ。",
     "reason": "shared_agency_channel",
-    "detail": "channel UCIhq6Gmv1dZQm1h5xhA7z3w '【公式】スマートオブジェクト.' 를 2팀이 공유: Lonely²＜3, スマートオブジェクト"
+    "detail": "channel UCerO3k7VOaqXcINVcdzKnFQ 'クモリノチ。' 를 2팀이 공유: クモリノチ。, 曇りのち、"
    },
    {
     "team": "READY TO KISS",
@@ -1163,17 +1574,12 @@
     "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
    },
    {
+    "team": "I'mew（あいみゅう）",
+    "reason": "shared_agency_channel",
+    "detail": "channel UC3iBDkS94HJ3DOHxxG6Svkg 'Wicky.Records' 를 2팀이 공유: I'mew（あいみゅう）, kimikara（きみから)"
+   },
+   {
     "team": "Next☆Rico",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
-   },
-   {
-    "team": "純情のアフィリア",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
-   },
-   {
-    "team": "エラバレシ",
     "reason": "shared_agency_channel",
     "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
    },
@@ -1181,6 +1587,66 @@
     "team": "Piko Rabbit",
     "reason": "shared_agency_channel",
     "detail": "channel UCRP01_pSKH_Epo0oucirmCQ 'DIANNAプロジェクト' 를 3팀이 공유: PRECODE, Piko Rabbit, idy"
+   },
+   {
+    "team": "愛乙女★DOLL",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
+   },
+   {
+    "team": "純情のアフィリア",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
+   },
+   {
+    "team": "アップアップガールズ(仮)",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 3팀이 공유: アップアップガールズ(仮), アップアップガールズ（プロレス）, アップアップガールズ（２）"
+   },
+   {
+    "team": "O-VER-KiLL",
+    "reason": "shared_agency_channel",
+    "detail": "channel UC9I8shvyt-vf12vY-0a6-jw 'O-VER-KiLL公式Channel' 를 2팀이 공유: O-VER-KiLL, XILUX"
+   },
+   {
+    "team": "スマートオブジェクト",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCIhq6Gmv1dZQm1h5xhA7z3w '【公式】スマートオブジェクト.' 를 2팀이 공유: Lonely²＜3, スマートオブジェクト"
+   },
+   {
+    "team": "Atelier Palette",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCybYW9BJMbnTZPu5hBWhI5w 'Atelier Palette公式' 를 4팀이 공유: Aether Note, Atelier Palette, Daisy Noir, Sugar Lily"
+   },
+   {
+    "team": "Gran☆Ciel",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
+   },
+   {
+    "team": "CODE:XIII",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCMCbvuvZWYZVHrgA6auw-fA 'サークルライチ' 를 2팀이 공유: CODE:XIII, サークルライチ塾生三期"
+   },
+   {
+    "team": "KATA☆CHU",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCnonqmCT7xPYqssTNhoEa3A 'FreeK Channel' 를 3팀이 공유: Falench., KATA☆CHU, アイテムはてるてるのみ"
+   },
+   {
+    "team": "エラバレシ",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCB4-4KuMwH0Q6NjLokOYjcg 'Stand-Up!Records' 를 4팀이 공유: Baby'z Breath, Next☆Rico, エラバレシ, 純情のアフィリア"
+   },
+   {
+    "team": "Jewel☆Garden-Sprout!!",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
+   },
+   {
+    "team": "サークルライチ塾生三期",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCMCbvuvZWYZVHrgA6auw-fA 'サークルライチ' 를 2팀이 공유: CODE:XIII, サークルライチ塾生三期"
    },
    {
     "team": "idy",
@@ -1193,122 +1659,31 @@
     "detail": "channel UCRP01_pSKH_Epo0oucirmCQ 'DIANNAプロジェクト' 를 3팀이 공유: PRECODE, Piko Rabbit, idy"
    },
    {
-    "team": "愛乙女★DOLL",
+    "team": "EVERYTHING IS WONDER",
     "reason": "shared_agency_channel",
-    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
+    "detail": "channel UC0Mj8KKYbTYoEKpdS_LiXxw 'Spiritwalker Production' 를 2팀이 공유: EVERYTHING IS WONDER, REBEL REBEL"
    },
    {
-    "team": "Gran☆Ciel",
+    "team": "アップアップガールズ（プロレス）",
     "reason": "shared_agency_channel",
-    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
-   },
-   {
-    "team": "Jewel☆Garden-Sprout!!",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCF_5i7qgHQmLr4BB2JWBNfw 'ArcJewel Channel' 를 3팀이 공유: Gran☆Ciel, Jewel☆Garden-Sprout!!, 愛乙女★DOLL"
-   },
-   {
-    "team": "CODE:XIII",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCMCbvuvZWYZVHrgA6auw-fA 'サークルライチ' 를 2팀이 공유: CODE:XIII, サークルライチ塾生三期"
-   },
-   {
-    "team": "サークルライチ塾生三期",
-    "reason": "shared_agency_channel",
-    "detail": "channel UCMCbvuvZWYZVHrgA6auw-fA 'サークルライチ' 를 2팀이 공유: CODE:XIII, サークルライチ塾生三期"
+    "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 3팀이 공유: アップアップガールズ(仮), アップアップガールズ（プロレス）, アップアップガールズ（２）"
    }
   ],
   "shared_channels": [
-   {
-    "channelId": "UC-iPpMx4k0U_CGfRRw7cPGw",
-    "channelTitle": "【アイドル事務所 Neon Sign】",
-    "teams": [
-     "LuvHz",
-     "ハウツー世界征服"
-    ],
-    "subscribers": 1540
-   },
-   {
-    "channelId": "UCnonqmCT7xPYqssTNhoEa3A",
-    "channelTitle": "FreeK Channel",
-    "teams": [
-     "Falench.",
-     "KATA☆CHU",
-     "アイテムはてるてるのみ"
-    ],
-    "subscribers": 17600
-   },
-   {
-    "channelId": "UC9I8shvyt-vf12vY-0a6-jw",
-    "channelTitle": "O-VER-KiLL公式Channel",
-    "teams": [
-     "O-VER-KiLL",
-     "XILUX"
-    ],
-    "subscribers": 5200
-   },
-   {
-    "channelId": "UCM4gD8lgfFXotu203ZnmbNQ",
-    "channelTitle": "I LOVE YOU ENTERTAINMENT MUSIC",
-    "teams": [
-     "カイジューバイミー",
-     "スパンコールグッドタイムズ"
-    ],
-    "subscribers": 3240
-   },
-   {
-    "channelId": "UCJ7e0mun3K8UBEgGQyHwPmA",
-    "channelTitle": "Cospanic Entertainment",
-    "teams": [
-     "BANZAI JAPAN",
-     "いつだって青い春。"
-    ],
-    "subscribers": 4480
-   },
-   {
-    "channelId": "UCY1S3_zeniLZfRNrCMaE2Dg",
-    "channelTitle": "ANTVOX Official",
-    "teams": [
-     "PRSMIN",
-     "YOLOZ"
-    ],
-    "subscribers": 12800
-   },
-   {
-    "channelId": "UC3iBDkS94HJ3DOHxxG6Svkg",
-    "channelTitle": "Wicky.Records",
-    "teams": [
-     "I'mew（あいみゅう）",
-     "kimikara（きみから)"
-    ],
-    "subscribers": 2030
-   },
    {
     "channelId": "UCfVA-R7NDd1QCuCtvWEusqQ",
     "channelTitle": "upupgirlsofficial",
     "teams": [
      "アップアップガールズ(仮)",
+     "アップアップガールズ（プロレス）",
+     "アップアップガールズ（２）"
+    ],
+    "in_ranking_teams": [
+     "アップアップガールズ(仮)",
+     "アップアップガールズ（プロレス）",
      "アップアップガールズ（２）"
     ],
     "subscribers": 44900
-   },
-   {
-    "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
-    "channelTitle": "【公式】スマートオブジェクト.",
-    "teams": [
-     "Lonely²＜3",
-     "スマートオブジェクト"
-    ],
-    "subscribers": 2000
-   },
-   {
-    "channelId": "UCHgDtHm_I92FYC379jMAl1Q",
-    "channelTitle": "I-GETチャンネル",
-    "teams": [
-     "READY TO KISS",
-     "SAY-LA"
-    ],
-    "subscribers": 3260
    },
    {
     "channelId": "UCB4-4KuMwH0Q6NjLokOYjcg",
@@ -1319,17 +1694,41 @@
      "エラバレシ",
      "純情のアフィリア"
     ],
+    "in_ranking_teams": [
+     "Baby'z Breath",
+     "Next☆Rico",
+     "エラバレシ",
+     "純情のアフィリア"
+    ],
     "subscribers": 19400
    },
    {
-    "channelId": "UCRP01_pSKH_Epo0oucirmCQ",
-    "channelTitle": "DIANNAプロジェクト",
+    "channelId": "UCnonqmCT7xPYqssTNhoEa3A",
+    "channelTitle": "FreeK Channel",
     "teams": [
-     "PRECODE",
-     "Piko Rabbit",
-     "idy"
+     "Falench.",
+     "KATA☆CHU",
+     "アイテムはてるてるのみ"
     ],
-    "subscribers": 2960
+    "in_ranking_teams": [
+     "Falench.",
+     "KATA☆CHU",
+     "アイテムはてるてるのみ"
+    ],
+    "subscribers": 17600
+   },
+   {
+    "channelId": "UCY1S3_zeniLZfRNrCMaE2Dg",
+    "channelTitle": "ANTVOX Official",
+    "teams": [
+     "PRSMIN",
+     "YOLOZ"
+    ],
+    "in_ranking_teams": [
+     "PRSMIN",
+     "YOLOZ"
+    ],
+    "subscribers": 12800
    },
    {
     "channelId": "UCF_5i7qgHQmLr4BB2JWBNfw",
@@ -1339,7 +1738,167 @@
      "Jewel☆Garden-Sprout!!",
      "愛乙女★DOLL"
     ],
+    "in_ranking_teams": [
+     "Gran☆Ciel",
+     "Jewel☆Garden-Sprout!!",
+     "愛乙女★DOLL"
+    ],
     "subscribers": 9360
+   },
+   {
+    "channelId": "UC9I8shvyt-vf12vY-0a6-jw",
+    "channelTitle": "O-VER-KiLL公式Channel",
+    "teams": [
+     "O-VER-KiLL",
+     "XILUX"
+    ],
+    "in_ranking_teams": [
+     "O-VER-KiLL",
+     "XILUX"
+    ],
+    "subscribers": 5200
+   },
+   {
+    "channelId": "UCJ7e0mun3K8UBEgGQyHwPmA",
+    "channelTitle": "Cospanic Entertainment",
+    "teams": [
+     "BANZAI JAPAN",
+     "いつだって青い春。"
+    ],
+    "in_ranking_teams": [
+     "BANZAI JAPAN",
+     "いつだって青い春。"
+    ],
+    "subscribers": 4480
+   },
+   {
+    "channelId": "UCHgDtHm_I92FYC379jMAl1Q",
+    "channelTitle": "I-GETチャンネル",
+    "teams": [
+     "READY TO KISS",
+     "SAY-LA"
+    ],
+    "in_ranking_teams": [
+     "READY TO KISS",
+     "SAY-LA"
+    ],
+    "subscribers": 3260
+   },
+   {
+    "channelId": "UCM4gD8lgfFXotu203ZnmbNQ",
+    "channelTitle": "I LOVE YOU ENTERTAINMENT MUSIC",
+    "teams": [
+     "カイジューバイミー",
+     "スパンコールグッドタイムズ"
+    ],
+    "in_ranking_teams": [
+     "カイジューバイミー",
+     "スパンコールグッドタイムズ"
+    ],
+    "subscribers": 3240
+   },
+   {
+    "channelId": "UCRP01_pSKH_Epo0oucirmCQ",
+    "channelTitle": "DIANNAプロジェクト",
+    "teams": [
+     "PRECODE",
+     "Piko Rabbit",
+     "idy"
+    ],
+    "in_ranking_teams": [
+     "PRECODE",
+     "Piko Rabbit",
+     "idy"
+    ],
+    "subscribers": 2960
+   },
+   {
+    "channelId": "UCerO3k7VOaqXcINVcdzKnFQ",
+    "channelTitle": "クモリノチ。",
+    "teams": [
+     "クモリノチ。",
+     "曇りのち、"
+    ],
+    "in_ranking_teams": [
+     "クモリノチ。"
+    ],
+    "subscribers": 2530
+   },
+   {
+    "channelId": "UC3iBDkS94HJ3DOHxxG6Svkg",
+    "channelTitle": "Wicky.Records",
+    "teams": [
+     "I'mew（あいみゅう）",
+     "kimikara（きみから)"
+    ],
+    "in_ranking_teams": [
+     "I'mew（あいみゅう）",
+     "kimikara（きみから)"
+    ],
+    "subscribers": 2030
+   },
+   {
+    "channelId": "UCIhq6Gmv1dZQm1h5xhA7z3w",
+    "channelTitle": "【公式】スマートオブジェクト.",
+    "teams": [
+     "Lonely²＜3",
+     "スマートオブジェクト"
+    ],
+    "in_ranking_teams": [
+     "Lonely²＜3",
+     "スマートオブジェクト"
+    ],
+    "subscribers": 2000
+   },
+   {
+    "channelId": "UC0Mj8KKYbTYoEKpdS_LiXxw",
+    "channelTitle": "Spiritwalker Production",
+    "teams": [
+     "EVERYTHING IS WONDER",
+     "REBEL REBEL"
+    ],
+    "in_ranking_teams": [
+     "EVERYTHING IS WONDER",
+     "REBEL REBEL"
+    ],
+    "subscribers": 1630
+   },
+   {
+    "channelId": "UC-iPpMx4k0U_CGfRRw7cPGw",
+    "channelTitle": "【アイドル事務所 Neon Sign】",
+    "teams": [
+     "LuvHz",
+     "ハウツー世界征服"
+    ],
+    "in_ranking_teams": [
+     "LuvHz",
+     "ハウツー世界征服"
+    ],
+    "subscribers": 1540
+   },
+   {
+    "channelId": "UCZBxCtFBRn14Tgg_-teybfg",
+    "channelTitle": "お願い!!フルハウス",
+    "teams": [
+     "おねがい!!フルハウス研究生",
+     "お願い!!フルハウス"
+    ],
+    "in_ranking_teams": [
+     "お願い!!フルハウス"
+    ],
+    "subscribers": 1100
+   },
+   {
+    "channelId": "UCJHSxAm3RUMAgBkg76QzpaA",
+    "channelTitle": "リリシック学園",
+    "teams": [
+     "リリシック学園",
+     "リリシック学園研修生"
+    ],
+    "in_ranking_teams": [
+     "リリシック学園"
+    ],
+    "subscribers": 1080
    },
    {
     "channelId": "UCMCbvuvZWYZVHrgA6auw-fA",
@@ -1348,10 +1907,46 @@
      "CODE:XIII",
      "サークルライチ塾生三期"
     ],
+    "in_ranking_teams": [
+     "CODE:XIII",
+     "サークルライチ塾生三期"
+    ],
     "subscribers": 803
+   },
+   {
+    "channelId": "UCybYW9BJMbnTZPu5hBWhI5w",
+    "channelTitle": "Atelier Palette公式",
+    "teams": [
+     "Aether Note",
+     "Atelier Palette",
+     "Daisy Noir",
+     "Sugar Lily"
+    ],
+    "in_ranking_teams": [
+     "Atelier Palette"
+    ],
+    "subscribers": 248
    }
   ],
-  "verified_ok_examples": []
+  "shared_channel_rule": "병합 스냅샷 전체(랭킹 밖·미수집 포함)에서 같은 channelId 를 2팀 이상이 공유하면 랭킹 안 팀도 전부 제외(팀 단위 뻥튀기 방지)",
+  "verified_ok_examples": [],
+  "merge": {
+   "rows": 1054,
+   "base_rows": 913,
+   "new_team_rows": 141,
+   "corrections_applied": 1
+  },
+  "corrections_applied": [
+   {
+    "team": "buGG",
+    "old_url": "https://www.youtube.com/@buGG_ido",
+    "new_url": "https://www.youtube.com/@buGG_idol",
+    "old_subscribers": null,
+    "new_subscribers": 5950,
+    "status": "ok",
+    "evidence_url": "https://www.youtube.com/@buGG_idol (HTTP 200 · channelTitle buGG · UCNkJoneJlX30bSpZPjI2Etw · 5,950人) · 프로필 X @buGG_idol"
+   }
+  ]
  },
  "instagram": {
   "meta": {
@@ -4502,22 +5097,22 @@
  "result_counts": {
   "teams": 1390,
   "x": 1390,
-  "youtube": 697,
+  "youtube": 748,
   "instagram": 657,
   "tiktok": 632,
-  "youtubeAndInstagram": 449,
+  "youtubeAndInstagram": 478,
   "badges": {
-   "X": 401,
-   "X+IG": 101,
-   "X+IG+TT": 107,
-   "X+TT": 84,
-   "X+YT": 127,
-   "X+YT+IG": 129,
-   "X+YT+IG+TT": 320,
-   "X+YT+TT": 121
+   "X": 387,
+   "X+IG": 96,
+   "X+IG+TT": 83,
+   "X+TT": 76,
+   "X+YT": 141,
+   "X+YT+IG": 134,
+   "X+YT+IG+TT": 344,
+   "X+YT+TT": 129
   },
   "uncollectedTeams": {
-   "youtube": 693,
+   "youtube": 642,
    "instagram": 733,
    "tiktok": 758
   }

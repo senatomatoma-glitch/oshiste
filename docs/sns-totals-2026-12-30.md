@@ -1,12 +1,12 @@
-# 🌐 오시스테 SNS 합계(팬파워) 랭킹 — 2026-12-30 정제 리포트 (4대 SNS)
+# 🌐 오시스테 SNS 합계(팬파워) 랭킹 — 2026-12-30 정제 리포트 (4대 SNS · YouTube 배치2 + TikTok 구 핸들 교정)
 
 `ranking.html` 의 세 번째 탭 **`🌐 SNS 합계`**(`SNS合計`)가 읽는 `data/idol_sns_totals.json` 을 만든
 입력·정제·가드 기록이다. 기계용 전체 내역은 `data/sns_totals_report.json` 에 있다.
-재생성: `python3 scripts/build_sns_totals.py --yt <YouTube 결과> --ig <Instagram 결과> --tt <TikTok 결과> --tt-batch2 <TikTok 배치2 결과> --write`
+재생성: `python3 scripts/build_sns_totals.py --yt <YouTube 결과> --yt-batch2 <YouTube 배치2 결과> --ig <Instagram 결과> --tt <TikTok 결과> --tt-batch2 <TikTok 배치2 결과> --write`
 
 확정 근거: 세나님 `#116554` (탭 추가 + 기본은 X 유지) · 유키 `#116625` (미수집 표기 + 포함 SNS 배지) ·
-`#116671` (지역별 1등 순위) · `#116738` (미유 IG 전수) · `#117068` (미유 IG 2차 955팀 최신본) ·
-`#117000` (TikTok 배치2 · 신규 64팀 + 오기/오매칭 복구).
+`#116671` (지역별 1등 순위) · `#116738` (미유 IG 전수) · `#117068` (미유 IG 2차 955팀 최신본) · `#117000` (TikTok 배치2 · 신규 64팀 + 오기/오매칭 복구) ·
+`#117223`·`#117279` (YouTube 배치2 141팀 통합 + TikTok 구 핸들 13건/buGG YouTube URL 오타 프로필 교정).
 
 ## 입력 (모두 실측)
 
@@ -14,6 +14,8 @@
 | --- | --- | --- | ---: |
 | X (그룹 합계) | `data/idol_member_followers.json` → `teams[].followersSum` | 2026-12-30 00:06 JST | 1,390팀 |
 | YouTube | `result_python_yt_2026-12-30.json` (`python_public_html`) | 2026-12-30 14:28:29 JST | 913항목 (ok 886) |
+| YouTube 배치2 | `result_python_yt_batch2_2026-12-30.json` — 신규 141팀(`items`) + 오기 수정 1건(`corrections`: buGG) | 2026-12-30 21:31:21 JST | 141 + 1 |
+| **YouTube 병합** | 위 둘을 `merge_youtube_docs()` 로 합침 — 신규 141팀 추가, 수정 팀(buGG)은 새 URL 레코드로 교체 | — | **1,054항목 (ok 1,027 · hidden 7 · video_url 3 · not_found 17) → 유효 748** |
 | Instagram | `result_미유_ig_2026-12-30.json` 미유 최신본 955팀 (Drive 최상위 · 로컬 사본 `result_miyu_ig_2026-12-30_v2.json`) | 2026-12-30 20:45:29 JST | 955항목 (ok 917 · failed 26 · not_found 10 · private 2) |
 | TikTok | `result_python_tiktok_2026-12-30.json` (831행 스냅샷, `statsV2.followerCount` 정확값) | 2026-12-30 20:33:15 JST | 831항목 (ok 785 · not_found 46) |
 | TikTok 배치2 | `result_python_tiktok_batch2_2026-12-30.json` — 신규 64팀(`results`) + 오기 수정 13건(`corrections.results`) | 2026-12-30 20:56:28 JST | 64 + 13 = 77항목 (ok 63 + 12 · not_found 1 + 1) |
@@ -29,41 +31,65 @@
 - 가드 유지: K-POP(한글 팀명)·`excludeFromRanking`·비아이돌(artist/character)·초등학생 보호로 랭킹에서
   빠진 팀은 넣지 않는다. X 랭킹 팀 밖에 있는 결과 항목도 제외(`not_in_ranking` / `kpop_guard`).
 
-## YouTube 정제 (ok 886 → 유효 697)
+## YouTube 정제 (병합 1,054항목 · ok 1,027 → 유효 748)
 
 | 사유 | 건수 | 내용 |
 | --- | ---: | --- |
-| `shared_agency_channel` | 33 | 소속사 공용 채널을 여러 팀이 공유 — **14채널 그룹 33팀** 모두 제외 (아래 목록) |
-| `not_in_ranking` | 129 | X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없는 팀 |
-| `kpop_guard` | 17 | K-POP·비아이돌·랭킹 제외 팀 |
-| `exclude_from_ranking` | 7 | `excludeFromRanking=true` (아이유·태연·서은광·이준호·정은지·J.Y. Park·すごいバンド名にしたかった。) |
+| `not_in_ranking` | 209 | X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없는 팀 (배치2 80팀 포함) |
+| `shared_agency_channel` | 40 | 소속사 공용/중복 채널을 여러 팀이 공유 — **19채널 그룹 · 랭킹 팀 40팀** 모두 제외 (아래 목록) |
+| `kpop_guard` | 20 | K-POP·비아이돌·랭킹 제외 팀 (배치2: `사쿠라자카46 (櫻坂46)`·`ジグソウ`·`ミスイ`) |
 | `status_not_found` | 17 | 채널 404/삭제 |
+| `exclude_from_ranking` | 7 | `excludeFromRanking=true` (아이유·태연·서은광·이준호·정은지·J.Y. Park·すごいバンド名にしたかった。) |
+| `status_hidden` | 6 | 구독자 비공개 |
+| `status_video_url` | 3 | 영상/재생목록 링크(채널 아님) |
 | `mismatch_private_account` | 1 | `CUTIE STREET` → `@cutiestreet` (`りー🍒` 개인 계정, hidden) |
 | `mismatch_official_channel` | 1 | `ウルトラめっちゃ凄く良いグループ` → `ウルトラマン公式 ULTRAMAN OFFICIAL`(327만) |
 | `kpop_channel_mismatch` | 1 | `Pixy` → 한국 K-POP `PIXY` 공식 채널(35.5만, 웹 확인) |
 | `mismatch_other_group` | 1 | `UNDO` → `BOKU-UNDO【公式】`(다른 그룹, 웹 확인 · 공식은 `@UNDOOFFICIAL`) |
-| `status_hidden` | 6 | 구독자 비공개 |
-| `status_video_url` | 3 | 영상/재생목록 링크(채널 아님) |
-| **유효** | **697** | |
+| **유효** | **748** | 기존 697 → 공용 채널 판정 확대 −5(아래) + 배치2 신규 유효 56 = 748 |
 
-### 소속사 공용 채널 14개 (33팀 모두 제외)
+### 소속사 공용/중복 채널 19개 (랭킹 팀 40팀 모두 제외)
 
-| 채널 | 구독자 | 공유 팀 |
-| --- | ---: | --- |
-| Stand-Up!Records | 19,400 | Baby'z Breath · Next☆Rico · 純情のアフィリア · エラバレシ |
-| FreeK Channel | 17,600 | アイテムはてるてるのみ · Falench. · KATA☆CHU |
-| ArcJewel Channel | 9,360 | 愛乙女★DOLL · Gran☆Ciel · Jewel☆Garden-Sprout!! |
-| DIANNAプロジェクト | 2,960 | Piko Rabbit · idy · PRECODE |
-| upupgirlsofficial | 44,900 | アップアップガールズ（２） · アップアップガールズ(仮) |
-| ANTVOX Official | 12,800 | PRSMIN · YOLOZ |
-| O-VER-KiLL公式Channel | 5,200 | XILUX · O-VER-KiLL |
-| I LOVE YOU ENTERTAINMENT MUSIC | 3,240 | カイジューバイミー · スパンコールグッドタイムズ |
-| Cospanic Entertainment | 4,480 | BANZAI JAPAN · いつだって青い春。 |
-| Wicky.Records | 2,030 | kimikara（きみから) · I'mew（あいみゅう） |
-| 【アイドル事務所 Neon Sign】 | 1,540 | LuvHz · ハウツー世界征服 |
-| 【公式】スマートオブジェクト. | 2,000 | Lonely²＜3 · スマートオブジェクト |
-| I-GETチャンネル | 3,260 | READY TO KISS · SAY-LA |
-| サークルライチ | 803 | CODE:XIII · サークルライチ塾生三期 |
+공용 채널 판정은 병합 1,054항목 **전체**(랭킹 밖 팀 포함)에서 같은 channelId 를 2팀 이상이 쓰면 공용으로 본다 —
+TikTok 공용 URL 과 같은 원칙(어느 팀 몫인지 알 수 없으면 공유 팀 모두 미수집). 그래서 배치2에서 드러난
+7그룹(`@atelierpalette_official` 4팀 · `@nagaokatasuku` 2팀 · `@onefull_official` 2팀 · `@upupgirlsofficial` 3팀 ·
+`リリシック学園` 2팀 · `曇りのち、` 중복 · `user/spiritwalkerjapan` 2팀)도 이 규칙으로 정리돼,
+기존 유효였던 랭킹 팀 `Atelier Palette`·`お願い!!フルハウス`·`リリシック学園`·`クモリノチ。`·`REBEL REBEL` 5팀이 빠졌다(−5).
+(`@nagaokatasuku` 의 なんちゃらアイドル·S.B.Q.アイドル部 두 팀은 둘 다 X 랭킹 밖 → `not_in_ranking`)
+
+| 채널 | 구독자 | 랭킹 안 팀(제외) | 이 채널을 공유하는 팀 전체 |
+| --- | ---: | --- | --- |
+| upupgirlsofficial | 44,900 | アップアップガールズ(仮) · アップアップガールズ（プロレス） · アップアップガールズ（２） | 同左 |
+| Stand-Up!Records | 19,400 | Baby'z Breath · Next☆Rico · エラバレシ · 純情のアフィリア | 同左 |
+| FreeK Channel | 17,600 | Falench. · KATA☆CHU · アイテムはてるてるのみ | 同左 |
+| ANTVOX Official | 12,800 | PRSMIN · YOLOZ | 同左 |
+| ArcJewel Channel | 9,360 | Gran☆Ciel · Jewel☆Garden-Sprout!! · 愛乙女★DOLL | 同左 |
+| O-VER-KiLL公式Channel | 5,200 | O-VER-KiLL · XILUX | 同左 |
+| Cospanic Entertainment | 4,480 | BANZAI JAPAN · いつだって青い春。 | 同左 |
+| I-GETチャンネル | 3,260 | READY TO KISS · SAY-LA | 同左 |
+| I LOVE YOU ENTERTAINMENT MUSIC | 3,240 | カイジューバイミー · スパンコールグッドタイムズ | 同左 |
+| DIANNAプロジェクト | 2,960 | PRECODE · Piko Rabbit · idy | 同左 |
+| クモリノチ。 | 2,530 | クモリノチ。 | クモリノチ。 · 曇りのち、(동일 그룹 중복 등록) |
+| Wicky.Records | 2,030 | I'mew（あいみゅう） · kimikara（きみから) | 同左 |
+| 【公式】スマートオブジェクト. | 2,000 | Lonely²＜3 · スマートオブジェクト | 同左 |
+| Spiritwalker Production | 1,630 | EVERYTHING IS WONDER · REBEL REBEL | 同左 |
+| 【アイドル事務所 Neon Sign】 | 1,540 | LuvHz · ハウツー世界征服 | 同左 |
+| お願い!!フルハウス | 1,100 | お願い!!フルハウス | お願い!!フルハウス · おねがい!!フルハウス研究生 |
+| リリシック学園 | 1,080 | リリシック学園 | リリシック学園 · リリシック学園研修生 |
+| サークルライチ | 803 | CODE:XIII · サークルライチ塾生三期 | 同左 |
+| Atelier Palette公式 | 248 | Atelier Palette | Atelier Palette · Sugar Lily · Aether Note · Daisy Noir |
+
+### YouTube 배치2 병합 (신규 141팀 + 오기 수정 1건)
+
+- **신규 141팀** (`links.youtube` 보유 1,054팀 중 기존 913팀 스냅샷에 없던 팀): ok 140 · not_found 1(`buGG` → 아래 교정으로 ok).
+  랭킹 안 58팀 → **유효 56팀** · 공용 채널 2(`アップアップガールズ（プロレス）`·`EVERYTHING IS WONDER`).
+  랭킹 밖 83팀 → `not_in_ranking` 80 · `kpop_guard` 3(`사쿠라자카46 (櫻坂46)`·`ジグソウ`·`ミスイ`).
+  큰 값 예: `BAD IVY` 427,000 · `XP!A` 88,200 · `Red Radiance` 26,400 · `LilyS/ash` 9,410 · `太陽と踊れ月夜に唄え` 7,980 · `おやすみホログラム` 5,660 · `buGG` 5,950.
+  배치2 상위 대형 팀(`ILLIT`·`BINI`·`M!LK`·`King & Prince`·`BE:FIRST`·`사쿠라자카46 (櫻坂46)`·`Hey! Say! JUMP`·`Kis-My-Ft2`·`Aぇ! group`·`ももいろクローバーZ`·`モーニング娘。'27` 등)은
+  X 랭킹(1,390팀) 밖이라 SNS 합계 행에는 들어가지 않는다(`not_in_ranking` / `kpop_guard`).
+- **오기 수정 1건**: **`buGG`** 프로필 YouTube URL `@buGG_ido`(끝 `l` 누락 · 404) → **`@buGG_idol`** (HTTP 200 · channelTitle `buGG` ·
+  `UCNkJoneJlX30bSpZPjI2Etw` · **5,950人**) (2026-12-30 공개 HTML 재조회, 0크레딧). 수정 이력은 `sns_totals_report.json → youtube.corrections_applied`.
+- 병합 후 `merge` 기록: `rows 1,054 · base_rows 913 · new_team_rows 141 · corrections_applied 1`.
 
 ## Instagram 정제 (ok 917 → 유효 657)
 
@@ -155,19 +181,46 @@
 
 | 합계 배지 | 팀 수 | 뜻 |
 | --- | ---: | --- |
-| `X+YT+IG+TT` | 320 | 4대 SNS 모두 실측 |
-| `X+YT+IG` | 129 | TikTok 미수집 |
-| `X+YT` | 127 | IG·TikTok 미수집 |
-| `X+YT+TT` | 121 | IG 미수집 |
-| `X+IG+TT` | 107 | YT 미수집 |
-| `X+IG` | 101 | YT·TikTok 미수집 |
-| `X+TT` | 84 | YT·IG 미수집 |
-| `X` | 401 | X 만 실측 (YT·IG·TT 모두 미수집) |
+| `X+YT+IG+TT` | 344 | 4대 SNS 모두 실측 |
+| `X+YT+IG` | 134 | TikTok 미수집 |
+| `X+YT` | 141 | IG·TikTok 미수집 |
+| `X+YT+TT` | 129 | IG 미수집 |
+| `X+IG+TT` | 83 | YT 미수집 |
+| `X+IG` | 96 | YT·TikTok 미수집 |
+| `X+TT` | 76 | YT·IG 미수집 |
+| `X` | 387 | X 만 실측 (YT·IG·TT 모두 미수집) |
 
-- YouTube 697 · Instagram 657 · TikTok 632 · YouTube+Instagram 449.
-- 미수집 팀 수: YouTube 693 · Instagram 733 · TikTok 758 (모두 0 이 아니라 `미수집 / 未収集`).
+- YouTube 748 · Instagram 657 · TikTok 632 · YouTube+Instagram 478.
+- 미수집 팀 수: YouTube 642 · Instagram 733 · TikTok 758 (모두 0 이 아니라 `미수집 / 未収集`).
 - 상위: **`=LOVE` 7,145,359** (X 4,178,328 + YT 935,000 + IG 1,011,933 + TT 1,020,098 · `X+YT+IG+TT` · 715만) ·
   `AKB48` 6,455,945 (TT 990,622) · `FRUITS ZIPPER` 4,807,188 (TT 834,302) ·
   `乃木坂46` 3,328,027 (`X+YT+TT` · TT 1,204,861) · `iLiFE!` 3,055,953 ·
   `CUTIE STREET` 2,961,565 (TT 933,490) · `≠ME` 2,685,135 · `CANDY TUNE` 2,313,220 ·
-  `Red Radiance` 2,171,603 (TT 2,148,437) · `ふぇありーているず！` 1,894,117.
+  `Red Radiance` 2,198,003 (`X+YT+IG+TT` · YT 26,400 + TT 2,148,437) · `ふぇありーているず！` 1,894,117.
+- 배치2 유입으로 순위가 크게 오른 팀: `BAD IVY` #313→#35 (YT 427,000 · `X+YT`) ·
+  `XP!A` #171→#92 (YT 88,200) · `太陽と踊れ月夜に唄え` #920→#622 · `Disconnect Cendrillon` #837→#630 ·
+  `buGG` #517→#442 (`X+YT+TT` · YT 5,950) · `LilyS/ash` #442→#359 · `おやすみホログラム` #654→#538.
+- 공용 채널 정리로 내려간 팀: `REBEL REBEL` #1082→#1196 · `リリシック学園` #816→#869 ·
+  `お願い!!フルハウス` #781→#822 · `クモリノチ。` #447→#478 · `Atelier Palette` #603→#606.
+
+## 프로필 구 핸들 교정 (2026-12-30 · `data/idol_team_profiles.json`)
+
+TikTok 배치2 `corrections` 13건 중 핸들이 바뀐 12건을 프로필 원본 `links.tiktok` 에 반영하고,
+`scripts/export_sns_targets.py` 로 `data/targets/tiktok_targets.csv`·`summary.json` 을 재생성했다
+(チルミチル은 핸들이 같아 변경 없음 · 209002 열람 제한으로 값 없음).
+
+| 팀 | 구 핸들 → 공식 핸들 |
+| --- | --- |
+| 乃木坂46 | `@nogizaka46` → `@nogizaka46_official` |
+| CUTIE STREET | `@cutie_street_` → `@cutie_street` |
+| HKT48 | `@hkt48_official_` → `@hkt48official` |
+| hakanai | `@hakanai_story` → `@hakanaistory` |
+| 彩星夏海 | `@natsumi_tss` → `@natsumi_tss_v` |
+| ジエメイ | `@jiemei_idol` → `@jiemei.idol` |
+| STAiNY | `@stainy_official` → `@stainy_official7` |
+| フューチャーサイダー | `@chaider_info` → `@chaider_info_` |
+| Sophià la Mode | `@sophia_la_mode` → `@sophi.la.mode` |
+| むーぷり | `@mupuri_official` → `@mupuri_official_2` |
+| にちようびのきしかいせい | `@sundayrevival_` → `@uchinoko_kawaii_h2` |
+| Poupée² | `@pp2_official` → `@poupee2_official` |
+| buGG (YouTube) | `@buGG_ido` → `@buGG_idol` |
