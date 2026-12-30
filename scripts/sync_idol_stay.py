@@ -5898,6 +5898,26 @@ TEAM_TARGET_OVERRIDES[_norm_name("森崎舞華")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("森崎舞華")] = "artist"
 TEAM_TARGET_OVERRIDES[_norm_name("DJタマキ")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("DJタマキ")] = "artist"
+# 2026-12-30 라운드15 스캔 — 빈 idol 495팀 전수 재검수에서 비아이돌 확정 high 16팀(5클러스터) → artist 14 · character 2.
+#  내역: ① 공식 사이트·프로필 확인 솔로 아티스트 8 — MindaRyn(애니송 가수) · 渋谷すばる · ピコ · KING · 松下 · 志村真白 ·
+#        津村友華(NatulaL pLace) · MERRY BAD END(メリーバッドエンド)(공식 표기 ふたりはメリーバッドエンド) ② 밴드·고딕메탈 4 —
+#        SEVENTEEN AGAiN · ひろろバンド · Risky Melody · 終音☆眠 ③ 개그맨 1 — ミスター大冒険。 ④ 무대배우 1 — 有栖かほ
+#        ⑤ 캐릭터 2 — μ’s(『ラブライブ!』 가공 아이돌 그룹) · ちぃたん☆(카와우소 요정 캐릭터).
+#  공식 사이트·X·TicketDive·Eventernote 200 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  medium 5 · hold 12 는 미반영(억지 분류 금지). artist+underground 금지 가드 준수(category 도 artist) · character 는 category null.
+ROUND15_NON_IDOL_ARTIST = (
+    "MindaRyn", "渋谷すばる", "ピコ", "KING", "松下", "志村真白", "津村友華(NatulaL pLace)", "MERRY BAD END(メリーバッドエンド)", "SEVENTEEN AGAiN",
+    "ひろろバンド", "Risky Melody", "終音☆眠", "ミスター大冒険。", "有栖かほ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND15_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND15_NON_IDOL_ARTIST})
+#  · MERRY BAD END(メリーバッドエンド) 는 第10回ももいろ歌合戦 공식 명단 표기 'ふたりはメリーバッドエンド' 로 이름을 정리한다
+#    (아래 TEAM_NAME_NOTE_FIXES · 라운드15). 표기 정리 뒤 팀 키는 공식 명칭이 되므로 override 도 공식 명칭에 건다.
+TEAM_TARGET_OVERRIDES[_norm_name("ふたりはメリーバッドエンド")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("ふたりはメリーバッドエンド")] = "artist"
+ROUND15_CHARACTER = ("μ’s", "ちぃたん☆")
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND15_CHARACTER})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND15_CHARACTER})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -6030,6 +6050,18 @@ TEAM_NAME_NOTE_FIXES = {
     "三島想平(BAND SET)": "三島想平",
     "大石裕太郎(BAND SET)": "大石裕太郎",
 }
+# 2026-12-30 라운드15 — '/' 에서 갈라진 출연진 조각 복원과 공식 표기 정리.
+#  · ug → ug/y : idolgenba('IN THE MIDDLE' · 'Short Scale') · 大塚Hearts Next('GOO!') 원문 표기 'ug/y' 가 '/' 에서 갈렸다.
+#    기존 ug/y 팀(프로필 보유 · 4공연)으로 합쳐지고, 라운드5에서 artist 로 오분류된 ug 팀 행은 사라진다.
+#  · Jewel · JeweL → B/Jewel : LivePocket 'B/Jewel'(Pr!nce FES～新春SP～) · 'B/JeweL'(20祭 ~I Need U~) 원문 표기.
+#    'B' 조각은 QA 정리로 이미 빠졌고 남은 'Jewel'·'JeweL'(대소문자 차이 · _norm_name 은 같은 키)을 둘 다 'B/Jewel' 로 모은다.
+#  · MERRY BAD END(メリーバッドエンド) → ふたりはメリーバッドエンド : 第10回ももいろ歌合戦 공식 명단 표기.
+TEAM_NAME_NOTE_FIXES.update({
+    "ug": "ug/y",
+    "Jewel": "B/Jewel",
+    "JeweL": "B/Jewel",
+    "MERRY BAD END(メリーバッドエンド)": "ふたりはメリーバッドエンド",
+})
 
 
 def _team_clean(name: str) -> str:
@@ -9711,6 +9743,21 @@ def main(argv=None) -> int:
                 cleaned_placeholders += 1
         if cleaned_placeholders:
             print("IDOL_LINEUP_PLACEHOLDER cleaned=%d" % cleaned_placeholders)
+
+        # 🧹 '/' 에서 갈라진 출연진 조각을 원문 표기로 되돌린다(2026-12-30 라운드15).
+        #   ug → ug/y(기존 ug/y 팀으로 병합) · Jewel → B/Jewel · MERRY BAD END(メリーバッドエンド) → ふたりはメリーバッドエンド.
+        #   카드 '출연' 칩의 표시 문구(data-ko/data-ja)와 data-team 이 같은 원문 표기를 쓰게 된다.
+        lineup_name_fixed = 0
+        for ev in events:
+            for _key in ("lineup", "lineupJa"):
+                _lu = ev.get(_key)
+                if isinstance(_lu, list) and _lu:
+                    _new = [TEAM_NAME_NOTE_FIXES.get(str(x).strip(), x) for x in _lu]
+                    if _new != _lu:
+                        ev[_key] = _new
+                        lineup_name_fixed += 1
+        if lineup_name_fixed:
+            print("IDOL_LINEUP_NAME_FIX fixed=%d" % lineup_name_fixed)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)

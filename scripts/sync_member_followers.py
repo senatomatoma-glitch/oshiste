@@ -367,7 +367,9 @@ def index_profiles(profiles_doc: dict):
             "name": name,
             "teamKey": team_key,
             "photo": str(t.get("photo") or ""),
-            "category": cat if cat in ("major", "underground") else None,
+            # 2026-12-30 라운드15 — 프로필에 category 가 비어 있어도(누락·null) 랭킹 멤버·팀의 category 가 null 이 되지 않게
+            #   tier_of() 로 폴백한다(기본 underground · MAJOR_TEAM_NAMES 만 major). QA4 category null 49건(10팀) 재발 방지.
+            "category": cat if cat in ("major", "underground") else tier_of(name, team_key),
             "memberCount": total,
             "officialX": valid_x_url(links.get("x") or ""),
             "base": str(t.get("base") or "").strip(),

@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T14:40:13+09:00",
+ "generatedAt": "2026-12-30T14:50:07+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 5124,
+  "teams": 5123,
   "gender": {
    "male": 52,
    "female": 141,
    "mixed": 10,
-   "null": 4921
+   "null": 4920
   },
   "category": {
-   "underground": 3284,
-   "major": 480,
-   "artist": 1107,
-   "null": 253
+   "underground": 3272,
+   "major": 481,
+   "artist": 1120,
+   "null": 250
   },
   "genres": {
    "ロック": 9,
@@ -27,9 +27,9 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3768,
-   "artist": 1297,
-   "character": 59,
+   "idol": 3752,
+   "artist": 1310,
+   "character": 61,
    "celebrity": 0
   },
   "with_genres": 97
@@ -48886,6 +48886,70 @@
    ]
   },
   {
+   "name": "ug/y",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "idolwatch 이름 검색 'ug/y' → https://idolwatch.jp/group/126372 · idolwatch 프로필 https://idolwatch.jp/group/126372",
+   "photo": "assets/teams/ugy.webp",
+   "bioJa": "ug/yは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "超アイ子",
+    "衣都いと",
+    "ニチギリおよ",
+    "ちゃお・ちゃおちゃお"
+   ],
+   "links": {
+    "x": "https://x.com/ug_y_official"
+   },
+   "memberProfiles": [
+    {
+     "name": "超アイ子",
+     "nameKo": "초우아이코",
+     "photo": "assets/teams/ugy-m1.webp",
+     "xUrl": "https://x.com/ug_y_aiko",
+     "instagramUrl": "https://www.instagram.com/mellowwdolly__/"
+    },
+    {
+     "name": "衣都いと",
+     "nameKo": "코로모미야코이토",
+     "photo": "assets/teams/ugy-m2.webp",
+     "xUrl": "https://x.com/ug_y_ito",
+     "instagramUrl": "https://www.instagram.com/ug_y_ito/"
+    },
+    {
+     "name": "ニチギリおよ",
+     "nameKo": "니치기리오요",
+     "photo": "assets/teams/ugy-m3.webp",
+     "xUrl": "https://x.com/ug_y_oyo",
+     "instagramUrl": "https://www.instagram.com/crescentoyochan/"
+    },
+    {
+     "name": "ちゃお・ちゃおちゃお",
+     "nameKo": "차오·차오차오",
+     "photo": "assets/teams/ugy-m4.webp",
+     "xUrl": "https://x.com/ug_y_ciaociao",
+     "tiktokUrl": "https://www.tiktok.com/@ug_y_ciaociao"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_ug_y_official.webp",
+   "membersKo": [
+    "초우아이코",
+    "코로모미야코이토",
+    "니치기리오요",
+    "차오·차오차오"
+   ]
+  },
+  {
    "name": "unSea",
    "gender": null,
    "category": "underground",
@@ -75938,69 +76002,6 @@
    ]
   },
   {
-   "name": "ug/y",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "idolwatch 이름 검색 'ug/y' → https://idolwatch.jp/group/126372 · idolwatch 프로필 https://idolwatch.jp/group/126372",
-   "photo": "assets/teams/ugy.webp",
-   "bioJa": "ug/yは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "超アイ子",
-    "衣都いと",
-    "ニチギリおよ",
-    "ちゃお・ちゃおちゃお"
-   ],
-   "links": {
-    "x": "https://x.com/ug_y_official"
-   },
-   "memberProfiles": [
-    {
-     "name": "超アイ子",
-     "nameKo": "초우아이코",
-     "photo": "assets/teams/ugy-m1.webp",
-     "xUrl": "https://x.com/ug_y_aiko",
-     "instagramUrl": "https://www.instagram.com/mellowwdolly__/"
-    },
-    {
-     "name": "衣都いと",
-     "nameKo": "코로모미야코이토",
-     "photo": "assets/teams/ugy-m2.webp",
-     "xUrl": "https://x.com/ug_y_ito",
-     "instagramUrl": "https://www.instagram.com/ug_y_ito/"
-    },
-    {
-     "name": "ニチギリおよ",
-     "nameKo": "니치기리오요",
-     "photo": "assets/teams/ugy-m3.webp",
-     "xUrl": "https://x.com/ug_y_oyo",
-     "instagramUrl": "https://www.instagram.com/crescentoyochan/"
-    },
-    {
-     "name": "ちゃお・ちゃおちゃお",
-     "nameKo": "차오·차오차오",
-     "photo": "assets/teams/ugy-m4.webp",
-     "xUrl": "https://x.com/ug_y_ciaociao",
-     "tiktokUrl": "https://www.tiktok.com/@ug_y_ciaociao"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_ug_y_official.webp",
-   "membersKo": [
-    "초우아이코",
-    "코로모미야코이토",
-    "니치기리오요",
-    "차오·차오차오"
-   ]
-  },
-  {
    "name": "▷こすもえっ！.cute",
    "gender": null,
    "category": "underground",
@@ -90150,19 +90151,6 @@
    "baseKo": "도쿄"
   },
   {
-   "name": "ug",
-   "gender": null,
-   "category": "artist",
-   "genres": [],
-   "target_type": "artist",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": ""
-  },
-  {
    "name": "unique imp",
    "gender": null,
    "category": "underground",
@@ -95069,9 +95057,9 @@
   {
    "name": "有栖かほ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -97797,6 +97785,18 @@
    ]
   },
   {
+   "name": "B/Jewel",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": ""
+  },
+  {
    "name": "BLANC PEARL",
    "gender": null,
    "category": "underground",
@@ -100456,18 +100456,6 @@
    },
    "photoSource": "official_youtube (JX 공식 채널 CORE 비하인드 영상 썸네일)",
    "photoSourceUrl": "https://i.ytimg.com/vi/tmRlYeffV6I/maxresdefault.jpg"
-  },
-  {
-   "name": "Jewel",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": ""
   },
   {
    "name": "KANTA",
@@ -103781,9 +103769,9 @@
   {
    "name": "Risky Melody",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -116274,9 +116262,9 @@
   {
    "name": "終音☆眠",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -123862,7 +123850,28 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드15 스캔 — HEROINES SCHOOL의 클래스 유닛 A2 (공식 X @Heroineschool 소개). 확인 URL: 공식 X @Heroineschool 그룹 소개 트윗(2026-12-25): A2그룹 兎佐美るか·思羽みゆ·天乃羽のん (teapawt 미러) · https://ticketdive.com/event/heroinesseijinshiki-2027 (DAY3 出演 'HEROINES SCHOOL A2', 200) · https://idolgenba.com/groups/g-c6988cd300 (A1 페이지 共演 A2) · 공식 X https://x.com/Heroineschool · 공식 사진 https://unavatar.io/x/Heroineschool. 東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットA2。 공식 X @Heroineschool 2026-12-25 그룹 소개 트윗의 A2 멤버 3명 · A1 프로필(라운드13 신설)과 같은 출처. 멤버 생년월일 미확인 → 멤버 개인 X 핸들·사진 연결 보류.",
+   "photo": "assets/teams/heroinesschoola2.webp",
+   "bio": "도쿄도를 거점으로 활동하는 콘셉트계 아이돌 그룹. HEROINES SCHOOL의 클래스 유닛 A2.",
+   "bioJa": "東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットA2。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "兎佐美るか",
+    "思羽みゆ",
+    "天乃羽のん"
+   ],
+   "links": {
+    "x": "https://x.com/Heroineschool",
+    "official": "https://timetr.ee/p/heroineschool"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Heroineschool",
+   "membersKo": [
+    "우사기사미루카",
+    "오모이하네미유",
+    "텐노하네논"
+   ]
   },
   {
    "name": "HEROINES SCHOOL A3",
@@ -123874,7 +123883,30 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드15 스캔 — HEROINES SCHOOL의 클래스 유닛 A3 (공식 X @Heroineschool 소개). 확인 URL: 공식 X @Heroineschool 그룹 소개 트윗(2026-12-25): A3그룹 琴宮はの·小川ねあ·雫音ななは·花坂ゆた · https://ticketdive.com/event/heroinesseijinshiki-2027 (DAY3 出演 'HEROINES SCHOOL A3', 200) · 공식 X https://x.com/Heroineschool · 공식 사진 https://unavatar.io/x/Heroineschool. 東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットA3。 공식 X @Heroineschool 2026-12-25 그룹 소개 트윗의 A3 멤버 4명 · A1 프로필(라운드13 신설)과 같은 출처. 멤버 생년월일 미확인 → 멤버 개인 X 핸들·사진 연결 보류.",
+   "photo": "assets/teams/heroinesschoola3.webp",
+   "bio": "도쿄도를 거점으로 활동하는 콘셉트계 아이돌 그룹. HEROINES SCHOOL의 클래스 유닛 A3.",
+   "bioJa": "東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットA3。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "琴宮はの",
+    "小川ねあ",
+    "雫音ななは",
+    "花坂ゆた"
+   ],
+   "links": {
+    "x": "https://x.com/Heroineschool",
+    "official": "https://timetr.ee/p/heroineschool"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Heroineschool",
+   "membersKo": [
+    "콤미야하노",
+    "오가와네아",
+    "시즈쿠오토나나하",
+    "하나사카유타"
+   ]
   },
   {
    "name": "HEROINES SCHOOL B1",
@@ -123886,7 +123918,32 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드15 스캔 — HEROINES SCHOOL의 클래스 유닛 B1 (공식 X @Heroineschool 소개). 확인 URL: 공식 X @Heroineschool 그룹 소개 트윗(2026-12-25): B1그룹 愛羽あいか·綿萌そる·苺音ゆのあ·大宮ゆめか·常闇こさめ · https://ticketdive.com/event/heroinesseijinshiki-2027 (DAY3 出演 'HEROINES SCHOOL B1', 200) · 공식 X https://x.com/Heroineschool · 공식 사진 https://unavatar.io/x/Heroineschool. 東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットB1。 공식 X @Heroineschool 2026-12-25 그룹 소개 트윗의 B1 멤버 5명 · A1 프로필(라운드13 신설)과 같은 출처. 멤버 생년월일 미확인 → 멤버 개인 X 핸들·사진 연결 보류.",
+   "photo": "assets/teams/heroinesschoolb1.webp",
+   "bio": "도쿄도를 거점으로 활동하는 콘셉트계 아이돌 그룹. HEROINES SCHOOL의 클래스 유닛 B1.",
+   "bioJa": "東京都を中心に活動するコンセプト系のアイドルグループ。HEROINES SCHOOLのクラスユニットB1。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "愛羽あいか",
+    "綿萌そる",
+    "苺音ゆのあ",
+    "大宮ゆめか",
+    "常闇こさめ"
+   ],
+   "links": {
+    "x": "https://x.com/Heroineschool",
+    "official": "https://timetr.ee/p/heroineschool"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Heroineschool",
+   "membersKo": [
+    "아이하네아이카",
+    "멘호소루",
+    "이치고오토유노아",
+    "오미야유메카",
+    "츠네야미코사메"
+   ]
   },
   {
    "name": "HEROINES SCHOOL C",
@@ -125476,9 +125533,9 @@
   {
    "name": "KING",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -126782,19 +126839,6 @@
    ]
   },
   {
-   "name": "MERRY BAD END(メリーバッドエンド)",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "",
-   "nameKo": "MERRY BAD END(메리받도엔도)"
-  },
-  {
    "name": "MIRROR",
    "gender": null,
    "category": "underground",
@@ -127496,9 +127540,9 @@
   {
    "name": "MindaRyn",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -129745,14 +129789,31 @@
   {
    "name": "ROIROM",
    "gender": null,
-   "category": "underground",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드15 스캔 — 本多大夢·浜川路己 2인조 아이돌 듀오(빅터 엔터테인먼트, 2025-05-08 결성, 2026-05-07 메이저 데뷔). 확인 URL: https://roirom.com/ (200) · https://www.jvcmusic.co.jp/-/Profile/A029410.html (빅터 공식 프로필, 200) · https://www.momoclo.net/momoiroutagassen_10/ (第10回 ももいろ歌合戦 공식 출연자, 200) · 공식 X https://x.com/roirom_official · 공식 사진 https://unavatar.io/x/roirom_official. ビクターエンタテインメント所属の2人組男性アイドルデュオ。2025年5月結成、2026年5月7日メジャーデビュー。 빅터 공식 프로필(jvcmusic.co.jp 200) · 第10回 ももいろ歌合戦 공식 출연자(200). 멤버 本多大夢(2000-07-10)·浜川路己(2006-01-03) 모두 성인 — 초등학생 없음. 랭킹 팀·멤버 겹침 0.",
+   "photo": "assets/teams/roirom.webp",
+   "bio": "빅터 엔터테인먼트 소속 2인조 남성 아이돌 듀오. 2025년 5월 결성, 2026년 5월 7일 메이저 데뷔.",
+   "bioJa": "ビクターエンタテインメント所属の2人組男性アイドルデュオ。2025年5月結成、2026年5月7日メジャーデビュー。",
+   "members": [
+    "本多大夢",
+    "浜川路己"
+   ],
+   "links": {
+    "x": "https://x.com/roirom_official",
+    "official": "https://roirom.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/roirom_official",
+   "membersKo": [
+    "혼다타이무",
+    "하마카와미치오노레"
+   ]
   },
   {
    "name": "ROTTENGRAFFTY",
@@ -130380,9 +130441,9 @@
   {
    "name": "SEVENTEEN AGAiN",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -132854,7 +132915,23 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드15 스캔 — Rii.MJ 소속 5인조 보이즈 그룹(2026-06-24 데뷔, 전원 10대·일본인). 확인 URL: https://viby-official.com/ (200) · ja.wikipedia 「VIBY」 · https://www.momoclo.net/momoiroutagassen_10/ (オープニングアクト 출연) · 공식 X https://x.com/Official_VIBY · 공식 사진 https://unavatar.io/x/Official_VIBY. Rii.MJ所属の5人組ボーイズグループ。2026年6月24日デビュー。 ja.wikipedia 「VIBY」 · 第10回 ももいろ歌合戦 오프닝액트(200). 멤버 IO(2007-01-25)·RENKI(2007-10-15)·AKITO(2008-02-06)·RYOHA(2009-04-22)·KOTARO(2010-11-21) — 16~19세(중학생 이상, 초등학생 없음). 멤버 개인 X 핸들 미확인 → memberProfiles 보류.",
+   "photo": "assets/teams/viby.webp",
+   "bio": "Rii.MJ 소속 5인조 보이즈 그룹. 2026년 6월 24일 데뷔.",
+   "bioJa": "Rii.MJ所属の5人組ボーイズグループ。2026年6月24日デビュー。",
+   "members": [
+    "IO",
+    "RENKI",
+    "AKITO",
+    "RYOHA",
+    "KOTARO"
+   ],
+   "links": {
+    "x": "https://x.com/Official_VIBY",
+    "official": "https://viby-official.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Official_VIBY"
   },
   {
    "name": "VITORON",
@@ -136404,9 +136481,9 @@
   {
    "name": "μ’s",
    "gender": null,
-   "category": "underground",
+   "category": null,
    "genres": [],
-   "target_type": "idol",
+   "target_type": "character",
    "sources": [
     "portal"
    ],
@@ -138537,9 +138614,9 @@
   {
    "name": "ちぃたん☆",
    "gender": null,
-   "category": "underground",
+   "category": null,
    "genres": [],
-   "target_type": "idol",
+   "target_type": "character",
    "sources": [
     "portal"
    ],
@@ -139711,9 +139788,9 @@
   {
    "name": "ひろろバンド",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -139806,6 +139883,19 @@
     "나기",
     "츠바사"
    ]
+  },
+  {
+   "name": "ふたりはメリーバッドエンド",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "후타리하메리받도엔도"
   },
   {
    "name": "ふゆみ",
@@ -144150,9 +144240,9 @@
   {
    "name": "ピコ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -144755,9 +144845,9 @@
   {
    "name": "ミスター大冒険。",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -152137,9 +152227,9 @@
   {
    "name": "志村真白",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154424,9 +154514,9 @@
   {
    "name": "松下",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156368,9 +156458,9 @@
   {
    "name": "津村友華(NatulaL pLace)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156660,9 +156750,9 @@
   {
    "name": "渋谷すばる",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -163522,7 +163612,7 @@
   {
    "name": "KIMIDOKU",
    "gender": null,
-   "category": null,
+   "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [],
@@ -165442,7 +165532,7 @@
   {
    "name": "るみのん°",
    "gender": null,
-   "category": null,
+   "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [],
@@ -165761,7 +165851,7 @@
   {
    "name": "アップアップガールズ（プロレス）",
    "gender": "female",
-   "category": null,
+   "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [],
@@ -166378,7 +166468,7 @@
   {
    "name": "フルーティー♡",
    "gender": null,
-   "category": null,
+   "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [],
@@ -167257,7 +167347,7 @@
   {
    "name": "奏音コレクト",
    "gender": null,
-   "category": null,
+   "category": "underground",
    "genres": [],
    "target_type": "idol",
    "sources": [],

@@ -284,10 +284,13 @@ class NinomiyaArtistTests(_Base):
         # 2026-12-30 11:47 CI 자동 싱크(4615cdce, 공연 롤오버로 팀 6개 감소) → artist 1,243→1,237 · idol 3,831→3,826 · artist(category) 1,053→1,047 · major 472 그대로.
         # 2026-12-30 QA 정리 뒤: 팀 5,108 · artist 1,291(유지: Buzzer01&.·DJタマキ·森崎舞華 +3 · 정크·종료공연 정리로 −3) ·
         #  idol 3,771→3,758 · major 482→480(종료 공연 전용 팀 정리) · artist(category) 1,101 그대로.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1291)
-        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3758)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 480)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1101)
+        # 2026-12-30 라운드15 병합(기준 origin/main 4c4e7797 자동싱크 뒤): 비아이돌 high 16팀(artist 14 · character 2) 전환 ·
+        #  ug → ug/y 병합(−1 artist) · 신규 프로필 5(ROIROM major) → 팀 5,123 · artist 1,310 · idol 3,752 · character 61 ·
+        #  major 481 · artist(category) 1,120 · null 250(character 61 + artist 189).
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1310)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3752)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 481)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1120)
 
 
 class TierRankDeltaTests(_Base):
