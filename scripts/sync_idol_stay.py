@@ -6193,7 +6193,11 @@ PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム",
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집에서 공연이 빠져 팀 행이 사라진 랭킹 3팀(프로필 보유 · idol·underground)을
 #  프로필 전용(eventCount 0) 팀 행으로 포함한다(라운드8 64팀·라운드12 20팀과 같은 폴백 — 랭킹 카드 모달이 비지 않게).
 ROUND20_PROFILE_ONLY_RANKING_TEAMS = ("fairy☆elements", "アイドル失格", "ときめき♡えもーしょん")
-PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND20_PROFILE_ONLY_RANKING_TEAMS
+# 2026-12-30 라운드20 — 天音啓 from とこらび 의 정본 그룹 프로필 永久のLovin'Struck（とこらび） 는 별도 라인업 표기가 아직 없으므로
+#  프로필 전용(idol·eventCount 0) 팀 행으로 포함한다(라운드9 SIR·天神娘·CoCoRo学園 과 같은 폴백).
+#  → 팀 행에 aliases 가 실려 team-card 가 「天音啓 from とこらび」 모달을 그룹 정본 프로필로 연다.
+ROUND20_PROFILE_ONLY_TEAM_NAMES = ("永久のLovin'Struck（とこらび）",)
+PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND20_PROFILE_ONLY_RANKING_TEAMS + ROUND20_PROFILE_ONLY_TEAM_NAMES
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 

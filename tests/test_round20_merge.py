@@ -6,7 +6,7 @@
 - 신규 프로필 25팀(팀 행이 사라진 COX2 프로필 포함) — 공식 X 아바타 19장(300×300 VP8 webp) · 빈칸 6(TOP MODEL SCHOOL 보호 · ノーミスガールズ · 永宮よる · 永久のLovin'Struck（とこらび） · はーと♡ぶらっつ · NANAMI(ex.QUEENS))
 - TOP MODEL SCHOOL 미성년 보호: hidePhotosAndMemberX · privacyNotice(ja/ko) · excludeFromRanking · excludeFromPromotion · 사진·멤버 X 없음
 - 정크 MOSAiC 1건 제거(서킷 공연장명 오분리) + 재유입 방지 가드(ROUND20_NON_TEAM_JUNK)
-- 커버리지 3,430 / 3,791 = 90.48% (빈 idol 361) · 팀 5,189 · 프로필 2,476 · artist 1,337
+- 커버리지 3,431 / 3,792 = 90.48% (빈 idol 361) · 팀 5,190 · 프로필 2,476 · artist 1,337
 
 표준 라이브러리만 쓴다(네트워크 없음).
 """
@@ -212,17 +212,16 @@ class Round20NewProfileTests(unittest.TestCase):
                 self.assertTrue(str(links.get("link", "")).startswith("https://lit.link/"), name)
             if name in NO_LINK_NAMES:
                 self.assertEqual(links, {}, name)
-            if name != "永久のLovin'Struck（とこらび）":
-                row = self.tby.get(NORM(name))
-                if row is None:
-                    # 2026-12-30 22:19 자동싱크 포털 재수집에서 COX2 의 공연(2027-02-24 Girl's UP!!! vol.432)이 빠져 팀 행이 사라졌다 — 프로필은 보존.
-                    self.assertEqual(name, "COX2")
-                    self.assertIn(NORM(name), self.pby, name)
-                    continue
-                self.assertEqual(row.get("target_type"), "idol", name)
-                self.assertEqual(row.get("category"), "underground", name)
-                self.assertIsNone(row.get("aliasOf"), name)
-                self.assertEqual(row.get("links") or {}, links, name)
+            row = self.tby.get(NORM(name))
+            if row is None:
+                # 2026-12-30 22:19 자동싱크 포털 재수집에서 COX2 의 공연(2027-02-24 Girl's UP!!! vol.432)이 빠져 팀 행이 사라졌다 — 프로필은 보존.
+                self.assertEqual(name, "COX2")
+                self.assertIn(NORM(name), self.pby, name)
+                continue
+            self.assertEqual(row.get("target_type"), "idol", name)
+            self.assertEqual(row.get("category"), "underground", name)
+            self.assertIsNone(row.get("aliasOf"), name)
+            self.assertEqual(row.get("links") or {}, links, name)
 
     def test_yongumi_yoru_x404_has_no_x_link(self):
         p = self.pby.get(NORM("永宮よる"))
@@ -243,6 +242,12 @@ class Round20NewProfileTests(unittest.TestCase):
         self.assertNotIn("photo", p)
         row = self.tby.get(NORM("天音啓 from とこらび"))
         self.assertEqual(row.get("aliasOf"), "永久のLovin'Struck（とこらび）")
+        # 그룹 정본 프로필은 프로필 전용(eventCount 0) 팀 행으로도 포함 — 팀 행의 aliases 로 카드 모달이 정본을 연다.
+        g = self.tby.get(NORM("永久のLovin'Struck（とこらび）"))
+        self.assertIsNotNone(g)
+        self.assertEqual(g.get("eventCount"), 0)
+        self.assertEqual(g.get("aliases"), ["天音啓 from とこらび"])
+        self.assertEqual(g.get("members"), ["天音 啓", "金子 春輝", "岡田 莉空"])
 
     def test_nomissgirls_members(self):
         p = self.pby.get(NORM("ノーミスガールズ"))
@@ -367,22 +372,20 @@ class Round20CoverageTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
-        # 라운드20 병합 뒤(기준 origin/main d4549a50 · 자동싱크 22:19 포털 재수집 뒤): 팀 5,189 · idol 3,791 · 커버 3,430 = 90.48% · 빈 idol 361 · 프로필 2,476.
+        # 라운드20 병합 뒤(기준 origin/main d4549a50 · 자동싱크 22:19 포털 재수집 뒤): 팀 5,190 · idol 3,792 · 커버 3,431 = 90.48% · 빈 idol 361 · 프로필 2,476.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
-        self.assertGreaterEqual(len(teams), 5185)
-        self.assertGreaterEqual(len(idol_teams), 3791)
-        self.assertGreaterEqual(len(covered), 3430)
+        self.assertGreaterEqual(len(teams), 5190)
+        self.assertGreaterEqual(len(idol_teams), 3792)
+        self.assertGreaterEqual(len(covered), 3431)
         self.assertGreaterEqual(round(pct, 2), 90.48)
         self.assertLessEqual(len(idol_teams) - len(covered), 361)
         self.assertEqual(c["target_type"].get("artist", 0), 1337)
         self.assertEqual(c["target_type"].get("character", 0), 61)
         self.assertEqual(c["category"].get("artist"), 1148)
-        self.assertEqual(c["category"].get("underground"), 3306)
+        self.assertEqual(c["category"].get("underground"), 3307)
         self.assertEqual(c["category"].get("major"), 486)
         self.assertEqual(len(self.prof_doc["teams"]), 2476)
         for name in NEWPROF:
-            if name == "永久のLovin'Struck（とこらび）":
-                continue
             row = self.tby.get(NORM(name))
             if row is None:
                 # 2026-12-30 22:19 자동싱크 포털 재수집에서 공연이 빠진 COX2 — 프로필은 보존.
@@ -396,6 +399,7 @@ class Round20CoverageTests(unittest.TestCase):
     def test_round20_profile_only_ranking_tables(self):
         # 2026-12-30 22:19 자동싱크 포털 재수집에서 공연이 빠진 랭킹 3팀 — 프로필 전용(eventCount 0) 팀 행 폴백.
         self.assertEqual(tuple(idol.ROUND20_PROFILE_ONLY_RANKING_TEAMS), ("fairy☆elements", "アイドル失格", "ときめき♡えもーしょん"))
+        self.assertEqual(tuple(idol.ROUND20_PROFILE_ONLY_TEAM_NAMES), ("永久のLovin'Struck（とこらび）",))
         for n in idol.ROUND20_PROFILE_ONLY_RANKING_TEAMS:
             row = self.tby.get(NORM(n))
             self.assertIsNotNone(row, n)
