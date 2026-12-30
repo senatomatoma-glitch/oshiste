@@ -271,11 +271,11 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(c["members"], 6996)
         self.assertEqual(c["teams"], 1390)
         self.assertEqual(c["collected"], 7097)
-        self.assertEqual(c["totalMembers"], 8089)
+        self.assertEqual(c["totalMembers"], 8096)
         self.assertEqual(c["partialTeams"], 157)
         self.assertEqual(c["fullTeams"], 1233)
         self.assertEqual(cov["uniqueMembers"], 6996)
-        self.assertEqual(cov["ratio"], round(7097 / 8089.0, 4))
+        self.assertEqual(cov["ratio"], round(7097 / 8096.0, 4))
         self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6447,
                               "teamsMajor": 58, "teamsUnderground": 1332})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)

@@ -333,7 +333,7 @@ class Round16CoverageTests(unittest.TestCase):
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8096)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])

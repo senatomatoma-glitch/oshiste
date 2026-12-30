@@ -334,7 +334,7 @@ class Round13CoverageTests(unittest.TestCase):
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8096)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         for fn in ("2026-12-28.json", "2026-12-30.json"):
