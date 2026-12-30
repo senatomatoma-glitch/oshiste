@@ -330,7 +330,7 @@
   "records_total": 4271,
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 2,
-  "dropped_duplicate": 5,
+  "dropped_duplicate": 6,
   "status": "cached",
   "unique_events": 2844,
   "duplicates_removed": 1219,
@@ -340,17 +340,17 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 10.0,
-  "events_now": 2839,
+  "age_hours": 11.2,
+  "events_now": 2841,
   "ticketdive_refresh": {
    "pages_ok": 141,
    "pages_failed": 0,
-   "records": 1080,
-   "kept": 929,
+   "records": 1082,
+   "kept": 934,
    "status": "collected",
    "td_added": 14,
-   "td_patched": 3,
-   "td_expanded": 1
+   "td_patched": 5,
+   "td_expanded": 0
   },
   "dropped_excluded_team": 3
  },
@@ -28760,7 +28760,7 @@
     "Seirius",
     "神薙-時うさぎ-"
    ],
-   "price": "",
+   "price": "¥2,300",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
@@ -56690,7 +56690,7 @@
     "わんだふるぱれーど！",
     "Cortile"
    ],
-   "price": "",
+   "price": "¥3,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
@@ -94521,7 +94521,7 @@
     "はいどーも！テラスマです！",
     "ヴィランの掟"
    ],
-   "price": "",
+   "price": "¥2,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
@@ -104793,6 +104793,61 @@
    ],
    "alsoFrom": [
     "eventernote"
+   ]
+  },
+  {
+   "id": "portal-tick-a25c0b92ec",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/REDSUNDAY0117",
+   "artist": "REDSUNDAY",
+   "tour": "출처: TicketDive",
+   "venue": "梅田 Zeela",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.17(일)",
+   "time": "OPEN 10:00 / START 10:20",
+   "openTime": "10:00",
+   "startTime": "10:20",
+   "timeText": "OPEN 10:00 / START 10:20",
+   "lineup": [
+    "ハピネスクラッカー！",
+    "苺愛あまね",
+    "Fortuness",
+    "妖狐繚乱",
+    "むげんこんぜ",
+    "アクアリウム。",
+    "めろでぃらびっと",
+    "Lumi Prima",
+    "AsteRythm"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-17",
+    "checkout": "2027-01-18",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "redsunday 梅田 zeela ハピネスクラッカー！ 苺愛あまね fortuness 妖狐繚乱 むげんこんぜ アクアリウム。 めろでぃらびっと lumi prima asterythm",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/REDSUNDAY0117"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -129217,6 +129272,50 @@
    ]
   },
   {
+   "id": "portal-tick-b026b15759",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/c2xLBipdYTye5RcpukKi",
+   "artist": "BLUEGOATS Re:青春 TOUR 2027 -東京-",
+   "tour": "출처: TicketDive",
+   "venue": "新宿Marble",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "dateLabel": "2027.1.30(토)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "BLUEGOATS"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-30",
+    "checkout": "2027-01-31",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "bluegoats re:青春 tour 2027 -東京- 新宿marble bluegoats",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/c2xLBipdYTye5RcpukKi"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-b19d99a523",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -149418,5 +149517,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-30T20:09:51+09:00"
+ "ticketdiveRefreshedAt": "2026-12-30T21:18:00+09:00"
 }
