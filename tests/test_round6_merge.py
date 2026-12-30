@@ -236,18 +236,19 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         members = self.mf["members"]
         # 2026-12-29 유키 #114084: artist 3팀 멤버 9명 제거 → 6,459→6,450 · collected 6,519→6,510.
         # 2026-12-30 유키 #114119 전수 재조회 반영 → 멤버 7,002 · collected 7,103 · ratio 0.9001.
-        self.assertEqual(len(members), 7002)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7002)
-        self.assertEqual(self.mf["counts"]["members"], 7002)
-        self.assertEqual(self.mf["coverage"]["collected"], 7103)
-        self.assertEqual(self.mf["counts"]["collected"], 7103)
+        #  → 2026-12-30 #114278/#114357: 中村みずき 졸업·二宮和也 artist 제외·サラ 보류 유지 → 멤버 7,000 · collected 7,101.
+        self.assertEqual(len(members), 7000)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7000)
+        self.assertEqual(self.mf["counts"]["members"], 7000)
+        self.assertEqual(self.mf["coverage"]["collected"], 7101)
+        self.assertEqual(self.mf["counts"]["collected"], 7101)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
         self.assertEqual(self.mf["counts"]["totalMembers"], 7891)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(7103 / 7891.0, 4), places=4)
-        self.assertEqual([m["rank"] for m in members], list(range(1, 7003)))
+                               round(7101 / 7891.0, 4), places=4)
+        self.assertEqual([m["rank"] for m in members], list(range(1, 7001)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)
         self.assertNotIn("uta__0624", handles)
@@ -256,8 +257,8 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertNotIn(("≠ME", "菅波 美玲"), names)
         self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"), names)
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"), names)
-        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 550)
-        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6452)
+        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 549)
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6451)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
         self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
                          sum(1 for m in members if m["tier"] == "underground"))
@@ -276,14 +277,15 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         ne = next(t for t in teams if t["name"] == "≠ME")
         # 2026-12-30 유키 #114119 랭킹 갱신: 二宮和也(2위)·AKB48(3위)이 새로 앞에 들어와 ≠ME 4→5위.
         #  followersSum 1,809,784(1,808,021 에서 +1,763) · counted 11/14 partial 그대로.
-        self.assertEqual(ne["rank"], 5)
+        #  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 ≠ME 5→4위(3위 FRUITS ZIPPER · 5위 iLiFE!).
+        self.assertEqual(ne["rank"], 4)
         self.assertEqual(ne["followersSum"], 1809784)
         self.assertEqual(ne["countedMembers"], 11)
         self.assertEqual(ne["memberCount"], 14)
         self.assertTrue(ne["partial"])
         by_rank = {t["rank"]: t["name"] for t in teams}
-        self.assertEqual(by_rank[4], "FRUITS ZIPPER")
-        self.assertEqual(by_rank[6], "iLiFE!")
+        self.assertEqual(by_rank[3], "FRUITS ZIPPER")
+        self.assertEqual(by_rank[5], "iLiFE!")
         self.assertEqual(self.mf["counts"]["partialTeams"], sum(1 for t in teams if t.get("partial")))
         self.assertEqual(self.mf["counts"]["fullTeams"], sum(1 for t in teams if not t.get("partial")))
 

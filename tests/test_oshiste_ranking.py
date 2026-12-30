@@ -125,18 +125,23 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  예외 634(no_handle 573·protected 61). excludeFromRanking 53명(artist 32·NO SEED 7·K-POP 6·BABY HEART 4·Baby DONT Cry 4) 중
         #  41명은 숫자가 있어 exclude_from_ranking, 12명(protected 7·no_handle 5)은 followers null 이라 상태값으로 먼저 분류된다.
         #  artist 3팀 9명도 결과 파일에 excludeFromRanking=true(artist) 로 들어와 kpop_guard 대신 exclude_from_ranking 에 잡힌다.
+        # 2026-12-30 #114357 二宮和也(ARASHI 해체 후 솔로 가수·배우)를 artist·excludeFromRanking=true 로 정정 → kpop_guard 1
+        #  (프로필이 artist·제외 플래그라 결과 파일의 excludeFromRanking=false 보다 팀·멤버 가드가 먼저 작동).
         self.assertEqual(doc["coverage"]["excluded"], {
-            "exclude_from_ranking": 41, "no_handle": 573, "not_found": 104, "suspended": 8, "protected": 61})
+            "exclude_from_ranking": 41, "no_handle": 573, "not_found": 104, "suspended": 8, "protected": 61,
+            "kpop_guard": 1})
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
-        self.assertIsNone(doc["coverage"]["excluded"].get("kpop_guard"))  # 53명 플래그로 먼저 걸러 kpop_guard 0
         # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
         # (2026-12-29 라운드7 島村嬉唄 · エンジェルリリア 제거로 6,521→6,519 — uniqueMembers 6,461→6,459)
         # (2026-12-29 유키 #114084 artist 3팀 멤버 9명 제거로 6,519→6,510 — uniqueMembers 6,459→6,450)
         # (2026-12-30 유키 #114119 전수 재조회로 collected 6,510→7,103 · uniqueMembers 6,450→7,002 · teams 1,264→1,392 ·
         #  ratio 0.825→0.9001. 급변 가드 quarantine 1명(ic_usagi サラ 262→366, +39.7%).)
-        self.assertEqual(doc["coverage"]["collected"], 7103)
-        self.assertEqual(doc["counts"]["members"], 7002)
-        self.assertEqual(doc["counts"]["teams"], 1392)
+        # (2026-12-30 #114278/#114280/#114296: あまいものつめあわせ 中村みずき(22,131) 졸업 제거 → collected 7,103→7,102 · members −1.
+        #  #114357 二宮和也 artist·랭킹 제외 → collected −1 · members −1 · teams −1 · teamsMajor −1.
+        #  ⇒ collected 7,101 · members 7,000 · teams 1,391 · ratio 0.8999 · quarantine 1(ic_usagi, 보류 유지).)
+        self.assertEqual(doc["coverage"]["collected"], 7101)
+        self.assertEqual(doc["counts"]["members"], 7000)
+        self.assertEqual(doc["counts"]["teams"], 1391)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -155,7 +160,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(doc["tierCounts"]["teamsUnderground"], sum(1 for x in self.teams if x["tier"] == "underground"))
 
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
-        """📷 빈 사진 규칙(2026-12-30): 랭킹 멤버 7,002/7,002 전원 사진 보유 — 빈 사진 예외 0."""
+        """📷 빈 사진 규칙(2026-12-30): 랭킹 멤버 7,000/7,000 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
         self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
@@ -171,15 +176,18 @@ class MemberFollowersDataTests(unittest.TestCase):
             self.assertTrue(p.is_file() and p.stat().st_size > 500, m["photo"])
         # 2026-12-28 공식 보강: #4 ちとせよしの 포함 21명 사진 채움(빈 사진 23 → 2)
         #  → 2026-12-30 랭킹 갱신으로 二宮和也(2,966,783) 1위 진입, ちとせよしの 5위.
+        #  → 2026-12-30 #114357 二宮和也를 artist·랭킹 제외 → 1위는 =LOVE 佐々木舞香(585,807), ちとせよしの 4위.
         by_rank = {m["rank"]: m for m in self.members}
-        self.assertEqual(by_rank[1]["name"], "二宮和也")
-        self.assertEqual(by_rank[5]["name"], "ちとせよしの")
-        self.assertEqual(by_rank[5]["photo"], "assets/teams/amatsume111-m4.webp")
-        self.assertTrue((ROOT / by_rank[5]["photo"]).is_file())
-        # 2026-12-30 TOP100 새 진입 #91 兎遊(うゆさきな) — 공식 X 아바타(라이브 프로필 이미지)로 사진 보유.
-        self.assertEqual(by_rank[91]["name"], "兎遊")
-        self.assertEqual(by_rank[91]["photo"], "assets/teams/t8bf91fbf-m2.webp")
-        self.assertTrue((ROOT / by_rank[91]["photo"]).is_file())
+        self.assertEqual(by_rank[1]["name"], "佐々木舞香")
+        self.assertEqual(by_rank[1]["team"], "=LOVE")
+        self.assertEqual(by_rank[4]["name"], "ちとせよしの")
+        self.assertEqual(by_rank[4]["photo"], "assets/teams/amatsume111-m4.webp")
+        self.assertTrue((ROOT / by_rank[4]["photo"]).is_file())
+        # 2026-12-30 TOP100 새 진입 兎遊(うゆさきな) — 공식 X 아바타(라이브 프로필 이미지)로 사진 보유(#91→#90).
+        self.assertEqual(by_rank[90]["name"], "兎遊")
+        self.assertEqual(by_rank[90]["photo"], "assets/teams/t8bf91fbf-m2.webp")
+        self.assertTrue((ROOT / by_rank[90]["photo"]).is_file())
+        self.assertNotIn("二宮和也", {m["name"] for m in self.members})
         self.assertLessEqual(len(gaps["empty"]), 2)
 
     def test_photo_gaps_flags_new_empty_photo_and_top100_violation(self):
@@ -405,7 +413,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         raw = read("data/idol_member_followers.json")
         masked = re.sub(
             r'"(rank|rankDelta|followers|followersDelta|followersSum|memberCount|countedMembers|officialXFollowers|collected|'
-            r'uniqueMembers|totalMembers|ratio|quarantined|previous|current|deltaPct|partialTeams|'
+            r'uniqueMembers|totalMembers|ratio|quarantined|previous|current|delta|deltaPct|tierRank|tierRankDelta|partialTeams|'
             r'fullTeams|members|teams|schema|version)":\s*-?[0-9.]+',
             r'"\1": 0', raw)
         self.assertEqual(idol.public_safety_violations(masked), [])
@@ -845,9 +853,11 @@ class RankDeltaTests(unittest.TestCase):
         snap = followers.make_snapshot(doc, "2026-12-21")
         self.assertEqual(snap["date"], "2026-12-21")
         self.assertEqual(set(snap["members"]), {"aa1", "aa2"})
-        self.assertEqual(snap["members"]["aa1"], {"rank": 1, "followers": 21000})
+        # 2026-12-30 #114452 — 같은 tier 안 순위 등락(tierRankDelta)을 위해 스냅샷 항목에 tier 도 담는다
+        self.assertEqual(snap["members"]["aa1"], {"rank": 1, "followers": 21000, "tier": "underground"})
         self.assertEqual(snap["teams"]["alpha"]["rank"], 1)
         self.assertEqual(snap["teams"]["alpha"]["followersSum"], 36000)
+        self.assertEqual(snap["teams"]["alpha"].get("tier"), "underground")
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp) / "follower_snapshots"
             followers.save_snapshot(str(d), "2026-12-21", doc)
@@ -855,7 +865,7 @@ class RankDeltaTests(unittest.TestCase):
             self.assertEqual(followers.list_snapshot_dates(str(d)), ["2026-12-21", "2026-12-28"])
             self.assertTrue((d / "2026-12-21.json").exists())
             saved = json.loads((d / "2026-12-21.json").read_text(encoding="utf-8"))
-            self.assertEqual(saved["members"]["aa1"], {"rank": 1, "followers": 21000})
+            self.assertEqual(saved["members"]["aa1"], {"rank": 1, "followers": 21000, "tier": "underground"})
             # 현재 날짜보다 이전 날짜 중 가장 최근 스냅샷을 고른다
             date, prev = followers.find_prev_snapshot(str(d), "2026-12-29")
             self.assertEqual(date, "2026-12-28")
@@ -1163,9 +1173,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229b">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261229a">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230a">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261228c" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230a" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)

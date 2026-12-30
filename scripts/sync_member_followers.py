@@ -99,9 +99,9 @@ MAJOR_TEAM_NAMES = (
     #    高嶺のなでしこ(ビクター 2024-02-21 메이저) · i☆Ris(エイベックス×81プロデュース 声優アイドル 유닛).
     "モーニング娘。'27", "アンジュルム(ex.スマイレージ)", "ロージークロニクル", "Hey! Say! JUMP",
     "iLiFE!", "高嶺のなでしこ", "i☆Ris",
-    # 2026-12-29 유키 1/4 조회 전 보완 — 새로 idol major 프로필을 보강한 HANA·二宮和也(둘 다 category=major)를
-    # 랭킹 tier 에서도 「메이저」 로 맞춘다(프로필만 있고 순위 데이터에는 아직 없음 — 1/4 수집 뒤 tier 정합).
-    "HANA", "二宮和也",
+    # 2026-12-29 유키 1/4 조회 전 보완 — 새로 idol major 프로필을 보강한 HANA 를 랭킹 tier 에서도 「메이저」 로 맞춘다.
+    # (二宮和也는 2026-12-30 세나님 지시 #114357 로 artist·excludeFromRanking=true — 랭킹 대상에서 뺐다.)
+    "HANA",
     # 2026-12-29 유키 #114053 — EBiDAN NEXT(149명) category=major 정합(랭킹·홍보 제외 플래그로 순위 데이터에는 들어가지 않는다).
     "EBiDAN NEXT",
     # 2026-12-29 라운드7 배지 정합화 — teams·profile category=major 와 랭킹 tier 를 맞춘 B 42팀
@@ -486,7 +486,11 @@ def is_quarantine(new_val: int, prev_val) -> bool:
 # --------------------------------------------------------------------------- 전주 대비 등락 (스냅샷)
 
 def _snapshot_member_index(doc: dict) -> dict:
-    """랭킹 문서 → {handle: {rank, followers}} (스냅샷에 필요한 값만)."""
+    """랭킹 문서 → {handle: {rank, followers, tier}} (스냅샷에 필요한 값만).
+
+    tier 는 「메이저/지하」 필터 탭에서 같은 tier 안 순위 등락(tierRankDelta)을 다시 매기는 기준이다
+    (2026-12-30 #114452 — 지하/메이저 1위에 ▼1 같은 모순 배지가 뜨던 문제).
+    """
     out = {}
     for m in (doc or {}).get("members") or []:
         if not isinstance(m, dict):
@@ -497,12 +501,15 @@ def _snapshot_member_index(doc: dict) -> dict:
             continue
         if not isinstance(total, int) or isinstance(total, bool):
             continue
-        out[handle] = {"rank": rank, "followers": total}
+        rec = {"rank": rank, "followers": total}
+        if m.get("tier") in ("major", "underground"):
+            rec["tier"] = m["tier"]
+        out[handle] = rec
     return out
 
 
 def _snapshot_team_index(doc: dict) -> dict:
-    """랭킹 문서 → {teamKey: {rank, followersSum}}."""
+    """랭킹 문서 → {teamKey: {rank, followersSum, tier}}."""
     out = {}
     for t in (doc or {}).get("teams") or []:
         if not isinstance(t, dict):
@@ -513,7 +520,10 @@ def _snapshot_team_index(doc: dict) -> dict:
             continue
         if not isinstance(total, int) or isinstance(total, bool):
             continue
-        out[key] = {"rank": rank, "followersSum": total}
+        rec = {"rank": rank, "followersSum": total}
+        if t.get("tier") in ("major", "underground"):
+            rec["tier"] = t["tier"]
+        out[key] = rec
     return out
 
 
@@ -575,13 +585,62 @@ def archive_snapshot(snapshots_dir: str, doc) -> str:
     return save_snapshot(snapshots_dir, date, doc)
 
 
-def apply_deltas(doc: dict, prev_snapshot) -> dict:
+def _tier_of_record(rec) -> str:
+    """레코드의 tier — major 만 major, 나머지(underground·미기재)는 underground."""
+    if isinstance(rec, dict) and rec.get("tier") == "major":
+        return "major"
+    if isinstance(rec, dict) and rec.get("tier") == "underground":
+        return "underground"
+    return ""
+
+
+# 2026-12-28 스냅샷(data/follower_snapshots/2026-12-28.json)에는 tier 필드가 없다(그때 스냅샷 서식에 없었음).
+# 그 주 랭킹 문서(커밋 300b1e2d · generatedAt 2026-12-28T13:59:05+09:00 · 6,462명/1,267팀 — 스냅샷과 순위·값 전수 일치)에서
+# 확인한 tier 를 보완표로 둔다. 이후 스냅샷(2026-12-30~)은 tier 를 직접 담으므로 이 표는 2026-12-28 에만 쓰인다.
+SNAPSHOT_TIER_HINTS = {
+    "2026-12-28": {
+        "members": {
+            "suganami_mirei": "major", "uta__0624": "underground", "ufk_yeshappy": "underground",
+            "jiemei_tsumugi": "underground", "bavorock0223": "underground", "ikuro9": "underground",
+            "yamaga_jr_gong": "underground", "arisa_rabbitbit": "underground", "sugoigasuto": "underground",
+            "kousukeusemusic": "underground", "boasenpai": "underground", "mby_ruru_": "underground",
+            "momose_sena": "underground", "tsi_999": "underground", "livreal_fuyumu": "underground",
+            "more_mio_m": "underground", "buchi_sugoi_usa": "underground", "mby_mei": "underground",
+            "mint_icenuts": "underground", "yokoyama_hiyori": "underground", "asagiri_s2": "underground",
+            "ic_usagi": "underground", "lilia_hns": "underground", "melnoir_nana": "underground",
+        },
+        "teams": {
+            "朝練ガールズ": "underground", "すごいバンド名にしたかった": "underground", "哲誠": "underground",
+        },
+    },
+}
+
+
+def _tier_rank_index(ordered_items, key_of, tier_of):
+    """이미 rank 순서인 레코드 목록 → {key: 같은 tier 안에서의 순번(1..N)}."""
+    counters = {}
+    out = {}
+    for item in ordered_items:
+        key, tier = key_of(item), tier_of(item)
+        if not key or tier not in ("major", "underground"):
+            continue
+        counters[tier] = counters.get(tier, 0) + 1
+        out[key] = counters[tier]
+    return out
+
+
+def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
     """doc 의 멤버·팀 레코드에 rankDelta · followersDelta · isNew, 루트에 comparedTo · prevSnapshot 을 기록한다.
 
     - rankDelta = prevRank - currRank  (양수 = 순위 상승 ▲ · 음수 = 하락 ▼ · 0 = 유지)
     - followersDelta = currFollowers - prevFollowers (팀은 followersSum 기준)
     - isNew = 이전 스냅샷에 없던 멤버/팀
     - 비교할 이전 스냅샷이 없으면(comparedTo null) 등락을 지어내지 않고 모두 null / isNew=false 로 둔다.
+
+    2026-12-30 #114452 — 「메이저/지하」 필터 탭에서도 전체 기준 rankDelta 를 그대로 써서
+    '지하 1위 ▼1' 같은 모순 배지가 뜨던 문제: 같은 tier 안 순번(tierRank)과 그 등락(tierRankDelta)을 따로
+    기록한다. 이전 스냅샷에 tier 가 없으면(2026-12-28.json) 직전 라이브 문서(prev_doc) 또는 현재 문서의 tier 로
+    이전 tier 순번을 다시 매긴다.
     """
     prev_date = None
     prev_members = {}
@@ -594,14 +653,58 @@ def apply_deltas(doc: dict, prev_snapshot) -> dict:
             prev_teams = prev_snapshot.get("teams") if isinstance(prev_snapshot.get("teams"), dict) else {}
     doc["comparedTo"] = prev_date
     doc["prevSnapshot"] = prev_date
-    for m in doc.get("members") or []:
-        if not isinstance(m, dict):
-            continue
+
+    members = [m for m in (doc.get("members") or []) if isinstance(m, dict)]
+    teams = [t for t in (doc.get("teams") or []) if isinstance(t, dict)]
+    mkey = lambda m: str(m.get("handle") or "").strip().lower().lstrip("@")
+    tkey = lambda t: str(t.get("teamKey") or "").strip()
+    curr_member_tier_rank = _tier_rank_index(sorted(members, key=lambda m: m.get("rank") or 0),
+                                             mkey, lambda m: _tier_of_record(m))
+    curr_team_tier_rank = _tier_rank_index(sorted(teams, key=lambda t: t.get("rank") or 0),
+                                           tkey, lambda t: _tier_of_record(t))
+    # 이전 tier 순번: 스냅샷 tier → (없으면) 직전 라이브 문서 tier → (그래도 없으면) 현재 문서 tier
+    prev_doc_member_tier = {}
+    prev_doc_team_tier = {}
+    if isinstance(prev_doc, dict) and not prev_doc.get("isSample"):
+        for m in prev_doc.get("members") or []:
+            if isinstance(m, dict) and m.get("handle"):
+                prev_doc_member_tier[mkey(m)] = _tier_of_record(m)
+        for t in prev_doc.get("teams") or []:
+            if isinstance(t, dict) and t.get("teamKey"):
+                prev_doc_team_tier[tkey(t)] = _tier_of_record(t)
+    curr_member_tier = {mkey(m): _tier_of_record(m) for m in members if mkey(m)}
+    curr_team_tier = {tkey(t): _tier_of_record(t) for t in teams if tkey(t)}
+
+    def _prev_tier_ranks(entries, prev_doc_tier, curr_tier, hint_map):
+        ordered = sorted([(k, v) for k, v in entries.items() if isinstance(v, dict)],
+                         key=lambda kv: kv[1].get("rank") if isinstance(kv[1].get("rank"), int) else 10 ** 9)
+        counters = {}
+        out = {}
+        for k, rec in ordered:
+            tier = _tier_of_record(rec) or hint_map.get(k) or prev_doc_tier.get(k) or curr_tier.get(k) or ""
+            if tier not in ("major", "underground"):
+                continue
+            counters[tier] = counters.get(tier, 0) + 1
+            out[k] = counters[tier]
+        return out
+
+    hints = SNAPSHOT_TIER_HINTS.get(prev_date or "") or {}
+    prev_member_tier_rank = _prev_tier_ranks(prev_members, prev_doc_member_tier, curr_member_tier,
+                                             hints.get("members") or {}) if prev_date else {}
+    prev_team_tier_rank = _prev_tier_ranks(prev_teams, prev_doc_team_tier, curr_team_tier,
+                                           hints.get("teams") or {}) if prev_date else {}
+
+    for m in members:
         if prev_date is None:
             m["rankDelta"], m["followersDelta"], m["isNew"] = None, None, False
+            m["tierRank"] = curr_member_tier_rank.get(mkey(m))
+            m["tierRankDelta"] = None
             continue
-        handle = str(m.get("handle") or "").strip().lower().lstrip("@")
+        handle = mkey(m)
         prev = prev_members.get(handle) if handle else None
+        tr, ptr = curr_member_tier_rank.get(handle), prev_member_tier_rank.get(handle)
+        m["tierRank"] = tr
+        m["tierRankDelta"] = (ptr - tr) if (tr is not None and ptr is not None) else None
         if (not isinstance(prev, dict)
                 or not isinstance(prev.get("rank"), int) or isinstance(prev.get("rank"), bool)
                 or not isinstance(prev.get("followers"), int) or isinstance(prev.get("followers"), bool)):
@@ -610,14 +713,17 @@ def apply_deltas(doc: dict, prev_snapshot) -> dict:
         m["rankDelta"] = prev["rank"] - int(m["rank"])
         m["followersDelta"] = int(m["followers"]) - prev["followers"]
         m["isNew"] = False
-    for t in doc.get("teams") or []:
-        if not isinstance(t, dict):
-            continue
+    for t in teams:
         if prev_date is None:
             t["rankDelta"], t["followersDelta"], t["isNew"] = None, None, False
+            t["tierRank"] = curr_team_tier_rank.get(tkey(t))
+            t["tierRankDelta"] = None
             continue
-        key = str(t.get("teamKey") or "").strip()
+        key = tkey(t)
         prev = prev_teams.get(key) if key else None
+        tr, ptr = curr_team_tier_rank.get(key), prev_team_tier_rank.get(key)
+        t["tierRank"] = tr
+        t["tierRankDelta"] = (ptr - tr) if (tr is not None and ptr is not None) else None
         if (not isinstance(prev, dict)
                 or not isinstance(prev.get("rank"), int) or isinstance(prev.get("rank"), bool)
                 or not isinstance(prev.get("followersSum"), int) or isinstance(prev.get("followersSum"), bool)):
@@ -664,6 +770,16 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
     team_cat = {t["teamKey"]: t.get("category") for t in teams_prof}
     team_region = {t["teamKey"]: t.get("region", "unknown") for t in teams_prof}
     prev_map = prev_follower_map(prev_doc) if quarantine_enabled else {}
+    if (quarantine_enabled and isinstance(prev_doc, dict) and not prev_doc.get("isSample")
+            and isinstance(prev_snapshot, dict) and isinstance(prev_snapshot.get("members"), dict)):
+        # 직전 확정 랭킹 스냅샷(지난주)에만 있는 핸들은 그 값과 비교한다 — 지난 갱신에서 급변 보류돼
+        # 라이브 문서(members)에서 빠진 계정(예: ic_usagi サラ 262→366)이 다시 조용히 복귀하지 않게.
+        for h, rec in prev_snapshot["members"].items():
+            hh = str(h or "").lower().lstrip("@")
+            if hh and hh not in prev_map and isinstance(rec, dict):
+                v = parse_followers(rec.get("followers"))
+                if v is not None:
+                    prev_map[hh] = v
 
     # 결과 정리 — 유효한 숫자이면서 프로필에 맞는 멤버만 남긴다(지어내지 않는다).
     matched = []
@@ -717,13 +833,20 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         prev_val = prev_map.get(clean_handle)
         if quarantine_enabled and prev_val is not None and is_quarantine(followers, prev_val):
             stats["quarantined"] += 1
+            # ranking.html 상단 뉴스 배너가 그대로 읽는 기록 — 이름·팀명·핸들·이전/새 팔로워·증감(명·%)·사유.
             quarantined.append({
                 "handle": clean_handle,
                 "name": member["name"],
+                "nameKo": member.get("nameKo") or "",
                 "team": member["team"],
+                "teamKey": member["teamKey"],
                 "previous": prev_val,
                 "current": followers,
+                "delta": followers - prev_val,
                 "deltaPct": round((followers - prev_val) / float(prev_val or 1), 4),
+                "reason": "sudden_change_guard",
+                "reasonNote": "직전 대비 ±30% 또는 ±5,000명 초과 — 급변 자동 보류(랭킹 미반영)",
+                "checkedAt": str(entry.get("checkedAt") or "").strip() or checked_at,
             })
             continue
         matched.append({
@@ -855,7 +978,7 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         "members": out_members,
         "teams": out_teams,
     }
-    apply_deltas(doc, prev_snapshot)
+    apply_deltas(doc, prev_snapshot, prev_doc)
     return doc, stats
 
 

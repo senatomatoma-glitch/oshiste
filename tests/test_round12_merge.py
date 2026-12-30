@@ -436,12 +436,12 @@ class Round12CoverageTests(unittest.TestCase):
         self.assertIsNotNone(self.pby.get(NORM("Number_i")))
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)
         self.assertIs(self.tby[NORM("EBiDAN NEXT")].get("excludeFromRanking"), True)
-        # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) 무변경
-        self.assertEqual(self.mf["counts"]["members"], 7002)
-        self.assertEqual(self.mf["counts"]["teams"], 1392)
+        # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) → #114278/#114357 정리로 7,000명 · 1,391팀
+        self.assertEqual(self.mf["counts"]["members"], 7000)
+        self.assertEqual(self.mf["counts"]["teams"], 1391)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 550, "membersUnderground": 6452,
-                                                 "teamsMajor": 59, "teamsUnderground": 1333})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
+                                                 "teamsMajor": 58, "teamsUnderground": 1333})
         # 과거 랭킹 스냅샷(2026-12-28)과 새 스냅샷(2026-12-30) 모두 보존
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)

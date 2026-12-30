@@ -1,0 +1,392 @@
+"""✨ あまいものつめあわせ 멤버 교체 · サラ 급변 보류 · 二宮和也 artist 제외 · tier 등락 · 音楽忘年会OME 가격 — 회귀 테스트.
+
+2026-12-30 세나님 지시:
+  · #114278/#114280 あまいものつめあわせ: 中村みずき 졸업 제거 + 白石ふみか 추가(5명)
+  · #114296/#114310/#114322/#114380/#114399 サラ(ic_usagi 262→366) 급변 가드 유지 + ranking.html 최상단 뉴스 배너(JS 쪽은 node 테스트)
+  · #114357 二宮和也 artist·랭킹 제외 → 佐々木舞香(=LOVE) 1위 복귀
+  · #114452 tier(메이저/지하) 필터 안에서 순위 등락(tierRankDelta) 재계산
+  · #114428 アメリカ村 BEYOND 〈15周年〉音楽忘年会OME 가격 정정(0엔 → 18세 이상 ¥1,000 / 18세 미만 무료)
+
+표준 라이브러리만 쓴다(네트워크·브라우저 없음).
+"""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import oshiste_event_patches as patches  # noqa: E402
+import oshiste_free_live as free_live  # noqa: E402
+import sync_idol_stay as idol  # noqa: E402
+import sync_member_followers as followers  # noqa: E402
+
+LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>')
+
+
+def read(name: str) -> str:
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def load_json(name: str):
+    return json.loads(read(name))
+
+
+def assert_webp_300(tc, rel: str):
+    fp = ROOT / rel
+    tc.assertTrue(fp.is_file(), rel)
+    raw = fp.read_bytes()
+    tc.assertTrue(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", rel)
+    tc.assertGreater(len(raw), 1000, rel)
+    tc.assertEqual(raw[12:16], b"VP8 ", rel)
+    tc.assertEqual(raw[23:26], b"\x9d\x01\x2a", rel)
+    tc.assertEqual(int.from_bytes(raw[26:28], "little"), 300, rel)
+    tc.assertEqual(int.from_bytes(raw[28:30], "little"), 300, rel)
+
+
+_CACHE = {}
+
+
+def _shared():
+    """큰 JSON(프로필·팀 DB·랭킹)은 한 번만 읽어 모든 테스트 클래스가 같이 쓴다(전체 스위트 메모리 절약)."""
+    if not _CACHE:
+        prof = load_json("data/idol_team_profiles.json")
+        teams_db = load_json("data/idol_teams.json")
+        mf = load_json("data/idol_member_followers.json")
+        _CACHE.update({
+            "prof": prof,
+            "teams_db": teams_db,
+            "mf": mf,
+            "pby": {t["name"]: t for t in prof["teams"] if t.get("name")},
+            "tby": {t["name"]: t for t in teams_db["teams"] if t.get("name")},
+            "mby_handle": {m["handle"]: m for m in mf["members"]},
+            "team_by_key": {t["teamKey"]: t for t in mf["teams"]},
+            "snap28": load_json("data/follower_snapshots/2026-12-28.json"),
+            "snap30": load_json("data/follower_snapshots/2026-12-30.json"),
+        })
+    return _CACHE
+
+
+def tearDownModule():
+    # 전체 스위트 메모리 절약 — 이 파일이 끝나면 큰 JSON 캐시를 놓아 준다.
+    _CACHE.clear()
+
+
+class _Base(unittest.TestCase):
+    # 클래스 속성으로 붙잡지 않고 매번 캐시에서 읽는다 — tearDownModule 의 _CACHE.clear() 로 바로 놓아 준다.
+    prof = property(lambda self: _shared()["prof"])
+    teams_db = property(lambda self: _shared()["teams_db"])
+    mf = property(lambda self: _shared()["mf"])
+    pby = property(lambda self: _shared()["pby"])
+    tby = property(lambda self: _shared()["tby"])
+    mby_handle = property(lambda self: _shared()["mby_handle"])
+    team_by_key = property(lambda self: _shared()["team_by_key"])
+    snap28 = property(lambda self: _shared()["snap28"])
+    snap30 = property(lambda self: _shared()["snap30"])
+
+
+class AmaimonoSwapTests(_Base):
+    TEAM = "あまいものつめあわせ"
+    OLD = "中村みずき"
+    NEW = "白石ふみか"
+
+    def test_profile_replaced_mizuki_with_fumika(self):
+        p = self.pby[self.TEAM]
+        self.assertEqual(p["members"], ["篠見星奈", "高橋桃子", "西緒りり", "ちとせよしの", "白石ふみか"])
+        self.assertEqual(p["membersKo"], ["시노미 세이나", "타카하시모모코", "니시오리리", "치토세요시노", "시라이시 후미카"])
+        self.assertEqual(p["memberCount"], 5)
+        self.assertIn("現在5人で活動中", p["bioJa"])
+        names = [m["name"] for m in p["memberProfiles"]]
+        self.assertEqual(names, p["members"])
+        self.assertNotIn(self.OLD, names)
+        self.assertNotIn("13mizuki_5", read("data/idol_team_profiles.json"))
+        fumika = next(m for m in p["memberProfiles"] if m["name"] == self.NEW)
+        self.assertEqual(fumika["nameKo"], "시라이시 후미카")
+        self.assertEqual(fumika["xUrl"], "https://x.com/shiraishifumika")
+        self.assertEqual(fumika["photo"], "assets/teams/amatsume111-m6.webp")
+        self.assertEqual(fumika.get("photoSource"), "official_x_avatar")
+        self.assertEqual(fumika.get("photoSourceUrl"), "https://unavatar.io/x/shiraishifumika")
+        assert_webp_300(self, fumika["photo"])
+        # 공식 근거(졸업 2026-11-21 · 신규 멤버 12-05 加入発表 / 12-23 プレデビューライブ)를 evidence 에 남긴다
+        self.assertIn("中村みずき 졸업", p["evidence"])
+        self.assertIn("白石ふみか", p["evidence"])
+
+    def test_team_db_row_replaced_too(self):
+        t = self.tby[self.TEAM]
+        self.assertEqual(t["members"], ["篠見星奈", "高橋桃子", "西緒りり", "ちとせよしの", "白石ふみか"])
+        self.assertEqual(t["membersKo"], ["시노미 세이나", "타카하시모모코", "니시오리리", "치토세요시노", "시라이시 후미카"])
+        self.assertEqual([m["name"] for m in t["memberProfiles"]], t["members"])
+        fumika = next(m for m in t["memberProfiles"] if m["name"] == self.NEW)
+        self.assertEqual(fumika["xUrl"], "https://x.com/shiraishifumika")
+        self.assertNotIn("13mizuki_5", read("data/idol_teams.json"))
+
+    def test_ranking_removed_mizuki_and_recomputed_team(self):
+        self.assertNotIn("13mizuki_5", self.mby_handle)
+        self.assertNotIn(self.OLD, {m["name"] for m in self.mf["members"]})
+        # 白石ふみか은 아직 팔로워 수집 전(유키 12-29 결과 파일 7,891행에 없음) → 프로필에만 추가, 랭킹 0건(가짜 숫자 금지)
+        self.assertNotIn("shiraishifumika", self.mby_handle)
+        self.assertNotIn(self.NEW, {m["name"] for m in self.mf["members"]})
+        t = self.team_by_key[self.TEAM]
+        self.assertEqual(t["followersSum"], 668895)      # 691,026 − 22,131(中村みずき)
+        self.assertEqual(t["countedMembers"], 4)
+        self.assertEqual(t["memberCount"], 5)
+        self.assertIs(t["partial"], True)
+        self.assertEqual(t["rank"], 12)                  # 13 → 12 (二宮和也 제외 + 자체 합계 하락)
+        self.assertEqual(t["tierRank"], 2)
+        self.assertEqual(t["tierRankDelta"], 0)          # 12-28 스냅샷에서도 지하 2위
+        self.assertEqual(t["followersDelta"], 668895 - 691190)  # vs 2026-12-28 스냅샷 691,190
+        ranks = [m["rank"] for m in self.mf["members"]]
+        self.assertEqual(ranks, list(range(1, len(self.mf["members"]) + 1)))
+
+    def test_underground_top10_order_unchanged(self):
+        # 지하 그룹 TOP10 순서: 2026-12-28 → 2026-12-30 그대로 (あまいものつめあわせ 합계만 668,895 로 하락)
+        ug = [t for t in self.mf["teams"] if t["tier"] != "major"][:10]
+        self.assertEqual([t["name"] for t in ug], [
+            "ZOCX", "あまいものつめあわせ", "#よーよーよー", "きゅるりんってしてみて", "のんふぃく！",
+            "unFinale Tokyo", "#Mooove!", "夜光性アミューズ", "最終未来少女", "AVAM"])
+        self.assertEqual([t["followersSum"] for t in ug], [
+            693182, 668895, 557501, 529039, 521301, 517499, 481518, 433178, 426899, 398544])
+
+    def test_snapshots_today_updated_past_untouched(self):
+        # 2026-12-28 과거 스냅샷은 원본 무변경(中村みずき 22,140 그대로 · tier 필드 없음)
+        self.assertEqual(self.snap28["members"]["13mizuki_5"], {"rank": 467, "followers": 22140})
+        self.assertEqual(self.snap28["teams"]["あまいものつめあわせ"], {"rank": 11, "followersSum": 691190})
+        self.assertNotIn("tier", self.snap28["members"]["13mizuki_5"])
+        # 2026-12-30 스냅샷은 재계산 반영(中村みずき·二宮和也·サラ 없음 · tier 포함)
+        self.assertNotIn("13mizuki_5", self.snap30["members"])
+        self.assertNotIn("nino_honmono", self.snap30["members"])
+        self.assertNotIn("ic_usagi", self.snap30["members"])
+        self.assertNotIn("二宮和也", self.snap30["teams"])
+        self.assertEqual(self.snap30["teams"]["あまいものつめあわせ"], {"rank": 12, "followersSum": 668895, "tier": "underground"})
+        self.assertEqual(len(self.snap30["members"]), 7000)
+        self.assertEqual(len(self.snap30["teams"]), 1391)
+
+
+class SaraQuarantineTests(_Base):
+    def test_sara_stays_quarantined_with_full_record(self):
+        self.assertEqual(self.mf["counts"]["quarantined"], 1)
+        self.assertEqual(len(self.mf["quarantine"]), 1)
+        q = self.mf["quarantine"][0]
+        self.assertEqual(q["handle"], "ic_usagi")
+        self.assertEqual(q["name"], "サラ")
+        self.assertEqual(q["nameKo"], "사라")
+        self.assertEqual(q["team"], "アイコノクラズム")
+        self.assertEqual(q["teamKey"], "アイコノクラズム")
+        self.assertEqual(q["previous"], 262)
+        self.assertEqual(q["current"], 366)
+        self.assertEqual(q["delta"], 104)
+        self.assertEqual(q["deltaPct"], 0.3969)
+        self.assertEqual(q["reason"], "sudden_change_guard")
+        self.assertTrue(q.get("reasonNote"))
+        self.assertTrue(q.get("checkedAt"))
+        # 내역: 이름·팀명·핸들·이전/새 팔로워·증감률·사유 모두 기록
+        for key in ("name", "team", "handle", "previous", "current", "deltaPct", "reason"):
+            self.assertIn(key, q)
+
+    def test_sara_not_in_ranking_and_team_counts_unchanged(self):
+        self.assertNotIn("ic_usagi", self.mby_handle)
+        t = self.team_by_key["アイコノクラズム"]
+        self.assertEqual(t["countedMembers"], 3)
+        self.assertEqual(t["memberCount"], 5)
+        self.assertIs(t["partial"], True)
+        self.assertEqual(t["followersSum"], 2317)
+        self.assertEqual(self.mf["counts"]["collected"], 7101)
+
+    def test_guard_keeps_hold_when_prev_doc_lacks_quarantined_handle(self):
+        # 직전 라이브 문서(members)에서 빠진 급변 보류 계정도 직전 스냅샷(지난주 확정 랭킹) 값과 비교해 계속 보류한다.
+        profiles = {"teams": [{
+            "name": "ALPHA", "photo": "assets/teams/alpha.webp", "memberCount": 2,
+            "members": ["A One", "A Two"],
+            "memberProfiles": [
+                {"name": "A One", "nameKo": "에이원", "photo": "assets/teams/a1.webp", "xUrl": "https://x.com/aa1"},
+                {"name": "A Two", "nameKo": "에이투", "photo": "assets/teams/a2.webp", "xUrl": "https://x.com/aa2"},
+            ]}]}
+        prev_doc = {"isSample": False, "members": [{"handle": "aa2", "followers": 900}]}   # aa1 없음(지난주 보류)
+        prev_snapshot = {"date": "2026-12-28", "members": {"aa1": {"rank": 9, "followers": 262}, "aa2": {"rank": 1, "followers": 900}},
+                         "teams": {}}
+        results = [{"handle": "aa1", "followers": 366, "checkedAt": "2026-12-30T00:00:00+09:00"},
+                   {"handle": "aa2", "followers": 900, "checkedAt": "2026-12-30T00:00:00+09:00"}]
+        now = __import__("datetime").datetime(2026, 12, 30, 9, 0, tzinfo=__import__("datetime").timezone.utc)
+        doc, stats = followers.build_document(profiles, {}, results, "2026-12-30", now,
+                                               prev_doc=prev_doc, prev_snapshot=prev_snapshot)
+        self.assertEqual(stats["quarantined"], 1)
+        self.assertEqual([q["handle"] for q in doc["quarantine"]], ["aa1"])
+        q = doc["quarantine"][0]
+        self.assertEqual((q["previous"], q["current"], q["delta"]), (262, 366, 104))
+        self.assertEqual(q["deltaPct"], 0.3969)
+        self.assertEqual(q["reason"], "sudden_change_guard")
+        self.assertNotIn("aa1", [m["handle"] for m in doc["members"]])
+
+
+class NinomiyaArtistTests(_Base):
+    NAME = "二宮和也"
+
+    def test_profile_and_team_row_are_artist_and_excluded(self):
+        p = self.pby[self.NAME]
+        self.assertEqual(p.get("target_type"), "artist")
+        self.assertEqual(p.get("category"), "artist")
+        self.assertIs(p.get("excludeFromRanking"), True)
+        self.assertIs(p["memberProfiles"][0].get("excludeFromRanking"), True)
+        self.assertIn("114357", p.get("evidence", ""))
+        row = self.tby[self.NAME]
+        self.assertEqual(row.get("target_type"), "artist")
+        self.assertEqual(row.get("category"), "artist")
+        self.assertIs(row.get("excludeFromRanking"), True)
+        self.assertIs(row["memberProfiles"][0].get("excludeFromRanking"), True)
+
+    def test_sync_idol_stay_overrides(self):
+        key = idol._norm_name(self.NAME)
+        self.assertEqual(idol.TEAM_TARGET_OVERRIDES.get(key), "artist")
+        self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(key), "artist")
+        self.assertNotIn(self.NAME, followers.MAJOR_TEAM_NAMES)
+
+    def test_removed_from_ranking_and_sasaki_is_back_at_no_1(self):
+        self.assertNotIn("nino_honmono", self.mby_handle)
+        self.assertNotIn(self.NAME, {m["name"] for m in self.mf["members"]})
+        self.assertNotIn(self.NAME, {t["name"] for t in self.mf["teams"]})
+        top = self.mf["members"][0]
+        self.assertEqual(top["name"], "佐々木舞香")
+        self.assertEqual(top["team"], "=LOVE")
+        self.assertEqual(top["followers"], 585807)
+        self.assertEqual(top["tierRank"], 1)
+        self.assertEqual(top["tierRankDelta"], 0)
+        self.assertEqual(self.mf["teams"][0]["name"], "=LOVE")
+        self.assertEqual(self.mf["coverage"]["excluded"].get("kpop_guard"), 1)  # 二宮和也 artist 가드
+
+    def test_counts_recomputed(self):
+        c, cov, tc = self.mf["counts"], self.mf["coverage"], self.mf["tierCounts"]
+        self.assertEqual(c["members"], 7000)
+        self.assertEqual(c["teams"], 1391)
+        self.assertEqual(c["collected"], 7101)
+        self.assertEqual(c["totalMembers"], 7891)
+        self.assertEqual(c["partialTeams"], 156)
+        self.assertEqual(c["fullTeams"], 1235)
+        self.assertEqual(cov["uniqueMembers"], 7000)
+        self.assertEqual(cov["ratio"], round(7101 / 7891.0, 4))
+        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6451,
+                              "teamsMajor": 58, "teamsUnderground": 1333})
+        # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1236)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3733)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 464)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1046)
+
+
+class TierRankDeltaTests(_Base):
+    def test_tier_top_never_shows_negative_delta(self):
+        for field, items in (("members", self.mf["members"]), ("teams", self.mf["teams"])):
+            for tier in ("major", "underground"):
+                top = sorted([x for x in items if x["tier"] == tier], key=lambda x: x["rank"])[0]
+                self.assertEqual(top["tierRank"], 1, (field, tier, top.get("name")))
+                self.assertIsInstance(top["tierRankDelta"], int, (field, tier, top.get("name")))
+                self.assertGreaterEqual(top["tierRankDelta"], 0, (field, tier, top.get("name")))
+            # 같은 tier 1위인데 음수 등락이 붙은 레코드 0건
+            bad = [x.get("name") for x in items if x.get("tierRank") == 1 and (x.get("tierRankDelta") or 0) < 0]
+            self.assertEqual(bad, [], field)
+            self.assertEqual([x for x in items if not isinstance(x.get("tierRank"), int)], [], field)
+
+    def test_specific_first_places(self):
+        ug_m = next(m for m in self.mf["members"] if m["tier"] == "underground")
+        self.assertEqual(ug_m["name"], "ちとせよしの")
+        self.assertEqual((ug_m["tierRank"], ug_m["tierRankDelta"], ug_m["rank"], ug_m["rankDelta"]), (1, 0, 4, 0))
+        # 전체 1위(major) 佐々木舞香 · 지하 1위 팀 ZOCX · 메이저 1위 팀 =LOVE
+        self.assertEqual(self.mf["members"][0]["tierRankDelta"], 0)
+        zocx = next(t for t in self.mf["teams"] if t["name"] == "ZOCX")
+        self.assertEqual((zocx["tier"], zocx["tierRank"], zocx["tierRankDelta"], zocx["rank"]), ("underground", 1, 0, 11))
+        love = next(t for t in self.mf["teams"] if t["name"] == "=LOVE")
+        self.assertEqual((love["tierRank"], love["tierRankDelta"], love["rank"]), (1, 0, 1))
+        # 메이저 안 등락도 실제 순서대로: FRUITS ZIPPER 3위(+1) · ≠ME 4위(−1) — 12-28 메이저 순서 =LOVE·AKB48·≠ME·FRUITS ZIPPER
+        fz = next(t for t in self.mf["teams"] if t["name"] == "FRUITS ZIPPER")
+        self.assertEqual((fz["tierRank"], fz["tierRankDelta"]), (3, 1))
+        neqme = next(t for t in self.mf["teams"] if t["name"] == "≠ME")
+        self.assertEqual((neqme["tierRank"], neqme["tierRankDelta"]), (4, -1))
+
+    def test_major_tier_is_scoped_separately_from_overall(self):
+        # 전체 기준 rankDelta 와 tier 기준 tierRankDelta 가 다른 레코드가 실제로 존재한다(그래서 따로 기록)
+        diff = [m for m in self.mf["members"] if m.get("rankDelta") is not None and m.get("tierRankDelta") is not None
+                and m["rankDelta"] != m["tierRankDelta"]]
+        self.assertGreater(len(diff), 0)
+
+
+class OmePricePatchTests(unittest.TestCase):
+    EID = "auto-beyond-50052"
+
+    def test_patch_entry_official_price(self):
+        p = patches.EVENT_FIELD_PATCHES[self.EID]
+        self.assertIn("18歳以上 ¥1,000", p["price_ja"])
+        self.assertIn("18歳未満 無料", p["price_ja"])
+        self.assertIn("1ドリンク付き", p["price_ja"])
+        self.assertIn("18세 이상 ¥1,000", p["price"])
+        self.assertIn("18세 미만 무료", p["price"])
+        # 공식 페이지: 18歳以上1000円（ﾜﾝﾄﾞﾘ付き） 18歳未満0円（ﾜﾝﾄﾞﾘ付き） → 최저가 1,000엔(0엔 아님)
+        self.assertEqual(idol.parse_min_jpy_price(p["price_ja"]), 1000)
+        self.assertEqual(idol.parse_min_jpy_price(p["price"]), 1000)
+
+    def test_event_price_jpy_is_1000_not_zero(self):
+        auto = load_json("data/idol_events_auto.json")
+        events = auto if isinstance(auto, list) else auto.get("events") or []
+        ev = next(e for e in events if e.get("id") == self.EID)
+        self.assertEqual(idol.event_price_jpy(ev), 0)  # 보강 전 원문(18歳未満0円)만으로는 0으로 읽혔다
+        patched = dict(ev)
+        patched.update(patches.EVENT_FIELD_PATCHES[self.EID])
+        self.assertEqual(idol.event_price_jpy(patched), 1000)
+
+    def test_planner_events_pricejpy(self):
+        doc = load_json("data/idol_planner_events.json")
+        ev = next(e for e in doc["events"] if e.get("id") == self.EID)
+        self.assertEqual(ev["priceJpy"], 1000)
+
+    def _jsonld_event(self, page: str):
+        html = read(page)
+        target = "#event-" + self.EID
+        found = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                if str(node.get("@id") or "").endswith(target):
+                    found.append(node)
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+
+        for block in LD_RE.findall(html):
+            walk(json.loads(block))
+        return found[0] if found else None
+
+    def test_landing_pages_jsonld_offer_price_is_1000(self):
+        for page in ("osaka-today.html", "osaka-artist.html", "amemura-beyond.html"):
+            ev = self._jsonld_event(page)
+            self.assertIsNotNone(ev, page)
+            offers = ev.get("offers") or {}
+            self.assertEqual(offers.get("price"), 1000, page)
+            self.assertEqual(offers.get("priceCurrency"), "JPY", page)
+
+    def test_free_live_excludes_conditional_minor_not_zero_won(self):
+        doc = load_json("data/idol_free_lives.json")
+        self.assertNotIn(self.EID, [e["id"] for e in doc["events"]])
+        ex = next(e for e in doc["excluded"] if e["id"] == self.EID)
+        self.assertEqual(ex["reason"], "minor")
+        self.assertEqual(doc["counts"]["excluded"], 2)
+        p = patches.EVENT_FIELD_PATCHES[self.EID]
+        self.assertEqual(free_live.classify_price(p["price_ja"]), ("excluded", ["minor"]))
+        self.assertEqual(free_live.classify_price(p["price"]), ("excluded", ["minor"]))
+        self.assertEqual(free_live.classify_event("〈15周年〉音楽忘年会OME", p["price"], ""), ("excluded", ["minor"]))
+        # osaka-today.html 에 0엔/무료 로 잘못 분류된 카드가 없다(이 이벤트는 아티스트 공연 카드)
+        self.assertNotIn('id="ev-' + self.EID + '"', read("osaka-today.html"))
+
+    def test_idol_stay_chunk_card_price_text(self):
+        chunk = load_json("data/idol_stay_events_chunk_00.json")
+        cards = [h for h in chunk["html"] if isinstance(h, str) and self.EID in h]
+        self.assertEqual(len(cards), 1)
+        card = cards[0]
+        self.assertIn("18세 이상 ¥1,000 (1드링크 포함) / 18세 미만 무료 (1드링크 포함)", card)
+        self.assertIn("18歳以上 ¥1,000（1ドリンク付き） / 18歳未満 無料（1ドリンク付き）", card)
+        self.assertNotIn("18토시미만0엔", card)
+        self.assertNotIn("18歳未満0円", card)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -170,8 +170,11 @@ class Yuki14MemberProfileTests(unittest.TestCase):
 
     def test_ninomiya_profile_and_team_row(self):
         p = self.pby["二宮和也"]
-        self.assertEqual(p.get("target_type"), "idol")
-        self.assertEqual(p.get("category"), "major")
+        # 2026-12-30 #114357: 아라시 해체·솔로 가수·배우 → artist·excludeFromRanking=true(팀·멤버)
+        self.assertEqual(p.get("target_type"), "artist")
+        self.assertEqual(p.get("category"), "artist")
+        self.assertIs(p.get("excludeFromRanking"), True)
+        self.assertIs((p.get("memberProfiles") or [{}])[0].get("excludeFromRanking"), True)
         self.assertEqual(p.get("members"), ["二宮和也"])
         self.assertEqual(p.get("links", {}).get("x"), "https://x.com/nino_honmono")
         self.assertEqual(p.get("links", {}).get("official"), "https://office-nino.co.jp/")
@@ -181,15 +184,19 @@ class Yuki14MemberProfileTests(unittest.TestCase):
         _assert_webp_300(self, mp[0]["photo"])
         _assert_webp_300(self, p["photo"])
         row = self.tby["二宮和也"]
-        self.assertEqual(row.get("target_type"), "idol")
-        self.assertEqual(row.get("category"), "major")
+        self.assertEqual(row.get("target_type"), "artist")
+        self.assertEqual(row.get("category"), "artist")
+        self.assertIs(row.get("excludeFromRanking"), True)
         self.assertEqual(row.get("members"), ["二宮和也"])
         self.assertEqual(row.get("links", {}).get("x"), "https://x.com/nino_honmono")
 
     def test_major_tier_matches_new_major_profiles(self):
         # 새로 보강한 idol major 2팀 — 랭킹 tier 화이트리스트에서도 「메이저」 로 정합
         self.assertEqual(followers.tier_of("HANA"), "major")
-        self.assertEqual(followers.tier_of("二宮和也"), "major")
+        # 2026-12-30 #114357: 二宮和也는 artist·랭킹 제외 → MAJOR_TEAM_NAMES 에서도 제거(underground 로 떨어져도 랭킹 대상 아님).
+        self.assertEqual(followers.tier_of("二宮和也"), "underground")
+        self.assertIn("HANA", followers.MAJOR_TEAM_NAMES)
+        self.assertNotIn("二宮和也", followers.MAJOR_TEAM_NAMES)
         self.assertNotEqual(self.tby["HANA"].get("category"), "underground")
 
     # ---------------------------------------------------------------- 5) 天神娘 제외

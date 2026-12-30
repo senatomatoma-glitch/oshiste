@@ -12,8 +12,8 @@
   },
   "category": {
    "underground": 3264,
-   "major": 465,
-   "artist": 1045,
+   "major": 464,
+   "artist": 1046,
    "null": 254
   },
   "genres": {
@@ -27,8 +27,8 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 3734,
-   "artist": 1235,
+   "idol": 3733,
+   "artist": 1236,
    "character": 59,
    "celebrity": 0
   },
@@ -56843,7 +56843,7 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547 · 2026-12-30: 中村みずき 졸업(2026-11-21) → members·memberProfiles 제거, 신규 멤버 白石ふみか(공식 X @shiraishifumika, 2026-12-23 プレデビューライブ) 추가(5명 체제). 랭킹은 idol_member_followers.json 재계산으로 반영.",
    "photo": "assets/teams/amatsume111.webp",
    "bioJa": "あまいものつめあわせは2024年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「個性派楽しい甘め」。現在5人で活動中。",
    "base": "東京",
@@ -56853,7 +56853,7 @@
     "高橋桃子",
     "西緒りり",
     "ちとせよしの",
-    "中村みずき"
+    "白石ふみか"
    ],
    "links": {
     "youtube": "https://www.youtube.com/channel/UC_Juzb-32wkzsnmTPEm0sJw",
@@ -56891,11 +56891,12 @@
      "instagramUrl": "https://www.instagram.com/chitose_yoshino/"
     },
     {
-     "name": "中村みずき",
-     "nameKo": "나카무라미즈키",
-     "photo": "assets/teams/amatsume111-m5.webp",
-     "xUrl": "https://x.com/13mizuki_5",
-     "instagramUrl": "https://www.instagram.com/13mizuki_5/"
+     "name": "白石ふみか",
+     "nameKo": "시라이시 후미카",
+     "photo": "assets/teams/amatsume111-m6.webp",
+     "xUrl": "https://x.com/shiraishifumika",
+     "photoSource": "official_x_avatar",
+     "photoSourceUrl": "https://unavatar.io/x/shiraishifumika"
     }
    ],
    "aliases": [
@@ -56909,7 +56910,7 @@
     "타카하시모모코",
     "니시오리리",
     "치토세요시노",
-    "나카무라미즈키"
+    "시라이시 후미카"
    ]
   },
   {
@@ -144072,14 +144073,14 @@
   {
    "name": "二宮和也",
    "gender": "male",
-   "category": "major",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 유키 1/4 조회 전 보완 — オフィスにの 공식 사이트 https://office-nino.co.jp/ (Artist 二宮和也 · 東京都出身 | 1983年6月17日生まれ | 血液型A型) · 아티스트 페이지 https://office-nino.co.jp/s/nino/artist/kazunarininomiya · 공식 X @nino_honmono (office-nino.co.jp 공식 X 링크 · fxtwitter 확인: 이름 二宮和也 · 2,966,782 팔로워 · 웹사이트 office-nino.co.jp) · 공식 Instagram @officenino (office-nino.co.jp 공식 링크). 사진은 공식 X 아바타.",
+   "evidence": "2026-12-29 유키 1/4 조회 전 보완 — オフィスにの 공식 사이트 https://office-nino.co.jp/ (Artist 二宮和也 · 東京都出身 | 1983年6月17日生まれ | 血液型A型) · 아티스트 페이지 https://office-nino.co.jp/s/nino/artist/kazunarininomiya · 공식 X @nino_honmono (office-nino.co.jp 공식 X 링크 · fxtwitter 확인: 이름 二宮和也 · 2,966,782 팔로워 · 웹사이트 office-nino.co.jp) · 공식 Instagram @officenino (office-nino.co.jp 공식 링크). 사진은 공식 X 아바타. · 2026-12-30 세나님 지시 #114357: 아라시 해체·솔로 가수·배우 활동 → 아이돌 랭킹 대상 아님. target_type idol→artist · category major→artist · excludeFromRanking=true(팀·멤버 二宮和也) → 랭킹에서 팀·멤버 제거.",
    "photo": "assets/teams/ninomiya-kazunari.webp",
    "bio": "도쿄도 출신의 가수·배우. 오피스니노 소속 솔로 아티스트.",
    "bioJa": "二宮和也（にのみや かずなり）は東京都出身の歌手・俳優。株式会社オフィスにの所属。",
@@ -144100,7 +144101,8 @@
      "photo": "assets/teams/ninomiya-kazunari-m1.webp",
      "xUrl": "https://x.com/nino_honmono",
      "photoSource": "official_x_avatar",
-     "photoSourceUrl": "https://pbs.twimg.com/profile_images/1762358175653937152/cKI7-wkI_400x400.jpg"
+     "photoSourceUrl": "https://pbs.twimg.com/profile_images/1762358175653937152/cKI7-wkI_400x400.jpg",
+     "excludeFromRanking": true
     }
    ],
    "photoSource": "official_x_avatar",
@@ -144108,7 +144110,8 @@
    "nameKo": "니노미야와야",
    "membersKo": [
     "니노미야 카즈나리"
-   ]
+   ],
+   "excludeFromRanking": true
   },
   {
    "name": "井上ふわり",

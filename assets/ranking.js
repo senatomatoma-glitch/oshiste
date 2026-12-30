@@ -56,6 +56,12 @@
       sortAria: "정렬",
       tierMajor: "메이저",
       tierUnderground: "지하",
+      newsWhyUp: "급증 계정 자동 보류 확인 중",
+      newsWhyDown: "급감 계정 자동 보류 확인 중",
+      newsUp: "🔺 급증",
+      newsDown: "🔻 급감",
+      newsMore: function (n) { return "외 " + n + "명"; },
+      newsUntil: function (d) { return "~" + d + "까지"; },
       suffix: "만"
     },
     ja: {
@@ -103,6 +109,12 @@
       sortAria: "並び替え",
       tierMajor: "メジャー",
       tierUnderground: "地下",
+      newsWhyUp: "急増のため一時保留・確認中",
+      newsWhyDown: "急減のため一時保留・確認中",
+      newsUp: "🔺 急増",
+      newsDown: "🔻 急減",
+      newsMore: function (n) { return "ほか" + n + "名"; },
+      newsUntil: function (d) { return "~" + d + "まで"; },
       suffix: "万"
     }
   };
@@ -296,6 +308,107 @@
         deltaNote.textContent = T.deltaNotePending;
       }
     }
+    renderNewsBanner();
+  }
+
+  /* ---------- 📰 최상단 급변 뉴스 배너 (data.quarantine → 자동 표시·자동 숨김) ----------
+   * 2026-12-30 세나님 지시 #114296·#114310·#114322·#114380 — 급변 가드로 보류된 계정을
+   * "다음 업데이트까지" 뉴스 배너로 보여 준다. 노이즈 규칙(3관문 AND):
+   *   ① 직전 팔로워 prev >= 100   ② |증감| >= 100명   ③ |증감률| >= 20%
+   *   → 1→2(+100%) 같은 소수 계정, 500,000→500,100(+0.02%) 같은 대형 계정의 평범한 변동은 뺀다.
+   * 정렬: |deltaPct| 큰 순 → 동률이면 |delta| 큰 순. 표시는 최대 10명, 나머지는 '외 N명'/'ほかN名'.
+   * 급변 계정이 0건(또는 규칙에 걸리는 계정이 없음)이거나 표시 기간(집계 시점 + 7일)이 지나면 숨긴다. */
+  var NEWS_MAX = 10;
+  var NEWS_MIN_PREV = 100;
+  var NEWS_MIN_DELTA = 100;
+  var NEWS_MIN_PCT = 0.20;
+  var NEWS_VALID_MS = 7 * 24 * 60 * 60 * 1000;
+
+  function newsDelta(q) {
+    if (!q) return NaN;
+    if (q.delta !== null && q.delta !== undefined && isFinite(Number(q.delta))) return Number(q.delta);
+    var prev = Number(q.previous), cur = Number(q.current);
+    return (isFinite(prev) && isFinite(cur)) ? cur - prev : NaN;
+  }
+  function newsPct(q) {
+    if (!q) return NaN;
+    if (q.deltaPct !== null && q.deltaPct !== undefined && isFinite(Number(q.deltaPct))) return Number(q.deltaPct);
+    var prev = Number(q.previous), delta = newsDelta(q);
+    if (!isFinite(prev) || prev === 0 || !isFinite(delta)) return NaN;
+    return delta / prev;
+  }
+  function isNewsWorthy(q) {
+    var prev = Number(q && q.previous);
+    var delta = newsDelta(q), pct = newsPct(q);
+    if (!isFinite(prev) || !isFinite(delta) || !isFinite(pct)) return false;
+    return prev >= NEWS_MIN_PREV && Math.abs(delta) >= NEWS_MIN_DELTA && Math.abs(pct) >= NEWS_MIN_PCT;
+  }
+  function quarantineNews(doc) {
+    var raw = (doc && Array.isArray(doc.quarantine)) ? doc.quarantine.slice() : [];
+    var items = raw.filter(isNewsWorthy);
+    items.sort(function (a, b) {
+      var pa = Math.abs(newsPct(a)), pb = Math.abs(newsPct(b));
+      if (pb !== pa) return pb - pa;
+      var da = Math.abs(newsDelta(a)), db = Math.abs(newsDelta(b));
+      if (db !== da) return db - da;
+      return String(a.handle || "").localeCompare(String(b.handle || ""));
+    });
+    var shown = items.slice(0, NEWS_MAX);
+    return { shown: shown, total: items.length, hidden: Math.max(0, items.length - shown.length) };
+  }
+  function newsValidUntil(doc) {
+    var raw = String((doc && (doc.checkedAtLatest || doc.checkedAt)) || "").trim();
+    if (!raw) return null;
+    var t = Date.parse(raw);
+    return isNaN(t) ? null : (t + NEWS_VALID_MS);
+  }
+  function jstDateText(ms) {
+    var d = new Date(ms + 9 * 60 * 60 * 1000);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+  function newsPctText(pct) {
+    var p = Math.abs(Number(pct) * 100).toFixed(1);
+    return (Number(pct) < 0 ? "-" : "+") + p + "%";
+  }
+  function newsItemHtml(q, T) {
+    var who = (q.team ? q.team + " " : "") + (q.name || "") + (q.handle ? " (" + "@" + q.handle + ")" : "");
+    var nums = exactNumber(Number(q.previous)) + " → " + exactNumber(Number(q.current)) + " (" + newsPctText(newsPct(q)) + ")";
+    var up = newsDelta(q) >= 0;
+    var dir = up ? "up" : "down";
+    return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
+      '<span class="rk-news-dir ' + dir + '">' + esc(up ? T.newsUp : T.newsDown) + "</span>" +
+      '<span class="rk-news-name">' + esc(who) + "</span>" +
+      '<span class="rk-news-num">' + esc(nums) + "</span>" +
+      '<span class="rk-news-why">' + esc(up ? T.newsWhyUp : T.newsWhyDown) + "</span>" +
+      "</li>";
+  }
+  function renderNewsBanner(nowMs) {
+    var box = byId("rk-news-banner");
+    if (!box) return;
+    var doc = state.data;
+    var T = tr();
+    var news = doc ? quarantineNews(doc) : { shown: [], total: 0, hidden: 0 };
+    var until = newsValidUntil(doc);
+    var now = (typeof nowMs === "number") ? nowMs : Date.now();
+    var expired = until !== null && now > until;
+    var list = byId("rk-news-list");
+    var more = byId("rk-news-more");
+    var untilEl = byId("rk-news-until");
+    if (!doc || doc.isSample || !news.shown.length || expired) {
+      box.hidden = true;
+      if (list) list.innerHTML = "";
+      if (more) { more.hidden = true; more.textContent = ""; }
+      if (untilEl) untilEl.textContent = "";
+      return;
+    }
+    if (list) list.innerHTML = news.shown.map(function (q) { return newsItemHtml(q, T); }).join("");
+    if (more) {
+      more.hidden = news.hidden <= 0;
+      more.textContent = news.hidden > 0 ? T.newsMore(news.hidden) : "";
+    }
+    if (untilEl) untilEl.textContent = until !== null ? T.newsUntil(jstDateText(until)) : "";
+    box.hidden = false;
   }
 
   function visibleTeams() {
@@ -405,8 +518,18 @@
     }
     return '<span class="rank-fdelta same" title="' + esc(T.fdeltaSameAria) + '" aria-label="' + esc(T.fdeltaSameAria) + '">(±0)</span>';
   }
+  /* 「메이저/지하」 필터 탭에서는 전체 순위 기준 rankDelta 대신 같은 tier 안 순위 등락(tierRankDelta)을 그린다.
+   * 2026-12-30 #114452 — 지하/메이저 1위에 '전체 기준 ▼1' 배지가 붙던 모순 수정. 전체 탭은 기존 rankDelta 그대로. */
+  function tierScopedItem(item) {
+    if (!item || (state.tier !== "major" && state.tier !== "underground")) return null;
+    if (item.isNew === true) return { isNew: true, rankDelta: null };
+    if (item.tierRankDelta === null || item.tierRankDelta === undefined) return null;
+    return { isNew: false, rankDelta: item.tierRankDelta };
+  }
   function rankPosHtml(rank, item) {
-    var badge = rankDeltaBadge(item, comparedTo(), state.lang);
+    var scoped = tierScopedItem(item);
+    var badge = scoped ? rankDeltaBadge(scoped, comparedTo(), state.lang)
+                       : rankDeltaBadge(item, comparedTo(), state.lang);
     if (!badge) return rankNoHtml(rank);
     return '<div class="rank-pos">' + rankNoHtml(rank) + badge + "</div>";
   }
@@ -838,6 +961,14 @@
       memberRow: memberRowHtml,
       teamRow: teamRowHtml,
       tierBadge: tierBadgeHtml,
+      tierScopedItem: tierScopedItem,
+      rankPosHtml: rankPosHtml,
+      setTier: function (tier) { state.tier = (tier === "major" || tier === "underground") ? tier : "all"; },
+      quarantineNews: quarantineNews,
+      isNewsWorthy: isNewsWorthy,
+      newsValidUntil: newsValidUntil,
+      newsItemHtml: newsItemHtml,
+      NEWS_MAX: NEWS_MAX,
       delta: { rank: rankDeltaBadge, followers: followersDeltaHtml, compact: compactDelta }
     };
   }

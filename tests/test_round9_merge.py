@@ -267,10 +267,12 @@ class Round9BonusFixTests(unittest.TestCase):
         row = self.tby[NORM("HANA")]
         self.assertEqual((row.get("target_type"), row.get("category")), ("idol", "major"))
 
-    def test_ninomiya_keeps_idol_as_major(self):
+    def test_ninomiya_artist_excluded_114357(self):
+        # 2026-12-30 세나님 지시 #114357 — 아라시 해체 후 솔로 가수·배우 → idol·major 에서 artist 로 정정, 랭킹 제외.
         row = self.tby[NORM("二宮和也")]
-        self.assertEqual(row.get("target_type"), "idol")
-        self.assertEqual(row.get("category"), "major")
+        self.assertEqual(row.get("target_type"), "artist")
+        self.assertEqual(row.get("category"), "artist")
+        self.assertIs(row.get("excludeFromRanking"), True)
 
     def test_harenochikoi_bioja_matches_members(self):
         p = self.pby[NORM("晴れのち恋")]

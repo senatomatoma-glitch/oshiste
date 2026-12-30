@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261229b">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261229a">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261230a">
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -56,6 +56,16 @@
 </head>
 <body data-title-ko="오시스테 · 🏆 멤버·그룹 X 팔로워 랭킹" data-title-ja="推しステ · 🏆 メンバー・グループ フォロワーランキング" data-desc-ko="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요." data-desc-ja="推しステに収録されたアイドルメンバーとグループのXフォロワー数を、メンバー別・グループ合計別にランキングで表示。メンバー写真・名前・グループ・個人Xリンクと集計時点を一緒に確認でき、グループ絞り込みや検索で探せます。">
   <div class="wrap" data-page="ranking.html" data-today="2026-12-28">
+    <!-- 최상단 급변 뉴스 배너 — data/idol_member_followers.json 의 quarantine 를 JS 가 읽어 그린다.
+         급변 보류 계정이 없거나 표시 기간(집계 시점 + 7일)이 지나면 숨긴다. -->
+    <aside class="rk-news-banner" id="rk-news-banner" role="status" aria-live="polite" hidden>
+      <div class="rk-news-head">
+        <span class="rk-news-tag" data-ko="📰 급변 확인 중" data-ja="📰 急変動確認中">📰 급변 확인 중</span>
+        <strong class="rk-news-title" data-ko="다음 주 업데이트까지 · 급변 계정 자동 보류" data-ja="次回更新まで・急変動アカウントは一時保留">다음 주 업데이트까지 · 급변 계정 자동 보류</strong>
+      </div>
+      <ul class="rk-news-list" id="rk-news-list"></ul>
+      <p class="rk-news-foot"><span class="rk-news-more" id="rk-news-more" hidden></span><span class="rk-news-until" id="rk-news-until"></span></p>
+    </aside>
     <header class="hero">
       <div class="hero-top">
         <a class="hero-brand hero-home-link" href="idol-stay.html" aria-label="오시스테 홈으로" data-aria-ko="오시스테 홈으로" data-aria-ja="推しステ トップへ">
@@ -214,6 +224,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20261228b" defer></script>
-  <script src="assets/ranking.js?v=20261228c" defer></script>
+  <script src="assets/ranking.js?v=20261230a" defer></script>
 </body>
 </html>

@@ -93,13 +93,14 @@ class Round7ProfileFixTests(unittest.TestCase):
         self.assertEqual(t["countedMembers"], 3)
         self.assertEqual(t["memberCount"], 3)
         self.assertIs(t["partial"], False)
-        self.assertEqual(t["rank"], 15)
+        # 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 15→14위
+        self.assertEqual(t["rank"], 14)
         self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"),
                          {(m["team"], m["name"]) for m in self.mf["members"]})
-        # 14위 #よーよーよー · 16위 のんふぃく！ 521,301
+        # 13위 #よーよーよー · 15위 のんふぃく！ 521,301
         by_rank = {x["rank"]: x["name"] for x in self.mf["teams"]}
-        self.assertEqual(by_rank[14], "#よーよーよー")
-        self.assertEqual(by_rank[16], "のんふぃく！")
+        self.assertEqual(by_rank[13], "#よーよーよー")
+        self.assertEqual(by_rank[15], "のんふぃく！")
 
     def test_hishiyouth_member_swap(self):
         p = self.pby[NORM("ハイシーユース")]
@@ -124,11 +125,12 @@ class Round7ProfileFixTests(unittest.TestCase):
         self.assertEqual(t["countedMembers"], 10)
         self.assertEqual(t["memberCount"], 11)
         self.assertIs(t["partial"], True)
-        self.assertEqual(t["rank"], 396)
+        # 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 396→395위
+        self.assertEqual(t["rank"], 395)
         by_rank = {x["rank"]: x["name"] for x in self.mf["teams"]}
-        self.assertEqual(by_rank[393], "LIT MOON")
-        self.assertEqual(by_rank[394], "DIAVEL")
-        self.assertEqual(by_rank[395], "NEOTOKYO-TRIBE")
+        self.assertEqual(by_rank[392], "LIT MOON")
+        self.assertEqual(by_rank[393], "DIAVEL")
+        self.assertEqual(by_rank[394], "NEOTOKYO-TRIBE")
         self.assertEqual([m["handle"] for m in self.mf["members"] if m["handle"] == "lilia_hns"], [])
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"),
                          {(m["team"], m["name"]) for m in self.mf["members"]})
@@ -179,7 +181,8 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         self.assertEqual(followers.tier_of("i☆Ris"), "major")
         t = next(x for x in self.mf["teams"] if x["name"] == "i☆Ris")
         # 2026-12-30 유키 #114119 랭킹 갱신: 二宮和也·AKB48·SKE48 등 신규 메이저 유입으로 9→11위 · followersSum 743,328.
-        self.assertEqual((t["tier"], t["category"], t["rank"], t["followersSum"]), ("major", "major", 11, 743328))
+        #  → 2026-12-30 #114357 二宮和也 제거로 11→10위
+        self.assertEqual((t["tier"], t["category"], t["rank"], t["followersSum"]), ("major", "major", 10, 743328))
         iris_members = [m for m in self.mf["members"] if m["team"] == "i☆Ris"]
         self.assertEqual(len(iris_members), 5)
         self.assertTrue(all(m["tier"] == "major" and m["category"] == "major" for m in iris_members))
@@ -202,8 +205,10 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         # 2026-12-29 유키 #114084: artist 3팀(멤버 9명) 제거 → membersUnderground 5,973 · teamsUnderground 1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 ·
         #  teamsMajor 59 · teamsUnderground 1,333 (신규 유입 중 메이저: 二宮和也·SKE48 등).
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 550, "membersUnderground": 6452,
-                                            "teamsMajor": 59, "teamsUnderground": 1333})
+        # → 2026-12-30 #114278/#114357: 中村みずき 졸업·二宮和也 artist 제외·サラ 보류 유지
+        #   → membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
+                                            "teamsMajor": 58, "teamsUnderground": 1333})
         self.assertEqual(mf["tierCounts"]["membersMajor"],
                          sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(mf["tierCounts"]["teamsMajor"],
@@ -215,24 +220,26 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         for m in mf["members"]:
             self.assertEqual(m["tier"], team_tier[NORM(m["team"])], m["handle"])
             self.assertEqual(m["category"], team_cat[NORM(m["team"])], m["handle"])
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1393)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 7003)))
-        self.assertEqual(mf["counts"]["partialTeams"], 155)
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1392)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 7001)))
+        self.assertEqual(mf["counts"]["partialTeams"], 156)
         # 2026-12-29 유키 #114084: artist 3팀(전원 full) 제거로 fullTeams 1,132→1,129.
         # 2026-12-30 유키 #114119 랭킹 갱신: partialTeams 135→155 · fullTeams 1,129→1,237 · members 6,450→7,002 · collected 6,510→7,103.
-        self.assertEqual(mf["counts"]["fullTeams"], 1237)
-        self.assertEqual(mf["counts"]["members"], 7002)
-        self.assertEqual(mf["coverage"]["collected"], 7103)
+        self.assertEqual(mf["counts"]["fullTeams"], 1235)
+        self.assertEqual(mf["counts"]["members"], 7000)
+        self.assertEqual(mf["coverage"]["collected"], 7101)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(mf["coverage"]["totalMembers"], 7891)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7103 / 7891.0, 4), places=4)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7101 / 7891.0, 4), places=4)
 
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
         # 2026-12-30 유키 #114119 랭킹 갱신 — 지하 TOP5 순서는 그대로(유키 확인), 합계만 갱신.
+        # → 2026-12-30 #114278 あまいものつめあわせ 中村みずき(22,131) 졸업 제거 → 합계 691,026→668,895(4/5 partial).
+        #   지하 TOP5 멤버 순서는 변동 없음(ZOCX · あまいものつめあわせ · #よーよーよー · きゅるりんってしてみて · のんふぃく！).
         self.assertEqual([(t["name"], t["followersSum"]) for t in ug], [
-            ("ZOCX", 693182), ("あまいものつめあわせ", 691026), ("#よーよーよー", 557501),
+            ("ZOCX", 693182), ("あまいものつめあわせ", 668895), ("#よーよーよー", 557501),
             ("きゅるりんってしてみて", 529039), ("のんふぃく！", 521301)])
         # i☆Ris · iLiFE! · 高嶺のなでしこ 는 지하 TOP5 에서 빠졌다(메이저)
         ug_names = {t["name"] for t in ug}

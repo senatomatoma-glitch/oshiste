@@ -52,6 +52,51 @@ html[data-lang="ja"] .retry-btn {
   word-break: keep-all;
 }
 
+/* ---------- 최상단 급변 뉴스 배너 (급변 가드로 보류된 계정 · 다음 업데이트까지) ----------
+   2026-12-30 세나님 지시 #114296~#114399 — 급증(🔺)은 핑크, 급감(🔻)은 블루슬레이트로 구분. */
+.rk-news-banner {
+  margin: 0 0 10px;
+  padding: 9px 12px 10px;
+  border: 1.5px solid #F7C6D6;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF1F6 0%, #FFFFFF 70%);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rk-news-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+.rk-news-tag {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px;
+  border-radius: 999px; background: var(--accent); color: #FFFFFF;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.rk-news-title { font-size: 12.5px; font-weight: 800; color: var(--accent-strong); overflow-wrap: anywhere; word-break: keep-all; }
+.rk-news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rk-news-item {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+  padding: 5px 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--line);
+  overflow-wrap: anywhere; word-break: keep-all;
+}
+.rk-news-dir { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.rk-news-dir.up { background: var(--pink-soft); color: var(--accent-strong); }
+.rk-news-dir.down { background: #E7EEF8; color: #3E5C8A; }
+.rk-news-item.up { border-left: 3px solid var(--accent); }
+.rk-news-item.down { border-left: 3px solid #6E8FBF; }
+.rk-news-name { font-weight: 800; color: var(--ink); }
+.rk-news-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rk-news-item.up .rk-news-num { color: var(--accent-strong); }
+.rk-news-item.down .rk-news-num { color: #3E5C8A; }
+.rk-news-why { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.rk-news-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 5px 0 0; font-size: 11px; font-weight: 700; color: var(--muted); }
+.rk-news-more { font-weight: 800; color: var(--accent-strong); }
+.rk-news-until { margin-left: auto; font-family: var(--font-mono); white-space: nowrap; }
+html[data-lang="ja"] .rk-news-title, html[data-lang="ja"] .rk-news-name, html[data-lang="ja"] .rk-news-why, html[data-lang="ja"] .rk-news-tag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 /* ---------- 집계 시점 + 오래됨(7일 이상) 배지 ---------- */
 .rk-asof {
   margin: 0 0 8px;

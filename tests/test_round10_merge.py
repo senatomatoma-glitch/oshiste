@@ -221,8 +221,10 @@ class Round10NewProfileTests(unittest.TestCase):
         self.assertIn("HANA(B-RAVE所属ガールズグループ)", h.get("aliases") or [])
         self.assertEqual(self.tby[NORM("HANA(B-RAVE所属ガールズグループ)")].get("aliasOf"), "HANA")
         # 二宮和也 major idol · 天神娘 랭킹·홍보 제외 — 유키 보완 보존
-        self.assertEqual(self.tby[NORM("二宮和也")].get("category"), "major")
-        self.assertEqual(self.tby[NORM("二宮和也")].get("target_type"), "idol")
+        # 2026-12-30 #114357: 二宮和也 → artist·excludeFromRanking=true(아라시 해체·솔로 가수·배우)
+        self.assertEqual(self.tby[NORM("二宮和也")].get("category"), "artist")
+        self.assertEqual(self.tby[NORM("二宮和也")].get("target_type"), "artist")
+        self.assertIs(self.tby[NORM("二宮和也")].get("excludeFromRanking"), True)
         ten = self.tby[NORM("天神娘")]
         self.assertTrue(ten.get("excludeFromRanking"))
         self.assertTrue(ten.get("excludeFromPromotion"))

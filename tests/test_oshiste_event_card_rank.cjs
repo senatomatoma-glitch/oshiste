@@ -246,12 +246,13 @@ test('team-card.js/css: 공연 카드 랭킹·팔로워 배지 클래스와 버�
 
 /* ---------- KO: びっくえんじぇる ---------- */
 
-test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #128 · 8.2만 · 멤버 7명 모두 팔로워 배지', async () => {
+test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #127 · 8.2만 · 멤버 7명 모두 팔로워 배지', async () => {
   const team = lookup('びっくえんじぇる');
   assert.ok(team && team.memberProfiles.length === 7, 'team fixture');
   const rank = FOLLOWERS.teams.find((t) => normName(t.name) === normName('びっくえんじぇる'));
   // 2026-12-30 유키 #114119 랭킹 갱신: 123위·81,597 → 128위·81,626
-  assert.ok(rank && rank.rank === 128 && rank.followersSum === 81626, 'team rank fixture');
+  //  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 127위
+  assert.ok(rank && rank.rank === 127 && rank.followersSum === 81626, 'team rank fixture');
   const members = FOLLOWERS.members.filter((m) => m.teamKey === rank.teamKey);
   assert.equal(members.length, 7);
 
@@ -270,10 +271,10 @@ test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #128 ·
   assert.equal(badges.length, 1, 'one team rank badge in 팀 정보 row');
   const badge = badges[0];
   assert.ok(badge.textContent.includes('🏆'), badge.textContent);
-  assert.ok(badge.textContent.includes('#128'), badge.textContent);
+  assert.ok(badge.textContent.includes('#127'), badge.textContent);
   assert.ok(badge.textContent.includes('8.2만'), badge.textContent);
   assert.equal(badge.href, 'ranking.html?team=' + encodeURIComponent(rank.teamKey));
-  assert.ok(badge.getAttribute('aria-label').includes('그룹 팔로워 랭킹 128위'));
+  assert.ok(badge.getAttribute('aria-label').includes('그룹 팔로워 랭킹 127위'));
   assert.equal(byClass(badge, 'solo-rank-partial').length, 0, 'full team has no 일부');
 
   // 멤버 그리드 — 7명 전원 팔로워 배지
@@ -313,14 +314,15 @@ test('JA 공연 카드: 8.2万 표기 · 랭킹 링크에 &lang=ja · 멤버 2.4
   assert.ok(badge, 'rank badge');
   assert.ok(badge.textContent.includes('8.2万'), badge.textContent);
   assert.equal(badge.href, 'ranking.html?team=' + encodeURIComponent('びっくえんじぇる') + '&lang=ja');
-  assert.ok(badge.getAttribute('aria-label').includes('グループフォロワーランキング 128位'));
+  assert.ok(badge.getAttribute('aria-label').includes('グループフォロワーランキング 127位'));
   const top = FOLLOWERS.members.filter((m) => m.teamKey === 'びっくえんじぇる').sort((a, b) => b.followers - a.followers)[0];
   const topBadge = memberItem(c.card, top.name).querySelector('.solo-member-followers');
   assert.ok(topBadge.textContent.includes('2.4万'), topBadge.textContent);
   // 2026-12-28 T-400 신규 306명 병합으로 427位 → 431位 → 2026-12-29 라운드6 ≠ME 菅波 美玲 제거로 430位
   //  → 2026-12-29 라운드7 島村嬉唄(きゅるりんってしてみて · 75位) 탈퇴 제거로 429位
   //  → 2026-12-30 유키 #114119 랭킹 갱신(7,002명)으로 大橋ミチ子 23,505명 그대로 · 전체 457位
-  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 457位'));
+  //  → 2026-12-30 #114357 二宮和也 제거로 전체 456位
+  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 456位'));
   // JA 배지에 한글 없음
   const rankText = byClass(badge, 'solo-rank-text')[0].textContent;
   assert.equal(/[\uac00-\ud7a3]/.test(rankText), false, rankText);

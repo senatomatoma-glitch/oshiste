@@ -373,7 +373,9 @@ class Round11NewProfileTests(unittest.TestCase):
         # d72884f(라운드10 신규 프로필 6) · b7e97104(HANA·二宮和也·天神娘) · 604adc0(LINEUP_MAX)
         for n in ("Aぇ! group", "Hey! Say! JUMP", "ILLIT", "Lienel", "DIALOGUE＋", "ACEes"):
             self.assertIsNotNone(self.pby.get(NORM(n)), n)
-        self.assertEqual(self.tby[NORM("二宮和也")].get("category"), "major")
+        # 2026-12-30 #114357: 二宮和也(아라시 해체 후 솔로 가수·배우) → artist·excludeFromRanking=true
+        self.assertEqual(self.tby[NORM("二宮和也")].get("category"), "artist")
+        self.assertIs(self.tby[NORM("二宮和也")].get("excludeFromRanking"), True)
         self.assertTrue(self.tby[NORM("天神娘")].get("excludeFromRanking"))
         self.assertTrue(self.tby[NORM("天神娘")].get("excludeFromPromotion"))
         self.assertEqual(idol.LINEUP_MAX, 200)
@@ -479,8 +481,9 @@ class Round11CoverageTests(unittest.TestCase):
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 550, "membersUnderground": 6452,
-                                                 "teamsMajor": 59, "teamsUnderground": 1333})
+        # → 2026-12-30 #114278/#114357: 7,000명·1,391팀 — membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
+                                                 "teamsMajor": 58, "teamsUnderground": 1333})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))
         self.assertTrue(snap)

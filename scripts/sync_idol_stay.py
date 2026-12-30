@@ -5794,7 +5794,10 @@ TEAM_TARGET_OVERRIDES[_norm_name("YOASOBI")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("YOASOBI")] = "artist"
 TEAM_TARGET_OVERRIDES[_norm_name("HANA")] = "idol"
 TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
-TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "major"
+# 2026-12-30 세나님 지시 #114357 — 二宮和也(ARASHI 해체 후 솔로 가수·배우)는 아이돌이 아니라 artist.
+#  「아라시는 이제 해체 해버렸는데」 → target_type·category 모두 artist, 랭킹 제외(excludeFromRanking=true · 프로필·팀 행에 함께 기록).
+TEAM_TARGET_OVERRIDES[_norm_name("二宮和也")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "artist"
 # 2026-12-29 유키 #114053 — EBiDAN NEXT(149명)는 STARDUST PROMOTION 소속 研究生(신인·젊은 배우 집단 EBiDAN) → category major 로 정정.
 #  미성년자가 섞여 있을 수 있어 랭킹·홍보 노출은 제외한다 — excludeFromRanking·excludeFromPromotion 플래그는 프로필에 두고
 #  아래 TEAM_OPTIONAL_FIELDS 로 팀 행에 옮기며, 별칭 행('Not Found'·'by standard')에는 build_teams_doc 이 그대로 상속한다.
