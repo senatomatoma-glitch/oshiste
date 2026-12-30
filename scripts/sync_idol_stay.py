@@ -3657,6 +3657,19 @@ DUPLICATE_EVENT_DROP_IDS = (
     #    별도 공연이 아니라 Dromatsuri 카드 안의 밴드 출연 → 중복 행을 뺀다.
     #    https://www.clubdrop.jp/schedule/detail/53347 · https://nyanx2club.bitfan.id/schedules/133238
     "portal-idol-5ee8381f7a",
+    # 2026-12-30 23:15 유키 전체 QA (접수 큐 118행 · B2) — 오늘(12/30) 오사카 중복 2쌍. 회장 표기만 다른 같은 공연.
+    # ① SHOW IN OSAKA 16:20 — 공식 TicketDive https://ticketdive.com/event/SHOWINOSAKA1230 (会場 Live Bar BK ·
+    #    開場 16:00 / 開演 16:20 · うぃるめり！/むげんこんぜ · 주최 スクラムエンタテインメント).
+    #    회장 정식명 'Music&Sound Live Bar BK'(西心斎橋2-18-18) · OPEN 16:00 / START 16:20 · ¥1,500 · TicketDive 링크가 있는
+    #    idolgenba portal-idol-f8e5a40d81 을 정본으로 유지하고, 가격·개장 시각·티켓 링크가 없는 idolwatch 행
+    #    portal-idol-65558afdf4('Live Bar BK')를 뺀다.
+    "portal-idol-65558afdf4",
+    # ② BACK LUCK 19:35 — 공식 TicketDive https://ticketdive.com/event/BACKLUCK1230 (会場 心斎橋SHOVEL ·
+    #    開場 19:20 / 開演 19:35 · うぃるめり！/むげんこんぜ/アクアリウム。/めろでぃらびっと · 주최 スクラムエンタテインメント).
+    #    회장 정식명 '心斎橋Bigtwin Diner SHOVEL'(https://bigtwin-diner.com/SHOVEL/ · 西心斎橋2-4-17) · OPEN/START · ¥1,500〜 ·
+    #    TicketDive 링크가 있는 idolgenba portal-idol-cbeabcc24a 를 정본으로 유지하고, 같은 내용을 '心斎橋SHOVEL' 로 줄여 받은
+    #    TicketDive 행 portal-tick-b7f6335ec9 를 뺀다.
+    "portal-tick-b7f6335ec9",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET

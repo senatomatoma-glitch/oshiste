@@ -29,6 +29,10 @@
   · status ok + followers > 0 만 숫자로 쓴다(not_found·private·failed 는 미수집).
   · X 랭킹 팀이 아닌 항목 → 제외(excluded["not_in_ranking"]).
   · 비계정 핸들(explore 등)·기업/브랜드/개인 계정 오매칭(검증 목록 IG_MISMATCH) → 제외.
+  · 공용/중복 핸들(같은 Instagram 핸들을 2팀 이상이 공유 — 예 @official_cindog シンデレラの犬 Project ·
+    @upupgirlsofficial アップアップガールズ 공식 · @gmg_nagoya GMG Entertainment) → 어느 팀 몫인지 알 수 없으므로
+    공유 팀 모두 제외(excluded["shared_instagram_handle"] — YT 공용 채널·TikTok 공용 URL 과 같은 원칙,
+    병합 스냅샷 전체(랭킹 밖 팀 포함)에서 판정).
   · 이상치 가드: IG 팔로워가 X 합계의 20배 이상이면서 10만 이상이면 오매칭 의심
     (excluded["ratio_outlier"]) — 단 웹에서 본인 계정임을 확인한 IG_VERIFIED_OK 는 통과.
 - TikTok 정제
@@ -138,6 +142,18 @@ IG_MISMATCH = {
 }
 
 # 이상치 가드에서 예외로 통과시킨 계정(웹 확인: 본인·프로젝트 공식 계정)
+# 공용/중복 Instagram 핸들 — 웹에서 확인한 계정 성격(2026-12-30 유키 QA #117937 B3 + 같은 원칙으로 스냅샷 전체 판정).
+IG_SHARED_HANDLE_NOTES = {
+    "@official_cindog": "シンデレラの犬 Project 공용 계정 — bio 에 두 팀(シンデレラ宣言！×シュレーディンガーの犬) 명시 (threads.com/@official_cindog · flinque.com/creators/instagram/official_cindog)",
+    "@upupgirlsofficial": "アップアップガールズグループ オフィシャル SNS — 공식 FC SNS 페이지가 アップアップガールズ(仮)·(プロレス) 공용으로 안내 · YouTube 공용 채널도 같은 핸들로 제외됨",
+    "@gmg_nagoya": "GMG Entertainment Inc. 공식 계정 — ぜろから☆すた→と·STARRY×NIGHT↗︎ 등 다수 소속 팀을 함께 안내 (gmgentertainment-nagoya.com · X @GMG_nagoya)",
+    "@charlotte_ljus_": "Charlotte·シャルロット 동일 그룹 중복 등록 — TikTok·YouTube 공용 판정과 동일",
+    "@kumorinochi_official": "クモリノチ。·曇りのち、 동일 그룹 중복 등록 — YouTube·TikTok 공용 판정과 동일",
+    "@onefull_official": "お願い!!フルハウス·おねがい!!フルハウス研究生 공용 — YouTube·TikTok 공용 판정과 동일",
+    "@lilysicgakuen": "リリシック学園·リリシック学園研修生 공용 — YouTube·TikTok 공용 판정과 동일",
+    "@memeq_info": "MeMeQ·±♡（プラマイハート） 공용 — TikTok @hikari_yami_idol 공용 판정과 동일 (둘 다 랭킹 밖)",
+}
+
 IG_VERIFIED_OK = {
     "愛探眼影": {
         "handle": "yukina0000v",
@@ -450,6 +466,13 @@ def merge_youtube_docs(yt_doc, yt_batch2_doc):
     return merged, applied, info
 
 
+def _ig_handle(url):
+    m = re.search(r"instagram\.com/([^/?#]+)", str(url or ""), re.I)
+    if not m:
+        m = re.match(r"@?([A-Za-z0-9._]+)/?$", str(url or "").strip())
+    return (m.group(1) if m else "").strip().lower()
+
+
 def clean_instagram(ig_doc, members_doc, profiles_doc):
     """Instagram 결과 → (팀명 -> 팔로워 수, 정제 리포트 dict)."""
     teams = members_doc.get("teams") or []
@@ -466,13 +489,24 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
         excluded.append({"team": team, "reason": reason, "detail": detail})
         reasons[reason] += 1
 
+    # 공용/중복 핸들 — 스냅샷 전체(랭킹 밖 팀 포함)에서 같은 Instagram 핸들을 2팀 이상이 쓰면 공용 계정.
+    # YT 공용 채널·TikTok 공용 URL 과 같은 원칙: 어느 팀 몫인지 알 수 없으므로 공유 팀 모두 제외.
+    by_handle = defaultdict(list)
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        h = str(it.get("handle") or "").strip().lower().lstrip("@") or _ig_handle(it.get("url"))
+        if h:
+            by_handle[h].append(str(it.get("team") or "").strip())
+    shared_handles = {h: sorted(set(names)) for h, names in by_handle.items() if len(set(names)) > 1}
+
     for it in items:
         if not isinstance(it, dict):
             continue
         name = str(it.get("team") or "").strip()
         status = str(it.get("status") or "").strip().lower()
         followers = num(it.get("followers"))
-        handle = str(it.get("handle") or "").strip().lower().lstrip("@")
+        handle = str(it.get("handle") or "").strip().lower().lstrip("@") or _ig_handle(it.get("url"))
         if it.get("excludeFromRanking") is True:
             ex(name, "exclude_from_ranking", "excludeFromRanking=true")
             continue
@@ -509,15 +543,34 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
             continue
         candidates.append({"team": name, "handle": handle, "followers": followers, "ratio": ratio, "verified": False})
 
-    values = {c["team"]: c["followers"] for c in candidates}
+    # 공용/중복 핸들 — 어느 팀 몫인지 알 수 없으므로 공유 팀 모두 제외(YT 공용 채널·TikTok 공용 URL 과 같은 원칙).
+    shared_groups = []
+    for h, names in sorted(shared_handles.items()):
+        shared_groups.append({
+            "handle": "@" + h,
+            "teams": names,
+            "in_ranking_teams": sorted(n for n in names if n in rank_names),
+        })
+    final_candidates = []
+    for c in candidates:
+        if c["handle"] in shared_handles:
+            group = shared_handles[c["handle"]]
+            ex(c["team"], "shared_instagram_handle",
+               "@%s 를 %d팀이 공유(%s) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=%s" % (
+                   c["handle"], len(group), ", ".join(group), c["followers"]))
+            continue
+        final_candidates.append(c)
+
+    values = {c["team"]: c["followers"] for c in final_candidates}
     report = {
         "meta": _yt_meta(ig_doc),
         "total_items": len(items),
         "valid_teams": len(values),
         "excluded_counts": dict(reasons),
         "excluded": excluded,
+        "shared_handle_groups": shared_groups,
         "verified_ok": [{"team": c["team"], "handle": c["handle"], "followers": c["followers"],
-                         "ratio": round(c["ratio"], 1)} for c in candidates if c["verified"]],
+                         "ratio": round(c["ratio"], 1)} for c in final_candidates if c["verified"]],
     }
     return values, report
 
@@ -918,6 +971,8 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "tiktok_video_url_not_profile": ["HyperMelty", "idy", "Lily wonder"],
             "tiktok_shared_url_all_excluded": True,
             "youtube_shared_channel_all_excluded": True,
+            "instagram_shared_handle_all_excluded": True,
+            "instagram_shared_handle_notes": IG_SHARED_HANDLE_NOTES,
         },
         "youtube": yt_report,
         "instagram": ig_report,

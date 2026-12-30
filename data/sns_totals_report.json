@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T21:42:03+09:00",
+ "generatedAt": "2026-12-30T23:35:07+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -105,7 +105,18 @@
    "Lily wonder"
   ],
   "tiktok_shared_url_all_excluded": true,
-  "youtube_shared_channel_all_excluded": true
+  "youtube_shared_channel_all_excluded": true,
+  "instagram_shared_handle_all_excluded": true,
+  "instagram_shared_handle_notes": {
+   "@official_cindog": "シンデレラの犬 Project 공용 계정 — bio 에 두 팀(シンデレラ宣言！×シュレーディンガーの犬) 명시 (threads.com/@official_cindog · flinque.com/creators/instagram/official_cindog)",
+   "@upupgirlsofficial": "アップアップガールズグループ オフィシャル SNS — 공식 FC SNS 페이지가 アップアップガールズ(仮)·(プロレス) 공용으로 안내 · YouTube 공용 채널도 같은 핸들로 제외됨",
+   "@gmg_nagoya": "GMG Entertainment Inc. 공식 계정 — ぜろから☆すた→と·STARRY×NIGHT↗︎ 등 다수 소속 팀을 함께 안내 (gmgentertainment-nagoya.com · X @GMG_nagoya)",
+   "@charlotte_ljus_": "Charlotte·シャルロット 동일 그룹 중복 등록 — TikTok·YouTube 공용 판정과 동일",
+   "@kumorinochi_official": "クモリノチ。·曇りのち、 동일 그룹 중복 등록 — YouTube·TikTok 공용 판정과 동일",
+   "@onefull_official": "お願い!!フルハウス·おねがい!!フルハウス研究生 공용 — YouTube·TikTok 공용 판정과 동일",
+   "@lilysicgakuen": "リリシック学園·リリシック学園研修生 공용 — YouTube·TikTok 공용 판정과 동일",
+   "@memeq_info": "MeMeQ·±♡（プラマイハート） 공용 — TikTok @hikari_yami_idol 공용 판정과 동일 (둘 다 랭킹 밖)"
+  }
  },
  "youtube": {
   "meta": {
@@ -1957,7 +1968,7 @@
    "stats": null
   },
   "total_items": 955,
-  "valid_teams": 657,
+  "valid_teams": 647,
   "excluded_counts": {
    "status_not_found": 10,
    "not_in_ranking": 238,
@@ -1969,7 +1980,8 @@
    "brand_account_mismatch": 1,
    "status_private": 2,
    "non_account_handle": 1,
-   "corporate_shared_account": 1
+   "corporate_shared_account": 1,
+   "shared_instagram_handle": 10
   },
   "excluded": [
    {
@@ -3461,6 +3473,139 @@
     "team": "石田みなみ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ishida.minami_373)"
+   },
+   {
+    "team": "STARRY×NIGHT↗︎",
+    "reason": "shared_instagram_handle",
+    "detail": "@gmg_nagoya 를 2팀이 공유(STARRY×NIGHT↗︎, ぜろから☆すた→と) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=4201"
+   },
+   {
+    "team": "お願い!!フルハウス",
+    "reason": "shared_instagram_handle",
+    "detail": "@onefull_official 를 2팀이 공유(おねがい!!フルハウス研究生, お願い!!フルハウス) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=1668"
+   },
+   {
+    "team": "ぜろから☆すた→と",
+    "reason": "shared_instagram_handle",
+    "detail": "@gmg_nagoya 를 2팀이 공유(STARRY×NIGHT↗︎, ぜろから☆すた→と) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=4201"
+   },
+   {
+    "team": "アップアップガールズ(仮)",
+    "reason": "shared_instagram_handle",
+    "detail": "@upupgirlsofficial 를 2팀이 공유(アップアップガールズ(仮), アップアップガールズ（プロレス）) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=10393"
+   },
+   {
+    "team": "アップアップガールズ（プロレス）",
+    "reason": "shared_instagram_handle",
+    "detail": "@upupgirlsofficial 를 2팀이 공유(アップアップガールズ(仮), アップアップガールズ（プロレス）) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=10393"
+   },
+   {
+    "team": "クモリノチ。",
+    "reason": "shared_instagram_handle",
+    "detail": "@kumorinochi_official 를 2팀이 공유(クモリノチ。, 曇りのち、) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=465"
+   },
+   {
+    "team": "シャルロット",
+    "reason": "shared_instagram_handle",
+    "detail": "@charlotte_ljus_ 를 2팀이 공유(Charlotte, シャルロット) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=2619"
+   },
+   {
+    "team": "シュレーディンガーの犬",
+    "reason": "shared_instagram_handle",
+    "detail": "@official_cindog 를 2팀이 공유(シュレーディンガーの犬, シンデレラ宣言！) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=57831"
+   },
+   {
+    "team": "シンデレラ宣言！",
+    "reason": "shared_instagram_handle",
+    "detail": "@official_cindog 를 2팀이 공유(シュレーディンガーの犬, シンデレラ宣言！) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=57831"
+   },
+   {
+    "team": "リリシック学園",
+    "reason": "shared_instagram_handle",
+    "detail": "@lilysicgakuen 를 2팀이 공유(リリシック学園, リリシック学園研修生) — 어느 팀 몫인지 알 수 없어 전부 제외 | followers=660"
+   }
+  ],
+  "shared_handle_groups": [
+   {
+    "handle": "@charlotte_ljus_",
+    "teams": [
+     "Charlotte",
+     "シャルロット"
+    ],
+    "in_ranking_teams": [
+     "シャルロット"
+    ]
+   },
+   {
+    "handle": "@gmg_nagoya",
+    "teams": [
+     "STARRY×NIGHT↗︎",
+     "ぜろから☆すた→と"
+    ],
+    "in_ranking_teams": [
+     "STARRY×NIGHT↗︎",
+     "ぜろから☆すた→と"
+    ]
+   },
+   {
+    "handle": "@kumorinochi_official",
+    "teams": [
+     "クモリノチ。",
+     "曇りのち、"
+    ],
+    "in_ranking_teams": [
+     "クモリノチ。"
+    ]
+   },
+   {
+    "handle": "@lilysicgakuen",
+    "teams": [
+     "リリシック学園",
+     "リリシック学園研修生"
+    ],
+    "in_ranking_teams": [
+     "リリシック学園"
+    ]
+   },
+   {
+    "handle": "@memeq_info",
+    "teams": [
+     "MeMeQ",
+     "±♡（プラマイハート）"
+    ],
+    "in_ranking_teams": []
+   },
+   {
+    "handle": "@official_cindog",
+    "teams": [
+     "シュレーディンガーの犬",
+     "シンデレラ宣言！"
+    ],
+    "in_ranking_teams": [
+     "シュレーディンガーの犬",
+     "シンデレラ宣言！"
+    ]
+   },
+   {
+    "handle": "@onefull_official",
+    "teams": [
+     "おねがい!!フルハウス研究生",
+     "お願い!!フルハウス"
+    ],
+    "in_ranking_teams": [
+     "お願い!!フルハウス"
+    ]
+   },
+   {
+    "handle": "@upupgirlsofficial",
+    "teams": [
+     "アップアップガールズ(仮)",
+     "アップアップガールズ（プロレス）"
+    ],
+    "in_ranking_teams": [
+     "アップアップガールズ(仮)",
+     "アップアップガールズ（プロレス）"
+    ]
    }
   ],
   "verified_ok": [
@@ -5086,11 +5231,18 @@
    }
   ],
   "pending_targets": {
-   "target_rows": 895,
+   "target_rows": 901,
    "collected_rows": 895,
-   "not_yet_collected": 0,
+   "not_yet_collected": 6,
    "in_ranking": [],
-   "teams": [],
+   "teams": [
+    "平松可奈子",
+    "彩羽真矢",
+    "後藤萌咲",
+    "日川茉伊子",
+    "田中れいな",
+    "福本大晴"
+   ],
    "note": "타깃 목록(data/targets/tiktok_targets.csv)에 있으나 이번 수집 결과에 없는 팀 — 절대 0 으로 적지 않고 미수집(null)으로 둔다. 랭킹 팀은 SNS 합계에 tiktok: null / 「미수집」으로 보인다."
   }
  },
@@ -5098,22 +5250,22 @@
   "teams": 1390,
   "x": 1390,
   "youtube": 748,
-  "instagram": 657,
+  "instagram": 647,
   "tiktok": 632,
-  "youtubeAndInstagram": 478,
+  "youtubeAndInstagram": 475,
   "badges": {
-   "X": 387,
-   "X+IG": 96,
-   "X+IG+TT": 83,
-   "X+TT": 76,
-   "X+YT": 141,
-   "X+YT+IG": 134,
-   "X+YT+IG+TT": 344,
-   "X+YT+TT": 129
+   "X": 389,
+   "X+IG": 94,
+   "X+IG+TT": 78,
+   "X+TT": 81,
+   "X+YT": 143,
+   "X+YT+IG": 132,
+   "X+YT+IG+TT": 343,
+   "X+YT+TT": 130
   },
   "uncollectedTeams": {
    "youtube": 642,
-   "instagram": 733,
+   "instagram": 743,
    "tiktok": 758
   }
  }

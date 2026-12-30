@@ -91,7 +91,7 @@ TikTok 공용 URL 과 같은 원칙(어느 팀 몫인지 알 수 없으면 공�
   `UCNkJoneJlX30bSpZPjI2Etw` · **5,950人**) (2026-12-30 공개 HTML 재조회, 0크레딧). 수정 이력은 `sns_totals_report.json → youtube.corrections_applied`.
 - 병합 후 `merge` 기록: `rows 1,054 · base_rows 913 · new_team_rows 141 · corrections_applied 1`.
 
-## Instagram 정제 (ok 917 → 유효 657)
+## Instagram 정제 (ok 917 → 유효 647)
 
 | 사유 | 건수 | 내용 |
 | --- | ---: | --- |
@@ -99,6 +99,7 @@ TikTok 공용 URL 과 같은 원칙(어느 팀 몫인지 알 수 없으면 공�
 | `status_failed` | 26 | 조회 실패(비공개 아님·일시 오류) |
 | `kpop_guard` | 16 | K-POP·비아이돌·랭킹 제외 팀 |
 | `status_not_found` | 10 | 계정 없음 |
+| `shared_instagram_handle` | 10 | 같은 Instagram 핸들을 2팀 이상이 공유(8그룹) — YT 공용 채널·TikTok 공용 URL 과 같은 원칙으로 전부 제외 (2026-12-30 유키 QA #117937 B3 · 아래 목록) |
 | `status_private` | 2 | 비공개 계정 (`antares` · `melnoir`) |
 | `non_account_handle` | 1 | `なんちゃらアイドル` → `instagram.com/explore/` (계정 아님) |
 | `mismatch_other_account` | 1 | `OROCHI` → `@orochi` 867만 (나고야 OROCHI 계정 아님 · 약 1,976배) |
@@ -106,7 +107,24 @@ TikTok 공용 URL 과 같은 원칙(어느 팀 몫인지 알 수 없으면 공�
 | `kpop_mismatch` | 1 | `Pixy` → `@pixy_official_` (한국 K-POP PIXY 공식 IG) |
 | `brand_account_mismatch` | 1 | `UNDO` → `@undohairware` (이탈리아 헤어액세서리 브랜드 · 공식은 `@undo_jpn`) |
 | `personal_account_mismatch` | 1 | `Milky Doll` → `@milkiiprincess` (개인 블로거) |
-| **유효** | **657** | (2차 955팀 최신본으로 642 → 657, +15팀) |
+| **유효** | **647** | 2차 955팀 최신본 657 − 공용 핸들 10팀 제외 = 647 |
+
+### 공용/중복 Instagram 핸들 8그룹 (랭킹 안 팀 10팀 모두 제외)
+
+공용 핸들 판정은 스냅샷 955항목 **전체**(랭킹 밖 팀 포함)에서 같은 핸들을 2팀 이상이 쓰면 공용으로 본다 —
+YouTube 공용 채널·TikTok 공용 URL 과 같은 원칙. 유키 QA 가 지적한 3쌍(`@official_cindog`·`@upupgirlsofficial`·`@gmg_nagoya`)은 둘 다 랭킹 안이었고,
+나머지 5그룹은 짝이 랭킹 밖(중복 등록·연수생)이라 랭킹 안 한 팀만 빠진다(YT·TikTok 에서는 이미 제외된 팀).
+
+| Instagram | 핸들을 쓰는 팀들 | 랭킹 안 팀(제외) | 계정 성격(웹 확인) |
+| --- | --- | --- | --- |
+| `@official_cindog` | シンデレラ宣言！ · シュレーディンガーの犬 | シンデレラ宣言！ · シュレーディンガーの犬 | シンデレラの犬 Project 공용(두 팀 공식) |
+| `@upupgirlsofficial` | アップアップガールズ(仮) · アップアップガールズ（プロレス） | アップアップガールズ(仮) · アップアップガールズ（プロレス） | アップアップガールズグループ オフィシャル(FC SNS 페이지) |
+| `@gmg_nagoya` | STARRY×NIGHT↗︎ · ぜろから☆すた→と | STARRY×NIGHT↗︎ · ぜろから☆すた→と | GMG Entertainment 공식(소속 다수 팀) |
+| `@charlotte_ljus_` | Charlotte · シャルロット | シャルロット | 동일 그룹 중복 등록 |
+| `@kumorinochi_official` | クモリノチ。 · 曇りのち、 | クモリノチ。 | 동일 그룹 중복 등록 |
+| `@onefull_official` | おねがい!!フルハウス研究生 · お願い!!フルハウス | お願い!!フルハウス | 본체·연수생 공용 |
+| `@lilysicgakuen` | リリシック学園 · リリシック学園研修生 | リリシック学園 | 본체·연수생 공용 |
+| `@memeq_info` | MeMeQ · ±♡（プラマイハート） | (둘 다 랭킹 밖) | — |
 
 - 이상치 가드: IG 팔로워가 X 합계의 20배 이상이면서 10만 이상이면 오매칭 의심(`ratio_outlier`).
   웹에서 본인 계정임을 확인한 **`愛探眼影` → `@yukina0000v`**(ユキナ 솔로 프로젝트 본인 계정, IG 739,917 · X 7,601)만

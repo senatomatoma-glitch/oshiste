@@ -331,8 +331,8 @@
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 24,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 51,
-  "status": "collected",
+  "dropped_duplicate": 2,
+  "status": "cached",
   "unique_events": 2885,
   "duplicates_removed": 1304,
   "carried_over": 5,
@@ -340,7 +340,9 @@
    "other"
   ],
   "manual_added": 0,
-  "manual_patched": 4
+  "manual_patched": 0,
+  "age_hours": 1.3,
+  "events_now": 2883
  },
  "events": [
   {
@@ -4815,45 +4817,6 @@
    ],
    "station": "表参道",
    "eventType": "対バン"
-  },
-  {
-   "id": "portal-idol-65558afdf4",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolwatch",
-   "detailUrl": "https://idolwatch.jp/event/194681",
-   "artist": "SHOW IN OSAKA",
-   "tour": "출처: IDOL Watch",
-   "venue": "Live Bar BK",
-   "start": "2026-12-30",
-   "end": "2026-12-30",
-   "dateLabel": "2026.12.30(수)",
-   "time": "START 16:20",
-   "openTime": "",
-   "startTime": "16:20",
-   "timeText": "START 16:20",
-   "lineup": [
-    "うぃるめり",
-    "むげんこんぜ"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Osaka--Japan",
-   "search": "show in osaka live bar bk うぃるめり むげんこんぜ",
-   "tourJa": "出典：IDOL Watch"
   },
   {
    "id": "portal-idol-66a7d35d99",
@@ -10554,59 +10517,6 @@
    ],
    "alsoFrom": [
     "ticketdive"
-   ]
-  },
-  {
-   "id": "portal-tick-b7f6335ec9",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "ticketdive",
-   "detailUrl": "https://ticketdive.com/event/BACKLUCK1230",
-   "artist": "BACK LUCK",
-   "tour": "출처: TicketDive",
-   "venue": "心斎橋SHOVEL",
-   "start": "2026-12-30",
-   "end": "2026-12-30",
-   "dateLabel": "2026.12.30(수)",
-   "time": "OPEN 19:20 / START 19:35",
-   "openTime": "19:20",
-   "startTime": "19:35",
-   "timeText": "OPEN 19:20 / START 19:35",
-   "lineup": [
-    "うぃるめり！",
-    "むげんこんぜ",
-    "アクアリウム。",
-    "めろでぃらびっと"
-   ],
-   "price": "¥1,500〜",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-30",
-    "checkout": "2026-12-31",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "back luck 心斎橋shovel うぃるめり！ むげんこんぜ アクアリウム。 めろでぃらびっと",
-   "tourJa": "出典：TicketDive",
-   "ticketLinks": [
-    {
-     "label": "티켓",
-     "url": "https://ticketdive.com/event/BACKLUCK1230"
-    }
-   ],
-   "eventType": "ライブ",
-   "alsoFrom": [
-    "ticketdive",
-    "idol_live",
-    "idolwatch"
    ]
   },
   {
