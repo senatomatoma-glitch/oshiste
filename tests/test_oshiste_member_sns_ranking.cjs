@@ -129,7 +129,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
   }
   // 에셋 버전 bump
   assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261231a'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261231a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261231d'));
   // 상태 기본값 X만 ON
   const c = loadRankingCore('').core;
   assert.deepEqual(Array.from(c.memberSnsSelectedKeys()), ['x']);

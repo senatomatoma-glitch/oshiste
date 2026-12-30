@@ -1553,7 +1553,8 @@
     html[data-lang="ja"] .genre-strip .chip { font-family: var(--font-display); font-weight: 700; }
 
     /* 4. 활성 조건 칩 스트립 — 활성 조건만 × 제거 버튼과 함께 */
-    .active-strip { display: flex; align-items: center; gap: 6px; min-height: 30px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; }
+    /* 2026-12-31 P1: 활성 칩이 한 줄을 넘으면 줄바꿈해 「↺ 초기화/リセット」이 오른쪽에서 잘리지 않게 한다(가로 스크롤로 숨기지 않는다). */
+    .active-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 30px; overflow: visible; min-width: 0; }
     .active-strip::-webkit-scrollbar { display: none; }
     .active-strip[hidden] { display: none !important; }
     .achip { flex: 0 0 auto; height: 28px; padding: 0 5px 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; background: #FFFFFF; border: 1px solid var(--pink); color: var(--accent-strong); font-family: var(--font-body); font-size: 11.5px; font-weight: 800; line-height: 1; cursor: pointer; }

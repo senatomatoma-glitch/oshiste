@@ -89,7 +89,7 @@ test('ranking.html: 주/월/분기/반년/연도 기간 탭 5개 · KO/JA 라벨
   assert.ok(chips < RANKING_HTML.indexOf('id="rk-delta-note"'), 'period tabs above delta note');
   assert.ok(chips < RANKING_HTML.indexOf('class="rk-tabs"'), 'period tabs above member/team tabs');
   // 캐시 버스팅 갱신 (2026-12-30 #117724·#117732 2탭 통합 → #117937 ?tab=sns 직행 링크 → #118129 멤버 랭킹 SNS 칩)
-  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261231a">'));
+  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261231d">'));
   assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261231a" defer></script>'));
 });
 
