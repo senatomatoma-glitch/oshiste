@@ -340,20 +340,19 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 2.8,
-  "events_now": 2833,
+  "age_hours": 4.5,
+  "events_now": 2834,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 935,
-   "kept": 935,
-   "fetchedAt": "2026-12-30T11:43:16+09:00",
-   "td_added": 8,
+   "records": 1075,
+   "kept": 923,
+   "status": "collected",
+   "td_added": 12,
    "td_patched": 2,
    "td_expanded": 0
   },
-  "dropped_excluded_team": 14
+  "dropped_excluded_team": 3
  },
  "events": [
   {
@@ -132775,6 +132774,50 @@
    ]
   },
   {
+   "id": "portal-tick-2d2dfd7ab3",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/moeno2027",
+   "artist": "びっくえんじぇる桜衣もえのプロデュース生誕祭",
+   "tour": "출처: TicketDive",
+   "venue": "SHIBUYA DIVE",
+   "start": "2027-02-01",
+   "end": "2027-02-01",
+   "dateLabel": "2027.2.1(월)",
+   "time": "OPEN 17:00 / START 18:00",
+   "openTime": "17:00",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:00 / START 18:00",
+   "lineup": [
+    "びっくえんじぇる"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-01",
+    "checkout": "2027-02-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "びっくえんじぇる桜衣もえのプロデュース生誕祭 shibuya dive びっくえんじぇる",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/moeno2027"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-7d6b1baaf7",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -149086,5 +149129,5 @@
    "ticketSaleStart": "2026-12-01"
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-30T12:05:51+09:00"
+ "ticketdiveRefreshedAt": "2026-12-30T14:40:13+09:00"
 }
