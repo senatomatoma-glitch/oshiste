@@ -224,7 +224,10 @@ class Round17NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("category"), "underground", name)
             self.assertIsNone(row.get("aliasOf"), name)
             links = p.get("links") or {}
-            self.assertEqual(row.get("links"), links, name)
+            # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+            # 빈칸(kind)이 더해질 수 있어(예: わがなま youtube) 부분집합 관계로 확인한다.
+            for k, u in (row.get("links") or {}).items():
+                self.assertEqual(links.get(k), u, (name, k))
             self.assertTrue(links.get("x", "").startswith("https://x.com/"), name)
             for url in links.values():
                 self.assertTrue(str(url).startswith("https://"), (name, url))

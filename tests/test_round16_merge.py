@@ -211,7 +211,10 @@ class Round16NewProfileTests(unittest.TestCase):
             fp = ROOT / p["photo"]
             self.assertTrue(fp.is_file() and fp.stat().st_size > 1000, name)
             links = p.get("links") or {}
-            self.assertEqual(row.get("links"), links, name)
+            # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+            # 빈칸(kind)이 더해질 수 있어(예: Snow Milk (K大学) instagram·tiktok) 부분집합 관계로 확인한다.
+            for k, u in (row.get("links") or {}).items():
+                self.assertEqual(links.get(k), u, (name, k))
             self.assertTrue(links.get("x", "").startswith("https://x.com/"), name)
             for url in links.values():
                 self.assertTrue(str(url).startswith("https://"), (name, url))

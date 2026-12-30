@@ -14,6 +14,7 @@
   기존 값은 절대 덮어쓰지 않는다.
 - 초등학생 보호 팀(`privacyNotice` · `hidePhotosAndMemberX === true`)과
   `excludeFromRanking === true` 팀은 건드리지 않는다.
+- 비아이돌(`target_type` · `category` 가 artist / character) 팀은 건드리지 않는다.
 - 수집 제외 팀(`9時間1500円` — sync_idol_stay.EXCLUDED_TEAM_NAMES)은 건드리지 않는다.
 - 팀 인덱스·팀 이름이 프로필과 어긋나면 건너뛴다. URL 은 https + 해당 서비스 호스트만 허용.
 - 파일은 1팀 1줄 서식을 그대로 유지해 쓴다.
@@ -56,6 +57,9 @@ HOST_RULES = {
 }
 
 
+NON_IDOL_TYPES = frozenset({"artist", "character"})
+
+
 def is_protected_team(team: dict) -> bool:
     """초등학생 보호·랭킹 제외 팀 — SNS 링크를 건드리지 않는다."""
     if team.get("privacyNotice"):
@@ -64,6 +68,14 @@ def is_protected_team(team: dict) -> bool:
         return True
     if team.get("excludeFromRanking") is True:
         return True
+    return False
+
+
+def is_non_idol_team(team: dict) -> bool:
+    """artist / character 비아이돌 팀 — SNS 링크를 건드리지 않는다."""
+    for val in (team.get("target_type"), team.get("category")):
+        if isinstance(val, str) and val.strip().lower() in NON_IDOL_TYPES:
+            return True
     return False
 
 
@@ -152,6 +164,9 @@ def merge(doc: dict, entries: list) -> tuple[dict, list]:
             team = teams[idx]
         if is_protected_team(team):
             stats["skipped"]["protected"] += 1
+            continue
+        if is_non_idol_team(team):
+            stats["skipped"]["non_idol"] += 1
             continue
         if is_excluded_team_name(team.get("name", "")):
             stats["skipped"]["excluded_team"] += 1
