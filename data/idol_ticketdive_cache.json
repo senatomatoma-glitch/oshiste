@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-30T07:52:35+09:00",
+ "updatedAt": "2026-12-30T09:29:39+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -7284,7 +7284,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-30T07:52:35+09:00",
+   "fetchedAt": "2026-12-30T09:29:39+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17527,7 +17527,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-30T07:52:35+09:00",
+   "fetchedAt": "2026-12-30T09:29:39+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -56085,6 +56085,58 @@
    "walkInNoteJa": "当日券なし",
    "walkInNoteKo": "당일권 없음",
    "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/270106ykhm": {
+   "fetchedAt": "2026-12-30T09:29:39+09:00",
+   "saleStart": "2027-01-01",
+   "saleStartEarliest": "2026-12-30T09:00+09:00",
+   "saleEnd": "2027-01-05T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-30T09:00+09:00",
+     "end": "2026-12-31T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "DVqZTmBX6cBZSeLxhYVk"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-01T01:11+09:00",
+     "end": "2027-01-05T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "DVqZTmBX6cBZSeLxhYVk"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "DVqZTmBX6cBZSeLxhYVk",
+     "date": "2027-01-06",
+     "name": "横浜1000CLUB",
+     "open": "2027-01-06T09:00:00.000Z",
+     "start": "2027-01-06T09:15:00.000Z",
+     "venue": "横浜1000CLUB"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "price": "¥700〜",
    "priceAware": true,
    "goodsPrices": []
   }

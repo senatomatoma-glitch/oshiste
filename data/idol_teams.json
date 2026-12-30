@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T07:52:35+09:00",
+ "generatedAt": "2026-12-30T09:29:39+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5028,
@@ -53367,6 +53367,96 @@
    ]
   },
   {
+   "name": "ESTLINK☆",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 6,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2428",
+   "photo": "assets/teams/estlink.webp",
+   "bioJa": "ESTLINK☆は2021年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「正統派王道系」。現在7人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "横山みう",
+    "日向あやか",
+    "天衣ゆな",
+    "来栖あゆみ",
+    "小鳥遊らら",
+    "茉白せいな",
+    "藍川のあ"
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@estlink2021",
+    "x": "https://x.com/estlink2021"
+   },
+   "memberProfiles": [
+    {
+     "name": "横山みう",
+     "nameKo": "요코야마미우",
+     "photo": "assets/teams/estlink-m1.webp",
+     "xUrl": "https://x.com/estlink_miu",
+     "instagramUrl": "https://www.instagram.com/estlink_miu"
+    },
+    {
+     "name": "日向あやか",
+     "nameKo": "휴우가아야카",
+     "photo": "assets/teams/estlink-m2.webp",
+     "xUrl": "https://x.com/estlink_ayaka",
+     "tiktokUrl": "https://www.tiktok.com/@ayakadesuyon",
+     "instagramUrl": "https://www.instagram.com/N_ayaka54/"
+    },
+    {
+     "name": "天衣ゆな",
+     "nameKo": "텐이유나",
+     "photo": "assets/teams/estlink-m3.webp",
+     "xUrl": "https://x.com/estlink_yuna"
+    },
+    {
+     "name": "来栖あゆみ",
+     "nameKo": "쿠루스아유미",
+     "photo": "assets/teams/estlink-m4.webp",
+     "xUrl": "https://x.com/estlink_ayumi",
+     "tiktokUrl": "https://www.tiktok.com/@iamayumi.1101",
+     "instagramUrl": "https://www.instagram.com/ayu_kurusu/"
+    },
+    {
+     "name": "小鳥遊らら",
+     "nameKo": "쇼토리유우라라",
+     "photo": "assets/teams/estlink-m5.webp",
+     "xUrl": "https://x.com/estlink_rara",
+     "tiktokUrl": "https://www.tiktok.com/@rarachanmaru_"
+    },
+    {
+     "name": "茉白せいな",
+     "nameKo": "마츠지로세이나",
+     "photo": "assets/teams/estlink-m6.webp",
+     "xUrl": "https://x.com/estlink_seina"
+    },
+    {
+     "name": "藍川のあ",
+     "nameKo": "아이카와노아",
+     "photo": "assets/teams/estlink-m7.webp",
+     "xUrl": "https://x.com/estlink_noah"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_estlink2021.webp",
+   "membersKo": [
+    "요코야마미우",
+    "휴우가아야카",
+    "텐이유나",
+    "쿠루스아유미",
+    "쇼토리유우라라",
+    "마츠지로세이나",
+    "아이카와노아"
+   ]
+  },
+  {
    "name": "Endresst",
    "gender": null,
    "category": "underground",
@@ -56843,7 +56933,7 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547 · 2026-12-30: 中村みずき 졸업(2026-11-21) → members·memberProfiles 제거, 신규 멤버 白石ふみか(공식 X @shiraishifumika, 2026-12-23 プレデビューライブ) 추가(5명 체제). 랭킹은 idol_member_followers.json 재계산으로 반영.",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547 · 2026-12-30 정정: 中村みずき 졸업(2026-11-21 卒業公演·業務提携満了 — idolgenba https://idolgenba.com/groups/g-cb24c9f9a3 · seesaawiki) → members·membersKo·memberProfiles 에서 제거 · 신규 멤버 白石ふみか(2026-12-05 加入発表 · 2026-12-23 プレデビューライブ — 공식 X @amatsume_111·@shiraishifumika) 추가(5명 체제). 랭킹 재계산: 中村みずき(22,131) 제외 → あまいものつめあわせ 합계 691,026→668,895 · counted 4/5(일부 집계).",
    "photo": "assets/teams/amatsume111.webp",
    "bioJa": "あまいものつめあわせは2024年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「個性派楽しい甘め」。現在5人で活動中。",
    "base": "東京",
@@ -60596,96 +60686,6 @@
     "리카이후카논",
     "사소리노유키",
     "완코로스우"
-   ]
-  },
-  {
-   "name": "ESTLINK☆",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2428",
-   "photo": "assets/teams/estlink.webp",
-   "bioJa": "ESTLINK☆は2021年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「正統派王道系」。現在7人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "横山みう",
-    "日向あやか",
-    "天衣ゆな",
-    "来栖あゆみ",
-    "小鳥遊らら",
-    "茉白せいな",
-    "藍川のあ"
-   ],
-   "links": {
-    "tiktok": "https://www.tiktok.com/@estlink2021",
-    "x": "https://x.com/estlink2021"
-   },
-   "memberProfiles": [
-    {
-     "name": "横山みう",
-     "nameKo": "요코야마미우",
-     "photo": "assets/teams/estlink-m1.webp",
-     "xUrl": "https://x.com/estlink_miu",
-     "instagramUrl": "https://www.instagram.com/estlink_miu"
-    },
-    {
-     "name": "日向あやか",
-     "nameKo": "휴우가아야카",
-     "photo": "assets/teams/estlink-m2.webp",
-     "xUrl": "https://x.com/estlink_ayaka",
-     "tiktokUrl": "https://www.tiktok.com/@ayakadesuyon",
-     "instagramUrl": "https://www.instagram.com/N_ayaka54/"
-    },
-    {
-     "name": "天衣ゆな",
-     "nameKo": "텐이유나",
-     "photo": "assets/teams/estlink-m3.webp",
-     "xUrl": "https://x.com/estlink_yuna"
-    },
-    {
-     "name": "来栖あゆみ",
-     "nameKo": "쿠루스아유미",
-     "photo": "assets/teams/estlink-m4.webp",
-     "xUrl": "https://x.com/estlink_ayumi",
-     "tiktokUrl": "https://www.tiktok.com/@iamayumi.1101",
-     "instagramUrl": "https://www.instagram.com/ayu_kurusu/"
-    },
-    {
-     "name": "小鳥遊らら",
-     "nameKo": "쇼토리유우라라",
-     "photo": "assets/teams/estlink-m5.webp",
-     "xUrl": "https://x.com/estlink_rara",
-     "tiktokUrl": "https://www.tiktok.com/@rarachanmaru_"
-    },
-    {
-     "name": "茉白せいな",
-     "nameKo": "마츠지로세이나",
-     "photo": "assets/teams/estlink-m6.webp",
-     "xUrl": "https://x.com/estlink_seina"
-    },
-    {
-     "name": "藍川のあ",
-     "nameKo": "아이카와노아",
-     "photo": "assets/teams/estlink-m7.webp",
-     "xUrl": "https://x.com/estlink_noah"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_estlink2021.webp",
-   "membersKo": [
-    "요코야마미우",
-    "휴우가아야카",
-    "텐이유나",
-    "쿠루스아유미",
-    "쇼토리유우라라",
-    "마츠지로세이나",
-    "아이카와노아"
    ]
   },
   {
@@ -67816,6 +67816,83 @@
    ]
   },
   {
+   "name": "桃色革命",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19496",
+   "photo": "assets/teams/momoirokakumei.webp",
+   "bioJa": "桃色革命は東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "志柿じゅみ",
+    "瀬戸咲稀",
+    "陽向楽くるみ",
+    "姫輝あゆ",
+    "山口満里奈"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/@momograci",
+    "x": "https://x.com/momoirokakumei"
+   },
+   "memberProfiles": [
+    {
+     "name": "志柿じゅみ",
+     "nameKo": "코코로자시카키주미",
+     "photo": "assets/teams/momoirokakumei-m1.webp",
+     "xUrl": "https://x.com/___Jumi",
+     "instagramUrl": "https://www.instagram.com/ju_3i/"
+    },
+    {
+     "name": "瀬戸咲稀",
+     "nameKo": "세토사키마레",
+     "photo": "assets/teams/momoirokakumei-m2.webp",
+     "xUrl": "https://x.com/saki_seto01",
+     "instagramUrl": "https://www.instagram.com/saki_.red"
+    },
+    {
+     "name": "陽向楽くるみ",
+     "nameKo": "요코타노시쿠루미",
+     "photo": "assets/teams/momoirokakumei-m3.webp",
+     "xUrl": "https://x.com/__kurumi__0428",
+     "instagramUrl": "https://www.instagram.com/wal__nuts__"
+    },
+    {
+     "name": "姫輝あゆ",
+     "nameKo": "히메테루아유",
+     "photo": "assets/teams/momoirokakumei-m4.webp",
+     "xUrl": "https://x.com/ayu___heart",
+     "tiktokUrl": "https://www.tiktok.com/@ayu__heart",
+     "instagramUrl": "https://www.instagram.com/ayu__heart/"
+    },
+    {
+     "name": "山口満里奈",
+     "nameKo": "야마출구마리나",
+     "photo": "assets/teams/momoirokakumei-m5.webp",
+     "xUrl": "https://x.com/marina_yama0122",
+     "tiktokUrl": "https://www.tiktok.com/@marina_yama0122",
+     "instagramUrl": "https://www.instagram.com/marina_yama0122"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_momoirokakumei.webp",
+   "nameKo": "모모이로카와이노치",
+   "membersKo": [
+    "코코로자시카키주미",
+    "세토사키마레",
+    "요코타노시쿠루미",
+    "히메테루아유",
+    "야마출구마리나"
+   ]
+  },
+  {
    "name": "楡井希実",
    "gender": null,
    "category": "artist",
@@ -71006,6 +71083,83 @@
     "후지사키아리사",
     "아야세코하루",
     "시노하라아마레"
+   ]
+  },
+  {
+   "name": "Krays",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/111266",
+   "photo": "assets/teams/krays.webp",
+   "bioJa": "Kraysは東京都を拠点に活動するアイドルグループ。現在6人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "藤咲かんな",
+    "結城あゆは",
+    "桜田かれん",
+    "桜羽紗南",
+    "由良桃菜",
+    "珠紀かなみ"
+   ],
+   "links": {
+    "x": "https://x.com/Krays2025"
+   },
+   "memberProfiles": [
+    {
+     "name": "藤咲かんな",
+     "nameKo": "후지사칸나",
+     "photo": "assets/teams/krays-m1.webp",
+     "xUrl": "https://x.com/krayskanna"
+    },
+    {
+     "name": "結城あゆは",
+     "nameKo": "유우키아유하",
+     "photo": "assets/teams/krays-m2.webp",
+     "xUrl": "https://x.com/Krays_ayuha",
+     "instagramUrl": "https://www.instagram.com/ayuha_yuki/"
+    },
+    {
+     "name": "桜田かれん",
+     "nameKo": "사쿠라다카렌",
+     "photo": "assets/teams/krays-m3.webp",
+     "xUrl": "https://x.com/Krays_karen"
+    },
+    {
+     "name": "桜羽紗南",
+     "nameKo": "사쿠라하네사나",
+     "photo": "assets/teams/krays-m4.webp",
+     "xUrl": "https://x.com/Krays_sana"
+    },
+    {
+     "name": "由良桃菜",
+     "nameKo": "유라모모나",
+     "photo": "assets/teams/krays-m5.webp",
+     "xUrl": "https://x.com/Krays_momona",
+     "instagramUrl": "https://www.instagram.com/krays_momona/"
+    },
+    {
+     "name": "珠紀かなみ",
+     "nameKo": "슈키카나미",
+     "photo": "assets/teams/krays-m6.webp",
+     "xUrl": "https://x.com/Krays_kanami"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Krays2025.webp",
+   "membersKo": [
+    "후지사칸나",
+    "유우키아유하",
+    "사쿠라다카렌",
+    "사쿠라하네사나",
+    "유라모모나",
+    "슈키카나미"
    ]
   },
   {
@@ -79764,83 +79918,6 @@
    "nameKo": "쿠리하라미사"
   },
   {
-   "name": "桃色革命",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/19496",
-   "photo": "assets/teams/momoirokakumei.webp",
-   "bioJa": "桃色革命は東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "志柿じゅみ",
-    "瀬戸咲稀",
-    "陽向楽くるみ",
-    "姫輝あゆ",
-    "山口満里奈"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/@momograci",
-    "x": "https://x.com/momoirokakumei"
-   },
-   "memberProfiles": [
-    {
-     "name": "志柿じゅみ",
-     "nameKo": "코코로자시카키주미",
-     "photo": "assets/teams/momoirokakumei-m1.webp",
-     "xUrl": "https://x.com/___Jumi",
-     "instagramUrl": "https://www.instagram.com/ju_3i/"
-    },
-    {
-     "name": "瀬戸咲稀",
-     "nameKo": "세토사키마레",
-     "photo": "assets/teams/momoirokakumei-m2.webp",
-     "xUrl": "https://x.com/saki_seto01",
-     "instagramUrl": "https://www.instagram.com/saki_.red"
-    },
-    {
-     "name": "陽向楽くるみ",
-     "nameKo": "요코타노시쿠루미",
-     "photo": "assets/teams/momoirokakumei-m3.webp",
-     "xUrl": "https://x.com/__kurumi__0428",
-     "instagramUrl": "https://www.instagram.com/wal__nuts__"
-    },
-    {
-     "name": "姫輝あゆ",
-     "nameKo": "히메테루아유",
-     "photo": "assets/teams/momoirokakumei-m4.webp",
-     "xUrl": "https://x.com/ayu___heart",
-     "tiktokUrl": "https://www.tiktok.com/@ayu__heart",
-     "instagramUrl": "https://www.instagram.com/ayu__heart/"
-    },
-    {
-     "name": "山口満里奈",
-     "nameKo": "야마출구마리나",
-     "photo": "assets/teams/momoirokakumei-m5.webp",
-     "xUrl": "https://x.com/marina_yama0122",
-     "tiktokUrl": "https://www.tiktok.com/@marina_yama0122",
-     "instagramUrl": "https://www.instagram.com/marina_yama0122"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_momoirokakumei.webp",
-   "nameKo": "모모이로카와이노치",
-   "membersKo": [
-    "코코로자시카키주미",
-    "세토사키마레",
-    "요코타노시쿠루미",
-    "히메테루아유",
-    "야마출구마리나"
-   ]
-  },
-  {
    "name": "桜かれん",
    "gender": null,
    "category": "underground",
@@ -84584,83 +84661,6 @@
     "카라스미즈레이노",
     "나오코로모",
     "이토나리메아"
-   ]
-  },
-  {
-   "name": "Krays",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/111266",
-   "photo": "assets/teams/krays.webp",
-   "bioJa": "Kraysは東京都を拠点に活動するアイドルグループ。現在6人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "藤咲かんな",
-    "結城あゆは",
-    "桜田かれん",
-    "桜羽紗南",
-    "由良桃菜",
-    "珠紀かなみ"
-   ],
-   "links": {
-    "x": "https://x.com/Krays2025"
-   },
-   "memberProfiles": [
-    {
-     "name": "藤咲かんな",
-     "nameKo": "후지사칸나",
-     "photo": "assets/teams/krays-m1.webp",
-     "xUrl": "https://x.com/krayskanna"
-    },
-    {
-     "name": "結城あゆは",
-     "nameKo": "유우키아유하",
-     "photo": "assets/teams/krays-m2.webp",
-     "xUrl": "https://x.com/Krays_ayuha",
-     "instagramUrl": "https://www.instagram.com/ayuha_yuki/"
-    },
-    {
-     "name": "桜田かれん",
-     "nameKo": "사쿠라다카렌",
-     "photo": "assets/teams/krays-m3.webp",
-     "xUrl": "https://x.com/Krays_karen"
-    },
-    {
-     "name": "桜羽紗南",
-     "nameKo": "사쿠라하네사나",
-     "photo": "assets/teams/krays-m4.webp",
-     "xUrl": "https://x.com/Krays_sana"
-    },
-    {
-     "name": "由良桃菜",
-     "nameKo": "유라모모나",
-     "photo": "assets/teams/krays-m5.webp",
-     "xUrl": "https://x.com/Krays_momona",
-     "instagramUrl": "https://www.instagram.com/krays_momona/"
-    },
-    {
-     "name": "珠紀かなみ",
-     "nameKo": "슈키카나미",
-     "photo": "assets/teams/krays-m6.webp",
-     "xUrl": "https://x.com/Krays_kanami"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Krays2025.webp",
-   "membersKo": [
-    "후지사칸나",
-    "유우키아유하",
-    "사쿠라다카렌",
-    "사쿠라하네사나",
-    "유라모모나",
-    "슈키카나미"
    ]
   },
   {
@@ -89459,7 +89459,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2547 · 2026-12-30 정정: 中村みずき 졸업(2026-11-21 卒業公演·業務提携満了 — idolgenba https://idolgenba.com/groups/g-cb24c9f9a3 · seesaawiki) → members·membersKo·memberProfiles 에서 제거 · 신규 멤버 白石ふみか(2026-12-05 加入発表 · 2026-12-23 プレデビューライブ — 공식 X @amatsume_111·@shiraishifumika) 추가(5명 체제). 랭킹 재계산: 中村みずき(22,131) 제외 → あまいものつめあわせ 합계 691,026→668,895 · counted 4/5(일부 집계).",
    "aliasOf": "あまいものつめあわせ",
    "nameKo": "치토세요시노"
   },
@@ -107679,6 +107679,20 @@
    ]
   },
   {
+   "name": "アイドルカレッジフレッシュ選抜",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'アイドルカレッジ' → _norm_name 'アイドルカレッジ') · 2026-12-29 라운드11 별칭 승격: '三ツ矢真歩' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '今野穂乃花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '伊藤歌音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '峯島叶夢' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '島田詩音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '志賀乃愛' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '熊里あかり' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '石塚汐花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '若林春来' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '藤代梨々花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '高橋舞夏' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-30 라운드12 별칭 승격: 'アイドルカレッジフレッシュ選抜' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "aliasOf": "アイドルカレッジ",
+   "nameKo": "아이돌카렛지후렛슈셈바츠"
+  },
+  {
    "name": "アイドルマスター シャイニーカラーズ【ストレイライト】",
    "gender": null,
    "category": null,
@@ -113773,6 +113787,20 @@
    "eventCount": 2,
    "evidence": "",
    "nameKo": "이시다테코타로"
+  },
+  {
+   "name": "石塚汐花",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "contacts.csv 정확 매칭(팀명 'アイドルカレッジ' → _norm_name 'アイドルカレッジ') · 2026-12-29 라운드11 별칭 승격: '三ツ矢真歩' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '今野穂乃花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '伊藤歌音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '峯島叶夢' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '島田詩音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '志賀乃愛' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '熊里あかり' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '石塚汐花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '若林春来' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '藤代梨々花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '高橋舞夏' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-30 라운드12 별칭 승격: 'アイドルカレッジフレッシュ選抜' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "aliasOf": "アイドルカレッジ",
+   "nameKo": "이시츠카시오하나"
   },
   {
    "name": "石森璃花",
@@ -138962,20 +138990,6 @@
    "nameKo": "아이데라이토"
   },
   {
-   "name": "アイドルカレッジフレッシュ選抜",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'アイドルカレッジ' → _norm_name 'アイドルカレッジ') · 2026-12-29 라운드11 별칭 승격: '三ツ矢真歩' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '今野穂乃花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '伊藤歌音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '峯島叶夢' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '島田詩音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '志賀乃愛' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '熊里あかり' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '石塚汐花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '若林春来' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '藤代梨々花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '高橋舞夏' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-30 라운드12 별칭 승격: 'アイドルカレッジフレッシュ選抜' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
-   "aliasOf": "アイドルカレッジ",
-   "nameKo": "아이돌카렛지후렛슈셈바츠"
-  },
-  {
    "name": "アイドルマスターシャイニーカラーズ",
    "gender": null,
    "category": "artist",
@@ -144100,18 +144114,18 @@
      "nameKo": "니노미야 카즈나리",
      "photo": "assets/teams/ninomiya-kazunari-m1.webp",
      "xUrl": "https://x.com/nino_honmono",
+     "excludeFromRanking": true,
      "photoSource": "official_x_avatar",
-     "photoSourceUrl": "https://pbs.twimg.com/profile_images/1762358175653937152/cKI7-wkI_400x400.jpg",
-     "excludeFromRanking": true
+     "photoSourceUrl": "https://pbs.twimg.com/profile_images/1762358175653937152/cKI7-wkI_400x400.jpg"
     }
    ],
+   "excludeFromRanking": true,
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/nino_honmono",
    "nameKo": "니노미야와야",
    "membersKo": [
     "니노미야 카즈나리"
-   ],
-   "excludeFromRanking": true
+   ]
   },
   {
    "name": "井上ふわり",
@@ -155642,20 +155656,6 @@
    "evidence": "idolwatch 이름 검색 'SUNNY PARADE' → https://idolwatch.jp/group/156282 · idolwatch 프로필 https://idolwatch.jp/group/156282",
    "aliasOf": "SUNNY PARADE",
    "nameKo": "이시하라안리"
-  },
-  {
-   "name": "石塚汐花",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'アイドルカレッジ' → _norm_name 'アイドルカレッジ') · 2026-12-29 라운드11 별칭 승격: '三ツ矢真歩' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '今野穂乃花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '伊藤歌音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '峯島叶夢' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '島田詩音' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '志賀乃愛' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '熊里あかり' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '石塚汐花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '若林春来' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '藤代梨々花' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '高橋舞夏' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-30 라운드12 별칭 승격: 'アイドルカレッジフレッシュ選抜' → アイドルカレッジ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
-   "aliasOf": "アイドルカレッジ",
-   "nameKo": "이시츠카시오하나"
   },
   {
    "name": "石川さゆり",
