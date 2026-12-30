@@ -1,14 +1,14 @@
 {
   "generator": "scripts/export_sns_targets.py",
   "profilesPath": "data/idol_team_profiles.json",
-  "profilesSha256": "f957f524993cf77528f8d26aef0d9ad1e2f1315f9d076e2a8367335811028c8e",
+  "profilesSha256": "2c417bd0d016d02849a42c666c53e0eefa253b88a13fd92ec535c690ec4f8392",
   "profilesVersion": 1,
-  "totalTeams": 2451,
-  "canonicalTeams": 2425,
+  "totalTeams": 2476,
+  "canonicalTeams": 2449,
   "excluded": {
     "alias": 0,
     "nonIdol": 12,
-    "minorProtected": 8,
+    "minorProtected": 9,
     "excludeFromRanking": 6,
     "excludeFromPromotion": 0,
     "excludedTeamName": 0
@@ -16,15 +16,15 @@
   "links": {
     "instagram": {
       "have": 955,
-      "missing": 1470
+      "missing": 1494
     },
     "youtube": {
       "have": 1044,
-      "missing": 1381
+      "missing": 1405
     },
     "tiktok": {
       "have": 895,
-      "missing": 1530
+      "missing": 1554
     }
   },
   "memberInstagramTargets": {
@@ -51,8 +51,8 @@
     },
     "aimi_missing_youtube": {
       "file": "aimi_missing_youtube.csv",
-      "rows": 1381,
-      "sha256": "7101590b2cfba67478306b7df2d151c732e3787ed77b56933f96727add5c9683"
+      "rows": 1405,
+      "sha256": "d38f949163b3066c57f8683cda0b5daf2545df65e555048947e71b172be32638"
     },
     "tiktok_targets": {
       "file": "tiktok_targets.csv",

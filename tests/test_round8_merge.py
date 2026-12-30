@@ -110,7 +110,11 @@ class Round8ComedyDropTests(unittest.TestCase):
         for n in AONORI_LINEUP:
             row = self.tby.get(NORM(n))
             self.assertIsNotNone(row, n)
-            self.assertEqual(row.get("target_type"), "idol", n)
+            if n == "山田太郎（Pororoca）":
+                # 2026-12-30 라운드20 스캔: Pororoca(록 밴드) 공식 사이트 BIOGRAPHY 드럼 山田太郎 → artist 전환.
+                self.assertEqual(row.get("target_type"), "artist", n)
+            else:
+                self.assertEqual(row.get("target_type"), "idol", n)
             self.assertGreaterEqual(row.get("eventCount") or 0, 1, n)
 
     def test_auto_stub_profiles_removed(self):

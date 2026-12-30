@@ -297,7 +297,7 @@ class Round19NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2451)
+        self.assertEqual(len(rows), 2476)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -319,17 +319,19 @@ class Round19CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드19 병합 후(기준 origin/main f1f1e6b5): 팀 5,143 · idol 3,737 · 커버 3,408 = 91.20% · 빈 idol 329 · 프로필 2,451.
+        # 2026-12-30 라운드20 병합 뒤(기준 origin/main d4549a50 · 자동싱크 22:19 포털 재수집 뒤): 팀 5,186 · idol 3,788 · 커버 3,427 = 90.47% ·
+        #  빈 idol 361 · 프로필 2,476 · artist 1,337 · artist(category) 1,147 · major 486.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
-        self.assertGreaterEqual(len(teams), 5132)  # 2026-12-30 밤 자동싱크 롤오버(12/30 종료 이벤트 11팀) 뒤 5,132
-        self.assertGreaterEqual(len(idol_teams), 3732)  # 2026-12-30 밤 자동싱크 롤오버 뒤 3,732
-        self.assertGreaterEqual(len(covered), 3404)  # 2026-12-30 밤 자동싱크 롤오버 뒤 3,404
-        self.assertGreaterEqual(round(pct, 2), 91.2)
-        self.assertLessEqual(len(idol_teams) - len(covered), 333)
-        self.assertEqual(c["target_type"].get("artist", 0), 1339)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,339
+        self.assertGreaterEqual(len(teams), 5180)  # 2026-12-30 라운드20 정크 MOSAiC 제거 뒤 5,186
+        self.assertGreaterEqual(len(idol_teams), 3780)  # 2026-12-30 라운드20 병합 뒤 3,788
+        self.assertGreaterEqual(len(covered), 3427)  # 2026-12-30 라운드20 병합 뒤 3,427
+        self.assertGreaterEqual(round(pct, 2), 90.4)
+        self.assertLessEqual(len(idol_teams) - len(covered), 361)
+        self.assertEqual(c["target_type"].get("artist", 0), 1337)  # 2026-12-30 라운드20 병합 뒤 1,337
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1149)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,149
-        self.assertEqual(c["category"].get("major"), 485)
-        self.assertEqual(len(self.prof_doc["teams"]), 2451)
+        self.assertEqual(c["category"].get("artist"), 1148)  # 2026-12-30 라운드20 병합 뒤 1,147
+        self.assertEqual(c["category"].get("major"), 486)  # 2026-12-30 라운드20 병합 뒤 486
+        self.assertEqual(len(self.prof_doc["teams"]), 2476)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

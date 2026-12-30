@@ -299,11 +299,13 @@ class NinomiyaArtistTests(_Base):
         # 2026-12-30 20:13 JST 자동싱크 뒤: artist 1,340 · artist(category) 1,150 · major 484 그대로 · idol 3,742.
         # 2026-12-30 라운드19 병합: 비아이돌 high 5팀(吉田裕·谷口慶介 (Playwright)·高崎"ヘラクライスト"竜爾·omeme tenten·へなぎ) → artist ·
         #  별칭 8건(ラフ×ラフ 齋藤有紗 = major) · 신규 프로필 41팀 → artist 1,340→1,345 · major 484→485 · artist(category) 1,150→1,155.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1339)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,339
+        # 2026-12-30 라운드20 병합: 비아이돌 high 5팀(Turtle Frog·山田太郎（Pororoca）·ティンカーベル初野·kikato(色々な十字架)·ささかまリス子(安藤紗々)) → artist ·
+        #  별칭 3건(THE ORCHESTRA TOKYO クスノキロア(楠ろあ) = major) · 정크 MOSAiC 제거 · 신규 프로필 25팀 → artist 1,332→1,337 · major 485→486 · artist(category) 1,142→1,147.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1337)
         # 자동 수집분은 하한만 고정.
-        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3730)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 485)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1149)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,149
+        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3780)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 486)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1148)
 
 
 class TierRankDeltaTests(_Base):

@@ -70,8 +70,10 @@ RESERVED7 = {
 }
 MEDIUM_NOT_REFLECTED = (
     # 2026-12-30 라운드18 스캔에서 TNP 는 비아이돌 high 승격 → artist 전환.
-    "TOP MODEL SCHOOL", "ノーミスガールズ", "はーと♡ぶらっつ", "れべるあっぷ", "Re:ARIA",
-    "柊木あずみ", "月菜", "もふる×クロス大阪", "Lumi Proma", "センゼロランカー", "TEARS",
+    # 2026-12-30 라운드20 스캔에서 TOP MODEL SCHOOL(미성년 보호 플래그) · ノーミスガールズ · はーと♡ぶらっつ · 月菜 ·
+    # もふる×クロス大阪 는 high 승격 → 프로필 신설(라운드20).
+    "れべるあっぷ", "Re:ARIA",
+    "柊木あずみ", "Lumi Proma", "センゼロランカー", "TEARS",
     "ばっちりすfrom 夏目坂46 （早稲田大学）", "せちかえ", "フェアリーブーケ",
 )
 SNAPSHOT_SHA256 = {
@@ -358,7 +360,7 @@ class Round17NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2451)
+        self.assertEqual(len(rows), 2476)
 
 
 class Round17CoverageTests(unittest.TestCase):
@@ -383,15 +385,15 @@ class Round17CoverageTests(unittest.TestCase):
         # 2026-12-30 SUNNY CIRCLE 프로필 정리 뒤 자동싱크로 공연·팀이 계속 늘고 줄어(팀 5,135 · idol 3,749 · 커버 3,330 = 88.82% ·
         #  빈 idol 419) — 이 수치들은 자동 수집에 따라 매일 달라지므로 **하한**만 고정하고, 라운드가 만든 값(프로필 수·별칭 정의)은 그대로 정확히 본다.
         self.assertGreaterEqual(len(teams), 5122)
-        self.assertGreaterEqual(len(idol_teams), 3730)
+        self.assertGreaterEqual(len(idol_teams), 3780)  # 2026-12-30 라운드20 병합 뒤 3,788
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1339)  # 2026-12-30 밤 자동싱크(12/30 종료 이벤트 11팀 롤오버) 뒤 1,339
+        self.assertEqual(c["target_type"].get("artist", 0), 1337)  # 2026-12-30 라운드20 병합 뒤 1,337
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1149)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,149
-        self.assertEqual(c["category"].get("major"), 485)
-        self.assertEqual(len(self.prof_doc["teams"]), 2451)
+        self.assertEqual(c["category"].get("artist"), 1148)  # 2026-12-30 라운드20 병합 뒤 1,147
+        self.assertEqual(c["category"].get("major"), 486)  # 2026-12-30 라운드20 병합 뒤 486
+        self.assertEqual(len(self.prof_doc["teams"]), 2476)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

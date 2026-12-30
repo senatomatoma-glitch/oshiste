@@ -725,6 +725,17 @@ TEAM_ALIASES.update({
     "宇佐木にの": "夢みるアドレセンス",
     "陽向なつみ": "ダイバーサバイバー",
 })
+# 2026-12-30 라운드20 스캔 — 별칭 high 3건 + 그룹 정본 별칭 1건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · -天架-tenka(-天- ten) → 天架 — 프로필 「天架」 bioJa 「-天架-は東京都を拠点に活動するアイドルグループ」 · 1/9 KAWAII PARTY CIRCUIT 라인업 표기 변형.
+#  · クスノキロア(楠ろあ) → THE ORCHESTRA TOKYO — 『THE ORCHESTRA TOKYO年末特番『ゆくオケくるオケ 2026』』(2026-12-30 Veats Shibuya) 라인업 동시 표기 · 프로필 memberProfiles 楠ろあ(x @TOT_roa).
+#  · 星宮ひかる(HIKARU(ex.QUEENS)) → マリークラウン — 元QUEENS HIKARU(7/1·大阪府) = マリークラウン 星宮ひかる(07/01·大阪府·X @MRCR_hikaru) · ありぃがとう2026(2026-12-30 WOMB LIVE).
+#  · 天音啓 from とこらび → 永久のLovin'Struck（とこらび） — 공식 사이트 tocolovi.com MEMBER 天音 啓(그룹 정본 프로필 신설 · 라운드20 신규 프로필 high).
+TEAM_ALIASES.update({
+    "-天架-tenka(-天- ten)": "天架",
+    "クスノキロア(楠ろあ)": "THE ORCHESTRA TOKYO",
+    "星宮ひかる(HIKARU(ex.QUEENS))": "マリークラウン",
+    "天音啓 from とこらび": "永久のLovin'Struck（とこらび）",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6079,6 +6090,22 @@ ROUND19_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND19_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND19_NON_IDOL_ARTIST})
+# 2026-12-30 라운드20 스캔 — 비아이돌 high 5팀 → artist(전원 blank · 분모만 −5).
+#  · Turtle Frog — 록 밴드(タートルフロッグ). 공식 X @Turtle_Frogg(oembed 200) · Instagram @turtle_frog.band · Eggs eggs.mu/artist/turtle_frog. 『まなみんpresents.【みん祭-MIN FES-】』(2027-01-19 渋谷club vijon).
+#  · 山田太郎（Pororoca）— 록 밴드 Pororoca 드럼. 공식 사이트 pororoca.ryzm.jp/biography: 北原魁人(Vo/Gt)·井上広大(Gt/Cho)·山田太郎(Dr) · Skream! 인터뷰. 『音喜利』(2027-01-07 Music Bar LIVEHOLIC).
+#  · ティンカーベル初野 — 비주얼계 밴드 色々な十字架 보컬 tink의 솔로 명의(ja.wikipedia 色々な十字架 · 2020년 결성). 『初の私。』(2027-02-21 大塚Hearts Next).
+#  · kikato(色々な十字架) — 色々な十字架 기타 kikato(タカユキカトー · ja.wikipedia 멤버 · Mikiki 인터뷰 · X @takayukikato). 『まき誕公開生放送2027～夜の部～』(2027-01-11 阿佐ヶ谷LOFT A).
+#  · ささかまリス子(安藤紗々) — 歌手·작사가(元STAR☆ANIS·Mia REGINA · ja.wikipedia 安藤紗々 = 別名 ささかまリス子 · 하트컴퍼니 프로필). 『吉河順央生誕祭 吉河まつり2027』(2027-01-17 秋葉原DearStage).
+#  공식 사이트·위키·X oembed 200 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −5 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND20_NON_IDOL_ARTIST = (
+    "Turtle Frog", "山田太郎（Pororoca）", "ティンカーベル初野", "kikato(色々な十字架)", "ささかまリス子(安藤紗々)",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND20_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND20_NON_IDOL_ARTIST})
+# 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
+#  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
+TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -6163,6 +6190,10 @@ PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム",
                            + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
                            + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
                            + ROUND12_NEW_PROFILE_TEAMS + ROUND13_NEW_PROFILE_TEAMS + ROUND14_NEW_PROFILE_TEAMS)
+# 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집에서 공연이 빠져 팀 행이 사라진 랭킹 3팀(프로필 보유 · idol·underground)을
+#  프로필 전용(eventCount 0) 팀 행으로 포함한다(라운드8 64팀·라운드12 20팀과 같은 폴백 — 랭킹 카드 모달이 비지 않게).
+ROUND20_PROFILE_ONLY_RANKING_TEAMS = ("fairy☆elements", "アイドル失格", "ときめき♡えもーしょん")
+PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND20_PROFILE_ONLY_RANKING_TEAMS
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
@@ -6340,6 +6371,15 @@ ROUND16_NON_TEAM_JUNK = frozenset({
     "wish me luck",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND16_NON_TEAM_JUNK
+# 2026-12-30 라운드20 스캔 — 정크 safeRemove 1건(서킷 공연장명이 출연진으로 오분리).
+#  · MOSAiC = 下北沢シャングリラ 서킷 공연장명(下北沢シャングリラ·MOSAiC·ERA·WAVER). 이벤트 auto-shangrila-9941
+#    (『 IDOL “NEW YEAR” FEVER EVER』 2027-01-03 下北沢シャングリラ)의 lineup 이 공연장 목록으로 잘못 파싱된 행.
+#    ERA·WAVER 는 이미 artist 로 분리돼 있고 MOSAiC 만 idol 빈 행으로 남았다. 실제 출연진은 TicketDive(idolnewyearfeverever)에 별도.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 실제 아이돌 공연이라 유지한다.
+ROUND20_NON_TEAM_JUNK = frozenset({
+    "MOSAiC",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND20_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
