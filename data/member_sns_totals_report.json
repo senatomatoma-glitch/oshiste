@@ -1,22 +1,22 @@
 {
- "generatedAt": "2026-12-31T00:38:00+09:00",
+ "generatedAt": "2026-12-31T01:48:49+09:00",
  "status": "final",
  "out": "/workspace/oshiste/data/idol_member_sns.json",
- "outBytes": 1859481,
- "sha256": "647a0b90253b560f9fa2c13d66d025b1d3be9a3436cb46742981cdad0a9ebf3a",
+ "outBytes": 1925614,
+ "sha256": "1896adbd4becaee89d2ba014239632b175862a585fb70fe4a1c578b0ed1bc8de",
  "counts": {
   "members": 6996,
   "x": 6996,
-  "instagram": 1864,
+  "instagram": 2901,
   "tiktok": 2031,
   "badges": {
-   "X": 4104,
-   "X+IG": 861,
-   "X+IG+TT": 1003,
-   "X+TT": 1028
+   "X": 3602,
+   "X+IG": 1363,
+   "X+IG+TT": 1538,
+   "X+TT": 493
   },
   "uncollected": {
-   "instagram": 5132,
+   "instagram": 4095,
    "tiktok": 4965
   }
  },
@@ -30,12 +30,12 @@
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
-   "collectedAt": "2026-12-30T23:56:53.798244+09:00",
+   "collectedAt": "2026-12-31T01:40:30+09:00",
    "source": "미유",
    "validated": "member_ig_validated_2026-12-30.json",
-   "validatedAt": "2026-12-31T00:36:06+09:00",
-   "numeric": 1866,
-   "members": 1969
+   "validatedAt": "2026-12-31T01:48:41+09:00",
+   "numeric": 2918,
+   "members": 3134
   },
   "tiktok": {
    "file": "result_python_member_tiktok_2026-12-30.json",
@@ -123,6 +123,12 @@
   ],
   "shared_instagram_url": [
    {
+    "handle": "lumiday_mio",
+    "name": "佐伯澪",
+    "team": "LumiDay",
+    "instagram": 58850
+   },
+   {
     "handle": "ranka_history",
     "name": "星ノ藍海",
     "team": "HiSTORY",
@@ -133,6 +139,90 @@
     "name": "板花実音里",
     "team": "HiSTORY",
     "instagram": 510
+   },
+   {
+    "handle": "omopre_hono",
+    "name": "谷井ほの",
+    "team": "思い出とプレゼント",
+    "instagram": 132
+   },
+   {
+    "handle": "karen_owathem",
+    "name": "かれん",
+    "team": "終末のアンセム",
+    "instagram": 305
+   },
+   {
+    "handle": "paralulu_yuno",
+    "name": "猫音ゆの",
+    "team": "ParaLulu",
+    "instagram": 738
+   },
+   {
+    "handle": "trilogy_hiyoko",
+    "name": "堕天ひよこ",
+    "team": "東京トリロジー",
+    "instagram": 706
+   },
+   {
+    "handle": "aimer_owathem",
+    "name": "えめ",
+    "team": "終末のアンセム",
+    "instagram": 305
+   },
+   {
+    "handle": "lumiday_sena",
+    "name": "夏目せな",
+    "team": "LumiDay",
+    "instagram": 58843
+   },
+   {
+    "handle": "mei_history",
+    "name": "七瀬めい",
+    "team": "HiSTORY",
+    "instagram": 510
+   },
+   {
+    "handle": "paralulu_mia",
+    "name": "椎名みあ",
+    "team": "ParaLulu",
+    "instagram": 738
+   },
+   {
+    "handle": "megu_dolls",
+    "name": "朝霧めぐ",
+    "team": "親不孝Dolls",
+    "instagram": 137
+   },
+   {
+    "handle": "coto_history",
+    "name": "安南琴",
+    "team": "HiSTORY",
+    "instagram": 510
+   },
+   {
+    "handle": "paralulu_soa",
+    "name": "蒼羽そあ",
+    "team": "ParaLulu",
+    "instagram": 738
+   },
+   {
+    "handle": "omopre_non",
+    "name": "望月のん",
+    "team": "思い出とプレゼント",
+    "instagram": 132
+   },
+   {
+    "handle": "nanoha_dolls",
+    "name": "陰気屋なのは",
+    "team": "親不孝Dolls",
+    "instagram": 137
+   },
+   {
+    "handle": "trilogy_nono",
+    "name": "心酔のの",
+    "team": "東京トリロジー",
+    "instagram": 706
    }
   ],
   "ig_ratio_verified_ok": [
@@ -232,12 +322,12 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 4104, \"X+IG\": 861, \"X+IG+TT\": 1003, \"X+TT\": 1028}"
+   "detail": "{\"X\": 3602, \"X+IG\": 1363, \"X+IG+TT\": 1538, \"X+TT\": 493}"
   },
   {
    "name": "instagram numeric == validated numeric - exclusions(shared/ratio)",
    "pass": true,
-   "detail": "1864 == 1866 - 2 - 0"
+   "detail": "2901 == 2918 - 17 - 0"
   },
   {
    "name": "instagram <-> uncollected == members",
@@ -257,7 +347,7 @@
   {
    "name": "shared IG url excluded (instagram=null)",
    "pass": true,
-   "detail": "2"
+   "detail": "17"
   },
   {
    "name": "IG ratio outlier guard applied (instagram=null)",
@@ -328,7 +418,7 @@
    ]
   },
   "instagram": {
-   "shown": 1864,
+   "shown": 2901,
    "top": [
     {
      "rank": 1,
