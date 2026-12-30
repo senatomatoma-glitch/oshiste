@@ -66,20 +66,41 @@ function setAllFour() { core.setSnsSelection(['x', 'youtube', 'instagram', 'tikt
 
 /* ---------- 정적 마크업 ---------- */
 
-test('ranking.html: 세 번째 탭 `🌐 SNS 합계` · 전용 패널 · 한/일 라벨 · 기본 탭은 X 유지', () => {
-  assert.ok(RANKING_HTML.includes('data-rk-tab="sns"'));
-  assert.ok(RANKING_HTML.includes('data-ko="🌐 SNS 합계" data-ja="🌐 SNS合計"'));
-  assert.ok(RANKING_HTML.includes('id="rk-panel-sns"'));
-  assert.ok(RANKING_HTML.includes('id="rk-sns-list"'));
-  assert.ok(RANKING_HTML.includes('id="rk-sns-result"'));
-  assert.ok(RANKING_HTML.includes('id="rk-sns-empty"'));
-  assert.ok(/<section class="rk-panel" id="rk-panel-sns"[^>]*hidden>/.test(RANKING_HTML), 'SNS panel hidden by default');
+test('ranking.html: 2탭(멤버·그룹 랭킹) · 통합 그룹 패널 · 구 SNS 탭·패널 제거 · 기본 탭은 X 유지 (#117724·#117732)', () => {
+  assert.ok(RANKING_HTML.includes('data-rk-tab="members"'));
+  assert.ok(RANKING_HTML.includes('data-rk-tab="teams"'));
+  assert.ok(RANKING_HTML.includes('data-ko="👥 그룹 랭킹" data-ja="👥 グループランキング"'));
+  for (const gone of ['data-rk-tab="sns"', 'id="rk-tab-sns"', 'id="rk-panel-sns"',
+                      'id="rk-sns-list"', 'id="rk-sns-result"', 'id="rk-sns-empty"',
+                      '🌐 SNS 합계', '🌐 SNS合計']) {
+    assert.ok(!RANKING_HTML.includes(gone), 'removed: ' + gone);
+  }
+  assert.ok(RANKING_HTML.includes('id="rk-panel-teams"'));
+  assert.ok(RANKING_HTML.includes('id="rk-team-list"'));
+  assert.ok(RANKING_HTML.includes('id="rk-team-result"'));
+  assert.ok(RANKING_HTML.includes('id="rk-team-empty"'));
+  assert.ok(/<section class="rk-panel" id="rk-panel-teams"[^>]*hidden>/.test(RANKING_HTML), '통합 그룹 패널 hidden by default');
   assert.ok(/<button class="rk-tab active"[^>]*data-rk-tab="members"[^>]*aria-selected="true"/.test(RANKING_HTML), 'X 멤버 탭 기본');
-  const order = ['members', 'teams', 'sns'].map((t) => RANKING_HTML.indexOf('data-rk-tab="' + t + '"'));
-  assert.deepEqual(order, order.slice().sort((a, b) => a - b));
+  const order = ['members', 'teams'].map((t) => RANKING_HTML.indexOf('data-rk-tab="' + t + '"'));
+  assert.ok(order[0] > 0 && order[1] > order[0], '탭 순서: 멤버 → 그룹 랭킹');
+  // 2탭 50:50 한 줄 그리드 · 구 SNS 탭 전용 CSS 제거
+  const css = read('assets/ranking.css');
+  const tabsRule = /\.rk-tabs\s*\{([^}]*)\}/.exec(css);
+  assert.ok(tabsRule && /repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(tabsRule[1]), 'rk-tabs 2열');
+  assert.ok(!css.includes('.rk-tab[data-rk-tab="sns"]'));
+  // 통합 그룹 패널 안에 플랫폼 4칩 + 안내문 2종
+  const pStart = RANKING_HTML.indexOf('id="rk-panel-teams"');
+  const panel = RANKING_HTML.slice(pStart, RANKING_HTML.indexOf('</section>', pStart));
+  for (const k of ['x', 'youtube', 'instagram', 'tiktok']) assert.ok(panel.includes('data-rk-sns-plat="' + k + '"'), k);
+  assert.ok(panel.includes('id="rk-team-note"'));
+  assert.ok(panel.includes('id="rk-sns-note"'));
   // 안내문에 미수집(합계 제외) 원칙이 2줄 문구로 적혀 있다 (#117523 · 🌐 이모지 제거 #117536)
   assert.ok(RANKING_HTML.includes("선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요."));
   assert.ok(RANKING_HTML.includes('選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。'));
+  // 페이지 상단 1줄 소개문 (#117806)
+  assert.ok(RANKING_HTML.includes('data-ko="아이돌·그룹의 SNS 팔로워 랭킹을 한눈에 확인하세요."'));
+  assert.ok(RANKING_HTML.includes('data-ja="アイドル・グループのSNSフォロワー数をランキングでチェック！"'));
+  assert.ok(!RANKING_HTML.includes('YouTube·Instagram·TikTok 실측값까지'));
   assert.ok(!RANKING_HTML.includes('data-ko="🌐 SNS 합계는'));
 });
 
@@ -293,8 +314,8 @@ test('noteWrapHtml: `今後見直す場合があります。` 는 한 덩어리 
 });
 
 test('SNS 패널 안내문 2줄 축약(#117523·#117536) — 한/일 문구 단위 nowrap · 🌐 이모지 제거', () => {
-  const m = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?class="rk-panel-note"[^>]*data-ja="([^"]+)"/);
-  assert.ok(m, 'SNS panel JA note attr');
+  const m = RANKING_HTML.match(/id="rk-sns-note"[^>]*data-ja="([^"]+)"/);
+  assert.ok(m, 'SNS note JA attr');
   const jaNote = m[1];
   assert.equal(jaNote, '選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。');
   assert.ok(!jaNote.includes('🌐'), '🌐 이모지 없음');
@@ -307,7 +328,7 @@ test('SNS 패널 안내문 2줄 축약(#117523·#117536) — 한/일 문구 단�
   assert.equal(h.replace(/<[^>]+>/g, ''), jaNote);
   assert.ok(!jaNote.includes('収集中'), '금지 문구 収集中 없음');
   // KO 안내문도 같은 2줄 문구 · 🌐 없음 · 문구 단위 nowrap
-  const mk = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?class="rk-panel-note"[^>]*data-ko="([^"]+)"/);
+  const mk = RANKING_HTML.match(/id="rk-sns-note"[^>]*data-ko="([^"]+)"/);
   assert.ok(mk && mk[1]);
   const koNote = mk[1];
   assert.equal(koNote, "선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.");
@@ -327,7 +348,7 @@ test('applyStaticCopy 가 안내문(분류·지역·패널)을 noteWrapHtml 로 
 
 /* ---------- 🌐 SNS 합계 플랫폼 멀티 토글 칩 (2026-12-30 #117315~#117365) ---------- */
 
-test('SNS 멀티 토글 칩: ranking.html 에 X·YouTube·Instagram·TikTok 4칩(기본 X만 ON) + 리셋 버튼 · SNS 패널 안', () => {
+test('SNS 멀티 토글 칩: 통합 그룹 패널 안에 X·YouTube·Instagram·TikTok 4칩(기본 X만 ON) + 리셋 버튼 (#117724·#117732)', () => {
   for (const k of ['x', 'youtube', 'instagram', 'tiktok']) {
     assert.ok(RANKING_HTML.includes('data-rk-sns-plat="' + k + '"'), k + ' chip');
   }
@@ -338,16 +359,16 @@ test('SNS 멀티 토글 칩: ranking.html 에 X·YouTube·Instagram·TikTok 4칩
   }
   assert.ok(RANKING_HTML.includes('id="rk-sns-plat-reset"'), '리셋 버튼');
   assert.ok(RANKING_HTML.includes('id="rk-sns-plat-hint"'), '최소 1개 안내 1줄');
-  // 칩 바는 SNS 패널 안(탭 활성일 때만) · 안내 카드/리스트보다 위 · 지역/정렬 아래
-  const panelStart = RANKING_HTML.indexOf('id="rk-panel-sns"');
+  // 칩 바는 통합 그룹 패널 안 · 안내문/리스트보다 위 · 지역/정렬 아래
+  const panelStart = RANKING_HTML.indexOf('id="rk-panel-teams"');
   const barPos = RANKING_HTML.indexOf('id="rk-sns-plat-bar"');
   const panelNotePos = RANKING_HTML.indexOf('class="rk-panel-note"', panelStart);
-  const listPos = RANKING_HTML.indexOf('id="rk-sns-list"');
+  const listPos = RANKING_HTML.indexOf('id="rk-team-list"');
   const sortPos = RANKING_HTML.indexOf('class="rk-sort-bar"');
   assert.ok(sortPos < panelStart && panelStart < barPos && barPos < panelNotePos && panelNotePos < listPos);
-  // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230h'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261230g'));
+  // 에셋 버전 bump (2탭 통합)
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261230i'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261230i'));
   // 상태 기본값도 X만 ON
   reset();
   assert.deepEqual(Array.from(core.snsSelectedKeys()), ['x']);
@@ -526,4 +547,90 @@ test('SNS 4개 모두 ON: 기존 4대 SNS 합계(total)와 전 팀 동일 · 라
   assert.equal(core.visibleSnsTeams().length, SNS.teams.length);
   for (const t of SNS.teams) assert.equal(core.snsSelectedTotal(t), t.total, t.name);
   assert.equal(core.snsResultText(1390), '1,390팀 중 1,390팀 표시 · X+YT+IG+TT 기준');
+});
+
+/* ---------- 👥 그룹 랭킹 2탭 통합 (#117724·#117732) ---------- */
+
+test('통합 탭: normalizeTab — 구 ?tab=sns · #sns · #rk-panel-sns · #rk-panel-groups → teams(그룹 랭킹)', () => {
+  for (const old of ['sns', '#sns', 'SNS', 'groups', 'group', 'rk-panel-sns', 'rk-panel-groups', 'teams', 'rk-panel-teams', 'rk-tab-teams', 'rk-tab-sns']) {
+    assert.equal(core.normalizeTab(old), 'teams', old);
+  }
+  for (const m of ['members', 'member', 'rk-panel-members', 'rk-tab-members']) {
+    assert.equal(core.normalizeTab(m), 'members', m);
+  }
+  assert.equal(core.normalizeTab('bogus'), '');
+  // setTab('sns') 도 호환 — 통합 그룹 랭킹(teams)으로 열린다
+  reset();
+  core.setTab('sns');
+  assert.equal(core.groupIsXOnly(), true);
+  core.setTab('members');
+});
+
+test('통합 그룹 랭킹 [X] 단독 ON: 기존 그룹 합계 그대로 — 증감 ▼1 · 구성 변경 제외 · 멤버 수 · 라벨 `X 기준`', () => {
+  reset();
+  core.setTab('teams');
+  assert.equal(core.groupIsXOnly(), true);
+  assert.equal(core.groupResultText(), '1,390팀 중 1,390팀 표시 · X 기준');
+  core.setLang('ja');
+  assert.equal(core.groupResultText(), '1,390組中 1,390組表示・X基準');
+  core.setLang('ko');
+  const me = FOLLOWERS.teams.find((t) => t.name === '≠ME');
+  assert.equal(me.memberCompositionChanged, true);
+  assert.equal(me.rankDelta, -1);
+  const row = core.teamRow(me, core.displayRankOf(me));
+  assert.ok(row.includes('rank-delta down') && row.includes('▼ 1'), '그룹 순위 증감 배지 유지');
+  assert.ok(row.includes('rank-fdelta'), '팔로워 증감 유지');
+  assert.ok(row.includes('rank-badge comp') && row.includes('구성 변경 제외'), '구성 변경 제외 배지 유지');
+  assert.ok(row.includes('일부 집계 11/14명'), '일부 집계 배지 유지');
+  assert.ok(row.includes('멤버 14명 중 11명 집계'), '멤버 수 정보 유지');
+  assert.ok(row.includes('𝕏 공식 X'), '공식 X 참고값 유지');
+  assert.ok(!row.includes('sns-plat'), 'X 단독 모드에서는 SNS 플랫폼 값 줄 없음 (기존 그룹 합계 행 그대로)');
+});
+
+test('통합 그룹 랭킹 YT/IG/TT 하나 이상 ON: 발췌 SNS 합계 보드 — 재정렬 · 미수집 · 꺼진 플랫폼 off(opacity 0.36)', () => {
+  reset();
+  core.setTab('teams');
+  core.setSnsSelection(['x', 'youtube', 'instagram', 'tiktok']);
+  assert.equal(core.groupIsXOnly(), false);
+  assert.equal(core.groupResultText(), '1,390팀 중 1,390팀 표시 · X+YT+IG+TT 기준');
+  const love = SNS.teams.find((t) => t.name === '=LOVE');
+  const row = core.snsRow(love, 1, null, false, 1);
+  assert.ok(row.includes('data-sns-badge="X+YT+IG+TT"'));
+  assert.ok(row.includes('class="sns-plat on" data-plat="x" data-on="1"'));
+  // X+IG 만 — YT/TT 는 꺼짐(off) → opacity 0.36
+  core.setSnsSelection(['x', 'instagram']);
+  assert.equal(core.groupResultText(), '1,390팀 중 1,390팀 표시 · X+IG 기준');
+  const row2 = core.snsRow(love, 1, null, false, 1);
+  assert.ok(row2.includes('class="sns-plat on" data-plat="x" data-on="1"'));
+  assert.ok(row2.includes('class="sns-plat on" data-plat="instagram" data-on="1"'));
+  assert.ok(/class="sns-plat off(?: uncollected)?" data-plat="youtube" data-on="0"/.test(row2));
+  assert.ok(/class="sns-plat off(?: uncollected)?" data-plat="tiktok" data-on="0"/.test(row2));
+  const css = read('assets/ranking.css');
+  assert.ok(/\.sns-plat\.off\s*\{\s*opacity:\s*0\.36;\s*\}/.test(css), '꺼진 플랫폼 opacity 0.36');
+  // TikTok 단독 — 632팀만, 재정렬
+  core.setSnsSelection(['tiktok']);
+  assert.equal(core.groupIsXOnly(), false);
+  assert.equal(core.groupResultText(), '1,390팀 중 632팀 표시 · TikTok 기준');
+  // 미수집 플랫폼은 0 이 아니라 미수집 표기
+  const pixy = SNS.teams.find((t) => t.name === 'Pixy');
+  const prow = core.snsRow(pixy, 1, null, false, 1);
+  assert.equal((prow.match(/sns-plat (?:on|off) uncollected/g) || []).length, 3);
+  // 다시 X 단독으로 돌아오면 그룹 합계 보드
+  core.setSnsSelection(['x']);
+  assert.equal(core.groupIsXOnly(), true);
+  assert.equal(core.groupResultText(), '1,390팀 중 1,390팀 표시 · X 기준');
+});
+
+test('통합 그룹 랭킹 기간 컨트롤: 멤버 탭·X 단독이면 표시, YT/IG/TT 를 켜면 숨김', () => {
+  reset();
+  core.setTab('members');
+  assert.equal(core.periodControlsVisible(), true);
+  core.setTab('teams');
+  assert.equal(core.periodControlsVisible(), true, 'X 단독 — 증감 기간 탭 유효');
+  core.setSnsSelection(['x', 'youtube']);
+  assert.equal(core.periodControlsVisible(), false, 'YT ON — SNS 합계에는 기간 증감 없음');
+  core.setSnsSelection(['instagram']);
+  assert.equal(core.periodControlsVisible(), false);
+  core.setSnsSelection(['x']);
+  assert.equal(core.periodControlsVisible(), true);
 });

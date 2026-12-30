@@ -723,28 +723,43 @@ class SnsRankingPageTests(unittest.TestCase):
         cls.ja = read("ranking-ja.html")
 
     def test_tab_and_panel_markup_ko_ja(self):
-        for needle in ('id="rk-panel-sns"', 'id="rk-sns-list"', 'id="rk-sns-result"', 'id="rk-sns-empty"',
-                       'data-rk-tab="sns"', 'aria-controls="rk-panel-sns"', 'id="rk-tab-sns"',
-                       'data-ko="🌐 SNS 합계" data-ja="🌐 SNS合計"', 'role="tabpanel"'):
+        # 2026-12-30 #117724·#117732 — `그룹 합계 랭킹` + `🌐 SNS 합계` → `👥 그룹 랭킹` 1탭 통합(2탭 구조)
+        for needle in ('id="rk-panel-teams"', 'id="rk-team-list"', 'id="rk-team-result"', 'id="rk-team-empty"',
+                       'data-rk-tab="members"', 'data-rk-tab="teams"',
+                       'aria-controls="rk-panel-teams"', 'id="rk-tab-teams"',
+                       'data-ko="👥 그룹 랭킹" data-ja="👥 グループランキング"', 'role="tabpanel"'):
             self.assertIn(needle, self.html, needle)
-        # 기본 탭은 X 랭킹(멤버) 유지 — SNS 패널은 hidden
+        # 구 SNS 합계 탭·전용 패널 제거 (🌐 버튼 완전 삭제)
+        for gone in ('data-rk-tab="sns"', 'id="rk-tab-sns"', 'id="rk-panel-sns"',
+                     'id="rk-sns-list"', 'id="rk-sns-result"', 'id="rk-sns-empty"',
+                     '🌐 SNS 합계', '🌐 SNS合計', '🌐 SNS 합계는', '🌐 SNS合計は'):
+            self.assertNotIn(gone, self.html, gone)
+        # 기본 탭은 X 랭킹(멤버) 유지 — 통합 그룹 패널은 hidden
         self.assertRegex(self.html, r'<button class="rk-tab active"[^>]*data-rk-tab="members"[^>]*aria-selected="true"')
-        self.assertRegex(self.html, r'<section class="rk-panel" id="rk-panel-sns"[^>]*hidden>')
+        self.assertRegex(self.html, r'<section class="rk-panel" id="rk-panel-teams"[^>]*hidden>')
+        # 통합 그룹 패널 = 플랫폼 멀티 토글 칩(X 기본 ON) + 안내문 2종 + 하나의 목록
+        panel = self.html.split('id="rk-panel-teams"', 1)[1].split("</section>", 1)[0]
+        for needle in ('id="rk-sns-plat-bar"', 'data-rk-sns-plat="x"', 'data-rk-sns-plat="youtube"',
+                       'data-rk-sns-plat="instagram"', 'data-rk-sns-plat="tiktok"',
+                       'id="rk-sns-plat-reset"', 'id="rk-sns-plat-hint"',
+                       'id="rk-team-note"', 'id="rk-sns-note"'):
+            self.assertIn(needle, panel, needle)
+        self.assertRegex(self.html, r'<button class="rk-sns-plat-chip active"[^>]*data-rk-sns-plat="x"[^>]*aria-pressed="true"')
         # 안내문: 2026-12-30 #117523 2줄 문구로 축약 · #117536 🌐 이모지 제거 — 한/일 쌍
         self.assertIn("선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.", self.html)
         self.assertIn("選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。", self.html)
         self.assertNotIn("4대 SNS 실측값을 그대로", self.html)
         self.assertNotIn("4大SNSの実測値をそのまま", self.html)
-        self.assertNotIn('data-ko="🌐 SNS 합계는', self.html)
-        self.assertNotIn('data-ja="🌐 SNS合計は', self.html)
         # '아직 미수집' 이라는 낡은 TikTok 문구 제거
         self.assertNotIn("TikTok은 아직 미수집이에요", self.html)
         self.assertNotIn("TikTokはまだ未収集です", self.html)
-        # 히어로 소개문도 TikTok 포함
-        self.assertIn("YouTube·Instagram·TikTok 실측값까지", self.html)
-        self.assertIn("YouTube・Instagram・TikTokの実測値", self.html)
-        # 탭 순서: 멤버 → 그룹 합계 → SNS 합계
-        order = [self.html.index('data-rk-tab="%s"' % t) for t in ("members", "teams", "sns")]
+        # 히어로 소개문 1줄 (#117806) — 2탭 통합에 맞춰 🌐·グループ合計·SNS合計 언급 없이 깔끔하게
+        self.assertIn("아이돌·그룹의 SNS 팔로워 랭킹을 한눈에 확인하세요.", self.html)
+        self.assertIn("アイドル・グループのSNSフォロワー数をランキングでチェック！", self.html)
+        self.assertNotIn("YouTube·Instagram·TikTok 실측값까지", self.html)
+        self.assertNotIn("YouTube・Instagram・TikTokの実測値", self.html)
+        # 탭 순서: 멤버 → 그룹 랭킹 (2탭)
+        order = [self.html.index('data-rk-tab="%s"' % t) for t in ("members", "teams")]
         self.assertEqual(order, sorted(order))
         # 신규 data-ko/data-ja 짝이 모두 깨끗(한쪽에 다른 언어 0)
         for m in re.finditer(r'data-ko="([^"]*)" data-ja="([^"]*)"', self.html):
@@ -754,14 +769,24 @@ class SnsRankingPageTests(unittest.TestCase):
     def test_js_supports_sns_tab_and_region_rank(self):
         for needle in ("SNS_DATA_URL", 'data/idol_sns_totals.json', "snsRowHtml", "snsMetaHtml",
                        "snsBadgeHtml", "visibleSnsTeams", "regionRankActive", "originRankLabel",
-                       "noteWrapHtml", "rk-sns-list", "rk-sns-result", "rk-sns-empty",
+                       "noteWrapHtml", "rk-team-list", "rk-team-result", "rk-team-empty",
                        "snsUncollected", "미수집", "未収集", "sns-cov", "rank-subrank",
                        "data-origin-rank", "data-sns-badge", "rankPosHtml(",
-                       "tab === \"sns\"", "loadSns", "rk-period-chips",
+                       "normalizeTab", "groupIsXOnly", "groupResultText", "syncGroupNotes",
+                       "rk-team-note", "rk-sns-note", "loadSns", "rk-period-chips",
                        "선택한 SNS 실측값만", "実測値だけを", "合計外です。"):
             self.assertIn(needle, self.js, needle)
-        # SNS 합계 탭에서는 기간 탭·등락 안내를 숨긴다
-        self.assertIn("periodChips.hidden = state.tab === \"sns\"", self.js)
+        # 구 `?tab=sns` · `#sns` · `#rk-panel-sns` 링크는 통합 그룹 랭킹(teams)으로 폴백
+        self.assertIn('t === "sns"', self.js)
+        self.assertIn('t === "rk-panel-sns"', self.js)
+        self.assertIn('t === "rk-panel-groups"', self.js)
+        # 그룹 랭킹에서 YT/IG/TT 를 켜면 기간 탭·등락 안내를 숨긴다 (X 단독이면 유지)
+        self.assertIn("function periodControlsVisible() { return state.tab === \"members\" || groupIsXOnly(); }", self.js)
+        self.assertIn("periodChips.hidden = !periodControlsVisible()", self.js)
+        # X 단독 모드에서는 기존 그룹 합계 보드(증감·구성 변경 제외·멤버 수)를 그대로 유지
+        self.assertIn("teamRowHtml(t, displayRankOf(t))", self.js)
+        self.assertIn("memberCompositionChanged", self.js)
+        self.assertIn("T.counted(counted, total)", self.js)
         # 안내문 문구 wrap — 東京·す。가 한 span 안에 있어 중간에서 끊기지 않는다
         self.assertIn('"東京・"', self.js)
         self.assertIn('"今後見直す場合があります。"', self.js)
@@ -782,17 +807,22 @@ class SnsRankingPageTests(unittest.TestCase):
         self.assertNotIn("未収集", ko_block)
 
     def test_css_for_sns_and_region_rank(self):
-        for sel in ('.rk-tab[data-rk-tab="sns"]', ".rk-nb", ".rank-pos.regional",
+        # 2탭 50:50 한 줄 그리드 · 구 SNS 탭 전용 규칙 제거
+        tabs_rule = re.search(r"\.rk-tabs\s*\{([^}]*)\}", self.css, re.S)
+        self.assertTrue(tabs_rule and "repeat(2, minmax(0, 1fr))" in tabs_rule.group(1))
+        self.assertNotIn('.rk-tab[data-rk-tab="sns"]', self.css)
+        for sel in (".rk-nb", ".rank-pos.regional",
                     ".rank-no.regional", ".rank-subrank", ".rank-badge.sns-cov",
                     ".sns-plat", ".sns-plat.uncollected", ".sns-plat.off", ".rk-sns-plat-chip",
                     ".rk-sns-plat-bar", ".rk-sns-plat-reset"):
             self.assertIn(sel, self.css, sel)
         rule = re.search(r"\.rk-nb\s*\{([^}]*)\}", self.css)
         self.assertTrue(rule and "nowrap" in rule.group(1))
-        # 랭킹 버전 bump (#117315~#117365 SNS 플랫폼 멀티 토글 칩)
-        self.assertIn("assets/ranking.js?v=20261230h", self.html)
-        self.assertIn("assets/ranking.css?v=20261230g", self.html)
-        self.assertNotIn("assets/ranking.js?v=20261230f", self.html)
+        # 랭킹 버전 bump (2026-12-30 #117724·#117732 2탭 통합)
+        self.assertIn("assets/ranking.js?v=20261230i", self.html)
+        self.assertIn("assets/ranking.css?v=20261230i", self.html)
+        self.assertNotIn("assets/ranking.js?v=20261230h", self.html)
+        self.assertNotIn("assets/ranking.css?v=20261230g", self.html)
 
     def test_ja_stub_still_redirects_to_ja_ranking(self):
         self.assertIn('window.location.replace("ranking.html?" + rest.join("&"))', self.ja)

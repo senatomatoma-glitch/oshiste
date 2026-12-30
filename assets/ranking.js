@@ -376,8 +376,6 @@
     if (emptyM) emptyM.textContent = T.noMembers;
     var emptyT = byId("rk-team-empty");
     if (emptyT) emptyT.textContent = T.noTeams;
-    var emptyS = byId("rk-sns-empty");
-    if (emptyS) emptyS.textContent = T.snsEmpty;
     syncSnsPlatChips();
   }
 
@@ -412,15 +410,13 @@
       resM.textContent = T.result(filteredMembers().length, totalM);
     }
     var resT = byId("rk-team-result");
-    if (resT) resT.textContent = T.resultTeams(visibleTeams().length);
-    var resS = byId("rk-sns-result");
-    if (resS) resS.textContent = state.sns ? snsResultText(visibleSnsTeams().length) : "";
+    if (resT) resT.textContent = groupResultText();
     // 📈 등락 안내 한 줄 — 기간 탭(주/월/분기/반년/연도)에 따라 문구가 바뀐다.
     // 기간 스냅샷이 아직 없으면 숫자를 지어내지 않고 「데이터 축적 중」 컴팩트 안내만 보여 준다.
-    // SNS 합계 탭에는 X 증감 기간 정보가 없으므로 기간 탭·등락 안내를 숨긴다.
+    // 그룹 랭킹에서 YT/IG/TT 를 켜면 기간 증감 정보가 없으므로 기간 탭·등락 안내를 숨긴다.
     var deltaNote = byId("rk-delta-note");
     if (deltaNote) {
-      if (state.tab === "sns") {
+      if (!periodControlsVisible()) {
         deltaNote.hidden = true;
       } else {
         var note = deltaNoteState(doc);
@@ -655,6 +651,22 @@
   }
   function snsSelectedKeys() { return snsSelKeys(); }
   function snsIsAllSelected() { return snsSelectedKeys().length === SNS_PLAT_KEYS.length; }
+  /* 2026-12-30 #117724·#117732 — `👥 그룹 랭킹` 통합 탭: 선택이 X 단독일 때는 기존 그룹 합계 보드
+   * (증감 ▲/▼ · 구성 변경 제외 · 멤버 수 · 공식 X), 그 밖(YT/IG/TT 를 하나 이상 켬)에는 SNS 합계 보드를 쓴다. */
+  function groupIsXOnly() {
+    var keys = snsSelectedKeys();
+    return keys.length === 1 && keys[0] === "x";
+  }
+  /* 탭 값 호환 — 기존 `?tab=sns` · `#sns` · `#rk-panel-sns` · `#rk-panel-groups` 링크는 통합된 `teams`(그룹 랭킹) 탭으로 연다. */
+  function normalizeTab(tab) {
+    var t = String(tab == null ? "" : tab).trim().toLowerCase().replace(/^#/, "");
+    if (!t) return "";
+    if (t === "members" || t === "member" || t === "rk-panel-members" || t === "rk-tab-members") return "members";
+    if (t === "teams" || t === "team" || t === "groups" || t === "group" || t === "sns" ||
+        t === "rk-panel-teams" || t === "rk-panel-sns" || t === "rk-panel-groups" ||
+        t === "rk-tab-teams" || t === "rk-tab-sns") return "teams";
+    return "";
+  }
   /* 선택한 플랫폼마다 실측값(>0, null 제외)이 있으면 더한다. 하나도 없으면 null(표시 제외). */
   function snsSelectedTotal(t) {
     var keys = snsSelectedKeys(), sum = 0, n = 0;
@@ -1371,6 +1383,26 @@
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
 
+  /* 👥 그룹 랭킹(통합) 결과 요약 — X 단독이면 기존 그룹 합계, 그 밖에는 선택 SNS 합계. */
+  function groupResultText() {
+    var T = tr();
+    if (groupIsXOnly()) {
+      var total = (state.data && Array.isArray(state.data.teams)) ? state.data.teams.length : 0;
+      return T.snsResultDyn(visibleTeams().length, total, "X");
+    }
+    return state.sns ? snsResultText(visibleSnsTeams().length) : "";
+  }
+  /* 통합 탭의 모드별 안내문 — X 단독은 기존 그룹 합계 안내, 그 밖은 선택 SNS 실측값 안내(#117523 2줄 문구). */
+  function syncGroupNotes(mode) {
+    var noteT = byId("rk-team-note");
+    var noteS = byId("rk-sns-note");
+    if (noteT) noteT.hidden = mode !== "x";
+    if (noteS) noteS.hidden = mode !== "sns";
+  }
+
+  /* ---------- 👥 그룹 랭킹 (통합) — 2026-12-30 #117724·#117732 ----------
+   *  - [X]만 단독 ON: 기존 `그룹 합계 랭킹` 그대로 — 증감 ▲/▼ · 구성 변경 제외 · 멤버 수 · 공식 X · partial/full.
+   *  - YT/IG/TT 를 하나 이상 켜면: 선택한 SNS 실측값만 합산·재정렬 + 미수집 표기 + 꺼진 플랫폼 opacity 0.36. */
   function renderTeams() {
     var T = tr();
     var list = byId("rk-team-list");
@@ -1378,20 +1410,42 @@
     var res = byId("rk-team-result");
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
-    var teams = visibleTeams();
-    // 그룹 순위 배지도 같은 규칙: 필터와 무관하게 그 팀의 원래 순위(전체 rank · tier 필터면 tierRank).
-    //  지역 탭이 켜져 있으면 그 지역 안 순위 1,2,3… 을 크게, 원래 순위를 작게 병기한다(#116671).
-    var ordered = (state.sort === "asc")
-      ? teams.slice().sort(function (a, b) { return (Number(a.followersSum) - Number(b.followersSum)) || ((a.rank || 0) - (b.rank || 0)); })
-      : teams;
-    var regional = regionRankActive();
-    var regionRank = regional ? rankMapByDesc(teams, function (t) { return Number(t.followersSum) || 0; }) : null;
-    list.innerHTML = ordered.map(function (t) {
-      return regional ? teamRowHtml(t, regionRank.get(t), originRankLabel(t), true)
-                      : teamRowHtml(t, displayRankOf(t));
+    var xOnly = groupIsXOnly();
+    syncGroupNotes(xOnly ? "x" : "sns");
+    if (list.setAttribute) list.setAttribute("data-group-mode", xOnly ? "x" : "sns");
+    if (list.classList) list.classList.toggle("sns-rank-list", !xOnly);
+    if (xOnly) {
+      var teams = visibleTeams();
+      // 그룹 순위 배지도 같은 규칙: 필터와 무관하게 그 팀의 원래 순위(전체 rank · tier 필터면 tierRank).
+      //  지역 탭이 켜져 있으면 그 지역 안 순위 1,2,3… 을 크게, 원래 순위를 작게 병기한다(#116671).
+      var ordered = (state.sort === "asc")
+        ? teams.slice().sort(function (a, b) { return (Number(a.followersSum) - Number(b.followersSum)) || ((a.rank || 0) - (b.rank || 0)); })
+        : teams;
+      var regional = regionRankActive();
+      var regionRank = regional ? rankMapByDesc(teams, function (t) { return Number(t.followersSum) || 0; }) : null;
+      list.innerHTML = ordered.map(function (t) {
+        return regional ? teamRowHtml(t, regionRank.get(t), originRankLabel(t), true)
+                        : teamRowHtml(t, displayRankOf(t));
+      }).join("");
+      if (empty) { empty.hidden = teams.length > 0; empty.textContent = T.noTeams; }
+      if (res) res.textContent = groupResultText();
+      return;
+    }
+    // SNS 합계 보드 (YT/IG/TT 중 하나 이상 ON) — 선택한 실측값만으로 순위 1,2,3…을 실시간 재부여.
+    if (!state.sns) {
+      list.innerHTML = "";
+      if (empty) { empty.hidden = false; empty.textContent = T.snsEmpty; }
+      if (res) res.textContent = "";
+      return;
+    }
+    var B = snsBoard();
+    list.innerHTML = B.ordered.map(function (t) {
+      var origin = B.scopedRank.get(t);
+      if (B.regional) return snsRowHtml(t, B.regionRank.get(t), snsRankOriginLabel(t, B.scopedRank), true, origin);
+      return snsRowHtml(t, origin, null, false, origin);
     }).join("");
-    if (empty) empty.hidden = teams.length > 0;
-    if (res) res.textContent = T.resultTeams(teams.length);
+    if (empty) { empty.hidden = B.teams.length > 0; empty.textContent = T.snsEmpty; }
+    if (res) res.textContent = snsResultText(B.teams.length);
   }
 
   /* 🌐 SNS 합계 보드 — 선택 플랫폼 합계로 순위 1,2,3…을 실시간 재부여.
@@ -1418,26 +1472,8 @@
     }
     return T.originRank(T.originAll, r);
   }
-  function renderSns() {
-    var list = byId("rk-sns-list");
-    var empty = byId("rk-sns-empty");
-    var res = byId("rk-sns-result");
-    if (!list) return;
-    if (!state.sns) {
-      list.innerHTML = "";
-      if (empty) empty.hidden = false;
-      if (res) res.textContent = "";
-      return;
-    }
-    var B = snsBoard();
-    list.innerHTML = B.ordered.map(function (t) {
-      var origin = B.scopedRank.get(t);
-      if (B.regional) return snsRowHtml(t, B.regionRank.get(t), snsRankOriginLabel(t, B.scopedRank), true, origin);
-      return snsRowHtml(t, origin, null, false, origin);
-    }).join("");
-    if (empty) empty.hidden = B.teams.length > 0;
-    if (res) res.textContent = snsResultText(B.teams.length);
-  }
+  /* 구 `renderSns` 호출부 호환 — 2026-12-30 #117724·#117732 부터 통합 `👥 그룹 랭킹` 렌더 하나로 합쳤다. */
+  function renderSns() { renderTeams(); }
 
   /* ---------- 🌐 SNS 합계 플랫폼 멀티 토글 칩 ---------- */
   function syncSnsPlatChips() {
@@ -1494,7 +1530,12 @@
     state.snsSel = next;
     hideSnsGuardHint();
     syncSnsPlatChips();
-    if (state.tab === "sns") { renderSns(); updateDynamicCopy(); }
+    if (state.tab === "teams") {
+      if (!groupIsXOnly() && !state.sns) loadSns();
+      syncPeriodChrome();
+      renderTeams();
+      updateDynamicCopy();
+    }
     return true;
   }
 
@@ -1549,7 +1590,6 @@
   function refreshLists() {
     renderMembers();
     renderTeams();
-    renderSns();
     updateDynamicCopy();
   }
   function syncPeriodChips() {
@@ -1624,9 +1664,19 @@
     }
   }
 
-  /* ---------- 탭 ---------- */
+  /* ---------- 탭 (👤 멤버 랭킹 / 👥 그룹 랭킹 2탭 · 2026-12-30 #117724·#117732) ---------- */
+  /* 그룹 랭킹이 X 단독 ON 일 때는 X 증감 기간 탭이 유효하고, YT/IG/TT 를 켜면 기간 정보가 없어 숨긴다. */
+  function periodControlsVisible() { return state.tab === "members" || groupIsXOnly(); }
+  function syncPeriodChrome() {
+    var periodChips = byId("rk-period-chips");
+    if (periodChips) periodChips.hidden = !periodControlsVisible();
+    if (!periodControlsVisible()) {
+      var deltaNote = byId("rk-delta-note");
+      if (deltaNote) deltaNote.hidden = true;
+    }
+  }
   function switchTab(tab, silent) {
-    state.tab = tab === "teams" ? "teams" : (tab === "sns" ? "sns" : "members");
+    state.tab = normalizeTab(tab) || "members";
     var buttons = document.querySelectorAll("[data-rk-tab]");
     buttons.forEach(function (btn) {
       var on = btn.getAttribute("data-rk-tab") === state.tab;
@@ -1636,17 +1686,13 @@
     });
     var pm = byId("rk-panel-members");
     var pt = byId("rk-panel-teams");
-    var ps = byId("rk-panel-sns");
     if (pm) pm.hidden = state.tab !== "members";
     if (pt) pt.hidden = state.tab !== "teams";
-    if (ps) ps.hidden = state.tab !== "sns";
-    // SNS 합계 탭에는 X 증감 기간 탭·등락 안내가 의미 없으므로 숨긴다.
-    var periodChips = byId("rk-period-chips");
-    if (periodChips) periodChips.hidden = state.tab === "sns";
-    if (state.tab === "sns") {
-      if (!state.sns) loadSns();
+    syncPeriodChrome();
+    if (state.tab === "teams") {
+      if (!groupIsXOnly() && !state.sns) loadSns();
       syncSnsPlatChips();
-      renderSns();
+      renderTeams();
     }
     if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
       window.OshisteGA4.event("filter_use", { filter_type: "ranking_tab", filter_value: state.tab });
@@ -1668,13 +1714,13 @@
         if (!doc || !Array.isArray(doc.teams)) throw new Error("bad schema");
         state.sns = doc;
         state.snsFailed = false;
-        renderSns();
+        renderTeams();
         updateDynamicCopy();
       })
       .catch(function () {
         state.snsLoading = false;
         state.snsFailed = true;
-        renderSns();
+        renderTeams();
         updateDynamicCopy();
       });
   }
@@ -1711,7 +1757,6 @@
       rebuildTeamSelect();
       renderMembers();
       renderTeams();
-      renderSns();
       updateDynamicCopy();
     }
   }
@@ -1723,11 +1768,9 @@
     if (initialTier === "major" || initialTier === "underground") state.tier = initialTier;
     var initialRegion = queryParam("region");
     if (REGION_KEYS.indexOf(initialRegion) >= 0) state.region = initialRegion;
-    var initialTab = queryParam("tab");
-    if (initialTab !== "teams" && initialTab !== "members" && initialTab !== "sns") {
-      initialTab = (window.location.hash || "").replace(/^#/, "");
-    }
-    if (initialTab === "teams" || initialTab === "sns") state.tab = initialTab;
+    var initialTab = normalizeTab(queryParam("tab"));
+    if (!initialTab) initialTab = normalizeTab(window.location.hash || "");
+    if (initialTab) state.tab = initialTab;
     var initialTeam = queryParam("team");
     if (initialTeam) state.team = initialTeam;
     var initialPeriod = queryParam("period");
@@ -1764,7 +1807,6 @@
         rebuildTeamSelect();
         renderMembers();
         renderTeams();
-        renderSns();
         updateDynamicCopy();
       }
       if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
@@ -1793,7 +1835,6 @@
         rebuildTeamSelect();
         renderMembers();
         renderTeams();
-        renderSns();
         updateDynamicCopy();
       }
       if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
@@ -1821,7 +1862,7 @@
     if (snsReset) {
       snsReset.addEventListener("click", function () {
         setSnsSelection(snsIsAllSelected() ? ["x"] : ["x", "youtube", "instagram", "tiktok"]);
-        if (state.tab === "sns") { renderSns(); updateDynamicCopy(); }
+        if (state.tab === "teams") { renderTeams(); updateDynamicCopy(); syncPeriodChrome(); }
         if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
           window.OshisteGA4.event("filter_use", { filter_type: "ranking_sns_platform_reset", filter_value: snsSelectedKeys().join("+") });
         }
@@ -1867,7 +1908,6 @@
         state.sort = sortSel.value === "asc" ? "asc" : "desc";
         renderMembers();
         renderTeams();
-        renderSns();
         updateDynamicCopy();
         if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
           window.OshisteGA4.event("filter_use", { filter_type: "ranking_sort", filter_value: state.tab + ":" + state.sort });
@@ -1954,7 +1994,11 @@
       originRankLabel: originRankLabel,
       noteWrapHtml: noteWrapHtml,
       setSnsData: function (doc) { state.sns = doc || null; },
-      setTab: function (tab) { state.tab = tab === "teams" ? "teams" : (tab === "sns" ? "sns" : "members"); },
+      setTab: function (tab) { state.tab = normalizeTab(tab) || "members"; },
+      normalizeTab: normalizeTab,
+      groupIsXOnly: groupIsXOnly,
+      groupResultText: groupResultText,
+      periodControlsVisible: periodControlsVisible,
       setRegion: function (region) { state.region = (region === "all" || REGION_KEYS.indexOf(region) >= 0) ? region : "all"; },
       setSearch: function (q) { state.search = String(q || ""); },
       setTeam: function (t) { state.team = t || "all"; },

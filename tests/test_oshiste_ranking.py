@@ -1175,9 +1175,26 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn("集計時点: 2026-12-28 05:16 JST", self.html)
         # 7일 이상 지나면 보이는 오래됨 배지(기본 숨김)
         self.assertIn('id="rk-stale-badge" hidden data-ko="오래됨" data-ja="更新が古い"', self.html)
-        # 탭 이름 · 하단 참고값 안내
+        # 탭 이름 — 2026-12-30 #117724·#117732 `그룹 합계` + `🌐 SNS 합계` 통합으로 2탭
         self.assertIn("data-ko=\"👤 멤버 랭킹\" data-ja=\"👤 メンバーランキング\"", self.html)
-        self.assertIn("data-ko=\"👥 그룹 합계 랭킹\" data-ja=\"👥 グループ合計ランキング\"", self.html)
+        self.assertIn("data-ko=\"👥 그룹 랭킹\" data-ja=\"👥 グループランキング\"", self.html)
+        self.assertNotIn('data-rk-tab="sns"', self.html)
+        self.assertNotIn('id="rk-panel-sns"', self.html)
+        # 🐼 2탭 50:50 한 줄 그리드 (세 번째 SNS 탭 제거)
+        tabs_rule = re.search(r"\.rk-tabs\s*\{([^}]*)\}", self.css, re.S).group(1)
+        self.assertIn("repeat(2, minmax(0, 1fr))", tabs_rule)
+        # 통합 그룹 랭킹 패널 안에 SNS 플랫폼 토글 칩·리스트·결과가 모두 있다
+        panel = self.html.split('id="rk-panel-teams"', 1)[1].split("</section>", 1)[0]
+        for needle in ('id="rk-sns-plat-bar"', 'data-rk-sns-plat="x"', 'data-rk-sns-plat="youtube"',
+                       'data-rk-sns-plat="instagram"', 'data-rk-sns-plat="tiktok"',
+                       'id="rk-sns-plat-reset"', 'id="rk-team-note"', 'id="rk-sns-note"',
+                       'id="rk-team-result"', 'id="rk-team-list"', 'id="rk-team-empty"'):
+            self.assertIn(needle, panel, needle)
+        # 1줄 소개 문구(#117806) — 🌐·그룹합계·SNS합계 언급 제거
+        self.assertIn('data-ko="아이돌·그룹의 SNS 팔로워 랭킹을 한눈에 확인하세요."', self.html)
+        self.assertIn('data-ja="アイドル・グループのSNSフォロワー数をランキングでチェック！"', self.html)
+        self.assertNotIn("🌐 SNS 합계", self.html)
+        self.assertNotIn("🌐 SNS合計", self.html)
         self.assertIn("데이터는 참고값입니다", self.html)
         self.assertIn("データは参考値です", self.html)
         self.assertIn("일부 집계", self.html)
@@ -1275,9 +1292,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261230a">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230g">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230i">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261230h" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230i" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261230c">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261230c" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)

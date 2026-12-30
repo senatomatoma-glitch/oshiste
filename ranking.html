@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261230a">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261230g">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261230i">
   <link rel="stylesheet" href="assets/team-card.css?v=20261230c">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -78,7 +78,7 @@
         </a>
         <div class="hero-right"><a class="home-btn" href="idol-stay.html" aria-label="홈으로" data-aria-ko="홈으로" data-aria-ja="トップへ">🏠</a><button id="lang-toggle" class="lang-btn" type="button" aria-label="언어 전환">JA</button></div>
       </div>
-      <p class="hero-sub" data-ko="💗 아이돌 멤버와 그룹의 X 팔로워 수를 순위로 모았어요. 멤버 랭킹과 그룹 합계 랭킹을 탭으로 전환하고, 이름·핸들·그룹으로 찾아보세요. 🌐 SNS 합계 탭에서는 YouTube·Instagram·TikTok 실측값까지 합친 팬파워 순위를 볼 수 있어요." data-ja="💗 アイドルメンバーとグループのXフォロワー数をランキングでまとめました。メンバーランキングとグループ合計ランキングをタブで切り替え、名前・ID・グループで探せます。🌐 SNS合計タブではYouTube・Instagram・TikTokの実測値も合わせたファンパワー順位が見られます。">💗 아이돌 멤버와 그룹의 X 팔로워 수를 순위로 모았어요. 멤버 랭킹과 그룹 합계 랭킹을 탭으로 전환하고, 이름·핸들·그룹으로 찾아보세요. 🌐 SNS 합계 탭에서는 YouTube·Instagram·TikTok 실측값까지 합친 팬파워 순위를 볼 수 있어요.</p>
+      <p class="hero-sub" data-ko="아이돌·그룹의 SNS 팔로워 랭킹을 한눈에 확인하세요." data-ja="アイドル・グループのSNSフォロワー数をランキングでチェック！">아이돌·그룹의 SNS 팔로워 랭킹을 한눈에 확인하세요.</p>
       <div class="hero-meta">
         <a class="hero-board" href="ranking.html" aria-current="page" data-ko="🏆 랭킹" data-ja="🏆 ランキング">🏆 랭킹</a>
         <a class="hero-board" href="rookies.html" data-ko="🌟 이달의 신인" data-ja="🌟 今月の新人">🌟 이달의 신인</a>
@@ -136,8 +136,7 @@
 
     <div class="rk-tabs" role="tablist" data-aria-ko="랭킹 구분" data-aria-ja="ランキング切替" aria-label="랭킹 구분">
       <button class="rk-tab active" type="button" role="tab" id="rk-tab-members" data-rk-tab="members" aria-selected="true" aria-controls="rk-panel-members" data-ko="👤 멤버 랭킹" data-ja="👤 メンバーランキング">👤 멤버 랭킹</button>
-      <button class="rk-tab" type="button" role="tab" id="rk-tab-teams" data-rk-tab="teams" aria-selected="false" aria-controls="rk-panel-teams" data-ko="👥 그룹 합계 랭킹" data-ja="👥 グループ合計ランキング">👥 그룹 합계 랭킹</button>
-      <button class="rk-tab" type="button" role="tab" id="rk-tab-sns" data-rk-tab="sns" aria-selected="false" aria-controls="rk-panel-sns" data-ko="🌐 SNS 합계" data-ja="🌐 SNS合計">🌐 SNS 합계</button>
+      <button class="rk-tab" type="button" role="tab" id="rk-tab-teams" data-rk-tab="teams" aria-selected="false" aria-controls="rk-panel-teams" data-ko="👥 그룹 랭킹" data-ja="👥 グループランキング">👥 그룹 랭킹</button>
     </div>
 
     <div class="rk-tier-chips" role="group" data-aria-ko="메이저·지하 필터" data-aria-ja="メジャー・地下フィルター" aria-label="메이저·지하 필터">
@@ -191,15 +190,11 @@
       <p class="empty-note" id="rk-member-empty" hidden data-ko="검색 조건에 맞는 멤버가 없어요." data-ja="検索条件に合うメンバーがいません。">검색 조건에 맞는 멤버가 없어요.</p>
     </section>
 
+    <!-- 2026-12-30 #117724·#117732 — 구 그룹 합계 탭 + 구 SNS 합계 탭을 `👥 그룹 랭킹` 하나로 통합.
+         상단 멀티 토글 칩(X 기본 ON · 리셋 · 최소 1개 ON 가드)으로 플랫폼을 고른다.
+         [X]만 단독 ON → 기존 그룹 합계(증감 ▲/▼ · 구성 변경 제외 · 멤버 수 · 공식 X) 그대로,
+         YT/IG/TT 를 하나 이상 켜면 → 선택한 SNS 실측값만 합산·재정렬 + 미수집 표기 + 꺼진 플랫폼 opacity 0.36. -->
     <section class="rk-panel" id="rk-panel-teams" role="tabpanel" aria-labelledby="rk-tab-teams" hidden>
-      <p class="rk-panel-note" data-ko="그룹 합계는 팔로워 수가 확인된 멤버만 더한 값이에요. 팀 전체 멤버가 다 모이지 않으면 ‘일부 집계’로 표시해요. 공식 X 팔로워는 별도 참고값이며 합계에 넣지 않아요." data-ja="グループ合計は、フォロワー数が確認できたメンバーだけを足した値です。チーム全員分が揃っていない場合は「一部集計」と表示します。公式Xのフォロワーは別枠の参考値で、合計には含めません。">그룹 합계는 팔로워 수가 확인된 멤버만 더한 값이에요. 팀 전체 멤버가 다 모이지 않으면 ‘일부 집계’로 표시해요. 공식 X 팔로워는 별도 참고값이며 합계에 넣지 않아요.</p>
-      <p class="rk-result" id="rk-team-result" aria-live="polite"></p>
-      <ol id="rk-team-list" class="rank-list team-rank-list" aria-live="polite"></ol>
-      <p class="empty-note" id="rk-team-empty" hidden data-ko="아직 집계된 그룹이 없어요." data-ja="まだ集計されたグループがいません。">아직 집계된 그룹이 없어요.</p>
-    </section>
-
-    <section class="rk-panel" id="rk-panel-sns" role="tabpanel" aria-labelledby="rk-tab-sns" hidden>
-      <!-- 2026-12-30 #117315~#117365 — SNS 합계 플랫폼 멀티 토글 칩. 기본은 X만 ON(전 팀이 X 보유 → 공평한 첫 비교). -->
       <div class="rk-sns-plat-bar" id="rk-sns-plat-bar">
         <div class="rk-sns-plat-chips" role="group" data-aria-ko="SNS 플랫폼 선택" data-aria-ja="SNSプラットフォーム選択" aria-label="SNS 플랫폼 선택">
           <button class="rk-sns-plat-chip active" type="button" data-rk-sns-plat="x" aria-pressed="true">X</button>
@@ -212,10 +207,11 @@
           <button class="rk-sns-plat-reset" id="rk-sns-plat-reset" type="button" data-mode="all">4개 모두 더하기</button>
         </div>
       </div>
-      <p class="rk-panel-note" data-ko="선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요." data-ja="選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。">선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.</p>
-      <p class="rk-result" id="rk-sns-result" aria-live="polite"></p>
-      <ol id="rk-sns-list" class="rank-list team-rank-list sns-rank-list" aria-live="polite"></ol>
-      <p class="empty-note" id="rk-sns-empty" hidden data-ko="아직 SNS 합계를 낼 수 있는 팀이 없어요." data-ja="まだSNS合計を出せるチームがいません。">아직 SNS 합계를 낼 수 있는 팀이 없어요.</p>
+      <p class="rk-panel-note" id="rk-team-note" data-ko="그룹 합계는 팔로워 수가 확인된 멤버만 더한 값이에요. 팀 전체 멤버가 다 모이지 않으면 ‘일부 집계’로 표시해요. 공식 X 팔로워는 별도 참고값이며 합계에 넣지 않아요." data-ja="グループ合計は、フォロワー数が確認できたメンバーだけを足した値です。チーム全員分が揃っていない場合は「一部集計」と表示します。公式Xのフォロワーは別枠の参考値で、合計には含めません。">그룹 합계는 팔로워 수가 확인된 멤버만 더한 값이에요. 팀 전체 멤버가 다 모이지 않으면 ‘일부 집계’로 표시해요. 공식 X 팔로워는 별도 참고값이며 합계에 넣지 않아요.</p>
+      <p class="rk-panel-note" id="rk-sns-note" hidden data-ko="선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요." data-ja="選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。">선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.</p>
+      <p class="rk-result" id="rk-team-result" aria-live="polite"></p>
+      <ol id="rk-team-list" class="rank-list team-rank-list" aria-live="polite"></ol>
+      <p class="empty-note" id="rk-team-empty" hidden data-ko="아직 집계된 그룹이 없어요." data-ja="まだ集計されたグループがいません。">아직 집계된 그룹이 없어요.</p>
     </section>
 
     <section class="footer-card">
@@ -257,6 +253,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20261230c" defer></script>
-  <script src="assets/ranking.js?v=20261230h" defer></script>
+  <script src="assets/ranking.js?v=20261230i" defer></script>
 </body>
 </html>

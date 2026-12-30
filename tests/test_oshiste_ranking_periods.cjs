@@ -88,9 +88,9 @@ test('ranking.html: 주/월/분기/반년/연도 기간 탭 5개 · KO/JA 라벨
   assert.ok(chips > RANKING_HTML.indexOf('class="rk-asof"'), 'period tabs below asof');
   assert.ok(chips < RANKING_HTML.indexOf('id="rk-delta-note"'), 'period tabs above delta note');
   assert.ok(chips < RANKING_HTML.indexOf('class="rk-tabs"'), 'period tabs above member/team tabs');
-  // 캐시 버스팅 갱신
-  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230g">'));
-  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230h" defer></script>'));
+  // 캐시 버스팅 갱신 (2026-12-30 #117724·#117732 2탭 통합)
+  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230i">'));
+  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230i" defer></script>'));
 });
 
 test('ranking.css: 5버튼 한 줄 그리드 · 슬림 pill · 소프트 화이트 + 핑크 액티브 · 모바일 34px', () => {
