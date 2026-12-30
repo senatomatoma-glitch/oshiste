@@ -1,7 +1,7 @@
 {
   "generator": "scripts/export_sns_targets.py",
   "profilesPath": "data/idol_team_profiles.json",
-  "profilesSha256": "3ee697ad732e86b6b944c39441d0eebb14b27fbf463cbd4fb33a114814c26b5e",
+  "profilesSha256": "99cc4e9e092abe3577ddc3d3f480647867d5a5f4399fef1f28302de4a1696bc0",
   "profilesVersion": 1,
   "totalTeams": 2410,
   "canonicalTeams": 2384,
@@ -10,6 +10,7 @@
     "nonIdol": 12,
     "minorProtected": 8,
     "excludeFromRanking": 6,
+    "excludeFromPromotion": 0,
     "excludedTeamName": 0
   },
   "links": {
@@ -24,6 +25,22 @@
     "tiktok": {
       "have": 895,
       "missing": 1489
+    }
+  },
+  "memberInstagramTargets": {
+    "file": "miyu_member_ig_targets.csv",
+    "rows": 3134,
+    "sha256": "cab1d97af676be6af4a8d42b1eb057cfa247e0d1cf0554630c99c0b10d1575b0",
+    "membersConsidered": 6996,
+    "excluded": {
+      "alias": 0,
+      "nonIdol": 0,
+      "minorProtected": 0,
+      "excludeFromRanking": 0,
+      "excludeFromPromotion": 0,
+      "excludedTeamName": 0,
+      "memberProtected": 0,
+      "noProfile": 0
     }
   },
   "targets": {
@@ -41,6 +58,11 @@
       "file": "tiktok_targets.csv",
       "rows": 895,
       "sha256": "9a8a555f3977fcb0f90e75f688feb878ebd4cb6cc3d39ff07dc954b8eebc3286"
+    },
+    "miyu_member_ig_targets": {
+      "file": "miyu_member_ig_targets.csv",
+      "rows": 3134,
+      "sha256": "cab1d97af676be6af4a8d42b1eb057cfa247e0d1cf0554630c99c0b10d1575b0"
     }
   }
 }

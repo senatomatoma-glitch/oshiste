@@ -11,6 +11,7 @@
   · `target_type` 또는 `category` 가 artist / character (비아이돌)  → nonIdol
   · 초등학생 보호 팀: `hidePhotosAndMemberX === true` 또는 `privacyNotice` → minorProtected
   · `excludeFromRanking === true`                                  → excludeFromRanking
+  · `excludeFromPromotion === true`                                → excludeFromPromotion
   · 수집 제외 팀 이름 `9時間1500円` (sync_idol_stay.EXCLUDED_TEAM_NAMES) → excludedTeamName
   (초등학생 보호 팀은 저장소의 보호 가드 merge_discovered_sns_links.is_protected_team 과 같은
    기준으로 privacyNotice 팀까지 함께 뺀다 — 미유·아이미에게 이미 넘긴 명단과 같은 기준.)
@@ -19,7 +20,21 @@
   · data/targets/miyu_instagram_targets.csv  team,category,instagram_url,x_url     (Instagram 링크 보유 팀)
   · data/targets/aimi_missing_youtube.csv    team,category,x_url,site_url,ig_url    (YouTube 링크 미보유 팀)
   · data/targets/tiktok_targets.csv          team,category,tiktok_url,x_url        (TikTok 링크 보유 팀)
+  · data/targets/miyu_member_ig_targets.csv  rank,name,team,x_handle,instagram_url,source
+        (멤버 개인 Instagram 링크 보유 멤버 — `data/idol_member_followers.json` members 를 followers 내림차순,
+         `idol_team_profiles.json` memberProfiles 의 instagramUrl/instagram/ig 등과 팀·X 핸들로 매칭)
   · data/targets/summary.json                정본 팀 수 · 플랫폼별 보유/미보유 수 · profilesSha256
+                                              · memberInstagramTargets(행 수·sha256)
+
+멤버 개인 IG 대상(`miyu_member_ig_targets.csv`) 제외 가드 — 아래에 하나라도 해당하면 뺀다:
+  · 팀이 위 정본 필터에 걸림(별칭 · 비아이돌 artist/character · 초등학생 보호 팀
+    `hidePhotosAndMemberX`/`privacyNotice` · `excludeFromRanking` · `excludeFromPromotion` · `9時間1500円`)
+  · 멤버 개인 `excludeFromRanking === true` 또는 `excludeFromPromotion === true` (초등학생 멤버 등) → memberProtected
+  · 프로필 memberProfiles 에 짝을 찾지 못한 멤버 → noProfile
+  · Instagram 링크가 없는 멤버는 대상이 아니다.
+  `source` 컬럼은 링크 출처 표기이며 지금은 `memberProfile`(idol_team_profiles.json memberProfiles) 하나다.
+  2026-12-30 발굴 파일럿에서 새로 찾은 3명(松本ももな · 月野もあ · 大信田美月)의 instagramUrl 도
+  같은 프로필 JSON 에 반영되어 있어 같은 출처로 나온다.
 
 컬럼 규칙
   · `category`  : 프로필의 category 원문(major / underground / 없으면 빈칸)
@@ -48,6 +63,7 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PROFILES_PATH = os.path.join(ROOT, "data", "idol_team_profiles.json")
+FOLLOWERS_PATH = os.path.join(ROOT, "data", "idol_member_followers.json")
 OUT_DIR = os.path.join(ROOT, "data", "targets")
 
 # sync_idol_stay.EXCLUDED_TEAM_NAMES 와 같은 값(수집 제외 팀). 무거운 모듈 import 없이 여기서 가드한다.
@@ -57,6 +73,7 @@ NON_IDOL_TYPES = frozenset({"artist", "character"})
 MIYU_FILE = "miyu_instagram_targets.csv"
 AIMI_FILE = "aimi_missing_youtube.csv"
 TIKTOK_FILE = "tiktok_targets.csv"
+MEMBER_IG_FILE = "miyu_member_ig_targets.csv"
 SUMMARY_FILE = "summary.json"
 
 FIELDS = {
@@ -64,13 +81,20 @@ FIELDS = {
     AIMI_FILE: ["team", "category", "x_url", "site_url", "ig_url"],
     TIKTOK_FILE: ["team", "category", "tiktok_url", "x_url"],
 }
+MEMBER_IG_FIELDS = ["rank", "name", "team", "x_handle", "instagram_url", "source"]
+# 멤버 프로필에서 개인 Instagram 링크를 찾을 때 보는 키(순서대로 첫 값 채택)
+MEMBER_IG_KEYS = ("instagramUrl", "instagram", "instagram_url", "igUrl", "ig", "insta")
+MEMBER_IG_SOURCE = "memberProfile"
 EXCLUSION_REASONS = (
     "alias",
     "nonIdol",
     "minorProtected",
     "excludeFromRanking",
+    "excludeFromPromotion",
     "excludedTeamName",
 )
+# 멤버 개인 IG 대상에서 빠진 이유(요약용)
+MEMBER_EXCLUSION_REASONS = EXCLUSION_REASONS + ("memberProtected", "noProfile")
 
 
 def _name_key(value) -> str:
@@ -116,6 +140,8 @@ def exclusion_reason(team) -> str | None:
         return "minorProtected"
     if team.get("excludeFromRanking") is True:
         return "excludeFromRanking"
+    if team.get("excludeFromPromotion") is True:
+        return "excludeFromPromotion"
     if is_excluded_team_name(team.get("name")):
         return "excludedTeamName"
     return None
@@ -185,6 +211,116 @@ def build_targets(teams: list) -> dict:
     }
 
 
+def _ig_url(profile: dict) -> str:
+    """멤버 프로필의 개인 Instagram 링크(instagramUrl·instagram·ig 등 순)."""
+    for key in MEMBER_IG_KEYS:
+        val = profile.get(key)
+        if isinstance(val, dict):
+            val = val.get("url") or val.get("href") or ""
+        val = _text(val)
+        if val:
+            return val
+    return ""
+
+
+def _x_handle_of(value) -> str:
+    """X URL 또는 @핸들 문자열 → 소문자 핸들(비교 키)."""
+    s = _text(value)
+    if not s:
+        return ""
+    m = re.search(r"(?:x\.com|twitter\.com)/([^/?#\s]+)", s, re.I)
+    if m:
+        return m.group(1).lstrip("@").lower()
+    return s.lstrip("@").lower().rstrip("/")
+
+
+def _match_member_profile(profiles: list, name, handle: str):
+    """memberProfiles 안에서 이 멤버의 프로필 항목 하나를 찾는다(못 찾으면 None).
+
+    1) X 핸들(xUrl)이 정확히 하나 일치 → 그 항목(동명이인 안전)
+    2) 핸들로 못 찾으면 이름이 정확히 하나 일치 → 그 항목
+    3) 후보가 없거나 여럿이면 None(추측으로 엮지 않는다)
+    """
+    items = [p for p in (profiles or []) if isinstance(p, dict)]
+    h = (handle or "").lower()
+    if h:
+        by_handle = [p for p in items if _x_handle_of(p.get("xUrl")) == h]
+        if len(by_handle) == 1:
+            return by_handle[0]
+    nkey = _name_key(name)
+    if nkey:
+        by_name = [p for p in items if _name_key(p.get("name")) == nkey]
+        if len(by_name) == 1:
+            return by_name[0]
+    return None
+
+
+def _rank_int(row: dict) -> int:
+    try:
+        return int(str(row.get("rank", "")).strip())
+    except (TypeError, ValueError):
+        return 10 ** 9
+
+
+def build_member_ig_targets(teams: list, followers_members: list) -> dict:
+    """프로필 teams + 팔로워 members → 멤버 개인 IG 대상 rows·제외 집계.
+
+    정렬은 followers 내림차순(같으면 rank 오름차순 → team·name·x_handle) 이라
+    입력 배열 순서가 달라도 결과가 같다(결정론).
+    """
+    team_index: dict[str, dict] = {}
+    for team in teams:
+        if isinstance(team, dict):
+            team_index.setdefault(_name_key(team.get("name")), team)
+
+    excluded = {k: 0 for k in MEMBER_EXCLUSION_REASONS}
+    rows: list[dict] = []
+    seen: set = set()
+    for member in followers_members or []:
+        if not isinstance(member, dict):
+            continue
+        team = team_index.get(_name_key(member.get("team")))
+        if team is None:
+            excluded["noProfile"] += 1
+            continue
+        reason = exclusion_reason(team)
+        if reason is not None:
+            excluded[reason] += 1
+            continue
+        handle = _text(member.get("handle")) or _x_handle_of(member.get("xUrl"))
+        profile = _match_member_profile(team.get("memberProfiles"), member.get("name"), handle)
+        if profile is None:
+            excluded["noProfile"] += 1
+            continue
+        if profile.get("excludeFromRanking") is True or profile.get("excludeFromPromotion") is True:
+            excluded["memberProtected"] += 1
+            continue
+        ig = _ig_url(profile)
+        if not ig:
+            continue  # IG 링크 없는 멤버는 대상이 아니다(제외 집계 아님)
+        key = (_name_key(member.get("team")), _name_key(member.get("name")), handle.lower())
+        if key in seen:
+            continue  # 같은 멤버가 두 번 들어온 경우(입력 순서 무관하게 첫 항목만)
+        seen.add(key)
+        followers = member.get("followers")
+        if not isinstance(followers, (int, float)) or isinstance(followers, bool):
+            followers = -1
+        rows.append({
+            "rank": _text(str(member.get("rank"))) if member.get("rank") is not None else "",
+            "name": _text(member.get("name")),
+            "team": _text(member.get("team")),
+            "x_handle": handle,
+            "instagram_url": ig,
+            "source": MEMBER_IG_SOURCE,
+            "_followers": followers,
+        })
+    rows.sort(key=lambda r: (-r["_followers"], _rank_int(r), r["team"], r["name"], r["x_handle"],
+                             r["instagram_url"]))
+    for row in rows:
+        row.pop("_followers", None)
+    return {"rows": rows, "excluded": excluded, "members": len(followers_members or [])}
+
+
 def render_csv(fields: list[str], rows: list[dict]) -> str:
     """CSV 문자열 — LF 줄바꿈·헤더 1줄·타임스탬프 없음(결정론)."""
     buf = io.StringIO()
@@ -200,8 +336,21 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def generate(profiles_bytes: bytes) -> tuple[dict[str, str], dict]:
-    """프로필 원문(bytes) → ({파일명: 내용}, summary dict)."""
+def _read_followers_bytes(followers_bytes: bytes | None) -> bytes:
+    if followers_bytes is not None:
+        return followers_bytes
+    if os.path.exists(FOLLOWERS_PATH):
+        with open(FOLLOWERS_PATH, "rb") as fh:
+            return fh.read()
+    return b""
+
+
+def generate(profiles_bytes: bytes, followers_bytes: bytes | None = None) -> tuple[dict[str, str], dict]:
+    """프로필·팔로워 원문(bytes) → ({파일명: 내용}, summary dict).
+
+    followers_bytes 를 생략하면 저장소의 data/idol_member_followers.json 을 읽는다
+    (sync_idol_stay 훅이 generate(profiles_bytes) 한 인자로 그대로 호출).
+    """
     doc = json.loads(profiles_bytes.decode("utf-8"))
     teams = doc.get("teams") if isinstance(doc, dict) else doc
     if not isinstance(teams, list):
@@ -217,6 +366,27 @@ def generate(profiles_bytes: bytes) -> tuple[dict[str, str], dict]:
             "rows": len(built["rows"][fname]),
             "sha256": _sha256_text(text),
         }
+
+    followers_raw = _read_followers_bytes(followers_bytes)
+    followers_doc = json.loads(followers_raw.decode("utf-8")) if followers_raw else {}
+    followers_members = followers_doc.get("members") if isinstance(followers_doc, dict) else followers_doc
+    if not isinstance(followers_members, list):
+        followers_members = []
+    member_built = build_member_ig_targets(teams, followers_members)
+    member_text = render_csv(MEMBER_IG_FIELDS, member_built["rows"])
+    files[MEMBER_IG_FILE] = member_text
+    member_summary = {
+        "file": MEMBER_IG_FILE,
+        "rows": len(member_built["rows"]),
+        "sha256": _sha256_text(member_text),
+        "membersConsidered": member_built["members"],
+        "excluded": member_built["excluded"],
+    }
+    targets_summary[MEMBER_IG_FILE.split(".")[0]] = {
+        "file": MEMBER_IG_FILE,
+        "rows": member_summary["rows"],
+        "sha256": member_summary["sha256"],
+    }
     summary = {
         "generator": "scripts/export_sns_targets.py",
         "profilesPath": "data/idol_team_profiles.json",
@@ -226,6 +396,7 @@ def generate(profiles_bytes: bytes) -> tuple[dict[str, str], dict]:
         "canonicalTeams": built["canonicalTeams"],
         "excluded": built["excluded"],
         "links": built["links"],
+        "memberInstagramTargets": member_summary,
         "targets": targets_summary,
     }
     files[SUMMARY_FILE] = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
@@ -260,6 +431,7 @@ def write_outputs(out_dir: str, files: dict[str, str]) -> list[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="오시스테 SNS 대상 목록 자동 갱신(0크레딧)")
     ap.add_argument("--profiles", default=PROFILES_PATH, help="idol_team_profiles.json 경로")
+    ap.add_argument("--followers", default=FOLLOWERS_PATH, help="idol_member_followers.json 경로")
     ap.add_argument("--out-dir", default=OUT_DIR, help="출력 폴더(data/targets)")
     ap.add_argument("--check", action="store_true",
                     help="파일을 쓰지 않고, 달라진 파일이 있으면 exit 1")
@@ -267,13 +439,18 @@ def main(argv=None) -> int:
 
     with open(args.profiles, "rb") as fh:
         raw = fh.read()
-    files, summary = generate(raw)
+    followers_raw = None
+    if args.followers and os.path.exists(args.followers):
+        with open(args.followers, "rb") as fh:
+            followers_raw = fh.read()
+    files, summary = generate(raw, followers_raw)
 
     if args.check:
         changed = diff_outputs(args.out_dir, files)
         print(json.dumps({"changed": changed, "profilesSha256": summary["profilesSha256"],
                           "canonicalTeams": summary["canonicalTeams"],
-                          "targets": {k: v["rows"] for k, v in summary["targets"].items()}},
+                          "targets": {k: v["rows"] for k, v in summary["targets"].items()},
+                          "memberInstagramTargets": summary["memberInstagramTargets"]["rows"]},
                          ensure_ascii=False))
         return 1 if changed else 0
 
@@ -286,6 +463,7 @@ def main(argv=None) -> int:
         "excluded": summary["excluded"],
         "links": summary["links"],
         "targets": {k: v["rows"] for k, v in summary["targets"].items()},
+        "memberInstagramTargets": summary["memberInstagramTargets"],
     }, ensure_ascii=False))
     return 0
 
