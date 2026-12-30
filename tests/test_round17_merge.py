@@ -349,7 +349,7 @@ class Round17NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2410)
+        self.assertEqual(len(rows), 2451)
 
 
 class Round17CoverageTests(unittest.TestCase):
@@ -378,11 +378,11 @@ class Round17CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1340)  # 2026-12-30 자동싱크 뒤 1,340
+        self.assertEqual(c["target_type"].get("artist", 0), 1345)  # 2026-12-30 라운드19 뒤 1,345
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1150)  # 2026-12-30 자동싱크 뒤 1,150
-        self.assertEqual(c["category"].get("major"), 484)
-        self.assertEqual(len(self.prof_doc["teams"]), 2410)
+        self.assertEqual(c["category"].get("artist"), 1155)  # 2026-12-30 라운드19 뒤 1,155
+        self.assertEqual(c["category"].get("major"), 485)
+        self.assertEqual(len(self.prof_doc["teams"]), 2451)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
@@ -392,7 +392,7 @@ class Round17CoverageTests(unittest.TestCase):
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8097)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8104)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])

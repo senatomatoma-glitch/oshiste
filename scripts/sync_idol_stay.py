@@ -706,6 +706,25 @@ TEAM_ALIASES.update({
     "Ui(アイドル)": "Ui",
     "蛍(アイドル)": "蛍",
 })
+# 2026-12-30 라운드19 스캔 — 별칭 high 8건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · おばち → Seirius — 『おばちフェス.LAB〜Vol.6〜』(2027-01-03 秋葉原COSMICLAB) 라인업에 おばち+Seirius 동시 표기 · 프로필 members 에 おばち · idolwatch おばち@Seirius.
+#  · 蓼丸いちれん → 幽世脅嚇 — 『ZKS WORLD TOUR 2027 如月愛海生誕SP DAY2』(2027-01-10 渋谷 eggman) 라인업에 幽世脅嚇·蓼丸いちれん·白ロミ 동시 표기 · 프로필 members · idolwatch 蓼丸いちれん@幽世脅嚇(うそ吐生ナイショ 겸임).
+#  · 末原千早里·井手璃夏 → MONODOLL — 『最乃怒雄流 決起集会 †S狂愛 123抗争†』(2027-01-23 大塚ハーツプラス) 라인업 동시 표기 · idolwatch group/172208(MONODOLL 2인).
+#  · 齋藤有紗 → ラフ×ラフ — ja.wikipedia「齋藤有紗」= ラフ×ラフ リーダー · 프로필 members 「斎藤 有紗」의 旧字 齋 표기 · 개인 X @saito_arisa_ oembed 200.
+#  · 橘彩音 → Onephony — 개인 이벤트 『橘彩音の『ぼっちじかん』』(2027-02-01 Zirco Tokyo) 단독 라인업 · 프로필 memberProfiles 橘彩音(xUrl one__ayane) · idolwatch 橘彩音@Onephony.
+#  · 宇佐木にの → 夢みるアドレセンス — 프로필 memberProfiles 宇佐木にの(xUrl nino_yumeado) · idolwatch 宇佐木にの@夢みるアドレセンス(라운드18 medium → 멤버 DB 재확인).
+#  · 陽向なつみ → ダイバーサバイバー — 프로필 memberProfiles 陽向なつみ(xUrl natsumi_divivor) · idolwatch 陽向なつみ@ダイバーサバイバー(라운드18 medium → 멤버 DB 재확인).
+#  · MONODOLL members 末原千早里·井手璃夏 2명 보강(현재 비어 있음) · Re:CØRE members Neko·Rena·Ema·Yuna·Fuu 5명 보강(idolwatch group/185335).
+TEAM_ALIASES.update({
+    "おばち": "Seirius",
+    "蓼丸いちれん": "幽世脅嚇",
+    "末原千早里": "MONODOLL",
+    "井手璃夏": "MONODOLL",
+    "齋藤有紗": "ラフ×ラフ",
+    "橘彩音": "Onephony",
+    "宇佐木にの": "夢みるアドレセンス",
+    "陽向なつみ": "ダイバーサバイバー",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6047,6 +6066,19 @@ ROUND18_AUTOSYNC_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_AUTOSYNC_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_AUTOSYNC_NON_IDOL_ARTIST})
+# 2026-12-30 라운드19 스캔 — 비아이돌 high 5팀 → artist(전원 blank · 분모만 −5).
+#  · 吉田裕 — 吉本新喜劇の座長(お笑い・新喜劇俳優). 『LIVE SDD BICYCLE 2027』(大阪城ホール) 「SDD吉本新喜劇」파트 · shinkigeki.yoshimoto.co.jp · fmosaka.net/sdd/bicycle/live_2027 · PR Times 2026-12-25.
+#  · 谷口慶介 (Playwright) — ディスクユニオン制作部・Playwright 레이블 디렉터(음악 프로듀서·DJ). playwright.jp/about(DIRECTOR) · ja.wikipedia Playwright · 渋谷Star Lounge 2027-02-05 스케줄.
+#  · 高崎"ヘラクライスト"竜爾 — 歌手・俳優(元ユニット GRANDTEMPTATION Vo · バンド「こより」). ameblo.jp/heraryuji · ameba 프로필 · koyori 공식.
+#  · omeme tenten — 일본의 록 밴드(2022-04 東京 결성 · 灯 Vo.Gt + Yuji Gt). ja.wikipedia Omeme tenten · eventernote 500556.
+#  · へなぎ — 株式会社トイプラ 代表取締役・アイドルプロデューサー. ja.wikipedia へなぎ · X @hngjapan(oembed 200) · トイプラカウントダウン2026-2027 라인업.
+#  공식 사이트·위키·보도자료 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −5 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND19_NON_IDOL_ARTIST = (
+    "吉田裕", "谷口慶介 (Playwright)", "高崎\"ヘラクライスト\"竜爾", "omeme tenten", "へなぎ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND19_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND19_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).

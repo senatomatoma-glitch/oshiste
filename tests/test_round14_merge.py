@@ -199,7 +199,9 @@ class Round14AliasTests(unittest.TestCase):
         self.assertNotIn("瀬良美夢", idol.TEAM_ALIASES)
         # 2026-12-30 라운드18 스캔에서 wonder channel 멤버 3(桜木唯衣·佐々木りな·天瀬ひまり) · 寿春歌(→マリーメトロノーム*)은
         # 공식 라인업·프로필 대조로 high 승격 → 별칭 승격. 남은 보류만 미반영으로 남긴다.
-        for n in ("みう", "みりあ", "るい", "叶", "宇佐木にの", "陽向なつみ"):
+        # 2026-12-30 라운드19 스캔: 宇佐木にの(→夢みるアドレセンス)·陽向なつみ(→ダイバーサバイバー)는 프로필 memberProfiles·
+        #  idolwatch 멤버 DB 대조로 high 승격 → 별칭 승격. 남은 보류만 미반영으로 남긴다.
+        for n in ("みう", "みりあ", "るい", "叶"):
             self.assertNotIn(n, idol.TEAM_ALIASES)
 
     def test_nebula_member_added(self):
@@ -373,7 +375,7 @@ class Round14CoverageTests(unittest.TestCase):
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339) · 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344).
         # 라운드15 병합 뒤 커버리지 3,266 / 3,742 = 87.28% · 빈 idol 476 · 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361) ·
         # 라운드17 병합으로 신규 프로필 34팀 추가(2361 → 2395) · 라운드18 15팀 추가(2395 → 2410).
-        self.assertEqual(len(self.prof_doc["teams"]), 2410)
+        self.assertEqual(len(self.prof_doc["teams"]), 2451)
 
     def test_ranking_preserved(self):
         # 랭킹(data/idol_member_followers.json) — 수집 멤버 7,000명 · 1,391팀 무변경.
@@ -382,7 +384,7 @@ class Round14CoverageTests(unittest.TestCase):
         #   → 6,996명 · 1,390팀 · membersUnderground 6,447 · teamsUnderground 1,332.
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8097)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8104)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         # 초등학생 팀 제외 유지(라운드13 보존)

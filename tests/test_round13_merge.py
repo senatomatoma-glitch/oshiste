@@ -320,7 +320,7 @@ class Round13CoverageTests(unittest.TestCase):
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거. 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344) · 라운드16 17팀 추가(2344 → 2361) · 라운드17 34팀 추가(2361 → 2395) ·
         #  라운드18 15팀 추가(2395 → 2410).
-        self.assertEqual(len(self.prof_doc["teams"]), 2410)
+        self.assertEqual(len(self.prof_doc["teams"]), 2451)
 
     def test_round12_and_ranking_preserved(self):
         # 라운드11·12 신규 프로필·안전 플래그 보존
@@ -335,7 +335,7 @@ class Round13CoverageTests(unittest.TestCase):
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         self.assertEqual(self.mf["counts"]["members"], 6996)
         self.assertEqual(self.mf["counts"]["teams"], 1390)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8097)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8104)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
                                                  "teamsMajor": 58, "teamsUnderground": 1332})
         for fn in ("2026-12-28.json", "2026-12-30.json"):

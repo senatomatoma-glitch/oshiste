@@ -363,9 +363,9 @@ class Round15CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1340)  # 2026-12-30 자동싱크 뒤 1,340
+        self.assertEqual(c["target_type"].get("artist", 0), 1345)  # 2026-12-30 라운드19 뒤 1,345
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(len(self.prof_doc["teams"]), 2410)
+        self.assertEqual(len(self.prof_doc["teams"]), 2451)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
