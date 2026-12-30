@@ -287,10 +287,13 @@ class NinomiyaArtistTests(_Base):
         # 2026-12-30 라운드15 병합(기준 origin/main 4c4e7797 자동싱크 뒤): 비아이돌 high 16팀(artist 14 · character 2) 전환 ·
         #  ug → ug/y 병합(−1 artist) · 신규 프로필 5(ROIROM major) → 팀 5,123 · artist 1,310 · idol 3,752 · character 61 ·
         #  major 481 · artist(category) 1,120 · null 250(character 61 + artist 189).
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1310)
-        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3752)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 481)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1120)
+        # 2026-12-30 라운드16 병합(기준 origin/main ae3a2ad3): 비아이돌 밴드 high 7팀 → artist · 정크 'wish me luck' 제거(−1) ·
+        #  신규 프로필 17(ベッド･イン·AEN major) → 팀 5,122 · artist 1,317 · idol 3,744 · character 61 ·
+        #  major 483 · artist(category) 1,127 · null 250 그대로.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1317)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3744)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 483)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1127)
 
 
 class TierRankDeltaTests(_Base):

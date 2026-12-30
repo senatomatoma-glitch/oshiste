@@ -5944,6 +5944,19 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("ふたりはメリーバッドエンド")] =
 ROUND15_CHARACTER = ("μ’s", "ちぃたん☆")
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND15_CHARACTER})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND15_CHARACTER})
+# 2026-12-30 라운드16 스캔 — 빈 idol 483팀 전수 재검수에서 비아이돌 확정 high 7팀(3클러스터 · 전원 밴드) → artist.
+#  내역: ① Aporath 1st Album「NOTICE」Release TOUR FINAL EPISODE(2027-02-05 アメリカ村DROP) 라인업 밴드 5 —
+#        Aporath(愛媛 Cinematic Alternative Metal Band) · LAST SCREAM DAYZ(2015년 결성 4-piece post-hardcore/metal scream) ·
+#        SUBLIMINALS(大阪 메탈코어 6인조 2020년 결성) · THE MAYTH(香川 メロディックハードコア 2012년 결성) · WONT(三重県発 ラウドバンド Since 2024)
+#        ② ixSCREAM CORPSE — 大阪 보컬리스트 REMI의 프로젝트 밴드(beyond-osaka 2027-07-24 · tiget performers 171824)
+#        ③ スランプガール — 東京中野区鷺宮발 4인조 밴드(Eggs · O-Crest 2026 Year End Party 라인업).
+#  공식 사이트·TuneCore·Eggs·오리콘 등 200 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −7 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND16_NON_IDOL_ARTIST = (
+    "Aporath", "LAST SCREAM DAYZ", "SUBLIMINALS", "THE MAYTH", "WONT", "ixSCREAM CORPSE", "スランプガール",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND16_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND16_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -6195,6 +6208,16 @@ ROUND15_NON_TEAM_JUNK = frozenset({
     "y",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND15_NON_TEAM_JUNK
+# 2026-12-30 라운드16 스캔 — 정크 안전 제거 1건(컴필레이션 시리즈명이 공연 제목에서 출연자로 잘못 분리됨).
+#  · wish me luck: 타워레코드 시부야 공식 페이지(2027-01-09 iroha pre.「wish me luck4」release live！☆)의 실제 출연은
+#    akebono / マキノアンジュ / ランドラーク / IMASHI / Pualala / シノカ / NiCK. 'wish me luck' 은 THISTIME RECORDS
+#    컴필레이션 시리즈명('wish me luck4' · 수록 20밴드, '白い犬/wish me luck' 은 곡명)일 뿐 출연자가 아니다.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체(portal-towe-2ebed45683)는 유지한다.
+#  콜라보·기획 명의 토큰 7건(hold: うたた寝シスギタ byりかち・あんず 외)은 보류 유지 — 이 목록에 넣지 않는다.
+ROUND16_NON_TEAM_JUNK = frozenset({
+    "wish me luck",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND16_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.

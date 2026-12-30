@@ -6,6 +6,7 @@
   MERRY BAD END(メリーバッドエンド) → 공식 표기 ふたりはメリーバッドエンド (artist)
 - QA4 랭킹 `category: null` 49건(10팀) 보강 — 프로필 10팀 + 랭킹 members/teams + index_profiles() tier_of() 폴백
 - 커버리지 3,269 / 3,752 = 87.13% (빈 idol 483) · 팀 5,123 · 프로필 2,344
+  → 라운드16 병합 뒤 3,286 / 3,744 = 87.77% (빈 idol 458) · 팀 5,122 · 프로필 2,361 (아래 커버리지 테스트는 최신 값)
 - 과거 스냅샷 2026-12-28.json·2026-12-30.json 무변경 · 초등학생 보호 규칙(天神娘·BABY HEART)·9時間1500円 가드 유지
 
 표준 라이브러리만 쓴다(네트워크 없음).
@@ -346,14 +347,15 @@ class Round15CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드15 병합 후(기준 origin/main 4c4e7797 자동싱크 뒤) 3,269 / 3,752 = 87.13% · 빈 idol 483 · 팀 5,123.
-        self.assertEqual(len(teams), 5123)
-        self.assertEqual(len(idol_teams), 3752)
-        self.assertEqual(len(covered), 3269)
-        self.assertEqual(round(pct, 2), 87.13)
-        self.assertEqual(len(idol_teams) - len(covered), 483)
-        self.assertEqual(c["target_type"].get("artist", 0), 1310)
+        # 라운드16 병합 후(기준 origin/main ae3a2ad3): 3,286 / 3,744 = 87.77% · 빈 idol 458 · 팀 5,122 · artist 1,317 · 프로필 2,361.
+        self.assertEqual(len(teams), 5122)
+        self.assertEqual(len(idol_teams), 3744)
+        self.assertEqual(len(covered), 3286)
+        self.assertEqual(round(pct, 2), 87.77)
+        self.assertEqual(len(idol_teams) - len(covered), 458)
+        self.assertEqual(c["target_type"].get("artist", 0), 1317)
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(len(self.prof_doc["teams"]), 2344)
+        self.assertEqual(len(self.prof_doc["teams"]), 2361)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

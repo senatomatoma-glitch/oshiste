@@ -477,7 +477,8 @@ class Round11CoverageTests(unittest.TestCase):
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.60)
         # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296) · 같은 날 라운드13 병합으로 28팀 추가(2296 → 2324) · 라운드14 16팀 추가(2324 → 2340).
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339). 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344).
-        self.assertEqual(len(self.prof_doc["teams"]), 2344)
+        # 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361).
+        self.assertEqual(len(self.prof_doc["teams"]), 2361)
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
