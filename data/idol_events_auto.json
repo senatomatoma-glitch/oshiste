@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T18:41:37+09:00",
+ "generatedAt": "2026-12-30T19:07:18+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,22 +142,23 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 103,
-  "pages_failed": 1,
+  "pages_ok": 102,
+  "pages_failed": 2,
   "pages_missing": 2,
-  "entries": 884,
-  "kept": 332,
-  "dropped_past": 517,
+  "entries": 878,
+  "kept": 333,
+  "dropped_past": 510,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 32,
-  "detail_cached": 135,
-  "detail_fetched": 12,
+  "detail_cached": 138,
+  "detail_fetched": 10,
   "detail_failed": 0,
-  "keyword_filtered": 389,
+  "keyword_filtered": 376,
   "skipped": [],
   "errors": [
-   "marz 2027-04 URLError"
+   "grit 2026-12 URLError",
+   "goodman 2027-04 URLError"
   ]
  },
  "events": [
@@ -4077,8 +4078,8 @@
    "timeText": "",
    "price": "前方4,000円/一般2,000円/当日＋500円 (1Drink代金￥700別途必要)",
    "ticketLinks": [],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "walkIn": "ok",
    "walkInNoteJa": "当日券 +¥500",
    "walkInNoteKo": "당일권 +¥500",
@@ -4839,8 +4840,8 @@
    "timeText": "",
    "price": "前方チケット￥4,000/ 一般チケット¥2,500- (1Drink代金￥700別途必要)",
    "ticketLinks": [],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -17384,6 +17385,58 @@
    }
   },
   {
+   "id": "auto-zirco-54620",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "zirco",
+   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/54620",
+   "artist": "橘彩音の『ぼっちじかん』",
+   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
+   "venue": "신주쿠 Zirco Tokyo",
+   "start": "2027-02-01",
+   "end": "2027-02-01",
+   "dateLabel": "2027.2.1(월)",
+   "time": "OPEN 19:45 / START 20:15",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-01",
+    "checkout": "2027-02-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "橘彩音の『ぼっちじかん』 신주쿠 zirco tokyo 신주쿠 tokyo 2027-02-01 橘彩音",
+   "venueJa": "新宿Zirco Tokyo",
+   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
+   "venueQuery": "新宿Zirco Tokyo",
+   "lineup": [
+    "橘彩音"
+   ],
+   "openTime": "19:45",
+   "startTime": "20:15",
+   "timeText": "",
+   "price": "優先エリア(FC限定)￥3,000/一般エリア￥1,000- (1Drink代金￥700別途必要)",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-marz-48516",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -18349,8 +18402,8 @@
      "url": "https://ticketdive.com/event/TogetherVol3"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-12-30",
    "ticketSales": [
     {
