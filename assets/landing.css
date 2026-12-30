@@ -77,6 +77,8 @@ html[data-lang="ja"] body { font-family: var(--font-body); letter-spacing: 0.02e
   color: transparent;
   overflow-wrap: anywhere;
 }
+/* 2026-12-30 QA — 오늘 랜딩(osaka-today.html) JA H1 「今日の大阪 アイドルライブ」: 글자 중간이 아니라 공백에서만 줄바꿈 */
+html[data-lang="ja"] .wrap[data-page="osaka-today.html"] .hero h1 { word-break: keep-all; overflow-wrap: normal; }
 .hero-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .lang-btn {
   min-width: 44px;

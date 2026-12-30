@@ -954,7 +954,7 @@ def _head_html(jsonld_script: str) -> str:
         '  <meta name="twitter:description" content="%s">\n'
         '  <meta name="author" content="%s">\n'
         '  <script src="assets/lang-detect.js?v=20261226"></script>\n'
-        '  <link rel="stylesheet" href="assets/landing.css?v=20261229b">\n'
+        '  <link rel="stylesheet" href="assets/landing.css?v=20261230a">\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_START -->\n'
         '  %s\n'
         '  <!-- OSHISTE_ROOKIES_JSONLD_END -->\n'
