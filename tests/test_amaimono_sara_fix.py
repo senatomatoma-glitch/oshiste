@@ -269,21 +269,21 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(c["members"], 7000)
         self.assertEqual(c["teams"], 1391)
         self.assertEqual(c["collected"], 7101)
-        self.assertEqual(c["totalMembers"], 8080)
-        self.assertEqual(c["partialTeams"], 156)
-        self.assertEqual(c["fullTeams"], 1235)
+        self.assertEqual(c["totalMembers"], 8089)
+        self.assertEqual(c["partialTeams"], 157)
+        self.assertEqual(c["fullTeams"], 1234)
         self.assertEqual(cov["uniqueMembers"], 7000)
-        self.assertEqual(cov["ratio"], round(7101 / 8080.0, 4))
+        self.assertEqual(cov["ratio"], round(7101 / 8089.0, 4))
         self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6451,
                               "teamsMajor": 58, "teamsUnderground": 1333})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
         # 2026-12-30 10:08 자동 싱크로 새 아이돌 팀이 들어와 기준이 바뀌었다(artist 1,236→1,225 · idol 3,733→3,857 · major 464→472 ·
         #  artist(category) 1,046→1,035). → 같은 날 라운드13 병합(비아이돌 18 artist · 정크 9 제거 · 신규 프로필 28) 후 값.
         # 2026-12-30 11:47 CI 자동 싱크(4615cdce, 공연 롤오버로 팀 6개 감소) → artist 1,243→1,237 · idol 3,831→3,826 · artist(category) 1,053→1,047 · major 472 그대로.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1237)
-        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3826)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 472)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1047)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1291)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3771)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 482)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1101)
 
 
 class TierRankDeltaTests(_Base):

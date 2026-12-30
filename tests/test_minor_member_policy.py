@@ -242,7 +242,7 @@ class MinorPolicyDataTests(unittest.TestCase):
         total_profiles = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_profiles)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_profiles)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
                                round(self.mf["coverage"]["collected"] / float(total_profiles), 4), places=4)
 

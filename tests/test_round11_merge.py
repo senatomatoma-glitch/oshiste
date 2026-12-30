@@ -118,7 +118,7 @@ NEW10 = {
                     "ANRI SASAKI", "MIU FUJISAKI", "YUNA YAJIMA"],
         "photoSource": "official_x_avatar",
         "links": {"official": "https://oneloveoneheart.jp/", "x": "https://x.com/LOVEONE_staff"},
-        "aliases": [],
+        "aliases": ["相原一心", "久昌歩夢", "洸瑛", "笹原遼雅", "飯塚瑠乃", "イーチ", "佐々木杏莉", "藤咲碧羽", "矢嶋由菜"],
     },
     "EBiDAN NEXT": {
         # 2026-12-29 유키 #114053: STARDUST PROMOTION 소속 研究生 → major 정정 · 랭킹·홍보 제외(excludeFrom*)
@@ -474,10 +474,10 @@ class Round11CoverageTests(unittest.TestCase):
         direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.60)
         # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296) · 같은 날 라운드13 병합으로 28팀 추가(2296 → 2324).
-        self.assertEqual(len(self.prof_doc["teams"]), 2324)
+        self.assertEqual(len(self.prof_doc["teams"]), 2340)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.

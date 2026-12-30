@@ -104,7 +104,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
         # (2026-12-29 유키 1/4 조회 전 보완: SIR 7·椿あやね 1·HANA 7·二宮和也 1 memberProfiles +16 → 7,891 ·
         #  ratio 0.8278→0.8261. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 8080)
+        self.assertEqual(doc["coverage"]["totalMembers"], 8089)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -1002,7 +1002,7 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                 self.assertEqual(m["handle"], h, i)
                 self.assertEqual(m["followers"], v["followers"], h)
                 self.assertEqual(m["rank"], i, h)
-            team_over = {"me": 1808021, "きゅるりんってしてみて": 528697, "ハイシーユース": 23848}
+            team_over = {"me": 1808921, "きゅるりんってしてみて": 528697, "ハイシーユース": 23848}
             exp_teams = sorted([(tk, team_over.get(tk, v["followersSum"]), v["rank"])
                                 for tk, v in snap["teams"].items() if tk not in removed_teams],
                                key=lambda x: (-x[1], x[2]))

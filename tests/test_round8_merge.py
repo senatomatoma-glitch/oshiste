@@ -488,9 +488,9 @@ class Round8CoverageTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["collected"], 7101)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
-        self.assertEqual(mf["coverage"]["totalMembers"], 8080)
-        self.assertEqual(mf["counts"]["totalMembers"], 8080)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7101 / 8080.0, 4), places=4)
+        self.assertEqual(mf["coverage"]["totalMembers"], 8089)
+        self.assertEqual(mf["counts"]["totalMembers"], 8089)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7101 / 8089.0, 4), places=4)
         self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                             "teamsMajor": 58, "teamsUnderground": 1333})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1392)))

@@ -320,7 +320,7 @@ class Round13CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        self.assertEqual(len(self.prof_doc["teams"]), 2324)
+        self.assertEqual(len(self.prof_doc["teams"]), 2340)
 
     def test_round12_and_ranking_preserved(self):
         # 라운드11·12 신규 프로필·안전 플래그 보존
@@ -334,7 +334,7 @@ class Round13CoverageTests(unittest.TestCase):
         # 랭킹(data/idol_member_followers.json) 무변경 — 7,000명 · 1,391팀
         self.assertEqual(self.mf["counts"]["members"], 7000)
         self.assertEqual(self.mf["counts"]["teams"], 1391)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                                  "teamsMajor": 58, "teamsUnderground": 1333})
         for fn in ("2026-12-28.json", "2026-12-30.json"):

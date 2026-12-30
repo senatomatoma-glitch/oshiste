@@ -153,16 +153,16 @@ class ArtistRankCleanupTests(unittest.TestCase):
         #    ⇒ 7,000명 · 1,391팀 · collected 7,101 · ratio 0.8999 · partialTeams 156 · fullTeams 1,235.
         self.assertEqual(mf["counts"]["members"], 7000)
         self.assertEqual(mf["counts"]["teams"], 1391)
-        self.assertEqual(mf["counts"]["partialTeams"], 156)
-        self.assertEqual(mf["counts"]["fullTeams"], 1235)
+        self.assertEqual(mf["counts"]["partialTeams"], 157)
+        self.assertEqual(mf["counts"]["fullTeams"], 1234)
         self.assertEqual(mf["counts"]["collected"], 7101)
-        self.assertEqual(mf["counts"]["totalMembers"], 8080)
+        self.assertEqual(mf["counts"]["totalMembers"], 8089)
         self.assertEqual(mf["counts"]["quarantined"], 1)
         cov = mf["coverage"]
         self.assertEqual(cov["collected"], 7101)
         self.assertEqual(cov["uniqueMembers"], 7000)
-        self.assertEqual(cov["totalMembers"], 8080)
-        self.assertEqual(cov["ratio"], round(7101 / 8080.0, 4))
+        self.assertEqual(cov["totalMembers"], 8089)
+        self.assertEqual(cov["ratio"], round(7101 / 8089.0, 4))
         self.assertEqual(cov["excluded"], {"protected": 61, "no_handle": 573, "not_found": 104,
                                            "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 1})
         tc = mf["tierCounts"]

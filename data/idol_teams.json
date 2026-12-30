@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T11:48:10+09:00",
+ "generatedAt": "2026-12-30T12:05:51+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 5122,
+  "teams": 5121,
   "gender": {
    "male": 54,
-   "female": 141,
-   "mixed": 1,
-   "null": 4926
+   "female": 142,
+   "mixed": 10,
+   "null": 4915
   },
   "category": {
-   "underground": 3349,
-   "major": 472,
-   "artist": 1047,
+   "underground": 3284,
+   "major": 482,
+   "artist": 1101,
    "null": 254
   },
   "genres": {
@@ -27,8 +27,8 @@
    "ボーカル": 10
   },
   "target_type": {
-   "idol": 3826,
-   "artist": 1237,
+   "idol": 3771,
+   "artist": 1291,
    "character": 59,
    "celebrity": 0
   },
@@ -27971,7 +27971,7 @@
     "portal"
    ],
    "eventCount": 10,
-   "evidence": "idolwatch 이름 검색 'あいどっぐる' → https://idolwatch.jp/group/96952 · idolwatch 프로필 https://idolwatch.jp/group/96952",
+   "evidence": "idolwatch 이름 검색 'あいどっぐる' → https://idolwatch.jp/group/96952 · idolwatch 프로필 https://idolwatch.jp/group/96952 · 2026-12-30 라운드14 별칭 승격: '風音七彩' → あいどっぐる 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/idoglofficial.webp",
    "bioJa": "あいどっぐるは東京都を拠点に活動するアイドルグループ。現在3人で活動中。",
    "base": "東京",
@@ -28009,6 +28009,9 @@
      "tiktokUrl": "https://www.tiktok.com/@yuimaaruu39",
      "instagramUrl": "https://www.instagram.com/yui_idogl/"
     }
+   ],
+   "aliases": [
+    "風音七彩"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_idogl_official.webp",
@@ -30497,7 +30500,7 @@
     "portal"
    ],
    "eventCount": 10,
-   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ')",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/kinemainfo.webp",
    "bioJa": "絶望キネマは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
    "base": "東京",
@@ -30545,6 +30548,13 @@
      "photo": "assets/teams/kinemainfo-m5.webp",
      "xUrl": "https://x.com/sigre_kinema"
     }
+   ],
+   "aliases": [
+    "悼ミ弔",
+    "今世イ憂³",
+    "コ鳴しぐれ",
+    "蔡厄ノ髑",
+    "夢喰イ獏"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_kinema_info.webp",
@@ -31423,7 +31433,7 @@
     "portal"
    ],
    "eventCount": 9,
-   "evidence": "contacts.csv 정확 매칭(팀명 'DaTuRa-ダチュラ-' → _norm_name 'daturaダチュラ') · 2026-12-30 라운드12 별칭 승격: 'DatuRA' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 'DaTuRa-ダチュラ-' → _norm_name 'daturaダチュラ') · 2026-12-30 라운드12 별칭 승격: 'DatuRA' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드14 별칭 승격: '下園れいか' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/datura.webp",
    "bioJa": "DaTuRa-ダチュラ-は東京都を拠点に活動するアイドルグループ。現在3人で活動中。",
    "base": "東京",
@@ -31459,7 +31469,8 @@
     }
    ],
    "aliases": [
-    "DatuRA"
+    "DatuRA",
+    "下園れいか"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile__DaTuRaOfficial.webp",
@@ -44506,16 +44517,17 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/85503",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/85503 · 2026-12-30 라운드14 별칭 승격: 五十嵐かいと — X @Kaito_Igarash1 바이오 '#またネ【@M_nebula_info】' 로 瞬きのネビュラ 소속 명기(Eventernote 506632 '五十嵐かいと・野村朱里 合同生誕祭' 주최 瞬きのネビュラ) → members 4→5명·memberProfiles 추가. · 2026-12-30 라운드14 별칭 승격: '野村朱里' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '五十嵐かいと' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/mnebulainfo.webp",
-   "bioJa": "瞬きのネビュラは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
+   "bioJa": "瞬きのネビュラは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
    "base": "東京",
    "baseKo": "도쿄",
    "members": [
     "白凪妃奈",
     "竹ノ内奈央",
     "城之内とわ",
-    "野村朱里"
+    "野村朱里",
+    "五十嵐かいと"
    ],
    "links": {
     "youtube": "https://www.youtube.com/@M_nebula_info",
@@ -44547,7 +44559,16 @@
      "nameKo": "노무라주리",
      "photo": "assets/teams/mnebulainfo-m4.webp",
      "xUrl": "https://x.com/Njuri_0w0"
+    },
+    {
+     "name": "五十嵐かいと",
+     "nameKo": "이가라시카이토",
+     "xUrl": "https://x.com/Kaito_Igarash1"
     }
+   ],
+   "aliases": [
+    "野村朱里",
+    "五十嵐かいと"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_M_nebula_info.webp",
@@ -44556,7 +44577,8 @@
     "시로나기키사키나",
     "타케노나이나오",
     "조노치토와",
-    "노무라주리"
+    "노무라주리",
+    "이가라시카이토"
    ]
   },
   {
@@ -54205,7 +54227,7 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": "2026-12-29 라운드10 스캔 — DIALOGUE+ 공식 사이트 MEMBERS https://dialogue-music.jp/members/ (内山悠里菜·稗田寧々·守屋亨香·緒方佑奈·鷹村彩花·宮原颯希·飯塚麻結·村上まなつ = 8명 · ©PONY CANYON) · 스캔 보고서의 '守屋香' 표기는 오타 — 공식 표기 守屋亨香(KYOKA MORIYA)로 정정 · 공식 X @DIALOGUE_staff https://x.com/DIALOGUE_staff · 성우 아티스트 유닛(2019-10-23 데뷔) · PONY CANYON(메이저 레이블) → category major. 사진은 공식 사이트 og:image https://dialogue-music.jp/img/ogp_6.jpg (8명 그룹 사진, 300×300 webp).",
+   "evidence": "2026-12-29 라운드10 스캔 — DIALOGUE+ 공식 사이트 MEMBERS https://dialogue-music.jp/members/ (内山悠里菜·稗田寧々·守屋亨香·緒方佑奈·鷹村彩花·宮原颯希·飯塚麻結·村上まなつ = 8명 · ©PONY CANYON) · 스캔 보고서의 '守屋香' 표기는 오타 — 공식 표기 守屋亨香(KYOKA MORIYA)로 정정 · 공식 X @DIALOGUE_staff https://x.com/DIALOGUE_staff · 성우 아티스트 유닛(2019-10-23 데뷔) · PONY CANYON(메이저 레이블) → category major. 사진은 공식 사이트 og:image https://dialogue-music.jp/img/ogp_6.jpg (8명 그룹 사진, 300×300 webp). · 2026-12-30 라운드14 별칭 승격: '宮原颯希' → DIALOGUE＋ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/dialogue.webp",
    "bio": "PONY CANYON 소속 성우 아티스트 유닛. 2019년 10월 23일 데뷔. 우치야마 유리나·히에다 네네·모리야 쿄카·오가타 유나·타카무라 아야카·미야하라 사츠키·이이즈카 마유·무라카미 마나츠 8인조.",
    "bioJa": "DIALOGUE＋（ダイアローグ プラス）はPONY CANYON所属の声優アーティストユニット。2019年10月23日デビュー。内山悠里菜・稗田寧々・守屋亨香・緒方佑奈・鷹村彩花・宮原颯希・飯塚麻結・村上まなつの8人組。",
@@ -54223,6 +54245,9 @@
     "x": "https://x.com/DIALOGUE_staff",
     "official": "https://dialogue-music.jp/members/"
    },
+   "aliases": [
+    "宮原颯希"
+   ],
    "photoSource": "official_site",
    "photoSourceUrl": "https://dialogue-music.jp/members/",
    "membersKo": [
@@ -79773,9 +79798,9 @@
   {
    "name": "佐藤有紗",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -80291,9 +80316,9 @@
   {
    "name": "夏芽",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -80605,9 +80630,9 @@
   {
    "name": "奈月セナ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -81312,9 +81337,9 @@
   {
    "name": "星波",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -81732,9 +81757,9 @@
   {
    "name": "楠田亜衣奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -82897,9 +82922,9 @@
   {
    "name": "青野紗穂",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -82910,9 +82935,9 @@
   {
    "name": "高島江梨奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -83028,9 +83053,9 @@
   {
    "name": "高本彩花",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -87863,7 +87888,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용.",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/loveone.webp",
    "bio": "STARDUST PROMOTION × 에이벡스 공동 프로젝트의 남녀 혼성 9인조 그룹. 2022년 결성·4월 데뷔. ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA 9명.",
    "bioJa": "ONE LOVE ONE HEART（ワンラブワンハート）はSTARDUST PROMOTIONとavexの合同プロジェクトによる男女混合9人組グループ。2022年結成。ISSHIN AIHARA・AYUMU KYUSHO・KOUEI・HARUMA SASAHARA・RUNO IIZUKA・I-CHI・ANRI SASAKI・MIU FUJISAKI・YUNA YAJIMAの9人組。",
@@ -87882,6 +87907,17 @@
     "official": "https://oneloveoneheart.jp/",
     "x": "https://x.com/LOVEONE_staff"
    },
+   "aliases": [
+    "相原一心",
+    "久昌歩夢",
+    "洸瑛",
+    "笹原遼雅",
+    "飯塚瑠乃",
+    "イーチ",
+    "佐々木杏莉",
+    "藤咲碧羽",
+    "矢嶋由菜"
+   ],
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/LOVEONE_staff",
    "membersKo": [
@@ -89347,7 +89383,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317 · 2026-12-30 라운드14 별칭 승격: '大森靖子' → ZOCX 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/zocx.webp",
    "bioJa": "ZOCXは2018年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「楽曲派」。現在5人で活動中。",
    "base": "東京",
@@ -89407,7 +89443,8 @@
     }
    ],
    "aliases": [
-    "zocx（荼緒あいみ・天國３ゅ姫・千椿真夢)"
+    "zocx（荼緒あいみ・天國３ゅ姫・千椿真夢)",
+    "大森靖子"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile____zocx___.webp",
@@ -92920,7 +92957,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 이름 검색 'ニコニコ♡PRINCESS' → https://idolwatch.jp/group/2408 · idolwatch 프로필 https://idolwatch.jp/group/2408",
+   "evidence": "idolwatch 이름 검색 'ニコニコ♡PRINCESS' → https://idolwatch.jp/group/2408 · idolwatch 프로필 https://idolwatch.jp/group/2408 · 2026-12-30 라운드14 별칭 승격: '月依なのは' → ニコニコ♡PRINCESS 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/princess.webp",
    "bioJa": "ニコニコ♡PRINCESSは東京都を拠点に活動するアイドルグループ。ひとことで言うと「プリンセス笑顔」。現在5人で活動中。",
    "base": "東京",
@@ -92971,6 +93008,9 @@
      "xUrl": "https://x.com/rinpi_chuuu",
      "instagramUrl": "https://www.instagram.com/pipi_ri_pipi"
     }
+   ],
+   "aliases": [
+    "月依なのは"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_nicopuri_staff.webp",
@@ -106913,7 +106953,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317 · 2026-12-30 라운드14 별칭 승격: '大森靖子' → ZOCX 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "aliasOf": "ZOCX",
    "nameKo": "zocx（토오아이미·텐고쿠３유히메·센츠바키마코토유메)"
   },
@@ -107040,7 +107080,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "아카시후우카"
   },
   {
@@ -113020,7 +113061,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "오카와사토나"
   },
   {
@@ -113712,7 +113754,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "쇼토리유우아야노"
   },
   {
@@ -113725,7 +113768,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "쇼토리유우코이"
   },
   {
@@ -115216,7 +115260,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "히출구사야나츠"
   },
   {
@@ -115399,7 +115444,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-772ab1d42d (이벤트 https://idolgenba.com/events/83fc254a-e525-4f8b-9e13-d6a65de68f8f)",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-772ab1d42d (이벤트 https://idolgenba.com/events/83fc254a-e525-4f8b-9e13-d6a65de68f8f) · 2026-12-30 라운드14 별칭 승격: '永井絵梨沙' → 永井絵梨沙(Rhyz Beat) 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/rhyzbeat.webp",
    "bioJa": "永井絵梨沙(Rhyz Beat)は東京都を中心に活動するかわいい・王道系のソロアイドル。",
    "base": "東京",
@@ -115408,6 +115453,9 @@
     "x": "https://x.com/erisabeth",
     "link": "https://lit.link/erisabeth"
    },
+   "aliases": [
+    "永井絵梨沙"
+   ],
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://x.com/erisabeth",
    "nameKo": "나가이에나시사(Rhyz Beat)"
@@ -116449,8 +116497,66 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
-   "nameKo": "부타이조노나노메토루ᝰ✍︎꙳⋆"
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "photo": "assets/teams/t4f160678.webp",
+   "bio": "무대 배우들만 모여 결성한 셀프 프로듀스 아이돌 유닛. 멤버 6명. 2023년 3월 결성.",
+   "bioJa": "舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。",
+   "members": [
+    "小鳥遊彩乃",
+    "藤咲なのは",
+    "あかしふうか",
+    "小鳥遊恋",
+    "樋口沙也夏",
+    "大川里菜"
+   ],
+   "links": {
+    "x": "https://x.com/nanome_0326"
+   },
+   "memberProfiles": [
+    {
+     "name": "小鳥遊彩乃",
+     "xUrl": "https://x.com/okasinako_01"
+    },
+    {
+     "name": "藤咲なのは",
+     "xUrl": "https://x.com/fujisaki_nanoha"
+    },
+    {
+     "name": "あかしふうか",
+     "xUrl": "https://x.com/fuka_akashi_"
+    },
+    {
+     "name": "小鳥遊恋",
+     "xUrl": "https://x.com/koichan1020"
+    },
+    {
+     "name": "樋口沙也夏",
+     "xUrl": "https://x.com/S_Y_summer"
+    },
+    {
+     "name": "大川里菜",
+     "xUrl": "https://x.com/_okawa_rina_"
+    }
+   ],
+   "aliases": [
+    "あかしふうか",
+    "藤咲なのは",
+    "小鳥遊恋",
+    "小鳥遊彩乃",
+    "樋口沙也夏",
+    "大川里菜"
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/nanome_0326",
+   "nameKo": "부타이조노나노메토루ᝰ✍︎꙳⋆",
+   "membersKo": [
+    "쇼토리유우아야노",
+    "후지사키나노하",
+    "아카시후우카",
+    "쇼토리유우코이",
+    "히출구사야나츠",
+    "오카와사토나"
+   ]
   },
   {
    "name": "花ノぷりんせす",
@@ -116731,7 +116837,8 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/nanome_0326 · https://www.teapawt.net/nanome_0326 · https://idol-zukan.com/idol/butaijounonanome-toru/ · 공식 X https://x.com/nanome_0326 · 공식 사진 https://unavatar.io/x/nanome_0326. 舞台女優だけで結成されたセルフプロデュースのアイドルユニット。メンバー6人。2023年3月結成。 공식 X @nanome_0326 바이오에 멤버 6인 핸들 기재 — 전원 무대배우 셀프프로듀스 유닛(2023-03 결성, 藤咲なのは 프로듀서 겸 멤버). idolgenba 그룹 페이지 없음 · idol-zukan 200. · 2026-12-30 라운드14 별칭 승격: 'あかしふうか' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲なのは' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊恋' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '小鳥遊彩乃' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '樋口沙也夏' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '大川里菜' → 舞台上のナノメートルᝰ✍︎꙳⋆ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "舞台上のナノメートルᝰ✍︎꙳⋆",
    "nameKo": "후지사키나노하"
   },
   {
@@ -118604,7 +118711,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-67ff1df7cf (이벤트 https://idolgenba.com/events/6d203b73-c7e6-49df-837d-75e1201517a5) · 2026-12-30 라운드14 별칭 승격: '#ワールドカオス' → 青春リセット 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "青春リセット",
    "nameKo": "#와루도카오스"
   },
   {
@@ -119895,7 +120003,25 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-15821b2948 (200) · 공식 X https://x.com/addictionme2025 · 공식 사진 https://unavatar.io/x/addictionme2025. 東京都を中心に活動するロック・ラウド系のコンセプトアイドルグループ。メンバー3人。 공식 X @addictionme2025 바이오에 멤버 兎姫ちなみ·夢羽みや·鳩場美鈴 3명과 timetr.ee/p/addictionme2025. 2026-07 신멤버 모집 요건 '15歳以上' — 초등학생 없음.",
+   "photo": "assets/teams/addictionme.webp",
+   "bio": "도쿄도를 거점으로 활동하는 록·라우드계 콘셉트 아이돌 그룹. 멤버 3명.",
+   "bioJa": "東京都を中心に活動するロック・ラウド系のコンセプトアイドルグループ。メンバー3人。",
+   "members": [
+    "兎姫ちなみ",
+    "夢羽みや",
+    "鳩場美鈴"
+   ],
+   "links": {
+    "x": "https://x.com/addictionme2025"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/addictionme2025",
+   "membersKo": [
+    "우사기히메치나미",
+    "유메하네미야",
+    "하토바미스즈"
+   ]
   },
   {
    "name": "Ado",
@@ -119912,9 +120038,9 @@
   {
    "name": "Adult family",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120923,7 +121049,19 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-d0531dcf10 (200) · 공식 X https://x.com/BlessOrchestra · 공식 사진 https://unavatar.io/x/BlessOrchestra. 東京都を中心に活動する、バイオリンボーカルのアイドルグループ。 공식 사이트 blessorchestra.com 200 · TuneCore 아티스트 페이지 200 · 공식 사이트 Biography 'Vo&Vn / yoshi' · Eggs '2023년 바이올린보컬 yoshi의 솔로 프로젝트로 시작'(성인) — 초등학생 없음.",
+   "photo": "assets/teams/blessorchestra.webp",
+   "bio": "도쿄도를 거점으로 바이올린 보컬이 이끄는 아이돌 그룹.",
+   "bioJa": "東京都を中心に活動する、バイオリンボーカルのアイドルグループ。",
+   "members": [
+    "yoshi"
+   ],
+   "links": {
+    "x": "https://x.com/BlessOrchestra",
+    "official": "https://www.blessorchestra.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/BlessOrchestra"
   },
   {
    "name": "Blood Orange",
@@ -121728,7 +121866,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "contacts.csv 정확 매칭(팀명 'DaTuRa-ダチュラ-' → _norm_name 'daturaダチュラ') · 2026-12-30 라운드12 별칭 승격: 'DatuRA' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "evidence": "contacts.csv 정확 매칭(팀명 'DaTuRa-ダチュラ-' → _norm_name 'daturaダチュラ') · 2026-12-30 라운드12 별칭 승격: 'DatuRA' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드14 별칭 승격: '下園れいか' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "aliasOf": "DaTuRa-ダチュラ-"
   },
   {
@@ -121801,7 +121939,21 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-17189711e0 (200) · 공식 X https://x.com/Dorothy_L_Happy · 공식 사진 https://unavatar.io/x/Dorothy_L_Happy. 福島県を中心に活動するアイドルユニット。2010年結成。現在のメンバーは1人。 후쿠시마 발 아이돌 그룹(2010 결성, 2024년부터 WASABI 소속) · 공식 X @Dorothy_L_Happy · ja.wikipedia '현재 멤버 栗村風香(2000년생)' 1명 — 초등학생 없음.",
+   "photo": "assets/teams/dorothylittlehappy.webp",
+   "bio": "후쿠시마현을 거점으로 활동하는 아이돌 유닛. 2010년 결성. 현재 멤버 1명.",
+   "bioJa": "福島県を中心に活動するアイドルユニット。2010年結成。現在のメンバーは1人。",
+   "members": [
+    "栗村風香"
+   ],
+   "links": {
+    "x": "https://x.com/Dorothy_L_Happy"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Dorothy_L_Happy",
+   "membersKo": [
+    "쿠리무라후우카"
+   ]
   },
   {
    "name": "Dorothy∞Drop",
@@ -121886,18 +122038,6 @@
    "target_type": "artist",
    "sources": [
     "portal"
-   ],
-   "eventCount": 1,
-   "evidence": ""
-  },
-  {
-   "name": "Drawry.ENDER YEAHHHz",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
    ],
    "eventCount": 1,
    "evidence": ""
@@ -123482,7 +123622,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-d008b38f16 (200) · 공식 X https://x.com/gals__official · 공식 사진 https://unavatar.io/x/gals__official. 東京都を中心に活動するコンセプト系のアイドルグループ。「GALマインド」を掲げるエンパワメントアイドル。 공식 X @gals__official · TuneCore 517805. 멤버 비공개(프로필 미기재). 2021-06 데뷔(GAL 마인드 엠파워먼트 아이돌 · 프로듀서 LUNA) — 2021년 데뷔 이후 활동 멤버, 초등학생 징후 없음.",
+   "photo": "assets/teams/gals.webp",
+   "bio": "도쿄도를 거점으로 활동하는 콘셉트계 아이돌 그룹. 'GAL 마인드'를 내건 엠파워먼트 아이돌.",
+   "bioJa": "東京都を中心に活動するコンセプト系のアイドルグループ。「GALマインド」を掲げるエンパワメントアイドル。",
+   "links": {
+    "x": "https://x.com/gals__official"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/gals__official"
   },
   {
    "name": "GEKIYABA GEKIKAWA GANG",
@@ -125995,7 +126143,21 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-fdb3fa133c (200) · 공식 X https://x.com/Lily_Scale_ · 공식 사진 https://unavatar.io/x/Lily_Scale_. 東京都を中心に活動するアイドルグループ。メンバー1人。 idolgenba 멤버 木内ゆうか 1명(블로그 표기 木内ゆか) · 공식 X @Lily_Scale_ · 2021년 이전부터 활동(元メイビーME) — 초등학생 없음.",
+   "photo": "assets/teams/lilyscall.webp",
+   "bio": "도쿄도를 거점으로 활동하는 아이돌 그룹. 멤버 1명.",
+   "bioJa": "東京都を中心に活動するアイドルグループ。メンバー1人。",
+   "members": [
+    "木内ゆうか"
+   ],
+   "links": {
+    "x": "https://x.com/Lily_Scale_"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Lily_Scale_",
+   "membersKo": [
+    "키우치유우카"
+   ]
   },
   {
    "name": "Lily's Dolls",
@@ -127341,7 +127503,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "idolwatch 이름 검색 'Mikoto' → https://idolwatch.jp/group/55840 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-e0dab30fd6 (이벤트 https://idolgenba.com/events/ee0433ef-61af-46e8-9ef6-531e77444782)",
+   "evidence": "idolwatch 이름 검색 'Mikoto' → https://idolwatch.jp/group/55840 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-e0dab30fd6 (이벤트 https://idolgenba.com/events/ee0433ef-61af-46e8-9ef6-531e77444782) · 2026-12-30 라운드14 별칭 승격: 'Mikoto(アイドル)' → Mikoto 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "photo": "assets/teams/mikoto.webp",
    "bioJa": "Mikotoは2023年結成、東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
    "base": "東京",
@@ -127383,6 +127545,9 @@
      "xUrl": "https://x.com/Mikoto_yukino"
     }
    ],
+   "aliases": [
+    "Mikoto(アイドル)"
+   ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_Mikoto_staff.webp",
    "membersKo": [
@@ -127402,7 +127567,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'Mikoto' → https://idolwatch.jp/group/55840 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-e0dab30fd6 (이벤트 https://idolgenba.com/events/ee0433ef-61af-46e8-9ef6-531e77444782) · 2026-12-30 라운드14 별칭 승격: 'Mikoto(アイドル)' → Mikoto 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "Mikoto",
    "nameKo": "Mikoto(아이돌)"
   },
   {
@@ -131748,9 +131914,9 @@
   {
    "name": "SuiseiNoboAz",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -133257,7 +133423,38 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-ad1c9e6e08 (200) · 공식 X https://x.com/winku_pinks · 공식 사진 https://unavatar.io/x/winku_pinks. 東京都を中心に活動するアイドルグループ。PiNKsプロデュースの社会人アイドル。メンバー9人。 PiNKs 프로듀스 '사회인 아이돌' WinkU(멤버 9인) · 공식 사이트 pinks-dance.com/winku/ 200 — 사회인 멤버, 초등학생 없음.",
+   "photo": "assets/teams/winku.webp",
+   "bio": "도쿄도를 거점으로 활동하는 아이돌 그룹. PiNKs가 프로듀스하는 사회인 아이돌. 멤버 9명.",
+   "bioJa": "東京都を中心に活動するアイドルグループ。PiNKsプロデュースの社会人アイドル。メンバー9人。",
+   "members": [
+    "天音月",
+    "桜乃ゆか",
+    "城崎友子",
+    "白鳥アン",
+    "筒井ありさ",
+    "七瀬美姫",
+    "羽月彩花",
+    "水瀬莉瑚",
+    "夏川らら"
+   ],
+   "links": {
+    "x": "https://x.com/winku_pinks",
+    "official": "https://pinks-dance.com/winku/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/winku_pinks",
+   "membersKo": [
+    "아마네가츠",
+    "사쿠라노유카",
+    "키노사키토모코",
+    "시로토리안",
+    "츠츠이아리사",
+    "시치세비키",
+    "하네가츠아야하나",
+    "미나세리고",
+    "나츠카와라라"
+   ]
   },
   {
    "name": "WurtS",
@@ -133312,9 +133509,9 @@
   {
    "name": "XLAMP",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -134097,9 +134294,9 @@
   {
    "name": "daisansei",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -137031,7 +137228,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-bec5117688 (200) · 공식 X https://x.com/tatemingohan · 공식 사진 https://unavatar.io/x/tatemingohan. 東京都を中心に活動するソロアイドル。 솔로 아이돌 'たてみん'(2023-04-02 旧名 たてみん→あまたてみこ改名) · lit.link/tatemingohan 200. 2027-01-24 첫 원맨.",
+   "photo": "assets/teams/t47d71c9f.webp",
+   "bio": "도쿄도를 거점으로 활동하는 솔로 아이돌.",
+   "bioJa": "東京都を中心に活動するソロアイドル。",
+   "links": {
+    "x": "https://x.com/tatemingohan",
+    "link": "https://lit.link/tatemingohan"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/tatemingohan",
    "nameKo": "아마타테미코"
   },
   {
@@ -138184,8 +138390,27 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "세세라기코마치"
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-4fe0164722 (200) · 공식 X https://x.com/seseragikomachi · 공식 사진 https://unavatar.io/x/seseragikomachi. 福島県郡山市を中心に活動するアイドルグループ。メンバー3人。2014年デビュー。 후쿠시마현 郡山市 거점(WASABI 주식회사) · 공식 사이트 seseragikomachi.com 200. X 바이오 멤버 りづき·ひなの·りな 3명(공식 프로필 생년 りづき 1995년·ひなの 2003년) — 초등학생 없음.",
+   "photo": "assets/teams/tf08ca278.webp",
+   "bio": "후쿠시마현 고리야마시를 거점으로 활동하는 아이돌 그룹. 멤버 3명. 2014년 데뷔.",
+   "bioJa": "福島県郡山市を中心に活動するアイドルグループ。メンバー3人。2014年デビュー。",
+   "members": [
+    "りづき",
+    "ひなの",
+    "りな"
+   ],
+   "links": {
+    "x": "https://x.com/seseragikomachi",
+    "official": "https://seseragikomachi.com/"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/seseragikomachi",
+   "nameKo": "세세라기코마치",
+   "membersKo": [
+    "리즈키",
+    "히나노",
+    "리나"
+   ]
   },
   {
    "name": "せだい",
@@ -138518,9 +138743,9 @@
   {
    "name": "ちゅうえい（流れ星☆）",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -138928,9 +139153,9 @@
   {
    "name": "なめ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -140875,9 +141100,9 @@
   {
    "name": "りょうせい（ミスター大冒険。）",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141901,15 +142126,16 @@
   },
   {
    "name": "イーチ",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "이치"
   },
   {
@@ -142558,7 +142784,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "絶望キネマ",
    "nameKo": "코메이시구레"
   },
   {
@@ -143059,7 +143286,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-f19f8e46ab (200) · 공식 X https://x.com/zkh_yuzuki · 공식 사진 https://unavatar.io/x/zkh_yuzuki. ソロアイドル。大阪を中心に活動。 솔로 아이돌 空町柚希(읽기 そらまちゆずき) · X @zkh_yuzuki. ゼロキョリハーツ 리더를 2026-12-01 졸업 후 ソラマチユズキ 명의로 활동. idolgenba 그룹 페이지 별도.",
+   "photo": "assets/teams/t774f3409.webp",
+   "bio": "솔로 아이돌. 오사카를 거점으로 활동.",
+   "bioJa": "ソロアイドル。大阪を中心に活動。",
+   "links": {
+    "x": "https://x.com/zkh_yuzuki"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/zkh_yuzuki",
    "nameKo": "소라마치유즈키"
   },
   {
@@ -143261,9 +143496,9 @@
   {
    "name": "ドリルパープル",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145568,9 +145803,9 @@
   {
    "name": "七瀬つむぎ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145875,15 +146110,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'DaTuRa-ダチュラ-' → _norm_name 'daturaダチュラ') · 2026-12-30 라운드12 별칭 승격: 'DatuRA' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조). · 2026-12-30 라운드14 별칭 승격: '下園れいか' → DaTuRa-ダチュラ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "DaTuRa-ダチュラ-",
    "nameKo": "시모조노레이카"
   },
   {
    "name": "下野紘",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145956,9 +146192,9 @@
   {
    "name": "中山秀征",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146048,9 +146284,9 @@
   {
    "name": "中村カンナ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146196,15 +146432,16 @@
   },
   {
    "name": "久昌歩夢",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "큐마사아유무"
   },
   {
@@ -146328,7 +146565,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/85503 · 2026-12-30 라운드14 별칭 승격: 五十嵐かいと — X @Kaito_Igarash1 바이오 '#またネ【@M_nebula_info】' 로 瞬きのネビュラ 소속 명기(Eventernote 506632 '五十嵐かいと・野村朱里 合同生誕祭' 주최 瞬きのネビュラ) → members 4→5명·memberProfiles 추가. · 2026-12-30 라운드14 별칭 승격: '野村朱里' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '五十嵐かいと' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "瞬きのネビュラ",
    "nameKo": "고주우아라시카이토"
   },
   {
@@ -146361,9 +146599,9 @@
   {
    "name": "井福一本道（ミスター大冒険。）",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146460,7 +146698,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "絶望キネマ",
    "nameKo": "콘세이유우³"
   },
   {
@@ -146671,23 +146910,24 @@
   },
   {
    "name": "佐々木杏莉",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "사사키안즈리"
   },
   {
    "name": "佐伯伊織(NU-KO)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146807,9 +147047,9 @@
   {
    "name": "佳原萌枝",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146820,9 +147060,9 @@
   {
    "name": "俊龍",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147359,9 +147599,9 @@
   {
    "name": "別府ともひこ（エイトブリッジ）",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147594,9 +147834,9 @@
   {
    "name": "午前0時のWARUAGAKI (木嶋仁美)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148272,9 +148512,9 @@
   {
    "name": "園山ひかり",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148298,9 +148538,9 @@
   {
    "name": "土岐隼一",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148740,7 +148980,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "絶望キネマ",
    "nameKo": "유메쇼쿠이바쿠"
   },
   {
@@ -149055,7 +149296,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/1317 · 2026-12-30 라운드14 별칭 승격: '大森靖子' → ZOCX 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ZOCX",
    "nameKo": "오모리야스시코"
   },
   {
@@ -149087,9 +149329,9 @@
   {
    "name": "大渕野々花",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -149606,9 +149848,9 @@
   {
    "name": "太田彩華",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -149896,7 +150138,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — None. 확인 URL: https://x.com/rio_himeno · https://lit.link/linariaidol · https://www.showroom-live.com/room/profile?room_id=374575 · 공식 X https://x.com/rio_himeno · 공식 사진 https://unavatar.io/x/rio_himeno. 東京都を中心にPRIMAL GLOW所属で活動するソロアイドル。 PRIMAL GLOW 소속 솔로 아이돌('マイペースにソロ活動中') · lit.link/linariaidol 200 · SHOWROOM room 374575 · 2021년부터 활동 — 초등학생 없음.",
+   "photo": "assets/teams/tae3a43b2.webp",
+   "bio": "도쿄도를 거점으로 PRIMAL GLOW 소속으로 활동하는 솔로 아이돌.",
+   "bioJa": "東京都を中心にPRIMAL GLOW所属で活動するソロアイドル。",
+   "links": {
+    "x": "https://x.com/rio_himeno",
+    "link": "https://lit.link/linariaidol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/rio_himeno",
    "nameKo": "히메노리오"
   },
   {
@@ -150193,9 +150444,9 @@
   {
    "name": "宗政ノブヒロ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -150337,15 +150588,16 @@
   },
   {
    "name": "宮原颯希",
-   "gender": null,
-   "category": "underground",
+   "gender": "female",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드10 스캔 — DIALOGUE+ 공식 사이트 MEMBERS https://dialogue-music.jp/members/ (内山悠里菜·稗田寧々·守屋亨香·緒方佑奈·鷹村彩花·宮原颯希·飯塚麻結·村上まなつ = 8명 · ©PONY CANYON) · 스캔 보고서의 '守屋香' 표기는 오타 — 공식 표기 守屋亨香(KYOKA MORIYA)로 정정 · 공식 X @DIALOGUE_staff https://x.com/DIALOGUE_staff · 성우 아티스트 유닛(2019-10-23 데뷔) · PONY CANYON(메이저 레이블) → category major. 사진은 공식 사이트 og:image https://dialogue-music.jp/img/ogp_6.jpg (8명 그룹 사진, 300×300 webp). · 2026-12-30 라운드14 별칭 승격: '宮原颯希' → DIALOGUE＋ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "DIALOGUE＋",
    "nameKo": "미야하라사츠마레"
   },
   {
@@ -151323,9 +151575,9 @@
   {
    "name": "岸本卓也",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151350,9 +151602,9 @@
   {
    "name": "峯田大夢",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151916,9 +152168,9 @@
   {
    "name": "徳光和夫",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -152170,7 +152422,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "絶望キネマ",
    "nameKo": "토미초우"
   },
   {
@@ -152795,9 +153048,9 @@
   {
    "name": "早乙女じょうじ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -153491,7 +153744,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'ニコニコ♡PRINCESS' → https://idolwatch.jp/group/2408 · idolwatch 프로필 https://idolwatch.jp/group/2408 · 2026-12-30 라운드14 별칭 승격: '月依なのは' → ニコニコ♡PRINCESS 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ニコニコ♡PRINCESS",
    "nameKo": "가츠이나노하"
   },
   {
@@ -154037,8 +154291,34 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "혼키노샤우토하킨조메이와쿠토카미히토에"
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-53567f327c (200) · 공식 X https://x.com/Honkishout · 공식 사진 https://unavatar.io/x/Honkishout. 東京都を中心に活動するロック・ラウド系のアイドルユニット。メンバー2人。2026年7月に発足した新生ユニット。 도쿄 록·라우드계 유닛 · X 바이오 멤버 東雲くれあ(@kurea_sinono)·明永凛花(@AkinagaRinka) · 2026-07 개설 신생. 明永凛花 1997년생 확인 — 초등학생 없음.",
+   "photo": "assets/teams/t60bafa51.webp",
+   "bio": "도쿄도를 거점으로 활동하는 록·라우드계 아이돌 유닛. 멤버 2명. 2026년 7월부터 활동하는 신생 유닛.",
+   "bioJa": "東京都を中心に活動するロック・ラウド系のアイドルユニット。メンバー2人。2026年7月に発足した新生ユニット。",
+   "members": [
+    "東雲くれあ",
+    "明永凛花"
+   ],
+   "links": {
+    "x": "https://x.com/Honkishout"
+   },
+   "memberProfiles": [
+    {
+     "name": "東雲くれあ",
+     "xUrl": "https://x.com/kurea_sinono"
+    },
+    {
+     "name": "明永凛花",
+     "xUrl": "https://x.com/AkinagaRinka"
+    }
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/Honkishout",
+   "nameKo": "혼키노샤우토하킨조메이와쿠토카미히토에",
+   "membersKo": [
+    "시노노메쿠레아",
+    "메이에이린하나"
+   ]
   },
   {
    "name": "本田珠由記",
@@ -154272,9 +154552,9 @@
   {
    "name": "松井恵理子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154324,9 +154604,9 @@
   {
    "name": "松岡禎丞",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154432,9 +154712,9 @@
   {
    "name": "松田彩音",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -155555,7 +155835,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-0f1d39cba6 (200) · 공식 X https://x.com/ayano_takeoka97 · 공식 사진 https://unavatar.io/x/ayano_takeoka97. 東京都を中心に活動するソロアイドル。シンガーソングライターとしても活動。 도쿄 솔로 아이돌 · 싱어송라이터(徳島県出身) · Instagram ayano_takeoka_97. 2020년 1st 싱글 발표 — 초등학생 없음.",
+   "photo": "assets/teams/tf43d3a29.webp",
+   "bio": "도쿄도를 거점으로 활동하는 솔로 아이돌. 싱어송라이터로도 활동.",
+   "bioJa": "東京都を中心に活動するソロアイドル。シンガーソングライターとしても活動。",
+   "links": {
+    "x": "https://x.com/ayano_takeoka97"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/ayano_takeoka97",
    "nameKo": "타케오카아야노"
   },
   {
@@ -155792,7 +156080,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-772ab1d42d (이벤트 https://idolgenba.com/events/83fc254a-e525-4f8b-9e13-d6a65de68f8f) · 2026-12-30 라운드14 별칭 승격: '永井絵梨沙' → 永井絵梨沙(Rhyz Beat) 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "永井絵梨沙(Rhyz Beat)",
    "nameKo": "나가이에나시사"
   },
   {
@@ -156139,9 +156428,9 @@
   {
    "name": "波多野翔",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156190,15 +156479,16 @@
   },
   {
    "name": "洸瑛",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "코에이"
   },
   {
@@ -156390,9 +156680,9 @@
   {
    "name": "涼本あきほ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156548,9 +156838,9 @@
   {
    "name": "湯浅順司",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156908,9 +157198,9 @@
   {
    "name": "照井悠希",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156948,9 +157238,9 @@
   {
    "name": "片山智勝（スパイシーガーリック）",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157072,7 +157362,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-e9060cdb29 (200) · 공식 X https://x.com/tamakirink · 공식 사진 https://unavatar.io/x/tamakirink. ソロで活動し、アイドル兼VTuberグループのメンバーとしても活動するアイドル。 솔로 + 아이돌 겸 VTuber 그룹 멤버 · 공식 숍 rinkshop.thebase.in/about 200(2027-04-03 원맨·생탄) · 2017년부터 활동 — 초등학생 없음.",
+   "photo": "assets/teams/t2a96dfc4.webp",
+   "bio": "솔로로 활동하며 아이돌 겸 버튜버 그룹 멤버로도 활동하는 아이돌.",
+   "bioJa": "ソロで活動し、アイドル兼VTuberグループのメンバーとしても活動するアイドル。",
+   "links": {
+    "x": "https://x.com/tamakirink"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/tamakirink",
    "nameKo": "타마키린큐"
   },
   {
@@ -157870,15 +158168,16 @@
   },
   {
    "name": "相原一心",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "아이하라잇신"
   },
   {
@@ -157905,7 +158204,16 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-db578bd92c (200) · 공식 X https://x.com/aizawa_hitomi0 · 공식 사진 https://unavatar.io/x/aizawa_hitomi0. 東京都を中心に活動するセルフプロデュースのソロアイドル。2024年6月30日デビュー。 셀프프로듀스 솔로 아이돌(2024-06-30 데뷔) · SHOWROOM room 354262 · lit.link/AizawaHitomi 200 · 2019년부터 아이돌 활동(1997년생) — 초등학생 없음.",
+   "photo": "assets/teams/t31a1e7aa.webp",
+   "bio": "도쿄도를 거점으로 활동하는 셀프 프로듀스 솔로 아이돌. 2024년 6월 30일 데뷔.",
+   "bioJa": "東京都を中心に活動するセルフプロデュースのソロアイドル。2024年6月30日デビュー。",
+   "links": {
+    "x": "https://x.com/aizawa_hitomi0",
+    "link": "https://lit.link/AizawaHitomi"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/aizawa_hitomi0",
    "nameKo": "아이자와히토미"
   },
   {
@@ -158043,15 +158351,16 @@
   },
   {
    "name": "矢嶋由菜",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "야지마유나"
   },
   {
@@ -158243,9 +158552,9 @@
   {
    "name": "社本悠",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158599,7 +158908,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-30 라운드14 스캔 — idolgenba 그룹 페이지 https://idolgenba.com/groups/g-cd5256cd0d (200) · 공식 X https://x.com/mikupon_idol · 공식 사진 https://unavatar.io/x/mikupon_idol. 東京都を中心に活動するセルフプロデュースのソロアイドル。 셀프프로듀스 솔로 아이돌 · X @mikupon_idol · TikTok @mikupon_idol 바이오 'セルフプロデュースソロアイドル'. 2023년 프로필에서 성인(22세) 확인 — 초등학생 없음.",
+   "photo": "assets/teams/t2022c7cf.webp",
+   "bio": "도쿄도를 거점으로 활동하는 셀프 프로듀스 솔로 아이돌.",
+   "bioJa": "東京都を中心に活動するセルフプロデュースのソロアイドル。",
+   "links": {
+    "x": "https://x.com/mikupon_idol"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/mikupon_idol",
    "nameKo": "아키즈키미쿠"
   },
   {
@@ -158631,9 +158948,9 @@
   {
    "name": "種田梨沙",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158832,23 +159149,24 @@
   },
   {
    "name": "笹原遼雅",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "사사하라료마사"
   },
   {
    "name": "篠原侑",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -159100,9 +159418,9 @@
   {
    "name": "結川あさき",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -159899,7 +160217,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 '絶望キネマ' → _norm_name '絶望キネマ') · 2026-12-30 라운드14 별칭 승격: '悼ミ弔' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '今世イ憂³' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'コ鳴しぐれ' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '蔡厄ノ髑' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '夢喰イ獏' → 絶望キネマ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "絶望キネマ",
    "nameKo": "사이야쿠노도쿠"
   },
   {
@@ -160039,15 +160358,16 @@
   },
   {
    "name": "藤咲碧羽",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "후지사키헤키하네"
   },
   {
@@ -160756,7 +161076,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/85503 · 2026-12-30 라운드14 별칭 승격: 五十嵐かいと — X @Kaito_Igarash1 바이오 '#またネ【@M_nebula_info】' 로 瞬きのネビュラ 소속 명기(Eventernote 506632 '五十嵐かいと・野村朱里 合同生誕祭' 주최 瞬きのネビュラ) → members 4→5명·memberProfiles 추가. · 2026-12-30 라운드14 별칭 승격: '野村朱里' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '五十嵐かいと' → 瞬きのネビュラ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "瞬きのネビュラ",
    "nameKo": "노무라주리"
   },
   {
@@ -160881,9 +161202,9 @@
   {
    "name": "鈴木愛奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -160894,9 +161215,9 @@
   {
    "name": "鈴木愛理",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161027,9 +161348,9 @@
   {
    "name": "長月あおい",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161381,10 +161702,13 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-67ff1df7cf (이벤트 https://idolgenba.com/events/6d203b73-c7e6-49df-837d-75e1201517a5)",
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-67ff1df7cf (이벤트 https://idolgenba.com/events/6d203b73-c7e6-49df-837d-75e1201517a5) · 2026-12-30 라운드14 별칭 승격: '#ワールドカオス' → 青春リセット 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
    "bioJa": "青春リセットは東京都を中心に活動するアイドルグループ。",
    "base": "東京",
    "baseKo": "도쿄",
+   "aliases": [
+    "#ワールドカオス"
+   ],
    "nameKo": "세이슌리섿토"
   },
   {
@@ -161540,7 +161864,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'あいどっぐる' → https://idolwatch.jp/group/96952 · idolwatch 프로필 https://idolwatch.jp/group/96952 · 2026-12-30 라운드14 별칭 승격: '風音七彩' → あいどっぐる 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "あいどっぐる",
    "nameKo": "카자오토시치사이"
   },
   {
@@ -161593,15 +161918,16 @@
   },
   {
    "name": "飯塚瑠乃",
-   "gender": null,
-   "category": "underground",
+   "gender": "mixed",
+   "category": "major",
    "genres": [],
    "target_type": "idol",
    "sources": [
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://oneloveoneheart.jp/ (200) PROFILE 9명(ISSHIN AIHARA·AYUMU KYUSHO·KOUEI·HARUMA SASAHARA·RUNO IIZUKA·I-CHI·ANRI SASAKI·MIU FUJISAKI·YUNA YAJIMA) · 공식 X @LOVEONE_staff https://x.com/LOVEONE_staff · Wikipedia「ONE LOVE ONE HEART」男女混合9人組(男性4・女性5) · STARDUST×avex 合同プロジェクト・avex trax → category major · 第10回 ももいろ歌合戦 오프닝·엔딩 액트 출연. 사진은 공식 X 프로필 이미지(그룹 로고, 300×300 webp) — 사이트 og(1200×630 가로 로고)는 정방형 크롭에서 글자가 잘려 아바타 사용. · 2026-12-30 라운드14 별칭 승격: '相原一心' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '久昌歩夢' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '洸瑛' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '笹原遼雅' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '飯塚瑠乃' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: 'イーチ' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '佐々木杏莉' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '藤咲碧羽' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조). · 2026-12-30 라운드14 별칭 승격: '矢嶋由菜' → ONE LOVE ONE HEART 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드14 스캔 별칭 high(표기 변형·멤버명(그룹명) 대조).",
+   "aliasOf": "ONE LOVE ONE HEART",
    "nameKo": "메시츠카루노"
   },
   {
@@ -161620,9 +161946,9 @@
   {
    "name": "飯島直子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161726,9 +162052,9 @@
   {
    "name": "高柳知葉",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161793,9 +162119,9 @@
   {
    "name": "高野麻里佳",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161833,9 +162159,9 @@
   {
    "name": "髙橋ミナミ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],

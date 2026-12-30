@@ -65,7 +65,7 @@ NEW6 = {
     "DIALOGUE＋": {
         "photo": "assets/teams/dialogue.webp", "category": "major", "gender": "female",
         "members": ["内山悠里菜", "稗田寧々", "守屋亨香", "緒方佑奈", "鷹村彩花", "宮原颯希", "飯塚麻結", "村上まなつ"],
-        "aliases": [],
+        "aliases": ["宮原颯希"],
         "links": {"x": "https://x.com/DIALOGUE_staff", "official": "https://dialogue-music.jp/members/"},
     },
     "ACEes": {

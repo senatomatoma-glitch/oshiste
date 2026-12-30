@@ -459,7 +459,7 @@ class Round12CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = tby[NORM(name)]
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        self.assertEqual(len(self.prof_doc["teams"]), 2324)
+        self.assertEqual(len(self.prof_doc["teams"]), 2340)
 
     def test_round11_and_ranking_preserved(self):
         # 라운드11 신규 프로필·유키 EBiDAN NEXT 안전 플래그 보존
@@ -472,7 +472,7 @@ class Round12CoverageTests(unittest.TestCase):
         # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) → #114278/#114357 정리로 7,000명 · 1,391팀
         self.assertEqual(self.mf["counts"]["members"], 7000)
         self.assertEqual(self.mf["counts"]["teams"], 1391)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                                  "teamsMajor": 58, "teamsUnderground": 1333})
         # 과거 랭킹 스냅샷(2026-12-28)과 새 스냅샷(2026-12-30) 모두 보존

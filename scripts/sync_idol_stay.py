@@ -614,6 +614,48 @@ TEAM_ALIASES.update({
     "Rintan(おやまLove it♡)": "おやまLove it♡",
     "こっちゃん&あーちゃん(おやまLove it♡)": "おやまLove it♡",
 })
+# 2026-12-30 라운드14 스캔 — 별칭 high 32건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · ONE LOVE ONE HEART 멤버 로마자 1:1 대응 9(相原一心·久昌歩夢·洸瑛·笹原遼雅·飯塚瑠乃·イーチ·佐々木杏莉·藤咲碧羽·矢嶋由菜).
+#  · 絶望キネマ 멤버 5(悼ミ弔·今世イ憂³·コ鳴しぐれ·蔡厄ノ髑·夢喰イ獏) · 瞬きのネビュラ 2(野村朱里·五十嵐かいと — 프로필 members 에 五十嵐かいと 추가).
+#  · 舞台上のナノメートル 멤버 6(あかしふうか·藤咲なのは·小鳥遊恋·小鳥遊彩乃·樋口沙也夏·大川里菜 → 같은 라운드 신규 프로필 ③ 선행 등록 후 연결).
+#  · 단건 8: 月依なのは→ニコニコ♡PRINCESS · 風音七彩→あいどっぐる · 宮原颯希→DIALOGUE＋ · 永井絵梨沙→永井絵梨沙(Rhyz Beat) ·
+#            下園れいか→DaTuRa-ダチュラ- · Mikoto(アイドル)→Mikoto · #ワールドカオス→青春リセット · 大森靖子→ZOCX.
+#  · 정리용 2(커버리지 기여 0 · canon 프로필 아직 없음): 午前0時のWARUAGAKI (木嶋仁美)→木嶋仁美/午前0時のWARUAGAKI(같은 프로젝트 기존 artist 행 ·
+#    이 아이돌 행 자체도 ROUND14_ARTIST_DUP_ALIAS 로 artist 정리) · ひめ(めり〜めろん)→めり〜めろん(모체는 로리타 메이드카페 · 데이터셋에 없음).
+TEAM_ALIASES.update({
+    "相原一心": "ONE LOVE ONE HEART",
+    "久昌歩夢": "ONE LOVE ONE HEART",
+    "洸瑛": "ONE LOVE ONE HEART",
+    "笹原遼雅": "ONE LOVE ONE HEART",
+    "飯塚瑠乃": "ONE LOVE ONE HEART",
+    "イーチ": "ONE LOVE ONE HEART",
+    "佐々木杏莉": "ONE LOVE ONE HEART",
+    "藤咲碧羽": "ONE LOVE ONE HEART",
+    "矢嶋由菜": "ONE LOVE ONE HEART",
+    "悼ミ弔": "絶望キネマ",
+    "今世イ憂³": "絶望キネマ",
+    "コ鳴しぐれ": "絶望キネマ",
+    "蔡厄ノ髑": "絶望キネマ",
+    "夢喰イ獏": "絶望キネマ",
+    "野村朱里": "瞬きのネビュラ",
+    "五十嵐かいと": "瞬きのネビュラ",
+    "あかしふうか": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "藤咲なのは": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "小鳥遊恋": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "小鳥遊彩乃": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "樋口沙也夏": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "大川里菜": "舞台上のナノメートルᝰ✍︎꙳⋆",
+    "月依なのは": "ニコニコ♡PRINCESS",
+    "風音七彩": "あいどっぐる",
+    "宮原颯希": "DIALOGUE＋",
+    "永井絵梨沙": "永井絵梨沙(Rhyz Beat)",
+    "下園れいか": "DaTuRa-ダチュラ-",
+    "Mikoto(アイドル)": "Mikoto",
+    "#ワールドカオス": "青春リセット",
+    "午前0時のWARUAGAKI (木嶋仁美)": "木嶋仁美/午前0時のWARUAGAKI",
+    "ひめ(めり〜めろん)": "めり〜めろん",
+    "大森靖子": "ZOCX",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5815,6 +5857,27 @@ ROUND13_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND13_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND13_NON_IDOL_ARTIST})
+# 2026-12-30 라운드14 스캔 — 11:00 자동 싱크(8f2f105)로 포털 라인업에서 새로 들어온 신규 118팀 중 비아이돌 확정 high 53팀(7클러스터) → artist.
+#  내역: 音泉祭り2027東京 성우 개인 22 · 舞台『ロックは淑女の嗜みでして』 무대배우 8 · 『ちゅうえい王国24』 개그맨 6 ·
+#        第５９回年忘れにっぽんの歌 TV 진행자 3 · 高柳知葉のともちゃんち vol.2 성우 2 · 俊龍K(カ・ラ・オ・ケ) 음악 관계자 6 ·
+#        공식 사이트·X·TuneCore 확인 음악 아티스트·밴드 6(SuiseiNoboAz · XLAMP · ドリルパープル · Adult family · 鈴木愛理 · daisansei).
+#  공식 사이트·이벤트 페이지·Eventernote·LivePocket·TIGET 200 확인 기준 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  실제 아이돌 오분류 0 · medium 5 · hold 1(川本紗矢) 은 제외(억지 분류 금지). artist+underground 금지 가드 준수(category 도 artist).
+#  · 鈴木愛理(元℃-ute · 현 솔로 아티스트)만 근거상 경계선이나 아티스트 명의 공식 사이트(airisuzuki-officialweb.com 200) → artist 확정.
+#  · 大森靖子 는 랭킹 ZOCX 멤버명과 겹쳐 비아이돌이 아닌 별칭→ZOCX 로 처리(이 목록에 없다).
+ROUND14_NON_IDOL_ARTIST = (
+    "七瀬つむぎ", "下野紘", "中村カンナ", "佐伯伊織(NU-KO)", "佳原萌枝", "土岐隼一", "大渕野々花", "岸本卓也", "峯田大夢", "早乙女じょうじ", "松井恵理子", "松岡禎丞", "松田彩音", "波多野翔", "涼本あきほ", "照井悠希",
+    "種田梨沙", "篠原侑", "結川あさき", "鈴木愛奈", "長月あおい", "高野麻里佳", "青野紗穂", "夏芽", "奈月セナ", "高本彩花", "星波", "高島江梨奈", "佐藤有紗", "楠田亜衣奈", "ちゅうえい（流れ星☆）",
+    "片山智勝（スパイシーガーリック）", "井福一本道（ミスター大冒険。）", "りょうせい（ミスター大冒険。）", "なめ", "別府ともひこ（エイトブリッジ）", "中山秀征", "徳光和夫", "飯島直子", "高柳知葉", "髙橋ミナミ", "俊龍", "宗政ノブヒロ",
+    "社本悠", "園山ひかり", "太田彩華", "湯浅順司", "SuiseiNoboAz", "XLAMP", "ドリルパープル", "Adult family", "鈴木愛理", "daisansei",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_NON_IDOL_ARTIST})
+# 2026-12-30 라운드14 스캔 — artist 행 중복 1: 午前0時のWARUAGAKI (木嶋仁美) 는 기존 artist 행 木嶋仁美/午前0時のWARUAGAKI 와
+#  같은 록 프로젝트(공식 X @Hitomi_Kijima 'Vo. 木嶋仁美によるロックプロジェクト'). 아이돌 행으로 남지 않도록 target_type·category artist 로 정리.
+ROUND14_ARTIST_DUP_ALIAS = ("午前0時のWARUAGAKI (木嶋仁美)",)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_ARTIST_DUP_ALIAS})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_ARTIST_DUP_ALIAS})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -5893,6 +5956,12 @@ PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム",
                            + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
                            + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
                            + ROUND12_NEW_PROFILE_TEAMS + ROUND13_NEW_PROFILE_TEAMS)
+# 2026-12-30 라운드14 — 신규 프로필 high 16팀은 전원 공연 일정이 있어 팀 행이 만들어진다(프로필 전용 폴백 불필요 · 빈 튜플).
+ROUND14_NEW_PROFILE_TEAMS = ()
+PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
+                           + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
+                           + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
+                           + ROUND12_NEW_PROFILE_TEAMS + ROUND13_NEW_PROFILE_TEAMS + ROUND14_NEW_PROFILE_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
@@ -6028,7 +6097,13 @@ ROUND13_NON_TEAM_JUNK = frozenset({
     "AMASATGE",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND13_NON_TEAM_JUNK
-
+# 2026-12-30 라운드14 스캔 — 정크 안전 제거 1건(라인업 표기 두 팀이 공백 없이 붙어 한 행으로 파싱된 조각).
+#  · Drawry.ENDER YEAHHHz = 'Drawry.' + 'ENDER YEAHHHz' — 두 팀 모두 프로필 보유·커버 완료 상태.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다. メンバー募集卍(…) 는 보류 유지(이 목록에 넣지 않는다).
+ROUND14_NON_TEAM_JUNK = frozenset({
+    "Drawry.ENDER YEAHHHz",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND14_NON_TEAM_JUNK
 
 def is_placeholder_team_name(name: str) -> bool:
     """출연진 표기가 팀 이름이 아닌 안내문·빈칸·행사명·역할 주석이면 True (팀 DB·출연진 칩에 넣지 않는다)."""
