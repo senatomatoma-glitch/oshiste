@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-30T17:56:03+09:00",
+ "updatedAt": "2026-12-30T18:41:37+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -7284,7 +7284,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-30T17:56:03+09:00",
+   "fetchedAt": "2026-12-30T18:41:37+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17527,7 +17527,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-30T17:56:03+09:00",
+   "fetchedAt": "2026-12-30T18:41:37+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -56903,6 +56903,97 @@
      "priceJpy": 2000
     }
    ]
+  },
+  "https://ticketdive.com/event/spkv_0119ex": {
+   "fetchedAt": "2026-12-30T18:41:37+09:00",
+   "saleStart": "2027-01-12",
+   "saleStartEarliest": "2027-01-05T20:00+09:00",
+   "saleEnd": "2027-01-18T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "抽選販売",
+     "labelKo": "추첨 판매",
+     "kind": "lottery",
+     "start": "2027-01-05T20:00+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "lottery",
+     "stageIds": [
+      "p031Gn3IyTfGYpEjQ80v"
+     ]
+    },
+    {
+     "labelJa": "先着販売",
+     "labelKo": "선착 판매",
+     "kind": "first",
+     "start": "2027-01-12T10:00+09:00",
+     "end": "2027-01-18T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "p031Gn3IyTfGYpEjQ80v"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "p031Gn3IyTfGYpEjQ80v",
+     "date": "2027-01-19",
+     "name": "渋谷スターラウンジ",
+     "open": "2027-01-19T09:00:00.000Z",
+     "start": "2027-01-19T09:30:00.000Z",
+     "venue": "渋谷スターラウンジ"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥0",
+   "walkInNoteKo": "당일권 ¥0",
+   "price": "¥3,500",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/TogetherVol3": {
+   "fetchedAt": "2026-12-30T18:41:37+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-30T12:00+09:00",
+   "saleEnd": "2027-02-05T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T12:00+09:00",
+     "end": "2027-02-05T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "F5fPW2kqPiNLUymHTZrl"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "F5fPW2kqPiNLUymHTZrl",
+     "date": "2027-02-06",
+     "name": "新宿Zirco Tokyo",
+     "open": "2027-02-06T05:10:00.000Z",
+     "start": "2027-02-06T05:40:00.000Z",
+     "venue": "新宿Zirco Tokyo"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥4,000",
+   "walkInNoteKo": "당일권 ¥4,000",
+   "price": "¥3,500",
+   "priceAware": true,
+   "goodsPrices": []
   }
  }
 }

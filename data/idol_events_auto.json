@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T14:40:13+09:00",
+ "generatedAt": "2026-12-30T18:41:37+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -145,19 +145,19 @@
   "pages_ok": 103,
   "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 876,
-  "kept": 324,
+  "entries": 884,
+  "kept": 332,
   "dropped_past": 517,
   "dropped_curated": 3,
   "dropped_same": 13,
   "dropped_non_idol_band": 32,
-  "detail_cached": 129,
-  "detail_fetched": 15,
+  "detail_cached": 135,
+  "detail_fetched": 12,
   "detail_failed": 0,
-  "keyword_filtered": 385,
+  "keyword_filtered": 389,
   "skipped": [],
   "errors": [
-   "grit 2027-02 URLError"
+   "marz 2027-04 URLError"
   ]
  },
  "events": [
@@ -260,7 +260,7 @@
     "妖狐繚乱(BAND SET)",
     "ネテルダイヤ(BAND SET)",
     "マイフェアガ→ル(BAND SET)",
-    "あま神まりあ(BAND SET)"
+    "あま神まりあ"
    ],
    "openTime": "11:30",
    "startTime": "12:00",
@@ -2512,9 +2512,25 @@
    "startTime": "11:30",
    "timeText": "",
    "price": "前売：￥2500 当日：￥3000 （1D別）",
-   "ticketLinks": [],
+   "ticketLinks": [
+    {
+     "label": "TIGET",
+     "url": "https://tiget.net/events/546003"
+    }
+   ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSales": [
+    {
+     "labelJa": "チケット販売",
+     "labelKo": "티켓 판매",
+     "kind": "general",
+     "start": "2026-12-09T03:26+09:00",
+     "end": "",
+     "status": ""
+    }
+   ],
+   "ticketSaleStart": "2026-12-09",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3000",
    "walkInNoteKo": "당일권 ¥3000",
@@ -2994,7 +3010,7 @@
     "惑星通信社",
     "anew",
     "bibibibi",
-    "ug",
+    "ug/y",
     "XOXO EXTREME"
    ],
    "openTime": "11:00",
@@ -3007,13 +3023,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground",
-     "artist"
+     "underground"
     ],
     "genres": [],
     "targets": [
-     "idol",
-     "artist"
+     "idol"
     ]
    }
   },
@@ -4011,6 +4025,77 @@
    }
   },
   {
+   "id": "auto-zirco-57970",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "zirco",
+   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/57970",
+   "artist": "2027/1/4(月) 『新春！Girls on the cute』 @ZircoTokyo",
+   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
+   "venue": "신주쿠 Zirco Tokyo",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "dateLabel": "2027.1.4(월)",
+   "time": "OPEN 15:30 / START 15:50",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-04",
+    "checkout": "2027-01-05",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "2027/1/4(月) 『新春！girls on the cute』 @zircotokyo 신주쿠 zirco tokyo 신주쿠 tokyo 2027-01-04 melodys high 踊れ！神風 my starry diary the euphoria hiraeth.tokyo 終幕劇場 moment collection プエラの絶対値 ＆cute littlesignal kimitrial halo pallete ヒトノユメ ミヤコワスレ million heaven",
+   "venueJa": "新宿Zirco Tokyo",
+   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
+   "venueQuery": "新宿Zirco Tokyo",
+   "lineup": [
+    "Melodys High",
+    "踊れ！神風",
+    "My Starry Diary",
+    "THE EUPHORIA",
+    "HIRAETH.Tokyo",
+    "終幕劇場",
+    "MOMENT COLLECTION",
+    "プエラの絶対値",
+    "＆CUTE",
+    "LittleSignal",
+    "KimiTrial",
+    "HALO PALLETE",
+    "ヒトノユメ",
+    "ミヤコワスレ",
+    "MILLION HEAVEN"
+   ],
+   "openTime": "15:30",
+   "startTime": "15:50",
+   "timeText": "",
+   "price": "前方4,000円/一般2,000円/当日＋500円 (1Drink代金￥700別途必要)",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "teamAttrs": {
+    "genders": [
+     "female"
+    ],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-beyond-53139",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -4673,6 +4758,89 @@
    ],
    "ticketSaleStart": "2026-12-20",
    "walkIn": "unknown",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-zirco-50063",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "zirco",
+   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/50063",
+   "artist": "PLUMLIVE #136 -新年1発目あけおめライブ-",
+   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
+   "venue": "신주쿠 Zirco Tokyo",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "dateLabel": "2027.1.5(화)",
+   "time": "OPEN 10:20 / START 10:40",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-05",
+    "checkout": "2027-01-06",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "plumlive #136 -新年1発目あけおめライブ- 신주쿠 zirco tokyo 신주쿠 tokyo 2027-01-05 unbs(アンビス) atarayo unitia kimitrial union fleur noréve babbly bubbly 幻色シアター remic mi'line hearts love 9 love wonder channel re:♡【りらいく】 pediophobia sepiacode moon rabbits the euphoria リルリボン brainbeat 蓋然性オルトイズム tears-ティアーズ- claire♡dolls sistersあにま 『tryvii』 -黎明リフレイン- remi belle 来未あい flapstar もう一度恋しませんか？ ラストレイ hero charm un:roqk",
+   "venueJa": "新宿Zirco Tokyo",
+   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
+   "venueQuery": "新宿Zirco Tokyo",
+   "lineup": [
+    "UNBS(アンビス)",
+    "ATARAYO",
+    "UniTia",
+    "KimiTrial",
+    "UNION FLEUR",
+    "NORÉVE",
+    "BABBLY BUBBLY",
+    "幻色シアター",
+    "REMIC",
+    "Mi'Line Hearts",
+    "LOVE 9 LOVE",
+    "wonder channel",
+    "Re:♡【りらいく】",
+    "PEDIOPHOBIA",
+    "Sepiacode",
+    "MOON RABBiTS",
+    "THE EUPHORIA",
+    "リルリボン",
+    "BrainBeat",
+    "蓋然性オルトイズム",
+    "TEARS-ティアーズ-",
+    "Claire♡Dolls",
+    "Sistersあにま",
+    "『TryVII』",
+    "-黎明リフレイン-",
+    "Remi Belle",
+    "来未あい",
+    "FLAPSTAR",
+    "もう一度恋しませんか？",
+    "ラストレイ",
+    "HERO CHARM",
+    "UN:ROQK"
+   ],
+   "openTime": "10:20",
+   "startTime": "10:40",
+   "timeText": "",
+   "price": "前方チケット￥4,000/ 一般チケット¥2,500- (1Drink代金￥700別途必要)",
+   "ticketLinks": [],
+   "goodsPrices": [],
+   "detailParsed": true,
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -6733,13 +6901,13 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground",
-     "artist"
+     "artist",
+     "underground"
     ],
     "genres": [],
     "targets": [
-     "idol",
-     "artist"
+     "artist",
+     "idol"
     ]
    }
   },
@@ -7080,7 +7248,7 @@
    "lineup": [
     "アゴノス",
     "モノノケノノモ",
-    "ハヤシケイ(BAND SET)",
+    "ハヤシケイ",
     "KNOTS BAND",
     "あらいやかしこ"
    ],
@@ -10005,7 +10173,7 @@
    "search": "me'lock stock pre.『memory-faded.』 아메리카무라 beyond 아메무라 osaka 2027-01-13 me'lock stock goo goo goo (o.a)",
    "lineup": [
     "Me'lock Stock",
-    "Goo Goo Goo (O.A)"
+    "Goo Goo Goo"
    ],
    "openTime": "18:30",
    "startTime": "19:00",
@@ -10391,11 +10559,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -11083,11 +11251,13 @@
      "female"
     ],
     "categories": [
-     "underground"
+     "underground",
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "idol",
+     "artist"
     ]
    }
   },
@@ -13216,8 +13386,8 @@
      "url": "https://livepocket.jp/e/selene0119"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSales": [
     {
      "labelJa": "先着販売受付",
@@ -13242,6 +13412,86 @@
     "genres": [],
     "targets": [
      "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-starlounge-25884",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "starlounge",
+   "detailUrl": "https://starlounge.jp/2027/01/page/2/",
+   "artist": "暴年会ONEMAN TOUR EXTRA STAGE",
+   "tour": "시부야 Star Lounge 공식 스케줄",
+   "venue": "시부야 Star Lounge",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "dateLabel": "2027.1.19(화)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-19",
+    "checkout": "2027-01-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "暴年会oneman tour extra stage 시부야 star lounge 시부야 tokyo 2027-01-19 superknova",
+   "venueJa": "渋谷Star Lounge",
+   "tourJa": "渋谷Star Lounge 公式スケジュール",
+   "venueQuery": "渋谷Star Lounge",
+   "lineup": [
+    "SUPERKNOVA"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "前売¥3,500-当日¥0 ※各D代別",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/spkv_0119ex"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSaleStart": "2027-01-12",
+   "ticketSales": [
+    {
+     "labelJa": "抽選販売",
+     "labelKo": "추첨 판매",
+     "kind": "lottery",
+     "start": "2027-01-05T20:00+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "先着販売",
+     "labelKo": "선착 판매",
+     "kind": "first",
+     "start": "2027-01-12T10:00+09:00",
+     "end": "2027-01-18T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-18T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥0",
+   "walkInNoteKo": "당일권 ¥0",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "artist"
     ]
    }
   },
@@ -13482,8 +13732,8 @@
      "url": "https://ticketdive.com/event/ayane-birthday2027"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-12-23",
    "ticketSales": [
     {
@@ -13737,8 +13987,8 @@
      "url": "https://livepocket.jp/e/cutalche_last_sweet_party"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSales": [
     {
      "labelJa": "先着 一般販売",
@@ -14889,8 +15139,8 @@
      "url": "https://tiget.net/events/547452"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
@@ -15367,8 +15617,8 @@
      "url": "https://ticketdive.com/event/varianoise_makesomenoise"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-11-01",
    "ticketSales": [
     {
@@ -15668,6 +15918,86 @@
    }
   },
   {
+   "id": "auto-starlounge-25886",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "starlounge",
+   "detailUrl": "https://starlounge.jp/2027/01/page/2/",
+   "artist": "2027年定期公演『月刊超新星』 成人式編",
+   "tour": "시부야 Star Lounge 공식 스케줄",
+   "venue": "시부야 Star Lounge",
+   "start": "2027-01-26",
+   "end": "2027-01-26",
+   "dateLabel": "2027.1.26(화)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-26",
+    "checkout": "2027-01-27",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "2027年定期公演『月刊超新星』 成人式編 시부야 star lounge 시부야 tokyo 2027-01-26 superknova",
+   "venueJa": "渋谷Star Lounge",
+   "tourJa": "渋谷Star Lounge 公式スケジュール",
+   "venueQuery": "渋谷Star Lounge",
+   "lineup": [
+    "SUPERKNOVA"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "前売¥4,000 / 当日 ¥0 (共に１ドリンク￥700別)",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/gekkan_2027_1"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSaleStart": "2027-01-12",
+   "ticketSales": [
+    {
+     "labelJa": "1月抽選",
+     "labelKo": "1월 추첨",
+     "kind": "lottery",
+     "start": "2027-01-05T20:00+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "1月先着",
+     "labelKo": "1월 선착",
+     "kind": "first",
+     "start": "2027-01-12T11:00+09:00",
+     "end": "2027-01-25T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-25T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥0",
+   "walkInNoteKo": "당일권 ¥0",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "artist"
+    ]
+   }
+  },
+  {
    "id": "auto-clubdrop-58615",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -15697,7 +16027,7 @@
    "search": "存在声明 아메리카무라 drop 아메무라 osaka 2027-01-27 es-trus 大石裕太郎(band set) ash frast machinearhythm",
    "lineup": [
     "ES-TRUS",
-    "大石裕太郎(BAND SET)",
+    "大石裕太郎",
     "ASH FRAST",
     "Machinearhythm"
    ],
@@ -17417,8 +17747,8 @@
      "url": "https://ticketdive.com/event/AporathOsaka25"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-12-30",
    "ticketSales": [
     {
@@ -17437,11 +17767,11 @@
    "teamAttrs": {
     "genders": [],
     "categories": [
-     "underground"
+     "artist"
     ],
     "genres": [],
     "targets": [
-     "idol"
+     "artist"
     ]
    }
   },
@@ -17965,6 +18295,86 @@
     ],
     "genres": [],
     "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-zirco-55149",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "zirco",
+   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/55149",
+   "artist": "Days,near LAND Presents バンド×歌い手×ボカロP 「Together Vol.3」",
+   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
+   "venue": "신주쿠 Zirco Tokyo",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "dateLabel": "2027.2.6(토)",
+   "time": "OPEN 14:10 / START 14:40",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-06",
+    "checkout": "2027-02-07",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "days,near land presents バンド×歌い手×ボカロp 「together vol.3」 신주쿠 zirco tokyo 신주쿠 tokyo 2027-02-06 days,near land 流田project nuz parallel frank(大阪) 惡抱味 アイリスアウト(新潟) mira&影わさび and more…",
+   "venueJa": "新宿Zirco Tokyo",
+   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
+   "venueQuery": "新宿Zirco Tokyo",
+   "lineup": [
+    "Days,near LAND",
+    "流田Project",
+    "Nuz",
+    "Parallel Frank(大阪)",
+    "惡抱味",
+    "アイリスアウト(新潟)",
+    "mira&影わさび"
+   ],
+   "openTime": "14:10",
+   "startTime": "14:40",
+   "timeText": "OPEN 14:10 / START 14:40 (予定)",
+   "price": "ADV/DOOR ￥3,500/￥4,000- (1Drink代金￥700別途必要)",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/TogetherVol3"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSaleStart": "2026-12-30",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T12:00+09:00",
+     "end": "2027-02-05T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-02-05T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥4,000",
+   "walkInNoteKo": "당일권 ¥4,000",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist",
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "artist",
      "idol"
     ]
    }
@@ -19279,6 +19689,86 @@
    }
   },
   {
+   "id": "auto-starlounge-25888",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "starlounge",
+   "detailUrl": "https://starlounge.jp/2027/02/",
+   "artist": "2027年定期公演『月刊超新星』 バレンタイン東京編",
+   "tour": "시부야 Star Lounge 공식 스케줄",
+   "venue": "시부야 Star Lounge",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "dateLabel": "2027.2.18(목)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-18",
+    "checkout": "2027-02-19",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "2027年定期公演『月刊超新星』 バレンタイン東京編 시부야 star lounge 시부야 tokyo 2027-02-18 superknova",
+   "venueJa": "渋谷Star Lounge",
+   "tourJa": "渋谷Star Lounge 公式スケジュール",
+   "venueQuery": "渋谷Star Lounge",
+   "lineup": [
+    "SUPERKNOVA"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "前売¥4,000 / 当日 ¥0 (共に１ドリンク￥700別)",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/gekkan_2027_1"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "ticketSaleStart": "2027-02-07",
+   "ticketSales": [
+    {
+     "labelJa": "2月東京抽選",
+     "labelKo": "2월 도쿄 추첨",
+     "kind": "lottery",
+     "start": "2027-01-31T20:00+09:00",
+     "end": "2027-02-06T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "2月東京先着",
+     "labelKo": "2월 도쿄 선착",
+     "kind": "first",
+     "start": "2027-02-07T11:00+09:00",
+     "end": "2027-02-17T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-02-17T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥0",
+   "walkInNoteKo": "당일권 ¥0",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "artist"
+    ]
+   }
+  },
+  {
    "id": "auto-bangboo-55614",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -19684,6 +20174,72 @@
    }
   },
   {
+   "id": "auto-starlounge-25892",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "starlounge",
+   "detailUrl": "https://starlounge.jp/2027/02/page/2/",
+   "artist": "黒木隆弘presents「パワスポ vol.4」",
+   "tour": "시부야 Star Lounge 공식 스케줄",
+   "venue": "시부야 Star Lounge",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "dateLabel": "2027.2.25(목)",
+   "time": "OPEN 17:30 / START 18:00",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-25",
+    "checkout": "2027-02-26",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "黒木隆弘presents「パワスポ vol.4」 시부야 star lounge 시부야 tokyo 2027-02-25 黒木隆弘 啓太 レミド 優矢 10ripeeee volcano 清水貴光",
+   "venueJa": "渋谷Star Lounge",
+   "tourJa": "渋谷Star Lounge 公式スケジュール",
+   "venueQuery": "渋谷Star Lounge",
+   "lineup": [
+    "黒木隆弘",
+    "啓太",
+    "レミド",
+    "優矢",
+    "10ripeeee",
+    "VoLCANO",
+    "清水貴光"
+   ],
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "",
+   "price": "前売り¥3,500／当日¥4,000",
+   "ticketLinks": [
+    {
+     "label": "LivePocket",
+     "url": "https://livepocket.jp/e/biylz"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥4,000",
+   "walkInNoteKo": "당일권 ¥4,000",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
    "id": "auto-zirco-54557",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -19820,7 +20376,7 @@
    "nook": false,
    "auto": true,
    "sourceSite": "starlounge",
-   "detailUrl": "https://starlounge.jp/2027/02/",
+   "detailUrl": "https://starlounge.jp/2027/02/page/2/",
    "artist": "#よーよーよー ひつじ100パーセント 全⼒でYOYOYO!!! 上原れもん⽣誕祭 -れもんでいっぱいにしちゃうもんっ！-",
    "tour": "시부야 Star Lounge 공식 스케줄",
    "venue": "시부야 Star Lounge",
@@ -20329,6 +20885,66 @@
     "genres": [],
     "targets": [
      "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-starlounge-25890",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "starlounge",
+   "detailUrl": "https://starlounge.jp/2027/03/",
+   "artist": "2027年定期公演『月刊超新星』 ホワイトデー編",
+   "tour": "시부야 Star Lounge 공식 스케줄",
+   "venue": "시부야 Star Lounge",
+   "start": "2027-03-11",
+   "end": "2027-03-11",
+   "dateLabel": "2027.3.11(목)",
+   "time": "OPEN 18:00 / START 18:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-03-11",
+    "checkout": "2027-03-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "2027年定期公演『月刊超新星』 ホワイトデー編 시부야 star lounge 시부야 tokyo 2027-03-11 superknova",
+   "venueJa": "渋谷Star Lounge",
+   "tourJa": "渋谷Star Lounge 公式スケジュール",
+   "venueQuery": "渋谷Star Lounge",
+   "lineup": [
+    "SUPERKNOVA"
+   ],
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "",
+   "price": "前売¥4,000 / 当日 ¥0 (共に１ドリンク￥700別)",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://ticketdive.com/event/gekkan_2027_1"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥0",
+   "walkInNoteKo": "당일권 ¥0",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "artist"
+    ],
+    "genres": [],
+    "targets": [
+     "artist"
     ]
    }
   },
