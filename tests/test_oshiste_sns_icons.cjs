@@ -233,8 +233,8 @@ test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이�
   assert.ok(TEAM_CARD.includes('{ key: "tiktok", label: "TikTok" }'));
   assert.ok(TEAM_CARD.includes('#25F4EE') && TEAM_CARD.includes('#FE2C55'), 'TikTok 시안/핑크 포인트');
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
-  // no-cache fetch: teams · videos · cheki · social · followers = 5
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 5, 'teams/videos/cheki/social/followers = 5 no-cache fetch');
+  // no-cache fetch: teams · videos · cheki · social · followers · member_sns = 6
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 6, 'teams/videos/cheki/social/followers/member_sns = 6 no-cache fetch');
 });
 
 test('team-card.css: 공식 SNS 아이콘 버튼(모달·단독 카드) 스타일이 있다', () => {

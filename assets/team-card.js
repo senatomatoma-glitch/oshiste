@@ -21,6 +21,11 @@
   // 🏆 멤버·그룹 X 팔로워 랭킹(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
   //    팀 헤더의 🏆 순위 배지 · 멤버 칸의 팔로워·#순위 배지에 쓴다. 실패해도 카드 기본 동작은 그대로.
   var FOLLOWERS_URL = dataUrl("data/idol_member_followers.json");
+  // 📊 멤버별 SNS(X·Instagram·TikTok) 팔로워 실측값(data/idol_member_sns.json) — 모달을 열 때 1회만 lazy fetch.
+  //    멤버 카드의 플랫폼별 미니 배지(X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #4)와 플랫폼별 순위에 쓴다.
+  var MEMBER_SNS_URL = dataUrl("data/idol_member_sns.json");
+  var MEMBER_SNS_PLATS = ["x", "instagram", "tiktok"];
+  var MEMBER_SNS_SHORT = { x: "X", instagram: "IG", tiktok: "TT" };
   // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
   var SNS_DEFS = [
     { key: "x", label: "X" },
@@ -107,6 +112,8 @@
       rankPartial: "일부",
       rankTeamAria: function (name, rank) { return name + " 그룹 팔로워 랭킹 " + rank + "위 · 랭킹 페이지에서 보기"; },
       rankMemberAria: function (name, rank, followers) { return name + " 팔로워 " + followers + "명 · 전체 " + rank + "위"; },
+      rankMemberPlatAria: function (name, label, followers, rank) { return name + " " + label + " 팔로워 " + followers + "명 · " + label + " 전체 " + rank + "위"; },
+      memberSnsAria: function (name, label) { return name + " " + label + " 프로필"; },
       rankDeltaUp: function (n) { return "전주 대비 " + n + "위 상승"; },
       rankDeltaDown: function (n) { return "전주 대비 " + n + "위 하락"; },
       rankDeltaSame: "전주 대비 순위 변동 없음",
@@ -157,6 +164,8 @@
       rankPartial: "一部",
       rankTeamAria: function (name, rank) { return name + " グループフォロワーランキング " + rank + "位・ランキングページで見る"; },
       rankMemberAria: function (name, rank, followers) { return name + " フォロワー " + followers + "人・全体 " + rank + "位"; },
+      rankMemberPlatAria: function (name, label, followers, rank) { return name + " " + label + " フォロワー " + followers + "人・" + label + " 全体 " + rank + "位"; },
+      memberSnsAria: function (name, label) { return name + " " + label + " プロフィール"; },
       rankDeltaUp: function (n) { return "前週比 " + n + "位上昇"; },
       rankDeltaDown: function (n) { return "前週比 " + n + "位下落"; },
       rankDeltaSame: "前週比 順位変動なし",
@@ -190,6 +199,11 @@
   var followerMemberByKey = null;     // teamKey|normName(name) -> 멤버 랭킹 레코드(handle 없는 프로필용 폴백)
   var followerComparedTo = null;      // 랭킹 문서의 comparedTo(비교 기준일) — 있을 때만 ▲/▼ 등락 표시
   var followersPromise = null;
+  var memberSnsByHandle = null;       // handle(소문자) -> idol_member_sns.json 멤버 레코드
+  var memberSnsByIgUrl = null;        // instagramUrl 키 -> 레코드(X 핸들이 없는 멤버 폴백 조인)
+  var memberSnsByTtUrl = null;        // tiktokUrl 키 -> 레코드(같은 폴백)
+  var memberSnsRanks = null;          // { x: Map(handle -> 순위), instagram: …, tiktok: … } 표준 경쟁 순위
+  var memberSnsPromise = null;
   var langObserver = null;
 
   function getLang() {
@@ -510,6 +524,98 @@
       if (keys[i] && followerTeamMap.has(keys[i])) return followerTeamMap.get(keys[i]);
     }
     return null;
+  }
+
+  /* ── 📊 멤버별 SNS 팔로워·플랫폼별 순위 (2026-12-31 세나님 #118458) ──
+   * data/idol_member_sns.json 의 전 멤버(6,996명)를 기준으로 플랫폼마다 표준 경쟁 순위를 계산한다.
+   *  - 동률은 공동 순위, 다음 순위는 건너뛴다(1 · 2 · 2 · 4).
+   *  - 수집하지 못한 플랫폼은 null(미수집) — 순위·배지에서 뺀다(0 으로 표시하지 않는다).
+   *  - 실패해도 모달 기본 동작은 그대로(X 랭킹 배지 하나로 폴백). */
+  function snsUrlKey(url) {
+    var s = String(url || "").trim().toLowerCase();
+    if (!/^https?:\/\//.test(s)) return "";
+    return s.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+  }
+
+  function competitionRanks(members, key) {
+    var vals = [];
+    (members || []).forEach(function (m) {
+      if (!m || typeof m !== "object") return;
+      var h = String(m.handle || "").toLowerCase();
+      if (!h) return;
+      var raw = m[key];
+      if (raw === null || raw === undefined || raw === "") return;
+      var v = Number(raw);
+      if (!isFinite(v) || v <= 0) return;
+      vals.push({ h: h, v: v });
+    });
+    vals.sort(function (a, b) {
+      if (b.v !== a.v) return b.v - a.v;
+      return a.h < b.h ? -1 : (a.h > b.h ? 1 : 0);
+    });
+    var map = new Map();
+    var prev = null, rank = 0;
+    for (var i = 0; i < vals.length; i++) {
+      if (prev === null || vals[i].v !== prev) { rank = i + 1; prev = vals[i].v; }
+      if (!map.has(vals[i].h)) map.set(vals[i].h, rank);
+    }
+    return map;
+  }
+
+  function loadMemberSns() {
+    if (memberSnsByHandle) return Promise.resolve(memberSnsByHandle);
+    if (!memberSnsPromise) {
+      memberSnsPromise = fetch(MEMBER_SNS_URL, { cache: "no-cache" })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+          return res.json();
+        })
+        .then(function (doc) {
+          if (!doc || !Array.isArray(doc.members)) throw new Error("bad schema");
+          var byHandle = new Map(), byIg = new Map(), byTt = new Map();
+          doc.members.forEach(function (r) {
+            if (!r || typeof r !== "object") return;
+            var h = String(r.handle || "").toLowerCase();
+            if (h) byHandle.set(h, r);
+            var ig = snsUrlKey(r.instagramUrl);
+            if (ig && !byIg.has(ig)) byIg.set(ig, r);
+            var tt = snsUrlKey(r.tiktokUrl);
+            if (tt && !byTt.has(tt)) byTt.set(tt, r);
+          });
+          var ranks = {};
+          MEMBER_SNS_PLATS.forEach(function (p) { ranks[p] = competitionRanks(doc.members, p); });
+          memberSnsRanks = ranks;
+          memberSnsByHandle = byHandle;
+          memberSnsByIgUrl = byIg;
+          memberSnsByTtUrl = byTt;
+          return byHandle;
+        })
+        .catch(function (err) {
+          memberSnsPromise = null;
+          throw err;
+        });
+    }
+    return memberSnsPromise;
+  }
+
+  /* 멤버 프로필 → idol_member_sns.json 레코드. X 핸들 우선, 없으면 IG/TikTok 프로필 URL 로 조인. */
+  function findMemberSnsRecord(m) {
+    if (!m || !memberSnsByHandle) return null;
+    var h = handleFromXUrl(m.xUrl);
+    if (h && memberSnsByHandle.has(h)) return memberSnsByHandle.get(h);
+    var ig = snsUrlKey(m.instagramUrl);
+    if (ig && memberSnsByIgUrl && memberSnsByIgUrl.has(ig)) return memberSnsByIgUrl.get(ig);
+    var tt = snsUrlKey(m.tiktokUrl);
+    if (tt && memberSnsByTtUrl && memberSnsByTtUrl.has(tt)) return memberSnsByTtUrl.get(tt);
+    return null;
+  }
+
+  function memberSnsRankOf(rec, plat) {
+    if (!rec || !memberSnsRanks) return null;
+    var map = memberSnsRanks[plat];
+    if (!map) return null;
+    var h = String(rec.handle || "").toLowerCase();
+    return (h && map.has(h)) ? map.get(h) : null;
   }
 
   /* xUrl → X 핸들(소문자). 프로필 URL 이 아니면 빈 문자열. */
@@ -847,6 +953,13 @@
       current.loading = false;
       current.error = false;
       renderModal();
+      // 📊 멤버별 SNS 팔로워·플랫폼별 순위: 멤버 프로필이 있는 팀만 1회 lazy fetch, 도착하면 다시 그린다.
+      if (current.team && Array.isArray(current.team.memberProfiles) && current.team.memberProfiles.length) {
+        loadMemberSns().then(function () {
+          if (!current || current.name !== requestedName) return;
+          if (overlay && !overlay.hidden) renderModal();
+        }).catch(function () { /* SNS 데이터 없이도 카드 기본 동작은 그대로 */ });
+      }
     }).catch(function () {
       if (!current || current.name !== requestedName) return;
       current.loading = false;
@@ -1206,11 +1319,16 @@
       if (!name && !nameKo) return;
       var restricted = hideAll || m.excludeFromRanking === true || m.excludeFromPromotion === true;
       var x = String(m.xUrl || "").trim();
+      var ig = String(m.instagramUrl || "").trim();
+      var tt = String(m.tiktokUrl || "").trim();
       out.push({
         name: name,
         nameKo: nameKo,
+        restricted: restricted,
         photo: restricted ? "" : safeUrl(m.photo),
-        xUrl: restricted ? "" : (/^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : "")
+        xUrl: restricted ? "" : (/^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : ""),
+        instagramUrl: restricted ? "" : (/^https:\/\/(?:www\.)?instagram\.com\//i.test(ig) ? ig : ""),
+        tiktokUrl: restricted ? "" : (/^https:\/\/(?:www\.)?tiktok\.com\//i.test(tt) ? tt : "")
       });
     });
     return out;
@@ -1270,6 +1388,90 @@
     return text;
   }
 
+  /* 플랫폼별 팔로워·순위 행 하나 추가 — 수집된 값(>0)이 있고 순위가 있을 때만. */
+  function addMemberRankRow(rows, rec, plat) {
+    if (!rec) return;
+    var raw = rec[plat];
+    if (raw === null || raw === undefined || raw === "") return;
+    var v = Number(raw);
+    if (!isFinite(v) || v <= 0) return;
+    var rank = memberSnsRankOf(rec, plat);
+    if (rank === null || rank === undefined) return;
+    rows.push({ plat: plat, value: v, rank: rank });
+  }
+
+  /* 📊 멤버 카드 플랫폼별 미니 배지 — X · IG · TT 를 한 플랫폼당 한 줄씩.
+   *  예: X 57.4万 #3 / IG 107万 #1 / TT 82.6万 #4 (수집된 플랫폼만, 미수집은 생략).
+   *  idol_member_sns.json 이 없거나 미수록이면 기존 X 랭킹 배지 하나로 폴백한다. */
+  function memberRankBadges(m, team, display, lang, tr) {
+    if (m.restricted) return null;   // 초등학생 보호(제외 플래그 · hidePhotosAndMemberX)는 배지도 싣지 않는다
+    var rows = [];
+    var rec = findMemberSnsRecord(m);
+    if (rec) {
+      var h = handleFromXUrl(m.xUrl);
+      if (h && String(rec.handle || "").toLowerCase() === h) addMemberRankRow(rows, rec, "x");
+      if (m.instagramUrl) addMemberRankRow(rows, rec, "instagram");
+      if (m.tiktokUrl) addMemberRankRow(rows, rec, "tiktok");
+    }
+    if (!rows.length) {
+      var mr = findMemberRank(m, team, team && team.name);
+      if (mr && mr.rank && mr.followers !== null && mr.followers !== undefined) {
+        rows.push({ plat: "x", value: mr.followers, rank: mr.rank, fallback: true });
+      }
+    }
+    if (!rows.length) return null;
+    var box = el("div", "tc-mp-ranks");
+    box.setAttribute("data-sns-ranks", "1");
+    rows.forEach(function (r) {
+      var short = r.plat === "instagram" ? "ig" : (r.plat === "tiktok" ? "tt" : "x");
+      var cls = "tc-mp-rank tc-mp-rank--" + short + (r.plat === "x" ? " tc-mp-followers" : "");
+      var pill = el("span", cls);
+      pill.setAttribute("data-plat", r.plat);
+      pill.setAttribute("data-rank", String(r.rank));
+      var label = MEMBER_SNS_SHORT[r.plat] || "X";
+      var exact = exactFollowers(r.value);
+      pill.setAttribute("aria-label", r.fallback
+        ? tr.rankMemberAria(display, r.rank, exact)
+        : tr.rankMemberPlatAria(display, label, exact, r.rank));
+      pill.appendChild(el("span", "tc-mp-rank-plat", label));
+      pill.appendChild(el("span", r.plat === "x" ? "tc-mp-followers-n" : "tc-mp-rank-n", compactFollowers(r.value, lang)));
+      pill.appendChild(el("span", r.plat === "x" ? "tc-mp-followers-r" : "tc-mp-rank-r", "#" + r.rank));
+      box.appendChild(pill);
+    });
+    return box;
+  }
+
+  /* 🔗 멤버 개인 SNS 아이콘 버튼 — memberProfiles 의 xUrl · instagramUrl · tiktokUrl 중 있는 것만
+   * 같은 크기의 작은 아이콘 버튼으로 한 줄(flex-wrap: nowrap · gap 4px)에 나란히 싣는다.
+   * 초등학생 보호(hidePhotosAndMemberX · 제외 멤버)는 memberProfilesView 가 링크를 비워 숨긴다. */
+  function memberSnsIconRow(m, display, tr) {
+    if (m.restricted) return null;
+    var defs = [
+      { key: "x", label: "X", url: m.xUrl, cls: "tc-mp-x tc-mp-sns tc-mp-sns--x" },
+      { key: "instagram", label: "Instagram", url: m.instagramUrl, cls: "tc-mp-sns tc-mp-sns--instagram" },
+      { key: "tiktok", label: "TikTok", url: m.tiktokUrl, cls: "tc-mp-sns tc-mp-sns--tiktok" }
+    ];
+    var box = null;
+    defs.forEach(function (d) {
+      if (!d.url) return;
+      if (!box) {
+        box = el("div", "tc-mp-sns-row");
+        box.setAttribute("data-member-sns", "1");
+      }
+      var a = document.createElement("a");
+      a.className = d.cls;
+      a.href = d.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("data-sns", d.key);
+      a.setAttribute("aria-label", tr.memberSnsAria(display, d.label));
+      a.setAttribute("title", d.label);
+      a.innerHTML = SNS_ICON_SVG[d.key] || "";
+      box.appendChild(a);
+    });
+    return box;
+  }
+
   function renderMemberProfiles(team, lang) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
@@ -1302,26 +1504,14 @@
       ava.appendChild(el("span", "tc-mp-initials", initialsOf(display)));
       item.appendChild(ava);
       item.appendChild(el("div", "tc-mp-name", display));
-      // 🏆 멤버 팔로워·전체 순위 배지 — followers 가 확인된 멤버만(없으면 숨김, 0 으로 표시하지 않는다).
-      var mr = findMemberRank(m, team, team && team.name);
-      if (mr) {
-        var fb = el("span", "tc-mp-followers");
-        fb.setAttribute("data-rank", String(mr.rank));
-        fb.setAttribute("aria-label", tr.rankMemberAria(display, mr.rank, exactFollowers(mr.followers)));
-        fb.appendChild(el("span", "tc-mp-followers-n", compactFollowers(mr.followers, lang)));
-        fb.appendChild(el("span", "tc-mp-followers-r", "#" + mr.rank));
-        item.appendChild(fb);
-      }
-      if (m.xUrl) {
-        var a = document.createElement("a");
-        a.className = "tc-mp-x";
-        a.href = m.xUrl;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.setAttribute("aria-label", display + " " + tr.memberX);
-        a.appendChild(el("span", null, "𝕏"));
-        item.appendChild(a);
-      }
+      // 📊 플랫폼별 팔로워·순위 미니 배지 (2026-12-31 #118458) — X · IG · TT 한 플랫폼당 한 줄.
+      //    수집된 플랫폼만 표시하고, 동률은 표준 경쟁 순위(공동 순위 · 다음 순위 건너뜀)다.
+      var ranks = memberRankBadges(m, team, display, lang, tr);
+      if (ranks) item.appendChild(ranks);
+      // 🔗 개인 SNS 아이콘 버튼 (X · Instagram · TikTok) — 보유한 플랫폼만 한 줄에 나란히.
+      //    X 랭킹에 미수록이어도 링크가 있으면 아이콘은 그대로 보인다.
+      var snsRow = memberSnsIconRow(m, display, tr);
+      if (snsRow) item.appendChild(snsRow);
       grid.appendChild(item);
     });
     box.appendChild(grid);
@@ -2232,6 +2422,12 @@
       load: loadFollowers, team: findTeamRank, member: findMemberRank,
       compact: compactFollowers, exact: exactFollowers, handle: handleFromXUrl,
       comparedTo: function () { return followerComparedTo; }, delta: teamRankDeltaEl
+    },
+    _memberSns: {
+      load: loadMemberSns, record: findMemberSnsRecord,
+      rankOf: memberSnsRankOf,
+      ranks: function () { return memberSnsRanks; },
+      competitionRanks: competitionRanks
     },
     _ui: { soloBio: soloBioText, memberCount: memberCountOf },
     oshiKeyOf: oshiKeyOf,

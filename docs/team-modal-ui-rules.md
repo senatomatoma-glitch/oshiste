@@ -9,3 +9,11 @@
 4. **메타 행 간격** — `.tc-meta-row` 는 `justify-content: flex-start; gap: 10px`, `.tc-meta-val` 은 `margin: 0`(dd 기본 `margin-inline-start: 40px` 제거), `.tc-meta-key` 는 글자 길이에 맞춘다(과다 `min-width` 제거) → `活動拠点` 과 `東京` 사이 10px.
 
 회귀 테스트: `tests/test_oshiste_team_modal_ui_rules.cjs` — 위 CSS 규칙 + `ARIStoCRAT`(2인) · `ちっぽけほのか`(1인 · `ソロアイドル`) · `絶対少女`(9인 3열) 렌더 단언 + 전 1인 팀의 `1人`+`グループ` 모순 0건.
+
+## 5. 멤버 카드 개인 SNS 아이콘 · 플랫폼별 팔로워 순위 (2026-12-31 세나님 `#118426`~`#118445` · `#118458`)
+
+- **개인 SNS 아이콘 버튼** — `memberProfiles` 의 `xUrl` · `instagramUrl` · `tiktokUrl` 중 있는 것만 같은 크기(`26×22`)의 작은 아이콘 버튼으로 한 줄에 나란히 싣는다(`.tc-mp-sns-row` = `flex-wrap: nowrap; gap: 4px; justify-content: center`). 링크가 없는 플랫폼은 버튼도 빈칸도 없고, `hidePhotosAndMemberX` 팀·제외 멤버(`excludeFromRanking` · `excludeFromPromotion`)는 전부 숨긴다.
+- **플랫폼별 팔로워·순위 미니 배지** — `data/idol_member_sns.json`(전 멤버 6,996명)을 모달을 열 때 지연 로드해 플랫폼마다 **표준 경쟁 순위**(동률 = 공동 순위, 다음 순위는 건너뜀 `1 · 2 · 2 · 4`)를 계산하고, 한 플랫폼당 한 줄씩 미니 배지로 보여 준다: `X 57.4万 #3` · `IG 107万 #1` · `TT 82.6万 #4`. 수집된 플랫폼만 표시하고 미수집(`null`)은 생략한다. `X` 랭킹에 미수록이어도 링크가 있으면 아이콘 버튼은 보인다. 데이터가 없으면 기존 `idol_member_followers.json` X 랭킹 배지 하나로 폴백한다.
+- **3열 `103px` 칸 규칙** — 배지는 `.tc-mp-rank` `9.5px` · 좌우 패딩 `6px` · `white-space: nowrap`, 아이콘 줄은 `gap: 4px` 로 `overflowX > 0` 없이 들어간다.
+
+회귀 테스트: `tests/test_oshiste_team_modal_member_sns.cjs`.

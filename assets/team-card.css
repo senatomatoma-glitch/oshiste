@@ -564,6 +564,82 @@ html[data-lang="ja"] .tc-mp-title {
 .tc-mp-followers-n { color: #B4451F; }
 .tc-mp-followers-r { color: #8A6B32; font-size: 9.5px; }
 
+/* 📊 플랫폼별 팔로워·순위 미니 배지 (2026-12-31 #118458) — X · IG · TT 한 플랫폼당 한 줄.
+   103px 3열 칸 안에서 넘치지 않게 9.5px · 좌우 패딩 6px · nowrap. */
+.tc-mp-ranks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  min-width: 0;
+}
+.tc-mp-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #F0D08A;
+  background: #FFF7E4;
+  color: #8A5300;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.tc-mp-rank-plat { color: #A0702A; font-size: 9px; letter-spacing: 0.02em; }
+.tc-mp-rank-n { color: #B4451F; }
+.tc-mp-rank-r { color: #8A6B32; font-size: 9px; }
+.tc-mp-rank--ig { border-color: #E7B9D4; background: #FDF2FA; }
+.tc-mp-rank--ig .tc-mp-rank-plat { color: #A03A78; }
+.tc-mp-rank--ig .tc-mp-rank-n { color: #B4451F; }
+.tc-mp-rank--tt { border-color: #BFD3DE; background: #F1F7FA; }
+.tc-mp-rank--tt .tc-mp-rank-plat { color: #2F5E72; }
+.tc-mp-rank--tt .tc-mp-rank-n { color: #B4451F; }
+
+/* 🔗 멤버 개인 SNS 아이콘 버튼 한 줄 (X · Instagram · TikTok) — 같은 크기 · gap 4px · 줄바꿈 없음 */
+.tc-mp-sns-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.tc-mp-sns {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #EADCE2;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #111111;
+  line-height: 1;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.tc-mp-sns svg { width: 13px; height: 13px; display: block; }
+.tc-mp-sns:hover,
+.tc-mp-sns:focus-visible {
+  border-color: #BDBDBD;
+  background: #F4F4F4;
+  outline: none;
+  transform: translateY(-1px);
+}
+.tc-mp-sns:active { transform: scale(0.95); }
+.tc-mp-sns--instagram { color: #C13584; }
+.tc-mp-sns--tiktok { color: #111111; }
+
 /* ── 📸 체키·특전권 시세 (공식 확인 요금표) ── */
 .tc-cheki {
   border: 1px solid #F6E4EA;
