@@ -10089,6 +10089,16 @@ def main(argv=None) -> int:
                 if flag:
                     changed_pages.append(name)
             wrote.append(oshiste_sitemap.sync_sitemap(today, changed_pages))
+            # 📤 SNS 대상 목록(0크레딧) — 프로필이 바뀌었으면 data/targets/* (미유 IG · 아이미 YT · TikTok 대상
+            #    CSV + summary.json) 도 함께 갱신한다. 전용 export-sns-targets 워크플로가 돌기 전에도 기존 Sheet Sync 가 이어받는다.
+            try:
+                import export_sns_targets as _sns_targets
+                with open(os.path.join(BASE, "data", "idol_team_profiles.json"), "rb") as _pf:
+                    _sns_files, _ = _sns_targets.generate(_pf.read())
+                _sns_changed = _sns_targets.write_outputs(os.path.join(BASE, "data", "targets"), _sns_files)
+                print("SNS_TARGETS %s" % (("changed=" + ",".join(_sns_changed)) if _sns_changed else "same"))
+            except Exception as exc:  # noqa: BLE001 — 대상 목록 갱신 실패가 메인 동기화를 막지 않는다
+                print("SNS_TARGETS error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3

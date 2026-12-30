@@ -231,6 +231,16 @@ class RepoOutputsContractTest(unittest.TestCase):
         for name in ("J.Y. Park", "아이유", "二宮和也", "朝練ガールズ"):
             self.assertNotIn(name, all_teams)
 
+    def test_sheet_sync_hook_present(self):
+        """워크플로 파일 권한이 막혀도 기존 Sheet Sync(sync_idol_stay)가 data/targets 를 이어받는다."""
+        src = (ROOT / "scripts" / "sync_idol_stay.py").read_text(encoding="utf-8")
+        for needle in ("import export_sns_targets as _sns_targets",
+                       'print("SNS_TARGETS %s"',
+                       '"changed=" + ",".join(_sns_changed)',
+                       'os.path.join(BASE, "data", "targets")',
+                       '"idol_team_profiles.json"'):
+            self.assertTrue(needle in src, "sync_idol_stay 훅 누락: %s" % needle)
+
     def test_repo_profiles_generate_same_schema(self):
         raw = PROFILES.read_bytes()
         files, summary = ex.generate(raw)
