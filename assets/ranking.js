@@ -207,6 +207,12 @@
     ],
     "ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄·나고야·후쿠오카 외는 기타 · 미기재 포함)": [
       "ℹ️", "지역은", "팀 프로필에 적힌", "활동 거점 기준이에요.", "(오사카·도쿄·나고야·후쿠오카 외는", "기타 · 미기재 포함)"
+    ],
+    "🌐 SNS合計は、X（グループメンバー合計）＋YouTube登録者＋Instagramフォロワーの実測値をそのまま足した値です。まだ収集していないプラットフォームは0ではなく「未収集」と表示し、合計には含めません。TikTokはまだ未収集です。チーム横のバッジ（X・X+YT・X+IG・X+YT+IG）は合計に実際に含まれたSNSの組み合わせです。": [
+      "🌐 ", "SNS合計は、", "X（グループメンバー合計）＋", "YouTube登録者＋", "Instagramフォロワーの",
+      "実測値をそのまま", "足した値です。", "まだ収集していない", "プラットフォームは", "0ではなく",
+      "「未収集」と表示し、", "合計には含めません。", "TikTokはまだ未収集です。", "チーム横のバッジ",
+      "（X・X+YT・X+IG・X+YT+IG）は", "合計に実際に含まれた", "SNSの組み合わせです。"
     ]
   };
   function noteWrapHtml(text) {
@@ -313,6 +319,9 @@
     });
     // 분류·지역 안내문은 문구 단위 nowrap 으로 다시 그려 어색한 줄바꿈(す。/東·京)을 막는다.
     document.querySelectorAll(".rk-tier-note[data-ko][data-ja]").forEach(function (el) {
+      el.innerHTML = noteWrapHtml(el.getAttribute(lang === "ja" ? "data-ja" : "data-ko"));
+    });
+    document.querySelectorAll(".rk-panel-note[data-ko][data-ja]").forEach(function (el) {
       el.innerHTML = noteWrapHtml(el.getAttribute(lang === "ja" ? "data-ja" : "data-ko"));
     });
     document.querySelectorAll("img[data-alt-ko][data-alt-ja]").forEach(function (el) {

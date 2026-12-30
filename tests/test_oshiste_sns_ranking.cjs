@@ -267,7 +267,19 @@ test('noteWrapHtml: `今後見直す場合があります。` 는 한 덩어리 
   assert.equal(core.noteWrapHtml('<b>x</b>'), '&lt;b&gt;x&lt;/b&gt;');
 });
 
-test('applyStaticCopy 가 안내문을 noteWrapHtml 로 다시 그리도록 연결돼 있다', () => {
+test('SNS 패널 일본어 안내문도 문구 단위 nowrap — 마지막 `す。` 외톨이 줄 방지', () => {
+  const m = RANKING_HTML.match(/id="rk-panel-sns"[\s\S]*?data-ja="([^"]+)"/);
+  assert.ok(m, 'SNS panel JA note attr');
+  const jaNote = m[1];
+  const h = core.noteWrapHtml(jaNote);
+  assert.ok(h.includes('<span class="rk-nb">SNSの組み合わせです。</span>'), '마지막 문구가 통째로 nowrap');
+  assert.ok(h.includes('<span class="rk-nb">「未収集」と表示し、</span>'));
+  assert.equal(h.replace(/<[^>]+>/g, ''), jaNote);
+  assert.ok(!jaNote.includes('収集中'), '금지 문구 収集中 없음');
+});
+
+test('applyStaticCopy 가 안내문(분류·지역·패널)을 noteWrapHtml 로 다시 그리도록 연결돼 있다', () => {
   assert.ok(RANKING_JS.includes('document.querySelectorAll(".rk-tier-note[data-ko][data-ja]")'));
+  assert.ok(RANKING_JS.includes('document.querySelectorAll(".rk-panel-note[data-ko][data-ja]")'));
   assert.ok(RANKING_JS.includes('el.innerHTML = noteWrapHtml('));
 });
