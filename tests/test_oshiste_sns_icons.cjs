@@ -203,7 +203,7 @@ function makeLineup(teamNames) {
 
 test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이콘 버튼을 렌더한다', () => {
   for (const needle of [
-    'var DATA_VER = "20261228"',
+    'var DATA_VER = "20261230"',
     'function dataUrl(path)',
     'var SOCIAL_URL = dataUrl("data/team_social.json")',
     'var DATA_URL = dataUrl("data/idol_teams.json")',

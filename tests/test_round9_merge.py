@@ -47,7 +47,8 @@ NEW3 = {
         "aliases": ["安井京香(SIR)", "島咲舞(SIR)", "高橋しよは(SIR)", "相川仁奈(SIR)", "桜ののは(SIR)", "夢乃ふう(SIR)", "星科さや(SIR)"],
     },
     "天神娘": {
-        "photo": "assets/teams/t7b57ba32.webp", "members": 5, "photoSource": "official_site",
+        # 2026-12-30 #114992: 초등학생 5인 유닛 — 개인정보 보호 규칙으로 팀 사진(assets/teams/t7b57ba32.webp) 삭제
+        "members": 5,
         "aliases": ["野々下璃子(天神娘)"],
     },
     "CoCoRo学園": {
@@ -103,7 +104,8 @@ class Round9ArtistSplitTests(unittest.TestCase):
             self.assertNotIn(NORM(j), idol.TEAM_TARGET_OVERRIDES, j)
         self.assertEqual(tuple(idol.ROUND9_NON_IDOL_JUNK), JUNK)
         present = [n for n in r9 if NORM(n) in self.tby]
-        self.assertGreaterEqual(len(present), 120)   # 촬영회·DJ·종료 공연 드롭으로 팀 행이 사라진다(라운드10 시점 137)
+        # 촬영회·DJ·종료 공연 드롭으로 팀 행이 사라진다(라운드10 시점 137 · 2026-12-30 11:47 CI 자동 싱크 4615cdce 롤오버 후 119)
+        self.assertGreaterEqual(len(present), 115)
         for n in present:
             row = self.tby[NORM(n)]
             self.assertEqual(row.get("target_type"), "artist", n)
@@ -179,8 +181,14 @@ class Round9NewProfileTests(unittest.TestCase):
             p = self.pby.get(NORM(name))
             self.assertIsNotNone(p, name)
             self.assertEqual(p.get("target_type"), "idol", name)
-            self.assertEqual(p.get("photo"), spec["photo"], name)
-            self.assertEqual(p.get("photoSource"), spec["photoSource"], name)
+            if "photo" in spec:
+                self.assertEqual(p.get("photo"), spec["photo"], name)
+                self.assertEqual(p.get("photoSource"), spec["photoSource"], name)
+            else:
+                # 2026-12-30 #114992: 초등학생 팀 天神娘은 사진 미노출(팀 사진·photoSource 없음)
+                self.assertNotIn("photo", p, name)
+                self.assertNotIn("photoSource", p, name)
+                self.assertIs(p.get("hidePhotosAndMemberX"), True, name)
             self.assertEqual(len(p.get("members") or []), spec["members"], name)
             self.assertEqual(p.get("aliases"), spec["aliases"], name)
             self.assertTrue(p.get("bioJa"), name)
@@ -188,10 +196,15 @@ class Round9NewProfileTests(unittest.TestCase):
             self.assertIsNotNone(row, name)
             self.assertEqual(row.get("target_type"), "idol", name)
             self.assertEqual(row.get("eventCount"), 0, name)
-            self.assertEqual(row.get("photo"), spec["photo"], name)
+            if "photo" in spec:
+                self.assertEqual(row.get("photo"), spec["photo"], name)
+            else:
+                self.assertNotIn("photo", row, name)
 
     def test_photos_are_300_square_webp(self):
         for name, spec in NEW3.items():
+            if "photo" not in spec:
+                continue
             fp = ROOT / spec["photo"]
             self.assertTrue(fp.is_file(), spec["photo"])
             raw = fp.read_bytes()

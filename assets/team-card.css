@@ -292,6 +292,24 @@ html.tc-open body { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
+/* 초등학생 멤버 개인정보 보호 안내(2026-12-30 #114992) — 사진·멤버 X 링크를 싣지 않는 이유 */
+.tc-privacy-notice {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #DCE8F5;
+  border-left: 4px solid #5B8FD9;
+  border-radius: 10px;
+  background: #F4F8FE;
+  color: #3D4A5C;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tc-privacy-notice::before {
+  content: "🔒 ";
+}
+
 .tc-meta {
   margin: 0;
   display: flex;

@@ -327,11 +327,14 @@ class Round13CoverageTests(unittest.TestCase):
         self.assertIsNotNone(self.pby.get(NORM("Number_i")))
         self.assertIsNotNone(self.pby.get(NORM("ハロプロ研修生")))
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)
-        self.assertIs(self.tby[NORM("EBiDAN NEXT")].get("excludeFromRanking"), True)
+        # 2026-12-30 #114969: EBiDAN NEXT 팀 단위 플래그는 해제 → 초등학생 멤버 개인 플래그로 대체
+        self.assertIsNot(self.tby[NORM("EBiDAN NEXT")].get("excludeFromRanking"), True)
+        self.assertTrue(any(m.get("excludeFromRanking") is True
+                            for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 랭킹(data/idol_member_followers.json) 무변경 — 7,000명 · 1,391팀
         self.assertEqual(self.mf["counts"]["members"], 7000)
         self.assertEqual(self.mf["counts"]["teams"], 1391)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7907)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                                  "teamsMajor": 58, "teamsUnderground": 1333})
         for fn in ("2026-12-28.json", "2026-12-30.json"):

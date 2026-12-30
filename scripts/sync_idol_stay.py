@@ -5840,11 +5840,15 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
 TEAM_TARGET_OVERRIDES[_norm_name("二宮和也")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "artist"
 # 2026-12-29 유키 #114053 — EBiDAN NEXT(149명)는 STARDUST PROMOTION 소속 研究生(신인·젊은 배우 집단 EBiDAN) → category major 로 정정.
-#  미성년자가 섞여 있을 수 있어 랭킹·홍보 노출은 제외한다 — excludeFromRanking·excludeFromPromotion 플래그는 프로필에 두고
-#  아래 TEAM_OPTIONAL_FIELDS 로 팀 행에 옮기며, 별칭 행('Not Found'·'by standard')에는 build_teams_doc 이 그대로 상속한다.
+#  2026-12-29 당시에는 미성년자가 섞여 있을 수 있어 팀 단위로 랭킹·홍보 제외했으나,
+#  2026-12-30 세나님 지시 #114969·#114992 로 기준 변경: 공식 생년월일 확인 후 중학생 이상 멤버는 해제, 초등학생 멤버 개인에만
+#  excludeFromRanking·excludeFromPromotion 을 단다(팀 단위 플래그는 제거). 별칭 행('Not Found'·'by standard')에는 privacyNotice 를 상속한다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("EBiDAN NEXT")] = "major"
+# 2026-12-30 세나님 지시 #114992 (초등학생 팀·멤버 개인정보 보호):
+#   hidePhotosAndMemberX=true 인 팀(초등학생 유닛 天神娘·BABY HEART)은 모달에서 사진(팀·멤버)과 멤버 X 링크를 싣지 않는다.
+#   privacyNotice = {"ja": ..., "ko": ...} — 초등학생 멤버가 1명 이상 있는 팀의 모달에 보호 안내 문구로 표시(전체 초등학생 팀 + 혼합 팀 ハロプロ研修生·EBiDAN NEXT).
 TEAM_OPTIONAL_FIELDS = ("photo", "bio", "bioJa", "base", "baseKo", "members", "links", "memberProfiles", "aliases", "excludeFromRanking",
-                        "excludeFromPromotion", "photoSource", "photoSourceUrl", "subUnits")
+                        "excludeFromPromotion", "photoSource", "photoSourceUrl", "subUnits", "hidePhotosAndMemberX", "privacyNotice")
 
 # 2026-12-29 라운드4 — 이벤트 출연 기록이 아직 없어도 팀 DB 에 남기는 프로필 전용 팀(소속사 공식 프로필로 확인).
 # 株式会社グラヴィティ 공식 사이트·공식 lit.link(ゆるっと革命団 · 藍色アステリズム · 恋情アークライト).
@@ -6097,6 +6101,8 @@ def _clean_member_profiles(items) -> list:
                 item[field] = val.strip()
         if m.get("excludeFromRanking") is True:
             item["excludeFromRanking"] = True  # K-POP 솔로 등 랭킹 제외 멤버(2026-12-28)
+        if m.get("excludeFromPromotion") is True:
+            item["excludeFromPromotion"] = True  # 초등학생 멤버 등 홍보 제외 멤버(2026-12-30 #114969·#114992)
         # 멤버 사진 출처(프로필 문서와 같은 값 보존 · 2026-12-29)
         p_src = str(m.get("photoSource") or "").strip()
         if p_src:
@@ -6489,6 +6495,11 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
                 row["excludeFromRanking"] = True
             if prof.get("excludeFromPromotion") is True:
                 row["excludeFromPromotion"] = True
+            # 초등학생 개인정보 보호 필드(2026-12-30 #114992)도 별칭 행에 복사 — 별칭 행 모달에서도 사진·멤버 X 링크를 싣지 않고 보호 안내를 보여 준다.
+            if prof.get("hidePhotosAndMemberX") is True:
+                row["hidePhotosAndMemberX"] = True
+            if isinstance(prof.get("privacyNotice"), dict) and prof.get("privacyNotice"):
+                row["privacyNotice"] = dict(prof["privacyNotice"])
             if has_ja(name):
                 row["nameKo"] = ja_to_ko(name)
             teams.append(row)

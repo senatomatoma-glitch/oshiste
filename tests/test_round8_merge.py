@@ -264,8 +264,17 @@ class Round8NewProfilesTests(unittest.TestCase):
         self.assertEqual(bh["members"], ["みゆ", "ゆら", "ゆいか", "ゆあ"])
         self.assertEqual(bh["memberCount"], 4)
         self.assertEqual(bh["links"]["x"], "https://x.com/TOPMODELSCHOOL2")
-        for mp, handle in zip(bh["memberProfiles"], ("miyuyun2424", "y_u_r_a1118", "ochui_channel", "yua19127")):
-            self.assertEqual(mp.get("xUrl"), "https://x.com/" + handle)
+        # 2026-12-30 #114969·#114992: 초등학생 4인 유닛 — 랭킹·홍보 제외 + 멤버 개인 X 링크·사진 비노출
+        self.assertIs(bh.get("excludeFromRanking"), True)
+        self.assertIs(bh.get("excludeFromPromotion"), True)
+        self.assertIs(bh.get("hidePhotosAndMemberX"), True)
+        self.assertNotIn("photo", bh)
+        for mp in bh["memberProfiles"]:
+            self.assertNotIn("xUrl", mp)
+            self.assertNotIn("photo", mp)
+            self.assertIs(mp.get("excludeFromRanking"), True)
+            self.assertIs(mp.get("excludeFromPromotion"), True)
+        self.assertEqual(len(bh["memberProfiles"]), 4)
         gg = self.pby[NORM("がおがおfluffy")]
         self.assertEqual(gg["members"], ["みらん", "あくび"])
         self.assertEqual(gg["memberCount"], 2)
@@ -479,9 +488,9 @@ class Round8CoverageTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["collected"], 7101)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
-        self.assertEqual(mf["coverage"]["totalMembers"], 7907)
-        self.assertEqual(mf["counts"]["totalMembers"], 7907)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7101 / 7907.0, 4), places=4)
+        self.assertEqual(mf["coverage"]["totalMembers"], 8080)
+        self.assertEqual(mf["counts"]["totalMembers"], 8080)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7101 / 8080.0, 4), places=4)
         self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                             "teamsMajor": 58, "teamsUnderground": 1333})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1392)))

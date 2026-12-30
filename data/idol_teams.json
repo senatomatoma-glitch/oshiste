@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-30T11:43:16+09:00",
+ "generatedAt": "2026-12-30T11:48:10+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5122,
@@ -110970,7 +110970,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "2026-12-30 라운드12 스캔 — idolwatch 그룹 페이지 https://idolwatch.jp/group/1719 (200) · 공식 X https://x.com/kenshusei_uf (200) · 공식 사진 https://idolwatch.jp/wp-content/uploads/2026/08/profile_kenshusei_uf-12.webp (200). ハロプロ研修生は東京都を拠点に活動するアイドルグループ。現在19人で活動中。 · アップフロントプロモーション 「ハロー!プロジェクト」 공식 https://helloproject.com/helloprokenshusei/ (19명) — 재적 멤버 전원 11~15세(생년 2011~2015, Wikipedia「ハロプロ研修生」) 미성년 연구생 → EBiDAN NEXT 研究生 관례대로 category major · excludeFromRanking · excludeFromPromotion 적용.",
+   "evidence": "2026-12-30 라운드12 스캔 — idolwatch 그룹 페이지 https://idolwatch.jp/group/1719 (200) · 공식 X https://x.com/kenshusei_uf (200) · 공식 사진 https://idolwatch.jp/wp-content/uploads/2026/08/profile_kenshusei_uf-12.webp (200). ハロプロ研修生は東京都を拠点に活動するアイドルグループ。現在19人で活動中。 · 2026-12-30 세나님 지시 #114969·#114992(미성년 멤버 기준 갱신): 공식 https://helloproject.com/helloprokenshusei/ 멤버 프로필의 생년월일로 2026-12-30 기준 학년 판정(2026年度 · 2014-04-01 이전 출생 = 中学1年 이상 → 랭킹·홍보 해제 / 2014-04-02 이후 출생 = 小学生 → 개인 제외 유지·사진·X 링크 비노출). 재적 19명 중 중학생 이상 9명(해제) · 초등학생 10명(제외 — memberProfiles 개인 excludeFromRanking·excludeFromPromotion true, photo·xUrl 없음). ※坂本葵花·吉田光里는 2026-12-02 アンジュルム加入(공식 NEWS https://helloproject.com/angerme/news/21327/ · https://helloproject.com/angerme/aoi_sakamoto/ · https://helloproject.com/angerme/hikari_yoshida/)으로 현재 研修生 공식 페이지에는 없으나 데이터 members 에 남아 있어 공식 프로필 생년월일로 확인(둘 다 중학생 이상 → 해제). 팀 단위 excludeFromRanking·excludeFromPromotion 해제. 초등학생 멤버가 1명 이상 있는 팀 → privacyNotice(JA/KO)로 모달 보호 안내 표시. 개별 생년월일·명단은 내부 보고(#114969) 참고 — 초등학생 개인정보 보호를 위해 공개 데이터에는 적지 않는다.",
    "photo": "assets/teams/t38260f5c.webp",
    "bio": "19인조 아이돌 그룹.",
    "bioJa": "ハロプロ研修生は東京都を拠点に活動するアイドルグループ。現在19人で活動中。",
@@ -110998,10 +110998,91 @@
    "links": {
     "x": "https://x.com/kenshusei_uf"
    },
-   "excludeFromRanking": true,
-   "excludeFromPromotion": true,
+   "memberProfiles": [
+    {
+     "name": "染谷彩良",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "樋口愛海",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "大野愛莉",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "宮﨑理帆",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "根本花凛"
+    },
+    {
+     "name": "坂本葵花"
+    },
+    {
+     "name": "服部琉愛"
+    },
+    {
+     "name": "吉田光里"
+    },
+    {
+     "name": "青木優奈"
+    },
+    {
+     "name": "鈴木琴美"
+    },
+    {
+     "name": "斎藤ゆり夏"
+    },
+    {
+     "name": "山本はな"
+    },
+    {
+     "name": "岸田桃果"
+    },
+    {
+     "name": "田村梛々",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "長井莉依那",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "坂田しおり",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "佐藤絢音",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "苅部咲良",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "佐伯詩春",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    }
+   ],
    "photoSource": "idolwatch_group",
    "photoSourceUrl": "https://idolwatch.jp/group/1719",
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "하로푸로연수생",
    "membersKo": [
     "소메타니사이료",
@@ -120302,7 +120383,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드8 스캔(라운드7 medium 재검증 high) — TOPMODEL SCHOOL東京 공식 X @TOPMODELSCHOOL2 2026-12-11 '仙台のBABY HEART参加' 東京アイドルパレードvol.18 2027-01-11 六本木SCHOOL · 멤버 みゆ(@miyuyun2424)·ゆら(@y_u_r_a1118)·ゆいか(@ochui_channel)·ゆあ(@yua19127) 보호자 관리 계정 프로필 확인. 그룹 전용 X 없음 — 학교 공식 계정을 links.x 로 둔다. 공식 단체 사진 미확보로 photo 없음.",
+   "evidence": "2026-12-29 라운드8 스캔(라운드7 medium 재검증 high) — TOPMODEL SCHOOL東京 공식 X @TOPMODELSCHOOL2 2026-12-11 '仙台のBABY HEART参加' 東京アイドルパレードvol.18 2027-01-11 六本木SCHOOL · 멤버 みゆ·ゆら·ゆいか·ゆあ 4명(보호자 관리 계정 프로필로 확인). 그룹 전용 X 없음 — 학교 공식 계정을 links.x 로 둔다. 공식 단체 사진 미확보로 photo 없음. · 2026-12-30 세나님 지시 #114969·#114992: 초등학생 4인 유닛(TOPMODEL SCHOOL仙台校) — excludeFromRanking=true·excludeFromPromotion=true(랭킹·홍보 제외). 초등학생 팀 개인정보 보호 규칙으로 멤버 개인 X 링크(memberProfiles xUrl 4건)·사진 삭제, hidePhotosAndMemberX=true·privacyNotice(JA/KO)로 모달 보호 안내 표시. memberProfiles 4명 excludeFromRanking·excludeFromPromotion true, members·membersKo·links(학교 공식 X @TOPMODELSCHOOL2) 유지.",
    "bioJa": "BABY HEARTはTOPMODEL SCHOOL仙台校所属のアイドルユニット。みゆ・ゆら・ゆいか・ゆあの4人組。",
    "members": [
     "みゆ",
@@ -120317,24 +120398,35 @@
     {
      "name": "みゆ",
      "nameKo": "미유",
-     "xUrl": "https://x.com/miyuyun2424"
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
     },
     {
      "name": "ゆら",
      "nameKo": "유라",
-     "xUrl": "https://x.com/y_u_r_a1118"
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
     },
     {
      "name": "ゆいか",
      "nameKo": "유이카",
-     "xUrl": "https://x.com/ochui_channel"
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
     },
     {
      "name": "ゆあ",
      "nameKo": "유아",
-     "xUrl": "https://x.com/yua19127"
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
     }
    ],
+   "excludeFromRanking": true,
+   "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "membersKo": [
     "미유",
     "유라",
@@ -121923,7 +122015,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-29 유키 #114053: 미성년자가 섞여 있을 수 있어 랭킹·홍보 노출 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members 149명은 그대로 유지(공연 일정 카드에는 종전대로 표시). 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp).",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-30 세나님 지시 #114969·#114992(미성년 멤버 기준 갱신): 공식 프로필 https://ebidan.com/profiles 149명 전원의 생년월일(각 멤버 페이지 https://ebidan.com/<slug> 生年月日) 확인 → 2026-12-30 기준 2014-04-01 이전 출생 127명은 중학생 이상(랭킹·홍보 해제), 2014-04-02 이후 출생 22명은 초등학생(개인 excludeFromRanking·excludeFromPromotion true · photo·xUrl 없음). 팀 단위 excludeFromRanking·excludeFromPromotion 해제. 초등학생 멤버가 1명 이상 있는 팀 → privacyNotice(JA/KO)로 모달 보호 안내 표시. 개별 생년월일·명단은 내부 보고(#114969) 참고 — 초등학생 개인정보 보호를 위해 공개 데이터에는 적지 않는다. 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp — 팀 로고로 유지).",
    "photo": "assets/teams/ebidannext.webp",
    "bio": "STARDUST PROMOTION 소속 신인·젊은 배우 집단 「에비스가쿠엔 남자부 EBiDAN」의 연구생. 공식 프로필에 149명이 등재돼 있다.",
    "bioJa": "EBiDAN NEXT（えびだんネクスト）は、STARDUST PROMOTION所属の新人・若手俳優集団「恵比寿学園男子部 EBiDAN」の研究生。公式プロフィールに149名が掲載されている。",
@@ -122082,14 +122174,509 @@
     "official": "https://ebidan.com/",
     "x": "https://x.com/ebi_dan"
    },
+   "memberProfiles": [
+    {
+     "name": "相場 凛星"
+    },
+    {
+     "name": "蒼井 凱斗"
+    },
+    {
+     "name": "青山 叶和"
+    },
+    {
+     "name": "浅岡 大智"
+    },
+    {
+     "name": "麻生 和希"
+    },
+    {
+     "name": "穴山 和空",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "有泉 律",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "有岡 歩斗"
+    },
+    {
+     "name": "安東 勇弥",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "池田 楓雅"
+    },
+    {
+     "name": "石井 秀明",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "石川 綾眞"
+    },
+    {
+     "name": "石山 颯透",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "伊藤 介都"
+    },
+    {
+     "name": "伊藤 柚葵"
+    },
+    {
+     "name": "稲村 蒼"
+    },
+    {
+     "name": "乾 琉翔"
+    },
+    {
+     "name": "岩永 琉海"
+    },
+    {
+     "name": "上田 悠斗"
+    },
+    {
+     "name": "江口 勢梧"
+    },
+    {
+     "name": "蛯原 颯樹",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "欧 恵斗"
+    },
+    {
+     "name": "大倉 琉人"
+    },
+    {
+     "name": "大﨑 翔真"
+    },
+    {
+     "name": "岡本 拓門"
+    },
+    {
+     "name": "小川 碧詩"
+    },
+    {
+     "name": "尾越 海晟"
+    },
+    {
+     "name": "織田 夢叶"
+    },
+    {
+     "name": "小野 颯斗",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "金枝 慧"
+    },
+    {
+     "name": "神林 皇成"
+    },
+    {
+     "name": "神本 恵眞",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "河野 航大"
+    },
+    {
+     "name": "神田 篤人"
+    },
+    {
+     "name": "許田 結斗",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "栗原 優翔"
+    },
+    {
+     "name": "小島 歩琉"
+    },
+    {
+     "name": "後藤 陽向"
+    },
+    {
+     "name": "小林 郁大"
+    },
+    {
+     "name": "齋藤 秀馬"
+    },
+    {
+     "name": "榊原 優悟",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "佐多 伊徳"
+    },
+    {
+     "name": "佐藤 想",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "島田 帆純"
+    },
+    {
+     "name": "白石 嵐丸"
+    },
+    {
+     "name": "城山 奏",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "杉﨑 奏仁",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "鈴木 瑛斗"
+    },
+    {
+     "name": "高橋 駿斗"
+    },
+    {
+     "name": "髙橋 蓮"
+    },
+    {
+     "name": "多嶋 湊"
+    },
+    {
+     "name": "武市 尚士"
+    },
+    {
+     "name": "橘 留加",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "立石 翔真"
+    },
+    {
+     "name": "田中 隆之介"
+    },
+    {
+     "name": "玉木 盛柊"
+    },
+    {
+     "name": "千葉 悠斗",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "月花 圭志"
+    },
+    {
+     "name": "角田 蓮介"
+    },
+    {
+     "name": "富谷 景"
+    },
+    {
+     "name": "長岡 德斉"
+    },
+    {
+     "name": "永沼 瑛太"
+    },
+    {
+     "name": "中村 純羽"
+    },
+    {
+     "name": "中村 有"
+    },
+    {
+     "name": "永山 賢",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "凪 海音"
+    },
+    {
+     "name": "夏目 聖大"
+    },
+    {
+     "name": "那覇 琉真"
+    },
+    {
+     "name": "成田 粋"
+    },
+    {
+     "name": "鳴海 あさひ"
+    },
+    {
+     "name": "西田 瑛音"
+    },
+    {
+     "name": "二宮 一樹",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "希望"
+    },
+    {
+     "name": "林 徳寿"
+    },
+    {
+     "name": "萩原 竜斗"
+    },
+    {
+     "name": "玻名城 空"
+    },
+    {
+     "name": "濱里 珀琉"
+    },
+    {
+     "name": "林 新竜"
+    },
+    {
+     "name": "葉山 ことり"
+    },
+    {
+     "name": "原 昇亜"
+    },
+    {
+     "name": "平山 湊斗",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "福本 花道"
+    },
+    {
+     "name": "藤澤 敬梧"
+    },
+    {
+     "name": "藤原 聖"
+    },
+    {
+     "name": "本多 朗"
+    },
+    {
+     "name": "松岡 郁弥"
+    },
+    {
+     "name": "松下 新史"
+    },
+    {
+     "name": "松本 隆太郎"
+    },
+    {
+     "name": "松山 聖矢"
+    },
+    {
+     "name": "間山 陽色"
+    },
+    {
+     "name": "丸山 レオン",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "水上 星矢"
+    },
+    {
+     "name": "宮﨑 大空"
+    },
+    {
+     "name": "宮崎 琉壱"
+    },
+    {
+     "name": "宮里 怜"
+    },
+    {
+     "name": "宮原 舜登"
+    },
+    {
+     "name": "宮良 大"
+    },
+    {
+     "name": "森口 智仁",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "門馬 幸斗"
+    },
+    {
+     "name": "矢島 優斗"
+    },
+    {
+     "name": "矢野原 圭吾",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "山口 暖人"
+    },
+    {
+     "name": "山下 唯登"
+    },
+    {
+     "name": "横山 瑛音"
+    },
+    {
+     "name": "吉井 悠真"
+    },
+    {
+     "name": "吉浦 陽"
+    },
+    {
+     "name": "吉岡 蒼"
+    },
+    {
+     "name": "吉﨑 翼"
+    },
+    {
+     "name": "吉澤 レイン",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "吉田 颯真"
+    },
+    {
+     "name": "相原 一心"
+    },
+    {
+     "name": "阿久根 温世"
+    },
+    {
+     "name": "飯世 善文"
+    },
+    {
+     "name": "大野 遥斗"
+    },
+    {
+     "name": "柏木 悠"
+    },
+    {
+     "name": "久昌 歩夢"
+    },
+    {
+     "name": "越山 敬達"
+    },
+    {
+     "name": "洸瑛"
+    },
+    {
+     "name": "近藤 駿太"
+    },
+    {
+     "name": "笹原 遼雅"
+    },
+    {
+     "name": "三戸 琳仁"
+    },
+    {
+     "name": "志賀 李玖"
+    },
+    {
+     "name": "荘司 亜虎"
+    },
+    {
+     "name": "涼瀬 一颯"
+    },
+    {
+     "name": "高岡 ミロ"
+    },
+    {
+     "name": "高桑 真之"
+    },
+    {
+     "name": "髙橋 夢人"
+    },
+    {
+     "name": "武田 創世"
+    },
+    {
+     "name": "竹内 黎"
+    },
+    {
+     "name": "竹野 世梛"
+    },
+    {
+     "name": "田村 颯大"
+    },
+    {
+     "name": "千田 波空斗"
+    },
+    {
+     "name": "知念英和"
+    },
+    {
+     "name": "筒井 俊旭"
+    },
+    {
+     "name": "冨田 侑暉"
+    },
+    {
+     "name": "徳井 太一"
+    },
+    {
+     "name": "長野 蒼大"
+    },
+    {
+     "name": "中村 旺太郎"
+    },
+    {
+     "name": "芳賀 柊斗"
+    },
+    {
+     "name": "橋 新夢"
+    },
+    {
+     "name": "畑 駿平"
+    },
+    {
+     "name": "葉山 侑樹"
+    },
+    {
+     "name": "松崎 朔弥"
+    },
+    {
+     "name": "宮本 琉成"
+    },
+    {
+     "name": "森田 璃空"
+    },
+    {
+     "name": "守本 勝俱"
+    },
+    {
+     "name": "八神 遼介"
+    },
+    {
+     "name": "山本 龍人"
+    },
+    {
+     "name": "米尾 賢人"
+    }
+   ],
    "aliases": [
     "Not Found",
     "by standard"
    ],
-   "excludeFromRanking": true,
-   "excludeFromPromotion": true,
    "photoSource": "official_site",
    "photoSourceUrl": "https://ebidan.com/",
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "membersKo": [
     "相場 凛星",
     "蒼井 凱斗",
@@ -127533,10 +128120,12 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-29 유키 #114053: 미성년자가 섞여 있을 수 있어 랭킹·홍보 노출 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members 149명은 그대로 유지(공연 일정 카드에는 종전대로 표시). 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp).",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-30 세나님 지시 #114969·#114992(미성년 멤버 기준 갱신): 공식 프로필 https://ebidan.com/profiles 149명 전원의 생년월일(각 멤버 페이지 https://ebidan.com/<slug> 生年月日) 확인 → 2026-12-30 기준 2014-04-01 이전 출생 127명은 중학생 이상(랭킹·홍보 해제), 2014-04-02 이후 출생 22명은 초등학생(개인 excludeFromRanking·excludeFromPromotion true · photo·xUrl 없음). 팀 단위 excludeFromRanking·excludeFromPromotion 해제. 초등학생 멤버가 1명 이상 있는 팀 → privacyNotice(JA/KO)로 모달 보호 안내 표시. 개별 생년월일·명단은 내부 보고(#114969) 참고 — 초등학생 개인정보 보호를 위해 공개 데이터에는 적지 않는다. 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp — 팀 로고로 유지).",
    "aliasOf": "EBiDAN NEXT",
-   "excludeFromRanking": true,
-   "excludeFromPromotion": true
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   }
   },
   {
    "name": "Not Secured,Loose Ends",
@@ -133250,10 +133839,12 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-29 유키 #114053: 미성년자가 섞여 있을 수 있어 랭킹·홍보 노출 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members 149명은 그대로 유지(공연 일정 카드에는 종전대로 표시). 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp).",
+   "evidence": "2026-12-29 라운드11 스캔 — 공식 사이트 https://ebidan.com/ (200, og:title EBiDAN NEXT オフィシャルサイト · 「スターダストプロモーション所属、新人&若手俳優集団 恵比寿学園男子部 ”EBiDAN”（エビダン）研究生公式サイト」) · 멤버 프로필 https://ebidan.com/profiles (200) 149명 · 공식 X @ebi_dan https://x.com/ebi_dan · 하위 유닛 행 'Not Found'·'by standard' → 별칭 2건. → category major (STARDUST PROMOTION 소속 研究生 — 2026-12-29 유키 #114053 지적으로 underground→major 정정). 2026-12-30 세나님 지시 #114969·#114992(미성년 멤버 기준 갱신): 공식 프로필 https://ebidan.com/profiles 149명 전원의 생년월일(각 멤버 페이지 https://ebidan.com/<slug> 生年月日) 확인 → 2026-12-30 기준 2014-04-01 이전 출생 127명은 중학생 이상(랭킹·홍보 해제), 2014-04-02 이후 출생 22명은 초등학생(개인 excludeFromRanking·excludeFromPromotion true · photo·xUrl 없음). 팀 단위 excludeFromRanking·excludeFromPromotion 해제. 초등학생 멤버가 1명 이상 있는 팀 → privacyNotice(JA/KO)로 모달 보호 안내 표시. 개별 생년월일·명단은 내부 보고(#114969) 참고 — 초등학생 개인정보 보호를 위해 공개 데이터에는 적지 않는다. 사진은 공식 사이트 og:image https://ebidan.com/assets/ebidannext/app/ogp.png (EBiDAN NEXT 로고, 300×300 webp — 팀 로고로 유지).",
    "aliasOf": "EBiDAN NEXT",
-   "excludeFromRanking": true,
-   "excludeFromPromotion": true
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   }
   },
   {
    "name": "byakko",
@@ -160117,10 +160708,15 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시).",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시). · 2026-12-30 세나님 지시 #114969·#114992: 초등학생 5인 유닛 — 랭킹·홍보 제외 유지(excludeFromRanking·excludeFromPromotion true, 별칭 행 野々下璃子(天神娘) 포함). 초등학생 팀 개인정보 보호 규칙으로 팀 사진·photoSource·photoSourceUrl 삭제, 멤버 개인 사진·X 링크 없음(memberProfiles 5명 excludeFromRanking·excludeFromPromotion true), hidePhotosAndMemberX=true·privacyNotice(JA/KO)로 모달 보호 안내 표시.",
    "aliasOf": "天神娘",
    "excludeFromRanking": true,
    "excludeFromPromotion": true,
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "노노시타리코(텐진무스메)"
   },
   {
@@ -166317,8 +166913,7 @@
    "target_type": "idol",
    "sources": [],
    "eventCount": 0,
-   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시).",
-   "photo": "assets/teams/t7b57ba32.webp",
+   "evidence": "2026-12-29 라운드9 스캔 — 공식 https://spiral-w.jp/tenjinmusume/ (株式会社スパイラルミュージック・ウエスト 「福岡発、小学生5人からなるご当地アイドルユニット」 · 멤버 小島かえで·野々下璃子·宮嶌ひな·渚ここな·はなぱんまん) · jpop-idol.live 掲載メンバー 6명(桜庭明愛 포함 · 사이트 갱신 차) · 공식 X 핸들은 확인하지 못해 links.x 없음. 사진은 공식 사이트 그룹 사진(5명·天神娘 로고). · 2026-12-29 유키 제안·세나님 동의(#113668): 초등학생 5인 유닛이라 랭킹·홍보 노출에서 제외 — excludeFromRanking=true(랭킹 멤버·팀 합계 제외) · excludeFromPromotion=true(주목 공연 TOP 10·이달의 신인 등 홍보 목록 제외). 프로필·members는 삭제하지 않고 그대로 유지(공연 일정 카드에는 종전대로 표시). · 2026-12-30 세나님 지시 #114969·#114992: 초등학생 5인 유닛 — 랭킹·홍보 제외 유지(excludeFromRanking·excludeFromPromotion true, 별칭 행 野々下璃子(天神娘) 포함). 초등학생 팀 개인정보 보호 규칙으로 팀 사진·photoSource·photoSourceUrl 삭제, 멤버 개인 사진·X 링크 없음(memberProfiles 5명 excludeFromRanking·excludeFromPromotion true), hidePhotosAndMemberX=true·privacyNotice(JA/KO)로 모달 보호 안내 표시.",
    "bioJa": "天神娘（てんじんむすめ）は福岡発のご当地アイドルユニット。スパイラルミュージック・ウエスト所属。小島かえで・野々下璃子・宮嶌ひな・渚ここな・はなぱんまんの5人組。",
    "members": [
     "小島かえで",
@@ -166330,13 +166925,48 @@
    "links": {
     "official": "https://spiral-w.jp/tenjinmusume/"
    },
+   "memberProfiles": [
+    {
+     "name": "小島かえで",
+     "nameKo": "고지마 카에데",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "野々下璃子",
+     "nameKo": "노노시타 리코",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "宮嶌ひな",
+     "nameKo": "미야지마 히나",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "渚ここな",
+     "nameKo": "나기사 코코나",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    },
+    {
+     "name": "はなぱんまん",
+     "nameKo": "하나판만",
+     "excludeFromRanking": true,
+     "excludeFromPromotion": true
+    }
+   ],
    "aliases": [
     "野々下璃子(天神娘)"
    ],
    "excludeFromRanking": true,
    "excludeFromPromotion": true,
-   "photoSource": "official_site",
-   "photoSourceUrl": "https://spiral-w.jp/tenjinmusume/",
+   "hidePhotosAndMemberX": true,
+   "privacyNotice": {
+    "ja": "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
+    "ko": "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+   },
    "nameKo": "텐진무스메",
    "membersKo": [
     "고지마 카에데",

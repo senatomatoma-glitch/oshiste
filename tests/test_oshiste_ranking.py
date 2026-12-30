@@ -104,7 +104,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
         # (2026-12-29 유키 1/4 조회 전 보완: SIR 7·椿あやね 1·HANA 7·二宮和也 1 memberProfiles +16 → 7,891 ·
         #  ratio 0.8278→0.8261. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7907)
+        self.assertEqual(doc["coverage"]["totalMembers"], 8080)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -162,7 +162,8 @@ class MemberFollowersDataTests(unittest.TestCase):
     def test_photo_coverage_top100_and_explicit_exceptions_only(self):
         """📷 빈 사진 규칙(2026-12-30): 랭킹 멤버 7,000/7,000 전원 사진 보유 — 빈 사진 예외 0."""
         gaps = followers.photo_gaps(self.doc)
-        self.assertEqual(gaps["top"], [])        # TOP 100 안에서는 예외도 불허
+        self.assertEqual(gaps["top"], [])
+        # TOP 100 안에서는 예외도 불허
         self.assertEqual(gaps["unexpected"], [])  # 명시 예외 밖의 빈 사진 0
         self.assertEqual(gaps["empty"], [])      # 2026-12-29 あまでじ 마지막 2명 보강 → 빈 사진 0 · 예외 목록 비움
         # 2026-12-30 유키 #114119 랭킹 갱신으로 새로 들어온 멤버 17명(TOP100 #91 兎遊 포함) → 공식 X 아바타로 보강
@@ -690,7 +691,8 @@ class SyncScriptTests(unittest.TestCase):
         self.assertFalse(followers.is_quarantine(1200, 1000))      # +20% 통과
         self.assertFalse(followers.is_quarantine(1300, 1000))      # +30% 경계 통과
         self.assertTrue(followers.is_quarantine(1301, 1000))       # +30.1% 보류
-        self.assertTrue(followers.is_quarantine(699, 1000))        # -30.1% 보류
+        self.assertTrue(followers.is_quarantine(699, 1000))
+        # -30.1% 보류
         self.assertTrue(followers.is_quarantine(6001, 1000))       # +5,001명 보류
         self.assertTrue(followers.is_quarantine(26000, 20000))     # 비율 30%·절대 +6,000명 보류
         self.assertFalse(followers.is_quarantine(25000, 20000))    # +25%, +5,000명 경계 통과
@@ -1275,8 +1277,8 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230d">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
         self.assertIn('<script src="assets/ranking.js?v=20261230d" defer></script>', self.html)
-        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
-        self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
+        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261230a">', self.head)
+        self.assertIn('<script src="assets/team-card.js?v=20261230a" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
 
     def test_js_reads_data_and_renders_both_rankings(self):

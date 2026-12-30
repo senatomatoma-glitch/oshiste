@@ -26,6 +26,13 @@
 - K-POP 가드(2026-12-28 세나님 확정): 팀명·별칭에 한글이 있는 팀(K-POP)이거나 팀·멤버 프로필에
   excludeFromRanking=true 가 붙은 팀/멤버는 팔로워 결과가 숫자로 와도 일본 아이돌 랭킹(members·teams 합계)에
   절대 올리지 않는다(excluded["kpop_guard"]). 프로필·링크는 유지하되 랭킹에서만 뺀다.
+- 미성년 멤버 기준(2026-12-30 세나님 지시 #114969·#114992):
+  · 중학생 이상 멤버(2026年度 기준 2014-04-01 이전 출생)는 랭킹·홍보에 모두 올린다.
+  · 초등학생 멤버(2014-04-02 이후 출생)는 멤버 개인(memberProfiles 항목)에 excludeFromRanking=true·
+    excludeFromPromotion=true 를 달아 개인 단위로 랭킹에서 뺀다(is_excluded_member) — 혼합 팀(ハロプロ研修生·EBiDAN NEXT)은
+    팀 단위 플래그를 해제하고 초등학생 멤버 개인만 제외한다.
+  · 초등학생 그룹(天神娘·BABY HEART)은 팀 단위 excludeFromRanking=true·excludeFromPromotion=true 를 유지한다.
+  · 초등학생 멤버는 사진·개인 X 링크를 싣지 않는다(사진 없음 · xUrl 없음 → 결과 매칭돼도 no_profile_x / no photo).
 - 급변 가드(quarantine): 직전 스냅샷(data/idol_member_followers.json) 대비 ±30% 또는 ±5,000명을 넘게
   달라진 값은 자동 보류한다(랭킹에 반영하지 않고 quarantine 목록에만 남김, --no-quarantine 로 해제).
 - 그룹 합계(followersSum)는 **팔로워 수가 확인된 멤버만 더한 값**이고,
@@ -212,7 +219,10 @@ def is_kpop_or_excluded_team(team) -> bool:
 
 
 def is_excluded_member(profile, team_blocked: bool = False) -> bool:
-    """멤버 프로필의 excludeFromRanking=true 또는 K-POP 팀 소속이면 랭킹에서 뺀다."""
+    """멤버 프로필의 excludeFromRanking=true 또는 K-POP 팀 소속이면 랭킹에서 뺀다.
+
+    2026-12-30 #114969·#114992: 초등학생 멤버 개인에도 excludeFromRanking=true 를 달아 혼합 팀에서 개인 단위로 뺀다.
+    """
     if team_blocked:
         return True
     return isinstance(profile, dict) and profile.get("excludeFromRanking") is True

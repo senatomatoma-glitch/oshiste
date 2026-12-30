@@ -279,14 +279,41 @@ class Round12NewProfileTests(unittest.TestCase):
         self.assertIn("柏木由紀", self.pby[NORM("柏木由紀")]["members"])
 
     def test_halopro_trainee_minor_safety(self):
+        # 2026-12-30 세나님 지시 #114969·#114992: 미성년 멤버 기준 갱신
+        #  — 중학생 이상(2014-04-01 이전 출생)은 랭킹·홍보 해제, 초등학생(2014-04-02 이후 출생)만 개인 제외 유지.
         p = self.pby[NORM(HALOPRO)]
         self.assertEqual(p.get("category"), "major")
-        self.assertIs(p.get("excludeFromRanking"), True)
-        self.assertIs(p.get("excludeFromPromotion"), True)
+        # 팀 단위 제외 플래그는 해제(혼합 팀 — 팀 전체를 막지 않는다)
+        self.assertIsNot(p.get("excludeFromRanking"), True)
+        self.assertIsNot(p.get("excludeFromPromotion"), True)
         row = self.tby[NORM(HALOPRO)]
-        self.assertIs(row.get("excludeFromRanking"), True)
-        self.assertIs(row.get("excludeFromPromotion"), True)
-        # 랭킹 데이터에는 ハロプロ研修生 팀·멤버 0건
+        self.assertIsNot(row.get("excludeFromRanking"), True)
+        self.assertIsNot(row.get("excludeFromPromotion"), True)
+        # 멤버 개인: 초등학생 10명만 제외, 중학생 이상 9명은 해제
+        mps = {m["name"]: m for m in p.get("memberProfiles") or []}
+        self.assertEqual(len(mps), 19)
+        elementary = {"染谷彩良", "樋口愛海", "大野愛莉", "宮﨑理帆", "田村梛々", "長井莉依那",
+                      "坂田しおり", "佐藤絢音", "苅部咲良", "佐伯詩春"}
+        middle_plus = set(mps) - elementary
+        self.assertEqual(len(elementary), 10)
+        self.assertEqual(len(middle_plus), 9)
+        for nm in elementary:
+            self.assertIs(mps[nm].get("excludeFromRanking"), True, nm)
+            self.assertIs(mps[nm].get("excludeFromPromotion"), True, nm)
+            self.assertNotIn("photo", mps[nm], nm)
+            self.assertNotIn("xUrl", mps[nm], nm)
+        for nm in middle_plus:
+            self.assertIsNot(mps[nm].get("excludeFromRanking"), True, nm)
+            self.assertIsNot(mps[nm].get("excludeFromPromotion"), True, nm)
+        # 초등학생 멤버가 있는 팀 → 모달 보호 안내 문구(#114992)
+        pn = p.get("privacyNotice") or {}
+        self.assertEqual(pn.get("ja"), "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。")
+        self.assertEqual(pn.get("ko"), "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다.")
+        self.assertIsNot(p.get("hidePhotosAndMemberX"), True)  # 혼합 팀은 팀 단위 사진·X 일괄 숨김 아님
+        # 팀 행에도 같은 멤버 프로필·안내 문구가 실린다
+        self.assertEqual(len(row.get("memberProfiles") or []), 19)
+        self.assertEqual((row.get("privacyNotice") or {}).get("ja"), pn.get("ja"))
+        # 랭킹 데이터에는 ハロプロ研修生 팀·멤버 0건(팔로워 수집 전)
         self.assertFalse(any("研修生" in (t.get("name") or "") for t in self.mf["teams"]))
         self.assertFalse(any("研修生" in json.dumps(m, ensure_ascii=False) for m in self.mf["members"]))
 
@@ -438,11 +465,14 @@ class Round12CoverageTests(unittest.TestCase):
         # 라운드11 신규 프로필·유키 EBiDAN NEXT 안전 플래그 보존
         self.assertIsNotNone(self.pby.get(NORM("Number_i")))
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)
-        self.assertIs(self.tby[NORM("EBiDAN NEXT")].get("excludeFromRanking"), True)
+        # 2026-12-30 #114969: EBiDAN NEXT 팀 단위 플래그는 해제 → 초등학생 멤버 개인 플래그로 대체
+        self.assertIsNot(self.tby[NORM("EBiDAN NEXT")].get("excludeFromRanking"), True)
+        self.assertTrue(any(m.get("excludeFromRanking") is True
+                            for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) → #114278/#114357 정리로 7,000명 · 1,391팀
         self.assertEqual(self.mf["counts"]["members"], 7000)
         self.assertEqual(self.mf["counts"]["teams"], 1391)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7907)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8080)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                                  "teamsMajor": 58, "teamsUnderground": 1333})
         # 과거 랭킹 스냅샷(2026-12-28)과 새 스냅샷(2026-12-30) 모두 보존

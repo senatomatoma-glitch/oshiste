@@ -8,7 +8,7 @@
 
   // JSON 데이터 5종 캐시 버스터(T-375) — 배포일 버전(?v=)을 붙여 브라우저·CDN 캐시를 비운다.
   // fetch 의 캐시 정책(no-cache / no-store)은 그대로 둔다.
-  var DATA_VER = "20261228";
+  var DATA_VER = "20261230";
   function dataUrl(path) { return path + (path.indexOf("?") === -1 ? "?" : "&") + "v=" + DATA_VER; }
   var DATA_URL = dataUrl("data/idol_teams.json");
   // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
@@ -67,6 +67,7 @@
       members: "멤버",
       memberSection: "👥 멤버",
       memberX: "X 프로필",
+      privacyNotice: "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다.",
       count: function (n) { return n + "명"; },
       cta: "이 팀의 다른 공연 보기",
       xSearch: "X에서 검색",
@@ -116,6 +117,7 @@
       members: "メンバー",
       memberSection: "👥 メンバー",
       memberX: "X プロフィール",
+      privacyNotice: "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。",
       count: function (n) { return n + "人"; },
       cta: "このチームの他の公演を見る",
       xSearch: "Xで検索",
@@ -925,7 +927,8 @@
     var displayName = (lang === "ko" && team && team.nameKo) ? team.nameKo : name;
 
     var ava = el("div", "tc-ava");
-    var photo = team ? safeUrl(team.photo) : "";
+    // 2026-12-30 세나님 지시 #114992: 초등학생 팀(hidePhotosAndMemberX)은 팀 사진도 싣지 않는다.
+    var photo = (team && team.hidePhotosAndMemberX !== true) ? safeUrl(team.photo) : "";
     var img = document.createElement("img");
     img.alt = "";
     img.loading = "eager";
@@ -1186,24 +1189,48 @@
     return null;
   }
 
-  /* memberProfiles: 멤버 사진·이름·개인 X 링크. 안전한 값만 통과시킨다. */
+  /* memberProfiles: 멤버 사진·이름·개인 X 링크. 안전한 값만 통과시킨다.
+   * 2026-12-30 세나님 지시 #114992 (초등학생 멤버 개인정보 보호): hidePhotosAndMemberX 팀이거나
+   * 초등학생으로 제외 표시(excludeFromRanking·excludeFromPromotion)된 멤버는 사진·개인 X 링크를 싣지 않는다. */
   function memberProfilesView(team) {
     var list = (team && Array.isArray(team.memberProfiles)) ? team.memberProfiles : [];
+    var hideAll = !!(team && team.hidePhotosAndMemberX === true);
     var out = [];
     list.forEach(function (m) {
       if (!m || typeof m !== "object") return;
       var name = String(m.name || "").trim();
       var nameKo = String(m.nameKo || "").trim();
       if (!name && !nameKo) return;
+      var restricted = hideAll || m.excludeFromRanking === true || m.excludeFromPromotion === true;
       var x = String(m.xUrl || "").trim();
       out.push({
         name: name,
         nameKo: nameKo,
-        photo: safeUrl(m.photo),
-        xUrl: /^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : ""
+        photo: restricted ? "" : safeUrl(m.photo),
+        xUrl: restricted ? "" : (/^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : "")
       });
     });
     return out;
+  }
+
+  /* 초등학생 멤버 보호 안내 문구(2026-12-30 #114992) — 데이터의 privacyNotice(ja/ko)를 우선 쓰고,
+   * 없으면 초등학생 멤버(제외 플래그 · hidePhotosAndMemberX)가 1명 이상 있는 팀에만 기본 문구를 돌려준다. */
+  function privacyNoticeText(team, lang) {
+    if (!team || typeof team !== "object") return "";
+    var n = team.privacyNotice;
+    if (n && typeof n === "object") {
+      var v = lang === "ja" ? (n.ja || n.ko || "") : (n.ko || n.ja || "");
+      if (String(v).trim()) return String(v).trim();
+    }
+    var hasElementary = team.hidePhotosAndMemberX === true;
+    if (!hasElementary && Array.isArray(team.memberProfiles)) {
+      hasElementary = team.memberProfiles.some(function (m) {
+        return !!(m && (m.excludeFromRanking === true || m.excludeFromPromotion === true));
+      });
+    }
+    if (!hasElementary) return "";
+    var tr = I18N[lang] || I18N.ko;
+    return tr.privacyNotice || "";
   }
 
   function renderMemberProfiles(team, lang) {
@@ -1734,6 +1761,14 @@
     // KO 소개는 KO 원문(team.bio)만 — 일본어 bioJa 만 있는 팀은 KO 모달에서 소개를 비운다
     var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || "");
     if (bio) body.appendChild(el("p", "tc-bio", bio));
+
+    // 🔒 초등학생 멤버 개인정보 보호 안내(2026-12-30 #114992) — 사진·멤버 X 링크를 싣지 않는 이유
+    var privacyNotice = privacyNoticeText(team, lang);
+    if (privacyNotice) {
+      var pn = el("p", "tc-privacy-notice", privacyNotice);
+      pn.setAttribute("data-privacy-notice", "1");
+      body.appendChild(pn);
+    }
 
     var base = lang === "ja" ? (team.base || team.baseKo) : (team.baseKo || team.base);
     var memberList = (lang === "ko" && Array.isArray(team.membersKo)) ? team.membersKo : team.members;
