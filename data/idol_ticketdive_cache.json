@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-30T09:29:39+09:00",
+ "updatedAt": "2026-12-30T10:08:42+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -7284,7 +7284,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-30T09:29:39+09:00",
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -17527,7 +17527,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/Toukei20": {
-   "fetchedAt": "2026-12-30T09:29:39+09:00",
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -56137,6 +56137,524 @@
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",
    "price": "¥700〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://t-dv.com/agefes1230": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-12",
+   "saleStartEarliest": "2026-12-12T20:00+09:00",
+   "saleEnd": "2026-12-30T00:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-12T20:00+09:00",
+     "end": "2026-12-30T00:00+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "uwGndSfJKnE1x1JGbOiz"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "uwGndSfJKnE1x1JGbOiz",
+     "date": "2026-12-30",
+     "name": "Viblue EBISU",
+     "open": "2026-12-29T15:00:00.000Z",
+     "start": "2026-12-29T15:00:00.000Z",
+     "venue": "Viblue EBISU"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 +¥500",
+   "walkInNoteKo": "당일권 +¥500",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/nyanmatch2027newyear": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-29",
+   "saleStartEarliest": "2026-12-29T21:00+09:00",
+   "saleEnd": "2027-01-05T19:15+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "前売券販売",
+     "labelKo": "사전권 판매",
+     "kind": "first",
+     "start": "2026-12-29T21:00+09:00",
+     "end": "2027-01-05T19:15+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "FVg8G1JG1sz2SR53pgzP"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "FVg8G1JG1sz2SR53pgzP",
+     "date": "2027-01-05",
+     "name": "NINESPICES",
+     "open": "2027-01-05T09:45:00.000Z",
+     "start": "2027-01-05T10:15:00.000Z",
+     "venue": "NINESPICES"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,900〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/ntknewyear2027": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-29",
+   "saleStartEarliest": "2026-12-29T22:00+09:00",
+   "saleEnd": "2027-01-06T19:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先着販売",
+     "labelKo": "선착 판매",
+     "kind": "first",
+     "start": "2026-12-29T22:00+09:00",
+     "end": "2027-01-06T19:00+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "UFzaSbTANFlxTVHN4utg"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "UFzaSbTANFlxTVHN4utg",
+     "date": "2027-01-06",
+     "name": "NINESPICES",
+     "open": "2027-01-06T09:30:00.000Z",
+     "start": "2027-01-06T10:00:00.000Z",
+     "venue": "NINESPICES"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,500〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/OusamaYuBirthday0108": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-30T18:00+09:00",
+   "saleEnd": "2027-01-08T18:25+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T18:00+09:00",
+     "end": "2027-01-08T18:25+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "ISmvYm4u2qZ7oDbQEonh"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "ISmvYm4u2qZ7oDbQEonh",
+     "date": "2027-01-08",
+     "name": "ナンバーゲート",
+     "open": "2027-01-08T09:00:00.000Z",
+     "start": "2027-01-08T09:25:00.000Z",
+     "venue": "ナンバーゲート"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/IDOLCAPSULE_vol5": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-30",
+   "saleStartEarliest": "2026-12-30T20:00+09:00",
+   "saleEnd": "2027-01-10T16:20+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-30T20:00+09:00",
+     "end": "2027-01-10T16:20+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "OwWoVbxHGxKzFxXTDGwO"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "OwWoVbxHGxKzFxXTDGwO",
+     "date": "2027-01-10",
+     "name": "clubasia",
+     "open": "2027-01-10T07:00:00.000Z",
+     "start": "2027-01-10T07:20:00.000Z",
+     "venue": "clubasia"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥2,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/TU3z81quiI7l8Grt7MUB": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-11-18",
+   "saleStartEarliest": "2026-11-18T20:00+09:00",
+   "saleEnd": "2027-01-11T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-18T20:00+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "Bst07eEUuLAxCGjifDl3"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "Bst07eEUuLAxCGjifDl3",
+     "date": "2027-01-12",
+     "name": "Zepp Shinjuku",
+     "open": "2027-01-12T08:30:00.000Z",
+     "start": "2027-01-12T09:30:00.000Z",
+     "venue": "Zepp Shinjuku"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,500〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/miyako_graduation": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-21",
+   "saleStartEarliest": "2026-12-15T21:00+09:00",
+   "saleEnd": "2027-01-12T17:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-15T21:00+09:00",
+     "end": "2026-12-20T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "lottery",
+     "stageIds": [
+      "IM0oOriMcq6sAUfc1bG5"
+     ]
+    },
+    {
+     "labelJa": "前売りチケット",
+     "labelKo": "사전 티켓",
+     "kind": "first",
+     "start": "2026-12-21T21:00+09:00",
+     "end": "2027-01-12T17:00+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "IM0oOriMcq6sAUfc1bG5"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "IM0oOriMcq6sAUfc1bG5",
+     "date": "2027-01-12",
+     "name": "Studio Freedom",
+     "open": "2027-01-12T08:30:00.000Z",
+     "start": "2027-01-12T08:50:00.000Z",
+     "venue": "Studio Freedom"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/scramble0112": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-29",
+   "saleStartEarliest": "2026-12-29T22:00+09:00",
+   "saleEnd": "2027-01-12T19:15+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-29T22:00+09:00",
+     "end": "2027-01-12T19:15+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "mhp53wpOuIFpwkfSgPSY"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "mhp53wpOuIFpwkfSgPSY",
+     "date": "2027-01-12",
+     "name": "PANHEAD GROOVE",
+     "open": "2027-01-12T10:00:00.000Z",
+     "start": "2027-01-12T10:15:00.000Z",
+     "venue": "PANHEAD GROOVE"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥2,000",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/alchord03": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-12-15",
+   "saleStartEarliest": "2026-12-15T22:00+09:00",
+   "saleEnd": "2027-01-12T18:55+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行販売",
+     "labelKo": "선행 판매",
+     "kind": "first",
+     "start": "2026-12-15T22:00+09:00",
+     "end": "2027-01-12T18:55+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "5GRo7GxFwCTJlCuSYPAP"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "5GRo7GxFwCTJlCuSYPAP",
+     "date": "2027-01-12",
+     "name": "下北沢 MOSAiC",
+     "open": "2027-01-12T09:30:00.000Z",
+     "start": "2027-01-12T09:55:00.000Z",
+     "venue": "下北沢 MOSAiC"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,500〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://t-dv.com/ChaiderAsiaTour_05": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-10-08",
+   "saleStartEarliest": "2026-10-08T22:30+09:00",
+   "saleEnd": "2027-02-07T23:59+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-10-08T22:30+09:00",
+     "end": "2026-11-15T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "GQocmjqMlxr182hSgXP1"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-06T22:30+09:00",
+     "end": "2026-12-15T23:59+09:00",
+     "status": "",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "l4VMUnl49cu0z7Dhu0Nr"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-08T22:30+09:00",
+     "end": "2027-01-11T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "RvHjlkEJtq1IMdIqQevn"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-06T22:30+09:00",
+     "end": "2027-02-07T23:59+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "ZhQX9YXMgAylptpNFyXC"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "GQocmjqMlxr182hSgXP1",
+     "date": "2026-11-16",
+     "name": "【Chapter 1.5】TOKYO単独1.5",
+     "open": "2026-11-16T10:00:00.000Z",
+     "start": "2026-11-16T10:30:00.000Z",
+     "venue": "SHIBUYA DIVE"
+    },
+    {
+     "id": "l4VMUnl49cu0z7Dhu0Nr",
+     "date": "2026-12-16",
+     "name": "【Chapter 2.5】TOKYO単独2.5",
+     "open": "2026-12-16T10:00:00.000Z",
+     "start": "2026-12-16T10:30:00.000Z",
+     "venue": "SHIBUYA DIVE"
+    },
+    {
+     "id": "RvHjlkEJtq1IMdIqQevn",
+     "date": "2027-01-12",
+     "name": "【Chapter 3.5】TOKYO単独3.5",
+     "open": "2027-01-12T10:00:00.000Z",
+     "start": "2027-01-12T10:30:00.000Z",
+     "venue": "Spotify O-nest"
+    },
+    {
+     "id": "ZhQX9YXMgAylptpNFyXC",
+     "date": "2027-02-08",
+     "name": "【Chapter 4.5】TOKYO単独4.5",
+     "open": "2027-02-08T10:00:00.000Z",
+     "start": "2027-02-08T10:30:00.000Z",
+     "venue": "Spotify O-nest"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
+   "price": "¥600〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/brainbeat08": {
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "saleStart": "2026-11-30",
+   "saleStartEarliest": "2026-11-30T22:00+09:00",
+   "saleEnd": "2027-01-12T19:20+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売（SS）",
+     "labelKo": "일반 판매 (SS)",
+     "kind": "first",
+     "start": "2026-11-30T22:00+09:00",
+     "end": "2027-01-12T17:00+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "9UBObIS2C6y6XffEW2uI"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-11-30T22:00+09:00",
+     "end": "2027-01-12T19:20+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "first",
+     "stageIds": [
+      "9UBObIS2C6y6XffEW2uI"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "9UBObIS2C6y6XffEW2uI",
+     "date": "2027-01-12",
+     "name": "日暮里ネコシアター",
+     "open": "2027-01-12T09:35:00.000Z",
+     "start": "2027-01-12T10:20:00.000Z",
+     "venue": "日暮里ネコシアター"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ng",
+   "walkInNoteJa": "売切",
+   "walkInNoteKo": "매진",
+   "price": "¥1,000〜",
    "priceAware": true,
    "goodsPrices": []
   }
