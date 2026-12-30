@@ -338,9 +338,9 @@ class Round18CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3355)
         self.assertGreaterEqual(round(pct, 2), 89.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 400)
-        self.assertEqual(c["target_type"].get("artist", 0), 1345)
+        self.assertEqual(c["target_type"].get("artist", 0), 1339)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,339
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1155)
+        self.assertEqual(c["category"].get("artist"), 1149)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,149
         self.assertEqual(c["category"].get("major"), 485)
         self.assertEqual(len(self.prof_doc["teams"]), 2451)
         for name in NEWPROF:

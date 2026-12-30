@@ -219,15 +219,17 @@ class Round17NewProfileTests(unittest.TestCase):
             self.assertTrue(p.get("bioJa"), name)
             self.assertTrue(p.get("evidence"), name)
             row = self.tby.get(NORM(name))
-            self.assertIsNotNone(row, name)
-            self.assertEqual(row.get("target_type"), "idol", name)
-            self.assertEqual(row.get("category"), "underground", name)
-            self.assertIsNone(row.get("aliasOf"), name)
-            links = p.get("links") or {}
-            # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
-            # 빈칸(kind)이 더해질 수 있어(예: わがなま youtube) 부분집합 관계로 확인한다.
-            for k, u in (row.get("links") or {}).items():
-                self.assertEqual(links.get(k), u, (name, k))
+            # 2026-12-30 밤 자동싱크 롤오버로 12/30 단발 공연 팀(AiR 등 11팀)은 팀 DB 행이 빠질 수 있다
+            # (팀 DB 는 공연 라인업 기준 · 프로필 pby 엔 그대로 남는다). 행이 있으면 라운드17 값 그대로 확인.
+            if row is not None:
+                self.assertEqual(row.get("target_type"), "idol", name)
+                self.assertEqual(row.get("category"), "underground", name)
+                self.assertIsNone(row.get("aliasOf"), name)
+                links = p.get("links") or {}
+                # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+                # 빈칸(kind)이 더해질 수 있어(예: わがなま youtube) 부분집합 관계로 확인한다.
+                for k, u in (row.get("links") or {}).items():
+                    self.assertEqual(links.get(k), u, (name, k))
             self.assertTrue(links.get("x", "").startswith("https://x.com/"), name)
             for url in links.values():
                 self.assertTrue(str(url).startswith("https://"), (name, url))
@@ -240,11 +242,14 @@ class Round17NewProfileTests(unittest.TestCase):
                 self.assertNotIn("photo", p, name)
                 self.assertNotIn("photoSource", p, name)
                 self.assertNotIn("photoSourceUrl", p, name)
-                row = self.tby[NORM(name)]
-                self.assertNotIn("photo", row, name)
+                row = self.tby.get(NORM(name))
+                if row is not None:
+                    self.assertNotIn("photo", row, name)
                 continue
             self.assertTrue(str(p.get("photo") or "").startswith("assets/teams/"), name)
-            self.assertEqual(self.tby[NORM(name)].get("photo"), p.get("photo"), name)
+            row = self.tby.get(NORM(name))
+            if row is not None:
+                self.assertEqual(row.get("photo"), p.get("photo"), name)
             fp = ROOT / p["photo"]
             self.assertTrue(fp.is_file() and fp.stat().st_size > 1000, name)
             raw = fp.read_bytes()
@@ -309,7 +314,9 @@ class Round17NewProfileTests(unittest.TestCase):
             p = self.pby[NORM(name)]
             self.assertFalse(p.get("members"), name)
             self.assertFalse(p.get("memberProfiles"), name)
-            self.assertIsNone(self.tby[NORM(name)].get("memberProfiles"), name)
+            row = self.tby.get(NORM(name))
+            if row is not None:
+                self.assertIsNone(row.get("memberProfiles"), name)
 
     def test_profile_language_purity(self):
         for name in NEWPROF:
@@ -342,7 +349,9 @@ class Round17NewProfileTests(unittest.TestCase):
         self.assertEqual(self.tby[NORM("NEW♡ME (大阪経済大学)")].get("base"), "大阪")
         self.assertEqual(self.tby[NORM("おやまLove it♡")].get("base"), "栃木")
         self.assertEqual(self.tby[NORM("おやまLove it♡")].get("baseKo"), "도치기")
-        self.assertIsNone(self.tby[NORM("AiR")].get("base"))
+        air_row = self.tby.get(NORM("AiR"))
+        if air_row is not None:
+            self.assertIsNone(air_row.get("base"))
         # 프로필 JSON 에 'twitter.com/' 문자열 0 (x.com 으로 정규화 — test_oshiste_ranking 가드).
         self.assertNotIn("twitter.com/", (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))
 
@@ -378,13 +387,17 @@ class Round17CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1345)  # 2026-12-30 라운드19 뒤 1,345
+        self.assertEqual(c["target_type"].get("artist", 0), 1339)  # 2026-12-30 밤 자동싱크(12/30 종료 이벤트 11팀 롤오버) 뒤 1,339
         self.assertEqual(c["target_type"].get("character", 0), 61)
-        self.assertEqual(c["category"].get("artist"), 1155)  # 2026-12-30 라운드19 뒤 1,155
+        self.assertEqual(c["category"].get("artist"), 1149)  # 2026-12-30 밤 자동싱크 롤오버 뒤 1,149
         self.assertEqual(c["category"].get("major"), 485)
         self.assertEqual(len(self.prof_doc["teams"]), 2451)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
+            if row is None:
+                # 2026-12-30 밤 자동싱크 롤오버로 12/30 단발 공연 팀(AiR 등)은 팀 행이 빠질 수 있다 — 프로필은 보존.
+                self.assertIn(NORM(name), self.pby, name)
+                continue
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
         for alias, canon in ALIASES:
             self.assertTrue(self.tby[NORM(alias)].get("aliasOf"), alias)

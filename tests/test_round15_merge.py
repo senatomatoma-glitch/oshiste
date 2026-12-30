@@ -363,7 +363,7 @@ class Round15CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3300)
         self.assertGreaterEqual(round(pct, 2), 88.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 430)
-        self.assertEqual(c["target_type"].get("artist", 0), 1345)  # 2026-12-30 라운드19 뒤 1,345
+        self.assertEqual(c["target_type"].get("artist", 0), 1339)  # 2026-12-30 밤 자동싱크(12/30 종료 이벤트 11팀 롤오버) 뒤 1,339
         self.assertEqual(c["target_type"].get("character", 0), 61)
         self.assertEqual(len(self.prof_doc["teams"]), 2451)
         for name in NEWPROF:
