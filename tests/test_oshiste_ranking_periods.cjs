@@ -89,8 +89,8 @@ test('ranking.html: 주/월/분기/반년/연도 기간 탭 5개 · KO/JA 라벨
   assert.ok(chips < RANKING_HTML.indexOf('id="rk-delta-note"'), 'period tabs above delta note');
   assert.ok(chips < RANKING_HTML.indexOf('class="rk-tabs"'), 'period tabs above member/team tabs');
   // 캐시 버스팅 갱신
-  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230d">'));
-  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230d" defer></script>'));
+  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230e">'));
+  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230e" defer></script>'));
 });
 
 test('ranking.css: 5버튼 한 줄 그리드 · 슬림 pill · 소프트 화이트 + 핑크 액티브 · 모바일 34px', () => {
@@ -566,10 +566,21 @@ test('#114941: 팀 필터·검색으로 걸러도 1,2,3 으로 다시 매기지 
   const ugTeam = FOLLOWERS.teams.filter((t) => t.tier === 'underground').sort((a, b) => a.rank - b.rank)[0];
   assert.equal(core.displayRankOf(ugTeam), ugTeam.tierRank);
   core.setTier('all');
-  // 렌더는 필터된 집합 기준 rankMapByDesc 가 아니라 displayRankOf 를 쓴다
+  // 렌더는 팀·검색 필터에서는 rankMapByDesc 로 다시 매기지 않고 displayRankOf 를 쓴다.
+  // 2026-12-30 #116671 — 지역 탭 + 검색·그룹 필터 없음일 때만 지역 내 순위(regionRankActive)로 다시 매긴다.
   assert.ok(RANKING_JS.includes('memberRowHtml(m, displayRankOf(m))'));
   assert.ok(RANKING_JS.includes('teamRowHtml(t, displayRankOf(t))'));
   const renderMembers = RANKING_JS.slice(RANKING_JS.indexOf('function renderMembers()'), RANKING_JS.indexOf('function renderTeams()'));
-  assert.ok(!renderMembers.includes('rankMapByDesc'), 'renderMembers no longer renumbers filtered rows');
+  assert.ok(renderMembers.includes('regionRankActive'));
+  core.setTab('members');
+  core.setRegion('all'); core.setSearch(''); core.setTeam('all');
+  assert.equal(core.regionRankActive(), false, '전체 지역은 지역 순위 아님');
+  core.setRegion('osaka');
+  assert.equal(core.regionRankActive(), true, '지역 탭 + 검색·그룹 필터 없음 → 지역 순위');
+  core.setSearch('하야카와');
+  assert.equal(core.regionRankActive(), false, '검색어 입력 시 원래 순위 유지');
+  core.setSearch(''); core.setTeam('me');
+  assert.equal(core.regionRankActive(), false, '그룹 필터 시 원래 순위 유지');
+  core.setTeam('all'); core.setRegion('all');
   core.setData(null);
 });

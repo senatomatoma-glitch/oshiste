@@ -9,6 +9,10 @@
   "use strict";
 
   var DATA_URL = "data/idol_member_followers.json";
+  /* 🌐 SNS 합계(팬파워) — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 실측 합계.
+   * 2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 미유 IG 전수 #116738.
+   *  수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이라 값이 없는 칸은 「미수집 / 未収集」으로 그린다. */
+  var SNS_DATA_URL = "data/idol_sns_totals.json";
   /* 증감 기간 탭 — 2026-12-30 세나님 확정 #114489·#114494: 증감수는 주 / 월 / 분기 / 반년 / 연도.
    *  - 주(7일)는 기존 기본값(문서의 comparedTo = 가장 가까운 과거 스냅샷)을 그대로 쓴다.
    *  - 월(30)·분기(90)·반년(180)·연도(365)는 「오늘 - 기간일」 이전에 있는 스냅샷 중 가장 최근 것을 골라
@@ -91,6 +95,14 @@
       newsGo: function (team) { return team + " 팀 프로필 보기"; },
       compChanged: "구성 변경 제외",
       compTitle: function (a, r, c) { return "멤버 구성 변경 — 추가 " + a + "명 · 제외 " + r + "명은 증감 비교에서 뺐어요 (공통 " + c + "명 기준)"; },
+      snsResult: function (n) { return "SNS 합계 " + n + "팀"; },
+      snsEmpty: "아직 SNS 합계를 낼 수 있는 팀이 없어요.",
+      snsTotalAria: function (txt) { return "SNS 합계 " + txt; },
+      snsUncollected: "미수집",
+      snsBadgeTitle: function (badge) { return "합계에 들어간 SNS: " + badge; },
+      originAll: "전체",
+      originRank: function (prefix, rank) { return prefix + " #" + rank; },
+      regionRankAria: function (rank) { return "지역 " + rank + "위"; },
       suffix: "만"
     },
     ja: {
@@ -157,6 +169,14 @@
       newsGo: function (team) { return team + " チームプロフィールを見る"; },
       compChanged: "メンバー変動除く",
       compTitle: function (a, r, c) { return "メンバー変動 — 追加" + a + "人・除外" + r + "人は増減比較から除外（共通" + c + "人基準）"; },
+      snsResult: function (n) { return "SNS合計 " + n + "組"; },
+      snsEmpty: "まだSNS合計を出せるチームがいません。",
+      snsTotalAria: function (txt) { return "SNS合計 " + txt; },
+      snsUncollected: "未収集",
+      snsBadgeTitle: function (badge) { return "合計に含まれたSNS: " + badge; },
+      originAll: "全体",
+      originRank: function (prefix, rank) { return prefix + " #" + rank; },
+      regionRankAria: function (rank) { return "地域 " + rank + "位"; },
       suffix: "万"
     }
   };
@@ -164,12 +184,37 @@
   /* tier: 전체 / 메이저 / 지하 필터 — 두 탭(멤버·그룹 합계)에 똑같이 걸리고,
    *       걸러진 목록 기준으로 순위(1, 2, 3…)를 다시 매긴다. data 의 tier 필드(major|underground)를 쓴다. */
   var state = { lang: "ko", tab: "members", tier: "all", region: "all", sort: "desc", data: null, search: "", team: "all", loaded: false, failed: false, searchTimer: null,
-    period: "week", periodDeltas: null, periodActiveDate: "", periodError: false, periodReqId: 0, snapCache: {} };
+    period: "week", periodDeltas: null, periodActiveDate: "", periodError: false, periodReqId: 0, snapCache: {},
+    sns: null, snsLoading: false, snsFailed: false };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  /* 안내문의 어색한 줄바꿈 방지(2026-12-30 IMG_5556·IMG_5557) — 문장을 문구 단위로 nowrap span 으로
+   * 감싸 `す。` 외톨이 줄바꿈과 `東 / 京` 분리를 막는다. 원문 문장은 data-ko/data-ja 속성에 그대로 둔다. */
+  var NOTE_PHRASES = {
+    "ℹ️ メジャー分類の基準は推しステ独自の基準で、今後見直す場合があります。": [
+      "ℹ️ ", "メジャー分類の基準は", "推しステ独自の基準で、", "今後見直す場合があります。"
+    ],
+    "ℹ️ 地域はチームプロフィールの活動拠点表記に基づきます。（大阪・東京・名古屋・福岡以外はその他・未記載を含む）": [
+      "ℹ️ ", "地域は", "チームプロフィールの", "活動拠点表記に", "基づきます。",
+      "（大阪・", "東京・", "名古屋・", "福岡以外は", "その他・", "未記載を含む）"
+    ],
+    "ℹ️ 메이저 분류 기준은 오시스테 자체 기준이며 추후 보정될 수 있어요.": [
+      "ℹ️", "메이저 분류 기준은", "오시스테 자체 기준이며", "추후 보정될 수 있어요."
+    ],
+    "ℹ️ 지역은 팀 프로필에 적힌 활동 거점 기준이에요. (오사카·도쿄·나고야·후쿠오카 외는 기타 · 미기재 포함)": [
+      "ℹ️", "지역은", "팀 프로필에 적힌", "활동 거점 기준이에요.", "(오사카·도쿄·나고야·후쿠오카 외는", "기타 · 미기재 포함)"
+    ]
+  };
+  function noteWrapHtml(text) {
+    var parts = NOTE_PHRASES[text];
+    if (!parts) return esc(text);
+    // 한국어는 문구 사이가 띄어쓰기로 이어지므로 span 사이에 공백을 넣어 준다(일본어는 공백 없음).
+    var sep = /[\uac00-\ud7a3]/.test(String(text || "")) ? " " : "";
+    return parts.map(function (p) { return '<span class="rk-nb">' + esc(p) + "</span>"; }).join(sep);
   }
   function tr() { return STR[state.lang] || STR.ko; }
   function byId(id) { return document.getElementById(id); }
@@ -266,6 +311,10 @@
     document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
       el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
     });
+    // 분류·지역 안내문은 문구 단위 nowrap 으로 다시 그려 어색한 줄바꿈(す。/東·京)을 막는다.
+    document.querySelectorAll(".rk-tier-note[data-ko][data-ja]").forEach(function (el) {
+      el.innerHTML = noteWrapHtml(el.getAttribute(lang === "ja" ? "data-ja" : "data-ko"));
+    });
     document.querySelectorAll("img[data-alt-ko][data-alt-ja]").forEach(function (el) {
       el.setAttribute("alt", el.getAttribute(lang === "ja" ? "data-alt-ja" : "data-alt-ko"));
     });
@@ -304,6 +353,8 @@
     if (emptyM) emptyM.textContent = T.noMembers;
     var emptyT = byId("rk-team-empty");
     if (emptyT) emptyT.textContent = T.noTeams;
+    var emptyS = byId("rk-sns-empty");
+    if (emptyS) emptyS.textContent = T.snsEmpty;
   }
 
   function updateDynamicCopy() {
@@ -338,14 +389,21 @@
     }
     var resT = byId("rk-team-result");
     if (resT) resT.textContent = T.resultTeams(visibleTeams().length);
+    var resS = byId("rk-sns-result");
+    if (resS) resS.textContent = state.sns ? T.snsResult(visibleSnsTeams().length) : "";
     // 📈 등락 안내 한 줄 — 기간 탭(주/월/분기/반년/연도)에 따라 문구가 바뀐다.
     // 기간 스냅샷이 아직 없으면 숫자를 지어내지 않고 「데이터 축적 중」 컴팩트 안내만 보여 준다.
+    // SNS 합계 탭에는 X 증감 기간 정보가 없으므로 기간 탭·등락 안내를 숨긴다.
     var deltaNote = byId("rk-delta-note");
     if (deltaNote) {
-      var note = deltaNoteState(doc);
-      deltaNote.hidden = !!note.hidden;
-      deltaNote.textContent = note.text;
-      if (deltaNote.classList) deltaNote.classList.toggle("is-pending", !!note.pending);
+      if (state.tab === "sns") {
+        deltaNote.hidden = true;
+      } else {
+        var note = deltaNoteState(doc);
+        deltaNote.hidden = !!note.hidden;
+        deltaNote.textContent = note.text;
+        if (deltaNote.classList) deltaNote.classList.toggle("is-pending", !!note.pending);
+      }
     }
     renderNewsBanner();
   }
@@ -559,6 +617,14 @@
     });
   }
 
+  /* 🌐 SNS 합계 팀 목록 — tier·지역 필터를 X 랭킹과 똑같이 건다. total 이 숫자인 팀만. */
+  function visibleSnsTeams() {
+    return (state.sns && Array.isArray(state.sns.teams) ? state.sns.teams : []).filter(function (t) {
+      if (!t || t.total === null || t.total === undefined || !isFinite(Number(t.total))) return false;
+      return tierAllows(t) && regionAllows(t);
+    });
+  }
+
   /* ---------- 데이터 ---------- */
   function filteredMembers() {
     var doc = state.data;
@@ -595,8 +661,9 @@
     return '<span class="' + c + '"><span class="rank-ava-fallback" aria-hidden="true">' + esc(initial) + '</span></span>';
   }
 
-  function rankNoHtml(rank) {
+  function rankNoHtml(rank, extra) {
     var cls = "rank-no";
+    if (extra) cls += " " + extra;
     if (rank === 1) cls += " top1";
     else if (rank === 2) cls += " top2";
     else if (rank === 3) cls += " top3";
@@ -987,7 +1054,34 @@
     if (item.tierRankDelta === null || item.tierRankDelta === undefined) return null;
     return { isNew: false, rankDelta: item.tierRankDelta };
   }
-  function rankPosHtml(rank, item) {
+  /* 지역 탭(오사카·도쿄·나고야·후쿠오카·기타)이 켜져 있고 검색·그룹 필터가 없을 때는
+   * 「지금 보이는 목록 기준」 지역 내 순위 1,2,3… 을 크게 보여 준다(#116671).
+   * 그룹 필터·검색어를 입력하면 기존 원칙대로 원래 순위를 유지한다. */
+  function regionRankActive() {
+    if (state.region === "all") return false;
+    if (state.tab === "members") {
+      if (String(state.search || "").trim()) return false;
+      if (state.team && state.team !== "all") return false;
+    }
+    return true;
+  }
+  /* 지역 순위 옆에 작게 병기하는 원래 카테고리 순위 — 예: `地下 #138` · `全体 #281` */
+  function originRankLabel(item) {
+    var T = tr();
+    if (!item) return "";
+    if ((state.tier === "major" || state.tier === "underground") && item.tierRank !== null && item.tierRank !== undefined) {
+      return T.originRank(state.tier === "major" ? T.tierMajor : T.tierUnderground, item.tierRank);
+    }
+    if (item.rank === null || item.rank === undefined) return "";
+    return T.originRank(T.originAll, item.rank);
+  }
+  function rankPosHtml(rank, item, subLabel, regional) {
+    if (regional) {
+      // 지역 내 순위 모드 — 지역별 과거 스냅샷이 없으므로 등락 배지는 붙이지 않고 원래 순위를 작게 병기한다.
+      return '<div class="rank-pos regional">' + rankNoHtml(rank, "regional") +
+        (subLabel ? '<span class="rank-subrank" title="' + esc(subLabel) + '">' + esc(subLabel) + "</span>" : "") +
+        "</div>";
+    }
     var scoped = tierScopedItem(item);
     var badge = scoped ? rankDeltaBadge(scoped, comparedTo(), state.lang)
                        : rankDeltaBadge(item, comparedTo(), state.lang);
@@ -995,7 +1089,7 @@
     return '<div class="rank-pos">' + rankNoHtml(rank) + badge + "</div>";
   }
 
-  function memberRowHtml(m, displayRank) {
+  function memberRowHtml(m, displayRank, subLabel, regional) {
     var T = tr();
     var m = viewMember(m);
     var name = displayName(m);
@@ -1007,8 +1101,8 @@
         esc(T.handleAria(name)) + '">@' + esc(m.handle) + "</a>";
     }
     var rank = displayRank || m.rank;
-    return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '" data-team-card="' + esc(m.team || "") + '">' +
-      rankPosHtml(Number(rank), m) +
+    return '<li class="rank-row member-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(m.teamKey || "") + '" data-tier="' + esc(tierOf(m)) + '" data-category="' + esc(m.category || "") + '" data-team-card="' + esc(m.team || "") + '" data-origin-rank="' + esc(m.rank) + '">' +
+      rankPosHtml(Number(rank), m, subLabel, regional) +
       avatarHtml(m.photo, name, name) +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -1022,7 +1116,7 @@
       "</li>";
   }
 
-  function teamRowHtml(t, displayRank) {
+  function teamRowHtml(t, displayRank, subLabel, regional) {
     var T = tr();
     var t = viewTeam(t);
     var teamHref = "idol-stay.html?team=" + encodeURIComponent(t.name || "");
@@ -1049,8 +1143,8 @@
       officialFollowers = '<span class="rank-meta-item">' + esc(T.noOfficialFollowers) + "</span>";
     }
     var rank = displayRank || t.rank;
-    return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '" data-team-card="' + esc(t.name || "") + '">' +
-      rankPosHtml(Number(rank), t) +
+    return '<li class="rank-row team-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '" data-team-card="' + esc(t.name || "") + '" data-origin-rank="' + esc(t.rank) + '">' +
+      rankPosHtml(Number(rank), t, subLabel, regional) +
       avatarHtml(t.photo, t.name, t.name, "team-ava") +
       '<div class="rank-body">' +
         '<div class="rank-line">' +
@@ -1063,6 +1157,58 @@
         "</div>" +
       "</div>" +
       figureHtml(t.followersSum, T.followersAria(exactNumber(t.followersSum)), t) +
+      "</li>";
+  }
+
+  /* ---------- 🌐 SNS 합계 행 ----------
+   * 합계 = X + YouTube + Instagram(실측). TikTok 은 미수집.
+   * 값이 없는 플랫폼은 0 이 아니라 「미수집 / 未収集」으로, 합계에 들어간 SNS 조합은 배지로 보여 준다. */
+  var SNS_PLAT_META = [
+    { key: "x", label: "X", field: "x" },
+    { key: "youtube", label: "YouTube", field: "youtube" },
+    { key: "instagram", label: "Instagram", field: "instagram" },
+    { key: "tiktok", label: "TikTok", field: "tiktok" }
+  ];
+  function snsMetaHtml(t) {
+    var T = tr();
+    return SNS_PLAT_META.map(function (p) {
+      var v = t ? t[p.field] : null;
+      if (v !== null && v !== undefined && isFinite(Number(v))) {
+        return '<span class="sns-plat" data-plat="' + p.key + '" title="' + esc(p.label + " " + exactNumber(v)) + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
+      }
+      return '<span class="sns-plat uncollected" data-plat="' + p.key + '" title="' + esc(p.label + " " + T.snsUncollected) + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+    }).join("");
+  }
+  function snsBadgeHtml(t) {
+    var T = tr();
+    var badge = String((t && t.badge) || "");
+    if (!badge) {
+      var list = [];
+      if (t && t.x !== null && t.x !== undefined) list.push("X");
+      if (t && t.youtube !== null && t.youtube !== undefined) list.push("YT");
+      if (t && t.instagram !== null && t.instagram !== undefined) list.push("IG");
+      badge = list.join("+");
+    }
+    return '<span class="rank-badge sns-cov" data-sns-badge="' + esc(badge) + '" title="' + esc(T.snsBadgeTitle(badge)) + '">' + esc(badge) + "</span>";
+  }
+  function snsRowHtml(t, displayRank, subLabel, regional) {
+    var T = tr();
+    if (!t) return "";
+    var teamHref = "idol-stay.html?team=" + encodeURIComponent(t.name || "");
+    var rank = displayRank || t.rank;
+    return '<li class="rank-row team-row sns-row" data-rank="' + esc(rank) + '" data-team-key="' + esc(t.teamKey || "") + '" data-tier="' + esc(tierOf(t)) + '" data-category="' + esc(t.category || "") + '" data-team-card="' + esc(t.name || "") + '" data-sns-badge="' + esc(t.badge || "") + '" data-origin-rank="' + esc(t.rank) + '">' +
+      rankPosHtml(Number(rank), t, subLabel, regional) +
+      avatarHtml(t.photo, t.name, t.name, "team-ava") +
+      '<div class="rank-body">' +
+        '<div class="rank-line">' +
+          '<a class="rank-name rank-name-link" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(t.name)) + '">' + esc(t.name) + "</a>" +
+          snsBadgeHtml(t) + tierBadgeHtml(t) +
+        "</div>" +
+        '<div class="rank-meta sns-meta">' + snsMetaHtml(t) + "</div>" +
+      "</div>" +
+      '<div class="rank-figure" title="' + esc(exactNumber(t.total)) + '" aria-label="' + esc(T.snsTotalAria(exactNumber(t.total))) + '">' +
+        '<span class="rank-count">' + esc(compactNumber(t.total, state.lang)) + "</span>" +
+        '<span class="rank-exact">' + esc(exactNumber(t.total)) + "</span></div>" +
       "</li>";
   }
 
@@ -1134,10 +1280,16 @@
     var rows = filteredMembers();
     // 순위 배지(#1, #2…)는 정렬을 바꿔도 멤버의 원래 순위(전체 rank · tier 필터면 tierRank)를 유지한다.
     //  필터·검색으로 걸러진 집합 안에서 1,2,3… 으로 다시 매기지 않는다(#114941).
+    //  단 지역 탭이 켜져 있고 검색·그룹 필터가 없으면 이 지역 안 순위 1,2,3… 을 크게 보여 준다(#116671).
     var ordered = (state.sort === "asc")
       ? rows.slice().sort(function (a, b) { return (Number(a.followers) - Number(b.followers)) || ((a.rank || 0) - (b.rank || 0)); })
       : rows;
-    list.innerHTML = ordered.map(function (m) { return memberRowHtml(m, displayRankOf(m)); }).join("");
+    var regional = regionRankActive();
+    var regionRank = regional ? rankMapByDesc(rows, function (m) { return Number(m.followers) || 0; }) : null;
+    list.innerHTML = ordered.map(function (m) {
+      return regional ? memberRowHtml(m, regionRank.get(m), originRankLabel(m), true)
+                      : memberRowHtml(m, displayRankOf(m));
+    }).join("");
     if (empty) empty.hidden = rows.length > 0;
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
@@ -1151,12 +1303,45 @@
     if (!state.data) { list.innerHTML = ""; return; }
     var teams = visibleTeams();
     // 그룹 순위 배지도 같은 규칙: 필터와 무관하게 그 팀의 원래 순위(전체 rank · tier 필터면 tierRank).
+    //  지역 탭이 켜져 있으면 그 지역 안 순위 1,2,3… 을 크게, 원래 순위를 작게 병기한다(#116671).
     var ordered = (state.sort === "asc")
       ? teams.slice().sort(function (a, b) { return (Number(a.followersSum) - Number(b.followersSum)) || ((a.rank || 0) - (b.rank || 0)); })
       : teams;
-    list.innerHTML = ordered.map(function (t) { return teamRowHtml(t, displayRankOf(t)); }).join("");
+    var regional = regionRankActive();
+    var regionRank = regional ? rankMapByDesc(teams, function (t) { return Number(t.followersSum) || 0; }) : null;
+    list.innerHTML = ordered.map(function (t) {
+      return regional ? teamRowHtml(t, regionRank.get(t), originRankLabel(t), true)
+                      : teamRowHtml(t, displayRankOf(t));
+    }).join("");
     if (empty) empty.hidden = teams.length > 0;
     if (res) res.textContent = T.resultTeams(teams.length);
+  }
+
+  /* 🌐 SNS 합계 탭 목록 — 지역 탭이 켜져 있으면 그 지역 안 순위 1,2,3… + 원래 SNS 순위 병기. */
+  function renderSns() {
+    var T = tr();
+    var list = byId("rk-sns-list");
+    var empty = byId("rk-sns-empty");
+    var res = byId("rk-sns-result");
+    if (!list) return;
+    if (!state.sns) {
+      list.innerHTML = "";
+      if (empty) empty.hidden = false;
+      if (res) res.textContent = "";
+      return;
+    }
+    var teams = visibleSnsTeams();
+    var ordered = (state.sort === "asc")
+      ? teams.slice().sort(function (a, b) { return (Number(a.total) - Number(b.total)) || ((a.rank || 0) - (b.rank || 0)); })
+      : teams;
+    var regional = regionRankActive();
+    var regionRank = regional ? rankMapByDesc(teams, function (t) { return Number(t.total) || 0; }) : null;
+    list.innerHTML = ordered.map(function (t) {
+      return regional ? snsRowHtml(t, regionRank.get(t), originRankLabel(t), true)
+                      : snsRowHtml(t, displayRankOf(t));
+    }).join("");
+    if (empty) empty.hidden = teams.length > 0;
+    if (res) res.textContent = T.snsResult(teams.length);
   }
 
   /* 필터된 집합 안에서 값 내림차순 등수(동률은 원래 순위 순) — 정렬과 별개로 배지에 쓰는 실제 순위. */
@@ -1210,6 +1395,7 @@
   function refreshLists() {
     renderMembers();
     renderTeams();
+    renderSns();
     updateDynamicCopy();
   }
   function syncPeriodChips() {
@@ -1286,7 +1472,7 @@
 
   /* ---------- 탭 ---------- */
   function switchTab(tab, silent) {
-    state.tab = tab === "teams" ? "teams" : "members";
+    state.tab = tab === "teams" ? "teams" : (tab === "sns" ? "sns" : "members");
     var buttons = document.querySelectorAll("[data-rk-tab]");
     buttons.forEach(function (btn) {
       var on = btn.getAttribute("data-rk-tab") === state.tab;
@@ -1296,8 +1482,17 @@
     });
     var pm = byId("rk-panel-members");
     var pt = byId("rk-panel-teams");
+    var ps = byId("rk-panel-sns");
     if (pm) pm.hidden = state.tab !== "members";
     if (pt) pt.hidden = state.tab !== "teams";
+    if (ps) ps.hidden = state.tab !== "sns";
+    // SNS 합계 탭에는 X 증감 기간 탭·등락 안내가 의미 없으므로 숨긴다.
+    var periodChips = byId("rk-period-chips");
+    if (periodChips) periodChips.hidden = state.tab === "sns";
+    if (state.tab === "sns") {
+      if (!state.sns) loadSns();
+      renderSns();
+    }
     if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
       window.OshisteGA4.event("filter_use", { filter_type: "ranking_tab", filter_value: state.tab });
     }
@@ -1305,6 +1500,29 @@
   }
 
   /* ---------- 데이터 로드 ---------- */
+  function loadSns() {
+    if (state.sns || state.snsLoading) return;
+    state.snsLoading = true;
+    fetch(SNS_DATA_URL, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (doc) {
+        state.snsLoading = false;
+        if (!doc || !Array.isArray(doc.teams)) throw new Error("bad schema");
+        state.sns = doc;
+        state.snsFailed = false;
+        renderSns();
+        updateDynamicCopy();
+      })
+      .catch(function () {
+        state.snsLoading = false;
+        state.snsFailed = true;
+        renderSns();
+        updateDynamicCopy();
+      });
+  }
   function load() {
     var loading = byId("loading");
     var errorBox = byId("load-error");
@@ -1322,6 +1540,7 @@
         state.loaded = true;
         hide(loading);
         renderAll();
+        loadSns();  // SNS 합계 데이터는 따로 읽는다 — 실패해도 X 랭킹은 그대로 보인다.
       })
       .catch(function () {
         state.failed = true;
@@ -1337,6 +1556,7 @@
       rebuildTeamSelect();
       renderMembers();
       renderTeams();
+      renderSns();
       updateDynamicCopy();
     }
   }
@@ -1349,10 +1569,10 @@
     var initialRegion = queryParam("region");
     if (REGION_KEYS.indexOf(initialRegion) >= 0) state.region = initialRegion;
     var initialTab = queryParam("tab");
-    if (initialTab !== "teams" && initialTab !== "members") {
+    if (initialTab !== "teams" && initialTab !== "members" && initialTab !== "sns") {
       initialTab = (window.location.hash || "").replace(/^#/, "");
     }
-    if (initialTab === "teams") state.tab = "teams";
+    if (initialTab === "teams" || initialTab === "sns") state.tab = initialTab;
     var initialTeam = queryParam("team");
     if (initialTeam) state.team = initialTeam;
     var initialPeriod = queryParam("period");
@@ -1389,6 +1609,7 @@
         rebuildTeamSelect();
         renderMembers();
         renderTeams();
+        renderSns();
         updateDynamicCopy();
       }
       if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
@@ -1417,6 +1638,7 @@
         rebuildTeamSelect();
         renderMembers();
         renderTeams();
+        renderSns();
         updateDynamicCopy();
       }
       if (!silent && window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
@@ -1468,6 +1690,7 @@
         state.sort = sortSel.value === "asc" ? "asc" : "desc";
         renderMembers();
         renderTeams();
+        renderSns();
         updateDynamicCopy();
         if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
           window.OshisteGA4.event("filter_use", { filter_type: "ranking_sort", filter_value: state.tab + ":" + state.sort });
@@ -1533,6 +1756,21 @@
       resolveTeamKey: resolveTeamKey,
       memberRow: memberRowHtml,
       teamRow: teamRowHtml,
+      snsRow: snsRowHtml,
+      snsMeta: snsMetaHtml,
+      snsBadge: snsBadgeHtml,
+      visibleSnsTeams: visibleSnsTeams,
+      regionRankActive: regionRankActive,
+      originRankLabel: originRankLabel,
+      noteWrapHtml: noteWrapHtml,
+      setSnsData: function (doc) { state.sns = doc || null; },
+      setTab: function (tab) { state.tab = tab === "teams" ? "teams" : (tab === "sns" ? "sns" : "members"); },
+      setRegion: function (region) { state.region = (region === "all" || REGION_KEYS.indexOf(region) >= 0) ? region : "all"; },
+      setSearch: function (q) { state.search = String(q || ""); },
+      setTeam: function (t) { state.team = t || "all"; },
+      renderMembers: renderMembers,
+      renderTeams: renderTeams,
+      renderSns: renderSns,
       tierBadge: tierBadgeHtml,
       tierScopedItem: tierScopedItem,
       rankPosHtml: rankPosHtml,

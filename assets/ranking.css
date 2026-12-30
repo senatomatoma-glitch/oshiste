@@ -169,6 +169,12 @@ html[data-lang="ja"] .rk-news-title, html[data-lang="ja"] .rk-news-name, html[da
   gap: 8px;
   margin: 4px 0 12px;
 }
+/* 2026-12-30 #116554 — 세 번째 탭 `🌐 SNS 합계` 는 모바일에서 한 줄 전체(2줄째), 데스크톱은 3칸 한 줄 */
+.rk-tab[data-rk-tab="sns"] { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .rk-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rk-tab[data-rk-tab="sns"] { grid-column: auto; }
+}
 .rk-tab {
   appearance: none;
   -webkit-appearance: none;
@@ -245,7 +251,11 @@ html[data-lang="ja"] .rk-tier-chip, html[data-lang="ja"] .rk-tier-note { font-fa
   color: var(--muted);
   line-height: 1.5;
   overflow-wrap: anywhere;
+  line-break: strict;
+  text-wrap: pretty;
 }
+/* 2026-12-30 IMG_5556·IMG_5557 — 안내문 문구 단위 nowrap span(JS noteWrapHtml). `す。` 외톨이 줄·`東 / 京` 분리 방지 */
+.rk-nb { white-space: nowrap; }
 
 /* ---------- 지역(활동 거점) 필터 칩 — 전체 / 오사카 / 도쿄 / 나고야 / 후쿠오카 / 기타 (모바일 44px 이상, 3+3 두 줄) ---------- */
 .rk-region-chips {
@@ -514,6 +524,28 @@ html[data-lang="ja"] .rk-period-chip { font-family: var(--font-display); font-we
 }
 html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 .rank-pos { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+/* 2026-12-30 #116671 — 지역 탭에서 그 지역 안 순위(1,2,3…)를 크게, 원래 카테고리 순위를 작게 병기 */
+.rank-pos.regional { gap: 2px; }
+.rank-no.regional { width: 34px; height: 34px; font-size: 16px; }
+.rank-subrank {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 15px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line);
+  background: #F4F0F2; color: var(--muted);
+  font-family: var(--font-mono); font-size: 9px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+/* 🌐 SNS 합계 — 합계에 들어간 SNS 조합 배지(X · X+YT · X+IG · X+YT+IG)와 플랫폼별 실측/미수집 */
+.rank-badge.sns-cov {
+  background: #EAF4FF; border-color: #BFD8F2; color: #2F5C8A;
+  font-family: var(--font-mono); letter-spacing: 0;
+}
+.sns-meta { gap: 2px 8px; }
+.sns-plat {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink); white-space: nowrap;
+}
+.sns-plat b { font-weight: 800; color: var(--muted); }
+.sns-plat.uncollected { color: #A8989E; border-bottom: 1px dashed #D8C9CF; }
+.sns-plat.uncollected b { color: #A8989E; }
 .rank-delta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 16px; padding: 0 4px; border-radius: 999px; border: 1px solid var(--line);
