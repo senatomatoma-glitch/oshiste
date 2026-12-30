@@ -80,11 +80,13 @@
       tierUnderground: "지하",
       newsWhyUp: "급증 계정 자동 보류 확인 중",
       newsWhyDown: "급감 계정 자동 보류 확인 중",
+      newsHotUp: "급상승 화제",
+      newsHotDown: "급감 확인 중",
       newsUp: "🔺 급증",
       newsDown: "🔻 급감",
       newsMore: function (n) { return "외 " + n + "명"; },
       newsUntil: function (d) { return "~" + d + "까지"; },
-      newsGo: function (who) { return who + " 관련 공연 보기"; },
+      newsGo: function (team) { return team + " 팀 프로필 보기"; },
       suffix: "만"
     },
     ja: {
@@ -138,13 +140,15 @@
       sortAria: "並び替え",
       tierMajor: "メジャー",
       tierUnderground: "地下",
-      newsWhyUp: "急増のため一時保留・確認中",
-      newsWhyDown: "急減のため一時保留・確認中",
+      newsWhyUp: "急増アカウント自動保留・確認中",
+      newsWhyDown: "急減アカウント自動保留・確認中",
+      newsHotUp: "急上昇注目",
+      newsHotDown: "急減確認中",
       newsUp: "🔺 急増",
       newsDown: "🔻 急減",
       newsMore: function (n) { return "ほか" + n + "名"; },
       newsUntil: function (d) { return "~" + d + "まで"; },
-      newsGo: function (who) { return who + " の関連公演を見る"; },
+      newsGo: function (team) { return team + " チームプロフィールを見る"; },
       suffix: "万"
     }
   };
@@ -338,17 +342,19 @@
     renderNewsBanner();
   }
 
-  /* ---------- 📰 최상단 급변 뉴스 배너 (data.quarantine → 자동 표시·자동 숨김) ----------
-   * 2026-12-30 세나님 지시 #114296·#114310·#114322·#114380 — 급변 가드로 보류된 계정을
-   * "다음 업데이트까지" 뉴스 배너로 보여 준다. 노이즈 규칙(3관문 AND):
-   *   ① 직전 팔로워 prev >= 100   ② |증감| >= 100명   ③ |증감률| >= 20%
-   *   → 1→2(+100%) 같은 소수 계정, 500,000→500,100(+0.02%) 같은 대형 계정의 평범한 변동은 뺀다.
+  /* ---------- 📰 최상단 급변 뉴스 배너 (data.quarantine + data.members → 자동 표시·자동 숨김) ----------
+   * 2026-12-30 세나님 지시 #114296·#114310·#114322·#114380 — "다음 업데이트까지" 뉴스 배너.
+   * 2026-12-30 #114811 확정 — 배너 「표시 전용」 임계값을 ±20% → ±10% 로 넓혔다(랭킹 자동 보류/quarantine 기준은 그대로).
+   * 노이즈 규칙(3관문 AND): ① 직전 팔로워 prev >= 100  ② |증감| >= 100명  ③ |증감률| >= 10%
+   *   → 1→2(+100%) 같은 소수 계정, 467→524(+12.2%·+57명) 같은 소액 변동은 뺀다.
+   * 후보 = 격리(quarantine) + 랭킹에 정상 등재된 멤버(members) — 같은 handle 은 격리 쪽을 우선하고 한 번만 센다.
+   * 라벨: 격리 항목만 「급증/급감 계정 자동 보류 확인 중」, 정상 등재 멤버는 「급상승 화제/급감 확인 중」.
    * 정렬: |deltaPct| 큰 순 → 동률이면 |delta| 큰 순. 표시는 최대 10명, 나머지는 '외 N명'/'ほかN名'.
-   * 급변 계정이 0건(또는 규칙에 걸리는 계정이 없음)이거나 표시 기간(집계 시점 + 7일)이 지나면 숨긴다. */
+   * 후보가 0건이거나 표시 기간(집계 시점 + 7일)이 지나면 숨긴다. */
   var NEWS_MAX = 10;
   var NEWS_MIN_PREV = 100;
   var NEWS_MIN_DELTA = 100;
-  var NEWS_MIN_PCT = 0.20;
+  var NEWS_MIN_PCT = 0.10;
   var NEWS_VALID_MS = 7 * 24 * 60 * 60 * 1000;
 
   function newsDelta(q) {
@@ -370,9 +376,54 @@
     if (!isFinite(prev) || !isFinite(delta) || !isFinite(pct)) return false;
     return prev >= NEWS_MIN_PREV && Math.abs(delta) >= NEWS_MIN_DELTA && Math.abs(pct) >= NEWS_MIN_PCT;
   }
+  /* 후보 식별 키 — handle 우선, 없으면 팀+이름. 같은 계정을 두 번 세지 않기 위한 것(표시 전용). */
+  function newsKeyOf(q) {
+    var h = String((q && q.handle) || "").trim().toLowerCase().replace(/^@/, "");
+    if (h) return "h:" + h;
+    var n = String((q && q.team) || "") + "|" + String((q && q.name) || "");
+    return (n === "|") ? "" : "n:" + n;
+  }
+  /* 랭킹에 정상 등재된 멤버(data.members)의 전주 대비 증감을 배너 후보로 바꾼다.
+   * followersDelta = 지금 - 직전 → previous = followers - followersDelta. isNew·증감 없음은 후보에서 뺀다. */
+  function memberNewsCandidates(doc) {
+    var out = [];
+    var members = (doc && Array.isArray(doc.members)) ? doc.members : [];
+    members.forEach(function (m) {
+      if (!m || m.isNew === true) return;
+      if (m.followersDelta === null || m.followersDelta === undefined) return;
+      var cur = Number(m.followers), delta = Number(m.followersDelta);
+      if (!isFinite(cur) || !isFinite(delta)) return;
+      var prev = cur - delta;
+      out.push({
+        handle: m.handle || "", name: m.name || "", nameKo: m.nameKo || "",
+        team: m.team || "", teamKey: m.teamKey || "",
+        previous: prev, current: cur, delta: delta, deltaPct: prev > 0 ? delta / prev : NaN,
+        source: "members", quarantined: false
+      });
+    });
+    return out;
+  }
+  /* 배너 후보 = 격리(quarantine) + 정상 랭킹(members). handle 이 겹치면 격리 쪽만 남긴다. */
+  function newsCandidates(doc) {
+    var raw = (doc && Array.isArray(doc.quarantine)) ? doc.quarantine : [];
+    var seen = {};
+    var out = [];
+    function add(q, quarantined) {
+      if (!q || typeof q !== "object") return;
+      var key = newsKeyOf(q);
+      if (key) { if (seen[key]) return; seen[key] = true; }
+      var item = {};
+      for (var k in q) { if (Object.prototype.hasOwnProperty.call(q, k)) item[k] = q[k]; }
+      item.source = quarantined ? "quarantine" : "members";
+      item.quarantined = !!quarantined;
+      out.push(item);
+    }
+    raw.forEach(function (q) { add(q, true); });
+    memberNewsCandidates(doc).forEach(function (q) { add(q, false); });
+    return out;
+  }
   function quarantineNews(doc) {
-    var raw = (doc && Array.isArray(doc.quarantine)) ? doc.quarantine.slice() : [];
-    var items = raw.filter(isNewsWorthy);
+    var items = newsCandidates(doc).filter(isNewsWorthy);
     items.sort(function (a, b) {
       var pa = Math.abs(newsPct(a)), pb = Math.abs(newsPct(b));
       if (pb !== pa) return pb - pa;
@@ -398,15 +449,24 @@
     var p = Math.abs(Number(pct) * 100).toFixed(1);
     return (Number(pct) < 0 ? "-" : "+") + p + "%";
   }
-  /* 급변 배너 행 → 관련 공연: 팀 카드 모달의 「이 팀의 다른 공연 보기」와 같은 팀 공연 필터 URL.
-   * (team-card.js applyOtherShows: idol-stay.html?team=<팀명>, JA 는 &lang=ja — idol-stay 의 팀 필터는 팀명 검색)
-   * 팀 키가 없으면 @handle X 프로필 링크, 그것도 없으면 비클릭 폴백. 2026-12-30 세나님 지시 #114553. */
+  /* 급변 배너 행 → 해당 팀 프로필 모달(팀 카드). 2026-12-30 세나님 지시 #114765·#114768·#114770 —
+   * 기존 idol-stay.html?team=… 페이지 이동 대신, 랭킹의 팀·멤버 행 클릭과 «완전히 같은» 팀 카드 모달
+   * (동일한 [data-team-card] 위임 핸들러 → window.OshisteTeamCard.open)을 이 페이지에서 바로 연다.
+   * 팀이 매칭되지 않는 예외 항목에만 기존 @handle X 프로필 링크, handle 도 없으면 비클릭 폴백.
+   * newsTeamHref 는 예전 「관련 공연」 URL(브라우저 밖 호환용)로만 남겨 둔다. */
+  function newsTeamName(q) {
+    return String((q && (q.team || q.teamKey)) || "").trim();
+  }
   function newsTeamHref(q, lang) {
-    var team = String((q && (q.team || q.teamKey)) || "").trim();
+    var team = newsTeamName(q);
     if (!team) return "";
     var href = "idol-stay.html?team=" + encodeURIComponent(team);
     if (lang === "ja") href += "&lang=ja";
     return href;
+  }
+  /* 격리(급변 가드 보류) 항목인가 — 이 항목에만 「자동 보류 확인 중」 라벨을 붙인다. 정상 랭킹 멤버는 「급상승 화제」. */
+  function isQuarantinedNews(q) {
+    return !!(q && (q.quarantined === true || q.source === "quarantine" || q.reason === "sudden_change_guard"));
   }
   function newsItemHtml(q, T, lang) {
     lang = lang || (T === STR.ja ? "ja" : "ko");
@@ -414,21 +474,28 @@
     var nums = exactNumber(Number(q.previous)) + " → " + exactNumber(Number(q.current)) + " (" + newsPctText(newsPct(q)) + ")";
     var up = newsDelta(q) >= 0;
     var dir = up ? "up" : "down";
+    var held = isQuarantinedNews(q);
+    var whyText = up ? (held ? T.newsWhyUp : T.newsHotUp) : (held ? T.newsWhyDown : T.newsHotDown);
     var inner =
       '<span class="rk-news-dir ' + dir + '">' + esc(up ? T.newsUp : T.newsDown) + "</span>" +
       '<span class="rk-news-name">' + esc(who) + "</span>" +
       '<span class="rk-news-num">' + esc(nums) + "</span>" +
-      '<span class="rk-news-why">' + esc(up ? T.newsWhyUp : T.newsWhyDown) + "</span>";
-    var go = '<span class="rk-news-go" aria-label="' + esc(T.newsGo ? T.newsGo(who) : "") + '">↗</span>';
-    var teamHref = newsTeamHref(q, lang);
-    if (teamHref) {
+      '<span class="rk-news-why">' + esc(whyText) + "</span>";
+    var team = newsTeamName(q);
+    if (team) {
+      var aria = T.newsGo ? T.newsGo(team) : team;
+      var handleForFallback = String((q && q.handle) || "").trim().replace(/^@/, "");
       return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
-        '<a class="rk-news-link" href="' + esc(teamHref) + '">' + inner + go + "</a></li>";
+        '<button type="button" class="rk-news-link rk-news-team" data-team-card="' + esc(team) + '"' +
+        (handleForFallback ? ' data-x-fallback="' + esc("https://x.com/" + handleForFallback) + '"' : "") +
+        ' aria-haspopup="dialog" aria-label="' + esc(aria) + '">' + inner +
+        '<span class="rk-news-go" aria-hidden="true">›</span></button></li>';
     }
     var handle = String((q && q.handle) || "").trim().replace(/^@/, "");
     if (handle) {
       return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '">' +
-        '<a class="rk-news-link" href="' + esc("https://x.com/" + handle) + '" target="_blank" rel="noopener noreferrer">' + inner + go + "</a></li>";
+        '<a class="rk-news-link" href="' + esc("https://x.com/" + handle) + '" target="_blank" rel="noopener noreferrer">' + inner +
+        '<span class="rk-news-go" aria-hidden="true">↗</span></a></li>';
     }
     return '<li class="rk-news-item ' + dir + '" data-dir="' + dir + '"><div class="rk-news-plain">' + inner + "</div></li>";
   }
@@ -1277,8 +1344,9 @@
     var retry = byId("retry-btn");
     if (retry) retry.addEventListener("click", load);
 
-    // 랭킹 행(그룹명·사진·멤버)을 누르면 해당 팀의 팀 카드 팝업을 바로 연다.
-    // 팀 카드 스크립트가 없으면 기존 링크(idol-stay.html?team=…)대로 이동한다.
+    // 랭킹 행(그룹명·사진·멤버)과 급변 배너 행([data-team-card] 버튼)을 누르면 해당 팀의 팀 카드 팝업을 바로 연다.
+    // 팀 카드 스크립트가 없으면 기존 링크(idol-stay.html?team=…)대로 이동한다 — 명시적 data-x-fallback 이 있는
+    // 급변 배너 행만 @handle X 프로필로 폴백한다(#114768·#114770).
     // 𝕏 @handle · 공식 X 링크(rank-handle)는 기존처럼 X 로 이동한다.
     document.addEventListener("click", function (e) {
       var t = e.target;
@@ -1291,6 +1359,12 @@
       if (window.OshisteTeamCard && typeof window.OshisteTeamCard.open === "function") {
         e.preventDefault();
         window.OshisteTeamCard.open(teamName, node, {});
+        return;
+      }
+      var xFallback = node.getAttribute("data-x-fallback");
+      if (xFallback) {
+        e.preventDefault();
+        try { window.open(xFallback, "_blank", "noopener,noreferrer"); } catch (err) { window.location.href = xFallback; }
       }
     });
 
@@ -1333,7 +1407,11 @@
       isNewsWorthy: isNewsWorthy,
       newsValidUntil: newsValidUntil,
       newsItemHtml: newsItemHtml,
+      newsTeamName: newsTeamName,
       newsTeamHref: newsTeamHref,
+      isQuarantinedNews: isQuarantinedNews,
+      newsCandidates: newsCandidates,
+      memberNewsCandidates: memberNewsCandidates,
       NEWS_MAX: NEWS_MAX,
       NEWS_MIN: { prev: NEWS_MIN_PREV, delta: NEWS_MIN_DELTA, pct: NEWS_MIN_PCT },
       /* 📅 기간 탭 (주/월/분기/반년/연도) — 순수 계산·테스트용 */
