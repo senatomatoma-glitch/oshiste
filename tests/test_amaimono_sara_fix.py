@@ -271,11 +271,13 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(c["members"], 6996)
         self.assertEqual(c["teams"], 1390)
         self.assertEqual(c["collected"], 7097)
-        self.assertEqual(c["totalMembers"], 8096)
-        self.assertEqual(c["partialTeams"], 157)
-        self.assertEqual(c["fullTeams"], 1233)
+        # 2026-12-30 라운드18: ワンダーウィード 天 에 柏木あずさ 추가(memberCount 5→6 · partial true) → totalMembers 8,096→8,097 ·
+        #  partialTeams 157→158 · fullTeams 1,233→1,232 · ratio 0.8765.
+        self.assertEqual(c["totalMembers"], 8097)
+        self.assertEqual(c["partialTeams"], 158)
+        self.assertEqual(c["fullTeams"], 1232)
         self.assertEqual(cov["uniqueMembers"], 6996)
-        self.assertEqual(cov["ratio"], round(7097 / 8096.0, 4))
+        self.assertEqual(cov["ratio"], round(7097 / 8097.0, 4))
         self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6447,
                               "teamsMajor": 58, "teamsUnderground": 1332})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
@@ -292,11 +294,13 @@ class NinomiyaArtistTests(_Base):
         #  major 483 · artist(category) 1,127 · null 250 그대로.
         # 2026-12-30 라운드17 병합: 비아이돌 high 8팀 → artist · 별칭 4건 · 신규 프로필 34팀 → 팀 5,122 · artist 1,325 · idol 3,736 ·
         #  major 483 · artist(category) 1,135 · null 250.
-        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1325)
+        # 2026-12-30 라운드18 병합: 비아이돌 high 2팀 + 자동싱크 드리프트 비아이돌 13팀 → artist · 신규 프로필 15(石田みなみ 포함) ·
+        #  EBiDAN TOKYO 별칭(major) → artist 1,325→1,337 · major 483→484 · artist(category) 1,135→1,147.
+        self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1337)
         # 2026-12-30 SUNNY CIRCLE 프로필 정리 뒤 자동싱크로 팀이 늘어 idol 3,749 — 자동 수집분은 하한만 고정.
-        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3736)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 483)
-        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1135)
+        self.assertGreaterEqual(self.teams_db["counts"]["target_type"]["idol"], 3730)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 484)
+        self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1147)
 
 
 class TierRankDeltaTests(_Base):

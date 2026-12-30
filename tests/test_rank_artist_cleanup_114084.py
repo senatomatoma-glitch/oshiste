@@ -155,16 +155,16 @@ class ArtistRankCleanupTests(unittest.TestCase):
         # 2026-12-30 QA: Buzzer01&. artist 전환(랭킹 제외) → 6,996명 · 1,390팀 · fullTeams 1,233 · collected 7,097 · kpop_guard 5.
         self.assertEqual(mf["counts"]["members"], 6996)
         self.assertEqual(mf["counts"]["teams"], 1390)
-        self.assertEqual(mf["counts"]["partialTeams"], 157)
-        self.assertEqual(mf["counts"]["fullTeams"], 1233)
+        self.assertEqual(mf["counts"]["partialTeams"], 158)
+        self.assertEqual(mf["counts"]["fullTeams"], 1232)
         self.assertEqual(mf["counts"]["collected"], 7097)
-        self.assertEqual(mf["counts"]["totalMembers"], 8096)
+        self.assertEqual(mf["counts"]["totalMembers"], 8097)
         self.assertEqual(mf["counts"]["quarantined"], 1)
         cov = mf["coverage"]
         self.assertEqual(cov["collected"], 7097)
         self.assertEqual(cov["uniqueMembers"], 6996)
-        self.assertEqual(cov["totalMembers"], 8096)
-        self.assertEqual(cov["ratio"], round(7097 / 8096.0, 4))
+        self.assertEqual(cov["totalMembers"], 8097)
+        self.assertEqual(cov["ratio"], round(7097 / 8097.0, 4))
         self.assertEqual(cov["excluded"], {"protected": 61, "no_handle": 573, "not_found": 104,
                                            "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 5})
         tc = mf["tierCounts"]

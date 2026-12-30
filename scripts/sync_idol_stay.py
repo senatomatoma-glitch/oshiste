@@ -667,6 +667,45 @@ TEAM_ALIASES.update({
     "メンバー募集卍(バカは死ぬまでなおらない。)": "バカは死ぬまでなおらない。",
     "SYUKASYUN BAND": "新章 大阪☆春夏秋冬",
 })
+# 2026-12-30 라운드18 스캔 — 별칭 high 17건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · Aurora 멤버 6(天海りん·小夏ゆめ·小宵ほたる·想音みや(想﨑みや)·愛月ぱう·柑凪ゆうり) — 2027-01-09 오카시리조트×Aurora 라인업 동시 표기 · idolwatch group/1705 ·
+#    공식 개인 X(Aurora_Rin__/Yume__/Hotaru__/Miya__/Paw__/Yuri__) oembed 200.
+#  · wonder channel 멤버 3(桜木唯衣·佐々木りな·天瀬ひまり) — 2026-12-31 연말 오프회 라인업 동시 표기 · 프로필 members/memberProfiles 일치.
+#  · 寿春歌 → マリーメトロノーム* — 2026-12-31 GiRLS POWER COUNTDOWN 라인업 동시 표기 · memberProfiles X(@8ktbk_hrk10) 일치.
+#  · QUIN ARIA 멤버 2(上花楓裏·松岡ななせ) — Debut Live Prelude 라인업이 두 멤버 개인명 · 프로필 members 5인에 포함.
+#  · さとりモンスター 멤버 2(森崎璃音·羽衣のん) — 공식 사이트(NTK Creation) 멤버 5인 명단 · 개인 X rio_satomon/non_satomon oembed 200.
+#  · 柏木あずさ → ワンダーウィード 天 — 그룹 공식 X(@wonder__weed) 2026-12-17 멤버 발표(최연소·핑크·2/2).
+#  · 日向あいる → MARUKADO — 공식 사이트 marukado.jp/profile-marukado · 개인 X 표시명 日向 あいる(MARUKADO).
+#  · EBiDAN TOKYO → EBiDAN NEXT — Wikipedia EBiDAN NEXT(研究生 프로젝트 · 도쿄 명의 EBiDAN NEXT TOKYO) · 紅白/레코대상 표기.
+#  · MILLION HEAVEN → MILLION HEAVEN TOKYO — 2027-01-04 新春！Girls on the cute(Zirco Tokyo) TicketDive 라인업은 MILLION HEAVEN TOKYO · 같은 그룹(공식 X @million__info).
+#    자동싱크가 라인업 표기(MILLION HEAVEN)로 만든 blank 행을 기존 정본 프로필에 연결.
+#  · B/Jewel·B/J𝐞w𝐞L → B/JeweL — DB 행 이름 B/Jewel(소문자 l) ↔ 공식 표기 B/J𝐞w𝐞L(B/JeweL · 공식 X @BJeweL_info) · 별칭 등록(정본 프로필 신설 row 는 B/JeweL).
+#  · Ui(アイドル) → Ui · 蛍(アイドル) → 蛍 — 같은 2027-01-09 KAWAII PARTY CIRCUIT 라인업이 다른 소스에서 Ui·蛍 로 적힌 표기 변형(아이돌 구분용 괄호). 기존 Lily(アイドル)→Lily · Magi(アイドル)→Magi 와 같은 규칙.
+#  · 石田みなみ(프로필 신설) — 원 STU48 1기 여배우. 공식 팬클럽 ishida-minami.jp(2026-12-22 TEAM-ODAC 제50회 공연 발표) · 소속 딥스킬 deep-skill.com/talent/005 · ja.wikipedia 石田みなみ(女優) · 공식 X @ishida_minami(oembed 200) · 5공연 출연.
+TEAM_ALIASES.update({
+    "天海りん": "Aurora",
+    "小夏ゆめ": "Aurora",
+    "小宵ほたる": "Aurora",
+    "想音みや(想﨑みや)": "Aurora",
+    "愛月ぱう": "Aurora",
+    "柑凪ゆうり": "Aurora",
+    "桜木唯衣": "wonder channel",
+    "佐々木りな": "wonder channel",
+    "天瀬ひまり": "wonder channel",
+    "寿春歌": "マリーメトロノーム*",
+    "上花楓裏": "QUIN ARIA",
+    "松岡ななせ": "QUIN ARIA",
+    "森崎璃音": "さとりモンスター",
+    "羽衣のん": "さとりモンスター",
+    "柏木あずさ": "ワンダーウィード 天",
+    "日向あいる": "MARUKADO",
+    "EBiDAN TOKYO": "EBiDAN NEXT",
+    "MILLION HEAVEN": "MILLION HEAVEN TOKYO",
+    "B/Jewel": "B/JeweL",
+    "B/J𝐞w𝐞L": "B/JeweL",
+    "Ui(アイドル)": "Ui",
+    "蛍(アイドル)": "蛍",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5981,6 +6020,33 @@ ROUND17_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND17_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND17_NON_IDOL_ARTIST})
+# 2026-12-30 라운드18 스캔 — 비아이돌 high 2팀 → artist(전원 blank · 분모만 −2).
+#  · TNP — ALICE NINE의 Tora·Nao 유닛 TNP (Tora and Nao Project) · 록 프로젝트(mizinkofact.com/tnp-top/ · alice9lives.com).
+#  · 吉田尚記 — 프리 아나운서·라디오 퍼스낼리티(元ニッポン放送) · 「アイドル歌会」 진행·기사·단카 선자(yoshidahisanori.com · ja.wikipedia).
+ROUND18_NON_IDOL_ARTIST = (
+    "TNP", "吉田尚記",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_NON_IDOL_ARTIST})
+# 2026-12-30 라운드18 — 스캔 스냅샷(e1e7fea0) 뒤 자동싱크(cbacea7b)가 라이브하우스 라인업에서 새로 들인 blank idol 13팀 중
+#  비아이돌(밴드·싱어송라이터·보카로P·歌い手) 13팀 → artist(분모만 −13).
+#  · 2027-02-06 新宿Zirco Tokyo「Days,near LAND Presents バンド×歌い手×ボカロP Together Vol.3」 라인업 6팀:
+#    流田Project(仮面4人組ロックバンド · nagaredap.jp) · Nuz(밴드 · 1st Mini Album Release Tour) ·
+#    Parallel Frank(大阪)(大阪エレクトロポップROCKバンド · parallelfrank.com) · 惡抱味(わるだくみ · ソロ・アーティスト · TuneCore/bitfan) ·
+#    アイリスアウト(新潟)(新潟発アニメーションロックバンド · irisout.ryzm.jp) · mira&影わさび(歌い手 유닛 · TicketDive artist).
+#  · 2027-02-25 渋谷Star Lounge「黒木隆弘presents パワスポ vol.4」 라인업 7팀:
+#    黒木隆弘(シンガーソングライター · kurokitakahiro.bitfan.id · パワスポ 원맨 시리즈) · 啓太(愛媛出身男性シンガー · keita-official.com) ·
+#    レミド(ソロシンガー · 吉祥寺SHUFFLE 원맨) · 優矢(男性シンガー · navey floor AKASAKA) ·
+#    10ripeeee(大阪拠点の応援ソングライター · 10ripeee.aremond.com) · VoLCANO(良太·翔太郎 2인조 남성 보컬 유닛 · fosmusic.com/volcano) ·
+#    清水貴光(関東のシンガーソングライター · lit.link/TAKAMITSU_SHIMIZU).
+#  공식 사이트·TuneCore·Eggs·TicketDive·X oembed 200 확인 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −13 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND18_AUTOSYNC_NON_IDOL_ARTIST = (
+    "流田Project", "Nuz", "Parallel Frank(大阪)", "惡抱味", "アイリスアウト(新潟)", "mira&影わさび", "黒木隆弘", "啓太", "レミド", "優矢", "10ripeeee",
+    "VoLCANO", "清水貴光",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_AUTOSYNC_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND18_AUTOSYNC_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
