@@ -65,7 +65,7 @@ test('ranking.html: 최상단 급변 뉴스 배너가 hero·탭보다 위에 있
   for (const needle of ['class="rk-news-banner"', 'role="status"', 'aria-live="polite"', 'hidden>',
     'id="rk-news-list"', 'id="rk-news-more"', 'id="rk-news-until"', 'class="rk-news-tag"', 'class="rk-news-title"',
     'data-ko="📰 급변 확인 중" data-ja="📰 急変動確認中"',
-    'data-ko="다음 주 업데이트까지 · 급변 계정 자동 보류" data-ja="次回更新まで・急変動アカウントは一時保留"']) {
+    'data-ko="다음 주 업데이트까지 · 팔로워 급변 TOP 10" data-ja="次回更新まで・フォロワー急変動 TOP 10"']) {
     assert.ok(RANKING_HTML.includes(needle), 'ranking.html :: ' + needle);
   }
   // 배너는 기본 hidden(서버 렌더 시 자리만 두고 JS 가 채운다) — 데이터 0건이면 이대로 숨김 유지
