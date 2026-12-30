@@ -473,8 +473,8 @@ class Round11CoverageTests(unittest.TestCase):
         alias_rows = [t for t in teams if t.get("aliasOf")]
         direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.60)
-        # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296).
-        self.assertEqual(len(self.prof_doc["teams"]), 2296)
+        # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296) · 같은 날 라운드13 병합으로 28팀 추가(2296 → 2324).
+        self.assertEqual(len(self.prof_doc["teams"]), 2324)
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)

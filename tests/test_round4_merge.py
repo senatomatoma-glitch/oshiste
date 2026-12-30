@@ -75,7 +75,9 @@ class Round4MergeTests(unittest.TestCase):
         self.assertIn(NORM("Mio"), {NORM(x) for x in idol.ROUND10_NON_IDOL_ARTIST})
         # 2026-12-30 라운드12 — momoca 는 PiAまつり 출연 싱어송라이터(공식 사이트 '1人Aco'·TIGET 532926)로 확인돼 artist 확정(ROUND12_NON_IDOL_ARTIST).
         self.assertIn(NORM("momoca"), {NORM(x) for x in idol.ROUND12_NON_IDOL_ARTIST})
-        for n in ("スウィーティ！", "グラビティ",
+        # 2026-12-30 라운드13 — グラビティ(2017 도쿄 V-Rock 4인 @official_gravi · TuneCore 아티스트 215912)는 비주얼계 밴드로 확인돼 artist 확정(ROUND13_NON_IDOL_ARTIST).
+        self.assertIn(NORM("グラビティ"), {NORM(x) for x in idol.ROUND13_NON_IDOL_ARTIST})
+        for n in ("スウィーティ！",
                   "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
                   "Shun", "北林楓"):
             k = NORM(n)

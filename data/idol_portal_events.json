@@ -329,9 +329,9 @@
   "cached_prices_filled": 453,
   "records_total": 4271,
   "dropped_owarai_venue": 1,
-  "dropped_non_idol_venue": 24,
-  "dropped_duplicate": 45,
-  "status": "collected",
+  "dropped_non_idol_venue": 2,
+  "dropped_duplicate": 5,
+  "status": "cached",
   "unique_events": 2844,
   "duplicates_removed": 1219,
   "carried_over": 5,
@@ -339,7 +339,20 @@
    "other"
   ],
   "manual_added": 0,
-  "manual_patched": 4
+  "manual_patched": 0,
+  "age_hours": 0.3,
+  "events_now": 2847,
+  "ticketdive_refresh": {
+   "status": "cached",
+   "pages_ok": 0,
+   "pages_failed": 0,
+   "records": 939,
+   "kept": 939,
+   "fetchedAt": "2026-12-30T10:08:42+09:00",
+   "td_added": 8,
+   "td_patched": 2,
+   "td_expanded": 0
+  }
  },
  "events": [
   {
@@ -22535,6 +22548,50 @@
    ]
   },
   {
+   "id": "portal-tick-dbf83027a5",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/katabanoneman_reborninthesky1231",
+   "artist": "KATACOTO＊BANKワンマンライブ〜Reborn in the Sky〜",
+   "tour": "출처: TicketDive",
+   "venue": "SHIBUYA DIVE",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dateLabel": "2026.12.31(목)",
+   "time": "OPEN 15:10 / START 15:30",
+   "openTime": "15:10",
+   "startTime": "15:30",
+   "timeText": "OPEN 15:10 / START 15:30",
+   "lineup": [
+    "KATACOTO＊BANK"
+   ],
+   "price": "¥3,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "katacoto＊bankワンマンライブ〜reborn in the sky〜 shibuya dive katacoto＊bank",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/katabanoneman_reborninthesky1231"
+    }
+   ]
+  },
+  {
    "id": "portal-tige-091593e3fb",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -24396,6 +24453,54 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/9D_NYP2027"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-958daf6edd",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/03sCUY3TCUnvG1qL38xv",
+   "artist": "『あいらぶゆ〜コタツのかい -よふかしのまき-』",
+   "tour": "출처: TicketDive",
+   "venue": "渋谷Star lounge",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 02:40 / START 02:55",
+   "openTime": "02:40",
+   "startTime": "02:55",
+   "timeText": "OPEN 02:40 / START 02:55",
+   "lineup": [
+    "カイジューバイミー",
+    "スパンコールグッドタイムズ"
+   ],
+   "price": "¥1,500",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "『あいらぶゆ〜コタツのかい -よふかしのまき-』 渋谷star lounge カイジューバイミー スパンコールグッドタイムズ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/03sCUY3TCUnvG1qL38xv"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -77026,6 +77131,75 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/0110tabenight"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-44353a5fe2",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/DFkIAlXV27Or8k",
+   "artist": "Etoile WINTER 2027",
+   "tour": "출처: TicketDive",
+   "venue": "上野恩賜公園 野外ステージ",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 11:10 / START 11:30",
+   "openTime": "11:10",
+   "startTime": "11:30",
+   "timeText": "OPEN 11:10 / START 11:30",
+   "lineup": [
+    "±♡(プラマイハート)",
+    "アイドルキャリア",
+    "Bibbidi Chu",
+    "May Love Rouge",
+    "♮リアスクライブ",
+    "Tool to",
+    "Ange Mellow",
+    "恋に落ちる確率は限りなく低いが0じゃない",
+    "恋するプロローグ",
+    "Lilite tune",
+    "mahoroba",
+    "REMIC",
+    "Re:IDOL",
+    "ATARAYO",
+    "ミライズ",
+    "Red Radiance",
+    "4次元コンパス",
+    "きゅんと大本命",
+    "BabyDoll",
+    "My Starry Diary",
+    "TERIOS",
+    "MAKE ONE",
+    "BrainBeat",
+    "Tiara Palette",
+    "HoLo!HaLo!",
+    "ﾃﾞｨﾃﾞｨｽｺｯｺ!!"
+   ],
+   "price": "¥2,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "etoile winter 2027 上野恩賜公園 野外ステージ ±♡(プラマイハート) アイドルキャリア bibbidi chu may love rouge ♮リアスクライブ tool to ange mellow 恋に落ちる確率は限りなく低いが0じゃない 恋するプロローグ lilite tune mahoroba remic re:idol atarayo ミライズ red radiance 4次元コンパス きゅんと大本命 babydoll my starry diary terios make one brainbeat tiara palette holo!halo! ﾃﾞｨﾃﾞｨｽｺｯｺ!!",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/DFkIAlXV27Or8k"
     }
    ]
   },
@@ -149531,5 +149705,6 @@
    "walkInNoteKo": "당일권 ¥5,000",
    "ticketSaleStart": "2026-12-01"
   }
- ]
+ ],
+ "ticketdiveRefreshedAt": "2026-12-30T10:25:02+09:00"
 }

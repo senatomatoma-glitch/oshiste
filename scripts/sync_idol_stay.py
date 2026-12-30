@@ -587,6 +587,33 @@ TEAM_ALIASES.update({
     "天乃えりん(first crush)": "first crush",
     "服部真希(くぴぽ)": "くぴぽ",
 })
+# 2026-12-30 라운드13 스캔 — 별칭 high 19건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 커버리지 기여 12: 표기 변형 4(ミリオン！～Million Heaven Tokyo～ · uijn · SPRISE-スプライズ- · 寿々木はるか(ゆうみ陽)) ·
+#    멤버명(그룹명) 8(天ヶ瀬なつ · 水浦愛心 · 本田ほのか(深月フユ) → Mi'Line Hearts 3 · 佐野るか · 宮川ももな · 成沢くれは · 天城芹華 → ai*ai 4 ·
+#    のえ+りせら+なな(放課後アイドルらぼらとりー) 1).
+#  · 寿々木はるか(ゆうみ陽) → 寿々木はるか 는 같은 라운드 신규 프로필(③) 선행 등록 후 연결.
+#  · 정리용 7(커버리지 기여 0, canon 프로필 아직 없음): Alice girl'sＦ4 4 · おやまLove it♡ 3 — 정의만 예약(재등장·프로필 추가 시 자동 연결).
+TEAM_ALIASES.update({
+    "ミリオン！～Million Heaven Tokyo～": "MILLION HEAVEN TOKYO",
+    "uijn": "uijin",
+    "天ヶ瀬なつ": "Mi'Line Hearts",
+    "水浦愛心": "Mi'Line Hearts",
+    "本田ほのか(深月フユ)": "Mi'Line Hearts",
+    "佐野るか": "ai*ai",
+    "宮川ももな": "ai*ai",
+    "成沢くれは": "ai*ai",
+    "天城芹華": "ai*ai",
+    "のえ+りせら+なな(放課後アイドルらぼらとりー)": "放課後アイドルらぼらとりー",
+    "SPRISE-スプライズ-": "SPRISE",
+    "寿々木はるか(ゆうみ陽)": "寿々木はるか",
+    "七星あいん(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "桃羽すず(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "空条あかり(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "紫音 りせ(Alice girl'sＦ4)": "Alice girl'sＦ4",
+    "Nana(おやまLove it♡)": "おやまLove it♡",
+    "Rintan(おやまLove it♡)": "おやまLove it♡",
+    "こっちゃん&あーちゃん(おやまLove it♡)": "おやまLove it♡",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5774,6 +5801,20 @@ ROUND12_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND12_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND12_NON_IDOL_ARTIST})
+# 2026-12-30 라운드13 스캔 — 라운드12 잔여 비아이돌 재검증에서 비아이돌 확정 high 18팀(4클러스터) → artist.
+#  내역: 록·비주얼계·스윙록 밴드 13(TuneCore 아티스트 페이지·공식 사이트: SUPERKNOVA · MUJINA · Me'lock Stock · DAMNED · グラビティ · せだい · pup ·
+#        ガーベラマフラー · 海風邪 · THIS VERY DAY · PHONICLINE · Requiem HARU. · Azavana) · 싱어송라이터·유닛 3(音虎とErii · あくあ ゆい · 心愛 -KOKONA-) ·
+#        DJ/트랙메이커 1(KAYLLY) · 록뮤지션 1(大槻ケンヂ(筋肉少女帯).
+#  공식 TuneCore 아티스트 페이지·공식 사이트·공식 X 확인 기준 · 랭킹(data/idol_member_followers.json) 팀·멤버 겹침 0 ·
+#  실제 아이돌·ex-idol·동명 충돌(hold 56 · medium 24)은 전부 제외. artist+underground 금지 가드 준수(category 도 artist).
+#  · Azavana: idolgenba 자동문구는 'アイドルグループ'지만 공식 사이트(azavana-official.com)가 ヴィジュアル系 5인 밴드(Vo.遼/Gt.諒平/Gt.詩結/Ba.Яyu/Dr.S1TK) → 밴드 확정.
+#  · MUJINA: 8인조 스윙록 밴드(트럼펫·색소폰·트롬본·우드베이스·키보드·기타·드럼·보컬 · Shibuya eggman 인터뷰) → 밴드 확정.
+ROUND13_NON_IDOL_ARTIST = (
+    "SUPERKNOVA", "MUJINA", "Me'lock Stock", "DAMNED", "グラビティ", "せだい", "pup", "ガーベラマフラー", "海風邪", "THIS VERY DAY", "PHONICLINE", "Requiem HARU.",
+    "Azavana", "音虎とErii", "あくあ ゆい", "心愛 -KOKONA-", "KAYLLY", "大槻ケンヂ(筋肉少女帯",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND13_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND13_NON_IDOL_ARTIST})
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -5842,6 +5883,12 @@ PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム",
                            + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
                            + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
                            + ROUND12_NEW_PROFILE_TEAMS)
+# 2026-12-30 라운드13 — 신규 프로필 high 28팀은 전원 공연 일정이 있어 팀 행이 만들어진다(프로필 전용 폴백 불필요 · 빈 튜플).
+ROUND13_NEW_PROFILE_TEAMS = ()
+PROFILE_ONLY_TEAM_NAMES = (("ゆるっと革命団", "藍色アステリズム", "恋情アークライト")
+                           + ROUND8_PROFILE_ONLY_RANKING_TEAMS + ROUND9_NEW_PROFILE_TEAMS
+                           + ROUND10_KEEP_PROFILE_TEAMS + ROUND12_PROFILE_ONLY_RANKING_TEAMS
+                           + ROUND12_NEW_PROFILE_TEAMS + ROUND13_NEW_PROFILE_TEAMS)
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES)
 
 
@@ -5959,6 +6006,24 @@ ROUND12_NON_TEAM_JUNK = frozenset({
     "下北沢シャングリラ",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND12_NON_TEAM_JUNK
+# 2026-12-30 라운드13 스캔 — 정크 안전 제거 9건(이벤트명 조각·회장명 혼입·라인업 표기 절단 조각).
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+#  · 特撮) = '大槻ケンヂ(筋肉少女帯、特撮)' 라인업 표기가 괄호 중간에서 잘려 생긴 조각(같은 인물 → 大槻ケンヂ(筋肉少女帯 행이 정본).
+#  · あけおめ、今年も頑張るぞSP Day2 · ～出会いの記念日～ · BUNFES · Alice in, Xmas Wonderland · Kick ass GIG · REBEL REBEL 【NIGHT】：AIMIA = 이벤트명 조각.
+#  · AMASTAGEなんば店 · AMASATGE = 회장명(AMASTAGE なんば店 / 오타) 혼입.
+#  · メンバー募集卍(バカは死ぬまでなおらない。) 는 보류 유지 — 이 목록에 넣지 않는다.
+ROUND13_NON_TEAM_JUNK = frozenset({
+    "特撮)",
+    "あけおめ、今年も頑張るぞSP Day2",
+    "～出会いの記念日～",
+    "BUNFES",
+    "Alice in, Xmas Wonderland",
+    "Kick ass GIG",
+    "REBEL REBEL 【NIGHT】：AIMIA",
+    "AMASTAGEなんば店",
+    "AMASATGE",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND13_NON_TEAM_JUNK
 
 
 def is_placeholder_team_name(name: str) -> bool:

@@ -151,12 +151,13 @@ class Round12ArtistTests(unittest.TestCase):
         present = 0
         for n in NONIDOL:
             row = self.tby.get(NORM(n))
-            if row is None:   # 12/30 자정 롤오버로 12/29 공연이 끝나 사라진 4팀(おめがリオ·ゾマやかじゃない！·奇奇愛愛·宇宙団)
+            if row is None:   # 12/30 자정 롤오버로 12/29 공연이 끝난 4팀 + 10:08 자동 싱크로 라인업이 바뀐 3팀(あいの·むむ猫·セラフィー) → 팀 행 없음(오버라이드 예약은 위에서 확인)
                 continue
             present += 1
             self.assertEqual(row.get("target_type"), "artist", n)
             self.assertEqual(row.get("category"), "artist", n)
-        self.assertGreaterEqual(present, 24)
+        # 2026-12-30 10:08 자동 싱크 뒤 21팀(28팀 중 7팀은 팀 행이 빠졌다: おめがリオ·ゾマやかじゃない！·あいの·むむ猫·セラフィー·奇奇愛愛·宇宙団).
+        self.assertGreaterEqual(present, 21)
 
     def test_artist_never_underground(self):
         bad = [(t["name"], t.get("target_type"), t.get("category")) for t in self.teams_doc["teams"]
@@ -420,8 +421,10 @@ class Round12CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 2026-12-30 라운드12 병합 직후 3,173 / 3,727 = 85.14% · 빈 idol 554 · 전체 3,204/5,021 = 63.81%
-        self.assertGreaterEqual(pct, 85.0, (len(covered), len(idol_teams), pct))
-        self.assertLessEqual(len(idol_teams) - len(covered), 560)
+        # → 같은 날 10:08 자동 싱크가 새 아이돌 팀을 대거 더해 분모가 3,857로 늘었다(그 시점 3,189/3,857 = 82.68% · 빈 668).
+        # → 라운드13 병합(비아이돌 18 artist · 정크 9 제거 · 신규 프로필 28 · 별칭 12) 후 3,230 / 3,831 = 84.31% · 빈 idol 601.
+        self.assertGreaterEqual(pct, 84.3, (len(covered), len(idol_teams), pct))
+        self.assertLessEqual(len(idol_teams) - len(covered), 605)
         # 신규 프로필 55팀 전원 커버
         tby = {}
         for t in teams:
@@ -429,7 +432,7 @@ class Round12CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = tby[NORM(name)]
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        self.assertEqual(len(self.prof_doc["teams"]), 2296)
+        self.assertEqual(len(self.prof_doc["teams"]), 2324)
 
     def test_round11_and_ranking_preserved(self):
         # 라운드11 신규 프로필·유키 EBiDAN NEXT 안전 플래그 보존
