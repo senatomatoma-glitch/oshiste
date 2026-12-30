@@ -4652,6 +4652,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         events, dropped_band = drop_non_idol_band_events(events)
         events, dropped_owarai = drop_owarai_only_venue_events(events)
         events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
+        # 수집 제외 팀(9時間1500円) 단독공연 제외 · 섞인 공연 출연진에서 이름 제거(2026-12-30 QA · 12-28 합의).
+        events, dropped_excluded_team, _excl_lineup = drop_excluded_team_events(events)
         td_stat = None
         td_text = None
         td_cache_path = None
@@ -4681,6 +4683,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         dropped_owarai += dropped_owarai_late
         events, dropped_non_idol_venue_late = drop_non_idol_venue_events(events)
         dropped_non_idol_venue += dropped_non_idol_venue_late
+        events, dropped_excluded_team_late, _excl_lineup2 = drop_excluded_team_events(events)
+        dropped_excluded_team += dropped_excluded_team_late
         events, dropped_dup = drop_duplicate_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
@@ -4691,6 +4695,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             rep["dropped_owarai_venue"] = dropped_owarai
         if dropped_non_idol_venue:
             rep["dropped_non_idol_venue"] = dropped_non_idol_venue
+        if dropped_excluded_team:
+            rep["dropped_excluded_team"] = dropped_excluded_team
         if dropped_dup:
             rep["dropped_duplicate"] = dropped_dup
         if td_stat is not None:
@@ -4703,7 +4709,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_dup or td_changed or manual_changed:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or td_changed or manual_changed:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -4739,6 +4745,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
     if dropped_non_idol_venue:
         report["dropped_non_idol_venue"] = dropped_non_idol_venue
+    # 수집 제외 팀(9時間1500円) 가드 — 새 수집 결과에도 마지막으로 적용한다(2026-12-30 QA).
+    events, dropped_excluded_team, _excl_lineup = drop_excluded_team_events(events)
+    if dropped_excluded_team:
+        report["dropped_excluded_team"] = dropped_excluded_team
     # 중복 쌍 정리 — 같은 규칙을 새 수집 결과에도 마지막으로 적용한다.
     events, dropped_dup = drop_duplicate_events(events)
     if dropped_dup:
@@ -5878,6 +5888,16 @@ TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_NON_IDO
 ROUND14_ARTIST_DUP_ALIAS = ("午前0時のWARUAGAKI (木嶋仁美)",)
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_ARTIST_DUP_ALIAS})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND14_ARTIST_DUP_ALIAS})
+# 2026-12-30 QA 정리 — 아이돌 아님(공식 확인) → artist.
+#  · Buzzer01&.: 공식 X @Buzzer01_offi '♕JAPANESE GIRLS ROCK BAND♕' · TuneCore · 4인조 걸즈 록밴드(Vo.HiMAWARi · Gt.HANNAH · VoBa.真琴 · Dr.みけたま) → artist.
+#  · 森崎舞華: 공식 X @MaikaMorisk 'シンガーソングライター' · eventernote 관련링크 → 싱어송라이터(솔로 아티스트) → artist.
+#  · DJタマキ: DJ(eventernote ヲタカル大新年会 출연) — 아카네 전수 QA 확정 DJ 7팀과 같은 기준으로 artist.
+TEAM_TARGET_OVERRIDES[_norm_name("Buzzer01&.")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("Buzzer01&.")] = "artist"
+TEAM_TARGET_OVERRIDES[_norm_name("森崎舞華")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("森崎舞華")] = "artist"
+TEAM_TARGET_OVERRIDES[_norm_name("DJタマキ")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("DJタマキ")] = "artist"
 # 2026-12-29 라운드10 — 자동싱크(604adc0 라인업 절단 확장 반영: 紅白歌合戦·ももいろ歌合戦 라인업 98·124명)로 새로 들어온
 #  비아이돌 아티스트가 target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패
 #  → category 를 맞춘다(라운드8 ゴスペラーズ 때와 같은 조치).
@@ -6104,6 +6124,60 @@ ROUND14_NON_TEAM_JUNK = frozenset({
     "Drawry.ENDER YEAHHHz",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND14_NON_TEAM_JUNK
+# 2026-12-30 QA 정리 — 정크 안전 제거 4건(출연진 표기 플레이스홀더 · '/' 분리 조각).
+#  · etc... = 출연진 자체가 'etc...' 인 플레이스홀더(LivePocket 'Heyhe1 / KANTA / etc...', iCOLONY iDOL LiVE 132).
+#  · B = LivePocket 'B/Jewel'(Pr!nce FES～新春SP～) · 'B/JeweL'(20祭 ~I Need U~) 이 '/' 에서 갈려 생긴 조각 — 원 표기는 'B/Jewel'.
+#  · S = Zirco Tokyo 'S/HE'(Darco vol.25) 가 '/' 에서 갈려 생긴 조각 — 원 표기는 'S/HE'.
+#  · y = idolgenba 'ug/y'(IN THE MIDDLE · "Short Scale") 가 '/' 에서 갈려 생긴 조각 — 원 표기는 'ug/y'.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+ROUND15_NON_TEAM_JUNK = frozenset({
+    "etc...",
+    "B",
+    "S",
+    "y",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND15_NON_TEAM_JUNK
+
+# 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
+# 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
+EXCLUDED_TEAM_NAMES = frozenset({"9時間1500円"})
+_EXCLUDED_TEAM_KEYS = frozenset(_norm_name(n) for n in EXCLUDED_TEAM_NAMES)
+
+
+def is_excluded_team_name(name: str) -> bool:
+    """수집 제외 팀(9時間1500円) 이름이면 True."""
+    s = str(name or "").strip()
+    return bool(s) and (s in EXCLUDED_TEAM_NAMES or _norm_name(s) in _EXCLUDED_TEAM_KEYS)
+
+
+def is_excluded_team_only_event(ev: dict) -> bool:
+    """출연진이 전부 수집 제외 팀인 공연이면 True (그 팀의 단독공연)."""
+    if not isinstance(ev, dict):
+        return False
+    lineup = [str(x).strip() for x in (ev.get("lineup") or []) if str(x).strip()]
+    return bool(lineup) and all(is_excluded_team_name(x) for x in lineup)
+
+
+def drop_excluded_team_events(events: list):
+    """수집 제외 팀의 단독공연은 빼고, 섞인 공연의 출연진·검색어에서는 그 이름만 뺀다 → (남긴 목록, 뺀 공연 수, 출연진에서 뺀 수)."""
+    kept, dropped, unlined = [], 0, 0
+    for ev in events or []:
+        if is_excluded_team_only_event(ev):
+            dropped += 1
+            continue
+        if not isinstance(ev, dict):
+            kept.append(ev)
+            continue
+        for key in ("lineup", "lineupJa"):
+            lu = ev.get(key)
+            if isinstance(lu, list) and lu:
+                new_lu = [x for x in lu if not is_excluded_team_name(str(x))]
+                if len(new_lu) != len(lu):
+                    ev[key] = new_lu
+                    unlined += 1
+        kept.append(ev)
+    return kept, dropped, unlined
+
 
 def is_placeholder_team_name(name: str) -> bool:
     """출연진 표기가 팀 이름이 아닌 안내문·빈칸·행사명·역할 주석이면 True (팀 DB·출연진 칩에 넣지 않는다)."""
@@ -6148,6 +6222,24 @@ def strip_placeholder_lineup(ev: dict) -> bool:
     return changed
 
 
+try:  # 2026-12-28 점거·죽은 X 핸들 12개 정본 목록(scripts/litlink_parse.py)
+    from litlink_parse import REMOVED_X_HANDLES as _REMOVED_X_HANDLES
+    _REMOVED_X_HANDLES = frozenset(str(h).lower() for h in _REMOVED_X_HANDLES)
+except Exception:  # noqa: BLE001
+    _REMOVED_X_HANDLES = frozenset()
+# 2026-12-30 QA — 영구 제거 핸들(広瀬りむ @rimu_heroines · 八児姫愛 @yachirincho 포함)은 X·TikTok·Instagram 링크 모두 싣지 않는다.
+REMOVED_HANDLES = _REMOVED_X_HANDLES | frozenset({"rimu_heroines", "yachirincho"})
+
+
+def _removed_sns_handle(url: str) -> bool:
+    """SNS URL 끝 핸들이 영구 제거 핸들(REMOVED_HANDLES)이면 True — X·TikTok·Instagram 모두 같은 핸들 기준."""
+    s = str(url or "").strip().rstrip("/")
+    if not s:
+        return False
+    seg = s.rsplit("/", 1)[-1].lstrip("@").lower()
+    return bool(seg) and seg in REMOVED_HANDLES
+
+
 def _clean_member_profiles(items) -> list:
     """memberProfiles 정제: 이름만 필수, 사진은 assets/·https만, SNS는 https만 남긴다."""
     out = []
@@ -6168,7 +6260,8 @@ def _clean_member_profiles(items) -> list:
             item["photo"] = photo
         for field in ("xUrl", "tiktokUrl", "instagramUrl"):
             url = str(m.get(field) or "").strip()
-            if url.startswith("https://"):
+            # 영구 제거 핸들(REMOVED_HANDLES)은 X 뿐 아니라 TikTok·Instagram 링크도 다시 싣지 않는다(2026-12-30 QA).
+            if url.startswith("https://") and not _removed_sns_handle(url):
                 item[field] = url
         for field in ("role", "color"):
             val = m.get(field)
@@ -6197,6 +6290,8 @@ def load_team_profiles() -> dict:
     out = {}
     for row in (doc.get("teams") or []):
         if isinstance(row, dict) and row.get("name"):
+            if is_excluded_team_name(row["name"]):
+                continue
             out[_norm_name(row["name"])] = row
     return out
 
@@ -6462,7 +6557,7 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
         for x in (ev.get("lineup") or []):
             names.append(_team_clean(x))
         for nm in names:
-            if not nm or len(nm) > 40 or is_placeholder_team_name(nm):
+            if not nm or len(nm) > 40 or is_placeholder_team_name(nm) or is_excluded_team_name(nm):
                 continue
             key = _norm_name(nm)
             if not key:
@@ -6496,6 +6591,8 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             continue
         prow = (profiles or {}).get(ponly)
         if not isinstance(prow, dict):
+            continue
+        if is_excluded_team_name(prow.get("name") or ponly):
             continue
         info[ponly] = {"name": prow.get("name") or ponly, "sources": set(), "curated_cats": set(),
                        "events": 0, "target_types": {"idol"}}
@@ -9398,6 +9495,10 @@ def main(argv=None) -> int:
         events, merge_report = merge_all_events(curated, auto_events, portal_events)
         print("IDOL_MERGE portal_kept=%d portal_dropped=%d total=%d" % (
             merge_report["portal_kept"], merge_report["portal_dropped"], len(events)))
+        # 수집 제외 팀(9時間1500円) 단독공연은 어느 경로에서 들어왔든 여기서도 뺀다(재발 방지 가드).
+        events, dropped_excluded_team, _excl_lineup = drop_excluded_team_events(events)
+        if dropped_excluded_team:
+            print("IDOL_EXCLUDED_TEAM dropped=%d total=%d" % (dropped_excluded_team, len(events)))
         # 공식 확인값 수동 보강(4개 회장 서킷 등) — 자동 수집분을 제자리에서 덮어쓴다(스냅샷 경로 포함).
         patched_fields = apply_event_patches(events)
         if patched_fields:

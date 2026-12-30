@@ -128,11 +128,12 @@ class ArtistRankCleanupTests(unittest.TestCase):
         # 2026-12-30 유키 #114119 랭킹 갱신: 멤버 6,450→7,002 · 팀 1,264→1,392 (전수 재조회 반영).
         #  → 2026-12-30 #114278/#114357: 中村みずき 졸업 제거(−1) · 二宮和也 artist 제외(−1) · サラ 보류 유지
         #    ⇒ 멤버 7,000 · 팀 1,391.
+        # 2026-12-30 QA: Buzzer01&.(artist 전환) 멤버 4명·1팀 제거 → 6,996명 · 1,390팀.
         members, teams = self.mf["members"], self.mf["teams"]
-        self.assertEqual(len(members), 7000)
-        self.assertEqual(len(teams), 1391)
-        self.assertEqual([m["rank"] for m in members], list(range(1, 7001)))
-        self.assertEqual([t["rank"] for t in teams], list(range(1, 1392)))
+        self.assertEqual(len(members), 6996)
+        self.assertEqual(len(teams), 1390)
+        self.assertEqual([m["rank"] for m in members], list(range(1, 6997)))
+        self.assertEqual([t["rank"] for t in teams], list(range(1, 1391)))
         # 팔로워 내림차순 불변식(동률은 handle·teamKey·name 순)
         fkey = [(-m["followers"], m["handle"], m["teamKey"], m["name"]) for m in members]
         self.assertEqual(fkey, sorted(fkey))
@@ -151,23 +152,24 @@ class ArtistRankCleanupTests(unittest.TestCase):
         #  → 2026-12-30 유키 #114119 전수 재조회로 7,002명·1,392팀 · collected 7,103 · ratio 0.9001 · quarantine 1명(급변 가드).
         #  → 2026-12-30 #114278/#114357: 中村みずき 졸업(−1) · 二宮和也 artist 제외(−1 · kpop_guard 1) · サラ 보류 유지
         #    ⇒ 7,000명 · 1,391팀 · collected 7,101 · ratio 0.8999 · partialTeams 156 · fullTeams 1,235.
-        self.assertEqual(mf["counts"]["members"], 7000)
-        self.assertEqual(mf["counts"]["teams"], 1391)
+        # 2026-12-30 QA: Buzzer01&. artist 전환(랭킹 제외) → 6,996명 · 1,390팀 · fullTeams 1,233 · collected 7,097 · kpop_guard 5.
+        self.assertEqual(mf["counts"]["members"], 6996)
+        self.assertEqual(mf["counts"]["teams"], 1390)
         self.assertEqual(mf["counts"]["partialTeams"], 157)
-        self.assertEqual(mf["counts"]["fullTeams"], 1234)
-        self.assertEqual(mf["counts"]["collected"], 7101)
+        self.assertEqual(mf["counts"]["fullTeams"], 1233)
+        self.assertEqual(mf["counts"]["collected"], 7097)
         self.assertEqual(mf["counts"]["totalMembers"], 8089)
         self.assertEqual(mf["counts"]["quarantined"], 1)
         cov = mf["coverage"]
-        self.assertEqual(cov["collected"], 7101)
-        self.assertEqual(cov["uniqueMembers"], 7000)
+        self.assertEqual(cov["collected"], 7097)
+        self.assertEqual(cov["uniqueMembers"], 6996)
         self.assertEqual(cov["totalMembers"], 8089)
-        self.assertEqual(cov["ratio"], round(7101 / 8089.0, 4))
+        self.assertEqual(cov["ratio"], round(7097 / 8089.0, 4))
         self.assertEqual(cov["excluded"], {"protected": 61, "no_handle": 573, "not_found": 104,
-                                           "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 1})
+                                           "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 5})
         tc = mf["tierCounts"]
-        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6451,
-                              "teamsMajor": 58, "teamsUnderground": 1333})
+        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6447,
+                              "teamsMajor": 58, "teamsUnderground": 1332})
         self.assertEqual(tc["membersMajor"], sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(tc["membersUnderground"], sum(1 for m in mf["members"] if m["tier"] != "major"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in mf["teams"] if t["tier"] == "major"))

@@ -473,8 +473,9 @@ class Round11CoverageTests(unittest.TestCase):
         alias_rows = [t for t in teams if t.get("aliasOf")]
         direct = [t for t in teams if not t.get("aliasOf") and NORM(t["name"]) in self.pby]
         self.assertGreater((len(direct) + len(alias_rows)) / float(len(teams)), 0.60)
-        # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296) · 같은 날 라운드13 병합으로 28팀 추가(2296 → 2324).
-        self.assertEqual(len(self.prof_doc["teams"]), 2340)
+        # 2026-12-30 라운드12 병합으로 신규 프로필 55팀 추가(2241 → 2296) · 같은 날 라운드13 병합으로 28팀 추가(2296 → 2324) · 라운드14 16팀 추가(2324 → 2340).
+        # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339).
+        self.assertEqual(len(self.prof_doc["teams"]), 2339)
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
@@ -482,8 +483,10 @@ class Round11CoverageTests(unittest.TestCase):
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.
         # → 2026-12-30 #114278/#114357: 7,000명·1,391팀 — membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
-                                                 "teamsMajor": 58, "teamsUnderground": 1333})
+        # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
+        #   → membersUnderground 6,447 · teamsUnderground 1,332.
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
+                                                 "teamsMajor": 58, "teamsUnderground": 1332})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))
         self.assertTrue(snap)

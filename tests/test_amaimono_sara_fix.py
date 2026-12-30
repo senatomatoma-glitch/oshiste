@@ -201,7 +201,8 @@ class SaraQuarantineTests(_Base):
         self.assertEqual(t["memberCount"], 5)
         self.assertIs(t["partial"], True)
         self.assertEqual(t["followersSum"], 2317)
-        self.assertEqual(self.mf["counts"]["collected"], 7101)
+        # 2026-12-30 QA: Buzzer01&. artist 제외(4명) → collected 7,097.
+        self.assertEqual(self.mf["counts"]["collected"], 7097)
 
     def test_guard_keeps_hold_when_prev_doc_lacks_quarantined_handle(self):
         # 직전 라이브 문서(members)에서 빠진 급변 보류 계정도 직전 스냅샷(지난주 확정 랭킹) 값과 비교해 계속 보류한다.
@@ -262,27 +263,30 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(top["tierRank"], 1)
         self.assertEqual(top["tierRankDelta"], 0)
         self.assertEqual(self.mf["teams"][0]["name"], "=LOVE")
-        self.assertEqual(self.mf["coverage"]["excluded"].get("kpop_guard"), 1)  # 二宮和也 artist 가드
+        self.assertEqual(self.mf["coverage"]["excluded"].get("kpop_guard"), 5)  # 二宮和也 + Buzzer01&. 4명 artist 가드
 
     def test_counts_recomputed(self):
         c, cov, tc = self.mf["counts"], self.mf["coverage"], self.mf["tierCounts"]
-        self.assertEqual(c["members"], 7000)
-        self.assertEqual(c["teams"], 1391)
-        self.assertEqual(c["collected"], 7101)
+        # 2026-12-30 QA: Buzzer01&. artist 제외(4명·1팀) → members 6,996 · teams 1,390 · collected 7,097 · fullTeams 1,233.
+        self.assertEqual(c["members"], 6996)
+        self.assertEqual(c["teams"], 1390)
+        self.assertEqual(c["collected"], 7097)
         self.assertEqual(c["totalMembers"], 8089)
         self.assertEqual(c["partialTeams"], 157)
-        self.assertEqual(c["fullTeams"], 1234)
-        self.assertEqual(cov["uniqueMembers"], 7000)
-        self.assertEqual(cov["ratio"], round(7101 / 8089.0, 4))
-        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6451,
-                              "teamsMajor": 58, "teamsUnderground": 1333})
+        self.assertEqual(c["fullTeams"], 1233)
+        self.assertEqual(cov["uniqueMembers"], 6996)
+        self.assertEqual(cov["ratio"], round(7097 / 8089.0, 4))
+        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6447,
+                              "teamsMajor": 58, "teamsUnderground": 1332})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
         # 2026-12-30 10:08 자동 싱크로 새 아이돌 팀이 들어와 기준이 바뀌었다(artist 1,236→1,225 · idol 3,733→3,857 · major 464→472 ·
         #  artist(category) 1,046→1,035). → 같은 날 라운드13 병합(비아이돌 18 artist · 정크 9 제거 · 신규 프로필 28) 후 값.
         # 2026-12-30 11:47 CI 자동 싱크(4615cdce, 공연 롤오버로 팀 6개 감소) → artist 1,243→1,237 · idol 3,831→3,826 · artist(category) 1,053→1,047 · major 472 그대로.
+        # 2026-12-30 QA 정리 뒤: 팀 5,108 · artist 1,291(유지: Buzzer01&.·DJタマキ·森崎舞華 +3 · 정크·종료공연 정리로 −3) ·
+        #  idol 3,771→3,758 · major 482→480(종료 공연 전용 팀 정리) · artist(category) 1,101 그대로.
         self.assertEqual(self.teams_db["counts"]["target_type"]["artist"], 1291)
-        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3771)
-        self.assertEqual(self.teams_db["counts"]["category"]["major"], 482)
+        self.assertEqual(self.teams_db["counts"]["target_type"]["idol"], 3758)
+        self.assertEqual(self.teams_db["counts"]["category"]["major"], 480)
         self.assertEqual(self.teams_db["counts"]["category"]["artist"], 1101)
 
 

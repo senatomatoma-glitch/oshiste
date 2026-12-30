@@ -385,8 +385,10 @@ class Round12JunkDupTests(unittest.TestCase):
         # 名称非公開 는 정크가 아니라 실제 익명 아이돌 그룹 → 신규 프로필로 편입(팀 행 유지)
         self.assertNotIn("名称非公開", idol.NON_TEAM_NAME_EXACT)
         self.assertIsNotNone(self.pby.get(NORM("名称非公開")))
-        # 叶望立夏(실제 가수)는 주최 표기 행('叶望立夏 주최')만 지우고 유지
-        self.assertIn(REAL_IDOL, names)
+        # 叶望立夏(실제 가수)는 주최 표기 행('叶望立夏 주최')만 지우고 유지 — 단, 2026-12-30 QA 로 유일한 출연 공연
+        # (chika-kanori-20261226, 2026-12-26 종료)이 원장에서 빠지며 팀 행은 사라졌고 프로필은 남는다.
+        self.assertIsNotNone(self.pby.get(NORM(REAL_IDOL)))
+        self.assertNotIn(REAL_IDOL + " 주최", names)
         self.assertEqual(idol.ROUND12_NON_TEAM_JUNK, frozenset(JUNK))
 
     def test_junk_hold_stays(self):
@@ -459,7 +461,8 @@ class Round12CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = tby[NORM(name)]
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        self.assertEqual(len(self.prof_doc["teams"]), 2340)
+        # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거.
+        self.assertEqual(len(self.prof_doc["teams"]), 2339)
 
     def test_round11_and_ranking_preserved(self):
         # 라운드11 신규 프로필·유키 EBiDAN NEXT 안전 플래그 보존
@@ -470,11 +473,12 @@ class Round12CoverageTests(unittest.TestCase):
         self.assertTrue(any(m.get("excludeFromRanking") is True
                             for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) → #114278/#114357 정리로 7,000명 · 1,391팀
-        self.assertEqual(self.mf["counts"]["members"], 7000)
-        self.assertEqual(self.mf["counts"]["teams"], 1391)
+        # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
+        self.assertEqual(self.mf["counts"]["members"], 6996)
+        self.assertEqual(self.mf["counts"]["teams"], 1390)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
-                                                 "teamsMajor": 58, "teamsUnderground": 1333})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
+                                                 "teamsMajor": 58, "teamsUnderground": 1332})
         # 과거 랭킹 스냅샷(2026-12-28)과 새 스냅샷(2026-12-30) 모두 보존
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)

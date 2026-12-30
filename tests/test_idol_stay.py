@@ -675,7 +675,8 @@ class TokyoLivehouseTests(unittest.TestCase):
              "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/54330", "detailId": "54330"},
             {"site": "deseo", "date": "2026-12-30", "title": "DESEO 年末スペシャル",
              "detailUrl": "http://www.deseo.co.jp/schedule/2026-12", "detailId": "deseohash1",
-             "detail": {"lineup": ["A", "B"], "openTime": "18:30", "startTime": "19:00", "timeText": "",
+             # 2026-12-30 QA: 'B' 는 '/' 분리 조각 정크(ROUND15_NON_TEAM_JUNK)라 픽스처 라인업을 실제 팀명 모양으로.
+             "detail": {"lineup": ["ALPHA", "BETA"], "openTime": "18:30", "startTime": "19:00", "timeText": "",
                         "price": "adv 3,000YEN", "ticketLinks": [{"label": "TicketDive", "url": "https://t-dv.com/x"}],
                         "goodsPrices": []}},
             {"site": "creato", "date": "2026-12-31", "title": "CreAto カウントダウン",
@@ -698,7 +699,7 @@ class TokyoLivehouseTests(unittest.TestCase):
         self.assertEqual(idol.planner_region_pair(events[0]), ("도쿄·요코하마", "東京・横浜"))
         deseo = next(e for e in events if e["sourceSite"] == "deseo")
         self.assertEqual(deseo["time"], "OPEN 18:30 / START 19:00")
-        self.assertEqual(deseo["lineup"], ["A", "B"])
+        self.assertEqual(deseo["lineup"], ["ALPHA", "BETA"])
         self.assertTrue(deseo.get("detailParsed"))
         z = next(e for e in events if e["sourceSite"] == "zirco")
         self.assertEqual(z["venue"], "신주쿠 Zirco Tokyo")

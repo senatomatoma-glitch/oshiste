@@ -320,7 +320,8 @@ class Round13CoverageTests(unittest.TestCase):
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
-        self.assertEqual(len(self.prof_doc["teams"]), 2340)
+        # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거.
+        self.assertEqual(len(self.prof_doc["teams"]), 2339)
 
     def test_round12_and_ranking_preserved(self):
         # 라운드11·12 신규 프로필·안전 플래그 보존
@@ -332,11 +333,12 @@ class Round13CoverageTests(unittest.TestCase):
         self.assertTrue(any(m.get("excludeFromRanking") is True
                             for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 랭킹(data/idol_member_followers.json) 무변경 — 7,000명 · 1,391팀
-        self.assertEqual(self.mf["counts"]["members"], 7000)
-        self.assertEqual(self.mf["counts"]["teams"], 1391)
+        # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
+        self.assertEqual(self.mf["counts"]["members"], 6996)
+        self.assertEqual(self.mf["counts"]["teams"], 1390)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8089)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
-                                                 "teamsMajor": 58, "teamsUnderground": 1333})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
+                                                 "teamsMajor": 58, "teamsUnderground": 1332})
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)
 
