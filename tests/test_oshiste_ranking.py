@@ -104,7 +104,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
         # (2026-12-29 유키 1/4 조회 전 보완: SIR 7·椿あやね 1·HANA 7·二宮和也 1 memberProfiles +16 → 7,891 ·
         #  ratio 0.8278→0.8261. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 7891)
+        self.assertEqual(doc["coverage"]["totalMembers"], 7907)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -1027,7 +1027,92 @@ class RankDeltaLiveDataTests(unittest.TestCase):
                     self.assertIs(t["isNew"], True, t["teamKey"])
                 else:
                     self.assertEqual(t["rankDelta"], p["rank"] - t["rank"], t["teamKey"])
-                    self.assertEqual(t["followersDelta"], t["followersSum"] - p["followersSum"], t["teamKey"])
+                    # 2026-12-30 #114941 — 팀 증감은 양쪽 스냅샷 모두에 있던 공통 멤버(both snapshots) 기준.
+                    #  졸업·이탈 멤버의 팔로워를 빼지 않는다. 스냅샷에 members 목록이 없을 때만 예전 공식.
+                    if isinstance(p.get("members"), list):
+                        common = [h for h in t["memberHandles"] if h in set(p["members"])]
+                        if common:
+                            exp = (sum(m["followers"] for m in doc["members"] if m["handle"] in common)
+                                   - sum(prev["members"][h]["followers"] for h in common))
+                            self.assertEqual(t["followersDelta"], exp, t["teamKey"])
+                        else:
+                            self.assertIsNone(t["followersDelta"], t["teamKey"])
+                        added = len(set(t["memberHandles"]) - set(p["members"]))
+                        removed = len(set(p["members"]) - set(t["memberHandles"]))
+                        self.assertEqual(t["membersAddedCount"], added, t["teamKey"])
+                        self.assertEqual(t["membersRemovedCount"], removed, t["teamKey"])
+                        self.assertEqual(t["membersComparedCount"], len(common), t["teamKey"])
+                        self.assertIs(t["memberCompositionChanged"], bool(added or removed), t["teamKey"])
+                    else:
+                        self.assertEqual(t["followersDelta"], t["followersSum"] - p["followersSum"], t["teamKey"])
+
+    def test_team_delta_counts_only_common_members_between_snapshots(self):
+        """#114941 — ≠ME ・ きゅるりん ・ あまいものつめあわせ 의 폭락(졸업 멤버 포함 차이)이 사라지고 공통 멤버 증감만 남는다."""
+        doc = json.loads(read("data/idol_member_followers.json"))
+        snap = json.loads(read("data/follower_snapshots/2026-12-28.json"))
+        teams = {t["name"]: t for t in doc["teams"]}
+        # ≠ME — 菅波 美玲(138,093) 졸업 · 공통 11명 +1,763 (예전 표시 -136,330)
+        me = teams["≠ME"]
+        self.assertEqual(me["followersDelta"], 1763)
+        self.assertIs(me["memberCompositionChanged"], True)
+        self.assertEqual((me["membersAddedCount"], me["membersRemovedCount"], me["membersComparedCount"]), (0, 1, 11))
+        self.assertNotIn("suganami_mirei", me["memberHandles"])
+        self.assertIn("suganami_mirei", snap["teams"]["me"]["members"])
+        # きゅるりんってしてみて — うた(120,918) 졸업 · 공통 3명 +342 (예전 표시 -120,576)
+        kyuru = teams["きゅるりんってしてみて"]
+        self.assertEqual(kyuru["followersDelta"], 342)
+        self.assertIs(kyuru["memberCompositionChanged"], True)
+        self.assertEqual((kyuru["membersAddedCount"], kyuru["membersRemovedCount"], kyuru["membersComparedCount"]), (0, 1, 3))
+        # あまいものつめあわせ — 13mizuki_5 이탈 · 공통 4명 -155
+        ama = teams["あまいものつめあわせ"]
+        self.assertEqual(ama["followersDelta"], -155)
+        self.assertIs(ama["memberCompositionChanged"], True)
+        self.assertEqual((ama["membersAddedCount"], ama["membersRemovedCount"], ama["membersComparedCount"]), (0, 1, 4))
+        # 구성 변경이 없는 팀은 플래그 false · 예전과 같은 증감
+        love = teams["=LOVE"]
+        self.assertIs(love["memberCompositionChanged"], False)
+        self.assertEqual(love["membersAddedCount"], 0)
+        self.assertEqual(love["membersRemovedCount"], 0)
+        self.assertEqual(love["followersDelta"], love["followersSum"] - snap["teams"]["love"]["followersSum"])
+        # 스냅샷 teams[tk].members 합은 followersSum 과 정확히 같고, 인원은 countedMembers 와 같다
+        doc_by_handle = {m["handle"]: m for m in doc["members"]}
+        for tk, rec in snap["teams"].items():
+            hs = rec.get("members")
+            self.assertIsInstance(hs, list, tk)
+            self.assertEqual(len(hs), len(set(hs)), tk)
+            self.assertEqual(sum(snap["members"][h]["followers"] for h in hs), rec["followersSum"], tk)
+        for t in doc["teams"]:
+            self.assertIsInstance(t.get("memberHandles"), list, t["teamKey"])
+            self.assertEqual(len(t["memberHandles"]), t["countedMembers"], t["teamKey"])
+            self.assertEqual(sum(doc_by_handle[h]["followers"] for h in t["memberHandles"]), t["followersSum"], t["teamKey"])
+
+    def test_common_member_team_delta_helper_and_fallback(self):
+        """헬퍼: 공통 멤버만 비교 · 추가/제외 수 · 공통 0명이면 None · 목록 없으면 None(폴백 신호)."""
+        prev_members = {"a": {"rank": 1, "followers": 100}, "b": {"rank": 2, "followers": 50}, "gone": {"rank": 3, "followers": 900}}
+        curr = {"a": 110, "b": 40, "new": 30}
+        self.assertEqual(followers.common_member_team_delta(curr, ["a", "b", "gone"], prev_members), (0, 1, 1, 2))
+        # 공통 멤버가 없으면 숫자를 지어내지 않는다
+        self.assertEqual(followers.common_member_team_delta({"new": 30}, ["gone"], prev_members), (None, 1, 1, 0))
+        # members 목록이 없는 옛 스냅샷은 폴백 신호 None
+        self.assertIsNone(followers.common_member_team_delta(curr, None, prev_members))
+        # 반환 (delta, added, removed, common) — delta = (110+40) - (100+50) = 0
+
+    def test_apply_deltas_team_common_members_when_snapshot_has_members_list(self):
+        doc = {"comparedTo": None, "members": [
+            {"rank": 1, "handle": "a", "name": "A", "followers": 110, "teamKey": "t1", "tier": "underground"},
+            {"rank": 2, "handle": "b", "name": "B", "followers": 40, "teamKey": "t1", "tier": "underground"},
+        ], "teams": [
+            {"rank": 1, "name": "T1", "teamKey": "t1", "followersSum": 150, "memberCount": 2, "countedMembers": 2,
+             "tier": "underground", "memberHandles": ["a", "b"]},
+        ]}
+        prev = {"date": "2026-12-21",
+                "members": {"a": {"rank": 1, "followers": 100}, "b": {"rank": 2, "followers": 50}, "gone": {"rank": 3, "followers": 900}},
+                "teams": {"t1": {"rank": 1, "followersSum": 1050, "members": ["a", "b", "gone"]}}}
+        followers.apply_deltas(doc, prev)
+        t = doc["teams"][0]
+        self.assertEqual(t["followersDelta"], 0)          # 110+40 − (100+50) · gone 900 은 빼고
+        self.assertIs(t["memberCompositionChanged"], True)
+        self.assertEqual((t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"]), (0, 1, 2))
 
     def test_live_doc_exposes_available_snapshots_for_period_tabs(self):
         """기간 탭(주/월/분기/반년/연도) — 문서의 availableSnapshots 가 실제 스냅샷 파일 목록과 일치한다."""
@@ -1187,9 +1272,9 @@ class RankingPageTests(unittest.TestCase):
         self.assertNotEqual(first, -1)
         self.assertTrue(self.head[first:].startswith('<script src="assets/lang-detect.js?v=20261226"></script>'))
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261229b">', self.head)
-        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230c">', self.head)
+        self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20261230d">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20261230c" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20261230d" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20261228b">', self.head)
         self.assertIn('<script src="assets/team-card.js?v=20261228b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)

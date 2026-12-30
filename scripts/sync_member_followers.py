@@ -31,6 +31,12 @@
 - 그룹 합계(followersSum)는 **팔로워 수가 확인된 멤버만 더한 값**이고,
   countedMembers < memberCount 이면 partial=true(화면에 `일부 집계` 표시)로 남긴다.
   같은 멤버가 두 팀에 등록돼 있으면 그 멤버의 팔로워는 두 팀 합계에 모두 들어간다(멤버 랭킹은 한 줄).
+  팀 레코드의 memberHandles 가 그 합계에 실제로 더해진 멤버 핸들 목록이다.
+- 그룹 합계 증감(followersDelta, 2026-12-30 #114941): **양쪽 스냅샷 모두에 있던 공통 멤버(both snapshots)** 만
+  지금 팔로워 − 그때 팔로워로 비교한다. 졸업·이탈로 멤버가 빠진 팀(≠ME 菅波 美玲 · きゅるりんってしてみて うた 등)은
+  남은 공통 멤버의 실제 증감만 보이고, memberCompositionChanged=true · membersAddedCount ·
+  membersRemovedCount · membersComparedCount 를 남겨 UI 가 「구성 변경 제외 / メンバー変動除く」 로 구분한다.
+  이전 스냅샷 team 레코드에 members(핸들 목록)가 없는 옛 파일일 때만 예전 공식(followersSum 차이)으로 폴백한다.
 - 공식 X 팔로워(officialXFollowers)는 수집 결과에 있을 때만 넣고, 없으면 null.
 - 전주 대비 등락: 실행할 때마다 data/follower_snapshots/<YYYY-MM-DD>.json 에 그 날짜의 기준 스냅샷
   (멤버 handle→{rank, followers} · 팀 teamKey→{rank, followersSum})을 보관하고, 저장할 랭킹 문서는
@@ -513,7 +519,26 @@ def _snapshot_member_index(doc: dict) -> dict:
 
 
 def _snapshot_team_index(doc: dict) -> dict:
-    """랭킹 문서 → {teamKey: {rank, followersSum, tier}}."""
+    """랭킹 문서 → {teamKey: {rank, followersSum, tier, members}}.
+
+    2026-12-30 #114941 — 그룹 합계 증감은 **양쪽 스냅샷 모두에 있던 공통 멤버("both snapshots") 기준**으로
+    계산한다. 그래야 ≠ME(菅波 美玲 졸업) · きゅるりんってしてみて(うた 졸업)처럼 멤버가 나간 팀이
+    졸업 멤버의 팔로워까지 빠진 것처럼 "폭락"으로 보이지 않는다. 그 공통 멤버를 다시 계산하려면
+    스냅샷 시점의 팀별 멤버 목록이 필요하므로 teams 레코드에 members(핸들 목록)를 함께 남긴다.
+    (멤버 → 팔로워 수는 같은 스냅샷의 members[handle].followers 를 본다.)
+    목록은 팀 레코드의 memberHandles(빌더가 팀 버킷에서 그대로 넘긴 목록)를 쓰고, 없으면
+    doc.members 의 teamKey 로 묶어 대체한다.
+    """
+    members_by_team = {}
+    for m in (doc or {}).get("members") or []:
+        if not isinstance(m, dict):
+            continue
+        tk = str(m.get("teamKey") or "").strip()
+        h = str(m.get("handle") or "").strip().lower().lstrip("@")
+        f = m.get("followers")
+        if not tk or not h or not isinstance(f, int) or isinstance(f, bool):
+            continue
+        members_by_team.setdefault(tk, {})[h] = f
     out = {}
     for t in (doc or {}).get("teams") or []:
         if not isinstance(t, dict):
@@ -527,6 +552,18 @@ def _snapshot_team_index(doc: dict) -> dict:
         rec = {"rank": rank, "followersSum": total}
         if t.get("tier") in ("major", "underground"):
             rec["tier"] = t["tier"]
+        bucket = members_by_team.get(key) or {}
+        handles = [str(h).strip().lower().lstrip("@") for h in (t.get("memberHandles") or [])
+                   if isinstance(h, str) and h.strip()]
+        if not handles and bucket:
+            handles = [h for h, _ in sorted(bucket.items(), key=lambda kv: (-kv[1], kv[0]))]
+        # 같은 스냅샷 members 에 팔로워가 있는 핸들만 남긴다(중복 제거·순서 유지).
+        clean = []
+        for h in handles:
+            if h in bucket and h not in clean:
+                clean.append(h)
+        if clean:
+            rec["members"] = clean
         out[key] = rec
     return out
 
@@ -633,6 +670,33 @@ def _tier_rank_index(ordered_items, key_of, tier_of):
     return out
 
 
+def common_member_team_delta(curr_map: dict, prev_handles, prev_members: dict):
+    """그룹 합계 증감을 **양쪽 스냅샷 모두에 있는 공통 멤버(both snapshots)** 로만 계산한다.
+
+    curr_map: {handle: followers} 지금 팀 멤버
+    prev_handles: 이전 스냅샷 teams[tk].members (핸들 목록)
+    prev_members: 이전 스냅샷 members ({handle: {rank, followers, ...}})
+    → (delta, added, removed, common) · prev_handles 가 목록이 아니면 None(옛 스냅샷 → 호출부가 예전 공식으로 폴백).
+    공통 멤버가 0명이면 delta=None(숫자를 지어내지 않는다).
+    """
+    if not isinstance(prev_handles, list) or not isinstance(curr_map, dict) or not curr_map:
+        return None
+    prev_followers = {}
+    for h in prev_handles:
+        hh = str(h or "").strip().lower().lstrip("@")
+        rec = prev_members.get(hh) if isinstance(prev_members, dict) else None
+        if not hh or not isinstance(rec, dict):
+            continue
+        f = rec.get("followers")
+        if isinstance(f, int) and not isinstance(f, bool):
+            prev_followers[hh] = f
+    common = sorted(set(curr_map) & set(prev_followers))
+    added = sorted(set(curr_map) - set(prev_followers))
+    removed = sorted(set(prev_followers) - set(curr_map))
+    delta = (sum(int(curr_map[h]) for h in common) - sum(prev_followers[h] for h in common)) if common else None
+    return delta, len(added), len(removed), len(common)
+
+
 def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
     """doc 의 멤버·팀 레코드에 rankDelta · followersDelta · isNew, 루트에 comparedTo · prevSnapshot 을 기록한다.
 
@@ -640,6 +704,13 @@ def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
     - followersDelta = currFollowers - prevFollowers (팀은 followersSum 기준)
     - isNew = 이전 스냅샷에 없던 멤버/팀
     - 비교할 이전 스냅샷이 없으면(comparedTo null) 등락을 지어내지 않고 모두 null / isNew=false 로 둔다.
+
+    2026-12-30 #114941 — 팀 followersDelta 는 **양쪽 스냅샷 모두에 있던 공통 멤버 기준**으로 계산한다.
+    이전 스냅샷 team 레코드에 members(핸들 목록)가 있으면 그 멤버 중 지금도 팀에 있는 멤버만
+    지금 팔로워 − 그때 팔로워로 비교한다(졸업·이탈 멤버의 팔로워를 빼서 폭락처럼 보이던 문제 수정).
+    구성이 바뀐 팀은 memberCompositionChanged=true · membersAddedCount · membersRemovedCount ·
+    membersComparedCount 를 남겨 UI 가 「구성 변경 제외 / メンバー変動除く」 로 정직하게 구분한다.
+    members 목록이 없는 옛 스냅샷일 때만 예전 공식(followersSum 차이)으로 폴백한다.
 
     2026-12-30 #114452 — 「메이저/지하」 필터 탭에서도 전체 기준 rankDelta 를 그대로 써서
     '지하 1위 ▼1' 같은 모순 배지가 뜨던 문제: 같은 tier 안 순번(tierRank)과 그 등락(tierRankDelta)을 따로
@@ -678,6 +749,25 @@ def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
                 prev_doc_team_tier[tkey(t)] = _tier_of_record(t)
     curr_member_tier = {mkey(m): _tier_of_record(m) for m in members if mkey(m)}
     curr_team_tier = {tkey(t): _tier_of_record(t) for t in teams if tkey(t)}
+    # 지금 팀별 멤버 지도 {teamKey: {handle: followers}} — 공통 멤버 기준 팀 증감 계산용(#114941).
+    #   팀 레코드의 memberHandles(그 팀 합계에 실제로 더해진 핸들)가 우선이고,
+    #   없으면(옛 문서) doc.members 의 teamKey 로 묶어 대체한다.
+    member_followers = {}
+    curr_team_members = {}
+    for m in members:
+        tk, h, f = str(m.get("teamKey") or "").strip(), mkey(m), m.get("followers")
+        if not h or not isinstance(f, int) or isinstance(f, bool):
+            continue
+        member_followers[h] = int(f)
+        if tk:
+            curr_team_members.setdefault(tk, {})[h] = int(f)
+
+    def _curr_team_map(team_rec):
+        hs = team_rec.get("memberHandles") if isinstance(team_rec.get("memberHandles"), list) else None
+        if hs:
+            return {str(h).strip().lower().lstrip("@"): member_followers[str(h).strip().lower().lstrip("@")]
+                    for h in hs if str(h).strip().lower().lstrip("@") in member_followers}
+        return curr_team_members.get(tkey(team_rec))
 
     def _prev_tier_ranks(entries, prev_doc_tier, curr_tier, hint_map):
         ordered = sorted([(k, v) for k, v in entries.items() if isinstance(v, dict)],
@@ -722,6 +812,8 @@ def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
             t["rankDelta"], t["followersDelta"], t["isNew"] = None, None, False
             t["tierRank"] = curr_team_tier_rank.get(tkey(t))
             t["tierRankDelta"] = None
+            t["memberCompositionChanged"] = False
+            t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"] = None, None, None
             continue
         key = tkey(t)
         prev = prev_teams.get(key) if key else None
@@ -732,9 +824,21 @@ def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
                 or not isinstance(prev.get("rank"), int) or isinstance(prev.get("rank"), bool)
                 or not isinstance(prev.get("followersSum"), int) or isinstance(prev.get("followersSum"), bool)):
             t["rankDelta"], t["followersDelta"], t["isNew"] = None, None, True
+            t["memberCompositionChanged"] = False
+            t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"] = None, None, None
             continue
         t["rankDelta"] = prev["rank"] - int(t["rank"])
-        t["followersDelta"] = int(t["followersSum"]) - prev["followersSum"]
+        common = common_member_team_delta(_curr_team_map(t), prev.get("members"), prev_members)
+        if common is not None:
+            delta, added_n, removed_n, compared_n = common
+            t["followersDelta"] = delta
+            t["memberCompositionChanged"] = bool(added_n or removed_n)
+            t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"] = added_n, removed_n, compared_n
+        else:
+            # members 목록이 없는 옛 스냅샷 — 예전 공식(followersSum 차이)으로 폴백. 구성 변경 여부는 알 수 없다.
+            t["followersDelta"] = int(t["followersSum"]) - prev["followersSum"]
+            t["memberCompositionChanged"] = False
+            t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"] = None, None, None
         t["isNew"] = False
     return doc
 
@@ -929,6 +1033,9 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
             "partial": counted < t["memberCount"],
             "officialX": official_x or None,
             "officialXFollowers": parse_followers(soc_followers) if soc_followers is not None else None,
+            # 2026-12-30 #114941 — 이 팀 합계에 실제로 더해진 멤버 핸들(팔로워 많은 순).
+            #   스냅샷(teams[tk].members)이 이 목록으로 저장돼 다음 갱신의 「공통 멤버 기준」 증감 계산에 쓴다.
+            "memberHandles": [r["handle"] for r in sorted(rows_t, key=lambda r: (-r["followers"], r["handle"])) if r["handle"]],
         })
     out_teams.sort(key=lambda t: (-t["followersSum"], -t["countedMembers"], t["name"]))
     out_teams = [{"rank": i, "name": t["name"], "teamKey": t["teamKey"], "photo": t["photo"],
@@ -936,7 +1043,8 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
                   "region": t.get("region", "unknown"), "followersSum": t["followersSum"],
                   "memberCount": t["memberCount"], "countedMembers": t["countedMembers"],
                   "partial": t["partial"], "officialX": t["officialX"],
-                  "officialXFollowers": t["officialXFollowers"]} for i, t in enumerate(out_teams, 1)]
+                  "officialXFollowers": t["officialXFollowers"],
+                  "memberHandles": t["memberHandles"]} for i, t in enumerate(out_teams, 1)]
 
     # 집계 시점 · 수집 커버리지(사실값만)
     latest = max((r["checkedAt"] for r in matched if r["checkedAt"]), default="")

@@ -64,10 +64,15 @@ test('ranking.html: 최상단 급변 뉴스 배너가 hero·탭보다 위에 있
   assert.ok(bannerIdx < RANKING_HTML.indexOf('class="rk-tabs"') && bannerIdx < RANKING_HTML.indexOf('data-rk-tab="members"'), 'banner above tabs');
   for (const needle of ['class="rk-news-banner"', 'role="status"', 'aria-live="polite"', 'hidden>',
     'id="rk-news-list"', 'id="rk-news-more"', 'id="rk-news-until"', 'class="rk-news-tag"', 'class="rk-news-title"',
-    'data-ko="📰 급변 확인 중" data-ja="📰 急変動確認中"',
+    // 2026-12-30 #114941 — 제목(태그)이 「팔로워 급변 / フォロワー急変動」 (정상 급상승 5명이 보류 계정처럼 보이지 않게)
+    'data-ko="📰 팔로워 급변" data-ja="📰 フォロワー急変動"',
+    'class="rk-news-period" id="rk-news-period"',
     'data-ko="다음 주 업데이트까지 · 팔로워 급변 TOP 10" data-ja="次回更新まで・フォロワー急変動 TOP 10"']) {
     assert.ok(RANKING_HTML.includes(needle), 'ranking.html :: ' + needle);
   }
+  // 옛 제목 「급변 확인 중 / 急変動確認中」은 완전히 사라졌다
+  assert.ok(!RANKING_HTML.includes('급변 확인 중'), 'old tag KO gone');
+  assert.ok(!RANKING_HTML.includes('急変動確認中'), 'old tag JA gone');
   // 배너는 기본 hidden(서버 렌더 시 자리만 두고 JS 가 채운다) — 데이터 0건이면 이대로 숨김 유지
   const tag = RANKING_HTML.slice(bannerIdx - 120, bannerIdx + 200);
   assert.ok(/hidden\b/.test(tag), 'hidden attribute on banner');
@@ -174,7 +179,8 @@ test('newsItemHtml: 라벨 — 격리 항목만 「자동 보류 확인 중」, 
   assert.ok(up.includes('rk-news-item up') && up.includes('data-dir="up"'), up);
   assert.ok(up.includes('rk-news-dir up') && up.includes('🔺 급증'), up);
   assert.ok(up.includes('アイコノクラズム サラ (@ic_usagi)'), up);
-  assert.ok(up.includes('262 → 366 (+39.7%)'), up);
+  // #115013 — 증감 숫자도 함께: 262 → 366 (+104 / +39.7%)
+  assert.ok(up.includes('262 → 366 (+104 / +39.7%)'), up);
   assert.ok(up.includes('급증 계정 자동 보류 확인 중'), up);
   // 정상 랭킹 멤버(급상승 화제) — 「자동 보류」 금지
   const hotItem = { handle: 'mion12mi20on', name: 'みおん', team: 'himawari（船橋）', previous: 18146, current: 21105, delta: 2959, deltaPct: 2959 / 18146, source: 'members', quarantined: false };
@@ -184,7 +190,7 @@ test('newsItemHtml: 라벨 — 격리 항목만 「자동 보류 확인 중」, 
   const down = core.newsItemHtml({ handle: 'x_test', name: 'テスト', team: 'チーム', previous: 1000, current: 700, delta: -300, deltaPct: -0.30, reason: 'sudden_change_guard' }, T);
   assert.ok(down.includes('rk-news-item down') && down.includes('data-dir="down"'), down);
   assert.ok(down.includes('rk-news-dir down') && down.includes('🔻 급감'), down);
-  assert.ok(down.includes('1,000 → 700 (-30.0%)'), down);
+  assert.ok(down.includes('1,000 → 700 (-300 / -30.0%)'), down);
   assert.ok(down.includes('급감 계정 자동 보류 확인 중'), down);
   assert.ok(!down.includes('🔺'), down);
   assert.ok(!down.includes('급증 계정'), down);
@@ -199,6 +205,45 @@ test('newsItemHtml: 라벨 — 격리 항목만 「자동 보류 확인 중」, 
   assert.ok(downJa.includes('🔻 急減') && downJa.includes('急減アカウント自動保留・確認中'), downJa);
   const hotDownJa = core.newsItemHtml({ handle: 'x_test2', name: 'テスト2', team: 'チーム', previous: 1000, current: 850, delta: -150, deltaPct: -0.15, source: 'members', quarantined: false }, Tj);
   assert.ok(hotDownJa.includes('急減確認中') && !hotDownJa.includes('保留'), hotDownJa);
+});
+
+test('newsDeltaText (#115013): 증감 숫자에 +/− 부호 · 천단위 콤마 — % 와 함께 行에 병기된다', () => {
+  assert.equal(core.newsDeltaText(2959), '+2,959');
+  assert.equal(core.newsDeltaText(104), '+104');
+  assert.equal(core.newsDeltaText(-300), '-300');
+  assert.equal(core.newsDeltaText(-120576), '-120,576');
+  assert.equal(core.newsDeltaText(0), '+0');
+  assert.equal(core.newsDeltaText(NaN), '');
+  // 하락 행 — 숫자/ % 병기
+  const down = core.newsItemHtml({ handle: 'x_test2', name: 'テスト2', team: 'チーム', previous: 1000, current: 850, delta: -150, deltaPct: -0.15, source: 'members', quarantined: false }, core.STR.ko);
+  assert.ok(down.includes('1,000 → 850 (-150 / -15.0%)'), down);
+  // delta 필드 없이 previous/current 만 있어도 숫자를 계산해 적는다
+  const noDelta = core.newsItemHtml({ handle: 'x3', name: 'テスト3', team: 'チーム', previous: 2000, current: 2500, source: 'members' }, core.STR.ko);
+  assert.ok(noDelta.includes('2,000 → 2,500 (+500 / +25.0%)'), noDelta);
+});
+
+/* ---------- #114941 배너 — 실제 비교 기간 표시 ---------- */
+
+test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 12/30 00:06 기준 / JA 12/28〜12/30 00:06 比較', () => {
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 12/30 00:06');
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜12/30 00:06');
+  assert.equal(core.STR.ko.newsPeriod('12/28 → 12/30 00:06'), '12/28 → 12/30 00:06 기준');
+  assert.equal(core.STR.ja.newsPeriod('12/28〜12/30 00:06'), '12/28〜12/30 00:06 比較');
+  // 통째로 조립
+  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 12/30 00:06 기준');
+  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜12/30 00:06 比較');
+  // 비교 기준일이 없으면 빈 문자열(지어내지 않는다)
+  assert.equal(core.comparisonRange({ checkedAt: '2026-12-30' }, 'ko'), '');
+  // checkedAtLabel 이 없으면 checkedAtLatest(ISO) 로
+  assert.equal(core.comparisonRange({ comparedTo: '2026-12-28', checkedAtLatest: '2026-12-30T00:06:39+09:00' }, 'ko'), '12/28 → 12/30 00:06');
+  // 배너 마크업·스타일·JS 배선
+  for (const needle of ['rk-news-period', 'newsPeriod', 'comparisonRange']) {
+    assert.ok(RANKING_JS.includes(needle) || RANKING_HTML.includes(needle), needle);
+  }
+  for (const sel of ['.rk-news-period', 'html[data-lang="ja"] .rk-news-period']) {
+    assert.ok(RANKING_CSS.includes(sel), 'ranking.css :: ' + sel);
+  }
+  assert.ok(/id="rk-news-period"[^>]*hidden/.test(RANKING_HTML), 'period hidden by default');
 });
 
 test('newsValidUntil: checkedAt 기준 7일 뒤가 표시 기한(다음 업데이트까지)', () => {
@@ -251,7 +296,8 @@ test('라이브 데이터: 배너 6명 — 격리 サラ(+39.7%) + 정상 랭킹
     assert.equal(it.source, 'members', it.handle + ' source');
     const h = core.newsItemHtml(it, core.STR.ko);
     assert.ok(h.includes(team + ' ' + name + ' (@' + it.handle + ')'), h);
-    assert.ok(h.includes(core.exactNumber(prev) + ' → ' + core.exactNumber(cur) + ' (' + pctText + ')'), h);
+    // #115013 — 증감 숫자 / % 병기 (천단위 콤마)
+    assert.ok(h.includes(core.exactNumber(prev) + ' → ' + core.exactNumber(cur) + ' (+' + core.exactNumber(delta) + ' / ' + pctText + ')'), h);
     assert.ok(h.includes('급상승 화제') && !h.includes('보류'), h);
   }
   // ±10% 라도 변동 100명 미만(藤咲こはる +57 · 水瀬るみか +53 · みつば +16 · 櫻井あかね +97)은 빠진다
@@ -265,10 +311,10 @@ test('라이브 데이터: 배너 6명 — 격리 サラ(+39.7%) + 정상 랭킹
   assert.ok(!inRanking.has('ic_usagi'), 'quarantined サラ stays out of ranking');
   // 라벨 분리 — サラ만 자동 보류 라벨
   const htmlSara = core.newsItemHtml(sara, core.STR.ko);
-  assert.ok(htmlSara.includes('アイコノクラズム サラ (@ic_usagi)') && htmlSara.includes('262 → 366 (+39.7%)'), htmlSara);
+  assert.ok(htmlSara.includes('アイコノクラズム サラ (@ic_usagi)') && htmlSara.includes('262 → 366 (+104 / +39.7%)'), htmlSara);
   assert.ok(htmlSara.includes('급증 계정 자동 보류 확인 중'), htmlSara);
   const htmlMion = core.newsItemHtml(mion, core.STR.ko);
-  assert.ok(htmlMion.includes('himawari（船橋） みおん (@mion12mi20on)') && htmlMion.includes('18,146 → 21,105 (+16.3%)'), htmlMion);
+  assert.ok(htmlMion.includes('himawari（船橋） みおん (@mion12mi20on)') && htmlMion.includes('18,146 → 21,105 (+2,959 / +16.3%)'), htmlMion);
   // 중복 handle 없음
   assert.equal(new Set(shownHandles).size, shownHandles.length);
 });

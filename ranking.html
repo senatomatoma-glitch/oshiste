@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261229b">
-  <link rel="stylesheet" href="assets/ranking.css?v=20261230c">
+  <link rel="stylesheet" href="assets/ranking.css?v=20261230d">
   <link rel="stylesheet" href="assets/team-card.css?v=20261228b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -62,11 +62,12 @@
          후보가 없거나 표시 기간(집계 시점 + 7일)이 지나면 숨긴다. -->
     <aside class="rk-news-banner" id="rk-news-banner" role="status" aria-live="polite" hidden>
       <div class="rk-news-head">
-        <span class="rk-news-tag" data-ko="📰 급변 확인 중" data-ja="📰 急変動確認中">📰 급변 확인 중</span>
+        <span class="rk-news-tag" data-ko="📰 팔로워 급변" data-ja="📰 フォロワー急変動">📰 팔로워 급변</span>
         <strong class="rk-news-title" data-ko="다음 주 업데이트까지 · 팔로워 급변 TOP 10" data-ja="次回更新まで・フォロワー急変動 TOP 10">다음 주 업데이트까지 · 팔로워 급변 TOP 10</strong>
       </div>
       <ul class="rk-news-list" id="rk-news-list"></ul>
       <p class="rk-news-criteria" data-ko="기준: 이전 100명 이상 · 변동 ±100명 이상 · ±10% 이상 (상위 10명)" data-ja="基準: 前回100人以上・増減±100人以上・±10%以上（上位10名）">기준: 이전 100명 이상 · 변동 ±100명 이상 · ±10% 이상 (상위 10명)</p>
+      <p class="rk-news-period" id="rk-news-period" hidden></p>
       <p class="rk-news-foot"><span class="rk-news-more" id="rk-news-more" hidden></span><span class="rk-news-until" id="rk-news-until"></span></p>
     </aside>
     <header class="hero">
@@ -235,6 +236,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20261228b" defer></script>
-  <script src="assets/ranking.js?v=20261230c" defer></script>
+  <script src="assets/ranking.js?v=20261230d" defer></script>
 </body>
 </html>

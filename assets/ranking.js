@@ -60,6 +60,8 @@
       handleAria: function (name) { return name + " X 프로필"; },
       deltaNotePending: "📈 다음 주 갱신부터 전주 대비 등락 표시",
       deltaNoteCompared: function (d) { return "📈 전주 대비 등락 (" + d + " 기준)"; },
+      deltaNoteRange: function (from, to) { return "📈 " + from + " → " + to + " 비교"; },
+      newsPeriod: function (range) { return range + " 기준"; },
       periodAria: "증감 기간 선택",
       periods: { week: "주", month: "월", quarter: "분기", half: "반년", year: "연도" },
       periodWide: { week: "전주 대비", month: "전월 대비", quarter: "전분기 대비", half: "반년 대비", year: "전년 대비" },
@@ -87,6 +89,8 @@
       newsMore: function (n) { return "외 " + n + "명"; },
       newsUntil: function (d) { return "~" + d + "까지"; },
       newsGo: function (team) { return team + " 팀 프로필 보기"; },
+      compChanged: "구성 변경 제외",
+      compTitle: function (a, r, c) { return "멤버 구성 변경 — 추가 " + a + "명 · 제외 " + r + "명은 증감 비교에서 뺐어요 (공통 " + c + "명 기준)"; },
       suffix: "만"
     },
     ja: {
@@ -122,6 +126,8 @@
       handleAria: function (name) { return name + " のXプロフィール"; },
       deltaNotePending: "📈 次回更新から前週比を表示",
       deltaNoteCompared: function (d) { return "📈 前週比の変動（" + d + " 基準）"; },
+      deltaNoteRange: function (from, to) { return "📈 " + from + "〜" + to + " 比較"; },
+      newsPeriod: function (range) { return range + " 比較"; },
       periodAria: "増減期間の選択",
       periods: { week: "週", month: "月", quarter: "四半期", half: "半年", year: "年" },
       periodWide: { week: "前週比", month: "前月比", quarter: "前四半期比", half: "半年比", year: "前年比" },
@@ -149,6 +155,8 @@
       newsMore: function (n) { return "ほか" + n + "名"; },
       newsUntil: function (d) { return "~" + d + "まで"; },
       newsGo: function (team) { return team + " チームプロフィールを見る"; },
+      compChanged: "メンバー変動除く",
+      compTitle: function (a, r, c) { return "メンバー変動 — 追加" + a + "人・除外" + r + "人は増減比較から除外（共通" + c + "人基準）"; },
       suffix: "万"
     }
   };
@@ -449,6 +457,13 @@
     var p = Math.abs(Number(pct) * 100).toFixed(1);
     return (Number(pct) < 0 ? "-" : "+") + p + "%";
   }
+  /* 증감 숫자 표기 — 2026-12-30 세나님 지시 #115013 「늘어난 숫자도 적어줘 %도 물론이지만」.
+   *  +2,959 / -300  · 천단위 콤마 · 하락은 - */
+  function newsDeltaText(delta) {
+    var n = Number(delta);
+    if (!isFinite(n)) return "";
+    return (n < 0 ? "-" : "+") + exactNumber(Math.abs(n));
+  }
   /* 급변 배너 행 → 해당 팀 프로필 모달(팀 카드). 2026-12-30 세나님 지시 #114765·#114768·#114770 —
    * 기존 idol-stay.html?team=… 페이지 이동 대신, 랭킹의 팀·멤버 행 클릭과 «완전히 같은» 팀 카드 모달
    * (동일한 [data-team-card] 위임 핸들러 → window.OshisteTeamCard.open)을 이 페이지에서 바로 연다.
@@ -471,7 +486,9 @@
   function newsItemHtml(q, T, lang) {
     lang = lang || (T === STR.ja ? "ja" : "ko");
     var who = (q.team ? q.team + " " : "") + (q.name || "") + (q.handle ? " (" + "@" + q.handle + ")" : "");
-    var nums = exactNumber(Number(q.previous)) + " → " + exactNumber(Number(q.current)) + " (" + newsPctText(newsPct(q)) + ")";
+    // #115013 — 증감 숫자와 % 를 함께: 18,146 → 21,105 (+2,959 / +16.3%) · 하락은 (-300 / -30.0%)
+    var nums = exactNumber(Number(q.previous)) + " → " + exactNumber(Number(q.current)) +
+      " (" + newsDeltaText(newsDelta(q)) + " / " + newsPctText(newsPct(q)) + ")";
     var up = newsDelta(q) >= 0;
     var dir = up ? "up" : "down";
     var held = isQuarantinedNews(q);
@@ -511,11 +528,13 @@
     var list = byId("rk-news-list");
     var more = byId("rk-news-more");
     var untilEl = byId("rk-news-until");
+    var periodEl = byId("rk-news-period");
     if (!doc || doc.isSample || !news.shown.length || expired) {
       box.hidden = true;
       if (list) list.innerHTML = "";
       if (more) { more.hidden = true; more.textContent = ""; }
       if (untilEl) untilEl.textContent = "";
+      if (periodEl) { periodEl.hidden = true; periodEl.textContent = ""; }
       return;
     }
     if (list) list.innerHTML = news.shown.map(function (q) { return newsItemHtml(q, T, state.lang); }).join("");
@@ -524,6 +543,12 @@
       more.textContent = news.hidden > 0 ? T.newsMore(news.hidden) : "";
     }
     if (untilEl) untilEl.textContent = until !== null ? T.newsUntil(jstDateText(until)) : "";
+    // #114941 — 배너 안에 실제 비교 기간(comparedTo → asOf)을 동적으로: '12/28 → 12/30 00:06 기준' / '12/28〜12/30 00:06 比較'
+    if (periodEl) {
+      var range = comparisonRange(doc, state.lang);
+      periodEl.textContent = range ? T.newsPeriod(range) : "";
+      periodEl.hidden = !range;
+    }
     box.hidden = false;
   }
 
@@ -590,6 +615,39 @@
   function comparedTo() {
     if (state.period !== "week") return state.periodActiveDate || "";
     return (state.data && state.data.comparedTo) ? String(state.data.comparedTo) : "";
+  }
+
+  /* ---------- 🗓 비교 기간 표기 (2026-12-30 #114941) ----------
+   * 실제 비교 간격이 6일 미만(예: 12/28 → 12/30, 이틀)일 때는 「전주 대비 / 前週比」라고 말하지 않는다.
+   * 스냅샷의 comparedTo(기준일)와 문서의 집계 시점(checkedAtLabel — 예 '2026-12-30 00:06 JST')을
+   * 합쳐 실제 비교 기간 '12/28 → 12/30 00:06' / '12/28〜12/30 00:06' 을 그대로 보여 준다.
+   * 6일 이상 쌓이면 기존 「전주 대비 등락」 문구로 자동 복귀한다. */
+  var HONEST_WEEK_MIN_DAYS = 6;
+  function shortMonthDay(ymd) {
+    var m = YMD_RE.exec(String(ymd || "").trim());
+    return m ? m[2] + "/" + m[3] : "";
+  }
+  function shortDateTime(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(String(value || "").trim());
+    if (!m) return "";
+    return m[2] + "/" + m[3] + (m[4] ? " " + m[4] + ":" + m[5] : "");
+  }
+  function asOfValue(doc) {
+    return String((doc && (doc.checkedAtLabel || doc.checkedAtLatest || doc.checkedAt)) || "").trim();
+  }
+  function comparisonRange(doc, lang) {
+    if (!doc) return "";
+    var from = shortMonthDay(doc.comparedTo);
+    var to = shortDateTime(asOfValue(doc));
+    if (!from || !to) return "";
+    var sep = ((lang || state.lang) === "ja") ? "〜" : " → ";
+    return from + sep + to;
+  }
+  function periodSpanDays(doc) {
+    var from = parseYmd(doc && doc.comparedTo);
+    var to = parseYmd(doc && doc.checkedAt);
+    if (from === null || to === null) return null;
+    return Math.round((to - from) / 86400000);
   }
 
   /* ---------- 📅 증감 기간 탭 (주 / 월 / 분기 / 반년 / 연도) ----------
@@ -759,6 +817,29 @@
       result.members[k] = rec;
     });
 
+    /* #114941 — 그룹 합계 증감은 양쪽 스냅샷 모두에 있던 공통 멤버(both snapshots) 기준.
+     *  졸업·이탈 멤버의 팔로워를 빼지 않는다. 이전 스냅샷 team 레코드에 members(핸들 목록)가 있을 때만
+     *  공통 멤버로 다시 계산하고, 없으면(예전 스냅샷) followersSum 차이로 폴백한다.
+     *  구성이 바뀐 팀은 memberCompositionChanged · membersAddedCount · membersRemovedCount ·
+     *  membersComparedCount 를 남겨 UI 가 「구성 변경 제외 / メンバー変動除く」 로 구분한다. */
+    var currFollowers = {};
+    members.forEach(function (m) {
+      var h = memberKeyOf(m), f = Number(m.followers);
+      if (h && m.followers !== null && m.followers !== undefined && isFinite(f)) currFollowers[h] = f;
+    });
+    function teamMembersOf(t) {
+      var tk = teamKeyOf(t), out = {}, hs;
+      if (Array.isArray(t.memberHandles)) hs = t.memberHandles;
+      else {
+        hs = [];
+        members.forEach(function (m) { if (String(m.teamKey || "") === tk) hs.push(memberKeyOf(m)); });
+      }
+      hs.forEach(function (h) {
+        var k = String(h || "").trim().toLowerCase().replace(/^@/, "");
+        if (k && currFollowers[k] !== undefined) out[k] = currFollowers[k];
+      });
+      return out;
+    }
     var currTeamTier = {};
     teams.forEach(function (t) { var k = teamKeyOf(t); if (k) currTeamTier[k] = validTier(t.tier) || "underground"; });
     var currTeamTierRank = tierRankMap(teams, teamKeyOf, function (t) { return validTier(t.tier) || "underground"; });
@@ -768,14 +849,37 @@
       if (!k) return;
       var prev = snapTeams[k];
       var tr = currTeamTierRank[k], ptr = prevTeamTierRank[k];
-      var rec = { rankDelta: null, followersDelta: null, tierRankDelta: null, isNew: false };
+      var rec = { rankDelta: null, followersDelta: null, tierRankDelta: null, isNew: false,
+        memberCompositionChanged: false, membersAddedCount: null, membersRemovedCount: null, membersComparedCount: null };
       rec.tierRank = (tr === undefined) ? null : tr;
       rec.tierRankDelta = (tr !== undefined && ptr !== undefined) ? (ptr - tr) : null;
       if (!prev || !isIntegerNumber(prev.rank) || !isIntegerNumber(prev.followersSum)) {
         rec.isNew = true;
       } else {
         rec.rankDelta = prev.rank - Number(t.rank);
-        rec.followersDelta = Number(t.followersSum) - prev.followersSum;
+        if (Array.isArray(prev.members)) {
+          var cm = teamMembersOf(t);
+          var pm = {};
+          prev.members.forEach(function (h) {
+            var kk = String(h || "").trim().toLowerCase().replace(/^@/, "");
+            var r = snapMembers[kk];
+            if (kk && r && isIntegerNumber(r.followers)) pm[kk] = Number(r.followers);
+          });
+          var common = [], added = 0, removed = 0;
+          Object.keys(cm).forEach(function (kk) { if (pm[kk] !== undefined) common.push(kk); else added += 1; });
+          Object.keys(pm).forEach(function (kk) { if (cm[kk] === undefined) removed += 1; });
+          rec.membersAddedCount = added;
+          rec.membersRemovedCount = removed;
+          rec.membersComparedCount = common.length;
+          rec.memberCompositionChanged = (added > 0 || removed > 0);
+          if (common.length) {
+            var cs = 0, ps = 0;
+            common.forEach(function (kk) { cs += Number(cm[kk]); ps += Number(pm[kk]); });
+            rec.followersDelta = cs - ps;
+          }
+        } else {
+          rec.followersDelta = Number(t.followersSum) - prev.followersSum;
+        }
       }
       result.teams[k] = rec;
     });
@@ -791,6 +895,11 @@
     out.followersDelta = d ? d.followersDelta : null;
     out.tierRankDelta = d ? d.tierRankDelta : null;
     out.isNew = d ? !!d.isNew : false;
+    // #114941 — 구성 변경(공통 멤버 기준 비교) 표시도 기간 오버레이에 따라 갈아 끼운다.
+    out.memberCompositionChanged = d ? !!d.memberCompositionChanged : false;
+    out.membersAddedCount = d ? d.membersAddedCount : null;
+    out.membersRemovedCount = d ? d.membersRemovedCount : null;
+    out.membersComparedCount = d ? d.membersComparedCount : null;
     return out;
   }
   function viewMember(m) {
@@ -809,7 +918,15 @@
     var T = tr();
     if (!doc || doc.isSample) return { text: "", pending: false, hidden: true };
     if (state.period === "week") {
-      if (doc.comparedTo) return { text: T.deltaNoteCompared(doc.comparedTo), pending: false, hidden: false };
+      if (doc.comparedTo) {
+        // #114941 — 비교 간격이 6일 미만이면 「전주 대비」 대신 실제 비교 기간을 그대로 적는다.
+        var span = periodSpanDays(doc);
+        var from = shortMonthDay(doc.comparedTo), to = shortDateTime(asOfValue(doc));
+        if (span !== null && span < HONEST_WEEK_MIN_DAYS && from && to) {
+          return { text: T.deltaNoteRange(from, to), pending: false, hidden: false };
+        }
+        return { text: T.deltaNoteCompared(doc.comparedTo), pending: false, hidden: false };
+      }
       return { text: T.deltaNotePending, pending: false, hidden: false };
     }
     if (state.periodError) return { text: T.periodLoadError, pending: true, hidden: false };
@@ -913,6 +1030,13 @@
     var total = Number(t.memberCount) || counted;
     var badge = t.partial ? '<span class="rank-badge partial">' + esc(T.partial(counted, total)) + "</span>"
       : '<span class="rank-badge full">' + esc(T.full(counted, total)) + "</span>";
+    // #114941 — 멤버 구성이 바뀐 팀(추가·제외)은 증감이 공통 멤버 기준임을 작은 배지로 정직하게 알린다.
+    var compBadge = "";
+    if (t.memberCompositionChanged === true) {
+      compBadge = '<span class="rank-badge comp" title="' +
+        esc(T.compTitle(Number(t.membersAddedCount) || 0, Number(t.membersRemovedCount) || 0, Number(t.membersComparedCount) || 0)) +
+        '">' + esc(T.compChanged) + "</span>";
+    }
     var officialLink = "";
     if (t.officialX && /^https?:/i.test(t.officialX)) {
       officialLink = '<a class="rank-handle" href="' + esc(t.officialX) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
@@ -931,7 +1055,7 @@
       '<div class="rank-body">' +
         '<div class="rank-line">' +
           '<a class="rank-name rank-name-link" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(t.name)) + '">' + esc(t.name) + "</a>" +
-          badge + tierBadgeHtml(t) +
+          badge + compBadge + tierBadgeHtml(t) +
         "</div>" +
         '<div class="rank-meta">' +
           '<span class="rank-meta-item">' + esc(T.counted(counted, total)) + "</span>" +
@@ -989,6 +1113,17 @@
     state.team = sel.value;
   }
 
+  /* #114941 — 필터(팀·지역·검색)로 목록이 걸러져도 순위 배지는 1,2,3… 으로 다시 매기지 않고
+   * 그 멤버·팀의 원래 순위를 그대로 보여 준다. 전체 탭이면 전체 순위(rank), 메이저/지하 탭이면
+   * 같은 tier 안 순위(tierRank)다. */
+  function displayRankOf(item) {
+    if (!item) return "";
+    if ((state.tier === "major" || state.tier === "underground") && item.tierRank !== null && item.tierRank !== undefined) {
+      return item.tierRank;
+    }
+    return item.rank;
+  }
+
   function renderMembers() {
     var T = tr();
     var list = byId("rk-member-list");
@@ -997,12 +1132,12 @@
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
     var rows = filteredMembers();
-    // 순위 배지(#1, #2…)는 정렬을 바꿔도 '팔로워 많은 순'(필터된 집합 내) 기준 실제 등수를 유지한다 — 오름차순으로 봐도 진짜 1위와 꼴찌가 보인다.
-    var rankOf = rankMapByDesc(rows, function (m) { return m.followers; });
+    // 순위 배지(#1, #2…)는 정렬을 바꿔도 멤버의 원래 순위(전체 rank · tier 필터면 tierRank)를 유지한다.
+    //  필터·검색으로 걸러진 집합 안에서 1,2,3… 으로 다시 매기지 않는다(#114941).
     var ordered = (state.sort === "asc")
       ? rows.slice().sort(function (a, b) { return (Number(a.followers) - Number(b.followers)) || ((a.rank || 0) - (b.rank || 0)); })
       : rows;
-    list.innerHTML = ordered.map(function (m) { return memberRowHtml(m, rankOf.get(m)); }).join("");
+    list.innerHTML = ordered.map(function (m) { return memberRowHtml(m, displayRankOf(m)); }).join("");
     if (empty) empty.hidden = rows.length > 0;
     if (res) res.textContent = T.result(rows.length, (state.data.members || []).length);
   }
@@ -1015,12 +1150,11 @@
     if (!list) return;
     if (!state.data) { list.innerHTML = ""; return; }
     var teams = visibleTeams();
-    // 그룹 순위 배지도 같은 규칙: '합계 많은 순'(필터된 집합 내) 실제 등수를 유지한다.
-    var rankOf = rankMapByDesc(teams, function (t) { return t.followersSum; });
+    // 그룹 순위 배지도 같은 규칙: 필터와 무관하게 그 팀의 원래 순위(전체 rank · tier 필터면 tierRank).
     var ordered = (state.sort === "asc")
       ? teams.slice().sort(function (a, b) { return (Number(a.followersSum) - Number(b.followersSum)) || ((a.rank || 0) - (b.rank || 0)); })
       : teams;
-    list.innerHTML = ordered.map(function (t) { return teamRowHtml(t, rankOf.get(t)); }).join("");
+    list.innerHTML = ordered.map(function (t) { return teamRowHtml(t, displayRankOf(t)); }).join("");
     if (empty) empty.hidden = teams.length > 0;
     if (res) res.textContent = T.resultTeams(teams.length);
   }
@@ -1412,6 +1546,11 @@
       isQuarantinedNews: isQuarantinedNews,
       newsCandidates: newsCandidates,
       memberNewsCandidates: memberNewsCandidates,
+      newsDeltaText: newsDeltaText,
+      comparisonRange: comparisonRange,
+      periodSpanDays: periodSpanDays,
+      displayRankOf: displayRankOf,
+      HONEST_WEEK_MIN_DAYS: HONEST_WEEK_MIN_DAYS,
       NEWS_MAX: NEWS_MAX,
       NEWS_MIN: { prev: NEWS_MIN_PREV, delta: NEWS_MIN_DELTA, pct: NEWS_MIN_PCT },
       /* 📅 기간 탭 (주/월/분기/반년/연도) — 순수 계산·테스트용 */

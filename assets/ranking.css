@@ -105,6 +105,13 @@ a.rk-news-link:active, button.rk-news-link:active { transform: scale(0.99); }
   overflow-wrap: anywhere; word-break: keep-all;
 }
 html[data-lang="ja"] .rk-news-criteria { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+/* 2026-12-30 #114941 — 배너 안 실제 비교 기간 1줄 (12/28 → 12/30 00:06 기준 / 12/28〜12/30 00:06 比較) */
+.rk-news-period {
+  margin: 4px 0 0; padding: 0 2px;
+  font-size: 10.5px; font-weight: 700; line-height: 1.45; color: var(--muted);
+  overflow-wrap: anywhere; word-break: keep-all;
+}
+html[data-lang="ja"] .rk-news-period { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 .rk-news-dir { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .rk-news-dir.up { background: var(--pink-soft); color: var(--accent-strong); }
 .rk-news-dir.down { background: #E7EEF8; color: #3E5C8A; }
@@ -426,6 +433,8 @@ html[data-lang="ja"] .rank-tier { font-family: var(--font-display); font-weight:
 }
 .rank-badge.partial { background: var(--amber-soft); border-color: #E8B45C; color: var(--amber-strong); }
 .rank-badge.full { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-strong); }
+/* 2026-12-30 #114941 — 멤버 구성 변경(증감은 공통 멤버 기준) 배지 */
+.rank-badge.comp { background: #EEF1F6; border-color: #C9D3E2; color: #4A5D7E; }
 .rank-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
   margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45;

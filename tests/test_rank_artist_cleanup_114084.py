@@ -156,13 +156,13 @@ class ArtistRankCleanupTests(unittest.TestCase):
         self.assertEqual(mf["counts"]["partialTeams"], 156)
         self.assertEqual(mf["counts"]["fullTeams"], 1235)
         self.assertEqual(mf["counts"]["collected"], 7101)
-        self.assertEqual(mf["counts"]["totalMembers"], 7891)
+        self.assertEqual(mf["counts"]["totalMembers"], 7907)
         self.assertEqual(mf["counts"]["quarantined"], 1)
         cov = mf["coverage"]
         self.assertEqual(cov["collected"], 7101)
         self.assertEqual(cov["uniqueMembers"], 7000)
-        self.assertEqual(cov["totalMembers"], 7891)
-        self.assertEqual(cov["ratio"], round(7101 / 7891.0, 4))
+        self.assertEqual(cov["totalMembers"], 7907)
+        self.assertEqual(cov["ratio"], round(7101 / 7907.0, 4))
         self.assertEqual(cov["excluded"], {"protected": 61, "no_handle": 573, "not_found": 104,
                                            "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 1})
         tc = mf["tierCounts"]
@@ -182,9 +182,11 @@ class ArtistRankCleanupTests(unittest.TestCase):
         snap = self.snap
         self.assertEqual(len(snap["members"]), 6462)
         self.assertEqual(len(snap["teams"]), 1267)
-        self.assertEqual(snap["teams"]["朝練ガールズ"], {"rank": 548, "followersSum": 14133})
-        self.assertEqual(snap["teams"]["すごいバンド名にしたかった"], {"rank": 584, "followersSum": 12598})
-        self.assertEqual(snap["teams"]["哲誠"], {"rank": 1174, "followersSum": 1882})
+        # #114941 — 팀 레코드는 rank·followersSum 원본 그대로 + 그때의 팀 멤버 목록(members)이 붙는다.
+        for name, rank, total in (("朝練ガールズ", 548, 14133), ("すごいバンド名にしたかった", 584, 12598), ("哲誠", 1174, 1882)):
+            rec = snap["teams"][name]
+            self.assertEqual((rec["rank"], rec["followersSum"]), (rank, total), name)
+            self.assertIsInstance(rec.get("members"), list, name)
         self.assertEqual(snap["members"]["ufk_yeshappy"], {"rank": 1149, "followers": 8427})
         self.assertEqual(snap["members"]["tsi_999"], {"rank": 3326, "followers": 1882})
         for h in ALL_HANDLES:

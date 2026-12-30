@@ -477,7 +477,7 @@ class Round11CoverageTests(unittest.TestCase):
         self.assertEqual(len(self.prof_doc["teams"]), 2324)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7907)
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.

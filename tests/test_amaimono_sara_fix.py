@@ -135,7 +135,11 @@ class AmaimonoSwapTests(_Base):
         self.assertEqual(t["rank"], 12)                  # 13 → 12 (二宮和也 제외 + 자체 합계 하락)
         self.assertEqual(t["tierRank"], 2)
         self.assertEqual(t["tierRankDelta"], 0)          # 12-28 스냅샷에서도 지하 2위
-        self.assertEqual(t["followersDelta"], 668895 - 691190)  # vs 2026-12-28 스냅샷 691,190
+        # #114941 — 팀 증감은 양쪽 스냅샷 공통 멤버 기준: 13mizuki_5 를 뺀 공통 4명의 증감 -155
+        self.assertEqual(t["followersDelta"], -155)
+        self.assertIs(t["memberCompositionChanged"], True)
+        self.assertEqual((t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"]), (0, 1, 4))
+        self.assertNotIn("13mizuki_5", t["memberHandles"])
         ranks = [m["rank"] for m in self.mf["members"]]
         self.assertEqual(ranks, list(range(1, len(self.mf["members"]) + 1)))
 
@@ -151,14 +155,20 @@ class AmaimonoSwapTests(_Base):
     def test_snapshots_today_updated_past_untouched(self):
         # 2026-12-28 과거 스냅샷은 원본 무변경(中村みずき 22,140 그대로 · tier 필드 없음)
         self.assertEqual(self.snap28["members"]["13mizuki_5"], {"rank": 467, "followers": 22140})
-        self.assertEqual(self.snap28["teams"]["あまいものつめあわせ"], {"rank": 11, "followersSum": 691190})
+        rec28 = self.snap28["teams"]["あまいものつめあわせ"]
+        self.assertEqual((rec28["rank"], rec28["followersSum"]), (11, 691190))
+        # #114941 — 스냅샷 팀 레코드에 그때의 팀 멤버 목록(members)을 함께 남긴다(공통 멤버 증감용)
+        self.assertEqual(len(rec28["members"]), 5)
+        self.assertIn("13mizuki_5", rec28["members"])
         self.assertNotIn("tier", self.snap28["members"]["13mizuki_5"])
         # 2026-12-30 스냅샷은 재계산 반영(中村みずき·二宮和也·サラ 없음 · tier 포함)
         self.assertNotIn("13mizuki_5", self.snap30["members"])
         self.assertNotIn("nino_honmono", self.snap30["members"])
         self.assertNotIn("ic_usagi", self.snap30["members"])
         self.assertNotIn("二宮和也", self.snap30["teams"])
-        self.assertEqual(self.snap30["teams"]["あまいものつめあわせ"], {"rank": 12, "followersSum": 668895, "tier": "underground"})
+        rec30 = self.snap30["teams"]["あまいものつめあわせ"]
+        self.assertEqual((rec30["rank"], rec30["followersSum"], rec30["tier"]), (12, 668895, "underground"))
+        self.assertEqual(len(rec30["members"]), 4)
         self.assertEqual(len(self.snap30["members"]), 7000)
         self.assertEqual(len(self.snap30["teams"]), 1391)
 
@@ -259,11 +269,11 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(c["members"], 7000)
         self.assertEqual(c["teams"], 1391)
         self.assertEqual(c["collected"], 7101)
-        self.assertEqual(c["totalMembers"], 7891)
+        self.assertEqual(c["totalMembers"], 7907)
         self.assertEqual(c["partialTeams"], 156)
         self.assertEqual(c["fullTeams"], 1235)
         self.assertEqual(cov["uniqueMembers"], 7000)
-        self.assertEqual(cov["ratio"], round(7101 / 7891.0, 4))
+        self.assertEqual(cov["ratio"], round(7101 / 7907.0, 4))
         self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6451,
                               "teamsMajor": 58, "teamsUnderground": 1333})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)

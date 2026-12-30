@@ -89,8 +89,8 @@ test('ranking.html: 주/월/분기/반년/연도 기간 탭 5개 · KO/JA 라벨
   assert.ok(chips < RANKING_HTML.indexOf('id="rk-delta-note"'), 'period tabs above delta note');
   assert.ok(chips < RANKING_HTML.indexOf('class="rk-tabs"'), 'period tabs above member/team tabs');
   // 캐시 버스팅 갱신
-  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230c">'));
-  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230c" defer></script>'));
+  assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20261230d">'));
+  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20261230d" defer></script>'));
 });
 
 test('ranking.css: 5버튼 한 줄 그리드 · 슬림 pill · 소프트 화이트 + 핑크 액티브 · 모바일 34px', () => {
@@ -144,9 +144,14 @@ test('라이브 데이터: 주는 comparedTo 2026-12-28, 월/분기/반년/연�
   core.setLang('ko');
   core.setPeriodView('week', null, '');
   const wk = core.deltaNoteState(FOLLOWERS);
-  assert.equal(wk.text, '📈 전주 대비 등락 (2026-12-28 기준)');
+  // #114941 — 실제 비교 간격이 2일(12/28 → 12/30 00:06)이라 「전주 대비」 대신 실제 비교 기간을 적는다.
+  assert.equal(wk.text, '📈 12/28 → 12/30 00:06 비교');
   assert.equal(wk.pending, false);
   assert.equal(wk.hidden, false);
+  core.setLang('ja');
+  const wkJa = core.deltaNoteState(FOLLOWERS);
+  assert.equal(wkJa.text, '📈 12/28〜12/30 00:06 比較');
+  core.setLang('ko');
 
   for (const key of ['month', 'quarter', 'half', 'year']) {
     assert.equal(core.pickSnapshotDate(FOLLOWERS, key), '', key + ' no snapshot yet');
@@ -224,7 +229,154 @@ test('2026-12-28 스냅샷으로 다시 계산한 등락이 라이브 문서의 
   assert.ok(m > 6000 && t > 1200, `checked ${m}/${t}`);
 });
 
-/* ---------- 모의 스냅샷 주입: 월/분기/반년/연도 재계산 ---------- */
+test('週 탭 문구 정직화 (#114941): 비교 간격 6일 미만은 실제 기간, 6일 이상은 「전주 대비 등락」으로 자동 복귀', () => {
+  assert.equal(core.HONEST_WEEK_MIN_DAYS, 6);
+  const mk = (comparedTo, checkedAt) => ({ comparedTo, checkedAt, checkedAtLabel: checkedAt + ' 00:06 JST',
+    availableSnapshots: [comparedTo, checkedAt], comparedToIsPrev: true });
+  core.setLang('ko');
+  core.setPeriodView('week', null, '');
+  // 1일·2일·5일 → 실제 비교 기간
+  for (const [from, to, text] of [
+    ['2026-12-29', '2026-12-30', '📈 12/29 → 12/30 00:06 비교'],
+    ['2026-12-28', '2026-12-30', '📈 12/28 → 12/30 00:06 비교'],
+    ['2026-12-25', '2026-12-30', '📈 12/25 → 12/30 00:06 비교']]) {
+    const n = core.deltaNoteState(mk(from, to));
+    assert.equal(n.text, text, from);
+    assert.equal(n.pending, false);
+  }
+  // 6일·7일(주 1회 축적) → 기존 「전주 대비 등락」 문구
+  assert.equal(core.deltaNoteState(mk('2026-12-24', '2026-12-30')).text, '📈 전주 대비 등락 (2026-12-24 기준)');
+  assert.equal(core.deltaNoteState(mk('2026-12-23', '2026-12-30')).text, '📈 전주 대비 등락 (2026-12-23 기준)');
+  // JA
+  core.setLang('ja');
+  assert.equal(core.deltaNoteState(mk('2026-12-28', '2026-12-30')).text, '📈 12/28〜12/30 00:06 比較');
+  assert.equal(core.deltaNoteState(mk('2026-12-23', '2026-12-30')).text, '📈 前週比の変動（2026-12-23 基準）');
+  core.setLang('ko');
+  // 간격 계산
+  assert.equal(core.periodSpanDays(mk('2026-12-28', '2026-12-30')), 2);
+  assert.equal(core.periodSpanDays(mk('2026-12-23', '2026-12-30')), 7);
+  assert.equal(core.periodSpanDays({ comparedTo: null, checkedAt: '2026-12-30' }), null);
+  core.setPeriodView('week', null, '');
+});
+
+/* ---------- #114941 그룹 합계 증감 — 양쪽 스냅샷 공통 멤버(both snapshots) 기준 ---------- */
+
+test('#114941: 라이브 문서 + 2026-12-28 스냅샷 — 팀 증감이 모두 공통 멤버 기준과 일치(≠ME +1,763 · きゅるりん +342 · あまいもの -155)', () => {
+  const snap = SNAP_1228;
+  const byHandle = new Map(FOLLOWERS.members.map((m) => [m.handle, m.followers]));
+  const ov = core.computePeriodDeltas(FOLLOWERS, snap, '2026-12-28');
+  const teamsByName = new Map(FOLLOWERS.teams.map((t) => [t.name, t]));
+  // 화면에 보이는 ≠ME/きゅるりん 폭락(졸업 멤버 포함 차이) 소멸
+  assert.equal(teamsByName.get('≠ME').followersDelta, 1763);
+  assert.equal(teamsByName.get('≠ME').memberCompositionChanged, true);
+  assert.equal(teamsByName.get('≠ME').membersRemovedCount, 1);
+  assert.equal(teamsByName.get('≠ME').membersComparedCount, 11);
+  assert.equal(teamsByName.get('きゅるりんってしてみて').followersDelta, 342);
+  assert.equal(teamsByName.get('あまいものつめあわせ').followersDelta, -155);
+  assert.ok(teamsByName.get('≠ME').followersDelta > -100000, 'no -136,330 collapse');
+  let checked = 0, composed = 0;
+  for (const t of FOLLOWERS.teams) {
+    const o = ov.teams[t.teamKey];
+    if (!o || o.isNew) continue;
+    const cm = (t.memberHandles || []).filter((h) => byHandle.has(h));
+    const pm = snap.teams[t.teamKey].members;
+    const common = cm.filter((h) => pm.includes(h));
+    const exp = common.length ? common.reduce((s, h) => s + byHandle.get(h), 0) - common.reduce((s, h) => s + snap.members[h].followers, 0) : null;
+    assert.equal(o.followersDelta, exp, t.name);
+    assert.equal(o.followersDelta, t.followersDelta, t.name + ' (문서 주간값 = 기간 오버레이)');
+    const added = cm.filter((h) => !pm.includes(h)).length;
+    const removed = pm.filter((h) => !cm.includes(h)).length;
+    assert.equal(o.membersAddedCount, added, t.name);
+    assert.equal(o.membersRemovedCount, removed, t.name);
+    assert.equal(o.memberCompositionChanged, (added + removed) > 0, t.name);
+    assert.equal(o.memberCompositionChanged, t.memberCompositionChanged, t.name);
+    assert.equal(o.membersComparedCount, common.length, t.name);
+    if (o.memberCompositionChanged) composed += 1;
+    checked += 1;
+  }
+  assert.ok(checked > 1200, `checked ${checked}`);
+  assert.ok(composed >= 15, `composition-changed teams ${composed}`);
+});
+
+function makeTeamFixture(snapDate, checkedAt) {
+  const doc = {
+    checkedAt, comparedTo: snapDate,
+    members: [
+      { rank: 1, name: 'A', nameKo: '에이', team: 'T1', teamKey: 't1', tier: 'major', handle: 'a_m', followers: 110, photo: '' },
+      { rank: 2, name: 'B', nameKo: '비', team: 'T1', teamKey: 't1', tier: 'major', handle: 'b_m', followers: 40, photo: '' },
+      { rank: 3, name: 'N', nameKo: '엔', team: 'T2', teamKey: 't2', tier: 'major', handle: 'n_m', followers: 30, photo: '' }
+    ],
+    teams: [
+      { rank: 1, name: 'T1', teamKey: 't1', tier: 'major', followersSum: 150, memberCount: 2, countedMembers: 2, partial: false, officialX: '', officialXFollowers: null, photo: '', memberHandles: ['a_m', 'b_m'] },
+      { rank: 2, name: 'T2', teamKey: 't2', tier: 'major', followersSum: 30, memberCount: 2, countedMembers: 1, partial: true, officialX: '', officialXFollowers: null, photo: '', memberHandles: ['n_m'] },
+      { rank: 3, name: 'T3', teamKey: 't3', tier: 'major', followersSum: 5, memberCount: 1, countedMembers: 1, partial: false, officialX: '', officialXFollowers: null, photo: '', memberHandles: ['old_only'] }
+    ]
+  };
+  const snap = {
+    date: snapDate,
+    members: {
+      a_m: { rank: 1, followers: 100, tier: 'major' }, b_m: { rank: 2, followers: 50, tier: 'major' },
+      gone_m: { rank: 3, followers: 900, tier: 'major' }, old_only: { rank: 4, followers: 9, tier: 'major' }, n_m: { rank: 5, followers: 20, tier: 'major' }
+    },
+    teams: {
+      t1: { rank: 1, followersSum: 1050, tier: 'major', members: ['a_m', 'b_m', 'gone_m'] },
+      t2: { rank: 2, followersSum: 29, tier: 'major', members: ['n_m', 'old_only'] },
+      t3: { rank: 3, followersSum: 9, tier: 'major', members: ['old_only'] },
+      t9: { rank: 4, followersSum: 500, tier: 'major' }
+    }
+  };
+  return { doc, snap };
+}
+
+test('#114941 모의 스냅샷: computePeriodDeltas 가 공통 멤버만 비교하고 구성 변경 플래그·배지를 붙인다', () => {
+  const { doc, snap } = makeTeamFixture('2026-11-30', '2026-12-30');
+  const ov = core.computePeriodDeltas(doc, snap, '2026-11-30');
+  // T1: 공통 a_m·b_m → (110+40) − (100+50) = 0 · gone_m(900) 제외 · 제외 1명
+  assert.equal(ov.teams.t1.followersDelta, 0);
+  assert.equal(ov.teams.t1.memberCompositionChanged, true);
+  assert.equal(ov.teams.t1.membersRemovedCount, 1);
+  assert.equal(ov.teams.t1.membersAddedCount, 0);
+  assert.equal(ov.teams.t1.membersComparedCount, 2);
+  // T2: 공통 n_m 20→30 (+10) · old_only(9) 제외 · n_m 외 추가 0
+  assert.equal(ov.teams.t2.followersDelta, 10);
+  assert.equal(ov.teams.t2.memberCompositionChanged, true);
+  // T3: 공통 멤버 0명 → 숫자를 지어내지 않는다(null)
+  assert.equal(ov.teams.t3.followersDelta, null);
+  assert.equal(ov.teams.t3.memberCompositionChanged, true);
+  assert.equal(ov.teams.t3.membersComparedCount, 0);
+  // members 목록이 없는 스냅샷은 예전 공식(followersSum 차이)으로 폴백
+  for (const k of ['t1', 't2']) delete snap.teams[k].members;
+  const ov2 = core.computePeriodDeltas(doc, snap, '2026-11-30');
+  assert.equal(ov2.teams.t1.followersDelta, 150 - 1050);
+  assert.equal(ov2.teams.t2.followersDelta, 30 - 29);
+  assert.equal(ov2.teams.t1.memberCompositionChanged, false);
+
+  // 화면 배지 — 기간 오버레이(월)에서도 구성 변경이 있으면 「구성 변경 제외 / メンバー変動除く」
+  const { doc: doc2, snap: snap2 } = makeTeamFixture('2026-11-30', '2026-12-30');
+  const ov3 = core.computePeriodDeltas(doc2, snap2, '2026-11-30');
+  core.setTier('all');
+  core.setLang('ko');
+  core.setPeriodView('month', ov3, '2026-11-30');
+  const rowKo = core.teamRow(doc2.teams[0], 1);
+  assert.ok(rowKo.includes('rank-badge comp') && rowKo.includes('구성 변경 제외'), rowKo);
+  assert.ok(rowKo.includes('(±0)'), rowKo);
+  core.setLang('ja');
+  const rowJa = core.teamRow(doc2.teams[0], 1);
+  assert.ok(rowJa.includes('メンバー変動除く'), rowJa);
+  core.setLang('ko');
+  // 구성 변경 없는 팀(T4)에는 배지가 없다
+  const t4doc = JSON.parse(JSON.stringify(doc2));
+  t4doc.teams.push({ rank: 4, name: 'T4', teamKey: 't4', tier: 'major', followersSum: 100, memberCount: 1, countedMembers: 1, partial: false, officialX: '', officialXFollowers: null, photo: '', memberHandles: ['only_m'] });
+  t4doc.members.push({ rank: 4, name: 'O', nameKo: '오', team: 'T4', teamKey: 't4', tier: 'major', handle: 'only_m', followers: 100, photo: '' });
+  const snap4 = JSON.parse(JSON.stringify(snap2));
+  snap4.members.only_m = { rank: 4, followers: 90, tier: 'major' };
+  snap4.teams.t4 = { rank: 4, followersSum: 90, tier: 'major', members: ['only_m'] };
+  core.setPeriodView('month', core.computePeriodDeltas(t4doc, snap4, '2026-11-30'), '2026-11-30');
+  const rowNoComp = core.teamRow(t4doc.teams[3], 4);
+  assert.ok(!rowNoComp.includes('rank-badge comp') && rowNoComp.includes('(+10)'), rowNoComp);
+  core.setPeriodView('week', null, '');
+});
+
 
 function makeFixture(snapDate, checkedAt) {
   const doc = {
@@ -379,4 +531,45 @@ test('tier 필드가 없는 옛 스냅샷은 현재 tier 보완표로 tierRankDe
   assert.equal(ov.members.x2.tierRankDelta, 0);
   assert.equal(ov.members.x2.rankDelta, -1);
   assert.equal(ov.members.x2.followersDelta, -10);
+});
+
+/* ---------- #114941 팀 필터 시에도 멤버 원래 순위 유지 ---------- */
+
+test('#114941: 팀 필터·검색으로 걸러도 1,2,3 으로 다시 매기지 않고 원래 순위(전체 rank · tier 필터면 tierRank)를 유지한다', () => {
+  core.setData(FOLLOWERS);
+  core.setTier('all');
+  const meTeam = FOLLOWERS.members.filter((m) => m.teamKey === 'me' && typeof m.followers === 'number');
+  assert.ok(meTeam.length >= 10, 'me team members');
+  // ≠ME 멤버의 전체 순위는 4위부터 — 팀 필터에서 1위로 다시 매겨지지 않는다
+  assert.ok(meTeam.some((m) => m.rank > 1));
+  for (const m of meTeam) assert.equal(core.displayRankOf(m), m.rank, m.handle);
+  assert.ok(Math.min(...meTeam.map((m) => core.displayRankOf(m))) > 1, 'filtered team members keep global rank (>1)');
+  // row 마크업도 넘겨준 순위를 그대로 그린다
+  const sample = meTeam[0];
+  const row = core.memberRow(sample, core.displayRankOf(sample));
+  assert.ok(row.includes('data-rank="' + sample.rank + '"'), row);
+  // 메이저/지하 탭이면 같은 tier 안 순위(tierRank)
+  core.setTier('major');
+  const topMajor = FOLLOWERS.members[0];
+  assert.equal(core.displayRankOf(topMajor), topMajor.tierRank);
+  assert.equal(core.displayRankOf(topMajor), 1);
+  core.setTier('underground');
+  const topUg = FOLLOWERS.members.filter((m) => m.tier === 'underground').sort((a, b) => a.rank - b.rank)[0];
+  assert.equal(core.displayRankOf(topUg), topUg.tierRank);
+  assert.equal(core.displayRankOf(topUg), 1);
+  assert.ok(topUg.rank > 1, 'underground tier rank 1 is not global rank 1');
+  // 팀 행도 같은 규칙
+  core.setTier('all');
+  const meTeamRow = FOLLOWERS.teams.find((t) => t.teamKey === 'me');
+  assert.equal(core.displayRankOf(meTeamRow), meTeamRow.rank);
+  core.setTier('underground');
+  const ugTeam = FOLLOWERS.teams.filter((t) => t.tier === 'underground').sort((a, b) => a.rank - b.rank)[0];
+  assert.equal(core.displayRankOf(ugTeam), ugTeam.tierRank);
+  core.setTier('all');
+  // 렌더는 필터된 집합 기준 rankMapByDesc 가 아니라 displayRankOf 를 쓴다
+  assert.ok(RANKING_JS.includes('memberRowHtml(m, displayRankOf(m))'));
+  assert.ok(RANKING_JS.includes('teamRowHtml(t, displayRankOf(t))'));
+  const renderMembers = RANKING_JS.slice(RANKING_JS.indexOf('function renderMembers()'), RANKING_JS.indexOf('function renderTeams()'));
+  assert.ok(!renderMembers.includes('rankMapByDesc'), 'renderMembers no longer renumbers filtered rows');
+  core.setData(null);
 });

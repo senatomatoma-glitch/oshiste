@@ -331,7 +331,7 @@ class Round13CoverageTests(unittest.TestCase):
         # 랭킹(data/idol_member_followers.json) 무변경 — 7,000명 · 1,391팀
         self.assertEqual(self.mf["counts"]["members"], 7000)
         self.assertEqual(self.mf["counts"]["teams"], 1391)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 7891)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 7907)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6451,
                                                  "teamsMajor": 58, "teamsUnderground": 1333})
         for fn in ("2026-12-28.json", "2026-12-30.json"):
