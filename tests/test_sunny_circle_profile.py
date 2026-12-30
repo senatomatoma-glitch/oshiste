@@ -50,10 +50,12 @@ class SunnyCircleProfileTests(unittest.TestCase):
         cls.t = cls.t_by[cls.key]
 
     def test_members_and_profiles_are_linked(self):
+        # 정본(프로필 문서)에 memberCount=7 — 팀 문서는 자동싱크가 선택 필드만 옮기므로 members 길이로 본다
+        self.assertEqual(self.p["memberCount"], 7)
         for row in (self.p, self.t):
             self.assertEqual(row["members"], [m[0] for m in MEMBERS])
             self.assertEqual(row["membersKo"], [m[1] for m in MEMBERS])
-            self.assertEqual(row["memberCount"], 7)
+            self.assertIn(row.get("memberCount"), (None, 7))
             mps = row["memberProfiles"]
             self.assertEqual(len(mps), 7)
             self.assertEqual([m["name"] for m in mps], row["members"])

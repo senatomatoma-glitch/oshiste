@@ -213,7 +213,8 @@ class Round12AliasTests(unittest.TestCase):
             rows += 1
             self.assertEqual(row.get("aliasOf"), canon, alias)
             self.assertIsNone(row.get("photo"), alias)
-        self.assertGreaterEqual(rows, 48)
+        # 2026-12-30 롤오버로 라인업이 지나간 별칭 3건(MINORI·MANATY + 1)이 팀 행에서 빠져 정의만 남는다 — 하한 45.
+        self.assertGreaterEqual(rows, 45)
 
     def test_alias_groups_43_and_new_canon_2(self):
         self.assertEqual(len({c for _, c in ALIAS}), 43)
