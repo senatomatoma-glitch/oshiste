@@ -219,6 +219,68 @@ EVENT_FIELD_PATCHES = {
         "price": "18세 이상 ¥1,000 (1드링크 포함) / 18세 미만 무료 (1드링크 포함)",
         "price_ja": "18歳以上 ¥1,000（1ドリンク付き） / 18歳未満 無料（1ドリンク付き）",
     },
+    # ── 2026-12-30 유키 18:30 X 게시물 사전 검수(접수 큐 116행) — 2026-12-31 오사카 중복 3쌍 + 같은 날 추가 2건 + 가격 오류 2건.
+    # ② ｢サウドノート年末わっしょい！フェアテやけど！｣ (idolgenba portal-idol-4aa8858f7a 정본 — 중복 idolwatch 행 portal-idol-d8d574ee62 는
+    #    DUPLICATE_EVENT_DROP_IDS). 공식 TIGET 550539 https://tiget.net/events/550539 — 会場 Fairy-Tales大阪 · 料金 ¥1,000+1D(当日会場払い) ·
+    #    12:45 OPEN / 13:00 START. (TIGET ページの JSON-LD location 은 サウンドノート大阪 로 잘못 적혀 있고, 説明 본문이 Fairy-Tales大阪.)
+    #    포털은 会場 FairyTalesOsaka · 時間未確認 · 価格空 이었다. 회장 표기는 사이트의 다른 フェアリーテイルズ大阪 이벤트와 같은 이름으로 맞춘다.
+    "portal-idol-4aa8858f7a": {
+        "artist": "｢サウドノート年末わっしょい！フェアテやけど！｣",
+        "venue": "フェアリーテイルズ大阪",
+        "venueJa": "フェアリーテイルズ大阪",
+        "time": "OPEN 12:45 / START 13:00",
+        "timeJa": "OPEN 12:45 / START 13:00",
+        "timeText": "OPEN 12:45 / START 13:00",
+        "openTime": "12:45",
+        "startTime": "13:00",
+        "price": "¥1,000 (+1D, 당일 지불)",
+        "price_ja": "¥1,000（+1D・当日支払い）",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/550539"}],
+    },
+    # ③ 少女再生~柊ゆう復活祭~ (idolgenba portal-idol-e5085d5b98 정본 — 중복 idol_live 행 portal-idol-be33bde798 는 DUPLICATE_EVENT_DROP_IDS).
+    #    공식 TIGET 547725 https://tiget.net/events/547725: 一般 ¥1,300+1D / 復活祭来場特典付優先入場 ¥3,000+1D · OPEN 14:15 / START 14:30
+    #    (포털 시간·TIGET 링크와 일치. 포털 가격은 '¥1,300〜' 뿐이라 券種 둘 다 적는다).
+    "portal-idol-e5085d5b98": {
+        "price": "일반 ¥1,300 / 우선 ¥3,000 (+1D)",
+        "price_ja": "一般 ¥1,300 / 優先 ¥3,000（+1D）",
+    },
+    # ① 心斎橋VARON 11:30 風神・雷神年末SP (auto-varon-57584 정본 — 포털 중복 portal-idol-80d12d0c7d 는 DUPLICATE_EVENT_DROP_IDS).
+    #    뺀 중복 행이 갖고 있던 공식 TIGET 546003 링크(前売￥2500 当日￥3000 1D別 · https://tiget.net/events/546003)를 정본에 넘긴다.
+    "auto-varon-57584": {
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/546003"}],
+    },
+    # ④ 추가 발견 — 大阪ルイード 12/31 さんきゅー2026→うぇるかむ2027 (idolgenba portal-idol-1c1e398670 정본 — idol_live 중복 행
+    #    portal-idol-91b253f3e4 는 DUPLICATE_EVENT_DROP_IDS). 공식 RUIDO 스케줄 https://ruido.org/osaka/2026/sche-12/12-31mn.html ·
+    #    TIGET 540402 https://tiget.net/events/540402: OPEN 21:45 / START 22:15 · 前売 ¥4,000 / 当日 ¥4,500 (+各2Drink別途) ·
+    #    イエスハッピー！/ スワンスワンズ / ミライスカート⁺ / LILY&YU. 포털은 時間未確認·価格空·3チーム分だけだった。
+    "portal-idol-1c1e398670": {
+        "time": "OPEN 21:45 / START 22:15",
+        "timeJa": "OPEN 21:45 / START 22:15",
+        "timeText": "OPEN 21:45 / START 22:15",
+        "openTime": "21:45",
+        "startTime": "22:15",
+        "price": "前売 ¥4,000 / 当日 ¥4,500 (+2D 별도)",
+        "price_ja": "前売 ¥4,000 / 当日 ¥4,500（+2D 別途）",
+        "lineup": ["イエスハッピー！", "ミライスカート*", "スワンスワンズ", "LILY&YU"],
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/540402"}],
+        "walkIn": "ok",
+        "walkInNoteJa": "当日券 ¥4,500",
+        "walkInNoteKo": "당일권 ¥4,500",
+    },
+    # 2026-12-30 가격 오류 — ANIMA LIVE vol.5 (portal-tige-090d3b948f · 2027-01-14 小劇場 シアターマーキュリー新宿).
+    # TIGET https://tiget.net/events/543013 공식: OPEN 17:50 / START 18:10 · 前方 ¥3,500 / 後方 ¥3,000 / 手売り ¥2,300 /
+    # 中学生以下 ¥230 / 当日 ¥4,000 (+1D). 사이트 '¥450〜' 는 TIGET JSON-LD offers[].price 가 システム利用料 220円/枚을 더한
+    # 금액(中学生以下 230+220=450)이라 생긴 것 — 파서 수정(tiget_ticket_list_prices · 券種 목록의 額面을 읽고 할인券種은 최저가에서 제외)과
+    # 함께 이 이벤트는 공식 料金으로 고정한다. 中学生以下 ¥230 은 할인 券種이라 일반 최저가(手売り ¥2,300)에서 뺐다.
+    "portal-tige-090d3b948f": {
+        "time": "OPEN 17:50 / START 18:10",
+        "timeJa": "OPEN 17:50 / START 18:10",
+        "timeText": "OPEN 17:50 / START 18:10",
+        "openTime": "17:50",
+        "startTime": "18:10",
+        "price": "전방 ¥3,500 / 후방 ¥3,000 / 현장 ¥2,300 / 당일 ¥4,000 (+1D)",
+        "price_ja": "前方 ¥3,500 / 後方 ¥3,000 / 手売り ¥2,300 / 当日 ¥4,000（+1D）",
+    },
 }
 
 

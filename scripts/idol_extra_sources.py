@@ -951,6 +951,31 @@ def _td_sales_for_event(ent: dict, ev: dict) -> list:
 
 _PRICE_FREE_WORD_RE = re.compile(r"無料|フリー|FREE|0\s*円|[¥￥]\s*0(?![0-9,])", re.I)
 
+_PRICE_NUM_FW = str.maketrans("０１２３４５６７８９，．", "0123456789,.")
+
+
+def normalize_yen_text(text) -> str:
+    """가격 문구의 전각 숫자·전각 쉼표·전각 마침표를 반각으로 맞춘다(가격 해석 전처리)."""
+    return str(text or "").translate(_PRICE_NUM_FW)
+
+
+def yen_number_to_int(raw):
+    """가격 숫자 토큰 → 정수 엔. '2,500'·'2500'·'2.000'(마침표 천 단위)·'２，５００' 모두 읽는다. 못 읽으면 None.
+
+    일본 티켓 페이지는 천 단위를 마침표로 쓰기도 한다 — CreAto 공식 '通常：¥2.000' (2026-12-30).
+    마침표를 소수점으로 보고 '¥2.000'을 2엔으로 잘라 읽던 버그를 막는다.
+    """
+    s = str(raw or "").strip().translate(_PRICE_NUM_FW).rstrip(".,")
+    if not s:
+        return None
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+        return int(s.replace(".", ""))
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+", s):
+        return int(s.replace(",", ""))
+    if s.isdigit():
+        return int(s)
+    return None
+
 
 def _price_text_from_values(values) -> str:
     """실제 가격 숫자 목록 → 공개 price 문구. 최저가 기준, 단일가는 '¥4,500', 복수 가격대는 '¥2,500〜'."""
@@ -985,19 +1010,27 @@ def ticketdive_price_text(infos) -> str:
                 if isinstance(p, (int, float)) and p > 0:
                     val = int(p)
                 elif isinstance(p, str):
-                    m = re.match(r"^\s*([\d,]+)(?:\.\d+)?\s*$", p)
-                    if m:
-                        n = int(m.group(1).replace(",", ""))
-                        if n > 0:
-                            val = n
+                    n = yen_number_to_int(p)
+                    if n is None:
+                        # '2000.0' 같은 소수 표기(JSON 숫자 문자열) — 소수점 아래가 0이면 정수로 읽는다.
+                        try:
+                            fv = float(p.replace(",", ""))
+                            if fv.is_integer() and fv > 0:
+                                n = int(fv)
+                        except ValueError:
+                            n = None
+                    if n and n > 0:
+                        val = n
             if val:
                 prices.append(val)
                 continue
             nm = str(tt.get("name") or "")
-            m = re.search(r"[¥￥]\s*([\d,]+)", nm) or re.search(r"([\d,]+)\s*円", nm)
+            # 티켓 이름의 '一般 ¥1,000'·'前方1600円'·'通常 ¥2.000'(마침표 천 단위) — 공식 표기 그대로 읽는다.
+            m = (re.search(r"[¥￥]\s*([0-9０-９][0-9０-９,\.．]*)", nm)
+                 or re.search(r"([0-9０-９][0-9０-９,\.．]*)\s*円", nm))
             if m:
-                n = int(m.group(1).replace(",", ""))
-                if n > 0:
+                n = yen_number_to_int(m.group(1))
+                if n and n > 0:
                     prices.append(n)
                     continue
             if _PRICE_FREE_WORD_RE.search(nm):
@@ -1008,8 +1041,51 @@ def ticketdive_price_text(infos) -> str:
     return "無料" if free_word else ""
 
 
-def tiget_price_text(offers) -> str:
-    """TIGET JSON-LD offers[].price → 공식 가격 문구. 0(무료·미설정)·비정상 값은 제외, 없으면 ""."""
+# TIGET 상세 페이지의 券種 목록 — '<h6 class="pg-event__detail__ticket__title">券種名</h6><p>料金3,500 円(＋1Drink)</p>'.
+_TIGET_TICKET_BLOCK_RE = re.compile(
+    r'pg-event__detail__ticket__title[^>]*>(.*?)</h6>\s*<p[^>]*>(.*?)</p>', re.S)
+_TIGET_TICKET_YEN_RE = re.compile(r"([0-9０-９][0-9０-９,\.．]*)\s*円")
+# 子ども·学生 할인券種은 '최저 가격'에서 뺀다(一般券 등 다른 券種이 있을 때만).
+_TIGET_DISCOUNT_TICKET_RE = re.compile(r"(中学生以下|小学生|未就学|幼児|キッズ|こども|子供|子ども|学割|学生|高校生)")
+
+
+def tiget_ticket_list_prices(text: str) -> list:
+    """TIGET 상세 페이지의 券種별 '料金 N 円' → [(券種名, 엔)].
+
+    JSON-LD offers[].price 는 TIGET システム利用料 220円/枚이 더해진 결제 금액이다
+    (3,500円 → 3,720円 · 中学生以下 230円 → 450円). 화면에 보여 줄 공식 料金은
+    券種 목록의 額面을 쓴다(2026-12-30 ANIMA LIVE vol.5 ¥450 원인).
+    """
+    out = []
+    for m in _TIGET_TICKET_BLOCK_RE.finditer(text or ""):
+        name = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        body = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
+        pm = _TIGET_TICKET_YEN_RE.search(body)
+        if not pm:
+            continue
+        val = yen_number_to_int(pm.group(1))
+        if val and val > 0:
+            out.append((name, val))
+    return out
+
+
+def tiget_price_text(offers, ticket_prices=None) -> str:
+    """TIGET 공식 가격 문구. 券種 목록(額面)이 있으면 그걸 쓰고, 없으면 JSON-LD offers[].price 로.
+
+    - ticket_prices: tiget_ticket_list_prices() 결과 [(券種名, 엔)]. 中学生以下 같은 할인券種은
+      一般券이 함께 있을 때 최저가에서 뺀다(2026-12-30 ANIMA LIVE vol.5 — 中学生以下 230円+220円
+      시스템利用料=450円이 최저로 잡혀 '¥450〜' 로 표시되던 문제).
+    - offers: offer 가격은 시스템利用料 220円/枚 포함 금액이라 券種 목록이 없는 옛 캐시·샘플에서만 쓴다.
+      0(무료·미설정)·비정상 값은 제외, 없으면 "".
+    """
+    if ticket_prices:
+        general = [v for name, v in ticket_prices
+                   if isinstance(v, int) and v > 0 and not _TIGET_DISCOUNT_TICKET_RE.search(name or "")]
+        if not general:
+            general = [v for _name, v in ticket_prices if isinstance(v, int) and v > 0]
+        text = _price_text_from_values(general)
+        if text:
+            return text
     prices = []
     for o in offers or []:
         if not isinstance(o, dict):
@@ -1373,8 +1449,8 @@ def parse_tiget_detail(text: str) -> dict:
     if walk[0] == "unknown" and offers and sold_n and sold_n == sum(1 for o in offers if isinstance(o, dict)):
         walk = ("ng", "完売", "매진")
     out["walkIn"], out["walkInNoteJa"], out["walkInNoteKo"] = walk
-    # 💰 공식 JSON-LD offers[].price — 양의 가격만(0·미설정은 제외), 없으면 빈 문자열.
-    out["priceText"] = tiget_price_text(offers)
+    # 💰 공식 가격 — 券種 목록의 額面(料金 N 円) 우선, 없으면 JSON-LD offers[].price.
+    out["priceText"] = tiget_price_text(offers, tiget_ticket_list_prices(text))
     # 🛍️ 공식 이벤트 설명(JSON-LD description)에 적힌 물판·체키 가격만.
     out["goodsPrices"] = _goods_prices.extract_goods_prices(ld_desc)
     return out

@@ -3529,6 +3529,32 @@ DUPLICATE_EVENT_DROP_IDS = (
     # 주최자 정본(idolgenba · portal-idol-2a005de762 · TicketDive https://ticketdive.com/event/thankyou2026 · BUZZ LIVE 渋谷)만 유지하고
     # idol_live 포털 중복 행 portal-idol-440a38a9bb(SHIBUYA BUZZLIVE) 를 뺄다.
     "portal-idol-440a38a9bb",
+    # 2026-12-30 18:30 X 게시물 사전 검수(유키 · 접수 큐 116행) — 2026-12-31 오사카 중복 3쌍 + 같은 날 추가 2건.
+    # ① 心斎橋VARON 11:30 — 공식 VARON 스케줄 auto-varon-57584(風神・雷神年末SP · 前売 ¥2,500/当日 ¥3,000 · 1D별도) 유지.
+    #    TIGET 546003(https://tiget.net/events/546003)도 같은 공연 — 같은 心斎橋VARON 11:00/11:30 · ¥2,500 · 같은 8팀 라인업.
+    #    idolgenba가 'chemical reaction 番外編 XmasS' 라는 다른 제목으로 따로 받은 portal-idol-80d12d0c7d 를 뺀다.
+    "portal-idol-80d12d0c7d",
+    # ② Fairy-Tales大阪 13:00 — 공식 TIGET 550539(https://tiget.net/events/550539): ｢サウドノート年末わっしょい！フェアテやけど！｣
+    #    会場 Fairy-Tales大阪 · ¥1,000+1D · 12:45 OPEN/13:00 START. 25팀 전체 라인업이 있는 idolgenba
+    #    portal-idol-4aa8858f7a 를 정본으로 유지(EVENT_FIELD_PATCHES에서 제목·회장·시간·가격 보정),
+    #    회장을 'LIVEHOUSE SOUNDNOTE OSAKA(サウンドノート大阪)' · START 12:45 로 잘못 받은 idolwatch 행 portal-idol-d8d574ee62 를 뺀다.
+    "portal-idol-d8d574ee62",
+    # ③ SOUNDNOTE OSAKA 14:30 — 공식 TIGET 547725(https://tiget.net/events/547725): ｢少女再生~柊ゆう復活祭~｣ · OPEN 14:15/START 14:30 ·
+    #    一般 ¥1,300+1D / 特典付優先 ¥3,000+1D. idolgenba portal-idol-e5085d5b98(시간·가격·TIGET 링크 있음) 유지,
+    #    開場 시각 14:15를 START 로 읽고 3팀뿐인 idol_live portal-idol-be33bde798 를 뺀다.
+    "portal-idol-be33bde798",
+    # ④ 추가 발견 — 大阪ルイード 12/31 さんきゅー2026→うぇるかむ2027. 공식 RUIDO 스케줄
+    #    https://ruido.org/osaka/2026/sche-12/12-31mn.html · TIGET 540402: OPEN 21:45/START 22:15 · 前売 ¥4,000/当日 ¥4,500 (+2D 별도) ·
+    #    イエスハッピー！/スワンスワンズ/ミライスカート⁺/LILY&YU. idolgenba portal-idol-1c1e398670(3팀) 유지
+    #    (EVENT_FIELD_PATCHES에서 시간·가격·4팀 라인업 보정), 개장 시각 21:45를 START 로 표시하고 2팀뿐인 idol_live
+    #    portal-idol-91b253f3e4 를 뺀다.
+    "portal-idol-91b253f3e4",
+    # ⑤ 추가 발견 — アメリカ村 DROP 20:00 にゃんにゃん倶楽部(idolgenba portal-idol-5ee8381f7a).
+    #    밴드 にゃんにゃん倶楽部 공식 사이트가 같은 날 같은 회장 '賑やかしコピバン出演(보통 공연 아님·자기 곡 연주 없음)'으로 안내하고,
+    #    DROP 공식 스케줄 auto-clubdrop-53347(Dromatsuri pre COUNTDOWN DROP 26/27 · 20:00 · バンドにゃんにゃん軽音部)이 같은 공연이라
+    #    별도 공연이 아니라 Dromatsuri 카드 안의 밴드 출연 → 중복 행을 뺀다.
+    #    https://www.clubdrop.jp/schedule/detail/53347 · https://nyanx2club.bitfan.id/schedules/133238
+    "portal-idol-5ee8381f7a",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
@@ -8802,17 +8828,21 @@ _PRICE_DRINK_CTX = re.compile(
 
 
 def parse_min_jpy_price(text):
-    """가격 문구에서 실제 최저 티켓 가격(엔)을 읽는다. 드링크·수수료·할증액은 제외. 없으면 None."""
-    t = re.sub(r"https?://\S+", " ", str(text or ""))
+    """가격 문구에서 실제 최저 티켓 가격(엔)을 읽는다. 드링크·수수료·할증액은 제외. 없으면 None.
+
+    천 단위 마침표 표기('¥2.000' — CreAto 공식 등)와 전각 숫자는 yen_number_to_int 로 읽는다
+    (2026-12-30 水野樺恋生誕祭 priceJpy=2 원인: '¥2.000' 을 '2' 로 잘라 읽어 최저가로 잡힘).
+    """
+    t = extra_sources.normalize_yen_text(re.sub(r"https?://\S+", " ", str(text or "")))
     cands = []
-    for m in re.finditer(r"[¥￥]\s*([\d,]+)|([\d,]+)\s*円", t):
-        num = (m.group(1) or m.group(2)).replace(",", "")
-        if not num.isdigit():
+    for m in re.finditer(r"[¥￥]\s*([0-9][0-9,.]*)|([0-9][0-9,.]*)\s*円", t):
+        num = extra_sources.yen_number_to_int(m.group(1) or m.group(2))
+        if num is None:
             continue
         before = t[max(0, m.start() - 12):m.start()]
         if _PRICE_DRINK_CTX.search(before) or before.rstrip().endswith(("+", "＋")):
             continue
-        cands.append(int(num))
+        cands.append(num)
     if cands:
         return min(cands)
     if re.search(r"(無料|FREE|フリー|무료)", t, re.I):
