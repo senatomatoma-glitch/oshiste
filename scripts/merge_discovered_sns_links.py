@@ -9,7 +9,9 @@
 
 반영 규칙 (2026-12-30 세나님 지시)
 ----------------------------------
-- `review_recommended: true` 항목(사람 확인 필요 7건)은 반영하지 않는다.
+- `review_recommended: true` 항목(사람 확인 필요)은 기본적으로 반영하지 않는다.
+  단, 브리프에서 수동 확인 후 반영을 지시한 항목(3차 2건 등)은
+  `--include-review-recommended` 로만 반영한다(기본값은 종전과 동일하게 제외).
 - `links.youtube` / `links.instagram` / `links.tiktok` 이 **비어 있는 칸에만** 채운다.
   기존 값은 절대 덮어쓰지 않는다.
 - 초등학생 보호 팀(`privacyNotice` · `hidePhotosAndMemberX === true`)과
@@ -126,7 +128,7 @@ def coverage(teams: list) -> dict:
     return res
 
 
-def merge(doc: dict, entries: list) -> tuple[dict, list]:
+def merge(doc: dict, entries: list, include_review_recommended: bool = False) -> tuple[dict, list]:
     """반환: (stats, applied 목록). doc['teams'] 를 제자리에서 바꾼다."""
     teams = doc["teams"]
     name_index = {}
@@ -146,7 +148,7 @@ def merge(doc: dict, entries: list) -> tuple[dict, list]:
         if kind not in SNS_KINDS:
             stats["skipped"]["kind"] += 1
             continue
-        if e.get("review_recommended") is True:
+        if e.get("review_recommended") is True and not include_review_recommended:
             stats["skipped"]["review_recommended"] += 1
             continue
         idx = e.get("team_index")
@@ -198,6 +200,8 @@ def main(argv=None) -> int:
     ap.add_argument("--source", required=True, help="discovered_sns_links_*.json")
     ap.add_argument("--profiles", default=PROFILES_PATH)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--include-review-recommended", action="store_true",
+                    help="review_recommended: true 항목도 반영한다(브리프에서 수동 확인 후 지정된 경우만)")
     ap.add_argument("--report", help="결과 JSON 저장 경로(선택)")
     args = ap.parse_args(argv)
 
@@ -207,7 +211,7 @@ def main(argv=None) -> int:
 
     doc, teams = load_teams(args.profiles)
     before = coverage(teams)
-    stats, applied = merge(doc, entries)
+    stats, applied = merge(doc, entries, include_review_recommended=args.include_review_recommended)
     after = coverage(doc["teams"])
 
     if stats["applied"] and not args.dry_run:
@@ -217,6 +221,7 @@ def main(argv=None) -> int:
         "source": args.source,
         "profiles": args.profiles,
         "dry_run": bool(args.dry_run),
+        "include_review_recommended": bool(args.include_review_recommended),
         "input": stats["input"],
         "applied": stats["applied"],
         "applied_by_kind": dict(stats["applied_by_kind"]),

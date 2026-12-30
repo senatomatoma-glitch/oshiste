@@ -235,7 +235,10 @@ class Round18NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("target_type"), "idol", name)
             self.assertEqual(row.get("category"), "underground", name)
             self.assertIsNone(row.get("aliasOf"), name)
-            self.assertEqual(row.get("links"), links, name)
+            # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+            # 빈칸(kind)이 더해질 수 있어(예: 山岸理子 instagram · 日川茉伊子 tiktok) 부분집합 관계로 확인한다.
+            for k, u in (row.get("links") or {}).items():
+                self.assertEqual(links.get(k), u, (name, k))
         # B/Jewel 행은 프로필 B/JeweL 과 같은 정규화 키로 직접 연결된다
         self.assertEqual(self.tby[NORM("B/Jewel")].get("links"), self.pby[NORM("B/JeweL")].get("links"))
 

@@ -234,7 +234,11 @@ class Round19NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("target_type"), "idol", name)
             self.assertEqual(row.get("category"), "underground", name)
             self.assertIsNone(row.get("aliasOf"), name)
-            self.assertEqual(row.get("links") or {}, links, name)
+            # 팀 DB 링크는 프로필 링크에 그대로 보존된다. 프로필에는 2026-12-30 SNS 발굴 반영으로
+            # 빈칸(kind)이 더해질 수 있어(예: 田中れいな tiktok · 後藤萌咲/平松可奈子/福本大晴/彩羽真矢/宮田愛萌/ピンク・レディー)
+            # 부분집합 관계로 확인한다.
+            for k, u in (row.get("links") or {}).items():
+                self.assertEqual(links.get(k), u, (name, k))
 
     def test_photos_29(self):
         self.assertEqual(len(PHOTO_NAMES), 29)

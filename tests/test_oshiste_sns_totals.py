@@ -710,7 +710,8 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
                     "@hakanai_story", "@sundayrevival_", "@mupuri_official,", "@jiemei_idol",
                     "@stainy_official,", "@natsumi_tss,", "@chaider_info,", "@sophia_la_mode"):
             self.assertNotIn(old, csv_text, old)
-        self.assertEqual(len(self.targets), 895)
+        # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
+        self.assertEqual(len(self.targets), 901)
 
 
 class SnsRankingPageTests(unittest.TestCase):
