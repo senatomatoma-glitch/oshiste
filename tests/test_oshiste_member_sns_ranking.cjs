@@ -173,7 +173,8 @@ test('data/idol_member_sns.json: 6,996명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.x, TOTAL_MEMBERS);
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
-  assert.equal(MEMBER.counts.instagram, 1624, '미유 IG 검증 1,626 − 공유 2');
+  assert.equal(MEMBER.counts.instagram, 1864, '미유 IG 검증 1,866 − 공유 2');
+  assert.equal(MEMBER.counts.tiktok, 2031, 'TikTok 전수 ok 2,047 − 팀 공식 8 − 공유 2 − 비율 이상치 3 − 팔로워 0(3)');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
@@ -183,15 +184,21 @@ test('data/idol_member_sns.json: 6,996명 · handle 유일 · null 또는 >0 · 
     'X+IG+TT': MEMBER.members.filter((r) => r.badge === 'X+IG+TT').length,
     'X+TT': MEMBER.members.filter((r) => r.badge === 'X+TT').length
   });
-  // 정제 내역 — 공유 IG(HiSTORY 2명) · 공유 TikTok(ELEVYZ 2명) · 비율 이상치
+  // 정제 내역 — 공유 IG(HiSTORY 2명) · 팀 공식 TikTok 오매칭(7핸들 8레코드) · 공유 TikTok(MofruRock 2) · 비율 이상치
   assert.equal(MEMBER.excluded.shared_instagram_url.length, 2);
   assert.deepEqual(MEMBER.excluded.shared_instagram_url.map((x) => x.name).sort(), ['星ノ藍海', '板花実音里'].sort());
   for (const x of MEMBER.excluded.shared_instagram_url) {
     const r = MEMBER.members.find((m) => m.handle === x.handle);
     assert.equal(r.instagram, null, 'shared instagram → null');
   }
-  assert.ok(MEMBER.excluded.shared_tiktok_url.length >= 2, '공유 TikTok URL 은 모두 제외');
-  assert.ok(MEMBER.excluded.shared_tiktok_url.some((x) => x.name === '十代目るたん' && x.team === 'ELEVYZ'));
+  assert.equal(MEMBER.excluded.tt_team_official.length, 8, '팀 공식 TikTok 8레코드');
+  assert.deepEqual([...new Set(MEMBER.excluded.tt_team_official.map((x) => x.tiktok_handle))].sort(),
+    ['89hachique', 'elevyz_jp', 'nogizaka46_official', 'novelnoah1', 'nowstorage_', 'paralulu_', 'suteneko_cats'].sort(), '팀 공식 핸들 7개');
+  for (const x of MEMBER.excluded.tt_team_official) {
+    assert.equal(MEMBER.members.find((m) => m.handle === x.handle).tiktok, null, 'team official tiktok → null');
+  }
+  assert.deepEqual(MEMBER.excluded.shared_tiktok_url.map((x) => x.team).sort(), ['MofruRock', 'MofruRock'], '공유 TikTok URL 은 모두 제외');
+  assert.ok(MEMBER.excluded.shared_tiktok_url.some((x) => x.name === '稲荷めりぃ' && x.team === 'MofruRock'));
   for (const x of MEMBER.excluded.shared_tiktok_url) {
     assert.equal(MEMBER.members.find((m) => m.handle === x.handle).tiktok, null, 'shared tiktok → null');
   }
@@ -306,19 +313,19 @@ test('[X]+[Instagram] ON: 실측 합산·재순위 · 大谷映美里 1,647,554 
 
 /* ---------- 5. Instagram 단독 ---------- */
 
-test('[Instagram] 단독 ON: IG 실측 1,624명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
+test('[Instagram] 단독 ON: IG 실측 1,864명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
   reset();
   core.setMemberSnsSelection(['instagram']);
   assert.equal(core.memberSnsSelectionLabel(), 'Instagram');
   const B = core.memberSnsBoard();
   assert.equal(B.teams.length, MEMBER.counts.instagram);
-  assert.equal(B.teams.length, 1624);
+  assert.equal(B.teams.length, 1864);
   assert.ok(B.teams.every((m) => core.memberPlatValue(m, 'instagram') > 0));
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '6,996명 중 1,624명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '6,996명 중 1,864명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));

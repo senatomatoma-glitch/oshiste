@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-31T00:10:07+09:00",
+ "generatedAt": "2026-12-31T00:38:00+09:00",
  "status": "final",
- "out": "/workspace/work-member-sns/oshiste/data/idol_member_sns.json",
- "outBytes": 1821487,
- "sha256": "d3791820e3f9ea815a23a1659d82842ec08d85a6f24697c36978727d9d47e91b",
+ "out": "/workspace/oshiste/data/idol_member_sns.json",
+ "outBytes": 1859481,
+ "sha256": "647a0b90253b560f9fa2c13d66d025b1d3be9a3436cb46742981cdad0a9ebf3a",
  "counts": {
   "members": 6996,
   "x": 6996,
-  "instagram": 1624,
-  "tiktok": 1667,
+  "instagram": 1864,
+  "tiktok": 2031,
   "badges": {
-   "X": 4612,
-   "X+IG": 717,
-   "X+IG+TT": 907,
-   "X+TT": 760
+   "X": 4104,
+   "X+IG": 861,
+   "X+IG+TT": 1003,
+   "X+TT": 1028
   },
   "uncollected": {
-   "instagram": 5372,
-   "tiktok": 5329
+   "instagram": 5132,
+   "tiktok": 4965
   }
  },
  "sources": {
@@ -30,27 +30,97 @@
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
-   "collectedAt": "2026-12-30T23:45:35+09:00",
+   "collectedAt": "2026-12-30T23:56:53.798244+09:00",
    "source": "미유",
    "validated": "member_ig_validated_2026-12-30.json",
-   "validatedAt": "2026-12-31T00:09:53+09:00",
-   "numeric": 1626,
-   "members": 1719
+   "validatedAt": "2026-12-31T00:36:06+09:00",
+   "numeric": 1866,
+   "members": 1969
   },
   "tiktok": {
-   "file": "tt_checkpoint_snapshot.json",
-   "status": "in_progress",
+   "file": "result_python_member_tiktok_2026-12-30.json",
+   "status": "final",
    "total_targets": 2168,
-   "done_terminal": 1765,
+   "done_terminal": 2168,
    "counts": {
-    "ok": 1676,
-    "not_found": 89,
-    "pending": 403
+    "ok": 2047,
+    "not_found": 121,
+    "blocked": 0,
+    "error": 0,
+    "skipped": 0,
+    "pending": 0,
+    "total": 2168
    },
-   "updated_at": "2026-12-31T00:10:05+09:00"
+   "updated_at": "2026-12-31T00:34:21+09:00"
   }
  },
  "excluded": {
+  "tt_team_official": [
+   {
+    "handle": "renka_1stphoto",
+    "name": "岩本 蓮加",
+    "team": "乃木坂46",
+    "tiktok": 1204885,
+    "tiktok_handle": "nogizaka46_official",
+    "note": "乃木坂46 공식 TikTok (nickname 乃木坂46)"
+   },
+   {
+    "handle": "mio_cats0520",
+    "name": "櫻井みお",
+    "team": "すてねこキャッツ",
+    "tiktok": 33834,
+    "tiktok_handle": "suteneko_cats",
+    "note": "팀 공식 TikTok (nickname すてねこキャッツ)"
+   },
+   {
+    "handle": "nowsto_reno",
+    "name": "永瀬玲乃",
+    "team": "なう♡すとれーじ",
+    "tiktok": 12149,
+    "tiktok_handle": "nowstorage_",
+    "note": "팀 공식 TikTok (nickname なう♡すとれーじ)"
+   },
+   {
+    "handle": "novelnoah_satan",
+    "name": "さたん",
+    "team": "ノベルノア",
+    "tiktok": 1926,
+    "tiktok_handle": "novelnoah1",
+    "note": "팀 공식 TikTok (nickname ノベルノア公式)"
+   },
+   {
+    "handle": "yw89_9",
+    "name": "QUE",
+    "team": "ハチキュウ",
+    "tiktok": 578,
+    "tiktok_handle": "89hachique",
+    "note": "팀 공식 TikTok (nickname ハチキュウ)"
+   },
+   {
+    "handle": "rutan_elevyz",
+    "name": "十代目るたん",
+    "team": "ELEVYZ",
+    "tiktok": 1417,
+    "tiktok_handle": "elevyz_jp",
+    "note": "팀 공식 TikTok (nickname ELEVYZ) — 멤버 2명 레코드"
+   },
+   {
+    "handle": "amu_elevyz",
+    "name": "アイアムアム",
+    "team": "ELEVYZ",
+    "tiktok": 1417,
+    "tiktok_handle": "elevyz_jp",
+    "note": "팀 공식 TikTok (nickname ELEVYZ) — 멤버 2명 레코드"
+   },
+   {
+    "handle": "paralulu_soa",
+    "name": "蒼羽そあ",
+    "team": "ParaLulu",
+    "tiktok": 3675,
+    "tiktok_handle": "paralulu_",
+    "note": "팀 공식 TikTok (nickname ParaLulu)"
+   }
+  ],
   "shared_instagram_url": [
    {
     "handle": "ranka_history",
@@ -63,32 +133,6 @@
     "name": "板花実音里",
     "team": "HiSTORY",
     "instagram": 510
-   }
-  ],
-  "shared_tiktok_url": [
-   {
-    "handle": "rutan_elevyz",
-    "name": "十代目るたん",
-    "team": "ELEVYZ",
-    "tiktok": 1417
-   },
-   {
-    "handle": "amu_elevyz",
-    "name": "アイアムアム",
-    "team": "ELEVYZ",
-    "tiktok": 1417
-   },
-   {
-    "handle": "mofrurock_mary",
-    "name": "稲荷めりぃ",
-    "team": "MofruRock",
-    "tiktok": 1518
-   },
-   {
-    "handle": "mofrurock_mary_",
-    "name": "稲荷めりぃ",
-    "team": "MofruRock",
-    "tiktok": 1518
    }
   ],
   "ig_ratio_verified_ok": [
@@ -133,6 +177,20 @@
     "tiktok": 263868,
     "x": 1042
    }
+  ],
+  "shared_tiktok_url": [
+   {
+    "handle": "mofrurock_mary",
+    "name": "稲荷めりぃ",
+    "team": "MofruRock",
+    "tiktok": 1518
+   },
+   {
+    "handle": "mofrurock_mary_",
+    "name": "稲荷めりぃ",
+    "team": "MofruRock",
+    "tiktok": 1518
+   }
   ]
  },
  "checks": [
@@ -174,12 +232,12 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 4612, \"X+IG\": 717, \"X+IG+TT\": 907, \"X+TT\": 760}"
+   "detail": "{\"X\": 4104, \"X+IG\": 861, \"X+IG+TT\": 1003, \"X+TT\": 1028}"
   },
   {
    "name": "instagram numeric == validated numeric - exclusions(shared/ratio)",
    "pass": true,
-   "detail": "1624 == 1626 - 2 - 0"
+   "detail": "1864 == 1866 - 2 - 0"
   },
   {
    "name": "instagram <-> uncollected == members",
@@ -189,7 +247,7 @@
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "1667 <= 1676"
+   "detail": "2031 <= 2047"
   },
   {
    "name": "guards excluded == 0",
@@ -210,6 +268,16 @@
    "name": "TikTok ratio outlier guard applied (excluded from tiktok)",
    "pass": true,
    "detail": "3"
+  },
+  {
+   "name": "TikTok team/official accounts excluded (tiktok=null)",
+   "pass": true,
+   "detail": "8"
+  },
+  {
+   "name": "TikTok team/official excluded handles ⊆ TT_TEAM_OFFICIAL_EXCLUDE",
+   "pass": true,
+   "detail": "89hachique,elevyz_jp,nogizaka46_official,novelnoah1,nowstorage_,paralulu_,suteneko_cats"
   }
  ],
  "allPass": true,
@@ -260,7 +328,7 @@
    ]
   },
   "instagram": {
-   "shown": 1624,
+   "shown": 1864,
    "top": [
     {
      "rank": 1,
@@ -305,18 +373,10 @@
    ]
   },
   "tiktok": {
-   "shown": 1667,
+   "shown": 2031,
    "top": [
     {
      "rank": 1,
-     "name": "岩本 蓮加",
-     "team": "乃木坂46",
-     "handle": "renka_1stphoto",
-     "total": 1204885,
-     "originXRank": 145
-    },
-    {
-     "rank": 2,
      "name": "那須ほほみ",
      "team": "RE-GE",
      "handle": "hohomi_nasu",
@@ -324,7 +384,7 @@
      "originXRank": 74
     },
     {
-     "rank": 3,
+     "rank": 2,
      "name": "古澤里紗",
      "team": "CUTIE STREET",
      "handle": "risa_cs1108",
@@ -332,7 +392,7 @@
      "originXRank": 50
     },
     {
-     "rank": 4,
+     "rank": 3,
      "name": "姫野ひなの",
      "team": "#Mooove!",
      "handle": "aquamarin__",
@@ -340,12 +400,20 @@
      "originXRank": 24
     },
     {
-     "rank": 5,
+     "rank": 4,
      "name": "大谷映美里",
      "team": "=LOVE",
      "handle": "otani_emiri",
      "total": 825683,
      "originXRank": 3
+    },
+    {
+     "rank": 5,
+     "name": "増田彩乃",
+     "team": "CUTIE STREET",
+     "handle": "ayano_cs0526",
+     "total": 720543,
+     "originXRank": 30
     }
    ]
   },
@@ -415,14 +483,6 @@
     },
     {
      "rank": 3,
-     "name": "岩本 蓮加",
-     "team": "乃木坂46",
-     "handle": "renka_1stphoto",
-     "total": 1273807,
-     "originXRank": 145
-    },
-    {
-     "rank": 4,
      "name": "齋藤樹愛羅",
      "team": "=LOVE",
      "handle": "saitou_kiara",
@@ -430,12 +490,20 @@
      "originXRank": 6
     },
     {
-     "rank": 5,
+     "rank": 4,
      "name": "姫野ひなの",
      "team": "#Mooove!",
      "handle": "aquamarin__",
      "total": 1113016,
      "originXRank": 24
+    },
+    {
+     "rank": 5,
+     "name": "古澤里紗",
+     "team": "CUTIE STREET",
+     "handle": "risa_cs1108",
+     "total": 1086889,
+     "originXRank": 50
     }
    ]
   },
