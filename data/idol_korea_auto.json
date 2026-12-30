@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "🇰🇷 한국 K-POP 공연 자동 수집",
- "generatedAt": "2026-12-30T07:52:35+09:00",
+ "generatedAt": "2026-12-31T08:15:11+09:00",
  "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
  "sources": {
   "ticketlink": "Ticketlink",
@@ -17,16 +17,14 @@
     "pages_failed": 0,
     "records": 134,
     "errors": [],
-    "accepted": 16
+    "accepted": 15
    },
    "nol_kr": {
-    "pages_ok": 0,
-    "pages_failed": 1,
-    "records": 0,
-    "errors": [
-     "HTTPError"
-    ],
-    "accepted": 0
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "records": 43,
+    "errors": [],
+    "accepted": 6
    },
    "nol_world": {
     "pages_ok": 1,
@@ -50,16 +48,52 @@
     "accepted": 2
    }
   },
-  "candidates": 185,
-  "filtered_out": 148,
+  "candidates": 228,
+  "filtered_out": 186,
   "past": 11,
-  "duplicates": 2,
-  "duplicates_curated": 7,
+  "duplicates": 4,
+  "duplicates_curated": 10,
   "kept": 17,
   "status": "collected",
   "events_now": 17
  },
  "events": [
+  {
+   "id": "kr-auto-nol_kr-26016723",
+   "regionLabel": "서울",
+   "artist": "2026 BOYFRIEND FAN-CONCERT IN SEOUL ENCORE ［Our 15th Season:Starlit Voices］",
+   "tour": "",
+   "venue": "큐브컨벤션센터",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "ticketLinks": [
+    {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26016723"
+    }
+   ],
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26016723",
+   "searchQuery": "",
+   "search": "2026 boyfriend fan-concert in seoul encore ［our 15th season:starlit voices］ 큐브컨벤션센터 큐브컨벤션센터 서울",
+   "dateLabel": "2026.12.31(목)",
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "nook": false,
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "korea",
+   "lineup": [],
+   "auto": true,
+   "koreaAuto": true,
+   "sourceSite": "nol_kr"
+  },
   {
    "id": "kr-auto-ticketlink-67789",
    "regionLabel": "서울",
@@ -97,7 +131,7 @@
    "sourceSite": "ticketlink"
   },
   {
-   "id": "kr-auto-inspire-1915",
+   "id": "kr-auto-nol_kr-26016656",
    "regionLabel": "인천",
    "artist": "2027 SUPER JUNIOR-D＆E LIVE TOUR D＆ESTIVAL: The 15/15",
    "tour": "",
@@ -108,13 +142,17 @@
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "ticketLinks": [
     {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26016656"
+    },
+    {
      "label": "NOL World",
      "url": "https://world.nol.com/en/ticket/products/26016656"
     }
    ],
-   "detailUrl": "https://www.inspireresorts.com/en/entertainment/inspire-arena/2027-super-junior-de-concert",
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26016656",
    "searchQuery": "",
-   "search": "2027 super junior-d＆e live tour d＆estival: the 15/15 인스파이어 아레나 (inspire arena) 인스파이어 아레나 인천",
+   "search": "2027 super junior-d＆e live tour d＆estival: the 15/15 인스파이어 아레나 (inspire arena) 네이버 아레나 앳 인스파이어 인천",
    "dateLabel": "2027.1.9(토)–1.10(일)",
    "stay": {
     "mode": "fixed",
@@ -130,7 +168,7 @@
    "lineup": [],
    "auto": true,
    "koreaAuto": true,
-   "sourceSite": "inspire",
+   "sourceSite": "nol_kr",
    "sourceUrl": "https://www.inspireresorts.com/en/entertainment/inspire-arena/2027-super-junior-de-concert"
   },
   {
@@ -206,7 +244,7 @@
    "sourceSite": "nol_world"
   },
   {
-   "id": "kr-auto-nol_world-26017699",
+   "id": "kr-auto-nol_kr-26017699",
    "regionLabel": "서울",
    "artist": "ALPHA DRIVE ONE 1ST ANNIVERSARY 〈ALLYZ BASECAMP〉",
    "tour": "",
@@ -217,13 +255,17 @@
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "ticketLinks": [
     {
+     "label": "NOL 티켓",
+     "url": "https://nol.yanolja.com/ticket/products/26017699"
+    },
+    {
      "label": "NOL World",
      "url": "https://world.nol.com/en/ticket/products/26017699"
     }
    ],
-   "detailUrl": "https://world.nol.com/en/ticket/products/26017699",
+   "detailUrl": "https://nol.yanolja.com/ticket/products/26017699",
    "searchQuery": "",
-   "search": "alpha drive one 1st anniversary 〈allyz basecamp〉 코엑스 아티움 coex artium woori bank hall 서울",
+   "search": "alpha drive one 1st anniversary 〈allyz basecamp〉 코엑스 아티움 코엑스아티움 우리은행홀 서울",
    "dateLabel": "2027.1.17(일)",
    "stay": {
     "mode": "fixed",
@@ -239,7 +281,7 @@
    "lineup": [],
    "auto": true,
    "koreaAuto": true,
-   "sourceSite": "nol_world"
+   "sourceSite": "nol_kr"
   },
   {
    "id": "kr-auto-ticketlink-67626",
@@ -605,42 +647,6 @@
    "sourceSite": "ticketlink",
    "price": "R석 165,000원 S석 143,000원 A석 121,000원",
    "sourceUrl": "https://www.ksponco.or.kr/olympicpark/eventInfo/eventInfoView.es?mid=a20301010100&evtSeq=5187"
-  },
-  {
-   "id": "kr-auto-ticketlink-67883",
-   "regionLabel": "서울",
-   "artist": "2027 FTISLAND 20th Anniversary Concert",
-   "tour": "",
-   "venue": "TBD",
-   "start": "2027-06-05",
-   "end": "2027-06-06",
-   "time": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "티켓링크",
-     "url": "https://www.ticketlink.co.kr/product/67883"
-    }
-   ],
-   "detailUrl": "https://www.ticketlink.co.kr/product/67883",
-   "searchQuery": "",
-   "search": "2027 ftisland 20th anniversary concert tbd tbd 서울",
-   "dateLabel": "2027.6.5(토)–6.6(일)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-06-05",
-    "checkout": "2027-06-07",
-    "nights": 2,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "ticketlink"
   },
   {
    "id": "kr-auto-ticketlink-66847",
