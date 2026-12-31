@@ -255,7 +255,7 @@ class Round22NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2497)
+        self.assertEqual(len(rows), 2494)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -316,7 +316,7 @@ class Round22CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 2800)
         self.assertGreaterEqual(round(pct, 2), 85.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 800)
-        self.assertEqual(len(self.prof_doc["teams"]), 2497)
+        self.assertEqual(len(self.prof_doc["teams"]), 2494)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
             row = self.tby.get(NORM(name))

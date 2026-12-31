@@ -445,6 +445,12 @@ _NOISE_NAME_RE = re.compile(
     r"^(その他|他|なし|未定|TBA|秘密|シークレット|シークレットゲスト|スペシャルゲスト|[?？]+|[.。・\-]+)$"
     r"|その他.*出演予定|調整中|未発表|近日発表"
 )
+# 2026-12-31 아이미 QA 파트 B(남은 P1) — 출연진 자리에 들어오는 메타 행·옷차림 안내·예매 옵션(팀명 아님).
+#  · 東京アイドル劇場（アイゲキ） = アイ♥ゲキ 이벤트 시리즈 브랜드명(TicketDive artist 목록 · 高田馬場BSホール 등)
+#  · お目当て無し = TicketDive 예매 옵션('お目当て' 지정 없음 · SUGAR☆VEGA.com × SWEET ERROR 2MAN)
+#  · 衣装：… = LivePocket 의상 안내('衣装：来年の干支 羊コーデ' 등 — ミニスカポリス 공연에서 '/' 분리로 출연진에 섞임)
+_META_PERFORMER_NAMES = frozenset(("東京アイドル劇場（アイゲキ）", "東京アイドル劇場(アイゲキ)", "お目当て無し"))
+_META_PERFORMER_PREFIX_RE = re.compile(r"^衣装\s*[：:]")
 _GUEST_HINT_RE = re.compile(r"ゲスト|GUEST|guest|MC|DJ|OA|司会|出演者")
 
 
@@ -452,6 +458,8 @@ def is_noise_performer(name: str) -> bool:
     """출연진 이름 자리에 들어온 안내문·플레이스홀더(팀명 아님)."""
     s = nfkc(name).strip()
     if not s or len(s) > 60:
+        return True
+    if s in _META_PERFORMER_NAMES or _META_PERFORMER_PREFIX_RE.match(s):
         return True
     if _NOISE_NAME_RE.search(s):
         return True

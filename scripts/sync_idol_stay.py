@@ -5079,10 +5079,17 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
                 write_if_changed(td_cache_path, td_text)
             except OSError:
                 pass
+        # 2026-12-31 — 출연진에 섞인 메타 행(東京アイドル劇場（アイゲキ）·お目当て無し 등)을 포털 캐시 저장 전에 뺀다(공개 산출물과 같은 규칙).
+        cleaned_placeholder = 0
+        for e in events:
+            if strip_placeholder_lineup(e):
+                cleaned_placeholder += 1
+        if cleaned_placeholder:
+            rep["cleaned_placeholder"] = cleaned_placeholder
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed or cleaned_placeholder:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -5133,6 +5140,13 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     if dropped_non_admission:
         report["dropped_non_admission"] = dropped_non_admission
     report["status"] = "collected"
+    # 2026-12-31 — 새 수집 결과에도 출연진 메타 행(東京アイドル劇場（アイゲキ）·お目当て無し 등)을 저장 전에 뺀다.
+    cleaned_placeholder = 0
+    for e in events:
+        if strip_placeholder_lineup(e):
+            cleaned_placeholder += 1
+    if cleaned_placeholder:
+        report["cleaned_placeholder"] = cleaned_placeholder
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
     carried_regions = sorted({e.get("region") for e in carried if e.get("region")})
@@ -6612,10 +6626,19 @@ TEAM_NAME_NOTE_FIXES.update({
     "JeweL": "B/Jewel",
     "MERRY BAD END(メリーバッドエンド)": "ふたりはメリーバッドエンド",
 })
+# 2026-12-31 아이미 QA 파트 B(남은 P1) — 출연 형태 접두어는 팀명이 아니다.
+#  · 'オープニングアクト：BLUE DAYS CLUB' → 정규 팀명 'BLUE DAYS CLUB'(8인 팀 · 라운드8 별칭 승격분과 같은 정본).
+#  · 접두사(オープニングアクト：/O.A.：)는 _OPENING_ACT_PREFIX_RE 가 떼고, 정확 일치는 TEAM_NAME_NOTE_FIXES 로도 고정한다.
+TEAM_NAME_NOTE_FIXES.update({
+    "オープニングアクト：BLUE DAYS CLUB": "BLUE DAYS CLUB",
+})
+# 'オープニングアクト：XXX' · 'オープニングアクト: XXX' · 'O.A.：XXX' 같은 역할 접두어를 떼고 팀명만 남긴다(범용 규칙).
+_OPENING_ACT_PREFIX_RE = re.compile(r"^(?:オープニングアクト|オープニング・アクト|O\.?A\.?)\s*[：:]\s*")
 
 
 def _team_clean(name: str) -> str:
     s = re.sub(r"^【[^】]*】[：:]?\s*", "", str(name or "")).strip()
+    s = _OPENING_ACT_PREFIX_RE.sub("", s).strip()
     s = _clean_andmore_name(_strip_cast_note(s))
     return TEAM_NAME_NOTE_FIXES.get(s, s)
 
@@ -6637,6 +6660,7 @@ _PLACEHOLDER_MESSAGE_RE = re.compile(
     re.I)
 _PLACEHOLDER_TEAM_RE = re.compile(
     _PLACEHOLDER_MESSAGE_RE.pattern + r"|" +
+    r"^衣装\s*[：:]|"                                      # '衣装：羊コーデ' 같은 의상 안내 메타 행(2026-12-31)
     r"^[^\w]{1,5}$|"                                        # '…' / '???' / '????' 같은 기호만
     r"^.{1,2}…$",                                          # 'a…' 같은 말줄임
     re.I)
@@ -6764,6 +6788,18 @@ ROUND23_NON_TEAM_JUNK = frozenset({
     "KRD8 /matatabi",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND23_NON_TEAM_JUNK
+# 2026-12-31 아이미 QA 파트 B(남은 P1) — 메타 행·비아이돌 혼입 3건. 팀 DB·프로필·출연진 칩에서 뺀다(공연 이벤트 자체는 유지).
+#  · 衣装：羊コーデ = LivePocket 『ミニスカポリス『羊コーデでめぇ〜いっぱい楽しもう公演🐑』』(12/28 ソフマップAKIBA) 체키 의상 안내
+#    '衣装：来年の干支 羊コーデ' 가 '/' 분리로 출연진 칸에 들어온 조각 — 팀명이 아니다(같은 공연 정규 출연은 ミニスカポリス).
+#  · 東京アイドル劇場（アイゲキ） = 高田馬場BSホール 등에서 열리는 아이♥ゲキ 이벤트 시리즈 브랜드명(TicketDive artist 목록에 이벤트명이 들어옴) — 아이돌 팀이 아니다.
+#  · お目当て無し = TicketDive 예매 옵션('お目当て' 지정 없음) 문구 — 팀명이 아니다(SUGAR☆VEGA.com × SWEET ERROR 2MAN).
+ROUND24_NON_TEAM_JUNK = frozenset({
+    "衣装：羊コーデ",
+    "東京アイドル劇場（アイゲキ）",
+    "東京アイドル劇場(アイゲキ)",
+    "お目当て無し",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND24_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
@@ -7161,6 +7197,62 @@ def _compute_auto_aliases(info: dict, profiles: dict, events: list, alias_map: d
     return auto, logs
 
 
+# --------------------------------------------------------------------------- 1인(솔로) 팀 소개 정규화
+# 2026-12-31 아이미 QA 파트 B(남은 P1) — members/memberProfiles 가 실제로 1명(솔로)인데 bioJa 가
+# 「…は…を拠点に活動するアイドルグループ。現在1人で活動中。」 로 적힌 팀을 「ソロアイドル」 로 정리한다.
+#  · 1인 근거가 소개문 안에 있을 때만 바꾼다 — 現在1人で活動中 / メンバー1人 / 1人組アイドルグループ.
+#  · 다인조 그룹인데 멤버 1명만 DB 에 있는 팀(예: bae<3 · CoCoRo学園 · 千愛ももこ)은 1인 근거가 없어 건드리지 않는다(오치환 방지).
+#  · 표시 레이어(assets/team-card.js soloBioText)와 같은 문구 규칙 — 데이터에서 먼저 정리해도 표시 결과는 같다.
+_SOLO_JA_HINT_RE = re.compile(r"現在1人で活動中|メンバー1人|1人組アイドルグループ")
+
+
+def solo_idol_bio_ja(text: str) -> str:
+    """1인 팀(솔로) 확정 소개문의 アイドルグループ 표기를 ソロアイドル 로 바꾼다(1인 근거가 있을 때만)."""
+    t = str(text or "")
+    if not t or not _SOLO_JA_HINT_RE.search(t):
+        return t
+    t = t.replace("1人組アイドルグループ", "ソロアイドル")
+    if "現在1人で活動中" in t:
+        t = re.sub(r"現在1人で活動中。?", "", t).replace("アイドルグループ", "ソロアイドル")
+    elif "メンバー1人" in t:
+        t = re.sub(r"メンバー1人。?", "", t)
+        t = re.sub(r"アイドルグループ。?", "ソロアイドル。", t)
+    return t
+
+
+def solo_idol_bio_ko(text: str) -> str:
+    """KO 소개문 「아이돌 그룹」 → 「1인 솔로 아이돌」(1인 근거가 있을 때만 · JS soloBioText 와 같은 문구)."""
+    t = str(text or "")
+    if not t:
+        return t
+    if re.search(r"1인\s*아이돌\s*그룹", t) or (re.search(r"아이돌\s*그룹", t) and re.search(r"(현재\s*)?멤버\s*1명", t)):
+        t = re.sub(r"1인\s*아이돌\s*그룹", "1인 솔로 아이돌", t)
+        t = re.sub(r"아이돌\s*그룹", "1인 솔로 아이돌", t)
+        t = re.sub(r"(^|[.。]\s*)(현재\s*)?멤버\s*1명[.。]?", r"\1", t)
+        t = re.sub(r"\s+$", "", t)
+    return t
+
+
+def _profile_member_names(row: dict) -> list:
+    """프로필·팀 행의 members + memberProfiles 이름(중복 제거) — 1인(솔로) 판정용."""
+    names = []
+    if isinstance(row.get("members"), list):
+        names += [str(x).strip() for x in row["members"] if str(x).strip()]
+    for mp in (row.get("memberProfiles") or []):
+        if isinstance(mp, dict) and str(mp.get("name") or "").strip():
+            names.append(str(mp["name"]).strip())
+    return list(dict.fromkeys(names))
+
+
+def solo_idol_bio(text: str, ja: bool, row: dict) -> str:
+    """1인(솔로) 팀으로 확인된 행에만 1인 소개 정규화를 적용한다(그 외 행은 원문 그대로)."""
+    if not isinstance(text, str) or not text:
+        return text
+    if not (len(_profile_member_names(row)) == 1 or row.get("memberCount") == 1):
+        return text
+    return solo_idol_bio_ja(text) if ja else solo_idol_bio_ko(text)
+
+
 def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
     """이벤트 출연진에서 팀 목록을 만들고 성별·구분·장르·target_type을 붙인다.
     규칙: 수동 프로필(profiles) > 출처 기본값(수동 큐레이션 cat, 지하계 포털=underground) >
@@ -7316,6 +7408,9 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
                     val = ""
             if opt == "memberProfiles":
                 val = _clean_member_profiles(val)
+            if opt in ("bioJa", "bio") and isinstance(val, str):
+                # 2026-12-31 — 1인(솔로) 팀 소개 정규화(アイドルグループ → ソロアイドル). 자동 동기화마다 되돌아가지 않게 생성기에서 막는다.
+                val = solo_idol_bio(val, opt == "bioJa", prof)
             if val not in (None, "", [], {}):
                 row[opt] = val
         # KO 표시용 이름 음역(원본 name·members 는 일본어 그대로 두고 표시 레이어만 추가)
@@ -10510,6 +10605,13 @@ def main(argv=None) -> int:
             # (merge 뒤 공개 산출물 정리와 같은 규칙 — 라이브하우스 월간 페이지 파싱 lineup 은 이 정리를 거치지 않는다.)
             for _e in auto_events:
                 strip_placeholder_lineup(_e)
+                # 2026-12-31 — 출연 형태 접두어('オープニングアクト：BLUE DAYS CLUB' → 'BLUE DAYS CLUB')도 스냅샷에 남기지 않는다.
+                for _k in ("lineup", "lineupJa"):
+                    _lu = _e.get(_k)
+                    if isinstance(_lu, list) and _lu:
+                        _new = [TEAM_NAME_NOTE_FIXES.get(str(x).strip(), x) for x in _lu]
+                        if _new != _lu:
+                            _e[_k] = _new
             last = max([datetime.date.fromisoformat(e["end"]) for e in curated] + [today])
             mm = month_list(today, last)
             auto_doc = {

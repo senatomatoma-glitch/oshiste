@@ -335,7 +335,7 @@ class Round20NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2497)
+        self.assertEqual(len(rows), 2494)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -395,7 +395,7 @@ class Round20CoverageTests(unittest.TestCase):
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("underground"), sum(1 for t in teams if t.get("category") == "underground"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2497)
+        self.assertEqual(len(self.prof_doc["teams"]), 2494)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

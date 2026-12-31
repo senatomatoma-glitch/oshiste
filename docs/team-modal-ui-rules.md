@@ -4,7 +4,7 @@
 팀 모달(`OshisteTeamCard`)을 쓰는 전 팀 공통 규칙이고, 개별 팀·`data/` 를 고치지 않고 공통 파일 한 곳만 고친다.
 
 1. **소개글 줄바꿈** — `.tc-bio` 는 `overflow-wrap: break-word` · `word-break: keep-all`(한국어 어절) · `line-break: strict`, 일본어(`html[data-lang="ja"] .tc-bio`)는 `word-break: auto-phrase` 로 文節 단위에서 끊는다. `アイドルグルー / プ` 같은 단어 중간 깨짐 금지(지원하지 않는 브라우저는 `normal` 폴백).
-2. **1인 팀 소개 문구** — `memberCount === 1` 인데 소개가 `「〇〇は△△を拠点に活動するアイドルグループ。現在1人で活動中。」` 패턴이면 `「〇〇は△△を拠点に活動するソロアイドル。」` 로 정규화한다(KO 는 `「1인 솔로 아이돌」`). `team-card.js` `soloBioText()` 가 표시 시점에 처리하므로 `data/` 는 그대로다.
+2. **1인 팀 소개 문구** — `memberCount === 1` 인데 소개가 `「〇〇は△△を拠点に活動するアイドルグループ。現在1人で活動中。」` 패턴이면 `「〇〇は△△を拠点に活動するソロアイドル。」` 로 정규화한다(KO 는 `「1인 솔로 아이돌」`). `team-card.js` `soloBioText()` 가 표시 시점에 처리한다. **2026-12-31 추가(아이미 QA 파트 B P1)**: 데이터(`data/idol_team_profiles.json` · `data/idol_teams.json`)와 생성기(`sync_idol_stay.solo_idol_bio_ja/ko` · `sync_team_profiles._solo_idol_bio_ja`)에서도 먼저 정규화하므로 표시 결과는 같고, 1인 근거(`現在1人で活動中` · `メンバー1人` · `1人組アイドルグループ`)가 없는 다인조 그룹(bae<3 · CoCoRo学園 · 千愛ももこ)은 건드리지 않는다. 회귀 테스트: `tests/test_oshiste_20261231_solo_meta_fix.py`.
 3. **멤버 그리드 정렬** — `data-count="1"`·`data-count="2"` 인 `.tc-mp-grid` 는 `justify-content: center` 가운데 정렬(칸 너비는 3열과 같은 `calc((100% - 16px) / 3)`), 3명 이상은 기존 `repeat(auto-fill, minmax(94px, 1fr))` 3열 유지. 인원 수는 `renderMemberProfiles()` 가 `data-count` 로 넘긴다.
 4. **메타 행 간격** — `.tc-meta-row` 는 `justify-content: flex-start; gap: 10px`, `.tc-meta-val` 은 `margin: 0`(dd 기본 `margin-inline-start: 40px` 제거), `.tc-meta-key` 는 글자 길이에 맞춘다(과다 `min-width` 제거) → `活動拠点` 과 `東京` 사이 10px.
 

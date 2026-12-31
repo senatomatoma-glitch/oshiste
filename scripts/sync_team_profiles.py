@@ -808,6 +808,25 @@ def _new_bio_rank(result) -> int:
     return _NEW_BIO_RANK.get(_host(result.get("bioJaSource") or ""), 99)
 
 
+# --------------------------------------------------------------------------- 1인(솔로) 팀 소개 정규화
+# 2026-12-31 아이미 QA 파트 B(남은 P1) — members 가 1명(솔로)이고 소개문에 1인 근거(現在1人で活動中·メンバー1人·1人組アイドルグループ)가
+# 있을 때만 「アイドルグループ」 → 「ソロアイドル」(sync_idol_stay.solo_idol_bio_ja 와 같은 규칙 — 재수집 되돌림 방지).
+_SOLO_JA_HINT_RE = re.compile(r"現在1人で活動中|メンバー1人|1人組アイドルグループ")
+
+
+def _solo_idol_bio_ja(text: str) -> str:
+    t = str(text or "")
+    if not t or not _SOLO_JA_HINT_RE.search(t):
+        return t
+    t = t.replace("1人組アイドルグループ", "ソロアイドル")
+    if "現在1人で活動中" in t:
+        t = re.sub(r"現在1人で活動中。?", "", t).replace("アイドルグループ", "ソロアイドル")
+    elif "メンバー1人" in t:
+        t = re.sub(r"メンバー1人。?", "", t)
+        t = re.sub(r"アイドルグループ。?", "ソロアイドル。", t)
+    return t
+
+
 # --------------------------------------------------------------------------- 이미지
 
 def _looks_like_html(b: bytes) -> bool:
@@ -1594,6 +1613,12 @@ class Sync:
             result["members"] = members_out
             result["memberNames"] = [m["name"] for m in members_out]   # 기존 앱 members(문자열 배열) 호환
             result["membersKo"] = [m.get("nameKo") or m["name"] for m in members_out]
+
+        # 6.5) 1인(솔로) 팀 소개 정규화 — 2026-12-31 아이미 QA 파트 B(남은 P1).
+        #      members 가 1명이고 소개문에 1인 근거가 있으면 アイドルグループ → ソロアイドル(다인조 그룹은 건드리지 않는다).
+        #      (step 6 에서 _members 는 pop 됐으므로 result["members"] 리스트로 센다.)
+        if result.get("bioJa") and (len(result.get("members") or []) == 1 or result.get("memberCount") == 1):
+            result["bioJa"] = _solo_idol_bio_ja(result["bioJa"])
 
         # 7) bioKo(사람이 검수한 번역만) — translations.json
         tr = self.translations.get(key) or {}
