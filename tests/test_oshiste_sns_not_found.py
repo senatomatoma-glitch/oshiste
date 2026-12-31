@@ -46,9 +46,9 @@ class SnsNotFoundDataTests(unittest.TestCase):
                          DOC["counts"]["member"]["instagram"] + DOC["counts"]["team"]["instagram"])
         self.assertEqual(DOC["counts"]["total"]["tiktok"],
                          DOC["counts"]["member"]["tiktok"] + DOC["counts"]["team"]["tiktok"])
-        # 2026-12-31 최종본 기준: member IG 168 → 2026-12-31 미유 IG 미수집 발굴 배치로 죽은 링크 14개가 살아있는 새 URL 로 교체돼 154 URL, member TT 128 (96 → statsV2 실측으로 죽은 링크 32개 추가), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
+        # 2026-12-31 최종본 기준: member IG 168 → 2026-12-31 미유 IG 미수집 발굴 배치로 죽은 링크 14개가 살아있는 새 URL 로 교체돼 154 URL, member TT 137 (96 → statsV2 실측 32 추가 → TikTok 2차 시트 +14 −교체 5), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
         self.assertEqual(DOC["counts"]["member"]["instagram"], 154)
-        self.assertEqual(DOC["counts"]["member"]["tiktok"], 128)
+        self.assertEqual(DOC["counts"]["member"]["tiktok"], 137)
         self.assertEqual(DOC["counts"]["team"]["instagram"], 10)
         self.assertEqual(DOC["counts"]["team"]["tiktok"], 34)
 
@@ -95,6 +95,12 @@ class SnsNotFoundDataTests(unittest.TestCase):
         member_idx, team_idx = bsn.repo_link_index(TEAMS, SOCIAL)
         allow_unused = {"instagram.com/kinjuri_gram", "tiktok.com/@nanase_iroha00",
                         "tiktok.com/@yuina_hns"}   # 수집 당시엔 있었지만 현재 레포 링크 없음(마지막은 2026-12-31 보호 팀 멤버 tiktokUrl 제거)
+        # 2026-12-31 TikTok 2차 시트 확인분 — 시트 N열 URL 이 10221(없는 계정)로 확정됐지만 프로필엔 아직 URL 이 없어 그려지지 않는다
+        # (같은 죽은 URL 을 다시 넣지 않도록 기록만 유지 · 西尾希美는 기존 죽은 URL 레코드가 따로 있어 시트 URL 만 추가)
+        allow_unused |= {"tiktok.com/" + h for h in (
+            "@tiktok_yunanan", "@seika0705", "@58maaya58", "@ayapri_lucy", "@nozomi_irine",
+            "@mochi_mochimochi48", "@himababy__", "@kokochan_557", "@rena_hemmi", "@senachannn1",
+            "@kirana1024_1", "@sirocha_s", "@spring__chan", "@kohasudesu")}
         for scope, idx in (("member", member_idx), ("team", team_idx)):
             for plat in ("instagram", "tiktok"):
                 for u in DOC[scope][plat]:

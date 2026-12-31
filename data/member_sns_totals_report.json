@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-31T11:52:47+09:00",
+ "generatedAt": "2026-12-31T14:22:16+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1954496,
- "sha256": "4cbfbfcaec6fcd8bce240ba4bcf529c0475fa9a2f697d1eef13d1503c9f4cbaf",
+ "outBytes": 1972054,
+ "sha256": "b5203b7951810da8011840df82821efb5546b756926cf2635b71dcfaa8b004d9",
  "counts": {
   "members": 6965,
   "x": 6965,
   "instagram": 2967,
-  "tiktok": 2520,
+  "tiktok": 2781,
   "badges": {
    "X": 3574,
-   "X+IG": 871,
-   "X+IG+TT": 2096,
+   "X+IG": 610,
+   "X+IG+TT": 2357,
    "X+TT": 424
   },
   "uncollected": {
    "instagram": 3998,
-   "tiktok": 4445
+   "tiktok": 4184
   }
  },
  "sources": {
@@ -26,7 +26,7 @@
    "generatedAt": "2026-12-31T09:00:00+09:00",
    "checkedAt": "2026-12-30",
    "checkedAtLabel": "2026-12-30 00:06 JST",
-   "members": 6966
+   "members": 6965
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -51,17 +51,17 @@
    }
   },
   "tiktok": {
-   "file": "result_member_tiktok_merged_2026-12-31.json",
+   "file": "result_member_tiktok_merged_2026-12-31_v3.json",
    "status": "final",
-   "total_targets": 2666,
-   "done_terminal": 2666,
+   "total_targets": 2936,
+   "done_terminal": 2936,
    "counts": {
-    "ok": 2537,
-    "not_found": 128,
+    "ok": 2798,
+    "not_found": 137,
     "gated": 1,
-    "total": 2666
+    "total": 2936
    },
-   "updated_at": "2026-12-31T11:28:18+09:00",
+   "updated_at": "2026-12-31T14:22:13+09:00",
    "manualAdds": [
     {
      "handle": "chitose_yoshino",
@@ -168,6 +168,95 @@
      "山内瑞葵 https://www.tiktok.com/@zukky_48?is_from_webapp=1&sender_device=pc → https://www.tiktok.com/@zukky_48"
     ],
     "note": "?is_from_webapp=1&sender_device=pc · ?_t=…&_r=1 · ?lang=ja-JP 제거(idol_team_profiles.json 23팀 32명 · idol_teams.json 32명 · idol_member_sns.json tiktokUrl 32명). 같은 계정 URL 정규화만 — status·팔로워 변동 없음."
+   },
+   "batch3": {
+    "what": "TikTok 2차 미반영 322명 무료 statsV2 실측 → 채택 261명 병합 (가드 2 · gated 1 · not_found 58)",
+    "collectedAt": "2026-12-31 13:47:08~14:00:10 JST (urllib + 일반 브라우저 UA · 1.5~2.0초 sleep 순차 GET · 차단 0 · mismatch 0)",
+    "checkpoint": "scratch-tiktok-batch2-all/batch2_statsv2_checkpoint.json",
+    "ready": "scratch-tiktok-batch2-all/batch2_ready_to_merge.json",
+    "sheet": "https://docs.google.com/spreadsheets/d/1Hin-ZVyjggcwr85Rd_AXesoklvKBz__d9ZwOWpecfkw (TikTok 미수집 탭, 2026-12-31 13:45 JST 스냅샷)",
+    "targets": 322,
+    "accepted": 261,
+    "acceptedByOwner": {
+     "유키": 233,
+     "아이미": 28
+    },
+    "guarded": 2,
+    "gated": 1,
+    "notFound": 58,
+    "notFoundNew": 14,
+    "applied": {
+     "newRecords": 256,
+     "replacedDeadRecords": 5,
+     "deadAdded": 14
+    },
+    "replacedDeadUrls": [
+     {
+      "name": "長友 彩海",
+      "team": "AKB48",
+      "old": "https://www.tiktok.com/@ayami_48",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@ayami_akb48",
+      "followers": 27169
+     },
+     {
+      "name": "中畑里捺",
+      "team": "君と見るそら",
+      "old": "https://www.tiktok.com/@rinacha1210",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@riiina_1210",
+      "followers": 1182
+     },
+     {
+      "name": "森乃ゆめは",
+      "team": "Merry BAD TUNE.",
+      "old": "https://www.tiktok.com/@yumeha1026",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@yumeha_mbt",
+      "followers": 5441
+     },
+     {
+      "name": "小田桐ななさ",
+      "team": "可憐なアイボリー",
+      "old": "https://www.tiktok.com/@kareai_nanasa",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@kareai_nanasa_official",
+      "followers": 36212
+     },
+     {
+      "name": "りた",
+      "team": "ワガママきいて??",
+      "old": "https://www.tiktok.com/@wgmm__rita",
+      "oldStatus": "gated(209002)",
+      "new": "https://www.tiktok.com/@wgmm_rita",
+      "followers": 96
+     }
+    ],
+    "guards": [
+     {
+      "name": "月白りか",
+      "team": "ラフティア",
+      "handle": "tsukishirorika",
+      "tiktok": 263856,
+      "x": 1042,
+      "reason": "tt_ratio_outlier (253.2배 · 기준 50배·10만 이상) → null 유지"
+     },
+     {
+      "name": "稲荷めりぃ",
+      "team": "MofruRock",
+      "handle": "mofrurock_mary_",
+      "tiktok": 1518,
+      "reason": "shared_tiktok_url(중복 X 레코드 2개) → null 유지"
+     }
+    ],
+    "gatedKeepNull": {
+     "name": "鳴音すず",
+     "team": "PSYRO",
+     "handle": "suzu2341",
+     "statusCode": 209002,
+     "note": "계정 존재/제한(gated) — 죽은 링크 아님 → sns_not_found 미등재 · null 유지"
+    },
+    "note": "채택 261 은 전원 기존 배지 X+IG(값 null)였고 가드·K-POP·보호·팀 공식·비율 이상치에 걸린 멤버 0. 새 URL 중 sns_not_found 기존 목록 충돌 0. 교체 5명의 죽은 옛 URL 5개는 sns_not_found 에서 제거."
    }
   }
  },
@@ -396,12 +485,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6966 vs 6966"
+   "detail": "6965 vs 6965"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6966 unique"
+   "detail": "6965 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -431,7 +520,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3575, \"X+IG\": 871, \"X+IG+TT\": 2096, \"X+TT\": 424}"
+   "detail": "{\"X\": 3574, \"X+IG\": 610, \"X+IG+TT\": 2357, \"X+TT\": 424}"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -446,7 +535,7 @@
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "2520 <= 2537"
+   "detail": "2781 <= 2798"
   },
   {
    "name": "guards excluded == 0",
@@ -482,7 +571,7 @@
  "allPass": true,
  "board_samples": {
   "x": {
-   "shown": 6966,
+   "shown": 6965,
    "top": [
     {
      "rank": 1,
@@ -572,7 +661,7 @@
    ]
   },
   "tiktok": {
-   "shown": 2520,
+   "shown": 2781,
    "top": [
     {
      "rank": 1,
@@ -617,7 +706,7 @@
    ]
   },
   "x+instagram": {
-   "shown": 6966,
+   "shown": 6965,
    "top": [
     {
      "rank": 1,
@@ -662,7 +751,7 @@
    ]
   },
   "x+tiktok": {
-   "shown": 6966,
+   "shown": 6965,
    "top": [
     {
      "rank": 1,
@@ -707,7 +796,7 @@
    ]
   },
   "x+instagram+tiktok": {
-   "shown": 6966,
+   "shown": 6965,
    "top": [
     {
      "rank": 1,
@@ -757,6 +846,7 @@
   "tiktok: 2026-12-31 TikTok 1차 수집(시트 544명 검증본) + 세나님 제보 5명 병합 → tiktok 2,026 → 2,392 (+366). 상세 sources.tiktok.batch1 · steeringAdds.",
   "tiktok batch2: O 공란 null 161 + 시트 O 반올림 71 = 232명 라이브 statsV2 실측(2026-12-31 11:15~11:26 JST) → null 128명 정확값 채움 · 반올림 71명 정확값 교체 · null 32명 죽은 링크(10221) · 1명 gated(209002, null 유지). tiktok 2,392 → 2,520, X+IG+TT 1,905 → 2,033, X+IG 994 → 866 (65.71% → 70.13%). 상세 sources.tiktok.batch2.",
   "tiktokUrl 추적 쿼리 정규화 32명(#119718): ?is_from_webapp / sender_device / ?_t&_r / ?lang 제거 — profiles·teams·member_sns tiktokUrl 만 변경(팔로워·status 무변경).",
-  "instagram: 2026-12-31 미유 IG 미수집 발굴 배치 병합 → instagram 2,899→2,967 (+68) · X+IG 994→999 · X+IG+TT 1,905→1,968 · X 3,580→3,575 · X+TT 487→424. 상세 sources.instagram.batch2."
+  "instagram: 2026-12-31 미유 IG 미수집 발굴 배치 병합 → instagram 2,899→2,967 (+68) · X+IG 994→999 · X+IG+TT 1,905→1,968 · X 3,580→3,575 · X+TT 487→424. 상세 sources.instagram.batch2.",
+  "tiktok batch3(2차 시트 322명 statsV2 실측): 채택 261명 병합 → tiktok 2,520→2,781 (+261) · X+IG+TT 2,096→2,357 · X+IG 871→610 (70.64%→79.44%) · 가드 2(月白りか·稲荷めりぃ)·gated 1(鳴音すず) null 유지 · 죽은 링크 58(신규 14) → sns_not_found member.tiktok 128→137 (+14 신규 −5 교체로 살아난 옛 URL). 상세 sources.tiktok.batch3."
  ]
 }

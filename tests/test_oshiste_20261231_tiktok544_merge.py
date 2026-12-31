@@ -55,23 +55,23 @@ class TikTok544MergeTests(unittest.TestCase):
         self.assertEqual(c["members"], 6965)
         self.assertEqual(c["x"], 6965)
         self.assertEqual(c["instagram"], 2967)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2967)
-        self.assertEqual(c["tiktok"], 2520)
-        self.assertEqual(c["badges"], {"X": 3574, "X+IG": 871, "X+IG+TT": 2096, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2520)
+        self.assertEqual(c["tiktok"], 2781)   # 2026-12-31 TikTok 2차 채택 261명(+261)
+        self.assertEqual(c["badges"], {"X": 3574, "X+IG": 610, "X+IG+TT": 2357, "X+TT": 424})
+        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2781)
         self.assertEqual(sum(c["badges"].values()), 6965)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2520)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2781)
         # 모든 tiktok 값은 정수 > 0 또는 null (0 금지)
         for m in self.ms["members"]:
             self.assertTrue(m["tiktok"] is None or (isinstance(m["tiktok"], int) and m["tiktok"] > 0), m["handle"])
 
     def test_x_ig_tiktok_share(self):
-        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% → 70.6% (IG +68 반영)
+        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% → 70.6% → 79.44% (TikTok 2차 261명 반영)
         ig_group = self.ms["counts"]["badges"]["X+IG"] + self.ms["counts"]["badges"]["X+IG+TT"]
         self.assertEqual(ig_group, 2967)
-        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2096)
-        self.assertAlmostEqual(2096 / 2967, 0.7064, places=3)
+        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2357)
+        self.assertAlmostEqual(2357 / 2967, 0.7944, places=3)
         nulls = [a for a in self.ms["members"] if a["badge"] == "X+IG" and a["tiktok"] is None]
-        self.assertEqual(len(nulls), 871)
+        self.assertEqual(len(nulls), 610)
 
     # ---------- 지정 검증 3건 ----------
     def test_miyama_ryo_exact_11949(self):
@@ -139,7 +139,7 @@ class TikTok544MergeTests(unittest.TestCase):
         g = self.byh["psyro_suzu"]   # 鳴音すず (PSYRO) @suzu2341
         self.assertIsNone(g["tiktok"])
         c = self.ms["counts"]
-        self.assertEqual(c["uncollected"]["tiktok"], 4445)
+        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2781)   # 4,445 → 4,184 (TikTok 2차 261명 반영)
         self.assertEqual(self.ms["sources"]["tiktok"]["batch1"]["nullFollowers"], 161)
         b2 = self.ms["sources"]["tiktok"]["batch2"]
         self.assertEqual(b2["targets"], {"null": 161, "round": 71, "total": 232})
@@ -179,7 +179,7 @@ class TikTok544MergeTests(unittest.TestCase):
             u = m.get("tiktokUrl")
             if u:
                 self.assertNotIn(_norm(u), dead, f"{m['handle']} {u}")
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 128)   # 96 + batch2 죽은 링크 32
+        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 137)   # 96 + batch2 32 + 2차 신규 14 − 교체로 살아난 5
         # 교체된 죽은 URL 은 프로필에서 사라지고 목록에서도 빠졌다
         for u in ("https://www.tiktok.com/@itomomo_ka1206", "https://www.tiktok.com/@y_karen1116", "https://www.tiktok.com/@kkk_0201"):
             self.assertNotIn(u, self.nf["member"]["tiktok"])
@@ -190,8 +190,8 @@ class TikTok544MergeTests(unittest.TestCase):
     def test_profiles_and_teams_tiktok_counts(self):
         pc = sum(1 for t in self.prof["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         tc = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
-        self.assertEqual(pc, 2779)   # 2,282 → +497 (빈칸) / 교체 28 은 자리 그대로
-        self.assertGreaterEqual(tc, 2767)   # 2,281 → +486 (idol_teams 는 sync 가 다시 만들 때마다 팀 행이 변동 — 2,767+α)
+        self.assertEqual(pc, 3037)   # 2,779 + 256 신규 빈칸 + 2 중복 표기 행 = 3,037 (교체 5 는 자리 그대로)
+        self.assertGreaterEqual(tc, 3030)   # 2,778 + 248 신규 빈칸 + 10 중복 표기 행 = 3,036 (sync 가 다시 만들 때마다 팀 행이 변동 — 3,036±α)
         # 프로필 URL 이 죽은 흔적(@yuna_hkt48)이나 보호 팀에 새 tiktokUrl 0
         for t in self.prof["teams"]:
             for m in t.get("memberProfiles") or []:
