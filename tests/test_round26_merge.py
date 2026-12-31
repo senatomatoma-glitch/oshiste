@@ -362,7 +362,7 @@ class Round26NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2532)
+        self.assertEqual(len(rows), 2541)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -443,7 +443,7 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3200)
         self.assertGreaterEqual(round(pct, 2), 90.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertEqual(len(self.prof_doc["teams"]), 2532)
+        self.assertEqual(len(self.prof_doc["teams"]), 2541)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
         for alias, canon in ALIASES:
@@ -485,22 +485,22 @@ class Round26CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2532)
+        self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 820)
+        self.assertEqual(len(aimi) - 1, 826)
         # YouTube 확인 팀은 수집 큐에서 빠진다
         self.assertNotIn("狐妃-kiki-", aimi_teams)
         for name in ("姫矢ゆず", "千慄レベリオ", "はづきちーぬめるてぃーぬ", "神楽ひまわり"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 910)
+        self.assertEqual(len(tiktok) - 1, 911)
         self.assertIn("千慄レベリオ", tt_teams)
         self.assertIn("神楽ひまわり", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 965)
+        self.assertEqual(len(ig) - 1, 966)
         self.assertIn("姫矢ゆず", ig_teams)
         self.assertIn("神楽ひまわり", ig_teams)
 

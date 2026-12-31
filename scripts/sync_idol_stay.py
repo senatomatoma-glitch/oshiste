@@ -829,6 +829,18 @@ TEAM_ALIASES.update({
     "姫上ゆず": "姫矢ゆず",
     "千慄リベリオ": "千慄レベリオ",
 })
+# 2026-12-31 라운드27 스캔 — 별칭 high 4건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · MIRROR → Mirror,Mirror — 2027-02-12 ちゅらまちゅりサーキット 공식 라인업 4곳(KAMAITACI 공식 사이트·TicketDive·idolgenba 63조·IDOL Watch 115조) 모두 'Mirror,Mirror' 표기 · eventernote 만 'MIRROR(みらー)' 축약 표기.
+#  · センゼロランカー → ゼンゼロランカー — 2027-01-03 めゆちゃん救魔大作戦♥(新宿club SCIENCE) idolgenba·TuneCore Japan·OshiDoki·アイドルナビ 모두 'ゼンゼロランカー' · eventernote 만 'センゼロランカー' 오기.
+#  · ぼや〜じゅ → ぼや〜ぢゅ — 2027-01-07 アイドル好きで何がわるい(アメリカ村FANJ twice) idolgenba 'ぼや〜ぢゅ' · eventernote 만 'ぼや〜じゅ' 표기 흔들림.
+#  · Lumi Proma → Lumi Prima — 2027-01-09 SCLIVE(アメリカ村 DROP) EVEMO·IDOL Watch 스케줄 'Lumi Prima' · TicketDive·idolgenba 라인업 'Lumi Proma' 오기.
+#  보호 재확인: 4건 모두 기존 정본 프로필(성인 또는 연령 미공개) 별칭 행 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "MIRROR": "Mirror,Mirror",
+    "センゼロランカー": "ゼンゼロランカー",
+    "ぼや〜じゅ": "ぼや〜ぢゅ",
+    "Lumi Proma": "Lumi Prima",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6581,6 +6593,21 @@ ROUND26SCAN_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND26SCAN_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND26SCAN_NON_IDOL_ARTIST})
+# 2026-12-31 라운드27 스캔 — 비아이돌 high 6팀 → artist(전원 blank · 분모만 −6).
+#  ① グラビア·タレント·モデル·俳優·밴드:
+#     百瀬せいな(グラビアアイドル·タレント · 元ひめもすオーケストラ 2026-02-27 최종 라이브 · mewd 인터뷰 2026-05-29 '現在はグラビアを中心に' · 1st写真集『ももせ、いいな。』2026-10-30 · X @momose_seina) ·
+#     葵くみ(元프로야구 치어리더·탤런트 · X @___gumisuki · 2026-12-31 LUV 퇴소·撮影会/バーイベント · 아이돌 그룹 소속 없음 · 경계선) ·
+#     三隅一輝(元BMK 멤버·솔로 歌手 · ORICON NEWS 2000-06-10생 岐阜県 · BMK 2025-01-31 해산 · 2027-01-30 FULL PUSH Vol.46 솔로 출연 · 경계선) ·
+#     T-AR'S DROP(ガールズロックバンド · 전원 여배우 · ORICON 앨범『脚修羅』2026-03-29 · Ratspack Records) ·
+#     たかはら さくら(モデル·배우 · 100スタ撮影会 공식 프로필 1999-04-14생 '普段はお芝居をしています' · 2027-01-07 音喜利 출연 · 경계선) ·
+#     松本みいな(横山みい奈)(グラビアアイドル·タレント · 元Ange☆Reve·元Neo Standard·元EMNee · X @miina_matsumoto/@miina_yokoyama · 경계선).
+#  ② 라운드27 성분: 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 없음(테스트 확인) ·
+#     전원 blank(미커버) → artist 전환 시 분모만 −6 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND27SCAN_NON_IDOL_ARTIST = (
+    "百瀬せいな", "葵くみ", "三隅一輝", "T-AR'S DROP", "たかはら さくら", "松本みいな(横山みい奈)",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND27SCAN_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND27SCAN_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6974,6 +7001,37 @@ ROUND24SCAN_NON_TEAM_JUNK = frozenset({
     "ゲスト：望まひろ・ネムレス・SUPERSTARJULIE",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND24SCAN_NON_TEAM_JUNK
+# 2026-12-31 라운드27 스캔 — 정크 safeRemove 19건 (돌파안 A · 팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지).
+#  · ASH = 2027-02-12 ちゅらまちゅりサーキット eventernote 라인업에서 'LilyS/ash' 가 분할돼 생긴 파생 행(actor 16644). 공식 라인업 4곳 어디에도 'ASH' 단독 액트 없음 · 정본 프로필 LilyS/ash 존재.
+#  · 콜라보·듀오·합성 명의 14건 (단독 팀이 아닌 '이름+이름' 이벤트 한정 명의):
+#     YUTO&KENTO&RYUSEI · Fuuma＋Sho-ta · Shin&Minato · YURÉX(一ノ瀬ゆな+るあん) · haneul (Ayaka＋みれい) · うたた寝シスギタ byりかち・あんず ·
+#     じなんぼ～いずシギハラ · みれい+早乙女ゆめ · めゆ×とわねこコラボステージ · れんてつwithわがなま · 中島桃花+月咲らん · 山之内りら+七海まりな ·
+#     月咲らん+Loveli · 白鳥さき(CoCoRo学園)+Loveli.
+#  · 단독 팀 여부·공식 SNS 불명확 4건: Lumino゜(超FREE BOMBER) · こなん(TOKYO PINK 2027代表会議) · ぬる(なんちゃらフェス) · 校庭カメラギャルゼロ(フュンフ 취소 → ピンチヒッター 校庭カメラギャルツヴァイ).
+#  · 19건 전원 blank idol 행(eventCount 1~2 · 프로필 없음 · 랭킹 팀/멤버명 겹침 0). 세나님 승인 '라운드27 돌파안 A'(97.0% 돌파).
+#  · ★ 초등학생/키즈 보호 3건(MADAMADA · YJC妹組(YJCダンススタジオ) · 奈代るな(TNG撮影会))은 이 목록에 넣지 않는다 — hold 유지(프로필 0 · 빈 팀 행 그대로).
+ROUND27_NON_TEAM_JUNK = frozenset({
+    "ASH",
+    "YUTO&KENTO&RYUSEI",
+    "Fuuma＋Sho-ta",
+    "Lumino゜",
+    "Shin&Minato",
+    "YURÉX(一ノ瀬ゆな+るあん)",
+    "haneul (Ayaka＋みれい)",
+    "うたた寝シスギタ byりかち・あんず",
+    "こなん",
+    "じなんぼ～いずシギハラ",
+    "ぬる",
+    "みれい+早乙女ゆめ",
+    "めゆ×とわねこコラボステージ",
+    "れんてつwithわがなま",
+    "中島桃花+月咲らん",
+    "山之内りら+七海まりな",
+    "月咲らん+Loveli",
+    "校庭カメラギャルゼロ",
+    "白鳥さき(CoCoRo学園)+Loveli",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND27_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.

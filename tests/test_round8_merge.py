@@ -113,9 +113,11 @@ class Round8ComedyDropTests(unittest.TestCase):
             if n == "山田太郎（Pororoca）":
                 # 2026-12-30 라운드20 스캔: Pororoca(록 밴드) 공식 사이트 BIOGRAPHY 드럼 山田太郎 → artist 전환.
                 self.assertEqual(row.get("target_type"), "artist", n)
-            elif n in ("高円寺のHIRO（a.k.a. ぱるてのんず）", "ティグ（ex.サヨナラの最終回／アビルシティ）", "なつき（borderline case）"):
+            elif n in ("高円寺のHIRO（a.k.a. ぱるてのんず）", "ティグ（ex.サヨナラの最終回／アビルシティ）", "なつき（borderline case）", "たかはら さくら"):
                 # 2026-12-31 라운드23 스캔: 『音喜利』(2027-01-07)은 「バンドマン・アイドルによる新春大喜利ライブ」 —
                 #  록밴드 ぱるてのんず·borderline case·IDOL 프로듀서 ティグ 는 비아이돌 high → artist 전환.
+                # 2026-12-31 라운드27 스캔: たかはら さくら 는 100スタ撮影会 공식 모델 프로필(1999-04-14생 '普段はお芝居をしています')의
+                #  모델·배우 → 비아이돌 high → artist 전환(라인업 행은 그대로 유지).
                 self.assertEqual(row.get("target_type"), "artist", n)
                 self.assertEqual(row.get("category"), "artist", n)
             else:
