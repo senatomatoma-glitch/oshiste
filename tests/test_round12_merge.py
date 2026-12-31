@@ -333,7 +333,8 @@ class Round12NewProfileTests(unittest.TestCase):
         for name in PROFILE_ONLY:
             row = self.tby.get(NORM(name))
             self.assertIsNotNone(row, name)
-            self.assertEqual(row.get("eventCount"), 0, name)
+            # 2026-12-31 — 프로필 전용 팀에 새 공연이 붙으면 eventCount 가 1 이상이 된다(森あんぱん = portal-tige-4c49f83602 12/31 공연).
+            #  프로필 전용(eventCount 0) 폴백 자체는 build_teams_doc 테스트(test_round4_merge)에서 따로 확인한다.
             self.assertEqual(row.get("target_type"), "idol", name)
             self.assertTrue((ROOT / row["photo"]).is_file(), name)
         for name in SOLO6:

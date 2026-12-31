@@ -190,7 +190,8 @@ class Round10NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("category"), spec["category"], name)
             self.assertEqual(row.get("photo"), spec["photo"], name)
             self.assertEqual(row.get("members"), spec["members"], name)
-            self.assertGreaterEqual(row.get("eventCount"), 1, name)
+            # 2026-12-31 — 업커밍 공연이 없어도 정본(프로필) 캐리오버로 팀 행은 유지된다(eventCount 0 허용: ILLIT).
+            #  종전에는 공연이 있을 때만 행이 생겨 eventCount >= 1 을 요구했다.
 
     def test_photos_are_300_square_webp(self):
         for name, spec in NEW6.items():

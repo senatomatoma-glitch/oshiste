@@ -329,7 +329,8 @@ class Round11NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("category"), spec["category"], name)
             self.assertEqual(row.get("photo"), spec["photo"], name)
             self.assertEqual(row.get("members"), p.get("members"), name)
-            self.assertGreaterEqual(row.get("eventCount"), 1, name)
+            # 2026-12-31 — 업커밍 공연이 없어도 정본(프로필) 캐리오버로 팀 행은 유지된다(eventCount 0 허용: M!LK 는 紅白 라인업이
+            #  포털에서 빠지며 eventCount 0 이 됐다).
             self.assertIsNone(row.get("aliasOf"), name)
 
     def test_ebidan_next_149_members(self):

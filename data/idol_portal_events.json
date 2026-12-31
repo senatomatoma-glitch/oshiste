@@ -331,9 +331,9 @@
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 24,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 88,
+  "dropped_duplicate": 1,
   "dropped_non_admission": 6,
-  "status": "collected",
+  "status": "cached",
   "cleaned_placeholder": 3,
   "unique_events": 2707,
   "duplicates_removed": 1181,
@@ -342,7 +342,9 @@
    "other"
   ],
   "manual_added": 0,
-  "manual_patched": 4
+  "manual_patched": 0,
+  "age_hours": 1.5,
+  "events_now": 2706
  },
  "events": [
   {
@@ -4842,54 +4844,6 @@
    "eventType": "対バン",
    "alsoFrom": [
     "ticketdive",
-    "idolwatch"
-   ]
-  },
-  {
-   "id": "portal-idol-8175806504",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/844bac6a-4aac-4246-92af-e72abe863523",
-   "artist": "COLORFUL FESTA COUNTDOWN26→27",
-   "tour": "출처: 아이돌 현장",
-   "venue": "梅田 BANGBOO",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 21:30 / START 22:00",
-   "openTime": "21:30",
-   "startTime": "22:00",
-   "timeText": "START 21:30",
-   "lineup": [
-    "雷華",
-    "Serenade",
-    "&youth!",
-    "永遠のセツナ",
-    "MellBell"
-   ],
-   "price": "D代700円",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "colorful festa countdown26→27 梅田 bangboo 雷華 serenade &youth! 永遠のセツナ mellbell",
-   "tourJa": "出典：アイドル現場",
-   "station": "梅田",
-   "eventType": "対バン",
-   "alsoFrom": [
-    "idol_live",
     "idolwatch"
    ]
   },

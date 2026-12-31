@@ -3751,6 +3751,12 @@ DUPLICATE_EVENT_DROP_IDS = (
     # 공식 TicketDive https://ticketdive.com/event/ip0103 (『IDOL♡PARTY』 · NAGOYA JAMMIN' · OPEN 12:30 / START 12:50) 기준으로
     # 제목·회장·가격·출연 17팀을 EVENT_FIELD_PATCHES 로 보강한 수동 보강 행 portal-idol-744ddef877 을 정본으로 유지한다.
     "portal-idol-d7dfe0e74d",
+    # 2026-12-31 자동싱크(11:02)로 TIGET 에서 새로 들어온 COLORFUL FESTA COUNTDOWN 26→27 이 idolgenba 행과 중복 —
+    # 공식 TIGET 530691(주최 カラフルプロモーション · 会場 KuRaGe 心斎橋ライブハウス · 大阪市中央区東心斎橋1丁目13-3 5階 ·
+    # OPEN 21:30 / START 22:00 · 出演 6팀 永遠のセツナ/&youth!/Serenade/MellBell/ろる/雷華ｰRAIKAｰ)이 정본.
+    # idolgenba https://idolgenba.com/events/844bac6a-4aac-4246-92af-e72abe863523 은 같은 공연(같은 주최·시각·라인업)인데
+    # 会場을 '梅田 BANGBOO' 로 잘못 받았다 → portal-idol-8175806504 를 뺀다(portal-tige-c5e020dd9f 유지).
+    "portal-idol-8175806504",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
@@ -6473,6 +6479,11 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("HANA")] = "major"
 #  「아라시는 이제 해체 해버렸는데」 → target_type·category 모두 artist, 랭킹 제외(excludeFromRanking=true · 프로필·팀 행에 함께 기록).
 TEAM_TARGET_OVERRIDES[_norm_name("二宮和也")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("二宮和也")] = "artist"
+# 2026-12-31 자동싱크(見放題東京2027 라인업 · targetType=artist 페스)로 target_type 이 artist 가 된 ルサンチマン —
+#  록 밴드(見放題東京2027 공식 출연진 https://tokyo.mihoudai.jp/artists/ · ポップス/ロック)이면서 같은 팀이 지하아이돌 포털
+#  (大晦日 Nikoん 企画 · 下北沢SHELTER) 라인업에도 있어 category 가 underground 로 남았다 → 정본 규칙(artist 는 underground 불가)대로 artist.
+TEAM_TARGET_OVERRIDES[_norm_name("ルサンチマン")] = "artist"
+TEAM_CATEGORY_OVERRIDES[_norm_name("ルサンチマン")] = "artist"
 # 2026-12-29 유키 #114053 — EBiDAN NEXT(149명)는 STARDUST PROMOTION 소속 研究生(신인·젊은 배우 집단 EBiDAN) → category major 로 정정.
 #  2026-12-29 당시에는 미성년자가 섞여 있을 수 있어 팀 단위로 랭킹·홍보 제외했으나,
 #  2026-12-30 세나님 지시 #114969·#114992 로 기준 변경: 공식 생년월일 확인 후 중학생 이상 멤버는 해제, 초등학생 멤버 개인에만
@@ -6567,6 +6578,26 @@ def _ranking_profile_only_keys() -> frozenset:
 
 
 PROFILE_ONLY_TEAM_KEYS = frozenset(_norm_name(n) for n in PROFILE_ONLY_TEAM_NAMES) | _ranking_profile_only_keys()
+
+
+def _canonical_team_keep_keys(profiles=None) -> frozenset:
+    """이벤트가 롤오버돼도 팀 DB 에 남겨야 할 '정본 팀' 키.
+
+    - 프로필(data/idol_team_profiles.json)이 있는 팀
+    - 분류 오버라이드(TEAM_TARGET_OVERRIDES·TEAM_CATEGORY_OVERRIDES)에 이름이 오른 팀
+    - 수동 별칭(TEAM_ALIASES) 중 정본 프로필이 있는 팀(별칭 행 유지)
+    - 랭킹 팀 중 프로필이 있는 팀 · 고정 프로필 전용 목록(PROFILE_ONLY_TEAM_KEYS)
+    공연 종료·출처 갱신으로 이벤트에서 빠져도, 이미 팀 DB 에 있던 정본 팀은
+    build_teams_doc 의 prev_teams 캐리오버로 eventCount 0 행을 유지한다(진짜 단발 공연 팀은 빠진다).
+    """
+    profs = profiles or {}
+    keys = set(profs)
+    keys |= set(TEAM_TARGET_OVERRIDES) | set(TEAM_CATEGORY_OVERRIDES)
+    for alias, canon in TEAM_ALIASES.items():
+        if _norm_name(canon) in profs:
+            keys.add(_norm_name(alias))
+    keys |= (PROFILE_ONLY_TEAM_KEYS & set(profs))
+    return frozenset(k for k in keys if k)
 
 
 # 추가출연자 안내문('andmore' / 'and more!!' / '…')이 출연진 칸에 섞여 팀명으로 들어온 것 (2026-12-27, T-363).
@@ -7253,7 +7284,7 @@ def solo_idol_bio(text: str, ja: bool, row: dict) -> str:
     return solo_idol_bio_ja(text) if ja else solo_idol_bio_ko(text)
 
 
-def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
+def build_teams_doc(events: list, profiles: dict, now: datetime.datetime, prev_teams: list = None):
     """이벤트 출연진에서 팀 목록을 만들고 성별·구분·장르·target_type을 붙인다.
     규칙: 수동 프로필(profiles) > 출처 기본값(수동 큐레이션 cat, 지하계 포털=underground) >
     이름 키워드(성별·장르) 만 사용한다. 판단 근거가 없으면 null/빈 목록으로 둔다."""
@@ -7315,6 +7346,23 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             continue
         info[ponly] = {"name": prow.get("name") or ponly, "sources": set(), "curated_cats": set(),
                        "events": 0, "target_types": {"idol"}}
+    # 2026-12-31 — 정본 팀 캐리오버(keep-list): 직전 팀 DB(data/idol_teams.json)에 있던 정본 팀
+    #  (프로필·분류 오버라이드·수동 별칭·랭킹/고정 프로필 전용)이 공연 종료·출처 갱신으로 이벤트에서 빠져도
+    #  eventCount 0 팀 행으로 유지한다. 정본 분류가 없는 단발 공연 팀(진짜 롤오버)은 그대로 빠진다.
+    if prev_teams:
+        canon_keep = _canonical_team_keep_keys(profiles)
+        for prow in prev_teams:
+            if not isinstance(prow, dict):
+                continue
+            pname = str(prow.get("name") or "").strip()
+            pkey = _norm_name(pname)
+            if not pkey or pkey in info or pkey not in canon_keep:
+                continue
+            if is_placeholder_team_name(pname) or is_excluded_team_name(pname):
+                continue
+            ptt = str(prow.get("target_type") or "idol").strip().lower()
+            info[pkey] = {"name": pname, "sources": set(), "curated_cats": set(),
+                          "events": 0, "target_types": {ptt} if ptt in TARGET_TYPES else {"idol"}}
     # 2026-12-29 라운드5 — 개인 멤버 행이 팀 DB 분모로 새지 않도록 보수적 자동 별칭 규칙(A~E).
     # 수동 alias_map(TEAM_ALIASES·프로필 aliases)이 항상 최우선이다.
     auto_alias_map, auto_alias_log = _compute_auto_aliases(info, profiles, events, alias_map)
@@ -7365,12 +7413,19 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime):
             genres = _auto_genres(name)
         non_idol = sorted((cur.get("target_types") or set()) - {"idol"})
         default_target = non_idol[0] if non_idol else "idol"
+        target_type = TEAM_TARGET_OVERRIDES.get(key) or prof.get("target_type") or default_target
+        # 정본 가드(2026-12-31) — artist·character 는 '地下' 배지를 붙이지 않는다(test_oshiste_artist_badge).
+        # 페스티벌(targetType=artist) 라인업과 지하 포털 라인업에 함께 나온 팀도 artist 가 붙는 순간 underground 를 해제한다.
+        if target_type == "artist" and category == "underground":
+            category = "artist"
+        elif target_type == "character" and category == "underground":
+            category = None
         row = {
             "name": name,
             "gender": gender,
             "category": category,
             "genres": genres,
-            "target_type": TEAM_TARGET_OVERRIDES.get(key) or prof.get("target_type") or default_target,
+            "target_type": target_type,
             "sources": sorted(cur["sources"]),
             "eventCount": cur["events"],
             "evidence": prof.get("evidence", ""),
@@ -10465,7 +10520,13 @@ def main(argv=None) -> int:
             print("IDOL_LINEUP_NAME_FIX fixed=%d" % lineup_name_fixed)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
-        teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now)
+        # 직전 팀 DB(data/idol_teams.json) — 정본 팀 keep-list 캐리오버에 쓴다(이벤트 롤오버로 정본 팀이 사라지지 않게).
+        try:
+            _prev_teams_doc = load_json(TEAMS_PATH)
+            prev_teams = _prev_teams_doc.get("teams") if isinstance(_prev_teams_doc, dict) else None
+        except Exception:  # noqa: BLE001 - 직전 팀 DB 가 없어도 이벤트만으로 만든다
+            prev_teams = None
+        teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now, prev_teams=prev_teams)
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
 

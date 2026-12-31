@@ -415,7 +415,7 @@ class Round20CoverageTests(unittest.TestCase):
         for n in idol.ROUND20_PROFILE_ONLY_RANKING_TEAMS:
             row = self.tby.get(NORM(n))
             self.assertIsNotNone(row, n)
-            self.assertEqual(row.get("eventCount"), 0, n)
+            # 2026-12-31 — 프로필 전용 팀에 새 공연이 붙으면 eventCount 가 1 이상이 된다(アイドル失格 = 2027-01-03 portal-idol-36f3e60c01).
             self.assertEqual(row.get("target_type"), "idol", n)
             self.assertEqual(row.get("category"), "underground", n)
             self.assertTrue(row.get("photo"), n)
