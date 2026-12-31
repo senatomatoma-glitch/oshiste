@@ -234,6 +234,11 @@ html.tc-open body { overflow: hidden; }
   letter-spacing: -0.01em;
   color: #3F3238;
   overflow-wrap: anywhere;
+  /* 2026-12-31 유키 QA 파트D P2 — 「Croire Grato-クログ / ラ-」 처럼 팀명 단어 중간 줄바꿈 방지.
+     KO 어절 유지(keep-all), JA 는 文節 단위(auto-phrase · 미지원 브라우저는 keep-all 폴백).
+     한 줄을 넘는 긴 이름은 overflow-wrap: anywhere 가 비상 줄바꿈을 맡는다. */
+  word-break: keep-all;
+  line-break: strict;
 }
 .tc-badges {
   display: flex;
@@ -346,6 +351,9 @@ html[data-lang="ja"] .tc-bio {
   font-weight: 600;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  /* 2026-12-31 유키 QA 파트D P2 — 「写真とメ / ンバーのXリンク」 카타카나 중간 줄바꿈 방지 */
+  word-break: keep-all;
+  line-break: strict;
 }
 .tc-privacy-notice::before {
   content: "🔒 ";
@@ -411,6 +419,9 @@ html[data-lang="ja"] .tc-bio {
   font-size: 12px;
   font-weight: 700;
   line-height: 1.45;
+  /* 멤버 이름 칩도 단어 중간에서 끊지 않는다(팀명·멤버 카드와 같은 공통 규칙) */
+  word-break: keep-all;
+  line-break: strict;
 }
 
 /* ── 👥 멤버 사진 그리드 (memberProfiles) ── */
@@ -517,6 +528,9 @@ html[data-lang="ja"] .tc-mp-title {
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  /* 2026-12-31 유키 QA 파트D P2 — 「吉田 綾乃クリステ / ィー」 처럼 멤버명 단어 중간 줄바꿈 방지 */
+  word-break: keep-all;
+  line-break: strict;
 }
 .tc-mp-x {
   display: inline-flex;
@@ -951,6 +965,11 @@ html[data-lang="ja"] .tc-board-btn {
   font-size: 10.5px;
   line-height: 1.5;
   text-align: center;
+  /* 2026-12-31 유키 QA 파트D P2 — 「…確認してくださ / い。」 처럼 마지막 줄 외톨이 방지.
+     text-wrap: balance 로 두 줄 길이를 고르게 나누고, 단어 중간 줄바꿈은 위 공통 규칙과 같다. */
+  text-wrap: balance;
+  word-break: keep-all;
+  line-break: strict;
 }
 
 /* ── 로딩 ── */
@@ -985,6 +1004,13 @@ html[data-lang="ja"] .tc-aux-btn {
   letter-spacing: 0.02em;
 }
 html[data-lang="ja"] .tc-name { line-height: 1.28; }
+/* 2026-12-31 유키 QA 파트D P2 — 일본어 팀명·멤버명·보호 안내문·하단 안내는 文節(단어) 단위에서만 끊는다.
+   「メンバー」 「クログラ」 「クリスティー」 같은 카타카나 단어 중간 줄바꿈 금지 · 미지원 브라우저는 keep-all 폴백. */
+html[data-lang="ja"] .tc-name,
+html[data-lang="ja"] .tc-mp-name,
+html[data-lang="ja"] .tc-member-chip,
+html[data-lang="ja"] .tc-privacy-notice,
+html[data-lang="ja"] .tc-note { word-break: auto-phrase; }
 
 /* ── 🎬 대표곡 미리보기 (공식 MV/라이브 영상) ── */
 .tc-video {

@@ -23,3 +23,22 @@
 - 수집 결과에서 **`status == "not_found"` 로 확정된 URL만** `data/sns_not_found.json` 에 담아 두고(`scripts/build_sns_not_found.py`), `team-card.js` 가 모달을 열 때 lazy fetch 해서 **팀 공식 SNS 아이콘 버튼(`team`: X·Instagram·YouTube·TikTok, `snsLinksFor`·`renderLinks`)과 멤버 카드 개인 SNS 아이콘(`member`: Instagram·TikTok, `memberSnsIconRow`)을 같은 URL 이면 숨긴다**. `failed`·`private`·`pending`·계정 존재가 확인된 gated(209002)·오기 교정으로 살아난 URL 은 목록에 넣지 않는다(아이콘 유지). 멤버 카드 TikTok 아이콘은 흰 바탕에서 사라지던 흰 음표를 진한 검정 `#111111` 음표로 바꾼 `MEMBER_TIKTOK_ICON_SVG` 를 쓴다.
 
 회귀 테스트: `tests/test_oshiste_team_modal_member_sns.cjs` · `tests/test_oshiste_sns_not_found.py`.
+
+## 7. 줄바꿈 공통 규칙 — 팀명 · 멤버명 · 보호 안내문 · 하단 안내 (2026-12-31 유키 QA 파트D P2 · 390px)
+
+유키 QA 파트D P2 3건. 개별 팀명·개별 이름을 하드코딩하지 않고 `assets/team-card.css` 공통 규칙 한 곳으로 막는다.
+
+- **보호 안내문 `.tc-privacy-notice`** — 「小学生メンバーのプライバシー保護のため、写真とメ / ンバーのXリンクは…」처럼
+  카타카나 단어 중간에서 끊기던 것을 `word-break: keep-all; line-break: strict`(KO 어절 유지) +
+  `html[data-lang="ja"]` 에서 `word-break: auto-phrase`(文節 단위 · 미지원 브라우저는 keep-all 폴백)로 정리.
+- **팀명 `.tc-name`** — 「Croire Grato-クログ / ラ-」 → `Croire Grato-` / `クログラ-`
+  (`keep-all` + JA `auto-phrase`, `overflow-wrap: anywhere` 는 한 줄을 넘는 긴 이름의 비상 줄바꿈).
+- **멤버명 `.tc-mp-name` · `.tc-member-chip`** — 「吉田 綾乃クリステ / ィー」 → `吉田` / `綾乃クリスティー`.
+  같은 공통 규칙을 멤버 카드 이름과 멤버 이름 칩에 함께 적용.
+- **하단 안내 `.tc-note`** — 「…確認してくだ / さい。」 「…くださ / い。」 처럼 마지막 줄에 한 글자만 남던 것을
+  `text-wrap: balance`(두 줄 길이를 고르게 분배) + 위 공통 줄바꿈 규칙으로 정리.
+  → `公開公式情報をもとに掲載・最新情報は` / `公式リンクで確認してください。`
+- 캐시 버스터: `assets/team-card.css?v=20261231d` · `assets/team-card.js?v=20261231d`
+  (`idol-stay.html` · `config/idol_stay_template.html` · `ranking.html` 같은 버전).
+
+회귀 테스트: `tests/test_oshiste_qa_partd_p2_20261231.cjs`.

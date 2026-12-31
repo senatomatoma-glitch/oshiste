@@ -89,6 +89,21 @@
       setMeta('meta[property="og:description"]', copy.desc);
       setMeta('meta[name="twitter:description"]', copy.desc);
 
+      // 2026-12-31 유키 QA 파트D P2 — 루트 `/` OG 는 기본 언어 정책대로 정적 KO
+      //  (lang-detect ④ 기본값 ko · canonical / = KO · og:locale ko_KR)를 그대로 둔다.
+      //  ja 로 판별된 경우(?lang=ja · 저장값 · 브라우저 언어)에만 OG 의 locale·이미지를 일본어 카드로 맞춘다.
+      //  JS 를 실행하지 않는 X/Twitterbot 같은 크롤러에는 정적 KO 메타가 보이므로,
+      //  일본어 공유는 기존대로 -ja.html 진입 링크(ranking-ja · osaka-today-ja 등)를 쓰는 게 정본이다.
+      if (lang === "ja") {
+        var jaImgAlt = "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿";
+        setMeta('meta[property="og:locale"]', "ja_JP");
+        setMeta('meta[property="og:locale:alternate"]', "ko_KR");
+        setMeta('meta[property="og:image"]', "https://oshiste.com/assets/og-image-ja.png");
+        setMeta('meta[name="twitter:image"]', "https://oshiste.com/assets/og-image-ja.png");
+        setMeta('meta[property="og:image:alt"]', jaImgAlt);
+        setMeta('meta[name="twitter:image:alt"]', jaImgAlt);
+      }
+
       // P0-2: 리다이렉트해도 쿼리(utm_* · team · event 등)와 해시를 그대로 들고 간다.
       //  기본 언어(ko)에는 lang 쿼리를 붙이지 않는다 — 목적지 idol-stay.html 그대로 보낸다(canonical 은 /).
       var qs = (window.location.search || "").replace(/^\?/, "");

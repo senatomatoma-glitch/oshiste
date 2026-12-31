@@ -164,7 +164,7 @@ class BoardAndTouchTargetTests(unittest.TestCase):
         self.assertTrue(m, "tc-close 44px")
         # 캐시 버스터: css 버전이 템플릿과 페이지에서 같다
         for name in ("config/idol_stay_template.html", "idol-stay.html"):
-            self.assertIn("assets/team-card.css?v=20261231c", read(name), name)
+            self.assertIn("assets/team-card.css?v=20261231d", read(name), name)
 
 
 class JsonLdInLanguageTests(unittest.TestCase):

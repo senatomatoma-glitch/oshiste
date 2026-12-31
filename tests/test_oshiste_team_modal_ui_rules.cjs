@@ -194,15 +194,15 @@ test('CSS ③ 멤버 그리드: 1~2명 data-count 가운데 정렬 · 3명 이�
 
 /* ---------- 정적: 버전 bump · 문서 ---------- */
 
-test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking.html 에서 모두 20261231c 로 같다', () => {
+test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking.html 에서 모두 20261231d 로 같다', () => {
   const files = {
     'idol-stay.html': read('idol-stay.html'),
     'config/idol_stay_template.html': read('config/idol_stay_template.html'),
     'ranking.html': read('ranking.html')
   };
   for (const [name, text] of Object.entries(files)) {
-    assert.ok(text.includes('assets/team-card.css?v=20261231c'), name + ' :: team-card.css?v=20261231c');
-    assert.ok(text.includes('assets/team-card.js?v=20261231c'), name + ' :: team-card.js?v=20261231c');
+    assert.ok(text.includes('assets/team-card.css?v=20261231d'), name + ' :: team-card.css?v=20261231d');
+    assert.ok(text.includes('assets/team-card.js?v=20261231d'), name + ' :: team-card.js?v=20261231d');
     assert.equal(text.includes('team-card.css?v=20261231a'), false, name + ' :: old css version 20261231a gone');
     assert.equal(text.includes('team-card.js?v=20261231a'), false, name + ' :: old js version 20261231a gone');
     assert.equal(text.includes('team-card.css?v=20261230c'), false, name + ' :: old css version gone');
