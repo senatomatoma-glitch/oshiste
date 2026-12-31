@@ -97,6 +97,9 @@ class SnsNotFoundDataTests(unittest.TestCase):
                         "tiktok.com/@yuina_hns"}   # 수집 당시엔 있었지만 현재 레포 링크 없음(마지막은 2026-12-31 보호 팀 멤버 tiktokUrl 제거)
         # 2026-12-31 TikTok 2차 시트 확인분 — 시트 N열 URL 이 10221(없는 계정)로 확정됐지만 프로필엔 아직 URL 이 없어 그려지지 않는다
         # (같은 죽은 URL 을 다시 넣지 않도록 기록만 유지 · 西尾希美는 기존 죽은 URL 레코드가 따로 있어 시트 URL 만 추가)
+        # 2026-12-31 탈퇴·졸업 멤버 10명 정리로 프로필에서 빠진 멤버의 죽은 링크 4건(기록만 유지 · 다시 그리지 않음)
+        allow_unused |= {"instagram.com/lumino_minami", "instagram.com/mi73.lx", "instagram.com/tcc_rin",
+                         "tiktok.com/@harukaecho_yui"}
         allow_unused |= {"tiktok.com/" + h for h in (
             "@tiktok_yunanan", "@seika0705", "@58maaya58", "@ayapri_lucy", "@nozomi_irine",
             "@mochi_mochimochi48", "@himababy__", "@kokochan_557", "@rena_hemmi", "@senachannn1",

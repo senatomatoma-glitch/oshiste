@@ -199,7 +199,7 @@ class CocotteGluesAgeTests(unittest.TestCase):
             self.assertTrue(str(rec.get("photo") or "").startswith("assets/teams/cocotte"))
             self.assertIn("メンバー個人", rec["privacyNotice"]["ja"])
             mps = {m["name"]: m for m in rec["memberProfiles"]}
-            self.assertEqual(sorted(mps), sorted(["あやか", "Ruu", "まなな", "そら"]))
+            self.assertEqual(sorted(mps), sorted(["あやか", "まなな", "そら"]))  # 2026-12-31 탈퇴·졸업 정리로 Ruu 제거(공식 X 2026-06-02 졸업 공지)
             sora = mps["そら"]
             self.assertIs(sora.get("excludeFromRanking"), True)
             self.assertIs(sora.get("excludeFromPromotion"), True)
@@ -214,7 +214,7 @@ class CocotteGluesAgeTests(unittest.TestCase):
         self.assertNotIn("sora201407", {m["handle"] for m in mf["members"]})
         team = next(t for t in mf["teams"] if t["name"] == "Cocotte")
         self.assertTrue(team["partial"])
-        self.assertEqual(team["countedMembers"], 3)
+        self.assertEqual(team["countedMembers"], 2)  # 2026-12-31 Ruu 제거 → あやか·まなな 2명(そら 보호 제외)
         self.assertNotIn("sora201407", json.dumps(team, ensure_ascii=False))
         ms = _load("data/idol_member_sns.json")
         self.assertNotIn("sora201407", {m["handle"] for m in ms["members"]})
@@ -248,11 +248,11 @@ class KpiRegressionTests(unittest.TestCase):
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2885)
+        self.assertEqual(ms["counts"]["tiktok"], 2879)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 2967)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.95)
+        self.assertEqual(len(xig), 2963)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
         pby = {t["name"]: t for t in _load("data/idol_team_profiles.json")["teams"]}
         for kids in ("MADAMADA", "YJC妹組", "奈代るな"):
             self.assertNotIn(kids, pby, kids)

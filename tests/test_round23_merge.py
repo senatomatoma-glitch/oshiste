@@ -426,11 +426,11 @@ class Round23CoverageTests(unittest.TestCase):
         self.assertLessEqual(blank, 300)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6964)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["members"], 6954)  # 2026-12-31 보호 팀·멤버 30명 제외
         self.assertEqual(self.mf["counts"]["teams"], 1385)  # 2026-12-31 보호 5팀 제외
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8113)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6410,
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8103)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8103)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6400,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
 
     def test_protected_items_preserved(self):

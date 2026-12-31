@@ -374,14 +374,14 @@ class Round25CoverageTests(unittest.TestCase):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8103)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6964)
+        self.assertEqual(self.mf["counts"]["members"], 6954)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7065)
+        self.assertEqual(self.mf["counts"]["collected"], 7055)
         self.assertEqual(self.mf["counts"]["partialTeams"], 164)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1221)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7065 / 8113.0, 4), places=4)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7055 / 8103.0, 4), places=4)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))

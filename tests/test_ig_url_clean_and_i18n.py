@@ -11,7 +11,7 @@
   `sync_team_profiles.clean_social_url("instagram", …)`.
 - ② KO/JA 번역: QA 지적 유형(가격 94 · 역명 48 · 회장명 19 · 인명 2 · 제목 90 · 공통 UI 4)을
   `scripts/idol_ja_ko.py` PHRASE_KO와 생성기 라벨에서 규칙/매핑으로 교정.
-- 절대 지키는 회귀선: 아이돌 커버리지 97.17%(3,435/3,535) · TikTok 2,885(82.95%) ·
+- 절대 지키는 회귀선: 아이돌 커버리지 97.17%(3,435/3,535) · TikTok 2,885(82.99%) ·
   자정 넘김 공연 유지 · 키즈 3팀 hold(프로필 0) · 금지 출처 idol-report.com 0.
 
 표준 라이브러리만 쓴다(네트워크 없음).
@@ -176,7 +176,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3180)
+        self.assertEqual(len(rows), 3174)
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +187,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3180)
+        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3174)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):
@@ -283,14 +283,14 @@ class KpiNoRegressionTests(unittest.TestCase):
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
         self.assertEqual(len(prof), 2541)
 
-    def test_tiktok_2885_82_95(self):
+    def test_tiktok_2879_82_95(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2885)
-        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2885)
+        self.assertEqual(ms["counts"]["tiktok"], 2879)
+        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2879)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 2967)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.95)
+        self.assertEqual(len(xig), 2963)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
 
     def test_overnight_events_kept(self):
         pl = _load("data/idol_planner_events.json")

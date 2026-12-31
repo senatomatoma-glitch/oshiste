@@ -186,7 +186,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 826)
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 968)
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 911)
-        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3180)
+        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3174)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
         self.assertEqual(len(hit), 1)
@@ -197,12 +197,12 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8113)
+        self.assertEqual(total_mp, 8103)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7065 / 8113.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7065)
-        self.assertEqual(self.mf["counts"]["members"], 6964)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7055 / 8103.0, 4))
+        self.assertEqual(self.mf["coverage"]["collected"], 7055)
+        self.assertEqual(self.mf["counts"]["members"], 6954)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["counts"]["partialTeams"], 164)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1221)
@@ -221,10 +221,10 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(len(idol_teams) - len(covered), 91)
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 2885)
+        self.assertEqual(self.ms["counts"]["tiktok"], 2879)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.95)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
         # 키즈 3팀 프로필 0건 · 빈 팀 행 그대로
         for k in KIDS:
             self.assertNotIn(NORM(k), self.pby, k)

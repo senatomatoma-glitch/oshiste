@@ -280,13 +280,13 @@ test('team-card.js/css: 출연 칩 구분 순위 배지 클래스·API 와 자�
 
 /* ---------- 배지 포맷 · 정렬 (실데이터) ---------- */
 
-test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순 Falench.(지하 #156)→ネコプラpixx.(지하 #256)→SUPER JYAPON(지하 #660) 로 정렬되고 배지가 붙는다', async () => {
+test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순 Falench.(지하 #156)→ネコプラpixx.(지하 #256)→SUPER JYAPON(지하 #659) 로 정렬되고 배지가 붙는다', async () => {
   const f = foldTeam('Falench.');
   const n = foldTeam('ネコプラpixx.');
   const s = foldTeam('SUPER JYAPON');
   assert.equal(f.tierRank, 156); assert.equal(f.rank, 208);
   assert.equal(n.tierRank, 256); assert.equal(n.rank, 313);
-  assert.equal(s.tierRank, 660); assert.equal(s.rank, 719);
+  assert.equal(s.tierRank, 659); assert.equal(s.rank, 718);
   assert.ok(f.followersSum > n.followersSum && n.followersSum > s.followersSum, 'followersSum descending');
 
   const { api, body, fetchCalls } = loadApi('ko');
@@ -301,7 +301,7 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   const expect = {
     'Falench.': { text: '지하 #156', tr: '156', rank: String(f.rank), sum: String(f.followersSum) },
     'ネコプラpixx.': { text: '지하 #256', tr: '256', rank: String(n.rank), sum: String(n.followersSum) },
-    'SUPER JYAPON': { text: '지하 #660', tr: '660', rank: String(s.rank), sum: String(s.followersSum) }
+    'SUPER JYAPON': { text: '지하 #659', tr: '659', rank: String(s.rank), sum: String(s.followersSum) }
   };
   for (const [name, ex] of Object.entries(expect)) {
     const chip = c.byName[name];
@@ -333,7 +333,7 @@ test('JA: 地下 #156 / メジャー #12 표기 — data-lang=ja 로 불러오�
 
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #156');
   assert.equal(byClass(c.byName['ネコプラpixx.'], 'chip-rank-badge')[0].textContent, '地下 #256');
-  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #660');
+  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #659');
   const major = byClass(c.byName['=LOVE'], 'chip-rank-badge')[0];
   assert.equal(major.textContent, 'メジャー #1');
   assert.ok(major.classList.contains('is-major'), 'major style');

@@ -53,14 +53,14 @@ class IG66MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6964)
-        self.assertEqual(c["x"], 6964)
-        self.assertEqual(c["instagram"], 2967)
-        self.assertEqual(c["tiktok"], 2885)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3573, "X+IG": 506, "X+IG+TT": 2461, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["instagram"], 6964 - 2967)
-        self.assertEqual(sum(c["badges"].values()), 6964)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2967)
+        self.assertEqual(c["members"], 6954)
+        self.assertEqual(c["x"], 6954)
+        self.assertEqual(c["instagram"], 2963)
+        self.assertEqual(c["tiktok"], 2879)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
+        self.assertEqual(c["badges"], {"X": 3571, "X+IG": 504, "X+IG+TT": 2459, "X+TT": 420})
+        self.assertEqual(c["uncollected"]["instagram"], 6954 - 2963)
+        self.assertEqual(sum(c["badges"].values()), 6954)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2963)
         for m in self.ms["members"]:
             self.assertTrue(m["instagram"] is None or (isinstance(m["instagram"], int) and m["instagram"] > 0), m["handle"])
 
@@ -81,7 +81,7 @@ class IG66MergeTests(unittest.TestCase):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["out"], "data/idol_member_sns.json")
-        self.assertEqual(self.rep["counts"]["instagram"], 2967)
+        self.assertEqual(self.rep["counts"]["instagram"], 2963)
 
     # ---------- 신규 IG 대표 표본 ----------
     def test_new_ig_samples(self):
@@ -146,15 +146,19 @@ class IG66MergeTests(unittest.TestCase):
 
     def test_minor_audit_not_locked(self):
         # 미성년 의심 13명은 전원 중학생 이상/성인/미확인 → 보호 플래그 잠금 없음 (12-30 #114969 기준)
-        for team, name in (("ハルカエコー", "芦名ゆい"), ("HAPPY CREATORS", "松本せりな"), ("リリシック学園", "大浜唯奈"),
+        for team, name in (("HAPPY CREATORS", "松本せりな"), ("リリシック学園", "大浜唯奈"),
                            ("福を架ける少女", "葵井愛茉莉"), ("君と見るそら", "黒氏萌楓"), ("めろばぐ", "臼井三葉"),
                            ("ぼや〜ぢゅ", "花橋もも"), ("ひなてん！", "花瀬みくる"), ("Morpho", "白雪恋"),
                            ("Shibu3 project", "北澤世理"), ("Shibu3 project", "夏瀬ひまり"),
-                           ("向日葵プリンセス", "今田美南"), ("ug/y", "ちゃお・ちゃおちゃお")):
+                           ("ug/y", "ちゃお・ちゃおちゃお")):
+            # 2026-12-31 탈퇴·졸업 정리로 芦名ゆい(ハルカエコー·2026-11-02 脱退)·今田美南(向日葵プリンセス·2026-03-15 卒業)는 프로필에서 제거됨 → 아래에서 부재 확인
+            pass
             mp = self._pt(team, name)
             self.assertIsNotNone(mp, (team, name))
             self.assertNotEqual(mp.get("excludeFromRanking"), True, (team, name))
             self.assertNotEqual(mp.get("excludeFromPromotion"), True, (team, name))
+        for team, name in (("ハルカエコー", "芦名ゆい"), ("向日葵プリンセス", "今田美南")):
+            self.assertIsNone(self._pt(team, name), (team, name))  # 2026-12-31 탈퇴·졸업 정리로 제거
 
     # ---------- sns_not_found ----------
     def test_sns_not_found_ig_removed(self):

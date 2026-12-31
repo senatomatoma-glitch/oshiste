@@ -1,32 +1,32 @@
 {
- "generatedAt": "2026-12-31T21:10:00+09:00",
+ "generatedAt": "2026-12-31T21:37:51+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1981175,
- "sha256": "590078ff333c53f05f49b52b6a752204d528dae0f75c8db8e8f3f06f25c3b39d",
+ "outBytes": 1978259,
+ "sha256": "4de58c81b0700884bacabfb130b0b62331f992ba81204b5adaaf48131149e9ef",
  "counts": {
-  "members": 6964,
-  "x": 6964,
-  "instagram": 2967,
-  "tiktok": 2885,
+  "members": 6954,
+  "x": 6954,
+  "instagram": 2963,
+  "tiktok": 2879,
   "badges": {
-   "X": 3573,
-   "X+IG": 506,
-   "X+IG+TT": 2461,
-   "X+TT": 424
+   "X": 3571,
+   "X+IG": 504,
+   "X+IG+TT": 2459,
+   "X+TT": 420
   },
   "uncollected": {
-   "instagram": 3997,
-   "tiktok": 4079
+   "instagram": 3991,
+   "tiktok": 4075
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2026-12-31T21:10:00+09:00",
+   "generatedAt": "2026-12-31T21:37:51+09:00",
    "checkedAt": "2026-12-30",
    "checkedAtLabel": "2026-12-30 00:06 JST",
-   "members": 6964
+   "members": 6954
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -589,12 +589,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6964 vs 6964"
+   "detail": "6954 vs 6954"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6964 unique"
+   "detail": "6954 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -624,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3573, \"X+IG\": 506, \"X+IG+TT\": 2461, \"X+TT\": 424}"
+   "detail": "6954 == 6954"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -634,7 +634,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": ""
+   "detail": "2963 + 3991 == 6954"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -952,6 +952,7 @@
   "tiktokUrl 추적 쿼리 정규화 32명(#119718): ?is_from_webapp / sender_device / ?_t&_r / ?lang 제거 — profiles·teams·member_sns tiktokUrl 만 변경(팔로워·status 무변경).",
   "instagram: 2026-12-31 미유 IG 미수집 발굴 배치 병합 → instagram 2,899→2,967 (+68) · X+IG 994→999 · X+IG+TT 1,905→1,968 · X 3,580→3,575 · X+TT 487→424. 상세 sources.instagram.batch2.",
   "tiktok batch3(2차 시트 322명 statsV2 실측): 채택 261명 병합 → tiktok 2,520→2,781 (+261) · X+IG+TT 2,096→2,357 · X+IG 871→610 (70.64%→79.44%) · 가드 2(月白りか·稲荷めりぃ)·gated 1(鳴音すず) null 유지 · 죽은 링크 58(신규 14) → sns_not_found member.tiktok 128→137 (+14 신규 −5 교체로 살아난 옛 URL). 상세 sources.tiktok.batch3.",
-  "tiktok batch4(TikTok 3차·유키 2차 추가분 104명 statsV2 실측): 채택 104명 병합 → tiktok 2,781→2,885 (+104) · X+IG+TT 2,357→2,461 · X+IG 610→506 (79.44%→82.95%) · 가드 0 · gated 1(鳴音すず) null 유지 · 신규 not_found 0 · 교체로 살아난 옛 죽은 URL 9개 제거 → sns_not_found member.tiktok 137→128. 상세 sources.tiktok.batch4."
+  "tiktok batch4(TikTok 3차·유키 2차 추가분 104명 statsV2 실측): 채택 104명 병합 → tiktok 2,781→2,885 (+104) · X+IG+TT 2,357→2,461 · X+IG 610→506 (79.44%→82.95%) · 가드 0 · gated 1(鳴音すず) null 유지 · 신규 not_found 0 · 교체로 살아난 옛 죽은 URL 9개 제거 → sns_not_found member.tiktok 137→128. 상세 sources.tiktok.batch4.",
+  "2026-12-31 탈퇴·졸업 멤버 10명 정리(Red Radiance 恋水凛 · Cocotte Ruu · ハルカエコー 芦名ゆい·神凪みふゆ·常盤うた · 向日葵プリンセス 今田美南·吉水真央·葉山なつみ · るみのん° 皇美南·日南あいり): members 6,964→6,954 · x 6,964→6,954 · instagram 2,967→2,963 · tiktok 2,885→2,879 · badges X 3,573→3,571 · X+IG 506→504 · X+IG+TT 2,461→2,459 · X+TT 424→420 (실제 제거 10명분: IG 보유 4명·TT 보유 6명). rank 재매핑 = 새 X 랭킹 순."
  ]
 }
