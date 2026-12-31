@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-31T21:38:56+09:00",
+ "updatedAt": "2026-12-31T22:29:28+09:00",
  "entries": {
   "https://t-dv.com/YUGISAI_1225": {
    "fetchedAt": "2026-12-25T20:26:06+09:00",
@@ -2122,7 +2122,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/countdown_alpha2026_2027": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-07",
    "saleStartEarliest": "2026-12-07T22:00+09:00",
    "saleEnd": "2026-12-31T22:00+09:00",
@@ -2134,7 +2134,7 @@
      "start": "2026-12-07T22:00+09:00",
      "end": "2026-12-31T22:00+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "QLTuM1UHly14wNi5p1Sh"
@@ -2161,17 +2161,17 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/2026_2027cd": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-02",
    "saleStartEarliest": "2026-12-02T20:00+09:00",
-   "saleEnd": "2026-12-30T23:59+09:00",
+   "saleEnd": "2026-12-31T23:59+09:00",
    "ticketSales": [
     {
      "labelJa": "一般販売",
      "labelKo": "일반 판매",
      "kind": "first",
      "start": "2026-12-02T20:00+09:00",
-     "end": "2026-12-30T23:59+09:00",
+     "end": "2026-12-31T23:59+09:00",
      "status": "",
      "receptionStatus": "applied",
      "receptionType": "first",
@@ -2200,7 +2200,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/THELORDsSUPPER2026LASTLIVE1231": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-11",
    "saleStartEarliest": "2026-12-04T22:00+09:00",
    "saleEnd": "2026-12-31T10:45+09:00",
@@ -2238,7 +2238,7 @@
      "start": "2026-12-11T22:00+09:00",
      "end": "2026-12-31T10:45+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "KzYZE8mhCYFIy5etImFR"
@@ -7286,7 +7286,7 @@
    "error": "HTTPError"
   },
   "https://ticketdive.com/event/MugenKon": {
-   "fetchedAt": "2026-12-31T21:38:56+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "",
    "saleStartEarliest": "",
    "saleEnd": "",
@@ -18312,24 +18312,11 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/ynhtbankan1231": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-20",
    "saleStartEarliest": "2026-12-20T22:00+09:00",
-   "saleEnd": "2026-12-31T20:30+09:00",
+   "saleEnd": "2026-12-31T22:30+09:00",
    "ticketSales": [
-    {
-     "labelJa": "一般チケット",
-     "labelKo": "일반 티켓",
-     "kind": "first",
-     "start": "2026-12-20T22:00+09:00",
-     "end": "2026-12-31T20:30+09:00",
-     "status": "",
-     "receptionStatus": "applied",
-     "receptionType": "first",
-     "stageIds": [
-      "lNITiQi9rUk3dSzpmeer"
-     ]
-    },
     {
      "labelJa": "福袋付チケット(ヨノハテ用)",
      "labelKo": "후쿠부쿠로츠키티켓 (요노하테요)",
@@ -18337,7 +18324,20 @@
      "start": "2026-12-20T22:00+09:00",
      "end": "2026-12-31T20:30+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
+     "receptionType": "first",
+     "stageIds": [
+      "lNITiQi9rUk3dSzpmeer"
+     ]
+    },
+    {
+     "labelJa": "一般チケット",
+     "labelKo": "일반 티켓",
+     "kind": "first",
+     "start": "2026-12-20T22:00+09:00",
+     "end": "2026-12-31T22:30+09:00",
+     "status": "",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "lNITiQi9rUk3dSzpmeer"
@@ -18364,7 +18364,7 @@
    "goodsPrices": []
   },
   "https://t-dv.com/newageweekendfinal2026": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-11",
    "saleStartEarliest": "2026-12-11T22:00+09:00",
    "saleEnd": "2026-12-31T11:30+09:00",
@@ -18389,7 +18389,7 @@
      "start": "2026-12-17T22:00+09:00",
      "end": "2026-12-31T11:30+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "k0XNoAOT1maT6nUoBD70"
@@ -18416,19 +18416,19 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/WpWwUDftbtGmnL": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-02",
    "saleStartEarliest": "2026-12-02T21:00+09:00",
-   "saleEnd": "2026-12-30T23:59+09:00",
+   "saleEnd": "2026-12-31T16:00+09:00",
    "ticketSales": [
     {
      "labelJa": "一般販売",
      "labelKo": "일반 판매",
      "kind": "first",
      "start": "2026-12-02T21:00+09:00",
-     "end": "2026-12-30T23:59+09:00",
+     "end": "2026-12-31T16:00+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "va9GX1aoFScCn3lqz7pr"
@@ -18455,7 +18455,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/A-ONEs_CDL_2026-2027": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-10",
    "saleStartEarliest": "2026-12-10T20:00+09:00",
    "saleEnd": "2026-12-31T23:45+09:00",
@@ -18494,7 +18494,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/1231_AJ_oomisoka": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-07",
    "saleStartEarliest": "2026-11-29T18:00+09:00",
    "saleEnd": "2026-12-30T23:59+09:00",
@@ -18532,7 +18532,7 @@
      "start": "2026-12-07T20:00+09:00",
      "end": "2026-12-30T23:59+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "MHxhc7V8BHzzdKu0llma"
@@ -18545,7 +18545,7 @@
      "start": "2026-12-07T20:00+09:00",
      "end": "2026-12-30T23:59+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "jS4ajXOFNue4wBwP8dQw"
@@ -18580,7 +18580,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/nico_202612312": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-14",
    "saleStartEarliest": "2026-12-14T20:00+09:00",
    "saleEnd": "2026-12-31T17:45+09:00",
@@ -18592,7 +18592,7 @@
      "start": "2026-12-14T20:00+09:00",
      "end": "2026-12-31T17:45+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "feptICShYr9RbFRkhWA7"
@@ -18625,7 +18625,7 @@
    ]
   },
   "https://ticketdive.com/event/1231_galaxy": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-26",
    "saleStartEarliest": "2026-12-26T22:00+09:00",
    "saleEnd": "2026-12-31T14:00+09:00",
@@ -18637,7 +18637,7 @@
      "start": "2026-12-26T22:00+09:00",
      "end": "2026-12-31T14:00+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "mVsvp6Yh52rA4apmPMFt"
@@ -18664,7 +18664,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/buzzer_1231_2": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-11",
    "saleStartEarliest": "2026-12-01T21:00+09:00",
    "saleEnd": "2026-12-30T23:59+09:00",
@@ -18689,7 +18689,7 @@
      "start": "2026-12-11T21:15+09:00",
      "end": "2026-12-30T23:59+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "Wa5qOtEIiX9fHfNhVyaw"
@@ -18716,7 +18716,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/toypla-countdown2026-2027": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-26",
    "saleStartEarliest": "2026-12-26T22:00+09:00",
    "saleEnd": "2026-12-31T22:30+09:00",
@@ -18728,7 +18728,7 @@
      "start": "2026-12-26T22:00+09:00",
      "end": "2026-12-31T22:30+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "MkIAANzTOLiUlV01vB04"
@@ -18755,7 +18755,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/nijihiko26_27": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-11-14",
    "saleStartEarliest": "2026-11-14T22:00+09:00",
    "saleEnd": "2026-12-30T23:59+09:00",
@@ -18767,7 +18767,7 @@
      "start": "2026-11-14T22:00+09:00",
      "end": "2026-12-30T23:59+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "kiZGFto7otytOy5VkFoK"
@@ -18794,7 +18794,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/WKVnkoHKcvhlLU9VEj1v": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-22",
    "saleStartEarliest": "2026-12-22T22:30+09:00",
    "saleEnd": "2026-12-31T23:59+09:00",
@@ -18833,7 +18833,7 @@
    "goodsPrices": []
   },
   "https://ticketdive.com/event/countdownkinopo2627": {
-   "fetchedAt": "2026-12-30T22:27:53+09:00",
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
    "saleStart": "2026-12-24",
    "saleStartEarliest": "2026-12-17T20:30+09:00",
    "saleEnd": "2026-12-30T23:59+09:00",
@@ -18858,7 +18858,7 @@
      "start": "2026-12-24T21:00+09:00",
      "end": "2026-12-30T23:59+09:00",
      "status": "",
-     "receptionStatus": "applied",
+     "receptionStatus": "closed",
      "receptionType": "first",
      "stageIds": [
       "0gMbTV0XVaMn6ON1z66o"
@@ -59351,6 +59351,214 @@
    "walkInNoteJa": "",
    "walkInNoteKo": "",
    "price": "¥15,000",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/Kastella_3rd_0117": {
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
+   "saleStart": "2027-01-07",
+   "saleStartEarliest": "2026-12-31T22:30+09:00",
+   "saleEnd": "2027-01-17T14:30+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-31T22:30+09:00",
+     "end": "2027-01-06T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "WAE3KEbmVJoOE1aX4YOz"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-07T22:30+09:00",
+     "end": "2027-01-17T14:30+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "WAE3KEbmVJoOE1aX4YOz"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "WAE3KEbmVJoOE1aX4YOz",
+     "date": "2027-01-17",
+     "name": "SHIBUYA RING",
+     "open": "2027-01-17T05:10:00.000Z",
+     "start": "2027-01-17T05:30:00.000Z",
+     "venue": "SHIBUYA RING"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/Kastella_2nd_0117": {
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
+   "saleStart": "2027-01-07",
+   "saleStartEarliest": "2026-12-31T22:30+09:00",
+   "saleEnd": "2027-01-17T19:30+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-31T22:30+09:00",
+     "end": "2027-01-06T23:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "iLDCQDUfzV23Oh4OHYs7"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-07T22:30+09:00",
+     "end": "2027-01-17T19:30+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "iLDCQDUfzV23Oh4OHYs7"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "iLDCQDUfzV23Oh4OHYs7",
+     "date": "2027-01-17",
+     "name": "SHIBUYA RING",
+     "open": "2027-01-17T10:10:00.000Z",
+     "start": "2027-01-17T10:30:00.000Z",
+     "venue": "SHIBUYA RING"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/tengoku01": {
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
+   "saleStart": "2027-01-02",
+   "saleStartEarliest": "2026-12-31T22:00+09:00",
+   "saleEnd": "2027-01-21T18:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-31T22:00+09:00",
+     "end": "2027-01-02T17:59+09:00",
+     "status": "",
+     "receptionStatus": "applied",
+     "receptionType": "lottery",
+     "stageIds": [
+      "FN5FwqeXPhKPOVmkEl6L"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-02T19:00+09:00",
+     "end": "2027-01-21T18:00+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "FN5FwqeXPhKPOVmkEl6L"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "FN5FwqeXPhKPOVmkEl6L",
+     "date": "2027-01-21",
+     "name": "アメリカ村 FANJ twice",
+     "open": "2027-01-21T08:40:00.000Z",
+     "start": "2027-01-21T09:00:00.000Z",
+     "venue": "アメリカ村 FANJ twice"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "unknown",
+   "walkInNoteJa": "",
+   "walkInNoteKo": "",
+   "price": "¥1,000〜",
+   "priceAware": true,
+   "goodsPrices": []
+  },
+  "https://ticketdive.com/event/NounaiPastel-20270124": {
+   "fetchedAt": "2026-12-31T22:29:28+09:00",
+   "saleStart": "2027-01-01",
+   "saleStartEarliest": "2027-01-01T22:00+09:00",
+   "saleEnd": "2027-01-24T15:00+09:00",
+   "ticketSales": [
+    {
+     "labelJa": "カメラ席",
+     "labelKo": "카메라석",
+     "kind": "first",
+     "start": "2027-01-01T22:00+09:00",
+     "end": "2027-01-24T15:00+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "ethOcy5ieEuCTDi1N6t8"
+     ]
+    },
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2027-01-01T22:00+09:00",
+     "end": "2027-01-24T15:00+09:00",
+     "status": "",
+     "receptionStatus": "coming",
+     "receptionType": "first",
+     "stageIds": [
+      "ethOcy5ieEuCTDi1N6t8"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "id": "ethOcy5ieEuCTDi1N6t8",
+     "date": "2027-01-24",
+     "name": "梅田amHALL",
+     "open": "2027-01-24T08:20:00.000Z",
+     "start": "2027-01-24T09:00:00.000Z",
+     "venue": "梅田amHALL"
+    }
+   ],
+   "stageAware": true,
+   "receptionAware": true,
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥2,000",
+   "walkInNoteKo": "당일권 ¥2,000",
+   "price": "¥1,500〜",
    "priceAware": true,
    "goodsPrices": []
   }

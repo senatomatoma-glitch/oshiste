@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T20:38:18+09:00",
+ "generatedAt": "2026-12-31T22:29:28+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -142,21 +142,23 @@
  },
  "report": {
   "months": 5,
-  "pages_ok": 104,
-  "pages_failed": 0,
+  "pages_ok": 103,
+  "pages_failed": 1,
   "pages_missing": 2,
-  "entries": 910,
-  "kept": 341,
+  "entries": 913,
+  "kept": 344,
   "dropped_past": 536,
   "dropped_curated": 3,
   "dropped_same": 12,
   "dropped_non_idol_band": 31,
-  "detail_cached": 145,
-  "detail_fetched": 12,
+  "detail_cached": 149,
+  "detail_fetched": 9,
   "detail_failed": 0,
   "keyword_filtered": 391,
   "skipped": [],
-  "errors": []
+  "errors": [
+   "marz 2027-04 URLError"
+  ]
  },
  "events": [
   {
@@ -737,23 +739,23 @@
    "ticketSaleStart": "2026-12-20",
    "ticketSales": [
     {
-     "labelJa": "一般チケット",
-     "labelKo": "일반 티켓",
-     "kind": "first",
-     "start": "2026-12-20T22:00+09:00",
-     "end": "2026-12-31T20:30+09:00",
-     "status": ""
-    },
-    {
      "labelJa": "福袋付チケット(ヨノハテ用)",
      "labelKo": "후쿠부쿠로츠키티켓 (요노하테요)",
      "kind": "first",
      "start": "2026-12-20T22:00+09:00",
      "end": "2026-12-31T20:30+09:00",
-     "status": ""
+     "status": "closed"
+    },
+    {
+     "labelJa": "一般チケット",
+     "labelKo": "일반 티켓",
+     "kind": "first",
+     "start": "2026-12-20T22:00+09:00",
+     "end": "2026-12-31T22:30+09:00",
+     "status": "closed"
     }
    ],
-   "saleEnd": "2026-12-31T20:30+09:00",
+   "saleEnd": "2026-12-31T22:30+09:00",
    "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
@@ -974,7 +976,7 @@
      "kind": "first",
      "start": "2026-12-17T22:00+09:00",
      "end": "2026-12-31T11:30+09:00",
-     "status": ""
+     "status": "closed"
     }
    ],
    "saleEnd": "2026-12-31T11:30+09:00",
@@ -1154,12 +1156,12 @@
      "labelJa": "チケット販売",
      "labelKo": "티켓 판매",
      "kind": "general",
-     "start": "2026-12-03T15:32+09:00",
+     "start": "2026-12-04T15:00+09:00",
      "end": "",
      "status": ""
     }
    ],
-   "ticketSaleStart": "2026-12-03",
+   "ticketSaleStart": "2026-12-04",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3000",
    "walkInNoteKo": "당일권 ¥3000",
@@ -1229,12 +1231,12 @@
      "labelJa": "チケット販売",
      "labelKo": "티켓 판매",
      "kind": "general",
-     "start": "2026-12-09T03:26+09:00",
+     "start": "2026-12-10T12:00+09:00",
      "end": "",
      "status": ""
     }
    ],
-   "ticketSaleStart": "2026-12-09",
+   "ticketSaleStart": "2026-12-10",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥3000",
    "walkInNoteKo": "당일권 ¥3000",
@@ -1431,11 +1433,11 @@
      "labelKo": "일반 판매",
      "kind": "first",
      "start": "2026-12-02T21:00+09:00",
-     "end": "2026-12-30T23:59+09:00",
-     "status": ""
+     "end": "2026-12-31T16:00+09:00",
+     "status": "closed"
     }
    ],
-   "saleEnd": "2026-12-30T23:59+09:00",
+   "saleEnd": "2026-12-31T16:00+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "ADV/DOOR",
    "walkInNoteKo": "예매·당일권 있음",
@@ -5187,8 +5189,8 @@
      "url": "https://tiget.net/events/550720"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "walkIn": "ok",
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",
@@ -12028,8 +12030,8 @@
      "url": "https://t-dv.com/HighCalorieMorning0117"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2027-01-01",
    "ticketSales": [
     {
@@ -13335,8 +13337,8 @@
      "url": "https://ticketdive.com/event/moonlight0120"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2027-01-06",
    "ticketSales": [
     {
@@ -13687,8 +13689,8 @@
      "url": "https://ticketdive.com/event/jRtONOYWXZ191kdylFSk"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "ticketSaleStart": "2026-12-20",
    "ticketSales": [
     {
@@ -14944,7 +14946,7 @@
     "adults": 2
    },
    "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "the 5th dragon presents 「ガチムチメタルファイヤー 百合色 vol.122」 오츠카 hearts next 오츠카 tokyo 2027-01-24 bonustrack (as anthrax) ジャニメタル (ジャニーズメタルアレンジ) 優希野 ふぃるすふれっと (オリジナル ソロ ユニット) ドラゴンスープレックス (プロレス曲トリビュート) ろぶロックws編 (as whitesnake) 暗黒帝國 (オリジナル) タミリードギュー (as motley crue) cycle of 5th (オリジナル) politic toads (as cream)",
+   "search": "the 5th dragon presents 「ガチムチメタルファイヤー 百合色 vol.122」 오츠카 hearts next 오츠카 tokyo 2027-01-24 bonustrack (as anthrax) ジャニメタル (ジャニーズメタルアレンジ) 優希野 ふぃるすふれっと (オリジナル ソロ/ユニット) ドラゴンスープレックス (プロレス曲トリビュート) ろぶロックws編 (as whitesnake) 暗黒帝國 (オリジナル) タミリードギュー (as motley crue) cycle of 5th (オリジナル) politic toads (as cream)",
    "venueJa": "大塚Hearts Next",
    "tourJa": "大塚Hearts Next 公式スケジュール",
    "venueQuery": "大塚Hearts Next",
@@ -14952,7 +14954,7 @@
     "BonusTrack (as ANTHRAX)",
     "ジャニメタル (ジャニーズメタルアレンジ)",
     "優希野",
-    "ふぃるすふれっと (オリジナル ソロ ユニット)",
+    "ふぃるすふれっと (オリジナル ソロ/ユニット)",
     "ドラゴンスープレックス (プロレス曲トリビュート)",
     "ろぶロックWS編 (as WHITESNAKE)",
     "暗黒帝國 (オリジナル)",
@@ -15394,6 +15396,73 @@
      "underground"
     ],
     "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-beyond-57780",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "아메무라",
+   "nook": true,
+   "auto": true,
+   "sourceSite": "beyond",
+   "detailUrl": "https://www.beyond-osaka.jp/schedule/detail/57780",
+   "artist": "ABSOP pre.『UNBRACE』",
+   "tour": "アメリカ村 BEYOND 공식 스케줄",
+   "venue": "아메리카무라 BEYOND",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "dateLabel": "2027.1.25(월)",
+   "time": "OPEN 17:45 / START 18:05",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-25",
+    "checkout": "2027-01-26",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "absop pre.『unbrace』 아메리카무라 beyond 아메무라 osaka 2027-01-25 ネテルダイヤ mira doll 白黒アリス sanuglow カミサマパレード peterback diavel アブソプ",
+   "lineup": [
+    "ネテルダイヤ",
+    "MIRA DOLL",
+    "白黒アリス",
+    "SANUGLOW",
+    "カミサマパレード",
+    "PeterBack",
+    "DIAVEL",
+    "アブソプ"
+   ],
+   "openTime": "17:45",
+   "startTime": "18:05",
+   "timeText": "",
+   "price": "優先 ¥2,000 / 一般 ¥1,000 / 女性 ¥500（別途1Drink代金¥700-必要）",
+   "ticketLinks": [
+    {
+     "label": "TicketDive",
+     "url": "https://t-dv.com/UNBRACE0125"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [
+     "female"
+    ],
+    "categories": [
+     "underground"
+    ],
+    "genres": [
+     "ロック",
+     "かわいい系",
+     "王道系"
+    ],
     "targets": [
      "idol"
     ]
@@ -17842,6 +17911,135 @@
    "walkIn": "ok",
    "walkInNoteJa": "当日券あり",
    "walkInNoteKo": "당일권 있음",
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-3185c0fc9b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "『¡Buenos días a todos en Shibuya!』",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dateLabel": "2027.1.31(일)",
+   "time": "OPEN 10:10 / START 10:30",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-31",
+    "checkout": "2027-02-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "『¡buenos días a todos en shibuya!』 시부야 deseo 시부야 tokyo 2027-01-31 kachidoki 寄絃 - yo2la 有頂天メリー！ lunarise palpitink メリーパレード remi belle",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [
+    "KACHIDOKI",
+    "寄絃 - Yo2La",
+    "有頂天メリー！",
+    "LUNARISE",
+    "Palpitink",
+    "メリーパレード",
+    "Remi Belle"
+   ],
+   "openTime": "10:10",
+   "startTime": "10:30",
+   "timeText": "",
+   "price": "adv 2,800YEN/door 3,800YEN",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketvillage.jp/events/13973"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
+   "teamAttrs": {
+    "genders": [],
+    "categories": [
+     "underground"
+    ],
+    "genres": [],
+    "targets": [
+     "idol"
+    ]
+   }
+  },
+  {
+   "id": "auto-deseo-de93db9f0b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "sourceSite": "deseo",
+   "detailUrl": "http://www.deseo.co.jp/schedule/2027-01",
+   "artist": "『¡Buenos noches, todos en Shibuya!』",
+   "tour": "시부야 DESEO 공식 스케줄",
+   "venue": "시부야 DESEO",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dateLabel": "2027.1.31(일)",
+   "time": "OPEN 15:55 / START 16:15",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-31",
+    "checkout": "2027-02-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "『¡buenos noches, todos en shibuya!』 시부야 deseo 시부야 tokyo 2027-01-31 noreco yotaka じゅじゅ シンダーエラ chemical x cotei ブルベア トナリア gimme!×gimme! 兎アイズ",
+   "venueJa": "SHIBUYA DESEO",
+   "tourJa": "SHIBUYA DESEO 公式スケジュール",
+   "venueQuery": "SHIBUYA DESEO",
+   "lineup": [
+    "Noreco",
+    "YOTAKA",
+    "じゅじゅ",
+    "シンダーエラ",
+    "CHEMICAL X",
+    "CoTei",
+    "ブルベア",
+    "トナリア",
+    "Gimme!×Gimme!",
+    "兎アイズ"
+   ],
+   "openTime": "15:55",
+   "startTime": "16:15",
+   "timeText": "",
+   "price": "adv 2,800YEN/door 3,800YEN",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketvillage.jp/events/13973"
+    }
+   ],
+   "goodsPrices": [],
+   "detailParsed": true,
    "teamAttrs": {
     "genders": [],
     "categories": [
