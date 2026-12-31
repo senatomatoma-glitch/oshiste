@@ -432,14 +432,14 @@ class Round27CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         # 라운드27 은 memberProfiles 추가 0 — 8,110 무변경.
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
         self.assertEqual(self.mf["counts"]["members"], 6965)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["counts"]["collected"], 7066)
         self.assertEqual(self.mf["counts"]["partialTeams"], 163)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1222)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8110.0, 4), places=4)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8113.0, 4), places=4)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))

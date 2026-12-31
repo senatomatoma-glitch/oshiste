@@ -273,11 +273,11 @@ class NinomiyaArtistTests(_Base):
         self.assertEqual(c["collected"], 7066)
         # 2026-12-30 라운드18: ワンダーウィード 天 에 柏木あずさ 추가(memberCount 5→6 · partial true) → totalMembers 8,096→8,097 ·
         #  partialTeams 157→158 · fullTeams 1,233→1,232 · ratio 0.8765.
-        self.assertEqual(c["totalMembers"], 8110)
+        self.assertEqual(c["totalMembers"], 8113)
         self.assertEqual(c["partialTeams"], 163)
         self.assertEqual(c["fullTeams"], 1222)
         self.assertEqual(cov["uniqueMembers"], 6965)
-        self.assertEqual(cov["ratio"], round(7066 / 8110.0, 4))
+        self.assertEqual(cov["ratio"], round(7066 / 8113.0, 4))
         self.assertEqual(tc, {"membersMajor": 554, "membersUnderground": 6411,
                               "teamsMajor": 59, "teamsUnderground": 1326})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)

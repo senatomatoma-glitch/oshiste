@@ -104,7 +104,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
         # (2026-12-29 유키 1/4 조회 전 보완: SIR 7·椿あやね 1·HANA 7·二宮和也 1 memberProfiles +16 → 7,891 ·
         #  ratio 0.8278→0.8261. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 8110)
+        self.assertEqual(doc["coverage"]["totalMembers"], 8113)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))

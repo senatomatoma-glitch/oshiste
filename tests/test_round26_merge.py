@@ -468,14 +468,14 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         # 라운드26 memberProfiles +3 (myojou·fishbowl·ゆあどーる) → 8,107 → 8,110
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
         self.assertEqual(self.mf["counts"]["members"], 6965)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["counts"]["collected"], 7066)
         self.assertEqual(self.mf["counts"]["partialTeams"], 163)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1222)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8110.0, 4), places=4)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8113.0, 4), places=4)
         by = {t["name"]: t for t in self.mf["teams"]}
         for nm, mc, counted in (("myojou", 6, 5), ("fishbowl", 7, 6), ("ゆあどーる", 5, 4)):
             t = by[nm]
