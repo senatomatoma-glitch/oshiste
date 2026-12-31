@@ -1,218 +1,35 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T23:18:28+09:00",
- "today": "2026-12-31",
+ "generatedAt": "2027-01-01T04:01:14+09:00",
+ "today": "2027-01-01",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
   "months": [
-   "2026-12",
-   "2027-01"
+   "2027-01",
+   "2027-02"
   ],
-  "from": "2026-12-01",
-  "to": "2027-01-31"
+  "from": "2027-01-01",
+  "to": "2027-02-28"
  },
  "counts": {
-  "total": 36,
-  "debut": 22,
-  "member_restart": 14,
-  "new_member": 14,
+  "total": 45,
+  "debut": 30,
+  "member_restart": 15,
+  "new_member": 15,
   "restart": 0,
   "byMonth": {
-   "2026-12": 2,
-   "2027-01": 34
+   "2027-01": 37,
+   "2027-02": 8
   },
   "byRegion": {
-   "tokyo": 32,
-   "osaka": 4,
+   "tokyo": 39,
+   "osaka": 6,
    "nagoya": 0,
    "fukuoka": 0,
    "other": 0
   }
  },
  "events": [
-  {
-   "id": "portal-idol-a60c94e3a6",
-   "kind": "member_restart",
-   "badge": "new_member",
-   "keyword": "新体制",
-   "titleKo": "KIKO신체제공개원맨 라이브『NEXT』",
-   "titleJa": "KIKO新体制お披露目ワンマンライブ『NEXT』",
-   "team": "KIKO",
-   "teamKey": "kiko",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "month": "2026-12",
-   "region": "tokyo",
-   "timeKo": "OPEN 12:20 / START 12:40",
-   "timeJa": "OPEN 12:20 / START 12:40",
-   "t0": "12:40",
-   "venueKo": "GARRET udagawa",
-   "venueJa": "GARRET udagawa",
-   "map": "https://www.google.com/maps/search/?api=1&query=GARRET%20udagawa%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://idolgenba.com/events/466ac541-e98a-4df2-bbda-d0fc9e6e809c",
-   "ticketUrl": "https://t-dv.com/NEXT_1231",
-   "ticketSales": [
-    {
-     "labelKo": "VIP티켓 판매",
-     "labelJa": "VIPチケット販売",
-     "kind": "first",
-     "start": "2026-12-08T22:00+09:00",
-     "end": "2026-12-31T12:40+09:00",
-     "status": "closed"
-    },
-    {
-     "labelKo": "일반·신규티켓 판매",
-     "labelJa": "一般・新規チケット販売",
-     "kind": "first",
-     "start": "2026-12-08T22:30+09:00",
-     "end": "2026-12-31T12:40+09:00",
-     "status": "closed"
-    }
-   ],
-   "walkIn": "ok",
-   "walkInNoteKo": "당일권 있음",
-   "walkInNoteJa": "当日券あり",
-   "priceJpy": 500,
-   "validFrom": "2026-12-08",
-   "saleStart": "2026-12-08T22:00+09:00",
-   "saleEnd": "2026-12-31T12:40+09:00",
-   "mergedIds": [
-    "portal-idol-a60c94e3a6"
-   ],
-   "teamProfile": {
-    "photo": "assets/teams/kiko.webp",
-    "bioKo": "도쿄를 거점으로 활동하는 4인조 아이돌 그룹.",
-    "bioJa": "KIKOは東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
-    "xUrl": "https://x.com/kiko_JPN_",
-    "members": [
-     {
-      "name": "ミカゲ ナギ",
-      "nameKo": "미카게 나기",
-      "photo": "assets/teams/kiko-m1.webp",
-      "xUrl": "https://x.com/KIKO_nagi"
-     },
-     {
-      "name": "アタフタ ユメナ",
-      "nameKo": "아타후타 유메나",
-      "photo": "assets/teams/kiko-m2.webp",
-      "xUrl": "https://x.com/KIKO_yumena"
-     },
-     {
-      "name": "チャン バク",
-      "nameKo": "찬 바쿠",
-      "photo": "assets/teams/kiko-m3.webp",
-      "xUrl": "https://x.com/KIKO_baku"
-     },
-     {
-      "name": "ツムギ ルリ",
-      "nameKo": "츠무기 루리",
-      "photo": "assets/teams/kiko-m4.webp",
-      "xUrl": "https://x.com/KIKO_ruri"
-     }
-    ]
-   },
-   "video": {
-    "url": "https://www.youtube.com/watch?v=jIRphbfw09g",
-    "videoKind": "official_mv",
-    "title": "Kiko - Blue Moon【Official Music Video】"
-   }
-  },
-  {
-   "id": "portal-idol-b7ea2694f3",
-   "kind": "member_restart",
-   "badge": "new_member",
-   "keyword": "新メンバーお披露目",
-   "titleKo": "왓츠◎서클 연내 라스트 공연!~신멤버 공개 스페셜~",
-   "titleJa": "ワッツ◎さーくる 年内ラスト公演！〜新メンバーお披露目スペシャル〜",
-   "team": "ワッツ◎さーくる",
-   "teamKey": "ワッツさーくる",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "month": "2026-12",
-   "region": "osaka",
-   "timeKo": "START 14:00",
-   "timeJa": "START 14:00",
-   "t0": "14:00",
-   "venueKo": "우메다amHALL",
-   "venueJa": "梅田amHALL",
-   "map": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0amHALL%20%E5%A4%A7%E9%98%AA",
-   "detailUrl": "https://idolgenba.com/events/08e4e1ae-e36b-412d-ab27-f4dc71d094bf",
-   "ticketUrl": "https://livepocket.jp/e/amhall1231",
-   "ticketSales": [
-    {
-     "labelKo": "선착 판매 접수",
-     "labelJa": "先着販売受付",
-     "kind": "first",
-     "start": "2026-11-25T20:00+09:00",
-     "end": "2026-12-31T14:00+09:00",
-     "status": "closed"
-    }
-   ],
-   "walkIn": "ok",
-   "walkInNoteKo": "당일권 ¥2000",
-   "walkInNoteJa": "当日券 ¥2000",
-   "priceJpy": 1000,
-   "saleStart": "2026-11-25T20:00+09:00",
-   "saleEnd": "2026-12-31T14:00+09:00",
-   "mergedIds": [
-    "portal-idol-b7ea2694f3"
-   ],
-   "teamProfile": {
-    "photo": "assets/teams/whatscircle.webp",
-    "bioKo": "2020년 결성, 오사카를 거점으로 활동하는 7인조 아이돌 그룹. 한마디로 '팝·개성파·즐거움'.",
-    "bioJa": "ワッツ◎さーくるは2020年結成、大阪府を拠点に活動するアイドルグループ。ひとことで言うと「ポップ個性派楽しい」。現在7人で活動中。",
-    "xUrl": "https://x.com/whatscircle",
-    "members": [
-     {
-      "name": "宇佐こもも",
-      "nameKo": "우사코모모",
-      "photo": "assets/teams/whatscircle-m1.webp",
-      "xUrl": "https://x.com/komomo_usa"
-     },
-     {
-      "name": "廣瀬ぴぃ",
-      "nameKo": "히로세피이",
-      "photo": "assets/teams/whatscircle-m2.webp",
-      "xUrl": "https://x.com/pii_hirose"
-     },
-     {
-      "name": "涼風ねる",
-      "nameKo": "스즈카제네루",
-      "photo": "assets/teams/whatscircle-m3.webp",
-      "xUrl": "https://x.com/neru_suzukaze"
-     },
-     {
-      "name": "須藤あすか",
-      "nameKo": "스도아스카",
-      "photo": "assets/teams/whatscircle-m4.webp",
-      "xUrl": "https://x.com/asuka_sudo"
-     },
-     {
-      "name": "夢乃きらり",
-      "nameKo": "유메노키라리",
-      "photo": "assets/teams/whatscircle-m5.webp",
-      "xUrl": "https://x.com/kirari_yumeno"
-     },
-     {
-      "name": "春瀬わかな",
-      "nameKo": "하루세와카나",
-      "photo": "assets/teams/whatscircle-m6.webp",
-      "xUrl": "https://x.com/haru__wakana"
-     },
-     {
-      "name": "藍沢あい",
-      "nameKo": "아이사와아이",
-      "photo": "assets/teams/whatscircle-m7.webp",
-      "xUrl": "https://x.com/ai__aizawa"
-     }
-    ]
-   },
-   "video": {
-    "url": "https://www.youtube.com/watch?v=PxMIiL7Yq3c",
-    "videoKind": "official_mv",
-    "title": "【MV】ワッツ◎さーくる / JU・GE・MU"
-   }
-  },
   {
    "id": "portal-tick-69695ff243",
    "kind": "debut",
@@ -827,6 +644,102 @@
    }
   },
   {
+   "id": "portal-idol-09380fb61a",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "밤아케노아이리스 신체제원맨 라이브「레이메이 -Reimei-」",
+   "titleJa": "夜明けのアイリス 新体制ワンマンライブ「黎明 -Reimei-」",
+   "team": "夜明けのアイリス",
+   "teamKey": "夜明けのアイリス",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 11:30 / START 12:00",
+   "timeJa": "OPEN 11:30 / START 12:00",
+   "t0": "12:00",
+   "venueKo": "SOUNDNOTE AKIHABARA",
+   "venueJa": "SOUNDNOTE AKIHABARA",
+   "map": "https://www.google.com/maps/search/?api=1&query=SOUNDNOTE%20AKIHABARA%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/d44fb0ec-9060-47f2-bc5a-57422a002154",
+   "ticketUrl": "https://ticketdive.com/event/yoakenoiris-reimei",
+   "ticketSales": [
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-12-05T22:00+09:00",
+     "end": "2027-01-09T23:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 500,
+   "validFrom": "2026-12-05",
+   "saleStart": "2026-12-05T22:00+09:00",
+   "saleEnd": "2027-01-09T23:59+09:00",
+   "mergedIds": [
+    "portal-idol-09380fb61a"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/yoakenoiris.webp",
+    "bioJa": "夜明けのアイリスは2025年結成、東京都を拠点に活動するアイドルグループ。現在4人で活動中。",
+    "xUrl": "https://x.com/yoakenoiris",
+    "members": [
+     {
+      "name": "小鳩かなめ",
+      "nameKo": "쇼하토카나메",
+      "photo": "assets/teams/yoakenoiris-m1.webp",
+      "xUrl": "https://x.com/MMM_PEACEBOUND"
+     },
+     {
+      "name": "兎咲ゆづき",
+      "nameKo": "우사기사키유즈키",
+      "photo": "assets/teams/yoakenoiris-m2.webp",
+      "xUrl": "https://x.com/tosaki_yuzuki"
+     },
+     {
+      "name": "つむぎあみ",
+      "nameKo": "츠무기아미",
+      "photo": "assets/teams/yoakenoiris-m3.webp",
+      "xUrl": "https://x.com/anchan__1013"
+     },
+     {
+      "name": "園田スミレ",
+      "nameKo": "소노다스미레",
+      "photo": "assets/teams/yoakenoiris-m4.webp",
+      "xUrl": "https://x.com/sonoda_sumire_"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-towe-d3f8b13359",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "デビュー",
+   "titleKo": "【U&pia】메자데뷔EP『JAPAN NEEDS』 미니 라이브＆특전회",
+   "titleJa": "【U&pia】メジャーデビューEP『JAPAN NEEDS』 ミニライブ＆特典会",
+   "team": "U&pia",
+   "teamKey": "upia",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "START 17:30",
+   "timeJa": "START 17:30",
+   "t0": "17:30",
+   "venueKo": "타워레코드 시부야점",
+   "venueJa": "タワーレコード渋谷店",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%E6%B8%8B%E8%B0%B7%E5%BA%97%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://www.towershibuya.jp/history/2027/1/10/239677",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-towe-d3f8b13359"
+   ]
+  },
+  {
    "id": "portal-tick-fa32e92ddf",
    "kind": "debut",
    "badge": "debut",
@@ -973,6 +886,115 @@
    "mergedIds": [
     "portal-tick-d3060d80dc"
    ]
+  },
+  {
+   "id": "portal-idol-25c815be6c",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "お披露目",
+   "titleKo": "chaotic joy world vol.1 ~MAISØNICHA-메조니카-공개공연~",
+   "titleJa": "chaotic joy world vol.1 ~MAISØNICHA-メゾニカ-お披露目公演~",
+   "team": "≒JOY",
+   "teamKey": "joy",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:30 / START 19:00",
+   "timeJa": "OPEN 18:30 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "신주쿠SAMURAI",
+   "venueJa": "新宿SAMURAI",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFSAMURAI%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/d33a52b0-6032-4d33-849d-4c91fab43740",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-idol-25c815be6c"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/joy.webp",
+    "bioJa": "≒JOYは東京都を拠点に活動するアイドルグループ。現在12人で活動中。",
+    "xUrl": "https://x.com/Nearlyequal_joy",
+    "members": [
+     {
+      "name": "逢田珠里依",
+      "nameKo": "호타슈리에",
+      "photo": "assets/teams/joy-m1.webp",
+      "xUrl": "https://x.com/aida_jurii"
+     },
+     {
+      "name": "天野香乃愛",
+      "nameKo": "아마노카오리리노",
+      "photo": "assets/teams/joy-m2.webp",
+      "xUrl": "https://x.com/amano_konoa"
+     },
+     {
+      "name": "市原愛弓",
+      "nameKo": "이치하라아이유미",
+      "photo": "assets/teams/joy-m3.webp",
+      "xUrl": "https://x.com/ichihara_ayumi_"
+     },
+     {
+      "name": "江角怜音",
+      "nameKo": "에즈미레이오토",
+      "photo": "assets/teams/joy-m4.webp",
+      "xUrl": "https://x.com/esumi_renon"
+     },
+     {
+      "name": "大西葵",
+      "nameKo": "오니시아오이",
+      "photo": "assets/teams/joy-m5.webp",
+      "xUrl": "https://x.com/onishi_aoi"
+     },
+     {
+      "name": "小澤愛実",
+      "nameKo": "오자와아이미",
+      "photo": "assets/teams/joy-m6.webp",
+      "xUrl": "https://x.com/ozawa_aimi__"
+     },
+     {
+      "name": "髙橋舞",
+      "nameKo": "타카하시마이",
+      "photo": "assets/teams/joy-m7.webp",
+      "xUrl": "https://x.com/takahashi_mai__"
+     },
+     {
+      "name": "藤沢莉子",
+      "nameKo": "후지사와리코",
+      "photo": "assets/teams/joy-m8.webp",
+      "xUrl": "https://x.com/fujisawa_riko"
+     },
+     {
+      "name": "村山結香",
+      "nameKo": "무라야마유카",
+      "photo": "assets/teams/joy-m9.webp",
+      "xUrl": "https://x.com/murayama_yuuka"
+     },
+     {
+      "name": "山田杏佳",
+      "nameKo": "야마다안즈카",
+      "photo": "assets/teams/joy-m10.webp",
+      "xUrl": "https://x.com/yamada_momoka__"
+     },
+     {
+      "name": "山野愛月",
+      "nameKo": "야마노아이가츠",
+      "photo": "assets/teams/joy-m11.webp",
+      "xUrl": "https://x.com/yamano_arisu"
+     },
+     {
+      "name": "大信田美月",
+      "nameKo": "오시다미츠키",
+      "photo": "assets/teams/joy-m12.webp",
+      "xUrl": "https://x.com/oshida_mitsuki"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=oRNQ5SLAnjA",
+    "videoKind": "official_mv",
+    "title": "≒JOY（ニアリーイコールジョイ）/ 6th Single 表題曲 『ロックスター様』 【MV full】"
+   }
   },
   {
    "id": "portal-live-e677c54d9c",
@@ -2210,9 +2232,9 @@
    "timeKo": "OPEN 15:00 / START 15:30",
    "timeJa": "OPEN 15:00 / START 15:30",
    "t0": "15:30",
-   "venueKo": "신주쿠Cat’s hole 도쿄도신주쿠쿠오쿠보２초메 ６−１０ 신주쿠다이니아루푸스만숀 B1",
-   "venueJa": "新宿Cat’s hole 東京都新宿区大久保２丁目６−１０ 新宿第二アルプスマンション B1",
-   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFCat%E2%80%99s%20hole%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%96%E2%88%92%EF%BC%91%EF%BC%90%20%E6%96%B0%E5%AE%BF%E7%AC%AC%E4%BA%8C%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%20B1",
+   "venueKo": "요츠야LOTUS 도쿄도신주쿠쿠요츠야３초메 ４−３ 지하１층",
+   "venueJa": "四谷LOTUS 東京都新宿区四谷３丁目４−３ 地下１階",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E8%B0%B7LOTUS%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%9B%9B%E8%B0%B7%EF%BC%93%E4%B8%81%E7%9B%AE%EF%BC%94%E2%88%92%EF%BC%93%20%E5%9C%B0%E4%B8%8B%EF%BC%91%E9%9A%8E",
    "detailUrl": "https://ticketdive.com/event/9eap9b596Ra7opgBcCUW",
    "ticketUrl": "https://ticketdive.com/event/9eap9b596Ra7opgBcCUW",
    "ticketSales": [
@@ -2825,6 +2847,600 @@
       "xUrl": "https://x.com/QueSera_misora"
      }
     ]
+   }
+  },
+  {
+   "id": "portal-tick-c46ddaecce",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "SOMOSOMO BANDSET ONE MAN LIVE 「신체제니낟테한토시데도요스PIT드테다이타케옫토소？」",
+   "titleJa": "SOMOSOMO BANDSET ONE MAN LIVE 「新体制になって半年で豊洲PITって大丈夫そ？」",
+   "team": "SOMOSOMO",
+   "teamKey": "somosomo",
+   "start": "2027-02-05",
+   "end": "2027-02-05",
+   "month": "2027-02",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:30 / START 19:00",
+   "timeJa": "OPEN 17:30 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "TOYOSU PIT",
+   "venueJa": "TOYOSU PIT",
+   "map": "https://www.google.com/maps/search/?api=1&query=TOYOSU%20PIT%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/SOMO2_areyouokay",
+   "ticketUrl": "https://ticketdive.com/event/SOMO2_areyouokay",
+   "ticketSales": [
+    {
+     "labelKo": "〈선행 소와리〉「SOMOSOMO민나다이스키티켓 」판매",
+     "labelJa": "〈先行早割〉「SOMOSOMOみんな大好きチケット」発売",
+     "kind": "first",
+     "start": "2026-10-10T17:00+09:00",
+     "end": "2026-10-10T23:59+09:00",
+     "status": "closed"
+    },
+    {
+     "labelKo": "「SOMOSOMO민나다이스키티켓 」판매",
+     "labelJa": "「SOMOSOMOみんな大好きチケット」発売",
+     "kind": "first",
+     "start": "2026-10-13T21:00+09:00",
+     "end": "2027-02-05T19:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "「멤버베츠VIP A티켓 」판매",
+     "labelJa": "「メンバー別VIP Aチケット」発売",
+     "kind": "first",
+     "start": "2026-10-15T21:00+09:00",
+     "end": "2027-02-05T19:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "「멤버베츠VIP B티켓 」판매",
+     "labelJa": "「メンバー別VIP Bチケット」発売",
+     "kind": "first",
+     "start": "2026-10-16T21:00+09:00",
+     "end": "2027-02-05T19:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "「일반 A티켓 」판매",
+     "labelJa": "「一般Aチケット」発売",
+     "kind": "first",
+     "start": "2026-10-17T21:00+09:00",
+     "end": "2027-02-05T19:00+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "「일반 B티켓 」판매",
+     "labelJa": "「一般Bチケット」販売",
+     "kind": "first",
+     "start": "2026-10-19T21:00+09:00",
+     "end": "2027-02-05T19:00+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 1000,
+   "validFrom": "2026-10-10",
+   "saleStart": "2026-10-10T17:00+09:00",
+   "saleEnd": "2027-02-05T19:00+09:00",
+   "mergedIds": [
+    "portal-tick-c46ddaecce"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/somosomo.webp",
+    "bioJa": "SOMOSOMOは東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
+    "xUrl": "https://x.com/SOMO2_official",
+    "members": [
+     {
+      "name": "ゴゴノコトコ",
+      "nameKo": "고고노코토코",
+      "photo": "assets/teams/somosomo-m1.webp",
+      "xUrl": "https://x.com/SOMO2_kotoko"
+     },
+     {
+      "name": "アルティメットミキ",
+      "nameKo": "아루티멛토미키",
+      "photo": "assets/teams/somosomo-m2.webp",
+      "xUrl": "https://x.com/somo2_miki"
+     },
+     {
+      "name": "ツクヨミケイコ",
+      "nameKo": "츠쿠요미케이코",
+      "photo": "assets/teams/somosomo-m3.webp",
+      "xUrl": "https://x.com/SOMO2_keiko"
+     },
+     {
+      "name": "ヒノメ ミッポ",
+      "nameKo": "히노메 밉포",
+      "photo": "assets/teams/somosomo-m4.webp",
+      "xUrl": "https://x.com/SOMO2_mippo"
+     },
+     {
+      "name": "リッカ ニトリ",
+      "nameKo": "릭카 니토리",
+      "photo": "assets/teams/somosomo-m5.webp",
+      "xUrl": "https://x.com/SOMO2_nitori"
+     },
+     {
+      "name": "ヒナリ ナリ",
+      "nameKo": "히나리 나리",
+      "photo": "assets/teams/somosomo-m6.webp",
+      "xUrl": "https://x.com/SOMO2_nari"
+     },
+     {
+      "name": "ラーラ ライ",
+      "nameKo": "라라 라이",
+      "photo": "assets/teams/somosomo-m7.webp",
+      "xUrl": "https://x.com/SOMO2_rai"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=IrRt4PZK_ac",
+    "videoKind": "official_mv",
+    "title": "SOMOSOMO『ハシャゲ！ニッポン！』MUSIC VIDEO"
+   }
+  },
+  {
+   "id": "portal-gori-ab0321035e",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "DEBUT",
+   "titleKo": "아카츠키페스 with 치아후루☆메루티 DEBUT LIVE!!",
+   "titleJa": "あかつきフェス with チアフル☆メルティー DEBUT LIVE!!",
+   "team": "チアフル☆メルティー",
+   "teamKey": "チアフルメルティー",
+   "start": "2027-02-05",
+   "end": "2027-02-05",
+   "month": "2027-02",
+   "region": "osaka",
+   "timeKo": "공식 스케줄 확인",
+   "timeJa": "公式スケジュール確認",
+   "t0": "",
+   "venueKo": "GORILLA HALL OSAKA",
+   "venueJa": "GORILLA HALL OSAKA",
+   "map": "https://www.google.com/maps/search/?api=1&query=GORILLA%20HALL%20OSAKA%20%E5%A4%A7%E9%98%AA",
+   "detailUrl": "https://gorillahall.jp/archives/schedule/2026/12/3315",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-gori-ab0321035e"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/tcefc71b2.webp",
+    "bioKo": "5인조 아이돌 그룹.",
+    "bioJa": "チアフル☆メルティーは大阪府を拠点に活動するアイドルグループ。現在5人で活動中。",
+    "xUrl": "https://x.com/Cheerful_Melty",
+    "members": [
+     {
+      "name": "天宮いちご",
+      "nameKo": "텐구우이치고"
+     },
+     {
+      "name": "子恋れあ",
+      "nameKo": "코코이레아"
+     },
+     {
+      "name": "初瀬心晴",
+      "nameKo": "하세코코로세이"
+     },
+     {
+      "name": "桜羽ひよ",
+      "nameKo": "사쿠라하네히요"
+     },
+     {
+      "name": "兎心りん",
+      "nameKo": "우사기코코로린"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-tige-2b2201cfc6",
+   "kind": "member_restart",
+   "badge": "new_member",
+   "keyword": "新体制",
+   "titleKo": "LEVEL UP!!~판타스！신체제공개타이반~",
+   "titleJa": "LEVEL UP!!〜ふぁんたす！新体制お披露目対バン〜",
+   "team": "ふぁんたす！",
+   "teamKey": "ふぁんたす",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "month": "2027-02",
+   "region": "osaka",
+   "timeKo": "공식 스케줄 확인",
+   "timeJa": "公式スケジュール確認",
+   "t0": "",
+   "venueKo": "#G8 넘버게이트 오사카",
+   "venueJa": "#G8 ナンバーゲート 大阪",
+   "map": "https://www.google.com/maps/search/?api=1&query=%23G8%20%E3%83%8A%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B2%E3%83%BC%E3%83%88%20%E5%A4%A7%E9%98%AA",
+   "detailUrl": "https://tiget.net/events/550226",
+   "ticketSales": [
+    {
+     "labelKo": "티켓 판매",
+     "labelJa": "チケット販売",
+     "kind": "general",
+     "start": "2026-12-25T23:57+09:00",
+     "end": "",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 +¥500",
+   "walkInNoteJa": "当日券 +¥500",
+   "priceJpy": 2000,
+   "validFrom": "2026-12-25",
+   "saleStart": "2026-12-25T23:57+09:00",
+   "mergedIds": [
+    "portal-tige-2b2201cfc6"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/fantas.webp",
+    "bioKo": "‘재미있는 건 뭐든지 한다’를 내건 오사카 아이돌",
+    "bioJa": "「おもろいことはなんでもする」を掲げる大阪のアイドル",
+    "xUrl": "https://x.com/fantas_idol",
+    "members": [
+     {
+      "name": "日向さや",
+      "nameKo": "히나타 사야",
+      "photo": "assets/teams/fantas-m1.webp",
+      "xUrl": "https://x.com/sayacii_fantas"
+     },
+     {
+      "name": "ましろ",
+      "nameKo": "마시로",
+      "photo": "assets/teams/fantas-m2.webp",
+      "xUrl": "https://x.com/mashiro_fantas"
+     },
+     {
+      "name": "ぺぐり",
+      "nameKo": "페구리",
+      "photo": "assets/teams/fantas-m3.webp",
+      "xUrl": "https://x.com/peguri_fantas"
+     },
+     {
+      "name": "らら",
+      "nameKo": "라라",
+      "photo": "assets/teams/fantas-m4.webp",
+      "xUrl": "https://x.com/rara_fantas"
+     },
+     {
+      "name": "りく",
+      "nameKo": "리쿠",
+      "photo": "assets/teams/fantas-m5.webp",
+      "xUrl": "https://x.com/riku_fantas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto-clubdrop-57326",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "お披露目",
+   "titleKo": "오사카공개무료공연 -레이메이-",
+   "titleJa": "大阪お披露目無銭公演 -黎明-",
+   "team": "大阪",
+   "teamKey": "大阪",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "month": "2027-02",
+   "region": "osaka",
+   "timeKo": "OPEN 12:00 / START 12:30",
+   "timeJa": "OPEN 12:00 / START 12:30",
+   "t0": "12:30",
+   "venueKo": "아메리카무라 DROP",
+   "venueJa": "アメリカ村 DROP",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-9%20%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%20B1F%20%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20DROP",
+   "detailUrl": "https://www.clubdrop.jp/schedule/detail/57326",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "auto-clubdrop-57326"
+   ]
+  },
+  {
+   "id": "portal-live-fd5a42b381",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONEMAN",
+   "titleKo": "Re:Re:bon 1st ONEMANLIVE \"Logout\"",
+   "titleJa": "Re:Re:bon 1st ONEMANLIVE \"Logout\"",
+   "team": "Re:♡",
+   "teamKey": "re",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "month": "2027-02",
+   "region": "tokyo",
+   "timeKo": "OPEN 11:00 / START 12:00",
+   "timeJa": "OPEN 11:00 / START 12:00",
+   "t0": "12:00",
+   "venueKo": "신주쿠구라무슈타인",
+   "venueJa": "新宿グラムシュタイン",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BF%E3%82%B0%E3%83%A9%E3%83%A0%E3%82%B7%E3%83%A5%E3%82%BF%E3%82%A4%E3%83%B3%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/ky6qx",
+   "ticketUrl": "https://livepocket.jp/e/ky6qx",
+   "ticketSales": [
+    {
+     "labelKo": "선착 판매 접수",
+     "labelJa": "先着販売受付",
+     "kind": "first",
+     "start": "2026-10-25T21:00+09:00",
+     "end": "2027-02-12T23:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "priceJpy": 2600,
+   "saleStart": "2026-10-25T21:00+09:00",
+   "saleEnd": "2027-02-12T23:59+09:00",
+   "mergedIds": [
+    "portal-live-fd5a42b381"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/tfd444328.webp",
+    "bioJa": "Re:♡【りらいく】は東京都を中心に活動するかわいい・王道系のアイドルグループ。メンバー6人。",
+    "xUrl": "https://x.com/ReLike_Official",
+    "members": [
+     {
+      "name": "志高彩未",
+      "nameKo": "시다카아야미",
+      "photo": "assets/teams/relikeofficial-m3.webp",
+      "xUrl": "https://x.com/ReLike_Ami"
+     },
+     {
+      "name": "星野ほなみ",
+      "nameKo": "호시노호나미",
+      "photo": "assets/teams/relikeofficial-m2.webp",
+      "xUrl": "https://x.com/ReLike_Honami"
+     },
+     {
+      "name": "水咲ひな",
+      "nameKo": "미즈사키히나",
+      "photo": "assets/teams/relikeofficial-m5.webp",
+      "xUrl": "https://x.com/ReLike_hina"
+     },
+     {
+      "name": "瀬戸れな",
+      "nameKo": "세토레나",
+      "photo": "assets/teams/relikeofficial-m6.webp",
+      "xUrl": "https://x.com/ReLike_Rena_S"
+     },
+     {
+      "name": "神崎彩夏",
+      "nameKo": "칸자키아야카",
+      "photo": "assets/teams/relikeofficial-m1.webp",
+      "xUrl": "https://x.com/ReLike_Ayaka"
+     },
+     {
+      "name": "黒瀬美蘭",
+      "nameKo": "쿠로세비란",
+      "photo": "assets/teams/relikeofficial-m4.webp",
+      "xUrl": "https://x.com/ReLike_Miran"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-live-609780bf39",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONE-MAN",
+   "titleKo": "Crazy Fantasy 1st ONE-MAN LIVE「FANTASY OVERDRIVE」",
+   "titleJa": "Crazy Fantasy 1st ONE-MAN LIVE「FANTASY OVERDRIVE」",
+   "team": "Crazy Fantasy",
+   "teamKey": "crazyfantasy",
+   "start": "2027-02-17",
+   "end": "2027-02-17",
+   "month": "2027-02",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:55 / START 18:30",
+   "timeJa": "OPEN 17:55 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "신주쿠club SCIENCE",
+   "venueJa": "新宿club SCIENCE",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BFclub%20SCIENCE%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://livepocket.jp/e/fantasy-overdrive",
+   "ticketUrl": "https://livepocket.jp/e/fantasy-overdrive",
+   "ticketSales": [
+    {
+     "labelKo": "선착 판매 접수 (S·SS·VIP)",
+     "labelJa": "先着販売受付（S・SS・VIP）",
+     "kind": "first",
+     "start": "2026-11-06T00:44+09:00",
+     "end": "2027-01-31T23:59+09:00",
+     "status": "open"
+    },
+    {
+     "labelKo": "선착 판매 접수",
+     "labelJa": "先着販売受付",
+     "kind": "first",
+     "start": "2026-11-06T00:44+09:00",
+     "end": "2027-02-17T00:00+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "ok",
+   "walkInNoteKo": "당일권 있음",
+   "walkInNoteJa": "当日券あり",
+   "priceJpy": 3500,
+   "saleStart": "2026-11-06T00:44+09:00",
+   "saleEnd": "2027-02-17T00:00+09:00",
+   "mergedIds": [
+    "portal-live-609780bf39"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/crazyfantasy.webp",
+    "bioJa": "Crazy Fantasyは東京都を拠点に活動するアイドルグループ。現在2人で活動中。",
+    "xUrl": "https://x.com/CF_official01",
+    "members": [
+     {
+      "name": "タベレナーイ・グミ",
+      "nameKo": "타베레나이·구미",
+      "photo": "assets/teams/crazyfantasy-m1.webp",
+      "xUrl": "https://x.com/CF_GUMi"
+     },
+     {
+      "name": "ファントム・オブ・ザ・リア",
+      "nameKo": "판토무·오부·자·리아",
+      "photo": "assets/teams/crazyfantasy-m2.webp",
+      "xUrl": "https://x.com/CF_RiA"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=IZ7hxQ6lU0g",
+    "videoKind": "official_mv",
+    "title": "【MV】拝啓、アンチサソ 2026 Ver.【Crazy Fantasy】"
+   }
+  },
+  {
+   "id": "portal-even-b592b729c8",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "Debut",
+   "titleKo": "QUIN ARIA Debut Live Prelude",
+   "titleJa": "QUIN ARIA Debut Live Prelude",
+   "team": "QUIN ARIA",
+   "teamKey": "quinaria",
+   "start": "2027-02-25",
+   "end": "2027-02-25",
+   "month": "2027-02",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 18:30",
+   "timeJa": "OPEN 18:00 / START 18:30",
+   "t0": "18:30",
+   "venueKo": "아사쿠사하나극장",
+   "venueJa": "浅草花劇場",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E8%8A%B1%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://www.eventernote.com/events/505569",
+   "walkIn": "unknown",
+   "mergedIds": [
+    "portal-even-b592b729c8"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/quinaria.webp",
+    "bioKo": "디어스테이지가 2026년 12월 1일 발표한 5인조 기간 한정 유닛. 2027년 2월 25일 데뷔 라이브 「Prelude」를 아사쿠사 하나게키조에서 연다.",
+    "bioJa": "ディアステージが2026年12月1日に発表した5人組の期間限定ユニット。2027年2月25日に浅草花劇場でデビューライブ「Prelude」を開催。",
+    "xUrl": "https://x.com/Quinaria05",
+    "members": [
+     {
+      "name": "相沢梨紗",
+      "nameKo": "아이자와나시사"
+     },
+     {
+      "name": "天音みほ",
+      "nameKo": "아마네미호"
+     },
+     {
+      "name": "上花楓裏",
+      "nameKo": "우에하나모미지우라"
+     },
+     {
+      "name": "星咲花那",
+      "nameKo": "호시사키카나"
+     },
+     {
+      "name": "松岡ななせ",
+      "nameKo": "마츠오카나나세"
+     }
+    ]
+   }
+  },
+  {
+   "id": "portal-tick-9d2a64cb50",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st one-man",
+   "titleKo": "헤키노토추우시키 1st one-man live 『헤키하루 -aoharu-』",
+   "titleJa": "碧の途中式 1st one-man live 『碧春 -aoharu-』",
+   "team": "碧の途中式",
+   "teamKey": "碧の途中式",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "month": "2027-02",
+   "region": "tokyo",
+   "timeKo": "OPEN 17:00 / START 17:45",
+   "timeJa": "OPEN 17:00 / START 17:45",
+   "t0": "17:45",
+   "venueKo": "이케부쿠로harevutai",
+   "venueJa": "池袋harevutai",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E8%A2%8Bharevutai%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://ticketdive.com/event/aoharu_aoshiki",
+   "ticketUrl": "https://ticketdive.com/event/aoharu_aoshiki",
+   "ticketSales": [
+    {
+     "labelKo": "선행 추첨",
+     "labelJa": "先行抽選",
+     "kind": "lottery",
+     "start": "2026-12-07T22:00+09:00",
+     "end": "2027-01-06T23:59+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 1000,
+   "saleStart": "2026-12-07T22:00+09:00",
+   "saleEnd": "2027-01-06T23:59+09:00",
+   "mergedIds": [
+    "portal-even-54eb9e8d7d",
+    "portal-tick-9d2a64cb50"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/aoshikiinfo.webp",
+    "bioJa": "碧の途中式は東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
+    "xUrl": "https://x.com/aoshiki_info",
+    "members": [
+     {
+      "name": "月島るうな",
+      "nameKo": "쓰키시마루우나",
+      "photo": "assets/teams/aoshikiinfo-m1.webp",
+      "xUrl": "https://x.com/ruuna_aoshiki"
+     },
+     {
+      "name": "望月くるみ",
+      "nameKo": "모치즈키쿠루미",
+      "photo": "assets/teams/aoshikiinfo-m2.webp",
+      "xUrl": "https://x.com/kurumi_aoshiki"
+     },
+     {
+      "name": "汐見あんり",
+      "nameKo": "시오미안리",
+      "photo": "assets/teams/aoshikiinfo-m3.webp",
+      "xUrl": "https://x.com/anri_aoshiki"
+     },
+     {
+      "name": "日向まれ",
+      "nameKo": "휴우가마레",
+      "photo": "assets/teams/aoshikiinfo-m4.webp",
+      "xUrl": "https://x.com/mare_aoshiki"
+     },
+     {
+      "name": "涼木りおな",
+      "nameKo": "스즈키리오나",
+      "photo": "assets/teams/aoshikiinfo-m5.webp",
+      "xUrl": "https://x.com/riona_aoshiki"
+     },
+     {
+      "name": "桜井ゆうな",
+      "nameKo": "사쿠라이유우나",
+      "photo": "assets/teams/aoshikiinfo-m6.webp",
+      "xUrl": "https://x.com/yuuna_aoshiki"
+     },
+     {
+      "name": "齊藤まゆか",
+      "nameKo": "사이후지마유카",
+      "photo": "assets/teams/aoshikiinfo-m7.webp",
+      "xUrl": "https://x.com/mayuka_aoshiki"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=OSB9_U3gk6U",
+    "videoKind": "official_mv",
+    "title": "【Music Video】STELLA / 碧の途中式"
    }
   }
  ]

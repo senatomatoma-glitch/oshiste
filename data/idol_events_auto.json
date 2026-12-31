@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T22:29:28+09:00",
+ "generatedAt": "2027-01-01T04:01:14+09:00",
  "source": "osaka & tokyo livehouse official calendars (osaka: clubdrop.jp, beyond-osaka.jp, osaka-varon.jp, osaka-zeela.jp, vijon.jp, bangboo.jp / tokyo: zirco-tokyo.jp, deseo.co.jp, creato.bz, selene.studio, re-voice.tokyo)",
  "venues": [
   {
@@ -137,1323 +137,28 @@
   }
  ],
  "window": {
-  "from": "2026-12",
+  "from": "2027-01",
   "to": "2027-04"
  },
  "report": {
-  "months": 5,
-  "pages_ok": 103,
-  "pages_failed": 1,
+  "months": 4,
+  "pages_ok": 83,
+  "pages_failed": 0,
   "pages_missing": 2,
-  "entries": 913,
-  "kept": 344,
-  "dropped_past": 536,
-  "dropped_curated": 3,
+  "entries": 353,
+  "kept": 323,
+  "dropped_past": 0,
+  "dropped_curated": 2,
   "dropped_same": 12,
-  "dropped_non_idol_band": 31,
-  "detail_cached": 149,
-  "detail_fetched": 9,
+  "dropped_non_idol_band": 23,
+  "detail_cached": 140,
+  "detail_fetched": 7,
   "detail_failed": 0,
-  "keyword_filtered": 391,
+  "keyword_filtered": 200,
   "skipped": [],
-  "errors": [
-   "marz 2027-04 URLError"
-  ]
+  "errors": []
  },
  "events": [
-  {
-   "id": "auto-clubdrop-50060",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "아메무라",
-   "nook": true,
-   "auto": true,
-   "sourceSite": "clubdrop",
-   "detailUrl": "https://www.clubdrop.jp/schedule/detail/50060",
-   "artist": "VOLCANIC THUNDER II",
-   "tour": "アメリカ村 DROP 공식 스케줄",
-   "venue": "아메리카무라 DROP",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 13:30 / START 14:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "volcanic thunder ii 아메리카무라 drop 아메무라 osaka 2026-12-31 az-on 鳴ル神 magmaz",
-   "lineup": [
-    "AZ-ON",
-    "鳴ル神",
-    "MAGMAZ"
-   ],
-   "openTime": "13:30",
-   "startTime": "14:00",
-   "timeText": "",
-   "price": "【Sチケット】優先入場＋囲みチェキ付き ¥3,000 【Aチケット】一般前売 ¥0",
-   "ticketLinks": [],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [
-     "ロック",
-     "アイドルロック"
-    ],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-clubdrop-53347",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "아메무라",
-   "nook": true,
-   "auto": true,
-   "sourceSite": "clubdrop",
-   "detailUrl": "https://www.clubdrop.jp/schedule/detail/53347",
-   "artist": "Dromatsuri pre COUNTDOWN DROP 26/27",
-   "tour": "アメリカ村 DROP 공식 스케줄",
-   "venue": "아메리카무라 DROP",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 20:00 / START 20:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "dromatsuri pre countdown drop 26/27 아메리카무라 drop 아메무라 osaka 2026-12-31",
-   "lineup": [],
-   "openTime": "20:00",
-   "startTime": "20:00",
-   "timeText": "",
-   "price": "DOOR FREE（入場時別途1D代金¥700-必要）",
-   "ticketLinks": [],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "teamAttrs": {
-    "genders": [],
-    "categories": [],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsnext-15c005911e",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsnext",
-   "detailUrl": "https://hearts-web.net/next/live-schedule/12-31-4/",
-   "artist": "ピュアリーモンスター 2026大晦日スペシャル",
-   "tour": "오츠카 Hearts Next 공식 스케줄",
-   "venue": "오츠카 Hearts Next",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 10:45 / START 11:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "ピュアリーモンスター 2026大晦日スペシャル 오츠카 hearts next 오츠카 tokyo 2026-12-31 ピュアリーモンスター",
-   "venueJa": "大塚Hearts Next",
-   "tourJa": "大塚Hearts Next 公式スケジュール",
-   "venueQuery": "大塚Hearts Next",
-   "lineup": [
-    "ピュアリーモンスター"
-   ],
-   "openTime": "10:45",
-   "startTime": "11:00",
-   "timeText": "",
-   "price": "adv SSチケット(No.101〜110)：¥10,000 前売券(No.111〜)：¥3,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsnext-2adc3d4545",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsnext",
-   "detailUrl": "https://hearts-web.net/next/live-schedule/12-31%e4%b8%89%e9%83%a8/",
-   "artist": "エラバレシ 2026大晦日スペシャル",
-   "tour": "오츠카 Hearts Next 공식 스케줄",
-   "venue": "오츠카 Hearts Next",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 17:45 / START 18:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "エラバレシ 2026大晦日スペシャル 오츠카 hearts next 오츠카 tokyo 2026-12-31 エラバレシ",
-   "venueJa": "大塚Hearts Next",
-   "tourJa": "大塚Hearts Next 公式スケジュール",
-   "venueQuery": "大塚Hearts Next",
-   "lineup": [
-    "エラバレシ"
-   ],
-   "openTime": "17:45",
-   "startTime": "18:00",
-   "timeText": "",
-   "price": "adv SSチケット(No.501〜510)：¥10,000 前売券(No.511〜)：¥3,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsnext-a5c6b20012",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsnext",
-   "detailUrl": "https://hearts-web.net/next/live-schedule/12-31%e4%ba%8c%e9%83%a8-2/",
-   "artist": "大晦日うたいおさめ♡バクステライブ",
-   "tour": "오츠카 Hearts Next 공식 스케줄",
-   "venue": "오츠카 Hearts Next",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 14:00 / START 14:15",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "大晦日うたいおさめ♡バクステライブ 오츠카 hearts next 오츠카 tokyo 2026-12-31 熊本美和、もえのあずき、雨森セラ、神崎しほ、本木瞳、瀬戸山さくら、西愛花、東城陽葵",
-   "venueJa": "大塚Hearts Next",
-   "tourJa": "大塚Hearts Next 公式スケジュール",
-   "venueQuery": "大塚Hearts Next",
-   "lineup": [
-    "熊本美和、もえのあずき、雨森セラ、神崎しほ、本木瞳、瀬戸山さくら、西愛花、東城陽葵"
-   ],
-   "openTime": "14:00",
-   "startTime": "14:15",
-   "timeText": "",
-   "price": "adv SSチケット(No.301〜310)：¥10,000 前売券(No.311〜)：¥3,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsplus-0b03d94a0c",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsplus",
-   "detailUrl": "https://hearts-web.net/plus/live-schedule/12-31%e4%b8%89%e9%83%a8-2/",
-   "artist": "Baby'z Breath 2026大晦日スペシャル",
-   "tour": "오츠카 Hearts + 공식 스케줄",
-   "venue": "오츠카 Hearts +",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 19:45 / START 20:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "baby'z breath 2026大晦日スペシャル 오츠카 hearts + 오츠카 tokyo 2026-12-31 baby'z breath",
-   "venueJa": "大塚Hearts +",
-   "tourJa": "大塚Hearts+ 公式スケジュール",
-   "venueQuery": "大塚Hearts +",
-   "lineup": [
-    "Baby'z Breath"
-   ],
-   "openTime": "19:45",
-   "startTime": "20:00",
-   "timeText": "",
-   "price": "adv SSチケット(No.601〜610)：¥10,000 前売券(No.611〜)：¥3,000 後方撮影席(最大6名)：¥8,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsplus-32329f5ec9",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsplus",
-   "detailUrl": "https://hearts-web.net/plus/live-schedule/12-31%e4%ba%8c%e9%83%a8-2/",
-   "artist": "純情のアフィリア 2026大晦日スペシャル",
-   "tour": "오츠카 Hearts + 공식 스케줄",
-   "venue": "오츠카 Hearts +",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 16:00 / START 16:15",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "純情のアフィリア 2026大晦日スペシャル 오츠카 hearts + 오츠카 tokyo 2026-12-31 純情のアフィリア",
-   "venueJa": "大塚Hearts +",
-   "tourJa": "大塚Hearts+ 公式スケジュール",
-   "venueQuery": "大塚Hearts +",
-   "lineup": [
-    "純情のアフィリア"
-   ],
-   "openTime": "16:00",
-   "startTime": "16:15",
-   "timeText": "",
-   "price": "adv SSチケット(No.401〜410)：¥10,000 前売券(No.411〜)：¥3,000 後方撮影席(最大6名)：¥8,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-heartsplus-5691e93395",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "heartsplus",
-   "detailUrl": "https://hearts-web.net/plus/live-schedule/12-31-8/",
-   "artist": "Next☆Rico 2026大晦日スペシャル",
-   "tour": "오츠카 Hearts + 공식 스케줄",
-   "venue": "오츠카 Hearts +",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 12:30 / START 12:40",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "next☆rico 2026大晦日スペシャル 오츠카 hearts + 오츠카 tokyo 2026-12-31 next☆rico",
-   "venueJa": "大塚Hearts +",
-   "tourJa": "大塚Hearts+ 公式スケジュール",
-   "venueQuery": "大塚Hearts +",
-   "lineup": [
-    "Next☆Rico"
-   ],
-   "openTime": "12:30",
-   "startTime": "12:40",
-   "timeText": "",
-   "price": "adv SSチケット(No.201〜210)：¥10,000 前売券(No.211〜)：¥3,000 後方撮影席(最大6名)：¥8,000 / door ¥3,900",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-marz-48314",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "marz",
-   "detailUrl": "https://www.marz.jp/events/48314",
-   "artist": "AQBI DIG - PARTY",
-   "tour": "신주쿠 MARZ 공식 스케줄",
-   "venue": "신주쿠 MARZ",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 16:00 / START 16:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shinjuku--Tokyo--Japan",
-   "search": "aqbi dig - party 신주쿠 marz 신주쿠 tokyo 2026-12-31 fokalite bellring少女ハート ender yeahhhz",
-   "venueJa": "新宿MARZ",
-   "tourJa": "新宿MARZ 公式スケジュール",
-   "venueQuery": "新宿MARZ",
-   "lineup": [
-    "FOKALITE",
-    "BELLRING少女ハート",
-    "ENDER YEAHHHz"
-   ],
-   "openTime": "16:00",
-   "startTime": "16:30",
-   "timeText": "",
-   "price": "adv ¥3,000 / door ¥3,500 (+1drink¥600) / 1ドリンク",
-   "ticketLinks": [
-    {
-     "label": "LivePocket",
-     "url": "https://livepocket.jp/e/aqbidig-part"
-    }
-   ],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [
-     "female"
-    ],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-marz-48315",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "marz",
-   "detailUrl": "https://www.marz.jp/events/48315",
-   "artist": "AQBI DIG - COUNTDOWN",
-   "tour": "신주쿠 MARZ 공식 스케줄",
-   "venue": "신주쿠 MARZ",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 21:15 / START 21:45",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shinjuku--Tokyo--Japan",
-   "search": "aqbi dig - countdown 신주쿠 marz 신주쿠 tokyo 2026-12-31 fokalite bellring少女ハート ender yeahhhz",
-   "venueJa": "新宿MARZ",
-   "tourJa": "新宿MARZ 公式スケジュール",
-   "venueQuery": "新宿MARZ",
-   "lineup": [
-    "FOKALITE",
-    "BELLRING少女ハート",
-    "ENDER YEAHHHz"
-   ],
-   "openTime": "21:15",
-   "startTime": "21:45",
-   "timeText": "",
-   "price": "adv ¥3,000 / door ¥3,500 (+1drink¥600) / 1ドリンク",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [
-     "female"
-    ],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-revoice-7276",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "revoice",
-   "detailUrl": "https://re-voice.tokyo/schedule/post-7276/",
-   "artist": "萬華天祥越年大典",
-   "tour": "이케부쿠로 Re:voice 공식 스케줄",
-   "venue": "이케부쿠로 Re:voice",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 22:30 / START 22:50",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Toshima-City--Tokyo--Japan",
-   "search": "萬華天祥越年大典 이케부쿠로 re:voice 이케부쿠로 tokyo 2026-12-31 世ノ果テデ人形ハ唯哂フ。 東京トリロジー fandl alter eggo.",
-   "venueJa": "池袋リヴォイス",
-   "tourJa": "池袋リヴォイス 公式スケジュール",
-   "venueQuery": "池袋リヴォイス",
-   "lineup": [
-    "世ノ果テデ人形ハ唯哂フ。",
-    "東京トリロジー",
-    "FandL",
-    "Alter Eggo."
-   ],
-   "openTime": "22:30",
-   "startTime": "22:50",
-   "timeText": "",
-   "price": "一般入場券2,027円 ※フロアのエリア分けはございません ヨノハテ福袋付入場券30,000円(各メンバー3個) ・めえめえ未年だよヨノハテTシャツ※1※2 ・メンバーお手製おみくじ※2 ・ヨノハテ正月くじ10回分※3 ・謹賀新年囲みチェキ※4 ・ランダムヨノハテアパレル２点※1 ※1フリーサイズとなります※2指定メンバーのになります ※3通常時の籤引でも使用可能※4撮影時不在の際はメンバーのみで撮影 販売〆切12月31日20:30 当",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/ynhtbankan1231"
-    }
-   ],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "ticketSaleStart": "2026-12-20",
-   "ticketSales": [
-    {
-     "labelJa": "福袋付チケット(ヨノハテ用)",
-     "labelKo": "후쿠부쿠로츠키티켓 (요노하테요)",
-     "kind": "first",
-     "start": "2026-12-20T22:00+09:00",
-     "end": "2026-12-31T20:30+09:00",
-     "status": "closed"
-    },
-    {
-     "labelJa": "一般チケット",
-     "labelKo": "일반 티켓",
-     "kind": "first",
-     "start": "2026-12-20T22:00+09:00",
-     "end": "2026-12-31T22:30+09:00",
-     "status": "closed"
-    }
-   ],
-   "saleEnd": "2026-12-31T22:30+09:00",
-   "walkIn": "unknown",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-seata-56222",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "seata",
-   "detailUrl": "https://seata.jp/schedule/detail/56222",
-   "artist": "Bullet×Bullet vol.17 -年末SP-",
-   "tour": "키치조지 CLUB SEATA 공식 스케줄",
-   "venue": "키치조지 CLUB SEATA",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 17:00 / START 17:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Musashino--Tokyo--Japan",
-   "search": "bullet×bullet vol.17 -年末sp- 키치조지 club seata 키치조지 tokyo 2026-12-31",
-   "venueJa": "吉祥寺CLUB SEATA",
-   "tourJa": "吉祥寺CLUB SEATA 公式スケジュール",
-   "venueQuery": "吉祥寺CLUB SEATA",
-   "lineup": [],
-   "openTime": "17:00",
-   "startTime": "17:30",
-   "timeText": "",
-   "price": "ADV/DOOR ￥2,500/￥3,000 (1Drink代金￥700別途必要)",
-   "ticketLinks": [],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "walkIn": "ok",
-   "walkInNoteJa": "ADV/DOOR",
-   "walkInNoteKo": "예매·당일권 있음",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-shangrila-9872",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "shangrila",
-   "detailUrl": "https://www.shan-gri-la.jp/tokyo/2026/12/page/4/",
-   "artist": "二丁目の魁カミングアウト 年越しライブ 『魁カウントダウン2026-2027』",
-   "tour": "시모키타자와 シャングリラ 공식 스케줄",
-   "venue": "시모키타자와 샹그리라",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 23:00 / START 23:45",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Setagaya--Tokyo--Japan",
-   "search": "二丁目の魁カミングアウト 年越しライブ 『魁カウントダウン2026-2027』 시모키타자와 샹그리라 시모키타자와 tokyo 2026-12-31 二丁目の魁カミングアウト",
-   "venueJa": "下北沢シャングリラ",
-   "tourJa": "下北沢シャングリラ 公式スケジュール",
-   "venueQuery": "下北沢シャングリラ",
-   "lineup": [
-    "二丁目の魁カミングアウト"
-   ],
-   "openTime": "23:00",
-   "startTime": "23:45",
-   "timeText": "",
-   "price": "前売 ￥3,800 / 当日 ￥4,300 / （1ドリンク￥700別）",
-   "ticketLinks": [
-    {
-     "label": "LivePocket",
-     "url": "https://livepocket.jp/e/20261231_countdown"
-    }
-   ],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "ticketSales": [
-    {
-     "labelJa": "抽選 抽選販売受付",
-     "labelKo": "추첨 판매 접수",
-     "kind": "lottery",
-     "start": "2026-11-29T20:00+09:00",
-     "end": "2026-12-09T23:59+09:00",
-     "status": ""
-    },
-    {
-     "labelJa": "先着販売受付",
-     "labelKo": "선착 판매 접수",
-     "kind": "first",
-     "start": "2026-12-11T20:00+09:00",
-     "end": "2026-12-30T23:59+09:00",
-     "status": ""
-    }
-   ],
-   "saleEnd": "2026-12-30T23:59+09:00",
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥4,300",
-   "walkInNoteKo": "당일권 ¥4,300",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "major"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-shangrila-9914",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "shangrila",
-   "detailUrl": "https://www.shan-gri-la.jp/tokyo/2026/12/page/4/",
-   "artist": "『NEW AGE WEEKEND 2026 』FINAL COUNTDOWN",
-   "tour": "시모키타자와 シャングリラ 공식 스케줄",
-   "venue": "시모키타자와 샹그리라",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 11:00 / START 11:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Setagaya--Tokyo--Japan",
-   "search": "『new age weekend 2026 』final countdown 시모키타자와 샹그리라 시모키타자와 tokyo 2026-12-31 雨模様のソラリス somosomo kachidoki パピプペポは難しい may in film 猫の眼に宇宙 roy limited giirfriend メルクマールメルマール puremoroh kijō no kūron 棘-おどろ- 会心ノ一撃 your advisory board グデイ noreco のののん looparade",
-   "venueJa": "下北沢シャングリラ",
-   "tourJa": "下北沢シャングリラ 公式スケジュール",
-   "venueQuery": "下北沢シャングリラ",
-   "lineup": [
-    "雨模様のソラリス",
-    "SOMOSOMO",
-    "KACHIDOKI",
-    "パピプペポは難しい",
-    "may in film",
-    "猫の眼に宇宙",
-    "ROY Limited GIIRFRIEND",
-    "メルクマールメルマール",
-    "PUREMOROH",
-    "kijō no kūron",
-    "棘-おどろ-",
-    "会心ノ一撃",
-    "YOUR ADVISORY BOARD",
-    "グデイ",
-    "Noreco",
-    "のののん",
-    "LOOPARADE"
-   ],
-   "openTime": "11:00",
-   "startTime": "11:30",
-   "timeText": "",
-   "price": "前売：先行 ￥3,000 / 一般 ￥3,500 / 当日：￥4,300 / （1ドリンク￥700別）",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://t-dv.com/newageweekendfinal2026"
-    }
-   ],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "ticketSaleStart": "2026-12-11",
-   "ticketSales": [
-    {
-     "labelJa": "先行販売",
-     "labelKo": "선행 판매",
-     "kind": "first",
-     "start": "2026-12-11T22:00+09:00",
-     "end": "2026-12-16T23:59+09:00",
-     "status": "closed"
-    },
-    {
-     "labelJa": "一般販売",
-     "labelKo": "일반 판매",
-     "kind": "first",
-     "start": "2026-12-17T22:00+09:00",
-     "end": "2026-12-31T11:30+09:00",
-     "status": "closed"
-    }
-   ],
-   "saleEnd": "2026-12-31T11:30+09:00",
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥4,300",
-   "walkInNoteKo": "당일권 ¥4,300",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-starlounge-25659",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "starlounge",
-   "detailUrl": "https://starlounge.jp/2026/12/page/4/",
-   "artist": "『I LOVE YOU COUNTDOWN』 『あいらぶゆ〜コタツのかい -よふかしのまき-』",
-   "tour": "시부야 Star Lounge 공식 스케줄",
-   "venue": "시부야 Star Lounge",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 22:45 / START 23:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "『i love you countdown』 『あいらぶゆ〜コタツのかい -よふかしのまき-』 시부야 star lounge 시부야 tokyo 2026-12-31 カイジューバイミー スパンコールグッドタイムズ",
-   "venueJa": "渋谷Star Lounge",
-   "tourJa": "渋谷Star Lounge 公式スケジュール",
-   "venueQuery": "渋谷Star Lounge",
-   "lineup": [
-    "カイジューバイミー",
-    "スパンコールグッドタイムズ"
-   ],
-   "openTime": "22:45",
-   "startTime": "23:30",
-   "timeText": "",
-   "price": "前売 3,980円+1D ★ミニ年越しそば付！ / 前売 1,500円+1D",
-   "ticketLinks": [],
-   "goodsPrices": [],
-   "detailParsed": true,
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-vampkin-50200",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "vampkin",
-   "detailUrl": "https://vampkin.jp/schedule/detail/50200",
-   "artist": "コドモメンタル女子遊戯〜URTHANATOS〜CountDown SP",
-   "tour": "아사쿠사 VAMPKIN 공식 스케줄",
-   "venue": "아사쿠사 VAMPKIN",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "開場 20:30 / 開演 21:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Taito--Tokyo--Japan",
-   "search": "コドモメンタル女子遊戯〜urthanatos〜countdown sp 아사쿠사 vampkin 아사쿠사 tokyo 2026-12-31 ぜんぶ君のせいだ。 tokyoてふてふ not secured,loose ends 弐ノ名 うそ吐生 ナイショ 幽世脅嚇 丑03 企画",
-   "venueJa": "浅草VAMPKIN",
-   "tourJa": "浅草VAMPKIN 公式スケジュール",
-   "venueQuery": "浅草VAMPKIN",
-   "lineup": [
-    "ぜんぶ君のせいだ。",
-    "TOKYOてふてふ",
-    "Not Secured,Loose Ends",
-    "弐ノ名",
-    "うそ吐生 ナイショ",
-    "幽世脅嚇",
-    "丑03"
-   ],
-   "openTime": "",
-   "startTime": "",
-   "timeText": "開場 20:30 / 開演 21:00",
-   "price": "おそばチケ：¥10,000 一般前売：¥3,500 当日：¥4,500",
-   "ticketLinks": [],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥4,500",
-   "walkInNoteKo": "당일권 ¥4,500",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-varon-52591",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "신사이바시",
-   "nook": true,
-   "auto": true,
-   "sourceSite": "varon",
-   "detailUrl": "https://osaka-varon.jp/schedule/detail/52591",
-   "artist": "『 LAST ONE-MAN — THE LAST RESONANCE 』",
-   "tour": "心斎橋VARON 공식 스케줄",
-   "venue": "신사이바시 VARON",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 16:00 / START 16:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "『 last one-man — the last resonance 』 신사이바시 varon 신사이바시 osaka 2026-12-31 sync sens",
-   "lineup": [
-    "sync sens"
-   ],
-   "openTime": "16:00",
-   "startTime": "16:30",
-   "timeText": "",
-   "price": "前売：￥2500 当日：￥3000 （1D別）",
-   "ticketLinks": [
-    {
-     "label": "TIGET",
-     "url": "https://tiget.net/events/544273"
-    }
-   ],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "ticketSales": [
-    {
-     "labelJa": "チケット販売",
-     "labelKo": "티켓 판매",
-     "kind": "general",
-     "start": "2026-12-04T15:00+09:00",
-     "end": "",
-     "status": ""
-    }
-   ],
-   "ticketSaleStart": "2026-12-04",
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥3000",
-   "walkInNoteKo": "당일권 ¥3000",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-varon-57584",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "신사이바시",
-   "nook": true,
-   "auto": true,
-   "sourceSite": "varon",
-   "detailUrl": "https://osaka-varon.jp/schedule/detail/57584",
-   "artist": "風神・雷神年末SP",
-   "tour": "心斎橋VARON 공식 스케줄",
-   "venue": "신사이바시 VARON",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 11:00 / START 11:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "風神・雷神年末sp 신사이바시 varon 신사이바시 osaka 2026-12-31 sync sens ディノゾール ちくわ fortuness social×match 妖狐繚乱 luvhz lyricalpopparadox",
-   "lineup": [
-    "sync sens",
-    "ディノゾール",
-    "ちくわ",
-    "Fortuness",
-    "SOCIAL×MATCH",
-    "妖狐繚乱",
-    "LuvHz",
-    "LyricalPopParadox"
-   ],
-   "openTime": "11:00",
-   "startTime": "11:30",
-   "timeText": "",
-   "price": "前売：￥2500 当日：￥3000 （1D別）",
-   "ticketLinks": [
-    {
-     "label": "TIGET",
-     "url": "https://tiget.net/events/546003"
-    }
-   ],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "ticketSales": [
-    {
-     "labelJa": "チケット販売",
-     "labelKo": "티켓 판매",
-     "kind": "general",
-     "start": "2026-12-10T12:00+09:00",
-     "end": "",
-     "status": ""
-    }
-   ],
-   "ticketSaleStart": "2026-12-10",
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥3000",
-   "walkInNoteKo": "당일권 ¥3000",
-   "teamAttrs": {
-    "genders": [
-     "female"
-    ],
-    "categories": [
-     "underground"
-    ],
-    "genres": [
-     "かわいい系",
-     "王道系"
-    ],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-varon-57588",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "신사이바시",
-   "nook": true,
-   "auto": true,
-   "sourceSite": "varon",
-   "detailUrl": "https://osaka-varon.jp/schedule/detail/57588",
-   "artist": "『むげんこんぜカウントダウンワンマンライブ2026→2027\"宴\"』",
-   "tour": "心斎橋VARON 공식 스케줄",
-   "venue": "신사이바시 VARON",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 22:00 / START 23:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Chuo-Ward--Osaka--Japan",
-   "search": "『むげんこんぜカウントダウンワンマンライブ2026→2027\"宴\"』 신사이바시 varon 신사이바시 osaka 2026-12-31 むげんこんぜ",
-   "lineup": [
-    "むげんこんぜ"
-   ],
-   "openTime": "22:00",
-   "startTime": "23:30",
-   "timeText": "",
-   "price": "プレゼント付優先エリアチケット ￥4,000円 / 一般エリアチケット ￥500円 (1D別)",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/MugenKon"
-    }
-   ],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "walkIn": "unknown",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-zirco-54427",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "zirco",
-   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/54427",
-   "artist": "BRIGHT FUTURE IDOL Vol.19 年末SP",
-   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
-   "venue": "신주쿠 Zirco Tokyo",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 10:00 / START 10:30",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shinjuku--Tokyo--Japan",
-   "search": "bright future idol vol.19 年末sp 신주쿠 zirco tokyo 신주쿠 tokyo 2026-12-31 空想ロマンス blueberry girls センチメンタル喫茶",
-   "venueJa": "新宿Zirco Tokyo",
-   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
-   "venueQuery": "新宿Zirco Tokyo",
-   "lineup": [
-    "空想ロマンス",
-    "Blueberry Girls",
-    "センチメンタル喫茶"
-   ],
-   "openTime": "10:00",
-   "startTime": "10:30",
-   "timeText": "",
-   "price": "前方￥3,500 /一般¥500/当日券各+¥1,000(1Drink代金￥700別途必要)",
-   "ticketLinks": [],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "walkIn": "ok",
-   "walkInNoteJa": "当日券 +¥1,000",
-   "walkInNoteKo": "당일권 +¥1,000",
-   "teamAttrs": {
-    "genders": [
-     "female"
-    ],
-    "categories": [
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "idol"
-    ]
-   }
-  },
-  {
-   "id": "auto-zirco-58164",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "sourceSite": "zirco",
-   "detailUrl": "https://www.zirco-tokyo.jp/schedule/detail/58164",
-   "artist": "Zirco Tokyo Presents エグイ日つくりました。-2026-2027 COUNTDOWN SP-",
-   "tour": "신주쿠 Zirco Tokyo 공식 스케줄",
-   "venue": "신주쿠 Zirco Tokyo",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 15:40 / START 16:00",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shinjuku--Tokyo--Japan",
-   "search": "zirco tokyo presents エグイ日つくりました。-2026-2027 countdown sp- 신주쿠 zirco tokyo 신주쿠 tokyo 2026-12-31 すごいバンド名にしたかった。 ドナーノンシュガー 大石裕太郎 トラケミスト heart rate queen ワンショット cuckoo(クーク) sutebo days,near land 夜が明ければ manaty",
-   "venueJa": "新宿Zirco Tokyo",
-   "tourJa": "新宿Zirco Tokyo 公式スケジュール",
-   "venueQuery": "新宿Zirco Tokyo",
-   "lineup": [
-    "すごいバンド名にしたかった。",
-    "ドナーノンシュガー",
-    "大石裕太郎",
-    "トラケミスト",
-    "HEART RATE QUEEN",
-    "ワンショット",
-    "Cuckoo(クーク)",
-    "SUTEBO",
-    "Days,near LAND",
-    "夜が明ければ",
-    "MANATY"
-   ],
-   "openTime": "15:40",
-   "startTime": "16:00",
-   "timeText": "OPEN 15:40 / START 16:00 変更となっております",
-   "price": "ADV/DOOR ￥3,500/￥4,000- (1Drink代金￥700別途必要)",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/WpWwUDftbtGmnL"
-    }
-   ],
-   "detailParsed": true,
-   "goodsPrices": [],
-   "ticketSaleStart": "2026-12-02",
-   "ticketSales": [
-    {
-     "labelJa": "一般販売",
-     "labelKo": "일반 판매",
-     "kind": "first",
-     "start": "2026-12-02T21:00+09:00",
-     "end": "2026-12-31T16:00+09:00",
-     "status": "closed"
-    }
-   ],
-   "saleEnd": "2026-12-31T16:00+09:00",
-   "walkIn": "ok",
-   "walkInNoteJa": "ADV/DOOR",
-   "walkInNoteKo": "예매·당일권 있음",
-   "teamAttrs": {
-    "genders": [],
-    "categories": [
-     "artist",
-     "underground"
-    ],
-    "genres": [],
-    "targets": [
-     "artist",
-     "idol"
-    ]
-   }
-  },
   {
    "id": "auto-deseo-80359af440",
    "cat": "chika",
@@ -15449,8 +14154,8 @@
      "url": "https://t-dv.com/UNBRACE0125"
     }
    ],
-   "goodsPrices": [],
    "detailParsed": true,
+   "goodsPrices": [],
    "teamAttrs": {
     "genders": [
      "female"
@@ -21731,6 +20436,19 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2026-12-29",
+   "ticketSales": [
+    {
+     "labelJa": "先行抽選",
+     "labelKo": "선행 추첨",
+     "kind": "lottery",
+     "start": "2026-12-24T20:00+09:00",
+     "end": "2027-01-01T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-01-01T23:59+09:00",
+   "walkIn": "unknown",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -21788,6 +20506,26 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSaleStart": "2027-02-26",
+   "ticketSales": [
+    {
+     "labelJa": "3月抽選",
+     "labelKo": "3월 추첨",
+     "kind": "lottery",
+     "start": "2027-02-18T20:00+09:00",
+     "end": "2027-02-25T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "3月先着",
+     "labelKo": "3월 선착",
+     "kind": "first",
+     "start": "2027-02-26T10:00+09:00",
+     "end": "2027-03-10T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-03-10T23:59+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥0",
    "walkInNoteKo": "당일권 ¥0",
@@ -21902,6 +20640,18 @@
    ],
    "detailParsed": true,
    "goodsPrices": [],
+   "ticketSaleStart": "2026-12-12",
+   "ticketSales": [
+    {
+     "labelJa": "一般販売",
+     "labelKo": "일반 판매",
+     "kind": "first",
+     "start": "2026-12-12T21:00+09:00",
+     "end": "2027-03-12T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-03-12T23:59+09:00",
    "walkIn": "ok",
    "walkInNoteJa": "ADV/DOOR",
    "walkInNoteKo": "예매·당일권 있음",
@@ -22072,6 +20822,28 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "抽選 抽選販売受付",
+     "labelKo": "추첨 판매 접수",
+     "kind": "lottery",
+     "start": "2027-01-16T20:00+09:00",
+     "end": "2027-01-23T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "先着販売受付",
+     "labelKo": "선착 판매 접수",
+     "kind": "first",
+     "start": "2027-01-30T12:00+09:00",
+     "end": "2027-03-22T23:59+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-03-22T23:59+09:00",
+   "walkIn": "ok",
+   "walkInNoteJa": "当日券 ¥6,500",
+   "walkInNoteKo": "당일권 ¥6,500",
    "teamAttrs": {
     "genders": [],
     "categories": [
@@ -22256,9 +21028,28 @@
    ],
    "goodsPrices": [],
    "detailParsed": true,
+   "ticketSales": [
+    {
+     "labelJa": "抽選 プレオーダー（先行抽選）",
+     "labelKo": "푸레오다(선행 추첨)",
+     "kind": "lottery",
+     "start": "2026-12-16T21:00+09:00",
+     "end": "2026-12-22T23:59+09:00",
+     "status": ""
+    },
+    {
+     "labelJa": "先着 一般",
+     "labelKo": "선착 일반",
+     "kind": "first",
+     "start": "2027-01-09T21:00+09:00",
+     "end": "2027-03-30T17:00+09:00",
+     "status": ""
+    }
+   ],
+   "saleEnd": "2027-03-30T17:00+09:00",
    "walkIn": "ok",
-   "walkInNoteJa": "当日券 ¥5500",
-   "walkInNoteKo": "당일권 ¥5500",
+   "walkInNoteJa": "当日券あり",
+   "walkInNoteKo": "당일권 있음",
    "teamAttrs": {
     "genders": [],
     "categories": [
