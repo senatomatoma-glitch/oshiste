@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T12:36:43+09:00",
+ "generatedAt": "2026-12-31T13:05:57+09:00",
  "today": "2026-12-31",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-01-31"
  },
  "counts": {
-  "total": 37,
-  "debut": 23,
+  "total": 38,
+  "debut": 24,
   "member_restart": 14,
   "new_member": 14,
   "restart": 0,
   "byMonth": {
    "2026-12": 2,
-   "2027-01": 35
+   "2027-01": 36
   },
   "byRegion": {
-   "tokyo": 32,
+   "tokyo": 33,
    "osaka": 5,
    "nagoya": 0,
    "fukuoka": 0,
@@ -58,7 +58,7 @@
      "kind": "first",
      "start": "2026-12-08T22:00+09:00",
      "end": "2026-12-31T12:40+09:00",
-     "status": "open"
+     "status": "closed"
     },
     {
      "labelKo": "일반·신규티켓 판매",
@@ -66,7 +66,7 @@
      "kind": "first",
      "start": "2026-12-08T22:30+09:00",
      "end": "2026-12-31T12:40+09:00",
-     "status": "open"
+     "status": "closed"
     }
    ],
    "walkIn": "ok",
@@ -2524,14 +2524,107 @@
    }
   },
   {
-   "id": "portal-tick-c3985a16da",
+   "id": "auto-selene-21763",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st Oneman",
+   "titleKo": "미루피오레 1st Oneman Live",
+   "titleJa": "ミルフィオーレ 1st Oneman Live",
+   "team": "ミルフィオーレ",
+   "teamKey": "ミルフィオーレ",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:00 / START 19:00",
+   "timeJa": "OPEN 18:00 / START 19:00",
+   "t0": "19:00",
+   "venueKo": "시로카네다카나와 SELENE b2",
+   "venueJa": "白金高輪SELENE b2",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AASELENE%20b2",
+   "detailUrl": "https://www.selene.studio/hall/schedule/events/index.html?r=21763",
+   "ticketUrl": "https://tiget.net/events/535725",
+   "ticketSales": [
+    {
+     "labelKo": "티켓 판매",
+     "labelJa": "チケット販売",
+     "kind": "general",
+     "start": "2026-11-03T10:25+09:00",
+     "end": "",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 2000,
+   "validFrom": "2026-11-03",
+   "saleStart": "2026-11-03T10:25+09:00",
+   "mergedIds": [
+    "auto-selene-21763"
+   ],
+   "teamProfile": {
+    "photo": "assets/teams/milfiinfo.webp",
+    "bioJa": "ミルフィオーレは東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
+    "xUrl": "https://x.com/milfi_info",
+    "members": [
+     {
+      "name": "茉白まろ",
+      "nameKo": "마츠시라마로",
+      "photo": "assets/teams/milfiinfo-m1.webp",
+      "xUrl": "https://x.com/milfi_maro"
+     },
+     {
+      "name": "姫野愛雪",
+      "nameKo": "히메노아이유키",
+      "photo": "assets/teams/milfiinfo-m2.webp",
+      "xUrl": "https://x.com/milfi_ayu"
+     },
+     {
+      "name": "天満凛",
+      "nameKo": "덴마린",
+      "photo": "assets/teams/milfiinfo-m3.webp",
+      "xUrl": "https://x.com/milfi_rin"
+     },
+     {
+      "name": "菜乃美沙",
+      "nameKo": "나노미사",
+      "photo": "assets/teams/milfiinfo-m4.webp",
+      "xUrl": "https://x.com/milfi_misa"
+     },
+     {
+      "name": "藍音ふみな",
+      "nameKo": "아이오토후미나",
+      "photo": "assets/teams/milfiinfo-m5.webp",
+      "xUrl": "https://x.com/milfi_fumina"
+     },
+     {
+      "name": "彩羽すい",
+      "nameKo": "사이하네스이",
+      "photo": "assets/teams/milfiinfo-m6.webp",
+      "xUrl": "https://x.com/milfi_sui"
+     },
+     {
+      "name": "紡希るる",
+      "nameKo": "보마레루루",
+      "photo": "assets/teams/milfiinfo-m7.webp",
+      "xUrl": "https://x.com/milfi_ruru"
+     }
+    ]
+   },
+   "video": {
+    "url": "https://www.youtube.com/watch?v=bHqhaM7w_w8",
+    "videoKind": "official_mv",
+    "title": "キラメクミライ - ミルフィオーレ (Music Video)"
+   }
+  },
+  {
+   "id": "auto-selene-21690",
    "kind": "debut",
    "badge": "debut",
    "keyword": "デビュー",
-   "titleKo": "아토리에파렏토 데뷔라이브『보쿠하코노아토리에데 키미노쇼쿠니코이오시타. 』",
-   "titleJa": "アトリエパレット デビューライブ『僕はこのアトリエで キミの色に恋をした。』",
-   "team": "Atelier Palette",
-   "teamKey": "atelierpalette",
+   "titleKo": "아토리에파렏토 데뷔라이브",
+   "titleJa": "アトリエパレット デビューライブ",
+   "team": "アトリエパレット",
+   "teamKey": "アトリエパレット",
    "start": "2027-01-29",
    "end": "2027-01-29",
    "month": "2027-01",
@@ -2539,10 +2632,10 @@
    "timeKo": "OPEN 17:15 / START 18:15",
    "timeJa": "OPEN 17:15 / START 18:15",
    "t0": "18:15",
-   "venueKo": "시로가네타카와SELENE b2",
+   "venueKo": "시로카네다카나와 SELENE b2",
    "venueJa": "白金高輪SELENE b2",
-   "map": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AASELENE%20b2%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AASELENE%20b2",
+   "detailUrl": "https://www.selene.studio/hall/schedule/events/index.html?r=21690",
    "ticketUrl": "https://ticketdive.com/event/AtelierPalet_2027-01-29",
    "ticketSales": [
     {
@@ -2571,147 +2664,12 @@
     }
    ],
    "walkIn": "unknown",
-   "priceJpy": 2500,
    "validFrom": "2026-12-10",
    "saleStart": "2026-12-01T20:00+09:00",
    "saleEnd": "2027-01-29T18:15+09:00",
    "mergedIds": [
-    "portal-tick-c3985a16da"
-   ],
-   "teamProfile": {
-    "photo": "assets/teams/atelierpalette.webp",
-    "bioKo": "2027년 1월 29일 데뷔. 7인조 3개 그룹 'Sugar Lily'·'Aether Note'·'Daisy Noir' 총 21명의 아이돌 프로젝트. 시로가네타카와 SELENE b2에서 데뷔 라이브를 연다.",
-    "bioJa": "2027年1月29日デビュー。7人組の3グループ「Sugar Lily」「Aether Note」「Daisy Noir」総勢21名によるアイドルプロジェクト。「きっと見つかる、あなただけの『色』」を掲げ、白金高輪SELENE b2でデビューライブを開催。",
-    "xUrl": "https://x.com/_AtelierPalette",
-    "members": [
-     {
-      "name": "新井累那",
-      "nameKo": "아라이 루나",
-      "photo": "assets/teams/atelierpalette-m1.webp",
-      "xUrl": "https://x.com/AP_LUNA_SL"
-     },
-     {
-      "name": "桃瀬おうか",
-      "nameKo": "모모세 오우카",
-      "photo": "assets/teams/atelierpalette-m2.webp",
-      "xUrl": "https://x.com/AP_OUKA_SL"
-     },
-     {
-      "name": "甘音なつみ",
-      "nameKo": "아마네 나쓰미",
-      "photo": "assets/teams/atelierpalette-m3.webp",
-      "xUrl": "https://x.com/AP_NATSUMI_SL"
-     },
-     {
-      "name": "月城優愛",
-      "nameKo": "쓰키시로 유아",
-      "photo": "assets/teams/atelierpalette-m4.webp",
-      "xUrl": "https://x.com/AP_YUA_SL"
-     },
-     {
-      "name": "夢咲もあ",
-      "nameKo": "유메사키 모아",
-      "photo": "assets/teams/atelierpalette-m5.webp",
-      "xUrl": "https://x.com/AP_MOA_SL"
-     },
-     {
-      "name": "白鳥沙凪乃",
-      "nameKo": "시라토리 사나노",
-      "photo": "assets/teams/atelierpalette-m6.webp",
-      "xUrl": "https://x.com/AP_SANANO_SL"
-     },
-     {
-      "name": "猫宮あいか",
-      "nameKo": "네코미야 아이카",
-      "photo": "assets/teams/atelierpalette-m7.webp",
-      "xUrl": "https://x.com/AP_AIKA_SL"
-     },
-     {
-      "name": "宮園結花",
-      "nameKo": "미야조노 유카",
-      "photo": "assets/teams/atelierpalette-m8.webp",
-      "xUrl": "https://x.com/AP_YUUKA_EN"
-     },
-     {
-      "name": "花守杏",
-      "nameKo": "하나모리 안",
-      "photo": "assets/teams/atelierpalette-m9.webp",
-      "xUrl": "https://x.com/AP_ANN_EN"
-     },
-     {
-      "name": "星見あかり",
-      "nameKo": "호시미 아카리",
-      "photo": "assets/teams/atelierpalette-m10.webp",
-      "xUrl": "https://x.com/AP_AKARI_EN"
-     },
-     {
-      "name": "緒川みや",
-      "nameKo": "오가와 미야",
-      "photo": "assets/teams/atelierpalette-m11.webp",
-      "xUrl": "https://x.com/AP_MIYA_EN"
-     },
-     {
-      "name": "藤嶋奏羽",
-      "nameKo": "후지시마 칸나",
-      "photo": "assets/teams/atelierpalette-m12.webp",
-      "xUrl": "https://x.com/AP_KANNA_EN"
-     },
-     {
-      "name": "透羽せいら",
-      "nameKo": "도와 세이라",
-      "photo": "assets/teams/atelierpalette-m13.webp",
-      "xUrl": "https://x.com/AP_SEIRA_EN"
-     },
-     {
-      "name": "藍原紬",
-      "nameKo": "이하라 쓰무기",
-      "photo": "assets/teams/atelierpalette-m14.webp",
-      "xUrl": "https://x.com/AP_TSUMUGI_EN"
-     },
-     {
-      "name": "詩月美遥",
-      "nameKo": "우타쓰키 미노리",
-      "photo": "assets/teams/atelierpalette-m15.webp",
-      "xUrl": "https://x.com/AP_MINORI_DN"
-     },
-     {
-      "name": "可愛ふに",
-      "nameKo": "가와이 후니",
-      "photo": "assets/teams/atelierpalette-m16.webp",
-      "xUrl": "https://x.com/AP_FUNI_DN"
-     },
-     {
-      "name": "白木美羽",
-      "nameKo": "시라키 미우",
-      "photo": "assets/teams/atelierpalette-m17.webp",
-      "xUrl": "https://x.com/AP_MIU_DN"
-     },
-     {
-      "name": "久遠莉子",
-      "nameKo": "구온 리코",
-      "photo": "assets/teams/atelierpalette-m18.webp",
-      "xUrl": "https://x.com/AP_RIKO_DN"
-     },
-     {
-      "name": "海老野ちひろ",
-      "nameKo": "에비노 치히로",
-      "photo": "assets/teams/atelierpalette-m19.webp",
-      "xUrl": "https://x.com/AP_CHIHIRO_DN"
-     },
-     {
-      "name": "星名しほ",
-      "nameKo": "호시나 시호",
-      "photo": "assets/teams/atelierpalette-m20.webp",
-      "xUrl": "https://x.com/AP_SHIHO_DN"
-     },
-     {
-      "name": "黒川莉央",
-      "nameKo": "구로카와 리오",
-      "photo": "assets/teams/atelierpalette-m21.webp",
-      "xUrl": "https://x.com/AP_RIO_DN"
-     }
-    ]
-   }
+    "auto-selene-21690"
+   ]
   },
   {
    "id": "portal-tick-d6d34bb671",

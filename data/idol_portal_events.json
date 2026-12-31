@@ -329,9 +329,9 @@
   "cached_prices_filled": 429,
   "records_total": 4158,
   "dropped_owarai_venue": 1,
-  "dropped_non_idol_venue": 24,
+  "dropped_non_idol_venue": 2,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 1,
+  "dropped_duplicate": 6,
   "dropped_non_admission": 6,
   "status": "cached",
   "cleaned_placeholder": 3,
@@ -343,8 +343,18 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 1.5,
-  "events_now": 2706
+  "age_hours": 2.1,
+  "events_now": 2717,
+  "ticketdive_refresh": {
+   "pages_ok": 141,
+   "pages_failed": 0,
+   "records": 1047,
+   "kept": 895,
+   "status": "collected",
+   "td_added": 23,
+   "td_patched": 2,
+   "td_expanded": 0
+  }
  },
  "events": [
   {
@@ -622,44 +632,6 @@
    "alsoFrom": [
     "idol_live"
    ]
-  },
-  {
-   "id": "portal-even-6590e89c2c",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "eventernote",
-   "detailUrl": "https://www.eventernote.com/events/501592",
-   "artist": "シュレーディンガーの犬 6th anniversary LIVE『Metaphysics』",
-   "tour": "출처: 이벤터노트",
-   "venue": "渋谷ストリームホール(SHIBUYA STREAM HALL)",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "dateLabel": "2026.12.31(목)",
-   "time": "OPEN 15:00 / START 16:00",
-   "openTime": "15:00",
-   "startTime": "16:00",
-   "timeText": "",
-   "lineup": [
-    "シュレーディンガーの犬"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "シュレーディンガーの犬 6th anniversary live『metaphysics』 渋谷ストリームホール(shibuya stream hall) シュレーディンガーの犬",
-   "tourJa": "出典：イベンターノート"
   },
   {
    "id": "portal-even-7d884e5967",
@@ -9469,6 +9441,50 @@
    "walkIn": "unknown"
   },
   {
+   "id": "portal-tick-1083f62431",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Metaphysics",
+   "artist": "シュレーディンガーの犬 6th anniversary LIVE『Metaphysics』",
+   "tour": "출처: TicketDive",
+   "venue": "渋谷ストリームホール",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dateLabel": "2026.12.31(목)",
+   "time": "OPEN 15:00 / START 16:00",
+   "openTime": "15:00",
+   "startTime": "16:00",
+   "timeText": "OPEN 15:00 / START 16:00",
+   "lineup": [
+    "シュレーディンガーの犬"
+   ],
+   "price": "¥1,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "シュレーディンガーの犬 6th anniversary live『metaphysics』 渋谷ストリームホール シュレーディンガーの犬",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Metaphysics"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-15345b1bb6",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -10259,6 +10275,50 @@
    ],
    "alsoFrom": [
     "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-dbf83027a5",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/katabanoneman_reborninthesky1231",
+   "artist": "KATACOTO＊BANKワンマンライブ〜Reborn in the Sky〜",
+   "tour": "출처: TicketDive",
+   "venue": "SHIBUYA DIVE",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dateLabel": "2026.12.31(목)",
+   "time": "OPEN 15:10 / START 15:30",
+   "openTime": "15:10",
+   "startTime": "15:30",
+   "timeText": "OPEN 15:10 / START 15:30",
+   "lineup": [
+    "KATACOTO＊BANK"
+   ],
+   "price": "¥3,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2026-12-31",
+    "checkout": "2027-01-01",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "katacoto＊bankワンマンライブ〜reborn in the sky〜 shibuya dive katacoto＊bank",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/katabanoneman_reborninthesky1231"
+    }
    ]
   },
   {
@@ -12446,6 +12506,50 @@
    "eventType": "その他"
   },
   {
+   "id": "portal-tick-173a9ea77d",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/ONECUP0101",
+   "artist": "ONE CUP",
+   "tour": "출처: TicketDive",
+   "venue": "新宿DHNoA",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 03:00 / START 03:15",
+   "openTime": "03:00",
+   "startTime": "03:15",
+   "timeText": "OPEN 03:00 / START 03:15",
+   "lineup": [
+    "あいすなっつ"
+   ],
+   "price": "¥1,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shinjuku--Tokyo--Japan",
+   "search": "one cup 新宿dhnoa あいすなっつ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/ONECUP0101"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-522bad5f7f",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -12544,6 +12648,54 @@
    "eventType": "ライブ",
    "alsoFrom": [
     "idol_live"
+   ]
+  },
+  {
+   "id": "portal-tick-958daf6edd",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/03sCUY3TCUnvG1qL38xv",
+   "artist": "『あいらぶゆ〜コタツのかい -よふかしのまき-』",
+   "tour": "출처: TicketDive",
+   "venue": "渋谷Star lounge",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 02:40 / START 02:55",
+   "openTime": "02:40",
+   "startTime": "02:55",
+   "timeText": "OPEN 02:40 / START 02:55",
+   "lineup": [
+    "カイジューバイミー",
+    "スパンコールグッドタイムズ"
+   ],
+   "price": "¥1,500",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "『あいらぶゆ〜コタツのかい -よふかしのまき-』 渋谷star lounge カイジューバイミー スパンコールグッドタイムズ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/03sCUY3TCUnvG1qL38xv"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -56083,6 +56235,61 @@
    "tourJa": "出典：もりのみやキューズモールBASE"
   },
   {
+   "id": "portal-tick-0f603e4f60",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/270109sonouti",
+   "artist": "「ソノウチ」",
+   "tour": "출처: TicketDive",
+   "venue": "恵比寿CreAto (東京都渋谷区東3丁目14-19 オークヒルズ B1F)",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dateLabel": "2027.1.9(토)",
+   "time": "OPEN 10:00 / START 10:15",
+   "openTime": "10:00",
+   "startTime": "10:15",
+   "timeText": "OPEN 10:00 / START 10:15",
+   "lineup": [
+    "AOSTARIA",
+    "お願い!!フルハウス",
+    "キミイロプロジェクト",
+    "sequel",
+    "ZIPPYS",
+    "BLUE REGRET。",
+    "prologue",
+    "MARUKADO",
+    "レッスントゥミー"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-09",
+    "checkout": "2027-01-10",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "「ソノウチ」 恵比寿creato (東京都渋谷区東3丁目14-19 オークヒルズ b1f) aostaria お願い!!フルハウス キミイロプロジェクト sequel zippys blue regret。 prologue marukado レッスントゥミー",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/270109sonouti"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tick-11ccfa53e3",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -67274,6 +67481,75 @@
    ]
   },
   {
+   "id": "portal-tick-44353a5fe2",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/DFkIAlXV27Or8k",
+   "artist": "Etoile WINTER 2027",
+   "tour": "출처: TicketDive",
+   "venue": "上野恩賜公園 野外ステージ",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 11:10 / START 11:30",
+   "openTime": "11:10",
+   "startTime": "11:30",
+   "timeText": "OPEN 11:10 / START 11:30",
+   "lineup": [
+    "±♡(プラマイハート)",
+    "アイドルキャリア",
+    "Bibbidi Chu",
+    "May Love Rouge",
+    "♮リアスクライブ",
+    "Tool to",
+    "Ange Mellow",
+    "恋に落ちる確率は限りなく低いが0じゃない",
+    "恋するプロローグ",
+    "Lilite tune",
+    "mahoroba",
+    "REMIC",
+    "Re:IDOL",
+    "ATARAYO",
+    "ミライズ",
+    "Red Radiance",
+    "4次元コンパス",
+    "きゅんと大本命",
+    "BabyDoll",
+    "My Starry Diary",
+    "TERIOS",
+    "MAKE ONE",
+    "BrainBeat",
+    "Tiara Palette",
+    "HoLo!HaLo!",
+    "ﾃﾞｨﾃﾞｨｽｺｯｺ!!"
+   ],
+   "price": "¥2,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "etoile winter 2027 上野恩賜公園 野外ステージ ±♡(プラマイハート) アイドルキャリア bibbidi chu may love rouge ♮リアスクライブ tool to ange mellow 恋に落ちる確率は限りなく低いが0じゃない 恋するプロローグ lilite tune mahoroba remic re:idol atarayo ミライズ red radiance 4次元コンパス きゅんと大本命 babydoll my starry diary terios make one brainbeat tiara palette holo!halo! ﾃﾞｨﾃﾞｨｽｺｯｺ!!",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/DFkIAlXV27Or8k"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-4b2cc0c373",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -67761,6 +68037,53 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/0110_akiba"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-db3c11513b",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/kirapyuup-winter-shifuku-tokutenkai-20270110",
+   "artist": "キラピュアップ 冬の私服大特典会♡",
+   "tour": "출처: TicketDive",
+   "venue": "ふれあい貸し会議室 梅田No128",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 12:50 / START 13:00",
+   "openTime": "12:50",
+   "startTime": "13:00",
+   "timeText": "OPEN 12:50 / START 13:00",
+   "lineup": [
+    "キラピュアップ"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Kita-Ward--Osaka--Japan",
+   "search": "キラピュアップ 冬の私服大特典会♡ ふれあい貸し会議室 梅田no128 キラピュアップ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/kirapyuup-winter-shifuku-tokutenkai-20270110"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -100090,6 +100413,61 @@
    ]
   },
   {
+   "id": "portal-tick-2ea7fed3f6",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/AC0119",
+   "artist": "Abstract Colorful",
+   "tour": "출처: TicketDive",
+   "venue": "アメリカ村 FANJ twice",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "dateLabel": "2027.1.19(화)",
+   "time": "OPEN 17:30 / START 18:00",
+   "openTime": "17:30",
+   "startTime": "18:00",
+   "timeText": "OPEN 17:30 / START 18:00",
+   "lineup": [
+    "柊ゆう",
+    "むげんこんぜ",
+    "妄想ヒロイン",
+    "無花果とマシンガン",
+    "matatabi",
+    "デスキャンディ",
+    "ネテルダイヤ",
+    "ココロシンドローム",
+    "SANUGLOW"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-19",
+    "checkout": "2027-01-20",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "abstract colorful アメリカ村 fanj twice 柊ゆう むげんこんぜ 妄想ヒロイン 無花果とマシンガン matatabi デスキャンディ ネテルダイヤ ココロシンドローム sanuglow",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/AC0119"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tick-4211b783d8",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -108166,6 +108544,73 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/battankyu_tokyo"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-39e0f04925",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/hypelikeit",
+   "artist": "Hype Like it!",
+   "tour": "출처: TicketDive",
+   "venue": "幕張メッセ国際展示場1-3ホール",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "dateLabel": "2027.1.23(토)",
+   "time": "OPEN 10:00 / START 12:00",
+   "openTime": "10:00",
+   "startTime": "12:00",
+   "timeText": "OPEN 10:00 / START 12:00",
+   "lineup": [
+    "KANA-BOON",
+    "Saucy Dog",
+    "フレデリック",
+    "go!go!vanillas",
+    "Chevon",
+    "WurtS",
+    "Enfants",
+    "DURDN",
+    "Laura day romance",
+    "the奥歯’s",
+    "TENSAIBAND BEYOND",
+    "TENDOUJI",
+    "ハイプラ AUDITION ACT",
+    "THE ORAL CIGARETTES",
+    "ハルカミライ",
+    "10-FEET",
+    "04 Limited Sazabys",
+    "BLUE ENCOUNT",
+    "HEY-SMITH",
+    "SPARK!!SOUND!!SHOW!!",
+    "Wienners",
+    "DENIMS",
+    "古舘佑太郎(BAND SET)",
+    "LITE"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-23",
+    "checkout": "2027-01-24",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chiba--Japan",
+   "search": "hype like it! 幕張メッセ国際展示場1-3ホール kana-boon saucy dog フレデリック go!go!vanillas chevon wurts enfants durdn laura day romance the奥歯’s tensaiband beyond tendouji ハイプラ audition act the oral cigarettes ハルカミライ 10-feet 04 limited sazabys blue encount hey-smith spark!!sound!!show!! wienners denims 古舘佑太郎(band set) lite",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/hypelikeit"
     }
    ]
   },
@@ -118968,6 +119413,53 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/1st-Anniversary-Live_firstplaylist"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-6d487585cc",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Nounaikyunkeiho",
+   "artist": "脳内パステル 5.5th Anniversary oneman live「脳内きゅん警報」",
+   "tour": "출처: TicketDive",
+   "venue": "なんばHatch",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "dateLabel": "2027.1.29(금)",
+   "time": "OPEN 17:00 / START 18:30",
+   "openTime": "17:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 17:00 / START 18:30",
+   "lineup": [
+    "脳内パステル"
+   ],
+   "price": "¥1,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-29",
+    "checkout": "2027-01-30",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "脳内パステル 5.5th anniversary oneman live「脳内きゅん警報」 なんばhatch 脳内パステル",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Nounaikyunkeiho"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -131975,6 +132467,69 @@
    ]
   },
   {
+   "id": "portal-tick-ac00a76c49",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/HNSRise_vol5",
+   "artist": "ハルニシオン主催「ハルライズ OSAKA」",
+   "tour": "출처: TicketDive",
+   "venue": "なんばHatch",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "dateLabel": "2027.2.11(목)",
+   "time": "OPEN 11:15 / START 12:00",
+   "openTime": "11:15",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:15 / START 12:00",
+   "lineup": [
+    "ハルニシオン",
+    "AsIs",
+    "THE ENCORE",
+    "アンスリューム",
+    "カラフルスクリーム",
+    "君に、胸キュン。",
+    "Quubi",
+    "こみっきゅおん！",
+    "Kolokol",
+    "ナナコロビヤオキ",
+    "NANIWA NOISE",
+    "Palette Parade",
+    "HIBANA",
+    "feelNEO",
+    "fishbowl",
+    "MyDearDarlin'",
+    "Merry BAD TUNE."
+   ],
+   "price": "¥3,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-11",
+    "checkout": "2027-02-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ハルニシオン主催「ハルライズ osaka」 なんばhatch ハルニシオン asis the encore アンスリューム カラフルスクリーム 君に、胸キュン。 quubi こみっきゅおん！ kolokol ナナコロビヤオキ naniwa noise palette parade hibana feelneo fishbowl mydeardarlin' merry bad tune.",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/HNSRise_vol5"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tick-cab5f19212",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -136005,6 +136560,50 @@
    "walkIn": "ok",
    "walkInNoteJa": "当日券 ¥4,500",
    "walkInNoteKo": "당일권 ¥4,500"
+  },
+  {
+   "id": "portal-tick-25f1f44c5a",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/fd45thoneman",
+   "artist": "FIRST DREAM 5th ONE MAN LIVE",
+   "tour": "출처: TicketDive",
+   "venue": "白金高輪SELENE b2",
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "dateLabel": "2027.2.18(목)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "FIRST DREAM"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-18",
+    "checkout": "2027-02-19",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Minato--Tokyo--Japan",
+   "search": "first dream 5th one man live 白金高輪selene b2 first dream",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/fd45thoneman"
+    }
+   ]
   },
   {
    "id": "portal-even-1d5a6b3f07",
@@ -142749,5 +143348,6 @@
     }
    ]
   }
- ]
+ ],
+ "ticketdiveRefreshedAt": "2026-12-31T13:05:57+09:00"
 }
