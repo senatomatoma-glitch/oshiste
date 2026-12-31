@@ -174,7 +174,7 @@ test('data/idol_member_sns.json: 6,965명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
   assert.equal(MEMBER.counts.instagram, 2967, '미유 IG 전수 검증 2,986(2026-12-31 IG 미수집 발굴 배치 +68) − 랭킹 밖 2 − 공유(팀 계정 7핸들 17명)');
-  assert.equal(MEMBER.counts.tiktok, 2781, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 + batch2 statsV2 실측 128 + 2차 시트 채택 261');
+  assert.equal(MEMBER.counts.tiktok, 2885, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 + batch2 statsV2 실측 128 + 2차 시트 채택 261 + 3차 시트 채택 104');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);

@@ -52,11 +52,11 @@ class TikTokBatch2MergeTests(unittest.TestCase):
         self.assertEqual(c["members"], 6965)
         self.assertEqual(c["x"], 6965)
         self.assertEqual(c["instagram"], 2967)
-        self.assertEqual(c["tiktok"], 2781)                       # 2,520 + 261
-        self.assertEqual(c["badges"], {"X": 3574, "X+IG": 610, "X+IG+TT": 2357, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2781)
+        self.assertEqual(c["tiktok"], 2885)                       # 2,781 + TikTok 3차 104
+        self.assertEqual(c["badges"], {"X": 3574, "X+IG": 506, "X+IG+TT": 2461, "X+TT": 424})
+        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2885)
         self.assertEqual(sum(c["badges"].values()), 6965)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2781)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2885)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"],
@@ -66,10 +66,10 @@ class TikTokBatch2MergeTests(unittest.TestCase):
         c = self.ms["counts"]
         ig_group = c["badges"]["X+IG"] + c["badges"]["X+IG+TT"]
         self.assertEqual(ig_group, 2967)
-        self.assertEqual(c["badges"]["X+IG+TT"], 2357)
-        self.assertAlmostEqual(2357 / 2967 * 100, 79.44, places=2)
+        self.assertEqual(c["badges"]["X+IG+TT"], 2461)
+        self.assertAlmostEqual(2461 / 2967 * 100, 82.95, places=2)
         nulls = [m for m in self.ms["members"] if m["badge"] == "X+IG" and m["tiktok"] is None]
-        self.assertEqual(len(nulls), 610)
+        self.assertEqual(len(nulls), 506)
 
     # ---------- batch3 출처 메타 ----------
     def test_batch3_meta(self):
@@ -178,9 +178,9 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     # ---------- sns_not_found ----------
     def test_sns_not_found_member_tiktok(self):
         lst = self.nf["member"]["tiktok"]
-        self.assertEqual(len(lst), 137)
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 137)
-        self.assertEqual(self.nf["counts"]["total"]["tiktok"], 137 + self.nf["counts"]["team"]["tiktok"])
+        self.assertEqual(len(lst), 128)
+        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 128)
+        self.assertEqual(self.nf["counts"]["total"]["tiktok"], 128 + self.nf["counts"]["team"]["tiktok"])
         # 신규 14 (10221 실측)
         for url in ("https://www.tiktok.com/@tiktok_yunanan", "https://www.tiktok.com/@seika0705",
                     "https://www.tiktok.com/@58maaya58", "https://www.tiktok.com/@ayapri_lucy",

@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-31T14:22:16+09:00",
+ "generatedAt": "2026-12-31T15:11:14+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1972054,
- "sha256": "b5203b7951810da8011840df82821efb5546b756926cf2635b71dcfaa8b004d9",
+ "outBytes": 1981405,
+ "sha256": "5f198a7feec583f7de624f4c47be6a463ac0bc2dbfbc107ca05665870ede725c",
  "counts": {
   "members": 6965,
   "x": 6965,
   "instagram": 2967,
-  "tiktok": 2781,
+  "tiktok": 2885,
   "badges": {
    "X": 3574,
-   "X+IG": 610,
-   "X+IG+TT": 2357,
+   "X+IG": 506,
+   "X+IG+TT": 2461,
    "X+TT": 424
   },
   "uncollected": {
    "instagram": 3998,
-   "tiktok": 4184
+   "tiktok": 4080
   }
  },
  "sources": {
@@ -51,17 +51,17 @@
    }
   },
   "tiktok": {
-   "file": "result_member_tiktok_merged_2026-12-31_v3.json",
+   "file": "result_member_tiktok_merged_2026-12-31_v4.json",
    "status": "final",
-   "total_targets": 2936,
-   "done_terminal": 2936,
+   "total_targets": 3031,
+   "done_terminal": 3031,
    "counts": {
-    "ok": 2798,
-    "not_found": 137,
+    "ok": 2902,
+    "not_found": 128,
     "gated": 1,
-    "total": 2936
+    "total": 3031
    },
-   "updated_at": "2026-12-31T14:22:13+09:00",
+   "updated_at": "2026-12-31T15:11:11+09:00",
    "manualAdds": [
     {
      "handle": "chitose_yoshino",
@@ -257,6 +257,110 @@
      "note": "계정 존재/제한(gated) — 죽은 링크 아님 → sns_not_found 미등재 · null 유지"
     },
     "note": "채택 261 은 전원 기존 배지 X+IG(값 null)였고 가드·K-POP·보호·팀 공식·비율 이상치에 걸린 멤버 0. 새 URL 중 sns_not_found 기존 목록 충돌 0. 교체 5명의 죽은 옛 URL 5개는 sns_not_found 에서 제거."
+   },
+   "batch4": {
+    "what": "TikTok 3차(유키 2차 추가분) 미반영 104명 무료 statsV2 실측 → 채택 104명 병합 (가드 0 · gated 1 · 신규 not_found 0)",
+    "collectedAt": "2026-12-31 14:59:36~15:04:44 JST (urllib + 일반 브라우저 UA · 1.5~2.0초 sleep 순차 GET · 차단 0 · mismatch 0)",
+    "checkpoint": "scratch-tiktok-batch3-scan/batch3_statsv2_checkpoint.json",
+    "ready": "scratch-tiktok-batch3-scan/batch3_ready_to_merge.json",
+    "sheet": "https://docs.google.com/spreadsheets/d/1Hin-ZVyjggcwr85Rd_AXesoklvKBz__d9ZwOWpecfkw (TikTok 미수집 탭, 2026-12-31 14:57 JST 스냅샷)",
+    "targets": 104,
+    "accepted": 104,
+    "acceptedByOwner": {
+     "유키": 104
+    },
+    "guarded": 0,
+    "gated": 1,
+    "notFound": 0,
+    "notFoundNew": 0,
+    "applied": {
+     "newRecords": 95,
+     "replacedDeadRecords": 9,
+     "deadAdded": 0
+    },
+    "replacedDeadUrls": [
+     {
+      "name": "加賀美るい",
+      "team": "かけっこ！",
+      "old": "https://www.tiktok.com/@ruikagami_sp",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@ruitankagami",
+      "followers": 1718
+     },
+     {
+      "name": "藤野ゆず",
+      "team": "Sophià la Mode",
+      "old": "https://www.tiktok.com/@sophia_yuzu",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@sophia_yuzu_",
+      "followers": 1544
+     },
+     {
+      "name": "雨咲ゆめ",
+      "team": "TubeRose",
+      "old": "https://www.tiktok.com/@yume_amesaki1118",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@yume_amesaki",
+      "followers": 1513
+     },
+     {
+      "name": "かぐや",
+      "team": "アイドル失格",
+      "old": "https://www.tiktok.com/@noidol_new",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@noidol_kaguya",
+      "followers": 1388
+     },
+     {
+      "name": "島田杏南",
+      "team": "めたセン",
+      "old": "https://www.tiktok.com/@anna.metasen5",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@anna_metasen",
+      "followers": 1131
+     },
+     {
+      "name": "水城さあら",
+      "team": "ParaLulu",
+      "old": "https://www.tiktok.com/@sqarq_s2",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@paralulu_saara",
+      "followers": 960
+     },
+     {
+      "name": "日向ひな",
+      "team": "SUGAR☆VEGA.com",
+      "old": "https://www.tiktok.com/@yoake_hina",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@hina__vega",
+      "followers": 788
+     },
+     {
+      "name": "向葵あむ",
+      "team": "HiMEMENT",
+      "old": "https://www.tiktok.com/@amuhimeno2nd",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@hinata_amutan",
+      "followers": 263
+     },
+     {
+      "name": "揺みなも",
+      "team": "syqsyq",
+      "old": "https://www.tiktok.com/@yurumina_syqsyq",
+      "oldStatus": "not_found(10221)",
+      "new": "https://www.tiktok.com/@minamo_syqsyq",
+      "followers": 149
+     }
+    ],
+    "guards": [],
+    "gatedKeepNull": {
+     "name": "鳴音すず",
+     "team": "PSYRO",
+     "handle": "suzu2341",
+     "statusCode": 209002,
+     "note": "계정 존재/제한(gated) — 죽은 링크 아님 → sns_not_found 미등재 · null 유지 (1차·2차·3차 동일)"
+    },
+    "note": "채택 104 는 전원 기존 배지 X+IG(값 null)였고 가드·K-POP·보호·팀 공식·비율 이상치에 걸린 멤버 0. 새 URL 중 sns_not_found 기존 목록 충돌 0. 교체 9명의 죽은 옛 URL 9개는 sns_not_found 에서 제거. 신규 죽은 링크 0."
    }
   }
  },
@@ -520,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3574, \"X+IG\": 610, \"X+IG+TT\": 2357, \"X+TT\": 424}"
+   "detail": "{\"X\": 3574, \"X+IG\": 506, \"X+IG+TT\": 2461, \"X+TT\": 424}"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -535,7 +639,7 @@
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "2781 <= 2798"
+   "detail": "2885 <= 2902"
   },
   {
    "name": "guards excluded == 0",
@@ -661,7 +765,7 @@
    ]
   },
   "tiktok": {
-   "shown": 2781,
+   "shown": 2885,
    "top": [
     {
      "rank": 1,
@@ -847,6 +951,7 @@
   "tiktok batch2: O 공란 null 161 + 시트 O 반올림 71 = 232명 라이브 statsV2 실측(2026-12-31 11:15~11:26 JST) → null 128명 정확값 채움 · 반올림 71명 정확값 교체 · null 32명 죽은 링크(10221) · 1명 gated(209002, null 유지). tiktok 2,392 → 2,520, X+IG+TT 1,905 → 2,033, X+IG 994 → 866 (65.71% → 70.13%). 상세 sources.tiktok.batch2.",
   "tiktokUrl 추적 쿼리 정규화 32명(#119718): ?is_from_webapp / sender_device / ?_t&_r / ?lang 제거 — profiles·teams·member_sns tiktokUrl 만 변경(팔로워·status 무변경).",
   "instagram: 2026-12-31 미유 IG 미수집 발굴 배치 병합 → instagram 2,899→2,967 (+68) · X+IG 994→999 · X+IG+TT 1,905→1,968 · X 3,580→3,575 · X+TT 487→424. 상세 sources.instagram.batch2.",
-  "tiktok batch3(2차 시트 322명 statsV2 실측): 채택 261명 병합 → tiktok 2,520→2,781 (+261) · X+IG+TT 2,096→2,357 · X+IG 871→610 (70.64%→79.44%) · 가드 2(月白りか·稲荷めりぃ)·gated 1(鳴音すず) null 유지 · 죽은 링크 58(신규 14) → sns_not_found member.tiktok 128→137 (+14 신규 −5 교체로 살아난 옛 URL). 상세 sources.tiktok.batch3."
+  "tiktok batch3(2차 시트 322명 statsV2 실측): 채택 261명 병합 → tiktok 2,520→2,781 (+261) · X+IG+TT 2,096→2,357 · X+IG 871→610 (70.64%→79.44%) · 가드 2(月白りか·稲荷めりぃ)·gated 1(鳴音すず) null 유지 · 죽은 링크 58(신규 14) → sns_not_found member.tiktok 128→137 (+14 신규 −5 교체로 살아난 옛 URL). 상세 sources.tiktok.batch3.",
+  "tiktok batch4(TikTok 3차·유키 2차 추가분 104명 statsV2 실측): 채택 104명 병합 → tiktok 2,781→2,885 (+104) · X+IG+TT 2,357→2,461 · X+IG 610→506 (79.44%→82.95%) · 가드 0 · gated 1(鳴音すず) null 유지 · 신규 not_found 0 · 교체로 살아난 옛 죽은 URL 9개 제거 → sns_not_found member.tiktok 137→128. 상세 sources.tiktok.batch4."
  ]
 }

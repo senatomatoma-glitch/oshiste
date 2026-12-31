@@ -144,3 +144,34 @@
 - `data/sns_not_found.json` `member.tiktok` 128 → **137**(신규 14 추가 − 교체로 살아난 옛 URL 5 제거). `member.instagram` 154 · `team.*` 그대로. 새로 반영한 261개 URL 중 dead 목록 충돌 **0**.
 - `data/member_sns_totals_report.json` `allPass: true` · `sources.tiktok.batch3` 에 대상/채택/가드/교체 이력 기록.
 - 검증: 신규 `tests/test_tiktok_batch2_261.py` 12건 · 갱신(tiktok544_merge · tiktok_statsv2_232 · ig66_merge · sns_not_found · member_sns_ranking.cjs) · Python 1,777건 · Node 382 pass.
+
+## 9. batch4 — TikTok 3차(유키 2차 추가분 104명) 채택 104명 병합 (2026-12-31 14:59~15:04 JST)
+
+시트 `TikTok 미수집` 탭(1Hin-ZVyjggcwr85Rd_AXesoklvKBz__d9ZwOWpecfkw, 14:57 JST 스냅샷)에서 유키가 13:56~14:38 `2차`로 새로 채운
+**N열 TikTok URL 104명**을 무료 statsV2 실측(순차 GET · 1.5~2.0초 sleep · 차단 0)으로 확인해 **채택 104명**을 `idol_member_sns.json` · 프로필 · `sns_not_found` 에 반영했다.
+
+| 구분 | 건수 | 내용 |
+| --- | ---: | --- |
+| 대상 | 104 | 전원 유키 `2차` 기입분 (기존 922행 중 미반영 165 = 신규 104 + 기존 dead 58 + 가드 2 + gated 1) |
+| **채택** | **104** | `statusCode 0` · `uniqueId` 일치 · `followers > 0` — 전원 기존 배지 `X+IG`(TikTok 값 null) |
+| 가드 | 0 | 비율 이상치(최대 21.13배) · 공유 핸들 · 팀 공식 · 보호·K-POP 해당 0 |
+| gated | 1 | 鳴音すず `@suzu2341` 209002(계정 존재/제한) → null 유지 · `sns_not_found` 미등재 (1차·2차·3차 동일) |
+| not_found | 0 | 신규 죽은 링크 0 (104 전원 생존 계정) |
+
+- 프로필 `memberProfiles[].tiktokUrl`: **빈칸 95 채움 · 죽은 URL 9 교체** — 島田杏南 `@anna.metasen5`→`@anna_metasen` 1,131 · 藤野ゆず `@sophia_yuzu`→`@sophia_yuzu_` 1,544 · 揺みなも `@yurumina_syqsyq`→`@minamo_syqsyq` 149 · 加賀美るい `@ruikagami_sp`→`@ruitankagami` 1,718 · 水城さあら `@sqarq_s2`→`@paralulu_saara` 960 · 向葵あむ `@amuhimeno2nd`→`@hinata_amutan` 263 · かぐや `@noidol_new`→`@noidol_kaguya` 1,388 · 雨咲ゆめ `@yume_amesaki1118`→`@yume_amesaki` 1,513 · 日向ひな `@yoake_hina`→`@hina__vega` 788 (9건 모두 기존 URL 이 10221 죽음 확인). 살아있는 정상 URL 덮어쓰기 **0**.
+  - 표기 변형 중복 팀 행(SAKA-SAMA · ワガママきいて？？)에도 같은 URL 반영 — `idol_team_profiles.json` 3,037 → **3,133**(+95+1) · `idol_teams.json` 3,037 → **3,133**(+94+2).
+- `data/idol_member_sns.json` 재빌드:
+
+| | 변경 전 | 변경 후 |
+| --- | ---: | ---: |
+| tiktok 값 있는 멤버 | 2,781 | **2,885** (+104) |
+| 배지 `X+IG+TT` | 2,357 | **2,461** |
+| 배지 `X+IG` | 610 | **506** |
+| 배지 `X` / `X+TT` | 3,574 / 424 | 그대로 |
+| **X+IG 멤버 중 TikTok 보유율(값 기준)** | 79.44% | **82.95%** (2,461/2,967) |
+
+(멤버 6,965명 · 미수집 tiktok 4,080명 · `member_sns_totals_report.json` `checks` allPass)
+
+- `data/sns_not_found.json` `member.tiktok` 137 → **128**(교체로 살아난 옛 URL 9개 제거 · 신규 0). `member.instagram` 154 · `team.*` 그대로. 새로 반영한 104개 URL 중 dead 목록 충돌 **0**.
+- `data/member_sns_totals_report.json` `allPass: true` · `sources.tiktok.batch4` 에 대상/채택/교체 이력 기록.
+- 검증: 신규 `tests/test_tiktok_batch3_104.py` 12건 · 갱신(tiktok544_merge · tiktok_statsv2_232 · ig66_merge · tiktok_batch2_261 · sns_not_found · member_sns_ranking.cjs) · Python 1,818건(스킵 4) · Node 390 pass/1 skip.
