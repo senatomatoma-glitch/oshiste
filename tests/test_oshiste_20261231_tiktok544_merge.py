@@ -55,24 +55,23 @@ class TikTok544MergeTests(unittest.TestCase):
         self.assertEqual(c["members"], 6966)
         self.assertEqual(c["x"], 6966)
         self.assertEqual(c["instagram"], 2899)
-        self.assertEqual(c["tiktok"], 2392)
-        self.assertEqual(c["badges"], {"X": 3580, "X+IG": 994, "X+IG+TT": 1905, "X+TT": 487})
-        self.assertEqual(c["uncollected"]["tiktok"], 6966 - 2392)
+        self.assertEqual(c["tiktok"], 2520)
+        self.assertEqual(c["badges"], {"X": 3580, "X+IG": 866, "X+IG+TT": 2033, "X+TT": 487})
+        self.assertEqual(c["uncollected"]["tiktok"], 6966 - 2520)
         self.assertEqual(sum(c["badges"].values()), 6966)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2392)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2520)
         # 모든 tiktok 값은 정수 > 0 또는 null (0 금지)
         for m in self.ms["members"]:
             self.assertTrue(m["tiktok"] is None or (isinstance(m["tiktok"], int) and m["tiktok"] > 0), m["handle"])
 
     def test_x_ig_tiktok_share(self):
-        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7%
+        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% (batch2 statsV2 실측)
         ig_group = self.ms["counts"]["badges"]["X+IG"] + self.ms["counts"]["badges"]["X+IG+TT"]
         self.assertEqual(ig_group, 2899)
-        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 1905)
-        self.assertAlmostEqual(1905 / 2899, 0.6571, places=3)
-        # 값 기준. URL (profile tiktokUrl) 확인 기준으로는 null 팔로워 161명까지 포함
+        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2033)
+        self.assertAlmostEqual(2033 / 2899, 0.7013, places=3)
         nulls = [a for a in self.ms["members"] if a["badge"] == "X+IG" and a["tiktok"] is None]
-        self.assertEqual(len(nulls), 994)
+        self.assertEqual(len(nulls), 866)
 
     # ---------- 지정 검증 3건 ----------
     def test_miyama_ryo_exact_11949(self):
@@ -127,15 +126,24 @@ class TikTok544MergeTests(unittest.TestCase):
         self.assertEqual(self.ms["sources"]["tiktok"]["manualAdds"][0]["handle"], "chitose_yoshino")
 
     def test_null_followers_stay_null_not_zero(self):
-        # O 공란 → URL 은 프로필에 넣지만 tiktok 값은 null(미수집)
-        m = self.byh["momoka_ito1206"]
-        self.assertIsNone(m["tiktok"])
-        self.assertNotIn("tiktokUrl", m)
+        # O 공란 161명 중 batch2(2026-12-31 11:15~11:26 statsV2 실측): 128명 값 채움 · 32명 죽은 링크(10221) · 1명 gated(209002)
+        m = self.byh["momoka_ito1206"]   # 伊藤百花 — null 이었으나 batch2 statsV2 200,730 으로 채워짐
+        self.assertEqual(m["tiktok"], 200730)
         self.assertEqual(self._pt("AKB48", "伊藤百花")["tiktokUrl"], "https://www.tiktok.com/@ito_momoka1206")
         self.assertEqual(self._teams_pt("AKB48", "伊藤百花")["tiktokUrl"], "https://www.tiktok.com/@ito_momoka1206")
+        # 죽은 링크(10221) — null 유지, member_sns 에 tiktokUrl 없음
+        d = self.byh["tws_nanase"]   # 廣川奈々聖 (わーすた) @nanaseven_n
+        self.assertIsNone(d["tiktok"])
+        self.assertNotIn("tiktokUrl", d)
+        # gated(209002, 계정 존재 확인 — 죽은 링크 아님) — null 유지
+        g = self.byh["psyro_suzu"]   # 鳴音すず (PSYRO) @suzu2341
+        self.assertIsNone(g["tiktok"])
         c = self.ms["counts"]
-        self.assertEqual(c["uncollected"]["tiktok"], 4574)
+        self.assertEqual(c["uncollected"]["tiktok"], 4446)
         self.assertEqual(self.ms["sources"]["tiktok"]["batch1"]["nullFollowers"], 161)
+        b2 = self.ms["sources"]["tiktok"]["batch2"]
+        self.assertEqual(b2["targets"], {"null": 161, "round": 71, "total": 232})
+        self.assertEqual(b2["applied"], {"null_ok": 128, "null_not_found": 32, "null_gated": 1, "round_ok": 71, "round_not_found": 0})
 
     # ---------- 보호 가드 ----------
     def test_protected_minor_not_exposed(self):
@@ -159,7 +167,7 @@ class TikTok544MergeTests(unittest.TestCase):
         self.assertEqual(len(ex["shared_tiktok_url"]), 2)
         self.assertEqual(sorted(x["handle"] for x in ex["tt_ratio_verified_ok"]), ["euph__kanon", "reidol_fuka"])
         # 長池風果 — 비율 이상치 가드 대상(53.9배)이지만 X 프로필 OG 바이오 링크·nickname 으로 본인 확인 → 통과
-        self.assertEqual(self.byh["reidol_fuka"]["tiktok"], 124900)
+        self.assertEqual(self.byh["reidol_fuka"]["tiktok"], 124874)   # batch2 statsV2 실측(시트 O 124,900 반올림 → 정확값)
         # 月白りか·稲荷めりぃ — 기존 가드 유지(비율 이상치 · 공유 핸들)
         self.assertIsNone(self.byh["rika_laftia"]["tiktok"])
         self.assertIsNone(self.byh["mofrurock_mary_"]["tiktok"])
@@ -171,7 +179,7 @@ class TikTok544MergeTests(unittest.TestCase):
             u = m.get("tiktokUrl")
             if u:
                 self.assertNotIn(_norm(u), dead, f"{m['handle']} {u}")
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 96)
+        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 128)   # 96 + batch2 죽은 링크 32
         # 교체된 죽은 URL 은 프로필에서 사라지고 목록에서도 빠졌다
         for u in ("https://www.tiktok.com/@itomomo_ka1206", "https://www.tiktok.com/@y_karen1116", "https://www.tiktok.com/@kkk_0201"):
             self.assertNotIn(u, self.nf["member"]["tiktok"])
@@ -183,7 +191,7 @@ class TikTok544MergeTests(unittest.TestCase):
         pc = sum(1 for t in self.prof["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         tc = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         self.assertEqual(pc, 2779)   # 2,282 → +497 (빈칸) / 교체 28 은 자리 그대로
-        self.assertEqual(tc, 2767)   # 2,281 → +486 (idol_teams 에 행이 있는 팀만)
+        self.assertGreaterEqual(tc, 2767)   # 2,281 → +486 (idol_teams 는 sync 가 다시 만들 때마다 팀 행이 변동 — 2,767+α)
         # 프로필 URL 이 죽은 흔적(@yuna_hkt48)이나 보호 팀에 새 tiktokUrl 0
         for t in self.prof["teams"]:
             for m in t.get("memberProfiles") or []:

@@ -91,3 +91,24 @@
 - 신규 테스트 `tests/test_oshiste_20261231_tiktok544_merge.py` 13건 — counts · 지정 3건 · 제보 5명 · null · 보호 가드 · excluded · sns_not_found 충돌 0 · 프로필/팀 파일
 - 기존 테스트 최소 갱신: `tests/test_oshiste_member_sns_ranking.cjs` (tiktok 2,026→2,392 · tt_team_official 8→6 · 핸들 5개) · `tests/test_oshiste_sns_not_found.py` (member.tiktok 121→96)
 - Python 1,705건 + Node 383건 통과(잡 1은 기존 skip).
+
+## 6. batch2 — null 161명 + 시트 O 반올림 71명 statsV2 실측 (2026-12-31 11:15~11:26 JST)
+
+무료·읽기 전용 순차 GET(`urllib` + 일반 브라우저 UA + `ja-JP`, 요청 간 1.5~2.0초 sleep, `--resume` 체크포인트)으로 232명의 TikTok 공개 프로필 `statsV2.followerCount` 를 직접 실측했다. 차단(403/429/캡차/빈 응답) 0건 · 연속 차단 중단 없음.
+
+| 구분 | 대상 | 결과 |
+| --- | ---: | --- |
+| null(O 공란) 161명 | 161 | **statsV2 정확값 128명** 채움 · **죽은 링크 32명**(statusCode 10221 → `sns_not_found` 등재) · **gated 1명** (鳴音すず @suzu2341 — statusCode 209002, 계정 존재 확인 코드라 죽은 링크 아님 → null 유지) |
+| 시트 O 100단위 반올림 71명 | 71 | **전원 statsV2 정확값으로 교체** (예 立花琴未 461,500→**461,495** · 松本ももな 393,000→**392,989** · 大信田美月 85,600→**85,574** · 河口夏音 39,200→**39,248** · 長池風果 124,900→**124,874**) |
+
+- 채택 조건: `webapp.user-detail.statusCode == 0` · `statsV2.followerCount` 정수 > 0 · `uniqueId` == 요청 핸들. 10221(계정 없음)은 죽은 링크, 209002 는 계정 존재 gated(제외 목록에도 안 넣음).
+- 결과: `tiktok` **2,392 → 2,520**(+128) · `X+IG+TT` 1,905 → **2,033** · `X+IG` 994 → **866** · **X+IG 멤버 2,899명 중 TikTok 보유율 65.71% → 70.13%** · `sns_not_found` member.tiktok 96 → **128** · `member_sns_totals_report.json` `allPass: true`.
+- 가드 변동 없음: tt_team_official 6 · tt_ratio_outlier 3 · shared_tiktok_url 2 · tt_ratio_verified_ok 2.
+
+## 7. tiktokUrl 추적 쿼리 정규화 (#119718)
+
+유키 라이브 검증 통과 후 세나님 요청으로 `memberProfiles[].tiktokUrl` 에 남은 추적 쿼리를 제거했다 — **32명**(`idol_team_profiles.json` 23팀 32명 · `idol_teams.json` 32명 · `idol_member_sns.json` tiktokUrl 32명).
+
+- 제거 패턴: `?is_from_webapp=1&sender_device=pc` · `?_t=…&_r=1` · `?lang=ja-JP` · `#`
+- 예: 山内瑞葵(AKB48) `https://www.tiktok.com/@zukky_48?is_from_webapp=1&sender_device=pc` → **`https://www.tiktok.com/@zukky_48`**
+- 같은 계정 URL 정규화만 — `status`·팔로워 변동 없음(山内瑞葵 56,243 유지). `instagramUrl`·`xUrl` 은 건드리지 않음(참고: instagramUrl 쪽에도 `?igsh=…`/`?utm_source=` 꼬리표 11건이 남아 있음 — 별도 판단 필요).

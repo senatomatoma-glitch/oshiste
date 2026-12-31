@@ -48,7 +48,7 @@ class SnsNotFoundDataTests(unittest.TestCase):
                          DOC["counts"]["member"]["tiktok"] + DOC["counts"]["team"]["tiktok"])
         # 2026-12-31 최종본 기준: member IG 169행 not_found → 중복 1 정리 168 URL, member TT 96 (121 → 1차 수집 병합으로 죽은 URL 25개가 살아있는 계정으로 교체돼 목록에서 빠짐), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
         self.assertEqual(DOC["counts"]["member"]["instagram"], 168)
-        self.assertEqual(DOC["counts"]["member"]["tiktok"], 96)
+        self.assertEqual(DOC["counts"]["member"]["tiktok"], 128)
         self.assertEqual(DOC["counts"]["team"]["instagram"], 10)
         self.assertEqual(DOC["counts"]["team"]["tiktok"], 34)
 

@@ -1,23 +1,23 @@
 {
- "generatedAt": "2026-12-31T10:57:40+09:00",
+ "generatedAt": "2026-12-31T11:29:07+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1941750,
- "sha256": "4d20d335541518bdb4c2667b95bc55e1fdaa2986df389401c4377c44e33cfe87",
+ "outBytes": 1949665,
+ "sha256": "9da8512cc5c7903ba13aa226a97e2eae1aed01dbc054a0ffa43c710fa97a08c6",
  "counts": {
   "members": 6966,
   "x": 6966,
   "instagram": 2899,
-  "tiktok": 2392,
+  "tiktok": 2520,
   "badges": {
    "X": 3580,
-   "X+IG": 994,
-   "X+IG+TT": 1905,
+   "X+IG": 866,
+   "X+IG+TT": 2033,
    "X+TT": 487
   },
   "uncollected": {
    "instagram": 4067,
-   "tiktok": 4574
+   "tiktok": 4446
   }
  },
  "sources": {
@@ -43,12 +43,12 @@
    "total_targets": 2666,
    "done_terminal": 2666,
    "counts": {
-    "ok": 2409,
-    "ok_url_only": 161,
-    "not_found": 96,
+    "ok": 2537,
+    "not_found": 128,
+    "gated": 1,
     "total": 2666
    },
-   "updated_at": "2026-12-31T10:57:40+09:00",
+   "updated_at": "2026-12-31T11:28:18+09:00",
    "manualAdds": [
     {
      "handle": "chitose_yoshino",
@@ -116,6 +116,24 @@
     "liveChecks": "2026-12-31 10:34~10:52 JST TikTok 프로필 GET (scratch-tiktok-544/live_check.json)",
     "note": "시트 N열 URL 544행 중 보호 1·죽은 링크 14(10221)·단축링크 미해석 1 제외, 기존 반영 1(ちとせよしの 306,383 유지) → 527 + 세나님 제보 2명 = 529명. 팔로워는 시트 O값 361 + 지정 정확값 7(statsV2) · O 공란 161은 null(미수집)."
    },
+   "batch2": {
+    "what": "O 공란(null) 161명 + 시트 O 100단위 반올림 71명 = 232명 라이브 statsV2.followerCount 실측",
+    "collectedAt": "2026-12-31 11:15~11:26 JST (1.5~2.0초 sleep 순차 GET · 차단 0 · 연속 차단 중단 없음)",
+    "checkpoint": "scratch-tiktok-null161/live_statsv2_checkpoint.json",
+    "targets": {
+     "null": 161,
+     "round": 71,
+     "total": 232
+    },
+    "applied": {
+     "null_ok": 128,
+     "null_not_found": 32,
+     "null_gated": 1,
+     "round_ok": 71,
+     "round_not_found": 0
+    },
+    "note": "null 161: statsV2 정확값 128명 채움 · 죽은 링크 32명(10221 — sns_not_found 반영) · gated 1명(鳴音すず @suzu2341 statusCode 209002, 계정 존재 확인 209002 는 dead 아님 → null 유지). 반올림 71: 전원 statsV2 정확값으로 교체(시트 O 반올림 덮음)."
+   },
    "verifiedOk": [
     {
      "handle": "euph__kanon",
@@ -125,11 +143,19 @@
     },
     {
      "handle": "reidol_fuka",
-     "tiktok": 124900,
+     "tiktok": 124874,
      "x": 2316,
-     "note": "2026-12-31 신규 — 長池風果(Re:IDOL). X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname '長池風果【Re:IDOL】' · X 2,316 대비 53.9배라 비율 이상치 가드 대상이지만 본인 계정 확인 → 통과"
+     "note": "長池風果(Re:IDOL) — X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname 長池風果【Re:IDOL】 · 2026-12-31 11시대 statsV2 실측 124,874(시트 O 124,900 반올림 → 정확값 교체) · X 2,316 대비 53.9배라 비율 이상치 가드 대상이지만 본인 계정 확인 → 통과"
     }
-   ]
+   ],
+   "urlNormalized": {
+    "what": "memberProfiles[].tiktokUrl 추적 쿼리 정규화 (#119718 유키 라이브 검증 후 정리)",
+    "count": 32,
+    "examples": [
+     "山内瑞葵 https://www.tiktok.com/@zukky_48?is_from_webapp=1&sender_device=pc → https://www.tiktok.com/@zukky_48"
+    ],
+    "note": "?is_from_webapp=1&sender_device=pc · ?_t=…&_r=1 · ?lang=ja-JP 제거(idol_team_profiles.json 23팀 32명 · idol_teams.json 32명 · idol_member_sns.json tiktokUrl 32명). 같은 계정 URL 정규화만 — status·팔로워 변동 없음."
+   }
   }
  },
  "excluded": {
@@ -310,7 +336,7 @@
     "handle": "reidol_fuka",
     "name": "長池風果",
     "team": "Re:IDOL",
-    "tiktok": 124900,
+    "tiktok": 124874,
     "x": 2316,
     "note": "長池風果(Re:IDOL) 본인 TikTok — X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname '長池風果【Re:IDOL】' (2026-12-31 확인)"
    }
@@ -392,7 +418,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3580, \"X+IG\": 994, \"X+IG+TT\": 1905, \"X+TT\": 487}"
+   "detail": "{\"X\": 3580, \"X+IG\": 866, \"X+IG+TT\": 2033, \"X+TT\": 487}"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -407,7 +433,7 @@
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "2392 <= 2409"
+   "detail": "2520 <= 2537"
   },
   {
    "name": "guards excluded == 0",
@@ -533,7 +559,7 @@
    ]
   },
   "tiktok": {
-   "shown": 2392,
+   "shown": 2520,
    "top": [
     {
      "rank": 1,
@@ -715,6 +741,8 @@
  },
  "notes": [
   "2026-12-31 09:25 QA 보호 팀 정리로 랭킹(followers 6,966명)에서 빠진 IG numeric 2명(afuku2025 あふたん PINKY ROCKETS · castory_uzuki 如月うづき caSTORY研究生)을 IG 기대값에서 제외해 검증했다 (2899 == 2918 − 2 − 17 shared − 0).",
-  "tiktok: 2026-12-31 TikTok 1차 수집(시트 544명 검증본) + 세나님 제보 5명 병합 → tiktok 2,026 → 2,392 (+366). 상세 sources.tiktok.batch1 · steeringAdds."
+  "tiktok: 2026-12-31 TikTok 1차 수집(시트 544명 검증본) + 세나님 제보 5명 병합 → tiktok 2,026 → 2,392 (+366). 상세 sources.tiktok.batch1 · steeringAdds.",
+  "tiktok batch2: O 공란 null 161 + 시트 O 반올림 71 = 232명 라이브 statsV2 실측(2026-12-31 11:15~11:26 JST) → null 128명 정확값 채움 · 반올림 71명 정확값 교체 · null 32명 죽은 링크(10221) · 1명 gated(209002, null 유지). tiktok 2,392 → 2,520, X+IG+TT 1,905 → 2,033, X+IG 994 → 866 (65.71% → 70.13%). 상세 sources.tiktok.batch2.",
+  "tiktokUrl 추적 쿼리 정규화 32명(#119718): ?is_from_webapp / sender_device / ?_t&_r / ?lang 제거 — profiles·teams·member_sns tiktokUrl 만 변경(팔로워·status 무변경)."
  ]
 }
