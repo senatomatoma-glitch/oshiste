@@ -272,10 +272,10 @@ class Round26NewProfileTests(unittest.TestCase):
             self.assertEqual(p.get("aliases"), aliases, name)
 
     def test_new_profile_team_rows(self):
-        # 7팀은 같은 이름의 행에 직접 커버, 姫矢ゆず·千慄レベリオ 는 행 표기가 달라 별칭 행(aliasOf)으로 커버.
+        # 7팀은 같은 이름의 이벤트 행에 직접 커버, 姫矢ゆず·千慄レベリオ 는 프로필 전용(eventCount 0) 정본 행 +
+        # 행 표기가 다른 별칭 행(aliasOf)으로 커버한다(라운드20 永久のLovin'Struck（とこらび） 과 같은 폴백 —
+        # 정본 행에 aliases 가 실려 별칭 행 모달이 정본 프로필로 열린다).
         for name in NEWPROF:
-            if name in ("姫矢ゆず", "千慄レベリオ"):
-                continue
             row = self.tby.get(NORM(name))
             self.assertIsNotNone(row, name)
             self.assertIsNone(row.get("aliasOf"), name)
@@ -286,6 +286,11 @@ class Round26NewProfileTests(unittest.TestCase):
             self.assertEqual(row.get("photo"), p.get("photo"), name)
             self.assertEqual(row.get("members"), p.get("members"), name)
             self.assertEqual(row.get("bioJa"), p.get("bioJa"), name)
+            if name in ("姫矢ゆず", "千慄レベリオ"):
+                self.assertEqual(row.get("eventCount"), 0, name)
+                self.assertIn(NORM(name), idol.PROFILE_ONLY_TEAM_KEYS, name)
+            else:
+                self.assertGreaterEqual(row.get("eventCount") or 0, 1, name)
 
     def test_row_alias_to_new_profiles(self):
         self.assertEqual(len(ROW_ALIAS_TO_NEW), 2)
@@ -300,6 +305,10 @@ class Round26NewProfileTests(unittest.TestCase):
             cp = self.pby[NORM(canon)]
             self.assertIn(row_name, cp.get("aliases") or [], row_name)
             self.assertIsNone(self.pby.get(NORM(row_name)), row_name)
+            # 정본 팀 행의 aliases 에 별칭 행 이름이 실려 team-card 모달이 정본 프로필로 열린다.
+            crow = self.tby.get(NORM(canon))
+            self.assertIsNotNone(crow, canon)
+            self.assertIn(row_name, crow.get("aliases") or [], canon)
 
     def test_himeyuzu_alias_forms(self):
         p = self.pby[NORM("姫矢ゆず")]

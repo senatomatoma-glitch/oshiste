@@ -6681,6 +6681,11 @@ ROUND20_PROFILE_ONLY_RANKING_TEAMS = ("fairy☆elements", "アイドル失格", 
 #  → 팀 행에 aliases 가 실려 team-card 가 「天音啓 from とこらび」 모달을 그룹 정본 프로필로 연다.
 ROUND20_PROFILE_ONLY_TEAM_NAMES = ("永久のLovin'Struck（とこらび）",)
 PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND20_PROFILE_ONLY_RANKING_TEAMS + ROUND20_PROFILE_ONLY_TEAM_NAMES
+# 2026-12-31 라운드26 — 신규 프로필 姫矢ゆず · 千慄レベリオ 는 라인업 행 표기(姫矢ゆず(河合柚花/姫上ゆず) · 千慄リベリオ)와 이름이 달라
+#  별칭 행만 생기면 정본 행이 없어 team-card 모달이 비어 보인다 → 프로필 전용(idol·eventCount 0) 정본 팀 행으로 포함한다
+#  (라운드20 永久のLovin'Struck（とこらび） 과 같은 폴백 — 팀 행에 aliases 가 실려 별칭 행 모달이 정본 프로필로 열린다).
+ROUND26_PROFILE_ONLY_TEAM_NAMES = ("姫矢ゆず", "千慄レベリオ")
+PROFILE_ONLY_TEAM_NAMES = PROFILE_ONLY_TEAM_NAMES + ROUND26_PROFILE_ONLY_TEAM_NAMES
 # 2026-12-31 자정 롤오버 — 랭킹(data/idol_member_followers.json)에 오른 팀은 업커밍 공연 0건이 돼도(어제 공연이 끝나
 # 팀 행이 통째로 빠지면 랭킹 카드 모달이 비고 랭킹↔팀 DB 매칭이 깨진다) 프로필이 있으면 팀 행(eventCount 0)을 유지한다.
 # 날짜에 묶인 고정 목록(ROUND8/12/20) 대신 랭킹 파일에서 매 실행마다 동적으로 뽑아 내일 자정 롤오버에도 스스로 복구된다.
