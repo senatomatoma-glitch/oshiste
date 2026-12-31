@@ -23,6 +23,8 @@ const SOCIAL = JSON.parse(read('data/team_social.json'));
 
 const PT_JA = '小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。';
 const PT_KO = '초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다.';
+const PT_MIX_JA = '小学生メンバーのプライバシー保護のため、メンバー個人の写真とXリンクは掲載していません。';
+const PT_MIX_KO = '초등학생 멤버의 개인정보 보호를 위해 멤버 개인의 사진과 X 링크는 싣지 않습니다.';
 
 function normName(text) {
   return String(text || '')
@@ -198,7 +200,8 @@ test('데이터: 天神娘 · BABY HEART · ハロプロ研修生 · EBiDAN NEXT
     const t = lookup(name);
     assert.ok(t, name);
     assert.notEqual(t.hidePhotosAndMemberX, true, name);
-    assert.equal(t.privacyNotice.ja, PT_JA, name);
+    assert.equal(t.privacyNotice.ja, PT_MIX_JA, name);
+    assert.equal(t.privacyNotice.ko, PT_MIX_KO, name);
     const flagged = (t.memberProfiles || []).filter((m) => m.excludeFromRanking === true);
     assert.ok(flagged.length > 0, name + ' has elementary members');
     for (const m of flagged) {
@@ -277,7 +280,7 @@ test('모달(ハロプロ研修生): 팀 사진은 유지 · 초등학생 멤버
   const overlay = await openModal(api, document, 'ハロプロ研修生');
   const notice = byClass(overlay, 'tc-privacy-notice');
   assert.equal(notice.length, 1);
-  assert.equal(notice[0].textContent, PT_JA);
+  assert.equal(notice[0].textContent, PT_MIX_JA);
   // 혼합 팀은 팀 사진 유지(hidePhotosAndMemberX 아님)
   const avaImg = byTag(byClass(overlay, 'tc-ava')[0], 'img').filter((i) => i.src);
   assert.equal(avaImg.length, 1, 'team photo kept for mixed team');
@@ -296,7 +299,7 @@ test('모달(EBiDAN NEXT): 149명 전원 · 초등학생 22명 표시 · 보호 
   const overlay = await openModal(api, document, 'EBiDAN NEXT');
   const notice = byClass(overlay, 'tc-privacy-notice');
   assert.equal(notice.length, 1);
-  assert.equal(notice[0].textContent, PT_KO);
+  assert.equal(notice[0].textContent, PT_MIX_KO);
   const items = byClass(overlay, 'tc-mp-item');
   assert.equal(items.length, 149);
   assert.equal(byClass(overlay, 'tc-mp-x').length, 0);
@@ -307,7 +310,7 @@ test('모달(EBiDAN NEXT): 149명 전원 · 초등학생 22명 표시 · 보호 
   await openModal(api, document, 'Not Found');
   const notice2 = byClass(overlay, 'tc-privacy-notice');
   assert.equal(notice2.length, 1);
-  assert.equal(notice2[0].textContent, PT_KO);
+  assert.equal(notice2[0].textContent, PT_MIX_KO);
 });
 
 test('모달(대조군): 초등학생 멤버가 없는 팀은 보호 안내 문구가 없다', async () => {

@@ -115,6 +115,32 @@ def _text(value) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+_IG_URL_RE = re.compile(
+    r"^(https?)://((?:[A-Za-z0-9-]+\.)*instagram\.com)(/[^\s?#]*)?(?:[?#].*)?$", re.I)
+_IG_HANDLE_RE = re.compile(r"^[A-Za-z0-9_.]{1,30}$")
+
+
+def clean_instagram_url(url) -> str:
+    """Instagram URL 정규형(https://www.instagram.com/<handle>) — sync_idol_stay.clean_instagram_url 과 같은 규칙.
+
+    추적 쿼리·# 떼기 · 호스트 www.instagram.com 통일 · 경로 앞 @ 제거. 끝 슬래시 유무는 원래대로 둔다.
+    인스타그램 URL이 아니면 손대지 않는다."""
+    s = str(url or "").strip()
+    if not s:
+        return s
+    m = _IG_URL_RE.match(s)
+    if not m:
+        return s
+    path = m.group(3) or ""
+    trailing = path.endswith("/")
+    segs = [p for p in path.split("/") if p]
+    if len(segs) == 1:
+        handle = segs[0].lstrip("@")
+        if _IG_HANDLE_RE.match(handle):
+            return "https://www.instagram.com/" + handle + ("/" if trailing else "")
+    return m.group(1).lower() + "://" + m.group(2) + path
+
+
 def _link(team: dict, *keys) -> str:
     links = team.get("links")
     if not isinstance(links, dict):
@@ -174,7 +200,7 @@ def build_targets(teams: list) -> dict:
         name = _text(team.get("name"))
         category = _text(team.get("category"))
         x_url = _link(team, "x", "twitter")
-        ig_url = _link(team, "instagram", "ig")
+        ig_url = clean_instagram_url(_link(team, "instagram", "ig"))
         yt_url = _link(team, "youtube")
         tt_url = _link(team, "tiktok")
         site_url = _link(team, "official", "site", "link")
@@ -219,7 +245,7 @@ def _ig_url(profile: dict) -> str:
             val = val.get("url") or val.get("href") or ""
         val = _text(val)
         if val:
-            return val
+            return clean_instagram_url(val)
     return ""
 
 

@@ -129,7 +129,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  (프로필이 artist·제외 플래그라 결과 파일의 excludeFromRanking=false 보다 팀·멤버 가드가 먼저 작동).
         self.assertEqual(doc["coverage"]["excluded"], {
             "exclude_from_ranking": 41, "no_handle": 573, "not_found": 104, "suspended": 8, "protected": 61,
-            "kpop_guard": 35})  # 2026-12-30 QA: Buzzer01&. 4명 artist 제외 추가(1→5) · 2026-12-31 미성년·주니어 보호 팀·멤버 30명 제외(+30)
+            "kpop_guard": 36})  # 2026-12-30 QA: Buzzer01&. 4명 artist 제외 추가(1→5) · 2026-12-31 미성년·주니어 보호 팀·멤버 30명 제외(+30)
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
         # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
         # (2026-12-29 라운드7 島村嬉唄 · エンジェルリリア 제거로 6,521→6,519 — uniqueMembers 6,461→6,459)
@@ -141,8 +141,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ⇒ collected 7,101 · members 7,000 · teams 1,391 · ratio 0.8999 · quarantine 1(ic_usagi, 보류 유지).)
         # 2026-12-30 QA: Buzzer01&. artist 제외 → collected 7,097 · members 6,996 · teams 1,390.
         # 2026-12-31 미성년·주니어 보호 팀 5팀·멤버 30명 랭킹 제외 → collected 7,067 · members 6,966 · teams 1,385.
-        self.assertEqual(doc["coverage"]["collected"], 7066)
-        self.assertEqual(doc["counts"]["members"], 6965)
+        self.assertEqual(doc["coverage"]["collected"], 7065)
+        self.assertEqual(doc["counts"]["members"], 6964)
         self.assertEqual(doc["counts"]["teams"], 1385)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))

@@ -127,6 +127,17 @@ _ESTABLISHED_ROOKIE_EVENT_IDS = frozenset({
     "portal-tick-ad6860ffd7",
     "portal-live-3f57f8a0ac",
 })
+# 2026-12-31 잔여 QA — 「이달의 신인」에서 뺀 공연 2건(공식 출처 재확인).
+#  · portal-live-0d5defb29d: G.O.A.T. 1st ONE-MAN LIVE (2027-01-13 ESAKA MUSE) — 공식 YouTube(@20-G.O.A.T-03)·LivePocket
+#    (https://livepocket.jp/e/20goat03) 어디에도 아이돌·デビュー 표기가 없고 'Performer/Artist' + '1st ONE-MAN LIVE'(첫 단독 라이브)만 있다.
+#    2026년에도 이벤트 출연을 이어온 4인 퍼포머 그룹(멤버 Riku·S.SORA·TOMOKI 는 PRODUCE 101 JAPAN 新世界 출신 · 島原晃介는 댄서/엔터테이너)
+#    → 아이돌 데뷔 공연으로 확정할 수 없어 신인 목록에서 뺀다(추정 금지). 팀·공연은 일반 일정에 유지.
+#  · portal-even-fef18c6327: 『Lastmiraデビューライブ打ち上げ！』(2027-01-17 ROCK CAFE LOFT) — 공식 X @lalalamimimi00 2026-12-27
+#    “デビューライブ裏話などお喋り” 토크 뒤풀이. 데뷔 라이브는 1/16 portal-even-775f204168 하나만 남긴다.
+_EXCLUDED_ROOKIE_EVENT_IDS = frozenset({
+    "portal-live-0d5defb29d",
+    "portal-even-fef18c6327",
+})
 # 같은 팀의 다른 공연이 다시 수집돼도 신인 목록에 안 붙게 (정확 일치 team_key만 — 2글자 'らん' 같은 부분문자열 검색은 하지 않는다).
 # _norm 이 아래에 정의되므로 값 계산은 _NON_IDOL_ROOKIE_KEYS 옆에서 한다.
 
@@ -533,9 +544,9 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         if (team_key in _NON_IDOL_ROOKIE_KEYS or _norm(team_name) in _NON_IDOL_ROOKIE_KEYS
                 or any(k in _norm(title_ja or title_ko) for k in _NON_IDOL_ROOKIE_KEYS)):
             continue                          # 비아이돌 밴드(Requiem HARU.·ZIYOLA) — 신인 목록 제외
-        if (str(ev.get("id") or "") in _ESTABLISHED_ROOKIE_EVENT_IDS
+        if (str(ev.get("id") or "") in _ESTABLISHED_ROOKIE_EVENT_IDS or str(ev.get("id") or "") in _EXCLUDED_ROOKIE_EVENT_IDS
                 or team_key in _ESTABLISHED_ROOKIE_TEAM_KEYS or _norm(team_name) in _ESTABLISHED_ROOKIE_TEAM_KEYS):
-            continue                          # 이미 데뷔·활동 중인 팀의 원맨·정기공연·DVD 발매 — 신인 목록 제외(T-373)
+            continue                          # 이미 데뷔·활동 중인 팀의 원맨·정기공연·DVD 발매 · 아이돌 데뷔 근거 없는 공연·뒤풀이 — 신인 목록 제외(T-373·2026-12-31)
         rec = {
             "id": str(ev.get("id") or ""),
             "kind": cls["kind"],

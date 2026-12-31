@@ -259,7 +259,7 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
     }
   }
   assert.equal(withMembers, DOC.events.filter((e) => ((e.teamProfile || {}).members || []).length).length);
-  assert.ok(withMembers >= 7, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー · G.O.A.T. (+ 도쿄 확장 팀)');
+  assert.ok(withMembers >= 6, 'SUGAR SPARK · ワッツ◎さーくる · LuvHz · SNiPER · I♡DEVIL · ケセラブルー (+ 도쿄 확장 팀) — G.O.A.T. 는 2026-12-31 제외');
   // 12/27 공연이 지난 뒤 자정 롤오버로 신인 목록에서 빠진 팀은 팀 DB(profile) 검증값으로 같은 내용을 확인한다.
   const teamRow = (name) => TEAMS.teams.find((t) => t.name === name) || {};
   const sparkEv = DOC.events.find((e) => e.teamKey === 'sugarspark');
@@ -283,10 +283,13 @@ test('rookies.html: 👥 멤버 블록 — 검증된 팀만, 사진·이름·X �
   assert.equal(sniper.teamProfile.members.length, 7);
   assert.ok(sniper.teamProfile.members.every((m) => m.photo && m.xUrl));
   assert.equal(sniper.teamProfile.members.find((m) => m.name === '二階堂むぎ').nameKo, '니카이도 무기');
-  const goat = DOC.events.find((e) => e.teamKey === 'goat');
-  assert.equal(goat.teamProfile.members.length, 4);
-  assert.equal(goat.teamProfile.members.filter((m) => m.photo).length, 1);
-  assert.equal(goat.teamProfile.members.filter((m) => m.xUrl).length, 1);
+  // 2026-12-31 — G.O.A.T. 1st ONE-MAN LIVE 는 아이돌·데뷔 근거 없음(Performer 표기)으로 신인 목록에서 뺐다. 팀 행·프로필은 유지.
+  const goatEv = DOC.events.find((e) => e.teamKey === 'goat');
+  assert.equal(goatEv, undefined, 'G.O.A.T. 신인 목록 제외');
+  const goatRow = teamRow('G.O.A.T.');
+  assert.equal((goatRow.memberProfiles || []).length, 4);
+  assert.equal((goatRow.memberProfiles || []).filter((m) => m.photo).length, 1);
+  assert.equal((goatRow.memberProfiles || []).filter((m) => m.xUrl).length, 1);
   for (const key of ['requiemharu', 'ziyola']) {
     const band = DOC.events.find((e) => e.teamKey === key);
     assert.equal(band, undefined, key + ' — 비아이돌 밴드는 신인 목록에서 제외');

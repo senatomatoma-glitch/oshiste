@@ -294,8 +294,8 @@ class Round17NewProfileTests(unittest.TestCase):
         p = self.pby[NORM(MIXED_TEAM)]
         row = self.tby[NORM(MIXED_TEAM)]
         for rec in (p, row):
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_JA)
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_KO)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), "小学生メンバーのプライバシー保護のため、メンバー個人の写真とXリンクは掲載していません。")
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), "초등학생 멤버의 개인정보 보호를 위해 멤버 개인의 사진과 X 링크는 싣지 않습니다.")
             self.assertIsNot(rec.get("hidePhotosAndMemberX"), True)
             self.assertIsNot(rec.get("excludeFromPromotion"), True)
             self.assertIsNot(rec.get("excludeFromRanking"), True)
@@ -361,7 +361,7 @@ class Round17NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2542)
+        self.assertEqual(len(rows), 2541)
 
 
 class Round17CoverageTests(unittest.TestCase):
@@ -394,7 +394,7 @@ class Round17CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2542)
+        self.assertEqual(len(self.prof_doc["teams"]), 2541)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:
@@ -406,10 +406,10 @@ class Round17CoverageTests(unittest.TestCase):
             self.assertTrue(self.tby[NORM(alias)].get("aliasOf"), alias)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6965)
+        self.assertEqual(self.mf["counts"]["members"], 6964)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6410,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])

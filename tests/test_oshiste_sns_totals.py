@@ -618,8 +618,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # (2026-12-30 5c25acec SNS 링크 3차 발굴로 타깃 CSV 에 TikTok +6행 → 901행, 그 6팀은 아직 미수집·랭킹 밖)
         pt = self.report["tiktok"]["pending_targets"]
         # 2026-12-31 #119981 4팀 추가 → 타깃 902행 · 수집 899팀 (보호 3팀은 타깃에서 빠져 있으나 수집 스냅샷에는 남음)
-        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (902, 899))
-        self.assertEqual(pt["not_yet_collected"], 6)
+        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (911, 899))
+        self.assertEqual(pt["not_yet_collected"], 15)
         self.assertEqual(pt["in_ranking"], [])
         # 대신 값이 비어 있는 팀(not_found·정제 제외)은 0 이 아니라 미수집
         for name in ("W.ダブルヴィー", "チルミチル", "ハウツー世界征服"):
@@ -809,7 +809,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(corr["チルミチル"]["status"], "not_found")
         self.assertIsNone(corr["チルミチル"]["new_followers"])
         pt = tt["pending_targets"]
-        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (902, 899, 6))
+        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (911, 899, 15))
         # reason 별 합 = 전체 항목 수(빠진 항목 없음)
         self.assertEqual(sum(yc.values()) + yt["valid_teams"], yt["total_items"])
         self.assertEqual(sum(ic.values()) + ig["valid_teams"], ig["total_items"])

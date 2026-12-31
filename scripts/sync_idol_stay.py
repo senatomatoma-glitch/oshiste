@@ -3122,6 +3122,27 @@ _HEARTS_URL_RE = re.compile(r'<a href="(https://hearts-web\.net/(?:next|plus)/li
 _HEARTS_OPEN_RE = re.compile(r"open\s*(\d{1,2})[:：](\d{2})\s*/\s*start\s*(\d{1,2})[:：](\d{2})", re.I)
 
 
+def _split_lineup_slashes(raw: str) -> list:
+    """출연진 표기를 '/'·'／' 로 나누되 괄호 안의 '/' 는 나누지 않는다.
+
+    2026-12-31 QA — 大塚Hearts Next 'ふぃるすふれっと (オリジナル ソロ / ユニット)' 가
+    괄호 안 '/' 에서 갈려 'ユニット)' 정크 조각 행이 생기던 문제를 막는다.
+    """
+    out, buf, depth = [], [], 0
+    for ch in str(raw or ""):
+        if ch in "(（":
+            depth += 1
+        elif ch in ")）":
+            depth = max(0, depth - 1)
+        if depth == 0 and ch in "/／":
+            out.append("".join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+    out.append("".join(buf))
+    return out
+
+
 def parse_hearts_month(text: str, y: int, m: int, site: str = "heartsnext") -> list:
     """大塚Hearts Next/+ 월별 목록(div.liveSpec) → entries(detail 포함).
 
@@ -3157,7 +3178,7 @@ def parse_hearts_month(text: str, y: int, m: int, site: str = "heartsnext") -> l
             lineup = []
             if lis:
                 raw = _clean_text(re.sub(r"<br\s*/?>", " ", lis[0], flags=re.I))
-                for nm in re.split(r"\s*/\s*|／", raw):
+                for nm in _split_lineup_slashes(raw):
                     nm = nm.strip(" ・")
                     if nm and nm not in ("出演", "出演者") and 1 < len(nm) <= 60 and nm not in lineup:
                         lineup.append(nm)
@@ -3676,6 +3697,13 @@ MANUAL_DROP_EVENT_IDS = frozenset({
     #  + 개인 예약 폼 portal-tige-d5e3f2ce48(TIGET 550471, 小日向由衣専用予約フォーム·일부 멤버 누락·줄 중복) 제거.
     #  두 행 모두 2026-12-31 渋谷La.mama OPEN 20:00/START 20:30 ¥3,000(+D) 같은 공연 — 중복.
     "portal-tige-d5e3f2ce48",
+    # 2026-12-31 T-373 「제외 추천 공연」 잔존 2건 — 모두 chika 오분류(비아이돌).
+    #  · portal-tick-a65e321ded: 『菅原龍平ワンマンライブ、令和九年もピンチ〜アフターレコ発弾き語り』(2027-01-11 下北沢RHAPSODY) —
+    #    솔로 어쿠스틱 싱어송라이터(弾き語り) 공연. 공식 TicketDive https://ticketdive.com/event/rhapsody011127.
+    #  · portal-tick-1d7ca686de: しりあがり寿presents新春！(有)さるハゲロックフェスティバル'27 〜ロック50史 (6×9＝54)〜 (2027-01-16 新宿LOFT) —
+    #    록/예술 복합 페스(TicketDive https://ticketdive.com/event/sarufes27) · 라인업 전원 artist(ROUND8_BAND_ARTIST) 확인.
+    "portal-tick-a65e321ded",
+    "portal-tick-1d7ca686de",
 })
 
 # 중복 공연 정리 (2026-12-27, 아카네 T-363) — 같은 공연이 서로 다른 출처에서 따로 들어와 카드가 두 장씩 보이면
@@ -3841,6 +3869,11 @@ DUPLICATE_EVENT_DROP_IDS = (
     # idolgenba https://idolgenba.com/events/844bac6a-4aac-4246-92af-e72abe863523 은 같은 공연(같은 주최·시각·라인업)인데
     # 会場을 '梅田 BANGBOO' 로 잘못 받았다 → portal-idol-8175806504 를 뺀다(portal-tige-c5e020dd9f 유지).
     "portal-idol-8175806504",
+    # 2026-12-31 T-373 「제외 추천 공연」 잔존 — 1/22 夢喰NEON FINAL LIVE 2행 중복(구회장).
+    #  공식 사이트 2026-12-06 「開催会場変更のお知らせ」https://yumekuineon-official.com/2026/12/06/1978/ :
+    #   豊洲PIT → 立川ステージガーデン 으로 회장 변경(일정 불변). 구회장 티켓 행 portal-live-f9d4b2e494(豊洲PIT · 추첨 판매 종료)를 빼고
+    #   立川ステージガーデン 행 portal-live-a9ecd10198(공식 새 티켓 https://livepocket.jp/e/yumekuifinal_2 · OPEN 16:00 / START 17:00)을 정본으로 유지.
+    "portal-live-f9d4b2e494",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
@@ -3855,6 +3888,10 @@ NON_ADMISSION_DROP_IDS = frozenset({
     "portal-live-860d19ed78",
     "portal-live-61a3390a83",
     "portal-live-eee105b3cd",
+    # 2026-12-31 T-373 「제외 추천 공연」 잔존 — portal-live-0c63f61d76 「123ワンマンフラスタ企画」(1/23 下北沢シャングリラ).
+    #  LivePocket https://livepocket.jp/e/5dsfb 본문: 1/23「１２３ キュニコ１歳祭」의 バルーンフラスタ(화환) 설치 カンパ 1口¥1,000 모금 페이지 —
+    #  입장권 아님. 실제 공연 123 キュニコ1歳祭는 별도 행(auto-shangrila-9874)으로 유지.
+    "portal-live-0c63f61d76",
 })
 # 재발 방지 — LivePocket 에서 다시 수집돼도 입장권이 아닌 카드(生誕カンパ·入場特典企划)를 공연으로 올리지 않는다.
 NON_ADMISSION_TITLE_RE = re.compile(
@@ -6200,6 +6237,7 @@ ROUND8_BAND_ARTIST = (
     "親戚（しりあがり寿、ほか）", "野獣のリリアン", "A-beck", "ALM", "AMOGEN", "AYM", "BOOGIE DANCE", "DOSHILOWT", "JANKEN BATTLE",
     "LIMITED", "OMENDY", "[STAGE] Spot LIGHT+", "☆比花ギャルズ☆", "おけた", "イブニング息子。", "焼酎芋ロックスJr.",
     "BonusTrack (as ANTHRAX)", "Cycle of 5th (オリジナル)", "Politic Toads (as CREAM)", "ふぃるすふれっと (オリジナル ソロ",
+    "ふぃるすふれっと (オリジナル ソロ ユニット)",  # 2026-12-31: 괄호 안 '/' 분리 수정 뒤 합쳐진 정식 표기
     "ろぶロックWS編 (as WHITESNAKE)", "ジャニメタル (ジャニーズメタルアレンジ)", "タミリードギュー (as MOTLEY CRUE)",
     "ドラゴンスープレックス (プロレス曲トリビュート)", "ユニット)", "優希野", "暗黒帝國 (オリジナル)", "38.2°C", "DimPles", "Fearthtop", "HerBirds☆",
     "Kuse-Mon²", "NOVA", "Only Your Minds", "cocktail", "sugar drop", "でしゃバン", "石井三姉妹", "食いしん坊同盟",
@@ -7122,6 +7160,17 @@ ROUND28_NON_TEAM_JUNK = frozenset({
     "ビースター",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND28_NON_TEAM_JUNK
+# 2026-12-31 잔여 QA — 大塚Hearts Next 1/24 라인업 표기 'ふぃるすふれっと (オリジナル ソロ / ユニット)' 가 괄호 안 '/' 에서
+#  갈려 생긴 정크 조각 2행(ユニット) · ふぃるすふれっと (オリジナル ソロ). 파서(_split_lineup_slashes)도 고쳤지만
+#  기존 스냅샷·다른 경로로 들어온 조각이 팀 DB 에 남지 않게 정확 일치로 막는다.
+ROUND29_NON_TEAM_JUNK = frozenset({
+    "ユニット)",
+    "ふぃるすふれっと (オリジナル ソロ",
+    # 2026-12-31 자동싱크(20:39) 신규 — SHIBUYA DESEO 1/9 라인업의 'antares-夢乃みゆ生誕ステージ-' 는
+    #  기존 팀 antares 의 生誕ステージ 企划 표기(팀명 아님) → 팀 행 제거.
+    "antares-夢乃みゆ生誕ステージ-",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND29_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
@@ -7226,20 +7275,33 @@ def _removed_sns_handle(url: str) -> bool:
 
 
 _IG_TRACKING_URL_RE = re.compile(
-    r"^(https?://(?:[A-Za-z0-9-]+\.)*instagram\.com/[^\s?#]*)(?:[?#].*)?$", re.I)
+    r"^(https?)://((?:[A-Za-z0-9-]+\.)*instagram\.com)(/[^\s?#]*)?(?:[?#].*)?$", re.I)
+_IG_HANDLE_RE = re.compile(r"^[A-Za-z0-9_.]{1,30}$")
 
 
 def clean_instagram_url(url) -> str:
-    """Instagram URL에서 추적 쿼리(?igsh=·?igshid=·?utm_source=·?hl=·?utm_medium= 등)와
-    프래그먼트만 떼고 같은 계정 URL을 그대로 돌려준다(2026-12-31 QA — IG 추적 꼬리표 정리).
+    """Instagram URL을 정규형(https://www.instagram.com/<handle>)으로 맞춘다.
 
-    스킴·호스트·경로·끝 슬래시는 원래 값을 유지해 팔로워 수치·링크 상태가 바뀌지 않는다.
+    · 추적 쿼리(?igsh=·?utm_source= 등)·프래그먼트(#)를 뗀다
+    · 호스트 instagram.com·m.instagram.com 등 → www.instagram.com
+    · 경로 첫 칸의 @ 제거 (/@handle/ → /handle/)
+    끝 슬래시 유무는 원래 값을 유지한다(같은 계정 URL 로만 바꿔 팔로워 수치·링크 상태가 바뀌지 않게).
+    핸들 형태가 아닌 인스타그램 URL(게시물 링크 등)은 추적 꼬리표만 떼고 나머지는 그대로 둔다.
     인스타그램 URL이 아니면 손대지 않는다."""
     s = str(url or "").strip()
     if not s:
         return s
     m = _IG_TRACKING_URL_RE.match(s)
-    return m.group(1) if m else s
+    if not m:
+        return s
+    path = m.group(3) or ""
+    trailing = path.endswith("/")
+    segs = [p for p in path.split("/") if p]
+    if len(segs) == 1:
+        handle = segs[0].lstrip("@")
+        if _IG_HANDLE_RE.match(handle):
+            return "https://www.instagram.com/" + handle + ("/" if trailing else "")
+    return m.group(1).lower() + "://" + m.group(2) + path
 
 
 def _clean_member_profiles(items) -> list:

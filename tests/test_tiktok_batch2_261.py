@@ -49,13 +49,13 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6965)
-        self.assertEqual(c["x"], 6965)
+        self.assertEqual(c["members"], 6964)
+        self.assertEqual(c["x"], 6964)
         self.assertEqual(c["instagram"], 2967)
         self.assertEqual(c["tiktok"], 2885)                       # 2,781 + TikTok 3차 104
-        self.assertEqual(c["badges"], {"X": 3574, "X+IG": 506, "X+IG+TT": 2461, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["tiktok"], 6965 - 2885)
-        self.assertEqual(sum(c["badges"].values()), 6965)
+        self.assertEqual(c["badges"], {"X": 3573, "X+IG": 506, "X+IG+TT": 2461, "X+TT": 424})
+        self.assertEqual(c["uncollected"]["tiktok"], 6964 - 2885)
+        self.assertEqual(sum(c["badges"].values()), 6964)
         self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2885)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)

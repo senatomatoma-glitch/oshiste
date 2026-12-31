@@ -36,8 +36,8 @@ import oshiste_rookies as rookies  # noqa: E402
 NORM = idol._norm_name
 JST = datetime.timezone(datetime.timedelta(hours=9))
 ALIASES = ("Not Found", "by standard")
-PT_JA = "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。"
-PT_KO = "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+PT_JA = "小学生メンバーのプライバシー保護のため、メンバー個人の写真とXリンクは掲載していません。"
+PT_KO = "초등학생 멤버의 개인정보 보호를 위해 멤버 개인의 사진과 X 링크는 싣지 않습니다."
 
 ELEMENTARY = ("橘 留加", "二宮 一樹", "蛯原 颯樹", "榊原 優悟", "有泉 律", "神本 恵眞", "許田 結斗",
               "城山 奏", "千葉 悠斗", "吉澤 レイン", "佐藤 想", "安東 勇弥", "森口 智仁", "穴山 和空",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T13:06:44+09:00",
+ "generatedAt": "2026-12-31T21:18:06+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -7589,17 +7589,26 @@
    }
   ],
   "pending_targets": {
-   "target_rows": 902,
+   "target_rows": 911,
    "collected_rows": 899,
-   "not_yet_collected": 6,
+   "not_yet_collected": 15,
    "in_ranking": [],
    "teams": [
+    "N0NAME",
+    "北林楓",
+    "千慄レベリオ",
+    "奈代みずき(TNG撮影会)",
+    "姫乃もえ",
     "平松可奈子",
     "彩羽真矢",
     "後藤萌咲",
     "日川茉伊子",
+    "枕芸者しと",
     "田中れいな",
-    "福本大晴"
+    "神楽ひまり",
+    "神楽ひまわり",
+    "福本大晴",
+    "茶飯"
    ],
    "note": "타깃 목록(data/targets/tiktok_targets.csv)에 있으나 이번 수집 결과에 없는 팀 — 절대 0 으로 적지 않고 미수집(null)으로 둔다. 랭킹 팀은 SNS 합계에 tiktok: null / 「미수집」으로 보인다."
   }

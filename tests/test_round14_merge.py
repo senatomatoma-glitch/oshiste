@@ -398,17 +398,17 @@ class Round14CoverageTests(unittest.TestCase):
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339) · 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344).
         # 라운드15 병합 뒤 커버리지 3,266 / 3,742 = 87.28% · 빈 idol 476 · 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361) ·
         # 라운드17 병합으로 신규 프로필 34팀 추가(2361 → 2395) · 라운드18 15팀 추가(2395 → 2410).
-        self.assertEqual(len(self.prof_doc["teams"]), 2542)
+        self.assertEqual(len(self.prof_doc["teams"]), 2541)
 
     def test_ranking_preserved(self):
         # 랭킹(data/idol_member_followers.json) — 수집 멤버 7,000명 · 1,391팀 무변경.
         # totalMembers 7,891→7,900 은 라운드14 신규 memberProfiles +9(ナノメートル 6 · 本気のシャウト 2 · 五十嵐かいと 1) 반영.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → 6,996명 · 1,390팀 · membersUnderground 6,447 · teamsUnderground 1,332.
-        self.assertEqual(self.mf["counts"]["members"], 6965)
+        self.assertEqual(self.mf["counts"]["members"], 6964)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6410,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         # 초등학생 팀 제외 유지(라운드13 보존)
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)

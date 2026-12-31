@@ -176,7 +176,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3183)
+        self.assertEqual(len(rows), 3180)
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +187,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
+        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3180)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):
@@ -277,11 +277,11 @@ class KpiNoRegressionTests(unittest.TestCase):
         pby = {NORM(t["name"]): t for t in prof}
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in pby]
-        self.assertEqual(len(teams), 5087)
+        self.assertEqual(len(teams), 5086)
         self.assertEqual(len(idol_teams), 3530)
         self.assertEqual(len(covered), 3439)
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
-        self.assertEqual(len(prof), 2542)
+        self.assertEqual(len(prof), 2541)
 
     def test_tiktok_2885_82_95(self):
         ms = _load("data/idol_member_sns.json")

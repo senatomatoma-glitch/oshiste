@@ -1,32 +1,32 @@
 {
- "generatedAt": "2026-12-31T15:11:14+09:00",
+ "generatedAt": "2026-12-31T21:10:00+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1981405,
- "sha256": "5f198a7feec583f7de624f4c47be6a463ac0bc2dbfbc107ca05665870ede725c",
+ "outBytes": 1981175,
+ "sha256": "590078ff333c53f05f49b52b6a752204d528dae0f75c8db8e8f3f06f25c3b39d",
  "counts": {
-  "members": 6965,
-  "x": 6965,
+  "members": 6964,
+  "x": 6964,
   "instagram": 2967,
   "tiktok": 2885,
   "badges": {
-   "X": 3574,
+   "X": 3573,
    "X+IG": 506,
    "X+IG+TT": 2461,
    "X+TT": 424
   },
   "uncollected": {
-   "instagram": 3998,
-   "tiktok": 4080
+   "instagram": 3997,
+   "tiktok": 4079
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2026-12-31T09:00:00+09:00",
+   "generatedAt": "2026-12-31T21:10:00+09:00",
    "checkedAt": "2026-12-30",
    "checkedAtLabel": "2026-12-30 00:06 JST",
-   "members": 6965
+   "members": 6964
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -589,12 +589,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6965 vs 6965"
+   "detail": "6964 vs 6964"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6965 unique"
+   "detail": "6964 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -624,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3574, \"X+IG\": 506, \"X+IG+TT\": 2461, \"X+TT\": 424}"
+   "detail": "{\"X\": 3573, \"X+IG\": 506, \"X+IG+TT\": 2461, \"X+TT\": 424}"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -675,7 +675,7 @@
  "allPass": true,
  "board_samples": {
   "x": {
-   "shown": 6965,
+   "shown": 6964,
    "top": [
     {
      "rank": 1,
@@ -810,7 +810,7 @@
    ]
   },
   "x+instagram": {
-   "shown": 6965,
+   "shown": 6964,
    "top": [
     {
      "rank": 1,
@@ -855,7 +855,7 @@
    ]
   },
   "x+tiktok": {
-   "shown": 6965,
+   "shown": 6964,
    "top": [
     {
      "rank": 1,
@@ -900,7 +900,7 @@
    ]
   },
   "x+instagram+tiktok": {
-   "shown": 6965,
+   "shown": 6964,
    "top": [
     {
      "rank": 1,

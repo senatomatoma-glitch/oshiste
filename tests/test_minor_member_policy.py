@@ -24,7 +24,9 @@ import oshiste_rookies as rookies  # noqa: E402
 
 NORM = idol._norm_name
 PT_JA = "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。"
+PT_MIX_JA = "小学生メンバーのプライバシー保護のため、メンバー個人の写真とXリンクは掲載していません。"
 PT_KO = "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+PT_MIX_KO = "초등학생 멤버의 개인정보 보호를 위해 멤버 개인의 사진과 X 링크는 싣지 않습니다."
 
 # 2026-12-30 공식 프로필 생년월일 기준 (2014-04-01 이전 = 중학생 이상 / 2014-04-02 이후 = 초등학생)
 HALO_ELEMENTARY = ("染谷彩良", "樋口愛海", "大野愛莉", "宮﨑理帆", "田村梛々",
@@ -89,9 +91,9 @@ class MinorPolicyDataTests(unittest.TestCase):
             for nm in HALO_MIDDLE_PLUS:
                 self.assertIsNot(mps[nm].get("excludeFromRanking"), True, nm)
                 self.assertIsNot(mps[nm].get("excludeFromPromotion"), True, nm)
-            # 초등학생 멤버가 1명 이상 → 모달 보호 안내 문구
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_JA)
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_KO)
+            # 초등학생 멤버가 1명 이상 → 모달 보호 안내 문구(혼합 팀: 멤버 개인 사진·X 문구, 2026-12-31 정정)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_MIX_JA)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_MIX_KO)
             self.assertIsNot(rec.get("hidePhotosAndMemberX"), True)
 
     def test_halopro_evidence_records_birthdates_and_sources(self):
@@ -121,8 +123,8 @@ class MinorPolicyDataTests(unittest.TestCase):
                 self.assertIs(mps[nm].get("excludeFromPromotion"), True, nm)
                 self.assertNotIn("photo", mps[nm], nm)
                 self.assertNotIn("xUrl", mps[nm], nm)
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_JA)
-            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_KO)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ja"), PT_MIX_JA)
+            self.assertEqual((rec.get("privacyNotice") or {}).get("ko"), PT_MIX_KO)
         ev = self.pby[NORM("EBiDAN NEXT")].get("evidence") or ""
         self.assertIn("ebidan.com/profiles", ev)
         self.assertIn("#114992", ev)

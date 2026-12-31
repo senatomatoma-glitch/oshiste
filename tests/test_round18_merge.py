@@ -60,8 +60,8 @@ NEWPROF = (
 CANON_ONLY = "さとりモンスター"
 OFFICIAL_SITE_PHOTO = "鈴木萌花"
 AURORA_MEMBERS = ("天海りん", "小夏ゆめ", "小宵ほたる", "想音みや", "愛月ぱう", "柑凪ゆうり")
-PT_JA = "小学生メンバーのプライバシー保護のため、写真とメンバーのXリンクは掲載していません。"
-PT_KO = "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
+PT_JA = "小学生メンバーのプライバシー保護のため、メンバー個人の写真とXリンクは掲載していません。"
+PT_KO = "초등학생 멤버의 개인정보 보호를 위해 멤버 개인의 사진과 X 링크는 싣지 않습니다."
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
     "2026-12-30.json": "2a85b5bb6d4dfda00d8afe1a33eacf55602def7b0b4f2310e2f1e35b5c0d7685",
@@ -315,7 +315,7 @@ class Round18NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2542)
+        self.assertEqual(len(rows), 2541)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -348,7 +348,7 @@ class Round18CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2542)
+        self.assertEqual(len(self.prof_doc["teams"]), 2541)
         for name in NEWPROF:
             if name != CANON_ONLY:
                 row = self.tby.get(NORM(name))
@@ -361,14 +361,14 @@ class Round18CoverageTests(unittest.TestCase):
             self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_wonderweed_membercount(self):
-        self.assertEqual(self.mf["counts"]["members"], 6965)
+        self.assertEqual(self.mf["counts"]["members"], 6964)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8113)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8113)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 163)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1222)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7066 / 8113.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
+        self.assertEqual(self.mf["counts"]["partialTeams"], 164)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1221)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7065 / 8113.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6410,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")
         self.assertEqual(ww["memberCount"], 6)

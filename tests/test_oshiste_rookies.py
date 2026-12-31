@@ -1160,8 +1160,13 @@ class T373RookieExclusionTests(unittest.TestCase):
         for eid in excluded:
             self.assertNotIn(eid, ids, eid)
             self.assertIn(eid, rook._ESTABLISHED_ROOKIE_EVENT_IDS, eid)
-        # 조건부(공식 회장 미확정) Lastmira 는 제외하지 않는다
-        self.assertIn("portal-even-fef18c6327", ids)
+        # 2026-12-31 잔여 QA — Lastmira デビューライブ打ち上げ(1/17 토크 뒤풀이)는 뺀다. 데뷔 라이브 1/16 은 유지.
+        self.assertNotIn("portal-even-fef18c6327", ids)
+        self.assertIn("portal-even-fef18c6327", rook._EXCLUDED_ROOKIE_EVENT_IDS)
+        self.assertIn("portal-even-775f204168", ids)
+        # G.O.A.T. 1st ONE-MAN LIVE — 공식 출처에 아이돌·데뷔 근거 없음(Performer 표기) → 신인 목록에서 뺀다.
+        self.assertNotIn("portal-live-0d5defb29d", ids)
+        self.assertIn("portal-live-0d5defb29d", rook._EXCLUDED_ROOKIE_EVENT_IDS)
         self.assertNotIn("portal-even-fef18c6327", rook._ESTABLISHED_ROOKIE_EVENT_IDS)
         html = read("rookies.html")
         for name in ("モードラ", "Gimme!×Gimme!", "Dr.CUTTER", "Prism☆Prince"):
