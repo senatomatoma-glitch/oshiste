@@ -355,10 +355,10 @@ class ChitoseTikTokAdditionTests(unittest.TestCase):
         self.assertEqual(m["platforms"], ["x", "instagram", "tiktok"])
         self.assertEqual(m["badge"], "X+IG+TT")
         self.assertEqual(m["uncollected"], [])
-        # 랭크 재정렬 정합: 앞 순위일수록 total 이 크거나 같다
-        totals = [x["total"] for x in ms["members"]]
-        self.assertEqual(totals, sorted(totals, reverse=True))
-        self.assertEqual([x["rank"] for x in ms["members"]], list(range(1, len(ms["members"]) + 1)))
+        # 멤버 SNS 합계 문서는 X 팔로워 랭킹(idol_member_followers) 순서·rank 를 그대로 따른다(total 정렬이 아니다)
+        mf = _load("data/idol_member_followers.json")
+        self.assertEqual([x["handle"] for x in ms["members"]], [x["handle"].lower() for x in mf["members"]])
+        self.assertEqual([x["rank"] for x in ms["members"]], [x["rank"] for x in mf["members"]])
         self.assertEqual(ms["counts"]["tiktok"], sum(1 for x in ms["members"] if x.get("tiktok") is not None))
         self.assertEqual(ms["sources"]["tiktok"]["manualAdds"][0]["handle"], "chitose_yoshino")
 

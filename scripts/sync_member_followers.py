@@ -653,7 +653,7 @@ def _tier_of_record(rec) -> str:
 SNAPSHOT_TIER_HINTS = {
     "2026-12-28": {
         "members": {
-            "suganami_mirei": "major", "uta__0624": "underground", "ufk_yeshappy": "underground",
+            "suganami_mirei": "major", "13mizuki_5": "underground", "uta__0624": "underground", "ufk_yeshappy": "underground",
             "jiemei_tsumugi": "underground", "bavorock0223": "underground", "ikuro9": "underground",
             "yamaga_jr_gong": "underground", "arisa_rabbitbit": "underground", "sugoigasuto": "underground",
             "kousukeusemusic": "underground", "boasenpai": "underground", "mby_ruru_": "underground",
@@ -787,7 +787,10 @@ def apply_deltas(doc: dict, prev_snapshot, prev_doc=None) -> dict:
         counters = {}
         out = {}
         for k, rec in ordered:
-            tier = _tier_of_record(rec) or hint_map.get(k) or prev_doc_tier.get(k) or curr_tier.get(k) or ""
+            # 2026-12-31: assets/ranking.js snapshotTierRankMap 과 동일 규칙(rec.tier → 보완표 → 현재 문서 tier).
+            # 이전 문서(prev_doc_tier) fallback 을 쓰면 이번에 랭킹에서 빠진 보호 멤버·팀(현재 문서에 없음)의 tier 가
+            # 되살아나 이전 tier 순번이 JS 재계산과 1씩 어긋난다(tierRankDelta -7 vs -6).
+            tier = _tier_of_record(rec) or hint_map.get(k) or curr_tier.get(k) or ""
             if tier not in ("major", "underground"):
                 continue
             counters[tier] = counters.get(tier, 0) + 1

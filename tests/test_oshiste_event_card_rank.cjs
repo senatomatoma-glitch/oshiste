@@ -322,7 +322,7 @@ test('JA 공연 카드: 8.2万 표기 · 랭킹 링크에 &lang=ja · 멤버 2.4
   //  → 2026-12-29 라운드7 島村嬉唄(きゅるりんってしてみて · 75位) 탈퇴 제거로 429位
   //  → 2026-12-30 유키 #114119 랭킹 갱신(7,002명)으로 大橋ミチ子 23,505명 그대로 · 전체 457位
   //  → 2026-12-30 #114357 二宮和也 제거로 전체 456位
-  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 456位'));
+  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 455位'));
   // JA 배지에 한글 없음
   const rankText = byClass(badge, 'solo-rank-text')[0].textContent;
   assert.equal(/[\uac00-\ud7a3]/.test(rankText), false, rankText);
