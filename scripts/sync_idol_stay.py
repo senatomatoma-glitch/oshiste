@@ -811,6 +811,24 @@ TEAM_ALIASES.update({
     "TEARS": "TEARS-ティアーズ-",
     "鎮卓半": "不思議BOYS",
 })
+# 2026-12-31 라운드26 스캔 — 별칭 high 3건 + 신규 프로필 행 표기 2건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 桜羽ねね(桜羽寧々) → myojou — X @myojou_nene 「myojou（@info_myojou）新メンバー 2026.10.25~」 · myojou 공식 X 2026-10-19 신멤버 발표(NAME 桜羽 ねね · BIRTHDAY 08.30 · COLOR 緑 · FROM 千葉県) · 2026-12-31 myojou oneman live "冬星" 라인업. 표기 변형 桜羽ねね·桜羽寧々 도 같은 정본으로.
+#  · 齋藤ザーラチャヒヨニ → fishbowl — fishbowl 공식 프로필(fishbowl.jp/profile) 2004/5/12생 静岡県沼津市·グリーン担当 · スポニチ 2024-01-25 신멤버 加入 · 2027-02-12「Night TUNES SP OSAKA」(心斎橋BIGCAT) 라인업.
+#  · 愛野さくら → ゆあどーる — SHOWROOM 프로필「愛野さくら【ゆあどーる】」(room 556256) · jpop-idol.live ゆあどーる 멤버 목록 · 2027-01-17 成宮ねむ生誕祭(五反田Gスクエア) 라인업.
+#  · 姫矢ゆず(河合柚花/姫上ゆず) → 姫矢ゆず — 라운드26 신규 프로필(솔로 아이돌 · X @yuzu_himechann) 로 흡수. 별칭 행 표기 그대로 매핑 + 河合柚花·姫上ゆず 도 같은 정본으로.
+#  · 千慄リベリオ → 千慄レベリオ — 라운드26 신규 프로필(6인조 · BUZZ PROJECT · X @revelio_0303). 공식 표기 千慄レベリオ, 이벤트 표기 千慄リベリオ 는 오기 → 매핑.
+#  보호 재확인: 5건 모두 연령 미공개 또는 성인 · 초등학생 이하 근거 없음 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "桜羽ねね(桜羽寧々)": "myojou",
+    "桜羽ねね": "myojou",
+    "桜羽寧々": "myojou",
+    "齋藤ザーラチャヒヨニ": "fishbowl",
+    "愛野さくら": "ゆあどーる",
+    "姫矢ゆず(河合柚花/姫上ゆず)": "姫矢ゆず",
+    "河合柚花": "姫矢ゆず",
+    "姫上ゆず": "姫矢ゆず",
+    "千慄リベリオ": "千慄レベリオ",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6540,6 +6558,29 @@ ROUND25SCAN_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND25SCAN_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND25SCAN_NON_IDOL_ARTIST})
+# 2026-12-31 라운드26 스캔 — 비아이돌 high 17팀 → artist(전원 blank · 분모만 −17).
+#  ① 声優·俳優·舞台·ミュージカル:
+#     片岡あづさ(榎あづさ)(声優·舞台女優·歌手 · EARLY WING · ja.wikipedia「片岡あづさ」1988-03-16생 · 2013-08~2025-09 예명 榎あづさ → 2025-10-01 복귀 · おねがいマイメロディ 夢野歌役 · X @adusa_kinoko) ·
+#     河合国広(俳優·ミュージカル俳優 · フリー·行政書士 · X @kuni0617 · 渋谷のラジオ 공식 note 2024-02-06) ·
+#     千葉健玖(俳優 · 劇団スタジオライフ 12期生 · CoRich舞台芸術 프로필 · 2027-03『よくできた女』출연 · X @Journey1012) ·
+#     瀬音りな(声優 · LEOPARD STEEL · TVアニメ「シャドウバース」「Turkey!」· X @isenonjp) ·
+#     浜崎七海(声優 · 81プロデュース · 元IBERIs&(2026-04-18 활동 종료) · 오리콘 프로필 · 2027-01-25「ねむねむともだちとーく vol.11」) ·
+#     濱咲友奈(元AKB48 Team 8 滋賀県代表·女優 · 공식 표기 濵咲友菜/濱咲友菜 · ORICON 2001-08-20생 · 2023-04 졸업 · スポニチ 2026-07-31 · 2027-02-04 ひろろフェス Vol.1).
+#  ② 歌手·시 singer-songwriter·퍼포머·댄서:
+#     珠希美いな(Mii)(ピアノ弾き語りシンガーソングライター · Ameba 프로필 · YouTube @tamakimiina-dayo) · 波音羊(2.5次元シンガーソングライター · SHOWROOM 프로필 · Mudia) ·
+#     柊木あずみ(元さくらシンデレラ·フリータレント · Ameba 2023-11-09 졸업 · CAMPFIRE) · 真田林佳(志之田佳林)(舞台女優·歌謡曲アーティスト · enpedia·ORICON) ·
+#     江織杏(シンガー · Apple Music·Billboard JAPAN 아티스트 페이지) · 小日向はる(女優·元あぴゅるむ 旧芸名 陽菜菜々羽 · 日刊スポーツ 2026-12-09) ·
+#     にしじままい(アニソン歌手·シンガーソングライター「舞々」· 공식 사이트 · TuneCore Japan) · イマイマイ(エンターテイナー·ミュージシャン · TuneCore Japan) ·
+#     綺星うき(コスプレイヤー·衣装制作 · X @uki_kabo) · ゆずぴょん(コスプレイヤー·パフォーマー · lit.link/pyooonchan) ·
+#     貝賀琴莉(タレント·俳優·モデル · ゼロイチファミリア · 元#よーよーよー · ORICON 2026-12-11).
+#  ③ 라운드26 성분: 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 없음(테스트 확인) ·
+#     전원 blank(미커버) → artist 전환 시 분모만 −17 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND26SCAN_NON_IDOL_ARTIST = (
+    "片岡あづさ(榎あづさ)", "河合国広", "千葉健玖", "瀬音りな", "浜崎七海", "濱咲友奈", "珠希美いな(Mii)", "波音羊", "柊木あずみ", "真田林佳(志之田佳林)", "江織杏", "小日向はる", "綺星うき",
+    "ゆずぴょん", "にしじままい", "イマイマイ", "貝賀琴莉",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND26SCAN_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND26SCAN_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"

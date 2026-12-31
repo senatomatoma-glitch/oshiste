@@ -483,10 +483,10 @@ class Round11CoverageTests(unittest.TestCase):
         # 라운드18 병합으로 신규 프로필 15팀 추가(2395 → 2410 · 13팀 + さとりモンスター canon 전용 + 石田みなみ).
         # 2026-12-31 아이미 QA 파트 B(남은 P1): 메타 행 3건(衣装：羊コーデ · 東京アイドル劇場（アイゲキ） · お目当て無し) 제거(2497 → 2494).
         # 2026-12-31 라운드24 병합: 신규 프로필 19팀 추가(2494 → 2523).
-        self.assertEqual(len(self.prof_doc["teams"]), 2523)
+        self.assertEqual(len(self.prof_doc["teams"]), 2532)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8107)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.

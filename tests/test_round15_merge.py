@@ -143,7 +143,8 @@ class Round15NonIdolTests(unittest.TestCase):
             self.assertIsNone(self.pby.get(NORM(n)), n)
         # hold 12 (村田寛奈·濱咲友奈 등) 은 여전히 idol · artist 아님
         # (2026-12-31 라운드23 스캔: 南野陽子 는 第10回 ももいろ歌合戦 출연·ja.wikipedia 문서·1985 데뷔 歌手로 high 승격 → artist — 이 목록에서 제외.)
-        for n in ("村田寛奈", "濱咲友奈", "ピンク・レディー"):
+        # (2026-12-31 라운드26 스캔: 濱咲友奈 는 元AKB48 Team 8·女優 — 비아이돌 high 승격 → artist — 이 목록에서 제외.)
+        for n in ("村田寛奈", "ピンク・レディー"):
             self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(NORM(n)), "artist", n)
         self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(NORM("川本紗矢")), "artist")
 
@@ -373,7 +374,7 @@ class Round15CoverageTests(unittest.TestCase):
         self.assertLessEqual(len(idol_teams) - len(covered), 800)
         self.assertEqual(c["target_type"].get("artist", 0), sum(1 for t in teams if t.get("target_type") == "artist"))
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2523)
+        self.assertEqual(len(self.prof_doc["teams"]), 2532)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)

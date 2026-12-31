@@ -338,7 +338,7 @@ class Round24NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2523)
+        self.assertEqual(len(rows), 2532)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -399,7 +399,7 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 2900)
         self.assertGreaterEqual(round(pct, 2), 85.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertEqual(len(self.prof_doc["teams"]), 2523)
+        self.assertEqual(len(self.prof_doc["teams"]), 2532)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
             row = self.tby.get(NORM(name))
@@ -422,14 +422,14 @@ class Round24CoverageTests(unittest.TestCase):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8107)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
         self.assertEqual(self.mf["counts"]["members"], 6965)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["counts"]["collected"], 7066)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 160)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1225)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8107.0, 4), places=4)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 163)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1222)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7066 / 8110.0, 4), places=4)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
@@ -437,22 +437,22 @@ class Round24CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2523)
+        self.assertEqual(sm["totalTeams"], 2532)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 812)
+        self.assertEqual(len(aimi) - 1, 820)
         for name in ("N0NAME", "ゆまっくす", "IDOL★ST∀R MINE"):
             self.assertNotIn(name, aimi_teams, name)   # YouTube 확인 팀은 수집 큐에서 빠진다
         for name in ("Pristella", "メルギル", "きみゆにっ！"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 908)
+        self.assertEqual(len(tiktok) - 1, 910)
         self.assertIn("N0NAME", tt_teams)
         self.assertIn("姫乃もえ", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 963)
+        self.assertEqual(len(ig) - 1, 965)
         self.assertIn("N0NAME", ig_teams)
         self.assertIn("姫乃もえ", ig_teams)
 
