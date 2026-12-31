@@ -407,8 +407,8 @@ class Round14CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["members"], 6966)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
-                                                 "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+                                                 "teamsMajor": 59, "teamsUnderground": 1326})
         # 초등학생 팀 제외 유지(라운드13 보존)
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)
         for fn in ("2026-12-28.json", "2026-12-30.json"):

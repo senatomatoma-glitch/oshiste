@@ -260,8 +260,8 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertNotIn(("≠ME", "菅波 美玲"), names)
         self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"), names)
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"), names)
-        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 549)
-        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6417)
+        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 554)
+        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6412)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
         self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
                          sum(1 for m in members if m["tier"] == "underground"))

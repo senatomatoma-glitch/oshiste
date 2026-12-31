@@ -344,8 +344,8 @@ class Round13CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["members"], 6966)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
-                                                 "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+                                                 "teamsMajor": 59, "teamsUnderground": 1326})
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)
 

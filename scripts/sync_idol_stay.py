@@ -6073,6 +6073,10 @@ ROUND7_MAJOR_CATEGORY = (
 )
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "major" for n in ROUND7_MAJOR_CATEGORY})
 TEAM_TARGET_OVERRIDES[_norm_name("i☆Ris")] = "idol"
+# 2026-12-31 세나님 확정 #119981 — 지하 TOP25(IMG_5577~5579) 점검에서 「僕が見たかった青空」이 地下(underground) 배지로
+#  들어가 있던 것을 발견. 秋元康 프로듀스 · 乃木坂46 공식 라이벌 메이저 그룹(소속 avex trax) → major 로 교정.
+#  자동 싱크가 프로필을 다시 써도 地下 로 되돌아가지 않게 TEAM_CATEGORY_OVERRIDES 에도 둔다.
+TEAM_CATEGORY_OVERRIDES[_norm_name("僕が見たかった青空")] = "major"
 # 2026-12-29 라운드7 스캔 — 신규 비아이돌 +28팀(라이브하우스 일정의 퍼포머 오추출) + artist medium 8팀 → artist.
 #  · +28: MATS LEVEN JAPAN SOLO SHOW 2027 5팀 · アメリカ村DROP 0107 NO ALCOHOL TO DIE 23팀(밴드·DJ·코미디 등).
 #  · medium 8: 純烈 · 星川サラ · ONIGAWARA · 稲場愛香 · 矢口真里 · KAJI · 日髙大介 · 矢野了平

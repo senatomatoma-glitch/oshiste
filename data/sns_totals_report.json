@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:20:00+09:00",
+ "generatedAt": "2026-12-31T13:06:44+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -136,11 +136,11 @@
   "total_items": 1648,
   "valid_teams": 1031,
   "excluded_counts": {
-   "not_in_ranking": 517,
+   "not_in_ranking": 516,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
-   "kpop_guard": 22,
+   "kpop_guard": 23,
    "mismatch_other_group": 1,
    "status_video_url": 3,
    "kpop_channel_mismatch": 1,
@@ -648,6 +648,11 @@
     "team": "すごいバンド名にしたかった。",
     "reason": "exclude_from_ranking",
     "detail": "excludeFromRanking=true"
+   },
+   {
+    "team": "ハイシーユース",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
     "team": "成瀬瑛美",
@@ -4291,17 +4296,17 @@
   "meta": {
    "file": "result_miyu_ig_2026-12-30_v2.json",
    "platform": "instagram",
-   "collectedAt": "2026-12-30T20:45:29+09:00",
-   "source": "미유",
+   "collectedAt": "2026-12-31T12:54:20+09:00",
+   "source": "미유 + 2026-12-31 라이브 확인 5팀(공개 메타·Social Blade)",
    "stats": null
   },
-  "total_items": 955,
-  "valid_teams": 644,
+  "total_items": 959,
+  "valid_teams": 648,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 241,
+   "not_in_ranking": 236,
    "status_failed": 26,
-   "kpop_guard": 16,
+   "kpop_guard": 21,
    "personal_account_mismatch": 1,
    "mismatch_other_account": 1,
    "kpop_mismatch": 1,
@@ -4421,6 +4426,11 @@
     "team": "Blüme",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None handle=bllumeofficial"
+   },
+   {
+    "team": "CHEERFUL",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @cheerful_cheerup)"
    },
    {
     "team": "CODE:XIII",
@@ -4691,6 +4701,11 @@
     "team": "OROCHI",
     "reason": "mismatch_other_account",
     "detail": "@orochi 867만 vs X 합계 4,389 (약 1,976배) — 나고야 아이돌 OROCHI(@cult_OROCHI) 계정이 아님 | @orochi followers=8671415"
+   },
+   {
+    "team": "PINKY ROCKETS",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @pinkyrockets6)"
    },
    {
     "team": "PLAVE",
@@ -5049,8 +5064,8 @@
    },
    {
     "team": "まあちゃん8歳",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @maa_chan_0501)"
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @maa_chan_0501)"
    },
    {
     "team": "まりえ(45)",
@@ -5101,6 +5116,11 @@
     "team": "ディディスコッコ!!DDS!!",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @didiscocco)"
+   },
+   {
+    "team": "ハイシーユース",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @production_hns)"
    },
    {
     "team": "ハレの日チャイム",
@@ -5154,8 +5174,8 @@
    },
    {
     "team": "一ノ瀬ゆな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yuuchan_lalachan128811)"
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @yuuchan_lalachan128811)"
    },
    {
     "team": "一凛",
@@ -5949,20 +5969,20 @@
   "meta": {
    "file": "result_python_tiktok_2026-12-30.json",
    "platform": "tiktok",
-   "collectedAt": "2026-12-30T20:56:28+09:00",
+   "collectedAt": "2026-12-31T12:56:15+09:00",
    "source": "tiktok_targets.csv",
    "stats": null
   },
-  "total_items": 895,
-  "valid_teams": 630,
+  "total_items": 899,
+  "valid_teams": 634,
   "excluded_counts": {
-   "not_in_ranking": 203,
+   "not_in_ranking": 200,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
    "kpop_mismatch": 1,
+   "kpop_guard": 11,
    "corporate_shared_account": 1,
-   "kpop_guard": 8,
    "shared_tiktok_url": 11
   },
   "excluded": [
@@ -6352,6 +6372,11 @@
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
    },
    {
+    "team": "SUGAR MINE",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
+   },
+   {
     "team": "SUGAR REPEAT",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
@@ -6628,8 +6653,8 @@
    },
    {
     "team": "まあちゃん8歳",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
     "team": "ももいろクローバーZ",
@@ -6665,6 +6690,11 @@
     "team": "ドットビーピーエム",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
+   },
+   {
+    "team": "ハイシーユース",
+    "reason": "kpop_guard",
+    "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
     "team": "ハウツー世界征服",
@@ -7434,9 +7464,9 @@
    }
   },
   "merge": {
-   "rows": 895,
+   "rows": 899,
    "base_rows": 831,
-   "new_team_rows": 64,
+   "new_team_rows": 68,
    "corrections_applied": 13
   },
   "corrections_applied": [
@@ -7559,8 +7589,8 @@
    }
   ],
   "pending_targets": {
-   "target_rows": 901,
-   "collected_rows": 895,
+   "target_rows": 902,
+   "collected_rows": 899,
    "not_yet_collected": 6,
    "in_ranking": [],
    "teams": [
@@ -7578,23 +7608,23 @@
   "teams": 1385,
   "x": 1385,
   "youtube": 1031,
-  "instagram": 644,
-  "tiktok": 630,
-  "youtubeAndInstagram": 565,
+  "instagram": 648,
+  "tiktok": 634,
+  "youtubeAndInstagram": 569,
   "badges": {
    "X": 226,
    "X+IG": 39,
    "X+IG+TT": 40,
    "X+TT": 49,
-   "X+YT": 305,
-   "X+YT+IG": 185,
-   "X+YT+IG+TT": 380,
-   "X+YT+TT": 161
+   "X+YT": 303,
+   "X+YT+IG": 183,
+   "X+YT+IG+TT": 386,
+   "X+YT+TT": 159
   },
   "uncollectedTeams": {
    "youtube": 354,
-   "instagram": 741,
-   "tiktok": 755
+   "instagram": 737,
+   "tiktok": 751
   }
  }
 }

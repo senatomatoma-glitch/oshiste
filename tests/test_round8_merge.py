@@ -516,8 +516,8 @@ class Round8CoverageTests(unittest.TestCase):
         self.assertEqual(mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(mf["counts"]["totalMembers"], 8105)
         self.assertAlmostEqual(mf["coverage"]["ratio"], round(7067 / 8105.0, 4), places=4)
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
-                                            "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+                                            "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1386)))
         self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6967)))
 

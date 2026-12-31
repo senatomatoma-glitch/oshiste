@@ -168,16 +168,17 @@ class ArtistRankCleanupTests(unittest.TestCase):
         self.assertEqual(cov["excluded"], {"protected": 61, "no_handle": 573, "not_found": 104,
                                            "suspended": 8, "exclude_from_ranking": 41, "kpop_guard": 35})  # 2026-12-31 보호 팀·멤버 30명 추가
         tc = mf["tierCounts"]
-        self.assertEqual(tc, {"membersMajor": 549, "membersUnderground": 6417,
-                              "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(tc, {"membersMajor": 554, "membersUnderground": 6412,
+                              "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual(tc["membersMajor"], sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(tc["membersUnderground"], sum(1 for m in mf["members"] if m["tier"] != "major"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in mf["teams"] if t["tier"] == "major"))
         self.assertEqual(tc["teamsUnderground"], sum(1 for t in mf["teams"] if t["tier"] != "major"))
         # artist 3팀 제거는 그대로 유지 — 새로 수집된 멤버는 사람·팀 모두 +552명 · +128팀
         # (#114357 二宮和也 artist 제외로 major −1)
-        self.assertEqual(tc["membersMajor"], 549)
-        self.assertEqual(tc["teamsMajor"], 58)
+        # 2026-12-31 #119981 僕が見たかった青空 major 교정(멤버 5명·팀 1팀) → major 549→554 · teamsMajor 58→59
+        self.assertEqual(tc["membersMajor"], 554)
+        self.assertEqual(tc["teamsMajor"], 59)
 
     # ------------------------------------------------------------ 4) 과거 스냅샷 무변경
     def test_snapshot_2026_12_28_untouched(self):

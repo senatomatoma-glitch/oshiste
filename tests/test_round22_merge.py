@@ -48,7 +48,7 @@ PHOTO_SHA256 = {
 JUNK = ("P.C.E)",)
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
+    "2026-12-30.json": "2a85b5bb6d4dfda00d8afe1a33eacf55602def7b0b4f2310e2f1e35b5c0d7685",
 }
 
 
@@ -345,8 +345,8 @@ class Round22CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["partialTeams"], 158)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
         self.assertEqual(self.mf["coverage"]["ratio"], round(7067 / 8105.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
-                                                 "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+                                                 "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

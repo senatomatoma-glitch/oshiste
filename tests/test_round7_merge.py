@@ -222,8 +222,8 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         #   → membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → membersUnderground 6,447 · teamsUnderground 1,332 · fullTeams 1,233.
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
-                                            "teamsMajor": 58, "teamsUnderground": 1327})
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+                                            "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual(mf["tierCounts"]["membersMajor"],
                          sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(mf["tierCounts"]["teamsMajor"],
