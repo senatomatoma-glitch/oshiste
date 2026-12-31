@@ -11048,6 +11048,20 @@ def main(argv=None) -> int:
                 print("SNS_TARGETS %s" % (("changed=" + ",".join(_sns_changed)) if _sns_changed else "same"))
             except Exception as exc:  # noqa: BLE001 — 대상 목록 갱신 실패가 메인 동기화를 막지 않는다
                 print("SNS_TARGETS error %s" % type(exc).__name__)
+            # 🕳 빈 프로필 팀 우선순위 큐(0크레딧) — 프로필·팀이 바뀌었으면 data/targets/missing_profiles.{csv,json}
+            #    도 함께 갱신한다(신규 빈 팀 isNew · GITHUB_STEP_SUMMARY 상위 10팀). 워크플로 파일 권한 제한으로
+            #    export_sns_targets 와 같은 방식 — Sheet Sync(Sync idol-stay 스텝) 안에서 이어받는다.
+            try:
+                import export_missing_profiles as _missing_profiles
+                _mp_rc = _missing_profiles.main([
+                    "--teams", os.path.join(BASE, "data", "idol_teams.json"),
+                    "--profiles", os.path.join(BASE, "data", "idol_team_profiles.json"),
+                    "--out-dir", os.path.join(BASE, "data", "targets"),
+                    "--today", today.isoformat(),
+                ])
+                print("MISSING_PROFILES rc=%d" % _mp_rc)
+            except Exception as exc:  # noqa: BLE001 — 큐 갱신 실패가 메인 동기화를 막지 않는다
+                print("MISSING_PROFILES error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
