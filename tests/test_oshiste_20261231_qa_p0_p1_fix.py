@@ -40,7 +40,10 @@ YUUKI_DROP_IDS = (
     "portal-even-fc23b2ca23", "portal-idol-754baaa077", "portal-idol-91d21fd4a5", "portal-idol-ad52489959",
 )
 YUUKI_KEEP_IDS = (
-    "portal-tick-68e457095f", "portal-tick-7cc7ef79f7", "portal-idol-00e74c1b61", "portal-even-6590e89c2c",
+    # 2026-12-31 13:05 실제 자동싱크에서 TicketDive 검색 캐시가 갱신돼 같은 공연(シュレーディンガーの犬『Metaphysics』 12/31 16:00
+    #  渋谷ストリームホール)의 TicketDive 행 portal-tick-1083f62431 이 새로 들어왔고, 별칭 중복 정리(dedupe_alias_duplicate_events —
+    #  티켓 링크가 있는 쪽 유지)로 Eventernote 행 portal-even-6590e89c2c 이 빠졌다 → 정본은 TicketDive 행.
+    "portal-tick-68e457095f", "portal-tick-7cc7ef79f7", "portal-idol-00e74c1b61", "portal-tick-1083f62431",
     "portal-live-8ab5962925", "portal-idol-1a3c9d998b", "portal-live-01a4095fa4", "portal-tick-3c5bff8733",
     "portal-idol-4891134421", "portal-idol-d1dd763d93", "portal-idol-500ddccff9",
 )
@@ -142,9 +145,11 @@ class AkanePartCFixTests(unittest.TestCase):
         self.assertEqual(patch["lineup"][0], "Lollipop♡CHU")
 
     def test_metaphysics_venue_and_ticket(self):
-        e = self.by["portal-even-6590e89c2c"]
+        # 2026-12-31 13:05 자동싱크 뒤 정본은 TicketDive 행 portal-tick-1083f62431 (Eventernote 행은 별칭 중복 정리로 빠짐).
+        e = self.by["portal-tick-1083f62431"]
         self.assertEqual(e["venueJa"], "渋谷ストリームホール")
         self.assertEqual(e["ticketUrl"], "https://ticketdive.com/event/Metaphysics")
+        self.assertEqual(e["t0"], "16:00")
 
     def test_non_admission_cards_dropped_and_rule_blocks_future(self):
         dropped_ids = (
