@@ -17,7 +17,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
-import sync_team_profiles as stp  # noqa: E402
 import ticket_performer_parse as tp  # noqa: E402
 
 SOLO_HINT_RE = re.compile(r"現在1人で活動中|メンバー1人|1人組アイドルグループ")
@@ -160,6 +159,10 @@ class SoloBioHelperTests(unittest.TestCase):
         self.assertEqual(by["テスト3人"]["bioJa"], "テスト3人は東京都を拠点に活動するアイドルグループ。現在3人で活動中。")
 
     def test_sync_team_profiles_reuses_same_rule(self):
+        try:  # Oshiste Sheet Sync CI 는 requests·Pillow 미설치 → 이 테스트만 건너뜁니다(다른 테스트는 stdlib 만 사용).
+            import sync_team_profiles as stp
+        except ImportError as exc:
+            self.skipTest("sync_team_profiles deps missing: %s" % exc)
         self.assertEqual(stp._solo_idol_bio_ja("月雲さくらは大阪府を拠点に活動するアイドルグループ。現在1人で活動中。"),
                          "月雲さくらは大阪府を拠点に活動するソロアイドル。")
         self.assertEqual(stp._solo_idol_bio_ja("〇〇は東京都を拠点に活動するアイドルグループ。現在2人で活動中。"),
