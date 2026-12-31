@@ -2739,8 +2739,8 @@
       const de = daysBetweenYmd(todayStr, end);
       if (ds === null || de === null) return null;
       if (de < 0) return { text: ja ? "終了" : "종료", cls: "past" };
-      if (ds <= 0 && de >= 0) {
-        if (startStr === end) return { text: ja ? "今日開催" : "D-DAY", cls: "live" };
+      if (ds === 0) return { text: ja ? "今日開催" : "D-DAY", cls: "live" };   // 오늘 시작(자정 넘김 포함)
+      if (ds < 0 && de >= 0) {
         return { text: ja ? "開催中" : "진행 중", cls: "live" };
       }
       return { text: "D-" + ds, cls: ds <= 14 ? "soon" : "" };
