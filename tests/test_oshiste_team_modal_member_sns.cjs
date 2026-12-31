@@ -478,10 +478,12 @@ test('데이터: data/sns_not_found.json — not_found 확정 URL만 · 개수·
       }
     }
   }
-  // 海月らな · 織多莉鈴 · 華山あかり (LinQ) — 미유 최종본 not_found
-  for (const h of ['kaizukirana', 'orita_rizu0811', 'hanayama_akari0602']) {
+  // 織多莉鈴 · 華山あかり (LinQ) — 미유 최종본 not_found
+  for (const h of ['orita_rizu0811', 'hanayama_akari0602']) {
     assert.ok(SNS_NOT_FOUND.member.instagram.includes('https://www.instagram.com/' + h + '/'), h);
   }
+  // 2026-12-31 IG 미수집 발굴 배치로 海月らな의 죽은 kaizukirana 가 살아있는 rana_kaizuki 로 교체돼 목록에서 빠졌다
+  assert.equal(SNS_NOT_FOUND.member.instagram.includes('https://www.instagram.com/kaizukirana/'), false, 'kaizukirana replaced');
   // 같은 멤버의 TikTok 은 ok(팔로워 실측) → dead 목록에 없다(아이콘 유지)
   assert.equal(SNS_NOT_FOUND.member.tiktok.some((u) => /kaizuki|orita_rizu|hanayama/.test(u)), false);
   // 팀 공식 — FLORERISA IG·TT not_found / AISTEAL TT not_found / EURO' N NIGHT IG not_found
@@ -503,7 +505,7 @@ test('데이터: data/sns_not_found.json — not_found 확정 URL만 · 개수·
   assert.equal(SNS_NOT_FOUND.team.tiktok.includes('https://www.tiktok.com/@w__official'), false);
 });
 
-test('모달(JA) LinQ: 海月らな · 織多莉鈴 · 華山あかり IG not_found → IG 아이콘 숨김 (X·TT 유지 · 다른 멤버 IG 유지)', async () => {
+test('모달(JA) LinQ: 織多莉鈴 · 華山あかり IG not_found → IG 아이콘 숨김 (X·TT 유지 · 海月らな 새 IG 유지)', async () => {
   const { overlay, fetchCalls } = await openModal('ja', 'LinQ');
   const nfCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/sns_not_found.json');
   assert.ok(nfCall, 'sns_not_found.json fetched lazily');
@@ -511,7 +513,7 @@ test('모달(JA) LinQ: 海月らな · 織多莉鈴 · 華山あかり IG not_fo
   const team = teamOf('LinQ');
   const items = byClass(overlay, 'tc-mp-item');
   assert.equal(items.length, team.memberProfiles.length);
-  const deadIg = new Set(['海月らな', '織多莉鈴', '華山あかり']);
+  const deadIg = new Set(['織多莉鈴', '華山あかり']);
   let dead = 0, keptIg = 0;
   team.memberProfiles.forEach((mp, i) => {
     const name = byClass(items[i], 'tc-mp-name')[0].textContent;
@@ -529,19 +531,19 @@ test('모달(JA) LinQ: 海月らな · 織多莉鈴 · 華山あかり IG not_fo
       keptIg++;
     }
   });
-  assert.equal(dead, 3, '3 dead IG icons hidden');
-  assert.equal(keptIg, 4, '4 live IG icons kept');
-  // 海月らな: X · TikTok 2개만 (IG 사라짐) · TikTok 은 진한 검정 음표 아이콘
+  assert.equal(dead, 2, '2 dead IG icons hidden');
+  assert.equal(keptIg, 5, '5 live IG icons kept');
+  // 海月らな: 2026-12-31 새 IG(rana_kaizuki) 반영 → X · IG · TikTok 3개 유지
   const rana = items[team.memberProfiles.findIndex((m) => m.name === '海月らな')];
   const ranaLinks = byTag(byClass(rana, 'tc-mp-sns-row')[0], 'a');
-  assert.deepEqual(ranaLinks.map((a) => a.getAttribute('data-sns')), ['x', 'tiktok']);
-  assert.equal(ranaLinks.some((a) => String(a.href).includes('instagram.com')), false);
+  assert.deepEqual(ranaLinks.map((a) => a.getAttribute('data-sns')), ['x', 'instagram', 'tiktok']);
+  assert.ok(String(ranaLinks.find((a) => a.getAttribute('data-sns') === 'instagram').href).includes('rana_kaizuki'));
 });
 
 test('숨김은 URL 단위 — 목록에 없는 다른 멤버의 같은 플랫폼(IG) 아이콘은 그대로 유지된다', async () => {
   const doc = {
     schema: 'oshiste-sns-not-found/1',
-    member: { instagram: ['https://www.instagram.com/kaizukirana/'], tiktok: [] },
+    member: { instagram: ['https://www.instagram.com/orita_rizu0811/'], tiktok: [] },
     team: { instagram: [], tiktok: [] }
   };
   const { overlay } = await openModal('ja', 'LinQ', { snsNotFound: doc });
@@ -550,7 +552,7 @@ test('숨김은 URL 단위 — 목록에 없는 다른 멤버의 같은 플랫�
   team.memberProfiles.forEach((mp, i) => {
     if (!mp.instagramUrl) return;
     const keys = byTag(byClass(items[i], 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
-    if (mp.name === '海月らな') assert.equal(keys.includes('instagram'), false, '海月らな hidden');
+    if (mp.name === '織多莉鈴') assert.equal(keys.includes('instagram'), false, '織多莉鈴 hidden');
     else assert.ok(keys.includes('instagram'), mp.name + ' IG kept');
   });
 });

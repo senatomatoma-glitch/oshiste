@@ -46,19 +46,21 @@ class SnsNotFoundDataTests(unittest.TestCase):
                          DOC["counts"]["member"]["instagram"] + DOC["counts"]["team"]["instagram"])
         self.assertEqual(DOC["counts"]["total"]["tiktok"],
                          DOC["counts"]["member"]["tiktok"] + DOC["counts"]["team"]["tiktok"])
-        # 2026-12-31 최종본 기준: member IG 169행 not_found → 중복 1 정리 168 URL, member TT 96 (121 → 1차 수집 병합으로 죽은 URL 25개가 살아있는 계정으로 교체돼 목록에서 빠짐), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
-        self.assertEqual(DOC["counts"]["member"]["instagram"], 168)
+        # 2026-12-31 최종본 기준: member IG 168 → 2026-12-31 미유 IG 미수집 발굴 배치로 죽은 링크 14개가 살아있는 새 URL 로 교체돼 154 URL, member TT 128 (96 → statsV2 실측으로 죽은 링크 32개 추가), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
+        self.assertEqual(DOC["counts"]["member"]["instagram"], 154)
         self.assertEqual(DOC["counts"]["member"]["tiktok"], 128)
         self.assertEqual(DOC["counts"]["team"]["instagram"], 10)
         self.assertEqual(DOC["counts"]["team"]["tiktok"], 34)
 
     def test_linq_three_members_ig_not_found(self):
-        for h in ("kaizukirana", "orita_rizu0811", "hanayama_akari0602"):
+        # 2026-12-31 IG 미수집 발굴 배치: 海月らな의 죽은 kaizukirana → 살아있는 rana_kaizuki 교체(목록에서 빠짐)
+        self.assertNotIn("https://www.instagram.com/kaizukirana/", DOC["member"]["instagram"])
+        for h in ("orita_rizu0811", "hanayama_akari0602"):
             self.assertIn(f"https://www.instagram.com/{h}/", DOC["member"]["instagram"], h)
         # 같은 세 멤버의 TikTok 은 ok(팔로워 실측) → 숨김 목록에 없다
         self.assertFalse([u for u in DOC["member"]["tiktok"] if re.search("kaizuki|orita_rizu|hanayama", u)])
         # 나머지 LinQ 멤버의 살아있는 IG 는 목록에 없다
-        for h in ("meku_0421", "morito_sawa0718", "kuroda_rei1112", "arimura_minami0621"):
+        for h in ("meku_0421", "morito_sawa0718", "kuroda_rei1112", "arimura_minami0621", "rana_kaizuki"):
             self.assertNotIn(f"https://www.instagram.com/{h}/", DOC["member"]["instagram"], h)
 
     def test_team_official_dead_links(self):

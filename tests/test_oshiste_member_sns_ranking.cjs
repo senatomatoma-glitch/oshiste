@@ -173,7 +173,7 @@ test('data/idol_member_sns.json: 6,966명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.x, TOTAL_MEMBERS);
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
-  assert.equal(MEMBER.counts.instagram, 2899, '미유 IG 전수 검증 2,918 − 공유(팀 계정 7핸들 17명)');
+  assert.equal(MEMBER.counts.instagram, 2967, '미유 IG 전수 검증 2,986(2026-12-31 IG 미수집 발굴 배치 +68) − 랭킹 밖 2 − 공유(팀 계정 7핸들 17명)');
   assert.equal(MEMBER.counts.tiktok, 2520, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 + batch2 statsV2 실측 128 (null 161 + 반올림 71)');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
@@ -315,19 +315,19 @@ test('[X]+[Instagram] ON: 실측 합산·재순위 · 大谷映美里 1,647,554 
 
 /* ---------- 5. Instagram 단독 ---------- */
 
-test('[Instagram] 단독 ON: IG 실측 2,899명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
+test('[Instagram] 단독 ON: IG 실측 2,967명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
   reset();
   core.setMemberSnsSelection(['instagram']);
   assert.equal(core.memberSnsSelectionLabel(), 'Instagram');
   const B = core.memberSnsBoard();
   assert.equal(B.teams.length, MEMBER.counts.instagram);
-  assert.equal(B.teams.length, 2899);
+  assert.equal(B.teams.length, 2967);
   assert.ok(B.teams.every((m) => core.memberPlatValue(m, 'instagram') > 0));
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '6,966명 중 2,899명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '6,966명 중 2,967명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));

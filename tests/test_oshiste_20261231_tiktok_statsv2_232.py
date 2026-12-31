@@ -30,7 +30,8 @@ class TikTokStatsV2Batch2Tests(unittest.TestCase):
     def test_counts_and_report(self):
         c = self.ms["counts"]
         self.assertEqual(c["tiktok"], 2520)
-        self.assertEqual(c["badges"], {"X": 3580, "X+IG": 866, "X+IG+TT": 2033, "X+TT": 487})
+        # 2026-12-31 IG 미수집 발굴 배치(+68) 반영 후 배지 (TikTok 2,520 유지)
+        self.assertEqual(c["badges"], {"X": 3575, "X+IG": 871, "X+IG+TT": 2096, "X+TT": 424})
         self.assertEqual(c["uncollected"]["tiktok"], 6966 - 2520)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)

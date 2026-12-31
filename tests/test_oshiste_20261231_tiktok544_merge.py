@@ -54,9 +54,9 @@ class TikTok544MergeTests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 6966)
         self.assertEqual(c["x"], 6966)
-        self.assertEqual(c["instagram"], 2899)
+        self.assertEqual(c["instagram"], 2967)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2967)
         self.assertEqual(c["tiktok"], 2520)
-        self.assertEqual(c["badges"], {"X": 3580, "X+IG": 866, "X+IG+TT": 2033, "X+TT": 487})
+        self.assertEqual(c["badges"], {"X": 3575, "X+IG": 871, "X+IG+TT": 2096, "X+TT": 424})
         self.assertEqual(c["uncollected"]["tiktok"], 6966 - 2520)
         self.assertEqual(sum(c["badges"].values()), 6966)
         self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2520)
@@ -65,13 +65,13 @@ class TikTok544MergeTests(unittest.TestCase):
             self.assertTrue(m["tiktok"] is None or (isinstance(m["tiktok"], int) and m["tiktok"] > 0), m["handle"])
 
     def test_x_ig_tiktok_share(self):
-        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% (batch2 statsV2 실측)
+        # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% → 70.6% (IG +68 반영)
         ig_group = self.ms["counts"]["badges"]["X+IG"] + self.ms["counts"]["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 2899)
-        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2033)
-        self.assertAlmostEqual(2033 / 2899, 0.7013, places=3)
+        self.assertEqual(ig_group, 2967)
+        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2096)
+        self.assertAlmostEqual(2096 / 2967, 0.7064, places=3)
         nulls = [a for a in self.ms["members"] if a["badge"] == "X+IG" and a["tiktok"] is None]
-        self.assertEqual(len(nulls), 866)
+        self.assertEqual(len(nulls), 871)
 
     # ---------- 지정 검증 3건 ----------
     def test_miyama_ryo_exact_11949(self):

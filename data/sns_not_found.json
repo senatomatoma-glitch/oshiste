@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-not-found/1",
  "version": 1,
- "generatedAt": "2026-12-31T11:29:29+09:00",
+ "generatedAt": "2026-12-31T11:50:00+09:00",
  "note": "🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록. 수집 결과에서 status=not_found 로 확정된 URL만 담는다 (ok · pending · failed · private · 계정 존재가 확인된 gated 는 넣지 않는다 · 오기 교정으로 살아난 URL 제외). team-card.js 가 팀 모달을 열 때 lazy fetch 해서 team=팀 공식 아이콘 버튼, member=멤버 카드 개인 아이콘을 같은 URL 이면 숨긴다.",
  "matchRule": "team-card.js snsUrlKey — 소문자 · scheme/www/쿼리/끝 슬래시 제거 후 비교",
  "platforms": [
@@ -23,6 +23,11 @@
     "not_found": 169,
     "failed": 36,
     "private": 11
+   },
+   "batch2": {
+    "sheet": "https://docs.google.com/spreadsheets/d/1AQiAMVuHH62QKzwzAPS6uTRIjvoqCJ38QmIy9z-WBJc (IG 미수집 탭)",
+    "replacedDead": 14,
+    "note": "2026-12-31 미유 IG 미수집 발굴 배치로 죽은 IG URL 14개가 살아있는 새 URL로 교체되어 not_found 목록에서 제거(member.instagram 168→154). 새 IG URL 중 not_found 0."
    }
   },
   "member.tiktok": {
@@ -58,7 +63,7 @@
  },
  "counts": {
   "member": {
-   "instagram": 168,
+   "instagram": 154,
    "tiktok": 128
   },
   "team": {
@@ -66,7 +71,7 @@
    "tiktok": 34
   },
   "total": {
-   "instagram": 178,
+   "instagram": 164,
    "tiktok": 162
   }
  },
@@ -78,7 +83,6 @@
    "https://www.instagram.com/6luecherry_/",
    "https://www.instagram.com/_.lnryuna/",
    "https://www.instagram.com/_2suicham.7/",
-   "https://www.instagram.com/_3l.xzq/",
    "https://www.instagram.com/__kaenyan/",
    "https://www.instagram.com/_hizukirei/",
    "https://www.instagram.com/_riri_0512/",
@@ -92,7 +96,6 @@
    "https://www.instagram.com/asahi_naaaa/",
    "https://www.instagram.com/atsuki_hikari0813/",
    "https://www.instagram.com/ayana_yuguremi/",
-   "https://www.instagram.com/ayano__zzz/",
    "https://www.instagram.com/ayano_yano0426/",
    "https://www.instagram.com/ayase_marina/",
    "https://www.instagram.com/ayuka_phizz/",
@@ -109,9 +112,7 @@
    "https://www.instagram.com/diavel_mizupo/",
    "https://www.instagram.com/echantenshi/",
    "https://www.instagram.com/emari_dakero/",
-   "https://www.instagram.com/ere_na__chi/",
    "https://www.instagram.com/fudge_arisa/",
-   "https://www.instagram.com/fujinaga_mirei_uug2ki/",
    "https://www.instagram.com/fuka_sasaki1120/",
    "https://www.instagram.com/furea_pe/",
    "https://www.instagram.com/furukawa_misato0729/",
@@ -145,7 +146,6 @@
    "https://www.instagram.com/jurinyan726/",
    "https://www.instagram.com/jyapon_ito/",
    "https://www.instagram.com/kaaaana_25/",
-   "https://www.instagram.com/kaizukirana/",
    "https://www.instagram.com/kamikura_san/",
    "https://www.instagram.com/kareai_cocoyu/",
    "https://www.instagram.com/kisara_17gi/",
@@ -154,7 +154,6 @@
    "https://www.instagram.com/konatsuamane/",
    "https://www.instagram.com/korere_swal/",
    "https://www.instagram.com/kotoha_tzt4/",
-   "https://www.instagram.com/kozue_brgh/",
    "https://www.instagram.com/kurea_pdns/",
    "https://www.instagram.com/kureyuna9090/",
    "https://www.instagram.com/larmer_ririsa/",
@@ -164,13 +163,11 @@
    "https://www.instagram.com/maiha._.1123/",
    "https://www.instagram.com/mashiro_miu/",
    "https://www.instagram.com/matuge10/",
-   "https://www.instagram.com/mayuusachan/",
    "https://www.instagram.com/meguro_mei/",
    "https://www.instagram.com/merryp_kurea/",
    "https://www.instagram.com/mi73.lx/",
    "https://www.instagram.com/mikoto_oc/",
    "https://www.instagram.com/miku_oneful/",
-   "https://www.instagram.com/minicrew_nana/",
    "https://www.instagram.com/mio_katachu/",
    "https://www.instagram.com/miori_yumituki/",
    "https://www.instagram.com/mitsuki_tukimi/",
@@ -184,7 +181,6 @@
    "https://www.instagram.com/n_ayaka54/",
    "https://www.instagram.com/n_s_miyu_/",
    "https://www.instagram.com/nagi_fuua/",
-   "https://www.instagram.com/nako_colorful_2/",
    "https://www.instagram.com/nanako.aoao/",
    "https://www.instagram.com/nanase_hoshino/",
    "https://www.instagram.com/narumi_nene/",
@@ -199,15 +195,12 @@
    "https://www.instagram.com/oumiya_nayu/",
    "https://www.instagram.com/pasclo_nonoka/",
    "https://www.instagram.com/reina__uxu/",
-   "https://www.instagram.com/remina_minicrew/",
    "https://www.instagram.com/rice__airu/",
    "https://www.instagram.com/rico_hpcr/",
-   "https://www.instagram.com/rihochantensai/",
    "https://www.instagram.com/rika.y109/",
    "https://www.instagram.com/rinrin_s.0/",
    "https://www.instagram.com/riongram___s20/",
    "https://www.instagram.com/riria_.ijima/",
-   "https://www.instagram.com/risa_kimihana/",
    "https://www.instagram.com/rk0.927/",
    "https://www.instagram.com/rougebook_ayari/",
    "https://www.instagram.com/rtcomiku/",
@@ -222,7 +215,6 @@
    "https://www.instagram.com/seri_kt15/",
    "https://www.instagram.com/serika_aiai/",
    "https://www.instagram.com/serina_hpcr/",
-   "https://www.instagram.com/setomiruka_/",
    "https://www.instagram.com/sh1h0__17/",
    "https://www.instagram.com/shinguii_sinoi/",
    "https://www.instagram.com/shirosaki_kurumi/",
@@ -232,7 +224,6 @@
    "https://www.instagram.com/tsubaki_miyu/",
    "https://www.instagram.com/twbl_tsumu/",
    "https://www.instagram.com/ujie_ch/",
-   "https://www.instagram.com/urumiya_kzym/",
    "https://www.instagram.com/wakaba_o429/",
    "https://www.instagram.com/wgmm_mikumo/",
    "https://www.instagram.com/x__miharu__x/",
