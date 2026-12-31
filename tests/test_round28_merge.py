@@ -445,7 +445,7 @@ class Round28CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 826)
+        self.assertEqual(len(aimi) - 1, 817)
         self.assertIn(NEWPROF, aimi_teams)
         for name in NONIDOL_HIGH + JUNK:
             self.assertNotIn(name, aimi_teams, name)

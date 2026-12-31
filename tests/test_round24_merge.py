@@ -77,7 +77,7 @@ NEWPROF_LINKS = {
                "instagram": "https://www.instagram.com/n0name.tokyo",
                "tiktok": "https://www.tiktok.com/@n0name__official"},
     "Move Next Knot": {"official": "https://atjam.jp/"},
-    "メルギル": {"x": "https://x.com/melgil_info"},
+    "メルギル": {"x": "https://x.com/melgil_info", "youtube": "https://www.youtube.com/@メルギル-mlgl"},
 }
 NO_LINK_PROFILES = ("Pristella", "ベイビーマギカ", "元祖☆令嬢倶楽部", "シンギュラリティ",
                     "あなたを追っていたら知らない場所に来た")
@@ -440,10 +440,11 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 826)
+        self.assertEqual(len(aimi) - 1, 817)
         for name in ("N0NAME", "ゆまっくす", "IDOL★ST∀R MINE"):
             self.assertNotIn(name, aimi_teams, name)   # YouTube 확인 팀은 수집 큐에서 빠진다
-        for name in ("Pristella", "メルギル", "きみゆにっ！"):
+        self.assertNotIn("メルギル", aimi_teams)   # 2026-12-31 delta2 YouTube 확인(@メルギル-mlgl) → 수집 큐에서 제거
+        for name in ("Pristella", "きみゆにっ！"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}

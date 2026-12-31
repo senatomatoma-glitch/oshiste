@@ -344,3 +344,44 @@ TikTok 배치2 `corrections` 13건 중 핸들이 바뀐 12건을 프로필 원�
 - `紫桜倖那` 는 X 랭킹(1,390팀) 밖 팀 → SNS 합계 유효 YouTube **1,032팀 그대로**(합계·배지 무변경) · report `youtube.excluded` 에 `not_in_ranking` 1건 추가(515→516).
 - `data/targets/aimi_missing_youtube.csv` 815 → **823행**(紫桜倖那 제거 −1 · 라운드23 신규 프로필 중 YouTube 미보유 9팀 추가 +9) · `profilesSha256` 갱신.
 - 대조: 라운드23 신규 프로필 14팀 중 YouTube 링크 5팀 확인(音宮りる @lillil_0 · 千愛ももこ @cheermomoCh · 塚本のべる channel/UCGsYwogFsaHmYREWUvXAOCA · アイデス channel/UCwrCVLCD5Lm3EKpfiwg9PBA · スーパー・アブソリュート・デス子 @スーパーアブソリュートデス子) · `くまま` 공식 YouTube 핸들 @kumama_idol 은 404 → 빈칸 유지.
+
+## YouTube 아이미 delta2 (2026-12-31 22:13 · `aimi_yt_delta2`)
+
+`아이미`가 Drive 최상위에 올린 **`result_아이미_yt_2026-12-31_delta2.json`**(45행 = **ok 9팀** + not_found 36팀 · subscribers 전부 null ·
+Drive id `1m6K3w2m7Crsk5qGklgcGO0AqpX-iRbD6` · modified 2026-12-31T22:13:50+09:00)을
+**ok 9팀 전수 공개 HTML 재조회(hl=ja)로 검증**한 뒤 배치로 병합했다.
+재조회·정제 스크립트는 `/workspace/oshiste-aimi-yt-delta2/`(`validate_delta2.py` · `build_delta2_batch.py`), 배치 파일은 `result_aimi_yt_delta2_2026-12-31.json`.
+재생성: `build_sns_totals.py … --yt-aimi result_aimi_yt_delta1_2026-12-31.json --yt-aimi result_aimi_yt_delta2_2026-12-31.json --write` (`--yt-aimi` 순서대로 병합).
+
+### 검증 (아이미 ok 9팀 → 재조회 9/9 ok · 래핑 URL 0건)
+
+| 팀 | URL | channelId | channelTitle | 구독자 수 |
+| --- | --- | --- | --- | ---: |
+| `しゆ。` | https://www.youtube.com/@shiyumarurun | `UC9b76pk9Re-focJF7X5GtKQ` | Shiyu Ch. しゆ。 | **4,020人** |
+| `はづきちーぬめるてぃーぬ` | https://www.youtube.com/channel/UCnCC7NNIwe5UGHbj9Odibpg | `UCnCC7NNIwe5UGHbj9Odibpg` | はづきちーぬめるてぃーぬ | **115人** |
+| `ツキマチ アス` | https://www.youtube.com/@tsukimachiasu | `UC6zoP-kDA-r-G4hAfk1LnQQ` | ツキマチ アス | **289人** |
+| `メルギル` | https://www.youtube.com/@メルギル-mlgl | `UCZ9d5nf8dUBFcYN-kvh2Q9Q` | メルギル-MELGIL- | **65人** |
+| `桃崎あやか` | https://www.youtube.com/channel/UCA8_dRUq4BZhP8fx3WX3jFg | `UCA8_dRUq4BZhP8fx3WX3jFg` | 桃崎あやか（あちゃまる） | **321人** |
+| `白瀬乃愛(政田桃子)` | https://www.youtube.com/@NoaShirase | `UCtRLssxAg_qDiakcoB-LOyA` | Noa Shirase | **220人** |
+| `石川彩楓` | https://www.youtube.com/channel/UC4ZjXe_AUPF_e_GCA7OSzxQ | `UC4ZjXe_AUPF_e_GCA7OSzxQ` | 石川彩楓ちゃんねる | **497人** |
+| `鹿目凛（ぺろりん先生）` | https://www.youtube.com/channel/UC7S0hgqh_7uZadf_shmOruQ | `UC7S0hgqh_7uZadf_shmOruQ` | ぺろりんチューブ | **3.99万人** (39,900) |
+| `＋tic color` | https://www.youtube.com/@プラカラ公式ちゃんねる | `UCpmo84IgLe_12N52U0pIV_g` | プラカラ公式ちゃんねる | **140人** |
+
+- 아이미 파일은 `subscribers: null` 이었지만 재조회에서 9팀 전원 실측값을 읽었다(추정 0).
+- 공식 여부 확인: `メルギル` → 공식 채널 설명 'メンズアイドル メルギル-MELGIL- 公式YouTubeチャンネル' · 公式X @melgil_info (프로필 X 일치) ·
+  `＋tic color` → 'プラカラ公式ちゃんねる' (＋tic color = プラスティックカラー 약칭 プラカラ · 프로필 별칭 '＋tic color(プラカラ)') ·
+  `鹿目凛（ぺろりん先生）` → 'ぺろりんチューブ' 설명 X @peroperorinko01·IG kaname_rin (프로필 X 일치) ·
+  `桃崎あやか` → '桃崎あやか（あちゃまる）' 설명 '新人声優の桃崎あやかです' (프로필 声優) ·
+  `石川彩楓` → '石川彩楓ちゃんねる' 高知県出身 (프로필 高知県出身 고치현 솔로 아이돌) ·
+  `しゆ。` → 'Shiyu Ch. しゆ。' 설명 X @shiyumarurun (프로필 X 일치) · `白瀬乃愛(政田桃子)` → Noa Shirase (@NoaShirase · 프로필 X @noa_shirase) ·
+  `ツキマチ アス` → 설명 '光る猫耳ヘッドフォンのシンガーソングライター' (프로필 일치) · `はづきちーぬめるてぃーぬ` → 설명 'ソロライブアイドルはづきちーぬめるてぃーぬ'.
+- 기존 채널 중복(channelId·handle)·덮어쓰기 **0건** — 9팀 모두 빈 `links.youtube` 였다.
+- 연령 보호: 이번 ok 9팀에 초등학생 보호 팀(`CHEERFUL` · `メトロポリス` 등) 없음 · 보호 플래그 0 · 미성년/키즈 보호 팀에는 추가 0.
+- not_found 36팀(`Pristella` · `奈代みずき(TNG撮影会)` 등 포함)은 **URL 자체가 없음(youtube_url null)** — `data/sns_not_found.json` 은 확정 `not_found` URL(IG·TikTok)만 담는 목록이라
+  반영 대상이 아니고, 오탐 위험을 피하기 위해 채택/제외 어느 쪽에도 쓰지 않았다.
+
+### 결과
+
+- 프로필 `links.youtube` **9팀 채움**(빈칸만 · 덮어쓰기 0) · `data/idol_teams.json` 링크 동기 9팀(이름 8 + 별칭 행 `+ticcolor` 1)
+- YouTube 스냅샷 **1,648 → 1,657항목**(+9) · 유효 YouTube **1,031팀 그대로**(9팀 전원 X 랭킹 1,385팀 밖 → `excluded.not_in_ranking` 516→525 · 합계·배지 무변경) · aimi 채택 **594→603행** (`accepted_ok` 593→602)
+- `data/targets/aimi_missing_youtube.csv` 826 → **817행**(`links.youtube` 보유 1,657→1,666팀) · `profilesSha256` 갱신

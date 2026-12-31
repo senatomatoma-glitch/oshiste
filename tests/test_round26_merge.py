@@ -52,7 +52,8 @@ NEWPROF_LINKS = {
                   "link": "https://lit.link/revelio",
                   "tiktok": "https://www.tiktok.com/@revelio__info"},
     "はづきちーぬめるてぃーぬ": {"x": "https://x.com/hazukichi_0422",
-                        "official": "https://hazukichi-nu.amebaownd.com/"},
+                        "official": "https://hazukichi-nu.amebaownd.com/",
+                        "youtube": "https://www.youtube.com/channel/UCnCC7NNIwe5UGHbj9Odibpg"},
     "神楽ひまわり": {"x": "https://x.com/himawari_03x",
                   "link": "https://lit.link/en/himachankirakira",
                   "instagram": "https://www.instagram.com/himawari_03x/",
@@ -488,10 +489,11 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 826)
+        self.assertEqual(len(aimi) - 1, 817)
         # YouTube 확인 팀은 수집 큐에서 빠진다
         self.assertNotIn("狐妃-kiki-", aimi_teams)
-        for name in ("姫矢ゆず", "千慄レベリオ", "はづきちーぬめるてぃーぬ", "神楽ひまわり"):
+        self.assertNotIn("はづきちーぬめるてぃーぬ", aimi_teams)   # 2026-12-31 delta2 YouTube 확인 → 수집 큐에서 제거
+        for name in ("姫矢ゆず", "千慄レベリオ", "神楽ひまわり"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}

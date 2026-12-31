@@ -180,10 +180,10 @@ class PiukyunProfileTests(unittest.TestCase):
             self.fail("ぴぅきゅーん 행이 한 줄 JSON 으로 없다")
 
     def test_sns_targets_queue_updated(self):
-        # 2026-12-31 라운드28 병합 뒤: 프로필 2,542 · totalTeams 2,542 · aimi 827 · miyu_instagram 968.
+        # 2026-12-31 라운드28 병합 뒤 + 아이미 delta2 9팀 → aimi 817 · miyu_instagram 968.
         self.assertEqual(self.summary["totalTeams"], 2541)
         self.assertEqual(self.summary["canonicalTeams"], 2483)
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 826)
+        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 817)
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 968)
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 911)
         self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3174)

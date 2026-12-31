@@ -49,7 +49,7 @@ NEWPROF_LINKS = {
                 "youtube": "https://www.youtube.com/@Azukizawa_Azuki"},
     "野田六実": {"x": "https://x.com/nodamuTD29", "link": "https://lit.link/nodamuTD29",
               "youtube": "https://www.youtube.com/@nodamuTD29"},
-    "しゆ。": {"x": "https://x.com/shiyumarurun"},
+    "しゆ。": {"x": "https://x.com/shiyumarurun", "youtube": "https://www.youtube.com/@shiyumarurun"},
     "愛凜 (あいりん)": {"x": "https://x.com/airin24opal"},
     "奈代みずき(TNG撮影会)": {"x": "https://x.com/Mizuki0428_Tng", "link": "https://lit.link/mizuki2010",
                          "instagram": "https://www.instagram.com/milusisters",
@@ -446,11 +446,11 @@ class Round27CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 826)
+        self.assertEqual(len(aimi) - 1, 817)
         # YouTube 확인 팀은 수집 큐에서 빠진다
-        for name in ("速水らいむ", "小豆沢あずき", "野田六実"):
-            self.assertNotIn(name, aimi_teams, name)
-        for name in ("宇咲春花(宇佐美ハル)", "鈴白想空(蒼空あいり/桃羽あいり)", "しゆ。", "愛凜 (あいりん)",
+        for name in ("速水らいむ", "小豆沢あずき", "野田六実", "しゆ。"):
+            self.assertNotIn(name, aimi_teams, name)   # しゆ。 = 2026-12-31 delta2 YouTube 확인
+        for name in ("宇咲春花(宇佐美ハル)", "鈴白想空(蒼空あいり/桃羽あいり)", "愛凜 (あいりん)",
                      "奈代みずき(TNG撮影会)", "いちか(ピュアフル撮影会)"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()

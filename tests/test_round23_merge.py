@@ -49,6 +49,11 @@ NEWPROF_YOUTUBE = {
     "アイデス": "https://www.youtube.com/channel/UCwrCVLCD5Lm3EKpfiwg9PBA",
     "スーパー・アブソリュート・デス子":
         "https://www.youtube.com/@%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%82%A2%E3%83%96%E3%82%BD%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%88%E3%83%87%E3%82%B9%E5%AD%90",
+    # 2026-12-31 22:13 아이미 delta2(ok 9팀) — 라운드23 신규 프로필 중 4팀 YouTube 확인
+    "鹿目凛（ぺろりん先生）": "https://www.youtube.com/channel/UC7S0hgqh_7uZadf_shmOruQ",
+    "ツキマチ アス": "https://www.youtube.com/@tsukimachiasu",
+    "桃崎あやか": "https://www.youtube.com/channel/UCA8_dRUq4BZhP8fx3WX3jFg",
+    "白瀬乃愛(政田桃子)": "https://www.youtube.com/@NoaShirase",
 }
 PHOTO_SHA256 = {
     "鹿目凛（ぺろりん先生）": ("assets/teams/ta8406547.webp", "a7f22bc9a91a48d825d666e1da1da2def371e36c09a8ddafc47c16c746fb064a"),
@@ -361,15 +366,21 @@ class Round23ShiouYoutubeTests(unittest.TestCase):
     def test_sns_totals_report_has_delta1(self):
         yt = self.sns["youtube"]
         aimi = yt["aimi"]
-        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta1")
-        self.assertEqual(aimi["batches"][-1]["rows"], 1)
+        # 2026-12-31 22:13 아이미 delta2(9팀) 병합 뒤 — 마지막 배치는 delta2, delta1 은 앞 배치로 유지
+        self.assertEqual(aimi["batches"][-2]["batch"], "aimi_yt_delta1")
+        self.assertEqual(aimi["batches"][-2]["rows"], 1)
+        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta2")
+        self.assertEqual(aimi["batches"][-1]["rows"], 9)
         self.assertIn("紫桜倖那", {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"})
+        for name in ("しゆ。", "はづきちーぬめるてぃーぬ", "ツキマチ アス", "メルギル", "桃崎あやか",
+                     "白瀬乃愛(政田桃子)", "石川彩楓", "鹿目凛（ぺろりん先生）", "＋tic color"):
+            self.assertIn(name, {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"}, name)
 
     def test_aimi_missing_youtube_csv_dropped_shiou(self):
         lines = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         teams = {ln.split(",", 1)[0] for ln in lines[1:] if ln.strip()}
         self.assertNotIn("紫桜倖那", teams)
-        self.assertIn("鹿目凛（ぺろりん先生）", teams)
+        self.assertNotIn("鹿目凛（ぺろりん先生）", teams)  # 2026-12-31 delta2 YouTube 확인 → 수집 큐에서 제거
         self.assertIn("くまま", teams)
         for name in NEWPROF_YOUTUBE:
             self.assertNotIn(name, teams, name)

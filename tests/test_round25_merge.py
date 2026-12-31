@@ -45,10 +45,12 @@ NEWPROF_LINKS = {
                "youtube": "https://www.youtube.com/channel/UCxBbVpE11ZNFVBOOQSTwdwA"},
     "茶飯": {"x": "https://x.com/chameshi1209", "youtube": "https://youtube.com/@chameshi1209",
            "tiktok": "https://www.tiktok.com/@chameshi1209"},
-    "石川彩楓": {"x": "https://x.com/ayaka_ishikawa", "official": "https://earthrises.jp/profile/ishikawa-ayaka"},
+    "石川彩楓": {"x": "https://x.com/ayaka_ishikawa", "official": "https://earthrises.jp/profile/ishikawa-ayaka",
+             "youtube": "https://www.youtube.com/channel/UC4ZjXe_AUPF_e_GCA7OSzxQ"},
     "＋tic color": {"x": "https://x.com/hoshina_miku",
                 "official": "https://plusticcolorofficial.wixsite.com/plusticcolor",
-                "shop": "https://plusticcolor.thebase.in/"},
+                "shop": "https://plusticcolor.thebase.in/",
+                "youtube": "https://www.youtube.com/@プラカラ公式ちゃんねる"},
     "枕芸者しと": {"x": "https://x.com/akujo_now", "link": "https://lit.link/makurageishashito",
               "youtube": "https://youtube.com/@shitochang_77",
               "instagram": "https://www.instagram.com/shitochang_77",
@@ -388,12 +390,11 @@ class Round25CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2541)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 826)
+        self.assertEqual(len(aimi) - 1, 817)
         # YouTube 확인 팀은 수집 큐에서 빠진다
-        for name in ("明地まどか", "望月エリス", "北林楓"):
-            self.assertNotIn(name, aimi_teams, name)
-        for name in ("＋tic color", "とわにゃ"):
-            self.assertIn(name, aimi_teams, name)
+        for name in ("明地まどか", "望月エリス", "北林楓", "＋tic color", "石川彩楓"):
+            self.assertNotIn(name, aimi_teams, name)   # ＋tic color·石川彩楓 = 2026-12-31 delta2 YouTube 확인
+        self.assertIn("とわにゃ", aimi_teams)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
         self.assertEqual(len(tiktok) - 1, 911)

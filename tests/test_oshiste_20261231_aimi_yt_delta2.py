@@ -1,0 +1,102 @@
+"""2026-12-31 22:13 아이미 YouTube delta2(ok 9팀) 검증·병합 회귀 테스트.
+
+- 아이미 `result_아이미_yt_2026-12-31_delta2.json` 의 ok 9팀을 공개 HTML 재조회(hl=ja)로 검증한 뒤
+  `data/idol_team_profiles.json` 빈 links.youtube 를 채우고 `data/idol_teams.json` 링크를 동기했다.
+- 9팀 전원 X 랭킹(1,385팀) 밖 → SNS 합계 유효 YouTube 1,031 그대로 · 스냅샷 1,648→1,657항목.
+- not_found 36팀은 URL 자체가 없어 아무것도 쓰지 않았다(연령 보호 팀 Pristella·奈代みずき(TNG撮影会) 포함).
+"""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+DELTA2 = {
+    "しゆ。": ("https://www.youtube.com/@shiyumarurun", "UC9b76pk9Re-focJF7X5GtKQ", 4020),
+    "はづきちーぬめるてぃーぬ": ("https://www.youtube.com/channel/UCnCC7NNIwe5UGHbj9Odibpg", "UCnCC7NNIwe5UGHbj9Odibpg", 115),
+    "ツキマチ アス": ("https://www.youtube.com/@tsukimachiasu", "UC6zoP-kDA-r-G4hAfk1LnQQ", 289),
+    "メルギル": ("https://www.youtube.com/@メルギル-mlgl", "UCZ9d5nf8dUBFcYN-kvh2Q9Q", 65),
+    "桃崎あやか": ("https://www.youtube.com/channel/UCA8_dRUq4BZhP8fx3WX3jFg", "UCA8_dRUq4BZhP8fx3WX3jFg", 321),
+    "白瀬乃愛(政田桃子)": ("https://www.youtube.com/@NoaShirase", "UCtRLssxAg_qDiakcoB-LOyA", 220),
+    "石川彩楓": ("https://www.youtube.com/channel/UC4ZjXe_AUPF_e_GCA7OSzxQ", "UC4ZjXe_AUPF_e_GCA7OSzxQ", 497),
+    "鹿目凛（ぺろりん先生）": ("https://www.youtube.com/channel/UC7S0hgqh_7uZadf_shmOruQ", "UC7S0hgqh_7uZadf_shmOruQ", 39900),
+    "＋tic color": ("https://www.youtube.com/@プラカラ公式ちゃんねる", "UCpmo84IgLe_12N52U0pIV_g", 140),
+}
+# 9팀 중 8팀은 idol_teams.json 정본 이름과 같고, '＋tic color' 는 별칭 행 '+ticcolor' 로 존재한다.
+TEAMS_ROW = {
+    "＋tic color": "+ticcolor",
+}
+PROTECTED_OR_NOT_FOUND = ("Pristella", "奈代みずき(TNG撮影会)", "AYAKA", "CHEERFUL", "メトロポリス")
+
+
+class AimiYoutubeDelta2Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.profiles = json.loads((ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8"))["teams"]
+        cls.teams = json.loads((ROOT / "data" / "idol_teams.json").read_text(encoding="utf-8"))["teams"]
+        cls.report = json.loads((ROOT / "data" / "sns_totals_report.json").read_text(encoding="utf-8"))
+        cls.totals = json.loads((ROOT / "data" / "idol_sns_totals.json").read_text(encoding="utf-8"))
+        cls.pby = {p["name"]: p for p in cls.profiles}
+        cls.tby = {}
+        for t in cls.teams:
+            cls.tby.setdefault(t["name"], t)
+        cls.aimi_targets = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
+
+    def test_profiles_have_verified_youtube(self):
+        for name, (url, _cid, _subs) in DELTA2.items():
+            p = self.pby.get(name)
+            self.assertIsNotNone(p, name)
+            self.assertEqual((p.get("links") or {}).get("youtube"), url, name)
+
+    def test_no_search_wrapped_url_anywhere(self):
+        for name, (url, _cid, _subs) in DELTA2.items():
+            self.assertTrue(url.startswith("https://www.youtube.com/"), url)
+            self.assertNotIn("google.com/search", url)
+        text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
+        self.assertNotIn("google.com/search?q=", text)
+        self.assertNotIn("idol-report.com", text)
+
+    def test_idol_teams_links_synced(self):
+        for name, (url, _cid, _subs) in DELTA2.items():
+            row = self.tby.get(TEAMS_ROW.get(name, name))
+            self.assertIsNotNone(row, name)
+            self.assertEqual((row.get("links") or {}).get("youtube"), url, name)
+
+    def test_batch_report_counts(self):
+        yt = self.report["youtube"]
+        aimi = yt["aimi"]
+        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta2")
+        self.assertEqual(aimi["batches"][-1]["file"], "result_aimi_yt_delta2_2026-12-31.json")
+        self.assertEqual(aimi["batches"][-1]["rows"], 9)
+        self.assertEqual(aimi["batches"][-1]["collectedAt"], "2026-12-31T22:13:50+09:00")
+        self.assertEqual(aimi["batches"][-1]["counts"], {"accepted_ok": 9})
+        self.assertEqual(aimi["rows"], 603)
+        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
+        self.assertEqual(yt["total_items"], 1657)
+        self.assertEqual(yt["valid_teams"], 1031)   # 9팀 전원 랭킹 밖 — 유효 팀 수 불변
+        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 525)
+        self.assertEqual(self.totals["counts"]["youtube"], 1031)
+
+    def test_targets_queue_dropped_nine(self):
+        teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
+        self.assertEqual(len(self.aimi_targets) - 1, 817)
+        for name in DELTA2:
+            self.assertNotIn(name, teams, name)
+
+    def test_not_found_and_protected_untouched(self):
+        report_teams = {e["team"] for e in self.report["youtube"]["excluded"] if e["reason"] == "not_in_ranking"}
+        for name in PROTECTED_OR_NOT_FOUND:
+            p = self.pby.get(name)
+            if p is not None:
+                self.assertIsNone((p.get("links") or {}).get("youtube"), name)
+        # not_found 36팀 중 대표 — 프로필 links.youtube 없음(미반영) · 랭킹 밖이면 excluded not_in_ranking 에 남는다
+        self.assertIsNone((self.pby["AYAKA"].get("links") or {}).get("youtube"))
+        if "AYAKA" in self.tby:
+            self.assertIsNone((self.tby["AYAKA"].get("links") or {}).get("youtube"))
+        # 채택 9팀은 모두 not_in_ranking 제외 목록에 잡힌다
+        for name in DELTA2:
+            self.assertIn(name, report_teams, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
