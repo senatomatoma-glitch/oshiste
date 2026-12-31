@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T06:29:55+09:00",
+ "generatedAt": "2026-12-31T20:20:27+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -170019,6 +170019,513 @@
    ],
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2959 · lit.link https://lit.link/ochanorma",
    "status": "ok"
+  },
+  "diig": {
+   "name": "diig",
+   "teamKey": "diig",
+   "slug": "diig",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 3,
+   "lastProfileAttemptAt": "2026-12-31T20:16:45+09:00",
+   "bioJa": "diigは2024年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「可愛い」。現在5人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/2712",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 5,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-5e7500cb78",
+     "members": 5
+    },
+    "tunecore": {
+     "status": "matched",
+     "artistId": 901493
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/diig_official",
+    "youtube": "https://www.youtube.com/@diig_official",
+    "instagram": "https://www.instagram.com/diig_official/",
+    "tiktok": "https://www.tiktok.com/@diig_official",
+    "official": "https://www.diig.jp/"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/diig_official",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@diig_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/diig_official/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fdiig_official%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@diig_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "official": {
+     "url": "https://www.diig.jp/",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/diig.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_diig_official.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "なのは",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/diig_nanoha",
+     "tiktokUrl": "http://tiktok.com/@nanoha_nano0515",
+     "instagramUrl": "https://www.instagram.com/nanoha_nanosaa/",
+     "sourceUrl": "https://idolwatch.jp/member/8324",
+     "photo": "images/diig-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_diig_nanoha.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "나노하"
+    },
+    {
+     "name": "瑠香",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/diig_ruka",
+     "tiktokUrl": "https://www.tiktok.com/@diig_ruka",
+     "instagramUrl": "https://www.instagram.com/wdnxgyk/",
+     "sourceUrl": "https://idolwatch.jp/member/8325",
+     "photo": "images/diig-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_diig_ruka.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "루카오리"
+    },
+    {
+     "name": "未沙",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/diig_misa",
+     "tiktokUrl": "https://www.tiktok.com/@misa__chu",
+     "instagramUrl": "https://www.instagram.com/misa_chu__/",
+     "sourceUrl": "https://idolwatch.jp/member/8326",
+     "photo": "images/diig-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_diig_misa.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "히츠지사"
+    },
+    {
+     "name": "さら",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/diig_sara",
+     "tiktokUrl": "https://www.tiktok.com/@diig_sara",
+     "instagramUrl": "https://www.instagram.com/kuwagatasara/",
+     "sourceUrl": "https://idolwatch.jp/member/8327",
+     "photo": "images/diig-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_diig_sara.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "사라"
+    },
+    {
+     "name": "シノちゃん",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/diig_shinochan",
+     "tiktokUrl": "https://www.tiktok.com/@emptyworldoldheaven",
+     "instagramUrl": "https://www.instagram.com/emptyworldoldheaven2000/",
+     "sourceUrl": "https://idolwatch.jp/member/8328",
+     "photo": "images/diig-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_diig_shinochan.jpg",
+     "xUrlCheck": 403,
+     "nameKo": "시노찬"
+    }
+   ],
+   "memberNames": [
+    "なのは",
+    "瑠香",
+    "未沙",
+    "さら",
+    "シノちゃん"
+   ],
+   "membersKo": [
+    "나노하",
+    "루카오리",
+    "히츠지사",
+    "사라",
+    "시노찬"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "idolgenba.com",
+    "tunecore.jp",
+    "official_site"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2712 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-5e7500cb78 · TuneCore Japan https://www.tunecore.co.jp/artists?id=901493 · 공식 사이트 https://www.diig.jp/",
+   "status": "ok"
+  },
+  "coral": {
+   "name": "CORAL",
+   "teamKey": "coral",
+   "slug": "coral",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2026-12-31T20:18:01+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "CORAL",
+    "resultCount": 0,
+    "queries": [
+     "CORAL"
+    ]
+   },
+   "bioJa": "CORALは",
+   "bioJaSource": "https://idolgenba.com/groups/g-035c6dc47c",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-035c6dc47c",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-035c6dc47c",
+   "status": "partial"
+  },
+  "davidwei": {
+   "name": "David Wei",
+   "teamKey": "davidwei",
+   "slug": "davidwei",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2026-12-31T20:18:04+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "DavidWei",
+    "resultCount": 0,
+    "queries": [
+     "David Wei",
+     "DavidWei"
+    ]
+   },
+   "bioJa": "David Weiは",
+   "bioJaSource": "https://idolgenba.com/groups/g-ab438de5a9",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-ab438de5a9",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-ab438de5a9",
+   "status": "partial"
+  },
+  "sincechou周自從": {
+   "name": "Since Chou周自從",
+   "teamKey": "sincechou周自從",
+   "slug": "sincechou",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2026-12-31T20:18:44+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "SinceChou周自從",
+    "resultCount": 0,
+    "queries": [
+     "Since Chou周自從",
+     "SinceChou周自從"
+    ]
+   },
+   "bioJa": "Since Chou周自從は",
+   "bioJaSource": "https://idolgenba.com/groups/g-b07cadbffa",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-b07cadbffa",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-b07cadbffa",
+   "status": "partial"
+  },
+  "unioncarat": {
+   "name": "UNION×CARAT",
+   "teamKey": "unioncarat",
+   "slug": "unioncarat",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2026-12-31T20:19:12+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/108418",
+    "query": "UNION×CARAT",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=UNION%C3%97CARAT&idol_type=group",
+    "matchedName": "UNION×CARAT",
+    "meta": "5人",
+    "queries": [
+     "UNION×CARAT"
+    ]
+   },
+   "bioJa": "UNION×CARATは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/108418",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 5,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "matched",
+     "artistId": 1140537
+    },
+    "litlink": {
+     "status": "matched",
+     "url": "https://lit.link/kuosrboXWYQKRzXl4nSktcorPn73"
+    }
+   },
+   "links": {
+    "x": "https://x.com/Union_Carat",
+    "instagram": "https://www.instagram.com/union.carat/",
+    "tiktok": "https://www.tiktok.com/@unioncarat",
+    "link": "https://lit.link/kuosrboXWYQKRzXl4nSktcorPn73"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/Union_Carat",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/union.carat/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Funion.carat%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@unioncarat",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "link": {
+     "url": "https://lit.link/kuosrboXWYQKRzXl4nSktcorPn73",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/unioncarat.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Union_Carat.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "美凪せいる",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/UC_seiru",
+     "tiktokUrl": "https://www.tiktok.com/@uc__seiru",
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/151837",
+     "photo": "images/unioncarat-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_UC_seiru.webp",
+     "xUrlCheck": 403,
+     "nameKo": "비나기세이루"
+    },
+    {
+     "name": "藤宮せりな",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/UC_serina_",
+     "tiktokUrl": "https://www.tiktok.com/@uc_serina",
+     "instagramUrl": "https://www.instagram.com/uc_serina/",
+     "sourceUrl": "https://idolwatch.jp/member/151840",
+     "photo": "images/unioncarat-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_UC_serina_.webp",
+     "xUrlCheck": 403,
+     "nameKo": "후지미야세리나"
+    },
+    {
+     "name": "茉城ゆゆ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/UC_yuyu",
+     "tiktokUrl": "https://www.tiktok.com/@uc_yuyu",
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/151843",
+     "photo": "images/unioncarat-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_UC_yuyu.webp",
+     "xUrlCheck": 403,
+     "nameKo": "마츠시로유유"
+    },
+    {
+     "name": "羽咲みる",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/UC_miru",
+     "tiktokUrl": "https://www.tiktok.com/@uc_miru",
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/151846",
+     "photo": "images/unioncarat-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_UC_miru.webp",
+     "xUrlCheck": 403,
+     "nameKo": "하네사키미루"
+    },
+    {
+     "name": "月野ゆづ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/UC_yuzu",
+     "tiktokUrl": "https://www.tiktok.com/@uc_yuzu",
+     "instagramUrl": "https://www.instagram.com/uc_yuzu/",
+     "sourceUrl": "https://idolwatch.jp/member/151849",
+     "photo": "images/unioncarat-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_UC_yuzu.webp",
+     "xUrlCheck": 403,
+     "nameKo": "츠키노유즈"
+    }
+   ],
+   "memberNames": [
+    "美凪せいる",
+    "藤宮せりな",
+    "茉城ゆゆ",
+    "羽咲みる",
+    "月野ゆづ"
+   ],
+   "membersKo": [
+    "비나기세이루",
+    "후지미야세리나",
+    "마츠시로유유",
+    "하네사키미루",
+    "츠키노유즈"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp",
+    "tunecore.jp",
+    "lit.link",
+    "official_site"
+   ],
+   "evidence": "idolwatch 이름 검색 'UNION×CARAT' → https://idolwatch.jp/group/108418 · idolwatch 프로필 https://idolwatch.jp/group/108418 · TuneCore Japan https://www.tunecore.co.jp/artists?id=1140537 · lit.link https://lit.link/kuosrboXWYQKRzXl4nSktcorPn73 · 공식 사이트 https://lit.link/kuosrboXWYQKRzXl4nSktcorPn73",
+   "status": "ok"
+  },
+  "あいみんinfifty": {
+   "name": "あいみん。(In fifty)",
+   "teamKey": "あいみんinfifty",
+   "slug": "infifty",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2026-12-31T20:19:48+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "あいみんInfifty",
+    "resultCount": 0,
+    "queries": [
+     "あいみん。(In fifty)",
+     "あいみんInfifty"
+    ]
+   },
+   "bioJa": "あいみん。(In fifty)は",
+   "bioJaSource": "https://idolgenba.com/groups/g-81740cce2b",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-81740cce2b",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "error"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-81740cce2b",
+   "status": "partial"
   }
  }
 }
