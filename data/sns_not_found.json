@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-not-found/1",
  "version": 1,
- "generatedAt": "2026-12-31T01:51:28+09:00",
+ "generatedAt": "2026-12-31T10:57:48+09:00",
  "note": "🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록. 수집 결과에서 status=not_found 로 확정된 URL만 담는다 (ok · pending · failed · private · 계정 존재가 확인된 gated 는 넣지 않는다 · 오기 교정으로 살아난 URL 제외). team-card.js 가 팀 모달을 열 때 lazy fetch 해서 team=팀 공식 아이콘 버튼, member=멤버 카드 개인 아이콘을 같은 URL 이면 숨긴다.",
  "matchRule": "team-card.js snsUrlKey — 소문자 · scheme/www/쿼리/끝 슬래시 제거 후 비교",
  "platforms": [
@@ -26,11 +26,12 @@
    }
   },
   "member.tiktok": {
-   "file": "result_python_member_tiktok_2026-12-30.json",
-   "rows": 2168,
+   "file": "result_member_tiktok_merged_2026-12-31.json",
+   "rows": 2666,
    "status": {
-    "ok": 2047,
-    "not_found": 121
+    "ok": 2409,
+    "not_found": 96,
+    "ok_url_only": 161
    }
   },
   "team.instagram": {
@@ -58,7 +59,7 @@
  "counts": {
   "member": {
    "instagram": 168,
-   "tiktok": 121
+   "tiktok": 96
   },
   "team": {
    "instagram": 10,
@@ -66,7 +67,7 @@
   },
   "total": {
    "instagram": 178,
-   "tiktok": 155
+   "tiktok": 130
   }
  },
  "member": {
@@ -243,7 +244,6 @@
   "tiktok": [
    "https://www.tiktok.com/@_riri_0512",
    "https://www.tiktok.com/@_yuikachamu_",
-   "https://www.tiktok.com/@aerolipop_meroa",
    "https://www.tiktok.com/@amayume_melt",
    "https://www.tiktok.com/@amuhimeno2nd",
    "https://www.tiktok.com/@anna.metasen5",
@@ -252,17 +252,12 @@
    "https://www.tiktok.com/@ayano_yano0426",
    "https://www.tiktok.com/@ayase_marina",
    "https://www.tiktok.com/@azarashidaisukikuabu",
-   "https://www.tiktok.com/@chihironagao_official",
    "https://www.tiktok.com/@cocosyn_mubi",
    "https://www.tiktok.com/@cyclonista_jp",
    "https://www.tiktok.com/@dolsee_meru",
    "https://www.tiktok.com/@ecrurare_madoka",
-   "https://www.tiktok.com/@flabi_muku",
-   "https://www.tiktok.com/@gandemi_sana_",
    "https://www.tiktok.com/@gsg_reina",
-   "https://www.tiktok.com/@hanazawa_rimi",
    "https://www.tiktok.com/@harukaecho_yui",
-   "https://www.tiktok.com/@hiyori.princess",
    "https://www.tiktok.com/@hiyorinpiyopiyo",
    "https://www.tiktok.com/@honda_rico_",
    "https://www.tiktok.com/@honoka_919",
@@ -273,16 +268,11 @@
    "https://www.tiktok.com/@ilife_minami",
    "https://www.tiktok.com/@imin_menu",
    "https://www.tiktok.com/@irisnoichigeki",
-   "https://www.tiktok.com/@itomomo_ka1206",
    "https://www.tiktok.com/@jiwoodayon",
    "https://www.tiktok.com/@jyapon_ito",
-   "https://www.tiktok.com/@jyapon_sara",
    "https://www.tiktok.com/@kano_robin",
    "https://www.tiktok.com/@kareai_hinata",
-   "https://www.tiktok.com/@kareai_miku_official",
    "https://www.tiktok.com/@kareai_nanasa",
-   "https://www.tiktok.com/@kareai_remi",
-   "https://www.tiktok.com/@kareai_rie",
    "https://www.tiktok.com/@kareai_rio",
    "https://www.tiktok.com/@kareai_yuria",
    "https://www.tiktok.com/@kiramina_mg",
@@ -295,7 +285,6 @@
    "https://www.tiktok.com/@megafon_iroha",
    "https://www.tiktok.com/@mihirodayo_925",
    "https://www.tiktok.com/@mikuru_nn",
-   "https://www.tiktok.com/@minami.0221",
    "https://www.tiktok.com/@minase_toka",
    "https://www.tiktok.com/@mineshima_komaki",
    "https://www.tiktok.com/@mio1212vvibe",
@@ -308,52 +297,39 @@
    "https://www.tiktok.com/@ntshmr7",
    "https://www.tiktok.com/@ohno_hifumi",
    "https://www.tiktok.com/@otoha_yumesaki",
-   "https://www.tiktok.com/@pastel__ai",
    "https://www.tiktok.com/@pastel_maika",
    "https://www.tiktok.com/@plushiki_ayu",
    "https://www.tiktok.com/@prnanall",
-   "https://www.tiktok.com/@ra_mensuki_miyu",
    "https://www.tiktok.com/@reira29742006",
    "https://www.tiktok.com/@remiland_",
    "https://www.tiktok.com/@remina_minicrew",
-   "https://www.tiktok.com/@rerike_honami",
    "https://www.tiktok.com/@rico_hpcr",
    "https://www.tiktok.com/@rinacha1210",
    "https://www.tiktok.com/@rinka_neohala",
    "https://www.tiktok.com/@rougebook_ayari",
    "https://www.tiktok.com/@ruikagami_sp",
    "https://www.tiktok.com/@ruka_pasdol08",
-   "https://www.tiktok.com/@ruripomu_",
    "https://www.tiktok.com/@saki3242sps",
-   "https://www.tiktok.com/@sanachan0830",
    "https://www.tiktok.com/@seira__._._",
-   "https://www.tiktok.com/@serintsu0823_official",
    "https://www.tiktok.com/@shinguil_sinoi",
-   "https://www.tiktok.com/@shiochan__818",
-   "https://www.tiktok.com/@sohi_mupuri",
    "https://www.tiktok.com/@somo2_kotoko",
    "https://www.tiktok.com/@sophia_yuzu",
-   "https://www.tiktok.com/@sorako__",
    "https://www.tiktok.com/@sqarq_s2",
    "https://www.tiktok.com/@stn_koyu",
    "https://www.tiktok.com/@sueka_ringooo",
-   "https://www.tiktok.com/@suzu_xxpi",
    "https://www.tiktok.com/@teruteruteruru_n",
    "https://www.tiktok.com/@tsumukuma",
    "https://www.tiktok.com/@tsuzurika_shiki",
    "https://www.tiktok.com/@twbl_tsumu",
    "https://www.tiktok.com/@urumiya_kzym",
-   "https://www.tiktok.com/@uug_na_mina",
    "https://www.tiktok.com/@uyutanosushi",
    "https://www.tiktok.com/@waka_zuttomo",
    "https://www.tiktok.com/@wgmm__rita",
    "https://www.tiktok.com/@x_miharun_x",
-   "https://www.tiktok.com/@y_karen1116",
    "https://www.tiktok.com/@yo_rika0",
    "https://www.tiktok.com/@yoake_hina",
    "https://www.tiktok.com/@yui_cats1101",
    "https://www.tiktok.com/@yuina_hns",
-   "https://www.tiktok.com/@yukimi_shiori",
    "https://www.tiktok.com/@yukipi_chan",
    "https://www.tiktok.com/@yume_amesaki1118",
    "https://www.tiktok.com/@yumeha1026",

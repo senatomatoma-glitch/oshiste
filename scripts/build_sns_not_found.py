@@ -165,7 +165,7 @@ def build(member_ig_doc, member_tt_doc, team_ig_doc, team_tt_doc, team_tt_corr_d
     # member tiktok
     tt_rows = _rows(member_tt_doc, "results")
     add_scope("member", "tiktok", tt_rows, "tiktok_url", {
-        "file": "result_python_member_tiktok_2026-12-30.json",
+        "file": (member_tt_doc.get("meta") or {}).get("file") or "result_python_member_tiktok_2026-12-30.json",
         "rows": len(tt_rows), "status": dict(Counter(str(r.get("status") or "") for r in tt_rows)),
     })
     # team instagram

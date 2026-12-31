@@ -1,32 +1,32 @@
 {
- "generatedAt": "2026-12-31T01:48:49+09:00",
+ "generatedAt": "2026-12-31T10:57:40+09:00",
  "status": "final",
- "out": "/workspace/oshiste/data/idol_member_sns.json",
- "outBytes": 1925614,
- "sha256": "1896adbd4becaee89d2ba014239632b175862a585fb70fe4a1c578b0ed1bc8de",
+ "out": "data/idol_member_sns.json",
+ "outBytes": 1941750,
+ "sha256": "4d20d335541518bdb4c2667b95bc55e1fdaa2986df389401c4377c44e33cfe87",
  "counts": {
-  "members": 6996,
-  "x": 6996,
-  "instagram": 2901,
-  "tiktok": 2031,
+  "members": 6966,
+  "x": 6966,
+  "instagram": 2899,
+  "tiktok": 2392,
   "badges": {
-   "X": 3602,
-   "X+IG": 1363,
-   "X+IG+TT": 1538,
-   "X+TT": 493
+   "X": 3580,
+   "X+IG": 994,
+   "X+IG+TT": 1905,
+   "X+TT": 487
   },
   "uncollected": {
-   "instagram": 4095,
-   "tiktok": 4965
+   "instagram": 4067,
+   "tiktok": 4574
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2026-12-30T09:06:13+09:00",
+   "generatedAt": "2026-12-31T09:00:00+09:00",
    "checkedAt": "2026-12-30",
    "checkedAtLabel": "2026-12-30 00:06 JST",
-   "members": 6996
+   "members": 6966
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -38,20 +38,98 @@
    "members": 3134
   },
   "tiktok": {
-   "file": "result_python_member_tiktok_2026-12-30.json",
+   "file": "result_member_tiktok_merged_2026-12-31.json",
    "status": "final",
-   "total_targets": 2168,
-   "done_terminal": 2168,
+   "total_targets": 2666,
+   "done_terminal": 2666,
    "counts": {
-    "ok": 2047,
-    "not_found": 121,
-    "blocked": 0,
-    "error": 0,
-    "skipped": 0,
-    "pending": 0,
-    "total": 2168
+    "ok": 2409,
+    "ok_url_only": 161,
+    "not_found": 96,
+    "total": 2666
    },
-   "updated_at": "2026-12-31T00:34:21+09:00"
+   "updated_at": "2026-12-31T10:57:40+09:00",
+   "manualAdds": [
+    {
+     "handle": "chitose_yoshino",
+     "followers": 306383,
+     "verifiedAt": "2026-12-31",
+     "source": "세나님 라이브 TikTok 확인 — nickname ちとせよしの · signature에 X·인스타 @chitose_yoshino · @あまいものつめあわせ【公式】 · statsV2.followerCount 306383"
+    }
+   ],
+   "steeringAdds": [
+    {
+     "handle": "nekomii_o",
+     "name": "ねこみ",
+     "team": "かけっこ！",
+     "url": "https://www.tiktok.com/@nekomii_o",
+     "followers": 228581,
+     "sheetO": 228600,
+     "source": "세나님 직접 제보 #119505 · 2026-12-31 10:38 JST 라이브 재확인 statsV2 228581 · nickname ねこみ。"
+    },
+    {
+     "handle": "one_sakurako",
+     "name": "田島櫻子",
+     "team": "Onephony",
+     "url": "https://www.tiktok.com/@onephony_sakurako",
+     "followers": 233141,
+     "sheetO": null,
+     "source": "세나님 직접 제보 #119515 · 라이브 재확인 statsV2 233141 · nickname 田島櫻子"
+    },
+    {
+     "handle": "haru_nonfic",
+     "name": "恋星はるか",
+     "team": "のんふぃく！",
+     "url": "https://www.tiktok.com/@haruchan__148",
+     "followers": 385027,
+     "sheetO": null,
+     "source": "세나님 직접 제보 #119515 · 라이브 재확인 statsV2 385027 · nickname はるちゃん · 인스타ID Haru_nonfic"
+    },
+    {
+     "handle": "shinomi_seina",
+     "name": "篠見星奈",
+     "team": "あまいものつめあわせ",
+     "url": "https://www.tiktok.com/@shinomi_seina",
+     "followers": 565914,
+     "sheetO": null,
+     "source": "세나님 직접 제보 #119531 (시트 N 공란) · 라이브 재확인 statsV2 565914 · nickname せちゃん"
+    },
+    {
+     "handle": "nanimono_purin",
+     "name": "眠岸ぷりん",
+     "team": "NANIMONO",
+     "url": "https://www.tiktok.com/@purin_oi4",
+     "followers": 276113,
+     "sheetO": null,
+     "source": "세나님 직접 제보 #119531 (시트 N 공란) · 라이브 재확인 statsV2 276113 · nickname ぷりん"
+    }
+   ],
+   "batch1": {
+    "sheet": "https://docs.google.com/spreadsheets/d/1Hin-ZVyjggcwr85Rd_AXesoklvKBz__d9ZwOWpecfkw (TikTok 미수집 탭)",
+    "sheetSnapshot": "2026-12-31 10:30 JST",
+    "sheetN": 544,
+    "excluded": 16,
+    "already": 1,
+    "added": 529,
+    "withFollowers": 368,
+    "nullFollowers": 161,
+    "liveChecks": "2026-12-31 10:34~10:52 JST TikTok 프로필 GET (scratch-tiktok-544/live_check.json)",
+    "note": "시트 N열 URL 544행 중 보호 1·죽은 링크 14(10221)·단축링크 미해석 1 제외, 기존 반영 1(ちとせよしの 306,383 유지) → 527 + 세나님 제보 2명 = 529명. 팔로워는 시트 O값 361 + 지정 정확값 7(statsV2) · O 공란 161은 null(미수집)."
+   },
+   "verifiedOk": [
+    {
+     "handle": "euph__kanon",
+     "tiktok": 187823,
+     "x": 3158,
+     "note": "기존(2026-12-30) — lit.link 본인 링크·nickname 확인"
+    },
+    {
+     "handle": "reidol_fuka",
+     "tiktok": 124900,
+     "x": 2316,
+     "note": "2026-12-31 신규 — 長池風果(Re:IDOL). X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname '長池風果【Re:IDOL】' · X 2,316 대비 53.9배라 비율 이상치 가드 대상이지만 본인 계정 확인 → 통과"
+    }
+   ]
   }
  },
  "excluded": {
@@ -65,28 +143,12 @@
     "note": "乃木坂46 공식 TikTok (nickname 乃木坂46)"
    },
    {
-    "handle": "mio_cats0520",
-    "name": "櫻井みお",
-    "team": "すてねこキャッツ",
-    "tiktok": 33834,
-    "tiktok_handle": "suteneko_cats",
-    "note": "팀 공식 TikTok (nickname すてねこキャッツ)"
-   },
-   {
     "handle": "nowsto_reno",
     "name": "永瀬玲乃",
     "team": "なう♡すとれーじ",
     "tiktok": 12149,
     "tiktok_handle": "nowstorage_",
     "note": "팀 공식 TikTok (nickname なう♡すとれーじ)"
-   },
-   {
-    "handle": "novelnoah_satan",
-    "name": "さたん",
-    "team": "ノベルノア",
-    "tiktok": 1926,
-    "tiktok_handle": "novelnoah1",
-    "note": "팀 공식 TikTok (nickname ノベルノア公式)"
    },
    {
     "handle": "yw89_9",
@@ -243,6 +305,14 @@
     "tiktok": 187823,
     "x": 3158,
     "note": "津田華音(THE EUPHORIA) 본인 TikTok — 같은 lit.link 가 tiktok.com/@81___kanon 링크 · statsV2 nickname 'ハッピーウイルス(津田華音)'(2026-12-30 웹 확인)"
+   },
+   {
+    "handle": "reidol_fuka",
+    "name": "長池風果",
+    "team": "Re:IDOL",
+    "tiktok": 124900,
+    "x": 2316,
+    "note": "長池風果(Re:IDOL) 본인 TikTok — X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname '長池風果【Re:IDOL】' (2026-12-31 확인)"
    }
   ],
   "tt_ratio_outlier": [
@@ -287,12 +357,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6996 vs 6996"
+   "detail": "6966 vs 6966"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6996 unique"
+   "detail": "6966 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -322,12 +392,12 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "{\"X\": 3602, \"X+IG\": 1363, \"X+IG+TT\": 1538, \"X+TT\": 493}"
+   "detail": "{\"X\": 3580, \"X+IG\": 994, \"X+IG+TT\": 1905, \"X+TT\": 487}"
   },
   {
-   "name": "instagram numeric == validated numeric - exclusions(shared/ratio)",
+   "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
    "pass": true,
-   "detail": "2901 == 2918 - 17 - 0"
+   "detail": "2899 == 2918(-2 out-of-ranking) - 17 - 0; out_of_ranking=['afuku2025', 'castory_uzuki']"
   },
   {
    "name": "instagram <-> uncollected == members",
@@ -337,7 +407,7 @@
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "2031 <= 2047"
+   "detail": "2392 <= 2409"
   },
   {
    "name": "guards excluded == 0",
@@ -362,18 +432,18 @@
   {
    "name": "TikTok team/official accounts excluded (tiktok=null)",
    "pass": true,
-   "detail": "8"
+   "detail": "6"
   },
   {
    "name": "TikTok team/official excluded handles ⊆ TT_TEAM_OFFICIAL_EXCLUDE",
    "pass": true,
-   "detail": "89hachique,elevyz_jp,nogizaka46_official,novelnoah1,nowstorage_,paralulu_,suteneko_cats"
+   "detail": "89hachique,elevyz_jp,nogizaka46_official,nowstorage_,paralulu_"
   }
  ],
  "allPass": true,
  "board_samples": {
   "x": {
-   "shown": 6996,
+   "shown": 6966,
    "top": [
     {
      "rank": 1,
@@ -418,7 +488,7 @@
    ]
   },
   "instagram": {
-   "shown": 2901,
+   "shown": 2899,
    "top": [
     {
      "rank": 1,
@@ -463,7 +533,7 @@
    ]
   },
   "tiktok": {
-   "shown": 2031,
+   "shown": 2392,
    "top": [
     {
      "rank": 1,
@@ -508,7 +578,7 @@
    ]
   },
   "x+instagram": {
-   "shown": 6996,
+   "shown": 6966,
    "top": [
     {
      "rank": 1,
@@ -553,7 +623,7 @@
    ]
   },
   "x+tiktok": {
-   "shown": 6996,
+   "shown": 6966,
    "top": [
     {
      "rank": 1,
@@ -598,7 +668,7 @@
    ]
   },
   "x+instagram+tiktok": {
-   "shown": 6996,
+   "shown": 6966,
    "top": [
     {
      "rank": 1,
@@ -642,5 +712,9 @@
     }
    ]
   }
- }
+ },
+ "notes": [
+  "2026-12-31 09:25 QA 보호 팀 정리로 랭킹(followers 6,966명)에서 빠진 IG numeric 2명(afuku2025 あふたん PINKY ROCKETS · castory_uzuki 如月うづき caSTORY研究生)을 IG 기대값에서 제외해 검증했다 (2899 == 2918 − 2 − 17 shared − 0).",
+  "tiktok: 2026-12-31 TikTok 1차 수집(시트 544명 검증본) + 세나님 제보 5명 병합 → tiktok 2,026 → 2,392 (+366). 상세 sources.tiktok.batch1 · steeringAdds."
+ ]
 }

@@ -174,7 +174,7 @@ test('data/idol_member_sns.json: 6,966명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
   assert.equal(MEMBER.counts.instagram, 2899, '미유 IG 전수 검증 2,918 − 공유(팀 계정 7핸들 17명)');
-  assert.equal(MEMBER.counts.tiktok, 2026, 'TikTok 전수 ok 2,047 − 팀 공식 8 − 공유 2 − 비율 이상치 3 − 팔로워 0(3)');
+  assert.equal(MEMBER.counts.tiktok, 2392, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 (2026-12-31 시트 544명 검증 + 세나님 제보 5명)');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
@@ -184,7 +184,7 @@ test('data/idol_member_sns.json: 6,966명 · handle 유일 · null 또는 >0 · 
     'X+IG+TT': MEMBER.members.filter((r) => r.badge === 'X+IG+TT').length,
     'X+TT': MEMBER.members.filter((r) => r.badge === 'X+TT').length
   });
-  // 정제 내역 — 공유 IG(팀 계정 7핸들 17명) · 팀 공식 TikTok 오매칭(7핸들 8레코드) · 공유 TikTok(MofruRock 2) · 비율 이상치
+  // 정제 내역 — 공유 IG(팀 계정 7핸들 17명) · 팀 공식 TikTok 오매칭(5핸들 6레코드 — 櫻井みお·さたん은 개인 계정으로 교체돼 빠짐) · 공유 TikTok(MofruRock 2) · 비율 이상치
   assert.equal(MEMBER.excluded.shared_instagram_url.length, 17, '공유 IG(팀 계정) 17명');
   assert.equal(new Set(MEMBER.excluded.shared_instagram_url.map((x) => x.team)).size, 7, '공유 IG 팀 7팀');
   assert.deepEqual(MEMBER.excluded.shared_instagram_url.map((x) => x.name).sort(),
@@ -193,9 +193,9 @@ test('data/idol_member_sns.json: 6,966명 · handle 유일 · null 또는 >0 · 
     const r = MEMBER.members.find((m) => m.handle === x.handle);
     assert.equal(r.instagram, null, 'shared instagram → null');
   }
-  assert.equal(MEMBER.excluded.tt_team_official.length, 8, '팀 공식 TikTok 8레코드');
+  assert.equal(MEMBER.excluded.tt_team_official.length, 6, '팀 공식 TikTok 6레코드');
   assert.deepEqual([...new Set(MEMBER.excluded.tt_team_official.map((x) => x.tiktok_handle))].sort(),
-    ['89hachique', 'elevyz_jp', 'nogizaka46_official', 'novelnoah1', 'nowstorage_', 'paralulu_', 'suteneko_cats'].sort(), '팀 공식 핸들 7개');
+    ['89hachique', 'elevyz_jp', 'nogizaka46_official', 'nowstorage_', 'paralulu_'].sort(), '팀 공식 핸들 5개');
   for (const x of MEMBER.excluded.tt_team_official) {
     assert.equal(MEMBER.members.find((m) => m.handle === x.handle).tiktok, null, 'team official tiktok → null');
   }
