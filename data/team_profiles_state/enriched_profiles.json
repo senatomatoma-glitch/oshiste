@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T20:20:27+09:00",
+ "generatedAt": "2027-01-01T06:28:27+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -170526,6 +170526,78 @@
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-81740cce2b",
    "status": "partial"
+  },
+  "colorin": {
+   "name": "Colorin",
+   "teamKey": "colorin",
+   "slug": "colorin",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T06:28:14+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "Colorin",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=Colorin&idol_type=group",
+    "resultCount": 1,
+    "candidates": [
+     "https://idolwatch.jp/group/620"
+    ],
+    "queries": [
+     "Colorin"
+    ]
+   },
+   "bioJa": "Colorinは大阪府を中心に活動するコンセプト系のアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-c315316dde",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-c315316dde",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/colorinc_info",
+    "official": "https://timetr.ee/p/colorinc"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/colorinc_info",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "official": {
+     "url": "https://timetr.ee/p/colorinc",
+     "ok": true,
+     "status": 302,
+     "location": "https://timetreeapp.com/public_calendars/colorinc",
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/colorin.webp",
+   "photoSourceUrl": "https://attachments.timetreeapp.com/public_calendar/e801/2026-11-13/1003111024-1794538918511.png",
+   "photoSource": "official_site_og",
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com",
+    "official_site"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-c315316dde · 공식 사이트 https://timetr.ee/p/colorinc",
+   "status": "ok"
   }
  }
 }
