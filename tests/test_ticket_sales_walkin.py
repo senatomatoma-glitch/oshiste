@@ -600,7 +600,7 @@ class CardTicketSalesRenderTests(unittest.TestCase):
         self.assertIn('class="sale-badge upcoming" data-ko="예정" data-ja="開始前"', html)
         self.assertIn('<span class="sale-row-time">2026/12/28 19:00 ~ 2027/1/14 18:00</span>', html)
         self.assertIn('data-ko="당일권(워크인)" data-ja="当日券（当日入場）"', html)
-        self.assertIn('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要"', html)
+        self.assertIn('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式情報で要確認"', html)
         self.assertIn('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."', html)
         # 당일권은 미확인이므로 가능/불가를 단정하지 않는다
         self.assertNotIn("당일권 가능", html)

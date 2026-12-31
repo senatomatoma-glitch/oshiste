@@ -397,7 +397,7 @@ def parse_idolwatch_group(html: str):
                 if k in ("x", "instagram", "tiktok", "youtube"):
                     sns.setdefault(k, href)
             out["members"].append({"name": name, "photoUrl": photo, "memberPage": page,
-                                   "xUrl": clean_social_url("x", sns.get("x", "")), "instagramUrl": sns.get("instagram", ""),
+                                   "xUrl": clean_social_url("x", sns.get("x", "")), "instagramUrl": clean_social_url("instagram", sns.get("instagram", "")),
                                    "tiktokUrl": sns.get("tiktok", ""), "youtubeUrl": sns.get("youtube", "")})
     return out
 
@@ -1583,7 +1583,7 @@ class Sync:
         for i, m in enumerate(result.pop("_members", []) or []):
             mo = {"name": m["name"], "role": None, "color": None,
                   "xUrl": clean_social_url("x", m.get("xUrl") or "") or None, "tiktokUrl": m.get("tiktokUrl") or None,
-                  "instagramUrl": m.get("instagramUrl") or None,
+                  "instagramUrl": clean_social_url("instagram", m.get("instagramUrl") or "") or None,
                   "sourceUrl": m.get("memberPage") or None}
             url = m.get("photoUrl") or ""
             if url:

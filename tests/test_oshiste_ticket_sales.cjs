@@ -73,7 +73,7 @@ test('dcandy13: 카드 1줄(선행·일반) + 상세 팝업 전체 일정·상�
   assert.ok(card.includes('<span class="sale-row-time">2026/12/28 19:00 ~ 2027/1/14 18:00</span>'));
   // 당일권(워크인) 행: 언급이 없으므로 '공식 확인 필요'
   assert.ok(card.includes('data-ko="당일권(워크인)" data-ja="当日券（当日入場）"'));
-  assert.ok(card.includes('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式確認要"'));
+  assert.ok(card.includes('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式情報で要確認"'));
   assert.ok(card.includes('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."'));
   assert.ok(card.includes('data-ja="当日券の有無は公式ページでご確認ください。"'));
   // 미확인인데 가능/불가로 단정하지 않는다
@@ -137,7 +137,7 @@ test('KO/JA 쌍 언어 순도 — KO에 일본어 0건 · JA에 한글 0건', ()
     assert.ok(PAGE_ALL.includes(`data-ko="${ko}" data-ja="${ja}"`), `${ko}/${ja}`);
   }
   if (DATA.events.some((e) => e.walkIn === 'unknown')) {
-    assert.ok(PAGE_ALL.includes('data-ko="공식 확인 필요" data-ja="公式確認要"'));
+    assert.ok(PAGE_ALL.includes('data-ko="공식 확인 필요" data-ja="公式情報で要確認"'));
   }
   if (DATA.events.some((e) => e.walkIn === 'ok')) {
     assert.ok(PAGE_ALL.includes('data-ko="가능" data-ja="あり"'));

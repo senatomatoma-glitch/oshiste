@@ -4734,7 +4734,7 @@
           ["기간 한정 이벤트", "期間限定イベント"],
           ["시간:", "時間："],
           ["메모:", "メモ："],
-          ["연동 숙박:", "連携宿泊："],
+          ["연동 숙박:", "宿泊日程："],
           ["(1박, 성인 2명 기본)", "（1泊・大人2名基本）"],
           ["(월)", "（月）"], ["(화)", "（火）"], ["(수)", "（水）"], ["(목)", "（木）"], ["(금)", "（金）"], ["(토)", "（土）"], ["(일)", "（日）"],
           ["(월)–", "（月）–"], ["(화)–", "（火）–"], ["(수)–", "（水）–"], ["(목)–", "（木）–"], ["(금)–", "（金）–"], ["(토)–", "（土）–"], ["(일)–", "（日）–"],
@@ -4767,6 +4767,11 @@
             });
             el.innerHTML = h;
           }
+          // innerHTML 복원 뒤에는 안쪽 Airbnb 링크(누쿠하우스 방 링크)의 href 를 현재 언어 도메인으로 다시 맞춘다.
+          el.querySelectorAll("[data-ko-href][data-ja-href]").forEach(a => {
+            const href = a.getAttribute(lang === "ja" ? "data-ja-href" : "data-ko-href");
+            if (href) a.setAttribute("href", href);
+          });
         });
 
         // Translate every ticket card UI label/badge/button between KO and JA

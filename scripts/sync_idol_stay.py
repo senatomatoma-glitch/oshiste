@@ -1865,7 +1865,12 @@ def _pair(value, field=None, ja=None):
     v = "" if value is None else str(value)
     if not v.strip():
         return "", ""
+    # 내부 표식 '!_' (복수 회장·미정 회장 표기: '!_東京都内各所 (サーキットイベント等)')는 화면에 내보내지 않는다(2026-12-31 QA).
+    if field == "venue" and v.startswith("!_"):
+        v = v[2:]
     j = ("" if ja is None else str(ja)).strip()
+    if field == "venue" and j.startswith("!_"):
+        j = j[2:]
     if not j and field:
         j = (load_event_i18n().get(field) or {}).get(v.strip(), "")
     if not j:
@@ -7135,6 +7140,23 @@ def _removed_sns_handle(url: str) -> bool:
     return bool(seg) and seg in REMOVED_HANDLES
 
 
+_IG_TRACKING_URL_RE = re.compile(
+    r"^(https?://(?:[A-Za-z0-9-]+\.)*instagram\.com/[^\s?#]*)(?:[?#].*)?$", re.I)
+
+
+def clean_instagram_url(url) -> str:
+    """Instagram URL에서 추적 쿼리(?igsh=·?igshid=·?utm_source=·?hl=·?utm_medium= 등)와
+    프래그먼트만 떼고 같은 계정 URL을 그대로 돌려준다(2026-12-31 QA — IG 추적 꼬리표 정리).
+
+    스킴·호스트·경로·끝 슬래시는 원래 값을 유지해 팔로워 수치·링크 상태가 바뀌지 않는다.
+    인스타그램 URL이 아니면 손대지 않는다."""
+    s = str(url or "").strip()
+    if not s:
+        return s
+    m = _IG_TRACKING_URL_RE.match(s)
+    return m.group(1) if m else s
+
+
 def _clean_member_profiles(items) -> list:
     """memberProfiles 정제: 이름만 필수, 사진은 assets/·https만, SNS는 https만 남긴다."""
     out = []
@@ -7155,6 +7177,8 @@ def _clean_member_profiles(items) -> list:
             item["photo"] = photo
         for field in ("xUrl", "tiktokUrl", "instagramUrl"):
             url = str(m.get(field) or "").strip()
+            if field == "instagramUrl":
+                url = clean_instagram_url(url)  # 2026-12-31 — 추적 쿼리 꼬리표 제거 가드
             # 영구 제거 핸들(REMOVED_HANDLES)은 X 뿐 아니라 TikTok·Instagram 링크도 다시 싣지 않는다(2026-12-30 QA).
             if url.startswith("https://") and not _removed_sns_handle(url):
                 item[field] = url
@@ -7658,6 +7682,8 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime, prev_t
             if opt == "links" and isinstance(val, dict):
                 val = {k: v.strip() for k, v in val.items()
                        if isinstance(v, str) and v.strip().startswith(("https://", "http://"))}
+                if "instagram" in val:
+                    val["instagram"] = clean_instagram_url(val["instagram"])
             if opt == "photo" and isinstance(val, str):
                 val = val.strip()
                 if not val.startswith(("assets/", "https://", "http://")):
@@ -7920,7 +7946,7 @@ _SALE_STATUS_LABEL = {"open": ("판매 중", "受付中"), "upcoming": ("예정"
 _WALKIN_LABEL = {"ok": ("당일권 가능", "当日券あり"), "ng": ("당일권 없음", "当日券なし"),
                  "unknown": ("당일권 확인 필요", "当日券要確認")}
 _WALKIN_DETAIL_LABEL = {"ok": ("가능", "あり"), "ng": ("불가", "なし"),
-                       "unknown": ("공식 확인 필요", "公式確認要")}
+                       "unknown": ("공식 확인 필요", "公式情報で要確認")}
 
 
 def _sale_short_label(sale):
@@ -8194,11 +8220,11 @@ def render_event_info(ev: dict, mini: bool = False, hide_time: bool = False) -> 
         access_ko_raw = "・".join(x for x in ((v.get("nearest_ko") or "").strip(), (v.get("access_ko") or "").strip()) if x)
         access_ja = "・".join(x for x in ((v.get("nearest_ja") or "").strip(), (v.get("access_ja") or "").strip()) if x)
         access_ko = ja_to_ko(access_ko_raw)
-        rows.append(_ei_row("최근접역", "最寄駅",
+        rows.append(_ei_row("가까운 역", "最寄駅",
                             '<span %s>%s</span>' % (_pair_attrs(esc(access_ko), esc(access_ja)), esc(access_ko))))
     elif ev.get("station"):
         st_ko, st_ja = _pair(ev["station"])
-        rows.append(_ei_row("최근접역", "最寄駅", '<span %s>%s</span>' % (_pair_attrs(esc(st_ko), esc(st_ja)), esc(st_ko))))
+        rows.append(_ei_row("가까운 역", "最寄駅", '<span %s>%s</span>' % (_pair_attrs(esc(st_ko), esc(st_ja)), esc(st_ko))))
 
     ticket_chips = "".join(_info_chip(l.get("label") or "티켓", l.get("url"), "ticket-chip")
                            for l in (ev.get("ticketLinks") or [])
@@ -8318,7 +8344,7 @@ def render_nook_status(ev: dict, av: dict, today: datetime.date, mini: bool = Fa
             chips = " ".join('<span class="mini-room-chip">%s</span>' % esc(r["label"]) for r in av["freeRooms"])
         else:
             chips = " ".join(
-                '<a class="mini-room-link" href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(r["bookingUrl"]), esc(r["label"]))
+                '<a class="mini-room-link" %s target="_blank" rel="noopener noreferrer">%s</a>' % (_airbnb_href_attrs(r["bookingUrl"]), esc(r["label"]))
                 for r in av["freeRooms"]
             )
         return ('<div class="nook-status open-room"><strong>라이브 이벤트 주변 추천 숙소 가능 %d실 (%s):</strong>'
@@ -8715,7 +8741,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         fan_badge = ('\n              <span class="vbadge %s" title="공식 X 게시물로 확인됨 / 公式Xの投稿で確認済み">%s ✓</span>'
                      % ("honnin" if ev["fanBadge"] == "本人" else "official", esc(str(ev["fanBadge"]))))
     kw_kw = has_idol_keyword(ev)
-    kw_pill = ('\n              <span class="kw-pill" data-ko="🎤 아이돌 키워드" data-ja="🎤 アイドル系">🎤 아이돌 키워드</span>'
+    kw_pill = ('\n              <span class="kw-pill" data-ko="🎤 아이돌계" data-ja="🎤 アイドル系">🎤 아이돌계</span>'
                if (kw_kw and not mini) else "")
     time_ko, time_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
     time_chip = render_time_chip_html(time_ko, time_ja)
@@ -8814,10 +8840,10 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     else:
         if head_ko:
             box_ko = '%s<br>\n              <strong>연동 숙박:</strong> %s' % (head_ko, esc(stay_ko))
-            box_ja = '%s<br>\n              <strong>連携宿泊：</strong> %s' % (head_ja, esc(stay_ja))
+            box_ja = '%s<br>\n              <strong>宿泊日程：</strong> %s' % (head_ja, esc(stay_ja))
         else:
             box_ko = '<strong>연동 숙박:</strong> %s' % esc(stay_ko)
-            box_ja = '<strong>連携宿泊：</strong> %s' % esc(stay_ja)
+            box_ja = '<strong>宿泊日程：</strong> %s' % esc(stay_ja)
     detail_box_attrs = _html_attrs(box_ko, box_ja)
     if box_ko or box_ja:
         detail_box = ('<div class="access-box" %s>\n              %s\n            </div>\n            '

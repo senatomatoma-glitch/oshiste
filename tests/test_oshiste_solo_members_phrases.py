@@ -95,7 +95,7 @@ class AutoNoteTests(unittest.TestCase):
         self.assertNotIn("메모:</strong> 최신 정보는", card)
         # 연동 숙박 줄은 그대로
         self.assertIn("연동 숙박:</strong>", card)
-        self.assertIn("連携宿泊：&lt;/strong&gt;", card)
+        self.assertIn("宿泊日程：&lt;/strong&gt;", card)
 
     def test_custom_ticket_note_keeps_memo_label(self):
         ev = dict(EV, ticketNote="드링크 ¥700 별도 · TicketDive 예매")

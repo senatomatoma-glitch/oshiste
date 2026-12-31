@@ -16,12 +16,12 @@
   var STR = {
     ko: {
       docTitle: "오시스테 · 주요 회장 원정 가이드 35곳",
-      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마·우메다 amHALL·신사이바시 VARON·우메다 BANGBOO·시모키타자와 샹그리라·신주쿠 MARZ·Spotify O-WEST 등 주요 35개 회장의 최근접역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
+      metaDesc: "교세라돔 오사카·도쿄돔·K아레나 요코하마·일본 무도관·GMO 아레나 사이타마·우메다 amHALL·신사이바시 VARON·우메다 BANGBOO·시모키타자와 샹그리라·신주쿠 MARZ·Spotify O-WEST 등 주요 35개 회장의 가까운 역·출구·도보 시간, 코인락커·짐 보관, 입장·퇴장 팁을 공식 안내로 확인한 원정 가이드.",
       ariaLang: "언어 전환",
       regionKansai: "오사카·간사이",
       regionShutoken: "도쿄·수도권",
       regionOther: "나고야·후쿠오카",
-      accessTitle: "🚉 최근접역·출구·도보",
+      accessTitle: "🚉 가까운 역·출구·도보",
       stationNone: "공식 페이지에 역·출구·도보 시간 기재가 없어요. 아래 공식 액세스 페이지에서 확인해 주세요.",
       lockerTitle: "🎒 코인락커·짐 보관",
       lockerYes: "락커 있음",
