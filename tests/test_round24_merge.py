@@ -452,7 +452,7 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertIn("姫乃もえ", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 966)
+        self.assertEqual(len(ig) - 1, 967)  # 2026-12-31 玉樹凜久 공식 IG 확인·병합(+1)
         self.assertIn("N0NAME", ig_teams)
         self.assertIn("姫乃もえ", ig_teams)
 

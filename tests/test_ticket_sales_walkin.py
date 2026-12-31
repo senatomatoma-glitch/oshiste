@@ -601,7 +601,8 @@ class CardTicketSalesRenderTests(unittest.TestCase):
         self.assertIn('<span class="sale-row-time">2026/12/28 19:00 ~ 2027/1/14 18:00</span>', html)
         self.assertIn('data-ko="당일권(워크인)" data-ja="当日券（当日入場）"', html)
         self.assertIn('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式情報で要確認"', html)
-        self.assertIn('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."', html)
+        # 2026-12-31: 당일권 미확인은 바로 위 walkin 행이 말하므로 '당일권 여부는…' 안내문은 반복하지 않는다.
+        self.assertNotIn('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."', html)
         # 당일권은 미확인이므로 가능/불가를 단정하지 않는다
         self.assertNotIn("당일권 가능", html)
         self.assertNotIn("당일권 없음", html)
@@ -626,8 +627,10 @@ class CardTicketSalesRenderTests(unittest.TestCase):
         sold = dict(EV, artist="【SOLD OUT】ONLY HOLY NIGHT", walkIn="unknown")
         html = self._card(sold)
         self.assertIn('class="sale-soldout" data-ko="매진" data-ja="完売"', html)
-        self.assertIn("매진 표기가 있는 공연이에요. 당일권은 공식 페이지에서 확인해 주세요.", html)
-        self.assertIn("⚠️ 完売の表記がある公演です。当日券は公式ページでご確認ください。", html)
+        # 2026-12-31: 당일권은 바로 위 walkin 행이 말하므로 '공식 페이지에서 확인' 꼬리는 반복하지 않는다.
+        self.assertIn("⚠️ 매진 표기가 있는 공연이에요.", html)
+        self.assertIn("⚠️ 完売の表記がある公演です。", html)
+        self.assertNotIn("당일권은 공식 페이지에서 확인해 주세요.", html)
 
     def test_too_many_rounds_are_capped_with_more_hint(self):
         sales = SALES_DCANDY + [

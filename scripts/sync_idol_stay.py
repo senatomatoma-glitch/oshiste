@@ -7840,12 +7840,22 @@ def has_idol_keyword(ev: dict) -> bool:
 
 
 def highlight_idol_keyword(text) -> str:
-    """공연명 안의 아이돌 키워드만 <mark class="kw-mark"> 로 감싸고 나머지는 HTML escape."""
+    """공연명 안의 아이돌 키워드만 <mark class="kw-mark"> 로 감싸고 나머지는 HTML escape.
+
+    2026-12-31 세나님 지시(IMG_5586 vol.629): 같은 키워드(대소문자 무시)는 제목당 첫 1회만
+    감싼다 — 'ガールズ×ガールズ×ガールズ vol.629' 처럼 반복되는 제목이 3연속 박스로
+    끊겨 보이지 않게. 두 번째 이후 같은 키워드는 일반 텍스트로 이어 붙인다.
+    """
     s = "" if text is None else str(text)
-    out, pos = [], 0
+    out, pos, seen = [], 0, set()
     for m in _IDOL_KW_HL.finditer(s):
+        word = m.group(0)
+        key = word.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
         out.append(esc(s[pos:m.start()]))
-        out.append('<mark class="kw-mark">%s</mark>' % esc(m.group(0)))
+        out.append('<mark class="kw-mark">%s</mark>' % esc(word))
         pos = m.end()
     out.append(esc(s[pos:]))
     return "".join(out)
@@ -8088,12 +8098,12 @@ def render_ticket_sale_box(ev: dict, now: datetime.datetime = None) -> str:
     if not rows:
         notes.append('<p class="sale-box-note" data-ko="판매 일정은 공식 페이지에서 확인해 주세요." '
                      'data-ja="販売日程は公式ページでご確認ください。">판매 일정은 공식 페이지에서 확인해 주세요.</p>')
-    if walk == "unknown":
-        notes.append('<p class="sale-box-note" data-ko="당일권 여부는 공식 페이지에서 확인해 주세요." '
-                     'data-ja="当日券の有無は公式ページでご確認ください。">당일권 여부는 공식 페이지에서 확인해 주세요.</p>')
+    # 2026-12-31 세나님 지시(IMG_5586): walk=='unknown' 일 때 바로 위 walkin 행이 이미
+    # '공식 확인 필요 / 公式確認要' 라고 말하므로 '당일권 여부는 공식 페이지에서…' 안내문은 뺐다.
     if event_sold_out(ev):
-        notes.append('<p class="sale-box-note warn" data-ko="⚠️ 매진 표기가 있는 공연이에요. 당일권은 공식 페이지에서 확인해 주세요." '
-                     'data-ja="⚠️ 完売の表記がある公演です。当日券は公式ページでご確認ください。">⚠️ 매진 표기가 있는 공연이에요. 당일권은 공식 페이지에서 확인해 주세요.</p>')
+        # 2026-12-31: 당일권 안내는 바로 위 walkin 행이 맡으므로 '公式ページでご確認' 꼬리는 뺀다.
+        notes.append('<p class="sale-box-note warn" data-ko="⚠️ 매진 표기가 있는 공연이에요." '
+                     'data-ja="⚠️ 完売の表記がある公演です。">⚠️ 매진 표기가 있는 공연이에요.</p>')
     title = '<div class="sale-box-title" data-ko="🎫 티켓 판매 일정" data-ja="🎫 チケット販売日程">🎫 티켓 판매 일정</div>'
     rows_html = ('<div class="sale-rows">%s</div>' % "".join(rows)) if rows else ""
     return '<div class="sale-box" data-walkin="%s">%s%s%s%s</div>\n            ' % (
@@ -8191,13 +8201,14 @@ def render_event_info(ev: dict, mini: bool = False, hide_time: bool = False) -> 
         rows.append(_ei_row("요금", "料金",
                             '<span %s>%s</span>' % (_pair_attrs(esc(p_ko), esc(p_ja)), esc(p_ko))))
 
+    # 2026-12-31 세나님 지시(IMG_5586 vol.629): 会場 이름·Googleマップ 칩은 카드 상단(meta-grid)에
+    # 이미 보인다. 상세의 会場 줄에서 같은 会場+Googleマップ 버튼을 또 그리지 않는다(전 카드 중복 정리).
+    # 상세 会場 줄은 주소·메모처럼 상단에 없는 정보가 있을 때만 싣는다.
     v = venue_info(ev.get("venue"))
-    if v:
+    if v and (v.get("address") or v.get("note_ko") or v.get("note_ja")):
         venue_raw = ev.get("venue") or ""
         venue_ko, venue_ja = _pair(venue_raw, "venue", ja=v.get("name_ja") or _ev_ja(ev, "venueJa") or venue_raw)
         venue_bits = '<span %s>%s</span>' % (_pair_attrs(esc(venue_ko), esc(venue_ja)), esc(venue_ko))
-        venue_bits += venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini,
-                                     city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
         if v.get("address"):
             addr_ko = ja_to_ko(v["address"])
             addr_ja = v.get("address_ja") or v["address"]
@@ -8207,14 +8218,6 @@ def render_event_info(ev: dict, mini: bool = False, hide_time: bool = False) -> 
             note_ko, note_ja = _pair(note, ja=v.get("note_ja") or note)
             venue_bits += '<span class="ei-sub" %s>%s</span>' % (_pair_attrs(esc(note_ko), esc(note_ja)), esc(note_ko))
         rows.append(_ei_row("회장", "会場", venue_bits))
-    elif ev.get("venue"):
-        # 마스터에 없는 회장도 Google Maps 검색 링크가 있으면 회장 줄을 보여 준다.
-        map_chip = venue_map_chip(ev.get("venue"), ev.get("region"), mini=mini,
-                                  city=ev.get("city") or "", venue_query=ev.get("venueQuery") or "")
-        if map_chip:
-            v_ko, v_ja = _pair(ev.get("venue"), "venue", ja=_ev_ja(ev, "venueJa"))
-            rows.append(_ei_row("회장", "会場",
-                                '<span %s>%s</span>%s' % (_pair_attrs(esc(v_ko), esc(v_ja)), esc(v_ko), map_chip)))
 
     if v and (v.get("access_ko") or v.get("access_ja")):
         access_ko_raw = "・".join(x for x in ((v.get("nearest_ko") or "").strip(), (v.get("access_ko") or "").strip()) if x)
@@ -8229,7 +8232,10 @@ def render_event_info(ev: dict, mini: bool = False, hide_time: bool = False) -> 
     ticket_chips = "".join(_info_chip(l.get("label") or "티켓", l.get("url"), "ticket-chip")
                            for l in (ev.get("ticketLinks") or [])
                            if isinstance(l, dict) and str(l.get("url") or "").startswith("http"))
-    if not ticket_chips and ev.get("detailUrl"):
+    # 2026-12-31 세나님 지시(IMG_5586): 비미니 카드는 상세 하단 공식 링크 버튼(official-link)이
+    # 같은 detailUrl 을 이미 맡는다 — 여기서 detailUrl 폴백 칩을 또 만들지 않는다(중복 정리).
+    # 미니앱은 official-link 버튼이 없어 기존처럼 폴백 칩을 둔다.
+    if not ticket_chips and ev.get("detailUrl") and mini:
         ticket_chips = _info_chip("공식 페이지", ev.get("detailUrl"), "ticket-chip")
     if ticket_chips:
         rows.append(_ei_row("티켓", "チケット", ticket_chips))
@@ -8818,6 +8824,12 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     # '자동 수집' 내부 문구는 메모에서 빼고, 기본 안내문은 '메모:' 라벨 없이 시간 줄 뒤에 잇는다.
     note_ko, note_ja = clean_ticket_note(note_ko), clean_ticket_note(note_ja)
     generic_note = is_generic_ticket_note(note_ko, note_ja)
+    # 2026-12-31 세나님 지시(IMG_5586): 공식 링크 버튼이 바로 위에 있으면 포괄 안내문
+    # '최신 정보는 공식 페이지에서 확인' 은 같은 말의 반복이라 빼서 넓은 의미만 남긴다.
+    # (official-link 가 없는 카드 — detailUrl 없음·미니앱 — 은 기존처럼 유지)
+    if generic_note and ev.get("detailUrl") and not mini:
+        note_ko = note_ja = ""
+        generic_note = False
     # 시간 칩이 상단에 이미 시간을 보여 주면 하단 메모의 '시간:' 줄은 뺀다(중복 정리).
     _show_time_in_box = bool(time_ko or time_ja) and not time_chip
     time_bit_ko = ('<strong>시간:</strong> %s' % esc(time_ko)) if _show_time_in_box else ""

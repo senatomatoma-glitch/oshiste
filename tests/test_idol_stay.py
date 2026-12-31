@@ -803,7 +803,8 @@ class VenueMapTests(unittest.TestCase):
         self.assertIn('target="_blank" rel="noopener noreferrer"', page)
         self.assertIn('data-ko="📍 지도" data-ja="🗺️ Googleマップ"', page)
         self.assertIn("api=1&amp;query=", page)
-        self.assertEqual(page.count('class="venue-map-link'), 2)  # 카드 장소 줄 + 상세 회장 줄
+        # 2026-12-31: 상세 회장 줄의 Googleマップ 칩 제거 — 카드 장소 줄 1곳에만 남는다(전 카드 공통).
+        self.assertEqual(page.count('class="venue-map-link'), 1)  # 카드 장소 줄만
 
         ev2 = dict(EV, venue="회장 미확인")
         av2 = [dict(av[0], id=ev2["id"])]

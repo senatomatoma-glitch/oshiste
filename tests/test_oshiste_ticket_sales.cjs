@@ -74,8 +74,9 @@ test('dcandy13: 카드 1줄(선행·일반) + 상세 팝업 전체 일정·상�
   // 당일권(워크인) 행: 언급이 없으므로 '공식 확인 필요'
   assert.ok(card.includes('data-ko="당일권(워크인)" data-ja="当日券（当日入場）"'));
   assert.ok(card.includes('class="sale-walkin-val unknown" data-ko="공식 확인 필요" data-ja="公式情報で要確認"'));
-  assert.ok(card.includes('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."'));
-  assert.ok(card.includes('data-ja="当日券の有無は公式ページでご確認ください。"'));
+  // 2026-12-31: 당일권 미확인은 위 walkin 행(公式情報で要確認)이 말하므로 안내문은 반복하지 않는다
+  assert.ok(!card.includes('data-ko="당일권 여부는 공식 페이지에서 확인해 주세요."'));
+  assert.ok(!card.includes('data-ja="当日券の有無は公式ページでご確認ください。"'));
   // 미확인인데 가능/불가로 단정하지 않는다
   assert.ok(!card.includes('당일권 가능'));
   assert.ok(!card.includes('당일권 없음'));
