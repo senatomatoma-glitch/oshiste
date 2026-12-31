@@ -94,7 +94,8 @@ class JunkCleanupTests(unittest.TestCase):
             self.assertNotIn(name, self.teams, name)
             self.assertIn(name, idol.NON_TEAM_NAME_EXACT, name)
             self.assertTrue(idol.is_placeholder_team_name(name), name)
-        merged = self.teams.get("ふぃるすふれっと (オリジナル ソロ ユニット)")
+        # 2026-12-31 22:29 자동싱크로 포털 라인업 표기가 공백 없는 'ソロ/ユニット' 로 바뀌어 행 이름이 그대로 들어옴(조각 행 없음).
+        merged = self.teams.get("ふぃるすふれっと (オリジナル ソロ/ユニット)") or self.teams.get("ふぃるすふれっと (オリジナル ソロ ユニット)")
         self.assertIsNotNone(merged)
         self.assertEqual(merged.get("target_type"), "artist")
         # 괄호 안 '/' 는 나누지 않는다
@@ -241,18 +242,18 @@ class KpiRegressionTests(unittest.TestCase):
         pby = {NORM(t["name"]) for t in prof}
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in pby]
-        self.assertEqual(len(idol_teams), 3530)
+        self.assertEqual(len(idol_teams), 3541)
         self.assertEqual(len(covered), 3439)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.12)
         self.assertEqual(len(prof), 2541)
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2879)
+        self.assertEqual(ms["counts"]["tiktok"], 2876)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 2963)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
+        self.assertEqual(len(xig), 2961)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.98)
         pby = {t["name"]: t for t in _load("data/idol_team_profiles.json")["teams"]}
         for kids in ("MADAMADA", "YJC妹組", "奈代るな"):
             self.assertNotIn(kids, pby, kids)

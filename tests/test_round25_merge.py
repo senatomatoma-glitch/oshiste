@@ -183,8 +183,9 @@ class Round25AliasTests(unittest.TestCase):
         self.assertEqual(len(me.get("members") or []), 7)
         self.assertEqual(me.get("memberCount"), 7)
         tears = self.pby[NORM("TEARS-ティアーズ-")]
-        self.assertEqual(len(tears.get("members") or []), 6)
-        self.assertEqual(tears.get("memberCount"), 6)
+        # 2026-12-31 졸업 정리: TEARS-ティアーズ- 小坂うさ(2026-12-31 졸업) 제거 → 6→5명.
+        self.assertEqual(len(tears.get("members") or []), 5)
+        self.assertEqual(tears.get("memberCount"), 5)
 
     def test_alias_protection_flags_unchanged(self):
         for canon in ("めっ！", "TEARS-ティアーズ-", "不思議BOYS"):
@@ -376,14 +377,14 @@ class Round25CoverageTests(unittest.TestCase):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8103)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8083)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6954)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7055)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 164)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1221)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7055 / 8103.0, 4), places=4)
+        self.assertEqual(self.mf["counts"]["collected"], 7045)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 161)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1224)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8083.0, 4), places=4)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))

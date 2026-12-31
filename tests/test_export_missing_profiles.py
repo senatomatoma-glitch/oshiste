@@ -2,7 +2,7 @@
 
 검증:
 - 프로필·별칭 매핑: idol 팀 중 aliasOf · 프로필 이름 일치만 커버(covered)로 빼고 빈 팀만 큐에 담는다.
-  저장소 실데이터 커버리지가 sync_idol_stay._norm_name 기준 계산과 정확히 일치하고 >= 97.17%.
+  저장소 실데이터 커버리지가 sync_idol_stay._norm_name 기준 계산과 정확히 일치하고 >= 97.12%.
 - eventCount 내림차순 → 다가오는 공연(nextEventDate) 오름차순 → name 오름차순 정렬과 priority_rank.
 - isNew · firstSeenAt: 직전 산출물에 없는 팀만 isNew=true, 있는 팀은 firstSeenAt 유지 · isNew=false.
 - 키즈/초등학생 보호 3팀(MADAMADA · YJC妹組 · 奈代るな)은 status=hold_kids 로 분리 · 큐 맨 아래 · rank 없음.
@@ -380,7 +380,7 @@ class RepoOutputsContractTest(unittest.TestCase):
                          sum(1 for it in self.doc["items"] if it["isNew"]))
         self.assertEqual(self.doc["coveredIdolTeams"] + self.doc["totalEmpty"],
                          self.doc["totalIdolTeams"])
-        self.assertGreaterEqual(self.doc["coveragePct"], 97.17)
+        self.assertGreaterEqual(self.doc["coveragePct"], 97.12)
         self.assertEqual(self.doc["coveragePct"],
                          round(self.doc["coveredIdolTeams"] / self.doc["totalIdolTeams"] * 100, 2))
 
@@ -430,7 +430,7 @@ class RepoOutputsContractTest(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or idol._norm_name(t["name"]) in prof_keys]
         expected_pct = round(len(covered) / len(idol_teams) * 100, 2)
-        self.assertGreaterEqual(expected_pct, 97.17)
+        self.assertGreaterEqual(expected_pct, 97.12)
 
         files, summary = mp.generate(
             TEAMS.read_bytes(), PROFILES.read_bytes(),

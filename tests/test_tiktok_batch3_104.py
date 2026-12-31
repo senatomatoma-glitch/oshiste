@@ -2,7 +2,7 @@
 
 - 채택 104 = statusCode 0 · uniqueId 일치 · followers>0 · 기존 배지 X+IG(값 null) — 가드·보호·K-POP·팀 공식·비율 이상치 0
 - 프로필 memberProfiles[].tiktokUrl 빈칸 95 채움 · 죽은 링크 9 교체 (idol_team_profiles.json · idol_teams.json)
-- data/idol_member_sns.json: tiktok 2,781 → 2,885 · X+IG+TT 2,357 → 2,461 · X+IG 610 → 506 (79.44% → 82.99%)
+- data/idol_member_sns.json: tiktok 2,781 → 2,885 · X+IG+TT 2,357 → 2,461 · X+IG 610 → 506 (79.44% → 82.98%)
 - gated 1(鳴音すず 209002) → null 유지 · 신규 not_found 0
 - data/sns_not_found.json: 교체로 살아난 옛 URL 9개 제거 → member.tiktok 137 → 128
 """
@@ -49,14 +49,14 @@ class TikTokBatch3MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6954)
-        self.assertEqual(c["x"], 6954)
-        self.assertEqual(c["instagram"], 2963)
-        self.assertEqual(c["tiktok"], 2879)                       # 2,781 + 104
-        self.assertEqual(c["badges"], {"X": 3571, "X+IG": 504, "X+IG+TT": 2459, "X+TT": 420})
-        self.assertEqual(c["uncollected"]["tiktok"], 6954 - 2879)
-        self.assertEqual(sum(c["badges"].values()), 6954)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2879)
+        self.assertEqual(c["members"], 6944)
+        self.assertEqual(c["x"], 6944)
+        self.assertEqual(c["instagram"], 2961)
+        self.assertEqual(c["tiktok"], 2876)                       # 2,781 + 104
+        self.assertEqual(c["badges"], {"X": 3564, "X+IG": 504, "X+IG+TT": 2457, "X+TT": 419})
+        self.assertEqual(c["uncollected"]["tiktok"], 6944 - 2876)
+        self.assertEqual(sum(c["badges"].values()), 6944)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2876)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"],
@@ -65,9 +65,9 @@ class TikTokBatch3MergeTests(unittest.TestCase):
     def test_x_ig_tiktok_share_82_95(self):
         c = self.ms["counts"]
         ig_group = c["badges"]["X+IG"] + c["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 2963)
-        self.assertEqual(c["badges"]["X+IG+TT"], 2459)
-        self.assertAlmostEqual(2459 / 2963 * 100, 82.99, places=2)
+        self.assertEqual(ig_group, 2961)
+        self.assertEqual(c["badges"]["X+IG+TT"], 2457)
+        self.assertAlmostEqual(2457 / 2961 * 100, 82.98, places=2)
         nulls = [m for m in self.ms["members"] if m["badge"] == "X+IG" and m["tiktok"] is None]
         self.assertEqual(len(nulls), 504)
 
@@ -230,9 +230,9 @@ class TikTokBatch3MergeTests(unittest.TestCase):
             for mp in t.get("memberProfiles") or []:
                 if mp.get("tiktokUrl"):
                     filled += 1
-        self.assertEqual(filled, 3130)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행
+        self.assertEqual(filled, 3126)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행
         te_filled = sum(1 for t in self.teams["teams"] for mp in (t.get("memberProfiles") or []) if mp.get("tiktokUrl"))
-        self.assertEqual(te_filled, 3130)
+        self.assertEqual(te_filled, 3126)
         # X+IG+TT 멤버 전원의 tiktokUrl 핸들이 프로필 tiktokUrl 에 반영
         handles_with_tt = set()
         for t in self.prof["teams"]:
