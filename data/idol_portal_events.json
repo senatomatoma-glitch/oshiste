@@ -334,7 +334,7 @@
   "dropped_duplicate": 5,
   "dropped_non_admission": 6,
   "status": "cached",
-  "cleaned_placeholder": 16,
+  "cleaned_placeholder": 2,
   "unique_events": 2707,
   "duplicates_removed": 1181,
   "carried_over": 2,
@@ -343,19 +343,20 @@
   ],
   "manual_added": 0,
   "manual_patched": 0,
-  "age_hours": 8.7,
-  "events_now": 2724,
+  "age_hours": 9.1,
+  "events_now": 2725,
   "ticketdive_refresh": {
    "status": "cached",
    "pages_ok": 0,
    "pages_failed": 0,
    "records": 897,
    "kept": 897,
-   "fetchedAt": "2026-12-31T18:57:06+09:00",
-   "td_added": 11,
+   "fetchedAt": "2026-12-31T19:57:22+09:00",
+   "td_added": 12,
    "td_patched": 3,
    "td_expanded": 0
-  }
+  },
+  "lineup_dup_split": 1
  },
  "events": [
   {
@@ -1120,8 +1121,7 @@
    "timeText": "OPEN 23:30 / START 23:45",
    "lineup": [
     "メルクマールメルマール",
-    "PUREMORPH",
-    "A-ONEs"
+    "PUREMORPH"
    ],
    "price": "¥3,000",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -1134,7 +1134,7 @@
     "adults": 2
    },
    "searchQuery": "Taito--Tokyo--Japan",
-   "search": "a-ones countdown live 2026▶︎2027 秋葉原venus メルクマールメルマール puremorph a-ones",
+   "search": "countdown live 2026▶︎2027 秋葉原venus メルクマールメルマール puremorph",
    "tourJa": "出典：アイドル現場",
    "ticketLinks": [
     {
@@ -112223,9 +112223,7 @@
    "startTime": "11:00",
    "timeText": "",
    "lineup": [
-    "安達夕莉",
-    "Bstar",
-    "ビースター"
+    "安達夕莉"
    ],
    "price": "¥33,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -112238,7 +112236,7 @@
     "adults": 2
    },
    "searchQuery": "Tokyo--Japan",
-   "search": "1/24（日）安達夕莉！バースデーパーティー！ 都内某所 安達夕莉 bstar ビースター",
+   "search": "1/24（日）安達夕莉！バースデーパーティー！ 都内某所 安達夕莉",
    "tourJa": "出典：LivePocket",
    "ticketLinks": [
     {
@@ -122248,7 +122246,7 @@
    "lineup": [
     "強がりセンセーション"
    ],
-   "price": "",
+   "price": "¥1,500〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
@@ -122874,6 +122872,50 @@
    ],
    "alsoFrom": [
     "eventernote"
+   ]
+  },
+  {
+   "id": "portal-tick-fe72765dcc",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/misaki2027",
+   "artist": "白坂みさき生誕祭2027〜きょうはよそ見させないもん！〜",
+   "tour": "출처: TicketDive",
+   "venue": "Spotify O-nest",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "dateLabel": "2027.1.30(토)",
+   "time": "OPEN 11:15 / START 11:45",
+   "openTime": "11:15",
+   "startTime": "11:45",
+   "timeText": "OPEN 11:15 / START 11:45",
+   "lineup": [
+    "虜なるプレリュード"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-30",
+    "checkout": "2027-01-31",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "白坂みさき生誕祭2027〜きょうはよそ見させないもん！〜 spotify o-nest 虜なるプレリュード",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/misaki2027"
+    }
    ]
   },
   {
@@ -129793,7 +129835,7 @@
     "Akira",
     "Ami（Momo number他）",
     "ami（FEALESS他）",
-    "Ayaka",
+    "Ayaka（ECLAT）",
     "cohane",
     "Coney",
     "iroha(ami×MIO×iroha他）",
@@ -143649,5 +143691,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2026-12-31T19:46:43+09:00"
+ "ticketdiveRefreshedAt": "2026-12-31T20:10:35+09:00"
 }

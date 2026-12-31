@@ -180,10 +180,11 @@ class PiukyunProfileTests(unittest.TestCase):
             self.fail("ぴぅきゅーん 행이 한 줄 JSON 으로 없다")
 
     def test_sns_targets_queue_updated(self):
-        self.assertEqual(self.summary["totalTeams"], 2541)
-        self.assertEqual(self.summary["canonicalTeams"], 2484)
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 826)
-        self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 967)
+        # 2026-12-31 라운드28 병합 뒤: 프로필 2,542 · totalTeams 2,542 · aimi 827 · miyu_instagram 968.
+        self.assertEqual(self.summary["totalTeams"], 2542)
+        self.assertEqual(self.summary["canonicalTeams"], 2485)
+        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 827)
+        self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 968)
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 911)
         self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
@@ -210,13 +211,14 @@ class PiukyunProfileTests(unittest.TestCase):
         teams = self.teams_doc["teams"]
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
-        self.assertEqual(len(self.prof_doc["teams"]), 2541)
-        self.assertEqual(len(teams), 5089)
-        self.assertEqual(len(idol_teams), 3535)
-        self.assertEqual(len(covered), 3435)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.17)
-        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.17)
-        self.assertEqual(len(idol_teams) - len(covered), 100)
+        # 2026-12-31 라운드28 병합 뒤: 팀 5,087 · idol 3,530 · 커버 3,439 = 97.42% · 빈 idol 91 · 프로필 2,542.
+        self.assertEqual(len(self.prof_doc["teams"]), 2542)
+        self.assertEqual(len(teams), 5087)
+        self.assertEqual(len(idol_teams), 3530)
+        self.assertEqual(len(covered), 3439)
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
+        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
+        self.assertEqual(len(idol_teams) - len(covered), 91)
 
     def test_tiktok_and_protected_regressions(self):
         self.assertEqual(self.ms["counts"]["tiktok"], 2885)

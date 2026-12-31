@@ -77,8 +77,9 @@ class Round4MergeTests(unittest.TestCase):
         self.assertIn(NORM("momoca"), {NORM(x) for x in idol.ROUND12_NON_IDOL_ARTIST})
         # 2026-12-30 라운드13 — グラビティ(2017 도쿄 V-Rock 4인 @official_gravi · TuneCore 아티스트 215912)는 비주얼계 밴드로 확인돼 artist 확정(ROUND13_NON_IDOL_ARTIST).
         self.assertIn(NORM("グラビティ"), {NORM(x) for x in idol.ROUND13_NON_IDOL_ARTIST})
-        for n in ("スウィーティ！",
-                  "Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
+        # 2026-12-31 라운드28 — スウィーティ！는 오사카 싱어송라이터(X @sweetie_genki 200 '作詞作曲')로 확인돼 artist 확정(ROUND28SCAN_NON_IDOL_ARTIST).
+        self.assertIn(NORM("スウィーティ！"), {NORM(x) for x in idol.ROUND28SCAN_NON_IDOL_ARTIST})
+        for n in ("Aぇ! group", "まりなす", "アイデス", "Unity", "Jewel", "あまね",
                   "Shun", "北林楓"):
             k = NORM(n)
             self.assertNotEqual(idol.TEAM_TARGET_OVERRIDES.get(k), "artist", n)

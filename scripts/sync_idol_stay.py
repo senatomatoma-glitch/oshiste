@@ -841,6 +841,17 @@ TEAM_ALIASES.update({
     "ぼや〜じゅ": "ぼや〜ぢゅ",
     "Lumi Proma": "Lumi Prima",
 })
+# 2026-12-31 라운드28 스캔 — 별칭 high 3건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · Re:ARIA → Red Radiance — PR TIMES 2026-12-21(グッドチョイスエンタテインメント) '圧倒的な歌唱力と表現力を武器に、Red Radianceからさらなる進化を遂げる「Re:ARIA」' · 音楽ナタリー·ガルポ! 동일 ·
+#    2027-01-17 グッドチョイス祭り 라인업 Re:ARIA(Red Radiance 없음) · TicketDive 아티스트 dIC1B6J3b8Lxe7IbFaCt · 2027-01-26 KAWAII PARTY CIRCUIT DX · 2/23 TOKYO GIRLS GIRLS extra!! 출연.
+#  · カンロチ → カンロヂ//COOL — idolgenba カンロチ(g-9fb2fa9887) 沿革·参照元(narrow.jp/production/4384)이 カンロヂ//COOL(g-e4472f0130)과 동일 · 출연 6건 전부 같은 이벤트(共演 7회) · 공식 X @kankaku_logic 에 カンロチ 단독 표기 없음 → 오타·중복 표기.
+#  · めぐりん from 立ドル （立教大学） → 立教アイドル研究会 — 공식 X @rikkyoidol 2026-12-01 'ゆなめぐひめりんfrom立ドル として出演' · 2027-01-24 UNISTAGE(アキバステラキューブ) 라인업 · 모체 정본 프로필 立教アイドル研究会.
+#  보호 재확인: 3건 모두 기존 정본 프로필(성인 또는 연령 미공개) 별칭 행 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "Re:ARIA": "Red Radiance",
+    "カンロチ": "カンロヂ//COOL",
+    "めぐりん from 立ドル （立教大学）": "立教アイドル研究会",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -5166,10 +5177,14 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
                 cleaned_placeholder += 1
         if cleaned_placeholder:
             rep["cleaned_placeholder"] = cleaned_placeholder
+        # 2026-12-31 라운드28 — 이벤트 단위 출연진 표기 분리(ECLAT 'Ayaka' → 'Ayaka（ECLAT）')도 포털 캐시 저장 전에 적용한다.
+        split_dup = sum(apply_lineup_event_name_fixes(e) for e in events)
+        if split_dup:
+            rep["lineup_dup_split"] = split_dup
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed or cleaned_placeholder:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed or cleaned_placeholder or split_dup:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -5227,6 +5242,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             cleaned_placeholder += 1
     if cleaned_placeholder:
         report["cleaned_placeholder"] = cleaned_placeholder
+    # 2026-12-31 라운드28 — 이벤트 단위 출연진 표기 분리(ECLAT 'Ayaka' → 'Ayaka（ECLAT）')도 저장 전에 적용.
+    split_dup = sum(apply_lineup_event_name_fixes(e) for e in events)
+    if split_dup:
+        report["lineup_dup_split"] = split_dup
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
     carried_regions = sorted({e.get("region") for e in carried if e.get("region")})
@@ -6613,6 +6632,20 @@ ROUND27SCAN_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND27SCAN_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND27SCAN_NON_IDOL_ARTIST})
+# 2026-12-31 라운드28 스캔 — 비아이돌 high 2팀 → artist(전원 blank · 분모만 −2) + ECLAT 댄서 분리 1명.
+#  ① KAITO — 歌い手グループ めろんぱーかー(MEROPRO) 멤버 KAITO 의 솔로 라이브. X @KAITOSTORY_777 oembed 200(81.2K) '闇の炎を宿したダークヒーロー… #KAITOストーリー … めろぱか(@meropaka_info)' ·
+#     YouTube @kaito199 · 공식 meropaka.com(KAITO 2nd 솔로 원맨 2027-01-05 白金高輪SELENE b2 2부제) · 2027-01-13 CHERISH(下北沢ERA) — 歌い手·YouTuber 그룹 멤버(아이돌 그룹 아님 · 경계선).
+#  ② スウィーティ！ — 오사카 싱어송라이터. X @sweetie_genki oembed 200(2.6K) '根がパンク、出力はポップ…ギター、キーボード、作詞作曲' · 2027-02-06 おつかれいんたーねっとふぇす(日本橋Pollux Theater) 출연 — 인디 뮤지션(아이돌 아님 · 경계선).
+#  ③ Ayaka（ECLAT） — 2027-02-06 ECLAT Vol.2(世界館 · ticketdive.com/event/eclat2) 댄스 쇼케이스 라인업 'Ayaka'.
+#     TicketDive 공식 상세 「このステージに立つのは、それぞれが“主役”として輝くダンサーたち。」 · 동 이벤트 라인업 102명 전원 artist(라운드8·11·22 에서 AYAKA 만 동명 충돌로 보류돼 있었다) ·
+#     2027-01-17 アイ♥ゲキ 라인업 'AYAKA'(haneul 아야카 · 공식 X @Ayakaclover888)와 동일인이라는 근거 없음 → 이벤트 라인업 표기를 'Ayaka（ECLAT）' 로 분리(LINEUP_NAME_FIX_BY_EVENT)해 artist 행으로 둔다(프로필 AYAKA 와 연결 0).
+#  라운드28 성분: 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 · 전원 blank(미커버) → 분모만 −2 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND28SCAN_NON_IDOL_ARTIST = (
+    "KAITO", "スウィーティ！",
+)
+ROUND28_DUP_SPLIT_ARTIST = ("Ayaka（ECLAT）",)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND28SCAN_NON_IDOL_ARTIST + ROUND28_DUP_SPLIT_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND28SCAN_NON_IDOL_ARTIST + ROUND28_DUP_SPLIT_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6831,6 +6864,46 @@ TEAM_NAME_NOTE_FIXES.update({
 })
 # 'オープニングアクト：XXX' · 'オープニングアクト: XXX' · 'O.A.：XXX' 같은 역할 접두어를 떼고 팀명만 남긴다(범용 규칙).
 _OPENING_ACT_PREFIX_RE = re.compile(r"^(?:オープニングアクト|オープニング・アクト|O\.?A\.?)\s*[：:]\s*")
+# 2026-12-31 라운드28 — 같은 이름 동명이인 분리(이벤트 단위 안전 처리).
+#  · ECLAT Vol.2(世界館 2027-02-06 · ticketdive.com/event/eclat2) 라인업 'Ayaka' 는 댄스 쇼케이스 출연자
+#    (TicketDive 공식 상세 「このステージに立つのは、それぞれが“主役”として輝くダンサーたち。」 · 라인업 102명 전원 artist)로,
+#    2027-01-17 アイ♥ゲキ 라인업 'AYAKA'(haneul 아야카 · 공식 X @Ayakaclover888)와 동일인이라는 근거가 없다.
+#    → 이 이벤트에서만 표기를 'Ayaka（ECLAT）' 로 분리하고 artist 로 둔다(프로필 AYAKA 와 연결되지 않게).
+#  · 매칭은 이벤트 id 와 상세 URL 로만 한다 — 다른 이벤트의 'Ayaka' 표기는 건드리지 않는다.
+LINEUP_NAME_FIX_BY_EVENT = {
+    "portal-tick-398be75ab6": {"Ayaka": "Ayaka（ECLAT）"},
+    "ticketdive.com/event/eclat2": {"Ayaka": "Ayaka（ECLAT）"},
+}
+
+
+def _lineup_event_name_fixes(ev):
+    """이벤트 단위 출연진 표기 분리 규칙(라운드28). 매칭 없으면 빈 dict."""
+    if not isinstance(ev, dict):
+        return {}
+    fixes = LINEUP_NAME_FIX_BY_EVENT.get(str(ev.get("id") or "").strip())
+    if fixes:
+        return fixes
+    url = str(ev.get("detailUrl") or "").strip().lower().rstrip("/")
+    for key, val in LINEUP_NAME_FIX_BY_EVENT.items():
+        if "/" in key and key in url:
+            return val
+    return {}
+
+
+def apply_lineup_event_name_fixes(ev) -> int:
+    """이벤트 단위 출연진 표기 분리(라운드28)를 ev 에 적용하고 바꾼 lineup 칸 수를 돌려준다."""
+    fixes = _lineup_event_name_fixes(ev)
+    if not fixes:
+        return 0
+    n = 0
+    for _key in ("lineup", "lineupJa"):
+        _lu = ev.get(_key)
+        if isinstance(_lu, list) and _lu:
+            _new = [fixes.get(str(x).strip(), x) for x in _lu]
+            if _new != _lu:
+                ev[_key] = _new
+                n += 1
+    return n
 
 
 def _team_clean(name: str) -> str:
@@ -7037,6 +7110,18 @@ ROUND27_NON_TEAM_JUNK = frozenset({
     "白鳥さき(CoCoRo学園)+Loveli",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND27_NON_TEAM_JUNK
+# 2026-12-31 라운드28 스캔 — 정크 safeRemove 3건 (팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지).
+#  · A-ONEs = A1FIRST開発Inc. 의 이벤트·합동 명의(단독 팀 아님). 공식 X @A1FIRSTKAIHATSU 200 'A-ONEsで年越しライブ決定' · 공식 TALENT 페이지에는 メルクマールメルマール·PUREMORPH 2팀만 · 티켓 'A-ONEs集合写メ' = 2팀 합동.
+#  · Bstar = AV 매니지먼트 회사 Bstar(출연자 아닌 판매원·소속사명). LivePocket 1/23·1/24 安達夕莉 이벤트 販売元 Bstar · 공식 X @bstar_pro 200 'AVアダルト系マネージメント会社【Bstar】'.
+#  · ビースター = Bstar 의 일본어 읽기(같은 회사명 중복 표기). 1/23·1/24 라인업 'Bstar / ビースター / 安達夕莉' 병기.
+#  · 3건 전원 blank idol 행(프로필 없음 · 랭킹 팀/멤버명 겹침 0 · eventCount 1).
+#  · ★ 초등학생/키즈 보호 3건(MADAMADA · YJC妹組(YJCダンススタジオ) · 奈代るな(TNG撮影会))은 이 목록에 넣지 않는다 — hold 유지.
+ROUND28_NON_TEAM_JUNK = frozenset({
+    "A-ONEs",
+    "Bstar",
+    "ビースター",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND28_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
@@ -10770,6 +10855,9 @@ def main(argv=None) -> int:
                         lineup_name_fixed += 1
         if lineup_name_fixed:
             print("IDOL_LINEUP_NAME_FIX fixed=%d" % lineup_name_fixed)
+        lineup_dup_split = sum(apply_lineup_event_name_fixes(ev) for ev in events)
+        if lineup_dup_split:
+            print("IDOL_LINEUP_DUP_SPLIT fixed=%d" % lineup_dup_split)
 
         # 팀 속성(성별·구분·장르·target_type) → data/idol_teams.json + 카드 data-* 속성
         # 직전 팀 DB(data/idol_teams.json) — 정본 팀 keep-list 캐리오버에 쓴다(이벤트 롤오버로 정본 팀이 사라지지 않게).

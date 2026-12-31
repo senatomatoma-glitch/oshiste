@@ -270,17 +270,18 @@ class KoJaTranslationFixTests(unittest.TestCase):
 
 
 class KpiNoRegressionTests(unittest.TestCase):
-    def test_coverage_97_17(self):
+    def test_coverage_97_42(self):
+        # 2026-12-31 라운드28 병합 뒤: 팀 5,087 · idol 3,530 · 커버 3,439 = 97.42% · 프로필 2,542.
         teams = _load("data/idol_teams.json")["teams"]
         prof = _load("data/idol_team_profiles.json")["teams"]
         pby = {NORM(t["name"]): t for t in prof}
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in pby]
-        self.assertEqual(len(teams), 5089)
-        self.assertEqual(len(idol_teams), 3535)
-        self.assertEqual(len(covered), 3435)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.17)
-        self.assertEqual(len(prof), 2541)
+        self.assertEqual(len(teams), 5087)
+        self.assertEqual(len(idol_teams), 3530)
+        self.assertEqual(len(covered), 3439)
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.42)
+        self.assertEqual(len(prof), 2542)
 
     def test_tiktok_2885_82_95(self):
         ms = _load("data/idol_member_sns.json")
