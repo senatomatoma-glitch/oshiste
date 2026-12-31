@@ -1,32 +1,32 @@
 {
- "generatedAt": "2026-12-31T22:23:42+09:00",
+ "generatedAt": "2026-12-31T23:12:03+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1975655,
- "sha256": "7825afa5257b13f9501be23b67fae6960d44622f5743247139c7ceea00435862",
+ "outBytes": 1978973,
+ "sha256": "bf01595563e39b8c5815b99a53bc8ccfe4cf0492c293ca73d7a2526d6f34e896",
  "counts": {
-  "members": 6944,
-  "x": 6944,
+  "members": 6949,
+  "x": 6949,
   "instagram": 2961,
-  "tiktok": 2876,
+  "tiktok": 2881,
   "badges": {
    "X": 3564,
    "X+IG": 504,
    "X+IG+TT": 2457,
-   "X+TT": 419
+   "X+TT": 424
   },
   "uncollected": {
-   "instagram": 3983,
+   "instagram": 3988,
    "tiktok": 4068
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2026-12-31T22:23:42+09:00",
-   "checkedAt": "2026-12-30",
-   "checkedAtLabel": "2026-12-30 00:06 JST",
-   "members": 6944
+   "generatedAt": "2026-12-31T23:12:03+09:00",
+   "checkedAt": "2026-12-31",
+   "checkedAtLabel": "2026-12-31 23:01 JST",
+   "members": 6949
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -589,12 +589,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6944 vs 6944"
+   "detail": "6949 vs 6949"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6944 unique"
+   "detail": "6949 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -624,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "6944 == 6944"
+   "detail": "6949 == 6949"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -634,12 +634,12 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "2961 + 3983 == 6944"
+   "detail": "2961 + 3988 == 6949"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "2885 <= 2902"
+   "detail": "2881 <= 2902(+manual 5)"
   },
   {
    "name": "guards excluded == 0",
@@ -954,6 +954,7 @@
   "tiktok batch3(2차 시트 322명 statsV2 실측): 채택 261명 병합 → tiktok 2,520→2,781 (+261) · X+IG+TT 2,096→2,357 · X+IG 871→610 (70.64%→79.44%) · 가드 2(月白りか·稲荷めりぃ)·gated 1(鳴音すず) null 유지 · 죽은 링크 58(신규 14) → sns_not_found member.tiktok 128→137 (+14 신규 −5 교체로 살아난 옛 URL). 상세 sources.tiktok.batch3.",
   "tiktok batch4(TikTok 3차·유키 2차 추가분 104명 statsV2 실측): 채택 104명 병합 → tiktok 2,781→2,885 (+104) · X+IG+TT 2,357→2,461 · X+IG 610→506 (79.44%→82.95%) · 가드 0 · gated 1(鳴音すず) null 유지 · 신규 not_found 0 · 교체로 살아난 옛 죽은 URL 9개 제거 → sns_not_found member.tiktok 137→128. 상세 sources.tiktok.batch4.",
   "2026-12-31 탈퇴·졸업 멤버 10명 정리(Red Radiance 恋水凛 · Cocotte Ruu · ハルカエコー 芦名ゆい·神凪みふゆ·常盤うた · 向日葵プリンセス 今田美南·吉水真央·葉山なつみ · るみのん° 皇美南·日南あいり): members 6,964→6,954 · x 6,964→6,954 · instagram 2,967→2,963 · tiktok 2,885→2,879 · badges X 3,573→3,571 · X+IG 506→504 · X+IG+TT 2,461→2,459 · X+TT 424→420 (실제 제거 10명분: IG 보유 4명·TT 보유 6명). rank 재매핑 = 새 X 랭킹 순.",
-  "2026-12-31 졸업·탈퇴·활동종료 멤버 20명 정리(배치 1·2·3: かすみ草とステラ 福井ひより · TEARS 小坂うさ · あいすなっつ すいむみんと · アルテミスの翼 ライブラ・ヒナ · HIBANA 叶雫由依 · iRiNE 林茜実里 · PATI PATI CANDY りんか · オカシリゾート 地主おとは · スリジエ 青葉えいか · BANZAI JAPAN 安堂舞花 · SEKAIE☆ 中村美結·真白りりあ · パラディーク 水野めい · AIMIA おのせりちゃん。 · Dr.CUTTER 十アルタ·眠夢 · SAI ²Rium 朝比奈 花帆 · むげんこんぜ 桃瀬夢似 · ミルフィオーレ 藍音ふみな·姫野愛雪): 랭킹(X 수집) 10명 제거 — members 6,954→6,944 · x 6,954→6,944 · instagram 2,963→2,961 · tiktok 2,879→2,876 · badges X 3,571→3,564 · X+IG 504 그대로 · X+IG+TT 2,459→2,457 · X+TT 420→419 (제거 10명 중 IG 보유 2명·TT 보유 3명). rank 재매핑 = 새 X 랭킹 순."
+  "2026-12-31 졸업·탈퇴·활동종료 멤버 20명 정리(배치 1·2·3: かすみ草とステラ 福井ひより · TEARS 小坂うさ · あいすなっつ すいむみんと · アルテミスの翼 ライブラ・ヒナ · HIBANA 叶雫由依 · iRiNE 林茜実里 · PATI PATI CANDY りんか · オカシリゾート 地主おとは · スリジエ 青葉えいか · BANZAI JAPAN 安堂舞花 · SEKAIE☆ 中村美結·真白りりあ · パラディーク 水野めい · AIMIA おのせりちゃん。 · Dr.CUTTER 十アルタ·眠夢 · SAI ²Rium 朝比奈 花帆 · むげんこんぜ 桃瀬夢似 · ミルフィオーレ 藍音ふみな·姫野愛雪): 랭킹(X 수집) 10명 제거 — members 6,954→6,944 · x 6,954→6,944 · instagram 2,963→2,961 · tiktok 2,879→2,876 · badges X 3,571→3,564 · X+IG 504 그대로 · X+IG+TT 2,459→2,457 · X+TT 420→419 (제거 10명 중 IG 보유 2명·TT 보유 3명). rank 재매핑 = 새 X 랭킹 순.",
+  "2026-12-31 신멤버 5명 추가(あいすなっつ げきあつぽめ·あまねえる·おとはねね · オカシリゾート 高松あいり · Dr.CUTTER ぼく): X 팔로워 fxtwitter 실측 5명(2,708·295·160·4,188·317) · TikTok statsV2 실측 5명(1,918·104·72·8,409·7,097) · Instagram 확인 0건(null). members 6,944→6,949 · x 6,944→6,949 · instagram 2,961 그대로 · tiktok 2,876→2,881 · badges X 3,564 그대로 · X+IG 504 그대로 · X+IG+TT 2,457 그대로 · X+TT 419→424 (신규 5명 전원 X+TT). rank 재매핑 = 새 X 랭킹 순."
  ]
 }

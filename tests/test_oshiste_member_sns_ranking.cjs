@@ -139,7 +139,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
 
 /* ---------- 2. 데이터 ---------- */
 
-test('data/idol_member_sns.json: 6,944명 · handle 유일 · null 또는 >0 · platforms∪uncollected 3키 · badge 4종', () => {
+test('data/idol_member_sns.json: 6,949명 · handle 유일 · null 또는 >0 · platforms∪uncollected 3키 · badge 4종', () => {
   assert.equal(MEMBER.schema, 'oshiste-member-sns-totals/1');
   assert.equal(MEMBER.status, 'final');
   assert.equal(MEMBER.isSample, false);
@@ -174,7 +174,7 @@ test('data/idol_member_sns.json: 6,944명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
   assert.equal(MEMBER.counts.instagram, 2961, '미유 IG 전수 검증 2,986(2026-12-31 IG 미수집 발굴 배치 +68) − 랭킹 밖 2 − 공유(팀 계정 7핸들 17명)');
-  assert.equal(MEMBER.counts.tiktok, 2876, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 + batch2 statsV2 실측 128 + 2차 시트 채택 261 + 3차 시트 채택 104');
+  assert.equal(MEMBER.counts.tiktok, 2881, 'TikTok 전수 ok 2,047 − 팀 공식 6 − 공유 2 − 비율 이상치 3 + 1차 수집 병합 366 + batch2 statsV2 실측 128 + 2차 시트 채택 261 + 3차 시트 채택 104 + 신멤버 5명 statsV2 실측 5');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
@@ -327,7 +327,7 @@ test('[Instagram] 단독 ON: IG 실측 2,961명만 · 大谷映美里 1,073,173 
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '6,944명 중 2,961명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '6,949명 중 2,961명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));
@@ -514,7 +514,7 @@ test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万
   core.setMemberSnsSelection(['x', 'instagram', 'tiktok']);
   core.setLang('ja');
   assert.equal(core.STR.ja.snsResultDynMembers(1624, 6966, 'Instagram'), '全6,966人中 1,624人表示・Instagram 基準');
-  assert.equal(core.memberSnsResultText(), '全6,944人中 6,944人表示・X+IG+TT 基準');
+  assert.equal(core.memberSnsResultText(), '全6,949人中 6,949人表示・X+IG+TT 基準');
   const B = core.memberSnsBoard();
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);

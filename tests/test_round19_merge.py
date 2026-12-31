@@ -376,14 +376,14 @@ class Round19CoverageTests(unittest.TestCase):
             self.assertEqual(row.get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_membercounts(self):
-        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["members"], 6949)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8083)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8083)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 161)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1224)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8083.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 553, "membersUnderground": 6391,
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8088)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8088)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7050 / 8088.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 553, "membersUnderground": 6396,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])

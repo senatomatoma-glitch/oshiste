@@ -283,10 +283,10 @@ class KpiNoRegressionTests(unittest.TestCase):
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.12)
         self.assertEqual(len(prof), 2541)
 
-    def test_tiktok_2876_82_95(self):
+    def test_tiktok_2881_82_95(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2876)
-        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2876)
+        self.assertEqual(ms["counts"]["tiktok"], 2881)
+        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2881)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
         self.assertEqual(len(xig), 2961)

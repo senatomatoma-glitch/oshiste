@@ -197,15 +197,15 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8083)
+        self.assertEqual(total_mp, 8088)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8083.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7045)
-        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7050 / 8088.0, 4))
+        self.assertEqual(self.mf["coverage"]["collected"], 7050)
+        self.assertEqual(self.mf["counts"]["members"], 6949)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 161)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1224)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
 
     def test_idol_coverage_floor(self):
         teams = self.teams_doc["teams"]
@@ -221,7 +221,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(len(idol_teams) - len(covered), 102)
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 2876)
+        self.assertEqual(self.ms["counts"]["tiktok"], 2881)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
         self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.98)
