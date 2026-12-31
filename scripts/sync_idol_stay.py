@@ -68,6 +68,7 @@ import idol_extra_sources as extra_sources
 import event_goods_prices as goods_prices
 import oshiste_landing
 import oshiste_free_live
+import oshiste_event_end
 from oshiste_event_patches import EVENT_FIELD_PATCHES, apply_event_patches  # noqa: F401 - 재노출(테스트·호출부)
 import oshiste_rookies
 import oshiste_sitemap
@@ -1954,23 +1955,21 @@ def nights_of(ci: datetime.date, co: datetime.date):
     return [ci + datetime.timedelta(days=i) for i in range((co - ci).days)]
 
 
-def is_ended_event(ev: dict, today: datetime.date) -> bool:
-    """종료된 공연인가 — 종료일(end)이 JST 오늘(today)보다 이전이면 True.
+def is_ended_event(ev: dict, today: datetime.date, now: datetime.datetime = None) -> bool:
+    """종료된 공연인가 — **실제 종료 시각**(JST, oshiste_event_end)이 지났으면 True.
 
-    오늘 진행 중(start <= today <= end)이거나 오늘 시작하는 공연은 False.
-    resolve_stay 의 ended 를 우선 보고, stay 정보 문제로 계산이 안 되면 end < today 로 판정한다.
+    2027-01-01 00:00 버그: 종료일(end)만 보면 12/31 18:00~27:30(1/1 03:30) 같은 자정 넘김 공연이
+    자정과 함께 사라졌다. 이제 종료 시각(24시+ 표기·자정 롤오버·심야/새벽 시작 안전 종료)까지 유지한다.
+    시각 단서가 없는 공연은 종료일 23:59:59 까지 = 기존 end < today 규칙과 같다.
+    now 를 주면 실제 종료 시각과 비교하고, 없으면 종료일(date) 기준으로 판정한다.
     """
-    try:
-        if resolve_stay(ev, today)[3]:
-            return True
-    except (SourceError, KeyError, TypeError, ValueError):
-        pass
-    end_s = str(ev.get("end") or ev.get("start") or "")
-    return bool(end_s) and end_s < today.isoformat()
+    if now is not None:
+        return oshiste_event_end.ended_by_now(ev, now)
+    return oshiste_event_end.ended_before_day(ev, today)
 
 
-def drop_ended_events(events: list, today: datetime.date):
-    """종료된 공연(end < today, JST)을 공개 산출물에서 일괄 제외한다 → (kept, dropped_ended).
+def drop_ended_events(events: list, today: datetime.date, now: datetime.datetime = None):
+    """실제 종료 시각이 지난 공연을 공개 산출물에서 일괄 제외한다 → (kept, dropped_ended).
 
     원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않고, 공개 JSON·HTML·랜딩을
     만들기 직전에만 뺀다. 날짜가 지나면 다음 동기화에서 자동으로 빠진다.
@@ -1978,11 +1977,23 @@ def drop_ended_events(events: list, today: datetime.date):
     kept = []
     dropped = 0
     for ev in events:
-        if is_ended_event(ev, today):
+        if is_ended_event(ev, today, now=now):
             dropped += 1
             continue
         kept.append(ev)
     return kept, dropped
+
+
+def _patched_view(ev: dict) -> dict:
+    """원본 dict 는 건드리지 않고 공식 확인값(EVENT_FIELD_PATCHES)만 덮은 사본 — 날짜 필터 판정용."""
+    if not isinstance(ev, dict):
+        return ev
+    patch = EVENT_FIELD_PATCHES.get(str(ev.get("id") or ""))
+    if not patch:
+        return ev
+    view = dict(ev)
+    view.update(patch)
+    return view
 
 
 # --------------------------------------------------------------------------- availability: ics
@@ -4866,7 +4877,7 @@ def carry_over_extra_region_events(prev_events, events, regions, today: datetime
             continue
         start = e.get("start") or ""
         end = e.get("end") or start
-        if not start or end < today_iso or start > last_iso:
+        if not start or oshiste_event_end.ended_before_day(_patched_view(e), today) or start > last_iso:
             continue
         if e["id"] in seen_ids:
             continue
@@ -4926,7 +4937,7 @@ def apply_portal_manual(events, manual, today: datetime.date, horizon_days: int 
             continue
         start = e.get("start") or ""
         end = e.get("end") or start
-        if not start or end < today_iso or start > last_iso:
+        if not start or oshiste_event_end.ended_before_day(_patched_view(e), today) or start > last_iso:
             continue
         if e["id"] in seen_ids:
             continue
@@ -5039,7 +5050,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         cache_complete = False
     if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list) and cache_complete:
         events = [e for e in doc["events"]
-                  if isinstance(e, dict) and e.get("id") and (e.get("end") or "") >= today.isoformat()]
+                  if isinstance(e, dict) and e.get("id") and (e.get("end") or "")
+                  and not oshiste_event_end.ended_before_day(_patched_view(e), today)]
         events, dropped_band = drop_non_idol_band_events(events)
         events, dropped_owarai = drop_owarai_only_venue_events(events)
         events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
@@ -5357,7 +5369,7 @@ def load_korea_events(today: datetime.date) -> list:
     for e in (doc.get("events") or []):
         if not isinstance(e, dict):
             continue
-        if str(e.get("end") or "") < today.isoformat():
+        if oshiste_event_end.ended_before_day(e, today):
             continue
         if not (e.get("id") and e.get("start") and e.get("end")):
             continue
@@ -5419,7 +5431,7 @@ def load_h1_events(today: datetime.date) -> list:
         end = str(e.get("end") or start).strip()
         if not eid or not start or eid in seen or start > end:
             continue
-        if end < today.isoformat():
+        if oshiste_event_end.ended_before_day(e, today):
             continue
         try:
             day = datetime.date.fromisoformat(start)
@@ -5612,7 +5624,7 @@ def load_festivals_events(today: datetime.date) -> list:
         end = str(e.get("end") or start).strip()
         if not eid or not start or eid in seen or start > end:
             continue
-        if end < today.isoformat():
+        if oshiste_event_end.ended_before_day(e, today):
             continue
         try:
             day = datetime.date.fromisoformat(start)
@@ -8304,6 +8316,23 @@ def render_time_chip_html(time_ko: str, time_ja: str) -> str:
             % (esc(ko), esc(ja), esc(ko)))
 
 
+def _render_night_chip(ev: dict) -> str:
+    """자정 넘김 공연 날짜 옆 작은 칩 — '🌙 1/1 03:30 종료' / '🌙 1/1 3:30 終了'.
+
+    실제 종료 시각(oshiste_event_end)이 종료일(data-end) 다음 날로 넘어가는 단발 공연에만 붙인다.
+    """
+    start_s = str(ev.get("start") or "").strip()[:10]
+    end_s = str(ev.get("end") or start_s).strip()[:10] or start_s
+    if not start_s or end_s != start_s:
+        return ""
+    dt = oshiste_event_end.effective_end_dt(ev)
+    if dt is None or dt.date().isoformat() <= end_s:
+        return ""
+    ko = "🌙 %d/%d %02d:%02d 종료" % (dt.month, dt.day, dt.hour, dt.minute)
+    ja = "🌙 %d/%d %d:%02d 終了" % (dt.month, dt.day, dt.hour, dt.minute)
+    return '<span class="night-chip" data-ko="%s" data-ja="%s">%s</span>' % (esc(ko), esc(ja), esc(ko))
+
+
 # --------------------------------------------------------------------------- 캘린더 저장 (카드별 .ics 데이터)
 
 _ICS_DEFAULT_MINUTES = 120
@@ -8341,28 +8370,9 @@ def _explicit_end_clock(ev: dict) -> str:
     - endTime·closeTime 필드
     - 'CLOSE HH:MM' · '終演 HH:MM' · 'END HH:MM' 표기
     - 'HH:MM~HH:MM' 범위 표기
+    실제 계산은 oshiste_event_end.explicit_end_clock (프론트 eventEndMs 와 같은 규칙) 이 단일 출처.
     """
-    for key in ("endTime", "closeTime"):
-        m = _ICS_HHMM_EXACT.match(str(ev.get(key) or "").strip())
-        if m:
-            clock = _ics_clock(m.group(1), m.group(2))
-            if clock:
-                return clock
-    for src in (str(ev.get("timeText") or "").strip(), str(ev.get("time") or "").strip()):
-        if not src:
-            continue
-        m = _ICS_END_MARK.search(src)
-        if m:
-            clock = _ics_clock(m.group(1), m.group(2))
-            if clock:
-                return clock
-        rng = _ICS_RANGE_SRC.match(src)
-        if rng:
-            a = _ics_clock(rng.group(1), rng.group(2))
-            b = _ics_clock(rng.group(3), rng.group(4))
-            if a and b and _ics_minutes(b) > _ics_minutes(a):
-                return b
-    return ""
+    return oshiste_event_end.explicit_end_clock(ev)
 
 
 def ics_clock_range(ev: dict):
@@ -8639,6 +8649,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     time_chip = render_time_chip_html(time_ko, time_ja)
     t0_clock = event_start_clock(ev)
     t1_clock = _explicit_end_clock(ev)
+    # 실제 종료 시각(JST) — 자정 넘김 공연을 자정 이후에도 유지하는 프론트 판정의 단일 기준
+    end_at_iso = oshiste_event_end.effective_end_iso(ev)
+    night_chip = _render_night_chip(ev)
     note_ko, note_ja = _pair(ev.get("ticketNote") or "", "ticketNote", ja=_ev_ja(ev, "ticketNoteJa"))
     # '자동 수집' 내부 문구는 메모에서 빼고, 기본 안내문은 '메모:' 라벨 없이 시간 줄 뒤에 잇는다.
     note_ko, note_ja = clean_ticket_note(note_ko), clean_ticket_note(note_ja)
@@ -8722,7 +8735,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     stub_action_count = 1 + len([ln for ln in actions.splitlines() if ln.strip()])
     actions_cls = " row-3" if stub_action_count == 3 else ""
 
-    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-t0="%(t0)s" data-t1="%(t1)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
+    return """      <article class="ticket%(auto_cls)s%(user_cls)s" data-id="%(eid)s" data-cat="%(cat)s" data-region="%(region)s" data-city="%(city)s" data-nook="%(nook_flag)s" data-auto="%(auto_flag)s" data-user="%(user_flag)s" data-search="%(search)s" data-gender="%(ta_gender)s" data-category="%(ta_category)s" data-genres="%(ta_genres)s" data-target="%(ta_target)s" data-format="%(ta_format)s" data-month="%(month)s" data-start="%(start)s" data-end="%(end)s" data-t0="%(t0)s" data-t1="%(t1)s" data-end-at="%(end_at)s" data-ics-start="%(ics_start)s" data-ics-end="%(ics_end)s" data-ics-allday="%(ics_allday)s" data-ics-title-ko="%(ics_title_ko)s" data-ics-title-ja="%(ics_title_ja)s" data-ics-loc-ko="%(ics_loc_ko)s" data-ics-loc-ja="%(ics_loc_ja)s" data-ics-desc-ko="%(ics_desc_ko)s" data-ics-desc-ja="%(ics_desc_ja)s">
         <div class="ticket-main" data-toggle="%(eid)s">
           <div class="ticket-row-top">
             <div class="tags">
@@ -8736,7 +8749,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
           <div class="meta-grid">
             <div class="meta-item date-item">
               <div class="meta-lbl">날짜 · 기간</div>
-              <div class="meta-val mono">%(date_label)s</div>%(time_chip)s<span class="cd-badge" hidden></span>
+              <div class="meta-val mono">%(date_label)s</div>%(time_chip)s<span class="cd-badge" hidden></span>%(night_chip)s
             </div>
             <div class="meta-item">
               <div class="meta-lbl">장소</div>
@@ -8781,6 +8794,8 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         "end": esc(ev.get("end") or ev.get("start") or ""),
         "t0": esc(t0_clock),
         "t1": esc(t1_clock),
+        "end_at": esc(end_at_iso),
+        "night_chip": night_chip,
         "time_chip": time_chip,
         "ics_start": ics_values["ics_start"],
         "ics_end": ics_values["ics_end"],
@@ -9302,7 +9317,7 @@ def card_meta_row(ev: dict) -> list:
     """카드 1장의 필터용 메타(인라인 JSON 1행) — JS 가 DOM 없이 거르고 셀 수 있는 최소 필드.
 
     [0]id [1]cat [2]region [3]target [4]format [5]auto [6]user [7]start [8]end
-    [9]t0 [10]t1 [11]search [12]teams(정규화 키 목록)
+    [9]t0 [10]t1 [11]search [12]teams(정규화 키 목록) [13]endAt(실제 종료 시각 ISO, JST)
     """
     ta = ev.get("teamAttrs") or {}
     return [
@@ -9319,6 +9334,7 @@ def card_meta_row(ev: dict) -> list:
         _explicit_end_clock(ev),
         _search_text(ev),
         event_team_keys(ev),
+        oshiste_event_end.effective_end_iso(ev),
     ]
 
 
@@ -9798,6 +9814,8 @@ def build_planner_doc(events: list, now: datetime.datetime, profiles: dict = Non
             "timeKo": time_pair[0], "timeJa": time_pair[1],
             "t0": st if timed else "",
             "t1": (end_clock or _ics_add_clock(st, _ICS_DEFAULT_MINUTES)) if timed else "",
+            # 실제 종료 시각(자정 넘김 포함, JST) — 카드 data-end-at·top.html D-day 와 같은 규칙
+            "endAt": oshiste_event_end.effective_end_iso(ev),
             "allday": not timed,
             "nook": bool(ev.get("nook")),
             "map": venue_map_url(ev.get("venue") or "", ev.get("region") or "",
@@ -10050,7 +10068,12 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             continue
         start = str(ev.get("start") or "")
         end = str(ev.get("end") or start)
-        if not start or end < today_s:
+        if not start:
+            continue
+        if now is not None:
+            if oshiste_event_end.ended_by_now(ev, now):
+                continue
+        elif oshiste_event_end.ended_before_day(ev, today):
             continue
         gk = top10_group_key(ev.get("artistJa") or ev.get("artistKo") or "", ev.get("id") or "")
         if gk in exclude_keys or _norm_name(ev.get("artistJa") or ev.get("artistKo") or "") in exclude_keys:
@@ -10113,6 +10136,8 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
             "venueKo": primary.get("venueKo") or "", "venueJa": primary.get("venueJa") or "",
             "regionKo": primary.get("regionKo") or "", "regionJa": primary.get("regionJa") or "",
             "t0": primary.get("t0") or "", "t1": primary.get("t1") or "",
+            # 자정 넘김 공연의 실제 종료 시각(JST) — top.html D-day 라벨이 '종료'로 오인하지 않게
+            "endAt": oshiste_event_end.effective_end_iso(primary),
             "detailUrl": primary.get("detailUrl") or "",
             "map": primary.get("map") or "",
             "guideSlug": venue_guide_slug(primary.get("venueKo"), primary.get("venueJa"))
@@ -10583,7 +10608,8 @@ def main(argv=None) -> int:
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
 
-        # 🧹 종료된 공연(end < today, JST)은 공개 산출물에서 자동 제외 — 오늘 진행 중(start <= today <= end)은 유지.
+        # 🧹 종료된 공연(실제 종료일 < today, JST)은 공개 산출물에서 자동 제외 — 오늘 진행 중·자정 넘김 공연은 유지.
+        #   날짜 기준으로 빼서 낮에 끝난 오늘 공연은 기존처럼 클라이언트(refreshCountdown)가 시각으로 숨긴다.
         #   원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않는다.
         events, dropped_ended = drop_ended_events(events, today)
         # 목록 카드·플래너 색인·빈방 JSON 순서: 지하 아이돌(chika) 먼저 → 나머지, 각각 start 오름차순.

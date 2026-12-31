@@ -147,11 +147,17 @@
     }
     return s + " – " + e;
   }
-  function ddayInfo(start, end, todayStr, tr) {
+  function ddayInfo(start, end, todayStr, tr, endAt) {
     var d = daysBetween(todayStr, start);
     if (d === null) return "";
     if (d > 0) return tr.dday(d);
-    var e = daysBetween(todayStr, end || start);
+    var effEnd = end || start;
+    // OSHISTE_OVERNIGHT — 자정 넘김 공연은 실제 종료 시각(endAt, JST)의 날짜로 판정
+    if (endAt) {
+      var ms = Date.parse(endAt);
+      if (!isNaN(ms)) effEnd = jstTodayStr(ms);
+    }
+    var e = daysBetween(todayStr, effEnd);
     if (e !== null && e >= 0) return d === 0 ? tr.today : tr.ongoing;
     return tr.ended;
   }
@@ -289,7 +295,7 @@
     var favOn = favState.on;
     var favLabel = favLabelFor(tr, favIds.length, favOn);
     var favAria = favAriaFor(tr, name, favIds.length, favOn);
-    var dd = ddayInfo(ev.start, ev.end, state.today, tr);
+    var dd = ddayInfo(ev.start, ev.end, state.today, tr, ev.endAt);
     var dCls = dd === tr.ended ? "" : " pill-dday";
 
     var dates = Array.isArray(ev.dates) && ev.dates.length ? ev.dates : [{ start: ev.start, end: ev.end, venueKo: ev.venueKo, venueJa: ev.venueJa, guideSlug: ev.guideSlug }];

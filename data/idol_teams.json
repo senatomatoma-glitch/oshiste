@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T13:59:55+09:00",
+ "generatedAt": "2026-12-31T14:29:30+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 5104,
+  "teams": 5105,
   "gender": {
    "male": 52,
    "female": 142,
    "mixed": 10,
-   "null": 4900
+   "null": 4901
   },
   "category": {
-   "underground": 3123,
+   "underground": 3124,
    "major": 464,
    "artist": 1269,
    "null": 248
@@ -27,7 +27,7 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3592,
+   "idol": 3593,
    "artist": 1451,
    "character": 61,
    "celebrity": 0
@@ -24536,6 +24536,68 @@
    ]
   },
   {
+   "name": "LEIWAN",
+   "gender": "female",
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 10,
+   "evidence": "공식 사이트 leiwan.tokyo·공식 X 바이오(女の子4人·iTunes 月間アルバムランキング2位)·IDOL Watch 그룹 페이지(4인·東京都·所属 COMRIZED) · 3단계: 공식 사이트 leiwan.tokyo/profile/(4인 澪・モンスター@Mio_monster·卯月アヤカ@Uzuki_ayaka_·金城ルイ@kaneshiro_rui·ユウヒ・リコ@yuhi_rico — 공식 사이트 표기 卯月アヤカ로 정정)·공식 X 바이오(女の子4人)",
+   "photo": "assets/teams/leiwan.webp",
+   "bio": "도쿄를 거점으로 활동하는 4인조 아이돌 (소속 COMRIZED)",
+   "bioJa": "東京を拠点に活動する4人組アイドル（所属 COMRIZED）",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "卯月アヤカ",
+    "澪・モンスター",
+    "ユウヒ・リコ",
+    "金城ルイ"
+   ],
+   "links": {
+    "x": "https://x.com/LEIWAN01",
+    "official": "https://leiwan.tokyo/",
+    "instagram": "https://www.instagram.com/leiwan_official/",
+    "youtube": "https://www.youtube.com/@leiwan1788",
+    "tiktok": "https://www.tiktok.com/@new_leiwan"
+   },
+   "memberProfiles": [
+    {
+     "name": "卯月アヤカ",
+     "nameKo": "우즈키 아야카",
+     "photo": "assets/teams/leiwan-m1.webp",
+     "xUrl": "https://x.com/Uzuki_ayaka_"
+    },
+    {
+     "name": "澪・モンスター",
+     "nameKo": "미오 몬스터",
+     "photo": "assets/teams/leiwan-m2.webp",
+     "xUrl": "https://x.com/Mio_monster"
+    },
+    {
+     "name": "ユウヒ・リコ",
+     "nameKo": "유우히 리코",
+     "photo": "assets/teams/leiwan-m3.webp",
+     "xUrl": "https://x.com/yuhi_rico"
+    },
+    {
+     "name": "金城ルイ",
+     "nameKo": "카네시로 루이",
+     "photo": "assets/teams/leiwan-m4.webp",
+     "xUrl": "https://x.com/kaneshiro_rui"
+    }
+   ],
+   "membersKo": [
+    "우즈키 아야카",
+    "미오 몬스터",
+    "유우히 리코",
+    "카네시로 루이"
+   ]
+  },
+  {
    "name": "LIE LILIE",
    "gender": null,
    "category": "underground",
@@ -29911,68 +29973,6 @@
     "하기하라미스미",
     "아사히나아오",
     "요나기마이나"
-   ]
-  },
-  {
-   "name": "LEIWAN",
-   "gender": "female",
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "공식 사이트 leiwan.tokyo·공식 X 바이오(女の子4人·iTunes 月間アルバムランキング2位)·IDOL Watch 그룹 페이지(4인·東京都·所属 COMRIZED) · 3단계: 공식 사이트 leiwan.tokyo/profile/(4인 澪・モンスター@Mio_monster·卯月アヤカ@Uzuki_ayaka_·金城ルイ@kaneshiro_rui·ユウヒ・リコ@yuhi_rico — 공식 사이트 표기 卯月アヤカ로 정정)·공식 X 바이오(女の子4人)",
-   "photo": "assets/teams/leiwan.webp",
-   "bio": "도쿄를 거점으로 활동하는 4인조 아이돌 (소속 COMRIZED)",
-   "bioJa": "東京を拠点に活動する4人組アイドル（所属 COMRIZED）",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "卯月アヤカ",
-    "澪・モンスター",
-    "ユウヒ・リコ",
-    "金城ルイ"
-   ],
-   "links": {
-    "x": "https://x.com/LEIWAN01",
-    "official": "https://leiwan.tokyo/",
-    "instagram": "https://www.instagram.com/leiwan_official/",
-    "youtube": "https://www.youtube.com/@leiwan1788",
-    "tiktok": "https://www.tiktok.com/@new_leiwan"
-   },
-   "memberProfiles": [
-    {
-     "name": "卯月アヤカ",
-     "nameKo": "우즈키 아야카",
-     "photo": "assets/teams/leiwan-m1.webp",
-     "xUrl": "https://x.com/Uzuki_ayaka_"
-    },
-    {
-     "name": "澪・モンスター",
-     "nameKo": "미오 몬스터",
-     "photo": "assets/teams/leiwan-m2.webp",
-     "xUrl": "https://x.com/Mio_monster"
-    },
-    {
-     "name": "ユウヒ・リコ",
-     "nameKo": "유우히 리코",
-     "photo": "assets/teams/leiwan-m3.webp",
-     "xUrl": "https://x.com/yuhi_rico"
-    },
-    {
-     "name": "金城ルイ",
-     "nameKo": "카네시로 루이",
-     "photo": "assets/teams/leiwan-m4.webp",
-     "xUrl": "https://x.com/kaneshiro_rui"
-    }
-   ],
-   "membersKo": [
-    "우즈키 아야카",
-    "미오 몬스터",
-    "유우히 리코",
-    "카네시로 루이"
    ]
   },
   {
@@ -36122,6 +36122,68 @@
     "호나미아카네",
     "유메미야가츠시즈쿠",
     "아와마츠나노"
+   ]
+  },
+  {
+   "name": "AIBECK",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 8,
+   "evidence": "공식 사이트 aibeck.com(『アイドルの逆襲』をテーマの5人組·멤버 5인 이름 확인)·IDOL Watch 그룹 페이지(5인·2017年6月26日結成·東京都·所属 COMRIZED) · 3단계: 공식 사이트 aibeck.com/profile/(현재 4인 塩藤さやの·大神のん·となりのアイル·リイ·개인 X @aibeck_sayano·@aibeck_non·@aibeck_airu·@aibeck_rii)·공식 X 바이오 '4人組'·공식 사이트 뉴스 2026-09-30 'AIBECKひなたゆか、持病の悪化により卒業'(2026-11-10 CLUB CITTA' 생일 졸업 공연)·공식 X 바이오(닉네임 大神のん=🐺/オンラインゲーム배포@KK_kingnon)",
+   "photo": "assets/teams/aibeck.webp",
+   "bio": "‘아이돌의 역습’을 내건 2017년 결성 도쿄 4인조 아이돌",
+   "bioJa": "「アイドルの逆襲」をテーマに掲げる2017年結成の東京4人組アイドル",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "塩藤さやの",
+    "大神のん",
+    "となりのアイル",
+    "リイ"
+   ],
+   "links": {
+    "x": "https://x.com/AIBECK_",
+    "official": "https://aibeck.com/",
+    "instagram": "https://www.instagram.com/aibeck_official/",
+    "youtube": "https://www.youtube.com/@aibeckofficial5660",
+    "tiktok": "https://www.tiktok.com/@aibeck___"
+   },
+   "memberProfiles": [
+    {
+     "name": "塩藤さやの",
+     "nameKo": "엔도 사야노",
+     "photo": "assets/teams/aibeck-m1.webp",
+     "xUrl": "https://x.com/aibeck_sayano"
+    },
+    {
+     "name": "大神のん",
+     "nameKo": "오오카미 논",
+     "photo": "assets/teams/aibeck-m2.webp",
+     "xUrl": "https://x.com/aibeck_non"
+    },
+    {
+     "name": "となりのアイル",
+     "nameKo": "토나리노 아일",
+     "photo": "assets/teams/aibeck-m3.webp",
+     "xUrl": "https://x.com/aibeck_airu"
+    },
+    {
+     "name": "リイ",
+     "nameKo": "리이",
+     "photo": "assets/teams/aibeck-m4.webp",
+     "xUrl": "https://x.com/aibeck_rii"
+    }
+   ],
+   "membersKo": [
+    "엔도 사야노",
+    "오오카미 논",
+    "토나리노 아일",
+    "리이"
    ]
   },
   {
@@ -44058,68 +44120,6 @@
    ]
   },
   {
-   "name": "AIBECK",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 7,
-   "evidence": "공식 사이트 aibeck.com(『アイドルの逆襲』をテーマの5人組·멤버 5인 이름 확인)·IDOL Watch 그룹 페이지(5인·2017年6月26日結成·東京都·所属 COMRIZED) · 3단계: 공식 사이트 aibeck.com/profile/(현재 4인 塩藤さやの·大神のん·となりのアイル·リイ·개인 X @aibeck_sayano·@aibeck_non·@aibeck_airu·@aibeck_rii)·공식 X 바이오 '4人組'·공식 사이트 뉴스 2026-09-30 'AIBECKひなたゆか、持病の悪化により卒業'(2026-11-10 CLUB CITTA' 생일 졸업 공연)·공식 X 바이오(닉네임 大神のん=🐺/オンラインゲーム배포@KK_kingnon)",
-   "photo": "assets/teams/aibeck.webp",
-   "bio": "‘아이돌의 역습’을 내건 2017년 결성 도쿄 4인조 아이돌",
-   "bioJa": "「アイドルの逆襲」をテーマに掲げる2017年結成の東京4人組アイドル",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "塩藤さやの",
-    "大神のん",
-    "となりのアイル",
-    "リイ"
-   ],
-   "links": {
-    "x": "https://x.com/AIBECK_",
-    "official": "https://aibeck.com/",
-    "instagram": "https://www.instagram.com/aibeck_official/",
-    "youtube": "https://www.youtube.com/@aibeckofficial5660",
-    "tiktok": "https://www.tiktok.com/@aibeck___"
-   },
-   "memberProfiles": [
-    {
-     "name": "塩藤さやの",
-     "nameKo": "엔도 사야노",
-     "photo": "assets/teams/aibeck-m1.webp",
-     "xUrl": "https://x.com/aibeck_sayano"
-    },
-    {
-     "name": "大神のん",
-     "nameKo": "오오카미 논",
-     "photo": "assets/teams/aibeck-m2.webp",
-     "xUrl": "https://x.com/aibeck_non"
-    },
-    {
-     "name": "となりのアイル",
-     "nameKo": "토나리노 아일",
-     "photo": "assets/teams/aibeck-m3.webp",
-     "xUrl": "https://x.com/aibeck_airu"
-    },
-    {
-     "name": "リイ",
-     "nameKo": "리이",
-     "photo": "assets/teams/aibeck-m4.webp",
-     "xUrl": "https://x.com/aibeck_rii"
-    }
-   ],
-   "membersKo": [
-    "엔도 사야노",
-    "오오카미 논",
-    "토나리노 아일",
-    "리이"
-   ]
-  },
-  {
    "name": "ANOSORA",
    "gender": null,
    "category": "underground",
@@ -44589,6 +44589,70 @@
    "membersKo": [
     "타베레나이·구미",
     "판토무·오부·자·리아"
+   ]
+  },
+  {
+   "name": "EMPATHY",
+   "gender": null,
+   "category": "underground",
+   "genres": [
+    "ダンス",
+    "ボーカル"
+   ],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 7,
+   "evidence": "IDOL Watch 그룹 페이지(4인·2022年4月7日結成·東京都·所属 COMRIZED)·공식 X 바이오(最強4人組) · 3단계: 공식 사이트 empathy-jp.com/profile/(4人編成 愛須くるみ@_icekrm_·火曜日のナギタロス@atai_nagico·望月しの@mczk____·ヤエ・リリス@Yae_Lilith__ 멤버별 페이지에 개인 X 링크)·EMPATHY 공식 X 2026-11-17 'ゆらなみ・れい 脱退のお知らせ'(ゆらなみ・れい 2026-11-17 탈퇴)",
+   "photo": "assets/teams/empathy.webp",
+   "bio": "2022년 4월 결성 · 도쿄를 거점으로 활동하는 4인조 아이돌 (소속 COMRIZED)",
+   "bioJa": "2022年4月結成・東京を拠点に活動する4人組アイドル（所属 COMRIZED）",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "ヤエ・リリス",
+    "火曜日のナギタロス",
+    "愛須くるみ",
+    "望月しの"
+   ],
+   "links": {
+    "x": "https://x.com/EMPATHY_jp",
+    "instagram": "https://www.instagram.com/empathy_jp/",
+    "youtube": "https://www.youtube.com/@empathy466",
+    "tiktok": "https://www.tiktok.com/@empathy2022"
+   },
+   "memberProfiles": [
+    {
+     "name": "ヤエ・リリス",
+     "nameKo": "야에 리리스",
+     "photo": "assets/teams/empathy-m1.webp",
+     "xUrl": "https://x.com/Yae_Lilith__"
+    },
+    {
+     "name": "火曜日のナギタロス",
+     "nameKo": "카요비노 나기타로스",
+     "photo": "assets/teams/empathy-m2.webp",
+     "xUrl": "https://x.com/atai_nagico"
+    },
+    {
+     "name": "愛須くるみ",
+     "nameKo": "아이스 쿠루미",
+     "photo": "assets/teams/empathy-m3.webp",
+     "xUrl": "https://x.com/_icekrm_"
+    },
+    {
+     "name": "望月しの",
+     "nameKo": "모치즈키 시노",
+     "photo": "assets/teams/empathy-m4.webp",
+     "xUrl": "https://x.com/mczk____"
+    }
+   ],
+   "membersKo": [
+    "야에 리리스",
+    "카요비노 나기타로스",
+    "아이스 쿠루미",
+    "모치즈키 시노"
    ]
   },
   {
@@ -52439,70 +52503,6 @@
     "안후지모미지",
     "하시모토유우메",
     "후지사와히요리"
-   ]
-  },
-  {
-   "name": "EMPATHY",
-   "gender": null,
-   "category": "underground",
-   "genres": [
-    "ダンス",
-    "ボーカル"
-   ],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 6,
-   "evidence": "IDOL Watch 그룹 페이지(4인·2022年4月7日結成·東京都·所属 COMRIZED)·공식 X 바이오(最強4人組) · 3단계: 공식 사이트 empathy-jp.com/profile/(4人編成 愛須くるみ@_icekrm_·火曜日のナギタロス@atai_nagico·望月しの@mczk____·ヤエ・リリス@Yae_Lilith__ 멤버별 페이지에 개인 X 링크)·EMPATHY 공식 X 2026-11-17 'ゆらなみ・れい 脱退のお知らせ'(ゆらなみ・れい 2026-11-17 탈퇴)",
-   "photo": "assets/teams/empathy.webp",
-   "bio": "2022년 4월 결성 · 도쿄를 거점으로 활동하는 4인조 아이돌 (소속 COMRIZED)",
-   "bioJa": "2022年4月結成・東京を拠点に活動する4人組アイドル（所属 COMRIZED）",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "ヤエ・リリス",
-    "火曜日のナギタロス",
-    "愛須くるみ",
-    "望月しの"
-   ],
-   "links": {
-    "x": "https://x.com/EMPATHY_jp",
-    "instagram": "https://www.instagram.com/empathy_jp/",
-    "youtube": "https://www.youtube.com/@empathy466",
-    "tiktok": "https://www.tiktok.com/@empathy2022"
-   },
-   "memberProfiles": [
-    {
-     "name": "ヤエ・リリス",
-     "nameKo": "야에 리리스",
-     "photo": "assets/teams/empathy-m1.webp",
-     "xUrl": "https://x.com/Yae_Lilith__"
-    },
-    {
-     "name": "火曜日のナギタロス",
-     "nameKo": "카요비노 나기타로스",
-     "photo": "assets/teams/empathy-m2.webp",
-     "xUrl": "https://x.com/atai_nagico"
-    },
-    {
-     "name": "愛須くるみ",
-     "nameKo": "아이스 쿠루미",
-     "photo": "assets/teams/empathy-m3.webp",
-     "xUrl": "https://x.com/_icekrm_"
-    },
-    {
-     "name": "望月しの",
-     "nameKo": "모치즈키 시노",
-     "photo": "assets/teams/empathy-m4.webp",
-     "xUrl": "https://x.com/mczk____"
-    }
-   ],
-   "membersKo": [
-    "야에 리리스",
-    "카요비노 나기타로스",
-    "아이스 쿠루미",
-    "모치즈키 시노"
    ]
   },
   {
@@ -86998,6 +86998,42 @@
    "evidence": ""
   },
   {
+   "name": "KAZALIN",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "idolwatch 이름 검색 'KAZALIN' → https://idolwatch.jp/group/748 · idolwatch 프로필 https://idolwatch.jp/group/748",
+   "photo": "assets/teams/kazalin.webp",
+   "bioJa": "KAZALINは東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "ツユクサアオイ"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/@kazalincomrized",
+    "x": "https://x.com/KAZALIN_JAPAN"
+   },
+   "memberProfiles": [
+    {
+     "name": "ツユクサアオイ",
+     "nameKo": "츠유쿠사아오이",
+     "photo": "assets/teams/kazalin-m1.webp",
+     "xUrl": "https://x.com/kazalin_aoi"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_KAZALIN_JAPAN.webp",
+   "membersKo": [
+    "츠유쿠사아오이"
+   ]
+  },
+  {
    "name": "KiDULT.",
    "gender": null,
    "category": "underground",
@@ -101411,42 +101447,6 @@
    },
    "photoSource": "Wikimedia Commons (File:Katseye at Wango Tango 2025 (cropped).jpg)",
    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Katseye_at_Wango_Tango_2025_(cropped).jpg"
-  },
-  {
-   "name": "KAZALIN",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "idolwatch 이름 검색 'KAZALIN' → https://idolwatch.jp/group/748 · idolwatch 프로필 https://idolwatch.jp/group/748",
-   "photo": "assets/teams/kazalin.webp",
-   "bioJa": "KAZALINは東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "ツユクサアオイ"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/@kazalincomrized",
-    "x": "https://x.com/KAZALIN_JAPAN"
-   },
-   "memberProfiles": [
-    {
-     "name": "ツユクサアオイ",
-     "nameKo": "츠유쿠사아오이",
-     "photo": "assets/teams/kazalin-m1.webp",
-     "xUrl": "https://x.com/kazalin_aoi"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_KAZALIN_JAPAN.webp",
-   "membersKo": [
-    "츠유쿠사아오이"
-   ]
   },
   {
    "name": "KIDBANG",
@@ -157564,6 +157564,46 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "사와다마리아이"
+  },
+  {
+   "name": "澪・モンスター",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "contacts.csv 정확 매칭(팀명 '澪・モンスター' → _norm_name '澪・モンスター')",
+   "photo": "assets/teams/miomonster.webp",
+   "bioJa": "澪・モンスターは埼玉県を拠点に活動するソロアイドル。",
+   "base": "埼玉",
+   "baseKo": "사이타마",
+   "members": [
+    "澪・モンスター"
+   ],
+   "links": {
+    "x": "https://x.com/Mio_monster",
+    "official": "https://leiwan.tokyo/profile_mio_monster",
+    "youtube": "https://www.youtube.com/@Miomonster3030",
+    "instagram": "https://www.instagram.com/m_monsterchan",
+    "tiktok": "https://www.tiktok.com/@new_leiwan"
+   },
+   "memberProfiles": [
+    {
+     "name": "澪・モンスター",
+     "nameKo": "미오·몬스타",
+     "photo": "assets/teams/miomonster-m1.webp",
+     "tiktokUrl": "https://www.tiktok.com/@miomonster"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_Mio_monster.webp",
+   "nameKo": "미오·몬스타",
+   "membersKo": [
+    "미오·몬스타"
+   ]
   },
   {
    "name": "澪奈ゆん",

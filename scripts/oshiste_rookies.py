@@ -33,6 +33,7 @@ import unicodedata
 from urllib.parse import quote
 
 import oshiste_landing as landing
+import oshiste_event_end
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JST = datetime.timezone(datetime.timedelta(hours=9))
@@ -511,7 +512,7 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         end = str(ev.get("end") or start)[:10]
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", start) or not re.match(r"^\d{4}-\d{2}-\d{2}$", end):
             continue
-        if end < today_iso:                      # 끝난 공연 제외
+        if oshiste_event_end.ended_before_day(ev, today):  # 끝난 공연 제외(실제 종료 시각 기준)
             continue
         if start > to_iso or end < from_iso:     # 이번 달~다음 달 밖 제외
             continue

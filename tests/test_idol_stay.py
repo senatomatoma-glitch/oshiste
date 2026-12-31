@@ -1919,11 +1919,16 @@ class EndedEventDropTests(unittest.TestCase):
         today_iso = avail["today"]
         planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         self.assertEqual(planner["count"], len(planner["events"]))
+        # 실제 종료 시각(자정 넘김 포함)이 오늘 이전이면 종료 — 12/31 18:00~27:30 공연은 1/1 03:30 까지 남는다
         for ev in planner["events"]:
-            self.assertGreaterEqual(ev["end"], today_iso, ev["id"])
-        # 오늘 진행 중(start <= today <= end)·오늘 끝나는(end == today) 공연은 그대로 남는다
-        self.assertTrue(any(ev["end"] == today_iso for ev in planner["events"]))
-        self.assertTrue(any(ev["start"] <= today_iso <= ev["end"] for ev in planner["events"]))
+            end_at = str(ev.get("endAt") or "")[:10]
+            eff_end = end_at or ev["end"]
+            self.assertGreaterEqual(eff_end, today_iso, ev["id"])
+        # 오늘 진행 중(자정 넘김 포함)·오늘 끝나는 공연은 그대로 남는다
+        self.assertTrue(any(str(ev.get("endAt") or "")[:10] == today_iso or ev["end"] == today_iso
+                            for ev in planner["events"]))
+        self.assertTrue(any(ev["start"] <= today_iso <= (str(ev.get("endAt") or "")[:10] or ev["end"])
+                            for ev in planner["events"]))
         # availability 도 같은 목록 · 종료(ended) 0건
         self.assertEqual(avail["summary"]["ended"], 0)
         self.assertEqual(len(avail["events"]), len(planner["events"]))
@@ -1935,7 +1940,9 @@ class EndedEventDropTests(unittest.TestCase):
         for tag in cards:
             m = re.search(r'data-end="([^"]*)"', tag)
             self.assertTrue(m, tag[:160])
-            self.assertGreaterEqual(m.group(1), today_iso, tag[:160])
+            am = re.search(r'data-end-at="([^"]*)"', tag)
+            eff_end = am.group(1)[:10] if am and am.group(1) else m.group(1)
+            self.assertGreaterEqual(eff_end, today_iso, tag[:160])
         for eid in ("oshi-andteam-20261201", "oshi-momorei-20261202", "chika-beyond-20261222"):
             self.assertNotIn('data-id="%s"' % eid, page)
 
@@ -2455,9 +2462,10 @@ class DuplicateEventDropTests(unittest.TestCase):
                 self.assertNotIn(i, ids, i)
         # ZIYOLA(록 밴드) 공연 자체는 chika 제외 — Requiem HARU. 공연은 혼합 공연 가능성이 있어 유지
         self.assertNotIn("auto-clubdrop-58428", ids)
-        # 12/30 단발 공연이라 자정 롤오버로 공개 일정에서 빠질 수 있다 — 그 날짜 단발 일정이 남아 있을 때만 존재를 확인한다.
-        # (12/30→12/31 걸친 공연은 롤오버 뒤에도 남으므로 날짜만으로 판단하지 않는다.)
+        # 12/30 단발 공연이라 자정 롤오버로 공개 일정에서 빠질 수 있다 — 남는 것은 자정을 넘긴 심야 공연뿐이다.
+        # (12/30→12/31 걸친 공연은 롤오버 뒤에도 남으므로 실제 종료일로 판단한다.)
         if any(str(e.get("start") or "")[:10] == "2026-12-30" and str(e.get("end") or e.get("start") or "")[:10] == "2026-12-30"
+               and str(e.get("endAt") or "")[:10] in ("", "2026-12-30")
                for e in doc["events"]):
             self.assertIn("auto-clubdrop-56344", ids)
         else:

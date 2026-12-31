@@ -1932,10 +1932,27 @@
     .cd-badge[hidden] { display: none; }
     .cd-badge.soon { background: #FFF4E5; color: #9A4A0B; border-color: #F6D3A7; }
     .cd-badge.live { background: var(--mint-soft); color: var(--mint-strong); border-color: #9DE8CC; }
-    html[data-lang="ja"] .time-chip, html[data-lang="ja"] .cd-badge { font-family: var(--font-display); font-weight: 700; }
+    /* OSHISTE_OVERNIGHT — 자정 넘김 공연 날짜 옆 실제 종료 칩('🌙 1/1 03:30 종료') */
+    .night-chip {
+      display: inline-block;
+      max-width: 100%;
+      min-width: 0;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #EEF0FF;
+      border: 1px solid #C9D0F7;
+      color: #3F4B9A;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    html[data-lang="ja"] .time-chip, html[data-lang="ja"] .cd-badge, html[data-lang="ja"] .night-chip { font-family: var(--font-display); font-weight: 700; }
     @media (max-width: 599.98px) {
       .meta-item.date-item { gap: 3px 6px; }
-      .time-chip, .cd-badge { font-size: 10.5px; padding: 1px 6px; }
+      .time-chip, .cd-badge, .night-chip { font-size: 10.5px; padding: 1px 6px; }
     }
     /* OSHISTE_CARD_SHARE — 작은 공유 시트(공유하기 · 링크 복사 · X 공유) + 토스트 */
     .share-scrim { position: fixed; inset: 0; background: rgba(58, 48, 61, 0.42); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
@@ -2365,6 +2382,7 @@
           el.dataset.t1 = r[10];
           el.dataset.month = String(r[7] || "").slice(0, 7);
           el.dataset.search = r[11];
+          el.dataset.endAt = r[13] || "";
           el.dataset.idx = String(i);
           el.hidden = true;
           cards.push(el);
@@ -2643,6 +2661,8 @@
     const ICS_EXT = ".i" + "cs";
     const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
     const DAY_MS = 24 * 60 * 60 * 1000;
+    const CD_HOUR_MS = 60 * 60 * 1000;
+    const CD_WINDOW_MS = 72 * CD_HOUR_MS;
 
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -2698,7 +2718,10 @@
       for (let i = cards.length - 1; i >= 0; i--) {
         const card = cards[i];
         const r = cardDateRange(card);
-        if (!r[1] || r[1] >= todayStr) continue;
+        if (!r[1]) continue;
+        // 자정 넘김 공연은 '종료일'이 아니라 실제 종료일(data-end-at / t0·t1 규칙)이 오늘(JST) 이전일 때만 뺀다.
+        const endDay = cardEffectiveEndDate(card) || r[1];
+        if (endDay >= todayStr) continue;
         card.hidden = true;
         if (card.parentNode && typeof card.parentNode.removeChild === "function") {
           card.parentNode.removeChild(card);
@@ -2731,7 +2754,7 @@
         const badge = card.querySelector ? card.querySelector(".dday") : null;
         if (!badge) return;
         const r = cardDateRange(card);
-        const info = liveDdayLabel(r[0], r[1], todayStr, ja);
+        const info = liveDdayLabel(r[0], cardEffectiveEndDate(card) || r[1], todayStr, ja);
         if (!info) return;
         badge.textContent = info.text;
         if (badge.classList) {
@@ -2765,8 +2788,6 @@
     // OSHISTE_LIVE_COUNTDOWN — 카드의 시작 시각(data-t0, HH:MM · JST)까지 남은 시간 배지.
     //  · 기준 시각은 항상 Asia/Tokyo(+09:00). data-t0 가 없는 카드는 추정하지 않고 아무것도 띄우지 않는다.
     //  · 시작 전 72시간(3일) 이내 → 카운트다운 / 시작 시각이 지나고 끝나기 전 → 진행 중 / 그 밖 → 숨김.
-    const CD_HOUR_MS = 60 * 60 * 1000;
-    const CD_WINDOW_MS = 72 * CD_HOUR_MS;
 
     function jstClockMs(dayStr, clockStr) {
       const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dayStr || "").trim());
@@ -2778,23 +2799,90 @@
       return Date.UTC(parseInt(dm[1], 10), parseInt(dm[2], 10) - 1, parseInt(dm[3], 10), h, mi, 0) - JST_OFFSET_MS;
     }
 
-    // 진행 중(🎵) 판정의 종료 시각(ms) — 데이터에 직접 적힌 종료 시각(t1)이 있으면 그것,
-    // 없으면 시작+2시간(당일 23:59 상한). 여러 날 공연은 마지막 날 23:59까지. 시작 시각이 없으면 null.
-    function liveEndMs(startDay, endDay, t0, t1) {
-      const clock = String(t0 || "").trim();
-      const startMs = jstClockMs(startDay, clock);
-      if (startMs == null) return null;
-      const day = String(endDay || "").trim() || startDay;
-      const verifiedEnd = t1 ? jstClockMs(startDay, t1) : null;
-      if (day > startDay) {
-        // 여러 날 공연: 마지막 날 23:59까지 진행 중
-        const last = jstClockMs(day, "23:59");
+    function clockRawHour(clockStr) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(clockStr || "").trim());
+      return m ? parseInt(m[1], 10) : NaN;
+    }
+    function clockLocalHour(ms) {
+      return Math.floor((((ms + JST_OFFSET_MS) % DAY_MS) + DAY_MS) % DAY_MS / CD_HOUR_MS);
+    }
+
+    // OSHISTE_OVERNIGHT — 공연의 실제 종료 시각(ms, JST). 서버 scripts/oshiste_event_end.py 와 같은 규칙.
+    //  · 여러 날 공연: 마지막 날 23:59:59
+    //  · 명시된 종료 시각(t1): '27:30'·'24:30' 같은 24시+ 표기 → 다음 날 새벽 / 시작보다 이른 값은 자정 넘김 롤오버
+    //  · 종료 시각 미정: 심야·새벽 시작(22시 이후·24시+ 표기·새벽) → 시작+3시간 / 그 밖 → 시작+2시간(당일 23:59 상한)
+    function eventEndMs(startDay, endDay, t0, t1) {
+      const s = String(startDay || "").trim();
+      const e = String(endDay || "").trim() || s;
+      if (!s) return null;
+      if (e > s) {
+        const last = jstClockMs(e, "23:59");
         return last == null ? null : last + 59000;
       }
-      if (verifiedEnd != null && verifiedEnd > startMs) return verifiedEnd;   // 데이터에 직접 적힌 종료 시각(t1)
-      // 종료 시각 미정 — 시작 후 2시간, 단 당일 23:59를 넘기지 않는다
-      const dayEnd = jstClockMs(startDay, "23:59");
+      const t0c = String(t0 || "").trim();
+      const t1c = String(t1 || "").trim();
+      const startMs = t0c ? jstClockMs(s, t0c) : null;
+      if (t1c) {
+        const endMs = jstClockMs(s, t1c);
+        if (endMs != null) {
+          const rawEndH = clockRawHour(t1c);
+          if (rawEndH >= 24) return endMs;              // '27:30' = 다음 날 03:30
+          if (startMs != null) {
+            if (endMs > startMs) return endMs;
+            // 자정 넘김 롤오버('START 23:00 / CLOSE 00:30' · 'START 26:20 / CLOSE 03:30')
+            const startH = clockLocalHour(startMs);
+            const rawStartH = clockRawHour(t0c);
+            if (endMs + DAY_MS > startMs && (rawEndH < 6 || startH >= 18 || rawStartH >= 24)) return endMs + DAY_MS;
+            // 낮 공연의 모순된 종료 시각 — 기본 규칙으로
+          } else {
+            return endMs;
+          }
+        }
+      }
+      if (startMs == null) {
+        const dayEnd0 = jstClockMs(s, "23:59");
+        return dayEnd0 == null ? null : dayEnd0 + 59000;
+      }
+      const startH = clockLocalHour(startMs);
+      const rawStartH = clockRawHour(t0c);
+      if (rawStartH >= 22 || startH >= 22 || startH < 6) return startMs + 3 * CD_HOUR_MS;   // 심야·새벽 시작 안전 종료
+      const dayEnd = jstClockMs(s, "23:59");
       return dayEnd == null ? startMs + 2 * CD_HOUR_MS : Math.min(startMs + 2 * CD_HOUR_MS, dayEnd + 59000);
+    }
+
+    // 진행 중(🎵) 판정의 종료 시각(ms) — eventEndMs 와 같은 규칙(기존 함수명 유지).
+    function liveEndMs(startDay, endDay, t0, t1) {
+      if (!String(t0 || "").trim()) return null;
+      return eventEndMs(startDay, endDay, t0, t1);
+    }
+
+    // 카드의 실제 종료 시각(ms) — 서버가 박은 data-end-at(ISO, JST) 우선, 없으면 data-t0·t1 로 계산.
+    function cardEffectiveEndMs(card) {
+      const ds = (card && card.dataset) || {};
+      if (ds.endAt) {
+        const at = Date.parse(ds.endAt);
+        if (!isNaN(at)) return at;
+      }
+      const start = String(ds.start || ds.date || "").trim();
+      if (!start) return null;
+      const end = String(ds.end || ds.endDate || start).trim() || start;
+      return eventEndMs(start, end, ds.t0 || "", ds.t1 || "");
+    }
+    function cardEffectiveEndDate(card) {
+      const ms = cardEffectiveEndMs(card);
+      return ms == null ? "" : jstDateStr(ms, 0);
+    }
+    // 자정 넘김 진행 중: 어제 시작했지만 실제 종료 시각이 아직 안 지나 오늘로 이어지는 공연
+    function cardSpansToday(card, nowMs) {
+      const ds = (card && card.dataset) || {};
+      const s = String(ds.start || ds.date || "").trim();
+      if (!s) return false;
+      const now = nowMs == null ? Date.now() : nowMs;
+      const t = jstToday(now);
+      if (s >= t) return false;
+      const endMs = cardEffectiveEndMs(card);
+      if (endMs == null) return false;
+      return t <= jstDateStr(endMs, 0) && now <= endMs;
     }
 
     function liveCountdownLabel(startStr, endStr, t0, t1, nowMs, ja) {
@@ -2829,18 +2917,11 @@
       return null;
     }
 
-    // OSHISTE_DROP_ENDED_TODAY — 오늘(JST) 단발 공연 중 시작 시각(data-t0)이 있고
-    // 종료 시각(liveEndMs: 데이터의 t1 또는 시작+2시간, 당일 23:59 상한)이 지난 카드는 목록·건수에서 뺀다.
-    //  · 🎵 진행 중(개최 중) 카드는 endMs 전이라 유지 · data-t0 없는 카드는 추정하지 않는다 · 여러 날 공연은 유지.
+    // OSHISTE_DROP_ENDED_TODAY — 실제 종료 시각(cardEffectiveEndMs: data-end-at 또는 t1·심야 안전 종료)이
+    // 지난 카드는 목록·건수에서 뺀다. 자정 넘김 공연(12/31 18:00~27:30 등)도 실제 종료 시각까지 유지된다.
+    //  · 🎵 진행 중(개최 중) 카드는 endMs 전이라 유지 · data-t0 없는 카드는 그날 23:59:59 까지 · 여러 날 공연은 마지막 날까지.
     function endedTodayCardMs(card, nowMs) {
-      const ds = (card && card.dataset) || {};
-      const start = String(ds.start || ds.date || "").trim();
-      const end = String(ds.end || ds.endDate || start).trim() || start;
-      if (!start || start !== end) return null;              // 여러 날 공연은 유지
-      if (start !== jstToday(nowMs)) return null;             // 오늘 단발 공연만
-      const t0 = String(ds.t0 || "").trim();
-      if (!t0) return null;                                   // 시작 시각이 없으면 추정하지 않는다
-      return liveEndMs(start, end, t0, ds.t1 || "");
+      return cardEffectiveEndMs(card);
     }
 
     function dropEndedTodayCards(nowMs) {
@@ -3226,6 +3307,32 @@
       return card.dataset.cat === value;
     }
 
+    // OSHISTE_OVERNIGHT_MONTH — 자정 넘김 단발 공연(예: 12/31 18:00~1/1 03:30)은 실제 종료일이 속한 달(1월) 탭에도 넣는다.
+    //  다일 공연은 기존처럼 시작 월에만(동작 변화 없음).
+    function cardMonthMatches(card, ym) {
+      if ((card.dataset.month || "") === ym) return true;
+      const ds = card.dataset || {};
+      const s = String(ds.start || ds.date || "").trim();
+      const e = String(ds.end || ds.endDate || s).trim() || s;
+      if (!s || e !== s) return false;
+      const endMs = cardEffectiveEndMs(card);
+      return endMs != null && jstDateStr(endMs, 0).slice(0, 7) === ym;
+    }
+    function cardMonthKeys(card) {
+      const out = [];
+      const m = (card.dataset && card.dataset.month) || "";
+      if (m) out.push(m);
+      const ds = (card && card.dataset) || {};
+      const s = String(ds.start || ds.date || "").trim();
+      const e = String(ds.end || ds.endDate || s).trim() || s;
+      if (s && e === s) {
+        const endMs = cardEffectiveEndMs(card);
+        const m2 = endMs == null ? "" : jstDateStr(endMs, 0).slice(0, 7);
+        if (m2 && out.indexOf(m2) < 0) out.push(m2);
+      }
+      return out;
+    }
+
     // 현재 필터(월 선택은 제외)에 맞는 카드인지 판정 — 월별 탭 건수 실시간 계산과 카드 숨김에 공용.
     function cardMatchesFilters(card, ignoreMonth) {
       // ?event=<id> 공유 링크로 들어온 순간엔 그 공연 카드 1장만 보여 준다. (월별 탭 건수 계산 ignoreMonth=true 는 평소대로)
@@ -3240,10 +3347,12 @@
       if (activeRegion !== "all" && card.dataset.region !== activeRegion) return false;
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
-      if (!ignoreMonth && activeMonth && (card.dataset.month || "") !== activeMonth) return false;
+      if (!ignoreMonth && activeMonth && !cardMonthMatches(card, activeMonth)) return false;
       if (!matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
-      if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
+      // 자정 넘김 진행 중 공연은 '오늘' 필터에서도 유지
+      if (activeQuick === "today" && cardSpansToday(card, Date.now())) { /* keep */ }
+      else if (!quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
       return true;
     }
 
@@ -3251,9 +3360,7 @@
       const counts = {};
       cards.forEach(card => {
         if (!cardMatchesFilters(card, true)) return;
-        const ym = card.dataset.month || "";
-        if (!ym) return;
-        counts[ym] = (counts[ym] || 0) + 1;
+        cardMonthKeys(card).forEach(ym => { if (ym) counts[ym] = (counts[ym] || 0) + 1; });
       });
       return counts;
     }
@@ -3264,7 +3371,7 @@
       const counts = monthCounts();
       const allCount = cards.filter(card => cardMatchesFilters(card, true)).length;
       const monthSet = {};
-      cards.forEach(card => { const ym = card.dataset.month || ""; if (ym) monthSet[ym] = 1; });
+      cards.forEach(card => { cardMonthKeys(card).forEach(ym => { if (ym) monthSet[ym] = 1; }); });
       const months = Object.keys(monthSet).sort();
       if (activeMonth && months.length && months.indexOf(activeMonth) < 0) activeMonth = months[0];
       el.innerHTML = "";
@@ -3330,10 +3437,11 @@
       if (kind !== "region" && activeRegion !== "all" && card.dataset.region !== activeRegion) return false;
       if (!includeAuto && card.dataset.auto === "1") return false;
       if (!includeUser && card.dataset.user === "1") return false;
-      if (activeMonth && (card.dataset.month || "") !== activeMonth) return false;
+      if (activeMonth && !cardMonthMatches(card, activeMonth)) return false;
       if (kind !== "format" && !matchFilterSet(card.dataset.format, activeFormats)) return false;
       if (searchTerm && !card.dataset.search.includes(searchTerm)) return false;
-      if (kind !== "quick" && !quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
+      if (kind !== "quick" && !(activeQuick === "today" && cardSpansToday(card, Date.now()))
+          && !quickMatches(card.dataset.start, card.dataset.end, activeQuick, Date.now())) return false;
       if (kind === "cat") {
         if (!catMatches(card, value)) return false;
       } else if (kind === "region") {
@@ -3341,7 +3449,8 @@
       } else if (kind === "format") {
         if (!matchFilterSet(card.dataset.format, new Set([value]))) return false;
       } else if (kind === "quick") {
-        if (!quickMatches(card.dataset.start, card.dataset.end, value, Date.now())) return false;
+        if (!(value === "today" && cardSpansToday(card, Date.now()))
+            && !quickMatches(card.dataset.start, card.dataset.end, value, Date.now())) return false;
       }
       return true;
     }
@@ -3952,7 +4061,8 @@
       cardList.forEach(card => {
         const r = cardDateRange(card);
         const s = r[0] || "";
-        const e = r[1] || s;
+        // 자정 넘김 공연은 실제 종료일까지 달력에 찍는다(12/31 18:00~1/1 03:30 → 12/31·1/1 두 칸)
+        const e = cardEffectiveEndDate(card) || r[1] || s;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return;
         const a = Date.parse(s + "T00:00:00Z");
         if (isNaN(a)) return;
@@ -4137,7 +4247,7 @@
         const hit = cards.find(c => {
           if (c.hidden) return false;
           const r = cardDateRange(c);
-          return r[0] <= day && day <= (r[1] || r[0]);
+          return r[0] <= day && day <= (cardEffectiveEndDate(c) || r[1] || r[0]);
         });
         if (hit && typeof hit.scrollIntoView === "function") {
           try { hit.scrollIntoView({ behavior: "smooth", block: "center" }); }

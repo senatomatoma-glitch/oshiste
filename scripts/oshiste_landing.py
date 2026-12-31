@@ -16,6 +16,8 @@ import json
 import os
 import re
 
+import oshiste_event_end
+
 BASE_URL = "https://oshiste.com/"
 WEBSITE_ID = BASE_URL + "idol-stay.html#website"
 SITE_DESC = ("오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 "
@@ -939,7 +941,9 @@ def _overlaps(ev: dict, day: datetime.date) -> bool:
     e = _date(ev.get("end") or ev.get("start"))
     if not s or not e:
         return False
-    return s <= day <= e
+    # 자정 넘김 공연(예: 12/31 22:00~27:30)은 실제 종료일(1/1)까지 오늘 일정에 포함한다.
+    eff = oshiste_event_end.effective_end_date(ev) or e
+    return s <= day <= eff
 
 
 def _sort_key(ev: dict):
@@ -987,8 +991,12 @@ def _mini_section(sec_id: str, title_ko: str, title_ja: str, events: list, empty
 
 def _upcoming_html(events: list, today: datetime.date, title_ko: str, title_ja: str, guide_slug) -> str:
     today_iso = today.isoformat()
+    def _eff_end_iso(ev):
+        d = oshiste_event_end.effective_end_date(ev)
+        return d.isoformat() if d else str(ev.get("end") or ev.get("start") or "")
+
     ongoing = [e for e in events
-               if str(e.get("start") or "") < today_iso <= str(e.get("end") or e.get("start") or "")]
+               if str(e.get("start") or "") < today_iso <= _eff_end_iso(e)]
     starting = [e for e in events if str(e.get("start") or "") >= today_iso]
     head = (
         '<div class="sec-head">'
@@ -1355,7 +1363,10 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
 # --------------------------------------------------------------------------- 진입점
 
 def filter_events(events: list, page: dict, today: datetime.date) -> list:
-    today_iso = today.isoformat()
+    """페이지별 이벤트 목록 — 실제 종료일(자정 넘김 포함)이 today 이전인 공연만 뺸다.
+
+    랜딩은 날짜 단위 페이지라 시각 단위 종료는 쓰지 않는다(같은 날 낮에 끝난 공연도 '오늘'에 남는 기존 방식과 같음).
+    """
     matcher = page["match"]
     out = []
     for ev in events or []:
@@ -1364,7 +1375,7 @@ def filter_events(events: list, page: dict, today: datetime.date) -> list:
         if not matcher(ev):
             continue
         end = str(ev.get("end") or ev.get("start") or "")
-        if not end or end < today_iso:
+        if not end or oshiste_event_end.ended_before_day(ev, today):
             continue
         out.append(ev)
     return sorted(out, key=_sort_key)

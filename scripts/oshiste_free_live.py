@@ -28,6 +28,7 @@ import re
 import sys
 
 import oshiste_event_patches
+import oshiste_event_end
 import oshiste_landing as landing
 import oshiste_rookies as rookies
 from idol_ja_ko import ja_to_ko
@@ -422,7 +423,7 @@ def collect(planner_events, raw_index: dict, today: datetime.date):
         end = str(ev.get("end") or start)
         if not start:
             continue
-        if end < today.isoformat():  # 종료된 공연 제외
+        if oshiste_event_end.ended_before_day(ev, today):  # 종료된 공연 제외(실제 종료 시각 기준)
             continue
         raw_ev = raw_index.get(eid) or {}
         title_ko, title_ja = _display_title(ev)

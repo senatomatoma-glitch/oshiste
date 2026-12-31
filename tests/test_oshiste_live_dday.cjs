@@ -216,7 +216,7 @@ test('생성 페이지: 실시간 D-Day 스크립트 포함 + 종료(종료일 <
   assert.ok(TPL.includes('function dropEndedCards(todayStr)'));
   assert.ok(PAGE.includes('function refreshDday'));
   assert.ok(PAGE.includes('function dropEndedCards(todayStr)'));
-  // 빌드 시점의 today(JST) 기준으로 종료일이 지난 카드는 생성 페이지에 한 장도 없다
+  // 빌드 시점의 today(JST) 기준으로 **실제 종료일**(data-end-at — 자정 넘김 포함)이 지난 카드는 생성 페이지에 한 장도 없다
   const avail = JSON.parse(read('data/idol_availability.json'));
   const todayIso = avail.today;
   const arts = PAGE.match(/<article[^>]*class="ticket[^"]*"[^>]*>/g) || [];
@@ -225,6 +225,8 @@ test('생성 페이지: 실시간 D-Day 스크립트 포함 + 종료(종료일 <
     const em = tag.match(/data-end(?:-date)?="([^"]*)"/);
     const sm = tag.match(/data-(?:start|date)="([^"]*)"/);
     const end = (em && em[1]) || (sm && sm[1]) || '';
-    assert.ok(end >= todayIso, [end, todayIso, tag.slice(0, 160)]);
+    const am = tag.match(/data-end-at="([^"]*)"/);
+    const effEnd = (am && am[1]) ? am[1].slice(0, 10) : end;  // data-end-at(ISO, JST) 우선 — 자정 넘김 공연 유지
+    assert.ok(effEnd >= todayIso, [effEnd, end, todayIso, tag.slice(0, 160)]);
   }
 });
