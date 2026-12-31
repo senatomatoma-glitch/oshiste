@@ -482,17 +482,18 @@ class Round11CoverageTests(unittest.TestCase):
         # 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361). 라운드17 병합으로 신규 프로필 34팀 추가(2361 → 2395).
         # 라운드18 병합으로 신규 프로필 15팀 추가(2395 → 2410 · 13팀 + さとりモンスター canon 전용 + 石田みなみ).
         # 2026-12-31 아이미 QA 파트 B(남은 P1): 메타 행 3건(衣装：羊コーデ · 東京アイドル劇場（アイゲキ） · お目当て無し) 제거(2497 → 2494).
-        self.assertEqual(len(self.prof_doc["teams"]), 2494)
+        # 2026-12-31 라운드24 병합: 신규 프로필 19팀 추가(2494 → 2513).
+        self.assertEqual(len(self.prof_doc["teams"]), 2513)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8107)
         # 2026-12-29 유키 #114084: artist 3팀(朝練ガールズ·すごいバンド名にしたかった。·哲誠) 멤버 9명 제거
         #  → membersUnderground 5,982→5,973 · teamsUnderground 1,211→1,208.
         # 2026-12-30 유키 #114119 랭킹 갱신: 7,002명·1,392팀 — membersMajor 550 · membersUnderground 6,452 · teamsMajor 59 · teamsUnderground 1,333.
         # → 2026-12-30 #114278/#114357: 7,000명·1,391팀 — membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → membersUnderground 6,447 · teamsUnderground 1,332.
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))

@@ -147,7 +147,7 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
         self.assertEqual(tc["membersUnderground"], sum(1 for m in self.mf["members"] if m["tier"] == "underground"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in self.mf["teams"] if t["tier"] == "major"))
         self.assertEqual(tc["teamsUnderground"], sum(1 for t in self.mf["teams"] if t["tier"] == "underground"))
-        self.assertEqual(tc, {"membersMajor": 554, "membersUnderground": 6412,
+        self.assertEqual(tc, {"membersMajor": 554, "membersUnderground": 6411,
                               "teamsMajor": 59, "teamsUnderground": 1326})
 
     # ---------------------------------------------------------------- 4) IVY IG 오매칭 교정

@@ -783,6 +783,23 @@ TEAM_ALIASES.update({
     "燈舞りん": "まりなす",
     "鈴鳴すばる": "まりなす",
 })
+# 2026-12-31 라운드24 스캔 — 별칭 high 8건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · 大空紅鈴 · 一之瀬あむ · 結城愛美莉 → DA・BAMBI — 프로필 members 포함 · アビライズ新年パーティー2027(五反田Gスクエア 2027-01-03) 라인업 멤버 개인명+그룹명 병기.
+#  · 髙橋恋 · 朝里悠姫 → ツボミシンフォニー — 프로필 members 포함(朝里悠姫는 Cronne* 멤버 · 크로코다일 성우 프로필 · tsubomi-symphony.com · X @asari_yuuhi) · TSUBOMI Symphony 라인업.
+#  · 月見夜零 → 漆黒ノ協奏曲 — X @rei_concerto 「漆黒ノ協奏曲 ホワイト担当」 · TIGET 549877 『漆黒ノ協奏曲月見夜零生誕祭』 · ゲンバイキタイ(現役 3인: オトギノマオイ·月見夜零·真白ユキミ).
+#  · 絵恋ちゃんと楽器 → 絵恋ちゃん — ja.wikipedia 「絵恋ちゃん」別名義 絵恋ちゃんと楽器(バンド編成時).
+#  · 出演：LILY&YU → LILY&YU — 라인업 표기 「出演：LILY&YU」 접두 「出演：」 가 붙은 같은 팀(프로필 LILY&YU 존재).
+#  보호 재확인: 8건 모두 성인/공식 생년 공개 · 초등학생 이하 근거 없음 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "大空紅鈴": "DA・BAMBI",
+    "一之瀬あむ": "DA・BAMBI",
+    "結城愛美莉": "DA・BAMBI",
+    "髙橋恋": "ツボミシンフォニー",
+    "朝里悠姫": "ツボミシンフォニー",
+    "月見夜零": "漆黒ノ協奏曲",
+    "絵恋ちゃんと楽器": "絵恋ちゃん",
+    "出演：LILY&YU": "LILY&YU",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6456,6 +6473,29 @@ ROUND23_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND23_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND23_NON_IDOL_ARTIST})
+# 2026-12-31 라운드24 스캔 — 비아이돌 high 63팀 → artist(전원 blank · 분모만 −63 · 라운드23 medium 재검증 3 포함).
+#  ① Hype Like it! (幕張メッセ 2027-01-23/24 · 공식 xhl-music.com/feature/hypelikeit · BARKS 2026-11-06 · TicketDive hypelikeit) — 록 페스 HOPE STAGE 아티스트 10(전원 밴드/뮤지션):
+#     フレデリック · DURDN · Laura day romance · TENSAIBAND BEYOND · TENDOUJI · SPARK!!SOUND!!SHOW!! · Wienners · DENIMS · 古舘佑太郎(BAND SET) · LITE.
+#  ② NORI & UCHINO 生誕祭 (新大久保EARTHDOM 2027-01-09 · 공식 earthdom05.webnode.jp · TIGET 537321) — 하드코어/록 라이브하우스 기획 10(전원 밴드·뮤지션·DJ·폴댄스 퍼포먼스):
+#     TOKYO YANKEES · 東京弥無危異寿(TOKYO YANKEES 별표기 · ja.wikipedia) · WORMS'MEAT · CatsWylde · 新宿心音会板谷祐(板谷祐 TUSK ITAYA) · SLEEPERS · CODE NUMBER 69 · BRICK AND BURNER · サキュバスウインク(ポールダンス) · DJ DECATin a.k.a コバン(from 亜無亜危異).
+#  ③ shibuya gee-ge. 12/31 「今年一年お世話になりました」(TIGET 539288 · 공식 gee-ge.net) — 싱어송라이터 21(전원 공식 사이트/프로필·ja.wikipedia 확인):
+#     亜ノあこ · みつば · 梨奈 · 野崎藍 · tami · RIKA · 杏珠 · 結芽乃 · 朱里乃 · 橋村姫 · mibuki · 深水彩穂 · 純麗 · 野坂ひかり · 犬塚ヒカリ · sanoha · 綴摛なな · 鈴木友里絵 · KANA · 相澤香純。 · 谷利沙紀.
+#  ④ 梅田BANGBOO「開運!50ARTIST 1TUNE」(2027-01-06 · 공식 bangboo.jp ACT 리스트) — 싱어/뮤지션 5: 294(つくし) · 星愛 · 文章乞食 · きらりすず · あいみん。(In fifty).
+#  ⑤ 기타 단건 14: 夏代めぐみ · 音瀬のあ(성우 크로코다일) · 小玉ひかり(SSW) · 山口澄晴(2018-01-22생 자역 배우) · 黒岩紘翔(2016-03-12생 자역 배우 — 테아토르아카데미 · 무대 캐스트) ·
+#     長谷部たまき(배우) · あおぽん(성우) · 石原祐太(SSW·드러머) · 進撃のあわけ(비주얼계 밴드) · Alpha999(록 밴드) · LUNAR(싱어) · K(DJ) · ゆりざべす(싱어) · ろる(아이돌계 SSW).
+#  ⑥ 라운드23 medium 재검증 3: PERO(PAPPY LOVE)(뮤직 유닛) · イララモモイ(만화가) · 朝日音葉(배우 WESSAP).
+#  공식 상세·티켓 페이지 확인 · 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 없음(테스트 확인) ·
+#  전원 blank(미커버) → artist 전환 시 분모만 −63 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND24SCAN_NON_IDOL_ARTIST = (
+    "フレデリック", "DURDN", "Laura day romance", "TENSAIBAND BEYOND", "TENDOUJI", "SPARK!!SOUND!!SHOW!!", "Wienners", "DENIMS",
+    "古舘佑太郎(BAND SET)", "LITE", "TOKYO YANKEES", "東京弥無危異寿", "WORMS'MEAT", "CatsWylde", "新宿心音会板谷祐", "SLEEPERS", "CODE NUMBER 69",
+    "BRICK AND BURNER", "サキュバスウインク(ポールダンス)", "DJ DECATin a.k.a コバン(from 亜無亜危異)", "亜ノあこ", "みつば", "梨奈", "野崎藍", "tami", "RIKA",
+    "杏珠", "結芽乃", "朱里乃", "橋村姫", "mibuki", "深水彩穂", "純麗", "野坂ひかり", "犬塚ヒカリ", "sanoha", "綴摛なな", "鈴木友里絵", "KANA", "相澤香純。", "谷利沙紀",
+    "294(つくし)", "星愛", "文章乞食", "きらりすず", "あいみん。(In fifty)", "夏代めぐみ", "音瀬のあ", "小玉ひかり", "山口澄晴", "黒岩紘翔", "長谷部たまき", "あおぽん", "石原祐太",
+    "進撃のあわけ", "Alpha999", "LUNAR", "K", "ゆりざべす", "ろる", "PERO(PAPPY LOVE)", "イララモモイ", "朝日音葉",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND24SCAN_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND24SCAN_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -6835,6 +6875,15 @@ ROUND24_NON_TEAM_JUNK = frozenset({
     "お目当て無し",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND24_NON_TEAM_JUNK
+# 2026-12-31 라운드24 스캔 — 정크 safeRemove 2건(출연 슬롯 자리표시자·「ゲスト：」 메타 행).
+#  · ハイプラ AUDITION ACT = Hype Like it! 공식 사이트의 登壇 슬롯 자리표시자(실제 출연자는 caico（ハイプラ AUDITION ACT）·Still Crying（ハイプラ AUDITION ACT）로 표기) — 팀 이름이 아니다.
+#  · ゲスト：望まひろ・ネムレス・SUPERSTARJULIE = LILY&YOU〜まひろちゃんを囲む会〜(WAXX 2027-01-09) 라인업의 「ゲスト：」 접두 + 여러 게스트를 「・」로 묶은 메타 행.
+#  팀 DB·출연진(lineup) 칩에서만 뺀다 — 공연 이벤트 자체는 유지한다.
+ROUND24SCAN_NON_TEAM_JUNK = frozenset({
+    "ハイプラ AUDITION ACT",
+    "ゲスト：望まひろ・ネムレス・SUPERSTARJULIE",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND24SCAN_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.

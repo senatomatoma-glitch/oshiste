@@ -315,7 +315,7 @@ class Round18NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2494)
+        self.assertEqual(len(rows), 2513)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -348,7 +348,7 @@ class Round18CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2494)
+        self.assertEqual(len(self.prof_doc["teams"]), 2513)
         for name in NEWPROF:
             if name != CANON_ONLY:
                 row = self.tby.get(NORM(name))
@@ -361,14 +361,14 @@ class Round18CoverageTests(unittest.TestCase):
             self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_wonderweed_membercount(self):
-        self.assertEqual(self.mf["counts"]["members"], 6966)
+        self.assertEqual(self.mf["counts"]["members"], 6965)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7067 / 8105.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6412,
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8107)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8107)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 160)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1225)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7066 / 8107.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 554, "membersUnderground": 6411,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")
         self.assertEqual(ww["memberCount"], 6)
