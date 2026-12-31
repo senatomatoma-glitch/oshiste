@@ -554,6 +554,18 @@ html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-wei
 .sns-plat.on b { color: var(--ink); }
 .sns-plat.off { opacity: 0.36; }
 .sns-plat.uncollected.off { opacity: 0.3; }
+/* 2026-12-31 #119238 — 꺼진(비선택) 플랫폼은 흐림 + 회색 톤 + 「합계 제외 / 合計外」 태그로 한눈에.
+   멤버 랭킹·그룹 랭킹 공통(snsPlatHtml 하나가 이 마크업을 만든다). 값과 태그는 한 덩어리로 묶어 줄바꿈으로 떨어지지 않게 한다. */
+.sns-plat.off { filter: grayscale(1); color: #9C9096; }
+.sns-plat.off b { color: #9C9096; }
+.sns-plat-unit { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; min-width: 0; }
+.sns-off-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 15px; padding: 0 5px; border-radius: 999px;
+  border: 1px solid #D8C9CF; background: #F4F0F2; color: #8A7F85;
+  font-family: var(--font-body); font-size: 9px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+html[data-lang="ja"] .sns-off-tag { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 
 /* ---------- 🌐 SNS 합계 플랫폼 멀티 토글 칩 (2026-12-30 #117315~#117365) ----------
    기본은 X만 ON — 누른 플랫폼만 더해 합계·순위를 실시간 재계산. 390px 4칩 한 줄. */

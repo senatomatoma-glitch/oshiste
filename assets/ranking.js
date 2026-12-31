@@ -110,6 +110,7 @@
       snsEmpty: "아직 SNS 합계를 낼 수 있는 팀이 없어요.",
       snsTotalAria: function (txt) { return "SNS 합계 " + txt; },
       snsUncollected: "미수집",
+      snsExcluded: "합계 제외",
       snsBadgeTitle: function (badge) { return "합계에 들어간 SNS: " + badge; },
       snsResetAll: "4개 모두 더하기",
       snsResetXOnly: "X만 보기",
@@ -191,6 +192,7 @@
       snsEmpty: "まだSNS合計を出せるチームがいません。",
       snsTotalAria: function (txt) { return "SNS合計 " + txt; },
       snsUncollected: "未収集",
+      snsExcluded: "合計外",
       snsBadgeTitle: function (badge) { return "合計に含まれたSNS: " + badge; },
       snsResetAll: "4つ全部オン",
       snsResetXOnly: "Xだけ表示",
@@ -1306,17 +1308,32 @@
     { key: "instagram", label: "Instagram", field: "instagram" },
     { key: "tiktok", label: "TikTok", field: "tiktok" }
   ];
+  /* 플랫폼 값 1개 표시 — 그룹 랭킹(snsMetaHtml)·멤버 랭킹(memberSnsMetaHtml) 공통 규칙 (2026-12-31 #119238).
+   *  - 켜진 플랫폼: `.sns-plat.on` — 진하게, 합계에 들어간다.
+   *  - 꺼진 플랫폼(값 있음): `.sns-plat.off` 흐림 + 회색 톤 + 작은 `合計外 / 합계 제외` 태그 — 합계에 안 들어감을 한눈에.
+   *  - 꺼진 플랫폼(미수집): `.sns-plat.off.uncollected` + `未収集` — 이미 합계 밖 표기라 태그는 생략.
+   *  꺼진 플랫폼은 값과 태그가 다른 줄로 떨어지지 않게 `.sns-plat-unit` 으로 묶는다. 개별 이름 하드코딩 없음. */
+  function snsPlatHtml(p, v, on, T) {
+    var cls = "sns-plat " + (on ? "on" : "off");
+    var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
+    var title = esc(p.label + " " + (v !== null ? exactNumber(v) : T.snsUncollected));
+    var inner;
+    if (v !== null) {
+      inner = '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
+    } else {
+      inner = '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+    }
+    if (on) return inner;
+    var tag = (v !== null)
+      ? '<span class="sns-off-tag" data-sns-off="' + p.key + '">' + esc(T.snsExcluded) + "</span>"
+      : "";
+    return '<span class="sns-plat-unit off" data-plat="' + p.key + '">' + inner + tag + "</span>";
+  }
   function snsMetaHtml(t) {
     var T = tr();
     return SNS_PLAT_META.map(function (p) {
       var v = t ? snsPlatValue(t, p.field || p.key) : null;
-      var on = !!state.snsSel[p.key];
-      var cls = "sns-plat " + (on ? "on" : "off");
-      var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
-      if (v !== null) {
-        return '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + exactNumber(v)) + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
-      }
-      return '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + T.snsUncollected) + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+      return snsPlatHtml(p, v, !!state.snsSel[p.key], T);
     }).join("");
   }
   function snsBadgeHtml(t) {
@@ -1666,13 +1683,7 @@
     var T = tr();
     return SNS_PLAT_META.filter(function (p) { return MEMBER_SNS_PLAT_KEYS.indexOf(p.key) >= 0; }).map(function (p) {
       var v = memberPlatValue(m, p.field || p.key);
-      var on = !!state.msnsSel[p.key];
-      var cls = "sns-plat " + (on ? "on" : "off");
-      var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
-      if (v !== null) {
-        return '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + exactNumber(v)) + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
-      }
-      return '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + esc(p.label + " " + T.snsUncollected) + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+      return snsPlatHtml(p, v, !!state.msnsSel[p.key], T);
     }).join("");
   }
   function memberSnsBadgeHtml(m) {
@@ -2337,6 +2348,7 @@
       teamRow: teamRowHtml,
       snsRow: snsRowHtml,
       snsMeta: snsMetaHtml,
+      snsPlatHtml: snsPlatHtml,
       snsBadge: snsBadgeHtml,
       snsBoard: snsBoard,
       snsSelectedTotal: snsSelectedTotal,
