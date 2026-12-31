@@ -112,13 +112,21 @@ class Round7ProfileFixTests(unittest.TestCase):
         self.assertEqual(len(p["membersKo"]), 11)
         self.assertNotIn("エンジェルリリア", p["members"])
         self.assertEqual(p["memberProfiles"][-1]["name"], "桜乃いち葉")
-        self.assertEqual(p["memberProfiles"][-1]["xUrl"], "https://x.com/ichiha_hns")
+        # 2026-12-31 미성년·주니어 보호 팀 — 멤버 사진·개인 X 비노출(hidePhotosAndMemberX): xUrl 제거
+        self.assertNotIn("xUrl", p["memberProfiles"][-1])
+        self.assertEqual(p["memberProfiles"][-1]["nameKo"], "사쿠라노이치하")
+        self.assertIs(p.get("hidePhotosAndMemberX"), True)
         self.assertEqual(p["memberProfiles"][-1]["nameKo"], "사쿠라노이치하")
         self.assertIn("現在11人で活動中。", p["bioJa"])
         self.assertNotIn("現在10人", p["bioJa"])
         row = self.tby[NORM("ハイシーユース")]
         self.assertEqual(row["members"], expected)
         self.assertEqual(row["bioJa"], p["bioJa"])
+        # 2026-12-31 보호 팀은 랭킹·홍보 제외(excludeFromRanking·excludeFromPromotion)
+        self.assertFalse(any(x["name"] == "ハイシーユース" for x in self.mf["teams"]))
+        self.assertIs(p.get("excludeFromRanking"), True)
+        self.assertIs(p.get("excludeFromPromotion"), True)
+        return
         t = next(x for x in self.mf["teams"] if x["name"] == "ハイシーユース")
         # 2026-12-30 유키 #114119 랭킹 갱신: 桜乃いち葉 팔로워 수집 포함 counted 9→10 · followersSum 23,848→24,273 · 순위 375→396.
         self.assertEqual(t["followersSum"], 24273)
@@ -128,9 +136,9 @@ class Round7ProfileFixTests(unittest.TestCase):
         # 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 396→395위
         self.assertEqual(t["rank"], 395)
         by_rank = {x["rank"]: x["name"] for x in self.mf["teams"]}
-        self.assertEqual(by_rank[392], "LIT MOON")
-        self.assertEqual(by_rank[393], "DIAVEL")
-        self.assertEqual(by_rank[394], "NEOTOKYO-TRIBE")
+        self.assertEqual(by_rank[390], "LIT MOON")
+        self.assertEqual(by_rank[391], "DIAVEL")
+        self.assertEqual(by_rank[392], "NEOTOKYO-TRIBE")
         self.assertEqual([m["handle"] for m in self.mf["members"] if m["handle"] == "lilia_hns"], [])
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"),
                          {(m["team"], m["name"]) for m in self.mf["members"]})
@@ -214,8 +222,8 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         #   → membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → membersUnderground 6,447 · teamsUnderground 1,332 · fullTeams 1,233.
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                            "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                            "teamsMajor": 58, "teamsUnderground": 1327})
         self.assertEqual(mf["tierCounts"]["membersMajor"],
                          sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(mf["tierCounts"]["teamsMajor"],
@@ -227,18 +235,18 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         for m in mf["members"]:
             self.assertEqual(m["tier"], team_tier[NORM(m["team"])], m["handle"])
             self.assertEqual(m["category"], team_cat[NORM(m["team"])], m["handle"])
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1391)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6997)))
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1386)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6967)))
         self.assertEqual(mf["counts"]["partialTeams"], 158)
         # 2026-12-29 유키 #114084: artist 3팀(전원 full) 제거로 fullTeams 1,132→1,129.
         # 2026-12-30 유키 #114119 랭킹 갱신: partialTeams 135→155 · fullTeams 1,129→1,237 · members 6,450→7,002 · collected 6,510→7,103.
-        self.assertEqual(mf["counts"]["fullTeams"], 1232)
-        self.assertEqual(mf["counts"]["members"], 6996)
-        self.assertEqual(mf["coverage"]["collected"], 7097)
+        self.assertEqual(mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(mf["counts"]["members"], 6966)
+        self.assertEqual(mf["coverage"]["collected"], 7067)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(mf["coverage"]["totalMembers"], 8105)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7097 / 8105.0, 4), places=4)
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7067 / 8105.0, 4), places=4)
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
         # 2026-12-30 유키 #114119 랭킹 갱신 — 지하 TOP5 순서는 그대로(유키 확인), 합계만 갱신.

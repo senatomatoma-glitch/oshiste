@@ -56,7 +56,7 @@ PT_JA = "未成年メンバーのプライバシー保護のため、写真と�
 PT_KO = "미성년 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+    "2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
 }
 
 
@@ -267,6 +267,11 @@ class Round20NewProfileTests(unittest.TestCase):
         photos = []
         for name in PHOTO_NAMES:
             p = self.pby[NORM(name)]
+            if name in ("PAZ", "BISCUIT", "宮澤舞雪"):
+                # 2026-12-31 미성년·주니어 보호 팀 — 사진 비노출(hidePhotosAndMemberX)로 photo 제거
+                self.assertNotIn("photo", p, name)
+                self.assertIs(p.get("hidePhotosAndMemberX"), True, name)
+                continue
             self.assertTrue(str(p.get("photo") or "").startswith("assets/teams/"), name)
             fp = ROOT / p["photo"]
             self.assertTrue(fp.is_file() and fp.stat().st_size > 1000, name)
@@ -283,7 +288,7 @@ class Round20NewProfileTests(unittest.TestCase):
             # 2026-12-31 자정 롤오버로 12/30 단발 공연 팀(COX2 등)은 팀 행이 없을 수 있다 — 프로필·사진 파일은 그대로 확인.
             self.assertEqual(p.get("photoSource"), "official_x_avatar", name)
             self.assertTrue(str(p.get("photoSourceUrl")).startswith("https://pbs.twimg.com/profile_images/"), name)
-        self.assertEqual(len(set(photos)), 19)
+        self.assertEqual(len(set(photos)), 16)  # 2026-12-31 보호 3팀(PAZ·BISCUIT·宮澤舞雪) photo 비노출 제외
         for name in BLANK_PHOTO:
             p = self.pby[NORM(name)]
             self.assertNotIn("photo", p, name)
@@ -310,7 +315,7 @@ class Round20NewProfileTests(unittest.TestCase):
 
     def test_no_minor_protection_flags_on_other_new_teams(self):
         for name in NEWPROF:
-            if name == PROTECTED:
+            if name == PROTECTED or name in ("PAZ", "BISCUIT", "宮澤舞雪"):  # 2026-12-31 미성년·주니어 보호 팀으로 추가
                 continue
             p = self.pby[NORM(name)]
             self.assertIsNot(p.get("hidePhotosAndMemberX"), True, name)
@@ -418,15 +423,15 @@ class Round20CoverageTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6996)
-        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["counts"]["members"], 6966)
+        self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1232)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7097 / 8105.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7067 / 8105.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                                 "teamsMajor": 58, "teamsUnderground": 1327})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
         rank_names = {NORM(t["name"]) for t in self.mf["teams"]}

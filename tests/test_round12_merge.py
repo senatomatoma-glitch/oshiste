@@ -95,6 +95,8 @@ KEMONO_ID = "portal-idol-cfd078a40c"
 KEEP_ID = "portal-tige-ec9d857d76"
 DUP_ID = "portal-tige-d5e3f2ce48"
 SOLO6 = ("夏焼雅", "山田菜々", "市川美織", "星名美怜", "柏木由紀", "高柳明音")
+# 2026-12-31 미성년·주니어 보호 팀 — 사진·멤버 X 비노출(hidePhotosAndMemberX)로 photo 필드가 없다.
+PROTECTED_PHOTO_OFF = ("PUTIFULL", "メトロポリス")
 JUNK_HOLD = "メンバー募集卍(バカは死ぬまでなおらない。)"
 REAL_IDOL = "叶望立夏"
 
@@ -247,6 +249,12 @@ class Round12NewProfileTests(unittest.TestCase):
             self.assertTrue(p.get("bio"), name)
             self.assertTrue(p.get("bioJa"), name)
             self.assertTrue(p.get("evidence"), name)
+            if name in PROTECTED_PHOTO_OFF:
+                for flag in ("hidePhotosAndMemberX", "excludeFromRanking", "excludeFromPromotion"):
+                    self.assertIs(p.get(flag), True, (name, flag))
+                self.assertNotIn("photo", p, name)
+                self.assertNotIn("photoSource", p, name)
+                continue
             self.assertTrue(p.get("photoSource"), name)
             self.assertTrue(p.get("photoSourceUrl"), name)
             self.assertTrue(str(p.get("photo") or "").startswith("assets/teams/"), name)
@@ -340,6 +348,8 @@ class Round12NewProfileTests(unittest.TestCase):
     def test_photo_source_split(self):
         iw = 0
         for name in NEWPROF:
+            if name in PROTECTED_PHOTO_OFF:
+                continue
             p = self.pby[NORM(name)]
             if name in SOLO6:
                 self.assertEqual(p.get("photoSourceUrl"), "https://sifes.info/artist/", name)
@@ -347,10 +357,12 @@ class Round12NewProfileTests(unittest.TestCase):
                 self.assertEqual(p.get("photoSource"), "idolwatch_group", name)
                 self.assertIn("idolwatch.jp/group/", p.get("photoSourceUrl") or "", name)
                 iw += 1
-        self.assertEqual(iw, 49)
+        self.assertEqual(iw, 47)  # 2026-12-31 보호 2팀(PUTIFULL·メトロポリス) photo 비노출 제외
 
     def test_photos_are_300_square_webp(self):
         for name in NEWPROF:
+            if name in PROTECTED_PHOTO_OFF:
+                continue
             p = self.pby[NORM(name)]
             fp = ROOT / p["photo"]
             raw = fp.read_bytes()
@@ -483,11 +495,11 @@ class Round12CoverageTests(unittest.TestCase):
                             for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 2026-12-30 유키 #114119 랭킹 갱신분(7,002명 · 1,392팀) → #114278/#114357 정리로 7,000명 · 1,391팀
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
-        self.assertEqual(self.mf["counts"]["members"], 6996)
-        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["counts"]["members"], 6966)
+        self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                                 "teamsMajor": 58, "teamsUnderground": 1327})
         # 과거 랭킹 스냅샷(2026-12-28)과 새 스냅샷(2026-12-30) 모두 보존
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)

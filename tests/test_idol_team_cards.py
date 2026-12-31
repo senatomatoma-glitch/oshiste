@@ -241,7 +241,8 @@ class TeamProfileMergeTests(unittest.TestCase):
         # 2026-12-28 idolwatch 이름 검색 병합 207팀: idolwatch 멤버 카드에 사진이 없는 멤버 4명(あまでじ 2 · Straight Angeli 2) → 40.
         # 2026-12-28 새 소스(idolgenba·TuneCore·liveidol.blog) 병합: 이름만 확인된 멤버 224명(44팀, 사진 미확보 — 추측 사진 금지) → 271.
         # 2026-12-30 미성년 멤버 기준 #114969·#114992: 공식 명단으로 memberProfiles 추가 — ハロプロ研修生 19명 · EBiDAN NEXT 149명 · 天神娘 5명(초등학생은 사진 비노출, 나머지는 공식 사진 미수집) = +173 → 444명 중 사진 없는 멤버 326명.
-        self.assertLessEqual(total - photos, 340)   # 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명) + 신인 보강 11명 + idolwatch 병합 4명 + 새 소스 이름만 224명 + 미성년 멤버 기준 공식 명단 173명
+        # 2026-12-31 미성년·주니어 보호 팀 30팀 + 이름 동일 멤버 3명: 사진·개인 SNS 비노출(hidePhotosAndMemberX) → 사진 없는 멤버 +55 → 381.
+        self.assertLessEqual(total - photos, 385)   # 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명) + 신인 보강 11명 + idolwatch 병합 4명 + 새 소스 이름만 224명 + 미성년 멤버 기준 공식 명단 173명
 
     def test_profile_rows_are_pure_language(self):
         # 독음 미확정(天ヶ瀬りあ, 瑚々 等)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용

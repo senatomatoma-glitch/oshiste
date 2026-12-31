@@ -285,15 +285,26 @@ class PageExtrasTests(unittest.TestCase):
         self.assertEqual(page.count("airalo.tpx.lu"), 3)
         self.assertEqual(page.count("yesim.tpx.lu"), 3)
         self.assertEqual(len(set(re.findall(r'data-aff="([^"]+)"', page))), 7)
-        for host in ("airalo.tpx.lu", "yesim.tpx.lu", "klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka",
-                     "klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo", "599-kansai-airport-namba-train-ticket-osaka",
+        # 2026-12-31 아카네 QA Part C — Klook 깨진 링크 7개(404 5 + 잘못된 도시 2)를 실제 열리는 도시 페이지로 교체:
+        #   오사카 호텔 /destination/c29-osaka/3-hotel/, 도쿄 호텔 /destination/c28-tokyo/3-hotel/,
+        #   오사카 교통 /destination/c29-osaka/4-transport/ (JA 라피트는 JA 오사카 교통 목록으로 폴백).
+        for host in ("airalo.tpx.lu", "yesim.tpx.lu", "klook.com%2Fko%2Fdestination%2Fc29-osaka%2F3-hotel",
+                     "klook.com%2Fko%2Fdestination%2Fc28-tokyo%2F3-hotel", "599-kansai-airport-namba-train-ticket-osaka",
+                     "klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka",
+                     "klook.com%2Fko%2Fdestination%2Fc29-osaka%2F4-transport",
                      # JA 모드용 /ja/ 링크가 data-ja-href 에 들어 있다
-                     "klook.com%2Fja%2Fhotels%2Fcity%2F28-osaka", "klook.com%2Fja%2Fhotels%2Fcity%2F26-tokyo",
-                     "klook.com%2Fja%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka",
+                     "klook.com%2Fja%2Fdestination%2Fc29-osaka%2F3-hotel", "klook.com%2Fja%2Fdestination%2Fc28-tokyo%2F3-hotel",
+                     "klook.com%2Fja%2Fdestination%2Fc29-osaka%2F4-transport",
                      "klook.com%2Fja%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka",
-                     "klook.com%2Fja%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport",
                      "airalo.com%2Fja%2Fjapan-esim", "yesim.tech%2Fja%2Fcountry%2Fjapan"):
             self.assertIn(host, page)
+        # 깨진 옛 경로(404·도쿄 오연결)가 남지 않는다
+        for old in ("klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka", "klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo",
+                    "klook.com%2Fja%2Fhotels%2Fcity%2F28-osaka", "klook.com%2Fja%2Fhotels%2Fcity%2F26-tokyo",
+                    "klook.com%2Fja%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka",
+                    "klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport",
+                    "klook.com%2Fja%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport"):
+            self.assertNotIn(old, page)
         # applyLang 이 data-ko-href / data-ja-href 를 href 로 옫기므로 모든 aff-btn 에 쌍이 있어야 한다
         self.assertEqual(page.count('data-ko-href="https://tp.media'), 5)
         self.assertEqual(page.count('data-ja-href="https://tp.media'), 5)
@@ -2462,8 +2473,9 @@ class DuplicateEventDropTests(unittest.TestCase):
                     and "整理券" not in e["artistJa"]]
             self.assertEqual([e["id"] for e in hero], ["portal-zepp-5fad5c0ee3"])
         # seven♡Loves 2027-01-09: 잘못된 회장(Viblue EBISU) → 梅田ODYSSEY, 같은 공연은 1장만
+        # (2026-12-31 회장 별칭 자동 중복 정리 — TicketDive 공식 행 portal-tick-f6a5e6cb92 유지, idolgenba 중복을 뺀다.)
         seven = [e for e in doc["events"] if e["start"] == "2027-01-09" and "seven♡Loves" in e["artistJa"]]
-        self.assertEqual([e["id"] for e in seven], ["portal-idol-896a2bc6e7"])
+        self.assertEqual([e["id"] for e in seven], ["portal-tick-f6a5e6cb92"])
         self.assertEqual(seven[0]["venueJa"], "梅田ODYSSEY")
         self.assertEqual(seven[0]["venueKo"], "우메다ODYSSEY")
         self.assertNotIn("Viblue", json.dumps(seven[0], ensure_ascii=False))

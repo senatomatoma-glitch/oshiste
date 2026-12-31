@@ -64,7 +64,7 @@ PT_JA = "小学生メンバーのプライバシー保護のため、写真と�
 PT_KO = "초등학생 멤버의 개인정보 보호를 위해 사진과 멤버 X 링크는 싣지 않습니다."
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+    "2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
 }
 
 
@@ -361,15 +361,15 @@ class Round18CoverageTests(unittest.TestCase):
             self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_wonderweed_membercount(self):
-        self.assertEqual(self.mf["counts"]["members"], 6996)
-        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["counts"]["members"], 6966)
+        self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1232)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7097 / 8105.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7067 / 8105.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                                 "teamsMajor": 58, "teamsUnderground": 1327})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")
         self.assertEqual(ww["memberCount"], 6)
         self.assertEqual(ww["countedMembers"], 5)

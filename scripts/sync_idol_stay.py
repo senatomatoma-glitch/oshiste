@@ -3695,9 +3695,209 @@ DUPLICATE_EVENT_DROP_IDS = (
     #    TicketDive 링크가 있는 idolgenba portal-idol-cbeabcc24a 를 정본으로 유지하고, 같은 내용을 '心斎橋SHOVEL' 로 줄여 받은
     #    TicketDive 행 portal-tick-b7f6335ec9 를 뺀다.
     "portal-tick-b7f6335ec9",
+    # 2026-12-31 08:30 유키 새벽 전체 QA (접수 큐 128행 · 중간 ②) — 도쿄 12/31 地下 동일 공연 중복 11쌍 + 1/4 RUIDO 1쌍.
+    #  회장 영문·일문 표기만 다른 같은 공연(같은 날·같은 제목·같은 시각)을 한 장으로 합친다. 남기는 쪽은 정보가 더 많은 쪽.
+    # ① IDOL KYUN2 大晦日 Fes (12/31 11:20 秋葉原Galaxy) — TicketDive 정본 portal-tick-68e457095f 유지 → idolgenba 중복을 뺀다.
+    "portal-idol-1475a36f7d",
+    # ② 心臓爆発日和-2026FINAL- DAY.2 (12/31 11:30 Shibuya eggman) — LivePocket https://livepocket.jp/e/snbk2026final2
+    #    OPEN 11:00 / START 11:30 · 공식 会場 shibuya eggman. 시각 있는 idolgenba portal-idol-500ddccff9 유지,
+    #    시각 없는 idol_live 행 portal-idol-ad52489959 를 뺀다.
+    "portal-idol-ad52489959",
+    # ③ INFINITY LIVE presents『THANKYOU2026』 (12/31 11:45 渋谷Milkyway) — 시각·요금 있는 idolgenba portal-idol-d1dd763d93 유지,
+    #    시각 없는 idol_live 행 portal-idol-91d21fd4a5 를 뺀다.
+    "portal-idol-91d21fd4a5",
+    # ④ 12/31(木) RAViDAVi単独ライブ (13:00 大塚FUTURE:) — 공식 TicketDive https://ticketdive.com/event/2026LASTTAHNKYOU_RAViDAVi
+    #    (OPEN 12:30 / START 13:00 · 優先 ¥4,000 / 通常 ¥0 +1D). TicketDive 행 portal-tick-7cc7ef79f7 유지,
+    #    같은 공연을 다른 제목으로 받은 Eventernote portal-even-427088b745('大晦日フリーライブ') 와 idolgenba
+    #    portal-idol-e0824e11ee 를 뺀다.
+    "portal-even-427088b745",
+    "portal-idol-e0824e11ee",
+    # ⑤ PRIMAL GLOW 忘年会 (12/31 15:30 CLUB F# KANDA) — 시각·요금 있는 idolgenba portal-idol-00e74c1b61 유지,
+    #    시각 없는 idol_live 행 portal-idol-998f5e02fa 를 뺀다.
+    "portal-idol-998f5e02fa",
+    # ⑥ シュレーディンガーの犬 6th anniversary LIVE『Metaphysics』 (12/31 16:00 渋谷ストリームホール) —
+    #    공식 TicketDive https://ticketdive.com/event/Metaphysics: 開場 15:00 / 開演 16:00 · 出演 シュレーディンガーの犬.
+    #    공식 제목·출연진이 맞는 Eventernote portal-even-6590e89c2c 유지(제목·링크 보강), 出演을 シンデレラ宣言！ 하나로 잘못 받은
+    #    idolgenba 행 portal-idol-a0b5c278c6 을 뺀다.
+    "portal-idol-a0b5c278c6",
+    # ⑦ ゆふ年くる年2026→2027 (12/31 18:30 LOFT HEAVEN) — 공식 LivePocket https://livepocket.jp/e/20261231yuhu
+    #    (OPEN 18:00 / START 18:30 · ¥4,800〜). LivePocket 행 portal-live-8ab5962925 유지, 시각·요금 없는 idolgenba
+    #    portal-idol-90651c7f11 를 뺀다.
+    "portal-idol-90651c7f11",
+    # ⑧ アルテミスの翼 リリイベ (12/31 14:30 ヴィレッジヴァンガード 渋谷本店) — 시각·그룹명이 있는 portal-idol-1a3c9d998b 유지,
+    #    시각 없이 제목 'リリイベ' 만 있는 idolgenba 행 portal-idol-3994c96e60 을 뺀다.
+    "portal-idol-3994c96e60",
+    # ⑨ 12/31(木)マギで！！年越さNight (23:00) — 공식 LivePocket https://livepocket.jp/e/m8u8m · 会場 パセラ上野公園前店.
+    #    LivePocket 행 portal-live-01a4095fa4 유지, 회장을 '上野公園' 으로 잘못 받은 idolgenba 행 portal-idol-6fd124e2be 를 뺀다.
+    "portal-idol-6fd124e2be",
+    # ⑩ ユメぷりっ！COUNTDOWN LIVE (12/31 23:15 新宿ダンカラ) — 공식 TicketDive https://ticketdive.com/event/261231yumepri
+    #    (OPEN 23:00 / START 23:15 · ¥700). TicketDive 행 portal-tick-3c5bff8733 유지, Eventernote 행 portal-even-fc23b2ca23 을 뺀다.
+    "portal-even-fc23b2ca23",
+    # ⑪ UtaGe!カウントダウンライブ 26-27 (12/31 23:30 Spotify O-WEST) — 시각·요금·출연진 있는 idolgenba portal-idol-4891134421 유지,
+    #    시각 없이 회장이 '東京都渋谷区 / Spotify O-WEST' 인 idol_live 행 portal-idol-754baaa077 을 뺀다.
+    "portal-idol-754baaa077",
+    # ⑫ 1/4 ルイード天国 新年SP～ひ・つ・じ ですよ！～ (2027-01-04 19:20 大阪ルイード) — 공식 TIGET https://tiget.net/events/544466
+    #    (OPEN 19:00 / START 19:20 · ADV ¥3,000 / DOOR ¥3,500 +1D). 시각 있는 idolgenba portal-idol-ef2e7333c3 유지,
+    #    시각 없는 idol_live 행 portal-idol-5eb750ecc7 을 뺀다.
+    "portal-idol-5eb750ecc7",
+    # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — CreAto 출연진 오기.
+    # 12/31 auto-creato-22347 은 제목이 'SCRAMBLE SMILE大晦日31ライブ2026'(11:30 별개 공연 portal-idol-a3a038bcd2 · TIGET 545028)인데
+    # 실제 15:00/15:30 恵比寿CreAto 공식은 https://www.creato.bz/schedule/events/index.html?r=22347 「Hey!Mommy!大晦日31ライブ2026」
+    # (Hey!Mommy! / オープニングアクト：BLUE DAYS CLUB · 前売 ¥1,000 / 当日 ¥2,000 +1D ¥700 · TIGET 545223).
+    # 공식 제목·출연진이 맞는 portal-idol-d7800d8896 을 정본으로 유지하고 제목이 틀린 auto-creato-22347 을 뺀다
+    # (가격·TIGET 링크는 EVENT_FIELD_PATCHES 로 옮긴다).
+    "auto-creato-22347",
+    # 2026-12-31 아카네 QA Part C P0 — 나고야 행사 오기: 자동 수집 portal-idol-d7dfe0e74d(IDOL♡PARTY · NAGOYA JAMIN · START 16:20 — 시각 오기)를 빼고
+    # 공식 TicketDive https://ticketdive.com/event/ip0103 (『IDOL♡PARTY』 · NAGOYA JAMMIN' · OPEN 12:30 / START 12:50) 기준으로
+    # 제목·회장·가격·출연 17팀을 EVENT_FIELD_PATCHES 로 보강한 수동 보강 행 portal-idol-744ddef877 을 정본으로 유지한다.
+    "portal-idol-d7dfe0e74d",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
-DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET
+# 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
+# LivePocket 공식 페이지 본문으로 확인한 모금·入場特典企划(무료 응모)이라 공연 카드로 세우지 않는다.
+#  · portal-live-860d19ed78: CUTIE STREET桜庭遥花さん生誕祭2027 お祝い企画カンパ(第3期) https://livepocket.jp/e/sakuramoti3
+#    「ファンコミュニティ有志による生誕企画に関するカンパのページ」 — 공연 입장권 아님.
+#  · portal-live-61a3390a83: 1/1(元日)ブレーメントトカルチョ https://livepocket.jp/e/bmo20270101
+#    「推しと迎春！NEW YEAR LIVE 2027」(portal-idol-0ac4898c3a · 1/1 17:30 duo MUSIC EXCHANGE) 出演 Brave Mental Orchestra 의
+#    入場特典企划(¥0 アンケート/トトカルチョ) — 별도 공연 아님(정본 카드 안의企划).
+#  · portal-live-eee105b3cd: SWEET STEADY 奥田彩友生誕祭2027 カンパ募集 https://livepocket.jp/e/vrp09 — 会場 未定 · カンパ(1口¥1,000) 아님.
+NON_ADMISSION_DROP_IDS = frozenset({
+    "portal-live-860d19ed78",
+    "portal-live-61a3390a83",
+    "portal-live-eee105b3cd",
+})
+# 재발 방지 — LivePocket 에서 다시 수집돼도 입장권이 아닌 카드(生誕カンパ·入場特典企划)를 공연으로 올리지 않는다.
+NON_ADMISSION_TITLE_RE = re.compile(
+    r"(カンパ|募金|寄付|トトカルチョ|入場特典企画|お祝い企画)")
+NON_ADMISSION_VENUE_RE = re.compile(r"^(未定|オンライン|配信)$")
+
+
+def is_non_admission_event(ev: dict) -> bool:
+    """입장권이 아닌 모금·응모·특전企划 카드인가(LivePocket 상세 문구 근거)."""
+    if not isinstance(ev, dict):
+        return False
+    eid = str(ev.get("id") or "")
+    if eid in NON_ADMISSION_DROP_IDS:
+        return True
+    detail = str(ev.get("detailUrl") or "")
+    if "livepocket.jp/e/" not in detail:
+        return False
+    title = " ".join(str(ev.get(k) or "") for k in ("artist", "title", "artistJa"))
+    if NON_ADMISSION_TITLE_RE.search(title):
+        return True
+    venue = str(ev.get("venue") or ev.get("venueJa") or "").strip()
+    if venue and NON_ADMISSION_VENUE_RE.match(venue) and "カンパ" in title:
+        return True
+    return False
+
+
+def drop_non_admission_events(events: list):
+    """입장권이 아닌 카드(모금·응모·특전企划)를 공개 산출물에서 뺀다 → (kept, dropped)."""
+    kept, dropped = [], 0
+    for ev in events or []:
+        if is_non_admission_event(ev):
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
+# ── 중복 공연 자동 정리 (2026-12-31 유키 QA ②) — 회장 영문·일문 표기만 다른 같은 공연.
+# 같은 날짜 + 같은 정규화 제목 + 같은 회장(별칭 매핑) + 시작 시각이 같거나 한쪽만 비어 있으면 같은 공연으로 보고 한 장만 남긴다.
+# 회장 표기 별칭 — 공식 표기(日文·英文·약어)가 달라도 같은 회장임을 아는 것만 적는다(추측 금지).
+VENUE_ALIAS_GROUPS = (
+    ("akihabara-galaxy", ("秋葉原Galaxy", "秋葉原GALAXY", "Akihabara CafeBar & EventSpace Galaxy", "Akihabara CafeBar&EventSpace Galaxy", "CafeBar & EventSpace Galaxy")),
+    ("shibuya-eggman", ("渋谷eggman", "渋谷 eggman", "Shibuya eggman", "SHIBUYA eggman")),
+    ("shibuya-milkyway", ("渋谷Milkyway", "Shibuya Milkyway", "SHIBUYA MILKYWAY")),
+    ("otsuka-future", ("大塚FUTURE:", "大塚FUTURE", "OtsukaFUTURE:", "Otsuka FUTURE:", "OtsukaFUTURE")),
+    ("kanda-club-fsharp", ("CLUB F# KANDA", "神田CLUB F#", "神田 CLUB F#", "CLUB F# 神田")),
+    ("shibuya-loft-heaven", ("渋谷LOFT HEAVEN", "LOFT HEAVEN", "ロフトヘヴン", "渋谷ロフトヘヴン")),
+    ("shinjuku-dankara", ("新宿ダンカラ（歌舞伎町）", "新宿ダンカラ", "DANCE&KAROKE ダンカラ", "DANCE&KAROKEダンカラ", "ダンカラ")),
+    ("spotify-o-west", ("Spotify O-WEST", "O-WEST", "渋谷O-WEST")),
+    ("osaka-ruido", ("大阪ルイード", "OSAKA RUIDO", "Osaka RUIDO", "ルイード大阪")),
+    ("village-vanguard-shibuya", ("ヴィレッジヴァンガード 渋谷本店", "VILLAGE VANGUARD Shibuya Main Store", "ヴィレッジヴァンガード渋谷本店")),
+    ("shibuya-stream-hall", ("渋谷ストリームホール", "渋谷ストリーム ホール", "SHIBUYA STREAM HALL", "渋谷ストリームホール(SHIBUYA STREAM HALL)")),
+    ("twinbox-akihabara", ("秋葉原TwinBox AKIHABARA", "TwinBox AKIHABARA", "TwinBoxAKIHABARA")),
+    ("pasela-ueno", ("パセラ上野公園前店", "パセラリゾーツ上野公園前店")),
+    ("clubasia", ("渋谷clubasia", "clubasia(クラブエイジア)", "club asia", "CLUB ASIA")),
+    ("duo-music-exchange", ("渋谷duo MUSIC EXCHANGE", "duo MUSIC EXCHANGE")),
+)
+_VENUE_ALIAS_LOOKUP = []
+for _canon, _variants in VENUE_ALIAS_GROUPS:
+    for _v in _variants:
+        _VENUE_ALIAS_LOOKUP.append((re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff]", "", _v.lower()), _canon))
+_VENUE_ALIAS_LOOKUP.sort(key=lambda kv: len(kv[0]), reverse=True)
+
+
+def venue_alias_key(venue) -> str:
+    """회장 표기(영문·일문·약어) → 같은 회장 별칭 키. 모르는 회장이면 정규화한 원문을 그대로 돌려준다."""
+    raw = str(venue or "").strip()
+    if not raw:
+        return ""
+    key = re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff]", "", raw.lower())
+    for vk, canon in _VENUE_ALIAS_LOOKUP:
+        if vk and vk in key:
+            return "alias:" + canon
+    return key
+
+
+def _alias_title_key(ev: dict) -> str:
+    title = str(ev.get("artist") or ev.get("title") or ev.get("artistJa") or "").strip()
+    if not title:
+        return ""
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff]", "", title.lower())
+
+
+def _alias_dup_richness(ev: dict) -> tuple:
+    """같은 공연 두 장 중 남길 쪽 — 공식 티켓 링크·시각·요금·출연진·상세 링크가 많은 쪽."""
+    links = ev.get("ticketLinks") or []
+    ticket_hosts = sum(1 for x in links if isinstance(x, dict) and re.search(r"ticketdive|tiget|livepocket|t-dv\.com", str(x.get("url") or "")))
+    detail = str(ev.get("detailUrl") or "")
+    detail_official = 1 if re.search(r"ticketdive|tiget|livepocket|t-dv\.com", detail) else 0
+    return (
+        ticket_hosts, detail_official,
+        1 if ev.get("t1Verified") else 0,
+        1 if str(ev.get("startTime") or ev.get("t0") or "").strip() else 0,
+        1 if str(ev.get("price") or "").strip() else 0,
+        len(ev.get("lineup") or []),
+        len(str(ev.get("detailUrl") or "")),
+    )
+
+
+def dedupe_alias_duplicate_events(events: list):
+    """같은 날짜·같은 제목·같은 회장(영문/일문 별칭 포함)·호환 시각의 중복 공연을 한 장만 남긴다.
+
+    반환: (남긴 목록, 뺀 id 목록). 시각이 둘 다 있고 다른 것끼리는 다른 회차로 보고 둘 다 둔다.
+    """
+    groups = {}
+    for ev in events or []:
+        if not isinstance(ev, dict) or not ev.get("id"):
+            continue
+        title = _alias_title_key(ev)
+        venue = venue_alias_key(ev.get("venue") or ev.get("venueJa") or "")
+        start = str(ev.get("start") or "")
+        if not title or not venue or not start or str(ev.get("end") or start) != start:
+            continue
+        t0 = str(ev.get("startTime") or ev.get("t0") or "").strip()
+        groups.setdefault((start, title, venue), []).append((ev, t0))
+    drop_ids = set()
+    for key, items in groups.items():
+        if len(items) < 2:
+            continue
+        times = {t0 for _ev, t0 in items if t0}
+        if len(times) >= 2:
+            continue
+        best = max((ev for ev, _t0 in items), key=lambda e: (_alias_dup_richness(e), str(e.get("id") or "")))
+        for ev, _t0 in items:
+            if ev is not best:
+                drop_ids.add(str(ev.get("id")))
+    if not drop_ids:
+        return list(events or []), []
+    kept = [ev for ev in events if not (isinstance(ev, dict) and str(ev.get("id") or "") in drop_ids)]
+    return kept, sorted(drop_ids)
+
+
+DROPPED_EVENT_IDS = MANUAL_DROP_EVENT_IDS | DUPLICATE_EVENT_DROP_SET | NON_ADMISSION_DROP_IDS
 
 
 
@@ -3905,6 +4105,8 @@ def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.da
     # 출연진(lineup)에 비아이돌 밴드 이름이 있으면 상세를 붙인 뒤 빠낸다.
     events, dropped_band = drop_non_idol_band_events(events)
     events, dropped_id = drop_duplicate_events(events)
+    events, dropped_alias_id = dedupe_alias_duplicate_events(events)
+    dropped_id += len(dropped_alias_id)
     report["dropped_non_idol_band"] = report.get("dropped_non_idol_band", 0) + dropped_band
     if dropped_id:
         report["dropped_duplicate"] = report.get("dropped_duplicate", 0) + dropped_id
@@ -4852,6 +5054,9 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         events, dropped_excluded_team_late, _excl_lineup2 = drop_excluded_team_events(events)
         dropped_excluded_team += dropped_excluded_team_late
         events, dropped_dup = drop_duplicate_events(events)
+        events, dropped_alias_dup = dedupe_alias_duplicate_events(events)
+        dropped_dup += len(dropped_alias_dup)
+        events, dropped_non_admission = drop_non_admission_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
         rep.update(mstats)
@@ -4865,6 +5070,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             rep["dropped_excluded_team"] = dropped_excluded_team
         if dropped_dup:
             rep["dropped_duplicate"] = dropped_dup
+        if dropped_non_admission:
+            rep["dropped_non_admission"] = dropped_non_admission
         if td_stat is not None:
             rep["ticketdive_refresh"] = td_stat
         if td_text is not None and td_cache_path and not dry:
@@ -4875,7 +5082,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or td_changed or manual_changed:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -4917,8 +5124,14 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         report["dropped_excluded_team"] = dropped_excluded_team
     # 중복 쌍 정리 — 같은 규칙을 새 수집 결과에도 마지막으로 적용한다.
     events, dropped_dup = drop_duplicate_events(events)
+    events, dropped_alias_dup = dedupe_alias_duplicate_events(events)
+    dropped_dup += len(dropped_alias_dup)
     if dropped_dup:
         report["dropped_duplicate"] = dropped_dup
+    # 입장권이 아닌 모금·응모·특전企划 카드(LivePocket) — 새 수집 결과에도 적용.
+    events, dropped_non_admission = drop_non_admission_events(events)
+    if dropped_non_admission:
+        report["dropped_non_admission"] = dropped_non_admission
     report["status"] = "collected"
     report["unique_events"] = len(events)
     report["duplicates_removed"] = dropped
@@ -7664,7 +7877,7 @@ AFF_STRIPS = {
         "links": (
             ("rapit", "", "Klook 라피트 (공항→난바)",
              "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F599-kansai-airport-namba-train-ticket-osaka%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fdestination%2Fc29-osaka%2F4-transport%2F"),
             ("haruka", "", "Klook 하루카 (공항→오사카)",
              "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F",
              "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fjapan-rail%2Fkansai-airport-station%2F29-osaka%2F"),
@@ -7693,14 +7906,14 @@ AFF_STRIPS = {
         "note_ja": "提携リンク経由のご予約で報酬を受け取る場合があります。",
         "links": (
             ("ohotel", "", "Klook 오사카 호텔",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F28-osaka%2F",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fhotels%2Fcity%2F28-osaka%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fdestination%2Fc29-osaka%2F3-hotel%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fdestination%2Fc29-osaka%2F3-hotel%2F"),
             ("thotel", "", "Klook 도쿄 호텔",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fcity%2F26-tokyo%2F",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fhotels%2Fcity%2F26-tokyo%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fdestination%2Fc28-tokyo%2F3-hotel%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fdestination%2Fc28-tokyo%2F3-hotel%2F"),
             ("otrans", "", "Klook 오사카 교통·패스",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F",
-             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fcity%2F28-osaka-things-to-do%2Fcate%2F1-transport%2F"),
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fko%2Fdestination%2Fc29-osaka%2F4-transport%2F",
+             "https://tp.media/r?campaign_id=137&marker=810526&p=4110&sub_id=idol-stay&trs=605563&u=https%3A%2F%2Fwww.klook.com%2Fja%2Fdestination%2Fc29-osaka%2F4-transport%2F"),
         ),
     },
 }
@@ -9923,8 +10136,14 @@ def main(argv=None) -> int:
             print("IDOL_EVENT_PATCH patched=%d" % patched_fields)
         # 중복 쌍 정리 — 어느 경로로 들어왔든 남기지 않기로 한 중복 id 는 여기서도 뺀다.
         events, dropped_dup_events = drop_duplicate_events(events)
+        events, dropped_alias_dup = dedupe_alias_duplicate_events(events)
+        dropped_dup_events += len(dropped_alias_dup)
         if dropped_dup_events:
             print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_dup_events, len(events)))
+        # 입장권이 아닌 카드(모금·응모·특전企划) — 어느 경로로 들어왔든 공연 카드로 세우지 않는다.
+        events, dropped_non_admission = drop_non_admission_events(events)
+        if dropped_non_admission:
+            print("IDOL_NON_ADMISSION dropped=%d total=%d" % (dropped_non_admission, len(events)))
         # 팬 제보(반영済) 공연 — 운영이 확인한 것만. 실패해도 기본 일정은 그대로.
         user_report = {"user_kept": 0, "user_dropped": 0}
         if os.environ.get("IDOL_USER_EVENTS", "1").strip() != "0":
@@ -10103,8 +10322,13 @@ def main(argv=None) -> int:
         if dropped_non_idol_venue:
             print("IDOL_NON_IDOL_VENUE dropped=%d total=%d" % (dropped_non_idol_venue, len(events)))
         events, dropped_manual_ids = drop_duplicate_events(events)
+        events, dropped_alias_dup2 = dedupe_alias_duplicate_events(events)
+        dropped_manual_ids += len(dropped_alias_dup2)
         if dropped_manual_ids:
             print("IDOL_DUP_EVENTS dropped=%d total=%d" % (dropped_manual_ids, len(events)))
+        events, dropped_non_admission2 = drop_non_admission_events(events)
+        if dropped_non_admission2:
+            print("IDOL_NON_ADMISSION dropped=%d total=%d" % (dropped_non_admission2, len(events)))
 
         # 🧹 출연진(lineup)의 추가출연자 안내문(andmore/and more!!/…)은 카드 '출연' 칩에서도 뺀다 — 팀 DB 이름과 같은 규칙.
         cleaned_lineups = 0

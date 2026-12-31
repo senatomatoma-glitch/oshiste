@@ -505,15 +505,18 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["youtube"]["aimi"]["collectedAt"], "2026-12-31T01:54:09+09:00")
         self.assertEqual([b["batch"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], ["aimi_batch3", "aimi_batch4", "aimi_yt_delta1"])
         self.assertEqual([b["rows"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], [478, 115, 1])
-        self.assertEqual(doc["counts"]["youtube"], 1032)
-        self.assertEqual(doc["counts"]["instagram"], 647)
-        self.assertEqual(doc["counts"]["tiktok"], 632)
-        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 566)
+        # 2026-12-31 미성년·주니어 보호 팀 30팀+이름 동일 멤버 3명 랭킹 제외 → 랭킹 팀 1,390→1,385로 SNS 합계도 -
+        # 보호 5팀(CHEERFUL·SUGAR MINE·PINKY ROCKETS·caSTORY研究生·ハイシーユース) 제외로 YT 1,032→1,031 · IG 647→644 · TikTok 632→630.
+        self.assertEqual(len(self.teams), 1385)
+        self.assertEqual(doc["counts"]["youtube"], 1031)
+        self.assertEqual(doc["counts"]["instagram"], 644)
+        self.assertEqual(doc["counts"]["tiktok"], 630)
+        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 565)
         self.assertEqual(doc["counts"]["badges"], {
-            "X": 227, "X+IG": 41, "X+IG+TT": 40, "X+TT": 50,
-            "X+YT": 305, "X+YT+IG": 185, "X+YT+IG+TT": 381, "X+YT+TT": 161})
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1390 - 1032)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1390 - 632)
+            "X": 226, "X+IG": 39, "X+IG+TT": 40, "X+TT": 49,
+            "X+YT": 305, "X+YT+IG": 185, "X+YT+IG+TT": 380, "X+YT+TT": 161})
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1385 - 1031)
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1385 - 630)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -717,11 +720,12 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         ig = self.report["instagram"]
         tt = self.report["tiktok"]
         self.assertEqual(yt["total_items"], 1648)
-        self.assertEqual(yt["valid_teams"], 1032)
+        # 2026-12-31 보호 팀·멤버 랭킹 제외 반영: YT 1,032→1,031 · IG 647→644 · TT 632→630
+        self.assertEqual(yt["valid_teams"], 1031)
         self.assertEqual(ig["total_items"], 955)
-        self.assertEqual(ig["valid_teams"], 647)
+        self.assertEqual(ig["valid_teams"], 644)
         self.assertEqual(tt["total_items"], 895)
-        self.assertEqual(tt["valid_teams"], 632)
+        self.assertEqual(tt["valid_teams"], 630)
         yc = yt["excluded_counts"]
         self.assertEqual(yc.get("exclude_from_ranking"), 7)
         self.assertEqual(yc.get("mismatch_official_channel"), 1)
@@ -732,7 +736,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
         self.assertEqual(yc.get("kpop_guard"), 22)  # 20 + 아이미 배치 2
-        self.assertEqual(yc.get("not_in_ranking"), 516)  # 209 + 아이미 배치3 218 + 배치4 88 + delta1 1(紫桜倖那)
+        self.assertEqual(yc.get("not_in_ranking"), 517)  # 209 + 아이미 배치3 218 + 배치4 88 + delta1 1(紫桜倖那) + 2026-12-31 보호 1팀
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 19)
         self.assertEqual(sum(len(g["in_ranking_teams"]) for g in yt["shared_channels"]), 40)
@@ -776,7 +780,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(tc.get("corporate_shared_account"), 1)  # メリーミューズ (JOYSOUND)
         self.assertEqual(tc.get("shared_tiktok_url"), 11)
         self.assertEqual(tc.get("zero_followers"), 2)            # AMUTA · Zinnia (statsV2=0 → 미수집)
-        self.assertEqual(tc.get("not_in_ranking"), 201)
+        self.assertEqual(tc.get("not_in_ranking"), 203)  # + 2026-12-31 보호 2팀
         self.assertEqual(tc.get("kpop_guard"), 8)
         self.assertNotIn("exclude_from_ranking", tc)
         self.assertEqual(len(tt["shared_url_groups"]), 10)
@@ -856,7 +860,8 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
                     "@stainy_official,", "@natsumi_tss,", "@chaider_info,", "@sophia_la_mode"):
             self.assertNotIn(old, csv_text, old)
         # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
-        self.assertEqual(len(self.targets), 901)
+        # 2026-12-31 미성년·주니어 보호 팀(SUGAR MINE·まあちゃん8歳·ハイシーユース) 제외(−3) = 898행
+        self.assertEqual(len(self.targets), 898)
 
 
 class SnsRankingPageTests(unittest.TestCase):

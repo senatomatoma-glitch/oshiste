@@ -66,7 +66,7 @@ PRESERVED = {
 
 SNAPSHOT_SHA = {
     "data/follower_snapshots/2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "data/follower_snapshots/2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+    "data/follower_snapshots/2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
 }
 
 
@@ -169,9 +169,9 @@ class SnsDiscoveryMergeBatch3Tests(unittest.TestCase):
             committed = (ROOT / "data" / "targets" / fname).read_text(encoding="utf-8")
             self.assertEqual(committed, text, fname)
         self.assertGreaterEqual(summary["canonicalTeams"], 2425)
-        self.assertGreaterEqual(summary["links"]["youtube"]["have"], 1048)
-        self.assertGreaterEqual(summary["links"]["instagram"]["have"], 961)
-        self.assertGreaterEqual(summary["links"]["tiktok"]["have"], 901)
+        self.assertGreaterEqual(summary["links"]["youtube"]["have"], 1046)
+        self.assertGreaterEqual(summary["links"]["instagram"]["have"], 955)  # 2026-12-31 보호 팀 6팀 링크 제외
+        self.assertGreaterEqual(summary["links"]["tiktok"]["have"], 898)  # 2026-12-31 보호 팀 제외
 
     def test_merge_guards_synthetic_and_review_flag(self):
         def fresh():

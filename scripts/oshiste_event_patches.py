@@ -292,6 +292,85 @@ EVENT_FIELD_PATCHES = {
         "walkInNoteKo": "당일권 +¥500",
         "walkInNoteJa": "当日券 +¥500",
     },
+    # ── 2026-12-31 08:30 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 심야(자정 넘김) 공연 시각 정정·종료 확인.
+    # ① COUNTDOWN PARTY SOMO (portal-idol-f4560e74e9 · 12/31深夜 = 2027-01-01 02:20 四谷LOTUS).
+    #    공식 TicketDive https://ticketdive.com/event/MINNADEWAIWAI : 2027/1/1 開場 2:10 / 開演 2:20 ·
+    #    【各終了時間（予定）】イベント終了 03:50 · 終演後物販終了 05:00. 종료 03:50 = 27:50 (시작 26:20 + 90분).
+    #    포털 추정 종료(26:20+2h=28:20)를 공식 종료 시각 27:50 으로 고정한다.
+    "portal-idol-f4560e74e9": {
+        "endTime": "27:50",
+        "timeText": "OPEN 26:10 / START 26:20 / CLOSE 27:50",
+        "tour": "2027-01-01 02:20 개연 · 03:50 종료 예정 · 종연 후 물판 05:00까지",
+        "tourJa": "2027-01-01 2:20 開演・3:50 終了予定・終演後物販 5:00まで",
+    },
+    # ② PinkySpice 新年あけましておめでとうオフ会 (portal-idol-3445c76f76 · 2027-01-01 03:00 AOHARIUM TOKYO).
+    #    공식 TicketDive https://ticketdive.com/event/WKVnkoHKcvhlLU9VEj1v : 開場 2:50 / オフ会 3:00〜4:30.
+    #    종료 04:30 = 28:30 (포털 추정 29:00 에서 정정).
+    "portal-idol-3445c76f76": {
+        "endTime": "28:30",
+        "timeText": "OPEN 26:50 / START 27:00 / CLOSE 28:30",
+        "tour": "2027-01-01 03:00~04:30 오프회(오프카이) · OPEN 02:50",
+        "tourJa": "2027-01-01 3:00〜4:30 オフ会・OPEN 2:50",
+    },
+    # ③ PinkySpice COUNTDOWN LIVE ～紅白歌合戦～ (portal-idol-cbb55d2595 · 12/31 23:00 AOHARIUM TOKYO).
+    #    공식 TicketDive https://ticketdive.com/event/PinkySpice_COUNTDOWNLIVE2026 : 公演時間 90分 (23:00~00:30) ·
+    #    物販時間 24:30~26:00. 종료 00:30 = 24:30 (포털 추정 25:00 에서 정정).
+    "portal-idol-cbb55d2595": {
+        "endTime": "24:30",
+        "timeText": "OPEN 22:30 / START 23:00 / CLOSE 24:30",
+    },
+    # ④ Hey!Mommy!大晦日31ライブ2026 (portal-idol-d7800d8896 · 12/31 15:30 恵比寿CreAto) — 아카네 P0 CreAto 출연진 오기.
+    #    공식 CreAto https://www.creato.bz/schedule/events/index.html?r=22347 : Hey!Mommy! / オープニングアクト：BLUE DAYS CLUB ·
+    #    15:00/15:30 · 前売 ¥1,000 / 当日 ¥2,000 / + drink ¥700 · TIGET https://tiget.net/events/545223.
+    #    제목이 틀린 auto-creato-22347('SCRAMBLE SMILE…')은 DUPLICATE_EVENT_DROP_IDS 에서 빼고, 가격·TIGET 링크를 이 카드로 옮긴다.
+    "portal-idol-d7800d8896": {
+        "price": "전매 ¥1,000 / 당일 ¥2,000 (+1D ¥700)",
+        "price_ja": "前売 ¥1,000 / 当日 ¥2,000（+1D ¥700）",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/545223"}],
+    },
+    # ⑤ IDOL♡PARTY (portal-idol-744ddef877 · 2027-01-03 NAGOYA JAMMIN') — 아카네 P0 나고야 행사 오기.
+    #    공식 TicketDive https://ticketdive.com/event/ip0103 : 開場 12:30 / 開演 12:50 · 前方 ¥4,000 / 一般 ¥1,500 (+1D) ·
+    #    출연 17팀(Lollipop♡CHU / なないろ∞ミルキーウェイ / きっずりたーん！ / AMO million / NO❤AF / みありー / CleeeaN /
+    #    アイアール / Re:bellious / IDOL★ST∀R MINE / dela / グランダルメ / tzmiki / リンカ / 輝きぱにっく / TZTZ / ミラクルファンファーレ！).
+    #    수동 보강 행 portal-idol-744ddef877 이 정본(시각 12:30/12:50·TicketDive 링크는 맞으나 제목이 회장명 'NAGOYA JAMMIN'' 으로, 출연진 10팀만 들어 있음).
+    #    자동 수집 행 portal-idol-d7dfe0e74d('IDOL♡PARTY' · NAGOYA JAMIN · START 16:20)은 시각이 틀려 DUPLICATE_EVENT_DROP_IDS 에서 뺀다.
+    "portal-idol-744ddef877": {
+        "artist": "IDOL♡PARTY",
+        "venue": "NAGOYA JAMMIN'",
+        "venueJa": "NAGOYA JAMMIN'",
+        "time": "OPEN 12:30 / START 12:50",
+        "timeJa": "OPEN 12:30 / START 12:50",
+        "timeText": "OPEN 12:30 / START 12:50",
+        "openTime": "12:30",
+        "startTime": "12:50",
+        "price": "전방 ¥4,000 / 일반 ¥1,500 (+1D)",
+        "price_ja": "前方 ¥4,000 / 一般 ¥1,500（+1D）",
+        "lineup": ["Lollipop♡CHU", "なないろ∞ミルキーウェイ", "きっずりたーん！", "AMO million", "NO♡AF", "みありー",
+                   "CleeeaN", "アイアール", "Re:bellious", "IDOL★ST∀R MINE", "dela", "グランダルメ", "tzmiki", "リンカ",
+                   "輝きぱにっく", "TZTZ", "ミラクルファンファーレ！"],
+        "ticketLinks": [{"label": "TicketDive", "url": "https://ticketdive.com/event/ip0103"}],
+        "walkIn": "unknown",
+    },
+    # ⑥ シュレーディンガーの犬 6th anniversary LIVE『Metaphysics』 (portal-even-6590e89c2c · 12/31 16:00 渋谷ストリームホール) —
+    #    공식 TicketDive https://ticketdive.com/event/Metaphysics : 開場 15:00 / 開演 16:00 · 出演 シュレーディンガーの犬 ·
+    #    VIP ¥30,000 / カメラエリア ¥10,000 / 前方 ¥6,000 / 一般 ¥3,000 / 女性 ¥2,000 / ご招待 ¥1,000 (+1D).
+    "portal-even-6590e89c2c": {
+        "venue": "渋谷ストリームホール",
+        "venueJa": "渋谷ストリームホール",
+        "price": "VIP ¥30,000 / 카메라 ¥10,000 / 전방 ¥6,000 / 일반 ¥3,000 / 여성 ¥2,000 / 초대 ¥1,000 (+1D)",
+        "price_ja": "VIP ¥30,000 / カメラエリア ¥10,000 / 前方 ¥6,000 / 一般 ¥3,000 / 女性 ¥2,000 / ご招待 ¥1,000（+1D）",
+        "ticketLinks": [{"label": "TicketDive", "url": "https://ticketdive.com/event/Metaphysics"}],
+    },
+    # ⑦ ルイード天国 新年SP～ひ・つ・じ ですよ！～ (portal-idol-ef2e7333c3 · 2027-01-04 大阪ルイード) — 유키 QA ⑫ 중복 정본.
+    #    공식 TIGET https://tiget.net/events/544466 : OPEN 19:00 / START 19:20 · ADV ¥3,000 / DOOR ¥3,500 (+1D ¥700) ·
+    #    타임테이블 21:05 ENDING(21:10~22:10 物販). 종료 21:05.
+    "portal-idol-ef2e7333c3": {
+        "endTime": "21:05",
+        "timeText": "OPEN 19:00 / START 19:20 / CLOSE 21:05",
+        "price": "전매 ¥3,000 / 당일 ¥3,500 (+1D ¥700)",
+        "price_ja": "前売 ¥3,000 / 当日 ¥3,500（+1D ¥700）",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/544466"}],
+    },
 }
 
 

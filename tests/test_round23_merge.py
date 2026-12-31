@@ -70,7 +70,7 @@ JUNK = ("KRD8 /matatabi",)
 SHIOU_YOUTUBE = "https://www.youtube.com/@siou0103"
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+    "2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
 }
 
 
@@ -166,6 +166,16 @@ class Round23AliasTests(unittest.TestCase):
     def test_alias_high_8(self):
         self.assertEqual(len(ALIASES), 8)
         for alias, canon in ALIASES:
+            if alias == "涼凪ゆゆ":
+                # 2026-12-31 아카네 QA Part C — 涼凪ゆゆ 를 유일하게 언급하던 LivePocket '生誕祭カンパ協力' 페이지가
+                # 입장권이 아닌 모금 카드(NON_ADMISSION_DROP_IDS·NON_ADMISSION_TITLE_RE)로 빠지면서 별칭 행이 사라졌다.
+                # 별칭 매핑(TEAM_ALIASES · 정본 aliases)은 그대로 유지된다.
+                self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
+                cp = self.pby.get(NORM(canon))
+                self.assertIsNotNone(cp, canon)
+                self.assertIn(alias, cp.get("aliases") or [], alias)
+                self.assertIsNone(self.pby.get(NORM(alias)), alias)
+                continue
             self._check_alias(alias, canon)
 
     def test_illegal_pop_members_augmented(self):
@@ -414,12 +424,12 @@ class Round23CoverageTests(unittest.TestCase):
         self.assertLessEqual(blank, 242)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6996)
-        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["counts"]["members"], 6966)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["teams"], 1385)  # 2026-12-31 보호 5팀 제외
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8105)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                                 "teamsMajor": 58, "teamsUnderground": 1327})
 
     def test_protected_items_preserved(self):
         for fn, exp in SNAPSHOT_SHA256.items():

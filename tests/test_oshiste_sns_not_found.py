@@ -91,7 +91,8 @@ class SnsNotFoundDataTests(unittest.TestCase):
     def test_every_dead_url_is_referenced_by_current_repo_data(self):
         """현재 레포 데이터(idol_teams · team_social)가 실제로 그리는 URL 인지 대조 — 오래된 URL 방지."""
         member_idx, team_idx = bsn.repo_link_index(TEAMS, SOCIAL)
-        allow_unused = {"instagram.com/kinjuri_gram", "tiktok.com/@nanase_iroha00"}   # 수집 당시엔 있었지만 현재 레포 링크 없음
+        allow_unused = {"instagram.com/kinjuri_gram", "tiktok.com/@nanase_iroha00",
+                        "tiktok.com/@yuina_hns"}   # 수집 당시엔 있었지만 현재 레포 링크 없음(마지막은 2026-12-31 보호 팀 멤버 tiktokUrl 제거)
         for scope, idx in (("member", member_idx), ("team", team_idx)):
             for plat in ("instagram", "tiktok"):
                 for u in DOC[scope][plat]:

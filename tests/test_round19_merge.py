@@ -73,7 +73,7 @@ MONODOLL_MEMBERS = ("末原千早里", "井手璃夏")
 RECORE_MEMBERS = ("Neko", "Rena", "Ema", "Yuna", "Fuu")
 SNAPSHOT_SHA256 = {
     "2026-12-28.json": "5c603333bbac1c4cc13420ff715954a78519b01a9b78afdb207bd5e4c18d4490",
-    "2026-12-30.json": "e95072a3005f72e4ca7113ee3c08a12044478f8f573cf7470ff89173d9d10933",
+    "2026-12-30.json": "1e9d4c226a5b3f5824ae2d2900946e6817ba32b1ab597cef56e03552ef3d14fd",
 }
 
 
@@ -150,6 +150,13 @@ class Round19AliasTests(unittest.TestCase):
     def _check_alias(self, alias, canon):
         self.assertEqual(idol.TEAM_ALIASES.get(alias), canon, alias)
         row = self.tby.get(NORM(alias))
+        if alias == "蓼丸いちれん" and row is None:
+            # 2026-12-31 회장 별칭 중복 정리로 蓼丸いちれん 이 들어 있던 라인업 이벤트(ZKS WORLD TOUR 중복 쪽)가 빠지며 별칭 행이 사라짐 — 매핑·정본 aliases 는 유지.
+            cp = self.pby.get(NORM(canon))
+            self.assertIsNotNone(cp, canon)
+            self.assertIn(alias, cp.get("aliases") or [], alias)
+            self.assertIsNone(self.pby.get(NORM(alias)), alias)
+            return
         self.assertIsNotNone(row, alias)
         self.assertEqual(row.get("aliasOf"), canon, alias)
         self.assertIsNone(row.get("photo"), alias)
@@ -168,7 +175,11 @@ class Round19AliasTests(unittest.TestCase):
         # ラフ×ラフ = major → 齋藤有紗 별칭 행도 major. 나머지는 underground 정본.
         self.assertEqual(self.tby[NORM("齋藤有紗")].get("category"), "major")
         for alias, canon in ALIASES:
-            self.assertEqual(self.tby[NORM(alias)].get("category"), self.pby[NORM(canon)].get("category"), alias)
+            row = self.tby.get(NORM(alias))
+            if row is None:
+                self.assertEqual(alias, "蓼丸いちれん")
+            else:
+                self.assertEqual(row.get("category"), self.pby[NORM(canon)].get("category"), alias)
             self.assertIsNone(self.pby.get(NORM(alias)), alias)
 
     def test_monodoll_members_filled(self):
@@ -358,18 +369,22 @@ class Round19CoverageTests(unittest.TestCase):
                 continue
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
         for alias, canon in ALIASES:
-            self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
+            row = self.tby.get(NORM(alias))
+            if row is None:
+                self.assertEqual(alias, "蓼丸いちれん")
+                continue
+            self.assertEqual(row.get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_membercounts(self):
-        self.assertEqual(self.mf["counts"]["members"], 6996)
-        self.assertEqual(self.mf["counts"]["teams"], 1390)
+        self.assertEqual(self.mf["counts"]["members"], 6966)
+        self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8105)
         self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1232)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7097 / 8105.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6447,
-                                                 "teamsMajor": 58, "teamsUnderground": 1332})
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7067 / 8105.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 549, "membersUnderground": 6417,
+                                                 "teamsMajor": 58, "teamsUnderground": 1327})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
         # MONODOLL · Re:CØRE 는 랭킹 대상 팀이 아니다(추가 멤버는 totalMembers 에만 반영).
