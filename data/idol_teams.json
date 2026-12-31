@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-31T15:20:10+09:00",
+ "generatedAt": "2026-12-31T15:43:19+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5106,
@@ -11,9 +11,9 @@
    "null": 4902
   },
   "category": {
-   "underground": 3125,
+   "underground": 3106,
    "major": 464,
-   "artist": 1269,
+   "artist": 1288,
    "null": 248
   },
   "genres": {
@@ -27,8 +27,8 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3594,
-   "artist": 1451,
+   "idol": 3575,
+   "artist": 1470,
    "character": 61,
    "celebrity": 0
   },
@@ -699,7 +699,7 @@
     "portal"
    ],
    "eventCount": 20,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2566",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2566 · 2026-12-31 라운드25 별칭 승격: TEARS → TEARS-ティアーズ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: idolgenba 2027-01-11「IDOL PORT mini Vol.16」(Zirco Tokyo) 26번 출연 표기 TEARS-ティアーズ-(19:35) · TicketDive/LivePocket 동일 이벤트 표기 TEARS · 정본 프로필 members 6인(X @TEARS2022). 보호: 초등학생 이하 근거 없음(보호 플래그 무변경).",
    "photo": "assets/teams/tears.webp",
    "bioJa": "TEARS-ティアーズ-は東京都を拠点に活動するアイドルグループ。ひとことで言うと「可愛いフレッシュ王道系」。現在6人で活動中。",
    "base": "東京",
@@ -753,6 +753,9 @@
      "photo": "assets/teams/tears-m6.webp",
      "xUrl": "https://x.com/mercury__rin"
     }
+   ],
+   "aliases": [
+    "TEARS"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_TEARS2022.webp",
@@ -57517,7 +57520,7 @@
     "portal"
    ],
    "eventCount": 6,
-   "evidence": "contacts.csv 정확 매칭(팀명 'めっ！' → _norm_name 'めっ')",
+   "evidence": "contacts.csv 정확 매칭(팀명 'めっ！' → _norm_name 'めっ') · 2026-12-31 라운드25 별칭 승격: め！ → めっ！ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 心斎橋SUNHALL 2027-01-19「MAD'S iNK presents『狂い倒れ-無料版-』」공식 출연진 めっ！ · TicketDive 동일 이벤트 표기 め！ · idolwatch めっ！(@me_info_) 프로필에 1/19 心斎橋SUNHALL 일정 등재. 보호: 초등학생 이하 근거 없음(보호 플래그 무변경).",
    "photo": "assets/teams/meinfo.webp",
    "bioJa": "めっ！は2025年結成、愛知県を拠点に活動するアイドルグループ。ひとことで言うと「ダメ人間非行少女」。現在7人で活動中。",
    "base": "愛知",
@@ -57591,6 +57594,9 @@
      "photo": "assets/teams/meinfo-m7.webp",
      "xUrl": "https://x.com/ria_nme"
     }
+   ],
+   "aliases": [
+    "め！"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_me_info_.webp",
@@ -112562,13 +112568,22 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "티켓3사 출연 회장 분포 — 출연 회장 분포 東京 2/2 — 東京 2 (LivePocket/TicketDive)",
+   "evidence": "티켓3사 출연 회장 분포 — 출연 회장 분포 東京 2/2 — 東京 2 (LivePocket/TicketDive) · 2026-12-31 라운드25 별칭 승격: 鎮卓半 → 不思議BOYS 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: X @chin_taku 「不思議BOYS リーダー兼プロデューサー」 · 2026-12-31 新宿SAMURAI 大忘年会 타임테이블 「歌司会：鎮卓半」 · ja.wikipedia「チンタク・ハーン(鎮卓半)」= 不思議BOYS 프로듀서 겸 리더(1986-05-27생). 프로필 members 빈칸 → 鎮卓半 보강(membersKo 친타쿠한 · memberCount 1 · memberProfiles 없음). 보호: 성인 · 초등학생 이하 근거 없음(보호 플래그 무변경).",
    "base": "東京",
    "baseKo": "도쿄",
+   "members": [
+    "鎮卓半"
+   ],
    "links": {
     "youtube": "https://www.youtube.com/@FUSHIGIBOYS"
    },
-   "nameKo": "후시기BOYS"
+   "aliases": [
+    "鎮卓半"
+   ],
+   "nameKo": "후시기BOYS",
+   "membersKo": [
+    "친타쿠한"
+   ]
   },
   {
    "name": "中井ささ（JumpingKiss研修生）",
@@ -113566,9 +113581,9 @@
   {
    "name": "大谷萌",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -117008,9 +117023,9 @@
   {
    "name": "藤野あさひ(嶋田あさひ)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -118628,7 +118643,28 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "2026-12-31 라운드25 스캔 — 아이돌 유닛「＋tic color (プラカラ)」(星奈未玖 솔로 체제). 확인 URL: ＋tic color 공식 사이트 프로필 · アイドルシティ 프로필 · 2027-01-10 小林清美32周年記念ライブ 출연(12:30 출번, X @hoshina_miku 告知) · 공식 X https://x.com/hoshina_miku · 공식 사진 https://pbs.twimg.com/profile_images/1665171036546146304/ypMrYW8X_400x400.jpg · アイドルユニット「＋tic color（プラカラ）」。2013年6月2日にデビューし、2016年1月2日からは星奈未玖のソロ体制で活動している。2027年1月10日にはLOFT HEAVENで開かれる「小林清美32周年記念ライブ」に出演する。 · 보호 확인: 2013년 데뷔·연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/ticcolor.webp",
+   "bio": "아이돌 유닛 '＋tic color(플라카라)'. 2013년 6월 2일에 데뷔했고, 2016년 1월 2일부터는 호시나 미쿠의 솔로 체제로 활동하고 있다. 2027년 1월 10일 LOFT HEAVEN에서 열리는 '고바야시 키요미 32주년 기념 라이브'에 출연한다.",
+   "bioJa": "アイドルユニット「＋tic color（プラカラ）」。2013年6月2日にデビューし、2016年1月2日からは星奈未玖のソロ体制で活動している。2027年1月10日にはLOFT HEAVENで開かれる「小林清美32周年記念ライブ」に出演する。",
+   "members": [
+    "星奈未玖"
+   ],
+   "links": {
+    "x": "https://x.com/hoshina_miku",
+    "official": "https://plusticcolorofficial.wixsite.com/plusticcolor",
+    "shop": "https://plusticcolor.thebase.in/"
+   },
+   "aliases": [
+    "＋tic color(プラカラ)",
+    "プラカラ",
+    "+ticcolor"
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1665171036546146304/ypMrYW8X_400x400.jpg",
+   "membersKo": [
+    "호시나미쿠"
+   ]
   },
   {
    "name": "-ACT- Sleepless Endorphine",
@@ -119989,9 +120025,9 @@
   {
    "name": "Ayumi.(織姫よぞら/オリヒメヨゾラ)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120532,9 +120568,9 @@
   {
    "name": "BOZO",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -130523,9 +130559,9 @@
   {
    "name": "Re.ripe",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -131911,9 +131947,9 @@
   {
    "name": "SU",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -132765,7 +132801,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": ""
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2566 · 2026-12-31 라운드25 별칭 승격: TEARS → TEARS-ティアーズ- 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: idolgenba 2027-01-11「IDOL PORT mini Vol.16」(Zirco Tokyo) 26번 출연 표기 TEARS-ティアーズ-(19:35) · TicketDive/LivePocket 동일 이벤트 표기 TEARS · 정본 프로필 members 6인(X @TEARS2022). 보호: 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "aliasOf": "TEARS-ティアーズ-"
   },
   {
    "name": "TENDOUJI",
@@ -139944,8 +139981,25 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "토와냐"
+   "evidence": "2026-12-31 라운드25 스캔 — 솔로 아이돌·탤런트 (元SAY-LA とわん, 2026-09-27 졸업). 확인 URL: idolgenba SAY-LA メンバー とわん 프로필(X @towan_1125, 2026-09-27 졸업) · TIGET とわにゃ 단독 이벤트(2026-12-27 忘年会·2027-01-30 オフ会) · TicketDive 'SAY-LA とわん 撮影会' · 공식 X https://x.com/towan_1125 · 공식 사진 https://pbs.twimg.com/profile_images/2104578591426256896/V0QyFh7e_400x400.jpg · ソロアイドル・タレント。アイドルグループSAY-LAに「とわん」として2024年9月3日に加入し、2026年9月27日に卒業した。現在は「とわにゃ」としてオフ会・撮影会を開催している。2027年1月30日には新宿御苑で開かれる「オフ会・撮影会混合あけおめ」を開催する。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/t209e9c2a.webp",
+   "bio": "솔로 아이돌·탤런트. 아이돌 그룹 SAY-LA에서 '토완'이라는 이름으로 2024년 9월 3일 가입해 2026년 9월 27일 졸업했고, 지금은 '토와냐'라는 이름으로 오프회·촬영회를 열고 있다. 2027년 1월 30일 신주쿠교엔에서 열리는 '오프회·촬영회 혼합 새해 인사'를 개최한다.",
+   "bioJa": "ソロアイドル・タレント。アイドルグループSAY-LAに「とわん」として2024年9月3日に加入し、2026年9月27日に卒業した。現在は「とわにゃ」としてオフ会・撮影会を開催している。2027年1月30日には新宿御苑で開かれる「オフ会・撮影会混合あけおめ」を開催する。",
+   "members": [
+    "とわにゃ"
+   ],
+   "links": {
+    "x": "https://x.com/towan_1125"
+   },
+   "aliases": [
+    "とわん"
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2104578591426256896/V0QyFh7e_400x400.jpg",
+   "nameKo": "토와냐",
+   "membersKo": [
+    "토와냐"
+   ]
   },
   {
    "name": "とわる(アイドル)",
@@ -140704,9 +140758,9 @@
   {
    "name": "ひらたあや(秋葉原カリガリ)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141575,7 +141629,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'めっ！' → _norm_name 'めっ') · 2026-12-31 라운드25 별칭 승격: め！ → めっ！ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 心斎橋SUNHALL 2027-01-19「MAD'S iNK presents『狂い倒れ-無料版-』」공식 출연진 めっ！ · TicketDive 동일 이벤트 표기 め！ · idolwatch めっ！(@me_info_) 프로필에 1/19 心斎橋SUNHALL 일정 등재. 보호: 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "aliasOf": "めっ！",
    "nameKo": "메！"
   },
   {
@@ -142349,9 +142404,9 @@
   {
    "name": "るん",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -143401,9 +143456,9 @@
   {
    "name": "カレンちゃん生誕バンド",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146264,9 +146319,9 @@
   {
    "name": "ヤミテラ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -146566,9 +146621,9 @@
   {
    "name": "レイヤマダ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146905,9 +146960,9 @@
   {
    "name": "一騎",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147740,9 +147795,9 @@
   {
    "name": "人喰いチャウチャウズ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148718,8 +148773,26 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "키타하야시모미지"
+   "evidence": "2026-12-31 라운드25 스캔 — 솔로 아티스트·배우 (元タイプロ 4차 심사 진출). 확인 URL: ファンテック PR TIMES 2025-12-17 · 公式 사이트 BIOGRAPHY: 1999-10-27생, 2025-10-29 'I LOVE MESS' 데뷔 · 2027-01-23 MEN'S FREE LIVE 출연 · 공식 X https://x.com/kaede_k99 · 공식 사진 https://pbs.twimg.com/profile_images/2040036440072179712/vza518Td_400x400.jpg · 音楽と俳優活動を両立するソロアーティスト。2025年10月29日に「I LOVE MESS」でデビューし、1999年10月27日生まれ。2027年1月23日には池袋グローバルリングシアターで開かれる「MEN'S FREE LIVE」に出演する。 · 보호 확인: 1999-10-27생 성인 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/tfd5d9a89.webp",
+   "bio": "음악과 배우 활동을 함께 하는 솔로 아티스트. 2025년 10월 29일 'I LOVE MESS'로 데뷔했으며, 1999년 10월 27일생이다. 2027년 1월 23일 이케부쿠로 글로벌링 시어터에서 열리는 'MEN'S FREE LIVE'에 출연한다.",
+   "bioJa": "音楽と俳優活動を両立するソロアーティスト。2025年10月29日に「I LOVE MESS」でデビューし、1999年10月27日生まれ。2027年1月23日には池袋グローバルリングシアターで開かれる「MEN'S FREE LIVE」に出演する。",
+   "members": [
+    "北林楓"
+   ],
+   "links": {
+    "x": "https://x.com/kaede_k99",
+    "official": "https://kaede-official.com/",
+    "youtube": "https://www.youtube.com/@KaedeKitabayashi.official",
+    "instagram": "https://www.instagram.com/kaede_k99/",
+    "tiktok": "https://www.tiktok.com/@kaede_k99"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2040036440072179712/vza518Td_400x400.jpg",
+   "nameKo": "키타하야시모미지",
+   "membersKo": [
+    "키타바야시카에데"
+   ]
   },
   {
    "name": "北澤苺",
@@ -149578,8 +149651,23 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "츠치호마리나"
+   "evidence": "2026-12-31 라운드25 스캔 — 라이브 아이돌 (インモラリスターR 멤버 → 솔로). 확인 URL: X @10moe15marina 프로필(インモラリスター聖水イエロー担当) · Studio S.B.Q 이벤트 프로필 · 2026-12-31 なんちゃらフェス 출연 · 공식 X https://x.com/10moe15marina · 공식 사진 https://pbs.twimg.com/profile_images/1874304280297168899/df-NPi2H_400x400.jpg · 歌うライブアイドル。アイドルグループインモラリスターで「聖水イエロー」を担当し、ソロでも都内のライブハウスに出演している。Xのプロフィールでは「歩く遊園地屋さん」と名乗る。2026年12月31日にはLa. mamaで開かれた「なんちゃらアイドル主催 2026年〜2027年 年越しなんちゃらフェス！」に出演した。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/ta94d5481.webp",
+   "bio": "노래하는 라이브 아이돌. 아이돌 그룹 인모랄리스터에서 '성수 옐로'를 담당했고, 솔로로도 도쿄의 라이브하우스에 출연하고 있다. X 프로필에서는 스스로를 '걷는 유원지 가게'라고 소개한다. 2026년 12월 31일 La. mama에서 열린 '난차라 아이돌 주최 연말 난차라 페스!'에 출연했다.",
+   "bioJa": "歌うライブアイドル。アイドルグループインモラリスターで「聖水イエロー」を担当し、ソロでも都内のライブハウスに出演している。Xのプロフィールでは「歩く遊園地屋さん」と名乗る。2026年12月31日にはLa. mamaで開かれた「なんちゃらアイドル主催 2026年〜2027年 年越しなんちゃらフェス！」に出演した。",
+   "members": [
+    "土萌まりな"
+   ],
+   "links": {
+    "x": "https://x.com/10moe15marina",
+    "link": "https://lit.link/en/10moe3"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1874304280297168899/df-NPi2H_400x400.jpg",
+   "nameKo": "츠치호마리나",
+   "membersKo": [
+    "토모에마리나"
+   ]
   },
   {
    "name": "地底湖",
@@ -151464,9 +151552,9 @@
   {
    "name": "宮崎りゅう",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -153901,8 +153989,23 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "아케치마도카"
+   "evidence": "2026-12-31 라운드25 스캔 — 버추얼 아이돌 (VEXZ「現想少女らぶぱにっ！」あおいろ担当). 확인 URL: VEXZ 보도자료(2026-12-24) '現想少女らぶぱにっ！：明地まどか' · X 프로필 'VEXZ所属バーチャルアイドルユニット「現想少女らぶぱにっ！」のあおいろ担当' · 2027-01-14 #バチャサミ VIRTUAL IDOL SUMMIT 출연 · 공식 X https://x.com/AkechiMadoka_LP · 공식 사진 https://pbs.twimg.com/profile_images/2050891690542759936/kH_y4NGI_400x400.jpg · VEXZ所属のバーチャルアイドルユニット「現想少女らぶぱにっ！」のあおいろ担当。2026年5月3日にデビューし、誕生日は4月22日。2027年1月14日には秋葉原ANTHEM AKIBAで開かれる「#バチャサミ VIRTUAL IDOL SUMMIT IN ANTHEM AKIBA #9」に出演する。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/tdda10bff.webp",
+   "bio": "VEXZ 소속 버추얼 아이돌 유닛 '현상소녀 러브파니!'의 아오이로(파랑) 담당. 2026년 5월 3일 데뷔했고, 생일은 4월 22일이다. 2027년 1월 14일 아키하바라 ANTHEM AKIBA에서 열리는 '#버차사미 VIRTUAL IDOL SUMMIT IN ANTHEM AKIBA #9'에 출연한다.",
+   "bioJa": "VEXZ所属のバーチャルアイドルユニット「現想少女らぶぱにっ！」のあおいろ担当。2026年5月3日にデビューし、誕生日は4月22日。2027年1月14日には秋葉原ANTHEM AKIBAで開かれる「#バチャサミ VIRTUAL IDOL SUMMIT IN ANTHEM AKIBA #9」に出演する。",
+   "members": [
+    "明地まどか"
+   ],
+   "links": {
+    "x": "https://x.com/AkechiMadoka_LP",
+    "youtube": "https://www.youtube.com/channel/UCy5aIkRAdFp0Lml3s1ap-pA"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2050891690542759936/kH_y4NGI_400x400.jpg",
+   "nameKo": "아케치마도카",
+   "membersKo": [
+    "아케치마도카"
+   ]
   },
   {
    "name": "明瀬美砂",
@@ -154615,9 +154718,9 @@
   {
    "name": "有佐美ひより",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154716,8 +154819,23 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "모치즈키에리스"
+   "evidence": "2026-12-31 라운드25 스캔 — 2.5次元 VTuber·YouTuber (えりす団長⁻望月エリス). 확인 URL: YouTube 채널 소개 'えりす団長(YouTuber)と望月エリス(VTuber)' · BitStar DB 58,400명 · 漆黒ノ協奏曲 月見夜零生誕祭 출연(2027-01-10) · 공식 X https://x.com/Moon666Elice · 공식 사진 https://pbs.twimg.com/profile_images/1775415083054866432/Jw6xlzI0_400x400.jpg · 2.5次元VYouTuber。コスプレや衣装制作、歌とダンスを得意とし、ライブイベント出演など幅広く活動する。元地下アイドルグループD♡ll's Partyのメンバーで、2025年7月26日に活動を終えた。2027年1月10日には池袋LIVE INN ROSAで開かれる「漆黒ノ協奏曲月見夜零生誕祭」に出演する。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/t4495e2c7.webp",
+   "bio": "2.5차원 브이튜버·유튜버. 코스프레와 의상 제작, 노래와 춤을 함께 하며 라이브 이벤트에도 출연한다. 전 underground 아이돌 그룹 D♡ll's Party 소속으로 2025년 7월 26일 활동을 마쳤다. 2027년 1월 10일 이케부쿠로 LIVE INN ROSA에서 열리는 '칠흑노협주곡 츠키미야 레이 생탄제'에 출연한다.",
+   "bioJa": "2.5次元VYouTuber。コスプレや衣装制作、歌とダンスを得意とし、ライブイベント出演など幅広く活動する。元地下アイドルグループD♡ll's Partyのメンバーで、2025年7月26日に活動を終えた。2027年1月10日には池袋LIVE INN ROSAで開かれる「漆黒ノ協奏曲月見夜零生誕祭」に出演する。",
+   "members": [
+    "望月エリス"
+   ],
+   "links": {
+    "x": "https://x.com/Moon666Elice",
+    "youtube": "https://www.youtube.com/channel/UCxBbVpE11ZNFVBOOQSTwdwA"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1775415083054866432/Jw6xlzI0_400x400.jpg",
+   "nameKo": "모치즈키에리스",
+   "membersKo": [
+    "모치즈키에리스"
+   ]
   },
   {
    "name": "朝倉世界一",
@@ -155436,8 +155554,26 @@
     "livehouse"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "마쿠라게이샤시토"
+   "evidence": "2026-12-31 라운드25 스캔 — 地下アイドル·싱어송라이터 (트랜스젠더 MtF, 元「悪女」). 확인 URL: note.com/shitochang_77 프로필 · 2027-01-06 北堀江 club vijon「しとちゃんワンマン応援企画！」개최 · 공식 X https://x.com/akujo_now · 공식 사진 https://pbs.twimg.com/profile_images/2120524736488980480/nIg752ty_400x400.jpg · 兵庫県たつの市出身の地下アイドル・シンガーソングライター。自らトランスジェンダー（MtF）の歌手・作詞作曲家と公表しており、ミスiD2021セミファイナリスト。2026年のNetflix映画『This is I』にまるみ役で出演し、2027年1月6日には北堀江club vijonで開かれる「しとちゃんワンマン応援企画！」に出演する。 · 보호 확인: 1997-07-07생 성인 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/t30de77d3.webp",
+   "bio": "효고현 다츠노시 출신의 underground 아이돌·싱어송라이터. 스스로 트랜스젠더 여성(MtF) 가수·작사작곡가라고 밝히고 있으며, 미스iD2021 세미파이널리스트다. 2026년 넷플릭스 영화 'This is I'에 마루미 역으로 출연했고, 2027년 1월 6일 기타호리에 club vijon에서 열리는 '시토짱 원맨 응원 기획!'에 출연한다.",
+   "bioJa": "兵庫県たつの市出身の地下アイドル・シンガーソングライター。自らトランスジェンダー（MtF）の歌手・作詞作曲家と公表しており、ミスiD2021セミファイナリスト。2026年のNetflix映画『This is I』にまるみ役で出演し、2027年1月6日には北堀江club vijonで開かれる「しとちゃんワンマン応援企画！」に出演する。",
+   "members": [
+    "枕芸者しと"
+   ],
+   "links": {
+    "x": "https://x.com/akujo_now",
+    "link": "https://lit.link/makurageishashito",
+    "youtube": "https://youtube.com/@shitochang_77",
+    "instagram": "https://www.instagram.com/shitochang_77",
+    "tiktok": "https://www.tiktok.com/@shitochang_77"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2120524736488980480/nIg752ty_400x400.jpg",
+   "nameKo": "마쿠라게이샤시토",
+   "membersKo": [
+    "마쿠라게이샤시토"
+   ]
   },
   {
    "name": "林檎を齧った僕たちは。",
@@ -155992,9 +156128,9 @@
   {
    "name": "桜町たろ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156258,9 +156394,9 @@
   {
    "name": "森永。(明治)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157002,9 +157138,9 @@
   {
    "name": "沢口かなみ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158807,8 +158943,22 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "모리타칻타센리"
+   "evidence": "2026-12-31 라운드25 스캔 — 森高千里 \"なりきりアイドル\" (퍼포머·본명 大東明子). 확인 URL: X 프로필 · キャリコネニュース(2022-10-11) 인터뷰 · チケットぴあ 아티스트 페이지 · 2026-12-31 なんちゃらフェス 출연 · 공식 X https://x.com/moritakkata · 공식 사진 https://pbs.twimg.com/profile_images/1974684579769561088/9H4iMAbp_400x400.jpg · 森高千里さんの「なりきりアイドル」として活動するパフォーマー。ものまねではなく「なりきりアイドル」というジャンルを掲げ、都内のライブハウスやイベント会場で活動している。2021年1月にデビューし、これまでの出演数は130本以上。2026年12月31日にはLa. mamaで開かれた「なんちゃらアイドル主催 2026年〜2027年 年越しなんちゃらフェス！」に出演した。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/te6dad6bb.webp",
+   "bio": "모리타카 치사토의 '나리키리(분신) 아이돌'로 활동하는 퍼포머. 흉내가 아닌 '나리키리 아이돌'이라는 장르를 표방하며 도쿄의 라이브하우스와 이벤트 회장에서 활동한다. 2021년 1월 데뷔했고 출연 횟수는 130회를 넘었다. 2026년 12월 31일 La. mama에서 열린 '난차라 아이돌 주최 연말 난차라 페스!'에 출연했다.",
+   "bioJa": "森高千里さんの「なりきりアイドル」として活動するパフォーマー。ものまねではなく「なりきりアイドル」というジャンルを掲げ、都内のライブハウスやイベント会場で活動している。2021年1月にデビューし、これまでの出演数は130本以上。2026年12月31日にはLa. mamaで開かれた「なんちゃらアイドル主催 2026年〜2027年 年越しなんちゃらフェス！」に出演した。",
+   "members": [
+    "盛りたかった千里"
+   ],
+   "links": {
+    "x": "https://x.com/moritakkata"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1974684579769561088/9H4iMAbp_400x400.jpg",
+   "nameKo": "모리타칻타센리",
+   "membersKo": [
+    "모리타캇타치사토"
+   ]
   },
   {
    "name": "相原一心",
@@ -158959,9 +159109,9 @@
   {
    "name": "眠りにつくまで付き合って",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "livehouse"
    ],
@@ -159120,8 +159270,23 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "이시카와사이모미지"
+   "evidence": "2026-12-31 라운드25 스캔 — 솔로 가수·아이돌 (元ご当地アイドル「はちきんガールズ」). 확인 URL: earthrises.jp 프로필 'ご当地アイドル「はちきんガールズ」として活動 ソロとしてもライブ活動' · mora 디스코그래피 (Happy Anniversary 2025-08-27 등) · 2027-01-10 小林清美32周年記念ライブ 출연 · 공식 X https://x.com/ayaka_ishikawa · 공식 사진 https://pbs.twimg.com/profile_images/2072793677567860736/8-4b-od9_400x400.jpg · 高知県出身のソロ歌手・アイドル。高知のご当地アイドル「はちきんガールズ」のメンバーを務め、ソロとしてもライブ活動を続けている。1997年7月2日生まれで、高知県観光特使も務める。2027年1月10日にはLOFT HEAVENで開かれる「小林清美32周年記念ライブ」に出演する。 · 보호 확인: 1997-07-02생 성인 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/te613d8bd.webp",
+   "bio": "고치현 출신의 솔로 가수·아이돌. 고치의 지역 아이돌 '핫치킨 걸즈' 멤버로 활동했고, 솔로로도 라이브 활동을 이어 간다. 1997년 7월 2일생으로 고치현 관광특사를 맡고 있다. 2027년 1월 10일 LOFT HEAVEN에서 열리는 '고바야시 키요미 32주년 기념 라이브'에 출연한다.",
+   "bioJa": "高知県出身のソロ歌手・アイドル。高知のご当地アイドル「はちきんガールズ」のメンバーを務め、ソロとしてもライブ活動を続けている。1997年7月2日生まれで、高知県観光特使も務める。2027年1月10日にはLOFT HEAVENで開かれる「小林清美32周年記念ライブ」に出演する。",
+   "members": [
+    "石川彩楓"
+   ],
+   "links": {
+    "x": "https://x.com/ayaka_ishikawa",
+    "official": "https://earthrises.jp/profile/ishikawa-ayaka"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/2072793677567860736/8-4b-od9_400x400.jpg",
+   "nameKo": "이시카와사이모미지",
+   "membersKo": [
+    "이시카와아야카"
+   ]
   },
   {
    "name": "石松陽菜",
@@ -160743,8 +160908,24 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
-   "nameKo": "차메시"
+   "evidence": "2026-12-31 라운드25 스캔 — VTuber 2.5次元 VSinger (ちゃめし). 확인 URL: SHOWROOM 프로필 'お喋り大好き2.5次元VSinger！' · 茶飯生誕祭-2026- (11/21 江古田 club Dorothy) · 2027-01-17 はぴふる×トリモチ 대반 출연 · 공식 X https://x.com/chameshi1209 · 공식 사진 https://pbs.twimg.com/profile_images/1832038241358487553/XMJO4z3q_400x400.jpg · お喋り大好きな2.5次元VSinger（Live2D）。バーチャルシンガーとして歌や配信を中心に活動している。誕生日は12月9日で、2027年1月17日にはクラブドロシーで開かれる「はぴふる×トリモチ 対バンライブ clubDorothy VS BirdLimeTrap」に出演する。 · 보호 확인: 연령 미공개 — 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "photo": "assets/teams/t38c55b07.webp",
+   "bio": "수다를 좋아하는 2.5차원 버추얼 싱어(브이싱어). 라이브2D 아바타로 노래를 부르며 방송과 라이브를 함께 진행한다. 생일은 12월 9일이며, 2027년 1월 17일 클럽 도로시에서 열리는 '하피후루×토리모치 대반 라이브'에 출연한다.",
+   "bioJa": "お喋り大好きな2.5次元VSinger（Live2D）。バーチャルシンガーとして歌や配信を中心に活動している。誕生日は12月9日で、2027年1月17日にはクラブドロシーで開かれる「はぴふる×トリモチ 対バンライブ clubDorothy VS BirdLimeTrap」に出演する。",
+   "members": [
+    "茶飯"
+   ],
+   "links": {
+    "x": "https://x.com/chameshi1209",
+    "youtube": "https://youtube.com/@chameshi1209",
+    "tiktok": "https://www.tiktok.com/@chameshi1209"
+   },
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://pbs.twimg.com/profile_images/1832038241358487553/XMJO4z3q_400x400.jpg",
+   "nameKo": "차메시",
+   "membersKo": [
+    "차메시"
+   ]
   },
   {
    "name": "荒井芽依",
@@ -162350,7 +162531,8 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "티켓3사 출연 회장 분포 — 출연 회장 분포 東京 2/2 — 東京 2 (LivePocket/TicketDive) · 2026-12-31 라운드25 별칭 승격: 鎮卓半 → 不思議BOYS 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: X @chin_taku 「不思議BOYS リーダー兼プロデューサー」 · 2026-12-31 新宿SAMURAI 大忘年会 타임테이블 「歌司会：鎮卓半」 · ja.wikipedia「チンタク・ハーン(鎮卓半)」= 不思議BOYS 프로듀서 겸 리더(1986-05-27생). 프로필 members 빈칸 → 鎮卓半 보강(membersKo 친타쿠한 · memberCount 1 · memberProfiles 없음). 보호: 성인 · 초등학생 이하 근거 없음(보호 플래그 무변경).",
+   "aliasOf": "不思議BOYS",
    "nameKo": "친스구루한"
   },
   {

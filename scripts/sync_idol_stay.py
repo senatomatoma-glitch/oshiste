@@ -801,6 +801,16 @@ TEAM_ALIASES.update({
     "絵恋ちゃんと楽器": "絵恋ちゃん",
     "出演：LILY&YU": "LILY&YU",
 })
+# 2026-12-31 라운드25 스캔 — 별칭 high 3건 → 정본 별칭(수동 · 정본 프로필 aliases 와 같은 값의 이중 안전장치).
+#  · め！ → めっ！ — 心斎橋SUNHALL 2027-01-19「MAD'S iNK presents『狂い倒れ-無料版-』」공식 출연진 めっ！ · TicketDive 표기 め！ · idolwatch めっ！(@me_info_) 1/19 일정 등재.
+#  · TEARS → TEARS-ティアーズ- — idolgenba 2027-01-11「IDOL PORT mini Vol.16」(Zirco Tokyo) 26번 출연 TEARS-ティアーズ- · TicketDive/LivePocket 표기 TEARS · 정본 프로필 members 6인.
+#  · 鎮卓半 → 不思議BOYS — X @chin_taku 「不思議BOYS リーダー兼プロデューサー」 · 2026-12-31 新宿SAMURAI 大忘年会 타임테이블 「歌司会：鎮卓半」 · プロ필 members 빈칸 → 鎮卓半 보강.
+#  보호 재확인: 3건 모두 성인/공식 생년 공개 · 초등학생 이하 근거 없음 → 보호 플래그 무변경.
+TEAM_ALIASES.update({
+    "め！": "めっ！",
+    "TEARS": "TEARS-ティアーズ-",
+    "鎮卓半": "不思議BOYS",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6508,6 +6518,28 @@ ROUND24SCAN_NON_IDOL_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND24SCAN_NON_IDOL_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND24SCAN_NON_IDOL_ARTIST})
+# 2026-12-31 라운드25 스캔 — 비아이돌 high 19팀 → artist(전원 blank · 분모만 −19).
+#  ① 第10回 ももいろ歌合戦(有明アリーナ 2026-12-31) 엔딩액트·가수·밴드·무용수:
+#     レイヤマダ(シンガーソングライター·배우 · 공식 rayyamada.jp · MS Entertainment · TBS「VIVANT」출연) ·
+#     Ayumi.(織姫よぞら/オリヒメヨゾラ)(女性歌手 · ja.wikipedia 「Ayumi.」別名 織姫よぞら · 主にPCゲーム主題歌 · 2027-01-23 B.G.M Live!!「BACKLOG」) — 아이돌 아님.
+#  ② 下北沢CLUB251 2027-01-08 「カレンちゃん生誕祭2027」· 柴崎mod「Chaos is Me」vol.14 · 대반 라이브 밴드:
+#     カレンちゃん生誕バンド(생일 기념 비상설 밴드 · LivePocket 'Karen-chan Birthday Band') · 人喰いチャウチャウズ(バンド · buppan 분류 'バンド' · 2026-12-31 なんちゃらフェス 출연).
+#  ③ アニソン·歌謡·록·비주얼계 가수·뮤지션·퍼포머:
+#     大谷萌(アニソン歌手 · あさがやドラム 기획) · 有佐美ひより(声優·歌手·작사가 宇佐美日和 · X @hiyori_usami) · 藤野あさひ(嶋田あさひ)(女優·歌手 · ja.wikipedia「嶋田あさひ」) ·
+#     桜町たろ(舞台役者·퍼포머 · X @sakuratarosan · 元秋葉原ディアステージ) · 宮崎りゅう(パークラ 「THE PARTY CLIMAX JAPAN」멤버·元ディアステージ · WEBザテレビジョン) · BOZO(DJ·株式会社ディアステージ 스태프 · dearstage.co.jp/artistall/bozo) ·
+#     ひらたあや(秋葉原カリガリ)(脚本家·연출가·배우 · 元劇団四季 · foriio) · 眠りにつくまで付き合って(俳優 山崎大輝의 솔로 음악 프로젝트 · AniTone Music 2026-12-15 · ja.wikipedia 山崎大輝 別名義) ·
+#     ヤミテラ(ヴィジュアル系バンド · 공식 yamitera.net · vkdb.jp band · X @yamitera_) · るん(シンガーソングライター 2000년생·오키나와 · TuneCore Japan) ·
+#     SU(힙합 아티스트 · TOKYO MX 보도자료 2026-09-24 · ゲルぴよ公式) · 森永。(明治)(うたいて/싱어 · WONDER WORLD vol.18 출연진 · Utaite DB · 공식 웹 프로필 미확인) ·
+#     一騎(大人のアニソンカラオケBAR「サクラ7」점주·퍼포머 小出咲子 · CAMPFIRE · 2027-02-21 一騎&星海しおり 合同バースデーLIVE) · Re.ripe(오사카 4인조 밴드 · X @re_ripe · Mudia '4ピースバンド' · MINAMI WHEEL 2026) ·
+#     沢口かなみ(振付師·댄서 · Pomu Dance Academy 主宰 · SPVRK · ダンス 교실 기획이라 공연 아님).
+#  ⑥ ラウンド25 성분: 초등학생 이하 확인 0건 · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 없음(테스트 확인) ·
+#     전원 blank(미커버) → artist 전환 시 분모만 −19 · artist+underground 금지 가드 준수(category 도 artist).
+ROUND25SCAN_NON_IDOL_ARTIST = (
+    "レイヤマダ", "沢口かなみ", "カレンちゃん生誕バンド", "人喰いチャウチャウズ", "大谷萌", "有佐美ひより", "藤野あさひ(嶋田あさひ)", "桜町たろ", "宮崎りゅう", "BOZO", "ひらたあや(秋葉原カリガリ)",
+    "眠りにつくまで付き合って", "ヤミテラ", "Ayumi.(織姫よぞら/オリヒメヨゾラ)", "るん", "SU", "森永。(明治)", "一騎", "Re.ripe",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND25SCAN_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND25SCAN_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"

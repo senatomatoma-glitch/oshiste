@@ -863,7 +863,7 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
             self.assertNotIn(old, csv_text, old)
         # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
         # 2026-12-31 미성년·주니어 보호 팀(SUGAR MINE·まあちゃん8歳·ハイシーユース) 제외(−3) = 898행
-        self.assertEqual(len(self.targets), 905)  # 2026-12-31 #119981 IG/TT 4팀 추가 → 898→902행
+        self.assertEqual(len(self.targets), 908)  # 2026-12-31 라운드25 병합 신규 프로필 10팀 중 TikTok 3팀 추가 → 905→908행
 
 
 class SnsRankingPageTests(unittest.TestCase):

@@ -338,7 +338,7 @@ class Round24NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2513)
+        self.assertEqual(len(rows), 2523)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -392,13 +392,14 @@ class Round24CoverageTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드24 병합 직후(기준 origin/main b3d22d7f): 팀 5,104 · idol 3,592 · 커버 3,394 = 94.49% · 빈 idol 198 · 프로필 2,513.
+        #  라운드25 병합(2026-12-31): 프로필 2,513 → 2,523 · 팀 5,106 · idol 3,575 · 커버 3,408 = 95.33% · 빈 idol 167.
         #  자동 수집·자정 롤오버로 팀·커버리지 수치는 매일 달라져 하한만 고정한다.
         self.assertGreaterEqual(len(teams), 4500)
         self.assertGreaterEqual(len(idol_teams), 3200)
         self.assertGreaterEqual(len(covered), 2900)
         self.assertGreaterEqual(round(pct, 2), 85.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertEqual(len(self.prof_doc["teams"]), 2513)
+        self.assertEqual(len(self.prof_doc["teams"]), 2523)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
             row = self.tby.get(NORM(name))
@@ -436,22 +437,22 @@ class Round24CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2513)
+        self.assertEqual(sm["totalTeams"], 2523)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 807)
+        self.assertEqual(len(aimi) - 1, 812)
         for name in ("N0NAME", "ゆまっくす", "IDOL★ST∀R MINE"):
             self.assertNotIn(name, aimi_teams, name)   # YouTube 확인 팀은 수집 큐에서 빠진다
         for name in ("Pristella", "メルギル", "きみゆにっ！"):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 905)
+        self.assertEqual(len(tiktok) - 1, 908)
         self.assertIn("N0NAME", tt_teams)
         self.assertIn("姫乃もえ", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 961)
+        self.assertEqual(len(ig) - 1, 963)
         self.assertIn("N0NAME", ig_teams)
         self.assertIn("姫乃もえ", ig_teams)
 
