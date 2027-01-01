@@ -1,23 +1,23 @@
 {
- "generatedAt": "2027-01-02T01:16:03+09:00",
+ "generatedAt": "2027-01-02T02:54:01+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 2057673,
- "sha256": "b09a4223f49961977d9eb7cffbea3dd20f796809c665345bb99717eeea733faa",
+ "outBytes": 2069450,
+ "sha256": "bd840622ae3d48ae53d74fe919e4f82abd47a8e1e4dc2473c31682145b68bdb1",
  "counts": {
   "members": 7211,
   "x": 7211,
   "instagram": 2957,
-  "tiktok": 2963,
+  "tiktok": 2966,
   "badges": {
-   "X": 3745,
+   "X": 3742,
    "X+IG": 503,
    "X+IG+TT": 2454,
-   "X+TT": 509
+   "X+TT": 512
   },
   "uncollected": {
    "instagram": 4254,
-   "tiktok": 4248
+   "tiktok": 4245
   }
  },
  "sources": {
@@ -59,6 +59,12 @@
      "team_site_hub": 7
     },
     "note": "팔로워 수는 하나도 채우지 않음(null 유지) · 미유 배치용 CSV data/targets/osaka_member_ig_targets.csv"
+   },
+   "tokyoUrlBoost": {
+    "what": "도쿄 멤버 Instagram 미수집 중 팀 프로필 memberProfiles[].instagramUrl 보유 175명 — 공유/팀 공식/기존 사용 URL 17건 제외 후 158명 공식 instagramUrl 보강(팔로워는 로그인 벽으로 null 유지)",
+    "collectedAt": "2027-01-02T02:54:01+09:00",
+    "added": 158,
+    "excluded": 17
    }
   },
   "tiktok": {
@@ -458,6 +464,38 @@
      "candidateDead": 11
     },
     "note": "statsV2.followerCount 정확값 · uniqueId 일치 · nickname/signature 로 본인 교차확인 · 팀 공식/다른 멤버 URL 제외. 추정치·0 채우기 0. (unique X handles 792 기준 — 오사카 팀 중복 등재 12행 정리 · 2027-01-02 X +266 반영 후)"
+   },
+   "tokyoScan": {
+    "what": "도쿄 멤버(활동 거점 東京) memberProfiles.tiktokUrl 잔여 110건 공개 HTML statsV2 실측 → 본인 교차확인 3명 채택(kana.sii.i 板倉可奈 CUTIE STREET · m_moka616 美月もか ぴぅきゅーん · pyonnno 姫宮希乃花 ぴぅきゅーん). 가드 유지: 기존 tt_ratio_outlier 3명(tiara_kamiya·melobug_mitsuha·rika_laftia) · 팀 공식 계정 5(nowstorage_·elevyz_jp·paralulu_) · 공유 계정 2(mofrurock_mary_) · not_found 95 · gated 2",
+    "collectedAt": "2027-01-02T02:54:01+09:00",
+    "accepted": 3,
+    "measuredTargets": 110,
+    "heldRatioOutlier": [
+     "tiara_kamiya",
+     "melobug_mitsuha",
+     "rika_laftia"
+    ],
+    "notFound": 95,
+    "gated": 2,
+    "excludedTeamOfficial": 5,
+    "excludedShared": 2,
+    "acceptedHandles": {
+     "kana_cs1111": {
+      "tiktok": 656773,
+      "tiktokHandle": "kana.sii.i",
+      "note": "nickname kana.sii.i · signature 'CUTIE STREETのミントグリーンです🪿'"
+     },
+     "piukyun_moka": {
+      "tiktok": 681,
+      "tiktokHandle": "m_moka616",
+      "note": "nickname 美月もか · signature 'ぴぅきゅーん 赤色'"
+     },
+     "piukyun_nonoka": {
+      "tiktok": 1192,
+      "tiktokHandle": "pyonnno",
+      "note": "nickname ののたん · signature 'ぴぅきゅーん ぴんく担当'"
+     }
+    }
    }
   }
  },
@@ -1058,6 +1096,7 @@
   "2027-01-01 松山あおい(@aoi_15candy) 실측 반영: X 26,506(fxtwitter 공개 실측 2027-01-01 20:31 JST) · Instagram 63,898(@aoi_oix2 · result_miyu_ig_2026-12-30_v2) · TikTok 238,672(@aoi_15candy · result_python_tiktok_2026-12-30) — 솔로라 팀 공식 SNS = 본인 계정이라 팀 스냅샷 실측을 그대로 멤버 값으로 쓴다. members 6,943→6,944 · x 6,943→6,944 · instagram 2,956→2,957 · tiktok 2,878→2,879 · badges X+IG+TT 2,453→2,454.",
   "2027-01-01 椎名みく(@ochapa_miku · おちゃメンタル☆パーティー) 실측 반영: X 383(api.fxtwitter.com/ochapa_miku 공개 실측 2027-01-01 21:47 JST · 팔로워 383 · 보호 아님) · TikTok 90(공개 HTML statsV2 2027-01-01 21:47 JST · uniqueId ochapa_miku · nickname 椎名みく) · Instagram 은 로그인 벽(HTTP 429 → accounts/login)으로 미실측 → 0 이 아니라 null 유지 · uncollected [instagram] · badge X+TT. members 6,944→6,945 · x 6,944→6,945 · instagram 2,957 그대로 · tiktok 2,879→2,880 · badges X+TT 425→426 · uncollected instagram 3,987→3,988 · tiktok 4,065 그대로. rank 재매핑 = 새 X 랭킹 순(椎名みく 6,195위).",
   "2027-01-02 오시스테 X 미수집 멤버 전수 스캔·실측 반영: X 랭킹 신규 266명(프로필 xUrl 실측 A 49 · 솔로 공식 X B 108 · 공식 사이트/링크 멤버 X B 111; 중복 팀 2명 포함 행 0) → members 6945→7211 · x 6945→7211 · instagram 2957 그대로 · tiktok 2880 그대로(신규 멤버 개인 IG/TT 미실측 → null) · badges X 3562→3828 · uncollected instagram 3988→4254 · tiktok 4065→4331. rank 재매핑 = 새 X 랭킹 순.",
-  "2027-01-02 오사카 멤버 TT·IG 크레딧 0 스캔: 오사카(활동 거점 大阪 · X 랭킹 792명 — X 전수 +266명 반영 후) TT 미수집 585명 중 프로필 tiktokUrl 실측 2명(@yakiimo75 4,893 · @ochapa_kosuzu 552) + X 공개 바이오·본인 lit.link 허브 발굴 statsV2 실측 75명 + 팀 공식 사이트 발굴 6명(matatabi 3 · 神薙-時うさぎ- 3) = 83명 추가(추정 0 · 팀 공식/타인 계정 제외 · 닉네임·시그니처 교차확인) · 죽은 링크 20건(프로필 9 · 후보 11, 10221)은 반영 안 함. tiktok 2880→2963 · badges X 3828→3745 · X+IG 503→503 · X+IG+TT 2454→2454 · X+TT 426→509 · uncollected tiktok 4331→4248. Instagram 은 로그인 벽으로 수치 미채움(null 유지) · 공식 소스 확인 instagramUrl 124명 보강(memberProfiles 13 · X 바이오/허브 104 · 팀 공식 사이트 7) · 미유 배치용 data/targets/osaka_member_ig_targets.csv."
+  "2027-01-02 오사카 멤버 TT·IG 크레딧 0 스캔: 오사카(활동 거점 大阪 · X 랭킹 792명 — X 전수 +266명 반영 후) TT 미수집 585명 중 프로필 tiktokUrl 실측 2명(@yakiimo75 4,893 · @ochapa_kosuzu 552) + X 공개 바이오·본인 lit.link 허브 발굴 statsV2 실측 75명 + 팀 공식 사이트 발굴 6명(matatabi 3 · 神薙-時うさぎ- 3) = 83명 추가(추정 0 · 팀 공식/타인 계정 제외 · 닉네임·시그니처 교차확인) · 죽은 링크 20건(프로필 9 · 후보 11, 10221)은 반영 안 함. tiktok 2880→2963 · badges X 3828→3745 · X+IG 503→503 · X+IG+TT 2454→2454 · X+TT 426→509 · uncollected tiktok 4331→4248. Instagram 은 로그인 벽으로 수치 미채움(null 유지) · 공식 소스 확인 instagramUrl 124명 보강(memberProfiles 13 · X 바이오/허브 104 · 팀 공식 사이트 7) · 미유 배치용 data/targets/osaka_member_ig_targets.csv.",
+  "2027-01-02 새벽 배치 — 도쿄 멤버 TikTok 3명 statsV2 실측(tiktok 2963→2966) · 도쿄 멤버 Instagram 공식 URL 158명 보강(수치 null 유지 · counts 불변)."
  ]
 }
