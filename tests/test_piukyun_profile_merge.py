@@ -224,7 +224,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(len(idol_teams) - len(covered), mp["totalEmpty"])
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 2966)
+        self.assertEqual(self.ms["counts"]["tiktok"], 3021)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
         self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)

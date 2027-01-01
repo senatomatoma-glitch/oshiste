@@ -174,7 +174,7 @@ test('data/idol_member_sns.json: 7,211명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
   assert.equal(MEMBER.counts.instagram, 2957, '2026-12-31 2,961 → 2027-01-01 유키 배치4·6 제거 12명 중 IG 보유 5명 감소 · 신규 0 → 2027-01-01 松山あおい 실측 IG 63,898 +1');
-  assert.equal(MEMBER.counts.tiktok, 2966, '2027-01-02 도쿄 멤버 memberProfiles tiktokUrl statsV2 실측 +3 → 2026-12-31 2,881 → 2027-01-01 제거 12명 중 TT 보유 3명 감소 + 신멤버 2명(あまの 523 · 微睡ねむ 248) statsV2 실측 → 松山あおい 실측 TT 238,672 +1 → 椎名みく 공개 HTML statsV2 TT 90 +1');
+  assert.equal(MEMBER.counts.tiktok, 3021, '2027-01-02 도쿄 멤버 memberProfiles tiktokUrl statsV2 실측 +3 → 2026-12-31 2,881 → 2027-01-01 제거 12명 중 TT 보유 3명 감소 + 신멤버 2명(あまの 523 · 微睡ねむ 248) statsV2 실측 → 松山あおい 실측 TT 238,672 +1 → 椎名みく 공개 HTML statsV2 TT 90 +1');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);

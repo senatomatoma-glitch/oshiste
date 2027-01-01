@@ -377,11 +377,11 @@ class Round27ProtectionTests(unittest.TestCase):
         sns = json.loads((ROOT / "data" / "idol_member_sns.json").read_text(encoding="utf-8"))
         rep = json.loads((ROOT / "data" / "member_sns_totals_report.json").read_text(encoding="utf-8"))
         self.assertEqual(rep["counts"]["members"], 7211)
-        self.assertEqual(rep["counts"]["tiktok"], 2966)
+        self.assertEqual(rep["counts"]["tiktok"], 3021)
         self.assertEqual(rep["counts"]["instagram"], 2957)
         self.assertEqual(len(sns["members"]), 7211)
         tt = sum(1 for m in sns["members"] if m.get("tiktok") is not None)
-        self.assertEqual(tt, 2966)
+        self.assertEqual(tt, 3021)
         badges = sns["counts"]["badges"]
         self.assertEqual(badges["X+IG"] + badges["X+IG+TT"], 2957)
         self.assertEqual(badges["X+IG+TT"], 2454)

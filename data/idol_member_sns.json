@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-member-sns-totals/1",
  "version": 1,
- "generatedAt": "2027-01-02T02:54:01+09:00",
+ "generatedAt": "2027-01-02T03:04:23+09:00",
  "isSample": false,
  "status": "final",
  "note": "👤 멤버 랭킹 SNS 멀티 토글([X][Instagram][TikTok])용 멤버 단위 실측값. 수집하지 못한 플랫폼은 0 이 아니라 null(미수집)이며 합계에서는 뺀다. 조인 키는 X 핸들(handle, 소문자).",
@@ -60,6 +60,19 @@
     "collectedAt": "2027-01-02T02:54:01+09:00",
     "added": 158,
     "excluded": 17
+   },
+   "tokyoXbioScan": {
+    "what": "같은 X 바이오 스캔에서 Instagram 링크 후보 39명 → 공유/공식/기존 사용 URL 제외 후 38명 공식 instagramUrl 보강(팔로워는 로그인 벽으로 null 유지)",
+    "collectedAt": "2027-01-02T03:04:23+09:00",
+    "candidates": 39,
+    "added": 38,
+    "excluded": [
+     [
+      "puella_ayu_",
+      "ayuyamabe_official",
+      "official_handle"
+     ]
+    ]
    }
   },
   "tiktok": {
@@ -491,6 +504,294 @@
       "note": "nickname ののたん · signature 'ぴぅきゅーん ぴんく担当'"
      }
     }
+   },
+   "tokyoXbioScan": {
+    "what": "도쿄 멤버(활동 거점 東京) TikTok·IG 미수집 3,369명 X 공개 바이오(x.com Twitterbot OG) 스캔 — t.co 733건 목적지 해석 → TikTok 후보 64명 공개 HTML statsV2 실측 → 이름/팀/본인 X 교차확인 55명 채택(not_found 3·gated 1·error 1·미확인 4 보류)",
+    "collectedAt": "2027-01-02T03:04:23+09:00",
+    "scannedBios": 3369,
+    "biosOk": 3341,
+    "resolvedShortLinks": 733,
+    "ttCandidatesMeasured": 64,
+    "acceptedTiktok": 55,
+    "acceptedHandles": {
+     "himeri_momiyama": {
+      "tiktok": 133950,
+      "tiktokHandle": "momichan_hime",
+      "how": "name"
+     },
+     "puella_ayu_": {
+      "tiktok": 6834,
+      "tiktokHandle": "ayuchan_23",
+      "how": "name"
+     },
+     "runa_festive": {
+      "tiktok": 7797,
+      "tiktokHandle": "shiromiya_runa",
+      "how": "name"
+     },
+     "mydear2020_juri": {
+      "tiktok": 17333,
+      "tiktokHandle": "juria___.official",
+      "how": "name"
+     },
+     "comiqon_sumina": {
+      "tiktok": 2881,
+      "tiktokHandle": "comiqon__sumina",
+      "how": "name"
+     },
+     "yutaka_lvls": {
+      "tiktok": 26672,
+      "tiktokHandle": "nozakiyutaka",
+      "how": "name"
+     },
+     "danthemyume": {
+      "tiktok": 6896,
+      "tiktokHandle": "yume_hashimoto",
+      "how": "name"
+     },
+     "miuna_bokuao": {
+      "tiktok": 5694,
+      "tiktokHandle": "sunaga.miuna_bokuao",
+      "how": "name"
+     },
+     "qumali_fuka": {
+      "tiktok": 1269,
+      "tiktokHandle": "fukababe00",
+      "how": "team"
+     },
+     "tenten_setsuna": {
+      "tiktok": 1957,
+      "tiktokHandle": "tenten_setsuna",
+      "how": "name"
+     },
+     "sora_teddy_": {
+      "tiktok": 605,
+      "tiktokHandle": "sora_teddy_",
+      "how": "name"
+     },
+     "hitomin_0112": {
+      "tiktok": 3101,
+      "tiktokHandle": "hitomin_0112",
+      "how": "name"
+     },
+     "danthemmeisa": {
+      "tiktok": 8021,
+      "tiktokHandle": "meisa_shiozaki",
+      "how": "name"
+     },
+     "maren_noreco": {
+      "tiktok": 2256,
+      "tiktokHandle": "012m_aren7",
+      "how": "team"
+     },
+     "_minatoyukiko": {
+      "tiktok": 6265,
+      "tiktokHandle": "_minatoyukiko",
+      "how": "name"
+     },
+     "mikuri_p1que": {
+      "tiktok": 814,
+      "tiktokHandle": "hanasechan",
+      "how": "team"
+     },
+     "mashirotsumugi": {
+      "tiktok": 2290,
+      "tiktokHandle": "tsumugi_mashiro",
+      "how": "team"
+     },
+     "ishihara_sasa": {
+      "tiktok": 3787,
+      "tiktokHandle": "ishihara_sasa",
+      "how": "name"
+     },
+     "reki_tibibou": {
+      "tiktok": 17187,
+      "tiktokHandle": "reki_tibibou",
+      "how": "name"
+     },
+     "qumali_mizuki": {
+      "tiktok": 1222,
+      "tiktokHandle": "__mizzzuki",
+      "how": "team"
+     },
+     "nakano_miyu0530": {
+      "tiktok": 3026,
+      "tiktokHandle": "nakano_miyu",
+      "how": "name"
+     },
+     "miu_takanohashi": {
+      "tiktok": 4520,
+      "tiktokHandle": "miu_chaaan",
+      "how": "name"
+     },
+     "desdes_mono": {
+      "tiktok": 1056,
+      "tiktokHandle": "namakemonodeees1020",
+      "how": "name"
+     },
+     "imy__miyu": {
+      "tiktok": 2235,
+      "tiktokHandle": "miyu_yamashita",
+      "how": "name"
+     },
+     "dokusai_maru": {
+      "tiktok": 396,
+      "tiktokHandle": "dokusai_maru",
+      "how": "name"
+     },
+     "kazalin_aoi": {
+      "tiktok": 197,
+      "tiktokHandle": "kazalin_aoi0",
+      "how": "name"
+     },
+     "uproach_noa": {
+      "tiktok": 3590,
+      "tiktokHandle": "uproach_noa",
+      "how": "name"
+     },
+     "mif_rito": {
+      "tiktok": 935,
+      "tiktokHandle": "amnetrito",
+      "how": "name"
+     },
+     "nozaki_nana_": {
+      "tiktok": 237,
+      "tiktokHandle": "nozaki_nana_",
+      "how": "name"
+     },
+     "yumika_p1que": {
+      "tiktok": 3313,
+      "tiktokHandle": "yumika0313",
+      "how": "name"
+     },
+     "fu_noframe": {
+      "tiktok": 133,
+      "tiktokHandle": "fu_noframe",
+      "how": "name"
+     },
+     "avaclub_oto": {
+      "tiktok": 118,
+      "tiktokHandle": "oto.o_oto",
+      "how": "name"
+     },
+     "tulletube_kuna": {
+      "tiktok": 5321,
+      "tiktokHandle": "kun_san00",
+      "how": "name"
+     },
+     "rea_katacoto": {
+      "tiktok": 3209,
+      "tiktokHandle": "rea__.tsuki20",
+      "how": "name"
+     },
+     "asari_yuuhi": {
+      "tiktok": 929,
+      "tiktokHandle": "asari_yuhi",
+      "how": "name"
+     },
+     "congrazie_rin": {
+      "tiktok": 805,
+      "tiktokHandle": "richa32518",
+      "how": "team"
+     },
+     "nno_miyari": {
+      "tiktok": 257,
+      "tiktokHandle": "nno_miyari",
+      "how": "name"
+     },
+     "congrazie_umi": {
+      "tiktok": 1810,
+      "tiktokHandle": "umi_hoshina_",
+      "how": "name"
+     },
+     "sazanamiyuina": {
+      "tiktok": 99,
+      "tiktokHandle": "sazanamiyuina",
+      "how": "name"
+     },
+     "mm___ll_": {
+      "tiktok": 5964,
+      "tiktokHandle": "mi___637",
+      "how": "name"
+     },
+     "yoyojo_honoka": {
+      "tiktok": 169,
+      "tiktokHandle": "yoyojo_honoka",
+      "how": "name"
+     },
+     "kurumi_mupuri": {
+      "tiktok": 1616,
+      "tiktokHandle": "kurumi_mupuri",
+      "how": "name"
+     },
+     "honoka_apself": {
+      "tiktok": 257,
+      "tiktokHandle": "honoka.pyon_",
+      "how": "team"
+     },
+     "charmpal_mai": {
+      "tiktok": 62,
+      "tiktokHandle": "charmpal_mai",
+      "how": "name"
+     },
+     "mysta_mero": {
+      "tiktok": 270,
+      "tiktokHandle": "akamastouux",
+      "how": "name"
+     },
+     "kururin_star963": {
+      "tiktok": 627,
+      "tiktokHandle": "9638ni_to",
+      "how": "name"
+     },
+     "haruna_katacoto": {
+      "tiktok": 1269,
+      "tiktokHandle": "haruna_otsk",
+      "how": "name"
+     },
+     "yoyojo_rara": {
+      "tiktok": 253,
+      "tiktokHandle": "yoyojo_rara",
+      "how": "name"
+     },
+     "nacha_____nn": {
+      "tiktok": 993,
+      "tiktokHandle": "fukanana_",
+      "how": "name"
+     },
+     "himeto_radi": {
+      "tiktok": 479,
+      "tiktokHandle": "himechan_radi",
+      "how": "name"
+     },
+     "sr_miumiu_": {
+      "tiktok": 119,
+      "tiktokHandle": "sr_miumiu_13",
+      "how": "name"
+     },
+     "imymemine0930": {
+      "tiktok": 312,
+      "tiktokHandle": "ainy0930",
+      "how": "name"
+     },
+     "__hina0": {
+      "tiktok": 120,
+      "tiktokHandle": "hinachan_33",
+      "how": "name"
+     },
+     "sui_lovelalala": {
+      "tiktok": 231,
+      "tiktokHandle": "sui_hamori",
+      "how": "name"
+     },
+     "aki_apself": {
+      "tiktok": 85,
+      "tiktokHandle": "aki_apself",
+      "how": "name"
+     }
+    },
+    "igUrlAdded": 38,
+    "igUrlExcluded": 1
    }
   }
  },
@@ -498,16 +799,16 @@
   "members": 7211,
   "x": 7211,
   "instagram": 2957,
-  "tiktok": 2966,
+  "tiktok": 3021,
   "badges": {
-   "X": 3742,
+   "X": 3687,
    "X+IG": 503,
    "X+IG+TT": 2454,
-   "X+TT": 512
+   "X+TT": 567
   },
   "uncollected": {
    "instagram": 4254,
-   "tiktok": 4245
+   "tiktok": 4190
   }
  },
  "members": [
@@ -2262,7 +2563,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/yamano_arisu_/"
   },
   {
    "handle": "mipo_yoruami",
@@ -3257,7 +3559,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/marimatu0627/"
   },
   {
    "handle": "nacky_k829",
@@ -3942,7 +4245,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/hinatayui0826/"
   },
   {
    "handle": "aoiringo_01",
@@ -3965,16 +4269,17 @@
    "rank": 206,
    "x": 51126,
    "instagram": null,
-   "tiktok": null,
-   "total": 51126,
+   "tiktok": 133950,
+   "total": 185076,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@momichan_hime"
   },
   {
    "handle": "b00kmarker_nii3",
@@ -6434,7 +6739,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/iwamotoriko_bokuao/"
   },
   {
    "handle": "sorara_akb48",
@@ -6542,16 +6848,17 @@
    "rank": 360,
    "x": 30762,
    "instagram": null,
-   "tiktok": null,
-   "total": 30762,
+   "tiktok": 6834,
+   "total": 37596,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@ayuchan_23"
   },
   {
    "handle": "stu48_sayan",
@@ -8132,7 +8439,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/_kanaloco_/"
   },
   {
    "handle": "kuru2_official",
@@ -9000,7 +9308,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/nanasukepower/"
   },
   {
    "handle": "mydear2020_nana",
@@ -9455,7 +9764,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/jonagold_0323/"
   },
   {
    "handle": "mion12mi20on",
@@ -10066,7 +10376,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/_yuua__4649o0/"
   },
   {
    "handle": "riian_nc0509",
@@ -10341,16 +10652,17 @@
    "rank": 587,
    "x": 19391,
    "instagram": null,
-   "tiktok": null,
-   "total": 19391,
+   "tiktok": 7797,
+   "total": 27188,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@shiromiya_runa"
   },
   {
    "handle": "kanon_nmks",
@@ -10602,7 +10914,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/saki_kondo223/"
   },
   {
    "handle": "toyota_kanami",
@@ -11176,16 +11489,17 @@
    "rank": 637,
    "x": 17874,
    "instagram": null,
-   "tiktok": null,
-   "total": 17874,
+   "tiktok": 17333,
+   "total": 35207,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@juria___.official"
   },
   {
    "handle": "__38hpy",
@@ -12212,17 +12526,18 @@
    "rank": 699,
    "x": 16281,
    "instagram": null,
-   "tiktok": null,
-   "total": 16281,
+   "tiktok": 2881,
+   "total": 19162,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X",
-   "instagramUrl": "https://www.instagram.com/comiqon_sumina/"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "instagramUrl": "https://www.instagram.com/comiqon_sumina/",
+   "tiktokUrl": "https://www.tiktok.com/@comiqon__sumina"
   },
   {
    "handle": "emu_swal",
@@ -14576,7 +14891,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/yu_ma_912/"
   },
   {
    "handle": "knyam0",
@@ -16659,16 +16975,17 @@
    "rank": 965,
    "x": 11690,
    "instagram": null,
-   "tiktok": null,
-   "total": 11690,
+   "tiktok": 26672,
+   "total": 38362,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@nozakiyutaka"
   },
   {
    "handle": "aivery_hinata",
@@ -17307,16 +17624,17 @@
    "rank": 1004,
    "x": 11157,
    "instagram": null,
-   "tiktok": null,
-   "total": 11157,
+   "tiktok": 6896,
+   "total": 18053,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@yume_hashimoto"
   },
   {
    "handle": "kaede_nanataki",
@@ -18176,16 +18494,18 @@
    "rank": 1056,
    "x": 10508,
    "instagram": null,
-   "tiktok": null,
-   "total": 10508,
+   "tiktok": 5694,
+   "total": 16202,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@sunaga.miuna_bokuao",
+   "instagramUrl": "https://www.instagram.com/sunaga.miuna_bokuao/"
   },
   {
    "handle": "meari_pchuu",
@@ -18776,16 +19096,18 @@
    "rank": 1092,
    "x": 10236,
    "instagram": null,
-   "tiktok": null,
-   "total": 10236,
+   "tiktok": 1269,
+   "total": 11505,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@fukababe00",
+   "instagramUrl": "https://www.instagram.com/fukababe/"
   },
   {
    "handle": "5ir8",
@@ -19305,7 +19627,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/aibeck_sayano/"
   },
   {
    "handle": "fuma_lvls",
@@ -20107,16 +20430,17 @@
    "rank": 1172,
    "x": 9298,
    "instagram": null,
-   "tiktok": null,
-   "total": 9298,
+   "tiktok": 1957,
+   "total": 11255,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@tenten_setsuna"
   },
   {
    "handle": "omoto_yukina628",
@@ -20680,7 +21004,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/kuuso_mayupi/"
   },
   {
    "handle": "akari_hanayama",
@@ -24831,7 +25156,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/koharu_h523/"
   },
   {
    "handle": "kanon_curet",
@@ -27479,16 +27805,17 @@
    "rank": 1615,
    "x": 6239,
    "instagram": null,
-   "tiktok": null,
-   "total": 6239,
+   "tiktok": 605,
+   "total": 6844,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@sora_teddy_"
   },
   {
    "handle": "dela_haruna",
@@ -30073,7 +30400,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/iotan_0210/"
   },
   {
    "handle": "hkt_minami",
@@ -30836,7 +31164,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/sakurai.h7620/"
   },
   {
    "handle": "tenran_azuki",
@@ -32917,7 +33246,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/kanon_merise/"
   },
   {
    "handle": "heroineismexxx",
@@ -35079,7 +35409,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/nakashima_rei/"
   },
   {
    "handle": "kareai_miku",
@@ -37496,16 +37827,17 @@
    "rank": 2217,
    "x": 4164,
    "instagram": null,
-   "tiktok": null,
-   "total": 4164,
+   "tiktok": 3101,
+   "total": 7265,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@hitomin_0112"
   },
   {
    "handle": "ren_poutan",
@@ -41719,16 +42051,17 @@
    "rank": 2471,
    "x": 3579,
    "instagram": null,
-   "tiktok": null,
-   "total": 3579,
+   "tiktok": 8021,
+   "total": 11600,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@meisa_shiozaki"
   },
   {
    "handle": "ivy__marie",
@@ -42227,7 +42560,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/honchi_mau/"
   },
   {
    "handle": "gandemi_ria",
@@ -43902,16 +44236,17 @@
    "rank": 2603,
    "x": 3348,
    "instagram": null,
-   "tiktok": null,
-   "total": 3348,
+   "tiktok": 2256,
+   "total": 5604,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@012m_aren7"
   },
   {
    "handle": "yorumeru_ririka",
@@ -44002,16 +44337,17 @@
    "rank": 2609,
    "x": 3334,
    "instagram": null,
-   "tiktok": null,
-   "total": 3334,
+   "tiktok": 6265,
+   "total": 9599,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@_minatoyukiko"
   },
   {
    "handle": "oharu0926",
@@ -47115,16 +47451,18 @@
    "rank": 2797,
    "x": 2997,
    "instagram": null,
-   "tiktok": null,
-   "total": 2997,
+   "tiktok": 814,
+   "total": 3811,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@hanasechan",
+   "instagramUrl": "https://www.instagram.com/mikuri_p1que/"
   },
   {
    "handle": "chisaty_tp",
@@ -48342,7 +48680,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/ami_nicora/"
   },
   {
    "handle": "ainomiyako__",
@@ -51001,7 +51340,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/maho_caeca/"
   },
   {
    "handle": "mako_tohkei",
@@ -52355,7 +52695,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/minami_caeca/"
   },
   {
    "handle": "stn_towa",
@@ -55016,16 +55357,17 @@
    "rank": 3272,
    "x": 2290,
    "instagram": null,
-   "tiktok": null,
-   "total": 2290,
+   "tiktok": 2290,
+   "total": 4580,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@tsumugi_mashiro"
   },
   {
    "handle": "sara_mystear",
@@ -61012,7 +61354,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/mizuho_otsuka/"
   },
   {
    "handle": "natsumi_divivor",
@@ -61083,16 +61426,17 @@
    "rank": 3639,
    "x": 1898,
    "instagram": null,
-   "tiktok": null,
-   "total": 1898,
+   "tiktok": 3787,
+   "total": 5685,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@ishihara_sasa"
   },
   {
    "handle": "rei_lxl",
@@ -62001,7 +62345,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/chiyonoide/"
   },
   {
    "handle": "nanami_robin",
@@ -63960,7 +64305,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/onmi___chan/"
   },
   {
    "handle": "urara_sunnyc",
@@ -66308,16 +66654,17 @@
    "rank": 3956,
    "x": 1598,
    "instagram": null,
-   "tiktok": null,
-   "total": 1598,
+   "tiktok": 17187,
+   "total": 18785,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@reki_tibibou"
   },
   {
    "handle": "roylimi_mairi",
@@ -67496,16 +67843,18 @@
    "rank": 4028,
    "x": 1556,
    "instagram": null,
-   "tiktok": null,
-   "total": 1556,
+   "tiktok": 1222,
+   "total": 2778,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@__mizzzuki",
+   "instagramUrl": "https://www.instagram.com/__mizzzki/"
   },
   {
    "handle": "afters_uca",
@@ -67627,16 +67976,17 @@
    "rank": 4036,
    "x": 1548,
    "instagram": null,
-   "tiktok": null,
-   "total": 1548,
+   "tiktok": 3026,
+   "total": 4574,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@nakano_miyu"
   },
   {
    "handle": "toolto_yuki",
@@ -67822,16 +68172,17 @@
    "rank": 4048,
    "x": 1538,
    "instagram": null,
-   "tiktok": null,
-   "total": 1538,
+   "tiktok": 4520,
+   "total": 6058,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@miu_chaaan"
   },
   {
    "handle": "paramili_nier",
@@ -73721,7 +74072,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/miha.0313/"
   },
   {
    "handle": "mikoto_fanfil",
@@ -75901,16 +76253,17 @@
    "rank": 4538,
    "x": 1199,
    "instagram": null,
-   "tiktok": null,
-   "total": 1199,
+   "tiktok": 1056,
+   "total": 2255,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@namakemonodeees1020"
   },
   {
    "handle": "himari_snag",
@@ -76397,16 +76750,17 @@
    "rank": 4568,
    "x": 1187,
    "instagram": null,
-   "tiktok": null,
-   "total": 1187,
+   "tiktok": 2235,
+   "total": 3422,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@miyu_yamashita"
   },
   {
    "handle": "makeone_sachika",
@@ -76575,16 +76929,17 @@
    "rank": 4579,
    "x": 1180,
    "instagram": null,
-   "tiktok": null,
-   "total": 1180,
+   "tiktok": 396,
+   "total": 1576,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@dokusai_maru"
   },
   {
    "handle": "m1ya819",
@@ -77115,16 +77470,17 @@
    "rank": 4612,
    "x": 1164,
    "instagram": null,
-   "tiktok": null,
-   "total": 1164,
+   "tiktok": 197,
+   "total": 1361,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@kazalin_aoi0"
   },
   {
    "handle": "utau_chiruchiru",
@@ -80036,16 +80392,18 @@
    "rank": 4789,
    "x": 1078,
    "instagram": null,
-   "tiktok": null,
-   "total": 1078,
+   "tiktok": 3590,
+   "total": 4668,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@uproach_noa",
+   "instagramUrl": "https://www.instagram.com/uproach_noa/"
   },
   {
    "handle": "kurumi_droptune",
@@ -80579,16 +80937,18 @@
    "rank": 4822,
    "x": 1059,
    "instagram": null,
-   "tiktok": null,
-   "total": 1059,
+   "tiktok": 935,
+   "total": 1994,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@amnetrito",
+   "instagramUrl": "https://www.instagram.com/rito_mif/"
   },
   {
    "handle": "iwi_yui",
@@ -80801,7 +81161,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/yuzuha_kusunoki_/"
   },
   {
    "handle": "cotei_miyo",
@@ -82914,16 +83275,18 @@
    "rank": 4964,
    "x": 996,
    "instagram": null,
-   "tiktok": null,
-   "total": 996,
+   "tiktok": 237,
+   "total": 1233,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@nozaki_nana_",
+   "instagramUrl": "https://www.instagram.com/nozaki_nana_/"
   },
   {
    "handle": "plusalpha_nene",
@@ -83027,16 +83390,17 @@
    "rank": 4971,
    "x": 993,
    "instagram": null,
-   "tiktok": null,
-   "total": 993,
+   "tiktok": 3313,
+   "total": 4306,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@yumika0313"
   },
   {
    "handle": "kotori_hlw",
@@ -89250,16 +89614,17 @@
    "rank": 5350,
    "x": 788,
    "instagram": null,
-   "tiktok": null,
-   "total": 788,
+   "tiktok": 133,
+   "total": 921,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@fu_noframe"
   },
   {
    "handle": "nayu_unieur",
@@ -91324,16 +91689,17 @@
    "rank": 5477,
    "x": 735,
    "instagram": null,
-   "tiktok": null,
-   "total": 735,
+   "tiktok": 118,
+   "total": 853,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@oto.o_oto"
   },
   {
    "handle": "sanu_taiga",
@@ -94024,16 +94390,17 @@
    "rank": 5641,
    "x": 672,
    "instagram": null,
-   "tiktok": null,
-   "total": 672,
+   "tiktok": 5321,
+   "total": 5993,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@kun_san00"
   },
   {
    "handle": "ziga_garu",
@@ -94137,16 +94504,17 @@
    "rank": 5648,
    "x": 670,
    "instagram": null,
-   "tiktok": null,
-   "total": 670,
+   "tiktok": 3209,
+   "total": 3879,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@rea__.tsuki20"
   },
   {
    "handle": "shippo_chiaki",
@@ -95124,16 +95492,17 @@
    "rank": 5708,
    "x": 650,
    "instagram": null,
-   "tiktok": null,
-   "total": 650,
+   "tiktok": 929,
+   "total": 1579,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@asari_yuhi"
   },
   {
    "handle": "ram_tenharo",
@@ -97112,16 +97481,17 @@
    "rank": 5830,
    "x": 594,
    "instagram": null,
-   "tiktok": null,
-   "total": 594,
+   "tiktok": 805,
+   "total": 1399,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@richa32518"
   },
   {
    "handle": "nagi_akzn",
@@ -98847,16 +99217,17 @@
    "rank": 5936,
    "x": 556,
    "instagram": null,
-   "tiktok": null,
-   "total": 556,
+   "tiktok": 257,
+   "total": 813,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@nno_miyari"
   },
   {
    "handle": "rram_aoi",
@@ -101305,16 +101676,17 @@
    "rank": 6087,
    "x": 498,
    "instagram": null,
-   "tiktok": null,
-   "total": 498,
+   "tiktok": 1810,
+   "total": 2308,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@umi_hoshina_"
   },
   {
    "handle": "kiko_nagi",
@@ -101616,16 +101988,17 @@
    "rank": 6106,
    "x": 495,
    "instagram": null,
-   "tiktok": null,
-   "total": 495,
+   "tiktok": 99,
+   "total": 594,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@sazanamiyuina"
   },
   {
    "handle": "miraiskirt_yi",
@@ -103762,7 +104135,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/mo__mo__1_3/"
   },
   {
    "handle": "mokanyan_105",
@@ -103899,16 +104273,17 @@
    "rank": 6245,
    "x": 448,
    "instagram": null,
-   "tiktok": null,
-   "total": 448,
+   "tiktok": 5964,
+   "total": 6412,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@mi___637"
   },
   {
    "handle": "ri__ka_m",
@@ -104031,16 +104406,18 @@
    "rank": 6253,
    "x": 445,
    "instagram": null,
-   "tiktok": null,
-   "total": 445,
+   "tiktok": 169,
+   "total": 614,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@yoyojo_honoka",
+   "instagramUrl": "https://www.instagram.com/yoyojo_honoka/"
   },
   {
    "handle": "lielilieshui",
@@ -104258,16 +104635,17 @@
    "rank": 6267,
    "x": 441,
    "instagram": null,
-   "tiktok": null,
-   "total": 441,
+   "tiktok": 1616,
+   "total": 2057,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@kurumi_mupuri"
   },
   {
    "handle": "ndia_naco",
@@ -105083,16 +105461,17 @@
    "rank": 6318,
    "x": 424,
    "instagram": null,
-   "tiktok": null,
-   "total": 424,
+   "tiktok": 257,
+   "total": 681,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@honoka.pyon_"
   },
   {
    "handle": "ruu_rune",
@@ -105245,16 +105624,17 @@
    "rank": 6328,
    "x": 418,
    "instagram": null,
-   "tiktok": null,
-   "total": 418,
+   "tiktok": 62,
+   "total": 480,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@charmpal_mai"
   },
   {
    "handle": "connect_marin",
@@ -105626,16 +106006,17 @@
    "rank": 6351,
    "x": 411,
    "instagram": null,
-   "tiktok": null,
-   "total": 411,
+   "tiktok": 270,
+   "total": 681,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@akamastouux"
   },
   {
    "handle": "usa_shirahane",
@@ -106262,16 +106643,17 @@
    "rank": 6390,
    "x": 397,
    "instagram": null,
-   "tiktok": null,
-   "total": 397,
+   "tiktok": 627,
+   "total": 1024,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@9638ni_to"
   },
   {
    "handle": "rinco____rin",
@@ -106736,16 +107118,17 @@
    "rank": 6419,
    "x": 384,
    "instagram": null,
-   "tiktok": null,
-   "total": 384,
+   "tiktok": 1269,
+   "total": 1653,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@haruna_otsk"
   },
   {
    "handle": "karen_prologue",
@@ -107129,16 +107512,17 @@
    "rank": 6443,
    "x": 378,
    "instagram": null,
-   "tiktok": null,
-   "total": 378,
+   "tiktok": 253,
+   "total": 631,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@yoyojo_rara"
   },
   {
    "handle": "ryo_purplemoon",
@@ -108447,16 +108831,17 @@
    "rank": 6524,
    "x": 347,
    "instagram": null,
-   "tiktok": null,
-   "total": 347,
+   "tiktok": 993,
+   "total": 1340,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@fukanana_"
   },
   {
    "handle": "chamhapi_waara",
@@ -108480,16 +108865,17 @@
    "rank": 6526,
    "x": 346,
    "instagram": null,
-   "tiktok": null,
-   "total": 346,
+   "tiktok": 479,
+   "total": 825,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@himechan_radi"
   },
   {
    "handle": "nuagemie_meroa",
@@ -110776,7 +111162,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/hima_saihate/"
   },
   {
    "handle": "eru_icenuts",
@@ -111925,16 +112312,17 @@
    "rank": 6737,
    "x": 268,
    "instagram": null,
-   "tiktok": null,
-   "total": 268,
+   "tiktok": 119,
+   "total": 387,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@sr_miumiu_13"
   },
   {
    "handle": "emiri_alicerevo",
@@ -112031,7 +112419,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/konoha_amane/"
   },
   {
    "handle": "niko_kmpj",
@@ -112395,16 +112784,17 @@
    "rank": 6766,
    "x": 258,
    "instagram": null,
-   "tiktok": null,
-   "total": 258,
+   "tiktok": 312,
+   "total": 570,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@ainy0930"
   },
   {
    "handle": "karma_chima",
@@ -115734,32 +116124,34 @@
    "rank": 6971,
    "x": 182,
    "instagram": null,
-   "tiktok": null,
-   "total": 182,
+   "tiktok": 120,
+   "total": 302,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@hinachan_33"
   },
   {
    "handle": "sui_lovelalala",
    "rank": 6972,
    "x": 182,
    "instagram": null,
-   "tiktok": null,
-   "total": 182,
+   "tiktok": 231,
+   "total": 413,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@sui_hamori"
   },
   {
    "handle": "yuzu_hlw",
@@ -118967,16 +119359,17 @@
    "rank": 7170,
    "x": 83,
    "instagram": null,
-   "tiktok": null,
-   "total": 83,
+   "tiktok": 85,
+   "total": 168,
    "platforms": [
-    "x"
-   ],
-   "uncollected": [
-    "instagram",
+    "x",
     "tiktok"
    ],
-   "badge": "X"
+   "uncollected": [
+    "instagram"
+   ],
+   "badge": "X+TT",
+   "tiktokUrl": "https://www.tiktok.com/@aki_apself"
   },
   {
    "handle": "sena_melotra",
@@ -119153,7 +119546,8 @@
     "instagram",
     "tiktok"
    ],
-   "badge": "X"
+   "badge": "X",
+   "instagramUrl": "https://www.instagram.com/shocikuumeko/"
   },
   {
    "handle": "idere_mashiro",
@@ -119867,6 +120261,7 @@
   "2027-01-01 椎名みく(@ochapa_miku · おちゃメンタル☆パーティー) 실측 반영: X 383(api.fxtwitter.com/ochapa_miku 공개 실측 2027-01-01 21:47 JST · 팔로워 383 · 보호 아님) · TikTok 90(공개 HTML statsV2 2027-01-01 21:47 JST · uniqueId ochapa_miku · nickname 椎名みく) · Instagram 은 로그인 벽(HTTP 429 → accounts/login)으로 미실측 → 0 이 아니라 null 유지 · uncollected [instagram] · badge X+TT. members 6,944→6,945 · x 6,944→6,945 · instagram 2,957 그대로 · tiktok 2,879→2,880 · badges X+TT 425→426 · uncollected instagram 3,987→3,988 · tiktok 4,065 그대로. rank 재매핑 = 새 X 랭킹 순(椎名みく 6,195위).",
   "2027-01-02 오시스테 X 미수집 멤버 전수 스캔·실측 반영: X 랭킹 신규 266명(프로필 xUrl 실측 A 49 · 솔로 공식 X B 108 · 공식 사이트/링크 멤버 X B 111; 중복 팀 2명 포함 행 0) → members 6945→7211 · x 6945→7211 · instagram 2957 그대로 · tiktok 2880 그대로(신규 멤버 개인 IG/TT 미실측 → null) · badges X 3562→3828 · uncollected instagram 3988→4254 · tiktok 4065→4331. rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-02 오사카 멤버 TT·IG 크레딧 0 스캔: 오사카(활동 거점 大阪 · X 랭킹 792명 — X 전수 +266명 반영 후) TT 미수집 585명 중 프로필 tiktokUrl 실측 2명(@yakiimo75 4,893 · @ochapa_kosuzu 552) + X 공개 바이오·본인 lit.link 허브 발굴 statsV2 실측 75명 + 팀 공식 사이트 발굴 6명(matatabi 3 · 神薙-時うさぎ- 3) = 83명 추가(추정 0 · 팀 공식/타인 계정 제외 · 닉네임·시그니처 교차확인) · 죽은 링크 20건(프로필 9 · 후보 11, 10221)은 반영 안 함. tiktok 2880→2963 · badges X 3828→3745 · X+IG 503→503 · X+IG+TT 2454→2454 · X+TT 426→509 · uncollected tiktok 4331→4248. Instagram 은 로그인 벽으로 수치 미채움(null 유지) · 공식 소스 확인 instagramUrl 124명 보강(memberProfiles 13 · X 바이오/허브 104 · 팀 공식 사이트 7) · 미유 배치용 data/targets/osaka_member_ig_targets.csv.",
-  "2027-01-02 새벽 배치 — 도쿄 멤버 TikTok 3명 statsV2 실측(tiktok 2963→2966) · 도쿄 멤버 Instagram 공식 URL 158명 보강(수치 null 유지 · counts 불변)."
+  "2027-01-02 새벽 배치 — 도쿄 멤버 TikTok 3명 statsV2 실측(tiktok 2963→2966) · 도쿄 멤버 Instagram 공식 URL 158명 보강(수치 null 유지 · counts 불변).",
+  "2027-01-02 새벽 배치 2c — 도쿄 멤버 X 공개 바이오 스캔(3,369명) → TikTok +55 실측(tiktok 2966→3021) · Instagram 공식 URL +38."
  ]
 }

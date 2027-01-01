@@ -10,7 +10,7 @@
   공식 소스(memberProfiles.instagramUrl 14 · 본인 X 바이오/허브 104 · 팀 공식 사이트 7)에서
   확인된 instagramUrl 124명 보강 (+ 기존 보유 1명) → 미유 배치용 data/targets/osaka_member_ig_targets.csv
 
-counts(전체): tiktok 2880→2966 · badges X 3828→3745 · X+TT 426→509 · uncollected tiktok 4331→4248
+counts(전체): tiktok 2880→3021 · badges X 3828→3745 · X+TT 426→509 · uncollected tiktok 4331→4248
 (instagram 2957 · uncollected instagram 4254 · X+IG 503 · X+IG+TT 2454 · members 7211 그대로).
 금지 출처 0 · 보호 대상(カナちゃん🍑·みう·Cocotte そら #js6) 무변경.
 
@@ -44,9 +44,9 @@ class OsakaTtIgScanTests(unittest.TestCase):
 
     def test_counts_and_badges(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 2966))
-        self.assertEqual(c["badges"], {"X": 3742, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 512})
-        self.assertEqual(c["uncollected"], {"instagram": 4254, "tiktok": 4245})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 3021))
+        self.assertEqual(c["badges"], {"X": 3687, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["uncollected"], {"instagram": 4254, "tiktok": 4190})
         self.assertEqual(sum(c["badges"].values()), c["members"])
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], c["members"])
         self.assertEqual(len(self.mf["members"]), 7211)
@@ -56,7 +56,7 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["outBytes"], len(raw))
         self.assertTrue(self.rep.get("allPass"))
-        self.assertEqual(self.rep["counts"]["tiktok"], 2966)
+        self.assertEqual(self.rep["counts"]["tiktok"], 3021)
         scan = self.ms["sources"]["tiktok"]["osakaScan"]
         self.assertEqual(scan["accepted"]["total"], TT_ADDED)
         self.assertEqual(scan["targets"]["osakaRankedMembers"], 792)
