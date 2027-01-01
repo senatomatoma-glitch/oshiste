@@ -201,8 +201,8 @@ test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking
     'ranking.html': read('ranking.html')
   };
   for (const [name, text] of Object.entries(files)) {
-    assert.ok(text.includes('assets/team-card.css?v=20261231d'), name + ' :: team-card.css?v=20261231d');
-    assert.ok(text.includes('assets/team-card.js?v=20261231d'), name + ' :: team-card.js?v=20261231d');
+    assert.ok(text.includes('assets/team-card.css?v=20270101a'), name + ' :: team-card.css?v=20270101a');
+    assert.ok(text.includes('assets/team-card.js?v=20270101a'), name + ' :: team-card.js?v=20270101a');
     assert.equal(text.includes('team-card.css?v=20261231a'), false, name + ' :: old css version 20261231a gone');
     assert.equal(text.includes('team-card.js?v=20261231a'), false, name + ' :: old js version 20261231a gone');
     assert.equal(text.includes('team-card.css?v=20261230c'), false, name + ' :: old css version gone');

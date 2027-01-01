@@ -118,6 +118,13 @@
       snsResultDynMembers: function (shown, total, sel) { return exactNumber(total) + "명 중 " + exactNumber(shown) + "명 표시 · " + sel + " 기준"; },
       snsEmptyMembers: "아직 멤버 SNS 합계를 낼 수 없어요.",
       snsResetAllMembers: "3개 모두 더하기",
+      /* 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩(종합·X·Instagram·TikTok) + 카드 안 플랫폼 미니 순위 뱃지 */
+      memberViewTotal: "종합",
+      memberNoteTotal: "X·Instagram·TikTok 실측값을 합친 종합 순위예요. 실측값이 없는 플랫폼은 합계에서 빼요.",
+      memberNoteSingle: function (label) { return label + " 실측값이 있는 멤버만 순위에 넣어요. 미수집·미개설 멤버는 빼요."; },
+      memberNoteCombined: function (sel) { return "선택한 SNS(" + sel + ") 실측값만 더해 순위를 계산해요. 미수집은 합계에서 빼요."; },
+      platRankAria: function (label, rank) { return label + " 전체 " + rank + "위"; },
+      platRankAriaTier: function (tier, label, rank) { return tier + " " + label + " " + rank + "위"; },
       originAll: "전체",
       originRank: function (prefix, rank) { return prefix + " #" + rank; },
       regionRankAria: function (rank) { return "지역 " + rank + "위"; },
@@ -200,6 +207,13 @@
       snsResultDynMembers: function (shown, total, sel) { return "全" + exactNumber(total) + "人中 " + exactNumber(shown) + "人表示・" + sel + " 基準"; },
       snsEmptyMembers: "まだメンバーSNS合計を出せません。",
       snsResetAllMembers: "3つ全部オン",
+      /* 2027-01-01 — メンバーランキング SNS 基準切替チップ（総合・X・Instagram・TikTok）＋カード内ミニ順位バッジ */
+      memberViewTotal: "総合",
+      memberNoteTotal: "X・Instagram・TikTokの実測値を合計した総合ランキングです。実測値のないSNSは合計から除きます。",
+      memberNoteSingle: function (label) { return label + "の実測値があるメンバーだけをランキングに掲載します。未収集・未開設のメンバーは除きます。"; },
+      memberNoteCombined: function (sel) { return "選んだSNS（" + sel + "）の実測値だけを合計して順位を計算します。未収集は合計外です。"; },
+      platRankAria: function (label, rank) { return label + " 全体 " + rank + "位"; },
+      platRankAriaTier: function (tier, label, rank) { return tier + " " + label + " " + rank + "位"; },
       originAll: "全体",
       originRank: function (prefix, rank) { return prefix + " #" + rank; },
       regionRankAria: function (rank) { return "地域 " + rank + "位"; },
@@ -1313,15 +1327,18 @@
    *  - 꺼진 플랫폼(값 있음): `.sns-plat.off` 흐림 + 회색 톤 + 작은 `合計外 / 합계 제외` 태그 — 합계에 안 들어감을 한눈에.
    *  - 꺼진 플랫폼(미수집): `.sns-plat.off.uncollected` + `未収集` — 이미 합계 밖 표기라 태그는 생략.
    *  꺼진 플랫폼은 값과 태그가 다른 줄로 떨어지지 않게 `.sns-plat-unit` 으로 묶는다. 개별 이름 하드코딩 없음. */
-  function snsPlatHtml(p, v, on, T) {
+  function snsPlatHtml(p, v, on, T, opts) {
     var cls = "sns-plat " + (on ? "on" : "off");
     var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
+    /* opts.short (2027-01-01) — 멤버 카드 2×2 그리드처럼 좁은 칸에서는 약칭(X·IG·TT)으로 그린다.
+     *  title 의 플랫폼 이름은 전체 이름 그대로 둔다. opts 없으면 기존 출력과 1바이트도 다르지 않다. */
+    var label = (opts && opts.short && SNS_PLAT_SHORT[p.key]) ? SNS_PLAT_SHORT[p.key] : p.label;
     var title = esc(p.label + " " + (v !== null ? exactNumber(v) : T.snsUncollected));
     var inner;
     if (v !== null) {
-      inner = '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(p.label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
+      inner = '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
     } else {
-      inner = '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(p.label) + "</b> " + esc(T.snsUncollected) + "</span>";
+      inner = '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(label) + "</b> " + esc(T.snsUncollected) + "</span>";
     }
     if (on) return inner;
     var tag = (v !== null)
@@ -1679,11 +1696,56 @@
     });
     return parts.join("+");
   }
+  /* 🏅 플랫폼별 미니 순위 (2027-01-01) — 카드 안 `X 50.5万 #4` · `IG 52.1万 #1` · `TT 30.6万 #3`.
+   *  - 플랫폼 실측값(>0)이 있는 멤버만 모아 내림차순 순위(동률은 원래 rank 순) — 그 플랫폼 기준 보드의 순위와 같은 번호.
+   *  - tier 필터(메이저/지하)가 켜져 있으면 그 안에서 다시 매긴다(보드 scopedRank 와 같은 결).
+   *  - 미수집·미개설(null/0)은 순위 자체가 없다 — 0 으로 채우거나 가짜 순위를 만들지 않는다. */
+  var memberPlatRankCache = { data: null, memberSns: null, tier: "", maps: null };
+  function memberPlatRankMaps() {
+    var tier = (state.tier === "major" || state.tier === "underground") ? state.tier : "all";
+    var c = memberPlatRankCache;
+    if (c.data === state.data && c.memberSns === state.memberSns && c.tier === tier && c.maps) return c.maps;
+    var members = (state.data && Array.isArray(state.data.members)) ? state.data.members : [];
+    var scoped = (tier === "all") ? members : members.filter(function (m) { return tierOf(m) === tier; });
+    var maps = {};
+    MEMBER_SNS_PLAT_KEYS.forEach(function (key) {
+      var measured = scoped.filter(function (m) { return memberPlatValue(m, key) !== null; });
+      maps[key] = rankMapByDesc(measured, function (m) { return memberPlatValue(m, key); });
+    });
+    c.data = state.data; c.memberSns = state.memberSns; c.tier = tier; c.maps = maps;
+    return maps;
+  }
+  function memberPlatRank(m, key) {
+    if (!m || MEMBER_SNS_PLAT_KEYS.indexOf(key) < 0) return null;
+    if (memberPlatValue(m, key) === null) return null;
+    var map = memberPlatRankMaps()[key];
+    if (!map) return null;
+    var r = map.get(m);
+    return (r === undefined) ? null : r;
+  }
+  function memberPlatRankAria(key, rank) {
+    var T = tr();
+    var label = SNS_PLAT_LABEL[key] || key;
+    if (state.tier === "major" || state.tier === "underground") {
+      return T.platRankAriaTier(state.tier === "major" ? T.tierMajor : T.tierUnderground, label, rank);
+    }
+    return T.platRankAria(label, rank);
+  }
+  /* 멤버 카드 SNS 2×2 그리드 셀 — 좁은 폭(320~390px)에서도 넘치지 않게 약칭(X·IG·TT) 라벨 +
+   * 실측값 옆에 그 플랫폼 미니 순위(`#4`). 미수집은 뱃지 없이 `미수집 / 未収集` 만(가짜 0 금지). */
   function memberSnsMetaHtml(m) {
     var T = tr();
     return SNS_PLAT_META.filter(function (p) { return MEMBER_SNS_PLAT_KEYS.indexOf(p.key) >= 0; }).map(function (p) {
-      var v = memberPlatValue(m, p.field || p.key);
-      return snsPlatHtml(p, v, !!state.msnsSel[p.key], T);
+      var key = p.field || p.key;
+      var v = memberPlatValue(m, key);
+      var on = !!state.msnsSel[p.key];
+      var rank = memberPlatRank(m, key);
+      var badge = "";
+      if (rank !== null) {
+        var aria = memberPlatRankAria(key, rank);
+        badge = '<span class="sns-mini-rank" data-plat="' + key + '" data-rank="' + rank + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '">#' + esc(rank) + "</span>";
+      }
+      return '<span class="sns-plat-cell" data-plat="' + key + '" data-on="' + (on ? "1" : "0") + '">' + snsPlatHtml(p, v, on, T, { short: true }) + badge + "</span>";
     }).join("");
   }
   function memberSnsBadgeHtml(m) {
@@ -1719,7 +1781,7 @@
           (m.team ? '<a class="rank-team" href="' + esc(teamHref) + '" aria-label="' + esc(T.teamLinkAria(m.team)) + '">' + esc(m.team) + "</a>" : "") +
           memberSnsBadgeHtml(m) + tierBadgeHtml(m) +
         "</div>" +
-        '<div class="rank-meta sns-meta">' + handleHtml + memberSnsMetaHtml(m) + "</div>" +
+        '<div class="rank-meta sns-meta sns-plat-grid" data-sns-grid="1">' + handleHtml + memberSnsMetaHtml(m) + "</div>" +
       "</div>" +
       '<div class="rank-figure" title="' + esc(exactNumber(total)) + '" aria-label="' + esc(T.snsTotalAria(exactNumber(total))) + '">' +
         '<span class="rank-count">' + esc(compactNumber(total, state.lang)) + "</span>" +
@@ -1765,14 +1827,49 @@
     if (!state.data || !state.memberSns) return "";
     var count = (shown === undefined || shown === null) ? memberSnsBoard().teams.length : shown;
     var total = (state.data.members || []).length;
-    return T.snsResultDynMembers(count, total, memberSnsSelectionLabel());
+    return T.snsResultDynMembers(count, total, memberSnsResultLabel());
+  }
+  /* 결과 문구 기준 라벨 — 3개 모두(종합)는 `종합(X+IG+TT)` 로 풀어 쓴다. */
+  function memberSnsResultLabel() {
+    var keys = memberSnsSelectedKeys();
+    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) return tr().memberViewTotal + "(X+IG+TT)";
+    return memberSnsSelectionLabel();
+  }
+  /* 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩(종합 · X · Instagram · TikTok · 단일 선택).
+   *  종합 = X+Instagram+TikTok 실측 합계 / X·Instagram·TikTok = 그 플랫폼 실측값이 있는 멤버만 그 기준으로 순위.
+   *  내부 상태(msnsSel)는 기존 멀티 선택 엔진을 그대로 쓴다 — 전환 칩은 그 부분집합을 고르는 것뿐이다. */
+  var MEMBER_VIEW_MODES = ["total", "x", "instagram", "tiktok"];
+  function memberViewMode() {
+    var keys = memberSnsSelectedKeys();
+    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) return "total";
+    if (keys.length === 1) return keys[0];
+    return "";   // 2개 조합(레거시 다중 선택 API)은 전환 칩 어디에도 속하지 않는다
+  }
+  function setMemberView(mode) {
+    if (MEMBER_VIEW_MODES.indexOf(mode) < 0) return false;
+    setMemberSnsSelection(mode === "total" ? MEMBER_SNS_PLAT_KEYS.slice() : [mode]);
+    return true;
   }
   function syncMemberSnsNote() {
     var note = byId("rk-member-sns-note");
-    if (note) note.hidden = memberIsXOnly();
+    if (!note) return;
+    var xOnly = memberIsXOnly();
+    note.hidden = xOnly;
+    if (xOnly) return;
+    var T = tr();
+    var keys = memberSnsSelectedKeys();
+    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) note.textContent = T.memberNoteTotal;
+    else if (keys.length === 1) note.textContent = T.memberNoteSingle(SNS_PLAT_LABEL[keys[0]]);
+    else note.textContent = T.memberNoteCombined(memberSnsSelectionLabel());
   }
   function syncMemberSnsPlatChips() {
     var T = tr();
+    var mode = memberViewMode();
+    document.querySelectorAll("[data-rk-msns-mode]").forEach(function (btn) {
+      var on = btn.getAttribute("data-rk-msns-mode") === mode;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
       var key = btn.getAttribute("data-rk-msns-plat");
       var on = !!state.msnsSel[key];
@@ -2222,7 +2319,17 @@
     }
     syncSnsPlatChips();
 
-    // 👤 멤버 랭킹 SNS 플랫폼 멀티 토글 칩 — 기본 X만 ON, IG/TT 를 켜면 선택 실측값 합산·재순위.
+    // 👤 멤버 랭킹 SNS 기준 전환 칩 (2027-01-01) — 종합 · X · Instagram · TikTok 단일 선택.
+    document.querySelectorAll("[data-rk-msns-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-rk-msns-mode");
+        if (!setMemberView(mode)) return;
+        if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
+          window.OshisteGA4.event("filter_use", { filter_type: "ranking_member_sns_platform", filter_value: memberSnsSelectedKeys().join("+") });
+        }
+      });
+    });
+    // 레거시 멀티 토글 훅(HTML 에는 없음 · API 호환용)
     document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-rk-msns-plat");
@@ -2374,7 +2481,13 @@
       memberSnsSelectedBadge: memberSnsSelectedBadge,
       memberSnsSelectedKeys: memberSnsSelectedKeys,
       memberSnsSelectionLabel: memberSnsSelectionLabel,
+      memberSnsResultLabel: memberSnsResultLabel,
       memberSnsResultText: memberSnsResultText,
+      MEMBER_VIEW_MODES: MEMBER_VIEW_MODES,
+      memberViewMode: memberViewMode,
+      setMemberView: setMemberView,
+      memberPlatRank: memberPlatRank,
+      memberPlatRankMaps: memberPlatRankMaps,
       memberSnsIsAllSelected: memberIsAllSelected,
       memberPlatValue: memberPlatValue,
       memberIsXOnly: memberIsXOnly,

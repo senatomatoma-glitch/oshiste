@@ -163,7 +163,8 @@ NEW_MEMBERS = [
      "e9c1ca383ed0c79d1fa60911cc2decd6a99c5a38cb73f4c3cb65f612d79178ee"),
     ("ヴィランの掟", {"name": "微睡ねむ", "nameKo": "마도로미 네무", "photo": "assets/teams/villainnookite-m6.webp",
                    "xUrl": "https://x.com/nemu_villain", "tiktokUrl": "https://www.tiktok.com/@_oyasuminemu"},
-     "aae41f6448aadb188a4b017f3e8b0a7ccbb892932c99374fdeb4dea295f9e713"),
+     # 2027-01-01 — 배치 6 때는 인형 이미지가 잘못 매칭돼 있었음. 공식 X @nemu_villain 프사로 교체(steering 항목 4).
+     "f7842ec6f3f6146dfd34309eb88f4bb041812dc5c02c4662df2a449ef4462d88"),
     ("ワッツ◎さーくる", {"name": "汐見なの", "nameKo": "시오미 나노", "photo": "assets/teams/whatscircle-m8.webp",
                        "xUrl": "https://x.com/nano_shiomi"},
      "d1465ef1b9c90e157db5f3c44ac0aa9185a9dbe1422a45c978500a42c6a47a8e"),

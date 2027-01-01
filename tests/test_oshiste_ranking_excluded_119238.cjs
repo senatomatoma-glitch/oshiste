@@ -123,11 +123,11 @@ function tagsIn(html) {
 
 /* ---------- 1. 정적 마크업 · CSS ---------- */
 
-test('#119238 asset versions: ranking.css v=20261231e · ranking.js v=20261231b', () => {
-  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261231e'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261231b'));
-  assert.ok(!RANKING_HTML.includes('assets/ranking.css?v=20261231d'));
-  assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20261231a'));
+test('#119238 asset versions: ranking.css v=20270101a · ranking.js v=20270101a (2027-01-01 bump)', () => {
+  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
+  assert.ok(!RANKING_HTML.includes('assets/ranking.css?v=20261231e'));
+  assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20261231b'));
 });
 
 test('CSS: 꺼진 플랫폼 = opacity 0.36 유지 + 회색 톤(grayscale + #9C9096) + 合計外 태그 알약 + 단위 묶음', () => {
@@ -206,7 +206,7 @@ test('멤버 랭킹 X+IG: 꺼진 TikTok(값 있음)만 흐림+합계 제외 태�
   const tt = core.memberPlatValue(top, 'tiktok');
   assert.ok(tt > 0);
   assert.ok(row.includes('<span class="sns-plat-unit off" data-plat="tiktok"><span class="sns-plat off" data-plat="tiktok" data-on="0"'), '꺼진 TikTok 단위');
-  assert.ok(row.includes('<b>TikTok</b> ' + core.compactNumber(tt, 'ko') + '</span><span class="sns-off-tag" data-sns-off="tiktok">합계 제외</span></span>'), '값 옆 합계 제외 태그');
+  assert.ok(row.includes('<b>TT</b> ' + core.compactNumber(tt, 'ko') + '</span><span class="sns-off-tag" data-sns-off="tiktok">합계 제외</span></span>'), '값 옆 합계 제외 태그');
   assert.deepEqual(tagsIn(row), [{ plat: 'tiktok', text: '합계 제외' }], '첫 행 태그는 TikTok 하나');
   // 합계에는 TikTok 이 안 들어간다
   assert.equal(core.memberSnsSelectedTotal(top), core.memberPlatValue(top, 'x') + core.memberPlatValue(top, 'instagram'));
@@ -215,7 +215,7 @@ test('멤버 랭킹 X+IG: 꺼진 TikTok(값 있음)만 흐림+합계 제외 태�
   assert.equal(core.memberPlatValue(sasaki, 'tiktok'), null);
   const srow = core.memberSnsRow(sasaki, B.scopedRank.get(sasaki), null, false, B.scopedRank.get(sasaki));
   assert.ok(srow.includes('class="sns-plat off uncollected" data-plat="tiktok" data-on="0"'));
-  assert.ok(srow.includes('<b>TikTok</b> 미수집'));
+  assert.ok(srow.includes('<b>TT</b> 미수집'));
   assert.ok(!srow.includes('data-sns-off="tiktok"'), '미수집엔 합계 제외 태그 없음');
   // 전체 목록 태그 수 = (꺼진 플랫폼 ∩ 값 있음) 개수와 정확히 일치
   let expected = 0;
@@ -268,7 +268,7 @@ test('멤버 랭킹 Instagram 단독: 꺼진 X·TikTok(값 있음) 둘 다 태�
   if (noTt) {
     const nrow = core.memberSnsRow(noTt, B.scopedRank.get(noTt), null, false, B.scopedRank.get(noTt));
     assert.ok(!nrow.includes('data-sns-off="tiktok"'));
-    assert.ok(nrow.includes('<b>TikTok</b> 미수집'));
+    assert.ok(nrow.includes('<b>TT</b> 미수집'));
     if (core.memberPlatValue(noTt, 'x') !== null) assert.ok(nrow.includes('data-sns-off="x"'), '값 있는 꺼진 X 는 태그');
   }
 });
@@ -282,13 +282,13 @@ test('JA: 꺼진 플랫폼 태그 = 合計外 · 한글 없음', () => {
   const tags = tagsIn(row);
   assert.deepEqual(tags, [{ plat: 'tiktok', text: '合計外' }]);
   assert.ok(!row.includes('합계 제외'));
-  assert.ok(row.includes('<b>TikTok</b> ') && row.includes('</span><span class="sns-off-tag" data-sns-off="tiktok">合計外</span></span>'));
+  assert.ok(row.includes('<b>TT</b> ') && row.includes('</span><span class="sns-off-tag" data-sns-off="tiktok">合計外</span></span>'));
   assert.ok(!html.includes('합계 제외'));
   // 미수집은 未収集 그대로, 태그 없음
   const B = core.memberSnsBoard();
   const sasaki = B.ordered.find((m) => m.handle === 'sasaki_maika');
   const srow = core.memberSnsRow(sasaki, B.scopedRank.get(sasaki), null, false, B.scopedRank.get(sasaki));
-  assert.ok(srow.includes('<b>TikTok</b> 未収集'));
+  assert.ok(srow.includes('<b>TT</b> 未収集'));
   assert.ok(!srow.includes('data-sns-off="tiktok"'));
   core.setLang('ko');
   core.setMemberSnsSelection(['x']);

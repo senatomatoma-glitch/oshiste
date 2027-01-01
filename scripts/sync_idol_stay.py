@@ -9525,6 +9525,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
     nights = av["stay"]["nights"]
     stay_ko = "%s → %s (%d박, 성인 2명 기본)" % (ci.isoformat(), co.isoformat(), nights)
     stay_ja = "%s → %s（%d泊・大人2名基本）" % (ci.isoformat(), co.isoformat(), nights)
+    # 2027-01-01 IMG_5624 — 상세 모달에서 `基本）` 두 글자만 다음 줄에 떨어지지 않게
+    #   괄호 짝 통째로 <span class="nw">(white-space: nowrap)</span> 로 묶는다.
+    #   (data-ko-html / data-ja-html 로 innerHTML 적용 — landing.js applyLang)
+    stay_ko_html = '%s <span class="nw">%s</span>' % (esc("%s → %s" % (ci.isoformat(), co.isoformat())), esc("(%d박, 성인 2명 기본)" % nights))
+    stay_ja_html = '%s<span class="nw">%s</span>' % (esc("%s → %s" % (ci.isoformat(), co.isoformat())), esc("（%d泊・大人2名基本）" % nights))
 
     time_ko, time_ja = _pair(ev.get("time") or "", "time", ja=_ev_ja(ev, "timeJa"))
     time_chip = render_time_chip_html(time_ko, time_ja)
@@ -9564,11 +9569,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
         box_ja = head_ja
     else:
         if head_ko:
-            box_ko = '%s<br>\n              <strong>연동 숙박:</strong> %s' % (head_ko, esc(stay_ko))
-            box_ja = '%s<br>\n              <strong>宿泊日程：</strong> %s' % (head_ja, esc(stay_ja))
+            box_ko = '%s<br>\n              <strong>연동 숙박:</strong> %s' % (head_ko, stay_ko_html)
+            box_ja = '%s<br>\n              <strong>宿泊日程：</strong> %s' % (head_ja, stay_ja_html)
         else:
-            box_ko = '<strong>연동 숙박:</strong> %s' % esc(stay_ko)
-            box_ja = '<strong>宿泊日程：</strong> %s' % esc(stay_ja)
+            box_ko = '<strong>연동 숙박:</strong> %s' % stay_ko_html
+            box_ja = '<strong>宿泊日程：</strong> %s' % stay_ja_html
     detail_box_attrs = _html_attrs(box_ko, box_ja)
     if box_ko or box_ja:
         detail_box = ('<div class="access-box" %s>\n              %s\n            </div>\n            '

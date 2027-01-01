@@ -101,24 +101,29 @@ function reset() {
 
 /* ---------- 1. 정적 마크업 ---------- */
 
-test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만 ON) + 리셋 + 안내문 · 그룹 4칩은 그대로 (#118129)', () => {
+test('ranking.html: 멤버 패널 안에 종합·X·Instagram·TikTok 전환 칩 4개(기본 X) + 안내문 · 그룹 4칩은 그대로 (#118129 → 2027-01-01)', () => {
   const pStart = RANKING_HTML.indexOf('id="rk-panel-members"');
   assert.ok(pStart > 0);
   const panel = RANKING_HTML.slice(pStart, RANKING_HTML.indexOf('</section>', pStart));
-  // 3칩 — X 기본 ON, Instagram/TikTok 기본 OFF
-  assert.ok(/<button class="rk-sns-plat-chip active" type="button" data-rk-msns-plat="x" aria-pressed="true">X<\/button>/.test(panel), 'X 기본 ON');
+  // 4칩 — 종합 · X(기본) · Instagram · TikTok (단일 선택 전환 칩 · 개인 YouTube 없음)
+  const order = ['total', 'x', 'instagram', 'tiktok'].map((m) => panel.indexOf('data-rk-msns-mode="' + m + '"'));
+  assert.ok(order.every((i) => i > 0), '4칩 존재');
+  assert.deepEqual(order, order.slice().sort((a, b) => a - b), '칩 순서: 종합 → X → Instagram → TikTok');
+  assert.ok(/<button class="rk-sns-plat-chip" type="button" data-rk-msns-mode="total" aria-pressed="false" data-ko="종합" data-ja="総合">종합<\/button>/.test(panel), '종합 칩(한/일)');
+  assert.ok(/<button class="rk-sns-plat-chip active" type="button" data-rk-msns-mode="x" aria-pressed="true">X<\/button>/.test(panel), 'X 기본 ON');
   for (const k of ['instagram', 'tiktok']) {
-    const re = new RegExp('<button class="rk-sns-plat-chip" type="button" data-rk-msns-plat="' + k + '" aria-pressed="false">', 'i');
-    assert.ok(re.test(panel), k + ' 기본 OFF');
+    const re = new RegExp('<button class="rk-sns-plat-chip" type="button" data-rk-msns-mode="' + k + '" aria-pressed="false">', 'i');
+    assert.ok(re.test(panel), k + ' 칩');
   }
-  assert.equal((panel.match(/data-rk-msns-plat="/g) || []).length, 3, '멤버 칩은 딱 3개(YouTube 없음)');
-  assert.ok(panel.includes('id="rk-msns-plat-reset"'));
-  assert.ok(panel.includes('id="rk-msns-plat-hint"'));
+  assert.equal((panel.match(/data-rk-msns-mode="/g) || []).length, 4, '멤버 전환 칩은 딱 4개(개인 YouTube 없음)');
+  assert.ok(!panel.includes('data-rk-msns-mode="youtube"') && !panel.includes('data-rk-msns-plat="'), 'YouTube 칩·레거시 멀티 토글 칩 없음');
+  assert.ok(!panel.includes('id="rk-msns-plat-reset"'), '리셋 버튼 없음(단일 선택 전환 칩)');
+  assert.ok(!panel.includes('id="rk-msns-plat-hint"'), '최소 1개 안내 없음(단일 선택)');
   assert.ok(panel.includes('id="rk-msns-plat-bar"'));
   assert.ok(panel.includes('class="rk-sns-plat-chips rk-msns-plat-chips"'));
   assert.ok(panel.includes('id="rk-member-sns-note" hidden'));
-  assert.ok(RANKING_HTML.includes("data-ko=\"선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.\""));
-  assert.ok(RANKING_HTML.includes('data-ja="選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。"'));
+  assert.ok(RANKING_HTML.includes('data-ko="X·Instagram·TikTok 실측값을 합친 종합 순위예요. 실측값이 없는 플랫폼은 합계에서 빼요."'));
+  assert.ok(RANKING_HTML.includes('data-ja="X・Instagram・TikTokの実測値を合計した総合ランキングです。実測値のないSNSは合計から除きます。"'));
   // 칩 바는 멤버 패널 최상단(.rk-controls 위)
   const barPos = RANKING_HTML.indexOf('id="rk-msns-plat-bar"');
   const ctrlPos = RANKING_HTML.indexOf('class="rk-controls"');
@@ -128,13 +133,15 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
     assert.ok(RANKING_HTML.includes('data-rk-sns-plat="' + k + '"'), 'group chip ' + k);
   }
   // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261231b'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261231e'));
-  // 상태 기본값 X만 ON
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101a'));
+  // 상태 기본값 X
   const c = loadRankingCore('').core;
   assert.deepEqual(Array.from(c.memberSnsSelectedKeys()), ['x']);
   assert.equal(c.memberIsXOnly(), true);
   assert.equal(c.memberSnsSelectionLabel(), 'X');
+  assert.equal(c.memberViewMode(), 'x');
+  assert.deepEqual(Array.from(c.MEMBER_VIEW_MODES), ['total', 'x', 'instagram', 'tiktok']);
 });
 
 /* ---------- 2. 데이터 ---------- */
@@ -286,16 +293,16 @@ test('[X]+[Instagram] ON: 실측 합산·재순위 · 大谷映美里 1,647,554 
   assert.ok(rows[0].includes('class="sns-plat on" data-plat="x" data-on="1"'));
   assert.ok(rows[0].includes('<b>X</b> 57.4만'));
   assert.ok(rows[0].includes('class="sns-plat on" data-plat="instagram" data-on="1"'));
-  assert.ok(rows[0].includes('<b>Instagram</b> 107만'));
+  assert.ok(rows[0].includes('<b>IG</b> 107만'));
   assert.ok(rows[0].includes('class="sns-plat off" data-plat="tiktok" data-on="0"'), '꺼진 플랫폼 off(opacity 0.36)');
-  assert.ok(rows[0].includes('<b>TikTok</b> 82.6만'));
+  assert.ok(rows[0].includes('<b>TT</b> 82.6만'));
   assert.ok(!rows[0].includes('rank-delta'), 'SNS 보드에는 증감 배지 없음');
   assert.ok(!rows[0].includes('rank-fdelta'), 'SNS 보드에는 팔로워 증감 없음');
   // TikTok 미수집 멤버(佐々木舞香)는 `sns-plat off uncollected`
   const sasakiRow = core.memberSnsRow(B.ordered[1], B.scopedRank.get(B.ordered[1]), null, false, B.scopedRank.get(B.ordered[1]));
   assert.ok(sasakiRow.includes('class="sns-plat off uncollected" data-plat="tiktok" data-on="0"'));
-  assert.ok(sasakiRow.includes('<b>TikTok</b> 미수집'));
-  assert.ok(!/<b>TikTok<\/b>\s*0</.test(sasakiRow), '0 표기 금지');
+  assert.ok(sasakiRow.includes('<b>TT</b> 미수집'));
+  assert.ok(!/<b>TT<\/b>\s*0</.test(sasakiRow), '0 표기 금지');
   // 메이저/지하 — tier 안에서 다시 매긴 순위
   core.setTier('underground');
   const BU = core.memberSnsBoard();
@@ -335,13 +342,13 @@ test('[Instagram] 단독 ON: IG 실측 2,956명만 · 大谷映美里 1,073,173 
   assert.ok(row.includes('class="sns-plat off" data-plat="x" data-on="0"'), 'X 꺼짐 — 값은 있지만 off');
   assert.ok(row.includes('class="sns-plat on" data-plat="instagram" data-on="1"'));
   assert.ok(row.includes('class="sns-plat off" data-plat="tiktok" data-on="0"'), 'TikTok 꺼짐 — 大谷映美里는 값이 있어 off(미수집 아님)');
-  assert.ok(row.includes('<b>TikTok</b> 82.6만'));
+  assert.ok(row.includes('<b>TT</b> 82.6만'));
   // 미수집 멤버는 off uncollected
   const B2 = core.memberSnsBoard();
   const sasaki = B2.ordered.find((m) => m.handle === 'sasaki_maika');
   const srow = core.memberSnsRow(sasaki, B2.scopedRank.get(sasaki), null, false, B2.scopedRank.get(sasaki));
   assert.ok(srow.includes('class="sns-plat off uncollected" data-plat="tiktok" data-on="0"'));
-  assert.ok(srow.includes('<b>TikTok</b> 미수집'));
+  assert.ok(srow.includes('<b>TT</b> 미수집'));
   // IG 미수집 멤버는 후보에서 빠진다
   const noIg = FOLLOWERS.members.find((m) => {
     const r = MEMBER.members.find((x) => x.handle === String(m.handle).toLowerCase());
@@ -502,11 +509,13 @@ test('검색(@handle·이름·한글 이름)과 그룹 필터가 SNS 보드에�
 
 /* ---------- 9. CSS · 10. ja ---------- */
 
-test('CSS: .sns-plat.off opacity 0.36 재사용 + 3칩 그리드(.rk-msns-plat-chips)', () => {
+test('CSS: .sns-plat.off opacity 0.36 재사용 + 4칩 그리드(.rk-msns-plat-chips) + 2×2 그리드(.sns-plat-grid)', () => {
   assert.ok(/\.sns-plat\.off\s*\{\s*opacity:\s*0\.36;\s*\}/.test(RANKING_CSS), '기존 off 흐리게 규칙');
-  assert.ok(RANKING_CSS.includes('.rk-msns-plat-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }'), '3칩 grid');
+  assert.ok(RANKING_CSS.includes('.rk-msns-plat-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }'), '4칩 grid');
   assert.ok(/\.rk-msns-plat-chips \.rk-sns-plat-chip\s*\{\s*font-size:/.test(RANKING_CSS));
-  assert.ok(!RANKING_CSS.includes('rk-msns-plat-chips { grid-template-columns: repeat(4'), '4칩 규칙 덮어쓰기 없음');
+  assert.ok(/\.rank-meta\.sns-plat-grid\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(RANKING_CSS), '2×2 그리드');
+  assert.ok(/\.sns-plat-grid > \*\s*\{\s*min-width:\s*0;\s*\}/.test(RANKING_CSS), 'min-width: 0');
+  assert.ok(RANKING_CSS.includes('.sns-mini-rank'), '미니 순위 뱃지 스타일');
 });
 
 test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万 표기', () => {
@@ -514,19 +523,19 @@ test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万
   core.setMemberSnsSelection(['x', 'instagram', 'tiktok']);
   core.setLang('ja');
   assert.equal(core.STR.ja.snsResultDynMembers(1624, 6966, 'Instagram'), '全6,966人中 1,624人表示・Instagram 基準');
-  assert.equal(core.memberSnsResultText(), '全6,943人中 6,943人表示・X+IG+TT 基準');
+  assert.equal(core.memberSnsResultText(), '全6,943人中 6,943人表示・総合(X+IG+TT) 基準');
   const B = core.memberSnsBoard();
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('大谷映美里'), 'ja 이름');
-  assert.ok(row.includes('<b>Instagram</b> 107万'));
+  assert.ok(row.includes('<b>IG</b> 107万'));
   assert.ok(row.includes('247万'), 'ja 万 표기');
   // 未収集 표기 — X+IG 에서 TikTok 미수집 멤버(佐々木舞香)
   core.setMemberSnsSelection(['x', 'instagram']);
   const B2 = core.memberSnsBoard();
   const sasaki = B2.ordered.find((m) => m.handle === 'sasaki_maika');
   const srow = core.memberSnsRow(sasaki, B2.scopedRank.get(sasaki), null, false, B2.scopedRank.get(sasaki));
-  assert.ok(srow.includes('<b>TikTok</b> 未収集'));
+  assert.ok(srow.includes('<b>TT</b> 未収集'));
   assert.ok(!srow.includes('미수집'));
   assert.equal(core.STR.ja.snsEmptyMembers, 'まだメンバーSNS合計を出せません。');
   assert.equal(core.STR.ja.snsResetAllMembers, '3つ全部オン');

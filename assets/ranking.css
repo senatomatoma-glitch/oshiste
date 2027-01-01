@@ -567,6 +567,50 @@ html[data-lang="ja"] .rk-delta-note { font-family: var(--font-display); font-wei
 }
 html[data-lang="ja"] .sns-off-tag { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 
+/* ---------- 2027-01-01 — 멤버 카드 SNS 2×2 그리드 + 플랫폼 미니 순위 뱃지 ----------
+   IMG_5623 처럼 @handle · X · IG · TT 가 flex-wrap 으로 어수선하게 1+3 으로 갈라지던 줄을
+   repeat(2, minmax(0, 1fr)) 2열 그리드로 정렬한다(2×2).
+   - 320~390px 어느 폭에서도 넘침·칸 무너짐이 없도록 모든 칸은 min-width: 0,
+     값(`.sns-plat`)과 미니 순위(`.sns-mini-rank`)는 nowrap — 좁으면 칸 안에서만 줄을 바꾼다.
+   - @handle 은 한 칸을 쓰고 길면 말줄임(ellipsis) — 359px 이하에서는 한 줄 전체(2칸)를 쓴다. */
+.rank-meta.sns-plat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+}
+.sns-plat-grid > * { min-width: 0; }
+.sns-plat-grid > .rank-handle {
+  display: block; line-height: 24px; height: 24px; padding: 0 2px;
+  max-width: 100%; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: clamp(9px, 2.45vw, 10.5px); letter-spacing: -0.03em;
+}
+.sns-plat-cell {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1px 4px;
+  min-width: 0;
+}
+.sns-plat-cell .sns-plat-unit { flex-wrap: wrap; row-gap: 1px; }
+.sns-plat-cell .sns-plat { min-width: 0; }
+.sns-mini-rank {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+  min-height: 15px; padding: 0 5px; border-radius: 999px;
+  border: 1px solid #BFD8F2; background: #EAF4FF; color: #2F5C8A;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+/* 꺼진(합계 제외) 플랫폼의 미니 순위 뱃지는 회색 톤으로 낮춰 보여 준다 */
+.sns-plat-cell[data-on="0"] .sns-mini-rank { border-color: #D8C9CF; background: #F4F0F2; color: #8A7F85; }
+@media (max-width: 359.98px) {
+  /* 아주 좁은 폰: @handle 이 2열 칸에서 잘리지 않게 한 줄 전체를 쓰게 하고, 값·뱃지를 한 단계 줄인다 */
+  .sns-plat-grid { gap: 3px 6px; }
+  .sns-plat-grid > .rank-handle { grid-column: 1 / -1; }
+  .sns-plat-cell { gap: 1px 2px; }
+  .sns-plat-cell .sns-plat { font-size: 9px; }
+  .sns-mini-rank { font-size: 8px; padding: 0 3px; }
+}
+
 /* ---------- 🌐 SNS 합계 플랫폼 멀티 토글 칩 (2026-12-30 #117315~#117365) ----------
    기본은 X만 ON — 누른 플랫폼만 더해 합계·순위를 실시간 재계산. 390px 4칩 한 줄. */
 .rk-sns-plat-bar { margin: 0 0 8px; }
@@ -576,9 +620,10 @@ html[data-lang="ja"] .sns-off-tag { font-family: var(--font-display); font-weigh
   gap: 6px;
   margin: 0 0 6px;
 }
-/* 2026-12-31 #118129 — 멤버 랭킹 SNS 칩은 3개(X · Instagram · TikTok) 한 줄 그리드. */
-.rk-msns-plat-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.rk-msns-plat-chips .rk-sns-plat-chip { font-size: clamp(11px, 3.3vw, 12.5px); }
+/* 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩(종합 · X · Instagram · TikTok) 4칩 한 줄 그리드.
+   320px 에서도 4칩이 줄바꿈·넘침 없이 한 줄에 선다. */
+.rk-msns-plat-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rk-msns-plat-chips .rk-sns-plat-chip { font-size: clamp(10.5px, 3.1vw, 12.5px); }
 .rk-sns-plat-chip {
   appearance: none;
   -webkit-appearance: none;

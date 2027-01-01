@@ -157,6 +157,74 @@ def protect_title_html(text) -> str:
     return "".join(out)
 
 
+# --------------------------------------------------------------------------- 문장부호 외톨이 줄바꿈 방지 (2027-01-01)
+#  iOS Safari(WKWebView)는 WORD JOINER(U+2060)를 무시하므로, 앞 낱말 + 뒤따르는 문장부호
+#  (。 、 ！ ？ ! ? ） )) 를 <span class="nw">(white-space: nowrap)</span> 로 묶어
+#  구두점이 다음 줄 맨 앞에 혼자 떨어지지 않게 한다(IMG_5626 · IMG_5624).
+#  assets/team-card.js protectJaPunctHtml() 와 같은 규칙이다.
+_PUNCT_NOWRAP_CHARS = "。、！？!?）)"
+_PUNCT_NOWRAP_MAX_UNITS = 24
+
+
+def punct_nowrap_ranges(text) -> list:
+    """문장부호가 줄 맨 앞에 혼자 떨어지지 않게 앞 낱말과 묶을 [start, end) 구간 목록.
+
+    앞 낱말은 공백·문장부호 전까지의 글자 뭉치에서 뒤쪽만(반각 24 단위 = 전각 12자 상당) 취하고
+    문장부호 뭉침(！？ 등)까지 포함한다. 너무 길면 잘라서 좁은 화면 가로 넘침을 막는다.
+    """
+    s = str(text or "")
+    ranges = []
+    i, n = 0, len(s)
+    while i < n:
+        if s[i] not in _PUNCT_NOWRAP_CHARS:
+            i += 1
+            continue
+        j = i
+        while j < n and s[j] in _PUNCT_NOWRAP_CHARS:
+            j += 1
+        k = i
+        while k > 0 and not s[k - 1].isspace() and s[k - 1] not in _PUNCT_NOWRAP_CHARS:
+            k -= 1
+        word = s[k:i]
+        if word:
+            room = _PUNCT_NOWRAP_MAX_UNITS - _title_units(s[i:j])
+            if room < 2:
+                room = 0
+            if _title_units(word) > room:
+                acc, m = 0, len(word)
+                while m > 0:
+                    add = _title_units(word[m - 1])
+                    if acc + add > room:
+                        break
+                    acc += add
+                    m -= 1
+                word = word[m:]
+            if word:
+                ranges.append((i - len(word), j))
+        i = j
+    merged = []
+    for a, b in ranges:
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    return merged
+
+
+def protect_punct_html(text) -> str:
+    """일반 텍스트 → 문장부호 보호 HTML(앞 낱말 + 문장부호 뭉침을 <span class="nw"> 로)."""
+    s = str(text or "")
+    if not s:
+        return ""
+    out, pos = [], 0
+    for a, b in punct_nowrap_ranges(s):
+        out.append(esc(s[pos:a]))
+        out.append('<span class="nw">%s</span>' % esc(s[a:b]))
+        pos = b
+    out.append(esc(s[pos:]))
+    return "".join(out)
+
+
 # --------------------------------------------------------------------------- 날짜 표기
 
 def _date(iso: str):

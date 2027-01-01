@@ -1433,6 +1433,119 @@
     return null;
   }
 
+  /* ── ✂️ 문장부호 외톨이 줄바꿈 방지 (2027-01-01 · IMG_5626) ────────────────────────
+   *  iOS Safari(WKWebView)는 WORD JOINER(U+2060)를 무시하므로, 앞 낱말 + 뒤따르는 문장부호
+   *  (。 、 ！ ？ ! ? ） )) 를 <span class="nw">(white-space: nowrap)</span> 로 묶어
+   *  구두점이 다음 줄 맨 앞에 혼자 떨어지지 않게 한다(예: `アイドルグループ。` 의 `。`).
+   *  - 앞 낱말 경계: Intl.Segmenter(ja, word) 가 있으면 그 단어, 없으면 문장부호·공백 전까지의
+   *    글자 뭉치에서 뒤쪽만(반각 24 단위 = 전각 12자 상당) 취한다 — 좁은 화면 가로 넘침 방지.
+   *  - HTML 은 escHtml 로 이스케이프한다. */
+  var JA_PUNCT_CHARS = "。、！？!?）)";
+  var PUNCT_NOWRAP_MAX_UNITS = 24;
+  function isJaPunct(ch) { return JA_PUNCT_CHARS.indexOf(ch) >= 0; }
+  function punctUnits(text) {
+    var n = 0;
+    for (var i = 0; i < text.length; i++) {
+      var o = text.charCodeAt(i);
+      var wide = (o >= 0x1100 && o <= 0x115f) || (o >= 0x2e80 && o <= 0xa4cf) || (o >= 0xac00 && o <= 0xd7a3)
+        || (o >= 0xf900 && o <= 0xfaff) || (o >= 0xfe30 && o <= 0xfe4f) || (o >= 0xff00 && o <= 0xff60)
+        || (o >= 0xffe0 && o <= 0xffe6);
+      n += wide ? 2 : 1;
+    }
+    return n;
+  }
+  function punctTailByUnits(text, maxUnits) {
+    if (punctUnits(text) <= maxUnits) return text;
+    var units = 0, i = text.length;
+    while (i > 0) {
+      var step = (i >= 2 && text.charCodeAt(i - 1) >= 0xdc00 && text.charCodeAt(i - 1) <= 0xdfff) ? 2 : 1;
+      var add = punctUnits(text.slice(i - step, i));
+      if (units + add > maxUnits) break;
+      units += add; i -= step;
+    }
+    return text.slice(i);
+  }
+  function punctWordTokens(text) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      try {
+        var seg = new Intl.Segmenter("ja", { granularity: "word" });
+        var it = seg.segment(text)[Symbol.iterator](), list = [], r;
+        while (!(r = it.next()).done) list.push(r.value.segment);
+        if (list.length) return list;
+      } catch (e) { /* fall through */ }
+    }
+    // 폴백: 공백·문장부호 전까지를 한 ‘낱말’ 뭉치로, 공백·문장부호는 따로 토큰으로
+    var out = [], buf = "";
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (/\s/.test(ch) || isJaPunct(ch)) {
+        if (buf) { out.push(buf); buf = ""; }
+        out.push(ch);
+      } else { buf += ch; }
+    }
+    if (buf) out.push(buf);
+    return out.filter(function (x) { return x; });
+  }
+  /* 일반 텍스트 → [{text, wrap}] 그룹. 문장부호 뭉침은 앞 낱말과 한 묶음(wrap=true). */
+  function jaPunctGroups(text) {
+    var s = String(text == null ? "" : text);
+    if (!s) return [];
+    var tokens = punctWordTokens(s);
+    var groups = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (!tk) continue;
+      if (isJaPunct(tk.charAt(0)) && groups.length && !/^\s+$/.test(groups[groups.length - 1])) {
+        groups[groups.length - 1] += tk;   // 문장부호는 앞 낱말에 붙인다(공백 뒤는 제외)
+      } else {
+        groups.push(tk);
+      }
+    }
+    var out = [];
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var last = grp.charAt(grp.length - 1);
+      // 낱말이 앞에 있고 문장부호로 끝나는 묶음만 nowrap — 단독 문장부호·공백은 그대로
+      if (isJaPunct(last) && !isJaPunct(grp.charAt(0)) && !/^\s+$/.test(grp)) {
+        var punctTail = "";
+        for (var k = grp.length - 1; k >= 0 && isJaPunct(grp.charAt(k)); k--) punctTail = grp.charAt(k) + punctTail;
+        var word = grp.slice(0, grp.length - punctTail.length);
+        var keep = punctTail;
+        var room = PUNCT_NOWRAP_MAX_UNITS - punctUnits(punctTail);
+        if (room > 0) keep = punctTailByUnits(word, room) + punctTail;
+        var cut = grp.length - keep.length;
+        if (cut > 0) out.push({ text: grp.slice(0, cut), wrap: false });
+        out.push({ text: keep, wrap: true });
+      } else {
+        out.push({ text: grp, wrap: false });
+      }
+    }
+    return out;
+  }
+  /* 일반 텍스트 → 문장부호 보호 HTML(테스트·디버그용). 화면은 appendJaPunct 로 노드를 만든다. */
+  function protectJaPunctHtml(text) {
+    return jaPunctGroups(text).map(function (g) {
+      return g.wrap ? '<span class="nw">' + escHtml(g.text) + "</span>" : escHtml(g.text);
+    }).join("");
+  }
+  /* 부모 노드에 문장부호 보호 토막을 붙인다 — <span class="nw"> + 일반 텍스트 노드. */
+  function appendJaPunct(parent, text) {
+    var groups = jaPunctGroups(text);
+    for (var i = 0; i < groups.length; i++) {
+      var grp = groups[i];
+      if (!grp.text) continue;
+      if (grp.wrap) parent.appendChild(el("span", "nw", grp.text));
+      else if (typeof document.createTextNode === "function") parent.appendChild(document.createTextNode(grp.text));
+      else parent.appendChild(el("span", null, grp.text));
+    }
+    return parent;
+  }
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
   function soloBioText(bio, lang, team) {
     var text = String(bio || "");
     if (!text) return text;
@@ -2259,13 +2372,19 @@
     // KO 소개는 KO 원문(team.bio)만 — 일본어 bioJa 만 있는 팀은 KO 모달에서 소개를 비운다
     var bio = lang === "ja" ? (team.bioJa || team.bio) : (team.bio || "");
     bio = soloBioText(bio, lang, team);
-    if (bio) body.appendChild(el("p", "tc-bio", bio));
+    if (bio) {
+      // 2027-01-01 — 문장부호(。 、 ！ ？ ! ? ） )) 외톨이 줄바꿈 방지(IMG_5626): 앞 낱말과 nw span 으로 묶는다
+      var bioEl = el("p", "tc-bio");
+      appendJaPunct(bioEl, bio);
+      body.appendChild(bioEl);
+    }
 
     // 🔒 초등학생 멤버 개인정보 보호 안내(2026-12-30 #114992) — 사진·멤버 X 링크를 싣지 않는 이유
     var privacyNotice = privacyNoticeText(team, lang);
     if (privacyNotice) {
-      var pn = el("p", "tc-privacy-notice", privacyNotice);
+      var pn = el("p", "tc-privacy-notice");
       pn.setAttribute("data-privacy-notice", "1");
+      appendJaPunct(pn, privacyNotice);
       body.appendChild(pn);
     }
 
@@ -2498,6 +2617,8 @@
       sortRow: sortChipRow
     },
     _social: { load: loadSocial, find: findSocial, links: snsLinksFor },
+    protectJaPunctHtml: protectJaPunctHtml,
+    appendJaPunct: appendJaPunct,
     _snsNotFound: { load: loadSnsNotFound, isNotFound: isSnsNotFound },
     _followers: {
       load: loadFollowers, team: findTeamRank, member: findMemberRank,

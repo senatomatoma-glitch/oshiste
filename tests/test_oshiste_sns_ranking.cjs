@@ -370,8 +370,8 @@ test('SNS 멀티 토글 칩: 통합 그룹 패널 안에 X·YouTube·Instagram·
   const sortPos = RANKING_HTML.indexOf('class="rk-sort-bar"');
   assert.ok(sortPos < panelStart && panelStart < barPos && barPos < panelNotePos && panelNotePos < listPos);
   // 에셋 버전 bump (2탭 통합 → #117937 직행 링크 → #118129 멤버 랭킹 SNS 칩)
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20261231b'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20261231e'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101a'));
   // 상태 기본값도 X만 ON
   reset();
   assert.deepEqual(Array.from(core.snsSelectedKeys()), ['x']);
