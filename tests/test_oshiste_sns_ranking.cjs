@@ -189,43 +189,43 @@ test('SNS 합계 ja: 未収集 표기 · 탭/결과 문구가 일본어', () => 
 const osakaUg = FOLLOWERS.members.filter((m) => m.tier === 'underground' && m.region === 'osaka' && typeof m.followers === 'number');
 const hayakawa = FOLLOWERS.members.find((m) => m.name === '早川夢菜');
 
-test('지역 탭 + 지하 + 오사카: 早川夢菜 = 지역 1위 크게 · 원래 `지하 #137` 작게 병기 · 등락 배지 없음', () => {
+test('지역 탭 + 지하 + 오사카: 早川夢菜 = 지역 1위 크게 · 원래 `지하 #136` 작게 병기 · 등락 배지 없음', () => {
   reset();
   core.setTier('underground');
   core.setRegion('osaka');
   assert.equal(core.regionRankActive(), true);
   assert.ok(hayakawa, '早川夢菜 exists');
-  assert.equal(hayakawa.tierRank, 137);
-  assert.equal(hayakawa.rank, 280);
+  assert.equal(hayakawa.tierRank, 136);  // 2027-01-01 유키 배치4·6 정리 뒤 137→136
+  assert.equal(hayakawa.rank, 279);       // 280→279
   const map = core.rankMapByDesc(osakaUg, (m) => m.followers);
   assert.equal(map.get(hayakawa), 1, '오사카 지하 1위');
-  assert.equal(core.originRankLabel(hayakawa), '지하 #137');
+  assert.equal(core.originRankLabel(hayakawa), '지하 #136');
   const row = core.memberRow(hayakawa, 1, core.originRankLabel(hayakawa), true);
   assert.ok(row.includes('class="rank-pos regional"'));
   assert.ok(row.includes('class="rank-no regional top1"'), '지역 1위는 크게(top1)');
   assert.ok(row.includes('class="rank-subrank"'));
-  assert.ok(row.includes('지하 #137'));
+  assert.ok(row.includes('지하 #136'));
   assert.ok(row.includes('data-rank="1"'));
-  assert.ok(row.includes('data-origin-rank="280"'));
+  assert.ok(row.includes('data-origin-rank="279"'));
   assert.ok(!row.includes('rank-delta'), '지역 순위 모드에는 tierRankDelta 배지를 붙이지 않는다');
   core.setLang('ja');
-  assert.equal(core.originRankLabel(hayakawa), '地下 #137');
+  assert.equal(core.originRankLabel(hayakawa), '地下 #136');
   core.setLang('ko');
 });
 
-test('지역 탭 + 전체 tier: 원래 순위를 `전체 #280` 로 병기', () => {
+test('지역 탭 + 전체 tier: 원래 순위를 `전체 #279` 로 병기', () => {
   reset();
   core.setRegion('osaka');
   assert.equal(core.regionRankActive(), true);
-  assert.equal(core.originRankLabel(hayakawa), '전체 #280');
+  assert.equal(core.originRankLabel(hayakawa), '전체 #279');
   core.setLang('ja');
-  assert.equal(core.originRankLabel(hayakawa), '全体 #280');
+  assert.equal(core.originRankLabel(hayakawa), '全体 #279');
   core.setLang('ko');
   // 전체 순위(tierRank 아님 · rank)
   core.setTier('underground');
-  assert.equal(core.displayRankOf(hayakawa), 137);
+  assert.equal(core.displayRankOf(hayakawa), 136);
   core.setTier('all');
-  assert.equal(core.displayRankOf(hayakawa), 280);
+  assert.equal(core.displayRankOf(hayakawa), 279);
 });
 
 test('지역 순위는 정렬(적은 순)과 무관하게 팔로워 많은 순 기준', () => {
@@ -249,7 +249,7 @@ test('검색어·그룹 필터가 들어오면 지역 순위를 끄고 원래 �
   assert.equal(core.regionRankActive(), true);
   // 필터 걸린 채로는 displayRankOf 그대로(원래 순위)
   core.setTier('underground');
-  assert.equal(core.displayRankOf(hayakawa), 137);
+  assert.equal(core.displayRankOf(hayakawa), 136);
   // 원래(비지역) 모드 행은 기존처럼 tierRankDelta 배지를 그린다
   const normal = core.memberRow(hayakawa, core.displayRankOf(hayakawa));
   assert.ok(normal.includes('rank-delta'), '비지역 모드 등락 배지 유지');

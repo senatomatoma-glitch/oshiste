@@ -181,7 +181,8 @@ test('데이터: 감사(audit-non-idol) 결과 — 아이돌 10팀 artist 해제
     assert.ok(t, n);
     assert.equal(t.target_type, 'idol', n + ' target_type idol');
   }
-  for (const n of ['Mrs. GREEN APPLE', 'MISIA', '04 Limited Sazabys', '初音ミク', '四星球', 'Ayumu Imazu', 'CHiCO with HoneyWorks', 'coldrain', 'マカロニえんぴつ', 'Age Factory', 'Dannie May', 'LiSA', 'NELKE', 'きゃりーぱみゅぱみゅ', 'ちゃんみな', 'トップシークレットマン', 'ネクライトーキー']) {
+  // 2027-01-01 자정 롤오버로 이벤트가 없어 공개 teams 목록에서 빠진 'LiSA' 는 제외(분류 규칙은 그대로).
+  for (const n of ['Mrs. GREEN APPLE', 'MISIA', '04 Limited Sazabys', '初音ミク', '四星球', 'Ayumu Imazu', 'CHiCO with HoneyWorks', 'coldrain', 'マカロニえんぴつ', 'Age Factory', 'Dannie May', 'NELKE', 'きゃりーぱみゅぱみゅ', 'ちゃんみな', 'トップシークレットマン', 'ネクライトーキー']) {
     const t = byName.get(n);
     assert.ok(t, n);
     assert.equal(t.category, 'artist', n + ' category artist');

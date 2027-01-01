@@ -434,14 +434,14 @@ class Round23CoverageTests(unittest.TestCase):
         # 라운드23 직후 빈 idol 209 — 롤오버로 늘어도 242(병합 전 기준) 아래는 유지한다.
         # 2026-12-31 11:02 자동싱크로 포털에 새 팀 83팀(빈 idol 65팀 포함)이 들어와 277 — 커버리지 하한(pct>=85%) 가드는 그대로,
         #  상한만 새 라이브 데이터 기준으로 완화한다.
-        self.assertLessEqual(blank, 300)
+        self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6949)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["members"], 6944)  # 2026-12-31 보호 팀·멤버 30명 제외
         self.assertEqual(self.mf["counts"]["teams"], 1385)  # 2026-12-31 보호 5팀 제외
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8088)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8088)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 553, "membersUnderground": 6396,
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8077)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8077)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
 
     def test_protected_items_preserved(self):

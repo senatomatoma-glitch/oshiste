@@ -100,6 +100,8 @@ class SnsNotFoundDataTests(unittest.TestCase):
         # 2026-12-31 탈퇴·졸업 멤버 10명 정리로 프로필에서 빠진 멤버의 죽은 링크 4건(기록만 유지 · 다시 그리지 않음)
         allow_unused |= {"instagram.com/lumino_minami", "instagram.com/mi73.lx", "instagram.com/tcc_rin",
                          "tiktok.com/@harukaecho_yui"}
+        # 2027-01-01 유키 배치 4 졸업 정리로 フィルフェリーチェ 本多りこ 제거 → 그녀의 죽은 IG 링크(instagram.com/honda_rico)는 기록만 유지.
+        allow_unused |= {"instagram.com/honda_rico", "tiktok.com/@honda_rico_"}
         allow_unused |= {"tiktok.com/" + h for h in (
             "@tiktok_yunanan", "@seika0705", "@58maaya58", "@ayapri_lucy", "@nozomi_irine",
             "@mochi_mochimochi48", "@himababy__", "@kokochan_557", "@rena_hemmi", "@senachannn1",

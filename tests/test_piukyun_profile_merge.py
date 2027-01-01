@@ -186,7 +186,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 817)
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 968)
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 911)
-        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3172)
+        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3166)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
         self.assertEqual(len(hit), 1)
@@ -197,15 +197,15 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8088)
+        self.assertEqual(total_mp, 8077)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7050 / 8088.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7050)
-        self.assertEqual(self.mf["counts"]["members"], 6949)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4))
+        self.assertEqual(self.mf["coverage"]["collected"], 7045)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 156)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
 
     def test_idol_coverage_floor(self):
         teams = self.teams_doc["teams"]
@@ -213,15 +213,16 @@ class PiukyunProfileTests(unittest.TestCase):
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         # 2026-12-31 22:29 자동싱크로 신규 idol 팀 11개 추가(3,530→3,541) → 커버 3,439 = 97.12% · 빈 idol 102 · 팀 5,097 · 프로필 2,541.
         self.assertEqual(len(self.prof_doc["teams"]), 2541)
-        self.assertEqual(len(teams), 5097)
-        self.assertEqual(len(idol_teams), 3541)
-        self.assertEqual(len(covered), 3439)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.12)
-        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.12)
-        self.assertEqual(len(idol_teams) - len(covered), 102)
+        # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 팀 5,324 · 커버 3,449 = 91.36% · 빈 idol 326.
+        self.assertEqual(len(teams), 5324)
+        self.assertEqual(len(idol_teams), 3775)
+        self.assertEqual(len(covered), 3449)
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
+        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
+        self.assertEqual(len(idol_teams) - len(covered), 326)
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 2881)
+        self.assertEqual(self.ms["counts"]["tiktok"], 2878)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
         self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.98)

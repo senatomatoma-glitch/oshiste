@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "🇰🇷 한국 K-POP 공연 자동 수집",
- "generatedAt": "2026-12-31T08:15:11+09:00",
+ "generatedAt": "2027-01-01T09:46:30+09:00",
  "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
  "sources": {
   "ticketlink": "Ticketlink",
@@ -15,16 +15,16 @@
    "ticketlink": {
     "pages_ok": 5,
     "pages_failed": 0,
-    "records": 134,
+    "records": 123,
     "errors": [],
-    "accepted": 15
+    "accepted": 14
    },
    "nol_kr": {
     "pages_ok": 1,
     "pages_failed": 0,
-    "records": 43,
+    "records": 42,
     "errors": [],
-    "accepted": 6
+    "accepted": 5
    },
    "nol_world": {
     "pages_ok": 1,
@@ -36,7 +36,7 @@
    "kspo": {
     "pages_ok": 3,
     "pages_failed": 0,
-    "records": 25,
+    "records": 14,
     "errors": [],
     "accepted": 3
    },
@@ -48,52 +48,16 @@
     "accepted": 2
    }
   },
-  "candidates": 228,
-  "filtered_out": 186,
-  "past": 11,
+  "candidates": 205,
+  "filtered_out": 176,
+  "past": 0,
   "duplicates": 4,
-  "duplicates_curated": 10,
-  "kept": 17,
+  "duplicates_curated": 9,
+  "kept": 16,
   "status": "collected",
-  "events_now": 17
+  "events_now": 16
  },
  "events": [
-  {
-   "id": "kr-auto-nol_kr-26016723",
-   "regionLabel": "서울",
-   "artist": "2026 BOYFRIEND FAN-CONCERT IN SEOUL ENCORE ［Our 15th Season:Starlit Voices］",
-   "tour": "",
-   "venue": "큐브컨벤션센터",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "time": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "NOL 티켓",
-     "url": "https://nol.yanolja.com/ticket/products/26016723"
-    }
-   ],
-   "detailUrl": "https://nol.yanolja.com/ticket/products/26016723",
-   "searchQuery": "",
-   "search": "2026 boyfriend fan-concert in seoul encore ［our 15th season:starlit voices］ 큐브컨벤션센터 큐브컨벤션센터 서울",
-   "dateLabel": "2026.12.31(목)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2026-12-31",
-    "checkout": "2027-01-01",
-    "nights": 1,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "nol_kr"
-  },
   {
    "id": "kr-auto-ticketlink-67789",
    "regionLabel": "서울",

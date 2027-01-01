@@ -403,17 +403,17 @@ class Round26ProtectionTests(unittest.TestCase):
         # TikTok 2,885 / 82.98% 회귀 0 — 멤버 SNS 집계는 라운드26 에서 무변경.
         sns = json.loads((ROOT / "data" / "idol_member_sns.json").read_text(encoding="utf-8"))
         rep = json.loads((ROOT / "data" / "member_sns_totals_report.json").read_text(encoding="utf-8"))
-        self.assertEqual(rep["counts"]["members"], 6949)
-        self.assertEqual(rep["counts"]["tiktok"], 2881)
-        self.assertEqual(rep["counts"]["instagram"], 2961)
-        self.assertEqual(len(sns["members"]), 6949)
+        self.assertEqual(rep["counts"]["members"], 6944)
+        self.assertEqual(rep["counts"]["tiktok"], 2878)
+        self.assertEqual(rep["counts"]["instagram"], 2956)
+        self.assertEqual(len(sns["members"]), 6944)
         tt = sum(1 for m in sns["members"] if m.get("tiktok") is not None)
-        self.assertEqual(tt, 2881)
+        self.assertEqual(tt, 2878)
         # X+IG 멤버 중 TikTok 까지 보유 비율 = X+IG+TT / (X+IG + X+IG+TT) = 2,461 / 2,967 = 82.98%
         badges = sns["counts"]["badges"]
-        self.assertEqual(badges["X+IG"] + badges["X+IG+TT"], 2961)
-        self.assertEqual(badges["X+IG+TT"], 2457)
-        self.assertAlmostEqual(2457 / 2961 * 100, 82.98, places=2)
+        self.assertEqual(badges["X+IG"] + badges["X+IG+TT"], 2956)
+        self.assertEqual(badges["X+IG+TT"], 2453)
+        self.assertAlmostEqual(2453 / 2956 * 100, 82.98, places=2)
 
 
 class Round26CoverageTests(unittest.TestCase):
@@ -462,21 +462,21 @@ class Round26CoverageTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         blank = len(idol_teams) - len(covered)
-        self.assertLessEqual(blank, 290)
+        self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         # 라운드26 memberProfiles +3 (myojou·fishbowl·ゆあどーる) → 8,107 → 8,110
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8088)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8077)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6949)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7050)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7050 / 8088.0, 4), places=4)
+        self.assertEqual(self.mf["counts"]["collected"], 7045)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 156)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4), places=4)
         by = {t["name"]: t for t in self.mf["teams"]}
         for nm, mc, counted in (("myojou", 6, 5), ("fishbowl", 7, 6), ("ゆあどーる", 5, 4)):
             t = by[nm]

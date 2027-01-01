@@ -433,7 +433,7 @@ class CheckedInFileTests(unittest.TestCase):
                          ["https://x.com/sgsp_riru", "https://x.com/sgsp_chirol", "https://x.com/sgsp_ichigo",
                           "https://x.com/sgsp_kei", "https://x.com/sgsp_rin"])
         what = profile_of("ワッツ◎さーくる")
-        self.assertEqual(len(what["members"]), 7)
+        self.assertEqual(len(what["members"]), 9)  # 2027-01-01 유키 배치 6: 汐見なの·優木ちひろ 추가(7→9)
         self.assertTrue(all(m.get("photo") and m.get("xUrl") for m in what["members"]))
         luv = profile_of("LuvHz")
         self.assertEqual(luv["members"], [
@@ -894,8 +894,11 @@ class NonIdolAndTeamLinkTests(unittest.TestCase):
             tag = re.search(r'<a class="rk-link team-cal"[^>]*>', block).group(0)
             self.assertNotIn('target="_blank"', tag)
         # 한글·기호가 있는 팀명도 URL 인코딩된다
-        what = next(e for e in doc["events"] if e["teamKey"] == rook._norm("ワッツ◎さーくる"))
-        self.assertIn('idol-stay.html?team=' + quote("ワッツ◎さーくる", safe=""), cards[what["id"]])
+        what = next((e for e in doc["events"] if e["teamKey"] == rook._norm("ワッツ◎さーくる")), None)
+        if what is None:
+            # 2027-01-01 롤오버로 ワッツ◎さーくる 신인 이벤트가 빠졌다 — 한글·기호가 있는 다른 팀명으로 같은 규칙(URL 인코딩)을 확인한다.
+            what = next(e for e in doc["events"] if any(ch in e["team"] for ch in "◎♡!！☆★♪"))
+        self.assertIn('idol-stay.html?team=' + quote(what["team"], safe=""), cards[what["id"]])
         self.assertNotIn("Requiem HARU.", html_text)
         self.assertNotIn("ZIYOLA", html_text)
 

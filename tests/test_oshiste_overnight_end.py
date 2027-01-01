@@ -114,26 +114,26 @@ class GeneratedPageTests(unittest.TestCase):
     def test_card_index_has_effective_end_column(self):
         idx = self._index()
         self.assertEqual(len(idx["rows"][0]), 14)
-        row = next(r for r in idx["rows"] if r[0] == HEROINES["id"])
-        self.assertEqual(row[13], "2027-01-01T03:30+09:00")
+        # 2027-01-01 09:46 싱크: 12/31→1/1 HEROINES(portal-idol-ce2b554019)는 03:30 종료 뒤 드롭, SOMO(f4560e74e9)는 1/1 26:20~27:50 → 1/2 03:50 회차.
+        self.assertFalse(any(r[0] == HEROINES["id"] for r in idx["rows"]))
         row2 = next(r for r in idx["rows"] if r[0] == SOMO["id"])
-        self.assertEqual(row2[13], "2027-01-01T03:50+09:00")
+        self.assertEqual(row2[13], "2027-01-02T03:50+09:00")
 
     def test_planner_records_carry_end_at(self):
         planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
         by_id = {e["id"]: e for e in planner["events"]}
-        self.assertEqual(by_id[HEROINES["id"]]["endAt"], "2027-01-01T03:30+09:00")
-        self.assertEqual(by_id[SOMO["id"]]["endAt"], "2027-01-01T03:50+09:00")
+        self.assertNotIn(HEROINES["id"], by_id)   # 12/31→1/1 03:30 종료 → 1/1 오전 싱크에서 드롭
+        self.assertEqual(by_id[SOMO["id"]]["endAt"], "2027-01-02T03:50+09:00")
 
     def test_card_html_has_end_at_and_night_chip(self):
         sys.path.insert(0, str(ROOT / "tests"))
         import _oshiste_page  # noqa: E402 - 테스트 전용 헬퍼
         page = _oshiste_page.full_idol_stay_html()
-        block = re.search(r'<article[^>]*data-id="%s"[\s\S]*?</article>' % HEROINES["id"], page)
-        self.assertTrue(block, "HEROINES 카드")
-        self.assertIn('data-end-at="2027-01-01T03:30+09:00"', block.group(0))
+        block = re.search(r'<article[^>]*data-id="%s"[\s\S]*?</article>' % SOMO["id"], page)
+        self.assertTrue(block, "SOMO 카드")
+        self.assertIn('data-end-at="2027-01-02T03:50+09:00"', block.group(0))
         self.assertIn('class="night-chip"', block.group(0))
-        self.assertIn("🌙 1/1 03:30 종료", block.group(0))
+        self.assertIn("🌙 1/2 03:50 종료", block.group(0))
 
 
 if __name__ == "__main__":

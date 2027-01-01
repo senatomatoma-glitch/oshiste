@@ -239,8 +239,9 @@ test('생성 페이지: HEROINES·SOMO 카드에 data-end-at 과 🌙 종료 칩
     const m = t.match(/data-id="([^"]+)"/);
     if (m) byId[m[1]] = t;
   }
-  for (const [eid, endAt] of [['portal-idol-ce2b554019', '2027-01-01T03:30+09:00'],
-    ['portal-idol-f4560e74e9', '2027-01-01T03:50+09:00']]) {
+  // 2027-01-01 09:46 싱크: 12/31→1/1 HEROINES(portal-idol-ce2b554019)는 03:30 종료 뒤 드롭, SOMO(f4560e74e9)는 1/1 26:20~27:50 → 1/2 03:50 회차.
+  assert.ok(!byId['portal-idol-ce2b554019'], 'HEROINES 카드는 종료 드롭');
+  for (const [eid, endAt] of [['portal-idol-f4560e74e9', '2027-01-02T03:50+09:00']]) {
     assert.ok(byId[eid], eid + ' 카드가 생성 페이지에 있다');
     assert.ok(byId[eid].includes('data-end-at="' + endAt + '"'), byId[eid].slice(0, 400));
     assert.ok(byId[eid].includes('data-t0="'), eid);
@@ -248,7 +249,7 @@ test('생성 페이지: HEROINES·SOMO 카드에 data-end-at 과 🌙 종료 칩
   const heroBlock = PAGE_ALL.split('<article class="ticket')[0] + '';
   assert.ok(heroBlock !== undefined);
   assert.ok(PAGE_ALL.includes('class="night-chip"'), '🌙 종료 칩');
-  assert.ok(PAGE_ALL.includes('data-ko="🌙 1/1 03:30 종료" data-ja="🌙 1/1 3:30 終了"'));
+  assert.ok(PAGE_ALL.includes('data-ko="🌙 1/2 03:50 종료" data-ja="🌙 1/2 3:50 終了"'));
 });
 
 test('생성 페이지의 실제 카드 데이터로 00:30 · 02:30 · 03:20 · 04:00 JST 시뮬레이션', () => {
@@ -263,15 +264,16 @@ test('생성 페이지의 실제 카드 데이터로 00:30 · 02:30 · 03:20 · 
       search: r[11], endAt: r[13] || '',
     }];
   };
-  const h = pick('portal-idol-ce2b554019');
+  // 2027-01-01 싱크: HEROINES(ce2b554019)는 종료 드롭, SOMO(f4560e74e9)는 1/1 26:20~1/2 03:50 회차.
+  assert.equal(idx.rows.find((row) => row[0] === 'portal-idol-ce2b554019'), undefined, 'HEROINES 색인 행 없음(종료 드롭)');
   const somo = pick('portal-idol-f4560e74e9');
-  const { ctx } = loadTemplateRuntime([h, somo], T_2330_DEC31);
-  for (const [now, label] of [[T_0030, '00:30'], [T_0230, '02:30'], [T_0320, '03:20']]) {
-    ctx.refreshCountdown(now);
-    assert.deepEqual(visibleIds(ctx), ['portal-idol-ce2b554019', 'portal-idol-f4560e74e9'], label);
-  }
-  // 1월 탭 집계에도 두 공연이 들어간다(04:00 에 카드가 빠지기 전에 확인)
-  assert.equal(ctx.monthCounts()['2027-01'], 2);
-  ctx.refreshCountdown(T_0400);
-  assert.deepEqual(visibleIds(ctx), [], '04:00 — HEROINES(03:30)·SOMO(03:50) 모두 종료');
+  const T_0320_0102 = at('2027-01-01T18:20:00Z');   // 2027-01-02 03:20 JST (종료 03:50 전)
+  const T_0400_0102 = at('2027-01-01T19:00:00Z');   // 2027-01-02 04:00 JST
+  const { ctx } = loadTemplateRuntime([somo], T_0320_0102);
+  ctx.refreshCountdown(T_0320_0102);
+  assert.deepEqual(visibleIds(ctx), ['portal-idol-f4560e74e9'], '종료 30분 전에는 보인다');
+  // 1월 탭 집계에도 이 공연이 들어간다(04:00 에 카드가 빠지기 전에 확인)
+  assert.equal(ctx.monthCounts()['2027-01'], 1);
+  ctx.refreshCountdown(T_0400_0102);
+  assert.deepEqual(visibleIds(ctx), [], '04:00 — SOMO(1/2 03:50 종료) 숨김');
 });

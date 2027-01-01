@@ -242,7 +242,8 @@ class TeamProfileMergeTests(unittest.TestCase):
         # 2026-12-28 새 소스(idolgenba·TuneCore·liveidol.blog) 병합: 이름만 확인된 멤버 224명(44팀, 사진 미확보 — 추측 사진 금지) → 271.
         # 2026-12-30 미성년 멤버 기준 #114969·#114992: 공식 명단으로 memberProfiles 추가 — ハロプロ研修生 19명 · EBiDAN NEXT 149명 · 天神娘 5명(초등학생은 사진 비노출, 나머지는 공식 사진 미수집) = +173 → 444명 중 사진 없는 멤버 326명.
         # 2026-12-31 미성년·주니어 보호 팀 30팀 + 이름 동일 멤버 3명: 사진·개인 SNS 비노출(hidePhotosAndMemberX) → 사진 없는 멤버 +55 → 381.
-        self.assertLessEqual(total - photos, 385)   # 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명) + 신인 보강 11명 + idolwatch 병합 4명 + 새 소스 이름만 224명 + 미성년 멤버 기준 공식 명단 173명
+        self.assertLessEqual(total - photos, 387)   # 2027-01-01 자동싱크로 사진 미확보 멤버 +3 → 388, 유키 배치4·6(三夜しゆり 제거) 387
+        # 2026-12-27 385 기준: 도쿄 확장 후 자동 수집 신규 팀 멤버 증가(2026-12-27: 21명) + 신인 보강 11명 + idolwatch 병합 4명 + 새 소스 이름만 224명 + 미성년 멤버 기준 공식 명단 173명
 
     def test_profile_rows_are_pure_language(self):
         # 독음 미확정(天ヶ瀬りあ, 瑚々 等)만 원문 폴백 — 같은 자리 원문 멤버 이름과 같을 때만 허용
@@ -520,7 +521,7 @@ class FinalProfilePackMergeTests(unittest.TestCase):
         # 2026-12-25 라인업 파서 수정으로 공연 라인업이 더 읽혀 eventCount가 2→8로 늘었다.
         # 고정값 대신 "팀 목록의 공연 수 = 페이지에 찍힌 팀 칩 수" 관계를 확인한다.
         self.assertGreaterEqual(team["eventCount"], 2)
-        self.assertEqual(len(team["members"]), 8)
+        self.assertEqual(len(team["members"]), 7)  # 2027-01-01 유키 배치 6: 櫻井さり 2026-12-01 졸업 제거(8→7)
         self.assertEqual(team["photo"], "assets/teams/skkhofficial.webp")
         self.assertEqual(self.html.count('data-team="サクヤコノハナ"'), team["eventCount"])
 

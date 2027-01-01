@@ -49,14 +49,14 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6949)
-        self.assertEqual(c["x"], 6949)
-        self.assertEqual(c["instagram"], 2961)
-        self.assertEqual(c["tiktok"], 2881)                       # 2,781 + TikTok 3차 104
-        self.assertEqual(c["badges"], {"X": 3564, "X+IG": 504, "X+IG+TT": 2457, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["tiktok"], 6949 - 2881)
-        self.assertEqual(sum(c["badges"].values()), 6949)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2881)
+        self.assertEqual(c["members"], 6944)
+        self.assertEqual(c["x"], 6944)
+        self.assertEqual(c["instagram"], 2956)
+        self.assertEqual(c["tiktok"], 2878)                       # 2,781 + TikTok 3차 104
+        self.assertEqual(c["badges"], {"X": 3563, "X+IG": 503, "X+IG+TT": 2453, "X+TT": 425})
+        self.assertEqual(c["uncollected"]["tiktok"], 6944 - 2878)
+        self.assertEqual(sum(c["badges"].values()), 6944)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 2878)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"],
@@ -65,11 +65,11 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     def test_x_ig_tiktok_share_79_44(self):
         c = self.ms["counts"]
         ig_group = c["badges"]["X+IG"] + c["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 2961)
-        self.assertEqual(c["badges"]["X+IG+TT"], 2457)
-        self.assertAlmostEqual(2457 / 2961 * 100, 82.98, places=2)
+        self.assertEqual(ig_group, 2956)
+        self.assertEqual(c["badges"]["X+IG+TT"], 2453)
+        self.assertAlmostEqual(2453 / 2956 * 100, 82.98, places=2)
         nulls = [m for m in self.ms["members"] if m["badge"] == "X+IG" and m["tiktok"] is None]
-        self.assertEqual(len(nulls), 504)
+        self.assertEqual(len(nulls), 503)
 
     # ---------- batch3 출처 메타 ----------
     def test_batch3_meta(self):

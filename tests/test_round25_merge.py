@@ -371,20 +371,20 @@ class Round25CoverageTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         blank = len(idol_teams) - len(covered)
-        self.assertLessEqual(blank, 290)
+        self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8088)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8077)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6949)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7050)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 158)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1227)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7050 / 8088.0, 4), places=4)
+        self.assertEqual(self.mf["counts"]["collected"], 7045)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 156)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4), places=4)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))

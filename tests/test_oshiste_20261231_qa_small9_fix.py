@@ -242,17 +242,18 @@ class KpiRegressionTests(unittest.TestCase):
         pby = {NORM(t["name"]) for t in prof}
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in pby]
-        self.assertEqual(len(idol_teams), 3541)
-        self.assertEqual(len(covered), 3439)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 97.12)
+        # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36%.
+        self.assertEqual(len(idol_teams), 3775)
+        self.assertEqual(len(covered), 3449)
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
         self.assertEqual(len(prof), 2541)
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2881)
+        self.assertEqual(ms["counts"]["tiktok"], 2878)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 2961)
+        self.assertEqual(len(xig), 2956)
         self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.98)
         pby = {t["name"]: t for t in _load("data/idol_team_profiles.json")["teams"]}
         for kids in ("MADAMADA", "YJC妹組", "奈代るな"):

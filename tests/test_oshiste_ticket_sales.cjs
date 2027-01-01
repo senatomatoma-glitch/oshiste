@@ -51,8 +51,13 @@ test('모든 카드에 판매 1줄(sale-line)이 하나씩 · walkIn 칩이 데�
   }
 });
 
-test('dcandy13: 카드 1줄(선행·일반) + 상세 팝업 전체 일정·상태 배지·당일권 미확인', () => {
+test('dcandy13: 카드 1줄(선행·일반) + 상세 팝업 전체 일정·상태 배지·당일권 미확인', (t) => {
   const ev = DATA.events.find((e) => e.id === 'portal-tick-2d5131c440');
+  if (!ev) {
+    // 2026-12-28 공연 — 2027-01-01 자정 롤오버로 공개 일정에서 빠지면 검사할 카드가 없다.
+    t.skip('event rolled over (ended)');
+    return;
+  }
   assert.ok(ev, 'dcandy13 event in data');
   assert.equal(ev.artistJa, 'デスキャンディpresents『その飴を舐めたら死ぬ。』');
   const card = cardById('portal-tick-2d5131c440');

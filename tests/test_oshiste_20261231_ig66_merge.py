@@ -53,14 +53,14 @@ class IG66MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6949)
-        self.assertEqual(c["x"], 6949)
-        self.assertEqual(c["instagram"], 2961)
-        self.assertEqual(c["tiktok"], 2881)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3564, "X+IG": 504, "X+IG+TT": 2457, "X+TT": 424})
-        self.assertEqual(c["uncollected"]["instagram"], 6949 - 2961)
-        self.assertEqual(sum(c["badges"].values()), 6949)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2961)
+        self.assertEqual(c["members"], 6944)
+        self.assertEqual(c["x"], 6944)
+        self.assertEqual(c["instagram"], 2956)
+        self.assertEqual(c["tiktok"], 2878)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
+        self.assertEqual(c["badges"], {"X": 3563, "X+IG": 503, "X+IG+TT": 2453, "X+TT": 425})
+        self.assertEqual(c["uncollected"]["instagram"], 6944 - 2956)
+        self.assertEqual(sum(c["badges"].values()), 6944)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2956)
         for m in self.ms["members"]:
             self.assertTrue(m["instagram"] is None or (isinstance(m["instagram"], int) and m["instagram"] > 0), m["handle"])
 
@@ -81,7 +81,7 @@ class IG66MergeTests(unittest.TestCase):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["out"], "data/idol_member_sns.json")
-        self.assertEqual(self.rep["counts"]["instagram"], 2961)
+        self.assertEqual(self.rep["counts"]["instagram"], 2956)
 
     # ---------- 신규 IG 대표 표본 ----------
     def test_new_ig_samples(self):

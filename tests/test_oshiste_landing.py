@@ -322,7 +322,8 @@ class LandingJsonLdTests(unittest.TestCase):
                 self.assertIn(eid, self.by_id, (name, eid))
                 real = self.by_id[eid]
                 self.assertEqual(real["region"], "osaka", (name, eid))  # 오사카 일정만
-                self.assertTrue(real["end"] >= self.planner["generatedAt"][:10], (name, eid))
+                # 자정 넘김 공연은 실제 종료 시각(endAt) 기준으로 판정한다(2027-01-01: chika-cd-20261231 end=12-31 · endAt=1/1 01:20).
+                self.assertTrue(str(real.get("endAt") or real["end"])[:10] >= self.planner["generatedAt"][:10], (name, eid))
                 self.assertEqual(ev["name"], landing._event_name(real), (name, eid))
                 self.assertTrue(ev["startDate"].startswith(real["start"]), (name, eid))
                 self.assertTrue(ev["endDate"].startswith(real["end"] or real["start"]), (name, eid))

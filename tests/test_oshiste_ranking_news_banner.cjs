@@ -13,6 +13,7 @@ const RANKING_CSS = read('assets/ranking.css');
 const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
 const SNAPSHOT_1228 = JSON.parse(read('data/follower_snapshots/2026-12-28.json'));
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
+const PROFILES = JSON.parse(read('data/idol_team_profiles.json'));
 
 /*
  * 📰 ranking.html 최상단 급변 뉴스 배너 (2026-12-30 세나님 지시 #114296·#114310·#114322·#114380·#114399)
@@ -224,14 +225,14 @@ test('newsDeltaText (#115013): 증감 숫자에 +/− 부호 · 천단위 콤마
 
 /* ---------- #114941 배너 — 실제 비교 기간 표시 ---------- */
 
-test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 12/31 23:01 기준 / JA 12/28〜12/31 23:01 比較', () => {
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 12/31 23:01');
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜12/31 23:01');
-  assert.equal(core.STR.ko.newsPeriod('12/28 → 12/31 23:01'), '12/28 → 12/31 23:01 기준');
-  assert.equal(core.STR.ja.newsPeriod('12/28〜12/31 23:01'), '12/28〜12/31 23:01 比較');
+test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 12/31 23:55 기준 / JA 12/28〜12/31 23:55 比較', () => {
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 12/31 23:55');
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜12/31 23:55');
+  assert.equal(core.STR.ko.newsPeriod('12/28 → 12/31 23:55'), '12/28 → 12/31 23:55 기준');
+  assert.equal(core.STR.ja.newsPeriod('12/28〜12/31 23:55'), '12/28〜12/31 23:55 比較');
   // 통째로 조립
-  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 12/31 23:01 기준');
-  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜12/31 23:01 比較');
+  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 12/31 23:55 기준');
+  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜12/31 23:55 比較');
   // 비교 기준일이 없으면 빈 문자열(지어내지 않는다)
   assert.equal(core.comparisonRange({ checkedAt: '2026-12-30' }, 'ko'), '');
   // checkedAtLabel 이 없으면 checkedAtLatest(ISO) 로
@@ -551,8 +552,9 @@ test('급변 배너 행 마크업: 팀이 있으면 <button data-team-card> 모�
 });
 
 test('급변 배너 클릭 대상 アイコノクラズム 은 팀 프로필 DB(idol_teams.json)에 있다 — 推し登録·멤버 얼굴·X·다른 공연 보기', () => {
-  const team = TEAMS.teams.find((t) => t.name === 'アイコノクラズム');
-  assert.ok(team, 'アイコノクラズム team in idol_teams.json');
+  // 2027-01-01 자정 롤오버로 이벤트가 없어 idol_teams.json 에서 빠진 팀은 프로필 원본 DB(idol_team_profiles.json)로 확인한다(급변 보류 サラ 의 팀).
+  const team = TEAMS.teams.find((t) => t.name === 'アイコノクラズム') || PROFILES.teams.find((t) => t.name === 'アイコノクラズム');
+  assert.ok(team, 'アイコノクラズム team in idol_teams.json or profiles');
   assert.ok(Array.isArray(team.memberProfiles) && team.memberProfiles.length >= 4, 'member profiles');
   const sara = team.memberProfiles.find((m) => m.name === 'サラ');
   assert.ok(sara && sara.photo && sara.xUrl === 'https://x.com/ic_usagi', 'サラ member profile with photo + X');
