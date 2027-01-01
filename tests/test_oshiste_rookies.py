@@ -889,7 +889,7 @@ class NonIdolAndTeamLinkTests(unittest.TestCase):
             href = "idol-stay.html?team=" + quote(e["team"], safe="")
             self.assertIn('href="%s"' % href, block, e["id"])
             self.assertIn('class="rk-link team-cal"', block, e["id"])
-            self.assertIn('data-ko="📅 이 팀 공연·숙소 보기" data-ja="📅 このチームの公演を見る"', block, e["id"])
+            self.assertIn('data-ko="📅 이 팀 공연·숙소 보기" data-ja="📅 このチームの公演・宿泊を見る"', block, e["id"])
             # 별도 창 없이 같은 창에서 이동한다(원탭 연결)
             tag = re.search(r'<a class="rk-link team-cal"[^>]*>', block).group(0)
             self.assertNotIn('target="_blank"', tag)

@@ -754,7 +754,9 @@ _RK_STYLE = """
     .rk-thumb { flex: 0 0 76px; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--bg-soft); border: 1px solid var(--line); }
     .rk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rk-main { flex: 1 1 auto; min-width: 0; }
-    .rk-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+    /* 제목 줄바꿈 — keep-all 로 낱말 안 줄바꿈을 막고, break-word 로 줄이 넘칠 때만 낱말을 깬다.
+       (anywhere 는 `DEBUT LIVE!` 의 끝 `!` 한 글자를 다음 줄로 떨어뜨려서 쓰지 않는다) */
+    .rk-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
     .rk-bio { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
     .rk-bio:empty { display: none; }
     /* 👥 멤버 — 검증된 사진·이름·개인 X 가 있을 때만 그린다(없으면 이 블록 자체가 없다) */
@@ -795,9 +797,11 @@ _RK_STYLE = """
       display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
       background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.3;
     }
-    .rk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink); }
-    .rk-venue { font-weight: 800; }
-    .rk-time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    /* 회장·시간·지도 — 카드마다 배치가 달라지지 않게 회장은 자기 줄, 아래 보조 줄에 시간(왼쪽)·지도 칩(오른쪽)을 고정한다 */
+    .rk-meta { display: flex; flex-direction: column; align-items: stretch; gap: 5px; font-size: 12px; color: var(--ink); }
+    .rk-venue { font-weight: 800; line-height: 1.35; overflow-wrap: break-word; }
+    .rk-meta-sub { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 32px; }
+    .rk-time { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.35; color: var(--muted); }
     .rk-ticket { display: grid; gap: 4px; margin: 10px 0 0; padding: 8px 10px; border-radius: 12px; background: var(--bg-soft); border: 1px dashed var(--line); }
     .rk-sale-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11.5px; }
     .rk-sale-label { font-weight: 800; color: var(--ink); }
@@ -809,14 +813,16 @@ _RK_STYLE = """
     .rk-walkin { justify-self: start; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
     .rk-walkin.ok { color: var(--mint-strong); background: var(--mint-soft); border: 1px solid var(--mint); }
     .rk-walkin.ng { color: #b42318; background: #FDECEC; border: 1px solid #F5C2C0; }
+    /* 액션 버튼 줄 — 남는 줄이 한 버튼만 밀려 어색하지 않게 각 줄을 가득 채워 정렬한다(콤팩트 패딩) */
     .rk-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .rk-link {
-      display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px;
-      border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink); font-size: 11.5px; font-weight: 800;
-      text-decoration: none; white-space: nowrap;
+      display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 36px; padding: 0 10px;
+      border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDFB; color: var(--ink); font-size: 11px;
+      font-weight: 800; text-decoration: none; white-space: nowrap; min-width: 0;
     }
     .rk-link.ticket { border-color: var(--pink); background: var(--pink-soft); color: var(--accent-strong); }
     .rk-link.map { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-strong); }
+    .rk-meta .rk-link.map { flex: 0 0 auto; margin-left: auto; min-height: 32px; padding: 0 10px; font-size: 11px; }
     .rk-link.mv { border-color: #d6c8f0; background: #f5efff; color: #5b4694; }
     .rk-link.team-cal { border-color: var(--pink); background: #FFF6E9; color: var(--accent-strong); font-weight: 900; }
     .rk-empty { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); padding: 18px 0; }
@@ -1157,26 +1163,30 @@ def render_card(ev: dict, today: datetime.date) -> str:
         parts.append('<div class="rk-thumb"><img class="rk-photo" src="%s" alt="팀 사진" '
                      'data-alt-ko="팀 사진" data-alt-ja="グループ写真" loading="lazy"></div>' % esc(photo))
     parts.append('<div class="rk-main">')
+    title_ko = landing.protect_title(ev.get("titleKo") or ev.get("titleJa"))
+    title_ja = landing.protect_title(ev.get("titleJa") or ev.get("titleKo"))
     parts.append('<h3 class="rk-title" %s>%s</h3>' % (
-        pa(ev.get("titleKo") or ev.get("titleJa"), ev.get("titleJa") or ev.get("titleKo")),
-        esc(ev.get("titleKo") or ev.get("titleJa"))))
+        pa(title_ko, title_ja), esc(title_ko)))
     if profile.get("bioKo") or profile.get("bioJa"):
         parts.append('<p class="rk-bio" %s>%s</p>' % (
             pa(profile.get("bioKo") or "", profile.get("bioJa") or ""),
             esc(profile.get("bioKo") or "")))
+    tko = str(ev.get("timeKo") or "").strip()
+    tja = str(ev.get("timeJa") or tko).strip()
     parts.append('<div class="rk-meta">')
     if ev.get("venueKo") or ev.get("venueJa"):
         parts.append('<span class="rk-venue" %s>%s</span>' % (
             pa(ev.get("venueKo") or ev.get("venueJa"), ev.get("venueJa") or ev.get("venueKo")),
             esc(ev.get("venueKo") or ev.get("venueJa"))))
-    if str(ev.get("map") or "").startswith("https://"):
-        parts.append('<a class="rk-link map" href="%s" target="_blank" rel="noopener" %s>'
-                     '📍 지도</a>' % (esc(ev["map"]), pa("📍 지도", "🗺️ Googleマップ")))
-    tko = str(ev.get("timeKo") or "").strip()
-    tja = str(ev.get("timeJa") or tko).strip()
+    sub = []
     if tko or tja:
-        parts.append('<span class="rk-time" %s>%s</span>' % (
+        sub.append('<span class="rk-time" %s>%s</span>' % (
             pa(tko or tja, tja or tko), esc(tko or tja)))
+    if str(ev.get("map") or "").startswith("https://"):
+        sub.append('<a class="rk-link map" href="%s" target="_blank" rel="noopener" %s>'
+                   '📍 지도</a>' % (esc(ev["map"]), pa("📍 지도", "🗺️ Googleマップ")))
+    if sub:
+        parts.append('<div class="rk-meta-sub">%s</div>' % "".join(sub))
     parts.append('</div>')  # rk-meta
     parts.append('</div>')  # rk-main
     parts.append('</div>')  # rk-body
@@ -1217,7 +1227,7 @@ def render_card(ev: dict, today: datetime.date) -> str:
     links = []
     if str(ev.get("team") or "").strip():
         # 신인 카드 → idol-stay.html?team=<팀명> 원탭 연결: 팀 필터 안내 바 → 팀 공연 달력 → 해당 팀 공연 목록.
-        team_ko, team_ja = "📅 이 팀 공연·숙소 보기", "📅 このチームの公演を見る"
+        team_ko, team_ja = "📅 이 팀 공연·숙소 보기", "📅 このチームの公演・宿泊を見る"
         links.append('<a class="rk-link team-cal" href="idol-stay.html?team=%s" %s>%s</a>' % (
             quote(str(ev.get("team")).strip(), safe=""), pa(team_ko, team_ja), esc(team_ko)))
     team_x = str(profile.get("xUrl") or "")

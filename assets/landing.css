@@ -281,7 +281,8 @@ html[data-lang="ja"] .ev-link, html[data-lang="ja"] .related-chips a {
   white-space: nowrap;
 }
 .ev-date { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--muted); }
-.ev-artist { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 1.28; color: #3F3238; overflow-wrap: anywhere; }
+/* 공연 제목 — anywhere 는 `DEBUT LIVE!` 끝 `!` 를 한 글자만 다음 줄로 떨어뜨려서 break-word 로 막는다 */
+.ev-artist { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 1.28; color: #3F3238; overflow-wrap: break-word; }
 .ev-tour { margin: 0; font-size: 11.5px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
 .ev-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 12px; overflow-wrap: anywhere; }
 .ev-venue { font-weight: 800; color: #3F3238; }

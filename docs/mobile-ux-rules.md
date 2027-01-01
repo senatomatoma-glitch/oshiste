@@ -23,3 +23,16 @@
 - `ranking.html?lang=ja` / `ranking.html` (KO) 390×844 · 멤버 랭킹 · 東京 → 639위 愛瀬ゆめ 팀명 칩 `ellipsis`, `.rank-team` 오른쪽 ≤ `.rank-figure` 왼쪽(겹침 0px), 東京 전 행 + 大阪 + 전체 행 넘침 0건.
 
 회귀 테스트: `tests/test_oshiste_mobile_ux_p1_20261231.cjs`.
+
+## 4. 카드 제목 줄바꿈 · 회장/지도 줄 · 액션 버튼 줄 (2027-01-01 · IMG_5602)
+
+세나님 모바일 캡처(`rookies.html` 390px)에서 나온 4곳을 공통 규칙으로 정리해 같은 카드 패턴을 쓰는 페이지에 함께 적용했다.
+
+- **제목 끝 `!`/`!!` 한 글자 줄바꿈 금지**: 제목 CSS 는 `word-break: keep-all; overflow-wrap: break-word;` (`overflow-wrap: anywhere` 금지 — `DEBUT LIVE!` 의 끝 `!` 가 다음 줄로 떨어지던 원인). 표시용 제목은 공통 헬퍼 `oshiste_landing.protect_title()` 을 거쳐 `!`/`！` 앞에 WORD JOINER(U+2060)를 넣고, 제목이 `!`/`!!` 로 끝나며 마지막 두 낱말이 영문·숫자면 그 사이 공백을 NBSP 로 바꿔 `DEBUT LIVE!!` 가 통째로 줄바꿈되게 한다. 원본 데이터 JSON 은 바꾸지 않는다.
+  - 적용: `rookies.html`(생성기 `oshiste_rookies.py`) · `free-live.html`(`oshiste_free_live.py`) · 랜딩 카드(`assets/landing.css` `.ev-artist` · `oshiste_landing.py`) · `idol-stay.html` 카드 제목(`sync_idol_stay.py` `render_card`, 자동싱크가 청크를 다시 만들 때 반영).
+- **회장 + Googleマップ 배치 통일**: `rookies.html` 카드 `.rk-meta` 는 세로 2줄 — ① 회장(`.rk-venue`) 자기 줄 ② 보조 줄(`.rk-meta-sub`) 왼쪽 시간/`공식 스케줄 확인`(`.rk-time`) + 오른쪽 `Googleマップ` 미니 칩(`.rk-meta .rk-link.map`, `margin-left: auto`, 32px). 카드 썸네일·회장명 길이와 상관없이 모든 카드가 같은 구조다. `idol-stay.html` 카드는 장소 `.meta-item.venue-item .meta-val { flex: 1 1 0 }` 로 긴 회장명일 때만 회장 칸이 줄바꿈되고 지도 칩은 오른쪽 같은 줄에 남는다.
+- **액션 버튼 줄 가득 채우기**: `.rk-links` 의 각 버튼은 `flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 11px; min-height: 36px` — 줄이 넘치면 각 줄을 가득 채워 마지막 버튼 하나만 왼쪽에 작게 남지 않는다. `venues.html` 의 `.venue-link` 도 모바일(≤599.98px)에서 같은 `flex: 1 1 auto` 컴팩트 규칙. `free-live.html` `.fl-links` 는 3버튼이 390px 한 줄에 들어가 그대로 둔다.
+- **팀 CTA 문구 통일**: `rookies.html` `📅 이 팀 공연·숙소 보기` / `📅 このチームの公演・宿泊を見る` — 링크 `idol-stay.html?team=<팀명>` 이 팀 공연과 그 공연의 숙소 빈방을 함께 보여 주므로 JA 도 숙박을 포함한다. `ranking.js` 팀 링크 aria 도 `공연·숙소 보기` / `の公演・宿泊を見る` 로 맞췄다(팀 모달의 「다른 공연 보기」는 JA/KO 서로 일치해 유지).
+- **점검 결과 실제 문제가 없던 곳**: `anniversary.html` · `ranking.html` · `news.html` · `top.html`(액션 줄이 flex-grow 로 이미 가득 참) 은 390px JA/KO 에서 제목 외톨이 줄·야경 문구 옆 지도·버튼 외톨이 없음. `free-live.html` · 랜딩 페이지는 `공식 스케줄 확인` 이 이미 회장 옆 일반 메타 톤(`.ev-time`/`.fl-time`)이고 지도는 별도 액션 줄이라 2·3번 문제 없음 — 1번(제목)과 free-live 버튼은 공통 규칙으로 점검만 했다.
+
+회귀 테스트: `tests/test_oshiste_20270101_rookies_mobile_ui.py`.

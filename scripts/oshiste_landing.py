@@ -66,6 +66,27 @@ def pa(ko, ja) -> str:
     return 'data-ko="%s" data-ja="%s"' % (esc(ko), esc(ja))
 
 
+# 줄바꿈으로 `!`/`!!` 한 글자만 다음 줄에 떨어지지 않게 제목 표시용 문자열을 다듬는다(2027-01-01).
+#   · `!`/`！` 앞에 WORD JOINER(U+2060)를 넣어 직전 글자와 한 덩어리로 묶는다(앞 공백은 뺀다).
+#   · 제목이 `!`/`!!` 로 끝나고 마지막 두 낱말이 영문·숫자면 그 사이 공백을 NBSP 로 바꿔
+#     `DEBUT LIVE!!` 같은 마무리 구를 통째로 줄바꿈한다.
+_WORD_JOINER = "\u2060"
+_NBSP = "\u00a0"
+
+
+def protect_title(text) -> str:
+    """제목 표시용 — 끝 `!`/`!!` 가 한 글자만 다음 줄로 떨어지지 않게 붙여 준다."""
+    s = str(text or "")
+    if not s:
+        return s
+    stripped = s.rstrip()
+    m = re.search(r"([0-9A-Za-z][!-~]{0,20})\s+([0-9A-Za-z][!-~]{0,20}[!！]+)$", stripped)
+    if m:
+        s = stripped[:m.start()] + m.group(1) + _NBSP + m.group(2)
+    s = re.sub(r"\s*([!！])", lambda mm: _WORD_JOINER + mm.group(1), s)
+    return s
+
+
 # --------------------------------------------------------------------------- 날짜 표기
 
 def _date(iso: str):
@@ -430,7 +451,8 @@ def render_card(ev: dict, guide_slug) -> str:
         eid, esc(start),
         pa(ev.get("catKo") or "", ev.get("catJa") or ""), esc(ev.get("catKo") or ""),
         pa(range_ko(start, end), range_ja(start, end)), esc(range_ko(start, end)),
-        pa(ev.get("artistKo") or "", ev.get("artistJa") or ""), esc(ev.get("artistKo") or ""),
+        pa(protect_title(ev.get("artistKo") or ""), protect_title(ev.get("artistJa") or "")),
+        esc(protect_title(ev.get("artistKo") or "")),
         tour_html,
         venue_html,
         pa(ev.get("timeKo") or "", ev.get("timeJa") or ""), esc(ev.get("timeKo") or ""),

@@ -570,7 +570,8 @@ _FL_STYLE = """
       background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
       white-space: nowrap;
     }
-    .fl-title { margin: 0 0 5px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+    /* 제목 줄바꿈 — break-word 로 끝 `!`/`!!` 한 글자만 다음 줄로 떨어지지 않게 한다(anywhere 금지) */
+    .fl-title { margin: 0 0 5px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
     .fl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 4px; font-size: 12.5px; color: var(--ink); }
     .fl-venue { font-weight: 800; }
     .fl-time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -836,9 +837,11 @@ def render_card(ev: dict, today: datetime.date) -> str:
     parts.append('<span class="fl-region-tag" %s>%s</span>' % (pa(r_ko, r_ja), esc(r_ko)))
     parts.append('</div>')
 
-    # ── 제목
+    # ── 제목 — 끝 `!`/`!!` 가 한 글자만 다음 줄로 떨어지지 않게 표시용으로 붙여 준다
+    title_ko = landing.protect_title(ev.get("titleKo") or ev.get("titleJa") or "")
+    title_ja = landing.protect_title(ev.get("titleJa") or ev.get("titleKo") or "")
     parts.append('<h3 class="fl-title" data-ko="%s" data-ja="%s">%s</h3>' % (
-        esc(ev.get("titleKo")), esc(ev.get("titleJa")), esc(ev.get("titleKo"))))
+        esc(title_ko), esc(title_ja), esc(title_ko)))
 
     # ── 회장 · 시간
     meta = []

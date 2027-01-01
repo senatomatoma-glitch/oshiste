@@ -152,7 +152,7 @@
       },
       sample: "🧪 サンプルデータ — 表示中のフォロワー数は実際の数値ではありません。実際の集計後に差し替わります。",
       stale: "更新が古い",
-      teamLinkAria: function (team) { return team + " の公演・宿を見る"; },
+      teamLinkAria: function (team) { return team + " の公演・宿泊を見る"; },
       handleAria: function (name) { return name + " のXプロフィール"; },
       deltaNotePending: "📈 次回更新から前週比を表示",
       deltaNoteCompared: function (d) { return "📈 前週比の変動（" + d + " 基準）"; },

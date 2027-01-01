@@ -1620,6 +1620,8 @@
       .meta-item { display: flex; flex-wrap: wrap; align-items: center; }
       .meta-item .meta-lbl { flex: 1 0 100%; }
       .meta-item .meta-val { flex: 1 1 auto; min-width: 0; }
+      /* 회장 + Googleマップ — 긴 회장명이어도 지도 칩이 다음 줄로 밀리지 않고 회장 칸만 줄바꿈되게 */
+      .meta-item.venue-item .meta-val { flex: 1 1 0; }
       .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { margin-top: 0; margin-left: auto; flex: 0 0 auto; min-height: 24px; padding: 2px 8px; font-size: 10px; }
       .tags { gap: 4px; }
       .dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .auto-pill, .fan-pill, .vbadge, .info-pill, .kw-pill { font-size: 10px; padding: 3.5px 6px; }

@@ -9176,8 +9176,11 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
 
     # --- 표시 텍스트 KO/JA 쌍 ---
     artist_ko, artist_ja = _pair(ev["artist"], "artist", ja=_ev_ja(ev, "artistJa"))
-    artist_ko_html = esc(artist_ko)
-    artist_ja_html = highlight_idol_keyword(artist_ja) if kw_kw else esc(artist_ja)
+    # 표시용 제목 — 끝 `!`/`!!` 가 한 글자만 다음 줄로 떨어지지 않게 붙여 준다(원본 데이터는 그대로)
+    artist_ko_disp = oshiste_landing.protect_title(artist_ko)
+    artist_ja_disp = oshiste_landing.protect_title(artist_ja)
+    artist_ko_html = esc(artist_ko_disp)
+    artist_ja_html = highlight_idol_keyword(artist_ja_disp) if kw_kw else esc(artist_ja_disp)
     artist_attrs = _html_attrs(artist_ko_html, artist_ja_html)
 
     tour_ko, tour_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))
@@ -9215,7 +9218,7 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
               <div class="meta-lbl">날짜 · 기간</div>
               <div class="meta-val mono">%(date_label)s</div>%(time_chip)s<span class="cd-badge" hidden></span>%(night_chip)s
             </div>
-            <div class="meta-item">
+            <div class="meta-item venue-item">
               <div class="meta-lbl">장소</div>
               <div class="meta-val venue-val" %(venue_attrs)s>%(venue)s</div>%(venue_map)s
             </div>

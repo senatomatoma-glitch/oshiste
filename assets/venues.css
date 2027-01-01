@@ -435,3 +435,10 @@ html[data-lang="ja"] .venue-link, html[data-lang="ja"] .retry-btn {
 @media (max-width: 899.98px) {
   .chip { min-height: 32px; padding: 4px 10px; line-height: 1.15; }
 }
+
+/* 2027-01-01 모바일 액션 버튼 줄 — 마지막 버튼 하나만 작게 밀리지 않게 각 줄을 가득 채운다(rookies .rk-link 와 같은 규칙).
+ * 데스크톱은 기존 한 줄 배치 그대로. */
+@media (max-width: 599.98px) {
+  .venue-links { gap: 6px; }
+  .venue-link { flex: 1 1 auto; padding: 0 10px; font-size: 11.8px; min-width: 0; }
+}
