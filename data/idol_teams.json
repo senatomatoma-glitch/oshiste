@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T15:17:53+09:00",
+ "generatedAt": "2027-01-01T15:32:19+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5326,
@@ -27,8 +27,8 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3664,
-   "artist": 1596,
+   "idol": 3663,
+   "artist": 1597,
    "character": 66,
    "celebrity": 0
   },
@@ -68584,19 +68584,6 @@
    "nameKo": "아라이마이"
   },
   {
-   "name": "新田恵海",
-   "gender": null,
-   "category": "artist",
-   "genres": [],
-   "target_type": "artist",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 5,
-   "evidence": "",
-   "nameKo": "닏타케이카이"
-  },
-  {
    "name": "日富ひよ(tune time capsule)",
    "gender": null,
    "category": "underground",
@@ -80655,6 +80642,19 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "미사오리제츠보쇼조"
+  },
+  {
+   "name": "新田恵海",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "",
+   "nameKo": "닏타케이카이"
   },
   {
    "name": "日下このみ",
@@ -113803,44 +113803,6 @@
    "nameKo": "우에하라레몬"
   },
   {
-   "name": "上月せれな",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "idolwatch 이름 검색 '上月せれな' → https://idolwatch.jp/group/108739 · idolwatch 프로필 https://idolwatch.jp/group/108739 · 공식 사이트 https://lit.link/serechu",
-   "photo": "assets/teams/serenakozuki.webp",
-   "bioJa": "上月せれなは東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "上月せれな"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/channel/UCSLu9VKeh3-BgJrYhZxrX8w",
-    "link": "https://lit.link/serechu",
-    "x": "https://x.com/Serena_Kozuki"
-   },
-   "memberProfiles": [
-    {
-     "name": "上月せれな",
-     "nameKo": "코즈키세레나",
-     "photo": "assets/teams/serenakozuki-m1.webp"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Serena_Kozuki.webp",
-   "nameKo": "코즈키세레나",
-   "membersKo": [
-    "코즈키세레나"
-   ]
-  },
-  {
    "name": "下野紘",
    "gender": null,
    "category": "artist",
@@ -114228,7 +114190,7 @@
    "gender": null,
    "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146331,6 +146293,43 @@
    "eventCount": 1,
    "evidence": "",
    "nameKo": "우에사카스미레"
+  },
+  {
+   "name": "上月せれな",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse"
+   ],
+   "eventCount": 1,
+   "evidence": "idolwatch 이름 검색 '上月せれな' → https://idolwatch.jp/group/108739 · idolwatch 프로필 https://idolwatch.jp/group/108739 · 공식 사이트 https://lit.link/serechu",
+   "photo": "assets/teams/serenakozuki.webp",
+   "bioJa": "上月せれなは東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "上月せれな"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/channel/UCSLu9VKeh3-BgJrYhZxrX8w",
+    "link": "https://lit.link/serechu",
+    "x": "https://x.com/Serena_Kozuki"
+   },
+   "memberProfiles": [
+    {
+     "name": "上月せれな",
+     "nameKo": "코즈키세레나",
+     "photo": "assets/teams/serenakozuki-m1.webp"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_Serena_Kozuki.webp",
+   "nameKo": "코즈키세레나",
+   "membersKo": [
+    "코즈키세레나"
+   ]
   },
   {
    "name": "上杉真央(mAO)",

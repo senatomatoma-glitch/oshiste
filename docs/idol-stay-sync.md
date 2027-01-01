@@ -90,6 +90,7 @@
 - 상단 카테고리(`#cat-filters`) 한 줄이 단일 체계다: `전체` · `K-POP` · `일본아이돌` · `지하아이돌` · `아티스트` · `애니·2.5D` · `오시카츠`
   (JA: `すべて` · `K-POP` · `日本アイドル` · `地下アイドル` · `アーティスト` · `アニメ・2.5D` · `推し活`). `아티스트`/`애니·2.5D` 는 카드의
   `data-target` 으로, `오시카츠` 는 `data-cat="oshi"` 이면서 `artist`·`character` 가 아닌 카드만 매칭한다(중복 집계 없음).
+  `data-cat="artist"` 는 출연진 전원이 비아이돌 아티스트(teamAttrs.targets 에 idol·celebrity 없음)인 공연 — `apply_artist_cat()` 이 포털 자동 수집의 cat="chika" 를 이 값으로 바로잡는다(합동 공연 artist+idol 은 chika 유지 · 2027-01-01 IMG_5611·5612).
   별도의 `대상` 행은 없다. 월별 탭 맨 앞에는 **`전체 (605건)` / `全期間 (605件)`** 탭(`data-month=""`)이 있고 기본 탭은 기존대로 이번 달이다.
   지금 월에 0건인 카테고리 칩을 누르면 자동으로 `전체`/`全期間` 탭으로 전환한다.
   기준은 브라우저 타임존과 무관하게 `Asia/Tokyo`(JST)다. `이번 주말`은 오늘이 무슨 요일이든 다가오거나 진행 중인
@@ -167,7 +168,7 @@ python3 -m unittest tests.test_idol_stay -v
 
 `data/idol_events.json`의 `events` 배열을 고친다(추가·수정·삭제). 주요 필드:
 
-- `id`, `cat`(kpop·jidol·chika·oshi), `catLabel`, `region`(osaka·tokyo·kobe·other), `regionLabel`, `nook`
+- `id`, `cat`(kpop·jidol·chika·artist·oshi), `catLabel`, `region`(osaka·tokyo·kobe·other), `regionLabel`, `nook`
 - `artist`, `tour`, `venue`, `start`, `end`, `dateLabel`, `time`, `ticketNote`
 - `tipTitle`(있으면 난바 연계 박스), `tip`, `transit`, `overlapNote`
 - `stay`: `{mode, checkin, checkout, nights, adults}`

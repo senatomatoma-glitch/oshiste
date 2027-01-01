@@ -113,7 +113,7 @@ H1_EVENTS_PATH = os.path.join(BASE, "data", "idol_2027_h1_events.json")
 # 2026년 12월~2027년 6월 확정 페스티벌 39건 (format: "fes" 명시 · 원본 스키마는 h1과 호환)
 FESTIVALS_PATH = os.path.join(BASE, "data", "idol_festivals.json")
 
-CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
+CAT_LABEL = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "artist": "아티스트", "oshi": "오시카츠"}
 DOW = ["월", "화", "수", "목", "금", "토", "일"]
 
 # 라이브하우스 공식 월별 달력 (같은 CMS 템플릿: <td data-date="YYYYMMDD"> 안에
@@ -6412,6 +6412,10 @@ TEAM_CATEGORY_OVERRIDES[_norm_name("アルバカーキ")] = "artist"
 # 그중 이미 artist 로 정한 2팀은 랭킹 모달 팀 행이 artist+underground 조합이 되지 않게 category 도 artist 로 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("朝練ガールズ")] = "artist"
 TEAM_CATEGORY_OVERRIDES[_norm_name("哲誠")] = "artist"
+# 2027-01-01 IMG_5611·5612 긴급 수리 — 初音ミク(버추얼 싱어)는 category 만 artist 로 정해져 있고
+#  target_type 이 기본값 idol 로 남아, 그 공연 카드가 地下アイドル 탭(data-cat="chika")에 섞였다.
+#  비아이돌 아티스트로 target_type 도 artist 로 맞춘다.
+TEAM_TARGET_OVERRIDES[_norm_name("初音ミク")] = "artist"
 
 # 2026-12-29 라운드9 스캔 — 빈 idol 850팀 전수 감사에서 비아이돌 확정 212팀 → artist.
 #  내역: 밴드·록·V계 76 · 애니송·성우·캐릭터 37 · 연극·무대·리딩드라마 34 · 촬영회(スタジオエコロ 34−정크1, 기타 5) 38 · 클럽·DJ·踊ってみた 27.
@@ -8273,6 +8277,46 @@ def event_team_attrs(ev: dict, index: dict) -> dict:
     if not targets:
         targets = ["idol"]
     return {"genders": g, "categories": c, "genres": gn, "targets": targets}
+
+
+def event_is_non_idol_artist(ev: dict) -> bool:
+    """출연진이 전부 비아이돌 아티스트(또는 캐릭터)인 공연인가 — 진짜 아이돌·연예인이 한 팀이라도 있으면 False.
+
+    2027-01-01 긴급 수리(세나님 IMG_5611·5612): 포털 자동 수집은 모든 공연을 cat='chika' 로 만들기
+    때문에, 팀 DB 에서 target_type/category 가 artist 로 정정된 공연(HIROMI 등)도 地下アイドル 탭에
+    섞여 나왔다. teamAttrs.targets 는 출연진 전체 팀 target_type 의 합집합(명시 targetType 포함)이라
+    합동 공연(진짜 地下アイドル + artist)은 'idol' 이 targets 에 남아 여기서 걸러진다(chika 유지).
+    """
+    ta = ev.get("teamAttrs") or {}
+    targets = {str(t).strip().lower() for t in (ta.get("targets") or []) if str(t).strip()}
+    cats = {str(c).strip().lower() for c in (ta.get("categories") or []) if str(c).strip()}
+    if not targets and not cats:
+        return False
+    if targets & {"idol", "celebrity"}:
+        return False
+    if cats & {"underground", "major"}:
+        return False
+    return "artist" in targets or "artist" in cats
+
+
+def apply_artist_cat(events: list) -> int:
+    """출연진 전원이 비아이돌 아티스트인 공연의 cat 을 'chika' → 'artist' 로 바로잡는다.
+
+    - 대상: cat 이 'chika' 이고 event_is_non_idol_artist() 가 True 인 카드만.
+    - 합동 공연(idol + artist)은 대상이 아니다 — 地下アイドル 탭에 그대로 남는다(오탐 방지).
+    - cat='oshi'·'kpop'·'jidol' 등 이미 정해진 다른 분류는 건드리지 않는다.
+    반환값: 바뀐 카드 수.
+    """
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict) or str(ev.get("cat") or "") != "chika":
+            continue
+        if not event_is_non_idol_artist(ev):
+            continue
+        ev["cat"] = "artist"
+        ev["catLabel"] = CAT_LABEL["artist"]
+        changed += 1
+    return changed
 
 
 def render_team_row(ev: dict) -> str:
@@ -10146,8 +10190,8 @@ def remove_stale_card_chunks(chunk_docs: dict) -> int:
 
 # --------------------------------------------------------------------------- 내 원정 플래너 색인
 
-_PLANNER_CAT_KO = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "oshi": "오시카츠"}
-_PLANNER_CAT_JA = {"kpop": "K-POP", "jidol": "日本アイドル", "chika": "地下アイドル", "oshi": "推し活"}
+_PLANNER_CAT_KO = {"kpop": "K-POP", "jidol": "일본 아이돌", "chika": "지하아이돌", "artist": "아티스트", "oshi": "오시카츠"}
+_PLANNER_CAT_JA = {"kpop": "K-POP", "jidol": "日本アイドル", "chika": "地下アイドル", "artist": "アーティスト", "oshi": "推し活"}
 # 지역 라벨(한국어) → 일본어 표시. idol-stay 언어 전환표와 같은 값이며, 새 라벨이 생겨도
 # 일본어 칸에는 한글이 절대 남지 않도록 아래 fallback 에서 걸러 낸다.
 _PLANNER_REGION_JA = {
@@ -11335,6 +11379,13 @@ def main(argv=None) -> int:
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now, prev_teams=prev_teams)
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
+
+        # 🎸 2027-01-01 IMG_5611·5612 긴급 수리 — 출연진 전원이 비아이돌 아티스트인 공연(HIROMI 등)이
+        #   地下アイドル 탭(data-cat="chika")에 섞이던 버그. teamAttrs 기준으로 cat 을 'artist' 로 맞춘다.
+        #   합동 공연(地下アイドル + artist)은 'idol' 이 targets 에 남아 chika 를 유지한다.
+        _artist_cat_fixed = apply_artist_cat(events)
+        if _artist_cat_fixed:
+            print("IDOL_ARTIST_CAT fixed=%d" % _artist_cat_fixed)
 
         # 🛡 2027-01-01 P0 — 초등학생/키즈 보호 3팀(hold) 이름을 공연 화면·검색·번역 사전에서 뺀다.
         #   팀 DB(build_teams_doc)가 빈 hold 행을 만든 뒤에 불러서 팀 DB·missing_profiles 의 hold 표시는 그대로.
