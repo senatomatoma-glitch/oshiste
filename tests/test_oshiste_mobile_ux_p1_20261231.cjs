@@ -62,6 +62,6 @@ test('P1-2 멤버 랭킹 긴 팀명 칩: 팔로워 수 위로 겹치지 않게 �
   const body = ruleBody(RCSS, '.rank-body');
   assert.ok(/min-width:\s*0/.test(body), ['rank-body min-width', body]);
   // 캐시 무효화 버전 쿼리 + 공통 규칙 문서.
-  assert.ok(RHTML.includes('assets/ranking.css?v=20270101a'), 'ranking.css version query');
+  assert.ok(RHTML.includes('assets/ranking.css?v=20270101b'), 'ranking.css version query');
   assert.ok(DOC.includes('.active-strip') && DOC.includes('.rank-team'), 'docs/mobile-ux-rules.md');
 });

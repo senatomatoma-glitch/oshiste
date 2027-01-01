@@ -976,8 +976,8 @@ class SnsRankingPageTests(unittest.TestCase):
         rule = re.search(r"\.rk-nb\s*\{([^}]*)\}", self.css)
         self.assertTrue(rule and "nowrap" in rule.group(1))
         # 랭킹 버전 bump (2026-12-30 #117724·#117732 2탭 통합 → #117937 ?tab=sns 직행 링크 → #118129 멤버 랭킹 SNS 칩)
-        self.assertIn("assets/ranking.js?v=20270101a", self.html)
-        self.assertIn("assets/ranking.css?v=20270101a", self.html)
+        self.assertIn("assets/ranking.js?v=20270101b", self.html)
+        self.assertIn("assets/ranking.css?v=20270101b", self.html)
         self.assertNotIn("assets/ranking.js?v=20261230j", self.html)
         self.assertNotIn("assets/ranking.css?v=20261230i", self.html)
 

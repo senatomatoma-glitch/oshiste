@@ -118,11 +118,9 @@
       snsResultDynMembers: function (shown, total, sel) { return exactNumber(total) + "명 중 " + exactNumber(shown) + "명 표시 · " + sel + " 기준"; },
       snsEmptyMembers: "아직 멤버 SNS 합계를 낼 수 없어요.",
       snsResetAllMembers: "3개 모두 더하기",
-      /* 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩(종합·X·Instagram·TikTok) + 카드 안 플랫폼 미니 순위 뱃지 */
-      memberViewTotal: "종합",
-      memberNoteTotal: "X·Instagram·TikTok 실측값을 합친 종합 순위예요. 실측값이 없는 플랫폼은 합계에서 빼요.",
+      /* 2027-01-01 — 카드 안 플랫폼 미니 순위 뱃지 + 멤버 SNS 안내문(단독/조합) */
       memberNoteSingle: function (label) { return label + " 실측값이 있는 멤버만 순위에 넣어요. 미수집·미개설 멤버는 빼요."; },
-      memberNoteCombined: function (sel) { return "선택한 SNS(" + sel + ") 실측값만 더해 순위를 계산해요. 미수집은 합계에서 빼요."; },
+      memberNoteCombined: function () { return "선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요."; },
       platRankAria: function (label, rank) { return label + " 전체 " + rank + "위"; },
       platRankAriaTier: function (tier, label, rank) { return tier + " " + label + " " + rank + "위"; },
       originAll: "전체",
@@ -207,11 +205,9 @@
       snsResultDynMembers: function (shown, total, sel) { return "全" + exactNumber(total) + "人中 " + exactNumber(shown) + "人表示・" + sel + " 基準"; },
       snsEmptyMembers: "まだメンバーSNS合計を出せません。",
       snsResetAllMembers: "3つ全部オン",
-      /* 2027-01-01 — メンバーランキング SNS 基準切替チップ（総合・X・Instagram・TikTok）＋カード内ミニ順位バッジ */
-      memberViewTotal: "総合",
-      memberNoteTotal: "X・Instagram・TikTokの実測値を合計した総合ランキングです。実測値のないSNSは合計から除きます。",
+      /* 2027-01-01 — カード内ミニ順位バッジ＋メンバーSNS案内文（単独／組み合わせ） */
       memberNoteSingle: function (label) { return label + "の実測値があるメンバーだけをランキングに掲載します。未収集・未開設のメンバーは除きます。"; },
-      memberNoteCombined: function (sel) { return "選んだSNS（" + sel + "）の実測値だけを合計して順位を計算します。未収集は合計外です。"; },
+      memberNoteCombined: function () { return "選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。"; },
       platRankAria: function (label, rank) { return label + " 全体 " + rank + "位"; },
       platRankAriaTier: function (tier, label, rank) { return tier + " " + label + " " + rank + "位"; },
       originAll: "全体",
@@ -256,6 +252,19 @@
     ],
     "선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.": [
       "선택한 SNS 실측값만", "더해 순위를 계산해요.", "'미수집'은 합계에서 빠져요."
+    ],
+    /* 2027-01-01 IMG_5634 — 플랫폼 단독 안내문. `掲載しま / す。` 외톨이 줄바꿈을 막기 위해 문구 단위로 나눈다. */
+    "Instagramの実測値があるメンバーだけをランキングに掲載します。未収集・未開設のメンバーは除きます。": [
+      "Instagramの", "実測値がある", "メンバーだけを", "ランキングに", "掲載します。", "未収集・未開設の", "メンバーは除きます。"
+    ],
+    "TikTokの実測値があるメンバーだけをランキングに掲載します。未収集・未開設のメンバーは除きます。": [
+      "TikTokの", "実測値がある", "メンバーだけを", "ランキングに", "掲載します。", "未収集・未開設の", "メンバーは除きます。"
+    ],
+    "Instagram 실측값이 있는 멤버만 순위에 넣어요. 미수집·미개설 멤버는 빼요.": [
+      "Instagram", "실측값이 있는", "멤버만 순위에 넣어요.", "미수집·미개설 멤버는 빼요."
+    ],
+    "TikTok 실측값이 있는 멤버만 순위에 넣어요. 미수집·미개설 멤버는 빼요.": [
+      "TikTok", "실측값이 있는", "멤버만 순위에 넣어요.", "미수집·미개설 멤버는 빼요."
     ]
   };
   function noteWrapHtml(text) {
@@ -1331,16 +1340,26 @@
     var cls = "sns-plat " + (on ? "on" : "off");
     var onAttr = ' data-on="' + (on ? "1" : "0") + '"';
     /* opts.short (2027-01-01) — 멤버 카드 2×2 그리드처럼 좁은 칸에서는 약칭(X·IG·TT)으로 그린다.
-     *  title 의 플랫폼 이름은 전체 이름 그대로 둔다. opts 없으면 기존 출력과 1바이트도 다르지 않다. */
-    var label = (opts && opts.short && SNS_PLAT_SHORT[p.key]) ? SNS_PLAT_SHORT[p.key] : p.label;
-    var title = esc(p.label + " " + (v !== null ? exactNumber(v) : T.snsUncollected));
+     *  title 의 플랫폼 이름은 전체 이름 그대로 둔다. opts 없으면 기존 출력과 1바이트도 다르지 않다.
+     * opts.noTag (2027-01-01 IMG_5634) — 멤버 카드 2×2 칸에서는 꺼진 플랫폼에도 `合計外` 알약을 붙이지 않는다.
+     *  알약이 미니 순위 뱃지(#3)를 다음 줄로 밀어내던 원인이라 흐림(off) + title/aria-label(`합계 제외`)로만 알린다.
+     *  그룹 랭킹(opts 없음)은 기존처럼 값 옆에 `합계 제외 / 合計外` 알약을 유지한다. */
+    var short = !!(opts && opts.short);
+    var noTag = !!(opts && opts.noTag);
+    var label = (short && SNS_PLAT_SHORT[p.key]) ? SNS_PLAT_SHORT[p.key] : p.label;
+    var titleText = p.label + " " + (v !== null ? exactNumber(v) : T.snsUncollected);
+    var muted = (!on && noTag && v !== null);
+    if (muted) titleText += " · " + T.snsExcluded;
+    var title = esc(titleText);
+    var aria = muted ? ' aria-label="' + esc(titleText) + '"' : "";
     var inner;
     if (v !== null) {
-      inner = '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
+      inner = '<span class="' + cls + '" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"' + aria + '><b>' + esc(label) + "</b> " + esc(compactNumber(v, state.lang)) + "</span>";
     } else {
-      inner = '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"><b>' + esc(label) + "</b> " + esc(T.snsUncollected) + "</span>";
+      inner = '<span class="' + cls + ' uncollected" data-plat="' + p.key + '"' + onAttr + ' title="' + title + '"' + aria + '><b>' + esc(label) + "</b> " + esc(T.snsUncollected) + "</span>";
     }
     if (on) return inner;
+    if (noTag) return inner;
     var tag = (v !== null)
       ? '<span class="sns-off-tag" data-sns-off="' + p.key + '">' + esc(T.snsExcluded) + "</span>"
       : "";
@@ -1745,7 +1764,7 @@
         var aria = memberPlatRankAria(key, rank);
         badge = '<span class="sns-mini-rank" data-plat="' + key + '" data-rank="' + rank + '" title="' + esc(aria) + '" aria-label="' + esc(aria) + '">#' + esc(rank) + "</span>";
       }
-      return '<span class="sns-plat-cell" data-plat="' + key + '" data-on="' + (on ? "1" : "0") + '">' + snsPlatHtml(p, v, on, T, { short: true }) + badge + "</span>";
+      return '<span class="sns-plat-cell" data-plat="' + key + '" data-on="' + (on ? "1" : "0") + '">' + snsPlatHtml(p, v, on, T, { short: true, noTag: true }) + badge + "</span>";
     }).join("");
   }
   function memberSnsBadgeHtml(m) {
@@ -1829,27 +1848,12 @@
     var total = (state.data.members || []).length;
     return T.snsResultDynMembers(count, total, memberSnsResultLabel());
   }
-  /* 결과 문구 기준 라벨 — 3개 모두(종합)는 `종합(X+IG+TT)` 로 풀어 쓴다. */
+  /* 결과 문구 기준 라벨 — 멀티 토글 조합 그대로(`X+IG` · `X+IG+TT` …), 단독이면 플랫폼 이름. */
   function memberSnsResultLabel() {
-    var keys = memberSnsSelectedKeys();
-    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) return tr().memberViewTotal + "(X+IG+TT)";
     return memberSnsSelectionLabel();
   }
-  /* 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩(종합 · X · Instagram · TikTok · 단일 선택).
-   *  종합 = X+Instagram+TikTok 실측 합계 / X·Instagram·TikTok = 그 플랫폼 실측값이 있는 멤버만 그 기준으로 순위.
-   *  내부 상태(msnsSel)는 기존 멀티 선택 엔진을 그대로 쓴다 — 전환 칩은 그 부분집합을 고르는 것뿐이다. */
-  var MEMBER_VIEW_MODES = ["total", "x", "instagram", "tiktok"];
-  function memberViewMode() {
-    var keys = memberSnsSelectedKeys();
-    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) return "total";
-    if (keys.length === 1) return keys[0];
-    return "";   // 2개 조합(레거시 다중 선택 API)은 전환 칩 어디에도 속하지 않는다
-  }
-  function setMemberView(mode) {
-    if (MEMBER_VIEW_MODES.indexOf(mode) < 0) return false;
-    setMemberSnsSelection(mode === "total" ? MEMBER_SNS_PLAT_KEYS.slice() : [mode]);
-    return true;
-  }
+  /* 2027-01-01 #125440~ — 멤버 랭킹 SNS 칩은 2026-12-31 #118129 의 멀티 토글(X · Instagram · TikTok + [3개 모두 더하기])로 복원.
+   *  단독(X/IG/TT)은 그 플랫폼 실측 보유자만, 2개 이상 ON 이면 선택한 플랫폼 실측값을 합산해 재순위. */
   function syncMemberSnsNote() {
     var note = byId("rk-member-sns-note");
     if (!note) return;
@@ -1858,18 +1862,13 @@
     if (xOnly) return;
     var T = tr();
     var keys = memberSnsSelectedKeys();
-    if (keys.length === MEMBER_SNS_PLAT_KEYS.length) note.textContent = T.memberNoteTotal;
-    else if (keys.length === 1) note.textContent = T.memberNoteSingle(SNS_PLAT_LABEL[keys[0]]);
-    else note.textContent = T.memberNoteCombined(memberSnsSelectionLabel());
+    var text = (keys.length === 1) ? T.memberNoteSingle(SNS_PLAT_LABEL[keys[0]]) : T.memberNoteCombined();
+    note.textContent = text;
+    /* 문구 단위 nowrap span 으로 다시 그려 `掲載しま / す。` 같은 외톨이 줄바꿈을 막는다(테스트용 textContent 는 원문 유지) */
+    note.innerHTML = noteWrapHtml(text);
   }
   function syncMemberSnsPlatChips() {
     var T = tr();
-    var mode = memberViewMode();
-    document.querySelectorAll("[data-rk-msns-mode]").forEach(function (btn) {
-      var on = btn.getAttribute("data-rk-msns-mode") === mode;
-      btn.classList.toggle("active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
     document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
       var key = btn.getAttribute("data-rk-msns-plat");
       var on = !!state.msnsSel[key];
@@ -2319,17 +2318,7 @@
     }
     syncSnsPlatChips();
 
-    // 👤 멤버 랭킹 SNS 기준 전환 칩 (2027-01-01) — 종합 · X · Instagram · TikTok 단일 선택.
-    document.querySelectorAll("[data-rk-msns-mode]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var mode = btn.getAttribute("data-rk-msns-mode");
-        if (!setMemberView(mode)) return;
-        if (window.OshisteGA4 && typeof window.OshisteGA4.event === "function") {
-          window.OshisteGA4.event("filter_use", { filter_type: "ranking_member_sns_platform", filter_value: memberSnsSelectedKeys().join("+") });
-        }
-      });
-    });
-    // 레거시 멀티 토글 훅(HTML 에는 없음 · API 호환용)
+    // 👤 멤버 랭킹 SNS 멀티 토글 칩 (#118129 복원) — X · Instagram · TikTok 자유 ON/OFF + [3개 모두 더하기].
     document.querySelectorAll("[data-rk-msns-plat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-rk-msns-plat");
@@ -2483,9 +2472,6 @@
       memberSnsSelectionLabel: memberSnsSelectionLabel,
       memberSnsResultLabel: memberSnsResultLabel,
       memberSnsResultText: memberSnsResultText,
-      MEMBER_VIEW_MODES: MEMBER_VIEW_MODES,
-      memberViewMode: memberViewMode,
-      setMemberView: setMemberView,
       memberPlatRank: memberPlatRank,
       memberPlatRankMaps: memberPlatRankMaps,
       memberSnsIsAllSelected: memberIsAllSelected,

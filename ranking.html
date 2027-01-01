@@ -33,7 +33,7 @@
   <meta name="author" content="오시스테 (Oshiste)">
   <meta property="og:description" content="오시스테에 수록된 아이돌 멤버와 그룹의 X 팔로워 수를 멤버별·그룹 합계별로 순위를 매겨 보여 주는 랭킹 페이지. 멤버 사진·이름·그룹·개인 X 링크와 집계 시점을 함께 확인하고, 그룹 필터와 검색으로 원하는 멤버를 찾아보세요.">
   <link rel="stylesheet" href="assets/landing.css?v=20261230a">
-  <link rel="stylesheet" href="assets/ranking.css?v=20270101a">
+  <link rel="stylesheet" href="assets/ranking.css?v=20270101b">
   <link rel="stylesheet" href="assets/team-card.css?v=20270101a">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ranking -->
@@ -168,18 +168,21 @@
     </div>
 
     <section class="rk-panel" id="rk-panel-members" role="tabpanel" aria-labelledby="rk-tab-members">
-      <!-- 2027-01-01 — 멤버 랭킹 SNS 기준 전환 칩: 종합 · X · Instagram · TikTok (단일 선택).
-           종합 = X+Instagram+TikTok 실측값 합계 / X·Instagram·TikTok = 그 플랫폼 실측값이 있는 멤버만 그 기준으로 순위.
-           개인 YouTube 는 보유 멤버가 드물어 전환 칩에서 뺀다(그룹 랭킹 4칩은 그대로). [X] 단독이면 기존 X 랭킹(증감 ▲/▼ · 기간 탭) 그대로. -->
+      <!-- 2026-12-31 #118129 — 멤버 랭킹 SNS 멀티 토글 칩([X] 기본 ON · Instagram · TikTok). 그룹 랭킹 4칩과 같은 규칙.
+           [X] 단독이면 기존 멤버 랭킹(증감 ▲/▼ · 기간 탭) 그대로, IG/TT 를 켜면 선택 실측값 합산·재순위 + 미수집 표기.
+           2027-01-01 #125440~ 단일 선택(종합 칩)으로 덮어썼던 것을 멀티 토글+[3개 모두 더하기]로 복원. -->
       <div class="rk-sns-plat-bar" id="rk-msns-plat-bar">
-        <div class="rk-sns-plat-chips rk-msns-plat-chips" role="group" data-aria-ko="멤버 랭킹 SNS 기준 전환" data-aria-ja="メンバーランキングSNS基準切替" aria-label="멤버 랭킹 SNS 기준 전환">
-          <button class="rk-sns-plat-chip" type="button" data-rk-msns-mode="total" aria-pressed="false" data-ko="종합" data-ja="総合">종합</button>
-          <button class="rk-sns-plat-chip active" type="button" data-rk-msns-mode="x" aria-pressed="true">X</button>
-          <button class="rk-sns-plat-chip" type="button" data-rk-msns-mode="instagram" aria-pressed="false">Instagram</button>
-          <button class="rk-sns-plat-chip" type="button" data-rk-msns-mode="tiktok" aria-pressed="false">TikTok</button>
+        <div class="rk-sns-plat-chips rk-msns-plat-chips" role="group" data-aria-ko="멤버 SNS 플랫폼 선택" data-aria-ja="メンバーSNSプラットフォーム選択" aria-label="멤버 SNS 플랫폼 선택">
+          <button class="rk-sns-plat-chip active" type="button" data-rk-msns-plat="x" aria-pressed="true">X</button>
+          <button class="rk-sns-plat-chip" type="button" data-rk-msns-plat="instagram" aria-pressed="false">Instagram</button>
+          <button class="rk-sns-plat-chip" type="button" data-rk-msns-plat="tiktok" aria-pressed="false">TikTok</button>
+        </div>
+        <div class="rk-sns-plat-foot">
+          <p class="rk-sns-plat-hint" id="rk-msns-plat-hint" role="status" aria-live="polite" hidden></p>
+          <button class="rk-sns-plat-reset" id="rk-msns-plat-reset" type="button" data-mode="all">3개 모두 더하기</button>
         </div>
       </div>
-      <p class="rk-panel-note" id="rk-member-sns-note" hidden data-ko="X·Instagram·TikTok 실측값을 합친 종합 순위예요. 실측값이 없는 플랫폼은 합계에서 빼요." data-ja="X・Instagram・TikTokの実測値を合計した総合ランキングです。実測値のないSNSは合計から除きます。">X·Instagram·TikTok 실측값을 합친 종합 순위예요. 실측값이 없는 플랫폼은 합계에서 빼요.</p>
+      <p class="rk-panel-note" id="rk-member-sns-note" hidden data-ko="선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요." data-ja="選んだSNSの実測値だけを合計して順位を計算します。「未収集」は合計外です。">선택한 SNS 실측값만 더해 순위를 계산해요. '미수집'은 합계에서 빠져요.</p>
       <div class="rk-controls">
         <label class="rk-field">
           <span class="rk-sr-only" data-ko="멤버 검색" data-ja="メンバー検索">멤버 검색</span>
@@ -265,6 +268,6 @@
   </div>
   <script src="assets/landing.js?v=20261226" defer></script>
   <script src="assets/team-card.js?v=20270101a" defer></script>
-  <script src="assets/ranking.js?v=20270101a" defer></script>
+  <script src="assets/ranking.js?v=20270101b" defer></script>
 </body>
 </html>
