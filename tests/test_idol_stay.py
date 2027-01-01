@@ -2311,12 +2311,16 @@ class NonIdolBandExclusionTests(unittest.TestCase):
         # 2026-12-27 21:22 자동 sync: 1/6 星宙きらり生誕LIVE《単独編》은 VARON 공식 스케줄(auto-varon-58583)이
         # 추가되면서 공식 쪽을 남기고 portal-idol-8de3d5bebb 을 병합 제거했다 → 그 공식 id 로 확인한다.
         # 2027-01-01 롤오버로 12/31·1/1 공연 일부(portal-idol-a577aae8bb 등)는 공개 목록에서 빠졌다 — 남은 유지 행으로 확인.
+        # 2027-01-01 P1: 종료 '시각' 기준 드롭으로 바뀌면서, 1/1 02:00~05:00 새벽 공연 RISING 2027(portal-tick-a0b5236f4f)도
+        # 05:00 종료 뒤에는 빠진다 → kept 목록에서 빼고 별도로 not-in 을 확인한다.
         for kept_id in ("portal-idol-3647496e31",
                         "portal-tick-034f5a002d", "portal-live-54dea76015", "auto-varon-58583",
-                        "portal-tick-af5c103835", "portal-live-e5b5d871ce", "portal-tick-a0b5236f4f",
+                        "portal-tick-af5c103835", "portal-live-e5b5d871ce",
                         "ateez-kobe-20270213", "andteam-kobe-20270203", "cnblue-seoul-20270220",
                         "auto-varon-51862"):
             self.assertIn(kept_id, ids)
+        # 새벽 종료 공연 — 날짜(1/1)는 오늘과 같지만 종료 시각(05:00)이 지났으므로 정적 산출물에 없어야 한다.
+        self.assertNotIn("portal-tick-a0b5236f4f", ids)
         # 12/28 단발 공연 ちょこみんと初単独公演(portal-idol-e6b9b8c95c)은 자정 롤오버로 공개 일정에서 빠질 수 있다 —
         # 12/28 일정이 아직 남아 있을 때만 유지 여부를 확인한다(6fb8d15 롤오버 가드와 같은 방식).
         has_dec28 = any(str(ev.get("start") or "")[:10] == "2026-12-28" for ev in planner["events"])

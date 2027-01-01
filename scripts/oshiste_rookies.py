@@ -489,8 +489,12 @@ def _sale_dt(value: str) -> str:
     return txt
 
 
-def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc, base_dir: str = BASE):
-    """planner 이벤트 → (doc, events). doc 은 data/idol_rookies.json 으로 저장할 공개 문서."""
+def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc, base_dir: str = BASE,
+                    now: datetime.datetime = None):
+    """planner 이벤트 → (doc, events). doc 은 data/idol_rookies.json 으로 저장할 공개 문서.
+
+    2027-01-01 P1 — now 를 주면 날짜가 아니라 실제 종료 시각(oshiste_event_end.ended_by_now)이 지난 공연을 뺸다.
+    """
     months, win_from, win_to = window_months(today)
     month_set = set(months)
     today_iso = today.isoformat()
@@ -523,7 +527,8 @@ def collect_rookies(planner_events, today: datetime.date, teams_doc, videos_doc,
         end = str(ev.get("end") or start)[:10]
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", start) or not re.match(r"^\d{4}-\d{2}-\d{2}$", end):
             continue
-        if oshiste_event_end.ended_before_day(ev, today):  # 끝난 공연 제외(실제 종료 시각 기준)
+        if (oshiste_event_end.ended_by_now(ev, now) if now is not None
+                else oshiste_event_end.ended_before_day(ev, today)):  # 끝난 공연 제외(실제 종료 시각 기준)
             continue
         if start > to_iso or end < from_iso:     # 이번 달~다음 달 밖 제외
             continue
@@ -1600,7 +1605,7 @@ def render_html(doc: dict, today: datetime.date) -> str:
 def build_all(planner_events, today: datetime.date, now: datetime.datetime, teams_doc, videos_doc,
               base_dir: str = BASE):
     """data/idol_rookies.json + rookies.html 텍스트 두 개를 돌려준다(쓰기는 호출 측)."""
-    doc, events = collect_rookies(planner_events, today, teams_doc, videos_doc, base_dir=base_dir)
+    doc, events = collect_rookies(planner_events, today, teams_doc, videos_doc, base_dir=base_dir, now=now)
     doc["generatedAt"] = now.isoformat(timespec="seconds")
     json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     html_text = render_html(doc, today)

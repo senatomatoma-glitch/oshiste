@@ -2020,6 +2020,7 @@ def is_ended_event(ev: dict, today: datetime.date, now: datetime.datetime = None
     자정과 함께 사라졌다. 이제 종료 시각(24시+ 표기·자정 롤오버·심야/새벽 시작 안전 종료)까지 유지한다.
     시각 단서가 없는 공연은 종료일 23:59:59 까지 = 기존 end < today 규칙과 같다.
     now 를 주면 실제 종료 시각과 비교하고, 없으면 종료일(date) 기준으로 판정한다.
+    2027-01-01 P1 — main 의 공개 산출물 필터는 항상 now 를 넘긴다(날짜 단위가 아니라 종료 시각 단위).
     """
     if now is not None:
         return oshiste_event_end.ended_by_now(ev, now)
@@ -2030,7 +2031,7 @@ def drop_ended_events(events: list, today: datetime.date, now: datetime.datetime
     """실제 종료 시각이 지난 공연을 공개 산출물에서 일괄 제외한다 → (kept, dropped_ended).
 
     원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않고, 공개 JSON·HTML·랜딩을
-    만들기 직전에만 뺀다. 날짜가 지나면 다음 동기화에서 자동으로 빠진다.
+    만들기 직전에만 뺀다. now 를 주면 종료 시각이 지난 공연을 그 동기화 시점에 바로 뺀다(날짜 단위 아님).
     """
     kept = []
     dropped = 0
@@ -3876,6 +3877,12 @@ DUPLICATE_EVENT_DROP_IDS = (
     #   豊洲PIT → 立川ステージガーデン 으로 회장 변경(일정 불변). 구회장 티켓 행 portal-live-f9d4b2e494(豊洲PIT · 추첨 판매 종료)를 빼고
     #   立川ステージガーデン 행 portal-live-a9ecd10198(공식 새 티켓 https://livepocket.jp/e/yumekuifinal_2 · OPEN 16:00 / START 17:00)을 정본으로 유지.
     "portal-live-f9d4b2e494",
+    # 2027-01-01 P1 — 외부 확정 404 1건 정리. 「IDOL JAPAN」(portal-idol-936172a272 · 1/1 26:55 YOKOHAMA COAST garage+ · メモワールパルファム)의
+    #  출처 https://idolgenba.com/events/f2ad8a24-8ee5-4363-babd-aeaed54cda1d 가 HTTP 404.
+    #  같은 공연(IDOL LIVE JAPAN 年越しSP · 12/31 18:20~1/1 05:00 · メモワールパルファム 출연 02:55~03:15)이 자정을 넘겨 1/1 26:55 로
+    #  하루 밀려 다시 들어온 행이다 — idolgenba 도 1/1 페이지(6756a93f…)를 12/31 本페이지(a877708b…)로 308 리다이렉트로 합쳤다.
+    #  이 중복 행을 빼고, 12/31 本편 portal-idol-4ab6803cd1(같은 a877708b 페이지 · 200)을 정본으로 둔다.
+    "portal-idol-936172a272",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
@@ -5146,7 +5153,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     if not force and age is not None and 0 <= age < hours and isinstance(doc.get("events"), list) and cache_complete:
         events = [e for e in doc["events"]
                   if isinstance(e, dict) and e.get("id") and (e.get("end") or "")
-                  and not oshiste_event_end.ended_before_day(_patched_view(e), today)]
+                  and not oshiste_event_end.ended_by_now(_patched_view(e), now)]
         events, dropped_band = drop_non_idol_band_events(events)
         events, dropped_owarai = drop_owarai_only_venue_events(events)
         events, dropped_non_idol_venue = drop_non_idol_venue_events(events)
@@ -5462,8 +5469,8 @@ def korea_ticket_url(ev: dict) -> str:
     return ""
 
 
-def load_korea_events(today: datetime.date) -> list:
-    """data/idol_korea_events.json → 카드용 이벤트 목록. 끝난 일정(end < today)은 뺌다."""
+def load_korea_events(today: datetime.date, now: datetime.datetime = None) -> list:
+    """data/idol_korea_events.json → 카드용 이벤트 목록. 끝난 일정(end < today)은 뺌다. now 를 주면 종료 시각 기준."""
     try:
         doc = load_json(KOREA_EVENTS_PATH)
     except Exception:  # noqa: BLE001 - 파일이 없으면 시범 탭 없이 계속
@@ -5472,7 +5479,8 @@ def load_korea_events(today: datetime.date) -> list:
     for e in (doc.get("events") or []):
         if not isinstance(e, dict):
             continue
-        if oshiste_event_end.ended_before_day(e, today):
+        if (oshiste_event_end.ended_by_now(e, now) if now is not None
+                else oshiste_event_end.ended_before_day(e, today)):
             continue
         if not (e.get("id") and e.get("start") and e.get("end")):
             continue
@@ -5514,7 +5522,7 @@ _H1_DEFAULT_NOTE_KO = "공식 페이지에서 확인"
 _H1_DEFAULT_NOTE_JA = "公式ページで確認"
 
 
-def load_h1_events(today: datetime.date) -> list:
+def load_h1_events(today: datetime.date, now: datetime.datetime = None) -> list:
     """data/idol_2027_h1_events.json(2027년 2~6월 확정 대형 공연 110건) → 카드용 이벤트 목록.
 
     원본 스키마(artistKo/artistJa/titleKo/titleJa/venueKo/venueJa/targetType …)를 기존 카드
@@ -5534,7 +5542,8 @@ def load_h1_events(today: datetime.date) -> list:
         end = str(e.get("end") or start).strip()
         if not eid or not start or eid in seen or start > end:
             continue
-        if oshiste_event_end.ended_before_day(e, today):
+        if (oshiste_event_end.ended_by_now(e, now) if now is not None
+                else oshiste_event_end.ended_before_day(e, today)):
             continue
         try:
             day = datetime.date.fromisoformat(start)
@@ -5707,7 +5716,7 @@ _FESTIVAL_NOTE_JA = {
 }
 
 
-def load_festivals_events(today: datetime.date) -> list:
+def load_festivals_events(today: datetime.date, now: datetime.datetime = None) -> list:
     """data/idol_festivals.json(2026.12~2027.06 확정 페스티벌 40건) → 카드용 이벤트 목록.
 
     원본 스키마는 idol_2027_h1_events.json 과 호환되며, 모든 엔트리에 format: "fes" 가
@@ -5727,7 +5736,8 @@ def load_festivals_events(today: datetime.date) -> list:
         end = str(e.get("end") or start).strip()
         if not eid or not start or eid in seen or start > end:
             continue
-        if oshiste_event_end.ended_before_day(e, today):
+        if (oshiste_event_end.ended_by_now(e, now) if now is not None
+                else oshiste_event_end.ended_before_day(e, today)):
             continue
         try:
             day = datetime.date.fromisoformat(start)
@@ -7213,6 +7223,83 @@ def drop_excluded_team_events(events: list):
                     unlined += 1
         kept.append(ev)
     return kept, dropped, unlined
+
+
+# 2027-01-01 새해 4시간 QC/QA P0 — 초등학생/키즈 보호 3팀(프로필 0 · hold)의 이름을 화면·검색·번역 사전에서 뺀다.
+#  · export_missing_profiles.HOLD_KIDS_TEAM_NAMES 와 같은 3팀: MADAMADA · YJC妹組(YJCダンススタジオ) · 奈代るな(TNG撮影会)
+#  · 프로필은 만들지 않는다(hold 그대로 · 별도 프로필 생성 금지). 팀 DB(build_teams_doc)가 공연 출연진에서 이 이름을 보고
+#    빈 hold 행을 만든 *뒤*, 공개 산출물(카드 출연 칩 · data-search · card index 번역 사전)을 만들기 전에 이름만 뺀다.
+#  · 아이♥게키 같은 합동 공연의 출연진·제목 문자열에 섞여 들어온 표기(대소문자·전각괄호 변형 포함)를 모두 지운다.
+#  · team DB 의 빈 hold 행은 그대로 둔다(missing_profiles hold_kids 표시 유지).
+PROTECTED_KIDS_TEAM_NAMES = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
+_PROTECTED_KIDS_BASE_NAMES = tuple(dict.fromkeys(n.partition("(")[0].strip() for n in PROTECTED_KIDS_TEAM_NAMES))
+_PROTECTED_KIDS_KEYS = frozenset(_norm_name(n) for n in PROTECTED_KIDS_TEAM_NAMES) \
+    | frozenset(_norm_name(n) for n in _PROTECTED_KIDS_BASE_NAMES)
+_PROTECTED_KIDS_TEXT_ALT = []
+for _pk in PROTECTED_KIDS_TEAM_NAMES:
+    _pk_base = _pk.partition("(")[0].strip()
+    if _pk_base and _pk_base != _pk:
+        # 이름 + 괄호 설명(전각/반각 괄호 · 공백 허용)을 한 덩어리로 지운다 — 괄호 설명만 남지 않게.
+        _PROTECTED_KIDS_TEXT_ALT.append(r"%s\s*[（(][^）)]{0,24}[）)]" % re.escape(_pk_base))
+    if _pk_base:
+        _PROTECTED_KIDS_TEXT_ALT.append(re.escape(_pk_base))
+_PROTECTED_KIDS_TEXT_RE = re.compile("|".join(_PROTECTED_KIDS_TEXT_ALT), re.I)
+_PROTECTED_KIDS_TEXT_FIELDS = ("artist", "artistJa", "artistKo", "title", "titleJa", "titleKo",
+                               "tour", "tourJa", "tourKo", "search", "searchJa", "searchKo")
+
+
+def is_protected_kids_name(name) -> bool:
+    """초등학생/키즈 보호 3팀(hold) 이름이면 True — 괄호 표기·대소문자 변형 포함."""
+    s = str(name or "").strip()
+    if not s:
+        return False
+    return bool(_PROTECTED_KIDS_TEXT_RE.fullmatch(s)) or _norm_name(s) in _PROTECTED_KIDS_KEYS
+
+
+def scrub_protected_kids_text(text) -> str:
+    """문자열 안에 섞인 보호 3팀 이름을 지운다 — 주변 구분자·중복 공백 정리 포함."""
+    s = str(text or "")
+    if not s or not _PROTECTED_KIDS_TEXT_RE.search(s):
+        return s
+    out = _PROTECTED_KIDS_TEXT_RE.sub(" ", s)
+    out = re.sub(r"\s+", " ", out)
+    out = re.sub(r"\s*([、,，・/／])\s*(?=[、,，・/／])", "", out)
+    return out.strip(" 、,，・/／")
+
+
+def drop_protected_kids_names(events: list):
+    """공연 화면·검색·번역 사전에서 초등학생/키즈 보호 3팀 이름을 뺀다 → (이벤트 목록, 바꾼 곳 수).
+
+    2027-01-01 P0: 카드 출연 칩 · data-search · card index 번역 사전(card_team_names)이 모두
+    lineup·search 에서 나오므로, 여기서 lineup/lineupJa 항목과 제목·검색 문자열을 정리하면
+    idol-stay.html 안에 이름이 0건이 된다. 이벤트 자체와 팀 DB 빈 hold 행은 유지한다.
+    """
+    changed = 0
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        for key, beside in (("lineup", "lineupJa"), ("lineupJa", "lineup")):
+            lu = ev.get(key)
+            if not isinstance(lu, list) or not lu:
+                continue
+            other = ev.get(beside)
+            paired = isinstance(other, list) and len(other) == len(lu)
+            drop_idx = set()
+            for i, x in enumerate(lu):
+                y = other[i] if paired else None
+                if is_protected_kids_name(x) or is_protected_kids_name(y):
+                    drop_idx.add(i)
+            if drop_idx:
+                ev[key] = [x for i, x in enumerate(lu) if i not in drop_idx]
+                changed += 1
+        for key in _PROTECTED_KIDS_TEXT_FIELDS:
+            v = ev.get(key)
+            if isinstance(v, str) and v:
+                nv = scrub_protected_kids_text(v)
+                if nv != v:
+                    ev[key] = nv
+                    changed += 1
+    return events, changed
 
 
 def is_placeholder_team_name(name: str) -> bool:
@@ -10710,7 +10797,7 @@ def main(argv=None) -> int:
         korea_report = {"korea_kept": 0, "korea_dropped": 0}
         if os.environ.get("IDOL_KOREA_EVENTS", "1").strip() != "0":
             try:
-                korea_events = load_korea_events(today)
+                korea_events = load_korea_events(today, now=now)
                 if korea_events:
                     events, korea_report = merge_korea_events(events, korea_events)
             except Exception as exc:  # noqa: BLE001 - 시범 목록 문제로 페이지 전체가 멈추지 않게
@@ -10745,7 +10832,7 @@ def main(argv=None) -> int:
         h1_report = {"h1_kept": 0, "h1_dropped": 0}
         if os.environ.get("IDOL_H1_EVENTS", "1").strip() != "0":
             try:
-                h1_events = load_h1_events(today)
+                h1_events = load_h1_events(today, now=now)
                 if h1_events:
                     events, h1_report = merge_h1_events(events, h1_events)
             except Exception as exc:  # noqa: BLE001 - 묶음 문제로 페이지 전체가 멈추지 않게
@@ -10756,7 +10843,7 @@ def main(argv=None) -> int:
         festivals_report = {"festivals_kept": 0, "festivals_dropped": 0}
         if os.environ.get("IDOL_FESTIVALS_EVENTS", "1").strip() != "0":
             try:
-                festival_events = load_festivals_events(today)
+                festival_events = load_festivals_events(today, now=now)
                 if festival_events:
                     events, festivals_report = merge_festivals_events(events, festival_events)
             except Exception as exc:  # noqa: BLE001 - 묶음 문제로 페이지 전체가 멈추지 않게
@@ -10934,10 +11021,17 @@ def main(argv=None) -> int:
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
 
-        # 🧹 종료된 공연(실제 종료일 < today, JST)은 공개 산출물에서 자동 제외 — 오늘 진행 중·자정 넘김 공연은 유지.
-        #   날짜 기준으로 빼서 낮에 끝난 오늘 공연은 기존처럼 클라이언트(refreshCountdown)가 시각으로 숨긴다.
+        # 🛡 2027-01-01 P0 — 초등학생/키즈 보호 3팀(hold) 이름을 공연 화면·검색·번역 사전에서 뺀다.
+        #   팀 DB(build_teams_doc)가 빈 hold 행을 만든 뒤에 불러서 팀 DB·missing_profiles 의 hold 표시는 그대로.
+        events, dropped_kids_names = drop_protected_kids_names(events)
+        if dropped_kids_names:
+            print("IDOL_PROTECTED_KIDS_NAMES cleaned=%d total=%d" % (dropped_kids_names, len(events)))
+
+        # 🧹 종료된 공연은 **실제 종료 시각**(JST, oshiste_event_end.ended_by_now)이 지난 만큼 공개 산출물에서 자동 제외한다.
+        #   날짜가 아니라 종료 시각 기준 — 자정 넘김·새벽 종료 공연은 끝나기 전까지 남고, 종료 시각이 지나면 즉시 빠진다.
+        #   (정적 HTML 을 다시 만들지 않은 사이에도 클라이언트 refreshCountdown 이 같은 규칙으로 숨긴다.)
         #   원본 큐레이션(data/idol_events.json)·자동 수집 스냅샷은 건드리지 않는다.
-        events, dropped_ended = drop_ended_events(events, today)
+        events, dropped_ended = drop_ended_events(events, today, now=now)
         # 목록 카드·플래너 색인·빈방 JSON 순서: 지하 아이돌(chika) 먼저 → 나머지, 각각 start 오름차순.
         events = sort_events_for_list(events)
         print("IDOL_DROP_ENDED dropped_ended=%d total=%d" % (dropped_ended, len(events)))
@@ -11028,6 +11122,8 @@ def main(argv=None) -> int:
             # 일본어 전용 OGP 진입 URL 4장 — idol-stay-ja · rookies-ja · venues-ja · index-ja
             for ja_name, ja_text in oshiste_landing.build_ja_entries(planner_doc["events"], today).items():
                 landing_docs[ja_name] = ja_text
+            # ads.html 일본어 진입 셸(ads-ja.html) — 404 였던 URL 에 200 셀 추가(2027-01-01 P1).
+            landing_docs[oshiste_landing.ADS_JA_FILE] = oshiste_landing.build_ads_ja_entry()
         except Exception as exc:  # noqa: BLE001 - 랜딩 실패가 메인 페이지 갱신을 막지 않는다
             print("IDOL_LANDING error %s" % type(exc).__name__)
             landing_docs = {}

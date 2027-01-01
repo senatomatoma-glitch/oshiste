@@ -337,7 +337,7 @@
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 2,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 6,
+  "dropped_duplicate": 7,
   "dropped_non_admission": 6,
   "status": "cached",
   "cleaned_placeholder": 3,
@@ -348,18 +348,19 @@
   "carried_regions": [
    "other"
   ],
-  "manual_added": 0,
+  "manual_added": 2,
   "manual_patched": 0,
-  "age_hours": 6.3,
-  "events_now": 2767,
+  "age_hours": 6.9,
+  "events_now": 2765,
   "ticketdive_refresh": {
-   "pages_ok": 141,
+   "status": "cached",
+   "pages_ok": 0,
    "pages_failed": 0,
-   "records": 1093,
+   "records": 921,
    "kept": 921,
-   "status": "collected",
-   "td_added": 15,
-   "td_patched": 3,
+   "fetchedAt": "2027-01-01T10:17:25+09:00",
+   "td_added": 14,
+   "td_patched": 2,
    "td_expanded": 0
   }
  },
@@ -936,63 +937,6 @@
    ]
   },
   {
-   "id": "portal-idol-8719d14e73",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/14a2cae1-1eaf-4c0c-9c01-361d97a36437",
-   "artist": "IDOL CONTENT EXPO＠日暮里ネコシアター～新春！朝活夢千LIVE!!!～",
-   "tour": "출처: 아이돌 현장",
-   "venue": "日暮里ネコシアター",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "dateLabel": "2027.1.1(금)",
-   "time": "OPEN 07:30 / START 07:50",
-   "openTime": "07:30",
-   "startTime": "07:50",
-   "timeText": "",
-   "lineup": [
-    "vVibe!",
-    "Lily's Doll",
-    "Tool to"
-   ],
-   "price": "¥1,000〜",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-02",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Tokyo--Japan",
-   "search": "idol content expo＠日暮里ネコシアター～新春！朝活夢千live!!!～ 日暮里ネコシアター vvibe! lily's doll tool to",
-   "tourJa": "出典：アイドル現場",
-   "station": "日暮里",
-   "eventType": "対バン",
-   "ticketSales": [
-    {
-     "labelJa": "チケット販売",
-     "labelKo": "티켓 판매",
-     "kind": "general",
-     "start": "2026-12-30T16:16+09:00",
-     "end": "",
-     "status": ""
-    }
-   ],
-   "walkIn": "unknown",
-   "ticketSaleStart": "2026-12-30",
-   "alsoFrom": [
-    "tiget"
-   ]
-  },
-  {
    "id": "portal-idol-930faf8fda",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -1042,46 +986,6 @@
    ],
    "station": "中野坂上",
    "eventType": "フェス"
-  },
-  {
-   "id": "portal-idol-936172a272",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/f2ad8a24-8ee5-4363-babd-aeaed54cda1d",
-   "artist": "IDOL JAPAN",
-   "tour": "출처: 아이돌 현장",
-   "venue": "YOKOHAMA COAST garage+",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "dateLabel": "2027.1.1(금)",
-   "time": "START 26:55",
-   "openTime": "",
-   "startTime": "26:55",
-   "timeText": "",
-   "lineup": [
-    "メモワールパルファム"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-02",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Yokohama--Kanagawa--Japan",
-   "search": "idol japan yokohama coast garage+ メモワールパルファム",
-   "tourJa": "出典：アイドル現場",
-   "station": "横浜",
-   "eventType": "対バン"
   },
   {
    "id": "portal-idol-a06b9d5e69",
@@ -1918,11 +1822,8 @@
      "url": "https://ticketdive.com/event/rising2027"
     }
    ],
-   "eventType": "ライブ",
    "alsoFrom": [
-    "ticketdive",
-    "idol_live",
-    "idolwatch"
+    "ticketdive"
    ]
   },
   {
@@ -1967,9 +1868,6 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/hatsuhinode"
     }
-   ],
-   "alsoFrom": [
-    "idolwatch"
    ]
   },
   {
@@ -145056,5 +144954,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2027-01-01T10:17:25+09:00"
+ "ticketdiveRefreshedAt": "2027-01-01T10:55:07+09:00"
 }

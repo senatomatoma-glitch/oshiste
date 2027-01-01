@@ -1362,10 +1362,12 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
 
 # --------------------------------------------------------------------------- 진입점
 
-def filter_events(events: list, page: dict, today: datetime.date) -> list:
-    """페이지별 이벤트 목록 — 실제 종료일(자정 넘김 포함)이 today 이전인 공연만 뺸다.
+def filter_events(events: list, page: dict, today: datetime.date, now=None) -> list:
+    """페이지별 이벤트 목록 — 실제 종료 시각이 지난 공연을 뺸다.
 
-    랜딩은 날짜 단위 페이지라 시각 단위 종료는 쓰지 않는다(같은 날 낮에 끝난 공연도 '오늘'에 남는 기존 방식과 같음).
+    2027-01-01 P1 — now 를 주면 날짜가 아니라 **실제 종료 시각**(oshiste_event_end.ended_by_now)이
+    지난 공연을 뺸다(새벽 종료 공연은 끝나기 전까지 유지 · 종료 시각이 지나면 즉시 제외).
+    now 가 없으면(단독 실행 등) 종료일(date) 기준으로 판정한다.
     """
     matcher = page["match"]
     out = []
@@ -1375,7 +1377,12 @@ def filter_events(events: list, page: dict, today: datetime.date) -> list:
         if not matcher(ev):
             continue
         end = str(ev.get("end") or ev.get("start") or "")
-        if not end or oshiste_event_end.ended_before_day(ev, today):
+        if not end:
+            continue
+        if now is not None:
+            if oshiste_event_end.ended_by_now(ev, now):
+                continue
+        elif oshiste_event_end.ended_before_day(ev, today):
             continue
         out.append(ev)
     return sorted(out, key=_sort_key)
@@ -1386,7 +1393,7 @@ def build_all(events: list, today: datetime.date, now=None,
     """{파일명: HTML}. 이벤트가 0건인 페이지는 만들지 않는다(빈 랜딩 금지)."""
     docs = {}
     for page in LANDING_PAGES:
-        evs = filter_events(events, page, today)
+        evs = filter_events(events, page, today, now=now)
         if not evs:
             continue
         docs[page["file"]] = render_page(page, evs, today, venue_guides_doc, guide_slug=guide_slug)
@@ -1545,6 +1552,21 @@ def build_ja_entries(events: list = None, today: datetime.date = None) -> dict:
     }
 
 
+# 2027-01-01 P1 — https://oshiste.com/ads-ja.html 가 404 였다. 다른 -ja 진입 페이지와 같은 셸을 둔다.
+#  · JA_ENTRY_PAGES 에는 넣지 않는다(그 4장 목록을 그리는 테스트가 그대로 유지되게 별도 생성기로 둔다).
+#  · 실제 방문자는 즉시 ads.html?lang=ja 로 이동(ads.html 의 OshisteLang.detect 가 ?lang=ja 를 읽고 저장한다).
+ADS_JA_FILE = "ads-ja.html"
+ADS_JA_TITLE = "推しステ · 広告・PR・バナー募集"
+ADS_JA_DESC = "推しステでバナー広告・PR・公式提携を募集しています。アイドルファンと公演の観客に直接届く枠です。"
+ADS_JA_CTA = "広告・PR・バナーのご案内を見る →"
+
+
+def build_ads_ja_entry() -> str:
+    """ads.html 의 일본어 진입 셸(ads-ja.html) HTML."""
+    return _ja_entry_html(ADS_JA_FILE, "ads.html", "ads.html", ADS_JA_TITLE, ADS_JA_DESC, ADS_JA_CTA,
+                          canonical=BASE_URL + "ads.html")
+
+
 def build_ja_entry(events: list, today: datetime.date) -> str:
     """일본어 전용 진입 페이지(osaka-today-ja.html) HTML. 오늘 페이지에 이벤트가 없으면 빈 문자열.
 
@@ -1587,6 +1609,7 @@ def main(argv=None) -> int:
         docs[JA_ENTRY_FILE] = ja_entry
     for name, text in build_ja_entries(planner.get("events") or [], today).items():
         docs[name] = text
+    docs[ADS_JA_FILE] = build_ads_ja_entry()
     changed = []
     for name, text in docs.items():
         path = os.path.join(base, name)

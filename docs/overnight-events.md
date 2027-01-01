@@ -30,8 +30,11 @@
 
 - `scripts/sync_idol_stay.py`: `is_ended_event()` / `drop_ended_events()` · 포털 캐시 재사용 필터 ·
   캐리오버(`carry_over_extra_region_events`) · H1·페스티벌 로더 · TOP10 선정.
-- `scripts/oshiste_landing.py`: `filter_events()`(날짜 단위) · `_overlaps()`·`_upcoming_html()`(진행 중 판정).
-- `scripts/oshiste_free_live.py` · `scripts/oshiste_rookies.py`: 종료 판정.
+  **2027-01-01 P1**: `main()` 의 공개 산출물 필터는 `drop_ended_events(events, today, now=now)` —
+  날짜가 아니라 **동기화 시점의 종료 시각**으로 뺸다. 포털 캐시·KOREA/H1/페스티벌 로더도 `ended_by_now(now)`.
+  (그래서 생성된 `idol-stay.html` 에는 생성 시점에 이미 끝난 공연이 0건 — 12/31 카드·과거 `checkin=2026-12-31` 링크도 없다.)
+- `scripts/oshiste_landing.py`: `filter_events(..., now=None)`(`now` 를 주면 `ended_by_now`) · `_overlaps()`·`_upcoming_html()`(진행 중 판정).
+- `scripts/oshiste_free_live.py` · `scripts/oshiste_rookies.py`: `collect(..., now=None)` — 종료 판정(`now` 를 주면 `ended_by_now`).
 - `idol-stay.html`(템플릿): `dropEndedCards()` · `refreshCountdown()` · `dropEndedTodayCards()` ·
   월 탭(`cardMonthMatches`·`cardMonthKeys` — 1/1 칸에도 잡힘) · 오늘 필터(`cardSpansToday`) ·
   팀 달력(`teamShowDates`·날짜 클릭).

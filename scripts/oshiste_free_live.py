@@ -409,8 +409,11 @@ def _price_texts(raw_ev: dict):
     return (ja, ko, price, price_ja)
 
 
-def collect(planner_events, raw_index: dict, today: datetime.date):
-    """planner 이벤트(공개 색인)를 원본 요금과 합쳐 무료 라이브 문서를 만든다."""
+def collect(planner_events, raw_index: dict, today: datetime.date, now: datetime.datetime = None):
+    """planner 이벤트(공개 색인)를 원본 요금과 합쳐 무료 라이브 문서를 만든다.
+
+    2027-01-01 P1 — now 를 주면 날짜가 아니라 실제 종료 시각(oshiste_event_end.ended_by_now)이 지난 공연을 뺸다.
+    """
     events = []
     excluded = []
     for ev in planner_events or []:
@@ -423,7 +426,8 @@ def collect(planner_events, raw_index: dict, today: datetime.date):
         end = str(ev.get("end") or start)
         if not start:
             continue
-        if oshiste_event_end.ended_before_day(ev, today):  # 종료된 공연 제외(실제 종료 시각 기준)
+        if (oshiste_event_end.ended_by_now(ev, now) if now is not None
+                else oshiste_event_end.ended_before_day(ev, today)):  # 종료된 공연 제외(실제 종료 시각 기준)
             continue
         raw_ev = raw_index.get(eid) or {}
         title_ko, title_ja = _display_title(ev)
@@ -1293,7 +1297,7 @@ def build_all(planner_events, curated, auto_events, portal_events, today: dateti
               now: datetime.datetime, base_dir: str = BASE):
     """data/idol_free_lives.json + free-live.html + free-live-ja.html 텍스트를 돌려준다(쓰기는 호출 측)."""
     raw_index = raw_price_index(curated, auto_events, portal_events)
-    doc = collect(planner_events, raw_index, today)
+    doc = collect(planner_events, raw_index, today, now=now)
     doc["generatedAt"] = now.isoformat(timespec="seconds")
     json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     html_text = render_html(doc, today)
