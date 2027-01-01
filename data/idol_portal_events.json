@@ -335,11 +335,11 @@
   "cached_prices_filled": 389,
   "records_total": 4186,
   "dropped_owarai_venue": 1,
-  "dropped_non_idol_venue": 24,
+  "dropped_non_idol_venue": 2,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 70,
+  "dropped_duplicate": 6,
   "dropped_non_admission": 6,
-  "status": "collected",
+  "status": "cached",
   "cleaned_placeholder": 3,
   "lineup_dup_split": 1,
   "unique_events": 2764,
@@ -348,8 +348,20 @@
   "carried_regions": [
    "other"
   ],
-  "manual_added": 2,
-  "manual_patched": 3
+  "manual_added": 0,
+  "manual_patched": 0,
+  "age_hours": 6.3,
+  "events_now": 2767,
+  "ticketdive_refresh": {
+   "pages_ok": 141,
+   "pages_failed": 0,
+   "records": 1093,
+   "kept": 921,
+   "status": "collected",
+   "td_added": 15,
+   "td_patched": 3,
+   "td_expanded": 0
+  }
  },
  "events": [
   {
@@ -4661,7 +4673,7 @@
     "NEOTOKYO-TRIBE",
     "東京トリロジー"
    ],
-   "price": "",
+   "price": "¥2,500",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
    "overlapNote": null,
    "stay": {
@@ -59025,6 +59037,75 @@
     {
      "label": "티켓",
      "url": "https://ticketdive.com/event/0110_galaxy_1"
+    }
+   ]
+  },
+  {
+   "id": "portal-tick-44353a5fe2",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/DFkIAlXV27Or8k",
+   "artist": "Etoile WINTER 2027",
+   "tour": "출처: TicketDive",
+   "venue": "上野恩賜公園 野外ステージ",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dateLabel": "2027.1.10(일)",
+   "time": "OPEN 11:10 / START 11:30",
+   "openTime": "11:10",
+   "startTime": "11:30",
+   "timeText": "OPEN 11:10 / START 11:30",
+   "lineup": [
+    "±♡(プラマイハート)",
+    "アイドルキャリア",
+    "Bibbidi Chu",
+    "May Love Rouge",
+    "♮リアスクライブ",
+    "Tool to",
+    "Ange Mellow",
+    "恋に落ちる確率は限りなく低いが0じゃない",
+    "恋するプロローグ",
+    "Lilite tune",
+    "mahoroba",
+    "REMIC",
+    "Re:IDOL",
+    "ATARAYO",
+    "ミライズ",
+    "Red Radiance",
+    "4次元コンパス",
+    "きゅんと大本命",
+    "BabyDoll",
+    "My Starry Diary",
+    "TERIOS",
+    "MAKE ONE",
+    "BrainBeat",
+    "Tiara Palette",
+    "HoLo!HaLo!",
+    "ﾃﾞｨﾃﾞｨｽｺｯｺ!!"
+   ],
+   "price": "¥2,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-10",
+    "checkout": "2027-01-11",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Taito--Tokyo--Japan",
+   "search": "etoile winter 2027 上野恩賜公園 野外ステージ ±♡(プラマイハート) アイドルキャリア bibbidi chu may love rouge ♮リアスクライブ tool to ange mellow 恋に落ちる確率は限りなく低いが0じゃない 恋するプロローグ lilite tune mahoroba remic re:idol atarayo ミライズ red radiance 4次元コンパス きゅんと大本命 babydoll my starry diary terios make one brainbeat tiara palette holo!halo! ﾃﾞｨﾃﾞｨｽｺｯｺ!!",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/DFkIAlXV27Or8k"
     }
    ]
   },
@@ -113990,6 +114071,53 @@
    ]
   },
   {
+   "id": "portal-tick-6d487585cc",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/Nounaikyunkeiho",
+   "artist": "脳内パステル 5.5th Anniversary oneman live「脳内きゅん警報」",
+   "tour": "출처: TicketDive",
+   "venue": "なんばHatch",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "dateLabel": "2027.1.29(금)",
+   "time": "OPEN 17:00 / START 18:30",
+   "openTime": "17:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 17:00 / START 18:30",
+   "lineup": [
+    "脳内パステル"
+   ],
+   "price": "¥1,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-29",
+    "checkout": "2027-01-30",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "脳内パステル 5.5th anniversary oneman live「脳内きゅん警報」 なんばhatch 脳内パステル",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/Nounaikyunkeiho"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tick-81c2861f96",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -127206,6 +127334,69 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/maru-0211"
     }
+   ]
+  },
+  {
+   "id": "portal-tick-ac00a76c49",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/HNSRise_vol5",
+   "artist": "ハルニシオン主催「ハルライズ OSAKA」",
+   "tour": "출처: TicketDive",
+   "venue": "なんばHatch",
+   "start": "2027-02-11",
+   "end": "2027-02-11",
+   "dateLabel": "2027.2.11(목)",
+   "time": "OPEN 11:15 / START 12:00",
+   "openTime": "11:15",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:15 / START 12:00",
+   "lineup": [
+    "ハルニシオン",
+    "AsIs",
+    "THE ENCORE",
+    "アンスリューム",
+    "カラフルスクリーム",
+    "君に、胸キュン。",
+    "Quubi",
+    "こみっきゅおん！",
+    "Kolokol",
+    "ナナコロビヤオキ",
+    "NANIWA NOISE",
+    "Palette Parade",
+    "HIBANA",
+    "feelNEO",
+    "fishbowl",
+    "MyDearDarlin'",
+    "Merry BAD TUNE."
+   ],
+   "price": "¥3,000〜",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-11",
+    "checkout": "2027-02-12",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "ハルニシオン主催「ハルライズ osaka」 なんばhatch ハルニシオン asis the encore アンスリューム カラフルスクリーム 君に、胸キュン。 quubi こみっきゅおん！ kolokol ナナコロビヤオキ naniwa noise palette parade hibana feelneo fishbowl mydeardarlin' merry bad tune.",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/HNSRise_vol5"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
    ]
   },
   {
@@ -144864,5 +145055,6 @@
     "ticketdive"
    ]
   }
- ]
+ ],
+ "ticketdiveRefreshedAt": "2027-01-01T10:17:25+09:00"
 }
