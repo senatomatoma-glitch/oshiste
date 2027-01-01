@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T15:04:33+09:00",
+ "generatedAt": "2027-01-01T17:21:57+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 5326,
-  "alreadyProfiled": 2163,
-  "blank": 3163,
-  "matchedExact": 4,
+  "teamsTotal": 5332,
+  "alreadyProfiled": 2167,
+  "blank": 3165,
+  "matchedExact": 5,
   "ambiguous": 0,
   "nameOnlyNoLinks": 153,
-  "noMatch": 3006
+  "noMatch": 3007
  },
  "matches": [
   {
@@ -80,6 +80,30 @@
    "evidence": "contacts.csv 정확 매칭(팀명 '#ワールドカオス' → _norm_name 'ワールドカオス')"
   },
   {
+   "name": "Lovlis",
+   "teamKey": "lovlis",
+   "eventCount": 1,
+   "links": {
+    "x": "https://x.com/Lovlis_v",
+    "link": "https://lit.link/lovlis_official",
+    "youtube": "https://www.youtube.com/@Lovlis_v",
+    "instagram": "https://www.instagram.com/lovlis_official/",
+    "tiktok": "https://www.tiktok.com/@lovlis_official"
+   },
+   "contactName": "Lovlis",
+   "contactRows": 3,
+   "regions": [
+    "나고야",
+    "도쿄",
+    "요코하마"
+   ],
+   "lastLive": "2026-12-19",
+   "events6m": 2,
+   "events3m": 2,
+   "evidenceUrl": "https://idolwatch.jp/group/94651",
+   "evidence": "contacts.csv 정확 매칭(팀명 'Lovlis' → _norm_name 'lovlis')"
+  },
+  {
    "name": "鈴音ひとみ",
    "teamKey": "鈴音ひとみ",
    "eventCount": 1,
@@ -101,20 +125,20 @@
  ],
  "ambiguous": [],
  "nameOnly": [
-  "8DOLL",
   "GIRLS GIRLS IDOL PROJECT",
   "堀田竜成",
   "松田彩希",
+  "8DOLL",
   "佐野鈴歌",
   "廣川かのん",
   "ワガマき",
+  "#PANnana",
   "HIDE",
   "LUNA×SOL",
   "Luis Altana",
   "UNOW",
   "たつや優",
   "中村栄里",
-  "#PANnana",
   "@Adore",
   "ANHEL",
   "JET RABBIT",
@@ -149,6 +173,7 @@
   "斉藤まなか",
   "杏ゆり",
   "桜田華奈",
+  "百桜えりか",
   "AC!U GROMOV CHIMAIRA",
   "AiLi",
   "Akira",
@@ -160,6 +185,7 @@
   "Descris.",
   "Drothy∞Drop",
   "EVE OF THE LAIN",
+  "Eye",
   "Free Aqua Butterfly",
   "HARUKI",
   "HOMEY",
@@ -226,7 +252,6 @@
   "木ノ下ゆり",
   "江織杏",
   "沢口かなみ",
-  "百桜えりか",
   "相良茉優",
   "石塚汐花",
   "神井花音",
@@ -241,7 +266,6 @@
   "野村朱里",
   "高嶺百合",
   "DJシーザー",
-  "Eye",
   "MELOPHORiA",
   "RIKA",
   "RINARIA",

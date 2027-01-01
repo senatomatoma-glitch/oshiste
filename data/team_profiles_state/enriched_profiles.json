@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T15:06:56+09:00",
+ "generatedAt": "2027-01-01T17:25:00+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -171267,6 +171267,265 @@
     "idolgenba.com"
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-87187d70be",
+   "status": "partial"
+  },
+  "七瀬美澪": {
+   "name": "七瀬美澪",
+   "teamKey": "七瀬美澪",
+   "slug": "t1b97a33e",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T17:22:03+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "七瀬美澪",
+    "resultCount": 0,
+    "queries": [
+     "七瀬美澪"
+    ]
+   },
+   "bioJa": "七瀬美澪は大阪府を中心に活動するコンセプト系のアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-4d480668a8",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-4d480668a8",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "official": "https://sakura-ent.com/talent/nanase-mio/",
+    "x": "https://x.com/sakura_ent"
+   },
+   "linkChecks": {
+    "official": {
+     "url": "https://sakura-ent.com/talent/nanase-mio/",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "x": {
+     "url": "https://x.com/sakura_ent",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com",
+    "official_site"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4d480668a8 · 공식 사이트 https://sakura-ent.com/talent/nanase-mio/",
+   "status": "partial"
+  },
+  "百桜えりか": {
+   "name": "百桜えりか",
+   "teamKey": "百桜えりか",
+   "slug": "momoeri1119",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T17:22:12+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/84422",
+    "query": "百桜えりか",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E7%99%BE%E6%A1%9C%E3%81%88%E3%82%8A%E3%81%8B&idol_type=group",
+    "matchedName": "百桜えりか",
+    "meta": "1人",
+    "queries": [
+     "百桜えりか"
+    ]
+   },
+   "bioJa": "百桜えりかは2023年結成、東京都を拠点に活動するソロアイドル。",
+   "bioJaSource": "https://idolwatch.jp/group/84422",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-931981a6cc",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "matched",
+     "url": "https://lit.link/momoeri1119"
+    }
+   },
+   "links": {
+    "x": "https://x.com/momoeri1119",
+    "instagram": "https://www.instagram.com/momoeri_peach",
+    "youtube": "https://www.youtube.com/@momozakuraerika",
+    "official": "https://momozakuraerika.amebaownd.com"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/momoeri1119",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/momoeri_peach",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmomoeri_peach&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@momozakuraerika",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "official": {
+     "url": "https://momozakuraerika.amebaownd.com",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/momoeri1119.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_momoeri1119.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "百桜えりか",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/169241",
+     "photo": "images/momoeri1119-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_momoeri1119-1.webp",
+     "nameKo": "햐쿠사쿠라에리카"
+    }
+   ],
+   "memberNames": [
+    "百桜えりか"
+   ],
+   "membersKo": [
+    "햐쿠사쿠라에리카"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp",
+    "idolgenba.com",
+    "lit.link",
+    "official_site"
+   ],
+   "evidence": "idolwatch 이름 검색 '百桜えりか' → https://idolwatch.jp/group/84422 · idolwatch 프로필 https://idolwatch.jp/group/84422 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-931981a6cc · lit.link https://lit.link/momoeri1119 · 공식 사이트 https://momozakuraerika.amebaownd.com",
+   "status": "ok"
+  },
+  "alpha999": {
+   "name": "Alpha999",
+   "teamKey": "alpha999",
+   "slug": "alpha999",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-01T17:23:09+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "Alpha999",
+    "resultCount": 0,
+    "queries": [
+     "Alpha999"
+    ]
+   },
+   "bioJa": "Alpha999は",
+   "bioJaSource": "https://idolgenba.com/groups/g-3d90e21864",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-3d90e21864",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-3d90e21864",
+   "status": "partial"
+  },
+  "azavana": {
+   "name": "Azavana",
+   "teamKey": "azavana",
+   "slug": "azavana",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-01T17:23:28+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "Azavana",
+    "resultCount": 0,
+    "queries": [
+     "Azavana"
+    ]
+   },
+   "bioJa": "Azavanaは東京都を中心に活動するアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-654edc61cc",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-654edc61cc",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-654edc61cc",
    "status": "partial"
   }
  }
