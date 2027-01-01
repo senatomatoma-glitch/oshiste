@@ -1653,10 +1653,72 @@
     return box;
   }
 
+  /* ── 🧍 1인 솔로 본인 팀 판정 (2027-01-01 · IMG_5640 松山あおい) ─────────────────────
+   * memberProfiles 가 1명이고 그 멤버 이름이 팀명과 같은 팀(예: 松山あおい · 折原伊桜).
+   * 이런 팀은 헤더(프사 · 이름)와 「👥 メンバー 1人」 박스가 같은 사람을 두 번 그린다.
+   * 박스는 접고, 헤더에 없는 정보(멤버 순위 뱃지 · 팀 아이콘에 없는 개인 SNS 링크)만 남긴다. */
+  function soloSelfMember(team, list) {
+    if (!team || !list || list.length !== 1) return null;
+    if (team.memberCount !== undefined && team.memberCount !== null && team.memberCount !== 1) return null;
+    var m = list[0];
+    var tn = normName(team.name);
+    var mn = normName(m.name);
+    if (tn && mn && tn === mn) return m;
+    if (!mn) {
+      var tko = normName(team.nameKo);
+      var mko = normName(m.nameKo);
+      if (tko && mko && tko === mko) return m;
+    }
+    return null;
+  }
+
+  /* SNS URL 비교용 키 — 프로토콜 · www · 쿼리 · 끝 슬래시 차이를 무시한다. */
+  function snsUrlKey(url) {
+    return String(url || "").trim().toLowerCase()
+      .replace(/^https?:\/\//, "").replace(/^www\./, "")
+      .replace(/[?#].*$/, "").replace(/\/+$/, "");
+  }
+
+  /* 1인 솔로 본인 팀의 「👥 メンバー 1人」 박스 대체 — 헤더에 없는 것만 작게 남긴다.
+   *  · 멤버 순위 뱃지(X · IG · TT): 있으면 그대로
+   *  · 멤버 개인 SNS 링크: 팀 공식 SNS 아이콘 줄에 이미 같은 주소가 있으면 반복하지 않고,
+   *    팀 아이콘에 없는 링크만 아이콘으로 남긴다(정보 손실 0).
+   *  남길 것이 하나도 없으면 null → 박스 자체를 그리지 않는다. */
+  function soloSelfExtra(team, m, lang, tr) {
+    var display = lang === "ja" ? (m.name || m.nameKo) : (m.nameKo || m.name);
+    var box = el("div", "tc-solo-extra");
+    box.setAttribute("data-solo-self", "1");
+    var ranks = memberRankBadges(m, team, display, lang, tr);
+    if (ranks) box.appendChild(ranks);
+    var snsRow = memberSnsIconRow(m, display, tr);
+    if (snsRow && snsRow.childNodes && snsRow.childNodes.length) {
+      var seen = {};
+      snsLinksFor(team && team.name, team).forEach(function (it) { seen[snsUrlKey(it.url)] = 1; });
+      var keep = [];
+      for (var i = 0; i < snsRow.childNodes.length; i++) {
+        var a = snsRow.childNodes[i];
+        var href = "";
+        if (a && typeof a.getAttribute === "function") href = a.getAttribute("href") || "";
+        if (!href && a && a.href) href = a.href;
+        if (href && !seen[snsUrlKey(href)]) keep.push(a);
+      }
+      if (keep.length) {
+        var row = el("div", "tc-mp-sns-row");
+        row.setAttribute("data-member-sns", "1");
+        keep.forEach(function (a) { row.appendChild(a); });
+        box.appendChild(row);
+      }
+    }
+    return (box.childNodes && box.childNodes.length) ? box : null;
+  }
+
   function renderMemberProfiles(team, lang) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
     var tr = I18N[lang] || I18N.ko;
+    // 🧍 1인 · 멤버명 == 팀명(솔로 본인 팀): 헤더와 똑같은 사진·이름의 「メンバー 1人」 박스를 반복하지 않는다.
+    var soloSelf = soloSelfMember(team, list);
+    if (soloSelf) return soloSelfExtra(team, soloSelf, lang, tr);
     var box = el("section", "tc-member-profiles");
     box.setAttribute("aria-label", tr.memberSection);
     var head = el("div", "tc-mp-head");

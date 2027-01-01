@@ -1,18 +1,18 @@
 {
- "generatedAt": "2027-01-01T16:53:04+09:00",
+ "generatedAt": "2027-01-01T20:36:56+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1978131,
- "sha256": "9f05b4e9ff447ca35b3226defd2e908ec6f9196be581956978859b6338a82ebf",
+ "outBytes": 1978965,
+ "sha256": "d970ed0e8c6c6a7d9f5f5fe10b6a0d3c805e4241a845923a3f9089dffac6b1c3",
  "counts": {
-  "members": 6943,
-  "x": 6943,
-  "instagram": 2956,
-  "tiktok": 2878,
+  "members": 6944,
+  "x": 6944,
+  "instagram": 2957,
+  "tiktok": 2879,
   "badges": {
    "X": 3562,
    "X+IG": 503,
-   "X+IG+TT": 2453,
+   "X+IG+TT": 2454,
    "X+TT": 425
   },
   "uncollected": {
@@ -23,10 +23,10 @@
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-01T16:53:04+09:00",
-   "checkedAt": "2026-12-31",
-   "checkedAtLabel": "2026-12-31 23:55 JST",
-   "members": 6943
+   "generatedAt": "2027-01-01T20:36:56+09:00",
+   "checkedAt": "2027-01-01",
+   "checkedAtLabel": "2027-01-01 20:31 JST",
+   "members": 6944
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -589,12 +589,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6943 vs 6943"
+   "detail": "6944 vs 6944"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6943 unique"
+   "detail": "6944 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -624,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "6943 == 6943"
+   "detail": "6944 == 6944"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -634,7 +634,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "2956 + 3987 == 6943"
+   "detail": "2957 + 3987 == 6944"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -957,6 +957,7 @@
   "2026-12-31 졸업·탈퇴·활동종료 멤버 20명 정리(배치 1·2·3: かすみ草とステラ 福井ひより · TEARS 小坂うさ · あいすなっつ すいむみんと · アルテミスの翼 ライブラ・ヒナ · HIBANA 叶雫由依 · iRiNE 林茜実里 · PATI PATI CANDY りんか · オカシリゾート 地主おとは · スリジエ 青葉えいか · BANZAI JAPAN 安堂舞花 · SEKAIE☆ 中村美結·真白りりあ · パラディーク 水野めい · AIMIA おのせりちゃん。 · Dr.CUTTER 十アルタ·眠夢 · SAI ²Rium 朝比奈 花帆 · むげんこんぜ 桃瀬夢似 · ミルフィオーレ 藍音ふみな·姫野愛雪): 랭킹(X 수집) 10명 제거 — members 6,954→6,944 · x 6,954→6,944 · instagram 2,963→2,961 · tiktok 2,879→2,876 · badges X 3,571→3,564 · X+IG 504 그대로 · X+IG+TT 2,459→2,457 · X+TT 420→419 (제거 10명 중 IG 보유 2명·TT 보유 3명). rank 재매핑 = 새 X 랭킹 순.",
   "2026-12-31 신멤버 5명 추가(あいすなっつ げきあつぽめ·あまねえる·おとはねね · オカシリゾート 高松あいり · Dr.CUTTER ぼく): X 팔로워 fxtwitter 실측 5명(2,708·295·160·4,188·317) · TikTok statsV2 실측 5명(1,918·104·72·8,409·7,097) · Instagram 확인 0건(null). members 6,944→6,949 · x 6,944→6,949 · instagram 2,961 그대로 · tiktok 2,876→2,881 · badges X 3,564 그대로 · X+IG 504 그대로 · X+IG+TT 2,457 그대로 · X+TT 419→424 (신규 5명 전원 X+TT). rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-01 유키 배치 4·6 정리 + 신멤버 7명: 랭킹 제거 12명(戦国アニマル 豹真恋鈴 · あずぽめ 二階堂まりぃ·瀬良みむ·羽桜いちか · UPローチ 夢日りか · シンデレラ宣言！ RINA · フルコース 阿部菜々実 · RiNCENT♯ 萌乃ゆき · フィルフェリーチェ 本多りこ·兎牙ハナ · ヴィランの掟 弥羅愛華 · シュレーディンガーの犬 AOI) · 신멤버 7명 X 실측(あまの 1,564 · 上川真凜 2,016 · 彩凪渚 488 · 微睡ねむ 162 · 汐見なの 341 · 優木ちひろ 302 · 睡星ねむこ 13,957) · TikTok statsV2 실측 2명(あまの 523 · 微睡ねむ 248) · members 6,949→6,944 · x 6,949→6,944 · instagram 2,961→2,956 (제거 5명 IG 보유·신규 0) · tiktok 2,881→2,878 (제거 3명·신규 2명) · badges X 3,564→3,563 · X+IG 504→503 · X+IG+TT 2,457→2,453 · X+TT 424→425 · uncollected IG 3,988 그대로 · TT 4,068→4,066. rank 재매핑 = 새 X 랭킹 순. (朝日奈愛는 X 계정 404 → 랭킹 밖).",
-  "2027-01-01 ON THE AIR 星花すみれ 졸업(2026-11-24 공식 발표) 정리: 랭킹 1명 제거 — members 6,944→6,943 · x 6,944→6,943 · instagram 2,956 그대로 · tiktok 2,878 그대로 · badges X 3,563→3,562 · X+IG 503·X+IG+TT 2,453·X+TT 425 그대로 (제거 1명 IG·TT 없음). rank 재매핑 = 새 X 랭킹 순."
+  "2027-01-01 ON THE AIR 星花すみれ 졸업(2026-11-24 공식 발표) 정리: 랭킹 1명 제거 — members 6,944→6,943 · x 6,944→6,943 · instagram 2,956 그대로 · tiktok 2,878 그대로 · badges X 3,563→3,562 · X+IG 503·X+IG+TT 2,453·X+TT 425 그대로 (제거 1명 IG·TT 없음). rank 재매핑 = 새 X 랭킹 순.",
+  "2027-01-01 松山あおい(@aoi_15candy) 실측 반영: X 26,506(fxtwitter 공개 실측 2027-01-01 20:31 JST) · Instagram 63,898(@aoi_oix2 · result_miyu_ig_2026-12-30_v2) · TikTok 238,672(@aoi_15candy · result_python_tiktok_2026-12-30) — 솔로라 팀 공식 SNS = 본인 계정이라 팀 스냅샷 실측을 그대로 멤버 값으로 쓴다. members 6,943→6,944 · x 6,943→6,944 · instagram 2,956→2,957 · tiktok 2,878→2,879 · badges X+IG+TT 2,453→2,454."
  ]
 }

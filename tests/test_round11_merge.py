@@ -496,8 +496,8 @@ class Round11CoverageTests(unittest.TestCase):
         # → 2026-12-30 #114278/#114357: 7,000명·1,391팀 — membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → membersUnderground 6,447 · teamsUnderground 1,332.
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
-                                                 "teamsMajor": 59, "teamsUnderground": 1326})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+                                                 "teamsMajor": 59, "teamsUnderground": 1327})
         # 과거 랭킹 스냅샷(2026-12-28.json)은 수정하지 않는다
         snap = json.loads((ROOT / "data" / "follower_snapshots" / "2026-12-28.json").read_text(encoding="utf-8"))
         self.assertTrue(snap)

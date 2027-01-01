@@ -73,9 +73,9 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertEqual(aimi["rows"], 603)
         self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
         self.assertEqual(yt["total_items"], 1658)
-        self.assertEqual(yt["valid_teams"], 1032)   # 2027-01-01 new_sns_scan YouTube 1팀 추가(랭킹 안)
-        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 525)
-        self.assertEqual(self.totals["counts"]["youtube"], 1032)
+        self.assertEqual(yt["valid_teams"], 1033)   # 2027-01-01 new_sns_scan YouTube 1팀 추가(랭킹 안)
+        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 524)  # 松山あおい 1팀 랭킹 진입으로 525→524
+        self.assertEqual(self.totals["counts"]["youtube"], 1033)
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}

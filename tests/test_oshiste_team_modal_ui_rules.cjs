@@ -201,8 +201,8 @@ test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking
     'ranking.html': read('ranking.html')
   };
   for (const [name, text] of Object.entries(files)) {
-    assert.ok(text.includes('assets/team-card.css?v=20270101a'), name + ' :: team-card.css?v=20270101a');
-    assert.ok(text.includes('assets/team-card.js?v=20270101a'), name + ' :: team-card.js?v=20270101a');
+    assert.ok(text.includes('assets/team-card.css?v=20270101b'), name + ' :: team-card.css?v=20270101b');
+    assert.ok(text.includes('assets/team-card.js?v=20270101b'), name + ' :: team-card.js?v=20270101b');
     assert.equal(text.includes('team-card.css?v=20261231a'), false, name + ' :: old css version 20261231a gone');
     assert.equal(text.includes('team-card.js?v=20261231a'), false, name + ' :: old js version 20261231a gone');
     assert.equal(text.includes('team-card.css?v=20261230c'), false, name + ' :: old css version gone');
@@ -235,19 +235,32 @@ test('모달(JA) ARIStoCRAT(2인): data-count=2 가운데 정렬 · 活動拠点
   assert.equal(bio.textContent, 'ARIStoCRATは東京都を拠点に活動するアイドルグループ。現在2人で活動中。', '2인 팀은 문구 유지');
 });
 
-test('모달(JA) ちっぽけほのか(1인): data-count=1 · ソロアイドル 정규화 · 1人+グループ 모순 0 · 活動拠点 大阪', async () => {
+test('모달(JA) ちっぽけほのか(1인 · 멤버명 == 팀명): ソロアイドル 정규화 · 1人+グループ 모순 0 · 活動拠点 大阪 · 중복 「メンバー 1人」 박스 없음', async () => {
   const team = teamOf('ちっぽけほのか');
   assert.equal(team.memberProfiles.length, 1, 'fixture 1 member');
   const { overlay } = await openModal('ja', 'ちっぽけほのか');
-  const grid = byClass(overlay, 'tc-mp-grid')[0];
-  assert.equal(grid.getAttribute('data-count'), '1', 'data-count 1');
-  assert.equal(byClass(grid, 'tc-mp-item').length, 1, '1 member item');
+  // 🧍 1인 · 멤버명 == 팀명(솔로 본인 팀) — 헤더(프사·이름)와 같은 「👥 メンバー 1人」 박스를 반복하지 않는다(IMG_5640).
+  assert.equal(byClass(overlay, 'tc-member-profiles').length, 0, 'no duplicate member box');
+  assert.equal(byClass(overlay, 'tc-mp-grid').length, 0, 'no duplicate member grid');
   const bio = byClass(overlay, 'tc-bio')[0];
   assert.equal(bio.textContent, 'ちっぽけほのかは大阪府を拠点に活動するソロアイドル。');
   assert.equal(bio.textContent.includes('1人'), false, 'no 1人');
   assert.equal(bio.textContent.includes('グループ'), false, 'no グループ');
   assert.equal(byClass(overlay, 'tc-meta-key')[0].textContent, '活動拠点');
   assert.equal(byClass(overlay, 'tc-meta-val')[0].textContent, '大阪');
+});
+
+test('모달(JA) 1인 팀 멤버명 != 팀명(ミライスカート*): 멤버 박스 유지 · data-count=1 가운데 정렬 · ソロアイドル', async () => {
+  const team = teamOf('ミライスカート*');
+  assert.equal(team.memberProfiles.length, 1, 'fixture 1 member');
+  assert.notEqual(team.memberProfiles[0].name, team.name, '멤버명 != 팀명');
+  const { overlay } = await openModal('ja', 'ミライスカート*');
+  const grid = byClass(overlay, 'tc-mp-grid')[0];
+  assert.ok(grid, 'tc-mp-grid 유지');
+  assert.equal(grid.getAttribute('data-count'), '1', 'data-count 1');
+  assert.equal(byClass(grid, 'tc-mp-item').length, 1, '1 member item');
+  const bio = byClass(overlay, 'tc-bio')[0];
+  assert.ok(bio.textContent.includes('ソロアイドル'), bio.textContent);
 });
 
 test('모달(JA) 絶対少女(9인): data-count=9 · 3열 그리드 유지 · 소개 정규화 없음', async () => {
@@ -270,8 +283,8 @@ test('모달(KO) 1인 팀 소개: 「1인 아이돌 그룹」 → 「1인 솔로
   assert.ok(bio, 'bio');
   assert.ok(bio.textContent.includes('1인 솔로 아이돌'), bio.textContent);
   assert.equal(bio.textContent.includes('1인 아이돌 그룹'), false);
-  // 프로필 사진 그리드가 있는 1인 팀(KO 모달)도 data-count=1 로 가운데 정렬 대상이다
-  const ko = await openModal('ko', 'ちっぽけほのか');
+  // 프로필 사진 그리드가 있는 1인 팀(KO 모달)도 data-count=1 로 가운데 정렬 대상이다 — 멤버명이 팀명과 다른 1인 팀
+  const ko = await openModal('ko', 'ミライスカート*');
   const grid = byClass(ko.overlay, 'tc-mp-grid')[0];
   assert.ok(grid, 'tc-mp-grid');
   assert.equal(grid.getAttribute('data-count'), '1');

@@ -428,14 +428,14 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6943)
-        self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7044)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["teams"], 1386)
+        self.assertEqual(self.mf["counts"]["collected"], 7045)
         self.assertEqual(self.mf["counts"]["partialTeams"], 156)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7044 / 8076.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
-                                                 "teamsMajor": 59, "teamsUnderground": 1326})
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1230)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8076.0, 4), places=4)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+                                                 "teamsMajor": 59, "teamsUnderground": 1327})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
         self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, len(self.mf["teams"]) + 1)))
 

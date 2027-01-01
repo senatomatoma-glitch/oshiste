@@ -322,8 +322,8 @@ test('JA 공연 카드: 8.2万 표기 · 랭킹 링크에 &lang=ja · 멤버 2.4
   //  → 2026-12-29 라운드7 島村嬉唄(きゅるりんってしてみて · 75位) 탈퇴 제거로 429位
   //  → 2026-12-30 유키 #114119 랭킹 갱신(7,002명)으로 大橋ミチ子 23,505명 그대로 · 전체 457位
   //  → 2026-12-30 #114357 二宮和也 제거로 전체 456位
-  //  → 2027-01-01 유키 배치4·6 정리(졸업·탈퇴 19명 제거·신멤버 7명) 뒤 전체 453位
-  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 453位'));
+  //  → 2027-01-01 松山あおい 랭킹 진입(407위)으로 전체 453→454位
+  assert.ok(topBadge.getAttribute('aria-label').includes('フォロワー 23,505人・全体 454位'));
   // JA 배지에 한글 없음
   const rankText = byClass(badge, 'solo-rank-text')[0].textContent;
   assert.equal(/[\uac00-\ud7a3]/.test(rankText), false, rankText);
@@ -434,5 +434,5 @@ test('idol-stay.html: まんぷく祭(portal-idol-2a005de762) 카드는 출연 1
   assert.equal((html.match(/class="act-chip team-link"/g) || []).length, 1, 'single team chip');
   assert.ok(html.includes('data-team="びっくえんじぇる"'));
   assert.ok(html.includes('data-ko="팀 정보" data-ja="チーム情報"'));
-  assert.ok(html.includes('assets/team-card.js?v=20270101a') || PAGE.includes('assets/team-card.js?v=20270101a'));
+  assert.ok(html.includes('assets/team-card.js?v=20270101b') || PAGE.includes('assets/team-card.js?v=20270101b'));
 });

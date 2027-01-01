@@ -443,9 +443,14 @@ test('공통 규칙 비회귀: 1~2인 가운데 정렬 · 1인 ソロアイド�
   assert.match(CSS, /\.tc-meta-row\s*\{[^}]*gap:\s*10px/);
   assert.match(CSS, /\.tc-bio\s*\{[^}]*word-break:\s*keep-all/);
   assert.match(CSS, /html\[data-lang="ja"\] \.tc-bio\s*\{[^}]*word-break:\s*auto-phrase/);
-  const solo = await openModal('ja', 'ちっぽけほのか');
+  // 1인 팀 가운데 정렬(data-count=1) — 멤버명이 팀명과 다른 1인 팀(미라이스커트*)으로 확인한다.
+  //   ちっぽけほのか처럼 멤버명 == 팀명 인 1인 팀은 중복 「メンバー 1人」 박스를 접는다(2027-01-01 IMG_5640).
+  const solo = await openModal('ja', 'ミライスカート*');
   assert.equal(byClass(solo.overlay, 'tc-mp-grid')[0].getAttribute('data-count'), '1');
   assert.ok(byClass(solo.overlay, 'tc-bio')[0].textContent.includes('ソロアイドル'));
+  const soloSelf = await openModal('ja', 'ちっぽけほのか');
+  assert.equal(byClass(soloSelf.overlay, 'tc-member-profiles').length, 0, 'solo self: no duplicate member box');
+  assert.ok(byClass(soloSelf.overlay, 'tc-bio')[0].textContent.includes('ソロアイドル'));
 });
 
 test('모달: 랭킹·SNS 데이터가 모두 없어도 카드 기본 동작(아이콘 버튼 포함)은 그대로 열린다', async () => {

@@ -407,11 +407,11 @@ class Round14CoverageTests(unittest.TestCase):
         # totalMembers 7,891→7,900 은 라운드14 신규 memberProfiles +9(ナノメートル 6 · 本気のシャウト 2 · 五十嵐かいと 1) 반영.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → 6,996명 · 1,390팀 · membersUnderground 6,447 · teamsUnderground 1,332.
-        self.assertEqual(self.mf["counts"]["members"], 6943)
-        self.assertEqual(self.mf["counts"]["teams"], 1385)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["teams"], 1386)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
-                                                 "teamsMajor": 59, "teamsUnderground": 1326})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+                                                 "teamsMajor": 59, "teamsUnderground": 1327})
         # 초등학생 팀 제외 유지(라운드13 보존)
         self.assertIs(self.tby[NORM("天神娘")].get("excludeFromPromotion"), True)
         for fn in ("2026-12-28.json", "2026-12-30.json"):

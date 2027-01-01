@@ -42,3 +42,20 @@
   (`idol-stay.html` · `config/idol_stay_template.html` · `ranking.html` 같은 버전).
 
 회귀 테스트: `tests/test_oshiste_qa_partd_p2_20261231.cjs`.
+
+## 8. 1인 솔로 본인 팀(멤버명 == 팀명) — 중복 「👥 メンバー 1人」 박스 접기 (2027-01-01 IMG_5640 `松山あおい`)
+
+`松山あおい`처럼 **1인 팀(`memberCount === 1` · `memberProfiles` 1명)이면서 멤버명이 팀명과 같은 팀**은
+헤더(프사 · 이름)와 「👥 メンバー 1人」 박스가 **같은 사진 · 같은 이름**을 두 번 그리던 문제.
+
+- `team-card.js` `soloSelfMember(team, list)` — `memberProfiles` 가 1명이고 `team.memberCount === 1` 이며
+  `normName(멤버명) === normName(팀명)`(JA 이름이 없을 때만 KO 음역 비교) → **솔로 본인 팀**.
+- 이 팀은 `renderMemberProfiles()` 가 `.tc-member-profiles` 박스(제목 · `1人` 칩 · 사진 그리드 · 이름)를 **그리지 않는다**.
+- **정보는 잃지 않는다** — `soloSelfExtra()` 가 헤더에 없는 것만 `.tc-solo-extra` 한 줄로 남긴다:
+  · 멤버 순위 뱃지(`X 2.7万 #407` · `IG 6.4万 #176` · `TT 23.9万 #62`) — 있으면 그대로
+  · 멤버 개인 SNS 링크 — 팀 공식 SNS 아이콘 줄(`snsLinksFor`)에 **같은 URL 이 이미 있으면 반복하지 않고**, 팀 아이콘에 없는 링크만 아이콘으로 남긴다.
+  · 남길 것이 하나도 없으면 `.tc-solo-extra` 자체를 그리지 않는다.
+- 그대로 두는 것: 2명 이상 그룹 모달 · 1인 팀이지만 멤버명 ≠ 팀명인 팀(예: `ミライスカート*` → `井上由麻`) · 초등학생 보호(`hidePhotosAndMemberX` · 제외 멤버) → `.tc-member-profiles` 기존 그대로.
+- 캐시 버스터: `assets/team-card.css?v=20270101b` · `assets/team-card.js?v=20270101b`.
+
+회귀 테스트: `tests/test_oshiste_20270101_solo_self_modal.cjs` · `tests/test_oshiste_team_modal_ui_rules.cjs` · `tests/test_oshiste_team_modal_member_sns.cjs`.

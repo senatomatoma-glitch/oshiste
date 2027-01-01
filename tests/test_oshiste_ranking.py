@@ -141,9 +141,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ⇒ collected 7,101 · members 7,000 · teams 1,391 · ratio 0.8999 · quarantine 1(ic_usagi, 보류 유지).)
         # 2026-12-30 QA: Buzzer01&. artist 제외 → collected 7,097 · members 6,996 · teams 1,390.
         # 2026-12-31 미성년·주니어 보호 팀 5팀·멤버 30명 랭킹 제외 → collected 7,067 · members 6,966 · teams 1,385.
-        self.assertEqual(doc["coverage"]["collected"], 7044)
-        self.assertEqual(doc["counts"]["members"], 6943)
-        self.assertEqual(doc["counts"]["teams"], 1385)
+        self.assertEqual(doc["coverage"]["collected"], 7045)
+        self.assertEqual(doc["counts"]["members"], 6944)
+        self.assertEqual(doc["counts"]["teams"], 1386)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -1296,8 +1296,8 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20270101b">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
         self.assertIn('<script src="assets/ranking.js?v=20270101b" defer></script>', self.html)
-        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20270101a">', self.head)
-        self.assertIn('<script src="assets/team-card.js?v=20270101a" defer></script>', self.html)
+        self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20270101b">', self.head)
+        self.assertIn('<script src="assets/team-card.js?v=20270101b" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
 
     def test_js_reads_data_and_renders_both_rankings(self):

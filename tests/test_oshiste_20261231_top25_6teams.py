@@ -40,7 +40,7 @@ SIX = {
     },
     "仮面女子": {
         "instagram": "https://www.instagram.com/kamenjoshi/", "ig": 55454,
-        "tiktok": "https://www.tiktok.com/@kamenjoshi0219", "tt": 18778,
+        "tiktok": "https://www.tiktok.com/@kamenjoshi0219", "tt": 18790,
     },
     "BAD IVY": {
         "instagram": "https://www.instagram.com/badivyofficial/", "ig": 2473,
@@ -52,7 +52,7 @@ SIX = {
     },
     "スリジエ": {
         "instagram": "https://www.instagram.com/cerisier_rev/", "ig": 273817,
-        "tiktok": "https://www.tiktok.com/@futureidolunit", "tt": 59,
+        "tiktok": "https://www.tiktok.com/@futureidolunit", "tt": 63,
     },
 }
 BOKUAO = "僕が見たかった青空"
@@ -109,9 +109,9 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
             self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"], name)
 
     def test_counts_reflect_four_ig_and_four_tiktok_additions(self):
-        self.assertEqual(self.sns["counts"]["instagram"], 648)
-        self.assertEqual(self.sns["counts"]["tiktok"], 695)
-        self.assertEqual(self.sns["counts"]["teams"], 1385)
+        self.assertEqual(self.sns["counts"]["instagram"], 649)
+        self.assertEqual(self.sns["counts"]["tiktok"], 696)
+        self.assertEqual(self.sns["counts"]["teams"], 1386)
 
     def test_never_fake_zero(self):
         for name in list(SIX) + [BOKUAO]:
@@ -147,8 +147,8 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
         self.assertEqual(tc["membersUnderground"], sum(1 for m in self.mf["members"] if m["tier"] == "underground"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in self.mf["teams"] if t["tier"] == "major"))
         self.assertEqual(tc["teamsUnderground"], sum(1 for t in self.mf["teams"] if t["tier"] == "underground"))
-        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6388,
-                              "teamsMajor": 59, "teamsUnderground": 1326})
+        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6389,
+                              "teamsMajor": 59, "teamsUnderground": 1327})
 
     # ---------------------------------------------------------------- 4) IVY IG 오매칭 교정
     def test_ivy_instagram_mismatch_fixed(self):

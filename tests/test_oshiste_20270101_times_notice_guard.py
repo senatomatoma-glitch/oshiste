@@ -183,18 +183,27 @@ class TodayOfficialTimesTests(unittest.TestCase):
         for eid in BIGCAT_MISDATE_IDS + (MORIYAMA_DUP_ID,):
             self.assertIn(eid, idol.DUPLICATE_EVENT_DROP_SET, eid)
         # 오늘(1/1) 확인된 공식 시간이 공개 색인에 실제로 박혀 있다.
+        #   단 공개 색인(planner)은 종료 시각이 지난 공연을 빼므로, 그 시각이 지난 뒤에는 "빠져 있다"를 확인한다.
+        #   (공식 시간 패치 자체는 위 test_patches_have_official_times · test_apply_event_patches_fills_blank_times 가 검증한다.)
+        now_jst = datetime.datetime.now(idol.JST)
         luv = planner.get("portal-idol-597b372c6f")
-        self.assertIsNotNone(luv)
-        self.assertEqual(luv["start"], "2027-01-01")
-        self.assertEqual(luv["t0"], "16:00")
-        self.assertEqual(luv["t1"], "19:00")
+        if now_jst < datetime.datetime(2027, 1, 1, 19, 0, tzinfo=idol.JST):
+            self.assertIsNotNone(luv)
+            self.assertEqual(luv["start"], "2027-01-01")
+            self.assertEqual(luv["t0"], "16:00")
+            self.assertEqual(luv["t1"], "19:00")
+        else:
+            self.assertIsNone(luv, "종료(1/1 19:00 JST) 뒤에는 공개 목록에서 빠진다")
         # 特撮がるず(東京ドイツ村 · 12:00~14:30)는 공식 타임테이블이 패치로 들어갔고, 이미 종료돼 공개 목록엔 없다.
         self.assertEqual(patches.EVENT_FIELD_PATCHES["portal-idol-f759285da6"]["startTime"], "12:00")
         self.assertNotIn("portal-idol-f759285da6", planner)
         mori = planner.get("portal-tige-636d4f9d4d")
-        self.assertIsNotNone(mori)
-        self.assertEqual(mori["t0"], "23:55")
-        self.assertEqual(mori["t1"], "04:15")
+        if now_jst < datetime.datetime(2027, 1, 2, 4, 15, tzinfo=idol.JST):
+            self.assertIsNotNone(mori)
+            self.assertEqual(mori["t0"], "23:55")
+            self.assertEqual(mori["t1"], "04:15")
+        else:
+            self.assertIsNone(mori, "종료(1/2 04:15 JST) 뒤에는 공개 목록에서 빠진다")
         # 새벽 오프회(01:50 시작)는 종료 시각 기준으로 이미 빠졌다.
         self.assertNotIn("portal-tige-6dcfefa619", planner)
         # 1/7 夢喰NEON 공식 LivePocket 행(2부)은 그대로 있다.

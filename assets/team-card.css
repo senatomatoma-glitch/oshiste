@@ -654,6 +654,24 @@ html[data-lang="ja"] .tc-mp-title {
 .tc-mp-sns--instagram { color: #C13584; }
 .tc-mp-sns--tiktok { color: #111111; }
 
+/* ── 🧍 1인 솔로 본인 팀(멤버명 == 팀명) — 「👥 メンバー 1人」 중복 박스 대신 헤더에 없는 정보만 ──
+   멤버 순위 뱃지(X · IG · TT)와 팀 아이콘에 없는 개인 SNS 링크를 한 줄에 나란히 놓는다. */
+.tc-solo-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.tc-solo-extra .tc-mp-ranks {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.tc-solo-extra .tc-mp-sns-row { justify-content: center; }
+
 /* ── 📸 체키·특전권 시세 (공식 확인 요금표) ── */
 .tc-cheki {
   border: 1px solid #F6E4EA;

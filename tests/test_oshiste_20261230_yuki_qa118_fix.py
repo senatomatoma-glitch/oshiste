@@ -161,17 +161,17 @@ class SharedInstagramHandleTests(unittest.TestCase):
         by = {t["name"]: t for t in doc["teams"]}
         for n in ALL_SHARED_IG_TEAMS:
             self.assertIsNone(by[n]["instagram"], n)
-        self.assertEqual(doc["counts"]["instagram"], 648)  # 2026-12-31 #119981 지하 TOP25 6팀 IG +4 (보호 5팀 제외 644 → 648)
+        self.assertEqual(doc["counts"]["instagram"], 649)  # 2026-12-31 #119981 지하 TOP25 6팀 IG +4 (보호 5팀 제외 644 → 649)
         # 2026-12-30 23:45 아이미 YouTube 검증 배치3(478팀) → 2026-12-31 00:40 배치4(115팀) 반영 — YT 748→1,005→1,032
-        self.assertEqual(doc["counts"]["youtube"], 1032)  # 2027-01-01 new_sns_scan YouTube 1팀 반영(1031→1032)
-        self.assertEqual(doc["counts"]["tiktok"], 695)  # 2027-01-01 new_sns_scan TikTok 61팀 반영(634→695)
+        self.assertEqual(doc["counts"]["youtube"], 1033)  # 2027-01-01 new_sns_scan YouTube 1팀 반영(1031→1033)
+        self.assertEqual(doc["counts"]["tiktok"], 696)  # 2027-01-01 new_sns_scan TikTok 61팀 반영(634→696)
         self.assertEqual(doc["counts"]["badges"], {
             "X": 225, "X+IG": 39, "X+IG+TT": 40, "X+TT": 49,
-            "X+YT": 275, "X+YT+IG": 151, "X+YT+IG+TT": 418, "X+YT+TT": 188,
+            "X+YT": 275, "X+YT+IG": 151, "X+YT+IG+TT": 419, "X+YT+TT": 188,
         })
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1385 - 648)
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1386 - 649)
         ig_rep = report["instagram"]
-        self.assertEqual(ig_rep["valid_teams"], 648)
+        self.assertEqual(ig_rep["valid_teams"], 649)
         self.assertEqual(ig_rep["excluded_counts"].get("shared_instagram_handle"), 10)
         self.assertTrue(report["rules"].get("instagram_shared_handle_all_excluded"))
         self.assertEqual(len(ig_rep["shared_handle_groups"]), 8)

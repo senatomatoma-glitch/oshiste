@@ -123,8 +123,8 @@ class BioAndArtistTests(unittest.TestCase):
         self.assertNotIn("buzzer01", {t.get("teamKey") for t in self.mf["teams"]})
         self.assertFalse(any(t["name"] == "Buzzer01&." for t in self.mf["teams"]))
         self.assertEqual(self.mf["coverage"]["excluded"].get("kpop_guard"), 36)  # 2026-12-31 보호 팀·멤버 30명 추가
-        self.assertEqual(self.mf["counts"]["members"], 6943)
-        self.assertEqual(self.mf["counts"]["teams"], 1385)
+        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["teams"], 1386)
 
     def test_junk_4_removed_and_dj_artist(self):
         self.assertEqual(idol.ROUND15_NON_TEAM_JUNK, frozenset({"etc...", "B", "S", "y"}))

@@ -511,17 +511,17 @@ class Round8CoverageTests(unittest.TestCase):
         # 2026-12-30 유키 #114119 랭킹 갱신 → 7,002명·1,392팀 · collected 7,103 · ratio 0.9001.
         # → 2026-12-30 #114278/#114357: 中村みずき 졸업·二宮和也 artist 제외·サラ 보류 유지 → 7,000명·1,391팀 · collected 7,101 · ratio 0.8999.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
-        self.assertEqual(mf["counts"]["members"], 6943)
-        self.assertEqual(mf["counts"]["collected"], 7044)
+        self.assertEqual(mf["counts"]["members"], 6944)
+        self.assertEqual(mf["counts"]["collected"], 7045)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertEqual(mf["coverage"]["totalMembers"], 8076)
         self.assertEqual(mf["counts"]["totalMembers"], 8076)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7044 / 8076.0, 4), places=4)
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
-                                            "teamsMajor": 59, "teamsUnderground": 1326})
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1386)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6944)))
+        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7045 / 8076.0, 4), places=4)
+        self.assertEqual(mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+                                            "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1387)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 6945)))
 
 
 class Round8LivehouseDegradedFallbackTests(unittest.TestCase):

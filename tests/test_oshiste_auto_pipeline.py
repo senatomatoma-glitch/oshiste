@@ -359,10 +359,10 @@ class SnsTotalsSnapshotReproTests(unittest.TestCase):
                      sm.SNAPSHOT_FILES["tt"], sm.SNAPSHOT_FILES["tt_batch2"]] + sm.SNAPSHOT_FILES["yt_aimi"]:
             self.assertTrue((ROOT / "data" / "sns_sources" / name).is_file(), name)
         # counts(유효 팀 수)는 자동 실측으로 바뀌지 않는다 — 5분 CI 테스트의 고정값
-        self.assertEqual(cur["counts"]["youtube"], 1032)
-        self.assertEqual(cur["counts"]["tiktok"], 695)
-        self.assertEqual(cur["counts"]["instagram"], 648)
-        self.assertEqual(cur["counts"]["teams"], 1385)
+        self.assertEqual(cur["counts"]["youtube"], 1033)
+        self.assertEqual(cur["counts"]["tiktok"], 696)
+        self.assertEqual(cur["counts"]["instagram"], 649)
+        self.assertEqual(cur["counts"]["teams"], 1386)
 
 
 class PortalDuplicateDropTests(unittest.TestCase):
