@@ -197,12 +197,12 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8077)
+        self.assertEqual(total_mp, 8076)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7045)
-        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7044 / 8076.0, 4))
+        self.assertEqual(self.mf["coverage"]["collected"], 7044)
+        self.assertEqual(self.mf["counts"]["members"], 6943)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
         self.assertEqual(self.mf["counts"]["partialTeams"], 156)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1229)

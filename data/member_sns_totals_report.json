@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-01T09:44:48+09:00",
+ "generatedAt": "2027-01-01T16:53:04+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1978011,
- "sha256": "e36a01d21c2932bccc66d7d1f8bf0be2801a6cb20d10d274674733f89b398ff4",
+ "outBytes": 1978131,
+ "sha256": "9f05b4e9ff447ca35b3226defd2e908ec6f9196be581956978859b6338a82ebf",
  "counts": {
-  "members": 6944,
-  "x": 6944,
+  "members": 6943,
+  "x": 6943,
   "instagram": 2956,
   "tiktok": 2878,
   "badges": {
-   "X": 3563,
+   "X": 3562,
    "X+IG": 503,
    "X+IG+TT": 2453,
    "X+TT": 425
   },
   "uncollected": {
-   "instagram": 3988,
-   "tiktok": 4066
+   "instagram": 3987,
+   "tiktok": 4065
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-01T09:44:48+09:00",
+   "generatedAt": "2027-01-01T16:53:04+09:00",
    "checkedAt": "2026-12-31",
    "checkedAtLabel": "2026-12-31 23:55 JST",
-   "members": 6944
+   "members": 6943
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -589,12 +589,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6944 vs 6944"
+   "detail": "6943 vs 6943"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6944 unique"
+   "detail": "6943 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -624,7 +624,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "6944 == 6944"
+   "detail": "6943 == 6943"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -634,7 +634,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "2956 + 3988 == 6944"
+   "detail": "2956 + 3987 == 6943"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -956,6 +956,7 @@
   "2026-12-31 탈퇴·졸업 멤버 10명 정리(Red Radiance 恋水凛 · Cocotte Ruu · ハルカエコー 芦名ゆい·神凪みふゆ·常盤うた · 向日葵プリンセス 今田美南·吉水真央·葉山なつみ · るみのん° 皇美南·日南あいり): members 6,964→6,954 · x 6,964→6,954 · instagram 2,967→2,963 · tiktok 2,885→2,879 · badges X 3,573→3,571 · X+IG 506→504 · X+IG+TT 2,461→2,459 · X+TT 424→420 (실제 제거 10명분: IG 보유 4명·TT 보유 6명). rank 재매핑 = 새 X 랭킹 순.",
   "2026-12-31 졸업·탈퇴·활동종료 멤버 20명 정리(배치 1·2·3: かすみ草とステラ 福井ひより · TEARS 小坂うさ · あいすなっつ すいむみんと · アルテミスの翼 ライブラ・ヒナ · HIBANA 叶雫由依 · iRiNE 林茜実里 · PATI PATI CANDY りんか · オカシリゾート 地主おとは · スリジエ 青葉えいか · BANZAI JAPAN 安堂舞花 · SEKAIE☆ 中村美結·真白りりあ · パラディーク 水野めい · AIMIA おのせりちゃん。 · Dr.CUTTER 十アルタ·眠夢 · SAI ²Rium 朝比奈 花帆 · むげんこんぜ 桃瀬夢似 · ミルフィオーレ 藍音ふみな·姫野愛雪): 랭킹(X 수집) 10명 제거 — members 6,954→6,944 · x 6,954→6,944 · instagram 2,963→2,961 · tiktok 2,879→2,876 · badges X 3,571→3,564 · X+IG 504 그대로 · X+IG+TT 2,459→2,457 · X+TT 420→419 (제거 10명 중 IG 보유 2명·TT 보유 3명). rank 재매핑 = 새 X 랭킹 순.",
   "2026-12-31 신멤버 5명 추가(あいすなっつ げきあつぽめ·あまねえる·おとはねね · オカシリゾート 高松あいり · Dr.CUTTER ぼく): X 팔로워 fxtwitter 실측 5명(2,708·295·160·4,188·317) · TikTok statsV2 실측 5명(1,918·104·72·8,409·7,097) · Instagram 확인 0건(null). members 6,944→6,949 · x 6,944→6,949 · instagram 2,961 그대로 · tiktok 2,876→2,881 · badges X 3,564 그대로 · X+IG 504 그대로 · X+IG+TT 2,457 그대로 · X+TT 419→424 (신규 5명 전원 X+TT). rank 재매핑 = 새 X 랭킹 순.",
-  "2027-01-01 유키 배치 4·6 정리 + 신멤버 7명: 랭킹 제거 12명(戦国アニマル 豹真恋鈴 · あずぽめ 二階堂まりぃ·瀬良みむ·羽桜いちか · UPローチ 夢日りか · シンデレラ宣言！ RINA · フルコース 阿部菜々実 · RiNCENT♯ 萌乃ゆき · フィルフェリーチェ 本多りこ·兎牙ハナ · ヴィランの掟 弥羅愛華 · シュレーディンガーの犬 AOI) · 신멤버 7명 X 실측(あまの 1,564 · 上川真凜 2,016 · 彩凪渚 488 · 微睡ねむ 162 · 汐見なの 341 · 優木ちひろ 302 · 睡星ねむこ 13,957) · TikTok statsV2 실측 2명(あまの 523 · 微睡ねむ 248) · members 6,949→6,944 · x 6,949→6,944 · instagram 2,961→2,956 (제거 5명 IG 보유·신규 0) · tiktok 2,881→2,878 (제거 3명·신규 2명) · badges X 3,564→3,563 · X+IG 504→503 · X+IG+TT 2,457→2,453 · X+TT 424→425 · uncollected IG 3,988 그대로 · TT 4,068→4,066. rank 재매핑 = 새 X 랭킹 순. (朝日奈愛는 X 계정 404 → 랭킹 밖)."
+  "2027-01-01 유키 배치 4·6 정리 + 신멤버 7명: 랭킹 제거 12명(戦国アニマル 豹真恋鈴 · あずぽめ 二階堂まりぃ·瀬良みむ·羽桜いちか · UPローチ 夢日りか · シンデレラ宣言！ RINA · フルコース 阿部菜々実 · RiNCENT♯ 萌乃ゆき · フィルフェリーチェ 本多りこ·兎牙ハナ · ヴィランの掟 弥羅愛華 · シュレーディンガーの犬 AOI) · 신멤버 7명 X 실측(あまの 1,564 · 上川真凜 2,016 · 彩凪渚 488 · 微睡ねむ 162 · 汐見なの 341 · 優木ちひろ 302 · 睡星ねむこ 13,957) · TikTok statsV2 실측 2명(あまの 523 · 微睡ねむ 248) · members 6,949→6,944 · x 6,949→6,944 · instagram 2,961→2,956 (제거 5명 IG 보유·신규 0) · tiktok 2,881→2,878 (제거 3명·신규 2명) · badges X 3,564→3,563 · X+IG 504→503 · X+IG+TT 2,457→2,453 · X+TT 424→425 · uncollected IG 3,988 그대로 · TT 4,068→4,066. rank 재매핑 = 새 X 랭킹 순. (朝日奈愛는 X 계정 404 → 랭킹 밖).",
+  "2027-01-01 ON THE AIR 星花すみれ 졸업(2026-11-24 공식 발표) 정리: 랭킹 1명 제거 — members 6,944→6,943 · x 6,944→6,943 · instagram 2,956 그대로 · tiktok 2,878 그대로 · badges X 3,563→3,562 · X+IG 503·X+IG+TT 2,453·X+TT 425 그대로 (제거 1명 IG·TT 없음). rank 재매핑 = 새 X 랭킹 순."
  ]
 }

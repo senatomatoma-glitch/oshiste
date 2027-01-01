@@ -202,7 +202,7 @@ class SaraQuarantineTests(_Base):
         self.assertIs(t["partial"], True)
         self.assertEqual(t["followersSum"], 2317)
         # 2026-12-30 QA: Buzzer01&. artist 제외(4명) → collected 7,097.
-        self.assertEqual(self.mf["counts"]["collected"], 7045)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["collected"], 7044)  # 2026-12-31 보호 팀·멤버 30명 제외
 
     def test_guard_keeps_hold_when_prev_doc_lacks_quarantined_handle(self):
         # 직전 라이브 문서(members)에서 빠진 급변 보류 계정도 직전 스냅샷(지난주 확정 랭킹) 값과 비교해 계속 보류한다.
@@ -268,17 +268,17 @@ class NinomiyaArtistTests(_Base):
     def test_counts_recomputed(self):
         c, cov, tc = self.mf["counts"], self.mf["coverage"], self.mf["tierCounts"]
         # 2026-12-30 QA: Buzzer01&. artist 제외(4명·1팀) → members 6,996 · teams 1,390 · collected 7,097 · fullTeams 1,233.
-        self.assertEqual(c["members"], 6944)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(c["members"], 6943)  # 2026-12-31 보호 팀·멤버 30명 제외
         self.assertEqual(c["teams"], 1385)  # 2026-12-31 보호 5팀 제외
-        self.assertEqual(c["collected"], 7045)
+        self.assertEqual(c["collected"], 7044)
         # 2026-12-30 라운드18: ワンダーウィード 天 에 柏木あずさ 추가(memberCount 5→6 · partial true) → totalMembers 8,096→8,097 ·
         #  partialTeams 157→158 · fullTeams 1,233→1,232 · ratio 0.8765.
-        self.assertEqual(c["totalMembers"], 8077)
+        self.assertEqual(c["totalMembers"], 8076)
         self.assertEqual(c["partialTeams"], 156)
         self.assertEqual(c["fullTeams"], 1229)
-        self.assertEqual(cov["uniqueMembers"], 6944)
-        self.assertEqual(cov["ratio"], round(7045 / 8077.0, 4))
-        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6389,
+        self.assertEqual(cov["uniqueMembers"], 6943)
+        self.assertEqual(cov["ratio"], round(7044 / 8076.0, 4))
+        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6388,
                               "teamsMajor": 59, "teamsUnderground": 1326})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
         # 2026-12-30 10:08 자동 싱크로 새 아이돌 팀이 들어와 기준이 바뀌었다(artist 1,236→1,225 · idol 3,733→3,857 · major 464→472 ·

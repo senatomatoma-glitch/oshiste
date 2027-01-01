@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "note": "오시스테 빈 시각 자동 보충 저장소 — scripts/oshiste_time_autofill.py 가 공식 페이지 HTML/JSON-LD 에서 파싱한 OPEN/START. sync_idol_stay.apply_time_autofill() 이 수동 패치 뒤 빈 시각 공연에만 적용한다.",
+ "entries": {
+  "portal-idol-031df04537": {
+   "openTime": "16:00",
+   "startTime": "17:00",
+   "timeText": "OPEN 16:00 / START 17:00",
+   "sourceUrl": "https://ticketdive.com/event/DressCode_20270103",
+   "sourceType": "ticketdive",
+   "evidence": "開場時刻 16:00 / 開演時刻 17:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-idol-5ddd70413c": {
+   "openTime": "16:00",
+   "startTime": "16:20",
+   "timeText": "OPEN 16:00 / START 16:20",
+   "sourceUrl": "https://livepocket.jp/e/shibuya-0103",
+   "sourceType": "livepocket",
+   "evidence": "時間 OPEN 16:00 / START 16:20 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-idol-824a614240": {
+   "openTime": "15:40",
+   "startTime": "16:00",
+   "timeText": "OPEN 15:40 / START 16:00",
+   "sourceUrl": "https://timetr.ee/p/artemis_official/3127569106494558163",
+   "sourceType": "timetree",
+   "evidence": "15:40 開場 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-idol-8b06ad9a02": {
+   "openTime": "17:25",
+   "startTime": "18:20",
+   "timeText": "OPEN 17:25 / START 18:20",
+   "sourceUrl": "https://timetr.ee/p/moecore/3116131329748197858",
+   "sourceType": "timetree",
+   "evidence": "開場17:25 開演18:20 · date=2027-01-02",
+   "start": "2027-01-02"
+  },
+  "portal-idol-9e4c8df26d": {
+   "openTime": "10:45",
+   "startTime": "11:15",
+   "timeText": "OPEN 10:45 / START 11:15",
+   "sourceUrl": "https://timetr.ee/p/idogl_official/3116068776375926714",
+   "sourceType": "timetree",
+   "evidence": "10:45 開場 11:15 開演 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-idol-b233d6eabc": {
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "sourceUrl": "https://timetr.ee/p/toolto_idol/3042668666761050985",
+   "sourceType": "timetree",
+   "evidence": "OPEN 18:00／START 18:30 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-live-70e3c75315": {
+   "openTime": "18:45",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:45 / START 19:00",
+   "sourceUrl": "https://livepocket.jp/e/1i7w3",
+   "sourceType": "livepocket",
+   "evidence": "開場18:45/開演19:00 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-0159df9fa6": {
+   "openTime": "12:00",
+   "startTime": "12:00",
+   "timeText": "OPEN 12:00 / START 12:00",
+   "sourceUrl": "https://tiget.net/events/549320",
+   "sourceType": "tiget",
+   "evidence": "開場 12:00 / 開演 12:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-046a3d5ca2": {
+   "openTime": "10:00",
+   "startTime": "10:00",
+   "timeText": "OPEN 10:00 / START 10:00",
+   "sourceUrl": "https://tiget.net/events/551025",
+   "sourceType": "tiget",
+   "evidence": "開場 10:00 / 開演 10:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-1b403ab508": {
+   "openTime": "21:15",
+   "startTime": "21:25",
+   "timeText": "OPEN 21:15 / START 21:25",
+   "sourceUrl": "https://tiget.net/events/550689",
+   "sourceType": "tiget",
+   "evidence": "開場 21:15 / 開演 21:25 · date=2027-01-02",
+   "start": "2027-01-02"
+  },
+  "portal-tige-1cec9d498f": {
+   "openTime": "12:45",
+   "startTime": "13:05",
+   "timeText": "OPEN 12:45 / START 13:05",
+   "sourceUrl": "https://tiget.net/events/545324",
+   "sourceType": "tiget",
+   "evidence": "開場12:45 / 開演13:05 · date=2027-01-02",
+   "start": "2027-01-02"
+  },
+  "portal-tige-319da1ce7f": {
+   "openTime": "11:00",
+   "startTime": "11:20",
+   "timeText": "OPEN 11:00 / START 11:20",
+   "sourceUrl": "https://tiget.net/events/549645",
+   "sourceType": "tiget",
+   "evidence": "開場 11:00 / 開演 11:20 · date=2027-01-02",
+   "start": "2027-01-02"
+  },
+  "portal-tige-47752f50dd": {
+   "openTime": "11:00",
+   "startTime": "12:00",
+   "timeText": "OPEN 11:00 / START 12:00",
+   "sourceUrl": "https://tiget.net/events/545336",
+   "sourceType": "tiget",
+   "evidence": "開場11:00 / 開演12:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-48cb525f65": {
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "sourceUrl": "https://tiget.net/events/536044",
+   "sourceType": "tiget",
+   "evidence": "開場 18:30 / 開演 19:00 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-4c0b6bf446": {
+   "openTime": "12:20",
+   "startTime": "12:40",
+   "timeText": "OPEN 12:20 / START 12:40",
+   "sourceUrl": "https://tiget.net/events/550440",
+   "sourceType": "tiget",
+   "evidence": "開場 12:20 / 開演 12:40 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-6197078174": {
+   "openTime": "16:30",
+   "startTime": "16:30",
+   "timeText": "OPEN 16:30 / START 16:30",
+   "sourceUrl": "https://tiget.net/events/550441",
+   "sourceType": "tiget",
+   "evidence": "開場 16:30 / 開演 16:30 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-74d0e3f32f": {
+   "openTime": "19:30",
+   "startTime": "19:50",
+   "timeText": "OPEN 19:30 / START 19:50",
+   "sourceUrl": "https://tiget.net/events/551244",
+   "sourceType": "tiget",
+   "evidence": "開場 19:30 / 開演 19:50 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-95ea4fe31b": {
+   "openTime": "18:30",
+   "startTime": "19:00",
+   "timeText": "OPEN 18:30 / START 19:00",
+   "sourceUrl": "https://tiget.net/events/545634",
+   "sourceType": "tiget",
+   "evidence": "開場 18:30 / 開演 19:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-a8eea65bf0": {
+   "openTime": "12:00",
+   "startTime": "12:00",
+   "timeText": "OPEN 12:00 / START 12:00",
+   "sourceUrl": "https://tiget.net/events/550586",
+   "sourceType": "tiget",
+   "evidence": "開場 12:00 / 開演 12:00 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-eb0ba67af3": {
+   "openTime": "16:00",
+   "startTime": "16:30",
+   "timeText": "OPEN 16:00 / START 16:30",
+   "sourceUrl": "https://tiget.net/events/549589",
+   "sourceType": "tiget",
+   "evidence": "開場 16:00 / 開演 16:30 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-f2b480cb3a": {
+   "openTime": "17:00",
+   "startTime": "17:05",
+   "timeText": "OPEN 17:00 / START 17:05",
+   "sourceUrl": "https://tiget.net/events/550054",
+   "sourceType": "tiget",
+   "evidence": "開場 17:00 / 開演 17:05 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-f72353282b": {
+   "openTime": "08:35",
+   "startTime": "09:00",
+   "timeText": "OPEN 08:35 / START 09:00",
+   "sourceUrl": "https://tiget.net/events/544394",
+   "sourceType": "tiget",
+   "evidence": "開場 08:35 / 開演 09:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  },
+  "portal-tige-f9f4bbafe8": {
+   "openTime": "17:35",
+   "startTime": "17:55",
+   "timeText": "OPEN 17:35 / START 17:55",
+   "sourceUrl": "https://tiget.net/events/550496",
+   "sourceType": "tiget",
+   "evidence": "開場 17:35 / 開演 17:55 · date=2027-01-04",
+   "start": "2027-01-04"
+  },
+  "portal-tige-fa497c8ddf": {
+   "openTime": "10:00",
+   "startTime": "10:00",
+   "timeText": "OPEN 10:00 / START 10:00",
+   "sourceUrl": "https://tiget.net/events/551411",
+   "sourceType": "tiget",
+   "evidence": "開場 10:00 / 開演 10:00 · date=2027-01-03",
+   "start": "2027-01-03"
+  }
+ },
+ "checked": {
+  "portal-idol-5e6f21303a": "2027-01-01",
+  "portal-idol-9e49b9b5a1": "2027-01-01",
+  "portal-idol-fc24155b77": "2027-01-01"
+ }
+}

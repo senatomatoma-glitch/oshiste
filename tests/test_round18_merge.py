@@ -361,14 +361,14 @@ class Round18CoverageTests(unittest.TestCase):
             self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_wonderweed_membercount(self):
-        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["members"], 6943)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8077)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8077)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8076)
         self.assertEqual(self.mf["counts"]["partialTeams"], 156)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7044 / 8076.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")
         self.assertEqual(ww["memberCount"], 6)

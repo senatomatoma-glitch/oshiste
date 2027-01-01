@@ -77,9 +77,9 @@ NEW_MEMBERS = [
 EXPECT_RANK = {
     "okashi_re_airi": (2123, 4188, 8409),
     "pome_icenuts": (2854, 2708, 1918),
-    "dr_boku": (6368, 317, 7097),
-    "eru_icenuts": (6427, 295, 104),
-    "nene_icenuts": (6777, 160, 72),
+    "dr_boku": (6367, 317, 7097),
+    "eru_icenuts": (6426, 295, 104),
+    "nene_icenuts": (6776, 160, 72),
 }
 EXPECT_X_SUM = {"あいすなっつ": 53269, "オカシリゾート": 19615, "Dr.CUTTER": 4019}
 KIDS = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
@@ -144,20 +144,20 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_ranking_counts_and_three_teams_full(self):
         c, cov = self.mf["counts"], self.mf["coverage"]
-        self.assertEqual(c["members"], 6944)
+        self.assertEqual(c["members"], 6943)
         self.assertEqual(c["teams"], 1385)
         self.assertEqual(c["partialTeams"], 156)   # 161 → 158 (3팀 full 전환)
         self.assertEqual(c["fullTeams"], 1229)     # 1,224 → 1,227
-        self.assertEqual(c["collected"], 7045)     # 7,045 → 7,050 (+5 실측)
-        self.assertEqual(c["totalMembers"], 8077)
+        self.assertEqual(c["collected"], 7044)     # 7,045 → 7,050 (+5 실측)
+        self.assertEqual(c["totalMembers"], 8076)
         self.assertEqual(c["quarantined"], 1)
-        self.assertEqual(cov["uniqueMembers"], 6944)
-        self.assertEqual(cov["totalMembers"], 8077)
-        self.assertEqual(cov["collected"], 7045)
-        self.assertEqual(cov["ratio"], round(7045 / 8077.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+        self.assertEqual(cov["uniqueMembers"], 6943)
+        self.assertEqual(cov["totalMembers"], 8076)
+        self.assertEqual(cov["collected"], 7044)
+        self.assertEqual(cov["ratio"], round(7044 / 8076.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6388,
                                                  "teamsMajor": 59, "teamsUnderground": 1326})
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6945)))
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6944)))
         self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1386)))
         for name, s in EXPECT_X_SUM.items():
             row = self.mby[name]
@@ -166,7 +166,7 @@ class NewMembers5Tests(unittest.TestCase):
             self.assertEqual(row["countedMembers"], TEAMS[name]["memberCount"], name)
             self.assertEqual(row["memberCount"], TEAMS[name]["memberCount"], name)
         self.assertEqual(self.mby["あいすなっつ"]["rank"], 195)  # 2027-01-01 정리 뒤 194→195
-        self.assertEqual(self.mby["オカシリゾート"]["rank"], 468)
+        self.assertEqual(self.mby["オカシリゾート"]["rank"], 467)
         self.assertEqual(self.mby["Dr.CUTTER"]["rank"], 1069)
 
     def test_ranking_new_member_rows(self):
@@ -189,21 +189,21 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_member_sns_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6944)
-        self.assertEqual(c["x"], 6944)
+        self.assertEqual(c["members"], 6943)
+        self.assertEqual(c["x"], 6943)
         self.assertEqual(c["instagram"], 2956)
         self.assertEqual(c["tiktok"], 2878)
-        self.assertEqual(c["badges"], {"X": 3563, "X+IG": 503, "X+IG+TT": 2453, "X+TT": 425})
-        self.assertEqual(sum(c["badges"].values()), 6944)
-        self.assertEqual(c["uncollected"], {"instagram": 3988, "tiktok": 4066})
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6945)))
+        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2453, "X+TT": 425})
+        self.assertEqual(sum(c["badges"].values()), 6943)
+        self.assertEqual(c["uncollected"], {"instagram": 3987, "tiktok": 4065})
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6944)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], rank[m["handle"]], m["handle"])
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["counts"], c)
-        self.assertEqual(self.rep["sources"]["x"]["members"], 6944)
+        self.assertEqual(self.rep["sources"]["x"]["members"], 6943)
         self.assertTrue(all(ch["pass"] for ch in self.rep["checks"]))
         # TikTok manualAdds — 신멤버 5명 statsV2 실측 기록
         man_handles = {m.get("handle") for m in self.ms["sources"]["tiktok"].get("manualAdds", [])}
@@ -218,7 +218,7 @@ class NewMembers5Tests(unittest.TestCase):
         self.assertEqual(self.tot["counts"]["instagram"], 648)
         self.assertEqual(self.tot["counts"]["tiktok"], 634)
         self.assertEqual(self.sby["あいすなっつ"]["rank"], 244)
-        self.assertEqual(self.sby["オカシリゾート"]["rank"], 531)  # 2027-01-01 정리 뒤 532→531
+        self.assertEqual(self.sby["オカシリゾート"]["rank"], 530)  # 2027-01-01 ON THE AIR 星花すみれ 제거 뒤 531→530
         self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1141)
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
@@ -230,7 +230,7 @@ class NewMembers5Tests(unittest.TestCase):
     def test_targets_queue_and_missing_profiles(self):
         sm = _load("data/targets/summary.json")
         self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3166)  # IG 링크 보유 멤버만 대상
-        self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6944)
+        self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6943)
         mp = _load("data/targets/missing_profiles.json")
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36% · 빈 팀 326.
         # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — idol_teams.json 과 정합성으로 확인한다.

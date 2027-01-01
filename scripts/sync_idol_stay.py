@@ -921,6 +921,15 @@ TEAM_ALIASES.update({
     "ヒトノユメ-Hitonoyume-": "ヒトノユメ",
     "ダイバーサバイバー日向なつみ": "ダイバーサバイバー",
 })
+# 2027-01-01 D-1~D-3 빈 시각 보강 + 도쿄 후속 정리 — 별칭 2건(かすみ草とステラ 2·3기생 단독공연).
+#  · かすみ草とステラ２期生 · かすみ草とステラ３期生 → かすみ草とステラ: 정본 그룹의 기수별 단독공연 명의.
+#    공식 SHIBUYA RING 페이지(2026-11-15 2期生単独公演「交換日記 ”同じページを、もう一度”」 · 2026-10-17 3期生単独公演「四つ葉の栞」-VOL.4)이
+#    모두 ▼出演：かすみ草とステラ 로 표기 · 2027-01-17 두 공연 TicketDive https://ticketdive.com/event/Kastella_2nd_0117 · https://ticketdive.com/event/Kastella_3rd_0117
+#    제목이 「かすみ草とステラ 2027!!! ２期生単独公演」·「かすみ草とステラ３期生単独公演〜市川こころプロデュース〜」, 문의처 かすみ草とステラ(kastella.info@gmail.com) → 같은 그룹 기수별 공연.
+TEAM_ALIASES.update({
+    "かすみ草とステラ２期生": "かすみ草とステラ",
+    "かすみ草とステラ３期生": "かすみ草とステラ",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -3990,6 +3999,46 @@ DUPLICATE_EVENT_DROP_IDS = (
     #  TIGET 행 portal-tige-636d4f9d4d(START 23:55 · EVENT_FIELD_PATCHES로 OPEN 23:30/START 23:55 보강)이 정본,
     #  같은 공연을 제목만 다르게 받고 시각이 빈 idolgenba 행 portal-idol-e0e68e83a5 을 뺀다.
     "portal-idol-e0e68e83a5",
+    # 2027-01-01 D-1~D-3 빈 시각 보강 — 같은 공연을 포털별·그룹별 페이지로 따로 받은 중복 행 8장 정리.
+    #  ① portal-idol-0824004cc9 「RURU:MERRY 出演」 @中野坂上 · portal-idol-c0162144ae 「WONDARIA 出演」 @中野坂上 (idolgenba, 시각 없음):
+    #    같은 공연의 TIGET 행 portal-tige-3a4d3b250d 「『アイドル放課後プロジェクト』中野坂上☆新春ライブ絵巻編」 @S.U.B TOKYO (TIGET 550778 · 開場12:30/開演13:00)이 정본.
+    #    RURU:MERRY 공식 TimeTree https://timetr.ee/p/guratama1/3107431212911323360 · WONDARIA 공식 TimeTree https://timetr.ee/p/wondaria_schedule/3106003731022271718 둘 다
+    #    公演名「アイドル放課後プロジェクト」· 開場12:30/開演13:00 · 会場 S.U.BTOKYO · 티켓 https://tiget.net/events/550778 로 같은 공연 확인.
+    "portal-idol-0824004cc9",
+    "portal-idol-c0162144ae",
+    #  ② portal-idol-a35d9a70a7 「花衣結羽 生誕ライブ」 @日暮里ネコシアター (idolgenba · ミライサガシ 공식 TimeTree) 는
+    #    TIGET 행 portal-tige-47752f50dd 「ミライサガシ～MIRAISAGASHI～ 花衣 結羽 生誕祭ライブ」 (TIGET 545336 · 開場11:00/開演12:00) 과 같은 공연(같은 날·회장·출연 ミライサガシ · SMiLE DROP).
+    "portal-idol-a35d9a70a7",
+    #  ③ portal-idol-67ebe8b5cc 「LuvHz 出演」 @LIVE HOUSE KuRaGe (idolgenba feaeea8f… 페이지 현재 제목 「LuvHz 午後5時のお茶会 Vol.65」 19:30開場/19:50開演) 는
+    #    TIGET 행 portal-tige-74d0e3f32f 「LuvHz Pre.午後5時のお茶会 Vol.65」 (TIGET 551244 · 開場19:30/開演19:50) 과 같은 공연.
+    "portal-idol-67ebe8b5cc",
+    #  ④ portal-idol-741622f1fc 「ENVY PARANOID 出演」 @心斎橋Live House ANIMA 는
+    #    portal-idol-13b138f1ac 「IDOORLOVES -NEW YEAR PARTY-」 (心斎橋SUNHALL · START 16:30 · LivePocket 270104id) 과 같은 공연 —
+    #    SUNHALL 공식 https://sunhall.jp/events/event/on/2027/01/ 「会場：SUNHALL/Live House ANIMA 開場 16:00 / 開演 16:30」 · 출연에 ENVY PARANOID (LivePocket 판매 https://livepocket.jp/p/topathlete).
+    "portal-idol-741622f1fc",
+    #  ⑤ portal-idol-af890f836a 「AMERICAMURA DROP NEW YEAR PARTY」 @アメリカ村 DROP (idolgenba) 는
+    #    자동 수집 auto-clubdrop-58566 「NEW YEAR, MORE Jäger!」 (DROP 공식 https://www.clubdrop.jp/schedule/detail/58566 · TicketDive newyeardrop2027) 과 같은 공연
+    #    (같은 날·회장·라인업 THE GAME SHOP / Cats Rule The World / 羅刹 / MAGMAZ / ENVY PARANOID / ODMR). 시각은 auto 행을 EVENT_FIELD_PATCHES 로 16:30/17:00 보정.
+    "portal-idol-af890f836a",
+    #  ⑥ portal-idol-c14ce01e7d 「おのまとペッペ共和国 出演」 @秋葉原ZEST 는
+    #    portal-idol-b7616ee3b1 「Bety定期公演 BLT vol.55」 (OPEN 18:30/START 19:20 · 出演 Bety/病みエンジェル/葉山千乃/月城みつき) 과 같은 공연 —
+    #    おのまとペッペ共和国 공식 X https://x.com/pepeonomato/status/2135680574887244065 「1/4(月)『Bety定期公演 BLT vol.55』📍秋葉原ZEST」 · Bety 공식 X https://x.com/Bety_info/status/2135677266751541326.
+    "portal-idol-c14ce01e7d",
+    #  ⑦ portal-idol-ec06491a83 「グミグループ新年会ライブ」 @新宿HEAD POWER 는
+    #    portal-idol-ce2ffceb9d 「新年会2027」 (START 19:50 · idol_live 110520) 과 같은 공연 — IDOL Watch https://idolwatch.jp/event/197541
+    #    「1/4 19:30開場 19:50開演 新宿HEAD POWER · 出演 RUN WiTH YOU / LOVE SPEARS / pu☆chi / mi☆mi」 (LOVE SPEARS 공식 블로그 1/4 ②グミグループ新年会ライブ2027).
+    "portal-idol-ec06491a83",
+    # 2027-01-01 16:55 JST 세나님 팀원 확인 후속(1/2 빈 시각 11장) — 같은 공연 3장 추가 정리.
+    #  ⑧ portal-idol-06deb04329 「アイドル放課後プロジェクト 中野坂上☆新春ライブ絵巻編」 @中野坂上S.U.B TOKYO (idolgenba):
+    #    #1·#6 과 같은 공연(TIGET 550778 · 開場12:30/開演13:00). S.U.B TOKYO 1/2 카드 4장(TIGET 550778 · 0824004cc9 · c0162144ae · 06deb04329)을
+    #    공식 TIGET 행 portal-tige-3a4d3b250d 1장으로 통합한다(RURU:MERRY 공식 TimeTree https://timetr.ee/p/guratama1/3107431212911323360 🎤18:05-18:35 📸18:45-19:45 → CLOSE 19:45 보강).
+    "portal-idol-06deb04329",
+    #  ⑨ portal-idol-69390c5e24 「ROOKEY♡ROOKEYSのメチャパナライブ!!!!!!♡」 @渋谷DAIA (idolgenba · 시각 없음 → TicketDive 로 11:00/11:30 확인):
+    #    같은 공연 TicketDive 행 portal-tick-14ed196285 「(2026→2027)/1/2(土) 「体験版！ROOKEY♡ROOKEYS」」 (公演日時 2027/1/2(土) 開場11:00/開演11:30 · OPEN11:00/START11:30)이 정본.
+    "portal-idol-69390c5e24",
+    #  ⑩ portal-idol-54335966b3 「リリイベ」 @VILLAGE VANGUARD Shibuya Main Store (idolgenba · 시각 없음 → アルテミス 공식 TimeTree 로 15:40/16:00 확인):
+    #    같은 공연 portal-idol-ee898873d9 「アルテミスの翼 リリイベ」 @ヴィレッジヴァンガード 渋谷本店 (idol_live · 16:00) 이 정본(OPEN 15:40/START 16:00 로 보강).
+    "portal-idol-54335966b3",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
@@ -4008,6 +4057,10 @@ NON_ADMISSION_DROP_IDS = frozenset({
     #  LivePocket https://livepocket.jp/e/5dsfb 본문: 1/23「１２３ キュニコ１歳祭」의 バルーンフラスタ(화환) 설치 カンパ 1口¥1,000 모금 페이지 —
     #  입장권 아님. 실제 공연 123 キュニコ1歳祭는 별도 행(auto-shangrila-9874)으로 유지.
     "portal-live-0c63f61d76",
+    # 2027-01-01 D-1~D-3 빈 시각 보강 — portal-tige-a252ec5abb 「花衣 結羽 生誕祭応援プロジェクト」 (TIGET 539111 · 2027-01-03 日暮里ネコシアター).
+    #  TIGET 본문: 花衣結羽(ミライサガシ) 생일 축하 스탠드플라워·케이크·꽃다발 등 応援 프로젝트 — 支援コース 3,000/5,000/10,000/20,000円,
+    #  리턴은 前物販 전달 또는 郵送(비참가자는 우편 발송)·「生誕祭終了後以降にお届け」 = 입장권 아님(같은 生誕祭 공연 정본은 portal-tige-47752f50dd TIGET 545336).
+    "portal-tige-a252ec5abb",
 })
 # 재발 방지 — LivePocket 에서 다시 수집돼도 입장권이 아닌 카드(生誕カンパ·入場特典企划)를 공연으로 올리지 않는다.
 NON_ADMISSION_TITLE_RE = re.compile(
@@ -7020,6 +7073,16 @@ ROUND32_THEATRE_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_THEATRE_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_THEATRE_ARTIST})
+# 2027-01-01 도쿄 후속 정리 — ヴィジュアル系 록 밴드 `ギャロ`(THE GALLO) → artist.
+#  · 공식 사이트 http://9allo.jp/ (새해 ギャロ十七周年祭 WORLD’S END 2MAN SHOW 일정: 1/9 東高円寺二万電圧·1/21 池袋BlackHole·2/11 上野音横丁·3/5 池袋BlackHole·3/10 HOLIDAY SHINJUKU·3/28 横浜BAYSIS)
+#  · Vif https://vif-music.com/2026/05/27/9allo-5/ 「バンド・ギャロ」「ヴィジュアル系バンド」 · buppan https://buppan.app/artists/ギャロ 「別名：THE GALLO ヴィジュアル系ロックパンク・メロコア・ハードコア」
+#  · 팀 links.youtube https://www.youtube.com/@thegalloofficial = THE GALLO 공식. 7공연 중 6공연(Redo·ミスイ·KING·MAMA.·DazzlingBAD·NoGoD 과 2MAN)은 출연 전원 artist →
+#  apply_artist_cat() 이 cat='chika' → 'artist' 자동 정정. 1/5 Bloom 13th Anniversary(출연 LIZA 는 idol)는 합동 공연이라 chika 유지.
+ROUND33_VISUAL_KEI_BAND_ARTIST = (
+    "ギャロ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33_VISUAL_KEI_BAND_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33_VISUAL_KEI_BAND_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
@@ -7507,6 +7570,14 @@ ROUND29_NON_TEAM_JUNK = frozenset({
     "antares-夢乃みゆ生誕ステージ-",
 })
 NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND29_NON_TEAM_JUNK
+# 2027-01-01 도쿄 후속 정리 — ワロップ放送局 2027-01-11 「芸人響の宣伝しまSHOWROOM＆Wallop放送局１月」(TIGET https://tiget.net/events/550687) 출연 칸의
+#  역할·순위 플레이스홀더 2개를 팀 DB·출연진(lineup) 칩에서 뺀다(공연 이벤트 자체는 유지).
+#  · 女性ＭＣ = 여성 MC(사회자) 역할 표기 · ＳＨＯＷＲＯＯＭイベント上位 = SHOWROOM 이벤트 상위권(플랫폼 순위) 표기 — 팀 실체 아님.
+ROUND33_NON_TEAM_JUNK = frozenset({
+    "女性ＭＣ",
+    "ＳＨＯＷＲＯＯＭイベント上位",
+})
+NON_TEAM_NAME_EXACT = NON_TEAM_NAME_EXACT | ROUND33_NON_TEAM_JUNK
 
 # 2026-12-28 세나님 합의 — 9時間1500円(공식 X 동결 · 오너 체포 보도 뒤 「그럼 굳이 안해도 될듯 한데」) → 수집 제외 확정.
 # 팀 DB·프로필·공연(단독공연 포함) 어디에도 싣지 않는다. 라이브하우스·포털 어느 경로로 들어와도 막는 재발 방지 가드.
@@ -11277,6 +11348,11 @@ def main(argv=None) -> int:
         print("IDOL_FESTIVALS kept=%d dropped=%d total=%d" % (
             festivals_report["festivals_kept"], festivals_report["festivals_dropped"], len(events)))
 
+        # 🆓 무료 라이브(free-live) 단독 실행·결정성 테스트와 같은 '원본 요금'을 쓰도록 —
+        #    소스별 보강(캐시의 가격·당일권 주입) 전의 포털 이벤트 사본을 남겨 둔다.
+        #    (보강은 events 와 같은 dict 를 제자리에서 바꾸므로 사본이 없으면 free-live HTML 에만
+        #     보강 가격이 실려, 체크인된 원본 JSON(idol_portal_events.json)으로 재현할 수 없게 된다.)
+        free_live_portal_raw = [dict(ev) for ev in portal_events]
         # TicketDive 공식 상세의 일반 선착 판매 개시일(startApply)로 ticketSaleStart(validFrom) 보강 +
         # 판매 회차(ticketSales)·당일권(워크인) 근거 보강.
         # - ticketSaleStart 는 추첨(lottery) 시작일은 쓰지 않는다. 캐시 24시간·회당 예산까지만 상세 요청.
@@ -11361,6 +11437,29 @@ def main(argv=None) -> int:
         patched_again = apply_event_patches(events)
         if patched_again:
             print("IDOL_EVENT_PATCH re-applied=%d" % patched_again)
+
+        # ⏰ 빈 시각 자동 보충 훅 (0크레딧) — 공식 티켓·캘린더 페이지 HTML/JSON-LD 안전 파서.
+        #    수동 확인값(EVENT_FIELD_PATCHES)이 우선이고, 아직 시각이 빈 D-0~D-3 공연만 공식 페이지에서
+        #    읽은 OPEN/START 를 채운다(data/time_autofill.json). 실패해도 메인 동기화는 계속.
+        try:
+            import oshiste_time_autofill as _time_autofill
+            _tf_applied = 0
+            if not dry and os.environ.get("IDOL_TIME_AUTOFILL", "1").strip() != "0":
+                _tf = _time_autofill.refresh(
+                    events, today.isoformat(), os.path.join(BASE, "data"),
+                    sleep=float(os.environ.get("IDOL_TIME_AUTOFILL_SLEEP", "1") or 1),
+                    force=os.environ.get("IDOL_TIME_AUTOFILL_FORCE", "") == "1")
+                _tf_applied = _tf.get("applied", 0)
+                if _tf.get("found") or _tf_applied:
+                    print("IDOL_TIME_AUTOFILL found=%d applied=%d entries=%d" % (
+                        len(_tf.get("found") or []), _tf_applied, _tf.get("entries", 0)))
+            else:
+                # IDOL_TIME_AUTOFILL=0 — 네트워크 갱신 없이 이미 저장된 보충값(data/time_autofill.json)만 적용.
+                _tf_applied = _time_autofill.apply_time_autofill(events, data_dir=os.path.join(BASE, "data"))
+                if _tf_applied:
+                    print("IDOL_TIME_AUTOFILL applied=%d (stored)" % _tf_applied)
+        except Exception as exc:  # noqa: BLE001 - 자동 보충 실패가 메인 동기화를 막지 않는다
+            print("IDOL_TIME_AUTOFILL error %s" % type(exc).__name__)
 
         # 2026-12-27 세나님 지시(#107877) — 캐시·스냅샷에 남은 옛 '자동 수집' tour 문구도 출처 표기로 바꿔 준다.
         normalized_tours = normalize_collector_tours(events)
@@ -11584,7 +11683,7 @@ def main(argv=None) -> int:
         free_live_docs = {}
         try:
             free_live_docs = oshiste_free_live.build_all(
-                planner_doc["events"], curated, auto_events, portal_events, today, now, base_dir=BASE)
+                planner_doc["events"], curated, auto_events, free_live_portal_raw, today, now, base_dir=BASE)
             fdoc = json.loads(free_live_docs["data/idol_free_lives.json"])
             fc = fdoc["counts"]
             print("IDOL_FREE_LIVE total=%d complete=%d conditional=%d excluded=%d regions=%s" % (

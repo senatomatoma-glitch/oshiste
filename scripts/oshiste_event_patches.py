@@ -424,6 +424,133 @@ EVENT_FIELD_PATCHES = {
         "timeText": "OPEN 01:50 / START 01:50",
         "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/550725"}],
     },
+    # 2027-01-01 D-1~D-3 빈 시각 보강 — 자동 파서(data/time_autofill.json · scripts/oshiste_time_autofill.py)로
+    #  읽을 수 없는 회장 공식 스케줄·검색으로 찾은 공식 티켓 페이지 확인값 8건 + DROP 자동행 시각 보정 1건.
+    # ① SOULJAPAN & ANTIKNOCK pre. 日本男児 vol.68 (portal-idol-7edf2cdfa6 · 2027-01-02 新宿ANTIKNOCK) — idol_live/eventernote 499905 는 OPEN/START TBA,
+    #    공식 LivePocket https://livepocket.jp/e/danji68 「2027年1月2日(土) 時間 START 13:00 OPEN 12:30 会場 新宿ANTIKNOCK」.
+    "portal-idol-7edf2cdfa6": {
+        "time": "OPEN 12:30 / START 13:00",
+        "timeJa": "OPEN 12:30 / START 13:00",
+        "openTime": "12:30",
+        "startTime": "13:00",
+        "timeText": "OPEN 12:30 / START 13:00",
+        "ticketLinks": [{"label": "LivePocket", "url": "https://livepocket.jp/e/danji68"}],
+    },
+    # ② 新春着物個別撮影会 (portal-idol-31a926d8b0 · 2027-01-03 新宿御苑 · ブルベア) — 공식 LivePocket https://livepocket.jp/e/bbnyphoto
+    #    「時間 開始 11:00」· 詳細 11:00-11:40 / 11:50-12:30 / 12:40-13:20 / 13:30-14:10 / 14:20-15:00 / 15:10-16:10 6회차 교대(각 ¥12,000 · 최종회 ¥15,000).
+    #    ブルベア 공식 TimeTree https://timetr.ee/p/bluebare/3126080304733984036 도 같은 6회차(①11:00〜11:40 … ⑥15:10〜16:10).
+    "portal-idol-31a926d8b0": {
+        "time": "START 11:00 / 6회차 교대 (11:00~16:10)",
+        "timeJa": "START 11:00 / 6回入れ替え制（11:00〜16:10）",
+        "openTime": "",
+        "startTime": "11:00",
+        "endTime": "16:10",
+        "timeText": "START 11:00 / 6회차 교대 (11:00~16:10)",
+    },
+    # ③ 【LEIWAN 新年初暴れワンマン】 (portal-idol-3bbdfb7e4c · 2027-01-03 渋谷音楽堂) — 회장 공식 https://shibuya-ongakudo.com/2027/01/03/1-3（日）/
+    #    「【LEIWAN 新年初暴れワンマン】 OPEN 13:00 / START 13:30 前売り￥2000/当日￥3000（1ドリンク￥700別）」.
+    "portal-idol-3bbdfb7e4c": {
+        "time": "OPEN 13:00 / START 13:30",
+        "timeJa": "OPEN 13:00 / START 13:30",
+        "openTime": "13:00",
+        "startTime": "13:30",
+        "timeText": "OPEN 13:00 / START 13:30",
+    },
+    # ④ アイテムはてるてるのみ2027年単独公演 (portal-idol-4c7843714d · 2027-01-03 渋谷近未来会館) — 회장 공식 https://kinmirai-kaikan.com/2027/01/
+    #    「1/3(日) アイテムはてるてるのみ2027年単独公演 あなたの今年を開運しちゃいます アイテムはてるてるのみ OPEN 13:35/START 13:50」.
+    "portal-idol-4c7843714d": {
+        "time": "OPEN 13:35 / START 13:50",
+        "timeJa": "OPEN 13:35 / START 13:50",
+        "openTime": "13:35",
+        "startTime": "13:50",
+        "timeText": "OPEN 13:35 / START 13:50",
+    },
+    # ⑤ ぱふちゃーじ！ 出演 (portal-idol-9f785f58a0 · 2027-01-03 GOTANDA G2) — 같은 공연 공식 TIGET https://tiget.net/events/549463
+    #    「Lily's Doll 新春公演 2027あけおめぇ〜今年もよろしくね♡」 1/3 五反田G2 開場 15:30 / 開演 15:45 · 出演 Lily's Doll / ぱふちゃーじ！(凛.巳緒).
+    "portal-idol-9f785f58a0": {
+        "time": "OPEN 15:30 / START 15:45",
+        "timeJa": "OPEN 15:30 / START 15:45",
+        "openTime": "15:30",
+        "startTime": "15:45",
+        "timeText": "OPEN 15:30 / START 15:45",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/549463"}],
+    },
+    # ⑥ ミヤコワスレ 出演 (portal-idol-c991be9080 · 2027-01-03 池袋SOUND PEACE) — 같은 공연 공식 TIGET https://tiget.net/events/550492
+    #    「『氷華戦乱 -新春四番勝負-』」 1/3 池袋SOUND PEACE OPEN 19:20 / START 19:40 · 出演 CURE RiS / ミヤコワスレ / Meteorite of the huge ICE / 戦国アニマル.
+    "portal-idol-c991be9080": {
+        "time": "OPEN 19:20 / START 19:40",
+        "timeJa": "OPEN 19:20 / START 19:40",
+        "openTime": "19:20",
+        "startTime": "19:40",
+        "timeText": "OPEN 19:20 / START 19:40",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/550492"}],
+    },
+    # ⑦ 神田F#2027初商い千円祭り (portal-idol-0e13132430 · 2027-01-04 CLUB F# KANDA) — 회장 공식 https://clubfsharp.jp/schedule.php?ym=2027-01
+    #    「04 mon 神田F#2027初商い千円祭り ACT HUSH HUSH idoress 幾星霜を彷徨った君と希望を翳して。 Rociena URAなかC OPEN 18:30 START 18:50」.
+    "portal-idol-0e13132430": {
+        "time": "OPEN 18:30 / START 18:50",
+        "timeJa": "OPEN 18:30 / START 18:50",
+        "openTime": "18:30",
+        "startTime": "18:50",
+        "timeText": "OPEN 18:30 / START 18:50",
+    },
+    # ⑧ V.I.P - vol.46 - (portal-idol-6e62cd79d4 · 2027-01-04 新宿ReNY) — 회장 공식 https://ruido.org/reny/2027/1/jan/4.html
+    #    「1/4(月) V.I.P - vol.46 - ACT AXXX1S／BLACK IRIS／GENTLE GUM／POP HOPPER／しょたてゃん／V NEXT ［OPEN / START］ 17:30 / 18:00」.
+    "portal-idol-6e62cd79d4": {
+        "time": "OPEN 17:30 / START 18:00",
+        "timeJa": "OPEN 17:30 / START 18:00",
+        "openTime": "17:30",
+        "startTime": "18:00",
+        "timeText": "OPEN 17:30 / START 18:00",
+    },
+    # ⑨ NEW YEAR, MORE Jäger! (auto-clubdrop-58566 · 2027-01-04 アメリカ村 DROP) — 자동 수집이 잡은 옛 표기 OPEN 17:30 / START 18:00 은
+    #    공식 DROP 상세 https://www.clubdrop.jp/schedule/detail/58566 「[OPEN/START] 16:30/17:00」 · TicketDive https://ticketdive.com/event/newyeardrop2027
+    #    「開場時刻 16:30 / 開演時刻 17:00 ※当初の予定よりOP/Stが30min早くなりました」 로 30분 앞당겨진 공식값으로 맞춘다.
+    "auto-clubdrop-58566": {
+        "time": "OPEN 16:30 / START 17:00",
+        "timeJa": "OPEN 16:30 / START 17:00",
+        "openTime": "16:30",
+        "startTime": "17:00",
+        "timeText": "OPEN 16:30 / START 17:00",
+    },
+    # 2027-01-01 16:55 JST 세나님 팀원 확인 후속(1/2) — 공식 원문 재대조 후 4건 보강.
+    # A. 「アイドル放課後プロジェクト」中野坂上☆新春ライブ絵巻編 (portal-tige-3a4d3b250d · TIGET 550778 · 1/2 S.U.B TOKYO) — 4장 중복을 이 TIGET 카드 1장으로 통합.
+    #    TIGET https://tiget.net/events/550778 「2027年01月02日(土) 開場12:30 開演13:00予定」 · 出演 RURU:MERRY 포함.
+    #    RURU:MERRY 공식 TimeTree https://timetr.ee/p/guratama1/3107431212911323360 「開場12：30 開演13：00 ┈ RURU:MERRY 🎤18:05-18:35 📸18:45-19:45」
+    #    → 공연·촬영회가 19:45 까지 이어지므로 CLOSE 19:45 (기본 +120분 15:00 종료 표시를 고침).
+    "portal-tige-3a4d3b250d": {
+        "time": "OPEN 12:30 / START 13:00 / CLOSE 19:45",
+        "timeJa": "OPEN 12:30 / START 13:00 / CLOSE 19:45",
+        "openTime": "12:30",
+        "startTime": "13:00",
+        "endTime": "19:45",
+        "timeText": "OPEN 12:30 / START 13:00 / CLOSE 19:45",
+    },
+    # B. アルテミスの翼 リリイベ (portal-idol-ee898873d9 · 1/2 ヴィレッジヴァンガード 渋谷本店) — 시간 있는 카드가 정본, 빈 시간 중복(portal-idol-54335966b3)은 중복 제거 목록으로.
+    #    アルテミス 공식 TimeTree https://timetr.ee/p/artemis_official/3127568573977332847 「15:40 開場 🎤16:00~16:20 📸16:30~17:30」 → OPEN 15:40 / START 16:00 (idol_live 'START 16:00' 보강).
+    "portal-idol-ee898873d9": {
+        "time": "OPEN 15:40 / START 16:00",
+        "timeJa": "OPEN 15:40 / START 16:00",
+        "openTime": "15:40",
+        "startTime": "16:00",
+        "timeText": "OPEN 15:40 / START 16:00",
+    },
+    # C. ROOKEY♡ROOKEYS 체험 라이브 (portal-tick-14ed196285 · TicketDive https://ticketdive.com/event/taikenruki0102) — 제목 오타 연도 수정.
+    #    TicketDive 페이지 제목이 「2026/1/2(土) 「体験版！ROOKEY♡ROOKEYS」」 로 2026 년 오타, 같은 페이지 公演日時 2027/1/2(土) 開場時刻 11:00 / 開演時刻 11:30 · 本文 OPEN11:00/START11:30
+    #    → 표시 제목을 2027/1/2(土) 로 고친다(시각은 이미 11:00/11:30 정확).
+    "portal-tick-14ed196285": {
+        "artist": "2027/1/2(土) 「体験版！ROOKEY♡ROOKEYS」",
+    },
+    # D. そうだ！SeedSと一緒に初詣に行こう！ (portal-tige-73f4537e58 · TIGET 551232 · 1/2 東郷神社) — 일반 라이브가 아닌 팬 이벤트(初詣・参拝+おみくじ+参拝後特典会 · 参加無料).
+    #    TIGET https://tiget.net/events/551232 本文 「時間：13:00 場所：JR原宿駅竹下通り口改札前 集合 参加費：無料 【内容】SeedSと一緒に神社の列に並び参拝をしておみくじを引くだけのイベントです！参拝後は特典会を実施します！」
+    #    → '開場13:00/開演13:00' 대신 '집합 13:00 (JR하라주쿠역 다케시타구치 개찰구 앞)' 로 표기(시각 13:00 기준은 동일).
+    "portal-tige-73f4537e58": {
+        "time": "집합 13:00 (JR하라주쿠역 다케시타구치 개찰구 앞) · 새해 참배+특전회",
+        "timeJa": "集合 13:00（JR原宿駅竹下通り口改札前） · 初詣・参拝＋特典会",
+        "openTime": "",
+        "startTime": "13:00",
+        "timeText": "MEET 13:00 / JR Harajuku Sta. Takeshita-guchi",
+    },
 }
 
 

@@ -135,7 +135,7 @@ class Round32TokyoBatch2Tests(unittest.TestCase):
         self.assertEqual(self.mp["coveragePct"], round(len(covered) / len(idol_teams) * 100, 2))
         self.assertEqual(self.mp["coveredIdolTeams"] + self.mp["totalEmpty"], self.mp["totalIdolTeams"])
         self.assertGreaterEqual(self.mp["coveragePct"], 96.1)
-        self.assertEqual(self.mp["totalEmpty"], 139)
+        self.assertEqual(self.mp["totalEmpty"], 138)
         self.assertEqual(self.mp["holdKidsCount"], 2)
 
     def test_artist_teams_have_no_photo(self):

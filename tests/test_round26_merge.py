@@ -403,10 +403,10 @@ class Round26ProtectionTests(unittest.TestCase):
         # TikTok 2,885 / 82.98% 회귀 0 — 멤버 SNS 집계는 라운드26 에서 무변경.
         sns = json.loads((ROOT / "data" / "idol_member_sns.json").read_text(encoding="utf-8"))
         rep = json.loads((ROOT / "data" / "member_sns_totals_report.json").read_text(encoding="utf-8"))
-        self.assertEqual(rep["counts"]["members"], 6944)
+        self.assertEqual(rep["counts"]["members"], 6943)
         self.assertEqual(rep["counts"]["tiktok"], 2878)
         self.assertEqual(rep["counts"]["instagram"], 2956)
-        self.assertEqual(len(sns["members"]), 6944)
+        self.assertEqual(len(sns["members"]), 6943)
         tt = sum(1 for m in sns["members"] if m.get("tiktok") is not None)
         self.assertEqual(tt, 2878)
         # X+IG 멤버 중 TikTok 까지 보유 비율 = X+IG+TT / (X+IG + X+IG+TT) = 2,461 / 2,967 = 82.98%
@@ -469,14 +469,14 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         # 라운드26 memberProfiles +3 (myojou·fishbowl·ゆあどーる) → 8,107 → 8,110
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8077)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6944)
+        self.assertEqual(self.mf["counts"]["members"], 6943)
         self.assertEqual(self.mf["counts"]["teams"], 1385)
-        self.assertEqual(self.mf["counts"]["collected"], 7045)
+        self.assertEqual(self.mf["counts"]["collected"], 7044)
         self.assertEqual(self.mf["counts"]["partialTeams"], 156)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1229)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8077.0, 4), places=4)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7044 / 8076.0, 4), places=4)
         by = {t["name"]: t for t in self.mf["teams"]}
         for nm, mc, counted in (("myojou", 6, 5), ("fishbowl", 7, 6), ("ゆあどーる", 5, 4)):
             t = by[nm]
