@@ -31,7 +31,7 @@ import sync_idol_stay as idol  # noqa: E402
 
 TEAM = "おちゃメンタル☆パーティー"
 MEMBERS = ["山川さくら", "遠山澪香", "日向めい", "藤宮ゆな", "青羽こすず", "椎名みく"]
-MEMBERS_KO = ["야마카와사쿠라", "토야마미오카", "휴우가메이", "후지미야유나", "아오바코스즈", "시이나미쿠"]
+MEMBERS_KO = ["야마카와사쿠라", "토야마미오카", "히나타메이", "후지미야유나", "아오바코스즈", "시이나미쿠"]  # 日向めい MEI HINATA(cdc-production) → 히나타메이
 BIO_JA = "おちゃメンタル☆パーティーは大阪府を拠点に活動するアイドルグループ。ひとことで言うと「楽しいハイテンション元気」。現在6人で活動中。"
 
 
@@ -77,7 +77,9 @@ class Ochame6FixTests(unittest.TestCase):
             self.assertNotIn("아마노모모", row.get("membersKo") or [])
         ft = team_row(self.followers_doc["teams"])
         self.assertEqual(ft.get("memberCount"), 6)
-        self.assertTrue(ft.get("partial"))  # X 실측 5명(신멤버 椎名みく 미실측) → 정직하게 partial 유지
+        # 2027-01-01 椎名みく X 공개 실측(383 · fxtwitter) 반영 → countedMembers 5→6 · partial True→False
+        self.assertEqual(ft.get("countedMembers"), 6)
+        self.assertFalse(ft.get("partial"))
 
     # 3. 椎名みく 신멤버 추가 (공식 사진·SNS·nameKo)
     def test_3_shiina_miku_added_official(self):
@@ -114,6 +116,10 @@ class Ochame6FixTests(unittest.TestCase):
         # 생성 파이프라인(idol_ja_ko) 도 같은 표기
         self.assertEqual(idol_ja_ko.ja_to_ko("遠山澪香"), "토야마미오카")
         self.assertEqual(idol_ja_ko.ja_to_ko("椎名みく"), "시이나미쿠")
+        # 日向めい MEI HINATA(cdc-production.com/op.html) → 히나타메이 (기존 기계 음독 '휴우가메이' 교정)
+        self.assertEqual(idol_ja_ko.ja_to_ko("日向めい"), "히나타메이")
+        for rel in ("data/idol_team_profiles.json", "data/idol_teams.json", "data/idol_member_followers.json"):
+            self.assertNotIn("휴우가메이", (ROOT / rel).read_text(encoding="utf-8"), rel)
         self.assertEqual(idol_ja_ko.ja_to_ko("甘野もも"), "아마노모모")
         # 잘못된 음역이 데이터 어디에도 남지 않는다
         for rel in ("data/idol_team_profiles.json", "data/idol_teams.json", "data/idol_member_followers.json"):

@@ -155,6 +155,6 @@ test('팀 모달(KO): 멤버 이름 한국어 표기 — 토야마미오카 · �
   await settle();
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   const names = byClass(overlay, 'tc-mp-name').map((n) => n.textContent);
-  assert.deepEqual(names, ['야마카와사쿠라', '토야마미오카', '휴우가메이', '후지미야유나', '아오바코스즈', '시이나미쿠']);
+  assert.deepEqual(names, ['야마카와사쿠라', '토야마미오카', '히나타메이', '후지미야유나', '아오바코스즈', '시이나미쿠']);
   assert.ok(!names.includes('토야마미오카오리'));
 });

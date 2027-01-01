@@ -29,10 +29,10 @@ class TikTokStatsV2Batch2Tests(unittest.TestCase):
 
     def test_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["tiktok"], 2879)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
+        self.assertEqual(c["tiktok"], 2880)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
         # 2026-12-31 IG 미수집 발굴 배치(+68) 반영 후 배지 (TikTok 3차 104명 반영)
-        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 425})
-        self.assertEqual(c["uncollected"]["tiktok"], 6944 - 2879)
+        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
+        self.assertEqual(c["uncollected"]["tiktok"], 6945 - 2880)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"], __import__("hashlib").sha256((ROOT / "data/idol_member_sns.json").read_bytes()).hexdigest())

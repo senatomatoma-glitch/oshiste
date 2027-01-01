@@ -338,14 +338,14 @@ class Round22CoverageTests(unittest.TestCase):
         self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6944)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["members"], 6945)  # 2026-12-31 보호 팀·멤버 30명 제외
         self.assertEqual(self.mf["counts"]["teams"], 1386)  # 2026-12-31 보호 5팀 제외
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 156)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1230)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
+        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
                                                  "teamsMajor": 59, "teamsUnderground": 1327})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])

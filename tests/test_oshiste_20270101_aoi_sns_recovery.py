@@ -100,12 +100,12 @@ class AoiSnsRecoveryTests(unittest.TestCase):
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 6944)
+        self.assertEqual(c["members"], 6945)
         self.assertEqual(c["teams"], 1386)
-        self.assertEqual(c["collected"], 7045)
-        self.assertEqual(c["fullTeams"], 1230)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6944)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8075.0, 4), places=4)
+        self.assertEqual(c["collected"], 7046)
+        self.assertEqual(c["fullTeams"], 1231)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6945)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4), places=4)
         self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1327)
         self.assertIn("2027-01-01", self.mf["availableSnapshots"])
         snap = _load("data/follower_snapshots/2027-01-01.json")
@@ -129,19 +129,19 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(rec["instagramUrl"], "https://www.instagram.com/aoi_oix2/")
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@aoi_15candy")
         # rank 재매핑 = followers rank 순 · 빈틈없음
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6945)))
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6946)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (6944, 6944, 2957, 2879))
-        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 425})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (6945, 6945, 2957, 2880))
+        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
 
     def test_member_sns_report_sha(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 6944)
+        self.assertEqual(self.ms_rep["counts"]["members"], 6945)
 
     # ---------- ④ SNS 합계 랭킹 복구 ----------
     def test_sns_totals_row_recovered(self):

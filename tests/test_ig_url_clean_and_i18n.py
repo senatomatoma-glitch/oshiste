@@ -176,7 +176,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3168)
+        self.assertEqual(len(rows), 3169)
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +187,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3168)
+        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3169)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):
@@ -290,8 +290,8 @@ class KpiNoRegressionTests(unittest.TestCase):
 
     def test_tiktok_2878_82_95(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 2879)
-        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2879)
+        self.assertEqual(ms["counts"]["tiktok"], 2880)
+        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 2880)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
         self.assertEqual(len(xig), 2957)
