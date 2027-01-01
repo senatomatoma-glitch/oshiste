@@ -175,7 +175,10 @@ class WithdrawnMembersCleanupTests(unittest.TestCase):
         tot = _load("data/idol_sns_totals.json")
         by = {t["name"]: t for t in tot["teams"]}
         self.assertEqual(by["Red Radiance"]["x"], 21396)
-        self.assertEqual(by["Red Radiance"]["total"], 21396 + 26400 + 1338 + 2148437)
+        # 합계 = 수집 플랫폼 합. TikTok 실측값은 자동 계측(oshiste_sns_measure · 6시간 주기)으로 갱신되므로
+        # 고정 숫자 대신 합계 일치·변동 없는 X 값을 본다(2027-01-01 실측 2148437→2148228 로 하드코딩이 깨짐).
+        rr = by["Red Radiance"]
+        self.assertEqual(rr["total"], rr["x"] + rr["youtube"] + rr["instagram"] + rr["tiktok"])
         self.assertEqual(by["Cocotte"]["x"], 20588)
         self.assertEqual(by["ハルカエコー"]["x"], 16562)
         self.assertEqual(by["向日葵プリンセス"]["x"], 4181)
