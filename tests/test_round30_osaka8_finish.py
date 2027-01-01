@@ -30,7 +30,7 @@ def _load(rel):
 ARTIST = ("ぷかり", "みりあ", "ReNa")
 ALIAS = {"矢井田美晴": "alpha⁂Lux"}
 # 2027-01-01 16시 포털 재수집(idolgenba 1072건)으로 새로 들어온 오사카 빈 팀 3(프로필 미확인 — 후속 배치 대상 · 보호/보류 유지).
-HOLDS = ("Me:voyage", "みう", "みちゆ", "りのん", "カナちゃん🍑", "めるきゅん")
+HOLDS = ("Me:voyage", "みう", "みちゆ", "りのん", "カナちゃん🍑")
 # 2027-01-01 후속: 七瀬美澪(SAKURA entertainment 공식 프로필·X) · 花園ひまり(lit.link 허브) 최소 프로필 신설 → 보류에서 제외.
 REGION_FILES = (
     "idol_events_auto.json", "idol_portal_events.json", "idol_events.json", "idol_events_user.json",
@@ -145,7 +145,7 @@ class Round30Osaka8Tests(unittest.TestCase):
         # 2027-01-01 지역(base) 보강 — 별칭 행도 정본 프로필의 base/baseKo 를 상속하면서(base 우선 규칙 그대로)
         # 오사카 분모가 466 → 436 으로 바뀌었다(오사카 공연 별칭 39행이 정본 base(도쿄 등)로 이동 · 9행 유입).
         # 보호/미확인 6팀 외 빈 팀 0 — 실질 비율은 100% 유지.
-        self.assertEqual(round(len(covered) / len(osaka) * 100, 2), 98.65)
+        self.assertEqual(round(len(covered) / len(osaka) * 100, 2), 98.87)
         # 보호/미확인 5팀을 분모에서 뺀 실질 비율 = 100%
         self.assertEqual(len(covered), len(osaka) - len(HOLDS))
         self.assertEqual(round(len(covered) / (len(osaka) - len(HOLDS)) * 100, 2), 100.0)

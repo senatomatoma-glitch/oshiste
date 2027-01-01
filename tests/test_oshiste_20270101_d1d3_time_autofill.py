@@ -224,6 +224,7 @@ DROPPED_DUPLICATES = (
 )
 DROPPED_NON_ADMISSION = "portal-tige-a252ec5abb"
 UNCONFIRMED = ("portal-idol-fc24155b77", "portal-idol-5e6f21303a", "portal-idol-9e49b9b5a1")
+NEW_UNCONFIRMED_20270102 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692", "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692",
                      "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 

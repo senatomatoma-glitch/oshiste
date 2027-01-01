@@ -661,8 +661,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # (2026-12-30 5c25acec SNS 링크 3차 발굴로 타깃 CSV 에 TikTok +6행 → 901행, 그 6팀은 아직 미수집·랭킹 밖)
         pt = self.report["tiktok"]["pending_targets"]
         # 2026-12-31 #119981 4팀 추가 → 타깃 902행 · 수집 899팀 (보호 3팀은 타깃에서 빠져 있으나 수집 스냅샷에는 남음)
-        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (1074, 974))  # 2027-01-01 new_sns_scan + 솔로 복구 TT 14팀
-        self.assertEqual(pt["not_yet_collected"], 103)  # 2027-01-01 솔로 실측 14 반영 후 117→103
+        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (1076, 974))  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 신규 2팀
+        self.assertEqual(pt["not_yet_collected"], 105)  # 2027-01-02 새벽 빈 팀 배치 +2 → 1076/974/105
         self.assertEqual(pt["in_ranking"], [])
         # 대신 값이 비어 있는 팀(not_found·정제 제외)은 0 이 아니라 미수집
         for name in ("W.ダブルヴィー", "チルミチル", "ハウツー世界征服"):
@@ -859,7 +859,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(corr["チルミチル"]["status"], "not_found")
         self.assertIsNone(corr["チルミチル"]["new_followers"])
         pt = tt["pending_targets"]
-        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (1074, 974, 103))  # 2027-01-01 솔로 실측 14 반영
+        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (1076, 974, 105))  # 2027-01-02 새벽 빈 팀 배치 +2
         # reason 별 합 = 전체 항목 수(빠진 항목 없음)
         self.assertEqual(sum(yc.values()) + yt["valid_teams"], yt["total_items"])
         self.assertEqual(sum(ic.values()) + ig["valid_teams"], ig["total_items"])
@@ -913,7 +913,7 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
             self.assertNotIn(old, csv_text, old)
         # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
         # 2026-12-31 미성년·주니어 보호 팀(SUGAR MINE·まあちゃん8歳·ハイシーユース) 제외(−3) = 898행
-        self.assertEqual(len(self.targets), 1074)  # 2027-01-01 new_sns_scan 검수·병합 TikTok 158건 반영 → 916→1074행
+        self.assertEqual(len(self.targets), 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 신규 2팀 → 1076행
 
 
 class SnsRankingPageTests(unittest.TestCase):

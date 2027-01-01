@@ -974,6 +974,21 @@ TEAM_ALIASES.update({
     "かすみ草とステラ２期生": "かすみ草とステラ",
     "かすみ草とステラ３期生": "かすみ草とステラ",
 })
+# 2027-01-02 새벽 빈 팀 배치 — 별칭 6건(공개 공식 출연·공식 프로필 대조). 정본 프로필은 data/idol_team_profiles.json.
+#  · かすみ草とステラ ← かすみ草とステラ(4期生): 공식 X @Kastella_OFC 2026-12 「4期生単独公演開催決定「かすみ草とステラ 2027!!! 4期生単独公演」1月17日 SHIBUYA RING」 https://x.com/Kastella_OFC/status/2138628745741373594 · 2026-05-13 「かすみ草とステラ4期生 個人アー写公開！ 花井詩」 https://x.com/Kastella_OFC/status/2054553015374487571 · TicketDive https://ticketdive.com/event/Kastella_4th_0117 「かすみ草とステラ 2027!!! ４期生単独公演」(2027-01-17 SHIBUYA RING) 出演 かすみ草とステラ4期生 · TicketDive https://ticketdive.com/event/idol_infinity_premium_vol20 라인업 「かすみ草とステラ(4期生)」 · 기존 별칭 かすみ草とステラ２期生·３期生과 같은 기수별 단독공연 명의.
+#  · らぶしっく ← えつや: 공식 X @Lovesick_info 프로필 멤버 '#さくら #うと #ゆそん #たいよう #えつや #りょう #さつき #たろ' · 공식 사이트 https://lovesick-official.com/profile/etsuya/ 「えつや 担当カラー 白 誕生日 3月2日」 (© RINDO Entertainment) · X @etsuya_lvsk 프로필 '白色 サブ@etsuyasabu' · LivePocket https://livepocket.jp/e/nextstage20270119 「NEXT STAGE Vol. 3」 (2027-01-19 WWW X · 販売元 RINDO Entertainment) 出演 えつや.
+#  · ワンダーウィード天 ← 藤波ななみ(海堂七音): 공식 X @wonder__weed 新個人ビジュアル 「藤波ななみ メンバーカラー：パープル 誕生日：8/8 X：@nanami_fujinami」 https://x.com/wonder__weed/status/2133495829210280073 · X @nanami_fujinami 프로필 '藤波 ななみ【ワンダーウィード天】 @wonder__weed パープル担当' · X @nanane_kaido 「生誕祭&卒業ライブ…海堂七音でした」 (2026-08-15) — 海堂七音 → 藤波 ななみ 명의 변경 · 2027-01-09 上野恩賜公園野外ステージ「rock field ULTRA LIVE in 上野」 라인업 藤波ななみ(海堂七音).
+#  · SUPER☆GiRLS ← 門林有羽: SUPER☆GiRLS 공식 사이트 PROFILE https://supergirls.jp/profile/detail.php?id=1001910 「門林有羽 (かどばやしゆう) 生年月日 1998年10月28日 出身地 大阪府 · 超絶カラー アクア・ブルー」 · X @SG4_YUU 프로필 '門林 有羽(スパガ) スパガ(@SUPERGiRLS_AMG)水色 大阪府出身' · ja.wikipedia 門林有羽 · 2027-01-12 パームス秋葉原店『楽遊アイドルフェス～新年SP～』 라인업 門林有羽.
+#  · けっぱって東北 ← 福島ゆか: 공식 X @wearefromTohoku 프로필 '#けっぱって東北 #福島ゆか@veryuka(福島)#小日向あおい@aoikopinata(宮城)#志田結華@shidadabe(岩手)#山本奏羽@kanau__yamamoto(山形)' · X @veryuka 「福島ゆか けっぱって東北 … 福島県出身 … けっぱって東北の赤べこレッド」 · 공식 사이트 https://www.kpt-tohoku.com/ 「けっぱって東北 4名」 · 2027-01-12 パームス秋葉原店『楽遊アイドルフェス～新年SP～』 라인업 福島ゆか·けっぱって東北.
+#  · iCO ← 吉國唯: 공식 X @icoico_official 프로필 'iCO(イコ) member:吉國 唯(@yoshikas000) ヒロチカ(@AaaHirochika)' https://x.com/icoico_official · ja.wikipedia「iCO (音楽ユニット)」'吉國唯（ボーカル・ギター）とヒロチカ（ドラム）による音楽ユニット' https://ja.wikipedia.org/wiki/ICO_(音楽ユニット) · 공식 팬클럽 PROFILE https://ico-music.fanpla.jp/news/2/ · X @yoshikas000 'イコで曲作って歌います(@icoico_official)' · Instagram @yoshiko_ico 'iCOというバンドで曲を作って歌ってます' · 2027-01-25 渋谷Star Lounge「iCO FC ONLY EVENT」· 2027-02-12 心斎橋Music Club JANUS · 2027-03-23 恵比寿LIQUIDROOM「iCO ONE-MAN TOUR 2027」라인업 iCO / 吉國唯 / ヒロチカ (Eventernote 504948·495166·493689) — 기존 별칭 ヒロチカ와 같은 유닛 멤버.
+TEAM_ALIASES.update({
+    "かすみ草とステラ(4期生)": "かすみ草とステラ",
+    "えつや": "らぶしっく",
+    "藤波ななみ(海堂七音)": "ワンダーウィード天",
+    "門林有羽": "SUPER☆GiRLS",
+    "福島ゆか": "けっぱって東北",
+    "吉國唯": "iCO",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -7146,6 +7161,25 @@ ROUND33B_MUSIC_UNIT_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_MUSIC_UNIT_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_MUSIC_UNIT_ARTIST})
+# 2027-01-02 새벽 빈 팀 배치 — 공개 공식·음악 미디어 근거로 비아이돌 확인 → artist 5팀(전원 blank · 랭킹 팀·멤버명 겹침 0 · 분모만 −5).
+#  · ROUND34_COMEDIAN_ARTIST (1): 2027-01-02 새벽 빈 팀 배치 — お笑い芸人(コメディアン) 확인 → artist. · 株式会社グレープカンパニー 공식 프로필 https://grapecom.jp/talent_writer/tomidokoro/ 「トミドコロ TOMIDOKORO 出身地 千葉県松戸市 生年月日 1982年5月9日」 · ja.wikipedia トミドコロ (お笑い芸人) · X @daitomidokoro · 2027-01-12『楽遊アイドルフェス～新年SP～』ゲスト 출연.
+ROUND34_COMEDIAN_ARTIST = (
+    "トミドコロ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_COMEDIAN_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_COMEDIAN_ARTIST})
+#  · ROUND34_MUSIC_UNIT_ARTIST (1): 2027-01-02 새벽 빈 팀 배치 — 싱어송라이터 듀오(음악 유닛) 확인 → artist. · Eggs 공식 아티스트 페이지 https://eggs.mu/artist/yumegamirenai 「夢がみれない 東京都 ポップ / オルタナティブ … 東京発 シンガーソングライター二人組の新星音楽ユニット」 · idolgenba https://idolgenba.com/events/cf5fb234-4c63-4009-8012-8cc9217b03b8 「music shed sound x JUNCTION!! -for girls-」(2027-01-04 東中野music shed YES!) 라인업 mimiYu / 美翔 / 夢がみれない.
+ROUND34_MUSIC_UNIT_ARTIST = (
+    "夢がみれない",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_MUSIC_UNIT_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_MUSIC_UNIT_ARTIST})
+#  · ROUND34_SINGER_ARTIST (3): 2027-01-02 새벽 빈 팀 배치 — 싱어/アーティスト 확인 → artist. · 藤沢夕夏: TuneCore Japan https://www.tunecore.co.jp/artists/yuuna.fujisawa 「藤沢夕夏 レースクイーンやモデル、タレント、司会業を経て音楽活動をスタート」 · X @yuunahime 「夕夏でユウナ 広島観光大使 … 元レースクイーン」 · Apple Music 아티스트 페이지 https://music.apple.com/jp/artist/藤沢夕夏/1469854519 · Instagram @yuuna_fujisawa · 2027-01-14 尼崎Scope「TOKYO KANSAI CONNECTION Vol.22」라인업 かすみん / 藤沢夕夏 (idolgenba e3831e3a). · 美翔: X @narumika0819 프로필 「美翔(旧NARUMI) 美翔(みか) シンガー。シンガーソングライター。ゴスペル。」 https://x.com/narumika0819 · 「美翔 LIVE Schedule 1/4(月) 東中野 music shed YES!!」 https://x.com/narumika0819/status/2138489864165396944 (idolgenba 동일 공연 라인업 美翔). · SILVER GIN-G: X 輪入道「千葉県香取市小見川のアーティスト SILVER GIN-Gさんと製作した楽曲、MVが公開されました」 https://x.com/rap_wanyu/status/2103153493133672644 · Instagram 村上 銀士 @gin_silver925 「『SILVER GIN-G』」 https://www.instagram.com/gin_silver925/ · YouTube「SILVER GIN-G - HERO feat.輪入道」 · 2027-01-11 WALLOP STUDIO「芸人響の宣伝しまSHOWROOM＆Wallop放送局１月」출연(TIGET 550687).
+ROUND34_SINGER_ARTIST = (
+    "美翔", "SILVER GIN-G", "藤沢夕夏",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_SINGER_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND34_SINGER_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"

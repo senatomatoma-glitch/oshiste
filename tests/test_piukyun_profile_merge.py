@@ -181,11 +181,11 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         # 2026-12-31 라운드28 병합 뒤 + 아이미 delta2 9팀 → aimi 817 · miyu_instagram 968.
-        self.assertEqual(self.summary["totalTeams"], 2599)
-        self.assertEqual(self.summary["canonicalTeams"], 2541)  # 2027-01-01 new_sns_scan 후속 최소 프로필 2팀(七瀬美澪·花園ひまり) → 2539→2541
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 859)  # 2027-01-01 new_sns_scan 반영 + 최소 프로필 2팀(YouTube 없음) → 859
-        self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1102)  # 2027-01-01 new_sns_scan IG 126건 병합 → 1102
-        self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1074)  # 2027-01-01 new_sns_scan TikTok 158건 병합 → 1074
+        self.assertEqual(self.summary["totalTeams"], 2623)
+        self.assertEqual(self.summary["canonicalTeams"], 2565)  # 2027-01-02 새벽 빈 팀 배치 +24 → 2565
+        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
+        self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
+        self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
         self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3172)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
@@ -212,7 +212,7 @@ class PiukyunProfileTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         # 2026-12-31 22:29 자동싱크로 신규 idol 팀 11개 추가(3,530→3,541) → 커버 3,439 = 97.12% · 빈 idol 102 · 팀 5,097 · 프로필 2,541.
-        self.assertEqual(len(self.prof_doc["teams"]), 2599)
+        self.assertEqual(len(self.prof_doc["teams"]), 2623)
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 팀 5,324 · 커버 3,449 = 91.36% · 빈 idol 326.
         # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — missing_profiles 계약 데이터와 정합성으로 확인한다.
         mp = json.loads((ROOT / "data" / "targets" / "missing_profiles.json").read_text(encoding="utf-8"))
