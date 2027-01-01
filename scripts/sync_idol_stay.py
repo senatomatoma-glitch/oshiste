@@ -7999,6 +7999,12 @@ def build_teams_doc(events: list, profiles: dict, now: datetime.datetime, prev_t
                 row["hidePhotosAndMemberX"] = True
             if isinstance(prof.get("privacyNotice"), dict) and prof.get("privacyNotice"):
                 row["privacyNotice"] = dict(prof["privacyNotice"])
+            # 활동 거점(base·baseKo)도 정본 속성이라 별칭 행에 복사한다(2027-01-01 지역별 프로필 커버리지 —
+            # 별칭 행이 정본의 base 를 못 받아 미분류로 남던 문제). 정본에 없으면 비운다.
+            if prof.get("base"):
+                row["base"] = prof["base"]
+            if prof.get("baseKo"):
+                row["baseKo"] = prof["baseKo"]
             if has_ja(name):
                 row["nameKo"] = ja_to_ko(name)
             teams.append(row)
