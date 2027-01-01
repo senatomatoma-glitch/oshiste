@@ -337,7 +337,7 @@
   "dropped_owarai_venue": 1,
   "dropped_non_idol_venue": 2,
   "dropped_excluded_team": 3,
-  "dropped_duplicate": 4,
+  "dropped_duplicate": 6,
   "dropped_non_admission": 6,
   "status": "cached",
   "cleaned_placeholder": 3,
@@ -350,18 +350,17 @@
   ],
   "manual_added": 2,
   "manual_patched": 0,
-  "age_hours": 11.3,
-  "events_now": 2755,
+  "age_hours": 12.0,
+  "events_now": 2757,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 918,
+   "records": 1091,
    "kept": 918,
-   "fetchedAt": "2027-01-01T14:16:15+09:00",
-   "td_added": 14,
-   "td_patched": 2,
-   "td_expanded": 0
+   "status": "collected",
+   "td_added": 15,
+   "td_patched": 3,
+   "td_expanded": 1
   }
  },
  "events": [
@@ -1203,69 +1202,6 @@
    ]
   },
   {
-   "id": "portal-idol-ee96c8e0f1",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/197df877-f33d-4f68-931c-70ad6ae93b38",
-   "artist": "上月せれな NEW YEAR LIVE 2027",
-   "tour": "출처: 아이돌 현장",
-   "venue": "渋谷duo MUSIC EXCHANGE",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "dateLabel": "2027.1.1(금)",
-   "time": "START 13:30",
-   "openTime": "",
-   "startTime": "13:30",
-   "timeText": "START 13:30",
-   "lineup": [
-    "上月せれな",
-    "新田恵海"
-   ],
-   "price": "¥333〜 / D代600円",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-02",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "上月せれな new year live 2027 渋谷duo music exchange 上月せれな 新田恵海",
-   "tourJa": "出典：アイドル現場",
-   "ticketLinks": [
-    {
-     "label": "LivePocket",
-     "url": "https://livepocket.jp/e/serechu20270101"
-    }
-   ],
-   "station": "渋谷",
-   "eventType": "対バン",
-   "ticketSales": [
-    {
-     "labelJa": "先着販売受付",
-     "labelKo": "선착 판매 접수",
-     "kind": "first",
-     "start": "2026-11-21T12:00+09:00",
-     "end": "2027-01-01T16:30+09:00",
-     "status": ""
-    }
-   ],
-   "saleEnd": "2027-01-01T16:30+09:00",
-   "walkIn": "unknown",
-   "alsoFrom": [
-    "livepocket",
-    "idolwatch"
-   ]
-  },
-  {
    "id": "portal-idol-f4560e74e9",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -1412,6 +1348,98 @@
    "alsoFrom": [
     "idol_live",
     "idolwatch"
+   ]
+  },
+  {
+   "id": "portal-tick-a0b5236f4f",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/rising2027",
+   "artist": "RISING 2027",
+   "tour": "출처: TicketDive",
+   "venue": "心斎橋SHOVEL",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 01:45 / START 02:00",
+   "openTime": "01:45",
+   "startTime": "02:00",
+   "timeText": "OPEN 01:45 / START 02:00",
+   "lineup": [
+    "ボクセカ",
+    "CRYZ"
+   ],
+   "price": "¥2,027",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Chuo-Ward--Osaka--Japan",
+   "search": "rising 2027 心斎橋shovel ボクセカ cryz",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/rising2027"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
+   "id": "portal-tick-dd9eadd38e",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/hatsuhinode",
+   "artist": "HATSUHINODE",
+   "tour": "출처: TicketDive",
+   "venue": "O-nest",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 02:15 / START 02:30",
+   "openTime": "02:15",
+   "startTime": "02:30",
+   "timeText": "OPEN 02:15 / START 02:30",
+   "lineup": [
+    "SITUASION"
+   ],
+   "price": "¥2,500",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Tokyo--Japan",
+   "search": "hatsuhinode o-nest situasion",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/hatsuhinode"
+    }
    ]
   },
   {
@@ -27753,6 +27781,58 @@
    ]
   },
   {
+   "id": "portal-tick-fea74a5ef7",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "osaka",
+   "regionLabel": "오사카",
+   "nook": true,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/HIGHHIGHPARTYAkeome2027",
+   "artist": "HIGH！HIGH！PARTY！-あけおめ2027-",
+   "tour": "출처: TicketDive",
+   "venue": "FANJtwice",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "dateLabel": "2027.1.6(수)",
+   "time": "OPEN 18:00 / START 18:30",
+   "openTime": "18:00",
+   "startTime": "18:30",
+   "timeText": "OPEN 18:00 / START 18:30",
+   "lineup": [
+    "HIGH SPY DOLL",
+    "妖狐繚乱",
+    "Squall Line",
+    "colorin'c",
+    "CØCØRIZE",
+    "プラチナリボン"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-06",
+    "checkout": "2027-01-07",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Osaka--Japan",
+   "search": "high！high！party！-あけおめ2027- fanjtwice high spy doll 妖狐繚乱 squall line colorin'c cøcørize プラチナリボン",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/HIGHHIGHPARTYAkeome2027"
+    }
+   ],
+   "alsoFrom": [
+    "ticketdive"
+   ]
+  },
+  {
    "id": "portal-tige-9c3eca44a8",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -42778,12 +42858,13 @@
    "startTime": "16:30",
    "timeText": "OPEN 16:00 / START 16:30",
    "lineup": [
-    "ZIGA",
-    "ぴぅきゅーん",
-    "おやすみセカイ",
-    "にゃんすきっ♡？",
+    "のんちま",
     "LECIEL",
-    "のんちま"
+    "にゃんすきっ♡？",
+    "おやすみセカイ",
+    "ぴぅきゅーん",
+    "ZIGA",
+    "FiDZ"
    ],
    "price": "¥2,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -42796,7 +42877,7 @@
     "adults": 2
    },
    "searchQuery": "Shinjuku--Tokyo--Japan",
-   "search": "のんちまデビューライブ 新宿motion ziga ぴぅきゅーん おやすみセカイ にゃんすきっ♡？ leciel のんちま",
+   "search": "のんちまデビューライブ 新宿motion のんちま leciel にゃんすきっ♡？ おやすみセカイ ぴぅきゅーん ziga fidz",
    "tourJa": "出典：アイドル現場",
    "ticketLinks": [
     {
@@ -144507,5 +144588,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2027-01-01T15:06:37+09:00"
+ "ticketdiveRefreshedAt": "2027-01-01T16:00:28+09:00"
 }

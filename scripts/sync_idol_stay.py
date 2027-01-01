@@ -912,6 +912,15 @@ TEAM_ALIASES.update({
     "黎鮫ワナ": "ジエメイ",
     "根本流風": "アイオケ",
 })
+# 2027-01-01 도쿄 빈 팀 2차 배치 — 별칭 2건(공개 공식 출연 페이지 표기·정본 프로필 대조 확인).
+#  · ヒトノユメ-Hitonoyume- → ヒトノユメ: 공식 lit.link https://lit.link/en/hitonoyume0402 제목 'ヒトノユメ-Hitonoyume-' · 멤버 5명(空音ふさ·彗羅なごみ·立花みか·鈴宮みり·萌結こゆ) 일치 ·
+#    2027-01-02 CHOTTO FES 新春 iDOL LIVE(渋谷ストリームホール) TIGET https://tiget.net/events/550327 라인업 표기 'ヒトノユメ'(idolgenba 표기 'ヒトノユメ-Hitonoyume-' 와 같은 공연) · 정본 프로필 members 일치.
+#  · ダイバーサバイバー日向なつみ → ダイバーサバイバー: TIGET https://tiget.net/events/543365 IDOL Pl@net ちゃんねる NEO #99(2027-01-11 ワロップ放送局) 출연자 표기 '陽向なつみ（ダイバーサバイバー）' ·
+#    정본 프로필 members('陽向なつみ')·memberProfiles(xUrl natsumi_divivor) 일치(2026-12-30 별칭 陽向なつみ → ダイバーサバイバー 의 라인업 표기 변형).
+TEAM_ALIASES.update({
+    "ヒトノユメ-Hitonoyume-": "ヒトノユメ",
+    "ダイバーサバイバー日向なつみ": "ダイバーサバイバー",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6953,6 +6962,64 @@ ROUND31_MUSIC_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND31_MUSIC_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND31_MUSIC_ARTIST})
+# 2027-01-01 도쿄 빈 팀 2차 배치 — 공개 공식 출연·발매 페이지로 비아이돌 확인 → artist 25팀(전원 blank · 랭킹 팀·멤버명 겹침 0 · 분모만 −25).
+#  · ROUND32_GAME_MUSIC_ARTIST (2): 타워레코드渋谷 239380(2027-02-28 「ロマンシング サガ3 デスティニーユナイテッド Original Soundtrack」 발매기념 토크&연주회 — 出演: 伊藤賢治（作曲家）…) ·
+#    SQUARE ENIX 공식 https://www.jp.square-enix.com/music/sem/page/saga_rs3r_ost/ (作曲家·伊藤賢治氏 프로듀스 게임 사운드트랙) → 게임 음악·작곡가 artist.
+#  · ROUND32_METAL_FEST_ARTIST (5): TicketDive https://ticketdive.com/event/EhDinpqBGIJhytcluptR Noisy Music Festival VOL.ACT9 全世代メロディックメタルフェス(2027-03-21 下北沢LIVEHOLIC) —
+#    상세 '全バンド40分ステージ' · 밴드 X @seventhson_jp·@aommetal·@Wolves_jpn·@TEAM_VRAIN · 주최자 X @takehiro0819('たけに変わりました.') → 메탈 밴드 4팀 + 주최자 artist.
+#  · ROUND32_MAIDBAR_VINEYARD_ARTIST (8): LivePocket https://livepocket.jp/e/ue4v_ 「葡萄畑＆ゆうかﾁｬﾝ卒業ライブ〜生まれ変わってもまたメイドになりたい〜」(2027-03-20 大塚MEETS · 販売元 今夜、葡萄畑で) —
+#    공식 숍 https://budoumaid.base.shop/ 'メイドバー 今夜、葡萄畑で' · maidcafe-guide https://maidcafe-guide.com/2026/06/26/maidcafe-guide-konyabudoubatakede-20260605/ 'ゆうかチャン=運営主' ·
+#    같은 라인업 葡萄畑バンド 는 1차 배치 artist 처리 → 메이드바 캐스트 artist(라운드30 Cafe Andante 메이드와 같은 기준). ※ 같은 라인업 'むい'는 랭킹 멤버(きゅんﾀﾋに一生を!? · @ne_mui_mui_)와 동명 → 분모 유지·보류.
+#  · ROUND32_SINGER_ARTIST (3): 我生 — Eggs/GIGGS https://giggs.eggs.mu/artist/z06Rd1hGQpS8bG0krTf2Ug · buppan https://buppan.app/events/evergreen-4-loftheaven-2027-01-14 'J-POPシンガーソングライター' ·
+#    LivePocket 270114 evergreen vol.4(2027-01-14 LOFT HEAVEN, 小林柊矢·荒木一仁과 같은 싱어송라이터 라인). ·
+#    音羽-otoha- — 공식 https://otohaofficial.com/profiles 'シンガーソングライター' · ja.wikipedia · 타워레코드渋谷 238442 리스이벤트(2027-02-11). ·
+#    LOCO — TIGET https://tiget.net/events/542513(2027-01-17 クラブドロシー) '江古田ゆかりのリアルシンガー VS バーチャルシンガー … 出演者全員が現地生歌唱' → 歌い手.
+#  · ROUND32_BAND_ARTIST (2): Have a Nice Day! — ja.wikipedia '日本のロックバンド' · ASOBiZM https://asobizm.co.jp/artists/ · TicketDive DtW2703(2027-03-01 下北沢シャングリラ, RAY GROOVE SET 과 対バン). ·
+#    MAMA. — buppan https://buppan.app/artists/MAMA. 'ヴィジュアル系バンド' · TicketDive world-end-14 ギャロ十七周年祭 2MAN SHOW(2027-03-05 池袋BlackHole).
+#  · ROUND32_ENKA_ARTIST (3): 日本コロムビア「Neoこぶし」https://columbia.jp/artist-info/mochizukiluca/live/95108.html 電脳演歌祭 Vol.01(2027-03-07 吉祥寺SHUFFLE) —
+#    LIVE: 呼魂ひかり(AI演歌歌手) · 望月琉叶(演歌歌手·コロムビア公式) · ENKA GIRLS REVOLUTION / DJs: プロハンバーガー巨匠&サイバー凡人 · 御庭番(DJ) → 3팀 artist.
+#  · ROUND32_COMEDIAN_ARTIST (1): 響 — TIGET https://tiget.net/events/550687 '芸人響の宣伝しまSHOWROOM'(2027-01-11 ワロップ放送局) 'お笑い芸人響と…' → お笑い芸人.
+#  · ROUND32_THEATRE_ARTIST (1): 中西彩乃 — 縁劇ユニット流星レトリック 공식 https://ryuseirhetoric.jimdofree.com/reading-live/ 공연 캐스트(2024·2025) · Eventernote 504344 星レト新年会2027 출연 → 무대·낭독극 배우(1차 배치 舞台 캐스트 artist 와 같은 기준).
+ROUND32_GAME_MUSIC_ARTIST = (
+    "伊藤賢治", "ロマンシング サガ3",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_GAME_MUSIC_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_GAME_MUSIC_ARTIST})
+ROUND32_METAL_FEST_ARTIST = (
+    "Seventh Son", "The Art of Mankind", "The Oath of the Wolves", "VRAIN", "たけに変わりました。（主催者）",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_METAL_FEST_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_METAL_FEST_ARTIST})
+ROUND32_MAIDBAR_VINEYARD_ARTIST = (
+    "ゆうかﾁｬﾝ", "コユキ", "ｷﾞｽｷﾞｽ", "つくし", "ねぎぽぽ", "かのんちゃん", "西嵜", "らこ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_MAIDBAR_VINEYARD_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_MAIDBAR_VINEYARD_ARTIST})
+ROUND32_SINGER_ARTIST = (
+    "我生", "音羽-otoha-", "LOCO",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_SINGER_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_SINGER_ARTIST})
+ROUND32_BAND_ARTIST = (
+    "Have a Nice Day!", "MAMA.",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_BAND_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_BAND_ARTIST})
+ROUND32_ENKA_ARTIST = (
+    "呼魂ひかり", "望月琉叶", "御庭番",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_ENKA_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_ENKA_ARTIST})
+ROUND32_COMEDIAN_ARTIST = (
+    "響",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_COMEDIAN_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_COMEDIAN_ARTIST})
+ROUND32_THEATRE_ARTIST = (
+    "中西彩乃",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_THEATRE_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND32_THEATRE_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
