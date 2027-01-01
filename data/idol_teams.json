@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T14:33:12+09:00",
+ "generatedAt": "2027-01-01T14:54:19+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5326,
@@ -11,10 +11,10 @@
    "null": 5121
   },
   "category": {
-   "underground": 3260,
+   "underground": 3172,
    "major": 465,
-   "artist": 1332,
-   "null": 269
+   "artist": 1419,
+   "null": 270
   },
   "genres": {
    "ロック": 10,
@@ -27,9 +27,9 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3752,
-   "artist": 1509,
-   "character": 65,
+   "idol": 3664,
+   "artist": 1596,
+   "character": 66,
    "celebrity": 0
   },
   "with_genres": 98
@@ -17003,7 +17003,7 @@
     "portal"
    ],
    "eventCount": 12,
-   "evidence": "contacts.csv 정확 매칭(팀명 'ジエメイ' → _norm_name 'ジエメイ') · 2026-12-29 라운드11 별칭 승격: '冬野ななせ' → ジエメイ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
+   "evidence": "contacts.csv 정확 매칭(팀명 'ジエメイ' → _norm_name 'ジエメイ') · 2026-12-29 라운드11 별칭 승격: '冬野ななせ' → ジエメイ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 1건: 黎鮫ワナ → ジエメイ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 2027-01-14 表参道GROUND アイドル歌会2027 新春スペシャル 라인업 표기 '黎鮫ワナ'(idol_portal_events.json · detailUrl https://idolgenba.com/events/901cd7d3-8f63-4806-b0d1-7efc7e582300) · 프로필 members 일치(ジエメイ · 동명 후보 없음).",
    "photo": "assets/teams/jiemeiidol.webp",
    "bioJa": "ジエメイは愛知県を拠点に活動するアイドルグループ。ひとことで言うと「ロック」。現在5人で活動中。",
    "base": "愛知",
@@ -17059,7 +17059,8 @@
     }
    ],
    "aliases": [
-    "冬野ななせ"
+    "冬野ななせ",
+    "黎鮫ワナ"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_jiemei_idol.webp",
@@ -31119,7 +31120,7 @@
     "portal"
    ],
    "eventCount": 9,
-   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
    "photo": "assets/teams/mixveil.webp",
    "bioJa": "MixVeilは東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
    "base": "東京",
@@ -31190,6 +31191,15 @@
      "tiktokUrl": "https://www.tiktok.com/@rin_suzukake",
      "instagramUrl": "https://www.instagram.com/rin_suzukake/"
     }
+   ],
+   "aliases": [
+    "香久耶ゆね",
+    "成瀬ほの",
+    "島津凛々華",
+    "佐野麗奈",
+    "加藤玲菜",
+    "三好麗奈",
+    "涼掛凛"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_mixveilofficial.webp",
@@ -40691,7 +40701,7 @@
     "portal"
    ],
    "eventCount": 8,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
    "photo": "assets/teams/setsunasou2025.webp",
    "bioJa": "セツナソウは2025年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「清楚系青春花」。現在6人で活動中。",
    "base": "東京",
@@ -40754,6 +40764,13 @@
      "xUrl": "https://x.com/rinon_setsuna",
      "tiktokUrl": "https://www.tiktok.com/@rinon_setsuna"
     }
+   ],
+   "aliases": [
+    "相楽栞里",
+    "苑田笑奈",
+    "結季れおな",
+    "音羽ひより",
+    "渋谷とあ"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/08/profile_setsunasou_2025.webp",
@@ -49823,9 +49840,9 @@
   {
    "name": "七木奏音",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -49836,9 +49853,9 @@
   {
    "name": "上野未愛",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -50092,9 +50109,9 @@
   {
    "name": "佐當友莉亜",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -50105,9 +50122,9 @@
   {
    "name": "十味",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -50392,9 +50409,9 @@
   {
    "name": "平田広明",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -50823,9 +50840,9 @@
   {
    "name": "斎藤愛莉",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -50983,7 +51000,10 @@
     "portal"
    ],
    "eventCount": 7,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'アイオケ' → https://idolwatch.jp/group/2932 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 1건: 根本流風 → アイオケ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/499099 舞台『ガールズバンドクライ』(2027-03-21~28 サンシャイン劇場) キャスト '安和すばる役：根本流風（アイオケ）' — 프로필 members 일치(アイオケ).",
+   "aliasOf": "アイオケ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "콤폰류우후우"
   },
   {
@@ -51045,9 +51065,9 @@
   {
    "name": "水野花梨",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -51058,9 +51078,9 @@
   {
    "name": "生田輝",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -51454,9 +51474,9 @@
   {
    "name": "高瀬くるみ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -62005,7 +62025,7 @@
     "portal"
    ],
    "eventCount": 5,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
    "photo": "assets/teams/mascarpiece.webp",
    "bioJa": "Ma’Scar’Pieceは2024年結成、東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
    "base": "東京",
@@ -62063,7 +62083,9 @@
     "山本愛梨",
     "Ma’Scar’Piece from電音部",
     "多々良ゆら",
-    "大森莉緒"
+    "大森莉緒",
+    "甘崎結依梨",
+    "咲間なぎ"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_mascarpiece.webp",
@@ -62241,7 +62263,7 @@
     "portal"
    ],
    "eventCount": 5,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
    "aliasOf": "Ma’Scar’Piece",
    "base": "東京",
    "baseKo": "도쿄",
@@ -83338,7 +83360,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 3건: 石山莉々奈·那月仁美·桜色ここ → ATLEPY(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TIGET https://tiget.net/events/550441 【GGぱーちぃ～新年会特別編～】(2027-01-03 ガイスト-ガジェットスタジオ) 出演者 ATLEPY / はづきちーぬめるてぃーぬ / 来栖れんり / 石山莉々奈 / 那月仁美 / 桜色ここ · 参加メンバー：ちーぬ、れんり、りり、ひとみ、ここ — 프로필 members 일치.",
    "photo": "assets/teams/atlepy.webp",
    "bioJa": "ATLEPYは東京都を拠点に活動するアイドルグループ。現在7人で活動中。",
    "base": "東京",
@@ -83402,7 +83424,10 @@
     }
    ],
    "aliases": [
-    "来栖れんり"
+    "来栖れんり",
+    "石山莉々奈",
+    "那月仁美",
+    "桜色ここ"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_ATLEPY_JFP.webp",
@@ -92331,7 +92356,7 @@
     "portal"
    ],
    "eventCount": 3,
-   "evidence": "idolwatch 이름 검색 'アイオケ' → https://idolwatch.jp/group/2932",
+   "evidence": "idolwatch 이름 검색 'アイオケ' → https://idolwatch.jp/group/2932 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 1건: 根本流風 → アイオケ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/499099 舞台『ガールズバンドクライ』(2027-03-21~28 サンシャイン劇場) キャスト '安和すばる役：根本流風（アイオケ）' — 프로필 members 일치(アイオケ).",
    "photo": "assets/teams/t05577e29.webp",
    "bioJa": "アイオケは東京都を拠点に活動するアイドルグループ。ひとことで言うと「楽曲派ダンス＆ボーカル愛」。現在11人で活動中。",
    "base": "東京",
@@ -92444,6 +92469,9 @@
      "tiktokUrl": "https://www.tiktok.com/@miu_k0507",
      "instagramUrl": "https://www.instagram.com/miu_k0507/"
     }
+   ],
+   "aliases": [
+    "根本流風"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_i_orchestra_.webp",
@@ -109239,7 +109267,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09)",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
    "photo": "assets/teams/t81eb2c25.webp",
    "bioJa": "いぎなり東北産は宮城県を拠点に活動するアイドルグループ。ひとことで言うと「正統派元気」。現在9人で活動中。",
    "base": "宮城",
@@ -109327,7 +109355,15 @@
     }
    ],
    "aliases": [
-    "律月ひかる"
+    "律月ひかる",
+    "橘花怜",
+    "葉月結菜",
+    "伊達花彩",
+    "北美梨寧",
+    "藤谷美海",
+    "桜ひなの",
+    "吉瀬真珠",
+    "安杜羽加"
    ],
    "photoSource": "idolwatch_og",
    "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_madeintohoku.webp",
@@ -111178,9 +111214,9 @@
   {
    "name": "アイドルマスターSideM",
    "gender": null,
-   "category": "underground",
+   "category": null,
    "genres": [],
-   "target_type": "idol",
+   "target_type": "character",
    "sources": [
     "portal"
    ],
@@ -114271,9 +114307,9 @@
   {
    "name": "古畑恵介",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -114443,7 +114479,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
    "aliasOf": "Ma’Scar’Piece",
    "base": "東京",
    "baseKo": "도쿄",
@@ -114691,7 +114727,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
    "aliasOf": "Ma’Scar’Piece",
    "base": "東京",
    "baseKo": "도쿄",
@@ -115373,7 +115409,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
    "aliasOf": "Ma’Scar’Piece",
    "base": "東京",
    "baseKo": "도쿄",
@@ -115686,7 +115722,7 @@
     "portal"
    ],
    "eventCount": 2,
-   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09)",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
    "aliasOf": "いぎなり東北産",
    "base": "宮城",
    "baseKo": "미야기",
@@ -117391,9 +117427,9 @@
   {
    "name": "矢野奨吾",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -118125,9 +118161,9 @@
   {
    "name": "藤城リエ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -120102,9 +120138,9 @@
   {
    "name": "AIKATSU☆STARS!",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -123812,9 +123848,9 @@
   {
    "name": "GENERATIONS from EXILE TRIBE",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -124096,9 +124132,9 @@
   {
    "name": "HACHI(RK Music)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -128495,9 +128531,9 @@
   {
    "name": "NoGoD",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -129984,9 +130020,9 @@
   {
    "name": "ROLLY",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -132716,9 +132752,9 @@
   {
    "name": "UVERworld",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -141925,9 +141961,9 @@
   {
    "name": "アイナ・ジ・エンド",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -142451,9 +142487,9 @@
   {
    "name": "オワリカラ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -144316,9 +144352,9 @@
   {
    "name": "バレッタ裕",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -145843,9 +145879,9 @@
   {
    "name": "ロボット頭",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146215,7 +146251,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "미요시레이나"
   },
   {
@@ -146255,9 +146294,9 @@
   {
    "name": "三月のパンタシア",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146504,9 +146543,9 @@
   {
    "name": "中島ヨシキ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146530,9 +146569,9 @@
   {
    "name": "中川紅葉",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146585,9 +146624,9 @@
   {
    "name": "中田祐矢",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146624,9 +146663,9 @@
   {
    "name": "中﨑花音",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146793,9 +146832,9 @@
   {
    "name": "五條真由美",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146822,9 +146861,9 @@
   {
    "name": "井上裕介(NON STYLE)",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -146962,9 +147001,9 @@
   {
    "name": "伊東健人",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147001,9 +147040,9 @@
   {
    "name": "伊瀬結陸",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147062,7 +147101,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "다테카사이"
   },
   {
@@ -147181,9 +147223,9 @@
   {
    "name": "佐倉初",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147312,7 +147354,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "사노레이나"
   },
   {
@@ -147547,9 +147592,9 @@
   {
    "name": "児玉卓也",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -147810,7 +147855,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "카토레이나"
   },
   {
@@ -147899,7 +147947,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "키타비나시네이"
   },
   {
@@ -148007,9 +148058,9 @@
   {
    "name": "千葉翔也",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -148350,7 +148401,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "키세마코토슈"
   },
   {
@@ -148654,7 +148708,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
+   "aliasOf": "Ma’Scar’Piece",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "사키마나기"
   },
   {
@@ -148973,9 +149030,9 @@
   {
    "name": "増元拓也",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -149079,9 +149136,9 @@
   {
    "name": "夕莉",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -150452,7 +150509,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "암모리하네카"
   },
   {
@@ -150499,9 +150559,9 @@
   {
    "name": "安藤千伽奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -150822,9 +150882,9 @@
   {
    "name": "宮白桃子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -150864,9 +150924,9 @@
   {
    "name": "宮﨑雅也",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -150877,9 +150937,9 @@
   {
    "name": "寺島惇太",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151223,9 +151283,9 @@
   {
    "name": "小松昌平",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151236,9 +151296,9 @@
   {
    "name": "小林大紀",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151687,9 +151747,9 @@
   {
    "name": "山谷祥生",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151773,9 +151833,9 @@
   {
    "name": "岩田絵里奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -151864,7 +151924,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "시마즈린린하나"
   },
   {
@@ -152810,7 +152873,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "나루세호노"
   },
   {
@@ -153630,9 +153696,9 @@
   {
    "name": "春ねむり",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -153643,9 +153709,9 @@
   {
    "name": "春咲暖",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154308,9 +154374,9 @@
   {
    "name": "木戸衣吹",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154395,9 +154461,9 @@
   {
    "name": "未来みき",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154475,9 +154541,9 @@
   {
    "name": "朱李",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154600,7 +154666,7 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 3건: 石山莉々奈·那月仁美·桜色ここ → ATLEPY(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TIGET https://tiget.net/events/550441 【GGぱーちぃ～新年会特別編～】(2027-01-03 ガイスト-ガジェットスタジオ) 出演者 ATLEPY / はづきちーぬめるてぃーぬ / 来栖れんり / 石山莉々奈 / 那月仁美 / 桜色ここ · 参加メンバー：ちーぬ、れんり、りり、ひとみ、ここ — 프로필 members 일치.",
    "aliasOf": "ATLEPY",
    "base": "東京",
    "baseKo": "도쿄",
@@ -154750,9 +154816,9 @@
   {
    "name": "松岡美里",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -154776,9 +154842,9 @@
   {
    "name": "松永あかね",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -155260,7 +155326,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "사쿠라히나노"
   },
   {
@@ -155410,7 +155479,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 3건: 石山莉々奈·那月仁美·桜色ここ → ATLEPY(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TIGET https://tiget.net/events/550441 【GGぱーちぃ～新年会特別編～】(2027-01-03 ガイスト-ガジェットスタジオ) 出演者 ATLEPY / はづきちーぬめるてぃーぬ / 来栖れんり / 石山莉々奈 / 那月仁美 / 桜色ここ · 参加メンバー：ちーぬ、れんり、りり、ひとみ、ここ — 프로필 members 일치.",
+   "aliasOf": "ATLEPY",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "사쿠라이로코코"
   },
   {
@@ -155720,9 +155792,9 @@
   {
    "name": "榎木淳弥",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -155827,7 +155899,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "타치바나하나레이"
   },
   {
@@ -155954,9 +156029,9 @@
   {
    "name": "比留間俊哉",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156135,9 +156210,9 @@
   {
    "name": "永塚拓馬",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156163,9 +156238,9 @@
   {
    "name": "永野由祐",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156205,9 +156280,9 @@
   {
    "name": "汐谷文康",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156362,9 +156437,9 @@
   {
    "name": "河内美里",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156420,9 +156495,9 @@
   {
    "name": "河野ひより",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156660,9 +156735,9 @@
   {
    "name": "浦尾岳大",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156767,7 +156842,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "료카카리린"
   },
   {
@@ -156786,9 +156864,9 @@
   {
    "name": "深町寿成",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -156903,7 +156981,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
+   "aliasOf": "セツナソウ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "시부야토아"
   },
   {
@@ -156922,9 +157003,9 @@
   {
    "name": "渡辺紘",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157035,9 +157116,9 @@
   {
    "name": "漆山ゆうき",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157061,9 +157142,9 @@
   {
    "name": "濱健人",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157102,9 +157183,9 @@
   {
    "name": "濱野大輝",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157226,9 +157307,9 @@
   {
    "name": "熊谷健太郎",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157253,9 +157334,9 @@
   {
    "name": "片岡あづさ",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157266,9 +157347,9 @@
   {
    "name": "片岡あづさ 他",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157358,9 +157439,9 @@
   {
    "name": "狩野翔",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157490,9 +157571,9 @@
   {
    "name": "理名",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157555,7 +157636,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/47967 · 공식 사이트 https://mascarpiece-fc.com · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 2건: 甘崎結依梨·咲間なぎ → Ma’Scar’Piece(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/494765 電音部 5th LIVE「5EED OF LIGHT」DAY2 (2027-02-21 TACHIKAWA STAGE GARDEN) 甘崎結依梨（明前 魅音役）· 咲間なぎ（松蔭 聖那役）· Ma’Scar’Piece from電音部 — 프로필 members 일치.",
+   "aliasOf": "Ma’Scar’Piece",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "칸사키유이나시"
   },
   {
@@ -157681,9 +157765,9 @@
   {
    "name": "田中聖a.k.a.JOKER",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157694,9 +157778,9 @@
   {
    "name": "田中那実",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157845,9 +157929,9 @@
   {
    "name": "白井悠介",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -157961,9 +158045,9 @@
   {
    "name": "白石晴香",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158169,9 +158253,9 @@
   {
    "name": "益山武明",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158219,7 +158303,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
+   "aliasOf": "セツナソウ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "소라쿠시오리사토"
   },
   {
@@ -158398,7 +158485,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 3건: 石山莉々奈·那月仁美·桜色ここ → ATLEPY(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TIGET https://tiget.net/events/550441 【GGぱーちぃ～新年会特別編～】(2027-01-03 ガイスト-ガジェットスタジオ) 出演者 ATLEPY / はづきちーぬめるてぃーぬ / 来栖れんり / 石山莉々奈 / 那月仁美 / 桜色ここ · 参加メンバー：ちーぬ、れんり、りり、ひとみ、ここ — 프로필 members 일치.",
+   "aliasOf": "ATLEPY",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "이시야마리리나"
   },
   {
@@ -158568,9 +158658,9 @@
   {
    "name": "神原大地",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -158950,9 +159040,9 @@
   {
    "name": "笠間淳",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -159136,9 +159226,9 @@
   {
    "name": "紫月杏朱彩",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -159349,7 +159439,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
+   "aliasOf": "セツナソウ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "케츠키레오나"
   },
   {
@@ -159889,7 +159982,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
+   "aliasOf": "セツナソウ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "엔타와라이나"
   },
   {
@@ -160089,9 +160185,9 @@
   {
    "name": "菊池勇成",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -160217,15 +160313,18 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "하즈키케츠나"
   },
   {
    "name": "葡萄畑バンド",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -160658,7 +160757,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'いぎなり東北産' → https://idolwatch.jp/group/3018 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-4c94437765 (이벤트 https://idolgenba.com/events/5ecef032-0368-49bc-a84a-92c29fccea09) · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 8건: 橘花怜·葉月結菜·伊達花彩·北美梨寧·藤谷美海·桜ひなの·吉瀬真珠·安杜羽加 → いぎなり東北産(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: Eventernote https://www.eventernote.com/events/506965 いぎなり東北産 3rdシングル「ガチ健気」リリースイベント (2027-02-06 都内某所) 出演 いぎなり東北産 + 律月ひかる·北美梨寧·葉月結菜·安杜羽加·吉瀬真珠·桜ひなの·藤谷美海·伊達花彩·橘花怜 — 프로필 members 9명과 정확히 일치.",
+   "aliasOf": "いぎなり東北産",
+   "base": "宮城",
+   "baseKo": "미야기",
    "nameKo": "후지타니미미"
   },
   {
@@ -160806,9 +160908,9 @@
   {
    "name": "西葉瑞希",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161224,9 +161326,9 @@
   {
    "name": "近藤玲奈",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161381,9 +161483,9 @@
   {
    "name": "逢来りん",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -161523,7 +161625,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/21043 · 공식 사이트 https://mora.jp/artist/1860740/m · 2026-12-29 라운드11 별칭 승격: '来栖れんり' → ATLEPY 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 3건: 石山莉々奈·那月仁美·桜色ここ → ATLEPY(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TIGET https://tiget.net/events/550441 【GGぱーちぃ～新年会特別編～】(2027-01-03 ガイスト-ガジェットスタジオ) 出演者 ATLEPY / はづきちーぬめるてぃーぬ / 来栖れんり / 石山莉々奈 / 那月仁美 / 桜色ここ · 参加メンバー：ちーぬ、れんり、りり、ひとみ、ここ — 프로필 members 일치.",
+   "aliasOf": "ATLEPY",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "나츠키히토미"
   },
   {
@@ -161565,9 +161670,9 @@
   {
    "name": "野上翔",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -162438,7 +162543,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2209 · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 5건: 相楽栞里·苑田笑奈·結季れおな·音羽ひより·渋谷とあ → セツナソウ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/toa-0320 セツナフェス-渋谷とあ生誕祭- (2027-03-20 代々木ミューズホール) 出演 相楽栞里 / 渋谷とあ / 音羽ひより / 苑田笑奈 / 結季れおな · 12:30-13:15 セツナソウ — 프로필 members 일치.",
+   "aliasOf": "セツナソウ",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "오토와히요리"
   },
   {
@@ -162608,9 +162716,9 @@
   {
    "name": "風間万裕子",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -162671,7 +162779,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "idolwatch 이름 검색 'MixVeil' → https://idolwatch.jp/group/117553 · idolwatch 프로필 https://idolwatch.jp/group/117553 · 공식 사이트 https://lit.link/mixveil_official · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 7건: 香久耶ゆね·成瀬ほの·島津凛々華·佐野麗奈·加藤玲菜·三好麗奈·涼掛凛 → MixVeil(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: TicketDive https://ticketdive.com/event/mixview03 'MixView vol.3' (2027-01-31 Spotify O-nest) 出演 MixVeil / 涼掛凛 / 佐野麗奈 / 三好麗奈 / 成瀬ほの / 加藤玲菜 / 島津凛々華 / 香久耶ゆね — 프로필 members 7명과 정확히 일치.",
+   "aliasOf": "MixVeil",
+   "base": "東京",
+   "baseKo": "도쿄",
    "nameKo": "카쿠야유네"
   },
   {
@@ -162706,9 +162817,9 @@
   {
    "name": "駒田航",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -162775,9 +162886,9 @@
   {
    "name": "高塚智人",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -163117,9 +163228,9 @@
   {
    "name": "鶴見萌",
    "gender": null,
-   "category": "underground",
+   "category": "artist",
    "genres": [],
-   "target_type": "idol",
+   "target_type": "artist",
    "sources": [
     "portal"
    ],
@@ -163217,7 +163328,10 @@
     "portal"
    ],
    "eventCount": 1,
-   "evidence": "",
+   "evidence": "contacts.csv 정확 매칭(팀명 'ジエメイ' → _norm_name 'ジエメイ') · 2026-12-29 라운드11 별칭 승격: '冬野ななせ' → ジエメイ 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2027-01-01 도쿄 빈 팀 1차 배치 — 멤버명 별칭 1건: 黎鮫ワナ → ジエメイ(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 2027-01-14 表参道GROUND アイドル歌会2027 新春スペシャル 라인업 표기 '黎鮫ワナ'(idol_portal_events.json · detailUrl https://idolgenba.com/events/901cd7d3-8f63-4806-b0d1-7efc7e582300) · 프로필 members 일치(ジエメイ · 동명 후보 없음).",
+   "aliasOf": "ジエメイ",
+   "base": "愛知",
+   "baseKo": "아이치",
    "nameKo": "레이사메와나"
   },
   {
