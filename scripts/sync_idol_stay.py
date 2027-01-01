@@ -11180,6 +11180,20 @@ def main(argv=None) -> int:
                     auto_merged, len(_am.get("held") or []), _am.get("changed")))
             except Exception as exc:  # noqa: BLE001 — 자동 병합 실패가 메인 동기화를 막지 않는다
                 print("AUTO_MERGE error %s" % type(exc).__name__)
+        # 🔎 크레딧 0 신규 SNS 개설 감지 1차 스캔 — 2027 5원칙 ⑤(매월 1일 12:00 JST) 몫을 미리 공개 HTML 로
+        #    스캔해 `data/targets/new_sns_scan.json`(리포트·스테이징)에 남긴다. 월 25일경~ 다음 달 사이클을
+        #    시작하고(매월 1일 Apps Script 티켓 발급 전에 끝나게), 게이트·예산·재개 상태는 모듈 안에서 관리한다.
+        #    워크플로가 이어서 `git add -A` 로 커밋·푸시하므로 별도 워크플로 수정이 필요 없다.
+        if not dry and os.environ.get("OSHISTE_NEW_SNS_SCAN", "1").strip() != "0":
+            try:
+                import oshiste_new_sns_scan as _new_sns
+                _ns = _new_sns.maybe_run(BASE)
+                if _ns:
+                    print("NEW_SNS_SCAN status=%s month=%s units=%s/%s confirmed=%d conflicts=%d" % (
+                        _ns.get("status"), _ns.get("month"), _ns.get("unitsDone"), _ns.get("unitsTotal"),
+                        len(_ns.get("confirmed") or []), len(_ns.get("conflicts") or [])))
+            except Exception as exc:  # noqa: BLE001 — 스캔 실패가 메인 동기화를 막지 않는다
+                print("NEW_SNS_SCAN error %s" % type(exc).__name__)
         cur_hash = inputs_hash()
 
         try:
