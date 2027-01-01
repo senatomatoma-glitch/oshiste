@@ -620,8 +620,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # (2026-12-30 5c25acec SNS 링크 3차 발굴로 타깃 CSV 에 TikTok +6행 → 901행, 그 6팀은 아직 미수집·랭킹 밖)
         pt = self.report["tiktok"]["pending_targets"]
         # 2026-12-31 #119981 4팀 추가 → 타깃 902행 · 수집 899팀 (보호 3팀은 타깃에서 빠져 있으나 수집 스냅샷에는 남음)
-        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (912, 899))  # 2027-01-01 大福あん TikTok 링크 신규 프로필 → 912
-        self.assertEqual(pt["not_yet_collected"], 16)  # 2027-01-01 大福あん TikTok 링크 신규 프로필 → 16
+        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (916, 899))  # 2027-01-01 도쿄 3차 배치 TikTok 링크 신규 프로필 4팀 → 912→916
+        self.assertEqual(pt["not_yet_collected"], 20)  # 2027-01-01 도쿄 3차 배치 TikTok 링크 신규 프로필 4팀 → 20
         self.assertEqual(pt["in_ranking"], [])
         # 대신 값이 비어 있는 팀(not_found·정제 제외)은 0 이 아니라 미수집
         for name in ("W.ダブルヴィー", "チルミチル", "ハウツー世界征服"):
@@ -814,7 +814,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(corr["チルミチル"]["status"], "not_found")
         self.assertIsNone(corr["チルミチル"]["new_followers"])
         pt = tt["pending_targets"]
-        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (912, 899, 16))  # 2027-01-01 大福あん TikTok 링크 신규 프로필 → 912·미수집 16
+        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (916, 899, 20))  # 2027-01-01 도쿄 3차 배치 TikTok 링크 신규 프로필 4팀 → 916·미수집 20
         # reason 별 합 = 전체 항목 수(빠진 항목 없음)
         self.assertEqual(sum(yc.values()) + yt["valid_teams"], yt["total_items"])
         self.assertEqual(sum(ic.values()) + ig["valid_teams"], ig["total_items"])
@@ -868,7 +868,7 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
             self.assertNotIn(old, csv_text, old)
         # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
         # 2026-12-31 미성년·주니어 보호 팀(SUGAR MINE·まあちゃん8歳·ハイシーユース) 제외(−3) = 898행
-        self.assertEqual(len(self.targets), 912)  # 2026-12-31 라운드25 병합 신규 프로필 10팀 중 TikTok 3팀 추가 → 905→908행
+        self.assertEqual(len(self.targets), 916)  # 2026-12-31 라운드25 병합 신규 프로필 10팀 중 TikTok 3팀 추가 → 905→908행 · 2027-01-01 도쿄 3차 배치 TikTok 링크 신규 프로필 4팀 → 916행
 
 
 class SnsRankingPageTests(unittest.TestCase):

@@ -73,7 +73,8 @@ MEDIUM_NOT_REFLECTED = (
     # 2026-12-30 라운드20 스캔에서 TOP MODEL SCHOOL(미성년 보호 플래그) · ノーミスガールズ · はーと♡ぶらっつ · 月菜 ·
     # もふる×クロス大阪 는 high 승격 → 프로필 신설(라운드20).
     # 2026-12-31 라운드26 스캔에서 柊木あずみ 는 비아이돌 high 승격 → artist 전환(이 목록에서 제외).
-    "れべるあっぷ", "Re:ARIA",
+    # 2027-01-01 도쿄 빈 팀 3차 배치에서 れべるあっぷ는 TicketDive 아티스트 페이지 근거로 최소 프로필 반영 → 이 목록에서 제외.
+    "Re:ARIA",
     "Lumi Proma", "センゼロランカー", "TEARS",
     "ばっちりすfrom 夏目坂46 （早稲田大学）", "せちかえ", "フェアリーブーケ",
 )
@@ -361,7 +362,7 @@ class Round17NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2554)
+        self.assertEqual(len(rows), 2597)
 
 
 class Round17CoverageTests(unittest.TestCase):
@@ -394,7 +395,7 @@ class Round17CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2554)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

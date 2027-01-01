@@ -1,10 +1,10 @@
 {
   "generator": "scripts/export_sns_targets.py",
   "profilesPath": "data/idol_team_profiles.json",
-  "profilesSha256": "74dacb63d0ac851097d9b1b6656949808d3a86cdf080a7cb86cfcc537a090e89",
+  "profilesSha256": "fc0f5df17aee66e2bf848debd777a89b41ee37b9d4f7ad673042188743983d0b",
   "profilesVersion": 1,
-  "totalTeams": 2554,
-  "canonicalTeams": 2496,
+  "totalTeams": 2597,
+  "canonicalTeams": 2539,
   "excluded": {
     "alias": 0,
     "nonIdol": 12,
@@ -15,16 +15,16 @@
   },
   "links": {
     "instagram": {
-      "have": 969,
-      "missing": 1527
+      "have": 976,
+      "missing": 1563
     },
     "youtube": {
-      "have": 1674,
-      "missing": 822
+      "have": 1675,
+      "missing": 864
     },
     "tiktok": {
-      "have": 912,
-      "missing": 1584
+      "have": 916,
+      "missing": 1623
     }
   },
   "memberInstagramTargets": {
@@ -46,18 +46,18 @@
   "targets": {
     "miyu_instagram_targets": {
       "file": "miyu_instagram_targets.csv",
-      "rows": 969,
-      "sha256": "4881564b4f1180af514be44e927cc8710c7e941095d372df715c1c331a8c9113"
+      "rows": 976,
+      "sha256": "eacd35142b64e03d4be3d0fab7472e171100b66742131d802d09ef161f2ebeb3"
     },
     "aimi_missing_youtube": {
       "file": "aimi_missing_youtube.csv",
-      "rows": 822,
-      "sha256": "0f5d2a94e115820e2c273234dd293bda1db84aea6bf6cc1428c39144c71af862"
+      "rows": 864,
+      "sha256": "fc6d0934d6143358ac9872f1310c76d2fbad3c813dee2c46d58e60081f604d7f"
     },
     "tiktok_targets": {
       "file": "tiktok_targets.csv",
-      "rows": 912,
-      "sha256": "20756f86a7d277c11d30a97808a2f42a0c94f72488dcfe9772fcdba6dc641cf6"
+      "rows": 916,
+      "sha256": "4d0d9c63d1ed87fa053bf26326049ded7a9a50d80233c411c0bc381280799b4f"
     },
     "miyu_member_ig_targets": {
       "file": "miyu_member_ig_targets.csv",

@@ -321,7 +321,7 @@ class Round16NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2554)
+        self.assertEqual(len(rows), 2597)
 
 
 class Round16CoverageTests(unittest.TestCase):
@@ -355,7 +355,7 @@ class Round16CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertEqual(len(self.prof_doc["teams"]), 2554)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

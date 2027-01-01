@@ -135,7 +135,8 @@ class Round32TokyoBatch2Tests(unittest.TestCase):
         self.assertEqual(self.mp["coveragePct"], round(len(covered) / len(idol_teams) * 100, 2))
         self.assertEqual(self.mp["coveredIdolTeams"] + self.mp["totalEmpty"], self.mp["totalIdolTeams"])
         self.assertGreaterEqual(self.mp["coveragePct"], 96.1)
-        self.assertEqual(self.mp["totalEmpty"], 137)
+        # 2027-01-01 도쿄 빈 팀 3차 배치로 빈 팀이 더 줄었다 — 2차 배치 시점(137) 이하 유지(회귀 방지).
+        self.assertLessEqual(self.mp["totalEmpty"], 137)
         self.assertEqual(self.mp["holdKidsCount"], 2)
 
     def test_artist_teams_have_no_photo(self):

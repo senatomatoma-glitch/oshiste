@@ -921,6 +921,50 @@ TEAM_ALIASES.update({
     "ヒトノユメ-Hitonoyume-": "ヒトノユメ",
     "ダイバーサバイバー日向なつみ": "ダイバーサバイバー",
 })
+# 2027-01-01 도쿄 빈 팀 3차 배치 — 별칭 32건(공개 공식 출연·프로필·공식 스토어 대조). 정본 프로필은 data/idol_team_profiles.json.
+#  · BLUE PRINCIPAL（青山学院大学） ← さえ·すず·なーたん·のあん·はるる·ほのぴ·まぁぴ·もあち·ゆうこ·うい·くるたん·めぐ·もしも·るじゅ·つき·はなの·みかん·めろ·るる·ろん·みりにゃ: 공식 lit.link https://lit.link/en/blueprincipal '青山学院大学公認 アイドルコピーダンス愛好会 BLUE PRINCIPAL' · 공식 X @BluePri_AGU · LivePocket https://livepocket.jp/e/ieq0e 【BLUE PRINCIPAL 3rd単独公演"青いノスタルジア"】(2027-03-06 YOANI Live Station · 販売元 BLUE PRINCIPAL · 公式X @BluePri_AGU 안내) 出演者 21명(さえ·すず·なーたん·のあん·はるる·ほのぴ·まぁぴ·もあち·ゆうこ·うい·くるたん·めぐ·もしも·るじゅ·つき·はなの·みかん·めろ·るる·ろん·みりにゃ) = 이 21명 전원이 BLUE PRINCIPAL 명의 공연 출연자. 공식 스토어 BLUE PRINCIPAL.stores https://blueprincipal.stores.jp/items/6b2120592f78757fdd89e896 (参加メンバー 7期生：さえ、すず / 8期生：のあん / 9期生：くるたん、みりにゃ / 10期生：つき、はなの、みかん、めろ、ろん) · https://blueprincipal.stores.jp/items/6b25e72f0dc9325e7891d59b (7期生：さえ / 8期生：かこ、なーたん、はるる / 9期生：すずめ、めぐ、もしも、るじゅ / 10期生：つき、みかん、めろ、るる) 로 세대별 멤버명 일치. ※ 기존 'BLUE PRINCIPAL 8期生' 프로필은 UNISTAGE 8期生 유닛 명의(2027-01-09)라 별도 유지 — 이 프로필은 7~10期 전원이 나오는 서클 명의 BLUE PRINCIPAL.
+#  · 狂愛 ← いと·ユニ·ルウ·アオト: LivePocket https://livepocket.jp/e/yd3e_ 「狂愛 〜1st one-man live〜」(2027-03-14 SHIBUYA DIVE · 販売元 株式会社KRFN) 出演者 いと·ユニ·ルウ·アオト 4명 · GIGGS https://giggs.eggs.mu/live/tokyo/shibuya/cm6z0bz9t001prfrchr6r93l1/bnt6n32iti 같은 공연 ARTIST いと/ユニ/ルウ/アオト · buppan https://buppan.app/events/kyoai-dive-2027-03-14 '狂愛 〜1st one-man live〜' 出演 4명
+#  · アミューズLaLa♪ハッピーランド ← いとうあいか: 공식 통판 いとう屋さん「PIECE of HAPPINESS」 https://110aika110.thebase.in/ = 「いとうあいか」公式通販 · 동 숍 CD 크레딧 'ＣＤ制作プロデュース いとうあいか（アミューズLaLa♪ハッピーランド）' · TIGET https://tiget.net/events/539724 【1/10(日)】ワンマンライブ「110JACKPOT」アミューズLaLa♪ハッピーランド/いとうあいか (秋葉原 CLUB GOODMAN · 主催者 いとうあいかTIGET) · 정본 프로필 공식 X @110aika110 = '110(いとう)+aika' · 공식 숍이 アミューズLaLa♪ハッピーランド 앨범·원맨 티켓을 いとうあいか 명의로 판매
+#  · ~ KNIGHT of ROUND'z ~ ← KNIGHT of ROUND: idolgenba https://idolgenba.com/events/af47ce72-b441-4067-98d3-765041dff108 あけおめっサンスvol.39 (2027-01-06 吉祥寺シータ) 라인업 'KNIGHT of ROUND' · 같은 공연(2027-01-06 Kichijoji Theta 'Akeome-ssance vol.39')을 LivePocket 아티스트 페이지 ~ KNIGHT of ROUND'z ~ 가 '~ KNIGHT of ROUND'z ~' 표기로 게재 · tunecore https://www.tunecore.co.jp/the-magazine/newreleases/626329 장르 'アイドル(男性)' — 같은 メンズアイドル 유닛의 표기 변형(기호·z 생략).
+#  · READY KITTY ← READYKIITY: idolgenba https://idolgenba.com/events/af47ce72-b441-4067-98d3-765041dff108 あけおめっサンスvol.39 (2027-01-06 吉祥寺シータ) 라인업 'READYKIITY' · 같은 공연(2027-01-06 Kichijoji Theta 'Akeome-ssance vol.39') LivePocket 라인업 'READY KITTY' · REKISEN-歴戦- (2026-12-14 新宿ReNY https://ruido.org/reny/2026/12/dec/14.html) 표기 'READYKIITY' → 같은 유닛 띄어쓰기 변형.
+#  · 和娘。《なごむすめ》（和洋女子大学） ← ハロプロ部from和娘。《なごむすめ》（和洋女子大学）: 공식 스토어 ABOUT https://nagomusume.stores.jp/about '和洋女子大学 アイドルコピーダンスサークル和娘。《なごむすめ》' · 공식 X @official_Nago · Eventernote https://www.eventernote.com/events/506779 UNISTAGE(2027-01-24 アキバステラキューブ) 공연문 【出演】◯コピーダンスチーム … ハロプロ部from和娘。《なごむすめ》（和洋女子大学） · 출연자란 '和娘。' — 모체 서클의 하로프로부 유닛.
+#  · IDOLHOUSE ← 綾瀬さな: 공식 사이트 https://www.idolhouses.com/ Member '綾瀬 さな (Ayase Sana)' · 개인 lit.link https://lit.link/en/AyaseSana_IDOLHOUSE 'IDOLHOUSE2期生 ホワイト担当綾瀬さな' · SHOWROOM https://www.showroom-live.com/room/profile?room_id=484665 프로필 'X(Twitter) @T39hG4' · 공식 블로그 https://idolhouse.dreamlog.jp/archives/6801370.html '綾瀬さな … IDOLHOUSE現リーダー'
+#  · 花と風 ← 晴翔: 공식 X @hanakaze_info https://x.com/hanakaze_info 아티스트 사진 게시(2026-07-16) 멤버 '💙晴翔 @fromhk_haruka' · buppan https://buppan.app/artists/花と風 (公式 X @hanakaze_info) · jpop-idol.live 멤버 목록 https://jpop-idol.live/membership-join/boy-idol-datebase/bnh/ '花と風 … 晴翔' · 공식 유튜브 花と風-光- (少年T 프로듀스 メンズアイドル)
+#  · Def Class ← JJ(Def Class): 공식 https://defclass.bitfan.id/ PROFILE 'HIPHOPを操るダンスボーカルグループ Def Class' · 멤버 'JJ(ジェージェー)' (BIRTHPLACE PHILIPPINES · COLOR VIOLET · X @defclass_jj) · Eventernote https://www.eventernote.com/events/502324 (2027-01-25 豊洲PIT) 출연 'JJ(Def Class)'
+TEAM_ALIASES.update({
+    "さえ": "BLUE PRINCIPAL（青山学院大学）",
+    "すず": "BLUE PRINCIPAL（青山学院大学）",
+    "なーたん": "BLUE PRINCIPAL（青山学院大学）",
+    "のあん": "BLUE PRINCIPAL（青山学院大学）",
+    "はるる": "BLUE PRINCIPAL（青山学院大学）",
+    "ほのぴ": "BLUE PRINCIPAL（青山学院大学）",
+    "まぁぴ": "BLUE PRINCIPAL（青山学院大学）",
+    "もあち": "BLUE PRINCIPAL（青山学院大学）",
+    "ゆうこ": "BLUE PRINCIPAL（青山学院大学）",
+    "うい": "BLUE PRINCIPAL（青山学院大学）",
+    "くるたん": "BLUE PRINCIPAL（青山学院大学）",
+    "めぐ": "BLUE PRINCIPAL（青山学院大学）",
+    "もしも": "BLUE PRINCIPAL（青山学院大学）",
+    "るじゅ": "BLUE PRINCIPAL（青山学院大学）",
+    "つき": "BLUE PRINCIPAL（青山学院大学）",
+    "はなの": "BLUE PRINCIPAL（青山学院大学）",
+    "みかん": "BLUE PRINCIPAL（青山学院大学）",
+    "めろ": "BLUE PRINCIPAL（青山学院大学）",
+    "るる": "BLUE PRINCIPAL（青山学院大学）",
+    "ろん": "BLUE PRINCIPAL（青山学院大学）",
+    "みりにゃ": "BLUE PRINCIPAL（青山学院大学）",
+    "いと": "狂愛",
+    "ユニ": "狂愛",
+    "ルウ": "狂愛",
+    "アオト": "狂愛",
+    "いとうあいか": "アミューズLaLa♪ハッピーランド",
+    "KNIGHT of ROUND": "~ KNIGHT of ROUND'z ~",
+    "READYKIITY": "READY KITTY",
+    "ハロプロ部from和娘。《なごむすめ》（和洋女子大学）": "和娘。《なごむすめ》（和洋女子大学）",
+    "綾瀬さな": "IDOLHOUSE",
+    "晴翔": "花と風",
+    "JJ(Def Class)": "Def Class",
+})
 # 2027-01-01 D-1~D-3 빈 시각 보강 + 도쿄 후속 정리 — 별칭 2건(かすみ草とステラ 2·3기생 단독공연).
 #  · かすみ草とステラ２期生 · かすみ草とステラ３期生 → かすみ草とステラ: 정본 그룹의 기수별 단독공연 명의.
 #    공식 SHIBUYA RING 페이지(2026-11-15 2期生単独公演「交換日記 ”同じページを、もう一度”」 · 2026-10-17 3期生単独公演「四つ葉の栞」-VOL.4)이
@@ -7083,6 +7127,25 @@ ROUND33_VISUAL_KEI_BAND_ARTIST = (
 )
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33_VISUAL_KEI_BAND_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33_VISUAL_KEI_BAND_ARTIST})
+# 2027-01-01 도쿄 빈 팀 3차 배치 — 공개 공식·음악 미디어 근거로 비아이돌 확인 → artist 6팀(전원 blank · 랭킹 팀·멤버명 겹침 0 · 분모만 −6).
+#  · ROUND33B_BAND_ROCK_ARTIST (3): 2027-01-01 도쿄 빈 팀 3차 배치 — 공개 프로필·공연 페이지로 록/라우드록 밴드 확인 → artist. · Sleepless Endorphine: buppan https://buppan.app/artists/Sleepless%20Endorphine 'ロック' · 激ロック https://gekirock.com/news/2026/11/sleepless_endorphine_resail_records.php '"RISING LOUD ROCK BAND" … Re:Sail Records所属' (공식 X @slp_edp) · 2027-01-10 下北沢Flowers Loft出演. · アモロゼシア: buppan https://buppan.app/artists/アモロゼシア 'バンド・ロック 東京都' · 下北沢LIVEHOLIC 공식 스케줄 https://www.liveholic.jp/ 2027-01-14 hanataba Vol.3. · ガラクタ: buppan https://buppan.app/artists/ガラクタ 'バンド・ロック 4人' (공식 X @garakuta_band_) · Shibuya Milkyway 공식 스케줄 http://www.shibuyamilkyway.com/schedule/schedule/on/2027/01/ 2027-01-14 ベントベガス vol.13 CAST らそんぶる/ガラクタ/ファジーデイズ.
+ROUND33B_BAND_ROCK_ARTIST = (
+    "Sleepless Endorphine", "アモロゼシア", "ガラクタ",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_BAND_ROCK_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_BAND_ROCK_ARTIST})
+#  · ROUND33B_SOLO_SINGER_ARTIST (1): 2027-01-01 도쿄 빈 팀 3차 배치 — 高嶺百合: buppan https://buppan.app/artists/高嶺百合 '別名 Yuri Takane · 歌手 愛知県' (공식 X @yurinadeshiko) · 공식 사이트 https://yurinadeshiko.amebaownd.com/ 'レコ発·1stアルバム「百花繚乱」サブスク配信' · lit.link https://lit.link/en/takaneyuri 'うたうたい … Japanese singer' → 싱어송라이터 artist.
+ROUND33B_SOLO_SINGER_ARTIST = (
+    "高嶺百合",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_SOLO_SINGER_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_SOLO_SINGER_ARTIST})
+#  · ROUND33B_MUSIC_UNIT_ARTIST (2): 2027-01-01 도쿄 빈 팀 3차 배치 — 공개 프로필·음악 미디어로 밴드/어쿠스틱 유닛 확인 → artist. · NICOLAS: buppan https://buppan.app/artists/NICOLAS 'ロックバンド · 東京都' · 공식 https://nicolas-psycho.com/live (NICOLAS ONEMAN「集会2027」2027-02-09 大塚Hearts+ · FC 悪童会) · e+ https://eplus.jp/sf/word/0000133673. · pod'z: 공식 https://podz.jp/profile/ '京都出身アコースティックユニット vo. hanna / gt.imai / pf.oto' · Skream! https://www.skream.jp/interview/2026/12/podz.php '京都発の3人組ユニット pod'z … バンド形態' (공식 X @podz_info).
+ROUND33B_MUSIC_UNIT_ARTIST = (
+    "NICOLAS", "pod'z",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_MUSIC_UNIT_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND33B_MUSIC_UNIT_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"
