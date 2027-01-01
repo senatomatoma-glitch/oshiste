@@ -2786,6 +2786,22 @@ _PLACEHOLDER_TITLE_RE = re.compile(
     r"^\s*[【\[]?\s*(?:HALL\s*RENTAL|PRIVATE\s*(?:RENTAL|PARTY|EVENT)|RENTAL\s*EVENT|"
     r"ホール\s*レンタル|貸切(?:り)?|休館|メンテナンス|点検|OFF(?![A-Za-z]))", re.I)
 
+# 2027-01-01 신뢰도 수리 — 휴업·휴관·운영 안내문만 골라내는 제목 패턴(재발 방지 가드).
+#  · 사고: SHIBUYA DESEO 월간 스케줄의 <span class="title"> 에 적힌 휴업 공지
+#    「1月1日～3日までは休業とさせていただき、4日から通常通り営業いたします。」가 공연 제목으로 수집돼
+#    1/1~1/3 카드 3장이 '시간 미확정'으로 공개됐다.
+#  · 실제 공연 제목 오탐 금지: '営業'·'お知らせ'·'休み' 같은 낱말만으로는 거르지 않는다
+#    (예: 「…リリースイベント開催決定のお知らせ！」 는 진짜 공연 — 지금 데이터에 실재).
+#    휴업·휴관 안내문에서만 쓰이는 표현만 잡는다.
+_NOTICE_TITLE_RE = re.compile(
+    r"(?:休業|休館|営業いたし|営業致し|通常(?:通り|どおり)営業|メンテナンス|ホール\s*レンタル|"
+    r"貸切のみ|貸切営業|貸し切り営業)", re.I)
+
+
+def is_notice_event_title(title) -> bool:
+    """휴업·휴관·운영 안내문 제목인가 — 공연이 아니라 공지문이면 True."""
+    return bool(_NOTICE_TITLE_RE.search(str(title or "")))
+
 
 def _split_names(fragment: str) -> list:
     """출연진 조각(HTML · <br> · '/' 구분) → 이름 목록. 60자 넘는 문장은 뺀다."""
@@ -2849,8 +2865,8 @@ def parse_deseo_month(text: str, y: int, m: int, site: str = "deseo", month_url:
                 continue
             day = datetime.date(y, m, int(hm.group(2)))
             title = _clean_text(tm.group(1))
-            if not title or _PLACEHOLDER_TITLE_RE.search(title):
-                continue
+            if not title or _PLACEHOLDER_TITLE_RE.search(title) or is_notice_event_title(title):
+                continue  # 자리표시(HALL RENTAL 등)·휴업/휴관 안내문은 공연이 아니다
             h4_end = blk.find("</h4>")
             tail = blk[h4_end + 5:] if h4_end >= 0 else blk
             dm = re.search(r'<p class="schedule-detail">(.*?)</p>', tail, re.S)
@@ -2921,8 +2937,8 @@ def parse_creato_month(text: str, y: int, m: int, site: str = "creato", base_url
             continue
         for href, rid, label in _CREATO_LINK_RE.findall(body):
             title = _clean_text(label)
-            if not title or _PLACEHOLDER_TITLE_RE.search(title):
-                continue
+            if not title or _PLACEHOLDER_TITLE_RE.search(title) or is_notice_event_title(title):
+                continue  # 자리표시(HALL RENTAL 등)·휴업/휴관 안내문은 공연이 아니다
             if (day.isoformat(), rid) in seen:
                 continue
             seen.add((day.isoformat(), rid))
@@ -3134,8 +3150,8 @@ def parse_ldk_month(text: str, y: int, m: int, site: str = "ldk", month_url: str
                     lines.append(t)
             if not title:
                 title = next((x for x in lines if x.strip()), "")
-            if not title or _PLACEHOLDER_TITLE_RE.search(title):
-                continue
+            if not title or _PLACEHOLDER_TITLE_RE.search(title) or is_notice_event_title(title):
+                continue  # 자리표시(HALL RENTAL 등)·휴업/휴관 안내문은 공연이 아니다
             open_t = start_t = ""
             t_idx = -1
             for i, ln in enumerate(lines):
@@ -3227,8 +3243,8 @@ def parse_hearts_month(text: str, y: int, m: int, site: str = "heartsnext") -> l
             if not title:
                 sm = _HEARTS_SUB_RE.search(blk)
                 title = _clean_text(sm.group(1)) if sm else ""
-            if not title or _PLACEHOLDER_TITLE_RE.search(title):
-                continue
+            if not title or _PLACEHOLDER_TITLE_RE.search(title) or is_notice_event_title(title):
+                continue  # 자리표시(HALL RENTAL 등)·휴업/휴관 안내문은 공연이 아니다
             um = _HEARTS_URL_RE.search(blk)
             url = html.unescape(um.group(1)) if um else ""
             if url.endswith("/feed/"):
@@ -3290,8 +3306,8 @@ def parse_omatsuri_month(text: str, y: int, m: int, site: str = "marz", base_url
             if not hm or not tm:
                 continue
             title = _clean_text(tm.group(1))
-            if not title or _PLACEHOLDER_TITLE_RE.search(title):
-                continue
+            if not title or _PLACEHOLDER_TITLE_RE.search(title) or is_notice_event_title(title):
+                continue  # 자리표시(HALL RENTAL 등)·휴업/휴관 안내문은 공연이 아니다
             eid = hm.group(1).rsplit("/", 1)[-1]
             if eid in seen:
                 continue
@@ -3948,6 +3964,23 @@ DUPLICATE_EVENT_DROP_IDS = (
     #  308 → https://idolgenba.com/events/a877708b-2ae1-4ac7-8e95-22e419d5e95b 「IDOL LIVE JAPAN 年越しSP（2026年12月31日(木) YOKOHAMA COAST garage+）」 = 12/31 本편과 같은 페이지.
     #  같은 공연 TIGET https://tiget.net/events/547301 (200) 은 12/31 18:20~1/1 05:00 에 이미 끝났고, 12/31 本편(portal-idol-4ab6803cd1)은 종료 시각 기준으로 이미 빠졌다 → 1/1 중복 행을 뺀다.
     "portal-idol-c644b32331",
+    # 2027-01-01 15:20 JST 신뢰도 수리 — idol-live.net(아이돌 라이브 포털)의 날짜 오기가 心斎橋BIGCAT 1/1 행 3장으로 들어왔다.
+    #  BIGCAT 공식 스케줄 https://bigcat-live.com/ 에는 1/1(元日) 공연이 없다(1월 첫 공연은 1/3).
+    #  ① portal-idol-27ad3ec292 「村山彩希」 (idol_live 111709 → 공식 페이지 https://www.sound-c.co.jp/schedule/detail/10948/):
+    #    실제는 2027-01-06(水) 心斎橋BIGCAT 「村山彩希 5th Fan Meeting」 1部 OPEN 13:00/START 14:00 · 2部 OPEN 16:30/START 17:00.
+    #  ② portal-idol-b31665e0e1 「夢喰NEON」 (idol_live 111710 → https://yumekuineon-official.com/live/yumekuineonfinal_live/):
+    #    실제는 2027-01-07(木) 心斎橋BIGCAT 「夢喰NEON FINAL LIVE TOUR」 (1部 13:00/13:45 · 2部 17:30/18:15) — 1/7 공식 LivePocket 행 2장이 이미 정본.
+    #  ③ portal-idol-e2585e615b 「鳴ル神」 (idol_live 111711 → https://ticketdive.com/event/narukami-2nd-anniversary-tenkataihei):
+    #    실제는 2027-01-25(月) 心斎橋BIGCAT 「鳴ル神 二周年単独公演『天下泰平』」 OPEN 19:00/START 19:30.
+    #  → 1/1 빈 시간 카드로 남기지 않고 뺀다(공식 BIGCAT 에 1/1 공연 없음).
+    "portal-idol-27ad3ec292",
+    "portal-idol-b31665e0e1",
+    "portal-idol-e2585e615b",
+    # 2027-01-01 15:20 JST — 「松山あおい「あけおね2027」」 중복 1쌍.
+    #  공식 松山あおい http://aoi-15days.com/live.html : 2027年1月1日(金)深夜〜1月2日(土)早朝 · 秋葉原ハンドレッド7 · 予約→TIGET 547715.
+    #  TIGET 행 portal-tige-636d4f9d4d(START 23:55 · EVENT_FIELD_PATCHES로 OPEN 23:30/START 23:55 보강)이 정본,
+    #  같은 공연을 제목만 다르게 받고 시각이 빈 idolgenba 행 portal-idol-e0e68e83a5 을 뺀다.
+    "portal-idol-e0e68e83a5",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
@@ -3997,6 +4030,31 @@ def drop_non_admission_events(events: list):
     kept, dropped = [], 0
     for ev in events or []:
         if is_non_admission_event(ev):
+            dropped += 1
+            continue
+        kept.append(ev)
+    return kept, dropped
+
+
+def is_notice_event(ev: dict) -> bool:
+    """공연이 아니라 휴업·휴관·운영 안내문 카드인가(제목 기준)."""
+    if not isinstance(ev, dict):
+        return False
+    for key in ("artist", "artistJa", "title", "name"):
+        if is_notice_event_title(ev.get(key)):
+            return True
+    return False
+
+
+def drop_notice_events(events: list):
+    """휴업·휴관·운영 안내문이 공연 제목으로 들어온 카드를 뺀다 → (kept, dropped).
+
+    2027-01-01 SHIBUYA DESEO '1月1日～3日までは休業…' 오수집 재발 방지 — 어느 경로(라이브하우스 자동 수집·
+    포털 캐시·스냅샷·수동)에서 들어와도 공개 산출물 직전에 한 번 더 거른다.
+    """
+    kept, dropped = [], 0
+    for ev in events or []:
+        if is_notice_event(ev):
             dropped += 1
             continue
         kept.append(ev)
@@ -4148,7 +4206,11 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
     dropped_past = 0
     dropped_curated = 0
     dropped_same = 0
+    dropped_notice = 0
     for ent in entries:
+        if is_notice_event_title(ent["title"]):
+            dropped_notice += 1  # 휴업·휴관 안내문이 <span class="title"> 로 들어온 것(SHIBUYA DESEO 2027-01-01)
+            continue
         title_norm = _norm_name(ent["title"])
         if not title_norm:
             continue
@@ -4215,8 +4277,11 @@ def build_auto_events(entries: list, curated: list, today: datetime.date, now: d
             _decorate_from_detail(ev, ent["detail"])
         events.append(ev)
     events.sort(key=lambda e: (e["start"], e["id"]))
-    return events, {"dropped_past": dropped_past, "dropped_curated": dropped_curated,
-                    "dropped_same": dropped_same, "kept": len(events)}
+    stats = {"dropped_past": dropped_past, "dropped_curated": dropped_curated,
+             "dropped_same": dropped_same, "kept": len(events)}
+    if dropped_notice:
+        stats["dropped_notice"] = dropped_notice
+    return events, stats
 
 
 def collect_livehouse_auto(curated: list, today: datetime.date, now: datetime.datetime, prev_events=None):
@@ -4324,6 +4389,7 @@ def load_auto_events() -> list:
         kept, _ = drop_owarai_only_venue_events(kept)
         kept, _ = drop_non_idol_venue_events(kept)
         kept, _ = drop_duplicate_events(kept)
+        kept, _ = drop_notice_events(kept)  # 스냅샷에 남은 휴업·휴관 안내문 카드(2027-01-01 DESEO) 제거
         for e in kept:  # 스냅샷에 남은 안내문 출연진('詳細画像をご確認下さい。' 등)은 공개 산출물에서 뺀다.
             strip_placeholder_lineup(e)
         return kept
@@ -5259,6 +5325,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         events, dropped_alias_dup = dedupe_alias_duplicate_events(events)
         dropped_dup += len(dropped_alias_dup)
         events, dropped_non_admission = drop_non_admission_events(events)
+        events, dropped_notice = drop_notice_events(events)
         rep = dict(doc.get("report") or {})
         rep.update({"status": "cached", "age_hours": round(age, 1), "events_now": len(events)})
         rep.update(mstats)
@@ -5274,6 +5341,8 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
             rep["dropped_duplicate"] = dropped_dup
         if dropped_non_admission:
             rep["dropped_non_admission"] = dropped_non_admission
+        if dropped_notice:
+            rep["dropped_notice"] = dropped_notice
         if td_stat is not None:
             rep["ticketdive_refresh"] = td_stat
         if td_text is not None and td_cache_path and not dry:
@@ -5295,7 +5364,7 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
         text = None
         td_changed = bool(td_stat and (td_stat.get("td_added") or td_stat.get("td_patched")))
         manual_changed = bool(mstats and mstats.get("manual_patched"))
-        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or td_changed or manual_changed or cleaned_placeholder or split_dup:
+        if dropped_band or dropped_owarai or dropped_non_idol_venue or dropped_excluded_team or dropped_dup or dropped_non_admission or dropped_notice or td_changed or manual_changed or cleaned_placeholder or split_dup:
             new_doc = dict(doc)
             new_doc["events"] = events
             new_doc["report"] = rep
@@ -5345,6 +5414,10 @@ def load_portal_events(today: datetime.date, now: datetime.datetime, dry: bool =
     events, dropped_non_admission = drop_non_admission_events(events)
     if dropped_non_admission:
         report["dropped_non_admission"] = dropped_non_admission
+    # 휴업·휴관 안내문이 공연 제목으로 들어온 카드 — 새 수집 결과에도 적용(2027-01-01 DESEO 재발 방지).
+    events, dropped_notice = drop_notice_events(events)
+    if dropped_notice:
+        report["dropped_notice"] = dropped_notice
     report["status"] = "collected"
     # 2026-12-31 — 새 수집 결과에도 출연진 메타 행(東京アイドル劇場（アイゲキ）·お目当て無し 등)을 저장 전에 뺀다.
     cleaned_placeholder = 0
@@ -11020,6 +11093,10 @@ def main(argv=None) -> int:
         events, dropped_non_admission = drop_non_admission_events(events)
         if dropped_non_admission:
             print("IDOL_NON_ADMISSION dropped=%d total=%d" % (dropped_non_admission, len(events)))
+        # 휴업·휴관·운영 안내문 카드 — 어느 경로로 들어왔든 공연 카드로 세우지 않는다(2027-01-01 DESEO 재발 방지).
+        events, dropped_notice = drop_notice_events(events)
+        if dropped_notice:
+            print("IDOL_NOTICE_EVENT dropped=%d total=%d" % (dropped_notice, len(events)))
         # 팬 제보(반영済) 공연 — 운영이 확인한 것만. 실패해도 기본 일정은 그대로.
         user_report = {"user_kept": 0, "user_dropped": 0}
         if os.environ.get("IDOL_USER_EVENTS", "1").strip() != "0":
@@ -11548,6 +11625,16 @@ def main(argv=None) -> int:
                 print("MISSING_PROFILES rc=%d" % _mp_rc)
             except Exception as exc:  # noqa: BLE001 — 큐 갱신 실패가 메인 동기화를 막지 않는다
                 print("MISSING_PROFILES error %s" % type(exc).__name__)
+            # ⏰ 당일~D-3 공연 시간 미확정·휴업/휴관 안내문 가드(0크레딧) — data/targets/missing_times_near.json
+            #    2027-01-01 세나님 지시("이런건 서비스 자체 신뢰도야" · "재발방지 해줘") — 공개 색인에서 자동 탐지해 기록한다.
+            try:
+                import export_missing_times_near as _missing_times
+                _mt = _missing_times.run(os.path.join(BASE, "data"), today.isoformat())
+                _mtc = _mt["counts"]
+                print("MISSING_TIMES_NEAR missing=%d today=%d notice=%d" % (
+                    _mtc["missingTimes"], _mtc["missingTimesToday"], _mtc["noticePattern"]))
+            except Exception as exc:  # noqa: BLE001 — 가드 리포트 실패가 메인 동기화를 막지 않는다
+                print("MISSING_TIMES_NEAR error %s" % type(exc).__name__)
             # 📈 YouTube·TikTok 실측 자동 갱신분을 SNS 합계에 반영(크레딧 0) — 6시간 sync-team-profiles 가
             #    `data/team_profiles_state/sns_measure/cache.json` 에 새로 잰 값을 쌓으면, `data/sns_sources/`
             #    스냅샷에 덧씌워 `data/idol_sns_totals.json` · `data/sns_totals_report.json` 을 다시 만든다.

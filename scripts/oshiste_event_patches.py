@@ -371,6 +371,59 @@ EVENT_FIELD_PATCHES = {
         "price_ja": "前売 ¥3,000 / 当日 ¥3,500（+1D ¥700）",
         "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/544466"}],
     },
+    # 2027-01-01 신뢰도 수리 — 오늘(1/1) 시간이 비어 있던 공연 4건의 공식 원문 확인값.
+    # ① LuvHz新年会 (portal-idol-597b372c6f · 2027-01-01 LIVE HOUSE KuRaGe) — 공식 판매 페이지
+    #    NeonSign 공식 온라인숍 PAY ID https://payid.jp/item/171873327 「2027 1/1 LuvHz 2027最速新年会
+    #    16:00-19:00頃 心斎橋KuRaGe 参加費7000円」. idolgenba 는 시각 미게재(출처: LuvHz 공식 TimeTree).
+    #    KuRaGe 공식 사이트 월간 목록에는 1/1 게재 없음 → 시각 근거는 공식 판매 페이지(16:00 시작, 19:00頃 종료).
+    "portal-idol-597b372c6f": {
+        "time": "16:00~19:00경",
+        "timeJa": "16:00〜19:00頃",
+        "startTime": "16:00",
+        "endTime": "19:00",
+        "timeText": "START 16:00 / CLOSE 19:00",
+        "price": "참가 ¥7,000",
+        "price_ja": "参加 ¥7,000",
+        "ticketLinks": [{"label": "PAY ID", "url": "https://payid.jp/item/171873327"}],
+    },
+    # ② 特撮がるずフリーライブ＆鳳神ヤツルギ12 ミニアクションショー (portal-idol-f759285da6 · 2027-01-01 東京ドイツ村)
+    #    공식 特撮がるず https://t-girlz.jp/schedule/detail.php?id=4102 타임테이블:
+    #    11:00 優先入場整理券配布 / 11:50 入場開始 / 12:00~12:30 特撮がるず フリーライブ /
+    #    12:40~13:00 鳳神ヤツルギ12 ミニアクションショー / 13:30~14:30 合同チェキ・撮影会 (관람무료).
+    #    도쿄ドイツ村 공식 https://t-doitsumura.co.jp/parkevent/huri/ 도 1/1(金) マルクトプラッツおかの上ステージ 로 게재.
+    "portal-idol-f759285da6": {
+        "time": "OPEN 11:50 / START 12:00",
+        "timeJa": "OPEN 11:50 / START 12:00",
+        "openTime": "11:50",
+        "startTime": "12:00",
+        "endTime": "14:30",
+        "timeText": "OPEN 11:50 / START 12:00 / CLOSE 14:30",
+        "ticketLinks": [{"label": "公式", "url": "https://t-girlz.jp/schedule/detail.php?id=4102"}],
+    },
+    # ③ 2027年1月1日(金)深夜 松山あおいの深夜新年会「あけおね2027」 (portal-tige-636d4f9d4d · TIGET 547715)
+    #    공식 TIGET https://tiget.net/events/547715 : 開場 23:30 / 開演 23:55 / 終演後 4:15頃
+    #    (タイムテーブル 4:00~4:15 ライブ③, 4:15~ 片づけ). 松山あおい 공식 http://aoi-15days.com/live.html 도 같은 TIGET 링크.
+    #    같은 공연을 제목만 다르게 받아온 idolgenba 행 portal-idol-e0e68e83a5 는 중복 제거 목록에서 뺐다.
+    "portal-tige-636d4f9d4d": {
+        "time": "OPEN 23:30 / START 23:55",
+        "timeJa": "OPEN 23:30 / START 23:55",
+        "openTime": "23:30",
+        "startTime": "23:55",
+        "endTime": "04:15",
+        "timeText": "OPEN 23:30 / START 23:55 / CLOSE 04:15",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/547715"}],
+    },
+    # ④ 愛野可奈カウントダウンライブ後オフ会 (portal-tige-6dcfefa619 · TIGET 550725 · 2027-01-01 神楽音/Kagurane)
+    #    공식 TIGET https://tiget.net/events/550725 : 2027年01月01日(金祝) 01:50開場 / 開場 01:50 / 開演 01:50
+    #    (1:50頃~ 初詣, 2:45~5:45 オフ会, 参加費 ¥5,500).
+    "portal-tige-6dcfefa619": {
+        "time": "OPEN 01:50 / START 01:50",
+        "timeJa": "OPEN 01:50 / START 01:50",
+        "openTime": "01:50",
+        "startTime": "01:50",
+        "timeText": "OPEN 01:50 / START 01:50",
+        "ticketLinks": [{"label": "TIGET", "url": "https://tiget.net/events/550725"}],
+    },
 }
 
 
