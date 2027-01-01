@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T17:25:00+09:00",
+ "generatedAt": "2027-01-01T20:29:27+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -171526,6 +171526,50 @@
     "idolgenba.com"
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-654edc61cc",
+   "status": "partial"
+  },
+  "gigi": {
+   "name": "Gigi",
+   "teamKey": "gigi",
+   "slug": "gigi",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-01T20:28:12+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "Gigi",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=Gigi&idol_type=group",
+    "resultCount": 1,
+    "candidates": [
+     "https://idolwatch.jp/group/2451"
+    ],
+    "queries": [
+     "Gigi"
+    ]
+   },
+   "bioJa": "Gigiは",
+   "bioJaSource": "https://idolgenba.com/groups/g-3da8512470",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-3da8512470",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-3da8512470",
    "status": "partial"
   }
  }
