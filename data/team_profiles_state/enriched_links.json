@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T13:50:03+09:00",
+ "generatedAt": "2027-01-01T15:04:33+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 5325,
-  "alreadyProfiled": 2162,
+  "teamsTotal": 5326,
+  "alreadyProfiled": 2163,
   "blank": 3163,
   "matchedExact": 4,
   "ambiguous": 0,
@@ -131,7 +131,6 @@
   "CANTOY",
   "FLOW",
   "LってなんのLですか？",
-  "Re:んね",
   "SAWA",
   "T.M.P",
   "UNION×CARAT",
@@ -208,6 +207,7 @@
   "みづきるな",
   "めぐ",
   "るん",
+  "アズラ＝メレク",
   "オフィスカジュアルズ",
   "三島想平",
   "三隅一輝",

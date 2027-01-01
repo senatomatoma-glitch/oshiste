@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T13:52:36+09:00",
+ "generatedAt": "2027-01-01T15:06:56+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -170988,6 +170988,286 @@
    ],
    "evidence": "idolwatch 이름 검색 'メンバー募集卍(バカは死ぬまでなおらない。)' → https://idolwatch.jp/group/113149 · idolwatch 프로필 https://idolwatch.jp/group/113149",
    "status": "ok"
+  },
+  "白瀬乃愛": {
+   "name": "白瀬乃愛",
+   "teamKey": "白瀬乃愛",
+   "slug": "t0bbd1bae",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T15:05:13+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "白瀬乃愛",
+    "resultCount": 0,
+    "queries": [
+     "白瀬乃愛"
+    ]
+   },
+   "bioJa": "白瀬乃愛は東京都を中心に活動するソロアイドル。",
+   "bioJaSource": "https://idolgenba.com/groups/g-465258ac4b",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-465258ac4b",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "matched",
+     "artistId": 1192413
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/noa_shirase",
+    "official": "https://noa-shirase.cho-miryo.jp/",
+    "instagram": "https://www.instagram.com/noa_shirase/",
+    "tiktok": "https://www.tiktok.com/@noa.shirase",
+    "youtube": "https://www.youtube.com/@noashirase"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/noa_shirase",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "official": {
+     "url": "https://noa-shirase.cho-miryo.jp/",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/noa_shirase/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fnoa_shirase%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@noa.shirase",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@noashirase",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/t0bbd1bae.webp",
+   "photoSourceUrl": "https://noa-shirase.cho-miryo.jp/ogp.jpg",
+   "photoSource": "official_site_og",
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com",
+    "tunecore.jp",
+    "official_site"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-465258ac4b · TuneCore Japan https://www.tunecore.co.jp/artists?id=1192413 · 공식 사이트 https://noa-shirase.cho-miryo.jp/",
+   "status": "ok"
+  },
+  "ワールドカオス": {
+   "name": "#ワールドカオス",
+   "teamKey": "ワールドカオス",
+   "slug": "worldkhaos2020",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-01T15:06:16+09:00",
+   "bioJa": "#ワールドカオスは東京都を拠点に活動していたアイドルグループ。現在は解散しています。",
+   "bioJaSource": "https://idolwatch.jp/group/34899",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 4,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-b3a02bb506",
+     "members": 3
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/worldkhaos_2020",
+    "official": "https://www.showroom-live.com/r/2d71c9424762",
+    "instagram": "https://www.instagram.com/worldchaos23"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/worldkhaos_2020",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "official": {
+     "url": "https://www.showroom-live.com/r/2d71c9424762",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%82%AB%E3%82%AA%E3%82%B9%E5%85%AC%E5%BC%8F%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB",
+     "ok": false,
+     "status": 404,
+     "verified": false
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/worldchaos23",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fworldchaos23&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    }
+   },
+   "photo": "images/worldkhaos2020.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_worldkhaos_2020.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "仔羊りみ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/cream_rimi",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/101119",
+     "photo": "images/worldkhaos2020-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_cream_rimi.webp",
+     "xUrlCheck": 403,
+     "nameKo": "시히츠지리미"
+    },
+    {
+     "name": "秋吉奏音",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/kanonchan_a",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/101120",
+     "photo": "images/worldkhaos2020-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_kanonchan_a.webp",
+     "xUrlCheck": 403,
+     "nameKo": "아키요시소오토"
+    },
+    {
+     "name": "陽咲りあ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/ria_creamsoda_",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/101121",
+     "photo": "images/worldkhaos2020-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_ria_creamsoda_.webp",
+     "xUrlCheck": 403,
+     "nameKo": "요사키리아"
+    },
+    {
+     "name": "四葉りん",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/ythrin_khaos_s2",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/172084",
+     "photo": "images/worldkhaos2020-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_ythrin_khaos_s2.webp",
+     "xUrlCheck": 403,
+     "nameKo": "요츠바린"
+    }
+   ],
+   "memberNames": [
+    "仔羊りみ",
+    "秋吉奏音",
+    "陽咲りあ",
+    "四葉りん"
+   ],
+   "membersKo": [
+    "시히츠지리미",
+    "아키요시소오토",
+    "요사키리아",
+    "요츠바린"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "idolgenba.com",
+    "official_site"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/34899 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-b3a02bb506 · 공식 사이트 https://www.showroom-live.com/r/2d71c9424762",
+   "status": "ok"
+  },
+  "294つくし": {
+   "name": "294(つくし)",
+   "teamKey": "294つくし",
+   "slug": "294",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-01T15:06:50+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "294つくし",
+    "resultCount": 0,
+    "queries": [
+     "294(つくし)",
+     "294つくし"
+    ]
+   },
+   "bioJa": "294(つくし)は",
+   "bioJaSource": "https://idolgenba.com/groups/g-87187d70be",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-87187d70be",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-87187d70be",
+   "status": "partial"
   }
  }
 }
