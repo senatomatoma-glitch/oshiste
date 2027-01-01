@@ -289,7 +289,7 @@ class Round25NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2541)
+        self.assertEqual(len(rows), 2551)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -354,7 +354,7 @@ class Round25CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 2900)
         self.assertGreaterEqual(round(pct, 2), 85.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertEqual(len(self.prof_doc["teams"]), 2541)
+        self.assertEqual(len(self.prof_doc["teams"]), 2551)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
             row = self.tby.get(NORM(name))
@@ -388,17 +388,17 @@ class Round25CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2541)
+        self.assertEqual(sm["totalTeams"], 2551)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 817)
+        self.assertEqual(len(aimi) - 1, 821)  # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀 추가 → 821
         # YouTube 확인 팀은 수집 큐에서 빠진다
         for name in ("明地まどか", "望月エリス", "北林楓", "＋tic color", "石川彩楓"):
             self.assertNotIn(name, aimi_teams, name)   # ＋tic color·石川彩楓 = 2026-12-31 delta2 YouTube 확인
         self.assertIn("とわにゃ", aimi_teams)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 911)
+        self.assertEqual(len(tiktok) - 1, 912)  # 2027-01-01 大福あん TikTok 링크 신규 프로필 → 912
         self.assertIn("茶飯", tt_teams)
         self.assertIn("枕芸者しと", tt_teams)
         self.assertIn("北林楓", tt_teams)

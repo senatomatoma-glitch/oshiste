@@ -852,6 +852,20 @@ TEAM_ALIASES.update({
     "カンロチ": "カンロヂ//COOL",
     "めぐりん from 立ドル （立教大学）": "立教アイドル研究会",
 })
+# 2027-01-01 오사카 빈 프로필 50팀 보강 — 별칭 8건(공식 사이트·정본 프로필 대조 확인).
+#  · RiiNA → 彩月莉愛: 공식 사이트 https://satsuki-riina.com/ 'ポップな「彩月莉愛」とロックな「RiiNA」の２つの名義を使い分け' · X @stk_riina.
+#  · 飴色りんご·紫藤らら·陽咲みお·明鏡みらの·世野つばさ·茉野ゆに·白神れべる → chuLa: chuLa 공식 사이트 https://scot-inc.jp/chula/ 현 멤버 7명 표기·
+#    정본 프로필 memberProfiles 7명 등재 · 2027-02-23 ちゅらとトキメキ♡お届けツアー OSAKA(バナナホール) 라인업이 chuLa 와 멤버 7명을 함께 전개.
+TEAM_ALIASES.update({
+    "RiiNA": "彩月莉愛",
+    "飴色りんご": "chuLa",
+    "紫藤らら": "chuLa",
+    "陽咲みお": "chuLa",
+    "明鏡みらの": "chuLa",
+    "世野つばさ": "chuLa",
+    "茉野ゆに": "chuLa",
+    "白神れべる": "chuLa",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6701,6 +6715,41 @@ ROUND28SCAN_NON_IDOL_ARTIST = (
 ROUND28_DUP_SPLIT_ARTIST = ("Ayaka（ECLAT）",)
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND28SCAN_NON_IDOL_ARTIST + ROUND28_DUP_SPLIT_ARTIST})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND28SCAN_NON_IDOL_ARTIST + ROUND28_DUP_SPLIT_ARTIST})
+
+# 2027-01-01 오사카 빈 프로필 50팀 보강 — 오사카 지역 빈 팀 중 확인된 비아이돌 20팀(target_type=artist 16 · character 4)을 정정.
+#  · artist 16 (전원 idol 이벤트 출연 표기로만 잡혀 있던 비아이돌 — 공식 X·공식 사이트·프로필 확인 · 분모만 −16):
+#    · あかね — X @aknx1x2x7x 프로필 200(3,470) 'あかね@ロックシンガー' '東京拠点のロックシンガー' · 공식 YouTube xxakn1207xx · anison.info 大阪府出身 · 2027-01-03 激熱紅白2027 주최자. 록 싱어(아이돌 아님).
+#    · たかりな — 歯科衛生シンガー · YouTube @takarinadental · artspot.live 프로필(兵庫県姫路市出身) · Eggs dhxartist 'ソロシンガー' · 激熱紅白2027 출연. 싱어송라이터(아이돌 아님).
+#    · 蟹江敬子 — X @KcoKanye 프로필 200(8,215) '蟹江敬子@Sheglapes' 'メタルバンド@sheglapes Vo&法螺貝' · linktr.ee/kco.kanye · 大人向けアイドル를 자칭하는 밴드 보컬·퍼포머(아이돌 그룹 아님 · 경계선).
+#    · 尾形春水 — X @harunaogatajp 프로필 200(37,272) 'はーちん（尾形春水）' '@FHP_JP プロデューサー' · lit.link/harunaogatajp · 元モーニング娘。 (1999-02-15 大阪府出身) · 2026-10 FULL HOUSE PROJECT 프로듀서 · 2027-03-22 IDOL COLLECTION FESTIVAL 출연. 가수·유튜버·프로듀서(아이돌 아님 · 경계선).
+#    · LYL — X @LYL_BAND 프로필 200(3,584) 'LYL-リル- サキュバスとねこたちによる摩訶不思議な演奏＆踊りのガールズバンド' · lit.link/lyl2024 · Vo.羽生ゆか @yukanyun_ Gal.にょん @nyonokookooko Ba.西園寺くるみ @krm_bass082 Dt.けいくん @doutei_red Dance.おっけー☆まつり @OK_matsuri. 걸즈밴드(아이돌 아님).
+#    · Eye(@_Eye_0_) — Eventernote actors 85965(あい). 클럽·일렉트로닉 무대(GOLD DISC·NIGHT HIKE 2026 幕張メッセ·KMNPARTY 渋谷WOMB·GAL+ clubasia·表参道WALL&WALL)에 서는 DJ/뮤지션 — 아이돌 아님.
+#    · 川村玲奈 — X @reina_kawamura6 프로필 200(55,559) 'アイムエンタープライズ所属の声優' · 学園アイドルマスター 篠澤広役 · 大阪府出身 · 2027-03-14 学園アイドルマスター リリースイベント 출연. 성우(아이돌 아님).
+#    · 橘めい — 一家Dumb Rock! 보컬캐스트 橘めい（Gt.&Vo. 須賀蕾叶役） · ブシロードミュージック 2026-12-12 1st GIG 프레스릴리스 · CDJournal. 성우(아이돌 아님).
+#    · 涼泉桜花 — 一家Dumb Rock! 보컬캐스트 涼泉桜花（Gt.&Vo. 馬橋心玖役） · 위 프레스릴리스·CDJournal. 성우(아이돌 아님).
+#    · 薬師寺李有 — millsage 汐見蛍（key,vo／CV.薬師寺李有） · CDJournal millsage. 성우(아이돌 아님).
+#    · 仲町あられ·宮永ののか·峰月律·藤都子·千石ユノ — BanG Dream! 夢限大みゅーたいぷ 멤버 5인(그룹 행은 이미 target_type=character·category null) · 2027-03-06 夢限大みゅーたいぷ 2nd Album リリースイベント(アニメイト大阪日本橋·eventernote 496156/496157) 멤버 표기. 실연 밴드 멤버·성우(아이돌 아님).
+#    · Lisa — 이 행의 출처는 포털 1건(2027-02-06 ECLAT Vol.2·世界館 ticketdive.com/event/eclat2) · 라운드28 확정대로 ECLAT 라인업 댄서 전원 artist · 같은 정규화 이름의 COUNTDOWN JAPAN 26/27 LiSA(가수)도 artist — 어느 쪽이든 아이돌 아님.
+#    · 環 — X @TAMAKI_Andante 프로필 200(173) '環' '@Cafe_Andante' 'チェキとか写メとか #環zip' · 카페&바 Andante(大阪日本橋) 캐스트로 체키·사메회 중심 활동 · 2027-02-06 wkwk★Internet_fes·おつかれいんたーねっとふぇす(LivePocket mz8pi) 'Tamaki/環' 출연 — 메이드카페·체키계 퍼포머(아이돌 그룹 아님 · 경계선).
+#    · ようよう — 淀川蘭子 공식 사이트 https://yodogawaranko.amebaownd.com/ '大阪生まれ大阪育ち、元ミス道頓堀！…新人演歌歌手【淀川蘭子】' · アカデミー・エンターテイメント '歌手／MC／マルチタレント' · Eventernote 표기 'ようよう(淀川蘭子)'. 연가가수·MC(아이돌 아님).
+#  · character 4 (BanG Dream!·蓮ノ空女学院 유닛 · category null):
+#    · DOLLCHESTRA — 蓮ノ空女学院スクールアイドルクラブ 유닛 (2027-03-14 蓮ノ空 ニューシングル リリースイベント 大阪 · eventernote 504841) · 같은 그룹 행 '蓮ノ空女学院スクールアイドルクラブ'는 이미 character.
+#    · みらくらぱーく！ — 蓮ノ空女学院スクールアイドルクラブ 유닛 (위 이벤트 504841 라인업).
+#    · 一家Dumb Rock! — BanG Dream! Our Notes 밴드 · X @DumbRock_ofc 프로필 200(31,747) · bang-dream.com/artist/ikka-dumb-rock/ · 2027-03-07 難波御堂筋ホール 릴리스 이벤트 출연.
+#    · millsage — BanG Dream! Our Notes 밴드 · X @millsage_ofc 프로필 200(40,000) · bang-dream.com/artist/millsage/ · 위 이벤트 503497/503498 출연.
+#  성분: 초등학생 이하 확인 0건(전원 성인·성우·밴드) · 랭킹(data/idol_member_followers.json) 팀·멤버명 겹침 0 · 전원 blank(미커버) → artist 16·character 4 전환 시 분모만 −20 · artist+underground 금지 가드 준수(category artist/None).
+ROUND29SCAN_OSAKA50_NON_IDOL_ARTIST = (
+    "あかね", "たかりな", "蟹江敬子", "尾形春水", "LYL", "Eye(@_Eye_0_)", "川村玲奈",
+    "橘めい", "涼泉桜花", "薬師寺李有", "仲町あられ", "宮永ののか", "峰月律", "藤都子", "千石ユノ", "ようよう",
+    "Lisa", "環",
+)
+ROUND29SCAN_OSAKA50_CHARACTER = (
+    "DOLLCHESTRA", "みらくらぱーく！", "一家Dumb Rock!", "millsage",
+)
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND29SCAN_OSAKA50_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND29SCAN_OSAKA50_NON_IDOL_ARTIST})
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND29SCAN_OSAKA50_CHARACTER})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND29SCAN_OSAKA50_CHARACTER})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"

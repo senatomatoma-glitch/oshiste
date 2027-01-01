@@ -100,6 +100,7 @@ _NON_IDOL_ROOKIE_TEAM_NAMES = ("Requiem HARU.", "ZIYOLA")
 _ROOKIE_TEAM_OVERRIDES = {
     "auto-shangrila-9867": "ウザ好き！",          # ウザ好き！ Debut LIVE 「LOVE OVERFLOW」 @下北沢シャングリラ
     "portal-tick-c3985a16da": "Atelier Palette",  # アトリエパレット デビューライブ (TicketDive 出演: Atelier Palette)
+    "auto-clubdrop-57326": "AMUTA",               # 大阪お披露目無銭公演 -黎明- (アメリカ村 DROP 공식 스케줄 [ACT] AMUTA · WHITE LINE 공식)
 }
 
 # 신인 아님 — 이미 데뷔·활동 중인 팀의 원맨·생일·DVD 발매·정기공연 (2026-12-27 T-373 공식 확인 제외 추천 7건).

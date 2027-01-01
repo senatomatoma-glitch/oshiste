@@ -79,7 +79,8 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
-        self.assertEqual(len(self.aimi_targets) - 1, 817)
+        # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀(にょロボてぃくす·藤本あん·ちぇりーぱれっと) 추가 → 817→820행
+        self.assertEqual(len(self.aimi_targets) - 1, 821)
         for name in DELTA2:
             self.assertNotIn(name, teams, name)
 
