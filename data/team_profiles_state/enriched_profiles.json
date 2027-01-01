@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T20:29:27+09:00",
+ "generatedAt": "2027-01-02T06:49:35+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -171570,6 +171570,97 @@
     "idolgenba.com"
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-3da8512470",
+   "status": "partial"
+  },
+  "k": {
+   "name": "K",
+   "teamKey": "k",
+   "slug": "ta7ee38bb",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-02T06:47:32+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "K",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=K&idol_type=group",
+    "resultCount": 30,
+    "candidates": [
+     "https://idolwatch.jp/group/2864",
+     "https://idolwatch.jp/group/21725",
+     "https://idolwatch.jp/group/2564",
+     "https://idolwatch.jp/group/2716",
+     "https://idolwatch.jp/group/97548"
+    ],
+    "queries": [
+     "K"
+    ]
+   },
+   "bioJa": "Kは",
+   "bioJaSource": "https://idolgenba.com/groups/g-e3ef795e22",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-e3ef795e22",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-e3ef795e22",
+   "status": "partial"
+  },
+  "knightofround": {
+   "name": "KNIGHT of ROUND",
+   "teamKey": "knightofround",
+   "slug": "knightofround",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-02T06:48:31+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "KNIGHTofROUND",
+    "resultCount": 0,
+    "queries": [
+     "KNIGHT of ROUND",
+     "KNIGHTofROUND"
+    ]
+   },
+   "bioJa": "KNIGHT of ROUNDは東京都を中心に活動するアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-ebaaabce26",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-ebaaabce26",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-ebaaabce26",
    "status": "partial"
   }
  }
