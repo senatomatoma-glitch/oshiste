@@ -95,9 +95,11 @@ class Ochame6FixTests(unittest.TestCase):
         data = (ROOT / miku["photo"]).read_bytes()
         self.assertEqual(data[:4], b"RIFF")
         self.assertEqual(data[8:12], b"WEBP")
-        from PIL import Image
-        im = Image.open(ROOT / miku["photo"])
-        self.assertEqual(im.size, (300, 300))
+        # 300×300 확인 — CI 에 Pillow 가 없으므로 WebP(VP8) 헤더에서 직접 읽는다(표준 라이브러리만)
+        self.assertEqual(data[12:16], b"VP8 ")
+        w = int.from_bytes(data[26:28], "little") & 0x3FFF
+        h = int.from_bytes(data[28:30], "little") & 0x3FFF
+        self.assertEqual((w, h), (300, 300))
         # 6명 전원 사진 보유
         self.assertEqual(sum(1 for m in self.mp if m.get("photo") and (ROOT / m["photo"]).exists()), 6)
 
