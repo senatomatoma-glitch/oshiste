@@ -1929,6 +1929,11 @@ def main(argv=None):
     ap.add_argument("--status", action="store_true", help="진행 현황만 출력")
     ap.add_argument("--image-size", type=int, default=400)
     ap.add_argument("--member-image-size", type=int, default=300)
+    ap.add_argument("--no-sns-measure", action="store_true",
+                    help="수집 뒤 YouTube·TikTok 팔로워 공개 HTML 실측(oshiste_sns_measure)을 건너뛴다")
+    ap.add_argument("--sns-measure-budget", type=float,
+                    default=float(os.environ.get("OSHISTE_SNS_MEASURE_BUDGET", "480")),
+                    help="팔로워 실측에 쓸 최대 시간(초) — 기본 480")
     args = ap.parse_args(argv)
 
     if not os.path.exists(args.teams):
@@ -1974,6 +1979,22 @@ def main(argv=None):
     s._save()
     s.write_report(links_doc, targets=targets, done=done, failed=failed)
     print(f"[done] profiles={len(s.profiles_doc.get('teams', {}))} · fetch stats={s.fetcher.stats}")
+
+    # 📈 YouTube·TikTok 팔로워 실측 자동 갱신(무료 공개 HTML · 크레딧 0) — 6시간마다 이 스텝이 이어받는다.
+    #    이미 실측값이 있는 팀만 `data/team_profiles_state/sns_measure/cache.json` 에 다시 재고,
+    #    5분 Sheet Sync 의 sync_idol_stay 훅이 `data/idol_sns_totals.json` 을 리빌드한다.
+    #    실패·차단은 기존 값 보존(추정치 금지). OSHISTE_SNS_MEASURE=0 또는 --no-sns-measure 로 끈다.
+    if not args.no_sns_measure and os.environ.get("OSHISTE_SNS_MEASURE", "1").strip() != "0":
+        try:
+            import oshiste_sns_measure as _sns_measure
+            _root = os.path.dirname(here)
+            _rep = _sns_measure.measure(_root, budget_s=args.sns_measure_budget)
+            print("[sns-measure] yt checked=%s ok=%s · tt checked=%s ok=%s · stopped=%s · %ss" % (
+                _rep["youtube"]["checked"], _rep["youtube"]["ok"],
+                _rep["tiktok"]["checked"], _rep["tiktok"]["ok"],
+                _rep.get("stopped"), _rep.get("elapsed_s")))
+        except Exception as exc:  # noqa: BLE001 — 실측 실패가 프로필 수집을 막지 않는다
+            print("[sns-measure] error %s: %s" % (type(exc).__name__, exc))
     return 0
 
 

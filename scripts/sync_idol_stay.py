@@ -10687,13 +10687,28 @@ def main(argv=None) -> int:
         today = now.date()
         updated = now.strftime("%Y-%m-%d %H:%M JST")
         dry = os.environ.get("DRY_RUN", "") == "1"
+        # 🔁 크레딧 0 프로필 자동 병합 — sync_team_profiles.py 가 `data/team_profiles_state/` 에 쌓은
+        #    '확실한 공식 프로필/SNS'만 라이브(`data/idol_team_profiles.json` · `assets/teams/`)로 옮긴다.
+        #    보호(키즈 3팀 · Cocotte · 금지 출처 · 동명이인/충돌) 가드는 `scripts/oshiste_auto_merge.py`.
+        #    GitHub App 에 workflows 권한이 없어 워크플로는 못 고치므로, 5분 Sheet Sync 의 이 스텝이
+        #    이어받아 `git add -A` 로 커밋·푸시한다. 병합이 있었으면 25분 게이트를 건너뛰고 페이지를 다시 만든다.
+        auto_merged = 0
+        if not dry and os.environ.get("OSHISTE_AUTO_MERGE", "1").strip() != "0":
+            try:
+                import oshiste_auto_merge as _auto_merge
+                _am = _auto_merge.apply_staged(BASE)
+                auto_merged = len(_am.get("merged") or [])
+                print("AUTO_MERGE merged=%d held=%d changed=%s" % (
+                    auto_merged, len(_am.get("held") or []), _am.get("changed")))
+            except Exception as exc:  # noqa: BLE001 — 자동 병합 실패가 메인 동기화를 막지 않는다
+                print("AUTO_MERGE error %s" % type(exc).__name__)
         cur_hash = inputs_hash()
 
         try:
             gate = int(os.environ.get("IDOL_GATE_MINUTES", "25"))
         except ValueError:
             gate = 25
-        if gate > 0 and not dry and os.environ.get("IDOL_FORCE", "") != "1":
+        if gate > 0 and not dry and os.environ.get("IDOL_FORCE", "") != "1" and not auto_merged:
             age = _gate_age_minutes(now)
             if age is not None and 0 <= age < gate:
                 if _gate_input_hash() == cur_hash:
@@ -11310,6 +11325,17 @@ def main(argv=None) -> int:
                 print("MISSING_PROFILES rc=%d" % _mp_rc)
             except Exception as exc:  # noqa: BLE001 — 큐 갱신 실패가 메인 동기화를 막지 않는다
                 print("MISSING_PROFILES error %s" % type(exc).__name__)
+            # 📈 YouTube·TikTok 실측 자동 갱신분을 SNS 합계에 반영(크레딧 0) — 6시간 sync-team-profiles 가
+            #    `data/team_profiles_state/sns_measure/cache.json` 에 새로 잰 값을 쌓으면, `data/sns_sources/`
+            #    스냅샷에 덧씌워 `data/idol_sns_totals.json` · `data/sns_totals_report.json` 을 다시 만든다.
+            #    이미 실측값이 있는 팀의 숫자만 갱신하고 유효 팀 수(counts)가 달라지면 스스로 중단한다.
+            try:
+                import oshiste_sns_measure as _sns_measure
+                _sm = _sns_measure.rebuild_totals(BASE)
+                print("SNS_MEASURE_REBUILD changed=%s applied=%s skipped=%s" % (
+                    _sm.get("changed"), json.dumps(_sm.get("applied") or {}), _sm.get("skipped")))
+            except Exception as exc:  # noqa: BLE001 — 리빌드 실패가 메인 동기화를 막지 않는다
+                print("SNS_MEASURE_REBUILD error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
