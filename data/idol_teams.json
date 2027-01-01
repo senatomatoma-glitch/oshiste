@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T19:52:04+09:00",
+ "generatedAt": "2027-01-01T21:14:18+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 5336,
+  "teams": 5338,
   "gender": {
    "male": 52,
    "female": 143,
    "mixed": 10,
-   "null": 5131
+   "null": 5133
   },
   "category": {
-   "underground": 3145,
+   "underground": 3147,
    "major": 468,
    "artist": 1453,
    "null": 270
@@ -27,7 +27,7 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3639,
+   "idol": 3641,
    "artist": 1631,
    "character": 66,
    "celebrity": 0
@@ -33749,6 +33749,83 @@
    ]
   },
   {
+   "name": "クマリデパート",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-a53311df23 · TuneCore Japan https://www.tunecore.co.jp/artists?id=982810 · lit.link https://lit.link/qumalidepart · 공식 사이트 https://www.qumalidepart.com/ · 2026-12-29 라운드8: bioJa 인원 문구 ６人組→5人組 정정(小田アヤネ 2026-11-27 졸업 → 공식 멤버 페이지 2026-11-30 갱신 5명 체제, 데이터 members 5명과 일치). · 2026-12-29 라운드11 별칭 승격: '七瀬マナ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '桃々シオン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '楓フウカ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '葵ミヅキ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '鈴音リン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
+   "photo": "assets/teams/t8884cef4.webp",
+   "bioJa": "『世界のこころのデパート』をコンセプトに活動する5人組アイドルグループ。ご来店いただいた全てのお客様に幸せと笑顔をお届けします。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "七瀬 マナ",
+    "桃々シオン",
+    "楓 フウカ",
+    "葵 ミヅキ",
+    "鈴音リン"
+   ],
+   "links": {
+    "x": "https://x.com/qumalidepart",
+    "official": "https://www.qumalidepart.com/",
+    "instagram": "https://www.instagram.com/qumalidepart/",
+    "tiktok": "https://www.tiktok.com/@qumalidepart",
+    "youtube": "https://www.youtube.com/@qumalidepart",
+    "link": "https://lit.link/qumalidepart"
+   },
+   "memberProfiles": [
+    {
+     "name": "七瀬 マナ",
+     "nameKo": "시치세 마나",
+     "photo": "assets/teams/t8884cef4-m1.webp"
+    },
+    {
+     "name": "桃々シオン",
+     "nameKo": "모모모모시온",
+     "photo": "assets/teams/t8884cef4-m2.webp"
+    },
+    {
+     "name": "楓 フウカ",
+     "nameKo": "모미지 후우카",
+     "photo": "assets/teams/t8884cef4-m3.webp"
+    },
+    {
+     "name": "葵 ミヅキ",
+     "nameKo": "아오이 미즈키",
+     "photo": "assets/teams/t8884cef4-m4.webp"
+    },
+    {
+     "name": "鈴音リン",
+     "nameKo": "스즈네린",
+     "photo": "assets/teams/t8884cef4-m5.webp"
+    }
+   ],
+   "aliases": [
+    "七瀬マナ",
+    "桃々シオン",
+    "楓フウカ",
+    "葵ミヅキ",
+    "鈴音リン"
+   ],
+   "photoSource": "official_site_og",
+   "photoSourceUrl": "https://www.qumalidepart.com/wp/wp-content/themes/qumalidepart_202302/assets/images/ogp.jpg",
+   "nameKo": "쿠마리데파토",
+   "membersKo": [
+    "시치세 마나",
+    "모모모모시온",
+    "모미지 후우카",
+    "아오이 미즈키",
+    "스즈네린"
+   ]
+  },
+  {
    "name": "ココロシンドローム",
    "gender": null,
    "category": "underground",
@@ -34259,6 +34336,85 @@
     "호시노아이리사키",
     "미츠키루나",
     "사하쿠나츠미"
+   ]
+  },
+  {
+   "name": "メリーパレード",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 9,
+   "evidence": "contacts.csv 정확 매칭(팀명 'メリーパレード' → _norm_name 'メリーパレード')",
+   "photo": "assets/teams/merryparade0513.webp",
+   "bioJa": "メリーパレードは2023年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「可愛い元気」。現在5人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "汐崎くれあ",
+    "矢ケ崎なな",
+    "宮瀬すみれ",
+    "日和咲あみ",
+    "七瀬璃虹"
+   ],
+   "links": {
+    "x": "https://x.com/merryparade0513",
+    "youtube": "https://www.youtube.com/@merryparade0513",
+    "tiktok": "https://www.tiktok.com/@mrpchan_513",
+    "instagram": "https://www.instagram.com/merryparade_official/"
+   },
+   "memberProfiles": [
+    {
+     "name": "汐崎くれあ",
+     "nameKo": "시오사키쿠레아",
+     "photo": "assets/teams/merryparade0513-m1.webp",
+     "xUrl": "https://x.com/merryp_kurea",
+     "instagramUrl": "https://www.instagram.com/merryp_kurea/"
+    },
+    {
+     "name": "矢ケ崎なな",
+     "nameKo": "야케사키나나",
+     "photo": "assets/teams/merryparade0513-m2.webp",
+     "xUrl": "https://x.com/merryp_nana",
+     "instagramUrl": "https://www.instagram.com/merryp_nana/"
+    },
+    {
+     "name": "宮瀬すみれ",
+     "nameKo": "미야세스미레",
+     "photo": "assets/teams/merryparade0513-m3.webp",
+     "xUrl": "https://x.com/merryp_sumire",
+     "instagramUrl": "https://www.instagram.com/merryparade_sumire/"
+    },
+    {
+     "name": "日和咲あみ",
+     "nameKo": "히요리사키아미",
+     "photo": "assets/teams/merryparade0513-m4.webp",
+     "xUrl": "https://x.com/merryp_ami",
+     "tiktokUrl": "https://www.tiktok.com/@mp_hiyo",
+     "instagramUrl": "https://www.instagram.com/merryp_ami/"
+    },
+    {
+     "name": "七瀬璃虹",
+     "nameKo": "시치세리니지",
+     "photo": "assets/teams/merryparade0513-m5.webp",
+     "xUrl": "https://x.com/merryp_riko2",
+     "tiktokUrl": "https://www.tiktok.com/@riko._.0427",
+     "instagramUrl": "https://www.instagram.com/merryp_riko/"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_merryparade0513.webp",
+   "nameKo": "메리파레도",
+   "membersKo": [
+    "시오사키쿠레아",
+    "야케사키나나",
+    "미야세스미레",
+    "히요리사키아미",
+    "시치세리니지"
    ]
   },
   {
@@ -41019,83 +41175,6 @@
    ]
   },
   {
-   "name": "クマリデパート",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-a53311df23 · TuneCore Japan https://www.tunecore.co.jp/artists?id=982810 · lit.link https://lit.link/qumalidepart · 공식 사이트 https://www.qumalidepart.com/ · 2026-12-29 라운드8: bioJa 인원 문구 ６人組→5人組 정정(小田アヤネ 2026-11-27 졸업 → 공식 멤버 페이지 2026-11-30 갱신 5명 체제, 데이터 members 5명과 일치). · 2026-12-29 라운드11 별칭 승격: '七瀬マナ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '桃々シオン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '楓フウカ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '葵ミヅキ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '鈴音リン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
-   "photo": "assets/teams/t8884cef4.webp",
-   "bioJa": "『世界のこころのデパート』をコンセプトに活動する5人組アイドルグループ。ご来店いただいた全てのお客様に幸せと笑顔をお届けします。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "七瀬 マナ",
-    "桃々シオン",
-    "楓 フウカ",
-    "葵 ミヅキ",
-    "鈴音リン"
-   ],
-   "links": {
-    "x": "https://x.com/qumalidepart",
-    "official": "https://www.qumalidepart.com/",
-    "instagram": "https://www.instagram.com/qumalidepart/",
-    "tiktok": "https://www.tiktok.com/@qumalidepart",
-    "youtube": "https://www.youtube.com/@qumalidepart",
-    "link": "https://lit.link/qumalidepart"
-   },
-   "memberProfiles": [
-    {
-     "name": "七瀬 マナ",
-     "nameKo": "시치세 마나",
-     "photo": "assets/teams/t8884cef4-m1.webp"
-    },
-    {
-     "name": "桃々シオン",
-     "nameKo": "모모모모시온",
-     "photo": "assets/teams/t8884cef4-m2.webp"
-    },
-    {
-     "name": "楓 フウカ",
-     "nameKo": "모미지 후우카",
-     "photo": "assets/teams/t8884cef4-m3.webp"
-    },
-    {
-     "name": "葵 ミヅキ",
-     "nameKo": "아오이 미즈키",
-     "photo": "assets/teams/t8884cef4-m4.webp"
-    },
-    {
-     "name": "鈴音リン",
-     "nameKo": "스즈네린",
-     "photo": "assets/teams/t8884cef4-m5.webp"
-    }
-   ],
-   "aliases": [
-    "七瀬マナ",
-    "桃々シオン",
-    "楓フウカ",
-    "葵ミヅキ",
-    "鈴音リン"
-   ],
-   "photoSource": "official_site_og",
-   "photoSourceUrl": "https://www.qumalidepart.com/wp/wp-content/themes/qumalidepart_202302/assets/images/ogp.jpg",
-   "nameKo": "쿠마리데파토",
-   "membersKo": [
-    "시치세 마나",
-    "모모모모시온",
-    "모미지 후우카",
-    "아오이 미즈키",
-    "스즈네린"
-   ]
-  },
-  {
    "name": "シンダーエラ",
    "gender": null,
    "category": "underground",
@@ -41527,85 +41606,6 @@
     "아이사키유우리",
     "珖夜ゼラ",
     "시즈키렌게"
-   ]
-  },
-  {
-   "name": "メリーパレード",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 8,
-   "evidence": "contacts.csv 정확 매칭(팀명 'メリーパレード' → _norm_name 'メリーパレード')",
-   "photo": "assets/teams/merryparade0513.webp",
-   "bioJa": "メリーパレードは2023年結成、東京都を拠点に活動するアイドルグループ。ひとことで言うと「可愛い元気」。現在5人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "汐崎くれあ",
-    "矢ケ崎なな",
-    "宮瀬すみれ",
-    "日和咲あみ",
-    "七瀬璃虹"
-   ],
-   "links": {
-    "x": "https://x.com/merryparade0513",
-    "youtube": "https://www.youtube.com/@merryparade0513",
-    "tiktok": "https://www.tiktok.com/@mrpchan_513",
-    "instagram": "https://www.instagram.com/merryparade_official/"
-   },
-   "memberProfiles": [
-    {
-     "name": "汐崎くれあ",
-     "nameKo": "시오사키쿠레아",
-     "photo": "assets/teams/merryparade0513-m1.webp",
-     "xUrl": "https://x.com/merryp_kurea",
-     "instagramUrl": "https://www.instagram.com/merryp_kurea/"
-    },
-    {
-     "name": "矢ケ崎なな",
-     "nameKo": "야케사키나나",
-     "photo": "assets/teams/merryparade0513-m2.webp",
-     "xUrl": "https://x.com/merryp_nana",
-     "instagramUrl": "https://www.instagram.com/merryp_nana/"
-    },
-    {
-     "name": "宮瀬すみれ",
-     "nameKo": "미야세스미레",
-     "photo": "assets/teams/merryparade0513-m3.webp",
-     "xUrl": "https://x.com/merryp_sumire",
-     "instagramUrl": "https://www.instagram.com/merryparade_sumire/"
-    },
-    {
-     "name": "日和咲あみ",
-     "nameKo": "히요리사키아미",
-     "photo": "assets/teams/merryparade0513-m4.webp",
-     "xUrl": "https://x.com/merryp_ami",
-     "tiktokUrl": "https://www.tiktok.com/@mp_hiyo",
-     "instagramUrl": "https://www.instagram.com/merryp_ami/"
-    },
-    {
-     "name": "七瀬璃虹",
-     "nameKo": "시치세리니지",
-     "photo": "assets/teams/merryparade0513-m5.webp",
-     "xUrl": "https://x.com/merryp_riko2",
-     "tiktokUrl": "https://www.tiktok.com/@riko._.0427",
-     "instagramUrl": "https://www.instagram.com/merryp_riko/"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_merryparade0513.webp",
-   "nameKo": "메리파레도",
-   "membersKo": [
-    "시오사키쿠레아",
-    "야케사키나나",
-    "미야세스미레",
-    "히요리사키아미",
-    "시치세리니지"
    ]
   },
   {
@@ -63324,6 +63324,80 @@
    ]
   },
   {
+   "name": "Re:CØRE",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 5,
+   "evidence": "유키 X 조회(2026-12-29) 공식 X @recore_staff (팔로워 951) — X22/P1 622팀 확정분 · 2026-12-30 라운드19: members 5명(Neko·Rena·Ema·Yuna·Fuu) 보강 — idolwatch group/185335 · 멤버 사진 5장(idolwatch 멤버 이미지).",
+   "photo": "assets/teams/recre.webp",
+   "bioJa": "➖Break the Fake. Find Your Core.➖ 器用に生きられなくたっていい。その傷ごと愛して\"魂\"を鳴らせ。 #ReCORE #りこあ",
+   "members": [
+    "Neko",
+    "Rena",
+    "Ema",
+    "Yuna",
+    "Fuu"
+   ],
+   "links": {
+    "x": "https://x.com/recore_staff",
+    "official": "https://recore.bitfan.id/",
+    "instagram": "https://www.instagram.com/recore_staff/",
+    "tiktok": "https://www.tiktok.com/@recore_staff"
+   },
+   "memberProfiles": [
+    {
+     "name": "Neko",
+     "nameKo": "네코",
+     "photo": "assets/teams/recre-m1.webp",
+     "photoSource": "idolwatch_group",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_neko1222.webp"
+    },
+    {
+     "name": "Rena",
+     "nameKo": "레나",
+     "photo": "assets/teams/recre-m2.webp",
+     "photoSource": "idolwatch_group",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Rena0909.webp"
+    },
+    {
+     "name": "Ema",
+     "nameKo": "에마",
+     "photo": "assets/teams/recre-m3.webp",
+     "photoSource": "idolwatch_group",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Ema0203.webp"
+    },
+    {
+     "name": "Yuna",
+     "nameKo": "유나",
+     "photo": "assets/teams/recre-m4.webp",
+     "photoSource": "idolwatch_group",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Yuna0821.webp"
+    },
+    {
+     "name": "Fuu",
+     "nameKo": "후우",
+     "photo": "assets/teams/recre-m5.webp",
+     "photoSource": "idolwatch_group",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Fuu1008.webp"
+    }
+   ],
+   "photoSource": "official_x_avatar",
+   "photoSourceUrl": "https://x.com/recore_staff",
+   "membersKo": [
+    "네코",
+    "레나",
+    "에마",
+    "유나",
+    "후우"
+   ]
+  },
+  {
    "name": "STRAWBERRY FEATHERSTAR",
    "gender": null,
    "category": "underground",
@@ -74220,80 +74294,6 @@
    "baseKo": "도쿄"
   },
   {
-   "name": "Re:CØRE",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "유키 X 조회(2026-12-29) 공식 X @recore_staff (팔로워 951) — X22/P1 622팀 확정분 · 2026-12-30 라운드19: members 5명(Neko·Rena·Ema·Yuna·Fuu) 보강 — idolwatch group/185335 · 멤버 사진 5장(idolwatch 멤버 이미지).",
-   "photo": "assets/teams/recre.webp",
-   "bioJa": "➖Break the Fake. Find Your Core.➖ 器用に生きられなくたっていい。その傷ごと愛して\"魂\"を鳴らせ。 #ReCORE #りこあ",
-   "members": [
-    "Neko",
-    "Rena",
-    "Ema",
-    "Yuna",
-    "Fuu"
-   ],
-   "links": {
-    "x": "https://x.com/recore_staff",
-    "official": "https://recore.bitfan.id/",
-    "instagram": "https://www.instagram.com/recore_staff/",
-    "tiktok": "https://www.tiktok.com/@recore_staff"
-   },
-   "memberProfiles": [
-    {
-     "name": "Neko",
-     "nameKo": "네코",
-     "photo": "assets/teams/recre-m1.webp",
-     "photoSource": "idolwatch_group",
-     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_neko1222.webp"
-    },
-    {
-     "name": "Rena",
-     "nameKo": "레나",
-     "photo": "assets/teams/recre-m2.webp",
-     "photoSource": "idolwatch_group",
-     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Rena0909.webp"
-    },
-    {
-     "name": "Ema",
-     "nameKo": "에마",
-     "photo": "assets/teams/recre-m3.webp",
-     "photoSource": "idolwatch_group",
-     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Ema0203.webp"
-    },
-    {
-     "name": "Yuna",
-     "nameKo": "유나",
-     "photo": "assets/teams/recre-m4.webp",
-     "photoSource": "idolwatch_group",
-     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Yuna0821.webp"
-    },
-    {
-     "name": "Fuu",
-     "nameKo": "후우",
-     "photo": "assets/teams/recre-m5.webp",
-     "photoSource": "idolwatch_group",
-     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_RC_Fuu1008.webp"
-    }
-   ],
-   "photoSource": "official_x_avatar",
-   "photoSourceUrl": "https://x.com/recore_staff",
-   "membersKo": [
-    "네코",
-    "레나",
-    "에마",
-    "유나",
-    "후우"
-   ]
-  },
-  {
    "name": "Re:♡",
    "gender": null,
    "category": "underground",
@@ -81331,19 +81331,6 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "미사오리제츠보쇼조"
-  },
-  {
-   "name": "新田恵海",
-   "gender": null,
-   "category": "artist",
-   "genres": [],
-   "target_type": "artist",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 4,
-   "evidence": "",
-   "nameKo": "닏타케이카이"
   },
   {
    "name": "日下このみ",
@@ -96280,6 +96267,19 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "오사누나라오사세테미요호토토기스"
+  },
+  {
+   "name": "新田恵海",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "",
+   "nameKo": "닏타케이카이"
   },
   {
    "name": "新穂姉妹",
@@ -131483,6 +131483,18 @@
    }
   },
   {
+   "name": "SUGAR♡VEIL",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
    "name": "SUMMER ROCKET",
    "gender": null,
    "category": "underground",
@@ -137818,6 +137830,19 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "카에카나(스푸라우토학원)"
+  },
+  {
+   "name": "かすみ草とステラ(4期生)",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": "",
+   "nameKo": "카스미쿠사토스테라(4키세이)"
   },
   {
    "name": "かすみ草とステラ２期生",
