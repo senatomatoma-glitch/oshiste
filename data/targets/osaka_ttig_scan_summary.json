@@ -1,0 +1,31 @@
+{
+ "generatedAt": "2027-01-02",
+ "region": "osaka (activity base 大阪 — idol_team_profiles.json base 기준, X 랭킹 등재 멤버 792명)",
+ "osakaRankedMembers": 792,
+ "tiktok": {
+  "uncollectedBefore": 585,
+  "added": 83,
+  "collectedAfter": 290,
+  "residual": 502,
+  "breakdown": {
+   "profileUrlOk": 2,
+   "xBioHubOk": 75,
+   "teamSiteHubOk": 6
+  }
+ },
+ "instagram": {
+  "uncollected": 597,
+  "withUrl": 125,
+  "urlFromMemberProfile": 14,
+  "urlFromXBioHub": 104,
+  "urlFromTeamSiteHub": 7,
+  "needUrlDiscovery": 472,
+  "followers": "null 유지 — Instagram 로그인 벽(429/login 리다이렉트)으로 이 환경에서 실측 불가"
+ },
+ "files": [
+  "data/targets/osaka_member_ig_targets.csv",
+  "data/targets/osaka_member_tiktok_residual.csv"
+ ],
+ "guards": "금지 출처 0건 · 보호 대상/미성년(カナちゃん🍑·みう·Cocotte そら #js6) 무변경 · 팀 공식/타인 계정 제외 · 추정치 0",
+ "notes": "IG CSV source: memberProfile=idol_team_profiles.json memberProfiles.instagramUrl / x_bio_hub=본인 X 공개 바이오 또는 본인 lit.link·1link 허브 / team_site_hub=팀 공식 사이트·팀 허브의 멤버 블록에서 확인된 공식 URL (팔로워 수는 비어 있음=null)."
+}
