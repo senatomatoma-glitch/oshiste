@@ -12,7 +12,12 @@
   를 합친 895항목에서 정제를 통과한 팀만 숫자로 쓴다. not_found·정제 제외·값이 비어 있는 팀은 모두 `tiktok: null`(미수집).
 - 팀마다 합계에 실제로 들어간 플랫폼 목록(platforms: x · youtube · instagram · tiktok)을 남긴다.
   화면은 이 목록으로 `X`, `X+YT`, `X+IG`, `X+TT`, `X+YT+IG`, `X+YT+TT`, `X+IG+TT`, `X+YT+IG+TT` 배지를 그린다.
-- 랭킹 대상 팀은 X 랭킹과 같은 `idol_member_followers.json` 의 teams(1,390팀)다 — X 가 항상 들어간다.
+- 랭킹 대상 팀은 X 랭킹과 같은 `idol_member_followers.json` 의 teams(1,385팀)다 — X 가 항상 들어간다.
+- 2027-01-01 솔로 SNS 복구: X 랭킹에 없는 **솔로**(`memberCount==1` 또는 `members` 1명)라도 가드
+  (K-POP·excludeFromRanking·비아이돌 artist/character·보호 플래그 privacyNotice/hidePhotosAndMemberX/
+  excludeFromPromotion·키즈 hold 3팀·개인 보호 Cocotte)를 모두 통과하고 `data/sns_sources/` 에 실측(ok)값이
+  있으면 `x: null`(절대 0 금지)로 `idol_sns_totals.json` 에 포함한다. X 가 없는 팀은 X 대비 배수
+  이상치 판정이 불가하므로 배수 가드만 적용하지 않는다(명백한 오매칭은 mismatch·공용 핸들/채널/URL 가드).
 - 가드 100% 유지: K-POP(팀명 한글)·excludeFromRanking·비아이돌(artist/character)
   ·초등학생 보호로 랭킹에서 빠진 팀/멤버는 넣지 않는다.
 - YouTube 정제
@@ -68,6 +73,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,6 +110,11 @@ YT_MISMATCH = {
         "match": {"status": "hidden"},
         "reason": "mismatch_private_account",
         "note": "@cutiestreet — channelTitle 'りー🍒' 개인 계정(비공개 상태 hidden). 숫자 없음",
+    },
+    "FLORERISA": {
+        "match": {"channelTitle": "ペパーミント"},
+        "reason": "mismatch_other_group",
+        "note": "프로필 YouTube @florerisa → channelTitle 'ペパーミント'(492) — FLORERISA(フロレリーサ) 채널이 아님(2027-01-01 공개 HTML 확인)",
     },
 }
 
@@ -207,6 +218,66 @@ TT_OUTLIER_MIN_FOLLOWERS = 100000
 
 # team 프로필의 category 가 아이돌이 아니면 랭킹에서 뺀다(비아이돌 가드).
 NON_IDOL_CATEGORIES = {"artist", "character", "non_idol", "band", "dancer"}
+
+# 2027-01-01 솔로 SNS 복구 가드 — 초등학생/키즈 보호 hold 3팀(sync_idol_stay.PROTECTED_KIDS_TEAM_NAMES 와 같은 값)과
+# 개인 보호(Cocotte)는 X 가 없어도 SNS 합계에 넣지 않는다.
+PROTECTED_KIDS_TEAM_NAMES = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
+PROTECTED_PERSONAL_PREFIXES = ("cocotte",)
+NAGOYA_KEYS = ("愛知", "名古屋", "아이치", "나고야")
+FUKUOKA_KEYS = ("福岡", "博多", "후쿠오카", "하카타")
+
+
+def norm_name(value):
+    """teamKey — sync_member_followers.norm_name 과 같은 규칙(NFKC 소문자, 문자·숫자만)."""
+    s = unicodedata.normalize("NFKC", str(value or "")).lower()
+    return re.sub(r"[^0-9a-z\u3041-\u30ff\u4e00-\u9fff\uac00-\ud7a3]+", "", s)
+
+
+_KIDS_NAME_KEYS = frozenset(norm_name(n) for n in PROTECTED_KIDS_TEAM_NAMES) \
+    | frozenset(norm_name(n.partition("(")[0]) for n in PROTECTED_KIDS_TEAM_NAMES)
+
+
+def is_solo_profile(profile):
+    """팀 프로필이 솔로(memberCount==1 또는 members 1명)인지."""
+    if not isinstance(profile, dict):
+        return False
+    if profile.get("memberCount") == 1:
+        return True
+    members = profile.get("members")
+    return isinstance(members, list) and len(members) == 1
+
+
+def is_protected_profile(name, profile):
+    """초등학생/키즈 보호·개인 보호 팀이면 True — X 미등록 솔로 복구에도 절대 넣지 않는다."""
+    if not isinstance(profile, dict):
+        profile = {}
+    if profile.get("privacyNotice"):
+        return True
+    if profile.get("hidePhotosAndMemberX") is True:
+        return True
+    if profile.get("excludeFromPromotion") is True:
+        return True
+    k = norm_name(name)
+    if k in _KIDS_NAME_KEYS:
+        return True
+    return any(k.startswith(p) for p in PROTECTED_PERSONAL_PREFIXES)
+
+
+def region_of_base(raw):
+    """팀 프로필 base 표기 → 지역(sync_member_followers.region_of 와 같은 규칙)."""
+    s = str(raw or "").strip()
+    if not s:
+        return "unknown"
+    s = unicodedata.normalize("NFKC", s)
+    if "大阪" in s or "오사카" in s:
+        return "osaka"
+    if "東京" in s or "도쿄" in s:
+        return "tokyo"
+    if any(k in s for k in NAGOYA_KEYS):
+        return "nagoya"
+    if any(k in s for k in FUKUOKA_KEYS):
+        return "fukuoka"
+    return "other"
 
 
 def load_json(path):
@@ -329,10 +400,12 @@ def clean_youtube(yt_doc, members_doc, profiles_doc):
             prof = profiles.get(name)
             if is_blocked_team(name, prof):
                 ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
-            else:
-                ex(name, "not_in_ranking", "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음")
-            continue
-        if is_blocked_team(name, profiles.get(name)):
+                continue
+            # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖이어도 가드 통과한 솔로면 x: null 로 포함
+            if not (is_solo_profile(prof) and not is_protected_profile(name, prof)):
+                ex(name, "not_in_ranking", "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음")
+                continue
+        elif is_blocked_team(name, profiles.get(name)):
             ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
             continue
         candidates.append({
@@ -369,6 +442,7 @@ def clean_youtube(yt_doc, members_doc, profiles_doc):
         if c["channelId"] in shared_channel_teams:
             continue
         values[c["team"]] = c["subscribers"]
+    solo_recovered = sorted(k for k in values if k not in rank_names)
 
     # 리포트에는 랭킹 안 후보를 하나라도 빼게 한 공용 채널 그룹만 남긴다.
     shared_report = []
@@ -396,6 +470,7 @@ def clean_youtube(yt_doc, members_doc, profiles_doc):
         "shared_channel_rule": ("병합 스냅샷 전체(랭킹 밖·미수집 포함)에서 같은 channelId 를 2팀 이상이 공유하면 "
                                 "랭킹 안 팀도 전부 제외(팀 단위 뻥튀기 방지)"),
         "verified_ok_examples": [k for k in values if k in YT_MISMATCH],
+        "solo_recovered": solo_recovered,
     }
     return values, report
 
@@ -557,20 +632,28 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
             prof = profiles.get(name)
             if is_blocked_team(name, prof):
                 ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀 (handle @%s)" % handle)
-            else:
-                ex(name, "not_in_ranking", "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @%s)" % handle)
-            continue
-        if is_blocked_team(name, profiles.get(name)):
+                continue
+            # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖이어도 가드 통과한 솔로면 x: null 로 포함
+            if not (is_solo_profile(prof) and not is_protected_profile(name, prof)):
+                ex(name, "not_in_ranking", "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @%s)" % handle)
+                continue
+        elif is_blocked_team(name, profiles.get(name)):
             ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀 (handle @%s)" % handle)
             continue
         rule = IG_MISMATCH.get(name)
         if rule and rule.get("handle") == handle:
             ex(name, rule["reason"], rule.get("note", "") + " | @%s followers=%s" % (handle, followers))
             continue
+        in_x_ranking = name in rank_names
         ok_rule = IG_VERIFIED_OK.get(name)
         if ok_rule and ok_rule.get("handle") == handle:
             candidates.append({"team": name, "handle": handle, "followers": followers,
-                               "ratio": followers / float(max(x_by_name.get(name, 0), 1)), "verified": True})
+                               "ratio": followers / float(max(x_by_name.get(name, 0), 1)) if in_x_ranking else None,
+                               "verified": True})
+            continue
+        if not in_x_ranking:
+            # X 미수집 팀 — X 대비 배수(outlier) 판정 불가. mismatch·공용 핸들·비계정 가드는 그대로 통과한 항목만.
+            candidates.append({"team": name, "handle": handle, "followers": followers, "ratio": None, "verified": False})
             continue
         ratio = followers / float(max(x_by_name.get(name, 0), 1))
         if ratio >= OUTLIER_MIN_RATIO and followers >= OUTLIER_MIN_FOLLOWERS:
@@ -599,6 +682,7 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
         final_candidates.append(c)
 
     values = {c["team"]: c["followers"] for c in final_candidates}
+    solo_recovered = sorted(k for k in values if k not in rank_names)
     report = {
         "meta": _yt_meta(ig_doc),
         "total_items": len(items),
@@ -607,7 +691,9 @@ def clean_instagram(ig_doc, members_doc, profiles_doc):
         "excluded": excluded,
         "shared_handle_groups": shared_groups,
         "verified_ok": [{"team": c["team"], "handle": c["handle"], "followers": c["followers"],
-                         "ratio": round(c["ratio"], 1)} for c in final_candidates if c["verified"]],
+                         "ratio": (round(c["ratio"], 1) if c["ratio"] is not None else None)}
+                        for c in final_candidates if c["verified"]],
+        "solo_recovered": solo_recovered,
     }
     return values, report
 
@@ -684,16 +770,19 @@ def clean_tiktok(tt_doc, members_doc, profiles_doc):
             prof = profiles.get(name)
             if is_blocked_team(name, prof):
                 ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
-            else:
-                ex(name, "not_in_ranking", "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음")
-            continue
-        if is_blocked_team(name, profiles.get(name)):
+                continue
+            # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖이어도 가드 통과한 솔로면 x: null 로 포함
+            if not (is_solo_profile(prof) and not is_protected_profile(name, prof)):
+                ex(name, "not_in_ranking", "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음")
+                continue
+        elif is_blocked_team(name, profiles.get(name)):
             ex(name, "kpop_guard", "K-POP·비아이돌·랭킹 제외 팀")
             continue
+        in_x_ranking = name in rank_names
         candidates.append({
             "team": name, "handle": handle, "followers": followers, "url": url,
             "nickname": _tt_nickname(it.get("note")),
-            "ratio": followers / float(max(x_by_name.get(name, 0), 1)),
+            "ratio": followers / float(max(x_by_name.get(name, 0), 1)) if in_x_ranking else None,
         })
 
     # 공용/중복 URL — 어느 팀 몫인지 알 수 없으므로 공유 팀 모두 제외(YT 공용 채널과 같은 원칙).
@@ -723,15 +812,17 @@ def clean_tiktok(tt_doc, members_doc, profiles_doc):
         if ok_rule and ok_rule.get("handle") == c["handle"]:
             values[c["team"]] = c["followers"]
             verified_ok.append({"team": c["team"], "handle": c["handle"], "followers": c["followers"],
-                                "ratio": round(c["ratio"], 1)})
+                                "ratio": (round(c["ratio"], 1) if c["ratio"] is not None else None)})
             continue
-        if c["ratio"] >= TT_OUTLIER_MIN_RATIO and c["followers"] >= TT_OUTLIER_MIN_FOLLOWERS:
+        # X 미수집 팀(ratio None)은 X 대비 배수 판정 불가 — mismatch·공용 URL·영상 URL 가드만 통과한 항목.
+        if c["ratio"] is not None and c["ratio"] >= TT_OUTLIER_MIN_RATIO and c["followers"] >= TT_OUTLIER_MIN_FOLLOWERS:
             ex(c["team"], "ratio_outlier",
                "TikTok %s vs X %s (%.1f배) — 이상치 가드(>=%d배 · >=%s) | @%s" % (
                    c["followers"], x_by_name.get(c["team"], 0), c["ratio"],
                    TT_OUTLIER_MIN_RATIO, TT_OUTLIER_MIN_FOLLOWERS, c["handle"]))
             continue
         values[c["team"]] = c["followers"]
+    solo_recovered = sorted(k for k in values if k not in rank_names)
 
     tt_meta = _yt_meta(tt_doc)
     tt_meta["platform"] = "tiktok"
@@ -746,6 +837,7 @@ def clean_tiktok(tt_doc, members_doc, profiles_doc):
         "outlier_guard": {"min_ratio": TT_OUTLIER_MIN_RATIO, "min_followers": TT_OUTLIER_MIN_FOLLOWERS},
         "mismatch": {k: {"handle": v["handle"], "reason": v["reason"], "note": v["note"]}
                      for k, v in TT_MISMATCH.items()},
+        "solo_recovered": solo_recovered,
     }
     return values, report
 
@@ -801,6 +893,35 @@ def merge_tiktok_docs(tt_doc, tt_batch2_doc):
     return merged, applied, info
 
 
+def merge_tiktok_extra(merged_items, tt_extra_doc):
+    """TikTok 추가 배치(2027-01-01 솔로 SNS 복구 실측) — 이미 스냅샷에 있는 팀은 건너뛰고 신규 팀만 더한다."""
+    existing = {str(it.get("team") or "").strip() for it in merged_items}
+    added, skipped = [], []
+    for it in _iter_items(tt_extra_doc):
+        if not isinstance(it, dict):
+            continue
+        team = str(it.get("team") or "").strip()
+        if not team or team in existing:
+            skipped.append(team)
+            continue
+        rec = {
+            "team": team,
+            "tiktok_url": it.get("tiktok_url") or it.get("url"),
+            "followers": it.get("followers"),
+            "status": it.get("status") or "not_found",
+            "http_code": it.get("http_code", 200),
+            "note": it.get("note") or "",
+            "followers_display": it.get("followers_display"),
+            "fetched_at": it.get("fetched_at"),
+            "category": it.get("category"),
+            "source": it.get("source") or "solo",
+        }
+        added.append(rec)
+        existing.add(team)
+    info = {"rows": len(added), "skipped_existing": len(skipped)}
+    return added, skipped, info
+
+
 def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
     """수집 스냅샷에 없던 타깃 팀(신규 유입) — 0 이 아니라 미수집으로 둔다."""
     items = _iter_items(tt_doc)
@@ -827,7 +948,7 @@ def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
 
 def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
           tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None, yt_aimi_docs=None,
-          yt_newsns_docs=None):
+          yt_newsns_docs=None, yt_solo_docs=None, tt_solo_docs=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
     yt_merged = yt_doc
@@ -896,7 +1017,32 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             })
         yt_newsns_info = {"rows": ns_added_total, "skipped_existing": ns_skipped_total}
         yt_newsns_last = yt_newsns_docs[-1] or {}
-    if yt_batch2_doc is not None or yt_aimi_docs or yt_newsns_docs:
+    # 2027-01-01 솔로 SNS 복구 — X 미등록 솔로의 공식 프로필 YouTube 링크 공개 HTML 실측 배치(신규 팀만)
+    yt_solo_docs = list(yt_solo_docs or [])
+    yt_solo_info = None
+    yt_solo_batches = []
+    if yt_solo_docs:
+        ys_added_total, ys_skipped_total = 0, 0
+        ys_files = source_files.get("youtube_solo_files") or []
+        for yi, bdoc in enumerate(yt_solo_docs):
+            ys_added, _ys_skipped, _ysinfo = merge_aimi_youtube(yt_items, bdoc)
+            yt_items = yt_items + ys_added
+            ys_added_total += _ysinfo["rows"]
+            ys_skipped_total += _ysinfo["skipped_existing"]
+            yt_solo_batches.append({
+                "batch": (bdoc or {}).get("batch"),
+                "file": (ys_files[yi] if yi < len(ys_files) else None) or source_files.get("youtube_solo"),
+                "collectedAt": (bdoc or {}).get("collectedAt"),
+                "verifiedAt": (bdoc or {}).get("verifiedAt"),
+                "source": (bdoc or {}).get("source"),
+                "rows": _ysinfo["rows"],
+                "skipped_existing": _ysinfo["skipped_existing"],
+                "counts": (bdoc or {}).get("counts") or {},
+                "rejected": list((bdoc or {}).get("rejected") or []),
+            })
+        yt_solo_info = {"rows": ys_added_total, "skipped_existing": ys_skipped_total}
+        yt_solo_last = yt_solo_docs[-1] or {}
+    if yt_batch2_doc is not None or yt_aimi_docs or yt_newsns_docs or yt_solo_docs:
         yt_merged = {
             "platform": "youtube",
             "collectedAt": (yt_batch2_doc or {}).get("collectedAt") or yt_doc.get("collectedAt"),
@@ -935,10 +1081,24 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                 "source": yt_newsns_last.get("source"),
             },
         }
+    if yt_solo_info is not None:
+        yt_report["solo"] = {
+            "rows": yt_solo_info["rows"],
+            "skipped_existing": yt_solo_info["skipped_existing"],
+            "batches": yt_solo_batches,
+            "meta": {
+                "file": yt_solo_batches[-1]["file"] if yt_solo_batches else source_files.get("youtube_solo"),
+                "collectedAt": yt_solo_last.get("collectedAt"),
+                "verifiedAt": yt_solo_last.get("verifiedAt"),
+                "source": yt_solo_last.get("source"),
+            },
+        }
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
     tt_merged = None
     tt_applied = []
     tt_merge_info = None
+    tt_solo_docs = list(tt_solo_docs or [])
+    tt_solo_info = None
     if tt_doc is not None:
         if tt_batch2_doc is not None:
             merged_items, tt_applied, tt_merge_info = merge_tiktok_docs(tt_doc, tt_batch2_doc)
@@ -949,10 +1109,35 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             }
         else:
             tt_merged = tt_doc
+        if tt_solo_docs:
+            ts_added_total, ts_skipped_total = 0, 0
+            ts_batches = []
+            base_items = list(_iter_items(tt_merged))
+            for ti, bdoc in enumerate(tt_solo_docs):
+                ts_added, _ts_skipped, _tsinfo = merge_tiktok_extra(base_items, bdoc)
+                base_items.extend(ts_added)
+                ts_added_total += _tsinfo["rows"]
+                ts_skipped_total += _tsinfo["skipped_existing"]
+                ts_batches.append({
+                    "batch": (bdoc or {}).get("batch"),
+                    "file": source_files.get("tiktok_solo_files", [None] * len(tt_solo_docs))[ti]
+                            if source_files.get("tiktok_solo_files") else source_files.get("tiktok_solo"),
+                    "collectedAt": (bdoc or {}).get("collectedAt") or (bdoc or {}).get("completed_at"),
+                    "rows": _tsinfo["rows"],
+                    "skipped_existing": _tsinfo["skipped_existing"],
+                    "counts": (bdoc or {}).get("counts") or {},
+                    "rejected": list((bdoc or {}).get("rejected") or []),
+                })
+            tt_merged = dict(tt_merged)
+            tt_merged["results"] = base_items
+            tt_solo_info = {"rows": ts_added_total, "skipped_existing": ts_skipped_total,
+                            "batches": ts_batches}
         tt_values, tt_report = clean_tiktok(tt_merged, members_doc, profiles_doc)
         if tt_merge_info is not None:
             tt_report["merge"] = tt_merge_info
             tt_report["corrections_applied"] = tt_applied
+        if tt_solo_info is not None:
+            tt_report["solo"] = tt_solo_info
         tt_report["pending_targets"] = pending_tiktok_targets(tt_merged, tt_targets, members_doc)
     else:
         tt_values, tt_report = {}, None
@@ -1000,7 +1185,52 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "uncollected": uncollected,
         })
 
-    rows.sort(key=lambda r: (-r["total"], -r["x"], r["name"]))
+    # 2027-01-01 솔로 SNS 복구 — X 랭킹(idol_member_followers teams)에 없는 솔로라도 가드 통과 +
+    # sns_sources 실측(ok)이 있으면 x: null 로 포함한다(절대 0 금지 · X 미수집 표시).
+    row_names = {r["name"] for r in rows}
+    solo_recovered_names = []
+    profiles = _profile_index(profiles_doc)
+    for prof in (profiles_doc.get("teams") or []):
+        if not isinstance(prof, dict):
+            continue
+        name = str(prof.get("name") or "").strip()
+        if not name or name in row_names:
+            continue
+        if not is_solo_profile(prof):
+            continue
+        if is_blocked_team(name, prof) or is_protected_profile(name, prof):
+            continue
+        yt = yt_values.get(name)
+        ig = ig_values.get(name)
+        tt = tt_values.get(name)
+        if yt is None and ig is None and tt is None:
+            continue
+        vals = {"x": None, "youtube": yt, "instagram": ig, "tiktok": tt}
+        platforms = [p for p in PLATFORMS if vals[p] is not None]
+        uncollected = [p for p in PLATFORMS if vals[p] is None]
+        cat = prof.get("category") if prof.get("category") in ("major", "underground") else "underground"
+        base = str(prof.get("base") or "").strip()
+        rows.append({
+            "name": name,
+            "teamKey": norm_name(name),
+            "photo": str(prof.get("photo") or ""),
+            "category": cat,
+            "tier": "major" if cat == "major" else "underground",
+            "base": base,
+            "region": region_of_base(prof.get("base") or prof.get("baseKo") or ""),
+            "x": None,
+            "youtube": yt,
+            "instagram": ig,
+            "tiktok": tt,
+            "total": (yt or 0) + (ig or 0) + (tt or 0),
+            "platforms": platforms,
+            "uncollected": uncollected,
+            "soloRecovered": True,
+        })
+        row_names.add(name)
+        solo_recovered_names.append(name)
+
+    rows.sort(key=lambda r: (-r["total"], -(r["x"] or 0), r["name"]))
     tier_count = {"major": 0, "underground": 0}
     out_teams = []
     badge_counts = defaultdict(int)
@@ -1013,6 +1243,7 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
         rec.update(r)
         out_teams.append(rec)
 
+    with_x = sum(1 for r in out_teams if r["x"] is not None)
     with_yt = sum(1 for r in out_teams if r["youtube"] is not None)
     with_ig = sum(1 for r in out_teams if r["instagram"] is not None)
     with_tt = sum(1 for r in out_teams if r["tiktok"] is not None)
@@ -1043,6 +1274,13 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "verifiedAt": yt_newsns_last.get("verifiedAt"),
             "rows": (yt_newsns_info or {}).get("rows"),
         }
+    if yt_solo_docs:
+        yt_source["solo"] = {
+            "file": yt_solo_batches[-1]["file"] or "result_python_solo_yt_2027-01-01.json",
+            "collectedAt": yt_solo_last.get("collectedAt"),
+            "verifiedAt": yt_solo_last.get("verifiedAt"),
+            "rows": (yt_solo_info or {}).get("rows"),
+        }
     tt_source = {"status": "uncollected"}
     if tt_report is not None:
         tt_source = {"file": tt_report["meta"].get("file") or source_files.get("tiktok") or "result_python_tiktok_2026-12-30.json",
@@ -1055,13 +1293,20 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                 "newTeamRows": (tt_merge_info or {}).get("new_team_rows"),
                 "correctionsApplied": (tt_merge_info or {}).get("corrections_applied"),
             }
+        if tt_solo_info is not None:
+            tt_source["solo"] = {
+                "file": tt_solo_info["batches"][-1]["file"] if tt_solo_info.get("batches") else source_files.get("tiktok_solo"),
+                "collectedAt": tt_solo_info["batches"][-1].get("collectedAt") if tt_solo_info.get("batches") else None,
+                "rows": tt_solo_info.get("rows"),
+            }
     doc = {
         "schema": 1,
         "version": 1,
         "generatedAt": now.astimezone(JST).isoformat(timespec="seconds"),
         "isSample": False,
         "note": ("실측 SNS 합계 — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워. "
-                 "수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이며 합계에서 뺀다."),
+                 "수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이며 합계에서 뺀다. "
+                 "X 랭킹 밖 솔로도 실측이 있는 플랫폼만으로 포함하며 X 는 null(미수집)로 둔다."),
         "sources": {
             "x": {
                 "file": "data/idol_member_followers.json",
@@ -1078,13 +1323,15 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
         "platformLabels": {"x": "X", "youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"},
         "counts": {
             "teams": len(out_teams),
-            "x": len(out_teams),
+            "x": with_x,
             "youtube": with_yt,
             "instagram": with_ig,
             "tiktok": with_tt,
             "youtubeAndInstagram": with_both,
+            "soloRecovered": len(solo_recovered_names),
             "badges": dict(sorted(badge_counts.items())),
             "uncollectedTeams": {
+                "x": len(out_teams) - with_x,
                 "youtube": len(out_teams) - with_yt,
                 "instagram": len(out_teams) - with_ig,
                 "tiktok": len(out_teams) - with_tt,
@@ -1116,6 +1363,34 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "youtube_shared_channel_all_excluded": True,
             "instagram_shared_handle_all_excluded": True,
             "instagram_shared_handle_notes": IG_SHARED_HANDLE_NOTES,
+            "solo_recovery": {"x_null_allowed": True, "zero_never": True,
+                              "protected_kids_hold": list(PROTECTED_KIDS_TEAM_NAMES),
+                              "protected_personal_prefixes": list(PROTECTED_PERSONAL_PREFIXES)},
+        },
+        "soloRecovery": {
+            "rule": ("X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·"
+                     "보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). "
+                     "X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지."),
+            "soloProfiles": sum(1 for t in (profiles_doc.get("teams") or [])
+                                if isinstance(t, dict) and is_solo_profile(t)),
+            "soloMissingFromXRanking": sum(
+                1 for t in (profiles_doc.get("teams") or [])
+                if isinstance(t, dict) and is_solo_profile(t)
+                and str(t.get("name") or "").strip() not in {
+                    str(x.get("name") or "").strip() for x in teams}),
+            "recoveredTeams": len(solo_recovered_names),
+            "recoveredNames": sorted(solo_recovered_names),
+            "byPlatform": {
+                "youtube": len(yt_report.get("solo_recovered") or []),
+                "instagram": len(ig_report.get("solo_recovered") or []),
+                "tiktok": (len((tt_report or {}).get("solo_recovered") or []) if tt_report else 0),
+            },
+            "xNullLargest": sorted(
+                [{"team": r["name"], "platform": p, "value": r[p]}
+                 for r in out_teams if r["x"] is None
+                 for p in ("youtube", "instagram", "tiktok")
+                 if r[p] is not None and r[p] >= 100000],
+                key=lambda x: -x["value"]),
         },
         "youtube": yt_report,
         "instagram": ig_report,
@@ -1143,6 +1418,10 @@ def main(argv=None):
     ap.add_argument("--tt", default=None, help="TikTok 결과 JSON 경로(없으면 TikTok 은 전 팀 미수집)")
     ap.add_argument("--tt-batch2", default=None,
                     help="TikTok 배치2 결과 JSON(신규 64팀 results + 오기 수정 corrections) — --tt 와 함께 병합")
+    ap.add_argument("--yt-solo", action="append", default=None,
+                    help="X 미등록 솔로 YouTube 실측 배치 JSON(2027-01-01 솔로 복구 — 신규 팀만 병합)")
+    ap.add_argument("--tt-solo", action="append", default=None,
+                    help="X 미등록 솔로 TikTok 실측 배치 JSON(2027-01-01 솔로 복구 — 신규 팀만 병합)")
     ap.add_argument("--tt-targets", default=os.path.join(BASE, "data", "targets", "tiktok_targets.csv"),
                     help="현재 TikTok 타깃 CSV(신규 유입 미수집 팀 대조용)")
     ap.add_argument("--members", default=MEMBERS_PATH)
@@ -1155,9 +1434,11 @@ def main(argv=None):
     yt_doc = load_json(args.yt)
     yt_batch2_doc = load_json(args.yt_batch2) if args.yt_batch2 else None
     yt_aimi_docs = [load_json(p) for p in (args.yt_aimi or [])]
+    yt_solo_docs = [load_json(p) for p in (args.yt_solo or [])]
     ig_doc = load_json(args.ig)
     tt_doc = load_json(args.tt) if args.tt else None
     tt_batch2_doc = load_json(args.tt_batch2) if args.tt_batch2 else None
+    tt_solo_docs = [load_json(p) for p in (args.tt_solo or [])]
     members_doc = load_json(args.members)
     profiles_doc = load_json(args.profiles) if os.path.exists(args.profiles) else {"teams": []}
     tt_targets = _read_targets_csv(args.tt_targets) if tt_doc is not None else None
@@ -1171,9 +1452,16 @@ def main(argv=None):
         source_files["tiktok"] = os.path.basename(args.tt)
     if args.tt_batch2:
         source_files["tiktok_batch2"] = os.path.basename(args.tt_batch2)
+    if args.yt_solo:
+        source_files["youtube_solo"] = os.path.basename(args.yt_solo[-1])
+        source_files["youtube_solo_files"] = [os.path.basename(p) for p in args.yt_solo]
+    if args.tt_solo:
+        source_files["tiktok_solo"] = os.path.basename(args.tt_solo[-1])
+        source_files["tiktok_solo_files"] = [os.path.basename(p) for p in args.tt_solo]
     doc, report = build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc,
                         source_files=source_files, tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc,
-                        yt_batch2_doc=yt_batch2_doc, yt_aimi_docs=yt_aimi_docs)
+                        yt_batch2_doc=yt_batch2_doc, yt_aimi_docs=yt_aimi_docs,
+                        yt_solo_docs=yt_solo_docs, tt_solo_docs=tt_solo_docs)
     counts = doc["counts"]
     print("teams=%d · youtube=%d · instagram=%d · tiktok=%d · both=%d · badges=%s" % (
         counts["teams"], counts["youtube"], counts["instagram"], counts["tiktok"], counts["youtubeAndInstagram"],

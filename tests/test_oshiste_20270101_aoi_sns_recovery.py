@@ -154,13 +154,14 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["badge"], "X+YT+IG+TT")
         self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"])
         self.assertEqual(t["uncollected"], [])
-        self.assertEqual(t["rank"], 47)
+        self.assertEqual(t["rank"], 48)  # 2027-01-01 솔로 SNS 복구 행 포함으로 47→48
         self.assertEqual(t["tierRank"], 23)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1386, 1386, 1033, 649, 696))
+        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1555, 1386, 1182, 729, 771))
+        self.assertEqual(c["soloRecovered"], 169)
         self.assertEqual(c["badges"]["X+YT+IG+TT"], 419)
-        self.assertEqual(c["uncollectedTeams"], {"youtube": 353, "instagram": 737, "tiktok": 690})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1387)))
+        self.assertEqual(c["uncollectedTeams"], {"x": 169, "youtube": 373, "instagram": 826, "tiktok": 784})
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1556)))
 
     def test_source_values_unchanged(self):
         """값의 출처는 기존 실측 스냅샷 그대로 — 새 숫자를 지어내지 않았다."""

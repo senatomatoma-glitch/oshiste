@@ -11945,6 +11945,17 @@ def main(argv=None) -> int:
                     _sm.get("changed"), json.dumps(_sm.get("applied") or {}), _sm.get("skipped")))
             except Exception as exc:  # noqa: BLE001 — 리빌드 실패가 메인 동기화를 막지 않는다
                 print("SNS_MEASURE_REBUILD error %s" % type(exc).__name__)
+            # 🛡 솔로 SNS 누락 감지 가드(0크레딧) — X 랭킹에 없는 솔로가 실측 ok 인데도 SNS 합계에서 빠졌는지,
+            #    아직 실측 대상인 솔로가 몇 팀인지 data/targets/missing_solo_sns.{json,csv} 로 남기고 ::warning 출력.
+            try:
+                import export_missing_solo_sns as _missing_solo
+                _ms = _missing_solo.run(BASE)
+                _msc = _ms["counts"]
+                print("MISSING_SOLO_SNS needs=%d guarded=%d noLinks=%d recovered=%d alarms=%d changed=%s" % (
+                    _msc["needsMeasurement"], _msc["guarded"], _msc["noLinks"], _msc["recovered"],
+                    _msc["alarms"], ",".join(_ms.get("_changed") or []) or "same"))
+            except Exception as exc:  # noqa: BLE001 — 가드 리포트 실패가 메인 동기화를 막지 않는다
+                print("MISSING_SOLO_SNS error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3

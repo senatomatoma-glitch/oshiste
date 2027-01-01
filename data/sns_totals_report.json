@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:05:36+09:00",
+ "generatedAt": "2027-01-01T21:11:58+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -34,6 +34,10 @@
    "CUTIE STREET": {
     "reason": "mismatch_private_account",
     "note": "@cutiestreet — channelTitle 'りー🍒' 개인 계정(비공개 상태 hidden). 숫자 없음"
+   },
+   "FLORERISA": {
+    "reason": "mismatch_other_group",
+    "note": "프로필 YouTube @florerisa → channelTitle 'ペパーミント'(492) — FLORERISA(フロレリーサ) 채널이 아님(2027-01-01 공개 HTML 확인)"
    }
   },
   "ig_mismatch": {
@@ -116,7 +120,233 @@
    "@onefull_official": "お願い!!フルハウス·おねがい!!フルハウス研究生 공용 — YouTube·TikTok 공용 판정과 동일",
    "@lilysicgakuen": "リリシック学園·リリシック学園研修生 공용 — YouTube·TikTok 공용 판정과 동일",
    "@memeq_info": "MeMeQ·±♡（プラマイハート） 공용 — TikTok @hikari_yami_idol 공용 판정과 동일 (둘 다 랭킹 밖)"
+  },
+  "solo_recovery": {
+   "x_null_allowed": true,
+   "zero_never": true,
+   "protected_kids_hold": [
+    "MADAMADA",
+    "YJC妹組(YJCダンススタジオ)",
+    "奈代るな(TNG撮影会)"
+   ],
+   "protected_personal_prefixes": [
+    "cocotte"
+   ]
   }
+ },
+ "soloRecovery": {
+  "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
+  "soloProfiles": 287,
+  "soloMissingFromXRanking": 233,
+  "recoveredTeams": 169,
+  "recoveredNames": [
+   "Bless Orchestra",
+   "CHiYO",
+   "CoCoRo学園",
+   "Dorothy Little Happy",
+   "KiMiNiAiTAi",
+   "Lily scall",
+   "MISSIW",
+   "MaNaMaNa",
+   "Re:んね",
+   "SUPERSTARJULIE",
+   "Suzuha.",
+   "TJ(トーンジュエル)",
+   "esola",
+   "mimiYu",
+   "nem仔",
+   "ophelia 20mg",
+   "あぷちぇら",
+   "あまたてみこ",
+   "えまにゃす",
+   "ごいちー",
+   "さくまる。",
+   "しゆ。",
+   "じゆりぴ",
+   "ちくわﾁｬﾝ",
+   "ちっぽけほのか",
+   "つじりお",
+   "ぬ。みる",
+   "はづきちーぬめるてぃーぬ",
+   "はるちろ",
+   "はる陽。",
+   "ふなおいかなみ",
+   "まりえ(45)",
+   "みるかみる",
+   "ももにゃん",
+   "ゆいざらす",
+   "ゆまっくす",
+   "りりり工房",
+   "アイデス",
+   "キラナ",
+   "ジョナゴールド",
+   "スーパー・アブソリュート・デス子",
+   "ソラマチユズキ",
+   "ツキマチ アス",
+   "ディディスコッコ!!DDS!!",
+   "ヤギヌマメイ",
+   "ユノローグ",
+   "一凛",
+   "七海こなみ",
+   "七瀬いろは",
+   "上月せれな",
+   "不思議BOYS",
+   "亜利美里",
+   "佐倉こうめ",
+   "兎月來夢",
+   "出口陽",
+   "別所あみか",
+   "利根さやな",
+   "加藤いくみ",
+   "勿忘うた",
+   "北林楓",
+   "千愛ももこ",
+   "卯月ひなみ",
+   "吏科帆純",
+   "四季乃",
+   "城田 ゆりあ",
+   "塚本のべる",
+   "夏井さら",
+   "夏焼雅",
+   "大塚泉穂",
+   "大島はるな",
+   "大福あん",
+   "大鈴グミ",
+   "奈代みずき(TNG撮影会)",
+   "姫乃もえ",
+   "姫翠桃菜",
+   "姫野リオ",
+   "姫野香織",
+   "室田瑞希",
+   "寺井智子",
+   "寿々木はるか",
+   "小原涼",
+   "小日向由衣",
+   "小日向雨。",
+   "小豆沢あずき",
+   "小鳥遊める",
+   "山田菜々",
+   "市川美織",
+   "平野友里",
+   "彩星夏海",
+   "彩月莉愛",
+   "愛原まな",
+   "愛未莉叶",
+   "愛野可奈",
+   "成瀬瑛美",
+   "擬人化にゃんた",
+   "文坂なの",
+   "早乙女麗那",
+   "明地まどか",
+   "星名美怜",
+   "星宮める",
+   "星海しおり",
+   "月丘つかさ",
+   "月森楓",
+   "月詠祷叶",
+   "月雲さくら",
+   "有村彩杏",
+   "有栖川かがみ",
+   "有栖川雛姫",
+   "望月エリス",
+   "木下りこ",
+   "末永香乃",
+   "朱璃晶絵",
+   "枕芸者しと",
+   "柊ゆう",
+   "柏木由紀",
+   "桃井はるこ",
+   "桃崎あやか",
+   "桐亜",
+   "桜かれん",
+   "桜井かのん",
+   "桜音みゆぃ♪",
+   "森あんぱん",
+   "榊音結依",
+   "武岡あや乃",
+   "水木春花",
+   "江口いちご",
+   "江籠裕奈",
+   "澪・モンスター",
+   "狐妃-kiki-",
+   "田中美郷",
+   "白瀬乃愛(政田桃子)",
+   "百桜えりか",
+   "相沢瞳",
+   "石川彩楓",
+   "磯野未来",
+   "神楽ひまり",
+   "神楽ひまわり",
+   "神楽ひらん",
+   "空野青空",
+   "竹歳みずほ",
+   "紅波",
+   "紫月はう",
+   "紫桜倖那",
+   "絵仁",
+   "絵恋ちゃん",
+   "美広まりな",
+   "羽生ゆか",
+   "花木みなと",
+   "花澤ゆず",
+   "苺愛あまね",
+   "苺菓しえり",
+   "茉白彩聖",
+   "茶飯",
+   "荒井優希",
+   "菖蒲ル子",
+   "蒼井めるだ",
+   "藍河あおい",
+   "言葉ことね",
+   "赤城はるか",
+   "速水らいむ",
+   "道又愛",
+   "野田六実",
+   "門松桃永",
+   "青葉蘭世",
+   "音宮りる",
+   "高柳明音",
+   "鹿目凛（ぺろりん先生）",
+   "黒咲りの",
+   "＋tic color"
+  ],
+  "byPlatform": {
+   "youtube": 149,
+   "instagram": 80,
+   "tiktok": 75
+  },
+  "xNullLargest": [
+   {
+    "team": "柏木由紀",
+    "platform": "youtube",
+    "value": 616000
+   },
+   {
+    "team": "大福あん",
+    "platform": "tiktok",
+    "value": 192655
+   },
+   {
+    "team": "夏焼雅",
+    "platform": "instagram",
+    "value": 149331
+   },
+   {
+    "team": "江口いちご",
+    "platform": "instagram",
+    "value": 144065
+   },
+   {
+    "team": "塚本のべる",
+    "platform": "youtube",
+    "value": 141000
+   },
+   {
+    "team": "水木春花",
+    "platform": "tiktok",
+    "value": 115908
+   }
+  ]
  },
  "youtube": {
   "meta": {
@@ -125,23 +355,23 @@
    "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 1658,
-    "ok": 1630,
+    "total": 1682,
+    "ok": 1654,
     "hidden": 8,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 1658,
-  "valid_teams": 1033,
+  "total_items": 1682,
+  "valid_teams": 1182,
   "excluded_counts": {
-   "not_in_ranking": 524,
+   "not_in_ranking": 398,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
    "kpop_guard": 23,
-   "mismatch_other_group": 1,
+   "mismatch_other_group": 2,
    "status_video_url": 3,
    "kpop_channel_mismatch": 1,
    "mismatch_private_account": 1,
@@ -152,32 +382,32 @@
    {
     "team": "SUPER JUNIOR (83z)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "EVNNE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ENHYPEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "TXT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "&TEAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WayV",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "J.Y. Park",
@@ -187,37 +417,32 @@
    {
     "team": "ATEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "XG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NCT WISH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SF9",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "aespa",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "izna",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "早乙女麗那",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "卯月ひなみ",
@@ -225,59 +450,19 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "言葉ことね",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "リトルーチェ",
     "reason": "status_not_found",
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "ophelia 20mg",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "勿忘うた",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "柊ゆう",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "花木みなと",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "#ジューロック",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "SUPERSTARJULIE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Star☆T",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Suzuha.",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ちっぽけほのか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "なんキニ！",
@@ -285,14 +470,9 @@
     "detail": "status=hidden subscribers=None"
    },
    {
-    "team": "みるかみる",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "シャニムニ=パレード",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ソラネルカンパニー",
@@ -300,29 +480,9 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "愛未莉叶",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "有栖川雛姫",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "朱璃晶絵",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "澪・モンスター",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "金星☆ジュリエッタ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AKMU (악뮤)",
@@ -342,27 +502,27 @@
    {
     "team": "KATSEYE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "KISS OF LIFE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "PLAVE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RESCENE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "iKON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "더보이즈 (THE BOYZ)",
@@ -455,26 +615,6 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
-    "team": "佐倉こうめ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "木下りこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "さくまる。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "まりえ(45)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "My Starry Diary",
     "reason": "status_not_found",
     "detail": "status=not_found subscribers=None"
@@ -490,11 +630,6 @@
     "detail": "channelTitle 'BOKU-UNDO【公式】' — 다른 그룹 채널. UNDO(アンドゥ) 공식은 @UNDOOFFICIAL | channelTitle=BOKU-UNDO【公式】 subscribers=199"
    },
    {
-    "team": "擬人化にゃんた",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "可愛いって言わないと呪う!",
     "reason": "status_not_found",
     "detail": "status=not_found subscribers=None"
@@ -505,19 +640,9 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "平野友里",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "HEROINE CIRCUS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "nem仔",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "彩星夏海",
@@ -535,24 +660,9 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "姫翠桃菜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "文翠麗",
     "reason": "status_not_found",
     "detail": "status=not_found subscribers=None"
-   },
-   {
-    "team": "末永香乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桃井はるこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "竹歳みずほ",
@@ -567,32 +677,17 @@
    {
     "team": "ロージークロニクル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "出口陽",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "利根さやな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "星宮める",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "東京妄想地図",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NO SEED",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "あまでじ",
@@ -622,7 +717,7 @@
    {
     "team": "Straight Angeli",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "のーぷらん。",
@@ -635,11 +730,6 @@
     "detail": "channelTitle 'ウルトラマン公式 ULTRAMAN OFFICIAL'(327만) — 타 공식 채널 오매칭 | channelTitle=ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD. subscribers=3270000"
    },
    {
-    "team": "一凛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "すごいバンド名にしたかった。",
     "reason": "exclude_from_ranking",
     "detail": "excludeFromRanking=true"
@@ -650,84 +740,54 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
-    "team": "成瀬瑛美",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "BEYOOOOONDS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Juice=Juice",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "つばきファクトリー",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ゆいざらす",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "上月せれな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "小日向由衣",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "水木春花",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "超ときめき♡宣伝部",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "門松桃永",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Mi'Line Hearts",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AMUTA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FLORERISA",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "reason": "mismatch_other_group",
+    "detail": "프로필 YouTube @florerisa → channelTitle 'ペパーミント'(492) — FLORERISA(フロレリーサ) 채널이 아님(2027-01-01 공개 HTML 확인) | channelTitle=ペパーミント subscribers=492"
    },
    {
     "team": "TRiSPHERE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RIZZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "UNDEЯ DOG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "dear kiss",
@@ -737,7 +797,7 @@
    {
     "team": "夢喰NEON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ネロ",
@@ -747,27 +807,27 @@
    {
     "team": "FIRST DREAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "anew",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "▷こすもえっ！.cute",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "特撮がるず",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Mellow",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "寿々木ここね",
@@ -777,57 +837,57 @@
    {
     "team": "白色の1ページ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "風男塾",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "キュン!?恋堕ちキューピッド",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LiVS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SAI ²Rium",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "クマリデパート",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "憑依中毒-シャーマンホリック-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "4×stAr5",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "7限目のフルール",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUNNY CIRCLE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Cult of ənigma",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FUR",
@@ -837,12 +897,12 @@
    {
     "team": "OCHA NORMA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SixTONES",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Girls be bad",
@@ -852,102 +912,32 @@
    {
     "team": "Noize",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "mimiYu",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "いぎなり東北産",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "おこさまぷれ〜と。",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "つじりお",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ぬ。みる",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "はる陽。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ふなおいかなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "加藤いくみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "四季乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "大塚泉穂",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桐亜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桜井かのん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "紅波",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "絵仁",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "苺菓しえり",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "蒼井めるだ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aroma Fancy",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "~ KNIGHT of ROUND'z ~",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "『I'z』",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "嘘吐Grimms。",
@@ -957,7 +947,7 @@
    {
     "team": "ME:I",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Travis Japan",
@@ -967,47 +957,47 @@
    {
     "team": "谷麻由里",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BLVCKBERRY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Be Girls",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Chou Chou Cream♡",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LINC.s",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NiziIROぱれっと",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WAIWAI Boy's",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夏野香波",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夢現シンクレティズム（バンドセット）",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "宮内桃子",
@@ -1022,47 +1012,47 @@
    {
     "team": "星降こゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AOX",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUGAR REPEAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "prink",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "山下学園",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "さのもりの",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "レミニセンスパレード",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HANA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "4EVE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "사쿠라자카46 (櫻坂46)",
@@ -1070,99 +1060,74 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀"
    },
    {
-    "team": "文坂なの",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "QunQun",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ヤギヌマメイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "絵恋ちゃん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月森楓",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "愛原まな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "おねがい!!フルハウス研究生",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MeMeQ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "TJP",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "なんちゃらアイドル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Melo＊Traum",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aurora",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Cotton Candy",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BAGUUU！",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Zavage",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "IVYJCT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "原宿YANKEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ON FLEEK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "kolme",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ジグソウ",
@@ -1177,342 +1142,277 @@
    {
     "team": "三品瑠香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BE:FIRST",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "King & Prince",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ももいろクローバーZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "永井絵梨沙(Rhyz Beat)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Kaho",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Whimey",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ジョナゴールド",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月丘つかさ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "木之宮有香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "雷都少女",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アンジュルム(ex.スマイレージ)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "モーニング娘。'27",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "リリシック学園研修生",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Kis-My-Ft2",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "STARGLOW",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "木村海斗",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "19Si.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Mashiro Yukiya",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "安城夢那",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "月とソーダ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aぇ! group",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hey! Say! JUMP",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ILLIT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Lienel",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "DIALOGUE＋",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BINI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "M!LK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "DXTEEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "天女神樂",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "滄茫RESONICA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "夏焼雅",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "市川美織",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "高柳明音",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "悪女時代",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Zinnia",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "X3NA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "R.I.P.研究所",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "esola",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "you/17",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "カンロヂ//COOL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "寿々木はるか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Sugar Lily",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aether Note",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Daisy Noir",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WinkU",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "あまたてみこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "相沢瞳",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "姫野リオ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ROIROM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "VIBY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "星空パレット (関西学院大学)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夏目坂46(ユニドル)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "わがなま",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "曇りのち、",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ベイビーウルフ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BISCODE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hug Blue Gau",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "S.B.Q.アイドル部",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "マドロミ・サイドエフェクト",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "B/JeweL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MAX",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Number_i",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ONE LOVE ONE HEART",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Snow Man",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "山田菜々",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "星名美怜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "柏木由紀",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "나니와단시 (なにわ男子)",
@@ -1527,712 +1427,552 @@
    {
     "team": "20SI.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Baby DONT Cry",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Bless Orchestra",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Ever After",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FULL HOUSE PROJECT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NEYM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "せせらぎ小町",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "なぎさ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "イエスハッピー！",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ディディスコッコ!!DDS!!",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ハレの日チャイム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ホローホログラム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "加藤結",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夜明けの女神",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "大鈴グミ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "姫野香織",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "嫉兎のアリバイ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "最愛の屑",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "森あんぱん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "江口いちご",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "香野子",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "CoCoRo学園",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Dorothy Little Happy",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FUN×FUN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "GALS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "GAROCKTOKYO",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hayato",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HelloYouth",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HzHz",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "IS:SUE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Kawaii Collection",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Lily scall",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LovelyTrip",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Lumi→A",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MEMORI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MONODOLL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "MaNaMaNa",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Magicalimit Wonderful!!",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MeltiaDoll",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Next:GEM!",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "OLiDOL!",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "PALE NOCTURNE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "PPPR!!-ピポパロ-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "PURE ME",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RE:MODE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Re:bellious",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RoLuANGEL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "STRAY SHEEP CLAYMORE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Seven Deuce",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "TJ(トーンジュエル)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Twinkle☆Vent",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Unity",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Vissare-ビザール-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "YikeS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "iLOUZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "minipure",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "uijin",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "あぷちぇら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ちくわﾁｬﾝ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "はるちろ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ぱっちわーく",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ぷりしえーる",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ももにゃん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アオノツヅキ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アクリム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アミューズLaLa♪ハッピーランド",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ケミカル⇄リアクション",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "サドマゾ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ソラマチユズキ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ミームトーキョー(meme tokyo.)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ユノローグ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "上枝恵美加",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "別所あみか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "加藤夕夏",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "名称非公開",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "大島はるな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "室田瑞希",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "寺井智子",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "小松みゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "彩月莉愛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "愛野可奈",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "星海しおり",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月雲さくら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "榊音結依",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "江籠裕奈",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "神楽ひらん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "空野青空",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "紫月はう",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "茉白彩聖",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "荒井優希",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "藍色アステリズム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "西村歩乃果",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "A.C.E SQUAD",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ARCANA PROJECT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AXXX1S",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "REI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Vip$",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "icontinew",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "特撮Boyz",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "3markets[ ]",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ALL IN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Ainsel",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Akago hims",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BLANC PEARL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "CHAWCHAW",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ELVA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "I love you Orchestra",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Love U",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MAGIC OF LiFE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Mavie＆Co.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Risky Melody",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Since Chou周自從",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "THE+BETH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "VITORON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WITHDOM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "iCO",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "えんどあ。",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "しらい",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "でか美ちゃん",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "るなっち☆ほし",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アザミ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ステミレイツ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "バカは死ぬまでなおらない。",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "宮本佳林",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "寺嶋由芙",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "小関舞",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "月追う彼方",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "東京花嫁",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "白星藍蘭",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "秘京凛",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "終音☆眠",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "遊幻",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "電脳ヒメカ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "青春リセット",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "鮮血A子ちゃん",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "#らぶしっく",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "1NE-G",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "2xFE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "A'z LAND",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AND CALL.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BE≠CAN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Blossom",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "DOPA!LOVE",
@@ -2242,837 +1982,702 @@
    {
     "team": "Days,near LAND",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "DeXeultio",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "EVA.CoN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FEEQUE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "H!☆7",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HUSH HUSH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hakumay",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LIZA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LUMiRiSE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LandScape",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LiPAINT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Lostpilgrim",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MILLION HEAVEN TOKYO",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Mirror5",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Misty Syrena",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NEVERLAND",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "OCTPATH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ONE-WISH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Place Order",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RENGEKI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Remi Belle",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SAM*RAIJAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SEAF",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SHAKEBE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "STRAY DOGs",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUTEBO",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUZUNE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Slimy Morning",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ZEKECODE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "pocoApoco",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "あいみーむ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "えのぐ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ももちもも",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アニノマス",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ギルベビ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "クロノ★ジェネシス",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "シブヤDOMINION",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "スノウスマイル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ゼロニウム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "トラケミスト",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ビビラビ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "フマル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "メアリップ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "モモカルテット",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ユメカウツツカ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ラストランプ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ラムネ商店街",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "七海りお",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "七罠",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "不思議BOYS",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "伊藤千由李",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "初音ミク",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "叶望立夏",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "君色パティシエ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "山﨑夢羽",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "戦国抵抗軍",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "日乃まそら",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "日向奈央",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "松永天馬",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "永久のLovin'Struck",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "燦楽景",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "白藤環",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "篠崎彩奈",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "羽澄あすか",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "葉山あゆり",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "西門志織",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "輝澄爽",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "遊飛ノドカ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "鈴木あんず",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ベッド･イン",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "廣川奈々聖",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "松田美里",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "CLASS SEVEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ENKA GIRLS REVOLUTION",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "JAM HEADS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LEAP!",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "MISSIW",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Yo2La",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ailly",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "さとりモンスター",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "さよならモラトリアム （慶應義塾大学）",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "まりなす",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "りりり工房",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "メイビスレーヌ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "宮田愛萌",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "小原涼",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "水玉ストライプ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "藍河あおい",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ARIStoCRAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AiR",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "COX2",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Chao’s Mall",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FIRE ON FIRE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "IKOTEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NEW♡ME (大阪経済大学)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Not Secured,Loose Ends",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SAWAGE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WHA2THEBEAT-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "えまにゃす",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ももキュン☆ （早稲田大学）",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "もんしゅしゅ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "キラナ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ミライノカケラ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "七海こなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "久代梨奈",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "亜利美里",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "兎月來夢",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "卯咲ゆめ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "古川未鈴",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "小鳥遊める",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "小鳥遊るい",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "尾崎礼香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "松井珠理奈",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桜音みゆぃ♪",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "椿野ゆうこ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "武岡あや乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "湯本亜美",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "石塚朱莉",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "石川夏海",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "羽生ゆか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "舞台上のナノメートルᝰ✍︎꙳⋆",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "花澤ゆず",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "苺愛あまね",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "辻本達規",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "逢沢みゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "道又愛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "鶴らんたん",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "黒咲りの",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "+idolist",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FILME+",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "IXXI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "KIDBANG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Lunatoi'l",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MASK OF GODDESS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "REBUILD-ONE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Team\"S\"pecial",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "VELLE.J",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "diig",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "だてぃが",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "もしもしも",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ウマシカて",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ギャロ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "クレフィー",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "シープロイド",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "一条ゆう",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "上西 萌々",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "伊藤千咲美",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "原美織",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "村田寛奈",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "桜木美緒",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "桜花こりす",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "甘猫ちろる",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "由良ゆら",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "畑美紗起",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "白川愛梨",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "石田萌依",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "雨宮みき",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "紫桜倖那",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "しゆ。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "はづきちーぬめるてぃーぬ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ツキマチ アス",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "メルギル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桃崎あやか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "白瀬乃愛(政田桃子)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "石川彩楓",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "鹿目凛（ぺろりん先生）",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "＋tic color",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LuvHz",
@@ -3536,6 +3141,157 @@
   ],
   "shared_channel_rule": "병합 스냅샷 전체(랭킹 밖·미수집 포함)에서 같은 channelId 를 2팀 이상이 공유하면 랭킹 안 팀도 전부 제외(팀 단위 뻥튀기 방지)",
   "verified_ok_examples": [],
+  "solo_recovered": [
+   "Bless Orchestra",
+   "CHiYO",
+   "CoCoRo学園",
+   "Dorothy Little Happy",
+   "KiMiNiAiTAi",
+   "Lily scall",
+   "MISSIW",
+   "MaNaMaNa",
+   "Re:んね",
+   "SUPERSTARJULIE",
+   "Suzuha.",
+   "TJ(トーンジュエル)",
+   "esola",
+   "mimiYu",
+   "nem仔",
+   "ophelia 20mg",
+   "あぷちぇら",
+   "あまたてみこ",
+   "えまにゃす",
+   "さくまる。",
+   "しゆ。",
+   "ちくわﾁｬﾝ",
+   "ちっぽけほのか",
+   "つじりお",
+   "ぬ。みる",
+   "はづきちーぬめるてぃーぬ",
+   "はるちろ",
+   "はる陽。",
+   "ふなおいかなみ",
+   "まりえ(45)",
+   "みるかみる",
+   "ももにゃん",
+   "ゆいざらす",
+   "ゆまっくす",
+   "りりり工房",
+   "アイデス",
+   "キラナ",
+   "ジョナゴールド",
+   "スーパー・アブソリュート・デス子",
+   "ソラマチユズキ",
+   "ツキマチ アス",
+   "ディディスコッコ!!DDS!!",
+   "ヤギヌマメイ",
+   "ユノローグ",
+   "一凛",
+   "七海こなみ",
+   "上月せれな",
+   "不思議BOYS",
+   "亜利美里",
+   "佐倉こうめ",
+   "兎月來夢",
+   "出口陽",
+   "別所あみか",
+   "利根さやな",
+   "加藤いくみ",
+   "勿忘うた",
+   "北林楓",
+   "千愛ももこ",
+   "四季乃",
+   "塚本のべる",
+   "夏焼雅",
+   "大塚泉穂",
+   "大島はるな",
+   "大福あん",
+   "大鈴グミ",
+   "姫翠桃菜",
+   "姫野リオ",
+   "姫野香織",
+   "室田瑞希",
+   "寺井智子",
+   "寿々木はるか",
+   "小原涼",
+   "小日向由衣",
+   "小日向雨。",
+   "小豆沢あずき",
+   "小鳥遊める",
+   "山田菜々",
+   "市川美織",
+   "平野友里",
+   "彩月莉愛",
+   "愛原まな",
+   "愛未莉叶",
+   "愛野可奈",
+   "成瀬瑛美",
+   "擬人化にゃんた",
+   "文坂なの",
+   "早乙女麗那",
+   "明地まどか",
+   "星名美怜",
+   "星宮める",
+   "星海しおり",
+   "月丘つかさ",
+   "月森楓",
+   "月雲さくら",
+   "有村彩杏",
+   "有栖川雛姫",
+   "望月エリス",
+   "木下りこ",
+   "末永香乃",
+   "朱璃晶絵",
+   "枕芸者しと",
+   "柊ゆう",
+   "柏木由紀",
+   "桃井はるこ",
+   "桃崎あやか",
+   "桐亜",
+   "桜井かのん",
+   "桜音みゆぃ♪",
+   "森あんぱん",
+   "榊音結依",
+   "武岡あや乃",
+   "水木春花",
+   "江口いちご",
+   "江籠裕奈",
+   "澪・モンスター",
+   "狐妃-kiki-",
+   "白瀬乃愛(政田桃子)",
+   "百桜えりか",
+   "相沢瞳",
+   "石川彩楓",
+   "神楽ひらん",
+   "空野青空",
+   "紅波",
+   "紫月はう",
+   "紫桜倖那",
+   "絵仁",
+   "絵恋ちゃん",
+   "美広まりな",
+   "羽生ゆか",
+   "花木みなと",
+   "花澤ゆず",
+   "苺愛あまね",
+   "苺菓しえり",
+   "茉白彩聖",
+   "茶飯",
+   "荒井優希",
+   "菖蒲ル子",
+   "蒼井めるだ",
+   "藍河あおい",
+   "言葉ことね",
+   "速水らいむ",
+   "道又愛",
+   "野田六実",
+   "門松桃永",
+   "音宮りる",
+   "高柳明音",
+   "鹿目凛（ぺろりん先生）",
+   "黒咲りの",
+   "＋tic color"
+  ],
   "merge": {
    "rows": 1054,
    "base_rows": 913,
@@ -4369,6 +4125,58 @@
     "source": "python (new_sns_scan verified)"
    }
   },
+  "solo": {
+   "rows": 24,
+   "skipped_existing": 0,
+   "batches": [
+    {
+     "batch": "solo_yt_2027-01-01",
+     "file": "result_python_solo_yt_2027-01-01.json",
+     "collectedAt": "2027-01-01T20:23:23+09:00",
+     "verifiedAt": "2027-01-01T20:23:23+09:00",
+     "source": "python_public_html",
+     "rows": 24,
+     "skipped_existing": 0,
+     "counts": {
+      "requested": 28,
+      "ok": 24,
+      "rejected": 4
+     },
+     "rejected": [
+      {
+       "team": "卯月ひなみ",
+       "platform": "youtube",
+       "reason": "http_404",
+       "url": "https://www.youtube.com/@user-ey1zw2sx7g"
+      },
+      {
+       "team": "彩星夏海",
+       "platform": "youtube",
+       "reason": "http_404",
+       "url": "https://www.youtube.com/@ayase-natsumi08"
+      },
+      {
+       "team": "竹歳みずほ",
+       "platform": "youtube",
+       "reason": "http_404",
+       "url": "https://www.youtube.com/@user-vf1ev3xh9r"
+      },
+      {
+       "team": "じゆりぴ",
+       "platform": "youtube",
+       "reason": "http_404",
+       "url": "https://www.youtube.com/@user-im6xq2dn1i"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "file": "result_python_solo_yt_2027-01-01.json",
+    "collectedAt": "2027-01-01T20:23:23+09:00",
+    "verifiedAt": "2027-01-01T20:23:23+09:00",
+    "source": "python_public_html"
+   }
+  },
   "measured": {
    "by": "oshiste_sns_measure",
    "teams": 629,
@@ -4384,10 +4192,10 @@
    "stats": null
   },
   "total_items": 959,
-  "valid_teams": 649,
+  "valid_teams": 729,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 235,
+   "not_in_ranking": 155,
    "status_failed": 26,
    "kpop_guard": 21,
    "personal_account_mismatch": 1,
@@ -4408,12 +4216,12 @@
    {
     "team": "&TEAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @andteam_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @andteam_official)"
    },
    {
     "team": "19Si.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @19si._official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @19si._official)"
    },
    {
     "team": "4×stAr5",
@@ -4423,7 +4231,7 @@
    {
     "team": "7限目のフルール",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nanafuru_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nanafuru_)"
    },
    {
     "team": "AKMU (악뮤)",
@@ -4433,32 +4241,32 @@
    {
     "team": "AMUTA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @amuta_ofc)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @amuta_ofc)"
    },
    {
     "team": "AOX",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aox_official_sns)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aox_official_sns)"
    },
    {
     "team": "ARCANA PROJECT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @arcana_project)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @arcana_project)"
    },
    {
     "team": "ARIStoCRAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aristocrat_0718)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aristocrat_0718)"
    },
    {
     "team": "ATEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ateez_official_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ateez_official_)"
    },
    {
     "team": "Aurora",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aurora_ofc____)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aurora_ofc____)"
    },
    {
     "team": "Axelight",
@@ -4468,42 +4276,37 @@
    {
     "team": "Aぇ! group",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aegroup_official_0515)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aegroup_official_0515)"
    },
    {
     "team": "BAGUUU！",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @baguuu_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @baguuu_info)"
    },
    {
     "team": "BE:FIRST",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @befirst__official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @befirst__official)"
    },
    {
     "team": "BEYOOOOONDS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @beyooooonds_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @beyooooonds_official)"
    },
    {
     "team": "BINI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @bini_ph)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @bini_ph)"
    },
    {
     "team": "BLVCKBERRY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @blvckberry_jp)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @blvckberry_jp)"
    },
    {
     "team": "Be Girls",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @begirls_official)"
-   },
-   {
-    "team": "Bless Orchestra",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @blessorchestra)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @begirls_official)"
    },
    {
     "team": "Blüme",
@@ -4523,7 +4326,7 @@
    {
     "team": "Charlotte",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @charlotte_ljus_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @charlotte_ljus_)"
    },
    {
     "team": "CleeeaN",
@@ -4533,7 +4336,7 @@
    {
     "team": "Cotton Candy",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @cottoncandy_kwu)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @cottoncandy_kwu)"
    },
    {
     "team": "CØDE:LOVER",
@@ -4543,22 +4346,22 @@
    {
     "team": "DIALOGUE＋",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @dialogue_staff)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @dialogue_staff)"
    },
    {
     "team": "DXTEEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @dxteen_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @dxteen_official)"
    },
    {
     "team": "ENGimon",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @engimon.0904_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @engimon.0904_official)"
    },
    {
     "team": "ENHYPEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @enhypen)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @enhypen)"
    },
    {
     "team": "EURO’N NIGHT",
@@ -4568,7 +4371,7 @@
    {
     "team": "EVNNE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @evnne_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @evnne_official)"
    },
    {
     "team": "EXO-KASE (카이·세훈)",
@@ -4578,7 +4381,7 @@
    {
     "team": "FIRST DREAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @firstdream_official_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @firstdream_official_)"
    },
    {
     "team": "FLORERISA",
@@ -4588,7 +4391,7 @@
    {
     "team": "FUMIYA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @fumiya__nxo)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @fumiya__nxo)"
    },
    {
     "team": "FiDZ",
@@ -4598,22 +4401,22 @@
    {
     "team": "Flood Lyrics",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @floodlyrics)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @floodlyrics)"
    },
    {
     "team": "HANA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hana_brave_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @hana_brave_official)"
    },
    {
     "team": "HEROINE CIRCUS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @heroine_circus.official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @heroine_circus.official)"
    },
    {
     "team": "HIROKI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nxo_hiroki_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nxo_hiroki_official)"
    },
    {
     "team": "Hellzapoppin’",
@@ -4623,17 +4426,17 @@
    {
     "team": "Hey! Say! JUMP",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @heysayjump_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @heysayjump_official)"
    },
    {
     "team": "ILLIT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @illit_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @illit_official)"
    },
    {
     "team": "IVYJCT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ivyjct_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ivyjct_official)"
    },
    {
     "team": "JX (김재중·김준수)",
@@ -4643,42 +4446,42 @@
    {
     "team": "Juice=Juice",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @juice_juice_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @juice_juice_official)"
    },
    {
     "team": "KARIN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @karin.dot)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @karin.dot)"
    },
    {
     "team": "KATSEYE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @katseyeworld)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @katseyeworld)"
    },
    {
     "team": "KENSEI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nxo_kensei_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nxo_kensei_official)"
    },
    {
     "team": "KISS OF LIFE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kissoflife_s2)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kissoflife_s2)"
    },
    {
     "team": "Kaho",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hanamori_kaho)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @hanamori_kaho)"
    },
    {
     "team": "King & Prince",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kp_official_523)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kp_official_523)"
    },
    {
     "team": "LINC.s",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @linc.s_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @linc.s_official)"
    },
    {
     "team": "LYSLIY",
@@ -4693,22 +4496,22 @@
    {
     "team": "LiVS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @livs_idol)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @livs_idol)"
    },
    {
     "team": "Lienel",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @lienel_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @lienel_official)"
    },
    {
     "team": "M!LK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @milk_official_2014)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @milk_official_2014)"
    },
    {
     "team": "MIRIAH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @miriah_official_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miriah_official_)"
    },
    {
     "team": "MeMeQ",
@@ -4718,12 +4521,12 @@
    {
     "team": "Mellow",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mellowofficial215)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @mellowofficial215)"
    },
    {
     "team": "Mi'Line Hearts",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @miline_hearts)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miline_hearts)"
    },
    {
     "team": "Milky Doll",
@@ -4733,52 +4536,52 @@
    {
     "team": "Monster Cat's",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @monstercats09)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @monstercats09)"
    },
    {
     "team": "NCT WISH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nctwish_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nctwish_official)"
    },
    {
     "team": "NO SEED",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @noseed_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @noseed_official)"
    },
    {
     "team": "NUAGE MIE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nuagemie_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nuagemie_official)"
    },
    {
     "team": "NiziIROぱれっと",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nizi_pale_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nizi_pale_info)"
    },
    {
     "team": "Noize",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @noize1991)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @noize1991)"
    },
    {
     "team": "OCHA NORMA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ocha_norma_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ocha_norma_official)"
    },
    {
     "team": "ON FLEEK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @onfleek_staff)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @onfleek_staff)"
    },
    {
     "team": "ONE LAST SHOT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ols_official_in)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ols_official_in)"
    },
    {
     "team": "ONE LOVE ONE HEART",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @oneloveoneheart_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @oneloveoneheart_official)"
    },
    {
     "team": "OROCHI",
@@ -4793,12 +4596,12 @@
    {
     "team": "PLAVE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @plave_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @plave_official)"
    },
    {
     "team": "PURE ME",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @pureme_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @pureme_official)"
    },
    {
     "team": "Panic Monster !n Wonderland",
@@ -4813,32 +4616,32 @@
    {
     "team": "Pulse Beat",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @pulsebeat_oa)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @pulsebeat_oa)"
    },
    {
     "team": "RESCENE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @rescene_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rescene_official)"
    },
    {
     "team": "RIZZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @rizz_info_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rizz_info_official)"
    },
    {
     "team": "Re:CØRE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @recore_staff)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @recore_staff)"
    },
    {
     "team": "SF9",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sf9official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sf9official)"
    },
    {
     "team": "STARGLOW",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @starglow_bmsg)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @starglow_bmsg)"
    },
    {
     "team": "SUGAR MINE",
@@ -4848,27 +4651,22 @@
    {
     "team": "SUGAR REPEAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sugarrepeat_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sugarrepeat_official)"
    },
    {
     "team": "SUPER JUNIOR (83z)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @superjunior)"
-   },
-   {
-    "team": "SUPERSTARJULIE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @superstar_julie)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @superjunior)"
    },
    {
     "team": "SixTONES",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sixtones_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sixtones_official)"
    },
    {
     "team": "Snow Man",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @snowman.official.9)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @snowman.official.9)"
    },
    {
     "team": "Sophià la Mode",
@@ -4878,42 +4676,37 @@
    {
     "team": "Star☆T",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @star2t_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @star2t_info)"
    },
    {
     "team": "Straight Angeli",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @straight_angeli_official)"
-   },
-   {
-    "team": "Suzuha.",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @suzuha_maika)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @straight_angeli_official)"
    },
    {
     "team": "TRiSPHERE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tri_sphere_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tri_sphere_)"
    },
    {
     "team": "TXT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @txt_bighit)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @txt_bighit)"
    },
    {
     "team": "TYRIZ.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tyriz_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tyriz_official)"
    },
    {
     "team": "TiiL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tiil_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tiil_official)"
    },
    {
     "team": "UNDEЯ DOG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @underdog_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @underdog_info)"
    },
    {
     "team": "UNDO",
@@ -4923,47 +4716,47 @@
    {
     "team": "UNIONxCARAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @union.carat)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @union.carat)"
    },
    {
     "team": "WayV",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @wayvofficial)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @wayvofficial)"
    },
    {
     "team": "WinkU",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @winku_pinks)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @winku_pinks)"
    },
    {
     "team": "X3NA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @x3na_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @x3na_official)"
    },
    {
     "team": "XG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @xgofficial)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @xgofficial)"
    },
    {
     "team": "YikeS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yahyahyikes)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yahyahyikes)"
    },
    {
     "team": "Zavage",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @___zavage___)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @___zavage___)"
    },
    {
     "team": "Zinnia",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @_zinniaofficial)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @_zinniaofficial)"
    },
    {
     "team": "aespa",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aespa_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aespa_official)"
    },
    {
     "team": "alpha⁂Lux",
@@ -4973,7 +4766,7 @@
    {
     "team": "anew",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @anew_idol)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @anew_idol)"
    },
    {
     "team": "antares",
@@ -4983,22 +4776,17 @@
    {
     "team": "dear kiss",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @dearkiss.official)"
-   },
-   {
-    "team": "esola",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @e.n.o__i)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @dearkiss.official)"
    },
    {
     "team": "iKON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @withikonic)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @withikonic)"
    },
    {
     "team": "izna",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @izna_offcl)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @izna_offcl)"
    },
    {
     "team": "ki.o.ku",
@@ -5013,7 +4801,7 @@
    {
     "team": "me to♡夢CHU",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @memuchu0314)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @memuchu0314)"
    },
    {
     "team": "melnoir",
@@ -5023,22 +4811,7 @@
    {
     "team": "micute",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @micute_official)"
-   },
-   {
-    "team": "mimiYu",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mimiyun_2)"
-   },
-   {
-    "team": "nem仔",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nemco_gj)"
-   },
-   {
-    "team": "ophelia 20mg",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ophelia20mg)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @micute_official)"
    },
    {
     "team": "±♡（プラマイハート）",
@@ -5048,7 +4821,7 @@
    {
     "team": "▷こすもえっ！.cute",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aimarumaruxx)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aimarumaruxx)"
    },
    {
     "team": "あいすなっつ",
@@ -5056,64 +4829,34 @@
     "detail": "status=failed followers=None handle=_icenuts_"
    },
    {
-    "team": "あまたてみこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tatemiyyy)"
-   },
-   {
     "team": "いぎなり東北産",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @the_made_in_tohoku)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @the_made_in_tohoku)"
    },
    {
     "team": "おこさまぷれ〜と。",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @okosamaplate)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @okosamaplate)"
    },
    {
     "team": "おねがい!!フルハウス研究生",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @onefull_official)"
-   },
-   {
-    "team": "ごいちー",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @enikaitamochi)"
-   },
-   {
-    "team": "さくまる。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sakumaru_chan_)"
-   },
-   {
-    "team": "じゆりぴ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nnno.__4)"
-   },
-   {
-    "team": "ちっぽけほのか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @chippoke._.nanodaa)"
-   },
-   {
-    "team": "つじりお",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @pyon_riiiiiiio)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @onefull_official)"
    },
    {
     "team": "つばきファクトリー",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tsubakifactory_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tsubakifactory_official)"
    },
    {
     "team": "なぎさ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @saitou_nagisa)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @saitou_nagisa)"
    },
    {
     "team": "なにわらいん",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @naniwaline_jp)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @naniwaline_jp)"
    },
    {
     "team": "なんちゃらアイドル",
@@ -5121,29 +4864,9 @@
     "detail": "@explore 는 계정 경로가 아님"
    },
    {
-    "team": "ぬ。みる",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @numarumiru_tochigi)"
-   },
-   {
-    "team": "はるちろ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @123haruchiro)"
-   },
-   {
-    "team": "はる陽。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @haruhi._.official)"
-   },
-   {
-    "team": "ふなおいかなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @p_kanami0328k)"
-   },
-   {
     "team": "ぷりしえーる",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @pricie_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @pricie_official)"
    },
    {
     "team": "まあちゃん8歳",
@@ -5151,34 +4874,19 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @maa_chan_0501)"
    },
    {
-    "team": "まりえ(45)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @marimatu0627)"
-   },
-   {
     "team": "みらぷり",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mirapri_latte)"
-   },
-   {
-    "team": "みるかみる",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mirukamiru142)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @mirapri_latte)"
    },
    {
     "team": "ももいろクローバーZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mcz517_official)"
-   },
-   {
-    "team": "ゆいざらす",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @totemo_yuidayo)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @mcz517_official)"
    },
    {
     "team": "アンジュルム(ex.スマイレージ)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @angerme_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @angerme_official)"
    },
    {
     "team": "ギガLOVEアップビート",
@@ -5188,17 +4896,7 @@
    {
     "team": "クマリデパート",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @qumalidepart)"
-   },
-   {
-    "team": "ジョナゴールド",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @jonagold_0323)"
-   },
-   {
-    "team": "ディディスコッコ!!DDS!!",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @didiscocco)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @qumalidepart)"
    },
    {
     "team": "ハイシーユース",
@@ -5208,7 +4906,7 @@
    {
     "team": "ハレの日チャイム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @harecham_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @harecham_)"
    },
    {
     "team": "プラチナリボン",
@@ -5218,17 +4916,12 @@
    {
     "team": "ホローホログラム",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hlhr_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @hlhr_info)"
    },
    {
     "team": "モーニング娘。'27",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @morningmusume_official)"
-   },
-   {
-    "team": "ヤギヌマメイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ygnm_730)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @morningmusume_official)"
    },
    {
     "team": "ラビットビット",
@@ -5238,7 +4931,7 @@
    {
     "team": "リノスタルジア",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ri_nostalgia)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ri_nostalgia)"
    },
    {
     "team": "リボンのないぷれぜんと",
@@ -5248,12 +4941,12 @@
    {
     "team": "リリシック学園研修生",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @lilysicgakuen)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @lilysicgakuen)"
    },
    {
     "team": "ロージークロニクル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @rosy_chronicle_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rosy_chronicle_official)"
    },
    {
     "team": "一ノ瀬ゆな",
@@ -5261,29 +4954,19 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @yuuchan_lalachan128811)"
    },
    {
-    "team": "一凛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hajimerin_)"
-   },
-   {
     "team": "七海しあち。",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=shiatinanami"
    },
    {
-    "team": "七瀬いろは",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nanase_iroha0x0)"
-   },
-   {
     "team": "三品瑠香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ruka_mishina)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ruka_mishina)"
    },
    {
     "team": "上枝恵美加",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @emika_kamieda)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @emika_kamieda)"
    },
    {
     "team": "乃木坂46",
@@ -5291,84 +4974,29 @@
     "detail": "status=failed followers=None handle=nogizaka46_tv"
    },
    {
-    "team": "佐倉こうめ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @koume_0x0)"
-   },
-   {
-    "team": "出口陽",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @coffee_deguchi)"
-   },
-   {
-    "team": "利根さやな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tonesayana)"
-   },
-   {
-    "team": "加藤いくみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @katoikumi193)"
-   },
-   {
     "team": "加藤夕夏",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @uuka_nmb)"
-   },
-   {
-    "team": "勿忘うた",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @wasurena_x)"
-   },
-   {
-    "team": "卯月ひなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hinamiuzuki___)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @uuka_nmb)"
    },
    {
     "team": "原宿YANKEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @h_yankeez)"
-   },
-   {
-    "team": "四季乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @shikinok42gr)"
-   },
-   {
-    "team": "夏井さら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sara_natsui)"
-   },
-   {
-    "team": "夏焼雅",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @miyaaa0825)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @h_yankeez)"
    },
    {
     "team": "夢喰NEON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yumeneo_official)"
-   },
-   {
-    "team": "大塚泉穂",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mizuho_otsuka)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yumeneo_official)"
    },
    {
     "team": "天女神樂",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @amanekaguram)"
-   },
-   {
-    "team": "姫翠桃菜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @momona_hisui)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @amanekaguram)"
    },
    {
     "team": "安城夢那",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @anjouyuna_0101)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @anjouyuna_0101)"
    },
    {
     "team": "宮内桃子",
@@ -5376,24 +5004,14 @@
     "detail": "status=failed followers=None handle=bakemonomomo"
    },
    {
-    "team": "小原涼",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @obararyou)"
-   },
-   {
     "team": "小松みゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @miyukomatsu)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miyukomatsu)"
    },
    {
     "team": "小玉梨々華",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ririka_kodama)"
-   },
-   {
-    "team": "小鳥遊める",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @merumeruland)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ririka_kodama)"
    },
    {
     "team": "山下学園",
@@ -5401,19 +5019,14 @@
     "detail": "status=failed followers=None handle=y_gakuen"
    },
    {
-    "team": "平野友里",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yurimaruchan___)"
-   },
-   {
     "team": "幽獄パレード",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yugoku_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yugoku_official)"
    },
    {
     "team": "廣川奈々聖",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nanaseven7_u_u)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nanaseven7_u_u)"
    },
    {
     "team": "彩星夏海",
@@ -5421,269 +5034,99 @@
     "detail": "status=failed followers=None handle=natsumi_t.s.s"
    },
    {
-    "team": "彩月莉愛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hara_pecoriina)"
-   },
-   {
     "team": "恋するオルゴール",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @otakuno153)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @otakuno153)"
    },
    {
     "team": "恋汐りんご(汐りんくりーむ)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sioringogo)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sioringogo)"
    },
    {
     "team": "憑依中毒-シャーマンホリック-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @shaholi_info)"
-   },
-   {
-    "team": "擬人化にゃんた",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @gijinnka_nyanta)"
-   },
-   {
-    "team": "文坂なの",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ayasaka_nano)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @shaholi_info)"
    },
    {
     "team": "新穂貴城",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @niibo_kishiro)"
-   },
-   {
-    "team": "早乙女麗那",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sakichi0507)"
-   },
-   {
-    "team": "星名美怜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hoshina_mirei_official)"
-   },
-   {
-    "team": "星宮める",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @merur_ustar)"
-   },
-   {
-    "team": "月丘つかさ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tsu_ka_sa_0801)"
-   },
-   {
-    "team": "月詠祷叶",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @choma_choma__)"
-   },
-   {
-    "team": "月雲さくら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tsukumo___s108)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @niibo_kishiro)"
    },
    {
     "team": "月雲ねる",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @neruneruworld)"
-   },
-   {
-    "team": "有栖川かがみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @arisugawa_kagami)"
-   },
-   {
-    "team": "有栖川雛姫",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @snowrabbit_17)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @neruneruworld)"
    },
    {
     "team": "木之宮有香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yuka426_)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yuka426_)"
    },
    {
     "team": "木村海斗",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kaito_kimura0107)"
-   },
-   {
-    "team": "末永香乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kano_suenaga)"
-   },
-   {
-    "team": "朱璃晶絵",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @voakie426)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kaito_kimura0107)"
    },
    {
     "team": "東京妄想地図",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @momap_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @momap_official)"
    },
    {
     "team": "松田美里",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @miri_matsuda)"
-   },
-   {
-    "team": "柊ゆう",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yu_pnkt)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miri_matsuda)"
    },
    {
     "team": "柚原杏梨",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kyonx0505)"
-   },
-   {
-    "team": "桃井はるこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @momoiktkr)"
-   },
-   {
-    "team": "桐亜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kiriayim2)"
-   },
-   {
-    "team": "桜かれん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sakura_sensation_sakura)"
-   },
-   {
-    "team": "桜井かのん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kanonsakurai815)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kyonx0505)"
    },
    {
     "team": "桜野羽咲",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sakuranousa)"
-   },
-   {
-    "team": "水木春花",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @haru_makimakimakimaki)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sakuranousa)"
    },
    {
     "team": "永井絵梨沙(Rhyz Beat)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @nagai.erisa)"
-   },
-   {
-    "team": "江口いちご",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ichigo_eguchi)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nagai.erisa)"
    },
    {
     "team": "滄茫RESONICA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @sb.resonica)"
-   },
-   {
-    "team": "澪・モンスター",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @m_monsterchan)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sb.resonica)"
    },
    {
     "team": "特撮がるず",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tokusatsu_girlz_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tokusatsu_girlz_official)"
    },
    {
     "team": "狂鳴-ｷｮｳﾒｲ-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kyou_mei429)"
-   },
-   {
-    "team": "田中美郷",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tanakamisatoxx)"
-   },
-   {
-    "team": "相沢瞳",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aizawa_hitomi0)"
-   },
-   {
-    "team": "磯野未来",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mikichi0223)"
-   },
-   {
-    "team": "竹歳みずほ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @0814_mizuho)"
-   },
-   {
-    "team": "紅波",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hipo_inuta)"
-   },
-   {
-    "team": "絵仁",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @eni_tc)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kyou_mei429)"
    },
    {
     "team": "織原レイ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @rei_orihara_official)"
-   },
-   {
-    "team": "花木みなと",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hanakiminato)"
-   },
-   {
-    "team": "苺愛あまね",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @amaneiro9)"
-   },
-   {
-    "team": "荒井優希",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yuki_arai_322)"
-   },
-   {
-    "team": "蒼井めるだ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mell_da_55)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rei_orihara_official)"
    },
    {
     "team": "蔀祐佳",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @shidomi_yuuka)"
-   },
-   {
-    "team": "藍河あおい",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @aotamu_)"
-   },
-   {
-    "team": "言葉ことね",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kotoha_kotone1230)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @shidomi_yuuka)"
    },
    {
     "team": "谷麻由里",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mayusamatokeiyaku)"
-   },
-   {
-    "team": "赤城はるか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @haruka_zamasu)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @mayusamatokeiyaku)"
    },
    {
     "team": "超ときめき♡宣伝部",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @tokisen_sd)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tokisen_sd)"
    },
    {
     "team": "金星☆ジュリエッタ",
@@ -5691,39 +5134,19 @@
     "detail": "status=not_found followers=None handle=kinjuri_gram"
    },
    {
-    "team": "門松桃永",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @momonausagi)"
-   },
-   {
     "team": "開歌-かいか-",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=caeca_0504"
    },
    {
-    "team": "青葉蘭世",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ranze_idol)"
-   },
-   {
     "team": "風男塾",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @fudanjuku_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @fudanjuku_official)"
    },
    {
     "team": "香野子",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kanoko_amatou)"
-   },
-   {
-    "team": "高柳明音",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @akane_o8o)"
-   },
-   {
-    "team": "黒咲りの",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @wze_rino)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kanoko_amatou)"
    },
    {
     "team": "더보이즈 (THE BOYZ)",
@@ -5793,32 +5216,32 @@
    {
     "team": "B/JeweL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @bjewel_info)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @bjewel_info)"
    },
    {
     "team": "BISCODE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @biscode_idol)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @biscode_idol)"
    },
    {
     "team": "ENKA GIRLS REVOLUTION",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @enkagirls2)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @enkagirls2)"
    },
    {
     "team": "FUN×FUN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @funfun_idol)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @funfun_idol)"
    },
    {
     "team": "Hug Blue Gau",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @hugbluegau)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @hugbluegau)"
    },
    {
     "team": "Lumi→A",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @lumi_a_insta)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @lumi_a_insta)"
    },
    {
     "team": "REI",
@@ -5833,12 +5256,12 @@
    {
     "team": "VIBY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @official_viby)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @official_viby)"
    },
    {
     "team": "やっぱりまかろん。 (同志社大学)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @yappari_makaron)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yappari_makaron)"
    },
    {
     "team": "アルテミスの翼",
@@ -5848,47 +5271,32 @@
    {
     "team": "マドロミ・サイドエフェクト",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @madoromi_sideeffect)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @madoromi_sideeffect)"
    },
    {
     "team": "夏目坂46(ユニドル)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @_natsume46)"
-   },
-   {
-    "team": "愛原まな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @mana_aihara)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @_natsume46)"
    },
    {
     "team": "文瀬朱",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @bun_0719)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @bun_0719)"
    },
    {
     "team": "曇りのち、",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kumorinochi_official)"
-   },
-   {
-    "team": "月森楓",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @kae_m00n)"
-   },
-   {
-    "team": "武岡あや乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ayano_takeoka_97)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kumorinochi_official)"
    },
    {
     "team": "水湊まり花",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @marika_minato_ramen)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @marika_minato_ramen)"
    },
    {
     "team": "湯本亜美",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @amiyumoto_official)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @amiyumoto_official)"
    },
    {
     "team": "玉響storage",
@@ -5898,7 +5306,7 @@
    {
     "team": "石田みなみ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음 (handle @ishida.minami_373)"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ishida.minami_373)"
    },
    {
     "team": "STARRY×NIGHT↗︎",
@@ -6041,6 +5449,88 @@
     "followers": 739917,
     "ratio": 97.3
    }
+  ],
+  "solo_recovered": [
+   "Bless Orchestra",
+   "SUPERSTARJULIE",
+   "Suzuha.",
+   "esola",
+   "mimiYu",
+   "nem仔",
+   "ophelia 20mg",
+   "あまたてみこ",
+   "ごいちー",
+   "さくまる。",
+   "じゆりぴ",
+   "ちっぽけほのか",
+   "つじりお",
+   "ぬ。みる",
+   "はるちろ",
+   "はる陽。",
+   "ふなおいかなみ",
+   "まりえ(45)",
+   "みるかみる",
+   "ゆいざらす",
+   "ジョナゴールド",
+   "ディディスコッコ!!DDS!!",
+   "ヤギヌマメイ",
+   "一凛",
+   "七瀬いろは",
+   "佐倉こうめ",
+   "出口陽",
+   "利根さやな",
+   "加藤いくみ",
+   "勿忘うた",
+   "卯月ひなみ",
+   "四季乃",
+   "夏井さら",
+   "夏焼雅",
+   "大塚泉穂",
+   "姫翠桃菜",
+   "小原涼",
+   "小鳥遊める",
+   "平野友里",
+   "彩月莉愛",
+   "愛原まな",
+   "擬人化にゃんた",
+   "文坂なの",
+   "早乙女麗那",
+   "星名美怜",
+   "星宮める",
+   "月丘つかさ",
+   "月森楓",
+   "月詠祷叶",
+   "月雲さくら",
+   "有栖川かがみ",
+   "有栖川雛姫",
+   "末永香乃",
+   "朱璃晶絵",
+   "柊ゆう",
+   "桃井はるこ",
+   "桐亜",
+   "桜かれん",
+   "桜井かのん",
+   "武岡あや乃",
+   "水木春花",
+   "江口いちご",
+   "澪・モンスター",
+   "田中美郷",
+   "相沢瞳",
+   "磯野未来",
+   "竹歳みずほ",
+   "紅波",
+   "絵仁",
+   "花木みなと",
+   "苺愛あまね",
+   "荒井優希",
+   "蒼井めるだ",
+   "藍河あおい",
+   "言葉ことね",
+   "赤城はるか",
+   "門松桃永",
+   "青葉蘭世",
+   "高柳明音",
+   "黒咲りの"
   ]
  },
  "tiktok": {
@@ -6051,48 +5541,48 @@
    "source": "tiktok_targets.csv",
    "stats": null
   },
-  "total_items": 960,
-  "valid_teams": 696,
+  "total_items": 974,
+  "valid_teams": 771,
   "excluded_counts": {
-   "not_in_ranking": 199,
+   "not_in_ranking": 137,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
    "kpop_mismatch": 1,
    "kpop_guard": 11,
    "corporate_shared_account": 1,
-   "shared_tiktok_url": 11
+   "shared_tiktok_url": 12
   },
   "excluded": [
    {
     "team": "#ジューロック",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "&TEAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "19Si.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "20SI.",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "4×stAr5",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "7限目のフルール",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AISTEAL",
@@ -6107,17 +5597,17 @@
    {
     "team": "AOX",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ARIStoCRAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ATEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "AZの理由",
@@ -6127,62 +5617,62 @@
    {
     "team": "Aether Note",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aroma Fancy",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aurora",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Aぇ! group",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BE:FIRST",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BEYOOOOONDS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BINI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "BLVCKBERRY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Be Girls",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Chou Chou Cream♡",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Cotton Candy",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Cult of ənigma",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "CØDE:LOVER",
@@ -6192,17 +5682,17 @@
    {
     "team": "DIALOGUE＋",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "DXTEEN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Daisy Noir",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "EMOE",
@@ -6212,7 +5702,7 @@
    {
     "team": "ENGimon",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "EVERYTHING IS WONDER",
@@ -6222,12 +5712,12 @@
    {
     "team": "EVNNE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FIRST DREAM",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "FLORERISA",
@@ -6237,17 +5727,17 @@
    {
     "team": "FUN×FUN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HANA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HEROINE CIRCUS",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HIGH SPIRITS",
@@ -6257,12 +5747,12 @@
    {
     "team": "Hey! Say! JUMP",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hi-Fi GIRLs PROJECT osaka",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "HyperMelty",
@@ -6272,37 +5762,37 @@
    {
     "team": "ILLIT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "IVYJCT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Juice=Juice",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "KARIN",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "KATSEYE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "King & Prince",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Kis-My-Ft2",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "LINC.s",
@@ -6312,7 +5802,7 @@
    {
     "team": "Lienel",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Lily wonder",
@@ -6327,22 +5817,22 @@
    {
     "team": "M!LK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MIRIAH",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "MeMeQ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Melo＊Traum",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Melty BeaR",
@@ -6352,37 +5842,37 @@
    {
     "team": "Mi'Line Hearts",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Monster Cat's",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NO SEED",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "NiziIROぱれっと",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "OCHA NORMA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ON FLEEK",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ONE LOVE ONE HEART",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "OTOMICHI",
@@ -6392,7 +5882,7 @@
    {
     "team": "PLAVE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "PSYCHOデリック",
@@ -6402,7 +5892,7 @@
    {
     "team": "PURE ME",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Pixy",
@@ -6417,17 +5907,17 @@
    {
     "team": "Pulse Beat",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RESCENE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RIZZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ROOKEY♡ROOKEYS",
@@ -6437,17 +5927,17 @@
    {
     "team": "Re:CØRE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SAI ²Rium",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "STARGLOW",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUGAR MINE",
@@ -6457,12 +5947,7 @@
    {
     "team": "SUGAR REPEAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "SUPERSTARJULIE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "SUPER☆GiRLS",
@@ -6472,17 +5957,17 @@
    {
     "team": "SixTONES",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Star☆T",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Straight Angeli",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Sucré･Box!",
@@ -6492,32 +5977,27 @@
    {
     "team": "Sugar Lily",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Suzuha.",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "TXT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "TiiL",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "UNDEЯ DOG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "UNIONxCARAT",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "UtaGe!",
@@ -6527,32 +6007,32 @@
    {
     "team": "V*2",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WAIWAI Boy's",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Whimey",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "WinkU",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "X3NA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "XG",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ZUTTO MOTTO",
@@ -6567,7 +6047,7 @@
    {
     "team": "anew",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "cleomery",
@@ -6577,12 +6057,7 @@
    {
     "team": "dear kiss",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "esola",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ideal peco",
@@ -6597,12 +6072,12 @@
    {
     "team": "izna",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "kolme",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "lonlium",
@@ -6612,47 +6087,32 @@
    {
     "team": "me to♡夢CHU",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "micute",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "mimiYu",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "nem仔",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ophelia 20mg",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "prink",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "you/17",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "±♡（プラマイハート）",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "▷こすもえっ！.cute",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "あもるてぃえ",
@@ -6662,22 +6122,12 @@
    {
     "team": "いぎなり東北産",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "おこさまぷれ〜と。",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "さくまる。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "じゆりぴ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "すてねこキャッツ",
@@ -6690,44 +6140,19 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "ちっぽけほのか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "つじりお",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "つばきファクトリー",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "なにわらいん",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ぬ。みる",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "はる陽。",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ふなおいかなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ぷりしえーる",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "まあちゃん8歳",
@@ -6737,32 +6162,22 @@
    {
     "team": "ももいろクローバーZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ゆいざらす",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "アンジュルム(ex.スマイレージ)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "クマリデパート",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "シャニムニ=パレード",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ディディスコッコ!!DDS!!",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ドットビーピーエム",
@@ -6802,22 +6217,17 @@
    {
     "team": "モーニング娘。'27",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "ヤギヌマメイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "リリシック学園研修生",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ロージークロニクル",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "七瀬いろは",
@@ -6825,84 +6235,34 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "兎月來夢",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "出口陽",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "別所あみか",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "利根さやな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "加藤いくみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "卯月ひなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "原宿YANKEEZ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "城田 ゆりあ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "夏焼雅",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夢喰NEON",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夢現シンクレティズム（バンドセット）",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "大塚泉穂",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "天女神樂",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "姫翠桃菜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "安城夢那",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "宮内桃子",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "小原涼",
@@ -6912,12 +6272,12 @@
    {
     "team": "小松みゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "山下学園",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "已己巳己-いこみき-",
@@ -6925,49 +6285,24 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "平野友里",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "幽獄パレード",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "彩月莉愛",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "恋するオルゴール",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "憑依中毒-シャーマンホリック-",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "擬人化にゃんた",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "新穂貴城",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "早乙女麗那",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "星名美怜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "星宮める",
@@ -6977,112 +6312,42 @@
    {
     "team": "星降こゆ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月詠祷叶",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月雲さくら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "有栖川雛姫",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "木之宮有香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "木村海斗",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "末永香乃",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "朱璃晶絵",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "東京妄想地図",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "柊ゆう",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桐亜",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "桜井かのん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "水木春花",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "永井絵梨沙(Rhyz Beat)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "江口いちご",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "滄茫RESONICA",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "澪・モンスター",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "特撮がるず",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "田中美郷",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "白色の1ページ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "相沢瞳",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "磯野未来",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "福を架ける少女",
@@ -7090,84 +6355,24 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "竹歳みずほ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "紅波",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "絵仁",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "絵恋ちゃん",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "織原レイ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "花木みなと",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "荒井優希",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "蒼井めるだ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "藍河あおい",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "言葉ことね",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "超ときめき♡宣伝部",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "門松桃永",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "青葉蘭世",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "風男塾",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "香野子",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "高柳明音",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "더보이즈 (THE BOYZ)",
@@ -7215,49 +6420,44 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "彩星夏海",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "BISCODE",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Charlotte",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ENKA GIRLS REVOLUTION",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Hug Blue Gau",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "REI",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "S.B.Q.アイドル部",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Snow Milk (K大学)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "VIBY",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "W.ダブルヴィー",
@@ -7267,67 +6467,47 @@
    {
     "team": "ベイビーウルフ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "マドロミ・サイドエフェクト",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ミライノカケラ",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "三品瑠香",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "夏目坂46(ユニドル)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "室田瑞希",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "小玉梨々華",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "愛原まな",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "文坂なの",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "文瀬朱",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "星空パレット (関西学院大学)",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "曇りのち、",
     "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月森楓",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,390팀) 밖 — 멤버 X 데이터 없음"
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Atelier Palette",
@@ -7378,6 +6558,11 @@
     "team": "シャルロット",
     "reason": "shared_tiktok_url",
     "detail": "@charlotte_ljus_ 를 2팀이 공유(Charlotte, シャルロット) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=9695"
+   },
+   {
+    "team": "澪・モンスター",
+    "reason": "shared_tiktok_url",
+    "detail": "@new_leiwan 를 2팀이 공유(LEIWAN, 澪・モンスター) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=7897"
    },
    {
     "team": "リリシック学園",
@@ -7536,6 +6721,83 @@
     "note": "@joysound_pr 'JOYSOUND公式' (9,210) — 카라오케 회사 JOYSOUND 공식 계정(웹 확인). 팀 프로필 링크 오염"
    }
   },
+  "solo_recovered": [
+   "SUPERSTARJULIE",
+   "Suzuha.",
+   "esola",
+   "mimiYu",
+   "nem仔",
+   "ophelia 20mg",
+   "さくまる。",
+   "じゆりぴ",
+   "ちっぽけほのか",
+   "つじりお",
+   "ぬ。みる",
+   "はる陽。",
+   "ふなおいかなみ",
+   "ゆいざらす",
+   "ディディスコッコ!!DDS!!",
+   "ヤギヌマメイ",
+   "兎月來夢",
+   "出口陽",
+   "別所あみか",
+   "利根さやな",
+   "加藤いくみ",
+   "北林楓",
+   "卯月ひなみ",
+   "吏科帆純",
+   "城田 ゆりあ",
+   "夏焼雅",
+   "大塚泉穂",
+   "大福あん",
+   "大鈴グミ",
+   "奈代みずき(TNG撮影会)",
+   "姫乃もえ",
+   "姫翠桃菜",
+   "室田瑞希",
+   "平野友里",
+   "彩星夏海",
+   "彩月莉愛",
+   "愛原まな",
+   "擬人化にゃんた",
+   "文坂なの",
+   "早乙女麗那",
+   "星名美怜",
+   "月森楓",
+   "月詠祷叶",
+   "月雲さくら",
+   "有栖川雛姫",
+   "末永香乃",
+   "朱璃晶絵",
+   "枕芸者しと",
+   "柊ゆう",
+   "桐亜",
+   "桜井かのん",
+   "水木春花",
+   "江口いちご",
+   "田中美郷",
+   "白瀬乃愛(政田桃子)",
+   "相沢瞳",
+   "磯野未来",
+   "神楽ひまり",
+   "神楽ひまわり",
+   "竹歳みずほ",
+   "紅波",
+   "紫桜倖那",
+   "絵仁",
+   "絵恋ちゃん",
+   "花木みなと",
+   "茶飯",
+   "荒井優希",
+   "蒼井めるだ",
+   "藍河あおい",
+   "言葉ことね",
+   "門松桃永",
+   "青葉蘭世",
+   "高柳明音",
+   "鹿目凛（ぺろりん先生）",
+   "＋tic color"
+  ],
   "merge": {
    "rows": 960,
    "base_rows": 831,
@@ -7661,10 +6923,60 @@
     "evidence_url": "TikTok 사용자 검색(2026-12-30) 'Sophià la Mode(公式) @sophi.la.mode'"
    }
   ],
+  "solo": {
+   "rows": 14,
+   "skipped_existing": 0,
+   "batches": [
+    {
+     "batch": "solo_tt_2027-01-01",
+     "file": "result_python_solo_tt_2027-01-01.json",
+     "collectedAt": "2027-01-01T20:23:23+09:00",
+     "rows": 14,
+     "skipped_existing": 0,
+     "counts": {
+      "requested": 19,
+      "ok": 14,
+      "rejected": 5
+     },
+     "rejected": [
+      {
+       "team": "七瀬いろは",
+       "platform": "tiktok",
+       "reason": "gated",
+       "url": "https://www.tiktok.com/@nanase_iroha00"
+      },
+      {
+       "team": "星宮める",
+       "platform": "tiktok",
+       "reason": "not_found",
+       "url": "https://www.tiktok.com/@meru_nemu"
+      },
+      {
+       "team": "小原涼",
+       "platform": "tiktok",
+       "reason": "not_found",
+       "url": "https://www.tiktok.com/@obararyo"
+      },
+      {
+       "team": "FLORERISA",
+       "platform": "tiktok",
+       "reason": "not_found",
+       "url": "https://www.tiktok.com/@flore__risa"
+      },
+      {
+       "team": "澪・モンスター",
+       "platform": "tiktok",
+       "reason": "already_in_snapshot_shared_url:@new_leiwan(LEIWAN)",
+       "url": "https://www.tiktok.com/@new_leiwan"
+      }
+     ]
+    }
+   ]
+  },
   "pending_targets": {
    "target_rows": 1074,
-   "collected_rows": 960,
-   "not_yet_collected": 117,
+   "collected_rows": 974,
+   "not_yet_collected": 103,
    "in_ranking": [],
    "teams": [
     "1NE-G",
@@ -7732,19 +7044,13 @@
     "伊藤千由李",
     "初音ミク",
     "加藤結",
-    "北林楓",
     "千慄レベリオ",
     "叶望立夏",
     "名称非公開",
-    "吏科帆純",
     "君色パティシエ",
     "嘘吐Grimms。",
     "夜明けの女神",
-    "大福あん",
-    "大鈴グミ",
     "天下統一やまおかりりこ",
-    "奈代みずき(TNG撮影会)",
-    "姫乃もえ",
     "宮本佳林",
     "寺嶋由芙",
     "山﨑夢羽",
@@ -7756,34 +7062,26 @@
     "日川茉伊子",
     "月追う彼方",
     "松永天馬",
-    "枕芸者しと",
     "桜木美緒",
     "永久のLovin'Struck（とこらび）",
     "田中れいな",
     "由良ゆら",
     "畑美紗起",
-    "白瀬乃愛(政田桃子)",
     "石塚朱莉",
     "石川夏海",
-    "神楽ひまり",
-    "神楽ひまわり",
     "福本大晴",
     "篠原望",
     "篠崎彩奈",
-    "紫桜倖那",
-    "茶飯",
     "西村歩乃果",
     "西門志織",
     "逢沢みゆ",
     "遊幻",
     "遊飛ノドカ",
     "電脳ヒメカ",
-    "鹿目凛（ぺろりん先生）",
     "스트레이 키즈",
     "아이브",
     "제로베이스원",
-    "히나타자카46 (日向坂46)",
-    "＋tic color"
+    "히나타자카46 (日向坂46)"
    ],
    "note": "타깃 목록(data/targets/tiktok_targets.csv)에 있으나 이번 수집 결과에 없는 팀 — 절대 0 으로 적지 않고 미수집(null)으로 둔다. 랭킹 팀은 SNS 합계에 tiktok: null / 「미수집」으로 보인다."
   },
@@ -7794,13 +7092,17 @@
   }
  },
  "result_counts": {
-  "teams": 1386,
+  "teams": 1555,
   "x": 1386,
-  "youtube": 1033,
-  "instagram": 649,
-  "tiktok": 696,
-  "youtubeAndInstagram": 570,
+  "youtube": 1182,
+  "instagram": 729,
+  "tiktok": 771,
+  "youtubeAndInstagram": 637,
+  "soloRecovered": 169,
   "badges": {
+   "IG": 6,
+   "IG+TT": 7,
+   "TT": 7,
    "X": 225,
    "X+IG": 39,
    "X+IG+TT": 40,
@@ -7808,12 +7110,17 @@
    "X+YT": 275,
    "X+YT+IG": 151,
    "X+YT+IG+TT": 419,
-   "X+YT+TT": 188
+   "X+YT+TT": 188,
+   "YT": 69,
+   "YT+IG": 19,
+   "YT+IG+TT": 48,
+   "YT+TT": 13
   },
   "uncollectedTeams": {
-   "youtube": 353,
-   "instagram": 737,
-   "tiktok": 690
+   "x": 169,
+   "youtube": 373,
+   "instagram": 826,
+   "tiktok": 784
   }
  }
 }

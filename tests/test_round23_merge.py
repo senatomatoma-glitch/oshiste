@@ -374,10 +374,18 @@ class Round23ShiouYoutubeTests(unittest.TestCase):
         self.assertEqual(aimi["batches"][-2]["rows"], 1)
         self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta2")
         self.assertEqual(aimi["batches"][-1]["rows"], 9)
-        self.assertIn("紫桜倖那", {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"})
-        for name in ("しゆ。", "はづきちーぬめるてぃーぬ", "ツキマチ アス", "メルギル", "桃崎あやか",
+        not_in_ranking = {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"}
+        totals = {t["name"]: t for t in json.loads(
+            (ROOT / "data" / "idol_sns_totals.json").read_text(encoding="utf-8"))["teams"]}
+        # 2027-01-01 솔로 SNS 복구 — delta1·delta2 의 X 미등록 솔로는 x: null 로 합계에 포함되어
+        # not_in_ranking 제외 목록에서 빠진다(YT 실측값 유지). メルギル 만 랭킹 밖으로 남는다.
+        for name in ("紫桜倖那", "しゆ。", "はづきちーぬめるてぃーぬ", "ツキマチ アス", "桃崎あやか",
                      "白瀬乃愛(政田桃子)", "石川彩楓", "鹿目凛（ぺろりん先生）", "＋tic color"):
-            self.assertIn(name, {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"}, name)
+            self.assertIn(name, totals, name)
+            self.assertIsNone(totals[name]["x"], name)
+            self.assertIsInstance(totals[name]["youtube"], int, name)
+            self.assertNotIn(name, not_in_ranking, name)
+        self.assertIn("メルギル", not_in_ranking)
 
     def test_aimi_missing_youtube_csv_dropped_shiou(self):
         lines = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()

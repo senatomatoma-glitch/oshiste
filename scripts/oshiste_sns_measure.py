@@ -67,6 +67,9 @@ SNAPSHOT_FILES = {
     ],
     # 2027-01-01 new_sns_scan.json confirmed 검수·병합으로 새로 확인된 YouTube 채널 실측(공개 HTML).
     "yt_newsns": "result_python_newsns_yt_2027-01-01.json",
+    # 2027-01-01 X 미등록 솔로 SNS 복구 — 공식 프로필 YouTube·TikTok 링크 공개 HTML 실측 배치(신규 팀만).
+    "yt_solo": ["result_python_solo_yt_2027-01-01.json"],
+    "tt_solo": ["result_python_solo_tt_2027-01-01.json"],
     "ig": "result_miyu_ig_2026-12-30_v2.json",
     "tt": "result_python_tiktok_2026-12-30.json",
     "tt_batch2": "result_python_tiktok_batch2_2026-12-30.json",
@@ -593,7 +596,8 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
         return result
     src = os.path.join(repo_root, "data", "sns_sources")
     need = [SNAPSHOT_FILES["yt"], SNAPSHOT_FILES["yt_batch2"], SNAPSHOT_FILES["ig"],
-            SNAPSHOT_FILES["tt"], SNAPSHOT_FILES["tt_batch2"], SNAPSHOT_FILES["yt_newsns"]] + SNAPSHOT_FILES["yt_aimi"]
+            SNAPSHOT_FILES["tt"], SNAPSHOT_FILES["tt_batch2"], SNAPSHOT_FILES["yt_newsns"]] + SNAPSHOT_FILES["yt_aimi"] \
+        + SNAPSHOT_FILES["yt_solo"] + SNAPSHOT_FILES["tt_solo"]
     if not all(os.path.exists(os.path.join(src, n)) for n in need):
         result["skipped"] = "no_sources"
         return result
@@ -601,7 +605,9 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
     yt_doc = load_json(os.path.join(src, SNAPSHOT_FILES["yt"]))
     yt_batch2_doc = load_json(os.path.join(src, SNAPSHOT_FILES["yt_batch2"]))
     yt_aimi_docs = [load_json(os.path.join(src, n)) for n in SNAPSHOT_FILES["yt_aimi"]]
-    yt_newsns_docs = [load_json(os.path.join(src, SNAPSHOT_FILES["yt_newsns"]))]
+    yt_newsns_docs = [load_json(os.path.join(src, n)) for n in [SNAPSHOT_FILES["yt_newsns"]]]
+    yt_solo_docs = [load_json(os.path.join(src, n)) for n in SNAPSHOT_FILES["yt_solo"]]
+    tt_solo_docs = [load_json(os.path.join(src, n)) for n in SNAPSHOT_FILES["tt_solo"]]
     ig_doc = load_json(os.path.join(src, SNAPSHOT_FILES["ig"]))
     tt_doc = load_json(os.path.join(src, SNAPSHOT_FILES["tt"]))
     tt_batch2_doc = load_json(os.path.join(src, SNAPSHOT_FILES["tt_batch2"]))
@@ -610,6 +616,8 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
     tt_doc = copy.deepcopy(tt_doc)
     yt_aimi_docs = copy.deepcopy(yt_aimi_docs)
     yt_newsns_docs = copy.deepcopy(yt_newsns_docs)
+    yt_solo_docs = copy.deepcopy(yt_solo_docs)
+    tt_solo_docs = copy.deepcopy(tt_solo_docs)
     yt_batch2_doc = copy.deepcopy(yt_batch2_doc)
     tt_batch2_doc = copy.deepcopy(tt_batch2_doc)
 
@@ -624,6 +632,11 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
         if isinstance(items, list):
             extra = [it for it in items if isinstance(it, dict) and it.get("team") and it["team"] not in rest_names]
             yt_applied += _apply_youtube_overlay(extra, {k: v for k, v in yt_cache.items() if v.get("team") not in rest_names}, stats)
+    # 2027-01-01 솔로 복구 배치 — 이 배치의 팀은 base 스냅샷에 없으므로 자기 문서 안에서 cache 를 덮어씌운다.
+    for doc in yt_solo_docs:
+        items = doc.get("items") if isinstance(doc, dict) else None
+        if isinstance(items, list):
+            yt_applied += _apply_youtube_overlay(items, yt_cache, stats)
     tt_applied = _apply_tiktok_overlay(tt_doc.get("results") or [], tt_cache, stats)
     tt_names = {it["team"] for it in (tt_doc.get("results") or []) if isinstance(it, dict) and it.get("team")}
     for doc in (tt_batch2_doc,):
@@ -631,6 +644,10 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
         if isinstance(items, list):
             extra = [it for it in items if isinstance(it, dict) and it.get("team") and it["team"] not in tt_names]
             tt_applied += _apply_tiktok_overlay(extra, {k: v for k, v in tt_cache.items() if v.get("team") not in tt_names}, stats)
+    for doc in tt_solo_docs:
+        items = doc.get("results") if isinstance(doc, dict) else None
+        if isinstance(items, list):
+            tt_applied += _apply_tiktok_overlay(items, tt_cache, stats)
     result["applied"] = {"youtube": yt_applied, "tiktok": tt_applied}
 
     members_doc = load_json(os.path.join(repo_root, "data", "idol_member_followers.json"), {})
@@ -641,11 +658,14 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_gua
         "youtube": SNAPSHOT_FILES["yt"], "youtube_batch2": SNAPSHOT_FILES["yt_batch2"],
         "youtube_aimi": SNAPSHOT_FILES["yt_aimi"][-1], "youtube_aimi_files": list(SNAPSHOT_FILES["yt_aimi"]),
         "youtube_newsns": SNAPSHOT_FILES["yt_newsns"], "youtube_newsns_files": [SNAPSHOT_FILES["yt_newsns"]],
+        "youtube_solo": SNAPSHOT_FILES["yt_solo"][-1], "youtube_solo_files": list(SNAPSHOT_FILES["yt_solo"]),
         "instagram": SNAPSHOT_FILES["ig"], "tiktok": SNAPSHOT_FILES["tt"], "tiktok_batch2": SNAPSHOT_FILES["tt_batch2"],
+        "tiktok_solo": SNAPSHOT_FILES["tt_solo"][-1], "tiktok_solo_files": list(SNAPSHOT_FILES["tt_solo"]),
     }
     doc, report = bst.build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, source_files=source_files,
                             tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc, yt_batch2_doc=yt_batch2_doc,
-                            yt_aimi_docs=yt_aimi_docs, yt_newsns_docs=yt_newsns_docs)
+                            yt_aimi_docs=yt_aimi_docs, yt_newsns_docs=yt_newsns_docs,
+                            yt_solo_docs=yt_solo_docs, tt_solo_docs=tt_solo_docs)
 
     old = load_json(out_path, {}) or {}
     oc, nc = old.get("counts") or {}, doc.get("counts") or {}

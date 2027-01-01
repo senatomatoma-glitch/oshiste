@@ -278,11 +278,13 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         for name, x in want_x.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         self.assertEqual(self.sby["スリジエ"]["total"], 99055 + 16300 + 273817 + 63)  # 2027-01-01 20:37 실측 갱신 TikTok 59→63
-        self.assertEqual(self.tot["counts"]["teams"], 1386)
-        self.assertEqual(self.tot["counts"]["youtube"], 1033)
-        self.assertEqual(self.tot["counts"]["instagram"], 649)
-        self.assertEqual(self.tot["counts"]["tiktok"], 696)
-        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1387)))
+        self.assertEqual(self.tot["counts"]["teams"], 1555)  # 1386 + 솔로 복구 169
+        self.assertEqual(self.tot["counts"]["youtube"], 1182)
+        self.assertEqual(self.tot["counts"]["instagram"], 729)
+        self.assertEqual(self.tot["counts"]["tiktok"], 771)
+        self.assertEqual(self.tot["counts"]["x"], 1386)
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 169)
+        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1556)))
 
     def test_targets_queue_updated(self):
         sm = _load("data/targets/summary.json")

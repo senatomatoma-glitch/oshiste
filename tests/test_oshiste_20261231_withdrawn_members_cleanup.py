@@ -183,7 +183,9 @@ class WithdrawnMembersCleanupTests(unittest.TestCase):
         self.assertEqual(by["ハルカエコー"]["x"], 16562)
         self.assertEqual(by["向日葵プリンセス"]["x"], 4181)
         self.assertEqual(by["るみのん°"]["x"], 1151)
-        self.assertEqual(tot["counts"]["teams"], 1386)
+        self.assertEqual(tot["counts"]["teams"], 1555)  # 1386 + 2027-01-01 솔로 SNS 복구 169
+        self.assertEqual(tot["counts"]["x"], 1386)
+        self.assertEqual(tot["counts"]["soloRecovered"], 169)
 
     def test_targets_queue_updated(self):
         sm = _load("data/targets/summary.json")

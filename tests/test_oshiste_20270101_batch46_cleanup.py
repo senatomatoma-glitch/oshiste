@@ -398,10 +398,12 @@ class Batch46Tests(unittest.TestCase):
     def test_sns_totals_and_snapshot(self):
         self.assertEqual(self.sby["As a Cutie Pomeranian"]["x"], 11221)
         self.assertEqual(self.sby["るるぱにっく!!"]["x"], 23737)
-        self.assertEqual(self.tot["counts"]["teams"], 1386)
-        self.assertEqual(self.tot["counts"]["youtube"], 1033)
-        self.assertEqual(self.tot["counts"]["instagram"], 649)
-        self.assertEqual(self.tot["counts"]["tiktok"], 696)
+        self.assertEqual(self.tot["counts"]["teams"], 1555)  # 1386 + 솔로 복구 169
+        self.assertEqual(self.tot["counts"]["youtube"], 1182)
+        self.assertEqual(self.tot["counts"]["instagram"], 729)
+        self.assertEqual(self.tot["counts"]["tiktok"], 771)
+        self.assertEqual(self.tot["counts"]["x"], 1386)
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 169)
         snap = self.snap
         self.assertEqual(snap["checkedAt"], "2026-12-31")
         # 스냅샷(2026-12-31)은 그날 기준 기록 — 2027-01-01 星花すみれ 제거 전 값 6,944 그대로.

@@ -2,6 +2,11 @@
 
 `ranking.html` 의 세 번째 탭 **`🌐 SNS 합계`**(`SNS合計`)가 읽는 `data/idol_sns_totals.json` 을 만든
 입력·정제·가드 기록이다. 기계용 전체 내역은 `data/sns_totals_report.json` 에 있다.
+
+> **2027-01-01 솔로 SNS 복구**: X 랭킹(`idol_member_followers.json` teams) 밖 솔로도 가드 통과 +
+> `data/sns_sources/` 실측(ok)이 있으면 **`x: null`**(0 금지)로 포함하도록 바뀌었다 — 169팀 복구(`74a944af` 의 松山あおい X 편입 후 1,386 → 1,555팀),
+> 재발 방지 가드 `scripts/export_missing_solo_sns.py` 추가. 상세·명단·전/후 수치는
+> [솔로 SNS 복구 + 재발 방지 가드](solo-sns-recovery-2027-01-01.md) 에 있다.
 재생성: `python3 scripts/build_sns_totals.py --yt <YouTube 결과> --yt-batch2 <YouTube 배치2 결과> --ig <Instagram 결과> --tt <TikTok 결과> --tt-batch2 <TikTok 배치2 결과> --write`
 
 확정 근거: 세나님 `#116554` (탭 추가 + 기본은 X 유지) · 유키 `#116625` (미수집 표기 + 포함 SNS 배지) ·

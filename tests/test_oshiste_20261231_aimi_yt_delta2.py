@@ -72,10 +72,10 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertEqual(aimi["batches"][-1]["counts"], {"accepted_ok": 9})
         self.assertEqual(aimi["rows"], 603)
         self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
-        self.assertEqual(yt["total_items"], 1658)
-        self.assertEqual(yt["valid_teams"], 1033)   # 2027-01-01 new_sns_scan YouTube 1팀 추가(랭킹 안)
-        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 524)  # 松山あおい 1팀 랭킹 진입으로 525→524
-        self.assertEqual(self.totals["counts"]["youtube"], 1033)
+        self.assertEqual(yt["total_items"], 1682)  # 1658 + 2027-01-01 솔로 복구 실측 24
+        self.assertEqual(yt["valid_teams"], 1182)   # 2027-01-01 솔로 복구 149팀(x: null) 포함(1033 → 1182)
+        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 398)  # 524 − 솔로 복구 126
+        self.assertEqual(self.totals["counts"]["youtube"], 1182)
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
@@ -94,9 +94,15 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertIsNone((self.pby["AYAKA"].get("links") or {}).get("youtube"))
         if "AYAKA" in self.tby:
             self.assertIsNone((self.tby["AYAKA"].get("links") or {}).get("youtube"))
-        # 채택 9팀은 모두 not_in_ranking 제외 목록에 잡힌다
+        # 채택 9팀 — X 랭킹 밖 솔로는 2027-01-01 솔로 SNS 복구로 x: null 포함되거나,
+        #   X 랭킹 팀은 그대로 포함되므로 not_in_ranking 제외 목록에는 남지 않는다(가드 로 제외된 팀만 예외).
+        total_rows = {t["name"]: t for t in self.totals["teams"]}
         for name in DELTA2:
-            self.assertIn(name, report_teams, name)
+            if name in total_rows:
+                self.assertNotIn(name, report_teams, name)
+                self.assertIsNotNone(total_rows[name]["youtube"], name)
+            else:
+                self.assertIn(name, report_teams, name)
 
 
 if __name__ == "__main__":
