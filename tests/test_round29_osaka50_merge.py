@@ -58,7 +58,7 @@ class Round29Osaka50Tests(unittest.TestCase):
         cls.tby = {_norm(t["name"]): t for t in cls.teams if t.get("name")}
 
     def test_profile_count_and_new_profiles(self):
-        self.assertEqual(len(self.prof), 2552)
+        self.assertEqual(len(self.prof), 2553)
         for name, exp in NEW_PROFILES.items():
             p = self.pby.get(_norm(name))
             self.assertIsNotNone(p, name)

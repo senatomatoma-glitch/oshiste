@@ -866,6 +866,15 @@ TEAM_ALIASES.update({
     "茉野ゆに": "chuLa",
     "白神れべる": "chuLa",
 })
+# 2027-01-01 오사카 잔여 8팀 마무리 — 별칭 1건: 矢井田美晴(구 한자 표기) → alpha⁂Lux.
+#  · X @AX_miharu 프로필 200(1,756) '矢井田みはる🐷alpha⁂Lux' '@alphalux_infoの新メンバー🐷' ·
+#    2026-09-08 https://x.com/AX_miharu/status/2097319304601735631 'alpha⁂Luxのメンバーになりました！矢井田みはるです🐷…' ·
+#    2026-12-27 https://x.com/AX_miharu/status/2137162396162773103 '推し事.Live年末祭🐙とCUTiE TiME２現場…' · idolwatch https://idolwatch.jp/group/53066 멤버 矢井田みはる ·
+#    2027-01-11 DREAMIDOL in梅田BANGBOO(eventernote) 라인업의 '矢井田美晴' 표기 = 같은 사람(현 활동명 矢井田みはる).
+#    정본 alpha⁂Lux 프로필 memberProfiles 에 이미 矢井田みはる(@AX_miharu)·aliases·evidence 동시 기재(미성년 신호 없음 · 새 사진·SNS 생성 0).
+TEAM_ALIASES.update({
+    "矢井田美晴": "alpha⁂Lux",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -6750,6 +6759,35 @@ TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND29SCAN_OSAKA
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND29SCAN_OSAKA50_NON_IDOL_ARTIST})
 TEAM_TARGET_OVERRIDES.update({_norm_name(n): "character" for n in ROUND29SCAN_OSAKA50_CHARACTER})
 TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): None for n in ROUND29SCAN_OSAKA50_CHARACTER})
+
+# 2027-01-01 오사카 잔여 8팀 마무리 — 유키 실시간 X 점검 결과를 공개 원문(fxtwitter·공식 사이트·공식 스케줄)으로 교차 검증.
+#  · artist 3 (오사카 분모 −3 · 전원 blank · 초등학생 이하 확인 0 · artist+underground 금지 가드 준수):
+#    · ぷかり — 日本橋 Cafe Andante(お屋敷メイドカフェ) 재직 메이드.
+#      X @Pukari_Andante 프로필 200(165) 'お帰りなさいませ☕️ @Cafe_Andanteでお給仕してます！ぷかり🫧です！|DMはお店管理' ·
+#      Cafe Andante 공식 시프트 https://andante.jp/ftschedule221/schedule.cgi (2027-01-01 확인) 2027년 1월 5·6·10·11·15·16·23·25·30·31일 'ぷかり' 근무 ·
+#      LivePocket mz8pi(2027-02-06 日本橋Pollux Theater おつかれいんたーねっとふぇす 20:15) 출연 ·
+#      環 @akgntmk 2026-12-16 '★出演者一覧★' https://x.com/akgntmk/status/2133174910533206327 에 'ぷかり@Pukari_Andante' 표기
+#      → 라운드29 環(같은 Cafe Andante 캐스트)과 동일 기준 artist(메이드카페 캐스트 · 아이돌 그룹 아님 · 경계선).
+#    · みりあ — 같은 日本橋 Cafe Andante 메이드.
+#      Cafe Andante 공식 시프트 https://andante.jp/ftschedule221/schedule.cgi (2027-01-01 확인) 2027년 1월 3·6·7·12·15·17·19·22·24·27·31일 'みりあ' 근무 · 1/24 '★みりあ生誕祭★' ·
+#      LivePocket mz8pi 출연 · 環 @akgntmk 2026-12-16 '★出演者一覧★' https://x.com/akgntmk/status/2133174910533206327 에 'みりあ@Miria_andante' 표기 ·
+#      @Miria_andante 는 2027-01-01 공개 API 404(비공개·명의변경 가능) → 공식 가게 시프트·공연 원문으로 교차 확인. 環·ぷかり와 같은 기준 artist.
+#    · ReNa — 도쿄 스리피스 록 밴드. Eggs https://eggs.mu/artist/ReNa_band '東京都スリーピースロックバンド！' (2027/01/14 NorEverHero vol.1 アメリカ村BEYOND · 2027/01/21 開拓者たちよ Vol.5 LIVE labo YOYOGI) ·
+#      2027-01-14 NorEverHero vol.1 포스터 https://x.com/PhanSt_official/status/2131735828074254704 (3인조 밴드 사진) ·
+#      アメリカ村 BEYOND 공식 스케줄 https://www.beyond-osaka.jp/schedule/detail/58210 '[ACT] Phantom Style / ReNa / 令和黎明期 / ender:tic / ベアディーコリー' — 같은 공연 다른 4팀은 이미 전원 artist → 밴드 artist.
+#  · 보류 4팀(프로필·사진·개인 SNS 생성 0 · 오사카 분모 유지 · 사유만 기록 — 다음 라운드에서도 재생성 금지):
+#    · Me:voyage — 株式会社RAVE(@RAVE_info 2026-12-01 https://x.com/RAVE_info/status/2127830499238486413 '大阪発 6人組ガールズグループ(コラボユニット)…2027年2月7日 大阪アイドルパレードにてお披露目決定！ #TOPMODELSCHOOL #ミーボヤージュ') ·
+#      TOP MODEL SCHOOL(보호 플래그 팀 · hidePhotosAndMemberX · excludeFromRanking) 관련 유닛이고 팀 계정·공식 프로필 미확인 → TOP MODEL SCHOOL 보호 기준과 동일하게 프로필 생성 보류(미성년 가능성).
+#    · みう — 12세(2026-05-05 촬영 감독 블로그 'アイドルの みう (12)ちゃん @miu_tan10_08') · X @miu_tan10_08 은 비공개(공개 API 404) · 보호자 관리 소녀 아이돌 → 미성년 보호: 프로필·사진·개인 SNS 생성 금지, 보류.
+#    · みちゆ — idolgenba 2027-01-14 心斎橋FairyTalesOsaka 'てんてこまい！〜みつめまい改名記念SP〜' 라인업 표기(2026-10-24 北堀江club vijon 표기도 동일) 이나
+#      공식 TIGET 545416 출연자는 'みちゅ(メイドカフェccoちゃ)' — 동일인 여부·프로필·공식 X 미확인 → 보류(유키 원문 재확인에서도 확실한 근거 없음).
+#    · りのん — 2027-01-15 FANJ twice KAMuRO 雪城みこ生誕公演 TicketDive '【GUEST ACT】 りのん' ·
+#      동명이인 후보 다수(多田梨音 @nonnon_rinon Seventeen 모델 2008.6.7·18세 / 空音りのん @onemuse_rinon わんみゅーず！ 16세 / 音瀬りのん MeluCharm) → 본인 특정 불가 ·
+#      미성년 가능성 있어 프로필·사진·개인 SNS 생성 금지, 보류.
+#    · カナちゃん🍑 — 2027-01-09 LIVE HOUSE KuRaGe Alice girl's F4 1周年記念LIVE '신인 모델 カナちゃん'(미성년 · 어린이撮影会) → 기존 보호 보류 유지(변경 없음 · 프로필·사진·SNS 생성 0).
+ROUND30_OSAKA8_NON_IDOL_ARTIST = ("ぷかり", "みりあ", "ReNa")
+TEAM_TARGET_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND30_OSAKA8_NON_IDOL_ARTIST})
+TEAM_CATEGORY_OVERRIDES.update({_norm_name(n): "artist" for n in ROUND30_OSAKA8_NON_IDOL_ARTIST})
 # 2026-12-30 라운드20 — 22:19 자동싱크 포털 재수집으로 새로 들어온 비아이돌 밴드 Paledusk(FUUKUOKA発 4인조 메탈코어 밴드 · paledusk.com/biography · avex A.S.A.B)가
 #  target_type=artist 인데 category=underground 로 남아 'artist 팀 地下 배지 금지' 가드가 실패 → 라운드10(ヤバイTシャツ屋さん 등)과 같은 조치로 category 를 맞춘다.
 TEAM_CATEGORY_OVERRIDES[_norm_name("Paledusk")] = "artist"

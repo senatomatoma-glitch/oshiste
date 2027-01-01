@@ -249,7 +249,7 @@ class KpiRegressionTests(unittest.TestCase):
         self.assertEqual(len(covered), mp["coveredIdolTeams"])
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), mp["coveragePct"])
         self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
-        self.assertEqual(len(prof), 2552)
+        self.assertEqual(len(prof), 2553)
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")

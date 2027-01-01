@@ -335,7 +335,7 @@ class Round28NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2552)
+        self.assertEqual(len(rows), 2553)
         self.assertNotIn("twitter.com/", text)
         self.assertNotIn("idol-report.com", text)
 
@@ -413,7 +413,7 @@ class Round28CoverageTests(unittest.TestCase):
         # 2027-01-01 롤오버 싱크로 커버리지 91.36%(3,449/3,775) · 빈 idol 326.
         self.assertGreaterEqual(round(pct, 2), 91.36)
         self.assertLessEqual(len(idol_teams) - len(covered), 326)
-        self.assertEqual(len(self.prof_doc["teams"]), 2552)
+        self.assertEqual(len(self.prof_doc["teams"]), 2553)
         self.assertIn(NORM(NEWPROF), self.pby)
         for alias, canon in ALIASES:
             row = self.tby.get(NORM(alias))
@@ -445,7 +445,7 @@ class Round28CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2552)
+        self.assertEqual(sm["totalTeams"], 2553)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
         self.assertEqual(len(aimi) - 1, 822)  # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀 추가 → 822

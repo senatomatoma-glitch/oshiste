@@ -363,7 +363,7 @@ class Round26NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2552)
+        self.assertEqual(len(rows), 2553)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -444,7 +444,7 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3200)
         self.assertGreaterEqual(round(pct, 2), 90.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertEqual(len(self.prof_doc["teams"]), 2552)
+        self.assertEqual(len(self.prof_doc["teams"]), 2553)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
         for alias, canon in ALIASES:
@@ -486,7 +486,7 @@ class Round26CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2552)
+        self.assertEqual(sm["totalTeams"], 2553)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
         self.assertEqual(len(aimi) - 1, 822)  # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀 추가 → 822

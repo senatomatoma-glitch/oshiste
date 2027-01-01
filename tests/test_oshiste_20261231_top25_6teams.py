@@ -44,7 +44,7 @@ SIX = {
     },
     "BAD IVY": {
         "instagram": "https://www.instagram.com/badivyofficial/", "ig": 2473,
-        "tiktok": "https://www.tiktok.com/@badivyofficial", "tt": 7730,
+        "tiktok": "https://www.tiktok.com/@badivyofficial", "tt": 7728,
     },
     "iON!": {
         "instagram": "https://www.instagram.com/ion.idol/", "ig": 19100,

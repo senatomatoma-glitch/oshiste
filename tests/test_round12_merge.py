@@ -487,7 +487,7 @@ class Round12CoverageTests(unittest.TestCase):
             self.assertTrue(row.get("aliasOf") or NORM(name) in self.pby, name)
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거. 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344) · 라운드16 17팀 추가(2344 → 2361) · 라운드17 34팀 추가(2361 → 2395) ·
         #  라운드18 15팀 추가(2395 → 2410).
-        self.assertEqual(len(self.prof_doc["teams"]), 2552)
+        self.assertEqual(len(self.prof_doc["teams"]), 2553)
 
     def test_round11_and_ranking_preserved(self):
         # 라운드11 신규 프로필·유키 EBiDAN NEXT 안전 플래그 보존
