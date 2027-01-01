@@ -1,6 +1,7460 @@
 {
  "schema": "oshiste-new-sns-scan/1",
- "month": "",
- "status": "idle",
- "note": "추적용 초기 파일 — scripts/oshiste_new_sns_scan.py (5분 Sheet Sync 의 sync_idol_stay 훅)가 스캔 결과로 갱신한다. 형식은 docs/new-sns-scan.md 참고."
+ "month": "2027-01",
+ "status": "done",
+ "startedAt": "2027-01-01T17:28:16+09:00",
+ "updatedAt": "2027-01-01T17:31:02+09:00",
+ "finishedAt": "2027-01-01T17:31:02+09:00",
+ "unitsTotal": 1816,
+ "doneKeys": [
+  "791ab30c4a9b",
+  "057716802999",
+  "a3cffb65107b",
+  "1098064ae48c",
+  "972fc6a5cdb4",
+  "050a2449bf0e",
+  "dc4bbfebd2d1",
+  "b7d8327adace",
+  "d541019c659e",
+  "57b46c49fd03",
+  "480312c42741",
+  "a1538d8e9485",
+  "1f9acfd2439c",
+  "3590d454841a",
+  "12c439d33d44",
+  "345005a30627",
+  "684bbb403cfe",
+  "75f9d83433e7",
+  "635d7c72b72b",
+  "ef5883c86d03",
+  "47bd063a351c",
+  "00307c268257",
+  "d103e2d94890",
+  "0b1c3f780542",
+  "31a571bea430",
+  "78a71b58e5e1",
+  "e2f0fd0225c8",
+  "970aaf084063",
+  "740efb5df6f3",
+  "0ac7311422ae",
+  "ccceee5bdd5a",
+  "2700eff5512b",
+  "f2a5b6c9d7fe",
+  "9f5d8137da71",
+  "1b26f1a775e5",
+  "86b1a5febf63",
+  "65766a505213",
+  "393ec4bfdaeb",
+  "25e21a00544c",
+  "8490573ef4c5",
+  "0faef0882e32",
+  "6321e57fed33",
+  "9674f4d4afce",
+  "b7ab41f4dc9e",
+  "d5a0f39a7b9b",
+  "ef81ed0b61fa",
+  "628baa64a019",
+  "79b8352bbf2f",
+  "acaab1956953",
+  "34ba0eb5abe9",
+  "5cbd2db90562",
+  "d6f60e16104e",
+  "7a3654c093a3",
+  "e6abe53b9938",
+  "a234bed0d820",
+  "6cec18239332",
+  "e011c1e0063d",
+  "204e07d5ef53",
+  "e58f1036334b",
+  "fdb04f831ed6",
+  "9a4a9c2ac71c",
+  "f0e828d7cc08",
+  "80ddf38c8331",
+  "764b73e225b1",
+  "ff5fff6adb5d",
+  "7e04c653a7b3",
+  "33479bb07230",
+  "a07493fe4516",
+  "88175254244c",
+  "4e2820081e29",
+  "315d10b9a7bd",
+  "d628cb5cd774",
+  "1aacd15e7d68",
+  "9bc22481fc36",
+  "38944e100e70",
+  "09c34e66e318",
+  "d9968d0307ae",
+  "c3d70f648955",
+  "d5bc94dc5f04",
+  "c3b8bb084288",
+  "fea86a01a92e",
+  "2f190197d1f5",
+  "8afcb81649b5",
+  "f29c49156ec5",
+  "a75e68ca253c",
+  "439906185b1c",
+  "84cd8f60b62d",
+  "d63c63b97446",
+  "70f9db452467",
+  "40655e7dc3d1",
+  "0a42cf5bc7a5",
+  "32a7fcb2628c",
+  "6e005795240e",
+  "ebef313897c7",
+  "55c4161a8d6f",
+  "599f12e12123",
+  "b95eb5b0d967",
+  "afb0c93b1da3",
+  "bed60667024b",
+  "da3c78ceacd1",
+  "9303c1ff3265",
+  "55435dbb0790",
+  "6b3aa0cc31a5",
+  "51214bbf7357",
+  "0e8051049d38",
+  "c9e4148e6531",
+  "1acf9f2f9b82",
+  "9c4e374cafae",
+  "8afaff0fe1f7",
+  "a071fb36549f",
+  "b9e4f3e4b07f",
+  "e3f2cfa6b100",
+  "2a9aff45fa2e",
+  "3cb96130b635",
+  "7b4f6ed6a49c",
+  "4a2d7b7b3466",
+  "77ad968dbfa1",
+  "05e4e65bca7e",
+  "6eeb1008f76a",
+  "fe559987309d",
+  "ca0ef09826d9",
+  "7657500a9949",
+  "7c24bb9b3bdb",
+  "27919d8418ef",
+  "b633c647a731",
+  "cdccc2ea9709",
+  "615d97b3d853",
+  "2eb92194152d",
+  "dfa288bf5d70",
+  "1fe520853b25",
+  "fbf42b04289f",
+  "e7821bc3b75e",
+  "806cbd3f2818",
+  "a2bc854b681a",
+  "e1b0bfbe6f5c",
+  "128e4820ae4d",
+  "199e3f846124",
+  "160d1a8207bf",
+  "15f520ef8084",
+  "8ceeb261542a",
+  "6b140a6ddf77",
+  "28f266644ff9",
+  "4b1b9f246803",
+  "81a72e786fa8",
+  "e34d01f88aea",
+  "585d922b0c7b",
+  "5a00ac89b4a3",
+  "0c4f821a6a1a",
+  "9cd3dbf60351",
+  "c5c8f11bb893",
+  "bd404c00e6dd",
+  "cdd0d924a65e",
+  "e1a6b408d8b6",
+  "4456e7f089a8",
+  "718a9e1b2714",
+  "621eaf438a6a",
+  "63d365d82249",
+  "9c6b6caafc58",
+  "45816672737d",
+  "5c8d88dcdcb9",
+  "a2125b377f08",
+  "7db42554155e",
+  "6081d6748710",
+  "b09614504398",
+  "8c2e4ee90d0b",
+  "10ad02bdaa30",
+  "1f4ff8e999bc",
+  "744cf0262863",
+  "27265ac57aaa",
+  "a785cf1fe609",
+  "52853e4f80bf",
+  "878738f40033",
+  "5116a970aad2",
+  "a1609e7e9eec",
+  "d24317ac66b6",
+  "82431f136983",
+  "291e37aa8573",
+  "c4e18f8b8195",
+  "a0ad17e6427c",
+  "ca153cf3bf94",
+  "ede257ff896b",
+  "90aca6bf7495",
+  "5251e1ecb422",
+  "2feb4e8501aa",
+  "c1cdec1eb6aa",
+  "7fe6ea32e1be",
+  "e9f3979928f1",
+  "0da52dad4f1b",
+  "5328f4baef99",
+  "6114d4a0bf5d",
+  "d2fe316423af",
+  "e32ae96e547a",
+  "da0f603503ea",
+  "10a93af46b16",
+  "38e3bff4e537",
+  "24dbe1a76a11",
+  "d77b980a4ca2",
+  "43cfe449167a",
+  "b40ec47f15e8",
+  "6ac06d819add",
+  "c3585022944f",
+  "d7c59748d16d",
+  "4731464fce9d",
+  "ca9744f56316",
+  "2bf946447d4b",
+  "4f510f0bdd26",
+  "68523a2f098e",
+  "f8e284726f9d",
+  "a9bdc85c0be9",
+  "d33f79427905",
+  "3a017de8f350",
+  "2420abcc7d39",
+  "f301205b2862",
+  "bdf1ad8ace2a",
+  "5fd27f668094",
+  "c07e3fd510c4",
+  "143aaa48d2d0",
+  "7447271aff62",
+  "a264999fee54",
+  "dbea72f55371",
+  "94c4bedebbc7",
+  "3f7df53f0e8a",
+  "04c9a231e0d6",
+  "a702ea7afa66",
+  "5a65e568dc75",
+  "7d016d476c68",
+  "c188a9f8ad02",
+  "003f9abc58b9",
+  "cf1c569de5df",
+  "0c9e8bcdebee",
+  "bea320c85e77",
+  "c2c301eb8fa5",
+  "2e4392b7cb75",
+  "82b7c632d914",
+  "a429b3865951",
+  "c4bf62bde241",
+  "a097f17180ee",
+  "31de088f34de",
+  "21a416cd6b38",
+  "8e116dc6fed9",
+  "c711f2642706",
+  "4fa37392ee53",
+  "51f304574aea",
+  "f533b3a37c88",
+  "aaca189ee66c",
+  "61d92a79aa07",
+  "0bbf46f5ddc6",
+  "982ce6dca096",
+  "77d2118a7fe0",
+  "df0ba4d18085",
+  "9fbe777f77fc",
+  "c1c63087e3be",
+  "a554ccb43376",
+  "afb6a504f4d4",
+  "a9e5e8866b4e",
+  "73189954464a",
+  "73da0482348b",
+  "ecfd2d2fff20",
+  "219d911341ce",
+  "9d167c788be9",
+  "9f2b11101461",
+  "37e1a9c8e9a9",
+  "eb8d20c1ecb5",
+  "0e71186d65e3",
+  "1334bf991149",
+  "fb912cac9f7a",
+  "fbe4c8215c3c",
+  "3b409d5e145e",
+  "167e64346422",
+  "b228fd954756",
+  "bc9a1506c3b2",
+  "7b81d3f91d05",
+  "782785df1e43",
+  "92754024804a",
+  "bfa086b88466",
+  "cd9734a27295",
+  "bba0c54d92ee",
+  "3137795f512e",
+  "ec87cdb1baf9",
+  "72de900ae0fc",
+  "0f9ffaf902dd",
+  "f09c10633f25",
+  "70a3a907393e",
+  "953fc16c8a12",
+  "6ca9ed857486",
+  "f139c7a4068d",
+  "2ca589d1f3e7",
+  "b59429b4568d",
+  "862ffb7b6b45",
+  "d2b1fb6005be",
+  "d88384422760",
+  "079b326e29f9",
+  "a241c8821b3d",
+  "cadc48e9321f",
+  "80d0913f9494",
+  "39e7983086ca",
+  "1ff087160f7d",
+  "edc53e346114",
+  "29cbad497319",
+  "7188f08120d1",
+  "54bbf21553cc",
+  "6ef875f5bca8",
+  "f9e65deaff90",
+  "688e10be6c11",
+  "2141262ec5b2",
+  "11a3a9b42290",
+  "de39c0a5ad77",
+  "b5b93e3e93e4",
+  "2803b9ad8482",
+  "a6d96dbff747",
+  "de5bae397371",
+  "0d99e61701a9",
+  "700baf511307",
+  "2bc3d558c4eb",
+  "ddd2f042b65d",
+  "ab9e13e4a8f2",
+  "71ad28638312",
+  "b4d9646a167f",
+  "63269e87f82b",
+  "db0fd9dc4766",
+  "b85dc084b7d9",
+  "cbcbabc91ced",
+  "316247eb1a13",
+  "d9d25dad064b",
+  "a4a5188a4120",
+  "2a9b6de921c1",
+  "50ad98abfc16",
+  "6dfe87df596c",
+  "cf9e3b173cbc",
+  "bedd2ff8e261",
+  "43acaa9751ad",
+  "8d7588645b85",
+  "b1ce6f209d03",
+  "c6298b09616d",
+  "8474883718bc",
+  "ded22fdef41d",
+  "700f4ac1f1e0",
+  "7df69eaff195",
+  "aabd3f5507b2",
+  "bb2ef3fcc36d",
+  "3b37959f09bf",
+  "9a505ad64e8e",
+  "64af5d8b6d9e",
+  "db20f396b0b9",
+  "22abc2596e35",
+  "c74bb9b68d41",
+  "9069d4a9f1af",
+  "129d23a0ca10",
+  "33797ef33983",
+  "0920f3deb22b",
+  "2560bc0a8720",
+  "29619ffbd628",
+  "ab675546b068",
+  "8640e79a4ca5",
+  "da27f63b94c9",
+  "74809b05fdd6",
+  "9b002cf7c846",
+  "13dacf38ebe9",
+  "f032e3c6fdba",
+  "60ce32dcf88c",
+  "a3b6f7d76777",
+  "037c9d73a414",
+  "b0a01c09b86e",
+  "05522fdc5926",
+  "3d64d9e0c568",
+  "6bbcd5ed890c",
+  "f3434c3cc591",
+  "1333cd164427",
+  "cdb5e27c7ad6",
+  "4279450ab9e1",
+  "a8a94be02a2f",
+  "cba8eaa1913e",
+  "1a44aed46d4d",
+  "7cd8cd208144",
+  "7aec717b2f3a",
+  "235e433b495b",
+  "bb468422fcf9",
+  "7e719b4044a4",
+  "0be76f4e284a",
+  "f3eb859f59a2",
+  "2550f0af4235",
+  "f0e7425c7c23",
+  "92958eec29b7",
+  "7bb886869dd5",
+  "4cbb946abde3",
+  "629e001a9bb1",
+  "5eb37059179d",
+  "8dfd9177a3d1",
+  "7d854dba52d4",
+  "6092bdbf5c80",
+  "ae10c0f9cbd1",
+  "91ccfaeb5fa1",
+  "5e5ac7a65d73",
+  "20f32557f568",
+  "7ba9cec0f427",
+  "bd3bf459b60c",
+  "b7bef06ee399",
+  "edf9bf44d31e",
+  "fcc47efa6bbd",
+  "0c2a6ec58c23",
+  "f2b73eccfb79",
+  "0787b35d77cb",
+  "a9177c7e7d50",
+  "a4487fe229f1",
+  "9ba28fdc55f4",
+  "da746d29a9f0",
+  "fbc32e7b8cdb",
+  "82ec632ad903",
+  "73333ea3201a",
+  "5202b95a1500",
+  "d3894e35850e",
+  "b350d8f3d563",
+  "93cd61066f41",
+  "b9898b9251f6",
+  "8f6186076c7d",
+  "d576a11ccc21",
+  "0de47803f427",
+  "8dac9256f938",
+  "2cafe6dc69c6",
+  "4e2267811fbe",
+  "803d2885b2f6",
+  "8e001d1ae0fa",
+  "4fa79b0b5f06",
+  "3e2309032fac",
+  "e1f2bbba7f0c",
+  "90ef32667ba2",
+  "d7fe5a218be8",
+  "046798373883",
+  "3ac8c589bc94",
+  "1ecda3c000bd",
+  "5e653ce0b24d",
+  "fba1e398d9c7",
+  "4f860ec75358",
+  "13dad918103d",
+  "b8a60b3b796b",
+  "39a534cbc9ea",
+  "92e03a466875",
+  "31157d4efb24",
+  "c35fb5536ca7",
+  "4eda18d49786",
+  "0f4538ee58ed",
+  "ccbe2df429ba",
+  "6d48ae6fe928",
+  "f634de37ea9c",
+  "0126f16558e1",
+  "d2d732f38f86",
+  "3ef5153c7a1d",
+  "0eec21c8fdc7",
+  "aea1d6d86520",
+  "728485bd7035",
+  "68331bf5ada5",
+  "b40bcfe833e7",
+  "73cb12f1c76e",
+  "2bc3b3e8d17f",
+  "59a251cae40f",
+  "b7c5ed73c74f",
+  "e6c79180f3f4",
+  "6f6f0dbc154a",
+  "736be5c3dc28",
+  "c3270995917e",
+  "86bab3ca5cc8",
+  "da7749f00087",
+  "d4155076fa37",
+  "73faf7818096",
+  "a15cff5ac9db",
+  "662664d46f39",
+  "96ba159a9bcd",
+  "6143b1877606",
+  "bcff6eba0bc0",
+  "faab0d184fdd",
+  "f56a07d05b37",
+  "9fa4cdb370c2",
+  "4843c94f4854",
+  "c98621297f42",
+  "0f44a2653e1c",
+  "9e9865f5d083",
+  "819dacde0499",
+  "41594b567052",
+  "a2f226b1759e",
+  "154e29ffcdaa",
+  "e382b5cc3db3",
+  "01d8774c7693",
+  "98360da220b8",
+  "338ea443896f",
+  "7cca8c86f63a",
+  "01b22f3c5793",
+  "c3b33716c4a8",
+  "911e2640d5ce",
+  "1525f6ac3bcc",
+  "c5964849a7c4",
+  "0de339cf0dd5",
+  "b744ba686186",
+  "55372f0c42a2",
+  "d9b866eda583",
+  "7267eef6b6a4",
+  "54072577181c",
+  "55872e5ba5ed",
+  "7e2917ba5cc2",
+  "07dd869f75f0",
+  "32f4455769d7",
+  "d1a24e9bc516",
+  "f0108772a840",
+  "069bf6f58d2a",
+  "634719f41758",
+  "bd72b8f30100",
+  "c562d70c0149",
+  "575855145116",
+  "dc0b029505b1",
+  "b471264dfb48",
+  "16e1f3875c02",
+  "a53043eaf96e",
+  "327c4d22cd9f",
+  "2d4b5a714700",
+  "4c3c49d9f074",
+  "32f143d18cf7",
+  "2e17706498f5",
+  "b209dff2765d",
+  "28d86f28555f",
+  "22a988894c05",
+  "c68ebc93228f",
+  "c6993e6fbec4",
+  "158ec11e5606",
+  "a07c74d7beb1",
+  "dfb943215b62",
+  "3eeba020c486",
+  "e53afff90dda",
+  "ba2178672441",
+  "5bc9522bca0e",
+  "119ab085efd8",
+  "22052fb0434d",
+  "45adf71c8f30",
+  "d4daf559a193",
+  "85ba15964534",
+  "c2b927e8892f",
+  "8f9e0554e580",
+  "88d785bc09cc",
+  "5b1f9ed98845",
+  "c7899dfd74f0",
+  "1ae958bcc1f2",
+  "46de941aa5ed",
+  "2e4c9246fb84",
+  "34ced2192f33",
+  "b3990ad3a6a5",
+  "7a314d1ea3f7",
+  "d33c3641d5f7",
+  "c2ca9eb2755a",
+  "cd46e1ab19d1",
+  "c6a91b157f82",
+  "fcbe78a51a4e",
+  "11ab23947a8c",
+  "1bb25301f9c3",
+  "3c23ec74e3c6",
+  "0041063d8d82",
+  "907c3e4d44b7",
+  "35a2b4125ea1",
+  "0ff98551b210",
+  "384a3b033a30",
+  "0248a45bd83f",
+  "9491bf5c370e",
+  "308882d6e0e9",
+  "7d0a7609923a",
+  "70324ab7a72e",
+  "ef4745b483b4",
+  "f5d8cde7fc1a",
+  "156af2e3814b",
+  "0afc90465537",
+  "bf97fd063c0d",
+  "376ea76b63ab",
+  "827709de857f",
+  "63b2f56f9e82",
+  "6e6c5ab2884d",
+  "63b6c1aa0799",
+  "5be44876a0f8",
+  "83ef8221fd3e",
+  "4df1d70fa1b6",
+  "b9edf4cb86ec",
+  "88be8900d740",
+  "4663a4d8f153",
+  "9efd2d296464",
+  "02e2e292dc41",
+  "63f137769c3e",
+  "88ef1321c5ee",
+  "33e21d071e79",
+  "166bc478d651",
+  "bdb604b1425b",
+  "988275cfcc08",
+  "e02ac27f5f20",
+  "bcedbcb5a26e",
+  "ab115aa04df4",
+  "a6b3d28b124a",
+  "b6b330d19381",
+  "419ee6d2bf79",
+  "98d2c7e1ad71",
+  "dbcfe0378581",
+  "bafaab0c9df2",
+  "9540625ff60a",
+  "de82b5ae1c70",
+  "a16d9047423c",
+  "8d5c6be14577",
+  "78234ffe4700",
+  "c09b214ef83e",
+  "bf2f95546b37",
+  "5e0d3ee5f578",
+  "858f6dc0807d",
+  "b3840f6a4885",
+  "7541d6cef306",
+  "76b388cec933",
+  "746a7b995396",
+  "4b349fab5662",
+  "8151763af458",
+  "3fa7badc1dee",
+  "b15024f119b4",
+  "9a2c0e577d9c",
+  "620128f19423",
+  "3cf43329f67e",
+  "7a2f82b5add9",
+  "037484e52076",
+  "8477653a6c0f",
+  "ec82b0060f83",
+  "8c6a5b4cdeeb",
+  "9b0aa0c023f5",
+  "fc683c84423b",
+  "642dd6b5e030",
+  "311ac1911ded",
+  "eff2329e8edc",
+  "50cd1c1b60f9",
+  "15b5df727f0b",
+  "848b77e12467",
+  "774e112b728b",
+  "3b7d5a3e65ef",
+  "0f9fd7d6b139",
+  "532885600ef0",
+  "abb36c0ec0a3",
+  "3d2041f93282",
+  "5ab95bc82dd0",
+  "ea602ce50111",
+  "c340bf10b62c",
+  "9a8b3670e788",
+  "ed853417f3a9",
+  "e80ea6274221",
+  "b02f0919826a",
+  "06b2ed5bc1fe",
+  "c8acfe03ef4e",
+  "356824a7df30",
+  "22886514bb6a",
+  "679d1ad1fb01",
+  "e023857414a9",
+  "892b2e235a3b",
+  "cd02f943e708",
+  "b93f970475b9",
+  "b3e2996696dc",
+  "d54fd659e13e",
+  "0e3640a386c6",
+  "39828b64477f",
+  "ff8676f65752",
+  "126a5cab1517",
+  "ebd904315441",
+  "e38c909d2f14",
+  "d2b870cf58c2",
+  "208d28cd77d3",
+  "a8d199ff0934",
+  "b2476b83a7f4",
+  "7a6342491669",
+  "99ff3ddde7d4",
+  "729dad34c436",
+  "8b5e3c8b868a",
+  "84c084ea5906",
+  "8d10b4516ec9",
+  "3dc2c1008ddb",
+  "cb4fa659324d",
+  "f0f20c1d3069",
+  "dd23beb40d62",
+  "063f6dc5ca50",
+  "03dc73eb8448",
+  "1f6c1b4d5ec9",
+  "f9e28e5c32bf",
+  "64d86344a70e",
+  "67c5bfab0677",
+  "66b8b93c6d36",
+  "cefb7d597775",
+  "62e09abeb128",
+  "0150b4ea71af",
+  "dc7253f16507",
+  "808cb6bf2e73",
+  "9af03fd3b5d2",
+  "5b7e386c4b5d",
+  "4ba0847856d4",
+  "722ea4f2fd00",
+  "cc12f8548eb2",
+  "2864f3f77964",
+  "b888728793fe",
+  "b062939f5ebf",
+  "a3aaaa250fc4",
+  "4515abb3e758",
+  "93b470a9508c",
+  "d3f7b32c62d5",
+  "f3a151c91ca2",
+  "e960216191cb",
+  "ae9d5ab77095",
+  "5439239e8d4b",
+  "5a62aee1bcc8",
+  "9e6f0a9da21e",
+  "69034ec4d358",
+  "3007e14a94da",
+  "c054b2ee8057",
+  "d07671618561",
+  "7e9ee5bd7d00",
+  "0331390e4b6a",
+  "bfe5e5bc84f1",
+  "1987bd65ab37",
+  "bda7ed291079",
+  "a7af37a19662",
+  "76fab042f492",
+  "12d931a80f96",
+  "2854e726904b",
+  "43c3d9492a55",
+  "4929788fb1b0",
+  "7d56412d6f8c",
+  "a9934fd85325",
+  "3d439b3dc3a4",
+  "7b0def28ee9c",
+  "c5e464c11b47",
+  "a518170ba225",
+  "4bd80d01d4d3",
+  "608ca07ef38c",
+  "24b10e0cecac",
+  "26a9512342aa",
+  "dd075731ebb3",
+  "57bfd915500b",
+  "34071dfb5512",
+  "d49cc0d28c75",
+  "0219e88806ba",
+  "cf2c9daa15e4",
+  "162afda0bdb9",
+  "25f55e42186b",
+  "a108a8fe6473",
+  "c6fffd4b6eaf",
+  "2f0c71c57f91",
+  "e61c2ff32dab",
+  "4fc75cb83cf4",
+  "d54144d4d87e",
+  "7204d61148dd",
+  "ba88d0d75a42",
+  "b8c9a80e903a",
+  "d610968f1386",
+  "263fa1051645",
+  "f84fd736e709",
+  "09e34a15383a",
+  "8579be0716ed",
+  "99f9dbbecbe8",
+  "62e23825049a",
+  "62be4533c71a",
+  "23b46be67def",
+  "886265e4cf0a",
+  "0682962ac601",
+  "ae73eb255a81",
+  "7c8ecd15e7b5",
+  "a7c3d5312691",
+  "dd8dc7a2afc1",
+  "02e4f73647b0",
+  "2d871d8a0fe2",
+  "1bd35e2780b0",
+  "c597527418fa",
+  "0392eab942f5",
+  "6cae2d82c1bc",
+  "a93c5c4bc2ef",
+  "712020a2cbe5",
+  "69c6ffc49403",
+  "4734f90eb160",
+  "126d8700b308",
+  "f76c309ccede",
+  "2cf93b812437",
+  "ac73654b0418",
+  "de3fc182ce2a",
+  "59b27bdd0112",
+  "8424827bfbbd",
+  "8596e9189d37",
+  "f9eb9740c124",
+  "cc8695d2a579",
+  "bab2d5e68efc",
+  "1f3b2560870f",
+  "08e4cb82fe4c",
+  "6c0370b8ae89",
+  "c570fff397f7",
+  "fe397a589626",
+  "d107a34df2d6",
+  "74920e8dfd9d",
+  "9a7343287b32",
+  "19148e28e5e7",
+  "c5f84edc2ea3",
+  "bcb596874ad3",
+  "71ca56d141cf",
+  "708d3e282f2b",
+  "01e6a10fd6d4",
+  "9b937f1bc4f0",
+  "1fd1d2b58f1a",
+  "a3bd156b536f",
+  "929d9f0c0b00",
+  "46a6c134c33a",
+  "564950aeda2e",
+  "f0247c668d7a",
+  "f0bee2937459",
+  "a4e237e55615",
+  "c5af9dcd5c80",
+  "586671d5bea1",
+  "e2dd4aedbe23",
+  "173da05efd6a",
+  "fb3e4f52123e",
+  "ffe12157430b",
+  "ab53ce863247",
+  "5de05eec5297",
+  "3f4bcb41a741",
+  "e28c3e2a47a4",
+  "45e6c276f1a3",
+  "911dc0e6453e",
+  "8df6d2720e64",
+  "fd77a45be7e8",
+  "481880771a5f",
+  "7e6024b9827c",
+  "ed706b34761b",
+  "59da8f22f9b3",
+  "1e6b673e2091",
+  "76c413f1f44a",
+  "465f6c1663ee",
+  "5f5f719777f5",
+  "61c482282231",
+  "26fa3d3c719f",
+  "5e540220c091",
+  "bbfb3c76ccb7",
+  "f32f09ec5c95",
+  "b6930b09e78d",
+  "194d97b0f9dd",
+  "1ab7734acd1a",
+  "a042afbc4665",
+  "1f0fb35757c7",
+  "93634c0bcf36",
+  "61992345cb22",
+  "1bb0efea5c9f",
+  "79b17c2915e0",
+  "c08a6eb56ceb",
+  "3de86163f6d7",
+  "769bf55c0255",
+  "234e205708df",
+  "760d9657d619",
+  "a6bf9c5e2aec",
+  "918c9eeca6dd",
+  "c435b4bbb056",
+  "4af9c714d393",
+  "e26d3f138559",
+  "a33eeee045d5",
+  "1735e6796fda",
+  "51a15605172b",
+  "78f9bab8f445",
+  "aa5dd2fefcec",
+  "24e84940cfd9",
+  "29cf1c5a8aaa",
+  "2a9ea09c1e01",
+  "50e4f9d0baf2",
+  "b9bf748e1f1b",
+  "5be425631ef6",
+  "74cf29a4eb4e",
+  "59185376445a",
+  "8deef01fde8a",
+  "f2c79c87a37f",
+  "39bb0082a587",
+  "051c947d905f",
+  "41c5ad7240b0",
+  "b35f1af7a917",
+  "2813277b0fe5",
+  "62eb67fffb89",
+  "9e8901b9f7fe",
+  "9500f873f36d",
+  "bca888f1ec80",
+  "5a723c773add",
+  "4e3976e07644",
+  "3db2a8befb16",
+  "b8d843838478",
+  "ba14732a802b",
+  "7b17d80da1fb",
+  "c3c677078d0c",
+  "6055566d27ca",
+  "c8c8f2019a15",
+  "1d96a28c446d",
+  "e790f74aad55",
+  "1715ee1af17c",
+  "e98c9d0478a4",
+  "cddb2a3c4a86",
+  "caf6951b2f30",
+  "b355bc06350f",
+  "9b9d77cedb6d",
+  "c1c38e115dda",
+  "cc234c3fecec",
+  "5e7fa1b86c5c",
+  "cff94817d889",
+  "abffe6e7c4b6",
+  "8c5f6cca10e9",
+  "858e3f8b6a28",
+  "be0cf34c535c",
+  "38a44089f3f0",
+  "5296f7b7c978",
+  "6dbb16219d32",
+  "f40ec9512809",
+  "52d615a9675d",
+  "939b21ac7ead",
+  "fde9db113109",
+  "c83a228a7040",
+  "4473533c83a6",
+  "2361a5521cf5",
+  "15b91cbd0986",
+  "aadc0ac5e330",
+  "5a4e618ef4f8",
+  "24673f4343a5",
+  "01b0dc4bdb67",
+  "c89fc1f882a1",
+  "ceb4f36bd02d",
+  "ac34fd9369fc",
+  "33603d39da7e",
+  "1a99c0928a76",
+  "e77d1e6fdb5e",
+  "e04a96eb8daa",
+  "7df1dc0ae9df",
+  "1fecdd3ce508",
+  "c5c278b9b1b4",
+  "10e648823db9",
+  "1c53e04a8fb0",
+  "185c20a36353",
+  "8a2852132ae5",
+  "09d4bddb6099",
+  "fdd899dfc229",
+  "953fcd4f7240",
+  "57ce8c3d8dff",
+  "7b1503fcb2f6",
+  "4a2d7ce27df9",
+  "dfbe0ee426e3",
+  "742c58b809e6",
+  "7a1d682da055",
+  "bbb4f0b66e98",
+  "d6002dab488a",
+  "9717f7e82c95",
+  "8fd4689d104a",
+  "82dec5ee3de6",
+  "9af9d8cb00b3",
+  "e3f91163b6a6",
+  "9f6990635473",
+  "295c13be741b",
+  "d07b3c605e5c",
+  "48dbc05a9f9f",
+  "a2526f34937b",
+  "9d2d138866bd",
+  "c3afdd6698c5",
+  "df41aeb959bd",
+  "01e7bb01beef",
+  "5a55e416c6e3",
+  "a60fff984061",
+  "2c94fb16c11c",
+  "481ee3953f5a",
+  "55545b7d2b94",
+  "6bc18aa93887",
+  "97f5735b99df",
+  "5bc2d63e5f44",
+  "df1e7e5bc07f",
+  "3b381107cd87",
+  "4a7051aa8143",
+  "633acef51c93",
+  "9f14e798fb24",
+  "f56e36d77bc7",
+  "cb99bfecd388",
+  "cf75ce6e72e1",
+  "1ac207318f49",
+  "c3b64d7e5904",
+  "030c174dda41",
+  "84ce6cbda1dc",
+  "f8ce835b2dbe",
+  "2172c0e1a1fb",
+  "697e21b58d74",
+  "5ee0cd741a43",
+  "7039168828e2",
+  "b0a90b85d053",
+  "f9c162c6216b",
+  "f734080786f2",
+  "662198cdf5fc",
+  "25fea3a62235",
+  "dd88f14d5c3b",
+  "057a9ea3f8fa",
+  "903ca033cb91",
+  "c80fb61ca5f0",
+  "76f1fe7f70be",
+  "491793289290",
+  "ec61ea15de51",
+  "60bbdf63bb95",
+  "ce81d0daff40",
+  "54933bb987ed",
+  "d83650c53399",
+  "51d8aeb30362",
+  "aa7a5c8c96eb",
+  "e694097b2c96",
+  "358ac4fafd3d",
+  "f12ba90bffae",
+  "3b06d0f683f0",
+  "2540cf8bf3d6",
+  "97c6d25f3363",
+  "909da9f578a8",
+  "1773c1fcdedc",
+  "6a715caba424",
+  "f7ac063ae24f",
+  "0f2db016ba05",
+  "951dfd5304d4",
+  "e4046c9ab641",
+  "cf0b60039700",
+  "3334027dd5fd",
+  "b4aab2c7eb29",
+  "172d8936f179",
+  "29b3bac66f21",
+  "ccac5a9ce0bb",
+  "8d19b5ccfec0",
+  "5d9d7041f1ee",
+  "687b5f6ba602",
+  "022b2ee20776",
+  "ee08fcb01b8c",
+  "8ecc5bc5cb5e",
+  "c83ae1d931ef",
+  "16b9c3e5e4ba",
+  "8aeb47478d49",
+  "474d3a23a978",
+  "afec0afb1195",
+  "d750a3f41d17",
+  "00d1b5de3077",
+  "20bc2c0b5481",
+  "cc871e25f906",
+  "4ce6127b8ec6",
+  "9c3ee4d1c5c3",
+  "64ce960b4d8f",
+  "9a16bde356a5",
+  "e40962590b09",
+  "bf4ce73a36d4",
+  "bcd732eba911",
+  "92a7f66a6e75",
+  "a0f9b77c02b3",
+  "dcc664b53548",
+  "6a775157a6db",
+  "ba8002fd8740",
+  "bf23df3112bd",
+  "abdf28655bb9",
+  "40a8e9f76209",
+  "7f1b634a48bd",
+  "26bf3459cc4b",
+  "8dc031e285e7",
+  "cc412bcfe017",
+  "2f06d59dc181",
+  "32fca37fcac2",
+  "47ec8daade4b",
+  "2fdd4ad2235b",
+  "3b6a1e7c01da",
+  "9db7ece91635",
+  "32b1d9873038",
+  "dc80c796354e",
+  "645359f7e833",
+  "e199bd92546c",
+  "22cd1ee56273",
+  "ffe27063655f",
+  "281a94dfa771",
+  "9ca8a67a4b56",
+  "91c423c9b381",
+  "d032a243692c",
+  "37d8a1d55707",
+  "0c655249927e",
+  "d6bfe80de99e",
+  "696ec2714557",
+  "16d001b0d105",
+  "dd1d4bdc3acb",
+  "d852d88322e9",
+  "45500471e5a3",
+  "fbe3c449374c",
+  "be338b4f1e7b",
+  "3d0879cafbf7",
+  "42964861864c",
+  "d778244d63a3",
+  "ba6110a20712",
+  "8a4ca12177e7",
+  "864a11a10a20",
+  "dd22453967ae",
+  "cb5a92d7c4ca",
+  "7cd9171b7ea1",
+  "c33016b69cfb",
+  "5038d744b5aa",
+  "126196527bf4",
+  "8a285d547ddb",
+  "e942966aaf3b",
+  "e1fc3033a72f",
+  "9adc27f1b5a9",
+  "f0542bc2dc1f",
+  "596b254a28d5",
+  "910cf502b7c4",
+  "fa135e55a6b3",
+  "c9a7f0330fc1",
+  "30dd80441e59",
+  "bdd6373dc1a1",
+  "2590bf9e4c9e",
+  "0ae3b0d2b84c",
+  "820e94b91bed",
+  "166c91836270",
+  "a20db3d7ac3b",
+  "df50de90c950",
+  "62f0e9093d00",
+  "87c2df57447c",
+  "84b1e56b401a",
+  "c24e081fb2c1",
+  "e20f5dabba6b",
+  "b28ddeab167d",
+  "1e46cf76e250",
+  "58317714264b",
+  "89674330aefa",
+  "dfadf3bde7b7",
+  "9cf7ecc8908d",
+  "7129cd33ec18",
+  "dc774f6020c3",
+  "97ae25cecd7c",
+  "041b3c3662fd",
+  "bb87eefefd1d",
+  "92cd91c5a356",
+  "782ad56f84ab",
+  "83db44ff3741",
+  "cb4de7818c2b",
+  "fdebf849f542",
+  "0f9613359254",
+  "7d91f9196cb0",
+  "e8859a96e5ca",
+  "174c23b7b882",
+  "9083d3e4099d",
+  "1cfdef66333a",
+  "a892b1f10383",
+  "40ca02bc8d70",
+  "6676b898fd2a",
+  "f75a8eed2ec8",
+  "1c7fb3df0853",
+  "f3751f64d269",
+  "90826411f679",
+  "4dec62dfefba",
+  "686e03dcaa24",
+  "dfe52886c1d5",
+  "a018c6d873ab",
+  "99a1f9f8545b",
+  "3ed10931df2b",
+  "9bc37ce644ff",
+  "caa5633472f7",
+  "8d61fe1456d0",
+  "ce8401e0c959",
+  "2434730ac143",
+  "bc1f5cb3df8e",
+  "aa7847a0afbe",
+  "6c39e95e1c7e",
+  "6abb9b6bd72d",
+  "8e076c27a421",
+  "1f59084a1ddd",
+  "a882ccb24d3e",
+  "ccbff04522c3",
+  "79fbe53497dc",
+  "afeb7e124a1b",
+  "73bf05afc410",
+  "138b06bc52ae",
+  "d34f23b39701",
+  "54c0e6c65496",
+  "27465af3a906",
+  "99b31122f4f4",
+  "7a6876ff5ebc",
+  "a7c26f4270b1",
+  "d81c2f116dd5",
+  "aaec81d7cfec",
+  "344305371462",
+  "55556913be3a",
+  "5802b3d675d5",
+  "915078bf2681",
+  "67f405026d1d",
+  "49e9d1bf7700",
+  "e01382e05f70",
+  "61adee813d84",
+  "51a9752a2d7b",
+  "7ed090c29ee6",
+  "0f3a8fee338e",
+  "1aaa6fd8a564",
+  "62f423865bc9",
+  "fd432e21a520",
+  "a1402382c014",
+  "4775fe78df5c",
+  "106b454bd82f",
+  "26eb7727f105",
+  "63b09796b85e",
+  "8a8d508dc436",
+  "1245ae94897a",
+  "ad8bdf62bf26",
+  "17b88b91c64e",
+  "9a02ec0efd4c",
+  "8f129b694af4",
+  "3272186b090d",
+  "8e1d352c428c",
+  "aa84f0c5293a",
+  "5b6ab402985a",
+  "490902403dc8",
+  "e2773c52eef4",
+  "55f787e4c2e3",
+  "3d29d5e6d018",
+  "556b65e68dc4",
+  "0691a9ed1597",
+  "aae7f1489c8e",
+  "6b40dbca61d1",
+  "8170eec13128",
+  "8edd25a6e853",
+  "4ec66172a74b",
+  "b96c40334d3f",
+  "9c1e6bf2c87e",
+  "600e7653edf1",
+  "4b7d58a2e12c",
+  "93f7dd8d90af",
+  "7ea7c6ba9803",
+  "4520ecf0500a",
+  "fbbf6fafcd8c",
+  "4b7a6f331f44",
+  "94dbbd82613f",
+  "7fdc9925a7d6",
+  "25c7c7c5a48e",
+  "875a181ba0a0",
+  "98a2374614a6",
+  "2bb8c63785e7",
+  "489b84cbcfe9",
+  "f7d613f4b478",
+  "17c736fad2e8",
+  "ba43d5408004",
+  "6454020a1d73",
+  "860a5f884a89",
+  "67d5391379ea",
+  "23e567d0dda9",
+  "9f6d52e45196",
+  "f6c7dfba068e",
+  "2251ee82756a",
+  "c29371f2906c",
+  "f5d39da991c7",
+  "9a4e51f33597",
+  "678bc7244350",
+  "a2c03420a404",
+  "6b960b515152",
+  "fa915268de4a",
+  "7daebc7cf0dd",
+  "61cf515963a2",
+  "8784893f1086",
+  "7a87be4077c5",
+  "aecb4fbc8523",
+  "8185df938da4",
+  "681a341e48fe",
+  "a25512db43b6",
+  "6b2b8d544776",
+  "0df2d81d8aeb",
+  "056ef37eab33",
+  "2a596d582eb4",
+  "a7041111c608",
+  "510e84a1cfaa",
+  "329e183e28e2",
+  "e57852d52ab0",
+  "628348a659b2",
+  "dba32a14cda5",
+  "0999bd1096f5",
+  "d4f04504c38b",
+  "af95bad75fc5",
+  "25bca24ae1a1",
+  "763d88f57006",
+  "20c29fde519f",
+  "2bee78b017e7",
+  "0b8dd8adb7ad",
+  "baee30ddd282",
+  "4b003a98227f",
+  "4664e0c76c68",
+  "6bbb3e31c2b5",
+  "e3adc7bba8c6",
+  "dd96ee8860a2",
+  "27d629f23e0c",
+  "0717af4cf208",
+  "3e094e135e43",
+  "a80ecd3e288c",
+  "a3418db950c0",
+  "743895f9e939",
+  "dff93d05e5f9",
+  "3eca6259e5a5",
+  "04b5564364b8",
+  "b34851c85b43",
+  "1762052cd61f",
+  "11d88aac8e0f",
+  "643d8087b2e2",
+  "fb0d0b4ba664",
+  "e09217521eb4",
+  "b78de7513f23",
+  "08b3154b5bc2",
+  "678477bdd02f",
+  "f6a2b32a949a",
+  "ad468d8af329",
+  "f397df69f15b",
+  "199a54487076",
+  "a7183983ec43",
+  "7af09575ce28",
+  "74d737b439dd",
+  "a69991e15018",
+  "f6930d6bbbf2",
+  "3fa4c971fb69",
+  "14453e71bcac",
+  "770add6a42db",
+  "c9c164a8cc77",
+  "a4fe51e4f231",
+  "fd7a29cb333a",
+  "2e54d9475ce3",
+  "6d3730682d87",
+  "ade8878df5df",
+  "4213636d9e58",
+  "d0838263c352",
+  "2a276d0a96ff",
+  "93c14482f9c5",
+  "2f6b57590d75",
+  "58f3796983cf",
+  "2dc29bd98e27",
+  "1f2a782bb2a6",
+  "6297b44bf8c2",
+  "3294c4439fd6",
+  "5ad26c11600c",
+  "11c584ca341c",
+  "bd41695db133",
+  "25a9250170b0",
+  "a1e394a1fe83",
+  "54dc5cc25a14",
+  "27c36cba7609",
+  "00e5702d5aca",
+  "831fd4627def",
+  "29de50bbe715",
+  "0b8392a42755",
+  "6db70f23196e",
+  "a4e339c1b60b",
+  "3876eaeae5e0",
+  "36a5ecac1e8c",
+  "29dbf0a12de5",
+  "538478e30da4",
+  "14b8986f99a1",
+  "a1afc1f92401",
+  "b58eb9b90334",
+  "22684e0c425a",
+  "c1eaab06880b",
+  "175f1dd0568a",
+  "8576700ed033",
+  "9bbe8c20101d",
+  "a92655512984",
+  "a454300fb2b2",
+  "fac08cb938b6",
+  "fa612b7d3f72",
+  "529cfcaeeb46",
+  "5cd28ad6ea36",
+  "f77cfae68a5d",
+  "fdde44c8a752",
+  "829ddde0a7d4",
+  "144d59e07297",
+  "a71971d25f7f",
+  "b165b61eb6b9",
+  "8d64d10d83f8",
+  "f0d8dae9e86c",
+  "6f339760fe37",
+  "ac66539bcc4c",
+  "4da9e5daf7ca",
+  "21f07f7a302b",
+  "85bbda2ee5c9",
+  "7f23c77cf3b6",
+  "1b5d66a11441",
+  "2e6ed1556230",
+  "e02b97b7dd05",
+  "dd6d18021c89",
+  "20ac49eaeb0b",
+  "c4f1a8dc6db7",
+  "821d787e91f8",
+  "7665b81b0251",
+  "936d5fede781",
+  "12ff6e68e617",
+  "04a2ac249aca",
+  "b287333ce5d9",
+  "e97a8cef16d5",
+  "86912361b400",
+  "bd4d66cc6d84",
+  "d1992bc97e26",
+  "5edc30e6362c",
+  "e5fa251b6982",
+  "5ec0ad8be748",
+  "c59ad43a60fb",
+  "21bd1563e0d0",
+  "fb362e19b498",
+  "48cf5c1e6261",
+  "fa74255b7718",
+  "4a83193cf665",
+  "1196d5e008ad",
+  "6c308d4fac34",
+  "4d3d32a4c4d1",
+  "de20db4d7df3",
+  "e8b69a79da12",
+  "282312dd278e",
+  "43bcc64d7b72",
+  "3b9bc1fbf25f",
+  "1a66339a92f9",
+  "f2753aa60233",
+  "60dd5e79264f",
+  "0425b5085091",
+  "27e441f5d963",
+  "4d9953e7ebb4",
+  "e9ce988c7536",
+  "7551ad514bdd",
+  "33a99760da93",
+  "15a7b9e875ad",
+  "423e4d4c826f",
+  "a3f4f46b97e6",
+  "e07a4e48d754",
+  "1b7a0664eab0",
+  "90259606b595",
+  "37fee727c725",
+  "dc1cc49c54a0",
+  "eaf7de66715a",
+  "00aa8900e4be",
+  "a1192b3be144",
+  "11369c43efaa",
+  "99d4ede51790",
+  "d4f4113833b0",
+  "42b2049e4e1b",
+  "38c031443947",
+  "be7608f49eb6",
+  "f9ea7f0b683a",
+  "b9fcdf4a6483",
+  "adb33ce9a9ee",
+  "0cb55d8fc088",
+  "d51da1d1d48a",
+  "4ab66d52af21",
+  "c96accc9c518",
+  "685da49a40e7",
+  "926d44cb3305",
+  "15a97314dee2",
+  "5e783bf731d1",
+  "5511ab4d14ac",
+  "bf7a10f832e1",
+  "eeb64caf35c2",
+  "82ca83027d67",
+  "1ddba27aeabd",
+  "9f45d80538ab",
+  "f8f30febad15",
+  "6a1fdfce83d3",
+  "021015f27224",
+  "d8f7dd0f4c76",
+  "a9325667466f",
+  "8e7517e2a066",
+  "09f0758b41e2",
+  "ec68c85021fd",
+  "87c34ffc5c02",
+  "7f9d1239a5cb",
+  "a835ded8072b",
+  "8f892d365c73",
+  "4148f98cce22",
+  "a93874054869",
+  "b70df744abf8",
+  "c8b5ed19c038",
+  "71d17a4d48fc",
+  "c8bec9c1078e",
+  "32c2c17a5504",
+  "c7cd05c3b084",
+  "9ed91a52ea73",
+  "5bdacc1c382d",
+  "d1931225a0b2",
+  "0d782f8a920f",
+  "4bd90860aac6",
+  "f67bec10d5f1",
+  "d10c0ecd912e",
+  "b49b31133687",
+  "30093a14bdf5",
+  "1b211d456656",
+  "c9940ef5a430",
+  "c7d1f0d84ebc",
+  "fe812a6f0397",
+  "3f9586567e08",
+  "7d037bd9e3a0",
+  "e309f4932725",
+  "03082552303a",
+  "28bb22479a9b",
+  "8f54dc1cd3b6",
+  "eaebb67332b7",
+  "48aaa6607f5e",
+  "8212640ddc03",
+  "bcdccee5805d",
+  "06731111e663",
+  "e6b7f8b1164e",
+  "6d1fd76d153e",
+  "2f5775d289cf",
+  "6c304db1cba3",
+  "10010087c751",
+  "48e3c327a39d",
+  "87b1a4700ee1",
+  "c630404e7563",
+  "847179db7cf0",
+  "be6c3d734684",
+  "959b9bdaee60",
+  "3a8ea105471e",
+  "30fd8818d48f",
+  "1c639e53a9d2",
+  "f7730ca11d62",
+  "bc32d435aa90",
+  "c92bbbcd169b",
+  "13bf43bc7cfc",
+  "6ed99f788244",
+  "445b97bba0a2",
+  "140b8182a022",
+  "ba38c042a3e7",
+  "588aec0b8ba6",
+  "28a096bd0f7f",
+  "ad8df57ea617",
+  "90dfd6246aaa",
+  "a9c06d936bc7",
+  "3cb660d11802",
+  "fbde1477c9d0",
+  "6ef554e9ee29",
+  "a16970142f74",
+  "458eaa01dcc0",
+  "258aa48a63e2",
+  "ad7cf9f4ae9d",
+  "55b6bb4a2620",
+  "f1d0f43fa8b4",
+  "502980df522a",
+  "b97f01fb1c42",
+  "b1cb3aa31908",
+  "adf789ee56a5",
+  "5ab280ca3545",
+  "c867af05f1c1",
+  "4e4451212666",
+  "c2d63bdb3386",
+  "f636fb64565c",
+  "e16b8bad252d",
+  "69cf58213091",
+  "d515e2c77582",
+  "632617801137",
+  "fcdc35efd537",
+  "6f98fe5ef454",
+  "ecc8ca3fbbab",
+  "c0bbc88457c0",
+  "ff89867caffe",
+  "0efa343ef193",
+  "4fbf7aa5f99b",
+  "2315acb47d32",
+  "fb0faa86fddb",
+  "f39a84d5a2c7",
+  "15b74cff286d",
+  "f94ec181b498",
+  "76bf339b10e4",
+  "6cc9673322f9",
+  "bacbd59d229c",
+  "7bf6ff293455",
+  "4d7c70ec2401",
+  "f9b083dea2cc",
+  "c21615c51bfa",
+  "eda80a7d25ea",
+  "ff1ce9c1898a",
+  "9b62a8251064",
+  "bbfdece43d7a",
+  "d700a4064e48",
+  "76aa218940a3",
+  "c155a2fc77f2",
+  "d17e37e18908",
+  "602a6f664e87",
+  "e58334881dc6",
+  "821b5385cb7b",
+  "73386663ace7",
+  "dea42450bdcf",
+  "e89db5b69593",
+  "8fbcd9aa94f8",
+  "57be1d122fe9",
+  "4eab61863f8c",
+  "b4f401058a02",
+  "c1a1992be2ed",
+  "9cba36e96a57",
+  "e51407424076",
+  "a745aeeaa270",
+  "15a751535ca9",
+  "9a06bab18d13",
+  "6ef761b85acd",
+  "b4cfdcc46640",
+  "4637b3330e15",
+  "1b3b3f5f85c3",
+  "40a61d315ad5",
+  "d450f2bedeb8",
+  "57d4339f2613",
+  "5ac3859eab4f",
+  "70027df06bc7",
+  "7b4e631a233c",
+  "dc7835a94df9",
+  "7be451c1b8fa",
+  "50c14dbe12c3",
+  "b201ac24977d",
+  "61fd3a589e8f",
+  "3a7873a6807d",
+  "b989ffe948fc",
+  "70dee7847d34",
+  "e7feeddbe9d1",
+  "f94dcf996516",
+  "c0a984835bb5",
+  "bf604624b638",
+  "e57410728a80",
+  "ba855dba22c1",
+  "b34ac300c064",
+  "061e9d79f2c2",
+  "5db6374bf92e",
+  "4305bf7f03bb",
+  "a71ab46aef4e",
+  "166e94ee73fb",
+  "05e405d06902",
+  "3f03ecb1e841",
+  "6738c9b5d2df",
+  "1164a633e823",
+  "5706e003dc22",
+  "d61226f2f747",
+  "9f8af8f4d826",
+  "8ae23666e2c4",
+  "09c138d1f5d6",
+  "a8caa7f96934",
+  "b62763949352",
+  "6a19f0e7003f",
+  "9f2a2f8fe90c",
+  "6eeeb80eb6b3",
+  "5997588a443f",
+  "70e4db077083",
+  "c41fb3a5d3bb",
+  "81b15c119363",
+  "f058435b1d84",
+  "387eb5b4f676",
+  "5aa4e808de6c",
+  "1166a9a18441",
+  "6c43573732d2",
+  "5c08911c7a9a",
+  "e0ba9edafb4f",
+  "c23e13679566",
+  "a9f2142b6962",
+  "f86cff6e7167",
+  "fd124e285a24",
+  "ffeb166e6cdd",
+  "17665a6efe1f",
+  "53e3c4cfd4ca",
+  "a5144cc108b7",
+  "dc5455bd5b31",
+  "f1b862de53f4",
+  "7c779a1cf5e8",
+  "05ae2ac8b8a5",
+  "b769f60cec95",
+  "972b6df1bec8",
+  "2278cefc76e1",
+  "41de888762ea",
+  "8d35ab2aac06",
+  "07dc7241cc0b",
+  "113477996dc1",
+  "131420096b78",
+  "f7e6f9de1f27",
+  "2ecf1d9aa732",
+  "8ae98cd370c0",
+  "710f440cc863",
+  "cb1083078fee",
+  "258c7727ff90",
+  "74db5aee4bab",
+  "5856235fb507",
+  "e99f00d7cbb9",
+  "44eabd172fd7",
+  "28abe01ce22d",
+  "2cf366f36319",
+  "a7326cb4806d",
+  "5eeab8feff63",
+  "54084b0d4486",
+  "5a601c439aa0",
+  "11a2d2591c64",
+  "f0b2c4eac61d",
+  "71244b6d3911",
+  "96f073a3d9e5",
+  "553cce51b8cf",
+  "8c6606ace39b",
+  "dc24871d5d81",
+  "9e8e0613a5c6",
+  "d78076967738",
+  "047199553948",
+  "47749a663a4d",
+  "4aca1d8247ac",
+  "7c4294a718e7",
+  "2a8dd5be29d4",
+  "ae05626b7562",
+  "283938b1a0bb",
+  "dfbfb245d130",
+  "9500ca8f7b7d",
+  "4ec6c5690c25",
+  "a69626dac65d",
+  "e8ad118c0456",
+  "f72ebaf4ccdd",
+  "25750492b439",
+  "105d73d1967a",
+  "16d39c00d279",
+  "a3eadae5b28a",
+  "1e0e6a75316f",
+  "0ca7805dc3bf",
+  "e87c19654b33",
+  "80d7dae7e983",
+  "1a5020cd86af",
+  "1eded5fdbf37",
+  "229a730a6507",
+  "0995b511b919",
+  "aca88c8de94f",
+  "acde6df7800c",
+  "72942dcb7074",
+  "bb5c8a031eab",
+  "0b525212341d",
+  "d5a0a8a9d15b",
+  "cf946276bf55",
+  "38003494316b",
+  "e0cd74fe3929",
+  "8e3e231a0bbd",
+  "5be4ca9d10b9",
+  "674812eeb17c",
+  "f5b3f8fe2ffe",
+  "316e0c97e2c8",
+  "78a107640136",
+  "137c4c9ee401",
+  "211bba695f78",
+  "443f15b53d81",
+  "a92d4fe54e4e",
+  "c9dc092e4ad4",
+  "05d06c5ec313",
+  "a772d6de4592",
+  "1b07007982ad",
+  "bcedd6fd5b85",
+  "a1d718e48fbd",
+  "1b6a54cb2213",
+  "351f8f15e561",
+  "2a6b5fced444",
+  "ac5bfa6ece09",
+  "d10f21f050c6",
+  "33e563b7348b",
+  "afd705df79ed",
+  "3fac700973a3",
+  "d887ffa866ef",
+  "5384c3c56c93",
+  "af7e78443428",
+  "5fd0794d251f",
+  "b678585c1796",
+  "0c77c1a4d83f",
+  "bc558f22e032",
+  "00c982312993",
+  "91e343265d0f",
+  "3bf714a51508",
+  "1910012f4e0d",
+  "67ea69b6cf61",
+  "eadd132c5f12",
+  "fe2bd1942e5d",
+  "87b33538873c",
+  "09b526aa1c1e",
+  "0629cb6de926",
+  "a2cd94e267db",
+  "e9237e7df7b0",
+  "b87e3873194e",
+  "a80ff7ba99d3",
+  "66ec91ee151a",
+  "bb1be0a464f7",
+  "66a4f4790902",
+  "2339a5fa741f",
+  "eec22e1c4b5c",
+  "c1e089554d58",
+  "ae74ba63e982",
+  "56c197cd4779",
+  "59e90d58db04",
+  "302798692bb4",
+  "d2395b3ac7ff",
+  "d9206ae6b242",
+  "3c8bdb28c403",
+  "7ed4a26ba442",
+  "a8e6012159c1",
+  "3e28cac0e955",
+  "9b39933ea792",
+  "af818c86baa8",
+  "4fbb1d1c7622",
+  "32e887f3e81e",
+  "4151d587bfdb",
+  "1e61315544ff",
+  "29149e7f2159",
+  "c6cb2834c98e",
+  "1278bcccf2d5",
+  "75671e7c40b0",
+  "8565df247acd",
+  "92a95d1cf18b",
+  "8961330c10f5",
+  "69f9fa498a7c",
+  "1b64637db9c0",
+  "1e1c21761c28",
+  "fdf24c0b92cc",
+  "472711f3d569",
+  "4284ff550901",
+  "8f7ce0008302",
+  "6784f451d178",
+  "3d527bebce85",
+  "58d1e6661de3",
+  "f6038abb80d9",
+  "0ef58b21fba3",
+  "9cd500e50741",
+  "ec3554dee7a9",
+  "d72a3b88acaa",
+  "23b70690dda1",
+  "32eebb25fdb2",
+  "b99f066520ac",
+  "126d58152e75",
+  "4e1486e8ec52",
+  "ceea3eeecffd",
+  "a7956714c19b",
+  "9c922db5fdeb",
+  "eed286d025ed",
+  "f6dafcc71ee5",
+  "dc7f6124ffb7",
+  "b557d7c41227",
+  "b55e84f4c26f",
+  "7c78d4e3405f",
+  "11a88644a9b7",
+  "12ffbef0e76f",
+  "25724b3d67fc"
+ ],
+ "confirmed": [
+  {
+   "team": "1NE-G",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/1neg.official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@1NE-G_official",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "1NE-G",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@1neg_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@1NE-G_official",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "1NE-G",
+   "platform": "x",
+   "url": "https://x.com/1neg_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@1NE-G_official",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "2xFE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@2xfe_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@2xFE_official",
+   "foundAt": "2027-01-01T17:30:02+09:00"
+  },
+  {
+   "team": "365°",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@365official_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@365official-jp",
+   "foundAt": "2027-01-01T17:29:13+09:00"
+  },
+  {
+   "team": "3markets[ ]",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/3markets_/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@3markets",
+   "foundAt": "2027-01-01T17:30:10+09:00"
+  },
+  {
+   "team": "3markets[ ]",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@3markets",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@3markets",
+   "foundAt": "2027-01-01T17:30:10+09:00"
+  },
+  {
+   "team": "3markets[ ]",
+   "platform": "x",
+   "url": "https://x.com/3markets",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@3markets",
+   "foundAt": "2027-01-01T17:30:10+09:00"
+  },
+  {
+   "team": "6174",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/whitecapsfc/",
+   "sourceType": "site",
+   "sourceUrl": "https://whitecapsfcyouth.com",
+   "foundAt": "2027-01-01T17:29:32+09:00"
+  },
+  {
+   "team": "A'z LAND",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@azland_jp",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@AzLAND0405",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "A'z LAND",
+   "platform": "x",
+   "url": "https://x.com/AzLAND_jp",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@AzLAND0405",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "A.C.E SQUAD",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/a.c.e_squad_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCs3TSeldOtHyRgenKakuwBQ",
+   "foundAt": "2027-01-01T17:30:09+09:00"
+  },
+  {
+   "team": "A.C.E SQUAD",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@a.c.e.squad.official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCs3TSeldOtHyRgenKakuwBQ",
+   "foundAt": "2027-01-01T17:30:09+09:00"
+  },
+  {
+   "team": "ACEes",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/jr_official_/",
+   "sourceType": "site",
+   "sourceUrl": "https://jr-official.starto.jp/s/jr/groups/21",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "ACEes",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@jr_official_tiktok",
+   "sourceType": "site",
+   "sourceUrl": "https://jr-official.starto.jp/s/jr/groups/21",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "ACEes",
+   "platform": "x",
+   "url": "https://x.com/jr_official_X",
+   "sourceType": "site",
+   "sourceUrl": "https://jr-official.starto.jp/s/jr/groups/21",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "ACEes",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UC1cHlPIE-kqiPvpyYz2O8rQ",
+   "sourceType": "site",
+   "sourceUrl": "https://jr-official.starto.jp/s/jr/groups/21",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "AKMU (악뮤)",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@akmu",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCIcXK1CI8URMIqNO_1cehiQ",
+   "foundAt": "2027-01-01T17:28:45+09:00"
+  },
+  {
+   "team": "ALL IN",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/allin_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ALLIN-official.Buzz-er",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "ALL IN",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@allin_jpn",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ALLIN-official.Buzz-er",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "ALL IN",
+   "platform": "x",
+   "url": "https://x.com/ALLIN_JPN",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ALLIN-official.Buzz-er",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "ANOSORA",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@anosora.official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@anosora.official",
+   "foundAt": "2027-01-01T17:29:30+09:00"
+  },
+  {
+   "team": "ASH FRAST",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ayaka_aizawa/",
+   "sourceType": "site",
+   "sourceUrl": "https://ash-frast.com/",
+   "foundAt": "2027-01-01T17:30:11+09:00"
+  },
+  {
+   "team": "Ac!u Gromov",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/aciu_gromov/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@aciugromov",
+   "foundAt": "2027-01-01T17:29:00+09:00"
+  },
+  {
+   "team": "Ac!u Gromov",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@aciugromov",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@aciugromov",
+   "foundAt": "2027-01-01T17:29:00+09:00"
+  },
+  {
+   "team": "Ainsel",
+   "platform": "x",
+   "url": "https://x.com/Ainsel_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ainsel4381",
+   "foundAt": "2027-01-01T17:29:43+09:00"
+  },
+  {
+   "team": "ArcanaCharm",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@arcanacharm",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ArcanaCharm",
+   "foundAt": "2027-01-01T17:28:56+09:00"
+  },
+  {
+   "team": "ArmaElla",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@armaella_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ArmaElla_official",
+   "foundAt": "2027-01-01T17:28:24+09:00"
+  },
+  {
+   "team": "BLANC PEARL",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/blancpearl_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@blancpearl_info",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "BLANC PEARL",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@blancpearl0617",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@blancpearl_info",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "BLANC PEARL",
+   "platform": "x",
+   "url": "https://x.com/blancpearl_jpn",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@blancpearl_info",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "Brave Mental Orchestra",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@live_bmo",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC6JrLFxN1Sura6vd2fapR0w",
+   "foundAt": "2027-01-01T17:28:27+09:00"
+  },
+  {
+   "team": "CAL&RES",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@calres_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCpRH161LXLUaBKF8OVeqDvA",
+   "foundAt": "2027-01-01T17:28:35+09:00"
+  },
+  {
+   "team": "CHAWCHAW",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/chawchaw5050/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCuuRLEyZ_4RGQktcL2JT0gw",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "CHAWCHAW",
+   "platform": "x",
+   "url": "https://x.com/ChawChaw5050",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCuuRLEyZ_4RGQktcL2JT0gw",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "CHEMICAL X",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@chemicalx_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCbSWS3TxnRlfGEcoYmbsEtA",
+   "foundAt": "2027-01-01T17:29:25+09:00"
+  },
+  {
+   "team": "CHICKEN BLOW THE IDOL",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/chicken_blow_the_idol/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@CHICKEN_BLOW_THE_IDOL",
+   "foundAt": "2027-01-01T17:29:36+09:00"
+  },
+  {
+   "team": "CLASS SEVEN",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/c_7_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@c_7_official",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "CLASS SEVEN",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@c_7_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@c_7_official",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "COX2",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/cox2_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@cox2_official",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "COX2",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@cox2_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@cox2_official",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "CYNHN",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@cynhn_ds",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@cynhn",
+   "foundAt": "2027-01-01T17:28:36+09:00"
+  },
+  {
+   "team": "Chao’s Mall",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/chaos_mall/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chaosmall",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "Chao’s Mall",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@chaos_mall",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chaosmall",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "CleeeaN",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ngy_clears",
+   "sourceType": "site",
+   "sourceUrl": "https://nagoyaclears.com/",
+   "foundAt": "2027-01-01T17:28:26+09:00"
+  },
+  {
+   "team": "Coloration",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@coloration_n",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCm96d4X2LIqxMTZXRPpcBZg",
+   "foundAt": "2027-01-01T17:28:56+09:00"
+  },
+  {
+   "team": "Croire Grato-クログラ-",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ao_fac/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@NDCPROJECT-0220",
+   "foundAt": "2027-01-01T17:29:14+09:00"
+  },
+  {
+   "team": "Cult of ənigma",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/c_enigma_info/",
+   "sourceType": "tiktok",
+   "sourceUrl": "https://www.tiktok.com/@c_enigma_info",
+   "foundAt": "2027-01-01T17:30:03+09:00"
+  },
+  {
+   "team": "Days,near LAND",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/daysnearland/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@DaysnearLAND",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "Disconnect Cendrillon",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/zakist_m/",
+   "sourceType": "site",
+   "sourceUrl": "https://disconnectcendrillon.com/",
+   "foundAt": "2027-01-01T17:29:45+09:00"
+  },
+  {
+   "team": "Disconnect Cendrillon",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@zakist_m",
+   "sourceType": "site",
+   "sourceUrl": "https://disconnectcendrillon.com/",
+   "foundAt": "2027-01-01T17:29:45+09:00"
+  },
+  {
+   "team": "Dorothy Little Happy",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/dorothy_little_happy/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCbcpZ0oiemlW663GsEXet9Q",
+   "foundAt": "2027-01-01T17:30:45+09:00"
+  },
+  {
+   "team": "ELVA",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/elva_staff/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@elva_staff",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "EMOE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/info.emoe/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@emoe_0916",
+   "foundAt": "2027-01-01T17:29:18+09:00"
+  },
+  {
+   "team": "ENHYPEN",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@enhypen",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCArLZtok93cO5R9RI4_Y5Jw",
+   "foundAt": "2027-01-01T17:28:17+09:00"
+  },
+  {
+   "team": "EcruRare",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ecrurare",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@EcruRare",
+   "foundAt": "2027-01-01T17:28:48+09:00"
+  },
+  {
+   "team": "FULIT BOX",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@fulitbox",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@FULITBOX",
+   "foundAt": "2027-01-01T17:29:06+09:00"
+  },
+  {
+   "team": "FULL HOUSE PROJECT",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/fullhouse_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@FHP_JP",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "Flood Lyrics",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/c/jubileejubilee",
+   "sourceType": "site",
+   "sourceUrl": "https://azticmusic.com/FL",
+   "foundAt": "2027-01-01T17:30:35+09:00"
+  },
+  {
+   "team": "GAROCKTOKYO",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/garocktokyo/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@GAROCKTOKYO",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "HUSH HUSH",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/hushhush_00oo/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@hushhush.",
+   "foundAt": "2027-01-01T17:29:57+09:00"
+  },
+  {
+   "team": "HUSH HUSH",
+   "platform": "x",
+   "url": "https://x.com/HUSHHUSHU",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@hushhush.",
+   "foundAt": "2027-01-01T17:29:57+09:00"
+  },
+  {
+   "team": "I'Rink",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@irink_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@irink_official",
+   "foundAt": "2027-01-01T17:29:25+09:00"
+  },
+  {
+   "team": "IS:SUE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@issue_is_coming",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@issue_is_coming",
+   "foundAt": "2027-01-01T17:30:12+09:00"
+  },
+  {
+   "team": "JAM HEADS",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/jamheads.official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@JAMHEADS_official",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "JAM HEADS",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@jamheads",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@JAMHEADS_official",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "KimiTrial",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@gachireal_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@KimiTrial",
+   "foundAt": "2027-01-01T17:29:29+09:00"
+  },
+  {
+   "team": "LAST PiECE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@lastpiece_0313",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@LASTPiECE_official",
+   "foundAt": "2027-01-01T17:28:30+09:00"
+  },
+  {
+   "team": "LUMiRiSE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/_lumirise_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@lumirise",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "LandScape",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/landscape_bmp/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@landscape_idol",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "LandScape",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@landscape_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@landscape_idol",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "LandScape",
+   "platform": "x",
+   "url": "https://x.com/LandScape_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@landscape_idol",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "Li-V-RAVE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/minori_h1017/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@LiVRAVEOFFICIAL",
+   "foundAt": "2027-01-01T17:29:14+09:00"
+  },
+  {
+   "team": "LiPAINT",
+   "platform": "x",
+   "url": "https://x.com/lipaint0215",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@LiPAINT",
+   "foundAt": "2027-01-01T17:30:03+09:00"
+  },
+  {
+   "team": "Lienel",
+   "platform": "x",
+   "url": "https://x.com/Lienel_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@LienelOfficial",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "LinQ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/linq__official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Linqofficial",
+   "foundAt": "2027-01-01T17:28:49+09:00"
+  },
+  {
+   "team": "LumiDay",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@lumiday2025",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PyamoLumiDay",
+   "foundAt": "2027-01-01T17:29:25+09:00"
+  },
+  {
+   "team": "Lunatoi'l",
+   "platform": "x",
+   "url": "https://x.com/lunatoi_l",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Lunatoi_l",
+   "foundAt": "2027-01-01T17:29:59+09:00"
+  },
+  {
+   "team": "LΛMBDA",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@official_GBB",
+   "sourceType": "site",
+   "sourceUrl": "https://lambda.scrambles.jp",
+   "foundAt": "2027-01-01T17:29:20+09:00"
+  },
+  {
+   "team": "MAGIC OF LiFE",
+   "platform": "x",
+   "url": "https://x.com/MAGICOFLiFE_JP",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@DIRTYOLDMENFR",
+   "foundAt": "2027-01-01T17:30:12+09:00"
+  },
+  {
+   "team": "MANATY",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/aishu_manaty/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/manatysama",
+   "foundAt": "2027-01-01T17:29:44+09:00"
+  },
+  {
+   "team": "ME:I",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/official_me_i_/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://youtube.com/@official_me_i_",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "ME:I",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@official_me_i_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://youtube.com/@official_me_i_",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "MaNaMaNa",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/_hnyosm/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@MNMN_MaNaMaNa",
+   "foundAt": "2027-01-01T17:28:49+09:00"
+  },
+  {
+   "team": "Magi",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/magi2026_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Magi_0430",
+   "foundAt": "2027-01-01T17:29:44+09:00"
+  },
+  {
+   "team": "Mashiro Yukiya",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/yukiya__0101/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yukiya_0101",
+   "foundAt": "2027-01-01T17:30:29+09:00"
+  },
+  {
+   "team": "Mashiro Yukiya",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@usagi_white_y",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yukiya_0101",
+   "foundAt": "2027-01-01T17:30:29+09:00"
+  },
+  {
+   "team": "MeltiaDoll",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@meltia_doll",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@MeltiaDoll",
+   "foundAt": "2027-01-01T17:30:35+09:00"
+  },
+  {
+   "team": "Misty Syrena",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/mistysyrena/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCPltQOHp2iCFnNRhmxwrDFw",
+   "foundAt": "2027-01-01T17:30:00+09:00"
+  },
+  {
+   "team": "Misty Syrena",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mistysyrena",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCPltQOHp2iCFnNRhmxwrDFw",
+   "foundAt": "2027-01-01T17:30:00+09:00"
+  },
+  {
+   "team": "Move Next Knot",
+   "platform": "x",
+   "url": "https://x.com/at_jam",
+   "sourceType": "site",
+   "sourceUrl": "https://atjam.jp/",
+   "foundAt": "2027-01-01T17:30:58+09:00"
+  },
+  {
+   "team": "Move Next Knot",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/user/atjamjamjam",
+   "sourceType": "site",
+   "sourceUrl": "https://atjam.jp/",
+   "foundAt": "2027-01-01T17:30:58+09:00"
+  },
+  {
+   "team": "NCT WISH",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@official_nct",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCiZqWVAeChfqlom5ZPR3ZJA",
+   "foundAt": "2027-01-01T17:28:17+09:00"
+  },
+  {
+   "team": "NEW♡ME (大阪経済大学)",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/newme_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@NEWME_info",
+   "foundAt": "2027-01-01T17:30:48+09:00"
+  },
+  {
+   "team": "NEYM",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/neym__official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@NEYM_official",
+   "foundAt": "2027-01-01T17:30:40+09:00"
+  },
+  {
+   "team": "NEYM",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@neym_official_tiktok",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@NEYM_official",
+   "foundAt": "2027-01-01T17:30:40+09:00"
+  },
+  {
+   "team": "NaNoMoRaL",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@amamiyamiku",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@nanomoral",
+   "foundAt": "2027-01-01T17:29:15+09:00"
+  },
+  {
+   "team": "Next:GEM!",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/nextgem1105/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@nextgem1105",
+   "foundAt": "2027-01-01T17:30:30+09:00"
+  },
+  {
+   "team": "Next:GEM!",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nextgem1105",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@nextgem1105",
+   "foundAt": "2027-01-01T17:30:30+09:00"
+  },
+  {
+   "team": "NiziIROぱれっと",
+   "platform": "x",
+   "url": "https://x.com/Nizi_Pal",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCeyGZnDN4eVxlIIdY9WwpEw",
+   "foundAt": "2027-01-01T17:30:25+09:00"
+  },
+  {
+   "team": "OCTPATH",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@octpath",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@OCTPATH_official",
+   "foundAt": "2027-01-01T17:29:54+09:00"
+  },
+  {
+   "team": "P1QUE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p1que.info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@P1QUE_info",
+   "foundAt": "2027-01-01T17:29:31+09:00"
+  },
+  {
+   "team": "P1QUE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@p1que.info",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@P1QUE_info",
+   "foundAt": "2027-01-01T17:29:31+09:00"
+  },
+  {
+   "team": "PEDIOPHOBIA",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@pediophobia_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@pediophobia_official",
+   "foundAt": "2027-01-01T17:29:28+09:00"
+  },
+  {
+   "team": "PIAGRIM",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@piagrim_o",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PIAGRIM",
+   "foundAt": "2027-01-01T17:29:28+09:00"
+  },
+  {
+   "team": "PIGMONZ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@pigmonz_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PIGMONZMUSIC",
+   "foundAt": "2027-01-01T17:29:01+09:00"
+  },
+  {
+   "team": "PPPR!!-ピポパロ-",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/pppr.official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@pppr_official",
+   "foundAt": "2027-01-01T17:30:35+09:00"
+  },
+  {
+   "team": "RE:MODE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/remode_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@remode_channel",
+   "foundAt": "2027-01-01T17:30:12+09:00"
+  },
+  {
+   "team": "RE:MODE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@remode_info",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@remode_channel",
+   "foundAt": "2027-01-01T17:30:12+09:00"
+  },
+  {
+   "team": "REBUILD-ONE",
+   "platform": "x",
+   "url": "https://x.com/rb1_official_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@rebuild-one-official",
+   "foundAt": "2027-01-01T17:29:54+09:00"
+  },
+  {
+   "team": "ROIROM",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@roirom_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ROIROM_Official",
+   "foundAt": "2027-01-01T17:30:46+09:00"
+  },
+  {
+   "team": "Remi Belle",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/remibelle_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Remi_Belle",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "Remi Belle",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@remibelle_info",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Remi_Belle",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "Remi Belle",
+   "platform": "x",
+   "url": "https://x.com/remibelle_info",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Remi_Belle",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "RoLuANGEL",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/rolu_angel/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@RoLuANGEL0126",
+   "foundAt": "2027-01-01T17:30:36+09:00"
+  },
+  {
+   "team": "RoLuANGEL",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@roluangel",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@RoLuANGEL0126",
+   "foundAt": "2027-01-01T17:30:36+09:00"
+  },
+  {
+   "team": "SAWAGE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/sawage_1203/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC94EuAa-I2hvfRK8YNxOEaA",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "SAWAGE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sawage_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC94EuAa-I2hvfRK8YNxOEaA",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "SEAF",
+   "platform": "x",
+   "url": "https://x.com/seaf202306",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@SEAF_Official",
+   "foundAt": "2027-01-01T17:29:59+09:00"
+  },
+  {
+   "team": "SF9",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sf9official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC8HNshpReWjQv1WpwzhPHjA",
+   "foundAt": "2027-01-01T17:28:17+09:00"
+  },
+  {
+   "team": "SITUASION",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@situasion",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@situasion",
+   "foundAt": "2027-01-01T17:28:50+09:00"
+  },
+  {
+   "team": "SUTEBO",
+   "platform": "x",
+   "url": "https://x.com/step_up_boys",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@SUTEBO",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "SUZUNE",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/suzune0110/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@suzune0110",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "SUZUNE",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@suzune_da4",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@suzune0110",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "Seven Deuce",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/seven_deuce_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCjMJ484bi9Jf6xiMe9vGHYA",
+   "foundAt": "2027-01-01T17:29:47+09:00"
+  },
+  {
+   "team": "Seven Deuce",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@seven_deuce_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCjMJ484bi9Jf6xiMe9vGHYA",
+   "foundAt": "2027-01-01T17:29:47+09:00"
+  },
+  {
+   "team": "Since Chou周自從",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/sincechou/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@since701023",
+   "foundAt": "2027-01-01T17:30:13+09:00"
+  },
+  {
+   "team": "Slimy Morning",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@slimymorning",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCuv29kpGHzuMH7AZJfE5FIg",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "Starlight Garden",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/irotoridolly_unofficial/",
+   "sourceType": "site",
+   "sourceUrl": "https://timetreeapp.com/public_calendars/unofficial/2945795637398681122",
+   "foundAt": "2027-01-01T17:30:13+09:00"
+  },
+  {
+   "team": "Starlight Garden",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCqFbtOAQ399Gk3hJz_CAGeg",
+   "sourceType": "site",
+   "sourceUrl": "https://timetreeapp.com/public_calendars/unofficial/2945795637398681122",
+   "foundAt": "2027-01-01T17:30:13+09:00"
+  },
+  {
+   "team": "SugarNote",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sugarnote_officia",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@SugarNote_OFC",
+   "foundAt": "2027-01-01T17:29:08+09:00"
+  },
+  {
+   "team": "THE+BETH",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/thebeth_1129/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@THEBETHOffcial-",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "THE+BETH",
+   "platform": "x",
+   "url": "https://x.com/THE_BETH_JP",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@THEBETHOffcial-",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "TYRIZ.",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tyriz.official",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/tyriz",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "Tiara Palette",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tiara_palette",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCu_Y5MhKYglKWZiinOHoFJw",
+   "foundAt": "2027-01-01T17:28:39+09:00"
+  },
+  {
+   "team": "UNBS",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@unbs_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@unbs_official",
+   "foundAt": "2027-01-01T17:29:05+09:00"
+  },
+  {
+   "team": "Untitle",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/untitle_info/",
+   "sourceType": "hub",
+   "sourceUrl": "https://linktr.ee/untitle_link",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "Untitle",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@untitle_official",
+   "sourceType": "hub",
+   "sourceUrl": "https://linktr.ee/untitle_link",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "Untitle",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@Un.title_official",
+   "sourceType": "hub",
+   "sourceUrl": "https://linktr.ee/untitle_link",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "VELLE.J",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/velle.j_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/c/%E3%81%B9%E3%82%8BTV-VELLEJ",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "VELLE.J",
+   "platform": "x",
+   "url": "https://x.com/vellej_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/c/%E3%81%B9%E3%82%8BTV-VELLEJ",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "Vip$",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/vip_s_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@vip_s_info",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "Vip$",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ikedoku.428",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@vip_s_info",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "WAIWAI Boy's",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/waiwai_boys/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@waiwaiboys",
+   "foundAt": "2027-01-01T17:30:25+09:00"
+  },
+  {
+   "team": "WASURENA",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@wasurena_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@WASURENA_staff",
+   "foundAt": "2027-01-01T17:28:55+09:00"
+  },
+  {
+   "team": "WITHDOM",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/withdom_/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@WITHDOMOFFICIAL",
+   "foundAt": "2027-01-01T17:30:14+09:00"
+  },
+  {
+   "team": "WITHDOM",
+   "platform": "x",
+   "url": "https://x.com/withdom_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@WITHDOMOFFICIAL",
+   "foundAt": "2027-01-01T17:30:14+09:00"
+  },
+  {
+   "team": "Yo2La",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/yo2la_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yo2la",
+   "foundAt": "2027-01-01T17:30:13+09:00"
+  },
+  {
+   "team": "Yo2La",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yo2la_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yo2la",
+   "foundAt": "2027-01-01T17:30:13+09:00"
+  },
+  {
+   "team": "aespa",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@aespa_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC9GtSLeksfK4yuJ_g1lgQbg",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "chocolat d'ange",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@chocolat__official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chocolatdange",
+   "foundAt": "2027-01-01T17:29:02+09:00"
+  },
+  {
+   "team": "i Moon",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/medicalconcierge_imoon/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCPFRb0kX1u-dJiO7DhOB-tQ",
+   "foundAt": "2027-01-01T17:28:32+09:00"
+  },
+  {
+   "team": "i Moon",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@medicalconcierge_imoon",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCPFRb0kX1u-dJiO7DhOB-tQ",
+   "foundAt": "2027-01-01T17:28:32+09:00"
+  },
+  {
+   "team": "iCO",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/icoico.music/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCyl5_6Trwu8JISwNmo-GW_Q",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "iCO",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@icoico.music",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCyl5_6Trwu8JISwNmo-GW_Q",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "iCO",
+   "platform": "x",
+   "url": "https://x.com/icoico_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCyl5_6Trwu8JISwNmo-GW_Q",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "iKON",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ikon_tiktok",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCWxCyZibDIWIrGIgP25mbfw",
+   "foundAt": "2027-01-01T17:28:46+09:00"
+  },
+  {
+   "team": "iLOUZ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ilouz_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ilouz_official",
+   "foundAt": "2027-01-01T17:30:34+09:00"
+  },
+  {
+   "team": "iMiN!",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@imin_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC8qjnbZlHWLO0TJ8Sbt9dnw",
+   "foundAt": "2027-01-01T17:28:48+09:00"
+  },
+  {
+   "team": "icontinew",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/icontinew/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@icontinew",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "icontinew",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@icontinew_jp",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@icontinew",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "micute",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@CRADLESHINESofficial",
+   "sourceType": "site",
+   "sourceUrl": "https://micute.jp/",
+   "foundAt": "2027-01-01T17:30:37+09:00"
+  },
+  {
+   "team": "purette",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@skyhono",
+   "sourceType": "site",
+   "sourceUrl": "https://purette.net/",
+   "foundAt": "2027-01-01T17:30:15+09:00"
+  },
+  {
+   "team": "ripple link",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ripple_link",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ripplelink6814",
+   "foundAt": "2027-01-01T17:30:10+09:00"
+  },
+  {
+   "team": "♮リアスクライブ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@reascribe",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCJQplamXmlEhV6b6AekBYMw",
+   "foundAt": "2027-01-01T17:28:58+09:00"
+  },
+  {
+   "team": "いちか(ピュアフル撮影会)",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/0801_ichik/",
+   "sourceType": "site",
+   "sourceUrl": "https://note.com/ichika_801",
+   "foundAt": "2027-01-01T17:31:01+09:00"
+  },
+  {
+   "team": "うゆさきな",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@uyu_sakina",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@uyusakina",
+   "foundAt": "2027-01-01T17:30:14+09:00"
+  },
+  {
+   "team": "えのぐ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/enogu_vr_idol/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@enogu",
+   "foundAt": "2027-01-01T17:29:55+09:00"
+  },
+  {
+   "team": "えのぐ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@enogu_vr_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@enogu",
+   "foundAt": "2027-01-01T17:29:55+09:00"
+  },
+  {
+   "team": "えんどあ。",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/endoa__/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCbWKWzaz2sriMxWY-_4fV0w",
+   "foundAt": "2027-01-01T17:30:14+09:00"
+  },
+  {
+   "team": "えんどあ。",
+   "platform": "x",
+   "url": "https://x.com/endoa_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCbWKWzaz2sriMxWY-_4fV0w",
+   "foundAt": "2027-01-01T17:30:14+09:00"
+  },
+  {
+   "team": "おねがい!!フルハウス研究生",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@onegai_fullhouse",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@onefull_official",
+   "foundAt": "2027-01-01T17:29:43+09:00"
+  },
+  {
+   "team": "しらい",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/she_is_lie/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@she_is_lie",
+   "foundAt": "2027-01-01T17:30:15+09:00"
+  },
+  {
+   "team": "しらい",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@she__is__lie",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@she_is_lie",
+   "foundAt": "2027-01-01T17:30:15+09:00"
+  },
+  {
+   "team": "しらい",
+   "platform": "x",
+   "url": "https://x.com/she_is_lie",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@she_is_lie",
+   "foundAt": "2027-01-01T17:30:15+09:00"
+  },
+  {
+   "team": "しろくまいんど",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@shirokumind",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCqE1i_wXOEK3oXu06UBlb-g",
+   "foundAt": "2027-01-01T17:30:15+09:00"
+  },
+  {
+   "team": "すいーとふりる",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sweet_frill",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E3%81%99%E3%81%84%E3%83%BC%E3%81%A8%E3%81%B5%E3%82%8A%E3%82%8B",
+   "foundAt": "2027-01-01T17:28:28+09:00"
+  },
+  {
+   "team": "たとえばカワウソ34",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tatokawa_zeyo/",
+   "sourceType": "site",
+   "sourceUrl": "https://tatokawa.theshop.jp",
+   "foundAt": "2027-01-01T17:30:37+09:00"
+  },
+  {
+   "team": "たとえばカワウソ34",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tatoebakawauso34",
+   "sourceType": "site",
+   "sourceUrl": "https://tatokawa.theshop.jp",
+   "foundAt": "2027-01-01T17:30:37+09:00"
+  },
+  {
+   "team": "だてぃが",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/dateiga/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Dateiga",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "だてぃが",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@dirtygirl_0426",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Dateiga",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "だてぃが",
+   "platform": "x",
+   "url": "https://x.com/DATEIGA_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Dateiga",
+   "foundAt": "2027-01-01T17:29:49+09:00"
+  },
+  {
+   "team": "でか美ちゃん",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/paipaidekami/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@dekamichannel",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "でか美ちゃん",
+   "platform": "x",
+   "url": "https://x.com/paipaidekami",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@dekamichannel",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "とわる",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@towaru_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCeT9nzRj2cqA6fOZfU9xzlw",
+   "foundAt": "2027-01-01T17:28:50+09:00"
+  },
+  {
+   "team": "なぎさ",
+   "platform": "x",
+   "url": "https://x.com/_Nagisa_Shibuya",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@nagichannel825",
+   "foundAt": "2027-01-01T17:28:32+09:00"
+  },
+  {
+   "team": "なみだ色の消しごむ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kwsk_nmks",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@namikeshi",
+   "foundAt": "2027-01-01T17:28:41+09:00"
+  },
+  {
+   "team": "にちようびのきしかいせい",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/sunsayrevivag_/",
+   "sourceType": "site",
+   "sourceUrl": "https://merikensa9.thebase.in/about",
+   "foundAt": "2027-01-01T17:29:16+09:00"
+  },
+  {
+   "team": "にょロボてぃくす",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/nyorobotics/",
+   "sourceType": "site",
+   "sourceUrl": "https://www.nyorobotics.com/",
+   "foundAt": "2027-01-01T17:31:02+09:00"
+  },
+  {
+   "team": "ふぁんたす！",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@fantas_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@fantas_idol",
+   "foundAt": "2027-01-01T17:28:21+09:00"
+  },
+  {
+   "team": "まちだガールズ・クワイア",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mgc_office",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@machidagirlschoir8086",
+   "foundAt": "2027-01-01T17:29:09+09:00"
+  },
+  {
+   "team": "めいどinみんな！",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@meimii_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@madeinminna-official",
+   "foundAt": "2027-01-01T17:28:41+09:00"
+  },
+  {
+   "team": "めろでぃーぷれいす",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@melody.place_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@melodyplace0208",
+   "foundAt": "2027-01-01T17:29:07+09:00"
+  },
+  {
+   "team": "ももちもも",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/mmcmm01/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@mmcmm01",
+   "foundAt": "2027-01-01T17:30:07+09:00"
+  },
+  {
+   "team": "ももちもも",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mmcmm01",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@mmcmm01",
+   "foundAt": "2027-01-01T17:30:07+09:00"
+  },
+  {
+   "team": "ももちもも",
+   "platform": "x",
+   "url": "https://x.com/mmcmm01",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@mmcmm01",
+   "foundAt": "2027-01-01T17:30:07+09:00"
+  },
+  {
+   "team": "ももねこっ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/momonekoidol/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@momonekoidol",
+   "foundAt": "2027-01-01T17:29:37+09:00"
+  },
+  {
+   "team": "ももねこっ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@momonekoidol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@momonekoidol",
+   "foundAt": "2027-01-01T17:29:37+09:00"
+  },
+  {
+   "team": "やっぱりまかろん。 (同志社大学)",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCMs60PgxKR5YZxX68CqmCRA",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/en/yapparimakaron",
+   "foundAt": "2027-01-01T17:30:47+09:00"
+  },
+  {
+   "team": "りりり工房",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ryutan_reiwa/",
+   "sourceType": "site",
+   "sourceUrl": "https://tunecore.co.jp/artists/SOUKA-RYUJI",
+   "foundAt": "2027-01-01T17:30:32+09:00"
+  },
+  {
+   "team": "るなっち☆ほし",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/runaporitan/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@runahoshi",
+   "foundAt": "2027-01-01T17:30:27+09:00"
+  },
+  {
+   "team": "るなっち☆ほし",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@runaporitan0610",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@runahoshi",
+   "foundAt": "2027-01-01T17:30:27+09:00"
+  },
+  {
+   "team": "アイドルカレッジ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ic_idolcollege",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@IDOLCOLLEGE",
+   "foundAt": "2027-01-01T17:28:33+09:00"
+  },
+  {
+   "team": "アキストゼネコ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@akistozeneco",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCwY1q2HaDnVVrZ5DydvO4IA",
+   "foundAt": "2027-01-01T17:28:50+09:00"
+  },
+  {
+   "team": "アクリム",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@fuan_u_u",
+   "sourceType": "site",
+   "sourceUrl": "https://akurimu.official.ec",
+   "foundAt": "2027-01-01T17:30:38+09:00"
+  },
+  {
+   "team": "アザミ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/4_z_4_m_1/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@azamissw",
+   "foundAt": "2027-01-01T17:30:16+09:00"
+  },
+  {
+   "team": "アザミ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@azamissw",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@azamissw",
+   "foundAt": "2027-01-01T17:30:16+09:00"
+  },
+  {
+   "team": "アザミ",
+   "platform": "x",
+   "url": "https://x.com/azamissw",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@azamissw",
+   "foundAt": "2027-01-01T17:30:16+09:00"
+  },
+  {
+   "team": "アニノマス",
+   "platform": "x",
+   "url": "https://x.com/ani_mas1123",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ani_mas1123",
+   "foundAt": "2027-01-01T17:29:59+09:00"
+  },
+  {
+   "team": "ウメコマチ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@umekomachi_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCV_YjDlZTs23BoUa3FkDOlQ",
+   "foundAt": "2027-01-01T17:29:16+09:00"
+  },
+  {
+   "team": "ウルトラめっちゃ凄く良いグループ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tsuburayaprod/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ULTRAMAN_OFFICIAL/videos",
+   "foundAt": "2027-01-01T17:29:35+09:00"
+  },
+  {
+   "team": "クレフィー",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/crefy_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@crefy_official",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "クレフィー",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@crefy_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@crefy_official",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "クレフィー",
+   "platform": "x",
+   "url": "https://x.com/crefy_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@crefy_official",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "クロノ★ジェネシス",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/chrono.genesis_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chrono.genesis_official",
+   "foundAt": "2027-01-01T17:30:01+09:00"
+  },
+  {
+   "team": "クロノ★ジェネシス",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@chrono.genesis_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chrono.genesis_official",
+   "foundAt": "2027-01-01T17:30:01+09:00"
+  },
+  {
+   "team": "クロノ★ジェネシス",
+   "platform": "x",
+   "url": "https://x.com/chronogenesis91",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@chrono.genesis_official",
+   "foundAt": "2027-01-01T17:30:01+09:00"
+  },
+  {
+   "team": "シープロイド",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/sheep_lroyd/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@SHEEP_LROYD",
+   "foundAt": "2027-01-01T17:30:16+09:00"
+  },
+  {
+   "team": "シープロイド",
+   "platform": "x",
+   "url": "https://x.com/SHEEP_LROYD",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@SHEEP_LROYD",
+   "foundAt": "2027-01-01T17:30:16+09:00"
+  },
+  {
+   "team": "スイモアマイモン！",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@suiama_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@suiama_idol",
+   "foundAt": "2027-01-01T17:28:33+09:00"
+  },
+  {
+   "team": "ステミレイツ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/stmltytband/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@stmlt",
+   "foundAt": "2027-01-01T17:30:17+09:00"
+  },
+  {
+   "team": "センチメンタル喫茶",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/sentimental_kissa/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@sentimentalkissa",
+   "foundAt": "2027-01-01T17:29:25+09:00"
+  },
+  {
+   "team": "ソロ♨️るる",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mikakoponn",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/sonomanma",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "ソロ♨️るる",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@lulu_onnsen",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/sonomanma",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "タイトル未定",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@titlemitei",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@MiteiTitle",
+   "foundAt": "2027-01-01T17:29:35+09:00"
+  },
+  {
+   "team": "チキータ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/charandojapan/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@cheeky_chiquita",
+   "foundAt": "2027-01-01T17:29:35+09:00"
+  },
+  {
+   "team": "ツキナミ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tknm_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@tknm_official",
+   "foundAt": "2027-01-01T17:29:08+09:00"
+  },
+  {
+   "team": "テンゴクカルテ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tengoku_info/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/tengokukarte",
+   "foundAt": "2027-01-01T17:31:01+09:00"
+  },
+  {
+   "team": "テンゴクカルテ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tengoku_info",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/tengokukarte",
+   "foundAt": "2027-01-01T17:31:01+09:00"
+  },
+  {
+   "team": "トラケミスト",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@trachemist_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCxyD94kCiQ8_ivQOJwgeg8A",
+   "foundAt": "2027-01-01T17:30:07+09:00"
+  },
+  {
+   "team": "トラケミスト",
+   "platform": "x",
+   "url": "https://x.com/trcm_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCxyD94kCiQ8_ivQOJwgeg8A",
+   "foundAt": "2027-01-01T17:30:07+09:00"
+  },
+  {
+   "team": "ハルカエコー",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@harukaecho",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCbvfObc24myxIGHRRzpJMvw",
+   "foundAt": "2027-01-01T17:29:12+09:00"
+  },
+  {
+   "team": "ハルニシオン",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/info_hns/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@harunision_official",
+   "foundAt": "2027-01-01T17:28:59+09:00"
+  },
+  {
+   "team": "パイナップルクラブ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/pinec_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCiiLvIptUgkhfoUu4y_Ue1g",
+   "foundAt": "2027-01-01T17:28:43+09:00"
+  },
+  {
+   "team": "パピプペポは難しい",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ppppphm_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC0ffvVsaPgV4tS2X3tt3G6g",
+   "foundAt": "2027-01-01T17:28:56+09:00"
+  },
+  {
+   "team": "パラレルサイダー",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/parallel_cider/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC_dcyyEHfWU1Pa73piWaULQ",
+   "foundAt": "2027-01-01T17:29:12+09:00"
+  },
+  {
+   "team": "ピンク・レディー",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/pinklady_victor/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PinkLady_VICTOR",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "ピンク・レディー",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@pinklady_victor",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PinkLady_VICTOR",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "ピンク・レディー",
+   "platform": "x",
+   "url": "https://x.com/PinkLady_VICTOR",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@PinkLady_VICTOR",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "フマル",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@fumaric287",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@fumaric_acid",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "プリュイの方程式",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@pluishiki_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@plushiki_idol",
+   "foundAt": "2027-01-01T17:29:39+09:00"
+  },
+  {
+   "team": "ベロティカ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/verotica_info/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@verotica_info",
+   "foundAt": "2027-01-01T17:29:51+09:00"
+  },
+  {
+   "team": "メイビスレーヌ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/mavisreine_offi/",
+   "sourceType": "site",
+   "sourceUrl": "https://project-s.xyz/mavis/",
+   "foundAt": "2027-01-01T17:30:54+09:00"
+  },
+  {
+   "team": "メリーミューズ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/joysound_pr/",
+   "sourceType": "site",
+   "sourceUrl": "https://www.joysound.com/web/search/song/1055394",
+   "foundAt": "2027-01-01T17:28:35+09:00"
+  },
+  {
+   "team": "モモカルテット",
+   "platform": "x",
+   "url": "https://x.com/momoca_asia",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@momoca23",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "ユメカウツツカ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yumeutsu_0308",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@YumeUtsu_official",
+   "foundAt": "2027-01-01T17:30:03+09:00"
+  },
+  {
+   "team": "ユメカウツツカ",
+   "platform": "x",
+   "url": "https://x.com/info_yumeutsu",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@YumeUtsu_official",
+   "foundAt": "2027-01-01T17:30:03+09:00"
+  },
+  {
+   "team": "ラストシーン",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@lastscene_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCDfavyk9SXfiHWlSYVdxLkg",
+   "foundAt": "2027-01-01T17:28:52+09:00"
+  },
+  {
+   "team": "ラムネ商店街",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/info_ramuket/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ramuket",
+   "foundAt": "2027-01-01T17:30:02+09:00"
+  },
+  {
+   "team": "ラムネ商店街",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@info_ramuket",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ramuket",
+   "foundAt": "2027-01-01T17:30:02+09:00"
+  },
+  {
+   "team": "リボンのないぷれぜんと",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ribonai_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@100days_idolproject",
+   "foundAt": "2027-01-01T17:28:20+09:00"
+  },
+  {
+   "team": "一条ゆう",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/yuuichijo/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yuuichijo",
+   "foundAt": "2027-01-01T17:30:53+09:00"
+  },
+  {
+   "team": "一条ゆう",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yuuichijo",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yuuichijo",
+   "foundAt": "2027-01-01T17:30:53+09:00"
+  },
+  {
+   "team": "上枝恵美加",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@emikakamieda",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@EmikaKamiedaOfficial",
+   "foundAt": "2027-01-01T17:30:09+09:00"
+  },
+  {
+   "team": "久代梨奈",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/rina.kushiro_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@kushirorina1800",
+   "foundAt": "2027-01-01T17:30:50+09:00"
+  },
+  {
+   "team": "伊藤千由李",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/chiyuri_ito_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCNyoj9oMcuIPoe8GKijxtOA",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "伊藤千由李",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ito__chiyuri",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCNyoj9oMcuIPoe8GKijxtOA",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "伊藤千由李",
+   "platform": "x",
+   "url": "https://x.com/Chiyuri_ito",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCNyoj9oMcuIPoe8GKijxtOA",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "僕と契約して狂依存してよ…",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@BOKURAIOFFICIALCHANNEL",
+   "sourceType": "site",
+   "sourceUrl": "https://bearclaw-punk.com/artists/bokuizon",
+   "foundAt": "2027-01-01T17:28:25+09:00"
+  },
+  {
+   "team": "兎月來夢",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ramune_idol_7/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ramuneramune777",
+   "foundAt": "2027-01-01T17:30:17+09:00"
+  },
+  {
+   "team": "初音ミク",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/cfm_miku_official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@HatsuneMiku",
+   "foundAt": "2027-01-01T17:30:00+09:00"
+  },
+  {
+   "team": "初音ミク",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hatsunemiku0831",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@HatsuneMiku",
+   "foundAt": "2027-01-01T17:30:00+09:00"
+  },
+  {
+   "team": "別所あみか",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/amikatanngram/",
+   "sourceType": "tiktok",
+   "sourceUrl": "https://www.tiktok.com/@amikatann",
+   "foundAt": "2027-01-01T17:29:17+09:00"
+  },
+  {
+   "team": "加藤結",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ka10san_0717",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@look_kato10",
+   "foundAt": "2027-01-01T17:30:31+09:00"
+  },
+  {
+   "team": "古川未鈴",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/furukawamirin/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@furukawamirin",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "叶望立夏",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kanonricca",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@kanonricca",
+   "foundAt": "2027-01-01T17:28:19+09:00"
+  },
+  {
+   "team": "名称非公開",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@meishohiokai",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC7sb86iHbvGq10r9pWN1GuQ",
+   "foundAt": "2027-01-01T17:30:36+09:00"
+  },
+  {
+   "team": "吏科帆純",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/_hozri_/",
+   "sourceType": "site",
+   "sourceUrl": "https://www.lohasproductions.com/rishinahozumi",
+   "foundAt": "2027-01-01T17:30:56+09:00"
+  },
+  {
+   "team": "吏科帆純",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@saba_tabetai",
+   "sourceType": "site",
+   "sourceUrl": "https://www.lohasproductions.com/rishinahozumi",
+   "foundAt": "2027-01-01T17:30:56+09:00"
+  },
+  {
+   "team": "君色パティシエ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kmpt_official_",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E5%90%9B%E8%89%B2%E3%83%91%E3%83%86%E3%82%A3%E3%82%B7%E3%82%A8",
+   "foundAt": "2027-01-01T17:29:53+09:00"
+  },
+  {
+   "team": "嘘吐Grimms。",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/usogri_official/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/usogri",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "嘘吐Grimms。",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@usogri",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/usogri",
+   "foundAt": "2027-01-01T17:30:24+09:00"
+  },
+  {
+   "team": "土萌まりな",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/10moe15marina/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/en/10moe3",
+   "foundAt": "2027-01-01T17:30:59+09:00"
+  },
+  {
+   "team": "夏焼雅",
+   "platform": "x",
+   "url": "https://x.com/miyaaa0825pink",
+   "sourceType": "site",
+   "sourceUrl": "https://miyabiroom0825.com/",
+   "foundAt": "2027-01-01T17:30:38+09:00"
+  },
+  {
+   "team": "夜明けの一番星",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hokago_star",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yoake_idol",
+   "foundAt": "2027-01-01T17:30:18+09:00"
+  },
+  {
+   "team": "夜明けの女神",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@memolan_yoake",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@memolan_yoake",
+   "foundAt": "2027-01-01T17:30:37+09:00"
+  },
+  {
+   "team": "大宮I☆DOLL",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/canaa____/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/c/omiyaidoll",
+   "foundAt": "2027-01-01T17:28:59+09:00"
+  },
+  {
+   "team": "大福あん",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/daifuku.ann/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/DaifukuAnn",
+   "foundAt": "2027-01-01T17:31:02+09:00"
+  },
+  {
+   "team": "大鈴グミ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/gumitanman/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@gumitanman",
+   "foundAt": "2027-01-01T17:30:18+09:00"
+  },
+  {
+   "team": "大鈴グミ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@gumitanman",
+   "sourceType": "hub",
+   "sourceUrl": "https://linktr.ee/gumitanman",
+   "foundAt": "2027-01-01T17:30:18+09:00"
+  },
+  {
+   "team": "天下統一やまおかりりこ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/riri_1o7/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/en/RIRI_1o7",
+   "foundAt": "2027-01-01T17:30:19+09:00"
+  },
+  {
+   "team": "天下統一やまおかりりこ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@riri_1o7",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/en/RIRI_1o7",
+   "foundAt": "2027-01-01T17:30:19+09:00"
+  },
+  {
+   "team": "室田瑞希",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/mizuki.murota.official/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCoCcf6VocAqedv8FxaOJYiw",
+   "foundAt": "2027-01-01T17:30:37+09:00"
+  },
+  {
+   "team": "宮本佳林",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@karin_miyamoto",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@miyamotokarin",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "宮本佳林",
+   "platform": "x",
+   "url": "https://x.com/karin__miyamoto",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@miyamotokarin",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "寺嶋由芙",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/yufu_terashima/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yufu_0708",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "寺嶋由芙",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yufu_terashima",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yufu_0708",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "寿々木はるか",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/happyharu04_26/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/HappyHaru0426",
+   "foundAt": "2027-01-01T17:30:42+09:00"
+  },
+  {
+   "team": "小日向雨。",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@pm0000",
+   "sourceType": "site",
+   "sourceUrl": "https://www.showroom-live.com/room/profile?room_id=468445",
+   "foundAt": "2027-01-01T17:30:57+09:00"
+  },
+  {
+   "team": "小関舞",
+   "platform": "x",
+   "url": "https://x.com/ozeki_mai",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ozeki_mai",
+   "foundAt": "2027-01-01T17:30:27+09:00"
+  },
+  {
+   "team": "尾崎礼香",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reikaya66/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@reikaya66",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "山田菜々",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tannana.yamada/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC6T0pRL05tDLLn9uPA6r0mQ",
+   "foundAt": "2027-01-01T17:30:38+09:00"
+  },
+  {
+   "team": "山﨑夢羽",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/_yuhane1105_/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yuhane_1105",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "山﨑夢羽",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yamazaki_yuhane",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yuhane_1105",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "山﨑夢羽",
+   "platform": "x",
+   "url": "https://x.com/yuhane_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yuhane_1105",
+   "foundAt": "2027-01-01T17:30:06+09:00"
+  },
+  {
+   "team": "恋情アークライト",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCLN9xEImWudzlAROvbKYyig",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/renarc",
+   "foundAt": "2027-01-01T17:30:29+09:00"
+  },
+  {
+   "team": "戦国抵抗軍",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@senresi_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E5%85%AC%E5%BC%8F%E6%88%A6%E5%9B%BD%E6%8A%B5%E6%8A%97%E8%BB%8D%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB",
+   "foundAt": "2027-01-01T17:29:58+09:00"
+  },
+  {
+   "team": "戦闘力、たったの3。",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@sento3_idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@sento3_idol",
+   "foundAt": "2027-01-01T17:30:19+09:00"
+  },
+  {
+   "team": "手羽先センセーション",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tebasen",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCUk-hyJxfad25z1nbeGu19w",
+   "foundAt": "2027-01-01T17:28:53+09:00"
+  },
+  {
+   "team": "折れないしっぽ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@orenai_shippo",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Orenai_Shippo",
+   "foundAt": "2027-01-01T17:29:09+09:00"
+  },
+  {
+   "team": "折原伊桜",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/io_orihara/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@oriharaio",
+   "foundAt": "2027-01-01T17:28:44+09:00"
+  },
+  {
+   "team": "日乃まそら",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/msrir512/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@msrir512",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "日乃まそら",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@msrir512",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@msrir512",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "日乃まそら",
+   "platform": "x",
+   "url": "https://x.com/msrir512",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@msrir512",
+   "foundAt": "2027-01-01T17:30:05+09:00"
+  },
+  {
+   "team": "日向奈央",
+   "platform": "x",
+   "url": "https://x.com/hinao_23ku",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E6%97%A5%E5%90%91%E5%A5%88%E5%A4%AE",
+   "foundAt": "2027-01-01T17:29:55+09:00"
+  },
+  {
+   "team": "日川茉伊子",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/hikawa_maiko/",
+   "sourceType": "site",
+   "sourceUrl": "https://www.showroom-live.com/jdol_2022_66",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "星名美怜",
+   "platform": "x",
+   "url": "https://x.com/mirei_hoshi7",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@hoshinano-su",
+   "foundAt": "2027-01-01T17:30:38+09:00"
+  },
+  {
+   "team": "月追う彼方",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tsukiou_kanata",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCZfDde_4FKO-Ucv9j2YMMkw",
+   "foundAt": "2027-01-01T17:29:48+09:00"
+  },
+  {
+   "team": "村田寛奈",
+   "platform": "x",
+   "url": "https://x.com/lespros_hirona",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC9Xvkrvbt9J6iAKNmjeOVtQ",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "松井珠理奈",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/jurinamatsui3/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@housejurinamatsui2785",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "松井珠理奈",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@matsui.jurina.offical",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@housejurinamatsui2785",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "松永天馬",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/temmaclub/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@temmaclub",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "松永天馬",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@urbangarde",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@temmaclub",
+   "foundAt": "2027-01-01T17:29:52+09:00"
+  },
+  {
+   "team": "桜木美緒",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/_iammio__/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E6%A1%9C%E6%9C%A8%E7%BE%8E%E7%B7%92-k2k",
+   "foundAt": "2027-01-01T17:30:20+09:00"
+  },
+  {
+   "team": "桜木美緒",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hokkegasuki",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E6%A1%9C%E6%9C%A8%E7%BE%8E%E7%B7%92-k2k",
+   "foundAt": "2027-01-01T17:30:20+09:00"
+  },
+  {
+   "team": "桜花こりす",
+   "platform": "x",
+   "url": "https://x.com/sb_korisu",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCePKjnMwdcJfoMUKXZQWLAg",
+   "foundAt": "2027-01-01T17:30:20+09:00"
+  },
+  {
+   "team": "桜音みゆぃ♪",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ounemiyui/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@MIYUiworld",
+   "foundAt": "2027-01-01T17:30:10+09:00"
+  },
+  {
+   "team": "椿あやね",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ayane_amberrain",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/ayanetty",
+   "foundAt": "2027-01-01T17:30:32+09:00"
+  },
+  {
+   "team": "気まぐれモンスター",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kimaguremonster",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCEvNJIA6OprEEwcvuy4TBcA",
+   "foundAt": "2027-01-01T17:29:43+09:00"
+  },
+  {
+   "team": "永久のLovin'Struck（とこらび）",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tocolovi_official/",
+   "sourceType": "site",
+   "sourceUrl": "https://tocolovi.com/",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "永久のLovin'Struck（とこらび）",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tocolovi_official",
+   "sourceType": "site",
+   "sourceUrl": "https://tocolovi.com/",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "永久のLovin'Struck（とこらび）",
+   "platform": "x",
+   "url": "https://x.com/LovinStruck",
+   "sourceType": "site",
+   "sourceUrl": "https://tocolovi.com/",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "永久のLovin'Struck（とこらび）",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCQB6G56qoIMhhBOPSD4l7bA",
+   "sourceType": "site",
+   "sourceUrl": "https://tocolovi.com/",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "永遠のセツナ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@zin1207",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E3%82%B8%E3%83%B3%E3%83%99%E3%82%A4-l4d",
+   "foundAt": "2027-01-01T17:28:27+09:00"
+  },
+  {
+   "team": "清麗使命女子",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/seirei_shimei/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCxOPNNBAIEoU6wYgJjpbTWQ",
+   "foundAt": "2027-01-01T17:29:38+09:00"
+  },
+  {
+   "team": "清麗使命女子",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@211idol",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCxOPNNBAIEoU6wYgJjpbTWQ",
+   "foundAt": "2027-01-01T17:29:38+09:00"
+  },
+  {
+   "team": "燦楽景",
+   "platform": "x",
+   "url": "https://x.com/sunkakke_info",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E7%87%A6%E6%A5%BD%E6%99%AF",
+   "foundAt": "2027-01-01T17:29:56+09:00"
+  },
+  {
+   "team": "特撮Boyz",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/tokusatsuboyz/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCaIDzAJTzFh3_5bLvIrD9wg",
+   "foundAt": "2027-01-01T17:30:09+09:00"
+  },
+  {
+   "team": "甘酸っぱいリズム",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/amarizuofficial/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC4MmFSeuKtClyuERdau1LTA",
+   "foundAt": "2027-01-01T17:28:53+09:00"
+  },
+  {
+   "team": "田中れいな",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/user/LoVendorChannel",
+   "sourceType": "site",
+   "sourceUrl": "https://tanaka-reina.com/",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "由良ゆら",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yura_yura0004",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yurayura_yuraa",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "畑美紗起",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/miiicha_0327/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@HataMisaki",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "畑美紗起",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hata_misaki",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@HataMisaki",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "畑美紗起",
+   "platform": "x",
+   "url": "https://x.com/misaki_hata",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@HataMisaki",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "白瀬乃愛(政田桃子)",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/noa_shirase/",
+   "sourceType": "site",
+   "sourceUrl": "https://noa-shirase.cho-miryo.jp/",
+   "foundAt": "2027-01-01T17:30:58+09:00"
+  },
+  {
+   "team": "白瀬乃愛(政田桃子)",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@noa.shirase",
+   "sourceType": "site",
+   "sourceUrl": "https://noa-shirase.cho-miryo.jp/",
+   "foundAt": "2027-01-01T17:30:58+09:00"
+  },
+  {
+   "team": "石塚朱莉",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@macha_cookie_girl",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UClsf_9w7-aC0hYyGCoCSv0Q",
+   "foundAt": "2027-01-01T17:30:26+09:00"
+  },
+  {
+   "team": "石川夏海",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/iskw_ntm/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@iskw_ntm",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "石川夏海",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@natsumikn_kn",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@iskw_ntm",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "石川彩楓",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/ayaka_ishikawa72/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC4ZjXe_AUPF_e_GCA7OSzxQ",
+   "foundAt": "2027-01-01T17:30:58+09:00"
+  },
+  {
+   "team": "空想と妄想とキミの恋した世界。",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/info_theworldxxi/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@kmkk_sekai",
+   "foundAt": "2027-01-01T17:29:30+09:00"
+  },
+  {
+   "team": "篠原望",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/nozomi_920/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/nozomi0920",
+   "foundAt": "2027-01-01T17:30:32+09:00"
+  },
+  {
+   "team": "篠原望",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nozomi_920",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/nozomi0920",
+   "foundAt": "2027-01-01T17:30:32+09:00"
+  },
+  {
+   "team": "篠崎彩奈",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ayana_0108",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ayana.shinozaki.official",
+   "foundAt": "2027-01-01T17:29:54+09:00"
+  },
+  {
+   "team": "篠崎彩奈",
+   "platform": "x",
+   "url": "https://x.com/ayana18_48",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@ayana.shinozaki.official",
+   "foundAt": "2027-01-01T17:29:54+09:00"
+  },
+  {
+   "team": "紫桜倖那",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@siou0103",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@siou0103",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "終音☆眠",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/iveive._.cat/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E7%B5%82%E9%9F%B3%E7%9C%A0owarinemin",
+   "foundAt": "2027-01-01T17:29:50+09:00"
+  },
+  {
+   "team": "絵恋ちゃん",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/aiueren125/",
+   "sourceType": "site",
+   "sourceUrl": "https://eren.sorashi.com/",
+   "foundAt": "2027-01-01T17:29:24+09:00"
+  },
+  {
+   "team": "美広まりな",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/user/mihiromarinachannel",
+   "sourceType": "site",
+   "sourceUrl": "https://mari2yan.wixsite.com/tika5f/",
+   "foundAt": "2027-01-01T17:30:57+09:00"
+  },
+  {
+   "team": "羽生ゆか",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/lyl_band/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yukahanyu",
+   "foundAt": "2027-01-01T17:30:21+09:00"
+  },
+  {
+   "team": "花咲花奈",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@Sakura-ent",
+   "sourceType": "site",
+   "sourceUrl": "https://sakura-ent.com/talent/hanasaki-kana/",
+   "foundAt": "2027-01-01T17:30:55+09:00"
+  },
+  {
+   "team": "茜紬うた",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/gdl_ent/",
+   "sourceType": "site",
+   "sourceUrl": "https://gdl-entertainment.tokyo/",
+   "foundAt": "2027-01-01T17:30:22+09:00"
+  },
+  {
+   "team": "藍色アステリズム",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/kana._.hosoya/",
+   "sourceType": "hub",
+   "sourceUrl": "https://lit.link/aias0603",
+   "foundAt": "2027-01-01T17:30:28+09:00"
+  },
+  {
+   "team": "虜なるプレリュード",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@toriko_staff",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@Toripre",
+   "foundAt": "2027-01-01T17:29:11+09:00"
+  },
+  {
+   "team": "西村歩乃果",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/honoka.n28/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@honotube",
+   "foundAt": "2027-01-01T17:30:26+09:00"
+  },
+  {
+   "team": "西村歩乃果",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@honnchan",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@honotube",
+   "foundAt": "2027-01-01T17:30:26+09:00"
+  },
+  {
+   "team": "西門志織",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/xyz__shiori/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@xyz__shiori",
+   "foundAt": "2027-01-01T17:29:57+09:00"
+  },
+  {
+   "team": "西門志織",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@xyz__shiori",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@xyz__shiori",
+   "foundAt": "2027-01-01T17:29:57+09:00"
+  },
+  {
+   "team": "西門志織",
+   "platform": "x",
+   "url": "https://x.com/xyz__shiori",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@xyz__shiori",
+   "foundAt": "2027-01-01T17:29:57+09:00"
+  },
+  {
+   "team": "親不孝Dolls",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@oyafukodolls",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@oyafuko-Dolls",
+   "foundAt": "2027-01-01T17:28:45+09:00"
+  },
+  {
+   "team": "透明な栞",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@toumei_shiori",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC01r0CyVcFG3s_LIdl1fACg",
+   "foundAt": "2027-01-01T17:29:23+09:00"
+  },
+  {
+   "team": "逢沢みゆ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@miyu_aizawa",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@miyumiyuchan-3",
+   "foundAt": "2027-01-01T17:30:52+09:00"
+  },
+  {
+   "team": "遊幻",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/yugen_interface1/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCJ72TycnBMmXmjx7G8aR-ew",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "遊幻",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@yugen_interface2",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCJ72TycnBMmXmjx7G8aR-ew",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "遊幻",
+   "platform": "x",
+   "url": "https://x.com/yugen_interface",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCJ72TycnBMmXmjx7G8aR-ew",
+   "foundAt": "2027-01-01T17:29:46+09:00"
+  },
+  {
+   "team": "遊飛ノドカ",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/nodocompany/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC5z4-tE-HEwAo0wHwCNIb8g",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "遊飛ノドカ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@nodocompany",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC5z4-tE-HEwAo0wHwCNIb8g",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "遊飛ノドカ",
+   "platform": "x",
+   "url": "https://x.com/nodocompany",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC5z4-tE-HEwAo0wHwCNIb8g",
+   "foundAt": "2027-01-01T17:30:08+09:00"
+  },
+  {
+   "team": "鈴木あんず",
+   "platform": "x",
+   "url": "https://x.com/anzu15_225",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@AnzuSuzuki_enogu",
+   "foundAt": "2027-01-01T17:29:55+09:00"
+  },
+  {
+   "team": "鈴木萌花",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/moeka_suzuki_/",
+   "sourceType": "site",
+   "sourceUrl": "https://www.stardust.co.jp/talent/starplanet/suzukimoeka/",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "鈴木萌花",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@STARDUSTpro_Inc",
+   "sourceType": "site",
+   "sourceUrl": "https://www.stardust.co.jp/talent/starplanet/suzukimoeka/",
+   "foundAt": "2027-01-01T17:30:51+09:00"
+  },
+  {
+   "team": "電脳ヒメカ",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@dennou_himeca",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCffsGKk5ce3N8XBcmDX53xg",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "青春のフロンティア",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/funnyepoch/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@FRONTIERofYOUTHofficial",
+   "foundAt": "2027-01-01T17:29:00+09:00"
+  },
+  {
+   "team": "鮮血A子ちゃん",
+   "platform": "x",
+   "url": "https://x.com/senketsu37564",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@%E9%AE%AE%E8%A1%80A%E5%AD%90%E3%81%A1%E3%82%83%E3%82%93",
+   "foundAt": "2027-01-01T17:30:21+09:00"
+  },
+  {
+   "team": "鹿目凛（ぺろりん先生）",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/kaname_rin/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC7S0hgqh_7uZadf_shmOruQ",
+   "foundAt": "2027-01-01T17:30:56+09:00"
+  },
+  {
+   "team": "鹿目凛（ぺろりん先生）",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@perorin0921",
+   "sourceType": "site",
+   "sourceUrl": "https://suki-perolist.com/profiles",
+   "foundAt": "2027-01-01T17:30:57+09:00"
+  },
+  {
+   "team": "나니와단시 (なにわ男子)",
+   "platform": "x",
+   "url": "https://x.com/728_Storm",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCDtVdj7sm41Ysg3XSiSUH3w",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "스트레이 키즈",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@jypestraykids",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC9rMiEjNaCSsebs31MRDCRA",
+   "foundAt": "2027-01-01T17:28:46+09:00"
+  },
+  {
+   "team": "아이브",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@ive.official",
+   "sourceType": "site",
+   "sourceUrl": "https://ive-official.com/",
+   "foundAt": "2027-01-01T17:28:46+09:00"
+  },
+  {
+   "team": "제로베이스원",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@zb1_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCSAp0Yl9S0Zq5uDqE6im_XQ",
+   "foundAt": "2027-01-01T17:28:47+09:00"
+  },
+  {
+   "team": "창민 (동방신기)",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@tvxq_official",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC6dXhxQtzjlEGauwEGtLuSw",
+   "foundAt": "2027-01-01T17:28:47+09:00"
+  },
+  {
+   "team": "창민 (동방신기)",
+   "platform": "x",
+   "url": "https://x.com/TVXQ",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UC6dXhxQtzjlEGauwEGtLuSw",
+   "foundAt": "2027-01-01T17:28:47+09:00"
+  },
+  {
+   "team": "히나타자카46 (日向坂46)",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/hinatazaka46/",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCR0V48DJyWbwEAdxLL5FjxA",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "히나타자카46 (日向坂46)",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hinatazakanews",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCR0V48DJyWbwEAdxLL5FjxA",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "히나타자카46 (日向坂46)",
+   "platform": "x",
+   "url": "https://x.com/hinatazaka46",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/channel/UCR0V48DJyWbwEAdxLL5FjxA",
+   "foundAt": "2027-01-01T17:28:18+09:00"
+  },
+  {
+   "team": "＋tic color",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/hoshina_miku/",
+   "sourceType": "site",
+   "sourceUrl": "https://plusticcolorofficial.wixsite.com/plusticcolor",
+   "foundAt": "2027-01-01T17:30:59+09:00"
+  },
+  {
+   "team": "＋tic color",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@hoshina_miku",
+   "sourceType": "site",
+   "sourceUrl": "https://plusticcolorofficial.wixsite.com/plusticcolor",
+   "foundAt": "2027-01-01T17:30:59+09:00"
+  },
+  {
+   "team": "Ｏ₂",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@idol.o2",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@OfficialO2-0429",
+   "foundAt": "2027-01-01T17:28:45+09:00"
+  }
+ ],
+ "conflicts": [
+  {
+   "team": "僕と契約して狂依存してよ…",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@e.9.f.h.s",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "僕と契約してライヴ信者になってよ。",
+   "sourceType": "site",
+   "sourceUrl": "https://bearclaw-punk.com/artists/bokuizon"
+  },
+  {
+   "team": "I'mew（あいみゅう）",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@kimikara_official",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "kimikara（きみから)",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@wicky.records6025"
+  },
+  {
+   "team": "LΛMBDA",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/gbb_info/",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "Girls be bad",
+   "sourceType": "site",
+   "sourceUrl": "https://lambda.scrambles.jp"
+  },
+  {
+   "team": "TJP",
+   "platform": "x",
+   "url": "https://x.com/ToneJewelStaff",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "TJ(トーンジュエル)",
+   "sourceType": "site",
+   "sourceUrl": "https://www.tjproject.tokyo/"
+  },
+  {
+   "team": "フマル",
+   "platform": "x",
+   "url": "https://x.com/astral_info_",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "Ⱥstral",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@fumaric_acid"
+  },
+  {
+   "team": "由良ゆら",
+   "platform": "x",
+   "url": "https://x.com/yoyoyo01f",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "#よーよーよー",
+   "sourceType": "youtube",
+   "sourceUrl": "https://www.youtube.com/@yurayura_yuraa"
+  },
+  {
+   "team": "もふる×クロス大阪",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/mofrucross/",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "もふる×クロス",
+   "sourceType": "site",
+   "sourceUrl": "https://mofrucross.com/"
+  },
+  {
+   "team": "もふる×クロス大阪",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/@mofrucrossofficial",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "もふる×クロス",
+   "sourceType": "site",
+   "sourceUrl": "https://mofrucross.com/"
+  },
+  {
+   "team": "もふる×クロス大阪",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@mof_cro",
+   "reason": "already_used_by_other_team",
+   "otherTeam": "もふる×クロス",
+   "sourceType": "site",
+   "sourceUrl": "https://mofrucross.com/"
+  },
+  {
+   "team": "WayV",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@official_nct",
+    "https://www.tiktok.com/@official_wayv"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "電脳ヒメカ",
+   "platform": "x",
+   "urls": [
+    "https://x.com/dennou_aoi",
+    "https://x.com/dennou_gaku",
+    "https://x.com/dennou_himeca",
+    "https://x.com/dennou_meno",
+    "https://x.com/dennou_naochi",
+    "https://x.com/dennou_urara"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "電脳ヒメカ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/dennou_aoi/",
+    "https://www.instagram.com/dennou_hime/",
+    "https://www.instagram.com/dennou_himeca/",
+    "https://www.instagram.com/dennou_meno/",
+    "https://www.instagram.com/drum_urara/",
+    "https://www.instagram.com/gakuun0324/",
+    "https://www.instagram.com/naoyn9215/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "나니와단시 (なにわ男子)",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/naniwadansh/",
+    "https://www.instagram.com/naniwadanshi728official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "나니와단시 (なにわ男子)",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@naniwadanshi_",
+    "https://www.tiktok.com/@naniwadanshi_storm"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "叶望立夏",
+   "platform": "x",
+   "urls": [
+    "https://x.com/kanonricca",
+    "https://x.com/ricca0702"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "叶望立夏",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/kanonricca/",
+    "https://www.instagram.com/ricca0702/",
+    "https://www.instagram.com/riccadears/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "僕と契約して狂依存してよ…",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/emo_minayui/",
+    "https://www.instagram.com/futsukayoikamo/",
+    "https://www.instagram.com/noapipien/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "More Sisters",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/moresisofficial/",
+    "https://www.instagram.com/yunanan919/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "More Sisters",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@moresisofficial",
+    "https://www.tiktok.com/@tiktok_yunanan"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "神薙-時うさぎ-",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@mktooo825",
+    "https://www.tiktok.com/@naru_00cha",
+    "https://www.tiktok.com/@rui_tokiusagi",
+    "https://www.tiktok.com/@tokiusa_azusa",
+    "https://www.tiktok.com/@yumina_0221"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Lollipop♡CHU",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@loll",
+    "https://www.tiktok.com/@lollipop__",
+    "https://www.tiktok.com/@lollipop__chu",
+    "https://www.tiktok.com/@runchan227"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "UtaGe!",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/aka._.papi/",
+    "https://www.instagram.com/ibuki_xxll/",
+    "https://www.instagram.com/miyuu._.211/",
+    "https://www.instagram.com/utage_kotoh/",
+    "https://www.instagram.com/utage_kotoha/",
+    "https://www.instagram.com/utage_uruna/",
+    "https://www.instagram.com/yui_sakino/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "イエスハッピー！",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/kokoro_yeshappy/",
+    "https://www.instagram.com/yeshappy_sayaka/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Blueberry Girls",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/blg_h/",
+    "https://www.instagram.com/blg_haru/",
+    "https://www.instagram.com/blg_nagomi/",
+    "https://www.instagram.com/blg_saku/",
+    "https://www.instagram.com/stg_ami/",
+    "https://www.instagram.com/stg_saaya/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "QunQun",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/aika_qun0809/",
+    "https://www.instagram.com/arisa_qun1026/",
+    "https://www.instagram.com/hinata_qun0/",
+    "https://www.instagram.com/hinata_qun0630/",
+    "https://www.instagram.com/mana_qun0227/",
+    "https://www.instagram.com/qunqun.offi/",
+    "https://www.instagram.com/qunqun.official/",
+    "https://www.instagram.com/runa_qun0624/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "QunQun",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aika_qun0809",
+    "https://www.tiktok.com/@arisa_qun1026",
+    "https://www.tiktok.com/@hinata_qun0630",
+    "https://www.tiktok.com/@mana_qun0227",
+    "https://www.tiktok.com/@qunqun_official",
+    "https://www.tiktok.com/@runa_qun0624"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "may in film",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@amnetrito",
+    "https://www.tiktok.com/@makaroni_paku",
+    "https://www.tiktok.com/@makaroni_pakupaku",
+    "https://www.tiktok.com/@minatoiori",
+    "https://www.tiktok.com/@noahnyandayo"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "二丁目の魁カミングアウト",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/mikity_honm/",
+    "https://www.instagram.com/mikity_honmono/",
+    "https://www.instagram.com/peinyamunyamu/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "EXO-KASE (카이·세훈)",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@weareone.exo_",
+    "https://www.tiktok.com/@weareone.exo_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "KISS OF LIFE",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@kissoflife_of",
+    "https://www.tiktok.com/@kissoflife_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "방탄소년단",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@bts_official_",
+    "https://www.tiktok.com/@bts_official_bighit"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "태용 (NCT)",
+   "platform": "x",
+   "urls": [
+    "https://x.com/NCT_OFFICIAL_JP",
+    "https://x.com/NCTsmtown",
+    "https://x.com/NCTsmtown_127"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "chuLa",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@chula_officia",
+    "https://www.tiktok.com/@chula_official_"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Cent Heaven",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/airi___ch/",
+    "https://www.instagram.com/azu__ch/",
+    "https://www.instagram.com/itoooosiiii/",
+    "https://www.instagram.com/na7___15/",
+    "https://www.instagram.com/saya_hoshina/",
+    "https://www.instagram.com/yume___ch/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Cent Heaven",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@airi______ch",
+    "https://www.tiktok.com/@cent_heaven",
+    "https://www.tiktok.com/@gahaha_hahah",
+    "https://www.tiktok.com/@itoooosiiii",
+    "https://www.tiktok.com/@nana_____ch",
+    "https://www.tiktok.com/@sayachan_86",
+    "https://www.tiktok.com/@yume___ch"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "LOVE CHANT",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/love_chant.official/",
+    "https://www.instagram.com/love_chant/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "LOVE CHANT",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@lovechant.off",
+    "https://www.tiktok.com/@lovechant.official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "RAViDAVi",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/0119._.kaho/",
+    "https://www.instagram.com/_angel_i8/",
+    "https://www.instagram.com/fnfn_0413/",
+    "https://www.instagram.com/kawaii._.riku/",
+    "https://www.instagram.com/meiaburaage/",
+    "https://www.instagram.com/namaenemuu/",
+    "https://www.instagram.com/rea_ravidavi/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "#PANnana-パンダの指は実は7本ある。-",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/haruka_pannana/",
+    "https://www.instagram.com/nana_pannana/",
+    "https://www.instagram.com/pannana_ao/",
+    "https://www.instagram.com/riko_pannana/",
+    "https://www.instagram.com/yuuka_pannana/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "フルコース",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@fullco_cocoro",
+    "https://www.tiktok.com/@fullco_cona",
+    "https://www.tiktok.com/@fullco_haruka",
+    "https://www.tiktok.com/@fullco_maki",
+    "https://www.tiktok.com/@fullco_mihane",
+    "https://www.tiktok.com/@fullco_nanami",
+    "https://www.tiktok.com/@fullco_rimika",
+    "https://www.tiktok.com/@fullcourse_idol"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "あいすなっつ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@mashu0o0",
+    "https://www.tiktok.com/@mint_icenuts",
+    "https://www.tiktok.com/@ramune_icenuts_",
+    "https://www.tiktok.com/@yumepi_icenuts"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ブルーなままで",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/aono_tanu/",
+    "https://www.instagram.com/haruna_stay/",
+    "https://www.instagram.com/haruna_stayblue/",
+    "https://www.instagram.com/himari_mecho/",
+    "https://www.instagram.com/khnt_yuri/",
+    "https://www.instagram.com/mei_u._.u3/",
+    "https://www.instagram.com/saki_stayblue/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ブルーなままで",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@stayblue_offi",
+    "https://www.tiktok.com/@stayblue_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "KAIJU ON THE STAGE",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@iam_musasi",
+    "https://www.tiktok.com/@kaiju_miku",
+    "https://www.tiktok.com/@kaiju_taodayo",
+    "https://www.tiktok.com/@meru_kaiju",
+    "https://www.tiktok.com/@nagisakarin_",
+    "https://www.tiktok.com/@nasan115chan",
+    "https://www.tiktok.com/@yuzuha_shizuku"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "YUM!-TUK!",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/haruse_yumi/",
+    "https://www.instagram.com/haruse_yumituki/",
+    "https://www.instagram.com/maho_yumituki/",
+    "https://www.instagram.com/marika_yumi/",
+    "https://www.instagram.com/marika_yumituki/",
+    "https://www.instagram.com/michi_yumit/",
+    "https://www.instagram.com/michi_yumituki/",
+    "https://www.instagram.com/miori_yumituki/",
+    "https://www.instagram.com/ririka_yumituki/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ギガLOVEアップビート",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aiko_komure",
+    "https://www.tiktok.com/@ayame_machida",
+    "https://www.tiktok.com/@gigalove_upbe",
+    "https://www.tiktok.com/@gigalove_upbeat",
+    "https://www.tiktok.com/@koto_hoshi",
+    "https://www.tiktok.com/@nanaha_mizuno",
+    "https://www.tiktok.com/@yua___saito"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "シンダーエラ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_mi_mei_mei/",
+    "https://www.instagram.com/_millena_rio/",
+    "https://www.instagram.com/mi_ane_/",
+    "https://www.instagram.com/mitsucco.jp/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "シンダーエラ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@_mi_mei_mei",
+    "https://www.tiktok.com/@_millena_rio",
+    "https://www.tiktok.com/@mi_ane_",
+    "https://www.tiktok.com/@mitsucco_chan"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "水槽とクレマチス",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/melt__away_/",
+    "https://www.instagram.com/norimaika/",
+    "https://www.instagram.com/suwaru_u/",
+    "https://www.instagram.com/zar_usoba/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "水槽とクレマチス",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@melt__away_",
+    "https://www.tiktok.com/@suwaru_u"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "GrrrDoll",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/harmilia_official_idol/",
+    "https://www.instagram.com/hono_grrrdoll/",
+    "https://www.instagram.com/miki_grrrdoll/",
+    "https://www.instagram.com/ran_grrrdoll/",
+    "https://www.instagram.com/ria_grrrdoll/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "セカイシティ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/heysharichan/",
+    "https://www.instagram.com/kobaya_city/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "亜利美里",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@arimisato",
+    "https://www.tiktok.com/@arimizuki"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "透明な栞",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/idol_base_official/",
+    "https://www.instagram.com/toumei_shiori/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Baby DONT Cry",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/babydontcry.offcl/",
+    "https://www.instagram.com/babydontcry/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Baby DONT Cry",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@babydontcry.o",
+    "https://www.tiktok.com/@babydontcry.official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ノベルノア",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@no",
+    "https://www.tiktok.com/@novelnoah1"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "&CUTE",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@andcute_ido",
+    "https://www.tiktok.com/@andcute_idol"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "SUNNY PARADE",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@328_alice",
+    "https://www.tiktok.com/@328_anri_",
+    "https://www.tiktok.com/@328_neo",
+    "https://www.tiktok.com/@328_sena",
+    "https://www.tiktok.com/@328_zion",
+    "https://www.tiktok.com/@328sunny_parade",
+    "https://www.tiktok.com/@hoshikawa_mei",
+    "https://www.tiktok.com/@kouhai_jpn7",
+    "https://www.tiktok.com/@tenda_mone"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "fishbowl",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_zahrachahi/",
+    "https://www.instagram.com/_zahrachahiyoni/",
+    "https://www.instagram.com/fishbowl_sh/",
+    "https://www.instagram.com/fishbowl_shizuoka/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "オトメルキュール",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/airi_nishimiya/",
+    "https://www.instagram.com/cocoro_miyase/",
+    "https://www.instagram.com/shirosakihimari/",
+    "https://www.instagram.com/trki_mra/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "LOVE IT'S",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/harmilia_official_idol/",
+    "https://www.instagram.com/loveits_official_idol/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "LOVE IT'S",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@loveits_mn",
+    "https://www.tiktok.com/@loveits_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "せいちゅん-SayTune",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_mphlz7/",
+    "https://www.instagram.com/ebiayu.0125/",
+    "https://www.instagram.com/https._.mayu/",
+    "https://www.instagram.com/kobori_.riiko/",
+    "https://www.instagram.com/renon_dayo/",
+    "https://www.instagram.com/s_aiko.09/",
+    "https://www.instagram.com/seifuku_idol_project/",
+    "https://www.instagram.com/soma._.songs98/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "せいちゅん-SayTune",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@ayan_eia826",
+    "https://www.tiktok.com/@seifuku_idol_project"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "アイアイタイガー",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aiaitiger",
+    "https://www.tiktok.com/@chiyochiyo030",
+    "https://www.tiktok.com/@chiyochiyo0303",
+    "https://www.tiktok.com/@hisachun43",
+    "https://www.tiktok.com/@miki_k_0601",
+    "https://www.tiktok.com/@naaaaana_i",
+    "https://www.tiktok.com/@odaichika"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Re:♡【りらいく】",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aykchan18",
+    "https://www.tiktok.com/@miran_0127",
+    "https://www.tiktok.com/@relike_ami",
+    "https://www.tiktok.com/@relike_hina",
+    "https://www.tiktok.com/@relike_rena",
+    "https://www.tiktok.com/@rerike_honami"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ウマシカて",
+   "platform": "x",
+   "urls": [
+    "https://x.com/Umashikate____",
+    "https://x.com/umashikate____"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ウマシカて",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/umashika_t/",
+    "https://www.instagram.com/umashika_te/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ウマシカて",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@umashikate_of",
+    "https://www.tiktok.com/@umashikate_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Risky Melody",
+   "platform": "x",
+   "urls": [
+    "https://x.com/SETiLIVEHALL",
+    "https://x.com/_Risky_Melody_"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Risky Melody",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/bookand_macao/",
+    "https://www.instagram.com/theafterm/",
+    "https://www.instagram.com/thestreetra/",
+    "https://www.instagram.com/thestreetratchada/",
+    "https://www.instagram.com/windtopfest/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ソロ♨️るる",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/lulu_tatari_/",
+    "https://www.instagram.com/mikakoponn/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "月追う彼方",
+   "platform": "x",
+   "urls": [
+    "https://x.com/FENNEL_STUDIO",
+    "https://x.com/tsukiou_kanata"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "月追う彼方",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_edosota_/",
+    "https://www.instagram.com/miyukuroki/",
+    "https://www.instagram.com/patu_rate/",
+    "https://www.instagram.com/tsukiou_kan/",
+    "https://www.instagram.com/tsukiou_kanata_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "寺嶋由芙",
+   "platform": "x",
+   "urls": [
+    "https://x.com/terashima_yufu",
+    "https://x.com/yufu_0708"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ELVA",
+   "platform": "x",
+   "urls": [
+    "https://x.com/ELVA_STAFF",
+    "https://x.com/elva_staff"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Melo＊Traum",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/kagura_melotra/",
+    "https://www.instagram.com/melotraum_info/",
+    "https://www.instagram.com/sena_melotra/",
+    "https://www.instagram.com/tsumo_melotra/",
+    "https://www.instagram.com/yuhwa_melotra/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "終音☆眠",
+   "platform": "x",
+   "urls": [
+    "https://x.com/minmin_cat_8",
+    "https://x.com/owarinemin_info"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "キュン!?恋堕ちキューピッド",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@qpid_akari",
+    "https://www.tiktok.com/@qpid_chitose",
+    "https://www.tiktok.com/@qpid_info",
+    "https://www.tiktok.com/@qpid_ito",
+    "https://www.tiktok.com/@qpid_moko",
+    "https://www.tiktok.com/@qpid_pipi",
+    "https://www.tiktok.com/@qpid_rinon",
+    "https://www.tiktok.com/@qpid_yuria",
+    "https://www.tiktok.com/@qpid_yuu"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "SUZUNE",
+   "platform": "x",
+   "urls": [
+    "https://x.com/suzune_dayo",
+    "https://x.com/suzune_staff"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "松永天馬",
+   "platform": "x",
+   "urls": [
+    "https://x.com/urbangarde",
+    "https://x.com/urbangardestaff"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "君色パティシエ",
+   "platform": "x",
+   "urls": [
+    "https://x.com/kmpt_hiryu",
+    "https://x.com/kmpt_kou",
+    "https://x.com/kmpt_official",
+    "https://x.com/kmpt_rinto",
+    "https://x.com/kmpt_sora",
+    "https://x.com/kmpt_yudai"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "君色パティシエ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/kmpt_hiryu/",
+    "https://www.instagram.com/kmpt_kou/",
+    "https://www.instagram.com/kmpt_official/",
+    "https://www.instagram.com/kmpt_rinto/",
+    "https://www.instagram.com/kmpt_sora/",
+    "https://www.instagram.com/kmpt_yudai/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "篠崎彩奈",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/ayana.s_off/",
+    "https://www.instagram.com/ayana.s_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "OCTPATH",
+   "platform": "x",
+   "urls": [
+    "https://x.com/OCTPATHofficial",
+    "https://x.com/octpathofficial"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "OCTPATH",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/octpath_off/",
+    "https://www.instagram.com/octpath_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "えのぐ",
+   "platform": "x",
+   "urls": [
+    "https://x.com/anzu15_225",
+    "https://x.com/erimakitamaki",
+    "https://x.com/hinao_23ku",
+    "https://x.com/rbc_geino"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "IXXI",
+   "platform": "x",
+   "urls": [
+    "https://x.com/aoi_kurashige",
+    "https://x.com/hblgii3"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "IXXI",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/aoi_kurashi/",
+    "https://www.instagram.com/aoi_kurashige/",
+    "https://www.instagram.com/harukawa_ri/",
+    "https://www.instagram.com/harukawa_rin/",
+    "https://www.instagram.com/hblgii3/",
+    "https://www.instagram.com/ixxi_girlst/",
+    "https://www.instagram.com/ixxi_girlsteam/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "IXXI",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aoi_kurashige",
+    "https://www.tiktok.com/@aoi_kurashige21",
+    "https://www.tiktok.com/@hblgii3",
+    "https://www.tiktok.com/@ixxi_1030"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "燦楽景",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/sunkakke_of/",
+    "https://www.instagram.com/sunkakke_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "燦楽景",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@sunkakke_offi",
+    "https://www.tiktok.com/@sunkakke_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "永久のLovin'Struck",
+   "platform": "x",
+   "urls": [
+    "https://x.com/LovinStruck",
+    "https://x.com/haruki_tocolovi",
+    "https://x.com/keitan_tocolovi",
+    "https://x.com/riku_tocolovi"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "戦国抵抗軍",
+   "platform": "x",
+   "urls": [
+    "https://x.com/SENRESIOFFICIAL",
+    "https://x.com/SENRESI_MARCO",
+    "https://x.com/SENRESI_RUI",
+    "https://x.com/SENRESI_dora",
+    "https://x.com/SENRESI_kazu"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Lunatoi'l",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@luna",
+    "https://www.tiktok.com/@lunatoi_l"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ギルベビ",
+   "platform": "x",
+   "urls": [
+    "https://x.com/2yq30_",
+    "https://x.com/M_xzy_",
+    "https://x.com/litora0",
+    "https://x.com/sui0sushi",
+    "https://x.com/uuu_uru3"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Misty Syrena",
+   "platform": "x",
+   "urls": [
+    "https://x.com/MistySyrena",
+    "https://x.com/aya_MistyS",
+    "https://x.com/erina_MistyS",
+    "https://x.com/no",
+    "https://x.com/non_MistyS",
+    "https://x.com/nukumori_MistyS",
+    "https://x.com/rin_MistyS",
+    "https://x.com/yuka_MistyS"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "初音ミク",
+   "platform": "x",
+   "urls": [
+    "https://x.com/39ch_Official",
+    "https://x.com/avaraya_p",
+    "https://x.com/cfm_miku",
+    "https://x.com/tkm__1225"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "MILLION HEAVEN TOKYO",
+   "platform": "x",
+   "urls": [
+    "https://x.com/million__info",
+    "https://x.com/million_hina",
+    "https://x.com/million_meu",
+    "https://x.com/million_misuzu3",
+    "https://x.com/million_miyu",
+    "https://x.com/million_otoha",
+    "https://x.com/million_phakchi",
+    "https://x.com/million_ramu"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "NEVERLAND",
+   "platform": "x",
+   "urls": [
+    "https://x.com/nvld_kai",
+    "https://x.com/nvld_kakki",
+    "https://x.com/nvld_nagi",
+    "https://x.com/nvld_official",
+    "https://x.com/nvld_officialIn",
+    "https://x.com/nvld_shiki"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "NEVERLAND",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_____kakki/",
+    "https://www.instagram.com/kai_08.08/",
+    "https://www.instagram.com/na_gi12_15/",
+    "https://www.instagram.com/never_la/",
+    "https://www.instagram.com/never_land0/",
+    "https://www.instagram.com/never_land0509/",
+    "https://www.instagram.com/shiki_0525_/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "NEVERLAND",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@_____kakki",
+    "https://www.tiktok.com/@kai_kun0808",
+    "https://www.tiktok.com/@nagi_nvld",
+    "https://www.tiktok.com/@neverland_0509",
+    "https://www.tiktok.com/@shiki_0525_"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "七罠",
+   "platform": "x",
+   "urls": [
+    "https://x.com/7wana_official",
+    "https://x.com/kai_7wana",
+    "https://x.com/maeda_7wana",
+    "https://x.com/shian_7wana",
+    "https://x.com/shin_7wana",
+    "https://x.com/shoma_7wana",
+    "https://x.com/sui_7wana",
+    "https://x.com/usagi_7wana"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "2xFE",
+   "platform": "x",
+   "urls": [
+    "https://x.com/2xFE_official",
+    "https://x.com/Hikari_2xFE",
+    "https://x.com/Rio_2xfe",
+    "https://x.com/Rui_2xfe"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "2xFE",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/1744_hikari/",
+    "https://www.instagram.com/2xfe_official/",
+    "https://www.instagram.com/pretty_meshiii/",
+    "https://www.instagram.com/rio_world628/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ラムネ商店街",
+   "platform": "x",
+   "urls": [
+    "https://x.com/info_DreamStar",
+    "https://x.com/info_ramuket"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "不思議BOYS",
+   "platform": "x",
+   "urls": [
+    "https://x.com/MatchaLatte_ReQ",
+    "https://x.com/Rinkai_Mosquito",
+    "https://x.com/chin_taku",
+    "https://x.com/chintakukhan",
+    "https://x.com/fushigiboys",
+    "https://x.com/ic_paruna0417",
+    "https://x.com/miiiino",
+    "https://x.com/taku_mitahachi"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "七海りお",
+   "platform": "x",
+   "urls": [
+    "https://x.com/7mm_io",
+    "https://x.com/StrelkaBelca",
+    "https://x.com/hetaren88",
+    "https://x.com/kooridori_HF",
+    "https://x.com/memento_vivi"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Slimy Morning",
+   "platform": "x",
+   "urls": [
+    "https://x.com/44JUN_drum",
+    "https://x.com/SlimyMorning",
+    "https://x.com/bass_energy",
+    "https://x.com/inu_kawa3"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Slimy Morning",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/hikaru_bass/",
+    "https://www.instagram.com/inu_kawaisu/",
+    "https://www.instagram.com/inu_kawaisugi33/",
+    "https://www.instagram.com/jun44_uwish/",
+    "https://www.instagram.com/junchanpe_/",
+    "https://www.instagram.com/slimymorning/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "LUMiRiSE",
+   "platform": "x",
+   "urls": [
+    "https://x.com/_LUMiRiSE",
+    "https://x.com/kinoora",
+    "https://x.com/lumirise_kotomi",
+    "https://x.com/lumirise_kurumi",
+    "https://x.com/lumirise_mizuki",
+    "https://x.com/lumirise_oto"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ARCANA PROJECT",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@arcana_projec",
+    "https://www.tiktok.com/@arcana_project"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Days,near LAND",
+   "platform": "x",
+   "urls": [
+    "https://x.com/GyeolKo",
+    "https://x.com/MAKO_1118",
+    "https://x.com/daysnearland",
+    "https://x.com/els_aki",
+    "https://x.com/hidekiDNL",
+    "https://x.com/tori_tori369"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "トラケミスト",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/trachemist_/",
+    "https://www.instagram.com/trachemist_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "diig",
+   "platform": "x",
+   "urls": [
+    "https://x.com/diig_misa",
+    "https://x.com/diig_nanoha",
+    "https://x.com/diig_official",
+    "https://x.com/diig_ruka",
+    "https://x.com/diig_sara",
+    "https://x.com/diig_shinochan"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "diig",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/diig_official/",
+    "https://www.instagram.com/emptyworldo/",
+    "https://www.instagram.com/emptyworldoldheaven2000/",
+    "https://www.instagram.com/kuwagatasara/",
+    "https://www.instagram.com/misa_chu__/",
+    "https://www.instagram.com/nanoha_nanosaa/",
+    "https://www.instagram.com/wdnxgyk/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "diig",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@diig_official",
+    "https://www.tiktok.com/@diig_ruka",
+    "https://www.tiktok.com/@diig_sara",
+    "https://www.tiktok.com/@emptyworldold",
+    "https://www.tiktok.com/@emptyworldoldheaven",
+    "https://www.tiktok.com/@misa__chu",
+    "https://www.tiktok.com/@nanoha_nano0515"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "RENGEKI",
+   "platform": "x",
+   "urls": [
+    "https://x.com/RENGEKI_Kazumi",
+    "https://x.com/RENGEKI_NIMO",
+    "https://x.com/RENGEKI_abechan",
+    "https://x.com/RENGEKIofficial",
+    "https://x.com/Ryo_drums0"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "RENGEKI",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/rengeki_abe/",
+    "https://www.instagram.com/rengeki_abechan/",
+    "https://www.instagram.com/rengeki_kazumi/",
+    "https://www.instagram.com/rengeki_nimo/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "由良ゆら",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/yurayura_yu/",
+    "https://www.instagram.com/yurayura_yuuura/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Zavage",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@haruto867",
+    "https://www.tiktok.com/@mirai___0312",
+    "https://www.tiktok.com/@shunji_desuyo",
+    "https://www.tiktok.com/@shunji_desuyo_",
+    "https://www.tiktok.com/@snc__28",
+    "https://www.tiktok.com/@taiga_nyank0",
+    "https://www.tiktok.com/@xx.shumero.xx",
+    "https://www.tiktok.com/@zavage65"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "AXXX1S",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/a.x.x.x.1.s_off/",
+    "https://www.instagram.com/a.x.x.x.1.s_official/",
+    "https://www.instagram.com/mikiddd77/",
+    "https://www.instagram.com/morokei0711/",
+    "https://www.instagram.com/no1_mizuki_/",
+    "https://www.instagram.com/okayuax1s/",
+    "https://www.instagram.com/snc__28/",
+    "https://www.instagram.com/tamumaru999/",
+    "https://www.instagram.com/tkmrhs/",
+    "https://www.instagram.com/u_chim_miyazuki/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "AXXX1S",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@mikiyann_",
+    "https://www.tiktok.com/@moromoro0711_",
+    "https://www.tiktok.com/@no1_mizuki_",
+    "https://www.tiktok.com/@okayu_47_",
+    "https://www.tiktok.com/@shintaro_axxx1s_",
+    "https://www.tiktok.com/@tamumaru999_",
+    "https://www.tiktok.com/@tkmrhs_",
+    "https://www.tiktok.com/@yuto_miyazuki_"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Snow Man",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@snowman_mentr",
+    "https://www.tiktok.com/@snowman_mentrecording_s"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Flower*Hour",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/01dol_wasab/",
+    "https://www.instagram.com/01dol_wasabi/",
+    "https://www.instagram.com/flowerhour0420/",
+    "https://www.instagram.com/iiidol3/",
+    "https://www.instagram.com/manymarinmany/",
+    "https://www.instagram.com/midolilovef/",
+    "https://www.instagram.com/midolilovefans/",
+    "https://www.instagram.com/sachinomiya/",
+    "https://www.instagram.com/sachinomiya_33/",
+    "https://www.instagram.com/sushi_purin/",
+    "https://www.instagram.com/sushi_purintai/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Flower*Hour",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@flowerhour042",
+    "https://www.tiktok.com/@flowerhour0420"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "IS:SUE",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/issue_is_co/",
+    "https://www.instagram.com/issue_is_coming/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Tuning Fill in",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@churuin_usamariru",
+    "https://www.tiktok.com/@churuin_yamadasyaka"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Whimey",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/irie_misaki_official/",
+    "https://www.instagram.com/kakieda_rino_official/",
+    "https://www.instagram.com/koharu.wakana_official/",
+    "https://www.instagram.com/liz_nyan0129/",
+    "https://www.instagram.com/miamia_1227/",
+    "https://www.instagram.com/rina_stardust_official/",
+    "https://www.instagram.com/saki_minami_official/",
+    "https://www.instagram.com/whimey_staff/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "idy",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/ryokariri3106/",
+    "https://www.instagram.com/yuzuki.0307.2014/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ステミレイツ",
+   "platform": "x",
+   "urls": [
+    "https://x.com/akira_stmlt",
+    "https://x.com/kanachi_stmlt",
+    "https://x.com/kirara_stmlt",
+    "https://x.com/mofchan_stmlt",
+    "https://x.com/sakitee_stmlt",
+    "https://x.com/stmltofficial"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "マイナーガール",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/amu_minor/",
+    "https://www.instagram.com/itsuki_minor/",
+    "https://www.instagram.com/minorgirl_info/",
+    "https://www.instagram.com/roa_minor/",
+    "https://www.instagram.com/yun_minor_/",
+    "https://www.instagram.com/yurino_minor/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "マイナーガール",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@amu_minor2",
+    "https://www.tiktok.com/@itsuki_minor",
+    "https://www.tiktok.com/@roa_minor",
+    "https://www.tiktok.com/@yun_minor",
+    "https://www.tiktok.com/@yurino_minor"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "東京花嫁",
+   "platform": "x",
+   "urls": [
+    "https://x.com/TKHY_Ayame",
+    "https://x.com/TKHY_Haruya",
+    "https://x.com/TKHY_MiO",
+    "https://x.com/TKHY_Ri",
+    "https://x.com/TKHY_Shin",
+    "https://x.com/TKHY_kamui",
+    "https://x.com/TKHY_killa",
+    "https://x.com/TOKYO_HANAYOME"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "桜木美緒",
+   "platform": "x",
+   "urls": [
+    "https://x.com/_iammio__",
+    "https://x.com/hokkegasuki_"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "純真アムレット",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/amai_ohime/",
+    "https://www.instagram.com/jsa_aika/",
+    "https://www.instagram.com/mirunyan5/",
+    "https://www.instagram.com/nemu6_ne6/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ホローホログラム",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@22miyamura2eet",
+    "https://www.tiktok.com/@hlhr_hiro",
+    "https://www.tiktok.com/@hlhr_neru",
+    "https://www.tiktok.com/@hlhr_sou",
+    "https://www.tiktok.com/@hlhr_ten",
+    "https://www.tiktok.com/@hlhr_umi",
+    "https://www.tiktok.com/@horo_info",
+    "https://www.tiktok.com/@momose_t_a_k_u",
+    "https://www.tiktok.com/@raaaaan_0",
+    "https://www.tiktok.com/@rr_mea_xx"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "20SI.",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/20si._official/",
+    "https://www.instagram.com/atsuya_20si/",
+    "https://www.instagram.com/ibuki0611/",
+    "https://www.instagram.com/m.itsuki0630/",
+    "https://www.instagram.com/souichiro_20si/",
+    "https://www.instagram.com/yuhi_20si/",
+    "https://www.instagram.com/yuto_20si/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Chou Chou Cream♡",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/band_ja_nai/",
+    "https://www.instagram.com/band_ja_naimon/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "NEWPOEM",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/417_634/",
+    "https://www.instagram.com/fu_i_uf/",
+    "https://www.instagram.com/kai_ri_gram/",
+    "https://www.instagram.com/kasai______/",
+    "https://www.instagram.com/newpoem_idol/",
+    "https://www.instagram.com/oha_hijirin/",
+    "https://www.instagram.com/rei_gohan_7/",
+    "https://www.instagram.com/ritojapan/",
+    "https://www.instagram.com/sena_dayo02/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "夏野香波",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/72kakakaka73/",
+    "https://www.instagram.com/menipara_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "石塚朱莉",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/akari_ishiz/",
+    "https://www.instagram.com/akari_ishizuka/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Hi-Fi GIRLs PROJECT osaka Morpho",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/08.zuna/",
+    "https://www.instagram.com/26_asuuuka/",
+    "https://www.instagram.com/harapeko_inari/",
+    "https://www.instagram.com/hisui___iroha/",
+    "https://www.instagram.com/kazama.aki/",
+    "https://www.instagram.com/kisara_17gi/",
+    "https://www.instagram.com/koa.0303/",
+    "https://www.instagram.com/noa_poifull/",
+    "https://www.instagram.com/rine_0108/",
+    "https://www.instagram.com/yua__1125/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Hi-Fi GIRLs PROJECT osaka",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/08.zuna/",
+    "https://www.instagram.com/26_asuuuka/",
+    "https://www.instagram.com/harapeko_inari/",
+    "https://www.instagram.com/hisui___iroha/",
+    "https://www.instagram.com/kazama.aki/",
+    "https://www.instagram.com/kisara_17gi/",
+    "https://www.instagram.com/koa.0303/",
+    "https://www.instagram.com/noa_poifull/",
+    "https://www.instagram.com/rine_0108/",
+    "https://www.instagram.com/yua__1125/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "るなっち☆ほし",
+   "platform": "x",
+   "urls": [
+    "https://x.com/runaction_hoshi",
+    "https://x.com/runap",
+    "https://x.com/runaporitan"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "小関舞",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/mai_ozeki.o/",
+    "https://www.instagram.com/mai_ozeki.official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "宮本佳林",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/karin_miyam/",
+    "https://www.instagram.com/karin_miyamoto.official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Hi-Fi GIRLs PROJECT osaka Poifull",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/08.zuna/",
+    "https://www.instagram.com/26_asuuuka/",
+    "https://www.instagram.com/harapeko_inari/",
+    "https://www.instagram.com/hisui___iroha/",
+    "https://www.instagram.com/kazama.aki/",
+    "https://www.instagram.com/kisara_17gi/",
+    "https://www.instagram.com/koa.0303/",
+    "https://www.instagram.com/noa_poifull/",
+    "https://www.instagram.com/rine_0108/",
+    "https://www.instagram.com/yua__1125/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "藍色アステリズム",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@aias_official",
+    "https://www.tiktok.com/@ho_inu"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ゆるっと革命団",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/amano_nyanya/",
+    "https://www.instagram.com/coconyanko_/",
+    "https://www.instagram.com/imori_potato/",
+    "https://www.instagram.com/inichny/",
+    "https://www.instagram.com/kana._.hosoya/",
+    "https://www.instagram.com/rikababu__96__/",
+    "https://www.instagram.com/yutan__o0/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ゆるっと革命団",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@ho_inu",
+    "https://www.tiktok.com/@iinyny",
+    "https://www.tiktok.com/@minami_yurutto"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "キミトソラ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@kimisora_hijiri",
+    "https://www.tiktok.com/@nekomiya_kimisora",
+    "https://www.tiktok.com/@ohayo_ituki"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "さのもりの",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/koki_sandesu/",
+    "https://www.instagram.com/morino_rio/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "キミトソラ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/kimisora_hijiri/",
+    "https://www.instagram.com/kimisora_ituki/",
+    "https://www.instagram.com/kimisora_komugi/",
+    "https://www.instagram.com/ran309__/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "とらぶるめいと",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/first_floor_fp/",
+    "https://www.instagram.com/jinka_waaarz/",
+    "https://www.instagram.com/k_yuto_ff/",
+    "https://www.instagram.com/kanato_waaarz/",
+    "https://www.instagram.com/kouhei_waaarz/",
+    "https://www.instagram.com/minato_ptr/",
+    "https://www.instagram.com/s_aoi_ff/",
+    "https://www.instagram.com/std_masato/",
+    "https://www.instagram.com/std_ryuya/",
+    "https://www.instagram.com/std_yuu/",
+    "https://www.instagram.com/t_kohki_ff/",
+    "https://www.instagram.com/y_yuji_ff/",
+    "https://www.instagram.com/yuki_ptrc/",
+    "https://www.instagram.com/yukiya_waaarz/",
+    "https://www.instagram.com/yutaka_ptrc/",
+    "https://www.instagram.com/yuto_ptrc/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "加藤結",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/01familia/",
+    "https://www.instagram.com/ka10san_/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "嫉兎のアリバイ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@alby_ruki",
+    "https://www.tiktok.com/@aoi_bonus",
+    "https://www.tiktok.com/@illux_xullizzz",
+    "https://www.tiktok.com/@kurogamikuuga",
+    "https://www.tiktok.com/@riru_cha0",
+    "https://www.tiktok.com/@shinopachi_ygo",
+    "https://www.tiktok.com/@xxlll_",
+    "https://www.tiktok.com/@yuyuyuuuu95"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "嫉兎のアリバイ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/___wnsm88/",
+    "https://www.instagram.com/aburasesyuman/",
+    "https://www.instagram.com/lll_x_l/",
+    "https://www.instagram.com/ruki_alby/",
+    "https://www.instagram.com/shinopachi_ygo/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Aぇ! group",
+   "platform": "x",
+   "urls": [
+    "https://x.com/Aegroupofficial",
+    "https://x.com/STARTO_INT"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Hey! Say! JUMP",
+   "platform": "x",
+   "urls": [
+    "https://x.com/JUMP_Storm",
+    "https://x.com/Ryosuke_Storm",
+    "https://x.com/STARTO_INT"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "月とソーダ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/pexacoa_ten/",
+    "https://www.instagram.com/rix_xnya/",
+    "https://www.instagram.com/yukimiya__0/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "月とソーダ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@_70575",
+    "https://www.tiktok.com/@rix_xnya"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Number_i",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_yuta_kishi_/",
+    "https://www.instagram.com/_yutajinguji/",
+    "https://www.instagram.com/number_i.of/",
+    "https://www.instagram.com/number_i.official/",
+    "https://www.instagram.com/sho_h_desyo/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Number_i",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@number_i.offi",
+    "https://www.tiktok.com/@number_i.official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "iLOUZ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/ilouz_erin/",
+    "https://www.instagram.com/ilouz_key/",
+    "https://www.instagram.com/ilouz_m.i.y.a.b.i/",
+    "https://www.instagram.com/ilouz_m.i.y.a.b/",
+    "https://www.instagram.com/ilouz_nana/",
+    "https://www.instagram.com/ilouz_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "MAX",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/max_staffof/",
+    "https://www.instagram.com/max_staffofficial/",
+    "https://www.instagram.com/mina_1977/",
+    "https://www.instagram.com/reina017max/",
+    "https://www.instagram.com/xxlina_now/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "4EVE",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/4eve_official/",
+    "https://www.instagram.com/_.tiya_/",
+    "https://www.instagram.com/aheyekrn_/",
+    "https://www.instagram.com/callmebanan/",
+    "https://www.instagram.com/callmebanananana/",
+    "https://www.instagram.com/hannah_kmz/",
+    "https://www.instagram.com/jorinja/",
+    "https://www.instagram.com/ppunnch/",
+    "https://www.instagram.com/taaoem/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Re:bellious",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/rea3_2525/",
+    "https://www.instagram.com/rebe_amai/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "Re:bellious",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@azuki_ai__",
+    "https://www.tiktok.com/@rea3_2525",
+    "https://www.tiktok.com/@rebe_amai"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "夜明けの女神",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/mayjamileh/",
+    "https://www.instagram.com/memolan_yoake/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ミームトーキョー(meme tokyo.)",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_mewv/",
+    "https://www.instagram.com/_saesy/",
+    "https://www.instagram.com/meeeminori/",
+    "https://www.instagram.com/memetokyo.s/",
+    "https://www.instagram.com/memetokyo.soli/",
+    "https://www.instagram.com/memetokyo_i/",
+    "https://www.instagram.com/memetokyo_info/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ミームトーキョー(meme tokyo.)",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@614bpm",
+    "https://www.tiktok.com/@_mewv",
+    "https://www.tiktok.com/@_saesy",
+    "https://www.tiktok.com/@meeminori",
+    "https://www.tiktok.com/@memetokyo"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "市川美織",
+   "platform": "x",
+   "urls": [
+    "https://x.com/mi",
+    "https://x.com/miorin_lemon212"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "市川美織",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/miori_ichik/",
+    "https://www.instagram.com/miori_ichikawa/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "市川美織",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@miorin_offici",
+    "https://www.tiktok.com/@miorin_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "柏木由紀",
+   "platform": "x",
+   "urls": [
+    "https://x.com/Yukiriiiin__K",
+    "https://x.com/yukiriiiin__k"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "柏木由紀",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/yukikashiwa/",
+    "https://www.instagram.com/yukikashiwagi_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "高柳明音",
+   "platform": "x",
+   "urls": [
+    "https://x.com/akane29_o8o",
+    "https://x.com/churio8obird"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "R.I.P.研究所",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/anzicz666/",
+    "https://www.instagram.com/krk__rmn/",
+    "https://www.instagram.com/non_chanman_/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ROIROM",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/roirom_offi/",
+    "https://www.instagram.com/roirom_official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "さよならモラトリアム （慶應義塾大学）",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/sayonaramor/",
+    "https://www.instagram.com/sayonaramoratorium/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "さよならモラトリアム （慶應義塾大学）",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@sayonaramorat",
+    "https://www.tiktok.com/@sayonaramoratorium"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "星空パレット (関西学院大学)",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/____mocanyan/",
+    "https://www.instagram.com/hoshipale_amu/",
+    "https://www.instagram.com/hoshipale_ena/",
+    "https://www.instagram.com/hoshipale_kako/",
+    "https://www.instagram.com/hoshipale_toki/",
+    "https://www.instagram.com/hoshipale_tsurara/",
+    "https://www.instagram.com/hoshipale_uni/",
+    "https://www.instagram.com/piyopiyosechi/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "QUIN ARIA",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/amamiii_s2/",
+    "https://www.instagram.com/fuuri_u/",
+    "https://www.instagram.com/hosizaki_kana/",
+    "https://www.instagram.com/nns_matsuoka/",
+    "https://www.instagram.com/risacheeese/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "QUIN ARIA",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@amamiii_s2",
+    "https://www.tiktok.com/@risacheeese"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "やっぱりまかろん。 (同志社大学)",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@drrragonballl",
+    "https://www.tiktok.com/@mkrn_manaka",
+    "https://www.tiktok.com/@mkrn_setsuna",
+    "https://www.tiktok.com/@mkrn_sui",
+    "https://www.tiktok.com/@r1m_mh",
+    "https://www.tiktok.com/@souda_odorou",
+    "https://www.tiktok.com/@yymmerochan"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "雷華ｰRAIKAｰ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/_ayane_raika/",
+    "https://www.instagram.com/_marin_raika/",
+    "https://www.instagram.com/_yoshino_raika/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "雷華ｰRAIKAｰ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@_ayane_raika",
+    "https://www.tiktok.com/@_marin_raika",
+    "https://www.tiktok.com/@_yoshino_raika"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "さとりモンスター",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/azu_satomon/",
+    "https://www.instagram.com/nano_satomon/",
+    "https://www.instagram.com/non_satomon/",
+    "https://www.instagram.com/rio_satomon/",
+    "https://www.instagram.com/tsuki_satomon/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "田中れいな",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/tanakareina.lovendor/",
+    "https://www.instagram.com/tanakareina.simba_jack/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "村田寛奈",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/hironamurat/",
+    "https://www.instagram.com/hironamurata081229/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "鈴木萌花",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@moeka_afs",
+    "https://www.tiktok.com/@suzuki_moeka_official"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "椿野ゆうこ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/tsubakinoyu/",
+    "https://www.instagram.com/tsubakinoyuko/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "椿野ゆうこ",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@tsubakinoyuko",
+    "https://www.tiktok.com/@tsubakinoyuko0801"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "逢沢みゆ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/aizawa_miyu03/",
+    "https://www.instagram.com/miyumiyu_ai/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "一条ゆう",
+   "platform": "x",
+   "urls": [
+    "https://x.com/ramune_tunes",
+    "https://x.com/yuuichijo"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ailly",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/ailly.official/",
+    "https://www.instagram.com/gacharicspi/",
+    "https://www.instagram.com/gacharicspin.angie/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ailly",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@ailly.official",
+    "https://www.tiktok.com/@gacharicspin",
+    "https://www.tiktok.com/@gacharicspin.angie"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "イリーガルポップ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/harutam108/",
+    "https://www.instagram.com/illegal_teru/",
+    "https://www.instagram.com/itsuki_11_21/",
+    "https://www.instagram.com/ixtunu/",
+    "https://www.instagram.com/kaname._illegal/",
+    "https://www.instagram.com/yo69ab/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "イリーガルポップ",
+   "platform": "youtube",
+   "urls": [
+    "https://www.youtube.com/@anarchyinc.5808",
+    "https://www.youtube.com/channel/UCaT5aVlKOmFLrrXgiwPnSCw"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "花咲花奈",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/hanasaki_hanamaru/",
+    "https://www.instagram.com/sakuraent.official/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "花咲花奈",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@hana_hanasaki",
+    "https://www.tiktok.com/@sakura.ent"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "紫桜倖那",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/captain.pop.crown/",
+    "https://www.instagram.com/siou0103/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "土萌まりな",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@10moe15marina",
+    "https://www.tiktok.com/@marinamuc15"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "千慄レベリオ",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/fubufubuchan/",
+    "https://www.instagram.com/kumanorito/",
+    "https://www.instagram.com/mirai_2channel/",
+    "https://www.instagram.com/ri__161/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ちぇりーぱれっと",
+   "platform": "instagram",
+   "urls": [
+    "https://www.instagram.com/cherrypalette_official/",
+    "https://www.instagram.com/kaiame21/",
+    "https://www.instagram.com/nodokanatuki/",
+    "https://www.instagram.com/shurifukumochi/"
+   ],
+   "reason": "multiple_candidates"
+  },
+  {
+   "team": "ちぇりーぱれっと",
+   "platform": "tiktok",
+   "urls": [
+    "https://www.tiktok.com/@cherrypalette_official",
+    "https://www.tiktok.com/@kaiame21",
+    "https://www.tiktok.com/@nodokanatuki",
+    "https://www.tiktok.com/@prittbfbybh"
+   ],
+   "reason": "multiple_candidates"
+  }
+ ],
+ "errors": [
+  {
+   "url": "https://myfairgirl.ryzm.jp/",
+   "error": "http:202"
+  },
+  {
+   "url": "https://jpop.fandom.com/wiki/Pipia",
+   "error": "http:403"
+  },
+  {
+   "url": "https://www.youtube.com/@user-wn1dx9qd9s",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@縷々-ruru",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://prsmin.com",
+   "error": "http:202"
+  },
+  {
+   "url": "https://www.youtube.com/@カリスマめんざいふっ",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/c/愛未莉叶りかちch",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@金星ジュリエッタ公式",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@mystarrydiary",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@公式花いろは",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@spslashofficial",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.qualificationsfor.co.uk/shop/items/S253611474",
+   "error": "http:404"
+  },
+  {
+   "url": "https://chocolat.ryzm.jp/",
+   "error": "http:202"
+  },
+  {
+   "url": "https://mora.jp/artist/2314881",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@ちあもあ",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@サイレントフィルム",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@モードラ",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@文翠麗10.15",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@絵恋ちゃんねる",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@世ノ果テデ人形ハ唯哂フ公",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@NØVELofficial2026",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@Poupée2-official",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@noplan_channel",
+   "error": "http:404"
+  },
+  {
+   "url": "https://altereggo.ryzm.jp/",
+   "error": "http:202"
+  },
+  {
+   "url": "https://timetr.ee/p/chikuwa_chan",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@user-kx5fw2kg5v",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@公式BAGUUU",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.johnnys-net.jp/page?id=artistTop&artist=43",
+   "error": "URLError"
+  },
+  {
+   "url": "https://www.youtube.com/@DorothyDropドロドロ",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://mora.jp/artist/2047816",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.icecream-cinderella.com/",
+   "error": "URLError"
+  },
+  {
+   "url": "https://lit.link/tritmk%EF%BF%A4%E3%83%95%E3%82%A1%E3%83%B3%E3%83%8D%E3%83%BC%E3%83%A0%E2%96%B6#%E3%81%A6%E3%82%89%E3%81%93%E5%AE%B6%EF%BF%A4%E4%B8%BB%E5%82%AC%E3%83%A9%E3%82%A4%E3%83%96%E2%96%B6%23%E3%81%A6%E3%82%89%E3%81%93%E3%81%B5%E3%81%87%E3%81%99%EF%BF%A4",
+   "error": "http:404"
+  },
+  {
+   "url": "https://www.youtube.com/@道又愛musicchannel",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@月とソーダ公式チャンネル",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://rikkyoidol.stores.jp/",
+   "error": "http:403"
+  },
+  {
+   "url": "https://utarab.stores.jp/about",
+   "error": "http:403"
+  },
+  {
+   "url": "https://www.youtube.com/@つじキャンプ",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://avex.jp/marinasu/",
+   "error": "http:403"
+  },
+  {
+   "url": "https://myfairgirl.ryzm.jp/",
+   "error": "http:202"
+  },
+  {
+   "url": "https://www.youtube.com/@メルギル-mlgl",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://www.youtube.com/@プラカラ公式ちゃんねる",
+   "error": "UnicodeEncodeError"
+  },
+  {
+   "url": "https://nyorobonomise.stores.jp",
+   "error": "http:403"
+  },
+  {
+   "url": "https://xxarinekoxx.booth.pm/",
+   "error": "http:403"
+  },
+  {
+   "url": "https://chiyo-no-beat.booth.pm/",
+   "error": "http:403"
+  }
+ ],
+ "stats": {
+  "requests": 1816,
+  "ok": 1772,
+  "httpError": 22,
+  "otherError": 22
+ },
+ "counts": {
+  "canonicalTeams": 2495,
+  "teamMissingBefore": {
+   "x": 450,
+   "instagram": 1527,
+   "youtube": 822,
+   "tiktok": 1583
+  },
+  "confirmedByPlatform": {
+   "x": 61,
+   "instagram": 139,
+   "youtube": 17,
+   "tiktok": 171
+  },
+  "teamMissingAfter": {
+   "x": 389,
+   "instagram": 1388,
+   "youtube": 805,
+   "tiktok": 1412
+  },
+  "memberMissing": {
+   "x": 550,
+   "instagram": 4431,
+   "tiktok": 4678,
+   "members": 7798
+  },
+  "memberUncollected": {
+   "instagram": 3987,
+   "tiktok": 4065
+  }
+ },
+ "unitsDone": 1816,
+ "lastRun": {
+  "seconds": 166.3,
+  "processed": 1816,
+  "stopped": "queue_empty"
+ }
 }
