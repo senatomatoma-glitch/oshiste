@@ -214,12 +214,12 @@ class NewMembers5Tests(unittest.TestCase):
         for name, x in EXPECT_X_SUM.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         self.assertEqual(self.tot["counts"]["teams"], 1385)
-        self.assertEqual(self.tot["counts"]["youtube"], 1031)
+        self.assertEqual(self.tot["counts"]["youtube"], 1032)
         self.assertEqual(self.tot["counts"]["instagram"], 648)
-        self.assertEqual(self.tot["counts"]["tiktok"], 634)
-        self.assertEqual(self.sby["あいすなっつ"]["rank"], 244)
-        self.assertEqual(self.sby["オカシリゾート"]["rank"], 530)  # 2027-01-01 ON THE AIR 星花すみれ 제거 뒤 531→530
-        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1141)
+        self.assertEqual(self.tot["counts"]["tiktok"], 695)
+        self.assertEqual(self.sby["あいすなっつ"]["rank"], 247)  # 2027-01-01 SNS 합계 TikTok 61팀 추가 반영
+        self.assertEqual(self.sby["オカシリゾート"]["rank"], 532)  # 2027-01-01 SNS 합계 TikTok 61팀 추가 반영(530→532)
+        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1146)  # 2027-01-01 SNS 합계 TikTok 61팀 추가 반영(1141→1146)
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
         self.assertIn("2026-12-31", self.mf["availableSnapshots"])

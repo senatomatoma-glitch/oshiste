@@ -321,18 +321,32 @@ class SnsDiscoveryMergeTests(unittest.TestCase):
         self.assertGreaterEqual(any1, 1330)
         self.assertGreaterEqual(len(self.teams), 2339)
 
+    # 2027-01-01 new_sns_scan.json confirmed 검수·병합에서 공식 출처로 재확인되어 반영된 2건.
+    REVIEW_7_LATER_VERIFIED = {
+        "絵恋ちゃん": "https://www.instagram.com/aiueren125/",
+        "Disconnect Cendrillon": "https://www.instagram.com/zakist_m/",
+    }
+
     def test_review_recommended_7_not_reflected(self):
         for name, url in REVIEW_7:
             team = self.by_name.get(name)
             self.assertIsNotNone(team, name)
             links = team.get("links") or {}
+            if self.REVIEW_7_LATER_VERIFIED.get(name) == url:
+                # 2027-01-01 new_sns_scan 검증 병합으로 공식 확인 후 반영됨.
+                self.assertEqual(links.get("instagram"), url, name)
+                continue
             self.assertNotEqual(links.get("instagram"), url, name)
             self.assertNotIn(url, self.raw, name)
 
     def test_review_teams_other_safe_links_allowed(self):
         # 絵恋ちゃん·柏木由紀 등은 review 후보가 Instagram 뿐이고, 다른 종류(YouTube 등)의
-        # 안전 항목은 반영될 수 있다. 단 review 후보 URL 자체는 없어야 한다.
+        # 안전 항목은 반영될 수 있다. 단 review 후보 URL 자체는 없어야 한다
+        # (2027-01-01 new_sns_scan 검증 병합으로 공식 확인된 2건은 예외).
         for name, url in REVIEW_7:
+            if self.REVIEW_7_LATER_VERIFIED.get(name) == url:
+                self.assertIn(url, json.dumps(self.by_name[name].get("links") or {}))
+                continue
             self.assertNotIn(url, json.dumps(self.by_name[name].get("links") or {}))
 
     def test_protected_and_excluded_untouched(self):

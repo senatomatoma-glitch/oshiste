@@ -65,6 +65,8 @@ SNAPSHOT_FILES = {
         "result_aimi_yt_delta1_2026-12-31.json",
         "result_aimi_yt_delta2_2026-12-31.json",
     ],
+    # 2027-01-01 new_sns_scan.json confirmed 검수·병합으로 새로 확인된 YouTube 채널 실측(공개 HTML).
+    "yt_newsns": "result_python_newsns_yt_2027-01-01.json",
     "ig": "result_miyu_ig_2026-12-30_v2.json",
     "tt": "result_python_tiktok_2026-12-30.json",
     "tt_batch2": "result_python_tiktok_batch2_2026-12-30.json",
@@ -574,7 +576,7 @@ def _strip_volatile(obj):
     return o
 
 
-def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
+def rebuild_totals(repo_root: str = BASE, *, write: bool = True, skip_counts_guard: bool = False) -> dict:
     """data/sns_sources 스냅샷 + cache → idol_sns_totals.json 재빌드. counts 가 달라지면 쓰지 않는다."""
     repo_root = os.path.abspath(repo_root)
     scripts_dir = os.path.join(repo_root, "scripts")
@@ -591,7 +593,7 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
         return result
     src = os.path.join(repo_root, "data", "sns_sources")
     need = [SNAPSHOT_FILES["yt"], SNAPSHOT_FILES["yt_batch2"], SNAPSHOT_FILES["ig"],
-            SNAPSHOT_FILES["tt"], SNAPSHOT_FILES["tt_batch2"]] + SNAPSHOT_FILES["yt_aimi"]
+            SNAPSHOT_FILES["tt"], SNAPSHOT_FILES["tt_batch2"], SNAPSHOT_FILES["yt_newsns"]] + SNAPSHOT_FILES["yt_aimi"]
     if not all(os.path.exists(os.path.join(src, n)) for n in need):
         result["skipped"] = "no_sources"
         return result
@@ -599,6 +601,7 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
     yt_doc = load_json(os.path.join(src, SNAPSHOT_FILES["yt"]))
     yt_batch2_doc = load_json(os.path.join(src, SNAPSHOT_FILES["yt_batch2"]))
     yt_aimi_docs = [load_json(os.path.join(src, n)) for n in SNAPSHOT_FILES["yt_aimi"]]
+    yt_newsns_docs = [load_json(os.path.join(src, SNAPSHOT_FILES["yt_newsns"]))]
     ig_doc = load_json(os.path.join(src, SNAPSHOT_FILES["ig"]))
     tt_doc = load_json(os.path.join(src, SNAPSHOT_FILES["tt"]))
     tt_batch2_doc = load_json(os.path.join(src, SNAPSHOT_FILES["tt_batch2"]))
@@ -606,6 +609,7 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
     yt_doc = copy.deepcopy(yt_doc)
     tt_doc = copy.deepcopy(tt_doc)
     yt_aimi_docs = copy.deepcopy(yt_aimi_docs)
+    yt_newsns_docs = copy.deepcopy(yt_newsns_docs)
     yt_batch2_doc = copy.deepcopy(yt_batch2_doc)
     tt_batch2_doc = copy.deepcopy(tt_batch2_doc)
 
@@ -615,7 +619,7 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
     yt_applied = _apply_youtube_overlay(yt_doc.get("items") or [], yt_cache, stats)
     rest_yt = [it for it in (yt_doc.get("items") or []) if isinstance(it, dict) and it.get("team")]
     rest_names = {it["team"] for it in rest_yt}
-    for doc in [yt_batch2_doc] + yt_aimi_docs:
+    for doc in [yt_batch2_doc] + yt_aimi_docs + yt_newsns_docs:
         items = doc.get("items") if isinstance(doc, dict) else None
         if isinstance(items, list):
             extra = [it for it in items if isinstance(it, dict) and it.get("team") and it["team"] not in rest_names]
@@ -636,16 +640,20 @@ def rebuild_totals(repo_root: str = BASE, *, write: bool = True) -> dict:
     source_files = {
         "youtube": SNAPSHOT_FILES["yt"], "youtube_batch2": SNAPSHOT_FILES["yt_batch2"],
         "youtube_aimi": SNAPSHOT_FILES["yt_aimi"][-1], "youtube_aimi_files": list(SNAPSHOT_FILES["yt_aimi"]),
+        "youtube_newsns": SNAPSHOT_FILES["yt_newsns"], "youtube_newsns_files": [SNAPSHOT_FILES["yt_newsns"]],
         "instagram": SNAPSHOT_FILES["ig"], "tiktok": SNAPSHOT_FILES["tt"], "tiktok_batch2": SNAPSHOT_FILES["tt_batch2"],
     }
     doc, report = bst.build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, source_files=source_files,
                             tt_targets=tt_targets, tt_batch2_doc=tt_batch2_doc, yt_batch2_doc=yt_batch2_doc,
-                            yt_aimi_docs=yt_aimi_docs)
+                            yt_aimi_docs=yt_aimi_docs, yt_newsns_docs=yt_newsns_docs)
 
     old = load_json(out_path, {}) or {}
     oc, nc = old.get("counts") or {}, doc.get("counts") or {}
     for k in ("teams", "x", "youtube", "instagram", "tiktok"):
         if oc.get(k) != nc.get(k):
+            if skip_counts_guard:
+                result.setdefault("countsChanged", {})[k] = [oc.get(k), nc.get(k)]
+                continue
             result["skipped"] = "counts_drift:%s:%s->%s" % (k, oc.get(k), nc.get(k))
             return result
 

@@ -110,7 +110,7 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
 
     def test_counts_reflect_four_ig_and_four_tiktok_additions(self):
         self.assertEqual(self.sns["counts"]["instagram"], 648)
-        self.assertEqual(self.sns["counts"]["tiktok"], 634)
+        self.assertEqual(self.sns["counts"]["tiktok"], 695)
         self.assertEqual(self.sns["counts"]["teams"], 1385)
 
     def test_never_fake_zero(self):

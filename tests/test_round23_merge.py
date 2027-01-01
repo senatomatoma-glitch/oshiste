@@ -267,6 +267,9 @@ class Round23NewProfileTests(unittest.TestCase):
             links = self.pby[NORM(name)].get("links") or {}
             if name in NEWPROF_YOUTUBE:
                 self.assertEqual(links.get("youtube"), NEWPROF_YOUTUBE[name], name)
+            elif name == "小日向雨。":
+                # 2027-01-01 new_sns_scan 검증 병합: 공식 YouTube(@pm0000) 확인 → youtube 추가.
+                self.assertEqual(links.get("youtube"), "https://www.youtube.com/@pm0000", name)
             else:
                 self.assertNotIn("youtube", links, name)
 
@@ -311,7 +314,7 @@ class Round23NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2597)
+        self.assertEqual(len(rows), 2599)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -415,7 +418,7 @@ class Round23CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 2800)
         self.assertGreaterEqual(round(pct, 2), 85.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 800)
-        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2599)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
             row = self.tby.get(NORM(name))

@@ -328,8 +328,10 @@ class Round14NewProfileTests(unittest.TestCase):
         # 2026-12-30 라운드17 스캔에서 櫻乃ゆうぎ姫 · 三咲はる 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드17).
         # 2026-12-30 라운드20 스캔에서 COX2 · FIRE ON FIRE 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드20).
         # 2026-12-31 라운드26 스캔에서 真田林佳(志之田佳林) · 柊木あずみ · 江織杏 는 비아이돌 high 승격 → artist 전환(이 목록에서 제외).
-        for n in ("えなみる！", "花園ひまり", "じゅみか"):
+        # 2027-01-01 후속: 花園ひまり는 공식 링크 허브(lit.link/nkgc_himari) 확인으로 최소 프로필 신설 → 제외.
+        for n in ("えなみる！", "じゅみか"):
             self.assertIsNone(self.pby.get(NORM(n)), n)
+        self.assertIsNotNone(self.pby.get(NORM("花園ひまり")))
 
 
 class Round14JunkTests(unittest.TestCase):
@@ -398,7 +400,7 @@ class Round14CoverageTests(unittest.TestCase):
         # 2026-12-30 QA 정리: 수집 제외 9時間1500円 프로필 제거(2340 → 2339) · 라운드15 병합으로 신규 프로필 5팀 추가(2339 → 2344).
         # 라운드15 병합 뒤 커버리지 3,266 / 3,742 = 87.28% · 빈 idol 476 · 라운드16 병합으로 신규 프로필 17팀 추가(2344 → 2361) ·
         # 라운드17 병합으로 신규 프로필 34팀 추가(2361 → 2395) · 라운드18 15팀 추가(2395 → 2410).
-        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2599)
 
     def test_ranking_preserved(self):
         # 랭킹(data/idol_member_followers.json) — 수집 멤버 7,000명 · 1,391팀 무변경.

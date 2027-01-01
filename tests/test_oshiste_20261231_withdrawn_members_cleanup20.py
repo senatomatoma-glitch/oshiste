@@ -279,9 +279,9 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
             self.assertEqual(self.sby[name]["x"], x, name)
         self.assertEqual(self.sby["スリジエ"]["total"], 99055 + 16300 + 273817 + 59)
         self.assertEqual(self.tot["counts"]["teams"], 1385)
-        self.assertEqual(self.tot["counts"]["youtube"], 1031)
+        self.assertEqual(self.tot["counts"]["youtube"], 1032)
         self.assertEqual(self.tot["counts"]["instagram"], 648)
-        self.assertEqual(self.tot["counts"]["tiktok"], 634)
+        self.assertEqual(self.tot["counts"]["tiktok"], 695)
         self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1386)))
 
     def test_targets_queue_updated(self):

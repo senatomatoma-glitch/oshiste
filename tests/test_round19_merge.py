@@ -242,12 +242,16 @@ class Round19NewProfileTests(unittest.TestCase):
                 self.assertTrue(str(url).startswith("https://"), (name, url))
             if name in X_HANDLE_NAMES:
                 self.assertTrue(links.get("x", "").startswith("https://x.com/"), name)
+            elif name in ("畑美紗起", "ピンク・レディー"):
+                # 2027-01-01 new_sns_scan 검증 병합: 공식 X 확인 → x 추가(畑美紗起 @misaki_hata · ピンク・レディー @PinkLady_VICTOR).
+                self.assertIn(links.get("x"), ("https://x.com/misaki_hata", "https://x.com/PinkLady_VICTOR"), name)
             else:
                 self.assertNotIn("x", links, name)
             if name in OFFICIAL_NAMES:
                 self.assertTrue(str(links.get("official", "")).startswith("https://"), name)
             if name in YT_BATCH4_LINKS:
-                self.assertEqual(links, {"youtube": YT_BATCH4_LINKS[name]}, name)
+                # 2027-01-01 new_sns_scan 검증 병합으로 다른 SNS 칸이 함께 채워질 수 있다 — YouTube 값만 대조.
+                self.assertEqual(links.get("youtube"), YT_BATCH4_LINKS[name], name)
             elif name in NO_LINK_NAMES:
                 self.assertEqual(links, {}, name)
             row = self.tby.get(NORM(name))
@@ -326,7 +330,7 @@ class Round19NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2597)
+        self.assertEqual(len(rows), 2599)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -360,7 +364,7 @@ class Round19CoverageTests(unittest.TestCase):
         self.assertEqual(c["target_type"].get("character", 0), sum(1 for t in teams if t.get("target_type") == "character"))
         self.assertEqual(c["category"].get("artist"), sum(1 for t in teams if t.get("category") == "artist"))
         self.assertEqual(c["category"].get("major"), sum(1 for t in teams if t.get("category") == "major"))
-        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2599)
         for name in NEWPROF:
             row = self.tby.get(NORM(name))
             if row is None:

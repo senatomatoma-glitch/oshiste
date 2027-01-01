@@ -72,15 +72,15 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertEqual(aimi["batches"][-1]["counts"], {"accepted_ok": 9})
         self.assertEqual(aimi["rows"], 603)
         self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
-        self.assertEqual(yt["total_items"], 1657)
-        self.assertEqual(yt["valid_teams"], 1031)   # 9팀 전원 랭킹 밖 — 유효 팀 수 불변
+        self.assertEqual(yt["total_items"], 1658)
+        self.assertEqual(yt["valid_teams"], 1032)   # 2027-01-01 new_sns_scan YouTube 1팀 추가(랭킹 안)
         self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 525)
-        self.assertEqual(self.totals["counts"]["youtube"], 1031)
+        self.assertEqual(self.totals["counts"]["youtube"], 1032)
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
         # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀(にょロボてぃくす·藤本あん·ちぇりーぱれっと) 추가 → 817→820행
-        self.assertEqual(len(self.aimi_targets) - 1, 864)  # 2027-01-01 도쿄 빈 팀 3차 배치: 신규 프로필 41+2팀 중 YouTube 링크 없는 팀이 늘어 822→864.
+        self.assertEqual(len(self.aimi_targets) - 1, 859)  # 2027-01-01 new_sns_scan YouTube 7건 병합 + 최소 프로필 2팀 → 859.
         for name in DELTA2:
             self.assertNotIn(name, teams, name)
 

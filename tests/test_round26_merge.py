@@ -363,7 +363,7 @@ class Round26NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2597)
+        self.assertEqual(len(rows), 2599)
         self.assertNotIn("twitter.com/", text)
 
 
@@ -444,7 +444,7 @@ class Round26CoverageTests(unittest.TestCase):
         self.assertGreaterEqual(len(covered), 3200)
         self.assertGreaterEqual(round(pct, 2), 90.0)
         self.assertLessEqual(len(idol_teams) - len(covered), 700)
-        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2597)
+        self.assertGreaterEqual(len(self.prof_doc["teams"]), 2599)
         for name in NEWPROF:
             self.assertIn(NORM(name), self.pby, name)
         for alias, canon in ALIASES:
@@ -486,10 +486,10 @@ class Round26CoverageTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2597)
+        self.assertEqual(sm["totalTeams"], 2599)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 864)  # 2027-01-01 도쿄 3차 배치 신규 프로필 중 YouTube 링크 없는 팀이 늘어 822→864
+        self.assertEqual(len(aimi) - 1, 859)  # 2027-01-01 new_sns_scan YouTube 7건 병합 + 최소 프로필 2팀 → 859
         # YouTube 확인 팀은 수집 큐에서 빠진다
         self.assertNotIn("狐妃-kiki-", aimi_teams)
         self.assertNotIn("はづきちーぬめるてぃーぬ", aimi_teams)   # 2026-12-31 delta2 YouTube 확인 → 수집 큐에서 제거
@@ -497,12 +497,12 @@ class Round26CoverageTests(unittest.TestCase):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 916)  # 2027-01-01 도쿄 3차 배치 TikTok 링크 신규 프로필 4팀 → 916
+        self.assertEqual(len(tiktok) - 1, 1074)  # 2027-01-01 new_sns_scan TikTok 158건 병합 → 1074
         self.assertIn("千慄レベリオ", tt_teams)
         self.assertIn("神楽ひまわり", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 976)  # 2027-01-01 도쿄 3차 배치 → 976
+        self.assertEqual(len(ig) - 1, 1102)  # 2027-01-01 new_sns_scan IG 126건 병합 → 1102
         self.assertIn("姫矢ゆず", ig_teams)
         self.assertIn("神楽ひまわり", ig_teams)
 

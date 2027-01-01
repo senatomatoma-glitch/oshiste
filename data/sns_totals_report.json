@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T18:37:53+09:00",
+ "generatedAt": "2027-01-01T19:31:15+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -125,16 +125,16 @@
    "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 1657,
-    "ok": 1629,
+    "total": 1658,
+    "ok": 1630,
     "hidden": 8,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 1657,
-  "valid_teams": 1031,
+  "total_items": 1658,
+  "valid_teams": 1032,
   "excluded_counts": {
    "not_in_ranking": 525,
    "exclude_from_ranking": 7,
@@ -4350,6 +4350,30 @@
     "source": "아이미"
    }
   },
+  "newsns": {
+   "rows": 1,
+   "skipped_existing": 0,
+   "batches": [
+    {
+     "batch": "python_newsns_yt_2027-01-01",
+     "file": "result_python_newsns_yt_2027-01-01.json",
+     "collectedAt": "2027-01-01T19:15:00+09:00",
+     "verifiedAt": "2027-01-01T19:15:00+09:00",
+     "source": "python (new_sns_scan verified)",
+     "rows": 1,
+     "skipped_existing": 0,
+     "counts": {
+      "accepted_ok": 1
+     }
+    }
+   ],
+   "meta": {
+    "file": "result_python_newsns_yt_2027-01-01.json",
+    "collectedAt": "2027-01-01T19:15:00+09:00",
+    "verifiedAt": "2027-01-01T19:15:00+09:00",
+    "source": "python (new_sns_scan verified)"
+   }
+  },
   "measured": {
    "by": "oshiste_sns_measure",
    "teams": 464,
@@ -6037,8 +6061,8 @@
    "source": "tiktok_targets.csv",
    "stats": null
   },
-  "total_items": 899,
-  "valid_teams": 634,
+  "total_items": 960,
+  "valid_teams": 695,
   "excluded_counts": {
    "not_in_ranking": 200,
    "status_not_found": 36,
@@ -7528,9 +7552,9 @@
    }
   },
   "merge": {
-   "rows": 899,
+   "rows": 960,
    "base_rows": 831,
-   "new_team_rows": 68,
+   "new_team_rows": 129,
    "corrections_applied": 13
   },
   "corrections_applied": [
@@ -7653,31 +7677,128 @@
    }
   ],
   "pending_targets": {
-   "target_rows": 916,
-   "collected_rows": 899,
-   "not_yet_collected": 20,
+   "target_rows": 1074,
+   "collected_rows": 960,
+   "not_yet_collected": 117,
    "in_ranking": [],
    "teams": [
+    "1NE-G",
+    "2xFE",
+    "3markets[ ]",
+    "A'z LAND",
+    "A.C.E SQUAD",
+    "AKMU (악뮤)",
+    "ALL IN",
+    "BLANC PEARL",
     "BLUE PRINCIPAL（青山学院大学）",
+    "CLASS SEVEN",
+    "COX2",
+    "Chao’s Mall",
+    "ENHYPEN",
+    "IS:SUE",
+    "JAM HEADS",
+    "LandScape",
     "Last Prince",
     "Lovlis",
+    "ME:I",
+    "Mashiro Yukiya",
+    "MeltiaDoll",
+    "Misty Syrena",
     "N0NAME",
+    "NEYM",
+    "Next:GEM!",
+    "OCTPATH",
+    "RE:MODE",
+    "ROIROM",
+    "Remi Belle",
+    "RoLuANGEL",
+    "SAWAGE",
+    "SF9",
+    "SUZUNE",
+    "Seven Deuce",
+    "Slimy Morning",
+    "TYRIZ.",
+    "Untitle",
     "X8EE",
+    "Yo2La",
+    "aespa",
+    "iCO",
+    "iKON",
+    "iLOUZ",
+    "icontinew",
+    "えのぐ",
+    "しらい",
+    "たとえばカワウソ34",
+    "だてぃが",
+    "ももちもも",
+    "るなっち☆ほし",
+    "アクリム",
+    "アザミ",
+    "クレフィー",
+    "クロノ★ジェネシス",
+    "テンゴクカルテ",
+    "トラケミスト",
+    "ピンク・レディー",
+    "フマル",
+    "ユメカウツツカ",
+    "ラムネ商店街",
+    "一条ゆう",
+    "上枝恵美加",
+    "伊藤千由李",
+    "初音ミク",
+    "加藤結",
     "北林楓",
     "千慄レベリオ",
+    "叶望立夏",
+    "名称非公開",
+    "吏科帆純",
+    "君色パティシエ",
+    "嘘吐Grimms。",
+    "夜明けの女神",
     "大福あん",
+    "大鈴グミ",
+    "天下統一やまおかりりこ",
     "奈代みずき(TNG撮影会)",
     "姫乃もえ",
+    "宮本佳林",
+    "寺嶋由芙",
+    "山﨑夢羽",
     "平松可奈子",
     "彩羽真矢",
     "後藤萌咲",
+    "戦国抵抗軍",
+    "日乃まそら",
     "日川茉伊子",
+    "月追う彼方",
+    "松永天馬",
     "枕芸者しと",
+    "桜木美緒",
+    "永久のLovin'Struck（とこらび）",
     "田中れいな",
+    "由良ゆら",
+    "畑美紗起",
+    "白瀬乃愛(政田桃子)",
+    "石塚朱莉",
+    "石川夏海",
     "神楽ひまり",
     "神楽ひまわり",
     "福本大晴",
-    "茶飯"
+    "篠原望",
+    "篠崎彩奈",
+    "紫桜倖那",
+    "茶飯",
+    "西村歩乃果",
+    "西門志織",
+    "逢沢みゆ",
+    "遊幻",
+    "遊飛ノドカ",
+    "電脳ヒメカ",
+    "鹿目凛（ぺろりん先生）",
+    "스트레이 키즈",
+    "아이브",
+    "제로베이스원",
+    "히나타자카46 (日向坂46)",
+    "＋tic color"
    ],
    "note": "타깃 목록(data/targets/tiktok_targets.csv)에 있으나 이번 수집 결과에 없는 팀 — 절대 0 으로 적지 않고 미수집(null)으로 둔다. 랭킹 팀은 SNS 합계에 tiktok: null / 「미수집」으로 보인다."
   },
@@ -7690,24 +7811,24 @@
  "result_counts": {
   "teams": 1385,
   "x": 1385,
-  "youtube": 1031,
+  "youtube": 1032,
   "instagram": 648,
-  "tiktok": 634,
+  "tiktok": 695,
   "youtubeAndInstagram": 569,
   "badges": {
-   "X": 226,
+   "X": 225,
    "X+IG": 39,
    "X+IG+TT": 40,
    "X+TT": 49,
-   "X+YT": 303,
-   "X+YT+IG": 183,
-   "X+YT+IG+TT": 386,
-   "X+YT+TT": 159
+   "X+YT": 275,
+   "X+YT+IG": 151,
+   "X+YT+IG+TT": 418,
+   "X+YT+TT": 188
   },
   "uncollectedTeams": {
-   "youtube": 354,
+   "youtube": 353,
    "instagram": 737,
-   "tiktok": 751
+   "tiktok": 690
   }
  }
 }

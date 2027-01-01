@@ -826,7 +826,8 @@ def pending_tiktok_targets(tt_doc, tt_targets, members_doc):
 
 
 def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_files=None, tt_targets=None,
-          tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None, yt_aimi_docs=None):
+          tt_batch2_doc=None, yt_batch2_doc=None, yt_aimi_doc=None, yt_aimi_docs=None,
+          yt_newsns_docs=None):
     """SNS 합계 문서와 정제 리포트를 만든다."""
     source_files = source_files or {}
     yt_merged = yt_doc
@@ -871,7 +872,31 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
         yt_aimi_agg = {"counts": dict(sorted(counts_total.items())), "rejected": rejected_all,
                        "review_isolated": isolated_all}
         yt_aimi_last = yt_aimi_docs[-1] or {}
-    if yt_batch2_doc is not None or yt_aimi_docs:
+    # 2027-01-01 new_sns_scan.json confirmed 검수·병합으로 새로 확인된 YouTube 채널 실측(별도 배치 · aimi 리포트와 분리)
+    yt_newsns_docs = list(yt_newsns_docs or [])
+    yt_newsns_info = None
+    yt_newsns_batches = []
+    if yt_newsns_docs:
+        ns_added_total, ns_skipped_total = 0, 0
+        ns_files = source_files.get("youtube_newsns_files") or []
+        for ni, bdoc in enumerate(yt_newsns_docs):
+            ns_added, _ns_skipped, _nsinfo = merge_aimi_youtube(yt_items, bdoc)
+            yt_items = yt_items + ns_added
+            ns_added_total += _nsinfo["rows"]
+            ns_skipped_total += _nsinfo["skipped_existing"]
+            yt_newsns_batches.append({
+                "batch": (bdoc or {}).get("batch"),
+                "file": (ns_files[ni] if ni < len(ns_files) else None) or source_files.get("youtube_newsns"),
+                "collectedAt": (bdoc or {}).get("collectedAt"),
+                "verifiedAt": (bdoc or {}).get("verifiedAt"),
+                "source": (bdoc or {}).get("source"),
+                "rows": _nsinfo["rows"],
+                "skipped_existing": _nsinfo["skipped_existing"],
+                "counts": (bdoc or {}).get("counts") or {},
+            })
+        yt_newsns_info = {"rows": ns_added_total, "skipped_existing": ns_skipped_total}
+        yt_newsns_last = yt_newsns_docs[-1] or {}
+    if yt_batch2_doc is not None or yt_aimi_docs or yt_newsns_docs:
         yt_merged = {
             "platform": "youtube",
             "collectedAt": (yt_batch2_doc or {}).get("collectedAt") or yt_doc.get("collectedAt"),
@@ -896,6 +921,18 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                 "collectedAt": yt_aimi_last.get("collectedAt"),
                 "verifiedAt": yt_aimi_last.get("verifiedAt"),
                 "source": yt_aimi_last.get("source"),
+            },
+        }
+    if yt_newsns_info is not None:
+        yt_report["newsns"] = {
+            "rows": yt_newsns_info["rows"],
+            "skipped_existing": yt_newsns_info["skipped_existing"],
+            "batches": yt_newsns_batches,
+            "meta": {
+                "file": yt_newsns_batches[-1]["file"] if yt_newsns_batches else source_files.get("youtube_newsns"),
+                "collectedAt": yt_newsns_last.get("collectedAt"),
+                "verifiedAt": yt_newsns_last.get("verifiedAt"),
+                "source": yt_newsns_last.get("source"),
             },
         }
     ig_values, ig_report = clean_instagram(ig_doc, members_doc, profiles_doc)
@@ -998,6 +1035,13 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
             "rows": (yt_aimi_info or {}).get("rows"),
             "batches": [{"batch": b["batch"], "file": b["file"], "collectedAt": b["collectedAt"],
                          "rows": b["rows"]} for b in yt_aimi_batches],
+        }
+    if yt_newsns_docs:
+        yt_source["newsns"] = {
+            "file": yt_newsns_batches[-1]["file"] or "result_python_newsns_yt_2027-01-01.json",
+            "collectedAt": yt_newsns_last.get("collectedAt"),
+            "verifiedAt": yt_newsns_last.get("verifiedAt"),
+            "rows": (yt_newsns_info or {}).get("rows"),
         }
     tt_source = {"status": "uncollected"}
     if tt_report is not None:
