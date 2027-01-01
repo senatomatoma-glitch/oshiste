@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T06:27:12+09:00",
+ "generatedAt": "2027-01-01T13:50:03+09:00",
  "source": {
   "teams": "../idol_teams.json",
   "contacts": "../idol_team_contacts.csv"
  },
  "rule": "정규화 팀명(_norm_name: NFKC 소문자 + 문자·숫자만) 완전 일치만. 부분일치·추측 금지. 같은 정규화 이름의 행들이 서로 다른 링크면 ambiguous로 보류.",
  "counts": {
-  "teamsTotal": 5324,
-  "alreadyProfiled": 2153,
-  "blank": 3171,
-  "matchedExact": 7,
+  "teamsTotal": 5325,
+  "alreadyProfiled": 2162,
+  "blank": 3163,
+  "matchedExact": 4,
   "ambiguous": 0,
-  "nameOnlyNoLinks": 156,
-  "noMatch": 3008
+  "nameOnlyNoLinks": 153,
+  "noMatch": 3006
  },
  "matches": [
   {
@@ -78,65 +78,6 @@
    "events3m": 8,
    "evidenceUrl": "https://idolwatch.jp/group/34899",
    "evidence": "contacts.csv 정확 매칭(팀명 '#ワールドカオス' → _norm_name 'ワールドカオス')"
-  },
-  {
-   "name": "KiMiNiAiTAi",
-   "teamKey": "kiminiaitai",
-   "eventCount": 1,
-   "links": {
-    "x": "https://x.com/KiMiAi_idol",
-    "youtube": "https://www.youtube.com/channel/UCA6JSDq2UH2JVpPpo5FEeCw",
-    "tiktok": "https://www.tiktok.com/@kiminiaitai_official"
-   },
-   "contactName": "KiMiNiAiTAi",
-   "contactRows": 3,
-   "regions": [
-    "고베",
-    "도쿄",
-    "오사카"
-   ],
-   "lastLive": "2026-12-06",
-   "events6m": 33,
-   "events3m": 11,
-   "evidenceUrl": "https://idolwatch.jp/group/19770",
-   "evidence": "contacts.csv 정확 매칭(팀명 'KiMiNiAiTAi' → _norm_name 'kiminiaitai')"
-  },
-  {
-   "name": "ちぇりーぱれっと",
-   "teamKey": "ちぇりーぱれっと",
-   "eventCount": 1,
-   "links": {
-    "x": "https://x.com/idoljunbichu21",
-    "official": "https://cheripale.sonicidol.net/"
-   },
-   "contactName": "ちぇりーぱれっと",
-   "contactRows": 1,
-   "regions": [
-    "오사카"
-   ],
-   "lastLive": "2026-12-21",
-   "events6m": 1,
-   "events3m": 1,
-   "evidenceUrl": "https://idolwatch.jp/group/178114",
-   "evidence": "contacts.csv 정확 매칭(팀명 'ちぇりーぱれっと' → _norm_name 'ちぇりーぱれっと')"
-  },
-  {
-   "name": "大福あん",
-   "teamKey": "大福あん",
-   "eventCount": 1,
-   "links": {
-    "x": "https://x.com/dfk_Ann"
-   },
-   "contactName": "大福あん",
-   "contactRows": 1,
-   "regions": [
-    "오사카"
-   ],
-   "lastLive": "2026-12-13",
-   "events6m": 2,
-   "events3m": 1,
-   "evidenceUrl": "https://idolwatch.jp/group/106211",
-   "evidence": "contacts.csv 정확 매칭(팀명 '大福あん' → _norm_name '大福あん')"
   },
   {
    "name": "鈴音ひとみ",
@@ -214,7 +155,6 @@
   "Akira",
   "Alicemetix",
   "BxB",
-  "CHiYO",
   "Calls Name Again",
   "D-51",
   "DJタマキ",
@@ -295,8 +235,6 @@
   "胡桃あやしゃ",
   "舞凛華",
   "花丘くれは",
-  "菖蒲ル子",
-  "藤本あん",
   "藤田愛結",
   "蜜咲ちろる",
   "谷利沙紀",

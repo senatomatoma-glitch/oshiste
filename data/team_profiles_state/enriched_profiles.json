@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-01T06:28:27+09:00",
+ "generatedAt": "2027-01-01T13:52:36+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -170597,6 +170597,396 @@
     "official_site"
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-c315316dde · 공식 사이트 https://timetr.ee/p/colorinc",
+   "status": "ok"
+  },
+  "blume": {
+   "name": "Blume",
+   "teamKey": "blume",
+   "slug": "blume",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:50:03+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "Blume",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=Blume&idol_type=group",
+    "resultCount": 1,
+    "candidates": [
+     "https://idolwatch.jp/group/21724"
+    ],
+    "queries": [
+     "Blume"
+    ]
+   },
+   "bioJa": "「ブルーな毎日でも未来に花を咲かせる」アイドルグループ🌸、💗橘 空香（たちばな そらか）💛松本 寧々花（まつもと ねねか）🤍久咲 ゆら（くざき ゆら）❤️内永 ミレイ（うちなが みれい）",
+   "bioJaSource": "https://lit.link/en/blume_idol127",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-a86c0d1626",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "matched",
+     "url": "https://lit.link/en/blume_idol127"
+    }
+   },
+   "links": {
+    "x": "https://x.com/blume_idol127",
+    "link": "https://lit.link/en/blume_idol127",
+    "tiktok": "https://www.tiktok.com/@blume_idol127",
+    "youtube": "https://www.youtube.com/@blume_idol127"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/blume_idol127",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "link": {
+     "url": "https://lit.link/en/blume_idol127",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@blume_idol127",
+     "ok": true,
+     "status": 206,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@blume_idol127",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com",
+    "lit.link",
+    "official_site"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-a86c0d1626 · lit.link https://lit.link/en/blume_idol127 · 공식 사이트 https://lit.link/en/blume_idol127",
+   "status": "partial"
+  },
+  "reんね": {
+   "name": "Re:んね",
+   "teamKey": "reんね",
+   "slug": "rinnere",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:50:23+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/115510",
+    "query": "Re:んね",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=Re%3A%E3%82%93%E3%81%AD&idol_type=group",
+    "matchedName": "Re:んね",
+    "meta": "1人",
+    "queries": [
+     "Re:んね"
+    ]
+   },
+   "bioJa": "Re:んねは東京都を拠点に活動するソロアイドル。",
+   "bioJaSource": "https://idolwatch.jp/group/115510",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-f6c988f4e9",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/rinne__Re",
+    "youtube": "https://www.youtube.com/channel/UC5m1kJY62ez6FiJE-Mgm-eA"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/rinne__Re",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/channel/UC5m1kJY62ez6FiJE-Mgm-eA",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/rinnere.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_rinne__Re.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "御伽れむ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/_killO15",
+     "tiktokUrl": "https://www.tiktok.com/@__killo15",
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/151294",
+     "photo": "images/rinnere-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile__killO15.webp",
+     "nameKo": "오토기레무"
+    }
+   ],
+   "memberNames": [
+    "御伽れむ"
+   ],
+   "membersKo": [
+    "오토기레무"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp",
+    "idolgenba.com"
+   ],
+   "evidence": "idolwatch 이름 검색 'Re:んね' → https://idolwatch.jp/group/115510 · idolwatch 프로필 https://idolwatch.jp/group/115510 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-f6c988f4e9",
+   "status": "ok"
+  },
+  "まゆ": {
+   "name": "まゆ",
+   "teamKey": "まゆ",
+   "slug": "t9953fed9",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:50:43+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "まゆ",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E3%81%BE%E3%82%86&idol_type=group",
+    "resultCount": 2,
+    "candidates": [
+     "https://idolwatch.jp/group/106404",
+     "https://idolwatch.jp/group/84438"
+    ],
+    "queries": [
+     "まゆ"
+    ]
+   },
+   "bioJa": "まゆは",
+   "bioJaSource": "https://idolgenba.com/groups/g-53d2caaa71",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-53d2caaa71",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-53d2caaa71",
+   "status": "partial"
+  },
+  "るる": {
+   "name": "るる",
+   "teamKey": "るる",
+   "slug": "td1be502e",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:50:54+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "るる",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E3%82%8B%E3%82%8B&idol_type=group",
+    "resultCount": 1,
+    "candidates": [
+     "https://idolwatch.jp/group/1516"
+    ],
+    "queries": [
+     "るる"
+    ]
+   },
+   "bioJa": "るるは",
+   "bioJaSource": "https://idolgenba.com/groups/g-cf02c56263",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-cf02c56263",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-cf02c56263",
+   "status": "partial"
+  },
+  "ファンタジオ": {
+   "name": "ファンタジオ",
+   "teamKey": "ファンタジオ",
+   "slug": "t87ac6ea0",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:51:15+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "ファンタジオ",
+    "resultCount": 0,
+    "queries": [
+     "ファンタジオ"
+    ]
+   },
+   "bioJa": "ファンタジオは東京都を中心に活動するアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-7b0698e9de",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-7b0698e9de",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-7b0698e9de",
+   "status": "partial"
+  },
+  "メンバー募集卍バカは死ぬまでなおらない": {
+   "name": "メンバー募集卍(バカは死ぬまでなおらない。)",
+   "teamKey": "メンバー募集卍バカは死ぬまでなおらない",
+   "slug": "bakashinu",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-01T13:51:22+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/113149",
+    "query": "メンバー募集卍(バカは死ぬまでなおらない。)",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E5%8B%9F%E9%9B%86%E5%8D%8D%28%E3%83%90%E3%82%AB%E3%81%AF%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E3%81%AA%E3%81%8A%E3%82%89%E3%81%AA%E3%81%84%E3%80%82%29&idol_type=group",
+    "matchedName": "メンバー募集卍(バカは死ぬまでなおらない。)",
+    "meta": "1人",
+    "queries": [
+     "メンバー募集卍(バカは死ぬまでなおらない。)"
+    ]
+   },
+   "bioJa": "メンバー募集卍(バカは死ぬまでなおらない。)は東京都を拠点に活動するソロアイドル。",
+   "bioJaSource": "https://idolwatch.jp/group/113149",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/bakashinu_"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/bakashinu_",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    }
+   },
+   "photo": "images/bakashinu.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_bakashinu_.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "なにぬねのん",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/NNNN_NON__",
+     "tiktokUrl": "https://www.tiktok.com/@non__nd",
+     "instagramUrl": "https://www.instagram.com/naninune_non_/",
+     "sourceUrl": "https://idolwatch.jp/member/3478",
+     "photo": "images/bakashinu-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/03/profile_NNNN_NON__.jpg",
+     "nameKo": "나니누네논"
+    }
+   ],
+   "memberNames": [
+    "なにぬねのん"
+   ],
+   "membersKo": [
+    "나니누네논"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 이름 검색 'メンバー募集卍(バカは死ぬまでなおらない。)' → https://idolwatch.jp/group/113149 · idolwatch 프로필 https://idolwatch.jp/group/113149",
    "status": "ok"
   }
  }
