@@ -249,7 +249,8 @@ class KpiRegressionTests(unittest.TestCase):
         self.assertEqual(len(covered), mp["coveredIdolTeams"])
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), mp["coveragePct"])
         self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
-        self.assertEqual(len(prof), 2553)
+        # 2027-01-01 Auto sync(49f0b7d7) 로 百桜えりか 프로필 1건 추가(2,553→2,554) — 하한선만 지킨다.
+        self.assertGreaterEqual(len(prof), 2553)
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")

@@ -32,11 +32,11 @@ NORM = idol._norm_name
 SIX = {
     "ふぇありーているず！": {
         "instagram": "https://www.instagram.com/idol_fairy_tales/", "ig": 70932,
-        "tiktok": "https://www.tiktok.com/@idol_fairytales", "tt": 444189,
+        "tiktok": "https://www.tiktok.com/@idol_fairytales", "tt": 444684,
     },
     "のんふぃく！": {
         "instagram": "https://www.instagram.com/nonfic_official/", "ig": 58066,
-        "tiktok": "https://www.tiktok.com/@nonfic_official", "tt": 121348,
+        "tiktok": "https://www.tiktok.com/@nonfic_official", "tt": 121415,
     },
     "仮面女子": {
         "instagram": "https://www.instagram.com/kamenjoshi/", "ig": 55454,
@@ -48,7 +48,7 @@ SIX = {
     },
     "iON!": {
         "instagram": "https://www.instagram.com/ion.idol/", "ig": 19100,
-        "tiktok": "https://www.tiktok.com/@ion_idol_", "tt": 94266,
+        "tiktok": "https://www.tiktok.com/@ion_idol_", "tt": 94649,
     },
     "スリジエ": {
         "instagram": "https://www.instagram.com/cerisier_rev/", "ig": 273817,

@@ -486,7 +486,7 @@ class Round11CoverageTests(unittest.TestCase):
         # 라운드18 병합으로 신규 프로필 15팀 추가(2395 → 2410 · 13팀 + さとりモンスター canon 전용 + 石田みなみ).
         # 2026-12-31 아이미 QA 파트 B(남은 P1): 메타 행 3건(衣装：羊コーデ · 東京アイドル劇場（アイゲキ） · お目当て無し) 제거(2497 → 2494).
         # 2026-12-31 라운드24 병합: 신규 프로필 19팀 추가(2494 → 2523).
-        self.assertEqual(len(self.prof_doc["teams"]), 2553)
+        self.assertEqual(len(self.prof_doc["teams"]), 2554)
 
     def test_ranking_untouched(self):
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
