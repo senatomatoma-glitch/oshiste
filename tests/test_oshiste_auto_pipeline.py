@@ -365,5 +365,16 @@ class SnsTotalsSnapshotReproTests(unittest.TestCase):
         self.assertEqual(cur["counts"]["teams"], 1385)
 
 
+class PortalDuplicateDropTests(unittest.TestCase):
+    """2027-01-01 12:10 JST — 1/1 「IDOL LIVE JAPAN 年越しSP」 중복 행(portal-idol-c644b32331) 드롭."""
+
+    def test_1_1_duplicate_event_is_dropped(self):
+        import sync_idol_stay as sid
+        self.assertIn("portal-idol-c644b32331", sid.DROPPED_EVENT_IDS)
+        kept, dropped = sid.drop_duplicate_events([{"id": "portal-idol-c644b32331"}, {"id": "keep-me"}])
+        self.assertEqual(dropped, 1)
+        self.assertEqual([e["id"] for e in kept], ["keep-me"])
+
+
 if __name__ == "__main__":
     unittest.main()

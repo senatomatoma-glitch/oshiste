@@ -3883,6 +3883,11 @@ DUPLICATE_EVENT_DROP_IDS = (
     #  하루 밀려 다시 들어온 행이다 — idolgenba 도 1/1 페이지(6756a93f…)를 12/31 本페이지(a877708b…)로 308 리다이렉트로 합쳤다.
     #  이 중복 행을 빼고, 12/31 本편 portal-idol-4ab6803cd1(같은 a877708b 페이지 · 200)을 정본으로 둔다.
     "portal-idol-936172a272",
+    # 2027-01-01 12:10 JST 후속 — 같은 공연의 1/1 행 portal-idol-c644b32331 이 아직 D-DAY 카드로 남아 있었다
+    #  (시작 시각 없음 → 종료 추정 endAt 2027-01-02T00:30). detailUrl https://idolgenba.com/events/6756a93f-8b25-4a36-84f3-b9fd27c9c565 은
+    #  308 → https://idolgenba.com/events/a877708b-2ae1-4ac7-8e95-22e419d5e95b 「IDOL LIVE JAPAN 年越しSP（2026年12月31日(木) YOKOHAMA COAST garage+）」 = 12/31 本편과 같은 페이지.
+    #  같은 공연 TIGET https://tiget.net/events/547301 (200) 은 12/31 18:20~1/1 05:00 에 이미 끝났고, 12/31 本편(portal-idol-4ab6803cd1)은 종료 시각 기준으로 이미 빠졌다 → 1/1 중복 행을 뺀다.
+    "portal-idol-c644b32331",
 )
 DUPLICATE_EVENT_DROP_SET = frozenset(DUPLICATE_EVENT_DROP_IDS)
 # 2026-12-31 아카네 4시간 QA Part C (접수 큐 132행 · P0) — 입장권이 아닌 카드 3장.
