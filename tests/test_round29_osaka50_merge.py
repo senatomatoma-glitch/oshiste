@@ -36,6 +36,7 @@ NEW_PROFILES = {
     "有村彩杏": {"photo": True, "base": "大阪"},
     "CHiYO": {"photo": True, "base": "大阪"},
     "SnowDream": {"photo": False, "base": None},
+    "苺ねむ": {"photo": False, "base": "大阪"},
 }
 ARTIST = (
     "あかね", "たかりな", "蟹江敬子", "尾形春水", "LYL", "Eye(@_Eye_0_)", "川村玲奈",
@@ -57,7 +58,7 @@ class Round29Osaka50Tests(unittest.TestCase):
         cls.tby = {_norm(t["name"]): t for t in cls.teams if t.get("name")}
 
     def test_profile_count_and_new_profiles(self):
-        self.assertEqual(len(self.prof), 2551)
+        self.assertEqual(len(self.prof), 2552)
         for name, exp in NEW_PROFILES.items():
             p = self.pby.get(_norm(name))
             self.assertIsNotNone(p, name)

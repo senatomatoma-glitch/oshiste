@@ -181,9 +181,9 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         # 2026-12-31 라운드28 병합 뒤 + 아이미 delta2 9팀 → aimi 817 · miyu_instagram 968.
-        self.assertEqual(self.summary["totalTeams"], 2551)
-        self.assertEqual(self.summary["canonicalTeams"], 2493)  # 2027-01-01 신규 프로필 10팀 → 2483→2493
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 821)
+        self.assertEqual(self.summary["totalTeams"], 2552)
+        self.assertEqual(self.summary["canonicalTeams"], 2494)  # 2027-01-01 신규 프로필 11팀 → 2483→2494
+        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 822)
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 968)
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 912)  # 2027-01-01 大福あん TikTok 링크 신규 프로필 → 912
         self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3166)
@@ -212,7 +212,7 @@ class PiukyunProfileTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         # 2026-12-31 22:29 자동싱크로 신규 idol 팀 11개 추가(3,530→3,541) → 커버 3,439 = 97.12% · 빈 idol 102 · 팀 5,097 · 프로필 2,541.
-        self.assertEqual(len(self.prof_doc["teams"]), 2551)
+        self.assertEqual(len(self.prof_doc["teams"]), 2552)
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 팀 5,324 · 커버 3,449 = 91.36% · 빈 idol 326.
         # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — missing_profiles 계약 데이터와 정합성으로 확인한다.
         mp = json.loads((ROOT / "data" / "targets" / "missing_profiles.json").read_text(encoding="utf-8"))
