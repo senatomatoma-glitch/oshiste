@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import oshiste_landing as landing  # noqa: E402
 import oshiste_rookies as rook  # noqa: E402
+import sync_idol_stay as idol  # noqa: E402
 
 WJ = "\u2060"
 NBSP = "\u00a0"
@@ -52,6 +53,21 @@ class ProtectTitleTests(unittest.TestCase):
         self.assertEqual(landing.protect_title("大阪お披露目無銭公演 -黎明-"), "大阪お披露目無銭公演 -黎明-")
         self.assertEqual(landing.protect_title(""), "")
 
+    def test_nowrap_html_wraps_bang_phrase_and_tokens(self):
+        # Safari(WKWebView) 는 break-word 에서 WJ 를 무시하고 `!` 를 쪼개므로 nowrap span 으로 묶는다(IMG_5606)
+        html = landing.protect_title_html("あかつきフェス with チアフル☆メルティー DEBUT LIVE!!")
+        self.assertIn('<span class="nw">DEBUT LIVE!!</span>', html)
+        self.assertTrue(html.endswith('<span class="nw">DEBUT LIVE!!</span>'))
+        tok = landing.protect_title_html("LEVEL UP!!〜ふぁんたす！新体制お披露目対バン〜")
+        self.assertIn('<span class="nw">UP!!</span>', tok)
+        self.assertIn('<span class="nw">ふぁんたす！</span>', tok)
+        self.assertIn('<span class="nw">無銭！ぷちわんまん！</span>', landing.protect_title_html("無銭！ぷちわんまん！「みんなに会いたくて🐏」"))
+        self.assertEqual(landing.protect_title_html("大阪お披露目無銭公演 -黎明-"), "大阪お披露目無銭公演 -黎明-")
+        self.assertEqual(landing.protect_title_html(""), "")
+        # 너무 긴 토막은 묶지 않는다(좁은 화면 가로 넘침 방지)
+        long_bang = "あ" * 30 + "！"
+        self.assertNotIn('class="nw"', landing.protect_title_html(long_bang))
+
 
 class RookiesMobileUiTests(unittest.TestCase):
     @classmethod
@@ -66,12 +82,23 @@ class RookiesMobileUiTests(unittest.TestCase):
         self.assertIn("word-break: keep-all", rule)
         self.assertIn("overflow-wrap: break-word", rule)
         self.assertNotIn("overflow-wrap: anywhere", rule)
-        # 지금 화면의 문제 제목(あかつきフェス … DEBUT LIVE!!)에는 NBSP·WORD JOINER 가 붙어 있다
+        # 지금 화면의 문제 제목(あかつきフェス … DEBUT LIVE!!)에는 NBSP·WORD JOINER 와 nowrap span 이 함께 있다
         card = self.cards.get("portal-gori-ab0321035e") or next((t for t in self.cards.values() if "DEBUT LIVE" in t), None)
         self.assertIsNotNone(card)
         self.assertIn("DEBUT" + NBSP + "LIVE" + WJ + "!", card)
-        # 카드 제목 생성은 공통 헬퍼(protect_title)를 거친다
-        self.assertIn("landing.protect_title", read("scripts/oshiste_rookies.py"))
+        self.assertIn('data-ko-html="', card)
+        self.assertIn('data-ja-html="', card)
+        self.assertIn('&lt;span class=&quot;nw&quot;&gt;DEBUT LIVE!!&lt;/span&gt;', card)
+        self.assertIn('<span class="nw">DEBUT LIVE!!</span></h3>', card)
+        # 카드 제목 생성은 공통 헬퍼(protect_title · protect_title_html)를 거친다
+        src = read("scripts/oshiste_rookies.py")
+        self.assertIn("landing.protect_title(", src)
+        self.assertIn("landing.protect_title_html(", src)
+        # 공통 CSS nowrap 유틸 + language toggle 도 html 쌍을 반영한다
+        self.assertIn(".nw { white-space: nowrap; }", read("assets/landing.css"))
+        js = read("assets/landing.js")
+        self.assertIn('el.getAttribute(lang === "ja" ? "data-ja-html" : "data-ko-html")', js)
+        self.assertIn("el.innerHTML = html;", js)
 
     def test_2_schedule_text_is_separate_meta_line(self):
         # 시간 문구(.rk-time)는 지도 버튼과 같은 보조 줄(.rk-meta-sub) 안에서 왼쪽, 지도는 오른쪽
@@ -129,9 +156,11 @@ class SharedOtherPagesTests(unittest.TestCase):
         src = read("scripts/oshiste_landing.py")
         self.assertIn("def protect_title", src)
         self.assertIn("protect_title(ev.get(\"artistKo\")", src)
-        # 실제 생성 페이지(osaka-chika-idol)의 あかつきフェス 제목에 보호 문자가 들어갔다
+        # 실제 생성 페이지(osaka-chika-idol)의 あかつきフェス 제목에 보호 문자·nowrap span 이 들어갔다
         page = read("osaka-chika-idol.html")
         self.assertIn("DEBUT" + NBSP + "LIVE" + WJ + "!", page)
+        self.assertIn('<span class="nw">DEBUT LIVE!!</span>', page)
+        self.assertIn("protect_title_html", src)
 
     def test_free_live_title_uses_break_word_and_helper(self):
         html = read("free-live.html")
@@ -141,16 +170,27 @@ class SharedOtherPagesTests(unittest.TestCase):
         self.assertIn("overflow-wrap: break-word", rule)
         self.assertNotIn("overflow-wrap: anywhere", rule)
         self.assertIn(WJ, html)
-        self.assertIn("landing.protect_title", read("scripts/oshiste_free_live.py"))
+        self.assertIn('<span class="nw">', html)
+        self.assertIn('data-ko-html="', html)
+        src = read("scripts/oshiste_free_live.py")
+        self.assertIn("landing.protect_title", src)
+        self.assertIn("landing.protect_title_html", src)
 
     def test_idol_stay_artist_protected_and_venue_map_uniform(self):
         src = read("scripts/sync_idol_stay.py")
-        self.assertIn("oshiste_landing.protect_title(artist_ko)", src)
-        self.assertIn("oshiste_landing.protect_title(artist_ja)", src)
+        self.assertIn("oshiste_landing.protect_title_html(artist_ko)", src)
+        self.assertIn("highlight_idol_keyword_nowrap(artist_ja)", src)
+        self.assertIn("oshiste_landing.protect_title_html(artist_ja)", src)
+        # nowrap+키워드 강조 결합(키워드 없는 제목은 기존 highlight 와 같은 출력)
+        self.assertEqual(idol.highlight_idol_keyword_nowrap("天女神樂主催『鳴海旭生誕祭2026』"),
+                         "天女神樂主催『鳴海旭<mark class=\"kw-mark\">生誕</mark>祭2026』")
+        out = idol.highlight_idol_keyword_nowrap("あかつきフェス with チアフル☆メルティー DEBUT LIVE!!")
+        self.assertRegex(out, r'<span class="nw">DEBUT (<mark class="kw-mark">[^<]+</mark> )?.*!!</span>')
         self.assertIn('<div class="meta-item venue-item">', src)
         tpl = read("config/idol_stay_template.html")
         rule = css_rule(tpl, ".meta-item.venue-item .meta-val")
         self.assertIn("flex: 1 1 0", rule)
+        self.assertIn(".nw { white-space: nowrap; }", tpl)
 
     def test_venues_mobile_action_row_fills_rows(self):
         css = read("assets/venues.css")

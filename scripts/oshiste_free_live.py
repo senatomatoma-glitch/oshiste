@@ -838,10 +838,14 @@ def render_card(ev: dict, today: datetime.date) -> str:
     parts.append('</div>')
 
     # ── 제목 — 끝 `!`/`!!` 가 한 글자만 다음 줄로 떨어지지 않게 표시용으로 붙여 준다
-    title_ko = landing.protect_title(ev.get("titleKo") or ev.get("titleJa") or "")
-    title_ja = landing.protect_title(ev.get("titleJa") or ev.get("titleKo") or "")
-    parts.append('<h3 class="fl-title" data-ko="%s" data-ja="%s">%s</h3>' % (
-        esc(title_ko), esc(title_ja), esc(title_ko)))
+    raw_ko = ev.get("titleKo") or ev.get("titleJa") or ""
+    raw_ja = ev.get("titleJa") or ev.get("titleKo") or ""
+    title_ko = landing.protect_title(raw_ko)
+    title_ja = landing.protect_title(raw_ja)
+    title_ko_html = landing.protect_title_html(raw_ko)
+    title_ja_html = landing.protect_title_html(raw_ja)
+    parts.append('<h3 class="fl-title" data-ko="%s" data-ja="%s" data-ko-html="%s" data-ja-html="%s">%s</h3>' % (
+        esc(title_ko), esc(title_ja), esc(title_ko_html), esc(title_ja_html), title_ko_html))
 
     # ── 회장 · 시간
     meta = []

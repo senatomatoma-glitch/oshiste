@@ -453,3 +453,6 @@ a.ev-venue { color: var(--accent-strong); text-decoration: underline; text-under
 @media (max-width: 899.98px) {
   .chip { min-height: 32px; padding: 4px 10px; line-height: 1.15; }
 }
+
+/* 2027-01-01 제목 감탄부호 nowrap — protect_title_html() 이 감싼 `.nw` 토막이 줄바꿈되지 않게(Safari 포함) */
+.nw { white-space: nowrap; }

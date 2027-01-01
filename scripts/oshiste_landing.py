@@ -87,6 +87,76 @@ def protect_title(text) -> str:
     return s
 
 
+_TITLE_TRAIL_BANG_RE = re.compile(r"([0-9A-Za-z][!-~]{0,20})\s+([0-9A-Za-z][!-~]{0,20}[!！]+)$")
+_TITLE_BANG_TOKEN_RE = re.compile(r"[0-9A-Za-z\u00c0-\u024f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3☆♡_]+[!！]+")
+
+
+def _title_units(text: str) -> int:
+    """대략적인 표시 폭(전각 2 · 반각 1) — nowrap 로 묶어도 한 줄을 넘지 않을 길이인지 판단용."""
+    n = 0
+    for ch in text:
+        o = ord(ch)
+        wide = (0x1100 <= o <= 0x115F or 0x2E80 <= o <= 0xA4CF or 0xAC00 <= o <= 0xD7A3
+                or 0xF900 <= o <= 0xFAFF or 0xFE30 <= o <= 0xFE4F or 0xFF00 <= o <= 0xFF60
+                or 0xFFE0 <= o <= 0xFFE6)
+        n += 2 if wide else 1
+    return n
+
+
+def title_nowrap_ranges(text) -> list:
+    """제목에서 nowrap(<span class="nw">)로 묶을 [start, end) 구간 목록.
+
+    - 제목이 `!`/`!!` 로 끝나고 마지막 두 낱말이 영문·숫자면 `DEBUT LIVE!!` 전체를 한 덩어리로.
+    - 그 밖의 `!`/`！` 가 붙은 낱말(`UP!!`, `무료！`, `あんすっ!`)도 각각 한 덩어리로 묶는다.
+    - 토막이 너무 길면(대략 전각 12자 초과) 묶지 않는다 — 좁은 화면에서 가로로 넘치지 않게.
+    """
+    s = re.sub(r"\s+([!！])", r"\1", str(text or ""))   # "안스 !" → "안스!"
+    if not s.strip():
+        return []
+    stripped = s.rstrip()
+    ranges = []
+    trailing = None
+    m = _TITLE_TRAIL_BANG_RE.search(stripped)
+    if m:
+        trailing = (m.start(), len(stripped))
+        if _title_units(stripped[m.start():]) <= 24:
+            ranges.append(trailing)
+    for mm in _TITLE_BANG_TOKEN_RE.finditer(stripped):
+        a, b = mm.start(), mm.end()
+        if trailing and a >= trailing[0] and b <= trailing[1]:
+            continue
+        if _title_units(mm.group(0)) <= 24:
+            ranges.append((a, b))
+    ranges.sort()
+    merged = []
+    for a, b in ranges:
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    return merged
+
+
+def protect_title_html(text) -> str:
+    """제목 표시용 HTML — 끝 `!`/`!!` 가 붙은 낱말과 `DEBUT LIVE!!` 같은 마무리 구를
+    <span class="nw">(white-space: nowrap)</span> 로 묶는다.
+
+    WORD JOINER(U+2060)·NBSP 만으로는 Safari(WKWebView)의 `overflow-wrap: break-word` 가
+    감탄부호 사이를 쪼개 `!` 한 글자가 다음 줄로 떨어졌다(IMG_5606). nowrap span 은 모든
+    브라우저에서 줄바꿈을 막는다.
+    """
+    s = re.sub(r"\s+([!！])", r"\1", str(text or ""))
+    if not s:
+        return ""
+    out, pos = [], 0
+    for a, b in title_nowrap_ranges(s):
+        out.append(esc(s[pos:a]))
+        out.append('<span class="nw">%s</span>' % esc(s[a:b]))
+        pos = b
+    out.append(esc(s[pos:]))
+    return "".join(out)
+
+
 # --------------------------------------------------------------------------- 날짜 표기
 
 def _date(iso: str):
@@ -436,13 +506,16 @@ def render_card(ev: dict, guide_slug) -> str:
         links.append('<a class="ev-link map" href="%s" target="_blank" rel="noopener" %s>📍 지도</a>' % (
             esc(mp), pa("📍 지도", "🗺️ Googleマップ")))
     links_html = ('<div class="ev-links">%s</div>' % "".join(links)) if links else ""
+    artist_ko_html = protect_title_html(ev.get("artistKo") or "")
+    artist_ja_html = protect_title_html(ev.get("artistJa") or "")
+    artist_html_attrs = ' data-ko-html="%s" data-ja-html="%s"' % (esc(artist_ko_html), esc(artist_ja_html))
     return (
         '<article class="ev-card" data-event="%s" data-date="%s">'
         '<div class="ev-head">'
         '<span class="ev-cat" %s>%s</span>'
         '<span class="ev-date" %s>%s</span>'
         '</div>'
-        '<p class="ev-artist" %s>%s</p>'
+        '<p class="ev-artist" %s%s>%s</p>'
         '%s'
         '<div class="ev-meta">%s<span class="ev-time" %s>%s</span></div>'
         '%s'
@@ -451,8 +524,8 @@ def render_card(ev: dict, guide_slug) -> str:
         eid, esc(start),
         pa(ev.get("catKo") or "", ev.get("catJa") or ""), esc(ev.get("catKo") or ""),
         pa(range_ko(start, end), range_ja(start, end)), esc(range_ko(start, end)),
-        pa(protect_title(ev.get("artistKo") or ""), protect_title(ev.get("artistJa") or "")),
-        esc(protect_title(ev.get("artistKo") or "")),
+        pa(protect_title(ev.get("artistKo") or ""), protect_title(ev.get("artistJa") or "")), artist_html_attrs,
+        artist_ko_html,
         tour_html,
         venue_html,
         pa(ev.get("timeKo") or "", ev.get("timeJa") or ""), esc(ev.get("timeKo") or ""),

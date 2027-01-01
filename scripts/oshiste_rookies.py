@@ -1163,10 +1163,14 @@ def render_card(ev: dict, today: datetime.date) -> str:
         parts.append('<div class="rk-thumb"><img class="rk-photo" src="%s" alt="팀 사진" '
                      'data-alt-ko="팀 사진" data-alt-ja="グループ写真" loading="lazy"></div>' % esc(photo))
     parts.append('<div class="rk-main">')
-    title_ko = landing.protect_title(ev.get("titleKo") or ev.get("titleJa"))
-    title_ja = landing.protect_title(ev.get("titleJa") or ev.get("titleKo"))
-    parts.append('<h3 class="rk-title" %s>%s</h3>' % (
-        pa(title_ko, title_ja), esc(title_ko)))
+    raw_title_ko = ev.get("titleKo") or ev.get("titleJa")
+    raw_title_ja = ev.get("titleJa") or ev.get("titleKo")
+    title_ko = landing.protect_title(raw_title_ko)
+    title_ja = landing.protect_title(raw_title_ja)
+    title_ko_html = landing.protect_title_html(raw_title_ko)
+    title_ja_html = landing.protect_title_html(raw_title_ja)
+    parts.append('<h3 class="rk-title" %s data-ko-html="%s" data-ja-html="%s">%s</h3>' % (
+        pa(title_ko, title_ja), esc(title_ko_html), esc(title_ja_html), title_ko_html))
     if profile.get("bioKo") or profile.get("bioJa"):
         parts.append('<p class="rk-bio" %s>%s</p>' % (
             pa(profile.get("bioKo") or "", profile.get("bioJa") or ""),

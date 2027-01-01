@@ -8151,6 +8151,42 @@ def highlight_idol_keyword(text) -> str:
     return "".join(out)
 
 
+def highlight_idol_keyword_nowrap(text) -> str:
+    """공연명 안의 아이돌 키워드 <mark class="kw-mark"> 와 함께, 끝 `!`/`!!` 토막을
+    <span class="nw">(white-space: nowrap)</span> 로 묶는다(Safari 포함 감탄부호 쪼개짐 방지).
+
+    키워드 강조가 없을 때(자동 카드)는 oshiste_landing.protect_title_html 로 충분하다.
+    """
+    s = re.sub(r"\s+([!！])", r"\1", "" if text is None else str(text))
+    kw_ranges, seen = [], set()
+    for m in _IDOL_KW_HL.finditer(s):
+        word = m.group(0)
+        key = word.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        kw_ranges.append((m.start(), m.end()))
+    items = [("<span class=\"nw\">", "</span>", a, b) for a, b in oshiste_landing.title_nowrap_ranges(s)]
+    items += [("<mark class=\"kw-mark\">", "</mark>", a, b) for a, b in kw_ranges]
+    events = []
+    for op, cl, a, b in items:
+        events.append((a, 1, -(b - a), op))   # 열기: 바깥(긴 것) 먼저
+        events.append((b, 0, (b - a), cl))     # 닫기: 안쪽(짧은 것) 먼저 · 같은 자리에서 닫기가 먼저
+    events.sort(key=lambda e: (e[0], e[1], e[2]))
+    out, pos, i = [], 0, 0
+    while i < len(events):
+        p = events[i][0]
+        if p > pos:
+            out.append(esc(s[pos:p]))
+        while i < len(events) and events[i][0] == p:
+            out.append(events[i][3])
+            i += 1
+        pos = p
+    if pos < len(s):
+        out.append(esc(s[pos:]))
+    return "".join(out)
+
+
 # --------------------------------------------------------------------------- event info (공연 상세)
 
 _DETAIL_PLACEHOLDER_TIME = ("공식 안내 확인", "공식 일정 확인", "공식 스케줄 확인", "추후 공개",
@@ -9176,11 +9212,9 @@ def render_card(ev: dict, av: dict, today: datetime.date, mini: bool = False,
 
     # --- 표시 텍스트 KO/JA 쌍 ---
     artist_ko, artist_ja = _pair(ev["artist"], "artist", ja=_ev_ja(ev, "artistJa"))
-    # 표시용 제목 — 끝 `!`/`!!` 가 한 글자만 다음 줄로 떨어지지 않게 붙여 준다(원본 데이터는 그대로)
-    artist_ko_disp = oshiste_landing.protect_title(artist_ko)
-    artist_ja_disp = oshiste_landing.protect_title(artist_ja)
-    artist_ko_html = esc(artist_ko_disp)
-    artist_ja_html = highlight_idol_keyword(artist_ja_disp) if kw_kw else esc(artist_ja_disp)
+    # 표시용 제목 — 끝 `!`/`!!` 토막을 nowrap span 으로 묶어 한 글자 `!` 가 다음 줄로 떨어지지 않게(원본 데이터는 그대로)
+    artist_ko_html = oshiste_landing.protect_title_html(artist_ko)
+    artist_ja_html = highlight_idol_keyword_nowrap(artist_ja) if kw_kw else oshiste_landing.protect_title_html(artist_ja)
     artist_attrs = _html_attrs(artist_ko_html, artist_ja_html)
 
     tour_ko, tour_ja = _pair(ev.get("tour") or "", "tour", ja=_ev_ja(ev, "tourJa"))

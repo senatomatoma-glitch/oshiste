@@ -50,6 +50,12 @@
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("data-lang", lang);
     document.querySelectorAll("[data-ko][data-ja]").forEach(function (el) {
+      /* data-ko-html / data-ja-html 이 있으면 그 마크업(예: 제목의 nowrap span)을 유지한 채 바꾼다 */
+      var html = el.getAttribute(lang === "ja" ? "data-ja-html" : "data-ko-html");
+      if (html !== null) {
+        el.innerHTML = html;
+        return;
+      }
       el.textContent = el.getAttribute(lang === "ja" ? "data-ja" : "data-ko");
     });
     document.querySelectorAll("[data-aria-ko][data-aria-ja]").forEach(function (el) {
