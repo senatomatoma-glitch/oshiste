@@ -214,12 +214,14 @@ class PiukyunProfileTests(unittest.TestCase):
         # 2026-12-31 22:29 자동싱크로 신규 idol 팀 11개 추가(3,530→3,541) → 커버 3,439 = 97.12% · 빈 idol 102 · 팀 5,097 · 프로필 2,541.
         self.assertEqual(len(self.prof_doc["teams"]), 2541)
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 팀 5,324 · 커버 3,449 = 91.36% · 빈 idol 326.
-        self.assertEqual(len(teams), 5324)
-        self.assertEqual(len(idol_teams), 3775)
-        self.assertEqual(len(covered), 3449)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
-        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
-        self.assertEqual(len(idol_teams) - len(covered), 326)
+        # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — missing_profiles 계약 데이터와 정합성으로 확인한다.
+        mp = json.loads((ROOT / "data" / "targets" / "missing_profiles.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(teams), self.teams_doc["counts"]["teams"])
+        self.assertEqual(len(idol_teams), mp["totalIdolTeams"])
+        self.assertEqual(len(covered), mp["coveredIdolTeams"])
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), mp["coveragePct"])
+        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
+        self.assertEqual(len(idol_teams) - len(covered), mp["totalEmpty"])
 
     def test_tiktok_and_protected_regressions(self):
         self.assertEqual(self.ms["counts"]["tiktok"], 2878)

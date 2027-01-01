@@ -243,9 +243,12 @@ class KpiRegressionTests(unittest.TestCase):
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in pby]
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36%.
-        self.assertEqual(len(idol_teams), 3775)
-        self.assertEqual(len(covered), 3449)
-        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
+        # 팀 목록은 자동싱크마다 늘 수 있다 — missing_profiles 계약 데이터와 정합성으로 확인한다.
+        mp = _load("data/targets/missing_profiles.json")
+        self.assertEqual(len(idol_teams), mp["totalIdolTeams"])
+        self.assertEqual(len(covered), mp["coveredIdolTeams"])
+        self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), mp["coveragePct"])
+        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
         self.assertEqual(len(prof), 2541)
 
     def test_tiktok_floor_and_kids_hold(self):

@@ -233,10 +233,13 @@ class NewMembers5Tests(unittest.TestCase):
         self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6944)
         mp = _load("data/targets/missing_profiles.json")
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36% · 빈 팀 326.
-        self.assertEqual(mp["totalEmpty"], 326)
-        self.assertEqual(mp["coveragePct"], 91.36)
-        self.assertEqual(mp["coveredIdolTeams"], 3449)
-        self.assertEqual(mp["totalIdolTeams"], 3775)
+        # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — idol_teams.json 과 정합성으로 확인한다.
+        idol_teams = [t for t in _load("data/idol_teams.json")["teams"] if t.get("target_type") == "idol"]
+        self.assertEqual(mp["totalIdolTeams"], len(idol_teams))
+        self.assertEqual(mp["coveredIdolTeams"] + mp["totalEmpty"], mp["totalIdolTeams"])
+        self.assertEqual(mp["coveragePct"], round(mp["coveredIdolTeams"] / mp["totalIdolTeams"] * 100, 2))
+        self.assertGreaterEqual(mp["coveragePct"], 91.3)
+        self.assertEqual(mp["holdKidsCount"], 2)
 
     def test_evidence_and_protections(self):
         ev_ice = self.pby["あいすなっつ"]["evidence"]

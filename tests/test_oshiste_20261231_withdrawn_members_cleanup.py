@@ -193,8 +193,10 @@ class WithdrawnMembersCleanupTests(unittest.TestCase):
         self.assertIn("cocotte1227", {m["handle"] for m in self.ms["members"]})
         self.assertIn("manana_flower_m", {m["handle"] for m in self.ms["members"]})
         mp = _load("data/targets/missing_profiles.json")
-        self.assertEqual(mp["totalEmpty"], 326)  # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) 포함
-        self.assertEqual(mp["coveragePct"], 91.36)
+        # 팀 목록은 자동싱크마다 늘 수 있다 — missing_profiles 내부 정합성으로 확인한다.
+        self.assertEqual(mp["coveredIdolTeams"] + mp["totalEmpty"], mp["totalIdolTeams"])
+        self.assertEqual(mp["coveragePct"], round(mp["coveredIdolTeams"] / mp["totalIdolTeams"] * 100, 2))
+        self.assertGreaterEqual(mp["coveragePct"], 91.3)
 
     def test_protected_sets_and_sources(self):
         for rel in ("data/idol_team_profiles.json", "data/idol_teams.json",
@@ -211,9 +213,10 @@ class WithdrawnMembersCleanupTests(unittest.TestCase):
         idol_teams = [t for t in self.teams["teams"] if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or idol._norm_name(t["name"]) in {idol._norm_name(n) for n in pnames}]
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36%.
-        self.assertEqual(len(covered), 3449)
-        self.assertEqual(len(idol_teams), 3775)
-        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.36)
+        mp = _load("data/targets/missing_profiles.json")
+        self.assertEqual(len(covered), mp["coveredIdolTeams"])
+        self.assertEqual(len(idol_teams), mp["totalIdolTeams"])
+        self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
 
     def test_public_guard_allows_comma_formatted_counts(self):
         # ads.html 공연 수 '2,805건' 처럼 천 단위 콤마 숫자는 호실 번호 오탐이 아니다.
