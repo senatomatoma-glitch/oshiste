@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T02:34:03+09:00",
+ "generatedAt": "2027-01-02T02:59:42+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
-  "teams": 5374,
+  "teams": 5375,
   "gender": {
    "male": 52,
    "female": 144,
    "mixed": 10,
-   "null": 5168
+   "null": 5169
   },
   "category": {
-   "underground": 3176,
+   "underground": 3177,
    "major": 470,
    "artist": 1458,
    "null": 270
@@ -27,7 +27,7 @@
    "ボーカル": 7
   },
   "target_type": {
-   "idol": 3672,
+   "idol": 3673,
    "artist": 1636,
    "character": 66,
    "celebrity": 0
@@ -74722,6 +74722,80 @@
    "evidence": ""
   },
   {
+   "name": "SORRY.IDOL",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/49854 · 공식 사이트 https://timetreeapp.com/public_calendars/plug · 2026-12-30 라운드12 별칭 승격: 'SORRY.IDOL(すみません。)' → SORRY.IDOL 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
+   "photo": "assets/teams/sorryidol.webp",
+   "bioJa": "SORRY.IDOLは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "星沢ひとみ",
+    "雨沢凛",
+    "瀬戸万莉愛",
+    "星野みお",
+    "前花瑳良"
+   ],
+   "links": {
+    "official": "https://timetreeapp.com/public_calendars/plug",
+    "instagram": "https://www.instagram.com/sorry.idol",
+    "x": "https://x.com/sorry_idol_",
+    "youtube": "https://www.youtube.com/channel/UCJqFcLoAE2BWC5pF03SRQDg"
+   },
+   "memberProfiles": [
+    {
+     "name": "星沢ひとみ",
+     "nameKo": "호시자와히토미",
+     "photo": "assets/teams/sorryidol-m1.webp",
+     "xUrl": "https://x.com/hitomin_0112"
+    },
+    {
+     "name": "雨沢凛",
+     "nameKo": "아메사와린",
+     "photo": "assets/teams/sorryidol-m2.webp",
+     "xUrl": "https://x.com/amesw_rin"
+    },
+    {
+     "name": "瀬戸万莉愛",
+     "nameKo": "세토만리아",
+     "photo": "assets/teams/sorryidol-m3.webp",
+     "xUrl": "https://x.com/seto_maria_011"
+    },
+    {
+     "name": "星野みお",
+     "nameKo": "호시노미오",
+     "photo": "assets/teams/sorryidol-m4.webp",
+     "xUrl": "https://x.com/hosinomio"
+    },
+    {
+     "name": "前花瑳良",
+     "nameKo": "마에하나사료",
+     "photo": "assets/teams/sorryidol-m5.webp",
+     "xUrl": "https://x.com/sara_maehana"
+    }
+   ],
+   "aliases": [
+    "雨沢凛",
+    "SORRY.IDOL(すみません。)"
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_sorry_idol_.webp",
+   "membersKo": [
+    "호시자와히토미",
+    "아메사와린",
+    "세토만리아",
+    "호시노미오",
+    "마에하나사료"
+   ]
+  },
+  {
    "name": "STARGLOW",
    "gender": null,
    "category": "major",
@@ -77916,7 +77990,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 4,
@@ -81566,6 +81639,43 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "아이가츠파우"
+  },
+  {
+   "name": "愛野可奈",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "idolwatch 이름 검색 '愛野可奈' → https://idolwatch.jp/group/106253 · idolwatch 프로필 https://idolwatch.jp/group/106253",
+   "photo": "assets/teams/ainokana.webp",
+   "bioJa": "愛野可奈は東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "愛野可奈"
+   ],
+   "links": {
+    "x": "https://x.com/AinoKana",
+    "youtube": "https://www.youtube.com/channel/UCMly8ge_dgp8Afi3Z8oLyTA"
+   },
+   "memberProfiles": [
+    {
+     "name": "愛野可奈",
+     "nameKo": "아이노카나",
+     "photo": "assets/teams/ainokana-m1.webp",
+     "xUrl": "https://x.com/AinoKana"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_AinoKana.webp",
+   "nameKo": "아이노카나",
+   "membersKo": [
+    "아이노카나"
+   ]
   },
   {
    "name": "成沢くれは",
@@ -88829,80 +88939,6 @@
    "evidence": ""
   },
   {
-   "name": "SORRY.IDOL",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/49854 · 공식 사이트 https://timetreeapp.com/public_calendars/plug · 2026-12-30 라운드12 별칭 승격: 'SORRY.IDOL(すみません。)' → SORRY.IDOL 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드12 스캔 별칭 high(표기 괄호 그룹명·공식 X 표기 변형·유닛 편성 대조).",
-   "photo": "assets/teams/sorryidol.webp",
-   "bioJa": "SORRY.IDOLは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "星沢ひとみ",
-    "雨沢凛",
-    "瀬戸万莉愛",
-    "星野みお",
-    "前花瑳良"
-   ],
-   "links": {
-    "official": "https://timetreeapp.com/public_calendars/plug",
-    "instagram": "https://www.instagram.com/sorry.idol",
-    "x": "https://x.com/sorry_idol_",
-    "youtube": "https://www.youtube.com/channel/UCJqFcLoAE2BWC5pF03SRQDg"
-   },
-   "memberProfiles": [
-    {
-     "name": "星沢ひとみ",
-     "nameKo": "호시자와히토미",
-     "photo": "assets/teams/sorryidol-m1.webp",
-     "xUrl": "https://x.com/hitomin_0112"
-    },
-    {
-     "name": "雨沢凛",
-     "nameKo": "아메사와린",
-     "photo": "assets/teams/sorryidol-m2.webp",
-     "xUrl": "https://x.com/amesw_rin"
-    },
-    {
-     "name": "瀬戸万莉愛",
-     "nameKo": "세토만리아",
-     "photo": "assets/teams/sorryidol-m3.webp",
-     "xUrl": "https://x.com/seto_maria_011"
-    },
-    {
-     "name": "星野みお",
-     "nameKo": "호시노미오",
-     "photo": "assets/teams/sorryidol-m4.webp",
-     "xUrl": "https://x.com/hosinomio"
-    },
-    {
-     "name": "前花瑳良",
-     "nameKo": "마에하나사료",
-     "photo": "assets/teams/sorryidol-m5.webp",
-     "xUrl": "https://x.com/sara_maehana"
-    }
-   ],
-   "aliases": [
-    "雨沢凛",
-    "SORRY.IDOL(すみません。)"
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/07/profile_sorry_idol_.webp",
-   "membersKo": [
-    "호시자와히토미",
-    "아메사와린",
-    "세토만리아",
-    "호시노미오",
-    "마에하나사료"
-   ]
-  },
-  {
    "name": "STARRY×NIGHT↗︎",
    "gender": null,
    "category": "underground",
@@ -92234,7 +92270,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 3,
@@ -92628,7 +92663,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 3,
@@ -95908,6 +95942,44 @@
    "nameKo": "코니시케이타"
   },
   {
+   "name": "小鳥遊める",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 3,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/82916",
+   "photo": "assets/teams/merumerochu.webp",
+   "bioJa": "小鳥遊めるは東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "小鳥遊める"
+   ],
+   "links": {
+    "instagram": "https://www.instagram.com/merumeruland/",
+    "x": "https://x.com/merumero_chu",
+    "youtube": "https://www.youtube.com/@merumeruland"
+   },
+   "memberProfiles": [
+    {
+     "name": "小鳥遊める",
+     "nameKo": "쇼토리스사메루",
+     "photo": "assets/teams/merumerochu-m1.webp",
+     "xUrl": "https://x.com/merumero_chu"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_merumero_chu.webp",
+   "nameKo": "쇼토리스사메루",
+   "membersKo": [
+    "쇼토리스사메루"
+   ]
+  },
+  {
    "name": "山内咲奈",
    "gender": null,
    "category": "major",
@@ -96224,44 +96296,6 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "아이시로카나타"
-  },
-  {
-   "name": "愛野可奈",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "idolwatch 이름 검색 '愛野可奈' → https://idolwatch.jp/group/106253 · idolwatch 프로필 https://idolwatch.jp/group/106253",
-   "photo": "assets/teams/ainokana.webp",
-   "bioJa": "愛野可奈は東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "愛野可奈"
-   ],
-   "links": {
-    "x": "https://x.com/AinoKana",
-    "youtube": "https://www.youtube.com/channel/UCMly8ge_dgp8Afi3Z8oLyTA"
-   },
-   "memberProfiles": [
-    {
-     "name": "愛野可奈",
-     "nameKo": "아이노카나",
-     "photo": "assets/teams/ainokana-m1.webp",
-     "xUrl": "https://x.com/AinoKana"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_AinoKana.webp",
-   "nameKo": "아이노카나",
-   "membersKo": [
-    "아이노카나"
-   ]
   },
   {
    "name": "成瀬瑛美",
@@ -96805,7 +96839,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 3,
@@ -97588,7 +97621,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 3,
@@ -109356,7 +109388,6 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse",
     "portal"
    ],
    "eventCount": 2,
@@ -115700,44 +115731,6 @@
    "nameKo": "쇼히나이로하",
    "membersKo": [
     "쇼히나이로하"
-   ]
-  },
-  {
-   "name": "小鳥遊める",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 2,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/82916",
-   "photo": "assets/teams/merumerochu.webp",
-   "bioJa": "小鳥遊めるは東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "小鳥遊める"
-   ],
-   "links": {
-    "instagram": "https://www.instagram.com/merumeruland/",
-    "x": "https://x.com/merumero_chu",
-    "youtube": "https://www.youtube.com/@merumeruland"
-   },
-   "memberProfiles": [
-    {
-     "name": "小鳥遊める",
-     "nameKo": "쇼토리스사메루",
-     "photo": "assets/teams/merumerochu-m1.webp",
-     "xUrl": "https://x.com/merumero_chu"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_merumero_chu.webp",
-   "nameKo": "쇼토리스사메루",
-   "membersKo": [
-    "쇼토리스사메루"
    ]
   },
   {
@@ -136751,6 +136744,18 @@
    "category": "artist",
    "genres": [],
    "target_type": "artist",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 1,
+   "evidence": ""
+  },
+  {
+   "name": "yumenouragawa",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
    "sources": [
     "portal"
    ],
@@ -160907,7 +160912,7 @@
    "genres": [],
    "target_type": "idol",
    "sources": [
-    "livehouse"
+    "portal"
    ],
    "eventCount": 1,
    "evidence": "idolwatch 이름 검색 '絵仁' → https://idolwatch.jp/group/95477 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-e2753af209 (이벤트 https://idolgenba.com/events/d9b435d7-fb3d-4f28-b9f7-d21d22c2e91c)",
@@ -161834,46 +161839,6 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "아오이후우"
-  },
-  {
-   "name": "蒼井めるだ",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "livehouse"
-   ],
-   "eventCount": 1,
-   "evidence": "idolwatch 이름 검색 '蒼井めるだ' → https://idolwatch.jp/group/133053",
-   "photo": "assets/teams/td05159fb.webp",
-   "bioJa": "蒼井めるだは東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "蒼井めるだ"
-   ],
-   "links": {
-    "x": "https://x.com/meruru_aoi",
-    "instagram": "https://www.instagram.com/mell_da_55/",
-    "youtube": "https://www.youtube.com/channel/UCN0r-Rad7crTpVhjQkKyhag",
-    "tiktok": "https://www.tiktok.com/@mell_da_05",
-    "link": "https://lit.link/meruda55"
-   },
-   "memberProfiles": [
-    {
-     "name": "蒼井めるだ",
-     "nameKo": "아오이메루다",
-     "photo": "assets/teams/td05159fb-m1.webp",
-     "xUrl": "https://x.com/meruru_aoi"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_meruru_aoi.webp",
-   "nameKo": "아오이메루다",
-   "membersKo": [
-    "아오이메루다"
-   ]
   },
   {
    "name": "蒼井エイル",
@@ -178700,6 +178665,44 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "스가와라류우타이라"
+  },
+  {
+   "name": "蒼井めるだ",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [],
+   "eventCount": 0,
+   "evidence": "idolwatch 이름 검색 '蒼井めるだ' → https://idolwatch.jp/group/133053",
+   "photo": "assets/teams/td05159fb.webp",
+   "bioJa": "蒼井めるだは東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "蒼井めるだ"
+   ],
+   "links": {
+    "x": "https://x.com/meruru_aoi",
+    "instagram": "https://www.instagram.com/mell_da_55/",
+    "youtube": "https://www.youtube.com/channel/UCN0r-Rad7crTpVhjQkKyhag",
+    "tiktok": "https://www.tiktok.com/@mell_da_05",
+    "link": "https://lit.link/meruda55"
+   },
+   "memberProfiles": [
+    {
+     "name": "蒼井めるだ",
+     "nameKo": "아오이메루다",
+     "photo": "assets/teams/td05159fb-m1.webp",
+     "xUrl": "https://x.com/meruru_aoi"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_meruru_aoi.webp",
+   "nameKo": "아오이메루다",
+   "membersKo": [
+    "아오이메루다"
+   ]
   },
   {
    "name": "藍河あおい",
