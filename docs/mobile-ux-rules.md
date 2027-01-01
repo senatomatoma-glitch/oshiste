@@ -32,9 +32,25 @@
   - **1차(속성 문자열)**: 공통 헬퍼 `oshiste_landing.protect_title()` — `!`/`！` 앞에 WORD JOINER(U+2060)를 넣고, 제목이 `!`/`!!` 로 끝나며 마지막 두 낱말이 영문·숫자면 그 사이 공백을 NBSP 로 바꿔 `data-ko`/`data-ja` 속성에 넣는다.
   - **2차(Safari 대응 · IMG_5606)**: iOS Safari(WKWebView)는 `overflow-wrap: break-word` 에서 U+2060 을 무시하고 `LIVE!!` 사이를 쪼개 마지막 `!` 만 다음 줄로 떨어뜨렸다. 그래서 공통 헬퍼 `oshiste_landing.protect_title_html()` 로 `DEBUT LIVE!!` 같은 마무리 구와 `!`/`！` 가 붙은 낱말 토막(`UP!!`, `무료！`, `あんすっ!`)을 `<span class="nw">…</span>`(`white-space: nowrap`)로 묶어 `data-ko-html`/`data-ja-html` 속성과 제목 안쪽 HTML 에 넣는다. `assets/landing.js` `applyLang()` 은 `data-ko-html`/`data-ja-html` 이 있으면 `textContent` 대신 `innerHTML` 로 바꿔 언어 토글 뒤에도 nowrap span 을 유지한다. 한 줄을 넘을 만큼 긴 토막(대략 전각 12자 초과)은 묶지 않아 가로 넘침을 막는다. 원본 데이터 JSON 은 바꾸지 않는다.
   - 적용: `rookies.html`(생성기 `oshiste_rookies.py`) · `free-live.html`(`oshiste_free_live.py`) · 랜딩 카드(`assets/landing.css` `.ev-artist` `.nw` · `oshiste_landing.py`) · `idol-stay.html` 카드 제목(`sync_idol_stay.py` `render_card` — 키워드 `<mark>` 와 nowrap span 을 함께 그리는 `highlight_idol_keyword_nowrap()`, 템플릿 `.nw` 기존 규칙 사용, 자동싱크가 청크를 다시 만들 때 반영).
-- **회장 + Googleマップ 배치 통일**: `rookies.html` 카드 `.rk-meta` 는 세로 2줄 — ① 회장(`.rk-venue`) 자기 줄 ② 보조 줄(`.rk-meta-sub`) 왼쪽 시간/`공식 스케줄 확인`(`.rk-time`) + 오른쪽 `Googleマップ` 미니 칩(`.rk-meta .rk-link.map`, `margin-left: auto`, 32px). 카드 썸네일·회장명 길이와 상관없이 모든 카드가 같은 구조다. `idol-stay.html` 카드는 장소 `.meta-item.venue-item .meta-val { flex: 1 1 0 }` 로 긴 회장명일 때만 회장 칸이 줄바꿈되고 지도 칩은 오른쪽 같은 줄에 남는다.
+- **회장 + Googleマップ 배치 통일**: `rookies.html` 카드 `.rk-meta` 는 세로 2줄 — ① 회장(`.rk-venue`) 자기 줄 ② 보조 줄(`.rk-meta-sub`) 왼쪽 시간/`공식 스케줄 확인`(`.rk-time`) + 오른쪽 `Googleマップ` 미니 칩(`.rk-meta .rk-link.map`, `margin-left: auto`, 32px). 카드 썸네일·회장명 길이와 상관없이 모든 카드가 같은 구조다. `idol-stay.html` 카드는 장소 줄을 2열 그리드로 둔다(아래 5번 · 2027-01-01 핫픽스 IMG_5609 로 `flex: 1 1 0` 을 대체) — 긴 회장명은 회장 칸 안에서만 줄바꿈되고 지도 칩은 오른쪽 같은 줄에 남는다.
 - **액션 버튼 줄 가득 채우기**: `.rk-links` 의 각 버튼은 `flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 11px; min-height: 36px` — 줄이 넘치면 각 줄을 가득 채워 마지막 버튼 하나만 왼쪽에 작게 남지 않는다. `venues.html` 의 `.venue-link` 도 모바일(≤599.98px)에서 같은 `flex: 1 1 auto` 컴팩트 규칙. `free-live.html` `.fl-links` 는 3버튼이 390px 한 줄에 들어가 그대로 둔다.
 - **팀 CTA 문구 통일**: `rookies.html` `📅 이 팀 공연·숙소 보기` / `📅 このチームの公演・宿泊を見る` — 링크 `idol-stay.html?team=<팀명>` 이 팀 공연과 그 공연의 숙소 빈방을 함께 보여 주므로 JA 도 숙박을 포함한다. `ranking.js` 팀 링크 aria 도 `공연·숙소 보기` / `の公演・宿泊を見る` 로 맞췄다(팀 모달의 「다른 공연 보기」는 JA/KO 서로 일치해 유지).
 - **점검 결과 실제 문제가 없던 곳**: `anniversary.html` · `ranking.html` · `news.html` · `top.html`(액션 줄이 flex-grow 로 이미 가득 참) 은 390px JA/KO 에서 제목 외톨이 줄·야경 문구 옆 지도·버튼 외톨이 없음. `free-live.html` · 랜딩 페이지는 `공식 스케줄 확인` 이 이미 회장 옆 일반 메타 톤(`.ev-time`/`.fl-time`)이고 지도는 별도 액션 줄이라 2·3번 문제 없음 — 1번(제목)과 free-live 버튼은 공통 규칙으로 점검만 했다.
 
 회귀 테스트: `tests/test_oshiste_20270101_rookies_mobile_ui.py`.
+
+## 5. 🚨 핫픽스 — 회장 + 지도 줄: `flex: 1 1 0` 금지, 2열 그리드 (2027-01-01 · IMG_5609)
+
+- **증상**: 세나님 모바일 캡처(`idol-stay.html` 390px · `上月せれな NEW YEAR LIVE 2027` 카드)에서 `渋谷duo MUSIC EXCHANGE` 가 **한 글자씩 세로로 쌓여** 카드가 거대한 빈 공간(높이 ≈400px)으로 부풀고, `会場` 라벨은 가운데, `🗺️ Googleマップ` 칩만 아래 줄로 밀렸다. 40장 전 카드에서 같은 붕괴(회장 칸 폭 0px).
+- **원인**: 4번에서 넣은 모바일(≤599.98px) `.meta-item.venue-item .meta-val { flex: 1 1 0 }`. `.meta-item` 은 `flex-wrap: wrap` 이고 라벨 `.meta-lbl { flex: 1 0 100% }` 이 첫 줄을 꽉 채우는데, **flex-basis 0 인 회장 칸은 "폭 0" 이라 라벨과 같은 줄에 그대로 들어가 버린다**(줄바꿈이 일어나지 않음). 그 줄의 남는 공간이 0 이라 flex-grow 도 0 → 회장명이 폭 0 칸 안에서 `overflow-wrap: anywhere` 로 한 글자씩 세로로 쌓임. 지도 칩은 다음 줄로 밀렸다. (iOS Safari·Chromium 둘 다 같은 계산.)
+- **규칙**: 회장 줄을 **2열 그리드**로 둔다.
+  - `.meta-item.venue-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; align-items: center; }`
+  - `.meta-item.venue-item .meta-lbl { grid-column: 1 / -1; }` (라벨은 윗줄 전체)
+  - `.meta-item.venue-item .meta-val { grid-column: 1; grid-row: 2; min-width: 0; }` (회장 칸이 남는 너비를 가득 쓰고 그 안에서만 줄바꿈)
+  - `.meta-item.venue-item > .venue-map-link.meta-map, .meta-item.venue-item > .venue-guide-link.meta-map { grid-row: 2; margin-left: 0; justify-self: end; }` (지도·가이드 칩은 2열 오른쪽 같은 줄. 칩이 2개면 6px 간격으로 3열에 나란히 — auto 열)
+  - **`flex-basis: 0` 금지** — `flex: 1 1 0` 계열 규칙을 다시 넣지 않는다. 라벨과 같은 줄로 넘어가 폭 0 이 된다.
+- **좁은 폰(≤389.98px)**: 회장 칸이 좁아져 긴 회장명이 3줄로 부풀지 않게 회장명만 `12px·줄간격 1.3`, 칩 `9px·padding 2px 6px`, `column-gap: 4px`. JA 지도 칩(`🗺️ Googleマップ`)은 KO(`📍 지도`)보다 약 2배 넓어(≈89px vs ≈43px) `html[data-lang="ja"]` 회장명은 `11px`. 390px 이상은 기존 13px 그대로.
+- **확인(실브라우저 · Chromium 390×844 · 320×844 · KO/JA · 전 40장)**: `.venue-item` 폭 336/266px · 높이 최대 55.9px(390 JA 2칩 카드), 최소 회장 칸 폭 112.9px(320 JA 2칩 카드) · 회장명 최대 3줄 · 가로 넘침 0. `渋谷duo MUSIC EXCHANGE` 는 390px 1줄. 데스크톱 규칙은 손대지 않는다.
+- 생성 페이지(`idol-stay.html`) `<style>` 은 템플릿(`config/idol_stay_template.html`)과 바이트 동일하게 맞춘다(자동싱크가 템플릿으로 다시 그린다).
+
+회귀 테스트: `tests/test_oshiste_20270101_venue_grid_hotfix.py` (정적 CSS 규칙 + Playwright 실브라우저 390/320 · KO/JA 전 카드 `width ≥ 100px · height ≤ 60px`, Playwright 없는 CI 는 skip).

@@ -188,8 +188,10 @@ class SharedOtherPagesTests(unittest.TestCase):
         self.assertRegex(out, r'<span class="nw">DEBUT (<mark class="kw-mark">[^<]+</mark> )?.*!!</span>')
         self.assertIn('<div class="meta-item venue-item">', src)
         tpl = read("config/idol_stay_template.html")
-        rule = css_rule(tpl, ".meta-item.venue-item .meta-val")
-        self.assertIn("flex: 1 1 0", rule)
+        # 2027-01-01 핫픽스(IMG_5609): `flex: 1 1 0` 은 라벨과 같은 줄에 들어가 폭 0 으로 무너졌다 → 회장 줄은 2열 그리드.
+        # 상세 가드: tests/test_oshiste_20270101_venue_grid_hotfix.py
+        self.assertNotIn(".meta-item.venue-item .meta-val { flex: 1 1 0; }", tpl)
+        self.assertIn(".meta-item.venue-item { display: grid; grid-template-columns: minmax(0, 1fr) auto;", tpl)
         self.assertIn(".nw { white-space: nowrap; }", tpl)
 
     def test_venues_mobile_action_row_fills_rows(self):

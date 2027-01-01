@@ -1620,9 +1620,14 @@
       .meta-item { display: flex; flex-wrap: wrap; align-items: center; }
       .meta-item .meta-lbl { flex: 1 0 100%; }
       .meta-item .meta-val { flex: 1 1 auto; min-width: 0; }
-      /* 회장 + Googleマップ — 긴 회장명이어도 지도 칩이 다음 줄로 밀리지 않고 회장 칸만 줄바꿈되게 */
-      .meta-item.venue-item .meta-val { flex: 1 1 0; }
       .meta-item > .venue-map-link.meta-map, .meta-item > .venue-guide-link.meta-map { margin-top: 0; margin-left: auto; flex: 0 0 auto; min-height: 24px; padding: 2px 8px; font-size: 10px; }
+      /* 회장 + Googleマップ (2027-01-01 핫픽스 · IMG_5609) — 2열 그리드: 회장 칸(1열)이 남는 너비를 가득 쓰고 그 안에서만 줄바꿈,
+         지도/가이드 칩은 오른쪽(2열) 같은 줄. `flex: 1 1 0` 은 라벨(flex 1 0 100%)과 같은 줄에 들어가 폭 0 으로 무너져
+         회장명이 한 글자씩 세로로 쌓였으므로 flex-basis 0 을 쓰지 않는다. */
+      .meta-item.venue-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; align-items: center; }
+      .meta-item.venue-item .meta-lbl { grid-column: 1 / -1; }
+      .meta-item.venue-item .meta-val { grid-column: 1; grid-row: 2; min-width: 0; }
+      .meta-item.venue-item > .venue-map-link.meta-map, .meta-item.venue-item > .venue-guide-link.meta-map { grid-row: 2; margin-left: 0; justify-self: end; }
       .tags { gap: 4px; }
       .dday, .cat-pill, .region-pill, .nook-pill, .overlap-pill, .auto-pill, .fan-pill, .vbadge, .info-pill, .kw-pill { font-size: 10px; padding: 3.5px 6px; }
       .card-tools { margin: -6px -8px -6px 0; }
@@ -1644,6 +1649,15 @@
       .stub-actions.row-3 { gap: 5px; }
       .stub-actions.row-3 .btn-ics, .stub-actions.row-3 .btn-detail { padding: 0 8px; }
       .stub-actions.row-3 .btn-airbnb { padding: 0 6px; }
+    }
+
+    /* 좁은 폰(≤389.98px) — 회장 칸이 좁아져 긴 회장명이 3줄로 부풀지 않게 회장명 12px·줄간격 1.3, 칩 9px 로 한 단계씩 줄인다(IMG_5609).
+       JA 지도 칩은 `🗺️ Googleマップ` 이라 KO `📍 지도` 보다 약 2배 넓어(≈89px vs ≈43px) 회장명을 11px 로 한 단계 더 줄인다. */
+    @media (max-width: 389.98px) {
+      .meta-item.venue-item { column-gap: 4px; }
+      .meta-item.venue-item .meta-val { font-size: 12px; line-height: 1.3; }
+      .meta-item.venue-item > .venue-map-link.meta-map, .meta-item.venue-item > .venue-guide-link.meta-map { font-size: 9px; padding: 2px 6px; }
+      html[data-lang="ja"] .meta-item.venue-item .meta-val { font-size: 11px; }
     }
 
     /* 데스크톱(≥900px) — 기존 헤더·KPI 유지, 시트는 중앙 팝오버 */
