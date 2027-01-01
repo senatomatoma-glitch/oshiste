@@ -409,7 +409,7 @@ class Round14CoverageTests(unittest.TestCase):
         #   → 6,996명 · 1,390팀 · membersUnderground 6,447 · teamsUnderground 1,332.
         self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1386)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
                                                  "teamsMajor": 59, "teamsUnderground": 1327})
         # 초등학생 팀 제외 유지(라운드13 보존)

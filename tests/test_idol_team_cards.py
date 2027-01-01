@@ -411,16 +411,21 @@ class Batch2ProfileMergeTests(unittest.TestCase):
         self.assertEqual(len(team.get("links") or {}), 3)
         self.assertEqual(team["links"].get("youtube"), "https://www.youtube.com/@I.VILLofficial")
 
-    def test_ochame_members_all_have_photo_2026_12_29(self):
-        # 2026-12-29 빈 사진 1차 보강: おちゃめぼしくん = idolwatch 멤버 아이콘 반영 → 7/7.
+    def test_ochame_members_2027_01_01_official_6_people(self):
+        # 2027-01-01 공식 검증: おちゃめぼしくん은 마스코트(공식 사이트 Birthplace universe · Blood Type 星)라
+        # 사람 멤버에서 제외, 甘野もも는 2026-12-20 졸업·퇴소(공식 X), 椎名みく는 2026-12-21 신 개인 아샤신(新個人アー写) 공개로
+        # 합류한 현행 6명. 사진 6/6 (m8 = 椎名みく 공식 X 아바타 300×300 webp).
         team = self.t_by[idol._norm_name("おちゃメンタル☆パーティー")]
         mp = team["memberProfiles"]
-        self.assertEqual(len(mp), 7)
+        self.assertEqual([m["name"] for m in mp], ["山川さくら", "遠山澪香", "日向めい", "藤宮ゆな", "青羽こすず", "椎名みく"])
+        self.assertEqual(team["members"], ["山川さくら", "遠山澪香", "日向めい", "藤宮ゆな", "青羽こすず", "椎名みく"])
         self.assertTrue(all(m.get("photo") for m in mp))
-        ochame = next(m for m in mp if m["name"] == "おちゃめぼしくん")
-        self.assertEqual(ochame.get("photo"), "assets/teams/ochamental-m6.webp")
-        self.assertEqual(ochame.get("nameKo"), "오차메보시쿤")
-        self.assertEqual(sum(1 for m in mp if m.get("photo")), 7)
+        self.assertEqual(sum(1 for m in mp if m.get("photo")), 6)
+        miku = next(m for m in mp if m["name"] == "椎名みく")
+        self.assertEqual(miku.get("photo"), "assets/teams/ochamental-m8.webp")
+        self.assertEqual(miku.get("nameKo"), "시이나미쿠")
+        self.assertNotIn("おちゃめぼしくん", team["members"])
+        self.assertNotIn("甘野もも", team["members"])
 
     def test_envy_paranoid_preserved_with_ko_bio(self):
         team = self.t_by["envyparanoid"]

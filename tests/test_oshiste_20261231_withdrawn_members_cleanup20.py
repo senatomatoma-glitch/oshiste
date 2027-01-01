@@ -241,12 +241,12 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         self.assertEqual(c["partialTeams"], 156)
         self.assertEqual(c["fullTeams"], 1230)
         self.assertEqual(c["collected"], 7045)
-        self.assertEqual(c["totalMembers"], 8076)
+        self.assertEqual(c["totalMembers"], 8075)
         cov = self.mf["coverage"]
         self.assertEqual(cov["uniqueMembers"], 6944)
-        self.assertEqual(cov["totalMembers"], 8076)
+        self.assertEqual(cov["totalMembers"], 8075)
         self.assertEqual(cov["collected"], 7045)
-        self.assertEqual(cov["ratio"], round(7045 / 8076.0, 4))
+        self.assertEqual(cov["ratio"], round(7045 / 8075.0, 4))
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6945)))
         self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1387)))
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
@@ -288,7 +288,7 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
 
     def test_targets_queue_updated(self):
         sm = _load("data/targets/summary.json")
-        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3167)
+        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3168)
         self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6944)
         ig = (ROOT / "data/targets/miyu_member_ig_targets.csv").read_text(encoding="utf-8")
         for h in ("amiri_irine", "miyu_sekaie", "para_mei", "eika_cer", "maika_a_bj", "rinka_ppc",

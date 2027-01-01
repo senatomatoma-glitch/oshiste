@@ -1386,6 +1386,7 @@
       var x = String(m.xUrl || "").trim();
       var ig = String(m.instagramUrl || "").trim();
       var tt = String(m.tiktokUrl || "").trim();
+      var sr = String(m.showroomUrl || "").trim();
       out.push({
         name: name,
         nameKo: nameKo,
@@ -1393,7 +1394,8 @@
         photo: restricted ? "" : safeUrl(m.photo),
         xUrl: restricted ? "" : (/^https:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(x) ? x : ""),
         instagramUrl: restricted ? "" : (/^https:\/\/(?:www\.)?instagram\.com\//i.test(ig) ? ig : ""),
-        tiktokUrl: restricted ? "" : (/^https:\/\/(?:www\.)?tiktok\.com\//i.test(tt) ? tt : "")
+        tiktokUrl: restricted ? "" : (/^https:\/\/(?:www\.)?tiktok\.com\//i.test(tt) ? tt : ""),
+        showroomUrl: restricted ? "" : (/^https:\/\/(?:www\.)?showroom-live\.com\//i.test(sr) ? sr : "")
       });
     });
     return out;
@@ -1486,7 +1488,39 @@
     if (buf) out.push(buf);
     return out.filter(function (x) { return x; });
   }
-  /* 일반 텍스트 → [{text, wrap}] 그룹. 문장부호 뭉침은 앞 낱말과 한 묶음(wrap=true). */
+  /* ── 🧩 단어 경계 줄바꿈 기회(<wbr>) — 2027-01-01 팀 소개 줄바꿈(글자 중간 끊김) 개선 ─────────
+   * iOS Safari(WKWebView)는 word-break: auto-phrase 를 지원하지 않아 keep-all 폴백 상태에서
+   * overflow-wrap: break-word 가 「アイドルグルー / プ」「ハイテンショ / ン元気」처럼 글자 중간을 끊는다.
+   * 공통 해법: 같은 문자군(가타카나·한자·히라가나·영숫자)이 이어지는 곳은 끊지 않고,
+   * 문자군이 바뀌는 낱말 경계에만 <wbr>(줄바꿈 기회)을 넣는다.
+   *  · アイドルグループ · ハイテンション · 大阪府 · 活動中 처럼 같은 문자군 덩어리는 통째 유지
+   *  · 닫는 문장부호 뒤(。|현재)는 허용, 여는 괄호 뒤·닫는 문장부호 앞·기호(☆ 등) 옆은 금지
+   *  · 한국어·공백·영문 단어 사이는 기존 공백/keep-all 줄바꿈에 맡기고 건드리지 않는다 */
+  function jaCharClass(ch) {
+    if (!ch) return "";
+    var o = ch.charCodeAt(0);
+    if (o >= 0x3041 && o <= 0x3096) return "h";                       // 히라가나
+    if ((o >= 0x30A1 && o <= 0x30FA) || (o >= 0x30FC && o <= 0x30FF)) return "k"; // 가타카나 · ー
+    if ((o >= 0x3400 && o <= 0x4DBF) || (o >= 0x4E00 && o <= 0x9FFF) || ch === "々") return "c"; // 한자
+    if ((o >= 0x30 && o <= 0x39) || (o >= 0xFF10 && o <= 0xFF19)) return "d";   // 숫자
+    if ((o >= 0x41 && o <= 0x5A) || (o >= 0x61 && o <= 0x7A) || (o >= 0xFF21 && o <= 0xFF3A) || (o >= 0xFF41 && o <= 0xFF5A)) return "a"; // 영문
+    if (/\s/.test(ch)) return "s";
+    if ("。、！？!?）)」』】］]".indexOf(ch) >= 0) return "p";     // 닫는 문장부호
+    if ("「（(『【［[{".indexOf(ch) >= 0) return "o";            // 여는 괄호
+    return "x";                                                   // 기호(☆·♪ 등)
+  }
+  function jaWbrAllowed(prevText, nextText) {
+    if (!prevText || !nextText) return false;
+    var a = jaCharClass(prevText.charAt(prevText.length - 1));
+    var b = jaCharClass(nextText.charAt(0));
+    if (!a || !b) return false;
+    if (a === "s" || b === "s" || a === "o" || b === "p" || a === "x" || b === "x") return false;
+    if (a === b) return false;   // 같은 문자군(アイドルグループ · ハイテンション · 大阪府)은 통째 유지
+    // 숫자와 일본어 문자가 붙은 곳(6人 · 2026年)은 끊지 않는다
+    if ((a === "d" && (b === "h" || b === "k" || b === "c")) || (b === "d" && (a === "h" || a === "k" || a === "c"))) return false;
+    return true;
+  }
+  /* 일반 텍스트 → [{text, wrap, wbrAfter}] 그룹. 문장부호 뭉침은 앞 낱말과 한 묶음(wrap=true). */
   function jaPunctGroups(text) {
     var s = String(text == null ? "" : text);
     if (!s) return [];
@@ -1505,6 +1539,7 @@
     for (var g = 0; g < groups.length; g++) {
       var grp = groups[g];
       var last = grp.charAt(grp.length - 1);
+      var startLen = out.length;
       // 낱말이 앞에 있고 문장부호로 끝나는 묶음만 nowrap — 단독 문장부호·공백은 그대로
       if (isJaPunct(last) && !isJaPunct(grp.charAt(0)) && !/^\s+$/.test(grp)) {
         var punctTail = "";
@@ -1519,16 +1554,21 @@
       } else {
         out.push({ text: grp, wrap: false });
       }
+      // 다음 묶음과의 사이가 낱말 경계이면 줄바꿈 기회(<wbr>)를 이 묶음 끝에 붙인다. (nw 로 쪼갠 묶음은 마지막 토막에만)
+      if (g < groups.length - 1 && out.length > startLen && /[^。、！？!?）)]/.test(grp) && jaWbrAllowed(grp, groups[g + 1])) {
+        out[out.length - 1].wbrAfter = true;
+      }
     }
     return out;
   }
   /* 일반 텍스트 → 문장부호 보호 HTML(테스트·디버그용). 화면은 appendJaPunct 로 노드를 만든다. */
   function protectJaPunctHtml(text) {
     return jaPunctGroups(text).map(function (g) {
-      return g.wrap ? '<span class="nw">' + escHtml(g.text) + "</span>" : escHtml(g.text);
+      var html = g.wrap ? '<span class="nw">' + escHtml(g.text) + "</span>" : escHtml(g.text);
+      return g.wbrAfter ? html + "<wbr>" : html;
     }).join("");
   }
-  /* 부모 노드에 문장부호 보호 토막을 붙인다 — <span class="nw"> + 일반 텍스트 노드. */
+  /* 부모 노드에 문장부호 보호 토막을 붙인다 — <span class="nw"> + 일반 텍스트 노드 + 단어 경계 <wbr>. */
   function appendJaPunct(parent, text) {
     var groups = jaPunctGroups(text);
     for (var i = 0; i < groups.length; i++) {
@@ -1537,6 +1577,7 @@
       if (grp.wrap) parent.appendChild(el("span", "nw", grp.text));
       else if (typeof document.createTextNode === "function") parent.appendChild(document.createTextNode(grp.text));
       else parent.appendChild(el("span", null, grp.text));
+      if (grp.wbrAfter) parent.appendChild(el("wbr"));
     }
     return parent;
   }

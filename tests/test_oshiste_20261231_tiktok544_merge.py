@@ -190,8 +190,8 @@ class TikTok544MergeTests(unittest.TestCase):
     def test_profiles_and_teams_tiktok_counts(self):
         pc = sum(1 for t in self.prof["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         tc = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
-        self.assertEqual(pc, 3124)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행 = 3,133 (교체 9 는 자리 그대로)
-        self.assertGreaterEqual(tc, 3124)   # 3,037 + 94 신규 빈칸 + 2 중복 표기 행 = 3,133 (sync 가 다시 만들 때마다 팀 행이 변동 — 3,133±α)
+        self.assertEqual(pc, 3125)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행 = 3,133 (교체 9 는 자리 그대로)
+        self.assertGreaterEqual(tc, 3125)   # 3,037 + 94 신규 빈칸 + 2 중복 표기 행 = 3,133 (sync 가 다시 만들 때마다 팀 행이 변동 — 3,133±α)
         # 프로필 URL 이 죽은 흔적(@yuna_hkt48)이나 보호 팀에 새 tiktokUrl 0
         for t in self.prof["teams"]:
             for m in t.get("memberProfiles") or []:

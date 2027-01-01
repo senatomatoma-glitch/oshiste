@@ -310,15 +310,15 @@ class Batch46Tests(unittest.TestCase):
         c, cov = self.mf["counts"], self.mf["coverage"]
         self.assertEqual(c["members"], 6944)       # 6,949 − 12 + 7
         self.assertEqual(c["collected"], 7045)     # 7,050 − 12 + 7
-        self.assertEqual(c["totalMembers"], 8076)  # 8,088 − 19 + 8
+        self.assertEqual(c["totalMembers"], 8075)  # 8,088 − 19 + 8
         self.assertEqual(c["teams"], 1386)
         self.assertEqual(c["partialTeams"], 156)
         self.assertEqual(c["fullTeams"], 1230)
         self.assertEqual(c["quarantined"], 1)
         self.assertEqual(cov["uniqueMembers"], 6944)
-        self.assertEqual(cov["totalMembers"], 8076)
+        self.assertEqual(cov["totalMembers"], 8075)
         self.assertEqual(cov["collected"], 7045)
-        self.assertEqual(cov["ratio"], round(7045 / 8076.0, 4))
+        self.assertEqual(cov["ratio"], round(7045 / 8075.0, 4))
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
                                                  "teamsMajor": 59, "teamsUnderground": 1327})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6945)))

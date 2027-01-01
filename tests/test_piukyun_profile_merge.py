@@ -186,7 +186,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 859)  # 2027-01-01 new_sns_scan 반영 + 최소 프로필 2팀(YouTube 없음) → 859
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1102)  # 2027-01-01 new_sns_scan IG 126건 병합 → 1102
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1074)  # 2027-01-01 new_sns_scan TikTok 158건 병합 → 1074
-        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3167)
+        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3168)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
         self.assertEqual(len(hit), 1)
@@ -197,10 +197,10 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8076)
+        self.assertEqual(total_mp, 8075)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8076.0, 4))
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8075.0, 4))
         self.assertEqual(self.mf["coverage"]["collected"], 7045)
         self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1386)

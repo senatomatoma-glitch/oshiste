@@ -230,9 +230,9 @@ class TikTokBatch3MergeTests(unittest.TestCase):
             for mp in t.get("memberProfiles") or []:
                 if mp.get("tiktokUrl"):
                     filled += 1
-        self.assertEqual(filled, 3124)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행
+        self.assertEqual(filled, 3125)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행
         te_filled = sum(1 for t in self.teams["teams"] for mp in (t.get("memberProfiles") or []) if mp.get("tiktokUrl"))
-        self.assertEqual(te_filled, 3124)
+        self.assertEqual(te_filled, 3125)
         # X+IG+TT 멤버 전원의 tiktokUrl 핸들이 프로필 tiktokUrl 에 반영
         handles_with_tt = set()
         for t in self.prof["teams"]:

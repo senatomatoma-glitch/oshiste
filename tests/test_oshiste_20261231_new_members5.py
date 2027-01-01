@@ -150,12 +150,12 @@ class NewMembers5Tests(unittest.TestCase):
         self.assertEqual(c["partialTeams"], 156)   # 161 → 158 (3팀 full 전환)
         self.assertEqual(c["fullTeams"], 1230)     # 1,224 → 1,227
         self.assertEqual(c["collected"], 7045)     # 7,045 → 7,050 (+5 실측)
-        self.assertEqual(c["totalMembers"], 8076)
+        self.assertEqual(c["totalMembers"], 8075)
         self.assertEqual(c["quarantined"], 1)
         self.assertEqual(cov["uniqueMembers"], 6944)
-        self.assertEqual(cov["totalMembers"], 8076)
+        self.assertEqual(cov["totalMembers"], 8075)
         self.assertEqual(cov["collected"], 7045)
-        self.assertEqual(cov["ratio"], round(7045 / 8076.0, 4))
+        self.assertEqual(cov["ratio"], round(7045 / 8075.0, 4))
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
                                                  "teamsMajor": 59, "teamsUnderground": 1327})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6945)))
@@ -232,7 +232,7 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_targets_queue_and_missing_profiles(self):
         sm = _load("data/targets/summary.json")
-        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3167)  # IG 링크 보유 멤버만 대상
+        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3168)  # IG 링크 보유 멤버만 대상
         self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6944)
         mp = _load("data/targets/missing_profiles.json")
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36% · 빈 팀 326.

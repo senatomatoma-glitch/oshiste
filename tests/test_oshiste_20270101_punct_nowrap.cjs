@@ -101,8 +101,8 @@ test('protectJaPunctHtml: 앞 낱말 + 문장부호(。 、 ！ ？ ! ? ） )) �
   const html = f(bio);
   assert.ok(html.includes('<span class="nw">グループ。</span>'), 'グループ。 를 nw 로: ' + html);
   assert.ok(html.endsWith('「悪魔闇」。</span>') || /<span class="nw">[^<]*」。<\/span>$/.test(html), '문장 끝 구두점도 nw');
-  // 태그를 벗기면 원문 그대로 (텍스트 손실 0)
-  assert.equal(html.replace(/<\/?span[^>]*>/g, ''), bio);
+  // 태그를 벗기면 원문 그대로 (텍스트 손실 0) — 단어 경계 <wbr> 는 글자가 아니라 줄바꿈 기회라 함께 벗긴다(2027-01-01)
+  assert.equal(html.replace(/<\/?span[^>]*>/g, '').replace(/<wbr>/g, ''), bio);
   // 영문 느낌표·물음표
   assert.ok(f('DEBUT LIVE!!').includes('<span class="nw">LIVE!!</span>'));
   assert.ok(f('本当に？').includes('<span class="nw">本当に？</span>'));

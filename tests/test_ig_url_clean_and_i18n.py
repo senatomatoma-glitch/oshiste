@@ -176,7 +176,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3167)
+        self.assertEqual(len(rows), 3168)
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +187,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3167)
+        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3168)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):

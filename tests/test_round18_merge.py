@@ -363,11 +363,11 @@ class Round18CoverageTests(unittest.TestCase):
     def test_ranking_untouched_except_wonderweed_membercount(self):
         self.assertEqual(self.mf["counts"]["members"], 6944)
         self.assertEqual(self.mf["counts"]["teams"], 1386)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8076)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8076)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["partialTeams"], 156)
         self.assertEqual(self.mf["counts"]["fullTeams"], 1230)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8076.0, 4))
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7045 / 8075.0, 4))
         self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6389,
                                                  "teamsMajor": 59, "teamsUnderground": 1327})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")

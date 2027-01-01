@@ -7869,7 +7869,7 @@ def _clean_member_profiles(items) -> list:
         photo = str(m.get("photo") or "").strip()
         if photo.startswith(("assets/", "https://")):
             item["photo"] = photo
-        for field in ("xUrl", "tiktokUrl", "instagramUrl"):
+        for field in ("xUrl", "tiktokUrl", "instagramUrl", "showroomUrl"):
             url = str(m.get(field) or "").strip()
             if field == "instagramUrl":
                 url = clean_instagram_url(url)  # 2026-12-31 — 추적 쿼리 꼬리표 제거 가드

@@ -105,7 +105,7 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(c["collected"], 7045)
         self.assertEqual(c["fullTeams"], 1230)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6944)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8076.0, 4), places=4)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7045 / 8075.0, 4), places=4)
         self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1327)
         self.assertIn("2027-01-01", self.mf["availableSnapshots"])
         snap = _load("data/follower_snapshots/2027-01-01.json")
