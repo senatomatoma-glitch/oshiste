@@ -133,12 +133,12 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
 
     def test_counts_and_x_null_rows(self):
         c = self.doc["counts"]
-        self.assertEqual(c["teams"], 1555)
-        self.assertEqual(c["x"], 1386)
-        self.assertEqual(c["soloRecovered"], 169)
-        self.assertEqual(len(self.solo), 169)
-        self.assertEqual((c["youtube"], c["instagram"], c["tiktok"]), (1182, 729, 771))
-        self.assertEqual(c["uncollectedTeams"]["x"], 169)
+        self.assertEqual(c["teams"], 1601)
+        self.assertEqual(c["x"], 1534)
+        self.assertEqual(c["soloRecovered"], 67)
+        self.assertEqual(len(self.solo), 67)
+        self.assertEqual((c["youtube"], c["instagram"], c["tiktok"]), (1202, 743, 785))
+        self.assertEqual(c["uncollectedTeams"]["x"], 67)
         for t in self.solo:
             self.assertIsNone(t["x"], t["name"])
             self.assertNotIn("x", t["platforms"], t["name"])
@@ -149,16 +149,21 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
         for t in self.doc["teams"]:
             if not t.get("soloRecovered"):
                 self.assertIsNotNone(t["x"], t["name"])
-        self.assertEqual(sum(c["badges"].values()), 1555)
+        self.assertEqual(sum(c["badges"].values()), 1601)
 
     def test_core_examples_and_guards(self):
         # 松山あおい 는 74a944af 에서 X 랭킹으로 편입됨 — 다른 X 미등록 솔로로 확인한다
+        # 2027-01-02 X 실측으로 水木春花(X 17,132) 는 X 랭킹 편입 → X 미등록 솔로 복구 예시는 夏焼雅 로 확인
         mizuki = self.by["水木春花"]
-        self.assertIsNone(mizuki["x"])
-        self.assertEqual(mizuki["badge"], "YT+IG+TT")
+        self.assertEqual(mizuki["badge"], "X+YT+IG+TT")
+        self.assertEqual(mizuki["x"], 17132)
+        self.assertIsNone(mizuki.get("soloRecovered"))
+        miyabi = self.by["夏焼雅"]
+        self.assertIsNone(miyabi["x"])
+        self.assertEqual(miyabi["badge"], "YT+IG+TT")
+        self.assertTrue(miyabi.get("soloRecovered"))
         for k in ("youtube", "instagram", "tiktok"):
-            self.assertIsInstance(mizuki[k], int, k)
-        self.assertFalse(mizuki.get("soloRecovered") is not True)
+            self.assertIsInstance(miyabi[k], int, k)
         aoi = self.by["松山あおい"]
         self.assertEqual(aoi["badge"], "X+YT+IG+TT")
         self.assertIsInstance(aoi["x"], int)
@@ -172,9 +177,9 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
             self.assertNotIn(name, self.by, name)
         sr = self.report["soloRecovery"]
         self.assertEqual(sr["soloProfiles"], 287)
-        self.assertEqual(sr["soloMissingFromXRanking"], 233)
-        self.assertEqual(sr["recoveredTeams"], 169)
-        self.assertEqual(sr["byPlatform"], {"youtube": 149, "instagram": 80, "tiktok": 75})
+        self.assertEqual(sr["soloMissingFromXRanking"], 117)
+        self.assertEqual(sr["recoveredTeams"], 67)
+        self.assertEqual(sr["byPlatform"], {"youtube": 61, "instagram": 10, "tiktok": 20})
         self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 24)
         self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 14)
         # FLORERISA 는 YT_MISMATCH 로 기록된다
@@ -187,10 +192,10 @@ class MissingSoloGuardTests(unittest.TestCase):
         rep = guard.scan(ROOT)
         c = rep["counts"]
         self.assertEqual(c["soloProfiles"], 287)
-        self.assertEqual(c["soloWithoutXRanking"], 233)
-        self.assertEqual(c["recovered"], 169)
-        self.assertEqual(c["remaining"], 64)
-        self.assertEqual(c["needsMeasurement"], 45)
+        self.assertEqual(c["soloWithoutXRanking"], 117)
+        self.assertEqual(c["recovered"], 67)
+        self.assertEqual(c["remaining"], 50)
+        self.assertEqual(c["needsMeasurement"], 31)
         self.assertEqual(c["guarded"], 15)
         self.assertEqual(c["excludedByQualityGuard"], 1)
         self.assertEqual(c["noLinks"], 3)
@@ -198,21 +203,21 @@ class MissingSoloGuardTests(unittest.TestCase):
         self.assertEqual(rep["alarms"], {"xRankingMissingFromSnsTotals": [], "soloSourceOkNotInTotals": []})
         self.assertEqual(rep["qualityExcludedNames"], ["FLORERISA"])
         self.assertIn("FLORERISA", rep["guardedNames"] + rep["qualityExcludedNames"] + rep["noLinksNames"] + rep["needsMeasurementNames"])
-        self.assertEqual(len(rep["byPlatform"]["x"]), 45)
+        self.assertEqual(len(rep["byPlatform"]["x"]), 31)
         self.assertEqual({k: len(v) for k, v in rep["byPlatform"].items()},
-                         {"youtube": 0, "tiktok": 0, "instagram": 5, "x": 45})
+                         {"youtube": 0, "tiktok": 0, "instagram": 5, "x": 31})
         # 저장된 JSON·CSV 가 scan 결과와 일치
         j = read_json("data/targets/missing_solo_sns.json")
         self.assertEqual(j["counts"], c)
-        self.assertEqual(len(j["items"]), 64)
+        self.assertEqual(len(j["items"]), 50)
         with (ROOT / "data/targets/missing_solo_sns.csv").open(encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
-        self.assertEqual(len(rows), 45)
+        self.assertEqual(len(rows), 31)
         self.assertEqual(rows[0]["status"], "needs_measurement")
-        self.assertEqual([r["priority_rank"] for r in rows], [str(i) for i in range(1, 46)])
+        self.assertEqual([r["priority_rank"] for r in rows], [str(i) for i in range(1, 32)])
         # ::warning 한 줄 출력
         lines = guard.emit_warnings(rep)
-        self.assertTrue(any(l.startswith("::warning::오시스테 X 미등록 솔로 실측 대상 45팀 남음") for l in lines))
+        self.assertTrue(any(l.startswith("::warning::오시스테 X 미등록 솔로 실측 대상 31팀 남음") for l in lines))
 
     def test_synthetic_alarm_fires_when_ok_solo_dropped(self):
         tmp = Path(tempfile.mkdtemp())

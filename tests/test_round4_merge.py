@@ -128,7 +128,7 @@ class Round4MergeTests(unittest.TestCase):
         self.assertEqual(p.get("members"), ["一ノ瀬莉里歌", "堀田怜愛", "桜羽紗矢", "結城仁湖"])
         mps = p.get("memberProfiles") or []
         self.assertEqual(len(mps), 4)
-        self.assertEqual(sum(1 for m in mps if m.get("xUrl")), 3)
+        self.assertEqual(sum(1 for m in mps if m.get("xUrl")), 4)
         t = self.teams.get(NORM("Bybe物語"))
         if t is not None:
             self.assertEqual(t.get("members"), p.get("members"))

@@ -145,7 +145,7 @@ class Round30Osaka8Tests(unittest.TestCase):
         # 2027-01-01 지역(base) 보강 — 별칭 행도 정본 프로필의 base/baseKo 를 상속하면서(base 우선 규칙 그대로)
         # 오사카 분모가 466 → 436 으로 바뀌었다(오사카 공연 별칭 39행이 정본 base(도쿄 등)로 이동 · 9행 유입).
         # 보호/미확인 6팀 외 빈 팀 0 — 실질 비율은 100% 유지.
-        self.assertEqual(round(len(covered) / len(osaka) * 100, 2), 98.63)
+        self.assertEqual(round(len(covered) / len(osaka) * 100, 2), 98.65)
         # 보호/미확인 5팀을 분모에서 뺀 실질 비율 = 100%
         self.assertEqual(len(covered), len(osaka) - len(HOLDS))
         self.assertEqual(round(len(covered) / (len(osaka) - len(HOLDS)) * 100, 2), 100.0)

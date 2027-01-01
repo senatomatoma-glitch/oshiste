@@ -175,13 +175,13 @@ test('quarantineNews: |deltaPct| 큰 순 → 동률이면 |delta| 큰 순 정렬
 
 test('newsItemHtml: 라벨 — 격리 항목만 「자동 보류 확인 중」, 정상 랭킹 멤버는 「급상승 화제 / 급감 확인 중」로 나뉜다', () => {
   const T = core.STR.ko;
-  const heldUp = { handle: 'ic_usagi', name: 'サラ', team: 'アイコノクラズム', previous: 262, current: 366, delta: 104, deltaPct: 0.3969, reason: 'sudden_change_guard' };
+  const heldUp = { handle: 'ic_usagi', name: 'サラ', team: 'アイコノクラズム', previous: 262, current: 383, delta: 121, deltaPct: 0.4618, reason: 'sudden_change_guard' };
   const up = core.newsItemHtml(heldUp, T);
   assert.ok(up.includes('rk-news-item up') && up.includes('data-dir="up"'), up);
   assert.ok(up.includes('rk-news-dir up') && up.includes('🔺 급증'), up);
   assert.ok(up.includes('アイコノクラズム サラ (@ic_usagi)'), up);
-  // #115013 — 증감 숫자도 함께: 262 → 366 (+104 / +39.7%)
-  assert.ok(up.includes('262 → 366 (+104 / +39.7%)'), up);
+  // #115013 — 증감 숫자도 함께: 262 → 383 (+121 / +46.2%)
+  assert.ok(up.includes('262 → 383 (+121 / +46.2%)'), up);
   assert.ok(up.includes('급증 계정 자동 보류 확인 중'), up);
   // 정상 랭킹 멤버(급상승 화제) — 「자동 보류」 금지
   const hotItem = { handle: 'mion12mi20on', name: 'みおん', team: 'himawari（船橋）', previous: 18146, current: 21105, delta: 2959, deltaPct: 2959 / 18146, source: 'members', quarantined: false };
@@ -225,14 +225,14 @@ test('newsDeltaText (#115013): 증감 숫자에 +/− 부호 · 천단위 콤마
 
 /* ---------- #114941 배너 — 실제 비교 기간 표시 ---------- */
 
-test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 01/01 21:47 기준 / JA 12/28〜01/01 21:47 比較', () => {
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 01/01 21:47');
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜01/01 21:47');
+test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 01/02 01:00 기준 / JA 12/28〜01/02 01:00 比較', () => {
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 01/02 01:00');
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜01/02 01:00');
   assert.equal(core.STR.ko.newsPeriod('12/28 → 12/31 23:55'), '12/28 → 12/31 23:55 기준');
   assert.equal(core.STR.ja.newsPeriod('12/28〜12/31 23:55'), '12/28〜12/31 23:55 比較');
   // 통째로 조립
-  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 01/01 21:47 기준');
-  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜01/01 21:47 比較');
+  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 01/02 01:00 기준');
+  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜01/02 01:00 比較');
   // 비교 기준일이 없으면 빈 문자열(지어내지 않는다)
   assert.equal(core.comparisonRange({ checkedAt: '2026-12-30' }, 'ko'), '');
   // checkedAtLabel 이 없으면 checkedAtLatest(ISO) 로
@@ -258,7 +258,7 @@ test('newsValidUntil: checkedAt 기준 7일 뒤가 표시 기한(다음 업데�
 
 /* ---------- 라이브 데이터 ---------- */
 
-test('라이브 데이터: 배너 6명 — 격리 サラ(+39.7%) + 정상 랭킹 급상승 5명(±10% 표시 기준, 랭킹 자동 보류 기준은 그대로)', () => {
+test('라이브 데이터: 배너 6명 — 격리 サラ(+46.2%) + 정상 랭킹 급상승 5명(±10% 표시 기준, 랭킹 자동 보류 기준은 그대로)', () => {
   const news = core.quarantineNews(FOLLOWERS);
   assert.equal(news.total, 6);
   assert.equal(news.hidden, 0);
@@ -269,9 +269,9 @@ test('라이브 데이터: 배너 6명 — 격리 サラ(+39.7%) + 정상 랭킹
   // ① 격리(quarantine) — アイコノクラズム サラ 262→366 (+39.7%)
   assert.equal(sara.handle, 'ic_usagi');
   assert.equal(sara.previous, 262);
-  assert.equal(sara.current, 366);
-  assert.equal(sara.delta, 104);
-  assert.equal(sara.deltaPct, 0.3969);
+  assert.equal(sara.current, 383);
+  assert.equal(sara.delta, 121);
+  assert.equal(sara.deltaPct, 0.4618);
   assert.equal(sara.reason, 'sudden_change_guard');
   assert.equal(sara.team, 'アイコノクラズム');
   assert.equal(sara.name, 'サラ');
@@ -312,7 +312,7 @@ test('라이브 데이터: 배너 6명 — 격리 サラ(+39.7%) + 정상 랭킹
   assert.ok(!inRanking.has('ic_usagi'), 'quarantined サラ stays out of ranking');
   // 라벨 분리 — サラ만 자동 보류 라벨
   const htmlSara = core.newsItemHtml(sara, core.STR.ko);
-  assert.ok(htmlSara.includes('アイコノクラズム サラ (@ic_usagi)') && htmlSara.includes('262 → 366 (+104 / +39.7%)'), htmlSara);
+  assert.ok(htmlSara.includes('アイコノクラズム サラ (@ic_usagi)') && htmlSara.includes('262 → 383 (+121 / +46.2%)'), htmlSara);
   assert.ok(htmlSara.includes('급증 계정 자동 보류 확인 중'), htmlSara);
   const htmlMion = core.newsItemHtml(mion, core.STR.ko);
   assert.ok(htmlMion.includes('himawari（船橋） みおん (@mion12mi20on)') && htmlMion.includes('18,146 → 21,105 (+2,959 / +16.3%)'), htmlMion);

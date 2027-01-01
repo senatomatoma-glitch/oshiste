@@ -326,7 +326,7 @@ class Round15CategoryNullTests(unittest.TestCase):
         # 보강한 10팀 멤버 49명·팀 10행은 underground 로 채워졌다(2026-12-31 탈퇴·졸업 정리로 るみのん° 4명 제거 → 47명).
         touched_m = [m for m in self.mf["members"] if NORM(m.get("team") or "") in {NORM(x) for x in NULL_CATEGORY_TEAMS}]
         touched_t = [t for t in self.mf["teams"] if NORM(t.get("name") or "") in {NORM(x) for x in NULL_CATEGORY_TEAMS}]
-        self.assertEqual(len(touched_m), 47)
+        self.assertEqual(len(touched_m), 48)
         self.assertEqual(len(touched_t), 10)
         self.assertTrue(all(m["category"] == "underground" for m in touched_m))
         self.assertTrue(all(t["category"] == "underground" and t["tier"] == "underground" for t in touched_t))

@@ -143,7 +143,7 @@ class Round23NonIdolTests(unittest.TestCase):
         self.assertEqual(nn & rank_member_teams, set())
         self.assertEqual(nn & rank_member_names, set())
         # 별칭 이름 '叶' 은 다른 팀(あたまのなかは8ビット⁉︎) 멤버 랭킹 레코드와만 정규화 키가 겹친다(동명이인).
-        self.assertEqual({NORM(a) for a, _ in ALIASES} & rank_member_names, {NORM("叶")})
+        self.assertEqual({NORM(a) for a, _ in ALIASES} & rank_member_names, {NORM("叶"), NORM("涼凪ゆゆ")})
 
 
 class Round23AliasTests(unittest.TestCase):
@@ -201,7 +201,8 @@ class Round23AliasTests(unittest.TestCase):
         mp = p["memberProfiles"][-1]
         self.assertEqual(mp.get("name"), "涼凪ゆゆ")
         self.assertEqual(mp.get("xUrl"), "https://x.com/kimiao_yuyu")
-        self.assertNotIn("photo", mp)
+        self.assertTrue(mp.get("photo"))
+        self.assertTrue((ROOT / mp["photo"]).is_file())
         self.assertEqual(p["members"][:5], ["日向瀬ゆら", "月乃ルナ", "雨宮るか", "朝日奈由莉", "姫翠める"])
 
     def test_marinasu_members_and_bio_fix(self):
@@ -448,12 +449,12 @@ class Round23CoverageTests(unittest.TestCase):
         self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6945)  # 2026-12-31 보호 팀·멤버 30명 제외
-        self.assertEqual(self.mf["counts"]["teams"], 1386)  # 2026-12-31 보호 5팀 제외
+        self.assertEqual(self.mf["counts"]["members"], 7211)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["teams"], 1534)  # 2026-12-31 보호 5팀 제외
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
 
     def test_protected_items_preserved(self):
         for fn, exp in SNAPSHOT_SHA256.items():

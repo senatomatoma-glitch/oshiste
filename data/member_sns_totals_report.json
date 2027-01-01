@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-01T21:47:03+09:00",
+ "generatedAt": "2027-01-02T01:16:03+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 1980604,
- "sha256": "602791c1c477ef7d566ccabb234c265fe7353a9181b4199233564b352d5091ac",
+ "outBytes": 2042556,
+ "sha256": "f4886ecc1cec9b365ad818b79655969c5460ac2653729c274f1977e52184506b",
  "counts": {
-  "members": 6945,
-  "x": 6945,
+  "members": 7211,
+  "x": 7211,
   "instagram": 2957,
   "tiktok": 2880,
   "badges": {
-   "X": 3562,
+   "X": 3828,
    "X+IG": 503,
    "X+IG+TT": 2454,
    "X+TT": 426
   },
   "uncollected": {
-   "instagram": 3988,
-   "tiktok": 4065
+   "instagram": 4254,
+   "tiktok": 4331
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-01T21:47:03+09:00",
-   "checkedAt": "2027-01-01",
-   "checkedAtLabel": "2027-01-01 21:47 JST",
-   "members": 6945
+   "generatedAt": "2027-01-02T01:16:03+09:00",
+   "checkedAt": "2027-01-02",
+   "checkedAtLabel": "2027-01-02 01:00 JST",
+   "members": 7211
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -651,12 +651,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "6945 vs 6945"
+   "detail": "7211 vs 7211"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "6945 unique"
+   "detail": "7211 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -686,7 +686,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "6945 == 6945"
+   "detail": "7211 == 7211"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -696,7 +696,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "2957 + 3988 == 6945"
+   "detail": "2957 + 4254 == 7211"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -1021,6 +1021,7 @@
   "2027-01-01 유키 배치 4·6 정리 + 신멤버 7명: 랭킹 제거 12명(戦国アニマル 豹真恋鈴 · あずぽめ 二階堂まりぃ·瀬良みむ·羽桜いちか · UPローチ 夢日りか · シンデレラ宣言！ RINA · フルコース 阿部菜々実 · RiNCENT♯ 萌乃ゆき · フィルフェリーチェ 本多りこ·兎牙ハナ · ヴィランの掟 弥羅愛華 · シュレーディンガーの犬 AOI) · 신멤버 7명 X 실측(あまの 1,564 · 上川真凜 2,016 · 彩凪渚 488 · 微睡ねむ 162 · 汐見なの 341 · 優木ちひろ 302 · 睡星ねむこ 13,957) · TikTok statsV2 실측 2명(あまの 523 · 微睡ねむ 248) · members 6,949→6,944 · x 6,949→6,944 · instagram 2,961→2,956 (제거 5명 IG 보유·신규 0) · tiktok 2,881→2,878 (제거 3명·신규 2명) · badges X 3,564→3,563 · X+IG 504→503 · X+IG+TT 2,457→2,453 · X+TT 424→425 · uncollected IG 3,988 그대로 · TT 4,068→4,066. rank 재매핑 = 새 X 랭킹 순. (朝日奈愛는 X 계정 404 → 랭킹 밖).",
   "2027-01-01 ON THE AIR 星花すみれ 졸업(2026-11-24 공식 발표) 정리: 랭킹 1명 제거 — members 6,944→6,943 · x 6,944→6,943 · instagram 2,956 그대로 · tiktok 2,878 그대로 · badges X 3,563→3,562 · X+IG 503·X+IG+TT 2,453·X+TT 425 그대로 (제거 1명 IG·TT 없음). rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-01 松山あおい(@aoi_15candy) 실측 반영: X 26,506(fxtwitter 공개 실측 2027-01-01 20:31 JST) · Instagram 63,898(@aoi_oix2 · result_miyu_ig_2026-12-30_v2) · TikTok 238,672(@aoi_15candy · result_python_tiktok_2026-12-30) — 솔로라 팀 공식 SNS = 본인 계정이라 팀 스냅샷 실측을 그대로 멤버 값으로 쓴다. members 6,943→6,944 · x 6,943→6,944 · instagram 2,956→2,957 · tiktok 2,878→2,879 · badges X+IG+TT 2,453→2,454.",
-  "2027-01-01 椎名みく(@ochapa_miku · おちゃメンタル☆パーティー) 실측 반영: X 383(api.fxtwitter.com/ochapa_miku 공개 실측 2027-01-01 21:47 JST · 팔로워 383 · 보호 아님) · TikTok 90(공개 HTML statsV2 2027-01-01 21:47 JST · uniqueId ochapa_miku · nickname 椎名みく) · Instagram 은 로그인 벽(HTTP 429 → accounts/login)으로 미실측 → 0 이 아니라 null 유지 · uncollected [instagram] · badge X+TT. members 6,944→6,945 · x 6,944→6,945 · instagram 2,957 그대로 · tiktok 2,879→2,880 · badges X+TT 425→426 · uncollected instagram 3,987→3,988 · tiktok 4,065 그대로. rank 재매핑 = 새 X 랭킹 순(椎名みく 6,195위)."
+  "2027-01-01 椎名みく(@ochapa_miku · おちゃメンタル☆パーティー) 실측 반영: X 383(api.fxtwitter.com/ochapa_miku 공개 실측 2027-01-01 21:47 JST · 팔로워 383 · 보호 아님) · TikTok 90(공개 HTML statsV2 2027-01-01 21:47 JST · uniqueId ochapa_miku · nickname 椎名みく) · Instagram 은 로그인 벽(HTTP 429 → accounts/login)으로 미실측 → 0 이 아니라 null 유지 · uncollected [instagram] · badge X+TT. members 6,944→6,945 · x 6,944→6,945 · instagram 2,957 그대로 · tiktok 2,879→2,880 · badges X+TT 425→426 · uncollected instagram 3,987→3,988 · tiktok 4,065 그대로. rank 재매핑 = 새 X 랭킹 순(椎名みく 6,195위).",
+  "2027-01-02 오시스테 X 미수집 멤버 전수 스캔·실측 반영: X 랭킹 신규 266명(프로필 xUrl 실측 A 49 · 솔로 공식 X B 108 · 공식 사이트/링크 멤버 X B 111; 중복 팀 2명 포함 행 0) → members 6945→7211 · x 6945→7211 · instagram 2957 그대로 · tiktok 2880 그대로(신규 멤버 개인 IG/TT 미실측 → null) · badges X 3562→3828 · uncollected instagram 3988→4254 · tiktok 4065→4331. rank 재매핑 = 새 X 랭킹 순."
  ]
 }

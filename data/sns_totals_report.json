@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:47:39+09:00",
+ "generatedAt": "2027-01-02T01:17:02+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -137,8 +137,8 @@
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
   "soloProfiles": 287,
-  "soloMissingFromXRanking": 233,
-  "recoveredTeams": 169,
+  "soloMissingFromXRanking": 117,
+  "recoveredTeams": 67,
   "recoveredNames": [
    "Bless Orchestra",
    "CHiYO",
@@ -147,173 +147,71 @@
    "KiMiNiAiTAi",
    "Lily scall",
    "MISSIW",
-   "MaNaMaNa",
    "Re:んね",
-   "SUPERSTARJULIE",
-   "Suzuha.",
    "TJ(トーンジュエル)",
    "esola",
-   "mimiYu",
-   "nem仔",
-   "ophelia 20mg",
-   "あぷちぇら",
    "あまたてみこ",
    "えまにゃす",
-   "ごいちー",
-   "さくまる。",
    "しゆ。",
-   "じゆりぴ",
    "ちくわﾁｬﾝ",
-   "ちっぽけほのか",
-   "つじりお",
-   "ぬ。みる",
    "はづきちーぬめるてぃーぬ",
-   "はるちろ",
-   "はる陽。",
-   "ふなおいかなみ",
-   "まりえ(45)",
-   "みるかみる",
    "ももにゃん",
-   "ゆいざらす",
    "ゆまっくす",
-   "りりり工房",
    "アイデス",
-   "キラナ",
-   "ジョナゴールド",
    "スーパー・アブソリュート・デス子",
    "ソラマチユズキ",
    "ツキマチ アス",
-   "ディディスコッコ!!DDS!!",
-   "ヤギヌマメイ",
-   "ユノローグ",
-   "一凛",
-   "七海こなみ",
    "七瀬いろは",
-   "上月せれな",
    "不思議BOYS",
-   "亜利美里",
-   "佐倉こうめ",
-   "兎月來夢",
-   "出口陽",
-   "別所あみか",
-   "利根さやな",
-   "加藤いくみ",
-   "勿忘うた",
    "北林楓",
    "千愛ももこ",
-   "卯月ひなみ",
    "吏科帆純",
-   "四季乃",
-   "城田 ゆりあ",
    "塚本のべる",
-   "夏井さら",
    "夏焼雅",
-   "大塚泉穂",
-   "大島はるな",
    "大福あん",
-   "大鈴グミ",
    "奈代みずき(TNG撮影会)",
    "姫乃もえ",
-   "姫翠桃菜",
    "姫野リオ",
-   "姫野香織",
    "室田瑞希",
-   "寺井智子",
    "寿々木はるか",
-   "小原涼",
-   "小日向由衣",
    "小日向雨。",
    "小豆沢あずき",
-   "小鳥遊める",
    "山田菜々",
    "市川美織",
-   "平野友里",
-   "彩星夏海",
-   "彩月莉愛",
-   "愛原まな",
-   "愛未莉叶",
-   "愛野可奈",
-   "成瀬瑛美",
-   "擬人化にゃんた",
-   "文坂なの",
-   "早乙女麗那",
    "明地まどか",
    "星名美怜",
-   "星宮める",
-   "星海しおり",
-   "月丘つかさ",
-   "月森楓",
-   "月詠祷叶",
-   "月雲さくら",
    "有村彩杏",
-   "有栖川かがみ",
-   "有栖川雛姫",
    "望月エリス",
-   "木下りこ",
-   "末永香乃",
-   "朱璃晶絵",
    "枕芸者しと",
-   "柊ゆう",
    "柏木由紀",
-   "桃井はるこ",
    "桃崎あやか",
-   "桐亜",
-   "桜かれん",
-   "桜井かのん",
-   "桜音みゆぃ♪",
    "森あんぱん",
-   "榊音結依",
    "武岡あや乃",
-   "水木春花",
-   "江口いちご",
    "江籠裕奈",
-   "澪・モンスター",
    "狐妃-kiki-",
-   "田中美郷",
    "白瀬乃愛(政田桃子)",
    "百桜えりか",
    "相沢瞳",
    "石川彩楓",
-   "磯野未来",
    "神楽ひまり",
    "神楽ひまわり",
-   "神楽ひらん",
-   "空野青空",
-   "竹歳みずほ",
-   "紅波",
    "紫月はう",
    "紫桜倖那",
-   "絵仁",
-   "絵恋ちゃん",
    "美広まりな",
-   "羽生ゆか",
    "花木みなと",
-   "花澤ゆず",
-   "苺愛あまね",
-   "苺菓しえり",
-   "茉白彩聖",
    "茶飯",
-   "荒井優希",
    "菖蒲ル子",
-   "蒼井めるだ",
-   "藍河あおい",
-   "言葉ことね",
-   "赤城はるか",
    "速水らいむ",
-   "道又愛",
    "野田六実",
-   "門松桃永",
-   "青葉蘭世",
    "音宮りる",
    "高柳明音",
    "鹿目凛（ぺろりん先生）",
-   "黒咲りの",
    "＋tic color"
   ],
   "byPlatform": {
-   "youtube": 149,
-   "instagram": 80,
-   "tiktok": 75
+   "youtube": 61,
+   "instagram": 10,
+   "tiktok": 20
   },
   "xNullLargest": [
    {
@@ -332,19 +230,9 @@
     "value": 149331
    },
    {
-    "team": "江口いちご",
-    "platform": "instagram",
-    "value": 144065
-   },
-   {
     "team": "塚本のべる",
     "platform": "youtube",
     "value": 141000
-   },
-   {
-    "team": "水木春花",
-    "platform": "tiktok",
-    "value": 115908
    }
   ]
  },
@@ -364,9 +252,9 @@
    }
   },
   "total_items": 1682,
-  "valid_teams": 1182,
+  "valid_teams": 1202,
   "excluded_counts": {
-   "not_in_ranking": 398,
+   "not_in_ranking": 377,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -376,7 +264,7 @@
    "kpop_channel_mismatch": 1,
    "mismatch_private_account": 1,
    "mismatch_official_channel": 1,
-   "shared_agency_channel": 40
+   "shared_agency_channel": 41
   },
   "excluded": [
    {
@@ -760,24 +648,9 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "Mi'Line Hearts",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "AMUTA",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "FLORERISA",
     "reason": "mismatch_other_group",
     "detail": "프로필 YouTube @florerisa → channelTitle 'ペパーミント'(492) — FLORERISA(フロレリーサ) 채널이 아님(2027-01-01 공개 HTML 확인) | channelTitle=ペパーミント subscribers=492"
-   },
-   {
-    "team": "TRiSPHERE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "RIZZ",
@@ -805,16 +678,6 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "FIRST DREAM",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "anew",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "▷こすもえっ！.cute",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -835,52 +698,12 @@
     "detail": "status=not_found subscribers=None"
    },
    {
-    "team": "白色の1ページ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "風男塾",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "キュン!?恋堕ちキューピッド",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "LiVS",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "SAI ²Rium",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "クマリデパート",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "憑依中毒-シャーマンホリック-",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "4×stAr5",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "7限目のフルール",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "SUNNY CIRCLE",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -911,11 +734,6 @@
    },
    {
     "team": "Noize",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "いぎなり東北産",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1080,16 +898,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "なんちゃらアイドル",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Melo＊Traum",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "Aurora",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1170,11 +978,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "Whimey",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "木之宮有香",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1226,11 +1029,6 @@
    },
    {
     "team": "安城夢那",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "月とソーダ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1485,11 +1283,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "嫉兎のアリバイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "最愛の屑",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1551,11 +1344,6 @@
    },
    {
     "team": "MEMORI",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "MONODOLL",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2510,11 +2298,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "舞台上のナノメートルᝰ✍︎꙳⋆",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "辻本達規",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -2875,6 +2658,11 @@
     "detail": "channel UC0Mj8KKYbTYoEKpdS_LiXxw 'Spiritwalker Production' 를 2팀이 공유: EVERYTHING IS WONDER, REBEL REBEL"
    },
    {
+    "team": "なんちゃらアイドル",
+    "reason": "shared_agency_channel",
+    "detail": "channel UCbFvdrie2IPdik8Yvv3UE1A 'なんちゃらアイドル' 를 2팀이 공유: S.B.Q.アイドル部, なんちゃらアイドル"
+   },
+   {
     "team": "アップアップガールズ（プロレス）",
     "reason": "shared_agency_channel",
     "detail": "channel UCfVA-R7NDd1QCuCtvWEusqQ 'upupgirlsofficial' 를 3팀이 공유: アップアップガールズ(仮), アップアップガールズ（プロレス）, アップアップガールズ（２）"
@@ -3062,6 +2850,18 @@
     "subscribers": 2000
    },
    {
+    "channelId": "UCbFvdrie2IPdik8Yvv3UE1A",
+    "channelTitle": "なんちゃらアイドル",
+    "teams": [
+     "S.B.Q.アイドル部",
+     "なんちゃらアイドル"
+    ],
+    "in_ranking_teams": [
+     "なんちゃらアイドル"
+    ],
+    "subscribers": 1880
+   },
+   {
     "channelId": "UC0Mj8KKYbTYoEKpdS_LiXxw",
     "channelTitle": "Spiritwalker Production",
     "teams": [
@@ -3149,147 +2949,59 @@
    "KiMiNiAiTAi",
    "Lily scall",
    "MISSIW",
-   "MaNaMaNa",
    "Re:んね",
-   "SUPERSTARJULIE",
-   "Suzuha.",
    "TJ(トーンジュエル)",
    "esola",
-   "mimiYu",
-   "nem仔",
-   "ophelia 20mg",
-   "あぷちぇら",
    "あまたてみこ",
    "えまにゃす",
-   "さくまる。",
    "しゆ。",
    "ちくわﾁｬﾝ",
-   "ちっぽけほのか",
-   "つじりお",
-   "ぬ。みる",
    "はづきちーぬめるてぃーぬ",
-   "はるちろ",
-   "はる陽。",
-   "ふなおいかなみ",
-   "まりえ(45)",
-   "みるかみる",
    "ももにゃん",
-   "ゆいざらす",
    "ゆまっくす",
-   "りりり工房",
    "アイデス",
-   "キラナ",
-   "ジョナゴールド",
    "スーパー・アブソリュート・デス子",
    "ソラマチユズキ",
    "ツキマチ アス",
-   "ディディスコッコ!!DDS!!",
-   "ヤギヌマメイ",
-   "ユノローグ",
-   "一凛",
-   "七海こなみ",
-   "上月せれな",
    "不思議BOYS",
-   "亜利美里",
-   "佐倉こうめ",
-   "兎月來夢",
-   "出口陽",
-   "別所あみか",
-   "利根さやな",
-   "加藤いくみ",
-   "勿忘うた",
    "北林楓",
    "千愛ももこ",
-   "四季乃",
    "塚本のべる",
    "夏焼雅",
-   "大塚泉穂",
-   "大島はるな",
    "大福あん",
-   "大鈴グミ",
-   "姫翠桃菜",
    "姫野リオ",
-   "姫野香織",
    "室田瑞希",
-   "寺井智子",
    "寿々木はるか",
-   "小原涼",
-   "小日向由衣",
    "小日向雨。",
    "小豆沢あずき",
-   "小鳥遊める",
    "山田菜々",
    "市川美織",
-   "平野友里",
-   "彩月莉愛",
-   "愛原まな",
-   "愛未莉叶",
-   "愛野可奈",
-   "成瀬瑛美",
-   "擬人化にゃんた",
-   "文坂なの",
-   "早乙女麗那",
    "明地まどか",
    "星名美怜",
-   "星宮める",
-   "星海しおり",
-   "月丘つかさ",
-   "月森楓",
-   "月雲さくら",
    "有村彩杏",
-   "有栖川雛姫",
    "望月エリス",
-   "木下りこ",
-   "末永香乃",
-   "朱璃晶絵",
    "枕芸者しと",
-   "柊ゆう",
    "柏木由紀",
-   "桃井はるこ",
    "桃崎あやか",
-   "桐亜",
-   "桜井かのん",
-   "桜音みゆぃ♪",
    "森あんぱん",
-   "榊音結依",
    "武岡あや乃",
-   "水木春花",
-   "江口いちご",
    "江籠裕奈",
-   "澪・モンスター",
    "狐妃-kiki-",
    "白瀬乃愛(政田桃子)",
    "百桜えりか",
    "相沢瞳",
    "石川彩楓",
-   "神楽ひらん",
-   "空野青空",
-   "紅波",
    "紫月はう",
    "紫桜倖那",
-   "絵仁",
-   "絵恋ちゃん",
    "美広まりな",
-   "羽生ゆか",
    "花木みなと",
-   "花澤ゆず",
-   "苺愛あまね",
-   "苺菓しえり",
-   "茉白彩聖",
    "茶飯",
-   "荒井優希",
    "菖蒲ル子",
-   "蒼井めるだ",
-   "藍河あおい",
-   "言葉ことね",
    "速水らいむ",
-   "道又愛",
    "野田六実",
-   "門松桃永",
    "音宮りる",
    "高柳明音",
    "鹿目凛（ぺろりん先生）",
-   "黒咲りの",
    "＋tic color"
   ],
   "merge": {
@@ -4192,10 +3904,10 @@
    "stats": null
   },
   "total_items": 959,
-  "valid_teams": 729,
+  "valid_teams": 743,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 155,
+   "not_in_ranking": 141,
    "status_failed": 26,
    "kpop_guard": 21,
    "personal_account_mismatch": 1,
@@ -4237,11 +3949,6 @@
     "team": "AKMU (악뮤)",
     "reason": "kpop_guard",
     "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @akmuofficial)"
-   },
-   {
-    "team": "AMUTA",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @amuta_ofc)"
    },
    {
     "team": "AOX",
@@ -4379,11 +4086,6 @@
     "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @weareone.exo)"
    },
    {
-    "team": "FIRST DREAM",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @firstdream_official_)"
-   },
-   {
     "team": "FLORERISA",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None handle=florerisa_idol"
@@ -4494,11 +4196,6 @@
     "detail": "status=failed followers=None handle=dir.affaires.culturelles.mc"
    },
    {
-    "team": "LiVS",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @livs_idol)"
-   },
-   {
     "team": "Lienel",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @lienel_official)"
@@ -4524,11 +4221,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @mellowofficial215)"
    },
    {
-    "team": "Mi'Line Hearts",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miline_hearts)"
-   },
-   {
     "team": "Milky Doll",
     "reason": "personal_account_mismatch",
     "detail": "@milkiiprincess (약 5만) — 개인 블로거 milkii princess(웹 확인). X 371명 그룹과 무관 | @milkiiprincess followers=49736"
@@ -4547,11 +4239,6 @@
     "team": "NO SEED",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @noseed_official)"
-   },
-   {
-    "team": "NUAGE MIE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nuagemie_official)"
    },
    {
     "team": "NiziIROぱれっと",
@@ -4629,11 +4316,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rizz_info_official)"
    },
    {
-    "team": "Re:CØRE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @recore_staff)"
-   },
-   {
     "team": "SF9",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sf9official)"
@@ -4682,11 +4364,6 @@
     "team": "Straight Angeli",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @straight_angeli_official)"
-   },
-   {
-    "team": "TRiSPHERE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tri_sphere_)"
    },
    {
     "team": "TXT",
@@ -4764,19 +4441,9 @@
     "detail": "status=failed followers=None handle=alphaluxes"
    },
    {
-    "team": "anew",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @anew_idol)"
-   },
-   {
     "team": "antares",
     "reason": "status_private",
     "detail": "status=private followers=17 handle=antares_official0613"
-   },
-   {
-    "team": "dear kiss",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @dearkiss.official)"
    },
    {
     "team": "iKON",
@@ -4827,11 +4494,6 @@
     "team": "あいすなっつ",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=_icenuts_"
-   },
-   {
-    "team": "いぎなり東北産",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @the_made_in_tohoku)"
    },
    {
     "team": "おこさまぷれ〜と。",
@@ -4892,11 +4554,6 @@
     "team": "ギガLOVEアップビート",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=sissoucrayon__staff"
-   },
-   {
-    "team": "クマリデパート",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @qumalidepart)"
    },
    {
     "team": "ハイシーユース",
@@ -5019,11 +4676,6 @@
     "detail": "status=failed followers=None handle=y_gakuen"
    },
    {
-    "team": "幽獄パレード",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yugoku_official)"
-   },
-   {
     "team": "廣川奈々聖",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @nanaseven7_u_u)"
@@ -5042,11 +4694,6 @@
     "team": "恋汐りんご(汐りんくりーむ)",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sioringogo)"
-   },
-   {
-    "team": "憑依中毒-シャーマンホリック-",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @shaholi_info)"
    },
    {
     "team": "新穂貴城",
@@ -5137,11 +4784,6 @@
     "team": "開歌-かいか-",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=caeca_0504"
-   },
-   {
-    "team": "風男塾",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @fudanjuku_official)"
    },
    {
     "team": "香野子",
@@ -5452,85 +5094,15 @@
   ],
   "solo_recovered": [
    "Bless Orchestra",
-   "SUPERSTARJULIE",
-   "Suzuha.",
    "esola",
-   "mimiYu",
-   "nem仔",
-   "ophelia 20mg",
    "あまたてみこ",
-   "ごいちー",
-   "さくまる。",
-   "じゆりぴ",
-   "ちっぽけほのか",
-   "つじりお",
-   "ぬ。みる",
-   "はるちろ",
-   "はる陽。",
-   "ふなおいかなみ",
-   "まりえ(45)",
-   "みるかみる",
-   "ゆいざらす",
-   "ジョナゴールド",
-   "ディディスコッコ!!DDS!!",
-   "ヤギヌマメイ",
-   "一凛",
    "七瀬いろは",
-   "佐倉こうめ",
-   "出口陽",
-   "利根さやな",
-   "加藤いくみ",
-   "勿忘うた",
-   "卯月ひなみ",
-   "四季乃",
-   "夏井さら",
    "夏焼雅",
-   "大塚泉穂",
-   "姫翠桃菜",
-   "小原涼",
-   "小鳥遊める",
-   "平野友里",
-   "彩月莉愛",
-   "愛原まな",
-   "擬人化にゃんた",
-   "文坂なの",
-   "早乙女麗那",
    "星名美怜",
-   "星宮める",
-   "月丘つかさ",
-   "月森楓",
-   "月詠祷叶",
-   "月雲さくら",
-   "有栖川かがみ",
-   "有栖川雛姫",
-   "末永香乃",
-   "朱璃晶絵",
-   "柊ゆう",
-   "桃井はるこ",
-   "桐亜",
-   "桜かれん",
-   "桜井かのん",
    "武岡あや乃",
-   "水木春花",
-   "江口いちご",
-   "澪・モンスター",
-   "田中美郷",
    "相沢瞳",
-   "磯野未来",
-   "竹歳みずほ",
-   "紅波",
-   "絵仁",
    "花木みなと",
-   "苺愛あまね",
-   "荒井優希",
-   "蒼井めるだ",
-   "藍河あおい",
-   "言葉ことね",
-   "赤城はるか",
-   "門松桃永",
-   "青葉蘭世",
-   "高柳明音",
-   "黒咲りの"
+   "高柳明音"
   ]
  },
  "tiktok": {
@@ -5542,9 +5114,9 @@
    "stats": null
   },
   "total_items": 974,
-  "valid_teams": 771,
+  "valid_teams": 785,
   "excluded_counts": {
-   "not_in_ranking": 137,
+   "not_in_ranking": 123,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
@@ -5715,11 +5287,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "FIRST DREAM",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "FLORERISA",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
@@ -5830,19 +5397,9 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "Melo＊Traum",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "Melty BeaR",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
-   },
-   {
-    "team": "Mi'Line Hearts",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "Monster Cat's",
@@ -5925,16 +5482,6 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "Re:CØRE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "SAI ²Rium",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "STARGLOW",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -6015,11 +5562,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "Whimey",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "WinkU",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -6045,19 +5587,9 @@
     "detail": "status=ok followers=0 — 0 은 숫자로 쓰지 않고 미수집 처리(0 표기 금지)"
    },
    {
-    "team": "anew",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "cleomery",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
-   },
-   {
-    "team": "dear kiss",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ideal peco",
@@ -6120,11 +5652,6 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "いぎなり東北産",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "おこさまぷれ〜と。",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -6166,11 +5693,6 @@
    },
    {
     "team": "アンジュルム(ex.スマイレージ)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "クマリデパート",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6285,17 +5807,7 @@
     "detail": "status=not_found followers=None"
    },
    {
-    "team": "幽獄パレード",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "恋するオルゴール",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "憑依中毒-シャーマンホリック-",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6345,11 +5857,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "白色の1ページ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "福を架ける少女",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
@@ -6361,11 +5868,6 @@
    },
    {
     "team": "超ときめき♡宣伝部",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "風男塾",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6682,7 +6184,8 @@
      "澪・モンスター"
     ],
     "in_ranking_teams": [
-     "LEIWAN"
+     "LEIWAN",
+     "澪・モンスター"
     ]
    }
   ],
@@ -6722,78 +6225,23 @@
    }
   },
   "solo_recovered": [
-   "SUPERSTARJULIE",
-   "Suzuha.",
    "esola",
-   "mimiYu",
-   "nem仔",
-   "ophelia 20mg",
-   "さくまる。",
-   "じゆりぴ",
-   "ちっぽけほのか",
-   "つじりお",
-   "ぬ。みる",
-   "はる陽。",
-   "ふなおいかなみ",
-   "ゆいざらす",
-   "ディディスコッコ!!DDS!!",
-   "ヤギヌマメイ",
-   "兎月來夢",
-   "出口陽",
-   "別所あみか",
-   "利根さやな",
-   "加藤いくみ",
    "北林楓",
-   "卯月ひなみ",
    "吏科帆純",
-   "城田 ゆりあ",
    "夏焼雅",
-   "大塚泉穂",
    "大福あん",
-   "大鈴グミ",
    "奈代みずき(TNG撮影会)",
    "姫乃もえ",
-   "姫翠桃菜",
    "室田瑞希",
-   "平野友里",
-   "彩星夏海",
-   "彩月莉愛",
-   "愛原まな",
-   "擬人化にゃんた",
-   "文坂なの",
-   "早乙女麗那",
    "星名美怜",
-   "月森楓",
-   "月詠祷叶",
-   "月雲さくら",
-   "有栖川雛姫",
-   "末永香乃",
-   "朱璃晶絵",
    "枕芸者しと",
-   "柊ゆう",
-   "桐亜",
-   "桜井かのん",
-   "水木春花",
-   "江口いちご",
-   "田中美郷",
    "白瀬乃愛(政田桃子)",
    "相沢瞳",
-   "磯野未来",
    "神楽ひまり",
    "神楽ひまわり",
-   "竹歳みずほ",
-   "紅波",
    "紫桜倖那",
-   "絵仁",
-   "絵恋ちゃん",
    "花木みなと",
    "茶飯",
-   "荒井優希",
-   "蒼井めるだ",
-   "藍河あおい",
-   "言葉ことね",
-   "門松桃永",
-   "青葉蘭世",
    "高柳明音",
    "鹿目凛（ぺろりん先生）",
    "＋tic color"
@@ -7092,35 +6540,34 @@
   }
  },
  "result_counts": {
-  "teams": 1555,
-  "x": 1386,
-  "youtube": 1182,
-  "instagram": 729,
-  "tiktok": 771,
-  "youtubeAndInstagram": 637,
-  "soloRecovered": 169,
+  "teams": 1601,
+  "x": 1534,
+  "youtube": 1202,
+  "instagram": 743,
+  "tiktok": 785,
+  "youtubeAndInstagram": 647,
+  "soloRecovered": 67,
   "badges": {
-   "IG": 6,
-   "IG+TT": 7,
-   "TT": 7,
-   "X": 225,
-   "X+IG": 39,
-   "X+IG+TT": 40,
-   "X+TT": 49,
-   "X+YT": 275,
-   "X+YT+IG": 151,
-   "X+YT+IG+TT": 419,
-   "X+YT+TT": 188,
-   "YT": 69,
-   "YT+IG": 19,
-   "YT+IG+TT": 48,
-   "YT+TT": 13
+   "IG": 1,
+   "TT": 5,
+   "X": 247,
+   "X+IG": 45,
+   "X+IG+TT": 50,
+   "X+TT": 51,
+   "X+YT": 307,
+   "X+YT+IG": 170,
+   "X+YT+IG+TT": 468,
+   "X+YT+TT": 196,
+   "YT": 43,
+   "YT+IG": 3,
+   "YT+IG+TT": 6,
+   "YT+TT": 9
   },
   "uncollectedTeams": {
-   "x": 169,
-   "youtube": 373,
-   "instagram": 826,
-   "tiktok": 784
+   "x": 67,
+   "youtube": 399,
+   "instagram": 858,
+   "tiktok": 816
   }
  }
 }

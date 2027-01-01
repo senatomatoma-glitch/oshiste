@@ -135,7 +135,7 @@ test('ranking.js: 기간 정의(7/30/90/180/365일) · KO/JA 라벨 · 축적 �
 /* ---------- 라이브 데이터: 주 = 기존값, 월~연도 = 축적 중 ---------- */
 
 test('라이브 데이터: 주는 comparedTo 2026-12-28, 월/분기/반년/연도는 스냅샷이 없어 데이터 축적 중 안내', () => {
-  assert.deepEqual(FOLLOWERS.availableSnapshots, ['2026-12-28', '2026-12-30', '2026-12-31', '2027-01-01']);
+  assert.deepEqual(FOLLOWERS.availableSnapshots, ['2026-12-28', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
   assert.equal(FOLLOWERS.comparedTo, '2026-12-28');
   assert.equal(core.pickSnapshotDate(FOLLOWERS, 'week'), '2026-12-28');
   assert.equal(core.accumulationStart(FOLLOWERS), '2026-12-28');
@@ -145,12 +145,12 @@ test('라이브 데이터: 주는 comparedTo 2026-12-28, 월/분기/반년/연�
   core.setPeriodView('week', null, '');
   const wk = core.deltaNoteState(FOLLOWERS);
   // #114941 — 실제 비교 간격이 약 4일(12/28 → 12/31 23:55)이라 「전주 대비」 대신 실제 비교 기간을 적는다.
-  assert.equal(wk.text, '📈 12/28 → 01/01 21:47 비교');
+  assert.equal(wk.text, '📈 12/28 → 01/02 01:00 비교');
   assert.equal(wk.pending, false);
   assert.equal(wk.hidden, false);
   core.setLang('ja');
   const wkJa = core.deltaNoteState(FOLLOWERS);
-  assert.equal(wkJa.text, '📈 12/28〜01/01 21:47 比較');
+  assert.equal(wkJa.text, '📈 12/28〜01/02 01:00 比較');
   core.setLang('ko');
 
   for (const key of ['month', 'quarter', 'half', 'year']) {

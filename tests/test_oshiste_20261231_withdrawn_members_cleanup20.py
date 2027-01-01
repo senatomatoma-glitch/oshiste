@@ -231,44 +231,44 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         for name in ("あいすなっつ", "オカシリゾート", "Dr.CUTTER",
                      "HIBANA", "ミルフィオーレ", "AIMIA", "SEKAIE☆", "かすみ草とステラ"):
             self.assertFalse(self.mby[name]["partial"], name)
-        # SAI ²Rium 은 원래부터 X 랭킹 팀 행이 없다
-        self.assertNotIn("SAI ²Rium", self.mby)
+        # SAI ²Rium — 2027-01-02 X 미수집 멤버 실측으로 X 랭킹 편입(285위 · 37,424)
+        self.assertEqual(self.mby["SAI ²Rium"]["rank"], 285)
 
     def test_ranking_counts_exact_delta(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 6945)
-        self.assertEqual(c["teams"], 1386)
-        self.assertEqual(c["partialTeams"], 155)
-        self.assertEqual(c["fullTeams"], 1231)
-        self.assertEqual(c["collected"], 7046)
+        self.assertEqual(c["members"], 7211)
+        self.assertEqual(c["teams"], 1534)
+        self.assertEqual(c["partialTeams"], 157)
+        self.assertEqual(c["fullTeams"], 1377)
+        self.assertEqual(c["collected"], 7323)
         self.assertEqual(c["totalMembers"], 8075)
         cov = self.mf["coverage"]
-        self.assertEqual(cov["uniqueMembers"], 6945)
+        self.assertEqual(cov["uniqueMembers"], 7211)
         self.assertEqual(cov["totalMembers"], 8075)
-        self.assertEqual(cov["collected"], 7046)
-        self.assertEqual(cov["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6946)))
-        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1387)))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(cov["collected"], 7323)
+        self.assertEqual(cov["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 7212)))
+        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1535)))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
 
     def test_member_sns_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 6945)
-        self.assertEqual(c["x"], 6945)
+        self.assertEqual(c["members"], 7211)
+        self.assertEqual(c["x"], 7211)
         self.assertEqual(c["instagram"], 2957)
         self.assertEqual(c["tiktok"], 2880)
-        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
-        self.assertEqual(sum(c["badges"].values()), 6945)
-        self.assertEqual(c["uncollected"], {"instagram": 3988, "tiktok": 4065})
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6946)))
+        self.assertEqual(c["badges"], {"X": 3828, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
+        self.assertEqual(sum(c["badges"].values()), 7211)
+        self.assertEqual(c["uncollected"], {"instagram": 4254, "tiktok": 4331})
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7212)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], rank[m["handle"]], m["handle"])
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["counts"], c)
-        self.assertEqual(self.rep["sources"]["x"]["members"], 6945)
+        self.assertEqual(self.rep["sources"]["x"]["members"], 7211)
         self.assertTrue(all(ch["pass"] for ch in self.rep["checks"]))
 
     def test_sns_totals_teams_after_removal(self):
@@ -278,18 +278,18 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         for name, x in want_x.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         self.assertEqual(self.sby["スリジエ"]["total"], 99055 + 16300 + 273817 + 63)  # 2027-01-01 20:37 실측 갱신 TikTok 59→63
-        self.assertEqual(self.tot["counts"]["teams"], 1555)  # 1386 + 솔로 복구 169
-        self.assertEqual(self.tot["counts"]["youtube"], 1182)
-        self.assertEqual(self.tot["counts"]["instagram"], 729)
-        self.assertEqual(self.tot["counts"]["tiktok"], 771)
-        self.assertEqual(self.tot["counts"]["x"], 1386)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 169)
-        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1556)))
+        self.assertEqual(self.tot["counts"]["teams"], 1601)  # 1534 + 솔로 복구 169
+        self.assertEqual(self.tot["counts"]["youtube"], 1202)
+        self.assertEqual(self.tot["counts"]["instagram"], 743)
+        self.assertEqual(self.tot["counts"]["tiktok"], 785)
+        self.assertEqual(self.tot["counts"]["x"], 1534)
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 67)
+        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1602)))
 
     def test_targets_queue_updated(self):
         sm = _load("data/targets/summary.json")
-        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3169)
-        self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 6945)
+        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3172)
+        self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 7211)
         ig = (ROOT / "data/targets/miyu_member_ig_targets.csv").read_text(encoding="utf-8")
         for h in ("amiri_irine", "miyu_sekaie", "para_mei", "eika_cer", "maika_a_bj", "rinka_ppc",
                   "kastella_hiyori", "usa_tears", "riria_sekaie", "mugen_yuni"):

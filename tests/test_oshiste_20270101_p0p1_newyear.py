@@ -170,9 +170,10 @@ class EndTimeExpiryTests(unittest.TestCase):
     def test_no_dec31_cards_except_ongoing_multiday(self):
         for row in self.idx["rows"]:
             if row[7] < self.gen.date().isoformat():
-                # 어제 시작한 카드는 오늘로 이어지는 여러 날 공연만 남는다
-                self.assertGreater(row[8], row[7], row[0])
-                self.assertGreaterEqual(row[8], self.gen.date().isoformat(), row[0])
+                # 어제 시작한 카드는 생성 시점(gen) 기준 아직 안 끝난 공연만 — 여러 날 공연·날짜 변경 없는 深夜(다음 날 새벽 종료) 포함
+                end_at = datetime.datetime.fromisoformat(row[13])
+                self.assertGreater(end_at, self.gen, row[0])
+                self.assertGreaterEqual(end_at.date().isoformat(), self.gen.date().isoformat(), row[0])
         self.assertFalse(any(r[0] in ("portal-idol-4ab6803cd1", "portal-idol-194a8af0c7", "chika-cd-20261231")
                              for r in self.idx["rows"]))
 

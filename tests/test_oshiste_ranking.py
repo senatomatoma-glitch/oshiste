@@ -141,9 +141,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ⇒ collected 7,101 · members 7,000 · teams 1,391 · ratio 0.8999 · quarantine 1(ic_usagi, 보류 유지).)
         # 2026-12-30 QA: Buzzer01&. artist 제외 → collected 7,097 · members 6,996 · teams 1,390.
         # 2026-12-31 미성년·주니어 보호 팀 5팀·멤버 30명 랭킹 제외 → collected 7,067 · members 6,966 · teams 1,385.
-        self.assertEqual(doc["coverage"]["collected"], 7046)
-        self.assertEqual(doc["counts"]["members"], 6945)
-        self.assertEqual(doc["counts"]["teams"], 1386)
+        self.assertEqual(doc["coverage"]["collected"], 7323)
+        self.assertEqual(doc["counts"]["members"], 7211)
+        self.assertEqual(doc["counts"]["teams"], 1534)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -186,9 +186,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(by_rank[4]["name"], "ちとせよしの")
         self.assertEqual(by_rank[4]["photo"], "assets/teams/amatsume111-m4.webp")
         self.assertTrue((ROOT / by_rank[4]["photo"]).is_file())
-        # 2026-12-30 TOP100 새 진입 兎遊(うゆさきな) — 공식 X 아바타(라이브 프로필 이미지)로 사진 보유(#91→#90).
-        self.assertEqual(by_rank[90]["name"], "兎遊")
-        self.assertEqual(by_rank[90]["photo"], "assets/teams/t8bf91fbf-m2.webp")
+        # 2027-01-02 X 미수집 멤버 실측 반영으로 #90 은 眠岸ぷりん(사진 보유 · 로컬 파일 존재) — 모든 랭크 사진 채움 확인
+        self.assertEqual(by_rank[90]["name"], "眠岸ぷりん")
+        self.assertTrue(by_rank[90].get("photo"))
         self.assertTrue((ROOT / by_rank[90]["photo"]).is_file())
         self.assertNotIn("二宮和也", {m["name"] for m in self.members})
         self.assertLessEqual(len(gaps["empty"]), 2)
@@ -1059,7 +1059,7 @@ class RankDeltaLiveDataTests(unittest.TestCase):
         me = teams["≠ME"]
         self.assertEqual(me["followersDelta"], 1763)
         self.assertIs(me["memberCompositionChanged"], True)
-        self.assertEqual((me["membersAddedCount"], me["membersRemovedCount"], me["membersComparedCount"]), (0, 1, 11))
+        self.assertEqual((me["membersAddedCount"], me["membersRemovedCount"], me["membersComparedCount"]), (3, 1, 11))
         self.assertNotIn("suganami_mirei", me["memberHandles"])
         self.assertIn("suganami_mirei", snap["teams"]["me"]["members"])
         # きゅるりんってしてみて — うた(120,918) 졸업 · 공통 3명 +342 (예전 표시 -120,576)
@@ -1071,7 +1071,7 @@ class RankDeltaLiveDataTests(unittest.TestCase):
         ama = teams["あまいものつめあわせ"]
         self.assertEqual(ama["followersDelta"], -155)
         self.assertIs(ama["memberCompositionChanged"], True)
-        self.assertEqual((ama["membersAddedCount"], ama["membersRemovedCount"], ama["membersComparedCount"]), (0, 1, 4))
+        self.assertEqual((ama["membersAddedCount"], ama["membersRemovedCount"], ama["membersComparedCount"]), (1, 1, 4))
         # 구성 변경이 없는 팀은 플래그 false · 예전과 같은 증감
         love = teams["=LOVE"]
         self.assertIs(love["memberCompositionChanged"], False)

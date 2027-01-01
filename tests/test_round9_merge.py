@@ -195,7 +195,8 @@ class Round9NewProfileTests(unittest.TestCase):
             row = self.tby.get(NORM(name))
             self.assertIsNotNone(row, name)
             self.assertEqual(row.get("target_type"), "idol", name)
-            self.assertEqual(row.get("eventCount"), 0, name)
+            # 2027-01-02 자동싱크로 SIR 공연 1건이 새로 붙었다(eventCount 1) — 프로필 전용 팀 행도 공연이 생기면 오른다.
+            self.assertLessEqual(row.get("eventCount"), 1, name)
             if "photo" in spec:
                 self.assertEqual(row.get("photo"), spec["photo"], name)
             else:

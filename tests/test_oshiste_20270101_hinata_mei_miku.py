@@ -15,8 +15,8 @@
      실측 불가 → 0 이 아니라 null(미수집) 유지 · uncollected ["instagram"] · badge "X+TT".
 
 ③ 재빌드
-   · data/idol_member_followers.json: 멤버 6,944→6,945 (椎名みく 6,195위 · X 383) · 팀 おちゃメンタル☆パーティー
-     followersSum 37,939→38,322 · countedMembers 5→6 · partial True→False. collected 7,045→7,046 · ratio 0.8724→0.8726.
+   · data/idol_member_followers.json: 멤버 6,944→7,211 (椎名みく 6,195위 · X 383) · 팀 おちゃメンタル☆パーティー
+     followersSum 37,939→38,322 · countedMembers 5→6 · partial True→False. collected 7,045→7,323 · ratio 0.9069→0.9069.
    · data/idol_member_sns.json: 멤버 1행 추가(X 383 · IG null · TT 90 · total 473) · counts tiktok 2,879→2,880 ·
      X+TT 425→426 · uncollected instagram 3,987→3,988 · sources.tiktok.manualAdds 에 실측 근거 · report sha256 갱신.
    · data/idol_sns_totals.json: おちゃメンタル☆パーティー x 37,939→38,322 · total 51,203→51,586 · 272→271위
@@ -104,8 +104,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(m["photo"], "assets/teams/ochamental-m8.webp")
         self.assertTrue((ROOT / m["photo"]).is_file())
         self.assertEqual(m["checkedAt"], "2027-01-01T21:47:00+09:00")
-        self.assertEqual(m["rank"], 6195)
-        self.assertEqual(m["tierRank"], 5642)
+        self.assertEqual(m["rank"], 6428)
+        self.assertEqual(m["tierRank"], 5871)
         self.assertTrue(m["isNew"])
         self.assertIsNone(m["rankDelta"])
         self.assertIsNone(m["followersDelta"])
@@ -117,8 +117,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(t["memberHandles"], ["ochapa_yuna2", "ochapa_mioka", "ochapa_sakura",
                                               "ochapa_mei", "ochapa_kosuzu", "ochapa_miku"])
         self.assertEqual(t["memberHandles"].count(MIKU_HANDLE), 1)
-        self.assertEqual(t["rank"], 270)                 # 271→270 (ギミック과 자리 교대)
-        self.assertEqual(t["tierRank"], 216)
+        self.assertEqual(t["rank"], 278)
+        self.assertEqual(t["tierRank"], 224)
         self.assertTrue(t["memberCompositionChanged"])   # 신멤버 1명 추가 — 공통 멤버 5명 기준 증감
         self.assertEqual(t["membersAddedCount"], 1)
         self.assertEqual(t["membersRemovedCount"], 0)
@@ -126,31 +126,31 @@ class HinataMeiMikuTests(unittest.TestCase):
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 6945)
-        self.assertEqual(c["teams"], 1386)
-        self.assertEqual(c["partialTeams"], 155)         # 156 → 155 (おちゃメンタル full)
-        self.assertEqual(c["fullTeams"], 1231)           # 1,230 → 1,231
-        self.assertEqual(c["collected"], 7046)
+        self.assertEqual(c["members"], 7211)
+        self.assertEqual(c["teams"], 1534)
+        self.assertEqual(c["partialTeams"], 157)         # 156 → 155 (おちゃメンタル full)
+        self.assertEqual(c["fullTeams"], 1377)           # 1,230 → 1,231
+        self.assertEqual(c["collected"], 7323)
         self.assertEqual(c["totalMembers"], 8075)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6945)
-        self.assertEqual(self.mf["coverage"]["collected"], 7046)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7211)
+        self.assertEqual(self.mf["coverage"]["collected"], 7323)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 6946)))
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 7212)))
         self.assertIn("ochapa_miku", self.snap["members"])
         self.assertEqual(self.snap["members"]["ochapa_miku"], {"rank": 6195, "followers": X, "tier": "underground"})
         st = self.snap["teams"][TEAM_KEY]
         self.assertEqual(st["followersSum"], 38322)
         self.assertEqual(st["members"], ["ochapa_yuna2", "ochapa_mioka", "ochapa_sakura",
                                          "ochapa_mei", "ochapa_kosuzu", "ochapa_miku"])
-        self.assertEqual(len(self.snap["members"]), 6945)
+        self.assertEqual(len(self.snap["members"]), 6945)   # 2027-01-01 스냅샷(그날 6,945명)
 
     # ---------- ③ 멤버 SNS(멀티 토글) — IG 미수집은 null ----------
     def test_member_sns_record(self):
         rec = self.ms_by[MIKU_HANDLE]
-        self.assertEqual(rec["rank"], 6195)
+        self.assertEqual(rec["rank"], 6428)
         self.assertEqual(rec["x"], X)
         self.assertIsNone(rec["instagram"])              # 로그인 벽 → 0 아니라 null
         self.assertEqual(rec["tiktok"], TT)
@@ -162,10 +162,10 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@ochapa_miku")
         self.assertEqual(rec["rank"], self.mf_member[MIKU_HANDLE]["rank"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (6945, 6945, 2957, 2880))
-        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
-        self.assertEqual(c["uncollected"], {"instagram": 3988, "tiktok": 4065})
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6946)))
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 2880))
+        self.assertEqual(c["badges"], {"X": 3828, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
+        self.assertEqual(c["uncollected"], {"instagram": 4254, "tiktok": 4331})
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7212)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
 
@@ -174,10 +174,10 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 6945)
+        self.assertEqual(self.ms_rep["counts"]["members"], 7211)
         self.assertEqual(self.ms_rep["counts"]["tiktok"], 2880)
-        self.assertEqual(self.ms["sources"]["x"]["members"], 6945)
-        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-01 21:47 JST")
+        self.assertEqual(self.ms["sources"]["x"]["members"], 7211)
+        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 01:00 JST")
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]
         self.assertEqual(len(man), 1)
         self.assertEqual(man[0]["followers"], TT)
@@ -196,15 +196,15 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(t["badge"], "X+YT+TT")
         self.assertEqual(t["platforms"], ["x", "youtube", "tiktok"])
         self.assertEqual(t["uncollected"], ["instagram"])
-        self.assertEqual(t["rank"], 271)                 # 272 → 271
-        self.assertEqual(t["tierRank"], 209)
-        self.assertEqual(self.tot_by["GANGDEMIC"]["rank"], 272)
+        self.assertEqual(t["rank"], 284)
+        self.assertEqual(t["tierRank"], 222)
+        self.assertEqual(self.tot_by["GANGDEMIC"]["rank"], 285)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1555, 1386, 1182, 729, 771))
-        self.assertEqual(c["soloRecovered"], 169)
-        self.assertEqual(c["badges"]["X+YT+TT"], 188)
-        self.assertEqual(c["uncollectedTeams"], {"x": 169, "youtube": 373, "instagram": 826, "tiktok": 784})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1556)))
+        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1601, 1534, 1202, 743, 785))
+        self.assertEqual(c["soloRecovered"], 67)
+        self.assertEqual(c["badges"]["X+YT+TT"], 196)
+        self.assertEqual(c["uncollectedTeams"], {"x": 67, "youtube": 399, "instagram": 858, "tiktok": 816})
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1602)))
 
     # ---------- ⑤ 정직성 가드 ----------
     def test_honesty_no_guess_no_forbidden_sources(self):

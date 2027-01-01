@@ -95,18 +95,18 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertFalse(t["partial"])
         self.assertEqual(t["memberHandles"], [HANDLE])
         self.assertTrue(t["isNew"])
-        self.assertEqual(m["rank"], 407)
-        self.assertEqual(t["rank"], 366)
+        self.assertEqual(m["rank"], 420)
+        self.assertEqual(t["rank"], 381)
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 6945)
-        self.assertEqual(c["teams"], 1386)
-        self.assertEqual(c["collected"], 7046)
-        self.assertEqual(c["fullTeams"], 1231)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 6945)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1327)
+        self.assertEqual(c["members"], 7211)
+        self.assertEqual(c["teams"], 1534)
+        self.assertEqual(c["collected"], 7323)
+        self.assertEqual(c["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7211)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4), places=4)
+        self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1475)
         self.assertIn("2027-01-01", self.mf["availableSnapshots"])
         snap = _load("data/follower_snapshots/2027-01-01.json")
         self.assertEqual(snap["date"], "2027-01-01")
@@ -129,19 +129,19 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(rec["instagramUrl"], "https://www.instagram.com/aoi_oix2/")
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@aoi_15candy")
         # rank 재매핑 = followers rank 순 · 빈틈없음
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 6946)))
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7212)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (6945, 6945, 2957, 2880))
-        self.assertEqual(c["badges"], {"X": 3562, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 2880))
+        self.assertEqual(c["badges"], {"X": 3828, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 426})
 
     def test_member_sns_report_sha(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 6945)
+        self.assertEqual(self.ms_rep["counts"]["members"], 7211)
 
     # ---------- ④ SNS 합계 랭킹 복구 ----------
     def test_sns_totals_row_recovered(self):
@@ -157,11 +157,11 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["rank"], 48)  # 2027-01-01 솔로 SNS 복구 행 포함으로 47→48
         self.assertEqual(t["tierRank"], 23)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1555, 1386, 1182, 729, 771))
-        self.assertEqual(c["soloRecovered"], 169)
-        self.assertEqual(c["badges"]["X+YT+IG+TT"], 419)
-        self.assertEqual(c["uncollectedTeams"], {"x": 169, "youtube": 373, "instagram": 826, "tiktok": 784})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1556)))
+        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1601, 1534, 1202, 743, 785))
+        self.assertEqual(c["soloRecovered"], 67)
+        self.assertEqual(c["badges"]["X+YT+IG+TT"], 468)
+        self.assertEqual(c["uncollectedTeams"], {"x": 67, "youtube": 399, "instagram": 858, "tiktok": 816})
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1602)))
 
     def test_source_values_unchanged(self):
         """값의 출처는 기존 실측 스냅샷 그대로 — 새 숫자를 지어내지 않았다."""

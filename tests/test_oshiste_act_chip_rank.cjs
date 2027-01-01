@@ -19,7 +19,7 @@ const CHUNK0 = JSON.parse(read('data/idol_stay_events_chunk_00.json'));
 
 /*
  * 🏷 출연 칩(.act-chip.team-link) 구분 순위 배지 + X 팔로워 합계순 정렬
- *  - 배지: KO `지하 #156` / `메이저 #12`, JA `地下 #156` / `メジャー #12` (ranking.html 의 tier·tierRank)
+ *  - 배지: KO `지하 #163` / `메이저 #12`, JA `地下 #163` / `メジャー #12` (ranking.html 의 tier·tierRank)
  *    2026-12-31 #119981 僕が見たかった青空 major 교정으로 지하 tierRank 가 −1 (157→156 · 257→256 · 661→660).
  *  - 정렬: 메이저/지하 구분 없이 followersSum 내림차순(= 전체 rank 오름차순) → rank 동률 → 원래 DOM 순서.
  *    랭킹이 없는 팀(excludeFromRanking·미수집·tierRank 없음)은 뒤에 원래 DOM 순서 그대로(안정 정렬).
@@ -280,13 +280,13 @@ test('team-card.js/css: 출연 칩 구분 순위 배지 클래스·API 와 자�
 
 /* ---------- 배지 포맷 · 정렬 (실데이터) ---------- */
 
-test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순 Falench.(지하 #156)→ネコプラpixx.(지하 #255)→SUPER JYAPON(지하 #661) 로 정렬되고 배지가 붙는다', async () => {
+test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순 Falench.(지하 #163)→ネコプラpixx.(지하 #267)→SUPER JYAPON(지하 #700) 로 정렬되고 배지가 붙는다', async () => {
   const f = foldTeam('Falench.');
   const n = foldTeam('ネコプラpixx.');
   const s = foldTeam('SUPER JYAPON');
-  assert.equal(f.tierRank, 156); assert.equal(f.rank, 208);
-  assert.equal(n.tierRank, 255); assert.equal(n.rank, 312);
-  assert.equal(s.tierRank, 661); assert.equal(s.rank, 720);  // 2027-01-01 松山あおい(400위권) 랭킹 진입으로 660→661 · 719→720
+  assert.equal(f.tierRank, 163); assert.equal(f.rank, 215);
+  assert.equal(n.tierRank, 267); assert.equal(n.rank, 324);
+  assert.equal(s.tierRank, 700); assert.equal(s.rank, 759);  // 2027-01-01 松山あおい(400위권) 랭킹 진입으로 660→661 · 719→720
   assert.ok(f.followersSum > n.followersSum && n.followersSum > s.followersSum, 'followersSum descending');
 
   const { api, body, fetchCalls } = loadApi('ko');
@@ -299,9 +299,9 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   assert.deepEqual(orderOf(c.val), ['Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
   const expect = {
-    'Falench.': { text: '지하 #156', tr: '156', rank: String(f.rank), sum: String(f.followersSum) },
-    'ネコプラpixx.': { text: '지하 #255', tr: '255', rank: String(n.rank), sum: String(n.followersSum) },
-    'SUPER JYAPON': { text: '지하 #661', tr: '661', rank: String(s.rank), sum: String(s.followersSum) }
+    'Falench.': { text: '지하 #163', tr: '163', rank: String(f.rank), sum: String(f.followersSum) },
+    'ネコプラpixx.': { text: '지하 #267', tr: '267', rank: String(n.rank), sum: String(n.followersSum) },
+    'SUPER JYAPON': { text: '지하 #700', tr: '700', rank: String(s.rank), sum: String(s.followersSum) }
   };
   for (const [name, ex] of Object.entries(expect)) {
     const chip = c.byName[name];
@@ -323,7 +323,7 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   }
 });
 
-test('JA: 地下 #156 / メジャー #12 표기 — data-lang=ja 로 불러오면 처음부터 JA 라벨', async () => {
+test('JA: 地下 #163 / メジャー #12 표기 — data-lang=ja 로 불러오면 처음부터 JA 라벨', async () => {
   const { api, body } = loadApi('ja');
   const c = buildCard(['ネコプラpixx.', 'SUPER JYAPON', 'Falench.', '=LOVE']);
   body.appendChild(c.card);
@@ -331,9 +331,9 @@ test('JA: 地下 #156 / メジャー #12 표기 — data-lang=ja 로 불러오�
   await settle();
   assert.deepEqual(orderOf(c.val), ['=LOVE', 'Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #156');
-  assert.equal(byClass(c.byName['ネコプラpixx.'], 'chip-rank-badge')[0].textContent, '地下 #255');
-  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #661');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #163');
+  assert.equal(byClass(c.byName['ネコプラpixx.'], 'chip-rank-badge')[0].textContent, '地下 #267');
+  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #700');
   const major = byClass(c.byName['=LOVE'], 'chip-rank-badge')[0];
   assert.equal(major.textContent, 'メジャー #1');
   assert.ok(major.classList.contains('is-major'), 'major style');
@@ -362,7 +362,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   body.appendChild(c.card);
   api._chipRank.ensure();
   await settle();
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #156');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #163');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, '메이저 #1');
 
   // JA 전환 — 템플릿 applyLang 이 먼저 칩 textContent 를 갈아끼운다(배지 제거)
@@ -370,7 +370,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 0, 'wiped by applyLang');
   api._chipRank.refresh();              // MutationObserver(refreshSoloLabels) 가 부르는 것
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 1, 'one badge after refresh');
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #156');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #163');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, 'メジャー #1');
   assert.deepEqual(orderOf(c.val), ['=LOVE', 'Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
@@ -378,7 +378,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   simulateApplyLang(docEl, 'ko');
   api._chipRank.refresh();
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 1);
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #156');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #163');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, '메이저 #1');
 
   // 여러 번 refresh 해도 배지는 칩당 정확히 1개

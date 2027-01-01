@@ -117,7 +117,7 @@ class Round22NonIdolTests(unittest.TestCase):
         # hono(JINKS) · MOMO(@onefive) · RINO(ACEQUAD) · Shion(折れないしっぽ) · YU-KA(amini) ·
         # YUNA(UP UP NEW AGE ネオアゲ) · はるか(終末のアンセム).
         self.assertEqual(nn & rank_member_names,
-                         {NORM(x) for x in ("hono", "Momo", "RINO", "SHiON", "Yu-ka", "yuna", "はるか")})
+                         {NORM(x) for x in ("hono", "Momo", "RINO", "SHiON", "Yu-ka", "yuna", "はるか", "ももこ")})
         self.assertNotIn(NORM("紫桜倖那"), rank_member_names)
 
 
@@ -338,15 +338,15 @@ class Round22CoverageTests(unittest.TestCase):
         self.assertLessEqual(blank, 326)  # 2027-01-01 롤오버 싱크로 빈 idol 102→326 (idol 팀 3,541→3,775)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6945)  # 2026-12-31 보호 팀·멤버 30명 제외
-        self.assertEqual(self.mf["counts"]["teams"], 1386)  # 2026-12-31 보호 5팀 제외
+        self.assertEqual(self.mf["counts"]["members"], 7211)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["teams"], 1534)  # 2026-12-31 보호 5팀 제외
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

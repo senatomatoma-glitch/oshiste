@@ -188,7 +188,7 @@ class DuplicateDropTests(unittest.TestCase):
             if eid in ids:
                 self.assertNotIn(eid, idol.DUPLICATE_EVENT_DROP_IDS, eid)
 
-    def test_1231_osaka_has_no_duplicate_titles(self):
+    def test_1377_osaka_has_no_duplicate_titles(self):
         evs = [e for e in _load("data/idol_planner_events.json")["events"]
                if e.get("start") == "2026-12-31" and e.get("region") == "osaka"]
         norm = lambda s: re.sub(r"[\s\W_]+", "", str(s or "")).lower()  # noqa: E731

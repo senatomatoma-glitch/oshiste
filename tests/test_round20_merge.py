@@ -386,7 +386,7 @@ class Round20CoverageTests(unittest.TestCase):
         pct = round(len(covered) / len(idol_teams) * 100, 2)
         # 라운드20 병합 뒤(기준 origin/main d4549a50 · 자동싱크 22:19 포털 재수집 뒤): 팀 5,190 · idol 3,792 · 커버 3,431 = 90.48% · 빈 idol 361 · 프로필 2,476.
         # 2026-12-30 라운드21 병합 뒤(기준 origin/main aa6c52b4): 팀 5,188 · idol 3,741 · 커버 3,451 = 92.25% · 빈 idol 290 · 프로필 2,482 ·
-        #  artist 1,386 · artist(category) 1,197 · underground 3,256 · major 486.
+        #  artist 1,534 · artist(category) 1,197 · underground 3,256 · major 486.
         #  자동 수집에 따라 매일 달라지는 팀·커버리지 수치는 하한·상한만 고정하고, 라운드가 만든 값은 정확히 본다.
         self.assertGreaterEqual(len(teams), 4500)  # (자동 수집·자정 롤오버로 팀·커버리지 수치는 매일 달라져 하한만 고정 — 2026-12-31)
         self.assertGreaterEqual(len(idol_teams), 3200)
@@ -426,15 +426,15 @@ class Round20CoverageTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6945)
-        self.assertEqual(self.mf["counts"]["teams"], 1386)
+        self.assertEqual(self.mf["counts"]["members"], 7211)
+        self.assertEqual(self.mf["counts"]["teams"], 1534)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
         rank_names = {NORM(t["name"]) for t in self.mf["teams"]}

@@ -3,27 +3,27 @@
  "schema": 1,
  "today": "2027-01-02",
  "inputs": {
-  "profilesSha256": "9db19f816f1aa16c77fdffec06025e17e6218ceada6e1c36c46aae24f8eca4b3",
-  "membersSha256": "1fca168258dad0aea5c587b317d852c0cdca3b29af5e65b242dd212acdf920be",
-  "totalsSha256": "edefcf1bb6dab9cbb63be91550f20db92e191171fe1d5a655f90cb84ac68834e"
+  "profilesSha256": "928f60e230a730375cdd7bbfba0ec84cc591897adec778130a5bcd2fe1de69f1",
+  "membersSha256": "01fff7cee161542251260e6fe1b12376751bdb1534705bab5272d5e3efccbe4d",
+  "totalsSha256": "fdeb68aa5f5f82ed894badc14c2528d647537a698535dc4af87d2e8cc7e39f3c"
  },
  "csvFile": "missing_solo_sns.csv",
  "counts": {
   "soloProfiles": 287,
-  "soloWithoutXRanking": 233,
-  "recovered": 169,
-  "remaining": 64,
-  "needsMeasurement": 45,
+  "soloWithoutXRanking": 117,
+  "recovered": 67,
+  "remaining": 50,
+  "needsMeasurement": 31,
   "guarded": 15,
   "excludedByQualityGuard": 1,
   "noLinks": 3,
   "alarms": 0,
-  "nonSoloOkOutsideRanking": 440,
+  "nonSoloOkOutsideRanking": 415,
   "byPlatformTargets": {
    "youtube": 0,
    "tiktok": 0,
    "instagram": 5,
-   "x": 45
+   "x": 31
   }
  },
  "alarms": {
@@ -81,18 +81,6 @@
     "url": "https://x.com/amuLse_official"
    },
    {
-    "name": "Koyoka",
-    "url": "https://x.com/Koyokaland"
-   },
-   {
-    "name": "tetote",
-    "url": "https://x.com/tetote2525k"
-   },
-   {
-    "name": "うたちゃん！",
-    "url": "https://x.com/roba_uta"
-   },
-   {
     "name": "くまま",
     "url": "https://x.com/KumamoP"
    },
@@ -137,28 +125,8 @@
     "url": "https://x.com/haruka_bunny06"
    },
    {
-    "name": "岡ちひろ",
-    "url": "https://x.com/okachinohibi"
-   },
-   {
-    "name": "岩村 華",
-    "url": "https://x.com/hana_iwm39"
-   },
-   {
-    "name": "愛乃茉央",
-    "url": "https://x.com/mao_aino"
-   },
-   {
     "name": "愛凜 (あいりん)",
     "url": "https://x.com/airin24opal"
-   },
-   {
-    "name": "時田えみり",
-    "url": "https://x.com/Emiri_ResChu"
-   },
-   {
-    "name": "望まひろ",
-    "url": "https://x.com/nx6p_zzz"
    },
    {
     "name": "桜井かれん",
@@ -173,20 +141,12 @@
     "url": "https://x.com/sato_manaka"
    },
    {
-    "name": "海凪きぬ",
-    "url": "https://x.com/MINAGI_kinu"
-   },
-   {
     "name": "白桜ミキ",
     "url": "https://x.com/mi0104kki"
    },
    {
     "name": "百川晴香",
     "url": "https://x.com/momokawaharuka"
-   },
-   {
-    "name": "皐月かえで",
-    "url": "https://x.com/satsuki_kaede_"
    },
    {
     "name": "盛りたかった千里",
@@ -209,20 +169,8 @@
     "url": "https://x.com/hnhanasaki"
    },
    {
-    "name": "茜紬うた",
-    "url": "https://x.com/utagra624"
-   },
-   {
-    "name": "菅原ひな",
-    "url": "https://x.com/hinachi_032"
-   },
-   {
     "name": "藤本あん",
     "url": "https://x.com/annisyokujyuu"
-   },
-   {
-    "name": "鈴原優美",
-    "url": "https://x.com/youminszsz"
    },
    {
     "name": "鈴白想空(蒼空あいり/桃羽あいり)",
@@ -231,10 +179,6 @@
    {
     "name": "鳴瀬りく",
     "url": "https://x.com/rikunaruse_"
-   },
-   {
-    "name": "麻雛紗弥",
-    "url": "https://x.com/asahina_3dayo"
    }
   ]
  },
@@ -266,10 +210,7 @@
  "needsMeasurementNames": [
   "AMLS",
   "AYAKA",
-  "Koyoka",
-  "tetote",
   "いちか(ピュアフル撮影会)",
-  "うたちゃん！",
   "くまま",
   "とわにゃ",
   "ゆらゆらら",
@@ -283,32 +224,21 @@
   "土萌まりな",
   "姫矢ゆず",
   "宇咲春花(宇佐美ハル)",
-  "岡ちひろ",
-  "岩村 華",
-  "愛乃茉央",
   "愛凜 (あいりん)",
-  "時田えみり",
-  "望まひろ",
   "桜井かれん",
   "椎名ここ",
   "沙藤まなか",
-  "海凪きぬ",
   "玉樹凜久",
   "白桜ミキ",
   "百川晴香",
-  "皐月かえで",
   "盛りたかった千里",
   "秋月みく",
   "綾瀬める",
   "羽月みおん",
   "花咲花奈",
-  "茜紬うた",
-  "菅原ひな",
   "藤本あん",
-  "鈴原優美",
   "鈴白想空(蒼空あいり/桃羽あいり)",
-  "鳴瀬りく",
-  "麻雛紗弥"
+  "鳴瀬りく"
  ],
  "items": [
   {
@@ -424,63 +354,6 @@
    },
    "category": "underground",
    "base": ""
-  },
-  {
-   "name": "Koyoka",
-   "teamKey": "koyoka",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/Koyokaland",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
-   "name": "tetote",
-   "teamKey": "tetote",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/tetote2525k",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
-  },
-  {
-   "name": "うたちゃん！",
-   "teamKey": "うたちゃん",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/roba_uta",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
   },
   {
    "name": "くまま",
@@ -692,63 +565,6 @@
    "base": ""
   },
   {
-   "name": "岡ちひろ",
-   "teamKey": "岡ちひろ",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/okachinohibi",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
-   "name": "岩村 華",
-   "teamKey": "岩村華",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/hana_iwm39",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
-   "name": "愛乃茉央",
-   "teamKey": "愛乃茉央",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/mao_aino",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
-  },
-  {
    "name": "愛凜 (あいりん)",
    "teamKey": "愛凜あいりん",
    "status": "needs_measurement",
@@ -766,44 +582,6 @@
    },
    "category": "underground",
    "base": ""
-  },
-  {
-   "name": "時田えみり",
-   "teamKey": "時田えみり",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/Emiri_ResChu",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
-   "name": "望まひろ",
-   "teamKey": "望まひろ",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/nx6p_zzz",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
   },
   {
    "name": "桜井かれん",
@@ -863,25 +641,6 @@
    "base": ""
   },
   {
-   "name": "海凪きぬ",
-   "teamKey": "海凪きぬ",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/MINAGI_kinu",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
-  },
-  {
    "name": "白桜ミキ",
    "teamKey": "白桜ミキ",
    "status": "needs_measurement",
@@ -918,25 +677,6 @@
    },
    "category": "underground",
    "base": "東京"
-  },
-  {
-   "name": "皐月かえで",
-   "teamKey": "皐月かえで",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/satsuki_kaede_",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
   },
   {
    "name": "盛りたかった千里",
@@ -1034,44 +774,6 @@
    "base": ""
   },
   {
-   "name": "茜紬うた",
-   "teamKey": "茜紬うた",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/utagra624",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
-   "name": "菅原ひな",
-   "teamKey": "菅原ひな",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/hinachi_032",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
-  },
-  {
    "name": "藤本あん",
    "teamKey": "藤本あん",
    "status": "needs_measurement",
@@ -1089,25 +791,6 @@
    },
    "category": "underground",
    "base": "大阪"
-  },
-  {
-   "name": "鈴原優美",
-   "teamKey": "鈴原優美",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/youminszsz",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "東京"
   },
   {
    "name": "鈴白想空(蒼空あいり/桃羽あいり)",
@@ -1146,25 +829,6 @@
    },
    "category": "underground",
    "base": ""
-  },
-  {
-   "name": "麻雛紗弥",
-   "teamKey": "麻雛紗弥",
-   "status": "needs_measurement",
-   "reason": "",
-   "links": {
-    "x": "https://x.com/asahina_3dayo",
-    "youtube": "",
-    "instagram": "",
-    "tiktok": ""
-   },
-   "measured": {
-    "youtube": null,
-    "instagram": null,
-    "tiktok": null
-   },
-   "category": "underground",
-   "base": "大阪"
   },
   {
    "name": "태용 (NCT)",

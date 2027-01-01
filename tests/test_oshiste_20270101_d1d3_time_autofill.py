@@ -224,6 +224,8 @@ DROPPED_DUPLICATES = (
 )
 DROPPED_NON_ADMISSION = "portal-tige-a252ec5abb"
 UNCONFIRMED = ("portal-idol-fc24155b77", "portal-idol-5e6f21303a", "portal-idol-9e49b9b5a1")
+WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692",
+                     "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 
 
 class D1D3TimesDataTests(unittest.TestCase):
@@ -244,8 +246,11 @@ class D1D3TimesDataTests(unittest.TestCase):
         self.assertFalse(c["byDay"].get("2027-01-02"))       # 1/2 11건 → 0건
         self.assertLessEqual(c["byDay"].get("2027-01-03", 0), 1)
         self.assertLessEqual(c["byDay"].get("2027-01-04", 0), 2)
-        self.assertLessEqual(c["missingTimes"], 3)
-        self.assertEqual({r["id"] for r in self.mt["missingTimes"]}, set(UNCONFIRMED) & {r["id"] for r in self.mt["missingTimes"]})
+        # 2027-01-02 창이 하루 밀려 1/5(3일 뒤)까지 포함 → 미확인 8건(1/5에 5건 추가). 시간 추정은 여전히 0.
+        self.assertLessEqual(c["missingTimes"], 10)
+        self.assertTrue({r["id"] for r in self.mt["missingTimes"]} <= set(UNCONFIRMED) | set(WINDOW_EXTRA_0105))
+        for r in self.mt["missingTimes"]:
+            self.assertEqual(r["timeKo"], "공식 스케줄 확인", r["id"])
 
     def test_unconfirmed_have_no_guessed_values(self):
         store = ta.load_store(str(ROOT / "data"))["entries"]

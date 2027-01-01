@@ -380,21 +380,21 @@ class Round19CoverageTests(unittest.TestCase):
             self.assertEqual(row.get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_membercounts(self):
-        self.assertEqual(self.mf["counts"]["members"], 6945)
-        self.assertEqual(self.mf["counts"]["teams"], 1386)
+        self.assertEqual(self.mf["counts"]["members"], 7211)
+        self.assertEqual(self.mf["counts"]["teams"], 1534)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
-        # MONODOLL · Re:CØRE 는 랭킹 대상 팀이 아니다(추가 멤버는 totalMembers 에만 반영).
+        # MONODOLL(1,258위) · Re:CØRE(152위) — 2027-01-02 X 미수집 멤버 실측으로 둘 다 X 랭킹 편입.
         rank_names = {NORM(t["name"]) for t in self.mf["teams"]}
-        self.assertNotIn(NORM("MONODOLL"), rank_names)
-        self.assertNotIn(NORM("Re:CØRE"), rank_names)
+        self.assertIn(NORM("MONODOLL"), rank_names)
+        self.assertIn(NORM("Re:CØRE"), rank_names)
 
     def test_protected_items_preserved(self):
         for fn, exp in SNAPSHOT_SHA256.items():

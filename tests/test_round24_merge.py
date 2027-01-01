@@ -203,7 +203,8 @@ class Round24AliasTests(unittest.TestCase):
         mp = p["memberProfiles"][-1]
         self.assertEqual(mp.get("name"), "朝里悠姫")
         self.assertEqual(mp.get("xUrl"), "https://x.com/asari_yuuhi")
-        self.assertNotIn("photo", mp)
+        self.assertTrue(mp.get("photo"))
+        self.assertTrue((ROOT / mp["photo"]).is_file())
         self.assertIn("現在8人で活動中", p.get("bioJa") or "")
         self.assertIn("髙橋恋", p["members"])
         self.assertIn("라운드24", p.get("evidence") or "")
@@ -223,7 +224,7 @@ class Round24AliasTests(unittest.TestCase):
         self.assertEqual([m for m in self.mf["members"] if m.get("handle") == "shikkoku_0729"], [])
         rt = next(t for t in self.mf["teams"] if t["name"] == "漆黒ノ協奏曲")
         self.assertNotIn("shikkoku_0729", rt["memberHandles"])
-        self.assertEqual(rt["countedMembers"], 1)
+        self.assertEqual(rt["countedMembers"], 3)
         self.assertEqual(rt["memberCount"], 3)
 
     def test_alias_members_unchanged_where_already_complete(self):
@@ -428,14 +429,14 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 6945)
-        self.assertEqual(self.mf["counts"]["teams"], 1386)
-        self.assertEqual(self.mf["counts"]["collected"], 7046)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["counts"]["members"], 7211)
+        self.assertEqual(self.mf["counts"]["teams"], 1534)
+        self.assertEqual(self.mf["counts"]["collected"], 7323)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4), places=4)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
         self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, len(self.mf["teams"]) + 1)))
 

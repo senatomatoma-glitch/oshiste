@@ -1,0 +1,43 @@
+{
+ "generatedAt": "2027-01-02T02:10:05+09:00",
+ "file": "data/targets/member_x_missing.csv",
+ "note": "2027-01-02 오시스테 X 미수집 멤버 전수 스캔에서 아직 X 팔로워를 채우지 못한 랭킹-밖 멤버(미성년 보호·비아이돌 제외). 유키가 실시간 X 검색으로 확인할 명단.",
+ "counts": {
+  "rows": 467,
+  "byReason": {
+   "x_handle_not_found": 90,
+   "solo_team_x_not_found": 2,
+   "x_name_mismatch": 1,
+   "no_site_only_team_x": 147,
+   "site_scanned_no_member_x": 159,
+   "x_protected": 59,
+   "solo_team_x_protected": 4,
+   "x_suspended": 5
+  },
+  "byRegion": {
+   "fukuoka": 7,
+   "nagoya": 25,
+   "osaka": 43,
+   "other": 38,
+   "tokyo": 268,
+   "unknown": 86
+  },
+  "byPriority": {
+   "1": 93,
+   "2": 306,
+   "3": 63,
+   "4": 5
+  }
+ },
+ "priorityGuide": {
+  "1": "프로필에 X 핸들이 있었으나 404·이름 불일치 — 핸들 변경/계정 이전 가능성. 최우선 실시간 X 확인",
+  "2": "X 링크를 찾지 못한 멤버 — 팀명+멤버명으로 X 검색",
+  "3": "X 비공개(보호) 계정 — 팔로워 수 공개 아님",
+  "4": "X 정지 계정"
+ },
+ "notIncluded": {
+  "protected_or_minor": 243,
+  "non_idol_or_kpop_excluded": 42,
+  "note": "미성년·보호 대상(243명)과 비아이돌·K-POP 제외(42명)는 명단에서 제외했다(검색·노출 대상 아님)."
+ }
+}

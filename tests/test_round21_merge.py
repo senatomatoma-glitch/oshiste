@@ -6,7 +6,7 @@
   · ENGimon 프로필 빈 members → 공식 6명 보강
 - 신규 프로필 high 6팀(HOLIDAYS · JAM HEADS · AMLS · 花咲花奈 · ツキ×ツキ · 水玉ストライプ) — 공식 X 아바타 6장(300×300 VP8 webp · sha256)
 - 정크 safeRemove 2건(1 · 2Diary) 제거 + 재유입 방지 가드(ROUND21_NON_TEAM_JUNK)
-- 커버리지 3,451 / 3,741 = 92.25% (빈 idol 290) · 팀 5,188 · 프로필 2,482 · artist 1,386
+- 커버리지 3,451 / 3,741 = 92.25% (빈 idol 290) · 팀 5,188 · 프로필 2,482 · artist 1,534
 
 표준 라이브러리만 쓴다(네트워크 없음).
 """
@@ -390,15 +390,15 @@ class Round21CoverageTests(unittest.TestCase):
         self.assertLessEqual(len(idol_teams) - len(covered), 800)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 6945)
-        self.assertEqual(self.mf["counts"]["teams"], 1386)
+        self.assertEqual(self.mf["counts"]["members"], 7211)
+        self.assertEqual(self.mf["counts"]["teams"], 1534)
         self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
         self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 155)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1231)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 555, "membersUnderground": 6390,
-                                                 "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
+                                                 "teamsMajor": 59, "teamsUnderground": 1475})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

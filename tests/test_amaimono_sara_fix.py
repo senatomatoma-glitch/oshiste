@@ -124,21 +124,22 @@ class AmaimonoSwapTests(_Base):
     def test_ranking_removed_mizuki_and_recomputed_team(self):
         self.assertNotIn("13mizuki_5", self.mby_handle)
         self.assertNotIn(self.OLD, {m["name"] for m in self.mf["members"]})
-        # 白石ふみか은 아직 팔로워 수집 전(유키 12-29 결과 파일 7,891행에 없음) → 프로필에만 추가, 랭킹 0건(가짜 숫자 금지)
-        self.assertNotIn("shiraishifumika", self.mby_handle)
-        self.assertNotIn(self.NEW, {m["name"] for m in self.mf["members"]})
+        # 2027-01-02 X 미수집 멤버 실측 — 白石ふみか @shiraishifumika 공개 실측 3,898(공개 아바타 사진 포함) → 랭킹 편입
+        self.assertIn("shiraishifumika", self.mby_handle)
+        self.assertEqual(self.mby_handle["shiraishifumika"]["followers"], 3898)
+        self.assertIn(self.NEW, {m["name"] for m in self.mf["members"]})
         t = self.team_by_key[self.TEAM]
-        self.assertEqual(t["followersSum"], 668895)      # 691,026 − 22,131(中村みずき)
-        self.assertEqual(t["countedMembers"], 4)
+        self.assertEqual(t["followersSum"], 672793)      # 668,895 + 3,898(白石ふみか)
+        self.assertEqual(t["countedMembers"], 5)
         self.assertEqual(t["memberCount"], 5)
-        self.assertIs(t["partial"], True)
+        self.assertIs(t["partial"], False)
         self.assertEqual(t["rank"], 12)                  # 13 → 12 (二宮和也 제외 + 자체 합계 하락)
         self.assertEqual(t["tierRank"], 2)
         self.assertEqual(t["tierRankDelta"], 0)          # 12-28 스냅샷에서도 지하 2위
         # #114941 — 팀 증감은 양쪽 스냅샷 공통 멤버 기준: 13mizuki_5 를 뺀 공통 4명의 증감 -155
         self.assertEqual(t["followersDelta"], -155)
         self.assertIs(t["memberCompositionChanged"], True)
-        self.assertEqual((t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"]), (0, 1, 4))
+        self.assertEqual((t["membersAddedCount"], t["membersRemovedCount"], t["membersComparedCount"]), (1, 1, 4))
         self.assertNotIn("13mizuki_5", t["memberHandles"])
         ranks = [m["rank"] for m in self.mf["members"]]
         self.assertEqual(ranks, list(range(1, len(self.mf["members"]) + 1)))
@@ -150,7 +151,7 @@ class AmaimonoSwapTests(_Base):
             "ZOCX", "あまいものつめあわせ", "#よーよーよー", "きゅるりんってしてみて", "のんふぃく！",
             "unFinale Tokyo", "#Mooove!", "夜光性アミューズ", "最終未来少女", "AVAM"])
         self.assertEqual([t["followersSum"] for t in ug], [
-            693182, 668895, 557501, 529039, 521301, 517499, 481518, 433178, 426899, 398544])
+            693182, 672793, 557501, 529039, 521301, 517499, 481518, 433178, 426899, 398544])
 
     def test_snapshots_today_updated_past_untouched(self):
         # 2026-12-28 과거 스냅샷은 원본 무변경(中村みずき 22,140 그대로 · tier 필드 없음)
@@ -184,9 +185,9 @@ class SaraQuarantineTests(_Base):
         self.assertEqual(q["team"], "アイコノクラズム")
         self.assertEqual(q["teamKey"], "アイコノクラズム")
         self.assertEqual(q["previous"], 262)
-        self.assertEqual(q["current"], 366)
-        self.assertEqual(q["delta"], 104)
-        self.assertEqual(q["deltaPct"], 0.3969)
+        self.assertEqual(q["current"], 383)   # 2027-01-01 23:23 재실측 383
+        self.assertEqual(q["delta"], 121)
+        self.assertEqual(q["deltaPct"], 0.4618)
         self.assertEqual(q["reason"], "sudden_change_guard")
         self.assertTrue(q.get("reasonNote"))
         self.assertTrue(q.get("checkedAt"))
@@ -202,7 +203,7 @@ class SaraQuarantineTests(_Base):
         self.assertIs(t["partial"], True)
         self.assertEqual(t["followersSum"], 2317)
         # 2026-12-30 QA: Buzzer01&. artist 제외(4명) → collected 7,097.
-        self.assertEqual(self.mf["counts"]["collected"], 7046)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(self.mf["counts"]["collected"], 7323)  # 2026-12-31 보호 팀·멤버 30명 제외
 
     def test_guard_keeps_hold_when_prev_doc_lacks_quarantined_handle(self):
         # 직전 라이브 문서(members)에서 빠진 급변 보류 계정도 직전 스냅샷(지난주 확정 랭킹) 값과 비교해 계속 보류한다.
@@ -268,18 +269,18 @@ class NinomiyaArtistTests(_Base):
     def test_counts_recomputed(self):
         c, cov, tc = self.mf["counts"], self.mf["coverage"], self.mf["tierCounts"]
         # 2026-12-30 QA: Buzzer01&. artist 제외(4명·1팀) → members 6,996 · teams 1,390 · collected 7,097 · fullTeams 1,233.
-        self.assertEqual(c["members"], 6945)  # 2026-12-31 보호 팀·멤버 30명 제외
-        self.assertEqual(c["teams"], 1386)  # 2026-12-31 보호 5팀 제외
-        self.assertEqual(c["collected"], 7046)
+        self.assertEqual(c["members"], 7211)  # 2026-12-31 보호 팀·멤버 30명 제외
+        self.assertEqual(c["teams"], 1534)  # 2026-12-31 보호 5팀 제외
+        self.assertEqual(c["collected"], 7323)
         # 2026-12-30 라운드18: ワンダーウィード 天 에 柏木あずさ 추가(memberCount 5→6 · partial true) → totalMembers 8,096→8,097 ·
         #  partialTeams 157→158 · fullTeams 1,233→1,232 · ratio 0.8765.
         self.assertEqual(c["totalMembers"], 8075)
-        self.assertEqual(c["partialTeams"], 155)
-        self.assertEqual(c["fullTeams"], 1231)
-        self.assertEqual(cov["uniqueMembers"], 6945)
-        self.assertEqual(cov["ratio"], round(7046 / 8075.0, 4))
-        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6390,
-                              "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(c["partialTeams"], 157)
+        self.assertEqual(c["fullTeams"], 1377)
+        self.assertEqual(cov["uniqueMembers"], 7211)
+        self.assertEqual(cov["ratio"], round(7323 / 8075.0, 4))
+        self.assertEqual(tc, {"membersMajor": 559, "membersUnderground": 6652,
+                              "teamsMajor": 59, "teamsUnderground": 1475})
         # idol_teams.json counts 도 함께 정합(artist +1 · idol −1)
         # 2026-12-30 10:08 자동 싱크로 새 아이돌 팀이 들어와 기준이 바뀌었다(artist 1,236→1,225 · idol 3,733→3,857 · major 464→472 ·
         #  artist(category) 1,046→1,035). → 같은 날 라운드13 병합(비아이돌 18 artist · 정크 9 제거 · 신규 프로필 28) 후 값.
@@ -302,8 +303,8 @@ class NinomiyaArtistTests(_Base):
         # 2026-12-30 라운드20 병합: 비아이돌 high 5팀(Turtle Frog·山田太郎（Pororoca）·ティンカーベル初野·kikato(色々な十字架)·ささかまリス子(安藤紗々)) → artist ·
         #  별칭 3건(THE ORCHESTRA TOKYO クスノキロア(楠ろあ) = major) · 정크 MOSAiC 제거 · 신규 프로필 25팀 → artist 1,332→1,337 · major 485→486 · artist(category) 1,142→1,147.
         # 2026-12-30 라운드21 병합: 비아이돌 high 49팀 → artist · 정크 1·2Diary 제거 · 신규 프로필 6팀 · 별칭 14건 →
-        #  artist 1,337→1,386 · artist(category) 1,148→1,197 · idol 3,792→3,741 · major 486 그대로.
-        # 2026-12-31 자정 롤오버로 12/30 단발 공연 팀(비아이돌 아티스트 포함)이 팀 DB 에서 빠져 artist 1,386→1,348 등으로 줄었다 —
+        #  artist 1,337→1,534 · artist(category) 1,148→1,197 · idol 3,792→3,741 · major 486 그대로.
+        # 2026-12-31 자정 롤오버로 12/30 단발 공연 팀(비아이돌 아티스트 포함)이 팀 DB 에서 빠져 artist 1,534→1,348 등으로 줄었다 —
         # 날짜에 따라 매일 달라지는 수치는 정확한 값 대신 "counts == 실제 팀 행 집계" 정합성과 넓은 하한만 고정한다.
         teams = self.teams_db["teams"]
         tc = self.teams_db["counts"]

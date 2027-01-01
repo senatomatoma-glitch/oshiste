@@ -109,10 +109,10 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
             self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"], name)
 
     def test_counts_reflect_four_ig_and_four_tiktok_additions(self):
-        self.assertEqual(self.sns["counts"]["instagram"], 729)  # 649 + 솔로 복구 80
-        self.assertEqual(self.sns["counts"]["tiktok"], 771)   # 696 + 솔로 복구 75
-        self.assertEqual(self.sns["counts"]["teams"], 1555)   # 1386 + 솔로 복구 169
-        self.assertEqual(self.sns["counts"]["soloRecovered"], 169)
+        self.assertEqual(self.sns["counts"]["instagram"], 743)  # 649 + 솔로 복구 80
+        self.assertEqual(self.sns["counts"]["tiktok"], 785)   # 696 + 솔로 복구 75
+        self.assertEqual(self.sns["counts"]["teams"], 1601)   # 1534 + 솔로 복구 169
+        self.assertEqual(self.sns["counts"]["soloRecovered"], 67)
 
     def test_never_fake_zero(self):
         for name in list(SIX) + [BOKUAO]:
@@ -148,8 +148,8 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
         self.assertEqual(tc["membersUnderground"], sum(1 for m in self.mf["members"] if m["tier"] == "underground"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in self.mf["teams"] if t["tier"] == "major"))
         self.assertEqual(tc["teamsUnderground"], sum(1 for t in self.mf["teams"] if t["tier"] == "underground"))
-        self.assertEqual(tc, {"membersMajor": 555, "membersUnderground": 6390,
-                              "teamsMajor": 59, "teamsUnderground": 1327})
+        self.assertEqual(tc, {"membersMajor": 559, "membersUnderground": 6652,
+                              "teamsMajor": 59, "teamsUnderground": 1475})
 
     # ---------------------------------------------------------------- 4) IVY IG 오매칭 교정
     def test_ivy_instagram_mismatch_fixed(self):

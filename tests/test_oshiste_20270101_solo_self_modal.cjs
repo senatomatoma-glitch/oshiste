@@ -314,8 +314,8 @@ test('모달 折原伊桜(솔로 본인 팀 · 개인 X 가 팀 공식 X 와 다
 
 /* ---------- 5. 렌더: 남길 정보가 없으면 strip 자체가 없다 ---------- */
 
-test('모달 ちっぽけほのか(솔로 본인 팀 · 순위·개인 SNS 없음): 박스도 strip 도 없음 — 개인 정보만 사라지지 않음', async () => {
-  const { overlay } = await openModal('ja', 'ちっぽけほのか');
+test('모달 ももにゃん(솔로 본인 팀 · 순위·개인 SNS 없음): 박스도 strip 도 없음 — 개인 정보만 사라지지 않음', async () => {
+  const { overlay } = await openModal('ja', 'ももにゃん');
   assert.equal(byClass(overlay, 'tc-member-profiles').length, 0, 'no member box');
   assert.equal(byClass(overlay, 'tc-solo-extra').length, 0, 'no empty strip');
   assert.ok(byClass(overlay, 'tc-bio')[0].textContent.includes('ソロアイドル'));
