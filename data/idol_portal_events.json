@@ -350,16 +350,17 @@
   ],
   "manual_added": 2,
   "manual_patched": 0,
-  "age_hours": 1.2,
-  "events_now": 2755,
+  "age_hours": 2.2,
+  "events_now": 2754,
   "ticketdive_refresh": {
-   "pages_ok": 141,
+   "status": "cached",
+   "pages_ok": 0,
    "pages_failed": 0,
-   "records": 1091,
+   "records": 912,
    "kept": 912,
-   "status": "collected",
-   "td_added": 14,
-   "td_patched": 12,
+   "fetchedAt": "2027-01-01T17:49:33+09:00",
+   "td_added": 16,
+   "td_patched": 2,
    "td_expanded": 0
   }
  },
@@ -808,57 +809,6 @@
    ]
   },
   {
-   "id": "portal-idol-930faf8fda",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/8db3e50a-3e4b-4a67-8cc8-504d26475855",
-   "artist": "2027.01.01 KAIZOKU FES 新春Special",
-   "tour": "출처: 아이돌 현장",
-   "venue": "中野坂上S.U.B TOKYO",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "dateLabel": "2027.1.1(금)",
-   "time": "OPEN 16:10 / START 16:30",
-   "openTime": "16:10",
-   "startTime": "16:30",
-   "timeText": "",
-   "lineup": [
-    "BANZAI JAPAN",
-    "いつだって青い春。",
-    "世界逆転宣言",
-    "大宮I☆DOLL",
-    "HyperMelty",
-    "ヴィランの掟"
-   ],
-   "price": "¥1,000〜",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-02",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Tokyo--Japan",
-   "search": "2027.01.01 kaizoku fes 新春special 中野坂上s.u.b tokyo banzai japan いつだって青い春。 世界逆転宣言 大宮i☆doll hypermelty ヴィランの掟",
-   "tourJa": "出典：アイドル現場",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/kaizokufes2027"
-    }
-   ],
-   "station": "中野坂上",
-   "eventType": "フェス"
-  },
-  {
    "id": "portal-idol-a06b9d5e69",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -960,58 +910,6 @@
    "eventType": "対バン"
   },
   {
-   "id": "portal-idol-d6d62f7720",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/6639a85d-9d50-4545-bf01-fe8571ad51a9",
-   "artist": "Kickoff Party2027",
-   "tour": "출처: 아이돌 현장",
-   "venue": "Spotify O-Crest",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "dateLabel": "2027.1.1(금)",
-   "time": "OPEN 16:00 / START 16:30",
-   "openTime": "16:00",
-   "startTime": "16:30",
-   "timeText": "OPEN 16:00 / START 16:30",
-   "lineup": [
-    "YOLOZ",
-    "uijn"
-   ],
-   "price": "¥27 / D代600円",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-02",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "kickoff party2027 spotify o-crest yoloz uijn",
-   "tourJa": "出典：アイドル現場",
-   "ticketLinks": [
-    {
-     "label": "TicketDive",
-     "url": "https://ticketdive.com/event/hpb2027"
-    }
-   ],
-   "station": "渋谷",
-   "eventType": "対バン",
-   "alsoFrom": [
-    "ticketdive",
-    "eventernote",
-    "idol_live"
-   ]
-  },
-  {
    "id": "portal-idol-e6b17f9a54",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -1103,6 +1001,51 @@
    "eventType": "対バン"
   },
   {
+   "id": "portal-tick-072941c6a5",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/hpb2027",
+   "artist": "Kickoff Party2027",
+   "tour": "출처: TicketDive",
+   "venue": "Spotify O-Crest",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "dateLabel": "2027.1.1(금)",
+   "time": "OPEN 16:00 / START 16:30",
+   "openTime": "16:00",
+   "startTime": "16:30",
+   "timeText": "OPEN 16:00 / START 16:30",
+   "lineup": [
+    "uijin",
+    "YOLOZ"
+   ],
+   "price": "¥27",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-01-01",
+    "checkout": "2027-01-02",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "kickoff party2027 spotify o-crest uijin yoloz",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/hpb2027"
+    }
+   ]
+  },
+  {
    "id": "portal-tick-522bad5f7f",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -1149,11 +1092,6 @@
      "label": "티켓",
      "url": "https://ticketdive.com/event/kaizokufes2027"
     }
-   ],
-   "eventType": "フェス",
-   "alsoFrom": [
-    "idol_live",
-    "idolwatch"
    ]
   },
   {
@@ -144344,5 +144282,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2027-01-01T17:49:33+09:00"
+ "ticketdiveRefreshedAt": "2027-01-01T18:48:43+09:00"
 }
