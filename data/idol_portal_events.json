@@ -352,14 +352,15 @@
   ],
   "manual_added": 1,
   "manual_patched": 0,
-  "age_hours": 3.1,
-  "events_now": 2802,
+  "age_hours": 3.6,
+  "events_now": 2799,
   "ticketdive_refresh": {
-   "pages_ok": 141,
+   "status": "cached",
+   "pages_ok": 0,
    "pages_failed": 0,
-   "records": 1103,
+   "records": 926,
    "kept": 926,
-   "status": "collected",
+   "fetchedAt": "2027-01-02T13:32:07+09:00",
    "td_added": 13,
    "td_patched": 2,
    "td_expanded": 0
@@ -842,48 +843,6 @@
    "eventType": "インストア"
   },
   {
-   "id": "portal-idol-5c7b060888",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/f2f76067-a7b1-47e1-827f-a5118d24043b",
-   "artist": "Lなん・リトシグ・ばんくる‼︎・ユイムニ！合同巫女チェキ会！",
-   "tour": "출처: 아이돌 현장",
-   "venue": "ふれあい貸し会議室 渋谷No181",
-   "start": "2027-01-02",
-   "end": "2027-01-02",
-   "dateLabel": "2027.1.2(토)",
-   "time": "OPEN 11:45 / START 11:45",
-   "openTime": "11:45",
-   "startTime": "11:45",
-   "timeText": "",
-   "lineup": [
-    "ユイツムニ！",
-    "Lって何のLですか？",
-    "BANKURUWASE!!",
-    "LittleSignal"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-02",
-    "checkout": "2027-01-03",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "lなん・リトシグ・ばんくる‼︎・ユイムニ！合同巫女チェキ会！ ふれあい貸し会議室 渋谷no181 ユイツムニ！ lって何のlですか？ bankuruwase!! littlesignal",
-   "tourJa": "出典：アイドル現場",
-   "eventType": "チェキ会"
-  },
-  {
    "id": "portal-idol-6f99ca5501",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -1153,70 +1112,6 @@
    "station": "浅草",
    "eventType": "対バン",
    "alsoFrom": [
-    "idol_live",
-    "idolwatch"
-   ]
-  },
-  {
-   "id": "portal-idol-880a365a12",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/4701e12d-862e-4062-903a-2f08bd9f52f8",
-   "artist": "透色はじめ2027",
-   "tour": "출처: 아이돌 현장",
-   "venue": "Spotify O-Crest",
-   "start": "2027-01-02",
-   "end": "2027-01-02",
-   "dateLabel": "2027.1.2(토)",
-   "time": "OPEN 11:30 / START 12:00",
-   "openTime": "11:30",
-   "startTime": "12:00",
-   "timeText": "START 11:30",
-   "lineup": [
-    "透色ドロップ"
-   ],
-   "price": "¥1,000〜 / D代600円",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-02",
-    "checkout": "2027-01-03",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "透色はじめ2027 spotify o-crest 透色ドロップ",
-   "tourJa": "出典：アイドル現場",
-   "ticketLinks": [
-    {
-     "label": "LivePocket",
-     "url": "https://livepocket.jp/e/1dpzw"
-    }
-   ],
-   "station": "渋谷",
-   "eventType": "対バン",
-   "ticketSales": [
-    {
-     "labelJa": "先着販売受付",
-     "labelKo": "선착 판매 접수",
-     "kind": "first",
-     "start": "2026-12-14T22:00+09:00",
-     "end": "2027-01-02T12:00+09:00",
-     "status": ""
-    }
-   ],
-   "saleEnd": "2027-01-02T12:00+09:00",
-   "walkIn": "unknown",
-   "alsoFrom": [
-    "livepocket",
-    "eventernote",
     "idol_live",
     "idolwatch"
    ]
@@ -1823,99 +1718,6 @@
    "search": "そらまふうらさか lala arena tokyo-bay そらまふうらさか",
    "tourJa": "出典：アイドルライブポータル",
    "eventType": "ライブ"
-  },
-  {
-   "id": "portal-idol-ebd48f428c",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "tokyo",
-   "regionLabel": "도쿄·요코하마",
-   "nook": false,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/44f9a4f5-868f-4f4a-b48b-f630d5cc3350",
-   "artist": "謹賀新年！アイドル初夢ライブ 2027 supported by @JAM/ダイキサウンド",
-   "tour": "출처: 아이돌 현장",
-   "venue": "Zepp DiverCity(TOKYO)",
-   "start": "2027-01-02",
-   "end": "2027-01-02",
-   "dateLabel": "2027.1.2(토)",
-   "time": "OPEN 11:00 / START 11:45",
-   "openTime": "11:00",
-   "startTime": "11:45",
-   "timeText": "START 11:45",
-   "lineup": [
-    "RiNCENT♯",
-    "かすみ草とステラ",
-    "愛乙女★DOLL",
-    "虹色の飛行少女",
-    "LIT MOON",
-    "Bunny La Crew",
-    "まねきケチャ",
-    "ハニースパイスRe.",
-    "myojou",
-    "君と見るそら",
-    "びっくえんじぇる",
-    "himawari（船橋）",
-    "Lily wonder",
-    "わーすた",
-    "MORE*",
-    "MAGICAL SPEC",
-    "SAY-LA",
-    "BELLRING少女ハート",
-    "SAI²Rium",
-    "アップアップガールズ(仮)",
-    "kimikara",
-    "PinkySpice",
-    "HzMe",
-    "アイドルカレッジ",
-    "アイマイ！",
-    "JAPANARIZM",
-    "ハレとハレ！",
-    "マジカル・パンチライン",
-    "ルルネージュ",
-    "Gran☆Ciel",
-    "FOKALITE",
-    "LINKL PLANET",
-    "SAISON",
-    "Palette Parade",
-    "クマリデパート",
-    "衛星とカラテア",
-    "ラフ×ラフ",
-    "DREAMING MONSTER",
-    "metarium",
-    "FRESH CHARM",
-    "THE ENCORE",
-    "ワガママなラストノート",
-    "すてねこキャッツ",
-    "ROOKEY♡ROOKEYS",
-    "Sophia la Mode",
-    "SCRAMBLESMILE",
-    "STAiNY",
-    "虜なるプレリュード",
-    "Appare!",
-    "ChuuCute",
-    "しろもん"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-02",
-    "checkout": "2027-01-03",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Koto--Tokyo--Japan",
-   "search": "謹賀新年！アイドル初夢ライブ 2027 supported by @jam/ダイキサウンド zepp divercity(tokyo) rincent♯ かすみ草とステラ 愛乙女★doll 虹色の飛行少女 lit moon bunny la crew まねきケチャ ハニースパイスre. myojou 君と見るそら びっくえんじぇる himawari（船橋） lily wonder わーすた more* magical spec say-la bellring少女ハート sai²rium アップアップガールズ(仮) kimikara pinkyspice hzme アイドルカレッジ アイマイ！ japanarizm ハレとハレ！ マジカル・パンチライン ルルネージュ gran☆ciel fokalite linkl planet saison palette parade クマリデパート 衛星とカラテア ラフ×ラフ dreaming monster metarium fresh charm the encore ワガママなラストノート すてねこキャッツ rookey♡rookeys sophia la mode scramblesmile stainy 虜なるプレリュード appare! chuucute しろもん",
-   "tourJa": "出典：アイドル現場",
-   "station": "東京テレポート",
-   "eventType": "フェス",
-   "alsoFrom": [
-    "idolwatch"
-   ]
   },
   {
    "id": "portal-idol-ee898873d9",
@@ -146407,5 +146209,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2027-01-02T13:32:07+09:00"
+ "ticketdiveRefreshedAt": "2027-01-02T14:01:57+09:00"
 }
