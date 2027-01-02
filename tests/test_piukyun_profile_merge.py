@@ -183,7 +183,7 @@ class PiukyunProfileTests(unittest.TestCase):
         # 2026-12-31 라운드28 병합 뒤 + 아이미 delta2 9팀 → aimi 817 · miyu_instagram 968.
         self.assertEqual(self.summary["totalTeams"], 2623)
         self.assertEqual(self.summary["canonicalTeams"], 2565)  # 2027-01-02 새벽 빈 팀 배치 +24 → 2565
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
+        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 871)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
         self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
@@ -224,10 +224,10 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(len(idol_teams) - len(covered), mp["totalEmpty"])
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 3021)
+        self.assertEqual(self.ms["counts"]["tiktok"], 3188)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.53)
         # 키즈 3팀 프로필 0건 · 빈 팀 행 그대로
         for k in KIDS:
             self.assertNotIn(NORM(k), self.pby, k)

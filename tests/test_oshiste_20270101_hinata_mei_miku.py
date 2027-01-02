@@ -43,8 +43,9 @@ MIKU_HANDLE = "ochapa_miku"
 MIKU_NAME = "椎名みく"
 MIKU_KO = "시이나미쿠"
 X = 383
+IG = 97    # 2027-01-02 미유 신규 IG 실측(97) — 로그인 벽 우회 수집
 TT = 90
-TOTAL = X + TT
+TOTAL = X + IG + TT
 
 
 def _load(rel):
@@ -152,19 +153,19 @@ class HinataMeiMikuTests(unittest.TestCase):
         rec = self.ms_by[MIKU_HANDLE]
         self.assertEqual(rec["rank"], 6493)
         self.assertEqual(rec["x"], X)
-        self.assertIsNone(rec["instagram"])              # 로그인 벽 → 0 아니라 null
+        self.assertEqual(rec["instagram"], IG)           # 2027-01-02 미유 신규 IG 실측 97
         self.assertEqual(rec["tiktok"], TT)
-        self.assertEqual(rec["total"], TOTAL)            # 473 = 383 + 90
-        self.assertEqual(rec["platforms"], ["x", "tiktok"])
-        self.assertEqual(rec["uncollected"], ["instagram"])
-        self.assertEqual(rec["badge"], "X+TT")
+        self.assertEqual(rec["total"], TOTAL)            # 570 = 383 + 97 + 90
+        self.assertEqual(rec["platforms"], ["x", "instagram", "tiktok"])
+        self.assertEqual(rec["uncollected"], [])
+        self.assertEqual(rec["badge"], "X+IG+TT")
         self.assertEqual(rec["instagramUrl"], "https://www.instagram.com/ochapa_miku/")
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@ochapa_miku")
         self.assertEqual(rec["rank"], self.mf_member[MIKU_HANDLE]["rank"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 2957, 3021))
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3188))
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
@@ -175,7 +176,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
         self.assertEqual(self.ms_rep["counts"]["members"], 7303)
-        self.assertEqual(self.ms_rep["counts"]["tiktok"], 3021)
+        self.assertEqual(self.ms_rep["counts"]["tiktok"], 3188)
         self.assertEqual(self.ms["sources"]["x"]["members"], 7303)
         self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 09:27 JST")  # 유키 X 62명 확인 시각
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]
@@ -200,19 +201,19 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(t["tierRank"], 222)
         self.assertEqual(self.tot_by["GANGDEMIC"]["rank"], 285)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1616, 1555, 1206, 746, 786))
-        self.assertEqual(c["soloRecovered"], 61)
+        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1617, 1555, 1208, 746, 786))
+        self.assertEqual(c["soloRecovered"], 62)
         self.assertEqual(c["badges"]["X+YT+TT"], 196)
-        self.assertEqual(c["uncollectedTeams"], {"x": 61, "youtube": 410, "instagram": 870, "tiktok": 830})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1617)))
+        self.assertEqual(c["uncollectedTeams"], {"x": 62, "youtube": 409, "instagram": 871, "tiktok": 831})
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1618)))
 
     # ---------- ⑤ 정직성 가드 ----------
     def test_honesty_no_guess_no_forbidden_sources(self):
-        # 미수집(IG)을 0 으로 채우지 않았다 — null 이고 합계에서 빠졌다
+        # 미수집을 0 으로 채우지 않았다 — IG 는 2027-01-02 미유 실측 97(양수 정수)로 들어왔고 합계에 포함
         rec = self.ms_by[MIKU_HANDLE]
-        self.assertIsNone(rec["instagram"])
-        self.assertNotIn("instagram", rec["platforms"])
-        self.assertEqual(rec["total"], rec["x"] + rec["tiktok"])
+        self.assertEqual(rec["instagram"], IG)
+        self.assertIn("instagram", rec["platforms"])
+        self.assertEqual(rec["total"], rec["x"] + rec["instagram"] + rec["tiktok"])
         # 값은 실측 스냅샷(양수 정수) 그대로
         self.assertIsInstance(rec["x"], int)
         self.assertGreater(rec["x"], 0)

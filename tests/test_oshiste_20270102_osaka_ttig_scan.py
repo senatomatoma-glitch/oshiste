@@ -44,9 +44,9 @@ class OsakaTtIgScanTests(unittest.TestCase):
 
     def test_counts_and_badges(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 2957, 3021))
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3188))
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
         self.assertEqual(sum(c["badges"].values()), c["members"])
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], c["members"])
         self.assertEqual(len(self.mf["members"]), 7303)
@@ -56,7 +56,7 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["outBytes"], len(raw))
         self.assertTrue(self.rep.get("allPass"))
-        self.assertEqual(self.rep["counts"]["tiktok"], 3021)
+        self.assertEqual(self.rep["counts"]["tiktok"], 3188)
         scan = self.ms["sources"]["tiktok"]["osakaScan"]
         self.assertEqual(scan["accepted"]["total"], TT_ADDED)
         self.assertEqual(scan["targets"]["osakaRankedMembers"], 792)
@@ -107,14 +107,17 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertEqual(len(self.by), 7303)
 
     def test_instagram_url_boost_keeps_followers_null(self):
+        # 2027-01-02 미유 오사카 IG 실측(107명) — URL 보강분 중 실측된 멤버는 양수 팔로워가 들어왔다
         for h in ("ndia_kohana", "karen_colorful", "gri_hitori", "sanu_yuu", "tokiusa_rui",
                   "matatabi_amika", "tsukumo___s108", "yugoku_ruka"):
-            self.assertIsNone(self.by[h]["instagram"], h)
+            self.assertIsInstance(self.by[h]["instagram"], int, h)
+            self.assertGreater(self.by[h]["instagram"], 0, h)
             self.assertTrue(self.by[h].get("instagramUrl", "").startswith("https://www.instagram.com/"), h)
+        # kanjosen_sara — URL 보강만 된 미실측(not_found 17명 중 하나) → null 유지
         self.assertEqual(self.by["kanjosen_sara"]["instagramUrl"], "https://www.instagram.com/sara_hasumi_331/")
         self.assertIsNone(self.by["kanjosen_sara"]["instagram"])
-        # IG 보유 수(팔로워 숫자)는 그대로 — URL 보강만
-        self.assertEqual(sum(1 for m in self.ms["members"] if m.get("instagram") is not None), 2957)
+        # IG 보유 수(팔로워 숫자) = 2,957 + 미유 오사카 107 + 신규 4
+        self.assertEqual(sum(1 for m in self.ms["members"] if m.get("instagram") is not None), 3068)
 
     def test_osaka_residual_csvs(self):
         d = ROOT / "data/targets"
@@ -130,9 +133,13 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertTrue(all(r["instagram_url"].startswith("https://www.instagram.com/") for r in with_url))
         self.assertTrue(all(r["source"] in ("memberProfile", "x_bio_hub", "team_site_hub") for r in with_url))
         self.assertTrue(all(r["instagram_url"] == "" and r["source"] == "" for r in ig_rows if not r["instagram_url"]))
-        # 미수집 잔여는 전원 아직 tiktok null 인 멤버만 · IG 미수집 CSV 도 전원 instagram null
-        self.assertTrue(all(self.by[r["x_handle"]]["tiktok"] is None for r in tt_rows))
-        self.assertTrue(all(self.by[r["x_handle"]]["instagram"] is None for r in ig_rows))
+        # 2027-01-02 미유 실측 병합 뒤 — TT 잔여 CSV 중 실측 167명은 값이 있고, 나머지는 null 유지
+        tt_measured = [r for r in tt_rows if self.by[r["x_handle"]]["tiktok"] is not None]
+        self.assertEqual(len(tt_measured), 167)
+        self.assertTrue(all(self.by[r["x_handle"]].get("tiktokUrl") for r in tt_measured))
+        self.assertTrue(all(self.by[r["x_handle"]]["tiktok"] is None for r in tt_rows if self.by[r["x_handle"]].get("tiktokUrl") is None))
+        ig_measured = [r for r in ig_rows if self.by[r["x_handle"]]["instagram"] is not None]
+        self.assertEqual(len(ig_measured), 107)
         prot = {"BABY HEART", "天神娘", "EBiDAN NEXT", "ハロプロ研修生", "おやまLove it♡", "Alice girl'sＦ4", "Picotte"}
         self.assertFalse(prot & ({r["team"] for r in ig_rows} | {r["team"] for r in tt_rows}))
         for p in (d / "osaka_member_ig_targets.csv", d / "osaka_member_tiktok_residual.csv"):

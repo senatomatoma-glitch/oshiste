@@ -193,11 +193,11 @@ class NewMembers5Tests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)
-        self.assertEqual(c["tiktok"], 3021)
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["instagram"], 3068)
+        self.assertEqual(c["tiktok"], 3188)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
@@ -215,15 +215,15 @@ class NewMembers5Tests(unittest.TestCase):
     def test_sns_totals_and_snapshot(self):
         for name, x in EXPECT_X_SUM.items():
             self.assertEqual(self.sby[name]["x"], x, name)
-        self.assertEqual(self.tot["counts"]["teams"], 1616)  # 1555 + 2027-01-01 솔로 SNS 복구 169
-        self.assertEqual(self.tot["counts"]["youtube"], 1206)
+        self.assertEqual(self.tot["counts"]["teams"], 1617)  # 1616 + くまま
+        self.assertEqual(self.tot["counts"]["youtube"], 1208)
         self.assertEqual(self.tot["counts"]["instagram"], 746)
         self.assertEqual(self.tot["counts"]["tiktok"], 786)
         self.assertEqual(self.tot["counts"]["x"], 1555)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 61)
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 62)
         self.assertEqual(self.sby["あいすなっつ"]["rank"], 272)  # 2027-01-01 솔로 SNS 복구 포함 반영
-        self.assertEqual(self.sby["オカシリゾート"]["rank"], 576)  # 2027-01-01 솔로 SNS 복구 포함 반영
-        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1277)  # 2027-01-01 솔로 SNS 복구 포함 반영
+        self.assertEqual(self.sby["オカシリゾート"]["rank"], 577)  # 2027-01-01 솔로 SNS 복구 포함 반영
+        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1278)  # 2027-01-01 솔로 SNS 복구 포함 반영
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
         self.assertIn("2026-12-31", self.mf["availableSnapshots"])

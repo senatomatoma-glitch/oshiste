@@ -11990,6 +11990,16 @@ def main(argv=None) -> int:
                     _msc["alarms"], ",".join(_ms.get("_changed") or []) or "same"))
             except Exception as exc:  # noqa: BLE001 — 가드 리포트 실패가 메인 동기화를 막지 않는다
                 print("MISSING_SOLO_SNS error %s" % type(exc).__name__)
+            # 🧭 6칸 SNS 상태 스냅샷(0크레딧) — 팀/멤버 × 지역 × 플랫폼별 실측·비공개·정지·계정없음·미확인·대상아님.
+            #    MINT Office 🎤 오시스테 탭의 6칸 누적 막대가 oshiste.com/data/targets/sns_status_summary.json 을 읽는다.
+            #    분류 배치(data/sns_status/*.json)와 공개 실측 수치가 바뀌면 자동으로 다시 만든다.
+            try:
+                import build_sns_status_summary as _sns_status
+                _ss = _sns_status.run(BASE)
+                print("SNS_STATUS_SUMMARY changed=%s batches=%d issues=%d" % (
+                    _ss.get("changed"), _ss.get("batches") or 0, _ss.get("issues") or 0))
+            except Exception as exc:  # noqa: BLE001 — 6칸 스냅샷 실패가 메인 동기화를 막지 않는다
+                print("SNS_STATUS_SUMMARY error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3

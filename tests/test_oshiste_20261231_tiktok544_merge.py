@@ -54,12 +54,12 @@ class TikTok544MergeTests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2957)
-        self.assertEqual(c["tiktok"], 3021)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명(+104)
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3021)
+        self.assertEqual(c["instagram"], 3068)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2957)
+        self.assertEqual(c["tiktok"], 3188)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명(+104)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3188)
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3021)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3188)
         # 모든 tiktok 값은 정수 > 0 또는 null (0 금지)
         for m in self.ms["members"]:
             self.assertTrue(m["tiktok"] is None or (isinstance(m["tiktok"], int) and m["tiktok"] > 0), m["handle"])
@@ -67,11 +67,11 @@ class TikTok544MergeTests(unittest.TestCase):
     def test_x_ig_tiktok_share(self):
         # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% → 70.6% → 79.44% → 82.98% (TikTok 3차 104명 반영)
         ig_group = self.ms["counts"]["badges"]["X+IG"] + self.ms["counts"]["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 2957)
-        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2454)
-        self.assertAlmostEqual(2454 / 2956, 0.8298, places=3)
+        self.assertEqual(ig_group, 3068)
+        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2532)
+        self.assertAlmostEqual(2532 / 3067, 0.8256, places=3)
         nulls = [a for a in self.ms["members"] if a["badge"] == "X+IG" and a["tiktok"] is None]
-        self.assertEqual(len(nulls), 503)
+        self.assertEqual(len(nulls), 536)
 
     # ---------- 지정 검증 3건 ----------
     def test_miyama_ryo_exact_11949(self):
@@ -139,7 +139,7 @@ class TikTok544MergeTests(unittest.TestCase):
         g = self.byh["psyro_suzu"]   # 鳴音すず (PSYRO) @suzu2341
         self.assertIsNone(g["tiktok"])
         c = self.ms["counts"]
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3021)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3188)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
         self.assertEqual(self.ms["sources"]["tiktok"]["batch1"]["nullFollowers"], 161)
         b2 = self.ms["sources"]["tiktok"]["batch2"]
         self.assertEqual(b2["targets"], {"null": 161, "round": 71, "total": 232})

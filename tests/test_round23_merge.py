@@ -271,6 +271,9 @@ class Round23NewProfileTests(unittest.TestCase):
             elif name == "小日向雨。":
                 # 2027-01-01 new_sns_scan 검증 병합: 공식 YouTube(@pm0000) 확인 → youtube 추가.
                 self.assertEqual(links.get("youtube"), "https://www.youtube.com/@pm0000", name)
+            elif name == "くまま":
+                # 2027-01-02 아이미 6칸 분류 실측(48,200) — 공개 HTML 재확인 후 반영.
+                self.assertEqual(links.get("youtube"), "https://www.youtube.com/@kumamac2_densetu", name)
             else:
                 self.assertNotIn("youtube", links, name)
 
@@ -371,10 +374,12 @@ class Round23ShiouYoutubeTests(unittest.TestCase):
         yt = self.sns["youtube"]
         aimi = yt["aimi"]
         # 2026-12-31 22:13 아이미 delta2(9팀) 병합 뒤 — 마지막 배치는 delta2, delta1 은 앞 배치로 유지
-        self.assertEqual(aimi["batches"][-2]["batch"], "aimi_yt_delta1")
-        self.assertEqual(aimi["batches"][-2]["rows"], 1)
-        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta2")
-        self.assertEqual(aimi["batches"][-1]["rows"], 9)
+        self.assertEqual(aimi["batches"][-3]["batch"], "aimi_yt_delta1")
+        self.assertEqual(aimi["batches"][-3]["rows"], 1)
+        self.assertEqual(aimi["batches"][-2]["batch"], "aimi_yt_delta2")
+        self.assertEqual(aimi["batches"][-2]["rows"], 9)
+        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_20270102")
+        self.assertEqual(aimi["batches"][-1]["rows"], 12)
         not_in_ranking = {e["team"] for e in yt["excluded"] if e["reason"] == "not_in_ranking"}
         totals = {t["name"]: t for t in json.loads(
             (ROOT / "data" / "idol_sns_totals.json").read_text(encoding="utf-8"))["teams"]}
@@ -393,7 +398,7 @@ class Round23ShiouYoutubeTests(unittest.TestCase):
         teams = {ln.split(",", 1)[0] for ln in lines[1:] if ln.strip()}
         self.assertNotIn("紫桜倖那", teams)
         self.assertNotIn("鹿目凛（ぺろりん先生）", teams)  # 2026-12-31 delta2 YouTube 확인 → 수집 큐에서 제거
-        self.assertIn("くまま", teams)
+        self.assertNotIn("くまま", teams)  # 2027-01-02 아이미 실측 12팀 병합으로 수집 큐에서 제거
         for name in NEWPROF_YOUTUBE:
             self.assertNotIn(name, teams, name)
 

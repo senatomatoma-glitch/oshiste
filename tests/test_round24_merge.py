@@ -445,7 +445,7 @@ class Round24CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2623)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
+        self.assertEqual(len(aimi) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
         for name in ("N0NAME", "ゆまっくす", "IDOL★ST∀R MINE"):
             self.assertNotIn(name, aimi_teams, name)   # YouTube 확인 팀은 수집 큐에서 빠진다
         self.assertNotIn("メルギル", aimi_teams)   # 2026-12-31 delta2 YouTube 확인(@メルギル-mlgl) → 수집 큐에서 제거

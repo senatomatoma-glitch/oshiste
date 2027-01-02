@@ -290,12 +290,12 @@ class KpiNoRegressionTests(unittest.TestCase):
 
     def test_tiktok_2878_82_95(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 3021)
-        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 3021)
+        self.assertEqual(ms["counts"]["tiktok"], 3188)
+        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 3188)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 2957)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
+        self.assertEqual(len(xig), 3068)
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.53)
 
     def test_overnight_events_kept(self):
         import datetime as _dt

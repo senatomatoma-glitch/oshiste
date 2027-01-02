@@ -164,11 +164,11 @@ test('SNS 합계: 열세 가지 배지 조합이 실제 데이터에 모두 있�
   }
   // TikTok 실측 786팀(696 + 솔로 복구 75팀) · 미수집 784팀 (총 1,601팀 = X 랭킹 1,534 + X 미등록 솔로 169)
   assert.equal(SNS.counts.tiktok, 786);
-  assert.equal(SNS.counts.uncollectedTeams.tiktok, 1616 - 786);
+  assert.equal(SNS.counts.uncollectedTeams.tiktok, 1617 - 786);
   // X 미등록 솔로 복구 — x: null 허용(0 금지), soloRecovered 행은 x 가 없고 다른 실측이 1개 이상
   const soloRows = SNS.teams.filter((t) => t.soloRecovered);
   assert.equal(soloRows.length, SNS.counts.soloRecovered);
-  assert.equal(soloRows.length, 61);
+  assert.equal(soloRows.length, 62);
   for (const t of soloRows) {
     assert.equal(t.x, null, t.name);
     assert.ok(!t.platforms.includes('x'), t.name);
@@ -404,9 +404,9 @@ test('SNS 기본 X만 ON: X 랭킹 1,534팀만 표시(X 미등록 솔로 169팀 
   assert.equal(B.teams.length, 1555);
   assert.equal(B.ordered[0].name, '=LOVE');
   assert.equal(core.snsSelectedTotal(B.ordered[0]), 4178328);
-  assert.equal(core.snsResultText(1555), '1,616팀 중 1,555팀 표시 · X 기준');
+  assert.equal(core.snsResultText(1555), '1,617팀 중 1,555팀 표시 · X 기준');
   core.setLang('ja');
-  assert.equal(core.snsResultText(1555), '1,616組中 1,555組表示・X基準');
+  assert.equal(core.snsResultText(1555), '1,617組中 1,555組表示・X基準');
   core.setLang('ko');
   const row = core.snsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="X"'));
@@ -441,9 +441,9 @@ test('SNS TikTok 단독 ON: 786팀만 표시 · TikTok 1위(최댓값 팀) · �
   assert.equal(ranks[0], 1);
   assert.equal(ranks[ranks.length - 1], 786);
   assert.equal(new Set(ranks).size, 786);
-  assert.equal(core.snsResultText(786), '1,616팀 중 786팀 표시 · TikTok 기준');
+  assert.equal(core.snsResultText(786), '1,617팀 중 786팀 표시 · TikTok 기준');
   core.setLang('ja');
-  assert.equal(core.snsResultText(786), '1,616組中 786組表示・TikTok基準');
+  assert.equal(core.snsResultText(786), '1,617組中 786組表示・TikTok基準');
   core.setLang('ko');
   const row = core.snsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="TT"'));
@@ -477,7 +477,7 @@ test('SNS X + Instagram ON: X+IG 합계 순위 · 라벨 X+IG 기준 · 메이�
   assert.equal(B.ordered[0].name, '=LOVE');
   assert.equal(core.snsSelectedTotal(B.ordered[0]), 4178328 + 1011933);
   assert.equal(B.ordered[1].name, 'FRUITS ZIPPER');
-  assert.equal(core.snsResultText(1563), '1,616팀 중 1,563팀 표시 · X+IG 기준');
+  assert.equal(core.snsResultText(1563), '1,617팀 중 1,563팀 표시 · X+IG 기준');
   const row = core.snsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="X+IG"'));
   assert.ok(row.includes('5,190,261'));
@@ -505,7 +505,7 @@ test('SNS X + Instagram ON: X+IG 합계 순위 · 라벨 X+IG 기준 · 메이�
   assert.equal(BM.teams.length, 62);
   assert.equal(BM.regional, false);
   assert.equal(Math.max(...BM.teams.map((t) => BM.scopedRank.get(t))), 62);
-  assert.equal(core.snsResultText(62), '1,616팀 중 62팀 표시 · X+IG 기준');
+  assert.equal(core.snsResultText(62), '1,617팀 중 62팀 표시 · X+IG 기준');
 });
 
 test('SNS 최소 1개 ON 가드: 마지막 1개 칩은 꺼지지 않고, 빈 선택은 X로 되돌아간다', () => {
@@ -567,7 +567,7 @@ test('SNS 4개 모두 ON: 기존 4대 SNS 합계(total)와 전 팀 동일 · 라
   assert.equal(core.snsSelectionLabel(), 'X+YT+IG+TT');
   assert.equal(core.visibleSnsTeams().length, SNS.teams.length);
   for (const t of SNS.teams) assert.equal(core.snsSelectedTotal(t), t.total, t.name);
-  assert.equal(core.snsResultText(SNS.teams.length), '1,616팀 중 1,616팀 표시 · X+YT+IG+TT 기준');
+  assert.equal(core.snsResultText(SNS.teams.length), '1,617팀 중 1,617팀 표시 · X+YT+IG+TT 기준');
 });
 
 /* ---------- 👥 그룹 랭킹 2탭 통합 (#117724·#117732) ---------- */
@@ -613,14 +613,14 @@ test('통합 그룹 랭킹 YT/IG/TT 하나 이상 ON: 발췌 SNS 합계 보드 �
   core.setTab('teams');
   core.setSnsSelection(['x', 'youtube', 'instagram', 'tiktok']);
   assert.equal(core.groupIsXOnly(), false);
-  assert.equal(core.groupResultText(), '1,616팀 중 1,616팀 표시 · X+YT+IG+TT 기준');
+  assert.equal(core.groupResultText(), '1,617팀 중 1,617팀 표시 · X+YT+IG+TT 기준');
   const love = SNS.teams.find((t) => t.name === '=LOVE');
   const row = core.snsRow(love, 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="X+YT+IG+TT"'));
   assert.ok(row.includes('class="sns-plat on" data-plat="x" data-on="1"'));
   // X+IG 만 — YT/TT 는 꺼짐(off) → opacity 0.36
   core.setSnsSelection(['x', 'instagram']);
-  assert.equal(core.groupResultText(), '1,616팀 중 1,563팀 표시 · X+IG 기준');
+  assert.equal(core.groupResultText(), '1,617팀 중 1,563팀 표시 · X+IG 기준');
   const row2 = core.snsRow(love, 1, null, false, 1);
   assert.ok(row2.includes('class="sns-plat on" data-plat="x" data-on="1"'));
   assert.ok(row2.includes('class="sns-plat on" data-plat="instagram" data-on="1"'));
@@ -631,7 +631,7 @@ test('통합 그룹 랭킹 YT/IG/TT 하나 이상 ON: 발췌 SNS 합계 보드 �
   // TikTok 단독 — 786팀만, 재정렬
   core.setSnsSelection(['tiktok']);
   assert.equal(core.groupIsXOnly(), false);
-  assert.equal(core.groupResultText(), '1,616팀 중 786팀 표시 · TikTok 기준');
+  assert.equal(core.groupResultText(), '1,617팀 중 786팀 표시 · TikTok 기준');
   // 미수집 플랫폼은 0 이 아니라 미수집 표기
   const pixy = SNS.teams.find((t) => t.name === 'Pixy');
   const prow = core.snsRow(pixy, 1, null, false, 1);
@@ -667,7 +667,7 @@ test('직행 링크 ?tab=sns: 그룹 랭킹(teams) 탭 + 4개 SNS 전부 ON · =
   c.setData(FOLLOWERS);
   c.setSnsData(SNS);
   assert.equal(c.groupIsXOnly(), false);
-  assert.equal(c.groupResultText(), '1,616팀 중 1,616팀 표시 · X+YT+IG+TT 기준');
+  assert.equal(c.groupResultText(), '1,617팀 중 1,617팀 표시 · X+YT+IG+TT 기준');
   assert.equal(c.periodControlsVisible(), false, '4개 모두 ON 이면 X 기간 탭은 숨김');
   const love = SNS.teams.find((t) => t.name === '=LOVE');
   assert.equal(c.snsSelectedTotal(love), love.total);
@@ -677,7 +677,7 @@ test('직행 링크 ?tab=sns: 그룹 랭킹(teams) 탭 + 4개 SNS 전부 ON · =
   assert.ok(c.snsRow(love, 1, null, false, 1).includes('data-sns-badge="X+YT+IG+TT"'));
   // JA 페이지(ranking-ja.html?tab=sns → ranking.html?tab=sns&lang=ja)
   c.setLang('ja');
-  assert.equal(c.groupResultText(), '1,616組中 1,616組表示・X+YT+IG+TT基準');
+  assert.equal(c.groupResultText(), '1,617組中 1,617組表示・X+YT+IG+TT基準');
   c.setLang('ko');
   // ranking-ja.html 은 쿼리(탭·sns)를 lang=ja 와 함께 넘긴다
   const JA = read('ranking-ja.html');
@@ -728,7 +728,7 @@ test('보조 쿼리: ?tab=teams&sns=all · ?sns=x,yt,ig,tt · ?sns=tiktok', () =
   c.setData(FOLLOWERS);
   c.setSnsData(SNS);
   assert.equal(c.groupIsXOnly(), false);
-  assert.equal(c.groupResultText(), '1,616팀 중 786팀 표시 · TikTok 기준');
+  assert.equal(c.groupResultText(), '1,617팀 중 786팀 표시 · TikTok 기준');
 
   c = loadRankingCore('?sns=x,instagram');
   assert.deepEqual(Array.from(c.snsSelectedKeys()), ['x', 'instagram']);

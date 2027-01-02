@@ -65,22 +65,22 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
     def test_batch_report_counts(self):
         yt = self.report["youtube"]
         aimi = yt["aimi"]
-        self.assertEqual(aimi["batches"][-1]["batch"], "aimi_yt_delta2")
-        self.assertEqual(aimi["batches"][-1]["file"], "result_aimi_yt_delta2_2026-12-31.json")
-        self.assertEqual(aimi["batches"][-1]["rows"], 9)
-        self.assertEqual(aimi["batches"][-1]["collectedAt"], "2026-12-31T22:13:50+09:00")
-        self.assertEqual(aimi["batches"][-1]["counts"], {"accepted_ok": 9})
-        self.assertEqual(aimi["rows"], 603)
-        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
-        self.assertEqual(yt["total_items"], 1682)  # 1658 + 2027-01-01 솔로 복구 실측 24
-        self.assertEqual(yt["valid_teams"], 1206)   # 2027-01-01 솔로 복구 149팀(x: null) 포함(1033 → 1206)
-        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 373)  # 524 − 솔로 복구 126
-        self.assertEqual(self.totals["counts"]["youtube"], 1206)
+        self.assertEqual(aimi["batches"][-2]["batch"], "aimi_yt_delta2")
+        self.assertEqual(aimi["batches"][-2]["file"], "result_aimi_yt_delta2_2026-12-31.json")
+        self.assertEqual(aimi["batches"][-2]["rows"], 9)
+        self.assertEqual(aimi["batches"][-2]["collectedAt"], "2026-12-31T22:13:50+09:00")
+        self.assertEqual(aimi["batches"][-2]["counts"], {"accepted_ok": 9})
+        self.assertEqual(aimi["rows"], 615)
+        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_2027-01-02.json")
+        self.assertEqual(yt["total_items"], 1694)  # 1682 + 2027-01-02 아이미 6칸 분류 실측 12
+        self.assertEqual(yt["valid_teams"], 1208)   # 1206 + にょロボてぃくす + くまま(솔로)
+        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 383)
+        self.assertEqual(self.totals["counts"]["youtube"], 1208)
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
         # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀(にょロボてぃくす·藤本あん·ちぇりーぱれっと) 추가 → 817→820행
-        self.assertEqual(len(self.aimi_targets) - 1, 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 추가 → 883.
+        self.assertEqual(len(self.aimi_targets) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
         for name in DELTA2:
             self.assertNotIn(name, teams, name)
 

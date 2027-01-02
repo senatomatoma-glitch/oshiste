@@ -64,6 +64,8 @@ SNAPSHOT_FILES = {
         "result_aimi_yt_batch_2026-12-31.json",
         "result_aimi_yt_delta1_2026-12-31.json",
         "result_aimi_yt_delta2_2026-12-31.json",
+        # 2027-01-02 아이미 6칸 상태 분류 v2 실측 24행 중 검증 통과 13팀(공개 HTML 재확인).
+        "result_aimi_yt_2027-01-02.json",
     ],
     # 2027-01-01 new_sns_scan.json confirmed 검수·병합으로 새로 확인된 YouTube 채널 실측(공개 HTML).
     "yt_newsns": "result_python_newsns_yt_2027-01-01.json",

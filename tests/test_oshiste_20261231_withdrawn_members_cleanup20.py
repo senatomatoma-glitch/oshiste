@@ -256,11 +256,11 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)
-        self.assertEqual(c["tiktok"], 3021)
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["instagram"], 3068)
+        self.assertEqual(c["tiktok"], 3188)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
@@ -278,13 +278,13 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
         for name, x in want_x.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         self.assertEqual(self.sby["スリジエ"]["total"], 99055 + 16400 + 273817 + 63)  # 2027-01-02 싱크 실측 갱신 YouTube 16300→16400
-        self.assertEqual(self.tot["counts"]["teams"], 1616)  # 1555 + 솔로 복구 169
-        self.assertEqual(self.tot["counts"]["youtube"], 1206)
+        self.assertEqual(self.tot["counts"]["teams"], 1617)  # 1616 + くまま
+        self.assertEqual(self.tot["counts"]["youtube"], 1208)
         self.assertEqual(self.tot["counts"]["instagram"], 746)
         self.assertEqual(self.tot["counts"]["tiktok"], 786)
         self.assertEqual(self.tot["counts"]["x"], 1555)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 61)
-        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1617)))
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 62)
+        self.assertEqual([t["rank"] for t in self.tot["teams"]], list(range(1, 1618)))
 
     def test_targets_queue_updated(self):
         sm = _load("data/targets/summary.json")

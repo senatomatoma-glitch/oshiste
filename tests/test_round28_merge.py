@@ -373,15 +373,15 @@ class Round28ProtectionTests(unittest.TestCase):
         sns = json.loads((ROOT / "data" / "idol_member_sns.json").read_text(encoding="utf-8"))
         rep = json.loads((ROOT / "data" / "member_sns_totals_report.json").read_text(encoding="utf-8"))
         self.assertEqual(rep["counts"]["members"], 7303)
-        self.assertEqual(rep["counts"]["tiktok"], 3021)
-        self.assertEqual(rep["counts"]["instagram"], 2957)
+        self.assertEqual(rep["counts"]["tiktok"], 3188)
+        self.assertEqual(rep["counts"]["instagram"], 3068)
         self.assertEqual(len(sns["members"]), 7303)
         tt = sum(1 for m in sns["members"] if m.get("tiktok") is not None)
-        self.assertEqual(tt, 3021)
+        self.assertEqual(tt, 3188)
         badges = sns["counts"]["badges"]
-        self.assertEqual(badges["X+IG"] + badges["X+IG+TT"], 2957)
-        self.assertEqual(badges["X+IG+TT"], 2454)
-        self.assertAlmostEqual(2454 / 2957 * 100, 82.99, places=2)
+        self.assertEqual(badges["X+IG"] + badges["X+IG+TT"], 3068)
+        self.assertEqual(badges["X+IG+TT"], 2532)
+        self.assertAlmostEqual(2532 / 3068 * 100, 82.53, places=2)
 
 
 class Round28CoverageTests(unittest.TestCase):
@@ -448,7 +448,7 @@ class Round28CoverageTests(unittest.TestCase):
         self.assertEqual(sm["totalTeams"], 2623)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
+        self.assertEqual(len(aimi) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
         self.assertIn(NEWPROF, aimi_teams)
         for name in NONIDOL_HIGH + JUNK:
             self.assertNotIn(name, aimi_teams, name)

@@ -490,10 +490,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # 2027-01-01 솔로 SNS 복구: profiles 솔로 287팀 중 X 랭킹 밖 233팀을 전수 대조,
         #   가드 통과 + sns_sources 실측(ok)이 있는 169팀을 x: null 로 포함(0 금지).
         self.assertEqual(len(self.followers["teams"]), 1555)
-        self.assertEqual(len(self.teams), 1616)
+        self.assertEqual(len(self.teams), 1617)
         self.assertEqual(doc["counts"]["teams"], len(self.teams))
         self.assertEqual(doc["counts"]["x"], 1555)
-        self.assertEqual(doc["counts"]["soloRecovered"], 61)
+        self.assertEqual(doc["counts"]["soloRecovered"], 62)
         self.assertEqual(doc["counts"]["youtube"], sum(1 for t in self.teams if t["youtube"] is not None))
         self.assertEqual(doc["counts"]["instagram"], sum(1 for t in self.teams if t["instagram"] is not None))
         self.assertEqual(doc["counts"]["tiktok"], sum(1 for t in self.teams if t["tiktok"] is not None))
@@ -507,10 +507,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # 2026-12-31 00:40 아이미 YouTube 검증 배치4(ok 139 재조회 → 채택 115팀) — YT 1,005→1,032.
         # 2026-12-31 01:54 아이미 YouTube delta1(紫桜倖那 @siou0103 1팀 · 공개 HTML 실측 349명) — 랭킹 밖 → YT 유효 1,032 그대로.
         # 2026-12-31 22:13 아이미 YouTube delta2(ok 9팀 · 공개 HTML 재조회 실측) — 전원 랭킹 밖 → YT 유효 1,031 그대로.
-        self.assertEqual(doc["sources"]["youtube"]["aimi"]["rows"], 603)
-        self.assertEqual(doc["sources"]["youtube"]["aimi"]["collectedAt"], "2026-12-31T22:13:50+09:00")
-        self.assertEqual([b["batch"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], ["aimi_batch3", "aimi_batch4", "aimi_yt_delta1", "aimi_yt_delta2"])
-        self.assertEqual([b["rows"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], [478, 115, 1, 9])
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["rows"], 615)
+        self.assertEqual(doc["sources"]["youtube"]["aimi"]["collectedAt"], "2027-01-02T09:59:33+09:00")
+        self.assertEqual([b["batch"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], ["aimi_batch3", "aimi_batch4", "aimi_yt_delta1", "aimi_yt_delta2", "aimi_yt_20270102"])
+        self.assertEqual([b["rows"] for b in doc["sources"]["youtube"]["aimi"]["batches"]], [478, 115, 1, 9, 12])
         # 2026-12-31 미성년·주니어 보호 팀 30팀+이름 동일 멤버 3명 랭킹 제외 → 랭킹 팀 1,390→1,385로 SNS 합계도 -
         # 보호 5팀(CHEERFUL·SUGAR MINE·PINKY ROCKETS·caSTORY研究生·ハイシーユース) 제외로 YT 1,032→1,031 · IG 647→644 · TikTok 632→630.
         # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖 솔로 169팀(x: null) 포함:
@@ -519,17 +519,17 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["youtube"]["solo"]["rows"], 24)
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["file"], "result_python_solo_tt_2027-01-01.json")
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 14)
-        self.assertEqual(doc["counts"]["youtube"], 1206)  # 1033 + 솔로 복구 149 (125 + 추가 실측 24)
+        self.assertEqual(doc["counts"]["youtube"], 1208)  # 1206 + にょロボてぃくす + くまま(2027-01-02 아이미 실측)
         self.assertEqual(doc["counts"]["instagram"], 746)  # 649 + 솔로 복구 80
         self.assertEqual(doc["counts"]["tiktok"], 786)  # 696 + 솔로 복구 75 (61 + 추가 실측 14)
         self.assertEqual(doc["counts"]["youtubeAndInstagram"], 649)
         self.assertEqual(doc["counts"]["badges"], {
-            "TT": 5, "YT": 40, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
-            "X": 257, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 313, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["x"], 61)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1616 - 1206)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1616 - 786)
+            "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
+            "X": 256, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
+            "X+YT": 314, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["x"], 62)
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1617 - 1208)
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1617 - 786)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -677,9 +677,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         doc = self.doc
         yt = self.report["youtube"]
         aimi = yt["aimi"]
-        self.assertEqual(aimi["rows"], 603)
+        self.assertEqual(aimi["rows"], 615)
         self.assertEqual(aimi["skipped_existing"], 0)
-        self.assertEqual([b["batch"] for b in aimi["batches"]], ["aimi_batch3", "aimi_batch4", "aimi_yt_delta1", "aimi_yt_delta2"])
+        self.assertEqual([b["batch"] for b in aimi["batches"]], ["aimi_batch3", "aimi_batch4", "aimi_yt_delta1", "aimi_yt_delta2", "aimi_yt_20270102"])
         self.assertEqual(aimi["batches"][0]["file"], "result_aimi_yt_batch_2026-12-30.json")
         self.assertEqual(aimi["batches"][0]["rows"], 478)
         self.assertEqual(aimi["batches"][1]["file"], "result_aimi_yt_batch_2026-12-31.json")
@@ -695,16 +695,16 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(aimi["batches"][3]["rows"], 9)
         self.assertEqual(aimi["batches"][3]["collectedAt"], "2026-12-31T22:13:50+09:00")
         self.assertEqual(aimi["batches"][3]["counts"], {"accepted_ok": 9})
-        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_delta2_2026-12-31.json")
-        self.assertEqual(aimi["meta"]["collectedAt"], "2026-12-31T22:13:50+09:00")
+        self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_2027-01-02.json")
+        self.assertEqual(aimi["meta"]["collectedAt"], "2027-01-02T09:59:33+09:00")
         self.assertEqual(aimi["counts"], {
-            "accepted_hidden": 1, "accepted_ok": 602, "duplicate_team_variant": 3, "fan_channel": 1,
-            "http_404": 5, "mismatch_same_name_channel": 2, "not_found": 1,
-            "occupied_existing_value": 37, "personal_channel_mismatch": 5, "shared_agency_channel": 2,
-            "shared_channel_in_batch": 6, "shared_channel_with_existing_team": 15, "topic_channel": 5,
+            "accepted_hidden": 1, "accepted_ok": 614, "duplicate_team_variant": 7, "fan_channel": 1,
+            "http_404": 5, "mismatch_same_name_channel": 3, "not_found": 1,
+            "occupied_existing_value": 37, "personal_channel_mismatch": 6, "shared_agency_channel": 2,
+            "shared_channel_in_batch": 6, "shared_channel_with_existing_team": 21, "topic_channel": 5,
         })
         rej = aimi["rejected"]
-        self.assertEqual(len(rej), 82)
+        self.assertEqual(len(rej), 94)
         by_reason = {}
         for r in rej:
             by_reason.setdefault(r["reason"], set()).add(r["team"])
@@ -718,7 +718,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
             "Yo2La", "寄絃-Yo2La", "ばたんキュン", "ぱたんキュン",
             "Hi-Fi GIRLs PROJECT osaka Poifull", "Poifull"})
         self.assertEqual(by_reason["duplicate_team_variant"], {
-            "ぱたんキュン", "寄絃-Yo2La", "Hi-Fi GIRLs PROJECT osaka Poifull"})
+            "ぱたんキュン", "寄絃-Yo2La", "Hi-Fi GIRLs PROJECT osaka Poifull", "白瀬乃愛"})
         self.assertEqual(by_reason["personal_channel_mismatch"], {"相沢梨紗", "YOTAKA", "らいあ→ちゅ→ん", "何芸娜x何芝蓉"})
         self.assertEqual(by_reason["mismatch_same_name_channel"], {"瞬間シネマ", "城田 ゆりあ"})
         self.assertEqual(by_reason["fan_channel"], {"田中れいな"})
@@ -767,10 +767,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         yt = self.report["youtube"]
         ig = self.report["instagram"]
         tt = self.report["tiktok"]
-        self.assertEqual(yt["total_items"], 1682)  # 2027-01-01 new_sns_scan 1 + 솔로 복구 실측 24
+        self.assertEqual(yt["total_items"], 1694)  # 1682 + 2027-01-02 아이미 실측 12
         # 2026-12-31 보호 팀·멤버 랭킹 제외 반영: YT 1,032→1,031 · IG 647→644 · TT 632→630
         # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖 솔로 169팀(x: null)을 포함해 유효 팀 수가 늘었다
-        self.assertEqual(yt["valid_teams"], 1206)  # 1033 + 솔로 149
+        self.assertEqual(yt["valid_teams"], 1208)  # 1206 + にょロボてぃくす + くまま
         self.assertEqual(ig["total_items"], 959)   # 955 + 2026-12-31 #119981 4팀
         self.assertEqual(ig["valid_teams"], 746)   # 649 + 솔로 80
         self.assertEqual(tt["total_items"], 974)   # 960 + 솔로 복구 실측 14팀
@@ -785,8 +785,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
         self.assertEqual(yc.get("kpop_guard"), 23)  # 20 + 아이미 배치 2 + 2026-12-31 보호 팀 재분류(−1 not_in_ranking → +1)
-        self.assertEqual(yc.get("not_in_ranking"), 373)  # 524 − 솔로 복구 126
-        self.assertEqual(len(yt.get("solo_recovered") or []), 56)
+        self.assertEqual(yc.get("not_in_ranking"), 383)  # 373 + 2027-01-02 아이미 비랭킹 10
+        self.assertEqual(len(yt.get("solo_recovered") or []), 57)
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 20)
         self.assertEqual(sum(len(g["in_ranking_teams"]) for g in yt["shared_channels"]), 41)
@@ -800,7 +800,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yt["corrections_applied"][0]["team"], "buGG")
         self.assertEqual(yt["corrections_applied"][0]["new_url"], "https://www.youtube.com/@buGG_idol")
         self.assertEqual(yt["corrections_applied"][0]["new_subscribers"], 5950)
-        self.assertEqual(yt["meta"]["stats"], {"total": 1682, "ok": 1654, "hidden": 8, "video_url": 3,
+        self.assertEqual(yt["meta"]["stats"], {"total": 1694, "ok": 1666, "hidden": 8, "video_url": 3,
                                                 "not_found": 17, "failed": 0})
         shared_teams = {e["team"] for e in yt["excluded"] if e["reason"] == "shared_agency_channel"}
         for name in ("Atelier Palette", "お願い!!フルハウス", "リリシック学園", "クモリノチ。",

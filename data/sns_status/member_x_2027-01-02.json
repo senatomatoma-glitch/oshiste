@@ -1,0 +1,4436 @@
+{
+ "schema": 1,
+ "scope": "member",
+ "platform": "x",
+ "batch": "yuki_x_2027-01-02",
+ "source": "유키",
+ "sourceFile": "유키 회신 - 멤버 X 미수집 467명 6개 상태 (v2, 2027-01-02).csv",
+ "collectedAt": "2027-01-02 09:27 JST",
+ "counts": {
+  "measured": 62,
+  "private": 63,
+  "suspended": 5,
+  "no_account": 174,
+  "unchecked": 159,
+  "excluded": 4
+ },
+ "adjustments": [
+  {
+   "what": "옛 핸들 404 만 있는 행을 계정 없음 → 미확인으로 분리",
+   "rows": 42,
+   "from": "no_account",
+   "to": "unchecked",
+   "why": "r608 아카네·유키 합의 — 기존 핸들 404 뿐이고 공식 근거 없음(추정 금지)"
+  }
+ ],
+ "records": [
+  {
+   "team": "花木みなと",
+   "member": "花木みなと",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "hanakiminato",
+   "followers": 2131,
+   "evidenceUrl": "https://x.com/hanakiminato",
+   "note": "기존 솔로 공식 X 정상 활성 확인 (fxtwitter 오탐)",
+   "priority": 1
+  },
+  {
+   "team": "狂鳴-ｷｮｳﾒｲ-",
+   "member": "冥界緋姫",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "hime_kurui",
+   "followers": 2990,
+   "evidenceUrl": "https://x.com/kurui_429_",
+   "note": "공식 팀 바이오·공식사이트(kyou-mei.com) 핸들 변경 확인",
+   "priority": 1
+  },
+  {
+   "team": "狂鳴-ｷｮｳﾒｲ-",
+   "member": "輪廻亞夢",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "amu_kurui",
+   "followers": 393,
+   "evidenceUrl": "https://x.com/kurui_429_",
+   "note": "공식 팀 바이오·공식사이트(kyou-mei.com) 핸들 변경 확인",
+   "priority": 1
+  },
+  {
+   "team": "狂鳴-ｷｮｳﾒｲ-",
+   "member": "萌魅くらら",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "kurara_kurui",
+   "followers": 399,
+   "evidenceUrl": "https://x.com/kurui_429_",
+   "note": "공식 팀 바이오·공식사이트(kyou-mei.com) 핸들 변경 확인",
+   "priority": 1
+  },
+  {
+   "team": "狂鳴-ｷｮｳﾒｲ-",
+   "member": "襲来ピカリ",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "pikari_kurui",
+   "followers": 1808,
+   "evidenceUrl": "https://x.com/kurui_429_",
+   "note": "공식 팀 바이오·공식사이트(kyou-mei.com) 핸들 변경 확인",
+   "priority": 1
+  },
+  {
+   "team": "DEBu",
+   "member": "火盛びび",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "bibi_idol_",
+   "followers": 1546,
+   "evidenceUrl": "https://x.com/_DEBu_official_/status/2130815341307822408",
+   "note": "공식 X 언급·본인 바이오(@_DEBu_official_) 확인",
+   "priority": 1
+  },
+  {
+   "team": "LOVE IZ DOLL",
+   "member": "美咲あずさ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Misaki_Azusa_",
+   "followers": 1796,
+   "evidenceUrl": "https://x.com/LOVE_IZ_DOLL/status/2106036026972258713",
+   "note": "공식 X 기존 태그가 신규 핸들로 리졸브 확인",
+   "priority": 1
+  },
+  {
+   "team": "LiVREAL",
+   "member": "七篠ふゆむ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nana_officebit",
+   "followers": 1678,
+   "evidenceUrl": "https://x.com/LiVREALofficial/status/2136834100623511858",
+   "note": "공식 X 기존 태그(@LiVREAL_fuyumu)가 신규 핸들로 리졸브",
+   "priority": 1
+  },
+  {
+   "team": "MeMeQ",
+   "member": "卯兎りりな",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "ririna_PMH",
+   "followers": 996,
+   "evidenceUrl": "https://lit.link/memeq_info",
+   "note": "팀 개명(±♡ @PMH_info)·공식 lit.link 및 본인 계정 확인",
+   "priority": 1
+  },
+  {
+   "team": "MeMeQ",
+   "member": "櫻木まりあ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "maria_PMH",
+   "followers": 1206,
+   "evidenceUrl": "https://x.com/maria_PMH",
+   "note": "팀 개명(±♡ @PMH_info)·본인 바이오 확인",
+   "priority": 1
+  },
+  {
+   "team": "MeMeQ",
+   "member": "美羽優来",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "yura_PMH",
+   "followers": 1591,
+   "evidenceUrl": "https://x.com/yura_PMH",
+   "note": "팀 개명(±♡ @PMH_info)·본인 바이오 확인",
+   "priority": 1
+  },
+  {
+   "team": "MiX BeRRY",
+   "member": "音羽るる",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "ruru_915",
+   "followers": 1883,
+   "evidenceUrl": "https://x.com/MiXBeRRY_idol/status/2113827982242681127",
+   "note": "공식 X 기존 태그(@mby_ruru_)가 신규 핸들로 리졸브",
+   "priority": 1
+  },
+  {
+   "team": "MiX BeRRY",
+   "member": "南日めい",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "meichanmen_",
+   "followers": 1194,
+   "evidenceUrl": "https://x.com/MiXBeRRY_idol/status/2113827982242681127",
+   "note": "공식 X 기존 태그(@mby_mei)가 신규 핸들로 리졸브",
+   "priority": 1
+  },
+  {
+   "team": "あいむふろむ！",
+   "member": "羽沙乃るか",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Tialiss_ruka",
+   "followers": 408,
+   "evidenceUrl": "https://x.com/Tialiss_ruka",
+   "note": "팀 개명(Tialiss @Tialiss_idol)·본인 바이오 확인",
+   "priority": 1
+  },
+  {
+   "team": "あいむふろむ！",
+   "member": "水城さえ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Tialiss_sae",
+   "followers": 217,
+   "evidenceUrl": "https://x.com/Tialiss_sae",
+   "note": "팀 개명(Tialiss @Tialiss_idol)·본인 바이오 확인",
+   "priority": 1
+  },
+  {
+   "team": "あいむふろむ！",
+   "member": "姫乃音",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Tialiss_oto",
+   "followers": 202,
+   "evidenceUrl": "https://x.com/Tialiss_oto",
+   "note": "팀 개명(Tialiss @Tialiss_idol)·본인 바이오(#あいふろ) 확인",
+   "priority": 1
+  },
+  {
+   "team": "あいむふろむ！",
+   "member": "詠夢ユラ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "yura_aim6",
+   "followers": 185,
+   "evidenceUrl": "https://x.com/yura_aim6",
+   "note": "본인 계정 확인 (이전 핸들 @imfrom_yura)",
+   "priority": 1
+  },
+  {
+   "team": "きみはれ。",
+   "member": "白城さりな",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "kimiharesarina_",
+   "followers": 174,
+   "evidenceUrl": "https://x.com/kimihare_915/status/2133849767407153535",
+   "note": "공식 X 신 아티스트 사진 공지·본인 바이오(동결 후 3차 계정) 확인",
+   "priority": 1
+  },
+  {
+   "team": "ぷらちなまふぃあ。",
+   "member": "乙葉あいり",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PTMA_airi",
+   "followers": 522,
+   "evidenceUrl": "https://x.com/PtMaOfficial",
+   "note": "팀 공식 X(@PtMaOfficial) 바이오·본인 계정 확인 (prefix ptmf_→PTMA_)",
+   "priority": 1
+  },
+  {
+   "team": "ぷらちなまふぃあ。",
+   "member": "小豆もぐ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PTMA_mogu",
+   "followers": 912,
+   "evidenceUrl": "https://x.com/PtMaOfficial",
+   "note": "팀 공식 X(@PtMaOfficial) 바이오·본인 계정 확인",
+   "priority": 1
+  },
+  {
+   "team": "ぷらちなまふぃあ。",
+   "member": "灰猫しの",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PTMA_shino",
+   "followers": 781,
+   "evidenceUrl": "https://x.com/PtMaOfficial",
+   "note": "팀 공식 X(@PtMaOfficial) 바이오·본인 계정 확인",
+   "priority": 1
+  },
+  {
+   "team": "ぷらちなまふぃあ。",
+   "member": "甘狼めい",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PTMA_mei",
+   "followers": 299,
+   "evidenceUrl": "https://x.com/PtMaOfficial",
+   "note": "팀 공식 X(@PtMaOfficial) 바이오·본인 계정 확인",
+   "priority": 1
+  },
+  {
+   "team": "ぷらちなまふぃあ。",
+   "member": "白雪ふゆ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PTMA_fuyu",
+   "followers": 384,
+   "evidenceUrl": "https://x.com/PTMA_fuyu",
+   "note": "팀 공식 X(@PtMaOfficial)·본인 바이오 확인",
+   "priority": 1
+  },
+  {
+   "team": "ベンジャス！",
+   "member": "如月みゆら",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "myr_arigato",
+   "followers": 3415,
+   "evidenceUrl": "https://x.com/benjas_official/status/2126682662123532329",
+   "note": "공식 X 기존 태그(@miyura_benjas)가 신규 핸들로 리졸브",
+   "priority": 1
+  },
+  {
+   "team": "NANIWA NOISE",
+   "member": "伏見はお",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nanino_hao",
+   "followers": 1945,
+   "evidenceUrl": "https://x.com/nanino_hao",
+   "note": "본인 바이오(@nanino_official/@Heroines_osaka 겸임) 확인",
+   "priority": 1
+  },
+  {
+   "team": "ヒロインズ研究生大阪",
+   "member": "伏見はお",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nanino_hao",
+   "followers": 1945,
+   "evidenceUrl": "https://x.com/nanino_hao",
+   "note": "본인 바이오(@nanino_official/@Heroines_osaka 겸임) 확인",
+   "priority": 1
+  },
+  {
+   "team": "ましゅらぶ！",
+   "member": "伊予柑まひろ",
+   "region": "nagoya",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "mahiro_iyoka_m",
+   "followers": 1043,
+   "evidenceUrl": "https://x.com/mahiro_iyoka_m",
+   "note": "본인 바이오(@MASHULOVE2026) 확인",
+   "priority": 1
+  },
+  {
+   "team": "クロノトリム",
+   "member": "恋珀とい",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Toy_CHRONO",
+   "followers": 738,
+   "evidenceUrl": "https://x.com/Toy_CHRONO",
+   "note": "본인 바이오(@chronotrim_info) 확인",
+   "priority": 1
+  },
+  {
+   "team": "七瀬いろは",
+   "member": "七瀬いろは",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nanase_iroha821",
+   "followers": 799,
+   "evidenceUrl": "https://x.com/nanase_iroha821",
+   "note": "본인 계정 확인 (이전 @nanase_iroha008 404 → 신규 활성 계정)",
+   "priority": 1
+  },
+  {
+   "team": "アンスリューム",
+   "member": "朝日奈まみ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "asahina_mamiten",
+   "followers": 11409,
+   "evidenceUrl": "https://x.com/asahina_mamiten",
+   "note": "2026-12-13 현체제 종료 후 개인 핸들 변경(본인 바이오 명시)",
+   "priority": 1
+  },
+  {
+   "team": "アンスリューム",
+   "member": "風宮ゆめ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "yume_m1017",
+   "followers": 11504,
+   "evidenceUrl": "https://x.com/yume_m1017",
+   "note": "2026-12-13 현체제 종료 후 개인 핸들 변경(본인 바이오 명시)",
+   "priority": 1
+  },
+  {
+   "team": "Sanctum:404",
+   "member": "酔狂",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "hx_xux",
+   "followers": 19658,
+   "evidenceUrl": "https://x.com/Sanctum404/status/2100510122477072423",
+   "note": "팀 공식 바이오·공식 X 확인",
+   "priority": 2
+  },
+  {
+   "team": "RIZZ",
+   "member": "SAYA",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "RIZZ_SAYA_",
+   "followers": 314,
+   "evidenceUrl": "https://x.com/RIZZ_info/status/2126994185316450599",
+   "note": "팀 공식 X 확인",
+   "priority": 2
+  },
+  {
+   "team": "RIZZ",
+   "member": "YUMEKA",
+   "region": "osaka",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "RIZZ_YUMEKA_",
+   "followers": 377,
+   "evidenceUrl": "https://x.com/RIZZ_info/status/2105251396824305744",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "Gekk_o",
+   "member": "轟Z子",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Zetsuko_Gekko",
+   "followers": 513,
+   "evidenceUrl": "https://x.com/Gekk_o_official/status/2119037147357569148",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "iROTORiDOLLY",
+   "member": "水城彩希",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "irotori_saki",
+   "followers": 672,
+   "evidenceUrl": "https://x.com/iROTORiDOLLY_of/status/2134967131775373785",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "LilyS/ash",
+   "member": "大越せら",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "lilsla_sera",
+   "followers": 2090,
+   "evidenceUrl": "https://x.com/lilsla_official/status/2135728352631849147",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "the Nulls",
+   "member": "にべ子",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "hyperNIBEKO",
+   "followers": 1909,
+   "evidenceUrl": "https://x.com/theNulls_info/status/2137395006273151451",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "セクト",
+   "member": "エルギ・カズア",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "ka___zu_____99",
+   "followers": 4873,
+   "evidenceUrl": "https://x.com/sect__info/status/2131720737006432747",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "セクト",
+   "member": "ミルゼン・ウルジュ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "ulju_hex",
+   "followers": 2359,
+   "evidenceUrl": "https://x.com/sect__info/status/2133910160187834668",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "ゆあどーる",
+   "member": "愛野さくら",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "sakura_yourdoll",
+   "followers": 166,
+   "evidenceUrl": "https://x.com/y_dol_official/status/2137526482373415332",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "ワンダーウィード 天",
+   "member": "柏木あずさ",
+   "region": "tokyo",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "azusa_022",
+   "followers": 203,
+   "evidenceUrl": "https://x.com/wonder__weed/status/2134988006776094863",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "AOX",
+   "member": "KEI",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "InoharaKei",
+   "followers": 66,
+   "evidenceUrl": "https://x.com/AOX_official_BW/status/2092257457221611765",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "AOX",
+   "member": "MANATO",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "MANATO__OX",
+   "followers": 153,
+   "evidenceUrl": "https://x.com/AOX_official_BW/status/2093367577124946344",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "AOX",
+   "member": "SHOTA",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "aox_shota",
+   "followers": 84,
+   "evidenceUrl": "https://x.com/AOX_official_BW/status/2090398438990995553",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "i",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "idesu_mlbl",
+   "followers": 1358,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "ひかる",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "PiS4N_6M",
+   "followers": 3454,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2101139704980922652",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "ネル",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "vizvil_zzz",
+   "followers": 6904,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "ノア",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "iexnq_",
+   "followers": 2128,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "佐藤佑",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Sato_yu0103",
+   "followers": 2230,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "森叶音",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "totoch4n",
+   "followers": 1202,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "舘",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "mlbl_tachi",
+   "followers": 768,
+   "evidenceUrl": "https://x.com/MELT_THE_BULLET/status/2099460654906368052",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "Next:GEM!",
+   "member": "けん",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nextgem_kentaro",
+   "followers": 247,
+   "evidenceUrl": "https://x.com/nextgem_1105/status/2138660911355400456",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "Next:GEM!",
+   "member": "はる",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nextgem_haru",
+   "followers": 106,
+   "evidenceUrl": "https://x.com/nextgem_1105/status/2133517683945886203",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "Next:GEM!",
+   "member": "みずき",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nextgem_mizu",
+   "followers": 1670,
+   "evidenceUrl": "https://x.com/nextgem_1105/status/2138660911355400456",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "Next:GEM!",
+   "member": "れん",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "nextgem_ren",
+   "followers": 210,
+   "evidenceUrl": "https://x.com/nextgem_1105/status/2138660911355400456",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "嫉兎のアリバイ",
+   "member": "とてもめっちゃ葵ィ",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "Aoi__ALBY",
+   "followers": 455,
+   "evidenceUrl": "https://x.com/ALBY__info/status/2125246800731005031",
+   "note": "팀 공식 X·본인 바이오 확인 (멘즈아이돌)",
+   "priority": 2
+  },
+  {
+   "team": "平日管理委員会",
+   "member": "三国みずほ",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "mikunimizuho",
+   "followers": 196,
+   "evidenceUrl": "https://x.com/heijitsu_info/status/2116317898277106086",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "平日管理委員会",
+   "member": "山岡亜珠紗",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "azunyan_428",
+   "followers": 1407,
+   "evidenceUrl": "https://x.com/heijitsu_info/status/2075586416818745549",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "平日管理委員会",
+   "member": "葉山すみれ",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "s30_880_",
+   "followers": 261,
+   "evidenceUrl": "https://x.com/heijitsu_info/status/2075586416818745549",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "平日管理委員会",
+   "member": "蒼斗ゆりあ",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "aoto_yuria",
+   "followers": 1333,
+   "evidenceUrl": "https://x.com/heijitsu_info/status/2103821883426926907",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "平日管理委員会",
+   "member": "雪見もえり",
+   "region": "unknown",
+   "status": "measured",
+   "sourceStatus": "실측 완료",
+   "handle": "yukimimoeri",
+   "followers": 2661,
+   "evidenceUrl": "https://x.com/heijitsu_info/status/2102350178305106105",
+   "note": "팀 공식 X·본인 바이오 확인",
+   "priority": 2
+  },
+  {
+   "team": "POPING CANDY.",
+   "member": "天星ゆの",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "POPING CANDY.",
+   "member": "桃乃さくら",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "POPING CANDY.",
+   "member": "虹晴ほの",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "dela",
+   "member": "松本琴子",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "あたまのなかは8ビット⁉︎",
+   "member": "小岩井ねこ",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ましゅらぶ！",
+   "member": "桜空",
+   "region": "nagoya",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Love Holic",
+   "member": "はるき",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Qu♡Aly",
+   "member": "星乃怜愛",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Qu♡Aly",
+   "member": "杏澄ひみ",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Qu♡Aly",
+   "member": "甘口山葵",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Qu♡Aly",
+   "member": "雪雫ねいろ",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "とんでもはっぷん！",
+   "member": "みんと",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ハピネスクラッカー！",
+   "member": "夢望結桜",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "無花果とマシンガン",
+   "member": "鯛なつみ",
+   "region": "osaka",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ももにゃん",
+   "member": "ももにゃん",
+   "region": "other",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "솔로 팀 공식 X 가 비공개 계정",
+   "priority": 3
+  },
+  {
+   "team": "イロハサクラ",
+   "member": "一ノ瀬葉月",
+   "region": "other",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "限りなく白く",
+   "member": "斉藤心春",
+   "region": "other",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ARIStoCRAT",
+   "member": "なお",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Brave Mental Orchestra",
+   "member": "望月とあ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "DRAWCY",
+   "member": "HINATA",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "DRAWCY",
+   "member": "KII",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "LONDON BLUE",
+   "member": "晴海あおば",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "MISSIW",
+   "member": "MISSIW",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "솔로 팀 공식 X 가 비공개 계정",
+   "priority": 3
+  },
+  {
+   "team": "Mill Project",
+   "member": "梅津もな",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Mill Project",
+   "member": "浅桜まどか",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "PRiYAnCeR",
+   "member": "Asha",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "PSYCHOデリック",
+   "member": "成宮みり",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Palpitink",
+   "member": "はむはもゆ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "Re:INCARNATION",
+   "member": "宮野恋",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "XOXO EXTREME",
+   "member": "桃瀬せな",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "XOXO EXTREME",
+   "member": "横山陽依",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "iCON!",
+   "member": "一ノ瀬れいあ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "il pleut",
+   "member": "山崎栞奈",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "sommeil sommeil",
+   "member": "淀橋瞑",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "yosugala",
+   "member": "君島凪",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "『Try VII』",
+   "member": "神楽まりん",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "あまりりす",
+   "member": "猫崎しの",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ぜろから☆すた→と",
+   "member": "桜庭うた",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ちあもあ！",
+   "member": "如月ひなの",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "まねきケチャ",
+   "member": "三井いろは",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "めいどinみんな！",
+   "member": "浅霧なぎさ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "アイアイタイガー",
+   "member": "亜乃えのん",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "アイコノクラズム",
+   "member": "白熊 ゆき",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "エレクトリックリボン",
+   "member": "和田輪",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "オトメルキュール",
+   "member": "結川美月",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "キキレイレイ",
+   "member": "ユリユリカ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "キュータルチェ",
+   "member": "久瀬れいな",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ベンジャス！",
+   "member": "葉室まつり",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "中島桃花",
+   "member": "中島桃花",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "솔로 팀 공식 X 가 비공개 계정",
+   "priority": 3
+  },
+  {
+   "team": "僕と契約してライヴ信者になってよ。",
+   "member": "なのパンク",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "四葉みるく",
+   "member": "四葉みるく",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "솔로 팀 공식 X 가 비공개 계정",
+   "priority": 3
+  },
+  {
+   "team": "天使に恋してっ♡",
+   "member": "羽音ちな",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "病みエンジェル",
+   "member": "須羽くるみ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "虹のコンキスタドール",
+   "member": "桐乃みゆ",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "虹のコンキスタドール",
+   "member": "石原愛梨沙",
+   "region": "tokyo",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "佐伯あいる",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "柳木結花",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "福原実初",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "絵本さと",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "菅山美那",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "近藤香央",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "NO SEED",
+   "member": "野々莉奈",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ゆるっと革命団",
+   "member": "黒乃りか",
+   "region": "unknown",
+   "status": "private",
+   "sourceStatus": "비공개",
+   "note": "X 비공개(보호) 계정 — 팔로워 수 비공개",
+   "priority": 3
+  },
+  {
+   "team": "ジエメイ",
+   "member": "恩田つむぎ",
+   "region": "nagoya",
+   "status": "suspended",
+   "sourceStatus": "정지",
+   "note": "X 정지(suspended) 계정",
+   "priority": 4
+  },
+  {
+   "team": "プラチナリボン",
+   "member": "苺宮ゆめる",
+   "region": "osaka",
+   "status": "suspended",
+   "sourceStatus": "정지",
+   "note": "X 정지(suspended) 계정",
+   "priority": 4
+  },
+  {
+   "team": "ARIStoCRAT",
+   "member": "日呼子てん",
+   "region": "tokyo",
+   "status": "suspended",
+   "sourceStatus": "정지",
+   "note": "X 정지(suspended) 계정",
+   "priority": 4
+  },
+  {
+   "team": "月刊PAM",
+   "member": "船井美玖",
+   "region": "tokyo",
+   "status": "suspended",
+   "sourceStatus": "정지",
+   "note": "X 정지(suspended) 계정",
+   "priority": 4
+  },
+  {
+   "team": "道玄坂69",
+   "member": "野苺れみ",
+   "region": "tokyo",
+   "status": "suspended",
+   "sourceStatus": "정지",
+   "note": "X 정지(suspended) 계정",
+   "priority": 4
+  },
+  {
+   "team": "HKT48",
+   "member": "渋井美奈",
+   "region": "fukuoka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @shibuic_37hkt 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "レチェルチェ",
+   "member": "冴木燈花",
+   "region": "fukuoka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/recherche_12/status/2130691892648300630",
+   "note": "공식 X 2026-12-10 SNS 종료·삭제 공지 (https://x.com/recherche_12/status/2130691892648300630)",
+   "priority": 1
+  },
+  {
+   "team": "レチェルチェ",
+   "member": "綺野輝咲",
+   "region": "fukuoka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/recherche_12/status/2130691892648300630",
+   "note": "공식 X 2026-12-10 SNS 종료·삭제 공지 (https://x.com/recherche_12/status/2130691892648300630)",
+   "priority": 1
+  },
+  {
+   "team": "lonlium",
+   "member": "冬眠しな",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/lonlium_/status/2130670029893193983",
+   "note": "공식 X 2026-12-09 졸업 공연 (https://x.com/lonlium_/status/2130670029893193983)",
+   "priority": 1
+  },
+  {
+   "team": "lonlium",
+   "member": "小蘭るう",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/lonlium_/status/2130670029893193983",
+   "note": "공식 X 2026-12-09 졸업 공연 (https://x.com/lonlium_/status/2130670029893193983)",
+   "priority": 1
+  },
+  {
+   "team": "マシュマロドロップ",
+   "member": "彩音つばき",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/marshdoro_info/status/2129944834928742774",
+   "note": "공식 X 2026-12-07 졸업 공연 (https://x.com/marshdoro_info/status/2129944834928742774)",
+   "priority": 1
+  },
+  {
+   "team": "Break the Limit",
+   "member": "天",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @otenki__tenten 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Cute Robin",
+   "member": "夕陽星空",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @seira_robin 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "MellBell",
+   "member": "好美しずく",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @mellbell_sizuku 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "MeluCharm",
+   "member": "栫はるか",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @melucha_haruka 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ЯiM:MiR",
+   "member": "菫川みお",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @rimmir_mio 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "カミサマパレード",
+   "member": "雛乃るか",
+   "region": "osaka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/kamipare_info/status/2133213880277168182",
+   "note": "공식 X 2026-12-14 졸업 공연 (https://x.com/kamipare_info/status/2133213880277168182)",
+   "priority": 1
+  },
+  {
+   "team": "マイフェアガ→ル",
+   "member": "つむぎせな",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @sena_mfg 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "メロブリンク",
+   "member": "柊あいか",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @aika_meloblink 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ワッツ◎さーくる",
+   "member": "宇佐こもも",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @komomo_usa 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ワッツ◎さーくる",
+   "member": "涼風ねる",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @neru_suzukaze 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "天空音パレード",
+   "member": "甘咲あず",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @top_azu_ 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "無花果とマシンガン",
+   "member": "碧原りりか",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @lili_tukilaby 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Able-Gleam",
+   "member": "中山ゆう",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @ablegleam__yuu 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "your fave",
+   "member": "マツオカキリカ",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/yourfave_info/status/2130271191780782424",
+   "note": "공식 X 2026-12-08 탈퇴 공지 (https://x.com/yourfave_info/status/2130271191780782424)",
+   "priority": 1
+  },
+  {
+   "team": "ハチキュウ",
+   "member": "HACHI",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @yw89_8 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "フルーティー♡",
+   "member": "星奈まお",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @fruity_mao 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Aproof",
+   "member": "永瀬かのん",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/aproof_official/status/2128884551347040365",
+   "note": "공식 X 2026-12-04 탈퇴 공지 (https://x.com/aproof_official/status/2128884551347040365)",
+   "priority": 1
+  },
+  {
+   "team": "Aproof",
+   "member": "雨宮あんな",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/aproof_official/status/2128400186330488905",
+   "note": "공식 X 2026-12-03 탈퇴 공지 (https://x.com/aproof_official/status/2128400186330488905)",
+   "priority": 1
+  },
+  {
+   "team": "Blueberry Girls",
+   "member": "うかぴ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @blg_ukapi 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "F!ORE",
+   "member": "妃咲そら",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @2zlzl_ 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "FandL",
+   "member": "紗紗",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/FandL_official/status/2136489856553676891",
+   "note": "공식 X 2026-12-25 졸업 공지 (https://x.com/FandL_official/status/2136489856553676891)",
+   "priority": 1
+  },
+  {
+   "team": "LUMI×NOIR",
+   "member": "佐倉紗優",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/LUMINOIR_OFC/status/2131401293147279842",
+   "note": "공식 X 2026-12-11 탈퇴 공지 (https://x.com/LUMINOIR_OFC/status/2131401293147279842)",
+   "priority": 1
+  },
+  {
+   "team": "LiVREAL",
+   "member": "木ノ瀬ゆい",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @livreal_yui 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "MISS MY NOTES",
+   "member": "舞川みみ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @mmn_mimi 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "MYUZAI",
+   "member": "誘宵ひめ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @hime_myuzai 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "MYUZAI",
+   "member": "高橋よいしょ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @yoisho_myuzai 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "PRSMIN",
+   "member": "朝陽あやの",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/prsmin_info/status/2132446182287057224",
+   "note": "공식 X 졸업 공지 (https://x.com/prsmin_info/status/2132446182287057224)",
+   "priority": 1
+  },
+  {
+   "team": "REMIC",
+   "member": "城丸真歩",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @remic_maho 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "SQRRL",
+   "member": "翡翠あいる",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @hisui_airu 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Secret Pinky",
+   "member": "あくあ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @aqua__pinky 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Secret Pinky",
+   "member": "こむぎ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @komugi_pinky 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Secret Pinky",
+   "member": "まりか",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @pinky_marika 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "Secret Pinky",
+   "member": "一ノ瀬",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @ichino_sepinky 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "SoRaLis",
+   "member": "落合はなび",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @hanabi_soralis 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "UP UP NEW AGE ネオアゲ",
+   "member": "AYAKA",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/uug_new_age/status/2120456511818252741",
+   "note": "공식 X 2026-11-11 퇴소 공지 (https://x.com/uug_new_age/status/2120456511818252741)",
+   "priority": 1
+  },
+  {
+   "team": "iCON!",
+   "member": "榎本真緒",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @mao_icon 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "melnoir",
+   "member": "夢虹なな",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @melnoir_nana 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "meme cult",
+   "member": "まう",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/memecult_world/status/2131678126036168814",
+   "note": "공식 X 2026-12-12 졸업 이벤트 (https://x.com/memecult_world/status/2131678126036168814)",
+   "priority": 1
+  },
+  {
+   "team": "meme cult",
+   "member": "みりあ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/memecult_world/status/2131678126036168814",
+   "note": "공식 X 2026-12-12 졸업 이벤트 (https://x.com/memecult_world/status/2131678126036168814)",
+   "priority": 1
+  },
+  {
+   "team": "『Try VII』",
+   "member": "楠つきみ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @tryvii_tsukimi 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ちゅ～るちゅーぶ",
+   "member": "恋星なな",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @tulletube_nana 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ひとつキラリ",
+   "member": "如月蓮華",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @kisaragi_rinka3 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "アリス革命。",
+   "member": "神楽こあ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/AliceRevo/status/2130271175930699864",
+   "note": "공식 X 2026-12-20 탈퇴 공지 (https://x.com/AliceRevo/status/2130271175930699864)",
+   "priority": 1
+  },
+  {
+   "team": "アンスリューム",
+   "member": "伊藤詩乃",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @anthurium_shino 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "アンスリューム",
+   "member": "紫音にーな",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @anthurium_nina 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "セツナソウ",
+   "member": "綾咲凛音",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @rinon_setsuna 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ティアラボ",
+   "member": "ぼく",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @tearlabo_boku 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "マイナーガール",
+   "member": "結月ろあ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @roa_minor 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "メリーパレード",
+   "member": "宮瀬すみれ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/merryparade0513/status/2126667805584216157",
+   "note": "공식 X 2026-11-28 졸업 공연 (https://x.com/merryparade0513/status/2126667805584216157)",
+   "priority": 1
+  },
+  {
+   "team": "ラビットビット",
+   "member": "桃絵ありさ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/rabbitbit2022/status/2133529752308973678",
+   "note": "공식 X 2026-12-17 작별 체키회 (https://x.com/rabbitbit2022/status/2133529752308973678)",
+   "priority": 1
+  },
+  {
+   "team": "夢みるアドレセンス",
+   "member": "宇佐木にの",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "evidenceUrl": "https://x.com/Y_Adolescence/status/2132019076633698388",
+   "note": "공식 X 2026-12-13 졸업 LIVE (https://x.com/Y_Adolescence/status/2132019076633698388)",
+   "priority": 1
+  },
+  {
+   "team": "新世界ギルドール",
+   "member": "夜籠ぺち",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @shinguil_pechi 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "笑う門には福来たる",
+   "member": "山口ねね",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @warafuku_nene 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "純情のアフィリア",
+   "member": "桜田アンナ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @j_afilia_anna 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "終幕劇場",
+   "member": "れい",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "계정 없음",
+   "note": "기존 핸들 @dolsee_rei 404 — 팀 공식 X·웹 검색에서 신규 핸들 근거 미확인",
+   "priority": 1
+  },
+  {
+   "team": "ばってん少女隊",
+   "member": "日南心那",
+   "region": "fukuoka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ばってん少女隊",
+   "member": "柳美舞",
+   "region": "fukuoka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ばってん少女隊",
+   "member": "逢里みう",
+   "region": "fukuoka",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "久保田怜",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "佐々木希美",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "宮本倫花",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "桜井愛莉咲",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "横井志穂",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "田村真悠",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "福原心春",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "立花菖",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "SKE48",
+   "member": "聖遥花",
+   "region": "nagoya",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "三好 真綺",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "井上 久伶杏",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "坂崎 愛",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "坂木 叶愛",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "小松 奈侑",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "屋木 優菜",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "島田 紗香",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "木原 姫花世",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "横井 結菜",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "濵田 美惟",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "田中 奈菜子",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "石松 陽菜",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "蕪竹 真奈",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "藤田 愛結",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "道保 琉南",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "野中 莉央",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "STU48",
+   "member": "髙村 栞里",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "伊達花彩",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "北美梨寧",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "吉瀬真珠",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "安杜羽加",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "律月ひかる",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "桜ひなの",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "橘花怜",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "いぎなり東北産",
+   "member": "藤谷美海",
+   "region": "other",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "前田こころ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "大坪茉乃",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "小島はな",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "小林萌花",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "岡村美波",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "平井美葉",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "杉山結菜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "江口紗耶",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "清野桃々姫",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "西田汐里",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "BEYOOOOONDS",
+   "member": "里吉うたの",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "CHIKA",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "JISOO",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "KOHARU",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "MAHINA",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "MOMOKA",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "NAOKO",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "HANA",
+   "member": "YURI",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "井上玲音",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "入江里咲",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "川嶋美楓",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "工藤由愛",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "有澤一華",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "松永里愛",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "林仁愛",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "段原瑠々",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "江端妃咲",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "石山咲良",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Juice=Juice",
+   "member": "遠藤彩加里",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "中山夏月姫",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "北原もも",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "広本瑠璃",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "斉藤円香",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "窪田七海",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "筒井澪心",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "米村姫良々",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "OCHA NORMA",
+   "member": "西﨑美空",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "桧山ゆうみ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "森瀬こころ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "瑞川蒼依",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "田崎杏夏",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "白石るり",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "禾本珠彩",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "花井心桜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "RE-GE",
+   "member": "高月凛々",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Straight Angeli",
+   "member": "吉田有梨沙",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Straight Angeli",
+   "member": "松元寧音",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Straight Angeli",
+   "member": "相羽星良",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "Straight Angeli",
+   "member": "高嶋杏",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "土居楓奏",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "小野瑞歩",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "小野田紗栞",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "村田結生",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "河西結心",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "石井泉羽",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "福田真琳",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "秋山眞緒",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "西村乙輝",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "谷本安美",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "つばきファクトリー",
+   "member": "豫風瑠乃",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "上村麗菜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "吉田姫杷",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "小野田華凜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "島川波菜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "村越彩菜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "松原ユリヤ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "植村葉純",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "橋田歩果",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "ロージークロニクル",
+   "member": "相馬優芽",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "一ノ瀬 美空",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "中西アルノ",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "五百城 茉央",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "井上 和",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "伊藤 理々杏",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "冨里 奈央",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "吉田 綾乃クリスティー",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "増田 三莉音",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "大越ひなの",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "奥田 いろは",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "小川 彩",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "小津玲奈",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "岡本姫奈",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "川端 晃菜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "川﨑桜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "弓木奈於",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "愛宕 心響",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "林瑠奈",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "森平 麗心",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "池田 瑛紗",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "海邉 朱莉",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "瀬戸口心月",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "矢田 萌華",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "菅原咲月",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "遠藤さくら",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "金川紗耶",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "鈴木 佑捺",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "長嶋 凛桜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "乃木坂46",
+   "member": "黒見明香",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "今井 優希",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "伊藤 ゆず",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "八木 仁愛",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "八重樫 美伊咲",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "吉本 此那",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "安納 蒼衣",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "宮腰 友里亜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "工藤 唯愛",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "早﨑 すずき",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "木下 藍",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "杉浦 英恋",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "柳堀 花怜",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "秋田 莉杏",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "萩原 心花",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "西森 杏弥",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "僕が見たかった青空",
+   "member": "長谷川 稀未",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "私立恵比寿中学",
+   "member": "中山莉子",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "私立恵比寿中学",
+   "member": "安本彩花",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "私立恵比寿中学",
+   "member": "桜井えま",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "私立恵比寿中学",
+   "member": "風見和香",
+   "region": "tokyo",
+   "status": "no_account",
+   "sourceStatus": "계정 없음",
+   "note": "소속사·그룹 정책상 멤버 개인 X 미운영(공식 X 검색에서도 개인 계정 미확인)",
+   "priority": 2
+  },
+  {
+   "team": "革命-DOPENESS-",
+   "member": "さつき",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "프로필 핸들 @satsuki_ax는 표시명 '05''·바이오 '会えます'로 본인 불일치(보류), 공식 X 검색 근거 없음",
+   "priority": 1
+  },
+  {
+   "team": "I tie to",
+   "member": "世迷めい",
+   "region": "fukuoka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "おねがい!!フルハウス研究生",
+   "member": "一瀬結愛",
+   "region": "nagoya",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "おねがい!!フルハウス研究生",
+   "member": "姫咲ここ",
+   "region": "nagoya",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "おねがい!!フルハウス研究生",
+   "member": "琴羽優葵",
+   "region": "nagoya",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "おねがい!!フルハウス研究生",
+   "member": "神谷柚羽",
+   "region": "nagoya",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "君に、胸キュン。",
+   "member": "楠木こはな",
+   "region": "nagoya",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "RIZZ",
+   "member": "MARINA",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "RIZZ",
+   "member": "RAN",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "RIZZ",
+   "member": "SUZU",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "あいな",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "あみ",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "かれん",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "なこ",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "みくる",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "みゆ",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "ゆうか",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぴゅあふるすくりーむ",
+   "member": "りな",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ふぇんりる",
+   "member": "つばさ",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "大きくなれ！ルッコでか三郎",
+   "member": "月詠るな",
+   "region": "osaka",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "anew",
+   "member": "姫 ここな",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "anew",
+   "member": "月夜 なぎ",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "fishbowl",
+   "member": "齋藤ザーラチャヒヨニ",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "あかぎ団",
+   "member": "かなで",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "あかぎ団",
+   "member": "天田美桜",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "あかぎ団",
+   "member": "武井瞳",
+   "region": "other",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "7限目のフルール",
+   "member": "大野田咲穂",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "7限目のフルール",
+   "member": "宮下裕萌",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "7限目のフルール",
+   "member": "小倉早絢",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "7限目のフルール",
+   "member": "沢柳真生",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "7限目のフルール",
+   "member": "清水埜乃椛",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FES☆TIVE",
+   "member": "七瀬あい",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FLORERISA",
+   "member": "朝日奈愛",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Floomie's",
+   "member": "おがわひより",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "HIGH SPIRITS",
+   "member": "PPOYA",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Melo＊Traum",
+   "member": "ゆふぁ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "NANIMONO",
+   "member": "和田あずさ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "STARNOTE",
+   "member": "朝比奈麗桜",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "TJP",
+   "member": "宮村 美羽",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "TJP",
+   "member": "小沢 瑠香",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "TJP",
+   "member": "町村 かな",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Whimey",
+   "member": "柿枝里音",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Whimey",
+   "member": "美南早希",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Whimey",
+   "member": "若菜こはる",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "buGG",
+   "member": "羽田りさこ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "melnoir",
+   "member": "恋猫える",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "きゅんぱに！",
+   "member": "鳳蝶ありす",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぜろから☆すた→と",
+   "member": "u_u",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "なないろパンダちゃん。",
+   "member": "八児姫愛",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "キュン!?恋堕ちキューピッド",
+   "member": "琴音 しおり",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "キュン!?恋堕ちキューピッド",
+   "member": "茉莉いと",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ヒロインズ研究生",
+   "member": "広瀬りむ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ラストシーン",
+   "member": "優木あずさ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ラストシーン",
+   "member": "宮瀬うゆ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "大スッキ♡新党！",
+   "member": "運命かえで",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "恋情アークライト",
+   "member": "小日向ゆめ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "恋情アークライト",
+   "member": "橋本澪莉",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "憑依中毒-シャーマンホリック-",
+   "member": "シヱル",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "折れないしっぽ",
+   "member": "Miuna",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "江戸桜",
+   "member": "あおい",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "江戸桜",
+   "member": "ひなた",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "江戸桜",
+   "member": "來美",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "江戸桜",
+   "member": "凛夏",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "藍色アステリズム",
+   "member": "水無月ゆゆ",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "藍色アステリズム",
+   "member": "細谷要凪",
+   "region": "tokyo",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "AOX",
+   "member": "TENMA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "AO",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "AZ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "HARUKA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "NANAKA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "SAYAKA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Be Girls",
+   "member": "WUME",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Darli'a",
+   "member": "近藤耀司",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "こころ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "ぜっと",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "みかみそう",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "らいき",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "楓",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "FUN×FUN",
+   "member": "茜音良翔",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "G.O.A.T.",
+   "member": "MOTOKI OHARA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "G.O.A.T.",
+   "member": "Riku",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "G.O.A.T.",
+   "member": "SORA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "丑三吟",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "MELT THE BULLET",
+   "member": "風岡拓海",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Next:GEM!",
+   "member": "はやと",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Sanctum:404",
+   "member": "ねむ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Sanctum:404",
+   "member": "まお",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Sanctum:404",
+   "member": "ソウカ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "AKI",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "EITO",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "HAKU",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "HAYATO",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "RENTO",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "WAAARZ",
+   "member": "ROUGA",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "└BHNX┘",
+   "member": "LUKE",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "とらぶるめいと",
+   "member": "Leo",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ima",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ot",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "あやﾃｬ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "うな",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ことり",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "てん",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ねこ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ゆちゃあ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "ぱっちわーく",
+   "member": "ゆりあん",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "しおんくん",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "とーり",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "めぐ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "ゆうと",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "らて",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "るい",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "れむあ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "れんと",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "レミニセンスパレード",
+   "member": "サポートマン",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "恋するオルゴール",
+   "member": "宮本直美",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "恋するオルゴール",
+   "member": "早坂恵美",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "月とソーダ",
+   "member": "花園にこ",
+   "region": "unknown",
+   "status": "unchecked",
+   "sourceStatus": "미확인",
+   "note": "팀 공식 X·웹 검색에서 멤버 개인 X 공식 근거 미확인",
+   "priority": 2
+  },
+  {
+   "team": "Baby DONT Cry",
+   "member": "イヒョン",
+   "region": "unknown",
+   "status": "excluded",
+   "sourceStatus": "대상 아님",
+   "note": "K-POP 걸그룹(P NATION) — 규칙상 제외 대상",
+   "priority": 2
+  },
+  {
+   "team": "Baby DONT Cry",
+   "member": "クミ",
+   "region": "unknown",
+   "status": "excluded",
+   "sourceStatus": "대상 아님",
+   "note": "K-POP 걸그룹(P NATION) — 규칙상 제외 대상",
+   "priority": 2
+  },
+  {
+   "team": "Baby DONT Cry",
+   "member": "ベニ",
+   "region": "unknown",
+   "status": "excluded",
+   "sourceStatus": "대상 아님",
+   "note": "K-POP 걸그룹(P NATION) — 규칙상 제외 대상",
+   "priority": 2
+  },
+  {
+   "team": "Baby DONT Cry",
+   "member": "ミア",
+   "region": "unknown",
+   "status": "excluded",
+   "sourceStatus": "대상 아님",
+   "note": "K-POP 걸그룹(P NATION) — 규칙상 제외 대상",
+   "priority": 2
+  }
+ ]
+}

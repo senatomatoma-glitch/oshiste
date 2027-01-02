@@ -111,8 +111,8 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
     def test_counts_reflect_four_ig_and_four_tiktok_additions(self):
         self.assertEqual(self.sns["counts"]["instagram"], 746)  # 649 + 솔로 복구 80
         self.assertEqual(self.sns["counts"]["tiktok"], 786)   # 696 + 솔로 복구 75
-        self.assertEqual(self.sns["counts"]["teams"], 1616)   # 1555 + 솔로 복구 169
-        self.assertEqual(self.sns["counts"]["soloRecovered"], 61)
+        self.assertEqual(self.sns["counts"]["teams"], 1617)   # 1616 + くまま
+        self.assertEqual(self.sns["counts"]["soloRecovered"], 62)
 
     def test_never_fake_zero(self):
         for name in list(SIX) + [BOKUAO]:

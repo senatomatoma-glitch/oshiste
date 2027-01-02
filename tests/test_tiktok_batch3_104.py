@@ -51,12 +51,12 @@ class TikTokBatch3MergeTests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)
-        self.assertEqual(c["tiktok"], 3021)                       # 2,781 + 104
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3021)
+        self.assertEqual(c["instagram"], 3068)
+        self.assertEqual(c["tiktok"], 3188)                       # 2,781 + 104
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3188)
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3021)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3188)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"],
@@ -65,11 +65,11 @@ class TikTokBatch3MergeTests(unittest.TestCase):
     def test_x_ig_tiktok_share_82_95(self):
         c = self.ms["counts"]
         ig_group = c["badges"]["X+IG"] + c["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 2957)
-        self.assertEqual(c["badges"]["X+IG+TT"], 2454)
-        self.assertAlmostEqual(2454 / 2957 * 100, 82.99, places=2)
+        self.assertEqual(ig_group, 3068)
+        self.assertEqual(c["badges"]["X+IG+TT"], 2532)
+        self.assertAlmostEqual(2532 / 3068 * 100, 82.53, places=2)
         nulls = [m for m in self.ms["members"] if m["badge"] == "X+IG" and m["tiktok"] is None]
-        self.assertEqual(len(nulls), 503)
+        self.assertEqual(len(nulls), 536)
 
     # ---------- batch4 출처 메타 ----------
     def test_batch4_meta(self):
@@ -240,8 +240,11 @@ class TikTokBatch3MergeTests(unittest.TestCase):
                 u = (mp.get("tiktokUrl") or "")
                 if "@" in u:
                     handles_with_tt.add(u.rsplit("@", 1)[-1].rstrip("/").lower())
+        # 2027-01-02 미유 6칸 분류 실측으로 member_sns 에 반영된 멤버(IG·TT)는 프로필 반영 전이므로 뺀다.
+        miyu = (self.ms["sources"]["instagram"].get("miyuScan20270102") or {}).get("handles", []) + \
+               (self.ms["sources"]["tiktok"].get("miyuScan20270102") or {}).get("handles", [])
         misses = [m["handle"] for m in self.ms["members"]
-                  if m["badge"] == "X+IG+TT" and m.get("tiktokUrl")
+                  if m["badge"] == "X+IG+TT" and m.get("tiktokUrl") and m["handle"] not in set(miyu)
                   and m["tiktokUrl"].rsplit("@", 1)[-1].rstrip("/").lower() not in handles_with_tt]
         self.assertEqual(misses, [])
 

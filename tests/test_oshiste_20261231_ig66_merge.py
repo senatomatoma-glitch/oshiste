@@ -55,12 +55,12 @@ class IG66MergeTests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)
-        self.assertEqual(c["tiktok"], 3021)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"]["instagram"], 7303 - 2957)
+        self.assertEqual(c["instagram"], 3068)
+        self.assertEqual(c["tiktok"], 3188)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"]["instagram"], 7303 - 3068)
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2957)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 3068)
         for m in self.ms["members"]:
             self.assertTrue(m["instagram"] is None or (isinstance(m["instagram"], int) and m["instagram"] > 0), m["handle"])
 
@@ -81,16 +81,16 @@ class IG66MergeTests(unittest.TestCase):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["out"], "data/idol_member_sns.json")
-        self.assertEqual(self.rep["counts"]["instagram"], 2957)
+        self.assertEqual(self.rep["counts"]["instagram"], 3068)
 
     # ---------- 신규 IG 대표 표본 ----------
     def test_new_ig_samples(self):
         expect = {
-            "rana_kaizuki": (167338, "https://www.instagram.com/rana_kaizuki/"),
-            "mia_y__pls": (92721, "https://www.instagram.com/211_mipicha/"),
-            "neojapo_miruka": (50921, "https://www.instagram.com/miruka_seto/"),
-            "iris_y_saki": (7096, "https://www.instagram.com/sakisama_kawaii/"),
-            "___rukachan___": (5797, "https://www.instagram.com/___rukachan___/"),
+            "rana_kaizuki": (167373, "https://www.instagram.com/rana_kaizuki/"),
+            "mia_y__pls": (92700, "https://www.instagram.com/211_mipicha/"),
+            "neojapo_miruka": (50923, "https://www.instagram.com/miruka_seto/"),
+            "iris_y_saki": (7133, "https://www.instagram.com/sakisama_kawaii/"),
+            "___rukachan___": (5788, "https://www.instagram.com/___rukachan___/"),
         }
         for h, (f, url) in expect.items():
             m = self.byh[h]

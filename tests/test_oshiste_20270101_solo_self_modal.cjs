@@ -235,7 +235,7 @@ test('데이터: 松山あおい 실측 반영 — X 26,506 · IG 63,898 · TT 2
   const rec = memberSnsRec('aoi_15candy');
   assert.ok(rec, 'member in idol_member_sns');
   assert.equal(rec.x, 26506);
-  assert.equal(rec.instagram, 63898);
+  assert.equal(rec.instagram, 63927);  // 2027-01-02 미유 신규 IG 재실측(63,898 → 63,927)
   assert.equal(rec.tiktok, 238672);
   assert.equal(rec.badge, 'X+IG+TT');
   // 랭킹 순서 = followers rank 순

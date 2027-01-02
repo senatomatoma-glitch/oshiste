@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T10:36:22+09:00",
+ "generatedAt": "2027-01-02T12:11:42+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -138,7 +138,7 @@
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
   "soloProfiles": 287,
   "soloMissingFromXRanking": 110,
-  "recoveredTeams": 61,
+  "recoveredTeams": 62,
   "recoveredNames": [
    "Bless Orchestra",
    "CoCoRo学園",
@@ -151,6 +151,7 @@
    "esola",
    "あまたてみこ",
    "えまにゃす",
+   "くまま",
    "しゆ。",
    "ちくわﾁｬﾝ",
    "はづきちーぬめるてぃーぬ",
@@ -203,7 +204,7 @@
    "＋tic color"
   ],
   "byPlatform": {
-   "youtube": 56,
+   "youtube": 57,
    "instagram": 8,
    "tiktok": 18
   },
@@ -232,18 +233,18 @@
    "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 1682,
-    "ok": 1654,
+    "total": 1694,
+    "ok": 1666,
     "hidden": 8,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 1682,
-  "valid_teams": 1206,
+  "total_items": 1694,
+  "valid_teams": 1208,
   "excluded_counts": {
-   "not_in_ranking": 373,
+   "not_in_ranking": 383,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -2432,6 +2433,56 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
+    "team": "Bluegreen",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "LABOnes.",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Last Prince",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Märmi",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "SUGAR♡VEIL",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "U&pia",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "eba",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "うさぎみく",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "けっぱって東北",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "鈴音ひとみ",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
     "team": "LuvHz",
     "reason": "shared_agency_channel",
     "detail": "channel UC-iPpMx4k0U_CGfRRw7cPGw '【アイドル事務所 Neon Sign】' 를 2팀이 공유: LuvHz, ハウツー世界征服"
@@ -2922,6 +2973,7 @@
    "esola",
    "あまたてみこ",
    "えまにゃす",
+   "くまま",
    "しゆ。",
    "ちくわﾁｬﾝ",
    "はづきちーぬめるてぃーぬ",
@@ -2986,21 +3038,21 @@
    }
   ],
   "aimi": {
-   "rows": 603,
+   "rows": 615,
    "skipped_existing": 0,
    "counts": {
     "accepted_hidden": 1,
-    "accepted_ok": 602,
-    "duplicate_team_variant": 3,
+    "accepted_ok": 614,
+    "duplicate_team_variant": 7,
     "fan_channel": 1,
     "http_404": 5,
-    "mismatch_same_name_channel": 2,
+    "mismatch_same_name_channel": 3,
     "not_found": 1,
     "occupied_existing_value": 37,
-    "personal_channel_mismatch": 5,
+    "personal_channel_mismatch": 6,
     "shared_agency_channel": 2,
     "shared_channel_in_batch": 6,
-    "shared_channel_with_existing_team": 15,
+    "shared_channel_with_existing_team": 21,
     "topic_channel": 5
    },
    "rejected": [
@@ -3495,6 +3547,90 @@
      "reason": "duplicate_team_variant",
      "detail": "표기 변형 동일 팀 — 정본 'Yo2La' 에만 반영(중복 합산 금지). 같은 channelId UChkyoueZgvwuDOFNWmr5auw",
      "url": "https://www.youtube.com/@yo2la"
+    },
+    {
+     "team": "Charlotte",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UCnZ4pRybfLcLFSPJXBwFIlw 를 기존 팀 シャルロット 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/@CHANNEL-kg4pl",
+     "aimiSubscribers": 4310
+    },
+    {
+     "team": "Hi-Fi GIRLs PROJECT",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UC7oBRA1nd476ydOlb5JwoLw 를 기존 팀 F!ORE 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/@hi-figirlsproject6690",
+     "aimiSubscribers": 978
+    },
+    {
+     "team": "Hi-Fi GIRLs PROJECT osaka Morpho",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UCzjjUfwjSkUBAdTt99gK40g 를 기존 팀 Morpho 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/channel/UCzjjUfwjSkUBAdTt99gK40g",
+     "aimiSubscribers": 148
+    },
+    {
+     "team": "Hi-Fi GIRLs PROJECT osaka Poifull",
+     "reason": "duplicate_team_variant",
+     "detail": "표기 변형 동일 팀 — 정본 'Poifull' 에만 반영(중복 합산 금지). 같은 channelId UCXc1elPA2RibpqUEC6BHRgw",
+     "url": "https://www.youtube.com/@Poifull_5",
+     "aimiSubscribers": 238
+    },
+    {
+     "team": "ぱたんキュン",
+     "reason": "duplicate_team_variant",
+     "detail": "표기 변형 동일 팀 — 정본 'ばたんキュン' 에만 반영(중복 합산 금지). 같은 channelId UCmIzwlhBno5KHntv0ZEGT8Q",
+     "url": "https://www.youtube.com/@official-hi9cx",
+     "aimiSubscribers": 1670
+    },
+    {
+     "team": "城田 ゆりあ",
+     "reason": "mismatch_same_name_channel",
+     "detail": "'じゆりぴ'(404) — 설명·외부링크 없음. じゆりぴ의 lit.link(jiyuripi)는 X @jiyuripi · YouTube @user-im6xq2dn1i 를 가리켜 프로필 X @yurianroll124 와 다른 사람 — 동명이인 채널로 제외",
+     "url": "https://www.youtube.com/channel/UCllzzmKdYAnrBMFEnTIsWNg",
+     "aimiSubscribers": 402
+    },
+    {
+     "team": "大阪24区ガールズ",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UCSB0g9pqnjFyfTNgzDE4pmg 를 기존 팀 新生★大阪24区ガールズ 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/channel/UCSB0g9pqnjFyfTNgzDE4pmg",
+     "aimiSubscribers": 1230
+    },
+    {
+     "team": "寄絃-Yo2La",
+     "reason": "duplicate_team_variant",
+     "detail": "표기 변형 동일 팀 — 정본 'Yo2La' 에만 반영(중복 합산 금지). 같은 channelId UChkyoueZgvwuDOFNWmr5auw",
+     "url": "https://www.youtube.com/@yo2la",
+     "aimiSubscribers": 303
+    },
+    {
+     "team": "水木春花(はるまし)",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UCbFwiudcadu-K-lOQYzm0pQ 를 기존 팀 水木春花 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/@harumashi",
+     "aimiSubscribers": 3560
+    },
+    {
+     "team": "相沢梨紗",
+     "reason": "personal_channel_mismatch",
+     "detail": "'相沢梨紗の有閑シネマ倶楽部'(1.23만) — 영화 소개 취미 개인 채널('元でんぱ組.incの相沢梨紗がおすすめの映画を紹介') — 아이돌/솔로 활동 공식 채널 아님(2026-12-30 배치3에서도 같은 사유로 제외)",
+     "url": "https://www.youtube.com/@risacheeese",
+     "aimiSubscribers": 12300
+    },
+    {
+     "team": "노기자카46 (乃木坂46)",
+     "reason": "shared_channel_with_existing_team",
+     "detail": "channelId UCUzpZpX2wRYOk3J8QTFGxDg 를 기존 팀 乃木坂46 가 이미 사용 — 중복/공용 채널 제외",
+     "url": "https://www.youtube.com/@nogizaka46SMEJ",
+     "aimiSubscribers": 1740000
+    },
+    {
+     "team": "白瀬乃愛",
+     "reason": "duplicate_team_variant",
+     "detail": "channelId UCtRLssxAg_qDiakcoB-LOyA 를 기존 팀 白瀬乃愛(政田桃子) 가 이미 실측(220) — 표기 변형 동일 인물, 중복 합산 금지",
+     "url": "https://www.youtube.com/@NoaShirase",
+     "aimiSubscribers": 219
     }
    ],
    "review_isolated": [
@@ -3768,12 +3904,30 @@
      },
      "rejected_count": 0,
      "review_isolated_count": 0
+    },
+    {
+     "batch": "aimi_yt_20270102",
+     "file": "result_aimi_yt_2027-01-02.json",
+     "collectedAt": "2027-01-02T09:59:33+09:00",
+     "verifiedAt": "2027-01-02T12:03:30+09:00",
+     "source": "아이미",
+     "rows": 12,
+     "skipped_existing": 0,
+     "counts": {
+      "accepted_ok": 12,
+      "duplicate_team_variant": 4,
+      "mismatch_same_name_channel": 1,
+      "personal_channel_mismatch": 1,
+      "shared_channel_with_existing_team": 6
+     },
+     "rejected_count": 12,
+     "review_isolated_count": 0
     }
    ],
    "meta": {
-    "file": "result_aimi_yt_delta2_2026-12-31.json",
-    "collectedAt": "2026-12-31T22:13:50+09:00",
-    "verifiedAt": "2026-12-31T22:22:54+09:00",
+    "file": "result_aimi_yt_2027-01-02.json",
+    "collectedAt": "2027-01-02T09:59:33+09:00",
+    "verifiedAt": "2027-01-02T12:03:30+09:00",
     "source": "아이미"
    }
   },
@@ -6490,33 +6644,33 @@
   }
  },
  "result_counts": {
-  "teams": 1616,
+  "teams": 1617,
   "x": 1555,
-  "youtube": 1206,
+  "youtube": 1208,
   "instagram": 746,
   "tiktok": 786,
   "youtubeAndInstagram": 649,
-  "soloRecovered": 61,
+  "soloRecovered": 62,
   "badges": {
    "TT": 5,
-   "X": 257,
+   "X": 256,
    "X+IG": 47,
    "X+IG+TT": 50,
    "X+TT": 51,
-   "X+YT": 313,
+   "X+YT": 314,
    "X+YT+IG": 170,
    "X+YT+IG+TT": 471,
    "X+YT+TT": 196,
-   "YT": 40,
+   "YT": 41,
    "YT+IG": 3,
    "YT+IG+TT": 5,
    "YT+TT": 8
   },
   "uncollectedTeams": {
-   "x": 61,
-   "youtube": 410,
-   "instagram": 870,
-   "tiktok": 830
+   "x": 62,
+   "youtube": 409,
+   "instagram": 871,
+   "tiktok": 831
   }
  }
 }

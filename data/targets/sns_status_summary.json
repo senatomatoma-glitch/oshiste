@@ -1,0 +1,704 @@
+{
+ "schema": "oshiste-sns-status-summary/1",
+ "version": 1,
+ "generatedAt": "2027-01-02T12:05:16+09:00",
+ "note": "6칸 SNS 상태 스냅샷 — 분모(전체 아이돌팀 / 총 멤버)를 실측 완료 · 비공개 · 정지 · 계정 없음 · 미확인 · 대상 아님으로 나눈 수. measured 는 공개 실측 수치(idol_sns_totals·idol_member_sns)가 있는 수, 나머지 5칸은 data/sns_status/*.json 분류 기록. 분류가 닿지 않은 나머지는 미확인으로 둔다(0 이나 다른 칸으로 채우지 않음).",
+ "statusOrder": [
+  "measured",
+  "private",
+  "suspended",
+  "no_account",
+  "unchecked",
+  "excluded"
+ ],
+ "statusLabels": {
+  "measured": "실측 완료",
+  "private": "비공개",
+  "suspended": "정지",
+  "no_account": "계정 없음",
+  "unchecked": "미확인",
+  "excluded": "대상 아님"
+ },
+ "regionOrder": [
+  "tokyo",
+  "osaka",
+  "nagoya",
+  "fukuoka",
+  "other",
+  "unknown"
+ ],
+ "platforms": {
+  "team": [
+   "x",
+   "youtube",
+   "instagram",
+   "tiktok"
+  ],
+  "member": [
+   "x",
+   "instagram",
+   "tiktok"
+  ]
+ },
+ "scopeLabels": {
+  "team": "팀(4대 SNS 보유 현황)",
+  "member": "멤버(3대 SNS 보유 현황)"
+ },
+ "denom": {
+  "team": {
+   "tokyo": 2973,
+   "osaka": 441,
+   "nagoya": 89,
+   "fukuoka": 35,
+   "other": 155,
+   "unknown": 37,
+   "all": 3730
+  },
+  "member": {
+   "tokyo": 6120,
+   "osaka": 940,
+   "nagoya": 433,
+   "fukuoka": 202,
+   "other": 264,
+   "unknown": 151,
+   "all": 8110
+  }
+ },
+ "team": {
+  "tokyo": {
+   "key": "tokyo",
+   "label": "도쿄",
+   "denom": 2973,
+   "platforms": {
+    "x": {
+     "measured": 1186,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 1787,
+     "excluded": 0,
+     "total": 2973
+    },
+    "youtube": {
+     "measured": 948,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 97,
+     "unchecked": 1923,
+     "excluded": 5,
+     "total": 2973
+    },
+    "instagram": {
+     "measured": 573,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 2400,
+     "excluded": 0,
+     "total": 2973
+    },
+    "tiktok": {
+     "measured": 622,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 2351,
+     "excluded": 0,
+     "total": 2973
+    }
+   }
+  },
+  "osaka": {
+   "key": "osaka",
+   "label": "오사카",
+   "denom": 441,
+   "platforms": {
+    "x": {
+     "measured": 218,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 223,
+     "excluded": 0,
+     "total": 441
+    },
+    "youtube": {
+     "measured": 151,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 24,
+     "unchecked": 264,
+     "excluded": 2,
+     "total": 441
+    },
+    "instagram": {
+     "measured": 92,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 349,
+     "excluded": 0,
+     "total": 441
+    },
+    "tiktok": {
+     "measured": 89,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 352,
+     "excluded": 0,
+     "total": 441
+    }
+   }
+  },
+  "nagoya": {
+   "key": "nagoya",
+   "label": "나고야",
+   "denom": 89,
+   "platforms": {
+    "x": {
+     "measured": 71,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 18,
+     "excluded": 0,
+     "total": 89
+    },
+    "youtube": {
+     "measured": 46,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 5,
+     "unchecked": 38,
+     "excluded": 0,
+     "total": 89
+    },
+    "instagram": {
+     "measured": 31,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 58,
+     "excluded": 0,
+     "total": 89
+    },
+    "tiktok": {
+     "measured": 33,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 56,
+     "excluded": 0,
+     "total": 89
+    }
+   }
+  },
+  "fukuoka": {
+   "key": "fukuoka",
+   "label": "후쿠오카",
+   "denom": 35,
+   "platforms": {
+    "x": {
+     "measured": 32,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 3,
+     "excluded": 0,
+     "total": 35
+    },
+    "youtube": {
+     "measured": 24,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 2,
+     "unchecked": 9,
+     "excluded": 0,
+     "total": 35
+    },
+    "instagram": {
+     "measured": 19,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 16,
+     "excluded": 0,
+     "total": 35
+    },
+    "tiktok": {
+     "measured": 21,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 14,
+     "excluded": 0,
+     "total": 35
+    }
+   }
+  },
+  "other": {
+   "key": "other",
+   "label": "기타",
+   "denom": 155,
+   "platforms": {
+    "x": {
+     "measured": 47,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 108,
+     "excluded": 0,
+     "total": 155
+    },
+    "youtube": {
+     "measured": 45,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 3,
+     "unchecked": 107,
+     "excluded": 0,
+     "total": 155
+    },
+    "instagram": {
+     "measured": 31,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 124,
+     "excluded": 0,
+     "total": 155
+    },
+    "tiktok": {
+     "measured": 20,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 135,
+     "excluded": 0,
+     "total": 155
+    }
+   }
+  },
+  "unknown": {
+   "key": "unknown",
+   "label": "미분류",
+   "denom": 37,
+   "platforms": {
+    "x": {
+     "measured": 1,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 36,
+     "excluded": 0,
+     "total": 37
+    },
+    "youtube": {
+     "measured": 4,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 4,
+     "unchecked": 29,
+     "excluded": 0,
+     "total": 37
+    },
+    "instagram": {
+     "measured": 0,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 37,
+     "excluded": 0,
+     "total": 37
+    },
+    "tiktok": {
+     "measured": 1,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 36,
+     "excluded": 0,
+     "total": 37
+    }
+   }
+  },
+  "all": {
+   "key": "all",
+   "label": "전체",
+   "denom": 3730,
+   "platforms": {
+    "x": {
+     "measured": 1555,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 2175,
+     "excluded": 0,
+     "total": 3730
+    },
+    "youtube": {
+     "measured": 1218,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 135,
+     "unchecked": 2370,
+     "excluded": 7,
+     "total": 3730
+    },
+    "instagram": {
+     "measured": 746,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 2984,
+     "excluded": 0,
+     "total": 3730
+    },
+    "tiktok": {
+     "measured": 786,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 2944,
+     "excluded": 0,
+     "total": 3730
+    }
+   }
+  }
+ },
+ "member": {
+  "tokyo": {
+   "key": "tokyo",
+   "label": "도쿄",
+   "denom": 6120,
+   "platforms": {
+    "x": {
+     "measured": 5645,
+     "private": 46,
+     "suspended": 3,
+     "no_account": 130,
+     "unchecked": 292,
+     "excluded": 4,
+     "total": 6120
+    },
+    "instagram": {
+     "measured": 2431,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 4,
+     "unchecked": 3685,
+     "excluded": 0,
+     "total": 6120
+    },
+    "tiktok": {
+     "measured": 2422,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 3698,
+     "excluded": 0,
+     "total": 6120
+    }
+   }
+  },
+  "osaka": {
+   "key": "osaka",
+   "label": "오사카",
+   "denom": 940,
+   "platforms": {
+    "x": {
+     "measured": 843,
+     "private": 8,
+     "suspended": 1,
+     "no_account": 1,
+     "unchecked": 87,
+     "excluded": 0,
+     "total": 940
+    },
+    "instagram": {
+     "measured": 302,
+     "private": 1,
+     "suspended": 0,
+     "no_account": 17,
+     "unchecked": 620,
+     "excluded": 0,
+     "total": 940
+    },
+    "tiktok": {
+     "measured": 457,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 281,
+     "unchecked": 202,
+     "excluded": 0,
+     "total": 940
+    }
+   }
+  },
+  "nagoya": {
+   "key": "nagoya",
+   "label": "나고야",
+   "denom": 433,
+   "platforms": {
+    "x": {
+     "measured": 408,
+     "private": 6,
+     "suspended": 1,
+     "no_account": 12,
+     "unchecked": 6,
+     "excluded": 0,
+     "total": 433
+    },
+    "instagram": {
+     "measured": 178,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 255,
+     "excluded": 0,
+     "total": 433
+    },
+    "tiktok": {
+     "measured": 177,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 256,
+     "excluded": 0,
+     "total": 433
+    }
+   }
+  },
+  "fukuoka": {
+   "key": "fukuoka",
+   "label": "후쿠오카",
+   "denom": 202,
+   "platforms": {
+    "x": {
+     "measured": 189,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 5,
+     "unchecked": 8,
+     "excluded": 0,
+     "total": 202
+    },
+    "instagram": {
+     "measured": 77,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 1,
+     "unchecked": 124,
+     "excluded": 0,
+     "total": 202
+    },
+    "tiktok": {
+     "measured": 84,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 118,
+     "excluded": 0,
+     "total": 202
+    }
+   }
+  },
+  "other": {
+   "key": "other",
+   "label": "기타",
+   "denom": 264,
+   "platforms": {
+    "x": {
+     "measured": 217,
+     "private": 3,
+     "suspended": 0,
+     "no_account": 26,
+     "unchecked": 18,
+     "excluded": 0,
+     "total": 264
+    },
+    "instagram": {
+     "measured": 80,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 184,
+     "excluded": 0,
+     "total": 264
+    },
+    "tiktok": {
+     "measured": 48,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 216,
+     "excluded": 0,
+     "total": 264
+    }
+   }
+  },
+  "unknown": {
+   "key": "unknown",
+   "label": "미분류",
+   "denom": 151,
+   "platforms": {
+    "x": {
+     "measured": 1,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 150,
+     "excluded": 0,
+     "total": 151
+    },
+    "instagram": {
+     "measured": 0,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 151,
+     "excluded": 0,
+     "total": 151
+    },
+    "tiktok": {
+     "measured": 0,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 151,
+     "excluded": 0,
+     "total": 151
+    }
+   }
+  },
+  "all": {
+   "key": "all",
+   "label": "전체",
+   "denom": 8110,
+   "platforms": {
+    "x": {
+     "measured": 7303,
+     "private": 63,
+     "suspended": 5,
+     "no_account": 174,
+     "unchecked": 561,
+     "excluded": 4,
+     "total": 8110
+    },
+    "instagram": {
+     "measured": 3068,
+     "private": 1,
+     "suspended": 0,
+     "no_account": 22,
+     "unchecked": 5019,
+     "excluded": 0,
+     "total": 8110
+    },
+    "tiktok": {
+     "measured": 3188,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 281,
+     "unchecked": 4641,
+     "excluded": 0,
+     "total": 8110
+    }
+   }
+  }
+ },
+ "batches": [
+  {
+   "file": "data/sns_status/member_instagram_2027-01-02.json",
+   "batch": "miyu_ig_2027-01-02",
+   "scope": "member",
+   "platform": "instagram",
+   "source": "미유",
+   "sourceFile": [
+    "result_osaka_ig_2027-01-02.json",
+    "result_member_ig_new_2027-01-02.json"
+   ],
+   "collectedAt": "2027-01-02T09:30:46+09:00",
+   "records": 215,
+   "counted": 23,
+   "alreadyMeasured": 192,
+   "outsideDenominator": 0,
+   "countedStatuses": {
+    "measured": 0,
+    "private": 1,
+    "suspended": 0,
+    "no_account": 22,
+    "unchecked": 0,
+    "excluded": 0
+   }
+  },
+  {
+   "file": "data/sns_status/member_tiktok_2027-01-02.json",
+   "batch": "miyu_tiktok_osaka_2027-01-02",
+   "scope": "member",
+   "platform": "tiktok",
+   "source": "미유",
+   "sourceFile": "result_osaka_tiktok_2027-01-02.json",
+   "collectedAt": "2027-01-02T09:46:40+09:00",
+   "records": 502,
+   "counted": 335,
+   "alreadyMeasured": 167,
+   "outsideDenominator": 0,
+   "countedStatuses": {
+    "measured": 0,
+    "private": 0,
+    "suspended": 0,
+    "no_account": 281,
+    "unchecked": 54,
+    "excluded": 0
+   }
+  },
+  {
+   "file": "data/sns_status/member_x_2027-01-02.json",
+   "batch": "yuki_x_2027-01-02",
+   "scope": "member",
+   "platform": "x",
+   "source": "유키",
+   "sourceFile": "유키 회신 - 멤버 X 미수집 467명 6개 상태 (v2, 2027-01-02).csv",
+   "collectedAt": "2027-01-02 09:27 JST",
+   "records": 467,
+   "counted": 405,
+   "alreadyMeasured": 62,
+   "outsideDenominator": 0,
+   "countedStatuses": {
+    "measured": 0,
+    "private": 63,
+    "suspended": 5,
+    "no_account": 174,
+    "unchecked": 159,
+    "excluded": 4
+   }
+  },
+  {
+   "file": "data/sns_status/team_youtube_2027-01-02.json",
+   "batch": "aimi_youtube_2027-01-02",
+   "scope": "team",
+   "platform": "youtube",
+   "source": "아이미",
+   "sourceFile": "result_아이미_yt_2027-01-02_6status_v2.json",
+   "collectedAt": "2027-01-02T09:59:33+09:00",
+   "records": 883,
+   "counted": 835,
+   "alreadyMeasured": 2,
+   "outsideDenominator": 46,
+   "countedStatuses": {
+    "measured": 10,
+    "private": 0,
+    "suspended": 0,
+    "no_account": 135,
+    "unchecked": 683,
+    "excluded": 7
+   }
+  }
+ ],
+ "skipped": {
+  "already_measured": 423,
+  "outside_denominator": 46
+ },
+ "issues": []
+}

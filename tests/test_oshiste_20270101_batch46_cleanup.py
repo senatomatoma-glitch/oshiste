@@ -378,10 +378,10 @@ class Batch46Tests(unittest.TestCase):
         c = self.ms["counts"]
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 2957)
-        self.assertEqual(c["tiktok"], 3021)
-        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
+        self.assertEqual(c["instagram"], 3068)
+        self.assertEqual(c["tiktok"], 3188)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
         self.assertEqual(sum(c["badges"].values()), 7303)
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
@@ -399,12 +399,12 @@ class Batch46Tests(unittest.TestCase):
     def test_sns_totals_and_snapshot(self):
         self.assertEqual(self.sby["As a Cutie Pomeranian"]["x"], 11221)
         self.assertEqual(self.sby["るるぱにっく!!"]["x"], 23734)
-        self.assertEqual(self.tot["counts"]["teams"], 1616)  # 1555 + 솔로 복구 169
-        self.assertEqual(self.tot["counts"]["youtube"], 1206)
+        self.assertEqual(self.tot["counts"]["teams"], 1617)  # 1616 + くまま
+        self.assertEqual(self.tot["counts"]["youtube"], 1208)
         self.assertEqual(self.tot["counts"]["instagram"], 746)
         self.assertEqual(self.tot["counts"]["tiktok"], 786)
         self.assertEqual(self.tot["counts"]["x"], 1555)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 61)
+        self.assertEqual(self.tot["counts"]["soloRecovered"], 62)
         snap = self.snap
         self.assertEqual(snap["checkedAt"], "2026-12-31")
         # 스냅샷(2026-12-31)은 그날 기준 기록 — 2027-01-01 星花すみれ 제거 전 값 6,944 그대로.
