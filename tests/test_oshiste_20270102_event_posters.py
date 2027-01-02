@@ -324,12 +324,25 @@ class SidecarFileTests(unittest.TestCase):
         # 사이드카는 이벤트 id 키의 핫링크 보관소라 롤오버된 소수는 허용하되, planner 에 있는 비율은 95% 이상이어야 한다.
         self.assertLessEqual(len(stale), 20, stale)
         self.assertGreaterEqual(len(doc["posters"]) - len(stale), int(len(doc["posters"]) * 0.95), stale)
-        # 1/2 오늘 핵심 공연 float code 0004 포스터 포함 + TicketDive 경량 _line.jpeg 썸네일
-        fp = doc["posters"].get("portal-idol-38ad546d07")
-        self.assertIsNotNone(fp, "오늘(1/2) float code 0004 포스터 수집")
-        self.assertEqual(fp["source"], "TicketDive")
-        self.assertTrue(fp["thumb"].endswith("_line.jpeg"))
-        self.assertTrue(fp["full"].endswith(".webp"))
+        # 1/2 핵심 공연 float code 0004 포스터 수집 + TicketDive 경량 _line.jpeg 썸네일.
+        # 공연 종료 시각이 지나 플래너에서 롤오버되면 build_sidecar 가 플래너 밖 id 를 빼므로(설계)
+        # 사이드카에서는 사라진다 → 수집 캐시(state)에서 확인하고, 아직 플래너에 있으면 사이드카에도 있어야 한다.
+        state = load("data/idol_event_posters_state.json").get("entries") or {}
+        fe = state.get("portal-idol-38ad546d07") or {}
+        self.assertEqual(fe.get("status"), "ok", "float code 0004 수집 캐시 ok")
+        fposter = fe.get("poster") or {}
+        self.assertEqual(fposter.get("source"), "TicketDive")
+        self.assertTrue(fposter.get("thumb", "").endswith("_line.jpeg"))
+        self.assertTrue(fposter.get("full", "").endswith(".webp"))
+        if "portal-idol-38ad546d07" in self.ids:
+            fp = doc["posters"].get("portal-idol-38ad546d07")
+            self.assertIsNotNone(fp, "오늘(1/2) float code 0004 포스터 수집")
+            self.assertEqual(fp["source"], "TicketDive")
+            self.assertTrue(fp["thumb"].endswith("_line.jpeg"))
+            self.assertTrue(fp["full"].endswith(".webp"))
+        # TicketDive 수집분은 경량 _line.jpeg 썸네일 + 원본 .webp 조합을 쓴다(실제 사이드카에 존재)
+        td = [p for p in doc["posters"].values() if p["source"] == "TicketDive"]
+        self.assertTrue(any(p["thumb"].endswith("_line.jpeg") and p["full"].endswith(".webp") for p in td))
 
     def test_p0_no_poster_data_in_main_payloads(self):
         # 메인 JSON·청크·HTML 페이로드에 포스터 URL 이 새지 않는다(사이드카 전용).

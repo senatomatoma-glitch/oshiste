@@ -449,8 +449,26 @@ test('포스터가 하나도 없는 사이드카: 어떤 카드에도 썸네일�
 test('실제 사이드카 data/idol_event_posters.json 모양 — posters[id] = {thumb, full, source}', () => {
   assert.equal(POSTERS_DOC.schema, 'oshiste-event-posters-v1');
   assert.ok(POSTERS_DOC.count >= 300);
-  const fp = POSTERS_DOC.posters[POSTER_ID];
-  assert.ok(fp, 'float code 0004 포스터');
-  assert.ok(fp.thumb.startsWith('https://') && fp.full.startsWith('https://'));
-  assert.equal(fp.source, 'TicketDive');
+  const entries = Object.entries(POSTERS_DOC.posters);
+  assert.ok(entries.length > 0);
+  for (const [id, p] of entries.slice(0, 40)) {
+    assert.ok(p.thumb.startsWith('https://') && p.full.startsWith('https://'), id);
+    assert.equal(typeof p.source, 'string', id);
+    assert.ok(p.source.length > 0, id);
+  }
+  // TicketDive 수집분은 경량 _line.jpeg 썸네일 + 원본 .webp 조합
+  const td = entries.filter(([, p]) => p.source === 'TicketDive' && p.thumb.endsWith('_line.jpeg') && p.full.endsWith('.webp'));
+  assert.ok(td.length > 0, 'TicketDive 경량 _line.jpeg 썸네일 + .webp 원본');
+  // float code 0004(portal-idol-38ad546d07) — 공연 종료 시각이 지나 플래너에서 롤오버되면 사이드카에서는 빠진다(설계).
+  // 수집 캐시(state)에 ok 로 남아 있는지 확인하고, 아직 플래너에 있으면 사이드카에도 있어야 한다.
+  const STATE_DOC = JSON.parse(read('data/idol_event_posters_state.json'));
+  const fp = (STATE_DOC.entries || {})[POSTER_ID];
+  assert.ok(fp && fp.status === 'ok', 'float code 0004 수집 캐시 ok');
+  assert.equal(fp.poster.source, 'TicketDive');
+  assert.ok(fp.poster.thumb.endsWith('_line.jpeg') && fp.poster.full.endsWith('.webp'));
+  const sp = POSTERS_DOC.posters[POSTER_ID];
+  if (sp) {
+    assert.ok(sp.thumb.startsWith('https://') && sp.full.startsWith('https://'));
+    assert.equal(sp.source, 'TicketDive');
+  }
 });
