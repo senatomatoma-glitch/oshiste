@@ -1753,6 +1753,56 @@
     return (box.childNodes && box.childNodes.length) ? box : null;
   }
 
+  /* ── 📊 팀 모달 멤버 정렬 (2027-01-02 세나님 #126910 "팀안에서도 에스엔에스 숫자 합이 제일 많은 숫자 순으로 앞에 세워줘") ──
+   * 팀 모달 「メンバー」 그리드의 표시 순서만 SNS 팔로워 합계(수집된 X + IG + TT 실측합) 내림차순으로 그린다.
+   * 데이터(memberProfiles) 원본 배열 순서는 바꾸지 않는다.
+   *  · 합계 = memberRankBadges 가 보여 주는 값과 같은 규칙: idol_member_sns.json 레코드에서
+   *    X(핸들 일치 시) · IG(instagramUrl 있을 때) · TT(tiktokUrl 있을 때) 의 실측값(>0) 합.
+   *    레코드가 없으면 X 랭킹(idol_member_followers.json) followers 로 폴백.
+   *  · 숫자가 하나도 없는 멤버(미수집 · 초등학생 보호)는 뒤로 보내고, 동률 · 미수집끼리는
+   *    기존 공식 순서를 그대로 둔다(안정 정렬 · 전부 미수집인 팀은 순서 변화 없음). */
+  function memberSnsTotal(m, team) {
+    if (!m || m.restricted) return null;
+    var rec = findMemberSnsRecord(m);
+    var sum = 0, any = false;
+    if (rec) {
+      var h = handleFromXUrl(m.xUrl);
+      if (h && String(rec.handle || "").toLowerCase() === h) {
+        var xv = Number(rec.x);
+        if (isFinite(xv) && xv > 0) { sum += xv; any = true; }
+      }
+      if (m.instagramUrl) {
+        var iv = Number(rec.instagram);
+        if (isFinite(iv) && iv > 0) { sum += iv; any = true; }
+      }
+      if (m.tiktokUrl) {
+        var tv = Number(rec.tiktok);
+        if (isFinite(tv) && tv > 0) { sum += tv; any = true; }
+      }
+    }
+    if (any) return sum;
+    var mr = findMemberRank(m, team, team && team.name);
+    if (mr && mr.followers !== null && mr.followers !== undefined) {
+      var fv = Number(mr.followers);
+      if (isFinite(fv) && fv > 0) return fv;
+    }
+    return null;
+  }
+
+  function sortMemberProfilesBySns(list, team) {
+    var rows = (Array.isArray(list) ? list : []).map(function (m, i) {
+      return { m: m, i: i, total: memberSnsTotal(m, team) };
+    });
+    rows.sort(function (a, b) {
+      if (a.total === null && b.total === null) return a.i - b.i;
+      if (a.total === null) return 1;
+      if (b.total === null) return -1;
+      if (b.total !== a.total) return b.total - a.total;
+      return a.i - b.i;
+    });
+    return rows.map(function (r) { return r.m; });
+  }
+
   function renderMemberProfiles(team, lang) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
@@ -1760,6 +1810,8 @@
     // 🧍 1인 · 멤버명 == 팀명(솔로 본인 팀): 헤더와 똑같은 사진·이름의 「メンバー 1人」 박스를 반복하지 않는다.
     var soloSelf = soloSelfMember(team, list);
     if (soloSelf) return soloSelfExtra(team, soloSelf, lang, tr);
+    // 📊 표시 순서 = SNS 팔로워 합계 내림차순(미수집은 뒤 · 동률은 기존 공식 순서).
+    list = sortMemberProfilesBySns(list, team);
     var box = el("section", "tc-member-profiles");
     box.setAttribute("aria-label", tr.memberSection);
     var head = el("div", "tc-mp-head");
@@ -2732,7 +2784,9 @@
       load: loadMemberSns, record: findMemberSnsRecord,
       rankOf: memberSnsRankOf,
       ranks: function () { return memberSnsRanks; },
-      competitionRanks: competitionRanks
+      competitionRanks: competitionRanks,
+      total: memberSnsTotal,
+      sortProfiles: sortMemberProfilesBySns
     },
     _ui: { soloBio: soloBioText, memberCount: memberCountOf },
     oshiKeyOf: oshiKeyOf,

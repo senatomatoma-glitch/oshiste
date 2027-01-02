@@ -134,14 +134,16 @@ test('팀 모달(JA) tc-bio: wbr 노드가 들어가고 텍스트는 원문 그�
 
   const items = byClass(overlay, 'tc-mp-item');
   assert.equal(items.length, 6, '멤버 카드 6명');
+  // 2027-01-02 #126910 — 표시 순서는 SNS 팔로워 합계 내림차순(藤宮ゆな 72,147 → 遠山澪香 64,594 → 山川さくら 21,940 → …).
+  //   데이터(memberProfiles)의 공식 순서는 그대로고 모달 렌더링만 정렬한다.
   const names = byClass(overlay, 'tc-mp-name').map((n) => n.textContent);
-  assert.deepEqual(names, ['山川さくら', '遠山澪香', '日向めい', '藤宮ゆな', '青羽こすず', '椎名みく']);
+  assert.deepEqual(names, ['藤宮ゆな', '遠山澪香', '山川さくら', '日向めい', '青羽こすず', '椎名みく']);
   assert.ok(!names.includes('おちゃめぼしくん'));
   assert.ok(!names.includes('甘野もも'));
   const imgs = byClass(overlay, 'tc-mp-ava').map((ava) => byTag(ava, 'img')[0].src);
   assert.deepEqual(imgs, [
-    'assets/teams/ochamental-m2.webp', 'assets/teams/ochamental-m3.webp', 'assets/teams/ochamental-m4.webp',
-    'assets/teams/ochamental-m5.webp', 'assets/teams/ochamental-m7.webp', 'assets/teams/ochamental-m8.webp'
+    'assets/teams/ochamental-m5.webp', 'assets/teams/ochamental-m3.webp', 'assets/teams/ochamental-m2.webp',
+    'assets/teams/ochamental-m4.webp', 'assets/teams/ochamental-m7.webp', 'assets/teams/ochamental-m8.webp'
   ]);
   const snsOf = (i) => byTag(byClass(items[i], 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
   assert.deepEqual(snsOf(4), ['x', 'instagram', 'tiktok'], '青羽こすず X·IG·TT');
@@ -155,6 +157,6 @@ test('팀 모달(KO): 멤버 이름 한국어 표기 — 토야마미오카 · �
   await settle();
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   const names = byClass(overlay, 'tc-mp-name').map((n) => n.textContent);
-  assert.deepEqual(names, ['야마카와사쿠라', '토야마미오카', '히나타메이', '후지미야유나', '아오바코스즈', '시이나미쿠']);
+  assert.deepEqual(names, ['후지미야유나', '토야마미오카', '야마카와사쿠라', '히나타메이', '아오바코스즈', '시이나미쿠']);
   assert.ok(!names.includes('토야마미오카오리'));
 });

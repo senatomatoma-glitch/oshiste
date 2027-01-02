@@ -172,6 +172,51 @@ function memberSnsRec(handle) {
   return MEMBER_SNS.members.find((m) => String(m.handle || '').toLowerCase() === handle.toLowerCase());
 }
 
+/* 2027-01-02 #126910 — 팀 모달 멤버 표시 순서 = SNS 팔로워 합계(수집된 X + IG + TT) 내림차순,
+ * 미수집은 뒤 · 동률은 기존 공식 순서. 테스트에서도 같은 규칙으로 표시 위치를 찾는다(인덱스 고정 제거). */
+function xHandleOf(url) {
+  const m = String(url || '').match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})(?:[\/?#]|$)/i);
+  return m ? m[1].toLowerCase() : '';
+}
+function expectedSnsTotal(mp) {
+  if (!mp) return null;
+  const h = xHandleOf(mp.xUrl);
+  const rec = h ? memberSnsRec(h) : null;
+  let sum = 0, any = false;
+  if (rec) {
+    if (h && String(rec.handle || '').toLowerCase() === h && rec.x > 0) { sum += rec.x; any = true; }
+    if (mp.instagramUrl && rec.instagram > 0) { sum += rec.instagram; any = true; }
+    if (mp.tiktokUrl && rec.tiktok > 0) { sum += rec.tiktok; any = true; }
+  }
+  if (any) return sum;
+  const fr = FOLLOWERS.members.find((m) => String(m.handle || '').toLowerCase() === h);
+  return fr && fr.followers > 0 ? fr.followers : null;
+}
+function expectedModalNames(team) {
+  return team.memberProfiles
+    .map((mp, i) => ({ name: mp.name, i, total: expectedSnsTotal(mp) }))
+    .sort((a, b) => {
+      if (a.total === null && b.total === null) return a.i - b.i;
+      if (a.total === null) return 1;
+      if (b.total === null) return -1;
+      if (b.total !== a.total) return b.total - a.total;
+      return a.i - b.i;
+    })
+    .map((r) => r.name);
+}
+function itemOfMember(overlay, team, name) {
+  const pos = expectedModalNames(team).indexOf(name);
+  assert.ok(pos >= 0, 'member in team :: ' + name);
+  const it = byClass(overlay, 'tc-mp-item')[pos];
+  assert.ok(it, 'member item :: ' + name);
+  return it;
+}
+function itemByName(overlay, name) {
+  const it = byClass(overlay, 'tc-mp-item').find((x) => byClass(x, 'tc-mp-name')[0].textContent === name);
+  assert.ok(it, 'member item :: ' + name);
+  return it;
+}
+
 /* ---------- 정적 확인 ---------- */
 
 test('team-card.js: idol_member_sns.json 지연 로드 + 플랫폼별 경쟁 순위 계산 + 멤버 SNS 행 렌더', () => {
@@ -257,9 +302,10 @@ test('모달(JA) =LOVE: 大谷映美里 → X 57.4万 #3 · IG 107万 #1 · TT 8
   const items = byClass(overlay, 'tc-mp-item');
   const team = teamOf('=LOVE');
   assert.equal(items.length, team.memberProfiles.length, 'member count');
-  // 大谷映美里 = index 1 (2번째 멤버)
-  const otani = items[1];
+  // 大谷映美里 = SNS 합계 1위(2,473,237) → 표시 첫 칸
+  const otani = itemOfMember(overlay, team, '大谷映美里');
   assert.equal(byClass(otani, 'tc-mp-name')[0].textContent, '大谷映美里');
+  assert.equal(items[0], otani, '大谷映美里 is the first member card');
 
   const rec = memberSnsRec('otani_emiri');
   const ranks = byClass(otani, 'tc-mp-rank');
@@ -299,7 +345,7 @@ test('모달(JA) =LOVE: 大谷映美里 → X 57.4万 #3 · IG 107万 #1 · TT 8
 
 test('모달(JA) =LOVE: 佐々木舞香 → X 58.6万 #1 · IG 89.7万 #2 (TT 미수집·링크 없음 → 생략) + 아이콘 2개', async () => {
   const { overlay } = await openModal('ja', '=LOVE');
-  const item = byClass(overlay, 'tc-mp-item')[0];
+  const item = itemOfMember(overlay, teamOf('=LOVE'), '佐々木舞香');
   assert.equal(byClass(item, 'tc-mp-name')[0].textContent, '佐々木舞香');
   const ranks = byClass(item, 'tc-mp-rank');
   assert.equal(ranks.length, 2, 'X + IG only (no TT)');
@@ -314,7 +360,7 @@ test('모달(JA) =LOVE: 佐々木舞香 → X 58.6万 #1 · IG 89.7万 #2 (TT �
 
 test('모달(KO) =LOVE: 万 → 만 표기 · KO aria 라벨', async () => {
   const { overlay } = await openModal('ko', '=LOVE');
-  const item = byClass(overlay, 'tc-mp-item')[1];
+  const item = itemOfMember(overlay, teamOf('=LOVE'), '大谷映美里');
   const ranks = byClass(item, 'tc-mp-rank');
   assert.equal(ranks[0].textContent, 'X57.4만#3');
   assert.equal(ranks[1].textContent, 'IG107만#1');
@@ -331,11 +377,11 @@ test('전 멤버 스윕(=LOVE): 표시된 플랫폼별 순위가 데이터에서
   const items = byClass(overlay, 'tc-mp-item');
   assert.equal(items.length, team.memberProfiles.length);
   let checked = 0;
-  team.memberProfiles.forEach((mp, i) => {
+  team.memberProfiles.forEach((mp) => {
     const h = String(mp.xUrl || '').split('/').pop().toLowerCase();
     const rec = memberSnsRec(h);
     assert.ok(rec, mp.name + ' in idol_member_sns.json');
-    const pills = byClass(items[i], 'tc-mp-rank');
+    const pills = byClass(itemOfMember(overlay, team, mp.name), 'tc-mp-rank');
     const want = [];
     if (rec.x) want.push(['x', RANKS.x.get(h)]);
     if (mp.instagramUrl && rec.instagram) want.push(['instagram', RANKS.instagram.get(h)]);
@@ -426,11 +472,14 @@ test('모달: 제외 플래그(excludeFromRanking) 멤버는 데이터에 링크
   const { overlay } = await openModal('ja', '테스트 보호 팀', { teams });
   const items = byClass(overlay, 'tc-mp-item');
   assert.equal(items.length, 2);
-  assert.equal(byClass(items[0], 'tc-mp-sns').length, 0, 'restricted: no icons');
-  assert.equal(byClass(items[0], 'tc-mp-rank').length, 0, 'restricted: no badges');
-  assert.equal(byClass(items[0], 'tc-mp-x').length, 0, 'restricted: no X link');
-  assert.ok(byClass(items[1], 'tc-mp-sns').length >= 1, 'normal member keeps icons');
-  assert.ok(byClass(items[1], 'tc-mp-rank').length >= 1, 'normal member keeps badges');
+  // 보호 멤버는 SNS 합계 없음 → 뒤로 밀리고, 이름으로 찾는다.
+  const restricted = itemByName(overlay, '초등생');
+  const normal = itemByName(overlay, '일반');
+  assert.equal(byClass(restricted, 'tc-mp-sns').length, 0, 'restricted: no icons');
+  assert.equal(byClass(restricted, 'tc-mp-rank').length, 0, 'restricted: no badges');
+  assert.equal(byClass(restricted, 'tc-mp-x').length, 0, 'restricted: no X link');
+  assert.ok(byClass(normal, 'tc-mp-sns').length >= 1, 'normal member keeps icons');
+  assert.ok(byClass(normal, 'tc-mp-rank').length >= 1, 'normal member keeps badges');
 });
 
 /* ---------- 팀 모달 공통 UI 규칙 4종 비회귀 ---------- */
@@ -520,9 +569,10 @@ test('모달(JA) LinQ: 織多莉鈴 · 華山あかり IG not_found → IG 아�
   assert.equal(items.length, team.memberProfiles.length);
   const deadIg = new Set(['織多莉鈴', '華山あかり']);
   let dead = 0, keptIg = 0;
-  team.memberProfiles.forEach((mp, i) => {
-    const name = byClass(items[i], 'tc-mp-name')[0].textContent;
-    const row = byClass(items[i], 'tc-mp-sns-row')[0];
+  team.memberProfiles.forEach((mp) => {
+    const item = itemOfMember(overlay, team, mp.name);
+    const name = byClass(item, 'tc-mp-name')[0].textContent;
+    const row = byClass(item, 'tc-mp-sns-row')[0];
     assert.ok(row, name + ' sns row');
     const keys = byTag(row, 'a').map((a) => a.getAttribute('data-sns'));
     assert.ok(keys.includes('x'), name + ' X kept');
@@ -539,7 +589,7 @@ test('모달(JA) LinQ: 織多莉鈴 · 華山あかり IG not_found → IG 아�
   assert.equal(dead, 2, '2 dead IG icons hidden');
   assert.equal(keptIg, 5, '5 live IG icons kept');
   // 海月らな: 2026-12-31 새 IG(rana_kaizuki) 반영 → X · IG · TikTok 3개 유지
-  const rana = items[team.memberProfiles.findIndex((m) => m.name === '海月らな')];
+  const rana = itemOfMember(overlay, team, '海月らな');
   const ranaLinks = byTag(byClass(rana, 'tc-mp-sns-row')[0], 'a');
   assert.deepEqual(ranaLinks.map((a) => a.getAttribute('data-sns')), ['x', 'instagram', 'tiktok']);
   assert.ok(String(ranaLinks.find((a) => a.getAttribute('data-sns') === 'instagram').href).includes('rana_kaizuki'));
@@ -553,10 +603,9 @@ test('숨김은 URL 단위 — 목록에 없는 다른 멤버의 같은 플랫�
   };
   const { overlay } = await openModal('ja', 'LinQ', { snsNotFound: doc });
   const team = teamOf('LinQ');
-  const items = byClass(overlay, 'tc-mp-item');
-  team.memberProfiles.forEach((mp, i) => {
+  team.memberProfiles.forEach((mp) => {
     if (!mp.instagramUrl) return;
-    const keys = byTag(byClass(items[i], 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
+    const keys = byTag(byClass(itemOfMember(overlay, team, mp.name), 'tc-mp-sns-row')[0], 'a').map((a) => a.getAttribute('data-sns'));
     if (mp.name === '織多莉鈴') assert.equal(keys.includes('instagram'), false, '織多莉鈴 hidden');
     else assert.ok(keys.includes('instagram'), mp.name + ' IG kept');
   });
@@ -564,7 +613,7 @@ test('숨김은 URL 단위 — 목록에 없는 다른 멤버의 같은 플랫�
 
 test('모달(JA) =LOVE: 멤버 카드 TikTok 아이콘은 진한 검정 음표(#111111) · 팀 공식 버튼(검정 배경)은 흰 음표 유지', async () => {
   const { overlay } = await openModal('ja', '=LOVE');
-  const item = byClass(overlay, 'tc-mp-item')[1];  // 大谷映美里 (X · IG · TT)
+  const item = itemOfMember(overlay, teamOf('=LOVE'), '大谷映美里');  // 大谷映美里 (X · IG · TT)
   const links = byTag(byClass(item, 'tc-mp-sns-row')[0], 'a');
   assert.deepEqual(links.map((a) => a.getAttribute('data-sns')), ['x', 'instagram', 'tiktok']);
   const tt = links.find((a) => a.getAttribute('data-sns') === 'tiktok');

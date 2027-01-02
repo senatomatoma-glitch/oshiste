@@ -435,5 +435,5 @@ test('idol-stay.html: まんぷく祭(portal-idol-2a005de762) 카드는 출연 1
   assert.equal((html.match(/class="act-chip team-link"/g) || []).length, 1, 'single team chip');
   assert.ok(html.includes('data-team="びっくえんじぇる"'));
   assert.ok(html.includes('data-ko="팀 정보" data-ja="チーム情報"'));
-  assert.ok(html.includes('assets/team-card.js?v=20270101b') || PAGE.includes('assets/team-card.js?v=20270101b'));
+  assert.ok(html.includes('assets/team-card.js?v=20270102a') || PAGE.includes('assets/team-card.js?v=20270102a'));
 });

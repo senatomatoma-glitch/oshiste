@@ -59,3 +59,18 @@
 - 캐시 버스터: `assets/team-card.css?v=20270101b` · `assets/team-card.js?v=20270101b`.
 
 회귀 테스트: `tests/test_oshiste_20270101_solo_self_modal.cjs` · `tests/test_oshiste_team_modal_ui_rules.cjs` · `tests/test_oshiste_team_modal_member_sns.cjs`.
+
+## 9. 멤버 표시 순서 — SNS 팔로워 합계 내림차순 (2027-01-02 세나님 #126910)
+
+「팀안에서도 에스엔에스 숫자 합이 제일 많은 숫자 순으로 앞에 세워줘」 — 팀 모달 「メンバー」 그리드의 **표시 순서만** 바꾼다.
+
+- `team-card.js` `memberSnsTotal(m, team)` — 멤버의 SNS 팔로워 합계(실측값 `>0` 만) =
+  `idol_member_sns.json` 레코드에서 **X**(`xUrl` 핸들 일치 시) + **IG**(`instagramUrl` 있을 때) + **TT**(`tiktokUrl` 있을 때).
+  레코드가 없으면 `idol_member_followers.json` 의 X `followers` 로 폴백. 숫자가 없으면 `null`(미수집).
+- `sortMemberProfilesBySns(list, team)` — 합계 내림차순, **미수집·초등학생 보호(`restricted`)는 뒤로**, **동률·미수집끼리·전부 미수집인 팀은 기존 공식 순서**(안정 정렬).
+- 적용 지점: `renderMemberProfiles()` 의 `list = sortMemberProfilesBySns(list, team)` 한 곳(팀 모달). **`data/idol_team_profiles.json` · `idol_teams.json` 의 `memberProfiles` 원본 배열 순서는 바꾸지 않는다** — 표시용 정렬만 한다. 초등학생 보호 팀·솔로 본인 팀 접기(`soloSelfMember`)·1~2인 가운데 정렬(`data-count`)은 그대로.
+- 데이터 도착 순서: 모달을 열면 `idol_member_sns.json`(lazy) · `idol_member_followers.json` 이 도착할 때마다 다시 그려지고, 합계가 계산되는 순간부터 정렬된 순서로 보인다(도착 전엔 공식 순서).
+- 예: `Red Radiance` → `西萌葉`(131,458) · `Chara`(54,524) · `小見山沙空`(20,854) · `星宮ほのか`(20,139) · `柚谷双葉`(7,539) · `茉音華`(4,248) — 공식 순서(`Chara`·`茉音華`·`星宮ほのか`·`柚谷双葉`·`西萌葉`·`小見山沙空`)는 데이터에 그대로 남는다.
+- 캐시 버스터: `assets/team-card.js?v=20270102a` (CSS 변경 없음).
+
+회귀 테스트: `tests/test_oshiste_20270102_redradiance_photos_member_sort.cjs` · `tests/test_oshiste_team_modal_member_sns.cjs` · `tests/test_oshiste_20270101_ochamental_wbr.cjs` (표시 순서 기대값 갱신).
