@@ -13,6 +13,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_sns_totals as sns  # noqa: E402
 
@@ -96,7 +100,6 @@ class BuildSnsTotalsLogicTests(unittest.TestCase):
                 self.assertTrue(t[k] is None or t[k] > 0, (t["name"], k, t[k]))
         self.assertEqual(doc["counts"]["badges"], {"X": 12, "X+YT+IG+TT": 1})
         self.assertEqual(doc["counts"]["tiktok"], 1)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 12)
         self.assertEqual(doc["sources"]["tiktok"]["collectedAt"], "2026-12-30T20:33:15+09:00")
         self.assertEqual(doc["sources"]["tiktok"]["source"], "tiktok_targets.csv")
         # rank/tierRank
@@ -489,11 +492,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # X 랭킹 팀 1,534 전부 + X 미등록 솔로 복구 169팀(x: null) = 1,601팀
         # 2027-01-01 솔로 SNS 복구: profiles 솔로 287팀 중 X 랭킹 밖 233팀을 전수 대조,
         #   가드 통과 + sns_sources 실측(ok)이 있는 169팀을 x: null 로 포함(0 금지).
-        self.assertEqual(len(self.followers["teams"]), 1555)
-        self.assertEqual(len(self.teams), 1617)
+        live.assert_member_followers_invariants(self)
         self.assertEqual(doc["counts"]["teams"], len(self.teams))
-        self.assertEqual(doc["counts"]["x"], 1555)
-        self.assertEqual(doc["counts"]["soloRecovered"], 62)
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(doc["counts"]["youtube"], sum(1 for t in self.teams if t["youtube"] is not None))
         self.assertEqual(doc["counts"]["instagram"], sum(1 for t in self.teams if t["instagram"] is not None))
         self.assertEqual(doc["counts"]["tiktok"], sum(1 for t in self.teams if t["tiktok"] is not None))
@@ -519,17 +520,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["youtube"]["solo"]["rows"], 24)
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["file"], "result_python_solo_tt_2027-01-01.json")
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 14)
-        self.assertEqual(doc["counts"]["youtube"], 1208)  # 1206 + にょロボてぃくす + くまま(2027-01-02 아이미 실측)
-        self.assertEqual(doc["counts"]["instagram"], 746)  # 649 + 솔로 복구 80
-        self.assertEqual(doc["counts"]["tiktok"], 786)  # 696 + 솔로 복구 75 (61 + 추가 실측 14)
-        self.assertEqual(doc["counts"]["youtubeAndInstagram"], 649)
         self.assertEqual(doc["counts"]["badges"], {
             "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
             "X": 256, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
             "X+YT": 314, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["x"], 62)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["youtube"], 1617 - 1208)
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["tiktok"], 1617 - 786)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -661,8 +655,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # (2026-12-30 5c25acec SNS 링크 3차 발굴로 타깃 CSV 에 TikTok +6행 → 901행, 그 6팀은 아직 미수집·랭킹 밖)
         pt = self.report["tiktok"]["pending_targets"]
         # 2026-12-31 #119981 4팀 추가 → 타깃 902행 · 수집 899팀 (보호 3팀은 타깃에서 빠져 있으나 수집 스냅샷에는 남음)
-        self.assertEqual((pt["target_rows"], pt["collected_rows"]), (1076, 974))  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 신규 2팀
-        self.assertEqual(pt["not_yet_collected"], 105)  # 2027-01-02 새벽 빈 팀 배치 +2 → 1076/974/105
+        live.assert_sns_totals_report_invariants(self)
         self.assertEqual(pt["in_ranking"], ["Next:GEM!", "テンゴクカルテ"])  # 2027-01-02 유키 X 확인으로 X 랭킹 편입된 2팀(타깃엔 남아 있음)
         # 대신 값이 비어 있는 팀(not_found·정제 제외)은 0 이 아니라 미수집
         for name in ("W.ダブルヴィー", "チルミチル", "ハウツー世界征服"):
@@ -770,11 +763,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yt["total_items"], 1694)  # 1682 + 2027-01-02 아이미 실측 12
         # 2026-12-31 보호 팀·멤버 랭킹 제외 반영: YT 1,032→1,031 · IG 647→644 · TT 632→630
         # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖 솔로 169팀(x: null)을 포함해 유효 팀 수가 늘었다
-        self.assertEqual(yt["valid_teams"], 1208)  # 1206 + にょロボてぃくす + くまま
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(ig["total_items"], 959)   # 955 + 2026-12-31 #119981 4팀
-        self.assertEqual(ig["valid_teams"], 746)   # 649 + 솔로 80
         self.assertEqual(tt["total_items"], 974)   # 960 + 솔로 복구 실측 14팀
-        self.assertEqual(tt["valid_teams"], 786)   # 696 + 솔로 75
         yc = yt["excluded_counts"]
         self.assertEqual(yc.get("exclude_from_ranking"), 7)
         self.assertEqual(yc.get("mismatch_official_channel"), 1)
@@ -859,7 +850,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(corr["チルミチル"]["status"], "not_found")
         self.assertIsNone(corr["チルミチル"]["new_followers"])
         pt = tt["pending_targets"]
-        self.assertEqual((pt["target_rows"], pt["collected_rows"], pt["not_yet_collected"]), (1076, 974, 105))  # 2027-01-02 새벽 빈 팀 배치 +2
+        live.assert_sns_totals_report_invariants(self)
         # reason 별 합 = 전체 항목 수(빠진 항목 없음)
         self.assertEqual(sum(yc.values()) + yt["valid_teams"], yt["total_items"])
         self.assertEqual(sum(ic.values()) + ig["valid_teams"], ig["total_items"])
@@ -913,7 +904,7 @@ class SnsProfileHandleCorrectionTests(unittest.TestCase):
             self.assertNotIn(old, csv_text, old)
         # 2026-12-30 SNS 발굴 3차 반영으로 TikTok 프로필 링크 +6 → tiktok_targets 895→901행
         # 2026-12-31 미성년·주니어 보호 팀(SUGAR MINE·まあちゃん8歳·ハイシーユース) 제외(−3) = 898행
-        self.assertEqual(len(self.targets), 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 신규 2팀 → 1076행
+        live.assert_targets_summary_invariants(self)
 
 
 class SnsRankingPageTests(unittest.TestCase):

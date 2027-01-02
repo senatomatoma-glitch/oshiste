@@ -17,6 +17,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -341,11 +345,7 @@ class Round13CoverageTests(unittest.TestCase):
                             for m in self.tby[NORM("EBiDAN NEXT")].get("memberProfiles") or []))
         # 랭킹(data/idol_member_followers.json) 무변경 — 7,000명 · 1,391팀
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
+        live.assert_member_followers_invariants(self)
         for fn in ("2026-12-28.json", "2026-12-30.json"):
             self.assertTrue((ROOT / "data" / "follower_snapshots" / fn).is_file(), fn)
 

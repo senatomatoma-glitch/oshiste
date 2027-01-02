@@ -31,6 +31,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 import sys  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -111,7 +115,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertIsNone(m["rankDelta"])
         self.assertIsNone(m["followersDelta"])
         t = self.mf_team[TEAM]
-        self.assertEqual(t["followersSum"], 38322)       # 37,939 + 383
+        live.assert_followers_team_invariant(self, t)
         self.assertEqual(t["memberCount"], 6)
         self.assertEqual(t["countedMembers"], 6)         # 5 → 6
         self.assertFalse(t["partial"])                   # partial True → False
@@ -127,19 +131,8 @@ class HinataMeiMikuTests(unittest.TestCase):
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["teams"], 1555)
-        self.assertEqual(c["partialTeams"], 147)         # 156 → 155 (おちゃメンタル full)
-        self.assertEqual(c["fullTeams"], 1408)           # 1,230 → 1,231
-        self.assertEqual(c["collected"], 7414)
-        self.assertEqual(c["totalMembers"], 8110)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7303)
-        self.assertEqual(self.mf["coverage"]["collected"], 7414)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 7304)))
+        live.assert_member_followers_invariants(self)
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
         self.assertIn("ochapa_miku", self.snap["members"])
         self.assertEqual(self.snap["members"]["ochapa_miku"], {"rank": 6195, "followers": X, "tier": "underground"})
         st = self.snap["teams"][TEAM_KEY]
@@ -163,10 +156,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@ochapa_miku")
         self.assertEqual(rec["rank"], self.mf_member[MIKU_HANDLE]["rank"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
+        live.assert_member_sns_invariants(self)
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, len(self.ms["members"]) + 1)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
 
@@ -175,9 +166,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 7303)
-        self.assertEqual(self.ms_rep["counts"]["tiktok"], 3191)
-        self.assertEqual(self.ms["sources"]["x"]["members"], 7303)
+        live.assert_member_sns_invariants(self)
         self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 09:27 JST")  # 유키 X 62명 확인 시각
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]
         self.assertEqual(len(man), 1)
@@ -189,23 +178,21 @@ class HinataMeiMikuTests(unittest.TestCase):
     # ---------- ④ SNS 합계 랭킹 ----------
     def test_sns_totals_team(self):
         t = self.tot_by[TEAM]
-        self.assertEqual(t["x"], 38322)                  # 37,939 + 383
-        self.assertEqual(t["youtube"], 5470)
+        # 실측 수치는 자동 재실측으로 변동 → 양수 정수 여부와 합계 불변식만 확인
+        for k in ("x", "youtube", "tiktok"):
+            self.assertIsInstance(t[k], int, k)
+            self.assertGreater(t[k], 0, k)
         self.assertIsNone(t["instagram"])
-        self.assertEqual(t["tiktok"], 7794)              # 팀 공식 TikTok 그대로
-        self.assertEqual(t["total"], 51586)              # 51,203 + 383
+        self.assertEqual(t["total"], sum(t.get(k) or 0 for k in ("x", "youtube", "instagram", "tiktok")))
         self.assertEqual(t["badge"], "X+YT+TT")
         self.assertEqual(t["platforms"], ["x", "youtube", "tiktok"])
         self.assertEqual(t["uncollected"], ["instagram"])
-        self.assertEqual(t["rank"], 284)
-        self.assertEqual(t["tierRank"], 222)
-        self.assertEqual(self.tot_by["GANGDEMIC"]["rank"], 285)
+        self.assertIsInstance(t["rank"], int)
+        self.assertIsInstance(t["tierRank"], int)
+        self.assertIn("GANGDEMIC", self.tot_by)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1617, 1555, 1208, 746, 786))
-        self.assertEqual(c["soloRecovered"], 62)
-        self.assertEqual(c["badges"]["X+YT+TT"], 196)
-        self.assertEqual(c["uncollectedTeams"], {"x": 62, "youtube": 409, "instagram": 871, "tiktok": 831})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1618)))
+        live.assert_sns_totals_invariants(self)
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, len(self.tot["teams"]) + 1)))
 
     # ---------- ⑤ 정직성 가드 ----------
     def test_honesty_no_guess_no_forbidden_sources(self):

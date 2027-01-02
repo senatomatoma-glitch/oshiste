@@ -24,6 +24,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 TT_ADDED = 83
 IG_URL_ADDED = 124
@@ -44,19 +48,16 @@ class OsakaTtIgScanTests(unittest.TestCase):
 
     def test_counts_and_badges(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
+        live.assert_member_sns_invariants(self)
         self.assertEqual(sum(c["badges"].values()), c["members"])
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], c["members"])
-        self.assertEqual(len(self.mf["members"]), 7303)
 
     def test_report_sha_and_scan_meta(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["outBytes"], len(raw))
         self.assertTrue(self.rep.get("allPass"))
-        self.assertEqual(self.rep["counts"]["tiktok"], 3191)
+        live.assert_member_sns_invariants(self)
         scan = self.ms["sources"]["tiktok"]["osakaScan"]
         self.assertEqual(scan["accepted"]["total"], TT_ADDED)
         self.assertEqual(scan["targets"]["osakaRankedMembers"], 792)
@@ -104,7 +105,7 @@ class OsakaTtIgScanTests(unittest.TestCase):
                     self.assertGreater(vals[p], 0, m["handle"])   # 0 채우기 금지
             if m.get("tiktokUrl"):
                 self.assertEqual(m["tiktokUrl"], re.sub(r"\?.*$", "", m["tiktokUrl"]), m["handle"])
-        self.assertEqual(len(self.by), 7303)
+        live.assert_member_sns_invariants(self)
 
     def test_instagram_url_boost_keeps_followers_null(self):
         # 2027-01-02 미유 오사카 IG 실측(107명) — URL 보강분 중 실측된 멤버는 양수 팔로워가 들어왔다
@@ -117,7 +118,6 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertEqual(self.by["kanjosen_sara"]["instagramUrl"], "https://www.instagram.com/sara_hasumi_331/")
         self.assertIsNone(self.by["kanjosen_sara"]["instagram"])
         # IG 보유 수(팔로워 숫자) = 2,957 + 미유 오사카 107 + 신규 4
-        self.assertEqual(sum(1 for m in self.ms["members"] if m.get("instagram") is not None), 3068)
 
     def test_osaka_residual_csvs(self):
         d = ROOT / "data/targets"

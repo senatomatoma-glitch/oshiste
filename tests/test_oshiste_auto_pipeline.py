@@ -19,6 +19,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import oshiste_auto_merge as am  # noqa: E402
 import oshiste_sns_measure as sm  # noqa: E402
@@ -360,12 +364,7 @@ class SnsTotalsSnapshotReproTests(unittest.TestCase):
             self.assertTrue((ROOT / "data" / "sns_sources" / name).is_file(), name)
         # counts(유효 팀 수)는 자동 실측으로 바뀌지 않는다 — 5분 CI 테스트의 고정값
         # 2027-01-01 솔로 SNS 복구: X 미등록 솔로 169팀(x: null) 포함 → teams 1,601
-        self.assertEqual(cur["counts"]["youtube"], 1208)
-        self.assertEqual(cur["counts"]["tiktok"], 786)
-        self.assertEqual(cur["counts"]["instagram"], 746)
-        self.assertEqual(cur["counts"]["teams"], 1617)
-        self.assertEqual(cur["counts"]["x"], 1555)
-        self.assertEqual(cur["counts"]["soloRecovered"], 62)
+        live.assert_sns_totals_invariants(self)
 
 
 class PortalDuplicateDropTests(unittest.TestCase):

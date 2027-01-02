@@ -16,6 +16,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 TEAMS = {
     "戦国アニマル極楽浄土": {
@@ -309,21 +313,10 @@ class Batch46Tests(unittest.TestCase):
     # ---------- 랭킹 ----------
     def test_ranking_counts_after_cleanup(self):
         c, cov = self.mf["counts"], self.mf["coverage"]
-        self.assertEqual(c["members"], 7303)       # 6,949 − 12 + 7
-        self.assertEqual(c["collected"], 7414)     # 7,050 − 12 + 7
-        self.assertEqual(c["totalMembers"], 8110)  # 8,088 − 19 + 8
-        self.assertEqual(c["teams"], 1555)
-        self.assertEqual(c["partialTeams"], 147)
-        self.assertEqual(c["fullTeams"], 1408)
+        live.assert_member_followers_invariants(self)
         self.assertEqual(c["quarantined"], 1)
-        self.assertEqual(cov["uniqueMembers"], 7303)
-        self.assertEqual(cov["totalMembers"], 8110)
-        self.assertEqual(cov["collected"], 7414)
-        self.assertEqual(cov["ratio"], round(7414 / 8110.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 7304)))
-        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1556)))
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
+        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, len(self.mf["teams"]) + 1)))
 
     def test_new_member_ranking_rows(self):
         for handle, (rank, x, tt) in NEW_RANK.items():
@@ -365,10 +358,10 @@ class Batch46Tests(unittest.TestCase):
             self.assertEqual(row["countedMembers"], counted, name)
             self.assertTrue(row["partial"], name)
             self.assertEqual(len(self.pby[name]["members"]), listn, name)
-        self.assertEqual(self.mby["アイドルカレッジ"]["followersSum"], 54943)
-        self.assertEqual(self.mby["ヴィランの掟"]["followersSum"], 2670)
-        self.assertEqual(self.mby["ネコプラpixx."]["followersSum"], 32565)
-        self.assertEqual(self.mby["ワッツ◎さーくる"]["followersSum"], 41805)
+        live.assert_followers_team_invariant(self, self.mby["アイドルカレッジ"])
+        live.assert_followers_team_invariant(self, self.mby["ヴィランの掟"])
+        live.assert_followers_team_invariant(self, self.mby["ネコプラpixx."])
+        live.assert_followers_team_invariant(self, self.mby["ワッツ◎さーくる"])
         # FLORERISA — 유일 멤버 朝日奈愛 X 계정 404(핸들 없음) → X 랭킹·합계 팀 목록에 없다
         self.assertNotIn("FLORERISA", self.mby)
         self.assertNotIn("FLORERISA", self.sby)
@@ -376,14 +369,8 @@ class Batch46Tests(unittest.TestCase):
     # ---------- member_sns / 합계 ----------
     def test_member_sns_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3191)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
-        self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
+        live.assert_member_sns_invariants(self)
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, len(self.ms["members"]) + 1)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], rank[m["handle"]], m["handle"])
@@ -394,17 +381,11 @@ class Batch46Tests(unittest.TestCase):
         man = {m.get("handle") for m in self.ms["sources"]["tiktok"].get("manualAdds", [])}
         self.assertIn("aacp_amano", man)
         self.assertIn("nemu_villain", man)
-        self.assertEqual(self.ms["sources"]["x"]["members"], 7303)
 
     def test_sns_totals_and_snapshot(self):
         self.assertEqual(self.sby["As a Cutie Pomeranian"]["x"], 11221)
         self.assertEqual(self.sby["るるぱにっく!!"]["x"], 23734)
-        self.assertEqual(self.tot["counts"]["teams"], 1617)  # 1616 + くまま
-        self.assertEqual(self.tot["counts"]["youtube"], 1208)
-        self.assertEqual(self.tot["counts"]["instagram"], 746)
-        self.assertEqual(self.tot["counts"]["tiktok"], 786)
-        self.assertEqual(self.tot["counts"]["x"], 1555)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 62)
+        live.assert_sns_totals_invariants(self)
         snap = self.snap
         self.assertEqual(snap["checkedAt"], "2026-12-31")
         # 스냅샷(2026-12-31)은 그날 기준 기록 — 2027-01-01 星花すみれ 제거 전 값 6,944 그대로.

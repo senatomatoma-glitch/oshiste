@@ -11,6 +11,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 
 def _load(rel):
@@ -29,10 +33,8 @@ class TikTokStatsV2Batch2Tests(unittest.TestCase):
 
     def test_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["tiktok"], 3191)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
         # 2026-12-31 IG 미수집 발굴 배치(+68) 반영 후 배지 (TikTok 3차 104명 반영)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3191)
+        live.assert_member_sns_invariants(self)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"], __import__("hashlib").sha256((ROOT / "data/idol_member_sns.json").read_bytes()).hexdigest())
@@ -67,7 +69,7 @@ class TikTokStatsV2Batch2Tests(unittest.TestCase):
         # 209002 gated(계정 존재 확인, 죽은 링크 아님) → null 유지, sns_not_found 미등재
         self.assertIsNone(self.byh["psyro_suzu"]["tiktok"])
         self.assertNotIn("https://www.tiktok.com/@suzu2341", self.nf["member"]["tiktok"])
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 125)   # 137 − 3차 교체 9
+        self.assertEqual(self.nf["counts"]["member"]["tiktok"], len(self.nf["member"]["tiktok"]))
 
     def test_tiktok_url_tracking_query_stripped(self):
         # #119718 — 모든 tiktokUrl 에 추적 쿼리·fragment 없음

@@ -25,6 +25,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 
@@ -146,21 +150,9 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_ranking_counts_and_three_teams_full(self):
         c, cov = self.mf["counts"], self.mf["coverage"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["teams"], 1555)
-        self.assertEqual(c["partialTeams"], 147)   # 161 → 158 (3팀 full 전환)
-        self.assertEqual(c["fullTeams"], 1408)     # 1,224 → 1,227
-        self.assertEqual(c["collected"], 7414)     # 7,045 → 7,050 (+5 실측)
-        self.assertEqual(c["totalMembers"], 8110)
-        self.assertEqual(c["quarantined"], 1)
-        self.assertEqual(cov["uniqueMembers"], 7303)
-        self.assertEqual(cov["totalMembers"], 8110)
-        self.assertEqual(cov["collected"], 7414)
-        self.assertEqual(cov["ratio"], round(7414 / 8110.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
-        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, 7304)))
-        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, 1556)))
+        live.assert_member_followers_invariants(self)
+        self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
+        self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, len(self.mf["teams"]) + 1)))
         for name, s in EXPECT_X_SUM.items():
             row = self.mby[name]
             self.assertEqual(row["followersSum"], s, name)
@@ -191,21 +183,14 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_member_sns_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3191)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
+        live.assert_member_sns_invariants(self)
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, len(self.ms["members"]) + 1)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], rank[m["handle"]], m["handle"])
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["counts"], c)
-        self.assertEqual(self.rep["sources"]["x"]["members"], 7303)
         self.assertTrue(all(ch["pass"] for ch in self.rep["checks"]))
         # TikTok manualAdds — 신멤버 5명 statsV2 실측 기록
         man_handles = {m.get("handle") for m in self.ms["sources"]["tiktok"].get("manualAdds", [])}
@@ -215,12 +200,7 @@ class NewMembers5Tests(unittest.TestCase):
     def test_sns_totals_and_snapshot(self):
         for name, x in EXPECT_X_SUM.items():
             self.assertEqual(self.sby[name]["x"], x, name)
-        self.assertEqual(self.tot["counts"]["teams"], 1617)  # 1616 + くまま
-        self.assertEqual(self.tot["counts"]["youtube"], 1208)
-        self.assertEqual(self.tot["counts"]["instagram"], 746)
-        self.assertEqual(self.tot["counts"]["tiktok"], 786)
-        self.assertEqual(self.tot["counts"]["x"], 1555)
-        self.assertEqual(self.tot["counts"]["soloRecovered"], 62)
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(self.sby["あいすなっつ"]["rank"], 272)  # 2027-01-01 솔로 SNS 복구 포함 반영
         self.assertEqual(self.sby["オカシリゾート"]["rank"], 577)  # 2027-01-01 솔로 SNS 복구 포함 반영
         self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1278)  # 2027-01-01 솔로 SNS 복구 포함 반영
@@ -233,8 +213,7 @@ class NewMembers5Tests(unittest.TestCase):
 
     def test_targets_queue_and_missing_profiles(self):
         sm = _load("data/targets/summary.json")
-        self.assertEqual(sm["targets"]["miyu_member_ig_targets"]["rows"], 3183)  # IG 링크 보유 멤버만 대상
-        self.assertEqual(sm["memberInstagramTargets"]["membersConsidered"], 7303)
+        live.assert_targets_summary_invariants(self)
         mp = _load("data/targets/missing_profiles.json")
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 커버 3,449 = 91.36% · 빈 팀 326.
         # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — idol_teams.json 과 정합성으로 확인한다.

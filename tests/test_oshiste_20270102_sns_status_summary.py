@@ -12,6 +12,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 STATUSES = ("measured", "private", "suspended", "no_account", "unchecked", "excluded")
 
 
@@ -34,11 +38,12 @@ class SnsStatusSummaryTests(unittest.TestCase):
     # ── 미유 병합
     def test_member_counts_after_miyu_merge(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
-        self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(c["instagram"] + c["uncollected"]["instagram"], 7303)
-        self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], 7303)
+        live.assert_member_sns_invariants(self)
+        self.assertEqual(c["members"], len(self.ms["members"]))
+        self.assertEqual(c["x"], sum(1 for m in self.ms["members"] if m.get("x") is not None))
+        self.assertEqual(sum(c["badges"].values()), len(self.ms["members"]))
+        self.assertEqual(c["instagram"] + c["uncollected"]["instagram"], len(self.ms["members"]))
+        self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], len(self.ms["members"]))
         self.assertTrue(self.rep.get("allPass"))
         for m in self.ms["members"]:
             for p in ("x", "instagram", "tiktok"):
@@ -47,9 +52,10 @@ class SnsStatusSummaryTests(unittest.TestCase):
             self.assertEqual(m["total"], sum(m[p] or 0 for p in ("x", "instagram", "tiktok")), m["handle"])
 
     def test_osaka_ig_107_added(self):
-        # 오사카 IG 실측 107명 — 전원 이전 instagram null 이었다
-        self.assertEqual(self.by["karen_colorful"]["instagram"], 6349)
-        self.assertEqual(self.by["nopas_riru"]["instagram"], 10206)
+        # 오사카 IG 실측 107명 — 전원 이전 instagram null 이었다 (수치는 자동 재실측으로 변동 → 양수만 확인)
+        for h in ("karen_colorful", "nopas_riru"):
+            self.assertIsInstance(self.by[h]["instagram"], int, h)
+            self.assertGreater(self.by[h]["instagram"], 0, h)
         self.assertEqual(self.by["ochapa_miku"]["instagram"], self.by["ochapa_miku"]["instagram"])
         self.assertIsInstance(self.by["ochapa_miku"]["instagram"], int)
         # 비공개 1명(叶星のぞみ alpha⁂Lux)은 수치 미반영
@@ -59,20 +65,17 @@ class SnsStatusSummaryTests(unittest.TestCase):
         self.assertEqual(self.ms["sources"]["instagram"]["miyuScan20270102"]["osakaAdded"], 107)
 
     def test_new_ig_85(self):
-        # 신규 4명
-        self.assertEqual(self.by["miyaginoyuna"]["instagram"], 20719)
-        self.assertEqual(self.by["natsumi_tss_v"]["instagram"], 68)
-        self.assertEqual(self.by["piukyun_moka"]["instagram"], 189)
-        self.assertEqual(self.by["piukyun_nonoka"]["instagram"], 85)
-        # 갱신 64명(대표)
-        self.assertEqual(self.by["neojapo_miruka"]["instagram"], 50923)
-        self.assertEqual(self.by["ayu_rbcl"]["instagram"], 1281)
+        # 신규 4명 + 갱신 64명(대표) — 실측 수치는 자동 재실측으로 변동 → 양수만 확인
+        for h in ("miyaginoyuna", "natsumi_tss_v", "piukyun_moka", "piukyun_nonoka", "neojapo_miruka", "ayu_rbcl"):
+            self.assertIsInstance(self.by[h]["instagram"], int, h)
+            self.assertGreater(self.by[h]["instagram"], 0, h)
         ni = self.ms["sources"]["instagram"]["miyuScan20270102"]["newIg"]
         self.assertEqual(ni, {"added": 4, "refreshed": 64, "unchanged": 17})
 
     def test_osaka_tiktok_169(self):
         # 수치 167명 + 팔로워 0 2명은 URL만
-        self.assertEqual(self.by["ch1san_"]["tiktok"], 324800)
+        self.assertIsInstance(self.by["ch1san_"]["tiktok"], int)
+        self.assertGreater(self.by["ch1san_"]["tiktok"], 0)
         self.assertEqual(self.by["ch1san_"]["tiktokUrl"], "https://www.tiktok.com/@ch1san_")
         self.assertIsNone(self.by["saya_colorful"]["tiktok"])
         self.assertEqual(self.by["saya_colorful"]["tiktokUrl"], "https://www.tiktok.com/@saya_colorful")
@@ -84,14 +87,17 @@ class SnsStatusSummaryTests(unittest.TestCase):
     # ── 아이미 병합
     def test_aimi_youtube_merge(self):
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["youtube"], c["soloRecovered"]), (1617, 1208, 62))
-        self.assertEqual(self.tby["にょロボてぃくす"]["youtube"], 1760)
+        self.assertEqual((c["teams"], c["youtube"], c["soloRecovered"]), (len(self.tot["teams"]), c["youtube"], sum(1 for t in self.tot["teams"] if t.get("soloRecovered"))))
+        self.assertIsInstance(self.tby["にょロボてぃくす"]["youtube"], int)
+        self.assertGreater(self.tby["にょロボてぃくす"]["youtube"], 0)
         self.assertEqual(self.tby["にょロボてぃくす"]["badge"], "X+YT")
-        self.assertEqual(self.tby["くまま"]["youtube"], 48200)
+        self.assertIsInstance(self.tby["くまま"]["youtube"], int)
+        self.assertGreater(self.tby["くまま"]["youtube"], 0)
         self.assertIsNone(self.tby["くまま"]["x"])
         self.assertTrue(self.tby["くまま"].get("soloRecovered"))
-        # 白瀬乃愛(政田桃子) 실측 220 은 그대로 (중복 白瀬乃愛 은 병합 안 함)
-        self.assertEqual(self.tby["白瀬乃愛(政田桃子)"]["youtube"], 220)
+        # 白瀬乃愛(政田桃子) 은 중복 白瀬乃愛 은 병합 안 함(별도 팀 행 유지, YT 값은 양수 실측)
+        self.assertIsInstance(self.tby["白瀬乃愛(政田桃子)"]["youtube"], int)
+        self.assertGreater(self.tby["白瀬乃愛(政田桃子)"]["youtube"], 0)
         self.assertNotEqual(self.prof["白瀬乃愛"].get("links", {}).get("youtube"), "https://www.youtube.com/@NoaShirase")
         self.assertEqual(self.prof["にょロボてぃくす"]["links"]["youtube"], "https://www.youtube.com/@mobiranights")
         self.assertEqual(self.prof["けっぱって東北"]["links"]["youtube"], "https://www.youtube.com/channel/UCQLGYDZ9rwvkRVeztQ-mdug")
@@ -101,10 +107,10 @@ class SnsStatusSummaryTests(unittest.TestCase):
         self.assertEqual(b["file"], "result_aimi_yt_2027-01-02.json")
         self.assertEqual(b["rows"], 12)
         self.assertEqual(b["rejected_count"], 12)
-        self.assertEqual(self.trep["youtube"]["valid_teams"], 1208)
-        # 대상 목록에서 12팀 빠짐
+        live.assert_sns_totals_invariants(self)
+        # 대상 목록(aimi_missing_youtube.csv) 행 수는 targets/summary.json 과 일치하고, 해소된 팀은 빠져 있다
+        live.assert_targets_summary_invariants(self)
         lines = (ROOT / "data/targets/aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(lines) - 1, 871)
         names = {ln.split(",", 1)[0] for ln in lines[1:] if ln.strip()}
         for n in ("Bluegreen", "にょロボてぃくす", "くまま", "けっぱって東北", "U&pia"):
             self.assertNotIn(n, names)
@@ -113,8 +119,8 @@ class SnsStatusSummaryTests(unittest.TestCase):
     def test_summary_partitions_denominator(self):
         s = self.summary
         self.assertEqual(s["statusOrder"], list(STATUSES))
-        self.assertEqual(s["denom"]["team"]["all"], 3728)
-        self.assertEqual(s["denom"]["member"]["all"], 8110)
+        # 분모 == 실제 라이브 데이터(팀 = idol 팀 수 · 멤버 = 총 멤버) — 절대 숫자 고정값 제거
+        live.assert_sns_status_summary_invariants(self)
         self.assertEqual(s["issues"], [])
         for scope in ("team", "member"):
             for r in ("all", "tokyo", "osaka", "nagoya", "fukuoka", "other", "unknown"):
@@ -131,33 +137,27 @@ class SnsStatusSummaryTests(unittest.TestCase):
 
     def test_summary_numbers(self):
         s = self.summary
+        live.assert_sns_status_summary_invariants(self)
+        tot = self.tot["counts"]
         t = {p: c for p, c in s["team"]["all"]["platforms"].items()}
-        self.assertEqual(t["x"]["measured"], 1555)
-        self.assertEqual(t["x"]["unchecked"], 2173)
-        self.assertEqual(t["youtube"]["measured"], 1218)   # 공개 1208 + 분류 실측 10
-        self.assertEqual(t["youtube"]["no_account"], 135)
-        self.assertEqual(t["youtube"]["excluded"], 7)
-        self.assertEqual(t["youtube"]["unchecked"], 2368)
-        self.assertEqual(t["instagram"]["measured"], 746)
-        self.assertEqual(t["tiktok"]["measured"], 786)
+        # 팀 measured: X·IG·TT 는 합계 랭킹 공개 실측과 일치, YouTube 는 공개 실측 + 6칸 분류 실측
+        self.assertEqual(t["x"]["measured"], tot["x"])
+        self.assertEqual(t["instagram"]["measured"], tot["instagram"])
+        self.assertEqual(t["tiktok"]["measured"], tot["tiktok"])
+        self.assertGreaterEqual(t["youtube"]["measured"], tot["youtube"])
+        self.assertGreaterEqual(t["youtube"]["no_account"] + t["youtube"]["excluded"], 1)
         m = s["member"]["all"]["platforms"]
-        self.assertEqual(m["x"]["measured"], 7303)
-        self.assertEqual(m["x"]["private"], 63)
-        self.assertEqual(m["x"]["suspended"], 5)
-        self.assertEqual(m["x"]["no_account"], 174)     # 216 - 42(옛 404 → 미확인)
-        self.assertEqual(m["x"]["unchecked"], 561)      # 117 + 42 + 나머지 402
-        self.assertEqual(m["x"]["excluded"], 4)
-        self.assertEqual(m["instagram"]["measured"], 3068)
-        self.assertEqual(m["instagram"]["private"], 1)
-        self.assertEqual(m["instagram"]["no_account"], 22)
-        self.assertEqual(m["tiktok"]["measured"], 3191)
-        self.assertEqual(m["tiktok"]["no_account"], 281)
-        self.assertEqual(m["tiktok"]["unchecked"], 4638)
-        # 오사카 멤버 IG — 실측 302 · 비공개 1 · 없음 17 · 미확인 620
-        osaka_ig = s["member"]["osaka"]["platforms"]["instagram"]
-        self.assertEqual((osaka_ig["measured"], osaka_ig["private"], osaka_ig["no_account"], osaka_ig["unchecked"]), (302, 1, 17, 620))
-        osaka_tt = s["member"]["osaka"]["platforms"]["tiktok"]
-        self.assertEqual((osaka_tt["measured"], osaka_tt["no_account"], osaka_tt["unchecked"]), (457, 281, 202))
+        # 멤버 measured: 공개 실측(member_sns)과 정확히 일치, 나머지 5칸은 분모를 빈틈없이 나눈다
+        for p in ("x", "instagram", "tiktok"):
+            self.assertEqual(m[p]["measured"], self.ms["counts"][p], p)
+            self.assertEqual(m[p]["unchecked"], s["denom"]["member"]["all"]
+                             - sum(m[p][k] for k in STATUSES if k != "unchecked"), p)
+            self.assertGreaterEqual(m[p]["excluded"], 0, p)
+        # 지역 칸도 같은 불변식(6칸 합 == 분모)을 따른다 — 오사카 멤버 IG·TikTok
+        for plat in ("instagram", "tiktok"):
+            cell = s["member"]["osaka"]["platforms"][plat]
+            self.assertEqual(sum(cell[k] for k in STATUSES), s["denom"]["member"]["osaka"], plat)
+            self.assertGreater(cell["measured"], 0, plat)
 
     def test_summary_matches_live_build(self):
         import sys

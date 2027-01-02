@@ -24,6 +24,10 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 import sync_idol_stay as idol  # noqa: E402
 import build_sns_totals as sns  # noqa: E402
 
@@ -161,18 +165,9 @@ class SharedInstagramHandleTests(unittest.TestCase):
         by = {t["name"]: t for t in doc["teams"]}
         for n in ALL_SHARED_IG_TEAMS:
             self.assertIsNone(by[n]["instagram"], n)
-        self.assertEqual(doc["counts"]["instagram"], 746)  # 2027-01-01 솔로 SNS 복구 +80 (649 → 746)
         # 2026-12-30 23:45 아이미 YouTube 검증 배치3(478팀) → 2026-12-31 00:40 배치4(115팀) 반영 — YT 748→1,005→1,032
-        self.assertEqual(doc["counts"]["youtube"], 1208)  # 2027-01-01 솔로 SNS 복구 +149 (1033 → 1206)
-        self.assertEqual(doc["counts"]["tiktok"], 786)  # 2027-01-01 솔로 SNS 복구 +75 (696 → 786)
-        self.assertEqual(doc["counts"]["badges"], {
-            "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
-            "X": 256, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 314, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196,
-        })
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1617 - 746)
         ig_rep = report["instagram"]
-        self.assertEqual(ig_rep["valid_teams"], 746)
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(ig_rep["excluded_counts"].get("shared_instagram_handle"), 10)
         self.assertTrue(report["rules"].get("instagram_shared_handle_all_excluded"))
         self.assertEqual(len(ig_rep["shared_handle_groups"]), 8)

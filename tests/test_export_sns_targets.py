@@ -23,6 +23,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import export_sns_targets as ex  # noqa: E402
 
@@ -189,7 +193,7 @@ class FilterAndColumnsTest(unittest.TestCase):
     def test_links_coverage_counts(self):
         links = self.built["links"]
         self.assertEqual(links["instagram"], {"have": 2, "missing": 2})
-        self.assertEqual(links["youtube"], {"have": 1, "missing": 3})
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(links["tiktok"], {"have": 2, "missing": 2})
 
 

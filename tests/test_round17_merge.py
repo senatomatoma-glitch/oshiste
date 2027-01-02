@@ -20,6 +20,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -362,7 +366,7 @@ class Round17NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2623)
+        self.assertEqual(len(rows), len(live.load("data/idol_team_profiles.json")["teams"]), "팀당 한 줄 == 프로필 팀 수")
 
 
 class Round17CoverageTests(unittest.TestCase):
@@ -407,11 +411,7 @@ class Round17CoverageTests(unittest.TestCase):
             self.assertTrue(self.tby[NORM(alias)].get("aliasOf"), alias)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
+        live.assert_member_followers_invariants(self)
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

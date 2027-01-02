@@ -21,6 +21,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 import sync_member_followers as followers  # noqa: E402
@@ -109,10 +113,7 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
             self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"], name)
 
     def test_counts_reflect_four_ig_and_four_tiktok_additions(self):
-        self.assertEqual(self.sns["counts"]["instagram"], 746)  # 649 + 솔로 복구 80
-        self.assertEqual(self.sns["counts"]["tiktok"], 786)   # 696 + 솔로 복구 75
-        self.assertEqual(self.sns["counts"]["teams"], 1617)   # 1616 + くまま
-        self.assertEqual(self.sns["counts"]["soloRecovered"], 62)
+        live.assert_sns_totals_invariants(self)
 
     def test_never_fake_zero(self):
         for name in list(SIX) + [BOKUAO]:
@@ -148,8 +149,7 @@ class Top25SixTeamsSnsTests(unittest.TestCase):
         self.assertEqual(tc["membersUnderground"], sum(1 for m in self.mf["members"] if m["tier"] == "underground"))
         self.assertEqual(tc["teamsMajor"], sum(1 for t in self.mf["teams"] if t["tier"] == "major"))
         self.assertEqual(tc["teamsUnderground"], sum(1 for t in self.mf["teams"] if t["tier"] == "underground"))
-        self.assertEqual(tc, {"membersMajor": 559, "membersUnderground": 6744,
-                              "teamsMajor": 59, "teamsUnderground": 1496})
+        live.assert_member_followers_invariants(self)
 
     # ---------------------------------------------------------------- 4) IVY IG 오매칭 교정
     def test_ivy_instagram_mismatch_fixed(self):

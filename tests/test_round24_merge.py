@@ -18,6 +18,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -343,7 +347,7 @@ class Round24NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2623)
+        self.assertEqual(len(rows), len(live.load("data/idol_team_profiles.json")["teams"]), "팀당 한 줄 == 프로필 팀 수")
         self.assertNotIn("twitter.com/", text)
 
 
@@ -427,25 +431,16 @@ class Round24CoverageTests(unittest.TestCase):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        live.assert_member_followers_invariants(self)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
-        self.assertEqual(self.mf["counts"]["collected"], 7414)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                                 "teamsMajor": 59, "teamsUnderground": 1496})
         self.assertEqual([m["rank"] for m in self.mf["members"]], list(range(1, len(self.mf["members"]) + 1)))
         self.assertEqual([t["rank"] for t in self.mf["teams"]], list(range(1, len(self.mf["teams"]) + 1)))
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2623)
+        live.assert_targets_summary_invariants(self)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
         for name in ("N0NAME", "ゆまっくす", "IDOL★ST∀R MINE"):
             self.assertNotIn(name, aimi_teams, name)   # YouTube 확인 팀은 수집 큐에서 빠진다
         self.assertNotIn("メルギル", aimi_teams)   # 2026-12-31 delta2 YouTube 확인(@メルギル-mlgl) → 수집 큐에서 제거
@@ -453,12 +448,10 @@ class Round24CoverageTests(unittest.TestCase):
             self.assertIn(name, aimi_teams, name)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
         self.assertIn("N0NAME", tt_teams)
         self.assertIn("姫乃もえ", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
         self.assertIn("N0NAME", ig_teams)
         self.assertIn("姫乃もえ", ig_teams)
 

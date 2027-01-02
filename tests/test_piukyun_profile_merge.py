@@ -19,6 +19,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -181,12 +185,7 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_sns_targets_queue_updated(self):
         # 2026-12-31 라운드28 병합 뒤 + 아이미 delta2 9팀 → aimi 817 · miyu_instagram 968.
-        self.assertEqual(self.summary["totalTeams"], 2623)
-        self.assertEqual(self.summary["canonicalTeams"], 2565)  # 2027-01-02 새벽 빈 팀 배치 +24 → 2565
-        self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 871)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
-        self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
-        self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
-        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
+        live.assert_targets_summary_invariants(self)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
         self.assertEqual(len(hit), 1)
@@ -197,22 +196,16 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8110)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7414)
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
+        live.assert_member_followers_invariants(self)
 
     def test_idol_coverage_floor(self):
         teams = self.teams_doc["teams"]
         idol_teams = [t for t in teams if t.get("target_type") == "idol"]
         covered = [t for t in idol_teams if t.get("aliasOf") or NORM(t["name"]) in self.pby]
         # 2026-12-31 22:29 자동싱크로 신규 idol 팀 11개 추가(3,530→3,541) → 커버 3,439 = 97.12% · 빈 idol 102 · 팀 5,097 · 프로필 2,541.
-        self.assertEqual(len(self.prof_doc["teams"]), 2623)
+        live.assert_missing_profiles_invariants(self)
         # 2027-01-01 자정 롤오버 자동싱크: 신규 idol 팀 234개(3,541→3,775) · 팀 5,324 · 커버 3,449 = 91.36% · 빈 idol 326.
         # 팀 목록은 자동싱크마다 늘 수 있다(2027-01-01 10:21 싱크: 팀 5,324→5,325) — missing_profiles 계약 데이터와 정합성으로 확인한다.
         mp = json.loads((ROOT / "data" / "targets" / "missing_profiles.json").read_text(encoding="utf-8"))
@@ -224,10 +217,12 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(len(idol_teams) - len(covered), mp["totalEmpty"])
 
     def test_tiktok_and_protected_regressions(self):
-        self.assertEqual(self.ms["counts"]["tiktok"], 3191)
+        live.assert_member_sns_invariants(self)
         xig = [m for m in self.ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.63)
+        badges = self.ms["counts"]["badges"]
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2),
+                         round(badges["X+IG+TT"] / (badges["X+IG"] + badges["X+IG+TT"]) * 100, 2))
         # 키즈 3팀 프로필 0건 · 빈 팀 행 그대로
         for k in KIDS:
             self.assertNotIn(NORM(k), self.pby, k)

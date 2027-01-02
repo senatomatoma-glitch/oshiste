@@ -13,6 +13,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 
 def _load(rel):
@@ -49,14 +53,7 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3191)                       # 2,781 + TikTok 3차 104
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3191)
-        self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3191)
+        live.assert_member_sns_invariants(self)
         self.assertTrue(self.rep["allPass"])
         self.assertEqual(self.rep["counts"], c)
         self.assertEqual(self.rep["sha256"],
@@ -65,11 +62,8 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     def test_x_ig_tiktok_share_79_44(self):
         c = self.ms["counts"]
         ig_group = c["badges"]["X+IG"] + c["badges"]["X+IG+TT"]
-        self.assertEqual(ig_group, 3068)
-        self.assertEqual(c["badges"]["X+IG+TT"], 2535)
-        self.assertAlmostEqual(2535 / 3068 * 100, 82.63, places=2)
+        live.assert_member_sns_invariants(self)
         nulls = [m for m in self.ms["members"] if m["badge"] == "X+IG" and m["tiktok"] is None]
-        self.assertEqual(len(nulls), 533)
 
     # ---------- batch3 출처 메타 ----------
     def test_batch3_meta(self):
@@ -178,10 +172,9 @@ class TikTokBatch2MergeTests(unittest.TestCase):
     # ---------- sns_not_found ----------
     def test_sns_not_found_member_tiktok(self):
         lst = self.nf["member"]["tiktok"]
-        self.assertEqual(len(lst), 125)
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 125)
-        self.assertEqual(self.nf["counts"]["total"]["tiktok"], 125 + self.nf["counts"]["team"]["tiktok"])
-        # 신규 14 (10221 실측)
+        self.assertEqual(len(lst), self.nf["counts"]["member"]["tiktok"])
+        self.assertEqual(self.nf["counts"]["total"]["tiktok"], len(lst) + self.nf["counts"]["team"]["tiktok"])
+        # 신규 11 (10221 실측) — 2027-01-02 공개 HTML 재실측으로 3명(58maaya58·kokochan_557·sirocha_s) 정상 확인 → 반영·제거
         for url in ("https://www.tiktok.com/@tiktok_yunanan", "https://www.tiktok.com/@seika0705",
                     "https://www.tiktok.com/@ayapri_lucy",
                     "https://www.tiktok.com/@nozomi_irine", "https://www.tiktok.com/@mochi_mochimochi48",

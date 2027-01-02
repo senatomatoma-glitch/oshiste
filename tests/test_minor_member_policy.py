@@ -17,6 +17,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 import sync_member_followers as followers  # noqa: E402
@@ -244,7 +248,7 @@ class MinorPolicyDataTests(unittest.TestCase):
         total_profiles = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_profiles)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_profiles)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        live.assert_member_followers_invariants(self)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
                                round(self.mf["coverage"]["collected"] / float(total_profiles), 4), places=4)
 

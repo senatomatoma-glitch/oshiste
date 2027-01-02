@@ -20,6 +20,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 NAME = "松山あおい"
 HANDLE = "aoi_15candy"
@@ -103,13 +107,7 @@ class AoiSnsRecoveryTests(unittest.TestCase):
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["teams"], 1555)
-        self.assertEqual(c["collected"], 7414)
-        self.assertEqual(c["fullTeams"], 1408)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7303)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1496)
+        live.assert_member_followers_invariants(self)
         self.assertIn("2027-01-01", self.mf["availableSnapshots"])
         snap = _load("data/follower_snapshots/2027-01-01.json")
         self.assertEqual(snap["date"], "2027-01-01")
@@ -132,19 +130,18 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(rec["instagramUrl"], "https://www.instagram.com/aoi_oix2/")
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@aoi_15candy")
         # rank 재매핑 = followers rank 순 · 빈틈없음
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, len(self.ms["members"]) + 1)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
+        live.assert_member_sns_invariants(self)
 
     def test_member_sns_report_sha(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 7303)
+        live.assert_member_sns_invariants(self)
 
     # ---------- ④ SNS 합계 랭킹 복구 ----------
     def test_sns_totals_row_recovered(self):
@@ -160,11 +157,8 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["rank"], 48)  # 2027-01-01 솔로 SNS 복구 행 포함으로 47→48
         self.assertEqual(t["tierRank"], 23)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1617, 1555, 1208, 746, 786))
-        self.assertEqual(c["soloRecovered"], 62)
-        self.assertEqual(c["badges"]["X+YT+IG+TT"], 471)
-        self.assertEqual(c["uncollectedTeams"], {"x": 62, "youtube": 409, "instagram": 871, "tiktok": 831})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1618)))
+        live.assert_sns_totals_invariants(self)
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, len(self.tot["teams"]) + 1)))
 
     def test_source_values_unchanged(self):
         """값의 출처는 기존 실측 스냅샷 그대로 — 새 숫자를 지어내지 않았다."""

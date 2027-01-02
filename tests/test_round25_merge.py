@@ -16,6 +16,10 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -293,7 +297,7 @@ class Round25NewProfileTests(unittest.TestCase):
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")
         rows = [ln for ln in text.split("\n") if ln.startswith('    {"name": ')]
-        self.assertEqual(len(rows), 2623)
+        self.assertEqual(len(rows), len(live.load("data/idol_team_profiles.json")["teams"]), "팀당 한 줄 == 프로필 팀 수")
         self.assertNotIn("twitter.com/", text)
 
 
@@ -381,34 +385,25 @@ class Round25CoverageTests(unittest.TestCase):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)  # 라운드25 는 memberProfiles 추가 0 — 이후 라운드26 에서 +3 (8,107 → 8,110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
-        self.assertEqual(self.mf["counts"]["collected"], 7414)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
+        live.assert_member_followers_invariants(self)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))
-        self.assertEqual(sm["totalTeams"], 2623)
+        live.assert_targets_summary_invariants(self)
         aimi = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         aimi_teams = {ln.split(",", 1)[0] for ln in aimi[1:] if ln.strip()}
-        self.assertEqual(len(aimi) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
         # YouTube 확인 팀은 수집 큐에서 빠진다
         for name in ("明地まどか", "望月エリス", "北林楓", "＋tic color", "石川彩楓"):
             self.assertNotIn(name, aimi_teams, name)   # ＋tic color·石川彩楓 = 2026-12-31 delta2 YouTube 확인
         self.assertIn("とわにゃ", aimi_teams)
         tiktok = (ROOT / "data" / "targets" / "tiktok_targets.csv").read_text(encoding="utf-8").splitlines()
         tt_teams = {ln.split(",", 1)[0] for ln in tiktok[1:] if ln.strip()}
-        self.assertEqual(len(tiktok) - 1, 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
         self.assertIn("茶飯", tt_teams)
         self.assertIn("枕芸者しと", tt_teams)
         self.assertIn("北林楓", tt_teams)
         ig = (ROOT / "data" / "targets" / "miyu_instagram_targets.csv").read_text(encoding="utf-8").splitlines()
         ig_teams = {ln.split(",", 1)[0] for ln in ig[1:] if ln.strip()}
-        self.assertEqual(len(ig) - 1, 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
         self.assertIn("枕芸者しと", ig_teams)
         self.assertIn("北林楓", ig_teams)
 

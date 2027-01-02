@@ -25,6 +25,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_sns_totals as bst          # noqa: E402
@@ -133,12 +137,8 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
 
     def test_counts_and_x_null_rows(self):
         c = self.doc["counts"]
-        self.assertEqual(c["teams"], 1617)
-        self.assertEqual(c["x"], 1555)
-        self.assertEqual(c["soloRecovered"], 62)
-        self.assertEqual(len(self.solo), 62)
-        self.assertEqual((c["youtube"], c["instagram"], c["tiktok"]), (1208, 746, 786))
-        self.assertEqual(c["uncollectedTeams"]["x"], 62)
+        live.assert_sns_totals_invariants(self)
+        self.assertEqual(len(self.solo), c["soloRecovered"])
         for t in self.solo:
             self.assertIsNone(t["x"], t["name"])
             self.assertNotIn("x", t["platforms"], t["name"])
@@ -149,7 +149,6 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
         for t in self.doc["teams"]:
             if not t.get("soloRecovered"):
                 self.assertIsNotNone(t["x"], t["name"])
-        self.assertEqual(sum(c["badges"].values()), 1617)
 
     def test_core_examples_and_guards(self):
         # 松山あおい 는 74a944af 에서 X 랭킹으로 편입됨 — 다른 X 미등록 솔로로 확인한다
@@ -178,7 +177,7 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
         sr = self.report["soloRecovery"]
         self.assertEqual(sr["soloProfiles"], 287)
         self.assertEqual(sr["soloMissingFromXRanking"], 110)
-        self.assertEqual(sr["recoveredTeams"], 62)
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(sr["byPlatform"], {"youtube": 57, "instagram": 8, "tiktok": 18})
         self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 24)
         self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 14)
@@ -193,7 +192,7 @@ class MissingSoloGuardTests(unittest.TestCase):
         c = rep["counts"]
         self.assertEqual(c["soloProfiles"], 287)
         self.assertEqual(c["soloWithoutXRanking"], 110)
-        self.assertEqual(c["recovered"], 62)
+        live.assert_sns_totals_invariants(self)
         self.assertEqual(c["remaining"], 48)
         self.assertEqual(c["needsMeasurement"], 29)
         self.assertEqual(c["guarded"], 15)

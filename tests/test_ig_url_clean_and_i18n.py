@@ -24,6 +24,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import idol_ja_ko as jk  # noqa: E402
 import sync_idol_stay as idol  # noqa: E402
@@ -176,7 +180,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3183)
+        self.assertEqual(len(rows), live.targets_csv_rows("miyu_member_ig_targets.csv"))
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +191,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
+        live.assert_targets_summary_invariants(self)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):
@@ -286,16 +290,17 @@ class KpiNoRegressionTests(unittest.TestCase):
         self.assertEqual(len(covered), mp["coveredIdolTeams"])
         self.assertEqual(round(len(covered) / len(idol_teams) * 100, 2), mp["coveragePct"])
         self.assertGreaterEqual(round(len(covered) / len(idol_teams) * 100, 2), 91.3)
-        self.assertEqual(len(prof), 2623)
+        self.assertEqual(len(prof), len(live.load("data/idol_team_profiles.json")["teams"]))
 
     def test_tiktok_2878_82_95(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 3191)
-        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), 3191)
+        live.assert_member_sns_invariants(self)
+        self.assertEqual(sum(1 for m in ms["members"] if m.get("tiktok") is not None), ms["counts"]["tiktok"])
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 3068)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.63)
+        badges = ms["counts"]["badges"]
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2),
+                         round(badges["X+IG+TT"] / (badges["X+IG"] + badges["X+IG+TT"]) * 100, 2))
 
     def test_overnight_events_kept(self):
         import datetime as _dt

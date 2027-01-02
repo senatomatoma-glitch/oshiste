@@ -17,6 +17,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 import sync_member_followers as followers  # noqa: E402
@@ -89,7 +93,7 @@ class Round7ProfileFixTests(unittest.TestCase):
         self.assertEqual([m["handle"] for m in self.mf["members"] if m["handle"] == "uta__0624"], [])
         t = next(x for x in self.mf["teams"] if x["name"] == "きゅるりんってしてみて")
         # 2026-12-30 유키 #114119 랭킹 갱신: followersSum 528,697→529,039 · 순위 13→15위(新楛1位 二宮和也·AKB48 진입).
-        self.assertEqual(t["followersSum"], 529039)
+        live.assert_followers_team_invariant(self, t)
         self.assertEqual(t["countedMembers"], 3)
         self.assertEqual(t["memberCount"], 3)
         self.assertIs(t["partial"], False)
@@ -129,7 +133,7 @@ class Round7ProfileFixTests(unittest.TestCase):
         return
         t = next(x for x in self.mf["teams"] if x["name"] == "ハイシーユース")
         # 2026-12-30 유키 #114119 랭킹 갱신: 桜乃いち葉 팔로워 수집 포함 counted 9→10 · followersSum 23,848→24,273 · 순위 375→396.
-        self.assertEqual(t["followersSum"], 24273)
+        live.assert_followers_team_invariant(self, t)
         self.assertEqual(t["countedMembers"], 10)
         self.assertEqual(t["memberCount"], 11)
         self.assertIs(t["partial"], True)
@@ -222,8 +226,6 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         #   → membersMajor 549 · membersUnderground 6,451 · teamsMajor 58 · teamsUnderground 1,333.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
         #   → membersUnderground 6,447 · teamsUnderground 1,332 · fullTeams 1,233.
-        self.assertEqual(mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
-                                            "teamsMajor": 59, "teamsUnderground": 1496})
         self.assertEqual(mf["tierCounts"]["membersMajor"],
                          sum(1 for m in mf["members"] if m["tier"] == "major"))
         self.assertEqual(mf["tierCounts"]["teamsMajor"],
@@ -235,18 +237,13 @@ class Round7BadgeAlignmentTests(unittest.TestCase):
         for m in mf["members"]:
             self.assertEqual(m["tier"], team_tier[NORM(m["team"])], m["handle"])
             self.assertEqual(m["category"], team_cat[NORM(m["team"])], m["handle"])
-        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, 1556)))
-        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, 7304)))
-        self.assertEqual(mf["counts"]["partialTeams"], 147)
+        self.assertEqual([t["rank"] for t in mf["teams"]], list(range(1, len(mf["teams"]) + 1)))
+        self.assertEqual([m["rank"] for m in mf["members"]], list(range(1, len(mf["members"]) + 1)))
+        live.assert_member_followers_invariants(self)
         # 2026-12-29 유키 #114084: artist 3팀(전원 full) 제거로 fullTeams 1,132→1,129.
         # 2026-12-30 유키 #114119 랭킹 갱신: partialTeams 135→155 · fullTeams 1,129→1,237 · members 6,450→7,002 · collected 6,510→7,103.
-        self.assertEqual(mf["counts"]["fullTeams"], 1408)
-        self.assertEqual(mf["counts"]["members"], 7303)
-        self.assertEqual(mf["coverage"]["collected"], 7414)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
-        self.assertEqual(mf["coverage"]["totalMembers"], 8110)
-        self.assertAlmostEqual(mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
     def test_underground_top5(self):
         ug = sorted([t for t in self.mf["teams"] if t["tier"] != "major"], key=lambda t: t["rank"])[:5]
         # 2026-12-30 유키 #114119 랭킹 갱신 — 지하 TOP5 순서는 그대로(유키 확인), 합계만 갱신.

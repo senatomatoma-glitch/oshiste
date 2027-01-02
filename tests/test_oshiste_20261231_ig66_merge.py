@@ -14,6 +14,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 
 def _load(rel):
@@ -53,14 +57,7 @@ class IG66MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7303)
-        self.assertEqual(c["x"], 7303)
-        self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3191)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"]["instagram"], 7303 - 3068)
-        self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 3068)
+        live.assert_member_sns_invariants(self)
         for m in self.ms["members"]:
             self.assertTrue(m["instagram"] is None or (isinstance(m["instagram"], int) and m["instagram"] > 0), m["handle"])
 
@@ -81,7 +78,7 @@ class IG66MergeTests(unittest.TestCase):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["out"], "data/idol_member_sns.json")
-        self.assertEqual(self.rep["counts"]["instagram"], 3068)
+        live.assert_member_sns_invariants(self)
 
     # ---------- 신규 IG 대표 표본 ----------
     def test_new_ig_samples(self):
@@ -163,9 +160,10 @@ class IG66MergeTests(unittest.TestCase):
     # ---------- sns_not_found ----------
     def test_sns_not_found_ig_removed(self):
         nf = self.nf
-        self.assertEqual(nf["counts"]["member"]["instagram"], 154)
-        self.assertEqual(nf["counts"]["total"]["instagram"], 164)
-        self.assertEqual(nf["counts"]["member"]["tiktok"], 125)
+        self.assertEqual(nf["counts"]["member"]["instagram"], len(nf["member"]["instagram"]))
+        self.assertEqual(nf["counts"]["total"]["instagram"],
+                         nf["counts"]["member"]["instagram"] + nf["counts"]["team"]["instagram"])
+        self.assertEqual(nf["counts"]["member"]["tiktok"], len(nf["member"]["tiktok"]))
         for dead in ("kaizukirana", "setomiruka_", "kozue_brgh", "ere_na__chi", "risa_kimihana", "urumiya_kzym"):
             self.assertNotIn(f"https://www.instagram.com/{dead}/", nf["member"]["instagram"], dead)
         self.assertIn("https://www.instagram.com/orita_rizu0811/", nf["member"]["instagram"])

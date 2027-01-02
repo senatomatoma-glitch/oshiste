@@ -20,6 +20,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 from idol_ja_ko import has_ja, has_ko  # noqa: E402
@@ -123,8 +127,7 @@ class BioAndArtistTests(unittest.TestCase):
         self.assertNotIn("buzzer01", {t.get("teamKey") for t in self.mf["teams"]})
         self.assertFalse(any(t["name"] == "Buzzer01&." for t in self.mf["teams"]))
         self.assertEqual(self.mf["coverage"]["excluded"].get("kpop_guard"), 36)  # 2026-12-31 보호 팀·멤버 30명 추가
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        live.assert_member_followers_invariants(self)
 
     def test_junk_4_removed_and_dj_artist(self):
         self.assertEqual(idol.ROUND15_NON_TEAM_JUNK, frozenset({"etc...", "B", "S", "y"}))

@@ -18,6 +18,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 import oshiste_rookies as rook  # noqa: E402
@@ -254,11 +258,12 @@ class KpiRegressionTests(unittest.TestCase):
 
     def test_tiktok_floor_and_kids_hold(self):
         ms = _load("data/idol_member_sns.json")
-        self.assertEqual(ms["counts"]["tiktok"], 3191)
+        live.assert_member_sns_invariants(self)
         xig = [m for m in ms["members"] if m.get("x") is not None and m.get("instagram") is not None]
         with_tt = [m for m in xig if m.get("tiktok") is not None]
-        self.assertEqual(len(xig), 3068)
-        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.63)
+        badges = ms["counts"]["badges"]
+        self.assertEqual(round(len(with_tt) / len(xig) * 100, 2),
+                         round(badges["X+IG+TT"] / (badges["X+IG"] + badges["X+IG+TT"]) * 100, 2))
         pby = {t["name"]: t for t in _load("data/idol_team_profiles.json")["teams"]}
         for kids in ("MADAMADA", "YJC妹組", "奈代るな"):
             self.assertNotIn(kids, pby, kids)

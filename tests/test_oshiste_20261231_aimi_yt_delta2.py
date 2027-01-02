@@ -10,6 +10,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 
 DELTA2 = {
     "しゆ。": ("https://www.youtube.com/@shiyumarurun", "UC9b76pk9Re-focJF7X5GtKQ", 4020),
@@ -73,14 +77,13 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertEqual(aimi["rows"], 615)
         self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_2027-01-02.json")
         self.assertEqual(yt["total_items"], 1694)  # 1682 + 2027-01-02 아이미 6칸 분류 실측 12
-        self.assertEqual(yt["valid_teams"], 1208)   # 1206 + にょロボてぃくす + くまま(솔로)
         self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 383)
-        self.assertEqual(self.totals["counts"]["youtube"], 1208)
+        live.assert_sns_totals_invariants(self)
 
     def test_targets_queue_dropped_nine(self):
         teams = {ln.split(",", 1)[0] for ln in self.aimi_targets[1:] if ln.strip()}
         # 2027-01-01 오사카 빈 프로필 50팀 보강: YouTube 링크 없는 신규 프로필 3팀(にょロボてぃくす·藤本あん·ちぇりーぱれっと) 추가 → 817→820행
-        self.assertEqual(len(self.aimi_targets) - 1, 871)  # 2027-01-02 아이미 실측 12팀 병합(883→871)
+        live.assert_targets_summary_invariants(self)
         for name in DELTA2:
             self.assertNotIn(name, teams, name)
 

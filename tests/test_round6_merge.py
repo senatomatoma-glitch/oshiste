@@ -14,6 +14,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:  # 자동 갱신 라이브 데이터 불변식 헬퍼 (테스트 전용)
+    import _live_invariants as live
+except ImportError:  # python3 -m unittest tests.xxx 로 실행할 때
+    from tests import _live_invariants as live
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_idol_stay as idol  # noqa: E402
 import sync_member_followers as followers  # noqa: E402
@@ -240,18 +244,12 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         # 2026-12-30 유키 #114119 전수 재조회 반영 → 멤버 7,002 · collected 7,103 · ratio 0.9001.
         #  → 2026-12-30 #114278/#114357: 中村みずき 졸업·二宮和也 artist 제외·サラ 보류 유지 → 멤버 7,000 · collected 7,101.
         # 2026-12-30 QA 정리: Buzzer01&.(걸즈 록밴드)·森崎舞華(싱어송라이터) artist 전환 → Buzzer01&. 멤버 4명·1팀 랭킹 제외
-        self.assertEqual(len(members), 7303)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7303)
-        self.assertEqual(self.mf["counts"]["members"], 7303)
-        self.assertEqual(self.mf["coverage"]["collected"], 7414)
-        self.assertEqual(self.mf["counts"]["collected"], 7414)
+        live.assert_member_followers_invariants(self)
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8110)
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
                                round(7414 / 8110.0, 4), places=4)
-        self.assertEqual([m["rank"] for m in members], list(range(1, 7304)))
+        self.assertEqual([m["rank"] for m in members], list(range(1, len(members) + 1)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)
         self.assertNotIn("uta__0624", handles)
@@ -260,8 +258,6 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         self.assertNotIn(("≠ME", "菅波 美玲"), names)
         self.assertNotIn(("きゅるりんってしてみて", "島村嬉唄"), names)
         self.assertNotIn(("ハイシーユース", "エンジェルリリア"), names)
-        self.assertEqual(self.mf["tierCounts"]["membersMajor"], 559)
-        self.assertEqual(self.mf["tierCounts"]["membersUnderground"], 6744)
         self.assertEqual(self.mf["tierCounts"]["membersMajor"], sum(1 for m in members if m["tier"] == "major"))
         self.assertEqual(self.mf["tierCounts"]["membersUnderground"],
                          sum(1 for m in members if m["tier"] == "underground"))
@@ -282,7 +278,7 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         #  followersSum 1,809,784(1,808,021 에서 +1,763) · counted 11/14 partial 그대로.
         #  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 ≠ME 5→4위(3위 FRUITS ZIPPER · 5위 iLiFE!).
         self.assertEqual(ne["rank"], 4)
-        self.assertEqual(ne["followersSum"], 1900447)   # 2027-01-02 X 미수집 멤버 3명 실측 반영(+91,000)
+        live.assert_followers_team_invariant(self, ne)
         self.assertEqual(ne["countedMembers"], 14)
         self.assertEqual(ne["memberCount"], 14)
         self.assertFalse(ne["partial"])

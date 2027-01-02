@@ -1,0 +1,5 @@
+# 오시스테 Python 의존성 — 테스트와 4개 워크플로가 모두 이 파일 하나를 참조한다.
+# (2027-01-01 #558 실패: 테스트에 Pillow 가 필요한데 Oshiste Sheet Sync 설치 단계에는 cryptography 만 있어 실패)
+cryptography   # scripts/sync_board.py — ics 시트 서명(RS256)
+Pillow         # scripts/sync_team_profiles.py · 이미지 검증 테스트(WebP/PNG 크기 확인)
+requests       # scripts/sync_team_profiles.py — 프로필 수집 HTTP 클라이언트

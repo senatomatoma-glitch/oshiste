@@ -435,7 +435,7 @@ class Top10DataFileTests(unittest.TestCase):
         self.assertEqual(self.doc["schema"], 1)
         self.assertEqual(self.doc["count"], 10)
         self.assertEqual(len(self.events), 10)
-        self.assertEqual([e["rank"] for e in self.events], list(range(1, 11)))
+        self.assertEqual([e["rank"] for e in self.events], list(range(1, len(self.events) + 1)))
         ids = [e["eventId"] for e in self.events]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertRegex(self.doc["today"], r"^\d{4}-\d{2}-\d{2}$")
