@@ -29,6 +29,12 @@
   python3 scripts/collect_event_posters.py                       # 기본: 우선순위 상위 600건(증분)
   python3 scripts/collect_event_posters.py --budget 0            # 전체 이벤트(증분 캐시로 이어 채움)
   python3 scripts/collect_event_posters.py --today 2027-01-02 --dry-run
+
+Sheet Sync 자동 증분 수집(2027-01-02 세나님 "포스터는 계속 넣어줘")
+  scripts/sync_idol_stay.py `main()` 이 매 동기화 때 `collect_for_sync()` 를 먼저 불러 **신규 공연**
+  포스터만 이어서 채우고, 이어서 `prune_sidecar()` 로 롤오버 이벤트를 정리한다.
+  실행당 새 페이지 요청 `SYNC_COLLECT_MAX_FETCH`(12)건 · `SYNC_COLLECT_TIME_BUDGET`(40초) 안으로 제한하며,
+  `OSHISTE_SKIP_POSTER_COLLECT=1` 이면 요청·파일 변경 없이 건너뛴다.
 """
 from __future__ import annotations
 
@@ -66,6 +72,11 @@ DEFAULT_COOLDOWN_H = 72.0
 BLOCKED_COOLDOWN_H = 720.0
 WINDOW_DAYS = 7
 DEFAULT_BUDGET = 600
+
+# Sheet Sync(sync_idol_stay.main) 자동 증분 수집 훅의 안전 상한 — 2027-01-02 세나님 "포스터는 계속 넣어줘"
+SYNC_COLLECT_MAX_FETCH = 12        # 실행당 새 페이지 요청 상한(5분마다 도는 동기화가 길어지지 않게)
+SYNC_COLLECT_TIME_BUDGET = 40.0    # 실행당 시간 예산(초)
+SYNC_COLLECT_OPT_OUT_ENV = "OSHISTE_SKIP_POSTER_COLLECT"
 
 # 티켓사 표시 이름 — 모달의 "출처: {source} 공식 포스터" 에 그대로 쓴다.
 SOURCE_BY_HOST = {
@@ -582,38 +593,127 @@ def plan_groups(targets):
     return groups
 
 
+def pending_groups(targets, state, now, cooldown_hours=None, force=False):
+    """select_targets 결과 중 이번 실행에서 확인이 필요한 묶음만 고른다.
+
+    반환: (pending OrderedDict url→[확인이 필요한 이벤트], 전체 groups 수).
+    `needs_check` 가 False 인 이벤트(ok · 쿨다운 중)는 여기서 빠진다.
+    """
+    groups = plan_groups(targets)
+    pending = OrderedDict()
+    for url, evs in groups.items():
+        need = [e for e in evs if needs_check(state.get(str(e.get("id"))), now,
+                                              cooldown_hours=cooldown_hours, force=force)]
+        if need:
+            pending[url] = need
+    return pending, len(groups)
+
+
 def collect(events, state, session, now, *, budget=DEFAULT_BUDGET, max_fetch=0,
             delay=DEFAULT_DELAY, img_delay=DEFAULT_IMG_DELAY, cooldown_hours=None,
-            force=False, on_progress=None, on_state_change=None):
-    """증분 수집 본체. state 를 제자리에서 갱신하고 요약 dict 를 돌려준다."""
+            force=False, on_progress=None, on_state_change=None, time_budget=None):
+    """증분 수집 본체. state 를 제자리에서 갱신하고 요약 dict 를 돌려준다.
+
+    max_fetch: 이번 실행 새 페이지 요청 상한(0=없음) · time_budget: 초 단위 시간 예산(None=없음).
+    어느 상한에 먼저 닿으면 `stats["stopped"]` 에 `max_fetch` / `time_budget` 을 남기고 멈춘다.
+    """
     targets = select_targets(events, now.date(), budget=budget)
-    groups = plan_groups(targets)
-    stats = {"targets": len(targets), "groups": len(groups), "fetched": 0, "skipped": 0,
-             "ok": 0, "no_poster": 0, "failed": 0, "blocked": 0}
-    processed_urls = set()
-    for url, evs in groups.items():
-        pending = [e for e in evs if needs_check(state.get(str(e.get("id"))), now,
-                                                  cooldown_hours=cooldown_hours, force=force)]
-        if not pending:
-            stats["skipped"] += 1
-            continue
+    pending_map, total_groups = pending_groups(targets, state, now,
+                                               cooldown_hours=cooldown_hours, force=force)
+    stats = {"targets": len(targets), "groups": total_groups, "fetched": 0,
+             "skipped": total_groups - len(pending_map),
+             "ok": 0, "no_poster": 0, "failed": 0, "blocked": 0, "stopped": ""}
+    t0 = time.time()
+    for url, pending in pending_map.items():
         if max_fetch and stats["fetched"] >= max_fetch:
+            stats["stopped"] = "max_fetch"
             break
-        if url in processed_urls:
-            continue
-        processed_urls.add(url)
+        if time_budget is not None and (time.time() - t0) >= time_budget:
+            stats["stopped"] = "time_budget"
+            break
         result = resolve_url(session, url, img_delay=img_delay)
         stats["fetched"] += 1
         stats[result["status"]] = stats.get(result["status"], 0) + 1
         for e in pending:
             apply_result(state, str(e.get("id")), url, result, now)
         if on_progress:
-            on_progress(stats["fetched"], len(groups), url, result)
+            on_progress(stats["fetched"], total_groups, url, result)
         if on_state_change:
             on_state_change(state)
         if delay:
             time.sleep(delay)
     return stats
+
+
+def _sidecar_count(out_path: str) -> int:
+    doc = load_json(out_path, {})
+    if not isinstance(doc, dict):
+        return 0
+    try:
+        return int(doc.get("count") or 0)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def collect_for_sync(base_dir: str, events, now: datetime.datetime = None, *,
+                     max_fetch=None, time_budget=None, delay=None, img_delay=None,
+                     session=None, env=None) -> dict:
+    """Sheet Sync(`sync_idol_stay.main`) 훅 — 신규 공연 포스터만 증분 수집한다(0크레딧).
+
+    - `OSHISTE_SKIP_POSTER_COLLECT=1` 이면 요청·파일 변경 없이 건너뛴다(단위 테스트·긴급 정지).
+    - 이번 실행에서 확인할 이벤트가 없으면 세션을 만들지 않고 파일도 건드리지 않는다
+      (state·sidecar 재쓰기 0 · generatedAt 유지).
+    - 새 페이지 요청은 `max_fetch`(기본 12)건 · `time_budget`(기본 40초) 안으로 제한한다.
+    - state 가 바뀐 경우에만 state·sidecar 를 저장한다(sidecar 는 posters 가 그대로면 다시 쓰지 않는다).
+    - 어떤 예외도 밖으로 던지지 않고 `status="error"` 로 돌려준다(메인 동기화를 깨지 않는다).
+
+    반환: {"status": "ok"|"skipped"|"noop"|"error", "reason", "changed", "pending", "groups",
+           "stats", "sidecar", "elapsed"}
+    """
+    env = os.environ if env is None else env
+    if str(env.get(SYNC_COLLECT_OPT_OUT_ENV, "") or "").strip() == "1":
+        return {"status": "skipped", "reason": "opt_out", "changed": False, "pending": 0,
+                "groups": 0, "stats": {}, "sidecar": 0, "elapsed": 0.0}
+    if max_fetch is None:
+        max_fetch = SYNC_COLLECT_MAX_FETCH
+    if time_budget is None:
+        time_budget = SYNC_COLLECT_TIME_BUDGET
+    if delay is None:
+        delay = DEFAULT_DELAY
+    if img_delay is None:
+        img_delay = DEFAULT_IMG_DELAY
+    now = now or datetime.datetime.now(JST)
+    out_path = os.path.join(base_dir, "data", "idol_event_posters.json")
+    state_path = os.path.join(base_dir, "data", "idol_event_posters_state.json")
+    state_doc = load_json(state_path, {})
+    state = state_doc.get("entries") if isinstance(state_doc, dict) and "entries" in state_doc else state_doc
+    if not isinstance(state, dict):
+        state = {}
+    events = events or []
+    try:
+        targets = select_targets(events, now.date(), budget=0)
+        pending_map, total_groups = pending_groups(targets, state, now)
+        if not pending_map:
+            return {"status": "noop", "reason": "nothing_pending", "changed": False, "pending": 0,
+                    "groups": total_groups, "stats": {"targets": len(targets), "groups": total_groups,
+                                                        "fetched": 0},
+                    "sidecar": _sidecar_count(out_path), "elapsed": 0.0}
+        if session is None:
+            session = make_session()
+        t0 = time.time()
+        stats = collect(events, state, session, now, budget=0, max_fetch=max_fetch, delay=delay,
+                        img_delay=img_delay, time_budget=time_budget)
+        elapsed = round(time.time() - t0, 2)
+        changed = (stats.get("fetched") or 0) > 0
+        if changed:
+            save_state(state_path, state, datetime.datetime.now(JST))
+            prune_sidecar(base_dir, events, datetime.datetime.now(JST))
+        return {"status": "ok", "reason": stats.get("stopped") or "done", "changed": changed,
+                "pending": sum(len(v) for v in pending_map.values()), "groups": len(pending_map),
+                "stats": stats, "sidecar": _sidecar_count(out_path), "elapsed": elapsed}
+    except Exception as exc:  # noqa: BLE001 — 외부 티켓사 오류·타임아웃이 동기화를 깨지 않는다
+        return {"status": "error", "reason": type(exc).__name__, "changed": False, "pending": 0,
+                "groups": 0, "stats": {}, "sidecar": _sidecar_count(out_path), "elapsed": 0.0}
 
 
 def main(argv=None) -> int:

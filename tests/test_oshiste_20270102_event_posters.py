@@ -7,7 +7,9 @@
 """
 import datetime
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -395,6 +397,217 @@ class SidecarFileTests(unittest.TestCase):
         html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
         self.assertNotIn("playyte-ticket-prod_event", html[:400000])
         self.assertNotIn("poster-thumb", html[:20000], "상단 HTML 에 썸네일 마크업 인라인 없음")
+
+
+class SyncHookTests(unittest.TestCase):
+    """Sheet Sync(POSTER_COLLECT 훅) — opt-out · pending 0 무요청 · 예외 격리 · 상한 전달.
+
+    전부 mock 세션/가짜 temp 디렉터리로 돌린다(실제 HTTP 0건 · 레포 파일 수정 0).
+    """
+
+    OK_E1 = {"status": "ok", "checkedAt": "2027-01-02T10:00:00+09:00", "attempts": 1,
+             "url": "https://livepocket.jp/e/x",
+             "poster": {"thumb": "https://livepocket.jp/t.webp", "full": "https://livepocket.jp/t.webp",
+                        "source": "LivePocket"}}
+
+    @staticmethod
+    def _ev(eid, url, start="2027-01-03"):
+        return {"id": eid, "start": start, "end": start, "cat": "chika", "region": "osaka",
+                "ticketUrl": url}
+
+    def _mkbase(self, td, state=None, sidecar=None):
+        data = os.path.join(td, "data")
+        os.makedirs(data, exist_ok=True)
+        state_path = os.path.join(data, "idol_event_posters_state.json")
+        out_path = os.path.join(data, "idol_event_posters.json")
+        if state is not None:
+            with open(state_path, "w", encoding="utf-8") as fh:
+                json.dump({"schema": C.SCHEMA_STATE, "updatedAt": "2027-01-02T10:00:00+09:00",
+                           "entries": state}, fh)
+        if sidecar is not None:
+            with open(out_path, "w", encoding="utf-8") as fh:
+                json.dump(sidecar, fh)
+        return state_path, out_path
+
+    @staticmethod
+    def _read(path):
+        return Path(path).read_text(encoding="utf-8")
+
+    def test_opt_out_env_skips_without_request_or_write(self):
+        with tempfile.TemporaryDirectory() as td:
+            state_path, out_path = self._mkbase(
+                td, {"e1": self.OK_E1},
+                {"schema": C.SCHEMA_OUT, "generatedAt": "old", "count": 0, "posters": {}})
+            before = (self._read(state_path), self._read(out_path))
+            events = [self._ev("new1", "https://livepocket.jp/e/new1")]
+            with mock.patch.object(C, "make_session", side_effect=AssertionError("opt-out 인데 세션 생성")), \
+                    mock.patch.object(C, "resolve_url", side_effect=AssertionError("opt-out 인데 요청")):
+                res = C.collect_for_sync(td, events, now=NOW, session=None,
+                                         env={"OSHISTE_SKIP_POSTER_COLLECT": "1"})
+            self.assertEqual(res["status"], "skipped")
+            self.assertEqual(res["reason"], "opt_out")
+            self.assertFalse(res["changed"])
+            self.assertEqual((self._read(state_path), self._read(out_path)), before, "opt-out 이면 파일 그대로")
+
+    def test_nothing_pending_makes_no_request_and_keeps_files(self):
+        """needs_check=0(ok 기존 · 쿨다운 중 실패)이면 세션도 요청도 파일 재쓰기도 없다."""
+        with tempfile.TemporaryDirectory() as td:
+            state = {
+                "e1": self.OK_E1,
+                "e2": {"status": "failed", "checkedAt": (NOW - datetime.timedelta(hours=1)).isoformat(),
+                       "url": "https://ticketdive.com/event/x", "attempts": 1},
+                "e3": {"status": "blocked", "checkedAt": (NOW - datetime.timedelta(days=2)).isoformat(),
+                       "url": "https://w.pia.jp/t/x/", "attempts": 1},
+            }
+            sidecar = C.build_sidecar(state, [{"id": "e1"}], NOW)
+            state_path, out_path = self._mkbase(td, state, sidecar)
+            before = (self._read(state_path), self._read(out_path))
+            events = [self._ev("e1", "https://livepocket.jp/e/x"),
+                      self._ev("e2", "https://ticketdive.com/event/x"),
+                      self._ev("e3", "https://w.pia.jp/t/x/")]
+            with mock.patch.object(C, "make_session", side_effect=AssertionError("대기 0인데 세션 생성")), \
+                    mock.patch.object(C, "resolve_url", side_effect=AssertionError("대기 0인데 요청")):
+                res = C.collect_for_sync(td, events, now=NOW, session=None, env={})
+            self.assertEqual(res["status"], "noop")
+            self.assertFalse(res["changed"])
+            self.assertEqual(res["pending"], 0)
+            self.assertEqual(res["stats"]["fetched"], 0)
+            self.assertEqual((self._read(state_path), self._read(out_path)), before,
+                             "변동 없으면 state updatedAt · sidecar generatedAt 유지")
+            self.assertEqual(json.loads(self._read(out_path))["generatedAt"], "2027-01-02T15:00:00+09:00")
+
+    def test_new_event_poster_filled_and_saved_once(self):
+        """신규 공연 1건만 요청해 state·sidecar 에 반영하고, 다음 실행은 대기 0으로 지나간다."""
+        with tempfile.TemporaryDirectory() as td:
+            state = {"e1": self.OK_E1}
+            sidecar = C.build_sidecar(state, [{"id": "e1"}], NOW)
+            state_path, out_path = self._mkbase(td, state, sidecar)
+            events = [self._ev("e1", "https://livepocket.jp/e/x"),
+                      self._ev("new1", "https://ticketdive.com/event/new1")]
+            calls = []
+
+            def fake_resolve(session, u, img_delay=0.0):
+                calls.append(u)
+                return {"status": "ok", "reason": "playyte-ticket-prod_event",
+                        "poster": {"thumb": "https://storage.googleapis.com/t_line.jpeg",
+                                   "full": "https://storage.googleapis.com/t.webp", "source": "TicketDive"}}
+
+            with mock.patch.object(C, "resolve_url", side_effect=fake_resolve):
+                res = C.collect_for_sync(td, events, now=NOW, session=object(), env={}, delay=0, img_delay=0)
+            self.assertEqual(res["status"], "ok")
+            self.assertTrue(res["changed"])
+            self.assertEqual(calls, ["https://ticketdive.com/event/new1"], "기존 ok 이벤트는 다시 요청하지 않는다")
+            self.assertEqual(res["pending"], 1)
+            self.assertEqual(res["stats"]["fetched"], 1)
+            self.assertEqual(res["stats"]["ok"], 1)
+            self.assertEqual(res["sidecar"], 2)
+            st = json.loads(self._read(state_path))["entries"]
+            self.assertEqual(st["new1"]["status"], "ok")
+            self.assertEqual(st["new1"]["checkedAt"], NOW.isoformat())
+            doc = json.loads(self._read(out_path))
+            self.assertEqual(doc["count"], 2)
+            self.assertIn("new1", doc["posters"])
+            self.assertEqual(doc["posters"]["new1"]["source"], "TicketDive")
+            # 두 번째 실행 — 대기 0 → 요청·재쓰기 0
+            before = (self._read(state_path), self._read(out_path))
+            with mock.patch.object(C, "make_session", side_effect=AssertionError("대기 0인데 세션 생성")), \
+                    mock.patch.object(C, "resolve_url", side_effect=AssertionError("대기 0인데 요청")):
+                res2 = C.collect_for_sync(td, events, now=NOW, session=None, env={})
+            self.assertEqual(res2["status"], "noop")
+            self.assertEqual((self._read(state_path), self._read(out_path)), before)
+
+    def test_resolve_exception_isolated_as_error_status(self):
+        """외부 티켓 사이트 예외가 밖으로 던져지지 않고 status=error 로만 돌아온다(동기화 안 깨짐)."""
+        with tempfile.TemporaryDirectory() as td:
+            sidecar = {"schema": C.SCHEMA_OUT, "generatedAt": "old", "count": 0, "posters": {}}
+            state_path, out_path = self._mkbase(td, {}, sidecar)
+            before = (self._read(state_path), self._read(out_path))
+            events = [self._ev("new1", "https://livepocket.jp/e/new1")]
+            with mock.patch.object(C, "resolve_url", side_effect=RuntimeError("ticket site exploded")):
+                res = C.collect_for_sync(td, events, now=NOW, session=object(), env={}, delay=0, img_delay=0)
+            self.assertEqual(res["status"], "error")
+            self.assertEqual(res["reason"], "RuntimeError")
+            self.assertFalse(res["changed"])
+            self.assertEqual((self._read(state_path), self._read(out_path)), before)
+
+    def test_caps_passed_to_collect_defaults_and_override(self):
+        with tempfile.TemporaryDirectory() as td:
+            self._mkbase(td, {}, {"schema": C.SCHEMA_OUT, "generatedAt": "old", "count": 0, "posters": {}})
+            events = [self._ev("n%d" % i, "https://livepocket.jp/e/n%d" % i) for i in range(3)]
+            seen = []
+
+            def fake_collect(events, state, session, now, **kw):
+                seen.append(kw)
+                return {"targets": 3, "groups": 3, "fetched": 0, "skipped": 3, "ok": 0,
+                        "no_poster": 0, "failed": 0, "blocked": 0, "stopped": ""}
+
+            with mock.patch.object(C, "collect", side_effect=fake_collect):
+                res = C.collect_for_sync(td, events, now=NOW, session=object(), env={})
+                C.collect_for_sync(td, events, now=NOW, session=object(), env={},
+                                   max_fetch=3, time_budget=5.5, delay=0.1, img_delay=0.05)
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(C.SYNC_COLLECT_MAX_FETCH, 12)
+            self.assertEqual(C.SYNC_COLLECT_TIME_BUDGET, 40.0)
+            self.assertEqual(seen[0]["max_fetch"], C.SYNC_COLLECT_MAX_FETCH)
+            self.assertEqual(seen[0]["time_budget"], C.SYNC_COLLECT_TIME_BUDGET)
+            self.assertEqual(seen[0]["budget"], 0)
+            self.assertEqual((seen[0]["delay"], seen[0]["img_delay"]),
+                             (C.DEFAULT_DELAY, C.DEFAULT_IMG_DELAY))
+            self.assertEqual((seen[1]["max_fetch"], seen[1]["time_budget"], seen[1]["delay"],
+                              seen[1]["img_delay"]), (3, 5.5, 0.1, 0.05))
+
+    def test_collect_max_fetch_and_time_budget_caps(self):
+        events = [self._ev("c%d" % i, "https://livepocket.jp/e/c%d" % i) for i in range(5)]
+        calls = []
+
+        def fake_resolve(session, u, img_delay=0.0):
+            calls.append(u)
+            return {"status": "ok", "reason": "og:image",
+                    "poster": {"thumb": "https://livepocket.jp/t.webp",
+                               "full": "https://livepocket.jp/t.webp", "source": "LivePocket"}}
+
+        with mock.patch.object(C, "resolve_url", side_effect=fake_resolve):
+            stats = C.collect(events, {}, object(), NOW, budget=0, max_fetch=2, delay=0, img_delay=0)
+        self.assertEqual(stats["fetched"], 2)
+        self.assertEqual(stats["stopped"], "max_fetch")
+        self.assertEqual(len(calls), 2)
+        # 예산 0 → 첫 요청 전에 멈춘다
+        calls.clear()
+        with mock.patch.object(C, "resolve_url", side_effect=fake_resolve):
+            stats0 = C.collect(events, {}, object(), NOW, budget=0, delay=0, img_delay=0, time_budget=0)
+        self.assertEqual(stats0["fetched"], 0)
+        self.assertEqual(stats0["stopped"], "time_budget")
+        self.assertEqual(calls, [])
+        # 시계가 호출마다 25초씩 흐르면 40초 예산에서 1건만 요청하고 멈춘다
+        ticks = {"t": 1000.0}
+
+        def fake_time():
+            ticks["t"] += 25.0
+            return ticks["t"]
+
+        calls.clear()
+        with mock.patch.object(C, "resolve_url", side_effect=fake_resolve), \
+                mock.patch.object(C.time, "time", side_effect=fake_time):
+            stats1 = C.collect(events, {}, object(), NOW, budget=0, delay=0, img_delay=0, time_budget=40.0)
+        self.assertEqual(stats1["fetched"], 1)
+        self.assertEqual(stats1["stopped"], "time_budget")
+
+    def test_sync_idol_stay_wires_collect_before_prune_in_try_guard(self):
+        """sync_idol_stay.main() 이 prune 앞에서 collect_for_sync 를 try/except 로 감싸 부른다."""
+        src = (ROOT / "scripts" / "sync_idol_stay.py").read_text(encoding="utf-8")
+        self.assertIn("OSHISTE_SKIP_POSTER_COLLECT=1", src)
+        call = "_posters.collect_for_sync(BASE, planner_doc[\"events\"], now=now)"
+        self.assertIn(call, src)
+        self.assertLess(src.index("POSTER_COLLECT status="), src.index("POSTER_PRUNE changed="))
+        self.assertIn("POSTER_COLLECT error %s", src)
+        idx = src.index("_posters.collect_for_sync(")
+        head = src[max(0, idx - 1200):idx]
+        self.assertIn("try:\n                import collect_event_posters as _posters", head)
+        self.assertIn("except Exception as exc:  # noqa: BLE001 — 포스터 수집 실패가 메인 동기화를 막지 않는다", src)
+        # 워크플로는 `git add -A` 라 포스터 사이드카·상태 파일도 함께 커밋된다(워크플로 파일은 수정하지 않음)
+        wf = (ROOT / ".github" / "workflows" / "oshiste-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("git add -A", wf)
+        self.assertIn("cron: '2-59/5 * * * *'", wf)
 
 
 if __name__ == "__main__":

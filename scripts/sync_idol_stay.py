@@ -43,6 +43,7 @@
   IDOL_H1_EVENTS=0 2027년 2~6월 확정 대형 공연(data/idol_2027_h1_events.json) 빼기
   IDOL_FESTIVALS_EVENTS=0 2026년 12월~2027년 6월 확정 페스티벌(data/idol_festivals.json) 빼기
   GOOGLE_SA_JSON  서비스 계정 키 JSON (Secret) — ics 모드에 필요
+  OSHISTE_SKIP_POSTER_COLLECT=1 포스터 증분 자동 수집(POSTER_COLLECT 훅) 끄기 — 기본 켜짐
   DRY_RUN=1       파일을 쓰지 않고 결과만 출력
 
 종료코드: 0 정상 / 2 설정·원본 실패 / 3 파일 쓰기 실패
@@ -12110,6 +12111,26 @@ def main(argv=None) -> int:
                     _ss.get("changed"), _ss.get("batches") or 0, _ss.get("issues") or 0))
             except Exception as exc:  # noqa: BLE001 — 6칸 스냅샷 실패가 메인 동기화를 막지 않는다
                 print("SNS_STATUS_SUMMARY error %s" % type(exc).__name__)
+            # 🖼 이벤트 포스터 증분 자동 수집(0크레딧) — 2027-01-02 세나님 "포스터는 계속 넣어줘".
+            #    이번 동기화의 플래너 이벤트 중 아직 포스터를 못 채운 "신규 공연"만 증분 수집기로 이어서 채운다
+            #    (기존 ok·쿨다운은 needs_check 가 건너뛰어 새 페이지 요청만 발생). 실행당 max_fetch 12건 · 40초 예산,
+            #    외부 티켓사 오류는 collect_for_sync 안에서 삼켜 상태만 돌려주므로 여기서도 한 번 더 try/except 로 막는다.
+            #    `OSHISTE_SKIP_POSTER_COLLECT=1` 이면 요청·파일 변경 없이 건너뛴다(단위 테스트·긴급 정지).
+            try:
+                import collect_event_posters as _posters
+                _pc = _posters.collect_for_sync(BASE, planner_doc["events"], now=now)
+                _pcs = _pc.get("stats") or {}
+                if _pc.get("status") in ("ok", "noop"):
+                    print("POSTER_COLLECT status=%s pending=%d fetched=%d ok=%d no_poster=%d failed=%d blocked=%d changed=%s sidecar=%d elapsed=%.1fs stopped=%s" % (
+                        _pc.get("status"), _pc.get("pending", 0), _pcs.get("fetched", 0), _pcs.get("ok", 0),
+                        _pcs.get("no_poster", 0), _pcs.get("failed", 0), _pcs.get("blocked", 0),
+                        str(bool(_pc.get("changed"))).lower(), _pc.get("sidecar", 0), _pc.get("elapsed", 0.0),
+                        _pcs.get("stopped") or _pc.get("reason") or "-"))
+                else:
+                    print("POSTER_COLLECT status=%s reason=%s changed=false" % (
+                        _pc.get("status"), _pc.get("reason") or "-"))
+            except Exception as exc:  # noqa: BLE001 — 포스터 수집 실패가 메인 동기화를 막지 않는다
+                print("POSTER_COLLECT error %s" % type(exc).__name__)
             # 🖼 이벤트 포스터 사이드카 정리(0크레딧) — 수집 캐시(state)의 ok 중 현재 플래너에 있는 이벤트만 남긴다.
             #    공연 종료·롤오버로 플래너에서 빠진 이벤트가 사이드카에 쌈이면 stale 이 늘어 테스트 가드(≤5%)가 깨진다.
             #    posters 맵이 그대로면 파일을 다시 쓰지 않는다(generatedAt 유지 · 불필요한 커밋 0).
