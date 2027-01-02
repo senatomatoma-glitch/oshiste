@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-member-sns-totals/1",
  "version": 1,
- "generatedAt": "2027-01-02T12:01:49+09:00",
+ "generatedAt": "2027-01-02T12:46:32+09:00",
  "isSample": false,
  "status": "final",
  "note": "👤 멤버 랭킹 SNS 멀티 토글([X][Instagram][TikTok])용 멤버 단위 실측값. 수집하지 못한 플랫폼은 0 이 아니라 null(미수집)이며 합계에서는 뺀다. 조인 키는 X 핸들(handle, 소문자).",
@@ -1388,6 +1388,45 @@
      "saya_colorful",
      "aqua___yuyu"
     ]
+   },
+   "retry3_20270102": {
+    "what": "접수 큐 101행 — 2026-12-31 TikTok 2차 실측에서 not_found 로 빠졌던 3개 계정을 2027-01-02 공개 HTML statsV2 로 재실측해 정상(statusCode 0) 확인·반영",
+    "at": "2027-01-02T12:46:32+09:00",
+    "measuredAt": "2027-01-02T12:44~12:46+09:00",
+    "method": "TikTok 공개 HTML __UNIVERSAL_DATA_FOR_REHYDRATION__ → webapp.user-detail statsV2.followerCount (parse_tiktok_profile · uniqueId 일치)",
+    "added": [
+     {
+      "handle": "maaya_festive",
+      "name": "仁科茉彩",
+      "team": "FES☆TIVE",
+      "tiktok": 20726,
+      "url": "https://www.tiktok.com/@58maaya58",
+      "uniqueId": "58maaya58",
+      "nickname": "しなしなにしな",
+      "statusCode": 0
+     },
+     {
+      "handle": "dusk__siro",
+      "name": "皇死楼",
+      "team": "Dusk",
+      "tiktok": 1502,
+      "url": "https://www.tiktok.com/@sirocha_s",
+      "uniqueId": "sirocha_s",
+      "nickname": "皇【Dusk】",
+      "statusCode": 0
+     },
+     {
+      "handle": "kokochan_1228",
+      "name": "鈴木恋奈",
+      "team": "SKE48",
+      "tiktok": 1167,
+      "url": "https://www.tiktok.com/@kokochan_557",
+      "uniqueId": "kokochan_557",
+      "nickname": "ここなちゃん",
+      "statusCode": 0
+     }
+    ],
+    "note": "ok + followers>0 만 숫자로 씀 · 추정치 0 · 0 채우기 0 · sns_not_found.json 에서 같은 3개 URL 제거(member.tiktok 128→125)"
    }
   }
  },
@@ -1395,16 +1434,16 @@
   "members": 7303,
   "x": 7303,
   "instagram": 3068,
-  "tiktok": 3188,
+  "tiktok": 3191,
   "badges": {
    "X": 3579,
-   "X+IG": 536,
-   "X+IG+TT": 2532,
+   "X+IG": 533,
+   "X+IG+TT": 2535,
    "X+TT": 656
   },
   "uncollected": {
    "instagram": 4235,
-   "tiktok": 4115
+   "tiktok": 4112
   }
  },
  "members": [
@@ -5263,17 +5302,17 @@
    "rank": 230,
    "x": 47037,
    "instagram": 44079,
-   "tiktok": null,
-   "total": 91116,
+   "tiktok": 20726,
+   "total": 111842,
    "platforms": [
     "x",
-    "instagram"
-   ],
-   "uncollected": [
+    "instagram",
     "tiktok"
    ],
-   "badge": "X+IG",
-   "instagramUrl": "https://www.instagram.com/58maaya58/"
+   "uncollected": [],
+   "badge": "X+IG+TT",
+   "instagramUrl": "https://www.instagram.com/58maaya58/",
+   "tiktokUrl": "https://www.tiktok.com/@58maaya58"
   },
   {
    "handle": "chinatsu_pchuu",
@@ -15261,17 +15300,17 @@
    "rank": 827,
    "x": 13798,
    "instagram": 8720,
-   "tiktok": null,
-   "total": 22518,
+   "tiktok": 1167,
+   "total": 23685,
    "platforms": [
     "x",
-    "instagram"
-   ],
-   "uncollected": [
+    "instagram",
     "tiktok"
    ],
-   "badge": "X+IG",
-   "instagramUrl": "https://www.instagram.com/kokona_1228_/"
+   "uncollected": [],
+   "badge": "X+IG+TT",
+   "instagramUrl": "https://www.instagram.com/kokona_1228_/",
+   "tiktokUrl": "https://www.tiktok.com/@kokochan_557"
   },
   {
    "handle": "hinatanao93",
@@ -80560,17 +80599,17 @@
    "rank": 4761,
    "x": 1104,
    "instagram": 1137,
-   "tiktok": null,
-   "total": 2241,
+   "tiktok": 1502,
+   "total": 3743,
    "platforms": [
     "x",
-    "instagram"
-   ],
-   "uncollected": [
+    "instagram",
     "tiktok"
    ],
-   "badge": "X+IG",
-   "instagramUrl": "https://www.instagram.com/dusk__siro/"
+   "uncollected": [],
+   "badge": "X+IG+TT",
+   "instagramUrl": "https://www.instagram.com/dusk__siro/",
+   "tiktokUrl": "https://www.tiktok.com/@sirocha_s"
   },
   {
    "handle": "haruna_stayblue",
@@ -122443,6 +122482,7 @@
   "2027-01-02 새벽 배치 — 도쿄 멤버 TikTok 3명 statsV2 실측(tiktok 2963→2966) · 도쿄 멤버 Instagram 공식 URL 158명 보강(수치 null 유지 · counts 불변).",
   "2027-01-02 새벽 배치 2c — 도쿄 멤버 X 공개 바이오 스캔(3,369명) → TikTok +55 실측(tiktok 2966→3021) · Instagram 공식 URL +38.",
   "2027-01-02 유키 X 확인분 반영: 신규 X 랭킹 92명(회신 62 · T-463 5 · T-460 28 중 중복 2명·기존 1명 제외) · 기존 蒼斗ゆりあ 1332→1333. members 7211→7303 · x 7211→7303 · instagram 2957 그대로 · tiktok 3021 그대로(신규 멤버 미실측 → null) · badges X 3687→3779 · uncollected instagram 4254→4346 · tiktok 4190→4282. rank 재매핑 = 새 X 랭킹 순.",
-  "2027-01-02 미유 6칸 상태 분류 실측 병합: 오사카 IG ok 107명(전원 신규) · 신규 IG ok 85명(신규 4 · 갱신 64 · 동일 17) · 오사카 TT ok 169명(수치 167 · 팔로워 0 2명은 tiktokUrl 만). members 7303 그대로 · x 7303 그대로 · instagram 2957→3068 · tiktok 3021→3188 · badges X 3779→3579 · X+IG 503→536 · X+TT 567→656 · X+IG+TT 2454→2532 · uncollected instagram 4346→4235 · tiktok 4282→4115. private 1(叶星のぞみ) · not_found 17+5+281 · unverified 52 → 수치 미반영(미수집/null)."
+  "2027-01-02 미유 6칸 상태 분류 실측 병합: 오사카 IG ok 107명(전원 신규) · 신규 IG ok 85명(신규 4 · 갱신 64 · 동일 17) · 오사카 TT ok 169명(수치 167 · 팔로워 0 2명은 tiktokUrl 만). members 7303 그대로 · x 7303 그대로 · instagram 2957→3068 · tiktok 3021→3188 · badges X 3779→3579 · X+IG 503→536 · X+TT 567→656 · X+IG+TT 2454→2532 · uncollected instagram 4346→4235 · tiktok 4282→4115. private 1(叶星のぞみ) · not_found 17+5+281 · unverified 52 → 수치 미반영(미수집/null).",
+  "2027-01-02 TikTok 정상 계정 3명 재반영(접수 큐 101행): 仁科茉彩 maaya_festive TT 20,726(@58maaya58) · 皇死楼 dusk__siro TT 1,502(@sirocha_s) · 鈴木恋奈 kokochan_1228 TT 1,167(@kokochan_557) — 공개 HTML statsV2 · statusCode 0 · uniqueId 일치. members 7303 그대로 · x 7303 그대로 · instagram 3068 그대로 · tiktok 3188→3191 · badges X 3579 그대로 · X+IG 536→533 · X+TT 656 그대로 · X+IG+TT 2532→2535 · uncollected tiktok 4115→4112. sns_not_found member.tiktok 128→125."
  ]
 }

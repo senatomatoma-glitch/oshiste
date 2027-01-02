@@ -56,8 +56,8 @@ class IG66MergeTests(unittest.TestCase):
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
         self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3188)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["tiktok"], 3191)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
         self.assertEqual(c["uncollected"]["instagram"], 7303 - 3068)
         self.assertEqual(sum(c["badges"].values()), 7303)
         self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 3068)
@@ -165,7 +165,7 @@ class IG66MergeTests(unittest.TestCase):
         nf = self.nf
         self.assertEqual(nf["counts"]["member"]["instagram"], 154)
         self.assertEqual(nf["counts"]["total"]["instagram"], 164)
-        self.assertEqual(nf["counts"]["member"]["tiktok"], 128)
+        self.assertEqual(nf["counts"]["member"]["tiktok"], 125)
         for dead in ("kaizukirana", "setomiruka_", "kozue_brgh", "ere_na__chi", "risa_kimihana", "urumiya_kzym"):
             self.assertNotIn(f"https://www.instagram.com/{dead}/", nf["member"]["instagram"], dead)
         self.assertIn("https://www.instagram.com/orita_rizu0811/", nf["member"]["instagram"])

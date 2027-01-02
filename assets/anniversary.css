@@ -456,6 +456,17 @@ html[data-lang="ja"] .month-tab, html[data-lang="ja"] .btn-add, html[data-lang="
   white-space: nowrap;
 }
 .link-src:hover, .link-src:focus-visible { text-decoration: underline; }
+.link-perf {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mint-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.link-perf:hover, .link-perf:focus-visible { text-decoration: underline; }
 
 /* ---------- 로딩·오류 ---------- */
 .loading { margin: 16px 0; padding: 18px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -519,4 +530,18 @@ html[data-lang="ja"] .month-tab, html[data-lang="ja"] .btn-add, html[data-lang="
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* 2027-01-02 T-380 — 모바일 390×844 44px 터치 영역 보완(실측: month-tab 34 · btn-add/gb 40 · link-src/link-perf 17 · btn-mini 32 · hero-board 36 · btn-prompt 42 · lang-btn 38). 데스크톱 규칙은 그대로. */
+@media (max-width: 899.98px) {
+  .hero-meta > .hero-board, .hero-meta .hero-board { min-height: 44px; height: 44px; }
+  .month-tab { min-height: 44px; }
+  .btn-add, .btn-gb, .btn-mini { min-height: 44px; }
+  .btn-prompt.secondary { min-height: 44px; }
+  .link-src, .link-perf { min-height: 44px; min-width: 44px; padding: 0 2px; justify-content: center; }
+  .up-actions, .mine-actions { gap: 8px; }
+  .hero-right .home-btn { min-width: 44px; min-height: 44px; }
+  .lang-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .hero-brand.hero-home-link { min-height: 44px; align-items: center; }
+  .footer-legal a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 }

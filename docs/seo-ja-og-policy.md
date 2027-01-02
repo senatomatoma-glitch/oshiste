@@ -50,10 +50,29 @@
   → **일본어 공유는 기존대로 `-ja.html` 진입 링크**(`ranking-ja.html?tab=…` 등)를 쓴다.
   언어별 서버 분기는 Cloudflare 전환(IP/언어 헤더) 같은 별도 기반이 필요하다(미도입).
 - `?tab=sns` 의 「SNS 합계」 전용 미리보기 문구는 정적 쿼리 분기가 불가능해
-  전용 정적 진입 페이지(`ranking-sns-ja.html` 류)가 필요하다 — 이번 턴 범위 밖(후속 후보).
+  전용 정적 진입 페이지가 필요하다 — **2027-01-02 P2(4) 로 구축**: `ranking-sns.html`(KO) ·
+  `ranking-sns-ja.html`(JA) 이 그 역할을 맡는다(아래 5절).
 
 ## 4. 검증
 
 - `tests/test_oshiste_qa_partd_p2_20261231.cjs` (Node) — 7장 스텁 canonical→KO · hreflang 없음 ·
   sitemap `-ja` 0건 · 루트 OG 정적 KO + JS ja 분기 · 줄바꿈 공통 CSS 규칙.
 - `tests/test_oshiste_seo_canonical_sync.py` (Python) — T-395 정책 기존 그대로.
+
+## 5. `?tab=sns` 전용 정적 OG 진입 페이지 — `ranking-sns.html` · `ranking-sns-ja.html` (2027-01-02 · P2(4))
+
+유키 QA 파트 D P2(4) 「`?tab=sns` 공유 미리보기가 일반 랭킹 문구」 대응. 정적 GitHub Pages 는
+쿼리(`?tab=sns`)로 서버 OG 를 바꿀 수 없으므로, SNS 합계 전용 OG 메타를 가진 정적 진입 페이지 2장을 둔다.
+
+| 페이지 | 언어 | og:title | OG 이미지 | 이동 |
+| --- | --- | --- | --- | --- |
+| `ranking-sns.html` | ko | 오시스테 · 📊 그룹 SNS 합계 랭킹 (X·YouTube·Instagram·TikTok) | `assets/og-image.png` | `ranking.html?tab=sns` |
+| `ranking-sns-ja.html` | ja | 推しステ · 📊 グループSNS合計ランキング（X・YouTube・Instagram・TikTok） | `assets/og-image-ja.png` | `ranking.html?tab=sns&lang=ja` |
+
+- 두 페이지 모두 T-395 스텁 정책을 따른다: `canonical` → 도착(한국어) 페이지 `https://oshiste.com/ranking.html`,
+  `og:url` → 자기 URL, `hreflang` 없음, `sitemap.xml` 미등재, `robots.txt` Allow(X 카드용), `noindex` 없음.
+- 본문은 h1 1개 + 안내 1~2문단 + `window.location.replace(...)` 뿐인 JS 리다이렉트 스텁이며,
+  들어온 쿼리(예: `sns=all` 등)는 보존하고 `tab=sns`(+ JA 는 `lang=ja`)를 붙여 보낸다.
+- `?tab=sns` 는 2026-12-30 통합 이후 `ranking.html` 의 그룹 랭킹(`teams`) 탭을 여는 호환 값이다.
+- 앞으로 SNS 합계(그룹 랭킹) 화면을 X 에 공유할 때는 일반 `ranking.html` 대신 이 두 진입 URL 을 쓴다.
+- 회귀 테스트: `tests/test_oshiste_20270102_ranking_sns_og.cjs`.

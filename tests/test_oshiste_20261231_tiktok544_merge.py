@@ -55,11 +55,11 @@ class TikTok544MergeTests(unittest.TestCase):
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
         self.assertEqual(c["instagram"], 3068)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2957)
-        self.assertEqual(c["tiktok"], 3188)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명(+104)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3188)
+        self.assertEqual(c["tiktok"], 3191)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명(+104)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3191)
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3188)
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3191)
         # 모든 tiktok 값은 정수 > 0 또는 null (0 금지)
         for m in self.ms["members"]:
             self.assertTrue(m["tiktok"] is None or (isinstance(m["tiktok"], int) and m["tiktok"] > 0), m["handle"])
@@ -68,10 +68,10 @@ class TikTok544MergeTests(unittest.TestCase):
         # X+IG 멤버(=X·IG 둘 다 실측) 중 TikTok 까지 값이 있는 비율 — 53.1% → 65.7% → 70.1% → 70.6% → 79.44% → 82.98% (TikTok 3차 104명 반영)
         ig_group = self.ms["counts"]["badges"]["X+IG"] + self.ms["counts"]["badges"]["X+IG+TT"]
         self.assertEqual(ig_group, 3068)
-        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2532)
-        self.assertAlmostEqual(2532 / 3067, 0.8256, places=3)
+        self.assertEqual(self.ms["counts"]["badges"]["X+IG+TT"], 2535)
+        self.assertAlmostEqual(2535 / 3067, 0.8265, places=3)
         nulls = [a for a in self.ms["members"] if a["badge"] == "X+IG" and a["tiktok"] is None]
-        self.assertEqual(len(nulls), 536)
+        self.assertEqual(len(nulls), 533)
 
     # ---------- 지정 검증 3건 ----------
     def test_miyama_ryo_exact_11949(self):
@@ -139,7 +139,7 @@ class TikTok544MergeTests(unittest.TestCase):
         g = self.byh["psyro_suzu"]   # 鳴音すず (PSYRO) @suzu2341
         self.assertIsNone(g["tiktok"])
         c = self.ms["counts"]
-        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3188)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3191)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
         self.assertEqual(self.ms["sources"]["tiktok"]["batch1"]["nullFollowers"], 161)
         b2 = self.ms["sources"]["tiktok"]["batch2"]
         self.assertEqual(b2["targets"], {"null": 161, "round": 71, "total": 232})
@@ -179,7 +179,7 @@ class TikTok544MergeTests(unittest.TestCase):
             u = m.get("tiktokUrl")
             if u:
                 self.assertNotIn(_norm(u), dead, f"{m['handle']} {u}")
-        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 128)   # 96 + batch2 32 + 2차 신규 14 − 2차 교체 5 − 3차 교체 9
+        self.assertEqual(self.nf["counts"]["member"]["tiktok"], 125)   # 96 + batch2 32 + 2차 신규 14 − 2차 교체 5 − 3차 교체 9
         # 교체된 죽은 URL 은 프로필에서 사라지고 목록에서도 빠졌다
         for u in ("https://www.tiktok.com/@itomomo_ka1206", "https://www.tiktok.com/@y_karen1116", "https://www.tiktok.com/@kkk_0201"):
             self.assertNotIn(u, self.nf["member"]["tiktok"])
@@ -190,8 +190,8 @@ class TikTok544MergeTests(unittest.TestCase):
     def test_profiles_and_teams_tiktok_counts(self):
         pc = sum(1 for t in self.prof["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         tc = sum(1 for t in self.teams_doc["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
-        self.assertEqual(pc, 3125)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행 = 3,133 (교체 9 는 자리 그대로)
-        self.assertGreaterEqual(tc, 3125)   # 3,037 + 94 신규 빈칸 + 2 중복 표기 행 = 3,133 (sync 가 다시 만들 때마다 팀 행이 변동 — 3,133±α)
+        self.assertEqual(pc, 3128)   # 3,037 + 95 신규 빈칸 + 1 중복 표기 행 = 3,133 (교체 9 는 자리 그대로)
+        self.assertGreaterEqual(tc, 3128)   # 3,037 + 94 신규 빈칸 + 2 중복 표기 행 = 3,133 (sync 가 다시 만들 때마다 팀 행이 변동 — 3,133±α)
         # 프로필 URL 이 죽은 흔적(@yuna_hkt48)이나 보호 팀에 새 tiktokUrl 0
         for t in self.prof["teams"]:
             for m in t.get("memberProfiles") or []:

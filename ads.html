@@ -162,6 +162,15 @@
     .foot a { color: var(--accent-strong); font-weight: 700; text-decoration: none; }
     .updated { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: right; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+    /* 2027-01-02 T-380 — 모바일 390×844 44px 터치 영역 보완(실측: nav-btn 36 · foot a 12 · lang-btn 28). 데스크톱 규칙은 그대로. */
+    @media (max-width: 899.98px) {
+      .nav > .nav-btn, .nav .nav-btn { min-height: 44px; height: 44px; }
+      .lang-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .hero-right .home-btn { min-width: 44px; min-height: 44px; }
+      .hero-brand.hero-home-link { min-height: 44px; align-items: center; }
+      .foot a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+    }
   </style>
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
   <!-- OSHISTE_STATIC_JSONLD_START:ads -->

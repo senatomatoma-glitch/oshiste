@@ -54,3 +54,19 @@
 - 생성 페이지(`idol-stay.html`) `<style>` 은 템플릿(`config/idol_stay_template.html`)과 바이트 동일하게 맞춘다(자동싱크가 템플릿으로 다시 그린다).
 
 회귀 테스트: `tests/test_oshiste_20270101_venue_grid_hotfix.py` (정적 CSS 규칙 + Playwright 실브라우저 390/320 · KO/JA 전 카드 `width ≥ 100px · height ≤ 60px`, Playwright 없는 CI 는 skip).
+
+## 6. 2027-01-02 T-380 잔여 — 5개 페이지 44px 터치 보완 실측 (390×844 · KO/JA)
+
+유키 QA `T-374` P1 「5개 페이지(venues·anniversary·board·ads·shop) 44px 미만 터치 타깃」을 Chromium 390×844 로 다시 실측하고, 공통 CSS 를 덮지 않는 **페이지별 모바일(≤899.98px) 보완 규칙**을 각 CSS 끝에 넣었다(데스크톱 규칙 그대로).
+
+| 페이지 | 실측 전(<44px) | 보완 후 | 주요 보완 |
+| --- | ---: | ---: | --- |
+| `venues.html` | 143 | **0** | `.venue-link` 38→44 · `.chip` 32→44 · `.hero-meta .hero-board` 36→44 · `.btn-prompt.secondary` 42→44 · `.home-btn` 40→44 · `.lang-btn` 38→44 · `.hero-brand.hero-home-link` 38→44 · `.footer-legal a` 18→44 · `.stay-airbnb` 신규(44) |
+| `anniversary.html` | 71 | **0** | `.month-tab` 34→44 · `.btn-add`/`.btn-gb` 40→44 · `.btn-mini` 32→44 · `.link-src`/`.link-perf` 17→44 · 나머지 공통 항목 동일 |
+| `board.html` | 49 | **0** | `.chip` 32→44 · `.link-chip` 34→44 · `.tab-btn` 41→44 · `.search-clear` 34→44 · 공통 항목 동일 |
+| `ads.html` | 30 | **0** | `.nav > .nav-btn` 36→44 · `.lang-btn` 28→44 · `.foot a` 12→44 · `.home-btn` 40→44 |
+| `shop.html` | 30 | **0** | `ads.html` 과 동일 |
+
+- 측정: Playwright Chromium 390×844 · `?lang=ko`/`?lang=ja` · 보이는 `a[href]·button·input·select·textarea·[role=button]·[role=tab]·summary` 전수, 가로 넘침 `scrollWidth 390 == innerWidth 390` 전 페이지 0.
+- 상단 네비 통일은 코드 검증(`tests/test_oshiste_nav_order.py` — 22개 페이지 탭 순서·`data-ko`/`data-ja` 쌍·3×2 모바일 그리드)이 통과한다.
+- 회귀 테스트: `tests/test_oshiste_20270102_t380_touch44.py`.

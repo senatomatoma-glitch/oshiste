@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2789B">
+  <title>오시스테 · 📊 그룹 SNS 합계 랭킹 (X·YouTube·Instagram·TikTok)</title>
+  <meta name="description" content="X·YouTube·Instagram·TikTok 팔로워를 합산한 그룹 SNS 합계 순위. 플랫폼을 골라 더해 비교하고 4대 SNS 보유 현황까지 한눈에 보는 오시스테 랭킹.">
+  <link rel="canonical" href="https://oshiste.com/ranking.html">
+  <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oshiste.com/ranking-sns.html">
+  <meta property="og:title" content="오시스테 · 📊 그룹 SNS 합계 랭킹 (X·YouTube·Instagram·TikTok)">
+  <meta property="og:description" content="X·YouTube·Instagram·TikTok 팔로워를 합산한 그룹 SNS 합계 순위. 플랫폼을 골라 더해 비교하고 4대 SNS 보유 현황까지 한눈에 보는 오시스테 랭킹.">
+  <meta property="og:image" content="https://oshiste.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
+  <meta property="og:site_name" content="오시스테 (推しステ)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="오시스테 · 📊 그룹 SNS 합계 랭킹 (X·YouTube·Instagram·TikTok)">
+  <meta name="twitter:description" content="X·YouTube·Instagram·TikTok 팔로워를 합산한 그룹 SNS 합계 순위. 플랫폼을 골라 더해 비교하고 4대 SNS 보유 현황까지 한눈에 보는 오시스테 랭킹.">
+  <meta name="twitter:image" content="https://oshiste.com/assets/og-image.png">
+  <meta name="twitter:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://oshiste.com/ranking-sns.html#webpage","url":"https://oshiste.com/ranking-sns.html","name":"오시스테 · 📊 그룹 SNS 합계 랭킹 (X·YouTube·Instagram·TikTok)","description":"X·YouTube·Instagram·TikTok 팔로워를 합산한 그룹 SNS 합계 순위. 플랫폼을 골라 더해 비교하고 4대 SNS 보유 현황까지 한눈에 보는 오시스테 랭킹.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"}}</script>
+  <link rel="stylesheet" href="assets/landing.css?v=20261230a">
+  <script src="assets/lang-detect.js?v=20261226"></script>
+  <script>
+    (function () {
+      // ?tab=sns 공유 전용 정적 진입 페이지 — 그룹 랭킹(통합 teams 탭)의 SNS 합계 화면으로 즉시 이동한다.
+      try {
+        var query = (window.location.search || "").replace(/^\?/, "").split("&");
+        var rest = [];
+        var hasTab = false;
+        for (var i = 0; i < query.length; i++) {
+          if (!query[i]) continue;
+          if (query[i] === "tab" || query[i].indexOf("tab=") === 0) { hasTab = true; continue; }
+          rest.push(query[i]);
+        }
+        rest.push("tab=sns");
+        if (window.location.hash) rest[rest.length - 1] += window.location.hash;
+        window.location.replace("ranking.html?" + rest.join("&"));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>오시스테 · 📊 그룹 SNS 합계 랭킹</h1>
+      <p>X·YouTube·Instagram·TikTok 팔로워를 합산한 그룹 SNS 합계 순위. 플랫폼을 골라 더해 비교하고 4대 SNS 보유 현황까지 한눈에 확인하세요.</p>
+      <p><a href="ranking.html?tab=sns">그룹 SNS 합계 랭킹 보기 →</a></p>
+      <p>자동으로 이동하지 않으면 위 링크를 눌러 주세요.</p>
+    </section>
+  </main>
+</body>
+</html>

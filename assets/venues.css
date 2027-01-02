@@ -360,6 +360,28 @@ html[data-lang="ja"] .venue-link, html[data-lang="ja"] .retry-btn {
   overflow-wrap: anywhere;
 }
 .stay-box .stay-lbl { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
+.stay-box .stay-text { display: block; }
+/* 2027-01-02 T-380 — 회장 카드 주변 Airbnb 숙소 검색 링크(기존 nearbySearchUrl 지역 쿼리) */
+.stay-airbnb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--mint-strong);
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--mint-strong);
+  font-size: 12.3px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(36, 94, 76, 0.08);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.stay-airbnb:hover, .stay-airbnb:focus-visible { transform: translateY(-1px); background: #DDF5EC; border-color: var(--mint-strong); outline: none; }
+.stay-airbnb:active { transform: scale(0.97); }
 
 .venue-links { display: flex; flex-wrap: wrap; gap: 7px; }
 .venue-link {
@@ -441,4 +463,16 @@ html[data-lang="ja"] .venue-link, html[data-lang="ja"] .retry-btn {
 @media (max-width: 599.98px) {
   .venue-links { gap: 6px; }
   .venue-link { flex: 1 1 auto; padding: 0 10px; font-size: 11.8px; min-width: 0; }
+}
+
+/* 2027-01-02 T-380 — 모바일 390×844 44px 터치 영역 보완(실측: venue-link 38 · chip 32 · hero-board 36 · btn-prompt 42 · home-btn 40 · lang-btn 38 · footer-legal 18). 데스크톱 규칙은 그대로. */
+@media (max-width: 899.98px) {
+  .hero-meta > .hero-board, .hero-meta .hero-board { min-height: 44px; height: 44px; }
+  .chip { min-height: 44px; }
+  .venue-link, .venue-link.map { min-height: 44px; }
+  .btn-prompt.secondary { min-height: 44px; }
+  .hero-right .home-btn { min-width: 44px; min-height: 44px; }
+  .lang-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .hero-brand.hero-home-link { min-height: 44px; align-items: center; }
+  .footer-legal a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 }

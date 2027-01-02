@@ -44,9 +44,9 @@ class OsakaTtIgScanTests(unittest.TestCase):
 
     def test_counts_and_badges(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3188))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
         self.assertEqual(sum(c["badges"].values()), c["members"])
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], c["members"])
         self.assertEqual(len(self.mf["members"]), 7303)
@@ -56,7 +56,7 @@ class OsakaTtIgScanTests(unittest.TestCase):
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["outBytes"], len(raw))
         self.assertTrue(self.rep.get("allPass"))
-        self.assertEqual(self.rep["counts"]["tiktok"], 3188)
+        self.assertEqual(self.rep["counts"]["tiktok"], 3191)
         scan = self.ms["sources"]["tiktok"]["osakaScan"]
         self.assertEqual(scan["accepted"]["total"], TT_ADDED)
         self.assertEqual(scan["targets"]["osakaRankedMembers"], 792)

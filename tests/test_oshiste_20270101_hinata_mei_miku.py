@@ -163,9 +163,9 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@ochapa_miku")
         self.assertEqual(rec["rank"], self.mf_member[MIKU_HANDLE]["rank"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3188))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
@@ -176,7 +176,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
         self.assertEqual(self.ms_rep["counts"]["members"], 7303)
-        self.assertEqual(self.ms_rep["counts"]["tiktok"], 3188)
+        self.assertEqual(self.ms_rep["counts"]["tiktok"], 3191)
         self.assertEqual(self.ms["sources"]["x"]["members"], 7303)
         self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 09:27 JST")  # 유키 X 62명 확인 시각
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]

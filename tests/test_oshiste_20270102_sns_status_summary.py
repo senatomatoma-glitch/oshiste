@@ -34,8 +34,8 @@ class SnsStatusSummaryTests(unittest.TestCase):
     # ── 미유 병합
     def test_member_counts_after_miyu_merge(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3188))
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
         self.assertEqual(sum(c["badges"].values()), 7303)
         self.assertEqual(c["instagram"] + c["uncollected"]["instagram"], 7303)
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], 7303)
@@ -113,7 +113,7 @@ class SnsStatusSummaryTests(unittest.TestCase):
     def test_summary_partitions_denominator(self):
         s = self.summary
         self.assertEqual(s["statusOrder"], list(STATUSES))
-        self.assertEqual(s["denom"]["team"]["all"], 3730)
+        self.assertEqual(s["denom"]["team"]["all"], 3728)
         self.assertEqual(s["denom"]["member"]["all"], 8110)
         self.assertEqual(s["issues"], [])
         for scope in ("team", "member"):
@@ -133,11 +133,11 @@ class SnsStatusSummaryTests(unittest.TestCase):
         s = self.summary
         t = {p: c for p, c in s["team"]["all"]["platforms"].items()}
         self.assertEqual(t["x"]["measured"], 1555)
-        self.assertEqual(t["x"]["unchecked"], 2175)
+        self.assertEqual(t["x"]["unchecked"], 2173)
         self.assertEqual(t["youtube"]["measured"], 1218)   # 공개 1208 + 분류 실측 10
         self.assertEqual(t["youtube"]["no_account"], 135)
         self.assertEqual(t["youtube"]["excluded"], 7)
-        self.assertEqual(t["youtube"]["unchecked"], 2370)
+        self.assertEqual(t["youtube"]["unchecked"], 2368)
         self.assertEqual(t["instagram"]["measured"], 746)
         self.assertEqual(t["tiktok"]["measured"], 786)
         m = s["member"]["all"]["platforms"]
@@ -150,9 +150,9 @@ class SnsStatusSummaryTests(unittest.TestCase):
         self.assertEqual(m["instagram"]["measured"], 3068)
         self.assertEqual(m["instagram"]["private"], 1)
         self.assertEqual(m["instagram"]["no_account"], 22)
-        self.assertEqual(m["tiktok"]["measured"], 3188)
+        self.assertEqual(m["tiktok"]["measured"], 3191)
         self.assertEqual(m["tiktok"]["no_account"], 281)
-        self.assertEqual(m["tiktok"]["unchecked"], 4641)
+        self.assertEqual(m["tiktok"]["unchecked"], 4638)
         # 오사카 멤버 IG — 실측 302 · 비공개 1 · 없음 17 · 미확인 620
         osaka_ig = s["member"]["osaka"]["platforms"]["instagram"]
         self.assertEqual((osaka_ig["measured"], osaka_ig["private"], osaka_ig["no_account"], osaka_ig["unchecked"]), (302, 1, 17, 620))

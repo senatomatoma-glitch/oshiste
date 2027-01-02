@@ -194,10 +194,10 @@ class NewMembers5Tests(unittest.TestCase):
         self.assertEqual(c["members"], 7303)
         self.assertEqual(c["x"], 7303)
         self.assertEqual(c["instagram"], 3068)
-        self.assertEqual(c["tiktok"], 3188)
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 536, "X+IG+TT": 2532, "X+TT": 656})
+        self.assertEqual(c["tiktok"], 3191)
+        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
         self.assertEqual(sum(c["badges"].values()), 7303)
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4115})
+        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
         self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         rank = {m["handle"]: m["rank"] for m in self.mf["members"]}
         for m in self.ms["members"]:

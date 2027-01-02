@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-not-found/1",
  "version": 1,
- "generatedAt": "2026-12-31T15:40:00+09:00",
+ "generatedAt": "2027-01-02T12:46:32+09:00",
  "note": "🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록. 수집 결과에서 status=not_found 로 확정된 URL만 담는다 (ok · pending · failed · private · 계정 존재가 확인된 gated 는 넣지 않는다 · 오기 교정으로 살아난 URL 제외). team-card.js 가 팀 모달을 열 때 lazy fetch 해서 team=팀 공식 아이콘 버튼, member=멤버 카드 개인 아이콘을 같은 URL 이면 숨긴다.",
  "matchRule": "team-card.js snsUrlKey — 소문자 · scheme/www/쿼리/끝 슬래시 제거 후 비교",
  "platforms": [
@@ -124,6 +124,33 @@
       "https://www.tiktok.com/@yuina_hns"
      ]
     }
+   },
+   "retry3_20270102": {
+    "what": "접수 큐 101행 — TikTok 공개 HTML statsV2 재실측(2027-01-02 12:44~12:46 JST)에서 statusCode 0 정상 확인된 3건을 not_found 목록에서 제거",
+    "at": "2027-01-02T12:46:32+09:00",
+    "removed": [
+     "https://www.tiktok.com/@58maaya58",
+     "https://www.tiktok.com/@sirocha_s",
+     "https://www.tiktok.com/@kokochan_557"
+    ],
+    "removedDetail": [
+     {
+      "url": "https://www.tiktok.com/@58maaya58",
+      "name": "仁科茉彩",
+      "followers": 20726
+     },
+     {
+      "url": "https://www.tiktok.com/@sirocha_s",
+      "name": "皇死楼",
+      "followers": 1502
+     },
+     {
+      "url": "https://www.tiktok.com/@kokochan_557",
+      "name": "鈴木恋奈",
+      "followers": 1167
+     }
+    ],
+    "note": "member.tiktok 128→125 · total.tiktok 162→159 · 나머지 목록은 그대로(다른 URL 중복 0 · 팀 목록 무변경)"
    }
   },
   "team.instagram": {
@@ -151,7 +178,7 @@
  "counts": {
   "member": {
    "instagram": 154,
-   "tiktok": 128
+   "tiktok": 125
   },
   "team": {
    "instagram": 10,
@@ -159,7 +186,7 @@
   },
   "total": {
    "instagram": 164,
-   "tiktok": 162
+   "tiktok": 159
   }
  },
  "member": {
@@ -321,7 +348,6 @@
   ],
   "tiktok": [
    "https://www.tiktok.com/@0172418_",
-   "https://www.tiktok.com/@58maaya58",
    "https://www.tiktok.com/@_onakasuita_39",
    "https://www.tiktok.com/@_riri_0512",
    "https://www.tiktok.com/@_yuikachamu_",
@@ -367,7 +393,6 @@
    "https://www.tiktok.com/@kohane_irink",
    "https://www.tiktok.com/@kohasudesu",
    "https://www.tiktok.com/@kokoa_hns",
-   "https://www.tiktok.com/@kokochan_557",
    "https://www.tiktok.com/@kotsubaki_neneka",
    "https://www.tiktok.com/@koyu_heroines",
    "https://www.tiktok.com/@lav.iz7",
@@ -419,7 +444,6 @@
    "https://www.tiktok.com/@senachannn1",
    "https://www.tiktok.com/@sesi_gmail.com",
    "https://www.tiktok.com/@shinguil_sinoi",
-   "https://www.tiktok.com/@sirocha_s",
    "https://www.tiktok.com/@somo2_kotoko",
    "https://www.tiktok.com/@spring__chan",
    "https://www.tiktok.com/@stn_koyu",

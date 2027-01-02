@@ -11747,6 +11747,14 @@ def main(argv=None) -> int:
         top_doc = build_top10_doc(planner_doc["events"], today, now=now,
                                   exclude_keys=promo_excluded_team_keys(teams_doc))
         top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+        # 🎉 기념일(anniversary.html) 카드별 '팀 공연 보기' 링크 판정 — 다음 공연 목록(planner_doc)에 실제로
+        #    출연하는 기념일 팀만 data/anniversary_team_perf.json 에 담는다(없는 팀에는 링크를 걸지 않는다).
+        anniv_perf_text = None
+        try:
+            import oshiste_anniversary_perf as _anniv_perf
+            anniv_perf_text = _anniv_perf.build_text(planner_doc["events"], now, BASE)
+        except Exception as exc:  # noqa: BLE001 - 링크 판정 실패가 메인 동기화를 막지 않는다
+            print("ANNIVERSARY_PERF error %s" % type(exc).__name__)
         # JSON-LD 구조화 데이터: idol-stay 대표 대형 공연은 top10(실제 데이터)에서 가져온다.
         # ① 경량화 — 첫 화면 카드만 HTML 인라인, 나머지는 청크 JSON(chunk_docs)으로 나는다.
         html_text, chunk_docs = render_page_payload(template, events, availability, today, updated,
@@ -11843,6 +11851,8 @@ def main(argv=None) -> int:
         checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text),
                   ("data/idol_planner_events.json", planner_text),
                   ("data/oshiste_top10.json", top_text)]
+        if anniv_perf_text is not None:
+            checks.append(("data/anniversary_team_perf.json", anniv_perf_text))
         for chunk_name, chunk_text in chunk_docs.items():
             checks.append((chunk_name, chunk_text))
         if auto_doc_text is not None:
@@ -11906,6 +11916,8 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
+            if anniv_perf_text is not None:
+                wrote.append(write_if_changed(os.path.join(BASE, "data", "anniversary_team_perf.json"), anniv_perf_text))
             wrote_html = write_if_changed(OUT_HTML, html_text)
             wrote.append(wrote_html)
             changed_pages = ["idol-stay.html"] if wrote_html else []

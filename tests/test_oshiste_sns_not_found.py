@@ -48,7 +48,7 @@ class SnsNotFoundDataTests(unittest.TestCase):
                          DOC["counts"]["member"]["tiktok"] + DOC["counts"]["team"]["tiktok"])
         # 2026-12-31 최종본 기준: member IG 168 → 2026-12-31 미유 IG 미수집 발굴 배치로 죽은 링크 14개가 살아있는 새 URL 로 교체돼 154 URL, member TT 128 (96 → statsV2 실측 32 추가 → TikTok 2차 시트 +14 −교체 5 → TikTok 3차 교체 9 제거), team IG 10, team TT 46행 중 교정 11 제외·중복 1 정리 34
         self.assertEqual(DOC["counts"]["member"]["instagram"], 154)
-        self.assertEqual(DOC["counts"]["member"]["tiktok"], 128)
+        self.assertEqual(DOC["counts"]["member"]["tiktok"], 125)
         self.assertEqual(DOC["counts"]["team"]["instagram"], 10)
         self.assertEqual(DOC["counts"]["team"]["tiktok"], 34)
 

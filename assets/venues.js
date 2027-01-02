@@ -12,6 +12,8 @@
   var LANG_PREF = "pref:lang";
   var LANG_ALT = "oshiste_lang";
   var MAP_SEARCH = "https://www.google.com/maps/search/?api=1&query=";
+  // Airbnb 검색 호스트 — 사이트 공통 규칙(KO=airbnb.co.kr · JA=airbnb.jp)
+  var AIRBNB_HOSTS = { ko: "https://www.airbnb.co.kr", ja: "https://www.airbnb.jp" };
 
   var STR = {
     ko: {
@@ -32,6 +34,8 @@
       tipExit: "퇴장",
       stayTitle: "💤 난바·아메무라 숙소 연계",
       stayTitleNear: "💤 주변 추천 숙소",
+      airbnb: "🏠 주변 Airbnb 숙소 찾기 ↗",
+      airbnbAria: "이 회장 주변 Airbnb 숙소를 새 탭에서 검색",
       linkAccess: "공식 액세스 페이지 ↗",
       linkOfficial: "공식 사이트 ↗",
       linkMap: "📍 구글맵",
@@ -58,6 +62,8 @@
       tipExit: "退場",
       stayTitle: "💤 難波・アメ村の宿泊連携",
       stayTitleNear: "💤 周辺のおすすめ宿",
+      airbnb: "🏠 周辺のAirbnb宿を探す ↗",
+      airbnbAria: "この会場周辺のAirbnb宿を新しいタブで検索",
       linkAccess: "公式アクセスページ ↗",
       linkOfficial: "公式サイト ↗",
       linkMap: "📍 Googleマップ",
@@ -112,6 +118,14 @@
     var q = ((v.addressJa || v.addressKo || "") + " " + (v.nameJa || v.nameKo || "")).trim();
     if (!q) return "";
     return MAP_SEARCH + encodeURIComponent(q);
+  }
+
+  /* 주변 Airbnb 숙소 검색 — data/idol_availability.json 의 공식 nearbySearchUrl 과 같은 지역 쿼리(v.airbnbQuery)만 쓴다. */
+  function airbnbUrl(v, lang) {
+    var aq = String((v && v.airbnbQuery) || "").trim();
+    if (!aq) return "";
+    var host = AIRBNB_HOSTS[lang] || AIRBNB_HOSTS.ko;
+    return host + "/s/" + encodeURIComponent(aq) + "/homes";
   }
 
   function applyLang() {
@@ -193,7 +207,14 @@
 
     var stay = pick(v, "stayLink", lang);
     var stayLbl = b === "kansai" ? tr.stayTitle : tr.stayTitleNear;
-    var stayHtml = stay ? '<div class="stay-box"><span class="stay-lbl">' + esc(stayLbl) + "</span>" + esc(stay) + "</div>" : "";
+    // 주변 Airbnb 숙소 검색 — 공식 nearbySearchUrl 과 같은 지역 쿼리(v.airbnbQuery)만 쓴다.
+    var airbnbHref = airbnbUrl(v, lang);
+    var airbnbHtml = airbnbHref
+      ? '<a class="stay-airbnb" href="' + esc(airbnbHref) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(tr.airbnbAria) + '">' + esc(tr.airbnb) + "</a>"
+      : "";
+    var stayHtml = (stay || airbnbHtml)
+      ? '<div class="stay-box"><span class="stay-lbl">' + esc(stayLbl) + "</span>" + (stay ? '<span class="stay-text">' + esc(stay) + "</span>" : "") + airbnbHtml + "</div>"
+      : "";
 
     var official = /^https?:\/\//i.test(v.officialUrl || "") ? v.officialUrl : "";
     var access = /^https?:\/\//i.test(v.accessUrl || "") ? v.accessUrl : "";
@@ -325,7 +346,7 @@
   }
 
   if (typeof window !== "undefined") {
-    window.VenuesCore = { STR: STR, esc: esc, pick: pick, bucket: bucket, mapUrl: mapUrl };
+    window.VenuesCore = { STR: STR, esc: esc, pick: pick, bucket: bucket, mapUrl: mapUrl, airbnbUrl: airbnbUrl };
   }
   if (typeof document === "undefined" || !document.getElementById) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

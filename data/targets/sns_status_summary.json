@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-status-summary/1",
  "version": 1,
- "generatedAt": "2027-01-02T12:22:36+09:00",
+ "generatedAt": "2027-01-02T12:46:39+09:00",
  "note": "6칸 SNS 상태 스냅샷 — 분모(전체 아이돌팀 / 총 멤버)를 실측 완료 · 비공개 · 정지 · 계정 없음 · 미확인 · 대상 아님으로 나눈 수. measured 는 공개 실측 수치(idol_sns_totals·idol_member_sns)가 있는 수, 나머지 5칸은 data/sns_status/*.json 분류 기록. 분류가 닿지 않은 나머지는 미확인으로 둔다(0 이나 다른 칸으로 채우지 않음).",
  "statusOrder": [
   "measured",
@@ -392,11 +392,11 @@
      "total": 6120
     },
     "tiktok": {
-     "measured": 2422,
+     "measured": 2424,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 3698,
+     "unchecked": 3696,
      "excluded": 0,
      "total": 6120
     }
@@ -460,11 +460,11 @@
      "total": 433
     },
     "tiktok": {
-     "measured": 177,
+     "measured": 178,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 256,
+     "unchecked": 255,
      "excluded": 0,
      "total": 433
     }
@@ -596,11 +596,11 @@
      "total": 8110
     },
     "tiktok": {
-     "measured": 3188,
+     "measured": 3191,
      "private": 0,
      "suspended": 0,
      "no_account": 281,
-     "unchecked": 4641,
+     "unchecked": 4638,
      "excluded": 0,
      "total": 8110
     }

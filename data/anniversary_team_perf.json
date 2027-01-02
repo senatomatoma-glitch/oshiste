@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "generatedAt": "2027-01-02T12:55:18+09:00",
+ "note": "🎉 기념일 카드의 '팀 공연 보기'(idol-stay.html?team=) 링크 판정용 — 지금 다음 공연 목록(data/idol_planner_events.json)에 출연하는 기념일 팀만 담는다. 공연 데이터에 없으면 항목 없음.",
+ "source": "data/idol_planner_events.json + data/idol_anniversaries.json",
+ "match": "영문 이름은 글자 경계(?<![a-z])…(?![a-z]) · 가나/한자/한글 이름은 NFKC 소문자 부분 문자열 — teamJa → teamKo → teamKey 순",
+ "count": 53,
+ "teams": {
+  "chancemovement": {
+   "search": "chancemovement",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "うぃるめり": {
+   "search": "うぃるめり！",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "みありー": {
+   "search": "みありー",
+   "events": 1,
+   "next": "2027-01-11"
+  },
+  "wダブルヴィー": {
+   "search": "W.ダブルヴィー",
+   "events": 1,
+   "next": "2027-03-27"
+  },
+  "cryz": {
+   "search": "CRYZ",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "fillemimi": {
+   "search": "Fille mimi",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "kamuro": {
+   "search": "KAMuRO",
+   "events": 1,
+   "next": "2027-01-15"
+  },
+  "polaris": {
+   "search": "POLARiS",
+   "events": 2,
+   "next": "2027-01-16"
+  },
+  "あおぞらをキミに": {
+   "search": "あおぞらをキミに",
+   "events": 5,
+   "next": "2027-01-19"
+  },
+  "キューハチパーセント": {
+   "search": "キューハチパーセント！",
+   "events": 5,
+   "next": "2027-01-06"
+  },
+  "ボクセカ": {
+   "search": "ボクセカ",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "alpha": {
+   "search": "+Alpha",
+   "events": 1,
+   "next": "2027-01-15"
+  },
+  "merrymellow": {
+   "search": "Merry Mellow",
+   "events": 2,
+   "next": "2027-01-04"
+  },
+  "aibeck": {
+   "search": "AIBECK",
+   "events": 3,
+   "next": "2027-01-12"
+  },
+  "melucharm": {
+   "search": "MeluCharm",
+   "events": 1,
+   "next": "2027-01-03"
+  },
+  "ミケネコガールズ": {
+   "search": "ミケネコガールズ",
+   "events": 2,
+   "next": "2027-01-03"
+  },
+  "脳内パステル": {
+   "search": "脳内パステル",
+   "events": 3,
+   "next": "2027-01-24"
+  },
+  "empathy": {
+   "search": "EMPATHY",
+   "events": 3,
+   "next": "2027-01-12"
+  },
+  "littlesignal": {
+   "search": "LittleSignal",
+   "events": 1,
+   "next": "2027-01-15"
+  },
+  "ray": {
+   "search": "RAY",
+   "events": 11,
+   "next": "2027-01-03"
+  },
+  "avaclub": {
+   "search": "AVACLUB",
+   "events": 1,
+   "next": "2027-01-10"
+  },
+  "mrsgreenapple": {
+   "search": "Mrs. GREEN APPLE",
+   "events": 4,
+   "next": "2027-02-20"
+  },
+  "snowman": {
+   "search": "Snow Man",
+   "events": 4,
+   "next": "2027-01-04"
+  },
+  "스트레이키즈": {
+   "search": "Stray Kids",
+   "events": 3,
+   "next": "2027-01-01"
+  },
+  "방탄소년단": {
+   "search": "BTS",
+   "events": 3,
+   "next": "2027-03-27"
+  },
+  "아이브": {
+   "search": "IVE",
+   "events": 1,
+   "next": "2027-01-29"
+  },
+  "sixtones": {
+   "search": "SixTONES",
+   "events": 3,
+   "next": "2027-02-20"
+  },
+  "kingprince": {
+   "search": "King & Prince",
+   "events": 2,
+   "next": "2027-04-20"
+  },
+  "乃木坂46": {
+   "search": "乃木坂46",
+   "events": 8,
+   "next": "2027-01-16"
+  },
+  "櫻坂46": {
+   "search": "櫻坂46",
+   "events": 7,
+   "next": "2027-01-28"
+  },
+  "日向坂46": {
+   "search": "日向坂46",
+   "events": 2,
+   "next": "2027-01-16"
+  },
+  "모모이로클로버z": {
+   "search": "ももいろクローバーZ",
+   "events": 2,
+   "next": "2027-01-31"
+  },
+  "초토키메키센덴부": {
+   "search": "超ときめき♡宣伝部",
+   "events": 8,
+   "next": "2027-01-14"
+  },
+  "befirst": {
+   "search": "BE:FIRST",
+   "events": 2,
+   "next": "2027-02-13"
+  },
+  "jo1": {
+   "search": "JO1",
+   "events": 1,
+   "next": "2027-02-06"
+  },
+  "ini": {
+   "search": "INI",
+   "events": 1,
+   "next": "2027-02-06"
+  },
+  "love": {
+   "search": "=LOVE",
+   "events": 1,
+   "next": "2027-02-24"
+  },
+  "fruitszipper": {
+   "search": "FRUITS ZIPPER",
+   "events": 1,
+   "next": "2027-02-13"
+  },
+  "xg": {
+   "search": "XG",
+   "events": 2,
+   "next": "2027-02-10"
+  },
+  "team": {
+   "search": "&TEAM",
+   "events": 3,
+   "next": "2027-01-19"
+  },
+  "seventeen": {
+   "search": "SEVENTEEN",
+   "events": 2,
+   "next": "2027-01-12"
+  },
+  "aespa": {
+   "search": "aespa",
+   "events": 4,
+   "next": "2027-03-06"
+  },
+  "enhypen": {
+   "search": "ENHYPEN",
+   "events": 2,
+   "next": "2027-02-06"
+  },
+  "ateez": {
+   "search": "ATEEZ",
+   "events": 3,
+   "next": "2027-01-22"
+  },
+  "mei": {
+   "search": "ME:I",
+   "events": 3,
+   "next": "2027-01-10"
+  },
+  "kissoflife": {
+   "search": "KISS OF LIFE",
+   "events": 3,
+   "next": "2027-03-04"
+  },
+  "rescene": {
+   "search": "RESCENE",
+   "events": 1,
+   "next": "2027-02-19"
+  },
+  "izna": {
+   "search": "izna",
+   "events": 1,
+   "next": "2027-03-28"
+  },
+  "ikon": {
+   "search": "iKON",
+   "events": 1,
+   "next": "2027-01-09"
+  },
+  "sf9": {
+   "search": "SF9",
+   "events": 1,
+   "next": "2027-03-02"
+  },
+  "wayv": {
+   "search": "WayV",
+   "events": 1,
+   "next": "2027-01-30"
+  },
+  "nctwish": {
+   "search": "NCT WISH",
+   "events": 5,
+   "next": "2027-01-14"
+  },
+  "katseye": {
+   "search": "KATSEYE",
+   "events": 1,
+   "next": "2027-02-04"
+  }
+ }
+}

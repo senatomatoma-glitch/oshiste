@@ -10,6 +10,7 @@
   "use strict";
 
   var DATA_URL = "data/idol_anniversaries.json";
+  var PERF_URL = "data/anniversary_team_perf.json";
   var LANG_PREF = "pref:lang";
   var LANG_ALT = "oshiste_lang";
   var STORAGE_KEY = "anniv:v1";
@@ -50,6 +51,8 @@
       del: "삭제",
       gb: "🎁 생탄제 공동구매",
       gbAria: "생탄제 공동구매 페이지로 이동",
+      perf: "📅 팀 공연 보기",
+      perfAria: "이 팀의 공연 일정 보기",
       errTeam: "팀/이름을 입력해 주세요.",
       errDate: "날짜를 확인해 주세요.",
       confirmDelete: "이 기념일을 삭제할까요?",
@@ -92,6 +95,8 @@
       del: "削除",
       gb: "🎁 生誕祭 共同購入",
       gbAria: "生誕祭 共同購入ページへ移動",
+      perf: "📅 チームの公演を見る",
+      perfAria: "このチームの公演日程を見る",
       errTeam: "チーム・名前を入力してください。",
       errDate: "日付を確認してください。",
       confirmDelete: "この記念日を削除しますか？",
@@ -106,6 +111,7 @@
   var state = {
     lang: "ko",
     data: [],
+    perf: {},
     mine: [],
     month: 1,
     editingId: null,
@@ -277,6 +283,16 @@
     if (item.isMine) return tr().userKinds[item.kind] || tr().userKinds.other;
     return state.lang === "ja" ? (item.titleJa || "") : (item.titleKo || "");
   }
+  /* 팀 공연 링크 — data/anniversary_team_perf.json 에 있는 팀(다음 공연 목록에 실제 출연)만 연결한다. */
+  function perfFor(teamKey) {
+    var p = state.perf && teamKey ? state.perf[teamKey] : null;
+    return (p && p.search) ? p : null;
+  }
+  function perfLinkHtml(p, t) {
+    if (!p || !p.search) return "";
+    var href = "idol-stay.html?team=" + encodeURIComponent(p.search);
+    return '<a class="link-perf" href="' + esc(href) + '" aria-label="' + esc(t.perfAria) + '">' + esc(t.perf) + "</a>";
+  }
 
   function allItems() {
     var today = jstToday();
@@ -287,7 +303,7 @@
       rows.push({
         isMine: false, id: a.id, team: teamLabel(a), kind: a.kind, month: a.month, day: a.day,
         year: a.year, title: titleText(a), memo: "", sourceUrl: a.sourceUrl,
-        days: nx.days, occYear: nx.year
+        perf: perfFor(a.teamKey), days: nx.days, occYear: nx.year
       });
     });
     state.mine.forEach(function (u) {
@@ -296,7 +312,7 @@
       rows.push({
         isMine: true, id: u.id, team: u.team, kind: u.kind, month: u.month, day: u.day,
         year: null, title: titleText({ isMine: true, kind: u.kind }), memo: u.memo || "",
-        sourceUrl: "", days: nx.days, occYear: nx.year
+        sourceUrl: "", perf: null, days: nx.days, occYear: nx.year
       });
     });
     rows.sort(function (a, b) {
@@ -345,8 +361,12 @@
         if (r.kind === "birthday") {
           actions = '<div class="up-actions"><a class="link-src" href="groupbuy.html" aria-label="' + esc(t.gbAria) + '">' + esc(t.gb) + "</a></div>";
         }
-      } else if (/^https?:\/\//i.test(r.sourceUrl || "")) {
-        actions = '<div class="up-actions"><a class="link-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.sourceAria) + '">' + esc(t.source) + "</a></div>";
+      } else {
+        var upLinks = [];
+        var upPerf = perfLinkHtml(r.perf, t);
+        if (upPerf) upLinks.push(upPerf);
+        if (/^https?:\/\//i.test(r.sourceUrl || "")) upLinks.push('<a class="link-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.sourceAria) + '">' + esc(t.source) + "</a>");
+        if (upLinks.length) actions = '<div class="up-actions">' + upLinks.join("") + "</div>";
       }
       return '<li class="' + cls + '" data-kind="' + esc(r.kind) + '" data-mine="' + (r.isMine ? "1" : "0") + '">' +
         '<span class="up-dday ' + dd.cls + '">' + esc(dd.text) + "</span>" +
@@ -392,7 +412,7 @@
       rows.push({
         isMine: false, id: a.id, team: teamLabel(a), kind: a.kind, month: a.month, day: a.day,
         year: a.year, title: titleText(a), memo: "", sourceUrl: a.sourceUrl,
-        days: nx ? nx.days : null, occYear: today.y
+        perf: perfFor(a.teamKey), days: nx ? nx.days : null, occYear: today.y
       });
     });
     state.mine.forEach(function (u) {
@@ -401,7 +421,7 @@
       rows.push({
         isMine: true, id: u.id, team: u.team, kind: u.kind, month: u.month, day: u.day,
         year: null, title: titleText({ isMine: true, kind: u.kind }), memo: u.memo || "",
-        sourceUrl: "", days: nx ? nx.days : null, occYear: today.y
+        sourceUrl: "", perf: null, days: nx ? nx.days : null, occYear: today.y
       });
     });
     rows.sort(function (a, b) { return a.day - b.day; });
@@ -458,8 +478,12 @@
         '<button type="button" class="btn-mini del" data-act="del" data-id="' + esc(r.id) + '">' + esc(t.del) + "</button>" +
         (r.kind === "birthday" ? '<a class="btn-mini gb" href="groupbuy.html" aria-label="' + esc(t.gbAria) + '">' + esc(t.gb) + "</a>" : "") +
         "</div>";
-    } else if (/^https?:\/\//i.test(r.sourceUrl || "")) {
-      actions = '<div class="mine-actions"><a class="link-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.sourceAria) + '">' + esc(t.source) + "</a></div>";
+    } else {
+      var mlLinks = [];
+      var mlPerf = perfLinkHtml(r.perf, t);
+      if (mlPerf) mlLinks.push(mlPerf);
+      if (/^https?:\/\//i.test(r.sourceUrl || "")) mlLinks.push('<a class="link-src" href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.sourceAria) + '">' + esc(t.source) + "</a>");
+      if (mlLinks.length) actions = '<div class="mine-actions">' + mlLinks.join("") + "</div>";
     }
     return '<li class="ml-item' + (r.isMine ? " is-mine" : "") + '" data-kind="' + esc(r.kind) + '">' +
       '<span class="ml-date">' + esc(pad2(r.month)) + "." + esc(pad2(r.day)) + "</span>" +
@@ -634,10 +658,19 @@
     var errorBox = document.getElementById("load-error");
     if (loading) loading.hidden = false;
     if (errorBox) errorBox.hidden = true;
-    return fetch(DATA_URL, { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (doc) {
+    var perfFetch = fetch(PERF_URL, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return Promise.all([
+      fetch(DATA_URL, { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+      perfFetch
+    ])
+      .then(function (res) {
+        var doc = res[0];
+        var perfDoc = res[1];
         state.data = (doc && Array.isArray(doc.anniversaries)) ? doc.anniversaries : [];
+        state.perf = (perfDoc && perfDoc.teams && typeof perfDoc.teams === "object") ? perfDoc.teams : {};
         state.loaded = true;
         if (loading) loading.hidden = true;
         renderAll();
@@ -682,7 +715,8 @@
     window.AnniversaryCore = {
       STR: STR, esc: esc, jstToday: jstToday, nextOccurrence: nextOccurrence,
       daysInMonth: daysInMonth, normalizeMine: normalizeMine, STORAGE_KEY: STORAGE_KEY,
-      state: state, loadMine: loadMine, saveMine: saveMine, renderAll: renderAll
+      state: state, loadMine: loadMine, saveMine: saveMine, renderAll: renderAll,
+      perfFor: perfFor, perfLinkHtml: perfLinkHtml
     };
   }
   if (typeof document === "undefined" || !document.getElementById) return;
