@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-status-summary/1",
  "version": 1,
- "generatedAt": "2027-01-02T22:50:25+09:00",
+ "generatedAt": "2027-01-02T23:11:35+09:00",
  "note": "6칸 SNS 상태 스냅샷 — 분모(전체 아이돌팀 / 총 멤버)를 실측 완료 · 비공개 · 정지 · 계정 없음 · 미확인 · 대상 아님으로 나눈 수. measured 는 공개 실측 수치(idol_sns_totals·idol_member_sns)가 있는 수, 나머지 5칸은 data/sns_status/*.json 분류 기록. 분류가 닿지 않은 나머지는 미확인으로 둔다(0 이나 다른 칸으로 채우지 않음).",
  "statusOrder": [
   "measured",
@@ -46,13 +46,13 @@
  },
  "denom": {
   "team": {
-   "tokyo": 2947,
+   "tokyo": 2981,
    "osaka": 439,
    "nagoya": 89,
    "fukuoka": 36,
    "other": 155,
    "unknown": 39,
-   "all": 3705
+   "all": 3739
   },
   "member": {
    "tokyo": 6120,
@@ -68,43 +68,43 @@
   "tokyo": {
    "key": "tokyo",
    "label": "도쿄",
-   "denom": 2947,
+   "denom": 2981,
    "platforms": {
     "x": {
      "measured": 1186,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 1761,
+     "unchecked": 1795,
      "excluded": 0,
-     "total": 2947
+     "total": 2981
     },
     "youtube": {
-     "measured": 946,
+     "measured": 948,
      "private": 0,
      "suspended": 0,
      "no_account": 97,
-     "unchecked": 1899,
+     "unchecked": 1931,
      "excluded": 5,
-     "total": 2947
+     "total": 2981
     },
     "instagram": {
      "measured": 573,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2374,
+     "unchecked": 2408,
      "excluded": 0,
-     "total": 2947
+     "total": 2981
     },
     "tiktok": {
      "measured": 622,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2325,
+     "unchecked": 2359,
      "excluded": 0,
-     "total": 2947
+     "total": 2981
     }
    }
   },
@@ -295,11 +295,11 @@
      "total": 39
     },
     "youtube": {
-     "measured": 6,
+     "measured": 4,
      "private": 0,
      "suspended": 0,
      "no_account": 4,
-     "unchecked": 29,
+     "unchecked": 31,
      "excluded": 0,
      "total": 39
     },
@@ -326,43 +326,43 @@
   "all": {
    "key": "all",
    "label": "전체",
-   "denom": 3705,
+   "denom": 3739,
    "platforms": {
     "x": {
      "measured": 1557,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2148,
+     "unchecked": 2182,
      "excluded": 0,
-     "total": 3705
+     "total": 3739
     },
     "youtube": {
      "measured": 1219,
      "private": 0,
      "suspended": 0,
      "no_account": 135,
-     "unchecked": 2344,
+     "unchecked": 2378,
      "excluded": 7,
-     "total": 3705
+     "total": 3739
     },
     "instagram": {
      "measured": 746,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2959,
+     "unchecked": 2993,
      "excluded": 0,
-     "total": 3705
+     "total": 3739
     },
     "tiktok": {
      "measured": 786,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2919,
+     "unchecked": 2953,
      "excluded": 0,
-     "total": 3705
+     "total": 3739
     }
    }
   }
@@ -683,22 +683,22 @@
    "sourceFile": "result_아이미_yt_2027-01-02_6status_v2.json",
    "collectedAt": "2027-01-02T09:59:33+09:00",
    "records": 883,
-   "counted": 835,
+   "counted": 836,
    "alreadyMeasured": 2,
-   "outsideDenominator": 46,
+   "outsideDenominator": 45,
    "countedStatuses": {
     "measured": 10,
     "private": 0,
     "suspended": 0,
     "no_account": 135,
-    "unchecked": 683,
+    "unchecked": 684,
     "excluded": 7
    }
   }
  ],
  "skipped": {
   "already_measured": 423,
-  "outside_denominator": 46
+  "outside_denominator": 45
  },
  "issues": []
 }
