@@ -58,6 +58,7 @@ function byTag(root, tag) { return walk(root).filter((n) => n.nodeType === 1 && 
 function loadTeamCard(lang) {
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': VIDEOS,
     'data/oshi_boards.json': BOARDS,
     'data/team_cheki_prices.json': CHEKI,

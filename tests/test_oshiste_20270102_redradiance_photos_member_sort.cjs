@@ -183,6 +183,7 @@ function loadTeamCard(lang, opts) {
   const o = opts || {};
   const docs = {
     'data/idol_teams.json': o.teams || TEAMS,
+    'data/idol_teams_web.json': o.teams || TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -245,7 +246,7 @@ test('team-card.js: memberSnsTotal · sortMemberProfilesBySns · renderMemberPro
     assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
   }
   for (const rel of ['ranking.html', 'idol-stay.html', 'config/idol_stay_template.html']) {
-    assert.ok(read(rel).includes('assets/team-card.js?v=20270102a'), rel + ' :: team-card.js v=20270102a');
+    assert.ok(read(rel).includes('assets/team-card.js?v=20270102b'), rel + ' :: team-card.js v=20270102a');
   }
 });
 

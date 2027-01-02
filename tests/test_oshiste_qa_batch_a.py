@@ -219,7 +219,8 @@ class AriaAndChunkCacheTests(unittest.TestCase):
         for rel, url in (("assets/team-card.js", "DATA_URL"), ("assets/team-card.js", "VIDEOS_URL"),
                          ("assets/team-card.js", "CHEKI_URL"), ("assets/team-card.js", "SOCIAL_URL")):
             self.assertIn("fetch(%s, { cache: \"no-cache\" })" % url, read(rel), (rel, url))
-        self.assertIn('fetch(BOARDS_URL, { cache: "no-store" })', read("assets/team-card.js"))
+        # 2027-01-02 P0-2 — oshi_boards.json 도 no-store(매번 전체 다운로드) → no-cache(ETag 재검증) 통일
+        self.assertIn('fetch(BOARDS_URL, { cache: "no-cache" })', read("assets/team-card.js"))
         self.assertIn('fetch(DATA_URL, { cache: "no-store" })', read("assets/oshi-board.js"))
         self.assertIn('fetch(DATA_URL, { cache: "no-cache" })', read("assets/venues.js"))
 

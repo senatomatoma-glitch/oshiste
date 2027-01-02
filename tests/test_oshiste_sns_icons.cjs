@@ -121,6 +121,7 @@ function loadTeamCard(lang, opts) {
   const fetchCalls = [];
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json'))
@@ -221,13 +222,12 @@ function makeLineup(teamNames) {
 
 test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이콘 버튼을 렌더한다', () => {
   for (const needle of [
-    'var DATA_VER = "20261230"',
-    'function dataUrl(path)',
-    'var SOCIAL_URL = dataUrl("data/team_social.json")',
-    'var DATA_URL = dataUrl("data/idol_teams.json")',
-    'var VIDEOS_URL = dataUrl("data/team_videos.json")',
-    'var CHEKI_URL = dataUrl("data/team_cheki_prices.json")',
-    'var BOARDS_URL = dataUrl("data/oshi_boards.json")',
+    'var SOCIAL_URL = "data/team_social.json"',
+    'var DATA_URL = "data/idol_teams_web.json"',
+    'var VIDEOS_URL = "data/team_videos.json"',
+    'var CHEKI_URL = "data/team_cheki_prices.json"',
+    'var BOARDS_URL = "data/oshi_boards.json"',
+    'function sharedJsonDoc(url, startFetch)',
     'fetch(SOCIAL_URL, { cache: "no-cache" })',
     'loadSocial', 'findSocial', 'snsLinksFor', 'renderSnsLinks',
     'tc-sns-btn', 'tc-sns-btn--', 'solo-sns', 'solo-sns-btn', 'buildSoloSnsBlock', 'applySoloSnsBlock',
@@ -243,8 +243,12 @@ test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이�
   assert.ok(TEAM_CARD.includes('{ key: "tiktok", label: "TikTok" }'));
   assert.ok(TEAM_CARD.includes('#25F4EE') && TEAM_CARD.includes('#FE2C55'), 'TikTok 시안/핑크 포인트');
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
-  // no-cache fetch: teams · videos · cheki · social · followers · member_sns · sns_not_found = 7
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 7, 'teams/videos/cheki/social/followers/member_sns/sns_not_found = 7 no-cache fetch');
+  // no-cache fetch: teams(web) · videos · cheki · social · followers · member_sns · sns_not_found · boards = 8
+  // (고정 ?v= 쿼리 없이 ETag 재검증 — boards 도 no-store 에서 no-cache 로 통일)
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, 'teamsweb/videos/cheki/social/followers/member_sns/sns_not_found/boards = 8 no-cache fetch');
+  assert.equal((TEAM_CARD.match(/cache: "no-store"/g) || []).length, 0, 'no-store 0 in team-card.js');
+  assert.equal(TEAM_CARD.includes('DATA_VER'), false, '고정 DATA_VER 제거');
+  assert.equal(/(?:\?|&)v=/.test(TEAM_CARD.slice(TEAM_CARD.indexOf('var DATA_URL'), TEAM_CARD.indexOf('var MEMBER_SNS_PLATS'))), false, 'data URL 에 ?v= 없음');
 });
 
 test('team-card.css: 공식 SNS 아이콘 버튼(모달·단독 카드) 스타일이 있다', () => {
@@ -281,7 +285,7 @@ test('모달: X 만 있는 팀 — team_social.json 의 X 공식 아이콘 버�
 
   const socialCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_social.json');
   assert.ok(socialCall, 'team_social.json fetched lazily');
-  assert.ok(/\?v=\d+$/.test(String(socialCall.url)), 'team_social.json has ?v= cache buster: ' + socialCall.url);
+  assert.equal(String(socialCall.url), 'data/team_social.json', 'team_social.json has no ?v= — ETag revalidation: ' + socialCall.url);
   assert.equal(socialCall.init.cache, 'no-cache');
 
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');

@@ -73,15 +73,16 @@ test('요금표 팀은 모두 idol_teams.json 의 프로필 팀(idol·photo·lin
 
 test('team-card.js: fetch 는 모두 no-cache(force-cache 0건) · 체키 데이터는 lazy 로드', () => {
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 7, 'teams/videos/cheki/social/followers/member_sns/sns_not_found = 7 no-cache fetch');
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, 'teamsweb/videos/cheki/social/followers/member_sns/sns_not_found/boards = 8 no-cache fetch');
   assert.ok(TEAM_CARD.includes('fetch(DATA_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(VIDEOS_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(CHEKI_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(SOCIAL_URL, { cache: "no-cache" })'));
-  assert.ok(TEAM_CARD.includes('var CHEKI_URL = dataUrl("data/team_cheki_prices.json")'));
-  for (const u of ['data/idol_teams.json', 'data/team_videos.json', 'data/team_cheki_prices.json', 'data/team_social.json', 'data/oshi_boards.json']) {
-    assert.ok(TEAM_CARD.includes('dataUrl("' + u + '")'), 'cache-busted via dataUrl: ' + u);
+  assert.ok(TEAM_CARD.includes('var CHEKI_URL = "data/team_cheki_prices.json"'));
+  for (const u of ['data/idol_teams_web.json', 'data/team_videos.json', 'data/team_cheki_prices.json', 'data/team_social.json', 'data/oshi_boards.json']) {
+    assert.ok(TEAM_CARD.includes('"' + u + '"'), '직접 URL(고정 ?v= 없음 — ETag 재검증): ' + u);
   }
+  assert.equal(TEAM_CARD.includes('dataUrl('), false, 'dataUrl/?v= 캐시버스터 제거');
   for (const needle of [
     'tc-cheki', 'tc-cheki-price', 'tc-cheki-src', 'chekiTitle', 'chekiSource', 'chekiMeta',
     '📸 체키·특전회 요금', '📸 チェキ・特典会料金', '공식 안내 ↗', '公式案内 ↗',
@@ -175,6 +176,7 @@ function loadTeamCard(lang) {
   const fetchCalls = [];
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': CHEKI
@@ -234,9 +236,10 @@ test('모달: 체키 요금표가 있는 팀은 📸 박스(라벨 | ¥가격 ·
 
   const chekiCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_cheki_prices.json');
   assert.ok(chekiCall, 'cheki json fetched lazily');
-  assert.ok(/\?v=\d+$/.test(String(chekiCall.url)), 'cheki json has ?v=');
+  assert.equal(String(chekiCall.url), 'data/team_cheki_prices.json', 'cheki json has no ?v=');
   assert.equal(chekiCall.init.cache, 'no-cache');
-  const teamsCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_teams.json');
+  const teamsCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_teams_web.json');
+  assert.ok(teamsCall, 'team-card reads the web copy data/idol_teams_web.json');
   assert.equal(teamsCall.init.cache, 'no-cache');
   const videosCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/team_videos.json');
   assert.equal(videosCall.init.cache, 'no-cache');

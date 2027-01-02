@@ -87,6 +87,7 @@ function byClass(root, cls) {
 function loadTeamCard(lang) {
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -202,7 +203,7 @@ test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking
   };
   for (const [name, text] of Object.entries(files)) {
     assert.ok(text.includes('assets/team-card.css?v=20270101b'), name + ' :: team-card.css?v=20270101b');
-    assert.ok(text.includes('assets/team-card.js?v=20270102a'), name + ' :: team-card.js?v=20270102a');
+    assert.ok(text.includes('assets/team-card.js?v=20270102b'), name + ' :: team-card.js?v=20270102b');
     assert.equal(text.includes('team-card.css?v=20261231a'), false, name + ' :: old css version 20261231a gone');
     assert.equal(text.includes('team-card.js?v=20261231a'), false, name + ' :: old js version 20261231a gone');
     assert.equal(text.includes('team-card.css?v=20261230c'), false, name + ' :: old css version gone');

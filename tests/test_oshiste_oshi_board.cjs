@@ -89,7 +89,7 @@ test('oshi-board.js: 폼 URL 4종 정본과 팀 뷰/미개설 안내 로직이 �
   for (const url of [FORMS.ja.apps, FORMS.ko.apps, FORMS.ja.posts, FORMS.ko.posts]) {
     assert.ok(js.includes(url), url);
   }
-  for (const needle of ['data/oshi_boards.json', 'data/idol_teams.json', 'URLSearchParams',
+  for (const needle of ['data/oshi_boards.json', 'data/idol_teams_index.json', 'URLSearchParams',
                         'get("team")', 'unopenedTitle', '아직 개설 전이에요', 'まだ開設されていません',
                         'applyFirst', 'first-time', 'kind-chips', 'kind-chip', 'postCard',
                         'data-ko-href', 'data-ja-href', 'setAttribute("href"', 'write-btn',

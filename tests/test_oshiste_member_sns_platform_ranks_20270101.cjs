@@ -151,7 +151,7 @@ test('ranking.html: 멤버 SNS 칩 = 멀티 토글 [X][Instagram][TikTok](기본
     assert.ok(RANKING_HTML.includes('data-rk-sns-plat="' + k + '"'), 'group chip ' + k);
   }
   // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270101b'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
   // 상태 기본값 X만 ON

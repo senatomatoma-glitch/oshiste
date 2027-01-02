@@ -84,6 +84,7 @@ function loadTeamCard(lang, opts) {
   const withFollowers = !(opts && opts.noFollowers);
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -132,8 +133,9 @@ async function settle() { for (let i = 0; i < 10; i++) await flush(); }
 /* ---------- 정적 확인 ---------- */
 
 test('team-card.js: 랭킹 데이터를 lazy fetch + no-cache 로 캐시한다', () => {
-  assert.ok(TEAM_CARD.includes('var FOLLOWERS_URL = dataUrl("data/idol_member_followers.json")'));
+  assert.ok(TEAM_CARD.includes('var FOLLOWERS_URL = "data/idol_member_followers.json"'));
   assert.ok(TEAM_CARD.includes('fetch(FOLLOWERS_URL, { cache: "no-cache" })'));
+  assert.ok(TEAM_CARD.includes('sharedJsonDoc(FOLLOWERS_URL, function ()'), '같은 URL 은 공용 캐시로 1회만 fetch(ranking.js 와 공유)');
   for (const needle of ['loadFollowers', 'findTeamRank', 'findMemberRank', 'compactFollowers', 'exactFollowers',
     'handleFromXUrl', 'makeTeamRankBadge', 'tc-badge--rank', 'tc-mp-followers', 'tc-rank-partial',
     'ranking.html?team=', '&lang=ja', 'data-rank-team', 'data-rank',
@@ -261,7 +263,7 @@ test('모달(KO): まいどあり！ 그룹 헤더에 🏆 #순위 · 합계 배
   const followersCall = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_member_followers.json');
   assert.ok(followersCall, 'followers fetched lazily');
   assert.equal(followersCall.init.cache, 'no-cache');
-  assert.ok(/\?v=\d+$/.test(String(followersCall.url)), 'followers ?v= cache buster');
+  assert.equal(String(followersCall.url), 'data/idol_member_followers.json', 'followers 는 ?v= 없는 URL — ranking.js 와 같은 캐시 키');
 
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   const rankBadges = byClass(overlay, 'tc-badge--rank');

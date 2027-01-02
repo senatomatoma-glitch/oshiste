@@ -51,7 +51,7 @@
 - **2×2 SNS 그리드** (`.rank-meta.sns-plat-grid` · `repeat(2, minmax(0, 1fr))`): `[handle | X] / [IG | TT]`, 모든 칸 `min-width: 0`.
   - 라벨은 약칭 `X · IG · TT`(title 은 전체 이름). `@handle` 은 한 칸(길면 ellipsis), 359px 이하에서는 한 줄 전체(2칸).
   - 그룹 랭킹(`snsMetaHtml`)은 그리드가 아니다(기존 flex 그대로).
-- **에셋 버전**: `ranking.html` → `assets/ranking.css?v=20270101b` · `assets/ranking.js?v=20270101b`.
+- **에셋 버전**: `ranking.html` → `assets/ranking.css?v=20270101b` · `assets/ranking.js?v=20270102a`.
 - **회귀 테스트**:
   - `tests/test_oshiste_member_sns_ranking.cjs` — 멀티 토글 조합·리셋·가드·지연 로드·지역 순위(2026-12-31 스펙 복원).
   - `tests/test_oshiste_member_sns_platform_ranks_20270101.cjs` — 멀티 토글 복원 · 조합 합산 · 미니 뱃지/tier · 2×2 그리드 · `合計外` 미꺾임(noTag·nowrap·title/aria) · 안내문 문구 단위 nowrap · 뱃지 3색·명암비 · JA.

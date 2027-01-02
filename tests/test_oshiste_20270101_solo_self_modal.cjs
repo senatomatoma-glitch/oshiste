@@ -108,6 +108,7 @@ function loadTeamCard(lang, opts) {
   const o = opts || {};
   const docs = {
     'data/idol_teams.json': o.teams || TEAMS,
+    'data/idol_teams_web.json': o.teams || TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),

@@ -192,7 +192,7 @@ class BuilderLogicTests(unittest.TestCase):
 class TeamCardWiringTests(unittest.TestCase):
     def test_team_card_js_hides_dead_links_for_team_and_member(self):
         for needle in (
-            'var SNS_NOT_FOUND_URL = dataUrl("data/sns_not_found.json")',
+            'var SNS_NOT_FOUND_URL = "data/sns_not_found.json"',
             'fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })',
             'function loadSnsNotFound()', 'function isSnsNotFound(scope, plat, url)',
             'if (isSnsNotFound("team", def.key, url)) return;',      # 팀 공식 아이콘

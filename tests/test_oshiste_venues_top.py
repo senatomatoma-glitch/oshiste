@@ -289,7 +289,7 @@ class TeamCardVideoTests(unittest.TestCase):
         self.css = read("assets/team-card.css")
 
     def test_video_section_is_lazy_youtube_nocookie(self):
-        self.assertIn('VIDEOS_URL = dataUrl("data/team_videos.json")', self.js)
+        self.assertIn('var VIDEOS_URL = "data/team_videos.json"', self.js)
         self.assertIn('YT_EMBED = "https://www.youtube-nocookie.com/embed/"', self.js)
         self.assertIn('+ "?rel=0"', self.js)
         self.assertIn("loadVideos", self.js)

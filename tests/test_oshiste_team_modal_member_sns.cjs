@@ -97,6 +97,7 @@ function loadTeamCard(lang, opts) {
   const o = opts || {};
   const docs = {
     'data/idol_teams.json': o.teams || TEAMS,
+    'data/idol_teams_web.json': o.teams || TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -221,9 +222,9 @@ function itemByName(overlay, name) {
 
 test('team-card.js: idol_member_sns.json 지연 로드 + 플랫폼별 경쟁 순위 계산 + 멤버 SNS 행 렌더', () => {
   for (const needle of [
-    'var MEMBER_SNS_URL = dataUrl("data/idol_member_sns.json")',
+    'var MEMBER_SNS_URL = "data/idol_member_sns.json"',
     'fetch(MEMBER_SNS_URL, { cache: "no-cache" })',
-    'var SNS_NOT_FOUND_URL = dataUrl("data/sns_not_found.json")',
+    'var SNS_NOT_FOUND_URL = "data/sns_not_found.json"',
     'fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })',
     'loadSnsNotFound', 'isSnsNotFound', 'snsNotFoundMap',
     'MEMBER_TIKTOK_ICON_SVG',
@@ -293,11 +294,11 @@ test('competitionRanks: 동률은 공동 순위, 다음 순위는 건너뛴다 (
 
 test('모달(JA) =LOVE: 大谷映美里 → X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #<TT순위> 3줄 + X·IG·TT 아이콘 3개 한 줄', async () => {
   const { overlay, fetchCalls } = await openModal('ja', '=LOVE');
-  // idol_member_sns.json 을 ?v= 캐시버스터 + no-cache 로 지연 로드
+  // idol_member_sns.json 을 고정 ?v= 없이 no-cache(ETag 재검증) 로 지연 로드 — ranking.js 와 같은 캐시 키
   const call = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_member_sns.json');
   assert.ok(call, 'idol_member_sns.json fetched lazily');
   assert.equal(call.init.cache, 'no-cache');
-  assert.ok(/\?v=\d+$/.test(String(call.url)), 'member sns ?v= cache buster');
+  assert.equal(String(call.url), 'data/idol_member_sns.json', 'member sns has no ?v= query');
 
   const items = byClass(overlay, 'tc-mp-item');
   const team = teamOf('=LOVE');

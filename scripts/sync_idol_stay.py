@@ -72,6 +72,7 @@ import oshiste_event_end
 from oshiste_event_patches import EVENT_FIELD_PATCHES, apply_event_patches  # noqa: F401 - 재노출(테스트·호출부)
 import oshiste_rookies
 import oshiste_sitemap
+import idol_teams_web
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6218,6 +6219,9 @@ def event_format(ev: dict) -> str:
 # --------------------------------------------------------------------------- teams (성별·구분·장르·target_type)
 
 TEAMS_PATH = os.path.join(BASE, "data", "idol_teams.json")
+# 웹 파생 사본(모달용 idol_teams_web.json · 오시 보드용 idol_teams_index.json) — 매 동기화마다 자동 재생성.
+TEAMS_WEB_PATH = os.path.join(BASE, "data", "idol_teams_web.json")
+TEAMS_INDEX_PATH = os.path.join(BASE, "data", "idol_teams_index.json")
 TEAM_PROFILES_PATH = os.path.join(BASE, "data", "idol_team_profiles.json")
 
 GENRE_TAGS = ("ロック", "ガールズロック", "アイドルロック", "かわいい系", "王道系", "エモ", "ダンス", "ボーカル")
@@ -11720,6 +11724,11 @@ def main(argv=None) -> int:
         print("IDOL_GOODS prices_events=%d items=%d" % (
             goods_doc["count"], sum(len(v["items"]) for v in goods_doc["events"].values())))
         teams_text = json.dumps(teams_doc, ensure_ascii=False, indent=1) + "\n"
+        # 웹 파생 사본(원본은 그대로) — team-card.js 모달용 필드만 / oshi-board.js 용 name·nameKo·photo 만.
+        teams_web_text = idol_teams_web.dump_teams_web(teams_doc)
+        teams_index_text = idol_teams_web.dump_teams_index(teams_doc)
+        print("IDOL_TEAMS_WEB teams=%d bytes=%d index_bytes=%d" % (
+            len(teams_doc["teams"]), len(teams_web_text), len(teams_index_text)))
         tc = teams_doc["counts"]
         print("IDOL_TEAMS teams=%d gender=%s category=%s genres=%s target=%s" % (
             tc["teams"], tc["gender"], tc["category"], tc["genres"], tc["target_type"]))
@@ -11901,6 +11910,8 @@ def main(argv=None) -> int:
             checks.append(("data/idol_korea_auto.json", korea_auto_text))
         checks.append(("data/event_goods_prices.json", goods_text))
         checks.append(("data/idol_teams.json", teams_text))
+        checks.append(("data/idol_teams_web.json", teams_web_text))
+        checks.append(("data/idol_teams_index.json", teams_index_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
         for name, text in landing_docs.items():
@@ -11945,6 +11956,8 @@ def main(argv=None) -> int:
                 wrote.append(write_if_changed(KOREA_AUTO_PATH, korea_auto_text))
             wrote.append(write_if_changed(GOODS_PRICES_PATH, goods_text))
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
+            wrote.append(write_if_changed(TEAMS_WEB_PATH, teams_web_text))
+            wrote.append(write_if_changed(TEAMS_INDEX_PATH, teams_index_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
@@ -12052,7 +12065,7 @@ def main(argv=None) -> int:
             + (["tigetcache"] if tiget_cache_text is not None else []) \
             + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
-            + ["goods", "teams", "json", "planner", "top", "html"] \
+            + ["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "top", "html"] \
             + ["chunk%d" % i for i in range(len(chunk_docs))] + ["chunkclean"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] \

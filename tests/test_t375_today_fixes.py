@@ -69,21 +69,29 @@ class T375TodayEventFixTests(unittest.TestCase):
 
 
 class TeamCardCacheBusterTests(unittest.TestCase):
-    def test_five_json_urls_use_v_query_and_keep_no_cache_policy(self):
+    """2027-01-02 P0-2 · P0-4 — 고정 DATA_VER(?v=) 제거, 모든 데이터 JSON 은 cache:"no-cache" ETag 재검증."""
+
+    def test_json_urls_have_no_fixed_v_query_and_rely_on_etag_revalidation(self):
         js = (ROOT / "assets" / "team-card.js").read_text(encoding="utf-8")
-        self.assertRegex(js, r'var DATA_VER = "\d{8,12}";')
-        self.assertIn("function dataUrl(path)", js)
-        for name, path in (("DATA_URL", "data/idol_teams.json"), ("VIDEOS_URL", "data/team_videos.json"),
-                           ("CHEKI_URL", "data/team_cheki_prices.json"), ("SOCIAL_URL", "data/team_social.json"),
+        # 고정 버전 상수·dataUrl() 캐시버스터 제거(2027-01-02)
+        self.assertNotIn("DATA_VER", js)
+        self.assertNotIn("dataUrl(", js)
+        for name, path in (("DATA_URL", "data/idol_teams_web.json"),
+                           ("VIDEOS_URL", "data/team_videos.json"),
+                           ("CHEKI_URL", "data/team_cheki_prices.json"),
+                           ("SOCIAL_URL", "data/team_social.json"),
+                           ("FOLLOWERS_URL", "data/idol_member_followers.json"),
+                           ("MEMBER_SNS_URL", "data/idol_member_sns.json"),
+                           ("SNS_NOT_FOUND_URL", "data/sns_not_found.json"),
                            ("BOARDS_URL", "data/oshi_boards.json")):
-            self.assertIn('var %s = dataUrl("%s")' % (name, path), js)
-        # 기존 no-cache / no-store 정책은 그대로
-        for name in ("DATA_URL", "VIDEOS_URL", "CHEKI_URL", "SOCIAL_URL"):
+            self.assertIn('var %s = "%s"' % (name, path), js)
             self.assertIn('fetch(%s, { cache: "no-cache" })' % name, js)
-        self.assertIn('fetch(BOARDS_URL, { cache: "no-store" })', js)
-        # ?v= 가 이미 있으면 & 로 잇는다(이중 ? 방지)
-        self.assertIn('path.indexOf("?") === -1 ? "?" : "&"', js)
-        self.assertNotRegex(js, r'var \w+_URL = "data/[^"]+\.json"')
+        # no-store(매번 전체 재다운로드) → no-cache(ETag 조건부 재검증) 로 통일
+        self.assertNotIn('cache: "no-store"', js)
+        self.assertEqual(js.count('cache: "no-cache"'), 8)
+        # 같은 URL 은 페이지 안에서 한 번만 — ranking.js 와 공유하는 공용 캐시
+        self.assertIn("function sharedJsonDoc(url, startFetch)", js)
+        self.assertIn("window.__oshisteJsonCache", js)
 class HeroinesCountdownEnhanceTests(unittest.TestCase):
     """2026-12-31 HEROINES COUNTDOWN 26/27 타임테이블 보강(IMG_5468) + 12/30 EVE labelKo 오타 1줄 수정."""
 

@@ -55,6 +55,7 @@ function byClass(root, cls) { return walk(root).filter((n) => n.nodeType === 1 &
 function loadTeamCard(lang) {
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -165,6 +166,6 @@ test('CSS: .tc-bio 줄바꿈 규칙(overflow-wrap · line-break: strict) + .nw {
   assert.ok(LANDING_CSS.includes('.nw { white-space: nowrap; }'), 'landing.css .nw');
   assert.ok(IDOL_STAY.includes('.nw { white-space: nowrap; }'), 'idol-stay.html .nw');
   // 페이지가 team-card.js / css 최신 버전을 쓴다 (2027-01-01 bump)
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102a'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102b'));
   assert.ok(IDOL_STAY.includes('assets/team-card.css?v=20270101b'));
 });

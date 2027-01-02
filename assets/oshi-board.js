@@ -7,7 +7,8 @@
   "use strict";
 
   var DATA_URL = "data/oshi_boards.json";
-  var TEAMS_URL = "data/idol_teams.json";
+  // 오시 보드용 초경량 팀 인덱스 — name · nameKo · photo 3개 필드만(전체 idol_teams.json 은 1.1MB gz 라 쓰지 않는다).
+  var TEAMS_URL = "data/idol_teams_index.json";
   var LANG_KEY = "oshiste_lang";
 
   // 폼 링크 정본(대체값) — config 탭 meta.forms 가 있으면 그걸 우선한다.
@@ -22,7 +23,7 @@
     }
   };
 
-  // 인기 팀 바로 신청 링크 (게시판 0건일 때). nameKo 는 data/idol_teams.json 의 nameKo 와 같은 값.
+  // 인기 팀 바로 신청 링크 (게시판 0건일 때). nameKo 는 data/idol_teams_index.json 의 nameKo 와 같은 값.
   var POPULAR = [
     { nameJa: "ディノゾール", nameKo: "디노조루" },
     { nameJa: "みありー", nameKo: "미아리" },

@@ -132,7 +132,7 @@ class TeamCardRenderTests(unittest.TestCase):
         self.assertIn(".tc-overlay", css)
         self.assertIn(".tc-sheet", css)
         self.assertIn(".tc-ava-fallback", css)
-        for needle in ("data/idol_teams.json", "tc-ava-fallback", "Escape",
+        for needle in ("data/idol_teams_web.json", "sharedJsonDoc", "tc-ava-fallback", "Escape",
                        "viewOtherShows", "x.com/search", "docs.google.com/forms",
                        "activeMonth"):
             self.assertIn(needle, js)

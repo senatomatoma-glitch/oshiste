@@ -1,33 +1,44 @@
 /* 오시스테(推しステ) 출연진 프로필 카드 모달
  * - 공연 카드 안의 출연 칩(.act-chip.team-link[data-team]) 클릭 시 바텀시트 모달 표시
- * - data/idol_teams.json을 클릭 시 1회 fetch 후 메모리 캐시
+ * - data/idol_teams_web.json(웹 사본)을 클릭 시 1회 fetch 후 메모리 캐시
  * - 사진 없음/로드 실패 → 그라데이션 이니셜 아바타로 자동 폴백
  */
 (function () {
   "use strict";
 
-  // JSON 데이터 5종 캐시 버스터(T-375) — 배포일 버전(?v=)을 붙여 브라우저·CDN 캐시를 비운다.
-  // fetch 의 캐시 정책(no-cache / no-store)은 그대로 둔다.
-  var DATA_VER = "20261230";
-  function dataUrl(path) { return path + (path.indexOf("?") === -1 ? "?" : "&") + "v=" + DATA_VER; }
-  var DATA_URL = dataUrl("data/idol_teams.json");
+  // 데이터 JSON 은 고정 버전 쿼리(?v=) 없이 cache:"no-cache" 로 매번 ETag 재검증한다
+  // (변경 없으면 304·0바이트, 바뀌면 즉시 최신본). 같은 URL 은 페이지 안의 다른 스크립트(ranking.js 등)와
+  // 공용 캐시(window.__oshisteJsonCache)로 한 번만 받는다.
+  var DATA_URL = "data/idol_teams_web.json";  // 웹 모달용 사본(idol_teams.json 에서 웹 미사용 필드 제거)
   // 대표곡 공식 MV/공식 라이브 영상(data/team_videos.json) — 모달을 열 때 1회만 lazy fetch.
-  var VIDEOS_URL = dataUrl("data/team_videos.json");
+  var VIDEOS_URL = "data/team_videos.json";
   // 📸 팀별 상시 체키·특전회 요금표(data/team_cheki_prices.json) — 모달을 열 때 1회만 lazy fetch.
-  var CHEKI_URL = dataUrl("data/team_cheki_prices.json");
+  var CHEKI_URL = "data/team_cheki_prices.json";
   // 🔗 팀 공식 SNS 통합 목록(data/team_social.json — 시트 3탭 + 프로필 + MV 병합본).
   //    X · Instagram · YouTube · TikTok 공식 아이콘 버튼의 1차 출처다(로드 실패 시 기존 links 로 폴백).
-  var SOCIAL_URL = dataUrl("data/team_social.json");
+  var SOCIAL_URL = "data/team_social.json";
   // 🏆 멤버·그룹 X 팔로워 랭킹(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
   //    팀 헤더의 🏆 순위 배지 · 멤버 칸의 팔로워·#순위 배지에 쓴다. 실패해도 카드 기본 동작은 그대로.
-  var FOLLOWERS_URL = dataUrl("data/idol_member_followers.json");
+  //    ranking.html 에서는 ranking.js 가 먼저 받은 같은 URL 문서를 공용 캐시에서 재사용한다(중복 fetch 0).
+  var FOLLOWERS_URL = "data/idol_member_followers.json";
   // 📊 멤버별 SNS(X·Instagram·TikTok) 팔로워 실측값(data/idol_member_sns.json) — 모달을 열 때 1회만 lazy fetch.
   //    멤버 카드의 플랫폼별 미니 배지(X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #4)와 플랫폼별 순위에 쓴다.
-  var MEMBER_SNS_URL = dataUrl("data/idol_member_sns.json");
+  var MEMBER_SNS_URL = "data/idol_member_sns.json";
   // 🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록(data/sns_not_found.json) — 모달을 열 때 1회만 lazy fetch.
   //    수집 결과에서 status=not_found 로 확정된 URL만 담는다(pending/private/failed·교정된 URL 은 넣지 않는다).
   //    team = 팀 공식 SNS 아이콘 버튼, member = 멤버 카드 개인 SNS 아이콘을 같은 URL 이면 숨긴다.
-  var SNS_NOT_FOUND_URL = dataUrl("data/sns_not_found.json");
+  var SNS_NOT_FOUND_URL = "data/sns_not_found.json";
+  // 공용 JSON 문서 캐시 — 같은 URL 은 페이지 안에서 한 번만 받는다(ranking.js 와 window.__oshisteJsonCache 공유).
+  // 실패한 요청은 캐시에서 지워 다음 호출이 다시 시도할 수 있게 한다.
+  var JSON_DOC_CACHE = (typeof window !== "undefined")
+    ? (window.__oshisteJsonCache || (window.__oshisteJsonCache = {})) : {};
+  function sharedJsonDoc(url, startFetch) {
+    if (JSON_DOC_CACHE[url]) return JSON_DOC_CACHE[url];
+    var p = startFetch();
+    JSON_DOC_CACHE[url] = p;
+    p.catch(function () { if (JSON_DOC_CACHE[url] === p) delete JSON_DOC_CACHE[url]; });
+    return p;
+  }
   var MEMBER_SNS_PLATS = ["x", "instagram", "tiktok"];
   var MEMBER_SNS_SHORT = { x: "X", instagram: "IG", tiktok: "TT" };
   // 공식 SNS 아이콘 버튼 정의(순서 고정) — 라벨·아이콘은 공식 브랜드 표시를 쓴다.
@@ -57,7 +68,7 @@
     return SUBMIT_FORM_URLS[getLang()] || SUBMIT_FORM_URLS.ja;
   }
   // 아티스트별 오시 게시판 — 승인된 팀이면 게시판으로, 미개설 팀이면 게시판장 신청 안내로 연결.
-  var BOARDS_URL = dataUrl("data/oshi_boards.json");
+  var BOARDS_URL = "data/oshi_boards.json";
   var BOARD_PAGE = "oshi-board.html";
   var GENRE_KO = {
     "ロック": "록",
@@ -276,11 +287,13 @@
     if (teamMap) return Promise.resolve(teamMap);
     if (!teamsPromise) {
       // no-cache: ETag 조건부 재검증(안 바뀌면 304, 바뀌면 즉시 최신본) — 새벽 전수 갱신 뒤 옛 캐시가 남지 않게 한다.
-      teamsPromise = fetch(DATA_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      teamsPromise = sharedJsonDoc(DATA_URL, function () {
+        return fetch(DATA_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var map = new Map();
           var teams = (doc && doc.teams) || [];
@@ -314,11 +327,13 @@
   function loadVideos() {
     if (videoMap) return Promise.resolve(videoMap);
     if (!videosPromise) {
-      videosPromise = fetch(VIDEOS_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      videosPromise = sharedJsonDoc(VIDEOS_URL, function () {
+        return fetch(VIDEOS_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var map = new Map();
           var teams = (doc && doc.teams) || [];
@@ -343,11 +358,13 @@
   function loadBoards() {
     if (boardMap) return Promise.resolve(boardMap);
     if (!boardsPromise) {
-      boardsPromise = fetch(BOARDS_URL, { cache: "no-store" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      boardsPromise = sharedJsonDoc(BOARDS_URL, function () {
+        return fetch(BOARDS_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var map = new Map();
           var boards = (doc && doc.boards) || [];
@@ -382,11 +399,13 @@
   function loadCheki() {
     if (chekiMap) return Promise.resolve(chekiMap);
     if (!chekiPromise) {
-      chekiPromise = fetch(CHEKI_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      chekiPromise = sharedJsonDoc(CHEKI_URL, function () {
+        return fetch(CHEKI_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var map = new Map();
           var teams = (doc && doc.teams && typeof doc.teams === "object") ? doc.teams : {};
@@ -427,11 +446,13 @@
     if (socialMap) return Promise.resolve(socialMap);
     if (!socialPromise) {
       // no-cache: 팀 소셜 시트 병합본이 갱신되면 ETag 재검증으로 즉시 최신을 받는다.
-      socialPromise = fetch(SOCIAL_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      socialPromise = sharedJsonDoc(SOCIAL_URL, function () {
+        return fetch(SOCIAL_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var map = new Map();
           var teams = (doc && doc.teams && typeof doc.teams === "object") ? doc.teams : {};
@@ -476,11 +497,13 @@
   function loadFollowers() {
     if (followerTeamMap) return Promise.resolve(followerTeamMap);
     if (!followersPromise) {
-      followersPromise = fetch(FOLLOWERS_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      followersPromise = sharedJsonDoc(FOLLOWERS_URL, function () {
+        return fetch(FOLLOWERS_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           if (!doc || !Array.isArray(doc.members) || !Array.isArray(doc.teams)) {
             throw new Error("bad schema");
@@ -575,11 +598,13 @@
   function loadMemberSns() {
     if (memberSnsByHandle) return Promise.resolve(memberSnsByHandle);
     if (!memberSnsPromise) {
-      memberSnsPromise = fetch(MEMBER_SNS_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      memberSnsPromise = sharedJsonDoc(MEMBER_SNS_URL, function () {
+        return fetch(MEMBER_SNS_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           if (!doc || !Array.isArray(doc.members)) throw new Error("bad schema");
           var byHandle = new Map(), byIg = new Map(), byTt = new Map();
@@ -634,11 +659,13 @@
   function loadSnsNotFound() {
     if (snsNotFoundMap) return Promise.resolve(snsNotFoundMap);
     if (!snsNotFoundPromise) {
-      snsNotFoundPromise = fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
-          return res.json();
-        })
+      snsNotFoundPromise = sharedJsonDoc(SNS_NOT_FOUND_URL, function () {
+        return fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
         .then(function (doc) {
           var out = { member: {}, team: {} };
           ["member", "team"].forEach(function (scope) {
@@ -1789,15 +1816,32 @@
     return null;
   }
 
+  /* X 팔로워·랭킹 폴백 키 — SNS 합계가 동률이거나 미실측일 때의 차선 기준. */
+  function memberXFallbackKey(m, team) {
+    if (!m || m.restricted) return null;
+    var mr = findMemberRank(m, team, team && team.name);
+    if (!mr) return null;
+    var f = Number(mr.followers), r = Number(mr.rank);
+    var hasF = mr.followers !== null && mr.followers !== undefined && isFinite(f) && f > 0;
+    var hasR = mr.rank !== null && mr.rank !== undefined && isFinite(r) && r > 0;
+    if (!hasF && !hasR) return null;
+    return { followers: hasF ? f : -1, rank: hasR ? r : 9007199254740991 };
+  }
+
   function sortMemberProfilesBySns(list, team) {
     var rows = (Array.isArray(list) ? list : []).map(function (m, i) {
-      return { m: m, i: i, total: memberSnsTotal(m, team) };
+      return { m: m, i: i, total: memberSnsTotal(m, team), x: memberXFallbackKey(m, team) };
     });
     rows.sort(function (a, b) {
-      if (a.total === null && b.total === null) return a.i - b.i;
-      if (a.total === null) return 1;
-      if (b.total === null) return -1;
-      if (b.total !== a.total) return b.total - a.total;
+      var an = a.total === null, bn = b.total === null;
+      if (an !== bn) return an ? 1 : -1;
+      if (!an && b.total !== a.total) return b.total - a.total;
+      // 동률·미실측: X 팔로워 많은 순 → 랭킹(작은 순) → 원래 공식 순서
+      if (a.x && b.x) {
+        if (b.x.followers !== a.x.followers) return b.x.followers - a.x.followers;
+        if (a.x.rank !== b.x.rank) return a.x.rank - b.x.rank;
+      } else if (a.x) return -1;
+      else if (b.x) return 1;
       return a.i - b.i;
     });
     return rows.map(function (r) { return r.m; });
@@ -1855,9 +1899,10 @@
   }
 
   /* ── 단독 공연(출연 1팀) 카드: 출연 칩 바로 아래에 멤버 사진·이름·개인 𝕏 를 클릭 없이 노출 ──
-   *  - 출연 팀이 정확히 1팀(team-link 1개)이고 그 팀이 idol_teams.json 의 memberProfiles 를 가질 때만.
+   *  - 출연 팀이 정확히 1팀(team-link 1개)이고 그 팀이 idol_teams_web.json 의 memberProfiles 를 가질 때만.
    *  - 2팀 이상(합동·서킷·대반)이나 memberProfiles 가 없는 팀은 아무 영역도 만들지 않는다.
-   *  - 상세(상세 · 팁)를 열 때 idol_teams.json 을 1회 lazy fetch(cache: no-cache)해 붙인다. */
+   *  - 상세(상세 · 팁)를 열 때 idol_teams_web.json 을 1회 lazy fetch(cache: no-cache)해 붙인다.
+   *  - 멤버 순서는 모달과 같은 sortMemberProfilesBySns 기준(SNS 합계 내림차순 · 동률/미실측은 X 팔로워·랭킹순). */
   function soloChips(row) {
     if (!row || typeof row.querySelectorAll !== "function") return [];
     var list = row.querySelectorAll(".act-chip.team-link[data-team]");
@@ -1888,6 +1933,9 @@
   function buildSoloMemberBlock(team) {
     var list = memberProfilesView(team);
     if (!list.length) return null;
+    // 📊 이벤트 카드 안 멤버 미리보기도 모달과 같은 순서 — SNS 합계(X+IG+TT) 내림차순
+    //    (동률·미실측은 X 팔로워·랭킹순 → 원래 공식 순서).
+    list = sortMemberProfilesBySns(list, team);
     var lang = getLang();
     var tr = I18N[lang] || I18N.ko;
     var box = el("div", "solo-members");
@@ -2365,6 +2413,67 @@
     return true;
   }
 
+  /* 📊 열린 공연 카드 안 멤버 미리보기(.solo-members) 순서를 모달과 같은 기준
+   *    (SNS 합계 X+IG+TT 내림차순 · 동률/미실측은 X 팔로워·랭킹순 · 원래 순서)으로 맞춘다.
+   *    데이터(idol_member_sns.json · idol_member_followers.json)가 도착할 때마다 다시 불러 준다. */
+  function resortSoloMemberBlocks() {
+    if (typeof document === "undefined" || !document.querySelectorAll) return;
+    var blocks = document.querySelectorAll(".solo-members");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var teamName = (block.getAttribute && block.getAttribute("data-team")) || "";
+      if (!teamName || !teamMap) return;
+      var team = teamMap.get(normName(teamName)) || null;
+      if (!team) return;
+      var grid = null;
+      var bkids = block.childNodes || [];
+      for (var i = 0; i < bkids.length; i++) {
+        var bk = bkids[i];
+        if (bk && bk.nodeType === 1 && String(bk.className || "").split(/\s+/).indexOf("solo-members-grid") >= 0) { grid = bk; break; }
+      }
+      if (!grid) return;
+      var nodes = [], byName = {};
+      var gkids = grid.childNodes || [];
+      for (var j = 0; j < gkids.length; j++) {
+        var n = gkids[j];
+        if (!n || n.nodeType !== 1 || String(n.className || "").split(/\s+/).indexOf("solo-member") < 0) continue;
+        var key = (n.getAttribute && n.getAttribute("data-m-name")) || "";
+        nodes.push(n);
+        if (!byName[key]) byName[key] = [];
+        byName[key].push(n);
+      }
+      if (nodes.length < 2) return;
+      var sorted = sortMemberProfilesBySns(memberProfilesView(team), team);
+      if (sorted.length !== nodes.length) return;
+      var ordered = [], used = {};
+      for (var k = 0; k < sorted.length; k++) {
+        var nm = String(sorted[k].name || "");
+        var arr = byName[nm];
+        var idx = used[nm] || 0;
+        if (!arr || idx >= arr.length) return;   // 매칭 실패 — 순서를 건드리지 않는다
+        used[nm] = idx + 1;
+        ordered.push(arr[idx]);
+      }
+      var same = true;
+      for (var t = 0; t < nodes.length; t++) { if (nodes[t] !== ordered[t]) { same = false; break; } }
+      if (same) return;
+      while (grid.childNodes.length) grid.removeChild(grid.childNodes[0]);
+      for (var q = 0; q < ordered.length; q++) grid.appendChild(ordered[q]);
+    });
+  }
+
+  var soloMemberSnsLoading = false;
+  function ensureSoloMemberSnsLoaded() {
+    if (memberSnsByHandle) { resortSoloMemberBlocks(); return; }
+    if (soloMemberSnsLoading) return;
+    if (typeof document === "undefined" || !document.querySelectorAll) return;
+    if (!document.querySelectorAll(".solo-members").length) return;   // 멤버 미리보기 없음 → 불필요한 로드 안 함
+    soloMemberSnsLoading = true;
+    loadMemberSns().then(function () {
+      soloMemberSnsLoading = false;
+      resortSoloMemberBlocks();
+    }).catch(function () { soloMemberSnsLoading = false; });
+  }
+
   var soloLoading = false;
   var soloSnsLoading = false;
   var soloSnsDeadLoading = false;
@@ -2386,8 +2495,12 @@
         soloLoading = false;
         var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
         Array.prototype.forEach.call(open, function (c) { applySoloMemberBlock(c); });
+        ensureSoloMemberSnsLoaded();
+        resortSoloMemberBlocks();
       }).catch(function () { soloLoading = false; });
     }
+    // 📊 멤버 미리보기 순서 — 모달과 같은 SNS 합계(X+IG+TT) 기준. 데이터 도착 시 다시 정렬한다.
+    ensureSoloMemberSnsLoaded();
     // 🔗 미니 공식 SNS 아이콘 — team_social.json 이 도착한 뒤에 붙인다. 실패하면 links 폴백으로 붙인다.
     //    🧹 죽은 링크(not_found) 목록이 아직 없으면 먼저 불러온 뒤에 그린다(죽은 아이콘을 먼저 그리지 않게).
     if (!snsNotFoundMap && !snsNotFoundError) {
@@ -2420,12 +2533,14 @@
     if (followerTeamMap) {
       applySoloRankBadge(card);
       applySoloFollowerBadges(card);
+      resortSoloMemberBlocks();
     } else if (!soloRankLoading) {
       soloRankLoading = true;
       loadFollowers().then(function () {
         soloRankLoading = false;
         var open = document.querySelectorAll ? document.querySelectorAll(".ticket.open") : [];
         Array.prototype.forEach.call(open, function (c) { applySoloRankBadge(c); applySoloFollowerBadges(c); });
+        resortSoloMemberBlocks();
       }).catch(function () { soloRankLoading = false; });
     }
   }
@@ -2761,7 +2876,8 @@
       applyFollowers: applySoloFollowerBadges,
       syncRank: syncSoloRankBadge,
       syncMember: syncSoloMemberBadge,
-      refreshBadges: refreshSoloRankBadges
+      refreshBadges: refreshSoloRankBadges,
+      resort: resortSoloMemberBlocks
     },
     _chipRank: {
       refresh: refreshChipRank,

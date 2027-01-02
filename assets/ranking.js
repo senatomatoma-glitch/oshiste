@@ -1949,11 +1949,7 @@
   function loadMemberSns() {
     if (state.memberSns || state.memberSnsLoading) return;
     state.memberSnsLoading = true;
-    fetch(MEMBER_SNS_DATA_URL, { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    fetchJsonShared(MEMBER_SNS_DATA_URL)
       .then(function (doc) {
         state.memberSnsLoading = false;
         if (!doc || !Array.isArray(doc.members)) throw new Error("bad schema");
@@ -2137,14 +2133,26 @@
   }
 
   /* ---------- 데이터 로드 ---------- */
-  function loadSns() {
-    if (state.sns || state.snsLoading) return;
-    state.snsLoading = true;
-    fetch(SNS_DATA_URL, { cache: "no-store" })
+  /* 같은 URL JSON 은 페이지 안에서 한 번만 받아 공용 캐시(window.__oshisteJsonCache)에 둔다 — team-card.js 와 공유.
+   * cache:"no-cache" 로 매번 ETag 재검증(변경 없으면 304·0바이트) — no-store 와 신선도는 같고 재방문이 가볍다.
+   * 실패한 요청은 캐시에서 지워 다음 호출이 다시 시도할 수 있게 한다. */
+  function fetchJsonShared(url) {
+    var cache = (typeof window !== "undefined")
+      ? (window.__oshisteJsonCache || (window.__oshisteJsonCache = {})) : {};
+    if (cache[url]) return cache[url];
+    var p = fetch(url, { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
-      })
+      });
+    cache[url] = p;
+    p.catch(function () { if (cache[url] === p) delete cache[url]; });
+    return p;
+  }
+  function loadSns() {
+    if (state.sns || state.snsLoading) return;
+    state.snsLoading = true;
+    fetchJsonShared(SNS_DATA_URL)
       .then(function (doc) {
         state.snsLoading = false;
         if (!doc || !Array.isArray(doc.teams)) throw new Error("bad schema");
@@ -2166,11 +2174,7 @@
     state.failed = false;
     show(loading);
     hide(errorBox);
-    fetch(DATA_URL, { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    fetchJsonShared(DATA_URL)
       .then(function (doc) {
         if (!doc || !Array.isArray(doc.members) || !Array.isArray(doc.teams)) throw new Error("bad schema");
         state.data = doc;

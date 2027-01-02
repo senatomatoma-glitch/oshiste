@@ -144,6 +144,7 @@ function loadApi(lang, opts) {
   const withFollowers = !(opts && opts.noFollowers);
   const docs = {
     'data/idol_teams.json': TEAMS,
+    'data/idol_teams_web.json': TEAMS,
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
@@ -435,5 +436,5 @@ test('idol-stay.html: まんぷく祭(portal-idol-2a005de762) 카드는 출연 1
   assert.equal((html.match(/class="act-chip team-link"/g) || []).length, 1, 'single team chip');
   assert.ok(html.includes('data-team="びっくえんじぇる"'));
   assert.ok(html.includes('data-ko="팀 정보" data-ja="チーム情報"'));
-  assert.ok(html.includes('assets/team-card.js?v=20270102a') || PAGE.includes('assets/team-card.js?v=20270102a'));
+  assert.ok(html.includes('assets/team-card.js?v=20270102b') || PAGE.includes('assets/team-card.js?v=20270102b'));
 });

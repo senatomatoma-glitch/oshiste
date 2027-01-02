@@ -25,5 +25,5 @@ test('oshi-board.js: fetch 는 모두 no-cache/ no-store(force-cache 0건)', () 
   assert.equal(js.includes('force-cache'), false, 'force-cache must be gone');
   assert.ok(js.includes('fetch(TEAMS_URL, { cache: "no-cache" })'));
   const page = read('oshi-board.html');
-  assert.ok(page.includes('assets/oshi-board.js?v=20261227'));
+  assert.ok(page.includes('assets/oshi-board.js?v=20270102a'));
 });

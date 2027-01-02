@@ -125,7 +125,7 @@ function tagsIn(html) {
 
 test('#119238 asset versions: ranking.css v=20270101b · ranking.js v=20270101b (2027-01-01 복원·수정 bump)', () => {
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270101b'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.css?v=20270101a'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
 });
