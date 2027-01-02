@@ -104,7 +104,9 @@ class TikTokRetry3Tests(unittest.TestCase):
             self.assertEqual(mt.get("tiktokUrl"), c["url"], h)
         pc = sum(1 for t in self.prof["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         tc = sum(1 for t in self.teams["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
-        self.assertEqual(pc, 3128)
+        # 2027-01-02 Phase 2(member_sns_url_sync) 가 idol_member_sns 실측(TT>0)의 빈 칸 tiktokUrl 을 채워
+        # 프로필 마스터는 3128 → 3456 로 늘었다. 빈 칸만 채우므로 줄지는 않는다(하한만 둔다).
+        self.assertGreaterEqual(pc, 3456)
         self.assertGreaterEqual(tc, 3128)
 
     def test_no_forbidden_sources(self):

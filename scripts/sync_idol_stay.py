@@ -11345,13 +11345,30 @@ def main(argv=None) -> int:
                         len(_ns.get("confirmed") or []), len(_ns.get("conflicts") or [])))
             except Exception as exc:  # noqa: BLE001 — 스캔 실패가 메인 동기화를 막지 않는다
                 print("NEW_SNS_SCAN error %s" % type(exc).__name__)
+        # 🔗 멤버 SNS URL 자동 동기화(0크레딧 · 2027-01-02 Phase 2 · 오늘 `란` 사고의 구조적 0건)
+        #    idol_member_sns 실측(IG/TT > 0)이 있는데 memberProfiles 에 URL 이 빈 칸인 멤버를 채운다.
+        #    빈 칸만 · 보호/충돌/죽은 링크/제거 핸들 스킵 · 이미 값 있으면 절대 덮지 않는다(member_sns_url_sync.py).
+        #    같은 5분 실행 안에서 프로필 → idol_teams → idol_teams_web 까지 한 번에 반영된다(워크플로 수정 불필요).
+        #    환경변수 OSHISTE_MEMBER_SNS_URL_SYNC=0 으로 끈다(기본 1).
+        sns_url_changed = False
+        if not dry and os.environ.get("OSHISTE_MEMBER_SNS_URL_SYNC", "1").strip() != "0":
+            try:
+                import member_sns_url_sync as _member_sns_sync
+                _ms = _member_sns_sync.run(BASE, apply=True)
+                sns_url_changed = bool(_ms.get("applied"))
+                print("MEMBER_SNS_URL_SYNC filled_ig=%d filled_tt=%d rows=%d members=%d teams=%d conflicts=%d skipped=%d missing_after=%s changed=%s" % (
+                    _ms["filled"]["instagram"], _ms["filled"]["tiktok"], _ms["rows"], _ms["members"], _ms["teams"],
+                    len(_ms["conflicts"]), _ms["skippedCount"], _ms.get("missingAfter"),
+                    str(_ms.get("changed")).lower()))
+            except Exception as exc:  # noqa: BLE001 — URL 동기화 실패가 메인 동기화를 막지 않는다
+                print("MEMBER_SNS_URL_SYNC error %s" % type(exc).__name__)
         cur_hash = inputs_hash()
 
         try:
             gate = int(os.environ.get("IDOL_GATE_MINUTES", "25"))
         except ValueError:
             gate = 25
-        if gate > 0 and not dry and os.environ.get("IDOL_FORCE", "") != "1" and not auto_merged:
+        if gate > 0 and not dry and os.environ.get("IDOL_FORCE", "") != "1" and not auto_merged and not sns_url_changed:
             age = _gate_age_minutes(now)
             if age is not None and 0 <= age < gate:
                 if _gate_input_hash() == cur_hash:
@@ -12095,6 +12112,15 @@ def main(argv=None) -> int:
             raise
         except Exception as exc:  # noqa: BLE001 — 검사 자체가 실패해도 원인은 로그로 남긴다
             print("TEAM_IDS_CHECK error %s" % type(exc).__name__)
+        # 🔗 재발 가드(2027-01-02 Phase 2) — "실측>0 인데 memberProfiles URL 빈 칸" 이 남았는지 매 실행 출력.
+        #    0 이 아니면 다음 실행의 MEMBER_SNS_URL_SYNC 가 채운다(보호·충돌·죽은 링크는 스킵이라 세지 않는다).
+        try:
+            import member_sns_url_sync as _member_sns_sync
+            _drift = _member_sns_sync.drift_count(BASE)
+            print("MEMBER_SNS_URL_DRIFT missing=%d ig=%d tt=%d skipped=%d conflicts=%d" % (
+                _drift["rows"], _drift["instagram"], _drift["tiktok"], _drift["skipped"], _drift["conflicts"]))
+        except Exception as exc:  # noqa: BLE001
+            print("MEMBER_SNS_URL_DRIFT error %s" % type(exc).__name__)
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + (["tdcache"] if td_cache_text is not None else []) \
             + (["tigetcache"] if tiget_cache_text is not None else []) \
