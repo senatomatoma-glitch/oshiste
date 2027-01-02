@@ -352,18 +352,17 @@
   ],
   "manual_added": 1,
   "manual_patched": 0,
-  "age_hours": 6.9,
+  "age_hours": 7.5,
   "events_now": 2793,
   "ticketdive_refresh": {
-   "status": "cached",
-   "pages_ok": 0,
+   "pages_ok": 141,
    "pages_failed": 0,
-   "records": 927,
-   "kept": 927,
-   "fetchedAt": "2027-01-02T16:46:54+09:00",
-   "td_added": 16,
-   "td_patched": 2,
-   "td_expanded": 0
+   "records": 1104,
+   "kept": 928,
+   "status": "collected",
+   "td_added": 17,
+   "td_patched": 3,
+   "td_expanded": 1
   }
  },
  "events": [
@@ -753,45 +752,6 @@
     "eventernote",
     "idol_live"
    ]
-  },
-  {
-   "id": "portal-idol-5c616995df",
-   "cat": "chika",
-   "catLabel": "지하아이돌",
-   "region": "osaka",
-   "regionLabel": "오사카",
-   "nook": true,
-   "auto": true,
-   "portal": true,
-   "sourceSite": "idolgenba",
-   "detailUrl": "https://idolgenba.com/events/9e5d7a84-de65-457e-88ff-13c0673280c3",
-   "artist": "わがまま☆PARTY～ドン・キホーテ梅田SP～",
-   "tour": "출처: 아이돌 현장",
-   "venue": "ドン・キホーテ梅田本店",
-   "start": "2027-01-02",
-   "end": "2027-01-02",
-   "dateLabel": "2027.1.2(토)",
-   "time": "START 15:30",
-   "openTime": "",
-   "startTime": "15:30",
-   "timeText": "",
-   "lineup": [
-    "早乙女麗那"
-   ],
-   "price": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "overlapNote": null,
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-02",
-    "checkout": "2027-01-03",
-    "nights": 1,
-    "adults": 2
-   },
-   "searchQuery": "Kita-Ward--Osaka--Japan",
-   "search": "わがまま☆party～ドン・キホーテ梅田sp～ ドン・キホーテ梅田本店 早乙女麗那",
-   "tourJa": "出典：アイドル現場",
-   "eventType": "インストア"
   },
   {
    "id": "portal-idol-78c062c362",
@@ -35474,7 +35434,8 @@
     "美味しい曖昧",
     "mimi kiddy",
     "BELLRING少女ハート",
-    "PIGMONZ"
+    "PIGMONZ",
+    "クマリデパート"
    ],
    "price": "¥3,000〜",
    "ticketNote": "최신 정보는 공식 페이지에서 확인",
@@ -35487,7 +35448,7 @@
     "adults": 2
    },
    "searchQuery": "Shibuya--Tokyo--Japan",
-   "search": "saboriryu 恵比寿リキッドルーム ma’scar’piece situasion ringwanderung ジエメイ afters 猫の眼に宇宙 点染テンセイ少女。 nuance アストレイル zanka クモリノチ。 fokalite 折原伊桜 美味しい曖昧 mimi kiddy bellring少女ハート pigmonz",
+   "search": "saboriryu 恵比寿リキッドルーム ma’scar’piece situasion ringwanderung ジエメイ afters 猫の眼に宇宙 点染テンセイ少女。 nuance アストレイル zanka クモリノチ。 fokalite 折原伊桜 美味しい曖昧 mimi kiddy bellring少女ハート pigmonz クマリデパート",
    "tourJa": "出典：TicketDive",
    "ticketLinks": [
     {
@@ -126542,6 +126503,50 @@
    ]
   },
   {
+   "id": "portal-tick-ffe61f5465",
+   "cat": "chika",
+   "catLabel": "지하아이돌",
+   "region": "tokyo",
+   "regionLabel": "도쿄·요코하마",
+   "nook": false,
+   "auto": true,
+   "portal": true,
+   "sourceSite": "ticketdive",
+   "detailUrl": "https://ticketdive.com/event/latte_6th",
+   "artist": "純粋カフェラッテ 『6th ONEMAN LIVE -TOUMEI-透明』",
+   "tour": "출처: TicketDive",
+   "venue": "GRIT at Shibuya",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "dateLabel": "2027.2.7(일)",
+   "time": "OPEN 15:00 / START 16:00",
+   "openTime": "15:00",
+   "startTime": "16:00",
+   "timeText": "OPEN 15:00 / START 16:00",
+   "lineup": [
+    "純粋カフェラッテ"
+   ],
+   "price": "",
+   "ticketNote": "최신 정보는 공식 페이지에서 확인",
+   "overlapNote": null,
+   "stay": {
+    "mode": "fixed",
+    "checkin": "2027-02-07",
+    "checkout": "2027-02-08",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Shibuya--Tokyo--Japan",
+   "search": "純粋カフェラッテ 『6th oneman live -toumei-透明』 grit at shibuya 純粋カフェラッテ",
+   "tourJa": "出典：TicketDive",
+   "ticketLinks": [
+    {
+     "label": "티켓",
+     "url": "https://ticketdive.com/event/latte_6th"
+    }
+   ]
+  },
+  {
    "id": "portal-even-118a1ed915",
    "cat": "chika",
    "catLabel": "지하아이돌",
@@ -145853,5 +145858,5 @@
    ]
   }
  ],
- "ticketdiveRefreshedAt": "2027-01-02T17:18:17+09:00"
+ "ticketdiveRefreshedAt": "2027-01-02T17:53:12+09:00"
 }

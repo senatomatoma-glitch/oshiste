@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T17:18:17+09:00",
+ "generatedAt": "2027-01-02T17:53:12+09:00",
  "note": "팀 단위 속성. gender=male/female/mixed/null · category=underground/major/artist/null · genres=複数タグ · target_type=idol/artist/character/celebrity. 근거 없는 값은 비움(null/[]).",
  "counts": {
   "teams": 5429,
@@ -28201,6 +28201,91 @@
    ]
   },
   {
+   "name": "クマリデパート",
+   "teamId": "trccm55",
+   "gender": null,
+   "category": "major",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "curated",
+    "livehouse",
+    "portal"
+   ],
+   "eventCount": 10,
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-a53311df23 · TuneCore Japan https://www.tunecore.co.jp/artists?id=982810 · lit.link https://lit.link/qumalidepart · 공식 사이트 https://www.qumalidepart.com/ · 2026-12-29 라운드8: bioJa 인원 문구 ６人組→5人組 정정(小田アヤネ 2026-11-27 졸업 → 공식 멤버 페이지 2026-11-30 갱신 5명 체제, 데이터 members 5명과 일치). · 2026-12-29 라운드11 별칭 승격: '七瀬マナ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '桃々シオン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '楓フウカ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '葵ミヅキ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '鈴音リン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
+   "photo": "assets/teams/t8884cef4.webp",
+   "bioJa": "『世界のこころのデパート』をコンセプトに活動する5人組アイドルグループ。ご来店いただいた全てのお客様に幸せと笑顔をお届けします。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "七瀬 マナ",
+    "桃々シオン",
+    "楓 フウカ",
+    "葵 ミヅキ",
+    "鈴音リン"
+   ],
+   "links": {
+    "x": "https://x.com/qumalidepart",
+    "official": "https://www.qumalidepart.com/",
+    "instagram": "https://www.instagram.com/qumalidepart/",
+    "tiktok": "https://www.tiktok.com/@qumalidepart",
+    "youtube": "https://www.youtube.com/@qumalidepart",
+    "link": "https://lit.link/qumalidepart"
+   },
+   "memberProfiles": [
+    {
+     "name": "七瀬 マナ",
+     "nameKo": "시치세 마나",
+     "photo": "assets/teams/t8884cef4-m1.webp",
+     "xUrl": "https://x.com/qumali_mana"
+    },
+    {
+     "name": "桃々シオン",
+     "nameKo": "모모모모시온",
+     "photo": "assets/teams/t8884cef4-m2.webp",
+     "xUrl": "https://x.com/qumali_shion"
+    },
+    {
+     "name": "楓 フウカ",
+     "nameKo": "모미지 후우카",
+     "photo": "assets/teams/t8884cef4-m3.webp",
+     "xUrl": "https://x.com/qumali_fuka",
+     "tiktokUrl": "https://www.tiktok.com/@fukababe00"
+    },
+    {
+     "name": "葵 ミヅキ",
+     "nameKo": "아오이 미즈키",
+     "photo": "assets/teams/t8884cef4-m4.webp",
+     "xUrl": "https://x.com/qumali_mizuki",
+     "tiktokUrl": "https://www.tiktok.com/@__mizzzuki"
+    },
+    {
+     "name": "鈴音リン",
+     "nameKo": "스즈네린",
+     "photo": "assets/teams/t8884cef4-m5.webp",
+     "xUrl": "https://x.com/qumali_rin"
+    }
+   ],
+   "aliases": [
+    "七瀬マナ",
+    "桃々シオン",
+    "楓フウカ",
+    "葵ミヅキ",
+    "鈴音リン"
+   ],
+   "photoSource": "official_site_og",
+   "photoSourceUrl": "https://www.qumalidepart.com/wp/wp-content/themes/qumalidepart_202302/assets/images/ogp.jpg",
+   "nameKo": "쿠마리데파토",
+   "membersKo": [
+    "시치세 마나",
+    "모모모모시온",
+    "모미지 후우카",
+    "아오이 미즈키",
+    "스즈네린"
+   ]
+  },
+  {
    "name": "グットクルー",
    "teamId": "tcqcupc",
    "gender": null,
@@ -34326,91 +34411,6 @@
     "♀오사무유찬♀",
     "타카라 사쿠라나",
     "시하나"
-   ]
-  },
-  {
-   "name": "クマリデパート",
-   "teamId": "trccm55",
-   "gender": null,
-   "category": "major",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "curated",
-    "livehouse",
-    "portal"
-   ],
-   "eventCount": 9,
-   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-a53311df23 · TuneCore Japan https://www.tunecore.co.jp/artists?id=982810 · lit.link https://lit.link/qumalidepart · 공식 사이트 https://www.qumalidepart.com/ · 2026-12-29 라운드8: bioJa 인원 문구 ６人組→5人組 정정(小田アヤネ 2026-11-27 졸업 → 공식 멤버 페이지 2026-11-30 갱신 5명 체제, 데이터 members 5명과 일치). · 2026-12-29 라운드11 별칭 승격: '七瀬マナ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '桃々シオン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '楓フウカ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '葵ミヅキ' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업). · 2026-12-29 라운드11 별칭 승격: '鈴音リン' → クマリデパート 별칭 행(TEAM_ALIASES·프로필 aliases 동시 등록). 근거: 라운드11 스캔 별칭 high(공식 표기·프로필 members 대조·그룹 주최 공연 라인업).",
-   "photo": "assets/teams/t8884cef4.webp",
-   "bioJa": "『世界のこころのデパート』をコンセプトに活動する5人組アイドルグループ。ご来店いただいた全てのお客様に幸せと笑顔をお届けします。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "七瀬 マナ",
-    "桃々シオン",
-    "楓 フウカ",
-    "葵 ミヅキ",
-    "鈴音リン"
-   ],
-   "links": {
-    "x": "https://x.com/qumalidepart",
-    "official": "https://www.qumalidepart.com/",
-    "instagram": "https://www.instagram.com/qumalidepart/",
-    "tiktok": "https://www.tiktok.com/@qumalidepart",
-    "youtube": "https://www.youtube.com/@qumalidepart",
-    "link": "https://lit.link/qumalidepart"
-   },
-   "memberProfiles": [
-    {
-     "name": "七瀬 マナ",
-     "nameKo": "시치세 마나",
-     "photo": "assets/teams/t8884cef4-m1.webp",
-     "xUrl": "https://x.com/qumali_mana"
-    },
-    {
-     "name": "桃々シオン",
-     "nameKo": "모모모모시온",
-     "photo": "assets/teams/t8884cef4-m2.webp",
-     "xUrl": "https://x.com/qumali_shion"
-    },
-    {
-     "name": "楓 フウカ",
-     "nameKo": "모미지 후우카",
-     "photo": "assets/teams/t8884cef4-m3.webp",
-     "xUrl": "https://x.com/qumali_fuka",
-     "tiktokUrl": "https://www.tiktok.com/@fukababe00"
-    },
-    {
-     "name": "葵 ミヅキ",
-     "nameKo": "아오이 미즈키",
-     "photo": "assets/teams/t8884cef4-m4.webp",
-     "xUrl": "https://x.com/qumali_mizuki",
-     "tiktokUrl": "https://www.tiktok.com/@__mizzzuki"
-    },
-    {
-     "name": "鈴音リン",
-     "nameKo": "스즈네린",
-     "photo": "assets/teams/t8884cef4-m5.webp",
-     "xUrl": "https://x.com/qumali_rin"
-    }
-   ],
-   "aliases": [
-    "七瀬マナ",
-    "桃々シオン",
-    "楓フウカ",
-    "葵ミヅキ",
-    "鈴音リン"
-   ],
-   "photoSource": "official_site_og",
-   "photoSourceUrl": "https://www.qumalidepart.com/wp/wp-content/themes/qumalidepart_202302/assets/images/ogp.jpg",
-   "nameKo": "쿠마리데파토",
-   "membersKo": [
-    "시치세 마나",
-    "모모모모시온",
-    "모미지 후우카",
-    "아오이 미즈키",
-    "스즈네린"
    ]
   },
   {
@@ -84954,6 +84954,93 @@
    "nameKo": "카스타니마이"
   },
   {
+   "name": "純粋カフェラッテ",
+   "teamId": "tzrinag",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 4,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2767",
+   "photo": "assets/teams/latteidol.webp",
+   "bioJa": "純粋カフェラッテは東京都を拠点に活動するアイドルグループ。ひとことで言うと「正統派」。現在7人で活動中。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "結妃なつ",
+    "未来るる",
+    "七瀬萌華",
+    "猫丸ゆら",
+    "久留里かりん",
+    "朝日奈るり",
+    "捺姫ほの"
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/@PureCoffeeLatte",
+    "instagram": "https://www.instagram.com/purecoffeelatte/",
+    "x": "https://x.com/latte_idol"
+   },
+   "memberProfiles": [
+    {
+     "name": "結妃なつ",
+     "nameKo": "케츠키사키나츠",
+     "photo": "assets/teams/latteidol-m1.webp",
+     "xUrl": "https://x.com/Natsu_syl"
+    },
+    {
+     "name": "未来るる",
+     "nameKo": "미라이루루",
+     "photo": "assets/teams/latteidol-m2.webp",
+     "xUrl": "https://x.com/ruru_syl"
+    },
+    {
+     "name": "七瀬萌華",
+     "nameKo": "시치세호하나",
+     "photo": "assets/teams/latteidol-m3.webp",
+     "xUrl": "https://x.com/moka_syl"
+    },
+    {
+     "name": "猫丸ゆら",
+     "nameKo": "네코마루유라",
+     "photo": "assets/teams/latteidol-m4.webp",
+     "xUrl": "https://x.com/yura_syl"
+    },
+    {
+     "name": "久留里かりん",
+     "nameKo": "큐류우사토카린",
+     "photo": "assets/teams/latteidol-m5.webp",
+     "xUrl": "https://x.com/karin_syl"
+    },
+    {
+     "name": "朝日奈るり",
+     "nameKo": "아사히나루리",
+     "photo": "assets/teams/latteidol-m6.webp",
+     "xUrl": "https://x.com/ruri_syl"
+    },
+    {
+     "name": "捺姫ほの",
+     "nameKo": "나츠히메호노",
+     "photo": "assets/teams/latteidol-m7.webp",
+     "xUrl": "https://x.com/hono_syl"
+    }
+   ],
+   "photoSource": "idolwatch_og",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_latte_idol.webp",
+   "nameKo": "준스이카페랃테",
+   "membersKo": [
+    "케츠키사키나츠",
+    "미라이루루",
+    "시치세호하나",
+    "네코마루유라",
+    "큐류우사토카린",
+    "아사히나루리",
+    "나츠히메호노"
+   ]
+  },
+  {
    "name": "終幕劇場",
    "teamId": "tig5ida",
    "gender": null,
@@ -99320,47 +99407,6 @@
    "nameKo": "히와타리미카"
   },
   {
-   "name": "早乙女麗那",
-   "teamId": "t7gs3l2",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/137582 · 공식 사이트 https://lit.link/reina0507",
-   "photo": "assets/teams/sakicherun.webp",
-   "bio": "도쿄를 거점으로 활동하는 솔로 아이돌.",
-   "bioJa": "早乙女麗那は東京都を拠点に活動するソロアイドル。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "早乙女麗那"
-   ],
-   "links": {
-    "x": "https://x.com/Sakicherun",
-    "link": "https://lit.link/reina0507",
-    "youtube": "https://www.youtube.com/channel/UCAzuMZdaSU86dPO90EEnjGw",
-    "instagram": "https://www.instagram.com/sakichi0507/",
-    "tiktok": "https://www.tiktok.com/@sakicherun0507",
-    "official": "https://saotomereina0507.wixsite.com/saotomereinaofficial"
-   },
-   "memberProfiles": [
-    {
-     "name": "早乙女麗那",
-     "nameKo": "사오토메레이나",
-     "photo": "assets/teams/sakicherun-m1.webp",
-     "xUrl": "https://x.com/Sakicherun"
-    }
-   ],
-   "nameKo": "사오토메레이나",
-   "membersKo": [
-    "사오토메레이나"
-   ]
-  },
-  {
    "name": "春瀬もも",
    "teamId": "t2cf4mk",
    "gender": null,
@@ -100908,93 +100954,6 @@
    "base": "東京",
    "baseKo": "도쿄",
    "nameKo": "타케에츠쿠루미"
-  },
-  {
-   "name": "純粋カフェラッテ",
-   "teamId": "tzrinag",
-   "gender": null,
-   "category": "underground",
-   "genres": [],
-   "target_type": "idol",
-   "sources": [
-    "portal"
-   ],
-   "eventCount": 3,
-   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/2767",
-   "photo": "assets/teams/latteidol.webp",
-   "bioJa": "純粋カフェラッテは東京都を拠点に活動するアイドルグループ。ひとことで言うと「正統派」。現在7人で活動中。",
-   "base": "東京",
-   "baseKo": "도쿄",
-   "members": [
-    "結妃なつ",
-    "未来るる",
-    "七瀬萌華",
-    "猫丸ゆら",
-    "久留里かりん",
-    "朝日奈るり",
-    "捺姫ほの"
-   ],
-   "links": {
-    "youtube": "https://www.youtube.com/@PureCoffeeLatte",
-    "instagram": "https://www.instagram.com/purecoffeelatte/",
-    "x": "https://x.com/latte_idol"
-   },
-   "memberProfiles": [
-    {
-     "name": "結妃なつ",
-     "nameKo": "케츠키사키나츠",
-     "photo": "assets/teams/latteidol-m1.webp",
-     "xUrl": "https://x.com/Natsu_syl"
-    },
-    {
-     "name": "未来るる",
-     "nameKo": "미라이루루",
-     "photo": "assets/teams/latteidol-m2.webp",
-     "xUrl": "https://x.com/ruru_syl"
-    },
-    {
-     "name": "七瀬萌華",
-     "nameKo": "시치세호하나",
-     "photo": "assets/teams/latteidol-m3.webp",
-     "xUrl": "https://x.com/moka_syl"
-    },
-    {
-     "name": "猫丸ゆら",
-     "nameKo": "네코마루유라",
-     "photo": "assets/teams/latteidol-m4.webp",
-     "xUrl": "https://x.com/yura_syl"
-    },
-    {
-     "name": "久留里かりん",
-     "nameKo": "큐류우사토카린",
-     "photo": "assets/teams/latteidol-m5.webp",
-     "xUrl": "https://x.com/karin_syl"
-    },
-    {
-     "name": "朝日奈るり",
-     "nameKo": "아사히나루리",
-     "photo": "assets/teams/latteidol-m6.webp",
-     "xUrl": "https://x.com/ruri_syl"
-    },
-    {
-     "name": "捺姫ほの",
-     "nameKo": "나츠히메호노",
-     "photo": "assets/teams/latteidol-m7.webp",
-     "xUrl": "https://x.com/hono_syl"
-    }
-   ],
-   "photoSource": "idolwatch_og",
-   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/profile_latte_idol.webp",
-   "nameKo": "준스이카페랃테",
-   "membersKo": [
-    "케츠키사키나츠",
-    "미라이루루",
-    "시치세호하나",
-    "네코마루유라",
-    "큐류우사토카린",
-    "아사히나루리",
-    "나츠히메호노"
-   ]
   },
   {
    "name": "紬希わかな(三原わかな)",
@@ -119581,6 +119540,47 @@
    "photoSource": "official_x_avatar",
    "photoSourceUrl": "https://pbs.twimg.com/profile_images/2134859273486372864/b22gU9Sr_400x400.jpg",
    "nameKo": "히카와마츠이코"
+  },
+  {
+   "name": "早乙女麗那",
+   "teamId": "t7gs3l2",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "sources": [
+    "portal"
+   ],
+   "eventCount": 2,
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/137582 · 공식 사이트 https://lit.link/reina0507",
+   "photo": "assets/teams/sakicherun.webp",
+   "bio": "도쿄를 거점으로 활동하는 솔로 아이돌.",
+   "bioJa": "早乙女麗那は東京都を拠点に活動するソロアイドル。",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "members": [
+    "早乙女麗那"
+   ],
+   "links": {
+    "x": "https://x.com/Sakicherun",
+    "link": "https://lit.link/reina0507",
+    "youtube": "https://www.youtube.com/channel/UCAzuMZdaSU86dPO90EEnjGw",
+    "instagram": "https://www.instagram.com/sakichi0507/",
+    "tiktok": "https://www.tiktok.com/@sakicherun0507",
+    "official": "https://saotomereina0507.wixsite.com/saotomereinaofficial"
+   },
+   "memberProfiles": [
+    {
+     "name": "早乙女麗那",
+     "nameKo": "사오토메레이나",
+     "photo": "assets/teams/sakicherun-m1.webp",
+     "xUrl": "https://x.com/Sakicherun"
+    }
+   ],
+   "nameKo": "사오토메레이나",
+   "membersKo": [
+    "사오토메레이나"
+   ]
   },
   {
    "name": "星乃ななみ",
