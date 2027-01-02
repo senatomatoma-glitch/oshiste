@@ -42,10 +42,10 @@ test('P0-2/P0-1: team-card.js — 고정 ?v= 제거 · 웹 사본 · 같은 URL 
   assert.equal(TEAM_CARD.includes('DATA_VER'), false, '고정 DATA_VER 제거');
   assert.equal(TEAM_CARD.includes('dataUrl('), false, 'dataUrl 캐시버스터 제거');
   assert.equal(TEAM_CARD.includes('cache: "no-store"'), false, 'no-store 제거 → no-cache');
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, '8개 데이터 JSON 모두 no-cache');
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 9, '9개 데이터 JSON 모두 no-cache(2027-01-02 team_alias_index 추가)');
   assert.ok(TEAM_CARD.includes('var DATA_URL = "data/idol_teams_web.json";'), 'idol_teams_web.json');
   assert.ok(TEAM_CARD.includes('var FOLLOWERS_URL = "data/idol_member_followers_web.json";'));
-  for (const name of ['DATA_URL', 'VIDEOS_URL', 'CHEKI_URL', 'SOCIAL_URL', 'FOLLOWERS_URL', 'MEMBER_SNS_URL', 'SNS_NOT_FOUND_URL', 'BOARDS_URL']) {
+  for (const name of ['DATA_URL', 'VIDEOS_URL', 'CHEKI_URL', 'SOCIAL_URL', 'FOLLOWERS_URL', 'ALIAS_URL', 'MEMBER_SNS_URL', 'SNS_NOT_FOUND_URL', 'BOARDS_URL']) {
     assert.ok(TEAM_CARD.includes('sharedJsonDoc(' + name + ', function () {'), name + ' 공용 캐시 경유');
   }
   assert.ok(TEAM_CARD.includes('window.__oshisteJsonCache'), 'ranking.js 와 공유하는 캐시');
@@ -72,9 +72,9 @@ test('P0-3: oshi-board.js — idol_teams_index.json(name·nameKo·photo) 만 읽
 });
 
 test('에셋 버전: team-card.js · ranking.js · oshi-board.js 새 버전을 페이지·템플릿이 함께 쓴다', () => {
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102d'));
-  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102d'));
-  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102e'));
+  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102e'));
+  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102e'));
   assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(OSHI_BOARD_HTML.includes('assets/oshi-board.js?v=20270102a'));
 });

@@ -66,9 +66,9 @@ class TikTokRetry3Tests(unittest.TestCase):
 
     def test_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 3068, 3191))
-        self.assertEqual(c["badges"], {"X": 3579, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
-        self.assertEqual(c["uncollected"], {"instagram": 4235, "tiktok": 4112})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7310, 7310, 3068, 3191))
+        self.assertEqual(c["badges"], {"X": 3586, "X+IG": 533, "X+IG+TT": 2535, "X+TT": 656})
+        self.assertEqual(c["uncollected"], {"instagram": 4242, "tiktok": 4119})
         self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3191)
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())

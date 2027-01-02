@@ -128,8 +128,8 @@ class MemberWebCopyTests(unittest.TestCase):
         # 캐시 버스터
         self.assertIn("assets/planner.js?v=20270102a", _txt("planner.html"))
         self.assertIn("assets/ranking.js?v=20270102b", _txt("ranking.html"))
-        self.assertIn("assets/team-card.js?v=20270102d", _txt("ranking.html"))
-        self.assertIn("assets/team-card.js?v=20270102d", _txt("idol-stay.html"))
+        self.assertIn("assets/team-card.js?v=20270102e", _txt("ranking.html"))
+        self.assertIn("assets/team-card.js?v=20270102e", _txt("idol-stay.html"))
 
     def test_sync_wiring(self):
         src = _txt("scripts/sync_idol_stay.py")

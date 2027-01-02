@@ -163,9 +163,9 @@ test('정적: memberRankBadges · memberSnsTotal · memberSnsIconRow 가 레코�
 });
 
 test('정적: team-card.js 새 버전(20270102c)을 페이지·템플릿이 함께 쓴다', () => {
-  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102d'));
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102d'));
-  assert.ok(RANKING.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102e'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102e'));
+  assert.ok(RANKING.includes('assets/team-card.js?v=20270102e'));
 });
 
 /* ---------- 런타임: 정렬·배지 ---------- */

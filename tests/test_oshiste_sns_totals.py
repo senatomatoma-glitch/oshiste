@@ -522,8 +522,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 14)
         self.assertEqual(doc["counts"]["badges"], {
             "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
-            "X": 256, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 314, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})
+            "X": 257, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
+            "X+YT": 315, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})  # 2027-01-02 Charlotte(X) · Love U(X+YT) 편입
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -776,7 +776,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
         self.assertEqual(yc.get("kpop_guard"), 23)  # 20 + 아이미 배치 2 + 2026-12-31 보호 팀 재분류(−1 not_in_ranking → +1)
-        self.assertEqual(yc.get("not_in_ranking"), 383)  # 373 + 2027-01-02 아이미 비랭킹 10
+        self.assertEqual(yc.get("not_in_ranking"), 382)  # 2027-01-02 Love U YT 편입으로 383→382
         self.assertEqual(len(yt.get("solo_recovered") or []), 57)
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 20)
@@ -810,9 +810,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
                        "brand_account_mismatch", "personal_account_mismatch"):
             self.assertEqual(ic.get(reason), 1, reason)
         # 공용 Instagram 핸들 8그룹(랭킹 안 10팀) 제외 — 2026-12-30 유키 QA #117937 B3
-        self.assertEqual(ic.get("shared_instagram_handle"), 10)
+        self.assertEqual(ic.get("shared_instagram_handle"), 11)  # 2027-01-02 Charlotte 랭킹 편입으로 10→11
         self.assertEqual(len(ig["shared_handle_groups"]), 8)
-        self.assertEqual(ic.get("not_in_ranking"), 138)  # 2027-01-02 유키 X 병합으로 랭킹 편입된 팀이 빠져 141→138
+        self.assertEqual(ic.get("not_in_ranking"), 137)  # 2027-01-02 Charlotte 랭킹 편입으로 138→137
         self.assertEqual(len(ig.get("solo_recovered") or []), 8)
         # TikTok 정제 내역 (831 스냅샷 + 배치2 신규 64 + 오기 수정 13 = 895항목)
         tc = tt["excluded_counts"]
@@ -821,9 +821,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertNotIn("mismatch_other_account", tc)           # 乃木坂46 은 배치2에서 공식 핸들로 복구됨
         self.assertEqual(tc.get("kpop_mismatch"), 1)             # Pixy (K-POP PIXY)
         self.assertEqual(tc.get("corporate_shared_account"), 1)  # メリーミューズ (JOYSOUND)
-        self.assertEqual(tc.get("shared_tiktok_url"), 13)  # 12 + 2027-01-02 유키 병합 팀 1(공용 TikTok URL)
+        self.assertEqual(tc.get("shared_tiktok_url"), 14)  # 2027-01-02 Charlotte 랭킹 편입으로 13→14(@charlotte_ljus_ 공유)
         self.assertEqual(tc.get("zero_followers"), 2)            # AMUTA · Zinnia (statsV2=0 → 미수집)
-        self.assertEqual(tc.get("not_in_ranking"), 120)  # 2027-01-02 유키 병합으로 랭킹 편입된 팀이 빠져 123→120
+        self.assertEqual(tc.get("not_in_ranking"), 119)  # 2027-01-02 Charlotte 랭킹 편입으로 120→119
         self.assertEqual(tc.get("kpop_guard"), 11)  # 8 + 2026-12-31 보호 팀 재분류 3
         self.assertNotIn("exclude_from_ranking", tc)
         self.assertEqual(len(tt["shared_url_groups"]), 10)

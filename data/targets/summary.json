@@ -1,7 +1,7 @@
 {
   "generator": "scripts/export_sns_targets.py",
   "profilesPath": "data/idol_team_profiles.json",
-  "profilesSha256": "a0e224064da122c9bdb6007699c059dc358b63b2008fe140da728fcd9a87e1a6",
+  "profilesSha256": "6079d203553221a53fa1286c041d0dcd0a4f9a736b8e653646ca2dded661c4e0",
   "profilesVersion": 1,
   "totalTeams": 2661,
   "canonicalTeams": 2581,
@@ -15,12 +15,12 @@
   },
   "links": {
     "instagram": {
-      "have": 1106,
-      "missing": 1475
+      "have": 1105,
+      "missing": 1476
     },
     "youtube": {
-      "have": 1694,
-      "missing": 887
+      "have": 1695,
+      "missing": 886
     },
     "tiktok": {
       "have": 1076,
@@ -29,9 +29,9 @@
   },
   "memberInstagramTargets": {
     "file": "miyu_member_ig_targets.csv",
-    "rows": 3290,
-    "sha256": "065b077ed1eb0a1e2c101ae75e78b7a9ed9ecf2d3e8672165e01ee50f374bfb5",
-    "membersConsidered": 7303,
+    "rows": 3291,
+    "sha256": "42bdade6c7b025ab580838b4371f0b0122fc8949e320f3a67c8d5072df311144",
+    "membersConsidered": 7310,
     "excluded": {
       "alias": 0,
       "nonIdol": 0,
@@ -46,23 +46,23 @@
   "targets": {
     "miyu_instagram_targets": {
       "file": "miyu_instagram_targets.csv",
-      "rows": 1106,
-      "sha256": "4ad683cf56ccad0b7f43d5128bd928cc4da13cf9d96cba098818e191576e1b83"
+      "rows": 1105,
+      "sha256": "7cb70dae992285ec241a0cd5ca9e7aff4cf2a2910347188257ab1e99aaf0e309"
     },
     "aimi_missing_youtube": {
       "file": "aimi_missing_youtube.csv",
-      "rows": 887,
-      "sha256": "70df425e0b43600787f1af044c2ff20752d8324e31929eafa7160bb1091b035f"
+      "rows": 886,
+      "sha256": "26ee4e617e6f3bfa33fbf0924bd0bc1fdce60e0d5dd4f563f54ec11b0b483728"
     },
     "tiktok_targets": {
       "file": "tiktok_targets.csv",
       "rows": 1076,
-      "sha256": "b07f57af339b26c70f89dabc9eeb81a4b550eb10bbbd0e842970b64f1d133778"
+      "sha256": "2862883f1ab454f870c070e4f108be7462f25dfe1de8174eabc5d2e99b26b792"
     },
     "miyu_member_ig_targets": {
       "file": "miyu_member_ig_targets.csv",
-      "rows": 3290,
-      "sha256": "065b077ed1eb0a1e2c101ae75e78b7a9ed9ecf2d3e8672165e01ee50f374bfb5"
+      "rows": 3291,
+      "sha256": "42bdade6c7b025ab580838b4371f0b0122fc8949e320f3a67c8d5072df311144"
     }
   }
 }

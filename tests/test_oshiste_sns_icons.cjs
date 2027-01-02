@@ -245,7 +245,7 @@ test('team-card.js: team_social.json 을 no-cache 로 lazy fetch 하고 아이�
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
   // no-cache fetch: teams(web) · videos · cheki · social · followers · member_sns · sns_not_found · boards = 8
   // (고정 ?v= 쿼리 없이 ETag 재검증 — boards 도 no-store 에서 no-cache 로 통일)
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, 'teamsweb/videos/cheki/social/followers/member_sns/sns_not_found/boards = 8 no-cache fetch');
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 9, 'teamsweb/videos/cheki/social/followers/alias/member_sns/sns_not_found/boards = 9 no-cache fetch');
   assert.equal((TEAM_CARD.match(/cache: "no-store"/g) || []).length, 0, 'no-store 0 in team-card.js');
   assert.equal(TEAM_CARD.includes('DATA_VER'), false, '고정 DATA_VER 제거');
   assert.equal(/(?:\?|&)v=/.test(TEAM_CARD.slice(TEAM_CARD.indexOf('var DATA_URL'), TEAM_CARD.indexOf('var MEMBER_SNS_PLATS'))), false, 'data URL 에 ?v= 없음');
@@ -456,10 +456,10 @@ test('데이터: team_social.json 은 1,801팀 · X/Instagram/YouTube 정규 URL
   // 2026-12-29 별칭 정리(佐伯七海→AVAM · 같은 공식 X 중복 6쌍 → aliases/aliasOf): 별칭 키 7개 제거 → 1801팀 · X 1760 · IG 887 · YT 901
   // 2026-12-29 라운드3 스캔 신규 프로필 18팀 반영: 공식 X/IG/YouTube 있는 6팀 추가 → 1807팀 · X 1766 · IG 889 · YT 902 (덮어쓰기 0)
   // 2026-12-29 라운드4 스캔 신규 4팀(ゆるっと革命団·藍色アステリズム·恋情アークライト·PRECODE) 공식 X/YouTube 추가 → 1811팀 · X 1770 · IG 889 · YT 904
-  assert.equal(keys.length, 1811);
-  assert.equal(SOCIAL.counts.x, 1770);
-  assert.equal(SOCIAL.counts.instagram, 889);
-  assert.equal(SOCIAL.counts.youtube, 904);
+  assert.equal(keys.length, 1812);
+  assert.equal(SOCIAL.counts.x, 1771);
+  assert.equal(SOCIAL.counts.instagram, 888);
+  assert.equal(SOCIAL.counts.youtube, 906);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);

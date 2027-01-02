@@ -3,11 +3,11 @@
  "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1811,
-  "x": 1770,
-  "instagram": 889,
-  "youtube": 904,
-  "mv": 756
+  "teams": 1812,
+  "x": 1771,
+  "instagram": 888,
+  "youtube": 906,
+  "mv": 755
  },
  "teams": {
   "04limitedsazabys": {
@@ -2123,16 +2123,17 @@
   },
   "charlotte": {
    "name": "Charlotte",
-   "x": "https://x.com/Charlotte_ljus_",
-   "instagram": "https://www.instagram.com/charlotte_ljus_/",
-   "youtube": "",
-   "mv": "https://www.youtube.com/watch?v=f5Uoi5FrnCg",
+   "x": "https://x.com/Charlote2025",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@charlotte-0208",
+   "tiktok": "https://www.tiktok.com/@charlotte_debut0208",
+   "mv": "",
    "sources": {
-    "x": "sheet:X (유키)",
-    "instagram": "sheet:Instagram (미유)",
-    "mv": "sheet:YouTube MV (아이미)"
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T02:58:14+09:00",
+   "updatedAt": "2027-01-02T22:45:00+09:00",
    "teamId": "tgukcts"
   },
   "charmpallink": {
@@ -24249,6 +24250,19 @@
    },
    "updatedAt": "2026-12-29T02:58:14+09:00",
    "teamId": "tmjewhv"
+  },
+  "loveu": {
+   "name": "Love U",
+   "x": "https://x.com/loveu_official_",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/channel/UCjDiHV54svszp6eS3-LJ3jA",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-02T22:45:00+09:00",
+   "teamId": "tsmnjv5"
   }
  }
 }

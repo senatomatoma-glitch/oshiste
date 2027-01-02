@@ -21,6 +21,10 @@
   //    팀 헤더의 🏆 순위 배지 · 멤버 칸의 팔로워·#순위 배지에 쓴다. 실패해도 카드 기본 동작은 그대로.
   //    ranking.html 에서는 ranking.js 가 먼저 받은 같은 URL 문서를 공용 캐시에서 재사용한다(중복 fetch 0).
   var FOLLOWERS_URL = "data/idol_member_followers_web.json";
+  // 🏷 별칭 정규화 키 → 정본 정규화 키 (2027-01-02 배지 누락 수정) — 팀 프로필 aliases·별칭 행(aliasOf)으로
+  //    연결된 카드 라벨(예: 大阪24区ガールズ～2027お正月特別編成～)도 정본 팀 랭킹 배지를 찾도록 한다.
+  //    작은 파생 인덱스(무거운 idol_teams_web.json 을 추가로 받지 않는다) · 실패해도 배지 외 동작은 그대로.
+  var ALIAS_URL = "data/team_alias_index.json";
   // 📊 멤버별 SNS(X·Instagram·TikTok) 팔로워 실측값(data/idol_member_sns.json) — 모달을 열 때 1회만 lazy fetch.
   //    멤버 카드의 플랫폼별 미니 배지(X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #4)와 플랫폼별 순위에 쓴다.
   var MEMBER_SNS_URL = "data/idol_member_sns_web.json";
@@ -212,7 +216,9 @@
   var socialMap = null;
   var socialPromise = null;
   var socialError = false;
-  var followerTeamMap = null;         // teamKey / normName(name) -> 그룹 랭킹 레코드
+  var followerTeamMap = null;         // teamKey / normName(name) / 별칭 정규화 키 -> 그룹 랭킹 레코드
+  var teamAliasMap = null;            // 별칭 정규화 키 -> 정본 정규화 키 (team_alias_index.json)
+  var aliasPromise = null;
   var followerMemberByHandle = null;  // handle(소문자) -> 멤버 랭킹 레코드
   var followerMemberByKey = null;     // teamKey|normName(name) -> 멤버 랭킹 레코드(handle 없는 프로필용 폴백)
   var followerComparedTo = null;      // 랭킹 문서의 comparedTo(비교 기준일) — 있을 때만 ▲/▼ 등락 표시
@@ -492,6 +498,35 @@
     return null;
   }
 
+  /* 🏷 별칭 인덱스(data/team_alias_index.json) — 랭킹 데이터와 함께 1회만 lazy fetch.
+   *    실패(404 등)해도 배지 매칭만 건너뛰고 랭킹·모달 동작은 그대로 유지한다. */
+  function loadAliasIndex() {
+    if (teamAliasMap) return Promise.resolve(teamAliasMap);
+    if (!aliasPromise) {
+      aliasPromise = sharedJsonDoc(ALIAS_URL, function () {
+        return fetch(ALIAS_URL, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "?"));
+            return res.json();
+          });
+      })
+        .then(function (doc) {
+          var map = new Map();
+          var al = (doc && doc.aliases && typeof doc.aliases === "object") ? doc.aliases : {};
+          Object.keys(al).forEach(function (k) {
+            if (k && al[k]) map.set(String(k), String(al[k]));
+          });
+          teamAliasMap = map;
+          return map;
+        })
+        .catch(function (err) {
+          aliasPromise = null;
+          throw err;
+        });
+    }
+    return aliasPromise;
+  }
+
   /* 🏆 랭킹 데이터(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
    *    실패해도 모달의 기본 동작(프로필 표시)은 그대로 유지한다. */
   function loadFollowers() {
@@ -513,7 +548,11 @@
             if (!t || typeof t !== "object") return;
             if (t.followersSum === null || t.followersSum === undefined) return;
             if (!isFinite(Number(t.followersSum))) return;
-            if (t.teamKey) tmap.set(String(t.teamKey), t);
+            if (t.teamKey) {
+              tmap.set(String(t.teamKey), t);
+              var tkn = normName(t.teamKey);
+              if (tkn) tmap.set(tkn, t);
+            }
             if (t.name) tmap.set(normName(t.name), t);
           });
           var mmap = new Map();
@@ -530,11 +569,19 @@
               if (m.nameKo) kmap.set(tk + "|" + normName(m.nameKo), m);
             }
           });
-          followerTeamMap = tmap;
           followerMemberByHandle = mmap;
           followerMemberByKey = kmap;
           followerComparedTo = doc.comparedTo ? String(doc.comparedTo) : null;
-          return tmap;
+          // 별칭 인덱스(선택) — 실패해도 랭킹 자체는 그대로 쓴다. 별칭 키 → 정본 랭킹 레코드로 이어 준다.
+          return loadAliasIndex().catch(function () { return null; }).then(function (al) {
+            if (al && al.size) {
+              al.forEach(function (ckey, akey) {
+                if (akey && ckey && !tmap.has(akey) && tmap.has(ckey)) tmap.set(akey, tmap.get(ckey));
+              });
+            }
+            followerTeamMap = tmap;
+            return tmap;
+          });
         })
         .catch(function (err) {
           followersPromise = null;

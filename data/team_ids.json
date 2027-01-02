@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "oshiste-team-ids/1",
- "generatedAt": "2027-01-02T21:19:42+09:00",
+ "generatedAt": "2027-01-02T22:53:58+09:00",
  "count": 5523,
  "counts": {
   "active": 4292,
@@ -26686,6 +26686,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social",
     "team_videos"
    ]
@@ -50047,7 +50049,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {

@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-02T12:46:32+09:00",
+ "generatedAt": "2027-01-02T22:40:40+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 2130631,
- "sha256": "720344ed482e57155c3a49de6e9853a1317eaf91663a199bb02483ed0b2b25e4",
+ "outBytes": 2132253,
+ "sha256": "621ad11a1dd3e84ccc6d0776ad15c488af99614e20205e26bbd6d26dd29e0332",
  "counts": {
-  "members": 7303,
-  "x": 7303,
+  "members": 7310,
+  "x": 7310,
   "instagram": 3068,
   "tiktok": 3191,
   "badges": {
-   "X": 3579,
+   "X": 3586,
    "X+IG": 533,
    "X+IG+TT": 2535,
    "X+TT": 656
   },
   "uncollected": {
-   "instagram": 4235,
-   "tiktok": 4112
+   "instagram": 4242,
+   "tiktok": 4119
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-02T10:36:20+09:00",
+   "generatedAt": "2027-01-02T22:40:40+09:00",
    "checkedAt": "2027-01-02",
-   "checkedAtLabel": "2027-01-02 09:27 JST",
-   "members": 7303
+   "checkedAtLabel": "2027-01-02 22:40 JST",
+   "members": 7310
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -1660,12 +1660,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "7303 vs 7303"
+   "detail": "7310 vs 7310"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "7303 unique"
+   "detail": "7310 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -1695,7 +1695,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "7303 == 7303"
+   "detail": "7310 == 7310"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -1705,7 +1705,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "3068 + 4235 == 7303"
+   "detail": "3068 + 4242 == 7310"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -2037,6 +2037,7 @@
   "2027-01-02 새벽 배치 2c — 도쿄 멤버 X 공개 바이오 스캔(3,369명) → TikTok +55 실측(tiktok 2966→3021) · Instagram 공식 URL +38.",
   "2027-01-02 유키 X 확인분 반영: 신규 X 랭킹 92명(회신 62 · T-463 5 · T-460 28 중 중복 2명·기존 1명 제외) · 기존 蒼斗ゆりあ 1332→1333. members 7211→7303 · x 7211→7303 · instagram 2957 그대로 · tiktok 3021 그대로(신규 멤버 미실측 → null) · badges X 3687→3779 · uncollected instagram 4254→4346 · tiktok 4190→4282. rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-02 미유 6칸 상태 분류 실측 병합: 오사카 IG ok 107명(전원 신규) · 신규 IG ok 85명(신규 4 · 갱신 64 · 동일 17) · 오사카 TT ok 169명(수치 167 · 팔로워 0 2명은 tiktokUrl 만). members 7303 그대로 · x 7303 그대로 · instagram 2957→3068 · tiktok 3021→3188 · badges X 3779→3579 · X+IG 503→536 · X+TT 567→656 · X+IG+TT 2454→2532 · uncollected instagram 4346→4235 · tiktok 4282→4115. private 1(叶星のぞみ) · not_found 17+5+281 · unverified 52 → 수치 미반영(미수집/null).",
-  "2027-01-02 TikTok 정상 계정 3명 재반영(접수 큐 101행): 仁科茉彩 maaya_festive TT 20,726(@58maaya58) · 皇死楼 dusk__siro TT 1,502(@sirocha_s) · 鈴木恋奈 kokochan_1228 TT 1,167(@kokochan_557) — 공개 HTML statsV2 · statusCode 0 · uniqueId 일치. members 7303 그대로 · x 7303 그대로 · instagram 3068 그대로 · tiktok 3188→3191 · badges X 3579 그대로 · X+IG 536→533 · X+TT 656 그대로 · X+IG+TT 2532→2535 · uncollected tiktok 4115→4112. sns_not_found member.tiktok 128→125."
+  "2027-01-02 TikTok 정상 계정 3명 재반영(접수 큐 101행): 仁科茉彩 maaya_festive TT 20,726(@58maaya58) · 皇死楼 dusk__siro TT 1,502(@sirocha_s) · 鈴木恋奈 kokochan_1228 TT 1,167(@kokochan_557) — 공개 HTML statsV2 · statusCode 0 · uniqueId 일치. members 7303 그대로 · x 7303 그대로 · instagram 3068 그대로 · tiktok 3188→3191 · badges X 3579 그대로 · X+IG 536→533 · X+TT 656 그대로 · X+IG+TT 2532→2535 · uncollected tiktok 4115→4112. sns_not_found member.tiktok 128→125.",
+  "2027-01-02 배지 누락 3팀 수정: Charlotte(大阪) 5명(御伽零夏 1,921·綺咲朝香 2,432·紫 831·有栖雪桜 620·城鐘結稀 333) · Love U 2명(あい 557·うゆ 481) X 랭킹 신규 편입(fxtwitter 실측 2027-01-02) → members 7,303→7,310 · x 7,303→7,310 · badges X 3579→3586 · instagram/tiktok counts 그대로(신규 7명 미수집 null). rank 재매핑 = 새 X 랭킹 순."
  ]
 }

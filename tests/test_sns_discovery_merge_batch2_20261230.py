@@ -29,7 +29,7 @@ APPLIED_150 = """\
 W.ダブルヴィー	tiktok	https://www.tiktok.com/@w__official
 カラフルスクリーム	tiktok	https://www.tiktok.com/@colorfulscream
 丑03-USHIMITSU-	tiktok	https://www.tiktok.com/@ushimitsu_03
-Charlotte	tiktok	https://www.tiktok.com/@charlotte_ljus_
+Charlotte	tiktok	https://www.tiktok.com/@charlotte_debut0208
 いつかの夜に僕たちが、	youtube	https://www.youtube.com/@ITSUYORU-official
 NaNiYoRi	youtube	https://www.youtube.com/@naniyori3119
 文坂なの	youtube	https://www.youtube.com/@ayasaka_nano

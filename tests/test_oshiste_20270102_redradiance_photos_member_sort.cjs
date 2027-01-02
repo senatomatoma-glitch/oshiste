@@ -246,7 +246,7 @@ test('team-card.js: memberSnsTotal · sortMemberProfilesBySns · renderMemberPro
     assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
   }
   for (const rel of ['ranking.html', 'idol-stay.html', 'config/idol_stay_template.html']) {
-    assert.ok(read(rel).includes('assets/team-card.js?v=20270102d'), rel + ' :: team-card.js v=20270102a');
+    assert.ok(read(rel).includes('assets/team-card.js?v=20270102e'), rel + ' :: team-card.js v=20270102a');
   }
 });
 

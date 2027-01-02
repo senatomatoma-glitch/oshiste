@@ -81,6 +81,7 @@ class TeamCardCacheBusterTests(unittest.TestCase):
                            ("CHEKI_URL", "data/team_cheki_prices.json"),
                            ("SOCIAL_URL", "data/team_social.json"),
                            ("FOLLOWERS_URL", "data/idol_member_followers_web.json"),
+                           ("ALIAS_URL", "data/team_alias_index.json"),
                            ("MEMBER_SNS_URL", "data/idol_member_sns_web.json"),
                            ("SNS_NOT_FOUND_URL", "data/sns_not_found.json"),
                            ("BOARDS_URL", "data/oshi_boards.json")):
@@ -88,7 +89,7 @@ class TeamCardCacheBusterTests(unittest.TestCase):
             self.assertIn('fetch(%s, { cache: "no-cache" })' % name, js)
         # no-store(매번 전체 재다운로드) → no-cache(ETag 조건부 재검증) 로 통일
         self.assertNotIn('cache: "no-store"', js)
-        self.assertEqual(js.count('cache: "no-cache"'), 8)
+        self.assertEqual(js.count('cache: "no-cache"'), 9)
         # 같은 URL 은 페이지 안에서 한 번만 — ranking.js 와 공유하는 공용 캐시
         self.assertIn("function sharedJsonDoc(url, startFetch)", js)
         self.assertIn("window.__oshisteJsonCache", js)

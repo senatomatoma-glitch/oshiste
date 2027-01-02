@@ -111,16 +111,20 @@ class TeamsIndexTests(unittest.TestCase):
 class SyncPipelineWiringTests(unittest.TestCase):
     def test_sync_idol_stay_regenerates_web_copy_and_index_every_sync(self):
         src = (ROOT / "scripts" / "sync_idol_stay.py").read_text(encoding="utf-8")
-        for needle in ("import idol_teams_web", "TEAMS_WEB_PATH", "TEAMS_INDEX_PATH",
+        for needle in ("import idol_teams_web", "TEAMS_WEB_PATH", "TEAMS_INDEX_PATH", "TEAM_ALIAS_INDEX_PATH",
                        "teams_web_text = idol_teams_web.dump_teams_web(teams_doc)",
                        "teams_index_text = idol_teams_web.dump_teams_index(teams_doc)",
+                       "team_alias_text = idol_teams_web.dump_team_alias_index(teams_doc)",
                        "write_if_changed(TEAMS_WEB_PATH, teams_web_text)",
                        "write_if_changed(TEAMS_INDEX_PATH, teams_index_text)",
+                       "write_if_changed(TEAM_ALIAS_INDEX_PATH, team_alias_text)",
                        'checks.append(("data/idol_teams_web.json", teams_web_text))',
-                       'checks.append(("data/idol_teams_index.json", teams_index_text))'):
+                       'checks.append(("data/idol_teams_index.json", teams_index_text))',
+                       'checks.append(("data/team_alias_index.json", team_alias_text))'):
             self.assertIn(needle, src, needle)
         # 2027-01-02 Phase 3: plannerweb + 멤버 웹 사본 2종 라벨이 planner 와 top/html 사이에 끼어 줄이 나뉘었다
-        self.assertIn('["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "plannerweb"]', src)
+        # 2027-01-02 배지 누락 수정: team_alias_index(teamalias) 가 teamsindex 뒤에 추가됐다
+        self.assertIn('["goods", "teams", "teamsweb", "teamsindex", "teamalias", "json", "planner", "plannerweb"]', src)
         self.assertIn('+ [os.path.splitext(_n)[0] for _n in member_web_texts]', src)
         self.assertIn('+ ["top", "html"]', src)
 

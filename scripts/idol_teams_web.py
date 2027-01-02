@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 
+import team_ids
+
 # team-card.js 가 읽는 팀 필드 전수(2027-01-02 코드 확인).
 #  - 표시: name · nameKo · photo · bioJa · bio · base · baseKo · members · membersKo ·
 #          memberProfiles · links · category · gender · genres · target_type
@@ -102,6 +104,48 @@ def dump_teams_index(teams_doc: dict) -> str:
     return json.dumps(build_teams_index(teams_doc), ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
+def build_team_alias_index(teams_doc: dict) -> dict:
+    """팀 별칭 정규화 키 → 정본 정규화 키 (2027-01-02 배지 누락 수정).
+
+    team-card.js 의 출연 칩 랭킹 배지(chipRankInfo)는 data/idol_member_followers_web.json 의
+    팀 레코드를 정규화 이름(teamKey·name)으로만 찾았다 — 그래서 프로필 aliases/별칭 행(aliasOf)으로
+    연결된 카드 라벨(예: 大阪24区ガールズ～2027お正月特別編成～)은 정본 팀(大阪24区ガールズ)의 랭킹이
+    있어도 배지가 빠졌다. 무거운 idol_teams_web.json(3.6MB)을 추가로 받지 않도록, 별칭→정본 키만 담은
+    작은 인덱스를 teams_doc(idol_teams.json)에서 매 동기화마다 파생 생성한다(원본 불변).
+
+    `〜`(U+301C)·`～`(U+FF5E)·공백·괄호 등은 team_ids.norm_key(NFKC 소문자 + 문자·숫자만)가 같은 키로
+    합치므로 물결표·호환 문자 표기 차이는 자동으로 같은 팀으로 이어진다.
+    """
+    aliases = {}
+    for team in teams_doc.get("teams") or []:
+        if not isinstance(team, dict):
+            continue
+        name = team.get("name")
+        key = team_ids.norm_key(name)
+        if not key:
+            continue
+        if team.get("aliasOf"):
+            ckey = team_ids.norm_key(team.get("aliasOf"))
+            if ckey and ckey != key:
+                aliases[key] = ckey
+        for alias in team.get("aliases") or []:
+            akey = team_ids.norm_key(alias)
+            if akey and akey != key:
+                aliases.setdefault(akey, key)
+    doc = {"schema": 1}
+    if "generatedAt" in teams_doc:
+        doc["generatedAt"] = teams_doc["generatedAt"]
+    doc["note"] = ("출연 칩 랭킹 배지 별칭 인덱스 — 별칭 정규화 키 → 정본 정규화 키. "
+                   "team-card.js 가 idol_member_followers_web.json 조회 실패 시 정본으로 한 번 더 찾는다.")
+    doc["count"] = len(aliases)
+    doc["aliases"] = dict(sorted(aliases.items()))
+    return doc
+
+
+def dump_team_alias_index(teams_doc: dict) -> str:
+    return json.dumps(build_team_alias_index(teams_doc), ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def build_planner_web(planner_doc: dict) -> dict:
     """원본 data/idol_planner_events.json → planner.js 용 사본(플래너가 읽는 22필드만)."""
     events = []
@@ -130,7 +174,8 @@ if __name__ == "__main__":  # 수동 재생성용: python3 scripts/idol_teams_we
     with open(src, encoding="utf-8") as fh:
         doc = json.load(fh)
     for name, text in (("idol_teams_web.json", dump_teams_web(doc)),
-                       ("idol_teams_index.json", dump_teams_index(doc))):
+                       ("idol_teams_index.json", dump_teams_index(doc)),
+                       ("team_alias_index.json", dump_team_alias_index(doc))):
         with open(os.path.join(root, "data", name), "w", encoding="utf-8") as fh:
             fh.write(text)
         print("%s bytes=%d" % (name, len(text.encode("utf-8"))))

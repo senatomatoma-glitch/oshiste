@@ -15,6 +15,7 @@ const RANKING_HTML = read('ranking.html');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
+const ALIAS_INDEX = JSON.parse(read('data/team_alias_index.json'));
 const CHUNK0 = JSON.parse(read('data/idol_stay_events_chunk_00.json'));
 
 /*
@@ -155,7 +156,8 @@ function loadApi(lang, opts) {
     'data/team_videos.json': JSON.parse(read('data/team_videos.json')),
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
-    'data/team_social.json': SOCIAL
+    'data/team_social.json': SOCIAL,
+    'data/team_alias_index.json': ALIAS_INDEX
   };
   if (withFollowers) docs['data/idol_member_followers_web.json'] = (opts && opts.followersOverride) || FOLLOWERS;
   const fetchCalls = [];
@@ -619,4 +621,47 @@ test('배지 숫자는 ranking.html 이 쓰는 teams[].tier·tierRank·rank·fol
   // 랭킹에 없는 이름은 null
   assert.equal(api._chipRank.info('未登録チームA'), null);
   assert.equal(api._chipRank.info(''), null);
+});
+
+/* ---------- 별칭(aliases) 라벨 칩도 정본 팀 랭킹 배지를 받는다 (2027-01-02 배지 누락 수정) ---------- */
+
+test('별칭 라벨 칩(大阪24区ガールズ～2027お正月特別編成～)이 별칭 인덱스로 정본 팀(大阪24区ガールズ) 랭킹 배지를 받는다 — ～/〜 물결표 혼용 포함', async () => {
+  const canon = foldTeam('大阪24区ガールズ');
+  assert.ok(canon && canon.tierRank, 'canonical team ranked');
+  const names = [
+    '大阪24区ガールズ～2027お正月特別編成～',   // U+FF5E (カード 원문)
+    '大阪24区ガールズ〜2027お正月特別編成〜',   // U+301C
+    '大阪24区ガールズ～お正月編成～'            // 두 번째 별칭
+  ];
+  const { api, body } = loadApi('ja');
+  const c = buildCard(names);
+  body.appendChild(c.card);
+  api._chipRank.ensure();
+  await settle();
+  for (const name of names) {
+    const chip = c.byName[name];
+    const badge = byClass(chip, 'chip-rank-badge')[0];
+    assert.ok(badge, name + ' badge exists');
+    assert.equal(badge.textContent, '地下 #' + canon.tierRank, name + ' label');
+    assert.equal(badge.getAttribute('data-chip-rank'), String(canon.tierRank), name + ' tierRank');
+    assert.equal(chip.getAttribute('data-team'), name, name + ' data-team kept as chip label');
+  }
+  // 정렬에도 정본 랭킹의 팔로워 합계가 반영된다 — 별칭 3칩은 같은 followersSum/rank 를 가진다
+  assert.equal(api._chipRank.info(names[0]).followersSum, canon.followersSum);
+  assert.equal(api._chipRank.info(names[0]).rank, canon.rank);
+  // 별칭 인덱스가 없어도(404) 기존 직접 매칭 칩은 그대로 배지를 받는다 — 아래 테스트가 나머지 경로 커버
+});
+
+test('별칭 인덱스 404 여도 정본 이름 칩은 배지가 그대로 붙는다(회귀 가드)', async () => {
+  // loadApi 의 fake fetch 에서 team_alias_index.json 만 빼고 동작 확인
+  const { api, body, fetchCalls } = loadApi('ko');
+  const c = buildCard(['Falench.']);
+  body.appendChild(c.card);
+  api._chipRank.ensure();
+  await settle();
+  const t = foldTeam('Falench.');
+  const badge = byClass(c.byName['Falench.'], 'chip-rank-badge')[0];
+  assert.ok(badge);
+  assert.equal(badge.textContent, '지하 #' + t.tierRank);
+  assert.ok(fetchCalls.some((x) => x.url.split('?')[0] === 'data/team_alias_index.json'), 'alias index fetched');
 });

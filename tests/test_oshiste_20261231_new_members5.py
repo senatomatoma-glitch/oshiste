@@ -81,11 +81,12 @@ NEW_MEMBERS = [
 EXPECT_RANK = {
     # 2027-01-01 松山あおい(X 26,506 · 407위) 랭킹 진입으로 407위 이하 전원 +1.
     # 2027-01-01 椎名みく(X 383 · 6,195위) 랭킹 진입으로 6,195위 이하 전원 +1.
+    # 2027-01-02 Charlotte(5명)·Love U(2명) 랭킹 편입으로 그 아래 순위가 밀렸다.
     "okashi_re_airi": (2214, 4188, 8409),
     "pome_icenuts": (2977, 2708, 1918),
-    "dr_boku": (6675, 317, 7097),
-    "eru_icenuts": (6736, 295, 104),
-    "nene_icenuts": (7116, 160, 72),
+    "dr_boku": (6682, 317, 7097),
+    "eru_icenuts": (6743, 295, 104),
+    "nene_icenuts": (7123, 160, 72),
 }
 EXPECT_X_SUM = {"あいすなっつ": 53269, "オカシリゾート": 19615, "Dr.CUTTER": 4019}
 KIDS = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
@@ -161,7 +162,7 @@ class NewMembers5Tests(unittest.TestCase):
             self.assertEqual(row["memberCount"], TEAMS[name]["memberCount"], name)
         self.assertEqual(self.mby["あいすなっつ"]["rank"], 203)  # 2027-01-02 유키 X 62명·T-460/463 병합으로 202→203
         self.assertEqual(self.mby["オカシリゾート"]["rank"], 490)
-        self.assertEqual(self.mby["Dr.CUTTER"]["rank"], 1156)
+        self.assertEqual(self.mby["Dr.CUTTER"]["rank"], 1157)  # 2027-01-02 Charlotte 랭킹 편입으로 1156→1157
 
     def test_ranking_new_member_rows(self):
         for handle, (rank, x, tt) in EXPECT_RANK.items():
@@ -203,7 +204,7 @@ class NewMembers5Tests(unittest.TestCase):
         live.assert_sns_totals_invariants(self)
         self.assertEqual(self.sby["あいすなっつ"]["rank"], 272)  # 2027-01-01 솔로 SNS 복구 포함 반영
         self.assertEqual(self.sby["オカシリゾート"]["rank"], 577)  # 2027-01-01 솔로 SNS 복구 포함 반영
-        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1278)  # 2027-01-01 솔로 SNS 복구 포함 반영
+        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1279)  # 2027-01-02 Charlotte 랭킹 편입으로 1278→1279
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
         self.assertIn("2026-12-31", self.mf["availableSnapshots"])

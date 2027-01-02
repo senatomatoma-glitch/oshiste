@@ -41,8 +41,10 @@ SHARED_IG_PAIRS = {
     "@upupgirlsofficial": ("アップアップガールズ(仮)", "アップアップガールズ（プロレス）"),
     "@gmg_nagoya": ("STARRY×NIGHT↗︎", "ぜろから☆すた→と"),
 }
-# 같은 원칙(스냅샷 전체에서 핸들 공유)으로 랭킹 안에서 함께 빠지는 나머지 4팀 — YT·TikTok 에서는 이미 빠져 있던 팀.
-SHARED_IG_SINGLE_TEAMS = ("シャルロット", "お願い!!フルハウス", "クモリノチ。", "リリシック学園")
+# 같은 원칙(스냅샷 전체에서 핸들 공유)으로 랭킹 안에서 함께 빠지는 나머지 팀 — YT·TikTok 에서는 이미 빠져 있던 팀.
+# 2027-01-02: Charlotte(大阪)가 X 랭킹에 편입되며 IG 스냅샷의 @charlotte_ljus_(シャルロット 계정) 공유 그룹에 함께 잡혀
+#             랭킹 안 제외 팀 10→11(참고: Charlotte 프로필의 잘못된 IG 링크는 이번에 제거됨).
+SHARED_IG_SINGLE_TEAMS = ("シャルロット", "Charlotte", "お願い!!フルハウス", "クモリノチ。", "リリシック学園")
 ALL_SHARED_IG_TEAMS = tuple(n for pair in SHARED_IG_PAIRS.values() for n in pair) + SHARED_IG_SINGLE_TEAMS
 
 
@@ -168,7 +170,7 @@ class SharedInstagramHandleTests(unittest.TestCase):
         # 2026-12-30 23:45 아이미 YouTube 검증 배치3(478팀) → 2026-12-31 00:40 배치4(115팀) 반영 — YT 748→1,005→1,032
         ig_rep = report["instagram"]
         live.assert_sns_totals_invariants(self)
-        self.assertEqual(ig_rep["excluded_counts"].get("shared_instagram_handle"), 10)
+        self.assertEqual(ig_rep["excluded_counts"].get("shared_instagram_handle"), 11)  # 2027-01-02 Charlotte 랭킹 편입으로 10→11
         self.assertTrue(report["rules"].get("instagram_shared_handle_all_excluded"))
         self.assertEqual(len(ig_rep["shared_handle_groups"]), 8)
         in_rank = sorted(n for g in ig_rep["shared_handle_groups"] for n in g["in_ranking_teams"])

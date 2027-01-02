@@ -6229,6 +6229,8 @@ TEAMS_PATH = os.path.join(BASE, "data", "idol_teams.json")
 # 웹 파생 사본(모달용 idol_teams_web.json · 오시 보드용 idol_teams_index.json) — 매 동기화마다 자동 재생성.
 TEAMS_WEB_PATH = os.path.join(BASE, "data", "idol_teams_web.json")
 TEAMS_INDEX_PATH = os.path.join(BASE, "data", "idol_teams_index.json")
+# 별칭 정규화 키 → 정본 정규화 키(team-card.js 출연 칩 랭킹 배지가 별칭 라벨도 정본 팀 배지를 찾게 한다).
+TEAM_ALIAS_INDEX_PATH = os.path.join(BASE, "data", "team_alias_index.json")
 TEAM_PROFILES_PATH = os.path.join(BASE, "data", "idol_team_profiles.json")
 
 GENRE_TAGS = ("ロック", "ガールズロック", "アイドルロック", "かわいい系", "王道系", "エモ", "ダンス", "ボーカル")
@@ -11770,8 +11772,9 @@ def main(argv=None) -> int:
         # 웹 파생 사본(원본은 그대로) — team-card.js 모달용 필드만 / oshi-board.js 용 name·nameKo·photo 만.
         teams_web_text = idol_teams_web.dump_teams_web(teams_doc)
         teams_index_text = idol_teams_web.dump_teams_index(teams_doc)
-        print("IDOL_TEAMS_WEB teams=%d bytes=%d index_bytes=%d" % (
-            len(teams_doc["teams"]), len(teams_web_text), len(teams_index_text)))
+        team_alias_text = idol_teams_web.dump_team_alias_index(teams_doc)
+        print("IDOL_TEAMS_WEB teams=%d bytes=%d index_bytes=%d alias_bytes=%d" % (
+            len(teams_doc["teams"]), len(teams_web_text), len(teams_index_text), len(team_alias_text)))
         tc = teams_doc["counts"]
         print("IDOL_TEAMS teams=%d gender=%s category=%s genres=%s target=%s" % (
             tc["teams"], tc["gender"], tc["category"], tc["genres"], tc["target_type"]))
@@ -11963,6 +11966,7 @@ def main(argv=None) -> int:
         checks.append(("data/idol_teams.json", teams_text))
         checks.append(("data/idol_teams_web.json", teams_web_text))
         checks.append(("data/idol_teams_index.json", teams_index_text))
+        checks.append(("data/team_alias_index.json", team_alias_text))
         for path, text in static_updates:
             checks.append((os.path.basename(path), text))
         for name, text in landing_docs.items():
@@ -12009,6 +12013,7 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(TEAMS_PATH, teams_text))
             wrote.append(write_if_changed(TEAMS_WEB_PATH, teams_web_text))
             wrote.append(write_if_changed(TEAMS_INDEX_PATH, teams_index_text))
+            wrote.append(write_if_changed(TEAM_ALIAS_INDEX_PATH, team_alias_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
             wrote.append(write_if_changed(OUT_PLANNER_WEB_JSON, planner_web_text))
@@ -12101,6 +12106,17 @@ def main(argv=None) -> int:
                     _msc["alarms"], ",".join(_ms.get("_changed") or []) or "same"))
             except Exception as exc:  # noqa: BLE001 — 가드 리포트 실패가 메인 동기화를 막지 않는다
                 print("MISSING_SOLO_SNS error %s" % type(exc).__name__)
+            # 🏷 SNS 합계 누락 감지(0크레딧 · 2027-01-02 세나님 승인) — 팀 프로필에 공식 X/IG/TT 링크가 있는데
+            #    idol_sns_totals.json 에 없는 팀(+별칭 매핑·별칭 중복 후보)을 data/targets/missing_sns_totals.json 으로 남긴다.
+            try:
+                import export_missing_sns_totals as _missing_sns_totals
+                _msnt = _missing_sns_totals.run(BASE)
+                _msntc = _msnt["counts"]
+                print("MISSING_SNS_TOTALS missing=%d guarded=%d aliasMapped=%d aliasDup=%d changed=%s" % (
+                    _msntc["missing"], _msntc["guarded"], _msntc["aliasMapped"],
+                    _msntc["aliasDuplicateCandidates"], ",".join(_msnt.get("_changed") or []) or "same"))
+            except Exception as exc:  # noqa: BLE001 — 감지 리포트 실패가 메인 동기화를 막지 않는다
+                print("MISSING_SNS_TOTALS error %s" % type(exc).__name__)
             # 🧭 6칸 SNS 상태 스냅샷(0크레딧) — 팀/멤버 × 지역 × 플랫폼별 실측·비공개·정지·계정없음·미확인·대상아님.
             #    MINT Office 🎤 오시스테 탭의 6칸 누적 막대가 oshiste.com/data/targets/sns_status_summary.json 을 읽는다.
             #    분류 배치(data/sns_status/*.json)와 공개 실측 수치가 바뀌면 자동으로 다시 만든다.
@@ -12170,7 +12186,7 @@ def main(argv=None) -> int:
             + (["tigetcache"] if tiget_cache_text is not None else []) \
             + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
-            + ["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "plannerweb"] \
+            + ["goods", "teams", "teamsweb", "teamsindex", "teamalias", "json", "planner", "plannerweb"] \
             + [os.path.splitext(_n)[0] for _n in member_web_texts] \
             + ["top", "html"] \
             + ["chunk%d" % i for i in range(len(chunk_docs))] + ["chunkclean"] \

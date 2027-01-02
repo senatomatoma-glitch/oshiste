@@ -73,7 +73,7 @@ test('요금표 팀은 모두 idol_teams.json 의 프로필 팀(idol·photo·lin
 
 test('team-card.js: fetch 는 모두 no-cache(force-cache 0건) · 체키 데이터는 lazy 로드', () => {
   assert.equal(TEAM_CARD.includes('force-cache'), false, 'force-cache must be gone');
-  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, 'teamsweb/videos/cheki/social/followers/member_sns/sns_not_found/boards = 8 no-cache fetch');
+  assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 9, 'teamsweb/videos/cheki/social/followers/alias/member_sns/sns_not_found/boards = 9 no-cache fetch');
   assert.ok(TEAM_CARD.includes('fetch(DATA_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(VIDEOS_URL, { cache: "no-cache" })'));
   assert.ok(TEAM_CARD.includes('fetch(CHEKI_URL, { cache: "no-cache" })'));
