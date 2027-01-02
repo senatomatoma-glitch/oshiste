@@ -175,12 +175,12 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
                      "MADAMADA", "FLORERISA"):
             self.assertNotIn(name, self.by, name)
         sr = self.report["soloRecovery"]
-        self.assertEqual(sr["soloProfiles"], 293)  # 2027-01-02 저녁 빈 팀 배치 솔로 프로필 +6(琴羽ゆな·三好音色·桜田彩羽·瀬良美夢·平嶋夏海·根岸愛)
+        self.assertEqual(sr["soloProfiles"], 294)  # 2027-01-02 うさぎみく(memberCount 1) 솔로 편입으로 293→294
         self.assertEqual(sr["soloMissingFromXRanking"], 116)
         live.assert_sns_totals_invariants(self)
         self.assertEqual(sr["byPlatform"], {"youtube": 57, "instagram": 8, "tiktok": 18})
         self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 24)
-        self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 14)
+        self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 15)  # + うさぎみく 1팀(2027-01-02)
         # FLORERISA 는 YT_MISMATCH 로 기록된다
         fl = [e for e in self.report["youtube"]["excluded"] if e["team"] == "FLORERISA"]
         self.assertEqual(fl[0]["reason"], "mismatch_other_group")
@@ -190,7 +190,7 @@ class MissingSoloGuardTests(unittest.TestCase):
     def test_committed_report_no_alarm_and_targets_file(self):
         rep = guard.scan(ROOT)
         c = rep["counts"]
-        self.assertEqual(c["soloProfiles"], 293)  # 2027-01-02 저녁 빈 팀 배치 솔로 프로필 +6
+        self.assertEqual(c["soloProfiles"], 294)  # 2027-01-02 うさぎみく(memberCount 1) 솔로 편입으로 293→294
         self.assertEqual(c["soloWithoutXRanking"], 116)
         live.assert_sns_totals_invariants(self)
         self.assertEqual(c["remaining"], 54)  # 2027-01-02 저녁 빈 팀 배치 +6

@@ -184,13 +184,13 @@ NEW_MEMBERS = [
 NEW_RANK = {
     # 2027-01-01 松山あおい(X 26,506 · 407위) 랭킹 진입으로 407위 이하 전원 +1.
     # 2027-01-01 椎名みく(X 383 · 6,195위) 랭킹 진입으로 6,195위 이하 전원 +1.
-    # 2027-01-02 Charlotte(5명)·Love U(2명) 랭킹 편입으로 아래 순위가 밀렸다.
+    # 2027-01-02 Charlotte(5명)·Love U(2명)·うさぎみく(1명, 4,730위) 랭킹 편입으로 아래 순위가 밀렸다.
     "aacp_amano": (4038, 1564, 523),
     "marin_chan_dayo": (3543, 2016, None),
-    "naginagi__0926": (6183, 488, None),
-    "nemu_villain": (7115, 162, 248),
-    "nano_shiomi": (6618, 341, None),
-    "chihiro__yuki": (6723, 302, None),
+    "naginagi__0926": (6184, 488, None),
+    "nemu_villain": (7116, 162, 248),
+    "nano_shiomi": (6619, 341, None),
+    "chihiro__yuki": (6724, 302, None),
     "nemco_gj": (816, 13954, None),
 }
 

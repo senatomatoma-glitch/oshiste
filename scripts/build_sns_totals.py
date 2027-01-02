@@ -208,6 +208,10 @@ TT_VERIFIED_OK = {
         "handle": "aisagasu.es",
         "note": "ユキナ 솔로 프로젝트 愛探眼影 공식 TikTok — 같은 프로젝트 IG @yukina0000v 를 웹에서 본인 계정으로 확인",
     },
+    "うさぎみく": {
+        "handle": "usagimiku",
+        "note": "공식 TikTok 메인 @usagimiku 184,641 — nickname うさぎみく · bioLink → 공식 YouTube 채널 UCfHobanIKvZtFks8CYtaMGw(@うさぎみく, lit.link 연결) · tokgauge 185.2K · X @usagimikuinfo 1,126 대비 164배지만 본인 계정 확인(2027-01-02 공개 HTML)",
+    },
 }
 
 TT_OUTLIER_MIN_RATIO = 50.0

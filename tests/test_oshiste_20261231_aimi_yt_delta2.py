@@ -77,7 +77,7 @@ class AimiYoutubeDelta2Tests(unittest.TestCase):
         self.assertEqual(aimi["rows"], 615)
         self.assertEqual(aimi["meta"]["file"], "result_aimi_yt_2027-01-02.json")
         self.assertEqual(yt["total_items"], 1694)  # 1682 + 2027-01-02 아이미 6칸 분류 실측 12
-        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 382)  # 2027-01-02 Love U YT(34) 랭킹 편입으로 383→382
+        self.assertEqual(yt["excluded_counts"]["not_in_ranking"], 381)  # 2027-01-02 うさぎみく YT(16,300) 랭킹 편입으로 382→381
         live.assert_sns_totals_invariants(self)
 
     def test_targets_queue_dropped_nine(self):

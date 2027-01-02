@@ -172,6 +172,8 @@ class Round33BTokyoBatch3Tests(unittest.TestCase):
         self.assertEqual(idol.TEAM_ALIASES.get("いと"), "狂愛")
         rank_teams = {_norm(t.get("name")) for t in self.rank.get("teams") or []}
         for name in RESOLVED:
+            if name == "うさぎみく":
+                continue  # 2027-01-02 공식 X @usagimikuinfo 실측 1,126 → X 랭킹 편입
             self.assertNotIn(_norm(name), rank_teams, name)
 
     def test_forbidden_sources_absent(self):

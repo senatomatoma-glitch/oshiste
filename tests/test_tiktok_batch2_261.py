@@ -144,7 +144,7 @@ class TikTokBatch2MergeTests(unittest.TestCase):
         self.assertEqual(len(self.ms["excluded"]["shared_tiktok_url"]), 2)
         self.assertEqual(len(self.ms["excluded"]["tt_team_official"]), 6)
         self.assertEqual(sorted(x["handle"] for x in self.ms["excluded"]["tt_ratio_verified_ok"]),
-                         ["euph__kanon", "reidol_fuka"])
+                         ["euph__kanon", "reidol_fuka", "usagimikuinfo"])  # + うさぎみく(@usagimiku 184,641)
 
     def test_previous_rounds_intact(self):
         # 山内祐奈 — 죽은 @yuna_hkt48 복원 금지 · 실계정 @yuna.y_07 유지

@@ -229,7 +229,7 @@ NEW_UNCONFIRMED_20270102 = ("portal-idol-16573651db", "portal-idol-8adf783809", 
 WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692",
                      "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 # 2027-01-02 오전 자동싱크로 1/3~1/5 새 공연 3건 추가 — 아직 시각 미확인(시간 추정 0).
-LATE_DRIFT_0102 = ("portal-tige-98be86194e", "portal-tige-f05c61098e", "portal-tige-753c4a2094")
+LATE_DRIFT_0102 = ("portal-tige-98be86194e", "portal-tige-a9fe492b14", "portal-tige-753c4a2094")
 # 정본 행이 아직 공개 플래너에 있어야 하는 공연의 날짜 — 종료 시각이 지나 빠졌을 때 롤오버 확인용.
 CANON_DAY = {"portal-tige-3a4d3b250d": "2027-01-02", "portal-tige-47752f50dd": "2027-01-03",
              "portal-idol-13b138f1ac": "2027-01-04", "auto-clubdrop-58566": "2027-01-04",
@@ -263,8 +263,12 @@ class D1D3TimesDataTests(unittest.TestCase):
         gen = datetime.datetime.fromisoformat(_load("data/idol_planner_events.json")["generatedAt"])
         src = self.portal.get(eid)
         if src is not None:
-            self.assertTrue(event_end.ended_by_now(src, gen),
-                            (eid, event_end.effective_end_iso(src), gen.isoformat()))
+            # 포털 원문에 시각이 비어 있고 공식 확인 패치(EVENT_FIELD_PATCHES)에만 endTime 이 있는 건은
+            # 패치를 적용한 뷰로 종료 시각을 계산한다(예: portal-tige-3a4d3b250d CLOSE 19:45).
+            src_view = dict(src)
+            patches.apply_event_patches([src_view])
+            self.assertTrue(event_end.ended_by_now(src_view, gen),
+                            (eid, event_end.effective_end_iso(src_view), gen.isoformat()))
         else:
             patch = patches.EVENT_FIELD_PATCHES.get(eid) or {}
             ev = {"start": day, "end": day, "startTime": patch.get("startTime") or "",

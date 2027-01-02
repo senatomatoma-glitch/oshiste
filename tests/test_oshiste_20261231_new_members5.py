@@ -81,12 +81,12 @@ NEW_MEMBERS = [
 EXPECT_RANK = {
     # 2027-01-01 松山あおい(X 26,506 · 407위) 랭킹 진입으로 407위 이하 전원 +1.
     # 2027-01-01 椎名みく(X 383 · 6,195위) 랭킹 진입으로 6,195위 이하 전원 +1.
-    # 2027-01-02 Charlotte(5명)·Love U(2명) 랭킹 편입으로 그 아래 순위가 밀렸다.
+    # 2027-01-02 Charlotte(5명)·Love U(2명)·うさぎみく(1명, 4,730위) 랭킹 편입으로 그 아래 순위가 밀렸다.
     "okashi_re_airi": (2214, 4188, 8409),
     "pome_icenuts": (2977, 2708, 1918),
-    "dr_boku": (6682, 317, 7097),
-    "eru_icenuts": (6743, 295, 104),
-    "nene_icenuts": (7123, 160, 72),
+    "dr_boku": (6683, 317, 7097),
+    "eru_icenuts": (6744, 295, 104),
+    "nene_icenuts": (7124, 160, 72),
 }
 EXPECT_X_SUM = {"あいすなっつ": 53269, "オカシリゾート": 19615, "Dr.CUTTER": 4019}
 KIDS = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
@@ -202,9 +202,9 @@ class NewMembers5Tests(unittest.TestCase):
         for name, x in EXPECT_X_SUM.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         live.assert_sns_totals_invariants(self)
-        self.assertEqual(self.sby["あいすなっつ"]["rank"], 272)  # 2027-01-01 솔로 SNS 복구 포함 반영
-        self.assertEqual(self.sby["オカシリゾート"]["rank"], 577)  # 2027-01-01 솔로 SNS 복구 포함 반영
-        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1279)  # 2027-01-02 Charlotte 랭킹 편입으로 1278→1279
+        self.assertEqual(self.sby["あいすなっつ"]["rank"], 273)  # 2027-01-02 うさぎみく(202,067 · 87위) 편입으로 272→273
+        self.assertEqual(self.sby["オカシリゾート"]["rank"], 578)  # 2027-01-02 うさぎみく 편입으로 577→578
+        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1280)  # 2027-01-02 うさぎみく 편입으로 1279→1280
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
         self.assertIn("2026-12-31", self.mf["availableSnapshots"])

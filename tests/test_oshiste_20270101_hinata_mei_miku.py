@@ -109,8 +109,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(m["photo"], "assets/teams/ochamental-m8.webp")
         self.assertTrue((ROOT / m["photo"]).is_file())
         self.assertEqual(m["checkedAt"], "2027-01-01T21:47:00+09:00")
-        self.assertEqual(m["rank"], 6499)  # 2027-01-02 Charlotte·Love U 7명 편입으로 6493→6499
-        self.assertEqual(m["tierRank"], 5942)
+        self.assertEqual(m["rank"], 6500)  # 2027-01-02 うさぎみく 편입으로 6499→6500
+        self.assertEqual(m["tierRank"], 5943)  # うさぎみく 편입(tier 4,180위)으로 5942→5943
         self.assertTrue(m["isNew"])
         self.assertIsNone(m["rankDelta"])
         self.assertIsNone(m["followersDelta"])
@@ -144,7 +144,7 @@ class HinataMeiMikuTests(unittest.TestCase):
     # ---------- ③ 멤버 SNS(멀티 토글) — IG 미수집은 null ----------
     def test_member_sns_record(self):
         rec = self.ms_by[MIKU_HANDLE]
-        self.assertEqual(rec["rank"], 6499)
+        self.assertEqual(rec["rank"], 6500)
         self.assertEqual(rec["x"], X)
         self.assertEqual(rec["instagram"], IG)           # 2027-01-02 미유 신규 IG 실측 97
         self.assertEqual(rec["tiktok"], TT)
@@ -167,7 +167,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
         live.assert_member_sns_invariants(self)
-        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 22:40 JST")  # Charlotte·Love U X 실측(2027-01-02 22:40) 반영
+        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 23:30 JST")  # うさぎみく X 실측(2027-01-02 23:30) 반영
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]
         self.assertEqual(len(man), 1)
         self.assertEqual(man[0]["followers"], TT)

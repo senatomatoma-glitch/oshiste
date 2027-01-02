@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T22:40:45+09:00",
+ "generatedAt": "2027-01-02T23:32:11+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -84,6 +84,10 @@
    "愛探眼影": {
     "handle": "aisagasu.es",
     "note": "ユキナ 솔로 프로젝트 愛探眼影 공식 TikTok — 같은 프로젝트 IG @yukina0000v 를 웹에서 본인 계정으로 확인"
+   },
+   "うさぎみく": {
+    "handle": "usagimiku",
+    "note": "공식 TikTok 메인 @usagimiku 184,641 — nickname うさぎみく · bioLink → 공식 YouTube 채널 UCfHobanIKvZtFks8CYtaMGw(@うさぎみく, lit.link 연결) · tokgauge 185.2K · X @usagimikuinfo 1,126 대비 164배지만 본인 계정 확인(2027-01-02 공개 HTML)"
    }
   },
   "tiktok_mismatch": {
@@ -136,7 +140,7 @@
  },
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
-  "soloProfiles": 293,
+  "soloProfiles": 294,
   "soloMissingFromXRanking": 116,
   "recoveredTeams": 62,
   "recoveredNames": [
@@ -242,9 +246,9 @@
    }
   },
   "total_items": 1694,
-  "valid_teams": 1209,
+  "valid_teams": 1210,
   "excluded_counts": {
-   "not_in_ranking": 382,
+   "not_in_ranking": 381,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -2459,11 +2463,6 @@
    },
    {
     "team": "eba",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "うさぎみく",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -5212,8 +5211,8 @@
    "source": "tiktok_targets.csv",
    "stats": null
   },
-  "total_items": 974,
-  "valid_teams": 786,
+  "total_items": 975,
+  "valid_teams": 787,
   "excluded_counts": {
    "not_in_ranking": 119,
    "status_not_found": 36,
@@ -6299,6 +6298,12 @@
     "handle": "aisagasu.es",
     "followers": 503166,
     "ratio": 66.2
+   },
+   {
+    "team": "うさぎみく",
+    "handle": "usagimiku",
+    "followers": 184641,
+    "ratio": 164.0
    }
   ],
   "outlier_guard": {
@@ -6468,7 +6473,7 @@
    }
   ],
   "solo": {
-   "rows": 14,
+   "rows": 15,
    "skipped_existing": 0,
    "batches": [
     {
@@ -6514,12 +6519,25 @@
        "url": "https://www.tiktok.com/@new_leiwan"
       }
      ]
+    },
+    {
+     "batch": "usagimiku_tt_2027-01-02",
+     "file": "result_python_usagimiku_tt_2027-01-02.json",
+     "collectedAt": "2027-01-02T23:31:10+09:00",
+     "rows": 1,
+     "skipped_existing": 0,
+     "counts": {
+      "requested": 1,
+      "ok": 1,
+      "rejected": 0
+     },
+     "rejected": []
     }
    ]
   },
   "pending_targets": {
-   "target_rows": 1076,
-   "collected_rows": 974,
+   "target_rows": 1077,
+   "collected_rows": 975,
    "not_yet_collected": 105,
    "in_ranking": [
     "Next:GEM!",
@@ -6641,11 +6659,11 @@
   }
  },
  "result_counts": {
-  "teams": 1619,
-  "x": 1557,
-  "youtube": 1209,
+  "teams": 1620,
+  "x": 1558,
+  "youtube": 1210,
   "instagram": 746,
-  "tiktok": 786,
+  "tiktok": 787,
   "youtubeAndInstagram": 649,
   "soloRecovered": 62,
   "badges": {
@@ -6657,7 +6675,7 @@
    "X+YT": 315,
    "X+YT+IG": 170,
    "X+YT+IG+TT": 471,
-   "X+YT+TT": 196,
+   "X+YT+TT": 197,
    "YT": 41,
    "YT+IG": 3,
    "YT+IG+TT": 5,
@@ -6666,7 +6684,7 @@
   "uncollectedTeams": {
    "x": 62,
    "youtube": 410,
-   "instagram": 873,
+   "instagram": 874,
    "tiktok": 833
   }
  }

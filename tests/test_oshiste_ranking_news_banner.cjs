@@ -225,14 +225,14 @@ test('newsDeltaText (#115013): 증감 숫자에 +/− 부호 · 천단위 콤마
 
 /* ---------- #114941 배너 — 실제 비교 기간 표시 ---------- */
 
-test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 01/02 22:40 기준 / JA 12/28〜01/02 22:40 比較', () => {
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 01/02 22:40');
-  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜01/02 22:40');
+test('comparisonRange (#114941): comparedTo → asOf 로 실제 비교 기간 — KO 12/28 → 01/02 23:30 기준 / JA 12/28〜01/02 23:30 比較', () => {
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ko'), '12/28 → 01/02 23:30');
+  assert.equal(core.comparisonRange(FOLLOWERS, 'ja'), '12/28〜01/02 23:30');
   assert.equal(core.STR.ko.newsPeriod('12/28 → 12/31 23:55'), '12/28 → 12/31 23:55 기준');
   assert.equal(core.STR.ja.newsPeriod('12/28〜12/31 23:55'), '12/28〜12/31 23:55 比較');
   // 통째로 조립
-  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 01/02 22:40 기준');
-  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜01/02 22:40 比較');
+  assert.equal(core.STR.ko.newsPeriod(core.comparisonRange(FOLLOWERS, 'ko')), '12/28 → 01/02 23:30 기준');
+  assert.equal(core.STR.ja.newsPeriod(core.comparisonRange(FOLLOWERS, 'ja')), '12/28〜01/02 23:30 比較');
   // 비교 기준일이 없으면 빈 문자열(지어내지 않는다)
   assert.equal(core.comparisonRange({ checkedAt: '2026-12-30' }, 'ko'), '');
   // checkedAtLabel 이 없으면 checkedAtLatest(ISO) 로

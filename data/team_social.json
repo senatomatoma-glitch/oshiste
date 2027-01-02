@@ -3,10 +3,10 @@
  "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1812,
-  "x": 1771,
-  "instagram": 888,
-  "youtube": 906,
+  "teams": 1813,
+  "x": 1772,
+  "instagram": 889,
+  "youtube": 907,
   "mv": 755
  },
  "teams": {
@@ -24263,6 +24263,22 @@
    },
    "updatedAt": "2027-01-02T22:45:00+09:00",
    "teamId": "tsmnjv5"
+  },
+  "うさぎみく": {
+   "name": "うさぎみく",
+   "x": "https://x.com/usagimikuinfo",
+   "instagram": "https://www.instagram.com/nemu_usa03/",
+   "youtube": "https://www.youtube.com/@%E3%81%86%E3%81%95%E3%81%8E%E3%81%BF%E3%81%8F",
+   "tiktok": "https://www.tiktok.com/@usagimiku",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-02T23:30:00+09:00",
+   "teamId": "tpu3wce"
   }
  }
 }

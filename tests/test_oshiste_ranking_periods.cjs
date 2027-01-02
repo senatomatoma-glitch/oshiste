@@ -145,12 +145,12 @@ test('라이브 데이터: 주는 comparedTo 2026-12-28, 월/분기/반년/연�
   core.setPeriodView('week', null, '');
   const wk = core.deltaNoteState(FOLLOWERS);
   // #114941 — 실제 비교 간격이 약 4일(12/28 → 12/31 23:55)이라 「전주 대비」 대신 실제 비교 기간을 적는다.
-  assert.equal(wk.text, '📈 12/28 → 01/02 22:40 비교');
+  assert.equal(wk.text, '📈 12/28 → 01/02 23:30 비교');
   assert.equal(wk.pending, false);
   assert.equal(wk.hidden, false);
   core.setLang('ja');
   const wkJa = core.deltaNoteState(FOLLOWERS);
-  assert.equal(wkJa.text, '📈 12/28〜01/02 22:40 比較');
+  assert.equal(wkJa.text, '📈 12/28〜01/02 23:30 比較');
   core.setLang('ko');
 
   for (const key of ['month', 'quarter', 'half', 'year']) {

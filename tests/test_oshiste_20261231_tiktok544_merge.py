@@ -160,7 +160,7 @@ class TikTok544MergeTests(unittest.TestCase):
                          ["89hachique", "elevyz_jp", "nogizaka46_official", "nowstorage_", "paralulu_"])
         self.assertEqual(len(ex["tt_ratio_outlier"]), 3)
         self.assertEqual(len(ex["shared_tiktok_url"]), 2)
-        self.assertEqual(sorted(x["handle"] for x in ex["tt_ratio_verified_ok"]), ["euph__kanon", "reidol_fuka"])
+        self.assertEqual(sorted(x["handle"] for x in ex["tt_ratio_verified_ok"]), ["euph__kanon", "reidol_fuka", "usagimikuinfo"])  # + うさぎみく(@usagimiku 184,641)
         # 長池風果 — 비율 이상치 가드 대상(53.9배)이지만 X 프로필 OG 바이오 링크·nickname 으로 본인 확인 → 통과
         self.assertEqual(self.byh["reidol_fuka"]["tiktok"], 124874)   # batch2 statsV2 실측(시트 O 124,900 반올림 → 정확값)
         # 月白りか·稲荷めりぃ — 기존 가드 유지(비율 이상치 · 공유 핸들)

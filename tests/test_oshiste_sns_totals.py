@@ -518,12 +518,12 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         #   기존 실측 스냅샷 구제 YT 125 · IG 80 · TT 61 + 공개 HTML 추가 실측 YT 24 · TT 14.
         self.assertEqual(doc["sources"]["youtube"]["solo"]["file"], "result_python_solo_yt_2027-01-01.json")
         self.assertEqual(doc["sources"]["youtube"]["solo"]["rows"], 24)
-        self.assertEqual(doc["sources"]["tiktok"]["solo"]["file"], "result_python_solo_tt_2027-01-01.json")
-        self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 14)
+        self.assertEqual(doc["sources"]["tiktok"]["solo"]["file"], "result_python_usagimiku_tt_2027-01-02.json")
+        self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 15)
         self.assertEqual(doc["counts"]["badges"], {
             "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
             "X": 257, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 315, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196})  # 2027-01-02 Charlotte(X) · Love U(X+YT) 편입
+            "X+YT": 315, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 197})  # 2027-01-02 Charlotte(X) · Love U(X+YT) · うさぎみく(X+YT+TT) 편입
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -765,7 +765,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         # 2027-01-01 솔로 SNS 복구 — X 랭킹 밖 솔로 169팀(x: null)을 포함해 유효 팀 수가 늘었다
         live.assert_sns_totals_invariants(self)
         self.assertEqual(ig["total_items"], 959)   # 955 + 2026-12-31 #119981 4팀
-        self.assertEqual(tt["total_items"], 974)   # 960 + 솔로 복구 실측 14팀
+        self.assertEqual(tt["total_items"], 975)   # 960 + 솔로 복구 실측 14팀 + うさぎみく 1팀
         yc = yt["excluded_counts"]
         self.assertEqual(yc.get("exclude_from_ranking"), 7)
         self.assertEqual(yc.get("mismatch_official_channel"), 1)
@@ -776,7 +776,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("status_not_found"), 17)
         self.assertEqual(yc.get("status_video_url"), 3)
         self.assertEqual(yc.get("kpop_guard"), 23)  # 20 + 아이미 배치 2 + 2026-12-31 보호 팀 재분류(−1 not_in_ranking → +1)
-        self.assertEqual(yc.get("not_in_ranking"), 382)  # 2027-01-02 Love U YT 편입으로 383→382
+        self.assertEqual(yc.get("not_in_ranking"), 381)  # 2027-01-02 うさぎみく YT 편입으로 382→381
         self.assertEqual(len(yt.get("solo_recovered") or []), 57)
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 20)
@@ -828,7 +828,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertNotIn("exclude_from_ranking", tc)
         self.assertEqual(len(tt["shared_url_groups"]), 10)
         self.assertEqual(tt["outlier_guard"], {"min_ratio": 50.0, "min_followers": 100000})
-        self.assertEqual(sorted(v["team"] for v in tt["verified_ok"]), ["Red Radiance", "愛探眼影"])
+        self.assertEqual(sorted(v["team"] for v in tt["verified_ok"]), ["Red Radiance", "うさぎみく", "愛探眼影"])
         self.assertEqual(set(tt["mismatch"]), {"乃木坂46", "Pixy", "メリーミューズ"})
         tt_excl = {(e["team"], e["reason"]) for e in tt["excluded"]}
         for name in ("HyperMelty", "idy", "Lily wonder"):

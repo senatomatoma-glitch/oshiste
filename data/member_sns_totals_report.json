@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-02T22:40:40+09:00",
+ "generatedAt": "2027-01-02T23:30:51+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 2132253,
- "sha256": "621ad11a1dd3e84ccc6d0776ad15c488af99614e20205e26bbd6d26dd29e0332",
+ "outBytes": 2132937,
+ "sha256": "9ddea5765f781548a3718d683d75516ceccf9beb3614c8d6baf9a4985bdd74b0",
  "counts": {
-  "members": 7310,
-  "x": 7310,
+  "members": 7311,
+  "x": 7311,
   "instagram": 3068,
-  "tiktok": 3191,
+  "tiktok": 3192,
   "badges": {
    "X": 3586,
    "X+IG": 533,
    "X+IG+TT": 2535,
-   "X+TT": 656
+   "X+TT": 657
   },
   "uncollected": {
-   "instagram": 4242,
+   "instagram": 4243,
    "tiktok": 4119
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-02T22:40:40+09:00",
+   "generatedAt": "2027-01-02T23:30:51+09:00",
    "checkedAt": "2027-01-02",
-   "checkedAtLabel": "2027-01-02 22:40 JST",
-   "members": 7310
+   "checkedAtLabel": "2027-01-02 23:30 JST",
+   "members": 7311
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -1616,6 +1616,14 @@
     "tiktok": 124874,
     "x": 2316,
     "note": "長池風果(Re:IDOL) 본인 TikTok — X 프로필(@reidol_fuka) OG 바이오 Tiktok 링크(t.co/5WudCfT41E → tiktok.com/@reidol_fuka) · statsV2 nickname '長池風果【Re:IDOL】' (2026-12-31 확인)"
+   },
+   {
+    "handle": "usagimikuinfo",
+    "name": "うさぎみく",
+    "team": "うさぎみく",
+    "tiktok": 184641,
+    "x": 1126,
+    "note": "うさぎみく(솔로) 본인 공식 TikTok 메인 @usagimiku — nickname うさぎみく · bioLink → 공식 YouTube 채널 UCfHobanIKvZtFks8CYtaMGw(@うさぎみく) · lit.link/usagimiku · 2027-01-02 공개 HTML 실측(184,641)"
    }
   ],
   "tt_ratio_outlier": [
@@ -1660,12 +1668,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "7310 vs 7310"
+   "detail": "7311 vs 7311"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "7310 unique"
+   "detail": "7311 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -1695,7 +1703,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "7310 == 7310"
+   "detail": "7311 == 7311"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -1705,12 +1713,12 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "3068 + 4242 == 7310"
+   "detail": "3068 + 4243 == 7311"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "3191 <= 3021(+miyu osaka 167 + retry3 3)"
+   "detail": "3192 <= 3021(+miyu osaka 167 + retry3 3 + usagimiku 1)"
   },
   {
    "name": "guards excluded == 0",
@@ -2038,6 +2046,7 @@
   "2027-01-02 유키 X 확인분 반영: 신규 X 랭킹 92명(회신 62 · T-463 5 · T-460 28 중 중복 2명·기존 1명 제외) · 기존 蒼斗ゆりあ 1332→1333. members 7211→7303 · x 7211→7303 · instagram 2957 그대로 · tiktok 3021 그대로(신규 멤버 미실측 → null) · badges X 3687→3779 · uncollected instagram 4254→4346 · tiktok 4190→4282. rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-02 미유 6칸 상태 분류 실측 병합: 오사카 IG ok 107명(전원 신규) · 신규 IG ok 85명(신규 4 · 갱신 64 · 동일 17) · 오사카 TT ok 169명(수치 167 · 팔로워 0 2명은 tiktokUrl 만). members 7303 그대로 · x 7303 그대로 · instagram 2957→3068 · tiktok 3021→3188 · badges X 3779→3579 · X+IG 503→536 · X+TT 567→656 · X+IG+TT 2454→2532 · uncollected instagram 4346→4235 · tiktok 4282→4115. private 1(叶星のぞみ) · not_found 17+5+281 · unverified 52 → 수치 미반영(미수집/null).",
   "2027-01-02 TikTok 정상 계정 3명 재반영(접수 큐 101행): 仁科茉彩 maaya_festive TT 20,726(@58maaya58) · 皇死楼 dusk__siro TT 1,502(@sirocha_s) · 鈴木恋奈 kokochan_1228 TT 1,167(@kokochan_557) — 공개 HTML statsV2 · statusCode 0 · uniqueId 일치. members 7303 그대로 · x 7303 그대로 · instagram 3068 그대로 · tiktok 3188→3191 · badges X 3579 그대로 · X+IG 536→533 · X+TT 656 그대로 · X+IG+TT 2532→2535 · uncollected tiktok 4115→4112. sns_not_found member.tiktok 128→125.",
-  "2027-01-02 배지 누락 3팀 수정: Charlotte(大阪) 5명(御伽零夏 1,921·綺咲朝香 2,432·紫 831·有栖雪桜 620·城鐘結稀 333) · Love U 2명(あい 557·うゆ 481) X 랭킹 신규 편입(fxtwitter 실측 2027-01-02) → members 7,303→7,310 · x 7,303→7,310 · badges X 3579→3586 · instagram/tiktok counts 그대로(신규 7명 미수집 null). rank 재매핑 = 새 X 랭킹 순."
+  "2027-01-02 배지 누락 3팀 수정: Charlotte(大阪) 5명(御伽零夏 1,921·綺咲朝香 2,432·紫 831·有栖雪桜 620·城鐘結稀 333) · Love U 2명(あい 557·うゆ 481) X 랭킹 신규 편입(fxtwitter 실측 2027-01-02) → members 7,303→7,310 · x 7,303→7,310 · badges X 3579→3586 · instagram/tiktok counts 그대로(신규 7명 미수집 null). rank 재매핑 = 새 X 랭킹 순.",
+  "2027-01-02 うさぎみく(솔로 · @usagimikuinfo) X 랭킹 신규 편입(fxtwitter 실측 X 1,126 · 공식 TikTok 메인 @usagimiku 184,641 · YouTube 16,300 · Instagram @nemu_usa03 미실측 null) → members 7310→7311 · x 7310→7311 · tiktok 3191→3192 · badges X+TT 656→657 · instagram 그대로 · uncollected instagram 4242→4243 · rank 재매핑 = 새 X 랭킹 순."
  ]
 }
