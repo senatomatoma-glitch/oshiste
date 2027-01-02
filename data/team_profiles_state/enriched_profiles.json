@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T19:40:16+09:00",
+ "generatedAt": "2027-01-03T05:12:31+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -41938,20 +41938,35 @@
    "category": "underground",
    "genres": [],
    "target_type": "idol",
-   "eventCount": 1,
-   "lastProfileAttemptAt": "2026-12-27T01:51:56+09:00",
+   "eventCount": 3,
+   "lastProfileAttemptAt": "2027-01-03T05:10:29+09:00",
    "bioJa": "べロティカは2023年結成、東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
    "bioJaSource": "https://idolwatch.jp/group/1832",
    "base": "東京",
    "baseKo": "도쿄",
    "memberCount": 5,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/verotica_info"
+   },
    "linkChecks": {
     "x": {
      "url": "https://x.com/verotica_info",
-     "ok": false,
-     "status": 403,
-     "robots": "disallowed",
-     "verified": false
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
     }
    },
    "photo": "images/veroticainfo.webp",
@@ -42008,7 +42023,7 @@
      "photo": "images/veroticainfo-m4.webp",
      "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/09/setsunaamu.jpg",
      "xUrlCheck": 403,
-     "nameKo": "호시즈키밤아무"
+     "nameKo": "호시츠키요아무"
     },
     {
      "name": "傀儡シア",
@@ -42035,7 +42050,7 @@
     "카이조닌겐",
     "히메사키노에루",
     "칸오카미로아",
-    "호시즈키밤아무",
+    "호시츠키요아무",
     "카이라이시아"
    ],
    "bioKoPending": true,
@@ -172049,6 +172064,184 @@
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-95fd3a643c",
    "status": "partial"
+  },
+  "catsruletheworld": {
+   "name": "Cats Rule The World",
+   "teamKey": "catsruletheworld",
+   "slug": "catsruletheworld",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-03T05:10:52+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "CatsRuleTheWorld",
+    "resultCount": 0,
+    "queries": [
+     "Cats Rule The World",
+     "CatsRuleTheWorld"
+    ]
+   },
+   "bioJa": "Cats Rule The Worldは",
+   "bioJaSource": "https://idolgenba.com/groups/g-627a255090",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-627a255090",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "error"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-627a255090",
+   "status": "partial"
+  },
+  "アズラメレク": {
+   "name": "アズラ＝メレク",
+   "teamKey": "アズラメレク",
+   "slug": "td2c3d989",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-03T05:11:41+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "アズラメレク",
+    "resultCount": 0,
+    "queries": [
+     "アズラ＝メレク",
+     "アズラメレク"
+    ]
+   },
+   "bioJa": "アズラ＝メレクは東京都を中心に活動するロック・ラウド系のアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-051d37be3c",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-051d37be3c",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/azura_melek"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/azura_melek",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-051d37be3c",
+   "status": "partial"
+  },
+  "雨沢凛": {
+   "name": "雨沢凛",
+   "teamKey": "雨沢凛",
+   "slug": "ameswrin1",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-03T05:12:22+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/97251",
+    "query": "雨沢凛",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E9%9B%A8%E6%B2%A2%E5%87%9B&idol_type=group",
+    "matchedName": "雨沢凛",
+    "meta": "1人",
+    "queries": [
+     "雨沢凛"
+    ]
+   },
+   "bioJa": "雨沢凛は東京都を拠点に活動するソロアイドル。",
+   "bioJaSource": "https://idolwatch.jp/group/97251",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/amesw_rin"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/amesw_rin",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    }
+   },
+   "photo": "images/ameswrin1.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_amesw_rin-1.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "雨沢凛",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/147634",
+     "photo": "images/ameswrin1-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_amesw_rin.webp",
+     "nameKo": "아메사와린"
+    }
+   ],
+   "memberNames": [
+    "雨沢凛"
+   ],
+   "membersKo": [
+    "아메사와린"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 이름 검색 '雨沢凛' → https://idolwatch.jp/group/97251 · idolwatch 프로필 https://idolwatch.jp/group/97251",
+   "status": "ok"
   }
  }
 }
