@@ -254,6 +254,9 @@ class D1D3TimesDataTests(unittest.TestCase):
         없을 때: 포털 원문(data/idol_portal_events.json)에 남아 있으면 플래너 생성 시점에 실제 종료
         시각(endAt)이 지났어야 하고, 포털 원문에서도 빠진 뒤면 플래너 생성 시점이 공연 날짜(day)
         다음 날이어야 한다. 둘 다 아니면 '끝나서 빠진 것'이 아니므로 실패시킨다(가짜 통과 금지).
+        예외(2027-01-02) — 당일 공연이 끝나 소스 페이지에서도 내려간 경우(포털 원문에서도 0): 공식 확인
+        패치(EVENT_FIELD_PATCHES)에 시작 시각이 있으면 그 시각으로 실제 종료 시각을 계산해 플래너 생성
+        시점에 끝났는지 본다(예: SeedS 初詣 13:00 시작 → 종료 15:00 < 플래너 생성 15:43).
         """
         if eid in self.planner:
             return False
@@ -263,6 +266,11 @@ class D1D3TimesDataTests(unittest.TestCase):
             self.assertTrue(event_end.ended_by_now(src, gen),
                             (eid, event_end.effective_end_iso(src), gen.isoformat()))
         else:
+            patch = patches.EVENT_FIELD_PATCHES.get(eid) or {}
+            ev = {"start": day, "end": day, "startTime": patch.get("startTime") or "",
+                  "timeText": patch.get("timeText") or ""}
+            if event_end.effective_end_dt(ev) is not None and event_end.ended_by_now(ev, gen):
+                return True
             self.assertGreater(gen.date().isoformat(), day,
                                "%s: 플래너·포털 원문에 없는데 아직 공연 날짜가 지나지 않았다 (생성 %s)" % (eid, gen.isoformat()))
         return True

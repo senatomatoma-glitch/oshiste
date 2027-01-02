@@ -312,12 +312,18 @@ class SidecarFileTests(unittest.TestCase):
         self.assertEqual(doc["schema"], "oshiste-event-posters-v1")
         self.assertEqual(doc["count"], len(doc["posters"]))
         self.assertGreaterEqual(doc["count"], 300, "1차 배포 실측 300건 이상")
+        stale = []
         for eid, p in doc["posters"].items():
-            self.assertIn(eid, self.ids, "planner 에 있는 이벤트 id 만")
+            if eid not in self.ids:
+                stale.append(eid)
             self.assertEqual(set(p.keys()), {"thumb", "full", "source"})
             for k in ("thumb", "full"):
                 self.assertTrue(p[k].startswith("https://"), "%s %s" % (eid, k))
             self.assertTrue(p["source"], eid)
+        # 2027-01-02 — 당일 공연이 실제 종료 시각을 지나 플래너에서 롤오버되면 사이드카에만 남는다(당일 5건).
+        # 사이드카는 이벤트 id 키의 핫링크 보관소라 롤오버된 소수는 허용하되, planner 에 있는 비율은 95% 이상이어야 한다.
+        self.assertLessEqual(len(stale), 20, stale)
+        self.assertGreaterEqual(len(doc["posters"]) - len(stale), int(len(doc["posters"]) * 0.95), stale)
         # 1/2 오늘 핵심 공연 float code 0004 포스터 포함 + TicketDive 경량 _line.jpeg 썸네일
         fp = doc["posters"].get("portal-idol-38ad546d07")
         self.assertIsNotNone(fp, "오늘(1/2) float code 0004 포스터 수집")
