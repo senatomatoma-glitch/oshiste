@@ -962,6 +962,17 @@ def run_merge(args, oembed_fn=None) -> dict:
     videos_res = merge_videos(videos_doc, parsed["mv"], teams_doc, profiles_doc, now,
                               oembed_fn=oembed_fn, sleep_s=args.sleep, do_oembed=not args.dry_run)
 
+    # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — team_social.teams{teamKey}.teamId · team_videos.teams[].teamId.
+    #    same_social 비교보다 먼저 넣어야 teamId 차이도 변경으로 잡힌다. 레지스트리에 없는 키는 건드리지 않는다.
+    try:
+        import team_ids as _team_ids
+        _team_reg = _team_ids.load(ROOT)
+        if _team_reg is not None:
+            _team_ids.stamp_team_social_doc(social_res["doc"], _team_reg)
+            _team_ids.stamp_team_videos_doc(videos_res["doc"], _team_reg)
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 병합은 계속
+        print("TEAM_SOCIAL team_ids skipped %s" % type(exc).__name__)
+
     changed = {"team_social": False, "profiles": False, "idol_teams": False, "videos": False}
     if not args.dry_run:
         old_social = social_doc if isinstance(social_doc, dict) else None

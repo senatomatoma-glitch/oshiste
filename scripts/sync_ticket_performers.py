@@ -944,6 +944,12 @@ def main(argv=None) -> int:
             Path(args.profiles).write_text(dump_profiles_doc(profiles_doc), encoding="utf-8")
             Path(args.teams).write_text(json.dumps(teams_doc, ensure_ascii=False, indent=1) + "\n",
                                         encoding="utf-8")
+            # 🆔 teamId 복사(가산 · 2027-01-02 Phase 1) — team_social.teams{teamKey}.teamId (레지스트리에 없는 키는 그대로).
+            try:
+                import team_ids as _team_ids
+                _team_ids.stamp_team_social_doc(social_doc, _team_ids.load(str(ROOT)))
+            except Exception as exc:  # noqa: BLE001 — teamId 없이도 반영은 계속
+                print("TICKET_PERFORMERS team_ids skipped %s" % type(exc).__name__)
             Path(args.social).write_text(json.dumps(social_doc, ensure_ascii=False, indent=1) + "\n",
                                          encoding="utf-8")
 

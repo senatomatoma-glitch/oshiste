@@ -73,6 +73,9 @@ from oshiste_event_patches import EVENT_FIELD_PATCHES, apply_event_patches  # no
 import oshiste_rookies
 import oshiste_sitemap
 import idol_teams_web
+import build_team_ids
+import team_ids
+import check_team_ids
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11318,6 +11321,16 @@ def main(argv=None) -> int:
                     auto_merged, len(_am.get("held") or []), _am.get("changed")))
             except Exception as exc:  # noqa: BLE001 — 자동 병합 실패가 메인 동기화를 막지 않는다
                 print("AUTO_MERGE error %s" % type(exc).__name__)
+        # 🆔 불변 teamId 레지스트리(0크레딧 · 2027-01-02 Phase 1 설계안) — 팀 정체성 SSOT data/team_ids.json.
+        #    auto_merge 가 새 프로필 행을 넣었으면 그 키까지 여기서 등록된다. 기존에 발급한 teamId 는 절대 다시 계산하지 않는다.
+        #    파생 파일 teamId 백필(멱등)까지 같이 — 어떤 경로로든 빠진 teamId 를 자동 복구한다.
+        if not dry:
+            try:
+                _ti = build_team_ids.build(BASE, now)
+                print("TEAM_IDS count=%d added=%d changed=%s" % (
+                    _ti["count"], _ti["added"], str(_ti["changed"]).lower()))
+            except Exception as exc:  # noqa: BLE001 — 레지스트리 갱신 실패가 메인 동기화를 막지 않는다
+                print("TEAM_IDS error %s" % type(exc).__name__)
         # 🔎 크레딧 0 신규 SNS 개설 감지 1차 스캔 — 2027 5원칙 ⑤(매월 1일 12:00 JST) 몫을 미리 공개 HTML 로
         #    스캔해 `data/targets/new_sns_scan.json`(리포트·스테이징)에 남긴다. 월 25일경~ 다음 달 사이클을
         #    시작하고(매월 1일 Apps Script 티켓 발급 전에 끝나게), 게이트·예산·재개 상태는 모듈 안에서 관리한다.
@@ -11695,6 +11708,15 @@ def main(argv=None) -> int:
         except Exception:  # noqa: BLE001 - 직전 팀 DB 가 없어도 이벤트만으로 만든다
             prev_teams = None
         teams_doc, teams_index = build_teams_doc(events, load_team_profiles(), now, prev_teams=prev_teams)
+        # 🆔 idol_teams 모든 행에 teamId 복사(가산 필드 · 2027-01-02 Phase 1). 이번 동기화에서 새로 생긴 키는
+        #    레지스트리에 먼저 등록한다(새 키 = 해시 발급 · 결정적). 기존 teamKey 필드는 그대로.
+        if not dry:
+            try:
+                _tis = build_team_ids.stamp_teams_doc(teams_doc, BASE, now)
+                print("TEAM_IDS_TEAMS stamped=%d added=%d missing=%d count=%d" % (
+                    _tis["stamped"], _tis["added"], _tis["missing"], _tis["count"]))
+            except Exception as exc:  # noqa: BLE001 — teamId 복사 실패가 메인 동기화를 막지 않는다
+                print("TEAM_IDS_TEAMS error %s" % type(exc).__name__)
         for ev in events:
             ev["teamAttrs"] = event_team_attrs(ev, teams_index)
 
@@ -12060,6 +12082,19 @@ def main(argv=None) -> int:
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
+        # 🆔 teamId 불변식 CI 게이트(2027-01-02 Phase 1) — 파생 teamId ⊆ data/team_ids.json(정본 상태).
+        #    위반이 있으면 이번 산출물을 커밋하지 않는다(워크플로가 실패 → push 안 함).
+        try:
+            _tc = check_team_ids.check(BASE)
+            print("TEAM_IDS_CHECK ok=%s teams=%d records=%d violations=%d warnings=%d" % (
+                str(_tc["ok"]).lower(), _tc["teams"], _tc["derived_records"], len(_tc["violations"]), len(_tc["warnings"])))
+            if not _tc["ok"]:
+                raise SourceError("TEAM_IDS_CHECK violations=%d %s" % (
+                    len(_tc["violations"]), " | ".join(_tc["violations"][:3])))
+        except SourceError:
+            raise
+        except Exception as exc:  # noqa: BLE001 — 검사 자체가 실패해도 원인은 로그로 남긴다
+            print("TEAM_IDS_CHECK error %s" % type(exc).__name__)
         labels = (["auto"] if auto_doc_text is not None else []) + (["portal"] if portal_text is not None else []) \
             + (["tdcache"] if td_cache_text is not None else []) \
             + (["tigetcache"] if tiget_cache_text is not None else []) \

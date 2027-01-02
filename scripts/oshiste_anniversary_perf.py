@@ -101,6 +101,18 @@ def build_text(planner_events: list, now: datetime.datetime | None = None, base_
     with open(ann_path, encoding="utf-8") as fh:
         ann_doc = json.load(fh)
     doc = build(ann_doc, planner_events, now)
+    # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — teams{teamKey}.teamId.
+    #    레지스트리에 없는 새 teamKey 는 derived_only 로 먼저 등록한다(불변식 b: 파생 teamId ⊆ data/team_ids.json).
+    try:
+        import build_team_ids
+        import team_ids
+        reg = build_team_ids.ensure_keys(
+            base, [(str((v or {}).get("search") or k), str(k)) for k, v in (doc.get("teams") or {}).items()],
+            "anniversary")
+        if reg is not None:
+            team_ids.stamp_anniversary_doc(doc, reg)
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 기념일 데이터는 만든다
+        print("ANNIVERSARY_PERF team_ids skipped %s" % type(exc).__name__)
     return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 

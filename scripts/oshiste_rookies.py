@@ -1622,6 +1622,19 @@ def build_all(planner_events, today: datetime.date, now: datetime.datetime, team
     """data/idol_rookies.json + rookies.html 텍스트 두 개를 돌려준다(쓰기는 호출 측)."""
     doc, events = collect_rookies(planner_events, today, teams_doc, videos_doc, base_dir=base_dir, now=now)
     doc["generatedAt"] = now.isoformat(timespec="seconds")
+    # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — events[].teamId.
+    #    레지스트리에 없는 새 teamKey 는 derived_only 로 먼저 등록한다(불변식 b: 파생 teamId ⊆ data/team_ids.json).
+    try:
+        import build_team_ids
+        import team_ids
+        reg = build_team_ids.ensure_keys(
+            base_dir, [(str(ev.get("team") or ev.get("teamKey") or ""), str(ev.get("teamKey") or ""))
+                       for ev in (doc.get("events") or []) if isinstance(ev, dict) and ev.get("teamKey")],
+            "rookies")
+        if reg is not None:
+            team_ids.stamp_rookies_doc(doc, reg)
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 신인 페이지는 만든다
+        print("ROOKIES team_ids skipped %s" % type(exc).__name__)
     json_text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     html_text = render_html(doc, today)
     return {"data/idol_rookies.json": json_text, "rookies.html": html_text}

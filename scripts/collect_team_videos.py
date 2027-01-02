@@ -993,6 +993,12 @@ def merge(cache: dict, dry: bool = False):
         doc["teams"] = new_teams
         doc["count"] = len(new_teams)
         doc["generatedAt"] = now_iso()
+        # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — team_videos.teams[].teamId. 레지스트리에 없는 키는 그대로 둔다.
+        try:
+            import team_ids as _team_ids
+            _team_ids.stamp_team_videos_doc(doc, _team_ids.load(str(ROOT)))
+        except Exception as exc:  # noqa: BLE001 — teamId 없이도 MV 목록은 쓴다
+            print("TEAM_VIDEOS team_ids skipped %s" % type(exc).__name__)
         VIDEOS.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return existing, added, updated, skipped, targets, by_key
 

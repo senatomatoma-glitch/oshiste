@@ -585,7 +585,7 @@ def _snapshot_team_index(doc: dict) -> dict:
 
 def make_snapshot(doc: dict, date: str) -> dict:
     """현재 랭킹 문서 → 전주 대비 비교용 기준 스냅샷."""
-    return {
+    snap = {
         "schema": 1,
         "date": date,
         "checkedAt": (doc or {}).get("checkedAt"),
@@ -593,6 +593,18 @@ def make_snapshot(doc: dict, date: str) -> dict:
         "members": _snapshot_member_index(doc),
         "teams": _snapshot_team_index(doc),
     }
+    # 🆔 teamId 복사(가산 · 2027-01-02 Phase 1) — teams{teamKey}.teamId · members{handle}.teamId.
+    #    스냅샷 members 는 핸들 키라 teamKey 가 없다 → 현재 문서의 handle→teamKey 로 찾는다(스냅샷 teams[].members 우선).
+    try:
+        import team_ids as _team_ids
+        reg = _team_ids.load(BASE)
+        if reg is not None:
+            h2t = {str(m.get("handle") or "").strip().lower(): m.get("teamKey")
+                   for m in (doc or {}).get("members") or [] if isinstance(m, dict) and m.get("teamKey")}
+            _team_ids.stamp_snapshot_doc(snap, reg, handle_team=h2t)
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 스냅샷은 만든다
+        print("FOLLOWERS snapshot team_ids skipped %s" % type(exc).__name__)
+    return snap
 
 
 def save_snapshot(snapshots_dir: str, date: str, doc: dict) -> str:
@@ -1110,6 +1122,12 @@ def build_document(profiles_doc: dict, team_social_doc: dict, results: list,
         "teams": out_teams,
     }
     apply_deltas(doc, prev_snapshot, prev_doc)
+    # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — teams[].teamId · members[].teamId. teamKey 필드는 그대로.
+    try:
+        import team_ids as _team_ids
+        _team_ids.stamp_followers_doc(doc, _team_ids.load(BASE))
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 랭킹 문서는 만든다
+        print("FOLLOWERS team_ids skipped %s" % type(exc).__name__)
     return doc, stats
 
 

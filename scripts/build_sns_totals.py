@@ -1299,6 +1299,14 @@ def build(yt_doc, ig_doc, tt_doc, members_doc, profiles_doc, now=None, source_fi
                 "collectedAt": tt_solo_info["batches"][-1].get("collectedAt") if tt_solo_info.get("batches") else None,
                 "rows": tt_solo_info.get("rows"),
             }
+    # 🆔 teamId 복사(가산 필드 · 2027-01-02 Phase 1) — 불변 teamId 레지스트리(data/team_ids.json).
+    #    레지스트리에 없는 키는 건드리지 않는다(다음 동기화의 build_team_ids 가 등록). teamKey 필드는 그대로.
+    try:
+        import team_ids as _team_ids
+        _team_ids.stamp_records(out_teams, _team_ids.load(BASE), "teamKey")
+    except Exception as exc:  # noqa: BLE001 — teamId 없이도 SNS 합계는 만든다
+        print("SNS_TOTALS team_ids skipped %s" % type(exc).__name__)
+
     doc = {
         "schema": 1,
         "version": 1,
