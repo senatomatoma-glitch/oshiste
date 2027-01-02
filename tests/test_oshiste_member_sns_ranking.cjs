@@ -142,7 +142,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
 
 /* ---------- 2. 데이터 ---------- */
 
-test('data/idol_member_sns_web.json: 7,311명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
+test('data/idol_member_sns_web.json: 7,330명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
   assert.equal(MEMBER.schema, 'oshiste-member-sns-totals/1');
   assert.equal(MEMBER.status, 'final');
   assert.equal(MEMBER.isSample, false);
@@ -180,8 +180,8 @@ test('data/idol_member_sns_web.json: 7,311명 · handle 유일 · null 또는 >0
   assert.equal(MEMBER.counts.x, TOTAL_MEMBERS);
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
-  assert.equal(MEMBER.counts.instagram, 3068, '2026-12-31 2,961 → 2027-01-01 유키 배치4·6 제거 12명 중 IG 보유 5명 감소 · 신규 0 → 2027-01-01 松山あおい 실측 IG 63,898 +1');
-  assert.equal(MEMBER.counts.tiktok, 3192, '2027-01-02 うさぎみく(@usagimikuinfo) 솔로 편입 — 공식 TikTok @usagimiku 184,641 실측 → 3,191→3,192');
+  assert.equal(MEMBER.counts.instagram, 3075, '2027-01-03 숨은 대어 배치 19명 중 IG 실측 7명 편입 → 3,068→3,075');
+  assert.equal(MEMBER.counts.tiktok, 3197, '2027-01-03 숨은 대어 배치 TikTok 실측 5명 편입 → 3,192→3,197');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
@@ -325,19 +325,19 @@ test('[X]+[Instagram] ON: 실측 합산·재순위 · 大谷映美里 1,647,554 
 
 /* ---------- 5. Instagram 단독 ---------- */
 
-test('[Instagram] 단독 ON: IG 실측 3,068명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
+test('[Instagram] 단독 ON: IG 실측 3,075명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
   reset();
   core.setMemberSnsSelection(['instagram']);
   assert.equal(core.memberSnsSelectionLabel(), 'Instagram');
   const B = core.memberSnsBoard();
   assert.equal(B.teams.length, MEMBER.counts.instagram);
-  assert.equal(B.teams.length, 3068);
+  assert.equal(B.teams.length, 3075);
   assert.ok(B.teams.every((m) => core.memberPlatValue(m, 'instagram') > 0));
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '7,311명 중 3,068명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '7,330명 중 3,075명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));
@@ -524,7 +524,7 @@ test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万
   core.setMemberSnsSelection(['x', 'instagram', 'tiktok']);
   core.setLang('ja');
   assert.equal(core.STR.ja.snsResultDynMembers(1624, 6966, 'Instagram'), '全6,966人中 1,624人表示・Instagram 基準');
-  assert.equal(core.memberSnsResultText(), '全7,311人中 7,311人表示・X+IG+TT 基準');
+  assert.equal(core.memberSnsResultText(), '全7,330人中 7,330人表示・X+IG+TT 基準');
   const B = core.memberSnsBoard();
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);

@@ -102,8 +102,8 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertFalse(t["partial"])
         self.assertEqual(t["memberHandles"], [HANDLE])
         self.assertTrue(t["isNew"])
-        self.assertEqual(m["rank"], 420)
-        self.assertEqual(t["rank"], 381)
+        self.assertEqual(m["rank"], 429)  # 2027-01-03 숨은 대어 배치 19명 편입으로 420→429
+        self.assertEqual(t["rank"], 390)
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
@@ -154,8 +154,8 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["badge"], "X+YT+IG+TT")
         self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"])
         self.assertEqual(t["uncollected"], [])
-        self.assertEqual(t["rank"], 48)  # 2027-01-01 솔로 SNS 복구 행 포함으로 47→48
-        self.assertEqual(t["tierRank"], 23)
+        self.assertEqual(t["rank"], 49)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 48→49
+        self.assertEqual(t["tierRank"], 24)
         c = self.tot["counts"]
         live.assert_sns_totals_invariants(self)
         self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, len(self.tot["teams"]) + 1)))

@@ -109,8 +109,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(m["photo"], "assets/teams/ochamental-m8.webp")
         self.assertTrue((ROOT / m["photo"]).is_file())
         self.assertEqual(m["checkedAt"], "2027-01-01T21:47:00+09:00")
-        self.assertEqual(m["rank"], 6500)  # 2027-01-02 うさぎみく 편입으로 6499→6500
-        self.assertEqual(m["tierRank"], 5943)  # うさぎみく 편입(tier 4,180위)으로 5942→5943
+        self.assertEqual(m["rank"], 6519)  # 2027-01-03 숨은 대어 배치 19명 편입으로 6500→6519
+        self.assertEqual(m["tierRank"], 5962)  # 2027-01-03 숨은 대어 배치 19명 편입으로 5943→5962
         self.assertTrue(m["isNew"])
         self.assertIsNone(m["rankDelta"])
         self.assertIsNone(m["followersDelta"])
@@ -122,8 +122,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(t["memberHandles"], ["ochapa_yuna2", "ochapa_mioka", "ochapa_sakura",
                                               "ochapa_mei", "ochapa_kosuzu", "ochapa_miku"])
         self.assertEqual(t["memberHandles"].count(MIKU_HANDLE), 1)
-        self.assertEqual(t["rank"], 279)
-        self.assertEqual(t["tierRank"], 225)
+        self.assertEqual(t["rank"], 288)
+        self.assertEqual(t["tierRank"], 234)
         self.assertTrue(t["memberCompositionChanged"])   # 신멤버 1명 추가 — 공통 멤버 5명 기준 증감
         self.assertEqual(t["membersAddedCount"], 1)
         self.assertEqual(t["membersRemovedCount"], 0)
@@ -144,7 +144,7 @@ class HinataMeiMikuTests(unittest.TestCase):
     # ---------- ③ 멤버 SNS(멀티 토글) — IG 미수집은 null ----------
     def test_member_sns_record(self):
         rec = self.ms_by[MIKU_HANDLE]
-        self.assertEqual(rec["rank"], 6500)
+        self.assertEqual(rec["rank"], 6519)
         self.assertEqual(rec["x"], X)
         self.assertEqual(rec["instagram"], IG)           # 2027-01-02 미유 신규 IG 실측 97
         self.assertEqual(rec["tiktok"], TT)
@@ -167,7 +167,7 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
         live.assert_member_sns_invariants(self)
-        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-02 23:30 JST")  # うさぎみく X 실측(2027-01-02 23:30) 반영
+        self.assertEqual(self.ms["sources"]["x"]["checkedAtLabel"], "2027-01-03 00:40 JST")  # 숨은 대어 배치 X 실측(2027-01-03 00:40) 반영
         man = [m for m in self.ms["sources"]["tiktok"].get("manualAdds", []) if m.get("handle") == MIKU_HANDLE]
         self.assertEqual(len(man), 1)
         self.assertEqual(man[0]["followers"], TT)

@@ -3,10 +3,10 @@
  "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1813,
-  "x": 1772,
-  "instagram": 889,
-  "youtube": 907,
+  "teams": 1825,
+  "x": 1784,
+  "instagram": 896,
+  "youtube": 918,
   "mv": 755
  },
  "teams": {
@@ -19345,14 +19345,17 @@
    "name": "上枝恵美加",
    "x": "https://x.com/Emika_Kamieda",
    "instagram": "https://www.instagram.com/emika_kamieda/",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/@EmikaKamiedaOfficial",
    "mv": "",
    "sources": {
     "x": "profile:idol_team_profiles",
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T08:41:50+09:00",
-   "teamId": "tstsbrx"
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tstsbrx",
+   "tiktok": "https://www.tiktok.com/@emikakamieda"
   },
   "丑03ushimitsu": {
    "name": "丑03-USHIMITSU-",
@@ -19702,13 +19705,14 @@
    "name": "加藤夕夏",
    "x": "https://x.com/u_ka0801",
    "instagram": "https://www.instagram.com/uuka_nmb/",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/@katoyuuka",
    "mv": "",
    "sources": {
     "x": "profile:idol_team_profiles",
-    "instagram": "sheet:Instagram (미유)"
+    "instagram": "sheet:Instagram (미유)",
+    "youtube": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T08:41:50+09:00",
+   "updatedAt": "2027-01-03T00:50:00+09:00",
    "teamId": "tqob272"
   },
   "勿忘うた": {
@@ -23844,14 +23848,18 @@
   "香野子": {
    "name": "香野子",
    "x": "https://x.com/kanoko_okome",
-   "instagram": "",
-   "youtube": "",
+   "instagram": "https://www.instagram.com/kanoko_amatou/",
+   "youtube": "https://www.youtube.com/@kanoco_amato_u",
    "mv": "",
    "sources": {
-    "x": "profile:idol_team_profiles"
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T08:41:50+09:00",
-   "teamId": "t7dhtix"
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "t7dhtix",
+   "tiktok": "https://www.tiktok.com/@kanoko_amato_u"
   },
   "高嶺のなでしこ": {
    "name": "高嶺のなでしこ",
@@ -24279,6 +24287,170 @@
    },
    "updatedAt": "2027-01-02T23:30:00+09:00",
    "teamId": "tpu3wce"
+  },
+  "古川未鈴": {
+   "name": "古川未鈴",
+   "x": "https://x.com/FurukawaMirin",
+   "instagram": "https://www.instagram.com/furukawamirin/",
+   "youtube": "https://www.youtube.com/@furukawamirin",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tjbaaub"
+  },
+  "彩羽真矢": {
+   "name": "彩羽真矢",
+   "x": "https://x.com/chami444",
+   "instagram": "https://www.instagram.com/chami_444/",
+   "youtube": "https://www.youtube.com/c/mayaayahane",
+   "tiktok": "https://www.tiktok.com/@chami_444",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "th23lrt"
+  },
+  "宮田愛萌": {
+   "name": "宮田愛萌",
+   "x": "https://x.com/manamodesuga",
+   "instagram": "https://www.instagram.com/manamomiyata_official/",
+   "youtube": "https://www.youtube.com/@manamo24",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tgi634u"
+  },
+  "でか美ちゃん": {
+   "name": "でか美ちゃん",
+   "x": "https://x.com/paipaidekami",
+   "instagram": "https://www.instagram.com/paipaidekami/",
+   "youtube": "https://www.youtube.com/@dekamichannel",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "trs2m6s"
+  },
+  "森のんの": {
+   "name": "森のんの",
+   "x": "https://x.com/Mori_Nonno",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tmmipai"
+  },
+  "由良朱合": {
+   "name": "由良朱合",
+   "x": "https://x.com/yura0312akari",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tnapfdk"
+  },
+  "日乃まそら": {
+   "name": "日乃まそら",
+   "x": "https://x.com/msrir512",
+   "instagram": "https://www.instagram.com/msrir512/",
+   "youtube": "https://www.youtube.com/@msrir512",
+   "tiktok": "https://www.tiktok.com/@msrir512",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tlaeszw"
+  },
+  "安城夢那": {
+   "name": "安城夢那",
+   "x": "https://x.com/anjouyuna0101",
+   "instagram": "https://www.instagram.com/anjouyuna_0101/",
+   "youtube": "https://www.youtube.com/channel/UCd3eUzEbg_tNrVzbg5F9cRw",
+   "tiktok": "https://www.tiktok.com/@superyuna.0724",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "txjar7l"
+  },
+  "日向奈央": {
+   "name": "日向奈央",
+   "x": "https://x.com/hinao_23ku",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@%E6%97%A5%E5%90%91%E5%A5%88%E5%A4%AE",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tvzq2r7"
+  },
+  "鈴木あんず": {
+   "name": "鈴木あんず",
+   "x": "https://x.com/anzu15_225",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@AnzuSuzuki_enogu",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tdn5ufb"
+  },
+  "咲山しほ": {
+   "name": "咲山しほ",
+   "x": "https://x.com/sayama_shiho",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "tn7i5xu"
+  },
+  "沙藤まなか": {
+   "name": "沙藤まなか",
+   "x": "https://x.com/sato_manaka",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T00:50:00+09:00",
+   "teamId": "trruiwb"
   }
  }
 }

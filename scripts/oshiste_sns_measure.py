@@ -70,8 +70,9 @@ SNAPSHOT_FILES = {
     # 2027-01-01 new_sns_scan.json confirmed 검수·병합으로 새로 확인된 YouTube 채널 실측(공개 HTML).
     "yt_newsns": "result_python_newsns_yt_2027-01-01.json",
     # 2027-01-01 X 미등록 솔로 SNS 복구 — 공식 프로필 YouTube·TikTok 링크 공개 HTML 실측 배치(신규 팀만).
-    "yt_solo": ["result_python_solo_yt_2027-01-01.json"],
-    "tt_solo": ["result_python_solo_tt_2027-01-01.json", "result_python_usagimiku_tt_2027-01-02.json"],
+    "yt_solo": ["result_python_solo_yt_2027-01-01.json", "result_python_hiddengem_yt_2027-01-03.json"],
+    "tt_solo": ["result_python_solo_tt_2027-01-01.json", "result_python_usagimiku_tt_2027-01-02.json",
+                "result_python_hiddengem_tt_2027-01-03.json"],
     "ig": "result_miyu_ig_2026-12-30_v2.json",
     "tt": "result_python_tiktok_2026-12-30.json",
     "tt_batch2": "result_python_tiktok_batch2_2026-12-30.json",

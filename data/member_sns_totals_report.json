@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-02T23:30:51+09:00",
+ "generatedAt": "2027-01-03T00:49:44+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 2132937,
- "sha256": "9ddea5765f781548a3718d683d75516ceccf9beb3614c8d6baf9a4985bdd74b0",
+ "outBytes": 2138128,
+ "sha256": "d0475a9ff4c210d12e94901e6c423ce7e49298d3d4233ba2f0288abb3ec3ac37",
  "counts": {
-  "members": 7311,
-  "x": 7311,
-  "instagram": 3068,
-  "tiktok": 3192,
+  "members": 7330,
+  "x": 7330,
+  "instagram": 3075,
+  "tiktok": 3197,
   "badges": {
-   "X": 3586,
-   "X+IG": 533,
-   "X+IG+TT": 2535,
-   "X+TT": 657
+   "X": 3596,
+   "X+IG": 537,
+   "X+IG+TT": 2538,
+   "X+TT": 659
   },
   "uncollected": {
-   "instagram": 4243,
-   "tiktok": 4119
+   "instagram": 4255,
+   "tiktok": 4133
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-02T23:30:51+09:00",
-   "checkedAt": "2027-01-02",
-   "checkedAtLabel": "2027-01-02 23:30 JST",
-   "members": 7311
+   "generatedAt": "2027-01-03T00:49:44+09:00",
+   "checkedAt": "2027-01-03",
+   "checkedAtLabel": "2027-01-03 00:40 JST",
+   "members": 7330
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -1668,12 +1668,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "7311 vs 7311"
+   "detail": "7330 vs 7330"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "7311 unique"
+   "detail": "7330 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -1703,7 +1703,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "7311 == 7311"
+   "detail": "7330 == 7330"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -1713,12 +1713,12 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "3068 + 4243 == 7311"
+   "detail": "3075 + 4255 == 7330"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
    "pass": true,
-   "detail": "3192 <= 3021(+miyu osaka 167 + retry3 3 + usagimiku 1)"
+   "detail": "3197 <= 3021(+miyu osaka 167 + retry3 3 + usagimiku 1 + hiddengem 5)"
   },
   {
    "name": "guards excluded == 0",
@@ -2047,6 +2047,7 @@
   "2027-01-02 미유 6칸 상태 분류 실측 병합: 오사카 IG ok 107명(전원 신규) · 신규 IG ok 85명(신규 4 · 갱신 64 · 동일 17) · 오사카 TT ok 169명(수치 167 · 팔로워 0 2명은 tiktokUrl 만). members 7303 그대로 · x 7303 그대로 · instagram 2957→3068 · tiktok 3021→3188 · badges X 3779→3579 · X+IG 503→536 · X+TT 567→656 · X+IG+TT 2454→2532 · uncollected instagram 4346→4235 · tiktok 4282→4115. private 1(叶星のぞみ) · not_found 17+5+281 · unverified 52 → 수치 미반영(미수집/null).",
   "2027-01-02 TikTok 정상 계정 3명 재반영(접수 큐 101행): 仁科茉彩 maaya_festive TT 20,726(@58maaya58) · 皇死楼 dusk__siro TT 1,502(@sirocha_s) · 鈴木恋奈 kokochan_1228 TT 1,167(@kokochan_557) — 공개 HTML statsV2 · statusCode 0 · uniqueId 일치. members 7303 그대로 · x 7303 그대로 · instagram 3068 그대로 · tiktok 3188→3191 · badges X 3579 그대로 · X+IG 536→533 · X+TT 656 그대로 · X+IG+TT 2532→2535 · uncollected tiktok 4115→4112. sns_not_found member.tiktok 128→125.",
   "2027-01-02 배지 누락 3팀 수정: Charlotte(大阪) 5명(御伽零夏 1,921·綺咲朝香 2,432·紫 831·有栖雪桜 620·城鐘結稀 333) · Love U 2명(あい 557·うゆ 481) X 랭킹 신규 편입(fxtwitter 실측 2027-01-02) → members 7,303→7,310 · x 7,303→7,310 · badges X 3579→3586 · instagram/tiktok counts 그대로(신규 7명 미수집 null). rank 재매핑 = 새 X 랭킹 순.",
-  "2027-01-02 うさぎみく(솔로 · @usagimikuinfo) X 랭킹 신규 편입(fxtwitter 실측 X 1,126 · 공식 TikTok 메인 @usagimiku 184,641 · YouTube 16,300 · Instagram @nemu_usa03 미실측 null) → members 7310→7311 · x 7310→7311 · tiktok 3191→3192 · badges X+TT 656→657 · instagram 그대로 · uncollected instagram 4242→4243 · rank 재매핑 = 새 X 랭킹 순."
+  "2027-01-02 うさぎみく(솔로 · @usagimikuinfo) X 랭킹 신규 편입(fxtwitter 실측 X 1,126 · 공식 TikTok 메인 @usagimiku 184,641 · YouTube 16,300 · Instagram @nemu_usa03 미실측 null) → members 7310→7311 · x 7310→7311 · tiktok 3191→3192 · badges X+TT 656→657 · instagram 그대로 · uncollected instagram 4242→4243 · rank 재매핑 = 새 X 랭킹 순.",
+  "2027-01-03 숨은 대어 배치(미배정 T2/T3 · 19팀 솔로): 上枝恵美加 @emika_kamieda 67,117(X)·1,061,412(TT) · 古川未鈴 @furukawamirin 188,612 · 相沢梨紗 @risa_memesama 148,051 · でか美ちゃん @paipaidekami 99,394 · 宮田愛萌 @manamodesuga 93,386 · 加藤夕夏 @u_ka0801 90,707 · 森のんの @mori_nonno 90,703 · 香野子 @kanoko_okome 59,387·2,843(TT) · 由良朱合 @yura0312akari 40,925 · 彩羽真矢 @chami444 20,822·37,543(TT) · 鈴木あんず @anzu15_225 20,256 · 谷麻由里 @mayuri_tani 19,370 · 日向奈央 @hinao_23ku 19,199 · 桜野羽咲 @sakuranousa 16,022 · 咲山しほ @sayama_shiho 12,517 · 沙藤まなか @sato_manaka 11,779 · 蔀祐佳 @shidomi_yuuka 10,951 · 日乃まそら @msrir512 10,150·26,125(TT) · 安城夢那 @anjouyuna0101 5,841·24,241(TT) — fxtwitter X 실측 + 공개 HTML TikTok 실측 + 2026-12-30 미유 IG 실측 스냅샷(기존 not_in_ranking 제외 → 랭킹 편입으로 자동 포함: 上枝恵美加 139,295·加藤夕夏 68,961·谷麻由里 17,573·香野子 13,396·安城夢那 7,213·桜野羽咲 4,202·蔀祐佳 4,088) · 나머지 12명 Instagram 미실측 null. → members 7311→7330 · x 7311→7330 · tiktok 3192→3197 · badges X 3586→3596 · X+TT 657→659 · instagram 그대로 · uncollected instagram 4243→4255 · tiktok 4119→4133 · rank 재매핑 = 새 X 랭킹 순."
  ]
 }

@@ -43,6 +43,9 @@ ROW_ALIAS_TO_NEW = (
     ("姫矢ゆず(河合柚花/姫上ゆず)", "姫矢ゆず"),
     ("千慄リベリオ", "千慄レベリオ"),
 )
+
+# 2027-01-03 숨은 대어 배치(미배정 T2/T3) X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드26 팀.
+HIDDENGEM_20270103 = ("沙藤まなか", "咲山しほ")
 NEWPROF = (
     "姫矢ゆず", "千慄レベリオ", "はづきちーぬめるてぃーぬ", "神楽ひまわり", "狐妃-kiki-",
     "桜井かれん", "椎名ここ", "沙藤まなか", "咲山しほ",
@@ -153,9 +156,10 @@ class Round26NonIdolTests(unittest.TestCase):
     def test_no_ranking_overlap_for_round26_names(self):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF}
+        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF if n not in HIDDENGEM_20270103}
         self.assertEqual(nn & rank_teams, set())
-        self.assertEqual(nn & rank_member_teams, set())
+        nn_all = {NORM(n) for n in NONIDOL_HIGH + NEWPROF}
+        self.assertEqual((nn_all - {NORM(n) for n in HIDDENGEM_20270103}) & rank_member_teams, set())
         self.assertEqual({NORM(a) for a, _ in ALIASES} & rank_teams, set())
 
 
@@ -358,7 +362,8 @@ class Round26NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
 
     def test_profile_language_purity(self):
         for name in NEWPROF:

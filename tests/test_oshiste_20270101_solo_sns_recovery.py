@@ -175,12 +175,12 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
                      "MADAMADA", "FLORERISA"):
             self.assertNotIn(name, self.by, name)
         sr = self.report["soloRecovery"]
-        self.assertEqual(sr["soloProfiles"], 294)  # 2027-01-02 うさぎみく(memberCount 1) 솔로 편입으로 293→294
-        self.assertEqual(sr["soloMissingFromXRanking"], 116)
+        self.assertEqual(sr["soloProfiles"], 311)  # 2027-01-03 숨은 대어 배치(memberCount 1 19팀 중 신규 17팀) 편입으로 294→311
+        self.assertEqual(sr["soloMissingFromXRanking"], 114)
         live.assert_sns_totals_invariants(self)
         self.assertEqual(sr["byPlatform"], {"youtube": 57, "instagram": 8, "tiktok": 18})
-        self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 24)
-        self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 15)  # + うさぎみく 1팀(2027-01-02)
+        self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 25)
+        self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 18)  # + 숨은 대어 배치 TikTok 5팀 중 신규 3팀(2027-01-03)
         # FLORERISA 는 YT_MISMATCH 로 기록된다
         fl = [e for e in self.report["youtube"]["excluded"] if e["team"] == "FLORERISA"]
         self.assertEqual(fl[0]["reason"], "mismatch_other_group")
@@ -190,11 +190,11 @@ class MissingSoloGuardTests(unittest.TestCase):
     def test_committed_report_no_alarm_and_targets_file(self):
         rep = guard.scan(ROOT)
         c = rep["counts"]
-        self.assertEqual(c["soloProfiles"], 294)  # 2027-01-02 うさぎみく(memberCount 1) 솔로 편입으로 293→294
-        self.assertEqual(c["soloWithoutXRanking"], 116)
+        self.assertEqual(c["soloProfiles"], 311)  # 2027-01-03 숨은 대어 배치(memberCount 1 19팀 중 신규 17팀) 편입으로 294→311
+        self.assertEqual(c["soloWithoutXRanking"], 114)
         live.assert_sns_totals_invariants(self)
-        self.assertEqual(c["remaining"], 54)  # 2027-01-02 저녁 빈 팀 배치 +6
-        self.assertEqual(c["needsMeasurement"], 31)
+        self.assertEqual(c["remaining"], 52)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 54→52
+        self.assertEqual(c["needsMeasurement"], 29)
         self.assertEqual(c["guarded"], 15)
         self.assertEqual(c["excludedByQualityGuard"], 1)
         self.assertEqual(c["noLinks"], 7)
@@ -202,21 +202,21 @@ class MissingSoloGuardTests(unittest.TestCase):
         self.assertEqual(rep["alarms"], {"xRankingMissingFromSnsTotals": [], "soloSourceOkNotInTotals": []})
         self.assertEqual(rep["qualityExcludedNames"], ["FLORERISA"])
         self.assertIn("FLORERISA", rep["guardedNames"] + rep["qualityExcludedNames"] + rep["noLinksNames"] + rep["needsMeasurementNames"])
-        self.assertEqual(len(rep["byPlatform"]["x"]), 31)
+        self.assertEqual(len(rep["byPlatform"]["x"]), 29)
         self.assertEqual({k: len(v) for k, v in rep["byPlatform"].items()},
-                         {"youtube": 0, "tiktok": 0, "instagram": 6, "x": 31})
+                         {"youtube": 0, "tiktok": 0, "instagram": 6, "x": 29})
         # 저장된 JSON·CSV 가 scan 결과와 일치
         j = read_json("data/targets/missing_solo_sns.json")
         self.assertEqual(j["counts"], c)
-        self.assertEqual(len(j["items"]), 54)
+        self.assertEqual(len(j["items"]), 52)
         with (ROOT / "data/targets/missing_solo_sns.csv").open(encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
-        self.assertEqual(len(rows), 31)
+        self.assertEqual(len(rows), 29)
         self.assertEqual(rows[0]["status"], "needs_measurement")
-        self.assertEqual([r["priority_rank"] for r in rows], [str(i) for i in range(1, 32)])
+        self.assertEqual([r["priority_rank"] for r in rows], [str(i) for i in range(1, 30)])
         # ::warning 한 줄 출력
         lines = guard.emit_warnings(rep)
-        self.assertTrue(any(l.startswith("::warning::오시스테 X 미등록 솔로 실측 대상 31팀 남음") for l in lines))
+        self.assertTrue(any(l.startswith("::warning::오시스테 X 미등록 솔로 실측 대상 29팀 남음") for l in lines))
 
     def test_synthetic_alarm_fires_when_ok_solo_dropped(self):
         tmp = Path(tempfile.mkdtemp())

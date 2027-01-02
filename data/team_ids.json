@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "name": "oshiste-team-ids/1",
- "generatedAt": "2027-01-02T23:54:11+09:00",
+ "generatedAt": "2027-01-03T01:00:33+09:00",
  "count": 5557,
  "counts": {
   "active": 4315,
   "profile_only": 89,
-  "merged": 1148,
-  "retired": 1,
+  "merged": 1145,
+  "retired": 4,
   "derived_only": 4
  },
  "note": "오시스테 팀 정체성 SSOT — 불변 teamId. teamId = t + base32(sha1(normKey))[:6] · 정규화 키(NFKC 소문자 · 한글/가나/한자/영숫자만)에서만 유도하므로 표기 차이(공백·기호·대소문자)로 신원이 갈라지지 않는다. 발급한 teamId 는 다시 계산하지 않는다. status= active(idol_teams 행 있음) · profile_only(프로필 마스터만) · merged(다른 teamId 로 흡수 — aliasOf 류) · retired(과거 발급 유지). 파생 파일은 teamId 를 복사하며, merged 키는 정본 teamId 로 해석해 넣는다.",
@@ -7217,7 +7217,8 @@
   {
    "teamId": "t5lmhkp",
    "key": "plusfrtルートプリュフォール",
-   "name": "≪√PlusF✯rt≫~ﾙｰﾄﾌﾟﾘｭﾌｫｰﾙ~",
+   "name": "≪√PlusF✯rt≫~ルートプリュフォール~",
+   "nameKo": "≪√PlusF✯rt≫~루토푸류포루~",
    "status": "merged",
    "mergedInto": "tclybqw",
    "sources": [
@@ -8208,6 +8209,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -8253,6 +8256,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -10468,6 +10473,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -11148,9 +11155,10 @@
    "teamId": "t7oe7zg",
    "key": "tearsティアーズ",
    "name": "TEARS-ティアーズ-",
-   "nameKo": "TEARS-티아즈-",
+   "nameKo": "TEARS -티아즈-",
    "aliases": [
-    "TEARS"
+    "TEARS",
+    "TEARS -ティアーズ-"
    ],
    "status": "active",
    "sources": [
@@ -13060,9 +13068,6 @@
    "teamId": "takfpjy",
    "key": "lyricalpopparadox",
    "name": "LyricalPopParadox",
-   "aliases": [
-    "Lyrical Pop Paradox"
-   ],
    "status": "active",
    "sources": [
     "idol_teams",
@@ -13535,7 +13540,8 @@
    "key": "lilysdoll",
    "name": "Lily's Doll",
    "aliases": [
-    "Lily's Dolls"
+    "Lily's Dolls",
+    "꒰ঌ Lily's Doll ໒꒱"
    ],
    "status": "active",
    "sources": [
@@ -16930,6 +16936,7 @@
    "key": "sai2rium",
    "name": "SAI ²Rium",
    "aliases": [
+    "SAI²Rium",
     "月乃りりか"
    ],
    "status": "active",
@@ -19817,7 +19824,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -23385,11 +23395,9 @@
    "key": "drcutterキズモノ",
    "name": "Dr.CUTTER(キズモノ)",
    "nameKo": "Dr.CUTTER(키즈모노)",
-   "status": "merged",
+   "status": "retired",
    "mergedInto": "tjpqdet",
-   "sources": [
-    "idol_teams"
-   ]
+   "sources": []
   },
   {
    "teamId": "tffruxx",
@@ -25887,7 +25895,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -27092,7 +27103,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -31698,7 +31712,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -35767,7 +35784,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -38747,7 +38767,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -40020,7 +40043,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -40128,7 +40154,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -43286,9 +43315,6 @@
    "teamId": "toy4x7s",
    "key": "gigil",
    "name": "Gigil",
-   "aliases": [
-    "GigiL"
-   ],
    "status": "active",
    "sources": [
     "idol_teams",
@@ -46365,6 +46391,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -47822,6 +47850,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -48604,7 +48634,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -48615,7 +48648,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -50675,6 +50711,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },
@@ -57368,7 +57406,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -57769,11 +57810,9 @@
    "key": "來未あい",
    "name": "來未あい",
    "nameKo": "쿠루미아이",
-   "status": "merged",
+   "status": "retired",
    "mergedInto": "txxlb7s",
-   "sources": [
-    "idol_teams"
-   ]
+   "sources": []
   },
   {
    "teamId": "tw7v47u",
@@ -60319,7 +60358,10 @@
    "status": "active",
    "sources": [
     "idol_teams",
-    "profiles"
+    "profiles",
+    "sns_totals",
+    "followers",
+    "team_social"
    ]
   },
   {
@@ -63167,11 +63209,9 @@
    "key": "独裁人間独ちゃんず",
    "name": "独裁人間(独ちゃんず)",
    "nameKo": "도쿠사이닌겐(도쿠찬즈)",
-   "status": "merged",
+   "status": "retired",
    "mergedInto": "t2t43dg",
-   "sources": [
-    "idol_teams"
-   ]
+   "sources": []
   },
   {
    "teamId": "tyxk4z6",
@@ -64671,6 +64711,8 @@
    "sources": [
     "idol_teams",
     "profiles",
+    "sns_totals",
+    "followers",
     "team_social"
    ]
   },

@@ -442,7 +442,7 @@ test('단독 카드: 합동(2팀 이상)·SNS 링크 없는 팀은 미니 아이
   assert.equal(byClass(none.val, 'solo-sns').length, 0);
 });
 
-test('데이터: team_social.json 은 1,801팀 · X/Instagram/YouTube 정규 URL', () => {
+test('데이터: team_social.json 은 1,825팀 · X/Instagram/YouTube 정규 URL', () => {
   assert.equal(SOCIAL.schema, 1);
   const keys = Object.keys(SOCIAL.teams);
   // 2026-12-28 새 소스(idolgenba·TuneCore·liveidol·lit.link) 131팀 병합 후 merge_team_social 재실행: 1,413→1,551팀
@@ -456,10 +456,10 @@ test('데이터: team_social.json 은 1,801팀 · X/Instagram/YouTube 정규 URL
   // 2026-12-29 별칭 정리(佐伯七海→AVAM · 같은 공식 X 중복 6쌍 → aliases/aliasOf): 별칭 키 7개 제거 → 1801팀 · X 1760 · IG 887 · YT 901
   // 2026-12-29 라운드3 스캔 신규 프로필 18팀 반영: 공식 X/IG/YouTube 있는 6팀 추가 → 1807팀 · X 1766 · IG 889 · YT 902 (덮어쓰기 0)
   // 2026-12-29 라운드4 스캔 신규 4팀(ゆるっと革命団·藍色アステリズム·恋情アークライト·PRECODE) 공식 X/YouTube 추가 → 1811팀 · X 1770 · IG 889 · YT 904
-  assert.equal(keys.length, 1813);
-  assert.equal(SOCIAL.counts.x, 1772);
-  assert.equal(SOCIAL.counts.instagram, 889);
-  assert.equal(SOCIAL.counts.youtube, 907);
+  assert.equal(keys.length, 1825);  // 2027-01-03 숨은 대어 배치 19팀 중 신규 12팀 + 빈칸 보강
+  assert.equal(SOCIAL.counts.x, 1784);
+  assert.equal(SOCIAL.counts.instagram, 896);
+  assert.equal(SOCIAL.counts.youtube, 918);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {
     assert.equal(key, normName(t.name), `key ${key}`);

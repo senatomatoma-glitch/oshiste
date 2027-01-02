@@ -39,6 +39,9 @@ ALIASES = (
     ("宇佐木にの", "夢みるアドレセンス"),
     ("陽向なつみ", "ダイバーサバイバー"),
 )
+
+# 2027-01-03 숨은 대어 배치(미배정 T2/T3) X 실측 반영으로 memberProfiles·members 보강된 라운드19 팀.
+HIDDENGEM_20270103 = ("古川未鈴", "森のんの", "彩羽真矢", "宮田愛萌")
 NEWPROF = (
     "松井珠理奈", "田中れいな", "宮田愛萌", "川本紗矢", "後藤萌咲", "古川未鈴", "平松可奈子", "村田寛奈", "奥津マリリ", "小鳥遊るい", "椿野ゆうこ", "森のんの", "白川愛梨",
     "石川夏海", "神村風子", "福本大晴", "辻本達規", "長月翠", "間島和奏", "佐藤遥", "東江ひかり", "尾崎礼香", "彩羽真矢", "未依", "逢沢みゆ", "安達夕莉", "大藤みら",
@@ -313,7 +316,8 @@ class Round19NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
             row = self.tby[NORM(name)]
             self.assertIsNot(row.get("hidePhotosAndMemberX"), True, name)
             self.assertIsNot(row.get("excludeFromRanking"), True, name)
@@ -329,7 +333,8 @@ class Round19NewProfileTests(unittest.TestCase):
                 # 2026-12-31 라운드23 별칭 승격으로 빈 members 보강(燈舞りん·鈴鳴すばる — VEXZ 공식 二人組).
                 self.assertEqual(p.get("members"), ["燈舞りん", "鈴鳴すばる"])
                 continue
-            self.assertFalse(p.get("members"), name)
+            if name not in HIDDENGEM_20270103:
+                self.assertFalse(p.get("members"), name)
 
     def test_profile_one_team_per_line(self):
         text = (ROOT / "data" / "idol_team_profiles.json").read_text(encoding="utf-8")

@@ -174,6 +174,8 @@ class Round33BTokyoBatch3Tests(unittest.TestCase):
         for name in RESOLVED:
             if name == "うさぎみく":
                 continue  # 2027-01-02 공식 X @usagimikuinfo 실측 1,126 → X 랭킹 편입
+            if name == "由良朱合":
+                continue  # 2027-01-03 숨은 대어 배치 — 공식 X @yura0312akari 실측 40,925 → X 랭킹 편입
             self.assertNotIn(_norm(name), rank_teams, name)
 
     def test_forbidden_sources_absent(self):
