@@ -15,28 +15,36 @@ on:
 permissions:
   contents: write
 
+# 🛡️ P0 — main 에 push 하는 4개 워크플로 공통 concurrency 그룹(직렬화).
+#   cancel-in-progress: false — 실행 중인 수집/동기화를 죽이지 않고 줄 세우기만 한다.
 concurrency:
-  group: sync-team-profiles
+  group: oshiste-main-push
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python 3.12
+        id: setup_python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install deps
-        run: pip install requests pillow
+      - name: Install dependencies (requirements-dev.txt)
+        id: deps
+        run: pip install -r requirements-dev.txt
 
       - name: Incremental profile sync
+        id: sync_profiles
         env:
           LIMIT: ${{ github.event.inputs.limit || '40' }}
           ONLY: ${{ github.event.inputs.only }}
@@ -46,17 +54,21 @@ jobs:
           if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY" --force); fi
           python3 scripts/sync_team_profiles.py "${ARGS[@]}"
 
-      - name: Commit state updates
+      - name: Commit state updates (rebase + retry ≤3)
+        id: commit_push
         run: |
           git config user.name "oshiste-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/team_profiles_state
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "chore(team-profiles): incremental sync $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            if git pull --rebase origin main && git push origin main; then
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "push failed after retries"; exit 1
+          bash scripts/ci_push_with_retry.sh --label "sync-team-profiles" \
+            --verify "python3 scripts/verify_ci_commit.py"
+
+      - name: Failure summary (one line)
+        if: failure()
+        env:
+          CI_LABEL: sync-team-profiles
+          CI_STEP_RESULTS: "checkout=${{ steps.checkout.outcome }} setup_python=${{ steps.setup_python.outcome }} deps=${{ steps.deps.outcome }} sync_profiles=${{ steps.sync_profiles.outcome }} commit_push=${{ steps.commit_push.outcome }}"
+        run: |
+          if [ -f scripts/ci_failure_summary.sh ]; then bash scripts/ci_failure_summary.sh; else echo "::error::${CI_LABEL} failed (ci_failure_summary.sh 없음)"; fi
