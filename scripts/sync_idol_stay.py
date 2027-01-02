@@ -10111,13 +10111,13 @@ def build_idol_stay_jsonld(events: list, limit: int = 10, venue_doc: dict = None
         "alternateName": ["오시스테", "推しステ", "Oshiste"],
         "url": page_url,
         "inLanguage": ["ko", "ja"],
-        "description": "오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드",
+        "description": "오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.",
     }
     graph = [website, {
         "@type": "WebPage",
         "@id": page_url + "#webpage",
         "url": page_url,
-        "name": "오시스테 · 아이돌 공연 × 숙소",
+        "name": "오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소",
         "description": website["description"],
         "inLanguage": ["ko", "ja"],   # KO 기본 + JA(?lang=ja / idol-stay-ja.html) 토글 페이지 — T-375
         "isPartOf": {"@id": page_url + "#website"},

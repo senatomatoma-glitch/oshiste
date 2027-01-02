@@ -76,3 +76,17 @@
 - `?tab=sns` 는 2026-12-30 통합 이후 `ranking.html` 의 그룹 랭킹(`teams`) 탭을 여는 호환 값이다.
 - 앞으로 SNS 합계(그룹 랭킹) 화면을 X 에 공유할 때는 일반 `ranking.html` 대신 이 두 진입 URL 을 쓴다.
 - 회귀 테스트: `tests/test_oshiste_20270102_ranking_sns_og.cjs`.
+
+
+## 6. 2027-01-03 한·일 SEO TOP 3 도약 패키지 — 1차 정비 (T-395 정책 유지)
+
+`handoffs/🚀-오시스테-한-일-seo-top-3-도약-패키지` 작업. T-395(‑ja 스텁은 canonical → 도착 KO · hreflang 없음 · 사이트맵 미등재)는 **그대로 유지**하고, 정책과 충돌하지 않는 범위에서 KO 25개 색인 URL 의 신호를 정비했다.
+
+- **자기 참조 hreflang 누락 17장 보충**: 사이트맵에 있는 KO 25장 전부가 `<link rel="alternate" hreflang="ko" | "x-default">` 자기 URL 2줄을 갖는다(랜딩 10장은 `scripts/oshiste_landing.py`, 나머지 정적 9장은 HTML 직접). `sitemap.xml` 도 25개 `<url>` 전부에 같은 `<xhtml:link>` 를 넣어 HTML ↔ 사이트맵이 일치한다.
+- **핵심 검색어 메타 보강(KO)**: 홈(`index.html` · `idol-stay.html` · `config/idol_stay_template.html` · `build_idol_stay_jsonld`) 제목을 `오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소` 로, 설명에 `오늘 아이돌 라이브` 를 넣었다. 랜딩 10장은 제목을 검색어 앞세움(`오사카 지하아이돌 공연 일정 · 라이브하우스 오늘·주말 | 오시스테` 등) · 설명에 `오늘·이번 주말 라이브` 를 넣고, 오늘 랜딩 H1 을 `오늘의 오사카 아이돌 라이브` 로 맞췄다.
+- **JA 모드 문구(JS 렌더)**: `index.html` COPY.ja 제목/설명과 `config/idol_stay_template.html` 의 JA `document.title`, 랜딩 `data-title-ja` 에 `今日・週末` · `遠征 宿泊` · `地下アイドル ライブスケジュール` 를 자연스럽게 반영.
+- **`osaka-today-ja.html`**: 제목 `推しステ · 今日の大阪アイドルライブ・公演日程` (ライブ 추가). 나머지 ‑ja 스텁 제목은 유지(테스트 고정값).
+- **회장·뉴스 페이지 제목**: `venues.html` `오사카·도쿄 아이돌 라이브하우스·회장 원정 가이드 35곳 | 오시스테`(＋ `assets/venues.js` KO/JA docTitle), `news.html` `오시스테 · 아이돌 뉴스 — 일본 아이돌·지하아이돌·K-POP 최신`.
+- **robots.txt**: `Allow: /ads-ja.html` 추가(2027-01-01 신설 스텁이 빠져 있던 것).
+- **sitemap.xml**: URL 25개 변화 없음(‑ja·ranking-sns 스텁은 T-395 대로 미등재). 오늘 수정한 페이지 `lastmod` 를 2027-01-03 으로 올림.
+- 회귀 테스트: `tests/test_oshiste_seo_top3_20270103.py` (신규) — 25장 자기 hreflang · 사이트맵 alternates · 홈/랜딩 키워드 메타 · JA 스텁 정책 유지.

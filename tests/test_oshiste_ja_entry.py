@@ -26,8 +26,8 @@ import sync_idol_stay as idol  # noqa: E402
 
 BASE = "https://oshiste.com/"
 JA_FILE = "osaka-today-ja.html"
-JA_TITLE = "推しステ · 今日の大阪アイドル公演日程"
-JA_DESC = "今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
+JA_TITLE = "推しステ · 今日の大阪アイドルライブ・公演日程"
+JA_DESC = "今日・今週末の大阪アイドル＆K-POPのライブ日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
 JA_IMG = BASE + "assets/og-image-ja.png"
 HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
 JA_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")

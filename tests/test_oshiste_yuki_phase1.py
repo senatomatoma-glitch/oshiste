@@ -40,7 +40,7 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
 
 # 파일 → (도착 KO 페이지, 제목) — 5장 모두 일본어 전용 OGP 진입 페이지
 JA_ENTRIES = {
-    "osaka-today-ja.html": ("osaka-today.html", "推しステ · 今日の大阪アイドル公演日程"),
+    "osaka-today-ja.html": ("osaka-today.html", "推しステ · 今日の大阪アイドルライブ・公演日程"),
     "idol-stay-ja.html": ("idol-stay.html", "推しステ · アイドル公演日程 × ライブ周辺のおすすめ宿"),
     "rookies-ja.html": ("rookies.html", "推しステ · 今月の新人アイドル公演"),
     "venues-ja.html": ("venues.html", "推しステ · 会場ガイド（ライブハウス・ホール）"),

@@ -35,8 +35,8 @@ HERO_MORE_BTN_HTML = (
     'data-ko="더보기 ▾" data-ja="もっと見る ▾" data-ko-more="더보기 ▾" data-ja-more="もっと見る ▾" '
     'data-ko-less="접기 ▴" data-ja-less="閉じる ▴">더보기 ▾</button>'
 )
-JA_ENTRY_TITLE = "推しステ · 今日の大阪アイドル公演日程"
-JA_ENTRY_DESC = "今日・今週末の大阪アイドル＆K-POP公演日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
+JA_ENTRY_TITLE = "推しステ · 今日の大阪アイドルライブ・公演日程"
+JA_ENTRY_DESC = "今日・今週末の大阪アイドル＆K-POPのライブ日程と、会場アクセス・終電・周辺のおすすめ宿をまとめてチェック。"
 JA_ENTRY_ALT = "推しステ（オシステ） — アイドル公演日程 × ライブ周辺のおすすめ宿"
 JA_ENTRY_SITE_NAME = "推しステ（オシステ）"
 GSC_TOKEN = "sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU"
@@ -345,7 +345,7 @@ GENRE_PAGES = (
         "label_ko": "K-POP", "label_ja": "K-POP",
         "nav_ko": "K-POP", "nav_ja": "K-POP",
         "h1_ko": "오사카 K-POP 공연 일정", "h1_ja": "大阪 K-POP ライブ日程",
-        "title": "오시스테 · 오사카 K-POP 공연 일정 · 라이브·콘서트",
+        "title": "오사카 K-POP 공연 일정 · 콘서트·라이브 오늘·주말 | 오시스테",
         "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "K-POP",
         "para2_ko": "공연 날짜·회장·시작 시각을 한 카드에 모았고, 회장 가이드가 있는 곳은 회장 이름을 누르면 가까운 역·출구·도보 시간을 볼 수 있어요. 도쿄·고베 등 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 확인하세요.",
         "para2_ja": "公演日・会場・開演時間を1枚のカードにまとめ、会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認できます。東京・神戸など他の地域の日程は公演日程ページの地域フィルターからご覧ください。",
@@ -356,7 +356,7 @@ GENRE_PAGES = (
         "label_ko": "일본 아이돌", "label_ja": "日本アイドル",
         "nav_ko": "일본아이돌", "nav_ja": "日本アイドル",
         "h1_ko": "오사카 일본 아이돌 공연 일정", "h1_ja": "大阪 日本アイドル ライブ日程",
-        "title": "오시스테 · 오사카 일본 아이돌 공연 일정 · 돔·아레나",
+        "title": "오사카 일본 아이돌 공연 일정 · 돔·아레나 오늘·주말 | 오시스테",
         "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "일본 아이돌",
         "para2_ko": "돔·아레나·홀에서 열리는 주요 그룹 공연을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 가까운 역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
         "para2_ja": "ドーム・アリーナ・ホールで行われる主要グループの公演を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
@@ -367,7 +367,7 @@ GENRE_PAGES = (
         "label_ko": "지하아이돌", "label_ja": "地下アイドル",
         "nav_ko": "지하아이돌", "nav_ja": "地下アイドル",
         "h1_ko": "오사카 지하아이돌 공연 일정", "h1_ja": "大阪 地下アイドル ライブ日程",
-        "title": "오시스테 · 오사카 지하아이돌 공연 일정 · 라이브하우스",
+        "title": "오사카 지하아이돌 공연 일정 · 라이브하우스 오늘·주말 | 오시스테",
         "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "지하아이돌",
         "para2_ko": "아메리카무라·신사이바시·우메다의 라이브하우스에서 열리는 대밴·단독 공연을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 가까운 역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
         "para2_ja": "アメ村・心斎橋・梅田のライブハウスで行われる対バン・単独公演を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
@@ -378,7 +378,7 @@ GENRE_PAGES = (
         "label_ko": "아티스트", "label_ja": "アーティスト",
         "nav_ko": "아티스트", "nav_ja": "アーティスト",
         "h1_ko": "오사카 아티스트 공연·페스티벌 일정", "h1_ja": "大阪 アーティスト ライブ・フェス日程",
-        "title": "오시스테 · 오사카 아티스트 공연·페스티벌 일정",
+        "title": "오사카 아티스트 공연·페스티벌 일정 오늘·주말 | 오시스테",
         "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "아티스트",
         "para2_ko": "페스티벌홀·오사카조 홀·그란큐브 오사카·인텍스 오사카 같은 홀과 페스티벌 회장의 일정을 날짜순으로 정리했어요. 회장 가이드가 있는 곳은 회장 이름을 눌러 가까운 역·출구·도보 시간을 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
         "para2_ja": "フェスティバルホール・大阪城ホール・グランキューブ大阪・インテックス大阪などホールやフェス会場の日程を日付順にまとめました。会場ガイドがある会場は名前を押すと最寄駅・出口・徒歩時間を確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
@@ -389,7 +389,7 @@ GENRE_PAGES = (
         "label_ko": "오시카츠", "label_ja": "推し活",
         "nav_ko": "오시카츠", "nav_ja": "推し活",
         "h1_ko": "오사카 오시카츠 일정 · 팝업·성지순례", "h1_ja": "大阪 推し活 イベント日程",
-        "title": "오시스테 · 오사카 오시카츠 일정 · 팝업스토어·성지순례",
+        "title": "오사카 오시카츠 일정 · 팝업스토어·성지순례 | 오시스테",
         "match": lambda ev: is_osaka(ev) and _cat_ko(ev) == "오시카츠",
         "para2_ko": "팝업스토어·전망대 콜라보·전시처럼 오사카에서 만날 수 있는 오시카츠 일정을 날짜순으로 모았어요. 우메다·난바·신사이바시 일대의 장소를 지도 링크와 함께 확인하고, 다른 지역 일정은 공연 일정 페이지의 지역 필터에서 볼 수 있어요.",
         "para2_ja": "ポップアップストア・展望台コラボ・展示など、大阪で会える推し活イベントの日程を日付順にまとめました。梅田・難波・心斎橋エリアの場所を地図リンクと一緒に確認でき、他の地域の日程は公演日程ページの地域フィルターからご覧いただけます。",
@@ -403,7 +403,7 @@ AREA_PAGES = (
         "area_ko": "신사이바시·아메무라", "area_ja": "心斎橋・アメ村",
         "nav_ko": "신사이바시·아메무라", "nav_ja": "心斎橋・アメ村",
         "h1_ko": "신사이바시·아메무라 아이돌 공연 일정", "h1_ja": "心斎橋・アメ村 アイドルライブ日程",
-        "title": "오시스테 · 신사이바시·아메무라 아이돌 공연 일정",
+        "title": "신사이바시·아메무라 아이돌 공연 일정 · 오늘·주말 라이브하우스 | 오시스테",
         "match": match_shinsaibashi,
         "para2_ko": "아메리카무라 DROP·BEYOND·FANJ twice, 신사이바시 VARON·CLAPPER·SHOVEL·OSAKA MUSE처럼 아메무라·신사이바시 라이브하우스의 공연을 날짜순으로 모았어요. 회장 이름을 누르면 가까운 역·출구·도보 시간을 볼 수 있어요.",
         "para2_ja": "アメリカ村 DROP・BEYOND・FANJ twice、心斎橋 VARON・CLAPPER・SHOVEL・OSAKA MUSE など、アメ村・心斎橋のライブハウス公演を日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
@@ -414,7 +414,7 @@ AREA_PAGES = (
         "area_ko": "우메다", "area_ja": "梅田",
         "nav_ko": "우메다", "nav_ja": "梅田",
         "h1_ko": "우메다 아이돌 공연 일정", "h1_ja": "梅田 アイドルライブ日程",
-        "title": "오시스테 · 우메다 아이돌 공연 일정",
+        "title": "우메다 아이돌 공연 일정 · 오늘·주말 라이브하우스 | 오시스테",
         "match": match_umeda,
         "para2_ko": "우메다 amHALL·BANGBOO·Zeela·BananaHall 등 우메다 라이브하우스의 아이돌 공연과 팝업·오시카츠 일정을 날짜순으로 모았어요. 회장 이름을 누르면 가까운 역·출구·도보 시간을 볼 수 있어요.",
         "para2_ja": "梅田 amHALL・BANGBOO・Zeela・BananaHall など、梅田のライブハウスのアイドル公演とポップアップ・推し活イベントを日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
@@ -425,7 +425,7 @@ AREA_PAGES = (
         "area_ko": "난바", "area_ja": "難波",
         "nav_ko": "난바", "nav_ja": "難波",
         "h1_ko": "난바 아이돌 공연 일정", "h1_ja": "難波 アイドルライブ日程",
-        "title": "오시스테 · 난바 아이돌 공연 일정",
+        "title": "난바 아이돌 공연 일정 · 오늘·주말 라이브하우스 | 오시스테",
         "match": match_namba,
         "para2_ko": "난바 Hatch·난바메레(NAMBA Mele)·난바 파크스·난바CITY 등 난바 일대 회장의 아이돌 공연과 팝업·오시카츠 일정을 날짜순으로 모았어요. 회장 이름을 누르면 가까운 역·출구·도보 시간을 볼 수 있어요.",
         "para2_ja": "なんばHatch・難波メレ（NAMBA Mele）・なんばパークス・なんばCITY など、難波エリアの会場のアイドル公演とポップアップ・推し活イベントを日付順にまとめました。会場名を押すと最寄駅・出口・徒歩時間を確認できます。",
@@ -437,7 +437,7 @@ AREA_PAGES = (
         "nav_ko": "아메리카무라 BEYOND", "nav_ja": "アメリカ村 BEYOND",
         "h1_ko": "아메리카무라 BEYOND 공연 일정 · 가는 법",
         "h1_ja": "アメリカ村 BEYOND 公演スケジュール・アクセス",
-        "title": "오시스테 · 아메리카무라 BEYOND 공연 일정 · 가는 법",
+        "title": "아메리카무라 BEYOND 공연 일정 · 가는 법·오늘 라이브 | 오시스테",
         "venue_id": "americamura-beyond",
         "match": match_beyond,
         "para2_ko": "요쓰바시역 5번 출구에서 도보 3분, 신사이바시역 7번 출구에서 도보 6분이에요. 아메리카무라 DROP의 아래층(B2F)에 있어요. 코인락커·입장 팁은 아래 회장 안내에서 확인하세요.",
@@ -450,8 +450,8 @@ TODAY_PAGE = {
     "priority": "0.8", "changefreq": "daily",
     "nav_ko": "오늘·이번 주말", "nav_ja": "今日・週末",
     # 2026-12-30 QA — 390px 日本語 H1 이 「今日の大阪アイドルラ / イブ」 로 잘리던 줄바꿈을 고친다(다른 랜딩과 같은 공백 구분).
-    "h1_ko": "오늘의 오사카 아이돌 공연", "h1_ja": "今日の大阪 アイドルライブ",
-    "title": "오시스테 · 오늘의 오사카 아이돌 공연 일정",
+    "h1_ko": "오늘의 오사카 아이돌 라이브", "h1_ja": "今日の大阪 アイドルライブ",
+    "title": "오늘 오사카 아이돌 라이브 일정 · 이번 주말 공연 | 오시스테",
     "match": is_osaka,
     "para2_ko": "지하아이돌부터 K-POP·일본아이돌·아티스트·오시카츠까지, 오늘과 이번 주말에 오사카에서 열리는 공연을 한 화면에 모았어요. 장르별로 더 보고 싶다면 위 장르 링크를 눌러 주세요.",
     "para2_ja": "地下アイドルからK-POP・日本アイドル・アーティスト・推し活まで、今日と今週末に大阪で開催される公演を1画面にまとめました。ジャンル別に見たいときは上のジャンルリンクを押してください。",
@@ -937,15 +937,14 @@ def _footer_html() -> str:
 
 def _head_html(page: dict, title: str, desc: str, jsonld_script: str) -> str:
     page_url = BASE_URL + esc(page["file"])
-    # 오늘 랜딩(osaka-today.html)은 일본어 OGP 진입 스텁(osaka-today-ja.html)으로 이동하지만,
-    # 2026-12-28 GSC 중복 canonical 정리: 스텁은 색인 대상이 아니라 KO 원본으로 canonical을 모은다.
-    # 그래서 KO 쪽 hreflang ja(스텁 지목)는 뺐다 — 실본문 일본어 페이지(P0-3)가 생기면 다시 연결한다.
-    hreflang = ""
-    if page["file"] == "osaka-today.html":
-        hreflang = (
-            '  <link rel="alternate" hreflang="ko" href="%sosaka-today.html">\n'
-            '  <link rel="alternate" hreflang="x-default" href="%sosaka-today.html">\n'
-        ) % (BASE_URL, BASE_URL)
+    # 2026-12-28 GSC 중복 canonical 정리(T-395): ‑ja 스텁은 색인 대상이 아니라 도착 KO 페이지로 canonical 을 모은다.
+    # 그래서 KO 쪽 hreflang ja(스텁 지목)는 두지 않고, 모든 KO 랜딩이 자기 자신을 가리키는
+    # hreflang ko · x-default 두 줄을 가진다(sitemap.xml 의 xhtml:link 와 같은 값 — 2027-01-03 SEO 정비).
+    # 실본문 일본어 페이지(P0-3)가 생기면 그때 ja 를 다시 연결한다.
+    hreflang = (
+        '  <link rel="alternate" hreflang="ko" href="%s%s">\n'
+        '  <link rel="alternate" hreflang="x-default" href="%s%s">\n'
+    ) % (BASE_URL, page["file"], BASE_URL, page["file"])
     return (
         '<!DOCTYPE html>\n'
         '<html lang="ko" data-lang="ko">\n'
@@ -1322,12 +1321,16 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
     # ---------- 제목·설명 (KO 메타는 일본어 0건)
     if kind == "genre":
         title = page["title"]
-        desc = "오사카에서 열리는 %s 공연 %d건을 날짜순으로 모았어요. 오늘·이번 주말 공연과 회장 정보까지 한눈에 확인하세요." % (
-            page["label_ko"], stats["total"])
-        if page["key"] == "oshi":
-            desc = ("오사카에서 열리는 오시카츠 일정 %d건을 날짜순으로 모았어요. 팝업스토어·전시·성지순례 장소와 "
-                    "오늘·이번 주말 일정을 한눈에 확인하세요." % stats["total"])
-        desc_ja = "大阪で開催される%sライブ%d件を日付順にまとめました。今日・今週末の公演と会場情報まで一目で確認できます。" % (
+        # 2027-01-03 SEO: 검색어(오사카 지하아이돌 · 오늘·주말 라이브 · 라이브하우스)를 자연스럽게 앞에 둔다.
+        genre_desc = {
+            "chika": "오사카 지하아이돌 공연 %d건을 날짜순으로 모았어요. 오늘·이번 주말 라이브하우스 일정과 회장·시작 시각·티켓 정보까지 한눈에 확인하세요.",
+            "kpop": "오사카 K-POP 공연 %d건을 날짜순으로 모았어요. 오늘·이번 주말 콘서트·라이브 일정과 회장·시작 시각·티켓 정보까지 한눈에 확인하세요.",
+            "jidol": "오사카 일본 아이돌 공연 %d건을 날짜순으로 모았어요. 오늘·이번 주말 돔·아레나 라이브 일정과 회장·시작 시각·티켓 정보까지 한눈에 확인하세요.",
+            "artist": "오사카 아티스트 공연·페스티벌 %d건을 날짜순으로 모았어요. 오늘·이번 주말 라이브 일정과 회장·시작 시각·티켓 정보까지 한눈에 확인하세요.",
+            "oshi": "오사카에서 열리는 오시카츠 일정 %d건을 날짜순으로 모았어요. 팝업스토어·전시·성지순례 장소와 오늘·이번 주말 일정을 한눈에 확인하세요.",
+        }
+        desc = genre_desc.get(page["key"]) % stats["total"]
+        desc_ja = "大阪で開催される%sのライブスケジュール%d件を日付順にまとめました。今日・今週末の公演と会場情報まで一目で確認できます。" % (
             page["label_ja"] if page["key"] != "oshi" else "推し活イベント", stats["total"])
         hero_sub_ko = "오사카 %s 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
             page["label_ko"], stats["total"], stats["today"], stats["weekend"], fmt_date_ko(today_iso))
@@ -1343,11 +1346,11 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         upcoming_ja = "これからの%s公演日程" % page["label_ja"]
         venue_sec_ko = "%s 공연 회장" % page["label_ko"]
         venue_sec_ja = "%sの会場" % page["label_ja"]
-        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+        doc_title_ja = "%s・今日の公演 | 推しステ" % page["h1_ja"]
     elif kind == "area":
         title = page["title"]
         desc = ("%s 일대 라이브하우스·회장에서 열리는 아이돌 공연 %d건을 날짜순으로 모았어요. "
-                "오늘·이번 주말 일정과 회장·가는 법을 한눈에 확인하세요." % (page["area_ko"], stats["total"]))
+                "오늘·이번 주말 라이브 일정과 회장·가는 법, 시작 시각을 한눈에 확인하세요." % (page["area_ko"], stats["total"]))
         desc_ja = ("%sエリアのライブハウス・会場で行われるアイドル公演%d件を日付順にまとめました。"
                    "今日・今週末の日程と会場・アクセスを一目で確認できます。" % (page["area_ja"], stats["total"]))
         hero_sub_ko = "%s 아이돌 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
@@ -1364,11 +1367,11 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         upcoming_ja = "これからの%s公演日程" % page["area_ja"]
         venue_sec_ko = "%s 공연 회장" % page["area_ko"]
         venue_sec_ja = "%sの会場" % page["area_ja"]
-        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+        doc_title_ja = "%s・今日の公演 | 推しステ" % page["h1_ja"]
     elif kind == "venue":
         title = page["title"]
         desc = ("아메리카무라 BEYOND에서 열리는 아이돌 공연 %d건을 날짜순으로 모았어요. "
-                "요쓰바시역·신사이바시역에서 가는 길, 코인락커·입장 팁까지 공식 안내로 확인하세요." % stats["total"])
+                "요쓰바시역·신사이바시역에서 가는 길, 오늘·주말 라이브 일정, 코인락커·입장 팁까지 확인하세요." % stats["total"])
         desc_ja = ("アメリカ村 BEYONDで行われるアイドル公演%d件を日付順にまとめました。"
                    "四ツ橋駅・心斎橋駅からのアクセス、コインロッカー・入場のヒントまで公式案内で確認できます。" % stats["total"])
         hero_sub_ko = "아메리카무라 BEYOND 공연 %d건 (오늘 %d건 · 이번 주말 %d건) · %s 기준" % (
@@ -1386,10 +1389,10 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         doc_title_ja = "%s | 推しステ" % page["h1_ja"]
     else:  # today
         title = page["title"]
-        desc = ("오늘(%s) 오사카에서 열리는 아이돌 공연 %d건과 이번 주말 공연을 한눈에. "
+        desc = ("오늘(%s) 오사카에서 열리는 아이돌 라이브 %d건과 이번 주말 공연을 한눈에. "
                 "지하아이돌·K-POP·일본아이돌·아티스트·오시카츠 일정을 회장·시간과 함께 확인하세요." % (
                     short_date_ko(today_iso), stats["today"]))
-        desc_ja = ("今日（%s）大阪で開催されるアイドル公演%d件と今週末の公演を1画面に。"
+        desc_ja = ("今日（%s）大阪で開催されるアイドルライブ%d件と今週末の公演を1画面に。"
                    "地下アイドル・K-POP・日本アイドル・アーティスト・推し活の日程を会場・時間と一緒に確認できます。" % (
                        short_date_ja(today_iso), stats["today"]))
         hero_sub_ko = "오늘 %d건 · 내일 %d건 · 이번 주말 %d건 · %s 기준" % (
@@ -1406,7 +1409,7 @@ def render_page(page: dict, events: list, today: datetime.date, venue_guides_doc
         upcoming_ja = ""
         venue_sec_ko = ""
         venue_sec_ja = ""
-        doc_title_ja = "%s | 推しステ" % page["h1_ja"]
+        doc_title_ja = "%s・公演日程 | 推しステ" % page["h1_ja"]
 
     # ---------- 목록·JSON-LD
     listed = []

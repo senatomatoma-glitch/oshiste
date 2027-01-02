@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <script src="assets/lang-detect.js?v=20261226"></script>
-  <title>오시스테 — 오사카·도쿄 아이돌·K-POP 공연 일정 × 추천 숙소</title>
+  <title>오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소</title>
   <meta name="robots" content="index,follow">
   <meta http-equiv="refresh" content="0; url=idol-stay.html">
   <link rel="canonical" href="https://oshiste.com/">
@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="x-default" href="https://oshiste.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oshiste.com/">
-  <meta property="og:title" content="오시스테 — 오사카·도쿄 아이돌·K-POP 공연 일정 × 추천 숙소">
+  <meta property="og:title" content="오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소">
   <meta property="og:image" content="https://oshiste.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,13 +25,13 @@
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
   <meta property="og:locale:alternate" content="ja_JP">
-  <meta name="twitter:title" content="오시스테 — 오사카·도쿄 아이돌·K-POP 공연 일정 × 추천 숙소">
-  <meta name="twitter:description" content="오사카·도쿄·고베·나고야·후쿠오카의 아이돌·K-POP·지하아이돌 공연 일정을 날짜별로 한눈에 보고, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요. 오늘·이번 주말 공연부터 다음 달 일정까지 모았어요.">
+  <meta name="twitter:title" content="오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소">
+  <meta name="twitter:description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <meta name="author" content="오시스테 (Oshiste)">
-  <meta property="og:description" content="오사카·도쿄·고베·나고야·후쿠오카의 아이돌·K-POP·지하아이돌 공연 일정을 날짜별로 한눈에 보고, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요. 오늘·이번 주말 공연부터 다음 달 일정까지 모았어요.">
+  <meta property="og:description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <meta property="og:site_name" content="오시스테 (推しステ)">
   <meta property="og:locale" content="ko_KR">
-  <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카의 아이돌·K-POP·지하아이돌 공연 일정을 날짜별로 한눈에 보고, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요. 오늘·이번 주말 공연부터 다음 달 일정까지 모았어요.">
+  <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <style>
     :root { --bg: #FFFDFB; --pink: #F2789B; --mint: #A8E6CF; --ink: #3A2E33; }
     * { box-sizing: border-box; }
@@ -69,12 +69,12 @@
       // P0-1: 검색 결과에 뜨는 제목·설명을 실제 클릭용 문구로 바꾼다(정적 값은 KO, JA 는 ?lang=·저장값·브라우저 언어로 판별).
       var COPY = {
         ko: {
-          title: "오시스테 — 오사카·도쿄 아이돌·K-POP 공연 일정 × 추천 숙소",
-          desc: "오사카·도쿄·고베·나고야·후쿠오카의 아이돌·K-POP·지하아이돌 공연 일정을 날짜별로 한눈에 보고, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요. 오늘·이번 주말 공연부터 다음 달 일정까지 모았어요."
+          title: "오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소",
+          desc: "오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요."
         },
         ja: {
-          title: "推しステ — アイドル・K-POP 公演日程 × おすすめ宿",
-          desc: "大阪・東京・神戸・名古屋・福岡のアイドル・K-POP・地下アイドルの公演日程を日付ごとに確認し、ライブ会場周辺のおすすめ宿の空室も一緒にチェック。今日・今週末の公演から来月の日程までまとめています。"
+          title: "推しステ — 大阪・東京アイドル ライブ日程 今日・週末 × 遠征 宿泊",
+          desc: "大阪・東京・神戸・名古屋・福岡の地下アイドル・K-POP・アイドルのライブ・イベント日程を、今日・今週末から来月まで一覧でチェック。遠征の宿泊に便利なライブ会場周辺のおすすめ宿の空室も一緒に確認できます。"
         }
       };
       var copy = COPY[lang];
@@ -125,7 +125,7 @@
     })();
   </script>
   <!-- OSHISTE_STATIC_JSONLD_START:index -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/#webpage","url":"https://oshiste.com/","name":"오시스테 — 오사카·도쿄 아이돌·K-POP 공연 일정 × 추천 숙소","description":"오사카·도쿄·고베·나고야·후쿠오카의 아이돌·K-POP·지하아이돌 공연 일정을 날짜별로 한눈에 보고, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요. 오늘·이번 주말 공연부터 다음 달 일정까지 모았어요.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"mainEntity":{"@id":"https://oshiste.com/idol-stay.html#webpage"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oshiste.com/idol-stay.html#website","name":"오시스테 (Oshiste)","alternateName":["오시스테","推しステ","Oshiste"],"url":"https://oshiste.com/idol-stay.html","inLanguage":["ko","ja"],"description":"오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소 빈방을 한 페이지에서 대조하는 공연·숙소 가이드"},{"@type":"WebPage","@id":"https://oshiste.com/#webpage","url":"https://oshiste.com/","name":"오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소","description":"오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.","inLanguage":"ko","isPartOf":{"@id":"https://oshiste.com/idol-stay.html#website"},"mainEntity":{"@id":"https://oshiste.com/idol-stay.html#webpage"}}]}</script>
   <!-- OSHISTE_STATIC_JSONLD_END:index -->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->

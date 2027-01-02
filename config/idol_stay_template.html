@@ -31,16 +31,16 @@
       try { setTimeout(function () { document.documentElement.classList.add("lang-ready"); }, 1500); } catch (e) {}
     })();
   </script>
-  <title>오시스테 · 아이돌 공연 × 숙소</title>
+  <title>오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소</title>
   <link rel="icon" type="image/png" href="assets/oshiste-mark.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <meta property="og:title" content="오시스테 · 아이돌 공연 × 숙소">
+  <meta property="og:title" content="오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소">
   <meta property="og:image" content="https://oshiste.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
-  <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
+  <meta name="description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://oshiste.com/">
   <link rel="alternate" hreflang="ko" href="https://oshiste.com/">
@@ -53,10 +53,10 @@
   <meta name="twitter:image" content="https://oshiste.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="오시스테 — 아이돌 · K-POP · 지하아이돌 · 라이브 가이드 / 推しステ — アイドル・K-POP・地下アイドル・ライブガイド">
   <meta property="og:locale:alternate" content="ja_JP">
-  <meta name="twitter:title" content="오시스테 · 아이돌 공연 × 숙소">
-  <meta name="twitter:description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
+  <meta name="twitter:title" content="오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소">
+  <meta name="twitter:description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <meta name="author" content="오시스테 (Oshiste)">
-  <meta property="og:description" content="오사카·도쿄·고베·나고야·후쿠오카 아이돌 공연 일정과 라이브 이벤트 주변 추천 숙소의 빈방을 한 페이지에서 대조하는 공연·숙소 가이드. K-POP·일본 아이돌·지하아이돌·오시카츠 일정에 맞춰 예약 가능한 숙소를 확인하세요.">
+  <meta property="og:description" content="오사카·도쿄·고베·나고야·후쿠오카의 지하아이돌·K-POP·일본 아이돌 공연 일정을 날짜별로 한눈에. 오늘 아이돌 라이브와 이번 주말 공연, 라이브 이벤트 주변 추천 숙소의 빈방까지 함께 확인하세요.">
   <style>
     /*
       Visual direction (own-look.md):
@@ -4675,7 +4675,7 @@
         localStorage.setItem("pref:lang", lang);
         document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.setAttribute("lang", lang);
-        document.title = lang === "ja" ? "推しステ · アイドル公演 × 宿" : "오시스테 · 아이돌 공연 × 숙소";
+        document.title = lang === "ja" ? "推しステ — 大阪・東京アイドル ライブ日程 今日・週末 × 遠征 宿泊" : "오시스테 — 오사카 지하아이돌·도쿄 아이돌 공연 일정 오늘·주말 × 추천 숙소";
         // 언어별 링크 — Airbnb 검색은 KO=airbnb.co.kr / JA=airbnb.jp (누쿠하우스 객실 직링크는 그대로)
         // 제휴 링크(aff-btn)도 KO=/ko/ · JA=/ja/ 쌍을 data-ko-href / data-ja-href 로 가진다.
         document.querySelectorAll("[data-ko-href][data-ja-href]").forEach(el => {
