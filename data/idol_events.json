@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "아이돌 공연 × 숙소 일정 원장 (idol-stay)",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2027-01-02",
  "note": "공개용 일정 데이터. 공개명(누쿠하우스 1~5)과 공개 Airbnb 링크만 담는다. 호실 번호·iCal 주소는 여기에 두지 않는다. stay.mode=rolling 은 장기 팝업(1박 연동)으로, 당일을 기준으로 체크인을 굴린다.",
  "events": [
   {
@@ -1590,6 +1590,50 @@
     }
    ],
    "detailUrl": "https://idolgenba.com/events/a41d04c2-0824-496d-9761-1586d3553aac"
+  },
+  {
+   "id": "straykids-osaka-popup-20270102",
+   "cat": "kpop",
+   "catLabel": "K-POP",
+   "region": "osaka",
+   "regionLabel": "덴노지·아베노",
+   "nook": true,
+   "artist": "스트레이 키즈",
+   "tour": "WINTER POPUP STORE 2027 (아베노 큐즈몰)",
+   "venue": "아베노 큐즈몰 2F SHIBUYA109 아베노점 DISP!!!",
+   "start": "2027-01-02",
+   "end": "2027-01-17",
+   "dateLabel": "2027.1.2(토)–1.17(일)",
+   "time": "10:00–21:00",
+   "ticketNote": "OFFICIAL GOODS(2F) 사전 예약제 · LUCKY CHANCE(1F)는 예약 없이 참가, 현금만 (1회 ¥550)",
+   "tipTitle": "라이브 이벤트 주변 추천 숙소 · 이동 포인트",
+   "tip": "아베노 큐즈몰 2F 굿즈 매장(OFFICIAL GOODS)과 1F 럭키찬스(LUCKY CHANCE)를 같은 건물에서 만날 수 있어! 난바 숙소에서 미도스지선 직행 약 9분이라 도톤보리·신사이바시 쇼핑과 하루에 묶기 좋아.",
+   "transit": "🚇 막차·짐: 미도스지선 난바↔덴노지 약 9분 · 덴노지역 12번 출구에서 지하 직결",
+   "overlapNote": null,
+   "stay": {
+    "mode": "rolling",
+    "checkin": "2027-01-02",
+    "checkout": "2027-01-03",
+    "nights": 1,
+    "adults": 2
+   },
+   "searchQuery": "Tennoji Abeno Osaka Japan",
+   "search": "stray kids 스트레이 키즈 winter popup store 2027 아베노 큐즈몰 shibuya109 아베노점 disp!!! 오사카 덴노지 2027-01-02 k-pop",
+   "artistLinks": [
+    {
+     "name": "Stray Kids",
+     "site": "https://straykids.jype.com/",
+     "x": "https://x.com/Stray_Kids",
+     "youtube": "https://www.youtube.com/channel/UC9rMiEjNaCSsebs31MRDCRA"
+    }
+   ],
+   "ticketLinks": [
+    {
+     "label": "JYP RESERVE 예약",
+     "url": "https://www.jyp-reserve.jp/fcfs/real_time_event_landing/200/"
+    }
+   ],
+   "detailUrl": "https://shibuya109.jp/topics/disp-stray-kids-winter2027/"
   }
  ]
 }

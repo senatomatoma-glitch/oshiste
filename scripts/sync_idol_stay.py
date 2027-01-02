@@ -1415,6 +1415,20 @@ VENUE_MASTER = {
         "note_ja": "",
         "url": "https://www.lucua.jp/",
     },
+    # 2027-01-02 — Stray Kids WINTER POPUP STORE 2027 (오사카 회장).
+    # 공식 액세스: https://www.qs-mall.jp/abeno/access/ · SHIBUYA109阿倍野店: https://shibuya109.jp/otherstore/
+    #   Osaka Metro 御堂筋線・谷町線 天王寺駅12号出口より直結 徒歩2分 · JR天王寺駅南口から徒歩3分.
+    "아베노 큐즈몰 2F SHIBUYA109 아베노점 DISP!!!": {
+        "name_ja": "あべのキューズモール 2F SHIBUYA109阿倍野店 DISP!!!",
+        "address": "大阪市阿倍野区阿倍野筋1-6-1 あべのキューズモール 2F",
+        "access_ko": "Osaka Metro 미도스지선·다니마치선 덴노지역 12번 출구 직결 도보 2분 · JR 덴노지역 남쪽 출구 도보 3분",
+        "access_ja": "Osaka Metro 御堂筋線・谷町線 天王寺駅12号出口より直結 徒歩2分・JR天王寺駅南口から徒歩3分",
+        "nearest_ko": "덴노지",
+        "nearest_ja": "天王寺",
+        "note_ko": "LUCKY CHANCE는 같은 건물 1F 오픈 광장 북측.",
+        "note_ja": "LUCKY CHANCEは同じビル1F 吹き抜け北側。",
+        "url": "https://shibuya109.jp/otherstore/",
+    },
     "미즈호 PayPay 돔 후쿠오카": {
         "name_ja": "みずほPayPayドーム福岡",
         "address": "福岡市中央区地行浜2-2-2",
@@ -1791,6 +1805,7 @@ GEN_JA = {
     "지하아이돌": "地下アイドル", "일본 아이돌": "日本アイドル", "오시카츠": "推し活", "K-POP": "K-POP",
     "아메무라": "アメ村", "우메다": "梅田", "기타호리에": "北堀江", "신사이바시": "신사이바시",
     "난바": "難波", "오사카": "大阪", "고베": "神戸", "도쿄": "東京", "도쿄권": "東京圏",
+    "덴노지·아베노": "天王寺・阿倍野",
     "요코하마": "横浜", "나고야": "名古屋", "후쿠오카": "福岡", "오사카·도쿄": "大阪・東京",
     "우메다·신주쿠": "梅田・新宿", "교토": "京都", "사이타마": "埼玉", "지바": "千葉",
     "삿포로": "札幌", "가와사키": "川崎", "아이치": "愛知", "센다이": "仙台", "시즈오카": "静岡",
@@ -9863,7 +9878,7 @@ JSONLD_IMAGE_URL = SITE_BASE_URL + "assets/og-image.png"
 # 이벤트 regionKo → 도도부현(한국어). 데이터에 도도부현 칸이 없어 확인되는 사실 범위에서만 적는다.
 _JSONLD_PREF_BY_REGION_KO = {
     "오사카": "오사카부", "아메무라": "오사카부", "우메다": "오사카부", "신사이바시": "오사카부",
-    "기타호리에": "오사카부", "난바": "오사카부",
+    "기타호리에": "오사카부", "난바": "오사카부", "덴노지·아베노": "오사카부",
     "도쿄": "도쿄도", "치바": "치바현", "후쿠오카": "후쿠오카현", "삿포로": "홋카이도",
     "나고야": "아이치현", "요코하마": "가나가와현", "고베": "효고현", "교토": "교토부",
     "사이타마": "사이타마현",
@@ -10438,6 +10453,7 @@ _PLANNER_REGION_JA = {
     "오사카": "大阪", "고베": "神戸", "도쿄·요코하마": "東京・横浜", "전국": "全国",
     "서울": "ソウル", "부산": "釜山", "우메다": "梅田", "아메무라": "アメ村",
     "기타호리에": "北堀江", "신사이바시": "心斎橋", "난바": "難波", "도쿄": "東京",
+    "덴노지·아베노": "天王寺・阿倍野",
     "요코하마": "横浜", "나고야": "名古屋", "후쿠오카": "福岡", "도쿄권": "東京圏",
     "오사카·도쿄": "大阪・東京", "우메다·신주쿠": "梅田・新宿", "교토": "京都",
     "사이타마": "埼玉", "치바": "千葉", "삿포로": "札幌", "가와사키": "川崎",
@@ -11042,6 +11058,20 @@ def promo_excluded_team_keys(teams_doc) -> set:
     return keys
 
 
+# 2027-01-02 — 팝업스토어(굿즈 판매·럭키찬스 등)는 '공연'이 아니다 → 주목 공연 TOP 10 대상에서 뺀다.
+#   같은 아티스트의 실제 공연과 한 카드로 묶이면서 대표 날짜·회장이 팝업으로 바뀌는 것을 막는다
+#   (예: Stray Kids WINTER POPUP STORE 2027 → Stray Kids 월드투어 카드).
+_TOP10_POPUP_STORE_RE = re.compile(r"(pop[\s\-]?up|팝업|ポップアップ)", re.I)
+
+
+def is_popup_store_event(ev: dict) -> bool:
+    """팝업스토어 이벤트인가 — 제목에 POPUP·POP-UP·팝업·ポップアップ. 주목 공연 TOP 10 에서 뺀다."""
+    if not isinstance(ev, dict):
+        return False
+    text = " ".join(str(ev.get(k) or "") for k in ("tour", "tourKo", "tourJa", "title", "titleKo", "titleJa"))
+    return bool(_TOP10_POPUP_STORE_RE.search(text))
+
+
 def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
                     limit: int = 10, now: datetime.datetime = None, exclude_keys=None) -> dict:
     """🔥 주목 공연 TOP 10 — planner 레코드(KO/JA 분리된 공개 정보)에서 공개 규칙으로 자동 선정.
@@ -11056,6 +11086,8 @@ def build_top10_doc(events: list, today: datetime.date, festival_ids=None,
     for ev in events or []:
         if not isinstance(ev, dict) or ev.get("region") == "korea":
             continue
+        if is_popup_store_event(ev):
+            continue                          # 팝업스토어는 공연이 아니다 — 주목 공연 TOP 10 제외
         start = str(ev.get("start") or "")
         end = str(ev.get("end") or start)
         if not start:
