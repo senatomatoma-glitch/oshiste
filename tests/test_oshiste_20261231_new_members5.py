@@ -84,9 +84,10 @@ EXPECT_RANK = {
     # 2027-01-02 Charlotte(5명)·Love U(2명)·うさぎみく(1명, 4,730위) 랭킹 편입으로 그 아래 순위가 밀렸다.
     "okashi_re_airi": (2233, 4188, 8409),
     "pome_icenuts": (2996, 2708, 1918),
-    "dr_boku": (6702, 317, 7097),
-    "eru_icenuts": (6763, 295, 104),
-    "nene_icenuts": (7143, 160, 72),
+    # 2027-01-03 P0·P1 오연결 정정: Pixy 공용 X(@PIXY_offcl_JP · 1,849) 멤버 레코드 삭제로 그 아래 순위 전원 −1.
+    "dr_boku": (6701, 317, 7097),
+    "eru_icenuts": (6762, 295, 104),
+    "nene_icenuts": (7142, 160, 72),
 }
 EXPECT_X_SUM = {"あいすなっつ": 53269, "オカシリゾート": 19615, "Dr.CUTTER": 4019}
 KIDS = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")

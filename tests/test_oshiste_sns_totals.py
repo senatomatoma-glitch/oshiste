@@ -522,8 +522,8 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 18)
         self.assertEqual(doc["counts"]["badges"], {
             "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
-            "X": 262, "X+IG": 49, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 320, "X+YT+IG": 172, "X+YT+IG+TT": 474, "X+YT+TT": 199})  # 2027-01-03 숨은 대어 배치 19팀 편입(X+YT+IG+TT 3 · X+YT+TT 3 · X+YT+IG 2 · X+YT 5 · X+IG 2 · X 4)
+            "X": 261, "X+IG": 49, "X+IG+TT": 50, "X+TT": 51,
+            "X+YT": 320, "X+YT+IG": 172, "X+YT+IG+TT": 474, "X+YT+TT": 199})  # 2027-01-03 숨은 대어 배치 19팀 편입 후 P0·P1 Pixy 공용 X 제거(X 262→261)
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -574,16 +574,16 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(cutie["total"], cutie["x"] + cutie["instagram"] + cutie["tiktok"])
         self.assertEqual(cutie["badge"], "X+IG+TT")
         # 정제로 빠진 대표 팀들 — 숫자가 들어가지 않고 미수집(null)
-        for key, field in (("orochi", "instagram"), ("pixy", "youtube"), ("pixy", "instagram"),
-                           ("pixy", "tiktok"), ("undo", "youtube"), ("undo", "instagram"),
+        # 2027-01-03 P0·P1: Pixy 공용 X(@PIXY_offcl_JP) 멤버 레코드 삭제 → X 랭킹 이탈(followers teams 1,577→1,576)로 SNS 합계에서도 제외.
+        self.assertNotIn("pixy", self.by_key)
+        for key, field in (("orochi", "instagram"), ("undo", "youtube"), ("undo", "instagram"),
                            ("milkydoll", "instagram")):
             self.assertIsNone(self.by_key[key][field], (key, field))
         self.assertIsInstance(self.by_key["orochi"]["youtube"], int)  # YT 는 정상 채널(OROCHiSM)
         self.assertGreater(self.by_key["orochi"]["youtube"], 0)
-        self.assertEqual(self.by_key["pixy"]["badge"], "X")
         self.assertEqual(self.by_key["undo"]["badge"], "X")
         # TikTok 정제: 영상 URL 3건 · 공용 URL 10그룹 · メリーミューズ(JOYSOUND) · K-POP Pixy
-        for name in ("メリーミューズ", "HyperMelty", "idy", "Lily wonder", "Pixy",
+        for name in ("メリーミューズ", "HyperMelty", "idy", "Lily wonder",
                      "Atelier Palette", "Morpho", "Hi-Fi GIRLs PROJECT osaka Morpho",
                      "Poifull", "Hi-Fi GIRLs PROJECT osaka Poifull", "LEIWAN",
                      "サークルライチ塾生", "サークルライチ塾生三期", "LuvHz",
@@ -806,13 +806,15 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(ic.get("status_not_found"), 10)
         self.assertEqual(ic.get("status_private"), 2)
         self.assertEqual(ic.get("non_account_handle"), 1)
-        for reason in ("mismatch_other_account", "corporate_shared_account", "kpop_mismatch",
+        for reason in ("mismatch_other_account", "corporate_shared_account",
                        "brand_account_mismatch", "personal_account_mismatch"):
             self.assertEqual(ic.get(reason), 1, reason)
+        # Pixy(K-POP PIXY @pixy_official_ 오매칭)는 공용 X 제거로 X 랭킹 밖 → not_in_ranking 으로 이동(kpop_mismatch 0)
+        self.assertIsNone(ic.get("kpop_mismatch"))
         # 공용 Instagram 핸들 8그룹(랭킹 안 10팀) 제외 — 2026-12-30 유키 QA #117937 B3
         self.assertEqual(ic.get("shared_instagram_handle"), 11)  # 2027-01-02 Charlotte 랭킹 편입으로 10→11
         self.assertEqual(len(ig["shared_handle_groups"]), 8)
-        self.assertEqual(ic.get("not_in_ranking"), 130)  # 2027-01-03 숨은 대어 배치(IG 실측 7팀) 랭킹 편입으로 137→130
+        self.assertEqual(ic.get("not_in_ranking"), 131)  # 2027-01-03 숨은 대어 배치(IG 실측 7팀) 랭킹 편입 137→130 · P0·P1 Pixy 랭킹 이탈로 130→131
         self.assertEqual(len(ig.get("solo_recovered") or []), 8)
         # TikTok 정제 내역 (831 스냅샷 + 배치2 신규 64 + 오기 수정 13 = 895항목)
         tc = tt["excluded_counts"]

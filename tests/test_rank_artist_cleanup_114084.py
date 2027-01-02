@@ -36,7 +36,9 @@ NORM = idol._norm_name
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 ARTIST3 = {
-    "朝練ガールズ": {"members": 3, "handles": {"ufk_yeshappy", "ikuro9", "yamaga_jr_gong"}, "old_rank": 548},
+    # 2027-01-03 P0 오연결 정정: 朝練ガールズ さやか 의 xUrl @UFK_YesHappy 는 イエスハッピー！ 공식 X(8,439) → 제거.
+    #   그래서 朝練ガールズ memberProfiles 3명 중 X 핸들은 2명(イクロー @ikuro9 · ガーヤマちゃん @yamaga_jr_gong).
+    "朝練ガールズ": {"members": 3, "handles": {"ikuro9", "yamaga_jr_gong"}, "old_rank": 548},
     "すごいバンド名にしたかった。": {"members": 5,
                              "handles": {"bavorock0223", "sugoigasuto", "kousukeusemusic", "boasenpai", "buchi_sugoi_usa"},
                              "old_rank": 584},
@@ -87,8 +89,8 @@ class ArtistRankCleanupTests(unittest.TestCase):
             for m in mps:
                 self.assertIs(m.get("excludeFromRanking"), True, (n, m.get("name")))
             self.assertIn("#114084", p.get("evidence", ""), n)
-            # memberProfiles 핸들이 실제 랭킹에서 뺀 9명과 같다
-            got = {followers.norm_handle(m.get("xUrl")) for m in mps}
+            # memberProfiles 핸들이 실제 랭킹에서 뺀 명단과 같다(X 링크가 제거된 멤버의 빈 값은 제외 · 2027-01-03 P0: 朝練ガールズ さやか)
+            got = {followers.norm_handle(m.get("xUrl")) for m in mps} - {""}
             self.assertEqual(got, spec["handles"], n)
 
     def test_sync_overrides_artist(self):
@@ -198,7 +200,8 @@ class ArtistRankCleanupTests(unittest.TestCase):
         self.assertFalse(followers.is_kpop_or_excluded_team({"name": "NORMAL IDOL"}))
 
     def test_rebuild_guard_drops_the_nine_members(self):
-        # 실제 프로필 + 9명 가짜 결과 → build_document 재빌드에서도 9명이 전부 kpop_guard 로 빠진다
+        # 실제 프로필 + 8명 가짜 결과 → build_document 재빌드에서도 8명이 전부 kpop_guard 로 빠진다
+        # (2027-01-03 P0: 朝練ガールズ さやか @UFK_YesHappy 오연결 제거로 9명→8명)
         results = [{"handle": h, "followers": 5000, "checkedAt": "2026-12-29T23:00:00+09:00"}
                    for h in sorted(ALL_HANDLES)]
         now = datetime.datetime(2026, 12, 29, 23, 30, tzinfo=JST)
@@ -206,7 +209,7 @@ class ArtistRankCleanupTests(unittest.TestCase):
         self.assertEqual(doc["members"], [])
         self.assertEqual(doc["teams"], [])
         self.assertEqual(stats["matched"], 0)
-        self.assertEqual(stats["excluded"].get("kpop_guard"), 9)
+        self.assertEqual(stats["excluded"].get("kpop_guard"), 8)
 
     # ------------------------------------------------------------ 6) ranking 정적 페이지
     def test_ranking_page_has_no_dead_listing_and_uses_json(self):

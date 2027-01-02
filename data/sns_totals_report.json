@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-03T00:52:12+09:00",
+ "generatedAt": "2027-01-03T01:41:06+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -3964,7 +3964,7 @@
   "measured": {
    "by": "oshiste_sns_measure",
    "teams": 1083,
-   "checkedAt": "2027-01-02T19:48:16+09:00"
+   "checkedAt": "2027-01-03T01:45:00+09:00"
   }
  },
  "instagram": {
@@ -3979,12 +3979,11 @@
   "valid_teams": 753,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 130,
+   "not_in_ranking": 131,
    "status_failed": 26,
    "kpop_guard": 21,
    "personal_account_mismatch": 1,
    "mismatch_other_account": 1,
-   "kpop_mismatch": 1,
    "brand_account_mismatch": 1,
    "status_private": 2,
    "non_account_handle": 1,
@@ -4359,8 +4358,8 @@
    },
    {
     "team": "Pixy",
-    "reason": "kpop_mismatch",
-    "detail": "@pixy_official_ (11.4만) — 한국 K-POP PIXY 공식 IG(웹 확인) | @pixy_official_ followers=114340"
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @pixy_official_)"
    },
    {
     "team": "Pulse Beat",
@@ -6464,7 +6463,7 @@
    ]
   },
   "pending_targets": {
-   "target_rows": 1077,
+   "target_rows": 1076,
    "collected_rows": 978,
    "not_yet_collected": 102,
    "in_ranking": [
@@ -6584,8 +6583,8 @@
   }
  },
  "result_counts": {
-  "teams": 1639,
-  "x": 1577,
+  "teams": 1638,
+  "x": 1576,
   "youtube": 1222,
   "instagram": 753,
   "tiktok": 792,
@@ -6593,7 +6592,7 @@
   "soloRecovered": 62,
   "badges": {
    "TT": 5,
-   "X": 262,
+   "X": 261,
    "X+IG": 49,
    "X+IG+TT": 50,
    "X+TT": 51,
@@ -6608,9 +6607,9 @@
   },
   "uncollectedTeams": {
    "x": 62,
-   "youtube": 417,
-   "instagram": 886,
-   "tiktok": 847
+   "youtube": 416,
+   "instagram": 885,
+   "tiktok": 846
   }
  }
 }

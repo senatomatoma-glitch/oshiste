@@ -133,7 +133,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  (프로필이 artist·제외 플래그라 결과 파일의 excludeFromRanking=false 보다 팀·멤버 가드가 먼저 작동).
         self.assertEqual(doc["coverage"]["excluded"], {
             "exclude_from_ranking": 41, "no_handle": 573, "not_found": 104, "suspended": 8, "protected": 61,
-            "kpop_guard": 36})  # 2026-12-30 QA: Buzzer01&. 4명 artist 제외 추가(1→5) · 2026-12-31 미성년·주니어 보호 팀·멤버 30명 제외(+30)
+            "kpop_guard": 36, "no_profile_x": 1})  # 2026-12-30 QA: Buzzer01&. 4명 artist 제외 추가(1→5) · 2026-12-31 미성년·주니어 보호 팀·멤버 30명 제외(+30) · 2027-01-03 P0·P1 Pixy 공용 X(팀 공식 계정) 멤버 레코드 제거 → no_profile_x 1
         self.assertIsNone(doc["coverage"]["excluded"].get("zero_or_invalid"))  # 공개 0명 0
         # (2026-12-29 라운드6 커밋2 ≠ME 菅波 美玲 제거로 6,522→6,521 — uniqueMembers 6,462→6,461)
         # (2026-12-29 라운드7 島村嬉唄 · エンジェルリリア 제거로 6,521→6,519 — uniqueMembers 6,461→6,459)
@@ -410,7 +410,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertNotIn("菫川みお", {m["name"] for m in self.members})
         self.assertGreaterEqual(self.doc["coverage"]["excluded"].get("protected", 0), 0)  # 비공개 61명 상태값 보존(2026-12-30 유키 #114119 전수 재조회 7,891행 기준)
         self.assertGreaterEqual(self.doc["coverage"]["excluded"].get("not_found", 0), 0)   # 미존재 104명(같은 재조회 — 실패 112 = not_found 104 + suspended 8)
-        self.assertIsNone(self.doc["coverage"]["excluded"].get("no_profile_x"))
+        # 2027-01-03 P0·P1: Pixy 공용 X(@PIXY_offcl_JP · 팀 공식) 멤버 레코드 삭제 → 프로필에 개인 X 가 없어 랭킹에서 제외(no_profile_x 1)
+        self.assertEqual(self.doc["coverage"]["excluded"].get("no_profile_x"), 1)
 
     def test_public_safety_clean(self):
         # rank·followers 같은 숫자 필드는 평가 대상에서 빼고(702·802 처럼 호실 번호 패턴과 겹치므로),

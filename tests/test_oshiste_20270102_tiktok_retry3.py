@@ -66,9 +66,10 @@ class TikTokRetry3Tests(unittest.TestCase):
 
     def test_counts_and_report(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7330, 7330, 3075, 3197))  # 2027-01-03 숨은 대어 배치 19명(+19 · IG+7 · TT+5)
-        self.assertEqual(c["badges"], {"X": 3596, "X+IG": 537, "X+IG+TT": 2538, "X+TT": 659})
-        self.assertEqual(c["uncollected"], {"instagram": 4255, "tiktok": 4133})
+        # 2027-01-03 숨은 대어 배치 19명(+19 · IG+7 · TT+5) → 같은 날 P0·P1 오연결 정정: Pixy 공용 X 레코드 −1 · 팀 공식 IG 2명 제거(IG−2)
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7329, 7329, 3073, 3197))
+        self.assertEqual(c["badges"], {"X": 3597, "X+IG": 535, "X+IG+TT": 2538, "X+TT": 659})
+        self.assertEqual(c["uncollected"], {"instagram": 4256, "tiktok": 4132})
         self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3197)
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
@@ -106,7 +107,8 @@ class TikTokRetry3Tests(unittest.TestCase):
         tc = sum(1 for t in self.teams["teams"] for m in (t.get("memberProfiles") or []) if m.get("tiktokUrl"))
         # 2027-01-02 Phase 2(member_sns_url_sync) 가 idol_member_sns 실측(TT>0)의 빈 칸 tiktokUrl 을 채워
         # 프로필 마스터는 3128 → 3456 로 늘었다. 빈 칸만 채우므로 줄지는 않는다(하한만 둔다).
-        self.assertGreaterEqual(pc, 3456)
+        # 2027-01-03 P0·P1 오연결 정정으로 팀 공식 TT·동료 TT 21건 제거(乃木坂46 18 · ELEVYZ 2 · 碧原りりか 1) → 3445.
+        self.assertGreaterEqual(pc, 3445)
         self.assertGreaterEqual(tc, 3128)
 
     def test_no_forbidden_sources(self):

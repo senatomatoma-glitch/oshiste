@@ -138,7 +138,8 @@ class IG66MergeTests(unittest.TestCase):
 
     def test_no_overwrite_of_live_ig(self):
         # 이번 배치의 URL 은 모두 무접미사/접미사 정규화 후 중복 0 — 공유 IG 핸들 17명 구성은 그대로
-        self.assertEqual(len(self.ms["excluded"]["shared_instagram_url"]), 17)
+        # 2027-01-03 P0·P1 오연결 정정: 팀 공식 IG 가 멤버 IG 로 계상된 AIWO 結城めいか(aiwo.official)·MAGICAL SPEC AIKA(magical_spec) 2명 추가 → 17→19
+        self.assertEqual(len(self.ms["excluded"]["shared_instagram_url"]), 19)
         self.assertNotIn("ig_ratio_outlier", self.ms["excluded"])
 
     def test_minor_audit_not_locked(self):
