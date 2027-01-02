@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T06:49:35+09:00",
+ "generatedAt": "2027-01-02T09:07:54+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -171662,6 +171662,230 @@
    ],
    "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-ebaaabce26",
    "status": "partial"
+  },
+  "loveu": {
+   "name": "Love U",
+   "teamKey": "loveu",
+   "slug": "loveu",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-02T09:05:27+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "LoveU",
+    "resultCount": 0,
+    "queries": [
+     "Love U",
+     "LoveU"
+    ]
+   },
+   "bioJa": "Love Uは大阪府を中心に活動するかわいい・王道系のアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-fff3f76253",
+   "base": "大阪",
+   "baseKo": "오사카",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-fff3f76253",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-fff3f76253",
+   "status": "partial"
+  },
+  "lovlis": {
+   "name": "Lovlis",
+   "teamKey": "lovlis",
+   "slug": "lovlis",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-02T09:05:40+09:00",
+   "bioJa": "Lovlisは東京都を拠点に活動するアイドルグループ。現在5人で活動中。",
+   "bioJaSource": "https://idolwatch.jp/group/94651",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 5,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-da46bc3867",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "matched",
+     "artistId": 1175661
+    },
+    "litlink": {
+     "status": "matched",
+     "url": "https://lit.link/lovlis_official"
+    }
+   },
+   "links": {
+    "x": "https://x.com/Lovlis_v",
+    "link": "https://lit.link/lovlis_official",
+    "youtube": "https://www.youtube.com/@Lovlis_v",
+    "instagram": "https://www.instagram.com/lovlis_official/",
+    "tiktok": "https://www.tiktok.com/@lovlis_official",
+    "official": "https://www.spg-live.online/"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/Lovlis_v",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    },
+    "link": {
+     "url": "https://lit.link/lovlis_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/@Lovlis_v",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/lovlis_official/",
+     "ok": true,
+     "status": 302,
+     "location": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Flovlis_official%2F&is_from_rle",
+     "robots": "disallowed",
+     "note": "instagram_login_wall",
+     "verified": true
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@lovlis_official",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    },
+    "official": {
+     "url": "https://www.spg-live.online/",
+     "ok": true,
+     "status": 200,
+     "ctype": "text/html",
+     "verified": true
+    }
+   },
+   "photo": "images/lovlis.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/12/profile_Lovlis_v.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "らう",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/rau_chuchu",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/157129",
+     "photo": "images/lovlis-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_rau_chuchu.webp",
+     "xUrlCheck": 403,
+     "nameKo": "라우"
+    },
+    {
+     "name": "ほたちん",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/hotapoco",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/157132",
+     "photo": "images/lovlis-m2.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_hotapoco.webp",
+     "xUrlCheck": 403,
+     "nameKo": "호타친"
+    },
+    {
+     "name": "きりねね",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/krsm_nn_love",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/157135",
+     "photo": "images/lovlis-m3.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_krsm_nn_love.webp",
+     "xUrlCheck": 403,
+     "nameKo": "키리네네"
+    },
+    {
+     "name": "ゆうかわ",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/yuukawa_lovlis",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/157138",
+     "photo": "images/lovlis-m4.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_yuukawa_lovlis.webp",
+     "xUrlCheck": 403,
+     "nameKo": "유우카와"
+    },
+    {
+     "name": "いのり",
+     "role": null,
+     "color": null,
+     "xUrl": "https://x.com/inorichan_poco",
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/157141",
+     "photo": "images/lovlis-m5.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/10/profile_inorichan_poco.webp",
+     "xUrlCheck": 403,
+     "nameKo": "이노리"
+    }
+   ],
+   "memberNames": [
+    "らう",
+    "ほたちん",
+    "きりねね",
+    "ゆうかわ",
+    "いのり"
+   ],
+   "membersKo": [
+    "라우",
+    "호타친",
+    "키리네네",
+    "유우카와",
+    "이노리"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "contacts.csv",
+    "idolwatch.jp",
+    "idolgenba.com",
+    "tunecore.jp",
+    "lit.link",
+    "official_site"
+   ],
+   "evidence": "idolwatch 프로필 https://idolwatch.jp/group/94651 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-da46bc3867 · TuneCore Japan https://www.tunecore.co.jp/artists?id=1175661 · lit.link https://lit.link/lovlis_official · 공식 사이트 https://www.spg-live.online/",
+   "status": "ok"
   }
  }
 }
