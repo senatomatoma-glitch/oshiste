@@ -3,27 +3,27 @@
  "schema": 1,
  "today": "2027-01-02",
  "inputs": {
-  "profilesSha256": "1f769a37ca8c7ebd9a999256eb05e0a2f2718b25893df23347d4de3f18c75da6",
+  "profilesSha256": "a0e224064da122c9bdb6007699c059dc358b63b2008fe140da728fcd9a87e1a6",
   "membersSha256": "631f14c8d21bc465b5fb17d77834f94490bc5e1e36b9c133070edae742374ef5",
-  "totalsSha256": "f8a71e2409773b175f1d890697d33eb7ffd27233ae6cbd818d3d0546bca650e9"
+  "totalsSha256": "b4e9f992ceefdfb0baa70dfe26bca23a7ef5189978b2e2e5588a09516336158c"
  },
  "csvFile": "missing_solo_sns.csv",
  "counts": {
-  "soloProfiles": 288,
-  "soloWithoutXRanking": 111,
+  "soloProfiles": 293,
+  "soloWithoutXRanking": 116,
   "recovered": 62,
-  "remaining": 49,
-  "needsMeasurement": 30,
+  "remaining": 54,
+  "needsMeasurement": 31,
   "guarded": 15,
   "excludedByQualityGuard": 1,
-  "noLinks": 3,
+  "noLinks": 7,
   "alarms": 0,
   "nonSoloOkOutsideRanking": 420,
   "byPlatformTargets": {
    "youtube": 0,
    "tiktok": 0,
-   "instagram": 5,
-   "x": 30
+   "instagram": 6,
+   "x": 31
   }
  },
  "alarms": {
@@ -41,6 +41,10 @@
    {
     "name": "いちか(ピュアフル撮影会)",
     "url": "https://www.instagram.com/0801_ichik/"
+   },
+   {
+    "name": "三好音色",
+    "url": "https://www.instagram.com/miyoshi_nene/"
    },
    {
     "name": "土萌まりな",
@@ -63,6 +67,10 @@
    {
     "name": "いちか(ピュアフル撮影会)",
     "url": "https://x.com/_801_ichika"
+   },
+   {
+    "name": "三好音色",
+    "url": "https://x.com/XyfksX"
    },
    {
     "name": "土萌まりな",
@@ -200,6 +208,10 @@
  ],
  "noLinksNames": [
   "あなたを追っていたら知らない場所に来た",
+  "平嶋夏海",
+  "根岸愛",
+  "桜田彩羽(生牡蠣いもこ)",
+  "瀬良美夢",
   "花園ひまり",
   "苺ねむ"
  ],
@@ -210,6 +222,7 @@
   "とわにゃ",
   "ゆらゆらら",
   "七瀬美澪",
+  "三好音色",
   "中島桃花",
   "佐々木まゆ",
   "佐藤いずみ",
@@ -273,6 +286,25 @@
    },
    "category": "underground",
    "base": ""
+  },
+  {
+   "name": "三好音色",
+   "teamKey": "三好音色",
+   "status": "needs_measurement",
+   "reason": "",
+   "links": {
+    "x": "https://x.com/XyfksX",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/miyoshi_nene/",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
   },
   {
    "name": "土萌まりな",
@@ -1128,6 +1160,82 @@
    },
    "category": "underground",
    "base": ""
+  },
+  {
+   "name": "平嶋夏海",
+   "teamKey": "平嶋夏海",
+   "status": "no_links",
+   "reason": "",
+   "links": {
+    "x": "",
+    "youtube": "",
+    "instagram": "",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
+  },
+  {
+   "name": "根岸愛",
+   "teamKey": "根岸愛",
+   "status": "no_links",
+   "reason": "",
+   "links": {
+    "x": "",
+    "youtube": "",
+    "instagram": "",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
+  },
+  {
+   "name": "桜田彩羽(生牡蠣いもこ)",
+   "teamKey": "桜田彩羽生牡蠣いもこ",
+   "status": "no_links",
+   "reason": "",
+   "links": {
+    "x": "",
+    "youtube": "",
+    "instagram": "",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
+  },
+  {
+   "name": "瀬良美夢",
+   "teamKey": "瀬良美夢",
+   "status": "no_links",
+   "reason": "",
+   "links": {
+    "x": "",
+    "youtube": "",
+    "instagram": "",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
   },
   {
    "name": "花園ひまり",

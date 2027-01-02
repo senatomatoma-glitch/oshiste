@@ -32,7 +32,8 @@ ALIAS = {"矢井田美晴": "alpha⁂Lux"}
 # 2027-01-01 16시 포털 재수집(idolgenba 1072건)으로 새로 들어온 오사카 빈 팀 3(프로필 미확인 — 후속 배치 대상 · 보호/보류 유지).
 HOLDS = ("Me:voyage", "みう", "みちゆ", "りのん", "カナちゃん🍑")
 # 2027-01-02 오전 자동싱크로 새로 들어온 오사카 빈 팀 4곳(프로필 미확인 — 보류 유지, 추측 프로필 0).
-NEW_OSAKA_BLANKS_0102 = ("義澄牙", "ちぃたん☆ぼんばーずOSK・∀-Chu☆", "遊幻 -yugen-", "山内瑞葵")
+# 2027-01-02 저녁 빈 팀 배치: 義澄牙(→義澄牙-GIZGA-) · 遊幻 -yugen-(→遊幻) · 山内瑞葵(→AKB48) 별칭 해소 → 보류 유지 1팀만 남긴다.
+NEW_OSAKA_BLANKS_0102 = ("ちぃたん☆ぼんばーずOSK・∀-Chu☆",)
 # 2027-01-01 후속: 七瀬美澪(SAKURA entertainment 공식 프로필·X) · 花園ひまり(lit.link 허브) 최소 프로필 신설 → 보류에서 제외.
 REGION_FILES = (
     "idol_events_auto.json", "idol_portal_events.json", "idol_events.json", "idol_events_user.json",

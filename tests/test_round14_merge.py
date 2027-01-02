@@ -333,7 +333,8 @@ class Round14NewProfileTests(unittest.TestCase):
         # 2026-12-30 라운드20 스캔에서 COX2 · FIRE ON FIRE 는 공식 X 확인으로 high 승격 → 프로필 신설(라운드20).
         # 2026-12-31 라운드26 스캔에서 真田林佳(志之田佳林) · 柊木あずみ · 江織杏 는 비아이돌 high 승격 → artist 전환(이 목록에서 제외).
         # 2027-01-01 후속: 花園ひまり는 공식 링크 허브(lit.link/nkgc_himari) 확인으로 최소 프로필 신설 → 제외.
-        for n in ("えなみる！", "じゅみか"):
+        # 2027-01-02 저녁 빈 팀 배치: えなみる！ 는 Eventernote·TicketDive 아티스트 등록 확인으로 최소 프로필 신설 → 제외.
+        for n in ("じゅみか",):
             self.assertIsNone(self.pby.get(NORM(n)), n)
         self.assertIsNotNone(self.pby.get(NORM("花園ひまり")))
 
