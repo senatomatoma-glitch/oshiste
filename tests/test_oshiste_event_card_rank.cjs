@@ -379,7 +379,8 @@ test('팔로워가 확인되지 않은 멤버는 배지를 숨긴다 (FES☆TIVE
 });
 
 test('랭킹에 없는 팀은 팀 랭킹 배지·멤버 배지 없이 멤버 그리드만 보인다', async () => {
-  const name = '狂鳴-ｷｮｳﾒｲ';
+  // 2027-01-02 유키 X 병합으로 狂鳴-ｷｮｳﾒｲ 가 랭킹에 들어가 랭킹 밖 4인 팀 Lyrical Pop Paradox 로 검증한다.
+  const name = 'Straight Angeli';
   const team = lookup(name);
   assert.ok(team && team.memberProfiles.length === 4, 'fixture ' + name);
   const { api, body } = loadApi('ko');

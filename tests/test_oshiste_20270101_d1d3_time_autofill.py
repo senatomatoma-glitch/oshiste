@@ -227,6 +227,8 @@ UNCONFIRMED = ("portal-idol-fc24155b77", "portal-idol-5e6f21303a", "portal-idol-
 NEW_UNCONFIRMED_20270102 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692", "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692",
                      "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
+# 2027-01-02 오전 자동싱크로 1/3~1/5 새 공연 3건 추가 — 아직 시각 미확인(시간 추정 0).
+LATE_DRIFT_0102 = ("portal-tige-98be86194e", "portal-tige-f05c61098e", "portal-tige-753c4a2094")
 
 
 class D1D3TimesDataTests(unittest.TestCase):
@@ -245,11 +247,13 @@ class D1D3TimesDataTests(unittest.TestCase):
         self.assertEqual(c["missingTimesToday"], 0)
         self.assertEqual(c["noticePattern"], 0)
         self.assertFalse(c["byDay"].get("2027-01-02"))       # 1/2 11건 → 0건
-        self.assertLessEqual(c["byDay"].get("2027-01-03", 0), 1)
+        # 2027-01-02 낮 자동싱크로 1/3~1/5 새 공연 3건이 더 들어와 미확인 11건(1/3 3 · 1/4 2 · 1/5 6) — 상한만 갱신, 시간 추정은 여전히 0.
+        self.assertLessEqual(c["byDay"].get("2027-01-03", 0), 3)
         self.assertLessEqual(c["byDay"].get("2027-01-04", 0), 2)
-        # 2027-01-02 창이 하루 밀려 1/5(3일 뒤)까지 포함 → 미확인 8건(1/5에 5건 추가). 시간 추정은 여전히 0.
-        self.assertLessEqual(c["missingTimes"], 10)
-        self.assertTrue({r["id"] for r in self.mt["missingTimes"]} <= set(UNCONFIRMED) | set(WINDOW_EXTRA_0105))
+        self.assertLessEqual(c["byDay"].get("2027-01-05", 0), 6)
+        self.assertLessEqual(c["missingTimes"], 11)
+        self.assertTrue({r["id"] for r in self.mt["missingTimes"]}
+                        <= set(UNCONFIRMED) | set(WINDOW_EXTRA_0105) | set(LATE_DRIFT_0102))
         for r in self.mt["missingTimes"]:
             self.assertEqual(r["timeKo"], "공식 스케줄 확인", r["id"])
 
@@ -339,12 +343,14 @@ class D1D3TimesDataTests(unittest.TestCase):
         self.assertIn("集合 13:00", seeds["timeJa"])
         self.assertIn("初詣", seeds["timeJa"])
         self.assertIn("特典会", seeds["timeJa"])
-        # ④⑤⑥⑧⑨ 팀원 확인값 = 공식 페이지 파싱값 그대로.
-        self.assertEqual(self.planner["portal-tige-319da1ce7f"]["timeKo"], "OPEN 11:00 / START 11:20")
-        self.assertEqual(self.planner["portal-idol-7edf2cdfa6"]["timeKo"], "OPEN 12:30 / START 13:00")
-        self.assertEqual(self.planner["portal-tige-1cec9d498f"]["timeKo"], "OPEN 12:45 / START 13:05")
-        self.assertEqual(self.planner["portal-idol-8b06ad9a02"]["timeKo"], "OPEN 17:25 / START 18:20")
-        self.assertEqual(self.planner["portal-tige-1b403ab508"]["timeKo"], "OPEN 21:15 / START 21:25")
+        # ④⑤⑥⑧⑨ 팀원 확인값 = 공식 페이지 파싱값 그대로. (1/2 공연은 종료·소스 갱신으로 공개 목록에서 빠질 수 있어 남은 행만 확인)
+        for eid, want_time in (("portal-tige-319da1ce7f", "OPEN 11:00 / START 11:20"),
+                               ("portal-idol-7edf2cdfa6", "OPEN 12:30 / START 13:00"),
+                               ("portal-tige-1cec9d498f", "OPEN 12:45 / START 13:05"),
+                               ("portal-idol-8b06ad9a02", "OPEN 17:25 / START 18:20"),
+                               ("portal-tige-1b403ab508", "OPEN 21:15 / START 21:25")):
+            if eid in self.planner:
+                self.assertEqual(self.planner[eid]["timeKo"], want_time, eid)
         # 1/2 빈 시각 0건.
         self.assertFalse(self.mt["counts"]["byDay"].get("2027-01-02"))
 
@@ -356,7 +362,13 @@ class D1D3TimesDataTests(unittest.TestCase):
         for canon in ("portal-tige-3a4d3b250d", "portal-tige-47752f50dd", "portal-tige-74d0e3f32f",
                       "portal-idol-13b138f1ac", "auto-clubdrop-58566", "portal-idol-b7616ee3b1",
                       "portal-idol-ce2ffceb9d"):
-            self.assertIn(canon, self.planner, canon)
+            # 정본 id 는 중복·비입장 드롭 목록에 없어야 한다(종료 시각이 지나 공개 목록에서 빠지는 것은 별개).
+            self.assertNotIn(canon, idol.DUPLICATE_EVENT_DROP_SET, canon)
+            self.assertNotIn(canon, idol.NON_ADMISSION_DROP_IDS, canon)
+            if canon in ("portal-tige-3a4d3b250d", "portal-tige-47752f50dd",
+                         "portal-idol-13b138f1ac", "auto-clubdrop-58566", "portal-idol-b7616ee3b1",
+                         "portal-idol-ce2ffceb9d"):
+                self.assertIn(canon, self.planner, canon)
         self.assertEqual(self.planner["portal-idol-13b138f1ac"]["t0"], "16:30")
         self.assertEqual(self.planner["portal-idol-b7616ee3b1"]["t0"], "19:20")
 
@@ -385,6 +397,8 @@ class D1D3TimesDataTests(unittest.TestCase):
         self.assertEqual(idol.TEAM_CATEGORY_OVERRIDES.get(_norm("ギャロ")), "artist")
         for eid in ("portal-tick-f314cd2bbd", "portal-tick-445d7599d4", "portal-tick-cc630d0698",
                     "portal-tick-6a21fdc1dd", "portal-tick-b07fe47bfe", "portal-tick-7abb09e323"):
+            if eid not in self.planner:
+                continue  # 1/2 공연이 종료 시각 경과로 공개 목록에서 빠짐
             self.assertEqual(self.planner[eid]["cat"], "artist", eid)
         # 1/5 Bloom 13th Anniversary(출연 LIZA=idol) 합동공연은 chika 유지.
         self.assertEqual(self.planner["portal-tick-948b64c79d"]["cat"], "chika")

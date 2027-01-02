@@ -111,29 +111,50 @@ class GeneratedPageTests(unittest.TestCase):
         self.assertTrue(m, "idol-card-index")
         return json.loads(m.group(1).replace("<\\/", "</"))
 
+    def _upcoming_overnight(self):
+        """지금 공개 목록(planner)에 남아 있는 자정 넘김 공연 1건 — 종료된 회차가 빠져도 규칙을 검증한다."""
+        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        gen = datetime.datetime.fromisoformat(planner["generatedAt"])
+        rows = [e for e in planner["events"]
+                if e.get("endAt") and e.get("end") == e.get("start") and e["endAt"][:10] > e["start"]
+                and datetime.datetime.fromisoformat(e["endAt"]) > gen]
+        self.assertTrue(rows, "자정 넘김 공연이 목록에 있어야 한다")
+        return planner, rows[0]
+
     def test_card_index_has_effective_end_column(self):
         idx = self._index()
         self.assertEqual(len(idx["rows"][0]), 14)
-        # 2027-01-01 09:46 싱크: 12/31→1/1 HEROINES(portal-idol-ce2b554019)는 03:30 종료 뒤 드롭, SOMO(f4560e74e9)는 1/1 26:20~27:50 → 1/2 03:50 회차.
+        # 2027-01-02 오전 싱크: 12/31→1/1 HEROINES(03:30)·12/31→1/2 SOMO(03:50) 모두 종료 시각이 지나 목록에서 빠졌다.
         self.assertFalse(any(r[0] == HEROINES["id"] for r in idx["rows"]))
-        row2 = next(r for r in idx["rows"] if r[0] == SOMO["id"])
-        self.assertEqual(row2[13], "2027-01-02T03:50+09:00")
+        self.assertFalse(any(r[0] == SOMO["id"] for r in idx["rows"]))
+        _planner, ev = self._upcoming_overnight()
+        row = next(r for r in idx["rows"] if r[0] == ev["id"])
+        self.assertEqual(row[13], ev["endAt"])
+        self.assertGreater(row[13][:10], row[7])
 
     def test_planner_records_carry_end_at(self):
-        planner = json.loads((ROOT / "data" / "idol_planner_events.json").read_text(encoding="utf-8"))
+        planner, ev = self._upcoming_overnight()
         by_id = {e["id"]: e for e in planner["events"]}
-        self.assertNotIn(HEROINES["id"], by_id)   # 12/31→1/1 03:30 종료 → 1/1 오전 싱크에서 드롭
-        self.assertEqual(by_id[SOMO["id"]]["endAt"], "2027-01-02T03:50+09:00")
+        self.assertNotIn(HEROINES["id"], by_id)   # 12/31→1/1 03:30 종료 → 드롭
+        self.assertNotIn(SOMO["id"], by_id)       # 12/31→1/2 03:50 종료 회차 → 드롭
+        # 남아 있는 모든 공연은 생성 시점보다 endAt 이 뒤다(종료 시각 기준 자동 드롭).
+        gen = datetime.datetime.fromisoformat(planner["generatedAt"])
+        for e in planner["events"]:
+            self.assertTrue(e.get("endAt"), e["id"])
+            self.assertGreater(datetime.datetime.fromisoformat(e["endAt"]), gen, e["id"])
+        self.assertEqual(by_id[ev["id"]]["endAt"], ev["endAt"])
 
     def test_card_html_has_end_at_and_night_chip(self):
         sys.path.insert(0, str(ROOT / "tests"))
         import _oshiste_page  # noqa: E402 - 테스트 전용 헬퍼
+        _planner, ev = self._upcoming_overnight()
         page = _oshiste_page.full_idol_stay_html()
-        block = re.search(r'<article[^>]*data-id="%s"[\s\S]*?</article>' % SOMO["id"], page)
-        self.assertTrue(block, "SOMO 카드")
-        self.assertIn('data-end-at="2027-01-02T03:50+09:00"', block.group(0))
+        block = re.search(r'<article[^>]*data-id="%s"[\s\S]*?</article>' % re.escape(ev["id"]), page)
+        self.assertTrue(block, "자정 넘김 공연 카드 %s" % ev["id"])
+        self.assertIn('data-end-at="%s"' % ev["endAt"], block.group(0))
         self.assertIn('class="night-chip"', block.group(0))
-        self.assertIn("🌙 1/2 03:50 종료", block.group(0))
+        dt = datetime.datetime.fromisoformat(ev["endAt"])
+        self.assertIn("🌙 %d/%d %02d:%02d 종료" % (dt.month, dt.day, dt.hour, dt.minute), block.group(0))
 
 
 if __name__ == "__main__":

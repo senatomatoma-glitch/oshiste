@@ -407,11 +407,11 @@ class Round17CoverageTests(unittest.TestCase):
             self.assertTrue(self.tby[NORM(alias)].get("aliasOf"), alias)
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 7211)
-        self.assertEqual(self.mf["counts"]["teams"], 1534)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
-                                                 "teamsMajor": 59, "teamsUnderground": 1475})
+        self.assertEqual(self.mf["counts"]["members"], 7303)
+        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
+                                                 "teamsMajor": 59, "teamsUnderground": 1496})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

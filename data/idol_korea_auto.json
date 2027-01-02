@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "🇰🇷 한국 K-POP 공연 자동 수집",
- "generatedAt": "2027-01-01T09:46:30+09:00",
+ "generatedAt": "2027-01-02T10:26:07+09:00",
  "note": "Ticketlink·NOL(인터파크)·NOL World·KSPO 올림픽공원·INSPIRE Arena 공식 공개 엔드포인트에서 24시간마다 수집. 손 큐레이션 정본(data/idol_korea_events.json)과 별도 파일이며 병합 시 티켓 ID·팀 별칭·날짜·회장으로 중복을 거른다. nook=false·region=korea(availability na).",
  "sources": {
   "ticketlink": "Ticketlink",
@@ -15,16 +15,16 @@
    "ticketlink": {
     "pages_ok": 5,
     "pages_failed": 0,
-    "records": 123,
+    "records": 122,
     "errors": [],
-    "accepted": 14
+    "accepted": 13
    },
    "nol_kr": {
     "pages_ok": 1,
     "pages_failed": 0,
-    "records": 42,
+    "records": 40,
     "errors": [],
-    "accepted": 5
+    "accepted": 4
    },
    "nol_world": {
     "pages_ok": 1,
@@ -48,52 +48,16 @@
     "accepted": 2
    }
   },
-  "candidates": 205,
-  "filtered_out": 176,
+  "candidates": 202,
+  "filtered_out": 175,
   "past": 0,
   "duplicates": 4,
-  "duplicates_curated": 9,
-  "kept": 16,
+  "duplicates_curated": 8,
+  "kept": 15,
   "status": "collected",
-  "events_now": 16
+  "events_now": 15
  },
  "events": [
-  {
-   "id": "kr-auto-ticketlink-67789",
-   "regionLabel": "서울",
-   "artist": "2027 Awesome Stage [ SF9 ]",
-   "tour": "",
-   "venue": "KBS ARENA",
-   "start": "2027-01-01",
-   "end": "2027-01-02",
-   "time": "",
-   "ticketNote": "최신 정보는 공식 페이지에서 확인",
-   "ticketLinks": [
-    {
-     "label": "티켓링크",
-     "url": "https://www.ticketlink.co.kr/product/67789"
-    }
-   ],
-   "detailUrl": "https://www.ticketlink.co.kr/product/67789",
-   "searchQuery": "",
-   "search": "2027 awesome stage [ sf9 ] kbs arena kbs아레나 서울",
-   "dateLabel": "2027.1.1(금)–1.2(토)",
-   "stay": {
-    "mode": "fixed",
-    "checkin": "2027-01-01",
-    "checkout": "2027-01-03",
-    "nights": 2,
-    "adults": 2
-   },
-   "nook": false,
-   "cat": "kpop",
-   "catLabel": "K-POP",
-   "region": "korea",
-   "lineup": [],
-   "auto": true,
-   "koreaAuto": true,
-   "sourceSite": "ticketlink"
-  },
   {
    "id": "kr-auto-nol_kr-26016656",
    "regionLabel": "인천",

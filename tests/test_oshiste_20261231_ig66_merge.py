@@ -53,13 +53,13 @@ class IG66MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7211)
-        self.assertEqual(c["x"], 7211)
+        self.assertEqual(c["members"], 7303)
+        self.assertEqual(c["x"], 7303)
         self.assertEqual(c["instagram"], 2957)
         self.assertEqual(c["tiktok"], 3021)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명 반영(+104)
-        self.assertEqual(c["badges"], {"X": 3687, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"]["instagram"], 7211 - 2957)
-        self.assertEqual(sum(c["badges"].values()), 7211)
+        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["uncollected"]["instagram"], 7303 - 2957)
+        self.assertEqual(sum(c["badges"].values()), 7303)
         self.assertEqual(sum(1 for m in self.ms["members"] if m["instagram"] is not None), 2957)
         for m in self.ms["members"]:
             self.assertTrue(m["instagram"] is None or (isinstance(m["instagram"], int) and m["instagram"] > 0), m["handle"])

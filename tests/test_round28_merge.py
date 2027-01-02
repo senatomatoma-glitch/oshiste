@@ -372,10 +372,10 @@ class Round28ProtectionTests(unittest.TestCase):
         # TikTok 2,885 / 82.98% 회귀 0 — 멤버 SNS 집계는 라운드28 에서 무변경.
         sns = json.loads((ROOT / "data" / "idol_member_sns.json").read_text(encoding="utf-8"))
         rep = json.loads((ROOT / "data" / "member_sns_totals_report.json").read_text(encoding="utf-8"))
-        self.assertEqual(rep["counts"]["members"], 7211)
+        self.assertEqual(rep["counts"]["members"], 7303)
         self.assertEqual(rep["counts"]["tiktok"], 3021)
         self.assertEqual(rep["counts"]["instagram"], 2957)
-        self.assertEqual(len(sns["members"]), 7211)
+        self.assertEqual(len(sns["members"]), 7303)
         tt = sum(1 for m in sns["members"] if m.get("tiktok") is not None)
         self.assertEqual(tt, 3021)
         badges = sns["counts"]["badges"]
@@ -434,14 +434,14 @@ class Round28CoverageTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
         # 라운드28 은 memberProfiles 추가 0 — 8,113(ぴぅきゅーん +3 포함) 무변경.
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
         self.assertEqual(self.mf["coverage"]["uniqueMembers"], len(self.mf["members"]))
-        self.assertEqual(self.mf["counts"]["members"], 7211)
-        self.assertEqual(self.mf["counts"]["teams"], 1534)
-        self.assertEqual(self.mf["counts"]["collected"], 7323)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4), places=4)
+        self.assertEqual(self.mf["counts"]["members"], 7303)
+        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        self.assertEqual(self.mf["counts"]["collected"], 7414)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
 
     def test_sns_targets_queue_updated(self):
         sm = json.loads((ROOT / "data" / "targets" / "summary.json").read_text(encoding="utf-8"))

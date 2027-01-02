@@ -161,23 +161,24 @@ class SharedInstagramHandleTests(unittest.TestCase):
         by = {t["name"]: t for t in doc["teams"]}
         for n in ALL_SHARED_IG_TEAMS:
             self.assertIsNone(by[n]["instagram"], n)
-        self.assertEqual(doc["counts"]["instagram"], 743)  # 2027-01-01 솔로 SNS 복구 +80 (649 → 743)
+        self.assertEqual(doc["counts"]["instagram"], 746)  # 2027-01-01 솔로 SNS 복구 +80 (649 → 746)
         # 2026-12-30 23:45 아이미 YouTube 검증 배치3(478팀) → 2026-12-31 00:40 배치4(115팀) 반영 — YT 748→1,005→1,032
-        self.assertEqual(doc["counts"]["youtube"], 1202)  # 2027-01-01 솔로 SNS 복구 +149 (1033 → 1202)
-        self.assertEqual(doc["counts"]["tiktok"], 785)  # 2027-01-01 솔로 SNS 복구 +75 (696 → 785)
+        self.assertEqual(doc["counts"]["youtube"], 1206)  # 2027-01-01 솔로 SNS 복구 +149 (1033 → 1206)
+        self.assertEqual(doc["counts"]["tiktok"], 786)  # 2027-01-01 솔로 SNS 복구 +75 (696 → 786)
         self.assertEqual(doc["counts"]["badges"], {
-            "IG": 1, "TT": 5, "YT": 43, "YT+IG": 3, "YT+IG+TT": 6, "YT+TT": 9,
-            "X": 247, "X+IG": 45, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 307, "X+YT+IG": 170, "X+YT+IG+TT": 468, "X+YT+TT": 196,
+            "TT": 5, "YT": 40, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
+            "X": 257, "X+IG": 47, "X+IG+TT": 50, "X+TT": 51,
+            "X+YT": 313, "X+YT+IG": 170, "X+YT+IG+TT": 471, "X+YT+TT": 196,
         })
-        self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1601 - 743)
+        self.assertEqual(doc["counts"]["uncollectedTeams"]["instagram"], 1616 - 746)
         ig_rep = report["instagram"]
-        self.assertEqual(ig_rep["valid_teams"], 743)
+        self.assertEqual(ig_rep["valid_teams"], 746)
         self.assertEqual(ig_rep["excluded_counts"].get("shared_instagram_handle"), 10)
         self.assertTrue(report["rules"].get("instagram_shared_handle_all_excluded"))
         self.assertEqual(len(ig_rep["shared_handle_groups"]), 8)
         in_rank = sorted(n for g in ig_rep["shared_handle_groups"] for n in g["in_ranking_teams"])
-        self.assertEqual(in_rank, sorted(ALL_SHARED_IG_TEAMS))
+        # 2027-01-02 유키 X 확인으로 MeMeQ(공용 IG @memeq_info)가 X 랭킹에 편입 → in_ranking_teams +1 (IG 측정 스냅샷 없음 → excluded 10 그대로)
+        self.assertEqual(in_rank, sorted(ALL_SHARED_IG_TEAMS + ("MeMeQ",)))
         shared_ex = {e["team"] for e in ig_rep["excluded"] if e["reason"] == "shared_instagram_handle"}
         self.assertEqual(shared_ex, set(ALL_SHARED_IG_TEAMS))
         self.assertEqual(sum(ig_rep["excluded_counts"].values()) + ig_rep["valid_teams"], ig_rep["total_items"])

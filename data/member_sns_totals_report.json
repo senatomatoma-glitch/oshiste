@@ -1,32 +1,32 @@
 {
- "generatedAt": "2027-01-02T03:04:23+09:00",
+ "generatedAt": "2027-01-02T10:36:20+09:00",
  "status": "final",
  "out": "data/idol_member_sns.json",
- "outBytes": 2082282,
- "sha256": "7b542dce87c3e0349ce154ae38ebf6fad0dd6f70520781cc192aadd9834c6ea3",
+ "outBytes": 2104984,
+ "sha256": "51bc65dd044e2b82ede10276436e55d2dc282b94536e4bdc89880dc3e4b7a306",
  "counts": {
-  "members": 7211,
-  "x": 7211,
+  "members": 7303,
+  "x": 7303,
   "instagram": 2957,
   "tiktok": 3021,
   "badges": {
-   "X": 3687,
+   "X": 3779,
    "X+IG": 503,
    "X+IG+TT": 2454,
    "X+TT": 567
   },
   "uncollected": {
-   "instagram": 4254,
-   "tiktok": 4190
+   "instagram": 4346,
+   "tiktok": 4282
   }
  },
  "sources": {
   "x": {
    "file": "data/idol_member_followers.json",
-   "generatedAt": "2027-01-02T01:16:03+09:00",
+   "generatedAt": "2027-01-02T10:36:20+09:00",
    "checkedAt": "2027-01-02",
-   "checkedAtLabel": "2027-01-02 01:00 JST",
-   "members": 7211
+   "checkedAtLabel": "2027-01-02 09:27 JST",
+   "members": 7303
   },
   "instagram": {
    "file": "result_미유_member_ig_2026-12-30.json",
@@ -1025,12 +1025,12 @@
   {
    "name": "members length == followers.members",
    "pass": true,
-   "detail": "7211 vs 7211"
+   "detail": "7303 vs 7303"
   },
   {
    "name": "handle unique",
    "pass": true,
-   "detail": "7211 unique"
+   "detail": "7303 unique"
   },
   {
    "name": "handle set == followers handles",
@@ -1060,7 +1060,7 @@
   {
    "name": "badges sum == members",
    "pass": true,
-   "detail": "7211 == 7211"
+   "detail": "7303 == 7303"
   },
   {
    "name": "instagram numeric == validated numeric(in ranking) - exclusions(shared/ratio)",
@@ -1070,7 +1070,7 @@
   {
    "name": "instagram <-> uncollected == members",
    "pass": true,
-   "detail": "2957 + 4254 == 7211"
+   "detail": "2957 + 4346 == 7303"
   },
   {
    "name": "tiktok numeric <= tiktok status ok rows",
@@ -1399,6 +1399,7 @@
   "2027-01-02 오시스테 X 미수집 멤버 전수 스캔·실측 반영: X 랭킹 신규 266명(프로필 xUrl 실측 A 49 · 솔로 공식 X B 108 · 공식 사이트/링크 멤버 X B 111; 중복 팀 2명 포함 행 0) → members 6945→7211 · x 6945→7211 · instagram 2957 그대로 · tiktok 2880 그대로(신규 멤버 개인 IG/TT 미실측 → null) · badges X 3562→3828 · uncollected instagram 3988→4254 · tiktok 4065→4331. rank 재매핑 = 새 X 랭킹 순.",
   "2027-01-02 오사카 멤버 TT·IG 크레딧 0 스캔: 오사카(활동 거점 大阪 · X 랭킹 792명 — X 전수 +266명 반영 후) TT 미수집 585명 중 프로필 tiktokUrl 실측 2명(@yakiimo75 4,893 · @ochapa_kosuzu 552) + X 공개 바이오·본인 lit.link 허브 발굴 statsV2 실측 75명 + 팀 공식 사이트 발굴 6명(matatabi 3 · 神薙-時うさぎ- 3) = 83명 추가(추정 0 · 팀 공식/타인 계정 제외 · 닉네임·시그니처 교차확인) · 죽은 링크 20건(프로필 9 · 후보 11, 10221)은 반영 안 함. tiktok 2880→2963 · badges X 3828→3745 · X+IG 503→503 · X+IG+TT 2454→2454 · X+TT 426→509 · uncollected tiktok 4331→4248. Instagram 은 로그인 벽으로 수치 미채움(null 유지) · 공식 소스 확인 instagramUrl 124명 보강(memberProfiles 13 · X 바이오/허브 104 · 팀 공식 사이트 7) · 미유 배치용 data/targets/osaka_member_ig_targets.csv.",
   "2027-01-02 새벽 배치 — 도쿄 멤버 TikTok 3명 statsV2 실측(tiktok 2963→2966) · 도쿄 멤버 Instagram 공식 URL 158명 보강(수치 null 유지 · counts 불변).",
-  "2027-01-02 새벽 배치 2c — 도쿄 멤버 X 공개 바이오 스캔(3,369명) → TikTok +55 실측(tiktok 2966→3021) · Instagram 공식 URL +38."
+  "2027-01-02 새벽 배치 2c — 도쿄 멤버 X 공개 바이오 스캔(3,369명) → TikTok +55 실측(tiktok 2966→3021) · Instagram 공식 URL +38.",
+  "2027-01-02 유키 X 확인분 반영: 신규 X 랭킹 92명(회신 62 · T-463 5 · T-460 28 중 중복 2명·기존 1명 제외) · 기존 蒼斗ゆりあ 1332→1333. members 7211→7303 · x 7211→7303 · instagram 2957 그대로 · tiktok 3021 그대로(신규 멤버 미실측 → null) · badges X 3687→3779 · uncollected instagram 4254→4346 · tiktok 4190→4282. rank 재매핑 = 새 X 랭킹 순."
  ]
 }

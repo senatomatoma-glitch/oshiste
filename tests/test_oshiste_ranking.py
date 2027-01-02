@@ -104,7 +104,7 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ratio 0.8283→0.8278. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
         # (2026-12-29 유키 1/4 조회 전 보완: SIR 7·椿あやね 1·HANA 7·二宮和也 1 memberProfiles +16 → 7,891 ·
         #  ratio 0.8278→0.8261. 팔로워 미수집이라 collected 6,519·랭킹 순위 그대로.)
-        self.assertEqual(doc["coverage"]["totalMembers"], 8075)
+        self.assertEqual(doc["coverage"]["totalMembers"], 8110)
         self.assertEqual(doc["coverage"]["totalMembers"], self.total_profiles)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["members"], len(self.members))
@@ -141,9 +141,9 @@ class MemberFollowersDataTests(unittest.TestCase):
         #  ⇒ collected 7,101 · members 7,000 · teams 1,391 · ratio 0.8999 · quarantine 1(ic_usagi, 보류 유지).)
         # 2026-12-30 QA: Buzzer01&. artist 제외 → collected 7,097 · members 6,996 · teams 1,390.
         # 2026-12-31 미성년·주니어 보호 팀 5팀·멤버 30명 랭킹 제외 → collected 7,067 · members 6,966 · teams 1,385.
-        self.assertEqual(doc["coverage"]["collected"], 7323)
-        self.assertEqual(doc["counts"]["members"], 7211)
-        self.assertEqual(doc["counts"]["teams"], 1534)
+        self.assertEqual(doc["coverage"]["collected"], 7414)
+        self.assertEqual(doc["counts"]["members"], 7303)
+        self.assertEqual(doc["counts"]["teams"], 1555)
         self.assertEqual(doc["coverage"]["uniqueMembers"], len(self.members))
         self.assertEqual(doc["counts"]["quarantined"], len(doc["quarantine"]))
         self.assertGreaterEqual(len(self.members), 1000)
@@ -270,8 +270,9 @@ class MemberFollowersDataTests(unittest.TestCase):
     def test_ranking_team_photos_all_filled_2026_12_29(self):
         # 2026-12-29 빈 사진 1차 보강: 랭킹 팀(1,267팀) 빈 사진 18 → 0.
         # 2026-12-30 랭킹 갱신(1,392팀): 새로 들어온 PRECODE(다이안나프로젝트)만 사진이 없다 — 유닛 단독 공식 X·아티스트 사진 미발견(합류 공식 계정 @diannapro 는 fxtwitter 404).
+        # 2027-01-02 유키 T-460/463 으로 SnowDream 이 X 랭킹에 편입 — 유닛 공식 사진은 확인 전이라 빈칸 유지(추측 사진 금지).
         empty = [t["name"] for t in self.teams if not str(t.get("photo") or "").strip()]
-        self.assertEqual(empty, ["PRECODE"])
+        self.assertEqual(empty, ["PRECODE", "SnowDream"])
         for name in ("LYSLIY", "BELLRING少女ハート", "開歌-かいか-", "I.VILL", "MANATY", "MYUZAI"):
             t = next(x for x in self.teams if x["name"] == name)
             self.assertTrue((ROOT / t["photo"]).is_file(), (name, t["photo"]))

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T02:35:11+09:00",
+ "generatedAt": "2027-01-02T10:36:22+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -137,11 +137,10 @@
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
   "soloProfiles": 287,
-  "soloMissingFromXRanking": 117,
-  "recoveredTeams": 67,
+  "soloMissingFromXRanking": 110,
+  "recoveredTeams": 61,
   "recoveredNames": [
    "Bless Orchestra",
-   "CHiYO",
    "CoCoRo学園",
    "Dorothy Little Happy",
    "KiMiNiAiTAi",
@@ -161,14 +160,12 @@
    "スーパー・アブソリュート・デス子",
    "ソラマチユズキ",
    "ツキマチ アス",
-   "七瀬いろは",
    "不思議BOYS",
    "北林楓",
    "千愛ももこ",
    "吏科帆純",
    "塚本のべる",
    "夏焼雅",
-   "大福あん",
    "奈代みずき(TNG撮影会)",
    "姫乃もえ",
    "姫野リオ",
@@ -180,7 +177,6 @@
    "市川美織",
    "明地まどか",
    "星名美怜",
-   "有村彩杏",
    "望月エリス",
    "枕芸者しと",
    "柏木由紀",
@@ -198,9 +194,7 @@
    "紫月はう",
    "紫桜倖那",
    "美広まりな",
-   "花木みなと",
    "茶飯",
-   "菖蒲ル子",
    "速水らいむ",
    "野田六実",
    "音宮りる",
@@ -209,20 +203,15 @@
    "＋tic color"
   ],
   "byPlatform": {
-   "youtube": 61,
-   "instagram": 10,
-   "tiktok": 20
+   "youtube": 56,
+   "instagram": 8,
+   "tiktok": 18
   },
   "xNullLargest": [
    {
     "team": "柏木由紀",
     "platform": "youtube",
     "value": 616000
-   },
-   {
-    "team": "大福あん",
-    "platform": "tiktok",
-    "value": 192655
    },
    {
     "team": "夏焼雅",
@@ -252,9 +241,9 @@
    }
   },
   "total_items": 1682,
-  "valid_teams": 1202,
+  "valid_teams": 1206,
   "excluded_counts": {
-   "not_in_ranking": 377,
+   "not_in_ranking": 373,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -653,11 +642,6 @@
     "detail": "프로필 YouTube @florerisa → channelTitle 'ペパーミント'(492) — FLORERISA(フロレリーサ) 채널이 아님(2027-01-01 공개 HTML 확인) | channelTitle=ペパーミント subscribers=492"
    },
    {
-    "team": "RIZZ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "UNDEЯ DOG",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -833,11 +817,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "AOX",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "SUGAR REPEAT",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -884,11 +863,6 @@
    },
    {
     "team": "おねがい!!フルハウス研究生",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "MeMeQ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1354,11 +1328,6 @@
    },
    {
     "team": "MeltiaDoll",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "Next:GEM!",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2943,7 +2912,6 @@
   "verified_ok_examples": [],
   "solo_recovered": [
    "Bless Orchestra",
-   "CHiYO",
    "CoCoRo学園",
    "Dorothy Little Happy",
    "KiMiNiAiTAi",
@@ -2968,7 +2936,6 @@
    "千愛ももこ",
    "塚本のべる",
    "夏焼雅",
-   "大福あん",
    "姫野リオ",
    "室田瑞希",
    "寿々木はるか",
@@ -2978,7 +2945,6 @@
    "市川美織",
    "明地まどか",
    "星名美怜",
-   "有村彩杏",
    "望月エリス",
    "枕芸者しと",
    "柏木由紀",
@@ -2994,9 +2960,7 @@
    "紫月はう",
    "紫桜倖那",
    "美広まりな",
-   "花木みなと",
    "茶飯",
-   "菖蒲ル子",
    "速水らいむ",
    "野田六実",
    "音宮りる",
@@ -3891,8 +3855,8 @@
   },
   "measured": {
    "by": "oshiste_sns_measure",
-   "teams": 629,
-   "checkedAt": "2027-01-01T20:37:26+09:00"
+   "teams": 929,
+   "checkedAt": "2027-01-02T09:15:55+09:00"
   }
  },
  "instagram": {
@@ -3904,10 +3868,10 @@
    "stats": null
   },
   "total_items": 959,
-  "valid_teams": 743,
+  "valid_teams": 746,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 141,
+   "not_in_ranking": 138,
    "status_failed": 26,
    "kpop_guard": 21,
    "personal_account_mismatch": 1,
@@ -3949,11 +3913,6 @@
     "team": "AKMU (악뮤)",
     "reason": "kpop_guard",
     "detail": "K-POP·비아이돌·랭킹 제외 팀 (handle @akmuofficial)"
-   },
-   {
-    "team": "AOX",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @aox_official_sns)"
    },
    {
     "team": "ARCANA PROJECT",
@@ -4309,11 +4268,6 @@
     "team": "RESCENE",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rescene_official)"
-   },
-   {
-    "team": "RIZZ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rizz_info_official)"
    },
    {
     "team": "SF9",
@@ -4751,11 +4705,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tokusatsu_girlz_official)"
    },
    {
-    "team": "狂鳴-ｷｮｳﾒｲ-",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kyou_mei429)"
-   },
-   {
     "team": "織原レイ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rei_orihara_official)"
@@ -5049,7 +4998,9 @@
      "MeMeQ",
      "±♡（プラマイハート）"
     ],
-    "in_ranking_teams": []
+    "in_ranking_teams": [
+     "MeMeQ"
+    ]
    },
    {
     "handle": "@official_cindog",
@@ -5096,12 +5047,10 @@
    "Bless Orchestra",
    "esola",
    "あまたてみこ",
-   "七瀬いろは",
    "夏焼雅",
    "星名美怜",
    "武岡あや乃",
    "相沢瞳",
-   "花木みなと",
    "高柳明音"
   ]
  },
@@ -5114,16 +5063,17 @@
    "stats": null
   },
   "total_items": 974,
-  "valid_teams": 785,
+  "valid_teams": 786,
   "excluded_counts": {
-   "not_in_ranking": 123,
+   "not_in_ranking": 120,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
    "kpop_mismatch": 1,
    "kpop_guard": 11,
    "corporate_shared_account": 1,
-   "shared_tiktok_url": 12
+   "shared_tiktok_url": 13,
+   "ratio_outlier": 1
   },
   "excluded": [
    {
@@ -5165,11 +5115,6 @@
     "team": "AMUTA",
     "reason": "zero_followers",
     "detail": "status=ok followers=0 — 0 은 숫자로 쓰지 않고 미수집 처리(0 표기 금지)"
-   },
-   {
-    "team": "AOX",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "ARIStoCRAT",
@@ -5392,11 +5337,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "MeMeQ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "Melty BeaR",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
@@ -5468,11 +5408,6 @@
    },
    {
     "team": "RESCENE",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "RIZZ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6032,6 +5967,11 @@
     "detail": "@new_leiwan 를 2팀이 공유(LEIWAN, 澪・モンスター) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=7897"
    },
    {
+    "team": "MeMeQ",
+    "reason": "shared_tiktok_url",
+    "detail": "@hikari_yami_idol 를 2팀이 공유(MeMeQ, ±♡（プラマイハート）) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=20654"
+   },
+   {
     "team": "Morpho",
     "reason": "shared_tiktok_url",
     "detail": "@hifi_morpho 를 2팀이 공유(Hi-Fi GIRLs PROJECT osaka Morpho, Morpho) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=3045"
@@ -6070,6 +6010,11 @@
     "team": "リリシック学園",
     "reason": "shared_tiktok_url",
     "detail": "@lilysicgakuen 를 2팀이 공유(リリシック学園, リリシック学園研修生) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=408"
+   },
+   {
+    "team": "大福あん",
+    "reason": "ratio_outlier",
+    "detail": "TikTok 192637 vs X 2033 (94.8배) — 이상치 가드(>=50배 · >=100000) | @daifuku_ann"
    }
   ],
   "shared_url_groups": [
@@ -6140,7 +6085,9 @@
      "MeMeQ",
      "±♡（プラマイハート）"
     ],
-    "in_ranking_teams": []
+    "in_ranking_teams": [
+     "MeMeQ"
+    ]
    },
    {
     "tiktok_url": "https://www.tiktok.com/@htwcjp",
@@ -6229,7 +6176,6 @@
    "北林楓",
    "吏科帆純",
    "夏焼雅",
-   "大福あん",
    "奈代みずき(TNG撮影会)",
    "姫乃もえ",
    "室田瑞希",
@@ -6240,7 +6186,6 @@
    "神楽ひまり",
    "神楽ひまわり",
    "紫桜倖那",
-   "花木みなと",
    "茶飯",
    "高柳明音",
    "鹿目凛（ぺろりん先生）",
@@ -6425,7 +6370,10 @@
    "target_rows": 1076,
    "collected_rows": 974,
    "not_yet_collected": 105,
-   "in_ranking": [],
+   "in_ranking": [
+    "Next:GEM!",
+    "テンゴクカルテ"
+   ],
    "teams": [
     "1NE-G",
     "2xFE",
@@ -6537,39 +6485,38 @@
   },
   "measured": {
    "by": "oshiste_sns_measure",
-   "teams": 631,
-   "checkedAt": "2027-01-01T20:37:26+09:00"
+   "teams": 772,
+   "checkedAt": "2027-01-02T09:15:53+09:00"
   }
  },
  "result_counts": {
-  "teams": 1601,
-  "x": 1534,
-  "youtube": 1202,
-  "instagram": 743,
-  "tiktok": 785,
-  "youtubeAndInstagram": 647,
-  "soloRecovered": 67,
+  "teams": 1616,
+  "x": 1555,
+  "youtube": 1206,
+  "instagram": 746,
+  "tiktok": 786,
+  "youtubeAndInstagram": 649,
+  "soloRecovered": 61,
   "badges": {
-   "IG": 1,
    "TT": 5,
-   "X": 247,
-   "X+IG": 45,
+   "X": 257,
+   "X+IG": 47,
    "X+IG+TT": 50,
    "X+TT": 51,
-   "X+YT": 307,
+   "X+YT": 313,
    "X+YT+IG": 170,
-   "X+YT+IG+TT": 468,
+   "X+YT+IG+TT": 471,
    "X+YT+TT": 196,
-   "YT": 43,
+   "YT": 40,
    "YT+IG": 3,
-   "YT+IG+TT": 6,
-   "YT+TT": 9
+   "YT+IG+TT": 5,
+   "YT+TT": 8
   },
   "uncollectedTeams": {
-   "x": 67,
-   "youtube": 399,
-   "instagram": 858,
-   "tiktok": 816
+   "x": 61,
+   "youtube": 410,
+   "instagram": 870,
+   "tiktok": 830
   }
  }
 }

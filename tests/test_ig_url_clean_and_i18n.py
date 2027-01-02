@@ -176,7 +176,7 @@ class IgTrackingCleanTests(unittest.TestCase):
 
     def test_targets_csv_has_no_tracking_query_and_same_rows(self):
         rows = list(csv.DictReader((ROOT / "data/targets/miyu_member_ig_targets.csv").open(encoding="utf-8")))
-        self.assertEqual(len(rows), 3172)
+        self.assertEqual(len(rows), 3183)
         for r in rows:
             self.assertNotIn("?", r["instagram_url"], r)
         urls = {r["instagram_url"] for r in rows}
@@ -187,7 +187,7 @@ class IgTrackingCleanTests(unittest.TestCase):
             self.assertIn(url, urls, handle)
         summary = _load("data/targets/summary.json")
         self.assertEqual(summary["memberInstagramTargets"]["rows"], len(rows))
-        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3172)
+        self.assertEqual(summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
 
 
 class KoJaTranslationFixTests(unittest.TestCase):
@@ -298,11 +298,15 @@ class KpiNoRegressionTests(unittest.TestCase):
         self.assertEqual(round(len(with_tt) / len(xig) * 100, 2), 82.99)
 
     def test_overnight_events_kept(self):
+        import datetime as _dt
         pl = _load("data/idol_planner_events.json")
         by_id = {e["id"]: e for e in pl["events"]}
-        # 2027-01-01 싱크: SOMO(f4560e74e9)는 1/1 26:20~27:50 → 1/2 03:50 으로 다음 회차가 들어왔고, 12/31→1/1 HEROINES(ce2b554019)는 03:30 종료 뒤 드롭됐다.
-        self.assertEqual(by_id["portal-idol-f4560e74e9"]["endAt"], "2027-01-02T03:50+09:00")
+        # 2027-01-02 오전 싱크: 1/2 03:50 종료 SOMO(f4560e74e9)·1/1 03:30 종료 HEROINES(ce2b554019) 모두 종료 시각이 지나 공개 목록에서 빠졌다.
+        self.assertNotIn("portal-idol-f4560e74e9", by_id)
         self.assertNotIn("portal-idol-ce2b554019", by_id)
+        # 남은 공연은 모두 생성 시점(generatedAt)보다 실제 종료 시각(endAt)이 뒤다 — 자정 넘김 공연(교차 80건 이상)은 목록에 남는다.
+        gen = _dt.datetime.fromisoformat(pl["generatedAt"])
+        self.assertTrue(all(_dt.datetime.fromisoformat(e["endAt"]) > gen for e in pl["events"]))
         crossing = [e for e in pl["events"] if (e.get("endAt") or "")[:10] > (e.get("start") or "")]
         self.assertGreaterEqual(len(crossing), 80)
 

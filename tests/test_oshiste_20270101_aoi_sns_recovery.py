@@ -28,6 +28,8 @@ YT = 75400
 IG = 63898
 TT = 238672
 TOTAL = 404476
+# SNS 합계 랭킹 행은 2027-01-02 싱크의 TikTok 실측 캐시 갱신(238,672 → 238,636)을 반영한다.
+TT_TOTALS = 238636
 
 
 def _load(rel):
@@ -100,13 +102,13 @@ class AoiSnsRecoveryTests(unittest.TestCase):
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]
-        self.assertEqual(c["members"], 7211)
-        self.assertEqual(c["teams"], 1534)
-        self.assertEqual(c["collected"], 7323)
-        self.assertEqual(c["fullTeams"], 1377)
-        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7211)
-        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4), places=4)
-        self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1475)
+        self.assertEqual(c["members"], 7303)
+        self.assertEqual(c["teams"], 1555)
+        self.assertEqual(c["collected"], 7414)
+        self.assertEqual(c["fullTeams"], 1408)
+        self.assertEqual(self.mf["coverage"]["uniqueMembers"], 7303)
+        self.assertAlmostEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4), places=4)
+        self.assertEqual(self.mf["tierCounts"]["teamsUnderground"], 1496)
         self.assertIn("2027-01-01", self.mf["availableSnapshots"])
         snap = _load("data/follower_snapshots/2027-01-01.json")
         self.assertEqual(snap["date"], "2027-01-01")
@@ -129,19 +131,19 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(rec["instagramUrl"], "https://www.instagram.com/aoi_oix2/")
         self.assertEqual(rec["tiktokUrl"], "https://www.tiktok.com/@aoi_15candy")
         # rank 재매핑 = followers rank 순 · 빈틈없음
-        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7212)))
+        self.assertEqual([m["rank"] for m in self.ms["members"]], list(range(1, 7304)))
         for m in self.ms["members"]:
             self.assertEqual(m["rank"], self.mf_member[m["handle"]]["rank"], m["handle"])
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 3021))
-        self.assertEqual(c["badges"], {"X": 3687, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 2957, 3021))
+        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
 
     def test_member_sns_report_sha(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.ms_rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.ms_rep["outBytes"], len(raw))
         self.assertTrue(self.ms_rep.get("allPass"))
-        self.assertEqual(self.ms_rep["counts"]["members"], 7211)
+        self.assertEqual(self.ms_rep["counts"]["members"], 7303)
 
     # ---------- ④ SNS 합계 랭킹 복구 ----------
     def test_sns_totals_row_recovered(self):
@@ -149,19 +151,19 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["x"], X)
         self.assertEqual(t["youtube"], YT)
         self.assertEqual(t["instagram"], IG)
-        self.assertEqual(t["tiktok"], TT)
-        self.assertEqual(t["total"], TOTAL)
+        self.assertEqual(t["tiktok"], TT_TOTALS)
+        self.assertEqual(t["total"], X + YT + IG + TT_TOTALS)
         self.assertEqual(t["badge"], "X+YT+IG+TT")
         self.assertEqual(t["platforms"], ["x", "youtube", "instagram", "tiktok"])
         self.assertEqual(t["uncollected"], [])
         self.assertEqual(t["rank"], 48)  # 2027-01-01 솔로 SNS 복구 행 포함으로 47→48
         self.assertEqual(t["tierRank"], 23)
         c = self.tot["counts"]
-        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1601, 1534, 1202, 743, 785))
-        self.assertEqual(c["soloRecovered"], 67)
-        self.assertEqual(c["badges"]["X+YT+IG+TT"], 468)
-        self.assertEqual(c["uncollectedTeams"], {"x": 67, "youtube": 399, "instagram": 858, "tiktok": 816})
-        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1602)))
+        self.assertEqual((c["teams"], c["x"], c["youtube"], c["instagram"], c["tiktok"]), (1616, 1555, 1206, 746, 786))
+        self.assertEqual(c["soloRecovered"], 61)
+        self.assertEqual(c["badges"]["X+YT+IG+TT"], 471)
+        self.assertEqual(c["uncollectedTeams"], {"x": 61, "youtube": 410, "instagram": 870, "tiktok": 830})
+        self.assertEqual([r["rank"] for r in self.tot["teams"]], list(range(1, 1617)))
 
     def test_source_values_unchanged(self):
         """값의 출처는 기존 실측 스냅샷 그대로 — 새 숫자를 지어내지 않았다."""

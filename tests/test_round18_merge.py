@@ -361,19 +361,20 @@ class Round18CoverageTests(unittest.TestCase):
             self.assertEqual(self.tby[NORM(alias)].get("aliasOf"), canon, alias)
 
     def test_ranking_untouched_except_wonderweed_membercount(self):
-        self.assertEqual(self.mf["counts"]["members"], 7211)
-        self.assertEqual(self.mf["counts"]["teams"], 1534)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
-                                                 "teamsMajor": 59, "teamsUnderground": 1475})
+        self.assertEqual(self.mf["counts"]["members"], 7303)
+        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["counts"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4))
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
+                                                 "teamsMajor": 59, "teamsUnderground": 1496})
         ww = next(t for t in self.mf["teams"] if t["name"] == "ワンダーウィード 天")
         self.assertEqual(ww["memberCount"], 6)
-        self.assertEqual(ww["countedMembers"], 5)
-        self.assertIs(ww["partial"], True)
+        # 2027-01-02 유키 T-460 확인으로 柏木あずさ X 편입 → countedMembers 5→6 · partial True→False
+        self.assertEqual(ww["countedMembers"], 6)
+        self.assertIs(ww["partial"], False)
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T02:59:42+09:00",
+ "generatedAt": "2027-01-02T10:36:29+09:00",
  "today": "2027-01-02",
  "note": "이달의 신인 — 이번 달·다음 달 공연 제목의 데뷔·신멤버·재시동 키워드로만 분류(추정 금지). 기존 팀의 기념일·신의상·1st TOUR 공개는 제외하고, 끝난 공연은 뺀다. 같은 날짜·팀·회장의 여러 포털 기록은 1건으로 병합.",
  "window": {
@@ -12,17 +12,17 @@
   "to": "2027-02-28"
  },
  "counts": {
-  "total": 46,
-  "debut": 31,
+  "total": 47,
+  "debut": 32,
   "member_restart": 15,
   "new_member": 15,
   "restart": 0,
   "byMonth": {
-   "2027-01": 37,
+   "2027-01": 38,
    "2027-02": 9
   },
   "byRegion": {
-   "tokyo": 40,
+   "tokyo": 41,
    "osaka": 6,
    "nagoya": 0,
    "fukuoka": 0,
@@ -744,6 +744,46 @@
    }
   },
   {
+   "id": "portal-idol-85ac9fef3f",
+   "kind": "debut",
+   "badge": "debut",
+   "keyword": "1st ONE-MAN",
+   "titleKo": "1st ONE-MAN LIVE“THE BEGINNING OF CHAOS”",
+   "titleJa": "1st ONE-MAN LIVE“THE BEGINNING OF CHAOS”",
+   "team": "ONE∞",
+   "teamKey": "one",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "month": "2027-01",
+   "region": "tokyo",
+   "timeKo": "OPEN 18:30 / START 19:10",
+   "timeJa": "OPEN 18:30 / START 19:10",
+   "t0": "19:10",
+   "venueKo": "Spotify O-Crest",
+   "venueJa": "Spotify O-Crest",
+   "map": "https://www.google.com/maps/search/?api=1&query=Spotify%20O-Crest%20%E6%9D%B1%E4%BA%AC",
+   "detailUrl": "https://idolgenba.com/events/fdc188fc-7625-490c-8cf2-73daae7c8d7f",
+   "ticketUrl": "https://ticketdive.com/event/Gimme2_1st",
+   "ticketSales": [
+    {
+     "labelKo": "일반 판매",
+     "labelJa": "一般販売",
+     "kind": "first",
+     "start": "2026-11-06T22:00+09:00",
+     "end": "2027-01-13T19:10+09:00",
+     "status": "open"
+    }
+   ],
+   "walkIn": "unknown",
+   "priceJpy": 500,
+   "validFrom": "2026-11-06",
+   "saleStart": "2026-11-06T22:00+09:00",
+   "saleEnd": "2027-01-13T19:10+09:00",
+   "mergedIds": [
+    "portal-idol-85ac9fef3f"
+   ]
+  },
+  {
    "id": "portal-tick-fa32e92ddf",
    "kind": "debut",
    "badge": "debut",
@@ -1120,12 +1160,12 @@
    }
   },
   {
-   "id": "portal-tick-4e6d4dda9d",
+   "id": "portal-idol-6562ba1a86",
    "kind": "member_restart",
    "badge": "new_member",
    "keyword": "新体制",
-   "titleKo": "『INTO THE WORLD LIVE ~SEKAMONO신체제공개~ 』",
-   "titleJa": "『INTO THE WORLD LIVE ~SEKAMONO新体制お披露目~ 』",
+   "titleKo": "INTO THE WORLD LIVE ~SEKAMONO신체제공개~",
+   "titleJa": "INTO THE WORLD LIVE ~SEKAMONO新体制お披露目~",
    "team": "SEKAMONO",
    "teamKey": "sekamono",
    "start": "2027-01-15",
@@ -1138,7 +1178,7 @@
    "venueKo": "GOTANDA G3",
    "venueJa": "GOTANDA G3",
    "map": "https://www.google.com/maps/search/?api=1&query=GOTANDA%20G3%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://ticketdive.com/event/sekamono0115",
+   "detailUrl": "https://idolgenba.com/events/659e3fa8-fe89-4318-9745-fb7d4292296b",
    "ticketUrl": "https://ticketdive.com/event/sekamono0115",
    "ticketSales": [
     {
@@ -1158,7 +1198,7 @@
    "saleStart": "2026-12-24T20:00+09:00",
    "saleEnd": "2027-01-15T18:30+09:00",
    "mergedIds": [
-    "portal-tick-4e6d4dda9d"
+    "portal-idol-6562ba1a86"
    ],
    "teamProfile": {
     "photo": "assets/teams/sekamono.webp",
@@ -1206,12 +1246,12 @@
    }
   },
   {
-   "id": "portal-tick-4a009d7ac5",
+   "id": "portal-idol-5e74bf8a5b",
    "kind": "debut",
    "badge": "debut",
    "keyword": "デビュー",
-   "titleKo": "SUGAR☆VEGA.­com × SWEET ERROR 데뷔２만LIVE",
-   "titleJa": "SUGAR☆VEGA.­com × SWEET ERROR デビュー２マンLIVE",
+   "titleKo": "SUGAR☆VEGA.com × SWEET ERROR 데뷔2팀 합동LIVE",
+   "titleJa": "SUGAR☆VEGA.com × SWEET ERROR デビュー2マンLIVE",
    "team": "SUGAR☆VEGA.com",
    "teamKey": "sugarvegacom",
    "start": "2027-01-15",
@@ -1224,7 +1264,7 @@
    "venueKo": "BUZZ LIVE 시부야",
    "venueJa": "BUZZ LIVE 渋谷",
    "map": "https://www.google.com/maps/search/?api=1&query=BUZZ%20LIVE%20%E6%B8%8B%E8%B0%B7%20%E6%9D%B1%E4%BA%AC",
-   "detailUrl": "https://ticketdive.com/event/vegaerror_0115",
+   "detailUrl": "https://idolgenba.com/events/0df9bce2-1ee5-4f9c-a151-9252fa88a5f4",
    "ticketUrl": "https://ticketdive.com/event/vegaerror_0115",
    "ticketSales": [
     {
@@ -1242,7 +1282,7 @@
    "saleStart": "2026-12-20T21:00+09:00",
    "saleEnd": "2027-01-15T19:30+09:00",
    "mergedIds": [
-    "portal-tick-4a009d7ac5"
+    "portal-idol-5e74bf8a5b"
    ],
    "teamProfile": {
     "photo": "assets/teams/sugarvegacom.webp",
@@ -1613,11 +1653,15 @@
     "members": [
      {
       "name": "けん",
-      "nameKo": "켄"
+      "nameKo": "켄",
+      "photo": "assets/teams/nextgem-m1.webp",
+      "xUrl": "https://x.com/nextgem_kentaro"
      },
      {
       "name": "れん",
-      "nameKo": "렌"
+      "nameKo": "렌",
+      "photo": "assets/teams/nextgem-m2.webp",
+      "xUrl": "https://x.com/nextgem_ren"
      },
      {
       "name": "はやと",
@@ -1625,11 +1669,15 @@
      },
      {
       "name": "みずき",
-      "nameKo": "미즈키"
+      "nameKo": "미즈키",
+      "photo": "assets/teams/nextgem-m4.webp",
+      "xUrl": "https://x.com/nextgem_mizu"
      },
      {
       "name": "はる",
-      "nameKo": "하루"
+      "nameKo": "하루",
+      "photo": "assets/teams/nextgem-m5.webp",
+      "xUrl": "https://x.com/nextgem_haru"
      }
     ]
    }
@@ -2715,7 +2763,7 @@
       "name": "風宮ゆめ",
       "nameKo": "카제미야유메",
       "photo": "assets/teams/anthurium0317-m1.webp",
-      "xUrl": "https://x.com/anthurium_yume"
+      "xUrl": "https://x.com/yume_m1017"
      },
      {
       "name": "紫音にーな",
@@ -2739,7 +2787,7 @@
       "name": "朝日奈まみ",
       "nameKo": "아사히나마미",
       "photo": "assets/teams/anthurium0317-m5.webp",
-      "xUrl": "https://x.com/anthurium_mami"
+      "xUrl": "https://x.com/asahina_mamiten"
      },
      {
       "name": "伊藤詩乃",
@@ -3019,23 +3067,33 @@
     "members": [
      {
       "name": "天宮いちご",
-      "nameKo": "텐구우이치고"
+      "nameKo": "텐구우이치고",
+      "photo": "assets/teams/tcefc71b2-m1.webp",
+      "xUrl": "https://x.com/Cheermel_Ichigo"
      },
      {
       "name": "子恋れあ",
-      "nameKo": "코코이레아"
+      "nameKo": "코코이레아",
+      "photo": "assets/teams/tcefc71b2-m2.webp",
+      "xUrl": "https://x.com/Cheermel_Rea"
      },
      {
       "name": "初瀬心晴",
-      "nameKo": "하세코코로세이"
+      "nameKo": "하츠세코코하",
+      "photo": "assets/teams/tcefc71b2-m3.webp",
+      "xUrl": "https://x.com/Cheermel_Cocoha"
      },
      {
       "name": "桜羽ひよ",
-      "nameKo": "사쿠라하네히요"
+      "nameKo": "사쿠라하네히요",
+      "photo": "assets/teams/tcefc71b2-m4.webp",
+      "xUrl": "https://x.com/Cheermel_Hiyo"
      },
      {
       "name": "兎心りん",
-      "nameKo": "우사기코코로린"
+      "nameKo": "토신린",
+      "photo": "assets/teams/tcefc71b2-m5.webp",
+      "xUrl": "https://x.com/Cheermel_Rin"
      }
     ]
    }
@@ -3289,8 +3347,8 @@
    "keyword": "1st ONEMAN",
    "titleKo": "Re:Re:bon 1st ONEMANLIVE \"Logout\"",
    "titleJa": "Re:Re:bon 1st ONEMANLIVE \"Logout\"",
-   "team": "Re:♡",
-   "teamKey": "re",
+   "team": "ONE∞",
+   "teamKey": "one",
    "start": "2027-02-13",
    "end": "2027-02-13",
    "month": "2027-02",
@@ -3321,50 +3379,7 @@
    "saleEnd": "2027-02-12T23:59+09:00",
    "mergedIds": [
     "portal-live-fd5a42b381"
-   ],
-   "teamProfile": {
-    "photo": "assets/teams/tfd444328.webp",
-    "bioJa": "Re:♡【りらいく】は東京都を中心に活動するかわいい・王道系のアイドルグループ。メンバー6人。",
-    "xUrl": "https://x.com/ReLike_Official",
-    "members": [
-     {
-      "name": "志高彩未",
-      "nameKo": "시다카아야미",
-      "photo": "assets/teams/relikeofficial-m3.webp",
-      "xUrl": "https://x.com/ReLike_Ami"
-     },
-     {
-      "name": "星野ほなみ",
-      "nameKo": "호시노호나미",
-      "photo": "assets/teams/relikeofficial-m2.webp",
-      "xUrl": "https://x.com/ReLike_Honami"
-     },
-     {
-      "name": "水咲ひな",
-      "nameKo": "미즈사키히나",
-      "photo": "assets/teams/relikeofficial-m5.webp",
-      "xUrl": "https://x.com/ReLike_hina"
-     },
-     {
-      "name": "瀬戸れな",
-      "nameKo": "세토레나",
-      "photo": "assets/teams/relikeofficial-m6.webp",
-      "xUrl": "https://x.com/ReLike_Rena_S"
-     },
-     {
-      "name": "神崎彩夏",
-      "nameKo": "칸자키아야카",
-      "photo": "assets/teams/relikeofficial-m1.webp",
-      "xUrl": "https://x.com/ReLike_Ayaka"
-     },
-     {
-      "name": "黒瀬美蘭",
-      "nameKo": "쿠로세비란",
-      "photo": "assets/teams/relikeofficial-m4.webp",
-      "xUrl": "https://x.com/ReLike_Miran"
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "portal-live-609780bf39",

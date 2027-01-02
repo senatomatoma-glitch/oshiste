@@ -60,11 +60,12 @@
 | 미성년·보호 | 243 | 대상 아님(무변경) |
 | 비아이돌·K-POP 제외 | 42 | 대상 아님 |
 
-**유키가 실시간 X로 마저 확인할 명단**: `data/targets/member_x_missing.csv` (467행 · 미성년 보호/비아이돌 제외) · 요약 `data/targets/member_x_missing_summary.json`
-- priority 1: 93행 — 프로필 X 핸들이 404·이름 불일치 → 핸들 변경/계정 이전 가능성(최우선).
-- priority 2: 306행 — X 링크를 못 찾은 멤버 → 팀명+멤버명으로 X 검색.
+**유키가 실시간 X로 마저 확인할 명단**: `data/targets/member_x_missing.csv` (405행 · 미성년 보호/비아이돌 제외) · 요약 `data/targets/member_x_missing_summary.json`
+- 2027-01-02 09:27 유키 X 확인 62명은 랭킹에 반영돼 명단에서 빠졌다(467→405행).
+- priority 1: 62행 — 프로필 X 핸들이 404·이름 불일치 → 핸들 변경/계정 이전 가능성(최우선).
+- priority 2: 275행 — X 링크를 못 찾은 멤버 → 팀명+멤버명으로 X 검색.
 - priority 3: 63행 — X 비공개(보호) 계정 · priority 4: 5행 — 정지 계정.
-- 지역: 도쿄 268 · unknown 86 · 오사카 43 · other 38 · 나고야 25 · 후쿠오카 7.
+- 지역: 도쿄 237 · unknown 65 · 오사카 34 · other 38 · 나고야 24 · 후쿠오카 7.
 
 ## 4) 남긴 메모
 

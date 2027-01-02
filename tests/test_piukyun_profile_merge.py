@@ -186,7 +186,7 @@ class PiukyunProfileTests(unittest.TestCase):
         self.assertEqual(self.summary["targets"]["aimi_missing_youtube"]["rows"], 883)  # 2027-01-02 새벽 빈 팀 배치 최소 프로필 24팀 → 883
         self.assertEqual(self.summary["targets"]["miyu_instagram_targets"]["rows"], 1105)  # 2027-01-02 새벽 빈 팀 배치 +3 → 1105
         self.assertEqual(self.summary["targets"]["tiktok_targets"]["rows"], 1076)  # 2027-01-02 새벽 빈 팀 배치 tiktok 링크 2팀 → 1076
-        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3172)
+        self.assertEqual(self.summary["targets"]["miyu_member_ig_targets"]["rows"], 3183)
         rows = (ROOT / "data" / "targets" / "aimi_missing_youtube.csv").read_text(encoding="utf-8").splitlines()
         hit = [r for r in rows if r.startswith(TEAM + ",")]
         self.assertEqual(len(hit), 1)
@@ -197,15 +197,15 @@ class PiukyunProfileTests(unittest.TestCase):
 
     def test_ranking_totals_consistent(self):
         total_mp = sum(len(t.get("memberProfiles") or []) for t in self.prof_doc["teams"])
-        self.assertEqual(total_mp, 8075)
+        self.assertEqual(total_mp, 8110)
         self.assertEqual(self.mf["coverage"]["totalMembers"], total_mp)
         self.assertEqual(self.mf["counts"]["totalMembers"], total_mp)
-        self.assertEqual(self.mf["coverage"]["ratio"], round(7323 / 8075.0, 4))
-        self.assertEqual(self.mf["coverage"]["collected"], 7323)
-        self.assertEqual(self.mf["counts"]["members"], 7211)
-        self.assertEqual(self.mf["counts"]["teams"], 1534)
-        self.assertEqual(self.mf["counts"]["partialTeams"], 157)
-        self.assertEqual(self.mf["counts"]["fullTeams"], 1377)
+        self.assertEqual(self.mf["coverage"]["ratio"], round(7414 / 8110.0, 4))
+        self.assertEqual(self.mf["coverage"]["collected"], 7414)
+        self.assertEqual(self.mf["counts"]["members"], 7303)
+        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        self.assertEqual(self.mf["counts"]["partialTeams"], 147)
+        self.assertEqual(self.mf["counts"]["fullTeams"], 1408)
 
     def test_idol_coverage_floor(self):
         teams = self.teams_doc["teams"]

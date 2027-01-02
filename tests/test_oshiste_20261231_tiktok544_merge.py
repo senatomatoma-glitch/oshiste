@@ -52,13 +52,13 @@ class TikTok544MergeTests(unittest.TestCase):
     # ---------- counts ----------
     def test_counts_after_merge(self):
         c = self.ms["counts"]
-        self.assertEqual(c["members"], 7211)
-        self.assertEqual(c["x"], 7211)
+        self.assertEqual(c["members"], 7303)
+        self.assertEqual(c["x"], 7303)
         self.assertEqual(c["instagram"], 2957)   # 2026-12-31 IG 미수집 발굴 배치 +68 (2899 → 2957)
         self.assertEqual(c["tiktok"], 3021)   # 2026-12-31 TikTok 3차(유키 2차 추가분) 채택 104명(+104)
-        self.assertEqual(c["badges"], {"X": 3687, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"]["tiktok"], 7211 - 3021)
-        self.assertEqual(sum(c["badges"].values()), 7211)
+        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3021)
+        self.assertEqual(sum(c["badges"].values()), 7303)
         self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3021)
         # 모든 tiktok 값은 정수 > 0 또는 null (0 금지)
         for m in self.ms["members"]:
@@ -139,7 +139,7 @@ class TikTok544MergeTests(unittest.TestCase):
         g = self.byh["psyro_suzu"]   # 鳴音すず (PSYRO) @suzu2341
         self.assertIsNone(g["tiktok"])
         c = self.ms["counts"]
-        self.assertEqual(c["uncollected"]["tiktok"], 7211 - 3021)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
+        self.assertEqual(c["uncollected"]["tiktok"], 7303 - 3021)   # 4,184 → 4,080 (TikTok 3차 104명 반영)
         self.assertEqual(self.ms["sources"]["tiktok"]["batch1"]["nullFollowers"], 161)
         b2 = self.ms["sources"]["tiktok"]["batch2"]
         self.assertEqual(b2["targets"], {"null": 161, "round": 71, "total": 232})

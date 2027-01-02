@@ -11,7 +11,7 @@
   확인된 instagramUrl 124명 보강 (+ 기존 보유 1명) → 미유 배치용 data/targets/osaka_member_ig_targets.csv
 
 counts(전체): tiktok 2880→3021 · badges X 3828→3745 · X+TT 426→509 · uncollected tiktok 4331→4248
-(instagram 2957 · uncollected instagram 4254 · X+IG 503 · X+IG+TT 2454 · members 7211 그대로).
+(instagram 2957 · uncollected instagram 4346 · X+IG 503 · X+IG+TT 2454 · members 7303 그대로).
 금지 출처 0 · 보호 대상(カナちゃん🍑·みう·Cocotte そら #js6) 무변경.
 
 표준 라이브러리만 쓴다(네트워크 없음).
@@ -44,12 +44,12 @@ class OsakaTtIgScanTests(unittest.TestCase):
 
     def test_counts_and_badges(self):
         c = self.ms["counts"]
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7211, 7211, 2957, 3021))
-        self.assertEqual(c["badges"], {"X": 3687, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
-        self.assertEqual(c["uncollected"], {"instagram": 4254, "tiktok": 4190})
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7303, 7303, 2957, 3021))
+        self.assertEqual(c["badges"], {"X": 3779, "X+IG": 503, "X+IG+TT": 2454, "X+TT": 567})
+        self.assertEqual(c["uncollected"], {"instagram": 4346, "tiktok": 4282})
         self.assertEqual(sum(c["badges"].values()), c["members"])
         self.assertEqual(c["tiktok"] + c["uncollected"]["tiktok"], c["members"])
-        self.assertEqual(len(self.mf["members"]), 7211)
+        self.assertEqual(len(self.mf["members"]), 7303)
 
     def test_report_sha_and_scan_meta(self):
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
@@ -104,7 +104,7 @@ class OsakaTtIgScanTests(unittest.TestCase):
                     self.assertGreater(vals[p], 0, m["handle"])   # 0 채우기 금지
             if m.get("tiktokUrl"):
                 self.assertEqual(m["tiktokUrl"], re.sub(r"\?.*$", "", m["tiktokUrl"]), m["handle"])
-        self.assertEqual(len(self.by), 7211)
+        self.assertEqual(len(self.by), 7303)
 
     def test_instagram_url_boost_keeps_followers_null(self):
         for h in ("ndia_kohana", "karen_colorful", "gri_hitori", "sanu_yuu", "tokiusa_rui",

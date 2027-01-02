@@ -136,7 +136,7 @@ class SunnyCircleProfileTests(unittest.TestCase):
         self.assertEqual(self.mf["coverage"]["totalMembers"], total)
         self.assertEqual(self.mf["counts"]["totalMembers"], total)
         # 7명이 더해진 값(직전 8,089 → 8,096)
-        self.assertEqual(total, 8075)
+        self.assertEqual(total, 8110)
 
 
 if __name__ == "__main__":

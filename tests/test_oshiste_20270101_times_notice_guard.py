@@ -177,33 +177,48 @@ class TodayOfficialTimesTests(unittest.TestCase):
         self.assertEqual(page.count("SHIBUYA DESEO 休業"), 0)
 
     def test_wrong_rows_are_dropped_and_fixed_data_present(self):
-        planner = {e["id"]: e for e in load("data/idol_planner_events.json")["events"]}
+        planner_doc = load("data/idol_planner_events.json")
+        planner = {e["id"]: e for e in planner_doc["events"]}
         for eid in DESEO_NOTICE_IDS + BIGCAT_MISDATE_IDS + (MORIYAMA_DUP_ID,):
             self.assertNotIn(eid, planner, eid)
         for eid in BIGCAT_MISDATE_IDS + (MORIYAMA_DUP_ID,):
             self.assertIn(eid, idol.DUPLICATE_EVENT_DROP_SET, eid)
         # 오늘(1/1) 확인된 공식 시간이 공개 색인에 실제로 박혀 있다.
-        #   단 공개 색인(planner)은 종료 시각이 지난 공연을 빼므로, 그 시각이 지난 뒤에는 "빠져 있다"를 확인한다.
-        #   (공식 시간 패치 자체는 위 test_patches_have_official_times · test_apply_event_patches_fills_blank_times 가 검증한다.)
-        now_jst = datetime.datetime.now(idol.JST)
+        #   공개 색인(planner)은 **만든 시점(generatedAt)** 에 실제 종료 시각(endAt)이 지난 공연을 뺀 스냅샷이다.
+        #   벽시계 now 로 비교하면 스냅샷이 오래된 동안(예: 2027-01-02 06:46 CI #53204118761 — 04:15 종료 뒤
+        #   02:59 생성 스냅샷) 테스트가 실패해 동기화 자체가 막힌다. 그래서 스냅샷 시각 기준으로 확인하고,
+        #   종료 판정(endAt) 규칙 자체는 시간을 고정해 따로 검증한다.
+        gen = datetime.datetime.fromisoformat(planner_doc["generatedAt"])
+        self.assertEqual(gen.utcoffset(), datetime.timedelta(hours=9))
+        luv_end = datetime.datetime(2027, 1, 1, 19, 0, tzinfo=idol.JST)
         luv = planner.get("portal-idol-597b372c6f")
-        if now_jst < datetime.datetime(2027, 1, 1, 19, 0, tzinfo=idol.JST):
+        if gen < luv_end:
             self.assertIsNotNone(luv)
             self.assertEqual(luv["start"], "2027-01-01")
             self.assertEqual(luv["t0"], "16:00")
             self.assertEqual(luv["t1"], "19:00")
         else:
-            self.assertIsNone(luv, "종료(1/1 19:00 JST) 뒤에는 공개 목록에서 빠진다")
+            self.assertIsNone(luv, "종료(1/1 19:00 JST) 전에 만든 스냅샷에만 남는다")
         # 特撮がるず(東京ドイツ村 · 12:00~14:30)는 공식 타임테이블이 패치로 들어갔고, 이미 종료돼 공개 목록엔 없다.
         self.assertEqual(patches.EVENT_FIELD_PATCHES["portal-idol-f759285da6"]["startTime"], "12:00")
         self.assertNotIn("portal-idol-f759285da6", planner)
+        mori_end = datetime.datetime(2027, 1, 2, 4, 15, tzinfo=idol.JST)
         mori = planner.get("portal-tige-636d4f9d4d")
-        if now_jst < datetime.datetime(2027, 1, 2, 4, 15, tzinfo=idol.JST):
+        if gen < mori_end:
             self.assertIsNotNone(mori)
             self.assertEqual(mori["t0"], "23:55")
             self.assertEqual(mori["t1"], "04:15")
+            self.assertEqual(mori["endAt"], "2027-01-02T04:15+09:00")
         else:
-            self.assertIsNone(mori, "종료(1/2 04:15 JST) 뒤에는 공개 목록에서 빠진다")
+            self.assertIsNone(mori, "종료(1/2 04:15 JST) 뒤에 만든 스냅샷에는 빠진다")
+        # 종료 판정은 시간 고정 — 松山あおい あけおね2027(endAt 1/2 04:15 JST)을 공개 빌드가 언제 빼는지.
+        mori_rec = mori or {"id": "portal-tige-636d4f9d4d", "start": "2027-01-01", "end": "2027-01-01",
+                            "artistKo": "松山あおい あけおね2027", "t0": "23:55", "t1": "04:15", "t1Verified": True}
+        self.assertEqual(idol.oshiste_event_end.effective_end_iso(mori_rec), "2027-01-02T04:15+09:00")
+        kept, dropped = idol.drop_ended_events([mori_rec], datetime.date(2027, 1, 2), now=mori_end - datetime.timedelta(minutes=1))
+        self.assertEqual((len(kept), dropped), (1, 0))
+        kept, dropped = idol.drop_ended_events([mori_rec], datetime.date(2027, 1, 2), now=mori_end)
+        self.assertEqual((len(kept), dropped), (0, 1))
         # 새벽 오프회(01:50 시작)는 종료 시각 기준으로 이미 빠졌다.
         self.assertNotIn("portal-tige-6dcfefa619", planner)
         # 1/7 夢喰NEON 공식 LivePocket 행(2부)은 그대로 있다.

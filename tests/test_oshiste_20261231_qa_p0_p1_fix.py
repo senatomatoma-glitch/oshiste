@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sync_idol_stay as idol  # noqa: E402
+import oshiste_event_patches as patches  # noqa: E402
 
 
 def _load(rel):
@@ -110,14 +111,22 @@ class AkanePartCFixTests(unittest.TestCase):
         cls.by = {e["id"]: e for e in cls.doc["events"]}
 
     def test_somo_end_time_official(self):
-        e = self.by["portal-idol-f4560e74e9"]
-        # 2027-01-01 싱크: SOMO 다음 회차 = 2027-01-01 26:20~27:50 (익일 03:50 JST)
-        self.assertEqual((e["start"], e["t0"], e["t1"]), ("2027-01-01", "26:20", "27:50"))
-        self.assertEqual(e["cal"]["end"], "20270101T185000Z")  # 2027-01-02 03:50 JST
+        # 1/1 새벽 공연 — 2027-01-02 오전 싱크에서 종료 시각이 지나 공개 목록(planner)에서 빠졌다.
+        # 공식 종료 시각 패치(endTime 27:50)는 상수로 남아 있고, 시간 고정으로 1/2 03:50 JST 종료였음을 확인한다.
+        self.assertNotIn("portal-idol-f4560e74e9", self.by)
+        patch = patches.EVENT_FIELD_PATCHES["portal-idol-f4560e74e9"]
+        self.assertEqual(patch["endTime"], "27:50")
+        self.assertEqual(patch["timeText"], "OPEN 26:10 / START 26:20 / CLOSE 27:50")
+        ev = {"id": "portal-idol-f4560e74e9", "start": "2027-01-01", "end": "2027-01-01",
+              "timeText": patch["timeText"], "endTime": patch["endTime"]}
+        self.assertEqual(idol.oshiste_event_end.effective_end_iso(ev), "2027-01-02T03:50+09:00")
 
     def test_pinkyspice_offkai_and_countdown_end_times(self):
-        off = self.by["portal-idol-3445c76f76"]
-        self.assertEqual((off["t0"], off["t1"]), ("27:00", "28:30"))
+        # 1/1 새벽 오프회 — 공개 목록에서 빠진 뒤에도 공식 패치(endTime 28:30)는 남아 있다(OPEN 26:50 / START 27:00).
+        self.assertNotIn("portal-idol-3445c76f76", self.by)
+        patch = patches.EVENT_FIELD_PATCHES["portal-idol-3445c76f76"]
+        self.assertEqual(patch["endTime"], "28:30")
+        self.assertEqual(patch["timeText"], "OPEN 26:50 / START 27:00 / CLOSE 28:30")
         # 12/31 카운트다운 행(portal-idol-cbb55d2595)은 2027-01-01 롤오버로 공개 일정에서 빠졌다.
         self.assertNotIn("portal-idol-cbb55d2595", self.by)
 

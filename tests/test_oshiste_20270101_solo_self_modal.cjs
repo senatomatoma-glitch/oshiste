@@ -228,8 +228,9 @@ test('데이터: 松山あおい 실측 반영 — X 26,506 · IG 63,898 · TT 2
   assert.equal(st.x, 26506);
   assert.equal(st.youtube, 75400);
   assert.equal(st.instagram, 63898);
-  assert.equal(st.tiktok, 238672);
-  assert.equal(st.total, 404476);
+  // SNS 합계 랭킹 행은 2027-01-02 싱크의 TikTok 실측 캐시 갱신(238,672 → 238,636)을 반영
+  assert.equal(st.tiktok, 238636);
+  assert.equal(st.total, 404440);
   assert.equal(st.badge, 'X+YT+IG+TT');
   const rec = memberSnsRec('aoi_15candy');
   assert.ok(rec, 'member in idol_member_sns');

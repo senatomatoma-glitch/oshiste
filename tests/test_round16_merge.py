@@ -233,7 +233,7 @@ class Round16NewProfileTests(unittest.TestCase):
         for name in NEWPROF:
             p = self.pby[NORM(name)]
             if name == "ベッド･イン":
-                # unavatar.io/x 는 X 기본 안내 이미지(1202×634)를 돌려줘 사용하지 않는다 → UtaTen 공식 아티스트 이미지.
+                # unavatar.io/x 는 X 기본 안내 이미지(1206×634)를 돌려줘 사용하지 않는다 → UtaTen 공식 아티스트 이미지.
                 self.assertEqual(p.get("photoSource"), "utaten_artist_image", name)
                 self.assertEqual(p.get("photoSourceUrl"),
                                  "https://cdn.utaten.com/uploads/images/artist/11664/image.jpeg", name)
@@ -367,11 +367,11 @@ class Round16CoverageTests(unittest.TestCase):
         self.assertNotIn(JUNK, {n.lower() for n in names})
 
     def test_ranking_untouched(self):
-        self.assertEqual(self.mf["counts"]["members"], 7211)
-        self.assertEqual(self.mf["counts"]["teams"], 1534)
-        self.assertEqual(self.mf["coverage"]["totalMembers"], 8075)
-        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6652,
-                                                 "teamsMajor": 59, "teamsUnderground": 1475})
+        self.assertEqual(self.mf["counts"]["members"], 7303)
+        self.assertEqual(self.mf["counts"]["teams"], 1555)
+        self.assertEqual(self.mf["coverage"]["totalMembers"], 8110)
+        self.assertEqual(self.mf["tierCounts"], {"membersMajor": 559, "membersUnderground": 6744,
+                                                 "teamsMajor": 59, "teamsUnderground": 1496})
         self.assertEqual([m for m in self.mf["members"] if m.get("category") is None], [])
         self.assertEqual([t for t in self.mf["teams"] if t.get("category") is None], [])
 

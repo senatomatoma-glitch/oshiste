@@ -226,7 +226,20 @@ test('자정 넘김 공연: 여러 날 공연·낮 공연 동작은 그대로다
     Date.parse('2027-01-01T03:50:00+09:00'));
 });
 
-test('생성 페이지: HEROINES·SOMO 카드에 data-end-at 과 🌙 종료 칩이 있다', () => {
+function cardIndexRows() {
+  const m = PAGE.match(/<script type="application\/json" id="idol-card-index">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'idol-card-index');
+  return JSON.parse(m[1].replace(/<\\\//g, '</')).rows;
+}
+
+function upcomingOvernightRow() {
+  // 오늘(생성 시점) 이후로 남아 있는 자정 넘김 단발 공연 색인 행 — 종료된 회차가 빠져도 규칙을 검증한다.
+  const rows = cardIndexRows().filter((r) => r[13] && r[8] === r[7] && r[13].slice(0, 10) > r[7]);
+  assert.ok(rows.length >= 1, '자정 넘김 공연 색인 행이 있어야 한다');
+  return rows[0];
+}
+
+test('생성 페이지: 자정 넘김 공연 카드에 data-end-at 과 🌙 종료 칩이 있다', () => {
   assert.ok(TPL.includes('OSHISTE_OVERNIGHT'));
   assert.ok(TPL.includes('function eventEndMs'));
   assert.ok(TPL.includes('function cardEffectiveEndMs'));
@@ -239,41 +252,37 @@ test('생성 페이지: HEROINES·SOMO 카드에 data-end-at 과 🌙 종료 칩
     const m = t.match(/data-id="([^"]+)"/);
     if (m) byId[m[1]] = t;
   }
-  // 2027-01-01 09:46 싱크: 12/31→1/1 HEROINES(portal-idol-ce2b554019)는 03:30 종료 뒤 드롭, SOMO(f4560e74e9)는 1/1 26:20~27:50 → 1/2 03:50 회차.
+  // 2027-01-02 오전 싱크: 12/31→1/1 HEROINES(03:30 종료)·12/31→1/2 SOMO(03:50 종료) 모두 종료 시각이 지나 드롭됐다.
   assert.ok(!byId['portal-idol-ce2b554019'], 'HEROINES 카드는 종료 드롭');
-  for (const [eid, endAt] of [['portal-idol-f4560e74e9', '2027-01-02T03:50+09:00']]) {
-    assert.ok(byId[eid], eid + ' 카드가 생성 페이지에 있다');
-    assert.ok(byId[eid].includes('data-end-at="' + endAt + '"'), byId[eid].slice(0, 400));
-    assert.ok(byId[eid].includes('data-t0="'), eid);
-  }
-  const heroBlock = PAGE_ALL.split('<article class="ticket')[0] + '';
-  assert.ok(heroBlock !== undefined);
+  assert.ok(!byId['portal-idol-f4560e74e9'], 'SOMO 카드는 종료 드롭');
+  const r = upcomingOvernightRow();
+  const eid = r[0];
+  const endAt = r[13];
+  assert.ok(byId[eid], eid + ' 카드가 생성 페이지에 있다');
+  assert.ok(byId[eid].includes('data-end-at="' + endAt + '"'), byId[eid].slice(0, 400));
+  assert.ok(byId[eid].includes('data-t0="'), eid);
   assert.ok(PAGE_ALL.includes('class="night-chip"'), '🌙 종료 칩');
-  assert.ok(PAGE_ALL.includes('data-ko="🌙 1/2 03:50 종료" data-ja="🌙 1/2 3:50 終了"'));
+  const p = endAt.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  const ko = '🌙 ' + Number(p[2]) + '/' + Number(p[3]) + ' ' + p[4] + ':' + p[5] + ' 종료';
+  const ja = '🌙 ' + Number(p[2]) + '/' + Number(p[3]) + ' ' + Number(p[4]) + ':' + p[5] + ' 終了';
+  assert.ok(PAGE_ALL.includes('data-ko="' + ko + '" data-ja="' + ja + '"'), ko + ' / ' + ja);
 });
 
-test('생성 페이지의 실제 카드 데이터로 00:30 · 02:30 · 03:20 · 04:00 JST 시뮬레이션', () => {
-  const m = PAGE.match(/<script type="application\/json" id="idol-card-index">([\s\S]*?)<\/script>/);
-  assert.ok(m, 'idol-card-index');
-  const idx = JSON.parse(m[1].replace(/<\\\//g, '</'));
-  const pick = (id) => {
-    const r = idx.rows.find((row) => row[0] === id);
-    assert.ok(r, id + ' 색인 행');
-    return [r[0], {
-      start: r[7], end: r[8], t0: r[9], t1: r[10], month: String(r[7] || '').slice(0, 7),
-      search: r[11], endAt: r[13] || '',
-    }];
-  };
-  // 2027-01-01 싱크: HEROINES(ce2b554019)는 종료 드롭, SOMO(f4560e74e9)는 1/1 26:20~1/2 03:50 회차.
-  assert.equal(idx.rows.find((row) => row[0] === 'portal-idol-ce2b554019'), undefined, 'HEROINES 색인 행 없음(종료 드롭)');
-  const somo = pick('portal-idol-f4560e74e9');
-  const T_0320_0102 = at('2027-01-01T18:20:00Z');   // 2027-01-02 03:20 JST (종료 03:50 전)
-  const T_0400_0102 = at('2027-01-01T19:00:00Z');   // 2027-01-02 04:00 JST
-  const { ctx } = loadTemplateRuntime([somo], T_0320_0102);
-  ctx.refreshCountdown(T_0320_0102);
-  assert.deepEqual(visibleIds(ctx), ['portal-idol-f4560e74e9'], '종료 30분 전에는 보인다');
-  // 1월 탭 집계에도 이 공연이 들어간다(04:00 에 카드가 빠지기 전에 확인)
-  assert.equal(ctx.monthCounts()['2027-01'], 1);
-  ctx.refreshCountdown(T_0400_0102);
-  assert.deepEqual(visibleIds(ctx), [], '04:00 — SOMO(1/2 03:50 종료) 숨김');
+test('생성 페이지의 실제 카드 데이터로 종료 30분 전엔 보이고 종료 5분 뒤엔 숨는다 (시각 고정 시뮬레이션)', () => {
+  const idx = { rows: cardIndexRows() };
+  const r = upcomingOvernightRow();
+  const cardSpec = [r[0], {
+    start: r[7], end: r[8], t0: r[9], t1: r[10], month: String(r[7] || '').slice(0, 7),
+    search: r[11], endAt: r[13] || '',
+  }];
+  const endMs = Date.parse(r[13]);
+  const before = at(new Date(endMs - 30 * 60 * 1000).toISOString());
+  const after = at(new Date(endMs + 5 * 60 * 1000).toISOString());
+  const { ctx } = loadTemplateRuntime([cardSpec], before);
+  ctx.refreshCountdown(before);
+  assert.deepEqual(visibleIds(ctx), [r[0]], '종료 30분 전에는 보인다');
+  // 시작 월 탭 집계에도 이 공연이 들어간다(종료 뒤 카드가 빠지기 전에 확인)
+  assert.equal(ctx.monthCounts()[cardSpec[1].month], 1);
+  ctx.refreshCountdown(after);
+  assert.deepEqual(visibleIds(ctx), [], '종료 5분 뒤에는 숨김');
 });

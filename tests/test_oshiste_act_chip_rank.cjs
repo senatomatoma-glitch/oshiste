@@ -284,9 +284,9 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   const f = foldTeam('Falench.');
   const n = foldTeam('ネコプラpixx.');
   const s = foldTeam('SUPER JYAPON');
-  assert.equal(f.tierRank, 163); assert.equal(f.rank, 215);
+  assert.equal(f.tierRank, 164); assert.equal(f.rank, 216);  // 2027-01-02 유키 X 병합으로 163→164
   assert.equal(n.tierRank, 267); assert.equal(n.rank, 324);
-  assert.equal(s.tierRank, 700); assert.equal(s.rank, 759);  // 2027-01-01 松山あおい(400위권) 랭킹 진입으로 660→661 · 719→720
+  assert.equal(s.tierRank, 704); assert.equal(s.rank, 763);  // 2027-01-02 유키 X 병합으로 700→704
   assert.ok(f.followersSum > n.followersSum && n.followersSum > s.followersSum, 'followersSum descending');
 
   const { api, body, fetchCalls } = loadApi('ko');
@@ -299,9 +299,9 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   assert.deepEqual(orderOf(c.val), ['Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
   const expect = {
-    'Falench.': { text: '지하 #163', tr: '163', rank: String(f.rank), sum: String(f.followersSum) },
+    'Falench.': { text: '지하 #164', tr: '164', rank: String(f.rank), sum: String(f.followersSum) },
     'ネコプラpixx.': { text: '지하 #267', tr: '267', rank: String(n.rank), sum: String(n.followersSum) },
-    'SUPER JYAPON': { text: '지하 #700', tr: '700', rank: String(s.rank), sum: String(s.followersSum) }
+    'SUPER JYAPON': { text: '지하 #704', tr: '704', rank: String(s.rank), sum: String(s.followersSum) }
   };
   for (const [name, ex] of Object.entries(expect)) {
     const chip = c.byName[name];
@@ -331,9 +331,9 @@ test('JA: 地下 #163 / メジャー #12 표기 — data-lang=ja 로 불러오�
   await settle();
   assert.deepEqual(orderOf(c.val), ['=LOVE', 'Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #163');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #164');
   assert.equal(byClass(c.byName['ネコプラpixx.'], 'chip-rank-badge')[0].textContent, '地下 #267');
-  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #700');
+  assert.equal(byClass(c.byName['SUPER JYAPON'], 'chip-rank-badge')[0].textContent, '地下 #704');
   const major = byClass(c.byName['=LOVE'], 'chip-rank-badge')[0];
   assert.equal(major.textContent, 'メジャー #1');
   assert.ok(major.classList.contains('is-major'), 'major style');
@@ -362,7 +362,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   body.appendChild(c.card);
   api._chipRank.ensure();
   await settle();
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #163');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #164');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, '메이저 #1');
 
   // JA 전환 — 템플릿 applyLang 이 먼저 칩 textContent 를 갈아끼운다(배지 제거)
@@ -370,7 +370,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 0, 'wiped by applyLang');
   api._chipRank.refresh();              // MutationObserver(refreshSoloLabels) 가 부르는 것
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 1, 'one badge after refresh');
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #163');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '地下 #164');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, 'メジャー #1');
   assert.deepEqual(orderOf(c.val), ['=LOVE', 'Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
@@ -378,7 +378,7 @@ test('언어 전환: applyLang 이 칩 textContent 를 갈아끼워 배지가 �
   simulateApplyLang(docEl, 'ko');
   api._chipRank.refresh();
   assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge').length, 1);
-  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #163');
+  assert.equal(byClass(c.byName['Falench.'], 'chip-rank-badge')[0].textContent, '지하 #164');
   assert.equal(byClass(c.byName['=LOVE'], 'chip-rank-badge')[0].textContent, '메이저 #1');
 
   // 여러 번 refresh 해도 배지는 칩당 정확히 1개
@@ -423,8 +423,16 @@ test('랭킹 없는 팀(미수집)·excludeFromRanking·tierRank 없음은 배�
 });
 
 test('tierRank 가 없거나 excludeFromRanking 인 팀에는 빈 — 도 배지도 안 붙인다 (0·빈 문자열 금지)', async () => {
-  const { api, body } = loadApi('ko');
-  const c = buildCard(['狂鳴-ｷｮｳﾒｲ', '테스트무티어']);
+  // 2027-01-02 유키 X 병합으로 狂鳴-ｷｮｳﾒｲ 가 랭킹에 들어와, tierRank 없음·제외 팀은 고정 fixture 로 검증한다.
+  const fixture = {
+    members: [],
+    teams: [
+      { name: '테스트제외', teamKey: '테스트제외', tier: 'underground', category: 'underground', tierRank: 1, rank: 1, followersSum: 99999999, excludeFromRanking: true },
+      { name: '테스트무티어', teamKey: '테스트무티어', tier: 'underground', category: 'underground', tierRank: null, rank: 100, followersSum: 70000 },
+    ]
+  };
+  const { api, body } = loadApi('ko', { followersOverride: fixture });
+  const c = buildCard(['테스트제외', '테스트무티어']);
   body.appendChild(c.card);
   api._chipRank.ensure();
   await settle();
