@@ -109,8 +109,9 @@ function expectedTotal(m, team) {
     if (h && String(rec.handle || '').toLowerCase() === h) {
       const xv = Number(rec.x); if (Number.isFinite(xv) && xv > 0) { sum += xv; any = true; }
     }
-    if (m.instagramUrl) { const iv = Number(rec.instagram); if (Number.isFinite(iv) && iv > 0) { sum += iv; any = true; } }
-    if (m.tiktokUrl) { const tv = Number(rec.tiktok); if (Number.isFinite(tv) && tv > 0) { sum += tv; any = true; } }
+    // 2027-01-02 세나님 IMG_5671·5672 — memberProfiles 에 URL 이 없어도 레코드 실측값(>0)을 합계에 넣는다.
+    { const iv = Number(rec.instagram); if (Number.isFinite(iv) && iv > 0) { sum += iv; any = true; } }
+    { const tv = Number(rec.tiktok); if (Number.isFinite(tv) && tv > 0) { sum += tv; any = true; } }
   }
   if (any) return sum;
   const mr = findRank(m, team);

@@ -72,9 +72,9 @@ test('P0-3: oshi-board.js — idol_teams_index.json(name·nameKo·photo) 만 읽
 });
 
 test('에셋 버전: team-card.js · ranking.js · oshi-board.js 새 버전을 페이지·템플릿이 함께 쓴다', () => {
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102b'));
-  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102b'));
-  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102b'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102c'));
+  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102c'));
+  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102c'));
   assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
   assert.ok(OSHI_BOARD_HTML.includes('assets/oshi-board.js?v=20270102a'));
 });

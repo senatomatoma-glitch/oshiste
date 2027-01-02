@@ -246,7 +246,7 @@ test('team-card.js: memberSnsTotal · sortMemberProfilesBySns · renderMemberPro
     assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
   }
   for (const rel of ['ranking.html', 'idol-stay.html', 'config/idol_stay_template.html']) {
-    assert.ok(read(rel).includes('assets/team-card.js?v=20270102b'), rel + ' :: team-card.js v=20270102a');
+    assert.ok(read(rel).includes('assets/team-card.js?v=20270102c'), rel + ' :: team-card.js v=20270102a');
   }
 });
 
@@ -280,12 +280,14 @@ test('모달(KO) Red Radiance: 한국어 이름도 같은 SNS 합계순', async 
   assert.deepEqual(modalNames(overlay), ['니시모에하', 'Chara', '코미야마사소라', '호시미야호노카', '유즈타니소하', '마츠오토하나']);
 });
 
-test('모달(JA) 東京CuteCute: 겸임 3명도 합계순 — 桃宮唯花 → 西萌葉 → 小見山沙空 → 柚谷双葉 → 白瀬みれい → 有栖れる → 柴田理名', async () => {
+test('모달(JA) 東京CuteCute: 겸임 3명도 합계순 — 西萌葉 → 小見山沙空 → 桃宮唯花 → 柚谷双葉 → 白瀬みれい → 有栖れる → 柴田理名', async () => {
   const { overlay } = await openModal('ja', '東京CuteCute');
-  assert.deepEqual(modalNames(overlay), ['桃宮唯花', '西萌葉', '小見山沙空', '柚谷双葉', '白瀬みれい', '有栖れる', '柴田理名']);
+  // 2027-01-02 IMG_5671·5672: 西萌葉(131,458)·小見山沙空(20,854) 은 이 팀 memberProfiles 에 IG/TT URL 이 없어도
+  // idol_member_sns.json 실측값으로 합계를 계산해 1·2등이 된다(이전엔 X 값만으로 비교).
+  assert.deepEqual(modalNames(overlay), ['西萌葉', '小見山沙空', '桃宮唯花', '柚谷双葉', '白瀬みれい', '有栖れる', '柴田理名']);
   // 새 단독 컷(파란/라벤더 의상) 이걸 그대로 쓴다
   assert.deepEqual(modalImgs(overlay), [
-    'assets/teams/cutecute-m1.webp', 'assets/teams/cutecute-m4.webp', 'assets/teams/cutecute-m5.webp',
+    'assets/teams/cutecute-m4.webp', 'assets/teams/cutecute-m5.webp', 'assets/teams/cutecute-m1.webp',
     'assets/teams/cutecute-m6.webp', 'assets/teams/cutecute-m2.webp', 'assets/teams/cutecute-m7.webp',
     'assets/teams/cutecute-m3.webp'
   ]);
@@ -300,7 +302,7 @@ test('모달: 전부 미수집 팀(ARIStoCRAT)은 기존 공식 순서 그대로
   assert.deepEqual(modalNames(overlay), team.memberProfiles.map((m) => m.name));
 });
 
-test('정렬 규칙(합성 데이터): 합계 내림차순 · 동률은 공식 순서 · 미수집은 뒤로 · 링크 없는 플랫폼 값은 합계에서 제외', async () => {
+test('정렬 규칙(합성 데이터): 합계 내림차순 · 동률은 공식 순서 · 미수집은 뒤로 · 링크 없어도 레코드 실측값은 합계에 포함', async () => {
   const teams = JSON.parse(JSON.stringify(TEAMS));
   teams.teams.push({
     name: '정렬 테스트 팀', nameKo: '정렬 테스트 팀', base: '東京',
@@ -309,7 +311,7 @@ test('정렬 규칙(합성 데이터): 합계 내림차순 · 동률은 공식 �
       { name: 'B', nameKo: 'B', xUrl: 'https://x.com/sort_b' },                                  // 100 (동률)
       { name: 'C', nameKo: 'C' },                                                                // 미수집
       { name: 'D', nameKo: 'D', xUrl: 'https://x.com/sort_d' },                                  // 300
-      { name: 'F', nameKo: 'F', xUrl: 'https://x.com/sort_f' }                                   // 50 (IG 값은 링크 없어 제외)
+      { name: 'F', nameKo: 'F', xUrl: 'https://x.com/sort_f' }                                   // 50 + IG 999,999 (링크 없어도 실측값 포함)
     ]
   });
   const memberSns = JSON.parse(JSON.stringify(MEMBER_SNS));
@@ -320,7 +322,7 @@ test('정렬 규칙(합성 데이터): 합계 내림차순 · 동률은 공식 �
     { handle: 'sort_f', x: 50, instagram: 999999, tiktok: null }
   );
   const { overlay } = await openModal('ja', '정렬 테스트 팀', { teams, memberSns });
-  assert.deepEqual(modalNames(overlay), ['D', 'A', 'B', 'F', 'C']);
+  assert.deepEqual(modalNames(overlay), ['F', 'D', 'A', 'B', 'C']);
 });
 
 test('정렬 규칙(결승): A 가 IG 링크를 가지면 IG 실측값도 합계에 더해진다', async () => {

@@ -152,10 +152,10 @@ class Ochame6FixTests(unittest.TestCase):
         self.assertIn("if (grp.wbrAfter) parent.appendChild(el(\"wbr\"));", js)
         self.assertIn("return g.wbrAfter ? html + \"<wbr>\" : html;", js)
         stay_html = (ROOT / "idol-stay.html").read_text(encoding="utf-8")
-        self.assertIn("assets/team-card.js?v=20270102b", stay_html)
+        self.assertIn("assets/team-card.js?v=20270102c", stay_html)
         self.assertIn("assets/team-card.css?v=20270101b", stay_html)
         tpl = (ROOT / "config/idol_stay_template.html").read_text(encoding="utf-8")
-        self.assertIn("assets/team-card.js?v=20270102b", tpl)
+        self.assertIn("assets/team-card.js?v=20270102c", tpl)
 
     def test_profiles_and_teams_consistent(self):
         for key in ("name", "bioJa", "members", "membersKo", "memberProfiles", "links"):

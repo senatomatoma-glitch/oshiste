@@ -1,0 +1,110 @@
+/* OSHISTE_EVENT_POSTERS — A안(오른쪽 80×106 둥근 썸네일) + 탭 확대 모달 (2027-01-02 세나님 승인)
+   · 목록: 카드 오른쪽 작은 썸네일(loading="lazy" decoding="async" · object-fit:cover)
+   · 포스터 없음/로드 실패(onerror): 썸네일 영역만 숨기고 기존 텍스트 카드 레이아웃 그대로
+   · 탭: 원본 비율 그대로 확대 모달 + 공연명/일시/장소 + 출처 + 티켓 보기 + 닫기 */
+
+/* ── A안: 오른쪽 작은 썸네일 ── */
+.poster-row { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.poster-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.poster-thumb {
+  position: relative; flex: 0 0 auto; width: 80px; height: 106px; padding: 0; border: 0;
+  border-radius: 12px; overflow: hidden; background: #F6EDF1; cursor: pointer; display: block;
+  box-shadow: 0 4px 12px rgba(242, 120, 155, 0.22), 0 0 0 1.5px #F3E4E9;
+  -webkit-tap-highlight-color: transparent;
+}
+.poster-thumb img { width: 100%; height: 106px; object-fit: cover; object-position: 50% 20%; display: block; }
+.poster-thumb .poster-tag {
+  position: absolute; left: 5px; top: 5px; padding: 1px 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.93); color: var(--accent-strong);
+  font-size: 8.5px; font-weight: 800; line-height: 1.5; pointer-events: none; white-space: nowrap;
+}
+.poster-zoom {
+  position: absolute; right: 5px; bottom: 5px; width: 21px; height: 21px; border-radius: 50%;
+  background: rgba(74, 63, 68, 0.72); color: #fff; font-size: 10px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+}
+.poster-thumb:active { transform: scale(0.97); }
+.poster-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .poster-thumb:hover { box-shadow: 0 6px 16px rgba(242, 120, 155, 0.32), 0 0 0 1.5px var(--pink); }
+}
+html[data-lang="ja"] .poster-thumb .poster-tag { font-family: var(--font-display); font-weight: 700; }
+
+/* ── 탭 확대 모달 ── */
+body.poster-modal-open { overflow: hidden; }
+.poster-modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+}
+.poster-modal[hidden] { display: none !important; }
+.poster-modal-bg { position: absolute; inset: 0; background: rgba(58, 46, 51, 0.72); }
+.poster-modal-card {
+  position: relative; width: min(430px, 100%); max-height: calc(100svh - 36px);
+  display: flex; flex-direction: column; background: #fff; border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(40, 20, 30, 0.38); overflow: hidden;
+}
+.poster-modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 10px 9px 14px; border-bottom: 1.5px dashed var(--stub-line); flex: 0 0 auto;
+}
+.poster-modal-head-t {
+  font-size: 12.5px; font-weight: 800; color: var(--stub-ink);
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.poster-modal-head-t .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto;
+}
+.poster-modal-close {
+  width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 999px;
+  background: var(--pink-soft); color: var(--accent-strong); font-weight: 800; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto;
+}
+.poster-modal-close:active { transform: scale(0.94); }
+.poster-modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.poster-modal-imgwrap {
+  background: #F7F1F4; flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; display: flex; justify-content: center;
+}
+.poster-modal-imgwrap img { width: 100%; height: auto; max-height: 62svh; object-fit: contain; display: block; }
+.poster-modal-info {
+  padding: 11px 14px calc(14px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto; min-width: 0;
+}
+.poster-modal-artist {
+  font-family: var(--font-display); font-size: 20px; line-height: 1.2; color: var(--stub-ink);
+  margin: 0; overflow-wrap: anywhere;
+}
+.poster-modal-meta { font-size: 12px; font-weight: 700; color: var(--stub-muted); overflow-wrap: anywhere; }
+.poster-modal-src {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px; background: var(--mint-soft);
+  border: 1px solid #9DE8CC; color: var(--mint-strong); font-size: 10.5px; font-weight: 800;
+}
+.poster-modal-actions { display: flex; gap: 8px; margin-top: 2px; }
+.poster-modal-actions .btn-ticket {
+  flex: 1 1 auto; min-height: 44px; height: 44px; border-radius: 12px; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.poster-modal-actions .btn-ticket[hidden] { display: none; }
+.poster-modal-close-btn {
+  flex: 0 0 auto; min-height: 44px; height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1.5px solid var(--stub-line); background: #fff; color: var(--stub-ink);
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+}
+.poster-modal-close-btn:active { transform: scale(0.96); }
+.poster-modal-close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[data-lang="ja"] .poster-modal-artist,
+html[data-lang="ja"] .poster-modal-head-t,
+html[data-lang="ja"] .poster-modal-close-btn,
+html[data-lang="ja"] .poster-modal-actions .btn-ticket { font-family: var(--font-display); font-weight: 700; }
+@media (max-width: 599.98px) {
+  .poster-row { gap: 8px; }
+  .poster-modal-card { width: 100%; max-height: calc(100svh - 24px); border-radius: 20px; }
+  .poster-modal { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .poster-modal-imgwrap img { max-height: 58svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-thumb, .poster-thumb img, .poster-modal-card { transition: none !important; animation: none !important; }
+}

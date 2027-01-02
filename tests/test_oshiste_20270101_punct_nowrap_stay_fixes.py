@@ -85,9 +85,12 @@ class NemuNameAndPhotoTests(unittest.TestCase):
         self.assertEqual(idol_ja_ko.ja_to_ko("来未あい"), "쿠루미아이")
         teams = json.loads(read("data/idol_teams.json"))["teams"]
         alias = [t for t in teams if t.get("name") == "來未あい"]
-        self.assertEqual(len(alias), 1)
-        self.assertEqual(alias[0].get("aliasOf"), "来未あい")
-        self.assertEqual(alias[0].get("nameKo"), "쿠루미아이")
+        # 2027-01-02 자동 동기화가 별칭 행을 정본(来未あい)의 aliases 로 합쳤다 — 별칭 행이 있으면 정본 연결을,
+        # 없으면 정본 aliases 에 來未あい 가 남아 있는지 확인한다(음역·링크 회귀 가드는 그대로).
+        if alias:
+            self.assertEqual(len(alias), 1)
+            self.assertEqual(alias[0].get("aliasOf"), "来未あい")
+            self.assertEqual(alias[0].get("nameKo"), "쿠루미아이")
         canon = [t for t in teams if t.get("name") == "来未あい"][0]
         self.assertEqual(canon.get("nameKo"), "쿠루미아이")
         self.assertIn("來未あい", canon.get("aliases") or [])
@@ -116,7 +119,7 @@ class PunctHelperWiringTests(unittest.TestCase):
         self.assertIn("appendJaPunct(pn, privacyNotice)", js)
         for page in ("idol-stay.html", "ranking.html", "config/idol_stay_template.html"):
             text = read(page)
-            self.assertIn("assets/team-card.js?v=20270102b", text, page)
+            self.assertIn("assets/team-card.js?v=20270102c", text, page)
             self.assertIn("assets/team-card.css?v=20270101b", text, page)
 
 

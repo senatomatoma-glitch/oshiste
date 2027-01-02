@@ -2070,6 +2070,7 @@
   </style>
   <link rel="stylesheet" href="assets/team-card.css?v=20270101b">
   <link rel="stylesheet" href="assets/home-btn.css?v=20261228a">
+  <link rel="stylesheet" href="assets/event-posters.css?v=20270102a">
   <!--IDOL_JSONLD-->
   <meta name="google-site-verification" content="sYOV-07I9zbLm1mX8ibwmbPmfDalwxr930BxmKNOGNU" />
   <!-- Google tag (gtag.js) -->
@@ -2362,6 +2363,27 @@
     </div>
   </section>
   <div class="share-toast" id="share-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- OSHISTE_EVENT_POSTERS — 공식 포스터 확대 모달 (A안: 오른쪽 80×106 썸네일 탭 → 확대, 2027-01-02) -->
+  <div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-artist" aria-hidden="true" hidden>
+    <div class="poster-modal-bg" data-poster-close></div>
+    <div class="poster-modal-card" role="document">
+      <div class="poster-modal-head">
+        <span class="poster-modal-head-t"><span class="dot" aria-hidden="true"></span><span data-ko="공식 포스터" data-ja="公式ポスター">공식 포스터</span></span>
+        <button class="poster-modal-close" id="poster-modal-close" type="button" data-poster-close aria-label="닫기" data-aria-ko="닫기" data-aria-ja="閉じる">✕</button>
+      </div>
+      <div class="poster-modal-imgwrap"><img id="poster-modal-img" alt=""></div>
+      <div class="poster-modal-info">
+        <h3 class="poster-modal-artist" id="poster-modal-artist"></h3>
+        <div class="poster-modal-meta" id="poster-modal-meta"></div>
+        <span class="poster-modal-src" id="poster-modal-src"></span>
+        <div class="poster-modal-actions">
+          <a class="btn-ticket" id="poster-modal-ticket" href="#" target="_blank" rel="noopener noreferrer" data-ko="🎫 티켓 보기 ↗" data-ja="🎫 チケットを見る ↗">🎫 티켓 보기 ↗</a>
+          <button class="poster-modal-close-btn" type="button" data-poster-close data-ko="닫기" data-ja="閉じる">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="application/json" id="idol-card-index">__IDOL_INDEX_JSON__</script>
   <script>
@@ -5009,6 +5031,7 @@
       });
     })();
   </script>
-  <script src="assets/team-card.js?v=20270102b" defer></script>
+  <script src="assets/team-card.js?v=20270102c" defer></script>
+  <script src="assets/event-posters.js?v=20270102a" defer></script>
 </body>
 </html>

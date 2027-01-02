@@ -1656,8 +1656,11 @@
     if (rec) {
       var h = handleFromXUrl(m.xUrl);
       if (h && String(rec.handle || "").toLowerCase() === h) addMemberRankRow(rows, rec, "x");
-      if (m.instagramUrl) addMemberRankRow(rows, rec, "instagram");
-      if (m.tiktokUrl) addMemberRankRow(rows, rec, "tiktok");
+      // 2027-01-02 세나님 IMG_5671·5672 — memberProfiles 에 instagramUrl/tiktokUrl 이 빠져 있어도
+      // idol_member_sns.json 레코드의 실측값(IG · TT >0)이 있으면 배지에 반드시 싣는다.
+      // (예: W.ダブルヴィー らん(@w_ran__) — memberProfiles 엔 xUrl 만 있지만 TT 125,900 실측)
+      addMemberRankRow(rows, rec, "instagram");
+      addMemberRankRow(rows, rec, "tiktok");
     }
     if (!rows.length) {
       var mr = findMemberRank(m, team, team && team.name);
@@ -1689,13 +1692,25 @@
 
   /* 🔗 멤버 개인 SNS 아이콘 버튼 — memberProfiles 의 xUrl · instagramUrl · tiktokUrl 중 있는 것만
    * 같은 크기의 작은 아이콘 버튼으로 한 줄(flex-wrap: nowrap · gap 4px)에 나란히 싣는다.
+   * 2027-01-02 세나님 IMG_5671·5672 — memberProfiles 에 URL 이 빠졌어도 idol_member_sns.json 레코드에
+   * 실측값(>0)과 공식 URL 이 있으면 그 링크를 아이콘으로 싣는다(있을 때만 · 형식 검증 후).
    * 초등학생 보호(hidePhotosAndMemberX · 제외 멤버)는 memberProfilesView 가 링크를 비워 숨긴다. */
   function memberSnsIconRow(m, display, tr) {
     if (m.restricted) return null;
+    var rec = findMemberSnsRecord(m);
+    function recordUrl(plat) {
+      if (!rec) return "";
+      var v = Number(rec[plat]);
+      if (!isFinite(v) || v <= 0) return "";
+      var u = String(rec[plat + "Url"] || "").trim();
+      if (plat === "instagram") return /^https:\/\/(?:www\.)?instagram\.com\//i.test(u) ? u : "";
+      if (plat === "tiktok") return /^https:\/\/(?:www\.)?tiktok\.com\//i.test(u) ? u : "";
+      return "";
+    }
     var defs = [
       { key: "x", label: "X", url: m.xUrl, cls: "tc-mp-x tc-mp-sns tc-mp-sns--x" },
-      { key: "instagram", label: "Instagram", url: m.instagramUrl, cls: "tc-mp-sns tc-mp-sns--instagram" },
-      { key: "tiktok", label: "TikTok", url: m.tiktokUrl, cls: "tc-mp-sns tc-mp-sns--tiktok" }
+      { key: "instagram", label: "Instagram", url: m.instagramUrl || recordUrl("instagram"), cls: "tc-mp-sns tc-mp-sns--instagram" },
+      { key: "tiktok", label: "TikTok", url: m.tiktokUrl || recordUrl("tiktok"), cls: "tc-mp-sns tc-mp-sns--tiktok" }
     ];
     var box = null;
     defs.forEach(function (d) {
@@ -1784,7 +1799,8 @@
    * 팀 모달 「メンバー」 그리드의 표시 순서만 SNS 팔로워 합계(수집된 X + IG + TT 실측합) 내림차순으로 그린다.
    * 데이터(memberProfiles) 원본 배열 순서는 바꾸지 않는다.
    *  · 합계 = memberRankBadges 가 보여 주는 값과 같은 규칙: idol_member_sns.json 레코드에서
-   *    X(핸들 일치 시) · IG(instagramUrl 있을 때) · TT(tiktokUrl 있을 때) 의 실측값(>0) 합.
+   *    X(핸들 일치 시) · IG · TT 의 실측값(>0) 합 — 2027-01-02 세나님 IMG_5671·5672 로
+   *    memberProfiles 의 instagramUrl/tiktokUrl 유무에 의존하지 않는다(레코드 실측값이 있으면 합산).
    *    레코드가 없으면 X 랭킹(idol_member_followers.json) followers 로 폴백.
    *  · 숫자가 하나도 없는 멤버(미수집 · 초등학생 보호)는 뒤로 보내고, 동률 · 미수집끼리는
    *    기존 공식 순서를 그대로 둔다(안정 정렬 · 전부 미수집인 팀은 순서 변화 없음). */
@@ -1798,14 +1814,11 @@
         var xv = Number(rec.x);
         if (isFinite(xv) && xv > 0) { sum += xv; any = true; }
       }
-      if (m.instagramUrl) {
-        var iv = Number(rec.instagram);
-        if (isFinite(iv) && iv > 0) { sum += iv; any = true; }
-      }
-      if (m.tiktokUrl) {
-        var tv = Number(rec.tiktok);
-        if (isFinite(tv) && tv > 0) { sum += tv; any = true; }
-      }
+      // memberProfiles 에 SNS URL 이 없어도 레코드의 IG · TT 실측값(>0)을 합계에 반영한다.
+      var iv = Number(rec.instagram);
+      if (isFinite(iv) && iv > 0) { sum += iv; any = true; }
+      var tv = Number(rec.tiktok);
+      if (isFinite(tv) && tv > 0) { sum += tv; any = true; }
     }
     if (any) return sum;
     var mr = findMemberRank(m, team, team && team.name);
