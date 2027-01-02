@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import oshiste_event_end as event_end       # noqa: E402
 import oshiste_event_patches as patches     # noqa: E402
 import oshiste_time_autofill as ta          # noqa: E402
 import sync_idol_stay as idol               # noqa: E402
@@ -229,6 +230,10 @@ WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal
                      "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 # 2027-01-02 오전 자동싱크로 1/3~1/5 새 공연 3건 추가 — 아직 시각 미확인(시간 추정 0).
 LATE_DRIFT_0102 = ("portal-tige-98be86194e", "portal-tige-f05c61098e", "portal-tige-753c4a2094")
+# 정본 행이 아직 공개 플래너에 있어야 하는 공연의 날짜 — 종료 시각이 지나 빠졌을 때 롤오버 확인용.
+CANON_DAY = {"portal-tige-3a4d3b250d": "2027-01-02", "portal-tige-47752f50dd": "2027-01-03",
+             "portal-idol-13b138f1ac": "2027-01-04", "auto-clubdrop-58566": "2027-01-04",
+             "portal-idol-b7616ee3b1": "2027-01-04", "portal-idol-ce2ffceb9d": "2027-01-04"}
 
 
 class D1D3TimesDataTests(unittest.TestCase):
@@ -241,6 +246,26 @@ class D1D3TimesDataTests(unittest.TestCase):
         cls.prof = _load("data/idol_team_profiles.json")["teams"]
         cls.tby = {_norm(t["name"]): t for t in cls.teams if t.get("name")}
         cls.pby = {_norm(p["name"]): p for p in cls.prof if p.get("name")}
+
+    def _planner_ok_or_rolled_over(self, eid, day):
+        """공연이 플래너에 없으면 '실제 종료 시각이 지나 정상 롤오버'된 것인지 확인한다 → 롤오버면 True.
+
+        플래너에 아직 있으면 False(호출부는 기존 단언을 그대로 수행한다).
+        없을 때: 포털 원문(data/idol_portal_events.json)에 남아 있으면 플래너 생성 시점에 실제 종료
+        시각(endAt)이 지났어야 하고, 포털 원문에서도 빠진 뒤면 플래너 생성 시점이 공연 날짜(day)
+        다음 날이어야 한다. 둘 다 아니면 '끝나서 빠진 것'이 아니므로 실패시킨다(가짜 통과 금지).
+        """
+        if eid in self.planner:
+            return False
+        gen = datetime.datetime.fromisoformat(_load("data/idol_planner_events.json")["generatedAt"])
+        src = self.portal.get(eid)
+        if src is not None:
+            self.assertTrue(event_end.ended_by_now(src, gen),
+                            (eid, event_end.effective_end_iso(src), gen.isoformat()))
+        else:
+            self.assertGreater(gen.date().isoformat(), day,
+                               "%s: 플래너·포털 원문에 없는데 아직 공연 날짜가 지나지 않았다 (생성 %s)" % (eid, gen.isoformat()))
+        return True
 
     def test_missing_times_before_after(self):
         c = self.mt["counts"]
@@ -316,33 +341,57 @@ class D1D3TimesDataTests(unittest.TestCase):
         if "portal-idol-31a926d8b0" in self.planner:
             self.assertEqual(self.planner["portal-idol-31a926d8b0"]["t1"], "16:10")
         # S.U.B TOKYO 1/2 「アイドル放課後プロジェクト」 — RURU:MERRY 공식 18:05~18:35 + 촬영회 19:45 까지 보이게.
-        self.assertEqual(self.planner["portal-tige-3a4d3b250d"]["t1"], "19:45")
+        if not self._planner_ok_or_rolled_over("portal-tige-3a4d3b250d", "2027-01-02"):
+            self.assertEqual(self.planner["portal-tige-3a4d3b250d"]["t1"], "19:45")
 
     def test_20270102_steering_followup_single_cards(self):
         """세나님 팀원 확인(1/2 11장) 후속 — 공식 원문 대조 결과."""
         jan2 = [e for e in self.planner.values() if e.get("start") == "2027-01-02"]
+        # ①~③⑦ 은 모두 2027-01-02 공연 — 실제 종료 시각이 지나면 공개 플래너에서 정상 롤오버된다.
+        # 그때는 _planner_ok_or_rolled_over 로 '끝나서 빠진 것'인지 확인하고, 남아 있을 때만 카드 단언을 한다.
         # ① S.U.B TOKYO アイドル放課後プロジェクト 4장 → 공식 TIGET 카드 1장.
         sub = [e for e in jan2 if "放課後プロジェクト" in (e.get("artistJa") or "")]
-        self.assertEqual([e["id"] for e in sub], ["portal-tige-3a4d3b250d"])
-        self.assertEqual(sub[0]["timeKo"], "OPEN 12:30 / START 13:00 / CLOSE 19:45")
+        if self._planner_ok_or_rolled_over("portal-tige-3a4d3b250d", "2027-01-02"):
+            self.assertEqual(sub, [])
+        else:
+            self.assertEqual([e["id"] for e in sub], ["portal-tige-3a4d3b250d"])
+            self.assertEqual(sub[0]["timeKo"], "OPEN 12:30 / START 13:00 / CLOSE 19:45")
         # ② アルテミスの翼 リリイベ — 시간 있는 카드 1장(OPEN 15:40 / START 16:00), 빈 시간 중복 제거.
         art = [e for e in jan2 if "アルテミス" in (e.get("artistJa") or "")]
-        self.assertEqual([e["id"] for e in art], ["portal-idol-ee898873d9"])
-        self.assertEqual(art[0]["timeKo"], "OPEN 15:40 / START 16:00")
+        if self._planner_ok_or_rolled_over("portal-idol-ee898873d9", "2027-01-02"):
+            self.assertEqual(art, [])
+        else:
+            self.assertEqual([e["id"] for e in art], ["portal-idol-ee898873d9"])
+            self.assertEqual(art[0]["timeKo"], "OPEN 15:40 / START 16:00")
         # ③ ROOKEY♡ROOKEYS — TicketDive 카드 1장 · 제목 2026/1/2 오타 → 2027/1/2 수정.
+        # 2027-01-02 13:32 자동싱크: 1/2 OPEN 11:00 / START 11:30 → 실제 종료 시각 13:30(JST) 경과로 공개 플래너에서 롤오버됐다.
         rk = [e for e in jan2 if "ROOKEY" in (e.get("artistJa") or "")]
-        self.assertEqual([e["id"] for e in rk], ["portal-tick-14ed196285"])
-        self.assertEqual(rk[0]["artistJa"], "2027/1/2(土) 「体験版！ROOKEY♡ROOKEYS」")
+        if self._planner_ok_or_rolled_over("portal-tick-14ed196285", "2027-01-02"):
+            self.assertEqual(rk, [])
+            # 끝나서 빠진 것 — 제목 연도 수정 패치는 남아 있다(다시 들어와도 2026/1/2 오타가 아니다).
+            self.assertEqual(patches.EVENT_FIELD_PATCHES["portal-tick-14ed196285"]["artist"],
+                             "2027/1/2(土) 「体験版！ROOKEY♡ROOKEYS」")
+        else:
+            self.assertEqual([e["id"] for e in rk], ["portal-tick-14ed196285"])
+            self.assertEqual(rk[0]["artistJa"], "2027/1/2(土) 「体験版！ROOKEY♡ROOKEYS」")
+            self.assertEqual(rk[0]["timeKo"], "OPEN 11:00 / START 11:30")
         self.assertNotIn("2026/1/2", json.dumps(jan2, ensure_ascii=False))
-        self.assertEqual(rk[0]["timeKo"], "OPEN 11:00 / START 11:30")
         # ⑦ SeedS 初詣 — 일반 라이브가 아니라 初詣・参拝+特典会 팬 이벤트(集合 13:00 · JR原宿駅竹下通り口改札前 · 参加無料).
-        seeds = self.planner["portal-tige-73f4537e58"]
-        self.assertEqual(seeds["t0"], "13:00")
-        self.assertTrue(seeds["timeKo"].startswith("집합 13:00"))
-        self.assertIn("JR하라주쿠역", seeds["timeKo"])
-        self.assertIn("集合 13:00", seeds["timeJa"])
-        self.assertIn("初詣", seeds["timeJa"])
-        self.assertIn("特典会", seeds["timeJa"])
+        seeds = self.planner.get("portal-tige-73f4537e58")
+        if seeds is None:
+            self.assertTrue(self._planner_ok_or_rolled_over("portal-tige-73f4537e58", "2027-01-02"))
+            # 끝나서 빠진 것이어도 공식 확인 패치(집합 13:00 · 初詣)는 남아 있다.
+            seed_patch = patches.EVENT_FIELD_PATCHES["portal-tige-73f4537e58"]
+            self.assertEqual(seed_patch["startTime"], "13:00")
+            self.assertIn("집합 13:00", seed_patch["time"])
+            self.assertIn("初詣", seed_patch["timeJa"])
+        else:
+            self.assertEqual(seeds["t0"], "13:00")
+            self.assertTrue(seeds["timeKo"].startswith("집합 13:00"))
+            self.assertIn("JR하라주쿠역", seeds["timeKo"])
+            self.assertIn("集合 13:00", seeds["timeJa"])
+            self.assertIn("初詣", seeds["timeJa"])
+            self.assertIn("特典会", seeds["timeJa"])
         # ④⑤⑥⑧⑨ 팀원 확인값 = 공식 페이지 파싱값 그대로. (1/2 공연은 종료·소스 갱신으로 공개 목록에서 빠질 수 있어 남은 행만 확인)
         for eid, want_time in (("portal-tige-319da1ce7f", "OPEN 11:00 / START 11:20"),
                                ("portal-idol-7edf2cdfa6", "OPEN 12:30 / START 13:00"),
@@ -368,9 +417,12 @@ class D1D3TimesDataTests(unittest.TestCase):
             if canon in ("portal-tige-3a4d3b250d", "portal-tige-47752f50dd",
                          "portal-idol-13b138f1ac", "auto-clubdrop-58566", "portal-idol-b7616ee3b1",
                          "portal-idol-ce2ffceb9d"):
-                self.assertIn(canon, self.planner, canon)
-        self.assertEqual(self.planner["portal-idol-13b138f1ac"]["t0"], "16:30")
-        self.assertEqual(self.planner["portal-idol-b7616ee3b1"]["t0"], "19:20")
+                # 종료 시각이 지나 정상 롤오버된 공연은 빠져 있을 수 있다 — '끝나서 빠진 것'인지만 확인한다.
+                if not self._planner_ok_or_rolled_over(canon, CANON_DAY[canon]):
+                    self.assertIn(canon, self.planner, canon)
+        for eid, want_t0 in (("portal-idol-13b138f1ac", "16:30"), ("portal-idol-b7616ee3b1", "19:20")):
+            if not self._planner_ok_or_rolled_over(eid, CANON_DAY[eid]):
+                self.assertEqual(self.planner[eid]["t0"], want_t0, eid)
 
     def test_goal2_non_team_placeholders_removed(self):
         for name in ("女性ＭＣ", "ＳＨＯＷＲＯＯＭイベント上位"):
@@ -400,8 +452,9 @@ class D1D3TimesDataTests(unittest.TestCase):
             if eid not in self.planner:
                 continue  # 1/2 공연이 종료 시각 경과로 공개 목록에서 빠짐
             self.assertEqual(self.planner[eid]["cat"], "artist", eid)
-        # 1/5 Bloom 13th Anniversary(출연 LIZA=idol) 합동공연은 chika 유지.
-        self.assertEqual(self.planner["portal-tick-948b64c79d"]["cat"], "chika")
+        # 1/5 Bloom 13th Anniversary(출연 LIZA=idol) 합동공연은 chika 유지 (종료 시각 경과로 롤오버되면 건너뛴다).
+        if not self._planner_ok_or_rolled_over("portal-tick-948b64c79d", "2027-01-05"):
+            self.assertEqual(self.planner["portal-tick-948b64c79d"]["cat"], "chika")
 
     def test_goal2_kastella_aliases(self):
         for alias in ("かすみ草とステラ２期生", "かすみ草とステラ３期生"):

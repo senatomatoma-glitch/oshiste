@@ -133,11 +133,28 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
                 self.assertIsNone(m, (name, rec["bioJa"]))
             self.assertEqual(bool(m) and int(m.group(1)) == len(members) or not bio, True, name)
 
+    def _trow(self, team):
+        """teams 문서에서 팀 행 찾기 — 팀명 표기 차이를 정규화해서 대조한다.
+
+        teams 문서의 팀명은 그 시점 공연 출연진 표기에서 온다(예: 프로필 'SAI ²Rium' vs
+        출연진 'SAI²Rium' — NFKC 정규화하면 같은 키 sai2rium). 그래서 표기가 바뀌어도
+        찾을 수 있게 _norm_name 으로 한 번 더 대조하고, 그래도 없으면(이벤트 롤오버로
+        teams 문서에서 팀 행이 빠진 경우) None 을 돌려준다.
+        """
+        row = self.tby.get(team.replace("...", "…")) or self.tby.get(team)
+        if row is not None:
+            return row
+        key = idol._norm_name(team)
+        return next((r for r in self.teams["teams"] if idol._norm_name(r.get("name") or "") == key), None)
+
     def test_teams_mirror_profiles(self):
         for name, (members, mc, bio) in EXPECT.items():
             # teams 문서는 팀명 표기를 정규화한다(PATI PATI CANDY...☆ → PATI PATI CANDY…☆)
             # 2027-01-01 싱크부터 teams 문서 팀명 표기는 "..." 그대로(PATI PATI CANDY...☆) — 두 표기 모두 대조한다.
-            row = self.tby.get(name.replace("...", "…")) or self.tby.get(name) or next(r for r in self.teams["teams"] if r["name"] == name)
+            # (2027-01-02 13:32 싱크: SAI ²Rium → SAI²Rium 처럼 출연진 표기에 따라 공백만 달라질 수 있어 _trow 로 정규화 대조)
+            row = self._trow(name)
+            if row is None:
+                continue  # 이벤트 롤오버로 teams 문서에서 빠진 팀 — 프로필 문서 검증(test_profiles_members_and_bio)은 그대로 유지
             self.assertEqual(row["members"], members, name)
             self.assertEqual([m["name"] for m in row["memberProfiles"]], members, name)
             if bio:
@@ -163,8 +180,9 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
             rec = self.pby[team]
             self.assertNotIn(name, rec["members"], (team, name))
             self.assertNotIn(name, [m["name"] for m in rec["memberProfiles"]], (team, name))
-            trow = self.tby.get(team.replace("...", "…")) or self.tby.get(team) or next(r for r in self.teams["teams"] if r["name"] == team)
-            self.assertNotIn(name, trow["members"], (team, name))
+            trow = self._trow(team)
+            if trow is not None:  # 롤오버로 teams 문서에서 빠진 팀은 위 프로필 문서 부재 확인을 그대로 유지한다
+                self.assertNotIn(name, trow["members"], (team, name))
             if handle:
                 for doc_teams in (self.prof["teams"], self.teams["teams"]):
                     for t in doc_teams:
