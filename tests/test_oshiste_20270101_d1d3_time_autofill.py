@@ -224,12 +224,17 @@ DROPPED_DUPLICATES = (
     "portal-idol-06deb04329", "portal-idol-69390c5e24", "portal-idol-54335966b3",
 )
 DROPPED_NON_ADMISSION = "portal-tige-a252ec5abb"
-UNCONFIRMED = ("portal-idol-fc24155b77", "portal-idol-5e6f21303a", "portal-idol-9e49b9b5a1")
+# 2027-01-03 자동싱크: portal-idol-9e49b9b5a1 은 timetree 공식 시각(OPEN 16:45 / START 17:00 · 1/4) 실측으로 해소.
+UNCONFIRMED = ("portal-idol-fc24155b77", "portal-idol-5e6f21303a")
 NEW_UNCONFIRMED_20270102 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692", "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 WINDOW_EXTRA_0105 = ("portal-idol-16573651db", "portal-idol-8adf783809", "portal-idol-9b6eff7692",
                      "portal-idol-c836dbc5b5", "portal-tige-4e0e45762e")
 # 2027-01-02 오전 자동싱크로 1/3~1/5 새 공연 3건 추가 — 아직 시각 미확인(시간 추정 0).
 LATE_DRIFT_0102 = ("portal-tige-98be86194e", "portal-tige-a9fe492b14", "portal-tige-753c4a2094")
+# 2027-01-03 자동싱크에서 새로 들어온 시각 미확인 공연(1/3~1/6) — 시간 추정 0.
+NEW_MISSING_0103 = ("auto-vijon-55998", "portal-idol-13741472f7", "portal-idol-13d801eb08", "portal-idol-1a4375a017",
+                    "portal-idol-2f12fcf1c9", "portal-idol-4409d32fc6", "portal-idol-53e1810e41", "portal-idol-7f424f6e47",
+                    "portal-idol-ddf2d9fc6e", "portal-idol-e60dfc0cc8", "portal-idol-f716136612")
 # 정본 행이 아직 공개 플래너에 있어야 하는 공연의 날짜 — 종료 시각이 지나 빠졌을 때 롤오버 확인용.
 CANON_DAY = {"portal-tige-3a4d3b250d": "2027-01-02", "portal-tige-47752f50dd": "2027-01-03",
              "portal-idol-13b138f1ac": "2027-01-04", "auto-clubdrop-58566": "2027-01-04",
@@ -281,16 +286,18 @@ class D1D3TimesDataTests(unittest.TestCase):
 
     def test_missing_times_before_after(self):
         c = self.mt["counts"]
-        self.assertEqual(c["missingTimesToday"], 0)
+        # 2027-01-03 자동싱크로 새 공연이 들어와 오늘(1/3) 미확인 1건 · 전체 18건 — 상한만 갱신, 시간 추정은 여전히 0.
+        self.assertLessEqual(c["missingTimesToday"], 1)
         self.assertEqual(c["noticePattern"], 0)
         self.assertFalse(c["byDay"].get("2027-01-02"))       # 1/2 11건 → 0건
         # 2027-01-02 낮 자동싱크로 1/3~1/5 새 공연 3건이 더 들어와 미확인 11건(1/3 3 · 1/4 2 · 1/5 6) — 상한만 갱신, 시간 추정은 여전히 0.
         self.assertLessEqual(c["byDay"].get("2027-01-03", 0), 3)
         self.assertLessEqual(c["byDay"].get("2027-01-04", 0), 2)
         self.assertLessEqual(c["byDay"].get("2027-01-05", 0), 6)
-        self.assertLessEqual(c["missingTimes"], 11)
+        self.assertLessEqual(c["byDay"].get("2027-01-06", 0), 11)
+        self.assertLessEqual(c["missingTimes"], 18)
         self.assertTrue({r["id"] for r in self.mt["missingTimes"]}
-                        <= set(UNCONFIRMED) | set(WINDOW_EXTRA_0105) | set(LATE_DRIFT_0102))
+                        <= set(UNCONFIRMED) | set(WINDOW_EXTRA_0105) | set(LATE_DRIFT_0102) | set(NEW_MISSING_0103))
         for r in self.mt["missingTimes"]:
             self.assertEqual(r["timeKo"], "공식 스케줄 확인", r["id"])
 
