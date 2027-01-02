@@ -103,7 +103,7 @@ class AoiSnsRecoveryTests(unittest.TestCase):
         self.assertEqual(t["memberHandles"], [HANDLE])
         self.assertTrue(t["isNew"])
         self.assertEqual(m["rank"], 429)  # 2027-01-03 숨은 대어 배치 19명 편입으로 420→429
-        self.assertEqual(t["rank"], 390)
+        self.assertEqual(t["rank"], 389)  # P2 −1
 
     def test_followers_counts_and_snapshot(self):
         c = self.mf["counts"]

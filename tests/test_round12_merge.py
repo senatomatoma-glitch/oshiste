@@ -71,11 +71,11 @@ NEWPROF = (
     "Vissare-ビザール-", "チアフル☆メルティー", "ハロプロ研修生",
     "儚色ステラ", "Flood Lyrics", "HappyParadiSe",
     "HelloYouth", "Lumi→A", "MEMORI",
-    "Magicalimit Wonderful!!", "OS1（オーエスワン）", "PALE NOCTURNE",
+    "Magicalimit Wonderful!!", "PALE NOCTURNE",  # 2027-01-03 P2: OS1（オーエスワン） 는 OS1 로 병합
     "PPPR!!-ピポパロ-", "PUTIFULL", "Re:bellious",
     "RoLuANGEL", "THEE MOZ", "TJ(トーンジュエル)",
     "micute", "uijin", "えまにゃす",
-    "たとえばカワウソ34", "ちくわﾁｬﾝ", "ゆらゆらら",
+    "たとえばカワウソ34", "ゆらゆらら",  # 2027-01-03 P2: ちくわﾁｬﾝ 는 ちくわ 로 병합
     "らいあ→ちゅ→ん", "わたりがに.com", "アオノツヅキ",
     "アクリム", "ケミカル⇄リアクション", "ポップキャスト",
     "メトロポリス", "名称非公開", "夜明けの女神",
@@ -243,8 +243,9 @@ class Round12NewProfileTests(unittest.TestCase):
         _drop(cls)
 
     def test_55_profiles_rows_and_photos(self):
-        self.assertEqual(len(NEWPROF), 55)
-        self.assertEqual(len({NORM(n) for n in NEWPROF}), 55)
+        # 2027-01-03 P2 중복 병합으로 55 → 53 (OS1（オーエスワン）→ OS1 · ちくわﾁｬﾝ → ちくわ)
+        self.assertEqual(len(NEWPROF), 53)
+        self.assertEqual(len({NORM(n) for n in NEWPROF}), 53)
         for name in NEWPROF:
             p = self.pby.get(NORM(name))
             self.assertIsNotNone(p, name)
@@ -362,7 +363,7 @@ class Round12NewProfileTests(unittest.TestCase):
                 self.assertEqual(p.get("photoSource"), "idolwatch_group", name)
                 self.assertIn("idolwatch.jp/group/", p.get("photoSourceUrl") or "", name)
                 iw += 1
-        self.assertEqual(iw, 47)  # 2026-12-31 보호 2팀(PUTIFULL·メトロポリス) photo 비노출 제외
+        self.assertEqual(iw, 45)  # 2026-12-31 보호 2팀(PUTIFULL·メトロポリス) photo 비노출 제외 → 2027-01-03 P2 병합 2팀(OS1（オーエスワン）·ちくわﾁｬﾝ) 빠짐 47→45
 
     def test_photos_are_300_square_webp(self):
         for name in NEWPROF:

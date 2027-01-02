@@ -40,18 +40,19 @@ ALIASES = (
     ("SYUKASYUN BAND", "新章 大阪☆春夏秋冬"),
 )
 
+# 2027-01-03 P2 중복 엔트리 병합: 泡沫Lyrics→泡沫リリックス · 曇りのち、→クモリノチ。 · ルルメリー→RURU:MERRY 로 흡수돼 34→31팀.
 NEWPROF = (
-    "泡沫Lyrics", "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
+    "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
     "おやまLove it♡", "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる",
-    "曇りのち、", "ベイビーウルフ", "ルルメリー", "四葉あみ", "LUMiNOX", "Rainbow_Moon",
+    "ベイビーウルフ", "四葉あみ", "LUMiNOX", "Rainbow_Moon",
     "Alice girl'sＦ4", "AiR", "BISCODE", "ENKA GIRLS REVOLUTION", "Hug Blue Gau", "Picotte",
     "S.B.Q.アイドル部", "Tialiss", "もんしゅしゅ", "カレーガールズ", "スタープラネットアイドルアカデミー",
     "マドロミ・サイドエフェクト", "HEROINES SCHOOL C", "鶴らんたん", "文瀬朱",
 )
 UNV_PHOTO = (
-    "泡沫Lyrics", "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
-    "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる", "曇りのち、",
-    "ベイビーウルフ", "ルルメリー", "四葉あみ", "S.B.Q.アイドル部",
+    "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
+    "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる",
+    "ベイビーウルフ", "四葉あみ", "S.B.Q.アイドル部",
 )
 PBS_PHOTO = (
     "LUMiNOX", "Rainbow_Moon", "AiR", "BISCODE", "ENKA GIRLS REVOLUTION", "Hug Blue Gau", "Tialiss",
@@ -213,9 +214,9 @@ class Round17NewProfileTests(unittest.TestCase):
         _drop(cls)
 
     def test_34_profiles_rows(self):
-        self.assertEqual(len(NEWPROF), 34)
-        self.assertEqual(len({NORM(n) for n in NEWPROF}), 34)
-        self.assertEqual(len(UNV_PHOTO), 17)
+        self.assertEqual(len(NEWPROF), 31)  # 2027-01-03 P2 병합 3팀 빠짐(34→31)
+        self.assertEqual(len({NORM(n) for n in NEWPROF}), 31)
+        self.assertEqual(len(UNV_PHOTO), 14)
         self.assertEqual(len(PBS_PHOTO), 14)
         self.assertEqual(set(UNV_PHOTO) | set(PBS_PHOTO) | set(BLANK_PHOTO), set(NEWPROF))
         for name in NEWPROF:
@@ -267,8 +268,8 @@ class Round17NewProfileTests(unittest.TestCase):
             self.assertEqual(int.from_bytes(raw[26:28], "little"), 300, name)
             self.assertEqual(int.from_bytes(raw[28:30], "little"), 300, name)
             photos.append(p["photo"])
-        self.assertEqual(len(photos), 31)
-        self.assertEqual(len(set(photos)), 31)
+        self.assertEqual(len(photos), 28)  # 2027-01-03 P2 병합 3팀 빠짐(31→28)
+        self.assertEqual(len(set(photos)), 28)
 
     def test_photo_sources(self):
         for name in UNV_PHOTO:
@@ -308,16 +309,14 @@ class Round17NewProfileTests(unittest.TestCase):
             self.assertFalse(rec.get("memberProfiles"))
 
     def test_members_only_two_teams(self):
-        for name, members in {
-            "泡沫Lyrics": ["ひばりのあまら", "一ノ瀬ゆい", "奏乃依まや", "心ノ音かな", "結城ゆうか", "風愛ことり"],
-            "曇りのち、": ["おと", "かい", "みりん"],
-        }.items():
-            p = self.pby[NORM(name)]
-            self.assertEqual(p.get("members"), members, name)
-            self.assertEqual(p.get("memberCount"), len(members), name)
-            self.assertEqual(self.tby[NORM(name)].get("members"), members, name)
+        # 2027-01-03 P2: 泡沫Lyrics→泡沫リリックス · 曇りのち、→クモリノチ。 병합 — 두 이름의 members 는 정본 프로필에 그대로 남는다.
+        for gone in ("泡沫Lyrics", "曇りのち、"):
+            self.assertNotIn(NORM(gone), self.pby, gone)
+        self.assertEqual(self.pby[NORM("泡沫リリックス")].get("members"),
+                         ["ひばりのあまら", "結城ゆうか", "奏乃依まや", "かざめことり", "一ノ瀬ゆい", "心ノ音かな"])
+        self.assertEqual(set(self.pby[NORM("クモリノチ。")].get("members")), {"おと", "かい", "みりん"})
         for name in NEWPROF:
-            if name in ("泡沫Lyrics", "曇りのち、", MIXED_TEAM):
+            if name == MIXED_TEAM:
                 continue
             p = self.pby[NORM(name)]
             self.assertFalse(p.get("members"), name)
@@ -340,9 +339,6 @@ class Round17NewProfileTests(unittest.TestCase):
         def links_of(name):
             return self.tby[NORM(name)].get("links") or {}
         for name, want in (
-            ("泡沫Lyrics", {"x": "https://x.com/utakatalyrics", "official": "https://utakata.net/"}),
-            ("曇りのち、", {"x": "https://x.com/Kumorinochi2024", "link": "https://lit.link/kmrnc_official",
-                         "tiktok": "https://www.tiktok.com/@kumorinochi_official"}),
             ("BISCODE", {"x": "https://x.com/BISCODE_idol", "link": "https://lit.link/biscode_idol",
                          "tiktok": "https://www.tiktok.com/@biscode_idol"}),
             ("ENKA GIRLS REVOLUTION", {"x": "https://x.com/Enkagirls2", "official": "https://enka-girls.jp/"}),
@@ -352,8 +348,8 @@ class Round17NewProfileTests(unittest.TestCase):
             got = links_of(name)
             for k, v in want.items():
                 self.assertEqual(got.get(k), v, (name, k))
-        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("base"), "東京")
-        self.assertEqual(self.tby[NORM("泡沫Lyrics")].get("baseKo"), "도쿄")
+        self.assertEqual(self.tby[NORM("泡沫リリックス")].get("base"), "東京")
+        self.assertEqual(self.tby[NORM("泡沫リリックス")].get("baseKo"), "도쿄")
         self.assertEqual(self.tby[NORM("NEW♡ME (大阪経済大学)")].get("base"), "大阪")
         self.assertEqual(self.tby[NORM("おやまLove it♡")].get("base"), "栃木")
         self.assertEqual(self.tby[NORM("おやまLove it♡")].get("baseKo"), "도치기")

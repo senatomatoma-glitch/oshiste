@@ -128,7 +128,8 @@ test('랭킹 64팀: idol_teams.json 에 팀 행이 있고 랭킹 팀 전원이 �
   for (const t of FOLLOWERS.teams) {
     assert.ok(byNorm.has(normName(t.name)), 'missing team row for ranking team: ' + t.name);
   }
-  for (const n of ['サークルライチ塾生', 'More Sisters', 'ふぇありーているず！']) {
+  // 2027-01-03 P2: サークルライチ塾生 은 サークルライチ塾生三期 로 병합(aliasOf 행) — 정본 행 검사에서 제외
+  for (const n of ['サークルライチ塾生三期', 'More Sisters', 'ふぇありーているず！']) {
     const team = teamByNorm.get(normName(n));
     assert.ok(team, n);
     // 2026-12-29 라운드10: 604adc0 라인업 절단 확장으로 More Sisters 가 포털 이벤트 라인업에 들어와 eventCount 1.
@@ -146,7 +147,7 @@ test('모달(KO): ふぇありーているず！ — 이름·사진·멤버·팔
   assert.ok(team && rank);
   // 2026-12-30 유키 #114119 랭킹 갱신: 245위 → 259위
   //  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 258위
-  assert.equal(rank.rank, 274);  // 2027-01-03 숨은 대어 배치 19명 편입으로 265→274
+  assert.equal(rank.rank, 273);  // 2027-01-03 숨은 대어 배치 19명 편입 265→274 → P2 −1
 
   const { api, document } = loadTeamCard('ko');
   api.open(name, null, {});
@@ -165,7 +166,7 @@ test('모달(KO): ふぇありーているず！ — 이름·사진·멤버·팔
   assert.equal(cells.length, 7);
   const rankBadge = byClass(overlay, 'tc-badge--rank');
   assert.equal(rankBadge.length, 1, 'group rank badge');
-  assert.ok(rankBadge[0].textContent.includes('#274'), rankBadge[0].textContent);
+  assert.ok(rankBadge[0].textContent.includes('#273'), rankBadge[0].textContent);
   assert.equal(rankBadge[0].href, 'ranking.html?team=' + encodeURIComponent(rank.teamKey));
   assert.ok(byClass(overlay, 'tc-mp-followers').length > 0, 'member follower badges');
 });
@@ -177,7 +178,7 @@ test('모달(JA): More Sisters — 랭킹 2인 팀도 빈 모달이 아니다', 
   assert.ok(team && rank);
   // 2026-12-30 유키 #114119 랭킹 갱신: 228위 → 241위
   //  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 240위
-  assert.equal(rank.rank, 257);  // 2027-01-03 숨은 대어 배치 19명 편입으로 249→257
+  assert.equal(rank.rank, 256);  // 2027-01-03 숨은 대어 배치 19명 편입 249→257 → P2 −1
 
   const { api, document } = loadTeamCard('ja');
   api.open(name, null, {});
@@ -187,7 +188,7 @@ test('모달(JA): More Sisters — 랭킹 2인 팀도 빈 모달이 아니다', 
   assert.equal(title[0].textContent, 'More Sisters');
   assert.equal(byClass(overlay, 'tc-mp-item').length, 2);
   const rankBadge = byClass(overlay, 'tc-badge--rank');
-  assert.ok(rankBadge[0].textContent.includes('#257'), rankBadge[0].textContent);
+  assert.ok(rankBadge[0].textContent.includes('#256'), rankBadge[0].textContent);
 });
 
 /* ---------- =LOVE 표시명 · 매칭 회귀 ---------- */

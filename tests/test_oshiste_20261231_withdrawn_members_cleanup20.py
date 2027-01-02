@@ -254,7 +254,7 @@ class WithdrawnMembers20CleanupTests(unittest.TestCase):
                      "HIBANA", "ミルフィオーレ", "AIMIA", "SEKAIE☆", "かすみ草とステラ"):
             self.assertFalse(self.mby[name]["partial"], name)
         # SAI ²Rium — 2027-01-02 X 미수집 멤버 실측으로 X 랭킹 편입(같은 날 유키 X 병합으로 285→286위 · 37,424)
-        self.assertEqual(self.mby["SAI ²Rium"]["rank"], 295)
+        self.assertEqual(self.mby["SAI ²Rium"]["rank"], 294)  # 2027-01-03 P2 −1
 
     def test_ranking_counts_exact_delta(self):
         c = self.mf["counts"]

@@ -175,10 +175,10 @@ class CommittedSoloRecoveryTests(unittest.TestCase):
                      "MADAMADA", "FLORERISA"):
             self.assertNotIn(name, self.by, name)
         sr = self.report["soloRecovery"]
-        self.assertEqual(sr["soloProfiles"], 311)  # 2027-01-03 숨은 대어 배치(memberCount 1 19팀 중 신규 17팀) 편입으로 294→311
-        self.assertEqual(sr["soloMissingFromXRanking"], 114)
+        self.assertEqual(sr["soloProfiles"], 310)  # 2027-01-03 숨은 대어 배치 편입 294→311 → P2 ちくわﾁｬﾝ→ちくわ 병합으로 −1
+        self.assertEqual(sr["soloMissingFromXRanking"], 113)  # P2 −1
         live.assert_sns_totals_invariants(self)
-        self.assertEqual(sr["byPlatform"], {"youtube": 57, "instagram": 8, "tiktok": 18})
+        self.assertEqual(sr["byPlatform"], {"youtube": 56, "instagram": 8, "tiktok": 18})  # P2 ちくわﾁｬﾝ YT → ちくわ(X 보유) 이관으로 −1
         self.assertEqual(self.doc["sources"]["youtube"]["solo"]["rows"], 25)
         self.assertEqual(self.doc["sources"]["tiktok"]["solo"]["rows"], 18)  # + 숨은 대어 배치 TikTok 5팀 중 신규 3팀(2027-01-03)
         # FLORERISA 는 YT_MISMATCH 로 기록된다
@@ -190,8 +190,8 @@ class MissingSoloGuardTests(unittest.TestCase):
     def test_committed_report_no_alarm_and_targets_file(self):
         rep = guard.scan(ROOT)
         c = rep["counts"]
-        self.assertEqual(c["soloProfiles"], 311)  # 2027-01-03 숨은 대어 배치(memberCount 1 19팀 중 신규 17팀) 편입으로 294→311
-        self.assertEqual(c["soloWithoutXRanking"], 114)
+        self.assertEqual(c["soloProfiles"], 310)  # P2 −1 (ちくわﾁｬﾝ 병합)
+        self.assertEqual(c["soloWithoutXRanking"], 113)  # P2 −1
         live.assert_sns_totals_invariants(self)
         self.assertEqual(c["remaining"], 52)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 54→52
         self.assertEqual(c["needsMeasurement"], 29)

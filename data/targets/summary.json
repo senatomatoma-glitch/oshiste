@@ -1,10 +1,10 @@
 {
   "generator": "scripts/export_sns_targets.py",
   "profilesPath": "data/idol_team_profiles.json",
-  "profilesSha256": "84e49ffc6e528a39d3f5278f7a2bebdced10a8efab7bdb0c8d5eb30cc0d05056",
+  "profilesSha256": "9aeabe4df47aeb6e19be3e405a1b957fd196e1348524764fcb90a420feb5500e",
   "profilesVersion": 1,
-  "totalTeams": 2661,
-  "canonicalTeams": 2581,
+  "totalTeams": 2651,
+  "canonicalTeams": 2571,
   "excluded": {
     "alias": 0,
     "nonIdol": 34,
@@ -15,23 +15,23 @@
   },
   "links": {
     "instagram": {
-      "have": 1106,
-      "missing": 1475
+      "have": 1104,
+      "missing": 1467
     },
     "youtube": {
-      "have": 1695,
-      "missing": 886
+      "have": 1694,
+      "missing": 877
     },
     "tiktok": {
-      "have": 1076,
-      "missing": 1505
+      "have": 1071,
+      "missing": 1500
     }
   },
   "memberInstagramTargets": {
     "file": "miyu_member_ig_targets.csv",
     "rows": 3286,
-    "sha256": "2e70c9ec83ea35a85a9e67a8d9e47327490861f874c9db19ff4854ecc31ddb55",
-    "membersConsidered": 7329,
+    "sha256": "207d7fb26938ade8f0ff2b203f32f90440f0387ab6d3d5da1c12d5e638ef814e",
+    "membersConsidered": 7325,
     "excluded": {
       "alias": 0,
       "nonIdol": 0,
@@ -46,23 +46,23 @@
   "targets": {
     "miyu_instagram_targets": {
       "file": "miyu_instagram_targets.csv",
-      "rows": 1106,
-      "sha256": "ff3bf5b01b39914b218094d6cc3432dd7ee99852c6054e810f2cdb7acce734b1"
+      "rows": 1104,
+      "sha256": "6e40e16dc2b154056472496cd35092d320d797b54546dad36ae05e6ffab71c32"
     },
     "aimi_missing_youtube": {
       "file": "aimi_missing_youtube.csv",
-      "rows": 886,
-      "sha256": "2464ccbf07cfbbf90d8802855dec136e617576c270c49470c358cce8cf4f0e6f"
+      "rows": 877,
+      "sha256": "32ea0093b8c5911eb7b868e44a62d0c4c3f8170e8730619006f1f90d354c54f1"
     },
     "tiktok_targets": {
       "file": "tiktok_targets.csv",
-      "rows": 1076,
-      "sha256": "9a5b5a72ec614dcf7ddbe0a7892ccec0e49d7dfa82a9c3a572869987006ff887"
+      "rows": 1071,
+      "sha256": "87ef0e00125f93652e050208e7d91c517025f83635a23205281aff6bed86dba5"
     },
     "miyu_member_ig_targets": {
       "file": "miyu_member_ig_targets.csv",
       "rows": 3286,
-      "sha256": "2e70c9ec83ea35a85a9e67a8d9e47327490861f874c9db19ff4854ecc31ddb55"
+      "sha256": "207d7fb26938ade8f0ff2b203f32f90440f0387ab6d3d5da1c12d5e638ef814e"
     }
   }
 }

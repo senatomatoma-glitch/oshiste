@@ -82,12 +82,13 @@ EXPECT_RANK = {
     # 2027-01-01 松山あおい(X 26,506 · 407위) 랭킹 진입으로 407위 이하 전원 +1.
     # 2027-01-01 椎名みく(X 383 · 6,195위) 랭킹 진입으로 6,195위 이하 전원 +1.
     # 2027-01-02 Charlotte(5명)·Love U(2명)·うさぎみく(1명, 4,730위) 랭킹 편입으로 그 아래 순위가 밀렸다.
-    "okashi_re_airi": (2233, 4188, 8409),
-    "pome_icenuts": (2996, 2708, 1918),
+    # 2027-01-03 P2 중복 병합: 구 サークルライチ塾生 전용 멤버 4명 제거로 순위가 당겨졌다(okashi −2 · pome −2 · dr_boku −4 · eru −4 · nene −4).
+    "okashi_re_airi": (2231, 4188, 8409),
+    "pome_icenuts": (2994, 2708, 1918),
     # 2027-01-03 P0·P1 오연결 정정: Pixy 공용 X(@PIXY_offcl_JP · 1,849) 멤버 레코드 삭제로 그 아래 순위 전원 −1.
-    "dr_boku": (6701, 317, 7097),
-    "eru_icenuts": (6762, 295, 104),
-    "nene_icenuts": (7142, 160, 72),
+    "dr_boku": (6697, 317, 7097),
+    "eru_icenuts": (6758, 295, 104),
+    "nene_icenuts": (7138, 160, 72),
 }
 EXPECT_X_SUM = {"あいすなっつ": 53269, "オカシリゾート": 19615, "Dr.CUTTER": 4019}
 KIDS = ("MADAMADA", "YJC妹組(YJCダンススタジオ)", "奈代るな(TNG撮影会)")
@@ -161,9 +162,9 @@ class NewMembers5Tests(unittest.TestCase):
             self.assertFalse(row["partial"], name)
             self.assertEqual(row["countedMembers"], TEAMS[name]["memberCount"], name)
             self.assertEqual(row["memberCount"], TEAMS[name]["memberCount"], name)
-        self.assertEqual(self.mby["あいすなっつ"]["rank"], 211)  # 2027-01-03 숨은 대어 배치 19명 편입으로 203→211
-        self.assertEqual(self.mby["オカシリゾート"]["rank"], 501)
-        self.assertEqual(self.mby["Dr.CUTTER"]["rank"], 1176)  # 2027-01-03 숨은 대어 배치 19명 편입으로 1157→1176
+        self.assertEqual(self.mby["あいすなっつ"]["rank"], 210)  # 2027-01-03 숨은 대어 배치 19명 편입 203→211 → P2 중복 병합으로 구 塾生 멤버 4명 제거(−1)
+        self.assertEqual(self.mby["オカシリゾート"]["rank"], 500)  # P2 −1
+        self.assertEqual(self.mby["Dr.CUTTER"]["rank"], 1174)  # 2027-01-03 숨은 대어 배치 19명 편입 1157→1176 → P2 −2
 
     def test_ranking_new_member_rows(self):
         for handle, (rank, x, tt) in EXPECT_RANK.items():
@@ -203,9 +204,9 @@ class NewMembers5Tests(unittest.TestCase):
         for name, x in EXPECT_X_SUM.items():
             self.assertEqual(self.sby[name]["x"], x, name)
         live.assert_sns_totals_invariants(self)
-        self.assertEqual(self.sby["あいすなっつ"]["rank"], 282)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 273→282
-        self.assertEqual(self.sby["オカシリゾート"]["rank"], 593)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 578→593
-        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1299)  # 2027-01-03 숨은 대어 배치 19팀 편입으로 1280→1299
+        self.assertEqual(self.sby["あいすなっつ"]["rank"], 281)  # 2027-01-03 숨은 대어 배치 19팀 편입 273→282 → P2 −1
+        self.assertEqual(self.sby["オカシリゾート"]["rank"], 592)  # 2027-01-03 숨은 대어 배치 19팀 편입 578→593 → P2 −1
+        self.assertEqual(self.sby["Dr.CUTTER"]["rank"], 1297)  # 2027-01-03 숨은 대어 배치 19팀 편입 1280→1299 → P2 −2
         snaps = ROOT / "data" / "follower_snapshots"
         self.assertTrue((snaps / "2026-12-31.json").is_file())
         self.assertIn("2026-12-31", self.mf["availableSnapshots"])

@@ -176,7 +176,8 @@ class LiveDataTests(unittest.TestCase):
 
     def test_conflicts_are_reported_not_overwritten(self):
         rep, _ = S.plan(self.profiles, self.sns, self.nf)
-        self.assertGreaterEqual(len(rep["conflicts"]), 3)
+        # 2027-01-03 P2: Hi-Fi GIRLs PROJECT osaka Morpho(중복 프로필) 如月 桃花 충돌은 프로필 병합으로 사라져 3→2
+        self.assertGreaterEqual(len(rep["conflicts"]), 2)
         by_member = {(c["team"], c["member"]): c for c in rep["conflicts"]}
         # 프로필 값 유지(레코드 값으로 덮지 않았다)
         self.assertEqual(by_member[("グットクルー", "星月れみな")]["profileUrl"],

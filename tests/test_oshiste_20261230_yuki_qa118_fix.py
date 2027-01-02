@@ -175,7 +175,8 @@ class SharedInstagramHandleTests(unittest.TestCase):
         self.assertEqual(len(ig_rep["shared_handle_groups"]), 8)
         in_rank = sorted(n for g in ig_rep["shared_handle_groups"] for n in g["in_ranking_teams"])
         # 2027-01-02 유키 X 확인으로 MeMeQ(공용 IG @memeq_info)가 X 랭킹에 편입 → in_ranking_teams +1 (IG 측정 스냅샷 없음 → excluded 10 그대로)
-        self.assertEqual(in_rank, sorted(ALL_SHARED_IG_TEAMS + ("MeMeQ",)))
+        # 2027-01-03 P2: MeMeQ → ±♡（プラマイハート） 개명 병합으로 in_ranking_teams 이름이 정본으로 바뀜
+        self.assertEqual(in_rank, sorted(ALL_SHARED_IG_TEAMS + ("±♡（プラマイハート）",)))
         shared_ex = {e["team"] for e in ig_rep["excluded"] if e["reason"] == "shared_instagram_handle"}
         self.assertEqual(shared_ex, set(ALL_SHARED_IG_TEAMS))
         self.assertEqual(sum(ig_rep["excluded_counts"].values()) + ig_rep["valid_teams"], ig_rep["total_items"])

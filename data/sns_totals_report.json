@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-03T01:41:06+09:00",
+ "generatedAt": "2027-01-03T02:05:45+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -140,9 +140,9 @@
  },
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
-  "soloProfiles": 311,
-  "soloMissingFromXRanking": 114,
-  "recoveredTeams": 62,
+  "soloProfiles": 310,
+  "soloMissingFromXRanking": 113,
+  "recoveredTeams": 61,
   "recoveredNames": [
    "Bless Orchestra",
    "CoCoRo学園",
@@ -157,7 +157,6 @@
    "えまにゃす",
    "くまま",
    "しゆ。",
-   "ちくわﾁｬﾝ",
    "はづきちーぬめるてぃーぬ",
    "ももにゃん",
    "ゆまっくす",
@@ -208,7 +207,7 @@
    "＋tic color"
   ],
   "byPlatform": {
-   "youtube": 57,
+   "youtube": 56,
    "instagram": 8,
    "tiktok": 18
   },
@@ -2914,7 +2913,6 @@
    "えまにゃす",
    "くまま",
    "しゆ。",
-   "ちくわﾁｬﾝ",
    "はづきちーぬめるてぃーぬ",
    "ももにゃん",
    "ゆまっくす",
@@ -5072,7 +5070,7 @@
      "±♡（プラマイハート）"
     ],
     "in_ranking_teams": [
-     "MeMeQ"
+     "±♡（プラマイハート）"
     ]
    },
    {
@@ -5138,14 +5136,14 @@
   "total_items": 978,
   "valid_teams": 792,
   "excluded_counts": {
-   "not_in_ranking": 117,
+   "not_in_ranking": 120,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
    "kpop_mismatch": 1,
    "kpop_guard": 11,
    "corporate_shared_account": 1,
-   "shared_tiktok_url": 14,
+   "shared_tiktok_url": 11,
    "ratio_outlier": 1
   },
   "excluded": [
@@ -5340,6 +5338,16 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
+    "team": "Hi-Fi GIRLs PROJECT osaka Morpho",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "Hi-Fi GIRLs PROJECT osaka Poifull",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
     "team": "HyperMelty",
     "reason": "video_url_not_profile_url",
     "detail": "프로필이 아니라 영상 URL — 게시자 계정 값을 팀 값으로 쓰지 않는다 | https://www.tiktok.com/@gamujap/video/7659366324786777364"
@@ -5406,6 +5414,11 @@
    },
    {
     "team": "MIRIAH",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "MeMeQ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -5645,11 +5658,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "±♡（プラマイハート）",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "▷こすもえっ！.cute",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -5701,6 +5709,11 @@
    },
    {
     "team": "アンジュルム(ex.スマイレージ)",
+    "reason": "not_in_ranking",
+    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
+   },
+   {
+    "team": "サークルライチ塾生",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6010,24 +6023,9 @@
     "detail": "@atelierpalette.tk 를 4팀이 공유(Aether Note, Atelier Palette, Daisy Noir, Sugar Lily) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=1004"
    },
    {
-    "team": "Hi-Fi GIRLs PROJECT osaka Morpho",
-    "reason": "shared_tiktok_url",
-    "detail": "@hifi_morpho 를 2팀이 공유(Hi-Fi GIRLs PROJECT osaka Morpho, Morpho) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=3045"
-   },
-   {
-    "team": "Hi-Fi GIRLs PROJECT osaka Poifull",
-    "reason": "shared_tiktok_url",
-    "detail": "@hifi_poifull 를 2팀이 공유(Hi-Fi GIRLs PROJECT osaka Poifull, Poifull) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=1372"
-   },
-   {
     "team": "LEIWAN",
     "reason": "shared_tiktok_url",
     "detail": "@new_leiwan 를 2팀이 공유(LEIWAN, 澪・モンスター) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=7897"
-   },
-   {
-    "team": "MeMeQ",
-    "reason": "shared_tiktok_url",
-    "detail": "@hikari_yami_idol 를 2팀이 공유(MeMeQ, ±♡（プラマイハート）) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=20654"
    },
    {
     "team": "Morpho",
@@ -6040,14 +6038,14 @@
     "detail": "@hifi_poifull 를 2팀이 공유(Hi-Fi GIRLs PROJECT osaka Poifull, Poifull) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=1372"
    },
    {
+    "team": "±♡（プラマイハート）",
+    "reason": "shared_tiktok_url",
+    "detail": "@hikari_yami_idol 를 2팀이 공유(MeMeQ, ±♡（プラマイハート）) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=20654"
+   },
+   {
     "team": "クモリノチ。",
     "reason": "shared_tiktok_url",
     "detail": "@kumorinochi_official 를 2팀이 공유(クモリノチ。, 曇りのち、) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=7899"
-   },
-   {
-    "team": "サークルライチ塾生",
-    "reason": "shared_tiktok_url",
-    "detail": "@cljukusei 를 2팀이 공유(サークルライチ塾生, サークルライチ塾生三期) — 팀 단위 뻥튀기 방지로 전부 제외 | followers=6401"
    },
    {
     "team": "サークルライチ塾生三期",
@@ -6114,7 +6112,6 @@
      "サークルライチ塾生三期"
     ],
     "in_ranking_teams": [
-     "サークルライチ塾生",
      "サークルライチ塾生三期"
     ]
    },
@@ -6126,7 +6123,6 @@
      "Morpho"
     ],
     "in_ranking_teams": [
-     "Hi-Fi GIRLs PROJECT osaka Morpho",
      "Morpho"
     ]
    },
@@ -6138,7 +6134,6 @@
      "Poifull"
     ],
     "in_ranking_teams": [
-     "Hi-Fi GIRLs PROJECT osaka Poifull",
      "Poifull"
     ]
    },
@@ -6150,7 +6145,7 @@
      "±♡（プラマイハート）"
     ],
     "in_ranking_teams": [
-     "MeMeQ"
+     "±♡（プラマイハート）"
     ]
    },
    {
@@ -6463,7 +6458,7 @@
    ]
   },
   "pending_targets": {
-   "target_rows": 1076,
+   "target_rows": 1071,
    "collected_rows": 978,
    "not_yet_collected": 102,
    "in_ranking": [
@@ -6583,33 +6578,33 @@
   }
  },
  "result_counts": {
-  "teams": 1638,
-  "x": 1576,
+  "teams": 1634,
+  "x": 1573,
   "youtube": 1222,
   "instagram": 753,
   "tiktok": 792,
   "youtubeAndInstagram": 654,
-  "soloRecovered": 62,
+  "soloRecovered": 61,
   "badges": {
    "TT": 5,
-   "X": 261,
+   "X": 257,
    "X+IG": 49,
    "X+IG+TT": 50,
    "X+TT": 51,
-   "X+YT": 320,
+   "X+YT": 321,
    "X+YT+IG": 172,
    "X+YT+IG+TT": 474,
    "X+YT+TT": 199,
-   "YT": 41,
+   "YT": 40,
    "YT+IG": 3,
    "YT+IG+TT": 5,
    "YT+TT": 8
   },
   "uncollectedTeams": {
-   "x": 62,
-   "youtube": 416,
-   "instagram": 885,
-   "tiktok": 846
+   "x": 61,
+   "youtube": 412,
+   "instagram": 881,
+   "tiktok": 842
   }
  }
 }

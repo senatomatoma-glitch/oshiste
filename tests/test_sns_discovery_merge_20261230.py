@@ -67,7 +67,6 @@ Re:♡【りらいく】	youtube	https://www.youtube.com/@ReLIKE_Tube
 おねがい!!フルハウス研究生	instagram	https://www.instagram.com/onefull_official/
 ±♡（プラマイハート）	instagram	https://www.instagram.com/MeMeQ_info/
 ±♡（プラマイハート）	tiktok	https://www.tiktok.com/@hikari_yami_idol
-MeMeQ	youtube	https://www.youtube.com/@MeMeQ-official
 TJP	youtube	https://www.youtube.com/c/TJPROJECT
 Disconnect Cendrillon	youtube	https://www.youtube.com/channel/UCzuO3deMsf-5jQoAl5_-JWg
 なんちゃらアイドル	youtube	https://www.youtube.com/@nagaokatasuku
@@ -289,7 +288,8 @@ class SnsDiscoveryMergeTests(unittest.TestCase):
         cls.applied = [tuple(line.split("\t")) for line in APPLIED_238.strip().split("\n")]
 
     def test_238_entries_present(self):
-        self.assertEqual(len(self.applied), 238)
+        # 2027-01-03 P2: MeMeQ → ±♡（プラマイハート） 병합으로 MeMeQ youtube 1행 빠짐 238→237 (정본에 같은 YouTube 링크 남음)
+        self.assertEqual(len(self.applied), 237)
         kinds = {k: 0 for k in msns.SNS_KINDS}
         for name, kind, url in self.applied:
             kinds[kind] += 1
@@ -297,12 +297,12 @@ class SnsDiscoveryMergeTests(unittest.TestCase):
             self.assertIsNotNone(team, name)
             links = team.get("links") or {}
             self.assertEqual(links.get(kind), url, (name, kind))
-        self.assertEqual(kinds, {"youtube": 87, "instagram": 68, "tiktok": 83})
+        self.assertEqual(kinds, {"youtube": 86, "instagram": 68, "tiktok": 83})
 
     def test_no_duplicate_targets(self):
         keys = [(n, k) for n, k, _ in self.applied]
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(len({n for n, _, _ in self.applied}), 129)
+        self.assertEqual(len({n for n, _, _ in self.applied}), 128)
 
     def test_coverage_after_merge(self):
         have = {k: 0 for k in msns.SNS_KINDS}

@@ -352,8 +352,9 @@ class Round8RankingFallbackTests(unittest.TestCase):
         cls.prof_doc, cls.teams_doc, cls.mf, cls.pby, cls.tby = _load()
 
     def test_ranking_only_64_have_team_rows(self):
-        names = list(idol.ROUND8_PROFILE_ONLY_RANKING_TEAMS)
-        self.assertEqual(len(names), 64)
+        # 2027-01-03 P2: サークルライチ塾生 은 サークルライチ塾生三期 로 병합(aliasOf 행) — 이 검사에서 제외
+        names = [n for n in idol.ROUND8_PROFILE_ONLY_RANKING_TEAMS if n != "サークルライチ塾生"]
+        self.assertEqual(len(names), 63)
         for n in names:
             k = NORM(n)
             self.assertIn(k, idol.PROFILE_ONLY_TEAM_KEYS, n)

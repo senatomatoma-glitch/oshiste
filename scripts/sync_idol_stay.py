@@ -997,6 +997,32 @@ TEAM_ALIASES.update({
     "福島ゆか": "けっぱって東北",
     "吉國唯": "iCO",
 })
+
+# 2027-01-03 P2 중복 팀 엔트리 병합 — 표기 차이·구명으로 두 엔트리로 갈렸던 같은 팀 10건을 공식 X 표시명 정본으로 병합.
+#  정본 프로필 data/idol_team_profiles.json (별칭 쪽 프로필 삭제 + 정본 aliases 등록). 근거는 각 정본 프로필 evidence.
+#  · 曇りのち、 → クモリノチ。: 공식 X @Kumorinochi2024 표시명 'クモリノチ。' · 공식 IG/TikTok/YouTube 핸들·멤버 3명(おと·かい·みりん) 동일
+#  · MeMeQ → ±♡（プラマイハート）: 개명(구명 MeMeQ). 공식 X @PMH_info 「10.27 新グループ ±♡(プラマイハート) としてデビュー」 · IG/TikTok/lit.link(memeq_info) 동일 · 멤버 3명 동일
+#  · サークルライチ塾生 → サークルライチ塾生三期: 공식 X @CLjukusei 표시명 'サークルライチ塾生三期' · TikTok @cljukusei 동일 · 4명(翡翠·MiMYON·真白なの·アルマゲ・ドン) 동일
+#  · Hi-Fi GIRLs PROJECT osaka Morpho → Morpho: 공식 X @HF_Morpho 표시명 'Morpho' (bio 〖Hi-Fi GIRLs PROJECT osaka〗 Morpho公式アカウント) · TikTok @hifi_morpho · 멤버 5명 핸들 동일
+#  · Hi-Fi GIRLs PROJECT osaka Poifull → Poifull: 공식 X @HF_Poifull 표시명 'Poifull' (〖Hi-Fi GIRLs PROJECT osaka〗 Poifull公式アカウント) · TikTok @hifi_poifull · 멤버 5명 핸들 동일
+#  · ちくわﾁｬﾝ → ちくわ: 공식 X @husky_chikuwa(표시명 'ちくわﾁｬﾝﾃﾞｽ') 공유 · YouTube @chikuwa_chandesu(1,590) 같은 솔로 공식 채널
+#  · OS1（オーエスワン） → OS1: 공식 X @osone0820 표시명 'OS1(オーエスワン)【公式】' · lit.link/osone0820 'OS1(オーエスワン)' — 전각 괄호 표기 차이
+#  · ルルメリー → RURU:MERRY: 공식 X @RURUMERRY_idol 표시명 'RURU:MERRY' · 같은 X
+#  · 泡沫Lyrics → 泡沫リリックス: 공식 X @utakatalyrics 표시명 '泡沫リリックス'(うたかたリリックス) · 공식 사이트 utakata.net 동일
+#  · ぱたんキュン → ばたんキュン: 공식 X @batakyun_idol 표시명 'ばたんキュン' (2020-11 개설) · 공식 표기 ばたんキュン
+# 보류(병합 안 함): 大阪24区ガールズ ↔ 新生★大阪24区ガールズ(별개 편성 · 기존 보류 쌍) · 白瀬乃愛 ↔ 白瀬乃愛(政田桃子)(솔로 활동명 병행)
+TEAM_ALIASES.update({
+    "曇りのち、": "クモリノチ。",
+    "MeMeQ": "±♡（プラマイハート）",
+    "サークルライチ塾生": "サークルライチ塾生三期",
+    "Hi-Fi GIRLs PROJECT osaka Morpho": "Morpho",
+    "Hi-Fi GIRLs PROJECT osaka Poifull": "Poifull",
+    "ちくわﾁｬﾝ": "ちくわ",
+    "OS1（オーエスワン）": "OS1",
+    "ルルメリー": "RURU:MERRY",
+    "泡沫Lyrics": "泡沫リリックス",
+    "ぱたんキュン": "ばたんキュン",
+})
 LIVEHOUSE_QUERY = "Amerikamura Shinsaibashi Osaka Japan"
 LIVEHOUSE_TRANSIT = "🚇 막차·짐: 미도스지선 신사이바시/난바 막차 23:45~23:55 · 심야 특전회 땐 도보권 숙소 필수"
 
@@ -7399,6 +7425,10 @@ def _strip_cast_note(name: str) -> str:
 # 있는데 포털 표기가 먼저 읽혀 팀 행 이름이 'LO×VE' 로 굳어 있었다. _norm_name 은 둘 다 'love' 라 랭킹 teamKey 'love'·
 # 멤버 별칭·프로필(=LOVE) 매칭은 그대로 두고, 팀 행 이름만 공식 표기 '=LOVE' 로 고정한다.
 TEAM_DISPLAY_NAME_OVERRIDES = {_norm_name("LO×VE"): "=LOVE"}
+# 2027-01-03 P2 — ꒰ঌ Lily's Doll ໒꒱ 표시명 정리. 이벤트 라인업의 장식 표기 '꒰ঌ Lily's Doll ໒꒱' 가 팀 행 이름으로 굳어 있었다.
+# _norm_name 은 둘 다 'lilysdoll' 이라 팀 키·멤버·랭킹은 그대로. 공식 표기 'Lily's Doll' 로 팀 행 이름만 고정한다(공식 X @lilysdoll).
+# 'Lily's Dolls' 는 이미 별칭 행(aliasOf Lily's Doll).
+TEAM_DISPLAY_NAME_OVERRIDES[_norm_name("Lily's Doll")] = "Lily's Doll"
 TEAM_NAME_NOTE_FIXES = {
     "Goo Goo Goo (O.A)": "Goo Goo Goo",
     "あま神まりあ(BAND SET)": "あま神まりあ",

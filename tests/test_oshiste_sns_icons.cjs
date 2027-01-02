@@ -456,9 +456,9 @@ test('데이터: team_social.json 은 1,825팀 · X/Instagram/YouTube 정규 URL
   // 2026-12-29 별칭 정리(佐伯七海→AVAM · 같은 공식 X 중복 6쌍 → aliases/aliasOf): 별칭 키 7개 제거 → 1801팀 · X 1760 · IG 887 · YT 901
   // 2026-12-29 라운드3 스캔 신규 프로필 18팀 반영: 공식 X/IG/YouTube 있는 6팀 추가 → 1807팀 · X 1766 · IG 889 · YT 902 (덮어쓰기 0)
   // 2026-12-29 라운드4 스캔 신규 4팀(ゆるっと革命団·藍色アステリズム·恋情アークライト·PRECODE) 공식 X/YouTube 추가 → 1811팀 · X 1770 · IG 889 · YT 904
-  assert.equal(keys.length, 1825);  // 2027-01-03 숨은 대어 배치 19팀 중 신규 12팀 + 빈칸 보강
-  assert.equal(SOCIAL.counts.x, 1784);
-  assert.equal(SOCIAL.counts.instagram, 896);
+  assert.equal(keys.length, 1820);  // 2027-01-03 숨은 대어 배치 19팀 중 신규 12팀 + 빈칸 보강 → P2 병합 별칭 5키 제거 1825→1820
+  assert.equal(SOCIAL.counts.x, 1779);  // P2 별칭 5키 제거로 1784→1779
+  assert.equal(SOCIAL.counts.instagram, 895);  // P2 MeMeQ(→±♡) 키 제거로 896→895
   assert.equal(SOCIAL.counts.youtube, 918);
   let withAny = 0;
   for (const [key, t] of Object.entries(SOCIAL.teams)) {

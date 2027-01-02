@@ -109,8 +109,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(m["photo"], "assets/teams/ochamental-m8.webp")
         self.assertTrue((ROOT / m["photo"]).is_file())
         self.assertEqual(m["checkedAt"], "2027-01-01T21:47:00+09:00")
-        self.assertEqual(m["rank"], 6518)  # 2027-01-03 숨은 대어 배치 19명 편입 6500→6519 → P0·P1 Pixy 공용 X 레코드 삭제로 −1
-        self.assertEqual(m["tierRank"], 5961)  # 2027-01-03 숨은 대어 배치 19명 편입 5943→5962 → P0·P1 Pixy 공용 X 레코드 삭제로 −1
+        self.assertEqual(m["rank"], 6514)  # 2027-01-03 숨은 대어 배치 19명 편입 6500→6519 → P0·P1 Pixy 공용 X 레코드 삭제 −1 → P2 구 塾生 멤버 4명 제거 −4
+        self.assertEqual(m["tierRank"], 5957)  # 2027-01-03 숨은 대어 배치 19명 편입 5943→5962 → P0·P1 −1 → P2 −4
         self.assertTrue(m["isNew"])
         self.assertIsNone(m["rankDelta"])
         self.assertIsNone(m["followersDelta"])
@@ -122,8 +122,8 @@ class HinataMeiMikuTests(unittest.TestCase):
         self.assertEqual(t["memberHandles"], ["ochapa_yuna2", "ochapa_mioka", "ochapa_sakura",
                                               "ochapa_mei", "ochapa_kosuzu", "ochapa_miku"])
         self.assertEqual(t["memberHandles"].count(MIKU_HANDLE), 1)
-        self.assertEqual(t["rank"], 288)
-        self.assertEqual(t["tierRank"], 234)
+        self.assertEqual(t["rank"], 287)  # P2 −1
+        self.assertEqual(t["tierRank"], 233)  # P2 −1
         self.assertTrue(t["memberCompositionChanged"])   # 신멤버 1명 추가 — 공통 멤버 5명 기준 증감
         self.assertEqual(t["membersAddedCount"], 1)
         self.assertEqual(t["membersRemovedCount"], 0)
@@ -144,7 +144,7 @@ class HinataMeiMikuTests(unittest.TestCase):
     # ---------- ③ 멤버 SNS(멀티 토글) — IG 미수집은 null ----------
     def test_member_sns_record(self):
         rec = self.ms_by[MIKU_HANDLE]
-        self.assertEqual(rec["rank"], 6518)  # Pixy 공용 X 레코드 삭제로 −1
+        self.assertEqual(rec["rank"], 6514)  # P0·P1 −1 → P2 −4
         self.assertEqual(rec["x"], X)
         self.assertEqual(rec["instagram"], IG)           # 2027-01-02 미유 신규 IG 실측 97
         self.assertEqual(rec["tiktok"], TT)

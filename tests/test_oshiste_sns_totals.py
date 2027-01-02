@@ -521,9 +521,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["file"], "result_python_hiddengem_tt_2027-01-03.json")
         self.assertEqual(doc["sources"]["tiktok"]["solo"]["rows"], 18)
         self.assertEqual(doc["counts"]["badges"], {
-            "TT": 5, "YT": 41, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
-            "X": 261, "X+IG": 49, "X+IG+TT": 50, "X+TT": 51,
-            "X+YT": 320, "X+YT+IG": 172, "X+YT+IG+TT": 474, "X+YT+TT": 199})  # 2027-01-03 숨은 대어 배치 19팀 편입 후 P0·P1 Pixy 공용 X 제거(X 262→261)
+            "TT": 5, "YT": 40, "YT+IG": 3, "YT+IG+TT": 5, "YT+TT": 8,
+            "X": 257, "X+IG": 49, "X+IG+TT": 50, "X+TT": 51,
+            "X+YT": 321, "X+YT+IG": 172, "X+YT+IG+TT": 474, "X+YT+TT": 199})  # 2027-01-03 숨은 대어 배치 19팀 편입 후 P0·P1 Pixy 제거(X 262→261) → P2 중복 병합(±♡←MeMeQ X+YT · ちくわ←ちくわﾁｬﾝ X→X+YT · Morpho/Poifull 정본화 · 塾生 등 제거) X 257 · X+YT 321 · YT 40
 
     def test_every_team_never_fakes_zero_and_total_is_real_sum(self):
         for i, t in enumerate(self.teams, 1):
@@ -583,13 +583,16 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertGreater(self.by_key["orochi"]["youtube"], 0)
         self.assertEqual(self.by_key["undo"]["badge"], "X")
         # TikTok 정제: 영상 URL 3건 · 공용 URL 10그룹 · メリーミューズ(JOYSOUND) · K-POP Pixy
+        # 2027-01-03 P2: 별칭으로 갈렸던 Hi-Fi GIRLs PROJECT osaka Morpho/Poifull · サークルライチ塾生 은 정본(Morpho·Poifull·サークルライチ塾生三期)으로 병합돼 빠졌다.
         for name in ("メリーミューズ", "HyperMelty", "idy", "Lily wonder",
-                     "Atelier Palette", "Morpho", "Hi-Fi GIRLs PROJECT osaka Morpho",
-                     "Poifull", "Hi-Fi GIRLs PROJECT osaka Poifull", "LEIWAN",
-                     "サークルライチ塾生", "サークルライチ塾生三期", "LuvHz",
+                     "Atelier Palette", "Morpho",
+                     "Poifull", "LEIWAN",
+                     "サークルライチ塾生三期", "LuvHz",
                      "シャルロット", "クモリノチ。", "リリシック学園", "W.ダブルヴィー", "チルミチル"):
             self.assertIsNone(self.by_name[name]["tiktok"], name)
             self.assertIn("tiktok", self.by_name[name]["uncollected"], name)
+        for gone in ("Hi-Fi GIRLs PROJECT osaka Morpho", "Hi-Fi GIRLs PROJECT osaka Poifull", "サークルライチ塾生"):
+            self.assertNotIn(gone, self.by_name, gone)
         # 오기 핸들 복구 12건 — 공식 핸들로 실측값이 들어간다(숫자는 자동 실측으로 갱신 → 값이 있음만 확인)
         for name in ("乃木坂46", "HKT48", "Poupée²", "hakanai", "むーぷり", "ジエメイ", "STAiNY",
                      "フューチャーサイダー", "Sophià la Mode", "MAGICAL SPEC", "INUWASI", "カラフルスクリーム"):
@@ -736,8 +739,10 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertGreater(self.by_name["ミスティア！"]["youtube"], 0)
         # 제외분은 숫자가 없다(미수집) — 랭킹 안에서 공유/중복 · 개인/팬 채널로 빠진 팀
         for name in ("瞬間シネマ", "大阪24区ガールズ", "YOTAKA", "Hi-Fi GIRLs PROJECT",
-                     "Hi-Fi GIRLs PROJECT osaka Morpho", "逆転ねこぱんちっ！"):
+                     "逆転ねこぱんちっ！"):
             self.assertIsNone(self.by_name[name]["youtube"], name)
+        # 2027-01-03 P2: Hi-Fi GIRLs PROJECT osaka Morpho 는 Morpho 로 병합(같은 채널 공유 제외는 정본에서 계속 적용)
+        self.assertNotIn("Hi-Fi GIRLs PROJECT osaka Morpho", self.by_name)
         # 표기 변형 3쌍 — 정본 한쪽만 채택(중복 합산 금지)
         self.assertIsInstance(self.by_name["ばたんキュン"]["youtube"], int)
         self.assertEqual(self.by_name["ばたんキュン"]["badge"], "X+YT+TT")
@@ -777,7 +782,7 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertEqual(yc.get("status_video_url"), 3)
         self.assertEqual(yc.get("kpop_guard"), 23)  # 20 + 아이미 배치 2 + 2026-12-31 보호 팀 재분류(−1 not_in_ranking → +1)
         self.assertEqual(yc.get("not_in_ranking"), 370)  # 2027-01-03 숨은 대어 배치 19팀 랭킹 편입(YT 12팀)으로 381→370
-        self.assertEqual(len(yt.get("solo_recovered") or []), 57)
+        self.assertEqual(len(yt.get("solo_recovered") or []), 56)  # 2027-01-03 P2 ちくわﾁｬﾝ→ちくわ 병합으로 −1
         # 공용/중복 채널 — 병합 스냅샷 전체 판정: 19그룹 · 랭킹 팀 40팀 제외 (기존 14그룹 33팀 + 배치2 7팀)
         self.assertEqual(len(yt["shared_channels"]), 20)
         self.assertEqual(sum(len(g["in_ranking_teams"]) for g in yt["shared_channels"]), 41)
@@ -823,9 +828,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
         self.assertNotIn("mismatch_other_account", tc)           # 乃木坂46 은 배치2에서 공식 핸들로 복구됨
         self.assertEqual(tc.get("kpop_mismatch"), 1)             # Pixy (K-POP PIXY)
         self.assertEqual(tc.get("corporate_shared_account"), 1)  # メリーミューズ (JOYSOUND)
-        self.assertEqual(tc.get("shared_tiktok_url"), 14)  # 2027-01-02 Charlotte 랭킹 편입으로 13→14(@charlotte_ljus_ 공유)
+        self.assertEqual(tc.get("shared_tiktok_url"), 11)  # 2027-01-02 Charlotte 랭킹 편입 13→14 → 2027-01-03 P2 별칭 3팀(Morpho·Poifull·塾生 중복) 병합으로 14→11
         self.assertEqual(tc.get("zero_followers"), 2)            # AMUTA · Zinnia (statsV2=0 → 미수집)
-        self.assertEqual(tc.get("not_in_ranking"), 117)  # 2027-01-03 숨은 대어 배치(TT 실측 5팀 중 기존 스냅샷 2팀 포함) 랭킹 편입으로 119→117
+        self.assertEqual(tc.get("not_in_ranking"), 120)  # 2027-01-03 숨은 대어 배치 편입 119→117 → P2 별칭 병합 · Pixy 이탈로 117→120
         self.assertEqual(tc.get("kpop_guard"), 11)  # 8 + 2026-12-31 보호 팀 재분류 3
         self.assertNotIn("exclude_from_ranking", tc)
         self.assertEqual(len(tt["shared_url_groups"]), 10)
@@ -837,9 +842,9 @@ class SnsTotalsCommittedDataTests(unittest.TestCase):
             self.assertIn((name, "video_url_not_profile_url"), tt_excl)
         self.assertIn(("Pixy", "kpop_mismatch"), tt_excl)
         self.assertIn(("メリーミューズ", "corporate_shared_account"), tt_excl)
-        for name in ("Atelier Palette", "Morpho", "Hi-Fi GIRLs PROJECT osaka Morpho",
-                     "Poifull", "Hi-Fi GIRLs PROJECT osaka Poifull", "LEIWAN",
-                     "サークルライチ塾生", "サークルライチ塾生三期",
+        for name in ("Atelier Palette", "Morpho",
+                     "Poifull", "LEIWAN",
+                     "サークルライチ塾生三期",
                      "シャルロット", "クモリノチ。", "リリシック学園"):
             self.assertIn((name, "shared_tiktok_url"), tt_excl)
         self.assertNotIn(("乃木坂46", "mismatch_other_account"), tt_excl)

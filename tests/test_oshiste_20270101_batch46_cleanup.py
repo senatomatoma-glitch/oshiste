@@ -186,12 +186,12 @@ NEW_RANK = {
     # 2027-01-01 椎名みく(X 383 · 6,195위) 랭킹 진입으로 6,195위 이하 전원 +1.
     # 2027-01-02 Charlotte(5명)·Love U(2명)·うさぎみく(1명, 4,730위) 랭킹 편입으로 아래 순위가 밀렸다.
     # 2027-01-03 P0·P1 오연결 정정: Pixy 공용 X(@PIXY_offcl_JP · 1,849) 멤버 레코드 삭제로 3,735위 이하 전원 −1.
-    "aacp_amano": (4056, 1564, 523),
-    "marin_chan_dayo": (3562, 2016, None),
-    "naginagi__0926": (6202, 488, None),
-    "nemu_villain": (7134, 162, 248),
-    "nano_shiomi": (6637, 341, None),
-    "chihiro__yuki": (6742, 302, None),
+    "aacp_amano": (4053, 1564, 523),  # P2 −3
+    "marin_chan_dayo": (3559, 2016, None),  # P2 −3
+    "naginagi__0926": (6198, 488, None),  # P2 −4
+    "nemu_villain": (7130, 162, 248),  # P2 −4
+    "nano_shiomi": (6633, 341, None),  # P2 −4
+    "chihiro__yuki": (6738, 302, None),  # P2 −4
     "nemco_gj": (830, 13954, None),
 }
 

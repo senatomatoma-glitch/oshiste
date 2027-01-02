@@ -156,9 +156,6 @@ Snow Milk (K大学)	tiktok	https://www.tiktok.com/@snowmilk_kwu
 夏目坂46(ユニドル)	tiktok	https://www.tiktok.com/@_natsume46
 ミライノカケラ	tiktok	https://www.tiktok.com/@mirainokakera_jp
 わがなま	youtube	https://www.youtube.com/channel/UC5g7nK69rd_oTLWR4LhSeCg
-曇りのち、	youtube	https://www.youtube.com/channel/UCerO3k7VOaqXcINVcdzKnFQ
-曇りのち、	instagram	https://www.instagram.com/kumorinochi_official/
-曇りのち、	tiktok	https://www.tiktok.com/@kumorinochi_official
 ベイビーウルフ	youtube	https://www.youtube.com/channel/UC_NEJbJ8lgW3yLaeo_YQbYw
 ベイビーウルフ	tiktok	https://www.tiktok.com/@babywolf____
 BISCODE	youtube	https://www.youtube.com/@biscode_idol
@@ -194,7 +191,8 @@ class SnsDiscoveryMergeBatch2Tests(unittest.TestCase):
         cls.applied = [tuple(line.split("\t")) for line in APPLIED_150.strip().split("\n")]
 
     def test_150_entries_present(self):
-        self.assertEqual(len(self.applied), 150)
+        # 2027-01-03 P2: 曇りのち、 → クモリノチ。 병합으로 그 3행(yt·ig·tt)은 빠짐 150→147 (정본 クモリノチ。에 같은 URL 이 남아 있다)
+        self.assertEqual(len(self.applied), 147)
         kinds = {k: 0 for k in msns.SNS_KINDS}
         for name, kind, url in self.applied:
             kinds[kind] += 1
@@ -202,12 +200,12 @@ class SnsDiscoveryMergeBatch2Tests(unittest.TestCase):
             self.assertIsNotNone(team, name)
             links = team.get("links") or {}
             self.assertEqual(links.get(kind), url, (name, kind))
-        self.assertEqual(kinds, {"youtube": 53, "instagram": 33, "tiktok": 64})
+        self.assertEqual(kinds, {"youtube": 52, "instagram": 32, "tiktok": 63})
 
     def test_no_duplicate_targets(self):
         keys = [(n, k) for n, k, _ in self.applied]
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(len({n for n, _, _ in self.applied}), 97)
+        self.assertEqual(len({n for n, _, _ in self.applied}), 96)
 
     def test_coverage_after_merge(self):
         have = {k: 0 for k in msns.SNS_KINDS}

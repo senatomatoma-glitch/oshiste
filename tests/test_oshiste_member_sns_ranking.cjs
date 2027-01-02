@@ -142,7 +142,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
 
 /* ---------- 2. 데이터 ---------- */
 
-test('data/idol_member_sns_web.json: 7,329명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
+test('data/idol_member_sns_web.json: 7,325명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
   assert.equal(MEMBER.schema, 'oshiste-member-sns-totals/1');
   assert.equal(MEMBER.status, 'final');
   assert.equal(MEMBER.isSample, false);
@@ -337,7 +337,7 @@ test('[Instagram] 단독 ON: IG 실측 3,073명만 · 大谷映美里 1,073,173 
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '7,329명 중 3,073명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '7,325명 중 3,073명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));
@@ -524,7 +524,7 @@ test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万
   core.setMemberSnsSelection(['x', 'instagram', 'tiktok']);
   core.setLang('ja');
   assert.equal(core.STR.ja.snsResultDynMembers(1624, 6966, 'Instagram'), '全6,966人中 1,624人表示・Instagram 基準');
-  assert.equal(core.memberSnsResultText(), '全7,329人中 7,329人表示・X+IG+TT 基準');
+  assert.equal(core.memberSnsResultText(), '全7,325人中 7,325人表示・X+IG+TT 基準');
   const B = core.memberSnsBoard();
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
