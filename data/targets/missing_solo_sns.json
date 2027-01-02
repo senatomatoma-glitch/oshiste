@@ -3,17 +3,17 @@
  "schema": 1,
  "today": "2027-01-02",
  "inputs": {
-  "profilesSha256": "ad565061064f19b32a1a4a38e543c459152911a765e4f69300330ccfe94a20ec",
+  "profilesSha256": "1f769a37ca8c7ebd9a999256eb05e0a2f2718b25893df23347d4de3f18c75da6",
   "membersSha256": "631f14c8d21bc465b5fb17d77834f94490bc5e1e36b9c133070edae742374ef5",
-  "totalsSha256": "88554d2ad6cc8a24b0b9736728a3c112789448c7dcd6b8cf73a02b4b0aca2718"
+  "totalsSha256": "f8a71e2409773b175f1d890697d33eb7ffd27233ae6cbd818d3d0546bca650e9"
  },
  "csvFile": "missing_solo_sns.csv",
  "counts": {
-  "soloProfiles": 287,
-  "soloWithoutXRanking": 110,
+  "soloProfiles": 288,
+  "soloWithoutXRanking": 111,
   "recovered": 62,
-  "remaining": 48,
-  "needsMeasurement": 29,
+  "remaining": 49,
+  "needsMeasurement": 30,
   "guarded": 15,
   "excludedByQualityGuard": 1,
   "noLinks": 3,
@@ -23,7 +23,7 @@
    "youtube": 0,
    "tiktok": 0,
    "instagram": 5,
-   "x": 29
+   "x": 30
   }
  },
  "alarms": {
@@ -137,6 +137,10 @@
     "url": "https://x.com/sato_manaka"
    },
    {
+    "name": "琴羽ゆな",
+    "url": "https://x.com/kotoha_yuna1010"
+   },
+   {
     "name": "白桜ミキ",
     "url": "https://x.com/mi0104kki"
    },
@@ -220,6 +224,7 @@
   "椎名ここ",
   "沙藤まなか",
   "玉樹凜久",
+  "琴羽ゆな",
   "白桜ミキ",
   "百川晴香",
   "盛りたかった千里",
@@ -610,6 +615,25 @@
    },
    "category": "underground",
    "base": ""
+  },
+  {
+   "name": "琴羽ゆな",
+   "teamKey": "琴羽ゆな",
+   "status": "needs_measurement",
+   "reason": "",
+   "links": {
+    "x": "https://x.com/kotoha_yuna1010",
+    "youtube": "",
+    "instagram": "",
+    "tiktok": ""
+   },
+   "measured": {
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null
+   },
+   "category": "underground",
+   "base": "東京"
   },
   {
    "name": "白桜ミキ",

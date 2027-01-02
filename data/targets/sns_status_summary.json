@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-status-summary/1",
  "version": 1,
- "generatedAt": "2027-01-02T15:45:52+09:00",
+ "generatedAt": "2027-01-02T20:52:43+09:00",
  "note": "6칸 SNS 상태 스냅샷 — 분모(전체 아이돌팀 / 총 멤버)를 실측 완료 · 비공개 · 정지 · 계정 없음 · 미확인 · 대상 아님으로 나눈 수. measured 는 공개 실측 수치(idol_sns_totals·idol_member_sns)가 있는 수, 나머지 5칸은 data/sns_status/*.json 분류 기록. 분류가 닿지 않은 나머지는 미확인으로 둔다(0 이나 다른 칸으로 채우지 않음).",
  "statusOrder": [
   "measured",
@@ -46,12 +46,12 @@
  },
  "denom": {
   "team": {
-   "tokyo": 2969,
+   "tokyo": 2968,
    "osaka": 441,
    "nagoya": 89,
    "fukuoka": 35,
    "other": 155,
-   "unknown": 38,
+   "unknown": 39,
    "all": 3727
   },
   "member": {
@@ -68,43 +68,43 @@
   "tokyo": {
    "key": "tokyo",
    "label": "도쿄",
-   "denom": 2969,
+   "denom": 2968,
    "platforms": {
     "x": {
      "measured": 1186,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 1783,
+     "unchecked": 1782,
      "excluded": 0,
-     "total": 2969
+     "total": 2968
     },
     "youtube": {
-     "measured": 947,
+     "measured": 946,
      "private": 0,
      "suspended": 0,
      "no_account": 97,
      "unchecked": 1920,
      "excluded": 5,
-     "total": 2969
+     "total": 2968
     },
     "instagram": {
      "measured": 573,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2396,
+     "unchecked": 2395,
      "excluded": 0,
-     "total": 2969
+     "total": 2968
     },
     "tiktok": {
      "measured": 622,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2347,
+     "unchecked": 2346,
      "excluded": 0,
-     "total": 2969
+     "total": 2968
     }
    }
   },
@@ -283,43 +283,43 @@
   "unknown": {
    "key": "unknown",
    "label": "미분류",
-   "denom": 38,
+   "denom": 39,
    "platforms": {
     "x": {
      "measured": 1,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 37,
+     "unchecked": 38,
      "excluded": 0,
-     "total": 38
+     "total": 39
     },
     "youtube": {
-     "measured": 5,
+     "measured": 6,
      "private": 0,
      "suspended": 0,
      "no_account": 4,
      "unchecked": 29,
      "excluded": 0,
-     "total": 38
+     "total": 39
     },
     "instagram": {
      "measured": 0,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 38,
+     "unchecked": 39,
      "excluded": 0,
-     "total": 38
+     "total": 39
     },
     "tiktok": {
      "measured": 1,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 37,
+     "unchecked": 38,
      "excluded": 0,
-     "total": 38
+     "total": 39
     }
    }
   },

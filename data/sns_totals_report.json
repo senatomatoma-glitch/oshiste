@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T12:11:42+09:00",
+ "generatedAt": "2027-01-02T20:52:42+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -136,8 +136,8 @@
  },
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
-  "soloProfiles": 287,
-  "soloMissingFromXRanking": 110,
+  "soloProfiles": 288,
+  "soloMissingFromXRanking": 111,
   "recoveredTeams": 62,
   "recoveredNames": [
    "Bless Orchestra",
@@ -4009,8 +4009,8 @@
   },
   "measured": {
    "by": "oshiste_sns_measure",
-   "teams": 929,
-   "checkedAt": "2027-01-02T09:15:55+09:00"
+   "teams": 1083,
+   "checkedAt": "2027-01-02T19:48:16+09:00"
   }
  },
  "instagram": {
@@ -6294,7 +6294,7 @@
    {
     "team": "Red Radiance",
     "handle": "asianz_idol_redradiance",
-    "followers": 2148228,
+    "followers": 2148060,
     "ratio": 100.4
    },
    {
@@ -6639,8 +6639,8 @@
   },
   "measured": {
    "by": "oshiste_sns_measure",
-   "teams": 772,
-   "checkedAt": "2027-01-02T09:15:53+09:00"
+   "teams": 774,
+   "checkedAt": "2027-01-02T19:48:14+09:00"
   }
  },
  "result_counts": {
