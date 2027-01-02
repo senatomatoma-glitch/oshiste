@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T23:05:45+09:00",
+ "generatedAt": "2027-01-02T23:54:11+09:00",
  "note": "🎉 기념일 카드의 '팀 공연 보기'(idol-stay.html?team=) 링크 판정용 — 지금 다음 공연 목록(data/idol_planner_events.json)에 출연하는 기념일 팀만 담는다. 공연 데이터에 없으면 항목 없음.",
  "source": "data/idol_planner_events.json + data/idol_anniversaries.json",
  "match": "영문 이름은 글자 경계(?<![a-z])…(?![a-z]) · 가나/한자/한글 이름은 NFKC 소문자 부분 문자열 — teamJa → teamKo → teamKey 순",
@@ -104,7 +104,7 @@
   },
   "脳内パステル": {
    "search": "脳内パステル",
-   "events": 2,
+   "events": 3,
    "next": "2027-01-24",
    "teamId": "t4zzqa5"
   },
