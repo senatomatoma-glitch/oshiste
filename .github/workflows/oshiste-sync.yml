@@ -11,11 +11,14 @@ on:
       - 'scripts/**'
       - 'config/**'
       - 'tests/**'
+      - 'requirements-dev.txt'
       - 'data/idol_events.json'
       - 'data/idol_events_i18n.json'
 
+# 🛡️ P0 — main 에 push 하는 4개 워크플로가 모두 같은 그룹을 쓴다(직렬화).
+#   cancel-in-progress: false — 실행 중인 수집/동기화를 절대 죽이지 않고 줄 세우기만 한다.
 concurrency:
-  group: oshiste-main-publish
+  group: oshiste-main-push
   cancel-in-progress: false
 
 permissions:
@@ -24,32 +27,44 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
       ICS_SHEET_ID: ${{ secrets.ICS_SHEET_ID }}
       BOARD_SHEET_ID: ${{ secrets.BOARD_SHEET_ID }}
       SHOP_SHEET_ID: ${{ secrets.SHOP_SHEET_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
+          fetch-depth: 0
+      - name: Setup Python 3.12
+        id: setup_python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install cryptography
+          python-version: '3.12'
+      - name: Install dependencies (requirements-dev.txt)
+        id: deps
+        run: pip install -r requirements-dev.txt
       - name: Python tests
+        id: py_tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: JavaScript tests
+        id: js_tests
         run: node --test tests/*.cjs
       - name: Sync board (掲示板)
+        id: sync_board
         run: python3 scripts/sync_board.py
       - name: Sync idol-stay (공연 × 숙소)
+        id: sync_idol_stay
         run: python3 scripts/sync_idol_stay.py
       - name: Sync shop (굿즈·공동구매)
+        id: sync_shop
         run: python3 scripts/sync_shop.py
-      - name: Commit and push updated public data
+      - name: Commit and push updated public data (rebase + retry ≤3)
+        id: commit_push
         run: |
           if git diff --quiet --exit-code; then
             echo "No changes to commit"
@@ -59,4 +74,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Auto sync oshiste data"
-          git push origin main
+          bash scripts/ci_push_with_retry.sh --label "Oshiste Sheet Sync" \
+            --verify "python3 scripts/verify_ci_commit.py && python3 -m unittest discover -s tests -p 'test_*.py' && node --test tests/*.cjs"
+      - name: Failure summary (one line)
+        if: failure()
+        env:
+          CI_LABEL: Oshiste Sheet Sync
+          CI_STEP_RESULTS: "checkout=${{ steps.checkout.outcome }} setup_python=${{ steps.setup_python.outcome }} deps=${{ steps.deps.outcome }} py_tests=${{ steps.py_tests.outcome }} js_tests=${{ steps.js_tests.outcome }} sync_board=${{ steps.sync_board.outcome }} sync_idol_stay=${{ steps.sync_idol_stay.outcome }} sync_shop=${{ steps.sync_shop.outcome }} commit_push=${{ steps.commit_push.outcome }}"
+        run: |
+          if [ -f scripts/ci_failure_summary.sh ]; then bash scripts/ci_failure_summary.sh; else echo "::error::${CI_LABEL} failed (ci_failure_summary.sh 없음)"; fi
