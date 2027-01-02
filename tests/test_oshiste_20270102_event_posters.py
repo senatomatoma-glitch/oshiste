@@ -225,6 +225,43 @@ class CacheAndSidecarTests(unittest.TestCase):
         doc2 = C.build_sidecar(state, events, NOW)
         self.assertEqual(doc2["posters"]["a"]["source"], "TicketDive")
 
+    def test_prune_sidecar_drops_rolled_over_and_skips_rewrite_when_same(self):
+        """sync_idol_stay 가 매 동기화마다 사이드카를 플래너 기준으로 정리한다.
+
+        롤오버된 id 는 사이드카에서 빠지고(수집 캐시 state 는 유지), posters 맵이 같으면 generatedAt 을
+        바꿔 다시 쓰지 않는다(불필요한 커밋 0).
+        """
+        import os
+        import tempfile
+        state = {
+            "a": {"status": "ok", "url": "https://livepocket.jp/e/x",
+                  "poster": {"thumb": "https://livepocket.jp/t.webp", "full": "https://livepocket.jp/f.webp", "source": "LivePocket"}},
+            "gone": {"status": "ok", "url": "https://ticketdive.com/event/x",
+                     "poster": {"thumb": "https://storage.googleapis.com/t_line.jpeg", "full": "https://storage.googleapis.com/t.webp", "source": "TicketDive"}},
+            "c": {"status": "no_poster", "url": "https://tiget.net/events/1"},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "data"))
+            state_path = os.path.join(td, "data", "idol_event_posters_state.json")
+            out_path = os.path.join(td, "data", "idol_event_posters.json")
+            with open(state_path, "w", encoding="utf-8") as fh:
+                json.dump({"schema": C.SCHEMA_STATE, "entries": state}, fh)
+            # state 의 ok 전체가 들어 있는 옛 사이드카(롤오버 포함)
+            with open(out_path, "w", encoding="utf-8") as fh:
+                json.dump(C.build_sidecar(state, [{"id": "a"}, {"id": "gone"}, {"id": "c"}], NOW), fh)
+            events = [{"id": "a"}, {"id": "c"}]
+            self.assertTrue(C.prune_sidecar(td, events, NOW), "롤오버 id 가 있으면 정리한다")
+            doc = json.loads(open(out_path, encoding="utf-8").read())
+            self.assertEqual(list(doc["posters"].keys()), ["a"])
+            self.assertEqual(doc["count"], 1)
+            before = open(out_path, encoding="utf-8").read()
+            later = NOW + datetime.timedelta(hours=6)
+            self.assertFalse(C.prune_sidecar(td, events, later), "변동 없으면 다시 쓰지 않는다")
+            self.assertEqual(open(out_path, encoding="utf-8").read(), before, "generatedAt 유지")
+            # state 캐시는 그대로(롤오버된 gone 도 ok 기록 유지 → 플래너에 돌아오면 재사용)
+            st = json.loads(open(state_path, encoding="utf-8").read())["entries"]
+            self.assertEqual(st["gone"]["status"], "ok")
+
     def test_collect_shares_one_page_economy_across_events_with_same_url(self):
         url = "https://ticketdive.com/event/shared"
         events = [

@@ -534,6 +534,30 @@ def save_sidecar(path: str, doc: dict) -> None:
     _atomic_write(path, json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+def prune_sidecar(base_dir: str, events, now: datetime.datetime = None) -> bool:
+    """동기화(sync_idol_stay) 때 사이드카를 플래너 기준으로 정리한다(0크레딧).
+
+    수집 캐시(state)의 `ok` 항목 중 **현재 플래너에 있는 이벤트만** 사이드카에 남긴다 — 종료·롤오버된
+    이벤트가 쌈이면 테스트(플래너 밖 비율 ≤5%)가 깨지고, 열람할 수 없는 공연의 항목이 남는다.
+    posters 맵이 그대로면 파일을 다시 쓰지 않는다(generatedAt 유지 → 불필요한 커밋 0).
+    반환: 사이드카를 실제로 바꿨는지.
+    """
+    now = now or datetime.datetime.now(JST)
+    state_path = os.path.join(base_dir, "data", "idol_event_posters_state.json")
+    out_path = os.path.join(base_dir, "data", "idol_event_posters.json")
+    state_doc = load_json(state_path, {})
+    state = state_doc.get("entries") if isinstance(state_doc, dict) and "entries" in state_doc else state_doc
+    if not isinstance(state, dict) or not state:
+        return False
+    current = load_json(out_path, None)
+    fresh = build_sidecar(state, events, now)
+    if (isinstance(current, dict) and current.get("schema") == fresh["schema"]
+            and current.get("posters") == fresh["posters"]):
+        return False
+    save_sidecar(out_path, fresh)
+    return True
+
+
 def apply_result(state: dict, event_id: str, url: str, result: dict, now: datetime.datetime) -> None:
     prev = state.get(event_id) or {}
     entry = {

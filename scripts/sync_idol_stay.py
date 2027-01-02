@@ -12110,6 +12110,15 @@ def main(argv=None) -> int:
                     _ss.get("changed"), _ss.get("batches") or 0, _ss.get("issues") or 0))
             except Exception as exc:  # noqa: BLE001 — 6칸 스냅샷 실패가 메인 동기화를 막지 않는다
                 print("SNS_STATUS_SUMMARY error %s" % type(exc).__name__)
+            # 🖼 이벤트 포스터 사이드카 정리(0크레딧) — 수집 캐시(state)의 ok 중 현재 플래너에 있는 이벤트만 남긴다.
+            #    공연 종료·롤오버로 플래너에서 빠진 이벤트가 사이드카에 쌈이면 stale 이 늘어 테스트 가드(≤5%)가 깨진다.
+            #    posters 맵이 그대로면 파일을 다시 쓰지 않는다(generatedAt 유지 · 불필요한 커밋 0).
+            try:
+                import collect_event_posters as _posters
+                _pp_changed = _posters.prune_sidecar(BASE, planner_doc["events"])
+                print("POSTER_PRUNE changed=%s" % _pp_changed)
+            except Exception as exc:  # noqa: BLE001 — 포스터 정리 실패가 메인 동기화를 막지 않는다
+                print("POSTER_PRUNE error %s" % type(exc).__name__)
         except OSError as exc:
             print("FAIL write: %s" % type(exc).__name__)
             return 3
