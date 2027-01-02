@@ -1274,6 +1274,15 @@ def main(argv=None) -> int:
                     html_changed = write_if_changed(args.html, new_html)
             except OSError:
                 pass
+        # 🪶 멤버 랭킹 웹 사본 2종(2027-01-02 Phase 3) — 2출력. sync_idol_stay 도 매 동기화마다 다시 만들지만
+        #    수동 실행 직후에도 ranking.js 가 읽는 idol_member_followers_web.json 이 같이 갱신되게 한다.
+        try:
+            import idol_member_web as _member_web
+            # 웹 사본은 --out 이 가리키는 data/ 옆에 쓴다(테스트가 tmp 경로로 돌릴 때 저장소를 건드리지 않게).
+            _mw = _member_web.write_all(os.path.dirname(os.path.dirname(os.path.abspath(args.out))))
+            print("MEMBER_WEB written=%s" % (",".join(_mw) if _mw else "none"))
+        except Exception as exc:  # noqa: BLE001 — 웹 사본 실패가 랭킹 본문 갱신을 막지 않는다
+            print("MEMBER_WEB error %s" % type(exc).__name__)
     if not doc.get("isSample"):
         gaps = photo_gaps(doc)
         if gaps["unexpected"] or gaps["top"]:

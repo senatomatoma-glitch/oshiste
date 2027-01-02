@@ -9,7 +9,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SNS = JSON.parse(read('data/idol_sns_totals.json'));
 
 /*
@@ -383,7 +383,7 @@ test('SNS 멀티 토글 칩: 통합 그룹 패널 안에 X·YouTube·Instagram·
   const sortPos = RANKING_HTML.indexOf('class="rk-sort-bar"');
   assert.ok(sortPos < panelStart && panelStart < barPos && barPos < panelNotePos && panelNotePos < listPos);
   // 에셋 버전 bump (2탭 통합 → #117937 직행 링크 → #118129 멤버 랭킹 SNS 칩)
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
   // 상태 기본값도 X만 ON
   reset();

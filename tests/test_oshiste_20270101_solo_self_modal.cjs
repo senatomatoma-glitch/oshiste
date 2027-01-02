@@ -21,8 +21,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TEAM_CARD = read('assets/team-card.js');
 const CSS = read('assets/team-card.css');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
@@ -31,7 +31,7 @@ const SOCIAL = JSON.parse(read('data/team_social.json'));
  *    (2026-12-31 세나님 #118426~#118445 · #118458 · IMG_5569 · IMG_5570)
  *  1. memberProfiles 의 xUrl · instagramUrl · tiktokUrl 중 있는 것만 같은 크기의 아이콘 버튼으로
  *     한 줄(flex-wrap: nowrap; gap: 4px; justify-content: center)에 나란히. 없는 플랫폼은 빈칸 없음.
- *  2. data/idol_member_sns.json 전 멤버(6,996명) 기준 플랫폼별 표준 경쟁 순위(동률 공동 · 다음 순위 건너뜀)를
+ *  2. data/idol_member_sns_web.json 전 멤버(6,996명) 기준 플랫폼별 표준 경쟁 순위(동률 공동 · 다음 순위 건너뜀)를
  *     계산해 한 플랫폼당 한 줄: X 57.4万 #3 / IG 107万 #1 / TT 82.6万 #4 (수집된 플랫폼만, 미수집 생략).
  *  3. X 랭킹에 미수록이어도 링크가 있으면 아이콘 버튼은 보인다.
  *  4. hidePhotosAndMemberX · 제외 멤버(초등학생 보호)는 아이콘·배지 전부 숨김.
@@ -113,9 +113,9 @@ function loadTeamCard(lang, opts) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': o.followers || FOLLOWERS
+    'data/idol_member_followers_web.json': o.followers || FOLLOWERS
   };
-  if (!o.noMemberSns) docs['data/idol_member_sns.json'] = o.memberSns || MEMBER_SNS;
+  if (!o.noMemberSns) docs['data/idol_member_sns_web.json'] = o.memberSns || MEMBER_SNS;
   if (!o.noSnsNotFound) docs['data/sns_not_found.json'] = o.snsNotFound || SNS_NOT_FOUND;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
@@ -238,7 +238,9 @@ test('데이터: 松山あおい 실측 반영 — X 26,506 · IG 63,898 · TT 2
   assert.equal(rec.x, 26506);
   assert.equal(rec.instagram, 63927);  // 2027-01-02 미유 신규 IG 재실측(63,898 → 63,927)
   assert.equal(rec.tiktok, 238672);
-  assert.equal(rec.badge, 'X+IG+TT');
+  // 2027-01-02 Phase 3 — 웹 사본은 유도 필드(badge·total·platforms·uncollected)를 뺐다(프런트가 값에서 직접 계산).
+  assert.equal(rec.badge, undefined, '웹 사본엔 badge 없음');
+  assert.ok(rec.x > 0 && rec.instagram > 0 && rec.tiktok > 0, 'X+IG+TT 모두 실측');
   // 랭킹 순서 = followers rank 순
   assert.equal(rec.rank, FOLLOWERS.members.find((x) => x.handle === 'aoi_15candy').rank);
 });

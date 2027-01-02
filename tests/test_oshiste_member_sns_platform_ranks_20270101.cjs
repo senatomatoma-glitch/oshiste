@@ -10,8 +10,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
 const RANKING_CSS = read('assets/ranking.css');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER = JSON.parse(read('data/idol_member_sns_web.json'));
 
 /*
  * 🏆 오시스테 멤버 랭킹 — SNS 멀티 토글 복원 + 미니 순위 뱃지 + 2×2 그리드 + 合計外 미꺾임 + 뱃지 색 (2027-01-01)
@@ -151,7 +151,7 @@ test('ranking.html: 멤버 SNS 칩 = 멀티 토글 [X][Instagram][TikTok](기본
     assert.ok(RANKING_HTML.includes('data-rk-sns-plat="' + k + '"'), 'group chip ' + k);
   }
   // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
   // 상태 기본값 X만 ON

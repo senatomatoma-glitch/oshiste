@@ -107,7 +107,7 @@ function loadTeamCard(lang) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': JSON.parse(read('data/idol_member_followers.json'))
+    'data/idol_member_followers_web.json': JSON.parse(read('data/idol_member_followers_web.json'))
   };
   const fetchFake = (url) => {
     const base = String(url).split('?')[0];

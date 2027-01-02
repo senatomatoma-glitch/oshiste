@@ -1106,7 +1106,7 @@
     if (errorBox) errorBox.hidden = true;
     if (app) app.hidden = true;
     if (empty) empty.hidden = true;
-    fetch("data/idol_planner_events.json", { cache: "no-cache" })
+    fetch("data/idol_planner_events_web.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (doc) {
         var list = doc && Array.isArray(doc.events) ? doc.events : [];

@@ -214,7 +214,7 @@ class ArtistRankCleanupTests(unittest.TestCase):
         for n in ARTIST3:
             self.assertNotIn(n, html, n)
         js = (ROOT / "assets" / "ranking.js").read_text(encoding="utf-8")
-        self.assertIn('var DATA_URL = "data/idol_member_followers.json";', js)
+        self.assertIn('var DATA_URL = "data/idol_member_followers_web.json";', js)
 
 
 if __name__ == "__main__":

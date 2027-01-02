@@ -10,8 +10,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
 const RANKING_CSS = read('assets/ranking.css');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS = JSON.parse(read('data/idol_sns_totals.json'));
 
 /*
@@ -125,7 +125,7 @@ function tagsIn(html) {
 
 test('#119238 asset versions: ranking.css v=20270101b · ranking.js v=20270101b (2027-01-01 복원·수정 bump)', () => {
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.css?v=20270101a'));
   assert.ok(!RANKING_HTML.includes('assets/ranking.js?v=20270101a'));
 });

@@ -10,7 +10,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TEAM_CARD = read('assets/team-card.js');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const PROFILES = JSON.parse(read('data/idol_team_profiles.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 
 /*
  * 오시스테 라운드8 병합(2026-12-29) Node 회귀 테스트.
@@ -83,7 +83,7 @@ function loadTeamCard(lang) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': JSON.parse(read('data/team_social.json')),
-    'data/idol_member_followers.json': FOLLOWERS
+    'data/idol_member_followers_web.json': FOLLOWERS
   };
   const fetchFake = (url) => {
     const base = String(url).split('?')[0];

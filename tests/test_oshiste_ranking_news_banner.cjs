@@ -10,14 +10,14 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
 const RANKING_CSS = read('assets/ranking.css');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SNAPSHOT_1228 = JSON.parse(read('data/follower_snapshots/2026-12-28.json'));
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const PROFILES = JSON.parse(read('data/idol_team_profiles.json'));
 
 /*
  * 📰 ranking.html 최상단 급변 뉴스 배너 (2026-12-30 세나님 지시 #114296·#114310·#114322·#114380·#114399)
- *  - data/idol_member_followers.json 의 quarantine(격리) + members(정상 랭킹)를 JS 가 읽어 그린다(하드코딩 금지 · 0건/기간 만료면 자동 숨김).
+ *  - data/idol_member_followers_web.json 의 quarantine(격리) + members(정상 랭킹)를 JS 가 읽어 그린다(하드코딩 금지 · 0건/기간 만료면 자동 숨김).
  *  - 3관문(AND): prev >= 100 · |delta| >= 100 · |deltaPct| >= 10%  — 배너 표시 전용(#114811), 랭킹 자동 보류(quarantine) 기준은 그대로.
  *  - 정렬: |deltaPct| 큰 순 → 동률이면 |delta| 큰 순 · 최대 10명(초과 시 외 N명 / ほかN名)
  *  - 상승 🔺 급증 / 하락 🔻 급감 색 구분

@@ -119,7 +119,7 @@ class PunctHelperWiringTests(unittest.TestCase):
         self.assertIn("appendJaPunct(pn, privacyNotice)", js)
         for page in ("idol-stay.html", "ranking.html", "config/idol_stay_template.html"):
             text = read(page)
-            self.assertIn("assets/team-card.js?v=20270102c", text, page)
+            self.assertIn("assets/team-card.js?v=20270102d", text, page)
             self.assertIn("assets/team-card.css?v=20270101b", text, page)
 
 

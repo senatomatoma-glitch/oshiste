@@ -13,7 +13,7 @@ const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
 const RANKING_HTML = read('ranking.html');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 const CHUNK0 = JSON.parse(read('data/idol_stay_events_chunk_00.json'));
 
@@ -157,7 +157,7 @@ function loadApi(lang, opts) {
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL
   };
-  if (withFollowers) docs['data/idol_member_followers.json'] = (opts && opts.followersOverride) || FOLLOWERS;
+  if (withFollowers) docs['data/idol_member_followers_web.json'] = (opts && opts.followersOverride) || FOLLOWERS;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
     fetchCalls.push({ url: String(url), init: init || {} });
@@ -296,7 +296,7 @@ test('KO: ネコプラpixx.→SUPER JYAPON→Falench. DOM이 팔로워 합계순
   api._chipRank.ensure();
   await settle();
 
-  assert.ok(fetchCalls.some((x) => x.url.split('?')[0] === 'data/idol_member_followers.json'), 'followers fetched');
+  assert.ok(fetchCalls.some((x) => x.url.split('?')[0] === 'data/idol_member_followers_web.json'), 'followers fetched');
   assert.deepEqual(orderOf(c.val), ['Falench.', 'ネコプラpixx.', 'SUPER JYAPON']);
 
   const expect = {
@@ -546,7 +546,7 @@ test('랭킹 데이터 로드 실패(404)해도 배지·정렬 없이 카드와 
   body.appendChild(c.card);
   api._chipRank.ensure();
   await settle();
-  assert.ok(fetchCalls.some((x) => x.url.split('?')[0] === 'data/idol_member_followers.json'), 'fetch attempted');
+  assert.ok(fetchCalls.some((x) => x.url.split('?')[0] === 'data/idol_member_followers_web.json'), 'fetch attempted');
   assert.equal(byClass(c.card, 'chip-rank-badge').length, 0);
   assert.deepEqual(orderOf(c.val), ['ネコプラpixx.', 'SUPER JYAPON', 'Falench.']);
 });

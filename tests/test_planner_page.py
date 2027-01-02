@@ -167,7 +167,7 @@ class PlannerPageTests(unittest.TestCase):
             self.assertFalse(HANGUL.search(v), v)
 
     def test_local_storage_only_no_server_and_no_miniapp(self):
-        self.assertIn('data/idol_planner_events.json', self.js)
+        self.assertIn('data/idol_planner_events_web.json', self.js)  # 2027-01-02 Phase 3 웹 사본
         self.assertIn('localStorage', self.js)
         self.assertNotIn('miniapp/', self.html + self.js)
         self.assertNotIn('sena-office', self.html + self.js)

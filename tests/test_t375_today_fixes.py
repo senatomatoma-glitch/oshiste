@@ -80,8 +80,8 @@ class TeamCardCacheBusterTests(unittest.TestCase):
                            ("VIDEOS_URL", "data/team_videos.json"),
                            ("CHEKI_URL", "data/team_cheki_prices.json"),
                            ("SOCIAL_URL", "data/team_social.json"),
-                           ("FOLLOWERS_URL", "data/idol_member_followers.json"),
-                           ("MEMBER_SNS_URL", "data/idol_member_sns.json"),
+                           ("FOLLOWERS_URL", "data/idol_member_followers_web.json"),
+                           ("MEMBER_SNS_URL", "data/idol_member_sns_web.json"),
                            ("SNS_NOT_FOUND_URL", "data/sns_not_found.json"),
                            ("BOARDS_URL", "data/oshi_boards.json")):
             self.assertIn('var %s = "%s"' % (name, path), js)

@@ -465,8 +465,16 @@ def apply_staged(repo_root: str, staging_dir: str | None = None, *, now_label: s
             os.makedirs(assets_dir, exist_ok=True)
             with open(src_img, "rb") as fh:
                 blob = fh.read()
-            with open(os.path.join(repo_root, dest_rel), "wb") as fh:
+            dest_path = os.path.join(repo_root, dest_rel)
+            with open(dest_path, "wb") as fh:
                 fh.write(blob)
+            # 2027-01-02 Phase 3 — 복사(copy)만 하면 스테이징에 같은 사진이 영원히 남는다(중복 이미지 누적).
+            #   라이브에 **성공적으로 쓴 뒤에만** 스테이징 원본을 지운다(move). 이력은 git 에 남는다.
+            if os.path.isfile(dest_path) and os.path.getsize(dest_path) == len(blob):
+                try:
+                    os.remove(src_img)
+                except OSError:
+                    pass
         applied.append({
             "name": row["name"], "photo": dest_rel, "links": row.get("links"),
             "bioJa": row.get("bioJa"), "members": row.get("members"),

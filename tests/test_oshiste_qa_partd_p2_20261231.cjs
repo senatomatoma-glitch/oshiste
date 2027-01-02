@@ -131,7 +131,7 @@ test('줄바꿈 P2: 팀명·멤버명·보호 안내문·하단 안내 공통 CS
   // 캐시 버스터: team-card.css/js 버전이 템플릿·페이지·랭킹에서 같다
   for (const [name, text] of [['idol-stay.html', IDOL], ['config/idol_stay_template.html', TPL], ['ranking.html', RANKING]]) {
     assert.ok(text.includes('assets/team-card.css?v=20270101b'), name + ' :: team-card.css?v=20270101b');
-    assert.ok(text.includes('assets/team-card.js?v=20270102c'), name + ' :: team-card.js?v=20270102c');
+    assert.ok(text.includes('assets/team-card.js?v=20270102d'), name + ' :: team-card.js?v=20270102d');
   }
   // 공통 규칙 문서
   assert.ok(DOC_MODAL.includes('.tc-privacy-notice') && DOC_MODAL.includes('auto-phrase') && DOC_MODAL.includes('text-wrap: balance'));

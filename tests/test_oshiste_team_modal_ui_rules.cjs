@@ -10,7 +10,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TEAM_CARD = read('assets/team-card.js');
 const CSS = read('assets/team-card.css');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 const DOC = read('docs/team-modal-ui-rules.md');
 
@@ -92,7 +92,7 @@ function loadTeamCard(lang) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': FOLLOWERS
+    'data/idol_member_followers_web.json': FOLLOWERS
   };
   const fetchFake = (url) => {
     const base = String(url).split('?')[0];
@@ -203,7 +203,7 @@ test('team-card.css / js 참조 버전이 idol-stay.html · 템플릿 · ranking
   };
   for (const [name, text] of Object.entries(files)) {
     assert.ok(text.includes('assets/team-card.css?v=20270101b'), name + ' :: team-card.css?v=20270101b');
-    assert.ok(text.includes('assets/team-card.js?v=20270102c'), name + ' :: team-card.js?v=20270102c');
+    assert.ok(text.includes('assets/team-card.js?v=20270102d'), name + ' :: team-card.js?v=20270102d');
     assert.equal(text.includes('team-card.css?v=20261231a'), false, name + ' :: old css version 20261231a gone');
     assert.equal(text.includes('team-card.js?v=20261231a'), false, name + ' :: old js version 20261231a gone');
     assert.equal(text.includes('team-card.css?v=20261230c'), false, name + ' :: old css version gone');

@@ -24,8 +24,8 @@ const TEMPLATE = read('config/idol_stay_template.html');
 
 const TEAMS_WEB = JSON.parse(read('data/idol_teams_web.json'));
 const TEAMS_INDEX = JSON.parse(read('data/idol_teams_index.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
@@ -44,7 +44,7 @@ test('P0-2/P0-1: team-card.js — 고정 ?v= 제거 · 웹 사본 · 같은 URL 
   assert.equal(TEAM_CARD.includes('cache: "no-store"'), false, 'no-store 제거 → no-cache');
   assert.equal((TEAM_CARD.match(/cache: "no-cache"/g) || []).length, 8, '8개 데이터 JSON 모두 no-cache');
   assert.ok(TEAM_CARD.includes('var DATA_URL = "data/idol_teams_web.json";'), 'idol_teams_web.json');
-  assert.ok(TEAM_CARD.includes('var FOLLOWERS_URL = "data/idol_member_followers.json";'));
+  assert.ok(TEAM_CARD.includes('var FOLLOWERS_URL = "data/idol_member_followers_web.json";'));
   for (const name of ['DATA_URL', 'VIDEOS_URL', 'CHEKI_URL', 'SOCIAL_URL', 'FOLLOWERS_URL', 'MEMBER_SNS_URL', 'SNS_NOT_FOUND_URL', 'BOARDS_URL']) {
     assert.ok(TEAM_CARD.includes('sharedJsonDoc(' + name + ', function () {'), name + ' 공용 캐시 경유');
   }
@@ -61,7 +61,7 @@ test('P0-4: ranking.js — no-store 0건 · fetchJsonShared 가 no-cache 로 3�
   assert.ok(RANKING_JS.includes('window.__oshisteJsonCache'), '공용 캐시에 저장');
   // 기간 스냅샷의 force-cache 는 그대로(정적 스냅샷)
   assert.ok(RANKING_JS.includes('fetch(SNAPSHOTS_BASE + date + ".json", { cache: "force-cache" })'));
-  assert.ok(RANKING_JS.includes('var DATA_URL = "data/idol_member_followers.json";'));
+  assert.ok(RANKING_JS.includes('var DATA_URL = "data/idol_member_followers_web.json";'));
 });
 
 test('P0-3: oshi-board.js — idol_teams_index.json(name·nameKo·photo) 만 읽는다', () => {
@@ -72,10 +72,10 @@ test('P0-3: oshi-board.js — idol_teams_index.json(name·nameKo·photo) 만 읽
 });
 
 test('에셋 버전: team-card.js · ranking.js · oshi-board.js 새 버전을 페이지·템플릿이 함께 쓴다', () => {
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102c'));
-  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102c'));
-  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102c'));
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(RANKING_HTML.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(OSHI_BOARD_HTML.includes('assets/oshi-board.js?v=20270102a'));
 });
 
@@ -144,8 +144,8 @@ function loadTeamCard(opts) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': FOLLOWERS,
-    'data/idol_member_sns.json': MEMBER_SNS,
+    'data/idol_member_followers_web.json': FOLLOWERS,
+    'data/idol_member_sns_web.json': MEMBER_SNS,
     'data/sns_not_found.json': SNS_NOT_FOUND
   };
   const fetchFake = (url, init) => {
@@ -190,14 +190,14 @@ async function settle() { for (let i = 0; i < 12; i++) await flush(); }
 
 test('P0-2: ranking.js 가 이미 받은 idol_member_followers doc 을 모달이 공용 캐시에서 재사용한다(중복 fetch 0)', async () => {
   const teamName = 'びっくえんじぇる';
-  const shared = { 'data/idol_member_followers.json': Promise.resolve(FOLLOWERS) };   // ranking.js 가 채운 자리
+  const shared = { 'data/idol_member_followers_web.json': Promise.resolve(FOLLOWERS) };   // ranking.js 가 채운 자리
   const { api, ctx, document, fetchCalls } = loadTeamCard({ sharedCache: shared });
   api.open(teamName, null, {});
   await settle();
 
-  const followersCall = fetchCalls.find((c) => c.url.split('?')[0] === 'data/idol_member_followers.json');
+  const followersCall = fetchCalls.find((c) => c.url.split('?')[0] === 'data/idol_member_followers_web.json');
   assert.equal(followersCall, undefined, 'ranking.js 가 이미 받은 followers JSON 을 다시 fetch 하지 않는다(0건)');
-  assert.equal(ctx.__oshisteJsonCache['data/idol_member_followers.json'], shared['data/idol_member_followers.json'], '같은 캐시 키·같은 Promise');
+  assert.equal(ctx.__oshisteJsonCache['data/idol_member_followers_web.json'], shared['data/idol_member_followers_web.json'], '같은 캐시 키·같은 Promise');
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
   assert.ok(overlay, 'overlay created');
   assert.ok(byClass(overlay, 'tc-badge--rank').length >= 1, '공용 캐시로 받은 랭킹으로 배지가 그대로 그려진다');
@@ -213,19 +213,19 @@ test('P0-2: 모달이 먼저 받아도 같은 URL 공용 캐시에 저장되고,
   const { api, ctx, fetchCalls } = loadTeamCard();
   api.open(teamName, null, {});
   await settle();
-  const calls = fetchCalls.filter((c) => c.url.split('?')[0] === 'data/idol_member_followers.json');
+  const calls = fetchCalls.filter((c) => c.url.split('?')[0] === 'data/idol_member_followers_web.json');
   assert.equal(calls.length, 1, '모달 1회 열기 → followers JSON 정확히 1회');
-  assert.equal(calls[0].url, 'data/idol_member_followers.json', '?v= 없는 URL — ranking.js 와 같은 캐시 키');
+  assert.equal(calls[0].url, 'data/idol_member_followers_web.json', '?v= 없는 URL — ranking.js 와 같은 캐시 키');
   assert.equal(calls[0].init.cache, 'no-cache');
-  const cached = ctx.__oshisteJsonCache['data/idol_member_followers.json'];
+  const cached = ctx.__oshisteJsonCache['data/idol_member_followers_web.json'];
   assert.ok(cached && typeof cached.then === 'function', '공용 캐시에 doc Promise 저장');
   const doc = await cached;
   assert.ok(Array.isArray(doc.members) && Array.isArray(doc.teams), 'ranking.js 가 그대로 읽을 수 있는 doc');
   // 같은 URL 의 member_sns 도 공용 캐시 경유(ranking.js IG/TT 토글과 공유)
-  const snsCalls = fetchCalls.filter((c) => c.url.split('?')[0] === 'data/idol_member_sns.json');
+  const snsCalls = fetchCalls.filter((c) => c.url.split('?')[0] === 'data/idol_member_sns_web.json');
   assert.equal(snsCalls.length, 1);
-  assert.equal(snsCalls[0].url, 'data/idol_member_sns.json');
-  assert.ok(ctx.__oshisteJsonCache['data/idol_member_sns.json'], 'member_sns 공용 캐시 키도 같은 URL');
+  assert.equal(snsCalls[0].url, 'data/idol_member_sns_web.json');
+  assert.ok(ctx.__oshisteJsonCache['data/idol_member_sns_web.json'], 'member_sns 공용 캐시 키도 같은 URL');
 });
 
 /* ---------- P0-4: ranking.js 런타임 — 초기 로드가 no-cache 로 공용 캐시에 등록 ---------- */
@@ -267,13 +267,13 @@ function loadRankingPending() {
 
 test('P0-4: ranking.js 초기 로드 fetch 는 no-cache 이고 공용 캐시(window.__oshisteJsonCache)에 Promise 를 남긴다', () => {
   const { ctx, fetchCalls } = loadRankingPending();
-  const dataCall = fetchCalls.find((c) => c.url.split('?')[0] === 'data/idol_member_followers.json');
+  const dataCall = fetchCalls.find((c) => c.url.split('?')[0] === 'data/idol_member_followers_web.json');
   assert.ok(dataCall, '초기 followers JSON 로드');
-  assert.equal(dataCall.url, 'data/idol_member_followers.json', '?v= 없는 URL');
+  assert.equal(dataCall.url, 'data/idol_member_followers_web.json', '?v= 없는 URL');
   assert.equal(dataCall.init.cache, 'no-cache', 'no-store → no-cache (ETag 304 재검증)');
   assert.equal(dataCall.init.cache === 'no-store', false);
   assert.ok(ctx.__oshisteJsonCache, '공용 캐시 초기화');
-  assert.ok(ctx.__oshisteJsonCache['data/idol_member_followers.json'], 'ranking.js 가 공용 캐시에 등록');
+  assert.ok(ctx.__oshisteJsonCache['data/idol_member_followers_web.json'], 'ranking.js 가 공용 캐시에 등록');
   // SNS 합계 JSON 은 followers 로드가 끝난 뒤 loadSns() 가 같은 fetchJsonShared(no-cache) 로 읽는다(정적 확인)
   assert.ok(RANKING_JS.includes('fetchJsonShared(SNS_DATA_URL)'));
   // 모든 초기 fetch 가 no-store 를 쓰지 않는다

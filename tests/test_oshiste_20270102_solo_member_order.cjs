@@ -20,8 +20,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const TEAM_CARD = read('assets/team-card.js');
 const TEAMS_WEB = JSON.parse(read('data/idol_teams_web.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
@@ -243,8 +243,8 @@ function loadApi(lang, opts) {
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
     'data/sns_not_found.json': SNS_NOT_FOUND,
-    'data/idol_member_followers.json': FOLLOWERS,
-    'data/idol_member_sns.json': MEMBER_SNS
+    'data/idol_member_followers_web.json': FOLLOWERS,
+    'data/idol_member_sns_web.json': MEMBER_SNS
   };
   const deferred = new Set(o.deferred || []);
   const fetchFake = (url, init) => {
@@ -349,7 +349,7 @@ test('セツナフロート: 멤버 미리보기 순서 = 凛々りりね(1.9K) 
 });
 
 test('セツナフロート: 이벤트 카드▲데이터 도착 전 원래 순서 → followers/member_sns 도착 후 SNS 합계순으로 재정렬(노드·배지 유지)', async () => {
-  const { api, body, resolve } = loadApi('ko', { deferred: ['data/idol_member_followers.json', 'data/idol_member_sns.json'] });
+  const { api, body, resolve } = loadApi('ko', { deferred: ['data/idol_member_followers_web.json', 'data/idol_member_sns_web.json'] });
   const c = buildCard('セツナフロート');
   body.appendChild(c.card);
   api._solo.render(c.card);
@@ -358,8 +358,8 @@ test('セツナフロート: 이벤트 카드▲데이터 도착 전 원래 순�
   let names = memberNames(c.card);
   assert.deepEqual(names, ['饒舌せろり', '夕暮あおい', '凛々りりね'], '데이터 도착 전에는 원래 순서(안정)');
   // 데이터 도착 → 재정렬
-  resolve('data/idol_member_followers.json');
-  resolve('data/idol_member_sns.json');
+  resolve('data/idol_member_followers_web.json');
+  resolve('data/idol_member_sns_web.json');
   await settle();
   names = memberNames(c.card);
   assert.deepEqual(names, ['凛々りりね', '夕暮あおい', '饒舌せろり'], 'SNS 합계(X+IG+TT)·X 팔로워 내림차순으로 재정렬');

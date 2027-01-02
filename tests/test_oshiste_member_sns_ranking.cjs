@@ -10,13 +10,16 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
 const RANKING_CSS = read('assets/ranking.css');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER = JSON.parse(read('data/idol_member_sns_web.json'));
+// 2027-01-02 Phase 3 — 웹 사본은 유도 4필드(total·platforms·uncollected·badge)를 뺐다. 발행 원본과 대조용.
+const SRC_MEMBER = JSON.parse(read('data/idol_member_sns.json'));
+const SRC_BY_HANDLE = new Map(SRC_MEMBER.members.map((m) => [m.handle, m]));
 
 /*
  * 👤 오시스테 멤버 랭킹 — SNS 멀티 토글 칩 [X] [Instagram] [TikTok] (2026-12-31 #118129)
  *  - [X] 단독(기본): 기존 멤버 랭킹 100% 그대로 — 증감 ▲/▼ · (+18) · 기간 탭(주/월/분기/반년/연도).
- *  - Instagram/TikTok 을 하나 이상 켜면: data/idol_member_sns.json(조인 키 = X 핸들)을 지연 로드해
+ *  - Instagram/TikTok 을 하나 이상 켜면: data/idol_member_sns_web.json(조인 키 = X 핸들)을 지연 로드해
  *    선택한 플랫폼 실측값만 합산 · 순위 1,2,3… 실시간 재부여 · 미수집 표기 · 꺼진 플랫폼 opacity 0.36.
  *  - 최소 1개 ON 가드 · 리셋(3개 모두 더하기 ↔ X만 보기) · tier(메이저/지하)·지역·검색·그룹 필터 AND.
  */
@@ -128,7 +131,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
     assert.ok(RANKING_HTML.includes('data-rk-sns-plat="' + k + '"'), 'group chip ' + k);
   }
   // 에셋 버전 bump
-  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102a'));
+  assert.ok(RANKING_HTML.includes('assets/ranking.js?v=20270102b'));
   assert.ok(RANKING_HTML.includes('assets/ranking.css?v=20270101b'));
   // 상태 기본값 X만 ON
   const c = loadRankingCore('').core;
@@ -139,7 +142,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
 
 /* ---------- 2. 데이터 ---------- */
 
-test('data/idol_member_sns.json: 7,303명 · handle 유일 · null 또는 >0 · platforms∪uncollected 3키 · badge 4종', () => {
+test('data/idol_member_sns_web.json: 7,303명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
   assert.equal(MEMBER.schema, 'oshiste-member-sns-totals/1');
   assert.equal(MEMBER.status, 'final');
   assert.equal(MEMBER.isSample, false);
@@ -161,11 +164,15 @@ test('data/idol_member_sns.json: 7,303명 · handle 유일 · null 또는 >0 · 
     }
     assert.equal(r.x, followersByHandle.get(r.handle).followers, 'x == followers');
     const plats = ['x', 'instagram', 'tiktok'].filter((k) => r[k] !== null);
-    assert.deepEqual(r.platforms, plats, r.handle + ' platforms');
-    assert.deepEqual(r.uncollected, ['x', 'instagram', 'tiktok'].filter((k) => r[k] === null), r.handle + ' uncollected');
-    assert.equal(r.total, plats.reduce((s, k) => s + r[k], 0), r.handle + ' total');
-    assert.equal(r.badge, plats.map((k) => ({ x: 'X', instagram: 'IG', tiktok: 'TT' }[k])).join('+'), r.handle + ' badge');
-    badges.add(r.badge);
+    // 웹 사본엔 유도 4필드가 없다 — 원본(발행 파일)엔 그대로 있고 값이 규칙과 맞는다.
+    for (const k of ['total', 'platforms', 'uncollected', 'badge']) assert.equal(r[k], undefined, r.handle + ' web has no ' + k);
+    const src = SRC_BY_HANDLE.get(r.handle);
+    assert.ok(src, r.handle + ' in source');
+    assert.deepEqual(src.platforms, plats, r.handle + ' platforms(src)');
+    assert.deepEqual(src.uncollected, ['x', 'instagram', 'tiktok'].filter((k) => r[k] === null), r.handle + ' uncollected(src)');
+    assert.equal(src.total, plats.reduce((s, k) => s + r[k], 0), r.handle + ' total(src)');
+    assert.equal(src.badge, plats.map((k) => ({ x: 'X', instagram: 'IG', tiktok: 'TT' }[k])).join('+'), r.handle + ' badge(src)');
+    badges.add(src.badge);
   }
   assert.deepEqual([...badges].sort(), ['X', 'X+IG', 'X+IG+TT', 'X+TT']);
   // counts
@@ -178,11 +185,12 @@ test('data/idol_member_sns.json: 7,303명 · handle 유일 · null 또는 >0 · 
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
+  const srcMembers = [...SRC_BY_HANDLE.values()];
   assert.deepEqual(MEMBER.counts.badges, {
-    X: MEMBER.members.filter((r) => r.badge === 'X').length,
-    'X+IG': MEMBER.members.filter((r) => r.badge === 'X+IG').length,
-    'X+IG+TT': MEMBER.members.filter((r) => r.badge === 'X+IG+TT').length,
-    'X+TT': MEMBER.members.filter((r) => r.badge === 'X+TT').length
+    X: srcMembers.filter((r) => r.badge === 'X').length,
+    'X+IG': srcMembers.filter((r) => r.badge === 'X+IG').length,
+    'X+IG+TT': srcMembers.filter((r) => r.badge === 'X+IG+TT').length,
+    'X+TT': srcMembers.filter((r) => r.badge === 'X+TT').length
   });
   // 정제 내역 — 공유 IG(팀 계정 7핸들 17명) · 팀 공식 TikTok 오매칭(5핸들 6레코드 — 櫻井みお·さたん은 개인 계정으로 교체돼 빠짐) · 공유 TikTok(MofruRock 2) · 비율 이상치
   assert.equal(MEMBER.excluded.shared_instagram_url.length, 17, '공유 IG(팀 계정) 17명');
@@ -209,8 +217,10 @@ test('data/idol_member_sns.json: 7,303명 · handle 유일 · null 또는 >0 · 
   }
   // 大谷映美里 3플랫폼 합 2,473,237
   const otani = MEMBER.members.find((m) => m.handle === 'otani_emiri');
-  assert.deepEqual([otani.x, otani.instagram, otani.tiktok, otani.total, otani.badge],
-    [574381, 1073173, 825683, 2473237, 'X+IG+TT']);
+  assert.deepEqual([otani.x, otani.instagram, otani.tiktok], [574381, 1073173, 825683]);
+  const otaniSrc = SRC_BY_HANDLE.get('otani_emiri');
+  assert.deepEqual([otaniSrc.total, otaniSrc.badge], [2473237, 'X+IG+TT']);
+  assert.equal(otani.total, undefined, '웹 사본엔 유도 필드 total 없음');
 });
 
 /* ---------- 3. [X] 단독 — 기존 그대로 ---------- */

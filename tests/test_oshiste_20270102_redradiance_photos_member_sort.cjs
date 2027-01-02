@@ -26,8 +26,8 @@ const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const TEAM_CARD = read('assets/team-card.js');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const PROFILES = JSON.parse(read('data/idol_team_profiles.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
@@ -188,8 +188,8 @@ function loadTeamCard(lang, opts) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': o.followers || FOLLOWERS,
-    'data/idol_member_sns.json': o.memberSns || MEMBER_SNS,
+    'data/idol_member_followers_web.json': o.followers || FOLLOWERS,
+    'data/idol_member_sns_web.json': o.memberSns || MEMBER_SNS,
     'data/sns_not_found.json': SNS_NOT_FOUND
   };
   const fetchFake = (url) => {
@@ -246,7 +246,7 @@ test('team-card.js: memberSnsTotal · sortMemberProfilesBySns · renderMemberPro
     assert.ok(TEAM_CARD.includes(needle), 'team-card.js :: ' + needle);
   }
   for (const rel of ['ranking.html', 'idol-stay.html', 'config/idol_stay_template.html']) {
-    assert.ok(read(rel).includes('assets/team-card.js?v=20270102c'), rel + ' :: team-card.js v=20270102a');
+    assert.ok(read(rel).includes('assets/team-card.js?v=20270102d'), rel + ' :: team-card.js v=20270102a');
   }
 });
 

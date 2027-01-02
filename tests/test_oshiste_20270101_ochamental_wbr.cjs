@@ -10,7 +10,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TEAM_CARD = read('assets/team-card.js');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const CHEKI = JSON.parse(read('data/team_cheki_prices.json'));
 const BOARDS = JSON.parse(read('data/oshi_boards.json'));
 const VIDEOS = JSON.parse(read('data/team_videos.json'));
@@ -63,7 +63,7 @@ function loadTeamCard(lang) {
     'data/oshi_boards.json': BOARDS,
     'data/team_cheki_prices.json': CHEKI,
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': FOLLOWERS
+    'data/idol_member_followers_web.json': FOLLOWERS
   };
   const fetchFake = (url) => {
     const base = String(url).split('?')[0];

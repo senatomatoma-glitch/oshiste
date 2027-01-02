@@ -13,7 +13,7 @@ const LANDING_CSS = read('assets/landing.css');
 const IDOL_STAY = read('idol-stay.html');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 
 /*
  * ✂️ 문장부호 외톨이 줄바꿈 방지 (2027-01-01 · IMG_5626)
@@ -60,7 +60,7 @@ function loadTeamCard(lang) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': FOLLOWERS
+    'data/idol_member_followers_web.json': FOLLOWERS
   };
   const fetchFake = (url) => {
     const base = String(url).split('?')[0];
@@ -166,6 +166,6 @@ test('CSS: .tc-bio 줄바꿈 규칙(overflow-wrap · line-break: strict) + .nw {
   assert.ok(LANDING_CSS.includes('.nw { white-space: nowrap; }'), 'landing.css .nw');
   assert.ok(IDOL_STAY.includes('.nw { white-space: nowrap; }'), 'idol-stay.html .nw');
   // 페이지가 team-card.js / css 최신 버전을 쓴다 (2027-01-01 bump)
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102c'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102d'));
   assert.ok(IDOL_STAY.includes('assets/team-card.css?v=20270101b'));
 });

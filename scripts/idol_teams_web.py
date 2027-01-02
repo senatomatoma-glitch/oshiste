@@ -36,6 +36,16 @@ WEB_MEMBER_FIELDS = (
 # oshi-board.js 가 읽는 필드 3개(2027-01-02 코드 확인: team.name · team.nameKo · team.photo).
 INDEX_TEAM_FIELDS = ("name", "nameKo", "photo")
 
+# planner.js(플래너 페이지)가 실제로 읽는 필드만 — 2027-01-02 grep 전수.
+#  읽음: catKo·catJa·regionKo·regionJa(탭) · artistKo/Ja·tourKo/Ja·venueKo/Ja·timeKo/Ja·t0·t1·allday·nook·map·cal·t1Verified.
+#  참조 0(뺀다): cat · region · endAt · detailUrl · organizerUrl · organizerName · priceJpy · ticketUrl · saleStart ·
+#               ticketSales · saleEnd · validFrom · walkIn · walkInNoteJa · walkInNoteKo · soldOut.
+PLANNER_WEB_FIELDS = (
+    "id", "catKo", "catJa", "regionKo", "regionJa", "start", "end",
+    "artistKo", "artistJa", "tourKo", "tourJa", "venueKo", "venueJa",
+    "timeKo", "timeJa", "t0", "t1", "allday", "nook", "map", "cal", "t1Verified",
+)
+
 
 def _copy_fields(src: dict, fields) -> dict:
     """fields 순서대로, src 에 실제로 있는 키만 복사한다(null 값도 그대로 유지 — 표시 의미 보존)."""
@@ -90,6 +100,25 @@ def dump_teams_web(teams_doc: dict) -> str:
 
 def dump_teams_index(teams_doc: dict) -> str:
     return json.dumps(build_teams_index(teams_doc), ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def build_planner_web(planner_doc: dict) -> dict:
+    """원본 data/idol_planner_events.json → planner.js 용 사본(플래너가 읽는 22필드만)."""
+    events = []
+    for ev in planner_doc.get("events") or []:
+        if isinstance(ev, dict):
+            events.append(_copy_fields(ev, PLANNER_WEB_FIELDS))
+    doc = {"schema": planner_doc.get("schema", 1)}
+    if "generatedAt" in planner_doc:
+        doc["generatedAt"] = planner_doc["generatedAt"]
+    doc["count"] = len(events)
+    doc["events"] = events
+    return doc
+
+
+def dump_planner_web(planner_doc: dict) -> str:
+    return json.dumps(build_planner_web(planner_doc), ensure_ascii=False, separators=(",", ":")) + "\n"
+
 
 
 if __name__ == "__main__":  # 수동 재생성용: python3 scripts/idol_teams_web.py [repo_root]

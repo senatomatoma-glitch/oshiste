@@ -10,8 +10,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TEAM_CARD = read('assets/team-card.js');
 const CSS = read('assets/team-card.css');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 const SNS_NOT_FOUND = JSON.parse(read('data/sns_not_found.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
@@ -20,7 +20,7 @@ const SOCIAL = JSON.parse(read('data/team_social.json'));
  *    (2026-12-31 세나님 #118426~#118445 · #118458 · IMG_5569 · IMG_5570)
  *  1. memberProfiles 의 xUrl · instagramUrl · tiktokUrl 중 있는 것만 같은 크기의 아이콘 버튼으로
  *     한 줄(flex-wrap: nowrap; gap: 4px; justify-content: center)에 나란히. 없는 플랫폼은 빈칸 없음.
- *  2. data/idol_member_sns.json 전 멤버(6,996명) 기준 플랫폼별 표준 경쟁 순위(동률 공동 · 다음 순위 건너뜀)를
+ *  2. data/idol_member_sns_web.json 전 멤버(6,996명) 기준 플랫폼별 표준 경쟁 순위(동률 공동 · 다음 순위 건너뜀)를
  *     계산해 한 플랫폼당 한 줄: X 57.4万 #3 / IG 107万 #1 / TT 82.6万 #4 (수집된 플랫폼만, 미수집 생략).
  *  3. X 랭킹에 미수록이어도 링크가 있으면 아이콘 버튼은 보인다.
  *  4. hidePhotosAndMemberX · 제외 멤버(초등학생 보호)는 아이콘·배지 전부 숨김.
@@ -102,9 +102,9 @@ function loadTeamCard(lang, opts) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL,
-    'data/idol_member_followers.json': o.followers || FOLLOWERS
+    'data/idol_member_followers_web.json': o.followers || FOLLOWERS
   };
-  if (!o.noMemberSns) docs['data/idol_member_sns.json'] = o.memberSns || MEMBER_SNS;
+  if (!o.noMemberSns) docs['data/idol_member_sns_web.json'] = o.memberSns || MEMBER_SNS;
   if (!o.noSnsNotFound) docs['data/sns_not_found.json'] = o.snsNotFound || SNS_NOT_FOUND;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
@@ -222,7 +222,7 @@ function itemByName(overlay, name) {
 
 test('team-card.js: idol_member_sns.json 지연 로드 + 플랫폼별 경쟁 순위 계산 + 멤버 SNS 행 렌더', () => {
   for (const needle of [
-    'var MEMBER_SNS_URL = "data/idol_member_sns.json"',
+    'var MEMBER_SNS_URL = "data/idol_member_sns_web.json"',
     'fetch(MEMBER_SNS_URL, { cache: "no-cache" })',
     'var SNS_NOT_FOUND_URL = "data/sns_not_found.json"',
     'fetch(SNS_NOT_FOUND_URL, { cache: "no-cache" })',
@@ -295,10 +295,10 @@ test('competitionRanks: 동률은 공동 순위, 다음 순위는 건너뛴다 (
 test('모달(JA) =LOVE: 大谷映美里 → X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #<TT순위> 3줄 + X·IG·TT 아이콘 3개 한 줄', async () => {
   const { overlay, fetchCalls } = await openModal('ja', '=LOVE');
   // idol_member_sns.json 을 고정 ?v= 없이 no-cache(ETag 재검증) 로 지연 로드 — ranking.js 와 같은 캐시 키
-  const call = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_member_sns.json');
+  const call = fetchCalls.find((c) => String(c.url).split('?')[0] === 'data/idol_member_sns_web.json');
   assert.ok(call, 'idol_member_sns.json fetched lazily');
   assert.equal(call.init.cache, 'no-cache');
-  assert.equal(String(call.url), 'data/idol_member_sns.json', 'member sns has no ?v= query');
+  assert.equal(String(call.url), 'data/idol_member_sns_web.json', 'member sns has no ?v= query');
 
   const items = byClass(overlay, 'tc-mp-item');
   const team = teamOf('=LOVE');
@@ -508,7 +508,7 @@ test('모달: 랭킹·SNS 데이터가 모두 없어도 카드 기본 동작(아
   api.open('=LOVE', null, {});
   await settle();
   const overlay = document.body.childNodes.find((n) => n.id === 'team-card-overlay');
-  assert.ok(fetchCalls.some((c) => String(c.url).split('?')[0] === 'data/idol_member_sns.json'), 'attempted');
+  assert.ok(fetchCalls.some((c) => String(c.url).split('?')[0] === 'data/idol_member_sns_web.json'), 'attempted');
   assert.ok(byClass(overlay, 'tc-mp-item').length > 0, 'members still render');
   assert.ok(byClass(overlay, 'tc-mp-sns').length > 0, 'icons still render');
 });

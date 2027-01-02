@@ -119,7 +119,10 @@ class SyncPipelineWiringTests(unittest.TestCase):
                        'checks.append(("data/idol_teams_web.json", teams_web_text))',
                        'checks.append(("data/idol_teams_index.json", teams_index_text))'):
             self.assertIn(needle, src, needle)
-        self.assertIn('["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "top", "html"]', src)
+        # 2027-01-02 Phase 3: plannerweb + 멤버 웹 사본 2종 라벨이 planner 와 top/html 사이에 끼어 줄이 나뉘었다
+        self.assertIn('["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "plannerweb"]', src)
+        self.assertIn('+ [os.path.splitext(_n)[0] for _n in member_web_texts]', src)
+        self.assertIn('+ ["top", "html"]', src)
 
     def test_master_idol_teams_is_untouched_with_evidence_and_photo_sources(self):
         # 원본은 그대로 — evidence 를 읽는 스크립트 3곳이 계속 동작한다

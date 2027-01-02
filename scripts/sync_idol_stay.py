@@ -73,6 +73,7 @@ from oshiste_event_patches import EVENT_FIELD_PATCHES, apply_event_patches  # no
 import oshiste_rookies
 import oshiste_sitemap
 import idol_teams_web
+import idol_member_web
 import build_team_ids
 import team_ids
 import check_team_ids
@@ -94,6 +95,8 @@ OUT_HTML = os.path.join(BASE, "idol-stay.html")
 # 내 원정 플래너(planner.html)가 localStorage 찜(fav:<id>)을 달력·겹침 경고·체크리스트로
 # 보여 줄 때 쓰는 경량 공개 색인. 무거운 idol-stay.html(5MB+)을 다시 받지 않게 한다.
 OUT_PLANNER_JSON = os.path.join(BASE, "data", "idol_planner_events.json")
+# 2027-01-02 Phase 3 — planner.js 전용 웹 사본(플래너가 읽는 22필드만). 원본은 스크립트 7종이 계속 쓴다.
+OUT_PLANNER_WEB_JSON = os.path.join(BASE, "data", "idol_planner_events_web.json")
 # 🔥 주목 공연 TOP 10(top.html) — data/idol_planner_events.json 에서 공개 규칙으로 자동 선정.
 OUT_TOP10_JSON = os.path.join(BASE, "data", "oshiste_top10.json")
 # 🛍️ 공연별 물판·체키·특전권 가격(data/event_goods_prices.json) — 공식 티켓·상세 페이지 본문에서만 추출.
@@ -11824,6 +11827,10 @@ def main(argv=None) -> int:
         planner_doc = build_planner_doc(events, now)
         planner_text = json.dumps(planner_doc, ensure_ascii=False,
                                   separators=(",", ":")) + "\n"
+        # 🪶 planner 웹 사본(2027-01-02 Phase 3) — planner.js 가 읽는 22필드만(원본 불변). −1.26MB raw / −180KB gz.
+        planner_web_text = idol_teams_web.dump_planner_web(planner_doc)
+        # 🪶 멤버 랭킹 웹 사본 2종(Phase 3) — ranking.js·team-card.js 가 읽는 필드만(원본 불변).
+        member_web_texts = idol_member_web.dump_all(BASE)
         top_doc = build_top10_doc(planner_doc["events"], today, now=now,
                                   exclude_keys=promo_excluded_team_keys(teams_doc))
         top_text = json.dumps(top_doc, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -11930,7 +11937,11 @@ def main(argv=None) -> int:
 
         checks = [("data/idol_availability.json", json_text), ("idol-stay.html", html_text),
                   ("data/idol_planner_events.json", planner_text),
+                  ("data/idol_planner_events_web.json", planner_web_text),
                   ("data/oshiste_top10.json", top_text)]
+        # ⚠️ 멤버 랭킹 웹 사본 2종(idol_member_sns_web · idol_member_followers_web)은 이 안전 가드(호실 번호 패턴)에
+        #    넣지 않는다 — 본문 숫자(팔로워·순위)가 702·705·802·803·805 와 우연히 같아 오탐이 난다(2027-01-02 실측).
+        #    두 사본은 주소·방 정보가 없는 랭킹 숫자·핸들·SNS URL 뿐이다.
         if anniv_perf_text is not None:
             checks.append(("data/anniversary_team_perf.json", anniv_perf_text))
         for chunk_name, chunk_text in chunk_docs.items():
@@ -11999,6 +12010,9 @@ def main(argv=None) -> int:
             wrote.append(write_if_changed(TEAMS_INDEX_PATH, teams_index_text))
             wrote.append(write_if_changed(OUT_JSON, json_text))
             wrote.append(write_if_changed(OUT_PLANNER_JSON, planner_text))
+            wrote.append(write_if_changed(OUT_PLANNER_WEB_JSON, planner_web_text))
+            for _mw_name, _mw_text in member_web_texts.items():
+                wrote.append(write_if_changed(os.path.join(BASE, "data", _mw_name), _mw_text))
             wrote.append(write_if_changed(OUT_TOP10_JSON, top_text))
             if anniv_perf_text is not None:
                 wrote.append(write_if_changed(os.path.join(BASE, "data", "anniversary_team_perf.json"), anniv_perf_text))
@@ -12126,7 +12140,9 @@ def main(argv=None) -> int:
             + (["tigetcache"] if tiget_cache_text is not None else []) \
             + (["lpcache"] if lp_enrich_text is not None else []) \
             + (["koreaauto"] if korea_auto_text is not None else []) \
-            + ["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "top", "html"] \
+            + ["goods", "teams", "teamsweb", "teamsindex", "json", "planner", "plannerweb"] \
+            + [os.path.splitext(_n)[0] for _n in member_web_texts] \
+            + ["top", "html"] \
             + ["chunk%d" % i for i in range(len(chunk_docs))] + ["chunkclean"] \
             + [os.path.splitext(os.path.basename(p))[0] for p, _ in static_updates] \
             + [os.path.splitext(name)[0] for name in landing_docs] \

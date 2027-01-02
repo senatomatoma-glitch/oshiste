@@ -1297,13 +1297,13 @@ class RankingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="assets/landing.css?v=20261230a">', self.head)
         self.assertIn('<link rel="stylesheet" href="assets/ranking.css?v=20270101b">', self.head)
         self.assertIn('<script src="assets/landing.js?v=20261226" defer></script>', self.html)
-        self.assertIn('<script src="assets/ranking.js?v=20270102a" defer></script>', self.html)
+        self.assertIn('<script src="assets/ranking.js?v=20270102b" defer></script>', self.html)
         self.assertIn('<link rel="stylesheet" href="assets/team-card.css?v=20270101b">', self.head)
-        self.assertIn('<script src="assets/team-card.js?v=20270102c" defer></script>', self.html)
+        self.assertIn('<script src="assets/team-card.js?v=20270102d" defer></script>', self.html)
         self.assertIn("OshisteLang.detect", self.js)
 
     def test_js_reads_data_and_renders_both_rankings(self):
-        self.assertIn('DATA_URL = "data/idol_member_followers.json"', self.js)
+        self.assertIn('DATA_URL = "data/idol_member_followers_web.json"', self.js)
         for needle in ("filteredMembers", "rk-team-filter", "rk-search", "data-rk-tab",
                        "rk-member-list", "rk-team-list", "isSample", "checkedAt",
                        "일부 집계", "一部集計", "공식 X", "公式X", "handle", "teamKey",

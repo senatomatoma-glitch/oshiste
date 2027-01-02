@@ -1,5 +1,5 @@
 /* 2027-01-02 세나님 IMG_5671·5672 — 팀 모달 멤버 SNS 정렬·배지가 memberProfiles 의 tiktokUrl/instagramUrl
- * 유무에 의존하지 않고 data/idol_member_sns.json 실측값(total · tiktok · instagram)을 쓰는지 회귀.
+ * 유무에 의존하지 않고 data/idol_member_sns_web.json 실측값(total · tiktok · instagram)을 쓰는지 회귀.
  *
  *  실측 사례: W.ダブルヴィー らん(@w_ran__) — memberProfiles 엔 xUrl 만 있는데
  *  idol_member_sns.json 에 x=4301 · tiktok=125900 · total=130201 (TT 12.6만) 이라 팀 모달 1등 + TT 배지.
@@ -18,7 +18,7 @@ const TEMPLATE = read('config/idol_stay_template.html');
 const IDOL_STAY = read('idol-stay.html');
 const RANKING = read('ranking.html');
 const TEAMS_WEB = JSON.parse(read('data/idol_teams_web.json'));
-const MEMBER_SNS = JSON.parse(read('data/idol_member_sns.json'));
+const MEMBER_SNS = JSON.parse(read('data/idol_member_sns_web.json'));
 
 /* ---------- 미니 DOM (test_oshiste_20270102_p0_light_js.cjs 와 같은 하네스) ---------- */
 
@@ -85,8 +85,8 @@ function loadTeamCard(opts) {
     'data/oshi_boards.json': JSON.parse(read('data/oshi_boards.json')),
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': JSON.parse(read('data/team_social.json')),
-    'data/idol_member_followers.json': JSON.parse(read('data/idol_member_followers.json')),
-    'data/idol_member_sns.json': MEMBER_SNS,
+    'data/idol_member_followers_web.json': JSON.parse(read('data/idol_member_followers_web.json')),
+    'data/idol_member_sns_web.json': MEMBER_SNS,
     'data/sns_not_found.json': JSON.parse(read('data/sns_not_found.json'))
   };
   const fetchFake = (url, init) => {
@@ -134,17 +134,22 @@ function findTeam(name) {
 
 /* ---------- 데이터 전제: 실측 버그 재현 조건 ---------- */
 
-test('전제: W.ダブルヴィー らん — memberProfiles 엔 xUrl 만 있고 idol_member_sns 실측은 TT 125,900 (total 130,201)', () => {
+test('전제: W.ダブルヴィー らん — idol_member_sns 실측은 x 4,301 + TT 125,900 = 130,201', () => {
   const team = findTeam(TEAM);
   assert.ok(team, 'W.ダブルヴィー 팀 존재');
   const ran = (team.memberProfiles || []).find((m) => String(m.xUrl || '').toLowerCase().includes('w_ran__'));
   assert.ok(ran, 'らん(@w_ran__) memberProfiles 존재');
-  assert.equal(ran.tiktokUrl, undefined, 'memberProfiles 에 tiktokUrl 이 없는 것이 이 버그의 조건');
+  // 2027-01-02 Phase 2(member_sns_url_sync) — URL 빈 칸 자동 동기화가 프로필에 tiktokUrl 을 채웠다.
+  //   (이 배지 수정 자체는 memberProfiles URL 유무에 의존하지 않는다 — 아래 정적·동작 테스트가 고정.)
+  //   동기화 재빌드 전에는 아직 비어 있을 수 있어 '비었거나 레코드 URL 과 같다' 로 둔다.
+  assert.ok(!ran.tiktokUrl || ran.tiktokUrl === 'https://www.tiktok.com/@w_ran__', 'tiktokUrl: ' + ran.tiktokUrl);
   const rec = MEMBER_SNS.members.find((m) => String(m.handle || '').toLowerCase() === 'w_ran__');
   assert.ok(rec, 'idol_member_sns.json 레코드 존재');
   assert.equal(Number(rec.tiktok), 125900);
   assert.equal(Number(rec.x), 4301);
-  assert.equal(Number(rec.total), 130201);
+  // 웹 사본은 유도 필드(total 등)를 뺐다 — 합계는 x + tiktok 로 직접 검산.
+  assert.equal(Number(rec.x) + Number(rec.tiktok), 130201);
+  assert.equal(rec.total, undefined, '웹 사본엔 유도 필드 total 없음');
 });
 
 /* ---------- 정적: memberProfiles URL 유무에 의존하지 않는다 ---------- */
@@ -158,9 +163,9 @@ test('정적: memberRankBadges · memberSnsTotal · memberSnsIconRow 가 레코�
 });
 
 test('정적: team-card.js 새 버전(20270102c)을 페이지·템플릿이 함께 쓴다', () => {
-  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102c'));
-  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102c'));
-  assert.ok(RANKING.includes('assets/team-card.js?v=20270102c'));
+  assert.ok(TEMPLATE.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(IDOL_STAY.includes('assets/team-card.js?v=20270102d'));
+  assert.ok(RANKING.includes('assets/team-card.js?v=20270102d'));
 });
 
 /* ---------- 런타임: 정렬·배지 ---------- */
@@ -178,11 +183,12 @@ test('정렬: らん(@w_ran__) 이 total 130,201 로 팀 모달 1등 (2등 れ�
   const sorted = api._memberSns.sortProfiles(list, team);
   assert.equal(sorted[0].name, 'らん', 'SNS 합계 1등 = らん');
   assert.ok(api._memberSns.total(sorted[1], team) <= 20429, '2등 이하 합계 ≤ 20,429');
-  // 모든 멤버 합계 = idol_member_sns.json total 과 일치
+  // 모든 멤버 합계 = 레코드 실측값(x+ig+tt · 웹 사본은 total 유도 필드를 뺐다)과 일치
   sorted.forEach((m) => {
     const h = (m.xUrl || '').split('/').pop().toLowerCase();
     const rec = MEMBER_SNS.members.find((r) => String(r.handle || '').toLowerCase() === h);
-    assert.equal(api._memberSns.total(m, team), Number(rec.total), m.name + ' total');
+    const expect = ['x', 'instagram', 'tiktok'].reduce((s, k) => s + (Number(rec[k]) > 0 ? Number(rec[k]) : 0), 0);
+    assert.equal(api._memberSns.total(m, team), expect, m.name + ' total');
   });
 });
 

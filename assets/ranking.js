@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "data/idol_member_followers.json";
+  var DATA_URL = "data/idol_member_followers_web.json";
   /* 🌐 SNS 합계(팬파워) — X(그룹 멤버 합계) + YouTube 구독자 + Instagram 팔로워 + TikTok 팔로워 실측 합계.
    * 2026-12-30 세나님 확정 #116554 · 유키 제안 #116625 · 미유 IG 전수 #116738 · TikTok 전수 통합(ok 785 → 정제 582).
    *  수집하지 않은 플랫폼은 0 이 아니라 null(미수집)이라 값이 없는 칸은 「미수집 / 未収集」으로 그린다. */
@@ -21,7 +21,7 @@
   /* 👤 멤버 랭킹 SNS 멀티 토글 칩 (2026-12-31 #118129) — [X] 기본 ON · Instagram · TikTok 3개.
    *  데이터는 data/idol_member_sns.json 을 IG/TT 를 처음 켤 때만 lazy-load.
    *  [X] 단독이면 기존 멤버 랭킹(증감 ▲/▼ · 기간 탭)을 1바이트도 바꾸지 않는다. */
-  var MEMBER_SNS_DATA_URL = "data/idol_member_sns.json";
+  var MEMBER_SNS_DATA_URL = "data/idol_member_sns_web.json";
   var MEMBER_SNS_PLAT_KEYS = ["x", "instagram", "tiktok"];
   /* 증감 기간 탭 — 2026-12-30 세나님 확정 #114489·#114494: 증감수는 주 / 월 / 분기 / 반년 / 연도.
    *  - 주(7일)는 기존 기본값(문서의 comparedTo = 가장 가까운 과거 스냅샷)을 그대로 쓴다.

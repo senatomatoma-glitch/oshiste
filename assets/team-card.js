@@ -20,10 +20,10 @@
   // 🏆 멤버·그룹 X 팔로워 랭킹(data/idol_member_followers.json) — 모달을 열 때 1회만 lazy fetch.
   //    팀 헤더의 🏆 순위 배지 · 멤버 칸의 팔로워·#순위 배지에 쓴다. 실패해도 카드 기본 동작은 그대로.
   //    ranking.html 에서는 ranking.js 가 먼저 받은 같은 URL 문서를 공용 캐시에서 재사용한다(중복 fetch 0).
-  var FOLLOWERS_URL = "data/idol_member_followers.json";
+  var FOLLOWERS_URL = "data/idol_member_followers_web.json";
   // 📊 멤버별 SNS(X·Instagram·TikTok) 팔로워 실측값(data/idol_member_sns.json) — 모달을 열 때 1회만 lazy fetch.
   //    멤버 카드의 플랫폼별 미니 배지(X 57.4万 #3 · IG 107万 #1 · TT 82.6万 #4)와 플랫폼별 순위에 쓴다.
-  var MEMBER_SNS_URL = "data/idol_member_sns.json";
+  var MEMBER_SNS_URL = "data/idol_member_sns_web.json";
   // 🧹 죽은 SNS 링크(not_found 확정) 자동 숨김 목록(data/sns_not_found.json) — 모달을 열 때 1회만 lazy fetch.
   //    수집 결과에서 status=not_found 로 확정된 URL만 담는다(pending/private/failed·교정된 URL 은 넣지 않는다).
   //    team = 팀 공식 SNS 아이콘 버튼, member = 멤버 카드 개인 SNS 아이콘을 같은 URL 이면 숨긴다.

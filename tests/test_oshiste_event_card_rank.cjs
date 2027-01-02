@@ -13,14 +13,14 @@ const TPL = read('config/idol_stay_template.html');
 const PAGE = read('idol-stay.html');
 const RANKING_HTML = read('ranking.html');
 const TEAMS = JSON.parse(read('data/idol_teams.json'));
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SOCIAL = JSON.parse(read('data/team_social.json'));
 
 /*
  * 🏆 공연 카드 안(펼친 출연 1팀 카드)에도 랭킹·팔로워 배지 (2026-12-28 세나님 IMG_5478 지시)
  *  - 팀 랭킹 배지: 「팀 정보」 줄(없으면 출연 줄) 에 🏆 #순위 · 합계 → ranking.html?team=<teamKey> (JA 는 &lang=ja)
  *  - 멤버 칸: 팔로워 축약(2.4만 · 2.4万) + #순위, 데이터 없는 멤버는 숨김(0 표시 금지)
- *  - data/idol_member_followers.json lazy fetch + 캐시, 실패해도 카드 기본 동작 유지
+ *  - data/idol_member_followers_web.json lazy fetch + 캐시, 실패해도 카드 기본 동작 유지
  *  - 언어 전환 시 万/만 · 링크 · aria-label 동기화
  */
 
@@ -150,7 +150,7 @@ function loadApi(lang, opts) {
     'data/team_cheki_prices.json': JSON.parse(read('data/team_cheki_prices.json')),
     'data/team_social.json': SOCIAL
   };
-  if (withFollowers) docs['data/idol_member_followers.json'] = FOLLOWERS;
+  if (withFollowers) docs['data/idol_member_followers_web.json'] = FOLLOWERS;
   const fetchCalls = [];
   const fetchFake = (url, init) => {
     fetchCalls.push({ url, init: init || {} });
@@ -263,7 +263,7 @@ test('KO 공연 카드(びっくえんじぇる): 팀 정보 줄에 🏆 #128 ·
   api._solo.render(c.card);
   await settle();
 
-  const call = fetchCalls.find((x) => String(x.url).split('?')[0] === 'data/idol_member_followers.json');
+  const call = fetchCalls.find((x) => String(x.url).split('?')[0] === 'data/idol_member_followers_web.json');
   assert.ok(call, 'followers lazily fetched');
   assert.equal(call.init.cache, 'no-cache');
 
@@ -400,7 +400,7 @@ test('랭킹 데이터 로드 실패(404)해도 멤버 그리드는 그대로 �
   body.appendChild(c.card);
   api._solo.render(c.card);
   await settle();
-  assert.ok(fetchCalls.some((x) => String(x.url).split('?')[0] === 'data/idol_member_followers.json'), 'fetch attempted');
+  assert.ok(fetchCalls.some((x) => String(x.url).split('?')[0] === 'data/idol_member_followers_web.json'), 'fetch attempted');
   assert.equal(byClass(c.card, 'solo-member').length, 7);
   assert.equal(byClass(c.card, 'solo-rank-badge').length, 0);
   assert.equal(byClass(c.card, 'solo-member-followers').length, 0);
@@ -436,5 +436,5 @@ test('idol-stay.html: まんぷく祭(portal-idol-2a005de762) 카드는 출연 1
   assert.equal((html.match(/class="act-chip team-link"/g) || []).length, 1, 'single team chip');
   assert.ok(html.includes('data-team="びっくえんじぇる"'));
   assert.ok(html.includes('data-ko="팀 정보" data-ja="チーム情報"'));
-  assert.ok(html.includes('assets/team-card.js?v=20270102c') || PAGE.includes('assets/team-card.js?v=20270102c'));
+  assert.ok(html.includes('assets/team-card.js?v=20270102d') || PAGE.includes('assets/team-card.js?v=20270102d'));
 });

@@ -10,7 +10,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const RANKING_JS = read('assets/ranking.js');
 const RANKING_HTML = read('ranking.html');
 const RANKING_CSS = read('assets/ranking.css');
-const FOLLOWERS = JSON.parse(read('data/idol_member_followers.json'));
+const FOLLOWERS = JSON.parse(read('data/idol_member_followers_web.json'));
 const SNAP_1228 = JSON.parse(read('data/follower_snapshots/2026-12-28.json'));
 
 /*
@@ -90,7 +90,7 @@ test('ranking.html: 주/월/분기/반년/연도 기간 탭 5개 · KO/JA 라벨
   assert.ok(chips < RANKING_HTML.indexOf('class="rk-tabs"'), 'period tabs above member/team tabs');
   // 캐시 버스팅 갱신 (2026-12-30 #117724·#117732 2탭 통합 → #117937 ?tab=sns 직행 링크 → #118129 멤버 랭킹 SNS 칩)
   assert.ok(RANKING_HTML.includes('<link rel="stylesheet" href="assets/ranking.css?v=20270101b">'));
-  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20270102a" defer></script>'));
+  assert.ok(RANKING_HTML.includes('<script src="assets/ranking.js?v=20270102b" defer></script>'));
 });
 
 test('ranking.css: 5버튼 한 줄 그리드 · 슬림 pill · 소프트 화이트 + 핑크 액티브 · 모바일 34px', () => {
