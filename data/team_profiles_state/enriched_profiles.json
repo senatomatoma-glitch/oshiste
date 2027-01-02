@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2027-01-02T09:07:54+09:00",
+ "generatedAt": "2027-01-02T19:40:16+09:00",
  "note": "팀 프로필 자동 수집 상태(증분). members는 오브젝트 배열 + memberNames/membersKo는 기존 앱 호환용.",
  "sources": [
   "contacts.csv (data/idol_team_contacts.csv)",
@@ -171886,6 +171886,169 @@
    ],
    "evidence": "idolwatch 프로필 https://idolwatch.jp/group/94651 · idolgenba 그룹 프로필 https://idolgenba.com/groups/g-da46bc3867 · TuneCore Japan https://www.tunecore.co.jp/artists?id=1175661 · lit.link https://lit.link/lovlis_official · 공식 사이트 https://www.spg-live.online/",
    "status": "ok"
+  },
+  "琴羽ゆな": {
+   "name": "琴羽ゆな",
+   "teamKey": "琴羽ゆな",
+   "slug": "kotohayuna1010",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-02T19:38:13+09:00",
+   "idolwatchSearch": {
+    "status": "matched",
+    "url": "https://idolwatch.jp/group/124139",
+    "query": "琴羽ゆな",
+    "searchUrl": "https://idolwatch.jp/search?idol_q=%E7%90%B4%E7%BE%BD%E3%82%86%E3%81%AA&idol_type=group",
+    "matchedName": "琴羽ゆな",
+    "meta": "1人",
+    "queries": [
+     "琴羽ゆな"
+    ]
+   },
+   "bioJa": "琴羽ゆなは東京都を拠点に活動するソロアイドル。",
+   "bioJaSource": "https://idolwatch.jp/group/124139",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "memberCount": 1,
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "none"
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "links": {
+    "x": "https://x.com/kotoha_yuna1010"
+   },
+   "linkChecks": {
+    "x": {
+     "url": "https://x.com/kotoha_yuna1010",
+     "ok": true,
+     "status": 200,
+     "method": "oembed",
+     "oembedTitle": "",
+     "verified": true
+    }
+   },
+   "photo": "images/kotohayuna1010.webp",
+   "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_kotoha_yuna1010.webp",
+   "photoSource": "idolwatch_og",
+   "members": [
+    {
+     "name": "琴羽ゆな",
+     "role": null,
+     "color": null,
+     "xUrl": null,
+     "tiktokUrl": null,
+     "instagramUrl": null,
+     "sourceUrl": "https://idolwatch.jp/member/167116",
+     "photo": "images/kotohayuna1010-m1.webp",
+     "photoSourceUrl": "https://idolwatch.jp/wp-content/uploads/2026/11/profile_kotoha_yuna1010-1.webp",
+     "nameKo": "콘하네유나"
+    }
+   ],
+   "memberNames": [
+    "琴羽ゆな"
+   ],
+   "membersKo": [
+    "콘하네유나"
+   ],
+   "bioKoPending": true,
+   "sources": [
+    "idolwatch.jp 검색",
+    "idolwatch.jp"
+   ],
+   "evidence": "idolwatch 이름 검색 '琴羽ゆな' → https://idolwatch.jp/group/124139 · idolwatch 프로필 https://idolwatch.jp/group/124139",
+   "status": "ok"
+  },
+  "羅刹": {
+   "name": "羅刹",
+   "teamKey": "羅刹",
+   "slug": "tf92895e6",
+   "gender": null,
+   "category": "artist",
+   "genres": [],
+   "target_type": "artist",
+   "eventCount": 2,
+   "lastProfileAttemptAt": "2027-01-02T19:39:01+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "羅刹",
+    "resultCount": 0,
+    "queries": [
+     "羅刹"
+    ]
+   },
+   "bioJa": "羅刹は",
+   "bioJaSource": "https://idolgenba.com/groups/g-20c8f75184",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-20c8f75184",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "unverified"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-20c8f75184",
+   "status": "partial"
+  },
+  "readykiity": {
+   "name": "READYKIITY",
+   "teamKey": "readykiity",
+   "slug": "readykiity",
+   "gender": null,
+   "category": "underground",
+   "genres": [],
+   "target_type": "idol",
+   "eventCount": 1,
+   "lastProfileAttemptAt": "2027-01-02T19:39:47+09:00",
+   "idolwatchSearch": {
+    "status": "none",
+    "query": "READYKIITY",
+    "resultCount": 0,
+    "queries": [
+     "READYKIITY"
+    ]
+   },
+   "bioJa": "READYKIITYは東京都を中心に活動するかわいい・王道系のアイドルグループ。",
+   "bioJaSource": "https://idolgenba.com/groups/g-95fd3a643c",
+   "base": "東京",
+   "baseKo": "도쿄",
+   "newSourceLookup": {
+    "idolgenba": {
+     "status": "matched",
+     "url": "https://idolgenba.com/groups/g-95fd3a643c",
+     "members": 0
+    },
+    "tunecore": {
+     "status": "none"
+    },
+    "litlink": {
+     "status": "none"
+    }
+   },
+   "bioKoPending": true,
+   "sources": [
+    "idolgenba.com"
+   ],
+   "evidence": "idolgenba 그룹 프로필 https://idolgenba.com/groups/g-95fd3a643c",
+   "status": "partial"
   }
  }
 }
