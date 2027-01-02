@@ -142,7 +142,7 @@ test('ranking.html: 멤버 패널 안에 [X][Instagram][TikTok] 3칩(기본 X만
 
 /* ---------- 2. 데이터 ---------- */
 
-test('data/idol_member_sns_web.json: 7,325명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
+test('data/idol_member_sns_web.json: 7,393명 · handle 유일 · null 또는 >0 · 유도 4필드(total·platforms·uncollected·badge)는 웹 사본에 없다(원본에 존재 · 규칙 일치)', () => {
   assert.equal(MEMBER.schema, 'oshiste-member-sns-totals/1');
   assert.equal(MEMBER.status, 'final');
   assert.equal(MEMBER.isSample, false);
@@ -180,8 +180,8 @@ test('data/idol_member_sns_web.json: 7,325명 · handle 유일 · null 또는 >0
   assert.equal(MEMBER.counts.x, TOTAL_MEMBERS);
   assert.equal(MEMBER.counts.instagram, MEMBER.members.filter((r) => r.instagram !== null).length);
   assert.equal(MEMBER.counts.tiktok, MEMBER.members.filter((r) => r.tiktok !== null).length);
-  assert.equal(MEMBER.counts.instagram, 3073, '2027-01-03 숨은 대어 배치 19명 중 IG 실측 7명 편입 3,068→3,075 → P0·P1 팀 공식 IG 2명(結城めいか·AIKA) 제거로 3,075→3,073');
-  assert.equal(MEMBER.counts.tiktok, 3197, '2027-01-03 숨은 대어 배치 TikTok 실측 5명 편입 → 3,192→3,197');
+  assert.equal(MEMBER.counts.instagram, 3081, '2027-01-03 숨은 대어 배치2 68명 중 IG 실측 8명 편입 → 3,073→3,081');
+  assert.equal(MEMBER.counts.tiktok, 3234, '2027-01-03 숨은 대어 배치2 TikTok 실측 37명 편입 → 3,197→3,234');
   assert.equal(MEMBER.counts.uncollected.instagram, TOTAL_MEMBERS - MEMBER.counts.instagram);
   assert.equal(MEMBER.counts.uncollected.tiktok, TOTAL_MEMBERS - MEMBER.counts.tiktok);
   assert.equal(Object.values(MEMBER.counts.badges).reduce((a, b) => a + b, 0), TOTAL_MEMBERS);
@@ -325,19 +325,19 @@ test('[X]+[Instagram] ON: 실측 합산·재순위 · 大谷映美里 1,647,554 
 
 /* ---------- 5. Instagram 단독 ---------- */
 
-test('[Instagram] 단독 ON: IG 실측 3,073명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
+test('[Instagram] 단독 ON: IG 실측 3,081명만 · 大谷映美里 1,073,173 · X 스팬 off(0.36)', () => {
   reset();
   core.setMemberSnsSelection(['instagram']);
   assert.equal(core.memberSnsSelectionLabel(), 'Instagram');
   const B = core.memberSnsBoard();
   assert.equal(B.teams.length, MEMBER.counts.instagram);
-  assert.equal(B.teams.length, 3073);
+  assert.equal(B.teams.length, 3081);
   assert.ok(B.teams.every((m) => core.memberPlatValue(m, 'instagram') > 0));
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   assert.equal(core.memberSnsSelectedTotal(B.ordered[0]), 1073173);
   assert.equal(core.memberSnsSelectedBadge(B.ordered[0]), 'IG');
   const res = el('rk-member-result');
-  assert.equal(res.textContent, '7,325명 중 3,073명 표시 · Instagram 기준');
+  assert.equal(res.textContent, '7,393명 중 3,081명 표시 · Instagram 기준');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);
   assert.ok(row.includes('data-sns-badge="IG"'));
   assert.ok(row.includes('data-sns-sel="instagram"'));
@@ -524,7 +524,7 @@ test('ja: メンバーSNS 結果文 · 未収集 · リセットラベル · 万
   core.setMemberSnsSelection(['x', 'instagram', 'tiktok']);
   core.setLang('ja');
   assert.equal(core.STR.ja.snsResultDynMembers(1624, 6966, 'Instagram'), '全6,966人中 1,624人表示・Instagram 基準');
-  assert.equal(core.memberSnsResultText(), '全7,325人中 7,325人表示・X+IG+TT 基準');
+  assert.equal(core.memberSnsResultText(), '全7,393人中 7,393人表示・X+IG+TT 基準');
   const B = core.memberSnsBoard();
   assert.equal(B.ordered[0].handle, 'otani_emiri');
   const row = core.memberSnsRow(B.ordered[0], 1, null, false, 1);

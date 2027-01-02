@@ -248,7 +248,7 @@ class Round6NeqMeCleanupTests(unittest.TestCase):
         # 2026-12-29 라운드9: 晴れのち恋 memberProfiles 7명 보완(+5)으로 totalMembers 7,870→7,875.
         # 2026-12-29 유키 1/4 조회 전 보완: memberProfiles +16(SIR 7·椿あやね 1·HANA 7·二宮和也 1) → 7,891.
         self.assertAlmostEqual(self.mf["coverage"]["ratio"],
-                               round(7435 / 8119.0, 4), places=4)  # 2027-01-03 숨은 대어 배치 편입 7440/8137 → P0·P1 7439/8137 → P2 중복 병합으로 collected 7435 · total 8119
+                               round(7489 / 8188.0, 4), places=4)  # 2027-01-03 숨은 대어 배치2 68명 편입으로 collected 7435→7489 · total 8119→8188
         self.assertEqual([m["rank"] for m in members], list(range(1, len(members) + 1)))
         handles = {m["handle"] for m in members}
         self.assertNotIn("suganami_mirei", handles)

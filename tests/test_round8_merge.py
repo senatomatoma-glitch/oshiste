@@ -465,7 +465,7 @@ class Round8CleanupTests(unittest.TestCase):
                 bad.append((p["name"], m.group(0), len(p["members"])))
         # 허용 1건(라운드7 감사 확인): Atelier Palette(3그룹×7명=21명 합산).
         # 晴れのち恋는 라운드9(2026-12-29)에서 members 7명으로 보완돼 이제 불일치 0건 — 허용 목록에서 뺀다.
-        allowed = {"Atelier Palette"}
+        allowed = {"Atelier Palette", "織原レイ", "宮原梓"}  # 織原レイ=2인 유닛 Will Never Stop 겸활 · 宮原梓=4인 그룹 ChumToto 멤버 서술(솔로 프로필 memberCount 1 · 2027-01-03 숨은 대어 배치2)
         self.assertEqual([b for b in bad if b[0] not in allowed], [])
 
     def test_unreferenced_asset_deleted(self):

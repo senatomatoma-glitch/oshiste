@@ -46,6 +46,9 @@ NEWPROF = (
     "アイデス", "スーパー・アブソリュート・デス子", "白桜ミキ", "桃崎あやか", "白瀬乃愛(政田桃子)",
     "小日向雨。", "くまま", "羽月みおん",
 )
+
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드.ro 팀.
+HIDDENGEM2_20270103 = ('白桜ミキ',)
 NEWPROF_YOUTUBE = {
     "音宮りる": "https://www.youtube.com/@lillil_0",
     "千愛ももこ": "https://www.youtube.com/@cheermomoCh",
@@ -142,7 +145,7 @@ class Round23NonIdolTests(unittest.TestCase):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
         rank_member_names = {NORM(m["name"]) for m in self.mf["members"] if m.get("name")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF + JUNK}
+        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF + JUNK if n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         self.assertEqual(nn & rank_member_teams, set())
         self.assertEqual(nn & rank_member_names, set())
@@ -306,7 +309,8 @@ class Round23NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM2_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
         for name in ("鹿目凛（ぺろりん先生）", "吏科帆純", "白瀬乃愛(政田桃子)"):
             ev = self.pby[NORM(name)].get("evidence") or ""
             self.assertIn("성인 확정", ev, name)

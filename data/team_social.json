@@ -3,10 +3,10 @@
  "generatedAt": "2026-12-29T12:41:48+09:00",
  "note": "오시스테 팀 공식 SNS 통합 목록. 원천: Google Sheet '오시스테 팀 소셜 취합' (X (유키) · Instagram (미유) · YouTube MV (아이미)) + data/idol_team_profiles.json + data/team_videos.json. teamKey = 앱과 같은 _norm_name 규칙. 새 시트 URL 은 정규 URL 검증을 통과한 것만, 메모에 미확인·비아이돌·합동·비공식·팬 이 있으면 제외. 기존 확인값은 덮어쓰지 않는다. scripts/merge_team_social.py 가 생성한다.",
  "counts": {
-  "teams": 1820,
-  "x": 1779,
-  "instagram": 895,
-  "youtube": 918,
+  "teams": 1877,
+  "x": 1834,
+  "instagram": 919,
+  "youtube": 947,
   "mv": 755
  },
  "teams": {
@@ -19231,14 +19231,17 @@
   "七海しあち": {
    "name": "七海しあち。",
    "x": "https://x.com/shiatinanami",
-   "instagram": "",
+   "instagram": "https://www.instagram.com/shiatinanami/",
    "youtube": "",
    "mv": "",
    "sources": {
-    "x": "profile:idol_team_profiles"
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T02:58:14+09:00",
-   "teamId": "tblxxi5"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tblxxi5",
+   "tiktok": "https://www.tiktok.com/@shiatinanami"
   },
   "七瀬いろは": {
    "name": "七瀬いろは",
@@ -20444,10 +20447,12 @@
    "sources": {
     "x": "profile:idol_team_profiles",
     "instagram": "profile:idol_team_profiles",
-    "youtube": "profile:idol_team_profiles"
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "tnyupli"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tnyupli",
+   "tiktok": "https://www.tiktok.com/@momoko_miyauchi"
   },
   "宵越しのアンサンブル": {
    "name": "宵越しのアンサンブル",
@@ -20520,14 +20525,17 @@
    "name": "小松みゆ",
    "x": "https://x.com/miyukomatsu1208",
    "instagram": "https://www.instagram.com/miyukomatsu/",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/@komatsumiyu",
    "mv": "",
    "sources": {
     "x": "profile:idol_team_profiles",
-    "instagram": "profile:idol_team_profiles"
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "t7csupm"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t7csupm",
+   "tiktok": "https://www.tiktok.com/@komiyu_hpb"
   },
   "小玉梨華": {
    "name": "小玉梨々華",
@@ -20861,10 +20869,12 @@
    "sources": {
     "x": "profile:idol_team_profiles",
     "instagram": "profile:idol_team_profiles",
-    "youtube": "profile:idol_team_profiles"
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "tqi45s3"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tqi45s3",
+   "tiktok": "https://www.tiktok.com/@sioringogo"
   },
   "惑星通信社": {
    "name": "惑星通信社",
@@ -21560,14 +21570,18 @@
   "木之宮有香": {
    "name": "木之宮有香",
    "x": "https://x.com/yuka426_",
-   "instagram": "",
-   "youtube": "",
+   "instagram": "https://www.instagram.com/yuka426_/",
+   "youtube": "https://www.youtube.com/@official-yuka426",
    "mv": "",
    "sources": {
-    "x": "profile:idol_team_profiles"
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T02:58:14+09:00",
-   "teamId": "twl6u7p"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "twl6u7p",
+   "tiktok": "https://www.tiktok.com/@yukachan426"
   },
   "木村海斗": {
    "name": "木村海斗",
@@ -22531,13 +22545,16 @@
    "name": "石塚朱莉",
    "x": "https://x.com/akari_0711",
    "instagram": "",
-   "youtube": "",
+   "youtube": "https://www.youtube.com/channel/UClsf_9w7-aC0hYyGCoCSv0Q",
    "mv": "",
    "sources": {
-    "x": "profile:idol_team_profiles"
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "th7khnq"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "th7khnq",
+   "tiktok": "https://www.tiktok.com/@macha_cookie_girl"
   },
   "碧の途中式": {
    "name": "碧の途中式",
@@ -22895,10 +22912,12 @@
    "mv": "",
    "sources": {
     "x": "profile:idol_team_profiles",
-    "instagram": "profile:idol_team_profiles"
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "tsgltv4"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tsgltv4",
+   "tiktok": "https://www.tiktok.com/@rei_orihara"
   },
   "美味しい曖昧": {
    "name": "美味しい曖昧",
@@ -23302,14 +23321,18 @@
   "西村歩乃果": {
    "name": "西村歩乃果",
    "x": "https://x.com/hoooonoka0128",
-   "instagram": "",
-   "youtube": "",
+   "instagram": "https://www.instagram.com/honoka.n28/",
+   "youtube": "https://www.youtube.com/@honotube",
    "mv": "",
    "sources": {
-    "x": "profile:idol_team_profiles"
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
    },
-   "updatedAt": "2026-12-29T10:34:55+09:00",
-   "teamId": "t3wn4iz"
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t3wn4iz",
+   "tiktok": "https://www.tiktok.com/@honnchan"
   },
   "親不孝dolls": {
    "name": "親不孝Dolls",
@@ -24390,6 +24413,794 @@
    },
    "updatedAt": "2027-01-03T00:50:00+09:00",
    "teamId": "trruiwb"
+  },
+  "田中れいな": {
+   "name": "田中れいな",
+   "x": "https://x.com/ganbareina11",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@re_na1111",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tks443l"
+  },
+  "畑美紗起": {
+   "name": "畑美紗起",
+   "x": "https://x.com/misaki_hata",
+   "instagram": "https://www.instagram.com/miiicha_0327/",
+   "youtube": "https://www.youtube.com/@HataMisaki",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@hata_misaki",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tepoi2b"
+  },
+  "福本大晴": {
+   "name": "福本大晴",
+   "x": "https://x.com/Taisei_F10",
+   "instagram": "https://www.instagram.com/taisei.f10/",
+   "youtube": "https://www.youtube.com/@taiseifukumoto",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@taisei_fukumoto",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t4w2ib7"
+  },
+  "松井珠理奈": {
+   "name": "松井珠理奈",
+   "x": "https://x.com/JURINA38G",
+   "instagram": "https://www.instagram.com/jurinamatsui3/",
+   "youtube": "https://www.youtube.com/@housejurinamatsui2785",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tblypww"
+  },
+  "逢沢みゆ": {
+   "name": "逢沢みゆ",
+   "x": "https://x.com/Aizawa_miyu03",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@miyumiyuchan-3",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@miyu_aizawa",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tr25zii"
+  },
+  "宮本佳林": {
+   "name": "宮本佳林",
+   "x": "https://x.com/karin__miyamoto",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@miyamotokarin",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@karin_miyamoto",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tmds4fa"
+  },
+  "安達夕莉": {
+   "name": "安達夕莉",
+   "x": "https://x.com/yuuri_adachi",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tgp3uw6"
+  },
+  "篠崎彩奈": {
+   "name": "篠崎彩奈",
+   "x": "https://x.com/ayana18_48",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@ayana.shinozaki.official",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@ayana_0108",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tpffwts"
+  },
+  "加藤結": {
+   "name": "加藤結",
+   "x": "https://x.com/look_kato10",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@look_kato10",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@ka10san_0717",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2e3x6g"
+  },
+  "一条ゆう": {
+   "name": "一条ゆう",
+   "x": "https://x.com/yuuichijo",
+   "instagram": "https://www.instagram.com/yuuichijo/",
+   "youtube": "https://www.youtube.com/@yuuichijo",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@yuuichijo",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tl4tscp"
+  },
+  "平松可奈子": {
+   "name": "平松可奈子",
+   "x": "https://x.com/kanaco1114",
+   "instagram": "https://www.instagram.com/11kanaco14/",
+   "youtube": "https://www.youtube.com/@11kanaco14",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@11kanaco14",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tq4ayy5"
+  },
+  "小鳥遊るい": {
+   "name": "小鳥遊るい",
+   "x": "https://x.com/pipipi_br",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/channel/UCcygTOJBUlh6JvNncZkTIIA",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tguo4j6"
+  },
+  "水湊まり花": {
+   "name": "水湊まり花",
+   "x": "https://x.com/Marika_m_52",
+   "instagram": "https://www.instagram.com/marika_minato_ramen/",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2wt2mg"
+  },
+  "川本紗矢": {
+   "name": "川本紗矢",
+   "x": "https://x.com/sayaya_0388",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tatqfqz"
+  },
+  "後藤萌咲": {
+   "name": "後藤萌咲",
+   "x": "https://x.com/moe_goto0520",
+   "instagram": "https://www.instagram.com/moe_goto0520/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@moe_goto0520",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "ttwp635"
+  },
+  "百川晴香": {
+   "name": "百川晴香",
+   "x": "https://x.com/momokawaharuka",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@momokawaharuka",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tzzhqnk"
+  },
+  "三島京華": {
+   "name": "三島京華",
+   "x": "https://x.com/mishima_kyoka",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@mishima_kyoka",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2taw2y"
+  },
+  "湯本亜美": {
+   "name": "湯本亜美",
+   "x": "https://x.com/ami_15chans",
+   "instagram": "https://www.instagram.com/amiyumoto_official/",
+   "youtube": "https://www.youtube.com/@Amilog.YumotoAmi",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tukzb3f"
+  },
+  "山夢羽": {
+   "name": "山﨑夢羽",
+   "x": "https://x.com/yuhane_official",
+   "instagram": "https://www.instagram.com/_yuhane1105_/",
+   "youtube": "https://www.youtube.com/@yuhane_1105",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@yamazaki_yuhane",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tqwex4i"
+  },
+  "しらい": {
+   "name": "しらい",
+   "x": "https://x.com/she_is_lie",
+   "instagram": "https://www.instagram.com/she_is_lie/",
+   "youtube": "https://www.youtube.com/@she_is_lie",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@she__is__lie",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "townmkv"
+  },
+  "久代梨奈": {
+   "name": "久代梨奈",
+   "x": "https://x.com/Rina_Kushiro_",
+   "instagram": "https://www.instagram.com/rina.kushiro_official/",
+   "youtube": "https://www.youtube.com/@kushirorina1800",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tg7xqgt"
+  },
+  "篠原望": {
+   "name": "篠原望",
+   "x": "https://x.com/nozomi_920",
+   "instagram": "https://www.instagram.com/nozomi_920/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@nozomi_920",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t25f3gy"
+  },
+  "石川夏海": {
+   "name": "石川夏海",
+   "x": "https://x.com/iskw_ntm",
+   "instagram": "https://www.instagram.com/iskw_ntm/",
+   "youtube": "https://www.youtube.com/@iskw_ntm",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@natsumikn_kn",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tpjotu2"
+  },
+  "石田みなみ": {
+   "name": "石田みなみ",
+   "x": "https://x.com/ishida_minami",
+   "instagram": "https://www.instagram.com/ishida.minami_373/",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t5jyq6l"
+  },
+  "奥津マリリ": {
+   "name": "奥津マリリ",
+   "x": "https://x.com/philosophy092",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tc65ks3"
+  },
+  "姫矢ゆず": {
+   "name": "姫矢ゆず",
+   "x": "https://x.com/yuzu_himechann",
+   "instagram": "https://www.instagram.com/yuzuhimechan_0119/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@yuzu_himechann",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tcfbysr"
+  },
+  "白桜ミキ": {
+   "name": "白桜ミキ",
+   "x": "https://x.com/mi0104kki",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@mi0104kki",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t6r2lok"
+  },
+  "辻本達規": {
+   "name": "辻本達規",
+   "x": "https://x.com/BOYMEN_tsujimo",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/%40%E3%81%A4%E3%81%98%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "trjlalv"
+  },
+  "長月翠": {
+   "name": "長月翠",
+   "x": "https://x.com/midori_staff",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tib4qcr"
+  },
+  "神村風子": {
+   "name": "神村風子",
+   "x": "https://x.com/Fuko3335",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tzxepad"
+  },
+  "宮原梓": {
+   "name": "宮原梓",
+   "x": "https://x.com/miyahara_azusa",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@miyahara_azusa",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tevgyo4"
+  },
+  "尾崎礼香": {
+   "name": "尾崎礼香",
+   "x": "https://x.com/reikaya66",
+   "instagram": "https://www.instagram.com/reikaya66/",
+   "youtube": "https://www.youtube.com/@reikaya66",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@reikaya66",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tmqw3gl"
+  },
+  "佐藤遥": {
+   "name": "佐藤遥",
+   "x": "https://x.com/Haruka26s",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t4jiy22"
+  },
+  "植田碧麗": {
+   "name": "植田碧麗",
+   "x": "https://x.com/mipyon0202",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tqqqma2"
+  },
+  "黒川葉月": {
+   "name": "黒川葉月",
+   "x": "https://x.com/box_in_the_hako",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tghmunc"
+  },
+  "鈴音ひとみ": {
+   "name": "鈴音ひとみ",
+   "x": "https://x.com/artisthitomi",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@hitomisuzune",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@artisthitomi",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2qiw3x"
+  },
+  "小関舞": {
+   "name": "小関舞",
+   "x": "https://x.com/ozeki_mai",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@ozeki_mai",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t7mc63q"
+  },
+  "椿野ゆうこ": {
+   "name": "椿野ゆうこ",
+   "x": "https://x.com/tsubakino_hime",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@YukoTsubakino",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tnumegm"
+  },
+  "山岸理子": {
+   "name": "山岸理子",
+   "x": "https://x.com/yamagishi_riko_",
+   "instagram": "https://www.instagram.com/riko_yamagishi.official/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@yamagishi_riko_",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "teh6idv"
+  },
+  "秋月みく": {
+   "name": "秋月みく",
+   "x": "https://x.com/mikupon_idol",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@mikupon_idol",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tearmpt"
+  },
+  "伊藤千由李": {
+   "name": "伊藤千由李",
+   "x": "https://x.com/Chiyuri_ito",
+   "instagram": "https://www.instagram.com/chiyuri_ito_official/",
+   "youtube": "https://www.youtube.com/channel/UCNyoj9oMcuIPoe8GKijxtOA",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@ito__chiyuri",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2a4se4"
+  },
+  "松永天馬": {
+   "name": "松永天馬",
+   "x": "",
+   "instagram": "https://www.instagram.com/temmaclub/",
+   "youtube": "https://www.youtube.com/@temmaclub",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@urbangarde",
+   "sources": {
+    "instagram": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tjw2qay"
+  },
+  "上西萌": {
+   "name": "上西 萌々",
+   "x": "",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@momouenishi.official",
+   "mv": "",
+   "sources": {
+    "youtube": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tsjwugz"
+  },
+  "土萌まりな": {
+   "name": "土萌まりな",
+   "x": "https://x.com/10moe15marina",
+   "instagram": "https://www.instagram.com/10moe15marina/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@10moe15marina",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tvfgvja"
+  },
+  "文瀬朱": {
+   "name": "文瀬朱",
+   "x": "https://x.com/Bun_0719",
+   "instagram": "https://www.instagram.com/bun_0719/",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@bun_0719",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "instagram": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t4nmqgu"
+  },
+  "椎名ここ": {
+   "name": "椎名ここ",
+   "x": "https://x.com/shiina_cocoO",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tyrg44c"
+  },
+  "間島和奏": {
+   "name": "間島和奏",
+   "x": "https://x.com/mjmwkn",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t6mc54p"
+  },
+  "結城りな": {
+   "name": "結城りな",
+   "x": "https://x.com/rina_yuki49",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "txafwfw"
+  },
+  "西野ふうか": {
+   "name": "西野ふうか",
+   "x": "https://x.com/fuuka_ONTHEAIR",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tz77pfs"
+  },
+  "しおたん": {
+   "name": "しおたん",
+   "x": "https://x.com/shiotan0612",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@shiotan0612",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "ttu7qvr"
+  },
+  "四葉あみ": {
+   "name": "四葉あみ",
+   "x": "https://x.com/happy_aming_",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "t2rwx7z"
+  },
+  "佐藤いずみ": {
+   "name": "佐藤いずみ",
+   "x": "https://x.com/PLUM_IZUMI",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tiyr5jl"
+  },
+  "とわにゃ": {
+   "name": "とわにゃ",
+   "x": "https://x.com/towan_1125",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tecpjyk"
+  },
+  "佐木まゆ": {
+   "name": "佐々木まゆ",
+   "x": "https://x.com/m_sasaki_920",
+   "instagram": "",
+   "youtube": "https://www.youtube.com/@m_sasaki_920",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@m_sasaki_920",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "youtube": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "txk7ppg"
+  },
+  "琴羽ゆな": {
+   "name": "琴羽ゆな",
+   "x": "https://x.com/kotoha_yuna1010",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@kotoha_yuna1010",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "turvnc6"
+  },
+  "綾瀬める": {
+   "name": "綾瀬める",
+   "x": "https://x.com/ays_mel",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "tiktok": "https://www.tiktok.com/@ays_mel",
+   "sources": {
+    "x": "profile:idol_team_profiles",
+    "tiktok": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tlpemie"
+  },
+  "桜井かれん": {
+   "name": "桜井かれん",
+   "x": "https://x.com/twinkleu_u",
+   "instagram": "",
+   "youtube": "",
+   "mv": "",
+   "sources": {
+    "x": "profile:idol_team_profiles"
+   },
+   "updatedAt": "2027-01-03T02:50:06+09:00",
+   "teamId": "tvqe2ee"
   }
  }
 }

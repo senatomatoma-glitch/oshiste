@@ -61,6 +61,9 @@ NEWPROF = (
     "さとりモンスター", "Patisserie星城", "日川茉伊子", "B/JeweL", "水湊まり花", "久代梨奈", "山内つばさ",
     "植田碧麗", "黒川葉月", "しおたん", "山岸理子", "湯本亜美", "結城りな", "鈴木萌花", "石田みなみ",
 )
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·members 보강된 라운드18 팀.
+HIDDENGEM2_20270103 = ("山岸理子", "植田碧麗", "水湊まり花", "しおたん", "久代梨奈", "結城りな",
+                       "湯本亜美", "石田みなみ", "黒川葉月")
 CANON_ONLY = "さとりモンスター"
 OFFICIAL_SITE_PHOTO = "鈴木萌花"
 AURORA_MEMBERS = ("天海りん", "小夏ゆめ", "小宵ほたる", "想音みや", "愛月ぱう", "柑凪ゆうり")
@@ -279,7 +282,8 @@ class Round18NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM2_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
             row = self.tby.get(NORM(name))
             if row is not None and not row.get("aliasOf"):
                 self.assertIsNot(row.get("hidePhotosAndMemberX"), True, name)

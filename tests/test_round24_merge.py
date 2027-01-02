@@ -61,7 +61,9 @@ NEWPROF = (
     "N0NAME", "Move Next Knot", "ベイビーマギカ", "元祖☆令嬢倶楽部", "シンギュラリティ",
     "あなたを追っていたら知らない場所に来た", "メルギル",
 )
-# 확인된 공식 SNS 만 (추측 금지) — N0NAME 4대 전원 · 姫乃もえ X·IG·TikTok · ゆまっくす·IDOL★ST∀R MINE YouTube
+
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드.ro 팀.
+HIDDENGEM2_20270103 = ('綾瀬める', '佐藤いずみ')# 확인된 공식 SNS 만 (추측 금지) — N0NAME 4대 전원 · 姫乃もえ X·IG·TikTok · ゆまっくす·IDOL★ST∀R MINE YouTube
 NEWPROF_LINKS = {
     "美広まりな": {"x": "https://x.com/mihiromarina", "official": "https://mari2yan.wixsite.com/tika5f/"},
     "えんじぇる♡べる": {"x": "https://x.com/angelbell_ofc"},
@@ -166,7 +168,7 @@ class Round24NonIdolTests(unittest.TestCase):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
         rank_member_names = {NORM(m["name"]) for m in self.mf["members"] if m.get("name")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF + JUNK}
+        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF + JUNK if n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         self.assertEqual(nn & rank_member_teams, set())
         # 'K'·'純麗' 등 동명이인 개인명은 랭킹 멤버명과 정규화 키가 겹칠 수 있다 — 팀으로는 겹치지 않는다.
@@ -331,7 +333,8 @@ class Round24NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM2_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
         ev = self.pby[NORM("Pristella")].get("evidence") or ""
         self.assertIn("중학생 이상", ev)
         self.assertIn("초등학생 0명", ev)

@@ -303,7 +303,7 @@ class Round9BonusFixTests(unittest.TestCase):
             m = re.search(r"(\d+)人組", row.get("bioJa") or "")
             if m and row.get("members") is not None and len(row["members"]) != int(m.group(1)):
                 bad.append((row["name"], m.group(0), len(row["members"])))
-        self.assertEqual([b for b in bad if b[0] != "Atelier Palette"], [])
+        self.assertEqual([b for b in bad if b[0] not in ("Atelier Palette", "織原レイ", "宮原梓")], [])  # 織原レイ·宮原梓 = 유닛·그룹 겸활 서술(솔로 프로필 · 2027-01-03 숨은 대어 배치2)
 
 
 class Round9CoverageTests(unittest.TestCase):

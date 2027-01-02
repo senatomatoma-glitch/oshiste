@@ -49,6 +49,8 @@ NEWPROF = (
     "S.B.Q.アイドル部", "Tialiss", "もんしゅしゅ", "カレーガールズ", "スタープラネットアイドルアカデミー",
     "マドロミ・サイドエフェクト", "HEROINES SCHOOL C", "鶴らんたん", "文瀬朱",
 )
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 X 랭킹 편입·members 보강된 라운드17 팀.
+HIDDENGEM2_20270103 = ("四葉あみ", "文瀬朱")
 UNV_PHOTO = (
     "泡沫アドラブル", "NEW♡ME (大阪経済大学)", "天谷瑠那", "宮白ゆきの", "わがなま",
     "卯咲ゆめ", "RiMiSiA", "LUCERA", "Dear≠Nova", "櫻乃ゆうぎ姫", "三咲はる",
@@ -147,7 +149,7 @@ class Round17NonIdolTests(unittest.TestCase):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
         rank_member_names = {NORM(m["name"]) for m in self.mf["members"] if m.get("name")}
-        nn = {NORM(n) for n in NONIDOL + tuple(a for a, _ in ALIASES) + NEWPROF}
+        nn = {NORM(n) for n in NONIDOL + tuple(a for a, _ in ALIASES) + NEWPROF if n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         self.assertEqual(nn & rank_member_teams, set())
         self.assertEqual(nn & rank_member_names, set())
@@ -316,7 +318,7 @@ class Round17NewProfileTests(unittest.TestCase):
                          ["ひばりのあまら", "結城ゆうか", "奏乃依まや", "かざめことり", "一ノ瀬ゆい", "心ノ音かな"])
         self.assertEqual(set(self.pby[NORM("クモリノチ。")].get("members")), {"おと", "かい", "みりん"})
         for name in NEWPROF:
-            if name == MIXED_TEAM:
+            if name == MIXED_TEAM or name in HIDDENGEM2_20270103:
                 continue
             p = self.pby[NORM(name)]
             self.assertFalse(p.get("members"), name)

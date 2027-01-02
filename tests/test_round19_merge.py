@@ -42,6 +42,10 @@ ALIASES = (
 
 # 2027-01-03 숨은 대어 배치(미배정 T2/T3) X 실측 반영으로 memberProfiles·members 보강된 라운드19 팀.
 HIDDENGEM_20270103 = ("古川未鈴", "森のんの", "彩羽真矢", "宮田愛萌")
+# 2027-01-03 숨은 대어 배치2(미배정 잔여 솔로 68팀) X 실측 반영으로 memberProfiles·X 링크·사진 보강된 라운드19 팀.
+HIDDENGEM2_20270103 = ("松井珠理奈", "田中れいな", "川本紗矢", "後藤萌咲", "平松可奈子", "奥津マリリ", "小鳥遊るい", "椿野ゆうこ",
+                       "石川夏海", "神村風子", "福本大晴", "辻本達規", "長月翠", "間島和奏", "佐藤遥", "尾崎礼香", "逢沢みゆ", "安達夕莉",
+                       "一条ゆう", "畑美紗起")
 NEWPROF = (
     "松井珠理奈", "田中れいな", "宮田愛萌", "川本紗矢", "後藤萌咲", "古川未鈴", "平松可奈子", "村田寛奈", "奥津マリリ", "小鳥遊るい", "椿野ゆうこ", "森のんの", "白川愛梨",
     "石川夏海", "神村風子", "福本大晴", "辻本達規", "長月翠", "間島和奏", "佐藤遥", "東江ひかり", "尾崎礼香", "彩羽真矢", "未依", "逢沢みゆ", "安達夕莉", "大藤みら",
@@ -252,7 +256,7 @@ class Round19NewProfileTests(unittest.TestCase):
             elif name in ("畑美紗起", "ピンク・レディー"):
                 # 2027-01-01 new_sns_scan 검증 병합: 공식 X 확인 → x 추가(畑美紗起 @misaki_hata · ピンク・レディー @PinkLady_VICTOR).
                 self.assertIn(links.get("x"), ("https://x.com/misaki_hata", "https://x.com/PinkLady_VICTOR"), name)
-            else:
+            elif name not in HIDDENGEM2_20270103:
                 self.assertNotIn("x", links, name)
             if name in OFFICIAL_NAMES:
                 self.assertTrue(str(links.get("official", "")).startswith("https://"), name)
@@ -304,6 +308,8 @@ class Round19NewProfileTests(unittest.TestCase):
         self.assertEqual(len(set(photos)), 29)
         # 공식 사진 미확인 12팀은 빈칸(가짜 금지) — 프로필·팀 행 모두 photo 키 없음
         for name in BLANK_PHOTO:
+            if name in HIDDENGEM2_20270103:
+                continue  # 2027-01-03 숨은 대어 배치2 X 아바타로 사진 보강
             p = self.pby[NORM(name)]
             self.assertNotIn("photo", p, name)
             self.assertNotIn("photoSource", p, name)
@@ -316,7 +322,7 @@ class Round19NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            if name not in HIDDENGEM_20270103:
+            if name not in HIDDENGEM_20270103 and name not in HIDDENGEM2_20270103:
                 self.assertFalse(p.get("memberProfiles"), name)
             row = self.tby[NORM(name)]
             self.assertIsNot(row.get("hidePhotosAndMemberX"), True, name)
@@ -333,7 +339,7 @@ class Round19NewProfileTests(unittest.TestCase):
                 # 2026-12-31 라운드23 별칭 승격으로 빈 members 보강(燈舞りん·鈴鳴すばる — VEXZ 공식 二人組).
                 self.assertEqual(p.get("members"), ["燈舞りん", "鈴鳴すばる"])
                 continue
-            if name not in HIDDENGEM_20270103:
+            if name not in HIDDENGEM_20270103 and name not in HIDDENGEM2_20270103:
                 self.assertFalse(p.get("members"), name)
 
     def test_profile_one_team_per_line(self):

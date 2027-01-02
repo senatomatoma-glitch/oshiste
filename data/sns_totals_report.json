@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-03T02:05:45+09:00",
+ "generatedAt": "2027-01-03T02:50:24+09:00",
  "rules": {
   "uncollected_is_null_never_zero": true,
   "total_includes_only_collected": [
@@ -140,9 +140,9 @@
  },
  "soloRecovery": {
   "rule": "X 랭킹(idol_member_followers teams) 밖 솔로도 K-POP·excludeFromRanking·비아이돌·보호 플래그를 모두 통과하고 sns_sources 실측(ok)이 있으면 x: null 로 포함(0 금지). X 미수집 팀은 X 대비 배수(outlier) 판정 미적용 — mismatch·공용 핸들/채널/URL 가드는 유지.",
-  "soloProfiles": 310,
-  "soloMissingFromXRanking": 113,
-  "recoveredTeams": 61,
+  "soloProfiles": 367,
+  "soloMissingFromXRanking": 102,
+  "recoveredTeams": 63,
   "recoveredNames": [
    "Bless Orchestra",
    "CoCoRo学園",
@@ -164,6 +164,7 @@
    "スーパー・アブソリュート・デス子",
    "ソラマチユズキ",
    "ツキマチ アス",
+   "上西 萌々",
    "不思議BOYS",
    "北林楓",
    "千愛ももこ",
@@ -182,6 +183,7 @@
    "明地まどか",
    "星名美怜",
    "望月エリス",
+   "松永天馬",
    "枕芸者しと",
    "柏木由紀",
    "桃崎あやか",
@@ -207,9 +209,9 @@
    "＋tic color"
   ],
   "byPlatform": {
-   "youtube": 56,
+   "youtube": 58,
    "instagram": 8,
-   "tiktok": 18
+   "tiktok": 19
   },
   "xNullLargest": [
    {
@@ -236,18 +238,18 @@
    "collectedAt": "2026-12-30T21:31:21+09:00",
    "source": "python_public_html",
    "stats": {
-    "total": 1695,
-    "ok": 1667,
+    "total": 1699,
+    "ok": 1671,
     "hidden": 8,
     "video_url": 3,
     "not_found": 17,
     "failed": 0
    }
   },
-  "total_items": 1695,
-  "valid_teams": 1222,
+  "total_items": 1699,
+  "valid_teams": 1252,
   "excluded_counts": {
-   "not_in_ranking": 370,
+   "not_in_ranking": 344,
    "exclude_from_ranking": 7,
    "status_not_found": 17,
    "status_hidden": 7,
@@ -791,11 +793,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "夏野香波",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "夢現シンクレティズム（バンドセット）",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -947,11 +944,6 @@
    },
    {
     "team": "Kaho",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "木之宮有香",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1241,11 +1233,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "加藤結",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "夜明けの女神",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1446,17 +1433,7 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "小松みゆ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "藍色アステリズム",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "西村歩乃果",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1581,11 +1558,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "しらい",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "るなっち☆ほし",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1606,17 +1578,7 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "宮本佳林",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "寺嶋由芙",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "小関舞",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1951,11 +1913,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "伊藤千由李",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "初音ミク",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -1971,17 +1928,7 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "山﨑夢羽",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "戦国抵抗軍",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "松永天馬",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -1997,11 +1944,6 @@
    },
    {
     "team": "白藤環",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "篠崎彩奈",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2166,57 +2108,7 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "久代梨奈",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "卯咲ゆめ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "小鳥遊るい",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "尾崎礼香",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "松井珠理奈",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "椿野ゆうこ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "湯本亜美",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "石塚朱莉",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "石川夏海",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "辻本達規",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "逢沢みゆ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2306,16 +2198,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "一条ゆう",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "上西 萌々",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "伊藤千咲美",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -2347,11 +2229,6 @@
    },
    {
     "team": "由良ゆら",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "畑美紗起",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2412,11 +2289,6 @@
    },
    {
     "team": "けっぱって東北",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "鈴音ひとみ",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -2920,6 +2792,7 @@
    "スーパー・アブソリュート・デス子",
    "ソラマチユズキ",
    "ツキマチ アス",
+   "上西 萌々",
    "不思議BOYS",
    "北林楓",
    "千愛ももこ",
@@ -2935,6 +2808,7 @@
    "明地まどか",
    "星名美怜",
    "望月エリス",
+   "松永天馬",
    "枕芸者しと",
    "柏木由紀",
    "桃崎あやか",
@@ -3893,8 +3767,8 @@
    }
   },
   "solo": {
-   "rows": 25,
-   "skipped_existing": 11,
+   "rows": 29,
+   "skipped_existing": 37,
    "batches": [
     {
      "batch": "solo_yt_2027-01-01",
@@ -3950,12 +3824,27 @@
       "rejected": 0
      },
      "rejected": []
+    },
+    {
+     "batch": "hiddengem2_yt_2027-01-03",
+     "file": "result_python_hiddengem2_yt_2027-01-03.json",
+     "collectedAt": "2027-01-03T03:10:00+09:00",
+     "verifiedAt": "2027-01-03T03:10:00+09:00",
+     "source": "python_public_html",
+     "rows": 4,
+     "skipped_existing": 26,
+     "counts": {
+      "requested": 30,
+      "ok": 30,
+      "rejected": 0
+     },
+     "rejected": []
     }
    ],
    "meta": {
-    "file": "result_python_hiddengem_yt_2027-01-03.json",
-    "collectedAt": "2027-01-03T00:43:00+09:00",
-    "verifiedAt": "2027-01-03T00:43:00+09:00",
+    "file": "result_python_hiddengem2_yt_2027-01-03.json",
+    "collectedAt": "2027-01-03T03:10:00+09:00",
+    "verifiedAt": "2027-01-03T03:10:00+09:00",
     "source": "python_public_html"
    }
   },
@@ -3974,10 +3863,10 @@
    "stats": null
   },
   "total_items": 959,
-  "valid_teams": 753,
+  "valid_teams": 761,
   "excluded_counts": {
    "status_not_found": 10,
-   "not_in_ranking": 131,
+   "not_in_ranking": 123,
    "status_failed": 26,
    "kpop_guard": 21,
    "personal_account_mismatch": 1,
@@ -4700,11 +4589,6 @@
     "detail": "status=failed followers=None handle=bakemonomomo"
    },
    {
-    "team": "小松みゆ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @miyukomatsu)"
-   },
-   {
     "team": "小玉梨々華",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ririka_kodama)"
@@ -4730,11 +4614,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @otakuno153)"
    },
    {
-    "team": "恋汐りんご(汐りんくりーむ)",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @sioringogo)"
-   },
-   {
     "team": "新穂貴城",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @niibo_kishiro)"
@@ -4743,11 +4622,6 @@
     "team": "月雲ねる",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @neruneruworld)"
-   },
-   {
-    "team": "木之宮有香",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @yuka426_)"
    },
    {
     "team": "木村海斗",
@@ -4783,11 +4657,6 @@
     "team": "特撮がるず",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @tokusatsu_girlz_official)"
-   },
-   {
-    "team": "織原レイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @rei_orihara_official)"
    },
    {
     "team": "超ときめき♡宣伝部",
@@ -4935,34 +4804,14 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @_natsume46)"
    },
    {
-    "team": "文瀬朱",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @bun_0719)"
-   },
-   {
     "team": "曇りのち、",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @kumorinochi_official)"
    },
    {
-    "team": "水湊まり花",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @marika_minato_ramen)"
-   },
-   {
-    "team": "湯本亜美",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @amiyumoto_official)"
-   },
-   {
     "team": "玉響storage",
     "reason": "status_failed",
     "detail": "status=failed followers=None handle=tamayurastorage"
-   },
-   {
-    "team": "石田みなみ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음 (handle @ishida.minami_373)"
    },
    {
     "team": "Charlotte",
@@ -5133,10 +4982,10 @@
    "source": "tiktok_targets.csv",
    "stats": null
   },
-  "total_items": 978,
-  "valid_teams": 792,
+  "total_items": 1011,
+  "valid_teams": 830,
   "excluded_counts": {
-   "not_in_ranking": 120,
+   "not_in_ranking": 115,
    "status_not_found": 36,
    "zero_followers": 2,
    "video_url_not_profile_url": 3,
@@ -5798,19 +5647,9 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "宮内桃子",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "小原涼",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
-   },
-   {
-    "team": "小松みゆ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "山下学園",
@@ -5843,11 +5682,6 @@
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
-    "team": "木之宮有香",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
     "team": "木村海斗",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
@@ -5876,11 +5710,6 @@
     "team": "福を架ける少女",
     "reason": "status_not_found",
     "detail": "status=not_found followers=None"
-   },
-   {
-    "team": "織原レイ",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
    {
     "team": "超ときめき♡宣伝部",
@@ -5999,11 +5828,6 @@
    },
    {
     "team": "小玉梨々華",
-    "reason": "not_in_ranking",
-    "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
-   },
-   {
-    "team": "文瀬朱",
     "reason": "not_in_ranking",
     "detail": "X 랭킹(1,385팀) 밖 — 멤버 X 데이터 없음"
    },
@@ -6245,6 +6069,7 @@
    "姫乃もえ",
    "室田瑞希",
    "星名美怜",
+   "松永天馬",
    "枕芸者しと",
    "白瀬乃愛(政田桃子)",
    "相沢瞳",
@@ -6382,8 +6207,8 @@
    }
   ],
   "solo": {
-   "rows": 18,
-   "skipped_existing": 2,
+   "rows": 51,
+   "skipped_existing": 7,
    "batches": [
     {
      "batch": "solo_tt_2027-01-01",
@@ -6454,13 +6279,26 @@
       "rejected": 0
      },
      "rejected": []
+    },
+    {
+     "batch": "hiddengem2_tt_2027-01-03",
+     "file": "result_python_hiddengem2_tt_2027-01-03.json",
+     "collectedAt": "2027-01-03T03:10:00+09:00",
+     "rows": 33,
+     "skipped_existing": 5,
+     "counts": {
+      "requested": 38,
+      "ok": 38,
+      "rejected": 0
+     },
+     "rejected": []
     }
    ]
   },
   "pending_targets": {
-   "target_rows": 1071,
-   "collected_rows": 978,
-   "not_yet_collected": 102,
+   "target_rows": 1086,
+   "collected_rows": 1011,
+   "not_yet_collected": 84,
    "in_ranking": [
     "Next:GEM!",
     "テンゴクカルテ"
@@ -6513,7 +6351,6 @@
     "えのぐ",
     "かたやま蘭",
     "しゅんてぃ",
-    "しらい",
     "たとえばカワウソ34",
     "だてぃが",
     "ももちもも",
@@ -6528,10 +6365,7 @@
     "フマル",
     "ユメカウツツカ",
     "ラムネ商店街",
-    "一条ゆう",
-    "伊藤千由李",
     "初音ミク",
-    "加藤結",
     "千慄レベリオ",
     "叶望立夏",
     "名称非公開",
@@ -6539,28 +6373,14 @@
     "嘘吐Grimms。",
     "夜明けの女神",
     "天下統一やまおかりりこ",
-    "宮本佳林",
     "寺嶋由芙",
-    "山﨑夢羽",
-    "平松可奈子",
-    "後藤萌咲",
     "戦国抵抗軍",
     "日川茉伊子",
     "月追う彼方",
-    "松永天馬",
     "桜木美緒",
     "永久のLovin'Struck（とこらび）",
-    "田中れいな",
     "由良ゆら",
-    "畑美紗起",
-    "石塚朱莉",
-    "石川夏海",
-    "福本大晴",
-    "篠原望",
-    "篠崎彩奈",
-    "西村歩乃果",
     "西門志織",
-    "逢沢みゆ",
     "遊幻",
     "遊飛ノドカ",
     "電脳ヒメカ",
@@ -6578,33 +6398,33 @@
   }
  },
  "result_counts": {
-  "teams": 1634,
-  "x": 1573,
-  "youtube": 1222,
-  "instagram": 753,
-  "tiktok": 792,
-  "youtubeAndInstagram": 654,
-  "soloRecovered": 61,
+  "teams": 1704,
+  "x": 1641,
+  "youtube": 1252,
+  "instagram": 761,
+  "tiktok": 830,
+  "youtubeAndInstagram": 657,
+  "soloRecovered": 63,
   "badges": {
    "TT": 5,
-   "X": 257,
-   "X+IG": 49,
-   "X+IG+TT": 50,
-   "X+TT": 51,
-   "X+YT": 321,
-   "X+YT+IG": 172,
-   "X+YT+IG+TT": 474,
-   "X+YT+TT": 199,
-   "YT": 40,
+   "X": 277,
+   "X+IG": 51,
+   "X+IG+TT": 53,
+   "X+TT": 66,
+   "X+YT": 329,
+   "X+YT+IG": 173,
+   "X+YT+IG+TT": 476,
+   "X+YT+TT": 216,
+   "YT": 41,
    "YT+IG": 3,
    "YT+IG+TT": 5,
-   "YT+TT": 8
+   "YT+TT": 9
   },
   "uncollectedTeams": {
-   "x": 61,
-   "youtube": 412,
-   "instagram": 881,
-   "tiktok": 842
+   "x": 63,
+   "youtube": 452,
+   "instagram": 943,
+   "tiktok": 874
   }
  }
 }

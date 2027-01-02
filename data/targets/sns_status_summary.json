@@ -1,7 +1,7 @@
 {
  "schema": "oshiste-sns-status-summary/1",
  "version": 1,
- "generatedAt": "2027-01-03T02:05:52+09:00",
+ "generatedAt": "2027-01-03T02:50:24+09:00",
  "note": "6칸 SNS 상태 스냅샷 — 분모(전체 아이돌팀 / 총 멤버)를 실측 완료 · 비공개 · 정지 · 계정 없음 · 미확인 · 대상 아님으로 나눈 수. measured 는 공개 실측 수치(idol_sns_totals·idol_member_sns)가 있는 수, 나머지 5칸은 data/sns_status/*.json 분류 기록. 분류가 닿지 않은 나머지는 미확인으로 둔다(0 이나 다른 칸으로 채우지 않음).",
  "statusOrder": [
   "measured",
@@ -47,21 +47,21 @@
  "denom": {
   "team": {
    "tokyo": 2970,
-   "osaka": 428,
+   "osaka": 429,
    "nagoya": 92,
    "fukuoka": 37,
    "other": 168,
-   "unknown": 41,
-   "all": 3736
+   "unknown": 45,
+   "all": 3741
   },
   "member": {
-   "tokyo": 6110,
-   "osaka": 926,
-   "nagoya": 446,
+   "tokyo": 6162,
+   "osaka": 929,
+   "nagoya": 447,
    "fukuoka": 205,
-   "other": 281,
-   "unknown": 151,
-   "all": 8119
+   "other": 283,
+   "unknown": 162,
+   "all": 8188
   }
  },
  "team": {
@@ -71,38 +71,38 @@
    "denom": 2970,
    "platforms": {
     "x": {
-     "measured": 1198,
+     "measured": 1249,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 1772,
+     "unchecked": 1721,
      "excluded": 0,
      "total": 2970
     },
     "youtube": {
-     "measured": 954,
+     "measured": 977,
      "private": 0,
      "suspended": 0,
      "no_account": 96,
-     "unchecked": 1915,
+     "unchecked": 1892,
      "excluded": 5,
      "total": 2970
     },
     "instagram": {
-     "measured": 575,
+     "measured": 581,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2395,
+     "unchecked": 2389,
      "excluded": 0,
      "total": 2970
     },
     "tiktok": {
-     "measured": 627,
+     "measured": 658,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2343,
+     "unchecked": 2312,
      "excluded": 0,
      "total": 2970
     }
@@ -111,43 +111,43 @@
   "osaka": {
    "key": "osaka",
    "label": "오사카",
-   "denom": 428,
+   "denom": 429,
    "platforms": {
     "x": {
-     "measured": 216,
+     "measured": 219,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 212,
+     "unchecked": 210,
      "excluded": 0,
-     "total": 428
+     "total": 429
     },
     "youtube": {
-     "measured": 150,
+     "measured": 151,
      "private": 0,
      "suspended": 0,
      "no_account": 23,
      "unchecked": 253,
      "excluded": 2,
-     "total": 428
+     "total": 429
     },
     "instagram": {
      "measured": 91,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 337,
+     "unchecked": 338,
      "excluded": 0,
-     "total": 428
+     "total": 429
     },
     "tiktok": {
-     "measured": 86,
+     "measured": 87,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
      "unchecked": 342,
      "excluded": 0,
-     "total": 428
+     "total": 429
     }
    }
   },
@@ -157,20 +157,20 @@
    "denom": 92,
    "platforms": {
     "x": {
-     "measured": 74,
+     "measured": 75,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 18,
+     "unchecked": 17,
      "excluded": 0,
      "total": 92
     },
     "youtube": {
-     "measured": 48,
+     "measured": 49,
      "private": 0,
      "suspended": 0,
      "no_account": 5,
-     "unchecked": 39,
+     "unchecked": 38,
      "excluded": 0,
      "total": 92
     },
@@ -243,11 +243,11 @@
    "denom": 168,
    "platforms": {
     "x": {
-     "measured": 51,
+     "measured": 53,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 117,
+     "unchecked": 115,
      "excluded": 0,
      "total": 168
     },
@@ -261,11 +261,11 @@
      "total": 168
     },
     "instagram": {
-     "measured": 34,
+     "measured": 35,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 134,
+     "unchecked": 133,
      "excluded": 0,
      "total": 168
     },
@@ -283,86 +283,86 @@
   "unknown": {
    "key": "unknown",
    "label": "미분류",
-   "denom": 41,
+   "denom": 45,
    "platforms": {
     "x": {
-     "measured": 1,
+     "measured": 12,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 40,
+     "unchecked": 33,
      "excluded": 0,
-     "total": 41
+     "total": 45
     },
     "youtube": {
-     "measured": 6,
+     "measured": 10,
      "private": 0,
      "suspended": 0,
-     "no_account": 4,
-     "unchecked": 31,
+     "no_account": 5,
+     "unchecked": 30,
      "excluded": 0,
-     "total": 41
+     "total": 45
     },
     "instagram": {
-     "measured": 0,
-     "private": 0,
-     "suspended": 0,
-     "no_account": 0,
-     "unchecked": 41,
-     "excluded": 0,
-     "total": 41
-    },
-    "tiktok": {
      "measured": 1,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 40,
+     "unchecked": 44,
      "excluded": 0,
-     "total": 41
+     "total": 45
+    },
+    "tiktok": {
+     "measured": 7,
+     "private": 0,
+     "suspended": 0,
+     "no_account": 0,
+     "unchecked": 38,
+     "excluded": 0,
+     "total": 45
     }
    }
   },
   "all": {
    "key": "all",
    "label": "전체",
-   "denom": 3736,
+   "denom": 3741,
    "platforms": {
     "x": {
-     "measured": 1573,
+     "measured": 1641,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2163,
+     "unchecked": 2100,
      "excluded": 0,
-     "total": 3736
+     "total": 3741
     },
     "youtube": {
-     "measured": 1231,
+     "measured": 1260,
      "private": 0,
      "suspended": 0,
-     "no_account": 133,
-     "unchecked": 2365,
+     "no_account": 134,
+     "unchecked": 2340,
      "excluded": 7,
-     "total": 3736
+     "total": 3741
     },
     "instagram": {
-     "measured": 753,
+     "measured": 761,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2983,
+     "unchecked": 2980,
      "excluded": 0,
-     "total": 3736
+     "total": 3741
     },
     "tiktok": {
-     "measured": 792,
+     "measured": 830,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 2944,
+     "unchecked": 2911,
      "excluded": 0,
-     "total": 3736
+     "total": 3741
     }
    }
   }
@@ -371,102 +371,102 @@
   "tokyo": {
    "key": "tokyo",
    "label": "도쿄",
-   "denom": 6110,
+   "denom": 6162,
    "platforms": {
     "x": {
-     "measured": 5640,
+     "measured": 5691,
      "private": 45,
      "suspended": 3,
      "no_account": 130,
-     "unchecked": 288,
+     "unchecked": 289,
      "excluded": 4,
-     "total": 6110
+     "total": 6162
     },
     "instagram": {
-     "measured": 2429,
+     "measured": 2435,
      "private": 0,
      "suspended": 0,
      "no_account": 4,
-     "unchecked": 3677,
+     "unchecked": 3723,
      "excluded": 0,
-     "total": 6110
+     "total": 6162
     },
     "tiktok": {
-     "measured": 2428,
+     "measured": 2458,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 3682,
+     "unchecked": 3704,
      "excluded": 0,
-     "total": 6110
+     "total": 6162
     }
    }
   },
   "osaka": {
    "key": "osaka",
    "label": "오사카",
-   "denom": 926,
+   "denom": 929,
    "platforms": {
     "x": {
-     "measured": 839,
+     "measured": 842,
      "private": 9,
      "suspended": 1,
      "no_account": 1,
      "unchecked": 76,
      "excluded": 0,
-     "total": 926
+     "total": 929
     },
     "instagram": {
      "measured": 293,
      "private": 1,
      "suspended": 0,
      "no_account": 17,
-     "unchecked": 615,
+     "unchecked": 618,
      "excluded": 0,
-     "total": 926
+     "total": 929
     },
     "tiktok": {
-     "measured": 445,
+     "measured": 446,
      "private": 0,
      "suspended": 0,
      "no_account": 276,
-     "unchecked": 205,
+     "unchecked": 207,
      "excluded": 0,
-     "total": 926
+     "total": 929
     }
    }
   },
   "nagoya": {
    "key": "nagoya",
    "label": "나고야",
-   "denom": 446,
+   "denom": 447,
    "platforms": {
     "x": {
-     "measured": 419,
+     "measured": 420,
      "private": 7,
      "suspended": 1,
      "no_account": 12,
      "unchecked": 7,
      "excluded": 0,
-     "total": 446
+     "total": 447
     },
     "instagram": {
      "measured": 183,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 263,
+     "unchecked": 264,
      "excluded": 0,
-     "total": 446
+     "total": 447
     },
     "tiktok": {
      "measured": 179,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 267,
+     "unchecked": 268,
      "excluded": 0,
-     "total": 446
+     "total": 447
     }
    }
   },
@@ -507,102 +507,102 @@
   "other": {
    "key": "other",
    "label": "기타",
-   "denom": 281,
+   "denom": 283,
    "platforms": {
     "x": {
-     "measured": 234,
+     "measured": 236,
      "private": 2,
      "suspended": 0,
      "no_account": 26,
      "unchecked": 19,
      "excluded": 0,
-     "total": 281
+     "total": 283
     },
     "instagram": {
-     "measured": 90,
+     "measured": 91,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 191,
+     "unchecked": 192,
      "excluded": 0,
-     "total": 281
+     "total": 283
     },
     "tiktok": {
      "measured": 60,
      "private": 0,
      "suspended": 0,
      "no_account": 5,
-     "unchecked": 216,
+     "unchecked": 218,
      "excluded": 0,
-     "total": 281
+     "total": 283
     }
    }
   },
   "unknown": {
    "key": "unknown",
    "label": "미분류",
-   "denom": 151,
+   "denom": 162,
    "platforms": {
     "x": {
-     "measured": 1,
+     "measured": 12,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
      "unchecked": 150,
      "excluded": 0,
-     "total": 151
+     "total": 162
     },
     "instagram": {
-     "measured": 0,
+     "measured": 1,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 151,
+     "unchecked": 161,
      "excluded": 0,
-     "total": 151
+     "total": 162
     },
     "tiktok": {
-     "measured": 0,
+     "measured": 6,
      "private": 0,
      "suspended": 0,
      "no_account": 0,
-     "unchecked": 151,
+     "unchecked": 156,
      "excluded": 0,
-     "total": 151
+     "total": 162
     }
    }
   },
   "all": {
    "key": "all",
    "label": "전체",
-   "denom": 8119,
+   "denom": 8188,
    "platforms": {
     "x": {
-     "measured": 7325,
+     "measured": 7393,
      "private": 63,
      "suspended": 5,
      "no_account": 174,
-     "unchecked": 548,
+     "unchecked": 549,
      "excluded": 4,
-     "total": 8119
+     "total": 8188
     },
     "instagram": {
-     "measured": 3073,
+     "measured": 3081,
      "private": 1,
      "suspended": 0,
      "no_account": 22,
-     "unchecked": 5023,
+     "unchecked": 5084,
      "excluded": 0,
-     "total": 8119
+     "total": 8188
     },
     "tiktok": {
-     "measured": 3197,
+     "measured": 3234,
      "private": 0,
      "suspended": 0,
      "no_account": 281,
-     "unchecked": 4641,
+     "unchecked": 4673,
      "excluded": 0,
-     "total": 8119
+     "total": 8188
     }
    }
   }
@@ -684,21 +684,21 @@
    "collectedAt": "2027-01-02T09:59:33+09:00",
    "records": 883,
    "counted": 833,
-   "alreadyMeasured": 5,
-   "outsideDenominator": 45,
+   "alreadyMeasured": 8,
+   "outsideDenominator": 42,
    "countedStatuses": {
-    "measured": 9,
+    "measured": 8,
     "private": 0,
     "suspended": 0,
-    "no_account": 133,
+    "no_account": 134,
     "unchecked": 684,
     "excluded": 7
    }
   }
  ],
  "skipped": {
-  "already_measured": 426,
-  "outside_denominator": 45
+  "already_measured": 429,
+  "outside_denominator": 42
  },
  "issues": []
 }

@@ -46,6 +46,8 @@ ROW_ALIAS_TO_NEW = (
 
 # 2027-01-03 숨은 대어 배치(미배정 T2/T3) X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드26 팀.
 HIDDENGEM_20270103 = ("沙藤まなか", "咲山しほ")
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드26 팀.
+HIDDENGEM2_20270103 = ("姫矢ゆず", "桜井かれん", "椎名ここ")
 NEWPROF = (
     "姫矢ゆず", "千慄レベリオ", "はづきちーぬめるてぃーぬ", "神楽ひまわり", "狐妃-kiki-",
     "桜井かれん", "椎名ここ", "沙藤まなか", "咲山しほ",
@@ -156,10 +158,10 @@ class Round26NonIdolTests(unittest.TestCase):
     def test_no_ranking_overlap_for_round26_names(self):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF if n not in HIDDENGEM_20270103}
+        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF if n not in HIDDENGEM_20270103 and n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         nn_all = {NORM(n) for n in NONIDOL_HIGH + NEWPROF}
-        self.assertEqual((nn_all - {NORM(n) for n in HIDDENGEM_20270103}) & rank_member_teams, set())
+        self.assertEqual((nn_all - {NORM(n) for n in HIDDENGEM_20270103} - {NORM(n) for n in HIDDENGEM2_20270103}) & rank_member_teams, set())
         self.assertEqual({NORM(a) for a, _ in ALIASES} & rank_teams, set())
 
 
@@ -274,7 +276,13 @@ class Round26NewProfileTests(unittest.TestCase):
             self.assertNotIn("idol-report.com", p.get("evidence") or "", name)
             self.assertNotIn("twitter.com/", p.get("evidence") or "", name)
             links = p.get("links") or {}
-            self.assertEqual(links, NEWPROF_LINKS.get(name, {}), name)
+            if name in HIDDENGEM2_20270103:
+                # 2027-01-03 숨은 대어 배치2 로 확인된 공식 링크 보강 — 기존 확인 링크는 그대로, 추가 SNS 칸만 허용
+                for k, v in NEWPROF_LINKS.get(name, {}).items():
+                    self.assertEqual(links.get(k), v, (name, k))
+                self.assertTrue(set(links) - set(NEWPROF_LINKS.get(name, {})) <= {"x", "instagram", "youtube", "tiktok"}, name)
+            else:
+                self.assertEqual(links, NEWPROF_LINKS.get(name, {}), name)
             for url in links.values():
                 self.assertTrue(str(url).startswith("https://"), (name, url))
             members, membersko, aliases = NEWPROF_MEMBERS[name]
@@ -362,7 +370,7 @@ class Round26NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            if name not in HIDDENGEM_20270103:
+            if name not in HIDDENGEM_20270103 and name not in HIDDENGEM2_20270103:
                 self.assertFalse(p.get("memberProfiles"), name)
 
     def test_profile_language_purity(self):

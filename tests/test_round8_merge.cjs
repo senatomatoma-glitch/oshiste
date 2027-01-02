@@ -147,7 +147,7 @@ test('모달(KO): ふぇありーているず！ — 이름·사진·멤버·팔
   assert.ok(team && rank);
   // 2026-12-30 유키 #114119 랭킹 갱신: 245위 → 259위
   //  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 258위
-  assert.equal(rank.rank, 273);  // 2027-01-03 숨은 대어 배치 19명 편입 265→274 → P2 −1
+  assert.equal(rank.rank, 295);  // 2027-01-03 숨은 대어 배치2 68명 편입으로 273→295
 
   const { api, document } = loadTeamCard('ko');
   api.open(name, null, {});
@@ -166,7 +166,7 @@ test('모달(KO): ふぇありーているず！ — 이름·사진·멤버·팔
   assert.equal(cells.length, 7);
   const rankBadge = byClass(overlay, 'tc-badge--rank');
   assert.equal(rankBadge.length, 1, 'group rank badge');
-  assert.ok(rankBadge[0].textContent.includes('#273'), rankBadge[0].textContent);
+  assert.ok(rankBadge[0].textContent.includes('#295'), rankBadge[0].textContent);
   assert.equal(rankBadge[0].href, 'ranking.html?team=' + encodeURIComponent(rank.teamKey));
   assert.ok(byClass(overlay, 'tc-mp-followers').length > 0, 'member follower badges');
 });
@@ -178,7 +178,7 @@ test('모달(JA): More Sisters — 랭킹 2인 팀도 빈 모달이 아니다', 
   assert.ok(team && rank);
   // 2026-12-30 유키 #114119 랭킹 갱신: 228위 → 241위
   //  → 2026-12-30 #114357 二宮和也(artist·랭킹 제외) 제거로 240위
-  assert.equal(rank.rank, 256);  // 2027-01-03 숨은 대어 배치 19명 편입 249→257 → P2 −1
+  assert.equal(rank.rank, 277);  // 2027-01-03 숨은 대어 배치2 68명 편입으로 256→277
 
   const { api, document } = loadTeamCard('ja');
   api.open(name, null, {});
@@ -188,7 +188,7 @@ test('모달(JA): More Sisters — 랭킹 2인 팀도 빈 모달이 아니다', 
   assert.equal(title[0].textContent, 'More Sisters');
   assert.equal(byClass(overlay, 'tc-mp-item').length, 2);
   const rankBadge = byClass(overlay, 'tc-badge--rank');
-  assert.ok(rankBadge[0].textContent.includes('#256'), rankBadge[0].textContent);
+  assert.ok(rankBadge[0].textContent.includes('#277'), rankBadge[0].textContent);
 });
 
 /* ---------- =LOVE 표시명 · 매칭 회귀 ---------- */

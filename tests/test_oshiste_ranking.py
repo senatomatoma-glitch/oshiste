@@ -187,8 +187,8 @@ class MemberFollowersDataTests(unittest.TestCase):
         self.assertEqual(by_rank[4]["name"], "ちとせよしの")
         self.assertEqual(by_rank[4]["photo"], "assets/teams/amatsume111-m4.webp")
         self.assertTrue((ROOT / by_rank[4]["photo"]).is_file())
-        # 2027-01-03 숨은 대어 배치 19명 편입으로 #90 은 汐見まとい(사진 보유 · 로컬 파일 존재) — 모든 랭크 사진 채움 확인
-        self.assertEqual(by_rank[90]["name"], "汐見まとい")
+        # 2027-01-03 숨은 대어 배치2 68명 편입으로 #90 은 白雪姫乃(사진 보유 · 로컬 파일 존재) — 모든 랭크 사진 채움 확인
+        self.assertEqual(by_rank[90]["name"], "白雪姫乃")
         self.assertTrue(by_rank[90].get("photo"))
         self.assertTrue((ROOT / by_rank[90]["photo"]).is_file())
         self.assertNotIn("二宮和也", {m["name"] for m in self.members})

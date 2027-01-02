@@ -67,10 +67,10 @@ class TikTokRetry3Tests(unittest.TestCase):
     def test_counts_and_report(self):
         c = self.ms["counts"]
         # 2027-01-03 숨은 대어 배치 19명(+19 · IG+7 · TT+5) → 같은 날 P0·P1 오연결 정정: Pixy 공용 X 레코드 −1 · 팀 공식 IG 2명 제거(IG−2)
-        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7325, 7325, 3073, 3197))
-        self.assertEqual(c["badges"], {"X": 3593, "X+IG": 535, "X+IG+TT": 2538, "X+TT": 659})  # P2 구 塾生 멤버 4명(X 전용) 제거로 X 3597→3593
-        self.assertEqual(c["uncollected"], {"instagram": 4252, "tiktok": 4128})  # P2 −4
-        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3197)
+        self.assertEqual((c["members"], c["x"], c["instagram"], c["tiktok"]), (7393, 7393, 3081, 3234))  # 2027-01-03 숨은 대어 배치2 68명 편입
+        self.assertEqual(c["badges"], {"X": 3621, "X+IG": 538, "X+IG+TT": 2543, "X+TT": 691})  # 2027-01-03 숨은 대어 배치2 68명 편입  # P2 구 塾生 멤버 4명(X 전용) 제거로 X 3597→3593
+        self.assertEqual(c["uncollected"], {"instagram": 4312, "tiktok": 4159})  # 2027-01-03 숨은 대어 배치2 68명 편입  # P2 −4
+        self.assertEqual(sum(1 for m in self.ms["members"] if m["tiktok"] is not None), 3234)  # 2027-01-03 숨은 대어 배치2 68명 편입
         raw = (ROOT / "data/idol_member_sns.json").read_bytes()
         self.assertEqual(self.rep["sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(self.rep["outBytes"], len(raw))

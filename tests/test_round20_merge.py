@@ -42,6 +42,8 @@ SCAN_NEW = (
     "星宮りほ", "永宮よる", "天音啓 from とこらび", "はーと♡ぶらっつ", "NANAMI(ex.QUEENS)",
 )
 NEWPROF = tuple(n for n in SCAN_NEW if n != "天音啓 from とこらび") + ("永久のLovin'Struck（とこらび）",)
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드20 팀.
+HIDDENGEM2_20270103 = ("宮原梓",)
 PHOTO_NAMES = (
     "AA-aces-", "ailly", "FIRE ON FIRE", "イリーガルポップ", "ネクロイド", "メイビスレーヌ", "COX2", "もふる×クロス大阪",
     "PAZ", "BISCUIT", "POPCOORN", "月菜", "IKOTEN", "Re:clock", "Chao’s Mall", "BABY BOYZ", "宮原梓", "宮澤舞雪", "星宮りほ",
@@ -130,7 +132,7 @@ class Round20NonIdolTests(unittest.TestCase):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
         rank_member_names = {NORM(m["name"]) for m in self.mf["members"] if m.get("name")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + tuple(NEWPROF) + tuple(a for a, _ in ALIASES)}
+        nn = {NORM(n) for n in NONIDOL_HIGH + tuple(NEWPROF) + tuple(a for a, _ in ALIASES) if n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         self.assertEqual(nn & rank_member_teams, set())
         self.assertEqual(nn & rank_member_names, set())
@@ -324,6 +326,8 @@ class Round20NewProfileTests(unittest.TestCase):
         for name in NEWPROF:
             if name == PROTECTED or name in ("PAZ", "BISCUIT", "宮澤舞雪"):  # 2026-12-31 미성년·주니어 보호 팀으로 추가
                 continue
+            if name in HIDDENGEM2_20270103:
+                continue  # 2027-01-03 숨은 대어 배치2 X 실측으로 memberProfiles 보강
             p = self.pby[NORM(name)]
             self.assertIsNot(p.get("hidePhotosAndMemberX"), True, name)
             self.assertIsNot(p.get("excludeFromRanking"), True, name)

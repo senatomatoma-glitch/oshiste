@@ -274,7 +274,7 @@ class Region136BaseTests(unittest.TestCase):
         # 2027-01-02 오후 자동싱크로 미분류 1팀 더 늘어 38 — 상한만 갱신.
         # 2027-01-02 저녁 빈 팀 배치 후 신규 유입 asteria(base 없음) 1팀 + 기존 미분류 38 → 39 — 상한만 갱신.
         # 2027-01-03 자동싱크로 미분류 1팀 늘어 41 — 상한만 갱신.
-        self.assertLessEqual(counts["unknown"], 41, unknown)
+        self.assertLessEqual(counts["unknown"], 45, unknown)  # 2027-01-03 숨은 대어 배치2 프로필 전용 5팀(지역 미상 4팀) 편입으로 41→45
         for name in ("SixTONES", "EBiDAN NEXT", "日野美羽"):
             self.assertIn(name, unknown)
 

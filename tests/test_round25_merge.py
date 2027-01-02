@@ -41,7 +41,9 @@ NEWPROF = (
     "明地まどか", "望月エリス", "茶飯", "石川彩楓", "＋tic color",
     "枕芸者しと", "北林楓", "盛りたかった千里", "土萌まりな", "とわにゃ",
 )
-# 확인된 공식 SNS 만 (추측 금지)
+
+# 2027-01-03 숨은 대어 배치2 X 실측 반영으로 memberProfiles·X 랭킹 편입된 라운드.ro 팀.
+HIDDENGEM2_20270103 = ('土萌まりな', 'とわにゃ')# 확인된 공식 SNS 만 (추측 금지)
 NEWPROF_LINKS = {
     "明地まどか": {"x": "https://x.com/AkechiMadoka_LP",
                "youtube": "https://www.youtube.com/channel/UCy5aIkRAdFp0Lml3s1ap-pA"},
@@ -141,7 +143,7 @@ class Round25NonIdolTests(unittest.TestCase):
     def test_no_ranking_overlap_for_round25_names(self):
         rank_teams = {NORM(t["name"]) for t in self.mf["teams"]}
         rank_member_teams = {NORM(m["team"]) for m in self.mf["members"] if m.get("team")}
-        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF}
+        nn = {NORM(n) for n in NONIDOL_HIGH + NEWPROF if n not in HIDDENGEM2_20270103}
         self.assertEqual(nn & rank_teams, set())
         self.assertEqual(nn & rank_member_teams, set())
         self.assertEqual({NORM(a) for a, _ in ALIASES} & rank_teams, set())
@@ -282,7 +284,8 @@ class Round25NewProfileTests(unittest.TestCase):
             self.assertIsNot(p.get("excludeFromRanking"), True, name)
             self.assertIsNot(p.get("excludeFromPromotion"), True, name)
             self.assertIsNone(p.get("privacyNotice"), name)
-            self.assertFalse(p.get("memberProfiles"), name)
+            if name not in HIDDENGEM2_20270103:
+                self.assertFalse(p.get("memberProfiles"), name)
 
     def test_profile_language_purity(self):
         for name in NEWPROF:
